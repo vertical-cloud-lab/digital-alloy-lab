@@ -273,6 +273,224 @@ targets:
       Mitsubishi Power Americas and IPA as the project's leads. Use only for a solicitation that values
       regional energy-industry support.
 
+  - part_id: E1-h2-burner
+    target: Siemens Energy
+    short_name: Siemens Energy (printed burners)
+    unit_or_program: >-
+      Printed dry-low-emission burners for the SGT-600, SGT-700 and SGT-800 (made in Finspång, Sweden), and the US
+      additive manufacturing application center in Orlando
+    location: Orlando, FL (US AM center); Finspång, Sweden
+    region: national
+    target_type: gas-turbine-oem
+    relation_to_part: >-
+      makes the part family in series: Siemens Energy offers printed DLE burners for the SGT-600, SGT-700 and
+      SGT-800 for up to 75 vol % hydrogen, with about 1.7 million operating hours across its printed parts (E3S Web
+      of Conferences, 2025); it validated printed burners on an SGT-800 test turbine at the Rya plant in Gothenburg
+      (2019) and printed the burner that ran an SGT-400 on 100 % hydrogen in HYFLEXPOWER (2023). At AMUG 2024 its
+      Orlando AM lead described a printed burner tip with an integrated heat exchanger past 50,000 hours.
+    role_to_approach: Head of additive manufacturing for combustion components at the Orlando application center
+    public_speaker: >-
+      Tad Steinberg, Siemens Energy additive manufacturing, Orlando (AMUG 2024 talk on printed hydrogen burners)
+    public_speaker_source: https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/
+    email_hook: >-
+      At AMUG 2024 you described a printed burner tip past 50,000 hours; we want to screen alloys that keep that
+      margin at higher hydrogen blends.
+    gain: >-
+      Screening data on burner-tip alloys and fine-feature process windows from small powder lots, off its
+      production machines.
+    letter_they_provide: >-
+      A letter of support naming the burner-tip requirements it can release, a public geometry it accepts as
+      representative, and review of results.
+    likelihood: 2
+    likelihood_reason: A large OEM that prints its own burners; letters need corporate approval; no regional link.
+    value: 5
+    value_reason: Designs, prints and sells printed hydrogen-capable burners, the anchor family.
+    confidence: partly verified
+    sources:
+      - https://doi.org/10.1051/e3sconf/202566301011
+      - https://press.siemens.com/global/en/pressrelease/siemens-signs-cooperation-agreement-sweden-test-renewable-fuels
+      - https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first
+      - https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/
+    notes: >-
+      The 75 vol % and 1.7 million hour figures are from the energy catalog's reading of the open-access E3S paper.
+      Its printed vanes are in the E2 row. A burner letter is more likely through a DOE proposal it already
+      supports than as a stand-alone request.
+
+  - part_id: E1-h2-burner
+    target: Mitsubishi Power Americas
+    short_name: Mitsubishi Power (IPP Renewed's turbine maker)
+    unit_or_program: >-
+      Combustion and service engineering for the M501JAC units at IPP Renewed; the Mitsubishi Power additive
+      manufacturing business (AM-Zone at Hitachi Works, Japan)
+    location: Lake Mary, FL (Americas headquarters); Japan
+    region: national
+    target_type: gas-turbine-oem
+    relation_to_part: >-
+      designs the burners IPP Renewed runs: Mitsubishi Power supplied the two M501JAC units at Delta and their path
+      from 30 % to 100 % hydrogen. It set up an AM zone at Hitachi Works with powder production licensed from
+      Aubert & Duval, has shown a printed prototype combustor part for a small gas turbine, and says it will use
+      additive manufacturing for combustors and vanes of hydrogen gas turbines.
+    role_to_approach: >-
+      Americas combustion engineering or service lead for the M501JAC fleet, through an introduction from IPA
+    email_hook: >-
+      Your M501JAC units at Delta are the region's test of 30 % to 100 % hydrogen, and burner hardware is where
+      printed alloys could help first.
+    gain: >-
+      Regional alloy and process data on burner-tip materials for its US hydrogen fleet, next to its largest US
+      hydrogen site.
+    letter_they_provide: >-
+      A letter of support stating the burner-tip operating envelope it can release for hydrogen blends, and review
+      of coupon results; no geometry expected.
+    likelihood: 2
+    likelihood_reason: A large OEM with its own AM plant in Japan; an introduction through IPA would help.
+    value: 5
+    value_reason: Owns the burner design of the region's hydrogen-blend turbines.
+    confidence: partly verified
+    sources:
+      - https://power.mhi.com/regions/amer/references/IPP-Renewed
+      - https://turbomachinerymag.com/view/mitsubishi-power-inches-closer-to-am-business-launch
+      - https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders
+    notes: >-
+      No source shows a printed burner tip in an M501JAC; the AM plans are stated for hydrogen turbines in general.
+      The same company makes the units' row-1 vanes (E2).
+
+  - part_id: E1-h2-burner
+    target: GE Vernova
+    short_name: GE Vernova (gas power combustion)
+    unit_or_program: >-
+      DLN 2.6e combustion system (HA class, up to 50 % hydrogen) and the micromixer-based 100 % hydrogen DLN
+      combustor for B- and E-class turbines
+    location: Greenville, SC (gas power engineering)
+    region: national
+    target_type: gas-turbine-oem
+    relation_to_part: >-
+      makes the competing burner family: GE Vernova says its HA-class turbines burn up to 50 % hydrogen on the
+      standard DLN 2.6e and that it has validated a micromixer-based DLN combustor on 100 % hydrogen for B- and
+      E-class units; a DOE final report (OSTI 3018361) studied printed premixer parts in hydrogen, including
+      hydrogen embrittlement.
+    role_to_approach: Combustion technology or additive engineering lead for gas power
+    email_hook: >-
+      Your micromixer premixers push hydrogen through many fine passages, the feature class our printer is built
+      to resolve.
+    gain: >-
+      Fine-feature and hydrogen-embrittlement screening data on printed premixer alloys from small lots.
+    letter_they_provide: >-
+      A letter of support naming the feature sizes and alloys of interest, and review of results; no geometry.
+    likelihood: 2
+    likelihood_reason: A large OEM with in-house AM; no regional or BYU link.
+    value: 5
+    value_reason: Designs and makes hydrogen premixers with printed parts, the anchor family.
+    confidence: partly verified
+    sources:
+      - https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-fueled-dln-combustor-technology-aiming-6
+      - https://www.osti.gov/servlets/purl/3018361
+    notes: >-
+      Whether the micromixer itself is printed was not confirmed from a GE Vernova page; the DOE report describes
+      printed premixer parts.
+
+  - part_id: E1-h2-burner
+    target: Solar Turbines
+    short_name: Solar Turbines (Caterpillar)
+    unit_or_program: >-
+      Industrial gas-turbine combustion engineering; industry partner on DOE projects on printed hydrogen injectors
+    location: San Diego, CA
+    region: national
+    target_type: gas-turbine-oem
+    relation_to_part: >-
+      sponsors university work on printed hydrogen injectors: it is the industry partner on Penn State's DOE
+      project on hybrid-additive fuel injectors for hydrogen (OSTI 2483903) and on San Diego State's DOE UTSR
+      project on design practices for printed micromix hydrogen combustors, and UC Irvine's DOE multipoint-array
+      hydrogen injector project plans its demonstration at Solar Turbines.
+    role_to_approach: Combustion engineering manager who sponsors the university hydrogen-injector projects
+    email_hook: >-
+      You already sponsor university work on printed hydrogen injectors, and as-printed roughness is one of its
+      open questions.
+    gain: >-
+      Another university source of printed injector coupons with measured roughness and alloy data.
+    letter_they_provide: >-
+      A letter of support, injector requirements it can release, and review of coupon results; rig time if the
+      work proceeds.
+    likelihood: 3
+    likelihood_reason: Already partners with universities on printed hydrogen injectors; no regional link.
+    value: 4
+    value_reason: Makes industrial gas-turbine injectors and funds printed-injector research.
+    confidence: partly verified
+    sources:
+      - https://www.osti.gov/servlets/purl/2483903
+      - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
+      - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
+    notes: >-
+      Its own printed Alloy X injector passed rig and engine interchangeability tests (GT2024-122064, per the
+      energy catalog); the paper itself was not read.
+
+  - part_id: E1-h2-burner
+    target: San Diego State University
+    outreach: 8
+    short_name: San Diego State University (printed micromix combustors)
+    unit_or_program: >-
+      DOE UTSR project on design practices for additively manufactured micromix hydrogen combustors
+    location: San Diego, CA
+    region: national
+    target_type: combustion-research
+    relation_to_part: >-
+      studies how printing changes a hydrogen burner: the project develops design practices for printed micromix
+      hydrogen combustors, including the effect of as-printed roughness, with Solar Turbines as industry partner.
+    role_to_approach: Principal investigator of the UTSR micromix project
+    public_speaker: >-
+      Gustaaf Jacobs, San Diego State University, principal investigator (UTSR 2024 project slides)
+    public_speaker_source: https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
+    email_hook: >-
+      Your UTSR work asks how as-printed roughness changes a micromix hydrogen flame; we can print the same features
+      in different alloys.
+    gain: >-
+      Printed test articles with measured roughness and alloy variation, and a co-investigator on the printing
+      side.
+    letter_they_provide: >-
+      A letter of collaboration: simulations or rig tests on printed geometries the lab supplies, and student
+      effort.
+    likelihood: 4
+    likelihood_reason: Academic and already working on printed micromix burners; letters of collaboration are routine.
+    value: 3
+    value_reason: A research partner, not a buyer.
+    confidence: partly verified
+    sources:
+      - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
+    notes: Pairs with the University of Utah's flashback modeling (Utah row) in a joint proposal.
+
+  - part_id: E1-h2-burner
+    target: University of California, Irvine
+    outreach: 8
+    short_name: UC Irvine Combustion Laboratory
+    unit_or_program: >-
+      DOE project DE-FE0032073, multipoint array injection for gas turbines on hydrogen-containing fuels
+    location: Irvine, CA
+    region: national
+    target_type: combustion-research
+    relation_to_part: >-
+      tests printed hydrogen injectors: the project adapts multipoint lean-direct injectors for hydrogen and
+      natural-gas blends, made by additive manufacturing in Inconel 625, with a demonstration planned at Solar
+      Turbines (UTSR 2024 workshop slides).
+    role_to_approach: Director of the UC Irvine Combustion Laboratory
+    public_speaker: >-
+      Vincent McDonell, UC Irvine Combustion Laboratory, principal investigator (UTSR 2024 workshop slides)
+    public_speaker_source: https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
+    email_hook: >-
+      Your multipoint injectors for hydrogen are printed in Inconel 625; we print fine features and want rig data
+      on how alloy changes matter.
+    gain: >-
+      Printed injector variants in other alloys with as-built CT and roughness data, for its rig.
+    letter_they_provide: >-
+      A letter of collaboration: rig tests (emissions, flashback, metal temperature) on printed injectors the lab
+      supplies.
+    likelihood: 4
+    likelihood_reason: Academic, runs rigs for printed hydrogen injectors, and works with outside makers.
+    value: 3
+    value_reason: A rig-test partner, not a buyer.
+    confidence: partly verified
+    sources:
+      - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
+    notes: The injector concept comes from an aerospace lean-direct-injection design adapted for hydrogen.
+
   # ---------------------------------------------------------------- I1-interbody-cage
   - part_id: I1-interbody-cage
     target: Nexus Spine
@@ -457,8 +675,9 @@ targets:
     target_type: medical-contract-manufacturer
     relation_to_part: >-
       prints implants: makes FDA-cleared printed medical devices in Littleton (its titanium surgical guides, 2020,
-      and its VSP PEEK cranial implant, 2024) and helped develop Walter Reed's printed titanium cranial plates
-      (K253116, 2026). Whether it prints titanium cages for spine makers today was not confirmed.
+      and its VSP PEEK cranial implant, 2024) and assisted Walter Reed with the regulatory process, process control
+      and design optimization for its printed titanium cranial plate (K253116, 2026). Whether it prints titanium
+      cages for spine makers today was not confirmed.
     role_to_approach: Head of healthcare manufacturing or of medical-device applications engineering
     email_hook: >-
       Littleton already prints cleared medical devices, so you know what a validated lattice process costs to keep.
@@ -474,8 +693,252 @@ targets:
     sources:
       - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
       - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
-      - https://dha.mil/News/2026/07/20/14/46/A-perfect-fit
+      - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
     notes: Its stronger tie is to I3 (see that row).
+
+  - part_id: I1-interbody-cage
+    target: Reliance Medical Systems
+    unit_or_program: Reliance Cervical IBF System, a printed porous titanium cervical spacer (K202266, 2022)
+    location: Bountiful, UT
+    region: utah
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells a printed porous cage: the Reliance Cervical IBF System is a cervical spacer of additively manufactured
+      Ti-6Al-4V ELI (ASTM F3001) with a porous lattice, cleared in March 2022 (K202266), tested to ASTM F2077 and
+      F2267; the clearance moved the spacer from PEEK to printed titanium.
+    role_to_approach: Head of product development or operations
+    email_hook: >-
+      Your cervical spacer moved from PEEK to printed titanium in 2022; we are building the lattice and alloy data
+      that kind of change needs.
+    gain: >-
+      Lattice and alloy process data, and a nearby lab to test design changes before a new 510(k).
+    letter_they_provide: >-
+      A letter of intent: the cage family and sizes of interest, current printed-cage needs, F2077 test
+      requirements, and a statement that it would consider qualifying printed cages from the lab's process.
+    likelihood: 4
+    likelihood_reason: Utah; a small maker with a printed cage already cleared.
+    value: 5
+    value_reason: Owns a printed porous titanium cage, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202266.pdf
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/reliance-medical-cervical-ibf/
+    notes: >-
+      Who prints its cages was not found. Vy Spine (also Bountiful) used this cage as its predicate; ask both at
+      once if they turn out to be linked.
+
+  - part_id: I1-interbody-cage
+    target: Vy Spine
+    unit_or_program: >-
+      OsteoVy printed titanium interbodies: UniVy OsteoVy cervical (K221162, 2022), OsteoVy-Ti cervical (K223513,
+      2023) and FortiVy OsteoVy lumbar (K241783, 2025)
+    location: Bountiful, UT
+    region: utah
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells printed porous cages: three 510(k)s since 2022 for cervical and lumbar interbody devices of
+      additively manufactured Ti-6Al-4V ELI (ASTM F3001) built around its OsteoVy lattice, tested to ASTM F2077 and
+      F2267; it also sells printed PEKK cages with the same lattice (2024).
+    role_to_approach: Head of R&D or product development for the OsteoVy line
+    email_hook: >-
+      Your OsteoVy lattice now runs across cervical and lumbar cages, so lattice consistency from lot to lot is
+      your question too.
+    gain: >-
+      Lattice and alloy process data, and lot-to-lot checks of strut size and porosity from a Utah lab.
+    letter_they_provide: >-
+      A letter of intent: the cage sizes and lattice of interest, its F2077 and F2267 requirements, and a statement
+      that it would evaluate printed cages from the lab's process.
+    likelihood: 4
+    likelihood_reason: Utah; a young maker with three printed-cage clearances since 2022.
+    value: 5
+    value_reason: Owns printed porous titanium cages, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221162.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241783.pdf
+      - https://businesswire.com/news/home/20241009196510/en/Vy-Spine-Announces-FDA-Clearance-of-3D-Printed-LumiVy-OsteoVy-PEKK-Lumbar-IBF
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/
+    notes: The 510(k) letters are addressed to Bountiful, Utah; its manufacturing site was not found.
+
+  - part_id: I1-interbody-cage
+    target: Additive Implants
+    unit_or_program: >-
+      SureMAX printed titanium cervical spacers and the SureMAX-SA stand-alone system (K182477, K193359, K211111)
+    location: Phoenix, AZ
+    region: intermountain-west
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells printed porous cages: three 510(k)s (2019 to 2021) for cervical spacers of additively manufactured
+      Ti-6Al-4V ELI (ASTM F3001), tested to ASTM F2077 and F2267.
+    role_to_approach: Head of engineering or operations
+    email_hook: >-
+      Your company is named for the process; we are building alloy and lattice data for printed cages in the
+      region.
+    gain: >-
+      Lattice and alloy process data, and a regional lab to test design changes.
+    letter_they_provide: >-
+      A letter of intent: the cage family and sizes of interest, its test requirements, and a statement that it
+      would evaluate printed cages from the lab's process.
+    likelihood: 4
+    likelihood_reason: Arizona; a small maker built around printed cages.
+    value: 5
+    value_reason: Owns printed porous titanium cages, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf18/K182477.pdf
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/additive-implants-suremax-cervical/
+    notes: The latest clearance found is from 2021; check that the line is still sold before writing.
+
+  - part_id: I1-interbody-cage
+    target: Foundation Surgical Group
+    unit_or_program: >-
+      Interwedge stand-alone lateral cage (K241487, 2024) and Vertiwedge intraosseous system (K241468, 2024), with a
+      further clearance in 2026 (K261810)
+    location: Scottsdale, AZ
+    region: intermountain-west
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells printed porous cages: the Interwedge lateral cage and the Vertiwedge are additively manufactured
+      Ti-6Al-4V ELI (ASTM F3001), machined after printing, and tested to ASTM F2077, F2267 and F1877.
+    role_to_approach: Head of product development or engineering
+    email_hook: >-
+      Your lateral cages are printed and then machined, so the as-built lattice and the machined faces both have to
+      hold up.
+    gain: >-
+      Lattice, alloy and machining-allowance data, and a regional lab for design iterations.
+    letter_they_provide: >-
+      A letter of intent: the cage sizes and lattice of interest, its test requirements, and a statement that it
+      would evaluate printed cages from the lab's process.
+    likelihood: 4
+    likelihood_reason: Arizona; a young maker with recent printed-cage clearances.
+    value: 5
+    value_reason: Owns printed porous titanium cages, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/foundation-surgical-interwedge-vertiwedge/
+    notes: Its cages are larger than the anchor; a full-size piece would need a section on FT-1.
+
+  - part_id: I1-interbody-cage
+    target: Spinepoint
+    unit_or_program: Flex-Z Cervical Cage, printed titanium (K252432, March 2026)
+    location: Reno, NV
+    region: intermountain-west
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells a printed porous cage: the Flex-Z cervical cage is additively manufactured Ti-6Al-4V ELI (ASTM F3001),
+      cleared in March 2026 and tested to ASTM F2077, F2267 and F1798.
+    role_to_approach: Founder or head of engineering
+    email_hook: >-
+      Flex-Z was cleared this year, so its supply chain for printed cages is still being set; we can help with the
+      lattice data.
+    gain: >-
+      Lattice and alloy data while it scales up, and a regional lab for design iterations.
+    letter_they_provide: >-
+      A letter of intent: its cage sizes, test requirements and expected yearly units, and a statement that it would
+      evaluate printed cages from the lab's process.
+    likelihood: 4
+    likelihood_reason: Nevada; a new maker still setting up supply.
+    value: 5
+    value_reason: Owns a printed porous titanium cage, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252432.pdf
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/spinepoint-flex-z-cervical/
+    notes: Company size and sales were not found.
+
+  - part_id: I1-interbody-cage
+    target: VB Spine
+    originator: true
+    short_name: VB Spine (Tritanium, formerly Stryker's US spine business)
+    unit_or_program: >-
+      Tritanium printed titanium cages (PL, TL, C and X), sold in the US by VB Spine since Stryker sold it the US
+      spinal implants business in April 2025
+    location: US (Stryker's former US spine business)
+    region: national
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells the anchor part: the Tritanium PL cage is the anchor's stand-in, printed by Stryker's laser process with
+      solid and porous structures built together (K152304, 2015, and later clearances). Stryker completed the sale
+      of its US spinal implants business to VB Spine on 1 April 2025; VB Spine bought Stryker's spine implant plant
+      in Cestas, France, in January 2026.
+    role_to_approach: Head of R&D or supply chain for the Tritanium line at VB Spine
+    email_hook: >-
+      Tritanium PL is the public reference for our cage work, so a letter from its owner would say the most.
+    gain: >-
+      Independent alloy and lattice data on its own cage geometry, and a second-source view as the business moves
+      to its new owner.
+    letter_they_provide: >-
+      A letter of support: the cage requirements it can release and review of FT-1 cage prints against Tritanium's
+      lattice; no drawings expected.
+    likelihood: 2
+    likelihood_reason: >-
+      A large business in transition from its old owner, with in-house printing behind it; no regional link.
+    value: 5
+    value_reason: Sells the anchor part itself.
+    confidence: partly verified
+    sources:
+      - https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-implants-business.html
+      - https://www.businesswire.com/news/home/20260106463289/en/VB-Spine-Completes-Acquisition-of-Cestas-Manufacturing-Facility-from-Stryker
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf15/K152304.pdf
+    notes: >-
+      That Tritanium moved to VB Spine is from the medical catalog's note on Stryker's US page; where Tritanium is
+      printed now was not confirmed. Outside the US, Stryker may still sell it.
+
+  - part_id: I1-interbody-cage
+    target: Globus Medical
+    unit_or_program: >-
+      Printed titanium spacers: HEDRON cervical, lateral and lumbar spacers, SABLE, COSINE, SCRIPT and AVAIL
+    location: Audubon, PA
+    region: national
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells many printed cages: its HEDRON spacers (cleared from 2019) and SABLE, COSINE, SCRIPT and AVAIL implants
+      are additively manufactured Ti-6Al-4V ELI to ASTM F3001, with clearances as recent as November 2026.
+    role_to_approach: Head of additive manufacturing or spine R&D
+    email_hook: >-
+      You now clear printed titanium spacers every year; alloy and lattice data from a second process would help
+      each new file.
+    gain: >-
+      Alloy and lattice process data off its production machines.
+    letter_they_provide: >-
+      A letter of support naming lattice and alloy questions it would want answered, and review of results.
+    likelihood: 2
+    likelihood_reason: A large OEM; no regional link.
+    value: 5
+    value_reason: Makes printed porous cages in volume.
+    confidence: partly verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K191243.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192115.pdf
+    notes: Whether Globus prints in-house was not confirmed.
+
+  - part_id: I1-interbody-cage
+    target: 4WEB Medical
+    unit_or_program: Truss implant systems (anterior, lateral, posterior and cervical), printed Ti-6Al-4V
+    location: Frisco, TX
+    region: national
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells printed truss cages: its spine truss systems are printed Ti-6Al-4V with a hierarchical surface
+      roughness, with clearances from 2011 onward (the medical catalog dates the printed process from 2017).
+    role_to_approach: Head of R&D or engineering
+    email_hook: >-
+      Your truss cages depend on strut geometry and surface roughness, the two things our process data measure
+      first.
+    gain: >-
+      Strut and roughness data in more alloys, and a research partner for lattice-fatigue questions.
+    letter_they_provide: >-
+      A letter of support naming the strut sizes and test requirements, and review of FT-1 prints.
+    likelihood: 3
+    likelihood_reason: A mid-size private maker built on printing; would need an introduction.
+    value: 5
+    value_reason: Makes printed titanium cages in volume.
+    confidence: partly verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/4web-anterior-spine-truss-system-asts/
+    notes: It also prints a sacroiliac-joint truss implant (K252834, 2026).
 
   # ---------------------------------------------------------------- E2-cooled-vane
   - part_id: E2-cooled-vane
@@ -574,6 +1037,261 @@ targets:
       - https://power.mhi.com/regions/amer/references/IPP-Renewed
       - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
     notes: Ask together with the E1 letter, as one statement of need for hydrogen-ready hot-section parts.
+
+  - part_id: E2-cooled-vane
+    target: Xcel Energy
+    short_name: Xcel Energy (Rocky Mountain Energy Center)
+    unit_or_program: >-
+      Rocky Mountain Energy Center: two Siemens Westinghouse 501F gas turbines in a 2 x 1 combined cycle, upgraded
+      with PSM's FlameTOP package and printed row-1 vanes
+    location: Keenesburg, CO
+    region: intermountain-west
+    target_type: plant-owner
+    relation_to_part: >-
+      already runs printed first-stage vanes: at the 2024 PSM Asset Managers Conference, Xcel and PSM presented the
+      FlameTOP upgrade of both 501F units at the Rocky Mountain Energy Center, where "the key HGP upgrade ... was
+      the additive manufactured R1 vane, which reduces cooling airflow"; the units reached 160 MW each, and Xcel
+      wanted to be prepared for future hydrogen co-firing (CCJ). PSM reports printed vanes in over 13 machines.
+    role_to_approach: Fleet engineering, turbine division, for Xcel's Colorado combined-cycle plants
+    public_speaker: >-
+      Jeff Hall, Xcel Energy fleet engineering, turbine division (co-presented the Rocky Mountain Energy Center
+      upgrade at the 2024 PSM Asset Managers Conference)
+    public_speaker_source: https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/
+    email_hook: >-
+      Your Rocky Mountain units already run printed row-1 vanes, so you know what inspection data would make the
+      next printed part easier to accept.
+    gain: >-
+      Independent alloy and creep data on printed vane alloys, and a regional lab to look at vanes that come out
+      at inspection.
+    letter_volume_hint: >-
+      Two 501F units at the Rocky Mountain Energy Center, each with a full row-1 vane set; PSM reports printed vanes
+      in over 13 machines (CCJ, 2024)
+    letter_they_provide: >-
+      A statement of need: inspection findings on its printed row-1 vanes it can release, the interval it wants
+      (24,000 to 32,000 hours), and willingness to share retired vane segments for sectioning.
+    likelihood: 4
+    likelihood_reason: >-
+      Colorado, already runs printed vanes and talks about them in public; its vanes come through PSM, so the
+      letter is about need, not purchase.
+    value: 5
+    value_reason: Buys and runs printed row-1 vanes in the region, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/
+      - https://www.gem.wiki/Rocky_Mountain_energy_center
+    notes: >-
+      The synthesis had no regional buyer for printed vanes beyond IPA's ownership; this one already runs them.
+      The talk also reported distress in some new hardware on Unit 1, since resolved, which is the kind of case
+      inspection data help with. PSM is in its own row.
+
+  - part_id: E2-cooled-vane
+    target: PacifiCorp (Rocky Mountain Power)
+    short_name: PacifiCorp (Lake Side Power Station)
+    unit_or_program: >-
+      Lake Side Power Station: two 2 x 1 combined-cycle blocks built by Siemens; Block 2 (2014) has two Siemens
+      SGT6-5000F gas turbines
+    location: Vineyard, UT
+    region: utah
+    target_type: plant-owner
+    relation_to_part: >-
+      owns the frame for which printed row-1 vanes are already sold: Lake Side 2's two SGT6-5000F units are the
+      501F class whose printed row-1 vanes PSM sells as an upgrade (see the Xcel and PSM rows); Block 1 (2007) was
+      also built by Siemens Westinghouse. The plant is in Utah County, a short drive from BYU.
+    role_to_approach: Plant manager or the thermal fleet's gas-turbine engineering lead
+    email_hook: >-
+      Lake Side runs the same frame that now takes printed row-1 vanes, a few miles from our lab.
+    gain: >-
+      A nearby lab to examine vanes removed at inspection and to test alloy options before it buys upgrades.
+    letter_volume_hint: >-
+      Four gas turbines in two blocks; at least two are SGT6-5000F (Siemens, 2011); 1,100 MW in all
+    letter_they_provide: >-
+      A statement of need: its hot-gas-path inspection interval and vane replacement practice, willingness to share
+      retired vane segments, and a technical contact.
+    likelihood: 3
+    likelihood_reason: Utah and close to BYU, but no public interest in printed parts; needs a warm introduction.
+    value: 4
+    value_reason: Buys row-1 vanes for four F-class units at each hot-gas-path overhaul.
+    confidence: partly verified
+    sources:
+      - https://www.prnewswire.com/news-releases/siemens-to-supply-power-island-equipment-to-utah-124184654.html
+      - https://en.wikipedia.org/wiki/Lake_Side_Power_Station
+    notes: Block 1's turbine model was not confirmed from a primary source.
+
+  - part_id: E2-cooled-vane
+    target: Idaho National Laboratory
+    national_lab: true
+    outreach: 8
+    short_name: Idaho National Laboratory (high-temperature creep testing)
+    unit_or_program: >-
+      High-temperature mechanical testing behind the Alloy 617 ASME Section III Division 5 code case (creep,
+      creep-fatigue, creep of weldments)
+    location: Idaho Falls, ID
+    region: intermountain-west
+    target_type: gov-lab
+    relation_to_part: >-
+      owns the long-term test the part needs: INL ran the creep and creep-fatigue program behind the draft ASME
+      code case for Alloy 617, a nickel alloy tested at 750 to 1,000 C, the range of a first-stage vane alloy.
+    role_to_approach: Manager of the high-temperature materials testing group (role only; national laboratory)
+    email_hook: >-
+      Printed vane alloys need thousands of hours of creep-rupture data, the kind of program your Alloy 617 code
+      case work ran.
+    gain: >-
+      A new class of printed nickel alloys to test, with funding from a joint proposal.
+    letter_they_provide: >-
+      A letter of collaboration through its partnerships office: creep-rupture and creep-fatigue testing of printed
+      coupons at stated temperatures, under a work-for-others agreement or a joint proposal.
+    likelihood: 3
+    likelihood_reason: Regional; national-lab letters go through its partnerships office and need a funded scope.
+    value: 4
+    value_reason: Owns the qualifying test (long-term creep) for the vane alloy.
+    confidence: partly verified
+    sources:
+      - https://www.osti.gov/biblio/1245056
+      - https://www.osti.gov/biblio/1168621
+    notes: >-
+      Its creep frames are busy with nuclear alloys, so a letter should name the number of tests and hours. The
+      same lab is the N2 row's test reactor.
+
+  - part_id: E2-cooled-vane
+    target: Hanwha Power Systems Americas (PSM)
+    short_name: PSM (Hanwha), printed row-1 vanes
+    unit_or_program: >-
+      GTOP7 and FlameTOP upgrades for 501F (SGT6-5000F) units, with printed row-1 vanes in a proprietary alloy
+    location: Jupiter, FL
+    region: national
+    target_type: turbine-aftermarket
+    relation_to_part: >-
+      makes the anchor family for the US fleet: PSM redesigned the 501F row-1 vane for printing, and its vanes have
+      run more than 25,000 hours in the fleet-leading unit and are installed in over 13 machines (CCJ, 2024; EPRI
+      2025 conference). It printed hot-section vanes with EOS and published ABD-900AM creep data with EPRI and
+      Alloyed.
+    role_to_approach: Head of additive manufacturing engineering
+    public_speaker: >-
+      Gregory Vogel, Power Systems Manufacturing (talk "From Powder to Power: Advancing Gas Turbines with 3D
+      Printing", EPRI 2025 conference)
+    public_speaker_source: https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html
+    email_hook: >-
+      Your printed row-1 vanes passed a full interval; we are building alloy screening that could feed your next
+      vane alloy.
+    gain: >-
+      Faster screening of vane alloys and process windows from small powder lots, and a lab near the units it
+      services in Colorado.
+    letter_they_provide: >-
+      A letter of support: the vane alloy requirements it can release, review of coupon results, and possibly
+      printed reference coupons for comparison.
+    likelihood: 3
+    likelihood_reason: Publishes its AM work with outside partners (EPRI, ORNL, Alloyed); needs an introduction.
+    value: 5
+    value_reason: Designs and sells printed row-1 vanes, the anchor family.
+    confidence: verified
+    sources:
+      - https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html
+      - https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/
+      - https://www.psm.com/psm-partners-with-eos/
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
+    notes: >-
+      Its FlameSheet combustor also runs hydrogen blends (up to 60 % at baseload in one unit), which could make it
+      an E1 target as well.
+
+  - part_id: E2-cooled-vane
+    target: Electric Power Research Institute (EPRI)
+    short_name: EPRI (materials for gas turbines)
+    unit_or_program: >-
+      Materials and repair research for gas-turbine hot sections, including the long-term creep study of the
+      printed superalloy ABD-900AM
+    location: Charlotte, NC
+    region: national
+    target_type: industry-consortium
+    relation_to_part: >-
+      owns the long-term data: EPRI led studies of the printed superalloy ABD-900AM with more than 67,000 hours of
+      creep data, with Alloyed and PSM (EPRI 2025 conference), and co-authored the paper on printed row-1 vanes
+      in service (GT2023-102648).
+    role_to_approach: Program manager for gas-turbine materials and additive manufacturing
+    public_speaker: >-
+      Alex Bridges and John Shingledecker, EPRI (talk on industry adoption of ABD-900AM, EPRI 2025 conference)
+    public_speaker_source: https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html
+    email_hook: >-
+      Your 67,000 hours of creep data on ABD-900AM set the bar for a printed vane alloy; we want to screen the next
+      ones faster.
+    gain: >-
+      A screening step ahead of its long creep campaigns, and data its members can use.
+    letter_they_provide: >-
+      A letter of support: the creep and oxidation test matrix a printed vane alloy should pass, review of results,
+      and a route to its member utilities.
+    likelihood: 4
+    likelihood_reason: Joins outside research on printed power-plant parts; no regional link.
+    value: 4
+    value_reason: Owns the qualifying data and convenes the utilities that buy vanes.
+    confidence: verified
+    sources:
+      - https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html
+      - https://doi.org/10.1115/GT2023-102648
+    notes: >-
+      EPRI is a nonprofit funded by its utility members, so this row uses the consortium e-mail draft. Ask also
+      about its nuclear fuel work for N1.
+
+  - part_id: E2-cooled-vane
+    target: Siemens Energy
+    originator: true
+    short_name: Siemens Energy (printed SGT-800 vanes)
+    unit_or_program: >-
+      Printed SGT-800 row-1 vanes, heat shields and row-2 vanes (engine-validated at Finspång), and a printed V64.3
+      row-1 vane with in-wall cooling in service since 2021
+    location: Finspång, Sweden; Orlando, FL (US)
+    region: national
+    target_type: gas-turbine-oem
+    relation_to_part: >-
+      made the anchor's stand-in: Siemens Energy validated printed SGT-800 row-1 vanes in a full-load engine test
+      at Finspång in June 2021 (GT2023-103771) and has run a printed V64.3 row-1 vane with in-wall cooling, using
+      25 % less cooling air, since August 2021 (RAPID + TCT 2025).
+    role_to_approach: Head of hot-gas-path additive manufacturing
+    email_hook: >-
+      Your printed SGT-800 vane is the public reference for our vane work, so a letter from you would carry the
+      most weight.
+    gain: >-
+      Independent alloy screening on vane alloys, and data on fine cooling features from small lots.
+    letter_they_provide: >-
+      A letter of support: the vane requirements it can release and review of results; no drawings expected.
+    likelihood: 2
+    likelihood_reason: A large OEM that prints its own vanes; corporate approval needed; no regional link.
+    value: 5
+    value_reason: Designs and prints the anchor part.
+    confidence: verified
+    sources:
+      - https://doi.org/10.1115/GT2023-103771
+      - https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/siemens-sgt-800-am-vane-1
+    notes: Its burner work is in the E1 row.
+
+  - part_id: E2-cooled-vane
+    target: Vistra
+    short_name: Vistra (Ontelaunee, fleet leader for printed vanes)
+    unit_or_program: >-
+      Ontelaunee Energy Center, the 501F plant where PSM's printed GTOP7 row-1 vanes ran past 25,000 hours
+    location: Irving, TX (headquarters); Ontelaunee, PA (plant)
+    region: national
+    target_type: plant-owner
+    relation_to_part: >-
+      runs the fleet-leading printed vanes: the EPRI, Alloyed and ORNL paper on printed superalloys for gas
+      turbines (GT2023-102648) reports PSM's printed GTOP7 row-1 vanes at Ontelaunee, past 25,000 hours with a
+      10 MW gain per unit, per the energy catalog.
+    role_to_approach: Fleet gas-turbine engineering lead
+    email_hook: >-
+      Your Ontelaunee units have the longest record with printed row-1 vanes in the US; we want to make the next
+      alloy easier to accept.
+    gain: >-
+      Independent data on printed vane alloys before the next upgrade decision.
+    letter_they_provide: >-
+      A statement of need: what inspection found, the interval it wants, and access to retired vane segments.
+    likelihood: 3
+    likelihood_reason: Already worked with EPRI and PSM on printed vanes; no regional link.
+    value: 4
+    value_reason: Buys and runs printed row-1 vanes.
+    confidence: partly verified
+    sources:
+      - https://doi.org/10.1115/GT2023-102648
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
+    notes: The paper was not read here; the details are from the energy catalog's reading.
 
   # ---------------------------------------------------------------- N2-irradiation-capsule
   - part_id: N2-irradiation-capsule
@@ -721,6 +1439,115 @@ targets:
       The INL document was read through a search summary. Kairos's irradiation work is led from Alameda; the
       region is the Albuquerque campus.
 
+  - part_id: N2-irradiation-capsule
+    target: Oak Ridge National Laboratory
+    originator: true
+    national_lab: true
+    short_name: Oak Ridge National Laboratory (HFIR and printed capsules)
+    unit_or_program: >-
+      High Flux Isotope Reactor irradiation experiments, and the AMMT work package on components printed from 316
+      stainless steel (printed HFIR rabbit capsules, and printed capsules and liners for INL's ATR)
+    location: Oak Ridge, TN
+    region: national
+    target_type: gov-lab
+    relation_to_part: >-
+      made the anchor's stand-in: ORNL printed 316H HFIR rabbit capsule housings, irradiated two to about 1 and 2
+      dpa and removed them intact (ORNL/TM-2025/3953), qualified a printed pressure-limiting capsule for HFIR
+      (ORNL/TM-2025/4179), and in FY26 printed radiolysis and corrosion capsules and ATR corrosion liners for INL
+      (ORNL/TM-2026/4722).
+    role_to_approach: Group leader for irradiation experiment design at HFIR (role only; national laboratory)
+    email_hook: >-
+      Your printed HFIR capsules are the public reference for our capsule work; we want to print the same class of
+      part on a small machine and compare.
+    gain: >-
+      A second, small-lot source of printed capsule parts and alloy data for its qualification framework.
+    letter_they_provide: >-
+      A letter of collaboration through its partnerships office: the capsule acceptance tests it used (burst,
+      dimensional, weld), review of FT-1 prints, and a path to an HFIR or NSUF irradiation.
+    likelihood: 3
+    likelihood_reason: National lab; letters go through its partnerships office and need a defined scope.
+    value: 5
+    value_reason: Designed, printed and qualified the anchor part.
+    confidence: verified
+    sources:
+      - https://www.osti.gov/biblio/2588255
+      - https://www.osti.gov/biblio/3002136
+      - https://www.osti.gov/biblio/3413706
+      - https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing
+    notes: Staff are not named (national laboratory). The AMMT row covers the program that funds this work.
+
+  - part_id: N2-irradiation-capsule
+    target: MIT Nuclear Reactor Laboratory
+    short_name: MIT Nuclear Reactor Laboratory (MITR in-core capsules)
+    unit_or_program: >-
+      MIT Reactor (MITR) in-core irradiation facilities and sealed capsules; an NSUF partner facility
+    location: Cambridge, MA
+    region: national
+    target_type: test-reactor
+    sector: university
+    relation_to_part: >-
+      irradiates capsules for outside users: MITR holds up to three in-core facilities with fluxes comparable to a
+      commercial light-water reactor, accepts sealed capsules, runs in-core loops at LWR conditions, and is an NSUF
+      partner facility; its NSUF-funded experiments include an advanced-manufacturing fuel irradiation. Westinghouse
+      lists MIT irradiation in its AMBN qualification.
+    role_to_approach: Director of reactor experiments or of the irradiation program
+    email_hook: >-
+      Your in-core facilities take sealed capsules from outside users; we want to propose printed capsule bodies,
+      starting with a dummy-load test.
+    gain: >-
+      A new class of printed capsule hardware to test, and an NSUF or NEUP proposal partner.
+    letter_they_provide: >-
+      A letter of collaboration: the capsule envelope, materials and safety-review requirements for MITR, and a slot
+      in a joint NSUF proposal.
+    likelihood: 3
+    likelihood_reason: A university reactor that takes outside users through NSUF; no regional link.
+    value: 4
+    value_reason: Owns an irradiation route that qualifies capsule hardware.
+    confidence: verified
+    sources:
+      - https://nrl.mit.edu/facilities/in-core
+      - https://nsuf.inl.gov/Home/FacilityLayer/668
+      - https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf
+    notes: >-
+      University reactor staff are not national-lab staff, but no public speaker on printed capsules was found, so
+      none is named.
+
+  - part_id: N2-irradiation-capsule
+    target: DOE Office of Nuclear Energy, AMMT program
+    national_lab: true
+    short_name: DOE-NE Advanced Materials and Manufacturing Technologies (AMMT)
+    unit_or_program: >-
+      Advanced Materials and Manufacturing Technologies program: qualification of LPBF 316H for ASME Section III
+      Division 5 and printed components for irradiation
+    location: Washington, DC (program run across national laboratories)
+    region: national
+    target_type: research-program
+    relation_to_part: >-
+      funds the anchor and its qualification route: AMMT paid for ORNL's printed HFIR capsules and is building the
+      ASME Section III Division 5 code case for LPBF 316H, with an updated qualification plan (OSTI 2440434) and
+      process-window work (OSTI 3002938).
+    role_to_approach: AMMT national technical director's office (role only; staff are at national laboratories)
+    outreach: 10
+    email_hook: >-
+      AMMT's qualification framework for printed 316H is meant to carry over to other materials; we want to test
+      that with small-lot alloy data.
+    gain: >-
+      University and small-lot data that test whether its qualification framework transfers to other machines.
+    letter_they_provide: >-
+      A letter of support naming the program's interest, and access to its open data and test methods; funding
+      only through a competitive call.
+    likelihood: 3
+    likelihood_reason: A federal program; it rarely writes letters outside its calls, but its labs do collaborate.
+    value: 4
+    value_reason: Owns the qualification route (the code case) the capsule depends on.
+    confidence: verified
+    sources:
+      - https://www.osti.gov/biblio/2440434
+      - https://www.osti.gov/biblio/3002938
+    notes: >-
+      A DOE program office cannot endorse a proposal outside its own calls; treat this as a route to the labs and
+      to NEUP topics more than a letter.
+
   # ---------------------------------------------------------------- I3-patient-specific
   - part_id: I3-patient-specific
     target: Paragon 28 (Zimmer Biomet)
@@ -765,7 +1592,9 @@ targets:
     relation_to_part: >-
       makes patient-specific devices: its Littleton site plans surgeries and prints patient-specific devices,
       including FDA-cleared titanium surgical guides (2020), the VSP PEEK cranial implant (2024) and a titanium
-      palatal splint (K261826), and it supported Walter Reed's printed titanium cranial plate (K253116, 2026).
+      palatal splint (K261826, June 2026, a change from a polymer splint), and it assisted Walter Reed with the
+      regulatory process, process control and design optimization for its printed titanium cranial plate
+      (K253116, 2026).
     role_to_approach: Head of VSP (virtual surgical planning) operations or of healthcare R&D
     email_hook: >-
       Your Littleton team plans and prints patient-specific devices one case at a time, the same lot-of-one problem
@@ -784,8 +1613,198 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf
       - https://3dprint.com/308737/3d-systems-brings-3d-printed-vsp-peek-cranial-implant-to-the-u-s-with-fda-clearance/
       - https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/
+      - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
+    notes: K261826's summary does not state how the titanium splint is made.
+
+  - part_id: I3-patient-specific
+    target: US Army 3D Medical Applications Center (Walter Reed)
+    short_name: Walter Reed 3D Medical Applications Center
+    unit_or_program: >-
+      3D MAC Titanium Cranial Plate System (K253116, June 2026), printed in-house at Walter Reed National Military
+      Medical Center
+    location: Bethesda, MD
+    region: national
+    target_type: military-medical
+    relation_to_part: >-
+      prints patient-specific titanium implants at the point of care: K253116 cleared the 3D MAC's cranial plate,
+      made on an electron-beam powder-bed printer from Ti-6Al-4V (ASTM F2924) and designed per patient from CT,
+      the first clearance of its kind for a point-of-care institution. DHA plans to extend it to other military
+      and VA facilities as design hubs.
+    role_to_approach: Director of services, 3D Medical Applications Center
+    public_speaker: >-
+      Peter Liacouras, director of services, Walter Reed 3D Medical Applications Center (DHA article, July 2026)
+    public_speaker_source: https://dha.mil/News/2026/07/20/14/46/A-perfect-fit
+    email_hook: >-
+      Your cranial plate is the first point-of-care clearance for a printed implant; we are building the per-part
+      checks that let more sites do the same.
+    gain: >-
+      Per-part checks from in-process data and laser powder-bed process data for its planned design hubs.
+    letter_they_provide: >-
+      A letter of collaboration, as far as federal rules allow: a de-identified test geometry, the acceptance
+      checks it uses, and interest in a joint study; no endorsement.
+    likelihood: 2
+    likelihood_reason: >-
+      A federal medical center, bound by federal ethics rules on endorsements; collaboration needs an agreement.
+    value: 4
+    value_reason: Makes patient-specific printed titanium implants, the anchor class, in-house.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253116.pdf
       - https://dha.mil/News/2026/07/20/14/46/A-perfect-fit
-    notes: K261826 was found through a search; its device name (VSP System, titanium palatal splint) was not read in the PDF.
+      - https://3dprint.com/329638/walter-reed-to-make-point-of-care-medical-devices/
+    notes: >-
+      The issue lists it among the regional starting points, but it is in Maryland. Its printer is electron-beam
+      powder-bed fusion, not laser, so FT-1 data would be a comparison, not a drop-in process.
+
+  - part_id: I3-patient-specific
+    target: KLS Martin L.P.
+    originator: true
+    short_name: KLS Martin (Individual Patient Solutions)
+    unit_or_program: >-
+      Individual Patient Solutions (IPS) patient-specific titanium plates: mandible (K163579, 2017), forearm
+      (K250865, 2025) and distraction footplates
+    location: Jacksonville, FL (US); Tuttlingen, Germany
+    region: national
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      makes the anchor's stand-in: the IPS mandibular implants are designed per patient and made by additive
+      manufacturing (laser sintering) or machining from CP titanium or Ti-6Al-4V (K163579), and the IPS line has
+      grown to forearm plates (K250865) and distraction footplates (K220050).
+    role_to_approach: Head of IPS engineering in the US
+    email_hook: >-
+      Your IPS mandible plate is the public reference for our patient-specific work, so a letter from you would
+      mean the most.
+    gain: >-
+      Per-part design-envelope checks from in-process data and titanium process data from small lots.
+    letter_they_provide: >-
+      A letter of support: the design-envelope limits it can release and review of FT-1 plate prints; no drawings.
+    likelihood: 2
+    likelihood_reason: A large maker; corporate approval needed; no regional link.
+    value: 5
+    value_reason: Designs and makes the anchor part.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163579.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf25/K250865.pdf
+    notes: Where IPS plates are printed was not stated in the summaries read.
+
+  - part_id: I3-patient-specific
+    target: MedCAD
+    short_name: MedCAD (AccuPlate 3DTi)
+    unit_or_program: >-
+      AccuPlate 3DTi patient-specific plating system (K230398, 2023) and AccuPlan and AccuStride titanium guides
+    location: Dallas, TX
+    region: national
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      sells printed patient-specific titanium plates: AccuPlate 3DTi is printed Ti-6Al-4V ELI, cleared in 2023 with
+      the KLS Martin IPS system as its primary predicate; MedCAD also clears printed titanium cutting and drilling
+      guides (2023 to 2025).
+    role_to_approach: Head of engineering or quality
+    email_hook: >-
+      AccuPlate 3DTi uses the IPS plate as its predicate, the same reference we print; per-case checks are where we
+      can help.
+    gain: >-
+      Per-part envelope checks from in-process data, and titanium process data from small lots.
+    letter_they_provide: >-
+      A letter of intent: its design envelope, the per-case inspection it uses, de-identified test geometries, and
+      a statement that it would evaluate plates from the lab's process.
+    likelihood: 3
+    likelihood_reason: A smaller maker; would need an introduction; no regional link.
+    value: 5
+    value_reason: Sells printed patient-specific titanium plates, the anchor class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230398.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223024.pdf
+    notes: Who prints its plates was not stated.
+
+  - part_id: I3-patient-specific
+    target: Materialise
+    short_name: Materialise (TruMatch CMF titanium)
+    unit_or_program: >-
+      TruMatch CMF titanium printed implants, guides and splints (K173039, 2018, and later clearances)
+    location: Plymouth, MI (US); Leuven, Belgium
+    region: national
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      prints patient-specific titanium implants: TruMatch CMF titanium plates and mesh are printed in commercially
+      pure titanium (K173039), with titanium guides and splints cleared later (K253308, K260913).
+    role_to_approach: Head of medical engineering in the US
+    email_hook: >-
+      TruMatch plates are printed one case at a time; per-case checks from in-process data are what we are building.
+    gain: >-
+      Research data on per-case checks and CP titanium process windows.
+    letter_they_provide: >-
+      A letter of support: review of results and the inspection criteria it can share.
+    likelihood: 2
+    likelihood_reason: A large printing company that may see the lab as a competitor; no regional link.
+    value: 5
+    value_reason: Makes printed patient-specific titanium implants, the anchor class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K173039.pdf
+    notes: Its surgical-planning software may be an easier opening than printing.
+
+  - part_id: I3-patient-specific
+    target: restor3d
+    short_name: restor3d (patient-specific printed implants)
+    unit_or_program: >-
+      Patient-specific printed implants: Total Talus Replacement (HDE H230003, 2023) and patient-specific glenoid
+      baseplates (2026)
+    location: Durham, NC
+    region: national
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      prints patient-specific implants in-house: its Total Talus Replacement is laser powder-bed fused
+      cobalt-chromium under a humanitarian device exemption (H230003), and its reverse shoulder system adds
+      patient-specific printed titanium baseplates (2026).
+    role_to_approach: Head of manufacturing engineering
+    email_hook: >-
+      You print patient-specific implants in-house, so per-part checks from in-process data save you inspection
+      time on every case.
+    gain: >-
+      Research data on per-part checks and alloy process windows.
+    letter_they_provide: >-
+      A letter of support: review of results and the per-part inspection it uses.
+    likelihood: 2
+    likelihood_reason: A maker with its own printing that may see the lab as a competitor; no regional link.
+    value: 5
+    value_reason: Makes printed patient-specific implants, the anchor class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H230003
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/restor3d-total-talus-replacement/
+    notes: Its talus is cobalt-chromium, outside FT-1's first two powders.
+
+  - part_id: I3-patient-specific
+    target: Carlsmed
+    short_name: Carlsmed (aprevo personalized cages)
+    unit_or_program: aprevo personalized interbody fusion devices, printed Ti-6Al-4V ELI (K202034, 2020, and later)
+    location: Carlsbad, CA
+    region: national
+    target_type: patient-specific-device-maker
+    relation_to_part: >-
+      sells patient-specific printed cages: aprevo cages are designed for each patient and printed in Ti-6Al-4V
+      ELI (ASTM F3001), with clearances from 2020 to 2026; this is where I1 (cages) and I3 (patient-specific) meet.
+    role_to_approach: Head of manufacturing or R&D
+    email_hook: >-
+      aprevo cages are printed one patient at a time, so per-case checks from in-process data fit your process
+      directly.
+    gain: >-
+      Per-case checks from in-process data, and titanium lattice data from small lots.
+    letter_they_provide: >-
+      A letter of intent: its design envelope, the per-case inspection it uses, and a statement that it would
+      evaluate the method.
+    likelihood: 3
+    likelihood_reason: A growing maker; would need an introduction; no regional link.
+    value: 5
+    value_reason: Sells patient-specific printed titanium implants, the anchor class.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf
+      - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/carlsmed-aprevo-personalized-interbody/
+    notes: Who prints aprevo was not confirmed here.
 
   # ---------------------------------------------------------------- N1-debris-filter
   - part_id: N1-debris-filter
@@ -865,3 +1884,167 @@ targets:
     notes: >-
       Its rod-bundle work was natural convection at low speed; a filter test at reactor-like flow rates would need
       a new rig, which the letter can propose.
+
+  - part_id: N1-debris-filter
+    target: Westinghouse Electric Company
+    originator: true
+    short_name: Westinghouse (AMBN)
+    unit_or_program: >-
+      Additively Manufactured Bottom Nozzle (AMBN), Alloy 718, for PWR fuel; fuel design and the Columbia, South
+      Carolina fuel plant
+    location: Cranberry Township, PA (headquarters); Columbia, SC (fuel plant)
+    region: national
+    target_type: fuel-vendor
+    relation_to_part: >-
+      makes the anchor's stand-in: the AMBN is a printed Alloy 718 bottom nozzle with a dual-mesh filter that raised
+      debris resistance from 65 % to 96 % in its tests; four lead test assemblies went into Farley in early 2024,
+      eight lead use assemblies are in two US plants, post-irradiation examination passed in fall 2025, and region
+      reloads are targeted for 2028. It also makes Palo Verde's fuel.
+    role_to_approach: Head of fuel product engineering for PWR bottom nozzles
+    email_hook: >-
+      AMBN is the public reference for our filter work, and you make Palo Verde's fuel, the region's only buyer of
+      bottom nozzles.
+    gain: >-
+      Screening data on strut sizes and alloys (including low-cobalt 718) for later filter designs, outside its
+      production qualification.
+    letter_they_provide: >-
+      A letter of support: the strut-size range and alloys it would want screened, debris-capture test criteria
+      it can release, and review of results; no drawings.
+    likelihood: 2
+    likelihood_reason: A large vendor; corporate approval needed; no regional link.
+    value: 5
+    value_reason: Designs and sells the anchor part.
+    confidence: verified
+    sources:
+      - https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf
+      - https://info.westinghousenuclear.com/news/westinghouses-additive-manufacturing-innovation-improves-safety-and-efficiency-in-operating-nuclear-reactors
+      - https://world-nuclear-news.org/articles/fuel-assemblies-with-3d-printed-bottom-nozzles-tes
+    notes: >-
+      Ask with APS: a letter that ties the AMBN's successor alloys to Palo Verde reloads is the strongest regional
+      case.
+
+  - part_id: N1-debris-filter
+    target: Framatome
+    short_name: Framatome (printed fuel components)
+    unit_or_program: >-
+      Printed fuel-assembly components: anti-debris filters at Ringhals 4 (2024), an upper tie-plate grid at
+      Forsmark 3 (2022), channel fasteners at Browns Ferry 2 (2021); US fuel plant in Richland, Washington
+    location: Lynchburg, VA (US headquarters); Richland, WA (fuel plant)
+    region: national
+    target_type: fuel-vendor
+    relation_to_part: >-
+      prints debris filters: Framatome installed printed anti-debris filters in four Ringhals 4 fuel assemblies
+      from September 2024, holds a US patent on a graded printed debris filter (US 12,412,673, 2025), and with
+      ORNL and TVA put the first printed safety-related fuel parts into a US reactor (Browns Ferry, 2021). APS
+      asked the NRC to license Framatome fuel for Palo Verde.
+    role_to_approach: Head of fuel design or of additive manufacturing for fuel components, US
+    email_hook: >-
+      Your printed anti-debris filters are in Ringhals 4, and Palo Verde has asked to license your fuel; we want to
+      screen filter alloys near that plant.
+    gain: >-
+      Screening data on strut sizes and alloys for printed filters, and a regional partner if it supplies Palo
+      Verde.
+    letter_they_provide: >-
+      A letter of support: filter requirements it can release, debris-capture criteria, and review of results.
+    likelihood: 2
+    likelihood_reason: A large vendor; corporate approval needed; no regional link.
+    value: 5
+    value_reason: Designs and prints debris filters for fuel assemblies.
+    confidence: verified
+    sources:
+      - https://neimagazine.com/?p=92290
+      - https://patents.google.com/patent/US12412673B2/en
+      - https://www.ornl.gov/?p=43479
+      - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
+    notes: Its Richland plant is the nearest fuel plant to the Intermountain West.
+
+  - part_id: N1-debris-filter
+    target: NovaTech
+    outreach: 8
+    short_name: NovaTech (printed nozzles and tie plates)
+    unit_or_program: >-
+      DOE Advanced Methods for Manufacturing projects: printed PWR bottom nozzles and BWR lower tie plates, with
+      flow loops for debris and pressure-drop tests
+    location: Lynchburg, VA
+    region: national
+    target_type: flow-test-lab
+    sector: commercial
+    relation_to_part: >-
+      designed and tested printed filters: with DOE funding NovaTech printed 5 x 5 bottom-nozzle prototypes in
+      Inconel 718 and tested them for debris capture and pressure drop (2016 to 2019), and printed BWR lower tie
+      plates and tested them in 150 gpm and 2,000 gpm flow loops (2019 to 2020).
+    role_to_approach: Program manager for the DOE printed fuel-component projects
+    email_hook: >-
+      Your flow loops measured debris capture on printed nozzles; we can print strut variants for you to test.
+    gain: >-
+      More printed test articles with known strut sizes and alloys, and a partner for its next DOE or SBIR award.
+    letter_they_provide: >-
+      A letter of collaboration: debris-capture and pressure-drop tests on printed filter strips in its loops,
+      and the test procedure.
+    likelihood: 4
+    likelihood_reason: A small firm that works with partners on DOE awards for this exact part.
+    value: 4
+    value_reason: Owns the flow-loop tests the filter needs and has designed printed filters.
+    confidence: verified
+    sources:
+      - https://www.energy.gov/sites/prod/files/2020/05/f74/ne-3D-printing-fuel-assembly-042320.pdf
+      - https://www.energy.gov/sites/default/files/2020/05/f74/ne-additituve-manufacturing-bwr-042320.pdf
+    notes: Its slides also planned HFIR irradiation of specimens, which ties to N2.
+
+  - part_id: N1-debris-filter
+    target: Southern Nuclear
+    short_name: Southern Nuclear (Farley)
+    unit_or_program: Joseph M. Farley Nuclear Plant, where the first AMBN lead test assemblies were loaded in 2024
+    location: Birmingham, AL (headquarters); Dothan, AL (plant)
+    region: national
+    target_type: nuclear-utility
+    relation_to_part: >-
+      runs the first printed bottom nozzles: four AMBN lead test assemblies went into Farley in early 2024
+      (Westinghouse; World Nuclear News).
+    role_to_approach: Fuel engineering manager for Farley
+    email_hook: >-
+      Farley was the first plant to run printed bottom nozzles, so your fuel team knows what evidence a utility
+      needs.
+    gain: >-
+      Independent filter data it can use when choosing fuel features at reload.
+    letter_they_provide: >-
+      A statement of need: what it would want from a finer or longer-lived filter, and how it judged the lead
+      assemblies.
+    likelihood: 3
+    likelihood_reason: Has already taken printed fuel parts; no regional link.
+    value: 4
+    value_reason: Buys bottom nozzles with every reload and already runs printed ones.
+    confidence: verified
+    sources:
+      - https://world-nuclear-news.org/articles/fuel-assemblies-with-3d-printed-bottom-nozzles-tes
+      - https://info.westinghousenuclear.com/news/westinghouses-additive-manufacturing-innovation-improves-safety-and-efficiency-in-operating-nuclear-reactors
+    notes: Farley is owned by Alabama Power and operated by Southern Nuclear.
+
+  - part_id: N1-debris-filter
+    target: Tennessee Valley Authority
+    short_name: TVA (Browns Ferry)
+    unit_or_program: >-
+      Browns Ferry Nuclear Plant, where four printed fuel-channel fasteners have been in Unit 2 since April 2021
+    location: Chattanooga, TN (headquarters); Athens, AL (plant)
+    region: national
+    target_type: nuclear-utility
+    relation_to_part: >-
+      runs printed fuel parts: with ORNL and Framatome, TVA loaded the first printed safety-related fuel components
+      (channel fasteners) into a commercial reactor, Browns Ferry 2, in 2021, for a planned six-year residence.
+    role_to_approach: Fuel engineering manager for Browns Ferry
+    email_hook: >-
+      Browns Ferry took the first printed safety-related fuel parts, so you know the acceptance path a printed
+      filter would follow.
+    gain: >-
+      Data for its next printed fuel feature, and a university partner for BWR filter work.
+    letter_they_provide: >-
+      A statement of need for BWR debris filtering, and lessons from the printed fasteners as far as releasable.
+    likelihood: 2
+    likelihood_reason: A federal corporation, careful about letters; no regional link.
+    value: 3
+    value_reason: A credible user of printed fuel parts, but not of debris filters yet.
+    confidence: verified
+    sources:
+      - https://www.ornl.gov/?p=43479
+      - https://world-nuclear-news.org/articles/3d-printed-components-in-service-at-tva-reactor
+    notes: BWR lower tie plates carry the debris filter there; NovaTech's printed tie plates are the closest work.
