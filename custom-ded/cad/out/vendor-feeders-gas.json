@@ -1,0 +1,188 @@
+[
+ [
+  "Adafruit 4538 NAU7802 Rev C STEP (Adafruit_CAD_Parts at 0be074c1)",
+  "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/0be074c1c4855bdb660f1d18809d5897756d6f3c/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step",
+  {
+   "4538_NAU7802_Rev_C.step": "4ed18913702f1db5e1ec20fcfe7f8f4008ddfa6c002ec3c573c8d59ff26b04bf"
+  },
+  "Read 2026-12-17 04:10Z. Measured: board 25.40 x 22.86 x 1.57 mm, 4 x 2.5 mm holes on 20.32 x 17.78 mm, terminal block top 10.12 mm."
+ ],
+ [
+  "Pololu Tic stepper controller STEP models (zip)",
+  "https://www.pololu.com/file/0J1746/tic-stepper-motor-controller-models.zip",
+  {
+   "tic-stepper-motor-controller-models.zip": "b947e262efdbfd54aade07a69f7ab9ce9f4c173c814aad85d497f0c1038a03cf",
+   "tic-t500-usb-multi-interface-stepper-motor-controller.step": "da943d7a0375ab9eb311bb57738d238a8a083aefd0fe6f4446e195dd20eee66a"
+  },
+  "Read 2026-12-17 04:12Z. Measured: T500 board 38.10 x 28.04 mm, 2 x 2.18 mm holes at (5.08, 2.54) and (35.56, 24.13) mm."
+ ],
+ [
+  "Alicat BASIS 2 spec sheet DOC-SPECS-BASIS",
+  "https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf",
+  {
+   "DOC-SPECS-BASIS.pdf": "f3f11b4c949caf92b6952b8a6f5cc0b9b2ca4d6a325d4ea3b878c6db51d9a507"
+  },
+  "Read 2026-12-17 04:07Z. Alicat gives STEP files only on request through a form (not used)."
+ ],
+ [
+  "Alicat BASIS 2 manual with its specifications",
+  "https://documents.alicat.com/specifications/MANUAL+SPECS_BASIS2.pdf",
+  {
+   "MANUAL+SPECS_BASIS2.pdf": "f8ec4537221306cac68f851ef9a4dfb6886a75f6c8e6dcb6eef648e306c4c988"
+  },
+  "Read 2026-12-17 07:06Z and 08:31Z. P. 5 is the March 2024 revision (rev 16) of the spec sheet: the same bottom-view holes, but I is measured from the outlet end (13.1 mm on the 5-20 SLPM body, 38.1 mm on the 50 SLPM controller; the current sheet's J puts the same holes 13.1 and 39.2 mm from that end). P. 9: 'Use the (2) M3 threaded mounting holes on the bottom to mount the instrument to flat panels'."
+ ],
+ [
+  "ASCO 8262/8263 H-series catalog pages",
+  "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf",
+  {
+   "Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf": "7cf37c1ad2da9bfdfdb6ac9b1e9218c22ae6bbbd0309f00844f0260e03f17ceb"
+  },
+  "Read 2026-12-17 04:11Z. ASCO's own catalog pages, on a distributor's server."
+ ],
+ [
+  "Dwyer Rate-Master Bulletin F-43",
+  "https://assets.omega.com/manuals/RM-Series_manual.pdf",
+  {
+   "RM-Series_manual.pdf": "aeda55eef0c8d0424e7cc02f40f5c39281220842dbcfac501bfc3c76cfc988ba"
+  },
+  "Read 2026-12-17 04:13Z."
+ ],
+ [
+  "ESAB/Victor Gas Equipment section catalog 2023",
+  "https://cdn.shopify.com/s/files/1/2778/4524/files/Victor-ESAB_GasEquipment_Section_catalog-2023.pdf",
+  {
+   "Victor-ESAB_GasEquipment_Section_catalog-2023.pdf": "995765094981dcab81a7458d0f10182228afea9c8ac9419bf4c2fa914c416052"
+  },
+  "Read 2026-12-17 04:15Z. The front-view photo used for the gauge and port layout is Cyberweld's image of the GT350-30-580 (same body), sha256 920d88700c0e0398c1c2a5265c18f58efddbf1774269e77256ec580513731e8c."
+ ],
+ [
+  "SMC KQ2 one-touch fittings catalog",
+  "https://content2.smcetech.com/pdf/KQ2.pdf",
+  {
+   "SMC_KQ2.pdf": "4cfb36b27dc51a8f88b9660d24ac05184f4068e7b651363267f5d772960fe8e1"
+  },
+  "Read 2026-12-17 04:17Z."
+ ],
+ [
+  "SMC TU polyurethane tubing catalog",
+  "https://content2.smcetech.com/pdf/TU.pdf",
+  {
+   "SMC_TU.pdf": "29f83aec0dbd74168356851a4da6f546989b30b982b529f445f64db5a1a156ab"
+  },
+  "Read 2026-12-17 04:18Z."
+ ],
+ [
+  "TAL220B load cell data sheet (SparkFun)",
+  "https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf",
+  {
+   "TAL220B.pdf": "641b4150169e53e4e1fd33bc859d30ca371204243dc30b9987d6048ffd021181"
+  },
+  "Read 2026-12-17 04:07Z."
+ ],
+ [
+  "Pololu 2267 stepper data sheet",
+  "https://www.pololu.com/file/0J714/SY42STH38-1684A.pdf",
+  {
+   "SY42STH38-1684A.pdf": "0c0d8e87a3c910433468c3f66562952f9219169c345c478929999e25f3c8f94a"
+  },
+  "Read 2026-12-17 04:11Z."
+ ],
+ [
+  "Raycham RC-PGF-S maker's photo (class proxy for the NTO feeder)",
+  "https://www.raycham.com/uploadfile/thumb/0266e33d3f546cb5436a10798e657d97/580x580_auto.jpg",
+  {
+   "rc-pgf-s_580.jpg": "51bde29480aba33e27addc34d1a24ed327278da11783ce1cabdb53b8d47c71bd"
+  },
+  "Read 2026-12-17 04:09Z. Scaled at 2.01 mm/px from the published 100 cm height; the cabinet width checks at 351 mm against the published 35 cm."
+ ],
+ [
+  "NTO-family double-barrel disc feeder, photo on the brand reseller's page (Demark, 'Laser Cladding Powder Feeder' section of its NTO head page)",
+  "https://www.demarkchina.cn/uploads/28903/products/20241217113445717f4.jpg",
+  {
+   "20241217113445717f4.jpg": "cdffb66e7767f3c46b5b4ba83f0e9da3c458bb5724a0ed9a7394bac62c40b13c"
+  },
+  "Read 2026-12-17 06:57Z. White cabinet on four casters, a 7 in. class touch screen with a selector and green and red buttons, a rotameter on each side panel, and two clear tube hoppers on round disc housings. Scaled at about 1.45 mm/px from an assumed 200 mm screen bezel, checked against the buttons' 22 mm-type bezels (estimate): about 455 mm wide over the side rotameters and 0.83-0.9 m to the hopper caps; depth not visible. Not the H03 unit itself (hopper count and size unconfirmed), so the feeders stay D."
+ ],
+ [
+  "Oerlikon Metco Twin 150-LC data sheet DSE-0122.2",
+  "https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf?download=true",
+  {
+   "DSE-0122_Twin150-LC_EN.pdf": "f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c"
+  },
+  "Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc."
+ ],
+ [
+  "Guosheng-size two-tube powder feeder, photo on Demark's laser cladding powder conveyor page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html)",
+  "https://www.demarkchina.cn/uploads/202228903/laser-cladding-powder-conveyor55131633061.jpg",
+  {
+   "laser-cladding-powder-conveyor55131633061.jpg": "007d137138b6cfeaa732cbad41c2a6ae937b78757ba91b211e6fe3f695c915bc"
+  },
+  "Read 2026-12-17 08:41Z. The page gives 2 x 6 L tubes, 533 x 480 x 1617 mm and 75 kg, the numbers Guosheng gives for the same cabinet with one tube or two. The photo shows a gray cabinet with a red control panel, not the white NTO-family cabinet on Demark's NTO head page, so the feeders stay D. Used only in the fit table (out/feeders-gas.md)."
+ ],
+ [
+  "Dwyer RMC series STEP and RMA/RMB/RMC outline drawing (linked from the RMC-104-SSV page, https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-mountable/Series-RM/p/RMC-104-SSV)",
+  "https://assets.dwyeromega.com/0/technical-drawings/2485_RMC.STEP",
+  {
+   "2485_RMC.STEP": "42f7e984ae4155cdafed0385a4325dc7af1b5b12b85020a19857541274df0ea2",
+   "2484_RM_DD.pdf (https://assets.dwyeromega.com/0/technical-drawings/2484_RM_DD.pdf)": "1d496ad091fd379fefa4c15f4ad7aaff454695f3572a7d085b8bca43f902ce22"
+  },
+  "Read 2026-12-17 07:03Z. The STEP is one solid for the whole RMC series, without the valve; rmc_104() is built from its measured numbers and matches it to 0.1 % by volume (body, knob region excluded). The drawing gives the knob's position (D 25.40 mm, I 63.50 mm full open); it is not to scale, so the knob's diameters are scaled from it (C). The page states no CAD license and the drawing is marked Dwyer's property, so neither file is committed."
+ ],
+ [
+  "SMC KQ2 one-touch fittings catalog, July 2025 edition (linked from SMC USA's KQ2E page)",
+  "https://content2.smcetech.com/pdf/KQ2_New.pdf",
+  {
+   "KQ2_New.pdf": "73a6ebd83050b7c474a84a2368b353f8bb17da4f2f3675d4db87b76b73020719"
+  },
+  "Read 2026-12-17 07:07Z. Printed p. 128 (PDF p. 129): KQ2E06-00A/-00N, L 27.3 mm, M 13.3 mm, 28 g. SMC's CAD needs a login (SMC USA, SMC World), so not used."
+ ],
+ [
+  "HT Sensor catalog, December 2024 (TAL220B row)",
+  "http://www.htc-sensor.com/uploadfile/download/202412261734333660.pdf",
+  {
+   "202412261734333660.pdf": "e2a3487b0f71c8682ec0bc295e48bc13b4d99cdc126682372a77b0cff502c4f5"
+  },
+  "Read 2026-12-17 07:08Z. Agrees with the data sheet: 55 x 12.7 x 12.7 mm. No CAD from HT Sensor or SparkFun."
+ ],
+ [
+  "Alicat BASIS 2 operation manual rev 4",
+  "https://documents.alicat.com/manuals/DOC-MANUAL-BASIS2.pdf",
+  {
+   "DOC-MANUAL-BASIS2.pdf": "0f6b51bd13b98c2b4387b55a4c58aa19780db43371dbbb2d59123837e0b53c2e"
+  },
+  "Read 2026-12-17. P. 5: the flow body must be mounted horizontally, flow arrow parallel to the ground (why the MFCs sit on shelves); p. 6: 3/8 in. NPT ports on the 5-20 SLPM units."
+ ],
+ [
+  "Dwyer Rate-Master spec sheet",
+  "https://assets.omega.com/spec/RM-Series_spec.pdf",
+  {
+   "RM-Series_spec.pdf": "960bcd66c8713a41416733c189e15f4d97c3c114efc595d2624b66b7547ddbf8"
+  },
+  "Read 2026-12-17. RMC range chart (104: 40-400, 105: 60-600 SCFH air) and 1/2 in. female NPT connections."
+ ],
+ [
+  "NIST Chemistry WebBook, argon isotherm at 20 C, 1.01-6.01 bar (tab-separated data)",
+  "https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoTherm&Digits=5&PLow=1.01325&PHigh=6.01325&PInc=0.5&T=20&RefState=DEF&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fmol&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm",
+  {
+   "ar20.txt": "3756e5ff03031744cd3b4ac6cc84d40cb5053c9b07a434286c4a0d7baad53506"
+  },
+  "Read 2026-12-17 06:03Z. Density and viscosity for feeders_gas_flow (line speed, Reynolds, plumbing)."
+ ],
+ [
+  "Swagelok Valve Sizing Technical Bulletin MS-06-84 rev 4",
+  "https://www.swagelok.com/downloads/webcatalogs/EN/MS-06-84.pdf",
+  {
+   "MS-06-84.pdf": "78dd9398c3eb025f8fc3c7bcf11b91789c76b993599c054a53ffa864994919ae"
+  },
+  "Read 2026-12-17. Gas flow equation and N2 = 6950 (std L/min, bar, K) for the valve pressure drop."
+ ],
+ [
+  "ESAB G-series regulator manual 0056-3764 rev AB (G350, not the GT350)",
+  "https://ldgsesabwe.blob.core.windows.net/instructionmanuals/BrandsVictor/0056-3764_AB.pdf",
+  {
+   "0056-3764_AB.pdf": "ee02ed145f7760a056bfe3cedc31292b4b18aa30cb06a4ea888e38793d0a08ec"
+  },
+  "Read 2026-12-17 05:38Z. Fig. 7-2, the single-stage G350's basic dimensions: the nearest drawing found for the GT350, used only to check the outlet angle (45 deg). No GT350 drawing or CAD was found without a login."
+ ]
+]

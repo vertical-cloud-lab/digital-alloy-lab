@@ -6,11 +6,11 @@ Each bought part in `model.py` is graded like the desktop LPBF's `FIDELITY.md` f
 
 | Grade | Parts |
 |---|---|
-| A | 0 |
-| B | 12 |
-| C | 0 |
-| D | 58 |
-| M | 31 |
+| A | 3 |
+| B | 35 |
+| C | 1 |
+| D | 57 |
+| M | 58 |
 
 By the subsystems the brief names (goal: no D on the head, laser, stages, feeders):
 
@@ -19,7 +19,7 @@ By the subsystems the brief names (goal: no D on the head, laser, stages, feeder
 | head | 0 | 0 | 0 | 9 | 6 |
 | laser | 0 | 1 | 0 | 2 | 0 |
 | stages | 0 | 0 | 0 | 8 | 1 |
-| feeders | 0 | 0 | 0 | 11 | 1 |
+| feeders | 2 | 10 | 0 | 11 | 23 |
 
 **The goal is not met.** Only the laser is B. The head, the three ballscrew modules and the feeders are D because no part has been picked yet: the design notes give envelopes for them, and this run could not search for data sheets (the session's web-search budget was used up by the other workers; known URLs were fetched directly). The upgrade path is in the last column below.
 
@@ -53,28 +53,54 @@ The length is the catch. The carriage sits 102 mm from the body's motor end at t
 | QBH receiver | head | 4 | D | design P3 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | QBH connector on the fiber | head | 4 | D | design P2 (Ø32 x 110, estimate) | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Powder inlet barbs (4) | head | 4 | D | design P3 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
-| Powder distributor ring | feed | 5 | D | estimate (annular distributor) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Powder hoses, ring to jets (4) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Powder hose, plate gland to ring | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Plate gland (powder) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Plate gland elbow (powder) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder distributor ring | feed | 5 | D | estimate (annular distributor) | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder hoses, ring to jets (4) | feed | 5 | D | estimate | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder hose, plate gland to ring | feed | 5 | D | estimate | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Plate gland (powder) | feed | 5 | D | estimate | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Plate gland elbow (powder) | feed | 5 | D | estimate | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
 | Z carriage plate | motion | 4 | D | estimate | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
 | Z ballscrew module (200 mm stroke) | motion | 4 | D | design P4 (120 x 90 x 480, estimate) | get the drawing of the folded-motor FUYU FSL120-X (the inline FSL120 was read and does not fit, see the module check above), or pick another series with a STEP; then B or A |
 | Bellows lower flange | head | 4 | D | design P8 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
 | Fabric bellows (ID 220 / OD 300) | head | 4 | D | design P8 | pick the head and get its drawing or STEP (Precitec YC52 class and Chinese 4-jet heads publish drawings to buyers); then B or A |
-| Powder feeder 1 (disc, Ar carrier) | feed | 5 | D | design P7 (300 x 400 x 550, estimate) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Feeder 1 outlet hose | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Powder feeder 2 (disc, Ar carrier) | feed | 5 | D | design P7 (300 x 400 x 550, estimate) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Feeder 2 outlet hose | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Y mixer | feed | 5 | D | design P7 (Y mixer) | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
-| Main powder hose (mixer to head) | feed | 5 | D | estimate | PMLabs publishes no dimensions (design notes); ask for a drawing, or pick a feeder with one |
+| Powder feeder 1: cabinet on casters (touch screen, PLC; NTO class proxy) | feed | 5 | D | class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 1: disc housing and 3 L hopper (NTO class proxy) | feed | 5 | D | class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 1: powder outlet fitting | feed | 5 | D | class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 2: cabinet on casters (touch screen, PLC; NTO class proxy) | feed | 5 | D | class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 2: disc housing and 3 L hopper (NTO class proxy) | feed | 5 | D | class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 2: powder outlet fitting | feed | 5 | D | class proxy, not the NTO unit: Raycham RC-PGF-S maker's page (35 x 45 x 100 cm, 3 L hopper, 10 x 0.8 mm groove), https://www.raycham.com/index.php?c=show&id=57, read 2026-12-17, its stack scaled from the maker's photo at 2.01 mm/px. The NTO listing (BOM H03) was behind Alibaba's captcha from the runner and through the Pi on 2026-12-17; searched again 06:53-07:11Z: the unit is listed only on Alibaba (captcha on every route), and the NTO family's double-barrel cabinet on its reseller's page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/nto-laser-cladding-head-quenching-head.html) shows the look but no dimensions | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: load cell (TAL220B 5 kg, 55 x 12.7 x 12.7) | feed | 5 | B | HT Sensor TAL220B data sheet (55 x 12.7 x 12.7 mm, 2-M5 40 mm apart) via SparkFun SEN-14729, https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: load-cell amplifier (Adafruit 4538 NAU7802 Rev C) | feed | 5 | A | Adafruit's STEP of 4538 NAU7802 Rev C (adafruit/Adafruit_CAD_Parts at 0be074c1, measured: 25.40 x 22.86 mm, terminal block 10.1 mm tall), https://github.com/adafruit/Adafruit_CAD_Parts/tree/0be074c1c4855bdb660f1d18809d5897756d6f3c/4538%20NAU7802, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: stepper controller (Pololu Tic T500) | feed | 5 | A | Pololu's STEP of the Tic T500 (measured: 38.10 x 28.04 mm, 10.1 mm tall), https://www.pololu.com/file/0J1746/tic-stepper-motor-controller-models.zip, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: stepper (Pololu 2267, NEMA 17, 42 x 38) | feed | 5 | B | Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, https://www.pololu.com/product/2267, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: lid screws (6, ISO 4762 M5 x 16) | feed | 5 | B | ISO 4762 M5 socket head cap screw (head 8.5 x 5 mm, the standard's table: dk max 8.50, k max 5.00 at https://www.fasteners.eu/standards/ISO/4762/, read 2026-12-17 08:29Z) | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: powder loop (antistatic 6 x 4 PU) | feed | 5 | B | SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: carrier-gas loop (6 x 4 PU) | feed | 5 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder: motor leads (4 x AWG 26, slack) | feed | 5 | B | Pololu 2267 (SOYO SY42STH38-1684A) data sheet and dimension diagram: 42.3 x 42.3 x 38 mm, 285 g, https://www.pololu.com/product/2267, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 1 hose to the mixer (antistatic 6 x 4 PU) | feed | 5 | B | SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Powder feeder 2 hose to the mixer (antistatic 6 x 4 PU) | feed | 5 | B | SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Weighing feeder hose to the mixer (antistatic 6 x 4 PU) | feed | 5 | B | SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
+| Main powder hose (mixer to head, antistatic 6 x 4) | feed | 5 | B | SMC tubing catalog, Series TAU antistatic polyurethane (TAU0604: 6 x 4 mm, min. bend radius 15 mm), https://static.smc.eu/pdf/Tubing.pdf, read 2026-12-17 | NTO feeders (BOM H03): only the seller's outline drawing will do. The unit is listed only on Alibaba, behind a captcha from the runner and the Pi on every route tried (2026-12-17), and the NTO family's reseller page shows no dimensions. Asking the seller needs an Alibaba sign-in, so a person; or pick a feeder whose maker publishes its outline (fit table in out/feeders-gas.md; the nearest is one Guosheng-size two-tube cabinet, 533 x 480 x 1617 mm, sold by Guosheng and by Demark). Ring, plate gland and the hoses on the head: redraw with the head's real powder inlets (built in head_parts). The rest is A, B, C or M (issue 518) |
 | Cooling skid (HX, pump, 5 gal reservoir, filter, flow switches) | lower | 6 | D | design P14 (600 x 400 x 450) | outline from the chosen part's data sheet |
 | Brazed-plate heat exchanger (Duda B3-12A, 60 plates) | lower | 6 | B | design P20: Duda table 199 x 85 (40-plate 107 thick); 60-plate ~150 thick (estimate) | outline from the chosen part's data sheet |
 | Fiber laser 1 kW (Raycus RFL-C1000 single-module box) | laser | 6 | B | https://en.raycuslaser.com/products/3000w-single-module-cw-fiber-laser.html (single-module family 485 x 727 x 172 with handle, under 55 kg; via design P1 v2) | Raycus gives outline drawings in its user guide; a STEP would make it A |
 | Electrical cabinet | lower | 6 | D | design P12 (600 x 200 x 600) | outline from the chosen part's data sheet |
 | HEPA exhaust housing | lower | 6 | D | design P15 (250 x 250 x 350) | outline from the chosen part's data sheet |
 | Buck-boost transformer 208 -> 230 V, 1.5 kVA | lower | 6 | D | design P19 (200 x 150 x 250) | outline from the chosen part's data sheet |
-| Gas panel (outside right side) | lower | 6 | D | design P13 (400 x 120 x 400) | outline from the chosen part's data sheet |
+| Gas panel: two-stage argon regulator (Victor GT350-60-580 (0781-4264), on a CGA 580 pigtail) | gas | 6 | C | ESAB/Victor Gas Equipment catalog 2023 p. 2-38 (172.5 x 134.9 x 172.7 mm, 1.70 kg), https://cdn.shopify.com/s/files/1/2778/4524/files/Victor-ESAB_GasEquipment_Section_catalog-2023.pdf, read 2026-12-17; gauges, inlet and outlet scaled from Cyberweld's product photo at 0.151 mm/px from the maker's width (C) | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: solenoid valve, main (ASCO 8262H022 24/DC, NC) | gas | 6 | B | ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: solenoid valve, purge (ASCO 8262H022 24/DC, NC) | gas | 6 | B | ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: solenoid valve, carrier (ASCO 8262H022 24/DC, NC) | gas | 6 | B | ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: solenoid valve, shield (ASCO 8262H022 24/DC, NC) | gas | 6 | B | ASCO Series 8262/8263 H-series catalog pp. 31-34 (8262H022, construction ref 4: L 40, W 43, H 75, K 44), https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf, read 2026-12-17; mass from https://discreteautomation.emerson.com/product/asco-sku-8262h022dc24dcd | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: purge rotameter (Dwyer RMC-104-SSV, 40-400 SCFH) | gas | 6 | A | Dwyer's STEP of the RMC series (2485_RMC.STEP, one solid without the valve; measured: back 384.17 x 50.80 x 36.51 mm, cover 390.53 x 57.15 mm with R 5.08 corners, front face 50.01 mm deep at the inlet end rising 1.98 deg to 63.50 mm, 1/2 NPT ports in the back at 25.39 and 336.59 mm, blind 3/8-24 mounting holes), linked from the RMC-104-SSV page, https://assets.dwyeromega.com/0/technical-drawings/2485_RMC.STEP, read 2026-12-17 07:03Z; valve knob on the inlet axis, tip 100 mm from the back (G + I, outline drawing 2484_RM_DD, B), its diameters scaled from that drawing, which is not to scale (C) | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: MFC screws (8, ISO 4762 M3 x 8) | gas | 6 | B | ISO 4762 M3 socket head cap screw (head 5.5 x 3 mm, the standard's table: dk max 5.50, k max 3.00 at https://www.fasteners.eu/standards/ISO/4762/, read 2026-12-17 08:29Z); 8 mm long: 3 mm shelf and 5 mm into the MFC's 6 mm tapped hole | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: MFC, carrier 1 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C) | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: MFC, carrier 2 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C) | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: MFC, carrier 3 (Alicat BASIS BC-010L-N2V25A-00LV05) | gas | 6 | B | Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C) | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: MFC, shield (Alicat BASIS BC-050L-N2V25A-00FV18) | gas | 6 | B | Alicat BASIS 2 spec sheet DOC-SPECS-BASIS rev 19 Aug 2026 p. 3, https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf, read 2026-12-17; base holes from its bottom view (2x M3 x 0.5 tapped 6 mm deep, 2x 3.18 mm through, dimensions C to L, read 07:40Z); JST GH connector position scaled from the drawing (C) | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: bulkhead unions (6, SMC KQ2E06-00A) | gas | 6 | B | SMC KQ2 catalog, July 2025 edition, printed p. 128 (KQ2E06-00A: M14x1, hex 17, L 27.3 mm, M 13.3 mm, 28 g, panel hole 15 mm, panel up to 11 mm), https://content2.smcetech.com/pdf/KQ2_New.pdf, read 2026-12-17 07:07Z. It replaces the KQ2E06-00 (L 34.5 mm in the older catalog), discontinued in 5/2012 | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: carrier 2 line to Powder feeder 2 (6 x 4 PU) | gas | 6 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: carrier 1 line to Powder feeder 1 (6 x 4 PU) | gas | 6 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
+| Gas panel: carrier 3 (weighing feeder) line to Weighing feeder (6 x 4 PU) | gas | 6 | B | SMC Series TU (TU0604: 6 x 4 mm, min. bend radius 15 mm), https://content2.smcetech.com/pdf/TU.pdf, read 2026-12-17 | Victor GT350: a dimensioned drawing from ESAB would make it B (none without a login, searched again 2026-12-17: ESAB's Manual Finder and product pages). Alicat (request form), ASCO (Emerson sign-in) and SMC (login) give CAD only behind a form or a login, so those parts stay B |
 | O2 analyzer (outside right side) | lower | 6 | D | design P16 | outline from the chosen part's data sheet |
 | Exhaust hose 3/4 in. to HEPA | lower | 6 | D | design P15 says 1 in.; OD 27 is the most the 32 mm gap takes | outline from the chosen part's data sheet |
 | Exhaust elbow at the port | lower | 6 | D | estimate | outline from the chosen part's data sheet |
@@ -106,7 +132,7 @@ The length is the catch. The carriage sits 102 mm from the body's motor end at t
 
 ## Made parts (M)
 
-Frame posts (4), Frame rails, Chamber floor plate (10 mm steel), Chamber roof plate (6 mm steel), XY base plate, Heater plate 200 x 200 x 25 (steel), Substrate 150 x 150 x 12, Power-meter bracket, Test wall 60 x 10 x 40 (the build), Bellows top flange / head clamp plate, Head clamp block, Z arm (25 mm aluminum), Z column plate (10 mm steel), Z column gussets (2), Bellows seat collar (sunk 80 mm), Feeder shelf (side bracket), Drip tray, Laser shelf, Chamber left wall (3 mm), Chamber right wall (3 mm), Chamber back wall (3 mm), Chamber front plate with door opening, Front door (3 mm skin, 25 x 25 frame), Ar diffuser plenums (2), Lower-bay side and back skins, Lower-bay front doors (2), Hood over Z tower and fiber loop (1.5 mm), Fixed table 700 x 700 (steel), Heater plate (robot table), Substrate (robot table), Test wall (robot table).
+Frame posts (4), Frame rails, Chamber floor plate (10 mm steel), Chamber roof plate (6 mm steel), XY base plate, Heater plate 200 x 200 x 25 (steel), Substrate 150 x 150 x 12, Power-meter bracket, Test wall 60 x 10 x 40 (the build), Bellows top flange / head clamp plate, Head clamp block, Z arm (25 mm aluminum), Z column plate (10 mm steel), Z column gussets (2), Bellows seat collar (sunk 80 mm), Weighing feeder stand (welded steel table), Weighing feeder: isolation pad (10 mm neoprene), Weighing feeder: base plate, Weighing feeder: load-cell shim, Weighing feeder: overload stops (2, 1 mm under the module), Weighing feeder: electronics box (ABS), Weighing feeder: clip post (slack loops to the fixed lines), Weighing feeder: module plate (housing floor), Weighing feeder: load post (cell to module), Weighing feeder: grooved disc (stainless, 3.5 x 0.3 mm groove at R 32), Weighing feeder: housing (aluminum tube, 150 OD), Weighing feeder: lid with hopper collar, Weighing feeder: pressure port (1/8 NPT, for a transducer: pressure and buoyancy correction), Weighing feeder: hopper canister (176 mL, 15 deg cone, 316L), Weighing feeder: hopper cap (screw cap, sealed for transfer from the glovebox), Weighing feeder: suction pickup (PTFE), Weighing feeder: pickup tube (6 x 4 stainless), Weighing feeder: compression fittings (2, 6 mm tube, powder out and gas in), Weighing feeder: P-clips (2), Y mixer (5 into 1, machined aluminum), Y mixer fittings (6, compression, 6 mm) and 2 plugs, Y mixer bracket (on the right top rail), Main powder hose clamp (on the right top rail), Drip tray, Laser shelf, Gas panel: panel plate (3 mm aluminum), Gas panel: regulator bracket, Gas panel: MFC shelf 1, Gas panel: MFC shelf 2, Gas panel: standoffs (4, M6, 40 mm), Chamber left wall (3 mm), Chamber right wall (3 mm), Chamber back wall (3 mm), Chamber front plate with door opening, Front door (3 mm skin, 25 x 25 frame), Ar diffuser plenums (2), Lower-bay side and back skins, Lower-bay front doors (2), Hood over Z tower and fiber loop (1.5 mm), Fixed table 700 x 700 (steel), Heater plate (robot table), Substrate (robot table), Test wall (robot table).
 
 ## Vendor files fetched (not committed)
 
@@ -133,5 +159,191 @@ No login was used. Files are kept in `/tmp/vendor-cad/` on the runner only; re-f
   | wrist3.stl | `7038904dd03dfea56212191ac61d26746b379dbddfd517b905e13c01e1c12e6a` |
 
   Measured extents (mm): base 190 x 190 x 99; shoulder 153 x 171 x 176; upper arm 153 x 175 x 749; forearm 116 x 125 x 676; wrist 1 94 x 115 x 124; wrist 2 94 x 125 x 100; wrist 3 89 x 49 x 97. The model's capsule radii (base 95, shoulder 75, elbow 60, upper arm 55, forearm and wrists 45) are within 2-3 mm of the housings; the upper-arm and forearm tubes are thinner than the end housings, which the shoulder and elbow capsules cover.
+
+- **Adafruit 4538 NAU7802 Rev C STEP (Adafruit_CAD_Parts at 0be074c1).** https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/0be074c1c4855bdb660f1d18809d5897756d6f3c/4538%20NAU7802/4538%20NAU7802%20Rev%20C.step
+
+  | File | sha256 |
+  |---|---|
+  | 4538_NAU7802_Rev_C.step | `4ed18913702f1db5e1ec20fcfe7f8f4008ddfa6c002ec3c573c8d59ff26b04bf` |
+
+  Read 2026-12-17 04:10Z. Measured: board 25.40 x 22.86 x 1.57 mm, 4 x 2.5 mm holes on 20.32 x 17.78 mm, terminal block top 10.12 mm.
+
+- **Pololu Tic stepper controller STEP models (zip).** https://www.pololu.com/file/0J1746/tic-stepper-motor-controller-models.zip
+
+  | File | sha256 |
+  |---|---|
+  | tic-stepper-motor-controller-models.zip | `b947e262efdbfd54aade07a69f7ab9ce9f4c173c814aad85d497f0c1038a03cf` |
+  | tic-t500-usb-multi-interface-stepper-motor-controller.step | `da943d7a0375ab9eb311bb57738d238a8a083aefd0fe6f4446e195dd20eee66a` |
+
+  Read 2026-12-17 04:12Z. Measured: T500 board 38.10 x 28.04 mm, 2 x 2.18 mm holes at (5.08, 2.54) and (35.56, 24.13) mm.
+
+- **Alicat BASIS 2 spec sheet DOC-SPECS-BASIS.** https://documents.alicat.com/specifications/DOC-SPECS-BASIS.pdf
+
+  | File | sha256 |
+  |---|---|
+  | DOC-SPECS-BASIS.pdf | `f3f11b4c949caf92b6952b8a6f5cc0b9b2ca4d6a325d4ea3b878c6db51d9a507` |
+
+  Read 2026-12-17 04:07Z. Alicat gives STEP files only on request through a form (not used).
+
+- **Alicat BASIS 2 manual with its specifications.** https://documents.alicat.com/specifications/MANUAL+SPECS_BASIS2.pdf
+
+  | File | sha256 |
+  |---|---|
+  | MANUAL+SPECS_BASIS2.pdf | `f8ec4537221306cac68f851ef9a4dfb6886a75f6c8e6dcb6eef648e306c4c988` |
+
+  Read 2026-12-17 07:06Z and 08:31Z. P. 5 is the March 2024 revision (rev 16) of the spec sheet: the same bottom-view holes, but I is measured from the outlet end (13.1 mm on the 5-20 SLPM body, 38.1 mm on the 50 SLPM controller; the current sheet's J puts the same holes 13.1 and 39.2 mm from that end). P. 9: 'Use the (2) M3 threaded mounting holes on the bottom to mount the instrument to flat panels'.
+
+- **ASCO 8262/8263 H-series catalog pages.** https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf
+
+  | File | sha256 |
+  |---|---|
+  | Asco-RedHat-8262H202-240V-Submittal-Sheet.pdf | `7cf37c1ad2da9bfdfdb6ac9b1e9218c22ae6bbbd0309f00844f0260e03f17ceb` |
+
+  Read 2026-12-17 04:11Z. ASCO's own catalog pages, on a distributor's server.
+
+- **Dwyer Rate-Master Bulletin F-43.** https://assets.omega.com/manuals/RM-Series_manual.pdf
+
+  | File | sha256 |
+  |---|---|
+  | RM-Series_manual.pdf | `aeda55eef0c8d0424e7cc02f40f5c39281220842dbcfac501bfc3c76cfc988ba` |
+
+  Read 2026-12-17 04:13Z.
+
+- **ESAB/Victor Gas Equipment section catalog 2023.** https://cdn.shopify.com/s/files/1/2778/4524/files/Victor-ESAB_GasEquipment_Section_catalog-2023.pdf
+
+  | File | sha256 |
+  |---|---|
+  | Victor-ESAB_GasEquipment_Section_catalog-2023.pdf | `995765094981dcab81a7458d0f10182228afea9c8ac9419bf4c2fa914c416052` |
+
+  Read 2026-12-17 04:15Z. The front-view photo used for the gauge and port layout is Cyberweld's image of the GT350-30-580 (same body), sha256 920d88700c0e0398c1c2a5265c18f58efddbf1774269e77256ec580513731e8c.
+
+- **SMC KQ2 one-touch fittings catalog.** https://content2.smcetech.com/pdf/KQ2.pdf
+
+  | File | sha256 |
+  |---|---|
+  | SMC_KQ2.pdf | `4cfb36b27dc51a8f88b9660d24ac05184f4068e7b651363267f5d772960fe8e1` |
+
+  Read 2026-12-17 04:17Z.
+
+- **SMC TU polyurethane tubing catalog.** https://content2.smcetech.com/pdf/TU.pdf
+
+  | File | sha256 |
+  |---|---|
+  | SMC_TU.pdf | `29f83aec0dbd74168356851a4da6f546989b30b982b529f445f64db5a1a156ab` |
+
+  Read 2026-12-17 04:18Z.
+
+- **TAL220B load cell data sheet (SparkFun).** https://cdn.sparkfun.com/assets/e/5/f/5/6/TAL220B.pdf
+
+  | File | sha256 |
+  |---|---|
+  | TAL220B.pdf | `641b4150169e53e4e1fd33bc859d30ca371204243dc30b9987d6048ffd021181` |
+
+  Read 2026-12-17 04:07Z.
+
+- **Pololu 2267 stepper data sheet.** https://www.pololu.com/file/0J714/SY42STH38-1684A.pdf
+
+  | File | sha256 |
+  |---|---|
+  | SY42STH38-1684A.pdf | `0c0d8e87a3c910433468c3f66562952f9219169c345c478929999e25f3c8f94a` |
+
+  Read 2026-12-17 04:11Z.
+
+- **Raycham RC-PGF-S maker's photo (class proxy for the NTO feeder).** https://www.raycham.com/uploadfile/thumb/0266e33d3f546cb5436a10798e657d97/580x580_auto.jpg
+
+  | File | sha256 |
+  |---|---|
+  | rc-pgf-s_580.jpg | `51bde29480aba33e27addc34d1a24ed327278da11783ce1cabdb53b8d47c71bd` |
+
+  Read 2026-12-17 04:09Z. Scaled at 2.01 mm/px from the published 100 cm height; the cabinet width checks at 351 mm against the published 35 cm.
+
+- **NTO-family double-barrel disc feeder, photo on the brand reseller's page (Demark, 'Laser Cladding Powder Feeder' section of its NTO head page).** https://www.demarkchina.cn/uploads/28903/products/20241217113445717f4.jpg
+
+  | File | sha256 |
+  |---|---|
+  | 20241217113445717f4.jpg | `cdffb66e7767f3c46b5b4ba83f0e9da3c458bb5724a0ed9a7394bac62c40b13c` |
+
+  Read 2026-12-17 06:57Z. White cabinet on four casters, a 7 in. class touch screen with a selector and green and red buttons, a rotameter on each side panel, and two clear tube hoppers on round disc housings. Scaled at about 1.45 mm/px from an assumed 200 mm screen bezel, checked against the buttons' 22 mm-type bezels (estimate): about 455 mm wide over the side rotameters and 0.83-0.9 m to the hopper caps; depth not visible. Not the H03 unit itself (hopper count and size unconfirmed), so the feeders stay D.
+
+- **Oerlikon Metco Twin 150-LC data sheet DSE-0122.2.** https://www.metcojoiningcladding.com/ecoma/files/DSE-0122_Twin150-LC_EN.pdf?download=true
+
+  | File | sha256 |
+  |---|---|
+  | DSE-0122_Twin150-LC_EN.pdf | `f2a461e71e9df1680ad2597f0cdc1594850016bbe350ff596df52f8fc23cad9c` |
+
+  Read 2026-12-17 04:14Z. Disc grooves and spreader heights used for the weighing feeder's disc.
+
+- **Guosheng-size two-tube powder feeder, photo on Demark's laser cladding powder conveyor page (https://www.demarkchina.cn/laser-surface-treatmenta/laser-cladding-head/laser-cladding-powder-conveyor.html).** https://www.demarkchina.cn/uploads/202228903/laser-cladding-powder-conveyor55131633061.jpg
+
+  | File | sha256 |
+  |---|---|
+  | laser-cladding-powder-conveyor55131633061.jpg | `007d137138b6cfeaa732cbad41c2a6ae937b78757ba91b211e6fe3f695c915bc` |
+
+  Read 2026-12-17 08:41Z. The page gives 2 x 6 L tubes, 533 x 480 x 1617 mm and 75 kg, the numbers Guosheng gives for the same cabinet with one tube or two. The photo shows a gray cabinet with a red control panel, not the white NTO-family cabinet on Demark's NTO head page, so the feeders stay D. Used only in the fit table (out/feeders-gas.md).
+
+- **Dwyer RMC series STEP and RMA/RMB/RMC outline drawing (linked from the RMC-104-SSV page, https://www.dwyeromega.com/en-us/precision-flowmeters-2-5-10-scales-nist-calibration-available-mountable/Series-RM/p/RMC-104-SSV).** https://assets.dwyeromega.com/0/technical-drawings/2485_RMC.STEP
+
+  | File | sha256 |
+  |---|---|
+  | 2485_RMC.STEP | `42f7e984ae4155cdafed0385a4325dc7af1b5b12b85020a19857541274df0ea2` |
+  | 2484_RM_DD.pdf (https://assets.dwyeromega.com/0/technical-drawings/2484_RM_DD.pdf) | `1d496ad091fd379fefa4c15f4ad7aaff454695f3572a7d085b8bca43f902ce22` |
+
+  Read 2026-12-17 07:03Z. The STEP is one solid for the whole RMC series, without the valve; rmc_104() is built from its measured numbers and matches it to 0.1 % by volume (body, knob region excluded). The drawing gives the knob's position (D 25.40 mm, I 63.50 mm full open); it is not to scale, so the knob's diameters are scaled from it (C). The page states no CAD license and the drawing is marked Dwyer's property, so neither file is committed.
+
+- **SMC KQ2 one-touch fittings catalog, July 2025 edition (linked from SMC USA's KQ2E page).** https://content2.smcetech.com/pdf/KQ2_New.pdf
+
+  | File | sha256 |
+  |---|---|
+  | KQ2_New.pdf | `73a6ebd83050b7c474a84a2368b353f8bb17da4f2f3675d4db87b76b73020719` |
+
+  Read 2026-12-17 07:07Z. Printed p. 128 (PDF p. 129): KQ2E06-00A/-00N, L 27.3 mm, M 13.3 mm, 28 g. SMC's CAD needs a login (SMC USA, SMC World), so not used.
+
+- **HT Sensor catalog, December 2024 (TAL220B row).** http://www.htc-sensor.com/uploadfile/download/202412261734333660.pdf
+
+  | File | sha256 |
+  |---|---|
+  | 202412261734333660.pdf | `e2a3487b0f71c8682ec0bc295e48bc13b4d99cdc126682372a77b0cff502c4f5` |
+
+  Read 2026-12-17 07:08Z. Agrees with the data sheet: 55 x 12.7 x 12.7 mm. No CAD from HT Sensor or SparkFun.
+
+- **Alicat BASIS 2 operation manual rev 4.** https://documents.alicat.com/manuals/DOC-MANUAL-BASIS2.pdf
+
+  | File | sha256 |
+  |---|---|
+  | DOC-MANUAL-BASIS2.pdf | `0f6b51bd13b98c2b4387b55a4c58aa19780db43371dbbb2d59123837e0b53c2e` |
+
+  Read 2026-12-17. P. 5: the flow body must be mounted horizontally, flow arrow parallel to the ground (why the MFCs sit on shelves); p. 6: 3/8 in. NPT ports on the 5-20 SLPM units.
+
+- **Dwyer Rate-Master spec sheet.** https://assets.omega.com/spec/RM-Series_spec.pdf
+
+  | File | sha256 |
+  |---|---|
+  | RM-Series_spec.pdf | `960bcd66c8713a41416733c189e15f4d97c3c114efc595d2624b66b7547ddbf8` |
+
+  Read 2026-12-17. RMC range chart (104: 40-400, 105: 60-600 SCFH air) and 1/2 in. female NPT connections.
+
+- **NIST Chemistry WebBook, argon isotherm at 20 C, 1.01-6.01 bar (tab-separated data).** https://webbook.nist.gov/cgi/fluid.cgi?Action=Data&Wide=on&ID=C7440371&Type=IsoTherm&Digits=5&PLow=1.01325&PHigh=6.01325&PInc=0.5&T=20&RefState=DEF&TUnit=C&PUnit=bar&DUnit=kg%2Fm3&HUnit=kJ%2Fmol&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm
+
+  | File | sha256 |
+  |---|---|
+  | ar20.txt | `3756e5ff03031744cd3b4ac6cc84d40cb5053c9b07a434286c4a0d7baad53506` |
+
+  Read 2026-12-17 06:03Z. Density and viscosity for feeders_gas_flow (line speed, Reynolds, plumbing).
+
+- **Swagelok Valve Sizing Technical Bulletin MS-06-84 rev 4.** https://www.swagelok.com/downloads/webcatalogs/EN/MS-06-84.pdf
+
+  | File | sha256 |
+  |---|---|
+  | MS-06-84.pdf | `78dd9398c3eb025f8fc3c7bcf11b91789c76b993599c054a53ffa864994919ae` |
+
+  Read 2026-12-17. Gas flow equation and N2 = 6950 (std L/min, bar, K) for the valve pressure drop.
+
+- **ESAB G-series regulator manual 0056-3764 rev AB (G350, not the GT350).** https://ldgsesabwe.blob.core.windows.net/instructionmanuals/BrandsVictor/0056-3764_AB.pdf
+
+  | File | sha256 |
+  |---|---|
+  | 0056-3764_AB.pdf | `ee02ed145f7760a056bfe3cedc31292b4b18aa30cb06a4ea888e38793d0a08ec` |
+
+  Read 2026-12-17 05:38Z. Fig. 7-2, the single-stage G350's basic dimensions: the nearest drawing found for the GT350, used only to check the outlet angle (45 deg). No GT350 drawing or CAD was found without a login.
 
 Universal Robots' meshes carry UR's own terms for graphical documentation, so they stay out of the repo; the model's robot is built from the DH table and these radii. FUYU's drawing is the maker's copyright and stays out too; the numbers above are read from it.
