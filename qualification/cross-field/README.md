@@ -806,7 +806,7 @@ None of the three fields asks for A- or B-basis values for these parts.
 
 | Program | Published cost or time | How the matrix compares | Source |
 |---|---|---|---|
-| Siemens: generating material data for an AM alloy | "several months to multiple years", "several hundred thousand euros up to 1.5 million EUR" | `E2`'s material rows come to about $660k mid case and `E1`'s to about $210k, at the two ends of that range | [J. Global Power Propuls. Soc., 2018](https://doi.org/10.22261/jgpps.qjls4l) |
+| Siemens: generating material data for an AM alloy | "several months to multiple years", "several hundred thousand euros up to 1.5 million EUR" | `E2`'s material and process rows come to about $770k mid case and `E1`'s to about $340k (material rows alone: $660k and $210k), so both sit inside that range, `E1` near its low end | [J. Global Power Propuls. Soc., 2018](https://doi.org/10.22261/jgpps.qjls4l) |
 | A full ISO 10993 panel for a device | $150,000-500,000 and 3-18 months | `I1` and `I3` price $40,000-200,000, the reduced battery a titanium alloy with implant history usually needs | [NAMSA](https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/) |
 | FDA 510(k) fee, FY2027 | $28,653 ($7,163 small business) | Inside R-FDA | [Federal Register 2026-15335](https://www.federalregister.gov/documents/2026/07/30/2026-15335/medical-device-user-fee-rates-for-fiscal-year-2027) |
 | NASA Glenn full-annular combustor rig campaign | $900,336, later $1,370,473 | The high end of `E1`'s high-pressure rig | [SAA3-1675](https://www.nasa.gov/saa/domestic/32093_SAA3-1675.pdf) |
@@ -902,17 +902,23 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
 [`rates.csv`](rates.csv) gives the basis of every unit rate. The primary documents behind this README:
 
 - **FDA and the eCFR:**
-  - FDA's AM guidance (2017), cage guidance (2007), ISO 10993-1, sterility, MR and HDE guidances;
+  - FDA's AM guidance (2017), cage guidance (2007), porous-surface guidance (1994), ISO 10993-1, sterility, MR and HDE
+    guidances;
   - 510(k) summaries K152304 and K163579, and HDE H200001;
   - the MDUFA V commitment letter and the FY2027 user-fee notice;
-  - 21 CFR 820, 872.4760, 888.3080 and 814 Subpart H.
+  - 21 CFR 820 (the QMSR, effective February 2026), 872.4760, 888.3080 and 814 Subpart H.
+- **Medical literature:** the powder-reuse studies in Metals (2020), Materials (2022) and IJAMT (2026), and the 18
+  quality-control gates for patient-specific implants (Materials, 2019).
 - **NRC and the nuclear record:**
   - 10 CFR 50 Appendix B and 50.59, the NRC's AMT pages, and the 2019 notice on lead test assemblies;
   - Westinghouse's NRC workshop slides (ML20344A013, ML23324A243) and the AMBN flysheet;
   - EPRI NP-2681 (cobalt);
-  - ORNL/TM-2025/4179, ORNL/TM-2026/4484 and ORNL/TM-2018/897 (capsules);
-  - ANL-AMMT-028 (the draft code case);
-  - KAERI/TR-248/92 (debris and pressure-drop tests);
+  - ORNL/TM-2025/4179, ORNL/TM-2026/4484 and ORNL/TM-2018/897 (capsules), and ORNL/TM-2021/2210 (the Browns Ferry
+    channel fasteners);
+  - ANL-AMMT-028 (the draft code case), DOE O 414.1F and NSUF's 2026 user-access slides;
+  - the loops: KAERI/TR-248/92, KAERI's PLUTO and hydraulic-loop papers (Korean Nuclear Society, 2006 and 2014),
+    KEPCO Nuclear Fuel's debris-filtering method (NET, 2018), CEA's HERMES loops, and WCAP-17057-NP (GSI-191
+    fuel-assembly tests);
   - IAEA NF-T-2.5.
 - **Energy:**
   - GT2023-103771 (SGT-800 vane), GT2023-102648 (ABD-900AM heat treatment), the CCJ report on PSM's vanes and the
