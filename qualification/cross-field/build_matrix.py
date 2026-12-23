@@ -884,8 +884,8 @@ add(P, "I3-T01", "part", "build", "G4", "", "Build worst-case plates of the enve
     "FDA AM guidance (worst case of the envelope)", 1, "build", route="510(k) test devices", rate="R-BUILD", fixed=(2000, 8000),
     days=(15, 40), where="outside", lab=CM, deps="I3-P02; I3-P04; I3-M02", source="FDA-AM; FDA-K163579",
     method="the fixed part is finishing and cleaning of 24 test plates")
-add(P, "I3-T02", "part", "inspection", "G4", 1, "Optical 3D scan of the test plates against their CAD", "FDA AM guidance (dimensional measurements of worst-case devices)",
-    16, "part", route="test devices", rate="R-METROLOGY", days=(3, 10), where="BYU", lab="BYU Keyence VHX-7000 and micrometers for the envelope's dimensions (thickness, width, hole pitch); a whole-plate scan needs a 3D scanner DAL does not have today",
+add(P, "I3-T02", "part", "inspection", "G4", 1, "Dimensional inspection of the test plates against their CAD: the envelope's dimensions, then a whole-plate 3D scan", "FDA AM guidance (dimensional measurements of worst-case devices)",
+    16, "part", route="test devices", rate="R-METROLOGY", days=(3, 10), where="BYU+outside", lab="BYU Keyence VHX-7000 and micrometers for the envelope's dimensions (thickness, width, hole pitch); a metrology lab or the device maker for the 3D scan (DAL has no 3D scanner today)",
     deps="I3-T01", source="FDA-AM; BYU-EQUIP")
 add(P, "I3-T03", "part", "test", "G4", 2, "Static four-point bending of the worst-case plate against the predicate (ASTM F382): bending stiffness and strength",
     "ASTM F382", 12, "specimen", route="510(k) (as K163579)", rate="R-F2077-S", fixed=(1500, 5000), days=(10, 30), where="BYU+outside",

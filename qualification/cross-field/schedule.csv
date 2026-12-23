@@ -110,7 +110,7 @@ I3-patient-specific,I3-M03,material,G3,"Axial high-cycle fatigue of printed Ti-6
 I3-patient-specific,I3-M04,material,G3,"Chemistry of printed material (O, N, H, C, Fe)",90,100,165,182,240,265,False,False,False
 I3-patient-specific,I3-M05,material,G3,Density and microstructure,90,100,165,182,240,265,False,False,False
 I3-patient-specific,I3-T01,part,G4,"Build worst-case plates of the envelope (thinnest, longest, tightest curvature) and matching predicate-geometry plates",110,125,198,225,285,325,True,True,True
-I3-patient-specific,I3-T02,part,G4,Optical 3D scan of the test plates against their CAD,125,128,225,232,325,335,False,False,False
+I3-patient-specific,I3-T02,part,G4,"Dimensional inspection of the test plates against their CAD: the envelope's dimensions, then a whole-plate 3D scan",125,128,225,232,325,335,False,False,False
 I3-patient-specific,I3-T03,part,G4,Static four-point bending of the worst-case plate against the predicate (ASTM F382): bending stiffness and strength,128,138,232,252,335,365,False,False,False
 I3-patient-specific,I3-T04,part,G4,Bending fatigue of the worst-case plate against the predicate (ASTM F382),138,158,252,292,365,425,False,False,False
 I3-patient-specific,I3-T05,part,G4,"Biological evaluation (ISO 10993): cytotoxicity, chemical analysis, sensitization, irritation, material characterization (the K163579 battery)",125,185,225,345,325,505,True,True,True

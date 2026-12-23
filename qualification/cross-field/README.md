@@ -42,7 +42,7 @@ from the rules and from what the real programs published; where a count is a jud
 | `I1-interbody-cage` | 30 (2 / 18 / 10) | 327 / 601 / 875 | $199k / $630k / $1.1M | 30% | I1-M01 > I1-P01 > I1-P02 > I1-P04 > I1-P05 > I1-T01 > I1-T13 > I1-T16 |
 | `E2-cooled-vane` | 24 (3 / 4 / 17) | 645 / 1,292 / 1,940 | $460k / $1.4M / $2.4M | 3% | E2-M01 > E2-P01 > E2-P02 > E2-P03 > E2-P04 > E2-M05 > E2-T07 > E2-T08 |
 | `N2-irradiation-capsule` | 20 (2 / 9 / 9) | 221 / 518 / 815 | $132k / $489k / $846k | 18% | N2-M01 > N2-P02 > N2-P03 > N2-P04 > N2-T01 > N2-T02 > N2-T03 > N2-T04 > N2-T05 > N2-T06 > N2-T08 > N2-T09 > N2-T10 > N2-T11 |
-| `I3-patient-specific` | 18 (2 / 9 / 7) | 302 / 546 / 790 | $149k / $470k / $790k | 24% | I3-M01 > I3-P01 > I3-P03 > I3-P04 > I3-M02 > I3-T01 > I3-T05 > I3-T07 > I3-T08 |
+| `I3-patient-specific` | 18 (1 / 10 / 7) | 302 / 546 / 790 | $149k / $472k / $796k | 24% | I3-M01 > I3-P01 > I3-P03 > I3-P04 > I3-M02 > I3-T01 > I3-T05 > I3-T07 > I3-T08 |
 | `N1-debris-filter` | 25 (1 / 8 / 16) | 1,220 / 2,310 / 3,400 | $1.1M / $3.3M / $5.6M | 2% | N1-M01 > N1-P01 > N1-P03 > N1-P04 > N1-M05 > N1-T09 > N1-T10 > N1-T11 > N1-T12 |
 <!-- END generated: totals -->
 
@@ -78,7 +78,7 @@ PR 590's
 | `P2-tank` | aerospace (PR 590) | 360 | $725k |
 | `N2-irradiation-capsule` | outside aerospace (here) | 518 | $489k |
 | `P3-fuelnozzle` | aerospace (PR 590) | 525 | $2.6M |
-| `I3-patient-specific` | outside aerospace (here) | 546 | $470k |
+| `I3-patient-specific` | outside aerospace (here) | 546 | $472k |
 | `P1-injector` | aerospace (PR 590) | 552 | $1.1M |
 | `I1-interbody-cage` | outside aerospace (here) | 601 | $630k |
 | `E1-h2-burner` | outside aerospace (here) | 1,143 | $2.0M |
@@ -677,7 +677,7 @@ case. The process and biocompatibility work carry over (judgment).
 <!-- END generated: specimens I3-patient-specific -->
 
 <!-- BEGIN generated: drivers I3-patient-specific -->
-**Mid case: 546 days and $470k** (low 302 days and $149k; high 790 days and $790k). Gates in the mid case: G1 day 20, G2 day 205, G3 day 248, G4 day 345, G5 day 546. Largest costs: I3-T05 biological evaluation (ISO 10993) ($120k, 26%); I3-T07 510(k) for the patient-specific system ($105k, 22%); I3-P01 process validation of the LPBF line ($50k, 11%).
+**Mid case: 546 days and $472k** (low 302 days and $149k; high 790 days and $796k). Gates in the mid case: G1 day 20, G2 day 205, G3 day 248, G4 day 345, G5 day 546. Largest costs: I3-T05 biological evaluation (ISO 10993) ($120k, 25%); I3-T07 510(k) for the patient-specific system ($105k, 22%); I3-P01 process validation of the LPBF line ($50k, 11%).
 
 ![Gantt chart of I3-patient-specific](figures/gantt_I3-patient-specific.png)
 <!-- END generated: drivers I3-patient-specific -->
