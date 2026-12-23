@@ -36,6 +36,8 @@ FPS = 12
 SR = 22050
 ORANGE = (255, 130, 30)
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+SUB_STYLE = ("FontName=DejaVu Sans,FontSize=10,PrimaryColour=&H00FFFFFF,BackColour=&HA0000000,BorderStyle=4,"
+             "Outline=0,Shadow=0,MarginV=16")      # the burned-in captions (ffmpeg's subtitles filter, libass)
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 META = {
@@ -378,10 +380,14 @@ def labeled_still(key):
 
 
 def title_bar(d, m):
-    """The labeled still's title: id, name, material and grade. Drawn last, over everything."""
+    """The labeled still's title: id, name, material and grade. Drawn last, over everything; a title too long for
+    the frame at 19 px is set smaller until it fits."""
     title = f"{m['id']}: {m['name']} ({m['mat']}; grade {m['grade']})"
+    size = 19
+    while size > 12 and d.textlength(title, font=font(size, True)) > W - 32:
+        size -= 1
     d.rectangle((0, 0, W, 46), fill=(12, 14, 18))
-    d.text((16, 12), title, font=font(19, True), fill=(240, 242, 245))
+    d.text((16, 12 + (19 - size) // 2), title, font=font(size, True), fill=(240, 242, 245))
 
 
 def cmd_stills(keys=ORDER):
@@ -529,11 +535,9 @@ class Cut:
         with open(srt, "w") as fh:
             for k, (s, e, c) in enumerate(self.caps, 1):
                 fh.write(f"{k}\n{ts(s)} --> {ts(e)}\n{c}\n\n")
-        style = ("FontName=DejaVu Sans,FontSize=10,PrimaryColour=&H00FFFFFF,BackColour=&HA0000000,BorderStyle=4,"
-                 "Outline=0,Shadow=0,MarginV=16")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i",
                         os.path.join(self.dir, "%05d.jpg"), "-i", wav, "-vf",
-                        f"fps=24,subtitles={srt}:force_style='{style}'", "-c:v", "libx264", "-preset", "medium",
+                        f"fps=24,subtitles={srt}:force_style='{SUB_STYLE}'", "-c:v", "libx264", "-preset", "medium",
                         "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-shortest",
                         "-movflags", "+faststart", out_mp4], check=True)
         return out_mp4, total

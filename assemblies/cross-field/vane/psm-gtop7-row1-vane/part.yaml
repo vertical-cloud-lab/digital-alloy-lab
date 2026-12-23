@@ -1,7 +1,7 @@
 slug: psm-gtop7-row1-vane
 part: Row-1 turbine vane, 501F class (SGT6-5000F), the part PSM's GTOP7 prints in its own (proprietary) nickel superalloy
 catalog_id: psm-gtop7-row1-vane
-generated_utc: '2026-12-23T08:02:41Z'
+generated_utc: '2026-12-23T08:08:53Z'
 fidelity:
   grade: C
   reason: the flow path (hub and tip diameters 66.61 and 79.70 in) and the count (32 single-vane segments) are stated

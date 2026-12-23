@@ -139,7 +139,7 @@ BodyParts3D anatomy.
 | Part | Anchor (grade) | Components A / B / C / D | Triangles |
 |---|---|---|---|
 | `E1-h2-burner` | Printed IN718 micro-tube injector (anchor) (B) | 0 / 1 / 1 / 8 | 267,604 |
-| `E2-cooled-vane` | Printed ABD-900AM row-1 vane (anchor) (C) | 0 / 1 / 1 / 6 | 616,384 |
+| `E2-cooled-vane` | Printed row-1 vane, nickel superalloy (anchor) (C) | 0 / 1 / 1 / 6 | 616,384 |
 | `I1-interbody-cage` | Printed Ti-6Al-4V PL cage (anchor) (B) | 0 / 6 / 0 / 1 | 169,184 |
 | `I3-patient-specific` | Printed Ti IPS reconstruction plate (anchor) (B) | 0 / 3 / 0 / 2 | 142,157 |
 | `N1-debris-filter` | Printed Alloy 718 debris-filtering bottom nozzle (anchor) (C) | 0 / 2 / 1 / 4 | 163,154 |
@@ -329,6 +329,15 @@ the notes in thread 3's matrix. Its `SAY` table rewrites tokens for the voice: "
 captions are timed to it as `.srt` files and burned in. Charts on the test stations are illustrative curves; their
 notes carry the sourced numbers.
 
+**Re-voiced openings (C1 and C8 of the issue 569 synthesis, PR 645).** E2's narration now says PSM prints its vane in
+its own nickel superalloy, not ABD-900AM, and I3's says the printed plate is Ti-6Al-4V. Their title cards, E2's label
+and both stills' titles changed with them. [`scripts/revoice.py`](scripts/revoice.py) composed each part's opening
+again (title card, assembly shot and exploded still, with their two narration lines) and spliced it into the cuts
+on the release, the E2 and I3 cuts and the full cut. The rest of each cut keeps its frames, captions and voice,
+shifted in time; its frames went through one more encode. The E2 assembly shot was rendered again from the scripts,
+and I3's from the released `.blend`. Both match the old frames within one level in 255 on average, and E2's
+re-measured visibility is the same, frame for frame.
+
 ## Candidates for an Unreal pass on BYU's supercomputer
 
 These are draft renders: Cycles on a 4-core runner at 960 x 540 and 6 samples with denoising, so glass, ghosting
@@ -372,6 +381,12 @@ python test_order.py          # re-read thread 3's matrix (fetch its branch firs
 python compose.py stills && python compose.py evidence && python compose.py part e1_burner && python compose.py full
 python summary.py && python summary.py fidelity && python bundle.py
 ```
+
+A narration or label change to one part's opening doesn't need the other renders: render that part's exploded and
+assembly shots again (or only the assembly frames, from its `.blend` in the mesh bundle), recompose its still with
+`compose.py stills <part>` (or `compose.py retitle <part>` when only the title changes), then splice the opening into
+the released cuts with `python revoice.py --old-rev <commit of the old narration> <dir of the old cuts> <cut name>
+<part> ...`.
 
 The parts are `e1_burner`, `e2_vane`, `i1_cage`, `i3_plate`, `n1_nozzle` and `n2_capsule`. A long test sequence
 can be split between processes: `tests.py --frames 1:200` renders a range, and `--frames 9999:1` renders backward
