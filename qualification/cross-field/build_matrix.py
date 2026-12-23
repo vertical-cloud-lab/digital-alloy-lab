@@ -298,6 +298,7 @@ SOURCES = {
     "ASTM-F3456": ("ASTM F3456, Standard Guide for Powder Reuse Schema in Powder Bed Fusion Processes for Medical Applications for Additive Manufacturing Feedstock", "https://store.astm.org/f3456-22.html"),
     "NIST-ADDLET-2021": ("Sintered powder oxidation variation as a function of build height for titanium alloy produced by electron beam powder-bed fusion, Additive Manufacturing Letters (2021, NIST): states F3001-14's 0.13 wt % oxygen maximum", "https://doi.org/10.1016/j.addlet.2021.100023"),
     "MED-METHODS": ("Medical device test methods named in the row: ASTM F1854, F1044, F1147, F1160, F2129, F1877, F1839, F2267, F2052, F2213, F2182, F2119, F1980, F88, F1929, F3127, D4169; ISO 10993-1/-5/-10/-11/-17/-18/-23, ISO 11135, 11137, 17665-1, 11607, 13314, 19227, 13485; USP <85>", "https://www.astm.org/committee-f04"),
+    "FDA-QMSR": ("FDA, Quality Management System Regulation (QMSR): effective 2 Feb 2026, it amends 21 CFR 820 and incorporates ISO 13485:2016 by reference (ISO 13485 clause 7.5.1 asks for a record for each device or batch, which the old Quality System regulation called the device history record)", "https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr"),
     "FDA-MDUFA5": ("MDUFA V commitment letter (FDA, 2022): average 510(k) Total Time to Decision goals of 128 calendar days for FY2023 receipts, 124 for FY2024 and 112 for FY2025-FY2027", "https://www.fda.gov/media/158308/download"),
     "HARKIN-2020": ("Reuse of Grade 23 Ti6Al4V powder during the laser-based powder bed fusion process, Metals 10, 1700 (2020), open access: over nine recycle iterations, 'the oxygen content exceeded the 0.13% limit for the ELI grade after 8 recycles'", "https://doi.org/10.3390/met10121700"),
     "GIBBONS-2026": ("A longitudinal study of Ti-6Al-4V ELI powder reuse for laser powder bed fusion in a certified medical device manufacturing facility, Int. J. Adv. Manuf. Technol. 146, 4909-4923 (2026), open access (abstract): 175 reuse cycles with a top-up of virgin powder from the same lot after each build; oxygen rose 8.2 % in the powder and 25.1 % in the produced material, and all property means stayed within the material specification limits", "https://doi.org/10.1007/s00170-026-19064-8"),
@@ -900,11 +901,11 @@ add(P, "I3-T07", "part", "review", "G5", "", "510(k) for the patient-specific sy
     where="outside", lab="sponsor regulatory affairs; FDA CDRH", deps="I3-T04; I3-T05; I3-T06; I3-P05; I3-M03; I3-M04; I3-M05",
     source="FDA-FEES; FDA-MDUFA5; 21CFR872.4760; FDA-K163579; FDA-AM",
     notes="Days: as I1-T16. The HDE route is the alternative for a device with no predicate (README).")
-add(P, "I3-T08", "part", "inspection", "G5", 4, "Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, device history record",
-    "FDA AM guidance (patient-matched devices); 21 CFR 820 (device history record)", 1, "device", route="every patient", cost=(800, 4000),
+add(P, "I3-T08", "part", "inspection", "G5", 4, "Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, production record",
+    "FDA AM guidance (patient-matched devices); 21 CFR 820 (QMSR: ISO 13485:2016 record for each device)", 1, "device", route="every patient", cost=(800, 4000),
     method="estimate: 2 witness tensile (R-TEN) and 1 density (R-MET) per build, a 3D scan (R-METROLOGY), visual and records (2-6 h at $80-150/h)",
     days=(5, 15), where="BYU+outside", lab="the device maker's release; BYU's envelope check and scan as the automated gate",
-    deps="I3-T07", source="FDA-AM; FDA-K163579; QC-GATES-2019; ANCHORS-NEXT; RATES",
+    deps="I3-T07", source="FDA-AM; FDA-K163579; FDA-QMSR; QC-GATES-2019; ANCHORS-NEXT; RATES",
     notes="Repeats for every patient; only the first is in the totals. K163579 checks every design iteration by fitting it virtually over the patient's 3D model. A procedure drawn from three makers of patient-specific implants uses go/no-go gates with CMM, 3D laser scanning and micro-CT for dimensions and defects (Materials, 2019).")
 
 # =============================================================================================

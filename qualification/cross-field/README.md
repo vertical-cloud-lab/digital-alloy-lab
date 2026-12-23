@@ -194,8 +194,9 @@ Two of them have two parts, so they are answered here as seven.
   3 samples each). It sets the reuse limit below 0.13 % and describes the schema in
   [ASTM F3456](https://store.astm.org/f3456-22.html)'s terms, which FDA's AM guidance asks makers to describe and
   control ([FDA](https://www.fda.gov/media/97633/download)).
-- **The inert-gas-fusion analyses are outside;** BYU measures powder size and shape. The Edison medical answer
-  ([`edison/medical/answer.md`](edison/medical/answer.md)) lists more reuse studies, unchecked here.
+- **The inert-gas-fusion analyses are outside;** BYU measures powder size and shape. The Edison medical answers
+  ([`edison/medical/answer.md`](edison/medical/answer.md), [`edison/medical-2/answer.md`](edison/medical-2/answer.md))
+  list more reuse studies; only the three above were checked.
 
 **6. `E2`'s multi-year rupture tests while they are still running** (E2-M04 to E2-M06).
 - **Treat running tests as right-censored.** A specimen still running at time *t* has a life of at least *t*. It enters
@@ -224,9 +225,12 @@ Two of them have two parts, so they are answered here as seven.
   3. A build with witness coupons (two tensile bars and a density cube per plate).
   4. An optical 3D scan of the finished plate against its plan.
   5. A visual inspection and the cleaning record.
-  6. Marking, and a device history record for that one device.
-- **Why the checks are per device.** Every plate is its own design, so the device history record and the release
-  cover one device (21 CFR 820).
+  6. Marking, and a production record for that one device.
+- **Why the checks are per device.** Every plate is its own design, so its production record and its release cover one
+  device. Since February 2, 2026, 21 CFR 820 is FDA's Quality Management System Regulation, which incorporates
+  ISO 13485:2016 and its record for each device or batch
+  ([FDA](https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr)).
+  The old Quality System regulation called this record the device history record.
   - FDA's AM guidance sets the envelope (minimum and maximum dimensions and performance limits) before patient
     matching starts, and asks for dimensional tolerances and measurements of the worst-case devices
     ([FDA, 2017](https://www.fda.gov/media/97633/download)).
@@ -252,7 +256,7 @@ Two of them have two parts, so they are answered here as seven.
 | [`rates.csv`](rates.csv) | The unit rates behind the estimates, with their basis. The first 23 are PR 590's, unchanged. |
 | [`sources.csv`](sources.csv) | The source keys used in the `source` column, with titles and links. |
 | [`figures/`](figures/) | A Gantt chart per part, the overview, and who runs the tests. |
-| [`edison/`](edison/) | Three Edison literature queries (medical, nuclear, energy): query, answer and full trajectory each. |
+| [`edison/`](edison/) | Five Edison literature queries: one per field (medical, nuclear, energy), then follow-ups on `N1`'s loops and cobalt (`nuclear-2`) and `I3`'s per-device release (`medical-2`). Each has its query, answer and full trajectory. |
 | [`build_matrix.py`](build_matrix.py), [`plan.py`](plan.py) | Regenerate everything: `python qualification/cross-field/build_matrix.py && python qualification/cross-field/plan.py`. Edit rows in `build_matrix.py`, not in the CSV. |
 
 Columns of `test_matrix.csv`:
@@ -608,7 +612,8 @@ machined capsule (judgment).
   limits, set before patient matching; worst-case devices tested and measured) and
   [21 CFR 872.4760](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-872/subpart-E/section-872.4760).
 - **Standards:** [ASTM F382](https://store.astm.org/f0382-17.html), ISO 10993-1, ISO 17665-1, and the MR safety standards.
-- **Quality system:** 21 CFR 820, with a device history record for every device.
+- **Quality system:** 21 CFR 820 (the QMSR, with ISO 13485:2016, since February 2026), with a production record for
+  every device.
 - **HDE, for a device with no predicate.** The other route is a humanitarian use device and an HDE
   ([FDA's HDE guidance](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/humanitarian-device-exemption-hde-program)).
   It shows probable benefit rather than substantial equivalence, as the Patient Specific Talus Spacer did
