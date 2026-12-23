@@ -7,7 +7,8 @@ numbers. For each product this takes its own K numbers (those before any "predic
 column), looks every one up in FDA's 510(k) database through the openFDA API, and keeps the most recent clearance:
 its applicant, city, state and country as filed with FDA. That is the holder's address when it filed, which can
 differ from where the company is today or where the part is printed (many makers print through contract
-manufacturers). Writes data/i1_cage_510k.csv (one row per product) and data/i1_cage_by_state.csv.
+manufacturers). Writes data/i1_cage_510k.csv (one row per product), data/i1_cage_by_state.csv and
+data/i1_cage_clearances_by_year.csv (each product's first clearance, and all of its own clearances, by year).
 """
 
 import csv
@@ -86,6 +87,13 @@ def main():
         for k, v in sorted(by_state.items(), key=lambda kv: -kv[1]["products"]):
             w.writerow([k, v["products"], len(v["holders"]), int(k in IMW)])
     years = Counter(o["first_decision"][:4] for o in out if o["first_decision"])
+    unique_ks = {k for ks in want.values() for k in ks if k in found}  # one 510(k) can cover two catalog products
+    every = Counter(found[k].get("decision_date", "")[:4] for k in unique_ks)
+    with (data / "i1_cage_clearances_by_year.csv").open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["year", "products_first_cleared", "clearances_all"])
+        for y in sorted(set(years) | set(every)):
+            w.writerow([y, years.get(y, 0), every.get(y, 0)])
     print(f"{len(out)} products, {sum(1 for o in out if o['latest_k'])} found in openFDA,"
           f" {len({o['applicant'].lower() for o in out if o['applicant']})} distinct applicants")
     print("by first clearance year:", dict(sorted(years.items())))
