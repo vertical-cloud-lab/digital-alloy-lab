@@ -1,0 +1,128 @@
+{
+ "t3": {
+  "positions": [
+   -74.0,
+   -69.95,
+   -64.0,
+   0.0,
+   6.25,
+   76.5,
+   82.45,
+   86.5
+  ],
+  "clashes": [],
+  "self_clashes": [],
+  "tight": [
+   {
+    "part": "Arm, T3: foot, riser and arm (MK-46)",
+    "nearest": "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+    "mm": 0.0
+   },
+   {
+    "part": "Vibration motor cable, re-routed (M3)",
+    "nearest": "Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)",
+    "mm": 3.84
+   }
+  ],
+  "seconds": 86.4
+ },
+ "d40": {
+  "positions": [
+   -74.0,
+   -69.95,
+   -31.1,
+   0.0,
+   2.1999999999999993,
+   35.5,
+   82.45,
+   86.5
+  ],
+  "clashes": [],
+  "self_clashes": [],
+  "tight": [
+   {
+    "part": "Arm, \u00d840: foot and arm (MK-47)",
+    "nearest": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+    "mm": 0.0
+   },
+   {
+    "part": "Vibration motor cable, re-routed (M3)",
+    "nearest": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+    "mm": 0.27
+   },
+   {
+    "part": "Rail plate, 10 mm 416 stainless (MK-41)",
+    "nearest": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "mm": 1.74
+   },
+   {
+    "part": "Top cover, front half (MK-49a)",
+    "nearest": "Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union",
+    "mm": 6.75
+   },
+   {
+    "part": "Bellows coupling, all-metal, 8 to 10 mm",
+    "nearest": "Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)",
+    "mm": 6.77
+   }
+  ],
+  "seconds": 84.3
+ },
+ "drive": [
+  {
+   "part": "Bellows coupling, all-metal, 8 to 10 mm",
+   "nearest": "Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2",
+   "mm": 11.0
+  },
+  {
+   "part": "Wall seal housing, turned 303: 2 x 6000-2Z 440C, 2 x FKM shaft seals 10x22x7 (MK-48)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 0.0
+  },
+  {
+   "part": "Housing backing nut, M36 x 1.5, 303 (MK-48n)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 0.3
+  },
+  {
+   "part": "Face O-ring on the wall, FKM 2-030 (in the flange's groove)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 0.0
+  },
+  {
+   "part": "Seal shaft, \u00d810 h6, hardened 420 stainless (MK-48s)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 15.0
+  },
+  {
+   "part": "GT2 pulleys, 30T, bores 10 and 5 mm (outside the box)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 10.8
+  },
+  {
+   "part": "GT2 belt, 6 mm, 172 mm closed loop (outside the box)",
+   "nearest": "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+   "mm": 17.0
+  },
+  {
+   "part": "Closed-loop NEMA 17 (a second 1-CL42T-S05-V41 kit), outside the box",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 8.8
+  },
+  {
+   "part": "Motor plate and 4 standoffs, 6061 (outside the box) (MK-48m)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 5.0
+  },
+  {
+   "part": "Purge branch into the module, 1/8 in. 316 tube (G9t)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 4.41
+  },
+  {
+   "part": "Purge branch bulkhead, 1/8 in., left wall (G9t)",
+   "nearest": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+   "mm": 0.0
+  }
+ ]
+}
