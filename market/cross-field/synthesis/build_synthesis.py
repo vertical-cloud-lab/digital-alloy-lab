@@ -296,7 +296,7 @@ def fetch() -> None:
     t4 = rows_of(take("t4", "market/cross-field/loi_targets.csv"))
     write_csv(INP / "t4_targets.csv", t4,
               ["rank", "score", "part_id", "part_rank", "target", "unit_or_program", "location", "region",
-               "target_type", "sector", "relation_to_part", "role_to_approach", "gain", "letter_volume",
+               "target_type", "sector", "relation_to_part", "role_to_approach", "gain", "letter_volume", "letter_part",
                "letter_qualification_route", "letter_they_provide", "likelihood", "value", "confidence"])
     for p in ("market/cross-field/loi/README.md", "market/cross-field/loi/coverage.md",
               "market/cross-field/loi/template_energy.md", "market/cross-field/loi/template_medical.md",
@@ -999,7 +999,10 @@ def build() -> None:
         import consistency
         consistency.write(D)
     base = base_inputs(D)
-    blocks = {"summary": md_summary(rows, rank), "ranking": md_ranking(rank, scen, base),
+    extra = {}
+    if (HERE / "CONSISTENCY.md").exists():
+        extra = consistency.readme_blocks(D)
+    blocks = {**extra, "summary": md_summary(rows, rank), "ranking": md_ranking(rank, scen, base),
               "sensitivity": md_sensitivity(scen, base), "ranking12": md_ranking12(rows12, scen12),
               "sources": md_sources(D)}
     if (HERE / "README.md").exists():

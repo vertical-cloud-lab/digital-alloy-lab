@@ -10,43 +10,43 @@
    "market/cross-field/part_volumes.csv": {
     "sha256": "54cac82bd369a2dc1fe5ced4e71215ca0b05353c4e31158f78dd329dd9afce38",
     "bytes": 55212,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/part_volumes.csv"
    },
    "market/cross-field/data/i1_cage_by_state.csv": {
     "sha256": "c8fd1a045a4946a70a69f2cc8588c79fb1f3f4dfbdc26e031ffde9f4556a5a34",
     "bytes": 350,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/data/i1_cage_by_state.csv"
    },
    "market/cross-field/data/i1_cage_510k.csv": {
     "sha256": "f3be332e2ab111b3d25b3bfd8a6b90d2d068c203b960cb68c65185dac25c8046",
     "bytes": 27564,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/data/i1_cage_510k.csv"
    },
    "market/cross-field/README.md": {
     "sha256": "1e6f7e4016bad4fb2575b27bbf51f34ade71abe3140bb6e162908df192827d0b",
     "bytes": 86185,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/README.md"
    },
    "market/cross-field/build_part_volumes.py": {
     "sha256": "d3919e9bfb4e657c164ea9693019eacec21e926265079772796e6646187eb68d",
     "bytes": 19032,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/build_part_volumes.py"
    },
    "market/cross-field/i1_cage_makers.py": {
     "sha256": "40cdebf63e589e3d9cebe6acd66b10f5520ba49623341f84f6c399974e9fe21e",
     "bytes": 5270,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/i1_cage_makers.py"
    },
    "market/cross-field/sources.csv": {
     "sha256": "040f513f594757f4f41a12fcf3ca9ab8ab8ce910a74fb655e71676c7cce06d13",
     "bytes": 32371,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/sources.csv"
    }
   }
@@ -62,7 +62,7 @@
    "market/cross-field/part_volumes.csv": {
     "sha256": "a59abe22bd5691886bd836796299826288c9d90756061fa74b5918a76a25b48c",
     "bytes": 52183,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ae11b5ce82a8c8b6bfdf788e1f8f3a9f38b2bf69/market/cross-field/part_volumes.csv"
    }
   }
@@ -78,103 +78,103 @@
    "assemblies/cross-field/test_order.csv": {
     "sha256": "cc31facf63afde10527ca54f6f6e700e21272d8156fb441ec8616c050ada58ba",
     "bytes": 10415,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/test_order.csv"
    },
    "assemblies/cross-field/visibility_summary.csv": {
     "sha256": "b711dc16ab8b38f841f4b5c98489e28d115a42b4df54392308d873355c6e4149",
     "bytes": 4532,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/visibility_summary.csv"
    },
    "assemblies/cross-field/README.md": {
     "sha256": "f373156a475ed9508b5d2a6a4579c766aafbbf9c549fd76aa445f6638959f041",
     "bytes": 32074,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/README.md"
    },
    "assemblies/cross-field/scripts/narration.py": {
     "sha256": "539f3f4ce014e3e0aad18b146f6e837bce917c8d4360246eb3f19522e0b57937",
     "bytes": 17151,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/narration.py"
    },
    "assemblies/cross-field/scripts/e2_vane.py": {
     "sha256": "936b8a1a094bdeb1f72b313f64390d6ef7733256e82e92fc487d58cd83453cb7",
     "bytes": 4878,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/e2_vane.py"
    },
    "assemblies/cross-field/scripts/e1_burner.py": {
     "sha256": "b6a5bd75b7993cd0dbbcf05a5758f70eaf5cac93738dd15938dab3d918214df5",
     "bytes": 7770,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/e1_burner.py"
    },
    "assemblies/cross-field/scripts/compose.py": {
     "sha256": "1f035b509851e53267c74d9777025723f06998b598538fe9fa89fcae7d1c5187",
     "bytes": 36900,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/compose.py"
    },
    "assemblies/cross-field/scripts/tests.py": {
     "sha256": "d4358540da8af34a879cbcd9091a58765d7e2a6ed7e29532f37d0d4ae2a9c552",
     "bytes": 46291,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/tests.py"
    },
    "assemblies/cross-field/scripts/stations.py": {
     "sha256": "9e46d6b16a2cb7cce6d7c4224afd385ff1fa44100053f2156fee6ee9ecbea30f",
     "bytes": 51874,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/stations.py"
    },
    "assemblies/cross-field/scripts/lib.py": {
     "sha256": "0fd78b23ad9c35f5c16329e635720559e9327e1325e8ea866d34a323667664af",
     "bytes": 36049,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/lib.py"
    },
    "assemblies/cross-field/scripts/summary.py": {
     "sha256": "e220425c2d948da290e0b5593f8edbfbe327063a8ef9ad87cc87da5cc76ac264",
     "bytes": 4516,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/summary.py"
    },
    "assemblies/cross-field/scripts/bundle.py": {
     "sha256": "54fcae91f0e8dc72fe5ea813613151ff1871b2dca05ff77b1dc8149850a50817",
     "bytes": 6550,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/scripts/bundle.py"
    },
    "assemblies/cross-field/evidence_credits.csv": {
     "sha256": "4f5a125283fe47a5b5a35814079178e9ad29d25e4acb4ffb5a86e449045f56bc",
     "bytes": 8242,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/evidence_credits.csv"
    },
    "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/part.yaml": {
     "sha256": "448d01737933d2dd9dfd439c6a84eb48ac356ca260449149f1a573acd22497da",
     "bytes": 10076,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/part.yaml"
    },
    "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md": {
     "sha256": "01400ced23d7109698b77e37259f2b5a4be0d30abf98ee7e806870e138122266",
     "bytes": 10508,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md"
    },
    "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/build.py": {
     "sha256": "edecde3428ed42438f8859a3dc5a3327de8abf225103727f59af492db975c175",
     "bytes": 18028,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/build.py"
    },
    "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/section_mean.json": {
     "sha256": "bd0ee9213acf5193f40a1a038515f1e7fda522af839e4b6940c462ce9702cbd7",
     "bytes": 578,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/section_mean.json"
    }
   }
@@ -190,25 +190,25 @@
    "qualification/cross-field/summary.csv": {
     "sha256": "1a7a4dc73c1841fc037b7edbd4c2377cde2eac5e465ca4bdf1df8e6166800dc5",
     "bytes": 2377,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/summary.csv"
    },
    "qualification/cross-field/gates.csv": {
     "sha256": "da82a66d298a332fdb7ac9ffc621e5651dae43b38bbde9daff74cf739108b9cf",
     "bytes": 4178,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/gates.csv"
    },
    "qualification/cross-field/test_matrix.csv": {
     "sha256": "7bf25686328695b047dc07a4eee5e4e7f9bd4422d6ba9c930d51c37b486e2c7e",
     "bytes": 84250,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/test_matrix.csv"
    },
    "qualification/cross-field/README.md": {
     "sha256": "d607265e39c7718debfd4a5aec1f8c6ee1b763460e2a3f734e17afd70ca75a89",
     "bytes": 89126,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/README.md"
    }
   }
@@ -224,7 +224,7 @@
    "qualification/cross-field/test_matrix.csv": {
     "sha256": "c4d1696329a2172c087a654855239cde9b781b330988728b903a501536f6b5d9",
     "bytes": 78499,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2b3bc42ece7bf1bb6dcacd0663eb3575282b9b0a/qualification/cross-field/test_matrix.csv"
    }
   }
@@ -240,43 +240,43 @@
    "market/cross-field/loi_targets.csv": {
     "sha256": "c24c5f7f35502aa5ed25af6698de608e0a0d53fff89af478931dd757bede9648",
     "bytes": 205073,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi_targets.csv"
    },
    "market/cross-field/loi/README.md": {
     "sha256": "ee4d92e57fc0846be3dbad59cc84ef53f027e6623ed9bdb0e54a8920a821f8f6",
     "bytes": 25774,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi/README.md"
    },
    "market/cross-field/loi/coverage.md": {
     "sha256": "542b0b673c28b99bebdb80042a8ed7f5e2f4dbdaeb9395a07a07d1c80f8ffcd0",
     "bytes": 10260,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi/coverage.md"
    },
    "market/cross-field/loi/template_energy.md": {
     "sha256": "9187fa3a2a10b8deb7cfe8369e3b5dfaf5ea03caffa308adbd12d1d82a2eec8a",
     "bytes": 7170,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi/template_energy.md"
    },
    "market/cross-field/loi/template_medical.md": {
     "sha256": "0dac5483e2c9249d73d1bd2dd1bd6fef723c4637ae68a57a21bf9a041a9bf4aa",
     "bytes": 7471,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi/template_medical.md"
    },
    "market/cross-field/loi/template_nuclear.md": {
     "sha256": "1620adb0cf84aca4949e998007092c7430e4a0517ec62040279b181276faa0b4",
     "bytes": 7649,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi/template_nuclear.md"
    },
    "market/cross-field/loi/outreach.md": {
     "sha256": "5a74ea12b2a12a31451d6d1712945f453bd85041ec045c53814af7bede21bf9c",
     "bytes": 13248,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi/outreach.md"
    }
   }
@@ -292,79 +292,79 @@
    "vertical-lab/out/parts6-beyond/summary.json": {
     "sha256": "961ba2266e746117128b1ff2641c4ead49154b7f79548759263c9a9079008051",
     "bytes": 100331,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/summary.json"
    },
    "vertical-lab/out/parts6-beyond/runs/runs.jsonl": {
     "sha256": "8c476110dabd9bcd252979f645d5bee4b5b79ad7b0eb7763ba7e8c777d44a2e4",
     "bytes": 1214011,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/runs/runs.jsonl"
    },
    "vertical-lab/out/parts6-beyond/sources/sources.json": {
     "sha256": "0001720156cdba45a1a573517c94f8e88b0a899fcdbc5cbf906ca2c77818e64e",
     "bytes": 1569,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/sources/sources.json"
    },
    "vertical-lab/out/parts6-beyond/sources/part_volumes.csv": {
     "sha256": "54cac82bd369a2dc1fe5ced4e71215ca0b05353c4e31158f78dd329dd9afce38",
     "bytes": 55212,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/sources/part_volumes.csv"
    },
    "vertical-lab/out/parts6-beyond/sources/test_matrix.csv": {
     "sha256": "c4d1696329a2172c087a654855239cde9b781b330988728b903a501536f6b5d9",
     "bytes": 78499,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/sources/test_matrix.csv"
    },
    "vertical-lab/out/parts6-beyond/sources/polls.md": {
     "sha256": "adbfb5ca378d952faf675291806e51ee8b601fad6fdbe079c0798ab33c4ef35b",
     "bytes": 6222,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/sources/polls.md"
    },
    "vertical-lab/out/parts6-beyond/tables.md": {
     "sha256": "ba0440ebc7cd640f58da4d48627323cd86dd3ab94a9aec5d8afc976a2725083d",
     "bytes": 26580,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/tables.md"
    },
    "vertical-lab/out/parts6-beyond/README.md": {
     "sha256": "f9bd2fe116377ba509d45e78ec99b634e5fa4e9675e7aabfb9a6c47a55ccd52d",
     "bytes": 42153,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/README.md"
    },
    "vertical-lab/out/parts6-beyond/stations.md": {
     "sha256": "534fa7721cdcd14b4a3f07f8265b6c6c76573337701d497d5c913dcb7cab5ae9",
     "bytes": 5711,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/stations.md"
    },
    "vertical-lab/out/parts6-beyond/runs/env.json": {
     "sha256": "aa0014fb0f9f508870f875fbe6caa979855e121184abd72d52795ecab064bc7d",
     "bytes": 1888,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/runs/env.json"
    },
    "vertical-lab/twin/parts6/beyond.py": {
     "sha256": "b2622a88bf5acfb73e278c904c5b6a114a2d9f8ae08ad9e5f09cc8a3f14d4713",
     "bytes": 37040,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/twin/parts6/beyond.py"
    },
    "vertical-lab/twin/parts6/sources_map.py": {
     "sha256": "e1581ff9d382cb1bfa3276b6bd66a76c69742104b6f6e0d3f3145c9e65f54fcc",
     "bytes": 4898,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/twin/parts6/sources_map.py"
    },
    "vertical-lab/twin/parts6/compare_beyond.py": {
     "sha256": "66789f9f2e135817670ff919e19deba9c85ccb13a7aa46fdc8585dd394e0dc29",
     "bytes": 11346,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/twin/parts6/compare_beyond.py"
    }
   }
@@ -380,19 +380,19 @@
    "market/synthesis/summary.csv": {
     "sha256": "f51c26994d2ab378ed0e1e544efa31e7ccf0d5757785b843848b629f487d2ed9",
     "bytes": 2566,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/389bc1652b5c177b71ab9443d6eb05f9f0725954/market/synthesis/summary.csv"
    },
    "market/synthesis/ranking.csv": {
     "sha256": "62b13c12705b1c1a3193e26f5bf7248485df737aa1142ebc61b7c758329754cc",
     "bytes": 371,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/389bc1652b5c177b71ab9443d6eb05f9f0725954/market/synthesis/ranking.csv"
    },
    "market/synthesis/README.md": {
     "sha256": "91aa757fdad7ea3afec7d34c93b78b46bcd3f79842a0d8030828942e2593c109",
     "bytes": 28056,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/389bc1652b5c177b71ab9443d6eb05f9f0725954/market/synthesis/README.md"
    }
   }
@@ -408,13 +408,13 @@
    "reference-parts/cross-field/anchors/anchor_inputs.csv": {
     "sha256": "ce8e09deee11d9a10b0f39332409510572f7fb7b78c06e238c28eff002a4e72a",
     "bytes": 32204,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/91b692d0dceb76131b19117168876cff6c68d691/reference-parts/cross-field/anchors/anchor_inputs.csv"
    },
    "reference-parts/cross-field/ANCHORS_NEXT.md": {
     "sha256": "d69280f4de8fc039f41e4f7ba1cdfaa6500c3c8e8900a6f02c139e79f34e7116",
     "bytes": 42323,
-    "read_utc": "2026-12-23T07:16Z",
+    "read_utc": "2026-12-23T07:32Z",
     "url": "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/91b692d0dceb76131b19117168876cff6c68d691/reference-parts/cross-field/ANCHORS_NEXT.md"
    }
   }
