@@ -1,16 +1,19 @@
 """Visibility summary over every rendered shot: the anchor's minimum visible fraction per shot (and where), plus the
-per-station minimum for the test sequences. Writes ``assemblies/visibility_summary.csv`` and prints a Markdown table.
+per-station minimum for the test sequences. Writes ``assemblies/cross-field/visibility_summary.csv`` and prints
+Markdown tables. The still-quality in-place render (``inplace``) is summarized too when it was measured.
 
-    python summary.py            # reads $DAL571_OUT (default /tmp/dal571/out)
+    python summary.py            # reads $DAL637_OUT (default /tmp/dal637/out)
+    python summary.py fidelity   # grade counts per scene
 """
 import csv
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("DAL571_OUT", "/tmp/dal571/out")
-ORDER = ["p1_injector", "p2_tank", "p3_fuelnozzle", "p4_pylonbracket", "p5_kickbracket", "p6_horn"]
-IDS = dict(zip(ORDER, ["P1-injector", "P2-tank", "P3-fuelnozzle", "P4-pylonbracket", "P5-kickbracket", "P6-horn"]))
+OUT = os.environ.get("DAL637_OUT", "/tmp/dal637/out")
+ORDER = ["e1_burner", "e2_vane", "i1_cage", "i3_plate", "n1_nozzle", "n2_capsule"]
+IDS = dict(zip(ORDER, ["E1-h2-burner", "E2-cooled-vane", "I1-interbody-cage", "I3-patient-specific",
+                       "N1-debris-filter", "N2-irradiation-capsule"]))
 
 
 def read(path):
@@ -37,9 +40,10 @@ def row(part, shot, rows, station="", f0=None, f1=None):
 def main():
     out = []
     for p in ORDER:
-        r = row(p, "assembly", read(os.path.join(OUT, p, "assembly", "visibility.csv")))
-        if r:
-            out.append(r)
+        for shot in ("assembly", "inplace"):
+            r = row(p, shot, read(os.path.join(OUT, p, shot, "visibility.csv")))
+            if r:
+                out.append(r)
         tdir = os.path.join(OUT, p, "tests")
         rows = read(os.path.join(tdir, "visibility.csv"))
         r = row(p, "tests", rows)

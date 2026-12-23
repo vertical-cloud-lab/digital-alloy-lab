@@ -1,44 +1,53 @@
-"""Pack the release assets: the mesh bundle (assembled GLBs, animated .blend scenes, the anchor STLs, scene.json with
-every component's grade), the stills bundle (labeled exploded stills, full-quality in-place frames, evidence panels),
-the per-frame visibility CSVs, and the videos with their captions and chapters.
+"""Pack the release assets: the mesh bundle (assembled GLBs, animated .blend scenes, the anchor STLs and the rebuilt
+vane's STEP, scene.json with every component's grade), the stills bundle (labeled exploded stills, still-quality
+in-place frames, evidence panels), the per-frame visibility CSVs, and the videos with their captions and chapters.
 
-    python bundle.py           # reads $DAL571_OUT and $DAL571_BUNDLE, writes zips into $DAL571_OUT/release
+    python bundle.py           # reads $DAL637_OUT and $DAL637_BUNDLE, writes into $DAL637_OUT/release
 """
 import glob
 import hashlib
 import json
 import os
 import shutil
-import subprocess
+import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("DAL571_OUT", "/tmp/dal571/out")
-BUNDLE = os.environ.get("DAL571_BUNDLE", "/tmp/dal571/bundle")
-AERO = os.environ.get("AERO_PARTS", "/tmp/aero")
+sys.path.insert(0, HERE)
+OUT = os.environ.get("DAL637_OUT", "/tmp/dal637/out")
+BUNDLE = os.environ.get("DAL637_BUNDLE", "/tmp/dal637/bundle")
+FIELD = os.environ.get("FIELD_MESHES", "/tmp/fieldmeshes/x")
+VANE_DIR = os.path.join(HERE, "..", "vane", "psm-gtop7-abd900-am-row1-vane")
 REL = os.path.join(OUT, "release")
-ORDER = ["p1_injector", "p2_tank", "p3_fuelnozzle", "p4_pylonbracket", "p5_kickbracket", "p6_horn"]
-STL = {
-    "P1-injector": "nasa-1-2k-shear-coax-injector-pc020/nasa-1-2k-shear-coax-injector-pc020.stl",
-    "P2-tank": "sdl-velo3d-half-espa-titanium-propellant-tank/sdl-velo3d-half-espa-titanium-propellant-tank.stl",
-    "P3-fuelnozzle": "ge-leap-fuel-nozzle-tip/ge-leap-fuel-nozzle-tip.stl",
-    "P4-pylonbracket": "a350-xwb-pylon-bracket-arconic/a350-xwb-pylon-bracket-arconic.stl",
-    "P5-kickbracket": "f22-cockpit-kick-panel-bracket/f22-cockpit-kick-panel-bracket.stl",
-    "P6-horn": "polarcube-corrugated-feed-horn-118ghz/polarcube-corrugated-feed-horn-118ghz.stl",
+ORDER = ["e1_burner", "e2_vane", "i1_cage", "i3_plate", "n1_nozzle", "n2_capsule"]
+ANCHOR = {   # the anchor meshes: the field threads' releases (MIT) and this thread's vane rebuild
+    "E1-h2-burner": [f"{FIELD}/energy/stuttgart-am-micro-injector-porous-pilot/stuttgart-am-micro-injector-porous-pilot.stl"],
+    "E2-cooled-vane": [os.path.join(VANE_DIR, "psm-gtop7-abd900-am-row1-vane.stl"),
+                       os.path.join(VANE_DIR, "psm-gtop7-abd900-am-row1-vane.step")],
+    "I1-interbody-cage": [f"{FIELD}/medical-implants/stryker-tritanium-pl-cage/stryker-tritanium-pl-cage.stl"],
+    "I3-patient-specific": [f"{FIELD}/medical-implants/kls-martin-ips-implants-mandibular-reconstruction/"
+                            "kls-martin-ips-implants-mandibular-reconstruction.stl"],
+    "N1-debris-filter": [f"{FIELD}/nuclear-fission/westinghouse-am-bottom-nozzle-ambn-farley/"
+                         "westinghouse-am-bottom-nozzle-ambn-farley.stl"],
+    "N2-irradiation-capsule": [f"{FIELD}/nuclear-fission/ornl-lpbf-316h-hfir-rabbit-irradiation-capsule/"
+                               "ornl-lpbf-316h-hfir-rabbit-irradiation-capsule.stl"],
 }
 
-README = """Mesh bundle for vertical-cloud-lab/digital-alloy-lab issue 571 (thread 2 of DAL issue 568)
+README = """Mesh bundle for vertical-cloud-lab/digital-alloy-lab issue 637 (thread 2 of DAL issue 569)
 
 <ID>-assembled.glb   the assembled scene, uncut, one node per component; each node's extras give the component's
                      label, role (anchor, occluder, context) and fidelity grade (A maker's CAD, B dimensioned or
-                     stated, C scaled from photos, D envelope or plausible)
+                     stated, C scaled from photos or figures, D envelope or plausible)
 <ID>-assembly.blend  the animated assembly shot (Blender 4.5; ghost and highlight are per-object properties)
-<ID>-tests.blend     the animated test sequence
+<ID>-tests.blend     the animated test sequence, in thread 3's order (issue 638)
 <ID>-scene.json      the component list with grades and triangle count
-anchors/             the anchor meshes, from vertical-cloud-lab/aerospace-am-reference-parts at 561a5fa (MIT)
+anchors/             the anchor meshes: the field threads' reconstructions (digital-alloy-lab PRs 589, 600 and 618,
+                     MIT) and this thread's grade C rebuild of the E2 vane (STL and STEP)
 
-Everything but the anchors is rebuilt from public dimensions in assemblies/scripts/ on the issue-571 branch. These
-are reconstructions, not the makers' CAD.
+Anatomy (I1 and I3 scenes): BodyParts3D 4.0, (c) The Database Center for Life Science, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), a reference adult body, not a patient; meshes decimated, cut and
+placed by this thread. Everything else is rebuilt from public dimensions in assemblies/cross-field/scripts/ on the
+issue-637 branch. These are reconstructions, not the makers' CAD.
 """
 
 
@@ -53,7 +62,7 @@ def sha(path):
 def main():
     shutil.rmtree(REL, ignore_errors=True)
     os.makedirs(REL)
-    mz = os.path.join(REL, "assemblies-571-mesh-bundle.zip")
+    mz = os.path.join(REL, "cross-field-mesh-bundle.zip")
     with zipfile.ZipFile(mz, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("README.txt", README)
         for p in ORDER:
@@ -63,23 +72,22 @@ def main():
                 if os.path.exists(f):
                     z.write(f, os.path.basename(f))
             z.write(os.path.join(OUT, p, "exploded", "scene.json"), f"{pid}-scene.json")
-            z.write(os.path.join(AERO, STL[pid]), f"anchors/{os.path.basename(STL[pid])}")
-        lic = subprocess.run(["git", "-C", AERO, "show", "HEAD:LICENSE"], capture_output=True, text=True).stdout
-        z.writestr("anchors/LICENSE-aerospace-am-reference-parts", lic)
-    sz = os.path.join(REL, "assemblies-571-stills.zip")
+            for f in ANCHOR[pid]:
+                z.write(f, f"anchors/{os.path.basename(f)}")
+    sz = os.path.join(REL, "cross-field-stills.zip")
     with zipfile.ZipFile(sz, "w", zipfile.ZIP_STORED) as z:
         for f in sorted(glob.glob(os.path.join(OUT, "stills", "*.png")) + glob.glob(os.path.join(OUT, "stills", "*-evidence.jpg"))):
             z.write(f, os.path.basename(f))
         for p in ORDER:
             pid = json.load(open(os.path.join(OUT, p, "exploded", "scene.json")))["part"]
-            hero = os.path.join(OUT, p, "hero", "f0120.png")
+            hero = os.path.join(OUT, p, "inplace", "f0120.png")
             if os.path.exists(hero):
                 z.write(hero, f"{pid}-in-place.png")
-    vz = os.path.join(REL, "assemblies-571-visibility-per-frame.zip")
+    vz = os.path.join(REL, "cross-field-visibility-per-frame.zip")
     with zipfile.ZipFile(vz, "w", zipfile.ZIP_DEFLATED) as z:
         for p in ORDER:
             pid = json.load(open(os.path.join(OUT, p, "exploded", "scene.json")))["part"]
-            for shot in ("assembly", "tests"):
+            for shot in ("assembly", "inplace", "tests"):
                 f = os.path.join(OUT, p, shot, "visibility.csv")
                 if os.path.exists(f):
                     z.write(f, f"{pid}-{shot}-visibility.csv")

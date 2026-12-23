@@ -68,12 +68,19 @@ EVIDENCE = {   # files in EVD, in panel order (credits in ../evidence_credits.cs
     "i1_cage": ["I1_catalog_render.png", "I1_catalog_lattice.png"],
     "i3_plate": ["I3_catalog_render.png"],
     "n1_nozzle": ["N1_us11120918_fig1.png", "N1_us11120918_fig4.png", "N1_catalog_render.png"],
-    "n2_capsule": ["N2_doe_ornl_printed_rabbit_capsule.jpg", "N2_catalog_render.png"],
+    "n2_capsule": ["N2_doe_ornl_printed_rabbit_capsule.jpg", "N2_ornl_hfir_core_cross_section.jpg",
+                   "N2_ornl_hfir_fuel_element.jpg", "N2_catalog_render.png"],
 }
 FOOTAGE_DIR = os.environ.get("DAL637_FOOTAGE", "/tmp/dal637/footage")
-# Public-domain footage (NASA Image and Video Library), shown as representative, never as the part; credits in
-# ../evidence_credits.csv. No per-part test footage is used in this cut.
-FOOTAGE = {}
+# Public-domain footage, shown as representative, never as the part; credits in ../evidence_credits.csv.
+FOOTAGE = {
+    "n2_capsule": dict(file="doe_hfir_video.ogv", start=3.0, dur=13.0,
+                       what="The High Flux Isotope Reactor's pool and core at Oak Ridge (DOE video)",
+                       credit="U.S. Department of Energy and ORNL, public domain (Wikimedia Commons)",
+                       label="Real footage: the reactor the capsule goes into",
+                       say="Real footage: the High Flux Isotope Reactor at Oak Ridge, from a Department of Energy "
+                           "video. The capsule rides into the flux trap at the center of its core."),
+}
 INTRO_FOOTAGE = dict(file="grx810_timelapse_medium.mp4", start=15.0, dur=8.0,
                      what="NASA Glenn printing its GRX-810 alloy by laser powder bed fusion, 2023",
                      credit="NASA/GRC, public domain (images.nasa.gov)",
@@ -662,7 +669,8 @@ def add_rest(cut, key):
     """Real test footage (representative), then the evidence panel."""
     m = META[key]
     if key in FOOTAGE:
-        add_footage(cut, FOOTAGE[key], key + "-footage")
+        add_footage(cut, FOOTAGE[key], key + "-footage",
+                    **({"label": FOOTAGE[key]["label"]} if "label" in FOOTAGE[key] else {}))
     ev = os.path.join(OUT, "stills", f"{m['id']}-evidence.jpg")
     cut.frame(evidence_panel(key) if os.path.exists(EVD) or not os.path.exists(ev) else Image.open(ev).convert("RGB"))
     d_nar = cut.say(N.PARTS[key]["evidence"], key + "-ev")
@@ -692,9 +700,10 @@ def credits_card():
     return title_card(["Sources and credits", "assemblies/cross-field/README.md and evidence_credits.csv"],
                       f"Test order: thread 3's test matrix (issue 638, {matrix_commit()}). Anatomy: BodyParts3D 4.0, "
                       "Database Center for Life Science (CC BY 4.0), a reference body, not a patient. Narration: Piper "
-                      "TTS, LJSpeech voice (public domain). Images and footage: NASA and US patent drawings (public "
-                      "domain); ORNL / U.S. Department of Energy (credited); Olivier Cleynen, Wikimedia Commons (CC "
-                      "BY-SA 3.0, resized); the catalog's own reconstructions (MIT).")
+                      "TTS, LJSpeech voice (public domain). Images and footage: NASA, ORNL and DOE (public domain, "
+                      "some via Wikimedia Commons), US patent drawings (public domain), ORNL / U.S. Department of "
+                      "Energy (credited), Olivier Cleynen on Wikimedia Commons (CC BY-SA 3.0, resized), and the "
+                      "catalog's own reconstructions (MIT).")
 
 
 def add_credits(cut):

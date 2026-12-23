@@ -168,9 +168,10 @@ PARTS = {
             "N2-T10": ("And post-irradiation examination in a hot cell: visual, swelling, a leak check, then cut open "
                        "to retrieve the specimens."),
         },
-        evidence=("Shown: ORNL's printed 316H capsule housing with an end cap, from the Department of Energy, and "
-                  "the catalog reconstruction. ORNL's qualification report, with the burst, CT and irradiation "
-                  "results, is linked."),
+        evidence=("Shown: ORNL's printed 316H capsule housing with an end cap; HFIR's core in plan, with the target "
+                  "bundle in the flux trap at its center; one of its fuel elements, rings of curved plates; and the "
+                  "catalog reconstruction. ORNL's qualification report, with the burst, CT and irradiation results, "
+                  "is linked."),
     ),
 }
 
