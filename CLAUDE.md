@@ -319,6 +319,18 @@ and the password is then read by whatever runs next, for example as a shell comm
   SSH, add ` systemd.mask=viewport-viewer.service` to the end of `cmdline.txt` on the SD card's boot
   partition. The Pi did not rejoin the tailnet after the first reboot with the service (23:08 UTC);
   see `atomizer-viewport-cameras/viewer/README.md`.
+- Front viewport Pi, 2026-12-23 ([PR 258](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/258)):
+  `viewport-viewer.service` runs camhub (`atomizer-viewport-cameras/camhub/`) in place of the viewer: the
+  live view, an unlisted YouTube stream per camera and shared frames for vision code. Added
+  camhub's files, venv and face model in `/usr/local/lib/viewport-viewer/`,
+  `/etc/viewport-viewer/camhub.toml`, the streaming Lambda's URL in `/etc/viewport-viewer/lambda-url`
+  (mode 600) and stream state in `/var/lib/private/viewport-viewer/`. For the restarts: a persistent
+  journal (`/etc/systemd/journald.conf.d/60-persistent.conf`), ` watchdog.stop_on_reboot=0` in
+  `cmdline.txt` and a `ramoops-pi5` line in `config.txt` (both kept as `*.bak-2026-12-23`), and the
+  shutdown hook `/usr/lib/systemd/system-shutdown/viewport-reboot-guard`. Automatic login is off.
+  Four `systemctl reboot`s in a row then came back in 47-48 s with the network, live view and
+  both streams; the earlier failures weren't reproduced. Undo steps are in
+  `atomizer-viewport-cameras/viewer/README.md`.
 
 ## Onshape: signing in through the browser (`ONSHAPE_USERNAME` / `ONSHAPE_PASSWORD`)
 

@@ -412,7 +412,7 @@ def main(argv=None):
             cameras.append(cam)
 
     # Right after boot, the Pi 5's camera receiver sometimes refuses a camera's first start ("rp1-cfe: Failed to start
-    # media pipeline: -32", on the front Pi at 2 of 4 boots on 23 December), and every retry in the same process fails
+    # media pipeline: -32", on the front Pi at 3 of 5 boots on 23 December), and every retry in the same process fails
     # too, while a new process a few seconds later starts it. So exit now: systemd starts camhub again in 5 s.
     failed = [c for c in cameras if c.error and c.retry]
     uptime = time.clock_gettime(time.CLOCK_BOOTTIME)

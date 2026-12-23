@@ -2,7 +2,9 @@
 
 Puts each viewport unit's camera picture full screen on the unit's own display, from boot on, so the operator sees
 the plate next to the window ([PR 189](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/189)'s design).
-It records nothing and streams nothing. Streaming to YouTube is a later step.
+`viewer.py` records and streams nothing. [camhub](../camhub/README.md), which `kiosk.sh --settings` runs in its
+place, also streams each camera to YouTube and shares its frames with vision code on the Pi. The front unit runs
+camhub since 23 December.
 
 - [`viewer.py`](viewer.py) shows one or two cameras with picamera2 and PyQt5 (or PyQt6). With two cameras it puts
   them side by side on a landscape panel, or one above the other on a portrait panel.
@@ -105,6 +107,17 @@ for f in viewer.py kiosk.sh ../bench/2026-11-13-display/testcard.py; do ssh "$P"
 ssh "$P" "sudo -S -k -p '' bash /tmp/vpv/kiosk.sh install --mode 800x480 --cameras imx477 imx708" <<< "$FRONT_CAM_PASSWORD"
 ```
 
+**For camhub** (the live view, a YouTube stream per camera and shared frames; see its
+[README](../camhub/README.md)), copy both folders and give `--settings` in place of the cameras:
+
+```bash
+tar -C .. -cf - viewer camhub | ssh "$P" 'rm -rf /tmp/vp && mkdir -p /tmp/vp && tar -C /tmp/vp -xf -'
+ssh "$P" "sudo -S -k -p '' bash /tmp/vp/viewer/kiosk.sh install --mode 800x480 --settings /tmp/vp/camhub/front.toml" <<< "$FRONT_CAM_PASSWORD"
+```
+
+The streams start once `/etc/viewport-viewer/lambda-url` holds the lab's streaming Lambda URL (the camhub README
+says how to pipe it in without printing it). Until then camhub runs the live view and the shared frames only.
+
 `install` also copies the script to `/usr/local/sbin/viewport-kiosk`, which then switches over SSH:
 
 | Command (with `sudo`) | What it does |
@@ -115,7 +128,7 @@ ssh "$P" "sudo -S -k -p '' bash /tmp/vpv/kiosk.sh install --mode 800x480 --camer
 | `viewport-kiosk live` | Back to the cameras |
 | `viewport-kiosk capture out.png` | Saves the picture the Pi is sending to the panel (FFmpeg's `kmsgrab`) |
 | `viewport-kiosk status` | The service, lightdm, tty1, automatic login, the display mode, and the viewer's log |
-| `viewport-kiosk uninstall` | Removes all of it and starts the desktop and tty1's login prompt again |
+| `viewport-kiosk uninstall` | Removes all of it (with camhub's venv, settings, Lambda URL and stream state) and starts the desktop and tty1's login prompt again |
 
 `journalctl -u viewport-viewer` shows the viewer's log (screen size, cameras, frame rate once a minute).
 
@@ -127,7 +140,8 @@ the front Pi on 22 December still waits; this was found after its reboot, and is
 **Before installing, `kiosk.sh` checks the network.** With nobody logged in, a network connection that is set to
 one user only, or keeps its Wi-Fi password in a user's keyring, never comes up. `kiosk.sh` refuses to install
 then, and says how to make the connection system-wide. The check was added after the front Pi failed to come
-back (below). A network that waits for a login is the most likely reason for that, but it hasn't been confirmed.
+back (below). That wasn't the reason, though: with automatic login off, the network came up after each power cycle
+(23 December, below).
 
 ### Why Qt's eglfs, and not cage or linuxfb
 
@@ -164,7 +178,8 @@ Before that reboot, the service worked when started by hand:
 | Desktop with automatic login, no viewer | 484 MB | 415 MB | – |
 | Desktop plus the viewer in it (Wayland), the old way | 460 MB | 491 MB | 117 MB |
 | Desktop stopped, viewer on eglfs (tty1's autologin session still open) | 591 MB | not measured | 146 MB |
-| Service only, after a reboot, nobody logged in | not measured: the Pi didn't come back | | |
+| Service only, after a power cycle, nobody logged in (23 December, both cameras) | 561 MB | not measured | 168 MB |
+| camhub with both streams (23 December, below) | 145–196 MB | not measured | 88 MB, plus 298 MB for the stream worker |
 
 The desktop's largest parts were labwc (63 MB), the taskbar (36 MB), xdg-desktop-portal-wlr (32 MB), Raspberry
 Pi Connect's screen sharing (wayvnc, 30 MB, plus 16 MB for `rpi-connectd`), PipeWire (38 MB) and the desktop
@@ -189,6 +204,69 @@ file manager (16 MB). Without the desktop, Raspberry Pi Connect can still give a
 
 Then comment `@claude` in PR 258, so a run can find what kept it off the network, fix it, and take the mask out of
 `cmdline.txt`.
+
+### On the front Pi, 23 December: camhub, and the restarts
+
+Sterling power-cycled the Pi on 22 December. It came back from both power cycles, but not from either
+`systemctl reboot`. That rules out the network waiting for a login (automatic login is off now) as the cause.
+
+**camhub runs the front unit now.** It was installed with `--settings ../camhub/front.toml`. Both cameras are on
+the panel at 30 fps, and each has its own YouTube stream: `rePowder front HQ cam` and `rePowder front wide cam`,
+unlisted, 720p at 1 fps, face-blurred on the Pi. Vision code on the Pi can read each camera's full-size frames.
+
+**An hour with everything running** (00:43 to 01:44 UTC, camhub's and the stream worker's per-minute logs):
+
+| | HQ (imx477) | Wide (imx708) |
+|---|---|---|
+| Camera | 29.8–30.0 fps | 29.8–30.0 fps |
+| Live view | 29.5–30.0 fps, mean 29.8 | 29.4–30.0 fps, mean 29.8 |
+| YouTube stream (720p) | 1.00 fps every minute; slowest frame 0.91 s | 1.00 fps every minute; slowest frame 0.99 s |
+
+CPU use was 41–46 % of the four cores. Of the 990 MB, 145–196 MB was available: camhub took 86–96 MB (PSS) and the
+stream worker 297–301 MB. The Pi ran at 55.6–60.0 °C and never throttled, and no stream restarted. At 00:53, 01:29
+and 01:45 UTC, each broadcast's live playlist was gaining a 2 s segment about every 2 s. That was checked with
+yt-dlp through the Pi's network, since YouTube asks the runner to sign in.
+
+**Restarts: four `systemctl reboot`s in a row came back, each in 47 to 48 s.** Each brought back the network, the
+live view and both streams (01:51 to 02:03 UTC). A bare reset at 01:45 (sysrq `b`, which skips the shutdown) came
+back too. After each reboot:
+
+- **The saved console log (ramoops) shows the kernel's whole shutdown:** all 140 devices, then
+  `reboot: Restarting system`, 0.7 s after systemd's last step. The guard never had to step in.
+- **Both streams went back to their broadcasts,** so their links kept working, and YouTube took them.
+
+**So the earlier failures weren't reproduced, and their cause is unknown.** The journal was kept in RAM then, so
+they left no record. Since then, automatic login has been turned off, the desktop no longer runs, and camhub has
+replaced viewer.py. If a reboot hangs again:
+
+- **In the kernel's shutdown:** the hook resets the Pi 60 s after systemd's last step, or the hardware watchdog does
+  2 min after. After the next boot, the console log of the hang is in `/var/lib/systemd/pstore/`.
+- **Earlier, in a service:** the persistent journal has it (`journalctl -b -1`). systemd gives up on a stuck service
+  after 90 s (20 s for camhub) and carries on.
+- **After the reset, in the boot firmware:** nothing can reset the Pi then, and the panel stays black. It needs a
+  power cycle. The bare reset at 01:45 showed that the boot after a reset works.
+
+**One problem found: the wide camera's first start after boot sometimes fails.** At 3 of the 5 boots on 23
+December, and with viewer.py at the power-cycle boot on 22 December, the kernel refused the Module 3 Wide's first
+start, 11 s after boot (`rp1-cfe 1f00128000.csi: Failed to start media pipeline: -32`). Retrying in the same
+process failed every time, but a new process started it. camhub used to wait 30 s before restarting, which blanked
+the wide tile and held up both streams. Now, in the first 2 minutes after boot, it exits at once and systemd starts
+it again. At the fourth reboot the start failed at 11 s, and both cameras were running by 18 s.
+
+**What changed on the Pi on 23 December, and how to undo it.** The camhub files match this branch. Copies of the
+two boot files from before the change are next to them, as `*.bak-2026-12-23`.
+
+| Change | Why | Undo |
+|---|---|---|
+| `/etc/systemd/journald.conf.d/60-persistent.conf`: `Storage=persistent`, `SystemMaxUse=200M` | Raspberry Pi OS keeps the journal in RAM only (`/usr/lib/systemd/journald.conf.d/40-rpi-volatile-storage.conf`), so a failed restart left no log | `sudo rm` the file, `sudo systemctl restart systemd-journald`, `sudo rm -r /var/log/journal` |
+| ` watchdog.stop_on_reboot=0` at the end of `/boot/firmware/cmdline.txt` | Raspberry Pi OS already runs the hardware watchdog (systemd's `RuntimeWatchdogSec=1m`, `RebootWatchdogSec=2m`), but the kernel's reboot stops it before shutting down the devices, so a hang there never recovered. With this, the watchdog resets the Pi about 2 min after a stuck reboot. | Take the word out (or copy `cmdline.txt.bak-2026-12-23` back) and reboot |
+| `dtoverlay=ramoops-pi5,total-size=0x40000,record-size=0x8000,console-size=0x20000` at the end of `/boot/firmware/config.txt` | Keeps the kernel's console log in RAM across a reset that doesn't cut the power. `systemd-pstore` saves it at the next boot, in `/var/lib/systemd/pstore/`, so a reboot that hangs in the kernel leaves evidence. | Delete the line (or copy `config.txt.bak-2026-12-23` back) and reboot |
+| `/usr/lib/systemd/system-shutdown/viewport-reboot-guard` | Runs as the last step before the kernel's reboot. It logs each device's shutdown to that console log, and resets the Pi with sysrq `b` if the kernel hasn't done so 60 s later | `sudo rm` it |
+| camhub: `/usr/local/lib/viewport-viewer/` (camhub's files, `venv/` with OpenCV and deface, the YuNet model), `/etc/viewport-viewer/camhub.toml`, `/etc/viewport-viewer/lambda-url` (mode 600), `/var/lib/private/viewport-viewer/` (each stream's broadcast, with its key, mode 600) and `viewport-viewer.service` | The program itself | `sudo viewport-kiosk uninstall` removes all of it. To go back to the plain live view, run `kiosk.sh install --mode 800x480 --cameras imx477 imx708` |
+
+Nothing else changed. Raspberry Pi Connect is still on: its shell works, but its screen sharing (`rpi-connect-wayvnc`,
+a user service of the Pi's login user) restarts every few seconds, since there's no desktop left to share.
+`systemctl --user disable --now rpi-connect-wayvnc` as that user would stop it.
 
 ## What has been tested (`install.sh`, 28 November)
 

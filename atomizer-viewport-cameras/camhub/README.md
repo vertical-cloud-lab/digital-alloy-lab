@@ -41,7 +41,9 @@ camera ─> picamera2 ──┤
 - **The streams are a separate process.** `camhub.py` starts `ytstream.py` (one process, a thread per stream) and
   restarts it, after 10 s, then longer, if it exits. It reads frames like any other program, so the Lambda, the
   network, YouTube or ffmpeg failing can never hold up a camera or the screen. A camera that fails or goes silent
-  for 30 s makes `camhub.py` exit, and systemd starts it again.
+  for 30 s makes `camhub.py` exit, and systemd starts it again. In the first 2 minutes after boot, a camera that
+  fails to start makes it exit at once. The Pi 5 sometimes refuses a camera's first start after boot, and only a
+  new process gets past that ([viewer README](../viewer/README.md#on-the-front-pi-23-december-camhub-and-the-restarts)).
 - **The screen comes first.** On the front Pi, `camhub.py` runs on cores 0 and 1 (`screen.cpus`) and the streams
   on cores 2 and 3 (`youtube.cpus`), at nice 10 and with a higher OOM score, so the kernel's out-of-memory killer
   takes a stream before the screen.
@@ -124,9 +126,10 @@ HQ frame (960 × 720 picture) takes 248 ms of CPU in CenterFace and 115 ms in Yu
 | none (viewer.py, before camhub) | 30.0 fps | – | 7 % | 561 MB |
 | 5 fps, a process per stream | 18 fps | 1.5–1.9 fps | 95 % | 205 MB |
 | 2 fps, one process, cores 2–3 | 27 fps | 1.4–1.7 fps | 68 % | 174 MB |
-| **1 fps, one process, cores 2–3** | **29.6 fps** | **1.0 fps** | **44 %** | **172 MB** |
+| **1 fps, one process, cores 2–3** | **29.8 fps** | **1.0 fps** | **43 %** | **182 MB** |
 
-So the front unit streams 720p at 1 fps per camera (`front.toml`). A Pi with one camera, or more memory, can stream
+The last row is the mean of an hour with everything running (23 December, 00:43 to 01:44 UTC). Over that hour the
+live view never fell below 29.4 fps, and memory available never below 145 MB. So the front unit streams 720p at 1 fps per camera (`front.toml`). A Pi with one camera, or more memory, can stream
 faster: the panel Pi streams one camera at 1080p, 3 fps. To trade the other way, lower `resolution` (the
 detectors then work on a smaller picture), or the detectors' sizes (`centerface_width`, `yunet_width`, which find
 smaller faces the larger they are).
