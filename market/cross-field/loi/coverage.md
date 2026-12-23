@@ -50,6 +50,21 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   Design (Nibley, Utah), listed as contract manufacturer of Vy Spine's printed FortiVy cage; no public source says
   whether it prints, so it was added as an I1 row. Who prints for the regional makers is still the first question
   on each call.
+- **Other regional establishments in FDA's registration data.** A sweep of FDA's registration and listing data
+  ([openFDA](https://open.fda.gov/apis/device/registrationlisting/), 2026-12-23) for the interbody-cage product codes
+  (MAX, ODP, OVD, OVE) in Utah and the Intermountain West added Addivation Medical (Reno) and Zigg Design (Nibley) as
+  rows, and confirmed that 3D Systems' Littleton site makes interbody devices for other companies. It also found
+  these, which were not added:
+  - Blustone Synergy (Pueblo, Colorado): its Lavaflow cages are PEEK with a titanium plasma coating (K203520), not
+    printed.
+  - Boulder BioMed (Boulder, Colorado): listed as contract sterilizer of Carlsmed's printed aprevo cages, not as
+    their maker. It could help later with cleaning and sterilizing printed lattices.
+  - Nypro Healthcare Baja's Albuquerque site (New Mexico): listed as contract manufacturer and sterilizer for
+    DePuy Synthes' printed EIT Cellular Titanium and CONDUIT cages, whose listed maker is EIT in Germany.
+  - Paragon Medical (Smithfield, Utah) and XCIX Design (Richmond, Utah): contract manufacturers listed for
+    interbody-cage codes without device names. No source read shows either one printing titanium. Both are in
+    Cache Valley with Zigg Design, so one trip could cover all three.
+  - SINTX Technologies (Salt Lake City): contract manufacturer of silicon nitride cages, not titanium.
 - **Stryker's Facial iD (patient-specific CMF plates).** In the medical catalog; Stryker's spine business moved to
   VB Spine, and one Stryker row was enough for this round.
 - **Onkos Surgical and Paragon 28's other printed implants.** In the catalog; not patient-specific titanium plates.

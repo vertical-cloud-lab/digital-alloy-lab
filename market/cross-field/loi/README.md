@@ -65,12 +65,12 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-61 targets at 53 organizations, 43 of the rows at companies; 33 in Utah or the Intermountain West (14 in Utah); 19 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+62 targets at 54 organizations, 44 of the rows at companies; 34 in Utah or the Intermountain West (14 in Utah); 19 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `E1-h2-burner` (11) | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) | Colorado School of Mines (ADAPT), CO (12) | Solar Turbines (Caterpillar), CA (12) |
-| `I1-interbody-cage` (17) | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
+| `I1-interbody-cage` (18) | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
 | `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
 | `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
 | `I3-patient-specific` (8) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) | KLS Martin (Individual Patient Solutions), FL (10) |
@@ -150,8 +150,10 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - Additive Implants and Foundation Surgical Group in Arizona
   - Spinepoint in Nevada
 
-  Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine. This matches thread 1's
-  510(k) lookup (`data/i1_cage_by_state.csv` on its branch).
+  Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine, which matches thread
+  1's 510(k) lookup (`data/i1_cage_by_state.csv` on its branch). FDA's registration data add a tenth, Addivation
+  Medical in Reno, whose electron-beam-melted titanium cage (K190291) the lookup missed because its 2019 clearance
+  gives a New Jersey address.
   - **Nexus Spine ranks first overall.** Its devices grew out of BYU's compliant-mechanisms research, and a member
     of that BYU team works there
     ([Deseret News, 2021](https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs)).
@@ -166,8 +168,10 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - **Who makes the cages:** FDA's registration data list Nexus Spine, Additive Implants and Foundation Surgical
     Group as specification developers that do not manufacture at their own sites, and Innovasis's Utah site as
     the manufacturer of its cage lines. They name Zigg Design, a contract manufacturer in Nibley, Utah, as maker of
-    Vy Spine's printed FortiVy cage and most of Vy Spine's line, so Zigg is now a target too. None of these
-    records says who does the printing itself, so that is the first question on each call.
+    Vy Spine's printed FortiVy cage and most of Vy Spine's line, so Zigg is now a target too, and list 3D Systems'
+    Littleton site as contract manufacturer of interbody devices for other companies. None of these records says
+    who does the printing itself, so that is the first question on each call. The other establishments found are
+    in [`coverage.md`](coverage.md).
 - **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
   irradiations that need ATR, MITR, TREAT or HFIR do not qualify for rapid-turnaround experiments "due to
   expense/duration" ([NRDS](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5)).
@@ -243,7 +247,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 174 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 177 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

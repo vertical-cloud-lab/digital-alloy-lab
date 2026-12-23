@@ -819,8 +819,9 @@ targets:
       including titanium alloy cutting and drilling guides (K192192, 2020), and for its VSP PEEK cranial implant, 3D
       printed by material extrusion (K231834, 2024). It says it provided expertise in process controls, device design
       optimization, additive manufacturing workflows and regulatory strategy for Walter Reed's printed titanium
-      cranial plate (K253116; 3D Systems release, July 2026). Whether it prints titanium cages for spine makers today
-      was not confirmed.
+      cranial plate (K253116; 3D Systems release, July 2026). FDA's registration data list its Littleton site
+      (registered as Medical Modeling, a 3D Systems company) as contract manufacturer of cervical and lumbar
+      intervertebral fusion devices for other companies, without naming the devices or saying how they are made.
     role_to_approach: Head of healthcare manufacturing or of medical-device applications engineering
     email_hook: >-
       Littleton already prints cleared medical devices, so you know what keeping a validated printing process costs.
@@ -831,12 +832,15 @@ targets:
     likelihood: 3
     likelihood_reason: Colorado; a printer maker may treat the lab as a customer or a competitor.
     value: 4
-    value_reason: A regional maker of printed medical devices; its spine work is not confirmed.
+    value_reason: >-
+      A regional maker of printed medical devices, FDA-listed as contract manufacturer of interbody fusion devices
+      (which ones is not public).
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K231834.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K192192.pdf
       - https://www.3dsystems.com/press-releases/3d-systems-enables-first-fda-clearance-implant-point-care-institution
+      - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22MEDICAL+MODELING%22+AND+products.product_code:MAX&limit=20
     notes: >-
       Its stronger tie is to I3 (see that row). The Walter Reed work is 3D Systems' own account; DHA's article on the
       plate names no company.
@@ -995,6 +999,43 @@ targets:
       clearance letters went to its regulatory consultant in Ohio. FDA's registration data list its Phoenix site as a
       specification developer that does not manufacture there, and no contract manufacturer lists SureMAX. Check that
       the line is still sold before writing.
+
+  - part_id: I1-interbody-cage
+    target: Addivation Medical
+    short_name: Addivation Medical (printed titanium cervical cages)
+    unit_or_program: >-
+      Addivation Medical Cervical Interbody System (K190291, 2019): hollow titanium cervical cages built by
+      electron-beam melting
+    location: Reno, NV
+    region: intermountain-west
+    target_type: spine-device-maker
+    relation_to_part: >-
+      sells a printed titanium cage: its cervical interbody cages are hollow titanium cages built by electron-beam
+      melting, tested to ASTM F2077 and F2267 and cleared in 2019 with Stryker's Tritanium C as primary predicate
+      (K190291). FDA's registration data list the company in Reno, Nevada, registered through 2026, as a
+      specification developer that does not manufacture there.
+    role_to_approach: Founder or head of product development
+    email_hook: >-
+      Your cervical cages are built by electron-beam melting (K190291); we study how the printing route and powder
+      lot change a titanium cage's surface and strength.
+    gain: >-
+      Data comparing printing routes and powder lots on cages like its own, and a regional lab for development
+      builds.
+    letter_they_provide: >-
+      A letter of intent: the cage sizes of interest, its F2077 and F2267 requirements, and a statement that it
+      would evaluate printed cages from the lab's process.
+    likelihood: 3
+    likelihood_reason: Nevada, but a small maker with one clearance (2019) and no public website found; needs an introduction.
+    value: 5
+    value_reason: Owns a printed titanium cage, the anchor family.
+    confidence: verified
+    sources:
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190291.pdf
+      - https://api.fda.gov/device/registrationlisting.json?search=registration.name:%22ADDIVATION%22&limit=10
+    notes: >-
+      Thread 1's state lookup missed it because the 2019 clearance gives the applicant's city as Monmouth Beach, New
+      Jersey; FDA's registration data now place it in Reno. Its device records in FDA's GUDID database date from
+      2020. Check that the line is still sold before writing.
 
   - part_id: I1-interbody-cage
     target: Foundation Surgical Group
