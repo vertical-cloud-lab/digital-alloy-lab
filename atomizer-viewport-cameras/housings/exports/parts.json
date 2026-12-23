@@ -10,7 +10,11 @@
   },
   "top": {
    "step": "exports/top_unit.step",
-   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + touch_display_5in + pi5_top + camera_cable"
+   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_screen_box + top_screen_bezel + top_screen_magnets + pi5_top + touch_display_2_5in_top + camera_cable"
+  },
+  "top28": {
+   "step": "exports/top-2in8/top_display_2in8.step",
+   "holds": "top_display_box_2in8 + top_display_bezel_2in8 + pi5_top_2in8 + display_2in8_dsi"
   }
  },
  "print_files": [
@@ -101,6 +105,44 @@
    ],
    "materials": [
     "PETG, black"
+   ],
+   "bbox_mm": [
+    154.3,
+    102.3,
+    18.5
+   ],
+   "on_bed": [
+    0.0,
+    18.5
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/top_screen_bottom.step",
+   "bodies": [
+    "top_screen_box_PETG"
+   ],
+   "materials": [
+    "PETG"
+   ],
+   "bbox_mm": [
+    154.3,
+    107.2,
+    54.5
+   ],
+   "on_bed": [
+    0.0,
+    54.5
+   ],
+   "valid": true
+  },
+  {
+   "file": "exports/print/top_screen_top.step",
+   "bodies": [
+    "top_screen_bezel_PETG"
+   ],
+   "materials": [
+    "PETG"
    ],
    "bbox_mm": [
     154.3,
@@ -297,33 +339,33 @@
    "valid": true
   },
   {
-   "name": "top_display_box",
-   "unit": "top28",
+   "name": "top_screen_box",
+   "unit": "top",
    "material": "PETG",
-   "note": "holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back",
+   "note": "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, USB and Ethernet and the camera ribbon (out of its top); print on its back",
    "bbox_mm": [
-    96.0,
-    102.0,
-    43.5
+    154.3,
+    107.2,
+    54.5
    ],
-   "volume_cm3": 72.2,
-   "grams_petg": 92.0,
-   "stl": "exports/stl/top_display_box.stl",
+   "volume_cm3": 94.6,
+   "grams_petg": 120.0,
+   "stl": "exports/stl/top_screen_box.stl",
    "valid": true
   },
   {
-   "name": "top_display_bezel",
-   "unit": "top28",
+   "name": "top_screen_bezel",
+   "unit": "top",
    "material": "PETG",
-   "note": "holds the 2.8 in display; print face down",
+   "note": "the door casing's bezel, unchanged: holds the Touch Display 2; print face down",
    "bbox_mm": [
-    96.0,
-    98.0,
-    10.5
+    154.3,
+    102.3,
+    18.5
    ],
-   "volume_cm3": 20.8,
-   "grams_petg": 26.0,
-   "stl": "exports/stl/top_display_bezel.stl",
+   "volume_cm3": 59.8,
+   "grams_petg": 76.0,
+   "stl": "exports/stl/top_screen_bezel.stl",
    "valid": true
   },
   {
@@ -354,6 +396,36 @@
    "volume_cm3": 121.9,
    "grams_petg": 155.0,
    "stl": "exports/one-camera/front_box_1cam_cm3.stl",
+   "valid": true
+  },
+  {
+   "name": "top_display_box_2in8",
+   "unit": "top28",
+   "material": "PETG",
+   "note": "fallback: holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back",
+   "bbox_mm": [
+    96.0,
+    102.0,
+    43.5
+   ],
+   "volume_cm3": 72.2,
+   "grams_petg": 92.0,
+   "stl": "exports/top-2in8/top_display_box_2in8.stl",
+   "valid": true
+  },
+  {
+   "name": "top_display_bezel_2in8",
+   "unit": "top28",
+   "material": "PETG",
+   "note": "fallback: holds the 2.8 in display; print face down",
+   "bbox_mm": [
+    96.0,
+    98.0,
+    10.5
+   ],
+   "volume_cm3": 20.8,
+   "grams_petg": 26.0,
+   "stl": "exports/top-2in8/top_display_bezel_2in8.stl",
    "valid": true
   }
  ],
@@ -557,35 +629,35 @@
     "a": "rod",
     "b": "camera_cable",
     "overlap_mm3": 33.98,
-    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    },
    {
     "unit": "top",
     "a": "top_camera_pod",
     "b": "camera_cable",
     "overlap_mm3": 3.89,
-    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    },
    {
     "unit": "top",
     "a": "top_pod_lid",
     "b": "camera_cable",
     "overlap_mm3": 9.09,
-    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    },
    {
     "unit": "top",
     "a": "cm3_top",
     "b": "camera_cable",
     "overlap_mm3": 3.38,
-    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    },
    {
     "unit": "top",
     "a": "pi5_top",
     "b": "camera_cable",
-    "overlap_mm3": 85.48,
-    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+    "overlap_mm3": 33.52,
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    }
   ],
   "pairs_checked": 95,
@@ -698,50 +770,359 @@
     "gap_mm": 146.2,
     "nearest": "top_dock",
     "arm_gap_mm": 174.5,
-    "arm_nearest": "top_camera_pod"
+    "arm_nearest": "top_camera_pod",
+    "screen_gap_mm": 146.6
    },
    "15": {
-    "gap_mm": 117.8,
-    "nearest": "top_dock",
+    "gap_mm": 109.9,
+    "nearest": "top_screen_box",
     "arm_gap_mm": 137.2,
-    "arm_nearest": "top_camera_pod"
+    "arm_nearest": "top_camera_pod",
+    "screen_gap_mm": 109.9
    },
    "30": {
-    "gap_mm": 79.3,
-    "nearest": "top_dock",
+    "gap_mm": 73.3,
+    "nearest": "top_screen_box",
     "arm_gap_mm": 82.1,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 73.3
    },
    "45": {
     "gap_mm": 44.0,
     "nearest": "top_dock",
     "arm_gap_mm": 78.8,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 51.5
    },
    "60": {
     "gap_mm": 34.2,
     "nearest": "top_dock",
     "arm_gap_mm": 88.8,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 62.4
    },
    "75": {
     "gap_mm": 38.0,
     "nearest": "top_dock",
     "arm_gap_mm": 106.8,
-    "arm_nearest": "rod"
+    "arm_nearest": "rod",
+    "screen_gap_mm": 85.0
    },
    "90": {
     "gap_mm": 49.4,
     "nearest": "top_dock",
     "arm_gap_mm": 126.4,
-    "arm_nearest": "base_arms"
+    "arm_nearest": "base_arms",
+    "screen_gap_mm": 140.2
    },
    "105": {
     "gap_mm": 102.6,
     "nearest": "top_dock",
     "arm_gap_mm": 173.9,
-    "arm_nearest": "base_arms"
+    "arm_nearest": "base_arms",
+    "screen_gap_mm": 200.1
    }
+  },
+  "top_screen": {
+   "footprint_mm": {
+    "x": [
+     -32.2,
+     122.2
+    ],
+    "y": [
+     165.5,
+     220.0
+    ],
+    "z": [
+     1603.4,
+     1710.6
+    ]
+   },
+   "on_cabinet_top": true,
+   "cabinet_edges_mm": {
+    "left": 82.8,
+    "front": 0.5
+   },
+   "overlap_with_cabinet_mm3": 0.0,
+   "gap_to_closed_lid_mm": 146.6,
+   "gaps_to_top_unit_mm": {
+    "top_dock": 12.4,
+    "dock_magnets": 16.4,
+    "magnetic_base": 32.8,
+    "base_arms": 41.1,
+    "base_clamp": 104.8,
+    "rod": 99.1,
+    "top_camera_pod": 298.8,
+    "top_pod_lid": 326.6,
+    "cm3_top": 327.6,
+    "camera_cable": 0.0
+   },
+   "bezel_same_as_door": {
+    "volume_cm3": [
+     59.828,
+     59.828
+    ],
+    "bbox_mm": [
+     [
+      154.31,
+      102.31,
+      18.51
+     ],
+     [
+      154.3,
+      102.3,
+      18.5
+     ]
+    ],
+    "difference_mm3": 0.0
+   }
+  }
+ },
+ "top_screen": {
+  "stability": {
+   "mass_g": 392,
+   "parts_g": {
+    "top_screen_box": 120.1,
+    "top_screen_bezel": 76.0,
+    "top_screen_magnets": 4.6,
+    "pi5_top": 66.0,
+    "touch_display_2_5in_top": 125.0
+   },
+   "com": [
+    45.9,
+    193.9,
+    1652.3
+   ],
+   "com_height_mm": 48.9,
+   "top_height_mm": 107.2,
+   "foot_y": [
+    165.5,
+    220.0
+   ],
+   "tip_backward_N": {
+    "weight_only": 0.94,
+    "with_magnets": 6.1
+   },
+   "tip_forward_N": {
+    "weight_only": 1.02,
+    "with_magnets": 6.0
+   },
+   "slide_N": {
+    "weight_only": 1.15,
+    "with_magnets": 7.2
+   }
+  },
+  "cable": {
+   "part": "Raspberry Pi Camera Cable Standard - Mini, 500 mm",
+   "way": "out of the box's top, along the rod",
+   "stretches_mm": {
+    "in the pod": 48.7,
+    "along the rod": 176.7,
+    "rod to box": 179.6,
+    "in the box": 35.7
+   },
+   "polyline_mm": 440.8,
+   "center_line_mm": 436.7,
+   "tight_bends": [
+    {
+     "at": "in the pod / in the pod",
+     "turn_deg": 90,
+     "r_mm": 0.3
+    },
+    {
+     "at": "in the pod / in the pod",
+     "turn_deg": 90,
+     "r_mm": 2.9
+    },
+    {
+     "at": "rod to box / in the box",
+     "turn_deg": 79,
+     "r_mm": 4.8
+    },
+    {
+     "at": "in the box / in the box",
+     "turn_deg": 82,
+     "r_mm": 1.4
+    }
+   ],
+   "aim_slack_mm": 30.0,
+   "needed_mm": 466.7,
+   "cable_mm": 500.0,
+   "usable_mm": 491.0,
+   "spare_mm": 24.3,
+   "reaches": true,
+   "route": {
+    "in the pod": [
+     [
+      0.0,
+      -156.6,
+      1673.1
+     ],
+     [
+      0.0,
+      -156.0,
+      1673.3
+     ],
+     [
+      0.0,
+      -158.1,
+      1678.7
+     ],
+     [
+      0.0,
+      -131.6,
+      1689.2
+     ],
+     [
+      0.0,
+      -118.0,
+      1687.5
+     ]
+    ],
+    "along the rod": [
+     [
+      0.0,
+      -118.0,
+      1687.5
+     ],
+     [
+      0.0,
+      46.3,
+      1752.7
+     ]
+    ],
+    "rod to box": [
+     [
+      0.0,
+      46.3,
+      1752.7
+     ],
+     [
+      12.0,
+      59.2,
+      1741.8
+     ],
+     [
+      58.7,
+      208.0,
+      1711.2
+     ]
+    ],
+    "in the box": [
+     [
+      58.7,
+      208.0,
+      1711.2
+     ],
+     [
+      58.7,
+      208.0,
+      1703.3
+     ],
+     [
+      58.7,
+      204.5,
+      1678.2
+     ],
+     [
+      58.7,
+      202.0,
+      1678.2
+     ]
+    ]
+   }
+  },
+  "pi_in_box": {
+   "holes": [
+    [
+     -37.8,
+     24.5
+    ],
+    [
+     -37.8,
+     -24.5
+    ],
+    [
+     20.2,
+     24.5
+    ],
+    [
+     20.2,
+     -24.5
+    ]
+   ],
+   "usbc": [
+    [
+     -34.6,
+     21.7,
+     -3.8
+    ],
+    [
+     -25.6,
+     29.3,
+     -0.5
+    ]
+   ],
+   "cam0": [
+    [
+     12.2,
+     12.0,
+     -6.0
+    ],
+    [
+     15.1,
+     27.3,
+     -0.5
+    ]
+   ],
+   "cam1": [
+    [
+     5.9,
+     12.0,
+     -6.0
+    ],
+    [
+     8.8,
+     27.3,
+     -0.5
+    ]
+   ],
+   "ports": [
+    [
+     25.5,
+     -26.6,
+     -16.5
+    ],
+    [
+     46.7,
+     28.0,
+     -0.5
+    ]
+   ],
+   "cooler": [
+    [
+     -34.8,
+     -19.0,
+     -10.5
+    ],
+    [
+     17.2,
+     21.0,
+     -0.5
+    ]
+   ],
+   "board": [
+    [
+     -41.3,
+     -28.0,
+     -0.5
+    ],
+    [
+     43.7,
+     28.0,
+     1.1
+    ]
+   ]
   }
  },
  "front_tilt": {

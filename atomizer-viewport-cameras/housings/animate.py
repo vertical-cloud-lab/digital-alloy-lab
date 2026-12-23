@@ -41,6 +41,7 @@ PL = H.placements(MD)
 G = H.top_geometry(MD)
 PIECES = H.all_pieces()
 ARM_GAP = min(v["arm_gap_mm"] for v in H.lid_swing(PIECES, MD).values())
+SCREEN = np.array([H.T5_XY[0], H.T5_XY[1] + 4.0, MD.FR_Z[1] + 52.0])       # the top screen box's middle (world)
 
 
 def world(unit, local):
@@ -233,9 +234,9 @@ def top():
     def box_and_cable(u):
         fb(u)
         sc.show(N.get("cable", []), min(1.0, max(0.0, 2.0 * u - 1.0)))
-    sc.step("T.4", "The 5 in screen, with the Pi 5 on its back, stands at the cabinet's front edge facing the "
-            "operator. Raspberry Pi's 500 mm camera cable runs along the rod to the pod.", 2.0, box_and_cable,
-            hold=0.8)
+    sc.step("T.4", "The Pi 5 and the 5 in Touch Display 2 go in a box at the cabinet's front edge beside the dock, "
+            "sideways and facing the operator. Raspberry Pi's 500 mm camera cable runs from its top along the rod.",
+            2.0, box_and_cable, hold=0.8)
     def sight(u):
         sc.show(["sight"], u)
     sc.step("T.5", f"The camera looks through the window to the melt, {G['below_level']:.0f} deg below level and "
@@ -275,6 +276,9 @@ def stills():
         "door_unit": [tuple(world("door", (0, 0, 0)) + np.array([-560.0, -380.0, 260.0])),
                       tuple(world("door", (0, 0, 15))), (0, 0, 1)],
         "top_unit": [(-1000, -1300, 2300), tuple((G["post"] + G["lens"]) / 2 + np.array([0, 0, 40.0])), (0, 0, 1)],
+        # the 5 in screen's box, close up: from the operator's side, and from behind (its openings)
+        "top_screen": [tuple(SCREEN + np.array([260.0, -560.0, 260.0])), tuple(SCREEN), (0, 0, 1)],
+        "top_screen_back": [tuple(SCREEN + np.array([420.0, 520.0, 330.0])), tuple(SCREEN), (0, 0, 1)],
     }
     for name, cam in views.items():
         sc.cam = cam

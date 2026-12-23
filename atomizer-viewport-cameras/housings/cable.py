@@ -9,12 +9,12 @@ bend (BEND_R) where the stretches either side leave room, and the tighter ones a
 
     python cable.py         # prints the stretches, the total and what is left of 500 mm; writes exports/cable.json
 
-The Pi's port is placed from Raspberry Pi's drawing of the 5 in Touch Display 2 (product brief RP-010430-MM-1, page 4):
-outline 91.46 x 143.4 (portrait), the Pi's four stand-offs 49 x 58 apart and centered across it, the lower pair 33.91
-above its bottom edge, their ends (the Pi's underside) 14.92 behind the glass. The Pi sits as in the photos: its USB-C
-end toward the screen's own connector (the portrait's bottom), its components away from the screen. Its ports are from
-Raspberry Pi's drawing of the Pi 5, as in ../quickstart (CAM/DISP 0 53.5 to 56.4 mm from the USB-C end, 0.7 to 16 mm
-in from the HDMI edge; the cable goes in from the HDMI side).
+The Pi's port comes from the screen box (housings.t5_box and t5_layout): the 5 in Touch Display 2 lies sideways in the
+door casing's bezel, and the Pi 5 sits on the display's stand-offs with its USB-C end toward the display's own
+connector, as in the 22 Dec photos, its HDMI edge up and its USB and Ethernet at the right. CAM/DISP 0 is a vertical
+socket 53.5 to 56.4 mm from the Pi's USB-C end and 0.7 to 16 mm in from its HDMI edge (Raspberry Pi's drawing of the
+Pi 5), so the ribbon leaves it square to the board, toward the box's back, on edge; it turns flat on its way up to the
+slot in the box's top.
 """
 from __future__ import annotations
 
@@ -33,40 +33,39 @@ IN_PI, IN_CAM = 4.0, 5.0     # how far each end goes into its connector (est.): 
 BEND_R = 5.0            # a gentle bend: 5 mm inside radius or more (est.; Raspberry Pi gives none, only "don't fold")
 AIM_SLACK = 30.0        # spare length in the loop between the rod and the box, so the arm can be re-aimed (est.)
 
-# Touch Display 2, 5 in (the drawing above): portrait frame, origin at the outline's center, X right and Y up as seen
-# from the front, Z out of the screen
-TD2_W, TD2_H = 91.46, 143.4
-TD2_PI_Z = 14.92                    # the Pi's underside (the stand-offs' ends), behind the glass
-TD2_HOLE_Y0 = -TD2_H / 2 + 33.91    # the lower pair of stand-offs
-PI_BOARD = 1.6
-# the Pi's CAM/DISP 0 port, its mouth, in the portrait frame: the HDMI edge is on the left seen from the front, and the
-# USB-C end (3.5 mm past the lower holes) toward the bottom; the port's center is 8.35 in from the HDMI edge
-CAM0_MOUTH_P = np.array([-28.0 + 8.35, TD2_HOLE_Y0 - 3.5 + 53.5, -(TD2_PI_Z + PI_BOARD + 1.25)])
-ETH_TOP_Z = -(TD2_PI_Z + PI_BOARD + 16.0)      # the Ethernet jack's top, the tallest part the cable passes
+# The screen box (housings.t5_box: the 5 in Touch Display 2, landscape, in the door casing's bezel, the Pi 5 on the
+# display's stand-offs, its HDMI edge up and its USB and Ethernet at the right). Box frame: origin at the rim's center
+# (the bezel's back face), x to the operator's right, y up, z toward the operator; the box's back wall is at z = -24.
+BOX_OH = H.TD2_5["h"] + 2 * H.FIT + 2 * H.D_BORDER        # the box's outside height: its top at y = BOX_OH / 2
+SLOT_Z = H.T5_CAM_SLOT_Z     # the slot in the box's top wall over CAM/DISP 0, this far behind the rim
 
 
-def display_axes(orient: str) -> np.ndarray:
-    """3 x 3: columns are the portrait frame's X, Y, Z in the display frame (x to the operator's right, y up, z toward
-    the operator). "portrait": as in the photos, USB and Ethernet up. "landscape": turned a quarter clockwise, seen
-    from the front, so the Pi's HDMI edge (and so the camera port) is at the top and its USB and Ethernet at the right."""
-    if orient == "portrait":
-        return np.eye(3)
-    return np.array([[0.0, 1, 0], [-1, 0, 0], [0, 0, 1]])
+def cam0_top() -> np.ndarray:
+    """The top of the Pi's CAM/DISP 0 socket, in the box frame: a vertical socket, so the ribbon leaves it square to
+    the board, toward the box's back."""
+    (x0, y0, z0), (x1, y1, z1) = H.t5_layout()["cam0"]
+    return np.array([(x0 + x1) / 2, (y0 + y1) / 2, min(z0, z1)])
 
 
-def in_box(orient: str, box_top: float, back: float) -> list[np.ndarray]:
-    """The cable's path inside the box, in the display frame, from the Pi's port to the box's top: box_top is the top's
-    outside (y), back the z the cable climbs at (behind the Pi's tallest parts)."""
-    A = display_axes(orient)
-    m = A @ CAM0_MOUTH_P
-    out = A @ np.array([0.0, -1.0, 0.0])                    # the way the port's mouth faces (toward the USB-C end)
-    p1 = m + out * 2.7                                      # the cable's stiffened end, straight
-    p2 = np.array([p1[0], p1[1], back])                     # off the board, behind the Pi's parts
-    if orient == "portrait":
-        return [m, p1, p2, np.array([p2[0], box_top, back])]
-    # landscape: the port's mouth faces left with the ribbon on edge (its width up and down); it climbs to the top with
-    # its width across, so it makes a quarter twist on the way back from the board (about 18 mm)
-    return [m, p1, p2, np.array([p2[0], box_top, back])]
+def in_box(exit: str) -> list[np.ndarray]:
+    """The cable from CAM/DISP 0 to where it leaves the box, in the box frame. "top": 2.5 mm straight out of the
+    socket, then up and back to a slot in the top wall over the socket, making its quarter twist on the way (the socket
+    holds it on edge; it leaves the top flat). "back": straight out of the back wall's slot (housings.t5_box), then up
+    the box's back to its top edge."""
+    c = cam0_top()
+    p1 = c + np.array([0.0, 0.0, -2.5])
+    if exit == "top":
+        return [c, p1, np.array([c[0], BOX_OH / 2 - H.WALL - 4.0, SLOT_Z]), np.array([c[0], BOX_OH / 2 + 1.5, SLOT_Z])]
+    zb = -H.T5_DEPTH - 3.0
+    return [c, np.array([c[0], c[1], zb]), np.array([c[0], BOX_OH / 2 + 1.5, zb])]
+
+
+def box_frame(g: dict, shift=(0.0, 0.0)) -> np.ndarray:
+    """The box frame's placement in world coordinates (housings.t5_place, plus the base's position), moved by shift
+    (x, y) on the cabinet top."""
+    m = H.t5_place(g).copy()
+    m[:3, 3] += g["base"] + np.array([shift[0], shift[1], 0.0])
+    return m
 
 
 def to_world(frame: np.ndarray, pts) -> list[np.ndarray]:
@@ -104,37 +103,16 @@ def past_clamp(g: dict) -> np.ndarray:
     return np.array([CLAMP_R + 2.0, clamp_front(g), H.T_SOCK_Z - CLAMP_R + 1.5])
 
 
-def route(g: dict | None = None, frame: np.ndarray | None = None, orient: str = "landscape",
-          flip: bool = H.T_CAM_FLIP, box_top: float | None = None, back: float | None = None):
-    """[(name, [points])]: the stretches in order from the camera to the Pi, in world coordinates. frame: the display
-    frame's 4 x 4 placement (default: the box at the cabinet's front edge beside the dock, display_frame())."""
+def route(g: dict | None = None, exit: str = "top", flip: bool = H.T_CAM_FLIP, shift=(0.0, 0.0)):
+    """[(name, [points])]: the stretches in order from the camera to the Pi, in world coordinates. exit: where the
+    cable leaves the screen box ("top" or "back", in_box); shift: the box moved on the cabinet top (x, y)."""
     g = g or H.top_geometry()
-    frame = display_frame(orient) if frame is None else frame
     m_pod = H.frame_matrix(g["board"], g["ex"], g["ey"], g["ez"])
     pod = to_world(m_pod, pod_path(g, flip))
     leave, past = to_world(m_pod, [np.array([0.0, rod_leave(g), ROD_TOP]), past_clamp(g)])
-    if box_top is None:
-        box_top = (TD2_W if orient == "landscape" else TD2_H) / 2 + H.FIT + BOX_BORDER
-    back = (ETH_TOP_Z - 3.5) if back is None else back
-    inside = to_world(frame, in_box(orient, box_top, back))[::-1]       # from the box's top down to the port
+    inside = to_world(box_frame(g, shift), in_box(exit))[::-1]          # from where it leaves the box to the socket
     return [("in the pod", pod), ("along the rod", [pod[-1], leave]), ("rod to box", [leave, past, inside[0]]),
             ("in the box", inside)]
-
-
-BOX_BORDER = 5.0        # the bezel's border round the display (the door casing's)
-BOX_FOOT = 4.0          # the foot under the box, on the cabinet top
-BOX_FACE = 2.5          # the bezel's face, in front of the glass
-BOX_X0 = -42.0          # the box's left side, just right of the dock (whose right-hand tab ends at x = -44.6)
-BOX_Y0 = 166.0          # the bezel's face: 1 mm behind the cabinet's front edge (y = 165)
-
-
-def display_frame(orient: str = "landscape") -> np.ndarray:
-    """The display frame (origin at the glass's center, x right, y up, z toward the operator) for a box standing on
-    the cabinet top at its front edge, just right of the dock, the screen facing the operator."""
-    w, h = (TD2_H, TD2_W) if orient == "landscape" else (TD2_W, TD2_H)
-    ow = w + 2 * H.FIT + 2 * BOX_BORDER
-    o = np.array([BOX_X0 + ow / 2, BOX_Y0 + BOX_FACE, H.M["cabinet_top"] + BOX_FOOT + BOX_BORDER + H.FIT + h / 2])
-    return H.frame_matrix(o, np.array([1.0, 0, 0]), np.array([0, 0, 1.0]), np.array([0, -1.0, 0]))
 
 
 def length(stretches) -> dict:
@@ -161,10 +139,11 @@ def length(stretches) -> dict:
         r = min(BEND_R, 0.5 * min(seg[i - 1], seg[i]) / math.tan(th / 2))
         cut += 2 * r * math.tan(th / 2) - r * th
         if r < BEND_R - 0.05:
-            tight.append(dict(at=names[i - 1] + " / " + names[i], turn_deg=round(math.degrees(th)), r_mm=round(r, 1)))
+            tight.append(dict(at=names[i - 1] + " / " + names[i], turn_deg=round(math.degrees(th)),
+                              r_mm=round(float(r), 1)))
     poly = float(seg.sum())
     return dict(stretches_mm={k: round(v, 1) for k, v in by.items()}, polyline_mm=round(poly, 1),
-                center_line_mm=round(poly - cut, 1), tight_bends=tight)
+                center_line_mm=round(float(poly - cut), 1), tight_bends=tight)
 
 
 def budget(stretches, slack: float = AIM_SLACK) -> dict:
@@ -177,47 +156,12 @@ def budget(stretches, slack: float = AIM_SLACK) -> dict:
 
 CABLE_COL = (0.86, 0.55, 0.18)      # the flat cable's amber
 
-# the Pi on the display's back, in the portrait frame: housings.pi5()'s x (its USB-C end to its USB and Ethernet end)
-# up the portrait, its y (from the HDMI edge) to the right, its parts (+z) away from the glass; its board's USB-C end
-# 3.5 mm below the lower stand-offs (the Pi 5's holes are 3.5 mm in from that end, 58 mm apart)
-PI_IN_PORTRAIT = np.array([[0.0, 1, 0, 0], [1, 0, 0, TD2_HOLE_Y0 - 3.5 + 42.5], [0, 0, -1, -TD2_PI_Z], [0, 0, 0, 1]])
-
-
-def td2() -> "H.cq.Workplane":
-    """Touch Display 2, 5 in, in its portrait frame (the drawing on page 4 of the brief): the 0.7 mm cover glass,
-    91.46 x 143.4 with 5 mm corners; the panel and its steel back, 72.96 x 122.74, 12.8 mm up from the glass's bottom
-    edge, 6.4 mm deep (14.92 - 8.5); the four stand-offs to 14.92 behind the glass."""
-    d = H.rbox(0, 0, TD2_W, TD2_H, -0.7, 0.0, 5.0)
-    y0 = -TD2_H / 2 + 12.8
-    d = d.union(H.box(-72.96 / 2, 72.96 / 2, y0, y0 + 122.74, -6.42, -0.7))
-    for x in (-24.5, 24.5):
-        for y in (TD2_HOLE_Y0, TD2_HOLE_Y0 + 58.0):
-            d = d.union(H.cyl(5.0, -TD2_PI_Z, -6.4, x, y))
-    return d
-
-
-def screen_pieces(g: dict | None = None, orient: str = "landscape") -> list:
-    """The Touch Display 2 and the Pi 5 on its back, at the cabinet's front edge beside the dock (display_frame), in
-    the top unit's frame. The printed box round them is the 5 in box's (its own request); this places what it holds."""
-    g = g or H.top_geometry()
-    A = np.eye(4)
-    A[:3, :3] = display_axes(orient)
-    m = display_frame(orient) @ A
-    m[:3, 3] -= g["base"]
-    return [H.Piece("touch_display_5in", "top", H.moved(td2().val(), m), "bought", H.BLACK,
-                    f"Raspberry Pi Touch Display 2, 5 in, {orient}, its face toward the operator", "box"),
-            H.Piece("pi5_top", "top", H.moved(H.pi5().val(), m @ PI_IN_PORTRAIT), "bought", H.PCB,
-                    "Pi 5 + Active Cooler on the display's back (camera in CAM/DISP 0, the display in CAM/DISP 1)",
-                    "box")]
-
-
-def cable_piece(g: dict | None = None, frame: np.ndarray | None = None, orient: str = "landscape",
-                dia: float = 3.0) -> "H.Piece":
+def cable_piece(g: dict | None = None, exit: str = "top", dia: float = 3.0) -> "H.Piece":
     """The cable's center line as a thin round bar (for the renders and the lid's swing; the real cable is a flat strip
     11.5 to 16 mm wide), in the top unit's frame (world, less the base's position)."""
     g = g or H.top_geometry()
     o = g["base"]
-    pts = [p - o for _, ps in route(g, frame, orient) for p in ps]
+    pts = [p - o for _, ps in route(g, exit) for p in ps]
     pts = [p for i, p in enumerate(pts) if i == 0 or np.linalg.norm(p - pts[i - 1]) > 1e-6]
     bar = None
     for a, b in zip(pts[:-1], pts[1:]):
@@ -228,24 +172,26 @@ def cable_piece(g: dict | None = None, frame: np.ndarray | None = None, orient: 
 
 
 def report(g=None) -> dict:
+    """The cable's budget for each way out of the box, with the camera turned over or not."""
     g = g or H.top_geometry()
     out = {}
-    for orient in ("landscape", "portrait"):
+    for exit in ("top", "back"):
         for flip in (True, False):
-            out[f"{orient}, camera {'turned over' if flip else 'as before'}"] = budget(route(g, orient=orient,
-                                                                                              flip=flip))
+            out[f"out of the box's {exit}, camera {'turned over' if flip else 'as before'}"] = budget(
+                route(g, exit, flip))
     return out
 
 
-def alternatives(g=None) -> dict:
+def alternatives(g=None, exit: str = "top") -> dict:
     """If the cable came up short: shortening the rod (the clamp, and where the cable leaves the rod, move toward the
-    pod), moving the base so the box can sit straight behind the rod, or hanging the box on the rod's back end."""
+    pod), moving the box along the cabinet's front edge, moving the base so the box can sit straight behind the clamp,
+    or hanging the box on the rod's back end."""
     g = g or H.top_geometry()
     m_pod = H.frame_matrix(g["board"], g["ex"], g["ey"], g["ez"])
     L1, L2 = H.T_ARMS
     out = {"shorter rod": {}}
     for d in (25.0, 50.0):
-        st = route(g)
+        st = route(g, exit)
         leave, past = to_world(m_pod, [np.array([0.0, rod_leave(g) - d, ROD_TOP]),
                                        past_clamp(g) - np.array([0.0, d, 0.0])])
         st[1] = ("along the rod", [st[1][1][0], leave])
@@ -254,24 +200,27 @@ def alternatives(g=None) -> dict:
         bend = math.degrees(math.pi - math.acos((L1 ** 2 + L2 ** 2 - reach ** 2) / (2 * L1 * L2)))
         out["shorter rod"][f"{d:.0f} mm"] = dict(spare_mm=budget(st)["spare_mm"], arm_reach_mm=round(reach),
                                                   arm_max_mm=round(L1 + L2), knee_bend_deg=round(bend))
-    global BOX_X0
-    x0, BOX_X0 = BOX_X0, -42.0 - 48.8               # the box's port straight behind the rod: the base moved aside
-    out["base moved, box behind the rod"] = dict(spare_mm=budget(route(g))["spare_mm"])
-    BOX_X0 = x0
+    out["box moved along the front edge"] = {f"{dx:+.0f} mm": budget(route(g, exit, shift=(dx, 0.0)))["spare_mm"]
+                                             for dx in (-10.0, 10.0, 20.0)}
+    port = to_world(box_frame(g), [cam0_top()])[0]
+    past = to_world(m_pod, [past_clamp(g)])[0]
+    dx = float(past[0] - port[0])                    # the box's port straight behind the clamp: the base moved aside
+    out["base moved, box behind the clamp"] = dict(box_moved_mm=round(dx), spare_mm=budget(route(
+        g, exit, shift=(dx, 0.0)))["spare_mm"])
     # the box hung on the rod's back end, behind the clamp: the cable leaves the rod as before, about 40 mm to the box
-    # and about 45 mm inside it to the Pi's port
-    st = route(g)
-    on_arm = length(st[:2])["center_line_mm"] + 40.0 + 45.0
+    # and about 35 mm inside it to the Pi's port
+    st = route(g, exit)
+    on_arm = length(st[:2])["center_line_mm"] + 40.0 + 35.0
     out["box on the rod's back end"] = dict(spare_mm=round(CABLE - IN_PI - IN_CAM - on_arm - AIM_SLACK, 1))
     return out
 
 
 # masses, g (est. unless noted): the 3/8 in x 10 in steel rod (computed); the pod and lid (13.5 cm3 of ASA), the
-# Camera Module 3 and set screw; the screen box: the 5 in Touch Display 2 (Raspberry Pi gives no weight; est. 110 g),
-# the Pi 5 and Active Cooler (about 65 g), the printed box and bezel (about 120 g of PETG) and screws
+# Camera Module 3 and set screw; the screen box: about 390 g with its Touch Display 2, Pi, bezel and magnets
+# (housings.t5_stability)
 M_ROD = 7.85e-3 * math.pi / 4 * H.T_ROD[0] ** 2 * H.T_ROD[1]
 M_POD = 20.0
-M_BOX = 300.0
+M_BOX = 390.0
 MAG_RATED = 80.0        # kg, the Neoteck's 176 lb, on thick steel
 MAG_SHEET = (0.05, 0.15)     # the share of it a 1 to 2 mm painted sheet might give (est.); measure it
 TIP_ARM = 0.030         # m: the magnet's pull acts at the base's center, 30 mm from the edge it would tip over (est.)
@@ -303,19 +252,27 @@ def loads(g=None) -> dict:
     return out
 
 
+def summary(g=None) -> dict:
+    """The drawn route's budget, for parts.json."""
+    g = g or H.top_geometry()
+    st = route(g)
+    return dict(part="Raspberry Pi Camera Cable Standard - Mini, 500 mm", way="out of the box's top, along the rod",
+                **budget(st), route={n: [np.round(p, 1).tolist() for p in ps] for n, ps in st})
+
+
 if __name__ == "__main__":
     g = H.top_geometry()
     res = report(g)
     for k, v in res.items():
         print(f"{k:34s} {v['stretches_mm']}  line {v['center_line_mm']}  need {v['needed_mm']}  spare {v['spare_mm']}"
               f"  tight {[(t['at'], t['r_mm']) for t in v['tight_bends']]}")
-    alt, ld = alternatives(g), loads(g)
+    alt, ld = dict(top=alternatives(g, "top"), back=alternatives(g, "back")), loads(g)
     print(json.dumps(alt, indent=1))
     print(json.dumps(ld, indent=1))
     pts = {name: [np.round(p, 1).tolist() for p in ps] for name, ps in route(g)}
     (HERE / "exports").mkdir(exist_ok=True)
     (HERE / "exports" / "cable.json").write_text(json.dumps(dict(
-        drawn=dict(layout="landscape, camera turned over", **budget(route(g)), route=pts),
+        drawn=dict(layout="out of the box's top, camera turned over", **budget(route(g)), route=pts),
         cable=dict(part="Raspberry Pi Camera Cable Standard - Mini, 500 mm", nominal_mm=CABLE, in_pi_mm=IN_PI,
                    in_camera_mm=IN_CAM, bend_r_mm=BEND_R, aim_slack_mm=AIM_SLACK),
         layouts=res, alternatives=alt, loads=ld), indent=1) + "\n")

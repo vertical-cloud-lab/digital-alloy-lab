@@ -1,7 +1,7 @@
 {
  "name": "top_unit_assembly",
  "fps": 15,
- "n_frames": 368,
+ "n_frames": 362,
  "size": [
   1280,
   720
@@ -33,27 +33,27 @@
   },
   {
    "label": "T.4",
-   "caption": "The 5 in screen, with the Pi 5 on its back, stands at the cabinet's front edge facing the operator. Raspberry Pi's 500 mm camera cable runs along the rod to the pod.",
+   "caption": "The Pi 5 and the 5 in Touch Display 2 go in a box beside the dock, sideways and facing the operator; four magnets in its foot hold it. The camera cable (about 0.9 m) runs along the arm.",
    "start_frame": 175,
-   "end_frame": 216
+   "end_frame": 210
   },
   {
    "label": "T.5",
    "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal, 448 mm away.",
-   "start_frame": 217,
-   "end_frame": 256
+   "start_frame": 211,
+   "end_frame": 250
   },
   {
    "label": "T.6",
    "caption": "The lid opens and closes past the arm: in the model the nearest gap is 79 mm. Check it on the machine before the first run.",
-   "start_frame": 257,
-   "end_frame": 310
+   "start_frame": 251,
+   "end_frame": 304
   },
   {
    "label": "T.7",
    "caption": "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same spot, aimed as before, as long as the knob stays locked.",
-   "start_frame": 311,
-   "end_frame": 367
+   "start_frame": 305,
+   "end_frame": 361
   }
  ]
 }

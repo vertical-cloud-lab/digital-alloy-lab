@@ -279,6 +279,11 @@ def top_figure():
         sc.add("hood_open", tess(hood, 0.3), MD.STEEL, "hood")
         img = Image.fromarray(render(sc, (g["lens"], g["look"], g["ey"]), fov, near=1.0))
         sc.pl.close()
+        if fov is CM3:
+            corners = [project(c + sx * MD.LID_WIN_W / 2 * np.array([1.0, 0, 0]) + sy * MD.LID_WIN_H / 2
+                               * np.cross(n, [1.0, 0, 0]), (g["lens"], g["look"], g["ey"]), fov)[2:]
+                       for sx in (-1, 1) for sy in (-1, 1)]
+            screen_figure(img, corners)
         f = 16.0 if fov is HQ16 else 4.74
         px = 57.1 * f / g["melt_dist"] / (1.55e-3 if fov is HQ16 else 1.4e-3)
         tiles.append(tile(img, title, [f"crucible bore about {px:.0f} px across at full resolution"]))
@@ -288,6 +293,40 @@ def top_figure():
         fig.paste(t, (k * (w + 10) + 10, 10))
     fig.save(HERE / "renders" / "camera_views.png", optimize=True)
     print("camera_views.png")
+
+
+def screen_figure(pic: Image.Image, corners: list) -> dict:
+    """renders/top_screen_orientation.png: the Camera Module 3's picture on the 5 in Touch Display 2 (720 x 1280),
+    sideways and upright, whole and cropped to the lid window (its corners' pixels, plus 4% each way)."""
+    xs, ys = [c[0] for c in corners], [c[1] for c in corners]
+    mx, my = 0.04 * (max(xs) - min(xs)), 0.04 * (max(ys) - min(ys))
+    box = (max(0, round(min(xs) - mx)), max(0, round(min(ys) - my)), min(pic.width, round(max(xs) + mx)),
+           min(pic.height, round(max(ys) + my)))
+    crop = pic.crop(box)
+    tiles, fills = [], {}
+    for (name, size), (what, im) in [(o, w) for o in (("sideways", (1280, 720)), ("upright", (720, 1280)))
+                                     for w in (("whole picture", pic), ("window crop", crop))]:
+        sw, sh = round(size[0] * 0.4), round(size[1] * 0.4)
+        k = min(sw / im.width, sh / im.height)
+        fit = im.resize((round(im.width * k), round(im.height * k)))
+        scr = Image.new("RGB", (sw + 28, sh + 28), (22, 22, 26))                      # the display's black border
+        scr.paste(Image.new("RGB", (sw, sh), (0, 0, 0)), (14, 14))
+        scr.paste(fit, (14 + (sw - fit.width) // 2, 14 + (sh - fit.height) // 2))
+        fills[f"{name}, {what}"] = round(fit.width * fit.height / (sw * sh), 2)
+        pad = Image.new("RGB", (max(scr.width, 330), scr.height), "white")             # room for the title
+        pad.paste(scr, ((pad.width - scr.width) // 2, 0))
+        tiles.append(tile(pad, f"{name.capitalize()}, {what}",
+                          [f"fills {fit.width * fit.height / (sw * sh):.0%} of the screen"], w=pad.width))
+    fig = Image.new("RGB", (sum(t.width for t in tiles) + 10 * len(tiles) + 10, max(t.height for t in tiles) + 20),
+                    "white")
+    x = 10
+    for t in tiles:
+        fig.paste(t, (x, 10))
+        x += t.width + 10
+    fig.save(HERE / "renders" / "top_screen_orientation.png", optimize=True)
+    info = dict(crop_px=list(box), crop_aspect=round(crop.width / crop.height, 2), fills=fills)
+    print("top_screen_orientation.png", info)
+    return info
 
 
 if __name__ == "__main__":
