@@ -62,7 +62,9 @@ What sets each part's calendar:
 - **`I1-interbody-cage` and `I3-patient-specific`** are about a year and a half. Process and cleaning validation, then
   ISO 10993 and FDA's review, set the pace; the cage's dynamic tests run alongside.
 - **`N2-irradiation-capsule`** is the shortest and cheapest. Its tests are bench tests, and NSUF provides the
-  reactor time at no cost to the researcher (it doesn't pay the researcher's salaries, travel or other costs).
+  reactor time at no cost to the researcher (it doesn't pay the researcher's salaries, travel or other costs). Getting
+  that time takes an award from DOE's annual call, about 13 months from letter of intent to start, which is not in the
+  totals ([N2](#n2-irradiation-capsule-irradiation-test-capsule-ornl-lpbf-316h-hfir-rabbit)).
 
 **Beside the aerospace wave.** Here are all twelve parts sorted by mid-case calendar time, with the aerospace six from
 PR 590's
@@ -332,6 +334,8 @@ the desktop LPBF FT-1.
   - Autoclaves: Argonne National Laboratory, Kinectrics or the vendor.
   - Irradiation and PIE: HFIR, ATR and MITR through the Nuclear Science User Facilities
     ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the researcher.
+    An irradiation in one of these reactors needs an award from DOE-NE's annual CINR call; NSUF's faster
+    rapid-turnaround experiments exclude them ([INL/MIS-26-92094](https://nrds.inl.gov/dataset/2026_nsuf_annual_program_review)).
 
 ## Part by part
 
@@ -578,6 +582,22 @@ equivalence set on the new machine and shorter confirmatory rupture tests. That 
   rebuilt (ORNL/TM-2026/4484), so the plan prints 20 sets for 6 insertions.
 - **Where it prints.** FT-1 is 11-15 mm tall, so it prints the 64 mm capsule whole only lying down; standing capsules
   need a taller machine (the Aconity MIDI or a qualified printer).
+- **Getting reactor time.** Outside ORNL's own programs, the first irradiation (N2-T09) comes through an NSUF award or
+  a DOE program.
+  - NSUF's rapid turnaround experiments, with calls twice a year, exclude irradiations "that require use of" ATR, MITR,
+    TREAT or HFIR "due to expense/duration" ([INL/MIS-26-92094](https://nrds.inl.gov/dataset/2026_nsuf_annual_program_review), May 2026). Thread 4
+    ([#639](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/639)) caught this in an earlier version
+    of N2-T09.
+  - That leaves DOE-NE's annual CINR call. In FY2026 ([DE-FOA-0003538](https://simpler.grants.gov/opportunity/5ddbd197-91c8-456e-8474-151dd852b15a)), letters of intent were due January 5,
+    2026, selections were expected September 30, 2026 and awards start February 1, 2027: about 13 months.
+  - Its access-only topic (NSUF-2) takes university, national laboratory or industry leads and offered up to 3 awards,
+    about $6 million of access value in all, with no money to the investigator. A university lead can instead ask for
+    access with R&D money (NSUF-1, up to $1 million).
+  - Awards with irradiation and PIE may run up to seven years, and the results must be published through OSTI.
+  - The 13 months are not in the totals, which assume no waiting for money (Limits). If the letter of intent goes in on
+    the program's first day, the award starts around day 390, about 135 days after the mid case's authorization
+    (N2-T08 ends on day 256), so the mid case would grow from 518 days to about 650. A program that starts just after
+    a call's deadline waits up to a year more (this plan's arithmetic).
 
 **Reduced route.** Once a printed design is accepted for routine use, later capsules of that design need only the
 per-capsule checks (dimensions, pressure test, leak test, the routine safety review), at roughly the cost of a
@@ -865,7 +885,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
 - **Estimates, not quotes.** Unit rates are public prices or agreement values where they exist and labeled estimates
   elsewhere (`rates.csv` says which). No partner's quote or rate is used, and no lab named here was contacted.
 - **Unlimited lab capacity and no waiting for money.** Real programs serialize tests that share a frame, a loop or a
-  reactor cycle, and wait on contracts and award calls. Both push the calendar toward the high case or beyond.
+  reactor cycle, and wait on contracts and award calls (for `N2`'s reactor time, about 13 months from letter of intent
+  to award). Both push the calendar toward the high case or beyond.
 - **No failures.** A failed test repeats on the critical path, often with a new build. The capsule leak tests show
   how common that is (3 of 8).
 - **One design, one machine, one powder supplier.** A second machine or powder source needs its own process
@@ -922,7 +943,9 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - EPRI NP-2681 (cobalt);
   - ORNL/TM-2025/4179, ORNL/TM-2026/4484 and ORNL/TM-2018/897 (capsules), and ORNL/TM-2021/2210 (the Browns Ferry
     channel fasteners);
-  - ANL-AMMT-028 (the draft code case), DOE O 414.1F and NSUF's 2026 user-access slides;
+  - ANL-AMMT-028 (the draft code case) and DOE O 414.1F;
+  - reactor access: NSUF's 2026 user-access slides and its May 2026 rapid-turnaround review (INL/MIS-26-92094), and
+    DOE's FY2026 CINR call (DE-FOA-0003538);
   - the loops: KAERI/TR-248/92, KAERI's PLUTO and hydraulic-loop papers (Korean Nuclear Society, 2006 and 2014),
     KEPCO Nuclear Fuel's debris-filtering method (NET, 2018), CEA's HERMES loops, and WCAP-17057-NP (GSI-191
     fuel-assembly tests);
