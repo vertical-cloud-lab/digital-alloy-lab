@@ -712,13 +712,44 @@ def add_credits(cut):
     cut.hold(max(4.0, d_nar))
 
 
+INTRO_CUES = ["hydrogen burner injector", "cooled turbine vane", "spinal fusion cage", "jaw reconstruction plate",
+              "debris filter", "irradiation capsule"]     # where N.INTRO names each part, in ORDER
+
+
+def six_grid(n_shown):
+    """The six parts in place (the assembly shots' last frames), the first ``n_shown`` filled in."""
+    img = Image.new("RGB", (W, H), (10, 11, 14))
+    d = ImageDraw.Draw(img)
+    t = "Six printed parts, where they sit"
+    d.text(((W - d.textlength(t, font=font(28, True))) / 2, 24), t, font=font(28, True), fill=ORANGE)
+    cw, ch, gap = 400, 225, 16
+    x0 = (W - 3 * cw - 2 * gap) // 2
+    for k, key in enumerate(ORDER):
+        x, y = x0 + (k % 3) * (cw + gap), 76 + (k // 3) * (ch + 66)   # labels clear of the burned-in captions
+        if k >= n_shown:
+            d.rectangle((x, y, x + cw - 1, y + ch - 1), outline=(44, 48, 56))
+            continue
+        img.paste(fit_image(in_place(key), cw, ch), (x, y))
+        d.text((x, y + ch + 6), f"{META[key]['id']} (grade {META[key]['grade']})", font=font(15, True), fill=ORANGE)
+        for j, ln in enumerate(wrap_px(d, META[key]["name"], font(14), cw)[:2]):
+            d.text((x, y + ch + 27 + 18 * j), ln, font=font(14), fill=(215, 220, 226))
+    return img
+
+
 def cmd_full():
     cut = Cut("full")
     cut.frame(title_card(["Where the parts sit and how they're tested",
                           "Six metal AM parts from turbines, spines, jaws and reactors"],
                          "DAL issue 569, thread 2 (issue 637). Draft renders: Blender Cycles on a 4-core runner."))
+    t0 = cut.t()
     d_nar = cut.say(N.INTRO, "intro")
-    cut.hold(max(4.0, d_nar))
+    # the title card until the first part is named, then a grid of the six in place that fills in as each is named
+    # (cue times are proportional to the cue's position in the line, close enough for one voice)
+    cues = [t0 + 0.25 + d_nar * N.INTRO.index(c) / len(N.INTRO) for c in INTRO_CUES]
+    for k, cue in enumerate(cues):
+        cut.hold(max(0.0, cue - cut.t()))
+        cut.frame(six_grid(k + 1))
+    cut.hold(max(0.0, t0 + 1 / FPS + max(4.0, d_nar) - cut.t()))
     add_footage(cut, INTRO_FOOTAGE, "intro-footage", label="How the parts are made (real footage)")
     for key in ORDER:
         if os.path.exists(os.path.join(OUT, key, "tests", "timeline.json")):
