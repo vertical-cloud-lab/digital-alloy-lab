@@ -108,8 +108,10 @@ parts:
       The fuel vendor's design and material specifications under 10 CFR 50 Appendix B; a 10 CFR 50.59 evaluation
       with lead use assemblies for several cycles and post-irradiation examination (the AMBN's first lead use
       assemblies went in in 2024, four were examined in fall 2025, and region reloads are targeted for 2028); out
-      of reactor, debris-capture and pressure-drop tests in a flow loop, strength and handling tests, and ASTM
-      F3055 for printed 718 (full test list: thread 3's test_matrix.csv, DAL issue 638).
+      of reactor, debris-capture and pressure-drop tests in a flow loop, strength and handling tests, ASTM F3055
+      for printed 718, autoclave corrosion in simulated primary water, and tensile tests of printed 718 after
+      irradiation, for example in ATR or MITR through NSUF (full test list: thread 3's test_matrix.csv, DAL issue
+      638).
     they_provide: >-
       A strut-size range and alloy (316L, 718 or low-cobalt 718) to screen, the cobalt limit they would accept,
       debris-capture and pressure-drop test support, and requirements from their filter specifications.

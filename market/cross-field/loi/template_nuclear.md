@@ -48,8 +48,9 @@ with low-risk specimens. An irradiation in ATR or HFIR would be proposed through
 the same pressure drop.]
 
 **Qualification route.** Through the fuel vendor's design and material specifications under 10 CFR 50 Appendix B:
-debris-capture and pressure-drop tests in a flow loop, strength and handling tests, ASTM F3055 for printed 718, then
-a 10 CFR 50.59 evaluation with lead use assemblies and post-irradiation examination.
+debris-capture and pressure-drop tests in a flow loop, strength and handling tests, ASTM F3055 for printed 718,
+autoclave corrosion and irradiated tensile tests, then a 10 CFR 50.59 evaluation with lead use assemblies and
+post-irradiation examination.
 <!-- /PART -->
 
 **Volume.** If the part meets these requirements, we expect to need about [N] [capsules or assemblies] a year for
