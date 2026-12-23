@@ -1,0 +1,190 @@
+slug: ornl-emc-lpbf-316l-pump-motor-lock-ring-surry
+part: Shaft-locking collar (lock ring) for a pump motor, machined from an LPBF 316L near-net-shape pre-form (Surry)
+catalog_id: ornl-emc-lpbf-316l-pump-motor-lock-ring-surry
+generated_utc: '2026-12-17T22:53:18Z'
+fidelity:
+  grade: D
+  reason: S1 gives no dimension. The form and proportions are read from S1 Fig. 13b (the machined ring) and Fig.
+    13a (the pre-forms), but the absolute size rests on an assumed 5/16 in set screw, checked only against an upper
+    bound from the printer plate, so the scale is a guess (+-12 %).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF pre-form (GE Concept Laser M2), machined
+material: 316L
+sources:
+  S1:
+    title: Additively Manufactured Components for Nuclear Power Applications (ORNL/TM-2026/4722)
+    org: Oak Ridge National Laboratory, DOE-NE AMMT program (work package 'Component Manufacturing and Demonstrations
+      from AM 316 SS', FY26)
+    date: 2026-08
+    url: https://www.osti.gov/biblio/3413706
+    license: US-gov public domain
+    used_for: Abstract and Sec. 1 (pre-forms for EMC, shaft-locking collar for a pump at the Surry Nuclear Power
+      Plant); Sec. 3 'AM pre-forms for EMC' (lock ring on a motor powering a non-safety-critical pump, GE Concept
+      M2 L-PBF, 134 h, ASTM A276/A276N-25 chemistry and tensile met, one ring machined and provided for installation,
+      follow-on 450 lb thrust runner pre-form); Fig. 13a two as-printed 316L lock ring pre-forms and four mechanical
+      test blanks; Fig. 13b one machined lock ring awaiting shipment for installation in a pump motor (report p.
+      14)
+  S2:
+    title: Dominion Energy is 3D printing parts for Virginia nuclear plants
+    org: WHRO Public Media (also carried by WVTF)
+    date: '2026-03-05'
+    url: https://www.whro.org/environment/2026-03-05/dominion-energy-is-3d-printing-parts-for-virginia-nuclear-plants
+    license: copyrighted, cited only
+    used_for: 'Surry in-house printing program: plastic circuit breaker locking devices, wrench, labels, shields;
+      no metal parts; ''does not include any parts that directly interact with nuclear reactors'''
+dimensions:
+  od:
+    value: 130.0
+    unit: mm
+    source: 'est.: S1 Fig. 13b, the ring is about 16 set-screw diameters across (684 px against about 44 px at the
+      front, where the screw sits nearer the camera); with a 5/16 in (7.9 mm) socket set screw that is about 130
+      mm; S1 states no dimension'
+    uncertainty: +-15
+    note: machined ring outer diameter (lower band, the largest)
+  preform_od_bound:
+    value: 143.0
+    unit: mm
+    source: 'est.: two pre-forms and four test blanks shared one 134 h build [S1] on a GE Concept Laser M2 (245
+      x 245 mm plate, maker data), so each ring is at most 0.586 x 245 mm across (two circles on the plate diagonal)'
+    uncertainty: bound
+    note: pre-form outer diameter, upper bound (record only)
+  set_screw_d:
+    value: 7.9
+    unit: mm
+    source: 'est.: 5/16 in socket set screw, the size that makes the photo scale agree with the plate bound (the
+      research row assumed 3/8 in, giving a larger ring than the plate allows)'
+    uncertainty: +-1.6
+    note: set-screw thread diameter (the photo scale)
+  height:
+    value: 36.0
+    unit: mm
+    source: 'S1 Fig. 13b scaled: camera elevation 29 deg from the top-rim ellipse (0.49 height/width), front height
+      then 0.28 of the outer diameter'
+    uncertainty: +-8
+    note: ring height (axial)
+  upper_od_ratio:
+    value: 0.94
+    unit: ratio
+    source: 'S1 Fig. 13b: upper band 643 px against 684 px for the lower band'
+    uncertainty: +-0.02
+    note: upper band outer diameter / lower band outer diameter
+  upper_h:
+    value: 11.0
+    unit: mm
+    source: 'S1 Fig. 13b: the step sits 0.30 of the height below the top (left silhouette and front edge)'
+    uncertainty: +-4
+    note: upper band height
+  bore_ratio:
+    value: 0.9
+    unit: ratio
+    source: 'S1 Fig. 13b: plain bore 580 px across inside the 643 px upper band'
+    uncertainty: +-0.03
+    note: bore diameter / upper band outer diameter
+  cbore_ratio:
+    value: 0.95
+    unit: ratio
+    source: 'S1 Fig. 13b: the small internal step near the top, 610 px across'
+    uncertainty: +-0.02
+    note: top counterbore diameter / upper band outer diameter
+  cbore_depth:
+    value: 4.0
+    unit: mm
+    source: 'S1 Fig. 13b: internal step a little below the top rim'
+    uncertainty: +-2
+    note: top counterbore depth
+  step_chamfer:
+    value: 2.0
+    unit: mm
+    source: 'est.: S1 Fig. 13b shows a rounded or chamfered shoulder at the step'
+    uncertainty: +-1
+    note: chamfer at the step shoulder
+  bottom_chamfer:
+    value: 1.0
+    unit: mm
+    source: 'est.: machined edge break'
+    uncertainty: +-0.5
+    note: chamfer on the bottom outer edge
+  screw_tap_d:
+    value: 6.6
+    unit: mm
+    source: 'est.: 5/16-18 UNC tap drill (6.6 mm)'
+    uncertainty: +-1
+    note: set-screw tapped hole (tap drill drawn)
+  screw_z:
+    value: 12.5
+    unit: mm
+    source: 'S1 Fig. 13b: set screw at mid-height of the lower band'
+    uncertainty: +-4
+    note: set-screw hole height above the bottom face
+  pin_hole_d:
+    value: 5.0
+    unit: mm
+    source: 'S1 Fig. 13b: a smaller radial hole in the upper band, about 90 deg from the set screw (scaled roughly)'
+    uncertainty: +-1.5
+    note: second radial hole diameter
+plausible_features:
+- 5/16 in set screw (sets the scale)
+- chamfers at the bottom edge and the step shoulder
+- the second radial hole drawn as a plain 5 mm hole
+pins_down:
+- thin ring with a narrower upper band, an outward step and a wider lower band; plain bore with a small counterbore
+  at the top (S1 Fig. 13b)
+- one radial tapped hole with a socket set screw in the lower band and a smaller radial hole in the upper band about
+  90 deg away (S1 Fig. 13b)
+- 'proportions from the photo: height 0.28 and upper band 0.94 of the outer diameter, bore 0.90 of the upper band
+  (camera elevation 29 deg)'
+- pre-form outer diameter at most about 143 mm (two rings and four blanks on one 245 mm plate, S1 and maker data)
+still_guessed:
+- 'absolute size: everything scales with the assumed set screw (3/8 in would make the ring about 155 mm, larger
+  than the plate bound allows)'
+- whether the lower band is cylindrical or slightly conical (the research row read a flared skirt; the photo silhouette
+  looks nearly straight)
+- the as-printed pre-form (straight lower band plus a conical upper band and support stubs, S1 Fig. 13a) is not
+  modeled; this is the machined ring
+model:
+  bbox_mm:
+  - 129.919
+  - 129.96
+  - 36.0
+  volume_mm3: 113042.6
+  valid_solid: true
+  mass_g_in_original_material: 898.7
+  mass_g_in_AlSi10Mg: 301.8
+  stl_triangles: 1922
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.3056
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 129.92
+      - 129.96
+      height_mm: 36.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2754
+      up_axis: z
+      footprint_dia_mm: 130.0
+      height_mm: 36.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.16
+      up_axis: z
+      footprint_dia_mm: 130.0
+      height_mm: 36.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.3056
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.306x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ornl-emc-lpbf-316l-pump-motor-lock-ring-surry.step
+  stl: ornl-emc-lpbf-316l-pump-motor-lock-ring-surry.stl
+  render: render.png
+section_suggestion: a full-size 20-degree segment of the ring with the set-screw hole, laid on its outer face (36
+  x 23 mm, 11 mm tall) on T3

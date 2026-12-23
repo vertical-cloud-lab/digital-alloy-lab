@@ -1,0 +1,200 @@
+slug: kepco-nf-am-debris-filtering-bottom-grid-16x16
+part: 3D-printed debris filtering bottom grid (DFBG), full-size 16x16 prototype, Alloy 718 (KEPCO Nuclear Fuel)
+catalog_id: kepco-nf-am-debris-filtering-bottom-grid-16x16
+generated_utc: '2026-12-17T23:13:14Z'
+fidelity:
+  grade: D
+  reason: 'Only the 16 x 16 array and the design ideas are stated (S1): diamond cells whose walls act as springs,
+    mixed large and small cells, and conical mesh filters on the small cells. The pitch, envelope, height, wall
+    thickness and guide-tube layout are estimates for a Korean 16x16 lattice, not from an opened source.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: PBF (powder bed fusion; laser or electron beam not stated, LPBF likely, est.) [S1]
+material: Alloy 718
+sources:
+  S1:
+    title: Pressure Drop Performances of 3D Printed Debris Filtering Bottom Grid (Transactions of the Korean Nuclear
+      Society Virtual Autumn Meeting, Oct 21-22, 2021)
+    org: KEPCO Nuclear Fuel
+    date: '2021-10-21'
+    url: https://www.kns.org/files/pre_paper/46/21A-045-류주영.pdf
+    license: copyrighted, cited only
+    used_for: design features, PBF Inc-718 prototype photo, dimensional and roughness results, pressure drop
+  S2:
+    title: Dynamic Impact Characteristic of an Additively Manufactured Debris Filtering Bottom Grid (Transactions
+      of the KNS Virtual Autumn Meeting, Oct 21-22, 2021)
+    org: KEPCO Nuclear Fuel
+    date: '2021-10-21'
+    url: https://www.kns.org/files/pre_paper/46/21A-201-우한길.pdf
+    license: copyrighted, cited only
+    used_for: dynamic impact test at 600 F vs HIPER16 top grid
+dimensions:
+  rod_array:
+    value: 16
+    unit: rods per side
+    source: S1 (16x16, stated)
+    uncertainty: +-0
+    note: rod array
+  cell_size_tolerance_band:
+    value: 0.25
+    unit: mm
+    source: S1 Fig. 3 (histogram limits -0.25/+0.25)
+    uncertainty: +-0
+    note: cell size tolerance band (measured on the printed prototype; not used in the geometry)
+  cell_pitch_tolerance_band:
+    value: 0.17
+    unit: mm
+    source: S1 Fig. 3 (histogram limits -0.17/+0.17)
+    uncertainty: +-0
+    note: cell pitch tolerance band (measured; not used in the geometry)
+  fuel_rod_pitch:
+    value: 12.85
+    unit: mm
+    source: 'est.: typical Korean 16x16 (PLUS7-type) lattice, not from an opened source'
+    uncertainty: +-0.1
+    note: fuel rod pitch
+  grid_outer_width:
+    value: 206
+    unit: mm
+    source: 'est.: 16 x 12.85 mm minus edge clearance'
+    uncertainty: +-3
+    note: grid outer width
+  grid_height:
+    value: 35
+    unit: mm
+    source: 'est.: typical bottom grid height; [S1] says AM allows a lower height'
+    uncertainty: +-10
+    note: grid height (walls)
+  wall_t:
+    value: 0.5
+    unit: mm
+    source: 'est.: thin enough for the walls to act as springs (S1); not stated'
+    uncertainty: +-0.2
+    note: diamond cell wall thickness
+  strap_t:
+    value: 0.8
+    unit: mm
+    source: 'est.: continuous outer strap, a little thicker than the inner walls'
+    uncertainty: +-0.3
+    note: outer strap thickness
+  rod_od:
+    value: 9.5
+    unit: mm
+    source: 'est.: typical 16x16 PWR rod (not from an opened source); larger than the 8.6 mm drawn diamond, so the
+      walls flex on the rods'
+    uncertainty: +-0.1
+    note: fuel rod diameter (context)
+  n_guide_tubes:
+    value: 5
+    unit: count
+    source: 'est.: large guide tubes, each replacing 2 x 2 rods, in the standard Korean 16x16 lattice (row note;
+      not from an opened source)'
+    uncertainty: +-0
+    note: guide tubes
+  gt_od:
+    value: 24.9
+    unit: mm
+    source: 'est.: a large guide tube fills a 2 x 2-rod space (about 2 pitches less clearance)'
+    uncertainty: +-1
+    note: guide tube outer diameter
+  gt_offset:
+    value: 4.0
+    unit: pitches
+    source: 'est.: guide tubes at the center and at the center of each quadrant (pitches from the center along x
+      and y); not from an opened source'
+    uncertainty: +-1
+    note: guide tube offset
+  sleeve_t:
+    value: 0.8
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+    note: guide tube sleeve wall
+  cone_r:
+    value: 4.6
+    unit: mm
+    source: 'est.: cone base just wider than the 4.3 mm inscribed radius of a flow cell, so it sits on the cell
+      walls'
+    uncertainty: +-0.5
+    note: conical filter base radius
+  cone_h:
+    value: 8.0
+    unit: mm
+    source: 'est.: S1 shows conical mesh filters on top of the small cells; height not stated'
+    uncertainty: +-3
+    note: conical filter height
+  cone_t:
+    value: 0.4
+    unit: mm
+    source: est.
+    uncertainty: +-0.15
+    note: conical filter shell thickness
+  slot_w:
+    value: 1.0
+    unit: mm
+    source: 'est.: drawn slots stand in for the filter mesh'
+    uncertainty: +-0.5
+    note: filter slot width
+plausible_features:
+- rod and flow cells drawn as equal diamonds of a 45-degree mesh (the walls run on the diagonals between rods);
+  the paper mixes large and small cells
+- one slotted cone (8 mm tall, 0.4 mm shell, two crossed slots) on every flow cell stands in for the conical mesh
+  filters
+- five large guide tubes at the center and the quadrant centers, each a sleeve in place of a 2 x 2 rod group
+pins_down:
+- a full-size 16 x 16 monolithic grid printed in Alloy 718 by powder bed fusion (S1)
+- diamond (rhombus) cells whose walls act as springs on the rods; conical mesh filters on the small cells (S1)
+- measured cell size within +-0.25 mm and cell pitch within +-0.17 mm of design (S1 Fig. 3)
+- dynamic impact tested at 600 F against the HIPER16 top grid (S2)
+still_guessed:
+- pitch (+-0.1 mm), envelope (+-3 mm) and height (+-10 mm)
+- wall thickness and the cell mix
+- cone size and mesh
+- guide-tube positions
+model:
+  bbox_mm:
+  - 206.0
+  - 206.0
+  - 42.5
+  volume_mm3: 191292.5
+  valid_solid: true
+  mass_g_in_original_material: 1566.7
+  mass_g_in_AlSi10Mg: 510.8
+  stl_triangles: 286572
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2282
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 206.0
+      - 206.0
+      height_mm: 42.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1229
+      up_axis: z
+      footprint_dia_mm: 291.33
+      height_mm: 42.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0728
+      up_axis: x
+      footprint_dia_mm: 208.95
+      height_mm: 206.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2282
+  fine_features:
+  - 'smallest wall 0.0913 mm at 0.228 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.228 mm at 0.228 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.228x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: kepco-nf-am-debris-filtering-bottom-grid-16x16.step
+  stl: kepco-nf-am-debris-filtering-bottom-grid-16x16.stl
+  render: render.png
+section_suggestion: a full-size 3 x 3-rod corner with its strap and four cones (about 40 x 40 mm, cut to 15 mm tall)
+  on D40, or a 8 x 3-rod strip on T3 at 11 mm tall

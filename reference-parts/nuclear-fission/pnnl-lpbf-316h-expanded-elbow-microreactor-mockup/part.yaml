@@ -1,0 +1,216 @@
+slug: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup
+part: Expanded elbow pipe (expander and 90-degree elbow in one piece, flanged), 0.4-scale LPBF 316H mock-up
+catalog_id: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup
+generated_utc: '2026-12-17T22:21:35Z'
+fidelity:
+  grade: B
+  reason: PNNL-38301 tabulates every flange OD, bore, overall length and flange thickness at full and 0.4 scale
+    (Table 2, with the labeled sketch of Fig. 5) and states both wall thicknesses in the text; only the point where
+    the cone ends and the bend begins is scaled from Fig. 5. The model volume lands within about 2 % of the stated
+    547,790 mm3.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: 316H
+sources:
+  S1:
+    title: Performance Evaluation of LPBF Manufactured 316H Components (PNNL-38301, milestone M3CT-25PN1307041)
+    org: Pacific Northwest National Laboratory, for DOE-NE AMMT program
+    date: 2025-09
+    url: https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-38301.pdf (also https://www.osti.gov/servlets/purl/3015855
+      ; page https://www.pnnl.gov/publications/performance-evaluation-lpbf-manufactured-316h-components)
+    license: US-gov public domain
+    used_for: Table 1 candidate microreactors; Fig. 4 schematic and Fig. 5 dimension labels; Table 2 full and 0.4-scale
+      dimensions; Table 15 support designs and build times; Fig. 32 build orientation; Fig. 35-36 Renishaw AM400
+      build and as-built photos with rulers; Table 19 powder chemistry; Sec. 2 LP-DED results
+  S2:
+    title: Process-Property-Performance Mapping of Additively Manufactured 316H Stainless Steel Components (ORNL/TM-2024/3528,
+      M2CR-22OR0403062)
+    org: Oak Ridge National Laboratory, for DOE-NE AMMT program
+    date: 2024-09
+    url: https://www.osti.gov/servlets/purl/2586560
+    license: US-gov public domain
+    used_for: 'context: AMMT aim of an elevated-temperature LPBF 316H code case for ASME Section III Division 5;
+      machines (Concept Laser M2, Renishaw AM400, EOS M290) used across labs'
+  S3:
+    title: Benchmark Study Matrix for Microreactor Geometries Relevant to Multiple Developers (PNNL-36686)
+    org: Pacific Northwest National Laboratory, DOE-NE AMMT program
+    date: 2024-09
+    url: https://www.osti.gov/servlets/purl/2481593
+    license: US-gov public domain
+    used_for: Fig. 7 draft schematic of the expanded elbow pipe with dimensions in inches; same full-scale sizes
+      as S1; Table 2 microreactor concepts; Fig. 9 example flanged elbow without expansion
+dimensions:
+  0_4_scale_large_end_flange_od:
+    value: 162.6
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: +-0.5 (nominal)
+    note: 0.4-scale large-end flange OD (OD1)
+  0_4_scale_large_end_bore_id:
+    value: 121.9
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: +-0.5 (nominal)
+    note: 0.4-scale large-end bore ID (ID1)
+  0_4_scale_small_end_flange_od:
+    value: 101.6
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: +-0.5 (nominal)
+    note: 0.4-scale small-end flange OD (OD2)
+  0_4_scale_small_end_bore_id:
+    value: 61.0
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: +-0.5 (nominal)
+    note: 0.4-scale small-end bore ID (ID2)
+  0_4_scale_leg_length_l1:
+    value: 238.8
+    unit: mm
+    source: S1 Table 2 (stated 9.4 in; mm column swapped in the table)
+    uncertainty: +-1; datum per Fig. 5 not readable in text
+    note: 0.4-scale leg length L1
+  0_4_scale_leg_length_l2:
+    value: 269.2
+    unit: mm
+    source: S1 Table 2 (stated 10.6 in; mm column swapped in the table)
+    uncertainty: +-1; datum per Fig. 5 not readable in text
+    note: 0.4-scale leg length L2
+  0_4_scale_flange_thickness:
+    value: 5.1
+    unit: mm
+    source: S1 Table 2 (stated 0.2 in)
+    uncertainty: +-0.1
+    note: 0.4-scale flange thickness (THK1 = THK2)
+  0_4_scale_wall_at_large_end:
+    value: 3.81
+    unit: mm
+    source: 'est.: 0.4 x 0.375 in full-scale wall stated in S1 Sec. 1'
+    uncertainty: +-0.3
+    note: 0.4-scale wall at large end
+  0_4_scale_wall_at_small_end:
+    value: 6.35
+    unit: mm
+    source: 'est.: 0.4 x 0.625 in full-scale wall stated in S1 Sec. 1'
+    uncertainty: +-0.3
+    note: 0.4-scale wall at small end
+  full_scale_large_end_flange_od:
+    value: 406.4
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: nominal
+    note: full-scale large-end flange OD
+  full_scale_large_end_id:
+    value: 304.8
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: nominal
+    note: full-scale large-end ID
+  full_scale_small_end_flange_od:
+    value: 254.0
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: nominal
+    note: full-scale small-end flange OD
+  full_scale_small_end_id:
+    value: 152.4
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: nominal
+    note: full-scale small-end ID
+  full_scale_l1:
+    value: 596.9
+    unit: mm
+    source: S1 Table 2 (23.5 in stated)
+    uncertainty: nominal
+    note: full-scale L1
+  full_scale_l2:
+    value: 673.1
+    unit: mm
+    source: S1 Table 2 (26.5 in stated)
+    uncertainty: nominal
+    note: full-scale L2
+  full_scale_flange_thickness:
+    value: 12.7
+    unit: mm
+    source: S1 Table 2 (stated)
+    uncertainty: nominal
+    note: full-scale flange thickness
+  part_volume:
+    value: 547790
+    unit: mm3
+    source: S1 Sec. 3.1 (stated)
+    uncertainty: as modeled
+    note: part volume (0.4 scale)
+  build_envelope_used:
+    value: 285
+    unit: mm
+    source: 'S1 Sec. 3.3: part nearly fills 248 x 248 x 285 mm'
+    uncertainty: part slightly smaller
+    note: build envelope used
+  bend_start_from_face:
+    value: 113
+    unit: mm
+    source: 'S1 Fig. 5, scaled: the cone ends and the bend begins about 0.47 of L1 from the large flange face (scale
+      from ID1 = 121.9 mm on the same drawing)'
+    uncertainty: +-8
+    note: axial distance from the large flange face to the start of the bend (0.4 scale)
+plausible_features:
+- the cone is drawn as a straight frustum with a linearly thickening wall; the true transition profile may be curved
+- plain flanges with no bolt holes (none are drawn in S1 Fig. 4-5 or visible in Fig. 36)
+pins_down:
+- 0.4-scale flange ODs 162.6 and 101.6 mm, bores 121.9 and 61.0 mm, flanges 5.1 mm thick (S1 Table 2)
+- 'overall lengths L1 9.4 in (238.8 mm) and L2 10.6 in (269.2 mm), taking the inch column: the mm column of Table
+  2 swaps L1 and L2, and the inch values match the proportions of Fig. 5'
+- walls 0.375 in at the large end and 0.625 in at the small end at full scale, x0.4 (S1 sec. 1)
+- stated part volume 547,790 mm3 (S1 sec. 3.1)
+still_guessed:
+- where the expander ends and the bend begins (+-8 mm), hence the bend radius
+- surface finish and support scars (Fig. 36)
+model:
+  bbox_mm:
+  - 238.8
+  - 162.499
+  - 269.175
+  volume_mm3: 537984.5
+  valid_solid: true
+  mass_g_in_original_material: 4277.0
+  mass_g_in_AlSi10Mg: 1436.4
+  stl_triangles: 2422
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0677
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 238.8
+      - 269.17
+      height_mm: 162.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0923
+      up_axis: y
+      footprint_dia_mm: 359.83
+      height_mm: 162.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0628
+      up_axis: x
+      footprint_dia_mm: 278.77
+      height_mm: 238.8
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0923
+  fine_features:
+  - 'smallest wall 0.352 mm at 0.0923 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0923x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup.step
+  stl: pnnl-lpbf-316h-expanded-elbow-microreactor-mockup.stl
+  render: render.png
+section_suggestion: the whole elbow at about 0.09x on D40 (cone wall 0.35 mm), or a full-size 15 mm tall arc segment
+  of the cone or small-leg wall on D40

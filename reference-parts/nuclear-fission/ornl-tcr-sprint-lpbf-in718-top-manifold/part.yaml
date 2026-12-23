@@ -1,0 +1,283 @@
+slug: ornl-tcr-sprint-lpbf-in718-top-manifold
+part: TCR sprint prototype core top manifold (LPBF Alloy 718)
+catalog_id: ornl-tcr-sprint-lpbf-in718-top-manifold
+generated_utc: '2026-12-17T22:30:35Z'
+fidelity:
+  grade: D
+  reason: No dimension is published. The layout (bolted flange, body with open hexagonal cells around the deck,
+    a raised racetrack boss with a threaded outlet nozzle and a round port, two large internal channel sections)
+    is read from S1 Fig. 15-16 and the core section of S2 Fig. 17; the size is carried over from the base manifold,
+    itself scaled against the M2 plate. Envelope and a plausible shape.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Alloy 718
+sources:
+  S1:
+    title: Application of Laser Powder Bed Fusion for Transformational Challenge Reactor Core (ORNL/TM-2019/1323)
+    org: Oak Ridge National Laboratory, DOE-NE Crosscutting Technology Development
+    date: '2019-09-13'
+    url: https://info.ornl.gov/sites/publications/Files/Pub132300.pdf
+    license: US-gov public domain
+    used_for: Fig. 2-5 sprint core renderings and cross sections; Table 1 LPBF machines; Fig. 11 hex and wye fuel
+      cans with caps; Fig. 12 24 cans as built and stacked on an LPBF base manifold; Fig. 13 base manifolds in two
+      orientations; Fig. 14 four base manifolds for DED; Fig. 15-16 Inconel 718 top manifold in the X Line; Fig.
+      17 monolithic base manifold/cladding; Fig. 18-19 laser-marked QR codes on cans
+  S2:
+    title: Application of Directed Energy Deposition for Transformational Challenge Reactor Core (ORNL/TM-2019/1316,
+      M3CT-19OR06090125)
+    org: Oak Ridge National Laboratory
+    date: '2019-09-13'
+    url: https://info.ornl.gov/sites/publications/Files/Pub132191.pdf
+    license: US-gov public domain
+    used_for: Fig. 16 rendering of the sprint core with the top manifold, Fig. 17 core cross section through the
+      top manifold (coolant distribution channels, outlet nozzle), used for proportions
+  S3:
+    title: Quality Procedures for TCR Metal Core Structure Advanced Manufacturing Processes Report (ORNL/TM-2020/1736,
+      M2TC-20OR04020110)
+    org: Oak Ridge National Laboratory
+    date: 2020-09
+    url: https://info.ornl.gov/sites/publications/Files/Pub147089.pdf
+    license: US-gov public domain
+    used_for: standard 245 x 245 mm M2 build plate (stated), the scale reference carried over from the base manifold
+  S6:
+    title: Conceptual design of the Transformational Challenge Reactor (Nuclear Science and Engineering, accepted
+      manuscript)
+    org: Oak Ridge National Laboratory and Argonne National Laboratory
+    date: '2022-01-11'
+    url: https://www.osti.gov/biblio/1999105
+    license: US-gov public domain
+    used_for: Table 1 reactor characteristics (3 MWt, He at 5 MPa, 350/550 C); fuel element 10.2 cm tall, 3.375
+      cm ID, 7.9 cm tip to tip; 8 elements per assembly, 130 cm assembly, 54 assemblies; ~75 cm OD x ~80 cm active
+      core; Fig. 12 fuel assembly with top and bottom AM components; Fig. 16 top support plate
+dimensions:
+  manifold_diameter:
+    value: 280
+    unit: mm
+    source: 'est.: sprint core scale comparable to the base manifold printed on the M2 (S1); X Line could print
+      larger; refined: S2 Fig. 17 draws the top-manifold flange about 1.3x the base-manifold width, and the base
+      manifold is about 220 mm across (scaled from S1 Fig. 14 against the 245 mm M2 plate, S3)'
+    uncertainty: +-40
+    note: flange outer diameter (the research row estimated 250 +-100 mm)
+  flange_t:
+    value: 10
+    unit: mm
+    source: 'est.: S1 Fig. 16, S2 Fig. 17'
+    uncertainty: +-4
+    note: flange thickness
+  bolt_n:
+    value: 12
+    unit: count
+    source: 'est.: S1 Fig. 16 shows several holes around the flange'
+    uncertainty: +-4
+    note: flange bolt holes
+  bolt_d:
+    value: 10
+    unit: mm
+    source: est.
+    uncertainty: +-3
+    note: flange bolt hole diameter
+  body_d:
+    value: 225
+    unit: mm
+    source: 'est.: S2 Fig. 17, the body above the flange is about as wide as the core main structure (about 0.8x
+      the flange)'
+    uncertainty: +-30
+    note: body diameter
+  body_h:
+    value: 85
+    unit: mm
+    source: 'est.: S2 Fig. 17, body from flange to deck about 0.3x the flange diameter'
+    uncertainty: +-20
+    note: body height above the flange bottom
+  cell_af:
+    value: 16
+    unit: mm
+    source: 'est.: S1 Fig. 15-16, open hexagonal cells around the deck, about 14 across the body'
+    uncertainty: +-4
+    note: honeycomb cell across flats
+  cell_wall:
+    value: 2.0
+    unit: mm
+    source: 'est.: S1 Fig. 16'
+    uncertainty: +-0.8
+    note: honeycomb wall
+  cell_depth:
+    value: 26
+    unit: mm
+    source: 'est.: S1 Fig. 15 shows the cells already open at mid-build'
+    uncertainty: +-10
+    note: honeycomb cell depth
+  cell_r_in:
+    value: 58
+    unit: mm
+    source: 'est.: S1 Fig. 15-16, honeycomb ring outside the two large channels'
+    uncertainty: +-10
+    note: inner radius of the honeycomb ring
+  boss_l:
+    value: 160
+    unit: mm
+    source: 'est.: S1 Fig. 16, racetrack-shaped raised boss across the deck'
+    uncertainty: +-30
+    note: raised boss length
+  boss_w:
+    value: 80
+    unit: mm
+    source: 'est.: S1 Fig. 16'
+    uncertainty: +-15
+    note: raised boss width
+  boss_h:
+    value: 28
+    unit: mm
+    source: 'est.: S1 Fig. 16, S2 Fig. 17'
+    uncertainty: +-10
+    note: raised boss height above the deck
+  nozzle_od:
+    value: 45
+    unit: mm
+    source: 'est.: S2 Fig. 17 and S1 Fig. 16 (threaded outlet nozzle)'
+    uncertainty: +-10
+    note: outlet nozzle OD
+  nozzle_h:
+    value: 50
+    unit: mm
+    source: 'est.: S2 Fig. 17'
+    uncertainty: +-15
+    note: outlet nozzle height above the boss
+  nozzle_bore:
+    value: 32
+    unit: mm
+    source: est.
+    uncertainty: +-8
+    note: outlet nozzle bore
+  inlet_d:
+    value: 36
+    unit: mm
+    source: 'est.: S1 Fig. 16, round port at the other end of the boss'
+    uncertainty: +-8
+    note: inlet port diameter
+  ring_r:
+    value: 55
+    unit: mm
+    source: 'est.: S2 Fig. 17, two large channel sections either side of the axis (a distribution ring); set under
+      the inlet port at the end of the boss'
+    uncertainty: +-12
+    note: distribution ring channel radius
+  ring_w:
+    value: 34
+    unit: mm
+    source: 'est.: S2 Fig. 17 and the two large openings in S1 Fig. 15'
+    uncertainty: +-8
+    note: distribution ring channel width
+  feed_n:
+    value: 12
+    unit: count
+    source: 'est.: down-flow feed holes from the ring to the core (S2 Fig. 17)'
+    uncertainty: +-6
+    note: feed holes
+  feed_d:
+    value: 8
+    unit: mm
+    source: est.
+    uncertainty: +-3
+    note: feed hole diameter
+  plenum_d:
+    value: 80
+    unit: mm
+    source: 'est.: S2 Fig. 17, central collection pocket on the underside'
+    uncertainty: +-15
+    note: central outlet plenum diameter
+  bolt_inset:
+    value: 10
+    unit: mm
+    source: 'est.: bolt circle 10 mm inside the flange edge'
+    uncertainty: +-4
+    note: flange bolt circle inset
+  deck_chamfer:
+    value: 4
+    unit: mm
+    source: 'est.: S1 Fig. 16, eased deck edge'
+    uncertainty: +-3
+    note: deck edge chamfer
+  nozzle_chamfer:
+    value: 2
+    unit: mm
+    source: est.
+    uncertainty: +-1
+    note: nozzle end chamfer
+  ring_z:
+    value: 40
+    unit: mm
+    source: 'est.: S2 Fig. 17, channel sections at about mid-height of the body'
+    uncertainty: +-15
+    note: height of the distribution ring center above the underside
+  plenum_wall_h:
+    value: 12
+    unit: mm
+    source: 'est.: straight wall of the underside plenum below its conical roof'
+    uncertainty: +-6
+    note: plenum straight wall height
+plausible_features:
+- internal distribution ring with a 45-degree pointed roof, fed by the inlet port and feeding twelve 8 mm down holes
+- central underside plenum with a 45-degree conical roof and a 45-degree outlet leg up into the nozzle
+- twelve flange bolt holes
+- honeycomb cell depth 26 mm
+pins_down:
+- bolted flange, open hexagonal cells around the deck, racetrack boss with a threaded outlet nozzle and a round
+  port (S1 Fig. 16)
+- two large internal channels in the mid-height section (S1 Fig. 15) that distribute coolant to the down-flow channels
+  (S2 Fig. 17)
+- downward-facing surfaces limited to 45 degrees from vertical to minimize supports (S1 sec. 4.3)
+- printed in Alloy 718 on the X Line 2000R (S1 sec. 4.3)
+still_guessed:
+- every dimension (flange +-40 mm)
+- the real channel routing inside
+- thread form of the nozzle (drawn plain)
+- lifting bails drawn in S2 Fig. 16 are left out (not visible on the printed part in S1 Fig. 16)
+model:
+  bbox_mm:
+  - 279.826
+  - 279.913
+  - 163.0
+  volume_mm3: 3186185.0
+  valid_solid: true
+  mass_g_in_original_material: 26094.9
+  mass_g_in_AlSi10Mg: 8507.1
+  stl_triangles: 11392
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0675
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 279.83
+      - 279.91
+      height_mm: 163.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.092
+      up_axis: z
+      footprint_dia_mm: 280.0
+      height_mm: 163.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0743
+      up_axis: z
+      footprint_dia_mm: 280.0
+      height_mm: 163.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.092
+  fine_features:
+  - 'smallest wall 0.184 mm at 0.092 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.736 mm at 0.092 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.092x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: ornl-tcr-sprint-lpbf-in718-top-manifold.step
+  stl: ornl-tcr-sprint-lpbf-in718-top-manifold.stl
+  render: render.png
+section_suggestion: a full-size 35 mm patch of the honeycomb deck (a few 16 mm cells, 15 mm deep) on D40, or a 15
+  mm slice across the pointed-roof ring channel on T3

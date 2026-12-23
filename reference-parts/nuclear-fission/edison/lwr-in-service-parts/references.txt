@@ -1,0 +1,23 @@
+1. (garcia2025nucobameuropeanproject pages 1-2): Jorge E. Muñoz Garcia and Myriam Bourgeois. Nucobam european project: nuclear components based on additive manufacturing. EPJ Nuclear Sciences &amp; Technologies, 11:38, Jan 2025. URL: https://doi.org/10.1051/epjn/2025031, doi:10.1051/epjn/2025031. This article has 4 citations and is from a peer-reviewed journal.
+
+2. (huning2021digitalplatforminformed pages 22-26): Alex Huning, Randall Fair, Alyson Coates, Vincent Paquit, Luke Scime, Michael Russell, Kenneth Kane, Samuel Bell, Bruce Lin, and Benjamin Betzler. Digital platform informed certification of components derived from advanced manufacturing technologies. ArXiv, Sep 2021. URL: https://doi.org/10.2172/1824955, doi:10.2172/1824955. This article has 14 citations.
+
+3. (gyane2024nucleartechnologyinnovations pages 3-6): E Gyane and B Serrano. Nuclear technology innovations and export controls. Unknown journal, 2024.
+
+4. (rooyen2023qualificationframeworkevaluations pages 63-66): Isabella Johanna van Rooyen, Carl Enderlin, Efren Ponce, Ayoub Soulami, Thomas Hartmann, Subhashish Meher, Vineet Joshi, and Mohan Sai Kiran Kumar Yadav Nartu. Qualification framework evaluations, status quo, and recommendations. ArXiv, Sep 2023. URL: https://doi.org/10.2172/2478111, doi:10.2172/2478111. This article has 4 citations.
+
+5. (rooyen2023qualificationframeworkevaluations media bbce2f7c): Isabella Johanna van Rooyen, Carl Enderlin, Efren Ponce, Ayoub Soulami, Thomas Hartmann, Subhashish Meher, Vineet Joshi, and Mohan Sai Kiran Kumar Yadav Nartu. Qualification framework evaluations, status quo, and recommendations. ArXiv, Sep 2023. URL: https://doi.org/10.2172/2478111, doi:10.2172/2478111. This article has 4 citations.
+
+6. (lamberti2024nondestructiveinspectionof pages 1-2): Alfredo Lamberti, Wouter Van Eesbeeck, and Steve Nardone. Non-destructive inspection of additively manufactured classified components in a nuclear installation. NDT, 2:228-248, Jul 2024. URL: https://doi.org/10.3390/ndt2030014, doi:10.3390/ndt2030014. This article has 4 citations.
+
+7. (mondal2024advancedmanufacturingand pages 6-7): Kunal Mondal, Oscar Martinez, and Prashant Jain. Advanced manufacturing and digital twin technology for nuclear energy*. Frontiers in Energy Research, Feb 2024. URL: https://doi.org/10.3389/fenrg.2024.1339836, doi:10.3389/fenrg.2024.1339836. This article has 58 citations.
+
+8. (josey2026precisioninmetal pages 36-41): N Josey. Precision in metal additive manufactur-ing using laser powder bed fusion. Unknown journal, 2026.
+
+9. (gyane2024nucleartechnologyinnovations pages 10-10): E Gyane and B Serrano. Nuclear technology innovations and export controls. Unknown journal, 2024.
+
+10. (garcia2025nucobameuropeanproject pages 2-4): Jorge E. Muñoz Garcia and Myriam Bourgeois. Nucobam european project: nuclear components based on additive manufacturing. EPJ Nuclear Sciences &amp; Technologies, 11:38, Jan 2025. URL: https://doi.org/10.1051/epjn/2025031, doi:10.1051/epjn/2025031. This article has 4 citations and is from a peer-reviewed journal.
+
+11. (garcia2025nucobameuropeanproject pages 4-6): Jorge E. Muñoz Garcia and Myriam Bourgeois. Nucobam european project: nuclear components based on additive manufacturing. EPJ Nuclear Sciences &amp; Technologies, 11:38, Jan 2025. URL: https://doi.org/10.1051/epjn/2025031, doi:10.1051/epjn/2025031. This article has 4 citations and is from a peer-reviewed journal.
+
+12. (may2024stateoftheartreviewon pages 23-24): L May and MA Werz. State-of-the-art review on nuclear reactor concepts and associated advanced manufacturing techniques. energies 2025, 18, 4359. Unknown journal, 2024.

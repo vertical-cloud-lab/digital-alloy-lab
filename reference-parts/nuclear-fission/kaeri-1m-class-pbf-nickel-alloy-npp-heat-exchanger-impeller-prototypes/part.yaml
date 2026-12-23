@@ -1,0 +1,178 @@
+slug: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes
+part: Nickel-alloy compact heat-exchanger block (one of five prototypes from KAERI's 1 m-class dual-laser PBF printer)
+catalog_id: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes
+generated_utc: '2026-12-17T23:05:13Z'
+fidelity:
+  grade: D
+  reason: Only the heat-exchanger block of this row is reconstructed (the impeller photo has no scale). The hole
+    size and pitch and the slot width are scaled from the cm ruler lying on the block in KAERI's photo (S3 photo
+    2-1); the block size only roughly (it runs out of the frame). The photo shows the block already wire-cut in
+    steps, and how the channel groups run through it is not readable, so the internal layout is a plausible two-fluid
+    cross-flow core.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (dual-laser, 1 m x 0.5 m build area)
+material: nickel alloy (grade not stated; Alloy 625 density used)
+sources:
+  S1:
+    title: World's First Development of 3D Printer Capable of Producing Large 1m-Class Parts
+    org: Asia Business Daily (asiae.co.kr), reporting a Korea Atomic Energy Research Institute announcement
+    date: '2022-02-24'
+    url: https://www.asiae.co.kr/en/article/2022022409282378061
+    license: copyrighted, cited only
+    used_for: dual-laser parallel-expansion PBF printer, 0.5 m to about 1 m build area, five nickel-alloy prototypes
+      including NPP heat exchangers and impellers
+  S2:
+    title: Korean edition of the same report (KAERI 1 m-class PBF 3D printer)
+    org: Asia Business Daily (asiae.co.kr); photo provided by Korea Atomic Energy Research Institute
+    date: '2022-02-24'
+    url: https://view.asiae.co.kr/article/2022022409282378061
+    license: copyrighted, cited only
+    used_for: sentence on five nickel-alloy prototypes of actual NPP heat exchangers and impellers; aims (reverse
+      engineering, i-SMR, space microreactor parts); printer photo
+  S3:
+    title: 원자력연, 3D 프린터 '0.5m' 벽 깨다 (KAERI breaks the 0.5 m barrier for PBF 3D printers; press release)
+    org: Korea Atomic Energy Research Institute (KAERI)
+    date: '2022-02-24'
+    url: https://www.kaeri.re.kr/board/view?menuId=MENU00326&linkId=9990
+    license: copyrighted, cited only
+    used_for: printer description (two lasers and scanners, 1 m x 0.5 m), partner CSCAM, five nickel-alloy prototypes
+      incl. NPP heat exchanger and impeller; photo 2-1 heat-exchanger cut section with ruler; photo 2-2 printed
+      impeller
+dimensions:
+  printer_long:
+    value: 1000
+    unit: mm
+    source: S3 (stated)
+    uncertainty: +-0
+    note: printer build area, long side (record only)
+  printer_short:
+    value: 500
+    unit: mm
+    source: S3 (stated)
+    uncertainty: +-0
+    note: printer build area, short side (record only)
+  block:
+    value: 100.0
+    unit: mm
+    source: 'S3 photo 2-1 scaled from the cm ruler (research row, about 100 mm); checked here: the block edge under
+      the ruler runs from the 0 mark past the 6 cm mark and on out of the frame, so it is at least 60 mm, and the
+      four or five stepped slabs across the block are each about 15-20 mm wide'
+    uncertainty: +-30
+    note: heat-exchanger block side (drawn as a cube)
+  hole_d:
+    value: 1.5
+    unit: mm
+    source: 'S3 photo 2-1: holes about 40 px across where the ruler''s mm ticks are 28.6 px apart, on the face the
+      ruler lies on (research row: 1.8 mm)'
+    uncertainty: +-0.5
+    note: round channel diameter
+  pitch:
+    value: 3.5
+    unit: mm
+    source: 'S3 photo 2-1: hole rows 101 px apart along the ruler, whose mm ticks are 28.6 px apart, on the face
+      the ruler lies on (research row: 3.8 mm)'
+    uncertainty: +-0.4
+    note: round channel and slot pitch
+  slot_h:
+    value: 1.0
+    unit: mm
+    source: S3 photo 2-1 scaled from the cm ruler (research row)
+    uncertainty: +-0.5
+    note: slot channel width (drawn as the slot height)
+  group_cols:
+    value: 4
+    unit: count
+    source: 'S3 photo 2-1: hole grids about four holes wide; slots in groups of four'
+    uncertainty: +-1
+    note: holes or slots per group
+  groups_across:
+    value: 5
+    unit: count
+    source: 'est.: five groups across the block (the photo shows several groups on each cut face and four or five
+      stepped slabs)'
+    uncertainty: +-1
+    note: channel groups across the block in each layer
+  group_spacing:
+    value: 18.0
+    unit: mm
+    source: 'est.: group centers 18 mm apart leave 6 mm ribs between 12 mm wide groups'
+    uncertainty: +-4
+    note: group center spacing
+  slot_w:
+    value: 12.0
+    unit: mm
+    source: 'est.: slot groups as wide as a hole group'
+    uncertainty: +-4
+    note: slot width across the flow
+  layer_pitch:
+    value: 13.5
+    unit: mm
+    source: 'est.: alternating bands (round channels, slots) up the block'
+    uncertainty: +-3
+    note: band spacing
+  n_bands:
+    value: 6
+    unit: count
+    source: 'est.: six alternating bands fill the 100 mm block with about 10 mm left at the top and bottom'
+    uncertainty: +-2
+    note: bands up the block
+plausible_features:
+- 'two-fluid cross-flow layout: bands of round channels along x alternating with bands of stacked slots along y'
+- five groups of 4 x 4 round channels and five groups of four 12 mm slots per band; six bands
+- the block drawn intact (the photo shows it sectioned in stair steps for display)
+pins_down:
+- near-cubic printed block on a thick build plate, cut in steps to show the inside (S3 photo 2-1)
+- 'two kinds of passage: grids of small round channels (about 1.5 mm at 3.5 mm pitch) and groups of four thin slots
+  (about 1 mm), on alternating faces (S3 photo 2-1)'
+- nickel alloy, printed on KAERI's 1 m-class dual-laser PBF printer (S3)
+still_guessed:
+- 'block size +-30 %: the edge under the ruler is at least 60 mm and runs out of the frame'
+- channel routing, group counts, slot width across the flow, headers (none modeled)
+- alloy grade; the impeller shown in S3 photo 2-2 (open, about 7 full and 7 splitter blades, no scale) is not modeled
+model:
+  bbox_mm:
+  - 100.0
+  - 100.0
+  - 100.0
+  volume_mm3: 885588.5
+  valid_solid: true
+  mass_g_in_original_material: 7474.4
+  mass_g_in_AlSi10Mg: 2364.5
+  stl_triangles: 62652
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.11
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 100.0
+      - 100.0
+      height_mm: 100.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.15
+      up_axis: x
+      footprint_dia_mm: 141.42
+      height_mm: 100.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1471
+      up_axis: y
+      footprint_dia_mm: 141.42
+      height_mm: 100.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.15
+  fine_features:
+  - 'smallest wall 0.3 mm at 0.15 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.15 mm at 0.15 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.15x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes.step
+  stl: kaeri-1m-class-pbf-nickel-alloy-npp-heat-exchanger-impeller-prototypes.stl
+  render: render.png
+section_suggestion: a full-size 25 x 25 x 15 mm corner of the core with both channel kinds on D40

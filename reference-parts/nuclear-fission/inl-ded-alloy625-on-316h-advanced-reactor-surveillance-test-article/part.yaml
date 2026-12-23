@@ -1,0 +1,168 @@
+slug: inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article
+part: 'Additive-manufacturing-integrated flat surveillance test article (AMSTA): DED Alloy 625 drivers on a wrought
+  316H specimen, with 316H columns'
+catalog_id: inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article
+generated_utc: '2026-12-17T22:25:41Z'
+fidelity:
+  grade: B
+  reason: 'The driver-specimen outline is a dimensioned drawing (S1 Fig. 2c: 50 x 52 mm, 4 mm flanges, 13.8 mm recesses,
+    6.70 mm shoulder, 3.00 mm gauge, R1.80 transitions) and the 10 mm plate and deposit sizes are stated in the
+    text; only the slice thickness, the column-to-stem slot and the gauge width (derived from the shoulder and R1.80)
+    are estimated.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED (powder, laser) of Alloy 625 onto wrought 316H, then EDM, machining and laser welding
+material: Alloy 625 (DED drivers) with wrought 316H specimen and columns; 8.2 g/cm3 blended density
+sources:
+  S1:
+    title: Demonstration and Validation of Surveillance Test Articles for Monitoring Material Degradation in Advanced
+      Nuclear Reactors (INL/RPT-26-95089)
+    org: Idaho National Laboratory
+    date: 2026-09
+    url: https://www.osti.gov/biblio/17428147 (full text https://www.osti.gov/servlets/purl/17428147)
+    license: US-gov public domain
+    used_for: Fig. 2 AMSTA fabrication steps (Alloy 625 DED blocks on 316H plate, EDM sectioning, driver-specimen
+      dimensions in Fig. 2c, schematic Fig. 2d, finished article with 316H columns Fig. 2e); thermal-cycling strain
+      data; 404 h FLiNaK exposure; Fig. 15 DED interface micrographs and EDS; Fig. 26 creep at 700 C/130 MPa; Fig.
+      8 machined CISTA (not AM)
+dimensions:
+  ded_alloy_625_block_length:
+    value: 55
+    unit: mm
+    source: S1 Sec. 2.1 (stated nominal)
+    uncertainty: +-1
+    note: DED Alloy 625 block length
+  ded_block_width:
+    value: 16
+    unit: mm
+    source: S1 Sec. 2.1 (stated nominal)
+    uncertainty: +-1
+    note: DED block width
+  ded_block_height:
+    value: 30
+    unit: mm
+    source: S1 Sec. 2.1 (stated nominal)
+    uncertainty: +-1
+    note: DED block height
+  316h_plate_thickness:
+    value: 10
+    unit: mm
+    source: S1 Sec. 2.1 (stated)
+    uncertainty: +-0.1
+    note: 316H plate thickness
+  article_width:
+    value: 50.0
+    unit: mm
+    source: S1 Fig. 2c (dimensioned drawing of the driver-specimen assembly)
+    uncertainty: +-0.1
+    note: overall width
+  article_height:
+    value: 52.0
+    unit: mm
+    source: S1 Fig. 2c
+    uncertainty: +-0.1
+    note: overall height
+  flange_t:
+    value: 4.0
+    unit: mm
+    source: S1 Fig. 2c
+    uncertainty: +-0.1
+    note: driver flange (end bar) thickness
+  recess_w:
+    value: 13.8
+    unit: mm
+    source: S1 Fig. 2c (13.80 from the outer edge to the driver stem, both sides)
+    uncertainty: +-0.1
+    note: recess width beside the stem
+  shoulder_w:
+    value: 6.7
+    unit: mm
+    source: S1 Fig. 2c
+    uncertainty: +-0.05
+    note: 316H specimen shoulder width
+  gauge_l:
+    value: 3.0
+    unit: mm
+    source: S1 Fig. 2c detail B
+    uncertainty: +-0.05
+    note: reduced gauge length
+  transition_r:
+    value: 1.8
+    unit: mm
+    source: S1 Fig. 2c detail B (R1.80 between shoulder and gauge)
+    uncertainty: +-0.05
+    note: gauge transition radius
+  slice_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: not stated; S1 Fig. 2b shows about ten driver-specimen slices cut by EDM across the 16 mm wide
+      deposit'
+    uncertainty: +-0.5
+    note: article thickness (out of plane)
+  column_gap:
+    value: 1.0
+    unit: mm
+    source: 'est.: S1 Fig. 2e-f, a narrow slot between each column and the driver stem'
+    uncertainty: +-0.5
+    note: slot between column and stem
+plausible_features:
+- 1.5 mm article thickness (not stated)
+- 1 mm slot between each column and the driver stem
+- small R0.50 and R1.00 corner fillets of Fig. 2c are left sharp
+pins_down:
+- outline 50 x 52 mm with 4 mm driver flanges and 13.8 mm recesses (S1 Fig. 2c)
+- 316H specimen through the 10 mm plate thickness, shoulder 6.70 mm, gauge 3.00 mm long with R1.80 transitions (S1
+  Fig. 2c, sec. 2.1)
+- Alloy 625 deposited as 55 x 16 x 30 mm blocks on both faces of the 316H plate, then cut into slices by EDM (S1
+  sec. 2.1, Fig. 2a-b)
+- two wrought 316H columns in the recesses, laser-welded to the drivers (S1 Fig. 2e)
+still_guessed:
+- article thickness (+-0.5 mm)
+- gauge width 3.1 mm (from the shoulder width and the R1.80 transition)
+- weld bead shape (columns are simply fused to the flanges)
+model:
+  bbox_mm:
+  - 50.0
+  - 1.5
+  - 52.0
+  volume_mm3: 3501.3
+  valid_solid: true
+  mass_g_in_original_material: 28.7
+  mass_g_in_AlSi10Mg: 9.3
+  stl_triangles: 180
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.94
+      up_axis: y
+      turn_deg: 90.0
+      footprint_mm:
+      - 52.0
+      - 50.0
+      height_mm: 1.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.4963
+      up_axis: y
+      footprint_dia_mm: 72.14
+      height_mm: 1.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3
+      up_axis: x
+      footprint_dia_mm: 52.02
+      height_mm: 50.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.94
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.94x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article.step
+  stl: inl-ded-alloy625-on-316h-advanced-reactor-surveillance-test-article.stl
+  render: render.png
+section_suggestion: the whole article at 0.94x on T3 (it is 52 mm tall against the 47 mm usable plate depth), or
+  the full-size driver-specimen slice without columns turned to fit

@@ -1,0 +1,128 @@
+slug: npic-nanfang-arc-am-acp100-pressure-vessel-sample
+part: ACP100 reactor pressure vessel sample (test piece) made by heavy-metal 3D printing
+catalog_id: npic-nanfang-arc-am-acp100-pressure-vessel-sample
+generated_utc: '2026-12-17T22:18:10Z'
+fidelity:
+  grade: D
+  reason: Only the part type (an ACP100 pressure vessel sample), the printing route and the material class are public
+    (S1-S3); no image or dimension. The model is a generic thick shell ring with a nozzle boss in the researcher's
+    estimated 1 m envelope.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: arc-based heavy-metal 3D printing ("electric melting" / electro-fusion forming, wire-arc DED type)
+material: 508-III low-alloy steel (SA508 Gr.3 type; 7.85 g/cm3 used)
+sources:
+  S1:
+    title: China 3D-prints first ACP100 pressure vessel sample
+    org: Xinhua Silk Road (Xinhua)
+    date: '2016-12-20'
+    url: https://en.imsilkroad.com/p/58182.html
+    license: copyrighted, cited only
+    used_for: NPIC printed the first ACP100 pressure vessel sample; heavy-metal 3D print technology by Nanfang Zengcai
+  S2:
+    title: 'CGN: metal 3D-printed chiller end cover completes engineering demonstration application at Daya Bay
+      NPP (Chinese)'
+    org: National Business Daily (nbd.com.cn)
+    date: '2018-02-12'
+    url: https://www.nbd.com.cn/articles/2018-02-12/1192392.html
+    license: copyrighted, cited only
+    used_for: mentions ACP100 small-reactor pressure vessel test piece printed December 2016
+  S3:
+    title: A Review of the Latest Developments in the Field of Additive Manufacturing Techniques for Nuclear Reactors
+    org: Nuclear Power Institute of China, Crystals 12(7) 918
+    date: '2022-06-28'
+    url: https://doi.org/10.3390/cryst12070918
+    license: CC BY 4.0
+    used_for: AM applied to 'the pressure vessel of a small reactor with 508-III steel'
+dimensions:
+  sample_outer_diameter:
+    value: 1000
+    unit: mm
+    source: 'est.: reduced-scale vessel sample; full ACP100 RPV is ~3.4 m diameter (est.)'
+    uncertainty: +-600
+    note: sample outer diameter
+  wall_thickness:
+    value: 100
+    unit: mm
+    source: 'est.: thick low-alloy steel shell representative of an RPV'
+    uncertainty: +-60
+    note: wall thickness
+  sample_h:
+    value: 600.0
+    unit: mm
+    source: 'est.: shell-ring test piece height'
+    uncertainty: +-300
+    note: sample height
+  nozzle_od:
+    value: 300.0
+    unit: mm
+    source: 'est.: nozzle boss, the feature that distinguishes a vessel shell course from a plain ring'
+    uncertainty: +-120
+    note: nozzle boss outer diameter
+  nozzle_bore:
+    value: 150.0
+    unit: mm
+    source: est.
+    uncertainty: +-60
+    note: nozzle bore
+  nozzle_proj:
+    value: 150.0
+    unit: mm
+    source: 'est.: boss projection beyond the shell outer surface'
+    uncertainty: +-80
+    note: nozzle boss projection
+plausible_features:
+- 'the whole geometry: a 1 m shell ring, 100 mm wall, 600 mm tall, with one 300 mm nozzle boss'
+pins_down:
+- NPIC printed the first ACP100 pressure vessel sample in China with Nanfang Zengcai's heavy-metal printing, reported
+  December 2016 (S1, S2)
+- NPIC's AM work on the small-reactor pressure vessel used 508-III steel (S3)
+still_guessed:
+- size, shape and features of the sample (shell ring, head or nozzle section)
+- wall thickness
+- test results
+model:
+  bbox_mm:
+  - 1149.378
+  - 999.689
+  - 600.0
+  volume_mm3: 176221335.0
+  valid_solid: true
+  mass_g_in_original_material: 1383337.5
+  mass_g_in_AlSi10Mg: 470511.0
+  stl_triangles: 1070
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0183
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1149.38
+      - 999.69
+      height_mm: 600.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.025
+      up_axis: z
+      footprint_dia_mm: 1169.46
+      height_mm: 600.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0178
+      up_axis: z
+      footprint_dia_mm: 1169.46
+      height_mm: 600.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.025
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.025x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: npic-nanfang-arc-am-acp100-pressure-vessel-sample.step
+  stl: npic-nanfang-arc-am-acp100-pressure-vessel-sample.stl
+  render: render.png
+section_suggestion: a full-size 108 x 47 x 11 mm block across the 100 mm wall, on the T3 plate

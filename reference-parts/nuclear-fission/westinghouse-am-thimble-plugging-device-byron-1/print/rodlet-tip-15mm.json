@@ -1,0 +1,32 @@
+{
+ "slug": "westinghouse-am-thimble-plugging-device-byron-1",
+ "piece": "rodlet-tip-15mm",
+ "scale": 1.0,
+ "tests": "the last 15 mm of one printed 316L rodlet at full size: the reduced tip and conical point (print it point-up)",
+ "extent_mm": [
+  8.5,
+  8.5,
+  15.0
+ ],
+ "volume_mm3": 448.0,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -44.8,
+  "x1": -30.8,
+  "y0": 68.6,
+  "y1": 82.6,
+  "z0": -180.0,
+  "z1": -165.0
+ }
+}
