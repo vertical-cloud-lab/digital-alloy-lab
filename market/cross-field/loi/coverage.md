@@ -17,11 +17,11 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
 ## E3 for E2
 
 ANCHORS_NEXT names `E3-sour-valve-trim` as the alternate for `E2-cooled-vane` if leaning on the same gas-turbine
-makers as E1 matters more than the score. The E2 letters here don't lean on them: of its ten targets, only Siemens
-Energy (10) is a turbine maker. The top ones are a utility, labs and an upgrader: Xcel Energy (20), already running
-PSM's printed vanes, then Colorado School of Mines and EPRI (16), and Utah State and PSM (15). Xcel is also the
-highest-scoring target outside I1. So E2 stays. E3's buyers (oil-and-gas valve makers and operators) were not
-searched this round.
+makers as E1 matters more than the score. The E2 letters here don't lean on them: of its eleven targets, only Siemens
+Energy (10) and Baker Hughes (8) are turbine makers, and only Siemens Energy is also an E1 target. The top ones are a
+utility, labs and an upgrader: Xcel Energy (20), already running PSM's printed vanes, then Colorado School of Mines
+and EPRI (16), and Utah State and PSM (15). Xcel is also the highest-scoring target outside I1. So E2 stays. E3's
+buyers (oil-and-gas valve makers and operators) were not searched this round.
 
 ## Energy (E1, E2)
 
@@ -39,11 +39,12 @@ searched this round.
   a later round.
 - **University of Stuttgart (E1) and Siemens Energy's Finspång site (E2).** The stand-ins' own makers; Stuttgart is
   outside the US and Finspång is covered by the Siemens Energy rows.
-- **Baker Hughes.** Sells hydrogen-capable industrial turbines. The energy catalog
+- **Baker Hughes: now a national E2 row.** The energy catalog
   (`reference-parts/energy/baker-hughes-novalt12-am-s1n-nozzle-sector`) cites an IGTC 2023 paper by Baker Hughes
   engineers: five printed first-stage nozzle sectors in a commercial NovaLT12, past 20,000 hours. The catalog
-  cites the paper through an Edison answer, and it was not read here, so Baker Hughes is not a target yet. If the
-  paper confirms it, Baker Hughes is a national E2 target of the same kind as PSM.
+  cites the paper through an Edison answer, and the paper was not found here. Baker Hughes' own ASME papers were:
+  it redesigned the Frame 5/1 stage 1 nozzle (GT2024) and a PGT5A nozzle (GT2025) for printing, so it has a row on
+  those.
 - **Commercial creep laboratories outside the region.** Not added: INL, Utah State and Colorado School of Mines
   cover creep testing in the region.
 

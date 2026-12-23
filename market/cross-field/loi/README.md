@@ -65,13 +65,13 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-64 targets at 55 organizations, 46 of the rows at companies; 35 in Utah or the Intermountain West (14 in Utah); 21 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+65 targets at 56 organizations, 47 of the rows at companies; 35 in Utah or the Intermountain West (14 in Utah); 21 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `E1-h2-burner` (11) | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) | Colorado School of Mines (ADAPT), CO (12) | Solar Turbines (Caterpillar), CA (12) |
 | `I1-interbody-cage` (18) | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
-| `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
+| `E2-cooled-vane` (11) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
 | `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
 | `I3-patient-specific` (9) | ATS Colorado Springs (formerly Empirical Technologies), CO (16) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) |
 | `N1-debris-filter` (9) | NovaTech (printed bottom nozzles), VA (16) | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | NSUF (irradiation of printed 718 and 316L), ID (12) | Southern Nuclear (Farley), AL (12) |
@@ -142,6 +142,8 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     Thread 2's README still calls the vanes ABD-900AM; thread 3's `E2-T07` now says only "a proprietary nickel
     superalloy powder".
   - The synthesis's only regional tie for E2 was IPA's ownership of the IPP Renewed units.
+  - Baker Hughes has redesigned stage 1 nozzles for laser powder-bed printing: the Frame 5/1's in an in-house alloy
+    (GT2024) and a PGT5A nozzle as an alternative to casting (GT2025). It has a national row.
   - The creep-testing partners in the region are Utah State's series creep rigs, the Colorado School of Mines, and
     INL's high-temperature testing (role only).
 - **I1 has more regional makers than the synthesis named.** Seven companies in Utah, Arizona and Nevada hold
@@ -260,7 +262,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 187 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 190 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.

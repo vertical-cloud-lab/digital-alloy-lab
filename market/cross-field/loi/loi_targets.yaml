@@ -1686,6 +1686,50 @@ targets:
       2020 paper (GT2020-14808); it does not say what the Ontelaunee vanes are made of. The energy catalog's folder
       name assumes ABD-900AM.
 
+  - part_id: E2-cooled-vane
+    target: Baker Hughes
+    short_name: Baker Hughes (printed stage 1 nozzles)
+    unit_or_program: >-
+      Gas turbine design: stage 1 nozzles redesigned for laser powder-bed printing, for the Frame 5/1 (GT2024) and the
+      PGT5A (GT2025)
+    location: Houston, TX (headquarters)
+    region: national
+    target_type: gas-turbine-oem
+    relation_to_part: >-
+      makes the part family: Baker Hughes engineers redesigned the Frame 5/1 stage 1 nozzle for direct metal laser
+      melting in an in-house equivalent alloy, to fit the existing machine with lower metal temperatures than the
+      conventional nozzle (GT2024, paper 127568), and a PGT5A nozzle made by additive manufacturing as an alternative
+      to the investment-cast one, which they describe as a spare-parts route for older machines (GT2025, paper
+      151411). Its May 2024 sustainability report says a case study on a first-stage gas turbine nozzle cut energy use
+      by about 26 % and raw material by about 42 %.
+    role_to_approach: Head of gas turbine additive manufacturing or of hot-gas-path design
+    email_hook: >-
+      Your engineers redesigned the Frame 5/1 stage 1 nozzle for laser powder-bed printing in an in-house alloy, and a
+      PGT5A nozzle as an alternative to a cast one.
+    gain: >-
+      Screening data on nozzle alloys and fine cooling features from small powder lots, alongside its in-house
+      material.
+    letter_they_provide: >-
+      A letter of support naming the nozzle requirements it can release, a public geometry it accepts as
+      representative, and review of results.
+    likelihood: 2
+    likelihood_reason: >-
+      A large OEM that designs printed nozzles for its own turbines; letters need corporate approval; no regional
+      link.
+    value: 4
+    value_reason: >-
+      Designs printed first-stage nozzles, the anchor's family, for its own fleet; not the SGT-800 vane itself.
+    confidence: verified
+    sources:
+      - https://asme-turboexpo.secure-platform.com/a/solicitations/223/sessiongallery/15482/application/127568
+      - https://asme-turboexpo.secure-platform.com/a/solicitations/243/sessiongallery/18612/application/151411
+      - https://dam.bakerhughes.com/m/2fb81290d1976e0e/original/Sustainability-2023-Spotight-on-Progress-2023-Circularity-through-additive-manufacturing-Planet.pdf
+    notes: >-
+      Both papers are known from their ASME abstracts; their full texts were not read, and whether printed nozzles are
+      in service was not found. The energy catalog's IGTC 2023 paper on printed NovaLT12 nozzle sectors was not found
+      either (see coverage notes). The ASME pages refused the runner and were read through the lab network. No one is
+      named; a role fits the letter better than a paper's presenter.
+
   # ---------------------------------------------------------------- N2-irradiation-capsule
   - part_id: N2-irradiation-capsule
     target: Idaho National Laboratory
