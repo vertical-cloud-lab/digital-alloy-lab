@@ -220,9 +220,9 @@ Two of them have two parts, so they are answered here as seven.
   long tests and the lead engine set's inspections (E2-T07) come in.
 - **The extrapolation limit.** ASME typically asks for 20,000 h tests to justify a 100,000 h design life, a factor of 5
   ([ANL-AMMT-028](https://www.osti.gov/biblio/3729583)).
-- **Precedent.** PSM's printed ABD-900AM row-1 vanes passed 25,000 h in two units against a planned life of about
-  32,000 h ([CCJ](https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/)) while the alloy's creep program,
-  with more than 67,000 h of creep data, continued
+- **Precedent.** PSM's printed row-1 vanes passed 25,000 h in two units, close to their 32,000 h planned run
+  ([GT2023-102648](https://doi.org/10.1115/gt2023-102648)), while creep programs on printed alloys went on: ABD-900AM,
+  the candidate for later parts, has more than 67,000 h of creep data
   ([AM-EPRI 2024](https://doi.org/10.31399/asm.cp.am-epri-2024p0074)).
 
 **7. The per-part inspection of a patient-specific device, each patient a lot of one** (I3-T08).
@@ -490,15 +490,20 @@ worst case by documenting why the existing F2077 data cover them, and skip a new
 - **Engine test:** a full-load engine test with thermocouples and thermo-crystals, which showed more than 20 % less
   cooling air.
 
-The closest service record is PSM's printed ABD-900AM row-1 vanes:
-- **Service:** more than 25,000 h on two SGT6-5000F units against a planned life of about 32,000 h
-  ([CCJ](https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/)).
-- **Heat treatment:** a super-solvus treatment tripled the creep-rupture life of the printed alloy
-  ([GT2023-102648](https://doi.org/10.1115/gt2023-102648)).
+The closest service record is PSM's printed row-1 vanes, part of its GTOP7 upgrade:
+- **Service:** two Siemens SGT6-5000F units at Vistra's Ontelaunee plant, a 10 MW gain, and more than 25,000 h, close
+  to the full 32,000 h planned run ([GT2023-102648](https://doi.org/10.1115/gt2023-102648), open copy at
+  [OSTI](https://www.osti.gov/biblio/1999065)).
+- **Alloy:** PSM's "own proprietary powder alloy" ([CCJ](https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/)),
+  not named in public, as thread 4 ([#639](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/639)) noted.
+  GT2023-102648, which reports the vanes' service, tests ABD-900AM against cast IN939 and an earlier printed IN939
+  derivative, finds that a super-solvus heat treatment tripled printed ABD-900AM's creep-rupture life, and calls
+  ABD-900AM a candidate for future hot-section parts.
 
 Thread 2 ([#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)) modeled `E2` as PSM's row-1 vane
 at grade C, because no public source gives the SGT-800 vane's dimensions. The route below draws on both records: the
-SGT-800 vane's checks and engine test, and the PSM vane's alloy data and service hours. It is the same either way.
+SGT-800 vane's checks and engine test, the PSM vane's service hours, and ABD-900AM's published alloy data. It is the
+same either way.
 
 **Rules and standards.**
 - **No public specification covers a printed gamma-prime alloy.** The OEM's alloy and process specifications govern,
@@ -963,8 +968,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
     fuel-assembly tests);
   - IAEA NF-T-2.5.
 - **Energy:**
-  - GT2023-103771 (SGT-800 vane), GT2023-102648 (ABD-900AM heat treatment), the CCJ report on PSM's vanes and the
-    AM-EPRI 2024 creep paper;
+  - GT2023-103771 (SGT-800 vane), GT2023-102648 (PSM's vanes in service, ABD-900AM creep), the CCJ report on PSM's
+    vane program and the AM-EPRI 2024 creep paper;
   - E3S Web Conf. 663 papers 01011 and 01012;
   - the HYFLEXPOWER releases;
   - the Siemens framework paper on material data cost.
