@@ -41,21 +41,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $2.40M, so one month sooner is worth $200K (thread 1's value of time, which thread 5 also uses).
 - **Status:** sourced (HFIR); estimate (rest).
 
-Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `9eb8c20`).
+Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `0aeda12`).
 
 ## 2. Where it sits (thread 2)
 
-![N2-irradiation-capsule in place: the capsule in its specimen holder in HFIR's flux trap](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/N2-irradiation-capsule-inplace.jpg)
+![N2-irradiation-capsule in place: the capsule in its specimen holder in HFIR's flux trap](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/N2-irradiation-capsule-inplace.jpg)
 
-*The capsule in its specimen holder in HFIR's flux trap: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills)).*
+*The capsule in its specimen holder in HFIR's flux trap: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills)).*
 
 - **Animation:** the part's own cut, `N2-irradiation-capsule.mp4` (2:53, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 11:39, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
-- **Exploded view:** [`N2-irradiation-capsule-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/N2-irradiation-capsule-exploded.jpg); **real photos and drawings beside the render:** [`N2-irradiation-capsule-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/N2-irradiation-capsule-evidence.jpg).
+- **Exploded view:** [`N2-irradiation-capsule-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/N2-irradiation-capsule-exploded.jpg); **real photos and drawings beside the render:** [`N2-irradiation-capsule-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/N2-irradiation-capsule-evidence.jpg).
 - **Visibility:** in the assembly shot the part is never less than 72% visible (mean 95%, last frame 98%).
 
 **Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, `95775af`) | Matrix (thread 3, `2a570c9`) |
+| # | Animated (thread 2, `b2f263b`) | Matrix (thread 3, `0e7478f`) |
 |---|---|---|
 | 1 | N2-T02 metrology | N2-T02 Dimensional and visual inspection of every component |
 | 2 | N2-T03 ct | N2-T03 CT of housings and caps |
@@ -67,7 +67,7 @@ Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/ver
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `95775af`).
+Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `b2f263b`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -106,7 +106,7 @@ Part-level tests on the qualification articles, in order:
 - BYU alone: N2-M04 Density, porosity; N2-T02 Dimensional and visual inspection of every component.
 - BYU + outside: N2-M01 Powder lot acceptance, 316H; N2-P02 Print process lock for the housing wall and the thin...; N2-P03 Heat treatment as the safety basis specifies; N2-M02 Room-temperature tensile of witness bars from each build; N2-M05 Chemistry of printed material; N2-T01 Build capsule sets; N2-T04 Out-of-pile burst tests of sample capsules; N2-T05 Hydrostatic pressure test of the welded capsules for...; N2-T07 Thermal and pressure analysis for the irradiation position.
 
-Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/figures/gantt_N2-irradiation-capsule.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `2a570c9`).
+Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/figures/gantt_N2-irradiation-capsule.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `0e7478f`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -123,9 +123,9 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **Caveat for this part.** The part closest to FT-1's powders: FT-1 prints 316L, and 316H would come from the lab's atomizer. The twin checks the printed wall (0.55 mm nominal) against FT-1's resolution limit and the burst of the 11 mm housing against 30 MPa, a stand-in. N2 is the one part that every arm, the conventional lab included, qualifies at the median seed, and the vertical lab's lead is small.
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_N2-irradiation-capsule.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_floor_N2-irradiation-capsule.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_N2-irradiation-capsule.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_floor_N2-irradiation-capsule.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
 
-Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `e64cc79`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `97ef29c`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -138,7 +138,7 @@ Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.co
 7 targets for this part, 4 of them in Utah or the rest of the Intermountain West (1 in Utah); 4 of the regional ones score 12 or more.
 Best companies (thread 4's `sector` column): Kairos Power (12).
 
-Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `0b9c9e1`). Roles only; nobody has been contacted.
+Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `ce06ab7`). Roles only; nobody has been contacted.
 
 ## 6. Where the threads disagree for this part
 

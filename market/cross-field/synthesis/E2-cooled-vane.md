@@ -3,7 +3,7 @@
 *One of six part pages in the [synthesis of the anchor wave on DAL issue 569](README.md). Every number is an estimate or a simulation, and each section ends with the thread file it comes from. Built by [`build_synthesis.py`](build_synthesis.py); edit the prose in [`pages.py`](pages.py).*
 
 <!-- BEGIN generated: takeaway -->
-**Rank 2 of 6.** Thread 1 counts 33,800 a year (row-1 vane segments, any route) at $51.3K each printed: $1.73B a year at the mid estimates (low $525M, high $6.05B; estimates). Thread 3's route costs $1.45M and takes 1,292 days at the mid case ($460K-$2.43M; 645-1,940 days), and the rows BYU runs, alone or with an outside lab, are 3% of that cost. On the twin (simulated), for G4 (part qualified) no arm's median seed gets there within five years: at most 2 of 12 seeds get there (BOFN), and 0 for the conventional lab. For G5 (approved for service), no arm's median seed gets there within five years: only 1 of 12 seeds gets there (pKGFN), and 0 for the conventional lab. Thread 4 ranks 11 letter targets, 6 of them in Utah or the rest of the Intermountain West; Xcel Energy (Keenesburg, CO) leads with a score of 20 of 25. FT-1 can't print the superalloy today, and thread 2's rebuilt vane doesn't fit it even as a full-size slice.
+**Rank 2 of 6.** Thread 1 counts 33,800 a year (row-1 vane segments, any route) at $51.3K each printed: $1.73B a year at the mid estimates (low $525M, high $6.05B; estimates). Thread 3's route costs $1.50M and takes 1,292 days at the mid case ($485K-$2.52M; 645-1,940 days), and the rows BYU runs, alone or with an outside lab, are 2% of that cost. On the twin (simulated), for G4 (part qualified) no arm's median seed gets there within five years: at most 2 of 12 seeds get there (BOFN), and 0 for the conventional lab. For G5 (approved for service), no arm's median seed gets there within five years: only 1 of 12 seeds gets there (pKGFN), and 0 for the conventional lab. Thread 4 ranks 11 letter targets, 6 of them in Utah or the rest of the Intermountain West; Xcel Energy (Keenesburg, CO) leads with a score of 20 of 25. FT-1 can't print the superalloy today, and thread 2's rebuilt vane doesn't fit it even as a full-size slice.
 <!-- END generated: takeaway -->
 
 | | |
@@ -15,11 +15,11 @@
 | Units a year, low / mid / high | 19,800 / **33,800** / 65,600 |
 | Printed price vs conventional, mid | $51.3K vs $51.3K |
 | Annual value (units x printed price), mid | $1.73B (low $525M, high $6.05B) |
-| Qualification, mid (thread 3) | $1.45M and 1,292 days (42 months) |
+| Qualification, mid (thread 3) | $1.50M and 1,292 days (42 months) |
 | Twin, G4 part qualified (median seed) | fastest vertical-lab arm: not reached by day 1,826 in any vertical-lab arm (at most 2/12 seeds); conventional lab not reached by day 1,826 (0/12 seeds) |
 | Twin, G5 approved for service (median seed) | fastest vertical-lab arm: not reached by day 1,826 in any vertical-lab arm (at most 1/12 seeds); conventional lab not reached by day 1,826 (0/12 seeds) |
 | Letter-of-intent targets | 11 ranked, 6 in Utah or the Intermountain West (3 in Utah); first: Xcel Energy |
-| Rank in this synthesis (PR 629's rule) | **2 of 6** (score 7,193.0); the same rank in 34 of 36 one-at-a-time moves, between 1 and 2 in all of them ([ranking](README.md#ranking)) |
+| Rank in this synthesis (PR 629's rule) | **2 of 6** (score 6,927.7); the same rank in 35 of 36 one-at-a-time moves, between 1 and 2 in all of them ([ranking](README.md#ranking)) |
 
 ## 1. Who buys it and how many a year (thread 1)
 
@@ -40,21 +40,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $28.8M, so one month sooner is worth $2.40M (thread 1's value of time, which thread 5 also uses).
 - **Status:** estimate.
 
-Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `9eb8c20`).
+Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `0aeda12`).
 
 ## 2. Where it sits (thread 2)
 
-![E2-cooled-vane in place: the vane in the first turbine stage of a 501F-class gas turbine](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/E2-cooled-vane-inplace.jpg)
+![E2-cooled-vane in place: the vane in the first turbine stage of a 501F-class gas turbine](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/E2-cooled-vane-inplace.jpg)
 
-*The vane in the first turbine stage of a 501F-class gas turbine: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills)).*
+*The vane in the first turbine stage of a 501F-class gas turbine: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills)).*
 
-- **Animation:** the part's own cut, `E2-cooled-vane.mp4` (1:57, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 3:28, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
-- **Exploded view:** [`E2-cooled-vane-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/E2-cooled-vane-exploded.jpg); **real photos and drawings beside the render:** [`E2-cooled-vane-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/E2-cooled-vane-evidence.jpg).
+- **Animation:** the part's own cut, `E2-cooled-vane.mp4` (1:54, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 3:28, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
+- **Exploded view:** [`E2-cooled-vane-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/E2-cooled-vane-exploded.jpg); **real photos and drawings beside the render:** [`E2-cooled-vane-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/E2-cooled-vane-evidence.jpg).
 - **Visibility:** in the assembly shot the part is never less than 14% visible (mean 85%, last frame 100%).
 
 **Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, `95775af`) | Matrix (thread 3, `2a570c9`) |
+| # | Animated (thread 2, `b2f263b`) | Matrix (thread 3, `0e7478f`) |
 |---|---|---|
 | 1 | E2-T02 ct | E2-T02 CT and dimensional inspection |
 | 2 | E2-T03 thermography | E2-T03 Water flow test of the cooling circuit and hot-air thermography of... |
@@ -65,7 +65,7 @@ Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/ver
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `95775af`).
+Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `b2f263b`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -73,7 +73,7 @@ Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertic
 
 | | Low | **Mid** | High |
 |---|---|---|---|
-| Cost (sum of all 24 rows) | $460K | **$1.45M** | $2.43M |
+| Cost (sum of all 24 rows) | $485K | **$1.50M** | $2.52M |
 | Calendar days (critical path) | 645 | **1,292** | 1,940 |
 | Months | 21 | **42** | 64 |
 
@@ -84,26 +84,26 @@ Gates, mid case (thread 3's `gates.csv`; day 0 is the start of qualification, no
 | G1 | feedstock accepted | **20** (10-30) | $4,650 |
 | G2 | process locked (machine or line, parameters, heat treatment, cleaning) | **200** (100-300) | $115K |
 | G3 | design values in hand | **500** (250-750) | $533K |
-| G4 | part qualified (qualification-article tests passed) | **500** (250-750) | $593K |
-| G5 | approved for service (OEM release after engine and field validation; long rupture tests run on) | **1,292** (645-1,940) | $1.45M |
+| G4 | part qualified (qualification-article tests passed) | **500** (250-750) | $648K |
+| G5 | approved for service (OEM release after engine and field validation; long rupture tests run on) | **1,292** (645-1,940) | $1.50M |
 
 Part-level tests on the qualification articles, in order:
 
 | # | Row | Test | Who runs it | Cost (low-high) | Days (low-high) |
 |---|---|---|---|---|---|
-| 1 | E2-T02 | CT and dimensional inspection: cooling channels open, wall thickness, trapped powder | outside | $1,200-$16K | 7-21 |
+| 1 | E2-T02 | CT and dimensional inspection: cooling channels open, wall thickness, trapped powder | outside | $12K-$48K | 10-30 |
 | 2 | E2-T03 | Water flow test of the cooling circuit and hot-air thermography of the channels | BYU + outside | $600-$9,000 | 5-20 |
 | 3 | E2-T04 | Metallurgical cut-up of one vane: channel walls, grain structure, defects | BYU | $480-$1,600 | 5-15 |
 | 4 | E2-T05 | Coat the test vanes (bond coat and thermal barrier) and inspect the coating | outside | $6,000-$30K | 20-60 |
 | 5 | E2-T06 | Engine validation: printed vanes at full load in an OEM test engine with thermocouples and thermo-crystals (the part's instrumentation and data only) | outside | $100K-$500K | 60-180 |
 | 6 | E2-T07 | Field validation: one lead row-1 set in a customer engine, borescope at intervals, removal inspection at the first hot-gas-path interval | outside | $50K-$300K | 365-1100 |
 
-**What BYU can run.** 3 of 24 rows at BYU alone, 4 with an outside lab (BYU for development and screening, an accredited lab for the record), 17 outside only. The rows BYU runs, alone or with an outside lab, are 3% of the mid cost.
+**What BYU can run.** 3 of 24 rows at BYU alone, 4 with an outside lab (BYU for development and screening, an accredited lab for the record), 17 outside only. The rows BYU runs, alone or with an outside lab, are 2% of the mid cost.
 
 - BYU alone: E2-P01 Crack-susceptibility screening; E2-M12 Chemistry, density, gamma-prime fraction, grain structure...; E2-T04 Metallurgical cut-up of one vane.
 - BYU + outside: E2-M01 Powder lot acceptance for the candidate gamma-prime alloy; E2-M02 Room-temperature tensile, XY and Z; E2-M10 Cyclic oxidation; E2-T03 Water flow test of the cooling circuit and hot-air....
 
-Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/figures/gantt_E2-cooled-vane.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `2a570c9`).
+Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/figures/gantt_E2-cooled-vane.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `0e7478f`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -120,9 +120,9 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **Caveat for this part.** FT-1 can't print the superalloy today; the twin's truth supplies a gamma-prime family (IN939 / CM247LC class) whose rupture base was raised from 2.30 to 2.35 decades before any campaign ran, when a check of 60,000 random designs found it all but infeasible (0.27% of designs feasible, 0.64% after). The twin still models the field thread's grade-D SGT-800 vane, with a full-size slice of the in-wall cooling on FT-1 as the first article; thread 2's rebuilt 501F-class vane does not fit FT-1 even as a slice (C2). Design values fail in 14-17 of the vertical lab's 24-28 programs, and first articles in 41 of 73 (pKGFN) and 51 of 78 (BOFN). Why, and what it would take: [README](README.md#what-it-would-take-e2-and-i1-outside-bofn).
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_E2-cooled-vane.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_floor_E2-cooled-vane.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_E2-cooled-vane.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_floor_E2-cooled-vane.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
 
-Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `e64cc79`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `97ef29c`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -135,7 +135,7 @@ Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.co
 11 targets for this part, 6 of them in Utah or the rest of the Intermountain West (3 in Utah); 5 of the regional ones score 12 or more.
 Best companies (thread 4's `sector` column): Xcel Energy (20); Hanwha Power Systems Americas (PSM) (15); PacifiCorp (Rocky Mountain Power) (12).
 
-Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `0b9c9e1`). Roles only; nobody has been contacted.
+Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `ce06ab7`). Roles only; nobody has been contacted.
 
 ## 6. Where the threads disagree for this part
 

@@ -3,7 +3,7 @@
 *One of six part pages in the [synthesis of the anchor wave on DAL issue 569](README.md). Every number is an estimate or a simulation, and each section ends with the thread file it comes from. Built by [`build_synthesis.py`](build_synthesis.py); edit the prose in [`pages.py`](pages.py).*
 
 <!-- BEGIN generated: takeaway -->
-**Rank 4 of 6.** Thread 1 counts 19,030 a year (bottom nozzles and lower tie plates, world) at $7,820 each printed: $149M a year at the mid estimates (low $53.4M, high $322M; estimates). Thread 3's route costs $3.33M and takes 2,310 days at the mid case ($1.07M-$5.58M; 1,220-3,400 days), and the rows BYU runs, alone or with an outside lab, are 2% of that cost. On the twin (simulated), for G4 (part qualified) BOFN gets there first, on day 1,222 at the median seed (10 of 12 seeds); pKGFN on day 1,335 and standard GP on day 1,482; the conventional lab on day 1,592 (7 of 12 seeds). For G5 (approved for service), no arm's median seed gets there within five years: at most 2 of 12 seeds get there (BOFN), and 0 for the conventional lab. Thread 4 ranks 9 letter targets, 3 of them in Utah or the rest of the Intermountain West; NovaTech (Lynchburg, VA) leads with a score of 16 of 25. FT-1 can't print Alloy 718 today, so on FT-1 the filter strip is test geometry only.
+**Rank 4 of 6.** Thread 1 counts 19,030 a year (bottom nozzles and lower tie plates, world) at $7,820 each printed: $149M a year at the mid estimates (low $53.4M, high $322M; estimates). Thread 3's route costs $3.60M and takes 2,310 days at the mid case ($1.17M-$6.03M; 1,220-3,400 days), and the rows BYU runs, alone or with an outside lab, are 2% of that cost. On the twin (simulated), for G4 (part qualified) BOFN gets there first, on day 1,222 at the median seed (10 of 12 seeds); pKGFN on day 1,335 and standard GP on day 1,482; the conventional lab on day 1,592 (7 of 12 seeds). For G5 (approved for service), no arm's median seed gets there within five years: at most 2 of 12 seeds get there (BOFN), and 0 for the conventional lab. Thread 4 ranks 9 letter targets, 3 of them in Utah or the rest of the Intermountain West; NovaTech (Lynchburg, VA) leads with a score of 16 of 25. FT-1 can't print Alloy 718 today, so on FT-1 the filter strip is test geometry only.
 <!-- END generated: takeaway -->
 
 | | |
@@ -15,11 +15,11 @@
 | Units a year, low / mid / high | 16,900 / **19,030** / 21,200 |
 | Printed price vs conventional, mid | $7,820 vs $5,910 |
 | Annual value (units x printed price), mid | $149M (low $53.4M, high $322M) |
-| Qualification, mid (thread 3) | $3.33M and 2,310 days (76 months) |
+| Qualification, mid (thread 3) | $3.60M and 2,310 days (76 months) |
 | Twin, G4 part qualified (median seed) | fastest vertical-lab arm: BOFN day 1,222 (10/12 seeds); conventional lab 1,592 (7/12 seeds) |
 | Twin, G5 approved for service (median seed) | fastest vertical-lab arm: not reached by day 1,826 in any vertical-lab arm (at most 2/12 seeds); conventional lab not reached by day 1,826 (0/12 seeds) |
 | Letter-of-intent targets | 9 ranked, 3 in Utah or the Intermountain West (1 in Utah); first: NovaTech |
-| Rank in this synthesis (PR 629's rule) | **4 of 6** (score 134.2); the same rank in 30 of 36 one-at-a-time moves, between 4 and 5 in all of them ([ranking](README.md#ranking)) |
+| Rank in this synthesis (PR 629's rule) | **4 of 6** (score 124.0); the same rank in 30 of 36 one-at-a-time moves, between 4 and 5 in all of them ([ranking](README.md#ranking)) |
 
 ## 1. Who buys it and how many a year (thread 1)
 
@@ -42,21 +42,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $12.6M, so one month sooner is worth $1.05M (thread 1's value of time, which thread 5 also uses).
 - **Status:** sourced (US units); estimate (world, prices).
 
-Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `9eb8c20`).
+Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `0aeda12`).
 
 ## 2. Where it sits (thread 2)
 
-![N1-debris-filter in place: the nozzle at the lower end of a 17x17 PWR fuel assembly on the core plate](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/N1-debris-filter-inplace.jpg)
+![N1-debris-filter in place: the nozzle at the lower end of a 17x17 PWR fuel assembly on the core plate](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/N1-debris-filter-inplace.jpg)
 
-*The nozzle at the lower end of a 17x17 PWR fuel assembly on the core plate: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills)).*
+*The nozzle at the lower end of a 17x17 PWR fuel assembly on the core plate: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills)).*
 
 - **Animation:** the part's own cut, `N1-debris-filter.mp4` (2:34, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 9:05, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
-- **Exploded view:** [`N1-debris-filter-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/N1-debris-filter-exploded.jpg); **real photos and drawings beside the render:** [`N1-debris-filter-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/N1-debris-filter-evidence.jpg).
+- **Exploded view:** [`N1-debris-filter-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/N1-debris-filter-exploded.jpg); **real photos and drawings beside the render:** [`N1-debris-filter-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/N1-debris-filter-evidence.jpg).
 - **Visibility:** in the assembly shot the part is never less than 21% visible (mean 81%, last frame 100%).
 
 **Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, `95775af`) | Matrix (thread 3, `2a570c9`) |
+| # | Animated (thread 2, `b2f263b`) | Matrix (thread 3, `0e7478f`) |
 |---|---|---|
 | 1 | N1-T02 ct | N1-T02 CT and dimensional inspection of each nozzle |
 | 2 | N1-T03 penetrant | N1-T03 Dye penetrant and visual inspection; 50x microstructure of a witness... |
@@ -70,7 +70,7 @@ Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/ver
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `95775af`).
+Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `b2f263b`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -78,7 +78,7 @@ Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertic
 
 | | Low | **Mid** | High |
 |---|---|---|---|
-| Cost (sum of all 25 rows) | $1.07M | **$3.33M** | $5.58M |
+| Cost (sum of all 25 rows) | $1.17M | **$3.60M** | $6.03M |
 | Calendar days (critical path) | 1,220 | **2,310** | 3,400 |
 | Months | 40 | **76** | 112 |
 
@@ -89,8 +89,8 @@ Gates, mid case (thread 3's `gates.csv`; day 0 is the start of qualification, no
 | G1 | feedstock accepted | **20** (10-30) | $4,650 |
 | G2 | process locked (machine or line, parameters, heat treatment, cleaning) | **210** (105-315) | $129K |
 | G3 | design values in hand | **842** (470-1,215) | $1.12M |
-| G4 | part qualified (qualification-article tests passed) | **842** (470-1,215) | $2.29M |
-| G5 | approved for service (50.59 evaluation, lead use assemblies and region-reload review) | **2,310** (1,220-3,400) | $3.33M |
+| G4 | part qualified (qualification-article tests passed) | **842** (470-1,215) | $2.37M |
+| G5 | approved for service (50.59 evaluation, lead use assemblies and region-reload review) | **2,310** (1,220-3,400) | $3.60M |
 
 Part-level tests on the qualification articles, in order:
 
@@ -103,7 +103,7 @@ Part-level tests on the qualification articles, in order:
 | 5 | N1-T06 | Debris capture efficiency with standard debris sets | outside | $50K-$250K | 30-90 |
 | 6 | N1-T07 | Full-assembly flow endurance: flow-induced vibration and fretting wear of the rods at the nozzle | outside | $100K-$500K | 60-180 |
 | 7 | N1-T08 | GSI-191 in-vessel test: fibrous and particulate debris head loss at the core inlet with the new nozzle | outside | $100K-$500K | 60-180 |
-| 8 | N1-T10 | Fabricate and insert lead use assemblies (the AMBN: 8 at two US utilities from spring 2024) | outside | $64K-$240K | 90-365 |
+| 8 | N1-T10 | Fabricate and insert lead use assemblies (the AMBN: 8 at two US utilities from spring 2024) | outside | $138K-$568K | 90-365 |
 | 9 | N1-T11 | Lead use: operation with poolside inspection at refueling outages (AMBN: four examined in fall 2025 and reinserted) | outside | $200K-$1.00M | 540-1460 |
 
 **What BYU can run.** 1 of 25 rows at BYU alone, 8 with an outside lab (BYU for development and screening, an accredited lab for the record), 16 outside only. The rows BYU runs, alone or with an outside lab, are 2% of the mid cost.
@@ -111,7 +111,7 @@ Part-level tests on the qualification articles, in order:
 - BYU alone: N1-M09 Density, porosity and microstructure.
 - BYU + outside: N1-M01 Powder lot acceptance, IN718 with the fuel vendor's cobalt...; N1-P02 Strut-scale process window; N1-M02 Room-temperature tensile of printed 718; N1-M06 Strut and mesh mechanics; N1-M07 High-cycle fatigue of mesh struts; N1-M08 Chemistry of printed material, including Co against the...; N1-T03 Dye penetrant and visual inspection; 50x microstructure of...; N1-T04 Mechanical tests of the nozzle.
 
-Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/figures/gantt_N1-debris-filter.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `2a570c9`).
+Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/figures/gantt_N1-debris-filter.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `0e7478f`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -128,9 +128,9 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **Caveat for this part.** FT-1 can't print Alloy 718 today; the twin's truth supplies its window, with a placeholder cobalt limit. The pressure drop is computed from the printed struts by a screen formula, not measured in a flow loop. Thread 3's G5 holds lead use over refueling outages after irradiated tensile at G3, so in five years only 0-2 seeds of 12 reach G5 in any arm, though 7-10 reach G4.
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_N1-debris-filter.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_floor_N1-debris-filter.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_N1-debris-filter.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_floor_N1-debris-filter.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
 
-Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `e64cc79`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `97ef29c`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -143,7 +143,7 @@ Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.co
 9 targets for this part, 3 of them in Utah or the rest of the Intermountain West (1 in Utah); 3 of the regional ones score 12 or more.
 Best companies (thread 4's `sector` column): NovaTech (16); Arizona Public Service (15); Southern Nuclear (12).
 
-Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `0b9c9e1`). Roles only; nobody has been contacted.
+Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `ce06ab7`). Roles only; nobody has been contacted.
 
 ## 6. Where the threads disagree for this part
 

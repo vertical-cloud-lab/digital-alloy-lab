@@ -41,21 +41,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $3.38M, so one month sooner is worth $281K (thread 1's value of time, which thread 5 also uses).
 - **Status:** estimate.
 
-Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `9eb8c20`).
+Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `0aeda12`).
 
 ## 2. Where it sits (thread 2)
 
-![I3-patient-specific in place: the plate bridging a segmental defect at the angle of the jaw, with a fibula flap](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/I3-patient-specific-inplace.jpg)
+![I3-patient-specific in place: the plate bridging a segmental defect at the angle of the jaw, with a fibula flap](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/I3-patient-specific-inplace.jpg)
 
-*The plate bridging a segmental defect at the angle of the jaw, with a fibula flap: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills)).*
+*The plate bridging a segmental defect at the angle of the jaw, with a fibula flap: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills)).*
 
-- **Animation:** the part's own cut, `I3-patient-specific.mp4` (1:35, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 7:30, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
-- **Exploded view:** [`I3-patient-specific-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/I3-patient-specific-exploded.jpg); **real photos and drawings beside the render:** [`I3-patient-specific-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/I3-patient-specific-evidence.jpg).
+- **Animation:** the part's own cut, `I3-patient-specific.mp4` (1:37, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 7:28, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
+- **Exploded view:** [`I3-patient-specific-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/I3-patient-specific-exploded.jpg); **real photos and drawings beside the render:** [`I3-patient-specific-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/I3-patient-specific-evidence.jpg).
 - **Visibility:** in the assembly shot the part is never less than 88% visible (mean 94%, last frame 92%).
 
 **Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, `95775af`) | Matrix (thread 3, `2a570c9`) |
+| # | Animated (thread 2, `b2f263b`) | Matrix (thread 3, `0e7478f`) |
 |---|---|---|
 | 1 | I3-T02 scan | I3-T02 Dimensional inspection of the test plates against their CAD |
 | 2 | I3-T03 fourpoint | I3-T03 Static four-point bending of the worst-case plate against the... |
@@ -64,7 +64,7 @@ Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/ver
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `95775af`).
+Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `b2f263b`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -100,7 +100,7 @@ Part-level tests on the qualification articles, in order:
 - BYU alone: I3-M05 Density and microstructure.
 - BYU + outside: I3-M01 Powder lot acceptance, Ti-6Al-4V; I3-P02 Design envelope and its automated check; I3-P03 Build-volume and orientation mapping; I3-M02 Room-temperature tensile of printed Ti-6Al-4V, XY, Z and 45...; I3-M03 Axial high-cycle fatigue of printed Ti-6Al-4V, machined and...; I3-M04 Chemistry of printed material; I3-T02 Dimensional inspection of the test plates against their CAD; I3-T03 Static four-point bending of the worst-case plate against...; I3-T04 Bending fatigue of the worst-case plate against the...; I3-T08 Per-patient release, each patient a lot of one.
 
-Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/figures/gantt_I3-patient-specific.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `2a570c9`).
+Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/figures/gantt_I3-patient-specific.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `0e7478f`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -117,9 +117,9 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **Caveat for this part.** FT-1 can't print titanium today; the twin's truth supplies its window. After G4 the twin prints 20 patient plates, each its own lot, and checks them against the envelope (profile deviation at most 0.15 mm): 90-95% pass at the median seed.
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_I3-patient-specific.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_floor_I3-patient-specific.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_I3-patient-specific.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_floor_I3-patient-specific.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
 
-Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `e64cc79`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `97ef29c`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -132,7 +132,7 @@ Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.co
 9 targets for this part, 3 of them in Utah or the rest of the Intermountain West (0 in Utah); 3 of the regional ones score 12 or more.
 Best companies (thread 4's `sector` column): ATS Colorado Springs (formerly Empirical Technologies) (16); 3D Systems (15); Paragon 28 (Zimmer Biomet) (15).
 
-Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `0b9c9e1`). Roles only; nobody has been contacted.
+Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `ce06ab7`). Roles only; nobody has been contacted.
 
 ## 6. Where the threads disagree for this part
 

@@ -28,7 +28,7 @@ oat-P5-value-low,one at a time,P5-kickbracket value at its low estimate,P5-kickb
 oat-P5-value-high,one at a time,P5-kickbracket value at its high estimate,P5-kickbracket,value,high,I1 > E2 > P5 > P6 > E1 > P1 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P5,3,6,10,7,12,3,4,5,1,2,11,9,8
 oat-P5-cost-low,one at a time,P5-kickbracket cost at its low estimate,P5-kickbracket,cost,low,I1 > E2 > P6 > E1 > P5 > P1 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,6,10,7,12,5,3,4,1,2,11,9,8
 oat-P5-cost-high,one at a time,P5-kickbracket cost at its high estimate,P5-kickbracket,cost,high,I1 > E2 > P6 > E1 > P1 > P3 > N1 > I3 > P5 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,6,12,9,3,4,1,2,11,8,7
-oat-P5-targets-low,one at a time,P5-kickbracket targets at its low estimate,P5-kickbracket,targets,low,I1 > E2 > P6 > E1 > P1 > P3 > N1 > P5 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,6,12,8,3,4,1,2,11,9,7
+oat-P5-targets-low,one at a time,P5-kickbracket targets at its low estimate,P5-kickbracket,targets,low,I1 > E2 > P6 > E1 > P1 > P3 > P5 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,6,12,7,3,4,1,2,11,9,8
 oat-P5-targets-high,one at a time,P5-kickbracket targets at its high estimate,P5-kickbracket,targets,high,I1 > E2 > P6 > E1 > P5 > P1 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,6,10,7,12,5,3,4,1,2,11,9,8
 oat-P6-value-low,one at a time,P6-horn value at its low estimate,P6-horn,value,low,I1 > E2 > E1 > P1 > P5 > P3 > N1 > I3 > P6 > P2 > N2 > P4,I1,I1 E2 E1,4,4,10,6,12,5,9,3,1,2,11,8,7
 oat-P6-value-high,one at a time,P6-horn value at its high estimate,P6-horn,value,high,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8
@@ -50,7 +50,7 @@ oat-I1-targets-low,one at a time,I1-interbody-cage targets at its low estimate,I
 oat-I1-targets-high,one at a time,I1-interbody-cage targets at its high estimate,I1-interbody-cage,targets,high,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8
 oat-E2-value-low,one at a time,E2-cooled-vane value at its low estimate,E2-cooled-vane,value,low,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8
 oat-E2-value-high,one at a time,E2-cooled-vane value at its high estimate,E2-cooled-vane,value,high,E2 > I1 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,E2,E2 I1 P6,3,5,10,7,12,6,3,4,2,1,11,9,8
-oat-E2-cost-low,one at a time,E2-cooled-vane cost at its low estimate,E2-cooled-vane,cost,low,E2 > I1 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,E2,E2 I1 P6,3,5,10,7,12,6,3,4,2,1,11,9,8
+oat-E2-cost-low,one at a time,E2-cooled-vane cost at its low estimate,E2-cooled-vane,cost,low,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8
 oat-E2-cost-high,one at a time,E2-cooled-vane cost at its high estimate,E2-cooled-vane,cost,high,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8
 oat-E2-targets-low,one at a time,E2-cooled-vane targets at its low estimate,E2-cooled-vane,targets,low,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8
 oat-E2-targets-high,one at a time,E2-cooled-vane targets at its high estimate,E2-cooled-vane,targets,high,I1 > E2 > P6 > E1 > P1 > P5 > P3 > N1 > I3 > P2 > N2 > P4,I1,I1 E2 P6,3,5,10,7,12,6,3,4,1,2,11,9,8

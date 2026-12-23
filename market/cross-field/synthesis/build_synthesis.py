@@ -39,19 +39,31 @@ INP = HERE / "inputs"
 DAL = "vertical-cloud-lab/digital-alloy-lab"
 BYU = "vertical-cloud-lab/byu-vcl"
 
-# The final PR of each thread and the commit read (the heads named in the synthesis request on issue 569,
-# 23 December 2026), and the earlier commits other threads read.
+# The final PR of each thread and the commit read: the heads after the threads made the fixes in REQUESTS.md (the
+# refresh asked for on PR 645, 23 December 2026), the first round's commits (``*_r1``, for what moved), and the
+# earlier commits other threads read.
 PINS = {
     "t1": dict(repo=DAL, pr=643, issue=636, branch="claude/issue-636-20261223-0210",
-               commit="9eb8c200386b84157374a731f85f7fec931ff743", title="Thread 1: customers and market volumes"),
+               commit="0aeda12ea59962399725d05c03c7294fa5b679a7", title="Thread 1: customers and market volumes"),
     "t2": dict(repo=DAL, pr=641, issue=637, branch="claude/issue-637-20261223-0210",
-               commit="95775afb9b9c4d86c3dd5d40c7f387c3ce348623", title="Thread 2: assemblies and test animations"),
+               commit="b2f263bb8120b120e9e8946f065a5579f53d881d", title="Thread 2: assemblies and test animations"),
     "t3": dict(repo=DAL, pr=642, issue=638, branch="claude/issue-638-20261223-0210",
-               commit="2a570c9a42ebc022858e589a2c8776bf6e7ee71f", title="Thread 3: qualification"),
+               commit="0e7478f7c8b9fe336e364455639be52d3470636d", title="Thread 3: qualification"),
     "t4": dict(repo=DAL, pr=640, issue=639, branch="claude/issue-639-20261223-0210",
-               commit="0b9c9e1970ddb586b867f463224af2328071cc81", title="Thread 4: letters of intent"),
+               commit="ce06ab744415d8991e180540f4a4b5d48bed277e", title="Thread 4: letters of intent"),
     "t5": dict(repo=BYU, pr=589, issue=588, branch="claude/issue-588-parts6-beyond",
-               commit="e64cc79c7550ac3c104ecbab771260380581996d", title="Thread 5: twin campaigns"),
+               commit="97ef29c1775e0f57e897828a2c1b1081dc5ecbdf", title="Thread 5: twin campaigns"),
+    # the first round of this synthesis read these (the heads named on issue 569 before the fixes)
+    "t1_r1": dict(repo=DAL, pr=643, issue=636, branch="claude/issue-636-20261223-0210",
+                  commit="9eb8c200386b84157374a731f85f7fec931ff743", title="Thread 1, first round (9eb8c20)"),
+    "t2_r1": dict(repo=DAL, pr=641, issue=637, branch="claude/issue-637-20261223-0210",
+                  commit="95775afb9b9c4d86c3dd5d40c7f387c3ce348623", title="Thread 2, first round (95775af)"),
+    "t3_r1": dict(repo=DAL, pr=642, issue=638, branch="claude/issue-638-20261223-0210",
+                  commit="2a570c9a42ebc022858e589a2c8776bf6e7ee71f", title="Thread 3, first round (2a570c9)"),
+    "t4_r1": dict(repo=DAL, pr=640, issue=639, branch="claude/issue-639-20261223-0210",
+                  commit="0b9c9e1970ddb586b867f463224af2328071cc81", title="Thread 4, first round (0b9c9e1)"),
+    "t5_r1": dict(repo=BYU, pr=589, issue=588, branch="claude/issue-588-parts6-beyond",
+                  commit="e64cc79c7550ac3c104ecbab771260380581996d", title="Thread 5, first round (e64cc79)"),
     # what thread 5's campaigns read (its sources/sources.json): thread 1 at ae11b5c for the campaign records (the
     # values are re-read at report time at 9eb8c20) and thread 3 at 2b3bc42 for the gates
     "t1_twin": dict(repo=DAL, pr=643, issue=636, branch="claude/issue-636-20261223-0210",
@@ -65,6 +77,8 @@ PINS = {
                  commit="389bc1652b5c177b71ab9443d6eb05f9f0725954", title="Issue 568's synthesis (aerospace wave)"),
     "x630": dict(repo=DAL, pr=630, issue=569, branch="claude/issue-569-20261218-1747",
                  commit="91b692d0dceb76131b19117168876cff6c68d691", title="Cross-field synthesis (the anchor picks)"),
+    # the energy field thread's catalog (PR 618), for C2's sizes of the SGT-800 vane 1 and PSM's earlier vane model
+    "energy": dict(repo=DAL, pr=618, issue=0, branch="", commit="74b8cb1f3d0e4de1631658f0802a3a323307c8c7", title="Energy field thread's catalog (PR 618)"),
 }
 
 PARTS = ["E1-h2-burner", "I1-interbody-cage", "E2-cooled-vane", "N2-irradiation-capsule", "I3-patient-specific",
@@ -102,17 +116,18 @@ REGIONAL = ("utah", "intermountain-west")
 STRONG = 12                     # thread 4's likelihood x value; 12 and up is its upper tier
 
 # Thread 2's media: the per-part cuts and the full cut are assets of its draft release (visible to repository members
-# until it is published); the chapter times are from cross-field-six-parts-full-cut.chapters.txt on that release
-# (sha256 8974fd92f9a7..., as in the release's SHA256SUMS).
+# until it is published); the chapter times are from cross-field-six-parts-full-cut.chapters.txt on that release as
+# replaced on 23 December at 08:20 UTC with the re-voiced E2 and I3 openings (sha256 0623428db069..., as in the
+# release's SHA256SUMS; the first round read 8974fd92f9a7...). The E2 cut is now 1:54 and the I3 cut 1:37.
 T2_RELEASE_TAG = "anchors-cross-field-assemblies"
 T2_RELEASE = f"https://github.com/{DAL}/releases"
 T2_MEDIA = {
     "E1-h2-burner": ("0:42", "2:46", "the injector at the center of a hydrogen burner face in one can of a 501F-class "
                      "combustor"),
-    "E2-cooled-vane": ("3:28", "1:57", "the vane in the first turbine stage of a 501F-class gas turbine"),
-    "I1-interbody-cage": ("5:25", "2:05", "the cage in the L4-L5 disc space, beside its twin, with pedicle screws and "
+    "E2-cooled-vane": ("3:28", "1:54", "the vane in the first turbine stage of a 501F-class gas turbine"),
+    "I1-interbody-cage": ("5:22", "2:05", "the cage in the L4-L5 disc space, beside its twin, with pedicle screws and "
                           "rods"),
-    "I3-patient-specific": ("7:30", "1:35", "the plate bridging a segmental defect at the angle of the jaw, with a "
+    "I3-patient-specific": ("7:28", "1:37", "the plate bridging a segmental defect at the angle of the jaw, with a "
                             "fibula flap"),
     "N1-debris-filter": ("9:05", "2:34", "the nozzle at the lower end of a 17x17 PWR fuel assembly on the core plate"),
     "N2-irradiation-capsule": ("11:39", "2:53", "the capsule in its specimen holder in HFIR's flux trap"),
@@ -208,17 +223,19 @@ def _get(key: str, path: str) -> bytes:
         return r.read()
 
 
-# Thread 2's files whose captions, labels and narration name E2's alloy (C1 lists every line).
+# Thread 2's files whose captions, labels and narration name E2's alloy (C1 lists every line). Thread 2 renamed the
+# vane's folder from vane/psm-gtop7-abd900-am-row1-vane/ (first round) to vane/psm-gtop7-row1-vane/ in d6950748.
+T2_VANE = "assemblies/cross-field/vane/psm-gtop7-row1-vane/"
 T2_TEXT = ["assemblies/cross-field/README.md", "assemblies/cross-field/scripts/narration.py",
            "assemblies/cross-field/scripts/e2_vane.py", "assemblies/cross-field/scripts/e1_burner.py",
            "assemblies/cross-field/scripts/compose.py", "assemblies/cross-field/scripts/tests.py",
            "assemblies/cross-field/scripts/stations.py", "assemblies/cross-field/scripts/lib.py",
+           "assemblies/cross-field/scripts/gt.py", "assemblies/cross-field/scripts/revoice.py",
            "assemblies/cross-field/scripts/summary.py", "assemblies/cross-field/scripts/bundle.py",
            "assemblies/cross-field/evidence_credits.csv",
-           "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/part.yaml",
-           "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md",
-           "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/build.py",
-           "assemblies/cross-field/vane/psm-gtop7-abd900-am-row1-vane/section_mean.json"]
+           T2_VANE + "part.yaml", T2_VANE + "RECONSTRUCTION.md", T2_VANE + "build.py", T2_VANE + "section_mean.json"]
+# Thread 5's file whose labels C1, C2 and C8 check.
+T5_TEXT = ["vertical-lab/twin/parts6/beyond.py"]
 # Files in which C6 looks for what each thread says about FT-1 and the part's alloy.
 FT1_TEXT = {"t1": ["market/cross-field/README.md", "market/cross-field/part_volumes.csv"],
             "t2": ["assemblies/cross-field/README.md", "assemblies/cross-field/scripts/narration.py"],
@@ -344,6 +361,49 @@ def fetch() -> None:
               "vertical-lab/twin/parts6/compare_beyond.py"):
         take("t5", p)
 
+    # thread 5's labeled variants (variants.md at the head): every campaign's gate days and counts, flattened as above;
+    # E2's ten-year campaigns twice, at ten years and as reported at day 1,826 (at_draw_d)
+    var_rows = []
+    for fname, variant in (("i1_pkgfn_tg.jsonl", "i1_variant"), ("i1_pkgfn_runner.jsonl", "i1_control"),
+                           ("e2_ten_years.jsonl", "e2_ten_years")):
+        for line in take("t5", f"vertical-lab/out/parts6-beyond/runs/{fname}").decode().splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            reports = [("full", r)] + ([("day_1826", r["at_draw_d"])] if r.get("at_draw_d") else [])
+            for report, x in reports:
+                c, g = x["counts"], x["gates_d"]
+                var_rows.append(dict(variant=variant, report=report, part_id=r["part"], arm=r["arm"], seed=r["seed"],
+                                     horizon_days=x.get("days", r.get("days")), **{k: g.get(k) for k in GATES},
+                                     programs=c["programs"], fa=c["fa"], fa_fail=c["fa_fail"], dv_fail=c["dv_fail"],
+                                     qual=c["qual"], qual_fail=c["qual_fail"], stopped=c["stopped"], bars=c["bars"],
+                                     spend_total=x.get("spend_total"), tag=r.get("tag", ""),
+                                     values_commit=r["sources"]["values"]["commit"][:7],
+                                     gates_commit=r["sources"]["gates"]["commit"][:7]))
+    write_csv(INP / "t5_variants.csv", var_rows)
+    for p in ("vertical-lab/out/parts6-beyond/variants.md", "vertical-lab/out/parts6-beyond/runs/env_variants.json",
+              "vertical-lab/twin/parts6/variants.py", "vertical-lab/twin/parts6/policies.py"):
+        take("t5", p)
+
+    # the first round's inputs (the commits this synthesis read before the threads' fixes), for what moved
+    write_csv(INP / "r1_t1_totals.csv",
+              [r for r in rows_of(take("t1_r1", "market/cross-field/part_volumes.csv"))
+               if r["customer_type"] == "all (total)"],
+              tot_cols + ["annual_spend_usd_low", "annual_spend_usd_high", "benefit_usd_per_yr_mid"][:2])
+    r1s3 = rows_of(take("t3_r1", "qualification/cross-field/summary.csv"))
+    write_csv(INP / "r1_t3_summary.csv", r1s3, [c for c in r1s3[0] if not c.startswith("critical_path_")] +
+              ["critical_path_mid"])
+    write_csv(INP / "r1_t3_gates.csv", rows_of(take("t3_r1", "qualification/cross-field/gates.csv")))
+    write_csv(INP / "r1_t3_tests.csv", rows_of(take("t3_r1", "qualification/cross-field/test_matrix.csv")), tm_cols)
+    write_csv(INP / "r1_t4_targets.csv", rows_of(take("t4_r1", "market/cross-field/loi_targets.csv")),
+              ["rank", "score", "part_id", "part_rank", "target", "location", "region", "likelihood", "value"])
+    for p in ("vertical-lab/out/parts6-beyond/summary.json", "vertical-lab/out/parts6-beyond/runs/runs.jsonl"):
+        take("t5_r1", p)      # sha256 only: the grid was not rerun, so these match the head's
+    # C2's sizes: the energy catalog's SGT-800 vane 1 and its earlier grade D model of PSM's vane
+    for p in ("reference-parts/energy/siemens-sgt-800-am-vane-1/part.yaml",
+              "reference-parts/energy/psm-gtop7-abd900-am-row1-vane/part.yaml"):
+        take("energy", p)
+
     # the aerospace wave (PR 629): its summary and ranking, for the twelve-part table
     write_csv(INP / "aero_summary.csv", rows_of(take("aero", "market/synthesis/summary.csv")))
     write_csv(INP / "aero_ranking.csv", rows_of(take("aero", "market/synthesis/ranking.csv")))
@@ -358,9 +418,11 @@ def fetch() -> None:
     # the file, line (or CSV row and column) and a snippet; the files themselves are not copied
     mentions = []
     pats = {"e2_alloy": re.compile(r"ABD[- ]?900|abd900|potential candidate", re.I),
-            "ft1": re.compile(r"FT-1|FT1\b")}
-    skip_cols = {"public_speaker", "public_speaker_source"}
-    for key, paths in [("t2", T2_TEXT)] + [(k, v) for k, v in FT1_TEXT.items()]:
+            "ft1": re.compile(r"FT-1|FT1\b"),
+            "e2_size": re.compile(r"full-size slice|trailing-edge coupon|SGT-800 vane 1|501F-class", re.I),
+            "i3_alloy": re.compile(r"commercially pure|CP Ti\b|CP titanium", re.I)}
+    skip_cols = {"public_speaker", "public_speaker_source", "email_hook", "notes", "outreach_email"}
+    for key, paths in [("t2", T2_TEXT)] + [(k, v) for k, v in FT1_TEXT.items()] + [("t5", T5_TEXT)]:
         for path in paths:
             text = take(key, path).decode("utf-8", "replace")
             if path.endswith(".csv"):
@@ -413,6 +475,12 @@ def load() -> dict:
         t5_gates=read_csv(INP / "t5_gates.csv"),
         t5_arms={(r["part_id"], r["arm"]): r for r in read_csv(INP / "t5_arms.csv")},
         t5_runs=read_csv(INP / "t5_runs.csv"),
+        t5_var=read_csv(INP / "t5_variants.csv") if (INP / "t5_variants.csv").exists() else [],
+        r1_t1={r["part_id"]: r for r in read_csv(INP / "r1_t1_totals.csv")},
+        r1_t3_sum={r["part_id"]: r for r in read_csv(INP / "r1_t3_summary.csv")},
+        r1_t3_gates=read_csv(INP / "r1_t3_gates.csv"),
+        r1_t3_tests=read_csv(INP / "r1_t3_tests.csv"),
+        r1_t4=read_csv(INP / "r1_t4_targets.csv"),
         aero=read_csv(INP / "aero_summary.csv"),
         aero_rank=read_csv(INP / "aero_ranking.csv"),
         x630={r.get("anchor_id", r.get("id", "")): r for r in read_csv(INP / "x630_anchor_inputs.csv")},
@@ -687,6 +755,142 @@ def ranking12(D) -> tuple[list[dict], list[dict]]:
     # each wave's values on its own market definition: cap every part's value at its printed-only or addressable row?
     # (no such column is common to both waves; see README)
     return rows, scen
+
+
+# ------------------------------------------------------------------------------------------------- what moved
+def round1_data(D) -> dict:
+    """D with the first round's ranking inputs (thread 1 at 9eb8c20, thread 3 at 2a570c9, thread 4 at 0b9c9e1); the
+    twin's inputs are the same in both rounds (the grid was not rerun)."""
+    t1 = {p: dict(D["t1_total"][p], **{k: v for k, v in D["r1_t1"][p].items() if v != ""}) for p in PARTS}
+    return dict(D, t1_total=t1, t3_sum=D["r1_t3_sum"], t4=D["r1_t4"])
+
+
+def md_round(D) -> str:
+    """What moved between the first round and the heads: thread 3's rows, the ranking inputs, the scores and ranks."""
+    D1 = round1_data(D)
+    rank0, scen0 = ranking(D1)
+    rank, scen = ranking(D)
+    r12_0, _ = ranking12(D1)
+    r12, _ = ranking12(D)
+    b0, b = base_inputs(D1), base_inputs(D)
+    rk0 = {r["part_id"]: r for r in rank0}
+    rk = {r["part_id"]: r for r in rank}
+    k0 = {r["part_id"]: r["rank"] for r in r12_0}
+    k = {r["part_id"]: r["rank"] for r in r12}
+    c1, c = PINS["t3_r1"]["commit"][:7], PINS["t3"]["commit"][:7]
+    old = {r["row_id"]: r for r in D["r1_t3_tests"]}
+    new = {r["row_id"]: r for r in D["t3_tests"]}
+    L = [f"Thread 3's rows that changed between the first round (`{c1}`) and its head (`{c}`):", "",
+         "| Row | What it is | Cost, first round | Cost, now | Days, first round | Days, now |", "|---|---|---|---|---|---|"]
+    for rid in sorted(set(old) | set(new)):
+        a, z = old.get(rid), new.get(rid)
+        if not a or not z or all(a[x] == z[x] for x in ("specimens", "cost_low_usd", "cost_high_usd", "days_low",
+                                                          "days_high")):
+            continue
+        L.append(f"| `{rid}` | {z['test'].split(':')[0].split(' (')[0]} ({z['specimens']} {z['specimens_unit']}) | "
+                 f"{money(num(a['cost_low_usd']))}-{money(num(a['cost_high_usd']))} | "
+                 f"{money(num(z['cost_low_usd']))}-{money(num(z['cost_high_usd']))} | {a['days_low']}-{a['days_high']} | "
+                 f"{z['days_low']}-{z['days_high']} |")
+    g0 = {(r["part_id"], r["gate"]): r for r in D["r1_t3_gates"]}
+    moved = [f"{p} {g}" for (p, g), r in {(r["part_id"], r["gate"]): r for r in D["t3_gates"]}.items()
+             if any(r[x] != g0[(p, g)][x] for x in ("day_low", "day_mid", "day_high"))]
+    L += ["", ("No gate day moved in thread 3's low, mid or high case." if not moved else
+               "Gate days that moved: " + ", ".join(moved) + "."), "",
+          "| Part | Qualification cost, mid: first round | Now (low-high) | Annual value, mid | Regional targets | Score: "
+          "first round | Now | Rank of 6: first round, now | Rank of 12: first round, now |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for r in rank:
+        p = r["part_id"]
+        L.append(f"| [`{p}`]({p}.md) | {money(b0[p]['cost'])} | {money(b[p]['cost'])} ({money(b[p]['cost_low'])}-"
+                 f"{money(b[p]['cost_high'])}) | {money(b[p]['value'])}"
+                 f"{'' if b0[p]['value'] == b[p]['value'] else ' (was ' + money(b0[p]['value']) + ')'} | "
+                 f"{b[p]['targets']}{'' if b0[p]['targets'] == b[p]['targets'] else ' (was ' + str(b0[p]['targets']) + ')'}"
+                 f" | {float(rk0[p]['score']):,.1f} | {float(r['score']):,.1f} | {rk0[p]['rank']}, {r['rank']} | "
+                 f"{k0[p]}, {k[p]} |")
+
+    def tally(sc):
+        out = {}
+        for g in ("one at a time", "all three inputs of one part", "rule variant", "rule variant (twin)"):
+            xs = [x for x in sc if x["group"] == g]
+            out[g] = (len(xs), sum(bool(x["top1_holds"]) for x in xs), sum(bool(x["top3_holds"]) for x in xs),
+                      sum(bool(x["order_holds"]) for x in xs))
+        return out
+    t0, t = tally(scen0), tally(scen)
+    L += ["", "| Sensitivity test | Scenarios | First place holds: first round, now | Top three hold | Whole order holds |",
+          "|---|---|---|---|---|"]
+    for g in t:
+        L.append(f"| {g} | {t[g][0]} | {t0[g][1]}, {t[g][1]} | {t0[g][2]}, {t[g][2]} | {t0[g][3]}, {t[g][3]} |")
+    same = [x["order"] for x in scen0 if x["scenario"] == "base"] == [x["order"] for x in scen if x["scenario"] == "base"]
+    L += ["", f"Base order, first round: **{[x['order'] for x in scen0 if x['scenario'] == 'base'][0]}**; now: "
+              f"**{[x['order'] for x in scen if x['scenario'] == 'base'][0]}**"
+              f"{' (unchanged)' if same else ''}. Twelve parts, first round: "
+              f"{' > '.join(x['part_id'].split('-')[0] for x in r12_0)}; now: "
+              f"{' > '.join(x['part_id'].split('-')[0] for x in r12)}."]
+    return "\n".join(L) + "\n"
+
+
+# ------------------------------------------------------------------------------------------------- variants
+def _vcell(rows: list[dict], gate: str, horizon: float) -> dict:
+    ds = sorted((num(r[gate]) if num(r[gate]) is not None and num(r[gate]) <= horizon else math.inf) for r in rows)
+    reached = sum(d < math.inf for d in ds)
+    med = statistics.median(ds) if ds else math.inf
+    return dict(n=len(ds), reached=reached, median=None if med == math.inf else med)
+
+
+def _vtxt(c: dict) -> str:
+    return (f"**{c['median']:,.0f}** ({c['reached']}/{c['n']})" if c["median"] is not None else
+            f"not reached ({c['reached']}/{c['n']})")
+
+
+def md_variants(D) -> str:
+    """Thread 5's two labeled variants, beside the grid (simulated)."""
+    V = D["t5_var"]
+    if not V:
+        return "(no variant runs read)\n"
+    grid = [r for r in D["t5_runs"] if r["part_id"] == "I1-interbody-cage" and r["arm"] == "pkgfn"]
+    ctrl = [r for r in V if r["variant"] == "i1_control" and r["report"] == "full"]
+    var = [r for r in V if r["variant"] == "i1_variant" and r["report"] == "full"]
+    bofn = [r for r in D["t5_runs"] if r["part_id"] == "I1-interbody-cage" and r["arm"] == "bofn"]
+    cols = [("grid", grid), ("ctrl", ctrl), ("var", var), ("bofn", bofn)]
+    L = ["**I1, pKGFN whose acquisition knows that a set failing its tensile screen yields no downstream data** "
+         "(variant `pkgfn_tg`, 12 seeds paired with the grid's; the control is the grid's pKGFN rerun on the variant's "
+         "runner, which lacks AVX-512):", "",
+         "| Gate or count | pKGFN, the grid | pKGFN, control (same runner as the variant) | **Variant** | BOFN, the grid |",
+         "|---|---|---|---|---|"]
+    for g, name in (("D2", "D2 coupon screen"), ("G3", "G3 design values"), ("G4", "G4 part qualified"),
+                    ("G5", "G5 approved")):
+        L.append(f"| {name}: median day (seeds) | " + " | ".join(_vtxt(_vcell(x, g, HORIZON)) for _, x in cols) + " |")
+    for key, name in (("programs", "qualification programs started"), ("fa", "first articles"),
+                      ("fa_fail", "first articles failed"), ("dv_fail", "design-value sets failed")):
+        L.append(f"| {name} | " + " | ".join(f"{sum(num(r[key], 0) for r in x):,.0f}" for _, x in cols) + " |")
+    q = lambda rows: {int(r["seed"]) for r in rows if num(r["G4"]) is not None and num(r["G4"]) <= HORIZON}
+    qc, qv = q(ctrl), q(var)
+    L += ["", f"Paired by seed, G4 within five years: both qualify {len(qc & qv)} seeds "
+              f"({', '.join(map(str, sorted(qc & qv)))}), only the variant {len(qv - qc)} "
+              f"({', '.join(map(str, sorted(qv - qc)))}), only the control {len(qc - qv)} "
+              f"({', '.join(map(str, sorted(qc - qv)))}), neither {12 - len(qc | qv)}.", ""]
+    E = [r for r in V if r["variant"] == "e2_ten_years"]
+    L += ["**E2 with a ten-year horizon** (3,652 days; each campaign is the five-year one until day 1,826, and the "
+          "same seeds 0-11):", "",
+          "| Arm | G4 seeds: the grid, five years | G4 seeds: day 1,826 of these runs | G4 seeds: ten years | G4, median "
+          "seed in ten years | G5 seeds: ten years | Programs started: day 1,826, ten years | Design-value sets failed "
+          "in ten years | Campaigns ending at G2 |", "|---|---|---|---|---|---|---|---|---|"]
+    for arm in ARMS:
+        g5y = [r for r in D["t5_runs"] if r["part_id"] == "E2-cooled-vane" and r["arm"] == arm]
+        d18 = [r for r in E if r["arm"] == arm and r["report"] == "day_1826"]
+        t10 = [r for r in E if r["arm"] == arm and r["report"] == "full"]
+        c4 = _vcell(t10, "G4", 3652)
+        lastg2 = sum(1 for r in t10 if num(r["G2"]) is not None and num(r["G3"]) is None)
+        L.append(f"| {ARM_LABEL[arm].split(' (')[0]} | {_vcell(g5y, 'G4', HORIZON)['reached']}/12 | "
+                 f"{_vcell(d18, 'G4', HORIZON)['reached']}/12 | {c4['reached']}/12 | "
+                 f"{'day ' + format(c4['median'], ',.0f') if c4['median'] is not None else 'not reached'} | "
+                 f"{_vcell(t10, 'G5', 3652)['reached']}/12 | {sum(num(r['programs'], 0) for r in d18):,.0f}, "
+                 f"{sum(num(r['programs'], 0) for r in t10):,.0f} | {sum(num(r['dv_fail'], 0) for r in t10):,.0f} | "
+                 f"{lastg2} |")
+    L += ["", f"Source: thread 5's [`variants.md`]({url_blob('t5', 'vertical-lab/out/parts6-beyond/variants.md')}) and "
+              f"its run files `i1_pkgfn_tg.jsonl`, `i1_pkgfn_runner.jsonl` and `e2_ten_years.jsonl` (byu-vcl PR 589, "
+              f"`{PINS['t5']['commit'][:7]}`). Like the grid, the variants read thread 3 at `2b3bc42`. Simulated."]
+    return "\n".join(L) + "\n"
 
 
 # ------------------------------------------------------------------------------------------------- figures
@@ -1016,7 +1220,7 @@ def build() -> None:
         extra = consistency.readme_blocks(D)
     blocks = {**extra, "summary": md_summary(rows, rank), "ranking": md_ranking(rank, scen, base),
               "sensitivity": md_sensitivity(scen, base), "ranking12": md_ranking12(rows12, scen12),
-              "sources": md_sources(D)}
+              "sources": md_sources(D), "round": md_round(D), "variants": md_variants(D)}
     if (HERE / "README.md").exists():
         fill(HERE / "README.md", blocks)
     print("built", len(rows), "rows;", len(scen), "scenarios;", len(scen12), "twelve-part scenarios")

@@ -19,7 +19,7 @@
 | Twin, G4 part qualified (median seed) | fastest vertical-lab arm: BOFN day 981 (9/12 seeds); conventional lab not reached by day 1,826 (0/12 seeds) |
 | Twin, G5 approved for service (median seed) | fastest vertical-lab arm: BOFN day 1,171 (9/12 seeds); conventional lab not reached by day 1,826 (0/12 seeds) |
 | Letter-of-intent targets | 18 ranked, 14 in Utah or the Intermountain West (6 in Utah); first: Nexus Spine |
-| Rank in this synthesis (PR 629's rule) | **1 of 6** (score 22,006.8); the same rank in 34 of 36 one-at-a-time moves, between 1 and 2 in all of them ([ranking](README.md#ranking)) |
+| Rank in this synthesis (PR 629's rule) | **1 of 6** (score 22,006.8); the same rank in 35 of 36 one-at-a-time moves, between 1 and 2 in all of them ([ranking](README.md#ranking)) |
 
 ## 1. Who buys it and how many a year (thread 1)
 
@@ -39,21 +39,21 @@
 - **Yearly benefit of a qualified new alloy or process, mid:** $7.34M, so one month sooner is worth $612K (thread 1's value of time, which thread 5 also uses).
 - **Status:** sourced (stays, shares); estimate (units, prices).
 
-Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9eb8c200386b84157374a731f85f7fec931ff743/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `9eb8c20`).
+Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/part_volumes.csv) and its [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0aeda12ea59962399725d05c03c7294fa5b679a7/market/cross-field/README.md) ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643), `0aeda12`).
 
 ## 2. Where it sits (thread 2)
 
-![I1-interbody-cage in place: the cage in the L4-L5 disc space, beside its twin, with pedicle screws and rods](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/I1-interbody-cage-inplace.jpg)
+![I1-interbody-cage in place: the cage in the L4-L5 disc space, beside its twin, with pedicle screws and rods](https://raw.githubusercontent.com/vertical-cloud-lab/digital-alloy-lab/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/I1-interbody-cage-inplace.jpg)
 
-*The cage in the L4-L5 disc space, beside its twin, with pedicle screws and rods: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills)).*
+*The cage in the L4-L5 disc space, beside its twin, with pedicle screws and rods: the last frame of thread 2's assembly animation, with the part highlighted and its occluders ghosted (thread 2's [`assemblies/cross-field/stills/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills)).*
 
-- **Animation:** the part's own cut, `I1-interbody-cage.mp4` (2:05, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 5:25, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
-- **Exploded view:** [`I1-interbody-cage-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/I1-interbody-cage-exploded.jpg); **real photos and drawings beside the render:** [`I1-interbody-cage-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/stills/I1-interbody-cage-evidence.jpg).
+- **Animation:** the part's own cut, `I1-interbody-cage.mp4` (2:05, with `.srt` captions), and the full cut `cross-field-six-parts-full-cut.mp4` from 5:22, both on thread 2's draft release `anchors-cross-field-assemblies` on the [releases page](https://github.com/vertical-cloud-lab/digital-alloy-lab/releases) (visible to repository members until it is published). Each cut runs the assembly, then the tests in thread 3's order.
+- **Exploded view:** [`I1-interbody-cage-exploded.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/I1-interbody-cage-exploded.jpg); **real photos and drawings beside the render:** [`I1-interbody-cage-evidence.jpg`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/stills/I1-interbody-cage-evidence.jpg).
 - **Visibility:** in the assembly shot the part is never less than 40% visible (mean 90%, last frame 100%).
 
 **Test order** as thread 2 animated it, against thread 3's matrix:
 
-| # | Animated (thread 2, `95775af`) | Matrix (thread 3, `2a570c9`) |
+| # | Animated (thread 2, `b2f263b`) | Matrix (thread 3, `0e7478f`) |
 |---|---|---|
 | 1 | I1-T02 ct | I1-T02 CT and dimensional inspection of the test cages |
 | 2 | I1-T03 spine_static | I1-T03 Static axial compression of the worst-case construct |
@@ -69,7 +69,7 @@ Source: thread 1, [`market/cross-field/part_volumes.csv`](https://github.com/ver
 
 The order and the tests match.
 
-Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/95775afb9b9c4d86c3dd5d40c7f387c3ce348623/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `95775af`).
+Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/README.md) and [`test_order.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/b2f263bb8120b120e9e8946f065a5579f53d881d/assemblies/cross-field/test_order.csv) ([PR 641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641), `b2f263b`).
 
 ## 3. How it gets qualified (thread 3)
 
@@ -112,7 +112,7 @@ Part-level tests on the qualification articles, in order:
 - BYU alone: I1-M04 Porous structure characterization; I1-M09 Density, microstructure and alpha case.
 - BYU + outside: I1-M01 Powder lot acceptance, Ti-6Al-4V ELI; I1-P02 Build-volume and orientation mapping; I1-P03 Powder reuse limit; I1-P04 Heat treatment; I1-M02 Room-temperature tensile of printed Ti-6Al-4V ELI, XY, Z...; I1-M03 Axial high-cycle fatigue of the solid alloy, machined and...; I1-M05 Porous structure mechanics; I1-M06 Lattice coupons; I1-M08 Chemistry of printed parts; I1-T03 Static axial compression of the worst-case construct; I1-T04 Static compression-shear of the worst-case construct; I1-T05 Static torsion of the worst-case construct; I1-T06 Dynamic axial compression to 5,000,000 cycles; I1-T07 Dynamic compression-shear to 5,000,000 cycles; I1-T08 Dynamic torsion to 5,000,000 cycles; I1-T09 Subsidence into polyurethane foam blocks; I1-T10 Expulsion; I1-T11 Impaction.
 
-Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/2a570c9a42ebc022858e589a2c8776bf6e7ee71f/qualification/cross-field/figures/gantt_I1-interbody-cage.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `2a570c9`).
+Source: thread 3, [`qualification/cross-field/test_matrix.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/test_matrix.csv), [`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/summary.csv), [`gates.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/gates.csv), the [README](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/README.md) and the [Gantt chart](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0e7478f7c8b9fe336e364455639be52d3470636d/qualification/cross-field/figures/gantt_I1-interbody-cage.png) ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642), `0e7478f`).
 
 ## 4. Discovery to qualification on the twin (thread 5)
 
@@ -129,9 +129,9 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **Caveat for this part.** FT-1 can't print Ti-6Al-4V today; the twin's truth supplies its window. Design values (G3) are measured on powder reused ten times against ASTM F3001's 0.13 wt% oxygen, and they fail in 19 of BOFN's 30 programs and 17 of the standard GP's 28. pKGFN passes the coupon screen (D2) in only 6 of 12 seeds. Thread 5 traces this to two mechanisms: in three seeds pKGFN abandons almost every set after a failed tensile, and in three it learns the true oxygen pickup per reuse and screens more strictly than BOFN, which keeps the literature's 0.005 wt% per reuse. What it would take: [README](README.md#what-it-would-take-e2-and-i1-outside-bofn).
 
-Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_I1-interbody-cage.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/fig/dag_floor_I1-interbody-cage.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
+Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_I1-interbody-cage.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_floor_I1-interbody-cage.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
 
-Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/e64cc79c7550ac3c104ecbab771260380581996d/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `e64cc79`). Every number is simulated.
+Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/tables.md) and [`summary.json`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/summary.json) ([byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589), `97ef29c`). Every number is simulated.
 
 ## 5. Letters of intent: the top three (thread 4)
 
@@ -144,7 +144,7 @@ Source: thread 5, [`vertical-lab/out/parts6-beyond/tables.md`](https://github.co
 18 targets for this part, 14 of them in Utah or the rest of the Intermountain West (6 in Utah); 14 of the regional ones score 12 or more.
 Best companies (thread 4's `sector` column): Nexus Spine (25); Reliance Medical Systems (25); Innovasis (20).
 
-Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0b9c9e1970ddb586b867f463224af2328071cc81/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `0b9c9e1`). Roles only; nobody has been contacted.
+Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi_targets.csv), with the sector letter templates in [`market/cross-field/loi/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/ce06ab744415d8991e180540f4a4b5d48bed277e/market/cross-field/loi) ([PR 640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640), `ce06ab7`). Roles only; nobody has been contacted.
 
 ## 6. Where the threads disagree for this part
 

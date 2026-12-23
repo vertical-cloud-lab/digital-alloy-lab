@@ -10,45 +10,17 @@ import build_synthesis as B
 from build_synthesis import HERE, INP, money, num
 
 T2 = "assemblies/cross-field/"
-# C1: what each thread 2 file says about E2's alloy, and the change. Keyed by path under assemblies/cross-field/.
-C1_FIX = {
-    "README.md": ("the part table and the E2 paragraph call the vane \"the part PSM's GTOP7 prints in ABD-900AM\"; the "
-                  "components table labels it \"Printed ABD-900AM row-1 vane\"",
-                  "say \"a proprietary nickel superalloy (PSM; not public)\"; keep ABD-900AM only as a published "
-                  "candidate alloy, citing GT2023-102648"),
-    "scripts/narration.py": ("the E2 narration: \"...upgrade prints in ABD-900AM, a nickel superalloy\"; a "
-                             "pronunciation entry for ABD-900AM",
-                             "\"...upgrade prints in its own nickel superalloy\"; re-voice the E2 clip and the full "
-                             "cut, regenerate both `.srt` files; the pronunciation entry can stay"),
-    "scripts/e2_vane.py": ("the docstring, the scene title and the exploded-view label \"Printed ABD-900AM row-1 vane "
-                           "(anchor)\"", "\"Printed row-1 vane, nickel superalloy (anchor)\"; re-render the E2 stills "
-                                         "and the labeled glTF"),
-    "scripts/compose.py": ("the E2 title card: `mat=\"ABD-900AM, powder bed fusion\"`",
-                           "`mat=\"nickel superalloy (proprietary), powder bed fusion\"`; re-render the card"),
-    "scripts/tests.py": ("the material key `abd900` for the vane in the test scenes", "rename the key (for example "
-                                                                                    "`ni_superalloy`); no visible change"),
-    "scripts/stations.py": ("the engine station's vane ring uses material `abd900`", "the same rename; no visible "
-                                                                                     "change"),
-    "scripts/lib.py": ("the vane's folder path and the `abd900` material", "the rename, and the new folder path if "
-                                                                         "the folder is renamed"),
-    "scripts/bundle.py": ("the vane's folder and file names", "the new folder and file names if renamed"),
-    "vane/psm-gtop7-abd900-am-row1-vane/part.yaml": ("slug, catalog id, `material: ABD-900AM`, the source note "
-                                                     "\"guide vanes in ABD-900AM (about 35 % gamma prime)\" and the "
-                                                     "claim \"PSM's GTOP7 row-1 vane is printed in ABD-900AM\"",
-                                                     "`material: nickel superalloy (PSM proprietary; not public)`; "
-                                                     "drop the 35 % gamma prime (that is ABD-900AM's); reword the "
-                                                     "claim; a slug without the alloy, for example "
-                                                     "`psm-gtop7-row1-vane`"),
-    "vane/psm-gtop7-abd900-am-row1-vane/RECONSTRUCTION.md": ("title, intro, the material line, the source row, the "
-                                                            "claims list and the mass \"6875.7 g in ABD-900AM by "
-                                                            "handbook density\"",
-                                                            "the same rewording; the mass as \"about 6.9 kg at a "
-                                                            "typical nickel-superalloy density of 8.2 g/cm3 (est.)\""),
-    "vane/psm-gtop7-abd900-am-row1-vane/build.py": ("docstring, the density entry, source notes, slug, catalog id, "
-                                                   "`material=\"ABD-900AM\"`, the claim and the intro text",
-                                                   "the same changes as `part.yaml`, then rebuild the STEP, STL and "
-                                                   "`RECONSTRUCTION.md`"),
-}
+# C1 after the fix: why each remaining mention of ABD-900AM in thread 2 is fine (matched on the snippet).
+C1_OK = [
+    (r"pronunciation|nine hundred", "the narrator's pronunciation table; nothing is said aloud about the vane's alloy"),
+    (r"psm-gtop7-abd900-am-row1-vane", "the name of the energy field thread's folder (PR 618), cited as source S4; "
+                                       "renaming it is that thread's call"),
+    (r"not ABD-900AM", "the README's note of the fix itself"),
+    (r"candidate", "ABD-900AM cited as GT2023-102648's candidate alloy, not as the vane's material"),
+    (r"does not say what the vanes are made of", "ABD-900AM cited as GT2023-102648's candidate alloy (the quote "
+                                                 "continues on the next line), not as the vane's material"),
+    (r"gt2023-102648|Options for improving", "the source row for GT2023-102648 (S2)"),
+]
 
 
 def _mentions(kind: str, key: str | None = None) -> list[dict]:
@@ -56,28 +28,35 @@ def _mentions(kind: str, key: str | None = None) -> list[dict]:
 
 
 def c1_table(D) -> str:
-    """Every line in thread 2's branch that names ABD-900AM (from the fetch's scan), grouped by file, with the
-    change, plus the two caption files on the draft release."""
-    by = defaultdict(set)
-    for r in _mentions("e2_alloy", "t2"):
-        by[r["path"].replace(T2, "")].add(int(r["line"]))
+    """Every line in thread 2's head that still names ABD-900AM (from the fetch's scan), with why it is fine or not,
+    and the release's captions as re-read."""
     c = B.PINS["t2"]["commit"]
-    L = [f"| File in thread 2 (`{c[:7]}`) | Lines | What it says | Change |", "|---|---|---|---|"]
-    n = 0
-    for path in sorted(by, key=lambda p: (p.count("/"), p)):
-        lines = sorted(by[path])
-        n += len(lines)
-        what, fix = C1_FIX.get(path, ("names ABD-900AM", "reword"))
-        L.append(f"| [`{path}`]({B.url_blob('t2', T2 + path)}) | {', '.join(map(str, lines))} | {what} | {fix} |")
-    L.append("| Release `anchors-cross-field-assemblies` (draft): `E2-cooled-vane.srt` | caption 3 (line 11) | "
-             "\"prints in ABD-900AM, a nickel superalloy.\" | regenerate from the new narration |")
-    L.append("| Same release: `cross-field-six-parts-full-cut.srt` | caption 61 (line 243), at 3:36 | the same line | "
-             "regenerate; re-splice the full cut and its chapters |")
-    L.append("| Same release: the E2 clip, the full cut, the E2 stills and glTF | voice at 0:08 of the E2 clip and "
-             "3:33 of the full cut; the exploded label | the narration above and the label from `e2_vane.py` | "
-             "re-render after the script changes |")
-    return "\n".join(L) + f"\n\n{n} lines in {len(by)} files on the branch, plus the release's captions, voice and " \
-                          "labels.\n"
+    L = [f"| File in thread 2 (`{c[:7]}`) | Line | What it says | Verdict |", "|---|---|---|---|"]
+    n = bad = 0
+    files = set()
+    seen = set()
+    for r in sorted(_mentions("e2_alloy", "t2"), key=lambda r: (r["path"].count("/"), r["path"], int(r["line"]))):
+        path = r["path"].replace(T2, "")
+        if (path, r["line"]) in seen:
+            continue
+        seen.add((path, r["line"]))
+        why = next((w for pat, w in C1_OK if re.search(pat, r["snippet"], re.I)), None)
+        n += 1
+        files.add(path)
+        bad += why is None
+        snip = r["snippet"].replace("|", "/")
+        snip = (snip[:150] + "...") if len(snip) > 150 else snip
+        L.append(f"| [`{path}`]({B.url_blob('t2', T2 + path)}#L{r['line']}) | {r['line']} | {snip} | "
+                 f"{'fine: ' + why if why else '**still names the alloy**'} |")
+    L.append("| Release `anchors-cross-field-assemblies` (draft, replaced 23 December 08:20 UTC): `E2-cooled-vane.srt` | "
+             "caption 3 | \"prints in its own nickel superalloy. Thirty-two of\" | fixed; sha256 matches the release's "
+             "`SHA256SUMS` |")
+    L.append("| Same release: `cross-field-six-parts-full-cut.srt` | caption 61, at 3:36 | the same line | fixed (thread 2's "
+             "report; the chapters file re-read here matches `SHA256SUMS`) |")
+    verdict = ("none of them names it as the vane's material" if bad == 0 else
+               f"{bad} of them still name{'s' if bad == 1 else ''} it as the vane's material")
+    return "\n".join(L) + (f"\n\n{n} lines in {len(files)} files still name ABD-900AM, against 45 lines in 11 files in "
+                           f"the first round (`{B.PINS['t2_r1']['commit'][:7]}`); {verdict}.\n")
 
 
 def c1_others(D) -> str:
@@ -103,36 +82,67 @@ def c1_others(D) -> str:
     return "\n".join(L) + "\n"
 
 
+def c2_table(D) -> str:
+    """E2's size: what each thread says now about the stand-in and the first article (heads)."""
+    t1 = D["t1_total"]["E2-cooled-vane"]["part"]
+    lab1 = t1.split("stand-ins:")[-1].split("stand-in:")[-1].strip()
+    e2 = [r for r in D["t4"] if r["part_id"] == "E2-cooled-vane"]
+    te = sum("trailing-edge coupon" in r["letter_part"] for r in e2)
+    fs = sum("full-size slice" in r["letter_part"] for r in e2)
+    old3 = {r["row_id"]: r for r in D["r1_t3_tests"]}
+    new3 = {r["row_id"]: r for r in D["t3_tests"]}
+    t5 = _mentions("e2_size", "t5")
+    l5s = sorted({int(r["line"]) for r in t5 if "501F-class" in r["snippet"] and "stand-in" in r["snippet"]})
+    l5f = sorted({int(r["line"]) for r in t5 if "trailing-edge coupon with" in r["snippet"]})
+    t5s = ((f"stand-in (line {l5s[0]}): \"PSM's 501F-class row-1 vane (rebuilt to grade C in DAL PR 641: 166 mm span, "
+            f"247 mm chord), beside the Siemens SGT-800 vane 1 (grade D)\"" if l5s else "stand-in: **not found**") + "; " +
+           (f"first article (line {l5f[0]}): \"a trailing-edge coupon with the in-wall cooling (0.6-1 mm channels) and "
+            "crack coupons\"" if l5f else "first article: **not found**"))
+
+    def cd(rid):
+        a, b = old3[rid], new3[rid]
+        return (f"`{rid}` ${num(a['cost_low_usd']):,.0f}-${num(a['cost_high_usd']):,.0f}, {a['days_low']}-{a['days_high']} "
+                f"days to ${num(b['cost_low_usd']):,.0f}-${num(b['cost_high_usd']):,.0f}, {b['days_low']}-"
+                f"{b['days_high']} days")
+    c = {k: B.PINS[k]["commit"][:7] for k in ("t1", "t3", "t4", "t5")}
+    L = ["| Thread (head) | What it says now | Status |", "|---|---|---|",
+         f"| 1 (`{c['t1']}`), E2's `part` label | {lab1.replace('|', '/')} | fixed in `484f1d7` |",
+         f"| 3 (`{c['t3']}`) | {cd('E2-T01')} (two vanes a build on the EOS M 400-4); {cd('E2-T02')} (the large-part CT "
+         "rate) | fixed in `845ca5a` and `c85dc37` |",
+         f"| 4 (`{c['t4']}`), E2's {len(e2)} letters | {te} offer a trailing-edge coupon, {fs} a full-size slice | fixed in "
+         "`ce06ab7` |",
+         f"| 5 (`{c['t5']}`), `beyond.py` | {t5s.replace('|', '/')} | relabeled in `eaaecec`; the relabel moves no result "
+         "(8 of 8 campaigns identical) |"]
+    return "\n".join(L) + "\n"
+
+
 def c3_table(D) -> str:
-    """Thread 1's Intermountain rows by state against the distinct companies in its own 510(k) list, and thread 4's
-    regional cage makers."""
+    """Thread 1's Intermountain rows by state, by clearance address and by current site (its new columns), against
+    thread 4's regional cage makers."""
     t1c, t4c = B.PINS["t1"]["commit"][:7], B.PINS["t4"]["commit"][:7]
     states = {r["state_or_country"]: r for r in D["t1_states"]}
     comp = defaultdict(set)
     for r in D["t1_510k"]:
-        if r["imw"] == "1":
-            comp[r["state"]].add(r["catalog_oem"].split(" (")[0])
-    t4 = defaultdict(list)
-    for r in D["t4"]:
-        if r["part_id"] == "I1-interbody-cage" and r["region"] in B.REGIONAL:
-            st = r["location"].split(",")[-1].strip()
-            t4[st].append(r["target"])
+        if r.get("site_imw") == "1":
+            comp[r["site_state"]].add(r.get("site_company") or r.get("company"))
     makers4 = {"UT": ["Nexus Spine", "Reliance Medical Systems", "Innovasis", "Vy Spine"],
                "AZ": ["Additive Implants", "Foundation Surgical Group"], "NV": ["Spinepoint", "Addivation Medical"],
                "CO": ["Highridge Medical"], "MT": ["Xtant Medical"]}
-    L = [f"| State | Thread 1 `i1_cage_by_state.csv` (`{t1c}`): products, holders | Distinct companies in thread 1's "
-         f"510(k) list | Thread 4's regional cage makers (`{t4c}`) |", "|---|---|---|---|"]
-    tot1 = tot_c = tot4 = 0
+    L = [f"| State | Thread 1 (`{t1c}`), by the address on each product's latest 510(k): products, companies | Thread 1, "
+         f"by current site (FDA registration and listing): products, companies | Companies at their current site in "
+         f"thread 1's list | Thread 4's regional cage makers (`{t4c}`) |", "|---|---|---|---|---|"]
+    tot = defaultdict(int)
     for st in ("UT", "AZ", "CO", "NV", "MT"):
-        r = states.get(st)
-        pr = f"{r['products']}, {r['holders']}" if r else "no row"
-        tot1 += int(r["holders"]) if r else 0
-        c = sorted(comp.get(st, ()))
-        tot_c += len(c)
-        tot4 += len(makers4[st])
-        L.append(f"| {st} | {pr} | {len(c)}: {', '.join(c) if c else '-'} | {len(makers4[st])}: "
+        r = states.get(st, {})
+        a = (int(r.get("products", 0) or 0), int(r.get("companies", 0) or 0))
+        b = (int(r.get("products_current", 0) or 0), int(r.get("companies_current", 0) or 0))
+        for k, v in zip(("p", "c", "pc", "cc"), a + b):
+            tot[k] += v
+        tot["t4"] += len(makers4[st])
+        c = sorted(x for x in comp.get(st, ()) if x)
+        L.append(f"| {st} | {a[0]}, {a[1]} | {b[0]}, {b[1]} | {', '.join(c) if c else '-'} | {len(makers4[st])}: "
                  f"{', '.join(makers4[st])} |")
-    L.append(f"| **Region** | **{tot1} holders** | **{tot_c}** | **{tot4}** |")
+    L.append(f"| **Region** | **{tot['p']}, {tot['c']}** | **{tot['pc']}, {tot['cc']}** | | **{tot['t4']}** |")
     return "\n".join(L) + "\n"
 
 
@@ -198,9 +208,10 @@ def c6_table(D) -> str:
     """For each part: how threads 1, 2 and 4 (and PR 630) label FT-1's role, and whether they say FT-1 can't print
     the part's alloy today. Thread 4 counted per target (its `letter_part` column)."""
     t1 = {r["part_id"]: r for r in _mentions("ft1", "t1") if r["column"] == "part"}
-    L = ["| Part | Alloy; FT-1 today | Thread 1's stand-in label | Thread 4's letters: targets whose `letter_part` puts "
-         "a first article on FT-1, and how many say what FT-1 prints | PR 630 `anchor_inputs.csv` (`lab_note`) |",
-         "|---|---|---|---|---|"]
+    L = [f"| Part | Alloy; FT-1 today | Thread 1's stand-in label (`{B.PINS['t1']['commit'][:7]}`) | Says what FT-1 "
+         f"prints? | Thread 4's letters (`{B.PINS['t4']['commit'][:7]}`): targets whose `letter_part` puts a first "
+         "article on FT-1, and how many say what FT-1 prints | PR 630 `anchor_inputs.csv` (`lab_note`; outside the "
+         "five threads) |", "|---|---|---|---|---|---|"]
     x630 = defaultdict(list)
     for r in _mentions("ft1", "x630"):
         if r["path"].endswith(".csv"):
@@ -209,45 +220,71 @@ def c6_table(D) -> str:
         p1 = D["t1_total"][pid]["part"]
         m = re.search(r"\(([^()]*FT-1[^()]*)\)\s*$", p1) or re.search(r"([^;(]*on FT-1[^;)]*)", p1)
         lab = m.group(1).strip() if m else "-"
+        if "trailing-edge coupon" in p1:
+            lab = p1[p1.index("trailing-edge coupon"):].strip()
         rows4 = [r for r in D["t4"] if r["part_id"] == pid and "FT-1" in r["letter_part"]]
         ok4 = sum(1 for r in rows4 if FT1_OK.search(_fa_clause(r["letter_part"])))
         n4 = len([r for r in D["t4"] if r["part_id"] == pid])
         xs = [r for r in x630.get(pid, []) if r["column"] == "lab_note"]
         clause = [c.strip() for x in xs for c in re.split(r"[;:]", x["snippet"]) if "FT-1" in c]
         xt = f"\"{clause[0]}\"" if clause else "-"
-        L.append(f"| `{pid}` | {B.MATERIAL[pid]}; {B.FT1_ALLOY[pid]} | {lab} | {len(rows4)} of {n4}; "
+        ok1 = "yes" if re.search(r"316L", lab) else "**no**"
+        L.append(f"| `{pid}` | {B.MATERIAL[pid]}; {B.FT1_ALLOY[pid]} | {lab} | {ok1} | {len(rows4)} of {n4}; "
                  f"{ok4} say it | {xt} |")
     return "\n".join(L) + "\n"
 
 
+def _fa_rows(rows: list[dict], pid: str) -> set:
+    """The rows the twin's first article (D3) runs: the first inspection and the first test of the part's G4
+    sequence (thread 5's sources_map.apply_gates)."""
+    pt = sorted([r for r in rows if r["part_id"] == pid and r["gate"] == "G4" and r["sequence"]],
+                key=lambda r: float(r["sequence"]))
+    insp = [r for r in pt if r["kind"].startswith("inspect")][:1]
+    func = [r for r in pt if r["kind"] == "test"][:1]
+    return {r["row_id"] for r in (insp + func or pt[:2])}
+
+
 def c7_table(D) -> str:
-    """Thread 3's test rows at the commit the twin read against thread 3's head: every column that differs."""
+    """Thread 3's test rows at the commit the twin read against thread 3's head: every column that differs, its value
+    in this synthesis's first round, and what the twin does with it."""
     old = {r["row_id"]: r for r in D["t3_twin_tests"]}
     new = {r["row_id"]: r for r in D["t3_tests"]}
-    tw, hd = B.PINS["t3_twin"]["commit"][:7], B.PINS["t3"]["commit"][:7]
-    L = [f"| Row | Column | Thread 3 at `{tw}` (the twin read) | Thread 3's head, `{hd}` | Does the twin read it? |",
-         "|---|---|---|---|---|"]
-    reads = {"specimens": "for G3 design values only on the first tensile row (`I1-M02` for I1); not this row",
-             "cost_low_usd": "yes, as spend (not days)", "cost_high_usd": "yes, as spend (not days)",
-             "byu_or_outside": "no", "days_low": "yes", "days_high": "yes"}
+    r1 = {r["row_id"]: r for r in D["r1_t3_tests"]}
+    tw, hd, c1 = B.PINS["t3_twin"]["commit"][:7], B.PINS["t3"]["commit"][:7], B.PINS["t3_r1"]["commit"][:7]
+    fa = set().union(*(_fa_rows(D["t3_twin_tests"], p) for p in B.PARTS))
+    L = [f"| Row | Column | Thread 3 at `{tw}` (the twin read) | First round, `{c1}` | Head, `{hd}` | What the twin does "
+         "with it |", "|---|---|---|---|---|---|"]
     n = 0
     text_only = defaultdict(list)
     for rid in sorted(set(old) | set(new)):
         a, b = old.get(rid), new.get(rid)
         if a is None or b is None:
-            L.append(f"| `{rid}` | (row) | {'missing' if a is None else 'present'} | "
+            L.append(f"| `{rid}` | (row) | {'missing' if a is None else 'present'} | | "
                      f"{'missing' if b is None else 'present'} | - |")
             n += 1
             continue
         for col in b:
             if col in a and a[col] != b[col] and col not in ("lab", "route", "test", "standard", "depends_on"):
-                L.append(f"| `{rid}` | `{col}` | {a[col]} | {b[col]} | {reads.get(col, 'no')} |")
+                m = r1.get(rid, {}).get(col, "")
+                if col in ("cost_low_usd", "cost_high_usd"):
+                    does = "spend (not days)"
+                    if rid in fa and col == "cost_low_usd":
+                        does = "**the first article's spend (D3, low case)**, and spend"
+                elif col in ("days_low", "days_high"):
+                    does = ("**the first article's days (D3, low case) and the G4 program's days**" if rid in fa
+                            else f"**days of a step in the {a['gate']} program**")
+                elif col == "specimens":
+                    does = ("design values (G3), if it is the part's first tensile row" if "tensile" in a["test"].lower()
+                            else "nothing (specimens are read only from the first G3 tensile row)")
+                else:
+                    does = "nothing"
+                L.append(f"| `{rid}` | `{col}` | {a[col]} | {m} | {b[col]} | {does} |")
                 n += 1
         for col in ("test", "lab", "route"):
             if a.get(col) != b.get(col):
                 text_only[col].append(rid)
     if n == 0:
-        L.append("| - | - | - | - | - |")
+        L.append("| - | - | - | - | - | - |")
     tail = "; ".join(f"`{c}` in {len(v)} rows ({', '.join(f'`{x}`' for x in v)})" for c, v in text_only.items())
     return "\n".join(L) + (f"\n\nText only, which the twin does not read: {tail}.\n" if tail else "\n")
 
@@ -318,7 +355,8 @@ def failures_table(D) -> str:
 
 
 def write(D) -> None:
-    blocks = {"c1": c1_table(D), "c1others": c1_others(D), "c3": c3_table(D), "c4": c4_table(D),
+    blocks = {"c1": c1_table(D), "c1others": c1_others(D), "c2": c2_table(D), "c3": c3_table(D),
+              "c4": c4_table(D),
               "c5": c5_table(D), "c6": c6_table(D), "c7": c7_table(D), "c8order": c8_order(D),
               "letters": letters_check(D)}
     path = HERE / "CONSISTENCY.md"

@@ -1,7 +1,7 @@
 rank,part_id,score,annual_value_usd_mid,qual_cost_usd_mid,value_per_qual_dollar,loi_targets_intermountain_west
 1,I1-interbody-cage,22006.8,990000000,629805,1571.92,14
-2,E2-cooled-vane,7193.0,1733940000,1446350,1198.84,6
+2,E2-cooled-vane,6927.7,1733940000,1501750,1154.61,6
 3,E1-h2-burner,910.8,368192000,2021320,182.15,5
-4,N1-debris-filter,134.2,148814600,3326070,44.74,3
+4,N1-debris-filter,124.0,148814600,3599520,41.34,3
 5,I3-patient-specific,119.0,18742500,472430,39.67,3
 6,N2-irradiation-capsule,29.9,3649100,488870,7.46,4
