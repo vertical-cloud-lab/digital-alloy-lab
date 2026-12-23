@@ -106,7 +106,7 @@ def main():
                    "front_top": "face down; no supports",
                    "door_bottom": "stands on its skirt; supports under the back",
                    "door_top": "face down; no supports",
-                   "front_hq_cradle": "as drawn, on its ring and tube; no supports"}[stem]
+                   "front_hq_cradle": "as drawn, on its ring, tube and lever; no supports"}[stem]
             lines = [f"{label}, {part}: {len(bodies)} bod{'y' if len(bodies) == 1 else 'ies'} ({body_txt})",
                      f"{bbp.xlen:.0f} x {bbp.ylen:.0f} x {bbp.zlen:.0f} mm, {how}"]
             cols.append(caption(img, f"print/{stem}.step", lines))

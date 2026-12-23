@@ -15,19 +15,19 @@
   },
   {
    "label": "F.1",
-   "caption": "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided hole. Its plate's only opening is the spigot's bore. Nothing screws into the ring or reaches down its sides.",
+   "caption": "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal), centered on its length, fits the ring's 12-sided hole. Its plate's only opening is the spigot's bore. Nothing screws into the ring or reaches down its sides.",
    "start_frame": 62,
    "end_frame": 106
   },
   {
    "label": "F.2",
-   "caption": "Camera 1, the Camera Module 3 Wide: square to the glass on the 3 o'clock side, on four bosses on a bridge across the spigot (M2 screws). Its lens stops 1 mm inside the spigot's end.",
+   "caption": "Camera 1, the Camera Module 3 Wide, square to the glass on the 3 o'clock side on a bridge across the spigot (M2 screws). Its ribbon (amber) leaves toward 6 o'clock: up the spigot's wall, across the plate and up the box's 6 o'clock wall, away from the HQ.",
    "start_frame": 107,
    "end_frame": 148
   },
   {
    "label": "F.3",
-   "caption": "The HQ's cradle (gray, one flat print): a ring, an arm out to the 9 o'clock wall, and a lever plate against the wall with two M3 inserts. It hangs from the wall; nothing under it.",
+   "caption": "The HQ's cradle (gray, one flat print): a ring, a round tube on the tilt axis, and a lever plate with two M3 inserts against the 9 o'clock wall. The tube rests in an open half-circle holder on the plate.",
    "start_frame": 149,
    "end_frame": 190
   },
@@ -63,7 +63,7 @@
   },
   {
    "label": "F.9",
-   "caption": "The HQ tilts -10 to +25 deg toward 12 o'clock and back: loosen the thumbscrew, slide it along the slot while watching the screen, and tighten it. Nothing touches at any angle.",
+   "caption": "The HQ tilts -10 to +25 deg toward 12 o'clock and back: loosen the thumbscrew, slide it along the slot while watching the screen, and tighten it. The tube turns in its holder; nothing touches at any angle, and the Wide's ribbon stays 7 mm clear.",
    "start_frame": 409,
    "end_frame": 477
   },

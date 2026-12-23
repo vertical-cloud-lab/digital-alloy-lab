@@ -18,9 +18,11 @@ the box was redrawn around a **Raspberry Pi Active Cooler** for that Pi (Sterlin
 funnel in the back that feed the fan, and louvers in the left wall that let the warm air out backward
 ([Cooling](#cooling-the-raspberry-pi-active-cooler)). The box works without the cooler too. Then came Gage's review
 of the same day ([below](#gages-review-23-december)). In the front, the HQ now sits 6 mm higher and tilts about an
-axis through its cradle, so the plate's only opening is the spigot's bore. The cradle is one flat print, with no
-bearing and one clean arc slot. In the top screen's box, the magnet pockets open on the foot's inside, and the four
-bosses take screws.
+axis through its cradle, so the plate's only opening is the spigot's bore. The cradle is one flat print with one
+clean arc slot. In the top screen's box, the magnet pockets open on the foot's inside, and the four bosses take
+screws. Gage's second review that evening ([below](#gages-second-review-23-december)) brought back the cradle's round
+tube, now resting in a half-circle holder on the plate, centered the TPU sleeve on the spigot, and routed the Camera
+Module 3 Wide's ribbon away from the HQ ([The Wide's ribbon](#the-wides-ribbon)).
 Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ Camera, Camera Module 3, Touch
 Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 
@@ -56,7 +58,7 @@ Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 | [`housings.py`](housings.py) | the model: every measured number in `MEAS` with its source; design choices as named constants |
 | [`animate.py`](animate.py) | the GIFs, stills and sections, on the machine model in [`viz3d/`](viz3d/) |
 | [`camera_views.py`](camera_views.py) | `renders/front_views.png`: what the front unit's two cameras see in each stack set-up (numbers in `front_views.json`); `renders/camera_views.png`: the top unit's camera; `renders/top_screen_orientation.png`: its picture on the 5 in screen, sideways and upright |
-| [`tilt_views.py`](tilt_views.py) | `renders/front_tilt.png`: the HQ Camera's tilt, in section and on the 9 o'clock wall |
+| [`tilt_views.py`](tilt_views.py) | `renders/front_tilt.png`: the HQ Camera's tilt, in section, the cradle's tube in its holder, and the 9 o'clock wall |
 | [`print_views.py`](print_views.py) | `renders/print_files.png`: what is in each of the front and door casings' STEP files |
 | [`cable.py`](cable.py) | the top unit's camera cable: its route from the Pi to the pod, its length against Raspberry Pi's 500 mm cable, the other ways it could go, and the arm's load ([`exports/cable.json`](exports/cable.json)) |
 | [`cable_views.py`](cable_views.py) | `renders/cable_route.png`: the cable's route, from the side and from the operator |
@@ -67,9 +69,9 @@ Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 
 | Part | Size (mm) | Material | Print | ≈ g |
 |---|---|---|---|---|
-| [front_box](exports/stl/front_box.stl) | 138 × 138 × 77 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 167 |
-| [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 11.5 | TPU 95A | with the box (a body of `front_bottom.step`), or alone, upright | 4 |
-| [front_hq_cradle](exports/stl/front_hq_cradle.stl) | 74 × 43 × 31.5 | PETG, black | as drawn: its ring, arm and the lever's foot on the bed, the lever standing up; no supports | 9 |
+| [front_box](exports/stl/front_box.stl) | 138 × 138 × 77 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 168 |
+| [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 14 | TPU 95A | with the box (a body of `front_bottom.step`, starting 2 mm up the spigot), or alone, upright | 4 |
+| [front_hq_cradle](exports/stl/front_hq_cradle.stl) | 74 × 43 × 33.5 | PETG, black | as drawn: its ring, the tube's underside and the lever's foot on the bed, the lever standing up; no supports | 11 |
 | [front_bezel](exports/stl/front_bezel.stl) | 135 × 109 × 18 | PETG, black | face down | 80 |
 | [door_box](exports/stl/door_box.stl) | 154 × 104 × 46 | PETG, black | standing on the skirt (12 mm under the back), supports under the back | 115 |
 | [door_bezel](exports/stl/door_bezel.stl) | 154 × 102 × 19 | PETG, black | face down | 76 |
@@ -78,7 +80,7 @@ Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 | [top_screen_box](exports/stl/top_screen_box.stl) | 154 × 107 × 57.5 | PETG | on its back, walls up; no supports (the funnel leans 25° and the louvers 45°) | 128 |
 | [top_screen_bezel](exports/stl/top_screen_bezel.stl) | 154 × 102 × 18.5 | PETG | face down; the same part as door_bezel | 76 |
 
-About 551 cm³ in all, about 700 g solid (the front and door casings 355 cm³, about 450 g). The largest parts are
+About 554 cm³ in all, about 700 g solid (the front and door casings 357 cm³, about 450 g). The largest parts are
 the door box (154 × 104 mm) and the top screen's box (154 × 107 mm), so everything fits an A1 mini's 180 mm bed as well as the H2D's. The one-camera fallback's
 boxes are in [`exports/one-camera/`](exports/one-camera/) (138 × 138 × 63, about 150 g each).
 
@@ -91,9 +93,9 @@ bed:
 
 | File | What it is | Bodies | Lies on the bed | Supports |
 |---|---|---|---|---|
-| [`front_bottom.step`](exports/print/front_bottom.step) | front casing's bottom: the box | `front_box_PETG` and `front_sleeve_TPU`, the sleeve on the spigot where it goes | standing on the spigot, the sleeve's end on the bed too | under the plate, and inside the spigot |
+| [`front_bottom.step`](exports/print/front_bottom.step) | front casing's bottom: the box | `front_box_PETG` and `front_sleeve_TPU`, the sleeve on the spigot where it goes, centered on its length | standing on the spigot; the sleeve starts 2 mm above the bed | under the plate, and inside the spigot |
 | [`front_top.step`](exports/print/front_top.step) | front casing's top: the bezel that holds the 5 in screen | `front_bezel_PETG` | face down | none |
-| [`front_hq_cradle.step`](exports/print/front_hq_cradle.step) | inside the front casing: the HQ Camera's tilting cradle | `front_hq_cradle_PETG` | as drawn, on its ring, arm and the lever's foot | none |
+| [`front_hq_cradle.step`](exports/print/front_hq_cradle.step) | inside the front casing: the HQ Camera's tilting cradle | `front_hq_cradle_PETG` | as drawn, on its ring, tube and the lever's foot | none |
 | [`door_bottom.step`](exports/print/door_bottom.step) | door casing's bottom: the box | `door_box_PETG` | standing on the skirt | under the back |
 | [`door_top.step`](exports/print/door_top.step) | door casing's top: the bezel that holds the Touch Display 2 | `door_bezel_PETG` | face down | none |
 | [`one-camera/front_bottom_1cam_hq.step`](exports/one-camera/front_bottom_1cam_hq.step), [`_1cam_cm3`](exports/one-camera/front_bottom_1cam_cm3.step) | the fallback: the one-camera casing's bottom, for the HQ Camera M12 alone or a Camera Module 3 alone; its top is `front_top.step` | as `front_bottom` | as `front_bottom` | as `front_bottom` |
@@ -103,7 +105,9 @@ the table, so in Bambu Studio right-click `front_sleeve_TPU` in the object list 
 H2D (two nozzles) the box and the sleeve then print together, PETG on one nozzle and TPU on the other, and the sleeve
 comes off the bed already on the spigot. On a one-nozzle printer, print the sleeve alone from
 [`front_sleeve.stl`](exports/stl/front_sleeve.stl) and slide it onto the spigot; its bore is the spigot's size, so it
-is a snug fit.
+is a snug fit. Leave 2 mm of bare spigot at each end. Printed with the box, the sleeve starts 2 mm above the bed: its
+first layer builds out from the spigot's wall, and its lower outer edge is chamfered 45° (0.8 mm), so it needs no
+support there. Check that corner in the slicer's preview before printing.
 
 The two bodies touch along the spigot and don't overlap (`print_files` in `parts.json`). Read back with
 OpenCASCADE's STEP reader, the one Bambu Studio, OrcaSlicer and PrusaSlicer use to import STEP, `front_bottom.step` has
@@ -120,8 +124,10 @@ square to the glass the HQ's 16 mm lens alone only just caught that spot in one 
 two. Nothing screws into the LED ring, and nothing reaches down its sides:
 
 - A **12-sided spigot** reaches 18 mm into the ring's 12-sided 65 mm hole, which keys it so it can't turn. The ring's
-  face dishes 6 mm toward the hole, so 12 mm of the spigot grip the hole. A **TPU sleeve** covers the spigot; it is
-  0.2 mm a side bigger than the hole, so it grips without marking the soft plastic.
+  face dishes 6 mm toward the hole, so the spigot's last 12 mm are in the hole. A 14 mm **TPU sleeve** sits on the
+  spigot, centered on its length with 2 mm of bare spigot at each end and 45° chamfers round both outer ends. It is
+  0.2 mm a side bigger than the hole, so it grips (over about 10 mm, the dish's depth being an estimate) without
+  marking the soft plastic.
 - The 12-sided **plate** (138 mm across flats) sits on the ring's 140 mm face, clear of the switch pod at 3 o'clock and
   of the furnace foot, which touches the ring's back edge at 12 (D = 0).
 - **The port slopes, so the unit's weight holds it on**: about two thirds of it presses the plate onto the ring's
@@ -133,11 +139,14 @@ Inside, side by side in the spigot:
 
 - **Camera Module 3 Wide**, square to the glass, 11 mm toward 3 o'clock. It screws (four M2 self-tapping screws, from
   the lens side) onto four bosses on a bridge from the spigot's 3 o'clock wall. Its lens stops 1 mm inside the spigot's
-  end, 18 mm from the glass, so the unit can still be set down on its spigot.
+  end, 18 mm from the glass, so the unit can still be set down on its spigot. Its ribbon plugs into the back of the
+  board and leaves toward 6 o'clock, away from the HQ ([The Wide's ribbon](#the-wides-ribbon)).
 - **HQ Camera M12** with the 16 mm lens, 13 mm toward 9 o'clock, on a printed **cradle** that tilts it toward 12 or
   6 o'clock about a level axis. The cradle is one flat piece:
-  - a **ring** round the HQ's lens mount, with four bosses the board screws onto from behind (M2.5 self-tapping);
-  - an **arm** out to the casing's 9 o'clock wall;
+  - a 9 mm **ring** round the HQ's lens mount, with four bosses the board screws onto from behind (M2.5 self-tapping);
+  - a 12 mm **round tube** on the tilt axis, from the ring out to the casing's 9 o'clock wall. It rests in an
+    open-topped **half-circle holder** on the plate, 0.35 mm clear all round its lower half, which carries the
+    cradle's weight and lets it turn;
   - a 6 mm **lever plate** against the inside of that wall, holding two M3 heat-set inserts.
 
   The tilt axis runs through the ring, 5 mm in front of the board, near the middle of the lens mount. So the HQ turns
@@ -148,8 +157,8 @@ Inside, side by side in the spigot:
     the tilt every 5° (long ones every 10°), from −10° to +25°. The thumbscrew's head is the pointer, and
     [the figure](renders/front_tilt.png) shows which end is which.
 
-  The cradle hangs from the wall on those two screws, with no bearing under it. When the thumbscrew is tightened, it
-  clamps the lever to the wall.
+  The tube turns in its holder, and the two screws through the wall keep it there. When the thumbscrew is
+  tightened, it clamps the lever to the wall.
   - The HQ sits with its tripod tab toward 12 o'clock, so its picture comes out upside down: rotate it 180° in
     software (picamera2's `Transform(hflip=1, vflip=1)`, which costs nothing).
 - **The tilt it needs** (`renders/front_views.json`), aiming at where the stream lands in the model: **−7.5°** in the
@@ -174,13 +183,17 @@ Inside, side by side in the spigot:
   from the screen's back.
 
 **To put it together** (the [front GIF](renders/front_unit_assembly.gif) shows each step):
-1. Screw the Camera Module 3 Wide onto its bosses through the spigot.
-2. Press the two M3 inserts into the cradle's lever and screw the HQ onto the cradle.
-3. Lower the cradle in from the top, its lever against the 9 o'clock wall.
-4. From outside the wall, put in the pivot screw and the thumbscrew.
-5. Plug both cameras into the Pi with two Standard–Mini cables. The Pi's camera sockets are on its top face, so loop
-   each ribbon up past the Pi's edge.
-6. Screw the Pi on, then the bezel.
+1. Plug the Wide's ribbon (the Standard end of a Standard–Mini cable) into the Wide, then screw the Wide onto its
+   bosses through the spigot, its connector toward 6 o'clock.
+2. Lay the ribbon along the spigot's 6 o'clock wall and across the plate toward the 6 o'clock wall, and tape it to
+   the plate.
+3. Press the two M3 inserts into the cradle's lever and screw the HQ onto the cradle.
+4. Lower the cradle in from the top, its tube into the half-circle holder and its lever against the 9 o'clock wall.
+5. From outside the wall, put in the pivot screw and the thumbscrew.
+6. Plug both ribbons into the Pi: the Wide's into CAM/DISP 0, over the Pi's 6 o'clock edge with a 45° fold, and the
+   HQ's into CAM/DISP 1. The Pi's camera sockets are on its top face, so each ribbon loops up past the Pi's edge.
+   Plug the screen into micro-HDMI 0; a plug in micro-HDMI 1 would sit where the Wide's ribbon comes up.
+7. Screw the Pi on, then the bezel.
 
 #### Gage's review, 23 December
 
@@ -194,7 +207,7 @@ Gage found it hard to see how both cameras fit, and some geometry looked unneces
 - **Parts that weren't needed.** The cradle's tube ran in an open-topped U bearing on the plate, out to a flag-shaped
   sector plate. The arc slot was drilled as 25 overlapping holes. Now the cradle is a ring, a straight arm and a lever
   plate, printed flat. It hangs from the wall on the pivot screw and the thumbscrew, with no bearing, and the slot is
-  one smooth arc.
+  one smooth arc. (The round tube and a simpler holder came back in the [second review](#gages-second-review-23-december).)
 - **Two of the Pi's bosses overhung the spigot's bore**, so they would have printed over a hole. The Pi's holes are
   now centered on the casing, and all four bosses stand on the plate.
 - **The plate's corners at 12 and 6 o'clock** stick out past the box. These stay: the plate needs its full 12 sides
@@ -202,6 +215,48 @@ Gage found it hard to see how both cameras fit, and some geometry looked unneces
 - **The tilt and collisions** were checked again (see [Checks](#checks)): no overlaps from −10° to +25°, and the
   nearest anything comes is 1.25 mm. The range was −15° to +25°. No set-up needs less than −7.5°, and −10° keeps the
   box 5.5 mm shallower than −15° would.
+
+#### Gage's second review, 23 December
+
+- **The TPU sleeve wasn't centered on the spigot.** Across the spigot it was: read back from `front_bottom.step`,
+  both bodies are centered on the same axis. Along it, it wasn't: it ran from the spigot's end to 6.5 mm short of
+  the plate. Now it is 14 mm long and centered on the spigot's 18 mm, with 2 mm of bare spigot at each end and 0.8 mm
+  45° chamfers round both outer ends, the one at the spigot's end as a lead-in. In `front_bottom.step` it starts 2 mm
+  above the bed (see [Printing](#printing-the-front-and-door-casings)).
+- **The cradle's round form and the half-circle holder are back.** The flat arm is a 12 mm round tube again, on the
+  tilt axis, from the lever plate into the ring's 9 o'clock side. It rests in an open-topped half-circle holder on
+  the plate, 5 mm thick and 0.35 mm clear, whose arms reach 1 mm above the axis, so the tube can't drop out of it but
+  lifts straight out. The holder carries the cradle's weight, so the two screws through the wall no longer hold it
+  up. The ring is 2 mm thicker (9 mm), so its underside, the tube's underside and the lever's foot are one plane and
+  the cradle still prints flat with no supports. Its outer bottom edge is chamfered 45°, which keeps it 1.37 mm off
+  the plate at +25° (the [middle of the tilt figure](renders/front_tilt.png) is a slice through the holder).
+- **The Wide's ribbon** leaves toward 6 o'clock and is now routed along the 6 o'clock side, at least 6.97 mm from the
+  HQ and its cradle ([below](#the-wides-ribbon)).
+- **Also fixed:** a corner of the Wide's bridge poked 0.75 mm out through the spigot's wall at 2 o'clock, where the
+  longer sleeve now sits, so the bridge is trimmed to the spigot. The vents in the 6 o'clock wall of both front boxes
+  (two cameras and one) cut only 1 mm into the 2.4 mm wall, so they didn't go through; now they do.
+
+#### The Wide's ribbon
+
+**Which way it attaches.** The Camera Module 3's ribbon connector is on the back of the board, at the edge farther
+from the lens (Raspberry Pi's drawing). In the front casing that edge faces 6 o'clock, so the ribbon leaves the board
+flat, heading toward 6 o'clock, about 3 mm behind the board, inside the spigot.
+
+**Would it get in the way of the HQ?** Run straight up the bore toward the Pi, yes: at +17.5° to +20° the HQ's board
+would come within 1.7 mm of it, too close for a ribbon that never lies exactly where it is drawn. So it goes the other
+way, along the 6 o'clock side, which is behind both lenses and away from the HQ:
+
+1. out of the connector toward 6 o'clock, then folded up along the inside of the spigot's 6 o'clock wall;
+2. folded over at the spigot's top and laid across the plate toward 6 o'clock (tape it down);
+3. folded up beside the box's 6 o'clock wall to the Pi, then over the Pi's 6 o'clock edge with a 45° fold into
+   CAM/DISP 0, which is on the Pi's top face.
+
+The model draws it (`cm3_wide_ribbon`, amber in the [GIF](renders/front_unit_assembly.gif) and the sections), 16 mm
+wide, as far as the Pi's height: 82 mm. The rest, over the Pi's edge and into the socket, isn't drawn. In the tilt
+sweep from −10° to +25° it stays at least 6.97 mm from the HQ and its cradle (nearest at +20°, the cradle), and
+neither camera can see it. A 200 mm Standard–Mini cable uses about 130 mm of its length; fold the rest flat on the
+plate in a Z and tape it. Keep micro-HDMI 1 empty (the screen on micro-HDMI 0): a plug there would sit where the
+ribbon comes up.
 
 ### The HQ Camera in the front casing
 
@@ -511,7 +566,7 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ## Checks
 
-- **No overlaps.** 107 pairs were checked with exact solids: every printed and bought part of each unit against the
+- **No overlaps.** 113 pairs were checked with exact solids: every printed and bought part of each unit against the
   measured port parts, and against the unit's other parts (`checks` in `parts.json`). The overlaps left are meant: the
   TPU sleeve is 0.2 mm a side bigger than the ring's hole, and the top camera's cable, drawn as a 3 mm bar along its
   center line, touches what it plugs into or lies on (the camera, the pod and its lid, the rod and the Pi). Under the
@@ -524,8 +579,11 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
     hole, so the slot covers the whole range.
   - Apart from the lever plate on the wall (0.4 mm, by design), the nearest anything comes is 1.25 mm, at +17.5°: the
     corner of the HQ's board to one of the Pi's bosses.
-  - Nothing comes within 1.42 mm of the plate (at +25°; `floor_gap_mm`). Before the review the HQ needed the plate cut
-    away under it.
+  - The tube stays 0.35 mm inside its half-circle holder at every angle (`holder_gap_mm`). Apart from that, nothing
+    comes within 1.37 mm of the plate (the ring's chamfered edge, at +25°; `floor_gap_mm`). Before the first review
+    the HQ needed the plate cut away under it.
+  - The Wide's ribbon, as drawn, stays at least 6.97 mm from the HQ and its cradle (at +20°, the cradle;
+    `ribbon_gap_mm`).
 - **The print files:** each is valid, lies on the bed (lowest point at z = 0) and fits an A1 mini's 180 mm bed; in
   `front_bottom.step` the box and sleeve touch and don't overlap (`print_files` in `parts.json`).
 - **The lid's swing:** the lid turned about its hinge in 15° steps up to 105° (as in the GIF), against every part of
@@ -551,7 +609,8 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 - **Nothing is printed.** Print the bottom 25 mm of `front_bottom.step` first (the spigot with its sleeve, the Wide's
   bridge and the plate): try it in the ring's hole and screw the Camera Module 3 Wide onto it. Likewise print a ring
   of the door skirt and try it on the nut. Print the cradle too, and check that the HQ's mount clears its ring. Once
-  the whole box is printed, check that the lever turns smoothly on the pivot screw and that the thumbscrew locks it.
+  the whole box is printed, check that the tube turns freely in its holder, that the lever turns smoothly on the pivot
+  screw, and that the thumbscrew locks it.
 - **Without the lip,** only the spigot keeps the front unit from sliding down the ring's face. If it slides or rocks
   on the machine, the next things to try are a tighter sleeve or a longer spigot (`F_SLEEVE`, `F_SPIGOT`).
 - **Under the ring's lip:** how the ring's 65 mm hole meets the glass, 35 mm down. The renders assume the worst (the
@@ -560,6 +619,12 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   Standard–Mini camera cable, an M3 × 8 thumbscrew (knurled head about 10 mm), an M3 × 8 button-head screw for the
   pivot, two M3 heat-set inserts for the cradle, and four M2 × 6 self-tapping screws for the Wide. The top screen's
   box needs four M2.5 × 16 male-female hex stand-offs (5 mm across flats) and four M2.5 × 12 pan-head screws.
+- **The front's ribbons past the Pi's edge aren't drawn,** nor is the screen's micro-HDMI plug. The Wide's ribbon is
+  drawn up to the Pi's height; its last 50 mm or so, over the Pi's edge into CAM/DISP 0, is not. The HQ's isn't drawn
+  at all: its connector is on the same edge as its tripod tab, toward 12 o'clock, while the Pi's camera sockets are
+  by its 6 o'clock edge, so that ribbon has to come up past the Pi's 12 o'clock edge and cross over the Pi to
+  CAM/DISP 1, between the cooler and the screen (6.7 mm). Try both with the real cables before closing the box, and
+  keep the HQ's ribbon off the cooler's fan.
 - **The HQ's version:** this casing is for the M12 HQ Camera (smooth round mount). If yours is the C/CS one (knurled
   ring), it doesn't fit; see [The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing).
 - **The 41° reading** no longer changes a printed part. It changes the tilt each set-up needs: at 49° each is about

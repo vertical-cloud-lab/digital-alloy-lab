@@ -118,21 +118,28 @@ def front():
     sc.step("F.0", "The front port, as measured on 21 Dec: AMAZEMET's LED ring sits on the DN100 window nut; its axis "
             "rises 41 deg. The furnace's foot touches the ring's back edge, so the unit stays inside the ring's face.",
             1.5, hold=1.5, labels=lab_ring)
-    sc.step("F.1", "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided "
-            "hole. Its plate's only opening is the spigot's bore. Nothing screws into the ring or reaches down its "
-            "sides.", 2.2, fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit,
+    sc.step("F.1", "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal), centered on its length, "
+            "fits the ring's 12-sided hole. Its plate's only opening is the spigot's bore. Nothing screws into the ring "
+            "or reaches down its sides.", 2.2, fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit,
             labels=[("TPU sleeve", world("front", (0, -33, off - 12)), (0.14, 0.72))])
 
     def cams(u):
         fly(sc, "front:cameras", N["cameras"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
-    sc.step("F.2", "Camera 1, the Camera Module 3 Wide: square to the glass on the 3 o'clock side, on four bosses on a "
-            "bridge across the spigot (M2 screws). Its lens stops 1 mm inside the spigot's end.", 2.0, cams, hold=0.8,
-            cam_to=cam_into, labels=[("Camera Module 3 Wide", world("front", (H.F2_W_X, -20, off - 5)), (0.80, 0.30))])
-    sc.step("F.3", "The HQ's cradle (gray, one flat print): a ring, an arm out to the 9 o'clock wall, and a lever "
-            "plate against the wall with two M3 inserts. It hangs from the wall; nothing under it.", 2.0,
+    sc.step("F.2", "Camera 1, the Camera Module 3 Wide, square to the glass on the 3 o'clock side on a bridge across the "
+            "spigot (M2 screws). Its ribbon (amber) leaves toward 6 o'clock: up the spigot's wall, across the plate "
+            "and up the box's 6 o'clock wall, away from the HQ.", 2.0, cams, hold=0.8,
+            cam_to=cam_into, labels=[("Camera Module 3 Wide", world("front", (H.F2_W_X, -20, off - 5)), (0.80, 0.30)),
+                                     ("the Wide's ribbon", world("front", (H.F2_W_X, -38, off + 6.5)), (0.80, 0.78))])
+    sc.step("F.3", "The HQ's cradle (gray, one flat print): a ring, a round tube on the tilt axis, and a lever plate "
+            "with two M3 inserts against the 9 o'clock wall. The tube rests in an open half-circle holder on the "
+            "plate.", 2.0,
             fly(sc, "front:tilt", N["tilt"], (0, 0, 1), 90.0), hold=0.8,
             labels=[("lever plate", world("front", (H.f2_wall_x() + 3, 0, off + H.F2_PIV_Z + 14)), (0.20, 0.30)),
+                    ("round tube", world("front", (H.F2_TUBE_END - 4, 0, off + H.F2_PIV_Z + H.F2_TUBE_R)),
+                     (0.38, 0.16)),
+                    ("half-circle holder", world("front", (H.F2_HOLDER[0] + H.F2_HOLDER[1] / 2, -H.F2_TUBE_R - 2,
+                                                           off + H.F2_PIV_Z - 2)), (0.16, 0.70)),
                     ("cradle ring", world("front", (H.F2_HQ_X, -24, off + H.F2_BOARD_Z - 4)), (0.62, 0.78))])
     sc.step("F.4", "Camera 2, the HQ Camera M12 with its 16 mm lens, screws onto the cradle's four bosses from behind "
             "(M2.5). Its lens mount sits in the ring, its tripod tab toward 12 o'clock.", 2.0,
@@ -173,7 +180,8 @@ def front():
             H.F2_TILT + (lo - H.F2_TILT) * math.sin(math.pi * 2 * (u - 0.5))
         sc.gmat["front:tilt"] = H.f2_tilt_matrix(a - H.F2_TILT)
     sc.step("F.9", f"The HQ tilts {lo:+.0f} to {hi:+.0f} deg toward 12 o'clock and back: loosen the thumbscrew, slide it "
-            "along the slot while watching the screen, and tighten it. Nothing touches at any angle.", 4.0, swing,
+            "along the slot while watching the screen, and tighten it. The tube turns in its holder; nothing touches at "
+            "any angle, and the Wide's ribbon stays 7 mm clear.", 4.0, swing,
             hold=0.6, cam_to=side)
 
     def back(u):
