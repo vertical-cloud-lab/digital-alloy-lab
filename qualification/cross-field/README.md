@@ -72,6 +72,7 @@ What sets each part's calendar:
 
 [`ANCHORS_NEXT.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/91b692d0dceb76131b19117168876cff6c68d691/reference-parts/cross-field/ANCHORS_NEXT.md)
 ("What the next wave needs that the field threads didn't record") left five qualification questions for this thread.
+Two of them have two parts, so they are answered here as seven.
 
 **1. Who runs `N2`'s out-of-pile burst test** (rows N2-T04 and N2-T05).
 - **The reactor's experimenter runs the record test, under its own NQA-1 program.** ORNL burst-tested its printed
@@ -96,14 +97,29 @@ What sets each part's calendar:
   AMBN's published results (debris resistance up from 65 % to 96 %, particles 13 times smaller trapped at the same
   pressure drop) are Westinghouse's own
   ([flysheet](https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf)).
-- **No university loop runs a qualification test of a PWR bottom nozzle,** as far as the public record shows. The tests
-  themselves are published: KAERI measured the debris-filtering effectiveness and pressure drop of a debris-resistant
-  bottom end piece in 1992 ([KAERI/TR-248/92](https://www.osti.gov/etdeweb/biblio/10112997)).
+- **Fuel vendors own these loops.** KAERI wrote in 2006 that "most leading nuclear fuel companies in the world have
+  already constructed an out-of-pile test facility"
+  ([KNS 2006](https://www.kns.org/files/pre_paper/15/123%EC%8B%A0%EC%B0%BD%ED%99%98.pdf)).
+- **The public examples are Korean:**
+  - **KAERI's PLUTO** runs pressure loss, lift force, flow-induced vibration and long-term wear tests. It works at up
+    to 1,400 m3/h, 3 MPa and 210 C, with test sections for one or two full-size PWR assemblies
+    ([KNS 2006](https://www.kns.org/files/pre_paper/15/123%EC%8B%A0%EC%B0%BD%ED%99%98.pdf)). By 2014 it had tested
+    PLUS7, ACE7, HiPER16x16, HiPER17x17 and SMART fuel
+    ([KNS 2014](https://kns.org/files/pre_paper/31/227%EC%98%A4%EB%8F%99%EC%84%9D.pdf)).
+  - **KEPCO Nuclear Fuel's debris-filtering loop** published its method
+    ([NET, 2018](https://doi.org/10.1016/j.net.2018.03.011)):
+    - a full-array test assembly in a transparent housing, run at room temperature with only the flow rate matched;
+    - 51 groups of wire, plate and ball debris, with at most 8 objects per run;
+    - runs repeated until each group's capture efficiency is known within 5 % at 95 % confidence.
+  - **KAERI's 1992 tests** measured the debris-filtering effectiveness and pressure drop of a debris-resistant bottom
+    end piece ([KAERI/TR-248/92](https://www.osti.gov/etdeweb/biblio/10112997)).
+- **No US university loop** with a public record of a PWR bottom-nozzle qualification test turned up.
 - **GSI-191 in-vessel tests** (N1-T08) are run for the fuel vendor or the owners' group, and Westinghouse planned them
   for the AMBN ([ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)).
 - **What DAL can do first** (estimate): a water bench at a matched Reynolds number that measures the loss coefficient
   and debris capture of FT-1-printed filter strips. A university hydraulics lab can build that, and it ranks strip
-  designs before any vendor loop time. It is not in the totals.
+  designs before any vendor loop time. It is not in the totals. The debris test suits a bench because it is a relative
+  test run cold: KEPCO Nuclear Fuel matched only the flow rate.
 
 **3. The cobalt limit for a low-cobalt 718** (N1-M01 and N1-M08).
 - **The planning limit is 0.10 wt % Co.** In 1982, Westinghouse specified its fuel-assembly Inconel 718 spring sets
@@ -262,7 +278,8 @@ the desktop LPBF FT-1.
   Laboratories, Georgia Tech, UC Irvine and NETL. The OEM's own rigs (Siemens Energy ran HYFLEXPOWER's high-pressure
   rig at Ludwigsfelde) cover the record tests.
 - **Nuclear:**
-  - Hydraulic loops and GSI-191 tests: the fuel vendor's loops.
+  - Hydraulic loops and GSI-191 tests: the fuel vendor's loops. The full-size loops with a public record are Korean:
+    KAERI's PLUTO and KEPCO Nuclear Fuel's debris loop ([gap 2](#gaps-from-anchors_nextmd-answered)).
   - Autoclaves: Argonne National Laboratory, Kinectrics or the vendor.
   - Irradiation and PIE: HFIR, ATR and MITR through the Nuclear Science User Facilities
     ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the user.
