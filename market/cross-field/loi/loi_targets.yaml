@@ -236,9 +236,9 @@ targets:
     confidence: partly verified
     sources:
       - https://adapt.mines.edu/about-adapt/
-      - https://repository.mines.edu/server/api/core/bitstreams/db10678f-2a97-439a-bca9-d3f56e1188f4/content
+      - https://hdl.handle.net/11124/180229
     notes: >-
-      The thesis record (repository.mines.edu) was read through a search summary, not in full. ADAPT's member list
+      The thesis (2024) was read through its abstract on the Mines repository record, not in full. ADAPT's member list
       was not read. The same group is the creep partner in the E2 row.
 
   - part_id: E1-h2-burner
@@ -780,7 +780,7 @@ targets:
     relation_to_part: >-
       sells printed porous cages: three 510(k)s since 2022 for cervical and lumbar interbody devices of
       additively manufactured Ti-6Al-4V ELI (ASTM F3001) built around its OsteoVy lattice, tested to ASTM F2077 and
-      F2267; it also sells printed PEKK cages with the same lattice (2024).
+      F2267. It also sells OsteoVy cages in PEKK polymer (OXPEKK), lumbar since 2024 (K233807).
     role_to_approach: Head of R&D or product development for the OsteoVy line
     email_hook: >-
       Your OsteoVy lattice now runs across cervical and lumbar cages, so lattice consistency from lot to lot is
@@ -799,11 +799,11 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221162.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223513.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241783.pdf
-      - https://businesswire.com/news/home/20241009196510/en/Vy-Spine-Announces-FDA-Clearance-of-3D-Printed-LumiVy-OsteoVy-PEKK-Lumbar-IBF
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233807.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/
     notes: >-
-      FDA's 2022 and 2023 letters went to the company in Tallahassee, Florida, and the 2025 letter to Bountiful,
-      Utah, so its Utah base is recent. Its manufacturing site was not found.
+      FDA's letters went to the company in Tallahassee, Florida through October 2023 and to Bountiful, Utah from
+      September 2024 (K233807 on), so its Utah base is recent. Its manufacturing site was not found.
 
   - part_id: I1-interbody-cage
     target: Additive Implants
@@ -931,7 +931,7 @@ targets:
     confidence: partly verified
     sources:
       - https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-implants-business.html
-      - https://www.businesswire.com/news/home/20260106463289/en/VB-Spine-Completes-Acquisition-of-Cestas-Manufacturing-Facility-from-Stryker
+      - https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker
       - https://www.accessdata.fda.gov/cdrh_docs/pdf15/K152304.pdf
     notes: >-
       That Tritanium moved to VB Spine is from the medical catalog's note on Stryker's US page; where Tritanium is
@@ -1064,7 +1064,7 @@ targets:
     confidence: partly verified
     sources:
       - https://adapt.mines.edu/about-adapt/
-      - https://repository.mines.edu/server/api/core/bitstreams/db10678f-2a97-439a-bca9-d3f56e1188f4/content
+      - https://hdl.handle.net/11124/180229
     notes: >-
       ANCHORS_NEXT names a creep-testing partner as E2's missing letter. Stress relaxation screens creep rates; it
       does not replace rupture tests for qualification. Whether Mines has free creep-rupture frames is not public.
@@ -1397,9 +1397,9 @@ targets:
     national_lab: true
     relation_to_part: >-
       runs the reactor the capsule would go into: ATR runs about four 60-day cycles a year with 77 test positions
-      (DOE-NE, 2025). INL has received printed 316H liners from ORNL for molten-salt tests in ATR (FY2026) and uses
-      drop-in capsules in ATR to irradiate 316H containment alloy for Kairos Power. The field file records no
-      printed capsule in ATR yet.
+      (DOE-NE, 2025). INL has received printed 316H liners from ORNL for molten-salt tests in ATR (FY2026), and
+      its standard ISHA-1 drop-in capsule for ATR irradiates welded 316H for Kairos Power (INL slides, 2022). The
+      field file records no printed capsule in ATR yet.
     role_to_approach: ATR experiment design lead (irradiation test engineering), through the NSUF technical lead for ATR
     email_hook: >-
       HFIR has accepted printed capsules as pressure boundaries; we would like to know what ATR's experiment safety
@@ -1420,6 +1420,7 @@ targets:
     sources:
       - https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor
       - https://www.osti.gov/biblio/3413706
+      - https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_62823.pdf
       - https://id.energy.gov/Home/DownloadDocument/3622
     notes: >-
       Role only (national lab). The synthesis proposed an NSUF rapid-turnaround experiment (RTE) as the funding
@@ -1503,8 +1504,9 @@ targets:
     region: intermountain-west
     target_type: advanced-reactor-developer
     relation_to_part: >-
-      irradiates the alloy: INL's documents describe a drop-in ATR capsule to irradiate 316H containment alloy and
-      its 16-8-2 weld metal for Kairos's reactor concepts. ORNL printed a salt-pump impeller for Kairos (2020). Its
+      irradiates the alloy: INL's 2022 slides describe its ISHA-1 drop-in capsule for ATR irradiating welded 316H
+      with AWS 16-8-2 weld metal at 550 and 650 C, to three dose levels up to 10-15 dpa, in a partnership with
+      Kairos Power under its ARDP award. ORNL printed a salt-pump impeller for Kairos (2020). Its
       Albuquerque campus builds reactor components and pressure vessels for the Hermes reactors and is setting up
       Flibe salt production.
     role_to_approach: Head of materials (irradiation testing and qualification), with the Albuquerque manufacturing lead
@@ -1525,12 +1527,14 @@ targets:
     value_reason: A repeat user of irradiation capsules in the anchor's alloy.
     confidence: partly verified
     sources:
+      - https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_62823.pdf
       - https://id.energy.gov/Home/DownloadDocument/3622
       - https://kairospower.com/newmexico
       - https://ornl.gov/organization-news/ornl-3d-prints-key-component-kairos-powers-new-molten-salt-reactor
     notes: >-
-      The INL document was read through a search summary. Kairos's irradiation work is led from Alameda; the
-      region is the Albuquerque campus.
+      INL's slides (INL/MIS-22-67289) were read in full; DOE Idaho's environmental review of the same capsule work
+      refuses automated requests. Kairos's irradiation work is led from Alameda; the region is the Albuquerque
+      campus.
 
   - part_id: N2-irradiation-capsule
     target: Oak Ridge National Laboratory
@@ -1579,10 +1583,11 @@ targets:
     target_type: test-reactor
     sector: university
     relation_to_part: >-
-      irradiates capsules for outside users: MITR holds up to three in-core facilities with fluxes comparable to a
-      commercial light-water reactor, accepts sealed capsules, runs in-core loops at LWR conditions, and is an NSUF
-      partner facility; its NSUF-funded experiments include an advanced-manufacturing fuel irradiation. Westinghouse
-      lists MIT irradiation in its AMBN qualification.
+      irradiates capsules for outside users: MITR holds up to three in-core facilities with flux levels comparable
+      to a commercial light-water reactor and a spectrum close to a PWR's, takes sample capsules in its in-core
+      sample assembly, and runs in-core loops. NSUF lists MITR with ATR, TREAT and HFIR as reactors whose
+      irradiations need more than a rapid-turnaround award. Westinghouse lists MIT irradiation in its AMBN
+      qualification.
     role_to_approach: Director of reactor experiments or of the irradiation program
     email_hook: >-
       Your in-core facilities take sealed capsules from outside users; we want to propose printed capsule bodies,
@@ -1600,6 +1605,7 @@ targets:
     sources:
       - https://nrl.mit.edu/facilities/in-core
       - https://nsuf.inl.gov/Home/FacilityLayer/668
+      - https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5
       - https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf
     notes: >-
       University reactor staff are not national-lab staff, but no public speaker on printed capsules was found, so
@@ -1650,14 +1656,17 @@ targets:
     target_type: patient-specific-device-maker
     relation_to_part: >-
       makes a patient-specific printed implant: Paragon 28 holds the humanitarian device exemption for the printed
-      Patient Specific Talus Spacer (H200001, 2021), designed from each patient's CT; a titanium version with a TiN
-      coating took a second approval in 2021. Zimmer Biomet completed its acquisition of Paragon 28 in April 2025.
+      Patient Specific Talus Spacer (H200001, February 2021, cobalt-chromium), designed from each patient's CT. FDA
+      approved a Ti-6Al-4V version with a TiN coating in December 2021, made at FIT Production (Germany) and DOT
+      America (Indiana) (S001), and a HIP step for it in 2024 (S005). In June 2024 FDA approved moving the device's
+      inspection, labeling and packaging to Paragon 28's Englewood site (S006). Zimmer Biomet completed its
+      acquisition of Paragon 28 in April 2025.
     role_to_approach: Head of patient-specific engineering or R&D for foot and ankle
     email_hook: >-
       Your talus spacer is printed once per patient, so every part has to be shown inside its envelope.
     gain: >-
       A way to check each new geometry against its design envelope from in-process data, and titanium process data
-      as it moves implants from cobalt-chromium to titanium.
+      from a lab near its Colorado site; its titanium spacer is made in Germany and Indiana.
     letter_they_provide: >-
       The talus spacer's design-envelope limits (as far as releasable), the per-part inspection it accepts, and a
       de-identified test geometry.
@@ -1669,11 +1678,13 @@ targets:
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001
-      - https://www.businesswire.com/news/home/20211213005859/en
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S001
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S005
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006
       - https://investor.zimmerbiomet.com/news-and-events/news/2025/04-21-2025-140129567
     notes: >-
-      The talus spacer is cobalt-chromium (one version titanium), outside FT-1's first two powders, so open with
-      titanium CMF-style plates and the envelope check, as ANCHORS_NEXT advises.
+      The first talus spacer is cobalt-chromium and the 2021 version TiN-coated Ti-6Al-4V, neither among FT-1's
+      first two powders, so open with titanium CMF-style plates and the envelope check, as ANCHORS_NEXT advises.
 
   - part_id: I3-patient-specific
     target: 3D Systems
@@ -1909,8 +1920,9 @@ targets:
     target_type: nuclear-utility
     relation_to_part: >-
       buys the part with its fuel: Palo Verde's three Combustion Engineering units burn Westinghouse fuel (World
-      Nuclear News, 2015), and APS asked the NRC in 2018 to license Framatome fuel as well (APS letter to the NRC,
-      2019). Neither source names the bottom nozzle. It is the region's only operating nuclear plant.
+      Nuclear News, 2015), and APS asked the NRC in July 2018 to allow Framatome fuel as well, which led to an
+      exemption for Framatome's M5 cladding in March 2020 (85 FR 13676). None of the sources names the bottom
+      nozzle. It is the region's only operating nuclear plant.
     role_to_approach: Nuclear fuel management or fuel reliability engineering lead
     email_hook: >-
       Palo Verde chooses debris features with its fuel vendor at each reload, and debris fretting is still a leading
@@ -1930,10 +1942,11 @@ targets:
       vendor.
     value: 5
     value_reason: Buys a bottom nozzle with every fuel assembly it loads.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
       - https://www.nrc.gov/docs/ML1933/ML19331A361.pdf
+      - https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm
     notes: >-
       Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source. The WNN
       article says the fuel had already run in "two other CE 16x16 units", so Palo Verde's assemblies are of the

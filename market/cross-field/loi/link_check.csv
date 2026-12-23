@@ -6,7 +6,6 @@ https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runne
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/about-adapt/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/,loi_targets.yaml,ok,runner,200,2026-12-23
-https://businesswire.com/news/home/20241009196510/en/Vy-Spine-Announces-FDA-Clearance-of-3D-Printed-LumiVy-OsteoVy-PEKK-Lumbar-IBF,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first,loi_targets.yaml,ok,runner,200,2026-12-23
 https://dha.mil/News/2026/07/20/14/46/A-perfect-fit,loi_targets.yaml,ok,runner,200,2026-12-23
 https://digitalcommons.usu.edu/etd2023/809,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -36,9 +35,11 @@ https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717d
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/spinepoint-flex-z-cervical/,loi_targets.yaml,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/,loi_targets.yaml,ok,runner,206,2026-12-23
 https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://hdl.handle.net/11124/180229,loi_targets.yaml,ok,runner,200,2026-12-23
 https://hig.com/?p=17838,loi_targets.yaml,ok,runner,200,2026-12-23
 https://id.energy.gov/Home/DownloadDocument/3622,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://info.westinghousenuclear.com/news/westinghouses-additive-manufacturing-innovation-improves-safety-and-efficiency-in-operating-nuclear-reactors,loi_targets.yaml,ok,runner,200,2026-12-23
+https://inldigitallibrary.inl.gov/sites/sti/sti/Sort_62823.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://intermountainhealthcare.org/blogs/article/3d-printed-model-helps-intermountain-doctors-remove-a-complicated-brain-tumor,coverage.md,ok,runner,200,2026-12-23
 https://investor.zimmerbiomet.com/news-and-events/news/2025/04-21-2025-140129567,loi_targets.yaml,ok,runner,200,2026-12-23
 https://kairospower.com/newmexico,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -47,7 +48,7 @@ https://mtec-sc.org/life-sciences/empirical-technologies-corporation,loi_targets
 https://neimagazine.com/?p=92290,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
-https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5,README.md template_nuclear.md,ok,runner,206,2026-12-23
+https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5,README.md loi_targets.yaml template_nuclear.md,ok,runner,206,2026-12-23
 https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbdadd5-140d-40c7-b1c0-43dd3a2ef14e/download/swartz-rte-presentation-annual-program-review-5.6.2026.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf,README.md loi_targets.yaml template_nuclear.md,ok,runner,206,2026-12-23
 https://nrl.mit.edu/facilities/in-core,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -58,7 +59,6 @@ https://patents.google.com/patent/US12412673B2/en,loi_targets.yaml,ok,runner,200
 https://power.mhi.com/case/america_utah,loi_targets.yaml,ok,runner,200,2026-12-23
 https://power.mhi.com/regions/amer/references/IPP-Renewed,loi_targets.yaml,ok,runner,200,2026-12-23
 https://press.siemens.com/global/en/pressrelease/siemens-signs-cooperation-agreement-sweden-test-renewable-fuels,loi_targets.yaml,ok,runner,200,2026-12-23
-https://repository.mines.edu/server/api/core/bitstreams/db10678f-2a97-439a-bca9-d3f56e1188f4/content,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://store.astm.org/stp153520120016.html,loi_targets.yaml,ok,runner,200,2026-12-23
 https://stryker.com/us/en/about/news/2025/stryker-completes-sale-of-us-spinal-implants-business.html,loi_targets.yaml,ok,runner,206,2026-12-23
 https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -84,6 +84,7 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf22/K221162.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223024.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223513.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf23/K230398.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
+https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233807.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240416.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241783.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -92,13 +93,15 @@ https://www.accessdata.fda.gov/cdrh_docs/pdf25/K252432.pdf,loi_targets.yaml,ok,r
 https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253116.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/cdrh_docs/pdf26/K261826.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S001,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S005,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006,README.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H230003,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211111,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810,loi_targets.yaml,ok,runner (second try; FDA answers 400 at times),200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-testing-laboratories.cfm?stds_id=99,loi_targets.yaml,ok,runner,200,2026-12-23
-https://www.businesswire.com/news/home/20211213005859/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
+https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.businesswire.com/news/home/20221011005469/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
-https://www.businesswire.com/news/home/20260106463289/en/VB-Spine-Completes-Acquisition-of-Cestas-Manufacturing-Facility-from-Stryker,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/,README.md coverage.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23
 https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor,loi_targets.yaml,ok,runner,206,2026-12-23
@@ -106,6 +109,7 @@ https://www.energy.gov/sites/default/files/2020/05/f74/ne-additituve-manufacturi
 https://www.energy.gov/sites/prod/files/2020/05/f74/ne-3D-printing-fuel-assembly-042320.pdf,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.gem.wiki/Rocky_Mountain_energy_center,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-fueled-dln-combustor-technology-aiming-6,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.govinfo.gov/content/pkg/FR-2020-03-09/html/2020-04767.htm,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design,loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi)",403,2026-12-23
 https://www.mech.utah.edu/?p=1213399,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.nelsonlabs.com/find-a-test/medical-devices/,loi_targets.yaml,ok,runner,200,2026-12-23

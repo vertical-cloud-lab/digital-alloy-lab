@@ -156,6 +156,10 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   Systems in Littleton, Colorado helped with the regulatory process, process control and design.
   - No Utah hospital was found making printed titanium implants at the point of care.
   - The regional I3 targets are Paragon 28 (now Zimmer Biomet) and 3D Systems.
+  - FDA's records show Paragon 28's titanium talus spacer is made at FIT Production in Germany and DOT America in
+    Indiana. In 2024 FDA approved moving its inspection, labeling and packaging to Englewood, Colorado
+    ([HDE supplements](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006)). A
+    regional printer could offer it a nearby second source.
 - **E1: the region's hydrogen plant is real, but its burners come from the turbine maker.** IPP Renewed's two
   M501JAC units were delivered in 2023 for a start on a 30 % hydrogen blend. Sources disagree on the 100 % date: 2045
   according to Mitsubishi Power and POWER Engineering, 2035 according to a January 2026 trade article. Regional
@@ -196,17 +200,22 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 123 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 128 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
   The brochure's pore-size figures were dropped with it.
+- **Replaced or backed up:** claims that rested on pages refusing automated requests now cite readable copies or
+  records: INL's own slides on the ATR capsule for Kairos, FDA's records for the talus spacer and Vy Spine's PEKK
+  cage, the Federal Register for Palo Verde's Framatome fuel, NSUF's slides for MITR, BioSpace's copy of VB Spine's
+  release, and the Mines thesis record.
 - **How each link was read:** most loaded from the runner. Pages that refused the runner were retried through the
   lab's network (BYU, through the CubXL Pi), then in a browser, then with a fetch tool. DOIs were checked against
   their DOI metadata.
-- **Still unchecked:** 8 pages refused every automated request: NRC's ADAMS, four Business Wire releases, NSUF's
-  facility page, DOE Idaho's document library and the Colorado School of Mines repository. They are marked as such
-  in the CSV; a person can open them in a browser. Search results show the four releases and NSUF's page exist.
+- **Still unchecked:** 4 pages refused every automated request: an APS letter in NRC's ADAMS, NSUF's MITR page,
+  a DOE Idaho environmental review and Nexus Spine's October 2022 release. Each of the first three sits beside a
+  readable source for the same claim. The Nexus release is the only source for its 5,000th implantation, and search
+  results show it exists. A person can open all four in a browser.
 
 ## How to use this
 
@@ -225,7 +234,8 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 ## Open questions
 
 - Who prints the regional makers' cages and plates, in-house or through a contract printer? This decides whether
-  the letter offers a second source or only lattice data.
+  the letter offers a second source or only lattice data. FDA's records answer it only for Paragon 28's talus
+  spacer.
 - Does Xcel want more printed hot-section parts, and does PacifiCorp plan any for Lake Side? Both are calls, not
   searches.
 - Did IPP Renewed start hydrogen blending in 2026? No public source was found.
