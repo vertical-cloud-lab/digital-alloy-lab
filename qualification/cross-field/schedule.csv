@@ -1,0 +1,144 @@
+part_id,row_id,level,gate,test,start_low,end_low,start_mid,end_mid,start_high,end_high,critical_low,critical_mid,critical_high
+E1-h2-burner,E1-M01,material,G1,"Powder lot acceptance, IN718 (UNS N07718): chemistry, O/N, size, flow and density (3 lots)",0,10,0,20,0,30,True,True,True
+E1-h2-burner,E1-P01,process,G2,"Machine qualification on a production LPBF machine: calibration, artifact builds, OEM machine spec",0,20,0,40,0,60,False,False,False
+E1-h2-burner,E1-P02,process,G2,"Fine-feature window: hole and micro-tube arrays (250 um holes, 0.4 mm bores, 0.8 mm tubes) printed over a parameter window; share open and to size by CT",10,30,20,60,30,90,True,True,True
+E1-h2-burner,E1-P03,process,G2,"Qualification builds: 6 build cycles over the 3 powder lots, parameters frozen",30,60,60,120,90,180,True,True,True
+E1-h2-burner,E1-P04,process,G2,"Heat treatment of each build: stress relief, HIP, solution and two-step age (an ASTM F3055 heat-treated condition)",60,80,120,155,180,230,True,True,True
+E1-h2-burner,E1-P05,process,G2,Powder removal and cleaning of the micro-tubes and holes; CT and flow acceptance criteria set,30,45,60,90,90,135,False,False,False
+E1-h2-burner,E1-M02,material,G3,"Room-temperature tensile, XY and Z, against ASTM F3055 minimums (30 per orientation over 3 lots and 6 builds)",80,100,155,188,230,275,True,True,True
+E1-h2-burner,E1-M03,material,G3,"Elevated-temperature tensile at the tip's metal temperature (from the rig, E1-T05), XY and Z",80,105,155,192,230,280,False,False,False
+E1-h2-burner,E1-M04,material,G3,"Low-cycle fatigue at temperature (start-stop thermal strain of the tip), strain controlled, XY and Z",80,120,155,225,230,330,False,False,False
+E1-h2-burner,E1-M05,material,G3,"High-cycle fatigue with the as-built surface (combustion dynamics), RT and at temperature",80,125,155,238,230,350,False,False,False
+E1-h2-burner,E1-M06,material,G3,"Creep rupture at the tip's temperature: 3 stress levels x 2 orientations x 2, to about 1,000-3,000 h",80,140,155,260,230,380,False,False,False
+E1-h2-burner,E1-M07,material,G3,"Cyclic oxidation at 900 and 1,000 C, as-built and machined surfaces (the field file's twin campaign)",80,125,155,222,230,320,False,False,False
+E1-h2-burner,E1-M08,material,G3,"Hydrogen compatibility of printed IN718 on the fuel side: notched or slow-strain-rate tensile in high-pressure hydrogen, printed and wrought",80,125,155,238,230,350,False,False,False
+E1-h2-burner,E1-M09,material,G3,"Chemistry of printed material, O/N pickup (1 per build)",80,90,155,172,230,255,False,False,False
+E1-h2-burner,E1-M10,material,G3,"Density, porosity and microstructure (2 per build)",80,90,155,172,230,255,False,False,False
+E1-h2-burner,E1-T01,part,G4,Build the qualification articles: 3 injectors (burner tips) and 1 for cut-up,100,120,188,220,275,320,True,True,True
+E1-h2-burner,E1-T02,part,G4,"CT and dimensional inspection of every article: all 342 holes and 19 bores open and to size, trapped powder, wall thickness",120,127,220,234,320,341,True,True,True
+E1-h2-burner,E1-T03,part,G4,Proof and helium leak test of the fuel circuit,127,134,234,248,341,362,True,True,True
+E1-h2-burner,E1-T04,part,G4,Flow calibration of each circuit: effective area and hole-to-hole uniformity (water or air),134,139,248,260,362,382,True,True,True
+E1-h2-burner,E1-T09,part,G4,"Cut-up of one article: metallography of holes, tube walls and joints; density",127,132,234,244,341,356,False,False,False
+E1-h2-burner,E1-T05,part,G4,"Atmospheric combustion rig: flashback margin from natural gas to 100 % hydrogen, lean blowout, NOx and CO, dynamics, tip metal temperature",139,169,260,320,382,472,True,True,True
+E1-h2-burner,E1-T06,part,G4,"High-pressure single-burner rig at engine pressure and preheat, hydrogen blends to 100 %",169,229,320,440,472,652,True,True,True
+E1-h2-burner,E1-T07,part,G4,"Post-rig inspection: CT, dimensional and metallography of the hot tip (oxidation, cracks, hole erosion)",229,239,440,460,652,682,True,True,True
+E1-h2-burner,E1-T08,part,G5,Engine validation: printed burners in an OEM test engine or a site engine on hydrogen blends (the part's instrumentation and data only),239,269,460,536,682,802,True,True,True
+E1-h2-burner,E1-T10,part,G5,"Field validation: lead burner set in a customer engine; borescope at intervals and removal inspection after about 8,000 equivalent operating hours",269,634,536,1083,802,1532,True,True,True
+E1-h2-burner,E1-T11,part,G5,"OEM release: design and material spec sign-off, quality plan, first article inspection, hydrogen-blend rating",634,664,1083,1143,1532,1622,True,True,True
+I1-interbody-cage,I1-M01,material,G1,"Powder lot acceptance, Ti-6Al-4V ELI: chemistry with oxygen at most 0.13 wt %, N, H, size and flow (3 lots)",0,10,0,20,0,30,True,True,True
+I1-interbody-cage,I1-P01,process,G2,Process validation of the LPBF line (IQ/OQ/PQ) with machine qualification,10,40,20,80,30,120,True,True,True
+I1-interbody-cage,I1-P02,process,G2,"Build-volume and orientation mapping: tensile and density coupons at 9 plate positions in 3 orientations, to find the worst case",40,60,80,112,120,165,True,True,True
+I1-interbody-cage,I1-P03,process,G2,"Powder reuse limit: O, N and H of the powder after each reuse cycle (virgin plus 10 cycles, 3 samples each), with the limit set below ASTM F3001's 0.13 wt % oxygen",40,100,80,185,120,270,False,False,False
+I1-interbody-cage,I1-P04,process,G2,Heat treatment (stress relief or HIP) and surface treatment of the lattice; alpha-case check,60,75,112,142,165,210,True,True,True
+I1-interbody-cage,I1-P05,process,G2,"Powder removal and cleaning validation of the lattice: residual powder and particulates, process residues, cytotoxicity of extracts",75,105,142,195,210,285,True,True,True
+I1-interbody-cage,I1-M02,material,G3,"Room-temperature tensile of printed Ti-6Al-4V ELI, XY, Z and 45 deg, against ASTM F3001 minimums",75,95,142,175,210,255,False,False,False
+I1-interbody-cage,I1-M03,material,G3,"Axial high-cycle fatigue of the solid alloy, machined and as-built, worst orientation (2 curves)",75,120,142,225,210,330,False,False,False
+I1-interbody-cage,I1-M04,material,G3,"Porous structure characterization: porosity, pore size, strut thickness, mean intercept (stereology and CT)",75,90,142,170,210,250,False,False,False
+I1-interbody-cage,I1-M05,material,G3,"Porous structure mechanics: static shear (F1044) and tension (F1147) of the porous structure, shear fatigue (F1160)",75,105,142,195,210,285,False,False,False
+I1-interbody-cage,I1-M06,material,G3,Lattice coupons: static compression and compression fatigue against strut size (the twin's strut-size node),75,105,142,202,210,300,False,False,False
+I1-interbody-cage,I1-M07,material,G3,"Corrosion: cyclic potentiodynamic polarization of printed lattice and solid, with wrought controls",75,90,142,170,210,250,False,False,False
+I1-interbody-cage,I1-M08,material,G3,"Chemistry of printed parts (O, N, H, C, Fe), 1 per build",75,85,142,160,210,235,False,False,False
+I1-interbody-cage,I1-M09,material,G3,"Density, microstructure and alpha case (2 per build)",75,85,142,160,210,235,False,False,False
+I1-interbody-cage,I1-T01,part,G4,"Build the worst-case test cages (about 60 devices over 3 builds), then heat treat, finish, clean and sterilize them",105,125,195,230,285,335,True,True,True
+I1-interbody-cage,I1-T02,part,G4,"CT and dimensional inspection of the test cages: residual powder, strut size, lattice defects",125,132,230,244,335,356,False,False,False
+I1-interbody-cage,I1-T03,part,G4,Static axial compression of the worst-case construct (ASTM F2077),132,142,244,264,356,386,False,False,False
+I1-interbody-cage,I1-T04,part,G4,Static compression-shear of the worst-case construct (ASTM F2077),132,142,244,264,356,386,False,False,False
+I1-interbody-cage,I1-T05,part,G4,Static torsion of the worst-case construct (ASTM F2077),132,142,244,264,356,386,False,False,False
+I1-interbody-cage,I1-T06,part,G4,"Dynamic axial compression to 5,000,000 cycles: load-cycles curve with at least two at the runout load (ASTM F2077)",142,187,264,346,386,506,False,False,False
+I1-interbody-cage,I1-T07,part,G4,"Dynamic compression-shear to 5,000,000 cycles: load-cycles curve with at least two at the runout load (ASTM F2077)",142,187,264,346,386,506,False,False,False
+I1-interbody-cage,I1-T08,part,G4,"Dynamic torsion to 5,000,000 cycles: load-cycles curve with at least two at the runout load (ASTM F2077)",142,187,264,346,386,506,False,False,False
+I1-interbody-cage,I1-T09,part,G4,Subsidence into polyurethane foam blocks (ASTM F2267),132,142,244,264,356,386,False,False,False
+I1-interbody-cage,I1-T10,part,G4,Expulsion (push-out) of the cage from foam blocks,132,142,244,264,356,386,False,False,False
+I1-interbody-cage,I1-T11,part,G4,"Impaction: the cage driven in with its inserter, checked for lattice damage and particles",132,142,244,264,356,386,False,False,False
+I1-interbody-cage,I1-T12,part,G4,"Wear debris assessment of the three dynamic series: particle count, size and shape",187,207,346,379,506,551,False,False,False
+I1-interbody-cage,I1-T13,part,G4,"Biological evaluation for a permanent bone-contacting implant (ISO 10993-1): the endpoints the plan keeps, chemical characterization and risk assessment",125,215,230,410,335,605,True,True,True
+I1-interbody-cage,I1-T14,part,G4,"Sterilization validation (gamma or EO, SAL 1e-6), bacterial endotoxin, packaging validation and accelerated-aging shelf life",125,185,230,350,335,515,False,False,False
+I1-interbody-cage,I1-T15,part,G4,"MR safety of the worst-case cage: displacement force, torque, RF heating, image artifact (MR Conditional labeling)",125,155,230,290,335,425,False,False,False
+I1-interbody-cage,I1-T16,part,G5,"510(k) submission and FDA review (product code MAX, 21 CFR 888.3080)",215,305,410,590,605,875,True,True,True
+E2-cooled-vane,E2-M01,material,G1,"Powder lot acceptance for the candidate gamma-prime alloy: chemistry including the crack-sensitive minor elements (C, B, Zr, Si), O, N, S; size and flow (3 lots)",0,10,0,20,0,30,True,True,True
+E2-cooled-vane,E2-P01,process,G2,Crack-susceptibility screening: printed cubes over composition and scan-strategy variants; crack density by metallography (go: crack-free at the target gamma-prime fraction),10,30,20,60,30,90,True,True,True
+E2-cooled-vane,E2-P02,process,G2,Machine qualification on a production LPBF machine,30,50,60,100,90,150,True,True,True
+E2-cooled-vane,E2-P03,process,G2,"Qualification builds: 6 build cycles over the 3 powder lots, parameters frozen",50,80,100,160,150,240,True,True,True
+E2-cooled-vane,E2-P04,process,G2,HIP and heat treatment of each build (super-solvus solution and aging),80,100,160,200,240,300,True,True,True
+E2-cooled-vane,E2-M02,material,G3,"Room-temperature tensile, XY and Z",100,120,200,232,300,345,False,False,False
+E2-cooled-vane,E2-M03,material,G3,"Elevated-temperature tensile at three temperatures across the vane's range, XY and Z",100,125,200,242,300,360,False,False,False
+E2-cooled-vane,E2-M04,material,G3,"Creep rupture, short term (to about 1,000 h): 3 temperatures x 3 stresses x 2 orientations, over the 3 lots",100,160,200,290,300,420,False,False,False
+E2-cooled-vane,E2-M05,material,G3,"Creep rupture, intermediate (3,000-10,000 h): provisional Larson-Miller curve with running tests treated as right-censored",100,250,200,500,300,750,True,True,True
+E2-cooled-vane,E2-M06,material,G5,"Creep rupture, long term (10,000-30,000 h): 3 lots x 3 stresses, running past release; each failure or runout updates the design curve",100,520,200,1035,300,1550,False,False,False
+E2-cooled-vane,E2-M07,material,G3,"Strain-controlled low-cycle fatigue at the vane's wall temperatures, XY and Z",100,140,200,270,300,400,False,False,False
+E2-cooled-vane,E2-M08,material,G3,"Thermomechanical fatigue, out of phase (the cooled wall's strain cycle)",100,145,200,282,300,420,False,False,False
+E2-cooled-vane,E2-M09,material,G3,High-cycle fatigue at temperature with the as-built channel surface,100,145,200,282,300,420,False,False,False
+E2-cooled-vane,E2-M10,material,G3,"Cyclic oxidation (1,000-1,100 C) and type I hot corrosion (about 900 C) screening",100,145,200,268,300,390,False,False,False
+E2-cooled-vane,E2-M11,material,G3,"Coating compatibility: MCrAlY bond coat and thermal barrier coat on printed coupons, furnace cycle test, interdiffusion",100,160,200,305,300,450,False,False,False
+E2-cooled-vane,E2-M12,material,G3,"Chemistry, density, gamma-prime fraction, grain structure and crack check (2 per build)",100,110,200,220,300,330,False,False,False
+E2-cooled-vane,E2-T01,part,G4,Build vane segments: 3 for tests and 1 for cut-up (the geometry rebuilt to grade C or better first),120,150,232,285,345,420,False,False,False
+E2-cooled-vane,E2-T02,part,G4,"CT and dimensional inspection: cooling channels open, wall thickness, trapped powder",150,157,285,299,420,441,False,False,False
+E2-cooled-vane,E2-T03,part,G4,Water flow test of the cooling circuit and hot-air thermography of the channels,157,162,299,312,441,461,False,False,False
+E2-cooled-vane,E2-T04,part,G4,"Metallurgical cut-up of one vane: channel walls, grain structure, defects",157,162,299,309,441,456,False,False,False
+E2-cooled-vane,E2-T05,part,G4,Coat the test vanes (bond coat and thermal barrier) and inspect the coating,162,182,312,352,461,521,False,False,False
+E2-cooled-vane,E2-T06,part,G5,Engine validation: printed vanes at full load in an OEM test engine with thermocouples and thermo-crystals (the part's instrumentation and data only),182,242,352,472,521,701,False,False,False
+E2-cooled-vane,E2-T07,part,G5,"Field validation: one lead row-1 set in a customer engine, borescope at intervals, removal inspection at the first hot-gas-path interval",250,615,500,1232,750,1850,True,True,True
+E2-cooled-vane,E2-T08,part,G5,"OEM release: design, material spec with the provisional rupture curve, quality plan",615,645,1232,1292,1850,1940,True,True,True
+N2-irradiation-capsule,N2-M01,material,G1,"Powder lot acceptance, 316H (C 0.04-0.10 wt %) or 316L: chemistry, O, N, size and flow (2 lots)",0,10,0,20,0,30,True,True,True
+N2-irradiation-capsule,N2-P01,process,G2,"Quality program for the experiment hardware: NQA-1 procurement controls and records, or commercial-grade dedication of the printed parts by the experimenter",10,40,20,95,30,150,False,False,False
+N2-irradiation-capsule,N2-P02,process,G2,"Print process lock for the housing wall and the thin rupture wall: parameters, contour strategy, witness builds",10,30,20,60,30,90,True,True,True
+N2-irradiation-capsule,N2-P03,process,G2,Heat treatment as the safety basis specifies (stress relief or solution anneal),30,35,60,72,90,110,True,True,True
+N2-irradiation-capsule,N2-P04,process,G2,"Weld procedure qualification for the end caps (electron beam) and the seal weld after backfill, with sections and leak checks",35,55,72,112,110,170,True,True,True
+N2-irradiation-capsule,N2-M02,material,G3,Room-temperature tensile of witness bars from each build,35,50,72,100,110,150,False,False,False
+N2-irradiation-capsule,N2-M03,material,G3,"Tensile at the irradiation temperature, witness bars",35,55,72,105,110,155,False,False,False
+N2-irradiation-capsule,N2-M04,material,G3,"Density, porosity (CT of thin-wall coupons) and microstructure",35,45,72,90,110,135,False,False,False
+N2-irradiation-capsule,N2-M05,material,G3,"Chemistry of printed material: C (the 316H range), O, N",35,45,72,90,110,135,False,False,False
+N2-irradiation-capsule,N2-T01,part,G4,"Build capsule sets: housings, pressure-limiting caps and solid caps on one plate",55,60,112,125,170,190,True,True,True
+N2-irradiation-capsule,N2-T02,part,G4,"Dimensional and visual inspection of every component (bore 9.520 mm, counterbores 10.00 mm, cap OD 9.95 mm)",60,63,125,132,190,200,True,True,True
+N2-irradiation-capsule,N2-T03,part,G4,CT of housings and caps: wall thickness and porosity in the rupture wall,63,68,132,144,200,220,True,True,True
+N2-irradiation-capsule,N2-T04,part,G4,Out-of-pile burst tests of sample capsules: burst pressure and its spread (destructive),68,78,144,164,220,250,True,True,True
+N2-irradiation-capsule,N2-T05,part,G4,"Hydrostatic pressure test of the welded capsules for insertion (ORNL tested its 316H capsules to 6,000 psi)",78,83,164,174,250,265,True,True,True
+N2-irradiation-capsule,N2-T06,part,G4,Helium leak test of each sealed capsule,83,86,174,180,265,275,True,True,True
+N2-irradiation-capsule,N2-T07,part,G4,"Thermal and pressure analysis for the irradiation position: heat generation, gas gap, temperatures, internal pressure",55,75,105,145,155,215,False,False,False
+N2-irradiation-capsule,N2-T08,part,G5,"Experiment authorization: approved drawings, revised Experiment Authorization Bases Document, reactor safety review, NQA-1 records",86,116,180,256,275,395,True,True,True
+N2-irradiation-capsule,N2-T09,part,G5,First irradiation: two capsules for one HFIR cycle (about 1 dpa),116,176,256,406,395,635,True,True,True
+N2-irradiation-capsule,N2-T10,part,G5,"Post-irradiation examination: visual, dimensions (swelling), leak check, opening and specimen retrieval in a hot cell",176,206,406,480,635,755,True,True,True
+N2-irradiation-capsule,N2-T11,part,G5,Acceptance for routine use: PIE report and final authorization-basis revision for the printed design,206,221,480,518,755,815,True,True,True
+I3-patient-specific,I3-M01,material,G1,"Powder lot acceptance, Ti-6Al-4V (ELI): chemistry with oxygen at most 0.13 wt %, N, H, size and flow (2 lots)",0,10,0,20,0,30,True,True,True
+I3-patient-specific,I3-P01,process,G2,Process validation of the LPBF line (IQ/OQ/PQ) with machine qualification,10,40,20,80,30,120,True,True,True
+I3-patient-specific,I3-P02,process,G2,"Design envelope and its automated check: limits (thickness 1.0-3.0 mm, width 7-8.5 mm, length 31-320 mm, hole pitch at least 8 mm, curvature 90-180 deg, screws 2.0-3.2 mm) and a validated pass-or-fail check of each planned design",10,40,20,80,30,120,False,False,False
+I3-patient-specific,I3-P03,process,G2,Build-volume and orientation mapping: tensile and density coupons at 9 plate positions in 3 orientations,40,60,80,112,120,165,True,True,True
+I3-patient-specific,I3-P04,process,G2,"Heat treatment, surface finishing (blast, polish, anodize) and cleaning validation",60,90,112,165,165,240,True,True,True
+I3-patient-specific,I3-P05,process,G2,"Steam sterilization validation for the end user's cycle (dynamic air removal, SAL 1e-6, biological-indicator overkill)",90,110,165,205,240,300,False,False,False
+I3-patient-specific,I3-M02,material,G3,"Room-temperature tensile of printed Ti-6Al-4V, XY, Z and 45 deg, against ASTM F136 / F3001 minimums",90,110,165,198,240,285,True,True,True
+I3-patient-specific,I3-M03,material,G3,"Axial high-cycle fatigue of printed Ti-6Al-4V, machined and as-built (2 curves)",90,135,165,248,240,360,False,False,False
+I3-patient-specific,I3-M04,material,G3,"Chemistry of printed material (O, N, H, C, Fe)",90,100,165,182,240,265,False,False,False
+I3-patient-specific,I3-M05,material,G3,Density and microstructure,90,100,165,182,240,265,False,False,False
+I3-patient-specific,I3-T01,part,G4,"Build worst-case plates of the envelope (thinnest, longest, tightest curvature) and matching predicate-geometry plates",110,125,198,225,285,325,True,True,True
+I3-patient-specific,I3-T02,part,G4,Optical 3D scan of the test plates against their CAD,125,128,225,232,325,335,False,False,False
+I3-patient-specific,I3-T03,part,G4,Static four-point bending of the worst-case plate against the predicate (ASTM F382): bending stiffness and strength,128,138,232,252,335,365,False,False,False
+I3-patient-specific,I3-T04,part,G4,Bending fatigue of the worst-case plate against the predicate (ASTM F382),138,158,252,292,365,425,False,False,False
+I3-patient-specific,I3-T05,part,G4,"Biological evaluation (ISO 10993): cytotoxicity, chemical analysis, sensitization, irritation, material characterization (the K163579 battery)",125,185,225,345,325,505,True,True,True
+I3-patient-specific,I3-T06,part,G4,MR safety of the worst-case plate,125,155,225,285,325,415,False,False,False
+I3-patient-specific,I3-T07,part,G5,"510(k) for the patient-specific system (product code JEY, 21 CFR 872.4760)",185,275,345,525,505,775,True,True,True
+I3-patient-specific,I3-T08,part,G5,"Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, device history record",275,280,525,535,775,790,True,True,True
+N1-debris-filter,N1-M01,material,G1,"Powder lot acceptance, IN718 with the fuel vendor's cobalt limit: chemistry including Co, O, N; size and flow (3 lots)",0,10,0,20,0,30,True,True,True
+N1-debris-filter,N1-P01,process,G2,"Supplier qualification under the fuel vendor's 10 CFR 50 Appendix B program, with machine qualification",10,70,20,140,30,210,True,True,True
+N1-debris-filter,N1-P02,process,G2,"Strut-scale process window: strut and mesh coupons at 0.3-1.0 mm in 316L (FT-1), then 718; go when strut diameter is within about 10 % of nominal",10,40,20,80,30,120,False,False,False
+N1-debris-filter,N1-P03,process,G2,Three confirmatory builds with frozen parameters,70,90,140,180,210,270,True,True,True
+N1-debris-filter,N1-P04,process,G2,"Heat treatment of each build (solution and age, or HIP)",90,105,180,210,270,315,True,True,True
+N1-debris-filter,N1-M02,material,G3,"Room-temperature tensile of printed 718 (unirradiated baseline), XY and Z",105,125,210,242,315,360,False,False,False
+N1-debris-filter,N1-M03,material,G3,"Tensile at 300 C (572 F), the reactor-inlet range, XY and Z",105,130,210,248,315,365,False,False,False
+N1-debris-filter,N1-M04,material,G3,Autoclave corrosion in simulated PWR primary water: weight change and metallography,105,165,210,330,315,495,False,False,False
+N1-debris-filter,N1-M05,material,G3,"Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C",105,470,210,842,315,1215,True,True,True
+N1-debris-filter,N1-M06,material,G3,"Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate)",105,125,210,242,315,360,False,False,False
+N1-debris-filter,N1-M07,material,G3,High-cycle fatigue of mesh struts (flow-induced vibration),105,135,210,270,315,405,False,False,False
+N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co (1 per build)",105,115,210,228,315,340,False,False,False
+N1-debris-filter,N1-M09,material,G3,"Density, porosity and microstructure",105,115,210,228,315,340,False,False,False
+N1-debris-filter,N1-T01,part,G4,Build test nozzles: 3 full bottom nozzles plus filter strips,125,145,242,282,360,420,False,False,False
+N1-debris-filter,N1-T02,part,G4,"CT and dimensional inspection of each nozzle: strut diameters within about 10 %, mesh openings",145,155,282,302,420,450,False,False,False
+N1-debris-filter,N1-T03,part,G4,Dye penetrant and visual inspection; 50x microstructure of a witness section,155,158,302,309,450,460,False,False,False
+N1-debris-filter,N1-T04,part,G4,"Mechanical tests of the nozzle: axial load (handling and holddown), lateral bending, thimble-screw joint",158,173,309,339,460,505,False,False,False
+N1-debris-filter,N1-T05,part,G4,Pressure drop (loss coefficient) of the nozzle in a hydraulic flow loop at PWR Reynolds numbers,173,233,339,459,505,685,False,False,False
+N1-debris-filter,N1-T06,part,G4,Debris capture efficiency with standard debris sets,233,263,459,519,685,775,False,False,False
+N1-debris-filter,N1-T07,part,G4,Full-assembly flow endurance: flow-induced vibration and fretting wear of the rods at the nozzle,263,323,519,639,775,955,False,False,False
+N1-debris-filter,N1-T08,part,G4,GSI-191 in-vessel test: fibrous and particulate debris head loss at the core inlet with the new nozzle,263,323,519,639,775,955,False,False,False
+N1-debris-filter,N1-T09,part,G5,"10 CFR 50.59 evaluation and lead-use package (fuel vendor and utility), coordinated with the NRC",470,530,842,962,1215,1395,True,True,True
+N1-debris-filter,N1-T10,part,G5,Fabricate and insert lead use assemblies (the AMBN: 8 at two US utilities from spring 2024),530,620,962,1190,1395,1760,True,True,True
+N1-debris-filter,N1-T11,part,G5,Lead use: operation with poolside inspection at refueling outages (AMBN: four examined in fall 2025 and reinserted),620,1160,1190,2190,1760,3220,True,True,True
+N1-debris-filter,N1-T12,part,G5,"Region-reload readiness review (Westinghouse targets 2028, four years after the first lead use assemblies)",1160,1220,2190,2310,3220,3400,True,True,True
