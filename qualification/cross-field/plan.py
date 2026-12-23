@@ -362,6 +362,39 @@ def readme_blocks(rows, summary, gates_by_part=None):
     return blocks
 
 
+ENGINE_FIELD = ("(R-ENGINE-PART)", "(R-FIELD)")
+
+
+def engine_field_block(rows):
+    """Totals with and without the engine-validation and field-validation rows (README, Engine and field tests).
+
+    The aerospace wave (PR 590) left engine-level campaigns out of its totals; this wave keeps the part's own share
+    of the engine run and the field-validation inspections in, and this table shows both so the waves compare."""
+    lines = ["| Part | Rows set aside | With them: days low / mid / high | With them: cost low / mid / high | "
+             "Without them: days low / mid / high | Without them: cost low / mid / high |",
+             "|---|---|---|---|---|---|"]
+    for p in dict.fromkeys(r["part_id"] for r in rows):
+        pr = [r for r in rows if r["part_id"] == p]
+        ids = {r["row_id"] for r in pr if any(k in r["estimate_method"] for k in ENGINE_FIELD)}
+        if not ids:
+            continue
+        stripped = []
+        for r in pr:
+            q = dict(r)
+            if q["row_id"] in ids:
+                for k in ("days_low", "days_mid", "days_high", "cost_low_usd", "cost_mid_usd", "cost_high_usd"):
+                    q[k] = 0.0
+            stripped.append(q)
+        out = []
+        for subset in (pr, stripped):
+            sc = schedule(subset)
+            d = [max(sc[r["row_id"]][f"end_{c}"] for r in subset) for c in CASES]
+            m = [sum(r[f"cost_{c}_usd"] for r in subset) for c in CASES]
+            out.append((" / ".join(f"{x:,.0f}" for x in d), " / ".join(md_money(x) for x in m)))
+        lines.append(f"| `{p}` | {', '.join(sorted(ids))} | {out[0][0]} | {out[0][1]} | {out[1][0]} | {out[1][1]} |")
+    return "\n".join(lines)
+
+
 def inject_readme(blocks):
     path = HERE / "README.md"
     if not path.exists():
@@ -439,7 +472,9 @@ def main():
     gates_by_part = {}
     for g in gate_rows:
         gates_by_part.setdefault(g["part_id"], []).append(g)
-    inject_readme(readme_blocks(rows, summary, gates_by_part))
+    blocks = readme_blocks(rows, summary, gates_by_part)
+    blocks["engine"] = engine_field_block(rows)
+    inject_readme(blocks)
     for s in summary:
         print(f"{s['part_id']:24s} {s['days_low']:5.0f}/{s['days_mid']:5.0f}/{s['days_high']:5.0f} d  "
               f"{money(s['cost_low'], False)}/{money(s['cost_mid'], False)}/{money(s['cost_high'], False)}  "

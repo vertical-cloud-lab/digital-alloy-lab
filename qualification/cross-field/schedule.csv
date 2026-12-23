@@ -54,7 +54,7 @@ I1-interbody-cage,I1-T12,part,G4,"Wear debris assessment of the three dynamic se
 I1-interbody-cage,I1-T13,part,G4,"Biological evaluation for a permanent bone-contacting implant (ISO 10993-1): the endpoints the plan keeps, chemical characterization and risk assessment",125,215,230,410,335,605,True,True,True
 I1-interbody-cage,I1-T14,part,G4,"Sterilization validation (gamma or EO, SAL 1e-6), bacterial endotoxin, packaging validation and accelerated-aging shelf life",125,185,230,350,335,515,False,False,False
 I1-interbody-cage,I1-T15,part,G4,"MR safety of the worst-case cage: displacement force, torque, RF heating, image artifact (MR Conditional labeling)",125,155,230,290,335,425,False,False,False
-I1-interbody-cage,I1-T16,part,G5,"510(k) submission and FDA review (product code MAX, 21 CFR 888.3080)",215,305,410,590,605,875,True,True,True
+I1-interbody-cage,I1-T16,part,G5,"510(k) submission and FDA review (product code MAX, 21 CFR 888.3080)",215,327,410,601,605,875,True,True,True
 E2-cooled-vane,E2-M01,material,G1,"Powder lot acceptance for the candidate gamma-prime alloy: chemistry including the crack-sensitive minor elements (C, B, Zr, Si), O, N, S; size and flow (3 lots)",0,10,0,20,0,30,True,True,True
 E2-cooled-vane,E2-P01,process,G2,Crack-susceptibility screening: printed cubes over composition and scan-strategy variants; crack density by metallography (go: crack-free at the target gamma-prime fraction),10,30,20,60,30,90,True,True,True
 E2-cooled-vane,E2-P02,process,G2,Machine qualification on a production LPBF machine,30,50,60,100,90,150,True,True,True
@@ -115,8 +115,8 @@ I3-patient-specific,I3-T03,part,G4,Static four-point bending of the worst-case p
 I3-patient-specific,I3-T04,part,G4,Bending fatigue of the worst-case plate against the predicate (ASTM F382),138,158,252,292,365,425,False,False,False
 I3-patient-specific,I3-T05,part,G4,"Biological evaluation (ISO 10993): cytotoxicity, chemical analysis, sensitization, irritation, material characterization (the K163579 battery)",125,185,225,345,325,505,True,True,True
 I3-patient-specific,I3-T06,part,G4,MR safety of the worst-case plate,125,155,225,285,325,415,False,False,False
-I3-patient-specific,I3-T07,part,G5,"510(k) for the patient-specific system (product code JEY, 21 CFR 872.4760)",185,275,345,525,505,775,True,True,True
-I3-patient-specific,I3-T08,part,G5,"Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, device history record",275,280,525,535,775,790,True,True,True
+I3-patient-specific,I3-T07,part,G5,"510(k) for the patient-specific system (product code JEY, 21 CFR 872.4760)",185,297,345,536,505,775,True,True,True
+I3-patient-specific,I3-T08,part,G5,"Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, device history record",297,302,536,546,775,790,True,True,True
 N1-debris-filter,N1-M01,material,G1,"Powder lot acceptance, IN718 with the fuel vendor's cobalt limit: chemistry including Co, O, N; size and flow (3 lots)",0,10,0,20,0,30,True,True,True
 N1-debris-filter,N1-P01,process,G2,"Supplier qualification under the fuel vendor's 10 CFR 50 Appendix B program, with machine qualification",10,70,20,140,30,210,True,True,True
 N1-debris-filter,N1-P02,process,G2,"Strut-scale process window: strut and mesh coupons at 0.3-1.0 mm in 316L (FT-1), then 718; go when strut diameter is within about 10 % of nominal",10,40,20,80,30,120,False,False,False
@@ -128,7 +128,7 @@ N1-debris-filter,N1-M04,material,G3,Autoclave corrosion in simulated PWR primary
 N1-debris-filter,N1-M05,material,G3,"Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C",105,470,210,842,315,1215,True,True,True
 N1-debris-filter,N1-M06,material,G3,"Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate)",105,125,210,242,315,360,False,False,False
 N1-debris-filter,N1-M07,material,G3,High-cycle fatigue of mesh struts (flow-induced vibration),105,135,210,270,315,405,False,False,False
-N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co (1 per build)",105,115,210,228,315,340,False,False,False
+N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co against the 0.10 wt % planning limit (1 per build)",105,115,210,228,315,340,False,False,False
 N1-debris-filter,N1-M09,material,G3,"Density, porosity and microstructure",105,115,210,228,315,340,False,False,False
 N1-debris-filter,N1-T01,part,G4,Build test nozzles: 3 full bottom nozzles plus filter strips,125,145,242,282,360,420,False,False,False
 N1-debris-filter,N1-T02,part,G4,"CT and dimensional inspection of each nozzle: strut diameters within about 10 %, mesh openings",145,155,282,302,420,450,False,False,False

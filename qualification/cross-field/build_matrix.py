@@ -263,13 +263,15 @@ SOURCES = {
     "NUC-AMBN": ("Nuclear fission field file, reconstruction of the Westinghouse AMBN (sources S1-S11)", F_NUC + "westinghouse-am-bottom-nozzle-ambn-farley/RECONSTRUCTION.md"),
     # ---- energy ----
     "STUTTGART-INJ": ("AM enabled injection systems for enhanced fuel flexibility, E3S Web of Conferences 663, 01012 (2025): 19 micro-tubes of 0.8/0.4 mm with 342 holes of 250 um, IN718 on a TruPrint 1000 (75 W, 1,000 mm/s, 20 um layers, 30 um spot), rig-tested on 80 % H2 / 20 % CH4 at an equivalence ratio of 0.55", "https://doi.org/10.1051/e3sconf/202566301012"),
-    "NAVROTSKY-2025": ("Navrotsky et al., Gas turbines performance improvement enabled by additive manufacturing, E3S Web of Conferences 663, 01011 (2025): printed SGT-700 burner at E.ON's Philippsthal plant from 2017, more than 8,000 h; 13 machined parts and 18 welds replaced by one", "https://doi.org/10.1051/e3sconf/202566301011"),
+    "SIEMENS-E3S-2025": ("Gas turbines performance improvement enabled by additive manufacturing, E3S Web of Conferences 663, 01011 (2025): printed SGT-700 burner at E.ON's Philippsthal plant from 2017, more than 8,000 h; 13 machined parts and 18 welds replaced by one", "https://doi.org/10.1051/e3sconf/202566301011"),
     "SIEMENS-VANE": ("Development and validation under engine operation environment of additively manufactured hot turbine components, ASME GT2023-103771: SGT-800 vane 1 on an EOS M400-4, quality checks by hot-air thermography, water flow test and metallurgical cut-up, full-load engine test with thermocouples and thermo-crystals, more than 20 % cooling-air saving", "https://doi.org/10.1115/gt2023-103771"),
     "PSM-ABD900": ("Options for improving performance of additively manufactured nickel-base superalloys for gas turbine applications, ASME GT2023-102648: super-solvus heat treatment tripled LPBF ABD-900AM creep-rupture life", "https://doi.org/10.1115/gt2023-102648"),
     "PSM-CCJ": ("Special Closed Sessions: PSM (Combined Cycle Journal): GTOP7 row-1 ABD-900AM vanes, more than 25,000 h on two SGT6-5000F units, planned life about 32,000 h", "https://www.ccj-online.com/ccj-65/special-closed-sessions-psm/"),
     "HYFLEX-CORDIS": ("Gas turbine runs with 100% green hydrogen: a world first (CORDIS, EU HYFLEXPOWER project)", "https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first"),
     "HYFLEX-GTW": ("HYFLEXPOWER project demonstrates 100% hydrogen (Gas Turbine World, March 2024, reprinted by Siemens Energy): high-pressure single-burner rig at Ludwigsfelde, SGT-400 test engine at Lincoln, two engine tests on site", "https://assets.siemens-energy.com/dam/6852a745-ba3a-4d52-933d-b19400657d20/HYFLEXPOWER-Article-from-GTW-pdf_Original%20file.pdf"),
     "HYFLEX-SW": ("Siemens Energy digital thread case study (HYFLEXPOWER burner): about 1,000 simulated design iterations, 26 burner variants made and rig-tested", "https://resources.sw.siemens.com/hu-HU/case-study-siemens-energy-digital-thread/"),
+    "SIEMENS-JGPPS-2018": ("Streamlined frameworks for advancing metal based additive manufacturing technologies, Journal of the Global Power and Propulsion Society 2 (2018) (Siemens): AM material data generation 'may take anywhere from several months to multiple years' and costs 'several hundred thousand euros up to 1.5 million EUR'; AM cut the development time of new vane cooling concepts by more than 75 %", "https://doi.org/10.22261/jgpps.qjls4l"),
+    "EPRI-ABD900-2024": ("Acceleration of material acceptance and industry adoption of an additively manufactured nickel-base superalloy, AM-EPRI 2024 proceedings (ASM International): a creep study of ABD-900AM with more than 67,000 h of creep data", "https://doi.org/10.31399/asm.cp.am-epri-2024p0074"),
     "UTAH-CREEP": ("Measuring creep in materials under extreme conditions (University of Utah, April 2025): a Psylotech micro test system for accelerated surrogate creep tests, -100 to 1,600 C", "https://attheu.utah.edu/science-technology/measuring-creep-in-materials-under-extreme-conditions/"),
     "ASTM-F3055": ("ASTM F3055, Standard Specification for Additive Manufacturing Nickel Alloy (UNS N07718) with Powder Bed Fusion: chemistry, heat-treated conditions, minimum tensile properties", "https://store.astm.org/f3055-14a.html"),
     "NASA-SAA-ASCR": ("NASA Glenn reimbursable Space Act Agreement SAA3-1675 (2020): full-annular combustor test in the Advanced Subsonic Combustion Rig, $900,336 (later $1,370,473)", "https://www.nasa.gov/saa/domestic/32093_SAA3-1675.pdf"),
@@ -294,8 +296,10 @@ SOURCES = {
     "ASTM-F2077": ("ASTM F2077-24, Standard Test Methods for Intervertebral Body Fusion Devices (static and dynamic axial compression, compression-shear and torsion; runout 5,000,000 cycles)", "https://store.astm.org/f2077-24.html"),
     "ASTM-F382": ("ASTM F382, Standard Specification and Test Method for Metallic Bone Plates (four-point bending, bending fatigue)", "https://store.astm.org/f0382-17.html"),
     "ASTM-F3456": ("ASTM F3456, Standard Guide for Powder Reuse Schema in Powder Bed Fusion Processes for Medical Applications for Additive Manufacturing Feedstock", "https://store.astm.org/f3456-22.html"),
-    "DERIMOW-2021": ("Derimow et al., Sintered powder oxidation variation as a function of build height for titanium alloy produced by electron beam powder-bed fusion, Additive Manufacturing Letters (2021, NIST): states F3001-14's 0.13 wt % oxygen maximum", "https://doi.org/10.1016/j.addlet.2021.100023"),
+    "NIST-ADDLET-2021": ("Sintered powder oxidation variation as a function of build height for titanium alloy produced by electron beam powder-bed fusion, Additive Manufacturing Letters (2021, NIST): states F3001-14's 0.13 wt % oxygen maximum", "https://doi.org/10.1016/j.addlet.2021.100023"),
     "MED-METHODS": ("Medical device test methods named in the row: ASTM F1854, F1044, F1147, F1160, F2129, F1877, F1839, F2267, F2052, F2213, F2182, F2119, F1980, F88, F1929, F3127, D4169; ISO 10993-1/-5/-10/-11/-17/-18/-23, ISO 11135, 11137, 17665-1, 11607, 13314, 19227, 13485; USP <85>", "https://www.astm.org/products-services/standards-and-publications/standards/medical-device-and-implant-standards.html"),
+    "FDA-MDUFA5": ("MDUFA V commitment letter (FDA, 2022): average 510(k) Total Time to Decision goals of 128 calendar days for FY2023 receipts, 124 for FY2024 and 112 for FY2025-FY2027", "https://www.fda.gov/media/158308/download"),
+    "HARKIN-2022": ("Powder reuse in laser-based powder bed fusion of Ti6Al4V: changes in mechanical properties during a powder top-up regime, Materials 15, 2238 (2022): powder oxygen rose from 0.099 to 0.126 wt % over a nine-cycle top-up regime and reached 0.130 wt % at cycle 8", "https://doi.org/10.3390/ma15062238"),
     "NAMSA-BIOCOMP": ("NAMSA, Biocompatibility at half the cost: how a strategic BEP and ISO 10993-1:2025 make it possible (2025): full panel $150,000-500,000 per device plus 3-18 months (vendor estimate)", "https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/"),
     # ---- nuclear ----
     "10CFR50-APPB": ("10 CFR Part 50 Appendix B, Quality Assurance Criteria for Nuclear Power Plants and Fuel Reprocessing Plants", "https://www.nrc.gov/reading-rm/doc-collections/cfr/part050/part050-appb.html"),
@@ -305,9 +309,12 @@ SOURCES = {
     "WEC-ML23324A243": ("Westinghouse, Additive Manufacturing at Westinghouse (NRC AMT workshop, Oct 2023, ADAMS ML23324A243): EOS M 290 for 718 and 316L; thimble plugging device installed at Byron 1 in March 2020", "https://www.nrc.gov/docs/ML2332/ML23324A243.pdf"),
     "WEC-AMBN": ("Westinghouse, Additively Manufactured Bottom Nozzle (AMBN) flysheet v4 (2025): Alloy 718, debris resistance 65 % to 96 %, particles 13 times smaller at the same pressure drop, 8 LUAs at two US utilities, PIE fall 2025, 10 CFR 50.59, region-reload readiness 2028", "https://westinghousenuclear.com/media/va3jxssb/ambn-flysheet_v4.pdf"),
     "VTT-2020": ("VTT-R-00184-20, literature review of impurities in nuclear fuel and structural materials (VTT, 2020): cobalt 4,694-10,000 ppm in the Inconel 718 its sources describe", "https://sarjaweb.vtt.fi/julkaisut/muut/2020/VTT-R-00184-20.pdf"),
+    "EPRI-NP-2681": ("EPRI NP-2681, Evaluation of cobalt sources in Westinghouse-designed three- and four-loop plants (1982), Table B-5: fuel-assembly Inconel 718 spring sets and top and bottom grids specified at 0.10 wt % cobalt (actual 0.04 %); the 304 stainless top and bottom nozzles at 0.12 % (actual 0.09 %)", "https://www.osti.gov/biblio/6736593"),
     "IAEA-NF-T-2.5": ("IAEA Nuclear Energy Series NF-T-2.5, Review of Fuel Failures in Water Cooled Reactors (2006-2015) (2019): debris fretting shares of PWR and BWR failures", "https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf"),
     "ORNL-TM-2025-4179": ("ORNL/TM-2025/4179, Additively Manufactured Pressure Limiting Irradiation Capsule for the High Flux Isotope Reactor (Sep 2025): burst tests at 20 C with water and a manual 10,000 psi pump; 48 full-length capsules; burst 5,270 +- 120 psi monolithic and 4,764 +- 36 psi welded; capsule yield about 6,250-6,500 psi; XCT on a ZEISS METROTOM 800; EB-welded caps; revised Experiment Authorization Bases Document under NQA-1; 20 capsule sets printed in 17 h", "https://www.osti.gov/biblio/3002136"),
     "ORNL-TM-2025-3953": ("ORNL/TM-2025/3953, Qualification of an Additively Manufactured Irradiation Capsule for the High Flux Isotope Reactor (Jul 2025)", "https://www.osti.gov/biblio/2588255"),
+    "ORNL-TM-2026-4484": ("ORNL/TM-2026/4484, AMMT Round Robin 316H HFIR Irradiation Test Matrix and Readiness for Insertion (Apr 2026): capsules assembled under procedure NFDS-PRO-04 (safety-critical dimensions inspected by qualified inspectors, electron-beam weld of one end, leak check, backfill and TIG weld in a glovebox, weld NDE, irradiation safety review against HFIR-approved calculations, review by HFIR quality assurance, safety and operations); 3 of 8 capsules failed the initial leak test and were rebuilt", "https://doi.org/10.2172/3362854"),
+    "ANL-AMMT-028": ("ANL-AMMT-028, Draft ASME Code Case to qualify L-PBF 316H material for Section III, Division 5 applications (Sep 2026): data from 3 sites, 3 machine types and 5 powder lots (over 120 tension, 90 creep and 70 cyclic tests); service below 649 C and design life below 100,000 h; at least 15 tension tests per test temperature in process qualification and 15 at each of 2 temperatures in component qualification; 5 witness samples per production build (2 tension, 2 creep-fatigue, 1 chemistry); 'ASME typically requires 20,000 hour creep testing to justify a 100,000 hour design life'", "https://www.osti.gov/biblio/3729583"),
     "ORNL-TM-2018-897": ("ORNL/TM-2018/897, Destructive Testing of HFIR Irradiation Rabbit Capsules to Establish Containment Safety Limitations (2018): aluminum rabbits burst at 4,300-5,600 psi", "https://doi.org/10.2172/1479754"),
     "ORNL-NEWS-2025": ("3D-printed steel capsules endure nuclear reactor testing (ORNL, 18 Jul 2025): two printed capsules through a month-long HFIR irradiation; 40 capsules on one build plate", "https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing"),
     "ORNL-4WAYS": ("Four ways 3D-printing innovations are fueling the future of nuclear energy (ORNL, 23 Jul 2025): 316H capsules sealed and pressure tested to 6,000 psi before HFIR insertion", "https://www.ornl.gov/news/four-ways-3d-printing-innovations-are-fueling-future-nuclear-energy/"),
@@ -507,7 +514,7 @@ add(P, "E1-T08", "part", "test", "G5", 8, "Engine validation: printed burners in
     source="HYFLEX-GTW", notes="The engine run itself is the OEM's program and is not priced (README, Engine and field tests).")
 add(P, "E1-T10", "part", "test", "G5", 9, "Field validation: lead burner set in a customer engine; borescope at intervals and removal inspection after about 8,000 equivalent operating hours",
     "OEM field-validation plan", 1, "engine set", route="lead-set field validation", rate="R-FIELD", days=(365, 730), where="outside",
-    lab="OEM and plant owner", deps="E1-T08", source="NAVROTSKY-2025",
+    lab="OEM and plant owner", deps="E1-T08", source="SIEMENS-E3S-2025",
     notes="Siemens Energy ran its printed SGT-700 burner at E.ON's Philippsthal plant for more than 8,000 h from 2017. Days: 8,000-16,000 h at about 8,000 h a year of baseload (estimate).")
 add(P, "E1-T11", "part", "review", "G5", "", "OEM release: design and material spec sign-off, quality plan, first article inspection, hydrogen-blend rating",
     "OEM engineering release", 1, "package", route="release", rate="R-REVIEW", days=(30, 90), where="outside",
@@ -525,7 +532,7 @@ add(P, "I1-M01", "material", "test", "G1", "", "Powder lot acceptance, Ti-6Al-4V
     "ASTM F3001 (chemistry); ISO/ASTM 52907; ASTM E1409 (O/N), E1447 (H); ASTM B822, B213, B212", 3, "powder lot",
     route="spec acceptance", rate="R-POWDER", days=(10, 30), where="BYU+outside",
     lab="BYU: SEM morphology, ICP-MS, SEM image size distribution; outside: O/N/H, laser-diffraction size, Hall flow",
-    source="ASTM-F3001; DERIMOW-2021; ASTM-F42; ASTM-METHODS; BYU-EQUIP",
+    source="ASTM-F3001; NIST-ADDLET-2021; ASTM-F42; ASTM-METHODS; BYU-EQUIP",
     notes="The implants file says titanium atomizing at BYU is to be confirmed, so I1 and I3 start on commercial ELI powder (ANCHORS_NEXT.md).")
 add(P, "I1-P01", "process", "process", "G2", "", "Process validation of the LPBF line (IQ/OQ/PQ) with machine qualification",
     "21 CFR 820; ISO 13485:2016 7.5.6; ISO/ASTM 52941; FDA AM guidance", 1, "package", route="process validation",
@@ -539,8 +546,8 @@ add(P, "I1-P03", "process", "test", "G2", "", "Powder reuse limit: O, N and H of
     route="powder reuse limit", cost=(4950, 14850),
     method="estimate: 33 inert-gas-fusion analyses at $150-450 each (Texas A&M MCF analyzer and staff hours, as in R-CHEM's basis); BYU adds size and SEM of the reused powder",
     days=(60, 150), where="BYU+outside", lab=f"outside O/N/H lab; {BYU_MET} for powder size and shape", deps="I1-P01",
-    source="ASTM-F3001; ASTM-F3456; DERIMOW-2021; FDA-AM; RATES",
-    notes="ANCHORS_NEXT.md asks the twin to track oxygen pickup with reuse against F3001's 0.13 wt %. The days run with the build campaign, since each reuse cycle is a build.")
+    source="ASTM-F3001; ASTM-F3456; NIST-ADDLET-2021; HARKIN-2022; FDA-AM; RATES",
+    notes="ANCHORS_NEXT.md asks the twin to track oxygen pickup with reuse against F3001's 0.13 wt %. In one published LPBF top-up regime, powder oxygen rose from 0.099 to 0.126 wt % over nine cycles and touched 0.130 wt % at cycle 8 (Materials, 2022), so the limit can bind within ten reuses. ASTM F3456 gives the vocabulary for describing the reuse schema to FDA. The days run with the build campaign, since each reuse cycle is a build.")
 add(P, "I1-P04", "process", "process", "G2", "", "Heat treatment (stress relief or HIP) and surface treatment of the lattice; alpha-case check",
     "ASTM F3001; ASTM F3301", 3, "furnace or HIP run", route="process validation", rate="R-HIP", days=(15, 45), where="BYU+outside",
     lab=f"{BYU_FURN} for development; HIP vendor for the record", deps="I1-P02", source="ASTM-F3001; ASTM-F42; BYU-EQUIP")
@@ -623,10 +630,10 @@ add(P, "I1-T15", "part", "test", "G4", "", "MR safety of the worst-case cage: di
     lab="MR safety test lab", deps="I1-T01", source="FDA-MR; MED-METHODS")
 add(P, "I1-T16", "part", "review", "G5", "", "510(k) submission and FDA review (product code MAX, 21 CFR 888.3080)",
     "21 CFR 807 Subpart E; 21 CFR 888.3080; FDA 2007 cage guidance; FDA AM guidance", 1, "submission", route="510(k)",
-    rate="R-FDA", days=(90, 270), where="outside", lab="sponsor regulatory affairs; FDA CDRH",
+    rate="R-FDA", days=(112, 270), where="outside", lab="sponsor regulatory affairs; FDA CDRH",
     deps="I1-T06; I1-T07; I1-T08; I1-T09; I1-T10; I1-T11; I1-T12; I1-T13; I1-T14; I1-T15; I1-M03; I1-M04; I1-M05; I1-M06; I1-M07; I1-M08; I1-M09",
-    source="FDA-FEES; 21CFR888.3080; FDA-IBFD; FDA-AM",
-    notes="Days: FDA's review goal is a decision within 90 FDA days; requests for more information stop that clock and add calendar time (estimate).")
+    source="FDA-FEES; FDA-MDUFA5; 21CFR888.3080; FDA-IBFD; FDA-AM",
+    notes="Days: MDUFA V's goal for the average Total Time to Decision (FDA and sponsor time together) is 112 calendar days for 510(k)s received in FY2025-FY2027 (low case); the high case allows for a long hold on a request for additional information (estimate).")
 
 # =============================================================================================
 # E2-cooled-vane: cooled first-stage vanes; stand-in: Siemens SGT-800 vane 1 (printed gamma-prime nickel
@@ -671,12 +678,12 @@ add(P, "E2-M04", "material", "test", "G3", "", "Creep rupture, short term (to ab
     source="ASTM-METHODS; UTAH-CREEP; PSM-ABD900")
 add(P, "E2-M05", "material", "test", "G3", "", "Creep rupture, intermediate (3,000-10,000 h): provisional Larson-Miller curve with running tests treated as right-censored",
     "ASTM E139; Larson-Miller parameter fit with censored data", 12, "specimen", route="provisional design curve", rate="R-CREEP-MID",
-    days=(150, 450), where="outside", lab=CREEP_LABS, deps="E2-P04", source="ASTM-METHODS; PSM-ABD900",
+    days=(150, 450), where="outside", lab=CREEP_LABS, deps="E2-P04", source="ASTM-METHODS; PSM-ABD900; EPRI-ABD900-2024; ANL-AMMT-028",
     notes="Release can rest on this provisional curve while the long tests (E2-M06) run; README, 'E2's rupture tests while they run'.")
 add(P, "E2-M06", "material", "test", "G5", "", "Creep rupture, long term (10,000-30,000 h): 3 lots x 3 stresses, running past release; each failure or runout updates the design curve",
     "ASTM E139", 9, "specimen", route="confirmation of the design curve", rate="R-CREEP-LONG", days=(420, 1250), where="outside",
-    lab=CREEP_LABS, deps="E2-P04", source="ASTM-METHODS; PSM-CCJ",
-    notes="10,000-30,000 h is 14-42 months. PSM's printed row-1 vanes had more than 25,000 h in service against a planned life of about 32,000 h, so service data and rupture data accrue together.")
+    lab=CREEP_LABS, deps="E2-P04", source="ASTM-METHODS; PSM-CCJ; ANL-AMMT-028",
+    notes="10,000-30,000 h is 14-42 months. ASME typically asks for 20,000 h tests to justify a 100,000 h design life (ANL-AMMT-028), a factor of 5. PSM's printed row-1 vanes had more than 25,000 h in service against a planned life of about 32,000 h, so service data and rupture data accrue together.")
 nA, nB, nR = fatigue_counts(2)
 add(P, "E2-M07", "material", "test", "G3", "", "Strain-controlled low-cycle fatigue at the vane's wall temperatures, XY and Z", "ASTM E606; ASTM E739",
     24, "specimen", nA, nB, nR, "design curves (E739 design level)", rate="R-LCF", days=(40, 100), where="outside", lab=OUT_LAB,
@@ -753,11 +760,11 @@ add(P, "N2-P03", "process", "process", "G2", "", "Heat treatment as the safety b
 add(P, "N2-P04", "process", "test", "G2", "", "Weld procedure qualification for the end caps (electron beam) and the seal weld after backfill, with sections and leak checks",
     "experimenter's welding procedure", 1, "program", route="experiment safety basis", rate="R-WELDQ", days=(20, 60), where="outside",
     lab="the experimenter's weld shop (ORNL electron-beam welded the caps and sealed the backfill hole with a tungsten arc weld)", deps="N2-P03",
-    source="ORNL-TM-2025-4179")
-add(P, "N2-M02", "material", "test", "G3", "", "Room-temperature tensile of witness bars from each build", "ASTM E8/E8M", 6, "specimen", 30, 30, 6,
+    source="ORNL-TM-2025-4179; ORNL-TM-2026-4484")
+add(P, "N2-M02", "material", "test", "G3", "", "Room-temperature tensile of witness bars from each build", "ASTM E8/E8M", 6, "specimen", 60, 30, 6,
     "experiment safety basis (316L minimums credited)", rate="R-TEN", days=(15, 40), where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}",
-    deps="N2-P03", source="ORNL-TM-2025-4179; BYU-EQUIP",
-    notes="HFIR's revised authorization basis credits 316L's lower minimum strength for both alloys (ORNL/TM-2025/4179). The A and B columns show the draft code case's scale, not this route's.")
+    deps="N2-P03", source="ORNL-TM-2025-4179; ANL-AMMT-028; BYU-EQUIP",
+    notes="HFIR's revised authorization basis credits 316L's lower minimum strength for both alloys (ORNL/TM-2025/4179). For comparison, the A column holds the draft Division 5 code case's process qualification (at least 15 tension tests at each of 4 temperatures: 60) and the B column its component qualification (15 at each of 2 temperatures: 30) (ANL-AMMT-028); a capsule does not need the code case.")
 add(P, "N2-M03", "material", "test", "G3", "", "Tensile at the irradiation temperature, witness bars", "ASTM E21", 6, "specimen", 30, 30, 6,
     "experiment safety basis", rate="R-TEN-ET", days=(20, 45), where="outside", lab=OUT_LAB, deps="N2-P03", source="ASTM-METHODS")
 add(P, "N2-M04", "material", "test", "G3", "", "Density, porosity (CT of thin-wall coupons) and microstructure", "ASTM B311; ASTM E1245; ASTM E1570",
@@ -788,7 +795,8 @@ add(P, "N2-T05", "part", "test", "G4", 4, "Hydrostatic pressure test of the weld
     lab="the experimenter, or BYU's bench rig under the experimenter's NQA-1 plan", deps="N2-T04", source="ORNL-4WAYS; ORNL-TM-2025-4179")
 add(P, "N2-T06", "part", "test", "G4", 5, "Helium leak test of each sealed capsule", "ASTM E499; experimenter's procedure", 6, "capsule",
     route="every insertion capsule", rate="R-LEAK", days=(3, 10), where="outside", lab="the experimenter's leak detector or a leak-test service",
-    deps="N2-T05", source="ASTM-METHODS")
+    deps="N2-T05", source="ASTM-METHODS; ORNL-TM-2026-4484",
+    notes="In ORNL's 2026 round robin, 3 of 8 welded capsules failed the initial leak test and were cut open and rebuilt (one failed again), so the plan builds spares (N2-T01 makes 20 sets for 6 insertions).")
 add(P, "N2-T07", "part", "analysis", "G4", "", "Thermal and pressure analysis for the irradiation position: heat generation, gas gap, temperatures, internal pressure",
     "experimenter's design calculation", 1, "analysis", route="experiment safety basis", cost=(10000, 40000),
     method="estimate: 60-200 engineering hours at $150-200/h", days=(20, 60), where="BYU+outside",
@@ -797,7 +805,8 @@ add(P, "N2-T07", "part", "analysis", "G4", "", "Thermal and pressure analysis fo
 add(P, "N2-T08", "part", "review", "G5", "", "Experiment authorization: approved drawings, revised Experiment Authorization Bases Document, reactor safety review, NQA-1 records",
     "HFIR experiment safety basis; ASME NQA-1", 1, "package", route="experiment safety basis", cost=(20000, 100000),
     method="estimate: 150-500 h of experimenter engineering and QA at $150-200/h", days=(30, 120), where="outside",
-    lab="HFIR (ORNL), or ATR (INL) for an ATR experiment", deps="N2-T06; N2-T07; N2-P01", source="ORNL-TM-2025-4179; HFIR; NQA-1")
+    lab="HFIR (ORNL), or ATR (INL) for an ATR experiment", deps="N2-T06; N2-T07; N2-P01", source="ORNL-TM-2025-4179; ORNL-TM-2026-4484; HFIR; NQA-1",
+    notes="The routine review compares each capsule's materials, mass, heat load and stored energy with HFIR-approved safety calculations and goes to HFIR quality assurance, safety and operations (ORNL/TM-2026/4484); a new printed pressure boundary also needed revised drawings and a revised authorization basis (ORNL/TM-2025/4179).")
 add(P, "N2-T09", "part", "test", "G5", 6, "First irradiation: two capsules for one HFIR cycle (about 1 dpa)", "HFIR experiment authorization",
     2, "capsule", route="first insertion", rate="R-IRR", days=(60, 240), where="outside",
     lab="ORNL HFIR through NSUF (rapid turnaround experiments) or a DOE program", deps="N2-T08",
@@ -874,9 +883,9 @@ add(P, "I3-T05", "part", "test", "G4", "", "Biological evaluation (ISO 10993): c
 add(P, "I3-T06", "part", "test", "G4", "", "MR safety of the worst-case plate", "ASTM F2052, F2213, F2182, F2119; FDA MR guidance", 1, "program",
     route="510(k)", rate="R-MRI", days=(30, 90), where="outside", lab="MR safety test lab", deps="I3-T01", source="FDA-MR; MED-METHODS")
 add(P, "I3-T07", "part", "review", "G5", "", "510(k) for the patient-specific system (product code JEY, 21 CFR 872.4760)",
-    "21 CFR 807 Subpart E; 21 CFR 872.4760; FDA AM guidance", 1, "submission", route="510(k)", rate="R-FDA", days=(90, 270),
+    "21 CFR 807 Subpart E; 21 CFR 872.4760; FDA AM guidance", 1, "submission", route="510(k)", rate="R-FDA", days=(112, 270),
     where="outside", lab="sponsor regulatory affairs; FDA CDRH", deps="I3-T04; I3-T05; I3-T06; I3-P05; I3-M03; I3-M04; I3-M05",
-    source="FDA-FEES; 21CFR872.4760; FDA-K163579; FDA-AM",
+    source="FDA-FEES; FDA-MDUFA5; 21CFR872.4760; FDA-K163579; FDA-AM",
     notes="Days: as I1-T16. The HDE route is the alternative for a device with no predicate (README).")
 add(P, "I3-T08", "part", "inspection", "G5", 4, "Per-patient release, each patient a lot of one: envelope check of the planned design, surgeon sign-off, build with witness coupons, 3D scan against the plan, visual, cleaning check, marking, device history record",
     "FDA AM guidance (patient-matched devices); 21 CFR 820 (device history record)", 1, "device", route="every patient", cost=(800, 4000),
@@ -896,8 +905,8 @@ P = "N1-debris-filter"
 add(P, "N1-M01", "material", "test", "G1", "", "Powder lot acceptance, IN718 with the fuel vendor's cobalt limit: chemistry including Co, O, N; size and flow (3 lots)",
     "ASTM F3055 chemistry; ASTM B637 (Co 1.0 % max) with the vendor's supplementary cobalt limit; ISO/ASTM 52907; ASTM E1019", 3, "powder lot",
     route="fuel vendor material spec", rate="R-POWDER", days=(10, 30), where="BYU+outside",
-    lab="BYU atomizer (low-cobalt lots); BYU ICP-MS measures Co; outside O/N and size", source="ASTM-F3055; ASTM-B637; VTT-2020; NUC-ANCHORS; BYU-EQUIP",
-    notes="No public source gives a fuel vendor's cobalt limit for printed 718 (README, 'Cobalt'). VTT's 2020 review found 0.47-1.0 wt % Co in the 718 its sources describe.")
+    lab="BYU atomizer (low-cobalt lots); BYU ICP-MS measures Co; outside O/N and size", source="ASTM-F3055; ASTM-B637; EPRI-NP-2681; VTT-2020; NUC-ANCHORS; BYU-EQUIP",
+    notes="Planning limit 0.10 wt % Co: Westinghouse bought its fuel-assembly Inconel 718 (grids, spring sets) to 0.10 % cobalt, actual 0.04 %, in 1982 (EPRI NP-2681, Table B-5), against 1.0 % maximum for commercial 718 (ASTM B637); VTT's 2020 review found 0.47-1.0 % in the 718 its sources describe. No public source gives a vendor's limit for a printed nozzle today (README, 'Cobalt').")
 add(P, "N1-P01", "process", "review", "G2", "", "Supplier qualification under the fuel vendor's 10 CFR 50 Appendix B program, with machine qualification",
     "10 CFR 50 Appendix B; ASME NQA-1; ISO/ASTM 52941", 1, "program", route="fuel vendor QA", cost=(30000, 120000),
     method="estimate: supplier audit and qualification (R-NQA1, $20,000-100,000) plus machine qualification (as E1-P01, judgment)",
@@ -936,8 +945,8 @@ add(P, "N1-M06", "material", "test", "G3", "", "Strut and mesh mechanics: strut 
 add(P, "N1-M07", "material", "test", "G3", "", "High-cycle fatigue of mesh struts (flow-induced vibration)", "ASTM E466 (by analogy)", 12, "specimen",
     24, 12, 6, "strut-scale data set", rate="R-HCF", days=(30, 90), where="BYU+outside", lab=f"{BYU_FRAMES}", deps="N1-P04",
     source="ASTM-E739; BYU-EQUIP")
-add(P, "N1-M08", "material", "test", "G3", "", "Chemistry of printed material, including Co (1 per build)", "fuel vendor spec; ICP; ASTM E1019", 3, "sample",
-    route="spec acceptance", rate="R-CHEM", days=(10, 25), where="BYU+outside", lab=BYU_CHEM, deps="N1-P04", source="VTT-2020; BYU-EQUIP")
+add(P, "N1-M08", "material", "test", "G3", "", "Chemistry of printed material, including Co against the 0.10 wt % planning limit (1 per build)", "fuel vendor spec; ICP; ASTM E1019", 3, "sample",
+    route="spec acceptance", rate="R-CHEM", days=(10, 25), where="BYU+outside", lab=BYU_CHEM, deps="N1-P04", source="EPRI-NP-2681; VTT-2020; BYU-EQUIP")
 add(P, "N1-M09", "material", "test", "G3", "", "Density, porosity and microstructure", "ASTM B311; ASTM E1245", 6, "specimen", route="process control",
     rate="R-MET", days=(10, 25), where="BYU", lab=BYU_MET, deps="N1-P04", source="WEC-ML20344A013; BYU-EQUIP")
 add(P, "N1-T01", "part", "build", "G4", "", "Build test nozzles: 3 full bottom nozzles plus filter strips", "fuel vendor process spec", 2, "build",
