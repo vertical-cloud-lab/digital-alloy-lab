@@ -788,8 +788,9 @@ None of the three fields asks for A- or B-basis values for these parts.
   - The rates added for this wave are mostly labeled estimates, because medical, nuclear and turbine test labs rarely
     publish prices.
   - The exceptions: FDA's FY2027 510(k) fee, NAMSA's published range for a biocompatibility panel ($150,000-500,000
-    for a full panel, [NAMSA](https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/)),
-    and the NASA Glenn combustor-rig agreement, which anchors the high-pressure rig.
+    for a full panel, a vendor estimate,
+    [NAMSA](https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/); see Limits), and
+    the NASA Glenn combustor-rig agreement, which anchors the high-pressure rig.
 - **BYU and outside.** For `BYU+outside` rows the low cost is BYU's (internal rates, student labor), and the high cost
   is an accredited lab's.
 - **Rows priced as a whole.** Process validation, the envelope software, NQA-1 records, loop campaigns, rig campaigns
@@ -807,7 +808,7 @@ None of the three fields asks for A- or B-basis values for these parts.
 | Program | Published cost or time | How the matrix compares | Source |
 |---|---|---|---|
 | Siemens: generating material data for an AM alloy | "several months to multiple years", "several hundred thousand euros up to 1.5 million EUR" | `E2`'s material and process rows come to about $770k mid case and `E1`'s to about $340k (material rows alone: $660k and $210k), so both sit inside that range, `E1` near its low end | [J. Global Power Propuls. Soc., 2018](https://doi.org/10.22261/jgpps.qjls4l) |
-| A full ISO 10993 panel for a device | $150,000-500,000 and 3-18 months | `I1` and `I3` price $40,000-200,000, the reduced battery a titanium alloy with implant history usually needs | [NAMSA](https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/) |
+| A full ISO 10993 panel for a device | $150,000-500,000 and 3-18 months (vendor estimate) | `I1` and `I3` price $40,000-200,000, the reduced battery a titanium alloy with implant history usually needs | [NAMSA](https://namsa.com/resources/blog/biocompatibility-cost-strategic-bep-iso-1099312025/) |
 | FDA 510(k) fee, FY2027 | $28,653 ($7,163 small business) | Inside R-FDA | [Federal Register 2026-15335](https://www.federalregister.gov/documents/2026/07/30/2026-15335/medical-device-user-fee-rates-for-fiscal-year-2027) |
 | NASA Glenn full-annular combustor rig campaign | $900,336, later $1,370,473 | The high end of `E1`'s high-pressure rig | [SAA3-1675](https://www.nasa.gov/saa/domestic/32093_SAA3-1675.pdf) |
 | ORNL's printed capsules | 20 capsule sets printed in 17 h; 48 full-length capsules for the out-of-pile tests; two capsules through a month-long HFIR irradiation | `N2` builds 20 sets in one build (N2-T01) and irradiates two capsules (N2-T09) | [ORNL/TM-2025/4179](https://www.osti.gov/biblio/3002136), [ORNL, July 2025](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing) |
@@ -879,6 +880,12 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - A per-capsule HFIR price.
   - Loop-campaign prices.
   - OEM rig and engine specifications.
+- **Pages that block automated reading.** A few pages showed the runner a bot check, even through the lab's network,
+  and none was worked around.
+  - NAMSA's post on biocompatibility costs is one, so its range ($150,000-500,000 and 3-18 months for a full panel)
+    comes from a search engine's extract of the post, not from the page itself. No archived copy exists.
+  - NSUF's own site is another; its terms here come from its 2026 slides on INL's data repository instead.
+  - The KEPCO NF debris paper was read on KoreaScience, because ScienceDirect refused the runner.
 - **Standards versions.** FDA guidances as posted on fda.gov in December 2026 and the eCFR of December 2026. The ASTM
   versions active on ASTM's store in December 2026: F2077-24, F2267-24, F1877-24, F382-24, F3001-14(2021),
   F3055-14a(2021) and F3456-22. Not read: the full texts of ASTM F2077, F3001, F3055 and F382 (paywalled). Their
