@@ -1,0 +1,126 @@
+slug: nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair
+part: 'Hydraulic actuator of USS Seawolf (SSN 21): typical bored block body with a cold-spray repair pad (repair,
+  not a new part)'
+catalog_id: nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair
+generated_utc: '2026-12-18T09:23:23Z'
+fidelity:
+  grade: D
+  reason: S1 says only that a hydraulic actuator (then a second) was repaired by cold spray and mentions interconnected
+    bores; size, shape, alloy and repair location are not published.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray additive repair of an existing actuator, robot-applied on a turntable (S1)
+material: 17-4PH
+sources:
+  S1:
+    title: NNSY Cold Spray Team repairs hydraulic actuators for USS Seawolf
+    org: Norfolk Naval Shipyard via DVIDS
+    date: '2021-09-09'
+    url: https://www.dvidshub.net/news/printable/404761
+    license: US-gov public domain
+    used_for: emergent cold spray repair of a hydraulic actuator, then a second one; two weeks; robot on a turntable;
+      polymer mockup for masking; interconnected bores; text only, no dimensions
+dimensions:
+  L:
+    value: 320.0
+    unit: mm
+    source: 'est.: actuator body length'
+    uncertainty: +-100 mm
+  W:
+    value: 150.0
+    unit: mm
+    source: 'est.: body width'
+    uncertainty: +-50 mm
+  H:
+    value: 130.0
+    unit: mm
+    source: 'est.: body height'
+    uncertainty: +-40 mm
+  main_bore:
+    value: 70.0
+    unit: mm
+    source: 'est.: main cylinder bore of a medium hydraulic actuator'
+    uncertainty: +-25 mm
+  cross_bore:
+    value: 16.0
+    unit: mm
+    source: 'est.: interconnecting passages (S1: interconnected bores)'
+    uncertainty: +-6 mm
+  port_d:
+    value: 24.0
+    unit: mm
+    source: 'est.: SAE-style service ports'
+    uncertainty: +-8 mm
+  repair_d:
+    value: 60.0
+    unit: mm
+    source: 'est.: round repair zone on a sealing face (S1 does not say where)'
+    uncertainty: +-25 mm
+  repair_t:
+    value: 1.5
+    unit: mm
+    source: 'est.: build-up before machining back'
+    uncertainty: +-1 mm
+plausible_features:
+- a 320 x 150 x 130 mm block with a 70 mm main bore
+- 16 mm cross passages and 24 mm ports
+- a 60 mm round repair pad, 1.5 mm proud (the real repair is machined flush)
+- 17-4PH as a stand-in (not stated)
+pins_down:
+- a hydraulic actuator of USS Seawolf, repaired by cold spray by NNSY in two weeks, and a second one found to need
+  the same repair (S1)
+- interconnected bores, so the repair needed masking (S1)
+still_guessed:
+- every dimension and the form of the actuator
+- alloy
+- where the repair is
+- the system it serves (treated as non-nuclear, est.)
+model:
+  bbox_mm:
+  - 320.0
+  - 150.0
+  - 131.5
+  volume_mm3: 4788195.7
+  valid_solid: true
+  mass_g_in_original_material: 37347.9
+  mass_g_in_AlSi10Mg: 12784.5
+  stl_triangles: 3700
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0837
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 320.0
+      - 150.0
+      height_mm: 131.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1024
+      up_axis: z
+      footprint_dia_mm: 349.5
+      height_mm: 131.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0609
+      up_axis: y
+      footprint_dia_mm: 341.81
+      height_mm: 150.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1024
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.102x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair.step
+  stl: nnsy-ssn21-seawolf-hydraulic-actuators-cold-spray-repair.stl
+  render: render.png
+notes: 'An additive repair of two existing actuators; the model shows one. The 3-D printed polymer mockup in S1
+  is not the part. Non-nuclear status is an estimate: if the actuator turns out to serve a reactor or propulsion
+  plant it must be dropped.'
+section_suggestion: the half section through the main bore shows the interconnected passages; a 39 mm cube corner
+  with a port, a cross bore and a 1.5 mm sprayed pad fits D40

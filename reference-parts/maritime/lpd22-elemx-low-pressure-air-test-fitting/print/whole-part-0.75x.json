@@ -1,0 +1,24 @@
+{
+ "slug": "lpd22-elemx-low-pressure-air-test-fitting",
+ "piece": "whole-part-0.75x",
+ "scale": 0.75,
+ "tests": "the whole fitting at 0.75x, laid on its side: nose, groove, collar and hex of a part printed aboard USS San Diego",
+ "extent_mm": [
+  11.9,
+  10.9,
+  35.8
+ ],
+ "volume_mm3": 2260.6,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

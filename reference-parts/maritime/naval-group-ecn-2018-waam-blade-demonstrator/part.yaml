@@ -1,0 +1,151 @@
+slug: naval-group-ecn-2018-waam-blade-demonstrator
+part: Full-scale WAAM propeller blade for military use in aluminum bronze (Naval Group, Centrale Nantes, 2018)
+catalog_id: naval-group-ecn-2018-waam-blade-demonstrator
+generated_utc: '2026-12-18T09:23:59Z'
+fidelity:
+  grade: D
+  reason: S1-S3 state full scale, a large complex-geometry blade, a copper-aluminum alloy and a mass over 300 kg,
+    with no dimensions; the blade is a skewed bolted blade whose size is picked from the mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED), copper-aluminum (aluminum bronze) wire
+material: NAB (C95800)
+sources:
+  S1:
+    title: Naval Group et l'Ecole Centrale de Nantes impriment les propulseurs de demain (press kit)
+    org: Ecole Centrale de Nantes / Naval Group
+    date: 2018-06
+    url: https://ec-nantes.fr/presse/presse-kit/naval-group-et-lecole-centrale-de-nantes-impriment-les-propulseurs-de-demain
+    license: copyrighted, cited only
+    used_for: full-scale ('a l'echelle 1') large, complex-geometry blade by WAAM; more than 300 kg
+  S2:
+    title: Naval Group and Centrale Nantes (3Dnatives)
+    org: 3Dnatives
+    date: '2018-06-26'
+    url: https://www.3dnatives.com/naval-group-et-centrale-nantes-26062018/
+    license: copyrighted, cited only
+    used_for: copper-aluminum alloy; mass over 300 kg; WAAM process image; no dimensions
+  S3:
+    title: 3D printed military propeller (3DPrint.com)
+    org: 3DPrint.com
+    date: '2018-06-22'
+    url: https://3dprint.com/217390/3d-printed-military-propeller/
+    license: copyrighted, cited only
+    used_for: 300 kg blade, WAAM with a robot, image via Centrale Nantes
+dimensions:
+  D:
+    value: 2800.0
+    unit: mm
+    source: 'est.: propeller diameter chosen so that one solid NAB blade of this form is about 300 kg (S1-S3 give
+      the mass, not the size)'
+    uncertainty: +-35 %
+  blades:
+    value: 5
+    unit: count
+    source: 'est.: five-blade naval propeller'
+    uncertainty: +-2
+  hub_d:
+    value: 640.0
+    unit: mm
+    source: 'est.: hub 0.23 D'
+    uncertainty: +-20 %
+  palm_d:
+    value: 400.0
+    unit: mm
+    source: 'est.: bolted palm'
+    uncertainty: +-25 %
+  palm_t:
+    value: 55.0
+    unit: mm
+    source: 'est.: palm thickness'
+    uncertainty: +-15 mm
+  bolts:
+    value: 8
+    unit: count
+    source: 'est.: bolts in the palm'
+    uncertainty: +-2
+  bolt_d:
+    value: 34.0
+    unit: mm
+    source: 'est.: M30 clearance'
+    uncertainty: +-3 mm
+  bolt_circle:
+    value: 320.0
+    unit: mm
+    source: 'est.: bolt circle in the palm'
+    uncertainty: +-30 mm
+  pitch_ratio:
+    value: 1.0
+    unit: mm
+    source: 'est.: naval propeller P/D'
+    uncertainty: +-0.2
+  bar:
+    value: 0.8
+    unit: mm
+    source: 'est.: expanded area ratio of a quiet naval propeller'
+    uncertainty: +-0.15
+  skew:
+    value: 35.0
+    unit: deg
+    source: 'est.: highly skewed blade (''complex geometry'', quiet naval propeller)'
+    uncertainty: +-10
+plausible_features:
+- propeller diameter, blade count, hub, pitch, skew and the bolted palm (S1-S3 show a blade on a robot cell, not
+  a design)
+- alloy grade C95800 (nickel-aluminum bronze) for 'copper-aluminum alloy'
+pins_down:
+- a full-scale blade of a naval propeller, large with complex geometry (S1)
+- WAAM in a copper-aluminum alloy; over 300 kg (S1-S3)
+still_guessed:
+- diameter and every blade parameter
+- whether the blade was a solid or had a palm
+- machining stock
+model:
+  bbox_mm:
+  - 624.634
+  - 1275.272
+  - 1055.181
+  volume_mm3: 37991325.0
+  valid_solid: true
+  mass_g_in_original_material: 290253.7
+  mass_g_in_AlSi10Mg: 101436.8
+  stl_triangles: 6914
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0176
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 1275.27
+      - 1055.18
+      height_mm: 624.63
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0227
+      up_axis: x
+      footprint_dia_mm: 1577.27
+      height_mm: 624.63
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0142
+      up_axis: z
+      footprint_dia_mm: 1313.78
+      height_mm: 1055.18
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0227
+  fine_features:
+  - 'smallest wall 0.182 mm at 0.0227 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.772 mm at 0.0227 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.0227x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: naval-group-ecn-2018-waam-blade-demonstrator.step
+  stl: naval-group-ecn-2018-waam-blade-demonstrator.stl
+  render: render.png
+notes: Precursor of the later Naval Group propeller work; unlike the 2019 RAMSSES blades (stainless, hollow), this
+  one is solid aluminum bronze (S1-S3).
+section_suggestion: a full-size 11 mm slice across the blade at 0.7R (about 100 x 40 mm) fits T3 and tests the thin
+  trailing region of a bronze blade

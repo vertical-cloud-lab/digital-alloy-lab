@@ -1,0 +1,171 @@
+slug: woodside-goodwyn-a-monoflange-dbb-valve
+part: Woodside Goodwyn A monoflange double block and bleed valve body (stainless steel, redesigned for metal AM)
+catalog_id: woodside-goodwyn-a-monoflange-dbb-valve
+generated_utc: '2026-12-18T09:24:52Z'
+fidelity:
+  grade: D
+  reason: no dimension and no usable photo of the body are published (S1-S3); a typical monoflange of its class
+    is drawn, with the flange from ASME B16.5 for an assumed NPS 1/2 Class 1500.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not stated; LPBF likely), machined sealing faces and threads
+material: 316L
+sources:
+  S1:
+    title: Woodside activates 3D printed valve on offshore Goodwyn A platform
+    org: Offshore magazine
+    date: '2022-03-03'
+    url: https://offshore-mag.com/business-briefs/equipment-engineering/article/14234928/woodside-activates-3d-printed-valve-on-offshore-goodwyn-a-platform
+    license: copyrighted, cited only
+    used_for: stainless steel monoflange body; DBB valve to isolate instruments; critical pressure-containing service
+      (its photo is a stock image)
+  S2:
+    title: Woodside installs its first 3D-printed part on a gas platform
+    org: Process Online
+    date: '2022-04-11'
+    url: https://www.processonline.com.au/content/instrumentation/news/woodside-installs-its-first-3d-printed-part-on-a-gas-platform-978702837
+    license: copyrighted, cited only
+    used_for: 'photo credited Woodside: the installed assembly with a pressure gauge on top, held by a gloved hand
+      (no measurable scale); three years of testing'
+  S3:
+    title: First Metal 3D Printed Product, Up and Running
+    org: Woodside Energy
+    date: '2022-03-11'
+    url: https://www.woodside.com/media-centre/news-stories/story/first-metal-3d-printed-product-up-and-running
+    license: copyrighted, cited only
+    used_for: redesign increases flow-through, avoids restrictive internal connections, reduces mass and size
+dimensions:
+  fl_od:
+    value: 120.7
+    unit: mm
+    source: 'standard: ASME B16.5 Class 1500 NPS 1/2 (est. that the monoflange is 1/2 in Class 1500)'
+    uncertainty: size and class est.
+  fl_t:
+    value: 22.4
+    unit: mm
+    source: 'standard: ASME B16.5 Class 1500 NPS 1/2'
+    uncertainty: with the class
+  fl_bc:
+    value: 82.6
+    unit: mm
+    source: 'standard: ASME B16.5 Class 1500 NPS 1/2'
+    uncertainty: with the class
+  fl_n:
+    value: 4
+    unit: bolts
+    source: 'standard: ASME B16.5 Class 1500 NPS 1/2'
+    uncertainty: with the class
+  fl_hole:
+    value: 22.4
+    unit: mm
+    source: 'standard: ASME B16.5 Class 1500 NPS 1/2 (3/4 in bolts)'
+    uncertainty: with the class
+  rf_d:
+    value: 34.9
+    unit: mm
+    source: 'standard: ASME B16.5 raised face for NPS 1/2'
+    uncertainty: with the class
+  body_w:
+    value: 50.0
+    unit: mm
+    source: 'est.: compact monoflange body width, clear of the bolt holes (S3: redesign reduced mass and size)'
+    uncertainty: +-15 mm
+  body_d:
+    value: 44.0
+    unit: mm
+    source: est.
+    uncertainty: +-12 mm
+  body_len:
+    value: 78.0
+    unit: mm
+    source: 'est.: room for two block valves and a bleed along the axis'
+    uncertainty: +-20 mm
+  boss_d:
+    value: 28.0
+    unit: mm
+    source: 'est.: needle-valve bonnet boss of an instrument valve'
+    uncertainty: +-5 mm
+  boss_len:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  bonnet_bore:
+    value: 18.0
+    unit: mm
+    source: 'est.: bonnet thread about M20 / 1/2 in'
+    uncertainty: +-3 mm
+  bore:
+    value: 10.0
+    unit: mm
+    source: 'est.: through-bore (S3 says the redesign increased flow-through)'
+    uncertainty: +-3 mm
+  seat_d:
+    value: 5.0
+    unit: mm
+    source: 'est.: needle-valve orifice'
+    uncertainty: +-1.5 mm
+  outlet_bore:
+    value: 18.6
+    unit: mm
+    source: 'standard: tap drill of a 1/2 in NPT female instrument connection (est. that the outlet is 1/2 in NPT)'
+    uncertainty: +-1 mm
+plausible_features:
+- NPS 1/2 Class 1500 raised-face flange (size and class assumed)
+- two block valves on opposite sides and a bleed between them, 1/2 in NPT instrument outlet
+- rectangular body with chamfered corners; straight through-bore
+pins_down:
+- stainless steel monoflange DBB body for isolating instruments, in critical service on Goodwyn A since early 2022
+  (S1, S3)
+- 'redesigned for AM: more flow-through, fewer restrictive internal connections, less mass and size (S3)'
+still_guessed:
+- every dimension of the body
+- flange size, class and facing (raised face drawn; RTJ is common at this class)
+- the stainless grade (316L assumed)
+model:
+  bbox_mm:
+  - 120.7
+  - 120.651
+  - 102.0
+  volume_mm3: 381067.0
+  valid_solid: true
+  mass_g_in_original_material: 3029.5
+  mass_g_in_AlSi10Mg: 1017.4
+  stl_triangles: 4744
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1078
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 120.7
+      - 120.65
+      height_mm: 102.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1471
+      up_axis: z
+      footprint_dia_mm: 120.7
+      height_mm: 102.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1471
+      up_axis: z
+      footprint_dia_mm: 120.7
+      height_mm: 102.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1471
+  fine_features:
+  - 'smallest channel/hole 0.736 mm at 0.147 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.147x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: woodside-goodwyn-a-monoflange-dbb-valve.step
+  stl: woodside-goodwyn-a-monoflange-dbb-valve.stl
+  render: render.png
+notes: Woodside named an AM inducer for the Okha FPSO as its next part (S3); see woodside-okha-fpso-seawater-lift-pump-inducer.
+section_suggestion: the whole body (about 121 x 121 x 102 mm) does not fit; print a full-size 11 mm slice through
+  the bore and the three valve bosses (about 90 x 47 mm, trimmed to T3)

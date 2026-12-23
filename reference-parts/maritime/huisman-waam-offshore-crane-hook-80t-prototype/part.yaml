@@ -1,0 +1,174 @@
+slug: huisman-waam-offshore-crane-hook-80t-prototype
+part: 'Huisman''s first WAAM offshore crane hook: a two-horn prototype that passed an 80 t load test (2018)'
+catalog_id: huisman-waam-offshore-crane-hook-80t-prototype
+generated_utc: '2026-12-18T17:05:02Z'
+fidelity:
+  grade: D
+  reason: the outline (two horns, T-shaped body, round shank) is traced from S1's photo of the hook in its load-test
+    rig, but no dimension is published and nothing in the photo has a known size; the scale comes from taking the
+    nut on the shank as M64.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED)
+material: HSLA steel
+sources:
+  S1:
+    title: Huisman applies 3D printing technique to crane hook
+    org: Offshore magazine
+    date: '2018-01-16'
+    url: https://offshore-mag.com/articles/2018/01/huisman-applies-3d-printing-technique-to-crane-hook.html
+    license: copyrighted, cited only
+    used_for: '''the world''s first 3D printed offshore crane hook'', which ''has passed its 80-metric ton load
+      test''; its photo (''Huisman 3D printed offshore crane hook'', 600 x 800 px) shows the hook upside down in
+      a load-test rig, pulled by two round-bar slings through its horns, with the shank held by a yoke and a nut:
+      a two-horn hook with a T-shaped body, printed as a flat profile (its front face shows contour-parallel weld
+      beads). Every proportion is traced from this photo; the text''s ''large four-prong hook, with a printed weight
+      close to 1,000 kg'' is a different hook, the consortium''s hollow hook (cataloged separately)'
+  S2:
+    title: Huisman installs first 3D printed crane hook on offshore vessel
+    org: 3D Printing Industry
+    date: '2019-05-09'
+    url: https://3dprintingindustry.com/news/huisman-installs-first-3d-printed-crane-hook-on-offshore-vessel-155154/
+    license: copyrighted, cited only
+    used_for: '''a smaller 10 ton prototype version of its WAAM 3D printed hook, managing to take a load of 80 tons''
+      (January 2018); photo of a hollow prong''s cross-section from ''one of the prototype WAAM hooks'' (not this
+      one)'
+  S3:
+    title: Huisman and RAMLAB initiate consortium to produce world's heaviest 3D printed steel crane hook
+    org: JPT / SPE
+    date: '2018-06-10'
+    url: https://jpt.spe.org/huisman-and-ramlab-initiate-consortium-produce-worlds-heaviest-3d-printed-steel-crane-hook
+    license: copyrighted, cited only
+    used_for: '''successfully load-tested a 3D-printed offshore crane hook with an SWL of 80 metric tons'' (S2 says
+      a 10 t hook took 80 t); the rendering there is of the consortium''s later hollow hook'
+  S4:
+    title: 'Possible applications of additive manufacturing technologies in shipbuilding: a review (Ziolkowski and
+      Dyl), Machines 8(4):84'
+    org: MDPI
+    date: '2020-11-27'
+    url: https://doi.org/10.3390/machines8040084
+    license: CC BY 4.0
+    used_for: 'section 4.1: a RAMLAB hook for Huisman with ''four arms with a span of 1 m'' and a weight of 1 t,
+      hollow inside: the four-prong consortium hook, not this one (used only to tell the two apart)'
+dimensions:
+  px:
+    value: 2.0
+    unit: mm/px
+    source: 'est.: mm per photo pixel, from the nut on the shank taken as M64 (95 mm across flats; it spans about
+      50 px seen across two faces), a common thread for hooks of this size'
+    uncertainty: +-30 %
+  span:
+    value: 426.0
+    unit: mm
+    source: 'S1 photo: 213 px across the horns, times px'
+    uncertainty: +-30 %
+  tip_rise:
+    value: 246.0
+    unit: mm
+    source: 'S1 photo: 123 px from the body''s flat edge to the horn tips, times px'
+    uncertainty: +-30 %
+  saddle:
+    value: 114.0
+    unit: mm
+    source: 'S1 photo: 57 px from the body''s flat edge to the saddle (the inner contour''s nearest point), times
+      px'
+    uncertainty: +-30 %
+  mouth:
+    value: 84.0
+    unit: mm
+    source: 'S1 photo: about 42 px from a horn''s inner edge to the shank, times px (drawn, not set)'
+    uncertainty: +-30 %
+  shank_d:
+    value: 82.0
+    unit: mm
+    source: 'S1 photo: 41 px, times px'
+    uncertainty: +-30 %
+  shank_top:
+    value: 464.0
+    unit: mm
+    source: 'est.: the shank is visible to 179 px from the body''s flat edge, where it enters the rig''s yoke; it
+      is drawn to 232 px, where the washer and nut begin'
+    uncertainty: +-30 %
+  thread_d:
+    value: 64.0
+    unit: mm
+    source: 'est.: M64, the nut assumed for the scale'
+    uncertainty: +-30 %
+  thread_top:
+    value: 556.0
+    unit: mm
+    source: 'S1 photo: the nut''s far face, 278 px from the body''s flat edge, times px'
+    uncertainty: +-30 %
+  depth:
+    value: 90.0
+    unit: mm
+    source: 'est.: thickness of the flat profile (the photo shows only its front face); a little more than the shank'
+    uncertainty: +-30 %
+plausible_features:
+- the overall size (about 0.43 m across the horns), from the assumed M64 nut
+- the profile's 90 mm thickness, which the photo does not show
+- the shank above the rig's yoke and its threaded end
+- a flat, as-printed profile with square edges (the beads are not modeled)
+- solid section (S2's hollow prong is from another prototype)
+pins_down:
+- the first WAAM offshore crane hook, which passed an 80 t load test and its quality checks (S1, January 2018; S3)
+- two horns curling back toward a round shank on a T-shaped body, printed as a flat profile (S1 photo)
+- 'every proportion: span, tip rise, saddle height, mouth and shank width (S1 photo)'
+- 'rating: a 10 t prototype (S2); S3 gives an SWL of 80 t'
+still_guessed:
+- the absolute size
+- the profile thickness
+- the shank's length and thread
+- 'the steel grade (S1: high grade tensile steel)'
+model:
+  bbox_mm:
+  - 426.32
+  - 90.0
+  - 556.0
+  volume_mm3: 7861819.2
+  valid_solid: true
+  mass_g_in_original_material: 61715.3
+  mass_g_in_AlSi10Mg: 20991.1
+  stl_triangles: 2790
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1145
+      up_axis: y
+      turn_deg: 67.0
+      footprint_mm:
+      - 574.08
+      - 410.46
+      height_mm: 90.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0607
+      up_axis: y
+      footprint_dia_mm: 589.88
+      height_mm: 90.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0353
+      up_axis: y
+      footprint_dia_mm: 589.88
+      height_mm: 90.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1145
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.115x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: huisman-waam-offshore-crane-hook-80t-prototype.step
+  stl: huisman-waam-offshore-crane-hook-80t-prototype.stl
+  render: render.png
+notes: 'S1 names the load-tested device ''the world''s first 3D printed offshore crane hook'' and shows it in the
+  rig; in the same text Huisman says it also prints ''a large four-prong hook, with a printed weight close to 1,000
+  kg'', which a 2020 review gives as four arms spanning 1 m and 1 t (S4). It matches the consortium''s hollow hook
+  (SWL 325 t, over 1 x 1 m, almost 1,000 kg), a separate row; earlier versions of this model merged the two and
+  drew it. The rating differs between sources: 10 t (S2) or an SWL of 80 t (S3). The scale rests on the nut being
+  M64, a size for a hook of about 10 t; if the SWL was 80 t, the hook is larger than drawn. The later 36 t hook
+  is a separate row too.'
+section_suggestion: a slab through the saddle and one horn shows the horn's taper from about 90 mm to its tip

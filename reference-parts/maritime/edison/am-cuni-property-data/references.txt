@@ -1,0 +1,87 @@
+1. (roshan2026fatiguebehaviorof pages 4-7): Mojtaba Roshan, MohammadBagher Mahtabi, Wiktor Bednarczyk, Marta Gajewska, Grzegorz Cios, Alessandro Benelli, Andrea Tridello, Zaynab Mahbooba, Ankit Saharan, and Meysam Haghshenas. Fatigue behavior of powder bed fused–laser beam (pbf-lb) 70/30 copper-nickel (cuni30). International Journal of Fatigue, 208:109574, Jul 2026. URL: https://doi.org/10.1016/j.ijfatigue.2026.109574, doi:10.1016/j.ijfatigue.2026.109574. This article has 2 citations and is from a domain leading peer-reviewed journal.
+
+2. (roshan2026fatiguebehaviorof pages 3-4): Mojtaba Roshan, MohammadBagher Mahtabi, Wiktor Bednarczyk, Marta Gajewska, Grzegorz Cios, Alessandro Benelli, Andrea Tridello, Zaynab Mahbooba, Ankit Saharan, and Meysam Haghshenas. Fatigue behavior of powder bed fused–laser beam (pbf-lb) 70/30 copper-nickel (cuni30). International Journal of Fatigue, 208:109574, Jul 2026. URL: https://doi.org/10.1016/j.ijfatigue.2026.109574, doi:10.1016/j.ijfatigue.2026.109574. This article has 2 citations and is from a domain leading peer-reviewed journal.
+
+3. (sparrow2025lpbfparameteroptimization pages 8-11): Andrew Sparrow, Walter Smith, and Troy Ansell. Lpbf parameter optimization of mechanical, non-thermal generated c71500 powder. Metals, 16:10, Dec 2025. URL: https://doi.org/10.3390/met16010010, doi:10.3390/met16010010. This article has 1 citations.
+
+4. (sparrow2025lpbfparameteroptimization pages 3-6): Andrew Sparrow, Walter Smith, and Troy Ansell. Lpbf parameter optimization of mechanical, non-thermal generated c71500 powder. Metals, 16:10, Dec 2025. URL: https://doi.org/10.3390/met16010010, doi:10.3390/met16010010. This article has 1 citations.
+
+5. (roshan2026fatiguebehaviorof pages 14-15): Mojtaba Roshan, MohammadBagher Mahtabi, Wiktor Bednarczyk, Marta Gajewska, Grzegorz Cios, Alessandro Benelli, Andrea Tridello, Zaynab Mahbooba, Ankit Saharan, and Meysam Haghshenas. Fatigue behavior of powder bed fused–laser beam (pbf-lb) 70/30 copper-nickel (cuni30). International Journal of Fatigue, 208:109574, Jul 2026. URL: https://doi.org/10.1016/j.ijfatigue.2026.109574, doi:10.1016/j.ijfatigue.2026.109574. This article has 2 citations and is from a domain leading peer-reviewed journal.
+
+6. (roshan2026fatiguebehaviorof pages 7-9): Mojtaba Roshan, MohammadBagher Mahtabi, Wiktor Bednarczyk, Marta Gajewska, Grzegorz Cios, Alessandro Benelli, Andrea Tridello, Zaynab Mahbooba, Ankit Saharan, and Meysam Haghshenas. Fatigue behavior of powder bed fused–laser beam (pbf-lb) 70/30 copper-nickel (cuni30). International Journal of Fatigue, 208:109574, Jul 2026. URL: https://doi.org/10.1016/j.ijfatigue.2026.109574, doi:10.1016/j.ijfatigue.2026.109574. This article has 2 citations and is from a domain leading peer-reviewed journal.
+
+7. (shiyang2025effectofcr pages 9-10): GAO Shiyang, HE Xing, Z Mina, and C Haida. Effect of cr on microstructure and corrosion resistance of copper-nickel alloys fabricated by selective laser melting. Unknown journal, 2025. URL: https://doi.org/10.19591/j.cnki.cn11-1974/tf.2025030025, doi:10.19591/j.cnki.cn11-1974/tf.2025030025.
+
+8. (shiyang2025effectofcr pages 1-4): GAO Shiyang, HE Xing, Z Mina, and C Haida. Effect of cr on microstructure and corrosion resistance of copper-nickel alloys fabricated by selective laser melting. Unknown journal, 2025. URL: https://doi.org/10.19591/j.cnki.cn11-1974/tf.2025030025, doi:10.19591/j.cnki.cn11-1974/tf.2025030025.
+
+9. (shiyang2025effectofcr pages 4-7): GAO Shiyang, HE Xing, Z Mina, and C Haida. Effect of cr on microstructure and corrosion resistance of copper-nickel alloys fabricated by selective laser melting. Unknown journal, 2025. URL: https://doi.org/10.19591/j.cnki.cn11-1974/tf.2025030025, doi:10.19591/j.cnki.cn11-1974/tf.2025030025.
+
+10. (shiyang2025effectofcr pages 7-9): GAO Shiyang, HE Xing, Z Mina, and C Haida. Effect of cr on microstructure and corrosion resistance of copper-nickel alloys fabricated by selective laser melting. Unknown journal, 2025. URL: https://doi.org/10.19591/j.cnki.cn11-1974/tf.2025030025, doi:10.19591/j.cnki.cn11-1974/tf.2025030025.
+
+11. (maleta2023microstructuremechanicaland pages 10-12): Marcin Maleta, Joanna Kulasa, Aleksander Kowalski, Paweł Kwaśniewski, Sonia Boczkal, and Marek Nowak. Microstructure, mechanical and corrosion properties of copper-nickel 90/10 alloy produced by cmt-waam method. Materials, 17:50, Dec 2023. URL: https://doi.org/10.3390/ma17010050, doi:10.3390/ma17010050. This article has 19 citations.
+
+12. (maleta2023microstructuremechanicaland pages 7-10): Marcin Maleta, Joanna Kulasa, Aleksander Kowalski, Paweł Kwaśniewski, Sonia Boczkal, and Marek Nowak. Microstructure, mechanical and corrosion properties of copper-nickel 90/10 alloy produced by cmt-waam method. Materials, 17:50, Dec 2023. URL: https://doi.org/10.3390/ma17010050, doi:10.3390/ma17010050. This article has 19 citations.
+
+13. (maleta2023microstructuremechanicaland pages 2-4): Marcin Maleta, Joanna Kulasa, Aleksander Kowalski, Paweł Kwaśniewski, Sonia Boczkal, and Marek Nowak. Microstructure, mechanical and corrosion properties of copper-nickel 90/10 alloy produced by cmt-waam method. Materials, 17:50, Dec 2023. URL: https://doi.org/10.3390/ma17010050, doi:10.3390/ma17010050. This article has 19 citations.
+
+14. (maleta2023microstructuremechanicaland pages 4-7): Marcin Maleta, Joanna Kulasa, Aleksander Kowalski, Paweł Kwaśniewski, Sonia Boczkal, and Marek Nowak. Microstructure, mechanical and corrosion properties of copper-nickel 90/10 alloy produced by cmt-waam method. Materials, 17:50, Dec 2023. URL: https://doi.org/10.3390/ma17010050, doi:10.3390/ma17010050. This article has 19 citations.
+
+15. (song2024microstructuresandcorrosion pages 1-2): Jie Song, Xavier A. Jimenez, Albert C. To, and Yao Fu. Microstructures and corrosion properties of wire arc additive manufactured copper–nickel alloys. Materials, 17:876, Feb 2024. URL: https://doi.org/10.3390/ma17040876, doi:10.3390/ma17040876. This article has 11 citations.
+
+16. (adeeko2026processingstructurepropertiesofwirearc pages 138-144): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+17. (adeeko2026processingstructurepropertiesofwirearc pages 36-43): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+18. (adeeko2026processingstructurepropertiesofwirearc pages 71-80): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+19. (karnati2019onthefeasibility pages 3-5): Sreekar Karnati, Yunlu Zhang, Frank F. Liou, and Joseph W. Newkirk. On the feasibility of tailoring copper–nickel functionally graded materials fabricated through laser metal deposition. Metals, 9:287, Mar 2019. URL: https://doi.org/10.3390/met9030287, doi:10.3390/met9030287. This article has 31 citations.
+
+20. (karnati2019designfabricationand pages 28-33): S Karnati. Design, fabrication, and characterization of functionally graded materials. Unknown journal, 2019.
+
+21. (karnati2019onthefeasibility pages 1-3): Sreekar Karnati, Yunlu Zhang, Frank F. Liou, and Joseph W. Newkirk. On the feasibility of tailoring copper–nickel functionally graded materials fabricated through laser metal deposition. Metals, 9:287, Mar 2019. URL: https://doi.org/10.3390/met9030287, doi:10.3390/met9030287. This article has 31 citations.
+
+22. (karnati2019onthefeasibility pages 13-16): Sreekar Karnati, Yunlu Zhang, Frank F. Liou, and Joseph W. Newkirk. On the feasibility of tailoring copper–nickel functionally graded materials fabricated through laser metal deposition. Metals, 9:287, Mar 2019. URL: https://doi.org/10.3390/met9030287, doi:10.3390/met9030287. This article has 31 citations.
+
+23. (williams2025thefirstlayer pages 9-11): Nick Williams, Kyle Snyder, Ian Smith, Anthony Duong, Everett Carpenter, and Radhika Barua. The first layer: single-track insights into direct energy deposition processed cu-ni thermoelectric alloys. Journal of Manufacturing and Materials Processing, 9:170, May 2025. URL: https://doi.org/10.3390/jmmp9060170, doi:10.3390/jmmp9060170. This article has 3 citations.
+
+24. (williams2025thefirstlayer pages 4-6): Nick Williams, Kyle Snyder, Ian Smith, Anthony Duong, Everett Carpenter, and Radhika Barua. The first layer: single-track insights into direct energy deposition processed cu-ni thermoelectric alloys. Journal of Manufacturing and Materials Processing, 9:170, May 2025. URL: https://doi.org/10.3390/jmmp9060170, doi:10.3390/jmmp9060170. This article has 3 citations.
+
+25. (williams2025thefirstlayer pages 6-9): Nick Williams, Kyle Snyder, Ian Smith, Anthony Duong, Everett Carpenter, and Radhika Barua. The first layer: single-track insights into direct energy deposition processed cu-ni thermoelectric alloys. Journal of Manufacturing and Materials Processing, 9:170, May 2025. URL: https://doi.org/10.3390/jmmp9060170, doi:10.3390/jmmp9060170. This article has 3 citations.
+
+26. (sparrow2025lpbfparameteroptimization pages 6-8): Andrew Sparrow, Walter Smith, and Troy Ansell. Lpbf parameter optimization of mechanical, non-thermal generated c71500 powder. Metals, 16:10, Dec 2025. URL: https://doi.org/10.3390/met16010010, doi:10.3390/met16010010. This article has 1 citations.
+
+27. (adeeko2026processingstructurepropertiesofwirearc pages 26-31): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+28. (roshan2026fatiguebehaviorof pages 11-14): Mojtaba Roshan, MohammadBagher Mahtabi, Wiktor Bednarczyk, Marta Gajewska, Grzegorz Cios, Alessandro Benelli, Andrea Tridello, Zaynab Mahbooba, Ankit Saharan, and Meysam Haghshenas. Fatigue behavior of powder bed fused–laser beam (pbf-lb) 70/30 copper-nickel (cuni30). International Journal of Fatigue, 208:109574, Jul 2026. URL: https://doi.org/10.1016/j.ijfatigue.2026.109574, doi:10.1016/j.ijfatigue.2026.109574. This article has 2 citations and is from a domain leading peer-reviewed journal.
+
+29. (maleta2023microstructuremechanicaland pages 1-2): Marcin Maleta, Joanna Kulasa, Aleksander Kowalski, Paweł Kwaśniewski, Sonia Boczkal, and Marek Nowak. Microstructure, mechanical and corrosion properties of copper-nickel 90/10 alloy produced by cmt-waam method. Materials, 17:50, Dec 2023. URL: https://doi.org/10.3390/ma17010050, doi:10.3390/ma17010050. This article has 19 citations.
+
+30. (adeeko2026processingstructurepropertiesofwirearc pages 31-36): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+31. (adeeko2026processingstructurepropertiesofwirearc pages 43-48): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+32. (adeeko2026processingstructurepropertiesofwirearc pages 20-26): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+33. (karnati2019designfabricationand pages 24-28): S Karnati. Design, fabrication, and characterization of functionally graded materials. Unknown journal, 2019.
+
+34. (karnati2019designfabricationand pages 20-24): S Karnati. Design, fabrication, and characterization of functionally graded materials. Unknown journal, 2019.
+
+35. (karnati2019onthefeasibility pages 9-11): Sreekar Karnati, Yunlu Zhang, Frank F. Liou, and Joseph W. Newkirk. On the feasibility of tailoring copper–nickel functionally graded materials fabricated through laser metal deposition. Metals, 9:287, Mar 2019. URL: https://doi.org/10.3390/met9030287, doi:10.3390/met9030287. This article has 31 citations.
+
+36. (williams2025thefirstlayer pages 2-4): Nick Williams, Kyle Snyder, Ian Smith, Anthony Duong, Everett Carpenter, and Radhika Barua. The first layer: single-track insights into direct energy deposition processed cu-ni thermoelectric alloys. Journal of Manufacturing and Materials Processing, 9:170, May 2025. URL: https://doi.org/10.3390/jmmp9060170, doi:10.3390/jmmp9060170. This article has 3 citations.
+
+37. (williams2025thefirstlayer pages 1-2): Nick Williams, Kyle Snyder, Ian Smith, Anthony Duong, Everett Carpenter, and Radhika Barua. The first layer: single-track insights into direct energy deposition processed cu-ni thermoelectric alloys. Journal of Manufacturing and Materials Processing, 9:170, May 2025. URL: https://doi.org/10.3390/jmmp9060170, doi:10.3390/jmmp9060170. This article has 3 citations.
+
+38. (terris2023additivemanufacturingof pages 12-15): T. De Terris, T. Baffie, and C. Ribière. Additive manufacturing of pure copper: a review and comparison of physical, microstructural, and mechanical properties of samples manufactured with laser-powder bed fusion (l-pbf), electron beam melting (ebm) and metal fused deposition modelling (mfdm) technologies. International Journal of Material Forming, 16:1-25, May 2023. URL: https://doi.org/10.1007/s12289-023-01755-2, doi:10.1007/s12289-023-01755-2. This article has 62 citations and is from a peer-reviewed journal.
+
+39. (patel2026absorptivityscalingbehaviour pages 2-3): Sagar Patel, David Deisenroth, Peyman Alimehr, and Mihaela Vlasea. Absorptivity scaling behaviour during laser powder bed fusion of copper alloys. Journal of Materials Processing Technology, 354:119396, Aug 2026. URL: https://doi.org/10.1016/j.jmatprotec.2026.119396, doi:10.1016/j.jmatprotec.2026.119396. This article has 3 citations and is from a domain leading peer-reviewed journal.
+
+40. (canacoo2026laseradditivemanufacturing pages 6-8): Sampson Canacoo, Dong Hee Kang, Md Nazmus Sakib, and Jihoon Jeong. Laser additive manufacturing of copper and its alloys: challenges, process innovations, and future perspectives. International Journal of Precision Engineering and Manufacturing-Green Technology, Sep 2026. URL: https://doi.org/10.1007/s40684-026-00928-z, doi:10.1007/s40684-026-00928-z. This article has 1 citations.
+
+41. (patel2026absorptivityscalingbehaviour pages 1-2): Sagar Patel, David Deisenroth, Peyman Alimehr, and Mihaela Vlasea. Absorptivity scaling behaviour during laser powder bed fusion of copper alloys. Journal of Materials Processing Technology, 354:119396, Aug 2026. URL: https://doi.org/10.1016/j.jmatprotec.2026.119396, doi:10.1016/j.jmatprotec.2026.119396. This article has 3 citations and is from a domain leading peer-reviewed journal.
+
+42. (nemani2024advancementsinadditive pages 5-8): Alireza Vahedi Nemani, Mahya Ghaffari, Kazem Sabet Bokati, Nima Valizade, Elham Afshari, and Ali Nasiri. Advancements in additive manufacturing for copper-based alloys and composites: a comprehensive review. Journal of Manufacturing and Materials Processing, 8:54, Mar 2024. URL: https://doi.org/10.3390/jmmp8020054, doi:10.3390/jmmp8020054. This article has 112 citations.
+
+43. (canacoo2026laseradditivemanufacturing pages 4-6): Sampson Canacoo, Dong Hee Kang, Md Nazmus Sakib, and Jihoon Jeong. Laser additive manufacturing of copper and its alloys: challenges, process innovations, and future perspectives. International Journal of Precision Engineering and Manufacturing-Green Technology, Sep 2026. URL: https://doi.org/10.1007/s40684-026-00928-z, doi:10.1007/s40684-026-00928-z. This article has 1 citations.
+
+44. (sparrow2025lpbfparameteroptimization pages 1-3): Andrew Sparrow, Walter Smith, and Troy Ansell. Lpbf parameter optimization of mechanical, non-thermal generated c71500 powder. Metals, 16:10, Dec 2025. URL: https://doi.org/10.3390/met16010010, doi:10.3390/met16010010. This article has 1 citations.

@@ -1,0 +1,166 @@
+slug: huisman-ramlab-325t-hollow-waam-crane-hook
+part: Huisman / RAMLAB hollow four-prong WAAM crane hook, SWL 325 t (2018 consortium with DNV GL, BV and ABS)
+catalog_id: huisman-ramlab-325t-hollow-waam-crane-hook
+generated_utc: '2026-12-18T12:38:34Z'
+fidelity:
+  grade: C
+  reason: span, height and mass stated (over 1 x 1 m, almost 1,000 kg; S1, S2); hub and prong layout and the hollow
+    section scaled from RAMLAB's render and section photo (S1).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM (wire-arc DED) at RAMLAB, voestalpine Böhler Welding wire, Autodesk PowerMill toolpaths
+material: HSLA steel
+sources:
+  S1:
+    title: Huisman and RAMLAB Initiate Consortium To Produce World's Heaviest 3D Printed Steel Crane Hook
+    org: JPT / SPE
+    date: '2018-06-10'
+    url: https://jpt.spe.org/huisman-and-ramlab-initiate-consortium-produce-worlds-heaviest-3d-printed-steel-crane-hook
+    license: copyrighted, cited only
+    used_for: 'render ''ogf-2018-ramlab-hero'' (four-prong hollow hook in Autodesk PowerMill, source RAMLAB): hub
+      and prong layout; photo ''ogf-2018june-ramlab-xsect-prong'': a printed hollow prong section (kidney-shaped
+      shell); over 1 x 1 m'
+  S2:
+    title: Class societies join 3D printed hook development
+    org: Offshore magazine
+    date: '2018-06-12'
+    url: https://www.offshore-mag.com/business-briefs/article/16803212/class-societies-join-3d-printed-hook-development
+    license: copyrighted, cited only
+    used_for: SWL 325 t; over 1 x 1 m; almost 1,000 kg; DNV GL, Bureau Veritas, ABS
+  S3:
+    title: Maritime applications of additive manufacturing (review)
+    org: Lampros & Zervaki, Metals (MDPI)
+    date: '2026'
+    url: https://doi.org/10.3390/met16020192
+    license: CC BY 4.0
+    used_for: 'via Edison''s geometry query: four prongs, about 1 m span, about 1 t, hollow shell with internal
+      voids'
+  S4:
+    title: 'Possible applications of additive manufacturing technologies in shipbuilding: a review'
+    org: Ziółkowski & Dyl, Machines (MDPI)
+    date: '2020'
+    url: https://doi.org/10.3390/machines8040084
+    license: CC BY 4.0
+    used_for: 'via Edison''s geometry query: in-process photo of a hollow prong section on a build plate'
+dimensions:
+  span:
+    value: 1050.0
+    unit: mm
+    source: 'S1/S2 (stated: over 1 x 1 m outer dimensions), read as the prong-to-prong span'
+    uncertainty: +-5 %
+  height:
+    value: 1000.0
+    unit: mm
+    source: 'S1/S2 (stated: over 1 x 1 m)'
+    uncertainty: +-10 %
+  mass:
+    value: 1000.0
+    unit: kg
+    source: 'S2 (stated: almost 1,000 kg)'
+    uncertainty: +-10 %
+    note: 'check value: compare part.yaml''s mass'
+  collar_w:
+    value: 380.0
+    unit: mm
+    source: 'S1 render: octagonal collar about 175 px of the 450 px span'
+    uncertainty: +-40 mm
+  collar_h:
+    value: 120.0
+    unit: mm
+    source: S1 render
+    uncertainty: +-40 mm
+  collar_bore:
+    value: 250.0
+    unit: mm
+    source: 'S1 render: bore about two thirds of the collar'
+    uncertainty: +-40 mm
+  column_top:
+    value: 250.0
+    unit: mm
+    source: 'S1 render: column under the collar about 0.65 of its width'
+    uncertainty: +-40 mm
+  column_bot:
+    value: 150.0
+    unit: mm
+    source: 'S1 render: column tapers toward the bottom stub'
+    uncertainty: +-40 mm
+  stub_d:
+    value: 80.0
+    unit: mm
+    source: 'S1 render: small round stub under the column'
+    uncertainty: +-20 mm
+  prong_base:
+    value: 300.0
+    unit: mm
+    source: 'S1 render: prongs about 0.29 of the span thick at their base'
+    uncertainty: +-50 mm
+  prong_tip:
+    value: 140.0
+    unit: mm
+    source: 'S1 render: tips about half the base'
+    uncertainty: +-40 mm
+  wall:
+    value: 0.17
+    unit: x section
+    source: 'S1 section photo: shell wall about 95 px of a 520 px section on each side'
+    uncertainty: +-0.04
+plausible_features:
+- prongs as hollow elliptical lofts along a spline (the real section is kidney-shaped)
+- sealed internal voids (no vent holes drawn)
+- octagonal hub column and collar sizes
+pins_down:
+- four prongs around a central hub with a collar on top, tips rising above the collar (S1 render)
+- 'hollow prongs: a printed shell with a void, wall about 17 % of the section each side (S1 section photo)'
+- SWL 325 t, over 1 x 1 m, almost 1,000 kg, DNV GL, BV and ABS in the consortium (S2)
+still_guessed:
+- prong centerline, section size and taper
+- hub dimensions and shank connection
+- whether the hook was completed and certified (no report found)
+model:
+  bbox_mm:
+  - 858.181
+  - 858.181
+  - 973.433
+  volume_mm3: 125269332.1
+  valid_solid: true
+  mass_g_in_original_material: 983364.3
+  mass_g_in_AlSi10Mg: 334469.1
+  stl_triangles: 92490
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0128
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 858.18
+      - 973.43
+      height_mm: 858.18
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0175
+      up_axis: x
+      footprint_dia_mm: 1071.09
+      height_mm: 858.18
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0175
+      up_axis: x
+      footprint_dia_mm: 1071.09
+      height_mm: 858.18
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0175
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0175x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: huisman-ramlab-325t-hollow-waam-crane-hook.step
+  stl: huisman-ramlab-325t-hollow-waam-crane-hook.stl
+  render: render.png
+notes: Fused into one solid. Edison's geometry query (reference-parts/maritime/edison/part-geometry-details) adds
+  the two MDPI reviews (S3, S4).
+section_suggestion: a full-size 11 mm slab of one hollow prong section (about 300 x 280 mm) exceeds T3; print the
+  whole hook at 0.04x, or a 0.15x prong section slab

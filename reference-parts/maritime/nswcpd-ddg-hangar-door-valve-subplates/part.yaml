@@ -1,0 +1,133 @@
+slug: nswcpd-ddg-hangar-door-valve-subplates
+part: 'Helicopter hangar door valve subplate (DDG 86, 91, 103): typical D05-size four-port hydraulic subplate (stand-in,
+  316L)'
+catalog_id: nswcpd-ddg-hangar-door-valve-subplates
+generated_utc: '2026-12-18T13:53:20Z'
+fidelity:
+  grade: D
+  reason: S1 names the part and its cost savings only (no photo, size, alloy or process; 'metal' is not even confirmed);
+    the model is a typical D05 hydraulic subplate with four valve ports, cross-drilled to side ports.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Additive manufacturing (process and whether metal are not stated), S1
+material: 316L
+sources:
+  S1:
+    title: NSWCPD helo hangar door team earns NAVSEA Readiness Generation Award
+    org: NSWC Philadelphia Division via DVIDS
+    date: '2026-07-20'
+    url: https://www.dvidshub.net/news/570334/nswcpd-helo-hangar-door-team-earns-navsea-readiness-generation-award
+    license: US-gov public domain
+    used_for: additively manufactured valve subplates for the hangar door; per-valve cost $100,000 to $10,000, 6
+      valves per ship, 196 subplates planned; no geometry, alloy or process
+dimensions:
+  L:
+    value: 130.0
+    unit: mm
+    source: 'est.: a subplate for a D05 (NFPA D05 / ISO 4401-05) directional valve is about 130 mm long'
+    uncertainty: +-25 mm
+  W:
+    value: 75.0
+    unit: mm
+    source: 'est.: D05 valve footprint about 75 mm wide'
+    uncertainty: +-12 mm
+  H:
+    value: 38.0
+    unit: mm
+    source: 'est.: thick enough for side ports'
+    uncertainty: +-8 mm
+  port_x:
+    value: 18.0
+    unit: mm
+    source: 'est.: port spacing along the plate (P, A, B, T about 18 mm apart, D05-like)'
+    uncertainty: +-4 mm
+  port_y:
+    value: 10.0
+    unit: mm
+    source: 'est.: port offset off the long axis'
+    uncertainty: +-3 mm
+  valve_port:
+    value: 10.5
+    unit: mm
+    source: 'est.: D05 valve port on the mounting face'
+    uncertainty: +-1 mm
+  side_bore:
+    value: 14.0
+    unit: mm
+    source: 'plausible: cross-drilled passage to the side port'
+    uncertainty: +-3 mm
+  side_port:
+    value: 21.0
+    unit: mm
+    source: 'est.: counterbore for a 3/4 in side port fitting'
+    uncertainty: +-3 mm
+  bolt:
+    value: 5.0
+    unit: mm
+    source: 'standard: M6 tap drill; ISO 4401-05 (D05) valves mount with four M6 bolts (tapped blind holes, 22 mm
+      deep, est.)'
+    uncertainty: +-0.2 mm
+  mount:
+    value: 11.0
+    unit: mm
+    source: 'est.: M10 clearance for plate mounting'
+    uncertainty: +-1 mm
+plausible_features:
+- a D05-style hydraulic subplate with P, A, B, T ports
+- 316L as a stand-in (the material is not stated)
+- cross-drilled passages to 3/4 in side ports
+pins_down:
+- AM valve subplates let the hangar door valves be replaced by lower-cost valves, $100,000 down to $10,000 each,
+  six valves per ship (S1)
+- 196 subplates planned across fiscal years (S1)
+still_guessed:
+- everything about the geometry
+- whether the part is metal, and its alloy and process
+- the valve pattern it carries
+model:
+  bbox_mm:
+  - 130.0
+  - 75.0
+  - 38.0
+  volume_mm3: 332596.1
+  valid_solid: true
+  mass_g_in_original_material: 2644.1
+  mass_g_in_AlSi10Mg: 888.0
+  stl_triangles: 4830
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.2895
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 130.0
+      - 75.0
+      height_mm: 38.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2456
+      up_axis: z
+      footprint_dia_mm: 145.76
+      height_mm: 38.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1536
+      up_axis: y
+      footprint_dia_mm: 135.44
+      height_mm: 75.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.2895
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.289x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: nswcpd-ddg-hangar-door-valve-subplates.step
+  stl: nswcpd-ddg-hangar-door-valve-subplates.stl
+  render: render.png
+notes: Placeholder. The subplate may not be metal (S1 does not say).
+section_suggestion: the whole subplate (130 x 75 x 38 mm) is too large for T3 in height and width; a full-size 75
+  x 45 x 11 mm slice through two ports and their cross-drilled passages fits T3

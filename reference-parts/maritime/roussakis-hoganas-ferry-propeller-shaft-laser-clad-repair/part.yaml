@@ -1,0 +1,132 @@
+slug: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair
+part: Propeller shaft of a large ferry, worn bearing and seal journal rebuilt by laser cladding (316L build-up,
+  410L top layer), 3 m length around the clad zone
+catalog_id: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair
+generated_utc: '2026-12-18T17:36:01Z'
+fidelity:
+  grade: B
+  reason: S1 states the shaft's length and diameter, the damaged length, the layer build and the surplus, so the
+    envelope and the clad zone are stated; the model shows 3 m of the 11.2 m, and the bore is inferred from the
+    stated mass.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Powder-fed laser cladding (robot, shaft rotated), 316L then 410L on a Ck45 shaft, machined (2 mm surplus
+  left)
+material: Low-carbon steel
+sources:
+  S1:
+    title: Laser cladding repair of a ferry propeller shaft (ICSOT 2010, Developments in Ship Design and Construction)
+    org: RINA / Roussakis S.A. and Hoganas
+    date: 2010-11
+    url: https://doi.org/10.3940/rina.icsoti.2010.15
+    license: copyrighted, cited only
+    used_for: shaft 11.2 m x 650 mm; damaged length about 2 m; wear 17 mm on diameter and cracks to 22.5 mm deep;
+      316L build-up, 410L top layer; beads about 6 mm x 2 mm, up to 10 layers; 2 mm surplus left; about 300 kg deposited;
+      shaft about 26.2 t; ten days
+  S2:
+    title: Edison literature summary, more parts (Asia, offshore, repair)
+    org: Edison Scientific (this repo; edison/more-parts-asia-offshore-repair/answer.md)
+    date: '2026-12-17'
+    url: edison/more-parts-asia-offshore-repair/answer.md
+    license: search summary (this repo)
+    used_for: table row and paragraph on the ferry shaft
+dimensions:
+  shaft_od:
+    value: 650.0
+    unit: mm
+    source: 'S1 text: shaft diameter 650 mm'
+    uncertainty: +-0 (stated)
+  shaft_len_full:
+    value: 11200.0
+    unit: mm
+    source: 'S1 text: shaft 11.2 m long (the model shows only a 3 m length)'
+    uncertainty: +-0 (stated)
+  model_len:
+    value: 3000.0
+    unit: mm
+    source: 'our choice: the clad zone with 0.5 m of shaft each side'
+    uncertainty: n/a
+  clad_len:
+    value: 2000.0
+    unit: mm
+    source: 'S1 text: damaged length about 2 m, cladded'
+    uncertainty: +-200 mm
+  clad_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: radial build, 10 layers x 2 mm beads (S1) matches about 300 kg deposited over 2 m (our check:
+      318 kg)'
+    uncertainty: +-2 mm
+  surplus:
+    value: 2.0
+    unit: mm
+    source: 'S1 text: 2 mm surplus left for final machining'
+    uncertainty: +-0.5 mm
+  bore:
+    value: 200.0
+    unit: mm
+    source: 'est.: central bore that makes 11.2 m x 650 mm come to the stated 26.2 t (solid steel would be 29 t)'
+    uncertainty: +-60 mm
+plausible_features:
+- central bore of 200 mm, from the stated 26.2 t (the text does not describe the shaft's inside)
+- uniform clad thickness along the 2 m zone (the real wear was uneven)
+- no keyway, flange or taper (not described)
+- Ck45 shaft drawn as Low-carbon steel (7.85 g/cm3)
+pins_down:
+- shaft 650 mm in diameter, 11.2 m long, about 26.2 t (S1)
+- about 2 m damaged; wear 17 mm on diameter, cracks to 22.5 mm; 316L build-up under a 410L top layer, beads about
+  6 x 2 mm, up to 10 layers, 2 mm surplus (S1)
+- about 300 kg deposited in ten days; RINA approved the repair as permanent (S1)
+still_guessed:
+- the shaft's other features (taper, flange, steps, keyway)
+- the bore
+- where along the 11.2 m the clad zone sits
+model:
+  bbox_mm:
+  - 3000.0
+  - 653.503
+  - 653.752
+  volume_mm3: 909292657.2
+  valid_solid: true
+  mass_g_in_original_material: 7137947.4
+  mass_g_in_AlSi10Mg: 2427811.4
+  stl_triangles: 1080
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0168
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 3000.0
+      - 653.75
+      height_mm: 653.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0117
+      up_axis: z
+      footprint_dia_mm: 3067.41
+      height_mm: 653.75
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0068
+      up_axis: z
+      footprint_dia_mm: 3067.41
+      height_mm: 653.75
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0168
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.0168x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair.step
+  stl: roussakis-hoganas-ferry-propeller-shaft-laser-clad-repair.stl
+  render: render.png
+notes: 'Only the 3 m around the clad zone is modeled; the real shaft is 11.2 m, so the model''s mass is about a
+  quarter of the stated 26.2 t. Deposited volume in the model: the 10 mm clad ring, 2 m long. S1''s 316L and 410L
+  layers are not separated in the solid.'
+section_suggestion: the shaft is 3 m long and 654 mm across; a full-size 11 mm radial slice through the clad layer
+  (a 20 mm radial strip of 316L over the substrate, 110 x 20 mm) fits T3 and tests the cladding-to-substrate zone
