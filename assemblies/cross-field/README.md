@@ -23,8 +23,8 @@ It holds:
 
 - `cross-field-six-parts-full-cut.mp4` (14:49), with `.srt` captions and chapters: the intro, all six parts and the
   credits;
-- one cut per part, each with its `.srt`: `E1-h2-burner.mp4` (2:46), `E2-cooled-vane.mp4` (1:57),
-  `I1-interbody-cage.mp4` (2:05), `I3-patient-specific.mp4` (1:35), `N1-debris-filter.mp4` (2:34) and
+- one cut per part, each with its `.srt`: `E1-h2-burner.mp4` (2:46), `E2-cooled-vane.mp4` (1:54),
+  `I1-interbody-cage.mp4` (2:05), `I3-patient-specific.mp4` (1:37), `N1-debris-filter.mp4` (2:34) and
   `N2-irradiation-capsule.mp4` (2:53);
 - `cross-field-narration.m4a`: the full cut's voice track;
 - `cross-field-mesh-bundle.zip`: each assembled scene as glTF (`.glb`, one node per component with its label, role
@@ -167,6 +167,9 @@ re-rendered. The wording changes were:
 
 The captions read `test_order.csv` when the cut is composed, so they name the latest commit. The narration picked up
 N1-T08's debris-load limit from the owners group's 46 tests (WCAP-17057-NP), and I3-T02's new wording.
+
+Re-read on 2026-12-23 at `845ca5a9`, thread 3's reply to the synthesis: all 46 rows, with their order, tests,
+standards and stations, read the same as at `2a570c9a`. So `test_order.csv` and the cuts still name `2a570c9a`.
 
 | Part | Stations in order: matrix row, test, what the station shows |
 |---|---|
