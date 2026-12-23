@@ -167,11 +167,11 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     introduce the lab to makers.
   - **Who makes the cages:** FDA's registration data list Nexus Spine, Additive Implants and Foundation Surgical
     Group as specification developers that do not manufacture at their own sites, and Innovasis's Utah site as
-    the manufacturer of its cage lines. They name Zigg Design, a contract manufacturer in Nibley, Utah, as maker of
-    Vy Spine's printed FortiVy cage and most of Vy Spine's line, so Zigg is now a target too, and list 3D Systems'
-    Littleton site as contract manufacturer of interbody devices for other companies. None of these records says
-    who does the printing itself, so that is the first question on each call. The other establishments found are
-    in [`coverage.md`](coverage.md).
+    the manufacturer of its cage lines. They name Zigg Design, a contract manufacturer in Nibley, Utah, as the maker
+    of Vy Spine's printed FortiVy cage and most of Vy Spine's line; Zigg is now a target. 3D Systems' Littleton site
+    is listed as contract manufacturer of interbody devices for other companies. None of these records says who
+    does the printing itself, so that is the first question on each call. [`coverage.md`](coverage.md) lists the
+    other establishments found.
 - **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
   irradiations that need ATR, MITR, TREAT or HFIR do not qualify for rapid-turnaround experiments "due to
   expense/duration" ([NRDS](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5)).
