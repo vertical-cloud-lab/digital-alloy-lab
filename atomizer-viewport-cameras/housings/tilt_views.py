@@ -74,24 +74,19 @@ def wall() -> Image.Image:
     pl.add_mesh(tess(box, 0.1), color=(0.66, 0.67, 0.70), smooth_shading=True, specular=0.1)
     zp, r = H.F2_PIV_Z, H.F2_SLOT_R
     xo = xw - H.WALL
+    rk = r + H.F2_KNOB[0] / 2 + 1.5                                                  # the ticks' inner end
     for deg in range(int(H.F2_TILT_RANGE[0]), int(H.F2_TILT_RANGE[1]) + 1, 5):      # the raised ticks, in black
-        r0, r1 = r + 3.0, r + (7.5 if deg % 10 == 0 else 5.5)
-        t = H.box(xo - 0.7, xo - 0.55, -0.45, 0.45, zp + r0, zp + r1).rotate((0, 0, zp), (1, 0, zp), deg).val()
+        r1 = rk + (4.5 if deg % 10 == 0 else 2.5)
+        t = H.box(xo - 0.7, xo - 0.55, -0.45, 0.45, zp + rk, zp + r1).rotate((0, 0, zp), (1, 0, zp), deg).val()
         pl.add_mesh(tess(t), color=(0.05, 0.05, 0.06), ambient=1.0, diffuse=0.0, specular=0.0)
-    slot = H.cq.Workplane("YZ").circle(1.7).extrude(0.2).translate((xo - 0.8, 0, zp)).val()
-    for k in range(25):                                                               # the slot, in black
-        aa = math.radians(H.F2_TILT_RANGE[0] - 1 + (H.F2_TILT_RANGE[1] - H.F2_TILT_RANGE[0] + 2) * k / 24)
-        pl.add_mesh(tess(slot.translate(H.cq.Vector(0, -r * math.sin(aa), r * math.cos(aa)))), color=(0.05, 0.05, 0.06),
-                    ambient=1.0, diffuse=0.0, specular=0.0)
+    lo, hi = H.F2_TILT_RANGE                                                          # the slot, in black
+    slot = H.f2_arc_slot(r, lo - 1.0, hi + 1.0, 3.4, xo - 0.8, xo - 0.6).val()
+    pl.add_mesh(tess(slot), color=(0.05, 0.05, 0.06), ambient=1.0, diffuse=0.0, specular=0.0)
     steel = (0.80, 0.81, 0.83)
-    pivot = cq.Workplane("YZ").circle(2.9).extrude(1.7).translate((xo - 1.7, 0, zp)).val()     # M3 button head
-    a = math.radians(H.F2_TILT)
-    y, z = -r * math.sin(a), zp + r * math.cos(a)
-    knob = (cq.Workplane("YZ").polygon(16, 8.0).extrude(3.0).translate((xo - 4.2, y, z))
-            .union(cq.Workplane("YZ").circle(2.6).extrude(1.2).translate((xo - 1.2, y, z)))).val()
+    pivot, knob = H.f2_screws()
     pl.add_mesh(tess(pivot), color=steel, smooth_shading=True, specular=0.5)
-    pl.add_mesh(tess(knob), color=steel, smooth_shading=True, specular=0.5)
-    c = np.array([xo, 0.0, zp + 14.0])
+    pl.add_mesh(tess(H.f2_tilt(knob, H.F2_TILT)), color=steel, smooth_shading=True, specular=0.5)
+    c = np.array([xo, 0.0, zp + 16.0])
     pl.camera_position = [tuple(c + np.array([-600.0, 0, 0])), tuple(c), (0, 0, 1)]
     pl.camera.view_angle = 6.0
     img = Image.fromarray(pl.screenshot(return_img=True))
@@ -102,7 +97,7 @@ def wall() -> Image.Image:
     for deg, txt in ((H.F2_TILT_RANGE[0], f"{H.F2_TILT_RANGE[0]:+.0f} deg"), (0.0, "0"),
                      (H.F2_TILT_RANGE[1], f"{H.F2_TILT_RANGE[1]:+.0f} deg")):
         aa = math.radians(deg)
-        p = (xo - 1.0, -(r + 10.5) * math.sin(aa), zp + (r + 10.5) * math.cos(aa))
+        p = (xo - 1.0, -(rk + 8.0) * math.sin(aa), zp + (rk + 8.0) * math.cos(aa))
         ren.SetWorldPoint(*p, 1.0)
         ren.WorldToDisplay()
         dx, dy, _ = ren.GetDisplayPoint()
@@ -130,9 +125,10 @@ def main():
     lo, hi = H.F2_TILT_RANGE
     a = caption(section(), "Cut through the HQ Camera's axis (up: 12 o'clock)",
                 [f"Solid: as drawn, {H.F2_TILT:+.1f} deg (the 8 Oct set-up). See-through: {lo:+.0f} and {hi:+.0f} deg.",
-                 "Red line: where the HQ looks. Its lens stays inside the spigot at every tilt."])
+                 "Red line: where the HQ looks. Nothing comes within 1.4 mm of the plate at any tilt,",
+                 "so the plate's opening is just the spigot's 12-sided bore."])
     b = caption(wall(), "The 9 o'clock wall, from outside",
-                ["Pivot screw (M3, into an insert in the cradle) and the lock thumbscrew in its arc slot.",
+                ["Pivot screw (M3, into an insert in the cradle's lever) and the lock thumbscrew in the arc slot.",
                  "Loosen it, slide it along the slot to aim, tighten it. Ticks every 5 deg, long ones every 10."])
     fig = Image.new("RGB", (a.width + b.width + 30, max(a.height, b.height) + 20), "white")
     fig.paste(a, (10, 10))

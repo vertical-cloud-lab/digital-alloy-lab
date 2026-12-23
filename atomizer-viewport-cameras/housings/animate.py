@@ -95,15 +95,22 @@ def new_scene(name, title) -> S.Scene:
 # ================================================================================================= front
 def front():
     sc = new_scene("front_unit_assembly", "Front port: two cameras and a 5 in screen on AMAZEMET's LED ring, no screws")
-    N = add_unit(sc, "front", {"display_5in_hdmi": "bezel"})
-    for st in ("box", "cameras", "tilt", "pi", "bezel"):
+    N = add_unit(sc, "front", {"display_5in_hdmi": "bezel", "hq_camera_m12": "hq", "front_thumbscrew": "knob",
+                               "front_pivot_screw": "pivot"})
+    for st in ("hq", "knob"):                     # the HQ and the thumbscrew ride on the cradle when it tilts
+        sc.parent[f"front:{st}"] = "front:tilt"
+    for st in ("box", "cameras", "tilt", "hq", "knob", "pivot", "pi", "bezel"):
         sc.show(N[st], 0.0)
     off = 230.0
     sc.gmat["front:unit"] = S.T((0, 0, off))
     face = world("front", (0, 0, 0))
     out = world("front", (0, 0, off))
+    R = PL["front"][:3, :3]
     cam_far = [tuple(face + np.array([-430.0, -760.0, 560.0])), tuple(face + np.array([0, 0, 40.0])), (0, 0, 1)]
     cam_unit = [tuple(out + np.array([-330.0, -330.0, 330.0])), tuple(out), (0, 0, 1)]
+    # from the 9 o'clock side and a little above the casing's open top: the cradle, its lever and the wall
+    nine = world("front", (-20.0, 0, off + 20.0))
+    cam_nine = [tuple(nine + R @ np.array([-300.0, -120.0, 260.0])), tuple(nine), tuple(R @ np.array([0, 1.0, 0]))]
     sc.cam = cam_far
     lab_ring = [("LED ring: 168 across,\n49 deep, 65 hole", world("front", (-70, 30, -25)), (0.12, 0.58)),
                 ("switch pod", world("front", (100, 0, -20)), (0.86, 0.62))]
@@ -111,35 +118,52 @@ def front():
             "rises 41 deg. The furnace's foot touches the ring's back edge, so the unit stays inside the ring's face.",
             1.5, hold=1.5, labels=lab_ring)
     sc.step("F.1", "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided "
-            "hole. Nothing screws into the ring or reaches down its sides.", 2.2,
-            fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit,
+            "hole. Its plate's only opening is the spigot's bore. Nothing screws into the ring or reaches down its "
+            "sides.", 2.2, fly(sc, "front:box", N["box"], (0, 0, 1), 80.0), hold=0.8, cam_to=cam_unit,
             labels=[("TPU sleeve", world("front", (0, -33, off - 12)), (0.14, 0.72))])
+
     def cams(u):
         fly(sc, "front:cameras", N["cameras"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
-    sc.step("F.2", "Camera Module 3 Wide, square to the glass toward 3 o'clock, on four bosses on a bridge in the spigot; "
-            "its lens stops 1 mm inside the spigot's end.", 2.0, cams, hold=0.8,
+    sc.step("F.2", "Camera 1, the Camera Module 3 Wide: square to the glass on the 3 o'clock side, on four bosses on a "
+            "bridge across the spigot (M2 screws). Its lens stops 1 mm inside the spigot's end.", 2.0, cams, hold=0.8,
             labels=[("Camera Module 3 Wide", world("front", (H.F2_W_X, -20, off - 5)), (0.80, 0.30))])
-    sc.step("F.3", "HQ Camera M12 (16 mm lens) on its tilting cradle, toward 9 o'clock. The cradle's tube runs in a U "
-            "bearing out to the 9 o'clock wall, where a thumbscrew in an arc slot sets and locks the tilt.", 2.2,
-            fly(sc, "front:tilt", N["tilt"], (0, 0, 1), 90.0), hold=0.8,
-            labels=[("HQ Camera M12", world("front", (H.F2_HQ_X, -25, off + 20)), (0.15, 0.35))])
-    sc.step("F.4", "Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras. Its USB-C power comes out of the "
-            "bottom wall.", 1.8, fly(sc, "front:pi", N["pi"], (0, 0, 1), 90.0), hold=0.8)
+    sc.step("F.3", "The HQ's cradle (gray, one flat print): a ring, an arm out to the 9 o'clock wall, and a lever "
+            "plate against the wall with two M3 inserts. It hangs from the wall; nothing under it.", 2.0,
+            fly(sc, "front:tilt", N["tilt"], (0, 0, 1), 90.0), hold=0.8, cam_to=cam_nine,
+            labels=[("lever plate", world("front", (H.f2_wall_x() + 3, 0, off + H.F2_PIV_Z + 14)), (0.20, 0.30)),
+                    ("cradle ring", world("front", (H.F2_HQ_X, -24, off + H.F2_BOARD_Z - 4)), (0.62, 0.78))])
+    sc.step("F.4", "Camera 2, the HQ Camera M12 with its 16 mm lens, screws onto the cradle's four bosses from behind "
+            "(M2.5). Its lens mount sits in the ring, its tripod tab toward 12 o'clock.", 2.0,
+            fly(sc, "front:hq", N["hq"], (0, 0, 1), 70.0), hold=0.8,
+            labels=[("HQ Camera M12", world("front", (H.F2_HQ_X, -25, off + 30)), (0.62, 0.22))])
+
+    def screws(u):
+        fly(sc, "front:pivot", N["pivot"], (-1, 0, 0), 40.0)(u)
+        fly(sc, "front:knob", N["knob"], (-1, 0, 0), 40.0)(u)
+    sc.step("F.5", "From outside the 9 o'clock wall: an M3 pivot screw on the tilt axis, and an M3 thumbscrew through the "
+            "arc slot, both into the lever's inserts.", 2.0, screws, hold=0.8,
+            labels=[("pivot screw", world("front", (H.f2_wall_x() - 10, 0, off + H.F2_PIV_Z)), (0.18, 0.62)),
+                    ("thumbscrew", world("front", (H.f2_wall_x() - 10, 0, off + H.F2_PIV_Z + H.F2_SLOT_R)),
+                     (0.18, 0.28))])
+    sc.step("F.6", "Pi 5 with its Active Cooler on four M2.5 inserts, over both cameras. Its USB-C power comes out of "
+            "the bottom wall.", 1.8, fly(sc, "front:pi", N["pi"], (0, 0, 1), 90.0), hold=0.8, cam_to=cam_unit)
+
     def bez(u):
         fly(sc, "front:bezel", N["bezel"], (0, 0, 1), 90.0)(u)
         sc.show(N["box"], 0.3 + 0.7 * u)
-    sc.step("F.5", "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws "
+    sc.step("F.7", "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws "
             "into inserts.", 1.8, bez, hold=0.8)
+
     def on(u):
         sc.gmat["front:unit"] = S.T((0, 0, off * (1 - u)))
-    sc.step("F.6", "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port "
+    sc.step("F.8", "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port "
             "slopes, so the unit's own weight holds it on. Pull it straight off.", 2.5, on, hold=1.2,
             cam_to=cam_far, still=True)
     # the HQ swings through its range: seen from the 9 o'clock side, with the box and bezel see-through
     wall = world("front", (H.f2_wall_x() - 2.4, 0, 30))
-    side = [tuple(wall + (PL["front"][:3, :3] @ np.array([-420.0, -60.0, 140.0]))), tuple(world("front", (-20, 0, 5))),
-            tuple(PL["front"][:3, :3] @ np.array([0, 1.0, 0]))]
+    side = [tuple(wall + (R @ np.array([-420.0, -60.0, 140.0]))), tuple(world("front", (-20, 0, 5))),
+            tuple(R @ np.array([0, 1.0, 0]))]
     lo, hi = H.F2_TILT_RANGE
 
     def swing(u):
@@ -147,11 +171,13 @@ def front():
         a = H.F2_TILT + (hi - H.F2_TILT) * math.sin(math.pi * 2 * u) if u < 0.5 else \
             H.F2_TILT + (lo - H.F2_TILT) * math.sin(math.pi * 2 * (u - 0.5))
         sc.gmat["front:tilt"] = H.f2_tilt_matrix(a - H.F2_TILT)
-    sc.step("F.7", f"The HQ tilts {lo:+.0f} to {hi:+.0f} deg toward 12 o'clock and back: loosen the thumbscrew, slide it "
-            "along the slot while watching the screen, and tighten it.", 4.0, swing, hold=0.6, cam_to=side)
+    sc.step("F.9", f"The HQ tilts {lo:+.0f} to {hi:+.0f} deg toward 12 o'clock and back: loosen the thumbscrew, slide it "
+            "along the slot while watching the screen, and tighten it. Nothing touches at any angle.", 4.0, swing,
+            hold=0.6, cam_to=side)
+
     def back(u):
         sc.show(N["box"] + N["bezel"] + N["pi"], 0.25 + 0.75 * u)
-    sc.step("F.8", "Drawn at -7.5 deg: aimed at the landing spot in the 8 Oct set-up, how the lab runs the stack now.",
+    sc.step("F.10", "Drawn at -7.5 deg: aimed at the landing spot in the 8 Oct set-up, how the lab runs the stack now.",
             1.5, back, hold=1.2)
     return sc.save()
 
@@ -201,13 +227,17 @@ def door():
 # =================================================================================================== top
 def top():
     sc = new_scene("top_unit_assembly", "Lid window: Camera Module 3 on a magnetic arm from the cabinet's top")
-    N = add_unit(sc, "top", {})
+    N = add_unit(sc, "top", {"top_screen_bezel": "sbezel", "touch_display_2_5in_top": "sbezel", "pi5_top": "spi",
+                             "active_cooler_top": "spi", "top_standoffs": "spi", "top_screen_magnets": "smag",
+                             "top_back_screws": "sscrew"})
     for st in N:
         sc.show(N[st], 0.0)
     for st in ("base", "arm", "pod"):
         sc.parent[f"top:{st}"] = "top:lift"
     sc.parent["top:lift"] = "top:unit"
     sc.gmat["top:lift"] = np.eye(4)
+    sc.parent["top:spi"] = "top:sbezel"            # the Pi rides on the display once it is on its stand-offs
+    sc.gmat.setdefault("top:sbezel", np.eye(4))
     # the line of sight, from the lens through the window to the melt (world, its own group)
     line = pv.Line(G["lens"], G["aim"]).tube(radius=2.0, n_sides=12)
     sc.add("sight", line, (0.85, 0.10, 0.08), "sightline", opacity=0.9, shown=False)
@@ -230,16 +260,48 @@ def top():
     sc.step("T.3", "Camera pod (ASA) on the rod's end: a Camera Module 3, its lens 200 mm from the window on the line "
             "to the melt. An M3 set screw holds it on the rod.", 2.0,
             fly(sc, "top:pod", N["pod"], -G["ey"], 120.0), hold=0.6)
+    # the screen's box, put together on the cabinet top beside the dock: close up from the front left, then behind
+    scr_front = [tuple(SCREEN + np.array([-300.0, -520.0, 300.0])), tuple(SCREEN + np.array([0, -40.0, -10.0])),
+                 (0, 0, 1)]
+    scr_back = [tuple(SCREEN + np.array([-420.0, 520.0, 320.0])), tuple(SCREEN), (0, 0, 1)]
     fb = fly(sc, "top:box", N["box"], (0, 0, 1), 120.0)
-    def box_and_cable(u):
-        fb(u)
-        sc.show(N.get("cable", []), min(1.0, max(0.0, 2.0 * u - 1.0)))
-    sc.step("T.4", "The Pi 5 and the 5 in Touch Display 2 go in a box at the cabinet's front edge beside the dock, "
-            "sideways and facing the operator. Raspberry Pi's 500 mm camera cable runs from its top along the rod.",
-            2.0, box_and_cable, hold=0.8)
+    sc.step("T.4", "The screen's box (orange PETG) stands on the cabinet top at its front edge, beside the dock: its "
+            "foot reaches forward under the screen.", 1.8, fb, hold=0.6, cam_to=scr_front)
+
+    def mags(u):
+        fly(sc, "top:smag", N["smag"], (0, 0, 1), 70.0)(u)
+        sc.show(N["box"], 1.0 - 0.6 * math.sin(math.pi * u))
+    sc.step("T.5", "Four 8 x 3 mm magnets drop into blind pockets in the foot's top: two in front of the screen, two "
+            "inside the box. 0.8 mm of the foot stays under each, so the steel pulls them in.", 2.0, mags, hold=0.6)
+    out_y = -150.0
+
+    def screen_in(u):
+        sc.gmat["top:sbezel"] = S.T((0, out_y, 0))
+        sc.show(N["sbezel"], min(1.0, u * 2.5))
+        fly(sc, "top:spi", N["spi"], (0, 0, 1), 90.0)(max(0.0, min(1.0, (u - 0.3) / 0.7)))
+    sc.step("T.6", "The Pi 5 with its Active Cooler goes on the Touch Display 2's back, on four M2.5 x 16 stand-offs in "
+            "place of the display's screws. The display sits in the bezel, the door casing's.", 2.4, screen_in,
+            hold=0.8)
+
+    def close(u):
+        sc.gmat["top:sbezel"] = S.T((0, out_y * (1 - u), 0))
+    sc.step("T.7", "Screen, Pi and bezel close the box's open front; four M3 screws through the bezel into its inserts.",
+            1.8, close, hold=0.6)
+
+    def screws(u):
+        fly(sc, "top:sscrew", N["sscrew"], (0, 1, 0), 60.0)(u)
+        sc.show(N["box"], 1.0 - 0.55 * math.sin(math.pi * min(1.0, u * 1.2)))
+    sc.step("T.8", "From behind: four M2.5 screws through the bosses in the back into the stand-offs, so the box, Pi "
+            "and screen are one piece. The cooler breathes through the grille and funnel in the back.", 2.2, screws,
+            hold=0.8, cam_to=scr_back)
+
+    def cable(u):
+        sc.show(N.get("cable", []), u)
+    sc.step("T.9", "Raspberry Pi's 500 mm camera cable runs from the box's top along the rod to the camera.", 1.6,
+            cable, hold=0.6, cam_to=cam_b)
     def sight(u):
         sc.show(["sight"], u)
-    sc.step("T.5", f"The camera looks through the window to the melt, {G['below_level']:.0f} deg below level and "
+    sc.step("T.10", f"The camera looks through the window to the melt, {G['below_level']:.0f} deg below level and "
             f"{G['off_normal']:.0f} deg off the window's normal, {G['melt_dist']:.0f} mm away.", 1.5, sight,
             hold=1.2, cam_to=cam_a, labels=[("line of sight", (G["lens"] + G["window"]) / 2, (0.18, 0.55))],
             still=True)
@@ -247,12 +309,12 @@ def top():
     def lid(u):
         sc.gmat["hood"] = S.R((0, -1, 0), 105.0 * math.sin(math.pi * u), hinge)
         sc.show(["sight"], 1.0 - min(1.0, 4 * u) if u < 0.5 else min(1.0, 4 * (u - 0.75)) if u > 0.75 else 0.0)
-    sc.step("T.6", f"The lid opens and closes past the arm: in the model the nearest gap is {ARM_GAP:.0f} mm. Check "
+    sc.step("T.11", f"The lid opens and closes past the arm: in the model the nearest gap is {ARM_GAP:.0f} mm. Check "
             "it on the machine before the first run.", 3.2, lid, hold=0.4, cam_to=cam_lid)
     def lift(u):
         k = math.sin(math.pi * u)
         sc.gmat["top:lift"] = S.T((0, 0, 90.0 * k))
-    sc.step("T.7", "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same "
+    sc.step("T.12", "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same "
             "spot, aimed as before, as long as the knob stays locked.", 2.6, lift, hold=1.2, cam_to=cam_a)
     return sc.save()
 

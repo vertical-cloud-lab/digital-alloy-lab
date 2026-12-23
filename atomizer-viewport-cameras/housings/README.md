@@ -1,7 +1,7 @@
 # Housings for the three viewport cameras
 
 Printed housings for the rePowder's three camera units (#147), drawn in CadQuery from Gage Erickson's measurements of
-21 December ([readings](../measure/2026-12-21-photos/README.md)) and changed twice on 22 December after his reviews.
+21 December ([readings](../measure/2026-12-21-photos/README.md)) and changed twice on 22 December after Gage's reviews.
 First: one camera at the front, square to the window, with nothing screwed into the LED ring; and a Camera Module 3
 on a magnetic arm over the lid window. Then, for printing the front and door casings: the lip that reached down the
 side of the LED ring is gone, their STEP files hold only the printed parts, and each casing's bottom and top have a
@@ -16,13 +16,17 @@ box on the cabinet top was redrawn around the door casing's bezel, and the 2.8 i
 [`exports/top-2in8/`](exports/top-2in8/) as a fallback ([The top unit's screen](#the-top-units-screen)). Later that day
 the box was redrawn around a **Raspberry Pi Active Cooler** for that Pi (Sterling): 3 mm deeper, with a grille and
 funnel in the back that feed the fan, and louvers in the left wall that let the warm air out backward
-([Cooling](#cooling-the-raspberry-pi-active-cooler)). The box works without the cooler too.
+([Cooling](#cooling-the-raspberry-pi-active-cooler)). The box works without the cooler too. Then came Gage's review
+of the same day ([below](#gages-review-23-december)). In the front, the HQ now sits 6 mm higher and tilts about an
+axis through its cradle, so the plate's only opening is the spigot's bore. The cradle is one flat print, with no
+bearing and one clean arc slot. In the top screen's box, the magnet pockets open on the foot's inside, and the four
+bosses take screws.
 Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ Camera, Camera Module 3, Touch
 Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 
 | Unit | Window | Holds on by | Camera | Display |
 |---|---|---|---|---|
-| **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and the plate on the ring's face; no screws, and nothing down the ring's sides | Camera Module 3 Wide, square to the glass; HQ Camera M12 + 16 mm lens on a cradle that tilts −15° to +25° | Elecrow 5 in HDMI |
+| **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and the plate on the ring's face; no screws, and nothing down the ring's sides | Camera Module 3 Wide, square to the glass; HQ Camera M12 + 16 mm lens on a cradle that tilts −10° to +25° | Elecrow 5 in HDMI |
 | **Door** | the door window (DN40) above the stack ("back viewport") | a skirt over the window's nut and 4 magnets on its face | Camera Module 3 Wide | Touch Display 2, 5 in |
 | **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens), turned over in its pod | Touch Display 2, 5 in, sideways, in a box at the cabinet top's front edge, on Raspberry Pi's 500 mm camera cable; the Pi has an Active Cooler |
 
@@ -63,9 +67,9 @@ Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 
 | Part | Size (mm) | Material | Print | ≈ g |
 |---|---|---|---|---|
-| [front_box](exports/stl/front_box.stl) | 138 × 138 × 71.5 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 155 |
+| [front_box](exports/stl/front_box.stl) | 138 × 138 × 77 | PETG, black | standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot | 167 |
 | [front_sleeve](exports/stl/front_sleeve.stl) | 65.4 across flats × 11.5 | TPU 95A | with the box (a body of `front_bottom.step`), or alone, upright | 4 |
-| [front_hq_cradle](exports/stl/front_hq_cradle.stl) | 75 × 45 × 33.5 | PETG, black | as drawn: its ring and tube on the bed, the sector plate standing up; no supports | 10 |
+| [front_hq_cradle](exports/stl/front_hq_cradle.stl) | 74 × 43 × 31.5 | PETG, black | as drawn: its ring, arm and the lever's foot on the bed, the lever standing up; no supports | 9 |
 | [front_bezel](exports/stl/front_bezel.stl) | 135 × 109 × 18 | PETG, black | face down | 80 |
 | [door_box](exports/stl/door_box.stl) | 154 × 104 × 46 | PETG, black | standing on the skirt (12 mm under the back), supports under the back | 115 |
 | [door_bezel](exports/stl/door_bezel.stl) | 154 × 102 × 19 | PETG, black | face down | 76 |
@@ -74,7 +78,7 @@ Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 | [top_screen_box](exports/stl/top_screen_box.stl) | 154 × 107 × 57.5 | PETG | on its back, walls up; no supports (the funnel leans 25° and the louvers 45°) | 128 |
 | [top_screen_bezel](exports/stl/top_screen_bezel.stl) | 154 × 102 × 18.5 | PETG | face down; the same part as door_bezel | 76 |
 
-About 545 cm³ in all, about 690 g solid (the front and door casings 346 cm³, about 440 g). The largest parts are
+About 551 cm³ in all, about 700 g solid (the front and door casings 355 cm³, about 450 g). The largest parts are
 the door box (154 × 104 mm) and the top screen's box (154 × 107 mm), so everything fits an A1 mini's 180 mm bed as well as the H2D's. The one-camera fallback's
 boxes are in [`exports/one-camera/`](exports/one-camera/) (138 × 138 × 63, about 150 g each).
 
@@ -89,7 +93,7 @@ bed:
 |---|---|---|---|---|
 | [`front_bottom.step`](exports/print/front_bottom.step) | front casing's bottom: the box | `front_box_PETG` and `front_sleeve_TPU`, the sleeve on the spigot where it goes | standing on the spigot, the sleeve's end on the bed too | under the plate, and inside the spigot |
 | [`front_top.step`](exports/print/front_top.step) | front casing's top: the bezel that holds the 5 in screen | `front_bezel_PETG` | face down | none |
-| [`front_hq_cradle.step`](exports/print/front_hq_cradle.step) | inside the front casing: the HQ Camera's tilting cradle | `front_hq_cradle_PETG` | as drawn, on its ring and its tube's underside | none |
+| [`front_hq_cradle.step`](exports/print/front_hq_cradle.step) | inside the front casing: the HQ Camera's tilting cradle | `front_hq_cradle_PETG` | as drawn, on its ring, arm and the lever's foot | none |
 | [`door_bottom.step`](exports/print/door_bottom.step) | door casing's bottom: the box | `door_box_PETG` | standing on the skirt | under the back |
 | [`door_top.step`](exports/print/door_top.step) | door casing's top: the bezel that holds the Touch Display 2 | `door_bezel_PETG` | face down | none |
 | [`one-camera/front_bottom_1cam_hq.step`](exports/one-camera/front_bottom_1cam_hq.step), [`_1cam_cm3`](exports/one-camera/front_bottom_1cam_cm3.step) | the fallback: the one-camera casing's bottom, for the HQ Camera M12 alone or a Camera Module 3 alone; its top is `front_top.step` | as `front_bottom` | as `front_bottom` | as `front_bottom` |
@@ -130,37 +134,71 @@ Inside, side by side in the spigot:
   the lens side) onto four bosses on a bridge from the spigot's 3 o'clock wall. Its lens stops 1 mm inside the spigot's
   end, 18 mm from the glass, so the unit can still be set down on its spigot.
 - **HQ Camera M12** with the 16 mm lens, 13 mm toward 9 o'clock, on a printed **cradle** that tilts it toward 12 or
-  6 o'clock about a level axis through the board's front face. The board screws onto the cradle's four bosses from
-  behind (M2.5 self-tapping). The cradle's tube runs out along the axis, through an open-topped U bearing, to a sector
-  plate against the inside of the casing's 9 o'clock wall:
-  - an **M3 screw through the wall** into a heat-set insert on the axis is the pivot;
-  - an **M3 thumbscrew through an arc slot** in the wall, into an insert in the sector, sets the tilt and locks it.
+  6 o'clock about a level axis. The cradle is one flat piece:
+  - a **ring** round the HQ's lens mount, with four bosses the board screws onto from behind (M2.5 self-tapping);
+  - an **arm** out to the casing's 9 o'clock wall;
+  - a 6 mm **lever plate** against the inside of that wall, holding two M3 heat-set inserts.
+
+  The tilt axis runs through the ring, 5 mm in front of the board, near the middle of the lens mount. So the HQ turns
+  about its own middle, and nothing of it swings down onto the plate. Two screws through the wall hold the cradle:
+  - an **M3 × 8 button-head screw** into the lower insert, on the axis, is the pivot;
+  - an **M3 thumbscrew through an arc slot**, 22 mm above the axis, into the upper insert, sets the tilt and locks it.
     Loosen it, slide it along the slot while watching the screen, and tighten it. Raised ticks beside the slot read
-    the tilt every 5° (long ones every 10°), from −15° to +25°; [the figure](renders/front_tilt.png) shows which end
-    is which.
+    the tilt every 5° (long ones every 10°), from −10° to +25°. The thumbscrew's head is the pointer, and
+    [the figure](renders/front_tilt.png) shows which end is which.
+
+  The cradle hangs from the wall on those two screws, with no bearing under it. When the thumbscrew is tightened, it
+  clamps the lever to the wall.
   - The HQ sits with its tripod tab toward 12 o'clock, so its picture comes out upside down: rotate it 180° in
     software (picamera2's `Transform(hflip=1, vflip=1)`, which costs nothing).
 - **The tilt it needs** (`renders/front_views.json`), aiming at where the stream lands in the model: **−7.5°** in the
   8 October set-up (how the lab runs the stack now; the casing is drawn at this angle), **+14°** in the training
-  set-up and **+18.5°** in the 6 October one. The range, −15° to +25°, leaves room either way. If the port's 41° was
+  set-up and **+18.5°** in the 6 October one. The range, −10° to +25°, covers all three with room either way. If the port's 41° was
   read off the ring's face and its axis really rises 49°, the camera looks further down into the chamber and each
   angle is about 6° higher (−1.5°, +19.5° and +24°), still inside the range. On 5 November, on the October model
   (port at 21.6°), the estimate was 24° down to 5° up; Gage's 41° is what moved it.
-- **Focusing the HQ:** its lens sits 7 mm inside the spigot's open end. Lift the unit off the ring, turn the lens with a
+- **Focusing the HQ:** its lens sits about 13 mm inside the spigot's open end. Lift the unit off the ring, turn the lens with a
   fingertip through the spigot, put the unit back and look at the screen; or focus it on the bench first, at the
   distance it will work at (lens to landing spot: 231 mm in the 8 October set-up, 158 to 165 mm in the others). Each
   set-up needs its own focus, so refocus when the tilt changes.
 - The **Pi 5** and its Active Cooler sit on four M2.5 inserts above both cameras, USB-C out through the bottom wall,
-  and the **5 in HDMI screen** in the bezel closes the box with four M3 screws into inserts. The box is 8.5 mm deeper
-  than the one-camera casing's, so the Pi clears the HQ and its cable at full tilt. The inserts are on the holes of
-  Raspberry Pi's drawing, which are 10 mm off the board's center toward its USB-C end (23 December; until then they
-  were centered, and a real Pi would have sat 10 mm toward its Ethernet end, half blocking its USB-C plug). The Pi and
-  its cooler are drawn to Raspberry Pi's drawings (`pi5_front()`): the cooler's top is 6.7 mm from the screen's back.
+  and the **5 in HDMI screen** in the bezel closes the box with four M3 screws into inserts. The box is 14 mm deeper
+  than the one-camera casing's (5.5 mm more than before the review), so the Pi clears the HQ's tripod tab and
+  connector at +25°. The inserts are on the holes of Raspberry Pi's drawing, which are 10 mm off the board's center
+  toward its USB-C end. Since the review they are centered on the casing, so all four bosses stand on the plate (two
+  used to overhang the spigot's bore), and the board sits 10 mm toward 3 o'clock with the USB-C opening moved along
+  with it. The Pi and its cooler are drawn to Raspberry Pi's drawings (`pi5_front()`): the cooler's top is 6.7 mm
+  from the screen's back.
 
-**To put it together:** screw the HQ onto the cradle, lower the cradle in from the top (the tube drops into the U
-bearing, the sector against the wall), then from outside put in the pivot screw and the thumbscrew. Screw the Camera
-Module 3 Wide onto its bosses through the spigot. Plug both cameras into the Pi (two Standard–Mini cables), screw the
-Pi on, then the bezel.
+**To put it together** (the [front GIF](renders/front_unit_assembly.gif) shows each step):
+1. Screw the Camera Module 3 Wide onto its bosses through the spigot.
+2. Press the two M3 inserts into the cradle's lever and screw the HQ onto the cradle.
+3. Lower the cradle in from the top, its lever against the 9 o'clock wall.
+4. From outside the wall, put in the pivot screw and the thumbscrew.
+5. Plug both cameras into the Pi with two Standard–Mini cables. The Pi's camera sockets are on its top face, so loop
+   each ribbon up past the Pi's edge.
+6. Screw the Pi on, then the bezel.
+
+#### Gage's review, 23 December
+
+Gage found it hard to see how both cameras fit, and some geometry looked unnecessary or complicated. Both were fair:
+
+- **The odd opening in the plate.** The HQ tilted about its board's front face. At the ends of the range its lens
+  mount and tripod tab swung below the plate, so a 51 mm circle and a notch were cut into the plate and the spigot's
+  top. That is the irregular opening in Gage's screenshot. Now the axis runs through the cradle's ring, 5 mm in front of
+  the board, and the HQ sits 6 mm higher. Nothing comes within 1.4 mm of the plate at any tilt, so the opening is just
+  the spigot's 12-sided bore.
+- **Parts that weren't needed.** The cradle's tube ran in an open-topped U bearing on the plate, out to a flag-shaped
+  sector plate. The arc slot was drilled as 25 overlapping holes. Now the cradle is a ring, a straight arm and a lever
+  plate, printed flat. It hangs from the wall on the pivot screw and the thumbscrew, with no bearing, and the slot is
+  one smooth arc.
+- **Two of the Pi's bosses overhung the spigot's bore**, so they would have printed over a hole. The Pi's holes are
+  now centered on the casing, and all four bosses stand on the plate.
+- **The plate's corners at 12 and 6 o'clock** stick out past the box. These stay: the plate needs its full 12 sides
+  to sit flat on the ring's face.
+- **The tilt and collisions** were checked again (see [Checks](#checks)): no overlaps from −10° to +25°, and the
+  nearest anything comes is 1.25 mm. The range was −15° to +25°. No set-up needs less than −7.5°, and −10° keeps the
+  box 5.5 mm shallower than −15° would.
 
 ### The HQ Camera in the front casing
 
@@ -227,8 +265,13 @@ chamber Pi now. Its box is drawn to Raspberry Pi's product brief
 unchanged: `top_screen_top.step` is the same solid as `door_top.step`. The box is new: the bezel's outline, 27 mm
 deep (24 before the Active Cooler), with a foot that reaches 30.5 mm in front of the screen. The Pi 5 screws onto the display's stand-offs as Raspberry
 Pi intends, with its USB and Ethernet end toward the display's portrait bottom (as on the melt chamber Pi in the
-22 December photos: its USB-C end toward the display's own connector), and four bosses in the box's back press
-on the stand-offs' screw heads, so the screws hold the Pi and the box holds the display against the bezel.
+22 December photos: its USB-C end toward the display's own connector). Its four holes take **M2.5 × 16 male-female
+hex stand-offs** (5 mm across flats) in place of the display's four screws. Four bosses in the box's back reach to
+0.2 mm short of the stand-offs' ends. An **M2.5 × 12 screw** goes through each boss into its stand-off, from a
+counterbore in the back (Gage, 23 December: the bosses had no holes for screws). The box, the Pi and the screen are
+then one piece, and the box holds the display against the bezel. The bosses stop behind the cooler's top, so they no
+longer need cutting back round its push pins and FAN socket. In the model the stand-offs come 0.1 mm from the cooler's
+heatsink, at its lobes round the push pins; check that on the real parts.
 
 - **Sideways (landscape), not upright.** The Camera Module 3's picture is 16:9. Sideways it fills the 1280 × 720 screen;
   upright it is a 720 × 405 band across a third of the screen. Cropped to the lid window (about 1.35 : 1), it fills
@@ -250,11 +293,18 @@ on the stand-offs' screw heads, so the screws hold the Pi and the box holds the 
   gone: out of the back the 500 mm cable comes up 12 mm short, and the slot would let warm air out beside the cooler's
   intake. The display's ribbon goes to CAM/DISP 1 inside the box. The right side and the back face open cabinet top,
   so all of them can be reached with the box in place.
-- **Stable, with its magnets.** The whole box weighs about 399 g with the cooler (about 20 g of it), its center of
+- **Magnets on the inside of the foot** (Gage, 23 December). Each magnet sits in a blind pocket that opens on the
+  foot's top, with 0.8 mm of the foot left under it. Nothing shows underneath, and the steel pulls each magnet down
+  into its pocket rather than out of it. The two at the back are put in from inside the box, through its bottom wall,
+  before the bezel goes on. The two in front of the bezel go in from the foot's top face. Put a drop of glue in each
+  pocket so the magnets stay put while the box is off the cabinet. The foot is 0.2 mm thicker (4.0 mm) to make room
+  for the skin.
+- **Stable, with its magnets.** The whole box weighs about 406 g with the cooler (about 20 g of it), its center of
   mass 48.5 mm up. By its weight alone it is not stable enough: about 1.0 N (105 g) pushed square to the screen at its
   top edge tips it back, 1.1 N tips it forward, and 1.2 N slides it, so a firm tap on the touch screen could knock it
-  over. Four 8 × 3 mm N52 magnets in its foot, at an estimated 5 N each on the painted sheet steel, raise that to about
-  6.3 N to tip it and 7 N to slide it. The deeper box is a little steadier than the 24 mm one (0.9 N and 6.1 N to tip
+  over. Four 8 × 3 mm N52 magnets in its foot raise that to about 4.2 N to tip it and 4.8 N to slide it. That
+  assumes an estimated 3 N each through the foot's 0.8 mm skin, against about 5 N with the magnet on the paint
+  itself. The deeper box is a little steadier than the 24 mm one (0.9 N and 6.1 N to tip
   it back), since its foot is 3 mm longer at the back. If the magnets hold weakly, put double-sided VHB tape under the
   foot instead.
 - **The camera cable:** Raspberry Pi's own 500 mm cable, out of the box's top and along the rod; see
@@ -458,17 +508,21 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ## Checks
 
-- **No overlaps.** 95 pairs were checked with exact solids: every printed and bought part of each unit against the
+- **No overlaps.** 107 pairs were checked with exact solids: every printed and bought part of each unit against the
   measured port parts, and against the unit's other parts (`checks` in `parts.json`). The overlaps left are meant: the
   TPU sleeve is 0.2 mm a side bigger than the ring's hole, and the top camera's cable, drawn as a 3 mm bar along its
   center line, touches what it plugs into or lies on (the camera, the pod and its lid, the rod and the Pi). Under the
   arm's clamp it clears it by 0.4 mm. The top screen's Active Cooler is a piece of its own, checked like the rest.
   The bought parts (Pi, cameras, screens, magnets, the cooler) are still
   in the model for this check and for the renders; they are just left out of the front and door STEP files.
-- **The HQ's tilt:** the HQ and its cradle were turned through −15° to +25° in 2.5° steps against every other piece of
-  the front unit and the measured port (`front_tilt_sweep` in `parts.json`). Nothing overlaps at any angle. Apart from
-  the cradle's own bearing (0.35 mm a side) and its sector on the wall (0.4 mm), the nearest anything comes is 2.0 mm,
-  and 1.35 mm at +25° (the HQ's mount over the Wide's bridge).
+- **The HQ's tilt:** the HQ, its cradle and the thumbscrew were turned through −10° to +25° in 2.5° steps against
+  every other piece of the front unit and the measured port (`front_tilt_sweep` in `parts.json`).
+  - Nothing overlaps at any angle. That includes the thumbscrew's shank in the arc slot and the pivot screw in its
+    hole, so the slot covers the whole range.
+  - Apart from the lever plate on the wall (0.4 mm, by design), the nearest anything comes is 1.25 mm, at +17.5°: the
+    corner of the HQ's board to one of the Pi's bosses.
+  - Nothing comes within 1.42 mm of the plate (at +25°; `floor_gap_mm`). Before the review the HQ needed the plate cut
+    away under it.
 - **The print files:** each is valid, lies on the bed (lowest point at z = 0) and fits an A1 mini's 180 mm bed; in
   `front_bottom.step` the box and sleeve touch and don't overlap (`print_files` in `parts.json`).
 - **The lid's swing:** the lid turned about its hinge in 15° steps up to 105° (as in the GIF), against every part of
@@ -478,11 +532,12 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   83 mm in from its left edge, its foot 0.5 mm back from
   the front edge, and doesn't cut into it. It is 12.4 mm from the dock, 32.8 mm from the
   magnetic base and 41.1 mm from the arms as aimed, and 147 mm from the closed lid.
-  Its bezel and the door's differ by 0 mm³. It takes 57.5 mm of the cabinet top front to back, foot included
+  Its bezel and the door's are the same solid: their vertices match to 0.003 mm (`vertex_max_diff_mm`; a boolean of
+  the two leaves a 48 mm³ film along their coincident faces, so it can't show that). It takes 57.5 mm of the cabinet top front to back, foot included
   (3 mm more than before).
 - **The Active Cooler in it** (`top_screen_cooling` in `parts.json`): nothing overlaps, with the cooler or without it.
-  The box comes 1.0 mm from the cooler (the funnel's mouth over the fan, and the bosses round its push pins) and
-  0.2 mm from the Pi (a boss beside the USB-C socket, as before). The check also gives the room over the fan, the
+  The box comes 1.0 mm from the cooler (the funnel's mouth over the fan) and 3.0 mm from the Pi. Its bosses now stop
+  on the stand-offs, 0.2 mm short, behind the cooler's top. The check also gives the room over the fan, the
   areas, the cables' distances, which way the louvers blow, and where the lid is at each angle. All the numbers in
   [Cooling](#cooling-the-raspberry-pi-active-cooler) come from it.
 - **On the machine:** the units sit where the stills show. The model away from the measured parts is an estimate from
@@ -492,15 +547,16 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 - **Nothing is printed.** Print the bottom 25 mm of `front_bottom.step` first (the spigot with its sleeve, the Wide's
   bridge and the plate): try it in the ring's hole and screw the Camera Module 3 Wide onto it. Likewise print a ring
-  of the door skirt and try it on the nut. Print the cradle too, and check that the HQ's mount clears the cradle's
-  ring; once the whole box is printed, check that the tube turns freely in the U bearing.
+  of the door skirt and try it on the nut. Print the cradle too, and check that the HQ's mount clears its ring. Once
+  the whole box is printed, check that the lever turns smoothly on the pivot screw and that the thumbscrew locks it.
 - **Without the lip,** only the spigot keeps the front unit from sliding down the ring's face. If it slides or rocks
   on the machine, the next things to try are a tighter sleeve or a longer spigot (`F_SLEEVE`, `F_SPIGOT`).
 - **Under the ring's lip:** how the ring's 65 mm hole meets the glass, 35 mm down. The renders assume the worst (the
   hole runs straight down to the glass). If it opens out under the lip, the Wide loses less than 2%.
 - **Bought parts the front now needs, on top of the one-camera list:** a Camera Module 3 Wide, a second Pi 5
-  Standard–Mini camera cable, an M3 thumbscrew (about 10 mm), an M3 × 10 screw for the pivot, two M3 heat-set inserts
-  for the cradle, and four M2 × 6 self-tapping screws for the Wide.
+  Standard–Mini camera cable, an M3 × 8 thumbscrew (knurled head about 10 mm), an M3 × 8 button-head screw for the
+  pivot, two M3 heat-set inserts for the cradle, and four M2 × 6 self-tapping screws for the Wide. The top screen's
+  box needs four M2.5 × 16 male-female hex stand-offs (5 mm across flats) and four M2.5 × 12 pan-head screws.
 - **The HQ's version:** this casing is for the M12 HQ Camera (smooth round mount). If yours is the C/CS one (knurled
   ring), it doesn't fit; see [The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing).
 - **The 41° reading** no longer changes a printed part. It changes the tilt each set-up needs: at 49° each is about
@@ -522,7 +578,7 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   Elecrow's depth (15).
 - **The top screen:** the melt chamber Pi was off the tailnet, so its display's current rotation wasn't checked. Its
   Pi sits on the display the way the box assumes: in the 22 December photos the display's ribbon and power leads go in
-  beside the Pi's USB-C end. The magnets' 5 N each is an estimate. The door unit still needs a 5 in Touch
+  beside the Pi's USB-C end. The magnets' pull, 3 N each through the foot's skin, is an estimate. The door unit still needs a 5 in Touch
   Display 2 of its own.
 - **The Active Cooler** hasn't been found or fitted. When it is:
   - Check its height over the board. The box assumes the drawing's 13.7 mm.
@@ -534,14 +590,14 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   The air paths are reasoned from the cooler's layout, not simulated. The door casing still draws the old 10 mm
   cooler block on `pi5()`, while the real cooler stands up to 13.7 mm, so check the room over it there too.
 - **The Pi 5 in the door casing:** `pi5()` puts the Pi's four holes on the board's center, but Raspberry Pi's drawing
-  has them 10 mm toward the USB-C end (the board's center is 10 mm toward the Ethernet end). The top screen's box and,
-  since 23 December, the front box use the drawing (`pi5_rpi()`, `pi5_front()`): the front box's four Pi inserts moved
-  10 mm toward the USB-C end, so the board sits where it was drawn and its USB-C socket is inside the bottom wall's
-  opening, 6 to 7 mm from either end. The door box, on hold, still draws the Pi centered on the display, while the Touch
+  has them 10 mm toward the USB-C end (the board's center is 10 mm toward the Ethernet end). The top screen's box and
+  the front box use the drawing (`pi5_rpi()`, `pi5_front()`). Since the review the front box's four Pi inserts are
+  centered on the casing, and the bottom wall's USB-C opening is centered on the socket. The door box, on hold, still draws the Pi centered on the display, while the Touch
   Display 2's stand-offs are 8.8 mm off its center, so its Pi sits up to about 19 mm from where it's drawn.
 - **The dock in the model** overhangs the cabinet's left edge by about 20 mm, with two of its four magnets off the
   cabinet. The cabinet's sides are the model's estimate, so check the dock's spot on the machine.
-- **Not modeled:** cables other than the top camera's, screws, inserts and the pod's optional 25 mm cover glass; the
+- **Not modeled:** cables other than the top camera's, most screws, the inserts and the pod's optional 25 mm cover
+  glass. The front's two camera ribbons loop up past the Pi's edge to its sockets, and 200 mm cables leave plenty. The
   Pi 5's connectors and the Neoteck's joints are simplified.
 - **The magnets' hold** depends on the nut: stainless steel often holds a magnet only weakly. Gage says the magnets
   can go on the nut or on the door the window looks through. They are on the nut here; if it holds weakly, the back

@@ -10,7 +10,7 @@
   },
   "top": {
    "step": "exports/top_unit.step",
-   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_screen_box + top_screen_bezel + top_screen_magnets + pi5_top + active_cooler_top + touch_display_2_5in_top + camera_cable"
+   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_screen_box + top_screen_bezel + top_screen_magnets + top_standoffs + top_back_screws + pi5_top + active_cooler_top + touch_display_2_5in_top + camera_cable"
   },
   "top28": {
    "step": "exports/top-2in8/top_display_2in8.step",
@@ -31,11 +31,11 @@
    "bbox_mm": [
     138.0,
     138.0,
-    71.5
+    77.0
    ],
    "on_bed": [
     0.0,
-    71.5
+    77.0
    ],
    "valid": true,
    "bodies_overlap_mm3": 0.0,
@@ -69,13 +69,13 @@
     "PETG, black"
    ],
    "bbox_mm": [
-    74.7,
-    44.6,
-    33.5
+    73.7,
+    42.6,
+    31.5
    ],
    "on_bed": [
     0.0,
-    33.5
+    31.5
    ],
    "valid": true
   },
@@ -127,7 +127,7 @@
    ],
    "bbox_mm": [
     154.3,
-    107.2,
+    107.3,
     57.5
    ],
    "on_bed": [
@@ -207,14 +207,14 @@
    "name": "front_box",
    "unit": "front",
    "material": "PETG, black",
-   "note": "the casing's bottom: plate, spigot, walls, the Camera Module 3 Wide's holder, the cradle's bearing, the arc slot and scale; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
+   "note": "the casing's bottom: plate, spigot, walls, the Camera Module 3 Wide's holder, the pivot hole, the arc slot and scale; print standing on the spigot (18 mm under the plate), supports under the plate and inside the spigot",
    "bbox_mm": [
     138.0,
     138.0,
-    71.5
+    77.0
    ],
-   "volume_cm3": 122.3,
-   "grams_petg": 155.0,
+   "volume_cm3": 131.5,
+   "grams_petg": 167.0,
    "stl": "exports/stl/front_box.stl",
    "valid": true
   },
@@ -237,14 +237,14 @@
    "name": "front_hq_cradle",
    "unit": "front",
    "material": "PETG, black",
-   "note": "the HQ Camera's tilting cradle: print as drawn, the ring and the tube's underside on the bed, the sector plate standing up; no supports",
+   "note": "the HQ Camera's tilting cradle: print as drawn, the ring, arm and lever's foot on the bed, the lever standing up; no supports",
    "bbox_mm": [
-    74.7,
-    44.7,
-    33.5
+    73.7,
+    42.6,
+    31.5
    ],
-   "volume_cm3": 8.2,
-   "grams_petg": 10.0,
+   "volume_cm3": 7.3,
+   "grams_petg": 9.0,
    "stl": "exports/stl/front_hq_cradle.stl",
    "valid": true
   },
@@ -345,10 +345,10 @@
    "note": "the screen's box: walls, the bosses that hold the Pi, the foot with 4 magnets, openings for USB-C, USB and Ethernet and the camera ribbon (out of its top), and the Active Cooler's air: a grille and funnel in the back, louvers in the left wall; print on its back",
    "bbox_mm": [
     154.3,
-    107.2,
+    107.4,
     57.5
    ],
-   "volume_cm3": 100.7,
+   "volume_cm3": 101.1,
    "grams_petg": 128.0,
    "stl": "exports/stl/top_screen_box.stl",
    "valid": true
@@ -660,108 +660,111 @@
     "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi, goes out through the pod lid's 2 mm slot and lies on the rod"
    }
   ],
-  "pairs_checked": 95,
+  "pairs_checked": 107,
   "front_tilt_sweep": {
-   "-15.0": {
-    "gap_mm": 2.51,
-    "moving": "hq_camera_m12",
-    "to": "front_box",
-    "overlaps": []
-   },
-   "-12.5": {
-    "gap_mm": 2.51,
-    "moving": "hq_camera_m12",
-    "to": "front_box",
-    "overlaps": []
-   },
    "-10.0": {
-    "gap_mm": 2.51,
+    "gap_mm": 1.48,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 2.03,
     "overlaps": []
    },
    "-7.5": {
-    "gap_mm": 2.51,
+    "gap_mm": 1.63,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 3.34,
     "overlaps": []
    },
    "-5.0": {
-    "gap_mm": 2.51,
+    "gap_mm": 1.81,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "-2.5": {
-    "gap_mm": 2.51,
+    "gap_mm": 2.04,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "+0.0": {
-    "gap_mm": 2.66,
+    "gap_mm": 2.3,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "+2.5": {
-    "gap_mm": 3.14,
+    "gap_mm": 2.04,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "+5.0": {
-    "gap_mm": 3.5,
-    "moving": "front_hq_cradle",
+    "gap_mm": 1.81,
+    "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "+7.5": {
-    "gap_mm": 3.08,
-    "moving": "front_hq_cradle",
+    "gap_mm": 1.63,
+    "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "+10.0": {
-    "gap_mm": 2.82,
-    "moving": "front_hq_cradle",
+    "gap_mm": 1.48,
+    "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.5,
     "overlaps": []
    },
    "+12.5": {
-    "gap_mm": 2.78,
-    "moving": "front_hq_cradle",
+    "gap_mm": 1.37,
+    "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.49,
     "overlaps": []
    },
    "+15.0": {
-    "gap_mm": 2.92,
-    "moving": "front_hq_cradle",
+    "gap_mm": 1.29,
+    "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 4.03,
     "overlaps": []
    },
    "+17.5": {
-    "gap_mm": 2.45,
+    "gap_mm": 1.25,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 3.31,
     "overlaps": []
    },
    "+20.0": {
-    "gap_mm": 2.05,
+    "gap_mm": 1.26,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 2.62,
     "overlaps": []
    },
    "+22.5": {
-    "gap_mm": 1.69,
+    "gap_mm": 1.3,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 1.99,
     "overlaps": []
    },
    "+25.0": {
-    "gap_mm": 1.35,
+    "gap_mm": 1.38,
     "moving": "hq_camera_m12",
     "to": "front_box",
+    "floor_gap_mm": 1.42,
     "overlaps": []
    }
   },
@@ -835,7 +838,7 @@
     ],
     "z": [
      1603.4,
-     1710.6
+     1710.8
     ]
    },
    "on_cabinet_top": true,
@@ -849,12 +852,12 @@
     "top_dock": 12.4,
     "dock_magnets": 16.4,
     "magnetic_base": 32.8,
-    "base_arms": 41.1,
-    "base_clamp": 104.8,
-    "rod": 99.1,
-    "top_camera_pod": 298.8,
+    "base_arms": 41.0,
+    "base_clamp": 104.7,
+    "rod": 99.0,
+    "top_camera_pod": 298.7,
     "top_pod_lid": 326.6,
-    "cm3_top": 327.6,
+    "cm3_top": 327.5,
     "camera_cable": 0.0
    },
    "bezel_same_as_door": {
@@ -864,17 +867,18 @@
     ],
     "bbox_mm": [
      [
-      154.3,
-      102.3,
-      18.5
+      154.31,
+      102.31,
+      18.51
      ],
      [
-      154.3,
-      102.3,
-      18.5
+      154.31,
+      102.31,
+      18.51
      ]
     ],
-    "difference_mm3": 0.0
+    "difference_mm3": 47.753,
+    "vertex_max_diff_mm": 0.002797
    }
   },
   "top_screen_cooling": {
@@ -923,14 +927,14 @@
     }
    },
    "with_cooler": {
-    "box_to_pi_gap_mm": 0.2,
+    "box_to_pi_gap_mm": 3.0,
     "box_to_cooler_gap_mm": 1.0,
     "box_pi_overlap_mm3": 0.0,
     "box_cooler_overlap_mm3": 0.0,
     "pi_cooler_overlap_mm3": 0.0
    },
    "without_cooler": {
-    "box_to_pi_gap_mm": 0.2,
+    "box_to_pi_gap_mm": 3.0,
     "box_pi_overlap_mm3": 0.0,
     "funnel_mouth_to_board_mm": 5.6
    },
@@ -953,7 +957,7 @@
     "louvers_center": [
      -32.2,
      208.8,
-     1658.6
+     1658.8
     ],
     "operator_off_exhaust_deg": 135,
     "lid": {
@@ -963,9 +967,9 @@
       "lid_in_front_by_mm": 153
      },
      "15": {
-      "distance_mm": 184,
+      "distance_mm": 185,
       "off_exhaust_deg": 129,
-      "lid_in_front_by_mm": 130
+      "lid_in_front_by_mm": 131
      },
      "30": {
       "distance_mm": 146,
@@ -1003,37 +1007,39 @@
  },
  "top_screen": {
   "stability": {
-   "mass_g": 399,
+   "mass_g": 406,
    "parts_g": {
-    "top_screen_box": 127.9,
+    "top_screen_box": 128.4,
     "top_screen_bezel": 76.0,
     "top_screen_magnets": 4.6,
+    "top_standoffs": 4.0,
+    "top_back_screws": 2.0,
     "pi5_top": 46.0,
     "active_cooler_top": 20.0,
     "touch_display_2_5in_top": 125.0
    },
    "com": [
-    47.1,
-    194.9,
+    46.9,
+    195.0,
     1651.9
    ],
    "com_height_mm": 48.5,
-   "top_height_mm": 107.2,
+   "top_height_mm": 107.4,
    "foot_y": [
     165.5,
     223.0
    ],
    "tip_backward_N": {
-    "weight_only": 1.03,
-    "with_magnets": 6.5
+    "weight_only": 1.04,
+    "with_magnets": 4.4
    },
    "tip_forward_N": {
-    "weight_only": 1.07,
-    "with_magnets": 6.3
+    "weight_only": 1.1,
+    "with_magnets": 4.2
    },
    "slide_N": {
-    "weight_only": 1.18,
-    "with_magnets": 7.2
+    "weight_only": 1.19,
+    "with_magnets": 4.8
    }
   },
   "cable": {
@@ -1129,29 +1135,29 @@
      [
       58.7,
       208.0,
-      1711.2
+      1711.4
      ]
     ],
     "in the box": [
      [
       58.7,
       208.0,
-      1711.2
+      1711.4
      ],
      [
       58.7,
       208.0,
-      1703.3
+      1703.5
      ],
      [
       58.7,
       204.5,
-      1678.2
+      1678.4
      ],
      [
       58.7,
       202.0,
-      1678.2
+      1678.4
      ]
     ]
    }
@@ -1302,11 +1308,12 @@
  },
  "front_tilt": {
   "range_deg": [
-   -15.0,
+   -10.0,
    25.0
   ],
   "drawn_at_deg": -7.5,
-  "pivot_z": 15.5,
+  "pivot_z": 17.0,
+  "hq_board_z": 22.0,
   "hq_x": -13.0,
   "wide_x": 11.0,
   "wide_lens_z": -17.0
