@@ -1,0 +1,22 @@
+anchor,imw_buyers,picks,dropped,added
+M1-cuni-fittings,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+M2-valve-bodies,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+M3-aluminum-spares,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+D1-steel-tools,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific D1-steel-tools,N1-debris-filter,D1-steel-tools
+D2-powertrain-impeller,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+D3-repair-powders,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+N1-debris-filter,1 -> 2,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+N2-irradiation-capsule,1 -> 2,E1-h2-burner I1-interbody-cage N2-irradiation-capsule E2-cooled-vane I3-patient-specific N1-debris-filter,,
+N3-obsolete-spares,1 -> 2,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+F1-divertor-target,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+F2-blanket-steel,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+F3-hts-coil-frame,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+E1-h2-burner,1 -> 2,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+E2-cooled-vane,1 -> 2,E1-h2-burner E2-cooled-vane I1-interbody-cage N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+E3-sour-valve-trim,1 -> 2,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+I1-interbody-cage,1 -> 2,I1-interbody-cage E1-h2-burner E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+I2-acetabular-shell,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+I3-patient-specific,1 -> 2,E1-h2-burner I1-interbody-cage I3-patient-specific E2-cooled-vane N2-irradiation-capsule N1-debris-filter,,
+T1-dental-framework,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific N1-debris-filter,,
+T2-steel-instrument,0 -> 1,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific T2-steel-instrument,N1-debris-filter,T2-steel-instrument
+T3-vet-tta-cage,1 -> 2,E1-h2-burner I1-interbody-cage E2-cooled-vane N2-irradiation-capsule I3-patient-specific T3-vet-tta-cage,N1-debris-filter,T3-vet-tta-cage
