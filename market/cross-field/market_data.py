@@ -10,6 +10,7 @@ aerospace wave's market/part_volumes.csv (issue 570, PR 591).
 #   cross-field synthesis PR 630 @91b692d (ANCHORS_NEXT.md, anchors/anchor_inputs.csv).
 GH = "https://github.com/vertical-cloud-lab/digital-alloy-lab/blob"
 EDISON_SHA = "1737396f"  # the commit that added this thread's Edison answers (edison/)
+EDISON_R2_SHA = "3505c48a"  # the commit that added the two round-2 answers
 
 SOURCES = {
     # --- this repo: field threads and synthesis -------------------------------------------------------------------
@@ -182,7 +183,9 @@ SOURCES = {
                              used_for="South Texas Project: Westinghouse fabrication for both units through the end of their licenses, about $250 million"),
     "iaea_fuel_failures": dict(title="Review of fuel failures in water cooled reactors 2006-2015 (IAEA NF-T-2.5)", org="IAEA", date="2019",
                                url="https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf",
-                               used_for="debris fretting: 33.7 % of identified PWR and 66 % of BWR fuel failures in 2011-2015 (via fission_anchors)"),
+                               used_for="490 failed PWR and 137 failed BWR assemblies worldwide in 2006-2015; debris 19.5 % (2007-2010) and "
+                                        "33.7 % (2011-2015) of identified PWR causes and 61.8 % of BWR causes (2006-2015); WWER-1000s 21.5 "
+                                        "failures per 1,000 discharged assemblies, debris the main identified cause (PDF read 2026-12-23)"),
     "ans_nn_2010": dict(title="The Nuclear News interview: EPRI and the zero fuel failures program (Nuclear News, December 2010)",
                         org="American Nuclear Society", date="2010-12",
                         url="https://wx1.ans.org/pubs/magazines/download/a_730",
@@ -255,6 +258,21 @@ SOURCES = {
                       date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/n1_debris.md",
                       used_for="US and world reload estimates (cross-check); bottom nozzle 1-5 % of fabrication cost (est.); debris "
                                "share of failures; US failed cores a year"),
+    "edison_e2_r2": dict(title="Edison literature answer, round 2: public sources for row-1 vane prices (e2_prices_r2)",
+                         org="Edison Scientific, PaperQA3 high", date="2026-12-23",
+                         url=f"{GH}/{EDISON_R2_SHA}/market/cross-field/edison/e2_prices_r2.md",
+                         used_for="no public price for a heavy-duty row-1 nozzle set or segment, no new-to-repair price ratio and no scrap "
+                                  "share at inspection; the $1-3M a set stays unverified; casting lead time 60-90+ weeks (barlock2026)"),
+    "edison_n1_r2": dict(title="Edison literature answer, round 2: debris fuel failures, counts and cost (n1_failures_r2)",
+                         org="Edison Scientific, PaperQA3 high", date="2026-12-23",
+                         url=f"{GH}/{EDISON_R2_SHA}/market/cross-field/edison/n1_failures_r2.md",
+                         used_for="IAEA failure counts and cause shares (checked against the IAEA PDF); cost per failure $1.4-12.3M for utility "
+                                  "and vendor (Rudling and Patterson 2015) and $1M to more than $20M (Lemons 2008, via Rudling 2024); first "
+                                  "debris filters cut debris failures by about 80-90 %; no public data yet on printed filters"),
+    "chen2025": dict(title="Gas turbine blade failures repaired using laser metal additive remanufacturing", org="Chen et al., Materials 18(24):5590",
+                     date="2025-12", url="https://doi.org/10.3390/ma18245590",
+                     used_for="'A full set of Stage 1 rotor blades for the CF6-80C2 powerplant has an OEM price approaching USD 500,000 (as of "
+                              "2023)'; a land-based gas-turbine blade 'can cost tens of thousands of dollars' (via edison_e2_r2)"),
     "edison_qual": dict(title="Edison literature answer: qualification cost, time and value (qual_value)", org="Edison Scientific, PaperQA3 high",
                         date="2026-12-23", url=f"{GH}/{EDISON_SHA}/market/cross-field/edison/qual_value.md",
                         used_for="510(k) clearance 5.5 months on average; test package $50-250K (est.); replacement energy $95-104/MWh"),
@@ -577,7 +595,7 @@ def e2_rows():
                      "qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years)",
           evidence="fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates",
           status="estimate",
-          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023",
+          sources="anchors_next;anchor_inputs;energy_anchors;gev_ar2025;gev_7f;turbomag_2024;spglobal_2025;epri_psm_2025;navrotsky2025;ornl_gt_2026;power_eng_nozzles;gt2023_abd900;edison_e2;barlock2026;lindback2023;tripoli2023;edison_e2_r2;chen2025",
           method="units est.: (new engines 450 / 600 / 800 + replacement sets 450 / 700 / 1,250) x 22 / 26 / 32 segments per set = "
                  "19,800 / 33,800 / 65,600. Segments per set: 22 on the NovaLT12, 24 on GE 7F, 7HA and 9F and on Siemens and Mitsubishi "
                  "F frames, about 32 on the SGT-800 (edison_e2, from OEM manuals and Tripoli 2023). Price est.: $1-3M a set at OEM prices "
@@ -587,7 +605,10 @@ def e2_rows():
                  "against 8-16 weeks printed (est.)",
           notes="The synthesis counted only replacement sets (100-1,750 a year, $100M-5.25B). This row adds first-fill sets for new "
                 "engines, so its spend is higher; replacements alone are 9,900 / 18,200 / 40,000 segments. First draft (02:41 UTC) "
-                "used 24 / 40 / 60 segments a set and 250 / 500 / 1,000 replacement sets; Edison's answer narrowed both."),
+                "used 24 / 40 / 60 segments a set and 250 / 500 / 1,000 replacement sets; Edison's answer narrowed both. A second "
+                "Edison search found no public price for a heavy-duty row-1 set or segment, no new-to-repair ratio and no scrap share "
+                "(edison_e2_r2), so the $1-3M a set stays an estimate. The nearest public prices are for blades: a CF6-80C2 stage-1 "
+                "blade set near $500K (2023), and land-based blades at tens of thousands of dollars each (chen2025)."),
         r("E2-cooled-vane", "gas-turbine OEMs", "end buyer and maker (new engines; cast by foundries)", 1, "market family", E2_NEW,
           example_buyers="GE Vernova, Siemens Energy, Mitsubishi Power, Ansaldo Energia, Baker Hughes, Solar Turbines, Doosan",
           unit_counted="row-1 segments in new engines a year (new units x one set x segments per set)",
@@ -841,7 +862,7 @@ def n1_rows():
                      "targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance",
           evidence="US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public "
                    "fuel contracts", status="sourced (US units); estimate (world, prices)",
-          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;rudling2024;faulkner2022;shropshire2009;klinger2003",
+          sources="anchors_next;anchor_inputs;fission_anchors;eia_snf_tab2;eia_snf_tab3;wna_fab;wna_econ;ambn_flysheet;gnf_columbia;stp_westinghouse;iaea_fuel_failures;ans_nn_2010;power_eng_2012;epri_mta_nf004;nei_2009;edison_n1;edison_n1_r2;rudling2024;faulkner2022;shropshire2009;klinger2003",
           method="units: US PWR 3,130 + US BWR 4,000 (EIA core sizes x 2010-2017 discharge rates, fleet of 2026) + rest of world 11,900 "
                  "(field: about 19,000 worldwide) = 19,030 mid. Price est.: 3-10 % of an assembly's fabrication cost (WNA $300/kgU: about "
                  "$132K a PWR and $54K a BWR assembly) gives $4K-13K a PWR nozzle and $1.6K-5.4K a BWR tie plate. Rest-of-world rows take "
@@ -934,13 +955,19 @@ BENEFIT = {
     "I3-patient-specific": (round(I3_TOT[1] * 1500),
                             "est.: per-part design and verification engineering cut by $1,500 an implant (an envelope check from "
                             f"in-process data instead of manual review) x {I3_TOT[1]:,} implants = ${I3_TOT[1] * 1500 / 1e6:.2f}M/yr"),
-    "N1-debris-filter": (round(24 * 0.3 * 2000000),
-                         "est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris "
-                         "share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each "
-                         "(power suppression, inspections and lost fuel value) = $14.4M/yr. The $2M is sourced: EPRI puts the cost "
-                         "avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and Watts Bar's startup limits after leaking "
-                         "rods cost about $2M (nei_2009). The tail is longer: a mid-cycle outage is about $10M on average "
-                         "(power_eng_2012), and EPRI has put the worst recent US failures at up to $80M a utility (ans_nn_2010)"),
+    "N1-debris-filter": (round(21 * 0.3 * 2000000),
+                         "est.: about 21 debris-related failed assemblies a year worldwide x 30 % avoided by a finer filter that a "
+                         "qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value) "
+                         "= $12.6M/yr. Count: the IAEA's 490 failed PWR and 137 failed BWR assemblies in 2006-2015 (iaea_fuel_failures) "
+                         "x the debris share of identified causes (PWR about 26 % over the decade, from 13.9 % in 2006, 19.5 % in "
+                         "2007-2010 and 33.7 % in 2011-2015; BWR 61.8 %) = 49 x 0.26 + 13.7 x 0.618 = 12.7 + 8.5 = 21 a year. WWER-1000s "
+                         "are left out (21.5 failures per 1,000 discharged assemblies, mostly debris), and US rates have fallen since "
+                         "2015 (faulkner2022). The 30 % is an estimate: the first debris filters cut debris failures by about 80-90 %, "
+                         "but no public data yet show printed filters doing better than conventional ones (edison_n1_r2). The $2M is "
+                         "sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and leaking rods "
+                         "cost Watts Bar about $2M in startup limits (nei_2009). Other estimates run higher: $1.4-12.3M a failure for "
+                         "utility and vendor together (Rudling and Patterson 2015, via edison_n1_r2), about $10M for a mid-cycle outage "
+                         "(power_eng_2012), and up to $80M for one utility (EPRI, ans_nn_2010)"),
 }
 
 # Placeholder qualification cost (USD) and calendar time (days), low and high, used until thread 3 (issue 638) lands its file.

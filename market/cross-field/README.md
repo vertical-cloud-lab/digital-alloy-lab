@@ -63,16 +63,21 @@ Prices are in 2025-2026 US dollars per part.
 | `E2-cooled-vane` cooled row-1 vane segment<br>*counts row-1 vane segments, any route* | 19,800 / **33,800** / 65,600 | $26.5K / **$51.3K** / $92.2K | $26.5K / **$51.3K** / $92.2K | 8-16 wk vs 40-90 wk | $1.73B | 5 | $28.8M/yr | $41M |
 | `N2-irradiation-capsule` irradiation-test capsule<br>*counts test-reactor capsules, US, any route* | 192 / **455** / 810 | $2.58K / **$8.02K** / $27.5K | $2.97K / **$11K** / $34.1K | 2-6 wk vs 8-26 wk | $3.65M | 2 | $2.4M/yr | $1.46M |
 | `I3-patient-specific` patient-specific CMF plate<br>*counts patient-specific metal implants, US* | 850 / **2,250** / 5,650 | $4.65K / **$8.33K** / $15.2K | $1.3K / **$2.57K** / $4.71K | 1.5-4 wk vs 0-1 wk | $18.7M | 4 | $3.38M/yr | $2.11M |
-| `N1-debris-filter` debris-filter bottom nozzle<br>*counts bottom nozzles and lower tie plates, world* | 16,900 / **19,030** / 21,200 | $3.16K / **$7.82K** / $15.2K | $3.16K / **$5.91K** / $10.5K | 6-12 wk vs 12-26 wk | $149M | 5 | $14.4M/yr | $37.1M |
+| `N1-debris-filter` debris-filter bottom nozzle<br>*counts bottom nozzles and lower tie plates, world* | 16,900 / **19,030** / 21,200 | $3.16K / **$7.82K** / $15.2K | $3.16K / **$5.91K** / $10.5K | 6-12 wk vs 12-26 wk | $149M | 5 | $12.6M/yr | $32.5M |
 <!-- summary:end -->
 
 ## What the numbers say
 
 - **Ranked by the value of a 40 % faster qualification, the energy and fission parts lead.** In order: cooled vanes (E2),
   debris filters (N1), hydrogen burners (E1). Thread 3 puts their qualification at 1.8-4.4 years (E1), 1.8-5.3 years (E2) and
-  3.3-9.3 years (N1), and a qualified alloy or process there is worth $14-29M a year. Cutting 40 % of that time and 20 % of
-  its cost is worth $19-41M per part. The vanes are the hardest part to qualify (difficulty 5) and the biggest market by spend (about $1.7B a
-  year at mid).
+  3.3-9.3 years (N1), and a qualified alloy or process there is worth $13-29M a year. Cutting 40 % of that time and 20 % of
+  its cost is worth $19-41M per part. The vanes are the hardest part to qualify (difficulty 5) and the biggest market by
+  spend (about $1.7B a year at mid).
+- **E2 and N1 are close, and the cost of a fuel failure decides between them.** N1's benefit counts about 21
+  debris-related fuel failures a year worldwide (IAEA, 2006-2015), with 30 % of them avoided, at $2M each (EPRI's $1-5M).
+  If a failure costs more than about $2.5M, N1's value of faster qualification passes E2's. Published estimates run from
+  $1M to more than $20M a failure. The 30 % is the weakest input: no public data yet show that printed filters stop more
+  debris than conventional ones.
 - **The spine cage (I1) is the biggest unit market but the smallest qualification prize of the big three.** Its numbers:
   - about 330,000 metal cages a year in the US, about $1B of hospital spend, more than half of them printed (est.)
   - qualification is a 510(k) of 11-29 months
@@ -228,8 +233,8 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Material:** Alloy 718 (AMBN); conventional: 304 stainless nozzle with Alloy 718 or stainless filter plates
 - **Lead time:** printed 6-12 wk, conventional 12-26 wk.
 - **Qualification (difficulty 5 of 5):** 10 CFR 50 Appendix B quality program; design change under 10 CFR 50.59 with lead use assemblies for several cycles and post-irradiation examination before region reloads (AMBN: first LUAs 2024, PIE 2025, region-reload readiness targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance. Cost $1.07M-$5.58M, 40.1-111.7 months (thread 3).
-- **What a new alloy or process is worth:** $14.4M a year. est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value) = $14.4M/yr. The $2M is sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and Watts Bar's startup limits after leaking rods cost about $2M (nei_2009). The tail is longer: a mid-cycle outage is about $10M on average (power_eng_2012), and EPRI has put the worst recent US failures at up to $80M a utility (ans_nn_2010)
-- **What 40 % faster qualification is worth:** $37.1M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,200,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $37,090,970; time and cost from thread 3 qualification/cross-field/summary.csv @6c8c28e (issue 638); cuts from peralta2016
+- **What a new alloy or process is worth:** $12.6M a year. est.: about 21 debris-related failed assemblies a year worldwide x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value) = $12.6M/yr. Count: the IAEA's 490 failed PWR and 137 failed BWR assemblies in 2006-2015 (iaea_fuel_failures) x the debris share of identified causes (PWR about 26 % over the decade, from 13.9 % in 2006, 19.5 % in 2007-2010 and 33.7 % in 2011-2015; BWR 61.8 %) = 49 x 0.26 + 13.7 x 0.618 = 12.7 + 8.5 = 21 a year. WWER-1000s are left out (21.5 failures per 1,000 discharged assemblies, mostly debris), and US rates have fallen since 2015 (faulkner2022). The 30 % is an estimate: the first debris filters cut debris failures by about 80-90 %, but no public data yet show printed filters doing better than conventional ones (edison_n1_r2). The $2M is sourced: EPRI puts the cost avoided by preventing a fuel failure at $1-5M (epri_mta_nf004), and leaking rods cost Watts Bar about $2M in startup limits (nei_2009). Other estimates run higher: $1.4-12.3M a failure for utility and vendor together (Rudling and Patterson 2015, via edison_n1_r2), about $10M for a mid-cycle outage (power_eng_2012), and up to $80M for one utility (EPRI, ans_nn_2010)
+- **What 40 % faster qualification is worth:** $32.5M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,050,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $32,537,750; time and cost from thread 3 qualification/cross-field/summary.csv @6c8c28e (issue 638); cuts from peralta2016
 - **Evidence:** US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public fuel contracts.
 <!-- parts:end -->
 
@@ -367,9 +372,9 @@ exists. If thread 3's summary file is missing, it falls back to labeled placehol
 
 ## Edison
 
-Seven literature queries ran on 2026-12-23 ([`edison/run_edison.py`](edison/run_edison.py)): one per part, plus one on
-qualification cost and value. All seven answers, their metadata, the full trajectories and every artifact are committed in
-[`edison/`](edison/).
+Nine literature queries ran on 2026-12-23 ([`edison/run_edison.py`](edison/run_edison.py)). Round 1 (02:20 UTC) asked one
+question per part, plus one on qualification cost and value. Round 2 (03:12 UTC) followed up the two weakest inputs. All
+nine answers, their metadata, the full trajectories and every artifact are committed in [`edison/`](edison/).
 
 What they changed:
 
@@ -382,6 +387,8 @@ What they changed:
 | `i3_psi` | Cranial, mandible and orbital counts lowered. The Finnish orbital price. PSI lead times |
 | `n1_debris` | Cross-checks of reloads and fabrication cost. Debris share of fuel failures |
 | `qual_value` | 510(k) timing and the size of a test package |
+| `e2_prices_r2` (round 2) | No public price exists for a heavy-duty row-1 set or segment, nor a new-to-repair ratio or a scrap share. E2's prices stay estimates. The nearest public prices are for blades (a CF6-80C2 stage-1 set near $500K in 2023) |
+| `n1_failures_r2` (round 2) | IAEA counts behind N1's benefit: 490 PWR and 137 BWR failed assemblies in 2006-2015, checked against the IAEA PDF. That gives about 21 debris failures a year (was 24, est.), so the benefit fell from $14.4M to $12.6M. Costs of $1.4-12.3M a failure; no in-reactor data yet for printed filters |
 
 An Edison analysis task audited the CSV as of 02:50 UTC ([`edison/run_analysis.py`](edison/run_analysis.py);
 answer, notebook, tables and code in [`edison/analysis/`](edison/analysis/)). It ran 150 recomputations:
@@ -398,9 +405,9 @@ It raised two points, both fixed since:
 **Monte Carlo** (10,000 draws, triangular units, price and benefit, with benefit spanning 0.5x to 2x of mid). The cooled vane
 ranks first by the value of faster qualification in 60 % of draws, the debris filter in 39 % and the burner in 0.4 %. The yearly
 benefit drives every part's value most, then qualification time. N1's benefit estimate is the single assumption that most
-changes the ranking. Since the audit, its $2M a failure has public support: EPRI puts the cost avoided by preventing a fuel
-failure at $1-5M, and leaking rods cost Watts Bar about $2M in startup limits. The count of failures it rests on is still an
-estimate.
+changes the ranking. Since the audit, both of that benefit's inputs have public sources. The count is now from the IAEA:
+about 21 debris failures a year, down from an estimated 24. The $2M a failure is within EPRI's $1-5M, and leaking rods cost
+Watts Bar about $2M in startup limits. The audit ran on the earlier $14.4M benefit; at $12.6M, E2's lead is a little wider.
 
 ![Edison's simulated ranges of annual spend and of the value of a 40 % faster qualification](edison/analysis/files/market_uncertainty.png)
 
@@ -415,7 +422,11 @@ because the high estimates are further from mid than the low ones.*
   be published here.
 - **The I1 printed share and the I3 counts** are estimates. A purchasing-data source (ONN/Curvo, or Medicare claims for
   CMF) would close them.
-- **E2 prices per segment** rest on trade-press ranges relayed by Edison, without a named article.
+- **E2 prices per segment.** A second Edison search found no public source for a row-1 set or segment price, a new-to-repair
+  ratio or a scrap share. These numbers sit in OEM price lists and service agreements. Only a quote would close the gap, and
+  a quote could not be published here.
+- **N1's avoided share.** The 30 % of debris failures that a finer printed filter would avoid is an estimate. In-reactor
+  data on printed filters (AMBN lead use assemblies since 2024) are not public yet.
 - **N1:** Westinghouse's planned printed share at region reload. Comanche Peak's fuel vendor is inferred, not stated.
 - **I3:** the talus HDE's annual distribution number.
 - **Thread 3's file** (`6c8c28e`) may still change. Rerun the build when it changes, and the qualification columns update.
@@ -438,6 +449,7 @@ browser-like fetch and are correct. The rest are pages that block scripted clien
 - `ans_nsuf_2026`: [DOE releases 2025 NEUP and NSUF funding](https://www.ans.org/news/2026-03-06/article-7825/doe-releases-2025-neup-and-nsuf-funding/). American Nuclear Society, 2026-03-06. *Used for:* NSUF reactor-access awards: about $7.2 million over six awards in FY2025, about $1.2 million each (via fission_anchors)
 - `aps_nrc_2019`: [APS letter to the NRC (ML19331A361)](https://www.nrc.gov/docs/ML1933/ML19331A361.pdf). Arizona Public Service, 2019. *Used for:* APS asked the NRC in 2018 to license Framatome fuel for Palo Verde as well (via anchor_inputs)
 - `barlock2026`: [Power plant supply chains (DOE report)](https://doi.org/10.2172/17014359). Barlock et al., Argonne National Laboratory, 2026. *Used for:* advanced investment castings for hot-section parts take 60-90+ weeks; gas-turbine waits up to seven years (via edison_e1, edison_e2)
+- `chen2025`: [Gas turbine blade failures repaired using laser metal additive remanufacturing](https://doi.org/10.3390/ma18245590). Chen et al., Materials 18(24):5590, 2025-12. *Used for:* 'A full set of Stage 1 rotor blades for the CF6-80C2 powerplant has an OEM price approaching USD 500,000 (as of 2023)'; a land-based gas-turbine blade 'can cost tens of thousands of dollars' (via edison_e2_r2)
 - `cranioplasty_cost`: [Comparative cost-effectiveness of cranioplasty implants (Plastic Surgery 28(1))](https://doi.org/10.1177/2292550319880922). single Canadian center, 119 cases, 2020. *Used for:* custom titanium cranioplasty CAD$31,956 vs CAD$18,335 with hand-shaped mesh (2014-15 costs; via implants_anchors)
 - `do2023`: [Rates of operative complications after synthetic and autologous cranioplasty (J Neurosurg)](https://doi.org/10.3171/2022.4.jns22301). Do et al., HCUP NRD, 2023. *Used for:* about 1,344 adult elective post-stroke and post-TBI cranioplasties a year in the US, 2015-2018 (via edison_i3)
 - `doe_atr_facts`: [7 fast facts about Idaho National Laboratory's Advanced Test Reactor](https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor). DOE Office of Nuclear Energy, 2025. *Used for:* ATR: 77 test positions, about four 60-day cycles a year (via fission_anchors)
@@ -446,9 +458,11 @@ browser-like fetch and are correct. The rest are pages that block scripted clien
 - `dykhouse2025`: [Trends in spinal implant utilization and pricing (J Craniovertebral Junction & Spine 15(4):404-410)](https://doi.org/10.4103/jcvjs.jcvjs_115_24). Dykhouse et al., from Orthopedic Network News purchase orders, 2025-01. *Used for:* 2022, 244 hospitals: metal interbody devices in 65 % of interbody procedures, PEEK 21 %, allograft 13 %; allograft device price $3,685 (2013) to $2,004 (2022); metal and PEEK prices unchanged; average procedure cost $13,457 lumbar, $5,184 cervical
 - `edison_e1`: [Edison literature answer: hydrogen-ready premix burners (e1_h2burner)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/e1_h2burner.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* cross-checks: about 200 heavy-duty units a year x 84-96 nozzles; 15,000-32,000 nozzle service events a year; no public burner price; Hillabee's turbine and blend
 - `edison_e2`: [Edison literature answer: cooled first-stage vanes and nozzle segments (e2_vane)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/e2_vane.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* about 1,760 hot-gas-path inspections a year (est.); 22-32 first-stage segments a set; 30-50 % replaced at each; 7F set $1.5-3M at OEM prices (trade-press est.); printed share under 5 % (est.)
+- `edison_e2_r2`: [Edison literature answer, round 2: public sources for row-1 vane prices (e2_prices_r2)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/3505c48a/market/cross-field/edison/e2_prices_r2.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* no public price for a heavy-duty row-1 nozzle set or segment, no new-to-repair price ratio and no scrap share at inspection; the $1-3M a set stays unverified; casting lead time 60-90+ weeks (barlock2026)
 - `edison_i1`: [Edison literature answer: porous titanium interbody cages (i1_cage)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/i1_cage.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* 470,000-650,000 interbody devices a year (est.); printed titanium the majority of metal cages (inference); contract printers; manufacturing cost $50-500 a cage (est.)
 - `edison_i3`: [Edison literature answer: patient-specific CMF and talus implants (i3_psi)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/i3_psi.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* cranioplasty, mandible and orbital volumes and printed shares (est.); PSI lead times; talus HDE has no public distribution count
 - `edison_n1`: [Edison literature answer: debris-filtering bottom nozzles (n1_debris)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/n1_debris.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* US and world reload estimates (cross-check); bottom nozzle 1-5 % of fabrication cost (est.); debris share of failures; US failed cores a year
+- `edison_n1_r2`: [Edison literature answer, round 2: debris fuel failures, counts and cost (n1_failures_r2)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/3505c48a/market/cross-field/edison/n1_failures_r2.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* IAEA failure counts and cause shares (checked against the IAEA PDF); cost per failure $1.4-12.3M for utility and vendor (Rudling and Patterson 2015) and $1M to more than $20M (Lemons 2008, via Rudling 2024); first debris filters cut debris failures by about 80-90 %; no public data yet on printed filters
 - `edison_n2`: [Edison literature answer: irradiation-test capsules (n2_capsule)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/n2_capsule.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* HFIR, ATR and MITR position-cycle ceilings; 100-300 HFIR rabbits a year (est.); NSUF award counts
 - `edison_qual`: [Edison literature answer: qualification cost, time and value (qual_value)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1737396f/market/cross-field/edison/qual_value.md). Edison Scientific, PaperQA3 high, 2026-12-23. *Used for:* 510(k) clearance 5.5 months on average; test package $50-250K (est.); replacement energy $95-104/MWh
 - `eia_h2_2024`: [U.S. electric power sector explores hydrogen cofiring at natural gas-fired plants (Today in Energy)](https://www.eia.gov/todayinenergy/detail.php?id=63084). US Energy Information Administration, 2024-09-12. *Used for:* the ten US plants with hydrogen cofiring plans, construction or tests, with blend fractions
@@ -476,7 +490,7 @@ browser-like fetch and are correct. The rest are pages that block scripted clien
 - `gt2023_abd900`: [Super-solvus heat treatment of LPBF ABD-900AM (ASME GT2023-102648)](https://doi.org/10.1115/GT2023-102648). ASME Turbo Expo, 2023. *Used for:* creep-rupture life of printed ABD-900AM tripled by heat treatment (via energy_anchors)
 - `harper2024`: [Hydrogen co-firing demonstration in a Siemens SGT6-6000G at Constellation's Hillabee station (J Eng Gas Turbines Power)](https://doi.org/10.1115/1.4067181). Harper et al., EPRI, Constellation, Siemens Energy, 2024. *Used for:* Hillabee: one of two SGT6-6000G units ran up to 38.8 vol% hydrogen on unaltered combustion hardware (via edison_e1)
 - `hcup_2018`: [Costs for spine fusions, 2018 (HCUP infographic)](https://hcup-us.ahrq.gov/reports/infographics/281_spinal-fusions.jsp). AHRQ, 2021. *Used for:* about 455,500 US hospital stays for spinal fusion in 2018 (via implants_anchors)
-- `iaea_fuel_failures`: [Review of fuel failures in water cooled reactors 2006-2015 (IAEA NF-T-2.5)](https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf). IAEA, 2019. *Used for:* debris fretting: 33.7 % of identified PWR and 66 % of BWR fuel failures in 2011-2015 (via fission_anchors)
+- `iaea_fuel_failures`: [Review of fuel failures in water cooled reactors 2006-2015 (IAEA NF-T-2.5)](https://www-pub.iaea.org/MTCD/Publications/PDF/PUB1864_web.pdf). IAEA, 2019. *Used for:* 490 failed PWR and 137 failed BWR assemblies worldwide in 2006-2015; debris 19.5 % (2007-2010) and 33.7 % (2011-2015) of identified PWR causes and 61.8 % of BWR causes (2006-2015); WWER-1000s 21.5 failures per 1,000 discharged assemblies, debris the main identified cause (PDF read 2026-12-23)
 - `imp_catalog`: [reference-parts/medical-implants/catalog.csv (122 printed cage products)](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d9554d5/reference-parts/medical-implants/catalog.csv). DAL issue 579, PR 600, 2026-12-18. *Used for:* the cage products counted by 510(k) holder and state in data/i1_cage_510k.csv
 - `implants_anchors`: [Three candidate anchor parts: medical implants, ANCHORS.md](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/d9554d5/reference-parts/medical-implants/ANCHORS.md). DAL issue 579, PR 600, 2026-12-18. *Used for:* I1 and I3: US spinal fusion stays, metal share, cage and patient-specific price estimates, HDE cap
 - `inl_irradiation_2024`: [INL irradiation testing capabilities (NSUF program review slides)](https://nrds.inl.gov/dataset/2024_nsuf_annual_program_review/resource/7deb7b7f-535e-47eb-b728-e949bbcd39dc/download/11_woolstenhulme_inl-irradiation-capacities.pdf). Idaho National Laboratory, 2024-04. *Used for:* ATR at power about 200 days a year; drop-in capsules, gas lead-outs and loops; new instrumented capsules from 2025
