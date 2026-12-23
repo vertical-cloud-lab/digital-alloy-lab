@@ -54,8 +54,8 @@ parts:
     qualification_route: >-
       The turbine maker's or upgrader's material specification and design authority; crack-free coupons (CT and
       metallography), HIP and heat treatment, tensile, low-cycle fatigue and creep-rupture tests (ASTM E139) that
-      run for thousands of hours, then engine or field validation, as with PSM's printed ABD-900AM row-1 vanes
-      (more than 25,000 h in service) (full test list: thread 3's test_matrix.csv, DAL issue 638).
+      run for thousands of hours, then engine or field validation, as with PSM's printed row-1 vanes (more than
+      25,000 h in service) (full test list: thread 3's test_matrix.csv, DAL issue 638).
     they_provide: >-
       Alloy targets (gamma-prime fraction, creep life at temperature), creep-rupture testing or funding for it, a
       releasable vane-slice geometry, and cost share.
@@ -419,9 +419,11 @@ targets:
       - https://www.osti.gov/servlets/purl/2483903
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
+      - https://doi.org/10.1115/GT2024-122064
     notes: >-
-      Its own printed Alloy X injector passed rig and engine interchangeability tests (GT2024-122064, per the
-      energy catalog); the paper itself was not read.
+      Its own printed injector matched the production DLE injector in rig and full-scale engine tests, so the two
+      are interchangeable (GT2024-122064, abstract read through Crossref). The energy catalog gives the alloy as
+      Alloy X; the abstract does not name it.
 
   - part_id: E1-h2-burner
     target: San Diego State University
@@ -1256,8 +1258,8 @@ targets:
     relation_to_part: >-
       makes the anchor family for the US fleet: PSM redesigned the 501F row-1 vane for printing, and its vanes have
       run more than 25,000 hours in the fleet-leading unit and are installed in over 13 machines (CCJ, 2024; EPRI
-      2025 conference). It printed hot-section vanes with EOS and published ABD-900AM creep data with EPRI and
-      Alloyed.
+      2025 conference). It works with EOS on printing, and its engineers co-wrote EPRI's 2025 summary of creep
+      data on the printed superalloy ABD-900AM. None of these sources names the vanes' alloy.
     role_to_approach: Head of additive manufacturing engineering
     public_speaker: >-
       Gregory Vogel, Power Systems Manufacturing (talk "From Powder to Power: Advancing Gas Turbines with 3D
@@ -1273,7 +1275,7 @@ targets:
       A letter of support: the vane alloy requirements it can release, review of coupon results, and possibly
       printed reference coupons for comparison.
     likelihood: 3
-    likelihood_reason: Publishes its AM work with outside partners (EPRI, ORNL, Alloyed); needs an introduction.
+    likelihood_reason: Presents its AM work with outside partners (EPRI, Alloyed); needs an introduction.
     value: 5
     value_reason: Designs and sells printed row-1 vanes, the anchor family.
     confidence: verified
@@ -1281,6 +1283,7 @@ targets:
       - https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html
       - https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/
       - https://www.psm.com/psm-partners-with-eos/
+      - https://studio.m-anage.com/asm/epri24/webprogram/Paper60550.html
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
     notes: >-
       Its FlameSheet combustor also runs hydrogen blends (up to 60 % at baseload in one unit), which could make it
@@ -1297,8 +1300,8 @@ targets:
     target_type: industry-consortium
     relation_to_part: >-
       owns the long-term data: EPRI led studies of the printed superalloy ABD-900AM with more than 67,000 hours of
-      creep data, with Alloyed and PSM (EPRI 2025 conference), and co-authored the paper on printed row-1 vanes
-      in service (GT2023-102648).
+      creep data, with Alloyed and PSM (EPRI 2025 conference), and co-wrote a 2023 paper on the alloy
+      (GT2023-102648) that cites PSM's printed row-1 vanes at Vistra's Ontelaunee plant.
     role_to_approach: Program manager for gas-turbine materials and additive manufacturing
     public_speaker: >-
       Alex Bridges and John Shingledecker, EPRI (talk on industry adoption of ABD-900AM, EPRI 2025 conference)
@@ -1366,8 +1369,9 @@ targets:
     target_type: plant-owner
     relation_to_part: >-
       runs the fleet-leading printed vanes: the EPRI, Alloyed and ORNL paper on printed superalloys for gas
-      turbines (GT2023-102648) reports PSM's printed GTOP7 row-1 vanes at Ontelaunee, past 25,000 hours with a
-      10 MW gain per unit, per the energy catalog.
+      turbines (GT2023-102648) reports that Vistra put PSM's printed row-1 vanes (GTOP7 upgrade) in two SGT6-5000F
+      units at Ontelaunee, a 600 MW combined-cycle plant. The vanes had passed 25,000 hours of a 32,000-hour
+      planned run, and the upgrade added about 10 MW from the gas turbines and about 4 MW from the steam turbine.
     role_to_approach: Fleet gas-turbine engineering lead
     email_hook: >-
       Your Ontelaunee units have the longest record with printed row-1 vanes in the US; we want to make the next
@@ -1380,11 +1384,14 @@ targets:
     likelihood_reason: Already worked with EPRI and PSM on printed vanes; no regional link.
     value: 4
     value_reason: Buys and runs printed row-1 vanes.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://doi.org/10.1115/GT2023-102648
+      - https://www.osti.gov/biblio/1999065
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/74b8cb1f3d0e4de1631658f0802a3a323307c8c7/reference-parts/energy/psm-gtop7-abd900-am-row1-vane
-    notes: The paper was not read here; the details are from the energy catalog's reading.
+    notes: >-
+      Read in the paper's accepted manuscript on OSTI. The paper studies ABD-900AM as a candidate alloy and does not
+      say what the Ontelaunee vanes are made of; the energy catalog's folder name assumes ABD-900AM.
 
   # ---------------------------------------------------------------- N2-irradiation-capsule
   - part_id: N2-irradiation-capsule
