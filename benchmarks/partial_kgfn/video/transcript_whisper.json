@@ -1,0 +1,295 @@
+{
+ "model": "faster-whisper small.en (int8, beam 5), one narration line at a time",
+ "source": "pkgfn_campaigns.mp4",
+ "pad_s": 0.15,
+ "lines": [
+  {
+   "id": "s0_intro",
+   "start": 0.5,
+   "end": 3.485,
+   "text": "This is a short tour of two benchmark campaigns from December."
+  },
+  {
+   "id": "s0_question",
+   "start": 3.735,
+   "end": 9.812,
+   "text": "The question, which experiment should the lab run next when the steps cost anywhere from $1 to $300?"
+  },
+  {
+   "id": "s0_synthetic",
+   "start": 10.062,
+   "end": 16.458,
+   "text": "One thing first. Every result here comes from synthetic functions shaped like our network, not from lab data."
+  },
+  {
+   "id": "s1_network",
+   "start": 18.758,
+   "end": 23.066,
+   "text": "This is the Lab's Laser Powder Bed Fusion Network, LPBF for short."
+  },
+  {
+   "id": "s1_calphad",
+   "start": 23.316,
+   "end": 28.269,
+   "text": "A new alloy composition is first screened with CALFAD, a $1 phase calculation."
+  },
+  {
+   "id": "s1_chain",
+   "start": 28.519,
+   "end": 37.581,
+   "text": "Then, it is atomized into powder for $300, printed as single tracks and pads, monitored for heat, and made into density cubes and tensile bars."
+  },
+  {
+   "id": "s1_full",
+   "start": 37.831,
+   "end": 42.031,
+   "text": "One full pass through every step costs $1,051."
+  },
+  {
+   "id": "s1_bofn",
+   "start": 42.281,
+   "end": 50.824,
+   "text": "Bayesian optimization of a function network puts a model on every box, so cheap results upstream can inform the expensive steps downstream."
+  },
+  {
+   "id": "s1_goal",
+   "start": 51.074,
+   "end": 54.711,
+   "text": "The goal is high yield strength inside the printable process window."
+  },
+  {
+   "id": "s1_regret",
+   "start": 54.961,
+   "end": 61.878,
+   "text": "We score each method by its regret. How far the true value of its best guess falls short of the best possible. Lower is better."
+  },
+  {
+   "id": "s2_saas",
+   "start": 63.578,
+   "end": 70.576,
+   "text": "Each box is a SAS Gaussian process, a prior that assumes only a few inputs matter, fit by MCMC Sampling."
+  },
+  {
+   "id": "s2_versions",
+   "start": 70.826,
+   "end": 73.258,
+   "text": "That gives eight plausible versions of every model."
+  },
+  {
+   "id": "s2_question",
+   "start": 73.508,
+   "end": 77.213,
+   "text": "Issue 343 asked how to carry those versions down the chain."
+  },
+  {
+   "id": "s2_aligned",
+   "start": 77.463,
+   "end": 85.37,
+   "text": "Option A, Align Draws, pairs version 1 of each box with version 1 of the next, so the uncertainty flows through without multiplying."
+  },
+  {
+   "id": "s2_median",
+   "start": 85.62,
+   "end": 87.795,
+   "text": "Option D keeps only the median model."
+  },
+  {
+   "id": "s2_eifn",
+   "start": 88.845,
+   "end": 95.479,
+   "text": "Here the method is EIFN, Expected Improvement for Function Networks, which pays for a whole pass each time."
+  },
+  {
+   "id": "s2_seeds",
+   "start": 95.729,
+   "end": 102.727,
+   "text": "Each thin line is one of 48 seeds, a repeat from a different random start. The thick line is their geometric mean."
+  },
+  {
+   "id": "s2_result",
+   "start": 102.977,
+   "end": 112.01,
+   "text": "With aligned draws, Regret ended 1.6 times lower than with the median model, and 4.9 times lower than with a standard fit without the SAS prior."
+  },
+  {
+   "id": "s2_manu",
+   "start": 112.26,
+   "end": 115.785,
+   "text": "On a smaller four-node test problem, the two options had tied."
+  },
+  {
+   "id": "s3_parallel",
+   "start": 116.885,
+   "end": 122.642,
+   "text": "In the lab, several experiments run at once, so the method must pick the next one while others are still running."
+  },
+  {
+   "id": "s3_methods",
+   "start": 122.892,
+   "end": 131.446,
+   "text": "It can treat the pending results as random draws, called MC pending points, or condition the model on imagined results, called fantasy models."
+  },
+  {
+   "id": "s3_dots",
+   "start": 131.696,
+   "end": 137.223,
+   "text": "Each dot is one seed's difference in regret. The bar is a 95% interval for the mean."
+  },
+  {
+   "id": "s3_q8",
+   "start": 137.873,
+   "end": 142.961,
+   "text": "On the 4-node test problem, fantasy models first looked about twice as good in batches of 8."
+  },
+  {
+   "id": "s3_q8new",
+   "start": 143.211,
+   "end": 149.195,
+   "text": "That lead did not hold up. On 48 new seeds, with the test fixed in advance, the interval spanned zero."
+  },
+  {
+   "id": "s3_large",
+   "start": 149.445,
+   "end": 154.765,
+   "text": "In batches of 12 and 24, the lead is real. Two and two and a half times lower regret."
+  },
+  {
+   "id": "s3_lpbf",
+   "start": 155.015,
+   "end": 162.97,
+   "text": "On the LPBF network, MC PendingPoints matched fantasy models in batches of two, four and eight, at no more than half the compute."
+  },
+  {
+   "id": "s4_question",
+   "start": 164.07,
+   "end": 167.673,
+   "text": "Issue 464, asked whether partial evaluations pay off."
+  },
+  {
+   "id": "s4_methods",
+   "start": 167.923,
+   "end": 179.82,
+   "text": "EIFN always buys whole passes. PKGFN, the Partial Knowledge Gradient, prices each box separately and buys the one step expected to improve its recommendation most per dollar."
+  },
+  {
+   "id": "s4_budget",
+   "start": 180.07,
+   "end": 185.747,
+   "text": "Both start from the same 16 complete passes and get the same budget, 24 more passes worth."
+  },
+  {
+   "id": "s4_watch",
+   "start": 185.997,
+   "end": 188.516,
+   "text": "Watch the 48 seeds as the money is spent."
+  },
+  {
+   "id": "s4_lead16",
+   "start": 192.266,
+   "end": 199.24,
+   "text": "PKGFN pulls ahead early. Its lead is largest at 16 passes, 1.9 times lower regret."
+  },
+  {
+   "id": "s4_lead24",
+   "start": 199.49,
+   "end": 205.279,
+   "text": "At the full budget, it is still 1.5 times lower and better on 31 of 48 seeds."
+  },
+  {
+   "id": "s4_closes",
+   "start": 205.529,
+   "end": 211.374,
+   "text": "EIFN closes about a third of the gap by the end, though the interval runs from none of it to three quarters."
+  },
+  {
+   "id": "s4_60",
+   "start": 211.624,
+   "end": 217.33,
+   "text": "The 25 seeds that finished first had suggested 60%. On all 48, that did not hold."
+  },
+  {
+   "id": "s4_d",
+   "start": 217.98,
+   "end": 224.7,
+   "text": "The median model version keeps pace from four to 16 passes at a quarter of the compute, then falls a little behind."
+  },
+  {
+   "id": "s5_seed",
+   "start": 225.8,
+   "end": 235.177,
+   "text": "Here is one saved campaign, step by step. Seed 21, picked because it's spending by experiment type, is closest to the average of all 48 runs."
+  },
+  {
+   "id": "s5_flash",
+   "start": 235.427,
+   "end": 241.938,
+   "text": "Each flash is one experiment. Most of the money goes to single tracks and pads on the 16 starting powders."
+  },
+  {
+   "id": "s5_screen",
+   "start": 244.188,
+   "end": 249.718,
+   "text": "About every third step, PKGFN screens a new composition for $1, then moves on."
+  },
+  {
+   "id": "s5_count",
+   "start": 250.968,
+   "end": 257.198,
+   "text": "This run screened 134 compositions and atomized one, which got as far as single tracks."
+  },
+  {
+   "id": "s5_all",
+   "start": 258.248,
+   "end": 267.041,
+   "text": "Across all 48 runs, 6,044 of 6,100 screen compositions stopped at CALFAD, 99%."
+  },
+  {
+   "id": "s5_why",
+   "start": 267.291,
+   "end": 276.401,
+   "text": "The rule looks one step ahead. Per dollar, the next $1 screen beats the $300 atomization that would follow one up, so the follow-up rarely wins."
+  },
+  {
+   "id": "s5_seedresult",
+   "start": 276.651,
+   "end": 282.255,
+   "text": "On this seed, EIFN ends lower. PKGFN was better on 31 of the 48."
+  },
+  {
+   "id": "s6_now",
+   "start": 283.355,
+   "end": 284.534,
+   "text": "So, what to use now?"
+  },
+  {
+   "id": "s6_draws",
+   "start": 284.784,
+   "end": 287.514,
+   "text": "carry the SAS draws aligned, and keep the SAS prior."
+  },
+  {
+   "id": "s6_batches",
+   "start": 287.764,
+   "end": 296.833,
+   "text": "For batches, MC pending points, with the optimizer started near the best point so far, are the simple default. Fantasy models pay off at 12 or more."
+  },
+  {
+   "id": "s6_partial",
+   "start": 297.083,
+   "end": 305.802,
+   "text": "On this network, partial evaluations came out ahead. The median model is the cheaper choice through 16 passes. Aligned draws are safer to the end."
+  },
+  {
+   "id": "s6_open",
+   "start": 306.352,
+   "end": 316.732,
+   "text": "Still open? Screening compositions in stages needs a rule that looks more than one step ahead, and real CALFAD data may be worth more—or less—than these synthetic screens."
+  },
+  {
+   "id": "s7_end",
+   "start": 317.832,
+   "end": 323.784,
+   "text": "The data are on Zenodo, and the code and write-ups are in pull, requests 381 and 468."
+  }
+ ]
+}

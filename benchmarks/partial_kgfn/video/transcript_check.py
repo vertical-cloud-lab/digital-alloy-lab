@@ -40,11 +40,15 @@ KNOWN = {
     "screened": "the -ed of “screened” merges into the next word",
     "2.5": "the voice says “two and a half”, as the script's spoken text has it",
     "1": "the voice says “one dollar” for $1, as the script's spoken text has it",
+    "spans": "“spans zero”: the s runs into the z of “zero”, written as “spanned”",
+    "pending": "Whisper wrote “MC pending points” as “MC PendingPoints”, one word",
+    "points": "“best points so far”: the plural s runs into the s of “so”",
 }
 
 
 def words(s: str) -> list[str]:
-    s = s.lower().replace("%", " percent").replace("–", " ").replace("—", " ").replace("-", " ")
+    s = s.lower().replace("’", "").replace("'", "")  # its and it's sound the same
+    s = s.replace("%", " percent").replace("–", " ").replace("—", " ").replace("-", " ")
     s = re.sub(r"(?<=\d),(?=\d{3})", "", s)          # 6,044 -> 6044
     s = s.replace("$", "")
     s = re.sub(r"[^\w\s.]", " ", s)                   # keep decimal points for now
