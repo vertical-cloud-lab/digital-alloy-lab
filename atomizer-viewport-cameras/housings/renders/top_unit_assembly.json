@@ -1,7 +1,7 @@
 {
  "name": "top_unit_assembly",
  "fps": 15,
- "n_frames": 368,
+ "n_frames": 563,
  "size": [
   1280,
   720
@@ -33,27 +33,57 @@
   },
   {
    "label": "T.4",
-   "caption": "The Pi 5 and the 5 in Touch Display 2 go in a box at the cabinet's front edge beside the dock, sideways and facing the operator. Raspberry Pi's 500 mm camera cable runs from its top along the rod.",
+   "caption": "The screen's box (orange PETG) stands on the cabinet top at its front edge, beside the dock: its foot reaches forward under the screen.",
    "start_frame": 175,
-   "end_frame": 216
+   "end_frame": 210
   },
   {
    "label": "T.5",
-   "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal, 448 mm away.",
-   "start_frame": 217,
-   "end_frame": 256
+   "caption": "Four 8 x 3 mm magnets drop into blind pockets in the foot's top: two in front of the screen, two inside the box. 0.8 mm of the foot stays under each, so the steel pulls them in.",
+   "start_frame": 211,
+   "end_frame": 249
   },
   {
    "label": "T.6",
-   "caption": "The lid opens and closes past the arm: in the model the nearest gap is 79 mm. Check it on the machine before the first run.",
-   "start_frame": 257,
-   "end_frame": 310
+   "caption": "The Pi 5 with its Active Cooler goes on the Touch Display 2's back, on four M2.5 x 16 stand-offs in place of the display's screws. The display sits in the bezel, the door casing's.",
+   "start_frame": 250,
+   "end_frame": 297
   },
   {
    "label": "T.7",
+   "caption": "Screen, Pi and bezel close the box's open front; four M3 screws through the bezel into its inserts.",
+   "start_frame": 298,
+   "end_frame": 333
+  },
+  {
+   "label": "T.8",
+   "caption": "From behind: four M2.5 screws through the bosses in the back into the stand-offs, so the box, Pi and screen are one piece. The cooler breathes through the grille and funnel in the back.",
+   "start_frame": 334,
+   "end_frame": 378
+  },
+  {
+   "label": "T.9",
+   "caption": "Raspberry Pi's 500 mm camera cable runs from the box's top along the rod to the camera.",
+   "start_frame": 379,
+   "end_frame": 411
+  },
+  {
+   "label": "T.10",
+   "caption": "The camera looks through the window to the melt, 68 deg below level and 23 deg off the window's normal, 448 mm away.",
+   "start_frame": 412,
+   "end_frame": 451
+  },
+  {
+   "label": "T.11",
+   "caption": "The lid opens and closes past the arm: in the model the nearest gap is 79 mm. Check it on the machine before the first run.",
+   "start_frame": 452,
+   "end_frame": 505
+  },
+  {
+   "label": "T.12",
    "caption": "To take it off, switch the magnet off and lift the base out of the dock. It goes back in the same spot, aimed as before, as long as the knob stays locked.",
-   "start_frame": 311,
-   "end_frame": 367
+   "start_frame": 506,
+   "end_frame": 562
   }
  ]
 }

@@ -108,9 +108,10 @@ def front():
     R = PL["front"][:3, :3]
     cam_far = [tuple(face + np.array([-430.0, -760.0, 560.0])), tuple(face + np.array([0, 0, 40.0])), (0, 0, 1)]
     cam_unit = [tuple(out + np.array([-330.0, -330.0, 330.0])), tuple(out), (0, 0, 1)]
-    # from the 9 o'clock side and a little above the casing's open top: the cradle, its lever and the wall
-    nine = world("front", (-20.0, 0, off + 20.0))
-    cam_nine = [tuple(nine + R @ np.array([-300.0, -120.0, 260.0])), tuple(nine), tuple(R @ np.array([0, 1.0, 0]))]
+    # into the casing's open top, from the screen's side, a little toward 9 and 6 o'clock: both cameras side by side,
+    # the cradle, its lever and the 9 o'clock wall (12 o'clock up)
+    into = world("front", (-8.0, 0, off + 12.0))
+    cam_into = [tuple(world("front", (-95.0, -165.0, off + 310.0))), tuple(into), tuple(R @ np.array([0, 1.0, 0]))]
     sc.cam = cam_far
     lab_ring = [("LED ring: 168 across,\n49 deep, 65 hole", world("front", (-70, 30, -25)), (0.12, 0.58)),
                 ("switch pod", world("front", (100, 0, -20)), (0.86, 0.62))]
@@ -127,10 +128,10 @@ def front():
         sc.show(N["box"], 1.0 - 0.7 * min(1.0, u * 3))
     sc.step("F.2", "Camera 1, the Camera Module 3 Wide: square to the glass on the 3 o'clock side, on four bosses on a "
             "bridge across the spigot (M2 screws). Its lens stops 1 mm inside the spigot's end.", 2.0, cams, hold=0.8,
-            labels=[("Camera Module 3 Wide", world("front", (H.F2_W_X, -20, off - 5)), (0.80, 0.30))])
+            cam_to=cam_into, labels=[("Camera Module 3 Wide", world("front", (H.F2_W_X, -20, off - 5)), (0.80, 0.30))])
     sc.step("F.3", "The HQ's cradle (gray, one flat print): a ring, an arm out to the 9 o'clock wall, and a lever "
             "plate against the wall with two M3 inserts. It hangs from the wall; nothing under it.", 2.0,
-            fly(sc, "front:tilt", N["tilt"], (0, 0, 1), 90.0), hold=0.8, cam_to=cam_nine,
+            fly(sc, "front:tilt", N["tilt"], (0, 0, 1), 90.0), hold=0.8,
             labels=[("lever plate", world("front", (H.f2_wall_x() + 3, 0, off + H.F2_PIV_Z + 14)), (0.20, 0.30)),
                     ("cradle ring", world("front", (H.F2_HQ_X, -24, off + H.F2_BOARD_Z - 4)), (0.62, 0.78))])
     sc.step("F.4", "Camera 2, the HQ Camera M12 with its 16 mm lens, screws onto the cradle's four bosses from behind "
@@ -261,9 +262,9 @@ def top():
             "to the melt. An M3 set screw holds it on the rod.", 2.0,
             fly(sc, "top:pod", N["pod"], -G["ey"], 120.0), hold=0.6)
     # the screen's box, put together on the cabinet top beside the dock: close up from the front left, then behind
-    scr_front = [tuple(SCREEN + np.array([-300.0, -520.0, 300.0])), tuple(SCREEN + np.array([0, -40.0, -10.0])),
+    scr_front = [tuple(SCREEN + np.array([190.0, -390.0, 190.0])), tuple(SCREEN + np.array([0, -45.0, -20.0])),
                  (0, 0, 1)]
-    scr_back = [tuple(SCREEN + np.array([-420.0, 520.0, 320.0])), tuple(SCREEN), (0, 0, 1)]
+    scr_back = [tuple(SCREEN + np.array([-250.0, 340.0, 210.0])), tuple(SCREEN + np.array([0, 10.0, -5.0])), (0, 0, 1)]
     fb = fly(sc, "top:box", N["box"], (0, 0, 1), 120.0)
     sc.step("T.4", "The screen's box (orange PETG) stands on the cabinet top at its front edge, beside the dock: its "
             "foot reaches forward under the screen.", 1.8, fb, hold=0.6, cam_to=scr_front)

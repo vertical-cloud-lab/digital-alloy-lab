@@ -270,8 +270,8 @@ def display_bezel(d: dict, border: float, face: float, screw_pts, unit_name: str
 # nothing reaches down its sides (Gage, 22 Dec: the lip that cupped its bottom facets is gone): a 12-sided spigot in a
 # TPU sleeve grips the ring's 12-sided hole, and the plate sits on the ring's face. The port slopes, so the unit's
 # weight presses it onto the face (about two thirds of it) and down onto the spigot (the rest); it would only tip off
-# with its center of mass more than 60 mm out from the face, and it is about 35 mm out. The furnace foot touches the
-# ring's back edge (D = 0), so nothing reaches over the ring's top either.
+# with its center of mass more than 60 mm out from the face, and it is about 35 mm out (the two-camera one about 40).
+# The furnace foot touches the ring's back edge (D = 0), so nothing reaches over the ring's top either.
 F_CAM = "hq"                        # "hq": HQ Camera M12 + 16 mm (ME Order 13653); "cm3": Camera Module 3
 F_ZCAM = 10.0                       # Camera Module 3's board front face, above the ring face
 F_ZCAM_HQ = 11.5                    # HQ Camera's board front face: its mount's face is then 0.86 above the ring face,

@@ -1,7 +1,7 @@
 {
  "name": "front_unit_assembly",
  "fps": 15,
- "n_frames": 437,
+ "n_frames": 518,
  "size": [
   1280,
   720
@@ -15,51 +15,63 @@
   },
   {
    "label": "F.1",
-   "caption": "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided hole. Nothing screws into the ring or reaches down its sides.",
+   "caption": "The casing's bottom (black PETG): a 12-sided spigot in a TPU sleeve (teal) fits the ring's 12-sided hole. Its plate's only opening is the spigot's bore. Nothing screws into the ring or reaches down its sides.",
    "start_frame": 62,
    "end_frame": 106
   },
   {
    "label": "F.2",
-   "caption": "Camera Module 3 Wide, square to the glass toward 3 o'clock, on four bosses on a bridge in the spigot; its lens stops 1 mm inside the spigot's end.",
+   "caption": "Camera 1, the Camera Module 3 Wide: square to the glass on the 3 o'clock side, on four bosses on a bridge across the spigot (M2 screws). Its lens stops 1 mm inside the spigot's end.",
    "start_frame": 107,
    "end_frame": 148
   },
   {
    "label": "F.3",
-   "caption": "HQ Camera M12 (16 mm lens) on its tilting cradle, toward 9 o'clock. The cradle's tube runs in a U bearing out to the 9 o'clock wall, where a thumbscrew in an arc slot sets and locks the tilt.",
+   "caption": "The HQ's cradle (gray, one flat print): a ring, an arm out to the 9 o'clock wall, and a lever plate against the wall with two M3 inserts. It hangs from the wall; nothing under it.",
    "start_frame": 149,
-   "end_frame": 193
+   "end_frame": 190
   },
   {
    "label": "F.4",
-   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over the cameras. Its USB-C power comes out of the bottom wall.",
-   "start_frame": 194,
+   "caption": "Camera 2, the HQ Camera M12 with its 16 mm lens, screws onto the cradle's four bosses from behind (M2.5). Its lens mount sits in the ring, its tripod tab toward 12 o'clock.",
+   "start_frame": 191,
    "end_frame": 232
   },
   {
    "label": "F.5",
-   "caption": "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws into inserts.",
+   "caption": "From outside the 9 o'clock wall: an M3 pivot screw on the tilt axis, and an M3 thumbscrew through the arc slot, both into the lever's inserts.",
    "start_frame": 233,
-   "end_frame": 271
+   "end_frame": 274
   },
   {
    "label": "F.6",
-   "caption": "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
-   "start_frame": 272,
-   "end_frame": 327
+   "caption": "Pi 5 with its Active Cooler on four M2.5 inserts, over both cameras. Its USB-C power comes out of the bottom wall.",
+   "start_frame": 275,
+   "end_frame": 313
   },
   {
    "label": "F.7",
-   "caption": "The HQ tilts -15 to +25 deg toward 12 o'clock and back: loosen the thumbscrew, slide it along the slot while watching the screen, and tighten it.",
-   "start_frame": 328,
-   "end_frame": 396
+   "caption": "The 5 in HDMI screen sits in the casing's top, the bezel, which closes the box with four M3 screws into inserts.",
+   "start_frame": 314,
+   "end_frame": 352
   },
   {
    "label": "F.8",
+   "caption": "Onto the ring: the spigot pushes into the hole and the plate sits on the ring's face. The port slopes, so the unit's own weight holds it on. Pull it straight off.",
+   "start_frame": 353,
+   "end_frame": 408
+  },
+  {
+   "label": "F.9",
+   "caption": "The HQ tilts -10 to +25 deg toward 12 o'clock and back: loosen the thumbscrew, slide it along the slot while watching the screen, and tighten it. Nothing touches at any angle.",
+   "start_frame": 409,
+   "end_frame": 477
+  },
+  {
+   "label": "F.10",
    "caption": "Drawn at -7.5 deg: aimed at the landing spot in the 8 Oct set-up, how the lab runs the stack now.",
-   "start_frame": 397,
-   "end_frame": 436
+   "start_frame": 478,
+   "end_frame": 517
   }
  ]
 }

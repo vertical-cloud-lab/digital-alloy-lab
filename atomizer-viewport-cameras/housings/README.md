@@ -126,7 +126,8 @@ two. Nothing screws into the LED ring, and nothing reaches down its sides:
   of the furnace foot, which touches the ring's back edge at 12 (D = 0).
 - **The port slopes, so the unit's weight holds it on**: about two thirds of it presses the plate onto the ring's
   face, and the spigot takes the rest. It would only tip off with its center of mass more than 60 mm out from the
-  ring's face; with both cameras it is about 36 mm out (about 460 g in all, with the Pi and screen). To take it off, pull it straight out.
+  ring's face; with both cameras it is about 40 mm out (about 470 g in all, with the Pi and screen; 36 mm before the box
+  got 5.5 mm deeper in the review). To take it off, pull it straight out.
 
 Inside, side by side in the spigot:
 
@@ -153,13 +154,15 @@ Inside, side by side in the spigot:
     software (picamera2's `Transform(hflip=1, vflip=1)`, which costs nothing).
 - **The tilt it needs** (`renders/front_views.json`), aiming at where the stream lands in the model: **−7.5°** in the
   8 October set-up (how the lab runs the stack now; the casing is drawn at this angle), **+14°** in the training
-  set-up and **+18.5°** in the 6 October one. The range, −10° to +25°, covers all three with room either way. If the port's 41° was
+  set-up and **+18°** in the 6 October one. The range, −10° to +25°, covers all three with room either way. If the port's 41° was
   read off the ring's face and its axis really rises 49°, the camera looks further down into the chamber and each
-  angle is about 6° higher (−1.5°, +19.5° and +24°), still inside the range. On 5 November, on the October model
+  angle is about 6° higher (−1.5°, +19.5° and +24°), still inside the range. At +24° the ring's hole, drawn in its
+  worst case, would cut about 6% off the HQ's picture, at its top corners. The landing spot, at the center, stays
+  clear. On 5 November, on the October model
   (port at 21.6°), the estimate was 24° down to 5° up; Gage's 41° is what moved it.
 - **Focusing the HQ:** its lens sits about 13 mm inside the spigot's open end. Lift the unit off the ring, turn the lens with a
   fingertip through the spigot, put the unit back and look at the screen; or focus it on the bench first, at the
-  distance it will work at (lens to landing spot: 231 mm in the 8 October set-up, 158 to 165 mm in the others). Each
+  distance it will work at (lens to landing spot: 237 mm in the 8 October set-up, 164 to 171 mm in the others). Each
   set-up needs its own focus, so refocus when the tilt changes.
 - The **Pi 5** and its Active Cooler sit on four M2.5 inserts above both cameras, USB-C out through the bottom wall,
   and the **5 in HDMI screen** in the bezel closes the box with four M3 screws into inserts. The box is 14 mm deeper
@@ -464,7 +467,7 @@ picture is rendered a second time with only the ring, the nut and the casing, to
   the width at the right edge (3 o'clock), wider at the two right-hand corners. Nothing there matters; the stack and
   the stream are left of center. In the training set-up the upper sonotrode's top end is right at the picture's top
   edge (33.4° up, the edge being 33.5°).
-- **HQ Camera + 16 mm (22° × 17°), tilted at the landing spot:** at −7.5°, +14° and +18.5° the landing spot is 3° to
+- **HQ Camera + 16 mm (22° × 17°), tilted at the landing spot:** at −7.5°, +14° and +18° the landing spot is 3° to
   4° left of the center and level with it, and **nothing is cut off**. It has about 5 times the Wide's detail there: about
   180 pixels per degree at full resolution, against about 33.
 - The landing spot moves 31° between the set-ups, as seen from the port, while the HQ's picture is only 17° tall, which
@@ -560,7 +563,9 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 - **The HQ's version:** this casing is for the M12 HQ Camera (smooth round mount). If yours is the C/CS one (knurled
   ring), it doesn't fit; see [The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing).
 - **The 41° reading** no longer changes a printed part. It changes the tilt each set-up needs: at 49° each is about
-  6° higher, and the range covers that, with 1° to spare in the 6 October set-up.
+  6° higher, and the range covers that, with 1° to spare in the 6 October set-up. Since the review the HQ's lens sits
+  6.5 mm higher in the spigot, though. At +24° the ring's hole, in its worst case (straight down to the glass), would
+  cut about 6% off the top corners of the HQ's picture. Nothing is cut off up to +21°.
 - **Measure on the machine before printing the top unit.** The cable's 24 mm to spare rests on these:
   1. The lid window's center: how far it is in front of the cabinet's front edge (model 257 mm) and how far below the
      cabinet's top (model 133 mm). Each mm here is about a mm of cable.
