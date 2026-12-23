@@ -395,6 +395,23 @@ def engine_field_block(rows):
     return "\n".join(lines)
 
 
+# The aerospace wave's qualification thread (issue 572, PR 590): mid-case calendar days and cost per part, copied from
+# its summary.csv at commit 0270678 so the two waves can be read side by side (README, Results at a glance).
+AERO_590_SHA = "0270678da69721d73c7b0a1a928796b9d20801d1"
+AERO_590 = [("P1-injector", 552, 1100800), ("P2-tank", 360, 725330), ("P3-fuelnozzle", 525, 2579580),
+            ("P4-pylonbracket", 319, 481760), ("P5-kickbracket", 1595, 290180), ("P6-horn", 184, 119780)]
+
+
+def waves_block(summary):
+    """Both waves' parts sorted by mid-case calendar time."""
+    both = [(p, "aerospace (PR 590)", d, c) for p, d, c in AERO_590]
+    both += [(s["part_id"], "outside aerospace (here)", s["days_mid"], s["cost_mid"]) for s in summary]
+    both.sort(key=lambda t: t[2])
+    lines = ["| Part | Wave | Calendar days, mid case | Cost, mid case |", "|---|---|---|---|"]
+    lines += [f"| `{p}` | {w} | {d:,.0f} | {md_money(c)} |" for p, w, d, c in both]
+    return "\n".join(lines)
+
+
 def inject_readme(blocks):
     path = HERE / "README.md"
     if not path.exists():
@@ -474,6 +491,7 @@ def main():
         gates_by_part.setdefault(g["part_id"], []).append(g)
     blocks = readme_blocks(rows, summary, gates_by_part)
     blocks["engine"] = engine_field_block(rows)
+    blocks["waves"] = waves_block(summary)
     inject_readme(blocks)
     for s in summary:
         print(f"{s['part_id']:24s} {s['days_low']:5.0f}/{s['days_mid']:5.0f}/{s['days_high']:5.0f} d  "

@@ -59,10 +59,40 @@ What sets each part's calendar:
   [ML20344A013](https://www.nrc.gov/docs/ML2034/ML20344A013.pdf)).
 - **`E1-h2-burner` and `E2-cooled-vane`** wait on field validation in a customer engine (8,000 h or more), and `E2` also
   on creep rupture tests that run for years.
-- **`I1-interbody-cage` and `I3-patient-specific`** are about a year and a half: the dynamic cage tests, ISO 10993 and
-  FDA's review set the pace.
+- **`I1-interbody-cage` and `I3-patient-specific`** are about a year and a half. Process and cleaning validation, then
+  ISO 10993 and FDA's review, set the pace; the cage's dynamic tests run alongside.
 - **`N2-irradiation-capsule`** is the shortest and cheapest. Its tests are bench tests, and NSUF provides the
-  reactor time at no cost to the researcher (it doesn't pay the user's own staff or shipping).
+  reactor time at no cost to the researcher (it doesn't pay the researcher's salaries, travel or other costs).
+
+**Beside the aerospace wave.** Here are all twelve parts sorted by mid-case calendar time, with the aerospace six from
+PR 590's
+[`summary.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0270678da69721d73c7b0a1a928796b9d20801d1/qualification/summary.csv):
+
+<!-- BEGIN generated: waves -->
+| Part | Wave | Calendar days, mid case | Cost, mid case |
+|---|---|---|---|
+| `P6-horn` | aerospace (PR 590) | 184 | $120k |
+| `P4-pylonbracket` | aerospace (PR 590) | 319 | $482k |
+| `P2-tank` | aerospace (PR 590) | 360 | $725k |
+| `N2-irradiation-capsule` | outside aerospace (here) | 518 | $489k |
+| `P3-fuelnozzle` | aerospace (PR 590) | 525 | $2.6M |
+| `I3-patient-specific` | outside aerospace (here) | 546 | $470k |
+| `P1-injector` | aerospace (PR 590) | 552 | $1.1M |
+| `I1-interbody-cage` | outside aerospace (here) | 601 | $630k |
+| `E1-h2-burner` | outside aerospace (here) | 1,143 | $2.0M |
+| `E2-cooled-vane` | outside aerospace (here) | 1,292 | $1.4M |
+| `P5-kickbracket` | aerospace (PR 590) | 1,595 | $290k |
+| `N1-debris-filter` | outside aerospace (here) | 2,310 | $3.3M |
+<!-- END generated: waves -->
+
+- **`N2`, `I3` and `I1` take about a year and a half** (518-601 days), as long as the aerospace fuel nozzle and injector
+  (`P3` and `P1`).
+- **The four slowest parts in either wave all wait on service experience:**
+  - `E1` and `E2` on field validation in a customer engine (without those rows, 520 and 1,035 days; see
+    [Engine and field tests](#engine-and-field-tests-e1-and-e2));
+  - `P5` on its in-service evaluation;
+  - `N1` on lead use over fuel cycles.
+- **`N1` is also the most expensive of the twelve,** ahead of `P3` and `E1`.
 
 ![Overview: time and cost per part](figures/overview.png)
 
@@ -282,7 +312,7 @@ the desktop LPBF FT-1.
     KAERI's PLUTO and KEPCO Nuclear Fuel's debris loop ([gap 2](#gaps-from-anchors_nextmd-answered)).
   - Autoclaves: Argonne National Laboratory, Kinectrics or the vendor.
   - Irradiation and PIE: HFIR, ATR and MITR through the Nuclear Science User Facilities
-    ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the user.
+    ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)), which give reactor and hot-cell access at no cost to the researcher.
 
 ## Part by part
 
@@ -811,17 +841,19 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
 - **One design, one machine, one powder supplier.** A second machine or powder source needs its own process
   qualification and an equivalence check.
 - **The per-patient release (`I3`) repeats for every device.** Only the first is in the totals.
-- **Reactor and engine time are not priced.** NSUF gives reactor and hot-cell access at no cost to the user; the
-  matrix prices handling and examination only (`R-IRR` and `R-PIE` are estimates). Engine runs and plant hours belong
+- **Reactor and engine time are not priced.** NSUF gives reactor and hot-cell access at no cost to the researcher
+  ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf));
+  the matrix prices handling and examination only (`R-IRR` and `R-PIE` are estimates). Engine runs and plant hours belong
   to the OEM and the plant.
 - **What is not public.**
   - A fuel vendor's cobalt limit for a printed 718 nozzle (0.10 % is the 1982 value).
   - A per-capsule HFIR price.
   - Loop-campaign prices.
   - OEM rig and engine specifications.
-- **Standards versions.** FDA guidances as posted on fda.gov in December 2026, the eCFR of December 2026, ASTM F2077-24
-  and F3456-22. Not read: the full texts of ASTM F2077, F3001, F3055 and F382 (paywalled). Their requirements here
-  come from FDA documents, 510(k) summaries and papers that quote them.
+- **Standards versions.** FDA guidances as posted on fda.gov in December 2026 and the eCFR of December 2026. The ASTM
+  versions active on ASTM's store in December 2026: F2077-24, F2267-24, F1877-24, F382-24, F3001-14(2021),
+  F3055-14a(2021) and F3456-22. Not read: the full texts of ASTM F2077, F3001, F3055 and F382 (paywalled). Their
+  requirements here come from FDA documents, 510(k) summaries and papers that quote them.
 - **Edison.** The three answers in [`edison/`](edison/) were used as leads, and only numbers checked against a primary
   source went into the matrix. Not used:
   - the minimum tensile properties of ASTM F3055, quoted from a secondary paper and not checked;
