@@ -166,35 +166,30 @@ From thread 5's own counts, totaled over each arm's 12 seeds (simulated):
 | `I1-interbody-cage` | conventional lab | 9 (median 0) | 22 (12) | 6 | D1 8, G2 4 | 0/12 | 0/12 | 0/12 |
 <!-- END generated: failures -->
 
-**E2, the cooled vane: the material first, then five years. More specimens wouldn't help.** Discovery isn't the
-limit: in all 36 vertical-lab campaigns the best set tested has a positive true margin at the coupon screen, and the
-measured screen passes. The campaigns stall after the process is locked. 28 of the 36 end at G2, 6 reach G3, 3 reach
-G4 and 1 reaches G5. On the way they start 77 programs, fail 104 of 187 first articles, and fail 47 design-value
-sets. Those design values are stress-rupture lives at 900 C and 200 MPa, measured over three powder lots with a
-lot-to-lot offset, and judged as the mean less one standard deviation against 500 h. More specimens make that
-estimate steadier but don't lower the bar, and the scatter is mostly between lots, so the specimen count isn't the
-limit. The material is: in thread 5's stand-in truth only 0.64% of random designs meet every requirement, after the
-rupture base was raised once to get there, and first articles, judged on the fine features and the property margin
-together, fail often. Time is the second
-limit. Each failed set starts a new program with its own 1,000-10,000 h rupture tests. Thread 3's G5 rows then add
-455-1,370 days of long-term rupture and field service after G4, so even a seed with no failure after G1 would finish
-around day 1,820-1,870 (est.), at the edge of the 1,826-day horizon. What would change it, without loosening the
-500 h requirement: an alloy with more rupture margin at 900 C and a long creep record (thread 3's reduced route), and
-a horizon that allows one retry. The ten-year variant in [REQUESTS.md](REQUESTS.md) would show how much is time.
+**E2, the cooled vane: the material first, then five years; not the specimen count.** Discovery isn't the problem:
+in all 36 vertical-lab campaigns the best set tested passes the coupon screen. The campaigns stall after the process
+is locked: 28 of 36 end at G2, 6 reach G3, 3 reach G4 and 1 reaches G5, after 104 of 187 first articles and 47
+design-value sets fail. The design values are stress-rupture lives at 900 C and 200 MPa over three powder lots,
+judged as the mean less one standard deviation against 500 h. More specimens steady that estimate but don't lower the
+bar, and the scatter is mostly between lots. The limit is the material: in thread 5's stand-in truth only 0.64% of
+designs meet every requirement. Time is the second limit. Each failed set restarts 1,000-10,000 h rupture tests, and
+thread 3's G5 rows add 455-1,370 days after G4, so a seed with no failure after G1 would still finish around day
+1,820-1,870 (est.). What would change it, keeping the 500 h requirement: an alloy with more rupture margin and a long
+creep record (thread 3's reduced route), and a horizon with room for one retry (the ten-year variant in
+[REQUESTS.md](REQUESTS.md)).
 
-**I1, the cage, outside BOFN: the powder and the search, not the specimens or the time.** Five years are enough when
-the search works: BOFN gets the cage approved in 9 of 12 seeds, at day 1,171 at the median. pKGFN stops before the
-coupon screen in 6 of 12 seeds and gets 4 approved. The standard GP qualifies 6 and gets 4 approved. The conventional
-lab gets none, and 8 of its 12 seeds stop at D1. Thread 5 traces pKGFN's stall to two things. In seeds 3, 6 and 8 it
-abandons almost every set after its tensile, so its lattice and strut checks rarely see data. In seeds 7, 10 and 11
-it learns the oxygen picked up per powder reuse (0.0060-0.0064 wt%) and projects its best sets past ASTM F3001's 0.13
-wt% after the process's ten reuses: 0.071 + 10 × 0.0062 = 0.132. BOFN keeps the literature's 0.005 wt% and screens
-more leniently, and its design values on powder reused ten times still pass in 9 seeds. Design values fail in 17-19
-of 28-30 programs for BOFN and the standard GP. The rule is again the mean less one standard deviation, so more
-specimens wouldn't help. The limits are the material (oxygen pickup with reuse, and struts of 0.16-0.37 mm, below
-FT-1's estimated 0.4 mm) and pKGFN's acquisition. What would change it, with the 0.13 wt% limit kept: a pKGFN that
-knows a set failing its tensile yields no downstream data (thread 5's own suggestion; a variant in
-[REQUESTS.md](REQUESTS.md)), and lattice coupons from the finer-spot partner machine thread 3 names.
+**I1, the cage, outside BOFN: the powder and the search; not the specimens or the time.** Five years are enough when
+the search works: BOFN gets the cage approved in 9 of 12 seeds (day 1,171 at the median). pKGFN stops before the
+coupon screen in 6 of 12 seeds and gets 4 approved; the standard GP gets 4, and the conventional lab none (8 of its 12
+seeds stop at D1). Thread 5 traces pKGFN's stall to two things. In seeds 3, 6 and 8 it abandons almost every set
+after its tensile, so the lattice and strut checks rarely see data. In seeds 7, 10 and 11 it learns the oxygen picked
+up per reuse (0.0060-0.0064 wt%) and projects its best sets past ASTM F3001's 0.13 wt% after ten reuses
+(0.071 + 10 × 0.0062 = 0.132). Design values fail in 17-19 of 28-30 programs for BOFN and the standard GP, on powder
+reused ten times; as for E2, more specimens wouldn't move the mean less one standard deviation. So the limits are the
+material (oxygen pickup, and struts of 0.16-0.37 mm, below FT-1's estimated 0.4 mm) and pKGFN's acquisition. What
+would change it, keeping the 0.13 wt% limit: a pKGFN that knows a failed tensile yields no downstream data (thread 5's
+suggestion; a variant in [REQUESTS.md](REQUESTS.md)), and lattice coupons from the finer-spot partner machine thread 3
+names.
 
 ## Summary table
 
