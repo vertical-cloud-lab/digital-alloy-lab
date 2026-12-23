@@ -31,6 +31,8 @@ import cadquery as cq
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / "out"
+sys.path.insert(0, str(HERE))
+import coaxial_head as CH  # noqa: E402  (the coaxial head subsystem, issue 516)
 
 # ------------------------------------------------------------------------------------------------ sources
 SRC = {
@@ -76,9 +78,10 @@ P = {
     "ins_t": (25, "design"), "heater": (200, "design"), "heater_t": (25, "design"),
     "sub": (150, "design"), "sub_t": (12, "design"),
     # head (design P3)
-    "head_w": (90, "design (90 x 90 body)"), "head_l": (420, "design (QBH receiver top to tip)"),
+    "head_w": (100, "coaxial_head.py (Edinburgh OE CL100: body 100, printed)"),
+    "head_l": (619, "coaxial_head.py (Edinburgh OE CL100: QBH receiver top to tip, printed)"),
     "standoff": (12, "design (lowest Z = substrate + 12)"), "powder_focus": (14, "task: 12-16 mm below the tip"),
-    "qbh_d": (32, "design P2 (estimate)"), "qbh_l": (110, "design P2 (estimate)"),
+    "qbh_d": (22, "coaxial_head.py (Coherent QBH plug body)"), "qbh_l": (108.7, "coaxial_head.py (plug above the receiver)"),
     "fiber_mbr_spec": (150, "task requirement"), "fiber_mbr_armored": (200, "design P1 (estimate)"),
     "fiber_len": (10000, "design P1 (10 m armored fiber)"),
     # bellows (design P8)
@@ -305,8 +308,9 @@ def derived():
     d["sub_top"] = V("ch_z0") + V("xy_base_t") + 2 * V("mod_h") + V("ins_t") + V("heater_t") + V("sub_t")
     d["tip_low"] = d["sub_top"] + V("standoff")
     d["roof_top"] = V("ch_z1") + V("roof_t")
-    d["collar_depth"] = 80.0                          # estimate (sized so the head can be clamped; see CHANGES)
     d["bel_flange_t"] = 10.0                          # estimate
+    # deep enough that the compressed bellows ends at the head's seal plate at Z = 0 (coaxial_head.py, issue 516)
+    d["collar_depth"] = CH.collar_depth(d["roof_top"], d["tip_low"], V("bel_min"), d["bel_flange_t"])
     d["bel_seat"] = d["roof_top"] - d["collar_depth"]  # top of the collar's annular bottom plate
     d["plate_t"] = 10.0                               # bellows top flange = head clamp plate (estimate)
     return d
@@ -316,11 +320,14 @@ D = derived()
 
 
 def head_z(z):
-    """Positions for a Z carriage position z in [0, z_stroke] (0 = lowest)."""
+    """Positions for a Z carriage position z in [0, z_stroke] (0 = lowest). The head is tilted (coaxial_head.py):
+    qbh_top and qbh_xy are where the fiber leaves the QBH plug."""
     tip = D["tip_low"] + z
-    plate0 = D["bel_seat"] + D["bel_flange_t"] + V("bel_min") + z   # clamp plate bottom
+    plate0 = D["bel_seat"] + D["bel_flange_t"] + V("bel_min") + z   # seal plate bottom
+    q, _ = CH.qbh_top(V("head_x"), V("head_y"), tip)
+    rx = CH.placement(V("head_x"), V("head_y"), tip).pt((0, 0, V("head_l")))
     return {"tip": tip, "plate0": plate0, "plate1": plate0 + D["plate_t"],
-            "head_top": tip + V("head_l"), "qbh_top": tip + V("head_l") + V("qbh_l")}
+            "head_top": float(rx[2]), "qbh_top": float(q[2]), "qbh_xy": (float(q[0]), float(q[1]))}
 
 
 # ------------------------------------------------------------------------------------------------ the machine
@@ -472,79 +479,44 @@ def bed_parts(x=0.0, y=0.0, with_wall=True):
 
 
 def head_parts(z=0.0, state=4):
-    """Head, bellows, Z stage and their supports at Z carriage position z (0 = lowest)."""
+    """Head, bellows, Z stage and their supports at Z carriage position z (0 = lowest). The coaxial head, its tilt
+    mount, seal and bellows come from coaxial_head.py (issue 516); the powder lines and the Z stage are drawn here."""
+    import trimesh
     hx, hy = V("head_x"), V("head_y")
     h = head_z(z)
-    tip, w = h["tip"], V("head_w") / 2
-    parts = []
-    # head body (design P3: 90 x 90 square, 420 long, nozzle Ø40 -> Ø16 over the last 60 mm)
-    # the nozzle's top block (tip + 110-140) carries the four powder inlets, so the window cartridge sits above it
-    noz = cone((hx, hy, tip), (0, 0, 1), 8, 20, 60).fuse(cylz(hx, hy, tip + 60, tip + 110, 30)).fuse(
-        box(hx - w, hx + w, hy - w, hy + w, tip + 110, tip + 140))
-    parts.append(Part("Water-cooled 4-jet nozzle", "head", "#b87333", state, noz, group="z", material="cu",
-                      grade="D", src="design P3 (tip Ø40 -> Ø16 over 60 mm); inlet block 90 x 90 x 30 (estimate)"))
-    parts.append(Part("Protective window cartridge", "head", "#d4b25c", state,
-                      box(hx - w, hx + w, hy - w, hy + w, tip + 140, tip + 170).fuse(
-                          box(hx - 20, hx + 20, hy - w - 18, hy - w, tip + 145, tip + 165)), group="z",
-                      mass=0.4, grade="D", src="design P3 (above the inlet block, estimate)"))
-    parts.append(Part("Focusing module (f 200-300)", "head", COL["head"], state,
-                      box(hx - w, hx + w, hy - w, hy + w, tip + 170, tip + 300), group="z", mass=1.6,
-                      grade="D", src="design P3"))
-    parts.append(Part("Collimator (f 100)", "head", "#b8923c", state,
-                      box(hx - w, hx + w, hy - w, hy + w, tip + 300, tip + 380), group="z", mass=1.0,
-                      grade="D", src="design P3"))
-    parts.append(Part("QBH receiver", "head", "#8c6d2c", state, cylz(hx, hy, tip + 380, tip + 420, 32),
-                      group="z", mass=0.4, grade="D", src="design P3"))
-    parts.append(Part("QBH connector on the fiber", "head", "#444444", state,
-                      cylz(hx, hy, tip + 420, tip + 420 + V("qbh_l"), V("qbh_d") / 2), group="z", mass=0.5,
-                      grade="D", src="design P2 (Ø32 x 110, estimate)"))
-    # powder inlets at tip + 120 on the four faces (design P3), water and gas barbs on the nozzle body
-    barbs = []
-    for ang in (0, 90, 180, 270):
-        dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        barbs.append(cyl((hx + dx * w, hy + dy * w, tip + 125), (dx, dy, 0), 4, 22))
-    parts.append(Part("Powder inlet barbs (4)", "head", "#9a9a9a", state, fuse(*barbs), group="z", mass=0.05,
-                      grade="D", src="design P3"))
-    # powder distributor ring around the head and four short hoses to the jets (rigid with the head)
-    import trimesh
-    rz_ring = tip + 170
-    ring = trimesh.creation.torus(major_radius=80, minor_radius=7, major_sections=48, minor_sections=10)
-    ring.apply_translation([hx, hy, rz_ring])
-    parts.append(Part("Powder distributor ring", "feed", "#4aa36a", 5, None, group="z", mesh=ring, mass=0.15,
-                      grade="D", src="estimate (annular distributor)"))
-    hs = []
-    for ang in (0, 90, 180, 270):
-        dx, dy = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-        # straight down from the ring, a 20 mm bend (estimate), then onto the barb from outside (9 mm on it)
-        pts = [[hx + dx * 80, hy + dy * 80, rz_ring - 7], [hx + dx * 80, hy + dy * 80, tip + 125],
-               [hx + dx * (w + 13), hy + dy * (w + 13), tip + 125]]
-        hs.append(tube_mesh(fillet_path(pts, 20.0)[0], 3.0))
+    parts = [Part(**r) for r in CH.head_assembly(hx, hy, h, D, z, state)]
+    # powder: the 1-to-4 distributor ring rides on the head; four short hoses to the nozzle's powder stubs
+    pl = CH.placement(hx, hy, h["tip"])
+    s_ring, r_ring = CH.powder_ring_local()
+    ring = trimesh.creation.torus(major_radius=r_ring, minor_radius=7, major_sections=48, minor_sections=10)
+    ring.apply_translation([0, 0, s_ring])
+    parts.append(Part("Powder distributor ring", "feed", "#4aa36a", 5, None, group="z",
+                      mesh=pl.mesh(ring),
+                      mass=0.15, grade="D", src="estimate (annular distributor, rides on the head)"))
+    hs = [tube_mesh(pts, 3.0) for pts in CH.powder_hoses_world(hx, hy, h["tip"])]
     parts.append(Part("Powder hoses, ring to jets (4)", "feed", COL["hose"], 5, None, group="z",
                       mesh=trimesh.util.concatenate(hs), mass=0.05, grade="D", src="estimate"))
     pz = h["plate0"]
-    sx, sy = hx + 85, hy
+    gx, gy = CH.V("gland_xy")
+    sx, sy = hx + gx, hy + gy
+    ga = math.atan2(gy, gx)
+    ring_in = pl.pt((r_ring * math.cos(ga), r_ring * math.sin(ga), s_ring + 7))
+    gpts = hermite(np.array([sx, sy, pz + 30]), (0, 0, -60), ring_in, (0, 0, -40), 40)
     parts.append(Part("Powder hose, plate gland to ring", "feed", COL["hose"], 5, None, group="z",
-                      mesh=tube_mesh(np.array([[sx, sy, pz + 30], [sx, sy, rz_ring + 12]]), 5.0), mass=0.03,
-                      grade="D", src="estimate"))
-    # bellows: top flange = head clamp plate; convolutions between the seat flange and the plate
-    plate = cylz(hx, hy, pz, pz + D["plate_t"], 155).cut(box(hx - w, hx + w, hy - w, hy + w, pz - 1, pz + 20))
-    plate = plate.cut(cylz(sx, sy, pz - 1, pz + 20, 6))
-    parts.append(Part("Bellows top flange / head clamp plate", "head", "#9aa3ab", state, plate, group="z",
-                      material="al", grade="M", src="estimate"))
-    parts.append(Part("Plate gland (powder)", "feed", "#777777", 5, cylz(sx, sy, pz + D["plate_t"], pz + 30, 9),
+                      mesh=tube_mesh(gpts, 5.0), mass=0.03, grade="D", src="estimate"))
+    rz_ = CH.V("gland_riser")       # the seal plate sits low on the real head, so the gland rises above the roof
+    ga_ = math.radians(CH.V("gland_dir"))
+    parts.append(Part("Plate gland (powder)", "feed", "#777777", 5, cylz(sx, sy, pz + D["plate_t"], pz + rz_, 9),
                       group="z", mass=0.05, grade="D", src="estimate"))
     parts.append(Part("Plate gland elbow (powder)", "feed", "#777777", 5,
-                      cylz(sx, sy, pz + 30, pz + 46, 7).fuse(cyl((sx, sy, pz + 38), (1, 0, 0), 5, 30)),
+                      cylz(sx, sy, pz + rz_, pz + rz_ + 16, 7).fuse(
+                          cyl((sx, sy, pz + rz_ + 8), (math.cos(ga_), math.sin(ga_), 0), 5, 30)),
                       group="z", mass=0.05, grade="D", src="estimate"))
-    blk = box(hx - w - 20, hx + w + 20, hy - w - 20, hy + w + 20, pz + D["plate_t"], pz + D["plate_t"] + 60)
-    blk = blk.cut(box(hx - w, hx + w, hy - w, hy + w, pz, pz + 100))
-    blk = blk.cut(cylz(sx, sy, pz, pz + 100, 11))
-    parts.append(Part("Head clamp block", "head", "#5a6570", state, blk, group="z", material="al", grade="M",
-                      src="estimate"))
-    # Z arm from the clamp block back to the carriage (design M3: 300 mm cantilever, 25 mm thick)
-    za0 = pz + D["plate_t"] + 30
+    # Z arm from the tilt bracket back to the carriage (design M3: 300 mm cantilever, 25 mm thick); its height is
+    # unchanged, so the carriage and the Z module are where they were
+    za0 = h["tip"] + CH.V("arm_s")
     zc_face = hy + V("z_arm") - 25
-    arm = box(hx - 50, hx + 50, hy + w + 20, zc_face, za0, za0 + 25)
+    arm = box(hx - 50, hx + 50, CH.arm_front_y(hy), zc_face, za0, za0 + 25)
     parts.append(Part("Z arm (25 mm aluminum)", "head", "#5a6570", state, arm, group="z", material="al",
                       grade="M", src="design M3"))
     car0 = za0 - 10
@@ -560,22 +532,15 @@ def head_parts(z=0.0, state=4):
                       box(hx - 100, hx + 100, cp0, cp0 + 10, rt, rt + 500), material="steel", grade="M",
                       src="design M3 (200 W x 500 H)"))
     gus = []
-    for gx in (hx - 100, hx + 90):
-        gus.append(box(gx, gx + 10, zc_face + 15, cp0, rt, rt + 150))
+    for gx_ in (hx - 100, hx + 90):
+        gus.append(box(gx_, gx_ + 10, zc_face + 15, cp0, rt, rt + 150))
     parts.append(Part("Z column gussets (2)", "head", COL["frame"], state, fuse(*gus), material="steel",
                       grade="M", src="design M3 (gusseted)"))
-    # bellows seat collar sunk into the roof (CHANGES 1)
+    # bellows seat collar sunk into the roof (CHANGES 1; deeper for the real head, coaxial_head.py)
     seat = D["bel_seat"]
     collar = ringz(hx, hy, seat - 10, rt, 160, 163).fuse(ringz(hx, hy, seat - 10, seat, V("roof_hole") / 2, 163))
-    parts.append(Part("Bellows seat collar (sunk 80 mm)", "head", "#9aa3ab", state, collar, material="steel",
-                      grade="M", src="this model (CHANGES 1)"))
-    parts.append(Part("Bellows lower flange", "head", "#9aa3ab", state,
-                      ringz(hx, hy, seat, seat + D["bel_flange_t"], V("bel_id") / 2, 158), material="al",
-                      grade="D", src="design P8"))
-    bl = pz - (seat + D["bel_flange_t"])
-    parts.append(Part("Fabric bellows (ID 220 / OD 300)", "head", "#3b3b3b", state,
-                      ringz(hx, hy, seat + D["bel_flange_t"], pz, V("bel_id") / 2, V("bel_od") / 2),
-                      group="bellows", mass=1.0, grade="D", src="design P8", note=f"length {bl:.0f} mm"))
+    parts.append(Part(f"Bellows seat collar (sunk {D['collar_depth']:.0f} mm)", "head", "#9aa3ab", state, collar,
+                      material="steel", grade="M", src="this model (CHANGES 1; coaxial_head.collar_depth)"))
     return parts
 
 
@@ -584,7 +549,7 @@ def fiber_route(z=0.0, R_lb=None):
     Returns dict(points, fixed_probs, loop) - the loop is a rolling U between the fixed leg (in the frame's
     left gap) and the moving leg above the QBH."""
     h = head_z(z)
-    M = np.array([V("head_x"), V("head_y")])
+    M = np.array(h["qbh_xy"])                      # the QBH plug's top (the head is tilted; coaxial_head.py)
     F = np.array([56.0, 562.0])
     R_u = np.linalg.norm(F - M) / 2
     relief = 50.0                                  # straight strain relief above the connector (estimate)
@@ -607,8 +572,11 @@ def hose_route(z=0.0):
     """Main powder hose from the Y mixer (fixed, beside the feeders) to the plate gland (moves with Z)."""
     h = head_z(z)
     p0 = np.array([925.0, 425.0, MIX_Z])
-    p1 = np.array([V("head_x") + 115, V("head_y"), h["plate0"] + 38])   # end of the gland's elbow
-    return hermite(p0, (-HOSE_K, 0, 0), p1, (-HOSE_K, 0, 0), 160)
+    gx, gy = CH.V("gland_xy")
+    ga = math.radians(CH.V("gland_dir"))
+    p1 = np.array([V("head_x") + gx + 30 * math.cos(ga), V("head_y") + gy + 30 * math.sin(ga),
+                   h["plate0"] + CH.V("gland_riser") + 8])   # end of the gland's elbow (coaxial_head.py)
+    return hermite(p0, (-HOSE_K, 0, 0), p1, (-HOSE_K * math.cos(ga), -HOSE_K * math.sin(ga), 0), 160)
 
 
 MIX_Z = 1530.0    # mixer height: below the frame's top rail (Z 1560-1600), near mid-stroke of the gland (estimate)
@@ -835,7 +803,7 @@ def _shifted(p, dz):
 def fiber_route_rack(z=0.0):
     """Variant fiber: laser front panel in the rack -> R 200 bend up into the left gap -> the baseline U-loop."""
     h = head_z(z)
-    M = np.array([V("head_x"), V("head_y")])
+    M = np.array(h["qbh_xy"])                      # the QBH plug's top (the head is tilted; coaxial_head.py)
     F = np.array([56.0, RACK_FIBER["y"]])
     R_u = np.linalg.norm(F - M) / 2
     relief = 50.0
