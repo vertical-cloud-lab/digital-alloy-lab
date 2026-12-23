@@ -1,0 +1,9 @@
+plant,operator,state,type,nsss,units,core_assemblies_each,assemblies_per_year_est,fuel_vendor,vendor_sources,region,note
+Palo Verde 1-3,Arizona Public Service,AZ,PWR,CE (System 80),3,241,204,Westinghouse; Framatome licensed as a second source,wnn_palo_verde;aps_nrc_2019,Intermountain West,the region's only nuclear plant; largest US plant by output
+Columbia,Energy Northwest,WA,BWR,GE,1,764,153,"Global Nuclear Fuel (contract 2019-2027, five reloads, about $90M)",gnf_columbia,Pacific Northwest,GNF2 fuel from Wilmington NC
+Cooper,Nebraska Public Power District,NE,BWR,GE,1,548,110,Global Nuclear Fuel (lifetime reload contract),gnf_cooper,Great Plains,
+South Texas 1-2,STP Nuclear Operating Co.,TX,PWR,WE,2,193,109,"Westinghouse (fabrication through license end, 2000 contract)",stp_westinghouse,Texas,contract dates from 2000; current status not checked
+Farley 1-2,Southern Nuclear,AL,PWR,WE,2,157,89,"Westinghouse (AMBN lead test assemblies, Q1 2024)",farley_ltas;ambn_flysheet,Southeast,first plant with printed bottom nozzles
+Comanche Peak 1-2,Vistra,TX,PWR,WE,2,193,109,Westinghouse (inferred: its 2023 license amendment applies Westinghouse's PAD5 fuel model),nrc_comanche_2023,Texas,
+Wolf Creek,Wolf Creek Nuclear Operating Corp. (Evergy),KS,PWR,WE,1,193,54,Westinghouse (VANTAGE+ design and Optimized ZIRLO in its core operating limits),nrc_wolfcreek_2019,Great Plains,
+Diablo Canyon 1-2,PG&E,CA,PWR,WE,2,193,109,Westinghouse (17x17 fuel; ADOPT pellets proposed in 2025),nrc_diablo_2025,California,license extended to about 2030
