@@ -7,6 +7,7 @@ https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runne
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/about-adapt/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/membership/member-list/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read the member names",200,2026-12-23
+https://babel.byu.edu/alumni,README.md loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 403. Read only which companies its alumni list names",403,2026-12-23
 https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first,loi_targets.yaml,ok,runner,200,2026-12-23
 https://dha.mil/News/2026/07/20/14/46/A-perfect-fit,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -17,6 +18,7 @@ https://doi.org/10.1115/GT2023-102648,loi_targets.yaml,ok,"DOI metadata: GT2023-
 https://doi.org/10.1115/GT2023-103771,loi_targets.yaml,ok,browser on the lab network (headless Chrome through the CubXL Pi),403,2026-12-23
 https://doi.org/10.1115/GT2024-122064,loi_targets.yaml,ok,DOI metadata and Crossref abstract: Design and Verification of a Fully Interchangeable Additively Manufactured Production Injector (ASME Turbo Expo 2024),403,2026-12-23
 https://en.wikipedia.org/wiki/Lake_Side_Power_Station,loi_targets.yaml,ok,runner,200,2026-12-23
+https://eng.famu.fsu.edu/node/16768,README.md loi_targets.yaml,ok,runner; read the co-founder profile (Vy Spine and Reliance Medical Systems),206,2026-12-23
 https://events.sme.org/event/rapid-tct-2025/planning/UGxhbm5pbmdfODgyOTM3,loi_targets.yaml,ok,browser on the lab network (headless Chrome through the CubXL Pi),406,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/issues/588,README.md,ok,runner,206,2026-12-23
 https://github.com/vertical-cloud-lab/byu-vcl/pull/589,README.md,ok,runner,206,2026-12-23
@@ -118,7 +120,7 @@ https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-t
 https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.businesswire.com/news/home/20221011005469/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/,README.md coverage.md loi_targets.yaml,ok,runner,200,2026-12-23
-https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs,README.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23
 https://www.energy.gov/ne/articles/7-fast-facts-about-idaho-national-laboratorys-advanced-test-reactor,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.energy.gov/sites/default/files/2020/05/f74/ne-additituve-manufacturing-bwr-042320.pdf,loi_targets.yaml,ok,runner,206,2026-12-23

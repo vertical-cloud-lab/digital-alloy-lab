@@ -795,17 +795,22 @@ targets:
     letter_they_provide: >-
       A letter of intent: the cage family and sizes of interest, current printed-cage needs, F2077 test
       requirements, and a statement that it would consider qualifying printed cages from the lab's process.
-    likelihood: 4
-    likelihood_reason: Utah; a small maker with a printed cage already cleared.
+    likelihood: 5
+    likelihood_reason: >-
+      Utah, with a BYU link: BYU's spine biomechanics lab (BABEL) lists one of its alumni as an engineer there. A
+      small maker with a printed cage already cleared.
     value: 5
     value_reason: Owns a printed porous titanium cage, the anchor family.
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202266.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/reliance-medical-cervical-ibf/
+      - https://babel.byu.edu/alumni
+      - https://eng.famu.fsu.edu/node/16768
     notes: >-
-      Who prints its cages was not found. Vy Spine (also Bountiful) used this cage as its predicate; ask both at
-      once if they turn out to be linked.
+      Who prints its cages was not found. Vy Spine (also Bountiful) used this cage as its predicate, and Vy Spine's
+      co-founder co-founded Reliance in 2006 (FAMU-FSU College of Engineering profile, 2026), so ask both at once.
+      The BABEL alumni page may be out of date; confirm the BYU contact before relying on it.
 
   - part_id: I1-interbody-cage
     target: Vy Spine
@@ -839,9 +844,12 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241783.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf23/K233807.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/vy-spine-osteovy-titanium-ibf/
+      - https://eng.famu.fsu.edu/node/16768
     notes: >-
       FDA's letters went to the company in Tallahassee, Florida through October 2023 and to Bountiful, Utah from
-      September 2024 (K233807 on), so its Utah base is recent. Its manufacturing site was not found.
+      September 2024 (K233807 on), so its Utah base is recent. Its manufacturing site was not found. Its co-founder
+      also co-founded Reliance Medical Systems in 2006 (FAMU-FSU College of Engineering profile, 2026); ask both at
+      once.
 
   - part_id: I1-interbody-cage
     target: Additive Implants

@@ -69,7 +69,7 @@ out of date or breaks a rule.
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | `E1-h2-burner` (11) | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) | Colorado School of Mines (ADAPT), CO (12) | Solar Turbines (Caterpillar), CA (12) |
-| `I1-interbody-cage` (16) | Nexus Spine, UT (25) | Innovasis, UT (20) | Reliance Medical Systems, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
+| `I1-interbody-cage` (16) | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
 | `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
 | `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
 | `I3-patient-specific` (8) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) | KLS Martin (Individual Patient Solutions), FL (10) |
@@ -80,7 +80,7 @@ Regional only (Utah and the Intermountain West), best three per part:
 | Part | 1 | 2 | 3 |
 |---|---|---|---|
 | `E1-h2-burner` | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) |
-| `I1-interbody-cage` | Nexus Spine, UT (25) | Innovasis, UT (20) | Reliance Medical Systems, UT (20) |
+| `I1-interbody-cage` | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) |
 | `E2-cooled-vane` | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | Utah State University (high-throughput creep), UT (15) |
 | `N2-irradiation-capsule` | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Kairos Power (Albuquerque campus), NM (12) |
 | `I3-patient-specific` | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) |  |
@@ -149,6 +149,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - **Nexus Spine ranks first overall.** Its devices grew out of BYU's compliant-mechanisms research, and a member
     of that BYU team works there
     ([Deseret News, 2021](https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs)).
+    BYU's spine biomechanics lab lists alumni at Nexus Spine and Reliance Medical Systems
+    ([BABEL](https://babel.byu.edu/alumni)), and Reliance and Vy Spine share a co-founder
+    ([FAMU-FSU](https://eng.famu.fsu.edu/node/16768)), so one introduction may reach both Bountiful makers.
   - **Two regional labs cover the qualification tests:** Empirical Technologies (Colorado Springs) for the
     mechanical tests, and Nelson Labs (Salt Lake City) for residue (cleaning validation) and biocompatibility tests.
     Empirical's consulting group is also FDA's correspondent on two printed-cage clearances (Foundation Surgical
@@ -224,7 +227,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 146 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 148 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
