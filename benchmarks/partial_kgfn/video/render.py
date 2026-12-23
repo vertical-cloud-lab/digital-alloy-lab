@@ -55,6 +55,12 @@ def esc(s: str) -> str:
     return s.replace("\\$", "$").replace("$", "\\$")
 
 
+def blend(c0: str, c1: str, u: float) -> tuple:
+    """The color a fraction u of the way from c0 to c1."""
+    a, b = np.array(matplotlib.colors.to_rgb(c0)), np.array(matplotlib.colors.to_rgb(c1))
+    return tuple(a + (b - a) * min(max(u, 0.0), 1.0))
+
+
 def ease(t: float, t0: float, d: float = 0.5) -> float:
     """0 before t0, 1 after t0 + d, smoothstep in between."""
     if d <= 0:
@@ -300,7 +306,7 @@ class S1(Scene):
         # regret: two points on the true objective's axis
         ya = 790
         self.ax_line, = cv.bg.plot([330, 1590], [ya, ya], color=EDGE, lw=3, alpha=0)
-        self.p_guess, = cv.bg.plot([880], [ya], "o", ms=22, color=C["ei_a"], mec="white", mew=2, alpha=0, zorder=9)
+        self.p_guess, = cv.bg.plot([880], [ya], "o", ms=22, color=TEXT2, mec="white", mew=2, alpha=0, zorder=9)
         self.p_best, = cv.bg.plot([1450], [ya], "*", ms=36, color=TEXT, mec="white", mew=1.5, alpha=0, zorder=9)
         self.l_guess = cv.text(880, ya + 70, "true value of its best guess", ha="center", alpha=0)
         self.l_best = cv.text(1450, ya + 70, "best possible", ha="center", alpha=0)
@@ -315,8 +321,15 @@ class S1(Scene):
         times = [q.kw("s1_calphad", "Cal-fad"), q.kw("s1_chain", "atomized"), q.kw("s1_chain", "single"),
                  q.kw("s1_chain", "pads"), q.kw("s1_chain", "monitored"), q.kw("s1_chain", "density"),
                  q.kw("s1_chain", "tensile")]
+        ghost = 0.22 * ease(t, q.s("s1_network") + 0.2, 0.6)  # the whole network, faint, while it is introduced
         for i in range(7):
-            ch.show(i, ease(t, times[i] - 0.2, 0.4))
+            ch.show(i, ghost + (1 - 0.22) * ease(t, times[i] - 0.2, 0.4))
+            # outline the step being named; the tensile test stays outlined once the goal is stated
+            hl = ease(t, times[i] - 0.2, 0.3) * (1 - ease(t, times[i] + 1.0, 0.4))
+            if i == 6 and t >= q.s("s1_goal"):
+                hl = 1.0
+            ch.boxes[i].set_edgecolor(blend(EDGE, TEXT, hl))
+            ch.boxes[i].set_linewidth(2.5 + 1.5 * hl)
         a = ease(t, q.s("s1_full"), 0.5)
         self.brace.set_alpha(a)
         self.full.set_alpha(a)
@@ -334,8 +347,6 @@ class S1(Scene):
         else:
             self.pulse.set_offsets(np.empty((0, 2)))
         self.goal.set_alpha(ease(t, q.s("s1_goal"), 0.5))
-        ch.boxes[6].set_edgecolor(TEXT if t >= q.s("s1_goal") else EDGE)
-        ch.boxes[6].set_linewidth(4 if t >= q.s("s1_goal") else 2.5)
         r = ease(t, q.s("s1_regret"), 0.5)
         set_alpha([self.ax_line, self.p_best, self.l_best], r)
         r2 = ease(t, q.kw("s1_regret", "how far"), 0.5)
@@ -357,7 +368,7 @@ class S2(Scene):
         self.tag = cv.text(1880, 170, "Schematic, not data", ha="right", color=TEXT2, style="italic")
         self.sch.append(self.tag)
         xs = np.linspace(0, 1, 60)
-        self.curves, self.medians = [], []
+        self.curves, self.medians, self.singles = [], [], []
         centers = [400, 960, 1520]
         names = ["CALPHAD", "Powder", "Tracks"]
         rng = np.random.default_rng(3)
@@ -374,6 +385,9 @@ class S2(Scene):
             ym = 425 - 45 * np.sin(2.6 * xs + 0.6 * k)
             md, = cv.bg.plot(cx - 190 + 380 * xs, ym, color=C["ei_d"], lw=6, alpha=0, zorder=7)
             self.medians.append(md)
+            # before the draws: one model per box (a GP), in neutral gray
+            one, = cv.bg.plot(cx - 190 + 380 * xs, ym, color=TEXT2, lw=4, alpha=0, zorder=7)
+            self.singles.append(one)
             if k < 2:
                 a = cv.bg.annotate("", xy=(centers[k + 1] - 226, 420), xytext=(cx + 226, 420),
                                    arrowprops=dict(arrowstyle="-|>,head_length=0.6,head_width=0.35", color=TEXT2, lw=2.5))
@@ -390,6 +404,7 @@ class S2(Scene):
         ax.set_ylim(-4.0, -0.6)
         ax.set_xticks([0, 8, 16, 24])
         log_ticks(ax, -4, -1)
+        ax.grid(True, color=GRID, lw=1.2)
         self.chart_title = cv.text(230, 175, "EIFN, regret of the best point tried, 48 seeds", alpha=0)
         self.xlabel = cv.text(830, 715, "Evaluations after the 16 starting points", ha="center", color=TEXT2, alpha=0)
         x = np.array(D["x"])
@@ -442,6 +457,7 @@ class S2(Scene):
                     ln.set_alpha(v * (1 - 0.75 * med) * out)
                     ln.set_zorder(6)
             self.medians[k].set_alpha(med * out)
+            self.singles[k].set_alpha(ease(t, q.s("s2_saas") + 0.8, 0.6) * (1 - v) * out)
         if 0 <= hi and t < t_md + 0.3:
             xs, ys = [], []
             for k in range(2):
@@ -463,9 +479,11 @@ class S2(Scene):
             el.set_alpha(c)
         for s in self.ax.spines.values():
             s.set_alpha(c)
-        self.ax.grid(c > 0.5, color=GRID, lw=1.2)
+        for gl in self.ax.get_xgridlines() + self.ax.get_ygridlines():
+            gl.set_alpha(c)
         set_alpha([self.chart_title, self.xlabel], c)
-        thin = ease(t, q.s("s2_seeds"), 1.0)
+        # the seeds draw in while the method is introduced, so the axes are never empty for long
+        thin = ease(t, q.s("s2_eifn") + 1.5, 1.2)
         thick = ease(t, q.kw("s2_seeds", "thick"), 0.8)
         for name in self.thin:
             for ln in self.thin[name]:
@@ -510,11 +528,11 @@ class S3(Scene):
         self.next_l = cv.text(self.now_x + 170, lanes[0], "next pick?", ha="center", color="white", weight="semibold", z=7)
         self.sch += [self.now, self.now_l, self.pend_l]
         self.cards = []
-        for k, (x0, name, desc, col) in enumerate([(110, "MC pending points", "pending results as random draws", "pending"),
-                                                    (990, "Fantasy models", "conditioned on imagined results", "fantasy")]):
-            p = box(cv, x0 + 400, 760, 820, 190, fc="white", ec=C[col], lw=4)
-            t1 = cv.text(x0 + 40, 715, name, weight="semibold")
-            t2 = cv.text(x0 + 40, 800, desc, color=TEXT2)
+        for k, (x0, name, desc, col) in enumerate([(60, "MC pending points", "pending results as random draws", "pending"),
+                                                    (980, "Fantasy models", "conditioned on imagined results", "fantasy")]):
+            p = box(cv, x0 + 440, 760, 880, 190, fc="white", ec=C[col], lw=4)
+            t1 = cv.text(x0 + 36, 715, name, weight="semibold")
+            t2 = cv.text(x0 + 36, 800, desc, color=TEXT2)
             self.cards.append([p, t1, t2])
         # --- strips ---
         ax = self.ax = cv.axes(560, 230, 1180, 790)
@@ -755,9 +773,9 @@ class S5(Scene):
         ax.set_ylim(-3.4, -1.2)
         ax.set_xticks([0, 8, 16, 24])
         log_ticks(ax, -3, -2)
-        self.rhdr = cv.text(1000, 590, "Regret:", weight="semibold")
+        self.rhdr = cv.text(990, 590, "Regret:", weight="semibold")
         self.rl = []
-        for k, (lab, col, x0) in enumerate((("pKGFN (a)", "pk_a", 1180), ("EIFN", "ei_a", 1530))):
+        for k, (lab, col, x0) in enumerate((("pKGFN (a)", "pk_a", 1205), ("EIFN", "ei_a", 1560))):
             ln, = cv.bg.plot([x0, x0 + 45], [590, 590], color=C[col], lw=8)
             self.rl.append((ln, cv.text(x0 + 58, 590, lab)))
         self.g = np.array(self.D["s4"]["grid"])
@@ -849,9 +867,10 @@ class S5(Scene):
         n = int(np.searchsorted(self.g, x + 1e-9)) if k > 0 else 1
         self.l_pk.set_data(self.g[:n], self.pk[:n])
         self.l_ei.set_data(self.g[:n], self.ei[:n])
-        a1 = summary * (1 - ease(t, q.s("s5_why") - 0.2, 0.4))
+        # one block out, then the next in (they share the same lines)
+        a1 = summary * (1 - ease(t, q.s("s5_why") - 0.55, 0.3))
         set_alpha([self.all1, self.all2, self.all3], a1)
-        a2 = ease(t, q.s("s5_why") - 0.2, 0.4)
+        a2 = ease(t, q.s("s5_why") - 0.2, 0.35)
         set_alpha([self.why1, self.why2, self.why3], a2)
         self.why4.set_alpha(ease(t, q.kw("s5_why", "so the"), 0.4))
         self.end1.set_alpha(ease(t, q.s("s5_seedresult"), 0.5))
@@ -868,8 +887,8 @@ class S6(Scene):
         rows = [("s6_draws", ["Carry the SAAS draws aligned (a); keep the SAAS prior"]),
                 ("s6_batches", ["Batches: MC pending points with sample_around_best;",
                                 "fantasy models for batches of 12 or more"]),
-                ("s6_partial", ["LPBF network: partial evaluations (pKGFN) led at every",
-                                "budget; (d) cheaper through 16 passes, (a) safer to 24"])]
+                ("s6_partial", ["LPBF network: pKGFN led EIFN at 16 and 24 passes;",
+                                "(d) cheaper through 16 passes, (a) safer to 24"])]
         y += 80
         for lid, lines in rows:
             objs = [cv.text(95, y, "•", weight="semibold")]

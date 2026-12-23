@@ -1,0 +1,63 @@
+# Storyboard: "Which experiment next?" (issues 343 and 464)
+
+A narrated tour, about 5.5 minutes, of the two benchmark campaigns on the lab's LPBF network: issue 343
+([PR 381](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381)) and issue 464
+([PR 468](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/468)). It is for the lab
+and for collaborators who know Bayesian optimization but not this work. Every result in it comes
+from synthetic functions shaped like the network, not from lab data. Scene 0 says so, and a label
+stays in the lower right corner from then on.
+
+The narration is [`narration.json`](narration.json): the subtitle text, plus the spelling the
+voice reads where it differs. Its times are in [`timeline.json`](timeline.json), and the
+subtitles are [`subtitles.srt`](subtitles.srt). The pictures come from
+[`render.py`](render.py), and the data from [`data/video_data.json`](data/video_data.json), which
+[`data_prep.py`](data_prep.py) extracts from the committed runs with the analyses' own functions.
+The checks are [`number_check.md`](number_check.md) and [`transcript_check.md`](transcript_check.md).
+[`build.sh`](build.sh) rebuilds it all.
+
+## Colors (the same for each method in every scene)
+
+| what | color | where |
+|---|---|---|
+| pKGFN (a), aligned draws | blue `#257de0` | scenes 4 and 5, and pKGFN's single steps |
+| pKGFN (d), median model | aqua `#00b894`, dashed | scene 4 |
+| EIFN (a), aligned draws | orange `#f47230` | scenes 2, 4 and 5 (in scenes 4 and 5, EIFN is EIFN (a) with `sample_around_best`) |
+| EIFN (d), median model | violet `#6a4ce2` | scene 2 |
+| MAP GP (a standard fit, no SAAS prior) | gray `#8c8c8c` | scene 2 |
+| MC pending points / fantasy models | green `#008a17` / magenta `#ee7fac` | scene 3 (dots by which arm the seed favors) |
+
+The dataviz skill's validator checked each set that shares a chart for colorblind separation:
+{orange, violet}, {blue, aqua, orange}, {green, magenta}, {blue, orange}. Every method is also
+named in text next to its line, or in a legend, so color is never the only cue.
+
+## Scenes
+
+| # | time | chapter | what is shown | data |
+|---|---|---|---|---|
+| 0 | 0:00–0:18 | Title | The title, then the seven steps with their costs. A notice in the center says the results are synthetic functions, not lab data, then shrinks into the corner label. | costs: `pkgfn_lpbf.group_costs()` (the run files' `group_costs`) |
+| 1 | 0:18–1:03 | 1. The problem | The network appears faint, and each box is outlined as it is named (CALPHAD $1, powder $300, tracks $100, pads $100, thermal $50, density $200, tensile $300). A brace marks "One full pass: $1,051". A model glyph appears in each box (schematic), and a dot runs downstream along the arrows. Then the goal (yield strength inside the process window) and a regret diagram. | costs, as above |
+| 2 | 1:03–1:56 | 2. Carrying the uncertainty | A schematic labeled "Schematic, not data": one model per box, then 8 MCMC draws per box. Option (a) is an orange thread that cycles through draw *i* in every box; option (d) keeps the violet median. Then section C's EIFN runs on the LPBF network (q = 1, 48 seeds): one thin line per seed, and thick geometric means for (a), (d) and the MAP GP, named at their ends. Result lines with intervals. The four-node tie is in gray. | `orc/results_followup` C (`c_lpbf`): `regret_best_observed`, paired at cost 42,040 (24 full evaluations) |
+| 3 | 1:56–2:43 | 3. Batches | A schematic of experiments in three lanes, some still running at "now", and a "next pick?" slot. Two cards: MC pending points and fantasy models. Then the paired per-seed differences, pending minus fantasy (four-node Manu, EIFN, cost 2240): one dot per seed, with the 95% interval and the mean. The rows are q = 8 on seeds 0–47 (the first look), q = 8 on seeds 48–95 (the confirmation test, fixed before the results: not confirmed), q = 12 and q = 24. A bold line gives the LPBF result for q = 2, 4 and 8. | `followup_analyze`: `OLD`/`OLD2` (q = 8, seeds 0–47), `a_q8`, `b_qlarge`; LPBF numbers from `results_followup/summary.json` `C.batch` |
+| 4 | 2:43–3:45 | 4. pKGFN against EIFN | The chain again. EIFN lights every box at once ($1,051 a pass). pKGFN lights one box at a time, and these are seed 21's real first choices. Then all 48 seeds over the full budget: thin per-seed lines (refined recommendation), with the geometric means drawn left to right as the budget is spent. Markers at 16 (1.9×) and 24 (1.5×). Cards hold each budget's dot strip, interval, p and seed count. Bottom lines: how much of the lead EIFN closes (32%, from none to ¾), the 60% that did not hold, and (d) level with (a) from 4 to 16 at ¼ of the compute (its dashed line is drawn in). | `orc/results_pkgfn` arms `pkgfn_long`, `pkgfn_d_long`, `eifn_sab`; `value_at` on a 0.05-pass grid; `lead_16_to_24` |
+| 5 | 3:45–4:43 | 5. Where the money goes | Seed 21 replayed, all 360 steps. Each box flashes when chosen, and shows its running spend and count. There is a step counter and the budget spent. A square appears for each composition the run screened (134), and the one it atomized turns blue. Beside it, seed 21's regret for pKGFN (a) and EIFN. Then the 48-run summary (6,044 of 6,100 stopped at CALPHAD), the knowledge gradient per dollar (CALPHAD 1.4×10⁻⁷ against atomization 6.5×10⁻⁹), and an honest end: EIFN ends lower on this seed, though pKGFN is better on 31 of 48. | the seed-21 run file (`history`, `records`, `spend`, `n_eval`); `results_pkgfn/summary.json` `spend`, `kg` |
+| 6 | 4:43–5:17 | 6. What to use now | Two lists: what to use now (aligned SAAS draws and the SAAS prior; MC pending points with `sample_around_best`, fantasy models at 12 or more; pKGFN, with (d) cheaper through 16 and (a) safer to 24), and what is still open (staged screening needs a less myopic rule; real CALPHAD data). | `MCMC_DIMENSION.md` recommendations 1, 3, 5 and 9, and its open questions |
+| 7 | 5:17–5:26 | Data and code | The Zenodo concept DOI, the two PRs, the repository, and how the video was made. | |
+
+## The step-by-step campaign: which seed, and why
+
+The rule takes the pKGFN (a) run whose share of spending by step type (CALPHAD, powder, tracks,
+pads, thermal, density, tensile) is closest, by L1 distance, to the mean share over all 48 runs.
+That run is **seed 21** (distance 0.049; the next are seeds 38, 36 and 22 at 0.052, 0.062 and
+0.069). The rule looks only at how a run spends, not at how well it does. Seed 21's final refined
+regret ranks 35th of 48 (7.0×10⁻³ against a median of 4.1×10⁻³), and on this seed EIFN ends lower
+(3.9×10⁻³). The narration says so. The run's last step, a $300 tensile test, starts at 23.9
+passes and ends at 24.2, so the counter ends at "24.2 of 24 passes". The regret curves, like the
+tables, are read at 24, before that step.
+
+## What is schematic
+
+The model glyphs in scene 1, the draws and threads in scene 2, and the lanes in scene 3 are
+drawings, labeled "Schematic" on screen. Everything else is plotted from the saved runs:
+per-seed curves are the step functions the analyses use (`analyze.step_at`,
+`pkgfn_analyze.value_at`), not smoothed. The vertical jitter of the dots in the strips is only
+for legibility, from a fixed seed, and their horizontal positions are exact.

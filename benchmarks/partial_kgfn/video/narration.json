@@ -45,10 +45,9 @@
         {"id": "s2_eifn", "sub": "Here the method is EIFN, expected improvement for function networks, which pays for a whole pass each time.",
          "say": "Here the method is E-I-F-N, expected improvement for function networks, which pays for a whole pass each time."},
         {"id": "s2_seeds", "sub": "Each thin line is one of 48 seeds, a repeat from a different random start. The thick line is their geometric mean."},
-        {"id": "s2_result", "sub": "Aligned draws ended 1.6 times lower in regret than the median model, and 4.9 times lower than a standard fit without the SAAS prior.",
-         "say": "Aligned draws ended one point six times lower in regret than the median model, and four point nine times lower than a standard fit without the sass prior."},
-        {"id": "s2_manu", "sub": "On a smaller, four-node test problem, options (a) and (d) had tied.",
-         "say": "On a smaller, four-node test problem, options A and D had tied."}
+        {"id": "s2_result", "sub": "With aligned draws, regret ended 1.6 times lower than with the median model, and 4.9 times lower than with a standard fit without the SAAS prior.",
+         "say": "With aligned draws, regret ended one point six times lower than with the median model, and four point nine times lower than with a standard fit without the sass prior."},
+        {"id": "s2_manu", "sub": "On a smaller, four-node test problem, the two options had tied."}
       ]
     },
     {
@@ -92,7 +91,7 @@
          "say": "Here is one saved campaign, step by step: seed twenty-one, picked because its spending by experiment type is closest to the average of all forty-eight runs."},
         {"id": "s5_flash", "pause_after": 2.0, "sub": "Each flash is one experiment. Most of the money goes to single tracks and pads, on the 16 starting powders."},
         {"id": "s5_screen", "pause_after": 1.0, "sub": "About every third step, pKGFN screens a new composition for $1, then moves on.",
-         "say": "About every third step, P-K-G-F-N screens a new composition for a dollar, then moves on."},
+         "say": "About every third step, P-K-G-F-N screens a new composition for one dollar, then moves on."},
         {"id": "s5_count", "pause_after": 0.8, "sub": "This run screened 134 compositions and atomized one, which got as far as single tracks.",
          "say": "This run screened a hundred and thirty-four compositions and atomized one, which got as far as single tracks."},
         {"id": "s5_all", "sub": "Across all 48 runs, 6,044 of 6,100 screened compositions stopped at CALPHAD: 99 percent.",
@@ -111,7 +110,7 @@
          "say": "Carry the sass draws aligned, and keep the sass prior."},
         {"id": "s6_batches", "sub": "For batches, MC pending points, with the optimizer started near the best points so far, are the simple default. Fantasy models pay off at 12 or more.",
          "say": "For batches, M-C pending points, with the optimizer started near the best points so far, are the simple default. Fantasy models pay off at twelve or more."},
-        {"id": "s6_partial", "pause_after": 0.3, "sub": "On this network, partial evaluations led at every budget: the median model is cheaper through 16 passes, aligned draws safer to the end."},
+        {"id": "s6_partial", "pause_after": 0.3, "sub": "On this network, partial evaluations came out ahead. The median model is the cheaper choice through 16 passes; aligned draws are safer to the end."},
         {"id": "s6_open", "sub": "Still open: screening compositions in stages needs a rule that looks more than one step ahead, and real CALPHAD data may be worth more, or less, than these synthetic screens.",
          "say": "Still open: screening compositions in stages needs a rule that looks more than one step ahead, and real Cal-fad data may be worth more, or less, than these synthetic screens."}
       ]
