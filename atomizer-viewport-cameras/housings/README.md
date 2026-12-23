@@ -18,7 +18,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 |---|---|---|---|---|
 | **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and the plate on the ring's face; no screws, and nothing down the ring's sides | Camera Module 3 Wide, square to the glass; HQ Camera M12 + 16 mm lens on a cradle that tilts −15° to +25° | Elecrow 5 in HDMI |
 | **Door** | the door window (DN40) above the stack ("back viewport") | a skirt over the window's nut and 4 magnets on its face | Camera Module 3 Wide | Touch Display 2, 5 in |
-| **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens) | Waveshare 2.8 in DSI, in a box on the cabinet top |
+| **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens), turned over in its pod | Touch Display 2, 5 in, landscape, with the Pi on its back, at the cabinet's front edge |
 
 | Front | Door | Top |
 |---|---|---|
@@ -39,7 +39,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [`exports/print/`](exports/print/) | **the front and door casings' print files**: one STEP for each casing's bottom (the box) and top (the bezel), and the front's tilting HQ cradle, laid on the bed the way it prints; see [Printing](#printing-the-front-and-door-casings) |
 | [`exports/front_unit.step`](exports/front_unit.step), [`door_unit.step`](exports/door_unit.step) | each casing assembled, printed parts only (box, TPU sleeve, HQ cradle and bezel; box and bezel), named and colored. Imports into Onshape or any CAD |
 | [`exports/one-camera/`](exports/one-camera/) | the fallback: the one-camera front casing's bottom, for the HQ Camera M12 (`front_bottom_1cam_hq.step`) or a Camera Module 3 (`front_bottom_1cam_cm3.step`), with the same sleeve; its top is `front_top.step` |
-| [`exports/top_unit.step`](exports/top_unit.step) | the top unit with its bought parts too (Neoteck base, rod, camera, Pi and screen), unchanged |
+| [`exports/top_unit.step`](exports/top_unit.step) | the top unit with its bought parts too (Neoteck base, rod, camera, Touch Display 2 and Pi, and the camera cable's center line) |
 | [`exports/stl/`](exports/stl/) | one STL per printed part, in print orientation (GitHub shows them in 3D) |
 | [`exports/parts.json`](exports/parts.json) | sizes, volumes, the measurements used, the overlap check and the lid's swing past the top unit |
 | [`housings.py`](housings.py) | the model: every measured number in `MEAS` with its source; design choices as named constants |
@@ -48,6 +48,8 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [`tilt_views.py`](tilt_views.py) | `renders/front_tilt.png`: the HQ Camera's tilt, in section and on the 9 o'clock wall |
 | [`print_views.py`](print_views.py) | `renders/print_files.png`: what is in each of the front and door casings' STEP files |
 | [`hq_fit.py`](hq_fit.py) | `renders/hq_fit.png`: how the HQ Camera M12 sits in the one-camera casing's bottom (the fallback) |
+| [`cable.py`](cable.py) | the top unit's camera cable: its route from the Pi to the pod, its length against Raspberry Pi's 500 mm cable, the other layouts, and the arm's load ([`exports/cable.json`](exports/cable.json)) |
+| [`cable_views.py`](cable_views.py) | `renders/cable_route.png`: the cable's route, from the side and from the operator |
 
 ## Printed parts
 
@@ -61,7 +63,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [door_bezel](exports/stl/door_bezel.stl) | 154 × 102 × 19 | PETG, black | face down | 76 |
 | [top_dock](exports/stl/top_dock.stl) | 91 × 67 × 14 | PETG | flat | 28 |
 | [top_camera_pod](exports/stl/top_camera_pod.stl), [lid](exports/stl/top_pod_lid.stl) | 32 × 53 × 18, 32 × 32 × 5 | ASA | front face down, supports under the rod socket; lid flat | 17 |
-| [top_display_box](exports/stl/top_display_box.stl), [bezel](exports/stl/top_display_bezel.stl) | 96 × 102 × 44, 96 × 98 × 11 | PETG | on its back; bezel face down | 118 |
+| [top_display_box](exports/stl/top_display_box.stl), [bezel](exports/stl/top_display_bezel.stl) | 96 × 102 × 44, 96 × 98 × 11 | PETG | the 2.8 in screen's box, kept as a fallback (`T_SCREEN = "2in8"`); the 5 in screen's box is still to come | 118 |
 
 About 475 cm³ in all, about 600 g solid (the front and door casings 346 cm³, about 440 g). The largest part is the
 door box (154 × 104 mm), so everything fits an A1 mini's 180 mm bed as well as the H2D's. The one-camera fallback's
@@ -176,22 +178,105 @@ above it) and the stack's flange (8 mm below it). Take it off before opening the
 and a 4.5 in upper arm, and a clamp for 3/8 in (9.52 mm) indicator stems. Its 176 lb needs steel at least 30 mm thick;
 on the cabinet's sheet steel it holds far less, which is still plenty for a 60 g camera. Its arms reach about 280 mm,
 and the camera has to be 370 mm (level) from the base, so the clamp holds a **3/8 in steel rod, 10 in long**, with the
-camera pod on its end. To put it together:
+camera pod on its end. The Pi sits on the back of a **5 in Touch Display 2**, as on the melt chamber, at the cabinet's
+front edge just right of the dock, so that **Raspberry Pi's own 500 mm camera cable** reaches the pod (see
+[The top unit's camera cable](#the-top-units-camera-cable)). To put it together:
 
 1. Set the printed dock on the cabinet top at its front-left corner, where Gage pointed (1603 mm off the floor). Four
    magnets in its underside hold it. It is a U of three walls with no floor, so the base's magnet sits on the steel.
 2. Slide the base into the dock from the front and switch the magnet on.
 3. Put the rod through the clamp and the pod on the rod's end; an M3 set screw (into a heat-set insert) holds the pod.
+   The Camera Module 3 goes in the pod upside down, its connector toward the rod, so its cable leaves through the lid's
+   slot on the rod's side. Turn the picture 180° in software (picamera2's `Transform(hflip=1, vflip=1)`).
 4. Aim the camera at the window and lock the arm's knob. The pod's lens should be about 200 mm from the window, on
    the line through it to the melt: 68° below level, 23° off the window's normal.
-5. Stand the Pi and screen box beside the dock, facing the operator (four magnets in its foot), and run a 1 m camera
-   cable from it along the arm to the pod. Raspberry Pi's own Pi 5 camera cables stop at 500 mm, so this is a
-   third-party one; try the picture with it on the bench first.
+5. Stand the screen at the cabinet's front edge just right of the dock, landscape, facing the operator: the Pi's
+   HDMI edge, with its camera ports, at the top, and its USB and Ethernet at the right. Turn the screen's picture a
+   quarter turn in software (the Touch Display 2 is portrait). Plug the camera into CAM/DISP 0, the port beside the
+   Ethernet jack (the screen's cable is in CAM/DISP 1), and run Raspberry Pi's 500 mm cable out of the box's top, under
+   the arm's clamp and along the top of the rod to the pod. Tape it to the rod in two or three places.
 
 The furnace lid swings sideways about a front-to-back hinge. In the model it opens past the arm with at least 79 mm
-to spare, the rod being nearest at 45° open, so the arm can stay put while the crucible is loaded. Check that on the
+to spare, the rod being nearest at 45° open, so the arm can stay put while the crucible is loaded. It passes the
+screen by 58 mm and the cable by 87 mm; the dock stays the nearest part, 34 mm at 60°. Check that on the
 machine before the first run. If it does need to come off, switch the magnet off and lift the base out of the dock: it
 goes back in the same spot, aimed as before, as long as the knob stays locked.
+
+### The top unit's camera cable
+
+![The cable's route](renders/cable_route.png)
+
+Longer camera cables have given trouble on robot-arms, so the top unit uses Raspberry Pi's own **Camera Cable
+Standard–Mini, 500 mm**, the longest it makes for the Pi 5. [`cable.py`](cable.py) follows its center line from the
+Pi's CAM/DISP 0 to the Camera Module 3, rounds each corner to a 5 mm bend where there is room, and adds 30 mm of slack
+for re-aiming the arm. About 9 mm of the cable is inside its two connectors, which leaves 491 mm.
+
+| Stretch | mm |
+|---|---|
+| In the pod: off the camera's connector and out through the lid's slot onto the rod | 49 |
+| Along the top of the rod, to just short of the arm's clamp | 177 |
+| Under the clamp and across to the top of the screen's box | 173 |
+| In the box: off the Pi's port, back past the Ethernet jack and up to the box's top | 52 |
+| **Route** | **445** |
+| Slack for aiming | 30 |
+| **Needed, of 491** | **475: 16 mm to spare** |
+
+The 16 mm depends on two choices. Each of the other three layouts comes out short:
+
+| Layout | Spare (mm) |
+|---|---|
+| Screen landscape, camera turned over (drawn) | +16 |
+| Screen landscape, camera the right way up (its cable doubles back over the pod's lid) | −14 |
+| Screen portrait, as in the photos, camera turned over (the cable runs 36 mm further inside the box) | −14 |
+| Screen portrait, camera the right way up | −44 |
+
+16 mm is not much: it is about as large as the uncertainty in where the model puts the lid window relative to the
+cabinet (taken from training videos). **Measure before printing** (below) and hold the real cable along the route.
+Three bends are tighter than 5 mm: the two folds where the cable leaves the camera's connector and goes up through the
+lid's slot, and the one where it leaves the Pi's port. Those are normal for a camera ribbon, but fold it gently there.
+
+**If it comes up short.** Changing the layout gains little, because pulling the screen or the clamp toward the camera
+also pulls the cable's far end away:
+
+| Change | Spare (mm) | What it costs |
+|---|---|---|
+| Rod 25 mm shorter | +21 | the arm reaches 207 of its 241 mm |
+| Rod 50 mm shorter | +24 | 221 of 241 mm, the knee bent 47° instead of 73° |
+| Base moved so the box sits right behind the rod | +19 | a new spot for the dock, off where Gage pointed |
+| Box hung on the rod's back end, behind the clamp | +152 | doubles the arm's load (below) |
+| 15 mm of aiming slack instead of 30 | +31 | re-aiming the arm far may pull on the cable |
+
+Of the three changes asked about, **shorten the rod**: it is a saw cut, no part changes, and the arm still reaches.
+2 in off gains 8 mm. Moving the base gains 3 mm, not worth giving up Gage's spot. Hanging the box on the rod's back end
+gains 135 mm but doubles the arm's load. Do that only if the cable is more than about 8 mm short, and only after a pull
+test of the magnet on the cabinet. Less aiming slack gains up to 15 mm with no change at all, if the arm won't be
+re-aimed far.
+
+**The arm's load** (torques from [`cable.py`](cable.py); masses estimated, as Raspberry Pi gives no weight for the
+Touch Display 2). The Neoteck's 176 lb is for steel at least 30 mm thick. On the cabinet's sheet steel this assumes
+5 to 15% of that, acting 30 mm from the edge the base would tip over: about 1.2 to 3.5 N·m:
+
+| | On the base (N·m) | On the knee (N·m) | Magnet's margin |
+|---|---|---|---|
+| As drawn: rod and camera pod (162 g at up to 375 mm) | 0.41 | 0.33 | 2.9 to 8.6× |
+| Screen box (est. 300 g) hung on the rod's back end | 0.82 | 0.59 | 1.4 to 4.3× |
+| Camera, Pi and screen as one unit over the lid | 1.51 | 1.30 | 0.8 to 2.3×: it could tip |
+
+**Camera, Pi and screen as one unit over the lid: no.**
+- *Weight at that reach.* It puts about four times the torque on the base, enough to tip it on thin sheet. The one
+  locking knob is sized for a dial indicator.
+- *Heat.* It would hang about 200 mm above the window, in the air rising off the lid and in the window's glow. The Pi 5
+  and the Camera Module 3 are rated to 50 °C and the screen to 70 °C. The pod has only the camera to protect.
+- *Reading it.* The screen would be closer to the operator (about 0.4 m instead of about 0.75 m), but it would hang
+  over the window where the crucible is loaded, and in the lid's path.
+
+**Reading the screen where it is.** It is about 0.75 m from the operator, at 1.61 to 1.70 m off the floor, and the camera
+pod hangs in front of it.
+- From half a meter or so in front of the lid, with eyes at 1.65 to 1.75 m, the pod and rod hide up to two fifths of
+  the picture, its left side, when the operator stands square to the furnace or a little left.
+- Eyes at 1.55 m see past them, and so does an operator 10 to 15 cm right of center.
+- So put anything that must be read in the picture's right two thirds, and use large type: text needs to be at least 4 mm
+  tall (about 48 pixels) to read at 0.75 m.
 
 ## What the cameras see
 
@@ -253,7 +338,7 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 
 ## Checks
 
-- **No overlaps.** 90 pairs were checked with exact solids: every printed and bought part of each unit against the
+- **No overlaps.** 95 pairs were checked with exact solids: every printed and bought part of each unit against the
   measured port parts, and against the unit's other parts (`checks` in `parts.json`). The one overlap is meant: the
   TPU sleeve is 0.2 mm a side bigger than the ring's hole. The bought parts (Pi, cameras, screens, magnets) are still
   in the model for this check and for the renders; they are just left out of the front and door STEP files.
@@ -264,7 +349,11 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 - **The print files:** each is valid, lies on the bed (lowest point at z = 0) and fits an A1 mini's 180 mm bed; in
   `front_bottom.step` the box and sleeve touch and don't overlap (`print_files` in `parts.json`).
 - **The lid's swing:** the lid turned about its hinge in 15° steps up to 105° (as in the GIF), against every part of
-  the top unit. The nearest the arm, rod or pod comes is 79 mm (`lid_swing_top_unit` in `parts.json`).
+  the top unit. The nearest the arm, rod or pod comes is 79 mm, the screen 58 mm, the cable 87 mm, and the dock 34 mm
+  (`lid_swing_top_unit` in `parts.json`).
+- **The camera cable** is drawn as a 3 mm bar along its center line. It overlaps the camera, the pod, its lid, the rod
+  and the Pi only where it plugs in or lies on them (`by_design` in `parts.json`). Under the clamp it clears it by
+  0.4 mm.
 - **On the machine:** the units sit where the stills show. The model away from the measured parts is an estimate from
   training videos, so clearances to it (other than those measured) are not checks. That includes the lid's swing.
 
@@ -285,13 +374,26 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   ring), it doesn't fit; see [The HQ Camera in the front casing](#the-hq-camera-in-the-front-casing).
 - **The 41° reading** no longer changes a printed part. It changes the tilt each set-up needs: at 49° each is about
   6° higher, and the range covers that, with 1° to spare in the 6 October set-up.
-- **The Neoteck base's size** is not on its listing; the dock assumes 50 × 60 mm (`T_BASE`). Measure the base before
-  printing the dock. The arm's lengths are the listing's, read as joint to joint.
+- **Measure on the machine before printing the top unit.** The cable's 16 mm to spare rests on these:
+  1. The lid window's center: how far it is in front of the cabinet's front edge (model 257 mm) and how far below the
+     cabinet's top (model 133 mm). Each mm here is about a mm of cable.
+  2. The window's center from the cabinet's left side (model 115 mm).
+  3. How close the open lid comes to the cabinet's front (model about 33 mm).
+  4. That the cabinet's top is clear along its front edge for about 160 × 50 mm right of the base.
+  5. The cabinet's left side against the dock. In the model, the dock's left tab and two of its magnets hang 20 mm off
+     the cabinet's left side. Moving the dock and screen 20 mm right leaves 11 mm of cable to spare.
+  6. The Neoteck base's footprint (the dock assumes 50 × 60 mm, `T_BASE`; the listing gives none), the cabinet top's
+     sheet thickness, and the magnet's pull on it (a luggage scale on the switched-on base). The arm's lengths are the
+     listing's, read as joint to joint.
+  7. The real 500 mm cable, end to end.
+- **The 5 in screen's box** is not drawn here: it comes from its own request. The model places the Touch Display 2 and
+  the Pi bare, and leaves 5 mm round the screen for the box's bezel, 4 mm under it for a foot, and a slot in the top
+  over CAM/DISP 0 for the cable. Its face is 1 mm behind the cabinet's front edge.
 - **Unmeasured:** how far the door window's nut stands off the door (the skirt is 12 mm deep, so the nut must stand
   off more than that), and the lid window's height. The 2.8 in display's outline is assumed (62 × 86 × 8), and the
-  Elecrow's depth (15).
-- **Not modeled:** cables, screws, inserts and the pod's optional 25 mm cover glass; the Pi 5's connectors and the
-  Neoteck's joints are simplified.
+  Elecrow's depth (15). The Touch Display 2's is Raspberry Pi's drawing (product brief RP-010430-MM-1).
+- **Not modeled:** cables other than the top camera's, screws, inserts and the pod's optional 25 mm cover glass; the
+  Pi 5's connectors and the Neoteck's joints are simplified.
 - **The magnets' hold** depends on the nut: stainless steel often holds a magnet only weakly. Gage says the magnets
   can go on the nut or on the door the window looks through. They are on the nut here; if it holds weakly, the back
   wall can carry them out to the door instead.
@@ -308,4 +410,6 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python animate.py          # stills, sec
 xvfb-run -a -s "-screen 0 1920x1080x24" python camera_views.py     # renders/front_views.png, camera_views.png
 xvfb-run -a -s "-screen 0 1920x1080x24" python tilt_views.py       # renders/front_tilt.png
 xvfb-run -a -s "-screen 0 1920x1080x24" python print_views.py      # renders/print_files.png
+python cable.py                               # the top camera cable's length and layouts: exports/cable.json
+python cable_views.py                         # renders/cable_route.png (about 1 min)
 ```
