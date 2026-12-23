@@ -211,7 +211,25 @@ These are draft renders: Cycles on a 4-core runner at 960 x 540 and 6 samples wi
 and big scenes show noise and flat light. The shots that would gain most from an Unreal pass, with real-time path
 tracing, Lumen, Nanite-scale geometry and volumetrics, are:
 
-<!-- UNREAL_LIST -->
+1. **N1's reactor and pool stations (N1-T10, T11).** The reactor station is a three-loop PWR core of about 157
+   assemblies, drawn as plain boxes, with the mast lowering the lead assembly into its slot. The pool station has an
+   underwater camera. Nanite would let every assembly carry its 264 rods (about 41,000 in all). Real water, with
+   caustics, volumetric scattering and Cherenkov blue, would replace the flat emissive glow.
+2. **N2's HFIR station (N2-T09) and the N2 assembly.** The flux trap sits inside 540 involute fuel plates, the
+   control cylinder and the reflector. Here the core's glow is an emissive tube, dimmed so that it would not wash out
+   the capsule. A volumetric Cherenkov glow would show the core as it looks in DOE's footage in the N2 cut.
+3. **E2's and E1's engine and field stations (E1-T08, T10; E2-T06, T07).** A true-scale 501F-class engine, cut open,
+   pushes in on a 9 cm injector or a 25 cm vane. Lumen's global illumination inside the casing, and depth of field
+   on the push-in, would make the scale legible. Here, flat light and 6 samples leave the inner casing murky.
+4. **E2's assembly animation.** 32 vanes, 16 duct exits and a ghosted casing make it the most layered ghosting in the
+   set, and the most noise-prone at 6 samples (its visible fraction is in the table above). Unreal's translucency
+   sorting and a higher sample count would clean it up.
+5. **E1's combustion rigs (E1-T05, T06).** Niagara fluid flames would replace the emissive cones.
+
+The I1 and I3 anatomy shots gain least: they are small, close-up and already read well. Subsurface scattering on
+bone would be a nicety. ORC's L40S nodes (partition `m13l`) have NVIDIA's Vulkan and EGL drivers, which a headless
+Unreal Movie Render Queue on Linux needs. The mesh bundle's GLBs carry every component's label, role and grade into
+an Unreal import.
 
 ## Rebuilding
 

@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 import zipfile
 
@@ -97,6 +98,10 @@ def main():
     for f in sorted(glob.glob(os.path.join(OUT, "video", "*.mp4")) + glob.glob(os.path.join(OUT, "video", "*.srt"))
                     + glob.glob(os.path.join(OUT, "video", "*.chapters.txt"))):
         shutil.copy(f, REL)
+    wav = os.path.join(OUT, "compose", "full", "narration.wav")     # the full cut's voice track
+    if os.path.exists(wav):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-c:a", "aac", "-b:a", "96k",
+                        os.path.join(REL, "cross-field-narration.m4a")], check=True)
     with open(os.path.join(REL, "SHA256SUMS"), "w") as fh:
         for f in sorted(os.listdir(REL)):
             if f != "SHA256SUMS":
