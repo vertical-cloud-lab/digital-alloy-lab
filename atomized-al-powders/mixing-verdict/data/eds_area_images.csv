@@ -1,0 +1,9 @@
+lot,area,file,date,time,hv_V,beam_current_A,hfw_m,pixel_m,wd_m
+9fxeqt,cluster,9fxeqt edx area.tif,12/17/2026,09:17:37 AM,5000,3.2e-009,0.000493719,1.60716e-007,0.00960166
+9fxeqt,broad,9fxeqt edx broader area_003.tif,12/17/2026,09:56:15 AM,5000,3.2e-009,0.00259,8.43099e-007,0.00963481
+c3k0n5,cluster,c3k0n5 edx area_001.tif,12/17/2026,09:33:48 AM,5000,3.2e-009,0.001036,3.3724e-007,0.0101111
+c3k0n5,broad,c3k0n5 edx broader area_002.tif,12/17/2026,09:52:12 AM,5000,3.2e-009,0.00259,8.43099e-007,0.00963481
+u23y78,cluster,u23y78 edx area.tif,12/17/2026,09:36:45 AM,5000,3.2e-009,0.000637538,2.07532e-007,0.00963481
+u23y78,broad,u23y78 edx broader area_001.tif,12/17/2026,09:46:20 AM,5000,3.2e-009,0.00259,8.43099e-007,0.00963481
+4yghtr,cluster,4yghtr edx scanned area.tif,12/17/2026,10:10:24 AM,5000,3.2e-009,0.000518,1.6862e-007,0.0100001
+4yghtr,broad,4yghtr edx scanned broader area.tif,12/17/2026,10:16:11 AM,5000,3.2e-009,0.00302211,9.8376e-007,0.0100001

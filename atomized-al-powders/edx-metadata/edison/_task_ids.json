@@ -1,0 +1,11 @@
+{
+  "submitted_utc": "2026-12-19T00:17:11Z",
+  "jobs": {
+    "literature_high_metadata_error_prevalence": "job-futurehouse-paperqa3-high",
+    "literature_duane_hunt_check_and_raw_file_practice": "job-futurehouse-paperqa3"
+  },
+  "tasks": {
+    "literature_high_metadata_error_prevalence": "b11185f2-c680-4236-94a7-a8ba0d4c0831",
+    "literature_duane_hunt_check_and_raw_file_practice": "c4b4c72c-ae48-4b78-aa15-1a46aefc89f9"
+  }
+}
