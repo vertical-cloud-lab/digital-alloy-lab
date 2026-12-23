@@ -32,8 +32,9 @@ burner (342 holes of 250 µm), printed whole on FT-1 and checked by CT and flow 
 risk at the burner tip; tip life, oxidation or too few qualified suppliers limits us.]
 
 **Qualification route.** We would accept the part through [our / our turbine maker's] material and process
-specifications: ASTM F3055 or our own specification for the alloy, CT and flow checks of the holes, atmospheric and
-high-pressure rig tests for flashback, dynamics and metal temperature at each hydrogen blend, then an engine test.
+specifications: ASTM F3055 or our own specification for the alloy, hydrogen-embrittlement tests for the fuel side
+(ASTM G142), CT and flow checks of the holes, atmospheric and high-pressure rig tests for flashback, dynamics and
+metal temperature at each hydrogen blend, then an engine test.
 <!-- /PART -->
 
 <!-- PART:E2-cooled-vane -->
@@ -53,8 +54,8 @@ crack-free builds, heat treatment and HIP, tensile, low-cycle fatigue and creep-
 
 **Volume.** If the part meets these requirements, we expect to need about [N] [parts or vane sets] a year for
 [plant, fleet or product], from about [year]. This estimate is for planning only and is not a commitment to buy.
-<!-- VOL:E1-h2-burner -->[Drafter's note, delete before sending: Per year, premix burners, any route: 12,605-32,760 (mid 20,920); university and national-lab burner rigs, printed research burners and injectors a year (rig articles like the stand-in): 5-60 (mid 20) [thread 1's part_volumes.csv @3fb0908, DAL issue 636; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL -->
-<!-- VOL:E2-cooled-vane -->[Drafter's note, delete before sending: Per year, row-1 vane segments, any route: 19,800-65,600 (mid 33,800); foundries and AM suppliers, printed row-1 segments a year (the printed share of the rows above): 50-1,500 (mid 300) [thread 1's part_volumes.csv @3fb0908, DAL issue 636; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL -->
+<!-- VOL:E1-h2-burner -->[Drafter's note, delete before sending: Per year, premix burners, any route: 12,605-32,760 (mid 20,920); university and national-lab burner rigs, printed research burners and injectors a year (rig articles like the stand-in): 5-60 (mid 20) [thread 1's part_volumes.csv @bc1bfeb1, DAL issue 636; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL -->
+<!-- VOL:E2-cooled-vane -->[Drafter's note, delete before sending: Per year, row-1 vane segments, any route: 19,800-65,600 (mid 33,800); foundries and AM suppliers, printed row-1 segments a year (the printed share of the rows above): 50-1,500 (mid 300) [thread 1's part_volumes.csv @bc1bfeb1, DAL issue 636; estimates]. Size the signer's own need against this and the target's own figure, if any, in the CSV's `letter_volume` column.]<!-- /VOL -->
 
 **What we would provide.** During the project we intend to provide:
 

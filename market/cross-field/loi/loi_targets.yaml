@@ -17,8 +17,9 @@ parts:
       at full size on FT-1.
     qualification_route: >-
       The turbine maker's material and process specifications under its own design authority (no FAA or NRC rule
-      applies); ASTM F3055 for printed IN718, or the maker's own specification for Hastelloy X or IN625; CT and
-      flow checks of the holes and bores, then atmospheric and high-pressure combustion-rig tests for flashback,
+      applies); ASTM F3055 for printed IN718, or the maker's own specification for Hastelloy X or IN625;
+      hydrogen-embrittlement tests of the printed alloy for the fuel side (ASTM G142); CT and flow checks of the
+      holes and bores, then atmospheric and high-pressure combustion-rig tests for flashback,
       dynamics and metal temperature at each hydrogen blend, then engine validation (full test list: thread 3's
       qualification/cross-field/test_matrix.csv, DAL issue 638).
     they_provide: >-
@@ -53,9 +54,8 @@ parts:
     qualification_route: >-
       The turbine maker's or upgrader's material specification and design authority; crack-free coupons (CT and
       metallography), HIP and heat treatment, tensile, low-cycle fatigue and creep-rupture tests (ASTM E139) that
-      run for thousands of hours, then rig and engine or field validation, as PSM's ABD-900AM vanes (more than
-      25,000 h) and Baker Hughes' NP110 nozzle sectors (20,000 h) went (full test list: thread 3's
-      test_matrix.csv, DAL issue 638).
+      run for thousands of hours, then engine or field validation, as with PSM's printed ABD-900AM row-1 vanes
+      (more than 25,000 h in service) (full test list: thread 3's test_matrix.csv, DAL issue 638).
     they_provide: >-
       Alloy targets (gamma-prime fraction, creep life at temperature), creep-rupture testing or funding for it, a
       releasable vane-slice geometry, and cost share.
@@ -1921,8 +1921,11 @@ targets:
       - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde
       - https://www.nrc.gov/docs/ML1933/ML19331A361.pdf
     notes: >-
-      Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source. No source
-      tied Palo Verde to debris-caused failures. Co-owners (Salt River Project, PNM and others) are in coverage.md.
+      Thread 1 lists Westinghouse as Palo Verde's fuel vendor, with Framatome licensed as a second source. The WNN
+      article says the fuel had already run in "two other CE 16x16 units", so Palo Verde's assemblies are of the
+      Combustion Engineering 16 x 16 design. The AMBN was made for Westinghouse 17 x 17 fuel, so this letter covers
+      the debris-filter family, not the AMBN itself. No source tied Palo Verde to debris-caused failures. Co-owners
+      (Salt River Project, PNM and others) are in coverage.md.
 
   - part_id: N1-debris-filter
     target: Utah State University

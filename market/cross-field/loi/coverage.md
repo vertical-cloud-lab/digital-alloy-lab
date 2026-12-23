@@ -27,8 +27,11 @@ T3, would move N1 out. This run found none, so the six anchors stand and no alte
   a later round.
 - **University of Stuttgart (E1) and Siemens Energy's Finspång site (E2).** The stand-ins' own makers; Stuttgart is
   outside the US and Finspång is covered by the Siemens Energy rows.
-- **Baker Hughes.** Sells hydrogen-capable industrial turbines; no source on printed burner tips or vanes was read
-  in this run.
+- **Baker Hughes.** Sells hydrogen-capable industrial turbines. The energy catalog
+  (`reference-parts/energy/baker-hughes-novalt12-am-s1n-nozzle-sector`) cites an IGTC 2023 paper by Baker Hughes
+  engineers: five printed first-stage nozzle sectors in a commercial NovaLT12, past 20,000 hours. The catalog
+  cites the paper through an Edison answer, and it was not read here, so Baker Hughes is not a target yet. If the
+  paper confirms it, Baker Hughes is a national E2 target of the same kind as PSM.
 - **Commercial creep laboratories outside the region.** Not added: INL, Utah State and Colorado School of Mines
   cover creep testing in the region.
 

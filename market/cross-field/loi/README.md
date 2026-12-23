@@ -51,8 +51,8 @@ To rebuild, first read thread 1's volumes from its branch:
 
 ```bash
 git show origin/claude/issue-636-20261223-0210:market/cross-field/part_volumes.csv > /tmp/part_volumes.csv
-python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref 3fb0908
-python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref 3fb0908 --check
+python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref bc1bfeb1
+python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref bc1bfeb1 --check
 ```
 
 Once thread 1's PR is merged, `--volumes` can be dropped: it defaults to `market/cross-field/part_volumes.csv`.
@@ -62,7 +62,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-58 targets at 51 organizations, 41 of the rows at companies; 31 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 3fb0908 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+58 targets at 51 organizations, 41 of the rows at companies; 31 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit bc1bfeb1 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -145,6 +145,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     to the facility before submitting.
   - ORNL has printed capsules and ATR corrosion liners for INL (ORNL/TM-2026/4722), which ties the two laboratories'
     rows.
+  - Thread 3's test matrix (commit `bdcf240a`, row `N2-T09`) lists a rapid-turnaround experiment as one route to the
+    first HFIR irradiation. By these slides that route is closed, so the letters here ask for a role in a CINR
+    NSUF-2 proposal instead.
 - **I3: Walter Reed's 3D Medical Applications Center is outside the region.** The issue listed it as a regional
   starting point, but it is in Bethesda, Maryland. Its cranial plate (K253116, June 2026) is printed by electron-beam
   powder-bed fusion from Ti-6Al-4V, and it is the first clearance of its kind for a point-of-care institution. 3D
@@ -165,7 +168,7 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 
 ## Volumes
 
-Each row's `letter_volume` comes from thread 1's `part_volumes.csv` at commit `3fb0908` (DAL issue 636, a draft dated
+Each row's `letter_volume` comes from thread 1's `part_volumes.csv` at commit `bc1bfeb1` (DAL issue 636, a draft dated
 2026-12-23). It gives three figures:
 
 - the yearly total for the part family
