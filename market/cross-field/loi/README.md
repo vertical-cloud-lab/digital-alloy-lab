@@ -176,7 +176,7 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   - ORNL has printed capsules and ATR corrosion liners for INL (ORNL/TM-2026/4722), which ties the two laboratories'
     rows.
   - Thread 3's test matrix first listed a rapid-turnaround experiment as one route to the first HFIR irradiation
-    (commit `bdcf240a`, row `N2-T09`). Its current version (`b4d4f3bc`) cites the same slides and routes reactor
+    (commit `bdcf240a`, row `N2-T09`). Its current version (`26918c86`) cites the same slides and routes reactor
     time through the CINR call, as the letters here do.
 - **I3: Walter Reed's 3D Medical Applications Center is outside the region.** The issue listed it as a regional
   starting point, but it is in Bethesda, Maryland. Its cranial plate (K253116, June 2026) is printed by electron-beam
@@ -205,9 +205,9 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
 - **N1: Palo Verde loads about 204 bottom nozzles a year (190 to 220, thread 1).** Westinghouse supplies its fuel,
   and APS asked in 2018 to load Framatome fuel as well (the NRC exempted its cladding in 2020). No source tied Palo
   Verde to debris failures. Utah State's Experimental Fluid Dynamics Laboratory is the closest regional flow-test
-  partner, and NovaTech has already tested printed nozzle designs for debris capture and pressure drop. NSUF has already irradiated printed 718
-  and 316L in ATR to about 1 dpa at 280-300 C with General Electric, and its 2024 results set the baseline for a
-  printed filter's in-reactor data.
+  partner. NovaTech has tested printed nozzle designs for debris capture and pressure drop, and NSUF has irradiated
+  printed 718 and 316L in ATR to about 1 dpa at 280-300 C with General Electric; those 2024 results set the
+  baseline for a printed filter's in-reactor data.
 - **No alternate anchor.** No regional buyer was found for D1 or T2, and no second one for T3, so the six anchors
   stand (see [`coverage.md`](coverage.md)).
 
@@ -239,7 +239,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 165 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 167 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
@@ -285,6 +285,7 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
   searches.
 - Did IPP Renewed start hydrogen blending in 2026? Its units have run since 2025. In January 2026 the ACES Delta
   hydrogen plant was still finishing (Industrial Info), and blending was planned for the second quarter of 2026
-  (Turbomachinery Magazine), but no later source says whether it began.
+  (Turbomachinery Magazine). In February 2026 HydrogenPro said all 40 of its electrolyzers there had run at 100 %
+  load during commissioning, but no source read says whether blending at the turbines began.
 - Which FY2027 CINR deadlines apply to an NSUF-2 proposal for a printed capsule? The FY2026 cycle took letters of
   intent in January and full applications in June, but the FY2027 call was not found.

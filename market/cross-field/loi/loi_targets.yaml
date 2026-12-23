@@ -262,8 +262,9 @@ targets:
     relation_to_part: >-
       fuels the turbines: makes hydrogen by alkaline electrolysis and stores it in salt caverns for IPP Renewed's
       units (Turbomachinery, Jan 2026). In January 2026 it was in its final steps to commercial operation, sized for
-      up to 100 metric tons of hydrogen a day and about 300 GWh of storage (Industrial Info). It does not buy or
-      make burners.
+      up to 100 metric tons of hydrogen a day and about 300 GWh of storage (Industrial Info). In February 2026 its
+      electrolyzer supplier, HydrogenPro, said all 40 of the electrolyzers had run at 100 % load during commissioning
+      (HydrogenPro's release, in Norwegian, and an English copy). It does not buy or make burners.
     role_to_approach: ACES Delta operations leadership (its chief operating officer spoke on the project in 2026)
     email_hook: >-
       IPP Renewed's turbines need new fuel nozzles to burn 100 % hydrogen, and that change sets how much of your
@@ -282,6 +283,8 @@ targets:
     sources:
       - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
       - https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263
+      - https://kommunikasjon.ntb.no/pressemelding/18817561/220-mw-prosjekt-naermer-seg-ferdigstillelse-vil-sikre-fornybar-energi-til-california?publisherId=17848573
+      - https://hydrogen-central.com/hydrogenpro-220-mw-project-nearing-completion-will-secure-renewable-power-supply-to-california/
     notes: >-
       Mitsubishi Power was a partner in ACES Delta; the January 2026 article names Chevron New Energies,
       Mitsubishi Power Americas and IPA as the project's leads. Use only for a solicitation that values
