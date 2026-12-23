@@ -1,0 +1,61 @@
+{
+ "scene": "sop05_c3",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "op/glove*",
+   "vial*"
+  ],
+  [
+   "op/glove*",
+   "coc/*"
+  ],
+  [
+   "op/glove*",
+   "pen/*"
+  ],
+  [
+   "vial*/*",
+   "ship_box:*"
+  ],
+  [
+   "bag_sealed/*",
+   "ship_box:*"
+  ],
+  [
+   "cap/*",
+   "vial/*"
+  ],
+  [
+   "pen/*",
+   "coc/*"
+  ],
+  [
+   "op/glove*",
+   "ship_box:body/foam*"
+  ],
+  [
+   "op/glove*",
+   "cap/*"
+  ],
+  [
+   "cap/*",
+   "ship_box:body/foam*"
+  ],
+  [
+   "bench_drill:quill*",
+   "bench_drill:body*"
+  ],
+  [
+   "vialfill/*",
+   "vial/*"
+  ],
+  [
+   "hose/*",
+   "*"
+  ]
+ ],
+ "pairs": {}
+}

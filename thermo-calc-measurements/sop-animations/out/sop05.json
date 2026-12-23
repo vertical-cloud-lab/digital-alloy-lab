@@ -1,0 +1,719 @@
+{
+ "name": "sop05",
+ "fps": 30,
+ "n_frames": 13863,
+ "chapters": [
+  "sop05_c1",
+  "sop05_c2",
+  "sop05_c3",
+  "sop05_c4",
+  "sop05_c5",
+  "sop05_c6"
+ ],
+ "substeps": [
+  {
+   "label": "SOP 05",
+   "caption": "SOP 05 · Composition and O/N/H",
+   "start_frame": 0,
+   "end_frame": 119,
+   "card": true,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Why",
+   "caption": "Why it comes first: the model needs the measured composition",
+   "start_frame": 120,
+   "end_frame": 284,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Why 1",
+   "caption": "Every Thermo-Calc and pycalphad number: measured composition | not the nominal one, which the atomizer and the laser change",
+   "start_frame": 285,
+   "end_frame": 464,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Why 2",
+   "caption": "EDS isn't accurate enough at 0.2-0.5 wt% | #255 transcript, 10:36-11:29",
+   "start_frame": 465,
+   "end_frame": 659,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Why 3",
+   "caption": "It also checks the AM Module's evaporation mode | Mg (and Zn, Li) lost between powder and print",
+   "start_frame": 660,
+   "end_frame": 839,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Why 4",
+   "caption": "And the powder's oxide | it drives lack of fusion and balling in Al",
+   "start_frame": 840,
+   "end_frame": 1019,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Why",
+   "caption": "So the chemistry goes out before the other measurements | ICP-OES and O/N/H of every powder, plus one print per alloy",
+   "start_frame": 1020,
+   "end_frame": 1184,
+   "chapter": "sop05_c1"
+  },
+  {
+   "label": "Send",
+   "caption": "What to send: five kinds of sample | powder, sealed powder, a printed cube, feedstock, a CRM",
+   "start_frame": 1185,
+   "end_frame": 1388,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Powder from every run: split the 20-63 µm cut | a riffle splitter halves it without bias",
+   "start_frame": 1389,
+   "end_frame": 1538,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Open the jar and pour the powder into the hopper",
+   "start_frame": 1539,
+   "end_frame": 1601,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Open the jar and pour the powder into the hopper",
+   "start_frame": 1602,
+   "end_frame": 1679,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Open the jar and pour the powder into the hopper",
+   "start_frame": 1680,
+   "end_frame": 1772,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "It runs through 16 chutes, half to each pan | split one half again until it is 2-5 g",
+   "start_frame": 1773,
+   "end_frame": 1937,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "It runs through 16 chutes, half to each pan | split one half again until it is 2-5 g",
+   "start_frame": 1938,
+   "end_frame": 2030,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat",
+   "start_frame": 2031,
+   "end_frame": 2144,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat",
+   "start_frame": 2145,
+   "end_frame": 2207,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat",
+   "start_frame": 2208,
+   "end_frame": 2402,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "2-5 g into a new screw-cap vial | ICP-OES: all intended elements, plus Fe and Si",
+   "start_frame": 2403,
+   "end_frame": 2480,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "2-5 g into a new screw-cap vial | ICP-OES: all intended elements, plus Fe and Si",
+   "start_frame": 2481,
+   "end_frame": 2543,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "2-5 g into a new screw-cap vial | ICP-OES: all intended elements, plus Fe and Si",
+   "start_frame": 2544,
+   "end_frame": 2678,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Cap it",
+   "start_frame": 2679,
+   "end_frame": 2771,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Cap it",
+   "start_frame": 2772,
+   "end_frame": 2834,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 1",
+   "caption": "Cap it",
+   "start_frame": 2835,
+   "end_frame": 2954,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Powder for O/N/H: 1-2 g of the same split | sealed under Ar within 48 h of atomizing",
+   "start_frame": 2955,
+   "end_frame": 3119,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Flush the bag with argon | low flow, a few seconds, from the lab's argon line",
+   "start_frame": 3120,
+   "end_frame": 3182,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Flush the bag with argon | low flow, a few seconds, from the lab's argon line",
+   "start_frame": 3183,
+   "end_frame": 3347,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Heat-seal it at once | an impulse sealer: a seal across the mouth",
+   "start_frame": 3348,
+   "end_frame": 3440,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Heat-seal it at once | an impulse sealer: a seal across the mouth",
+   "start_frame": 3441,
+   "end_frame": 3503,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Heat-seal it at once | an impulse sealer: a seal across the mouth",
+   "start_frame": 3504,
+   "end_frame": 3596,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Heat-seal it at once | an impulse sealer: a seal across the mouth",
+   "start_frame": 3597,
+   "end_frame": 3716,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Sealed: O, N and H by inert gas fusion | label it with the time it was sealed",
+   "start_frame": 3717,
+   "end_frame": 3836,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Sealed: O, N and H by inert gas fusion | label it with the time it was sealed",
+   "start_frame": 3837,
+   "end_frame": 3920,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 2",
+   "caption": "Sealed: O, N and H by inert gas fusion | label it with the time it was sealed",
+   "start_frame": 3921,
+   "end_frame": 3980,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 3",
+   "caption": "One printed cube per alloy per build | cut dry: no coolant, no oil",
+   "start_frame": 3981,
+   "end_frame": 4130,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 3",
+   "caption": "Drill about 1 g of chips | a clean bit, slowly",
+   "start_frame": 4131,
+   "end_frame": 4295,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 3",
+   "caption": "Chips into a clean boat, then a new vial | ICP-OES for Mg, Zn and other volatiles",
+   "start_frame": 4296,
+   "end_frame": 4445,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 4",
+   "caption": "Feedstock: the bar and the master alloys, 2 g | ICP-OES: mass balance through the atomizer",
+   "start_frame": 4446,
+   "end_frame": 4595,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 4",
+   "caption": "The same: chips cut dry, into a new vial",
+   "start_frame": 4596,
+   "end_frame": 4730,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 4",
+   "caption": "The same: chips cut dry, into a new vial",
+   "start_frame": 4731,
+   "end_frame": 4805,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 5",
+   "caption": "A certified reference material of a similar alloy | e.g. Al casting alloy 356 millings",
+   "start_frame": 4806,
+   "end_frame": 4955,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 5",
+   "caption": "It goes with the samples, under its own ID | the lab's accuracy check",
+   "start_frame": 4956,
+   "end_frame": 5018,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send 5",
+   "caption": "It goes with the samples, under its own ID | the lab's accuracy check",
+   "start_frame": 5019,
+   "end_frame": 5114,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Send",
+   "caption": "Five kinds of sample, each in a new container",
+   "start_frame": 5115,
+   "end_frame": 5279,
+   "chapter": "sop05_c2"
+  },
+  {
+   "label": "Handling",
+   "caption": "Clean, dry plastic or stainless tools | new screw-cap vials, or heat-sealed bags flushed with Ar",
+   "start_frame": 5280,
+   "end_frame": 5483,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Handling",
+   "caption": "No paper envelopes | only sealed vials or bags",
+   "start_frame": 5484,
+   "end_frame": 5648,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Labels",
+   "caption": "Label every container | run ID, sieve cut, date atomized, date sealed, analytes",
+   "start_frame": 5649,
+   "end_frame": 5858,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Custody",
+   "caption": "Log each sample in the run record (#159) | with its chain of custody",
+   "start_frame": 5859,
+   "end_frame": 5993,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Custody",
+   "caption": "Log each sample in the run record (#159) | with its chain of custody",
+   "start_frame": 5994,
+   "end_frame": 6158,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Duplicates",
+   "caption": "A blind duplicate of every tenth sample | a second split under its own ID",
+   "start_frame": 6159,
+   "end_frame": 6368,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Ask the lab",
+   "caption": "Ask the lab for its method, limits and digestion | and the uncertainty of each element",
+   "start_frame": 6369,
+   "end_frame": 6608,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Pack",
+   "caption": "Pack each container in the foam | the chain-of-custody form travels with the box",
+   "start_frame": 6609,
+   "end_frame": 6722,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Pack",
+   "caption": "Pack each container in the foam | the chain-of-custody form travels with the box",
+   "start_frame": 6723,
+   "end_frame": 6785,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Pack",
+   "caption": "Pack each container in the foam | the chain-of-custody form travels with the box",
+   "start_frame": 6786,
+   "end_frame": 6899,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Pack",
+   "caption": "Close the shipper | it leaves with the form; the run record logs it",
+   "start_frame": 6900,
+   "end_frame": 7064,
+   "chapter": "sop05_c3"
+  },
+  {
+   "label": "Lab",
+   "caption": "At the contract lab: digestion and ICP-OES",
+   "start_frame": 7065,
+   "end_frame": 7168,
+   "card": true,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Lab",
+   "caption": "At the contract lab: digest, then ICP-OES | ASTM E3061: ICP-AES/OES for Al alloys",
+   "start_frame": 7169,
+   "end_frame": 7334,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Weigh ~0.15 g into a TFM vessel | powder or chips; typical (Edison: 150 mg, then HNO3 + HCl)",
+   "start_frame": 7335,
+   "end_frame": 7498,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Acids, in the hood: HCl and HNO3, with HF for Si | or a fusion: Si stays in solution",
+   "start_frame": 7499,
+   "end_frame": 7578,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Acids, in the hood: HCl and HNO3, with HF for Si | or a fusion: Si stays in solution",
+   "start_frame": 7579,
+   "end_frame": 7728,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Acids, in the hood: HCl and HNO3, with HF for Si | or a fusion: Si stays in solution",
+   "start_frame": 7729,
+   "end_frame": 7826,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Capped, the vessels go into the microwave's rotor | sealed vessels, many at a time",
+   "start_frame": 7827,
+   "end_frame": 7874,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Capped, the vessels go into the microwave's rotor | sealed vessels, many at a time",
+   "start_frame": 7875,
+   "end_frame": 8010,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Ramp to ~200 °C and hold | typical program; then cool",
+   "start_frame": 8011,
+   "end_frame": 8206,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "Digest",
+   "caption": "Vent in the hood, dilute to 50 mL | boric acid ties up the fluoride if HF was used",
+   "start_frame": 8207,
+   "end_frame": 8370,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "The tubes go in the autosampler's racks | blank, standards, samples, the CRM, duplicates",
+   "start_frame": 8371,
+   "end_frame": 8450,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "The tubes go in the autosampler's racks | blank, standards, samples, the CRM, duplicates",
+   "start_frame": 8451,
+   "end_frame": 8514,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "The tubes go in the autosampler's racks | blank, standards, samples, the CRM, duplicates",
+   "start_frame": 8515,
+   "end_frame": 8672,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "The probe takes up the sample | a peristaltic pump feeds the nebulizer",
+   "start_frame": 8673,
+   "end_frame": 8824,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "Nebulizer and spray chamber make a fine mist | only the finest droplets reach the torch",
+   "start_frame": 8825,
+   "end_frame": 8990,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "The argon plasma, about 6,000-10,000 K | each element emits at its own wavelengths",
+   "start_frame": 8991,
+   "end_frame": 9170,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "Two views: radial and axial | axial for low levels, radial for the majors",
+   "start_frame": 9171,
+   "end_frame": 9350,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "Line intensities against standards give wt% | Mg 279.553 nm shown; Si 251.611, Fe 238.204",
+   "start_frame": 9351,
+   "end_frame": 9576,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "ICP-OES",
+   "caption": "The report: wt% with uncertainty and detection limits | and the CRM's recovery",
+   "start_frame": 9577,
+   "end_frame": 9788,
+   "chapter": "sop05_c4"
+  },
+  {
+   "label": "O/N/H",
+   "caption": "At the contract lab: O, N and H",
+   "start_frame": 9789,
+   "end_frame": 9893,
+   "card": true,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "O/N/H",
+   "caption": "O, N and H by inert gas fusion | a LECO ONH836-class analyzer",
+   "start_frame": 9894,
+   "end_frame": 10043,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "O/N/H",
+   "caption": "Weigh ~0.1 g of sealed powder into a tin capsule | 80-150 mg; nickel basket or flux as the lab's method says",
+   "start_frame": 10044,
+   "end_frame": 10223,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Crucible",
+   "caption": "Open the furnace: the lower electrode drops",
+   "start_frame": 10224,
+   "end_frame": 10343,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Crucible",
+   "caption": "A new graphite crucible on the lower electrode | with clean tongs",
+   "start_frame": 10344,
+   "end_frame": 10406,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Crucible",
+   "caption": "A new graphite crucible on the lower electrode | with clean tongs",
+   "start_frame": 10407,
+   "end_frame": 10484,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Crucible",
+   "caption": "A new graphite crucible on the lower electrode | with clean tongs",
+   "start_frame": 10485,
+   "end_frame": 10628,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Crucible",
+   "caption": "Close: the crucible is clamped between the electrodes",
+   "start_frame": 10629,
+   "end_frame": 10763,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Outgas",
+   "caption": "Outgas the empty crucible first | ONH836: 5.5 kW for 20 s, swept by helium (Edison: Liu 2025)",
+   "start_frame": 10764,
+   "end_frame": 10913,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "The capsule goes in the loading head | sealed against air before it drops",
+   "start_frame": 10914,
+   "end_frame": 11021,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "The capsule goes in the loading head | sealed against air before it drops",
+   "start_frame": 11022,
+   "end_frame": 11084,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "The capsule goes in the loading head | sealed against air before it drops",
+   "start_frame": 11085,
+   "end_frame": 11177,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "The capsule goes in the loading head | sealed against air before it drops",
+   "start_frame": 11178,
+   "end_frame": 11336,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "The capsule goes in the loading head | sealed against air before it drops",
+   "start_frame": 11337,
+   "end_frame": 11390,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "The capsule goes in the loading head | sealed against air before it drops",
+   "start_frame": 11391,
+   "end_frame": 11453,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Drop",
+   "caption": "Dropped into the outgassed crucible | through the upper electrode",
+   "start_frame": 11454,
+   "end_frame": 11582,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Fusion",
+   "caption": "Fusion at about 5 kW | O leaves as CO with the crucible's carbon; N as N2, H as H2",
+   "start_frame": 11583,
+   "end_frame": 11762,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Detect",
+   "caption": "The carrier gas sweeps them to the detectors | IR: CO, CO2 and H2O (for H); thermal conductivity: N2",
+   "start_frame": 11763,
+   "end_frame": 11972,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Result",
+   "caption": "O, N and H in wt% | each run blank-corrected; the electrode brushed clean",
+   "start_frame": 11973,
+   "end_frame": 12182,
+   "chapter": "sop05_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Analysis",
+   "start_frame": 12183,
+   "end_frame": 12287,
+   "card": true,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Recalculate",
+   "caption": "Store both the nominal and the measured composition | the lab's wt% go in the run record",
+   "start_frame": 12288,
+   "end_frame": 12512,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Recalculate",
+   "caption": "Recalculate equilibrium and Scheil at the measured composition | Thermo-Calc / pycalphad",
+   "start_frame": 12513,
+   "end_frame": 12737,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Evaporation",
+   "caption": "Evaporation loss for each volatile element | against the AM Module at the same P, v, hatch",
+   "start_frame": 12738,
+   "end_frame": 12992,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Oxygen",
+   "caption": "Oxygen against a surface-area estimate | D50 and a ~4 nm native oxide (check by XPS)",
+   "start_frame": 12993,
+   "end_frame": 13247,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Oxygen",
+   "caption": "A large excess points to oxide inclusions from the melt | not just the particles' skins",
+   "start_frame": 13248,
+   "end_frame": 13427,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Open",
+   "caption": "Open: an on-campus ICP-OES that digests Si-bearing Al? | else a commercial lab",
+   "start_frame": 13428,
+   "end_frame": 13652,
+   "chapter": "sop05_c6"
+  },
+  {
+   "label": "Open",
+   "caption": "Faster routine checks: spark-OES or XRF | validated against ICP-OES on 3-4 alloys first",
+   "start_frame": 13653,
+   "end_frame": 13862,
+   "chapter": "sop05_c6"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+1
+00:00:04,400 --> 00:00:11,930
+Thermo-Calc and pycalphad results are only as good as the composition they are given, so the chemistry is measured first.
+
+2
+00:00:15,900 --> 00:00:19,650
+A few tenths of a percent is below what EDS can resolve.
+
+3
+00:00:22,400 --> 00:00:29,990
+Powder against print shows how much magnesium the laser boils off, and oxygen shows how much oxide the powder carries.
+
+4
+00:00:34,400 --> 00:00:37,220
+The samples go out early, before the other measurements.
+
+5
+00:00:39,900 --> 00:00:44,190
+Five kinds of sample go to the lab, each with its own mass and measurement.
+
+6
+00:00:51,700 --> 00:00:58,190
+A riffle splitter divides the powder without bias, so the small portion sent out stands for the whole sieve cut.
+
+7
+00:01:08,100 --> 00:01:13,350
+Two to five grams is enough for the lab to digest the powder and repeat the analysis.
+
+8
+00:01:20,500 --> 00:01:26,090
+A new vial and a clean spatula keep iron and silicon from other samples out of the result.
+
+9
+00:01:38,900 --> 00:01:45,960
+Oxygen and hydrogen keep rising in air, so this portion is sealed under argon within two days of atomizing.
+
+10
+00:01:52,000 --> 00:01:56,070
+The impulse sealer closes the bag before air can reach the powder again.
+
+11
+00:02:04,300 --> 00:02:09,310
+The label records when it was sealed, so the lab's result can be tied to the powder's age.
+
+12
+00:02:13,100 --> 00:02:20,050
+Chips from a printed cube show how much of each volatile element the laser removed; dry cutting keeps oil out.
+
+13
+00:02:28,600 --> 00:02:33,610
+The feedstock closes the mass balance from the bar, through the atomizer, to the powder.
+
+14
+00:02:40,600 --> 00:02:46,740
+A reference material of known composition, under its own sample ID, checks the lab's accuracy.
+
+15
+00:02:50,900 --> 00:02:53,120
+Each sample travels in a new container.
+
+16
+00:02:56,400 --> 00:03:03,380
+Paper sheds fibres and lets air in, so only plastic or stainless tools and sealed containers touch the samples.
+
+17
+00:03:08,700 --> 00:03:12,310
+The label carries everything needed to match a result to its run.
+
+18
+00:03:15,700 --> 00:03:18,960
+Each hand-over is signed and timed in the run record.
+
+19
+00:03:25,700 --> 00:03:30,480
+The lab cannot tell the duplicate apart, so the pair shows its real repeatability.
+
+20
+00:03:32,700 --> 00:03:38,480
+Without hydrofluoric acid or a fusion, silicon can be lost, so ask how the lab digests.
+
+21
+00:03:40,700 --> 00:03:44,370
+Foam keeps the vials upright and apart on the way to the lab.
+
+22
+00:03:55,900 --> 00:04:01,750
+The lab follows its own validated method; the steps shown are typical for aluminium alloys.
+
+23
+00:04:10,370 --> 00:04:15,290
+Hydrofluoric acid, or a fusion, keeps silicon in solution, where it can be measured.
+
+24
+00:04:21,300 --> 00:04:25,670
+Sealed vessels reach a higher temperature than open beakers, and lose nothing.
+
+25
+00:04:33,970 --> 00:04:37,570
+A known final volume converts the reading to weight percent.
+
+26
+00:04:39,430 --> 00:04:44,490
+Blanks, standards and the reference material run in the same sequence as the samples.
+
+27
+00:04:49,500 --> 00:04:53,850
+Only the finest droplets reach the plasma, which keeps the signal steady.
+
+28
+00:05:00,100 --> 00:05:07,010
+In the plasma each element emits light at its own wavelengths; the axial view sees more of it, for trace levels.
+
+29
+00:05:12,100 --> 00:05:16,490
+Each line's intensity is compared with standards of known concentration.
+
+30
+00:05:19,630 --> 00:05:23,470
+The reference material's recovery tells how far to trust the numbers.
+
+31
+00:05:30,200 --> 00:05:36,810
+Oxygen, nitrogen and hydrogen are measured by melting the sample and analysing the gas it releases.
+
+32
+00:05:41,200 --> 00:05:48,410
+A new graphite crucible is used for every run; its carbon turns the sample's oxygen into carbon monoxide.
+
+33
+00:05:59,200 --> 00:06:02,870
+Heating it empty first drives off the crucible's own gases.
+
+34
+00:06:04,200 --> 00:06:08,910
+The capsule waits in the loading head, purged of air, until the crucible is ready.
+
+35
+00:06:26,500 --> 00:06:30,660
+The oxide reacts with the crucible's carbon, and the gases leave the melt.
+
+36
+00:06:32,500 --> 00:06:39,130
+Infrared cells measure the carbon oxides and water; a thermal conductivity cell measures nitrogen.
+
+37
+00:06:39,970 --> 00:06:44,700
+Each result is blank-corrected, and checked against a reference of known oxygen.
+
+38
+00:06:50,470 --> 00:06:55,440
+Both compositions are kept, so every calculation can be traced to the numbers it used.
+
+39
+00:06:57,970 --> 00:07:02,470
+A few tenths of a percent of magnesium moves the liquidus and the Scheil path.
+
+40
+00:07:05,470 --> 00:07:11,530
+The measured loss of each volatile element tests the AM Module's evaporation prediction directly.
+
+41
+00:07:13,970 --> 00:07:19,210
+Finer powder has more surface, so it carries more oxide skin for the same thickness.
+
+42
+00:07:22,470 --> 00:07:26,500
+Oxygen well above that estimate points to oxide from the melt.
+
+43
+00:07:28,470 --> 00:07:34,010
+Whether a campus lab can digest silicon-bearing aluminium decides where the samples go.
+
+44
+00:07:35,970 --> 00:07:40,470
+Faster methods must first match ICP-OES on several alloys.

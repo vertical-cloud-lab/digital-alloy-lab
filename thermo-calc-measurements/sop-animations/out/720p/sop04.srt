@@ -1,0 +1,159 @@
+1
+00:00:00,300 --> 00:00:07,130
+Two fast screens test Thermo-Calc's strength, resistivity and precipitation predictions on every candidate.
+
+2
+00:00:10,000 --> 00:00:13,860
+Hardness uses the polished sections from SOP 03.
+
+3
+00:00:18,400 --> 00:00:21,390
+Coupons from a single row share one build history.
+
+4
+00:00:28,000 --> 00:00:33,380
+Each condition is one point on the precipitation curve that TC-PRISMA predicts.
+
+5
+00:00:38,400 --> 00:00:41,900
+Reference alloys with known tempers check the whole procedure.
+
+6
+00:00:48,800 --> 00:00:52,320
+One furnace runs the whole series, one temperature at a time.
+
+7
+00:00:54,200 --> 00:00:57,930
+Each boat carries every alloy, so one pick ends a time point.
+
+8
+00:01:04,100 --> 00:01:08,690
+The furnace is preheated empty, so every batch starts at a stable temperature.
+
+9
+00:01:43,900 --> 00:01:46,720
+The clock starts once the check thermocouple recovers.
+
+10
+00:02:04,700 --> 00:02:06,660
+The quench freezes each time point.
+
+11
+00:02:32,200 --> 00:02:36,890
+The later boats come out the same way, at 4, 16 and 64 hours.
+
+12
+00:02:46,400 --> 00:02:51,240
+Every coupon then goes to hardness and conductivity, labelled by its condition.
+
+13
+00:02:52,070 --> 00:02:58,000
+The 350 and 400 °C batches repeat the same steps with fresh boats.
+
+14
+00:03:06,070 --> 00:03:11,120
+At 64 hours a batch, each temperature ties up the furnace for about three days.
+
+15
+00:03:16,170 --> 00:03:20,110
+Hardness is the quickest proxy for the strength Thermo-Calc predicts.
+
+16
+00:03:35,870 --> 00:03:39,070
+A fixed force and dwell keep every sample comparable.
+
+17
+00:03:50,870 --> 00:03:54,490
+The two diagonals of the square indent give the hardness number.
+
+18
+00:03:56,870 --> 00:04:01,330
+Ten indents, kept clear of each other and of the edges, give a mean and a spread.
+
+19
+00:04:09,670 --> 00:04:14,130
+On single tracks the lighter load keeps each indent inside the melt pool.
+
+20
+00:04:22,670 --> 00:04:27,570
+Tabor's rule gives only a rough yield strength until our tensile bars calibrate it.
+
+21
+00:04:42,570 --> 00:04:45,720
+Conductivity tracks the solute left in the matrix.
+
+22
+00:04:57,370 --> 00:05:02,120
+Conductivity drifts with temperature, so samples rest at room temperature first.
+
+23
+00:05:12,270 --> 00:05:14,810
+Two standards bracket the expected range.
+
+24
+00:05:20,370 --> 00:05:25,060
+At sixty kilohertz the eddy currents stay well inside a three millimetre coupon.
+
+25
+00:05:43,670 --> 00:05:47,930
+Three readings a face show the repeatability the SOP asks for.
+
+26
+00:05:49,070 --> 00:05:54,100
+Off temperature, the reading is corrected with the repository's own conductivity script.
+
+27
+00:06:00,470 --> 00:06:04,840
+Finding or buying a meter is the main open item for this measurement.
+
+28
+00:06:09,970 --> 00:06:14,680
+A few alloys calibrate the link between conductivity and thermal conductivity.
+
+29
+00:06:15,500 --> 00:06:18,490
+Graphite makes both faces absorb and emit alike.
+
+30
+00:06:23,100 --> 00:06:26,560
+The measurement itself is done by an accredited contract lab.
+
+31
+00:07:02,700 --> 00:07:06,800
+The time for the heat to cross the disc gives its thermal diffusivity.
+
+32
+00:07:08,700 --> 00:07:16,490
+Density from SOP 03 and heat capacity from SOP 01 turn diffusivity into conductivity.
+
+33
+00:07:17,300 --> 00:07:21,910
+A Smith-Palmer fit then links thermal conductivity to the eddy-current readings.
+
+34
+00:07:23,700 --> 00:07:30,700
+Every other coupon gets a thermal conductivity, an input to Thermo-Calc's additive manufacturing module.
+
+35
+00:07:38,200 --> 00:07:41,530
+Every condition now has a hardness and a conductivity.
+
+36
+00:07:42,600 --> 00:07:46,140
+The hardness peak arrives earlier as the temperature rises.
+
+37
+00:07:48,800 --> 00:07:53,730
+Peak times at three temperatures give the activation energy for precipitation.
+
+38
+00:07:55,000 --> 00:07:58,840
+Resistivity gives the fraction transformed, fitted with JMAK.
+
+39
+00:08:01,200 --> 00:08:05,470
+These are compared directly with TC-PRISMA for the measured composition.
+
+40
+00:08:07,400 --> 00:08:12,290
+Resistivity also tests Thermo-Calc's property model on the predicted phases.

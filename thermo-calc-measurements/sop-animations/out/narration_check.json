@@ -1,0 +1,979 @@
+{
+ "model": "base.en",
+ "lines": 181,
+ "mean_wer": 0.033,
+ "flagged": [
+  {
+   "text": "The STA records heat flow and mass at once, under flowing argon.",
+   "heard": "The STA records heat flow and mass at once, under flowing argon.",
+   "wer": 0.154
+  },
+  {
+   "text": "With an autosampler, three heating rates run unattended overnight.",
+   "heard": "With an auto sampler, three heating rates run unattended overnight.",
+   "wer": 0.222
+  },
+  {
+   "text": "Single tracks calibrate the heat source in Thermo-Calc's additive manufacturing module.",
+   "heard": "Single tracks calibrate the heat source in ThermaCalc's additive manufacturing module.",
+   "wer": 0.167
+  },
+  {
+   "text": "Top-view widths are a check on the sections later.",
+   "heard": "Top few wits are a check on the sections later.",
+   "wer": 0.2
+  },
+  {
+   "text": "Coarse paper reaches the plane.",
+   "heard": "Course paper reaches the plane.",
+   "wer": 0.2
+  },
+  {
+   "text": "Over-etching blurs the pool boundaries.",
+   "heard": "Overretching blurs the pool boundaries.",
+   "wer": 0.333
+  },
+  {
+   "text": "These cubes test two Thermo-Calc predictions: the alloy's density and the printability map. Each keeps its plate position.",
+   "heard": "These cubes test two thermocalc predictions, the alloys density and the printability map.  Each keeps its plate position.",
+   "wer": 0.158
+  },
+  {
+   "text": "Hardness is the quickest proxy for the strength Thermo-Calc predicts.",
+   "heard": "Hardness is the quickest proxy for the strength thermocalk predicts.",
+   "wer": 0.182
+  },
+  {
+   "text": "Resistivity gives the fraction transformed, fitted with JMAK.",
+   "heard": "Recistivity gives the fraction transformed, fitted with J-Mac.",
+   "wer": 0.333
+  },
+  {
+   "text": "Resistivity also tests Thermo-Calc's property model on the predicted phases.",
+   "heard": "Recistivity also tests Thermicalke's property model on the predicted phases.",
+   "wer": 0.273
+  },
+  {
+   "text": "Thermo-Calc and pycalphad results are only as good as the composition they are given, so the chemistry is measured first.",
+   "heard": "Thermicalk and PyCalphid results are only as good as the composition they are given,  so the chemistry is measured first.",
+   "wer": 0.182
+  },
+  {
+   "text": "Each hand-over is signed and timed in the run record.",
+   "heard": "Each handover is signed and timed in the run record.",
+   "wer": 0.182
+  },
+  {
+   "text": "The oxide reacts with the crucible's carbon, and the gases leave the melt.",
+   "heard": "The oxide reacts with the crucible's carbon, and the gases leave them out.",
+   "wer": 0.154
+  }
+ ],
+ "rows": [
+  {
+   "text": "Five draft procedures for measuring what Thermo-Calc calculates on our aluminium and copper alloys, step by step, on models of the real instruments. Every number on screen is a synthetic example.",
+   "heard": "Five draft procedures for measuring what thermicalk calculates on our aluminum and copper  alloys, step by step, on models of the real instruments.  Every number on screen is a synthetic example.",
+   "wer": 0.062
+  },
+  {
+   "text": "Each new instrument model was sized from its maker's published dimensions and fitted to frames of the real machine, and every frame was checked for collisions. None of these procedures has been run on our instruments yet.",
+   "heard": "Each new instrument model was sized from its makers' published dimensions and fitted  to frames of the real machine, and every frame was checked for collisions.  None of these procedures has been run on our instruments yet.",
+   "wer": 0.027
+  },
+  {
+   "text": "Every step for one sample happens on this bench, from the powder jar to the analyser.",
+   "heard": "Every step for one sample happens on the bench, from the powder jar to the analyzer.",
+   "wer": 0.125
+  },
+  {
+   "text": "Splitting gives a sub-sample that stands for the whole sieve cut, not only its top.",
+   "heard": "Splitting gives a subsample that stands for the whole sieve cut, not only its top.",
+   "wer": 0.125
+  },
+  {
+   "text": "The mass scales every heat-flow signal, so it is read to the microgram.",
+   "heard": "The mass scales every heat flow signal, so it is read to the microgram.",
+   "wer": 0.0
+  },
+  {
+   "text": "The record ties each result to its atomizer run and its storage.",
+   "heard": "The record ties each result to its atomizer run and its storage.",
+   "wer": 0.0
+  },
+  {
+   "text": "A solid chip of the same alloy shows whether the powder's oxide shell changes the result.",
+   "heard": "A solid chip of the same alloy shows whether the powder's oxide shell changes the result.",
+   "wer": 0.0
+  },
+  {
+   "text": "The STA records heat flow and mass at once, under flowing argon.",
+   "heard": "The STA records heat flow and mass at once, under flowing argon.",
+   "wer": 0.154
+  },
+  {
+   "text": "Alumina is used for every alloy, because molten aluminium attacks platinum.",
+   "heard": "Illumina is used for every alloy because molten aluminum attacks platinum.",
+   "wer": 0.091
+  },
+  {
+   "text": "The reference is an empty crucible with its lid.",
+   "heard": "The reference is an empty crucible with its lid.",
+   "wer": 0.0
+  },
+  {
+   "text": "Three pump and fill cycles clear the air, so the melt does not oxidise.",
+   "heard": "Three pump and fill cycles clear the air, so the melt does not oxidize.",
+   "wer": 0.071
+  },
+  {
+   "text": "Standards on both sides of the melting range keep the alloy inside the calibration.",
+   "heard": "Standards on both sides of the melting range keep the alloy inside the calibration.",
+   "wer": 0.0
+  },
+  {
+   "text": "Tau describes the sensor's lag, which smears the end of every melting peak.",
+   "heard": "Tau describes the sensor's lag, which smears the end of every melting peak.",
+   "wer": 0.0
+  },
+  {
+   "text": "A check on aluminium before each series shows the calibration still holds.",
+   "heard": "A check on aluminum before each series shows the calibration still holds.",
+   "wer": 0.0
+  },
+  {
+   "text": "The program heats, holds, cools and heats again, so one run gives two melting curves.",
+   "heard": "The program heats, holds, cools, and heats again, so one run gives two melting curves.",
+   "wer": 0.0
+  },
+  {
+   "text": "In the first heat the powder sinters, then melts into a single bead.",
+   "heard": "In the first heat the powder centers, then melts into a single bead.",
+   "wer": 0.077
+  },
+  {
+   "text": "Cooling shows undercooling before the melt freezes, so it is not used for the liquidus.",
+   "heard": "Cooling shows under cooling before the melt freezes, so it is not used for the liquidus.",
+   "wer": 0.133
+  },
+  {
+   "text": "The second heat melts the solidified bead, which is closer to a Scheil path.",
+   "heard": "The second heat melts the solidified bead, which is closer to a shale path.",
+   "wer": 0.071
+  },
+  {
+   "text": "Onsets shift with heating rate, so they are extrapolated to zero rate.",
+   "heard": "Onsets shift with heating rate, so they are extrapolated to zero rate.",
+   "wer": 0.0
+  },
+  {
+   "text": "The daily baseline removes the instrument's own curvature from each signal.",
+   "heard": "The daily baseline removes the instrument's own curvature from each signal.",
+   "wer": 0.0
+  },
+  {
+   "text": "With an autosampler, three heating rates run unattended overnight.",
+   "heard": "With an auto sampler, three heating rates run unattended overnight.",
+   "wer": 0.222
+  },
+  {
+   "text": "Losing mass in the run would mean oxidation, or magnesium or zinc boiling off.",
+   "heard": "Losing mass in the run would mean oxidation, or magnesium or zinc boiling off.",
+   "wer": 0.0
+  },
+  {
+   "text": "The bead is kept, because its phases show which solid formed first.",
+   "heard": "The bead is kept because its phases show which solid formed first.",
+   "wer": 0.0
+  },
+  {
+   "text": "The analysis corrects the sensor lag, then reads the solidus and liquidus off the peak.",
+   "heard": "The analysis corrects the sensor lag, then reads the solidus and liquidus off the peak.",
+   "wer": 0.0
+  },
+  {
+   "text": "Fraction solid is compared, point by point, with the Scheil model.",
+   "heard": "Fraction solid is compared, point by point, with the shale model.",
+   "wer": 0.091
+  },
+  {
+   "text": "The model uses the measured composition, since small shifts move the liquidus.",
+   "heard": "The model uses the measured composition, since small shifts move the liquidus.",
+   "wer": 0.0
+  },
+  {
+   "text": "An earlier onset on the first heat means segregated powder melting early.",
+   "heard": "An earlier onset on the first heat means segregated powder melting early.",
+   "wer": 0.0
+  },
+  {
+   "text": "A run counts only when the standard, the replicates and the mass check all pass.",
+   "heard": "A run counts only when the standard.  The replicates and the mass check all pass.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each accepted liquidus and solidus becomes a phase-boundary point for fitting CALPHAD models.",
+   "heard": "Each accepted liquidus and solidus becomes a phase boundary point for fitting calphid models.",
+   "wer": 0.071
+  },
+  {
+   "text": "These questions stay open until the procedure is tried on a real instrument.",
+   "heard": "These questions stay open until the procedure is tried on a real instrument.",
+   "wer": 0.0
+  },
+  {
+   "text": "Single tracks calibrate the heat source in Thermo-Calc's additive manufacturing module.",
+   "heard": "Single tracks calibrate the heat source in ThermaCalc's additive manufacturing module.",
+   "wer": 0.167
+  },
+  {
+   "text": "Each track is a single pass of the laser; its cross-section later gives the melt-pool width and depth.",
+   "heard": "Each track is a single pass of the laser.  Its cross-section later gives the melt pool width and depth.",
+   "wer": 0.0
+  },
+  {
+   "text": "With powder on the plate, the laser couples in more energy, as in printing.",
+   "heard": "With powder on the plate, the laser couples in more energy as in printing.",
+   "wer": 0.0
+  },
+  {
+   "text": "Two control settings repeat in every row, so any drift across the plate shows up.",
+   "heard": "Two control settings repeat in every row, so any drift across the plate shows up.",
+   "wer": 0.0
+  },
+  {
+   "text": "Both kinds are made for every alloy and every substrate.",
+   "heard": "Both kinds are made for every alloy and every substrate.",
+   "wer": 0.0
+  },
+  {
+   "text": "Top views come first, because cutting destroys the track's surface.",
+   "heard": "Top views come first because cutting destroys the track's surface.",
+   "wer": 0.0
+  },
+  {
+   "text": "Balling or a broken bead marks a track that the steady-state model cannot fit.",
+   "heard": "Balling or a broken bead marks a track that the steady state model cannot fit.",
+   "wer": 0.0
+  },
+  {
+   "text": "Top-view widths are a check on the sections later.",
+   "heard": "Top few wits are a check on the sections later.",
+   "wer": 0.2
+  },
+  {
+   "text": "Mid-length is where each track has reached a steady state.",
+   "heard": "Mid-length is where each track has reached a steady state.",
+   "wer": 0.0
+  },
+  {
+   "text": "A slow diamond blade leaves little damage.",
+   "heard": "A slow diamond blade leaves little damage.",
+   "wer": 0.0
+  },
+  {
+   "text": "The cut stops just short of the plane; grinding takes off the sawn surface.",
+   "heard": "The cut stops just short of the plane.  Grinding takes off the sawing surface.",
+   "wer": 0.071
+  },
+  {
+   "text": "Conductive compound suits the SEM as well.",
+   "heard": "Conductive compound suits the SEM as well.",
+   "wer": 0.0
+  },
+  {
+   "text": "Heat and pressure cure the compound around the pieces without gaps at their edges.",
+   "heard": "Heat and pressure cure the compound around the pieces without gaps at their edges.",
+   "wer": 0.0
+  },
+  {
+   "text": "Six mounts are ground and polished together.",
+   "heard": "Six mounts are ground and polished together.",
+   "wer": 0.0
+  },
+  {
+   "text": "Coarse paper reaches the plane.",
+   "heard": "Course paper reaches the plane.",
+   "wer": 0.2
+  },
+  {
+   "text": "Rinsing stops grit carry-over.",
+   "heard": "Rinsing stops grit carry over.",
+   "wer": 0.0
+  },
+  {
+   "text": "Silica gives aluminium its final polish.",
+   "heard": "Silica gives aluminum its final polish.",
+   "wer": 0.0
+  },
+  {
+   "text": "Scratches left now would show after etching.",
+   "heard": "Scratch's left now would show after etching.",
+   "wer": 0.143
+  },
+  {
+   "text": "The etch shows each melt pool's boundary.",
+   "heard": "The etch shows each melt pool's boundary.",
+   "wer": 0.0
+  },
+  {
+   "text": "Hydrofluoric acid burns can be deep and delayed.",
+   "heard": "Hydrofluoric acid burns can be deep and delayed.",
+   "wer": 0.0
+  },
+  {
+   "text": "The gel binds fluoride that reaches skin.",
+   "heard": "The gel binds fluoride that reaches skin.",
+   "wer": 0.0
+  },
+  {
+   "text": "Over-etching blurs the pool boundaries.",
+   "heard": "Overretching blurs the pool boundaries.",
+   "wer": 0.333
+  },
+  {
+   "text": "Copper alloys need a different etchant, without HF.",
+   "heard": "Copper alloys need a different etchant, without HF.",
+   "wer": 0.0
+  },
+  {
+   "text": "One magnification gives every image the same scale.",
+   "heard": "One magnification gives every image the same scale.",
+   "wer": 0.0
+  },
+  {
+   "text": "Width and depth are measured from the original surface, where the laser struck.",
+   "heard": "Width and depth are measured from the original surface, where the laser struck.",
+   "wer": 0.0
+  },
+  {
+   "text": "The SEM resolves the smallest pools better.",
+   "heard": "The SEM resolves the smallest pools better.",
+   "wer": 0.0
+  },
+  {
+   "text": "A second plane shows how much a track varies along its length.",
+   "heard": "A second plane shows how much a track varies along its length.",
+   "wer": 0.0
+  },
+  {
+   "text": "These are the M2 plan's estimates; our own times will replace them.",
+   "heard": "These are the M2 plans estimates. Our own times will replace them.",
+   "wer": 0.077
+  },
+  {
+   "text": "The fit uses properties measured in our other procedures.",
+   "heard": "The FIT uses properties measured in our other procedures.",
+   "wer": 0.0
+  },
+  {
+   "text": "Keyhole tracks would bias the fitted absorptivity upward, so they are left out.",
+   "heard": "Keyhole tracks would bias the fitted absorptivity upward, so they are left out.",
+   "wer": 0.0
+  },
+  {
+   "text": "Absorptivity rising with energy input is the sign of a deepening vapour depression.",
+   "heard": "Absorptivity rising with energy input is the sign of a deepening vapor depression.",
+   "wer": 0.077
+  },
+  {
+   "text": "The keyhole number combines power, speed, beam size and material into one scale.",
+   "heard": "The keyhole number combines power, speed, beam size, and material into one scale.",
+   "wer": 0.0
+  },
+  {
+   "text": "The bias shows how far the module's default heat source is off.",
+   "heard": "The bias shows how far the module's default heat source is off.",
+   "wer": 0.0
+  },
+  {
+   "text": "Dropping one track at a time shows whether any one track drives the fit.",
+   "heard": "Dropping one track at a time shows whether any one track drives the fit.",
+   "wer": 0.0
+  },
+  {
+   "text": "Still open: which machine prints first, and the module's grid export.",
+   "heard": "Still open, which machine prints first and the module's grid export.",
+   "wer": 0.0
+  },
+  {
+   "text": "These cubes test two Thermo-Calc predictions: the alloy's density and the printability map. Each keeps its plate position.",
+   "heard": "These cubes test two thermocalc predictions, the alloys density and the printability map.  Each keeps its plate position.",
+   "wer": 0.158
+  },
+  {
+   "text": "The cubes come off the plate on the low-speed saw from SOP 02, cut just above the supports, and go into a tray in plate order.",
+   "heard": "The cubes come off the plate on the low speed saw from SOP02,  cut just above the supports, and go into a tray in plate order.",
+   "wer": 0.0
+  },
+  {
+   "text": "Support stubs add mass that is not part of the printed cube, so they are ground off on silicon carbide paper first.",
+   "heard": "Support stubs add mass that is not part of the printed cube, so they are ground off on  silicon carbide paper first.",
+   "wer": 0.0
+  },
+  {
+   "text": "Five minutes in ethanol in the ultrasonic bath clears loose powder and oil, which would hold air bubbles under water and lower the measured density.",
+   "heard": "Five minutes in ethanol in the ultrasonic bath clears loose powder and oil, which would hold air bubbles under water and lower the measured density.",
+   "wer": 0.0
+  },
+  {
+   "text": "The tank water comes up to the level of the ethanol in the beaker, so the ultrasound reaches the cubes.",
+   "heard": "The tank water comes up to the level of the ethanol in the beaker, so the ultrasound reaches the cubes.",
+   "wer": 0.0
+  },
+  {
+   "text": "Then the cubes are tipped into an aluminium dish and the ethanol is poured off.",
+   "heard": "Then the cubes are tipped into an aluminum dish and the ethanol is poured off.",
+   "wer": 0.0
+  },
+  {
+   "text": "Thirty minutes at 60 degrees C drives off the last of the ethanol, so only the metal is weighed.",
+   "heard": "30 minutes at 60 degrees C drives off the last of the ethanol, so only the metal is weighed.",
+   "wer": 0.0
+  },
+  {
+   "text": "A wrought 6063 cube of the same size is measured with every batch, as a check on the method.",
+   "heard": "A rot 6,063 cube of the same size is measured with every batch as a check on the method.",
+   "wer": 0.043
+  },
+  {
+   "text": "A five millimetre cube weighs about a third of a gram, so the balance reads to a hundredth of a milligram.",
+   "heard": "A 5mm cube weighs about a third of a gram, so the balance reads to a hundredth of a milligram.",
+   "wer": 0.048
+  },
+  {
+   "text": "The beaker of water stands on its own support, so only the bracket, the holder and the cube hang on the weighing cell.",
+   "heard": "The beaker of water stands on its own support, so only the bracket, the holder and the cube  hang on the weighing cell.",
+   "wer": 0.0
+  },
+  {
+   "text": "A drop of wetting agent lowers the surface tension, so the water wets the cube and the wires instead of clinging to them.",
+   "heard": "A drop of wetting agent lowers the surface tension, so the water wets the cube and the  wires instead of clinging to them.",
+   "wer": 0.0
+  },
+  {
+   "text": "The water's density follows from its temperature, so a tenth of a degree matters at this precision.",
+   "heard": "The water's density follows from its temperature, so a tenth of a degree matters at this precision.",
+   "wer": 0.0
+  },
+  {
+   "text": "The beaker is filled through the top door until at least a centimetre of water will cover the sample.",
+   "heard": "The beaker is filled through the top door, until at least a centimeter of water will  cover the sample.",
+   "wer": 0.053
+  },
+  {
+   "text": "Bubbles on the basket or the cube add buoyancy and make the part look less dense, so they are brushed off before every reading.",
+   "heard": "Bubbles on the basket or the cube ad buoyancy and make the part look less dense, so they  are brushed off before every reading.",
+   "wer": 0.042
+  },
+  {
+   "text": "With the basket immersed, the balance is tared to zero.",
+   "heard": "With the basket immersed, the balance is adhered to zero.",
+   "wer": 0.1
+  },
+  {
+   "text": "The cube is weighed in air on the bracket's small pan, three times, lifted off between readings.",
+   "heard": "The cube is weighed in air on the bracket's small pan.  Three times, lift it off between readings.",
+   "wer": 0.118
+  },
+  {
+   "text": "Then it goes into the immersed basket, under at least a centimetre of water, without touching the beaker.",
+   "heard": "Then it goes into the immersed basket, under at least a centimeter of water, without touching  the beaker.",
+   "wer": 0.056
+  },
+  {
+   "text": "Any bubble on the cube is brushed away before the reading.",
+   "heard": "Any bubble on the cube is brushed away before the reading.",
+   "wer": 0.0
+  },
+  {
+   "text": "Three readings in water, as in air.",
+   "heard": "three readings in water as in air.",
+   "wer": 0.0
+  },
+  {
+   "text": "The script turns the two masses and the water temperature into a relative density.",
+   "heard": "The script turns the two masses and the water temperature into a relative density.",
+   "wer": 0.0
+  },
+  {
+   "text": "Readings to a tenth of a milligram leave a five millimetre cube about a tenth of a percent uncertain, as much as a good part's porosity.",
+   "heard": "Readings to a tenth of a milligram leave a five millimeter cube about a tenth of a percent uncertain,  as much as a good part's porosity.",
+   "wer": 0.038
+  },
+  {
+   "text": "The reference density is best measured on the same powder in a helium pycnometer; otherwise Thermo-Calc's density for the measured composition stands in.",
+   "heard": "The reference density is best measured  on the same powder in a helium picnometer.  Otherwise, therma-calx density  for the measured composition stands in.",
+   "wer": 0.125
+  },
+  {
+   "text": "It passes when the reference reads at least 99.9 percent and repeats agree.",
+   "heard": "It passes when the reference reads at least 99.9% and repeats agree.",
+   "wer": 0.0
+  },
+  {
+   "text": "One cube per condition is cut along the build direction, so the section shows the melt tracks and any cracks that follow them.",
+   "heard": "One cube per condition is cut along the build direction,  so the section shows the melt tracks  and any cracks that follow them.",
+   "wer": 0.0
+  },
+  {
+   "text": "It is mounted and polished as in SOP 02 but left unetched, so the pores stay dark against bright metal.",
+   "heard": "It is mounted and polished as an SOP02, but left unetched, so the pores stay dark against  bright metal.",
+   "wer": 0.05
+  },
+  {
+   "text": "Overlapping images at fifty to one hundred times are stitched to cover the whole face, not just a chosen field.",
+   "heard": "Overlapping images at 50 to 100 times are stitched to cover the whole face, not just a chosen field.",
+   "wer": 0.0
+  },
+  {
+   "text": "Otsu's threshold separates pores from metal, and their area fraction estimates the volume fraction.",
+   "heard": "Otsu's threshold separates pores from metal, and their area fraction estimates the volume  fraction.",
+   "wer": 0.0
+  },
+  {
+   "text": "Round pores point to gas or keyholing; irregular ones along track boundaries point to lack of fusion.",
+   "heard": "Round pours point to gas or keyholing.  Irregular ones along track boundaries point to lack of fusion.",
+   "wer": 0.059
+  },
+  {
+   "text": "Crack density counts only cracks along grain boundaries in the build direction, the hot-cracking signature.",
+   "heard": "Crack density counts only cracks along grain boundaries in the build direction.  The hot cracking signature.",
+   "wer": 0.0
+  },
+  {
+   "text": "The two porosities should agree within their uncertainties; if not, look for open pores or trapped bubbles.",
+   "heard": "The two porosities should agree within their uncertainties.  If not, look for open pores or trapped bubbles.",
+   "wer": 0.0
+  },
+  {
+   "text": "Pores open to the surface fill with water and count as metal, so Archimedes reads high. If sections show them, coat the cube or impregnate it with oil.",
+   "heard": "Pores open to the surface fill with water and count as metal, so Archimedes reads high.  If sections show them, coat the cube or impregnate it with oil.",
+   "wer": 0.0
+  },
+  {
+   "text": "With the single tracks, the cubes give a measured printability map to check against Thermo-Calc's: tracks set the keyhole and balling limits, cubes lack of fusion, and crack density hot cracking.",
+   "heard": "With the single tracks, the cubes give a measured printability map to check against thermocals.  Tracks set the keyhole and balling limits, cubes lack a fusion, and crack density hot  cracking.",
+   "wer": 0.094
+  },
+  {
+   "text": "Two fast screens test Thermo-Calc's strength, resistivity and precipitation predictions on every candidate.",
+   "heard": "Two fast screens test, Therma-Calc strength,  resistivity and precipitation predictions  on every candidate.",
+   "wer": 0.143
+  },
+  {
+   "text": "Hardness uses the polished sections from SOP 03.",
+   "heard": "Hardness uses the polished sections from SOP03.",
+   "wer": 0.0
+  },
+  {
+   "text": "Coupons from a single row share one build history.",
+   "heard": "coupons from a single row share one build history.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each condition is one point on the precipitation curve that TC-PRISMA predicts.",
+   "heard": "Each condition is one point on the precipitation curve that TC Prisma predicts.",
+   "wer": 0.0
+  },
+  {
+   "text": "Reference alloys with known tempers check the whole procedure.",
+   "heard": "Reference alloys with known tempers, check the whole procedure.",
+   "wer": 0.0
+  },
+  {
+   "text": "One furnace runs the whole series, one temperature at a time.",
+   "heard": "One furnace runs the whole series, one temperature at a time.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each boat carries every alloy, so one pick ends a time point.",
+   "heard": "Each boat carries every alloy, so one pick ends a time point.",
+   "wer": 0.0
+  },
+  {
+   "text": "The furnace is preheated empty, so every batch starts at a stable temperature.",
+   "heard": "The furnace is preheated empty, so every batch starts at a stable temperature.",
+   "wer": 0.0
+  },
+  {
+   "text": "The clock starts once the check thermocouple recovers.",
+   "heard": "The clock starts once the check thermocouple recovers.",
+   "wer": 0.0
+  },
+  {
+   "text": "The quench freezes each time point.",
+   "heard": "The quench freezes each time point.",
+   "wer": 0.0
+  },
+  {
+   "text": "The later boats come out the same way, at 4, 16 and 64 hours.",
+   "heard": "The later boats come out the same way, at 4, 16, and 64 hours.",
+   "wer": 0.0
+  },
+  {
+   "text": "Every coupon then goes to hardness and conductivity, labelled by its condition.",
+   "heard": "Every coupon then goes to hardness and conductivity, labeled by its condition.",
+   "wer": 0.083
+  },
+  {
+   "text": "The 350 and 400 \u00b0C batches repeat the same steps with fresh boats.",
+   "heard": "The 350 and 400 degrees sea batches repeat the same steps with fresh boats.",
+   "wer": 0.056
+  },
+  {
+   "text": "At 64 hours a batch, each temperature ties up the furnace for about three days.",
+   "heard": "At 64 hours a batch, each temperature ties up the furnace for about three days.",
+   "wer": 0.0
+  },
+  {
+   "text": "Hardness is the quickest proxy for the strength Thermo-Calc predicts.",
+   "heard": "Hardness is the quickest proxy for the strength thermocalk predicts.",
+   "wer": 0.182
+  },
+  {
+   "text": "A fixed force and dwell keep every sample comparable.",
+   "heard": "A fixed force and dwell keep every sample comparable.",
+   "wer": 0.0
+  },
+  {
+   "text": "The two diagonals of the square indent give the hardness number.",
+   "heard": "The two diagonals of the square indent give the hardness number.",
+   "wer": 0.0
+  },
+  {
+   "text": "Ten indents, kept clear of each other and of the edges, give a mean and a spread.",
+   "heard": "Ten in-dense, kept clear of each other and of the edges, give a mean and a spread.",
+   "wer": 0.118
+  },
+  {
+   "text": "On single tracks the lighter load keeps each indent inside the melt pool.",
+   "heard": "On single tracks, the lighter load keeps each indent inside the melt pool.",
+   "wer": 0.0
+  },
+  {
+   "text": "Tabor's rule gives only a rough yield strength until our tensile bars calibrate it.",
+   "heard": "Tabber's rule gives only a rough yield strength until our tensile bars calibrate it.",
+   "wer": 0.071
+  },
+  {
+   "text": "Conductivity tracks the solute left in the matrix.",
+   "heard": "Conductivity tracks the solute left in the matrix.",
+   "wer": 0.0
+  },
+  {
+   "text": "Conductivity drifts with temperature, so samples rest at room temperature first.",
+   "heard": "Conductivity drifts with temperature, so samples rest at room temperature first.",
+   "wer": 0.0
+  },
+  {
+   "text": "Two standards bracket the expected range.",
+   "heard": "Two standards bracket the expected range.",
+   "wer": 0.0
+  },
+  {
+   "text": "At sixty kilohertz the eddy currents stay well inside a three millimetre coupon.",
+   "heard": "At 60 kilohertz, the eddy currents stay well inside a 3 millimeter coupon.",
+   "wer": 0.077
+  },
+  {
+   "text": "Three readings a face show the repeatability the SOP asks for.",
+   "heard": "Three readings, a face, show the repeatability the SOP asks for.",
+   "wer": 0.0
+  },
+  {
+   "text": "Off temperature, the reading is corrected with the repository's own conductivity script.",
+   "heard": "Off-temperature, the reading is corrected with the repository's own connectivity script.",
+   "wer": 0.083
+  },
+  {
+   "text": "Finding or buying a meter is the main open item for this measurement.",
+   "heard": "Finding or buying a meter is the main open item for this measurement.",
+   "wer": 0.0
+  },
+  {
+   "text": "A few alloys calibrate the link between conductivity and thermal conductivity.",
+   "heard": "A few alloys calibrate the link between conductivity and thermal conductivity.",
+   "wer": 0.0
+  },
+  {
+   "text": "Graphite makes both faces absorb and emit alike.",
+   "heard": "Graphite makes both faces absorb and emit alike.",
+   "wer": 0.0
+  },
+  {
+   "text": "The measurement itself is done by an accredited contract lab.",
+   "heard": "The measurement itself is done by an accredited contract lab.",
+   "wer": 0.0
+  },
+  {
+   "text": "The time for the heat to cross the disc gives its thermal diffusivity.",
+   "heard": "The time for the heat to cross the disc gives its thermal diffusivity.",
+   "wer": 0.0
+  },
+  {
+   "text": "Density from SOP 03 and heat capacity from SOP 01 turn diffusivity into conductivity.",
+   "heard": "Density from SOP03 and heat capacity from SOP01 turned diffusivity into conductivity.",
+   "wer": 0.071
+  },
+  {
+   "text": "A Smith-Palmer fit then links thermal conductivity to the eddy-current readings.",
+   "heard": "A Smith Palmer Fit then links thermal conductivity to the eddy current readings.",
+   "wer": 0.0
+  },
+  {
+   "text": "Every other coupon gets a thermal conductivity, an input to Thermo-Calc's additive manufacturing module.",
+   "heard": "Every other coupon gets a thermal conductivity, an input to Therma Calc's additive manufacturing  module.  //",
+   "wer": 0.067
+  },
+  {
+   "text": "Every condition now has a hardness and a conductivity.",
+   "heard": "Every condition now has a hardness and a conductivity.",
+   "wer": 0.0
+  },
+  {
+   "text": "The hardness peak arrives earlier as the temperature rises.",
+   "heard": "The hardness peak arrives earlier as the temperature rises.",
+   "wer": 0.0
+  },
+  {
+   "text": "Peak times at three temperatures give the activation energy for precipitation.",
+   "heard": "Peak times at three temperatures give the activation energy for precipitation.",
+   "wer": 0.0
+  },
+  {
+   "text": "Resistivity gives the fraction transformed, fitted with JMAK.",
+   "heard": "Recistivity gives the fraction transformed, fitted with J-Mac.",
+   "wer": 0.333
+  },
+  {
+   "text": "These are compared directly with TC-PRISMA for the measured composition.",
+   "heard": "These are compared directly with T-C Prisma for the measured composition.",
+   "wer": 0.0
+  },
+  {
+   "text": "Resistivity also tests Thermo-Calc's property model on the predicted phases.",
+   "heard": "Recistivity also tests Thermicalke's property model on the predicted phases.",
+   "wer": 0.273
+  },
+  {
+   "text": "Thermo-Calc and pycalphad results are only as good as the composition they are given, so the chemistry is measured first.",
+   "heard": "Thermicalk and PyCalphid results are only as good as the composition they are given,  so the chemistry is measured first.",
+   "wer": 0.182
+  },
+  {
+   "text": "A few tenths of a percent is below what EDS can resolve.",
+   "heard": "A few tenths of a percent is below what EDS can resolve.",
+   "wer": 0.0
+  },
+  {
+   "text": "Powder against print shows how much magnesium the laser boils off, and oxygen shows how much oxide the powder carries.",
+   "heard": "Powder against print shows how much magnesium the laser boils off, and oxygen shows how  much oxide the powder carries.",
+   "wer": 0.0
+  },
+  {
+   "text": "The samples go out early, before the other measurements.",
+   "heard": "The samples go out early before the other measurements.",
+   "wer": 0.0
+  },
+  {
+   "text": "Five kinds of sample go to the lab, each with its own mass and measurement.",
+   "heard": "Five kinds of sample go to the lab, each with its own mass and measurement.",
+   "wer": 0.0
+  },
+  {
+   "text": "A riffle splitter divides the powder without bias, so the small portion sent out stands for the whole sieve cut.",
+   "heard": "A riffle splitter divides the powder without bias, so the small portion sent out stands  for the whole sieve cut.",
+   "wer": 0.0
+  },
+  {
+   "text": "Two to five grams is enough for the lab to digest the powder and repeat the analysis.",
+   "heard": "2 to 5 grams is enough for the lab to digest the powder and repeat the analysis.",
+   "wer": 0.0
+  },
+  {
+   "text": "A new vial and a clean spatula keep iron and silicon from other samples out of the result.",
+   "heard": "A new vial and a clean spatula keep iron and silicon from other samples out of the result.",
+   "wer": 0.0
+  },
+  {
+   "text": "Oxygen and hydrogen keep rising in air, so this portion is sealed under argon within two days of atomizing.",
+   "heard": "Oxygen and hydrogen keep rising in air, so this portion is sealed under argon within two  days of atomizing.",
+   "wer": 0.0
+  },
+  {
+   "text": "The impulse sealer closes the bag before air can reach the powder again.",
+   "heard": "The impulse sealer closes the bag before air can reach the powder again.",
+   "wer": 0.0
+  },
+  {
+   "text": "The label records when it was sealed, so the lab's result can be tied to the powder's age.",
+   "heard": "The label records when it was sealed, so the lab's result can be tied to the powder's age.",
+   "wer": 0.0
+  },
+  {
+   "text": "Chips from a printed cube show how much of each volatile element the laser removed; dry cutting keeps oil out.",
+   "heard": "Chips from a printed cube show how much of each volatile element the laser removed.  Dry cutting keeps oil out.",
+   "wer": 0.0
+  },
+  {
+   "text": "The feedstock closes the mass balance from the bar, through the atomizer, to the powder.",
+   "heard": "The feedstock closes the mass balance from the bar through the atomizer to the powder.",
+   "wer": 0.0
+  },
+  {
+   "text": "A reference material of known composition, under its own sample ID, checks the lab's accuracy.",
+   "heard": "A reference material of known composition, under its own sample ID, checks the lab's accuracy.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each sample travels in a new container.",
+   "heard": "Each sample travels in a new container.",
+   "wer": 0.0
+  },
+  {
+   "text": "Paper sheds fibres and lets air in, so only plastic or stainless tools and sealed containers touch the samples.",
+   "heard": "paper sheds fibers and lets air in.  So only plastic or stainless tools  and sealed containers touch the samples.",
+   "wer": 0.053
+  },
+  {
+   "text": "The label carries everything needed to match a result to its run.",
+   "heard": "The label carries, everything needed to match a result to its run.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each hand-over is signed and timed in the run record.",
+   "heard": "Each handover is signed and timed in the run record.",
+   "wer": 0.182
+  },
+  {
+   "text": "The lab cannot tell the duplicate apart, so the pair shows its real repeatability.",
+   "heard": "The lab cannot tell the duplicate apart, so the pair shows its real repeatability.",
+   "wer": 0.0
+  },
+  {
+   "text": "Without hydrofluoric acid or a fusion, silicon can be lost, so ask how the lab digests.",
+   "heard": "Without hydrofluoric acid or effusion, silicon can be lost, so ask how the lab digests.",
+   "wer": 0.125
+  },
+  {
+   "text": "Foam keeps the vials upright and apart on the way to the lab.",
+   "heard": "Foam keeps the vials upright and apart on the way to the lab.",
+   "wer": 0.0
+  },
+  {
+   "text": "The lab follows its own validated method; the steps shown are typical for aluminium alloys.",
+   "heard": "The lab follows its own validated method.  The steps shown are typical for aluminum alloys.",
+   "wer": 0.0
+  },
+  {
+   "text": "Hydrofluoric acid, or a fusion, keeps silicon in solution, where it can be measured.",
+   "heard": "Hydrofluoric acid or a fusion keeps silicon in solution where it can be measured.",
+   "wer": 0.0
+  },
+  {
+   "text": "Sealed vessels reach a higher temperature than open beakers, and lose nothing.",
+   "heard": "Sealed vessels reach a higher temperature than open beakers and lose nothing.",
+   "wer": 0.0
+  },
+  {
+   "text": "A known final volume converts the reading to weight percent.",
+   "heard": "A known final volume converts the reading to weight percent.",
+   "wer": 0.0
+  },
+  {
+   "text": "Blanks, standards and the reference material run in the same sequence as the samples.",
+   "heard": "Blanks, standards, and the reference material run in the same sequence as the samples.",
+   "wer": 0.0
+  },
+  {
+   "text": "Only the finest droplets reach the plasma, which keeps the signal steady.",
+   "heard": "Only the finest droplets reach the plasma, which keeps the signal steady.",
+   "wer": 0.0
+  },
+  {
+   "text": "In the plasma each element emits light at its own wavelengths; the axial view sees more of it, for trace levels.",
+   "heard": "In the plasma, each element emits light at its own wavelengths.  The axial view sees more of it for trace levels.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each line's intensity is compared with standards of known concentration.",
+   "heard": "Each line's intensity is compared with standards of known concentration.  //",
+   "wer": 0.0
+  },
+  {
+   "text": "The reference material's recovery tells how far to trust the numbers.",
+   "heard": "The reference material's recovery tells how far to trust the numbers.",
+   "wer": 0.0
+  },
+  {
+   "text": "Oxygen, nitrogen and hydrogen are measured by melting the sample and analysing the gas it releases.",
+   "heard": "Oxygen, nitrogen and hydrogen are measured by melting the sample and analyzing the gas it  releases.",
+   "wer": 0.062
+  },
+  {
+   "text": "A new graphite crucible is used for every run; its carbon turns the sample's oxygen into carbon monoxide.",
+   "heard": "A new graphite crucible is used for every run.  Its carbon turns the sample's oxygen into carbon monoxide.",
+   "wer": 0.0
+  },
+  {
+   "text": "Heating it empty first drives off the crucible's own gases.",
+   "heard": "Heating at empty first drives off the crucible's own gases.",
+   "wer": 0.1
+  },
+  {
+   "text": "The capsule waits in the loading head, purged of air, until the crucible is ready.",
+   "heard": "The capsule waits in the loading head, purged of air, until the crucible is ready.",
+   "wer": 0.0
+  },
+  {
+   "text": "The oxide reacts with the crucible's carbon, and the gases leave the melt.",
+   "heard": "The oxide reacts with the crucible's carbon, and the gases leave them out.",
+   "wer": 0.154
+  },
+  {
+   "text": "Infrared cells measure the carbon oxides and water; a thermal conductivity cell measures nitrogen.",
+   "heard": "Infrared cells measure the carbon oxides and water.  A thermal conductivity cell measures nitrogen.",
+   "wer": 0.0
+  },
+  {
+   "text": "Each result is blank-corrected, and checked against a reference of known oxygen.",
+   "heard": "Each result is blank corrected and checked against a reference of known oxygen.",
+   "wer": 0.0
+  },
+  {
+   "text": "Both compositions are kept, so every calculation can be traced to the numbers it used.",
+   "heard": "Both compositions are kept, so every calculation can be traced to the numbers it used.",
+   "wer": 0.0
+  },
+  {
+   "text": "A few tenths of a percent of magnesium moves the liquidus and the Scheil path.",
+   "heard": "A few tenths of a percent of magnesium moves the liquidus and the shale path.",
+   "wer": 0.067
+  },
+  {
+   "text": "The measured loss of each volatile element tests the AM Module's evaporation prediction directly.",
+   "heard": "The measured loss of each volatile element tests the AM module's evaporation prediction  directly.",
+   "wer": 0.0
+  },
+  {
+   "text": "Finer powder has more surface, so it carries more oxide skin for the same thickness.",
+   "heard": "Finer powder has more surface, so it carries more oxide skin for the same thickness.",
+   "wer": 0.0
+  },
+  {
+   "text": "Oxygen well above that estimate points to oxide from the melt.",
+   "heard": "Oxygen well above that estimate points to oxide from the melt.",
+   "wer": 0.0
+  },
+  {
+   "text": "Whether a campus lab can digest silicon-bearing aluminium decides where the samples go.",
+   "heard": "Whether a campus lab can digest silicon-bearing aluminum decides where the samples go.",
+   "wer": 0.0
+  },
+  {
+   "text": "Faster methods must first match ICP-OES on several alloys.",
+   "heard": "Faster methods must first match ICP-OES on several alloys.",
+   "wer": 0.0
+  }
+ ]
+}

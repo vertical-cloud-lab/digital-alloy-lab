@@ -1,0 +1,1227 @@
+{
+ "name": "sop04",
+ "fps": 30,
+ "n_frames": 14979,
+ "chapters": [
+  "sop04_c1",
+  "sop04_c2",
+  "sop04_c3",
+  "sop04_c4",
+  "sop04_c5",
+  "sop04_c6"
+ ],
+ "substeps": [
+  {
+   "label": "Checks",
+   "caption": "SOP 04 · Hardness and eddy-current conductivity, as-built and aged",
+   "start_frame": 0,
+   "end_frame": 179,
+   "card": true,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Samples for SOP 04",
+   "start_frame": 180,
+   "end_frame": 287,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Hardness: the polished XZ sections from SOP 03 | 38 mm conductive mounts, build direction up the face",
+   "start_frame": 288,
+   "end_frame": 431,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Conductivity: flat coupons, at least 10 x 10 mm, 2 mm thick",
+   "start_frame": 432,
+   "end_frame": 539,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Cut from one cube row, so the build history is shared | three 3 mm coupons per 10 mm cube",
+   "start_frame": 540,
+   "end_frame": 683,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "A 5 mm cube is too small for most probes | a small probe head, or a four-point probe",
+   "start_frame": 684,
+   "end_frame": 827,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Aging matrix: as-built, 300, 350 and 400 °C | 0.25, 1, 4, 16, 64 h, water quench: 16 conditions",
+   "start_frame": 828,
+   "end_frame": 1007,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Sc/Zr/Er alloys: add 250 °C",
+   "start_frame": 1008,
+   "end_frame": 1139,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Reference",
+   "caption": "References through the same matrix | wrought 6063-T5/T6, printed AlSi10Mg, Scalmalloy-type",
+   "start_frame": 1140,
+   "end_frame": 1301,
+   "chapter": "sop04_c1"
+  },
+  {
+   "label": "Aging",
+   "caption": "The aging station: furnace, water bath, rack, tongs | Nabertherm NAT 15/65: 470 x 790 x 460 mm, to 650 °C, ±5 °C",
+   "start_frame": 1302,
+   "end_frame": 1451,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Samples",
+   "caption": "16 conditions per alloy: as-built, then 3 temperatures x 5 times",
+   "start_frame": 1452,
+   "end_frame": 1613,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Samples",
+   "caption": "The rack: five boats, one per time | each boat: candidate, AlSi10Mg, 6063, Scalmalloy-type",
+   "start_frame": 1614,
+   "end_frame": 1799,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Batch 1: set the furnace to 300 °C",
+   "start_frame": 1800,
+   "end_frame": 1910,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Batch 1: set the furnace to 300 °C | wait until it holds 300 ± 5 °C",
+   "start_frame": 1911,
+   "end_frame": 2090,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Heat-resistant gloves on; open the door",
+   "start_frame": 2091,
+   "end_frame": 2171,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Heat-resistant gloves on; open the door",
+   "start_frame": 2172,
+   "end_frame": 2252,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Heat-resistant gloves on; open the door",
+   "start_frame": 2253,
+   "end_frame": 2288,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Pick up the tongs",
+   "start_frame": 2289,
+   "end_frame": 2381,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Pick up the tongs",
+   "start_frame": 2382,
+   "end_frame": 2408,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Pick up the tongs",
+   "start_frame": 2409,
+   "end_frame": 2459,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Grip the tray's tab",
+   "start_frame": 2460,
+   "end_frame": 2540,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Grip the tray's tab",
+   "start_frame": 2541,
+   "end_frame": 2582,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Grip the tray's tab",
+   "start_frame": 2583,
+   "end_frame": 2606,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Into the hot chamber, quickly",
+   "start_frame": 2607,
+   "end_frame": 2702,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Into the hot chamber, quickly",
+   "start_frame": 2703,
+   "end_frame": 2762,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Release; tongs out",
+   "start_frame": 2763,
+   "end_frame": 2783,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Release; tongs out",
+   "start_frame": 2784,
+   "end_frame": 2831,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Release; tongs out",
+   "start_frame": 2832,
+   "end_frame": 2846,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Close the door; start the timer",
+   "start_frame": 2847,
+   "end_frame": 2879,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Close the door; start the timer",
+   "start_frame": 2880,
+   "end_frame": 2927,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Close the door; start the timer",
+   "start_frame": 2928,
+   "end_frame": 2993,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Close the door; start the timer",
+   "start_frame": 2994,
+   "end_frame": 3017,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Close the door; start the timer",
+   "start_frame": 3018,
+   "end_frame": 3107,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Start the clock when the check thermocouple is back at 300 °C",
+   "start_frame": 3108,
+   "end_frame": 3263,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Start the clock when the check thermocouple is back at 300 °C | then 0.25, 1, 4, 16, 64 h",
+   "start_frame": 3264,
+   "end_frame": 3311,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Batch 1",
+   "caption": "Close the door; start the timer | 300 °C: 0.25, 1, 4, 16, 64 h",
+   "start_frame": 3312,
+   "end_frame": 3335,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: open the door",
+   "start_frame": 3336,
+   "end_frame": 3407,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: open the door",
+   "start_frame": 3408,
+   "end_frame": 3473,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: open the door",
+   "start_frame": 3474,
+   "end_frame": 3494,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: boat 1 out with the tongs",
+   "start_frame": 3495,
+   "end_frame": 3572,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: boat 1 out with the tongs",
+   "start_frame": 3573,
+   "end_frame": 3620,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: boat 1 out with the tongs",
+   "start_frame": 3621,
+   "end_frame": 3638,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: straight into the water, within seconds",
+   "start_frame": 3639,
+   "end_frame": 3722,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: straight into the water, within seconds",
+   "start_frame": 3723,
+   "end_frame": 3734,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: quenched | the coupons are now frozen at 0.25 h",
+   "start_frame": 3735,
+   "end_frame": 3842,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: quenched | the coupons are now frozen at 0.25 h",
+   "start_frame": 3843,
+   "end_frame": 3884,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: close the door",
+   "start_frame": 3885,
+   "end_frame": 3917,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: close the door",
+   "start_frame": 3918,
+   "end_frame": 3977,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: close the door",
+   "start_frame": 3978,
+   "end_frame": 4037,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "0.25 h: close the door",
+   "start_frame": 4038,
+   "end_frame": 4064,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: open the door",
+   "start_frame": 4065,
+   "end_frame": 4111,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: open the door",
+   "start_frame": 4112,
+   "end_frame": 4154,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: open the door",
+   "start_frame": 4155,
+   "end_frame": 4168,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: boat 2 out with the tongs",
+   "start_frame": 4169,
+   "end_frame": 4219,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: boat 2 out with the tongs",
+   "start_frame": 4220,
+   "end_frame": 4250,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: boat 2 out with the tongs",
+   "start_frame": 4251,
+   "end_frame": 4262,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: straight into the water, within seconds",
+   "start_frame": 4263,
+   "end_frame": 4317,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: straight into the water, within seconds",
+   "start_frame": 4318,
+   "end_frame": 4329,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: quenched | the coupons are now frozen at 1 h",
+   "start_frame": 4330,
+   "end_frame": 4380,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: quenched | the coupons are now frozen at 1 h",
+   "start_frame": 4381,
+   "end_frame": 4422,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: close the door",
+   "start_frame": 4423,
+   "end_frame": 4455,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: close the door",
+   "start_frame": 4456,
+   "end_frame": 4494,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: close the door",
+   "start_frame": 4495,
+   "end_frame": 4533,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "1 h: close the door",
+   "start_frame": 4534,
+   "end_frame": 4553,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "4, 16 and 64 h: the same, one boat each | (cut)",
+   "start_frame": 4554,
+   "end_frame": 4739,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "Lift the basket out: dry, label, measure",
+   "start_frame": 4740,
+   "end_frame": 4817,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "Lift the basket out: dry, label, measure",
+   "start_frame": 4818,
+   "end_frame": 4889,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "Lift the basket out: dry, label, measure | onto the tile to drain",
+   "start_frame": 4890,
+   "end_frame": 4979,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "300 °C",
+   "caption": "Then hardness (c3) and conductivity (c4) | on every coupon of the batch",
+   "start_frame": 4980,
+   "end_frame": 5147,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "350 °C",
+   "caption": "Batch 2: 350 °C, the same way | five fresh boats",
+   "start_frame": 5148,
+   "end_frame": 5327,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "400 °C",
+   "caption": "Batch 3: 400 °C, the same way",
+   "start_frame": 5328,
+   "end_frame": 5447,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "250 °C",
+   "caption": "Sc/Zr/Er alloys: add a 250 °C batch | 21 conditions for those",
+   "start_frame": 5448,
+   "end_frame": 5567,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Open question",
+   "caption": "Furnace capacity: one temperature per batch | 64 h per batch: about 3 days each",
+   "start_frame": 5568,
+   "end_frame": 5765,
+   "chapter": "sop04_c2"
+  },
+  {
+   "label": "Vickers",
+   "caption": "Vickers hardness (ASTM E384)",
+   "start_frame": 5766,
+   "end_frame": 5870,
+   "card": true,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Vickers",
+   "caption": "Micro-Vickers: Mitutoyo HM-220 with AVPAK | 0.05 gf to 2 kgf; motorized turret and XY stage",
+   "start_frame": 5871,
+   "end_frame": 6008,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Lower the stage on the handwheel",
+   "start_frame": 6009,
+   "end_frame": 6089,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Lower the stage on the handwheel | 60 mm: room for the mount and fingers",
+   "start_frame": 6090,
+   "end_frame": 6167,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Set the mount on the table, face up",
+   "start_frame": 6168,
+   "end_frame": 6239,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Set the mount on the table, face up",
+   "start_frame": 6240,
+   "end_frame": 6257,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Set the mount on the table, face up",
+   "start_frame": 6258,
+   "end_frame": 6335,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Set the mount on the table, face up",
+   "start_frame": 6336,
+   "end_frame": 6365,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Focus",
+   "caption": "Raise the stage; focus with the 10x objective",
+   "start_frame": 6366,
+   "end_frame": 6461,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Load",
+   "caption": "Test force HV0.5 (4.903 N), dwell 10 s",
+   "start_frame": 6462,
+   "end_frame": 6587,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Indent",
+   "caption": "Turret: indenter over the sample",
+   "start_frame": 6588,
+   "end_frame": 6659,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Indent",
+   "caption": "Load on: 10 s dwell | 4.903 N on a 136° diamond pyramid",
+   "start_frame": 6660,
+   "end_frame": 6695,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Indent",
+   "caption": "Load on: 10 s dwell | 4.903 N on a 136° diamond pyramid",
+   "start_frame": 6696,
+   "end_frame": 6791,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Indent",
+   "caption": "Unload; turret to the 50x objective",
+   "start_frame": 6792,
+   "end_frame": 6851,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Indent",
+   "caption": "Unload; turret to the 50x objective",
+   "start_frame": 6852,
+   "end_frame": 6911,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Measure",
+   "caption": "Measure both diagonals; HV from their mean",
+   "start_frame": 6912,
+   "end_frame": 7091,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Spacing",
+   "caption": "10 indents, each 2.5 diagonals clear | the stage steps 0.30 mm between them",
+   "start_frame": 7092,
+   "end_frame": 7319,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Report",
+   "caption": "Report mean ± SD for each sample",
+   "start_frame": 7320,
+   "end_frame": 7475,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Tracks",
+   "caption": "Single tracks (SOP 02): HV0.05, one per track",
+   "start_frame": 7476,
+   "end_frame": 7655,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Report",
+   "caption": "Auto-stage: map a line across the build height",
+   "start_frame": 7656,
+   "end_frame": 7865,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Strength",
+   "caption": "Tabor σy ≈ H/3 is only a screen | H = 9.807 x HV in MPa; calibrate on #255 bars",
+   "start_frame": 7866,
+   "end_frame": 8057,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Time",
+   "caption": "About 10 min per sample by hand | unattended with the auto-stage (AVPAK)",
+   "start_frame": 8058,
+   "end_frame": 8207,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Aging",
+   "caption": "Then every aged coupon, the same way | 16 conditions per alloy, plus the references",
+   "start_frame": 8208,
+   "end_frame": 8357,
+   "chapter": "sop04_c3"
+  },
+  {
+   "label": "Conductivity",
+   "caption": "Eddy-current conductivity (%IACS)",
+   "start_frame": 8358,
+   "end_frame": 8462,
+   "card": true,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Conductivity",
+   "caption": "Eddy-current meter, probe, standards, coupons | Foerster SIGMATEST 2.070: 60-960 kHz, 1-112 %IACS",
+   "start_frame": 8463,
+   "end_frame": 8606,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Samples",
+   "caption": "Flat coupons: at least 10 x 10 mm, 2 mm thick",
+   "start_frame": 8607,
+   "end_frame": 8720,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Samples",
+   "caption": "A 5 mm cube is too small for most probes | use a 5 mm head, or a four-point probe on the polished face",
+   "start_frame": 8721,
+   "end_frame": 8882,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Samples",
+   "caption": "A 5 mm cube is too small for most probes | use a 5 mm head, or a four-point probe on the polished face",
+   "start_frame": 8883,
+   "end_frame": 8906,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Temperature",
+   "caption": "Measure at 20 ± 1 °C | coupons and standards rest on the bench first",
+   "start_frame": 8907,
+   "end_frame": 9068,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Temperature",
+   "caption": "Record whether the meter's compensation is on | it normalises to 20 °C from the probe's own sensor",
+   "start_frame": 9069,
+   "end_frame": 9200,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Calibration",
+   "caption": "Probe in hand, held square to the surface",
+   "start_frame": 9201,
+   "end_frame": 9278,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Calibration",
+   "caption": "Probe in hand, held square to the surface",
+   "start_frame": 9279,
+   "end_frame": 9356,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Calibration",
+   "caption": "Standards at the start of each session | low ≈ 26 %IACS (brass)",
+   "start_frame": 9357,
+   "end_frame": 9470,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Calibration",
+   "caption": "Standards at the start of each session | high ≈ 59 %IACS (Al 99.5)",
+   "start_frame": 9471,
+   "end_frame": 9596,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Frequency",
+   "caption": "Pick 60 kHz: δ well under the 3 mm coupon",
+   "start_frame": 9597,
+   "end_frame": 9776,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face",
+   "start_frame": 9777,
+   "end_frame": 9848,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face A",
+   "start_frame": 9849,
+   "end_frame": 9887,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face A",
+   "start_frame": 9888,
+   "end_frame": 9905,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face A",
+   "start_frame": 9906,
+   "end_frame": 9935,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face A",
+   "start_frame": 9936,
+   "end_frame": 9953,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face A",
+   "start_frame": 9954,
+   "end_frame": 9983,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Turn the coupon over",
+   "start_frame": 9984,
+   "end_frame": 10013,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Turn the coupon over",
+   "start_frame": 10014,
+   "end_frame": 10061,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Turn the coupon over",
+   "start_frame": 10062,
+   "end_frame": 10109,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10110,
+   "end_frame": 10127,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10128,
+   "end_frame": 10151,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10152,
+   "end_frame": 10169,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10170,
+   "end_frame": 10199,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10200,
+   "end_frame": 10217,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10218,
+   "end_frame": 10247,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10248,
+   "end_frame": 10265,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Measure",
+   "caption": "Three readings on each face | face B",
+   "start_frame": 10266,
+   "end_frame": 10295,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "Repeats within 0.3 %IACS: accept",
+   "start_frame": 10296,
+   "end_frame": 10457,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Temperature",
+   "caption": "Off 20 ± 1 °C? Record T and correct",
+   "start_frame": 10458,
+   "end_frame": 10649,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Time",
+   "caption": "About 2 min per sample | the same for all 16 conditions and the references",
+   "start_frame": 10650,
+   "end_frame": 10799,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Open question",
+   "caption": "An eddy-current meter on campus (NDE, aerospace)? | if not, a used handheld unit is the cheapest high-throughput buy",
+   "start_frame": 10800,
+   "end_frame": 10979,
+   "chapter": "sop04_c4"
+  },
+  {
+   "label": "Laser flash",
+   "caption": "Thermal conductivity by laser flash (ASTM E1461)",
+   "start_frame": 10980,
+   "end_frame": 11084,
+   "card": true,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Laser flash",
+   "caption": "Discs: 12.7 mm across, 2.5 mm thick | 3-4 alloys spanning 30-55 %IACS",
+   "start_frame": 11085,
+   "end_frame": 11228,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Laser flash",
+   "caption": "Graphite on both faces, thin | black and even, about 5 μm",
+   "start_frame": 11229,
+   "end_frame": 11366,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Laser flash",
+   "caption": "Sent to the contract lab",
+   "start_frame": 11367,
+   "end_frame": 11456,
+   "card": true,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Laser flash",
+   "caption": "NETZSCH LFA 717 HyperFlash | xenon flash, LN2-cooled IR detector, 16 samples",
+   "start_frame": 11457,
+   "end_frame": 11594,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the lid over the sample changer",
+   "start_frame": 11595,
+   "end_frame": 11672,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the lid over the sample changer",
+   "start_frame": 11673,
+   "end_frame": 11702,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the lid over the sample changer",
+   "start_frame": 11703,
+   "end_frame": 11756,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the lid over the sample changer",
+   "start_frame": 11757,
+   "end_frame": 11792,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the lid over the sample changer",
+   "start_frame": 11793,
+   "end_frame": 11822,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 11823,
+   "end_frame": 11888,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 11889,
+   "end_frame": 11972,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 11973,
+   "end_frame": 12056,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 12057,
+   "end_frame": 12116,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 12117,
+   "end_frame": 12176,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 12177,
+   "end_frame": 12215,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Four discs into holder 1, with tweezers",
+   "start_frame": 12216,
+   "end_frame": 12236,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Close the lid; the changer runs back under the detector",
+   "start_frame": 12237,
+   "end_frame": 12278,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Close the lid; the changer runs back under the detector",
+   "start_frame": 12279,
+   "end_frame": 12302,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Close the lid; the changer runs back under the detector",
+   "start_frame": 12303,
+   "end_frame": 12350,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Close the lid; the changer runs back under the detector",
+   "start_frame": 12351,
+   "end_frame": 12434,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Load",
+   "caption": "Close the lid; the changer runs back under the detector",
+   "start_frame": 12435,
+   "end_frame": 12488,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Flash",
+   "caption": "Cutaway: flash below, sample, IR detector above",
+   "start_frame": 12489,
+   "end_frame": 12614,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Flash",
+   "caption": "A 1 ms xenon flash heats the front face",
+   "start_frame": 12615,
+   "end_frame": 12644,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Flash",
+   "caption": "The detector follows the rear face | half-rise time t½ gives α",
+   "start_frame": 12645,
+   "end_frame": 12824,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Thermal conductivity",
+   "caption": "k = α · ρ · cp for each alloy",
+   "start_frame": 12825,
+   "end_frame": 13004,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Thermal conductivity",
+   "caption": "Fit Smith-Palmer A and B on these alloys",
+   "start_frame": 13005,
+   "end_frame": 13196,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Thermal conductivity",
+   "caption": "Then k from %IACS for everything else | an input to the AM Module",
+   "start_frame": 13197,
+   "end_frame": 13376,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Time",
+   "caption": "Laser flash: a few alloys, sent out once | eddy current: 2 min a sample, in house",
+   "start_frame": 13377,
+   "end_frame": 13526,
+   "chapter": "sop04_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Analysis",
+   "start_frame": 13527,
+   "end_frame": 13631,
+   "card": true,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "16 conditions per alloy, each with HV and %IACS",
+   "start_frame": 13632,
+   "end_frame": 13763,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "HV(t) and ρ(t) at each temperature | the peak (star) moves earlier as T rises",
+   "start_frame": 13764,
+   "end_frame": 13925,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "HV(t) and ρ(t) at each temperature | the peak (star) moves earlier as T rises",
+   "start_frame": 13926,
+   "end_frame": 13949,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Time to peak gives an Arrhenius Q | kinetics.arrhenius",
+   "start_frame": 13950,
+   "end_frame": 14111,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Time to peak gives an Arrhenius Q | kinetics.arrhenius",
+   "start_frame": 14112,
+   "end_frame": 14135,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "f from ρ, fitted with JMAK: n and k(T) | conductivity.aging_fraction, kinetics.fit_jmak",
+   "start_frame": 14136,
+   "end_frame": 14297,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "f from ρ, fitted with JMAK: n and k(T) | conductivity.aging_fraction, kinetics.fit_jmak",
+   "start_frame": 14298,
+   "end_frame": 14321,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Compare with TC-PRISMA, measured composition | strength vs time, peak time vs T; matrix solute vs predicted",
+   "start_frame": 14322,
+   "end_frame": 14483,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Compare with TC-PRISMA, measured composition | strength vs time, peak time vs T; matrix solute vs predicted",
+   "start_frame": 14484,
+   "end_frame": 14507,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "As-built and aged ρ vs Thermo-Calc | the property model on the predicted phase assemblage",
+   "start_frame": 14508,
+   "end_frame": 14669,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "As-built and aged ρ vs Thermo-Calc | the property model on the predicted phase assemblage",
+   "start_frame": 14670,
+   "end_frame": 14693,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "Acceptance",
+   "start_frame": 14694,
+   "end_frame": 14828,
+   "card": true,
+   "chapter": "sop04_c6"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Open questions",
+   "start_frame": 14829,
+   "end_frame": 14978,
+   "card": true,
+   "chapter": "sop04_c6"
+  }
+ ]
+}

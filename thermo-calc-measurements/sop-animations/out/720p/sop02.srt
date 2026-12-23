@@ -1,0 +1,139 @@
+1
+00:00:04,400 --> 00:00:10,010
+Single tracks calibrate the heat source in Thermo-Calc's additive manufacturing module.
+
+2
+00:00:24,200 --> 00:00:30,430
+Each track is a single pass of the laser; its cross-section later gives the melt-pool width and depth.
+
+3
+00:00:43,100 --> 00:00:47,620
+With powder on the plate, the laser couples in more energy, as in printing.
+
+4
+00:01:00,300 --> 00:01:05,120
+Two control settings repeat in every row, so any drift across the plate shows up.
+
+5
+00:01:15,600 --> 00:01:18,890
+Both kinds are made for every alloy and every substrate.
+
+6
+00:01:24,100 --> 00:01:27,790
+Top views come first, because cutting destroys the track's surface.
+
+7
+00:01:33,800 --> 00:01:38,600
+Balling or a broken bead marks a track that the steady-state model cannot fit.
+
+8
+00:01:50,800 --> 00:01:53,490
+Top-view widths are a check on the sections later.
+
+9
+00:02:02,300 --> 00:02:05,240
+Mid-length is where each track has reached a steady state.
+
+10
+00:02:21,200 --> 00:02:23,820
+A slow diamond blade leaves little damage.
+
+11
+00:02:52,300 --> 00:02:56,670
+The cut stops just short of the plane; grinding takes off the sawn surface.
+
+12
+00:03:17,400 --> 00:03:20,540
+Conductive compound suits the SEM as well.
+
+13
+00:03:22,000 --> 00:03:26,820
+Heat and pressure cure the compound around the pieces without gaps at their edges.
+
+14
+00:03:37,800 --> 00:03:40,250
+Six mounts are ground and polished together.
+
+15
+00:03:44,800 --> 00:03:46,570
+Coarse paper reaches the plane.
+
+16
+00:03:48,100 --> 00:03:49,960
+Rinsing stops grit carry-over.
+
+17
+00:04:31,000 --> 00:04:33,540
+Silica gives aluminium its final polish.
+
+18
+00:04:37,900 --> 00:04:40,270
+Scratches left now would show after etching.
+
+19
+00:04:44,600 --> 00:04:46,800
+The etch shows each melt pool's boundary.
+
+20
+00:04:49,600 --> 00:04:52,780
+Hydrofluoric acid burns can be deep and delayed.
+
+21
+00:04:59,000 --> 00:05:01,240
+The gel binds fluoride that reaches skin.
+
+22
+00:05:06,400 --> 00:05:08,580
+Over-etching blurs the pool boundaries.
+
+23
+00:05:19,000 --> 00:05:22,110
+Copper alloys need a different etchant, without HF.
+
+24
+00:05:26,500 --> 00:05:29,830
+One magnification gives every image the same scale.
+
+25
+00:05:31,500 --> 00:05:35,790
+Width and depth are measured from the original surface, where the laser struck.
+
+26
+00:05:43,500 --> 00:05:46,570
+The SEM resolves the smallest pools better.
+
+27
+00:05:53,000 --> 00:05:56,260
+A second plane shows how much a track varies along its length.
+
+28
+00:05:59,500 --> 00:06:03,620
+These are the M2 plan's estimates; our own times will replace them.
+
+29
+00:06:08,000 --> 00:06:11,350
+The fit uses properties measured in our other procedures.
+
+30
+00:06:14,000 --> 00:06:18,420
+Keyhole tracks would bias the fitted absorptivity upward, so they are left out.
+
+31
+00:06:21,000 --> 00:06:26,290
+Absorptivity rising with energy input is the sign of a deepening vapour depression.
+
+32
+00:06:28,000 --> 00:06:33,250
+The keyhole number combines power, speed, beam size and material into one scale.
+
+33
+00:06:35,000 --> 00:06:38,410
+The bias shows how far the module's default heat source is off.
+
+34
+00:06:42,000 --> 00:06:46,160
+Dropping one track at a time shows whether any one track drives the fit.
+
+35
+00:06:53,500 --> 00:06:57,600
+Still open: which machine prints first, and the module's grid export.

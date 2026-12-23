@@ -1,0 +1,65 @@
+{
+ "scene": "sop02_c4",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "polisher:holder*",
+   "polisher:paper*"
+  ],
+  [
+   "polisher:holder*",
+   "polisher:cloth*"
+  ],
+  [
+   "polisher:holder*",
+   "polisher:alumina*"
+  ],
+  [
+   "polisher:glow*",
+   "*"
+  ],
+  [
+   "polisher:powder*",
+   "*"
+  ],
+  [
+   "polisher:head*",
+   "polisher:body/inst_grey*"
+  ],
+  [
+   "polisher:platen*",
+   "polisher:body/inst_grey*"
+  ],
+  [
+   "op/*glove*",
+   "wb/*"
+  ],
+  [
+   "wb/*",
+   "bench*"
+  ],
+  [
+   "rinse/*",
+   "*"
+  ],
+  [
+   "op/*glove*",
+   "polisher:paper*"
+  ],
+  [
+   "op/*glove*",
+   "polisher:cloth*"
+  ],
+  [
+   "op/*glove*",
+   "polisher:platen*"
+  ],
+  [
+   "op/*glove*",
+   "polisher:alumina*"
+  ]
+ ],
+ "pairs": {}
+}

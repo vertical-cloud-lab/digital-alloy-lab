@@ -1,0 +1,84 @@
+{
+ "scene": "sop04_c5",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 2,
+ "allow": [
+  [
+   "op/glove",
+   "lfa:lid*"
+  ],
+  [
+   "tweezers*",
+   "ship*"
+  ],
+  [
+   "ship*",
+   "lfa:changer*"
+  ],
+  [
+   "ship*",
+   "dish*"
+  ],
+  [
+   "dish*",
+   "lfa:body*"
+  ],
+  [
+   "tweezers*",
+   "dish*"
+  ],
+  [
+   "tweezers*",
+   "lfa:changer*"
+  ],
+  [
+   "disc*",
+   "sheet"
+  ],
+  [
+   "lfa:internals*",
+   "lfa:body*"
+  ],
+  [
+   "lfa:internals*",
+   "lfa:changer*"
+  ],
+  [
+   "lfa:internals*",
+   "ship*"
+  ],
+  [
+   "beam/*",
+   "lfa:*"
+  ],
+  [
+   "beam/*",
+   "ship*"
+  ],
+  [
+   "op/glove",
+   "tweezers*"
+  ]
+ ],
+ "pairs": {
+  "op/glove | lfa:body/p4_netzsch_dk5": {
+   "frames": 1,
+   "first": 680,
+   "last": 680,
+   "max_depth_mm": 3.12,
+   "steps": [
+    "Load"
+   ]
+  },
+  "op/glove | lfa:body/p4_light3": {
+   "frames": 1,
+   "first": 1391,
+   "last": 1391,
+   "max_depth_mm": 2.48,
+   "steps": [
+    "Load"
+   ]
+  }
+ }
+}

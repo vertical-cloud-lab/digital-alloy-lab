@@ -1,0 +1,170 @@
+[
+ {
+  "sop": "sop01",
+  "at": "The DSC bench, left to right",
+  "dt": 0.4,
+  "text": "Every step for one sample happens on this bench, from the powder jar to the analyser."
+ },
+ {
+  "sop": "sop01",
+  "at": "Half runs to each pan through alternate chutes",
+  "dt": 0.4,
+  "text": "Splitting gives a sub-sample that stands for the whole sieve cut, not only its top."
+ },
+ {
+  "sop": "sop01",
+  "at": "Close the shield and read: 15.200 mg",
+  "dt": 0.4,
+  "text": "The mass scales every heat-flow signal, so it is read to the microgram."
+ },
+ {
+  "sop": "sop01",
+  "at": "Record run ID, sieve cut, humidity",
+  "dt": 0.4,
+  "text": "The record ties each result to its atomizer run and its storage."
+ },
+ {
+  "sop": "sop01",
+  "at": "Printed or cast: a chip of similar mass",
+  "dt": 0.4,
+  "text": "A solid chip of the same alloy shows whether the powder's oxide shell changes the result."
+ },
+ {
+  "sop": "sop01",
+  "at": "A heat-flux DSC/STA to 750 C",
+  "dt": 0.4,
+  "text": "The STA records heat flow and mass at once, under flowing argon."
+ },
+ {
+  "sop": "sop01",
+  "at": "Never platinum with aluminium",
+  "dt": 0.4,
+  "text": "Alumina is used for every alloy, because molten aluminium attacks platinum."
+ },
+ {
+  "sop": "sop01",
+  "at": "Empty reference crucible, with lid",
+  "dt": 0.4,
+  "text": "The reference is an empty crucible with its lid."
+ },
+ {
+  "sop": "sop01",
+  "at": "Pump down to 1e-2 mbar",
+  "dt": 0.4,
+  "text": "Three pump and fill cycles clear the air, so the melt does not oxidise."
+ },
+ {
+  "sop": "sop01",
+  "at": "In, Zn, Al for the Al alloys",
+  "dt": 0.4,
+  "text": "Standards on both sides of the melting range keep the alloy inside the calibration."
+ },
+ {
+  "sop": "sop01",
+  "at": "Fit the time constant tau",
+  "dt": 0.4,
+  "text": "Tau describes the sensor's lag, which smears the end of every melting peak."
+ },
+ {
+  "sop": "sop01",
+  "at": "Al standard: onset 660.3",
+  "dt": 0.4,
+  "text": "A check on aluminium before each series shows the calibration still holds."
+ },
+ {
+  "sop": "sop01",
+  "at": "The program for Al alloys",
+  "dt": 0.4,
+  "text": "The program heats, holds, cools and heats again, so one run gives two melting curves."
+ },
+ {
+  "sop": "sop01",
+  "at": "Heat 1 at 10 K/min to 720 C",
+  "dt": 0.4,
+  "text": "In the first heat the powder sinters, then melts into a single bead."
+ },
+ {
+  "sop": "sop01",
+  "at": "Cool at 10 K/min to 450 C",
+  "dt": 0.4,
+  "text": "Cooling shows undercooling before the melt freezes, so it is not used for the liquidus."
+ },
+ {
+  "sop": "sop01",
+  "at": "Heat 2 at 10 K/min to 720 C",
+  "dt": 0.4,
+  "text": "The second heat melts the solidified bead, which is closer to a Scheil path."
+ },
+ {
+  "sop": "sop01",
+  "at": "Repeat on fresh powder at 5 and 20 K/min",
+  "dt": 0.4,
+  "text": "Onsets shift with heating rate, so they are extrapolated to zero rate."
+ },
+ {
+  "sop": "sop01",
+  "at": "An empty-crucible baseline each day",
+  "dt": 0.4,
+  "text": "The daily baseline removes the instrument's own curvature from each signal."
+ },
+ {
+  "sop": "sop01",
+  "at": "About 2-2.5 h a run",
+  "dt": 0.4,
+  "text": "With an autosampler, three heating rates run unattended overnight."
+ },
+ {
+  "sop": "sop01",
+  "at": "Weigh it again: mass loss under 0.5 %",
+  "dt": 0.4,
+  "text": "Losing mass in the run would mean oxidation, or magnesium or zinc boiling off."
+ },
+ {
+  "sop": "sop01",
+  "at": "The solidified bead: keep it",
+  "dt": 0.4,
+  "text": "The bead is kept, because its phases show which solid formed first."
+ },
+ {
+  "sop": "sop01",
+  "at": "Solidus: the extrapolated onset",
+  "dt": 0.4,
+  "text": "The analysis corrects the sensor lag, then reads the solidus and liquidus off the peak."
+ },
+ {
+  "sop": "sop01",
+  "at": "Also 1 %/99 % T",
+  "dt": 0.4,
+  "text": "Fraction solid is compared, point by point, with the Scheil model."
+ },
+ {
+  "sop": "sop01",
+  "at": "Model: Scheil for the MEASURED composition",
+  "dt": 0.4,
+  "text": "The model uses the measured composition, since small shifts move the liquidus."
+ },
+ {
+  "sop": "sop01",
+  "at": "Heat 1 vs Heat 2",
+  "dt": 0.4,
+  "text": "An earlier onset on the first heat means segregated powder melting early."
+ },
+ {
+  "sop": "sop01",
+  "at": "Al standard within +-0.5 K",
+  "dt": 0.4,
+  "text": "A run counts only when the standard, the replicates and the mass check all pass."
+ },
+ {
+  "sop": "sop01",
+  "at": "Liquidus and solidus become ESPEI ZPF entries",
+  "dt": 0.4,
+  "text": "Each accepted liquidus and solidus becomes a phase-boundary point for fitting CALPHAD models."
+ },
+ {
+  "sop": "sop01",
+  "at": "Which BYU DSC reaches 750 C",
+  "dt": 0.4,
+  "text": "These questions stay open until the procedure is tried on a real instrument."
+ }
+]

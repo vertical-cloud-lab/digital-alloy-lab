@@ -1,0 +1,33 @@
+{
+ "scene": "sop02_c5",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "prop/*",
+   "fumehood:body/r7_epoxy*"
+  ],
+  [
+   "mount/*",
+   "prop/*dish/keller*"
+  ],
+  [
+   "mount/*",
+   "prop/*dish/water*"
+  ],
+  [
+   "prop/tongs*",
+   "mount/*"
+  ],
+  [
+   "prop/tongs*",
+   "op/*glove*"
+  ],
+  [
+   "prop/face_shield*",
+   "op/*"
+  ]
+ ],
+ "pairs": {}
+}

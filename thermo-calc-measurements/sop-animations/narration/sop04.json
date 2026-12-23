@@ -1,0 +1,242 @@
+[
+ {
+  "sop": "sop04",
+  "at": "SOP 04 · Hardness and eddy-current conductivity",
+  "dt": 0.3,
+  "text": "Two fast screens test Thermo-Calc's strength, resistivity and precipitation predictions on every candidate."
+ },
+ {
+  "sop": "sop04",
+  "at": "Hardness: the polished XZ sections from SOP 03",
+  "dt": 0.4,
+  "text": "Hardness uses the polished sections from SOP 03."
+ },
+ {
+  "sop": "sop04",
+  "at": "Cut from one cube row",
+  "dt": 0.4,
+  "text": "Coupons from a single row share one build history."
+ },
+ {
+  "sop": "sop04",
+  "at": "Aging matrix: as-built, 300, 350 and 400 °C",
+  "dt": 0.4,
+  "text": "Each condition is one point on the precipitation curve that TC-PRISMA predicts."
+ },
+ {
+  "sop": "sop04",
+  "at": "References through the same matrix",
+  "dt": 0.4,
+  "text": "Reference alloys with known tempers check the whole procedure."
+ },
+ {
+  "sop": "sop04",
+  "at": "16 conditions per alloy: as-built, then 3 temperatures",
+  "dt": 0.4,
+  "text": "One furnace runs the whole series, one temperature at a time."
+ },
+ {
+  "sop": "sop04",
+  "at": "The rack: five boats, one per time",
+  "dt": 0.4,
+  "text": "Each boat carries every alloy, so one pick ends a time point."
+ },
+ {
+  "sop": "sop04",
+  "at": "Batch 1: set the furnace to 300 °C | wait until it holds",
+  "dt": 0.4,
+  "text": "The furnace is preheated empty, so every batch starts at a stable temperature."
+ },
+ {
+  "sop": "sop04",
+  "at": "Start the clock when the check thermocouple is back at 300 °C",
+  "dt": 0.3,
+  "text": "The clock starts once the check thermocouple recovers."
+ },
+ {
+  "sop": "sop04",
+  "at": "0.25 h: quenched",
+  "dt": 0.2,
+  "text": "The quench freezes each time point."
+ },
+ {
+  "sop": "sop04",
+  "at": "4, 16 and 64 h: the same",
+  "dt": 0.4,
+  "text": "The later boats come out the same way, at 4, 16 and 64 hours."
+ },
+ {
+  "sop": "sop04",
+  "at": "Then hardness (c3) and conductivity (c4)",
+  "dt": 0.4,
+  "text": "Every coupon then goes to hardness and conductivity, labelled by its condition."
+ },
+ {
+  "sop": "sop04",
+  "at": "Batch 2: 350 °C, the same way",
+  "dt": 0.4,
+  "text": "The 350 and 400 °C batches repeat the same steps with fresh boats."
+ },
+ {
+  "sop": "sop04",
+  "at": "Furnace capacity: one temperature per batch",
+  "dt": 0.4,
+  "text": "At 64 hours a batch, each temperature ties up the furnace for about three days."
+ },
+ {
+  "sop": "sop04",
+  "at": "Micro-Vickers: Mitutoyo HM-220",
+  "dt": 0.4,
+  "text": "Hardness is the quickest proxy for the strength Thermo-Calc predicts."
+ },
+ {
+  "sop": "sop04",
+  "at": "Test force HV0.5 (4.903 N)",
+  "dt": 0.4,
+  "text": "A fixed force and dwell keep every sample comparable."
+ },
+ {
+  "sop": "sop04",
+  "at": "Measure both diagonals",
+  "dt": 0.4,
+  "text": "The two diagonals of the square indent give the hardness number."
+ },
+ {
+  "sop": "sop04",
+  "at": "10 indents, each 2.5 diagonals clear",
+  "dt": 0.4,
+  "text": "Ten indents, kept clear of each other and of the edges, give a mean and a spread."
+ },
+ {
+  "sop": "sop04",
+  "at": "Single tracks (SOP 02)",
+  "dt": 0.4,
+  "text": "On single tracks the lighter load keeps each indent inside the melt pool."
+ },
+ {
+  "sop": "sop04",
+  "at": "Tabor σy ≈ H/3 is only a screen",
+  "dt": 0.4,
+  "text": "Tabor's rule gives only a rough yield strength until our tensile bars calibrate it."
+ },
+ {
+  "sop": "sop04",
+  "at": "Eddy-current meter, probe, standards, coupons",
+  "dt": 0.4,
+  "text": "Conductivity tracks the solute left in the matrix."
+ },
+ {
+  "sop": "sop04",
+  "at": "Measure at 20 ± 1 °C",
+  "dt": 0.4,
+  "text": "Conductivity drifts with temperature, so samples rest at room temperature first."
+ },
+ {
+  "sop": "sop04",
+  "at": "Standards at the start of each session | low",
+  "dt": 0.3,
+  "text": "Two standards bracket the expected range."
+ },
+ {
+  "sop": "sop04",
+  "at": "Pick 60 kHz",
+  "dt": 0.4,
+  "text": "At sixty kilohertz the eddy currents stay well inside a three millimetre coupon."
+ },
+ {
+  "sop": "sop04",
+  "at": "Repeats within 0.3 %IACS: accept",
+  "dt": 0.4,
+  "text": "Three readings a face show the repeatability the SOP asks for."
+ },
+ {
+  "sop": "sop04",
+  "at": "Off 20 ± 1 °C? Record T and correct",
+  "dt": 0.4,
+  "text": "Off temperature, the reading is corrected with the repository's own conductivity script."
+ },
+ {
+  "sop": "sop04",
+  "at": "An eddy-current meter on campus",
+  "dt": 0.4,
+  "text": "Finding or buying a meter is the main open item for this measurement."
+ },
+ {
+  "sop": "sop04",
+  "at": "Discs: 12.7 mm across",
+  "dt": 0.4,
+  "text": "A few alloys calibrate the link between conductivity and thermal conductivity."
+ },
+ {
+  "sop": "sop04",
+  "at": "Graphite on both faces",
+  "dt": 0.4,
+  "text": "Graphite makes both faces absorb and emit alike."
+ },
+ {
+  "sop": "sop04",
+  "at": "NETZSCH LFA 717 HyperFlash",
+  "dt": 0.4,
+  "text": "The measurement itself is done by an accredited contract lab."
+ },
+ {
+  "sop": "sop04",
+  "at": "The detector follows the rear face",
+  "dt": 0.4,
+  "text": "The time for the heat to cross the disc gives its thermal diffusivity."
+ },
+ {
+  "sop": "sop04",
+  "at": "k = α · ρ · cp for each alloy",
+  "dt": 0.4,
+  "text": "Density from SOP 03 and heat capacity from SOP 01 turn diffusivity into conductivity."
+ },
+ {
+  "sop": "sop04",
+  "at": "Fit Smith-Palmer A and B",
+  "dt": 0.4,
+  "text": "A Smith-Palmer fit then links thermal conductivity to the eddy-current readings."
+ },
+ {
+  "sop": "sop04",
+  "at": "Then k from %IACS for everything else",
+  "dt": 0.4,
+  "text": "Every other coupon gets a thermal conductivity, an input to Thermo-Calc's additive manufacturing module."
+ },
+ {
+  "sop": "sop04",
+  "at": "16 conditions per alloy, each with HV",
+  "dt": 0.4,
+  "text": "Every condition now has a hardness and a conductivity."
+ },
+ {
+  "sop": "sop04",
+  "at": "HV(t) and ρ(t) at each temperature",
+  "dt": 0.4,
+  "text": "The hardness peak arrives earlier as the temperature rises."
+ },
+ {
+  "sop": "sop04",
+  "at": "Time to peak gives an Arrhenius Q",
+  "dt": 0.4,
+  "text": "Peak times at three temperatures give the activation energy for precipitation."
+ },
+ {
+  "sop": "sop04",
+  "at": "f from ρ, fitted with JMAK",
+  "dt": 0.4,
+  "text": "Resistivity gives the fraction transformed, fitted with JMAK."
+ },
+ {
+  "sop": "sop04",
+  "at": "Compare with TC-PRISMA, measured composition",
+  "dt": 0.4,
+  "text": "These are compared directly with TC-PRISMA for the measured composition."
+ },
+ {
+  "sop": "sop04",
+  "at": "As-built and aged ρ vs Thermo-Calc",
+  "dt": 0.4,
+  "text": "Resistivity also tests Thermo-Calc's property model on the predicted phases."
+ }
+]

@@ -1,0 +1,111 @@
+1
+00:00:04,403 --> 00:00:09,583
+Every step for one sample happens on this bench, from the powder jar to the analyser.
+
+2
+00:00:21,933 --> 00:00:26,563
+Splitting gives a sub-sample that stands for the whole sieve cut, not only its top.
+
+3
+00:00:59,533 --> 00:01:03,713
+The mass scales every heat-flow signal, so it is read to the microgram.
+
+4
+00:01:16,003 --> 00:01:20,113
+The record ties each result to its atomizer run and its storage.
+
+5
+00:01:23,203 --> 00:01:28,853
+A solid chip of the same alloy shows whether the powder's oxide shell changes the result.
+
+6
+00:01:45,003 --> 00:01:49,243
+The STA records heat flow and mass at once, under flowing argon.
+
+7
+00:01:57,063 --> 00:02:01,843
+Alumina is used for every alloy, because molten aluminium attacks platinum.
+
+8
+00:02:17,533 --> 00:02:20,353
+The reference is an empty crucible with its lid.
+
+9
+00:02:40,733 --> 00:02:45,043
+Three pump and fill cycles clear the air, so the melt does not oxidise.
+
+10
+00:03:00,003 --> 00:03:05,103
+Standards on both sides of the melting range keep the alloy inside the calibration.
+
+11
+00:03:07,203 --> 00:03:11,573
+Tau describes the sensor's lag, which smears the end of every melting peak.
+
+12
+00:03:18,403 --> 00:03:22,773
+A check on aluminium before each series shows the calibration still holds.
+
+13
+00:03:25,663 --> 00:03:31,233
+The program heats, holds, cools and heats again, so one run gives two melting curves.
+
+14
+00:03:38,463 --> 00:03:42,373
+In the first heat the powder sinters, then melts into a single bead.
+
+15
+00:03:53,063 --> 00:03:58,033
+Cooling shows undercooling before the melt freezes, so it is not used for the liquidus.
+
+16
+00:04:00,663 --> 00:04:05,123
+The second heat melts the solidified bead, which is closer to a Scheil path.
+
+17
+00:04:12,063 --> 00:04:16,123
+Onsets shift with heating rate, so they are extrapolated to zero rate.
+
+18
+00:04:18,463 --> 00:04:22,693
+The daily baseline removes the instrument's own curvature from each signal.
+
+19
+00:04:24,463 --> 00:04:28,373
+With an autosampler, three heating rates run unattended overnight.
+
+20
+00:04:52,763 --> 00:04:57,973
+Losing mass in the run would mean oxidation, or magnesium or zinc boiling off.
+
+21
+00:04:59,963 --> 00:05:03,703
+The bead is kept, because its phases show which solid formed first.
+
+22
+00:05:07,763 --> 00:05:12,863
+The analysis corrects the sensor lag, then reads the solidus and liquidus off the peak.
+
+23
+00:05:15,763 --> 00:05:19,693
+Fraction solid is compared, point by point, with the Scheil model.
+
+24
+00:05:22,233 --> 00:05:26,773
+The model uses the measured composition, since small shifts move the liquidus.
+
+25
+00:05:28,563 --> 00:05:33,063
+An earlier onset on the first heat means segregated powder melting early.
+
+26
+00:05:35,963 --> 00:05:40,703
+A run counts only when the standard, the replicates and the mass check all pass.
+
+27
+00:05:43,963 --> 00:05:49,793
+Each accepted liquidus and solidus becomes a phase-boundary point for fitting CALPHAD models.
+
+28
+00:05:50,963 --> 00:05:55,533
+These questions stay open until the procedure is tried on a real instrument.
