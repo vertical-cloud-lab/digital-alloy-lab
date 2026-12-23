@@ -123,9 +123,11 @@ rows that have a sequence number and writes `test_order.csv`, mapping each row t
 missing, it falls back to this thread's own order and labels every row "provisional"; no row here is provisional.
 Every frame of a test animation names its source commit.
 
-This thread polled the matrix every 30 minutes. The renders started at `374a6203`. At `bdcf240a` the order and the
-rows stayed the same: only notes and one standard's wording changed (I3-T02's "dimensional measurements of
-worst-case devices"). The captions read `test_order.csv` when the cut is composed, so they name the latest commit.
+This thread polled the matrix every 30 minutes. The renders started at `374a6203`. At `bdcf240a` and `f063d9bb` the
+order, the rows and their stations stayed the same: only notes and wording changed, so no station was re-rendered.
+The wording changes were I3-T02's standard, and I3-T08's test, which now ends with "production record". The captions
+read `test_order.csv` when the cut is composed, so they name the latest commit. The narration picked up one new note:
+N1-T08's debris-load limit from the owners group's 46 tests (WCAP-17057-NP).
 
 | Part | Stations in order: matrix row, test, what the station shows |
 |---|---|

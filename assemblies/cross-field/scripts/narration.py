@@ -137,7 +137,8 @@ PARTS = {
             "N1-T07": ("Full-assembly flow endurance: vibration and fretting wear of the rods at the nozzle. Debris "
                        "fretting caused about a third of identified PWR fuel failures from 2011 to 2015."),
             "N1-T08": ("The GSI-191 in-vessel test: head loss from fibrous and particulate debris at the core inlet, "
-                       "coordinated with the NRC."),
+                       "coordinated with the NRC. A finer filter has to show that it still meets the debris-load limit "
+                       "that 46 owners-group tests set for Westinghouse fuel."),
             "N1-T10": "Then lead use assemblies go into a reactor: eight AMBNs at two US utilities from spring 2024.",
             "N1-T11": "And poolside inspection at refueling outages: four were examined in fall 2025 and reinserted.",
         },
