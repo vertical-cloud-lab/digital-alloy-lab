@@ -32,10 +32,13 @@ logs stop at the last step they completed, without /usr/bin/time's report. They 
 their logs up to that step. They were run again twice, into ``results_pkgfn/followup/``: from the
 start (16494002, tag ``_long2``) and resumed from their logs (tag ``_long3``: each run repeats its
 log's steps, checking every one against it, then carries on; ``pkgfn_lpbf.py``'s ``replay_log``).
-Once either has written a seed's result, it replaces that seed's log (the resumed run first, as
-it ends sooner). A repeated step's times are the died run's, as its log gives them
-(``acq_seconds_log``, ``fit_seconds_log``), in the compute table, and the knowledge-gradient table
-leaves repeated steps out (they computed only the logged group's).
+Both died at ``/nobackup``'s file quota on 2026-12-18, and a third try, resumed from the same logs
+in home (16576486, tag ``_long4``, ``results_pkgfn/resume/``), finished all 23 seeds on
+2026-12-20. A finished rerun's result replaces that seed's log (a resumed run first, as it ends
+sooner), so the long (a) arm has all 48 seeds to the full budget. A repeated step's times are the
+died run's, as its log gives them (``acq_seconds_log``, ``fit_seconds_log``), in the compute
+table, and the knowledge-gradient table leaves repeated steps out (they computed only the logged
+group's).
 
 Run from the repo root::
 
@@ -68,7 +71,8 @@ FIG = HERE / "figures"
 FULL = {"file": 1051.0, "atom20": 871.0}
 N_INIT, EVALS = 16, 24
 BUDGETS = [0, 2, 4, 8, 12, 16, 20, 24]  # full evaluations after the initial design (0: the shared start)
-PAIRED = (2, 4, 8, 12, 16, 24)
+PAIRED = (2, 4, 8, 12, 16, 20, 24)
+THIRDS = ((0, 8), (8, 16), (16, 24))  # where the budget goes, by group, in each third of the run
 GROUPS = ["calphad", "powder", "energy", "scan", "thermal", "density", "mech"]
 
 
@@ -306,6 +310,66 @@ def spend(runs: dict) -> dict:
     return out
 
 
+def by_third(runs: dict) -> dict:
+    """Where the budget goes in each third of the run (``THIRDS``, in full evaluations after the
+    design): per group, the mean share of the third's spend and the mean evaluations per run, and
+    the atomizations and tensile tests in it. A step belongs to the third its cumulative cost ends
+    in; a run's last step can end past 24 (it starts within the budget), and counts in the last."""
+    nT, nG = len(THIRDS), len(GROUPS)
+    cost = np.zeros((len(runs), nT, nG))
+    n = np.zeros_like(cost)
+    for i, r in enumerate(runs.values()):
+        prev = r["history"][0]["cost"] if r["history"][0]["batch"] == 0 else N_INIT * own_full(r)
+        for e in steps_of(r):
+            x = e["cost"] / own_full(r) - N_INIT
+            t = next((j for j, (_, hi) in enumerate(THIRDS) if x <= hi + 1e-9), nT - 1)
+            g = GROUPS.index(e["group"])
+            cost[i, t, g] += e["cost"] - prev
+            n[i, t, g] += 1
+            prev = e["cost"]
+    share = cost / np.maximum(cost.sum(axis=2, keepdims=True), 1e-9)
+    out = {}
+    for t, (lo, hi) in enumerate(THIRDS):
+        out[f"{lo}-{hi}"] = {"share": {g: float(share[:, t, gi].mean()) for gi, g in enumerate(GROUPS)},
+                             "evals_mean": {g: float(n[:, t, gi].mean()) for gi, g in enumerate(GROUPS)},
+                             "atomizations": int(n[:, t, 1].sum()), "runs_atomizing": int((n[:, t, 1] > 0).sum()),
+                             "tensile": int(n[:, t, -1].sum())}
+    return out
+
+
+def new_compositions(runs: dict) -> dict | None:
+    """The compositions a run screened (CALPHAD records it made) and then atomized: how many, in
+    how many runs, after how many full evaluations (each one's first atomization), and the furthest
+    group its lineages reached. Needs every run's records (None if a run was read from its log)."""
+    if any(r["records"] is None for r in runs.values()):
+        return None
+    when, furthest, per_run = [], [], []
+    for r in runs.values():
+        recs, h = r["records"], r["history"]
+        kids: dict[int, list[int]] = {}
+        for i, rec in enumerate(recs):
+            kids.setdefault(rec["parent"], []).append(i)
+        k = 0
+        for c, rec in enumerate(recs):
+            pw = [i for i in kids.get(c, []) if recs[i]["group"] == "powder"]
+            if rec["group"] != "calphad" or rec["batch"] == 0 or not pw:
+                continue  # a design composition, or one never atomized
+            k += 1
+            when.append(min(h[recs[i]["batch"]]["cost"] for i in pw) / own_full(r) - N_INIT)
+            todo, deep = list(pw), GROUPS.index("powder")
+            while todo:
+                j = todo.pop()
+                deep = max(deep, GROUPS.index(recs[j]["group"]))
+                todo += kids.get(j, [])
+            furthest.append(GROUPS[deep])
+        per_run.append(k)
+    third = [next((j for j, (_, hi) in enumerate(THIRDS) if x <= hi + 1e-9), len(THIRDS) - 1) for x in when]
+    return {"atomized": len(when), "runs": int(sum(k > 0 for k in per_run)), "max_per_run": max(per_run),
+            "when_median": float(np.median(when)) if when else None, "when_min": float(min(when)) if when else None,
+            "by_third": [third.count(j) for j in range(len(THIRDS))],
+            "furthest": {g: furthest.count(g) for g in GROUPS[1:]}}
+
+
 def overlap(a: dict, b: dict) -> dict:
     """Whether the runs in ``b`` repeat those in ``a`` step for step where both have steps."""
     def steps(r):  # every step as its log line records it (a log-rebuilt run keeps its line)
@@ -404,6 +468,25 @@ def tables(A_: dict, summary: dict) -> list[str]:
                 cells.append("n/a" if np.isnan(g) else f"{g:.2e}" + ("" if k == len(runs) else f" ({k})"))
             L.append(f"| {LABELS[arm]} | " + " | ".join(cells) + f" | {len(runs)} |")
         L.append("")
+    # seeds with a value at each budget: a run stops at the time cap, or at its last logged step if
+    # it ended without results (killed for memory)
+    L += ["## Seeds per arm at each budget", "",
+          "Runs with a regret at each budget (full evaluations after the design); one number where both scores "
+          "have the same count, else refined / C's rule.", "",
+          "| arm | " + " | ".join(f"{n}" for n in BUDGETS) + " |", "|---|" + "---|" * len(BUDGETS)]
+    summary["seeds_at_budget"] = {}
+    for arm, runs in A_.items():
+        if not runs:
+            continue
+        cnt = {key: {n: int(sum(not np.isnan(value_at(r, n, key)) for r in runs.values())) for n in BUDGETS}
+               for key in ("regret_refined", "regret_recommended")
+               if key in next(iter(runs.values()))["history"][-1]}
+        summary["seeds_at_budget"][arm] = {k.replace("regret_", ""): {str(n): c for n, c in v.items()}
+                                           for k, v in cnt.items()}
+        cells = [" / ".join(str(v[n]) for v in cnt.values()) if len({v[n] for v in cnt.values()}) > 1
+                 else str(next(iter(cnt.values()))[n]) for n in BUDGETS]
+        L.append(f"| {LABELS[arm]} | " + " | ".join(cells) + " |")
+    L.append("")
     comps = [("pkgfn", "eifn_sab", "regret_refined", "regret_refined"),
              ("pkgfn", "eifn_sab", "regret_recommended", "regret_recommended"),
              ("pkgfn", "eifn_c", "regret_recommended", "regret_recommended"),
@@ -447,29 +530,42 @@ def tables(A_: dict, summary: dict) -> list[str]:
         L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | "
                  + " | ".join(fmt_d(cs[n], n_all) for n in PAIRED) + f" | {tail} |")
     L.append("")
-    # The lead over the last 8 full evaluations on the same seeds: until every long run reaches 24
-    # (23 (a) runs died at ORC's home file quota), the comparison at 24 covers the easier seeds only,
-    # so the lead at 16 and 20 is also given on the seeds that reached 24
-    L += ["## The lead over the last 8 full evaluations, on the same seeds", "",
-          "d at 16, 20 and 24 full evaluations, on every seed that reached the budget and on the seeds whose "
-          "runs reached 24 (the same seeds at all three budgets).", "",
-          "| first - second | metric | seeds | d at 16 | d at 20 | d at 24 |", "|---|---|---|---|---|---|"]
-    summary["late_same_seeds"] = {}
-    late = [c for c in comps if c[0] in ("pkgfn_long", "pkgfn_d_long") and c[1] == "eifn_sab"]
+    # How much of the lead at 16 full evaluations is left at 24, on the seeds whose runs reached 24
+    # (all 48 for (a) since 16576486; 47 for (d), whose seed 1 stopped at its 9 h cap at 23.7): the
+    # per-seed change in d from 16 to 24, with its interval and p, and the share of the lead at 16
+    # that is gone by 24 (positive when EIFN closes it)
+    L += ["## The lead from 16 to 24 full evaluations, on the same seeds", "",
+          "d at 16, 20 and 24 on the seeds whose runs reached 24; the per-seed change in d from 16 to 24 [95% "
+          "interval] and its p (positive: the second arm gains on the first); the share of the lead at 16 that is "
+          "gone at 24; and the ratio of geometric-mean regrets (second over first, 10^-d) at 16 and 24.", "",
+          "| first - second | metric | seeds | d at 16 | d at 20 | d at 24 | change 16 to 24, p | lead gone | "
+          "regret ratio at 16, 24 |", "|---|---|---|---|---|---|---|---|---|"]
+    summary["lead_16_to_24"] = {}
+    late = [c for c in comps if c[0] in ("pkgfn_long", "pkgfn_d_long") and c[1] in ("eifn_sab", "eifn_c")]
     for a, b, ka, kb in late:
         if not A_[a] or not A_[b]:
             continue
-        fin = {s for s, r in A_[a].items() if not np.isnan(value_at(r, 24, ka))}
-        rows = {"every seed": A_[a], "reached 24": {s: A_[a][s] for s in fin}}
+        fin = {s: r for s, r in A_[a].items() if not np.isnan(value_at(r, 24, ka))}
+        cs = {n: paired(fin, A_[b], n, ka, kb) for n in (16, 20, 24)}
+        if not cs[24].get("n"):
+            continue
+        d16 = dict(zip(cs[16]["seeds"], cs[16]["d"]))
+        d24 = dict(zip(cs[24]["seeds"], cs[24]["d"]))
+        seeds = sorted(set(d16) & set(d24))
+        ch = np.array([d24[s] - d16[s] for s in seeds])
+        m, lo, hi = A.boot_ci(ch, A.boot_idx(len(ch)))
+        p_ch = H.sign_flip_p(ch)
+        m16, m24 = float(np.mean([d16[s] for s in seeds])), float(np.mean([d24[s] for s in seeds]))
+        gone = (m24 - m16) / -m16 if m16 < 0 else np.nan
         name = f"{a} - {b} ({ka})"
-        summary["late_same_seeds"][name] = {}
-        for which, runs in rows.items():
-            cs = {n: paired(runs, A_[b], n, ka, kb) for n in (16, 20, 24)}
-            summary["late_same_seeds"][name][which] = {str(n): {k: v for k, v in c.items() if k not in ("d", "seeds")}
-                                                       for n, c in cs.items()}
-            cells = [("n/a" if not c.get("n") else f"{c['mean']:+.2f} [{c['lo']:+.2f}, {c['hi']:+.2f}], "
-                      f"p {fmt_p(c['p'])} ({c['n']})") for c in cs.values()]
-            L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | {which} | " + " | ".join(cells) + " |")
+        summary["lead_16_to_24"][name] = {
+            **{str(n): {k: v for k, v in c.items() if k not in ("d", "seeds")} for n, c in cs.items()},
+            "change": {"n": len(ch), "mean": m, "lo": lo, "hi": hi, "p": p_ch},
+            "lead_gone": None if np.isnan(gone) else gone, "ratio_16": 10 ** -m16, "ratio_24": 10 ** -m24}
+        cells = [f"{c['mean']:+.2f} [{c['lo']:+.2f}, {c['hi']:+.2f}], p {fmt_p(c['p'])}" for c in cs.values()]
+        L.append(f"| {LABELS[a]} - {LABELS[b]} | {ka.replace('regret_', '')} | {len(seeds)} | " + " | ".join(cells)
+                 + f" | {m:+.2f} [{lo:+.2f}, {hi:+.2f}], p {fmt_p(p_ch)} | "
+                 + ("n/a" if np.isnan(gone) else f"{100 * gone:.0f}%") + f" | {10 ** -m16:.2f}, {10 ** -m24:.2f} |")
     L.append("")
     L += ["## Where pKGFN spends its budget", "",
           "Share of each run's spend (mean over runs), evaluations per run (mean, median), runs that used the "
@@ -495,6 +591,34 @@ def tables(A_: dict, summary: dict) -> list[str]:
             L.append(f"| {g} | {100 * s['share']:.1f}% | {s['evals_mean']:.1f} ({s['evals_median']:.0f}) | "
                      f"{s['runs_using']} | {s['made']} | {nc} |")
         L.append("")
+    L += ["## Where the budget goes in each third of the run", "",
+          "For the full-budget arms: per group, the share of each third's spend (mean over runs) and, in "
+          "parentheses, evaluations per run in it (mean); then the third's atomizations (in how many runs) and "
+          "tensile tests. A step counts in the third its cumulative cost ends in, and a run's last step, which can "
+          "end past 24, in the last.", ""]
+    summary["by_third"], summary["new_compositions"] = {}, {}
+    for arm in ("pkgfn_long", "pkgfn_d_long"):
+        if not A_[arm]:
+            continue
+        bt = by_third(A_[arm])
+        summary["by_third"][arm] = bt
+        L += [f"### {LABELS[arm]} ({len(A_[arm])} runs)", "",
+              "| third | " + " | ".join(GROUPS) + " | atomizations (runs) | tensile tests |",
+              "|---|" + "---|" * (len(GROUPS) + 2)]
+        for t, b in bt.items():
+            L.append(f"| {t} | " + " | ".join(f"{100 * b['share'][g]:.1f}% ({b['evals_mean'][g]:.1f})" for g in GROUPS)
+                     + f" | {b['atomizations']} ({b['runs_atomizing']}) | {b['tensile']} |")
+        L.append("")
+        nc = new_compositions(A_[arm])
+        if nc is None:
+            continue
+        summary["new_compositions"][arm] = nc
+        L += [f"New compositions atomized (screened by the run, then atomized): {nc['atomized']} in {nc['runs']} of "
+              f"{len(A_[arm])} runs (at most {nc['max_per_run']} in a run), the first after "
+              + (f"{nc['when_min']:.1f} full evaluations, the median after {nc['when_median']:.1f}; by third "
+                 f"{', '.join(map(str, nc['by_third']))}" if nc["atomized"] else "none")
+              + ". The furthest each one's lineage reached: "
+              + ", ".join(f"{g} {k}" for g, k in nc["furthest"].items()) + ".", ""]
     L += ["## The knowledge gradient by group", "",
           "Over every step of every run: the share of steps at which the group had candidates, the share of those at "
           "which its best candidate's knowledge gradient was positive, the medians of that knowledge gradient and of "
