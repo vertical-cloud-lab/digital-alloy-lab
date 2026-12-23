@@ -36,7 +36,7 @@ AS568-235, FKM 75 Shore A (ID 78.97 +/- 0.61, section 3.53 +/- 0.10), in a groov
 | Groove width (mm) | 4.75 | 4.75 |
 | Lead-in | 1.0 mm radial × 2.747 mm at 20.0°; starts inside the ring (39.0 < 39.3) | 15–20°, at least 2.5 mm long |
 
-Worst-case squeeze 16.8 % is just under Parker's 16 %; holding the groove root to +0.02 and the spigot to the top half of f7 keeps it at 16 % or more.
+Worst-case squeeze 16.8 % (the thinnest cord in the deepest gland) is above Parker's 16 % minimum, with +0.8 points to spare; the groove root's +0.05 tolerance uses most of it, so hold that tolerance.
 
 Surfaces: spigot Ra 0.4 um, turned and polished; socket bore and groove Ra 0.8 um (Trelleborg: Ra <= 0.8 for a static seal).
 

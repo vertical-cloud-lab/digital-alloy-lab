@@ -23,18 +23,27 @@
    "relief": 402.0,
    "design": 603.0
   },
-  "hold_N": 650.0,
-  "pin_shear_MPa": 4.3,
+  "hold_N": 734.2,
+  "pin_d_mm": 6.0,
+  "n_pins": 3,
+  "pin_shear_MPa": 8.655,
+  "helix_deg": 10.7,
+  "twist_deg": 45.0,
+  "lift_mm": 7.0,
   "insertion_N": [
-   75.0,
-   176.0
+   110.1,
+   198.8
   ],
-  "helix_deg": 10.4,
-  "twist_torque_Nm": [
-   1.84,
-   4.3
+  "lock_torque_Nm": [
+   2.517,
+   6.591
   ],
-  "note": "The helix draws the spigot through the O-ring while the collar turns 30 deg, so the arm pushes only the pot's weight and turns 2-6 N m, inside the UR10e flange sensor's 10 N m range. The pins hold pressure and weight; at the end they drop 1 mm into a pocket, so the collar can't be turned back while the chamber is above about +0.1 bar."
+  "unlock_torque_vented_Nm": [
+   3.654,
+   8.853
+  ],
+  "cannot_open_above_bar_g": 0.32,
+  "note": "The helix draws the spigot 7 mm through the O-ring while the collar turns 45 deg, so the arm pushes only the pot's weight and turns 2.5-6.6 N m, inside the UR10e flange sensor's 10 N m range. The pins hold pressure and weight; at the end they drop 1 mm into a notch, so the collar can't be turned back with a 9 N m limit while the chamber is above about +0.3 bar (handcalcs_r.py)."
  },
  "3_lift_yoke_face_oring": {
   "separating_N": {
@@ -55,6 +64,6 @@
   },
   "needed_N": 1187.0,
   "per_latch_N": 396.0,
-  "note": "Each latch's preload is set by its hook; over-centre latches stay shut without power. One arm can't hold the pot up and flip the first latch, so the robot version needs a second arm or a pre-catch."
+  "note": "Each latch's preload is set by its hook; over-center latches stay shut without power. One arm can't hold the pot up and flip the first latch, so the robot version needs a second arm or a pre-catch."
  }
 }

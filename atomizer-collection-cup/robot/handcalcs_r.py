@@ -133,8 +133,10 @@ def main():
         surface="spigot Ra 0.4 um, turned and polished; socket bore and groove Ra 0.8 um (Trelleborg: Ra <= 0.8 "
                 "for a static seal)")
     min_sq = sq(cs - cs_tol, depth_max)
-    res["oring_gland"]["note"] = (f"Worst-case squeeze {min_sq:.1f} % is just under Parker's 16 %; holding the groove "
-                                  "root to +0.02 and the spigot to the top half of f7 keeps it at 16 % or more.")
+    res["oring_gland"]["note"] = (
+        f"Worst-case squeeze {min_sq:.1f} % (the thinnest cord in the deepest gland) is {'above' if min_sq >= 16 else 'under'}"
+        f" Parker's 16 % minimum, with {min_sq - 16:+.1f} points to spare; the groove root's +0.05 tolerance uses most of"
+        " it, so hold that tolerance.")
 
     # ---------------------------------------------------------------- friction and the collar's torques
     w_lin = 25.0 / 10.0 * cs / 5.0                       # N per mm of seal circumference (scaled from 5 mm)

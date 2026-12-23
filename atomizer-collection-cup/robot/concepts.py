@@ -71,21 +71,23 @@ def main():
              "tension, like a hand on the wing nut. A spring-closed, air-opened clamp holds when air is lost, but "
              "the cell has no compressed air (byu-vcl notes/atomizer_automation.md).")
 
-    # 2. twist collar + radial O-ring: the pins only have to hold pressure + weight; the O-ring's squeeze is radial
-    F_hold = sep(d_rad)["design"] + W_POT
-    r_pin, lam = 52.0, math.atan(5.0 / (math.radians(30.0) * 52.0))   # 5 mm of lift over 30 deg at r = 52
-    phi = math.atan(0.15)
-    torque = [round((F * r_pin * math.tan(lam + phi) + 0.15 * F * 44.0) / 1e3, 2) for F in ins_rad]
-    pin_d, n_pins = 8.0, 3
+    # 2. twist collar + radial O-ring (the recommendation). Its numbers are the final layout's, from
+    # handcalcs_r.py (pins on the adapter, Ø6, a 45 deg twist that draws the spigot 7 mm through an AS568-235).
+    hc = json.loads((OUT / "handcalcs_r.json").read_text())
+    st, col = hc["structure_at_design_pressure"], hc["collar"]
+    g, d_ = col["cases"]["greased (mu 0.15)"], col["cases"]["dry (mu 0.35)"]
     R["2_twist_collar_radial_oring"] = dict(
-        separating_N=sep(d_rad), hold_N=round(F_hold, 0),
-        pin_shear_MPa=round(F_hold / (n_pins * area(pin_d)), 1),
-        insertion_N=[round(x, 0) for x in ins_rad], helix_deg=round(math.degrees(lam), 1),
-        twist_torque_Nm=torque,
-        note="The helix draws the spigot through the O-ring while the collar turns 30 deg, so the arm pushes only "
-             "the pot's weight and turns 2-6 N m, inside the UR10e flange sensor's 10 N m range. The pins hold "
-             "pressure and weight; at the end they drop 1 mm into a pocket, so the collar can't be turned back "
-             "while the chamber is above about +0.1 bar.")
+        separating_N=sep(d_rad), hold_N=st["load_total_N"], pin_d_mm=6.0, n_pins=3,
+        pin_shear_MPa=st["pin_shear_MPa"], helix_deg=col["helix_angle_deg"], twist_deg=45.0, lift_mm=7.0,
+        insertion_N=[g["insertion_force_from_helix_N"], d_["insertion_force_from_helix_N"]],
+        lock_torque_Nm=[g["lock_Nm"], d_["lock_Nm"]],
+        unlock_torque_vented_Nm=[g["unlock_from_notch_pot_hanging_Nm"]["vented"],
+                                 d_["unlock_from_notch_pot_hanging_Nm"]["vented"]],
+        cannot_open_above_bar_g=col["cannot_open_above_bar_g"],
+        note="The helix draws the spigot 7 mm through the O-ring while the collar turns 45 deg, so the arm pushes "
+             "only the pot's weight and turns 2.5-6.6 N m, inside the UR10e flange sensor's 10 N m range. The pins "
+             "hold pressure and weight; at the end they drop 1 mm into a notch, so the collar can't be turned back "
+             "with a 9 N m limit while the chamber is above about +0.3 bar (handcalcs_r.py).")
 
     # 3. lift yoke on a face O-ring (springs close it)
     need3 = sq_face + sep(d_face)["design"] + W_POT

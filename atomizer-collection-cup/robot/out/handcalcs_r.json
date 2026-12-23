@@ -97,7 +97,7 @@
    "ok": true
   },
   "surface": "spigot Ra 0.4 um, turned and polished; socket bore and groove Ra 0.8 um (Trelleborg: Ra <= 0.8 for a static seal)",
-  "note": "Worst-case squeeze 16.8 % is just under Parker's 16 %; holding the groove root to +0.02 and the spigot to the top half of f7 keeps it at 16 % or more."
+  "note": "Worst-case squeeze 16.8 % (the thinnest cord in the deepest gland) is above Parker's 16 % minimum, with +0.8 points to spare; the groove root's +0.05 tolerance uses most of it, so hold that tolerance."
  },
  "collar": {
   "helix_deg": 40.0,
