@@ -1,0 +1,25 @@
+id,label,tier,kg_low,kg_high,kg_basis,filter,label_dx,label_dy
+E001,"Arc melter, 5-20 g",discovery,0.005,0.02,"equipment.csv: MAM-1, 5-20 g",MAM-1,-10,0
+E041,Jeweler's powered rolling mill,discovery,0.01,0.1,"equipment.csv: bench mills, 10-100 g",,10,-10
+E045,Heated bench press,discovery,0.01,0.5,estimate: lab billets and ring-compression samples,,10,-10
+E029,Lab SPS / FAST press,discovery,0.005,0.3,Royce HP D 25 takes under 10 g; an 80 x 20 mm Al disc is about 0.27 kg (estimate),,10,10
+E002|E003,Suction or tilt-cast arc melter,screening,0.05,0.5,equipment.csv: Arc 200 200 g nominal; AM 500 up to about 500 g,,12,-14
+E006,Vacuum (tilt) caster,screening,0.5,4,equipment.csv: up to about 4 kg Cu,,12,10
+E007,Small induction melter,screening,1,10,equipment.csv: crucible furnaces for 1-10 kg,,12,-10
+E031,Lab HIP,screening,1,20,estimate: a 6.6 L hot zone (QIH 15L) holds up to about 18 kg of Al,,-12,-26
+E035,"LPBF printer, EOS M 290 class",screening,1,10,estimate: builds of a few kg; the Utah hopper takes about 1 kg,,-12,0
+E038,Wire-arc DED cell,screening,2,50,estimate: several kg/h for Al (equipment.csv),,12,-12
+E010,"VIM furnace, 10-500 lb",pilot,4.5,227,"equipment.csv: NETL VIM 10, 50 and 500 lb",VIM|vacuum induction|VACUUM INDUCTION,-30,-38
+E010,VAR/ESR furnace,pilot,23,227,"equipment.csv: NETL VAR and ESR, 50-500 lb",VAR,70,26
+E014,3D sand printer,pilot,20,500,estimate: castings poured into printed molds,,80,6
+E026,Pilot gas atomizer,pilot,30,90,Swerim: 30-90 kg steel batches (Metal AM),,-60,34
+E037,Cold-spray system,pilot,1,40,equipment.csv: XSPEE3D parts up to 40 kg,,-12,0
+E046,"Forging press, 1,500 t",pilot,50,500,estimate: ingot breakdown,,70,-16
+E048,"Extrusion press, 900 t",pilot,5,30,estimate: billets for an 8 MN press,Macrodyne,-12,0
+E017,Small die-casting machine,pilot,0.5,5,estimate: shot weight of a 200-340 t machine,,-12,0
+E043,Aluminum roughing mill,pilot,10,200,equipment.csv: pilot mills take 10-200 kg ingots,,12,-10
+E018,Gigacasting press,production,30,150,"estimate: shot weight of a 9,000-16,000 t press",,-12,0
+E032,Production HIP,production,500,5000,estimate: an 880 mm x 2.15 m hot zone,,12,-12
+E036,Multi-laser LPBF,production,10,200,estimate: builds on a 500-600 mm platform,,40,-44
+E048,"Extrusion press line, 26-60 MN",production,200,1000,estimate: billets for 7-12 in. presses,Hydro,12,10
+E044,Aluminum CASH line,production,10000,30000,estimate: DC slabs of 10-30 t,CASH,-12,0

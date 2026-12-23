@@ -1,0 +1,14 @@
+process,family,low_K_per_s,high_K_per_s,alloy,source,how_checked
+"Sand or gravity casting, typical",Production casting,0.1,1,Al-Si-Mn-Mg,https://doi.org/10.3390/machines13020160,read (Sec. 2.4)
+"Direct-chill billet, center to surface",Production casting,0.4,20,A4032,https://doi.org/10.1007/s11663-017-1016-7,search extract of the article
+Copper mold,Production casting,5.7,5.7,Al-4.5Cu,https://doi.org/10.3390/machines13020160,read (Fig. 1 caption)
+"High-pressure die casting, typical",Production casting,10,100,Al-Si-Mn-Mg,https://doi.org/10.3390/machines13020160,read (Sec. 2.4)
+Semi-solid die casting,Production casting,30,130,Al-7Si-Mg,https://doi.org/10.3390/machines13020160,read (Sec. 3.3)
+Twin-roll casting,Production casting,117.3,117.3,Al-4.5Cu,https://doi.org/10.3390/machines13020160,read (Fig. 1 caption)
+Bridgman directional solidification,Lab tools that bridge scales,0.1,2.5,,https://doi.org/10.3390/machines13020160,read (Sec. 4.2)
+"Step plate, 40 mm to 4 mm sections",Lab tools that bridge scales,3.3,11.6,A390,https://doi.org/10.3390/machines13020160,read (Sec. 3.2)
+Copper wedge mold,Lab tools that bridge scales,0.25,100,Al-Cu-Sc,https://doi.org/10.1007/978-3-031-22532-1_166,search extract of the chapter
+"Melt-spun ribbon, 46 µm thick",Lab tools that bridge scales,4040000,4040000,Al-4.6Cu-Mn,https://doi.org/10.1007/s12613-015-1143-6,search extract of the article
+"Gas-atomized powder below 38 µm, measured",AM and atomization,10000,10000,Al-Cu,https://doi.org/10.1007/s11663-013-9856-2,"search extract of the article (""of the order of 10^4 K/s"")"
+Directed energy deposition,AM and atomization,1000,100000,Al alloys,https://doi.org/10.3390/machines13020160,read (Sec. 2.1)
+Laser powder bed fusion,AM and atomization,100000,10000000,AlSi10Mg,https://doi.org/10.3390/machines13020160,read (Sec. 2.1)
