@@ -400,6 +400,10 @@ targets:
       (OSTI 3018361) tested 3D-printed GE Vernova premixer parts, in its preferred alloys, for hydrogen
       embrittlement.
     role_to_approach: Combustion technology or additive engineering lead for gas power
+    public_speaker: >-
+      Jeremee Wetherby, Carbon Solutions leader, GE Vernova (quoted in January 2025 on the 100 % hydrogen DLN
+      combustor for B- and E-class turbines)
+    public_speaker_source: https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-fueled-dln-combustor-technology-aiming-6
     email_hook: >-
       Your micromixer premixers push hydrogen through many fine passages, the feature class our printer is built
       to resolve.
@@ -1492,6 +1496,10 @@ targets:
       at Finspång in June 2021 (GT2023-103771) and has run a printed V64.3 row-1 vane with in-wall cooling, using
       25 % less cooling air, since August 2021 (RAPID + TCT 2025).
     role_to_approach: Head of hot-gas-path additive manufacturing
+    public_speaker: >-
+      Martin Lindbäck, Siemens Energy AB, Finspång (first author of GT2023-103771 on printed hot turbine parts
+      validated in engine operation)
+    public_speaker_source: https://doi.org/10.1115/GT2023-103771
     email_hook: >-
       Your printed SGT-800 vane is the public reference for our vane work, so a letter from you would carry the
       most weight.
@@ -2294,21 +2302,29 @@ targets:
   - part_id: N1-debris-filter
     target: NovaTech
     outreach: 8
-    short_name: NovaTech (printed nozzles and tie plates)
+    short_name: NovaTech (printed bottom nozzles)
     unit_or_program: >-
-      DOE Advanced Methods for Manufacturing projects: printed PWR bottom nozzles and BWR lower tie plates, with
-      flow loops for debris and pressure-drop tests
+      DOE Advanced Methods for Manufacturing SBIR projects on printed fuel-assembly bottom nozzles, with its own flow
+      loops
     location: Lynchburg, VA
     region: national
     target_type: flow-test-lab
     sector: commercial
     relation_to_part: >-
-      designed and tested printed filters: with DOE funding NovaTech printed 5 x 5 bottom-nozzle prototypes in
-      Inconel 718 and tested them for debris capture and pressure drop (2016 to 2019), and printed BWR lower tie
-      plates and tested them in 150 gpm and 2,000 gpm flow loops (2019 to 2020).
+      designed and tested printed filters: in a DOE SBIR project (2016 to 2019) NovaTech designed bottom nozzles with
+      tortuous-path debris filters and fuel-rod capture features, made by laser powder-bed printing, and tested
+      prototype designs for debris capture and pressure drop (DOE AMM newsletter, October 2019). DOE's FY2019 award
+      summaries add a full-size Inconel 718 nozzle to be tested in a full-size loop NovaTech was building, a small
+      loop being modified for 5 x 5 short fuel assemblies, and a Phase II SBIR award for printed hold-down springs and
+      bottom nozzles for BWR fuel assemblies.
     role_to_approach: Program manager for the DOE printed fuel-component projects
+    public_speaker: >-
+      George Pabis, NovaTech (principal investigator of the DOE SBIR project on printed fuel-assembly bottom nozzles,
+      in DOE's FY2019 award summaries)
+    public_speaker_source: https://www.energy.gov/documents/ne-amm-awardsummaries072019pdf
     email_hook: >-
-      Your flow loops measured debris capture on printed nozzles; we can print strut variants for you to test.
+      You printed bottom-nozzle prototypes with tortuous-path debris filters and tested their debris capture; we can
+      print strut variants for your next round.
     gain: >-
       More printed test articles with known strut sizes and alloys, and a partner for its next DOE or SBIR award.
     letter_they_provide: >-
@@ -2320,9 +2336,11 @@ targets:
     value_reason: Owns the flow-loop tests the filter needs and has designed printed filters.
     confidence: verified
     sources:
-      - https://www.energy.gov/sites/prod/files/2020/05/f74/ne-3D-printing-fuel-assembly-042320.pdf
-      - https://www.energy.gov/sites/default/files/2020/05/f74/ne-additituve-manufacturing-bwr-042320.pdf
-    notes: Its slides also planned HFIR irradiation of specimens, which ties to N2.
+      - https://www.energy.gov/sites/prod/files/2019/10/f67/ne-amm-newletter-oct-2019.pdf
+      - https://www.energy.gov/documents/ne-amm-awardsummaries072019pdf
+    notes: >-
+      DOE also posted NovaTech's program-review slides (2019 to 2021), but each carries a NovaTech
+      proprietary-information banner, so the row cites only DOE's newsletter and award summaries.
 
   - part_id: N1-debris-filter
     target: Southern Nuclear
@@ -2384,4 +2402,6 @@ targets:
     sources:
       - https://www.ornl.gov/?p=43479
       - https://world-nuclear-news.org/articles/3d-printed-components-in-service-at-tva-reactor
-    notes: BWR lower tie plates carry the debris filter there; NovaTech's printed tie plates are the closest work.
+    notes: >-
+      BWR lower tie plates carry the debris filter there; NovaTech's DOE-funded work on printed bottom nozzles for BWR
+      fuel assemblies is the closest.
