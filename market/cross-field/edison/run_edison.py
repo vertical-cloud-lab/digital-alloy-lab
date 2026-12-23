@@ -1,9 +1,13 @@
 """Edison literature queries behind market/cross-field/part_volumes.csv (issue 636, thread 1 of the wave from issue 569).
 
-    python run_edison.py submit     # create the tasks, write _task_ids.json
-    python run_edison.py wait       # block until every task finishes (run in the foreground only)
-    python run_edison.py fetch      # save each answer as markdown, plus metadata and the full trajectory as JSON
-    python run_edison.py artifacts  # save the tables each task wrote (artifacts/), and an index of every file
+    python run_edison.py submit [keys]     # create the tasks not yet in _task_ids.json
+    python run_edison.py wait              # block until every task finishes (run in the foreground only)
+    python run_edison.py fetch [keys]      # save each answer as markdown, plus metadata and the full trajectory as JSON
+    python run_edison.py artifacts [keys]  # save the tables each task wrote (artifacts/), and an index of every file
+
+Round 1 (02:20 UTC) asked one question per part plus one on qualification value. Round 2 (03:15 UTC) follows up the two
+weakest inputs: named public sources for row-1 vane prices (E2), and the yearly count and cost of debris fuel failures
+behind N1's benefit, which Edison's audit found to be the assumption that most changes the ranking.
 
 Same layout as the aerospace wave's market/edison/run_edison.py (issue 570, PR 591). The API key is read from
 EDISON_PLATFORM_API_KEY and never printed. E-mail addresses and phone numbers are scrubbed from everything saved
@@ -186,7 +190,47 @@ turbines and of avoided forced outages (dollars per megawatt-hour or per day of 
 """,
 }
 
+CONTEXT_R2 = """\
+Context. A university materials lab (Brigham Young University, Utah, USA) is estimating the market for metal additively
+manufactured parts outside aerospace. This is a follow-up question. Give every number with its source, year and units.
+When a number is an estimate, say so and show the arithmetic. Prefer primary sources (company releases, regulatory
+filings and databases, government and national-laboratory reports, conference papers, peer-reviewed papers) over trade
+press, and say when only trade press is available. Use public sources only.
+"""
+
+QUERIES_R2 = {
+    "e2_prices_r2": """
+Part family: cooled first-stage turbine vanes (nozzle segments) of heavy-duty and industrial gas turbines (GE 7F, 7FA,
+7HA and 9F; Siemens SGT-800, SGT5-4000F and SGT6-5000F; Mitsubishi 501F, 501G and 501J; Ansaldo AE94.3A; Baker Hughes
+NovaLT). A first answer put OEM spare prices at $1-3M a set of 22-32 segments, and aftermarket (PMA) prices 30-50 %
+lower, citing trade press without naming the articles. Questions: (1) name every public, citable source (title,
+publisher or agency, date, and URL or DOI) that states a price for a first-stage nozzle or vane set or segment, new or
+repaired, for any heavy-duty or aeroderivative gas turbine. Look in utility rate cases, public-power board and city
+council records, government procurement records and awards, EPRI reports, ASME Turbo Expo papers, conference talks,
+court filings and trade-press articles. Quote the price, year and engine model. (2) The ratio of a new segment's price
+to a repair's price, with sources. (3) The share of row-1 segments scrapped rather than repaired at a hot-gas-path
+inspection, with sources. (4) The lead time of a new cast first-stage nozzle set in 2022-2026, with sources. Say
+clearly when no public source exists.
+""",
+    "n1_failures_r2": """
+Part family: debris-filtering bottom nozzles and lower tie plates of light-water reactor fuel. Questions: (1) how many
+fuel assemblies (or rods) failed per year worldwide and in the United States in 2010-2024, by cause (debris fretting,
+grid-to-rod fretting, pellet-cladding interaction, corrosion and crud, manufacturing). Use the IAEA's reviews of fuel
+failures in water-cooled reactors (NF-T-2.1, NF-T-2.5 and later), EPRI's Fuel Reliability Program and INPO data,
+conference papers (TopFuel, LWR Fuel Performance) and NRC documents, and give the number of reactors and assemblies each
+count covers. (2) The debris-fretting share of failures for PWRs and BWRs, and how it changed after debris-filtering
+bottom nozzles and lower tie plates were adopted (Westinghouse DFBN and P-grid, Framatome TRAPPER and FUELGUARD, GNF
+Defender). (3) The cost of one fuel failure to a utility: lost generation from power suppression or a mid-cycle
+outage, extra inspection and reconstitution, and discharged fuel value, with dollar figures, years and sources (for
+example EPRI's statement that failures have cost individual utilities as much as $80 million). (4) Whether finer debris
+filtering (smaller flow holes; printed filters such as Westinghouse's AMBN and StrongHold, or Framatome's printed BWR
+filter) has been shown or claimed to cut debris failures further, and by how much. Say clearly when only estimates
+exist.
+""",
+}
+
 TASKS = {key: (JobNames.LITERATURE_HIGH, CONTEXT + q) for key, q in QUERIES.items()}
+TASKS.update({key: (JobNames.LITERATURE_HIGH, CONTEXT_R2 + q) for key, q in QUERIES_R2.items()})
 
 
 def client():
@@ -230,10 +274,12 @@ def wait(max_minutes=float(os.environ.get("EDISON_WAIT_MINUTES", "45")), poll=24
         time.sleep(poll)
 
 
-def fetch():
+def fetch(keys=None):
     c = client()
     ids = json.loads(IDS_FILE.read_text())["tasks"]
     for key, task_id in ids.items():
+        if keys and key not in keys:
+            continue
         task = c.get_task(task_id=task_id)
         data = task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task)
         status = str(data.get("status"))
@@ -256,7 +302,7 @@ def fetch():
         print(key, meta["status"], len(answer), "chars", flush=True)
 
 
-def artifacts():
+def artifacts(keys=None):
     """Save every artifact the literature tasks wrote: the tables as markdown, and an index of all files.
 
     Each task also stores a "pqa:docs" pickle: PaperQA's index of the papers it read, with their full-text chunks.
@@ -268,8 +314,11 @@ def artifacts():
     ids = json.loads(IDS_FILE.read_text())["tasks"]
     out_dir = HERE / "artifacts"
     out_dir.mkdir(exist_ok=True)
-    index = {}
+    index_file = out_dir / "index.json"
+    index = json.loads(index_file.read_text()) if keys and index_file.exists() else {}
     for key, task_id in ids.items():
+        if keys and key not in keys:
+            continue
         index[key] = []
         for it in c.list_files(trajectory_id=task_id).get("data", []):
             ds = it["data_storage"]
@@ -292,12 +341,12 @@ def artifacts():
             entry["saved_as"] = f"artifacts/{path.name}"
             index[key].append(entry)
             print(key, "saved", path.name, flush=True)
-    (out_dir / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    index_file.write_text(json.dumps(index, indent=1) + "\n")
 
 
 if __name__ == "__main__":
-    cmd = sys.argv[1]
-    if cmd == "submit":
-        submit(sys.argv[2:] or None)
+    cmd, keys = sys.argv[1], sys.argv[2:] or None
+    if cmd == "wait":
+        wait()
     else:
-        {"wait": wait, "fetch": fetch, "artifacts": artifacts}[cmd]()
+        {"submit": submit, "fetch": fetch, "artifacts": artifacts}[cmd](keys)
