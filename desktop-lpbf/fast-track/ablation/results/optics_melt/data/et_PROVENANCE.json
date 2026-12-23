@@ -1,0 +1,50 @@
+{
+ "study": "FT-1 ablation (issue 558)",
+ "slurm_job_id": "16498859",
+ "slurm_array_job_id": null,
+ "slurm_array_task_id": null,
+ "partition": "m12",
+ "cpus": "2",
+ "node_type": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "gpu": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running."
+ },
+ "utc_start": "2026-12-18T01:31:48Z",
+ "utc_end": "2026-12-18T01:32:14Z",
+ "exit_code": 0,
+ "commit": "b38e490e65791308315b2840e4f5f3d3d94c05e4",
+ "command": "~/nobackup/autodelete/dal_hpc/runs/558-50012939154/venv/bin/python ~/nobackup/archive/dal_hpc/runs/558-50184435306/melt/et_maps.py --lbf-summary ~/nobackup/archive/dal_hpc/runs/558-50184435306/melt/meltpool_summary.csv --out et_results.json",
+ "env_lock": {
+  "file": "envlock/env-lock.txt",
+  "sha256": "874c31b7ae9a7c2a546f56533969fe40ad09b56c8888a1e4f6b0189a6641172f"
+ },
+ "inputs": [
+  {
+   "path": "melt/et_maps.py",
+   "bytes": 7705,
+   "sha256": "ea237ac6e32b844542b9461629b135cd3de43ae7e72c0bfe965e2b47ac6de199"
+  },
+  {
+   "path": "melt/meltpool_summary.csv",
+   "bytes": 16769,
+   "sha256": "3c68fa54b42f63af088dc422c148e3acf2f825eff9c642fe47859c2dc5eec2cc"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/melt-et/maps/et_results.json",
+   "bytes": 308339,
+   "sha256": "ac7fa1420792e216d79bd2808da0ca2a77114e09f7dbe07efb345624e0ca32b2"
+  },
+  {
+   "path": "out/melt-et/maps/stderr.log",
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "out/melt-et/maps/stdout.log",
+   "bytes": 3285,
+   "sha256": "783670a1345be5c25aec6458631f19fde14c7f7ccb89159f977178f75b2cb73b"
+  }
+ ]
+}

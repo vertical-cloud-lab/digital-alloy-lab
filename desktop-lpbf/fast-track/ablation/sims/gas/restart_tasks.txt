@@ -1,0 +1,3 @@
+# task src from end maxCo np
+G1_none_dif_20_long G1_none_dif_20_co150 600 3600 400 16
+G1_none_dif_10_long G1_none_dif_10_co150 900 5000 400 16
