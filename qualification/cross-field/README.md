@@ -572,7 +572,9 @@ equivalence set on the new machine and shorter confirmatory rupture tests. That 
   - a revised Experiment Authorization Bases Document under NQA-1, which credits 316L's lower minimum strength for both
     alloys.
 - **Irradiation:** two printed capsules came through a month-long HFIR irradiation intact
-  ([ORNL, July 2025](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing)). The AMMT
+  ([ORNL, July 2025](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing)). Each had one
+  25-day cycle at about 1 dpa; one then went back for a second cycle, about 2 dpa, and neither showed deformation or a
+  containment breach ([ORNL/TM-2025/3953](https://www.osti.gov/biblio/2588255)). The AMMT
   roadmap says the capsule was "designed, printed, and qualified for insertion into HFIR" and calls it "the first
   additively manufactured component to function as a safety critical pressure-boundary component within HFIR"
   ([AMMT roadmap 2025](https://doi.org/10.2172/3001694), p. 49).
@@ -970,7 +972,7 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - 10 CFR 50 Appendix B and 50.59, the NRC's AMT pages, and the 2019 notice on lead test assemblies;
   - Westinghouse's NRC workshop slides (ML20344A013, ML23324A243) and the AMBN flysheet;
   - EPRI NP-2681 and ORNL/SPR-2021/2093 (cobalt);
-  - ORNL/TM-2025/4179, ORNL/TM-2026/4484 and ORNL/TM-2018/897 (capsules), and ORNL/TM-2021/2210 (the Browns Ferry
+  - ORNL/TM-2025/3953, ORNL/TM-2025/4179, ORNL/TM-2026/4484 and ORNL/TM-2018/897 (capsules), and ORNL/TM-2021/2210 (the Browns Ferry
     channel fasteners);
   - ANL-AMMT-028 (the draft code case) and DOE O 414.1F;
   - reactor access: NSUF's 2026 user-access slides and its May 2026 rapid-turnaround review (INL/MIS-26-92094), and
