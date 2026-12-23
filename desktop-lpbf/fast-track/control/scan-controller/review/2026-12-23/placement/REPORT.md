@@ -47,8 +47,11 @@ their outputs.
   not pressed.
   - **The maker's drawing** joins A to B and C to D across the body.
   - **The CPL (0°)** puts A and B on our two `BTN_RC` pads, which is right.
-  - **Why it matters:** at 90° or 270°, the switch would short `BTN_RC` to `GND`, so the permit latch would set
-    without a person pressing RESET.
+  - **Why it matters:** a switch whose joined pins straddled `BTN_RC` and `GND` would hold RESET pressed, so the
+    permit latch would set without a person.
+  - **It can't happen through a quarter-turn.** The pad pattern is a rectangle (6.5 × 3.7 mm), so at 90° or 270°
+    the terminals would miss the pads (`../pinouts-rest/REPORT.md`), and 180° is electrically the same. The
+    meter check covers a wrong part or a bridge.
   - [XKB TS-1187A data sheet](https://www.lcsc.com/datasheet/C318884.pdf)
 
 ## Next revision

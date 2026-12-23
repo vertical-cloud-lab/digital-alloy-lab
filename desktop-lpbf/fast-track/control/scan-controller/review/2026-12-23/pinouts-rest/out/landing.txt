@@ -1,0 +1,103 @@
+SW2   C318884  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [60.0, -35.0, 0.0] JLC fp SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5: CCW worst 0.025 mm, CW worst 0.025 mm
+        CCW map: J1(A)->our 1(1|BTN_RC); J2(B)->our 1(1|BTN_RC); J3(C)->our 2(2|GND); J4(D)->our 2(2|GND)
+U10   C77273   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [66.0, -13.0, 180.0] JLC fp VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR: CCW worst 0.150 mm, CW worst 0.150 mm
+        CCW map: J8(VCC)->our 8(VCC|+3V3); J7(REXT/CEXT)->our 7(RCext|WDS_RC); J6(CEXT)->our 6(Cext|WDS_C); J5(Q)->our 5(Q|SYNC_OK); J4(GND)->our 4(GND|GND); J3(CLR#)->our 3(~{CLR}|WD_CLR); J2(B)->our 2(B|XY_SYNC); J1(A#)->our 1(~{A}|GND)
+U12   C77273   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [66.0, -23.0, 180.0] JLC fp VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR: CCW worst 0.150 mm, CW worst 0.150 mm
+        CCW map: J8(VCC)->our 8(VCC|+3V3); J7(REXT/CEXT)->our 7(RCext|WDH_RC); J6(CEXT)->our 6(Cext|WDH_C); J5(Q)->our 5(Q|HB_OK); J4(GND)->our 4(GND|GND); J3(CLR#)->our 3(~{CLR}|WD_CLR); J2(B)->our 2(B|WD_HB); J1(A#)->our 1(~{A}|GND)
+U51   C77273   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [74.0, -31.0, 180.0] JLC fp VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR: CCW worst 0.150 mm, CW worst 0.150 mm
+        CCW map: J8(VCC)->our 8(VCC|+3V3); J7(REXT/CEXT)->our 7(RCext|HBP_RC); J6(CEXT)->our 6(Cext|HBP_C); J5(Q)->our 5(Q|P2_OK); J4(GND)->our 4(GND|GND); J3(CLR#)->our 3(~{CLR}|WD_CLR); J2(B)->our 2(B|+3V3); J1(A#)->our 1(~{A}|IN4)
+U52   C77273   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [84.0, -31.0, 180.0] JLC fp VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR: CCW worst 0.150 mm, CW worst 0.150 mm
+        CCW map: J8(VCC)->our 8(VCC|+3V3); J7(REXT/CEXT)->our 7(RCext|DW_RC); J6(CEXT)->our 6(Cext|DW_C); J5(Q)->our 5(Q|DWELL_WIN); J4(GND)->our 4(GND|GND); J3(CLR#)->our 3(~{CLR}|GATE_DRV); J2(B)->our 2(B|GATE_DRV); J1(A#)->our 1(~{A}|GND)
+U11   C7666    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [78.033, -18.0, 180.0] JLC fp SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR: CCW worst 0.195 mm, CW worst 0.195 mm
+        CCW map: J5(VCC)->our 5(VCC|+3V3); J4(Y)->our 4(|ARM); J3(GND)->our 3(GND|GND); J2(B)->our 2(|HB_OK); J1(A)->our 1(|SYNC_OK)
+U13   C7666    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [88.033, -18.0, 180.0] JLC fp SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR: CCW worst 0.195 mm, CW worst 0.195 mm
+        CCW map: J5(VCC)->our 5(VCC|+3V3); J4(Y)->our 4(|GATE_DRV); J3(GND)->our 3(GND|GND); J2(B)->our 2(|ARM); J1(A)->our 1(|GATE_REQ)
+U54   C7666    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [88.033, -38.5, 180.0] JLC fp SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR: CCW worst 0.195 mm, CW worst 0.195 mm
+        CCW map: J5(VCC)->our 5(VCC|+3V3); J4(Y)->our 4(|FAULT_RAW); J3(GND)->our 3(GND|GND); J2(B)->our 2(|NDWELL); J1(A)->our 1(|GATE_DRV)
+U50   C16360   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [66.033, -31.0, 180.0] JLC fp SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR: CCW worst 0.195 mm, CW worst 0.195 mm
+        CCW map: J5(VCC)->our 5(VCC|+3V3); J4(Y)->our 4(|P1_OK); J3(GND)->our 3(GND|GND); J2(B)->our 2(|IN2); J1(A)->our 1(|IN1)
+U53   C98856   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [92.0, -31.0, 180.0] JLC fp VSSOP-8_L2.3-W2.0-P0.50-LS3.1-BR: CCW worst 0.003 mm, CW worst 0.003 mm
+        CCW map: J5(2Y)->our 5(|BTN); J6(3A)->our 6(|FAULT_F); J7(1Y)->our 7(|NDWELL); J8(VCC)->our 8(VCC|+3V3); J4(GND)->our 4(GND|GND); J3(2A)->our 3(|BTN_RC); J2(3Y)->our 2(|NFAULT); J1(1A)->our 1(|DWELL_WIN)
+U55   C22046   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [70.0, -38.5, 180.0] JLC fp SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR: CCW worst 0.212 mm, CW worst 0.212 mm
+        CCW map: J3(B)->our 3(|P2_OK); J2(GND)->our 2(GND|GND); J1(A)->our 1(|P1_OK); J6(C)->our 6(|NFAULT); J5(VCC)->our 5(VCC|+3V3); J4(Y)->our 4(|PERMITS_OK)
+U57   C22046   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [96.0, -38.5, 180.0] JLC fp SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR: CCW worst 0.212 mm, CW worst 0.212 mm
+        CCW map: J3(B)->our 3(|DWELL_WIN); J2(GND)->our 2(GND|GND); J1(A)->our 1(|GATE_DRV); J6(C)->our 6(|PERMIT); J5(VCC)->our 5(VCC|+3V3); J4(Y)->our 4(|GATE_FINAL)
+U56   C128412  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [78.0, -38.5, 180.0] JLC fp SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR: CCW worst 0.212 mm, CW worst 0.212 mm
+        CCW map: J3(D)->our 3(D|PERMITS_OK); J2(GND)->our 2(GND|GND); J1(CLK)->our 1(C|BTN); J6(CLR#)->our 6(~{CLR}|PERMITS_OK); J5(VCC)->our 5(VCC|+3V3); J4(Q)->our 4(Q|PERMIT)
+U33   C8963    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [62.0, -72.0, 180.0] JLC fp SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL: CCW worst 0.230 mm, CW worst 0.230 mm
+        CCW map: J1(RO)->our 1(RO|unconnected-(U33-RO-Pad1)); J2(RE#)->our 2(~{RE}|+3V3_H); J3(DE)->our 3(DE|+3V3_H); J4(DI)->our 4(DI|H_CLK); J8(VCC)->our 8(VCC|+3V3_H); J7(B)->our 7(B|CLK_N); J6(A)->our 6(A|CLK_P); J5(GND)->our 5(GND|GND_H)
+U34   C8963    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [55.0, -72.0, 180.0] JLC fp SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL: CCW worst 0.230 mm, CW worst 0.230 mm
+        CCW map: J1(RO)->our 1(RO|unconnected-(U34-RO-Pad1)); J2(RE#)->our 2(~{RE}|+3V3_H); J3(DE)->our 3(DE|+3V3_H); J4(DI)->our 4(DI|H_SYNC); J8(VCC)->our 8(VCC|+3V3_H); J7(B)->our 7(B|SYNC_N); J6(A)->our 6(A|SYNC_P); J5(GND)->our 5(GND|GND_H)
+U35   C8963    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [48.0, -72.0, 180.0] JLC fp SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL: CCW worst 0.230 mm, CW worst 0.230 mm
+        CCW map: J1(RO)->our 1(RO|unconnected-(U35-RO-Pad1)); J2(RE#)->our 2(~{RE}|+3V3_H); J3(DE)->our 3(DE|+3V3_H); J4(DI)->our 4(DI|H_X); J8(VCC)->our 8(VCC|+3V3_H); J7(B)->our 7(B|X_N); J6(A)->our 6(A|X_P); J5(GND)->our 5(GND|GND_H)
+U36   C8963    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [41.0, -72.0, 180.0] JLC fp SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL: CCW worst 0.230 mm, CW worst 0.230 mm
+        CCW map: J1(RO)->our 1(RO|unconnected-(U36-RO-Pad1)); J2(RE#)->our 2(~{RE}|+3V3_H); J3(DE)->our 3(DE|+3V3_H); J4(DI)->our 4(DI|H_Y); J8(VCC)->our 8(VCC|+3V3_H); J7(B)->our 7(B|Y_N); J6(A)->our 6(A|Y_P); J5(GND)->our 5(GND|GND_H)
+U38   C8963    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [27.0, -72.0, 180.0] JLC fp SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL: CCW worst 0.230 mm, CW worst 0.230 mm
+        CCW map: J1(RO)->our 1(RO|H_STATUS); J2(RE#)->our 2(~{RE}|GND_H); J3(DE)->our 3(DE|GND_H); J4(DI)->our 4(DI|GND_H); J8(VCC)->our 8(VCC|+3V3_H); J7(B)->our 7(B|ST_N); J6(A)->our 6(A|ST_P); J5(GND)->our 5(GND|GND_H)
+U41   C359074  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [119.5, -50.0, 0.0] JLC fp OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(AN)->our 1(|FL1); J2(CA)->our 2(|0V_F); J4(COL)->our 4(|IN1); J3(EM)->our 3(|GND)
+U42   C359074  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [125.0, -50.0, 0.0] JLC fp OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(AN)->our 1(|FL2); J2(CA)->our 2(|0V_F); J4(COL)->our 4(|IN2); J3(EM)->our 3(|GND)
+U43   C359074  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [130.5, -50.0, 0.0] JLC fp OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(AN)->our 1(|FL3); J2(CA)->our 2(|0V_F); J4(COL)->our 4(|IN3); J3(EM)->our 3(|GND)
+U44   C359074  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [136.0, -50.0, 0.0] JLC fp OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(AN)->our 1(|FL4); J2(CA)->our 2(|0V_F); J4(COL)->our 4(|IN4); J3(EM)->our 3(|GND)
+Q1    C8545    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [93.546, -73.635, 180.0] JLC fp SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR: CCW worst 0.083 mm, CW worst 0.083 mm
+        CCW map: J1(G)->our 1(G|NARM); J2(S)->our 2(S|GND_L); J3(D)->our 3(D|OPA_IN)
+Q2    C8545    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [82.383, -78.95, 180.0] JLC fp SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR: CCW worst 0.083 mm, CW worst 0.083 mm
+        CCW map: J1(G)->our 1(G|NARM); J2(S)->our 2(S|GND_L); J3(D)->our 3(D|ARM_L)
+D20   C32677   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [52.565, -82.9, 0.0] JLC fp SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR: CCW worst 0.218 mm, CW worst 0.218 mm
+        CCW map: J1(A1)->our 1(A1|CLK_N); J2(A1)->our 2(A2|CLK_P); J3(K)->our 3(common|GND_H)
+D21   C32677   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [48.215, -82.685, 270.0] JLC fp SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR: CCW worst 0.218 mm, CW worst 0.975 mm
+        CCW map: J1(A1)->our 1(A1|SYNC_N); J2(A1)->our 2(A2|SYNC_P); J3(K)->our 3(common|GND_H)
+D22   C32677   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [44.195, -82.685, 270.0] JLC fp SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR: CCW worst 0.218 mm, CW worst 0.975 mm
+        CCW map: J1(A1)->our 1(A1|X_N); J2(A1)->our 2(A2|X_P); J3(K)->our 3(common|GND_H)
+D23   C32677   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [40.175, -82.685, 270.0] JLC fp SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR: CCW worst 0.218 mm, CW worst 0.975 mm
+        CCW map: J1(A1)->our 1(A1|Y_N); J2(A1)->our 2(A2|Y_P); J3(K)->our 3(common|GND_H)
+D25   C32677   gerber: worst pad offset 0.000 mm, worst size diff 0.875 mm | CPL [32.135, -82.685, 270.0] JLC fp SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR: CCW worst 0.218 mm, CW worst 0.975 mm
+        CCW map: J1(A1)->our 1(A1|ST_N); J2(A1)->our 2(A2|ST_P); J3(K)->our 3(common|GND_H)
+D51   C81598   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [123.517, -56.15, 0.0] JLC fp SOD-123F_L2.7-W1.6-LS3.8-RD: CCW worst 0.086 mm, CW worst 0.086 mm
+        CCW map: J2(A)->our 2(A|0V_F); J1(K)->our 1(K|FA1)
+D52   C81598   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [132.518, -56.15, 0.0] JLC fp SOD-123F_L2.7-W1.6-LS3.8-RD: CCW worst 0.086 mm, CW worst 0.086 mm
+        CCW map: J2(A)->our 2(A|0V_F); J1(K)->our 1(K|FA2)
+D53   C81598   gerber: worst pad offset 0.000 mm, worst size diff 0.600 mm | CPL [123.692, -58.9, 180.0] JLC fp SOD-123F_L2.7-W1.6-LS3.8-RD: CCW worst 0.086 mm, CW worst 0.086 mm
+        CCW map: J2(A)->our 2(A|0V_F); J1(K)->our 1(K|FA3)
+D54   C81598   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [136.73, -57.4, 270.0] JLC fp SOD-123F_L2.7-W1.6-LS3.8-RD: CCW worst 0.085 mm, CW worst 0.085 mm
+        CCW map: J2(A)->our 2(A|0V_F); J1(K)->our 1(K|FL4)
+D4    C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [21.775, -19.8, 0.0] JLC fp LED0603-RD: CCW worst 0.038 mm, CW worst 0.038 mm
+        CCW map: J2(A)->our 2(A|LED_PWR); J1(K)->our 1(K|GND)
+D5    C2286    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [100.713, -40.95, 270.0] JLC fp LED-SMD_L1.6-W0.8-R-RD: CCW worst 0.037 mm, CW worst 0.037 mm
+        CCW map: J2(K)->our 1(K|GND); J1(A)->our 2(A|LED_GATE)
+D6    C2287    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [86.112, -11.175, 0.0] JLC fp LED0603-R-RD: CCW worst 0.037 mm, CW worst 0.037 mm
+        CCW map: J1(A)->our 2(A|LED_ARM); J2(K)->our 1(K|GND)
+D7    C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [68.85, -57.575, 270.0] JLC fp LED0603-RD: CCW worst 0.038 mm, CW worst 0.038 mm
+        CCW map: J2(A)->our 2(A|LED_HEAD); J1(K)->our 1(K|GND_H)
+D8    C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [103.05, -57.425, 0.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|LED_LASER); J1(K)->our 1(K|GND_L)
+D9    C2286    gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [91.463, -79.05, 0.0] JLC fp LED-SMD_L1.6-W0.8-R-RD: CCW worst 0.038 mm, CW worst 0.038 mm
+        CCW map: J2(K)->our 1(K|GND_L); J1(A)->our 2(A|LED_GATE_L)
+D41   C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [118.98, -55.9, 0.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|FA1); J1(K)->our 1(K|FL1)
+D42   C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [127.98, -55.9, 0.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|FA2); J1(K)->our 1(K|FL2)
+D43   C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.350 mm | CPL [127.98, -58.15, 180.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|FA3); J1(K)->our 1(K|FL3)
+D60   C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [70.188, -32.55, 270.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|LED_P1); J1(K)->our 1(K|GND)
+D61   C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [71.862, -43.275, 180.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|LED_P2); J1(K)->our 1(K|GND)
+D62   C12624   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [100.138, -33.725, 180.0] JLC fp LED0603-RD: CCW worst 0.039 mm, CW worst 0.039 mm
+        CCW map: J2(A)->our 2(A|LED_PERMIT); J1(K)->our 1(K|GND)
+J9    C492401  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [53.75, -34.395, 270.0] JLC fp HDR-TH_2P-P2.54-V-M: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(1)->our 1(Pin_1|BTN_RC); J2(2)->our 2(Pin_2|GND)
+JP1   C492401  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [160.79, -30.77, 270.0] JLC fp HDR-TH_2P-P2.54-V-M: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(1)->our 1(Pin_1|SERVICE); J2(2)->our 2(Pin_2|GND)
+JP2   C492401  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [88.88, -27.25, 180.0] JLC fp HDR-TH_2P-P2.54-V-M: CCW worst 0.000 mm, CW worst 0.000 mm
+        CCW map: J1(1)->our 1(Pin_1|DW_JP); J2(2)->our 2(Pin_2|DW_RC)
+L1    C83451   gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [159.9, -37.845, 0.0] JLC fp IND-SMD_L6.0-W6.0: CCW worst 0.250 mm, CW worst 0.250 mm
+        CCW map: J2(2)->our 2(2|+5V); J1(1)->our 1(1|BUCK_SW)
+F1    C151135  gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm | CPL [147.96, -84.5, 90.0] JLC fp F1206: CCW worst 0.045 mm, CW worst 0.045 mm
+        CCW map: J1(1)->our 1(|+24V_IN); J2(2)->our 2(|+24V_F)
+U2    -        gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm
+U37   -        gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm
+D24   -        gerber: worst pad offset 0.000 mm, worst size diff 0.000 mm

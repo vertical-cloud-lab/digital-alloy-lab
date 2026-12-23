@@ -1,0 +1,5 @@
+outline 166.00 x 100.00 mm; notch r 6.00 mm centered x 83.00, 0.20 mm outside the edge y=-100 (measured)
+3.2 mm plated holes (measured, Gerber frame): [(5.0, -5.0), (5.0, -93.0), (13.45, -89.32), (60.55, -89.32), (106.0, -5.0), (161.0, -93.0)]
+GAP 0.0 mm (estimate): boss clearances (mm, + = clear) [(-0.27, (0.0, -55.0)), (1.05, (-89.0, -55.0)), (1.05, (89.0, -55.0))]; back wall gap 12.25
+GAP 1.0 mm (estimate): boss clearances (mm, + = clear) [(0.73, (0.0, -55.0)), (1.05, (-89.0, -55.0)), (1.05, (89.0, -55.0))]; back wall gap 11.25
+GAP 2.0 mm (estimate): boss clearances (mm, + = clear) [(0.38, (0.0, -55.0)), (1.12, (-89.0, -55.0)), (1.12, (89.0, -55.0))]; back wall gap 10.25

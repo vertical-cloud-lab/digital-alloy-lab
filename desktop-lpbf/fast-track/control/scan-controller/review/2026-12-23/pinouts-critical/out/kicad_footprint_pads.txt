@@ -1,0 +1,276 @@
+=== U22 fp=Package_TO_SOT_SMD:SOT-89-3 at=(108.000,63.000) rot=0 layer=F.Cu
+  pad 1     smd       roundrect local=( -1.950, -1.500) r=0    size=1.300x0.900 drill=             abs=(106.050,61.500) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.25
+  pad 2     smd       custom    local=( -1.863,  0.000) r=0    size=1.475x0.900 drill=             abs=(106.138,63.000) layers=[F.Cu F.Mask F.Paste] net=GND_L 
+  pad 3     smd       roundrect local=( -1.950,  1.500) r=0    size=1.300x0.900 drill=             abs=(106.050,64.500) layers=[F.Cu F.Mask F.Paste] net=+12V_L roundrect_rratio=0.25
+=== U23 fp=Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm at=(91.000,50.000) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -4.650, -4.445) r=270  size=2.050x0.600 drill=             abs=(95.445,45.350) layers=[F.Cu F.Mask F.Paste] net=+3V3 roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -4.650, -3.175) r=270  size=2.050x0.600 drill=             abs=(94.175,45.350) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -4.650, -1.905) r=270  size=2.050x0.600 drill=             abs=(92.905,45.350) layers=[F.Cu F.Mask F.Paste] net=DAC_SCLK roundrect_rratio=0.25
+  pad 4     smd       roundrect local=( -4.650, -0.635) r=270  size=2.050x0.600 drill=             abs=(91.635,45.350) layers=[F.Cu F.Mask F.Paste] net=DAC_MOSI roundrect_rratio=0.25
+  pad 5     smd       roundrect local=( -4.650,  0.635) r=270  size=2.050x0.600 drill=             abs=(90.365,45.350) layers=[F.Cu F.Mask F.Paste] net=DAC_CS roundrect_rratio=0.25
+  pad 6     smd       roundrect local=( -4.650,  1.905) r=270  size=2.050x0.600 drill=             abs=(89.095,45.350) layers=[F.Cu F.Mask F.Paste] net=LASER_PG roundrect_rratio=0.25
+  pad 7     smd       roundrect local=( -4.650,  3.175) r=270  size=2.050x0.600 drill=             abs=(87.825,45.350) layers=[F.Cu F.Mask F.Paste] net=+3V3 roundrect_rratio=0.25
+  pad 8     smd       roundrect local=( -4.650,  4.445) r=270  size=2.050x0.600 drill=             abs=(86.555,45.350) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.25
+  pad 9     smd       roundrect local=(  4.650,  4.445) r=270  size=2.050x0.600 drill=             abs=(86.555,54.650) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.25
+  pad 10    smd       roundrect local=(  4.650,  3.175) r=270  size=2.050x0.600 drill=             abs=(87.825,54.650) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.25
+  pad 11    smd       roundrect local=(  4.650,  1.905) r=270  size=2.050x0.600 drill=             abs=(89.095,54.650) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.25
+  pad 12    smd       roundrect local=(  4.650,  0.635) r=270  size=2.050x0.600 drill=             abs=(90.365,54.650) layers=[F.Cu F.Mask F.Paste] net=L_CS roundrect_rratio=0.25
+  pad 13    smd       roundrect local=(  4.650, -0.635) r=270  size=2.050x0.600 drill=             abs=(91.635,54.650) layers=[F.Cu F.Mask F.Paste] net=L_MOSI roundrect_rratio=0.25
+  pad 14    smd       roundrect local=(  4.650, -1.905) r=270  size=2.050x0.600 drill=             abs=(92.905,54.650) layers=[F.Cu F.Mask F.Paste] net=L_SCLK roundrect_rratio=0.25
+  pad 15    smd       roundrect local=(  4.650, -3.175) r=270  size=2.050x0.600 drill=             abs=(94.175,54.650) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.25
+  pad 16    smd       roundrect local=(  4.650, -4.445) r=270  size=2.050x0.600 drill=             abs=(95.445,54.650) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.25
+=== U1 fp=Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm at=(152.000,37.000) rot=0 layer=F.Cu
+  pad       smd       roundrect local=( -0.600, -0.775) r=0    size=0.970x1.250 drill=             abs=(151.400,36.225) layers=[F.Paste] net= roundrect_rratio=0.25
+  pad       smd       roundrect local=( -0.600,  0.775) r=0    size=0.970x1.250 drill=             abs=(151.400,37.775) layers=[F.Paste] net= roundrect_rratio=0.25
+  pad       smd       roundrect local=(  0.600, -0.775) r=0    size=0.970x1.250 drill=             abs=(152.600,36.225) layers=[F.Paste] net= roundrect_rratio=0.25
+  pad       smd       roundrect local=(  0.600,  0.775) r=0    size=0.970x1.250 drill=             abs=(152.600,37.775) layers=[F.Paste] net= roundrect_rratio=0.25
+  pad 1     smd       roundrect local=( -2.650, -1.905) r=0    size=1.600x0.600 drill=             abs=(149.350,35.095) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -2.650, -0.635) r=0    size=1.600x0.600 drill=             abs=(149.350,36.365) layers=[F.Cu F.Mask F.Paste] net=+24V roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -2.650,  0.635) r=0    size=1.600x0.600 drill=             abs=(149.350,37.635) layers=[F.Cu F.Mask F.Paste] net=BUCK_EN roundrect_rratio=0.25
+  pad 4     smd       roundrect local=( -2.650,  1.905) r=0    size=1.600x0.600 drill=             abs=(149.350,38.905) layers=[F.Cu F.Mask F.Paste] net=BUCK_RON roundrect_rratio=0.25
+  pad 5     smd       roundrect local=(  2.650,  1.905) r=0    size=1.600x0.600 drill=             abs=(154.650,38.905) layers=[F.Cu F.Mask F.Paste] net=BUCK_FB roundrect_rratio=0.25
+  pad 6     smd       roundrect local=(  2.650,  0.635) r=0    size=1.600x0.600 drill=             abs=(154.650,37.635) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U1-PGOOD-Pad6) roundrect_rratio=0.25
+  pad 7     smd       roundrect local=(  2.650, -0.635) r=0    size=1.600x0.600 drill=             abs=(154.650,36.365) layers=[F.Cu F.Mask F.Paste] net=BUCK_BST roundrect_rratio=0.25
+  pad 8     smd       roundrect local=(  2.650, -1.905) r=0    size=1.600x0.600 drill=             abs=(154.650,35.095) layers=[F.Cu F.Mask F.Paste] net=BUCK_SW roundrect_rratio=0.25
+  pad 9     smd       rect      local=(  0.000,  0.000) r=0    size=2.410x3.100 drill=             abs=(152.000,37.000) layers=[F.Cu F.Mask] net=GND 
+=== J3 fp=Connector_Phoenix_MC:PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal at=(93.285,92.000) rot=0 layer=F.Cu
+  pad 1     thru_hole roundrect local=(  0.000,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(93.285,92.000) layers=[*.Cu *.Mask] net=GATE_OUT roundrect_rratio=0.138889
+  pad 2     thru_hole oval      local=(  3.810,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(97.095,92.000) layers=[*.Cu *.Mask] net=GND_L 
+  pad 3     thru_hole oval      local=(  7.620,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(100.905,92.000) layers=[*.Cu *.Mask] net=AOUT 
+  pad 4     thru_hole oval      local=( 11.430,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(104.715,92.000) layers=[*.Cu *.Mask] net=GND_L 
+=== U26 fp=Package_SO:SOIC-8_3.9x4.9mm_P1.27mm at=(100.000,73.000) rot=0 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.475, -1.905) r=0    size=1.950x0.600 drill=             abs=(97.525,71.095) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U26-NC-Pad1) roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -2.475, -0.635) r=0    size=1.950x0.600 drill=             abs=(97.525,72.365) layers=[F.Cu F.Mask F.Paste] net=OPA_FB roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -2.475,  0.635) r=0    size=1.950x0.600 drill=             abs=(97.525,73.635) layers=[F.Cu F.Mask F.Paste] net=OPA_IN roundrect_rratio=0.25
+  pad 4     smd       roundrect local=( -2.475,  1.905) r=0    size=1.950x0.600 drill=             abs=(97.525,74.905) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.25
+  pad 5     smd       roundrect local=(  2.475,  1.905) r=0    size=1.950x0.600 drill=             abs=(102.475,74.905) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U26-NC-Pad5) roundrect_rratio=0.25
+  pad 6     smd       roundrect local=(  2.475,  0.635) r=0    size=1.950x0.600 drill=             abs=(102.475,73.635) layers=[F.Cu F.Mask F.Paste] net=OPA_OUT roundrect_rratio=0.25
+  pad 7     smd       roundrect local=(  2.475, -0.635) r=0    size=1.950x0.600 drill=             abs=(102.475,72.365) layers=[F.Cu F.Mask F.Paste] net=+12V_L roundrect_rratio=0.25
+  pad 8     smd       roundrect local=(  2.475, -1.905) r=0    size=1.950x0.600 drill=             abs=(102.475,71.095) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U26-NC-Pad8) roundrect_rratio=0.25
+=== U24 fp=Package_SO:VSSOP-8_3x3mm_P0.65mm at=(92.000,64.000) rot=0 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.112, -0.975) r=0    size=1.625x0.500 drill=             abs=(89.888,63.025) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -2.112, -0.325) r=0    size=1.625x0.500 drill=             abs=(89.888,63.675) layers=[F.Cu F.Mask F.Paste] net=VREF_2V5 roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -2.112,  0.325) r=0    size=1.625x0.500 drill=             abs=(89.888,64.325) layers=[F.Cu F.Mask F.Paste] net=DAC_OUT roundrect_rratio=0.25
+  pad 4     smd       roundrect local=( -2.112,  0.975) r=0    size=1.625x0.500 drill=             abs=(89.888,64.975) layers=[F.Cu F.Mask F.Paste] net=DAC_OUT roundrect_rratio=0.25
+  pad 5     smd       roundrect local=(  2.112,  0.975) r=0    size=1.625x0.500 drill=             abs=(94.112,64.975) layers=[F.Cu F.Mask F.Paste] net=L_CS roundrect_rratio=0.25
+  pad 6     smd       roundrect local=(  2.112,  0.325) r=0    size=1.625x0.500 drill=             abs=(94.112,64.325) layers=[F.Cu F.Mask F.Paste] net=L_SCLK roundrect_rratio=0.25
+  pad 7     smd       roundrect local=(  2.112, -0.325) r=0    size=1.625x0.500 drill=             abs=(94.112,63.675) layers=[F.Cu F.Mask F.Paste] net=L_MOSI roundrect_rratio=0.25
+  pad 8     smd       roundrect local=(  2.112, -0.975) r=0    size=1.625x0.500 drill=             abs=(94.112,63.025) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.25
+=== J2 fp=Connector_Dsub:DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm at=(53.620,87.900) rot=0 layer=F.Cu
+  pad 0     thru_hole circle    local=(-40.170,  1.420) r=0    size=4.000x4.000 drill=3.2          abs=(13.450,89.320) layers=[*.Cu *.Mask] net=CHASSIS 
+  pad 0     thru_hole circle    local=(  6.930,  1.420) r=0    size=4.000x4.000 drill=3.2          abs=(60.550,89.320) layers=[*.Cu *.Mask] net=CHASSIS 
+  pad 1     thru_hole rect      local=(  0.000,  0.000) r=0    size=1.600x1.600 drill=1            abs=(53.620,87.900) layers=[*.Cu *.Mask] net=CLK_N 
+  pad 2     thru_hole circle    local=( -2.770,  0.000) r=0    size=1.600x1.600 drill=1            abs=(50.850,87.900) layers=[*.Cu *.Mask] net=SYNC_N 
+  pad 3     thru_hole circle    local=( -5.540,  0.000) r=0    size=1.600x1.600 drill=1            abs=(48.080,87.900) layers=[*.Cu *.Mask] net=X_N 
+  pad 4     thru_hole circle    local=( -8.310,  0.000) r=0    size=1.600x1.600 drill=1            abs=(45.310,87.900) layers=[*.Cu *.Mask] net=Y_N 
+  pad 5     thru_hole circle    local=(-11.080,  0.000) r=0    size=1.600x1.600 drill=1            abs=(42.540,87.900) layers=[*.Cu *.Mask] net=Z_N 
+  pad 6     thru_hole circle    local=(-13.850,  0.000) r=0    size=1.600x1.600 drill=1            abs=(39.770,87.900) layers=[*.Cu *.Mask] net=ST_N 
+  pad 7     thru_hole circle    local=(-16.620,  0.000) r=0    size=1.600x1.600 drill=1            abs=(37.000,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad7) 
+  pad 8     thru_hole circle    local=(-19.390,  0.000) r=0    size=1.600x1.600 drill=1            abs=(34.230,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad8) 
+  pad 9     thru_hole circle    local=(-22.160,  0.000) r=0    size=1.600x1.600 drill=1            abs=(31.460,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad9) 
+  pad 10    thru_hole circle    local=(-24.930,  0.000) r=0    size=1.600x1.600 drill=1            abs=(28.690,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad10) 
+  pad 11    thru_hole circle    local=(-27.700,  0.000) r=0    size=1.600x1.600 drill=1            abs=(25.920,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad11) 
+  pad 12    thru_hole circle    local=(-30.470,  0.000) r=0    size=1.600x1.600 drill=1            abs=(23.150,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad12) 
+  pad 13    thru_hole circle    local=(-33.240,  0.000) r=0    size=1.600x1.600 drill=1            abs=(20.380,87.900) layers=[*.Cu *.Mask] net=unconnected-(J2-Pad13) 
+  pad 14    thru_hole circle    local=( -1.385,  2.840) r=0    size=1.600x1.600 drill=1            abs=(52.235,90.740) layers=[*.Cu *.Mask] net=CLK_P 
+  pad 15    thru_hole circle    local=( -4.155,  2.840) r=0    size=1.600x1.600 drill=1            abs=(49.465,90.740) layers=[*.Cu *.Mask] net=SYNC_P 
+  pad 16    thru_hole circle    local=( -6.925,  2.840) r=0    size=1.600x1.600 drill=1            abs=(46.695,90.740) layers=[*.Cu *.Mask] net=X_P 
+  pad 17    thru_hole circle    local=( -9.695,  2.840) r=0    size=1.600x1.600 drill=1            abs=(43.925,90.740) layers=[*.Cu *.Mask] net=Y_P 
+  pad 18    thru_hole circle    local=(-12.465,  2.840) r=0    size=1.600x1.600 drill=1            abs=(41.155,90.740) layers=[*.Cu *.Mask] net=Z_P 
+  pad 19    thru_hole circle    local=(-15.235,  2.840) r=0    size=1.600x1.600 drill=1            abs=(38.385,90.740) layers=[*.Cu *.Mask] net=ST_P 
+  pad 20    thru_hole circle    local=(-18.005,  2.840) r=0    size=1.600x1.600 drill=1            abs=(35.615,90.740) layers=[*.Cu *.Mask] net=unconnected-(J2-P20-Pad20) 
+  pad 21    thru_hole circle    local=(-20.775,  2.840) r=0    size=1.600x1.600 drill=1            abs=(32.845,90.740) layers=[*.Cu *.Mask] net=unconnected-(J2-P21-Pad21) 
+  pad 22    thru_hole circle    local=(-23.545,  2.840) r=0    size=1.600x1.600 drill=1            abs=(30.075,90.740) layers=[*.Cu *.Mask] net=unconnected-(J2-P22-Pad22) 
+  pad 23    thru_hole circle    local=(-26.315,  2.840) r=0    size=1.600x1.600 drill=1            abs=(27.305,90.740) layers=[*.Cu *.Mask] net=unconnected-(J2-P23-Pad23) 
+  pad 24    thru_hole circle    local=(-29.085,  2.840) r=0    size=1.600x1.600 drill=1            abs=(24.535,90.740) layers=[*.Cu *.Mask] net=unconnected-(J2-P24-Pad24) 
+  pad 25    thru_hole circle    local=(-31.855,  2.840) r=0    size=1.600x1.600 drill=1            abs=(21.765,90.740) layers=[*.Cu *.Mask] net=unconnected-(J2-P25-Pad25) 
+=== U20 fp=Package_DIP:SMDIP-8_W9.53mm at=(101.900,50.000) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -4.765, -3.810) r=270  size=2.000x1.780 drill=             abs=(105.710,45.235) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U20-NC-Pad1) roundrect_rratio=0.140449
+  pad 2     smd       roundrect local=( -4.765, -1.270) r=270  size=2.000x1.780 drill=             abs=(103.170,45.235) layers=[F.Cu F.Mask F.Paste] net=OPTO_G_A roundrect_rratio=0.140449
+  pad 3     smd       roundrect local=( -4.765,  1.270) r=270  size=2.000x1.780 drill=             abs=(100.630,45.235) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.140449
+  pad 4     smd       roundrect local=( -4.765,  3.810) r=270  size=2.000x1.780 drill=             abs=(98.090,45.235) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U20-NC-Pad4) roundrect_rratio=0.140449
+  pad 5     smd       roundrect local=(  4.765,  3.810) r=270  size=2.000x1.780 drill=             abs=(98.090,54.765) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.140449
+  pad 6     smd       roundrect local=(  4.765,  1.270) r=270  size=2.000x1.780 drill=             abs=(100.630,54.765) layers=[F.Cu F.Mask F.Paste] net=NGATE roundrect_rratio=0.140449
+  pad 7     smd       roundrect local=(  4.765, -1.270) r=270  size=2.000x1.780 drill=             abs=(103.170,54.765) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.140449
+  pad 8     smd       roundrect local=(  4.765, -3.810) r=270  size=2.000x1.780 drill=             abs=(105.710,54.765) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.140449
+=== U30 fp=Package_TO_SOT_SMD:SOT-223-3_TabPin2 at=(63.000,61.500) rot=0 layer=F.Cu
+  pad 1     smd       roundrect local=( -3.150, -2.300) r=0    size=2.000x1.500 drill=             abs=(59.850,59.200) layers=[F.Cu F.Mask F.Paste] net=GND_H roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -3.150,  0.000) r=0    size=2.000x1.500 drill=             abs=(59.850,61.500) layers=[F.Cu F.Mask F.Paste] net=+3V3_H roundrect_rratio=0.25
+  pad 2     smd       roundrect local=(  3.150,  0.000) r=0    size=2.000x3.800 drill=             abs=(66.150,61.500) layers=[F.Cu F.Mask F.Paste] net=+3V3_H roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -3.150,  2.300) r=0    size=2.000x1.500 drill=             abs=(59.850,63.800) layers=[F.Cu F.Mask F.Paste] net=+5V_H roundrect_rratio=0.25
+=== J1 fp=Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal at=(147.960,90.000) rot=0 layer=F.Cu
+  pad 1     thru_hole roundrect local=(  0.000,  0.000) r=0    size=2.080x3.600 drill=1.4          abs=(147.960,90.000) layers=[*.Cu *.Mask] net=+24V_IN roundrect_rratio=0.120192
+  pad 2     thru_hole oval      local=(  5.080,  0.000) r=0    size=2.080x3.600 drill=1.4          abs=(153.040,90.000) layers=[*.Cu *.Mask] net=GND 
+=== U32 fp=Package_SO:SOIC-8_3.9x4.9mm_P1.27mm at=(50.000,50.000) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.475, -1.905) r=270  size=1.950x0.600 drill=             abs=(51.905,47.525) layers=[F.Cu F.Mask F.Paste] net=+3V3 roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -2.475, -0.635) r=270  size=1.950x0.600 drill=             abs=(50.635,47.525) layers=[F.Cu F.Mask F.Paste] net=XY_STATUS roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -2.475,  0.635) r=270  size=1.950x0.600 drill=             abs=(49.365,47.525) layers=[F.Cu F.Mask F.Paste] net=XY_Z roundrect_rratio=0.25
+  pad 4     smd       roundrect local=( -2.475,  1.905) r=270  size=1.950x0.600 drill=             abs=(48.095,47.525) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.25
+  pad 5     smd       roundrect local=(  2.475,  1.905) r=270  size=1.950x0.600 drill=             abs=(48.095,52.475) layers=[F.Cu F.Mask F.Paste] net=GND_H roundrect_rratio=0.25
+  pad 6     smd       roundrect local=(  2.475,  0.635) r=270  size=1.950x0.600 drill=             abs=(49.365,52.475) layers=[F.Cu F.Mask F.Paste] net=H_Z roundrect_rratio=0.25
+  pad 7     smd       roundrect local=(  2.475, -0.635) r=270  size=1.950x0.600 drill=             abs=(50.635,52.475) layers=[F.Cu F.Mask F.Paste] net=H_STATUS roundrect_rratio=0.25
+  pad 8     smd       roundrect local=(  2.475, -1.905) r=270  size=1.950x0.600 drill=             abs=(51.905,52.475) layers=[F.Cu F.Mask F.Paste] net=+3V3_H roundrect_rratio=0.25
+=== D1 fp=Diode_SMD:D_SMA at=(147.960,78.100) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.000,  0.000) r=270  size=2.500x1.800 drill=             abs=(147.960,76.100) layers=[F.Cu F.Mask F.Paste] net=+24V roundrect_rratio=0.1388888889
+  pad 2     smd       roundrect local=(  2.000,  0.000) r=270  size=2.500x1.800 drill=             abs=(147.960,80.100) layers=[F.Cu F.Mask F.Paste] net=+24V_F roundrect_rratio=0.1388888889
+=== PS1 fp=scan_controller:SIP-4_B05xxS-1WR3 at=(63.000,50.000) rot=0 layer=F.Cu
+  pad 1     thru_hole rect      local=(  0.000, -3.810) r=0    size=1.600x1.600 drill=1            abs=(63.000,46.190) layers=[*.Cu *.Mask] net=GND 
+  pad 2     thru_hole circle    local=(  0.000, -1.270) r=0    size=1.600x1.600 drill=1            abs=(63.000,48.730) layers=[*.Cu *.Mask] net=+5V 
+  pad 3     thru_hole circle    local=(  0.000,  1.270) r=0    size=1.600x1.600 drill=1            abs=(63.000,51.270) layers=[*.Cu *.Mask] net=GND_H 
+  pad 4     thru_hole circle    local=(  0.000,  3.810) r=0    size=1.600x1.600 drill=1            abs=(63.000,53.810) layers=[*.Cu *.Mask] net=+5V_H 
+=== PS2 fp=scan_controller:SIP-4_B05xxS-1WR3 at=(110.700,50.000) rot=0 layer=F.Cu
+  pad 1     thru_hole rect      local=(  0.000, -3.810) r=0    size=1.600x1.600 drill=1            abs=(110.700,46.190) layers=[*.Cu *.Mask] net=GND 
+  pad 2     thru_hole circle    local=(  0.000, -1.270) r=0    size=1.600x1.600 drill=1            abs=(110.700,48.730) layers=[*.Cu *.Mask] net=+5V 
+  pad 3     thru_hole circle    local=(  0.000,  1.270) r=0    size=1.600x1.600 drill=1            abs=(110.700,51.270) layers=[*.Cu *.Mask] net=GND_L 
+  pad 4     thru_hole circle    local=(  0.000,  3.810) r=0    size=1.600x1.600 drill=1            abs=(110.700,53.810) layers=[*.Cu *.Mask] net=+12V_L 
+=== D2 fp=Diode_SMD:D_SMB at=(147.960,70.350) rot=90 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.150,  0.000) r=90   size=2.500x2.300 drill=             abs=(147.960,72.500) layers=[F.Cu F.Mask F.Paste] net=+24V roundrect_rratio=0.1086956522
+  pad 2     smd       roundrect local=(  2.150,  0.000) r=90   size=2.500x2.300 drill=             abs=(147.960,68.200) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.1086956522
+=== A1 fp=Module:RaspberryPi_Pico_SMD at=(139.200,15.500) rot=-90 layer=F.Cu
+  pad       smd       rect      local=( -8.890,-24.130) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(163.330,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,-21.590) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(160.790,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,-19.050) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(158.250,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,-16.510) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(155.710,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,-13.970) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(153.170,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,-11.430) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(150.630,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, -8.890) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(148.090,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, -6.350) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(145.550,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, -3.810) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(143.010,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, -1.270) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(140.470,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,  1.270) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(137.930,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,  3.810) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(135.390,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,  6.350) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(132.850,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890,  8.890) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(130.310,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, 11.430) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(127.770,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, 13.970) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(125.230,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, 16.510) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(122.690,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, 19.050) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(120.150,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, 21.590) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(117.610,6.610) layers=[F.Paste] net= 
+  pad       smd       rect      local=( -8.890, 24.130) r=270  size=3.800x2.200 drill=[Symbol('offset'), -0.8, 0] abs=(115.070,6.610) layers=[F.Paste] net= 
+  pad       smd       oval      local=( -2.725,-24.000) r=270  size=1.100x1.800 drill=             abs=(163.200,12.775) layers=[F.Cu F.Mask F.Paste] net= 
+  pad       smd       rect      local=( -2.540, 23.900) r=270  size=2.200x3.800 drill=[Symbol('offset'), 0, 0.8] abs=(115.300,12.960) layers=[F.Paste] net= 
+  pad       smd       oval      local=( -2.425,-20.970) r=270  size=1.050x1.450 drill=             abs=(160.170,13.075) layers=[F.Cu F.Mask F.Paste] net= 
+  pad       smd       rect      local=(  0.000, 23.900) r=270  size=2.200x3.800 drill=[Symbol('offset'), 0, 0.8] abs=(115.300,15.500) layers=[F.Paste] net= 
+  pad       smd       oval      local=(  2.425,-20.970) r=270  size=1.050x1.450 drill=             abs=(160.170,17.925) layers=[F.Cu F.Mask F.Paste] net= 
+  pad       smd       rect      local=(  2.540, 23.900) r=270  size=2.200x3.800 drill=[Symbol('offset'), 0, 0.8] abs=(115.300,18.040) layers=[F.Paste] net= 
+  pad       smd       oval      local=(  2.725,-24.000) r=270  size=1.100x1.800 drill=             abs=(163.200,18.225) layers=[F.Cu F.Mask F.Paste] net= 
+  pad       smd       rect      local=(  8.890,-24.130) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(163.330,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,-21.590) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(160.790,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,-19.050) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(158.250,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,-16.510) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(155.710,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,-13.970) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(153.170,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,-11.430) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(150.630,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, -8.890) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(148.090,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, -6.350) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(145.550,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, -3.810) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(143.010,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, -1.270) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(140.470,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,  1.270) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(137.930,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,  3.810) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(135.390,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,  6.350) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(132.850,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890,  8.890) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(130.310,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, 11.430) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(127.770,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, 13.970) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(125.230,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, 16.510) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(122.690,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, 19.050) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(120.150,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, 21.590) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(117.610,24.390) layers=[F.Paste] net= 
+  pad       smd       rect      local=(  8.890, 24.130) r=270  size=3.800x2.200 drill=[Symbol('offset'), 0.8, 0] abs=(115.070,24.390) layers=[F.Paste] net= 
+  pad 1     smd       custom    local=( -9.690,-24.130) r=270  size=1.600x0.800 drill=             abs=(163.330,5.810) layers=[F.Cu F.Mask] net=PERMIT_RB 
+  pad 2     smd       roundrect local=( -9.690,-21.590) r=270  size=3.200x1.600 drill=             abs=(160.790,5.810) layers=[F.Cu F.Mask] net=SERVICE roundrect_rratio=0.5
+  pad 3     smd       custom    local=( -9.690,-19.050) r=270  size=1.600x0.800 drill=             abs=(158.250,5.810) layers=[F.Cu F.Mask] net=GND 
+  pad 4     smd       roundrect local=( -9.690,-16.510) r=270  size=3.200x1.600 drill=             abs=(155.710,5.810) layers=[F.Cu F.Mask] net=XY_CLK roundrect_rratio=0.5
+  pad 5     smd       roundrect local=( -9.690,-13.970) r=270  size=3.200x1.600 drill=             abs=(153.170,5.810) layers=[F.Cu F.Mask] net=XY_SYNC roundrect_rratio=0.5
+  pad 6     smd       roundrect local=( -9.690,-11.430) r=270  size=3.200x1.600 drill=             abs=(150.630,5.810) layers=[F.Cu F.Mask] net=XY_X roundrect_rratio=0.5
+  pad 7     smd       roundrect local=( -9.690, -8.890) r=270  size=3.200x1.600 drill=             abs=(148.090,5.810) layers=[F.Cu F.Mask] net=XY_Y roundrect_rratio=0.5
+  pad 8     smd       custom    local=( -9.690, -6.350) r=270  size=1.600x0.800 drill=             abs=(145.550,5.810) layers=[F.Cu F.Mask] net=GND 
+  pad 9     smd       roundrect local=( -9.690, -3.810) r=270  size=3.200x1.600 drill=             abs=(143.010,5.810) layers=[F.Cu F.Mask] net=XY_Z roundrect_rratio=0.5
+  pad 10    smd       roundrect local=( -9.690, -1.270) r=270  size=3.200x1.600 drill=             abs=(140.470,5.810) layers=[F.Cu F.Mask] net=XY_STATUS roundrect_rratio=0.5
+  pad 11    smd       roundrect local=( -9.690,  1.270) r=270  size=3.200x1.600 drill=             abs=(137.930,5.810) layers=[F.Cu F.Mask] net=GATE_REQ roundrect_rratio=0.5
+  pad 12    smd       roundrect local=( -9.690,  3.810) r=270  size=3.200x1.600 drill=             abs=(135.390,5.810) layers=[F.Cu F.Mask] net=WD_HB roundrect_rratio=0.5
+  pad 13    smd       custom    local=( -9.690,  6.350) r=270  size=1.600x0.800 drill=             abs=(132.850,5.810) layers=[F.Cu F.Mask] net=GND 
+  pad 14    smd       roundrect local=( -9.690,  8.890) r=270  size=3.200x1.600 drill=             abs=(130.310,5.810) layers=[F.Cu F.Mask] net=DAC_SCLK roundrect_rratio=0.5
+  pad 15    smd       roundrect local=( -9.690, 11.430) r=270  size=3.200x1.600 drill=             abs=(127.770,5.810) layers=[F.Cu F.Mask] net=DAC_MOSI roundrect_rratio=0.5
+  pad 16    smd       roundrect local=( -9.690, 13.970) r=270  size=3.200x1.600 drill=             abs=(125.230,5.810) layers=[F.Cu F.Mask] net=LASER_PG roundrect_rratio=0.5
+  pad 17    smd       roundrect local=( -9.690, 16.510) r=270  size=3.200x1.600 drill=             abs=(122.690,5.810) layers=[F.Cu F.Mask] net=DAC_CS roundrect_rratio=0.5
+  pad 18    smd       custom    local=( -9.690, 19.050) r=270  size=1.600x0.800 drill=             abs=(120.150,5.810) layers=[F.Cu F.Mask] net=GND 
+  pad 19    smd       roundrect local=( -9.690, 21.590) r=270  size=3.200x1.600 drill=             abs=(117.610,5.810) layers=[F.Cu F.Mask] net=ARM roundrect_rratio=0.5
+  pad 20    smd       roundrect local=( -9.690, 24.130) r=270  size=3.200x1.600 drill=             abs=(115.070,5.810) layers=[F.Cu F.Mask] net=AUX1_RAW roundrect_rratio=0.5
+  pad 21    smd       roundrect local=(  9.690, 24.130) r=270  size=3.200x1.600 drill=             abs=(115.070,25.190) layers=[F.Cu F.Mask] net=ETH_MISO roundrect_rratio=0.5
+  pad 22    smd       roundrect local=(  9.690, 21.590) r=270  size=3.200x1.600 drill=             abs=(117.610,25.190) layers=[F.Cu F.Mask] net=ETH_CS roundrect_rratio=0.5
+  pad 23    smd       custom    local=(  9.690, 19.050) r=270  size=1.600x0.800 drill=             abs=(120.150,25.190) layers=[F.Cu F.Mask] net=GND 
+  pad 24    smd       roundrect local=(  9.690, 16.510) r=270  size=3.200x1.600 drill=             abs=(122.690,25.190) layers=[F.Cu F.Mask] net=ETH_SCK roundrect_rratio=0.5
+  pad 25    smd       roundrect local=(  9.690, 13.970) r=270  size=3.200x1.600 drill=             abs=(125.230,25.190) layers=[F.Cu F.Mask] net=ETH_MOSI roundrect_rratio=0.5
+  pad 26    smd       roundrect local=(  9.690, 11.430) r=270  size=3.200x1.600 drill=             abs=(127.770,25.190) layers=[F.Cu F.Mask] net=HOST_RB roundrect_rratio=0.5
+  pad 27    smd       roundrect local=(  9.690,  8.890) r=270  size=3.200x1.600 drill=             abs=(130.310,25.190) layers=[F.Cu F.Mask] net=ETH_RST roundrect_rratio=0.5
+  pad 28    smd       custom    local=(  9.690,  6.350) r=270  size=1.600x0.800 drill=             abs=(132.850,25.190) layers=[F.Cu F.Mask] net=GND 
+  pad 29    smd       roundrect local=(  9.690,  3.810) r=270  size=3.200x1.600 drill=             abs=(135.390,25.190) layers=[F.Cu F.Mask] net=IN1 roundrect_rratio=0.5
+  pad 30    smd       roundrect local=(  9.690,  1.270) r=270  size=3.200x1.600 drill=             abs=(137.930,25.190) layers=[F.Cu F.Mask] net=unconnected-(A1-RUN-Pad30) roundrect_rratio=0.5
+  pad 31    smd       roundrect local=(  9.690, -1.270) r=270  size=3.200x1.600 drill=             abs=(140.470,25.190) layers=[F.Cu F.Mask] net=IN2 roundrect_rratio=0.5
+  pad 32    smd       roundrect local=(  9.690, -3.810) r=270  size=3.200x1.600 drill=             abs=(143.010,25.190) layers=[F.Cu F.Mask] net=IN3 roundrect_rratio=0.5
+  pad 33    smd       custom    local=(  9.690, -6.350) r=270  size=1.600x0.800 drill=             abs=(145.550,25.190) layers=[F.Cu F.Mask] net=GND 
+  pad 34    smd       roundrect local=(  9.690, -8.890) r=270  size=3.200x1.600 drill=             abs=(148.090,25.190) layers=[F.Cu F.Mask] net=IN4 roundrect_rratio=0.5
+  pad 35    smd       roundrect local=(  9.690,-11.430) r=270  size=3.200x1.600 drill=             abs=(150.630,25.190) layers=[F.Cu F.Mask] net=unconnected-(A1-ADC_VREF-Pad35) roundrect_rratio=0.5
+  pad 36    smd       roundrect local=(  9.690,-13.970) r=270  size=3.200x1.600 drill=             abs=(153.170,25.190) layers=[F.Cu F.Mask] net=+3V3 roundrect_rratio=0.5
+  pad 37    smd       roundrect local=(  9.690,-16.510) r=270  size=3.200x1.600 drill=             abs=(155.710,25.190) layers=[F.Cu F.Mask] net=unconnected-(A1-3V3_EN-Pad37) roundrect_rratio=0.5
+  pad 38    smd       custom    local=(  9.690,-19.050) r=270  size=1.600x0.800 drill=             abs=(158.250,25.190) layers=[F.Cu F.Mask] net=GND 
+  pad 39    smd       roundrect local=(  9.690,-21.590) r=270  size=3.200x1.600 drill=             abs=(160.790,25.190) layers=[F.Cu F.Mask] net=VSYS roundrect_rratio=0.5
+  pad 40    smd       roundrect local=(  9.690,-24.130) r=270  size=3.200x1.600 drill=             abs=(163.330,25.190) layers=[F.Cu F.Mask] net=unconnected-(A1-VBUS-Pad40) roundrect_rratio=0.5
+  pad D1    smd       roundrect local=( -2.540, 23.900) r=0    size=3.200x1.600 drill=[Symbol('offset'), -0.8, 0] abs=(115.300,12.960) layers=[F.Cu F.Mask] net= roundrect_rratio=0.5
+  pad D2    smd       custom    local=(  0.000, 23.900) r=180  size=1.600x1.600 drill=             abs=(115.300,15.500) layers=[F.Cu F.Mask] net= 
+  pad D3    smd       roundrect local=(  2.540, 23.900) r=0    size=3.200x1.600 drill=[Symbol('offset'), -0.8, 0] abs=(115.300,18.040) layers=[F.Cu F.Mask] net= roundrect_rratio=0.5
+  pad TP1   smd       roundrect local=(  0.000,-21.000) r=270  size=1.500x1.500 drill=             abs=(160.200,15.500) layers=[F.Cu F.Mask F.Paste] net= roundrect_rratio=0.2
+  pad TP2   smd       roundrect local=(  1.000,-24.300) r=270  size=1.500x1.500 drill=             abs=(163.500,16.500) layers=[F.Cu F.Mask F.Paste] net= roundrect_rratio=0.2
+  pad TP3   smd       roundrect local=( -1.000,-24.300) r=270  size=1.500x1.500 drill=             abs=(163.500,14.500) layers=[F.Cu F.Mask F.Paste] net= roundrect_rratio=0.2
+  pad TP4   smd       roundrect local=( -2.500,-17.500) r=270  size=1.500x1.500 drill=             abs=(156.700,13.000) layers=[F.Cu F.Mask F.Paste] net= roundrect_rratio=0.2
+  pad TP5   smd       roundrect local=( -2.500,-15.000) r=270  size=1.500x1.500 drill=             abs=(154.200,13.000) layers=[F.Cu F.Mask F.Paste] net= roundrect_rratio=0.2
+  pad TP6   smd       roundrect local=( -2.500,-12.500) r=270  size=1.500x1.500 drill=             abs=(151.700,13.000) layers=[F.Cu F.Mask F.Paste] net= roundrect_rratio=0.2
+=== D10 fp=Diode_SMD:D_SMA at=(100.905,85.500) rot=90 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.000,  0.000) r=90   size=2.500x1.800 drill=             abs=(100.905,87.500) layers=[F.Cu F.Mask F.Paste] net=AOUT roundrect_rratio=0.1388888889
+  pad 2     smd       roundrect local=(  2.000,  0.000) r=90   size=2.500x1.800 drill=             abs=(100.905,83.500) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.1388888889
+=== U21 fp=Package_DIP:SMDIP-8_W9.53mm at=(80.100,50.000) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -4.765, -3.810) r=270  size=2.000x1.780 drill=             abs=(83.910,45.235) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U21-NC-Pad1) roundrect_rratio=0.140449
+  pad 2     smd       roundrect local=( -4.765, -1.270) r=270  size=2.000x1.780 drill=             abs=(81.370,45.235) layers=[F.Cu F.Mask F.Paste] net=OPTO_A_A roundrect_rratio=0.140449
+  pad 3     smd       roundrect local=( -4.765,  1.270) r=270  size=2.000x1.780 drill=             abs=(78.830,45.235) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.140449
+  pad 4     smd       roundrect local=( -4.765,  3.810) r=270  size=2.000x1.780 drill=             abs=(76.290,45.235) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U21-NC-Pad4) roundrect_rratio=0.140449
+  pad 5     smd       roundrect local=(  4.765,  3.810) r=270  size=2.000x1.780 drill=             abs=(76.290,54.765) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.140449
+  pad 6     smd       roundrect local=(  4.765,  1.270) r=270  size=2.000x1.780 drill=             abs=(78.830,54.765) layers=[F.Cu F.Mask F.Paste] net=NARM roundrect_rratio=0.140449
+  pad 7     smd       roundrect local=(  4.765, -1.270) r=270  size=2.000x1.780 drill=             abs=(81.370,54.765) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.140449
+  pad 8     smd       roundrect local=(  4.765, -3.810) r=270  size=2.000x1.780 drill=             abs=(83.910,54.765) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.140449
+=== U27 fp=Package_TO_SOT_SMD:SOT-23-5 at=(87.000,78.000) rot=0 layer=F.Cu
+  pad 1     smd       roundrect local=( -1.137, -0.950) r=0    size=1.325x0.600 drill=             abs=(85.862,77.050) layers=[F.Cu F.Mask F.Paste] net=+12V_L roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -1.137,  0.000) r=0    size=1.325x0.600 drill=             abs=(85.862,78.000) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -1.137,  0.950) r=0    size=1.325x0.600 drill=             abs=(85.862,78.950) layers=[F.Cu F.Mask F.Paste] net=ARM_L roundrect_rratio=0.25
+  pad 4     smd       roundrect local=(  1.137,  0.950) r=0    size=1.325x0.600 drill=             abs=(88.138,78.950) layers=[F.Cu F.Mask F.Paste] net=NGATE roundrect_rratio=0.25
+  pad 5     smd       roundrect local=(  1.137, -0.950) r=0    size=1.325x0.600 drill=             abs=(88.138,77.050) layers=[F.Cu F.Mask F.Paste] net=GATE_DRV_L roundrect_rratio=0.25
+=== J4 fp=Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal at=(120.880,92.000) rot=0 layer=F.Cu
+  pad 1     thru_hole roundrect local=(  0.000,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(120.880,92.000) layers=[*.Cu *.Mask] net=FIN1 roundrect_rratio=0.138889
+  pad 2     thru_hole oval      local=(  3.810,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(124.690,92.000) layers=[*.Cu *.Mask] net=FIN2 
+  pad 3     thru_hole oval      local=(  7.620,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(128.500,92.000) layers=[*.Cu *.Mask] net=FIN3 
+  pad 4     thru_hole oval      local=( 11.430,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(132.310,92.000) layers=[*.Cu *.Mask] net=FIN4 
+  pad 5     thru_hole oval      local=( 15.240,  0.000) r=0    size=1.800x3.600 drill=1.2          abs=(136.120,92.000) layers=[*.Cu *.Mask] net=0V_F 
+=== D11 fp=Diode_SMD:D_SMA at=(93.285,85.500) rot=90 layer=F.Cu
+  pad 1     smd       roundrect local=( -2.000,  0.000) r=90   size=2.500x1.800 drill=             abs=(93.285,87.500) layers=[F.Cu F.Mask F.Paste] net=GATE_OUT roundrect_rratio=0.1388888889
+  pad 2     smd       roundrect local=(  2.000,  0.000) r=90   size=2.500x1.800 drill=             abs=(93.285,83.500) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.1388888889
+=== D3 fp=Diode_SMD:D_SOD-123 at=(160.790,44.190) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -1.650,  0.000) r=270  size=0.900x1.200 drill=             abs=(160.790,42.540) layers=[F.Cu F.Mask F.Paste] net=VSYS roundrect_rratio=0.25
+  pad 2     smd       roundrect local=(  1.650,  0.000) r=270  size=0.900x1.200 drill=             abs=(160.790,45.840) layers=[F.Cu F.Mask F.Paste] net=+5V roundrect_rratio=0.25
+=== U31 fp=Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm at=(34.000,50.000) rot=-90 layer=F.Cu
+  pad 1     smd       roundrect local=( -4.650, -4.445) r=270  size=2.050x0.600 drill=             abs=(38.445,45.350) layers=[F.Cu F.Mask F.Paste] net=+3V3 roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -4.650, -3.175) r=270  size=2.050x0.600 drill=             abs=(37.175,45.350) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.25
+  pad 3     smd       roundrect local=( -4.650, -1.905) r=270  size=2.050x0.600 drill=             abs=(35.905,45.350) layers=[F.Cu F.Mask F.Paste] net=XY_CLK roundrect_rratio=0.25
+  pad 4     smd       roundrect local=( -4.650, -0.635) r=270  size=2.050x0.600 drill=             abs=(34.635,45.350) layers=[F.Cu F.Mask F.Paste] net=XY_SYNC roundrect_rratio=0.25
+  pad 5     smd       roundrect local=( -4.650,  0.635) r=270  size=2.050x0.600 drill=             abs=(33.365,45.350) layers=[F.Cu F.Mask F.Paste] net=XY_X roundrect_rratio=0.25
+  pad 6     smd       roundrect local=( -4.650,  1.905) r=270  size=2.050x0.600 drill=             abs=(32.095,45.350) layers=[F.Cu F.Mask F.Paste] net=XY_Y roundrect_rratio=0.25
+  pad 7     smd       roundrect local=( -4.650,  3.175) r=270  size=2.050x0.600 drill=             abs=(30.825,45.350) layers=[F.Cu F.Mask F.Paste] net=unconnected-(U31-NC-Pad7) roundrect_rratio=0.25
+  pad 8     smd       roundrect local=( -4.650,  4.445) r=270  size=2.050x0.600 drill=             abs=(29.555,45.350) layers=[F.Cu F.Mask F.Paste] net=GND roundrect_rratio=0.25
+  pad 9     smd       roundrect local=(  4.650,  4.445) r=270  size=2.050x0.600 drill=             abs=(29.555,54.650) layers=[F.Cu F.Mask F.Paste] net=GND_H roundrect_rratio=0.25
+  pad 10    smd       roundrect local=(  4.650,  3.175) r=270  size=2.050x0.600 drill=             abs=(30.825,54.650) layers=[F.Cu F.Mask F.Paste] net=+3V3_H roundrect_rratio=0.25
+  pad 11    smd       roundrect local=(  4.650,  1.905) r=270  size=2.050x0.600 drill=             abs=(32.095,54.650) layers=[F.Cu F.Mask F.Paste] net=H_Y roundrect_rratio=0.25
+  pad 12    smd       roundrect local=(  4.650,  0.635) r=270  size=2.050x0.600 drill=             abs=(33.365,54.650) layers=[F.Cu F.Mask F.Paste] net=H_X roundrect_rratio=0.25
+  pad 13    smd       roundrect local=(  4.650, -0.635) r=270  size=2.050x0.600 drill=             abs=(34.635,54.650) layers=[F.Cu F.Mask F.Paste] net=H_SYNC roundrect_rratio=0.25
+  pad 14    smd       roundrect local=(  4.650, -1.905) r=270  size=2.050x0.600 drill=             abs=(35.905,54.650) layers=[F.Cu F.Mask F.Paste] net=H_CLK roundrect_rratio=0.25
+  pad 15    smd       roundrect local=(  4.650, -3.175) r=270  size=2.050x0.600 drill=             abs=(37.175,54.650) layers=[F.Cu F.Mask F.Paste] net=GND_H roundrect_rratio=0.25
+  pad 16    smd       roundrect local=(  4.650, -4.445) r=270  size=2.050x0.600 drill=             abs=(38.445,54.650) layers=[F.Cu F.Mask F.Paste] net=+3V3_H roundrect_rratio=0.25
+=== U25 fp=Package_TO_SOT_SMD:SOT-23 at=(84.000,64.000) rot=0 layer=F.Cu
+  pad 1     smd       roundrect local=( -0.938, -0.950) r=0    size=1.475x0.600 drill=             abs=(83.062,63.050) layers=[F.Cu F.Mask F.Paste] net=+5V_L roundrect_rratio=0.25
+  pad 2     smd       roundrect local=( -0.938,  0.950) r=0    size=1.475x0.600 drill=             abs=(83.062,64.950) layers=[F.Cu F.Mask F.Paste] net=VREF_2V5 roundrect_rratio=0.25
+  pad 3     smd       roundrect local=(  0.938,  0.000) r=0    size=1.475x0.600 drill=             abs=(84.938,64.000) layers=[F.Cu F.Mask F.Paste] net=GND_L roundrect_rratio=0.25

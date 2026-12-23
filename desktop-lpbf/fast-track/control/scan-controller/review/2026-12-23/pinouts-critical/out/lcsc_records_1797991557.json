@@ -1,0 +1,89 @@
+{
+ "C41407547": {
+  "brandNameEn": "Raspberry Pi",
+  "productModel": "Raspberry Pi Pico 2",
+  "encapStandard": "-",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/93a74abfdac8e513cb3b02604d3e6bfc.pdf?productCode=C41407547",
+  "productIntroEn": "Evaluation and Demonstration Boards and Kits ",
+  "pdf_sha256": "a418f2c23c1bce80",
+  "pdf_size": 846186,
+  "pdf_is_pdf": true
+ },
+ "C512048": {
+  "brandNameEn": "RLT",
+  "productModel": "B0505S-1WR3",
+  "encapStandard": "SIP,11.6x6mm",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/2aabaa2065130a0ea17c22b8bc16f04b.pdf?productCode=C512048",
+  "productNameEn": "DC-DC modular power supply/1000V isolation",
+  "productIntroEn": "Isolated Module DC DC Converter 1 Output 5V 200mA 4.5V~5.5V Input",
+  "pdf_sha256": "a5461bd8ca1ff6ef",
+  "pdf_size": 678504,
+  "pdf_is_pdf": true
+ },
+ "C7465188": {
+  "brandNameEn": "EVISUN",
+  "productModel": "B0512S-1WR3",
+  "encapStandard": "SIP,11.7x6mm",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/c319f7eb60cbe36257d5851eb6174fa0.pdf?productCode=C7465188",
+  "productNameEn": "DC-DC modular power supply, 1W, fixed voltage input, isolated non-regulated single-channel output",
+  "productIntroEn": "Isolated Module DC DC Converter 12V 84mA 4.5V~5.5V Input",
+  "pdf_sha256": "8de05359b350dbea",
+  "pdf_size": 579755,
+  "pdf_is_pdf": true
+ },
+ "C347258": {
+  "brandNameEn": "UMW",
+  "productModel": "78L05",
+  "encapStandard": "SOT-89-3",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/abf0a8625cd1e343baabba40c4ec674c.pdf?productCode=C347258",
+  "productNameEn": "Fixed Voltage Monolithic Integrated Circuit Voltage Regulators",
+  "productIntroEn": "Linear Voltage Regulator IC Positive Fixed 1 Output 100mA SOT-89-3",
+  "pdf_sha256": "5f9e669153495601",
+  "pdf_size": 347260,
+  "pdf_is_pdf": true
+ },
+ "C428891": {
+  "brandNameEn": "Chipanalog",
+  "productModel": "CA-IS3741LW",
+  "encapStandard": "SOIC-16-300mil",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/a47611d83f8b8be5a0525e8630cfd482.pdf?productCode=C428891",
+  "productNameEn": "High-speed four-channel digital isolator",
+  "productIntroEn": "Digital Isolator 5000Vrms Forward 3 Channel Reverse 1 Channel 150Mbps 150kV/us CMTI SOIC-16-300mil",
+  "pdf_sha256": "fd7bb5373a55db4c",
+  "pdf_size": 853057,
+  "pdf_is_pdf": true
+ },
+ "C528653": {
+  "brandNameEn": "Chipanalog",
+  "productModel": "CA-IS3740HW",
+  "encapStandard": "SOIC-16-WB",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/a47611d83f8b8be5a0525e8630cfd482.pdf?productCode=C528653",
+  "productNameEn": "High-speed four-channel digital isolator",
+  "productIntroEn": "Digital Isolator 5000Vrms Forward 4 Channel 150Mbps 150kV/us CMTI SOIC-16-300mil",
+  "pdf_sha256": "fd7bb5373a55db4c",
+  "pdf_size": 853057,
+  "pdf_is_pdf": true
+ },
+ "C428879": {
+  "brandNameEn": "Chipanalog",
+  "productModel": "CA-IS3722HS",
+  "encapStandard": "SOIC-8",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/7a41728767d8cfd8a0e142f700d570d7.pdf?productCode=C428879",
+  "productNameEn": "High-speed single/dual-channel digital isolators",
+  "productIntroEn": "Digital Isolator 3750Vrms Forward 1 Channel Reverse 1 Channel 150Mbps 100kV/us CMTI SOIC-8",
+  "pdf_sha256": "e0570f476c6a89dd",
+  "pdf_size": 2011427,
+  "pdf_is_pdf": true
+ },
+ "C77838": {
+  "brandNameEn": "CONNFLY Elec",
+  "productModel": "DS1037-25FNAKT74-0CC",
+  "encapStandard": "Through Hole,Right Angle",
+  "pdfUrl": "https://datasheet.lcsc.com/datasheet/pdf/c4cb10194f6aa70c266152eda573acf9.pdf?productCode=C77838",
+  "productNameEn": "CONN D-SUB RCPT 25POS TH R/A",
+  "productIntroEn": "Connector Standard D-Sub, Female 25 Position 2 Row Through Hole, Right Angle",
+  "pdf_sha256": "f18e7763714fac2c",
+  "pdf_size": 330386,
+  "pdf_is_pdf": true
+ }
+}
