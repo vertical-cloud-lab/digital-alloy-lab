@@ -218,11 +218,11 @@ def alternatives(g=None, exit: str = "top") -> dict:
 
 
 # masses, g (est. unless noted): the 3/8 in x 10 in steel rod (computed); the pod and lid (13.5 cm3 of ASA), the
-# Camera Module 3 and set screw; the screen box: about 390 g with its Touch Display 2, Pi, Active Cooler, bezel and
+# Camera Module 3 and set screw; the screen box: about 400 g with its Touch Display 2, Pi, Active Cooler, bezel and
 # magnets (housings.t5_stability)
 M_ROD = 7.85e-3 * math.pi / 4 * H.T_ROD[0] ** 2 * H.T_ROD[1]
 M_POD = 20.0
-M_BOX = 390.0
+M_BOX = 400.0
 MAG_RATED = 80.0        # kg, the Neoteck's 176 lb, on thick steel
 MAG_SHEET = (0.05, 0.15)     # the share of it a 1 to 2 mm painted sheet might give (est.); measure it
 TIP_ARM = 0.030         # m: the magnet's pull acts at the base's center, 30 mm from the edge it would tip over (est.)

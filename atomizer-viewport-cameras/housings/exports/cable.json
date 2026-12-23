@@ -328,16 +328,16 @@
    ]
   },
   "screen box on the rod's back end": {
-   "on_base_Nm": 0.94,
-   "on_knee_Nm": 0.67,
+   "on_base_Nm": 0.95,
+   "on_knee_Nm": 0.68,
    "magnet_margin": [
-    1.3,
-    3.8
+    1.2,
+    3.7
    ]
   },
   "camera, Pi and screen as one unit over the lid": {
-   "on_base_Nm": 1.85,
-   "on_knee_Nm": 1.59,
+   "on_base_Nm": 1.88,
+   "on_knee_Nm": 1.62,
    "magnet_margin": [
     0.6,
     1.9
@@ -346,7 +346,7 @@
   "masses_g": {
    "rod": 142,
    "pod": 20.0,
-   "screen_box": 390.0
+   "screen_box": 400.0
   },
   "magnet_hold_Nm": [
    1.2,

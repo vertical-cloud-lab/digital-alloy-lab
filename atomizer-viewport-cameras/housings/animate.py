@@ -258,7 +258,8 @@ def top():
 
 
 # ================================================================================================ stills
-def stills():
+def stills(names=None):
+    """The stills; names: only these views (default all)."""
     out = HERE / "renders"
     out.mkdir(exist_ok=True)
     sc = S.Scene("overall", "", size=(1600, 900), gif=False, mp4=False)
@@ -276,11 +277,14 @@ def stills():
         "door_unit": [tuple(world("door", (0, 0, 0)) + np.array([-560.0, -380.0, 260.0])),
                       tuple(world("door", (0, 0, 15))), (0, 0, 1)],
         "top_unit": [(-1000, -1300, 2300), tuple((G["post"] + G["lens"]) / 2 + np.array([0, 0, 40.0])), (0, 0, 1)],
-        # the 5 in screen's box, close up: from the operator's side, and from behind (its openings)
+        # the 5 in screen's box, close up: from the operator's side, and from behind on the left (the Active Cooler's
+        # grille in the back, the louvers in the left wall, the USB-C hole and the camera cable's slot)
         "top_screen": [tuple(SCREEN + np.array([260.0, -560.0, 260.0])), tuple(SCREEN), (0, 0, 1)],
-        "top_screen_back": [tuple(SCREEN + np.array([420.0, 520.0, 330.0])), tuple(SCREEN), (0, 0, 1)],
+        "top_screen_back": [tuple(SCREEN + np.array([-430.0, 560.0, 300.0])), tuple(SCREEN), (0, 0, 1)],
     }
     for name, cam in views.items():
+        if names and name not in names:
+            continue
         sc.cam = cam
         sc.pl.camera_position = cam
         sc.pl.camera.view_angle = 30.0
@@ -325,5 +329,8 @@ def sections():
 
 if __name__ == "__main__":
     which = sys.argv[1:] or ["stills", "sections", "front", "door", "top"]
-    for w in which:
+    for w in which:                 # "stills:top_unit,top_screen" renders only those stills
+        if w.startswith("stills:"):
+            print(stills(w.split(":", 1)[1].split(",")))
+            continue
         print({"front": front, "door": door, "top": top, "stills": stills, "sections": sections}[w]())

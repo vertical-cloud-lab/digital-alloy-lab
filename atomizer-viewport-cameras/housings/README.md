@@ -13,15 +13,18 @@ so it can be aimed at where the stream lands ([Front](#how-each-one-goes-togethe
 [`exports/one-camera/`](exports/one-camera/) as a fallback. On 23 December the top unit's screen became the
 **Raspberry Pi Touch Display 2, 5 in** that is already on the melt chamber Pi and running its live view (Sterling): its
 box on the cabinet top was redrawn around the door casing's bezel, and the 2.8 in box is kept in
-[`exports/top-2in8/`](exports/top-2in8/) as a fallback ([The top unit's screen](#the-top-units-screen)).
+[`exports/top-2in8/`](exports/top-2in8/) as a fallback ([The top unit's screen](#the-top-units-screen)). Later that day
+the box was redrawn around a **Raspberry Pi Active Cooler** for that Pi (Sterling): 3 mm deeper, with a grille and
+funnel in the back that feed the fan, and louvers in the left wall that let the warm air out backward
+([Cooling](#cooling-the-raspberry-pi-active-cooler)). The box works without the cooler too.
 Each housing is built around its parts' published drawings: Raspberry Pi 5, HQ Camera, Camera Module 3, Touch
-Display 2 (5 in), and the Elecrow 5 in HDMI display.
+Display 2 (5 in), Raspberry Pi Active Cooler, and the Elecrow 5 in HDMI display.
 
 | Unit | Window | Holds on by | Camera | Display |
 |---|---|---|---|---|
 | **Front** | the front port (DN100), through AMAZEMET's LED ring | a 12-sided spigot in a TPU sleeve in the ring's hole, and the plate on the ring's face; no screws, and nothing down the ring's sides | Camera Module 3 Wide, square to the glass; HQ Camera M12 + 16 mm lens on a cradle that tilts −15° to +25° | Elecrow 5 in HDMI |
 | **Door** | the door window (DN40) above the stack ("back viewport") | a skirt over the window's nut and 4 magnets on its face | Camera Module 3 Wide | Touch Display 2, 5 in |
-| **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens), turned over in its pod | Touch Display 2, 5 in, sideways, in a box at the cabinet top's front edge, on Raspberry Pi's 500 mm camera cable |
+| **Top** | the lid window | a Neoteck 176 lb on/off magnetic base in a printed dock on the blue cabinet, its two arms, and a 3/8 in rod in its clamp | Camera Module 3 (standard lens), turned over in its pod | Touch Display 2, 5 in, sideways, in a box at the cabinet top's front edge, on Raspberry Pi's 500 mm camera cable; the Pi has an Active Cooler |
 
 | Front | Door | Top |
 |---|---|---|
@@ -42,7 +45,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [`exports/print/`](exports/print/) | **the print files**: one STEP for each casing's bottom (the box) and top (the bezel), the front's tilting HQ cradle, and the top screen's box (`top_screen_bottom.step`) and bezel (`top_screen_top.step`, the same part as `door_top.step`), laid on the bed the way it prints; see [Printing](#printing-the-front-and-door-casings) |
 | [`exports/front_unit.step`](exports/front_unit.step), [`door_unit.step`](exports/door_unit.step) | each casing assembled, printed parts only (box, TPU sleeve, HQ cradle and bezel; box and bezel), named and colored. Imports into Onshape or any CAD |
 | [`exports/one-camera/`](exports/one-camera/) | the fallback: the one-camera front casing's bottom, for the HQ Camera M12 (`front_bottom_1cam_hq.step`) or a Camera Module 3 (`front_bottom_1cam_cm3.step`), with the same sleeve; its top is `front_top.step` |
-| [`exports/top_unit.step`](exports/top_unit.step) | the top unit with its bought parts too (Neoteck base, rod, camera, Pi 5 and the 5 in Touch Display 2, and the camera cable's center line) |
+| [`exports/top_unit.step`](exports/top_unit.step) | the top unit with its bought parts too (Neoteck base, rod, camera, Pi 5 with its Active Cooler, the 5 in Touch Display 2, and the camera cable's center line) |
 | [`exports/top-2in8/`](exports/top-2in8/) | the fallback: the 2.8 in display's box and bezel of 22 December (a STEP with its Pi and screen, and the two STLs), unchanged |
 | [`exports/stl/`](exports/stl/) | one STL per printed part, in print orientation (GitHub shows them in 3D) |
 | [`exports/parts.json`](exports/parts.json) | sizes, volumes, the measurements used, the overlap check and the lid's swing past the top unit |
@@ -53,6 +56,7 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [`print_views.py`](print_views.py) | `renders/print_files.png`: what is in each of the front and door casings' STEP files |
 | [`cable.py`](cable.py) | the top unit's camera cable: its route from the Pi to the pod, its length against Raspberry Pi's 500 mm cable, the other ways it could go, and the arm's load ([`exports/cable.json`](exports/cable.json)) |
 | [`cable_views.py`](cable_views.py) | `renders/cable_route.png`: the cable's route, from the side and from the operator |
+| [`airflow.py`](airflow.py) | `renders/top_screen_airflow.png`: the Active Cooler's air through the top screen's box |
 | [`hq_fit.py`](hq_fit.py) | `renders/hq_fit.png`: how the HQ Camera M12 sits in the one-camera casing's bottom (the fallback) |
 
 ## Printed parts
@@ -67,10 +71,10 @@ Display 2 (5 in), and the Elecrow 5 in HDMI display.
 | [door_bezel](exports/stl/door_bezel.stl) | 154 × 102 × 19 | PETG, black | face down | 76 |
 | [top_dock](exports/stl/top_dock.stl) | 91 × 67 × 14 | PETG | flat | 28 |
 | [top_camera_pod](exports/stl/top_camera_pod.stl), [lid](exports/stl/top_pod_lid.stl) | 32 × 53 × 18, 32 × 32 × 5 | ASA | front face down, supports under the rod socket; lid flat | 17 |
-| [top_screen_box](exports/stl/top_screen_box.stl) | 154 × 107 × 54.5 | PETG | on its back, walls up; no supports | 120 |
+| [top_screen_box](exports/stl/top_screen_box.stl) | 154 × 107 × 57.5 | PETG | on its back, walls up; no supports (the funnel leans 25° and the louvers 45°) | 128 |
 | [top_screen_bezel](exports/stl/top_screen_bezel.stl) | 154 × 102 × 18.5 | PETG | face down; the same part as door_bezel | 76 |
 
-About 540 cm³ in all, about 680 g solid (the front and door casings 346 cm³, about 440 g). The largest parts are
+About 545 cm³ in all, about 690 g solid (the front and door casings 346 cm³, about 440 g). The largest parts are
 the door box (154 × 104 mm) and the top screen's box (154 × 107 mm), so everything fits an A1 mini's 180 mm bed as well as the H2D's. The one-camera fallback's
 boxes are in [`exports/one-camera/`](exports/one-camera/) (138 × 138 × 63, about 150 g each).
 
@@ -209,7 +213,7 @@ goes back in the same spot, aimed as before, as long as the knob stays locked.
 
 ### The top unit's screen
 
-| From the operator's side | From behind: the camera cable out of the top, USB-C, vents; USB and Ethernet at the side |
+| From the operator's side | From behind, on the left: the Active Cooler's grille in the back and louvers in the left wall, the USB-C hole, the camera cable out of the top |
 |---|---|
 | ![](renders/top_screen.png) | ![](renders/top_screen_back.png) |
 
@@ -217,8 +221,8 @@ The screen is the **Raspberry Pi Touch Display 2, 5 in** (720 × 1280, portrait 
 chamber Pi now. Its box is drawn to Raspberry Pi's product brief
 ([PDF](https://datasheets.raspberrypi.com/display/touch-display-2-product-brief.pdf)) and the Pi 5's mechanical drawing
 ([PDF](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf)). The bezel is the door casing's,
-unchanged: `top_screen_top.step` is the same solid as `door_top.step`. The box is new: the bezel's outline, 24 mm
-deep, with a foot that reaches 30.5 mm in front of the screen. The Pi 5 screws onto the display's stand-offs as Raspberry
+unchanged: `top_screen_top.step` is the same solid as `door_top.step`. The box is new: the bezel's outline, 27 mm
+deep (24 before the Active Cooler), with a foot that reaches 30.5 mm in front of the screen. The Pi 5 screws onto the display's stand-offs as Raspberry
 Pi intends, with its USB and Ethernet end toward the display's portrait bottom (as on the melt chamber Pi in the
 22 December photos: its USB-C end toward the display's own connector), and four bosses in the box's back press
 on the stand-offs' screw heads, so the screws hold the Pi and the box holds the display against the bezel.
@@ -237,20 +241,80 @@ on the stand-offs' screw heads, so the screws hold the Pi and the box holds the 
 
   ![The camera's picture on the 5 in screen, sideways and upright](renders/top_screen_orientation.png)
 - **Openings:** USB-C power through the box's back, by way of a 90° USB-C adapter in the Pi's port (a straight plug
-  would hit the bezel); USB and Ethernet through the right-hand wall; the camera cable from CAM/DISP 0 up through a slot in the box's top.
-  There is a slot in the back too, straight behind CAM/DISP 0, but out of the back the 500 mm cable is 6 mm short. The display's ribbon goes to CAM/DISP 1 inside the box. The right side and the back face
-  open cabinet top, so all of them can be reached with the box in place.
-- **Stable, with its magnets.** The whole box weighs about 392 g, its center of mass 49 mm up.
-  By its weight alone it is not stable enough: about 0.9 N (100 g) pushed square to
-  the screen at its top edge tips it back, 1.0 N tips it forward, and
-  1.1 N slides it, so a firm tap on the touch screen could knock it over. Four 8 × 3 mm
-  N52 magnets in its foot, at an estimated 5 N each on the painted sheet steel, raise that to about
-  6 N to tip it and 7 N to slide it. If they
-  hold weakly, put double-sided VHB tape under the foot instead.
+  would hit the bezel); USB and Ethernet through the right-hand wall; the camera cable from CAM/DISP 0 up through a slot
+  in the box's top; and the Active Cooler's grille in the back and louvers in the left wall
+  ([Cooling](#cooling-the-raspberry-pi-active-cooler)). The slot that was in the back, straight behind CAM/DISP 0, is
+  gone: out of the back the 500 mm cable comes up 12 mm short, and the slot would let warm air out beside the cooler's
+  intake. The display's ribbon goes to CAM/DISP 1 inside the box. The right side and the back face open cabinet top,
+  so all of them can be reached with the box in place.
+- **Stable, with its magnets.** The whole box weighs about 399 g with the cooler (about 20 g of it), its center of
+  mass 48.5 mm up. By its weight alone it is not stable enough: about 1.0 N (105 g) pushed square to the screen at its
+  top edge tips it back, 1.1 N tips it forward, and 1.2 N slides it, so a firm tap on the touch screen could knock it
+  over. Four 8 × 3 mm N52 magnets in its foot, at an estimated 5 N each on the painted sheet steel, raise that to about
+  6.3 N to tip it and 7 N to slide it. The deeper box is a little steadier than the 24 mm one (0.9 N and 6.1 N to tip
+  it back), since its foot is 3 mm longer at the back. If the magnets hold weakly, put double-sided VHB tape under the
+  foot instead.
 - **The camera cable:** Raspberry Pi's own 500 mm cable, out of the box's top and along the rod; see
   [The top unit's camera cable](#the-top-units-camera-cable).
 - **The fallback:** the 2.8 in box of 22 December is in [`exports/top-2in8/`](exports/top-2in8/), unchanged, and in
   `housings.py` as `top_display_2in8()`.
+
+#### Cooling: the Raspberry Pi Active Cooler
+
+![The Active Cooler's air through the box](renders/top_screen_airflow.png)
+
+On an open bench, running only the live view, the melt chamber Pi was at 65 °C with no cooler. Here it will also send
+a YouTube stream, from a closed box near the furnace. The Pi 5 has no hardware H.264 encoder, so the stream is
+encoded on its CPU. So the Pi gets Raspberry Pi's **Active Cooler**, and the box is drawn around it
+(`active_cooler()`, `t5_vents()` and the check `t5_cooling()` in `housings.py`).
+
+- **The cooler** is drawn to Raspberry Pi's mechanical drawing
+  ([RP-008187, PDF](https://pip-assets.raspberrypi.com/categories/993-raspberry-pi-active-cooler/documents/RP-008187-DS-1-raspberry-pi-active-cooler-mechanical-drawing.pdf)).
+  It is 63.5 × 42.5 mm with a 30 mm blower fan, and clips into the Pi 5's two cooler holes. The Pi stays where it was,
+  on the back of the Touch Display 2, and the cooler is on its back face, toward the box's back. The drawing gives one
+  height, 13.7 mm from the push pins' tips to the fan's screw heads. The box takes that as the cooler's height above the
+  board, which is the safe side. The pins pass through the board and latch under it, so the real cooler probably
+  stands 1.5 to 2 mm lower.
+- **Room over the fan:** the box is 3 mm deeper, 27 mm. That leaves 10.4 mm from the cooler's top (its screw heads) to
+  the back wall, and 11.6 mm over the fan itself.
+- **Air in, from behind the box.** The fan draws air in through the round intake on its top (21 mm across) and blows it
+  sideways through the fins. Over the fan, a grille in the back wall (9 slots, 2 mm wide, 494 mm² open) feeds a
+  printed funnel. The funnel narrows from 34 mm at the wall to 24 mm at the fan and stops 1 mm above it, 1.4 mm clear of
+  the fan's screw heads. So the fan breathes the room's air from behind the box, not its own warm air (346 mm² is the
+  intake's own area). The inside of the box is the warm side. The real cooler probably leaves a gap of 2.5 to 3 mm
+  under the funnel. To close it, stick a ring of soft foam about 3 mm thick on the funnel's mouth, 24 mm inside and
+  no more than 28 mm outside so it misses the fan's screws and stays off the intake.
+- **Air out, back and to the left.** The fins blow toward the box's left wall. That wall has louvers: four rows of three
+  upright slots (462 mm² open), each sloping 45° back toward the outside, so there's no straight line through them.
+  The warm air leaves backward and to the operator's left, 135° away from the operator. The lid is in front of the
+  cabinet, and on the left when it's open. In the model it stays at least 77 mm in front of the louvers at every angle,
+  and its nearest point is 68° or more off their line: 92° or more up to 75° open, and 68° at 105°. They blow toward
+  the dock and the arm's base, 12 to 41 mm away, which is harmless. Some air also leaves sideways through the right
+  wall's opening for the USB and Ethernet plugs (1100 mm² before the plugs go in).
+- **Off the top face.** The only opening on top is still the camera cable's slot (19 × 6.5 mm). A strip of foam tape
+  round the ribbon there closes it. While the fan runs, the box's air comes in only through the grille and goes out
+  through everything else, so powder can only get in at the grille. If that matters, tape or glue fine mesh, or a 40 mm
+  fan filter, over the grille from outside.
+- **Cables clear of the fan, and easy to reach.** None of them gets near the funnel:
+  - The camera cable leaves CAM/DISP 0 and rises above the fan to the slot in the top: 8.2 mm from the fan, 14.9 mm
+    from the funnel.
+  - The USB-C plug and its 90° adapter go in from outside through the back: 14.1 mm from the fan, 16.5 mm from the
+    funnel.
+  - The fan's own lead plugs into the Pi's FAN socket, beside the fan toward the box's lower right (as the operator
+    faces it): the socket is 6.9 mm from the fan and 15.2 mm from the funnel. The socket's place is scaled off the
+    22 December photos, and the boss beside it is cut back 1 mm clear of it. The bosses are also cut back round the
+    cooler's two push pins.
+  - The display's ribbon arcs over the board from CAM/DISP 1 to the USB-C end, as in the photos. Keep it along the
+    board's HDMI side, the top half of the box, where it passes above the funnel instead of across the fan.
+
+  To get at any of them, take out the bezel's four screws and lift the display out with the Pi on it. The USB-C plugs
+  in from outside.
+- **Without the cooler** (it hasn't been found yet), the box fits as it is. Nothing touches: the nearest is still the
+  0.2 mm between a boss and the side of the USB-C socket, and the funnel stands 5.6 mm clear of the Pi. The
+  grille, louvers and side openings still let air through. But with no cooler, a Pi that ran at 65 °C on an open bench
+  with only the live view will run hotter streaming in a closed box. It throttles at 80 °C. Until the cooler is on, run
+  the live view only, or watch `vcgencmd measure_temp` and `vcgencmd get_throttled` (`0x0` means it has never
+  throttled). With the cooler in, the Pi runs the fan itself, faster as it warms.
 
 ### The top unit's camera cable
 
@@ -277,8 +341,8 @@ The 24 mm depends on two choices. Each of the other ways comes out short:
 |---|---|
 | Out of the box's top, camera turned over (drawn) | +24 |
 | Out of the box's top, camera the right way up (its cable doubles back over the pod's lid) | −6 |
-| Out of the box's back slot, camera turned over | −6 |
-| Out of the box's back slot, camera the right way up | −37 |
+| Out through the box's back (it has no slot there now: the cooler's intake is there), camera turned over | −12 |
+| Out through the box's back, camera the right way up | −42 |
 
 24 mm is not much: it is about as large as the uncertainty in where the model puts the lid window relative to the
 cabinet (taken from training videos). **Measure before printing** (see [Not done](#not-done-or-to-check)) and hold the
@@ -307,13 +371,13 @@ the cabinet. Less aiming slack gains up to 15 mm with no change at all, if the a
 
 **The arm's load** (torques from [`cable.py`](cable.py)). The Neoteck's 176 lb is for steel at least 30 mm thick. On the
 cabinet's sheet steel this assumes 5 to 15% of that, acting 30 mm from the edge the base would tip over: about 1.2 to
-3.5 N·m. The masses are estimates (the screen box 390 g, from `t5_stability`):
+3.5 N·m. The masses are estimates (the screen box 400 g with its Active Cooler, from `t5_stability`):
 
 | | On the base (N·m) | On the knee (N·m) | Magnet's margin |
 |---|---|---|---|
 | As drawn: rod and camera pod (162 g, the pod 375 mm out) | 0.41 | 0.33 | 2.9 to 8.6× |
-| Screen box hung on the rod's back end | 0.94 | 0.67 | 1.3 to 3.8× |
-| Camera, Pi and screen as one unit over the lid | 1.85 | 1.59 | 0.6 to 1.9×: it could tip |
+| Screen box hung on the rod's back end | 0.95 | 0.68 | 1.2 to 3.7× |
+| Camera, Pi and screen as one unit over the lid | 1.88 | 1.62 | 0.6 to 1.9×: it could tip |
 
 **Camera, Pi and screen as one unit over the lid: no.**
 - *Weight at that reach.* It puts about 4.5 times the torque on the base, enough to tip it on thin sheet. The one
@@ -395,7 +459,8 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   measured port parts, and against the unit's other parts (`checks` in `parts.json`). The overlaps left are meant: the
   TPU sleeve is 0.2 mm a side bigger than the ring's hole, and the top camera's cable, drawn as a 3 mm bar along its
   center line, touches what it plugs into or lies on (the camera, the pod and its lid, the rod and the Pi). Under the
-  arm's clamp it clears it by 0.4 mm. The bought parts (Pi, cameras, screens, magnets) are still
+  arm's clamp it clears it by 0.4 mm. The top screen's Active Cooler is a piece of its own, checked like the rest.
+  The bought parts (Pi, cameras, screens, magnets, the cooler) are still
   in the model for this check and for the renders; they are just left out of the front and door STEP files.
 - **The HQ's tilt:** the HQ and its cradle were turned through −15° to +25° in 2.5° steps against every other piece of
   the front unit and the measured port (`front_tilt_sweep` in `parts.json`). Nothing overlaps at any angle. Apart from
@@ -409,8 +474,14 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
 - **The top screen's box** (`top_screen` in `parts.json`): it stands inside the cabinet top's outline,
   83 mm in from its left edge, its foot 0.5 mm back from
   the front edge, and doesn't cut into it. It is 12.4 mm from the dock, 32.8 mm from the
-  magnetic base and 40.3 mm from the arms as aimed, and 147 mm from the closed lid.
-  Its bezel and the door's differ by 0 mm³.
+  magnetic base and 41.1 mm from the arms as aimed, and 147 mm from the closed lid.
+  Its bezel and the door's differ by 0 mm³. It takes 57.5 mm of the cabinet top front to back, foot included
+  (3 mm more than before).
+- **The Active Cooler in it** (`top_screen_cooling` in `parts.json`): nothing overlaps, with the cooler or without it.
+  The box comes 1.0 mm from the cooler (the funnel's mouth over the fan, and the bosses round its push pins) and
+  0.2 mm from the Pi (a boss beside the USB-C socket, as before). The check also gives the room over the fan, the
+  areas, the cables' distances, which way the louvers blow, and where the lid is at each angle. All the numbers in
+  [Cooling](#cooling-the-raspberry-pi-active-cooler) come from it.
 - **On the machine:** the units sit where the stills show. The model away from the measured parts is an estimate from
   training videos, so clearances to it (other than those measured) are not checks. That includes the lid's swing.
 
@@ -436,7 +507,7 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
      cabinet's top (model 133 mm). Each mm here is about a mm of cable.
   2. The window's center from the cabinet's left side (model 115 mm).
   3. How close the open lid comes to the cabinet's front (model about 33 mm).
-  4. That the cabinet's top is clear along its front edge for the screen box, 155 × 55 mm, right of the dock.
+  4. That the cabinet's top is clear along its front edge for the screen box, 155 × 58 mm, right of the dock.
   5. The cabinet's left side against the dock (below). Moving the dock and box 20 mm right leaves 17 mm of cable to
      spare.
   6. The Neoteck base's footprint (the dock assumes 50 × 60 mm, `T_BASE`; the listing gives none), the cabinet top's
@@ -450,6 +521,15 @@ center 1056.4 high, was 1060). The lid window's height off the floor is still th
   Pi sits on the display the way the box assumes: in the 22 December photos the display's ribbon and power leads go in
   beside the Pi's USB-C end. The magnets' 5 N each is an estimate. The door unit still needs a 5 in Touch
   Display 2 of its own.
+- **The Active Cooler** hasn't been found or fitted. When it is:
+  - Check its height over the board. The box assumes the drawing's 13.7 mm.
+  - Check the gap between the funnel's mouth and the fan: 1 mm is drawn, and the real cooler probably leaves 2.5 to
+    3 mm. The foam ring ([Cooling](#cooling-the-raspberry-pi-active-cooler)) closes it.
+  - Check where the Pi's FAN socket is: it is scaled off a photo.
+  - Measure the Pi's temperature while it streams (`vcgencmd measure_temp`, `vcgencmd get_throttled`).
+
+  The air paths are reasoned from the cooler's layout, not simulated. The front and door casings still draw the old
+  10 mm cooler block on `pi5()`, while the real cooler stands up to 13.7 mm, so check the room over it there too.
 - **The Pi 5 in the front and door casings:** `pi5()` puts the Pi's four holes on the board's center, but Raspberry
   Pi's drawing has them 10 mm toward the USB-C end (the board's center is 10 mm toward the Ethernet end). The top
   screen's box uses the drawing (`pi5_rpi()`); the front and door casings, left as they are, don't. In the front box
@@ -479,4 +559,6 @@ xvfb-run -a -s "-screen 0 1920x1080x24" python tilt_views.py       # renders/fro
 xvfb-run -a -s "-screen 0 1920x1080x24" python print_views.py      # renders/print_files.png
 python cable.py                               # the top camera cable's length and the other ways: exports/cable.json
 python cable_views.py                         # renders/cable_route.png (about 1.5 min)
+xvfb-run -a -s "-screen 0 1920x1080x24" python airflow.py          # renders/top_screen_airflow.png
+xvfb-run -a -s "-screen 0 1920x1080x24" python animate.py stills:top_unit,top_screen   # only those stills
 ```

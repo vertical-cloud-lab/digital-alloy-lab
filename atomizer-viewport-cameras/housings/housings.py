@@ -1030,8 +1030,9 @@ def pi5_rpi() -> cq.Workplane:
 # the drawing's top and side views. Board coordinates, mm: x from the USB-C end, y from the HDMI edge (as pi5_rpi's b()).
 #
 # Heights are above the board's top face. The drawing's 13.70 is taken as the cooler's height above the board, which is
-# the safe side: it includes the push pins' tips, which go through the board, so the real cooler stands up to about
-# 1 mm lower and has that much more room over its fan. Down from the top, the drawing's side view gives: fan screw
+# the safe side: it includes the push pins' tips, which go through the board and latch under it, so the real cooler
+# stands lower, by about the board's 1.6 mm, and has that much more room over its fan (and a wider gap under the
+# funnel, which a foam ring on the funnel's mouth closes). Down from the top, the drawing's side view gives: fan screw
 # heads 1.20, fan 6.81 (and 0.99 of feet), heatsink plate 1.50 under it; fins from 2.06 below the top down to the plate.
 AC = dict(
     pins=((3.5, 9.5), (61.5, 46.5)),                  # push pins, on the Pi 5's cooler holes; hex caps 5.4 across
@@ -1356,7 +1357,8 @@ def t5_cooling(P: list[Piece] | None = None, g: dict | None = None, model=None) 
     r_out = T5_FUNNEL[1] / 2 + T5_FUNNEL[2]
     out = dict(
         cooler="Raspberry Pi Active Cooler, to Raspberry Pi's drawing RP-008187: 63.5 x 42.5, 13.7 tall, taken as its "
-               "height over the board (the real one stands up to about 1 mm lower)",
+               "height over the board (the safe side: its push pins go through the board, so the real one stands "
+               "lower, by about 1.6 mm)",
         cooler_top_to_back_wall_mm=round(L["cooler"][0][2] - zw, 2),
         fan_top_to_back_wall_mm=round(L["fan"][0][2] - zw, 2),
         funnel=dict(bore_mm=list(T5_FUNNEL[:2]), wall_mm=T5_FUNNEL[2], length_mm=round(V["mouth_z"] - zw, 2),

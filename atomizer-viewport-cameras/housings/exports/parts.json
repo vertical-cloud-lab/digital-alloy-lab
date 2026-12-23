@@ -878,7 +878,7 @@
    }
   },
   "top_screen_cooling": {
-   "cooler": "Raspberry Pi Active Cooler, to Raspberry Pi's drawing RP-008187: 63.5 x 42.5, 13.7 tall, taken as its height over the board (the real one stands up to about 1 mm lower)",
+   "cooler": "Raspberry Pi Active Cooler, to Raspberry Pi's drawing RP-008187: 63.5 x 42.5, 13.7 tall, taken as its height over the board (the safe side: its push pins go through the board, so the real one stands lower, by about 1.6 mm)",
    "cooler_top_to_back_wall_mm": 10.38,
    "fan_top_to_back_wall_mm": 11.58,
    "funnel": {
