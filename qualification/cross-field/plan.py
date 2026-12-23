@@ -55,6 +55,15 @@ GATES = {
     "G5": "approved for service (FDA clearance; experiment authorization and first irradiation; lead use; OEM release)",
 }
 GATE_SHORT = {"G2": "G2 process locked", "G3": "G3 design values", "G4": "G4 part qualified", "G5": "G5 approved for service"}
+# What "approved for service" (G5) means for each part, for gates.csv.
+G5_ACT = {
+    "E1-h2-burner": "approved for service (OEM release after engine and field validation)",
+    "I1-interbody-cage": "approved for service (FDA 510(k) clearance)",
+    "E2-cooled-vane": "approved for service (OEM release after engine and field validation; long rupture tests run on)",
+    "N2-irradiation-capsule": "approved for service (experiment authorization, first irradiation, PIE and acceptance for routine use)",
+    "I3-patient-specific": "approved for service (FDA 510(k) clearance, then each patient's device released)",
+    "N1-debris-filter": "approved for service (50.59 evaluation, lead use assemblies and region-reload review)",
+}
 
 
 def load():
@@ -468,7 +477,7 @@ def main():
         for g in GATES:
             members = [r for r in pr if r["gate"] <= g]
             gate_rows.append(dict(
-                part_id=p, gate=g, description=GATES[g],
+                part_id=p, gate=g, description=G5_ACT.get(p, GATES[g]) if g == "G5" else GATES[g],
                 rows=";".join(r["row_id"] for r in pr if r["gate"] == g),
                 day_low=round(gd["low"][g]), day_high=round(gd["high"][g]),
                 cost_to_gate_low=round(sum(r["cost_low_usd"] for r in members)),
