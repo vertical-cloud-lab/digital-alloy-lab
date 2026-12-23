@@ -1,0 +1,3611 @@
+{
+ "read_utc": "2026-12-23T02:06-02:20Z",
+ "source": "LCSC wmsc product/detail API and JLC selectSmtComponentList API, via the lab proxy",
+ "parts": {
+  "C41407547": {
+   "bom_rows": [
+    [
+     "Raspberry Pi Pico 2",
+     "A1",
+     "RaspberryPi_Pico_SMD"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "Raspberry Pi Pico 2",
+    "brandNameEn": "Raspberry Pi",
+    "encapStandard": "-",
+    "productCycle": "normal",
+    "stockNumber": 44,
+    "params": {}
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 44,
+    "componentModelEn": "Raspberry Pi Pico 2",
+    "componentBrandEn": "Raspberry Pi",
+    "componentSpecificationEn": "-",
+    "attrs": {},
+    "urlSuffix": "RaspberryPi-Raspberry_Pi_Pico2/C41407547"
+   }
+  },
+  "C45162": {
+   "bom_rows": [
+    [
+     "33uF 100V",
+     "C1",
+     "CP_Elec_10x10"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "RVT2A330M1010",
+    "brandNameEn": "Honor Elec",
+    "encapStandard": "SMD",
+    "productCycle": "normal",
+    "stockNumber": 7835,
+    "params": {
+     "Tolerance": "±20%",
+     "Voltage Rating": "100V",
+     "Capacitance": "33uF",
+     "Lifetime": "2000hrs@105℃",
+     "Ripple Current": "-",
+     "Polarity type": "Polarized",
+     "Operating Temperature": "-55℃~+105℃",
+     "Equivalent Series Resistance(ESR)": "-",
+     "Height - Seated (Max)": "10.2mm",
+     "Diameter": "10mm"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 7838,
+    "componentModelEn": "RVT2A330M1010",
+    "componentBrandEn": "Honor Elec",
+    "componentSpecificationEn": "SMD",
+    "attrs": {
+     "Operating Temperature": "-55℃~+105℃",
+     "Lifetime": "2000hrs@105℃",
+     "Equivalent Series Resistance(ESR)": "-",
+     "Voltage Rating": "100V",
+     "Height - Seated (Max)": "10.2mm",
+     "Tolerance": "±20%",
+     "Polarity type": "Polarized",
+     "Capacitance": "33uF",
+     "Ripple Current": "-",
+     "Diameter": "10mm"
+    },
+    "urlSuffix": "HonorElec-RVT2A330M1010/C45162"
+   }
+  },
+  "C55151": {
+   "bom_rows": [
+    [
+     "2.2uF 100V",
+     "C2,C3",
+     "C_1210_3225Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL32B225KCJSNNE",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "1210",
+    "productCycle": "normal",
+    "stockNumber": 6185,
+    "params": {
+     "Capacitance": "2.2uF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "100V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 25707,
+    "componentModelEn": "CL32B225KCJSNNE",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "1210",
+    "attrs": {
+     "Voltage Rating": "100V",
+     "Tolerance": "±10%",
+     "Capacitance": "2.2uF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "56177-CL32B225KCJSNNE/C55151"
+   }
+  },
+  "C12891": {
+   "bom_rows": [
+    [
+     "22uF",
+     "C4,C5,C20",
+     "C_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL31A226KAHNNNE",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 571920,
+    "params": {
+     "Capacitance": "22uF",
+     "Temperature Coefficient": "X5R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "25V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 2155236,
+    "componentModelEn": "CL31A226KAHNNNE",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Voltage Rating": "25V",
+     "Tolerance": "±10%",
+     "Capacitance": "22uF",
+     "Temperature Coefficient": "X5R"
+    },
+    "urlSuffix": "13537-CL31A226KAHNNNE/C12891"
+   }
+  },
+  "C1604": {
+   "bom_rows": [
+    [
+     "2.2nF",
+     "C6",
+     "C_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603B222K500NT",
+    "brandNameEn": "FH",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 319600,
+    "params": {
+     "Capacitance": "2.2nF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 912160,
+    "componentModelEn": "0603B222K500NT",
+    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±10%",
+     "Capacitance": "2.2nF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "1956-0603B222K500NT/C1604"
+   }
+  },
+  "C1613": {
+   "bom_rows": [
+    [
+     "3.3nF",
+     "C7",
+     "C_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL10B332KB8NNNC",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 172140,
+    "params": {
+     "Capacitance": "3.3nF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 433915,
+    "componentModelEn": "CL10B332KB8NNNC",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±10%",
+     "Capacitance": "3.3nF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "1965-CL10B332KB8NNNC/C1613"
+   }
+  },
+  "C14663": {
+   "bom_rows": [
+    [
+     "100nF",
+     "C8,C15,C16,C17,C22,C23,C24,C25,C26,C27,C28,C29,C30,C31,C37,C38,C39,C42,C45,C47,C48,C50,C53,C54,C64,C65,C66,C67,C68,C69,C70,C71,C72",
+     "C_0603_1608Metric"
+    ],
+    [
+     "100nF X7R",
+     "C52",
+     "C_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CC0603KRX7R9BB104",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 999200,
+    "params": {
+     "Capacitance": "100nF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 36565236,
+    "componentModelEn": "CC0603KRX7R9BB104",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±10%",
+     "Capacitance": "100nF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "YAGEO-CC0603KRX7R9BB104/C14663"
+   }
+  },
+  "C15850": {
+   "bom_rows": [
+    [
+     "10uF",
+     "C10,C18,C19,C33,C36",
+     "C_0805_2012Metric"
+    ],
+    [
+     "10uF 25V",
+     "C34",
+     "C_0805_2012Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL21A106KAYNNNE",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "0805",
+    "productCycle": "normal",
+    "stockNumber": 1513080,
+    "params": {
+     "Capacitance": "10uF",
+     "Temperature Coefficient": "X5R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "25V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 9052659,
+    "componentModelEn": "CL21A106KAYNNNE",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "0805",
+    "attrs": {
+     "Voltage Rating": "25V",
+     "Tolerance": "±10%",
+     "Capacitance": "10uF",
+     "Temperature Coefficient": "X5R"
+    },
+    "urlSuffix": "16532-CL21A106KAYNNNE/C15850"
+   }
+  },
+  "C106246": {
+   "bom_rows": [
+    [
+     "1nF C0G",
+     "C14,C43,C63",
+     "C_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CC0603JRNPO9BN102",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 701800,
+    "params": {
+     "Capacitance": "1nF",
+     "Temperature Coefficient": "NP0",
+     "Tolerance": "±5%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 839822,
+    "componentModelEn": "CC0603JRNPO9BN102",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±5%",
+     "Capacitance": "1nF",
+     "Temperature Coefficient": "NP0"
+    },
+    "urlSuffix": "YAGEO-CC0603JRNPO9BN102/C106246"
+   }
+  },
+  "C9192": {
+   "bom_rows": [
+    [
+     "4.7nF 1kV",
+     "C32",
+     "C_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "1206B472K102NT",
+    "brandNameEn": "FH",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 82500,
+    "params": {
+     "Capacitance": "4.7nF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "1kV"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 138145,
+    "componentModelEn": "1206B472K102NT",
+    "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Voltage Rating": "1kV",
+     "Tolerance": "±10%",
+     "Capacitance": "4.7nF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "9717-1206B472K102NT/C9192"
+   }
+  },
+  "C28323": {
+   "bom_rows": [
+    [
+     "1uF",
+     "C35,C40,C41",
+     "C_0805_2012Metric"
+    ],
+    [
+     "1uF 25V",
+     "C46,C49",
+     "C_0805_2012Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL21B105KBFNNNE",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "0805",
+    "productCycle": "normal",
+    "stockNumber": 1199050,
+    "params": {
+     "Capacitance": "1uF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 4870047,
+    "componentModelEn": "CL21B105KBFNNNE",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "0805",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±10%",
+     "Capacitance": "1uF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "29074-CL21B105KBFNNNE/C28323"
+   }
+  },
+  "C1653": {
+   "bom_rows": [
+    [
+     "22pF C0G",
+     "C44",
+     "C_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL10C220JB8NNNC",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 1100200,
+    "params": {
+     "Capacitance": "22pF",
+     "Temperature Coefficient": "C0G",
+     "Tolerance": "±5%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 3017207,
+    "componentModelEn": "CL10C220JB8NNNC",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±5%",
+     "Capacitance": "22pF",
+     "Temperature Coefficient": "C0G"
+    },
+    "urlSuffix": "2005-CL10C220JB8NNNC/C1653"
+   }
+  },
+  "C1848": {
+   "bom_rows": [
+    [
+     "1uF 50V X7R",
+     "C60,C61",
+     "C_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CL31B105KBHNNNE",
+    "brandNameEn": "Samsung Electro-Mechanics",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 363930,
+    "params": {
+     "Capacitance": "1uF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 915700,
+    "componentModelEn": "CL31B105KBHNNNE",
+    "componentBrandEn": "Samsung Electro-Mechanics",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±10%",
+     "Capacitance": "1uF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "2200-CL31B105KBHNNNE/C1848"
+   }
+  },
+  "C342695": {
+   "bom_rows": [
+    [
+     "3.3uF 50V X7R",
+     "C62",
+     "C_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "C3216X7R1H335KT000E",
+    "brandNameEn": "TDK",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 1705,
+    "params": {
+     "Capacitance": "3.3uF",
+     "Temperature Coefficient": "X7R",
+     "Tolerance": "±10%",
+     "Voltage Rating": "50V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 1708,
+    "componentModelEn": "C3216X7R1H335KT000E",
+    "componentBrandEn": "TDK",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Voltage Rating": "50V",
+     "Tolerance": "±10%",
+     "Capacitance": "3.3uF",
+     "Temperature Coefficient": "X7R"
+    },
+    "urlSuffix": "TDK-C3216X7R1H335KT000E/C342695"
+   }
+  },
+  "C14996": {
+   "bom_rows": [
+    [
+     "SS210",
+     "D1",
+     "D_SMA"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SS210",
+    "brandNameEn": "MDD(Microdiode Semiconductor)",
+    "encapStandard": "SMA(DO-214AC)",
+    "productCycle": "normal",
+    "stockNumber": 584450,
+    "params": {
+     "Diode Configuration": "1 Independent",
+     "Operating Junction Temperature Range": "-55℃~+150℃",
+     "Voltage - DC Reverse (Vr) (Max)": "100V",
+     "Pd - Power Dissipation": "-",
+     "Voltage - Forward(Vf@If)": "850mV@2A",
+     "Reverse Leakage Current (Ir)": "500uA@100V",
+     "Non-Repetitive Peak Forward Surge Current": "50A",
+     "Current - Rectified": "2A"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 594445,
+    "componentModelEn": "SS210",
+    "componentBrandEn": "MDD(Microdiode Semiconductor)",
+    "componentSpecificationEn": "SMA(DO-214AC)",
+    "attrs": {
+     "Voltage - Forward(Vf@If)": "850mV@2A",
+     "Power Dissipation": "-",
+     "Non-Repetitive Peak Forward Surge Current": "50A",
+     "Voltage - DC Reverse(Vr)": "100V",
+     "Operating Junction Temperature Range": "-55℃~+150℃",
+     "Diode Configuration": "1 Independent",
+     "Current - Rectified": "2A",
+     "Reverse Leakage Current (Ir)": "500uA@100V"
+    },
+    "urlSuffix": "MDD_Microdiode_Semiconductor-SS210/C14996"
+   }
+  },
+  "C135085": {
+   "bom_rows": [
+    [
+     "SMBJ58A",
+     "D2",
+     "D_SMB"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SMBJ58A-13-F",
+    "brandNameEn": "DIODES",
+    "encapStandard": "SMB",
+    "productCycle": "normal",
+    "stockNumber": 29655,
+    "params": {
+     "Clamping Voltage": "93.6V",
+     "Operating Temperature": "-55℃~+150℃",
+     "Peak Pulse Current (Ipp)": "6.4A",
+     "Peak Pulse Power Dissipation (Ppp)": "600W",
+     "Number of Channels": "Single-channel",
+     "Voltage - Breakdown": "74.6V",
+     "type": "TVS",
+     "Polarity": "Unidirectional",
+     "Reverse Leakage Current (Ir)": "5uA",
+     "Reverse Stand-Off Voltage (Vrwm)": "58V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 29655,
+    "componentModelEn": "SMBJ58A-13-F",
+    "componentBrandEn": "Diodes Incorporated",
+    "componentSpecificationEn": "SMB",
+    "attrs": {
+     "Operating Temperature": "-55℃~+150℃",
+     "Type": "TVS",
+     "Junction Capacitance": "-",
+     "Number of Channels": "Single-channel",
+     "Peak Pulse Power Dissipation (Ppp)": "600W",
+     "level of protection": "-",
+     "Clamping Voltage": "93.6V",
+     "Polarity": "Unidirectional",
+     "Voltage - Breakdown": "74.6V",
+     "Peak Pulse Current (Ipp)": "6.4A",
+     "Reverse Stand-Off Voltage (Vrwm)": "58V",
+     "Reverse Leakage Current (Ir)": "5uA"
+    },
+    "urlSuffix": "DiodesIncorporated-SMBJ58A_13F/C135085"
+   }
+  },
+  "C8598": {
+   "bom_rows": [
+    [
+     "B5819W",
+     "D3",
+     "D_SOD-123"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "B5819W SL",
+    "brandNameEn": "JSCJ",
+    "encapStandard": "SOD-123",
+    "productCycle": "normal",
+    "stockNumber": 923780,
+    "params": {
+     "Operating Junction Temperature Range": "-",
+     "Diode Configuration": "Standalone",
+     "Voltage - DC Reverse (Vr) (Max)": "40V",
+     "Pd - Power Dissipation": "500mW",
+     "Voltage - Forward(Vf@If)": "600mV@1A",
+     "Reverse Leakage Current (Ir)": "1mA@40V",
+     "Non-Repetitive Peak Forward Surge Current": "9A",
+     "Current - Rectified": "1A"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 1472728,
+    "componentModelEn": "B5819W SL",
+    "componentBrandEn": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+    "componentSpecificationEn": "SOD-123",
+    "attrs": {
+     "Voltage - Forward(Vf@If)": "600mV@1A",
+     "Power Dissipation": "500mW",
+     "Non-Repetitive Peak Forward Surge Current": "9A",
+     "Voltage - DC Reverse(Vr)": "40V",
+     "Operating Junction Temperature Range": "-",
+     "Diode Configuration": "Standalone",
+     "Current - Rectified": "1A",
+     "Reverse Leakage Current (Ir)": "1mA@40V"
+    },
+    "urlSuffix": "9093-B5819WSL/C8598"
+   }
+  },
+  "C12624": {
+   "bom_rows": [
+    [
+     "LED green",
+     "D4,D7,D8,D41,D42,D43,D60,D61,D62",
+     "LED_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "KT-0603G",
+    "brandNameEn": "Hubei KENTO Elec",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 320750,
+    "params": {
+     "Half wave width": "-",
+     "Forward Current": "5mA",
+     "Operating Temperature": "-40℃~+85℃",
+     "Voltage - Forward(Vf)": "2.5V~3V",
+     "Diode Configuration": "Discrete Diode",
+     "ESD Withstand Voltage": "-",
+     "Installation method": "-",
+     "Color Temperature": "-",
+     "Peak Wavelength": "525nm",
+     "Lens Color": "Water Clear",
+     "Viewing Angle": "120°",
+     "Luminous Intensity": "430mcd",
+     "Illumination Color": "Emerald Green",
+     "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+     "Wavelength": "513nm~528nm"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 331259,
+    "componentModelEn": "KT-0603G",
+    "componentBrandEn": "Hubei KENTO Elec",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Mounting Style": "-",
+     "Wavelength - Dominant": "513nm~528nm",
+     "Operating Temperature": "-40℃~+85℃",
+     "Half wave width": "-",
+     "Color Temperature": "-",
+     "ESD Withstand Voltage": "-",
+     "Test Current": "5mA",
+     "Viewing Angle": "120°",
+     "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+     "Emitting Material": "-",
+     "Luminous Intensity": "430mcd",
+     "Power(Watts)": "100mW",
+     "Lumens": "-",
+     "Diode Configuration": "Discrete Diode",
+     "Illumination Color": "Emerald Green",
+     "Lens Color": "Water Clear",
+     "Peak Wavelength": "525nm",
+     "Voltage - Forward(Vf)": "2.5V~3V"
+    },
+    "urlSuffix": "Hubei_KENTOElec-KT0603G/C12624"
+   }
+  },
+  "C2286": {
+   "bom_rows": [
+    [
+     "LED red",
+     "D5,D9",
+     "LED_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "KT-0603R",
+    "brandNameEn": "Hubei KENTO Elec",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 6690200,
+    "params": {
+     "Installation method": "-",
+     "Color Temperature": "-",
+     "Peak Wavelength": "645nm",
+     "Lens Color": "Water Clear",
+     "Luminous Intensity": "300mcd",
+     "Viewing Angle": "120°",
+     "Forward Current": "20mA",
+     "Illumination Color": "Red",
+     "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+     "Voltage - Forward(Vf)": "1.8V~2.4V",
+     "Operating Temperature": "-40℃~+85℃",
+     "Wavelength": "615nm~630nm",
+     "Diode Configuration": "Discrete Diode"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 9208741,
+    "componentModelEn": "KT-0603R",
+    "componentBrandEn": "Hubei KENTO Elec",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Mounting Style": "-",
+     "Wavelength - Dominant": "615nm~630nm",
+     "Operating Temperature": "-40℃~+85℃",
+     "Color Temperature": "-",
+     "Test Current": "20mA",
+     "Viewing Angle": "120°",
+     "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+     "Luminous Intensity": "300mcd",
+     "Power(Watts)": "40mW",
+     "Diode Configuration": "Discrete Diode",
+     "Illumination Color": "Red",
+     "Lens Color": "Water Clear",
+     "Peak Wavelength": "645nm",
+     "Voltage - Forward(Vf)": "1.8V~2.4V"
+    },
+    "urlSuffix": "Hubei_KENTOElec-KT0603R/C2286"
+   }
+  },
+  "C2287": {
+   "bom_rows": [
+    [
+     "LED yellow",
+     "D6",
+     "LED_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "KT-0603Y",
+    "brandNameEn": "Hubei KENTO Elec",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 109050,
+    "params": {
+     "Installation method": "-",
+     "Color Temperature": "-",
+     "Peak Wavelength": "596nm",
+     "Lens Color": "Water Clear",
+     "Viewing Angle": "120°",
+     "Luminous Intensity": "175mcd",
+     "Forward Current": "-",
+     "Illumination Color": "Yellow",
+     "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+     "Operating Temperature": "-40℃~+85℃",
+     "Voltage - Forward(Vf)": "2.4V",
+     "Diode Configuration": "Discrete Diode",
+     "Wavelength": "584nm~594nm"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 109080,
+    "componentModelEn": "KT-0603Y",
+    "componentBrandEn": "Hubei KENTO Elec",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Mounting Style": "-",
+     "Operating Temperature": "-40℃~+85℃",
+     "Wavelength - Dominant": "584nm~594nm",
+     "Color Temperature": "-",
+     "Test Current": "-",
+     "Viewing Angle": "120°",
+     "Lamp Holder Type": "1.6mm x 0.8mm square LED",
+     "Luminous Intensity": "175mcd",
+     "Power(Watts)": "40mW",
+     "Diode Configuration": "Discrete Diode",
+     "Illumination Color": "Yellow",
+     "Lens Color": "Water Clear",
+     "Peak Wavelength": "596nm",
+     "Voltage - Forward(Vf)": "2.4V"
+    },
+    "urlSuffix": "Hubei_KENTOElec-KT0603Y/C2287"
+   }
+  },
+  "C113957": {
+   "bom_rows": [
+    [
+     "SMAJ12A",
+     "D10",
+     "D_SMA"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SMAJ12A",
+    "brandNameEn": "MDD(Microdiode Semiconductor)",
+    "encapStandard": "DO-214AC(SMA)",
+    "productCycle": "normal",
+    "stockNumber": 75940,
+    "params": {
+     "Clamping Voltage": "19.9V",
+     "Operating Temperature": "-65℃~+150℃",
+     "Peak Pulse Current (Ipp)": "20.1A@10/1000us",
+     "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+     "Number of Channels": "Single-channel",
+     "Voltage - Breakdown": "14.7V",
+     "type": "TVS",
+     "Polarity": "Unidirectional",
+     "Reverse Leakage Current (Ir)": "1uA",
+     "Reverse Stand-Off Voltage (Vrwm)": "12V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 78682,
+    "componentModelEn": "SMAJ12A",
+    "componentBrandEn": "MDD(Microdiode Semiconductor)",
+    "componentSpecificationEn": "DO-214AC(SMA)",
+    "attrs": {
+     "Operating Temperature": "-65℃~+150℃",
+     "Type": "TVS",
+     "Junction Capacitance": "-",
+     "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+     "Number of Channels": "Single-channel",
+     "level of protection": "IEC 61000-4-2",
+     "Clamping Voltage": "19.9V",
+     "Polarity": "Unidirectional",
+     "Peak Pulse Current (Ipp)": "20.1A@10/1000us",
+     "Voltage - Breakdown": "14.7V",
+     "Reverse Stand-Off Voltage (Vrwm)": "12V",
+     "Reverse Leakage Current (Ir)": "1uA"
+    },
+    "urlSuffix": "115196-SMAJ12A/C113957"
+   }
+  },
+  "C113958": {
+   "bom_rows": [
+    [
+     "SMAJ15A",
+     "D11",
+     "D_SMA"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SMAJ15A",
+    "brandNameEn": "MDD(Microdiode Semiconductor)",
+    "encapStandard": "DO-214AC(SMA)",
+    "productCycle": "normal",
+    "stockNumber": 80640,
+    "params": {
+     "Clamping Voltage": "24.4V",
+     "Operating Temperature": "-65℃~+150℃",
+     "Peak Pulse Current (Ipp)": "16.4A@10/1000us",
+     "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+     "Number of Channels": "Single-channel",
+     "Voltage - Breakdown": "18.5V",
+     "type": "TVS",
+     "Polarity": "Unidirectional",
+     "Reverse Leakage Current (Ir)": "1uA",
+     "Reverse Stand-Off Voltage (Vrwm)": "15V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 80646,
+    "componentModelEn": "SMAJ15A",
+    "componentBrandEn": "MDD(Microdiode Semiconductor)",
+    "componentSpecificationEn": "DO-214AC(SMA)",
+    "attrs": {
+     "Operating Temperature": "-65℃~+150℃",
+     "Type": "TVS",
+     "Junction Capacitance": "-",
+     "Peak Pulse Power Dissipation (Ppp)": "400W@10/1000us",
+     "Number of Channels": "Single-channel",
+     "level of protection": "IEC 61000-4-2",
+     "Clamping Voltage": "24.4V",
+     "Polarity": "Unidirectional",
+     "Peak Pulse Current (Ipp)": "16.4A@10/1000us",
+     "Voltage - Breakdown": "18.5V",
+     "Reverse Stand-Off Voltage (Vrwm)": "15V",
+     "Reverse Leakage Current (Ir)": "1uA"
+    },
+    "urlSuffix": "115197-SMAJ15A/C113958"
+   }
+  },
+  "C32677": {
+   "bom_rows": [
+    [
+     "SM712",
+     "D20,D21,D22,D23,D25",
+     "SOT-23"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "PSM712-LF-T7",
+    "brandNameEn": "PROTEK",
+    "encapStandard": "SOT-23",
+    "productCycle": "normal",
+    "stockNumber": 76745,
+    "params": {
+     "Clamping Voltage": "19V",
+     "Operating Temperature": "-55℃~+150℃",
+     "Peak Pulse Current (Ipp)": "34A@8/20us;30A@8/20us",
+     "Peak Pulse Power Dissipation (Ppp)": "600W@8/20us",
+     "Number of Channels": "-",
+     "Voltage - Breakdown": "13.3V",
+     "type": "TVS",
+     "Polarity": "Unidirectional",
+     "Reverse Leakage Current (Ir)": "20uA;1uA",
+     "Reverse Stand-Off Voltage (Vrwm)": "12V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 145128,
+    "componentModelEn": "PSM712-LF-T7",
+    "componentBrandEn": "ProTek Devices",
+    "componentSpecificationEn": "SOT-23",
+    "attrs": {
+     "Operating Temperature": "-55℃~+150℃",
+     "Type": "TVS",
+     "Junction Capacitance": "75pF",
+     "Peak Pulse Power Dissipation (Ppp)": "600W@8/20us",
+     "Number of Channels": "-",
+     "level of protection": "IEC 61000-4-2、IEC 61000-4-5、IEC 61000-4-4",
+     "Clamping Voltage": "19V",
+     "Polarity": "Unidirectional",
+     "Peak Pulse Current (Ipp)": "30A@8/20us、34A@8/20us",
+     "Voltage - Breakdown": "13.3V",
+     "Reverse Stand-Off Voltage (Vrwm)": "12V",
+     "Reverse Leakage Current (Ir)": "1uA、20uA"
+    },
+    "urlSuffix": "ProTekDevices-PSM712_LFT7/C32677"
+   }
+  },
+  "C81598": {
+   "bom_rows": [
+    [
+     "1N4148W",
+     "D51,D52,D53,D54",
+     "D_SOD-123"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "1N4148W",
+    "brandNameEn": "ST(Semtech)",
+    "encapStandard": "SOD-123",
+    "productCycle": "normal",
+    "stockNumber": 1438800,
+    "params": {
+     "Reverse Recovery Time (trr)": "4ns",
+     "Operating Junction Temperature Range": "-",
+     "Voltage - DC Reverse (Vr) (Max)": "75V",
+     "Diode Configuration": "Standalone",
+     "Pd - Power Dissipation": "400mW",
+     "Voltage - Forward(Vf@If)": "1V@50mA",
+     "Reverse Leakage Current (Ir)": "1uA@75V",
+     "Non-Repetitive Peak Forward Surge Current": "1A",
+     "Current - Rectified": "150mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 2843795,
+    "componentModelEn": "1N4148W",
+    "componentBrandEn": "ST(Semtech)",
+    "componentSpecificationEn": "SOD-123",
+    "attrs": {
+     "Voltage - Forward(Vf@If)": "1V@50mA",
+     "Non-Repetitive Peak Forward Surge Current": "1A",
+     "Voltage - DC Reverse(Vr)": "75V",
+     "Operating Junction Temperature Range": "-",
+     "Reverse Recovery Time (trr)": "4ns",
+     "Diode Configuration": "Standalone",
+     "Current - Rectified": "150mA",
+     "Pd - Power Dissipation": "400mW",
+     "Reverse Leakage Current (Ir)": "1uA@75V"
+    },
+    "urlSuffix": "ST_Semtech-1N4148W/C81598"
+   }
+  },
+  "C151135": {
+   "bom_rows": [
+    [
+     "1A 63V fast",
+     "F1",
+     "Fuse_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0466001.NRHF",
+    "brandNameEn": "Littelfuse",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 73060,
+    "params": {
+     "Melting I2t": "0.0423",
+     "Interrupt Rating": "50A",
+     "Operating Temperature": "-55℃~+90℃",
+     "Height": "0.6mm",
+     "Width": "1.6mm",
+     "Type": "Surface Mount Fuse",
+     "Length": "3.2mm",
+     "Current Rating": "1A",
+     "Voltage Rating (DC)": "63V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 73913,
+    "componentModelEn": "0466001.NRHF",
+    "componentBrandEn": "Littelfuse",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Operating Temperature": "-55℃~+90℃",
+     "Type": "Surface Mount Fuse",
+     "Melting I2t": "0.0423",
+     "Length": "3.2mm",
+     "Interrupt Rating": "50A",
+     "Diameter (φD)": "-",
+     "Pitch": "-",
+     "Current Rating": "1A",
+     "Height": "0.6mm",
+     "Voltage Rating (DC)": "63V",
+     "Width": "1.6mm"
+    },
+    "urlSuffix": "Littelfuse-0466001NRHF/C151135"
+   }
+  },
+  "C441204": {
+   "bom_rows": [
+    [
+     "24 V in",
+     "J1",
+     "PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "KF2EDGR-5.08-2P",
+    "brandNameEn": "Cixi Kefa Elec",
+    "encapStandard": "Through Hole,Right Angle,P=5.08mm",
+    "productCycle": "normal",
+    "stockNumber": 16860,
+    "params": {
+     "Current Rating": "15A",
+     "Number of Positions or Pins": "1x2P",
+     "Number of Pins": "2P",
+     "Voltage Rating": "300V",
+     "Operating Temperature": "-40℃~+105℃",
+     "Pitch": "5.08mm",
+     "Color": "Green",
+     "Connector Type": "Board Side/Socket - Open",
+     "Number of PINs Per Row": "2",
+     "Termination Style": "No Mounting",
+     "Mounting Type": "Right-Angle",
+     "Number of Rows": "1"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 16867,
+    "componentModelEn": "KF2EDGR-5.08-2P",
+    "componentBrandEn": "Cixi Kefa Elec",
+    "componentSpecificationEn": "Push-Pull,P=5.08mm",
+    "attrs": {
+     "Operating Temperature": "-40℃~+105℃",
+     "Number of Positions or Pins": "1x2P",
+     "Voltage Rating (Max)": "300V",
+     "Number of Rows": "1",
+     "Termination Style": "No Mounting",
+     "Color": "Green",
+     "Number of Pins": "2P",
+     "Connector Type": "Board Side/Socket - Open",
+     "Current Rating": "15A",
+     "Pitch": "5.08mm",
+     "Mounting Type": "Right-Angle",
+     "Number of PINs Per Row": "2"
+    },
+    "urlSuffix": "Cixi_KefaElec-KF2EDGR_5_082P/C441204"
+   }
+  },
+  "C77838": {
+   "bom_rows": [
+    [
+     "DB-25 female (XY2-100)",
+     "J2",
+     "DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "DS1037-25FNAKT74-0CC",
+    "brandNameEn": "CONNFLY Elec",
+    "encapStandard": "Through Hole,Right Angle",
+    "productCycle": "normal",
+    "stockNumber": 5,
+    "params": {
+     "Gender": "Female",
+     "Connector Type": "Standard D-Sub",
+     "Number of Pins": "25P",
+     "Number of Rows": "2",
+     "Color": "Black",
+     "Current Rating-Signal": "3A",
+     "Voltage Rating": "-",
+     "Current Rating-Power": "-",
+     "Operating Temperature": "-40℃~+105℃",
+     "Mounting Type": "Right Angle"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 530,
+    "componentModelEn": "DS1037-25FNAKT74-0CC",
+    "componentBrandEn": "CONNFLY Elec",
+    "componentSpecificationEn": "Push-Pull",
+    "attrs": {
+     "Operating Temperature": "-40℃~+105℃",
+     "Number of Rows": "2",
+     "Current Rating-Power": "-",
+     "Voltage Rating": "-",
+     "Color": "Black",
+     "Connector Type": "Standard D-Sub",
+     "Number of Pins": "25P",
+     "Current Rating-Signal": "3A",
+     "Gender": "Female",
+     "Mounting Type": "Right Angle"
+    },
+    "urlSuffix": "CONNFLYElec-DS1037_25FNAKT740CC/C77838"
+   }
+  },
+  "C441184": {
+   "bom_rows": [
+    [
+     "Laser",
+     "J3",
+     "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "KF2EDGR-3.81-4P",
+    "brandNameEn": "Cixi Kefa Elec",
+    "encapStandard": "Through Hole,Right Angle,P=3.81mm",
+    "productCycle": "normal",
+    "stockNumber": 21780,
+    "params": {
+     "Current Rating": "8A",
+     "Number of Positions or Pins": "1x4P",
+     "Number of Pins": "4P",
+     "Voltage Rating": "300V",
+     "Operating Temperature": "-40℃~+105℃",
+     "Pitch": "3.81mm",
+     "Color": "Green",
+     "Connector Type": "Board Side/Socket - Closed",
+     "Number of PINs Per Row": "4",
+     "Termination Style": "No Mounting",
+     "Mounting Type": "Right-Angle",
+     "Number of Rows": "1"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 23816,
+    "componentModelEn": "KF2EDGR-3.81-4P",
+    "componentBrandEn": "Cixi Kefa Elec",
+    "componentSpecificationEn": "Push-Pull,P=3.81mm",
+    "attrs": {
+     "Operating Temperature": "-40℃~+105℃",
+     "Number of Positions or Pins": "1x4P",
+     "Voltage Rating (Max)": "300V",
+     "Number of Rows": "1",
+     "Termination Style": "No Mounting",
+     "Color": "Green",
+     "Number of Pins": "4P",
+     "Connector Type": "Board Side/Socket - Closed",
+     "Current Rating": "8A",
+     "Pitch": "3.81mm",
+     "Mounting Type": "Right-Angle",
+     "Number of PINs Per Row": "4"
+    },
+    "urlSuffix": "Cixi_KefaElec-KF2EDGR_3_814P/C441184"
+   }
+  },
+  "C441185": {
+   "bom_rows": [
+    [
+     "Status in",
+     "J4",
+     "PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "KF2EDGR-3.81-5P",
+    "brandNameEn": "Cixi Kefa Elec",
+    "encapStandard": "Through Hole,Right Angle,P=3.81mm",
+    "productCycle": "normal",
+    "stockNumber": 6845,
+    "params": {
+     "Current Rating": "8A",
+     "Number of Positions or Pins": "1x5P",
+     "Number of Pins": "5P",
+     "Voltage Rating": "300V",
+     "Operating Temperature": "-40℃~+105℃",
+     "Pitch": "3.81mm",
+     "Color": "Green",
+     "Connector Type": "Board Side/Socket - Closed",
+     "Number of PINs Per Row": "5",
+     "Termination Style": "No Mounting",
+     "Mounting Type": "Right-Angle",
+     "Number of Rows": "1"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 7487,
+    "componentModelEn": "KF2EDGR-3.81-5P",
+    "componentBrandEn": "Cixi Kefa Elec",
+    "componentSpecificationEn": "Push-Pull,P=3.81mm",
+    "attrs": {
+     "Operating Temperature": "-40℃~+105℃",
+     "Number of Positions or Pins": "1x5P",
+     "Voltage Rating (Max)": "300V",
+     "Number of Rows": "1",
+     "Termination Style": "No Mounting",
+     "Color": "Green",
+     "Number of Pins": "5P",
+     "Connector Type": "Board Side/Socket - Closed",
+     "Current Rating": "8A",
+     "Pitch": "3.81mm",
+     "Mounting Type": "Right-Angle",
+     "Number of PINs Per Row": "5"
+    },
+    "urlSuffix": "Cixi_KefaElec-KF2EDGR_3_815P/C441185"
+   }
+  },
+  "C492401": {
+   "bom_rows": [
+    [
+     "RESET (panel)",
+     "J9",
+     "PinHeader_1x02_P2.54mm_Vertical"
+    ],
+    [
+     "SERVICE",
+     "JP1",
+     "PinHeader_1x02_P2.54mm_Vertical"
+    ],
+    [
+     "T_MAX 430 ms",
+     "JP2",
+     "PinHeader_1x02_P2.54mm_Vertical"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "PZ254V-11-02P",
+    "brandNameEn": "XFCN",
+    "encapStandard": "Through Hole,P=2.54mm",
+    "productCycle": "normal",
+    "stockNumber": 499150,
+    "params": {
+     "Connector Type": "Through Hole",
+     "Voltage Rating (Max)": "250V",
+     "Contact Material": "Brass",
+     "Number of Rows": "1",
+     "Pitch": "2.54mm",
+     "Circluar Pins/Square Pins": "Square pin",
+     "Current Rating": "3A",
+     "Insulation Height": "2.5mm",
+     "Length of Mating Pin": "6.1mm",
+     "Number of PINs": "2P",
+     "Operating Temperature": "-40℃~+105℃",
+     "Length of End Connection Pin": "3mm",
+     "Contact Plating": "Gold",
+     "Color": "Black",
+     "Pin Structure": "1x2P",
+     "Row Spacing": "-"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 547930,
+    "componentModelEn": "PZ254V-11-02P",
+    "componentBrandEn": "XFCN",
+    "componentSpecificationEn": "Plugin,P=2.54mm",
+    "attrs": {
+     "Operating Temperature": "-40℃~+105℃",
+     "Number of Rows": "1",
+     "Voltage Rating (Max)": "250V",
+     "Insulation Height": "2.5mm",
+     "Length of End Connection Pin": "3mm",
+     "Color": "Black",
+     "Current Rating": "3A",
+     "Row Spacing": "-",
+     "Mounting Type": "Through Hole",
+     "Contact Plating": "Gold",
+     "Number of Pins": "2P",
+     "Pitch": "2.54mm",
+     "Contact Material": "Brass",
+     "Pin Structure": "1x2P",
+     "Length of Mating Pin": "6.1mm",
+     "Circluar Pins/Square Pins": "Square pin"
+    },
+    "urlSuffix": "XFCN-PZ254V_1102P/C492401"
+   }
+  },
+  "C83451": {
+   "bom_rows": [
+    [
+     "33uH",
+     "L1",
+     "L_Sunlord_SWPA6045S"
+    ]
+   ],
+   "lcsc": null,
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 1621,
+    "componentModelEn": "SWPA6045S330MT",
+    "componentBrandEn": "Sunlord",
+    "componentSpecificationEn": "SMD,6x6mm",
+    "attrs": {
+     "Current - Saturation(Isat)": "1.65A",
+     "Inductance": "33uH",
+     "Type": "-",
+     "Tolerance": "±20%",
+     "Current Rating": "1.45A",
+     "Application Grade": "Consumer grade",
+     "DC Resistance(DCR)": "137mΩ"
+    },
+    "urlSuffix": "Sunlord-SWPA6045S330MT/C83451"
+   }
+  },
+  "C512048": {
+   "bom_rows": [
+    [
+     "B0505S-1WR3",
+     "PS1",
+     "SIP-4_B05xxS-1WR3"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "B0505S-1WR3",
+    "brandNameEn": "RLT",
+    "encapStandard": "SIP,11.6x6mm",
+    "productCycle": "normal",
+    "stockNumber": 1550,
+    "params": {
+     "Output Voltage": "5V",
+     "Ripple Noise": "75mVp-p",
+     "Type": "Plastic encapsulated type",
+     "Operating Temperature": "-40℃~+85℃",
+     "Quiescent Supply Current": "-",
+     "Voltage - Supply": "4.5V~5.5V",
+     "Capacitive Load(Max)": "220uF",
+     "Number of Outputs": "1",
+     "Iout": "200mA",
+     "Height": "9.5mm",
+     "Frequency - Switching": "100kHz",
+     "Isolation Voltage(Vrms)": "1kV",
+     "Features": "Short Circuit Protection;Automatic fault recovery",
+     "Output Power": "1W",
+     "Conversion Efficiency": "83%",
+     "Length": "-",
+     "Width": "-"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 6361,
+    "componentModelEn": "B0505S-1WR3",
+    "componentBrandEn": "rlt",
+    "componentSpecificationEn": "SIP,11.6x6mm",
+    "attrs": {
+     "Operating Temperature": "-40℃~+85℃",
+     "Output Current(Max)": "200mA",
+     "Output Power": "1W",
+     "Isolation Voltage(Vrms)": "1kV",
+     "Number of Outputs": "1",
+     "Voltage Regulation": "Unregulated type",
+     "Conversion Efficiency": "83%",
+     "Type": "Plastic encapsulated type",
+     "Length": "-",
+     "Capacitive Load(Max)": "220uF",
+     "Voltage - Supply": "4.5V~5.5V",
+     "Frequency": "100kHz",
+     "Height": "9.5mm",
+     "Features": "Short Circuit Protection、Automatic fault recovery",
+     "Width": "-",
+     "Output Voltage": "5V",
+     "Ripple Noise": "75mVp-p",
+     "Quiescent Supply Current": "-"
+    },
+    "urlSuffix": "rlt-B0505S1WR3/C512048"
+   }
+  },
+  "C7465188": {
+   "bom_rows": [
+    [
+     "B0512S-1WR3",
+     "PS2",
+     "SIP-4_B05xxS-1WR3"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "B0512S-1WR3",
+    "brandNameEn": "EVISUN",
+    "encapStandard": "SIP,11.7x6mm",
+    "productCycle": "normal",
+    "stockNumber": 7304,
+    "params": {
+     "Output Voltage": "12V",
+     "Ripple Noise": "30mVp-p",
+     "Type": "Plastic encapsulated type",
+     "Operating Temperature": "-40℃~+105℃",
+     "Quiescent Supply Current": "6mA",
+     "Voltage - Supply": "5.5V",
+     "Capacitive Load(Max)": "560uF",
+     "Number of Outputs": "1",
+     "Iout": "84mA",
+     "Height": "10.2mm",
+     "Frequency - Switching": "200kHz~340kHz",
+     "Isolation Voltage(Vrms)": "3kV",
+     "Features": "Short Circuit Protection",
+     "Output Power": "1W",
+     "Conversion Efficiency": "83%",
+     "Length": "11.6mm",
+     "Width": "6mm"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 7304,
+    "componentModelEn": "B0512S-1WR3",
+    "componentBrandEn": "EVISUN",
+    "componentSpecificationEn": "SIP,11.7x6mm",
+    "attrs": {
+     "Operating Temperature": "-40℃~+105℃",
+     "Output Current(Max)": "84mA",
+     "Output Power": "1W",
+     "Isolation Voltage(Vrms)": "3kV",
+     "Number of Outputs": "1",
+     "Voltage Regulation": "Unregulated type",
+     "Conversion Efficiency": "83%",
+     "Type": "Plastic encapsulated type",
+     "Length": "11.6mm",
+     "Voltage - Supply": "5.5V",
+     "Capacitive Load(Max)": "560uF",
+     "Frequency": "200kHz~340kHz",
+     "Height": "10.2mm",
+     "Features": "Short Circuit Protection",
+     "Width": "6mm",
+     "Output Voltage": "12V",
+     "Quiescent Supply Current": "6mA",
+     "Ripple Noise": "30mVp-p"
+    },
+    "urlSuffix": "EVISUN-B0512S1WR3/C7465188"
+   }
+  },
+  "C8545": {
+   "bom_rows": [
+    [
+     "2N7002",
+     "Q1,Q2",
+     "SOT-23"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "2N7002",
+    "brandNameEn": "JSCJ",
+    "encapStandard": "SOT-23",
+    "productCycle": "normal",
+    "stockNumber": 3914550,
+    "params": {
+     "Output Capacitance(Coss)": "25pF",
+     "Ciss-Input Capacitance": "50pF",
+     "Pd - Power Dissipation": "225mW",
+     "Configuration": "-",
+     "Operating Temperature": "-",
+     "Drain to Source Voltage": "60V",
+     "Current - Continuous Drain(Id)": "115mA",
+     "Reverse Transfer Capacitance (Crss)": "5pF",
+     "RDS(on)": "5Ω@10V",
+     "Number": "1 N-channel",
+     "Gate Charge(Qg)": "-",
+     "Vgs": "±20V",
+     "Gate Threshold Voltage (Vgs(th))": "2.5V",
+     "Type": "N-Channel"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 4568202,
+    "componentModelEn": "2N7002",
+    "componentBrandEn": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+    "componentSpecificationEn": "SOT-23",
+    "attrs": {
+     "Operating Temperature": "-",
+     "Vgs": "±20V",
+     "Configuration": "-",
+     "Gate Charge(Qg)": "-",
+     "Reverse Transfer Capacitance (Crss@Vds)": "5pF",
+     "Current - Continuous Drain(Id)": "115mA",
+     "Drain to Source Voltage": "60V",
+     "Output Capacitance(Coss)": "25pF",
+     "RDS(on)": "5Ω@10V",
+     "Input Capacitance(Ciss)": "50pF",
+     "Type": "N-Channel",
+     "Gate Threshold Voltage (Vgs(th))": "2.5V",
+     "Number": "1 N-channel",
+     "Pd - Power Dissipation": "225mW"
+    },
+    "urlSuffix": "9040-2N7002/C8545"
+   }
+  },
+  "C25967": {
+   "bom_rows": [
+    [
+     "31.6k 1%",
+     "R1,R3",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF3162T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 129200,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "31.6kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 168818,
+    "componentModelEn": "0603WAF3162T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "31.6kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "26710-0603WAF3162T5E/C25967"
+   }
+  },
+  "C25804": {
+   "bom_rows": [
+    [
+     "10k 1%",
+     "R2",
+     "R_0603_1608Metric"
+    ],
+    [
+     "10k",
+     "R11,R33,R35,R51,R52,R53,R54,R63,R66",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF1002T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 4369200,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "10kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 44985297,
+    "componentModelEn": "0603WAF1002T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "10kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "26547-0603WAF1002T5E/C25804"
+   }
+  },
+  "C25803": {
+   "bom_rows": [
+    [
+     "100k 1%",
+     "R4,R61",
+     "R_0603_1608Metric"
+    ],
+    [
+     "100k",
+     "R6,R8,R9,R30",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF1003T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 8110500,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "100kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 17043010,
+    "componentModelEn": "0603WAF1003T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "100kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "26546-0603WAF1003T5E/C25803"
+   }
+  },
+  "C2930064": {
+   "bom_rows": [
+    [
+     "13.7k 1%",
+     "R5",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "FRC0603F1372TS",
+    "brandNameEn": "FOJAN",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 156100,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "13.7kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 166821,
+    "componentModelEn": "FRC0603F1372TS",
+    "componentBrandEn": "FOJAN",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "13.7kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "FOJAN-FRC0603F1372TS/C2930064"
+   }
+  },
+  "C4190": {
+   "bom_rows": [
+    [
+     "2.2k",
+     "R7,R24",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF2201T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 2401600,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "2.2kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 4920731,
+    "componentModelEn": "0603WAF2201T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "2.2kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "4597-0603WAF2201T5E/C4190"
+   }
+  },
+  "C137745": {
+   "bom_rows": [
+    [
+     "30.1k 1%",
+     "R10",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "RC0603FR-0730K1L",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 318900,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "30.1kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 337917,
+    "componentModelEn": "RC0603FR-0730K1L",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "30.1kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "YAGEO-RC0603FR0730K1L/C137745"
+   }
+  },
+  "C22808": {
+   "bom_rows": [
+    [
+     "150R",
+     "R12,R13",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF1500T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 714500,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "150Ω",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 1357420,
+    "componentModelEn": "0603WAF1500T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "150Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23535-0603WAF1500T5E/C22808"
+   }
+  },
+  "C21190": {
+   "bom_rows": [
+    [
+     "1k",
+     "R14,R15,R18,R19,R31,R32,R62,R64,R65,R67,R68,R69",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF1001T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 6344700,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "1kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 31603929,
+    "componentModelEn": "0603WAF1001T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "1kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "21904-0603WAF1001T5E/C21190"
+   }
+  },
+  "C23182": {
+   "bom_rows": [
+    [
+     "47R",
+     "R16,R17",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF470JT5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 0,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "47Ω",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 647467,
+    "componentModelEn": "0603WAF470JT5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "47Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23909-0603WAF470JT5E/C23182"
+   }
+  },
+  "C22787": {
+   "bom_rows": [
+    [
+     "120R",
+     "R20",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF1200T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 1692800,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "120Ω",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 3322056,
+    "componentModelEn": "0603WAF1200T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "120Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23514-0603WAF1200T5E/C22787"
+   }
+  },
+  "C23228": {
+   "bom_rows": [
+    [
+     "680R",
+     "R21,R22",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF6800T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 224300,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "680Ω",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 1031927,
+    "componentModelEn": "0603WAF6800T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "680Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23955-0603WAF6800T5E/C23228"
+   }
+  },
+  "C17514": {
+   "bom_rows": [
+    [
+     "1M",
+     "R23",
+     "R_0805_2012Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0805W8F1004T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0805",
+    "productCycle": "normal",
+    "stockNumber": 712200,
+    "params": {
+     "Power(Watts)": "125mW",
+     "Resistance": "1MΩ",
+     "Voltage Rating": "150V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 1735843,
+    "componentModelEn": "0805W8F1004T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0805",
+    "attrs": {
+     "Resistance": "1MΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "125mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "150V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "18202-0805W8F1004T5E/C17514"
+   }
+  },
+  "C110776": {
+   "bom_rows": [
+    [
+     "1.00k 0.1%",
+     "R26",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "RT0603BRD071KL",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 321000,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "1kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thin Film Resistor",
+     "Temperature Coefficient": "±25ppm/℃",
+     "Tolerance": "±0.1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 711976,
+    "componentModelEn": "RT0603BRD071KL",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "1kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thin Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±0.1%",
+     "Temperature Coefficient": "±25ppm/℃"
+    },
+    "urlSuffix": "YAGEO-RT0603BRD071KL/C110776"
+   }
+  },
+  "C705764": {
+   "bom_rows": [
+    [
+     "30.1k 0.1%",
+     "R27",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "RT0603BRD0730K1L",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 8700,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "30.1kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thin Film Resistor",
+     "Temperature Coefficient": "±25ppm/℃",
+     "Tolerance": "±0.1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 9979,
+    "componentModelEn": "RT0603BRD0730K1L",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "30.1kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thin Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±0.1%",
+     "Temperature Coefficient": "±25ppm/℃"
+    },
+    "urlSuffix": "YAGEO-RT0603BRD0730K1L/C705764"
+   }
+  },
+  "C95204": {
+   "bom_rows": [
+    [
+     "10.0k 0.1%",
+     "R28",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "RT0603BRD0710KL",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 479480,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "10kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thin Film Resistor",
+     "Temperature Coefficient": "±25ppm/℃",
+     "Tolerance": "±0.1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 1840594,
+    "componentModelEn": "RT0603BRD0710KL",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "10kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thin Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±0.1%",
+     "Temperature Coefficient": "±25ppm/℃"
+    },
+    "urlSuffix": "YAGEO-RT0603BRD0710KL/C95204"
+   }
+  },
+  "C23185": {
+   "bom_rows": [
+    [
+     "49.9R",
+     "R29",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF499JT5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 355900,
+    "params": {
+     "Resistance": "49.9Ω",
+     "Power(Watts)": "100mW",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 1243271,
+    "componentModelEn": "0603WAF499JT5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "49.9Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23912-0603WAF499JT5E/C23185"
+   }
+  },
+  "C22775": {
+   "bom_rows": [
+    [
+     "100R",
+     "R34",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF1000T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 3433800,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "100Ω",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 11971794,
+    "componentModelEn": "0603WAF1000T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "100Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23502-0603WAF1000T5E/C22775"
+   }
+  },
+  "C23162": {
+   "bom_rows": [
+    [
+     "4.7k",
+     "R36",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF4701T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 9846900,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "4.7kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 22741427,
+    "componentModelEn": "0603WAF4701T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "4.7kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23889-0603WAF4701T5E/C23162"
+   }
+  },
+  "C17477": {
+   "bom_rows": [
+    [
+     "0R",
+     "R37",
+     "R_0805_2012Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0805W8F0000T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0805",
+    "productCycle": "normal",
+    "stockNumber": 2551200,
+    "params": {
+     "Power(Watts)": "125mW",
+     "Resistance": "0Ω",
+     "Voltage Rating": "150V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±800ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 5094484,
+    "componentModelEn": "0805W8F0000T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0805",
+    "attrs": {
+     "Resistance": "0Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "125mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "150V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±800ppm/℃"
+    },
+    "urlSuffix": "18165-0805W8F0000T5E/C17477"
+   }
+  },
+  "C23184": {
+   "bom_rows": [
+    [
+     "49.9k 1%",
+     "R38",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "0603WAF4992T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 516700,
+    "params": {
+     "Power(Watts)": "100mW",
+     "Resistance": "49.9kΩ",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 817842,
+    "componentModelEn": "0603WAF4992T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "49.9kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "23911-0603WAF4992T5E/C23184"
+   }
+  },
+  "C17936": {
+   "bom_rows": [
+    [
+     "4.7k",
+     "R41,R42,R43",
+     "R_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "1206W4F4701T5E",
+    "brandNameEn": "UNI-ROYAL",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 1208500,
+    "params": {
+     "Resistance": "4.7kΩ",
+     "Power(Watts)": "250mW",
+     "Voltage Rating": "200V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 2116564,
+    "componentModelEn": "1206W4F4701T5E",
+    "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Resistance": "4.7kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "250mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "200V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "18624-1206W4F4701T5E/C17936"
+   }
+  },
+  "C114945": {
+   "bom_rows": [
+    [
+     "470R",
+     "R44",
+     "R_1206_3216Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "RC1206FR-07470RL",
+    "brandNameEn": "YAGEO",
+    "encapStandard": "1206",
+    "productCycle": "normal",
+    "stockNumber": 532900,
+    "params": {
+     "Power(Watts)": "250mW",
+     "Resistance": "470Ω",
+     "Voltage Rating": "200V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 586568,
+    "componentModelEn": "RC1206FR-07470RL",
+    "componentBrandEn": "YAGEO",
+    "componentSpecificationEn": "1206",
+    "attrs": {
+     "Resistance": "470Ω",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "250mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "200V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "YAGEO-RC1206FR07470RL/C114945"
+   }
+  },
+  "C2933177": {
+   "bom_rows": [
+    [
+     "249k 1%",
+     "R60",
+     "R_0603_1608Metric"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "FRC0603F2493TS",
+    "brandNameEn": "FOJAN",
+    "encapStandard": "0603",
+    "productCycle": "normal",
+    "stockNumber": 528800,
+    "params": {
+     "Resistance": "249kΩ",
+     "Power(Watts)": "100mW",
+     "Voltage Rating": "75V",
+     "Type": "Thick Film Resistor",
+     "Temperature Coefficient": "±100ppm/℃",
+     "Tolerance": "±1%",
+     "Operating Temperature": "-55℃~+155℃"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 544196,
+    "componentModelEn": "FRC0603F2493TS",
+    "componentBrandEn": "FOJAN",
+    "componentSpecificationEn": "0603",
+    "attrs": {
+     "Resistance": "249kΩ",
+     "Operating Temperature": "-55℃~+155℃",
+     "Power(Watts)": "100mW",
+     "Type": "Thick Film Resistor",
+     "Voltage-Supply(Max)": "75V",
+     "Tolerance": "±1%",
+     "Temperature Coefficient": "±100ppm/℃"
+    },
+    "urlSuffix": "FOJAN-FRC0603F2493TS/C2933177"
+   }
+  },
+  "C318884": {
+   "bom_rows": [
+    [
+     "RESET",
+     "SW2",
+     "SW_Push_1P1T_XKB_TS-1187A"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "TS-1187A-B-A-B",
+    "brandNameEn": "XKB Connection",
+    "encapStandard": "SMD-4P,5.1x5.1mm",
+    "productCycle": "normal",
+    "stockNumber": 313100,
+    "params": {
+     "with Bracket": "Without Bracket",
+     "Length": "5.1mm",
+     "Operating Force": "1.6N",
+     "Height": "1.5mm",
+     "Voltage Rating": "12V",
+     "Switching Life": "100,000 cycles",
+     "Operating Temperature": "-30℃~+85℃",
+     "Width": "5.1mm",
+     "Actuator Style": "Round Button",
+     "With Lamp": "No",
+     "Mounting Type": "Surface Mount,Vertical",
+     "Actuator/Cap Color": "Gold",
+     "Circuit": "SPST",
+     "Contact Current": "50mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 625821,
+    "componentModelEn": "TS-1187A-B-A-B",
+    "componentBrandEn": "XKB Connection",
+    "componentSpecificationEn": "SMD-4P,5.1x5.1mm",
+    "attrs": {
+     "Operating Temperature": "-30℃~+85℃",
+     "Contact Current": "50mA",
+     "Voltage Rating": "12V",
+     "Actuator Style": "Round Button",
+     "with Bracket": "Without Bracket",
+     "Switch Height": "1.5mm",
+     "Circuit": "SPST",
+     "Mounting Type": "Surface Mount,Vertical",
+     "Actuator/Cap Color": "Gold",
+     "Operating Force": "1.6N",
+     "Length": "5.1mm",
+     "Life": "100,000 cycles",
+     "With Lamp": "No",
+     "Width": "5.1mm"
+    },
+    "urlSuffix": "XKBConnection-TS_1187A_B_AB/C318884"
+   }
+  },
+  "C477928": {
+   "bom_rows": [
+    [
+     "LM5164DDAR",
+     "U1",
+     "HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "LM5164DDAR",
+    "brandNameEn": "TI",
+    "encapStandard": "SO-8-EP",
+    "productCycle": "normal",
+    "stockNumber": 1839,
+    "params": {
+     "Operating Temperature": "-40℃~+150℃@(TJ)",
+     "Frequency - Switching": "1MHz",
+     "Function": "Step-down type",
+     "Number of Outputs": "1",
+     "Features": "Cycle-by-cycle current limiting;Light load efficient mode;Built-in LDO regulator;Operating status indication;Overcurrent Protection",
+     "Output Type": "Adjustable",
+     "Topology": "Buck",
+     "Operating Voltage": "6V~100V",
+     "Switch tube (built-in/external)": "Built-in",
+     "Output Voltage": "-",
+     "Output Current": "1A",
+     "Quiescent Current": "10.5uA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 4314,
+    "componentModelEn": "LM5164DDAR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SO-8-EP",
+    "attrs": {
+     "Operating Temperature": "-40℃~+150℃@(TJ)",
+     "Function": "Step-down type",
+     "Synchronous Rectifier": "Yes",
+     "Frequency - Switching": "1MHz",
+     "Voltage - Supply": "6V~100V",
+     "Output Type": "Adjustable",
+     "Output Current": "1A",
+     "Quiescent Current": "10.5uA",
+     "Features": "Overcurrent Protection、Light load efficient mode、Operating status indication、Cycle-by-cycle current limiting、Built-in LDO regulator",
+     "Switch tube (built-in/external)": "Built-in",
+     "Topology": "Buck",
+     "Output Voltage": "-",
+     "Number of Outputs": "1"
+    },
+    "urlSuffix": "TexasInstruments-LM5164DDAR/C477928"
+   }
+  },
+  "C77273": {
+   "bom_rows": [
+    [
+     "74LVC1G123",
+     "U10,U12,U51,U52",
+     "VSSOP-8_2.3x2mm_P0.5mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "74LVC1G123DC,125",
+    "brandNameEn": "Nexperia",
+    "encapStandard": "VSSOP-8",
+    "productCycle": "normal",
+    "stockNumber": 1182,
+    "params": {
+     "Input Type": "Schmitt trigger",
+     "Logic Type": "Monostable",
+     "Number Of Channels": "1"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 1182,
+    "componentModelEn": "74LVC1G123DC,125",
+    "componentBrandEn": "Nexperia",
+    "componentSpecificationEn": "VSSOP-8",
+    "attrs": {
+     "Function": "Reset input、Adjustable pulse width、Retriggerable function",
+     "Operating Temperature": "-40℃~+125℃",
+     "Input Type": "Schmitt trigger",
+     "Propagation Delay": "5.3ns",
+     "Number Of Channels": "1",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Logic Type": "Monostable",
+     "Quiescent Current": "20uA",
+     "Current - Output High(IOH)": "32mA",
+     "Logic Family": "74LVC",
+     "Current - Output Low(IOL)": "32mA"
+    },
+    "urlSuffix": "Nexperia-74LVC1G123DC125/C77273"
+   }
+  },
+  "C7666": {
+   "bom_rows": [
+    [
+     "74LVC1G08",
+     "U11,U13,U54",
+     "SOT-23-5"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SN74LVC1G08DBVR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOT-23-5",
+    "productCycle": "normal",
+    "stockNumber": 225410,
+    "params": {
+     "Logic Family": "74LVC Series",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Output Logic Level - Low": "450mV;300mV;550mV",
+     "Propagation Delay": "4ns@5V,50pF",
+     "Features": "Live insertion protection;Local shutdown mode;Rear drive protection;Overvoltage-tolerant input",
+     "Input Logic Level - Low": "700mV;800mV",
+     "Input Logic Level - High": "1.7V;2V",
+     "Operating Temperature": "-40℃~+125℃",
+     "Output Logic Level - High": "1.2V;1.9V;2.3V;3.8V",
+     "Quiescent Current(Iq)": "10uA",
+     "Number of Channels": "1;2",
+     "Current - Output High(IOH)": "32mA",
+     "Current - Output Low(IOL)": "32mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 227338,
+    "componentModelEn": "SN74LVC1G08DBVR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOT-23-5",
+    "attrs": {
+     "Output Logic Level - Low": "300mV、450mV、550mV",
+     "Operating Temperature": "-40℃~+125℃",
+     "Propagation Delay": "4ns@5V,50pF",
+     "Output Logic Level - High": "1.2V、1.9V、2.3V、3.8V",
+     "Logic Type": "AND Gate",
+     "Current - Output High(IOH)": "32mA",
+     "Input Logic Level - Low": "700mV、800mV",
+     "Series": "74LVC Series",
+     "Input Logic Level - High": "1.7V、2V",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Number of Gates": "1",
+     "Quiescent Current": "10uA",
+     "Features": "Overvoltage-tolerant input、Rear drive protection、Local shutdown mode、Live insertion protection",
+     "Inputs per Gates": "2",
+     "Current - Output Low(IOL)": "32mA"
+    },
+    "urlSuffix": "TexasInstruments-SN74LVC1G08DBVR/C7666"
+   }
+  },
+  "C16496": {
+   "bom_rows": [
+    [
+     "6N137S",
+     "U20,U21",
+     "SMDIP-8_W9.53mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "6N137S(TA)",
+    "brandNameEn": "EVERLIGHT",
+    "encapStandard": "SOP-8-2.54mm",
+    "productCycle": "normal",
+    "stockNumber": 164900,
+    "params": {
+     "Power Dissipation": "100mW",
+     "Output Current": "50mA",
+     "Low Level Delay Time": "75ns",
+     "High Level Delay Time": "75ns",
+     "Features": "Output enable control",
+     "Input threshold current": "5mA",
+     "Voltage - Forward(Vf)": "1.4V",
+     "Voltage - Supply": "4.5V~5.5V",
+     "Operating Temperature": "-40℃~+85℃",
+     "CMTI(kV/us)": "5kV/us",
+     "Isolation Voltage(Vrms)": "5kV",
+     "Number of Channels": "1",
+     "Input Type": "DC"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 176675,
+    "componentModelEn": "6N137S(TA)",
+    "componentBrandEn": "Everlight Elec",
+    "componentSpecificationEn": "SOP-8-2.54mm",
+    "attrs": {
+     "High level Delay Time": "75ns",
+     "Operating Temperature": "-40℃~+85℃",
+     "Input Type": "DC",
+     "Isolation Voltage(Vrms)": "5kV",
+     "CMTI(kV/us)": "5kV/us",
+     "Data Rate": "10Mbps",
+     "Number of Channels": "1",
+     "Voltage - Supply": "4.5V~5.5V",
+     "Input threshold current": "5mA",
+     "Features": "Output enable control",
+     "Low level Delay Time": "75ns",
+     "Output current": "50mA",
+     "Voltage - Forward(Vf)": "1.4V",
+     "power dissipation": "100mW"
+    },
+    "urlSuffix": "EverlightElec-6N137S_TA/C16496"
+   }
+  },
+  "C347258": {
+   "bom_rows": [
+    [
+     "78L05",
+     "U22",
+     "SOT-89-3"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "78L05",
+    "brandNameEn": "UMW",
+    "encapStandard": "SOT-89-3",
+    "productCycle": "normal",
+    "stockNumber": 658260,
+    "params": {
+     "Output Voltage": "5V",
+     "Number of Outputs": "1",
+     "Operating Temperature": "-20℃~+120℃@(Tj)",
+     "Supply Current (Iq)": "2mA",
+     "Output Configuration": "Positive",
+     "Operating Voltage": "30V",
+     "Output Current": "100mA",
+     "Features": "Thermal shutdown;Short Circuit Protection",
+     "Output Type": "Fixed"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 669063,
+    "componentModelEn": "78L05",
+    "componentBrandEn": "UMW(Youtai Semiconductor Co., Ltd.)",
+    "componentSpecificationEn": "SOT-89-3",
+    "attrs": {
+     "Power Supply Rejection Ratio (PSRR)": "49dB@(120Hz)",
+     "standby current": "2mA",
+     "Operating Temperature": "-20℃~+120℃@(Tj)",
+     "Noise": "40uV",
+     "Voltage - Supply": "30V",
+     "Output Type": "Fixed",
+     "Output Current": "100mA",
+     "Features": "Short Circuit Protection、Thermal shutdown",
+     "Output Configuration": "Positive",
+     "Voltage Dropout": "1.7V",
+     "Output Voltage": "5V",
+     "Number of Outputs": "1"
+    },
+    "urlSuffix": "323918-78L05/C347258"
+   }
+  },
+  "C428891": {
+   "bom_rows": [
+    [
+     "CA-IS3741LW",
+     "U23",
+     "SOIC-16W_7.5x10.3mm_P1.27mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CA-IS3741LW",
+    "brandNameEn": "Chipanalog",
+    "encapStandard": "SOIC-16-300mil",
+    "productCycle": "normal",
+    "stockNumber": 1422,
+    "params": {
+     "Features": "Fail-safe output",
+     "CMTI(kV/us)": "150kV/us",
+     "Propagation Delay(tpd)": "12ns",
+     "Number of Channels": "-",
+     "Number of Forward Channels": "-",
+     "Voltage - Supply": "2.375V~5.5V;2.375V~5.5V",
+     "Number of Reverse Channels": "-",
+     "Operating Temperature": "-40℃~+125℃",
+     "Isolation Voltage(Vrms)": "5000",
+     "Data Rate(Max)": "150Mbps",
+     "Default Output": "Low Level"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 2453,
+    "componentModelEn": "CA-IS3741LW",
+    "componentBrandEn": "Chipanalog",
+    "componentSpecificationEn": "SOIC-16-300mil",
+    "attrs": {
+     "Default Output": "Low Level",
+     "Number of Forward Channels": "-",
+     "Operating Temperature": "-40℃~+125℃",
+     "Data Rate(Max)": "150Mbps",
+     "Number of Channels": "-",
+     "Voltage - Supply(VCCA)": "2.375V~5.5V",
+     "Voltage - Supply(VCCB)": "2.375V~5.5V",
+     "Isolation Voltage(Vrms)": "5000",
+     "Propagation Delay(tpd)": "12ns",
+     "Features": "Fail-safe output",
+     "Number of Reverse Channels": "-",
+     "CMTI(kV/us)": "150kV/us"
+    },
+    "urlSuffix": "Chipanalog-CAIS3741LW/C428891"
+   }
+  },
+  "C524800": {
+   "bom_rows": [
+    [
+     "DAC8551IADGKR",
+     "U24",
+     "VSSOP-8_3x3mm_P0.65mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "DAC8551IADGKR",
+    "brandNameEn": "TI",
+    "encapStandard": "VSSOP-8-0.65mm",
+    "productCycle": "normal",
+    "stockNumber": 2701,
+    "params": {
+     "Settling Time": "10us",
+     "Quiescent Current (Iq)": "200nA",
+     "Operating Temperature": "-40℃~+105℃",
+     "Voltage - Supply": "2.7V~5.5V",
+     "Function": "Power-on reset;Power-down mode;Integrated buffer",
+     "Integral non - linearity": "1LSB",
+     "Resolution (Bits)": "16;-",
+     "Number of Channels": "1",
+     "Interface Type": "SPI"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 2886,
+    "componentModelEn": "DAC8551IADGKR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "VSSOP-8-0.65mm",
+    "attrs": {
+     "Function": "Integrated buffer、Power-on reset、Power-down mode",
+     "Integral non - linearity": "1LSB",
+     "Operating Temperature": "-40℃~+105℃",
+     "Update Rate": "-",
+     "Number of Channels": "1",
+     "Output Type": "Voltage Buffer",
+     "Voltage - Supply": "2.7V~5.5V",
+     "Quiescent Current (Iq)": "200nA",
+     "Settling Time": "10us",
+     "Resolution (Bits)": "16",
+     "Interface": "SPI"
+    },
+    "urlSuffix": "TexasInstruments-DAC8551IADGKR/C524800"
+   }
+  },
+  "C11334": {
+   "bom_rows": [
+    [
+     "REF3025",
+     "U25",
+     "SOT-23"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "REF3025AIDBZR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOT-23",
+    "productCycle": "normal",
+    "stockNumber": 26128,
+    "params": {
+     "Output Voltage": "2.5V",
+     "Quiescent Current": "50uA",
+     "Tolerance": "±0.2%",
+     "Voltage - Supply": "2.55V~5.5V",
+     "Minimum Cathode Current for Regulation": "-",
+     "Reference Type": "Series",
+     "Noise - 1/10Hz to 10Hz": "28uVp-p",
+     "Output Current": "25mA",
+     "Operating Temperature": "-40℃~+125℃",
+     "Features": "-",
+     "Noise - 10Hz to 10kHz": "80uVrms",
+     "Output Type": "Fixed"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 30505,
+    "componentModelEn": "REF3025AIDBZR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOT-23",
+    "attrs": {
+     "Operating Temperature": "-40℃~+125℃",
+     "Noise - 1/10Hz to 10Hz": "28uVp-p",
+     "Voltage - Supply": "2.55V~5.5V",
+     "Output Type": "Fixed",
+     "Output Current": "25mA",
+     "Tolerance": "±0.2%",
+     "Quiescent Current": "50uA",
+     "Minimum Cathode Current for Regulation": "-",
+     "Features": "-",
+     "Temperature Coefficient": "75ppm/℃",
+     "Output Voltage": "2.5V",
+     "Reference Type": "Series",
+     "Noise - 10Hz to 10kHz": "80uVrms"
+    },
+    "urlSuffix": "TexasInstruments-REF3025AIDBZR/C11334"
+   }
+  },
+  "C79274": {
+   "bom_rows": [
+    [
+     "OPA197IDR",
+     "U26",
+     "SOIC-8_3.9x4.9mm_P1.27mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "OPA197IDR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOIC-8",
+    "productCycle": "normal",
+    "stockNumber": 15517,
+    "params": {
+     "Output Current": "65mA",
+     "Number of Channels": "Single-channel",
+     "Vos - Input Offset Voltage": "25uV",
+     "Slew Rate": "20V/us",
+     "Input Offset Current(Ios)": "2pA",
+     "Operating Temperature": "-40℃~+125℃",
+     "Common Mode Rejection Ratio(CMRR)": "120dB",
+     "Ib - Input Bias Current": "5pA",
+     "Input Offset Voltage Drift(Vos TC)": "500nV/℃",
+     "Quiescent Current": "1mA",
+     "Gain Bandwidth Product": "10MHz",
+     "Features": "EMI filtering/RF suppression;Reverse-phase input protection",
+     "Input Voltage Noise Density": "5.5nV/√Hz@1kHz",
+     "Dual Supply": "-18V~-2.25V;2.25V~18V",
+     "Rail to Rail": "Rail-to-Rail Input, Rail-to-Rail Output",
+     "Single Supply": "4.5V~36V"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 15649,
+    "componentModelEn": "OPA197IDR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOIC-8",
+    "attrs": {
+     "Operating Temperature": "-40℃~+125℃",
+     "Vos - Input Offset Voltage": "25uV",
+     "Input Offset Current(Ios)": "2pA",
+     "Output Current": "65mA",
+     "Input Offset Voltage Drift(Vos TC)": "500nV/℃",
+     "Single Supply": "4.5V~36V",
+     "Slew Rate": "20V/us",
+     "Gain Bandwidth Product": "10MHz",
+     "Quiescent Current(Iq)": "1mA",
+     "Common Mode Rejection Ratio(CMRR)": "120dB",
+     "Rail to Rail": "Rail-to-Rail Input, Rail-to-Rail Output",
+     "Number of Channels": "Single-channel",
+     "Input Voltage Noise Density": "5.5nV/√Hz@1kHz",
+     "Features": "EMI filtering/RF suppression、Reverse-phase input protection",
+     "Ib - Input Bias Current": "5pA",
+     "Dual Supply": "-18V~-2.25V、2.25V~18V"
+    },
+    "urlSuffix": "TexasInstruments-OPA197IDR/C79274"
+   }
+  },
+  "C99395": {
+   "bom_rows": [
+    [
+     "UCC27517DBVR",
+     "U27",
+     "SOT-23-5"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "UCC27517DBVR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOT-23-5",
+    "productCycle": "normal",
+    "stockNumber": 25255,
+    "params": {
+     "Input Logic Level - Low": "1V~1.2V",
+     "Low Level Delay Time": "-",
+     "High Level Delay Time": "-",
+     "Quiescent Current": "-",
+     "Input Logic Level - High": "2.2V~2.4V",
+     "Voltage - Supply": "4.5V~18V",
+     "Operating Temperature": "-40℃~+140℃",
+     "Driven Configuration": "Low Side",
+     "Current - Output Low(IOL)": "4A",
+     "Rise Time": "8ns",
+     "Fall Time": "7ns",
+     "Features": "Enable shutdown",
+     "Current - Output High(IOH)": "4A",
+     "Load Type": "MOSFET;IGBT"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 32301,
+    "componentModelEn": "UCC27517DBVR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOT-23-5",
+    "attrs": {
+     "Operating Temperature": "-40℃~+140℃",
+     "Propagation Delay tpHL": "-",
+     "Driven Configuration": "Low Side",
+     "Current - Output High(IOH)": "4A",
+     "Number of Drivers": "1",
+     "Load Type": "IGBT、MOSFET",
+     "Input Logic Level - Low": "1V~1.2V",
+     "Quiescent Current(Iq)": "-",
+     "Fall Time": "7ns",
+     "Rise Time": "8ns",
+     "Input Logic Level - High": "2.2V~2.4V",
+     "Voltage - Supply": "4.5V~18V",
+     "Features": "Enable shutdown",
+     "Propagation Delay tpLH": "-",
+     "Current - Output Low(IOL)": "4A"
+    },
+    "urlSuffix": "TexasInstruments-UCC27517DBVR/C99395"
+   }
+  },
+  "C6186": {
+   "bom_rows": [
+    [
+     "AMS1117-3.3",
+     "U30",
+     "SOT-223-3_TabPin2"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "AMS1117-3.3",
+    "brandNameEn": "Advanced Monolithic Systems",
+    "encapStandard": "SOT-223",
+    "productCycle": "normal",
+    "stockNumber": 84210,
+    "params": {
+     "Output Voltage": "3.3V",
+     "Number of Outputs": "1",
+     "Operating Temperature": "-40℃~+125℃",
+     "Supply Current (Iq)": "5mA",
+     "Output Configuration": "Positive",
+     "Operating Voltage": "15V",
+     "Output Current": "1A",
+     "Features": "Short Circuit Protection;Thermal shutdown;Over Current Protection",
+     "Output Type": "Fixed"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 555825,
+    "componentModelEn": "AMS1117-3.3",
+    "componentBrandEn": "Advanced Monolithic Systems",
+    "componentSpecificationEn": "SOT-223",
+    "attrs": {
+     "Power Supply Rejection Ratio (PSRR)": "72dB@(120Hz)",
+     "Operating Temperature": "-40℃~+125℃",
+     "standby current": "5mA",
+     "Noise": "0.003%Vout",
+     "Voltage - Supply": "15V",
+     "Output Type": "Fixed",
+     "Output Current": "1A",
+     "Output Configuration": "Positive",
+     "Features": "Over Current Protection、Short Circuit Protection、Thermal shutdown",
+     "Output Voltage": "3.3V",
+     "Voltage Dropout": "1.1V@(800mA)",
+     "Number of Outputs": "1"
+    },
+    "urlSuffix": "Advanced_MonolithicSystems-AMS1117_33/C6186"
+   }
+  },
+  "C528653": {
+   "bom_rows": [
+    [
+     "CA-IS3740HW",
+     "U31",
+     "SOIC-16W_7.5x10.3mm_P1.27mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CA-IS3740HW",
+    "brandNameEn": "Chipanalog",
+    "encapStandard": "SOIC-16-WB",
+    "productCycle": "normal",
+    "stockNumber": 438,
+    "params": {
+     "Features": "Fail-safe output",
+     "CMTI(kV/us)": "150kV/us",
+     "Propagation Delay(tpd)": "12ns",
+     "Number of Channels": "4",
+     "Number of Forward Channels": "4",
+     "Voltage - Supply": "2.5V~5.5V;2.5V~5.5V",
+     "Number of Reverse Channels": "0",
+     "Operating Temperature": "-40℃~+125℃",
+     "Isolation Voltage(Vrms)": "5000",
+     "Data Rate(Max)": "150Mbps",
+     "Default Output": "High Level"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 3966,
+    "componentModelEn": "CA-IS3740HW",
+    "componentBrandEn": "Chipanalog",
+    "componentSpecificationEn": "SOIC-16-WB",
+    "attrs": {
+     "Default Output": "High Level",
+     "Number of Forward Channels": "4",
+     "Operating Temperature": "-40℃~+125℃",
+     "Data Rate(Max)": "150Mbps",
+     "Number of Channels": "4",
+     "Voltage - Supply(VCCA)": "2.5V~5.5V",
+     "Voltage - Supply(VCCB)": "2.5V~5.5V",
+     "Isolation Voltage(Vrms)": "5000",
+     "Propagation Delay(tpd)": "12ns",
+     "Features": "Fail-safe output",
+     "Number of Reverse Channels": "0",
+     "CMTI(kV/us)": "150kV/us"
+    },
+    "urlSuffix": "Chipanalog-CAIS3740HW/C528653"
+   }
+  },
+  "C428879": {
+   "bom_rows": [
+    [
+     "CA-IS3722HS",
+     "U32",
+     "SOIC-8_3.9x4.9mm_P1.27mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "CA-IS3722HS",
+    "brandNameEn": "Chipanalog",
+    "encapStandard": "SOIC-8",
+    "productCycle": "normal",
+    "stockNumber": 16225,
+    "params": {
+     "Features": "Fail-safe output",
+     "CMTI(kV/us)": "100kV/us",
+     "Propagation Delay(tpd)": "8ns",
+     "Number of Channels": "2",
+     "Number of Forward Channels": "1",
+     "Voltage - Supply": "2.5V~5.5V;2.5V~5.5V",
+     "Number of Reverse Channels": "1",
+     "Operating Temperature": "-40℃~+125℃",
+     "Isolation Voltage(Vrms)": "3750",
+     "Data Rate(Max)": "150Mbps",
+     "Default Output": "High Level"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 26683,
+    "componentModelEn": "CA-IS3722HS",
+    "componentBrandEn": "Chipanalog",
+    "componentSpecificationEn": "SOIC-8",
+    "attrs": {
+     "Default Output": "High Level",
+     "Number of Forward Channels": "1",
+     "Operating Temperature": "-40℃~+125℃",
+     "Data Rate(Max)": "150Mbps",
+     "Number of Channels": "2",
+     "Voltage - Supply(VCCA)": "2.5V~5.5V",
+     "Voltage - Supply(VCCB)": "2.5V~5.5V",
+     "Isolation Voltage(Vrms)": "3750",
+     "Propagation Delay(tpd)": "8ns",
+     "Features": "Fail-safe output",
+     "Number of Reverse Channels": "1",
+     "CMTI(kV/us)": "100kV/us"
+    },
+    "urlSuffix": "Chipanalog-CAIS3722HS/C428879"
+   }
+  },
+  "C8963": {
+   "bom_rows": [
+    [
+     "SP3485EN",
+     "U33,U34,U35,U36,U38",
+     "SOIC-8_3.9x4.9mm_P1.27mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SP3485EN-L/TR",
+    "brandNameEn": "MaxLinear",
+    "encapStandard": "SOIC-8",
+    "productCycle": "normal",
+    "stockNumber": 170740,
+    "params": {
+     "Voltage - Supply": "3.3V",
+     "Type": "Transceiver",
+     "Data Rate": "10Mbps",
+     "Number of Nodes": "32",
+     "Operating Temperature": "-40℃~+85℃",
+     "ESD Protect": "-",
+     "Communication Mode": "Half-Duplex",
+     "Number of Drivers": "1",
+     "Features": "Tx/Rx enable;Enable shutdown;Overcurrent Protection",
+     "Number of Receivers": "1",
+     "Quiescent Supply Current": "2mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "base",
+    "stockCount": 338735,
+    "componentModelEn": "SP3485EN-L/TR",
+    "componentBrandEn": "MaxLinear",
+    "componentSpecificationEn": "SOIC-8",
+    "attrs": {
+     "Operating Temperature": "-40℃~+85℃",
+     "ESD Protect": "-",
+     "Type": "Transceiver",
+     "Data Rate": "10Mbps",
+     "Voltage - Supply": "3.3V",
+     "Number of Nodes": "32",
+     "Features": "Enable shutdown、Overcurrent Protection、Tx/Rx enable",
+     "Number of Drivers": "1",
+     "Communication Mode": "Half-Duplex",
+     "Quiescent Supply Current": "2mA",
+     "Number of Receivers": "1"
+    },
+    "urlSuffix": "MaxLinear-SP3485EN_LTR/C8963"
+   }
+  },
+  "C359074": {
+   "bom_rows": [
+    [
+     "EL357N(A)",
+     "U41,U42,U43,U44",
+     "SO-4_4.4x3.6mm_P2.54mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "EL357N(A)(TA)-VG",
+    "brandNameEn": "EVERLIGHT",
+    "encapStandard": "SOP-4-2.54mm",
+    "productCycle": "normal",
+    "stockNumber": 21115,
+    "params": {
+     "Fall time": "4us",
+     "Rise time": "3us",
+     "Output Current": "50mA",
+     "Vce Saturation(VCE(sat))": "100mV@20mA,1mA",
+     "Operating Temperature": "-55℃~+110℃",
+     "Load Voltage": "80V",
+     "Reverse Voltage": "6V",
+     "Current transfer ratio": "600%;50%",
+     "Voltage - Forward(Vf)": "1.2V",
+     "Forward Current(If)": "50mA",
+     "Number of Channels": "1",
+     "Total Power Dissipation(Pd)": "200mW",
+     "Output Type": "Phototransistor",
+     "Input type": "DC",
+     "Isolation Voltage(Vrms)": "3.75kV",
+     "Features": "-"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 31881,
+    "componentModelEn": "EL357N(A)(TA)-VG",
+    "componentBrandEn": "Everlight Elec",
+    "componentSpecificationEn": "SOP-4-2.54mm",
+    "attrs": {
+     "Operating Temperature": "-55℃~+110℃",
+     "Load Voltage": "80V",
+     "Forward Current(If)": "50mA",
+     "Rise time": "3us",
+     "Output Type": "Phototransistor",
+     "Output Current": "50mA",
+     "Isolation Voltage(Vrms)": "3.75kV",
+     "Reverse Voltage": "6V",
+     "Total Power Dissipation(Pd)": "200mW",
+     "Current Transfer Ratio (CTR) Maximum/Saturation Value": "600%",
+     "Number of Outputs": "1",
+     "Input type": "DC",
+     "Current Transfer Ratio (CTR) Minimum": "50%",
+     "Features": "-",
+     "Vce Saturation(VCE(sat))": "100mV@20mA,1mA",
+     "Fall time": "4us",
+     "Voltage - Forward(Vf)": "1.2V"
+    },
+    "urlSuffix": "EverlightElec-EL357N_A_TA_VG/C359074"
+   }
+  },
+  "C16360": {
+   "bom_rows": [
+    [
+     "74LVC1G02",
+     "U50",
+     "SOT-23-5"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SN74LVC1G02DBVR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOT-23-5",
+    "productCycle": "normal",
+    "stockNumber": 0,
+    "params": {
+     "Logic Family": "74LVC Series",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Output Logic Level - Low": "450mV;300mV;400mV;550mV",
+     "Propagation Delay": "4.5ns@5V,50pF",
+     "Features": "Live insertion protection;Local shutdown mode;Rear drive protection;Overvoltage-tolerant input",
+     "Input Logic Level - Low": "700mV~800mV",
+     "Input Logic Level - High": "1.7V~2V",
+     "Operating Temperature": "-40℃~+125℃",
+     "Output Logic Level - High": "1.2V;1.9V;2.4V;3.8V",
+     "Quiescent Current(Iq)": "10uA",
+     "Number of Channels": "1;2",
+     "Current - Output High(IOH)": "32mA",
+     "Current - Output Low(IOL)": "32mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 3,
+    "componentModelEn": "SN74LVC1G02DBVR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOT-23-5",
+    "attrs": {
+     "Output Logic Level - Low": "300mV、400mV、450mV、550mV",
+     "Operating Temperature": "-40℃~+125℃",
+     "Propagation Delay": "4.5ns@5V,50pF",
+     "Output Logic Level - High": "1.2V、1.9V、2.4V、3.8V",
+     "Logic Type": "NOR Gate",
+     "Current - Output High(IOH)": "32mA",
+     "Input Logic Level - Low": "700mV~800mV",
+     "Series": "74LVC Series",
+     "Input Logic Level - High": "1.7V~2V",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Number of Gates": "1",
+     "Quiescent Current": "10uA",
+     "Features": "Overvoltage-tolerant input、Rear drive protection、Local shutdown mode、Live insertion protection",
+     "Inputs per Gates": "2",
+     "Current - Output Low(IOL)": "32mA"
+    },
+    "urlSuffix": "TexasInstruments-SN74LVC1G02DBVR/C16360"
+   }
+  },
+  "C98856": {
+   "bom_rows": [
+    [
+     "74LVC3G14",
+     "U53",
+     "VSSOP-8_2.3x2mm_P0.5mm"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SN74LVC3G14DCUR",
+    "brandNameEn": "TI",
+    "encapStandard": "VSSOP-8-0.5mm",
+    "productCycle": "normal",
+    "stockNumber": 16800,
+    "params": {
+     "output type": "Push-pull",
+     "Logic Family": "74LVC",
+     "Input Type": "Schmitt trigger",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Output Logic Level - Low": "400mV~750mV",
+     "Propagation Delay": "4.3ns@5V,50pF",
+     "Features": "Power shutdown protection;Noise suppression function",
+     "Operating Temperature": "-40℃~+125℃",
+     "Input Logic Level - Low": "300mV~1.4V",
+     "Input Logic Level - High": "1.4V~3.7V",
+     "Output Logic Level - High": "2.4V",
+     "Quiescent Current(Iq)": "10uA",
+     "Current - Output High(IOH)": "32mA",
+     "Number of Channels": "3",
+     "Current - Output Low(IOL)": "32mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 16803,
+    "componentModelEn": "SN74LVC3G14DCUR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "VSSOP-8-0.5mm",
+    "attrs": {
+     "Output Logic Level - Low": "400mV~750mV",
+     "Operating Temperature": "-40℃~+125℃",
+     "Input Type": "Schmitt trigger",
+     "Propagation Delay": "4.3ns@5V,50pF",
+     "Output Logic Level - High": "2.4V",
+     "Current - Output High(IOH)": "32mA",
+     "Quiescent Current(Iq)": "10uA",
+     "Series": "74LVC",
+     "Input Logic Level - High": "1.4V~3.7V",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Input Logic Level -Low": "300mV~1.4V",
+     "Features": "Power shutdown protection、Noise suppression function",
+     "Number of Circuits": "3",
+     "output type": "Push-pull",
+     "Current - Output Low(IOL)": "32mA"
+    },
+    "urlSuffix": "TexasInstruments-SN74LVC3G14DCUR/C98856"
+   }
+  },
+  "C22046": {
+   "bom_rows": [
+    [
+     "74LVC1G11",
+     "U55,U57",
+     "SOT-23-6"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SN74LVC1G11DBVR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOT-23-6",
+    "productCycle": "normal",
+    "stockNumber": 31995,
+    "params": {
+     "Logic Family": "74LVC Series",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Output Logic Level - Low": "450mV;300mV;550mV",
+     "Propagation Delay": "3.5ns@5V,50pF",
+     "Features": "Local shutdown mode",
+     "Input Logic Level - Low": "700mV~800mV",
+     "Input Logic Level - High": "1.7V~2V",
+     "Operating Temperature": "-40℃~+125℃",
+     "Output Logic Level - High": "1.2V;1.9V;2.3V;3.8V",
+     "Quiescent Current(Iq)": "10uA",
+     "Number of Channels": "1;3",
+     "Current - Output High(IOH)": "32mA",
+     "Current - Output Low(IOL)": "32mA"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 31988,
+    "componentModelEn": "SN74LVC1G11DBVR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOT-23-6",
+    "attrs": {
+     "Output Logic Level - Low": "300mV、450mV、550mV",
+     "Operating Temperature": "-40℃~+125℃",
+     "Propagation Delay": "3.5ns@5V,50pF",
+     "Output Logic Level - High": "1.2V、1.9V、2.3V、3.8V",
+     "Logic Type": "AND Gate",
+     "Current - Output High(IOH)": "32mA",
+     "Input Logic Level - Low": "700mV~800mV",
+     "Series": "74LVC Series",
+     "Input Logic Level - High": "1.7V~2V",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Number of Gates": "1",
+     "Quiescent Current": "10uA",
+     "Features": "Local shutdown mode",
+     "Inputs per Gates": "3",
+     "Current - Output Low(IOL)": "32mA"
+    },
+    "urlSuffix": "TexasInstruments-SN74LVC1G11DBVR/C22046"
+   }
+  },
+  "C128412": {
+   "bom_rows": [
+    [
+     "74LVC1G175",
+     "U56",
+     "SOT-23-6"
+    ]
+   ],
+   "lcsc": {
+    "productModel": "SN74LVC1G175DBVR",
+    "brandNameEn": "TI",
+    "encapStandard": "SOT-23-6",
+    "productCycle": "normal",
+    "stockNumber": 44005,
+    "params": {
+     "Voltage - Supply": "1.65V~5.5V",
+     "Number of Bits per Element": "1",
+     "Output Type": "-",
+     "Operating Temperature": "-40℃~+125℃",
+     "Series": "74LVC Series",
+     "Synchronous/Asynchronous": "Asynchronous",
+     "Number of Elements": "1",
+     "Current - Output High(IOH)": "32mA",
+     "Current - Output Low(IOL)": "32mA",
+     "Setup Time": "500ps",
+     "Quiescent Current": "10uA",
+     "Hold Time": "500ps",
+     "Propagation Delay": "5ns@5V,50pF",
+     "Trigger Type": "Rising Edge"
+    }
+   },
+   "jlc": {
+    "componentLibraryType": "expand",
+    "stockCount": 44338,
+    "componentModelEn": "SN74LVC1G175DBVR",
+    "componentBrandEn": "Texas Instruments",
+    "componentSpecificationEn": "SOT-23-6",
+    "attrs": {
+     "Operating Temperature": "-40℃~+125℃",
+     "Clock Frequency": "175MHz",
+     "Propagation Delay": "5ns@5V,50pF",
+     "Synchronous/Asynchronous": "Asynchronous",
+     "Number of Bits per Element": "1",
+     "Output Type": "-",
+     "Trigger Type": "Rising Edge",
+     "Current - Output High(IOH)": "32mA",
+     "Setup Time": "500ps",
+     "Series": "74LVC Series",
+     "Function": "Reset",
+     "Type": "D-Type",
+     "Voltage - Supply": "1.65V~5.5V",
+     "Quiescent Current": "10uA",
+     "Number of Elements": "1",
+     "Hold Time": "500ps",
+     "Input Capacitance": "3pF",
+     "Current - Output Low(IOL)": "32mA"
+    },
+    "urlSuffix": "TexasInstruments-SN74LVC1G175DBVR/C128412"
+   }
+  }
+ }
+}
