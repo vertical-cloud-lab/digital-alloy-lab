@@ -769,13 +769,14 @@ targets:
     region: intermountain-west
     target_type: materials-test-lab
     relation_to_part: >-
-      runs the qualifying test: the lab tests spinal implants to ASTM F2077, and its member profile says it supported
-      the FDA clearance of a lumbar cage with those tests, under an ISO/IEC 17025:2017 accredited framework. ATS
-      bought Empirical Technologies in March 2022, and in August 2025 called the lab, now ATS Colorado Springs, a
-      center of excellence for mechanical testing of medical devices; SGS completed its purchase of ATS in January
-      2026. Its staff published on spinal implant testing at ASTM in 2012, as Empirical Testing Corp. Empirical's
-      consulting group was FDA's correspondent on two printed titanium cage clearances: Foundation Surgical Group's
-      Interwedge (K241487, 2024) and Carlsmed's patient-specific aprevo (K202034, 2020).
+      runs the qualifying test: A2LA accredits the lab to ISO/IEC 17025:2017 (certificate 2142.01, valid to January
+      2028) for ASTM F2077, F2267 and F1717 on spinal devices, and its member profile says it supported the FDA
+      clearance of a lumbar cage with those tests. ATS bought Empirical Technologies in March 2022, and in August 2025
+      called the lab, now ATS Colorado Springs, a center of excellence for mechanical testing of medical devices; SGS
+      completed its purchase of ATS in January 2026. Its staff published on spinal implant testing at ASTM in 2012, as
+      Empirical Testing Corp. Empirical's consulting group was FDA's correspondent on two printed titanium cage
+      clearances: Foundation Surgical Group's Interwedge (K241487, 2024) and Carlsmed's patient-specific aprevo
+      (K202034, 2020).
     role_to_approach: Director of testing services or business development
     email_hook: >-
       You run ASTM F2077 for spine makers, so you see which printed cages pass and which do not.
@@ -790,7 +791,7 @@ targets:
       large group (ATS, part of SGS).
     value: 4
     value_reason: Owns the qualifying test for the part.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://mtec-sc.org/life-sciences/empirical-technologies-corporation
       - https://www.mddionline.com/testing/testing-services-provider-has-roots-in-product-design
@@ -800,11 +801,13 @@ targets:
       - https://atslab.com/press-release/empirical-technologies-acquisition/
       - https://atslab.com/2025/08/27/ats-colorado-springs-expanded-testing/
       - https://www.sgs.com/en/news/2026/01/sgs-successfully-closes-applied-technical-services-acquisition
+      - https://customer.a2la.org/index.cfm?event=directory.detail&labPID=18031DD8-326B-4A93-81B6-3528C2875E5E
+      - https://customer.a2la.org/index.cfm?event=directory.getDocument&accreditationPID=D2D98593-1B53-4242-9B81-56577CAE9125&documentPID=D1794EF6-0506-4491-8671-FB9E7E474CB1
     notes: >-
-      The accreditation and the cage clearance it supported are the lab's own claims and were not checked against a
-      certificate (A2LA's directory needs a browser). ATS's August 2025 post also refers to the Colorado Springs lab's
-      ISO/IEC 17025:2017 scope of accreditation. Whether Empirical's consulting group moved to ATS with the lab was
-      not found. Address the letter to ATS Colorado Springs. Put any quoted test rate in the private folder, not here.
+      A2LA's directory lists the accreditation under Applied Technical Services in Colorado Springs. The cage
+      clearance it supported is the lab's own claim. The same lab has an I3 row for plate tests. Whether Empirical's
+      consulting group moved to ATS with the lab was not found. Address the letter to ATS Colorado Springs. Put any
+      quoted test rate in the private folder, not here.
 
   - part_id: I1-interbody-cage
     target: 3D Systems
@@ -2225,6 +2228,46 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/carlsmed-aprevo-personalized-interbody/
     notes: Who prints aprevo was not confirmed here.
+
+  - part_id: I3-patient-specific
+    target: ATS Colorado Springs (formerly Empirical Technologies)
+    short_name: ATS Colorado Springs (formerly Empirical Technologies)
+    unit_or_program: >-
+      Mechanical testing of medical devices, including ASTM F382 bending of bone plates, at the Colorado Springs lab
+      of Applied Technical Services (ATS), which SGS bought in January 2026
+    location: Colorado Springs, CO
+    region: intermountain-west
+    target_type: materials-test-lab
+    relation_to_part: >-
+      runs the plate test: A2LA accredits the lab to ISO/IEC 17025:2017 (certificate 2142.01, valid to January 2028)
+      for tests on finished medical devices, among them ASTM F382 for metallic bone plates and ASTM F543 for bone
+      screws. KLS Martin's IPS mandible plate clearance (K163579) rests on ASTM F382 bending tests that compare the
+      printed plates with machined ones.
+    role_to_approach: Director of testing services or business development
+    email_hook: >-
+      Your lab is accredited for ASTM F382 plate bending, the test KLS Martin used to clear its printed mandible
+      plates.
+    gain: >-
+      Plate test work as printed patient-specific plates come to market, and data on how print defects show up in F382
+      bending fatigue.
+    letter_they_provide: >-
+      A letter of commitment to run ASTM F382 static and fatigue bending tests on the lab's worst-case printed plates
+      at a stated rate, and advice on choosing the worst case.
+    likelihood: 4
+    likelihood_reason: >-
+      Intermountain West test lab; test vendors sign letters of commitment readily, though the lab now belongs to a
+      large group (ATS, part of SGS).
+    value: 4
+    value_reason: Owns the qualifying test for the plates (ASTM F382, used in the anchor's clearance).
+    confidence: verified
+    sources:
+      - https://customer.a2la.org/index.cfm?event=directory.detail&labPID=18031DD8-326B-4A93-81B6-3528C2875E5E
+      - https://customer.a2la.org/index.cfm?event=directory.getDocument&accreditationPID=D2D98593-1B53-4242-9B81-56577CAE9125&documentPID=D1794EF6-0506-4491-8671-FB9E7E474CB1
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163579.pdf
+      - https://www.sgs.com/en/news/2026/01/sgs-successfully-closes-applied-technical-services-acquisition
+    notes: >-
+      The same lab is the I1 test-lab row, so one call can cover both parts. Whether it has tested printed or
+      patient-specific plates was not found. Put any quoted test rate in the private folder, not here.
 
   # ---------------------------------------------------------------- N1-debris-filter
   - part_id: N1-debris-filter

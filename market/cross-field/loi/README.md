@@ -65,7 +65,7 @@ out of date or breaks a rule.
 ## The ranked list
 
 <!-- BEGIN:top -->
-62 targets at 54 organizations, 44 of the rows at companies; 34 in Utah or the Intermountain West (14 in Utah); 21 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+63 targets at 54 organizations, 45 of the rows at companies; 35 in Utah or the Intermountain West (14 in Utah); 21 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 9eb8c200 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
 
 | Part | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ out of date or breaks a rule.
 | `I1-interbody-cage` (18) | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
 | `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
 | `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
-| `I3-patient-specific` (8) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) | KLS Martin (Individual Patient Solutions), FL (10) |
+| `I3-patient-specific` (9) | ATS Colorado Springs (formerly Empirical Technologies), CO (16) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) |
 | `N1-debris-filter` (8) | NovaTech (printed bottom nozzles), VA (16) | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | NSUF (irradiation of printed 718 and 316L), ID (12) | Southern Nuclear (Farley), AL (12) |
 
 Regional only (Utah and the Intermountain West), best three per part:
@@ -84,7 +84,7 @@ Regional only (Utah and the Intermountain West), best three per part:
 | `I1-interbody-cage` | Nexus Spine, UT (25) | Reliance Medical Systems, UT (25) | Innovasis, UT (20) |
 | `E2-cooled-vane` | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | Utah State University (high-throughput creep), UT (15) |
 | `N2-irradiation-capsule` | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Kairos Power (Albuquerque campus), NM (12) |
-| `I3-patient-specific` | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) |  |
+| `I3-patient-specific` | ATS Colorado Springs (formerly Empirical Technologies), CO (16) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) |
 | `N1-debris-filter` | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | NSUF (irradiation of printed 718 and 316L), ID (12) |
 <!-- END:top -->
 
@@ -162,9 +162,12 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     ([FAMU-FSU](https://eng.famu.fsu.edu/node/16768)), so one introduction may reach both Bountiful makers.
   - **Two regional labs cover the qualification tests:** ATS Colorado Springs (formerly Empirical Technologies;
     ATS is now part of SGS) for the mechanical tests, and Nelson Labs (Salt Lake City) for residue (cleaning
-    validation) and biocompatibility tests. Empirical's consulting group was FDA's correspondent on two
-    printed-cage clearances (Foundation Surgical Group's K241487 and Carlsmed's K202034), so it may be able to
-    introduce the lab to makers.
+    validation) and biocompatibility tests. A2LA's directory lists the Colorado Springs lab's ISO/IEC 17025
+    accreditation (certificate 2142.01, valid to January 2028), whose scope names ASTM F2077 and F2267 for cages
+    and ASTM F382 for bone plates, so the lab also has an I3 row
+    ([A2LA](https://customer.a2la.org/index.cfm?event=directory.detail&labPID=18031DD8-326B-4A93-81B6-3528C2875E5E)).
+    Empirical's consulting group was FDA's correspondent on two printed-cage clearances (Foundation Surgical
+    Group's K241487 and Carlsmed's K202034), so it may be able to introduce the lab to makers.
   - **Who makes the cages:** FDA's registration data list Nexus Spine, Additive Implants and Foundation Surgical
     Group as specification developers that do not manufacture at their own sites, and Innovasis's Utah site as
     the manufacturer of its cage lines. They name Zigg Design, a contract manufacturer in Nibley, Utah, as the maker
@@ -194,9 +197,10 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
   Systems (Littleton, Colorado) says it provided expertise in process controls, design optimization, AM workflows
   and regulatory strategy for it; DHA's own article names no company.
   - No Utah hospital was found making printed titanium implants at the point of care.
-  - The regional I3 targets are Paragon 28 (now Zimmer Biomet) and 3D Systems. FDA's 510(k) and registration data
+  - The regional I3 makers are Paragon 28 (now Zimmer Biomet) and 3D Systems. FDA's 510(k) and registration data
     show no other regional maker of patient-specific devices; the region's other plate makers sell standard
-    plates (see [`coverage.md`](coverage.md)).
+    plates (see [`coverage.md`](coverage.md)). ATS Colorado Springs, accredited for the ASTM F382 plate bending
+    test that KLS Martin's IPS clearance (K163579) used, is I3's regional test lab and its top-scoring target.
   - FDA's records show Paragon 28's titanium talus spacer is made at FIT Production in Germany and DOT America in
     Indiana. In 2024 FDA approved moving its inspection, labeling and packaging to Englewood, Colorado
     ([HDE supplements](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006)). A
@@ -255,7 +259,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 182 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 184 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
