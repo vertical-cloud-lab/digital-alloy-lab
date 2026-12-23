@@ -97,6 +97,8 @@ Prices are in 2025-2026 US dollars per part.
     (2026)
   - two fuel-fabrication contracts: Columbia's, about $90M for five reloads, and South Texas's, about $250M
   - one hydrogen-burner development program: $3.73M
+  - Pasadena's city council records: GE's $481,500 for a new set of LM6000 PG fuel nozzles (2024), and an aftermarket bid of
+    $486,427 for another unit's set (2025)
 
 ## The six parts, by customer type
 
@@ -123,7 +125,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Qualification (difficulty 3 of 5):** OEM combustion rig tests at engine pressure for each hydrogen step (flashback margin, dynamics, NOx, metal temperature), then engine validation; printed IN718 to ASTM F3055 and OEM material specifications; no certifying body. Cost $666K-$3.38M, 21.8-53.3 months (thread 3).
 - **What a new alloy or process is worth:** $15.2M a year. est.: a printable burner alloy with more oxidation and creep margin than IN718 or Hastelloy X at hydrogen tip temperatures cuts replacements and tip rebuilds by 10 %: 0.10 x (10,100 x $15K aftermarket spend) = $15.2M/yr; the value of making 100 % hydrogen micromix burners possible at all is not counted
 - **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.5 months, thread 3's mid, 1,143 days) = 15.0 months sooner x $1.26M/month (benefit / 12) + 20% of the qualification cost (20% x $2.02M, thread 3's mid) = $19.4M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
-- **Evidence:** unit counts and burners per unit primary (orders, OEM pages); replacement rate and every price are estimates (no public burner price).
+- **Evidence:** unit counts and burners per unit primary (orders, OEM pages); replacement rate and prices are estimates (no public burner price; one public fuel-nozzle set price, $481,500 for an LM6000 PG, agrees with the mid).
 
 ### `I1-interbody-cage`: porous Ti interbody cage
 
@@ -266,9 +268,9 @@ Core sizes are from EIA. Assemblies a year use the US discharge rates of 2010-20
 | Cooper | Nebraska Public Power District | NE | BWR (GE) | 1 x 548 | 110 | Global Nuclear Fuel (lifetime reload contract) (`gnf_cooper`) | Great Plains |
 | South Texas 1-2 | STP Nuclear Operating Co. | TX | PWR (WE) | 2 x 193 | 109 | Westinghouse (fabrication through license end, 2000 contract) (`stp_westinghouse`) | Texas |
 | Farley 1-2 | Southern Nuclear | AL | PWR (WE) | 2 x 157 | 89 | Westinghouse (AMBN lead test assemblies, Q1 2024) (`farley_ltas`, `ambn_flysheet`) | Southeast |
-| Comanche Peak 1-2 | Vistra | TX | PWR (WE) | 2 x 193 | 109 | not found | Texas |
-| Wolf Creek | Wolf Creek Nuclear Operating Corp. (Evergy) | KS | PWR (WE) | 1 x 193 | 54 | not found | Great Plains |
-| Diablo Canyon 1-2 | PG&E | CA | PWR (WE) | 2 x 193 | 109 | not found | California |
+| Comanche Peak 1-2 | Vistra | TX | PWR (WE) | 2 x 193 | 109 | Westinghouse (inferred: its 2023 license amendment applies Westinghouse's PAD5 fuel model) (`nrc_comanche_2023`) | Texas |
+| Wolf Creek | Wolf Creek Nuclear Operating Corp. (Evergy) | KS | PWR (WE) | 1 x 193 | 54 | Westinghouse (VANTAGE+ design and Optimized ZIRLO in its core operating limits) (`nrc_wolfcreek_2019`) | Great Plains |
+| Diablo Canyon 1-2 | PG&E | CA | PWR (WE) | 2 x 193 | 109 | Westinghouse (17x17 fuel; ADOPT pellets proposed in 2025) (`nrc_diablo_2025`) | California |
 <!-- buyers:end -->
 
 ### I1: cleared printed cage products by 510(k) holder's state
@@ -317,7 +319,7 @@ The Intermountain West holders, and the city on their latest clearance:
 |---|---|---|
 | E1 | US fleet with announced hydrogen blending, by model and burner count | **Closed.** 9 plants, models for 8. Burner counts are sourced for the M501JAC and estimated for the rest |
 | E1 | New-unit vs retrofit split | **Closed, as an estimate.** In the US hydrogen fleet, about 60 % of burners are on new units and 40 % on retrofits and tests. Worldwide, new units are about half of the burners made a year |
-| E1 | One public price point | **Open.** No public burner price was found, by manual search or by Edison. The nearest public figure is a $3.73M hydrogen-burner development program |
+| E1 | One public price point | **Closed with a proxy.** No public price for a premix burner was found, by manual search or by Edison. The nearest public prices are fuel-nozzle sets from Pasadena's city council: GE's $481,500 for a new LM6000 PG set (2024), about $16K a nozzle (est. 30 a set), and an aftermarket bid of $486,427 for another unit's set (2025). The E1 mid of $15-20K a burner agrees. There is also a $3.73M hydrogen-burner development program |
 | I1 | Printed share of the 250,000-450,000 metal cages | **Estimated, not sourced:** 40 / 55 / 80 %. No source publishes it. The estimate rests on 38 printed-cage clearances a year, 4WEB's 100,000 procedures, and the shift of ONN's metal share to 65 % |
 | I1 | The 122 cleared cage products by maker and state | **Closed.** openFDA found 120 of them under 99 holder names, 9 of them in the Intermountain West |
 | E2 | A sourced count of hot-gas-path inspections a year | **Partly closed.** About 1,760 a year (range 1,500-2,500) from fleet size, hours and interval. No published count |
@@ -327,7 +329,7 @@ The Intermountain West holders, and the city on their latest clearance:
 | I3 | An annual US count of patient-specific CMF plates and meshes | **Estimated:** 850 / 2,250 / 5,650 with the talus. No national count exists. Cranioplasty has a sourced floor (about 1,344 a year, HCUP NRD) |
 | I3 | A device price | **Partly closed.** One public hospital price (Finland, orbital: EUR 917.60). US prices are not public |
 | I3 | The talus HDE's distribution numbers | **Open.** Not public. FDA sets the annual distribution number at devices per patient per year x 8,000 |
-| N1 | Buyer table by plant and fuel vendor, starting with Palo Verde | **Partly closed.** 8 plants, vendor named for 5 |
+| N1 | Buyer table by plant and fuel vendor, starting with Palo Verde | **Closed for 8 plants.** Vendors from public contracts and NRC filings. Comanche Peak's is inferred from its use of Westinghouse's PAD5 fuel model. All 6 PWRs use Westinghouse fuel (South Texas's contract dates from 2000), and Palo Verde has also licensed Framatome; both BWRs buy from Global Nuclear Fuel |
 | N1 | Westinghouse's expected printed share at region-reload readiness | **Open.** Not published. The AMBN flysheet targets readiness for region quantities by 2028, after lead use assemblies at two US utilities from spring 2024 |
 
 ## Swapping anchor parts
@@ -384,15 +386,14 @@ An Edison analysis task audits the CSV's arithmetic and runs a Monte Carlo of sp
 
 ## Open questions
 
-- **Prices.** Four parts have no public price (E1, E2, N1, N2), and I3 has only one non-US price. A quote from a vane
+- **Prices.** Three parts have no public price (E2, N1, N2). E1 has only an aeroderivative fuel-nozzle set price as a proxy,
+  and I3 has only one non-US price. A quote from a vane
   aftermarket supplier or a capsule shop would move these the most. Quotes are partner business specifics, though, and cannot
   be published here.
 - **The I1 printed share and the I3 counts** are estimates. A purchasing-data source (ONN/Curvo, or Medicare claims for
   CMF) would close them.
 - **E2 prices per segment** rest on trade-press ranges relayed by Edison, without a named article.
-- **N1:**
-  - fuel vendor for Comanche Peak, Wolf Creek and Diablo Canyon
-  - Westinghouse's planned printed share at region reload
+- **N1:** Westinghouse's planned printed share at region reload. Comanche Peak's fuel vendor is inferred, not stated.
 - **I3:** the talus HDE's annual distribution number.
 - **Thread 3's file** (`374a620`) is its first draft. Rerun the build when it changes, and the qualification columns update.
 
@@ -462,12 +463,17 @@ An Edison analysis task audits the CSV's arithmetic and runs a Monte Carlo of sp
 - `mhi_m501j`: [M501J Series (product page)](https://power.mhi.com/products/gasturbines/lineup/m501j). Mitsubishi Power, 2026. *Used for:* M501J and M501JAC: 16 combustor cans per unit
 - `mit_nrl_incore`: [In-core experiments (facility page)](https://nrl.mit.edu/facilities/in-core). MIT Nuclear Reactor Laboratory, 2026. *Used for:* MITR holds up to three in-core irradiation facilities at once
 - `navrotsky2025`: [Gas turbines performance improvement enabled by additive manufacturing (E3S Web of Conferences 663)](https://doi.org/10.1051/e3sconf/202566301011). Siemens Energy, 2025. *Used for:* Siemens Energy printed parts above 1.7 million operating hours by 2025; printed IN939 vanes to 30,000 h (from PR 591's sources)
+- `nrc_comanche_2023`: [Comanche Peak: license amendment request to apply Westinghouse PAD5 and Full Spectrum LOCA (TXX-23040)](https://www.nrc.gov/docs/ML2315/ML23152A266.pdf). Luminant (Vistra) to the NRC, 2023-06-01. *Used for:* Comanche Peak adopts Westinghouse's PAD5 fuel performance model and FSLOCA method, so its fuel is Westinghouse's (inference)
+- `nrc_diablo_2025`: [PG&E letter DCL-25-087: license amendment request for Westinghouse ADOPT fuel, Diablo Canyon Units 1 and 2](https://www.nrc.gov/docs/ML2534/ML25344A429.pdf). PG&E to the NRC, 2025-10. *Used for:* Diablo Canyon: 193 assemblies a core of Westinghouse 17x17 fuel (Optimized Fuel Assembly), Optimized ZIRLO cladding, Westinghouse ADOPT pellets proposed
+- `nrc_wolfcreek_2019`: [Wolf Creek Generating Station, Unit 1: issuance of Amendment No. 221 re: transition to Westinghouse core design and safety analyses](https://www.nrc.gov/docs/ML1910/ML19100A122.pdf). NRC, 2019-05-31. *Used for:* Wolf Creek's core operating limits cite Westinghouse VANTAGE+ fuel and Optimized ZIRLO; core design moved to Westinghouse
 - `nsuf_rte_2026`: [RTE program presentation, NSUF annual program review](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5/resource/1cbdadd5-140d-40c7-b1c0-43dd3a2ef14e/download/swartz-rte-presentation-annual-program-review-5.6.2026.pdf). Nuclear Science User Facilities (INL), 2026-05-06. *Used for:* FY2025 RTE calls: 52 awards from 161 proposals
 - `openfda_510k`: [openFDA device 510(k) endpoint (queried by i1_cage_makers.py)](https://open.fda.gov/apis/device/510k/). FDA, 2026-12-23. *Used for:* applicant, city, state and decision date for each cataloged cage's 510(k)s: data/i1_cage_510k.csv
 - `ornl_capsules_2025`: [3D-printed steel capsules endure nuclear reactor testing](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing). Oak Ridge National Laboratory, 2025-07. *Used for:* 40 printed capsules on one build plate (via fission_anchors)
 - `ornl_gt_2026`: [ORNL workshop tackles gas turbine supply chain crisis](https://www.ornl.gov/organization-news/ornl-workshop-tackles-gas-turbine-supply-chain-crisis). Oak Ridge National Laboratory, 2026-04-17. *Used for:* turbine deliveries stretched to 5-7 years in some cases; slow casting and forging; AM for components and repair a priority
 - `ornl_tm_2025_3953`: [ORNL/TM-2025/3953](https://www.osti.gov/biblio/2588255). Oak Ridge National Laboratory (OSTI 2588255), 2025. *Used for:* as many as about 600 rabbits a year may be used in HFIR, most machined and welded aluminum (via fission_anchors)
 - `ornl_tm_2026_4722`: [ORNL/TM-2026/4722](https://www.osti.gov/biblio/3413706). Oak Ridge National Laboratory (OSTI 3413706), 2026. *Used for:* five printed 316H liners sent to INL for molten-salt tests in ATR, FY2026 (via fission_anchors)
+- `pasadena_2024`: [Agenda report: increase the purchase order with General Electric Company to repair Glenarm Turbine 5 (item 6)](https://ww2.cityofpasadena.net/2024%20Agendas/Jun_03_24/AR%206.pdf). City of Pasadena Water and Power Department, 2024-06-03. *Used for:* Glenarm GT-5 is a GE LM6000 PG; GE's revised repair quote put a new set of fuel nozzles at $481,500
+- `pasadena_2025`: [Agenda report: contract with OEM Parts Network to furnish and deliver fuel nozzles for the gas turbine at the Glenarm Power Plant (item 6)](https://ww2.cityofpasadena.net/2025%20Agendas/Dec_15_25/AR%206.pdf). City of Pasadena Water and Power Department, 2025-12-15. *Used for:* a set of fuel nozzles for Glenarm GT-3 (model not stated): single responsive bid $486,427 of five, 'in line with current industry pricing'
 - `peel2022`: [A new design process intervention to promote efficient, evidenced, and safe development of patient-specific implants (thesis)](https://doi.org/10.25401/cardiffmet.10099418.v1). Peel, Cardiff Metropolitan University, 2022. *Used for:* PSI lead times: DePuy Synthes about 15 days, Stryker 14 working days, KLS Martin 12-22 days; 7 working days best case (via edison_i3)
 - `peralta2016`: [Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5)](https://doi.org/10.1186/s40192-016-0052-5). Honeywell Aerospace et al., DARPA Open Manufacturing, 2016. *Used for:* the faster-qualification cuts: 40 % of qualification time and 20 % of its cost (same as PR 591)
 - `peters2026`: [Clearance time and effective patent term in medical devices (preprint)](https://doi.org/10.21203/rs.3.rs-11021405/v1). Peters, 2026. *Used for:* 510(k) clearance takes 5.5 months on average, 10.4 months at the 90th percentile (via edison_qual)

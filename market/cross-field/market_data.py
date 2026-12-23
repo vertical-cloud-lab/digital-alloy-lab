@@ -293,6 +293,29 @@ SOURCES = {
     "peters2026": dict(title="Clearance time and effective patent term in medical devices (preprint)", org="Peters", date="2026",
                        url="https://doi.org/10.21203/rs.3.rs-11021405/v1",
                        used_for="510(k) clearance takes 5.5 months on average, 10.4 months at the 90th percentile (via edison_qual)"),
+    # --- public records found by manual search (2026-12-23) -------------------------------------------------------------
+    "pasadena_2024": dict(title="Agenda report: increase the purchase order with General Electric Company to repair Glenarm Turbine 5 (item 6)",
+                          org="City of Pasadena Water and Power Department", date="2024-06-03",
+                          url="https://ww2.cityofpasadena.net/2024%20Agendas/Jun_03_24/AR%206.pdf",
+                          used_for="Glenarm GT-5 is a GE LM6000 PG; GE's revised repair quote put a new set of fuel nozzles at $481,500"),
+    "pasadena_2025": dict(title="Agenda report: contract with OEM Parts Network to furnish and deliver fuel nozzles for the gas turbine at the "
+                                "Glenarm Power Plant (item 6)", org="City of Pasadena Water and Power Department", date="2025-12-15",
+                          url="https://ww2.cityofpasadena.net/2025%20Agendas/Dec_15_25/AR%206.pdf",
+                          used_for="a set of fuel nozzles for Glenarm GT-3 (model not stated): single responsive bid $486,427 of five, "
+                                   "'in line with current industry pricing'"),
+    "nrc_diablo_2025": dict(title="PG&E letter DCL-25-087: license amendment request for Westinghouse ADOPT fuel, Diablo Canyon Units 1 and 2",
+                            org="PG&E to the NRC", date="2025-10", url="https://www.nrc.gov/docs/ML2534/ML25344A429.pdf",
+                            used_for="Diablo Canyon: 193 assemblies a core of Westinghouse 17x17 fuel (Optimized Fuel Assembly), Optimized "
+                                     "ZIRLO cladding, Westinghouse ADOPT pellets proposed"),
+    "nrc_wolfcreek_2019": dict(title="Wolf Creek Generating Station, Unit 1: issuance of Amendment No. 221 re: transition to Westinghouse core "
+                                     "design and safety analyses", org="NRC", date="2019-05-31",
+                               url="https://www.nrc.gov/docs/ML1910/ML19100A122.pdf",
+                               used_for="Wolf Creek's core operating limits cite Westinghouse VANTAGE+ fuel and Optimized ZIRLO; core design "
+                                        "moved to Westinghouse"),
+    "nrc_comanche_2023": dict(title="Comanche Peak: license amendment request to apply Westinghouse PAD5 and Full Spectrum LOCA (TXX-23040)",
+                              org="Luminant (Vistra) to the NRC", date="2023-06-01", url="https://www.nrc.gov/docs/ML2315/ML23152A266.pdf",
+                              used_for="Comanche Peak adopts Westinghouse's PAD5 fuel performance model and FSLOCA method, so its fuel is "
+                                       "Westinghouse's (inference)"),
     "peralta2016": dict(title="Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5)",
                         org="Honeywell Aerospace et al., DARPA Open Manufacturing", date="2016", url="https://doi.org/10.1186/s40192-016-0052-5",
                         used_for="the faster-qualification cuts: 40 % of qualification time and 20 % of its cost (same as PR 591)"),
@@ -346,7 +369,8 @@ def e1_rows():
           qual_difficulty_1to5=3,
           qual_route="OEM combustion rig tests at engine pressure for each hydrogen step (flashback margin, dynamics, NOx, metal "
                      "temperature), then engine validation; printed IN718 to ASTM F3055 and OEM material specifications; no certifying body",
-          evidence="unit counts and burners per unit primary (orders, OEM pages); replacement rate and every price are estimates (no public burner price)",
+          evidence="unit counts and burners per unit primary (orders, OEM pages); replacement rate and prices are estimates (no public burner "
+                   "price; one public fuel-nozzle set price, $481,500 for an LM6000 PG, agrees with the mid)",
           status="estimate",
           sources="anchors_next;anchor_inputs;energy_anchors;turbomag_2024;spglobal_2025;siemens_fy2025;gev_ar2025;mhi_m501j;lund_sgt800;powermag_sgt800;lfw_gt;gev_netl2024;eia_h2_2024;mhi_ipp;edison_e1;locke2025;barlock2026",
           method="units est. (sum of the three counted rows): new-unit burners 6,300 / 10,800 / 17,600 + replacements and rebuilt tips "
@@ -380,11 +404,13 @@ def e1_rows():
           unit_counted="replacement burners and rebuilt burner tips a year, worldwide installed fleet",
           price_am=(8000, 15000, 30000), price_conv=(9600, 18000, 36000),
           evidence="fleet size from GE's installed-base claim; rates and prices estimates", status="estimate",
-          sources="gev_ar2025;lfw_gt;energy_anchors",
+          sources="gev_ar2025;lfw_gt;energy_anchors;pasadena_2024;pasadena_2025",
           method="est.: about 14,000 gas turbines installed (GE Vernova has about 7,000 and calls that about half the world's base) x 50 % "
                  "with premix (DLE/DLN) combustors x 18 burners = 126,000 burners in service; replaced or rebuilt at 5 % / 8 % / 12 % a "
                  "year = 6,300 / 10,100 / 15,100. Price lower than new because many are rebuilt tips (Siemens printed new tips on more than "
-                 "2,000 used burners in 2013-2020, about 300 a year)"),
+                 "2,000 used burners in 2013-2020, about 300 a year). Public check: Pasadena paid GE's quote of $481,500 for a new set "
+                 "of LM6000 PG fuel nozzles (2024) and took an aftermarket bid of $486,427 for another unit's set (2025), about $16K a "
+                 "nozzle at an est. 30 nozzles a set (pasadena_2024, pasadena_2025)"),
         r("E1-h2-burner", "university and national-lab burner rigs", "end buyer (test articles)", 1, "exact part class", E1_RIG,
           example_buyers="University of Stuttgart (the stand-in's rig), McGill and NRC Canada (micromix array), DLR, Georgia Tech, Purdue, "
                          "UCF, NETL; OEM-funded university consortia",
@@ -955,7 +981,10 @@ N1_BUYERS = [
      "stp_westinghouse", "Texas", "contract dates from 2000; current status not checked"),
     ("Farley 1-2", "Southern Nuclear", "AL", "PWR", "WE", 2, 157, "Westinghouse (AMBN lead test assemblies, Q1 2024)",
      "farley_ltas;ambn_flysheet", "Southeast", "first plant with printed bottom nozzles"),
-    ("Comanche Peak 1-2", "Vistra", "TX", "PWR", "WE", 2, 193, "not found", "", "Texas", ""),
-    ("Wolf Creek", "Wolf Creek Nuclear Operating Corp. (Evergy)", "KS", "PWR", "WE", 1, 193, "not found", "", "Great Plains", ""),
-    ("Diablo Canyon 1-2", "PG&E", "CA", "PWR", "WE", 2, 193, "not found", "", "California", "license extended to about 2030"),
+    ("Comanche Peak 1-2", "Vistra", "TX", "PWR", "WE", 2, 193, "Westinghouse (inferred: its 2023 license amendment applies Westinghouse's "
+     "PAD5 fuel model)", "nrc_comanche_2023", "Texas", ""),
+    ("Wolf Creek", "Wolf Creek Nuclear Operating Corp. (Evergy)", "KS", "PWR", "WE", 1, 193, "Westinghouse (VANTAGE+ design and Optimized "
+     "ZIRLO in its core operating limits)", "nrc_wolfcreek_2019", "Great Plains", ""),
+    ("Diablo Canyon 1-2", "PG&E", "CA", "PWR", "WE", 2, 193, "Westinghouse (17x17 fuel; ADOPT pellets proposed in 2025)", "nrc_diablo_2025",
+     "California", "license extended to about 2030"),
 ]
