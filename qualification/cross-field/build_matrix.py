@@ -337,6 +337,7 @@ SOURCES = {
     "AMMT-ROADMAP": ("AMMT program roadmap, 2025 update (DOE-NE), p. 49: a printed 316H specimen capsule was designed, printed and qualified for insertion into HFIR, the first AM component to function as a safety-critical pressure boundary there", "https://doi.org/10.2172/3001694"),
     "ANL-AMMT-009": ("ANL-AMMT-009, qualification plan for LPBF 316H toward an ASME Section III Division 5 code case (2023)", "https://www.osti.gov/biblio/1997134"),
     "ISO-6303": ("ISO 6303:1981, Pressure vessel steels not included in ISO 2604, Parts 1 to 6: Derivation of long-time stress rupture properties, clause 4.5.4 and Table 2 (read in the publisher's public preview): tests from at least five casts; values beyond about three times the longest tests are \"extended time extrapolations\" (30,000 h tests for 100,000 h; 10,000 h for 30,000 h)", "https://www.iso.org/standard/12589.html"),
+    "ATS-CS": ("Applied Technical Services (ATS), spinal implant testing: lists ASTM F2077, F1717 and F382 testing, and its Colorado Springs lab (formerly Empirical Technologies, merged into ATS after its 2022 purchase) holds ISO/IEC 17025:2017 accreditation A2LA 2142.01", "https://atslab.com/life-science-testing/spinal-implant-testing"),
     "ASME-III-5": ("ASME BPVC Section III, Division 5, High Temperature Reactors (a draft code case for LPBF 316H: solution annealed, below 649 C and 100,000 h; see NUC-QUAL)", "https://www.asme.org/codes-standards/find-codes-standards/bpvc-iii-5-bpvc-section-iii-rules-construction-nuclear-facility-components-division-5-high-temperature-reactors"),
     "NQA-1": ("ASME NQA-1, Quality Assurance Requirements for Nuclear Facility Applications", "https://www.asme.org/codes-standards/find-codes-standards/nqa-1-quality-assurance-requirements-nuclear-facility-applications"),
     "DOE-O-414.1": ("DOE O 414.1F, Quality Assurance (approved 5 Aug 2026; cancels 414.1E of 18 Dec 2024): each quality assurance program selects a national or international voluntary consensus standard as its basis (ORNL's capsule work followed ASME NQA-1)", "https://www.energy.gov/documents/doe-o-414-1-fquality-assurance2026-07-23pdf"),
@@ -417,7 +418,7 @@ UOU_AM = "U of U Aconity MIDI (open-parameter LPBF, collaborator)"
 FT1 = "BYU FT-1 desktop LPBF (AlSi10Mg first, 316L second; 11-15 mm build height)"
 CREEP_LABS = "creep and stress-rupture lab (for example Westmoreland Mechanical Testing & Research, Element or Metcut Research; ORNL and NETL as research partners)"
 MED_LAB = "medical device test lab (for example Nelson Labs, Salt Lake City; NAMSA; WuXi AppTec; Eurofins)"
-SPINE_LAB = "ISO/IEC 17025 spine and orthopedic test lab (for example Empirical Technologies, Colorado Springs; Element; Applied Technical Services)"
+SPINE_LAB = "ISO/IEC 17025 spine and orthopedic test lab (for example ATS Colorado Springs, formerly Empirical Technologies, A2LA certificate 2142.01; or Element)"
 CM = "contract manufacturer with an ISO 13485 quality system (production LPBF line)"
 
 # =============================================================================================
@@ -615,18 +616,18 @@ for i, (rid, seq, name) in enumerate([("I1-T03", 2, "Static axial compression"),
     add(P, rid, "part", "test", "G4", seq, f"{name} of the worst-case construct (ASTM F2077)", "ASTM F2077; FDA 2007 cage guidance",
         6, "specimen", route="510(k) (FDA: at least 6 per test)", rate="R-F2077-S", fixed=(2000, 6000), days=(10, 30),
         where="BYU+outside", lab=f"{BYU_FRAMES} for development; {SPINE_LAB} for the submission", deps="I1-T02",
-        source="FDA-IBFD; ASTM-F2077; FDA-K152304; BYU-EQUIP",
+        source="FDA-IBFD; ASTM-F2077; FDA-K152304; BYU-EQUIP; ATS-CS",
         notes="FDA: at least six samples of the worst-case construct per static test. BYU's 809 frame applies axial load and torsion; compression-shear needs a 45 deg fixture.")
 for rid, seq, name, dep in [("I1-T06", 5, "Dynamic axial compression", "I1-T03"), ("I1-T07", 6, "Dynamic compression-shear", "I1-T04"),
                             ("I1-T08", 7, "Dynamic torsion", "I1-T05")]:
     add(P, rid, "part", "test", "G4", seq, f"{name} to 5,000,000 cycles: load-cycles curve with at least two at the runout load (ASTM F2077)",
         "ASTM F2077; FDA 2007 cage guidance", 8, "specimen", route="510(k) (FDA: at least 6, 2 at the lowest load)", rate="R-F2077-D",
         days=(45, 120), where="BYU+outside", lab=f"{BYU_FRAMES} for development; {SPINE_LAB} for the submission", deps=dep,
-        source="FDA-IBFD; ASTM-F2077; FDA-K152304; BYU-EQUIP",
+        source="FDA-IBFD; ASTM-F2077; FDA-K152304; BYU-EQUIP; ATS-CS",
         notes="The static result sets the load levels. Fluid from the test feeds the wear debris assessment (I1-T12). FDA asks for at least six worst-case constructs for the semi-log load-cycles plot and at least two at the lowest load; 8 adds a spare construct at each end (judgment).")
 add(P, "I1-T09", "part", "test", "G4", 8, "Subsidence into polyurethane foam blocks (ASTM F2267)", "ASTM F2267; ASTM F1839",
     6, "specimen", route="510(k)", rate="R-SUBS", days=(10, 30), where="BYU+outside", lab=f"{BYU_FRAMES}; {SPINE_LAB}",
-    deps="I1-T02", source="FDA-IBFD; FDA-K152304; MED-METHODS")
+    deps="I1-T02", source="FDA-IBFD; FDA-K152304; MED-METHODS; ATS-CS")
 add(P, "I1-T10", "part", "test", "G4", 9, "Expulsion (push-out) of the cage from foam blocks", "ASTM F04.25.02.02 draft method (as K152304)",
     6, "specimen", route="510(k)", rate="R-F2077-S", days=(10, 30), where="BYU+outside", lab=f"{BYU_FRAMES}; {SPINE_LAB}",
     deps="I1-T02", source="FDA-K152304; FDA-IBFD")
@@ -891,10 +892,10 @@ add(P, "I3-T02", "part", "inspection", "G4", 1, "Dimensional inspection of the t
     deps="I3-T01", source="FDA-AM; BYU-EQUIP")
 add(P, "I3-T03", "part", "test", "G4", 2, "Static four-point bending of the worst-case plate against the predicate (ASTM F382): bending stiffness and strength",
     "ASTM F382", 12, "specimen", route="510(k) (as K163579)", rate="R-F2077-S", fixed=(1500, 5000), days=(10, 30), where="BYU+outside",
-    lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="I3-T02", source="ASTM-F382; FDA-K163579; BYU-EQUIP", notes="6 printed + 6 predicate plates (judgment).")
+    lab=f"{BYU_FRAMES}; {SPINE_LAB}", deps="I3-T02", source="ASTM-F382; FDA-K163579; BYU-EQUIP; ATS-CS", notes="6 printed + 6 predicate plates (judgment).")
 add(P, "I3-T04", "part", "test", "G4", 3, "Bending fatigue of the worst-case plate against the predicate (ASTM F382)", "ASTM F382", 12, "specimen",
-    route="510(k) (as K163579)", rate="R-HCF", days=(20, 60), where="BYU+outside", lab=f"{BYU_FRAMES}; {OUT_LAB}", deps="I3-T03",
-    source="ASTM-F382; FDA-K163579; BYU-EQUIP",
+    route="510(k) (as K163579)", rate="R-HCF", days=(20, 60), where="BYU+outside", lab=f"{BYU_FRAMES}; {SPINE_LAB}", deps="I3-T03",
+    source="ASTM-F382; FDA-K163579; BYU-EQUIP; ATS-CS",
     notes="K163579: the bending resistance and fatigue life of the printed plates were equivalent or better than the machined predicate's.")
 add(P, "I3-T05", "part", "test", "G4", "", "Biological evaluation (ISO 10993): cytotoxicity, chemical analysis, sensitization, irritation, material characterization (the K163579 battery)",
     "ISO 10993-1, -5, -10, -18, -23; FDA ISO 10993-1 guidance", 1, "panel", route="510(k) (as K163579)", rate="R-BIOCOMP",

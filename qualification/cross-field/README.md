@@ -183,9 +183,12 @@ Two of them have two parts, so they are answered here as seven.
   loads; compression-shear needs a 45 deg fixture.
 - **Frame time is the limit.** At 5-10 Hz, one 5,000,000-cycle runout takes 6-12 days, so the matrix's 24 dynamic
   constructs need 144-288 frame-days on a single frame.
-- **The submission's data come from an ISO/IEC 17025 spine lab** that runs several stations at once: Empirical
-  Technologies (Colorado Springs), Element or Applied Technical Services. The matrix prices these rows as BYU for the
-  low case and the outside lab for the high case.
+- **The submission's data come from an ISO/IEC 17025 spine lab** that runs several stations at once, such as ATS
+  Colorado Springs or Element. ATS Colorado Springs is the former Empirical Technologies, which ATS bought in 2022. It
+  holds A2LA accreditation 2142.01, and ATS lists F2077, F1717 and F382 testing
+  ([ATS](https://atslab.com/life-science-testing/spinal-implant-testing)); thread 4
+  ([#639](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/639)) pointed to the accreditation. The
+  matrix prices these rows as BYU for the low case and the outside lab for the high case.
 
 **5. The oxygen limit with powder reuse for `I1`** (I1-M01 and I1-P03).
 - **The limit.** ASTM F3001 caps oxygen in Ti-6Al-4V ELI at 0.13 wt %
@@ -336,7 +339,7 @@ the desktop LPBF FT-1.
 **Candidate outside labs, by organization** (none contacted; none quoted):
 - **Medical device tests:** Nelson Labs (Salt Lake City), NAMSA, WuXi AppTec and Eurofins for biocompatibility,
   sterilization and packaging.
-- **Spine and orthopedic tests:** Empirical Technologies (Colorado Springs), Element and Applied Technical Services.
+- **Spine and orthopedic tests:** ATS Colorado Springs (formerly Empirical Technologies) and Element.
 - **Creep and stress rupture:** Westmoreland Mechanical Testing & Research, Element and Metcut Research, with ORNL and
   NETL as research partners.
 - **Combustion rigs:** the University of Stuttgart, DLR's Institute of Combustion Technology, Purdue's Zucrow
