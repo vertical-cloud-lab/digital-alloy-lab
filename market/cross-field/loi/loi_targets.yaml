@@ -312,8 +312,8 @@ targets:
       - https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first
       - https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/
     notes: >-
-      The 75 vol % and 1.7 million hour figures are from the energy catalog's reading of the open-access E3S paper.
-      Its printed vanes are in the E2 row. A burner letter is more likely through a DOE proposal it already
+      The 75 vol % and 1.7 million hour figures are in the E3S paper's abstract (read through Crossref). Its printed
+      vanes are in the E2 row. A burner letter is more likely through a DOE proposal it already
       supports than as a stand-alone request.
 
   - part_id: E1-h2-burner
@@ -491,6 +491,44 @@ targets:
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
     notes: The injector concept comes from an aerospace lean-direct-injection design adapted for hydrogen.
 
+  - part_id: E1-h2-burner
+    target: National Institute of Standards and Technology (NIST), Boulder
+    national_lab: true
+    outreach: 8
+    short_name: NIST Boulder (materials testing in hydrogen)
+    unit_or_program: >-
+      Fatigue and Fracture Group's hydrogen testing laboratory: fatigue and fatigue crack growth in high-pressure
+      hydrogen gas, and the additive manufacturing fatigue and fracture project
+    location: Boulder, CO
+    region: intermountain-west
+    target_type: gov-lab
+    relation_to_part: >-
+      owns the hydrogen test the burner needs: NIST measures fatigue in hydrogen gas at up to 140 MPa, works with
+      ASME B31.12 and ISO code bodies, DOE and the Colorado School of Mines, and its additive manufacturing fatigue
+      and fracture project lists testing in pressurized hydrogen. Thread 3's test matrix needs a hydrogen
+      compatibility test of printed IN718 on the fuel side.
+    role_to_approach: Leader of the hydrogen materials testing project (role only; federal laboratory)
+    email_hook: >-
+      Your hydrogen fatigue lab is a short drive from our printer; printed burner alloys need the same tests on the
+      fuel side.
+    gain: >-
+      A new material class (printed nickel alloys) for its hydrogen data, alongside its work with the Colorado School
+      of Mines.
+    letter_they_provide: >-
+      A letter of collaboration through its partnerships office: hydrogen fatigue or crack-growth tests on printed
+      coupons, under a cooperative agreement or a joint proposal.
+    likelihood: 3
+    likelihood_reason: Regional and works with outside partners, but a federal lab needs a formal agreement.
+    value: 4
+    value_reason: Owns a qualifying test (hydrogen compatibility) for the burner alloy.
+    confidence: partly verified
+    sources:
+      - https://www.nist.gov/programs-projects/materials-testing-hydrogen-gas
+      - https://www.nist.gov/document/2024-12-23-nist-additive-manufacturing-fatigue-and-fracture-project-facilities
+    notes: >-
+      Staff are not named (federal laboratory). Its pipeline-steel focus means printed nickel alloys would be new
+      work; ask through the Colorado School of Mines, which it already works with.
+
   # ---------------------------------------------------------------- I1-interbody-cage
   - part_id: I1-interbody-cage
     target: Nexus Spine
@@ -522,7 +560,7 @@ targets:
     likelihood: 4
     likelihood_reason: >-
       Utah, small and design-led, and its product depends on lattice stiffness; no BYU link documented (its patent
-      on a compliant interbody spacer names inventors, not BYU).
+      on a porous interbody spacer (US 12,279,967, 2025) names inventors, not BYU).
     value: 5
     value_reason: Makes printed titanium interbody cages in Utah, the exact part class.
     confidence: verified
@@ -531,7 +569,7 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240416.pdf
       - https://www.businesswire.com/news/home/20221011005469/en
       - https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
-      - https://patentsgazette.uspto.gov/week16/OG/html/1533-4/US12279967-20250422.html
+      - https://patents.google.com/patent/US12279967B2/en
     notes: >-
       Who prints Tranquil cages (in-house or a contract printer) is not public; ask on the call. A September 2025
       release was datelined Draper, Utah. Score likelihood 5 if a BYU or Utah contact can introduce the lab.
@@ -576,13 +614,13 @@ targets:
     target_type: spine-device-maker
     relation_to_part: >-
       sells the part class: Fortilink cages with TiPlus are made by selective laser melting from implant-grade
-      Ti-6Al-4V, with a porous diamond lattice (650 um pores, about 70 % porosity), per its own brochure. The FDA's
+      Ti-6Al-4V, with an open mesh structure for bone ingrowth (Xtant product pages). The FDA's
       device database lists a Dutch company, Baat Medical Products, as the labeler of at least one Fortilink-TC
       entry, so the printing may be done abroad.
     role_to_approach: Head of R&D or product development for spine hardware
     email_hook: >-
-      Your Fortilink TiPlus cages are laser-melted titanium with 650 um pores, the lattice scale our printer and
-      monitoring are built to study.
+      Your Fortilink TiPlus cages are laser-melted titanium mesh, the lattice scale our printer and monitoring are
+      built to study.
     gain: >-
       A US source of lattice process data, and possibly a second, regional printing route, for its laser-melted
       cages.
@@ -595,7 +633,7 @@ targets:
     value_reason: Sells printed titanium interbody cages, the exact part class.
     confidence: partly verified
     sources:
-      - https://xtantmedical.com/app/uploads/2023/11/INT_Fortilink-TiPlus-Family_MKT-MRK-000128-RevA_ss.pdf
+      - https://xtantmedical.com/product/fortilink-tc-ibf-with-tiplus-technology/
       - https://xtantmedical.com/product/fortilink-c-ibf-with-tiplus-technology/
       - https://accessgudid.nlm.nih.gov/devices/08720246785968
     notes: >-
@@ -939,6 +977,47 @@ targets:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170851.pdf
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/4web-anterior-spine-truss-system-asts/
     notes: It also prints a sacroiliac-joint truss implant (K252834, 2026).
+
+  - part_id: I1-interbody-cage
+    target: Nelson Labs
+    short_name: Nelson Labs (medical device testing)
+    unit_or_program: >-
+      Medical device testing laboratory: biocompatibility (ISO 10993), cleaning, disinfection and sterilization
+      validation; ISO/IEC 17025 accredited, with FDA ASCA accreditation for biocompatibility tests
+    location: Salt Lake City, UT
+    region: utah
+    target_type: materials-test-lab
+    relation_to_part: >-
+      runs the cage's non-mechanical tests: a printed cage's 510(k) needs cleaning validation of the lattice and ISO
+      10993 biocompatibility, which Nelson Labs sells from Salt Lake City under ISO/IEC 17025 and FDA's ASCA
+      program; it has published on testing 3D-printed devices for biocompatibility. Thread 3's test matrix names it
+      as an example lab for these tests.
+    role_to_approach: Business development or technical lead for medical device chemistry and biocompatibility
+    public_speaker: >-
+      Matthew R. Jorgensen, chemistry and materials scientist, Nelson Labs (article on testing 3D-printed medical
+      devices for biocompatibility, 2020)
+    public_speaker_source: https://www.nelsonlabs.com/testing-3d-printed-medical-devices-for-biocompatibility
+    email_hook: >-
+      Printed lattices trap powder and residue, so cleaning validation and biocompatibility are where a new cage
+      process is most likely to stall.
+    gain: >-
+      Early access to a new class of printed lattices for its cleaning and residue methods, and a regional client
+      for the project's testing.
+    letter_they_provide: >-
+      A letter of support: the tests and specimen counts it would run (cleaning validation, ISO 10993 screens), with
+      timing; any discount or in-kind testing it is willing to state.
+    likelihood: 4
+    likelihood_reason: Utah; a commercial lab that sells this testing and works with device makers.
+    value: 4
+    value_reason: Owns qualifying tests the cage needs (cleaning validation, biocompatibility).
+    confidence: partly verified
+    sources:
+      - https://www.nelsonlabs.com/testing-3d-printed-medical-devices-for-biocompatibility
+      - https://www.nelsonlabs.com/find-a-test/medical-devices/
+      - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-testing-laboratories.cfm?stds_id=99
+    notes: >-
+      The same tests apply to I3's plates. Thread 3 (qualification/cross-field/test_matrix.csv, DAL issue 638)
+      lists it with other medical test labs; Empirical Technologies covers the mechanical tests.
 
   # ---------------------------------------------------------------- E2-cooled-vane
   - part_id: E2-cooled-vane
@@ -1880,7 +1959,7 @@ targets:
     sources:
       - https://www.osti.gov/servlets/purl/1329191
       - https://glc.ans.org/nureth-16/data/papers/Keynotelecturesmithrev.pdf
-      - https://archive.aps.org/dfd/2016/d10/10
+      - https://meetings-archive.aps.org/dfd/2016/d10/10
     notes: >-
       Its rod-bundle work was natural convection at low speed; a filter test at reactor-like flow rates would need
       a new rig, which the letter can propose.
@@ -1953,6 +2032,7 @@ targets:
     confidence: verified
     sources:
       - https://neimagazine.com/?p=92290
+      - https://www.ri.se/en/expanding-nuclear-power-layer-by-layer
       - https://patents.google.com/patent/US12412673B2/en
       - https://www.ornl.gov/?p=43479
       - https://world-nuclear-news.org/articles/next-generation-fuel-for-palo-verde

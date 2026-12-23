@@ -1,11 +1,12 @@
 # Letters of intent outside aerospace, part by part
 
 *DAL issue 639, thread 4 of 5 under [issue 569](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/569).
-Work in progress. Research only: nobody has been contacted, and nothing has been sent or signed.*
+Research only: nobody has been contacted, and nothing has been sent or signed. Drafted 2026-12-23.*
 
-Who could write a part-specific letter of intent for each of the six anchor parts outside aerospace, and what each
-letter would ask for. Targets buy, make, install or test the part or its family: Utah first, then the rest of the
-Intermountain West (AZ, CO, ID, MT, NV, NM, WY), then the rest of the US.
+This folder covers the six anchor parts outside aerospace. For each one it lists who could write a part-specific
+letter of intent and what each letter would ask for. Targets buy, make, install or test the part or its family.
+They are ordered Utah first, then the rest of the Intermountain West (AZ, CO, ID, MT, NV, NM, WY), then the rest of
+the US.
 
 The six parts come from the cross-field synthesis
 ([PR 630](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/630),
@@ -20,11 +21,208 @@ The six parts come from the cross-field synthesis
 | `I3-patient-specific` | Patient-specific implants; stand-in: KLS Martin IPS mandible plate (Ti) | medical implants |
 | `N1-debris-filter` | Debris-filtering bottom nozzles; stand-in: Westinghouse AMBN (IN718) | nuclear fission |
 
-The layout and the CSV's columns follow the aerospace wave's letter-of-intent thread
+The layout follows the aerospace wave's letter-of-intent thread
 ([issue 573](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/573),
-[PR 626](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626)), so the two lists can be merged.
+[PR 626](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/626)). The CSV has the same 28 columns, so the
+two lists can be stacked.
 
-The other threads of this wave: market volumes [#636](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/636),
-assemblies [#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637), qualification
-[#638](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/638), and the twin
-[byu-vcl #588](https://github.com/vertical-cloud-lab/byu-vcl/issues/588).
+The other threads of this wave:
+
+- market volumes: [#636](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/636)
+  ([PR 643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643))
+- assemblies: [#637](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/637)
+- qualification: [#638](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/638)
+  ([PR 642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642))
+- the twin: [byu-vcl #588](https://github.com/vertical-cloud-lab/byu-vcl/issues/588)
+
+## Files
+
+| File | What it holds |
+|---|---|
+| [`../loi_targets.csv`](../loi_targets.csv) | The ranked list, one row per target and part, with the aerospace file's 28 columns |
+| [`loi_targets.yaml`](loi_targets.yaml) | The source: the letter text for each part, and one entry per target with its reasons and links. Edit this file, not the CSV |
+| [`build_loi_targets.py`](build_loi_targets.py) | Ranks the targets and writes the CSV. Fills this README's tables and the templates' volume notes. Checks every file here for what a public repo must not hold |
+| [`template_energy.md`](template_energy.md), [`template_medical.md`](template_medical.md), [`template_nuclear.md`](template_nuclear.md) | One-page letters, one per sector, each with paragraphs for its two parts and that sector's rules on letters |
+| [`outreach.md`](outreach.md) | Ten outreach e-mails, one per target type, each under 170 words, and questions for the first call |
+| [`coverage.md`](coverage.md) | Who was checked and left out, and why no alternate anchor is proposed |
+| [`link_check.csv`](link_check.csv) | The result for every link in the source and the documents |
+
+To rebuild, first read thread 1's volumes from its branch:
+
+```bash
+git show origin/claude/issue-636-20261223-0210:market/cross-field/part_volumes.csv > /tmp/part_volumes.csv
+python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref 3fb0908
+python market/cross-field/loi/build_loi_targets.py --volumes /tmp/part_volumes.csv --volumes-ref 3fb0908 --check
+```
+
+Once thread 1's PR is merged, `--volumes` can be dropped: it defaults to `market/cross-field/part_volumes.csv`.
+Without a volumes file the build writes labeled placeholders. `--check` writes nothing. It fails if any file here is
+out of date or breaks a rule.
+
+## The ranked list
+
+<!-- BEGIN:top -->
+58 targets at 51 organizations, 41 of the rows at companies; 31 in Utah or the Intermountain West (13 in Utah); 11 with a named public speaker; 5 with a volume figure of their own; volumes from thread 1's `part_volumes.csv` at commit 3fb0908 (estimates). Score in brackets is likelihood x value; the CSV has every row, with roles and reasons.
+
+| Part | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| `E1-h2-burner` (11) | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) | Colorado School of Mines (ADAPT), CO (12) | Solar Turbines (Caterpillar), CA (12) |
+| `I1-interbody-cage` (15) | Innovasis, UT (20) | Nexus Spine, UT (20) | Reliance Medical Systems, UT (20) | Vy Spine, UT (20) | Additive Implants, AZ (20) |
+| `E2-cooled-vane` (10) | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | EPRI (materials for gas turbines), NC (16) | Utah State University (high-throughput creep), UT (15) | PSM (Hanwha), printed row-1 vanes, FL (15) |
+| `N2-irradiation-capsule` (7) | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Oak Ridge National Laboratory (HFIR and printed capsules), TN (15) | Kairos Power (Albuquerque campus), NM (12) | NSUF, ID (12) |
+| `I3-patient-specific` (8) | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) | Carlsmed (aprevo personalized cages), CA (15) | MedCAD (AccuPlate 3DTi), TX (15) | KLS Martin (Individual Patient Solutions), FL (10) |
+| `N1-debris-filter` (7) | NovaTech (printed nozzles and tie plates), VA (16) | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) | Southern Nuclear (Farley), AL (12) | Framatome (printed fuel components), VA (10) |
+
+Regional only (Utah and the Intermountain West), best three per part:
+
+| Part | 1 | 2 | 3 |
+|---|---|---|---|
+| `E1-h2-burner` | University of Utah (hydrogen flashback), UT (15) | Intermountain Power Agency (IPP Renewed), UT (12) | NIST Boulder (materials testing in hydrogen), CO (12) |
+| `I1-interbody-cage` | Innovasis, UT (20) | Nexus Spine, UT (20) | Reliance Medical Systems, UT (20) |
+| `E2-cooled-vane` | Xcel Energy (Rocky Mountain Energy Center), CO (20) | Colorado School of Mines (ADAPT), CO (16) | Utah State University (high-throughput creep), UT (15) |
+| `N2-irradiation-capsule` | Utah State University (high-throughput creep), UT (15) | Idaho National Laboratory (ATR experiments), ID (15) | Kairos Power (Albuquerque campus), NM (12) |
+| `I3-patient-specific` | 3D Systems (Littleton), CO (15) | Paragon 28 (Zimmer Biomet), CO (15) |  |
+| `N1-debris-filter` | Arizona Public Service (Palo Verde), AZ (15) | Utah State University (Experimental Fluid Dynamics Lab), UT (12) |  |
+<!-- END:top -->
+
+## How targets are scored
+
+**score = likelihood × value**, each from 1 to 5, the same rule as the aerospace list.
+
+- **Likelihood** is the chance of a signed, non-binding letter within about three months:
+  - 5: regional, with a BYU or Utah AM link, or the target publicly invites partners
+  - 4: regional, or keen on outside AM partners
+  - 3: needs a warm introduction
+  - 2: a large OEM that makes the part in-house, or an office limited in what it can sign
+  - 1: a competitor, or no link
+- **Value** is what the letter is worth to a proposal:
+  - 5: the target owns or buys the anchor part
+  - 4: it buys or makes the family in volume, or owns the qualifying test
+  - 3: a credible user or integrator
+  - 2: indirect
+  - 1: minimal
+
+Ties are broken in this order:
+
+1. the regional target first (Utah, then the rest of the Intermountain West, then national)
+2. the higher value
+3. the higher likelihood
+4. part order
+5. name
+
+Each row gives its reasons in `likelihood_reason` and `value_reason`.
+
+## What the research found
+
+- **E2 has a regional buyer that already runs printed vanes.** Xcel Energy's Rocky Mountain Energy Center in
+  Keenesburg, Colorado has two 501F units. PSM's upgrade of both units included "the additive manufactured R1 vane"
+  as its key hot-gas-path change, and Xcel wants to be ready for hydrogen co-firing. PSM reports printed vanes in more
+  than 13 machines, and the fleet leader has passed 25,000 hours
+  ([CCJ, 2024](https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/);
+  [EPRI 2025 talk](https://studio.m-anage.com/asm/epri24/webprogram/Paper63134.html)).
+  - PacifiCorp's Lake Side plant in Vineyard, Utah runs the same frame. Its Block 2 has two SGT6-5000F units.
+  - The synthesis's only regional tie for E2 was IPA's ownership of the IPP Renewed units.
+  - The creep-testing partners in the region are Utah State's series creep rigs, the Colorado School of Mines, and
+    INL's high-temperature testing (role only).
+- **I1 has more regional makers than the synthesis named.** Seven companies in Utah, Arizona and Nevada hold
+  510(k)s for printed Ti-6Al-4V ELI cages (ASTM F3001):
+  - Innovasis, Nexus Spine, Reliance Medical Systems and Vy Spine in Utah
+  - Additive Implants and Foundation Surgical Group in Arizona
+  - Spinepoint in Nevada
+
+  Highridge Medical (Colorado) and Xtant Medical (Montana) bring the regional count to nine. This matches thread 1's
+  510(k) lookup (`data/i1_cage_by_state.csv` on its branch). Two regional labs cover the qualification tests:
+  Empirical Technologies (Colorado Springs) for the mechanical tests and Nelson Labs (Salt Lake City) for cleaning and
+  biocompatibility. Who prints for most of the makers is not public, so it is the first question on each call.
+- **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
+  irradiations that need ATR, MITR, TREAT or HFIR do not qualify for rapid-turnaround experiments "due to
+  expense/duration" ([NRDS](https://nrds.inl.gov/dataset/ae5f9832-9b89-4809-892c-39e0ba2f30a5)).
+  - **What an RTE can fund:** ion irradiation or post-irradiation examination of printed coupons.
+  - **What a capsule irradiation needs:** an NSUF award through DOE-NE's annual CINR call, under its NSUF-2 "Access
+    Only" topic, which is open to university-, laboratory- or industry-led teams and carries no R&D money
+    ([NSUF, 2026](https://nrds.inl.gov/dataset/d8790f41-cbdd-438a-89f1-5c2158bdfd45/resource/846661fa-0806-4917-8366-c27b809b78e2/download/nsuf-user-access-opportunities-foundations-of-irradiations-2026.pdf)).
+  - The same RTE slides list, as a common issue, proposals found infeasible because the investigator had not talked
+    to the facility before submitting.
+  - ORNL has printed capsules and ATR corrosion liners for INL (ORNL/TM-2026/4722), which ties the two laboratories'
+    rows.
+- **I3: Walter Reed's 3D Medical Applications Center is outside the region.** The issue listed it as a regional
+  starting point, but it is in Bethesda, Maryland. Its cranial plate (K253116, June 2026) is printed by electron-beam
+  powder-bed fusion from Ti-6Al-4V, and it is the first clearance of its kind for a point-of-care institution. 3D
+  Systems in Littleton, Colorado helped with the regulatory process, process control and design.
+  - No Utah hospital was found making printed titanium implants at the point of care.
+  - The regional I3 targets are Paragon 28 (now Zimmer Biomet) and 3D Systems.
+- **E1: the region's hydrogen plant is real, but its burners come from the turbine maker.** IPP Renewed's two
+  M501JAC units were delivered in 2023 for a start on a 30 % hydrogen blend. Sources disagree on the 100 % date: 2045
+  according to Mitsubishi Power and POWER Engineering, 2035 according to a January 2026 trade article. Regional
+  research partners exist: the University of Utah's flashback modeling and the Colorado School of Mines. NIST in
+  Boulder runs hydrogen fatigue tests (role only).
+- **N1: Palo Verde loads about 204 bottom nozzles a year (190 to 220, thread 1).** Westinghouse supplies its fuel,
+  and Framatome is licensed as a second source. No source tied Palo Verde to debris failures. Utah State's
+  Experimental Fluid Dynamics Laboratory is the closest regional flow-test partner, and NovaTech has already tested
+  printed nozzles in flow loops.
+- **No alternate anchor.** No regional buyer was found for D1 or T2, and no second one for T3, so the six anchors
+  stand (see [`coverage.md`](coverage.md)).
+
+## Volumes
+
+Each row's `letter_volume` comes from thread 1's `part_volumes.csv` at commit `3fb0908` (DAL issue 636, a draft dated
+2026-12-23). It gives three figures:
+
+- the yearly total for the part family
+- the exact-part rows
+- the printed share
+
+Where a target has a figure of its own, it follows after "Target-specific", for example Palo Verde's nozzles a year or
+Xcel's two units. The templates' drafter's notes carry the same figures. A letter states the signer's own need, sized
+against these, and never a number the signer has not agreed to.
+
+## Rules followed
+
+- **Public sources only.** Nothing CUI, ITAR, distribution-limited or export-controlled, and nothing on naval
+  nuclear propulsion.
+- **People.** A person is named only where a public source shows them speaking on the part or its family, and the
+  row links that source. Every other row gives a role. No one is named at a national laboratory, at NIST or at the
+  lab's partner companies. None of the targets is a partner company.
+- **No contact details.** No e-mail addresses, phone numbers or street addresses appear in any file here.
+- **No business details.** No quotes, prices for a named partner, or company plans and finances.
+- **The build checks all of this.** It fails on e-mail addresses, phone numbers, street addresses, a list of
+  banned financing terms and a named person at a national laboratory. It also fails on an e-mail at or over 170
+  words with any target's hook in place, or a letter over 400 words.
+
+## Links
+
+All 120 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
+
+- **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
+  The brochure's pore-size figures were dropped with it.
+- **How each link was read:** most loaded from the runner. Pages that refused the runner were retried through the
+  lab's network (BYU, through the CubXL Pi), then in a browser, then with a fetch tool. DOIs were checked against
+  their DOI metadata.
+- **Still unchecked:** 8 pages refused every automated request: NRC's ADAMS, four Business Wire releases, NSUF's
+  facility page, DOE Idaho's document library and the Colorado School of Mines repository. They are marked as such
+  in the CSV; a person can open them in a browser. Search results show the four releases and NSUF's page exist.
+
+## How to use this
+
+1. **Pick a target.** Choose from the ranked CSV, or from the tables above for one part.
+2. **Read its row.** Check `relation_to_part`, `role_to_approach`, `gain`, `letter_they_provide` and the sources.
+   Re-check anything older than a few months.
+3. **Send the e-mail.** Use the draft named in `outreach_email`, with the row's `email_hook` as its second
+   paragraph. Send it from a lab or BYU address.
+4. **Hold the call.** Use the questions in `outreach.md`. Ask who signs, and whether their office has its own letter
+   rules.
+5. **Draft the letter.** Start from the sector template and keep only the target's part. Check the call's own letter
+   rules before sending the draft.
+6. **Keep it private.** Signed letters, contact details and anything the target shares stay in the proposal's
+   private folder, never in this repo (see CLAUDE.md).
+
+## Open questions
+
+- Who prints the regional makers' cages and plates, in-house or through a contract printer? This decides whether
+  the letter offers a second source or only lattice data.
+- Does Xcel want more printed hot-section parts, and does PacifiCorp plan any for Lake Side? Both are calls, not
+  searches.
+- Did IPP Renewed start hydrogen blending in 2026? No public source was found.
+- Which FY2027 CINR deadlines apply to an NSUF-2 proposal for a printed capsule? The FY2026 cycle took letters of
+  intent in January and full applications in June, but the FY2027 call was not found.
