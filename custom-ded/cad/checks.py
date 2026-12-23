@@ -191,6 +191,10 @@ JOINTS = [
 
 
 def joint_of(a, b):
+    from lower_bay import layout as LB      # issue 521: the lower bay's parts have exact-name contacts
+    lb = LB.joint(a, b)
+    if lb is not None:
+        return lb or None
     for x, y, why in JOINTS:
         if (x in a and y in b) or (x in b and y in a):
             return why
