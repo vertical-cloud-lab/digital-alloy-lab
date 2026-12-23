@@ -28,7 +28,7 @@ Chapters
 Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878
 Issue 343, pull request 381: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381
 Issue 464, pull request 468: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/468
-Scripts, storyboard, narration, subtitles (.srt) and checks: benchmarks/partial_kgfn/video/ in pull request 468
+Scripts, storyboard, narration, subtitles (.srt) and checks: https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/08256b669379658394a9f1f0e4563a7927cfd615/benchmarks/partial_kgfn/video
 
 Every curve and count was drawn from the saved runs, and every number was checked against the committed tables. Narration: Kokoro TTS.
 ```

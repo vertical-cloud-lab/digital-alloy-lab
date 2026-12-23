@@ -12,6 +12,7 @@ three, each at least 10 s long, and no angle brackets anywhere in a description.
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,6 +21,14 @@ from . import short_cut
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 DOI = "https://doi.org/10.5281/zenodo.25142878"
+
+
+def scripts_link() -> str:
+    """The video folder at the commit checked out now (commit everything before uploading), so the
+    link keeps working after the branch is merged or deleted."""
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True, text=True,
+                         check=True).stdout.strip()
+    return f"{REPO}/tree/{sha}/benchmarks/partial_kgfn/video"
 
 TITLE_MAIN = "Which experiment next? Bayesian optimization benchmarks on the lab's LPBF network (issues 343, 464)"
 TITLE_SHORT = "Which experiment next? pKGFN against EIFN on the lab's LPBF network (short version)"
@@ -77,7 +86,7 @@ def main_description() -> str:
         f"Data (Zenodo, concept DOI): {DOI}",
         f"Issue 343, pull request 381: {REPO}/pull/381",
         f"Issue 464, pull request 468: {REPO}/pull/468",
-        "Scripts, storyboard, narration, subtitles (.srt) and checks: benchmarks/partial_kgfn/video/ in pull request 468",
+        f"Scripts, storyboard, narration, subtitles (.srt) and checks: {scripts_link()}",
         "",
         "Every curve and count was drawn from the saved runs, and every number was checked against the committed "
         "tables. Narration: Kokoro TTS.",
