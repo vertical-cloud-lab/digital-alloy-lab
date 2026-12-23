@@ -239,10 +239,10 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 - **How each link was read:** most loaded from the runner. Pages that refused the runner were retried through the
   lab's network (BYU, through the CubXL Pi), then in a browser, then with a fetch tool. DOIs were checked against
   their DOI metadata.
-- **Still unchecked:** 4 pages refused every automated request: an APS letter in NRC's ADAMS, NSUF's MITR page,
-  a DOE Idaho environmental review and Nexus Spine's October 2022 release. Each of the first three sits beside a
-  readable source for the same claim. The Nexus release is the only source for its 5,000th implantation, and search
-  results show it exists. A person can open all four in a browser.
+- **Still unchecked:** 3 pages refused every automated request: an APS letter in NRC's ADAMS, NSUF's MITR page and
+  a DOE Idaho environmental review. Each sits beside a readable source for the same claim, and a person can open
+  them in a browser. Nexus Spine's October 2022 release, which also refused, was replaced by orthoworld's report of
+  the same milestone.
 
 ## How to use this
 

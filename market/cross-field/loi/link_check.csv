@@ -118,7 +118,6 @@ https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K211111,loi_
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810,loi_targets.yaml,ok,runner (second try; FDA answers 400 at times),200,2026-12-23
 https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-testing-laboratories.cfm?stds_id=99,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.biospace.com/press-releases/vb-spine-completes-acquisition-of-cestas-manufacturing-facility-from-stryker,loi_targets.yaml,ok,runner,200,2026-12-23
-https://www.businesswire.com/news/home/20221011005469/en,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
 https://www.ccj-online.com/2024-psm-asset-managers-conference-users-share-experience-with-501f-and-7ea-projects/,README.md coverage.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs,README.md loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.ecfr.gov/current/title-5/chapter-XVI/subchapter-B/part-2635/subpart-G/section-2635.702,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23
@@ -142,6 +141,7 @@ https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation,template_energ
 https://www.ornl.gov/?p=43479,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://www.orthoworld.com/innovasis-gains-fda-510k-for-interbody-fusion-devices-with-hanano-surface-technology/,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.orthoworld.com/milestone-for-nexus-spine-tranquil-interbody-fusion/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read the 5,000 implantations and the president's quote",200,2026-12-23
 https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.osti.gov/biblio/1168621,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.osti.gov/biblio/1245056,loi_targets.yaml,ok,runner,200,2026-12-23

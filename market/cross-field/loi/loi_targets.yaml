@@ -565,9 +565,9 @@ targets:
       (US 12,279,967 B2, 2025).
     role_to_approach: President, or head of engineering for the Tranquil line
     public_speaker: >-
-      Peter Halverson and David Hawkes, Nexus Spine (co-inventors of its porous interbody spacer, US 12,279,967 B2,
-      2025)
-    public_speaker_source: https://patents.google.com/patent/US12279967B2/en
+      David Hawkes, president, Nexus Spine (quoted on matching Tranquil's stiffness to cancellous bone, October
+      2022; co-inventor with Peter Halverson of its porous interbody spacer, US 12,279,967 B2)
+    public_speaker_source: https://www.orthoworld.com/milestone-for-nexus-spine-tranquil-interbody-fusion/
     email_hook: >-
       Your devices grew out of compliant-mechanism research at BYU, and Tranquil's stiffness depends on printed
       geometry, so strut drift between builds matters to you.
@@ -576,7 +576,7 @@ targets:
       titanium lattices, from a Utah lab, to shrink the worst-case test matrix for new Tranquil sizes.
     letter_volume_hint: >-
       5,000 Tranquil implantations by October 2022:
-      https://www.businesswire.com/news/home/20221011005469/en
+      https://www.orthoworld.com/milestone-for-nexus-spine-tranquil-interbody-fusion/
     letter_they_provide: >-
       One lattice or flexure design and its worst-case build data, stiffness and fatigue requirements, ASTM F2077
       results to compare against, and in-kind engineering.
@@ -591,7 +591,7 @@ targets:
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf17/K170297.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K240416.pdf
-      - https://www.businesswire.com/news/home/20221011005469/en
+      - https://www.orthoworld.com/milestone-for-nexus-spine-tranquil-interbody-fusion/
       - https://www.orthoworld.com/nexus-spine-launches-novel-spinal-implants
       - https://patents.google.com/patent/US12279967B2/en
       - https://www.deseret.com/2021/11/11/22291329/how-utah-born-research-went-from-almost-disrupting-cellphone-business-to-advancing-spinal-repairs
