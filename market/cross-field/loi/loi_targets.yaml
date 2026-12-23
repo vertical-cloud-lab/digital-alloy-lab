@@ -326,7 +326,8 @@ targets:
       - https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first
       - https://3dprintingindustry.com/news/how-siemens-energy-is-using-additive-manufacturing-to-take-hydrogen-operation-of-gas-turbines-to-100-by-2030-229762/
     notes: >-
-      The 75 vol % and 1.7 million hour figures are in the E3S paper's abstract (read through Crossref). Its printed
+      The 75 vol % and 1.7 million hour figures are in the E3S paper's abstract (read through Crossref). The AMUG
+      2024 talk is known only from 3D Printing Industry's report. Its printed
       vanes are in the E2 row. A burner letter is more likely through a DOE proposal it already
       supports than as a stand-alone request.
 
@@ -365,7 +366,8 @@ targets:
       - https://turbomachinerymag.com/view/mitsubishi-power-inches-closer-to-am-business-launch
       - https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders
     notes: >-
-      No source shows a printed burner tip in an M501JAC; the AM plans are stated for hydrogen turbines in general.
+      No source shows a printed burner tip in an M501JAC; the AM plans are stated for hydrogen turbines in
+      general, and the prototype part and those plans are known from Turbomachinery Magazine's report.
       The same company makes the units' row-1 vanes (E2).
 
   - part_id: E1-h2-burner
@@ -378,10 +380,11 @@ targets:
     region: national
     target_type: gas-turbine-oem
     relation_to_part: >-
-      makes the competing burner family: GE Vernova says its HA-class turbines burn up to 50 % hydrogen on the
-      standard DLN 2.6e and that it has validated a micromixer-based DLN combustor on 100 % hydrogen for B- and
-      E-class units; a DOE final report (OSTI 3018361) studied printed premixer parts in hydrogen, including
-      hydrogen embrittlement.
+      makes the competing burner family: GE Vernova says its 7HA turbines are up to 50 % hydrogen capable with a
+      pathway to 100 %, that micromixer-based premixers have been in its H-class fleet for over 7 years, and that it
+      has validated a micromixer-based DLN combustor on 100 % hydrogen for B- and E-class units. A DOE final report
+      (OSTI 3018361) tested 3D-printed GE Vernova premixer parts, in its preferred alloys, for hydrogen
+      embrittlement.
     role_to_approach: Combustion technology or additive engineering lead for gas power
     email_hook: >-
       Your micromixer premixers push hydrogen through many fine passages, the feature class our printer is built
@@ -394,13 +397,14 @@ targets:
     likelihood_reason: A large OEM with in-house AM; no regional or BYU link.
     value: 5
     value_reason: Designs and makes hydrogen premixers with printed parts, the anchor family.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://www.gevernova.com/news/press-releases/ge-vernova-validates-100-hydrogen-fueled-dln-combustor-technology-aiming-6
       - https://www.osti.gov/servlets/purl/3018361
+      - https://www.gevernova.com/gas-power/products/gas-turbines/7ha
     notes: >-
-      Whether the micromixer itself is printed was not confirmed from a GE Vernova page; the DOE report describes
-      printed premixer parts.
+      Whether its production micromixers are printed was not confirmed; the DOE report's printed premixer
+      parts were made for the study.
 
   - part_id: E1-h2-burner
     target: Solar Turbines
@@ -468,7 +472,7 @@ targets:
     likelihood_reason: Academic and already working on printed micromix burners; letters of collaboration are routine.
     value: 3
     value_reason: A research partner, not a buyer.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_Jacobs.pdf
     notes: Pairs with the University of Utah's flashback modeling (Utah row) in a joint proposal.
@@ -502,7 +506,7 @@ targets:
     likelihood_reason: Academic, runs rigs for printed hydrogen injectors, and works with outside makers.
     value: 3
     value_reason: A rig-test partner, not a buyer.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://netl.doe.gov/sites/default/files/netl-file/24UTSR/24UTSR_McDonell.pdf
     notes: The injector concept comes from an aerospace lean-direct-injection design adapted for hydrogen.
