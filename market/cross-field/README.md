@@ -98,7 +98,9 @@ Prices are in 2025-2026 US dollars per part.
   - two fuel-fabrication contracts: Columbia's, about $90M for five reloads, and South Texas's, about $250M
   - one hydrogen-burner development program: $3.73M
   - Pasadena's city council records: GE's $481,500 for a new set of LM6000 PG fuel nozzles (2024), and an aftermarket bid of
-    $486,427 for another unit's set (2025)
+    $486,427 for another unit's set (2025). The same 2024 GE quote lists $114,736 for that engine's stage-one turbine nozzle
+    assembly. That is repair and parts of unstated scope, on a vane much smaller than an SGT-800's, so E2 uses it only as a
+    cross-check.
 
 ## The six parts, by customer type
 
@@ -405,8 +407,8 @@ because the high estimates are further from mid than the low ones.*
 
 ## Open questions
 
-- **Prices.** Three parts have no public price (E2, N1, N2). E1 has only an aeroderivative fuel-nozzle set price as a proxy,
-  and I3 has only one non-US price. A quote from a vane
+- **Prices.** Three parts have no public price (E2, N1, N2). E2 has only an aeroderivative repair line item as a cross-check.
+  E1 has only an aeroderivative fuel-nozzle set price as a proxy, and I3 has only one non-US price. A quote from a vane
   aftermarket supplier or a capsule shop would move these the most. Quotes are partner business specifics, though, and cannot
   be published here.
 - **The I1 printed share and the I3 counts** are estimates. A purchasing-data source (ONN/Curvo, or Medicare claims for
@@ -497,7 +499,7 @@ scripted clients.
 - `ornl_gt_2026`: [ORNL workshop tackles gas turbine supply chain crisis](https://www.ornl.gov/organization-news/ornl-workshop-tackles-gas-turbine-supply-chain-crisis). Oak Ridge National Laboratory, 2026-04-17. *Used for:* turbine deliveries stretched to 5-7 years in some cases; slow casting and forging; AM for components and repair a priority
 - `ornl_tm_2025_3953`: [ORNL/TM-2025/3953](https://www.osti.gov/biblio/2588255). Oak Ridge National Laboratory (OSTI 2588255), 2025. *Used for:* as many as about 600 rabbits a year may be used in HFIR, most machined and welded aluminum (via fission_anchors)
 - `ornl_tm_2026_4722`: [ORNL/TM-2026/4722](https://www.osti.gov/biblio/3413706). Oak Ridge National Laboratory (OSTI 3413706), 2026. *Used for:* five printed 316H liners sent to INL for molten-salt tests in ATR, FY2026 (via fission_anchors)
-- `pasadena_2024`: [Agenda report: increase the purchase order with General Electric Company to repair Glenarm Turbine 5 (item 6)](https://ww2.cityofpasadena.net/2024%20Agendas/Jun_03_24/AR%206.pdf). City of Pasadena Water and Power Department, 2024-06-03. *Used for:* Glenarm GT-5 is a GE LM6000 PG; GE's revised repair quote put a new set of fuel nozzles at $481,500
+- `pasadena_2024`: [Agenda report: increase the purchase order with General Electric Company to repair Glenarm Turbine 5 (item 6)](https://ww2.cityofpasadena.net/2024%20Agendas/Jun_03_24/AR%206.pdf). City of Pasadena Water and Power Department, 2024-06-03. *Used for:* Glenarm GT-5 is a GE LM6000 PG; GE's revised repair quote put a new set of fuel nozzles at $481,500 and listed $114,736 for the stage-one nozzle assembly (E2 cross-check)
 - `pasadena_2025`: [Agenda report: contract with OEM Parts Network to furnish and deliver fuel nozzles for the gas turbine at the Glenarm Power Plant (item 6)](https://ww2.cityofpasadena.net/2025%20Agendas/Dec_15_25/AR%206.pdf). City of Pasadena Water and Power Department, 2025-12-15. *Used for:* a set of fuel nozzles for Glenarm GT-3 (model not stated): single responsive bid $486,427 of five, 'in line with current industry pricing'
 - `peel2022`: [A new design process intervention to promote efficient, evidenced, and safe development of patient-specific implants (thesis)](https://doi.org/10.25401/cardiffmet.10099418.v1). Peel, Cardiff Metropolitan University, 2022. *Used for:* PSI lead times: DePuy Synthes about 15 days, Stryker 14 working days, KLS Martin 12-22 days; 7 working days best case (via edison_i3)
 - `peralta2016`: [Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5)](https://doi.org/10.1186/s40192-016-0052-5). Honeywell Aerospace et al., DARPA Open Manufacturing, 2016. *Used for:* the faster-qualification cuts: 40 % of qualification time and 20 % of its cost (same as PR 591)

@@ -297,7 +297,8 @@ SOURCES = {
     "pasadena_2024": dict(title="Agenda report: increase the purchase order with General Electric Company to repair Glenarm Turbine 5 (item 6)",
                           org="City of Pasadena Water and Power Department", date="2024-06-03",
                           url="https://ww2.cityofpasadena.net/2024%20Agendas/Jun_03_24/AR%206.pdf",
-                          used_for="Glenarm GT-5 is a GE LM6000 PG; GE's revised repair quote put a new set of fuel nozzles at $481,500"),
+                          used_for="Glenarm GT-5 is a GE LM6000 PG; GE's revised repair quote put a new set of fuel nozzles at $481,500 "
+                                   "and listed $114,736 for the stage-one nozzle assembly (E2 cross-check)"),
     "pasadena_2025": dict(title="Agenda report: contract with OEM Parts Network to furnish and deliver fuel nozzles for the gas turbine at the "
                                 "Glenarm Power Plant (item 6)", org="City of Pasadena Water and Power Department", date="2025-12-15",
                           url="https://ww2.cityofpasadena.net/2025%20Agendas/Dec_15_25/AR%206.pdf",
@@ -590,13 +591,18 @@ def e2_rows():
                          "Intermountain Power Agency (Mitsubishi Power units)",
           unit_counted="new row-1 segments bought a year for hot-gas-path replacements through the OEM",
           price_am=(45000, 80000, 125000), price_conv=(45000, 80000, 125000),
-          evidence="fleet primary (GE claim); inspection and replacement rates estimates", status="estimate", sources="gev_ar2025;gev_7f;power_eng_nozzles;edison_e2",
+          evidence="fleet primary (GE claim); inspection and replacement rates estimates", status="estimate",
+          sources="gev_ar2025;gev_7f;power_eng_nozzles;edison_e2;pasadena_2024",
           method="est.: replacement sets 450 / 700 / 1,250 a year x 65 % through the OEM x 22 / 26 / 32 segments. Sets: about 8,000 "
                  "heavy-duty units worldwide x about 5,500 h a year / a hot-gas-path interval of about 25,000 h = about 1,760 "
                  "inspections a year (edison_e2; range 1,500-2,500), of which 30-50 % of row-1 segments are replaced with new castings "
                  "rather than repaired (edison_e2, from trade press and EPRI papers; new segments cost about ten times a repair): "
                  "1,500 x 0.30 = 450, 1,760 x 0.40 = 700, 2,500 x 0.50 = 1,250 set-equivalents. Price est.: $1-3M a set at OEM spare "
-                 "prices / 22-24 segments = $45K-125K"),
+                 "prices / 22-24 segments = $45K-125K",
+          notes="Cross-check, not used: the only public row-1 line item found is for an aeroderivative. GE's 2024 repair quote for "
+                "Pasadena's LM6000 PG lists $114,736 for the stage-one (high-pressure turbine) nozzle assembly and $432,726 for stage "
+                "two (pasadena_2024). The quote does not say how many segments were new, and that nozzle is much smaller than an "
+                "SGT-800 or F-class row 1."),
         r("E2-cooled-vane", "aftermarket upgraders and independent service providers", "end buyer and maker (PMA replacement and upgrade sets)", 1,
           "market family", E2_AFTER,
           example_buyers="PSM (Hanwha; printed GTOP7 row-1 vanes), EthosEnergy, Sulzer, MTU Maintenance, Chromalloy, Allied Power Group; "
