@@ -41,7 +41,8 @@ and which commit fixed it.*
   no gate day moved, and no rank moved here.
 - **C2 was wrong by a factor:** the rebuilt vane's chord is about three times the SGT-800 vane 1's, not twice; the
   115 mm chord the first round called the SGT-800's was the energy thread's earlier model of PSM's own vane. Thread 1
-  caught it, and kept the SGT-800's full-size slice, which still fits FT-1.
+  caught it, and noted that the SGT-800's own full-size slice would still fit FT-1; only PSM's vane needs the
+  trailing-edge coupon.
 - **Two checks are open.** The twin still reads thread 3 at `2b3bc42` (C7), and thread 3's later rows now feed the
   twin's gate days: E2's first article runs a CT that thread 3 now prices ten times higher at the low case. And thread
   1's mid price for a printed bottom nozzle is below thread 3's cost of printing one (C9, new).
