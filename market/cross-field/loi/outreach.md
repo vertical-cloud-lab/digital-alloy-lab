@@ -15,7 +15,7 @@ call: each letter says the signer has read it.*
 | [1. Gas-turbine and burner makers](#1-gas-turbine-and-burner-makers) | Siemens Energy, Mitsubishi Power, GE Vernova, Solar Turbines | E1 |
 | [2. Plant owners and hydrogen projects](#2-plant-owners-and-hydrogen-projects) | IPA, ACES Delta, Xcel Energy, PacifiCorp, Vistra | E1, E2 |
 | [3. Hot-section makers, upgraders and alloy makers](#3-hot-section-makers-upgraders-and-alloy-makers) | PSM | E2 |
-| [4. Spine device makers](#4-spine-device-makers) | the 12 cage makers and printers | I1 |
+| [4. Spine device makers](#4-spine-device-makers) | the 13 cage makers and printers | I1 |
 | [5. Patient-specific implant makers](#5-patient-specific-implant-makers) | every I3 row but KLS Martin | I3 |
 | [6. Fuel vendors and nuclear utilities](#6-fuel-vendors-and-nuclear-utilities) | APS, Framatome, Southern Nuclear, TVA | N1 |
 | [7. Test reactors, user facilities and reactor developers](#7-test-reactors-user-facilities-and-reactor-developers) | INL, NSUF, MIT's reactor, Kairos Power | N2 |
