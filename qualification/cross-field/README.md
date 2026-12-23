@@ -568,8 +568,9 @@ equivalence set on the new machine and shorter confirmatory rupture tests. That 
     alloys.
 - **Irradiation:** two printed capsules came through a month-long HFIR irradiation intact
   ([ORNL, July 2025](https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing)). The AMMT
-  roadmap counts the capsule as having completed HFIR's insertion-qualification sequence as a safety-critical pressure
-  boundary ([AMMT roadmap 2025](https://doi.org/10.2172/3001694)).
+  roadmap says the capsule was "designed, printed, and qualified for insertion into HFIR" and calls it "the first
+  additively manufactured component to function as a safety critical pressure-boundary component within HFIR"
+  ([AMMT roadmap 2025](https://doi.org/10.2172/3001694), p. 49).
 
 **Rules and standards.**
 - **The reactor's experiment safety basis.** For HFIR, every capsule goes through the reactor's routine review: its
