@@ -705,7 +705,11 @@ T_ROD_IN = 18.0                     # how far the rod goes into the pod's socket
 T_GRIP = 25.0                       # the clamp's center from the rod's far end
 T_CAM_DIST = 200.0                  # lid window's center to the lens front, along the line to the melt
 T_AIM_ABOVE = 20.0                  # aim at the furnace axis, this far above the crucible datum (the melt's surface)
-T_BOX_XY = (45.0, 230.0)            # the Pi + screen box's back on the cabinet top, beside the dock
+T_BOX_XY = (45.0, 230.0)            # the 2.8 in layout's box: its back on the cabinet top, beside the dock
+# The screen (23 Dec): the 5 in Touch Display 2 with the Pi 5 on its back, standing at the cabinet's front edge just right
+# of the dock, landscape, its face toward the operator, so Raspberry Pi's own 500 mm camera cable reaches (cable.py
+# places it and routes the cable). "2in8" puts back the 22 Dec layout: the 2.8 in box at T_BOX_XY.
+T_SCREEN = "5in"
 CM3_LENS = 10.5                     # Camera Module 3 (standard): lens front ahead of the board's front face
 T_SOCK_Z = -5.0                     # the rod socket's axis, in the pod's frame (board front face at z = 0)
 # The Camera Module 3 is turned over in its pod (23 Dec), so its connector, on the board's bottom edge, faces the rod:
@@ -827,7 +831,7 @@ def top_unit(g: dict | None = None) -> list[Piece]:
         Piece("base_arms", "top", arms.val(), "bought", ALU, "its two arms and locking knob", "arm"),
         Piece("base_clamp", "top", clamp.val(), "bought", ALU, "its 3/8 in stem clamp", "arm"),
         Piece("rod", "top", rod.val(), "bought", STEEL, "3/8 in steel rod, 10 in", "arm"),
-    ] + top_pod(g) + top_display(g)
+    ] + top_pod(g) + (top_display(g) if T_SCREEN == "2in8" else [])
     return P
 
 
@@ -948,7 +952,12 @@ def all_pieces(with_context=True) -> list[Piece]:
     g = top_geometry()
     P = front_unit_dual() + door_unit() + top_unit(g)
     import cable                                # the top unit's camera cable, along its route (cable.py)
-    P.append(cable.cable_piece(g))
+    if T_SCREEN == "5in":
+        P += cable.screen_pieces(g)             # the Touch Display 2 and the Pi at the cabinet's front edge
+        for p in top_display(g):                # the 2.8 in box, kept as a fallback: its print files, not in the unit
+            p.unit = "top28"
+            P.append(p)
+        P.append(cable.cable_piece(g))          # (the 2.8 in layout's 1 m cable is not drawn)
     if with_context:
         P += front_context() + door_context()
     return P
@@ -1045,7 +1054,7 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
             continue
         path = OUT / ("one-camera" if p.unit == "front1" else "stl") / f"{p.name}.stl"
         ps = print_shape(p)
-        if p.unit in units or (p.unit == "front1" and "front" in units):
+        if p.unit in units or (p.unit == "front1" and "front" in units) or (p.unit == "top28" and "top" in units):
             cq.exporters.export(cq.Workplane().add(ps), str(path), tolerance=0.05, angularTolerance=0.15)
         bb = ps.BoundingBox()
         vol = ps.Volume() / 1000.0
@@ -1057,7 +1066,7 @@ def export(P: list[Piece], units=("front", "door", "top")) -> dict:
 
 
 ONE_PART = {"magnetic_base", "base_arms", "base_clamp"}
-CABLE_TOUCHES = {"cm3_top", "top_camera_pod", "top_pod_lid", "rod"}   # where the camera cable touches by design
+CABLE_TOUCHES = {"cm3_top", "top_camera_pod", "top_pod_lid", "rod", "pi5_top"}   # the camera cable's contacts by design
 
 
 def clearances(P: list[Piece]) -> dict:
@@ -1085,7 +1094,9 @@ def clearances(P: list[Piece]) -> dict:
                     rec = dict(unit=u, a=a.name, b=b.name, overlap_mm3=round(v, 2))
                     if "camera_cable" in (a.name, b.name) and {a.name, b.name} & CABLE_TOUCHES:
                         rec["by_design"] = ("the cable is drawn as a 3 mm bar along its center line: it plugs into the "
-                                            "camera, goes out through the pod lid's 2 mm slot and lies on the rod")
+                                            "camera and the Pi (whose Active Cooler is drawn as a block reaching over "
+                                            "its camera port), goes out through the pod lid's 2 mm slot and lies on "
+                                            "the rod")
                     out.append(rec)
     return {"overlaps": [o for o in out if o["overlap_mm3"] > 0.5 and "by_design" not in o],
             "by_design": [o for o in out if "by_design" in o], "pairs_checked": len(out)}

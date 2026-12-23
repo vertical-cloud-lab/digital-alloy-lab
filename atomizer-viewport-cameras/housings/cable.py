@@ -177,6 +177,39 @@ def budget(stretches, slack: float = AIM_SLACK) -> dict:
 
 CABLE_COL = (0.86, 0.55, 0.18)      # the flat cable's amber
 
+# the Pi on the display's back, in the portrait frame: housings.pi5()'s x (its USB-C end to its USB and Ethernet end)
+# up the portrait, its y (from the HDMI edge) to the right, its parts (+z) away from the glass; its board's USB-C end
+# 3.5 mm below the lower stand-offs (the Pi 5's holes are 3.5 mm in from that end, 58 mm apart)
+PI_IN_PORTRAIT = np.array([[0.0, 1, 0, 0], [1, 0, 0, TD2_HOLE_Y0 - 3.5 + 42.5], [0, 0, -1, -TD2_PI_Z], [0, 0, 0, 1]])
+
+
+def td2() -> "H.cq.Workplane":
+    """Touch Display 2, 5 in, in its portrait frame (the drawing on page 4 of the brief): the 0.7 mm cover glass,
+    91.46 x 143.4 with 5 mm corners; the panel and its steel back, 72.96 x 122.74, 12.8 mm up from the glass's bottom
+    edge, 6.4 mm deep (14.92 - 8.5); the four stand-offs to 14.92 behind the glass."""
+    d = H.rbox(0, 0, TD2_W, TD2_H, -0.7, 0.0, 5.0)
+    y0 = -TD2_H / 2 + 12.8
+    d = d.union(H.box(-72.96 / 2, 72.96 / 2, y0, y0 + 122.74, -6.42, -0.7))
+    for x in (-24.5, 24.5):
+        for y in (TD2_HOLE_Y0, TD2_HOLE_Y0 + 58.0):
+            d = d.union(H.cyl(5.0, -TD2_PI_Z, -6.4, x, y))
+    return d
+
+
+def screen_pieces(g: dict | None = None, orient: str = "landscape") -> list:
+    """The Touch Display 2 and the Pi 5 on its back, at the cabinet's front edge beside the dock (display_frame), in
+    the top unit's frame. The printed box round them is the 5 in box's (its own request); this places what it holds."""
+    g = g or H.top_geometry()
+    A = np.eye(4)
+    A[:3, :3] = display_axes(orient)
+    m = display_frame(orient) @ A
+    m[:3, 3] -= g["base"]
+    return [H.Piece("touch_display_5in", "top", H.moved(td2().val(), m), "bought", H.BLACK,
+                    f"Raspberry Pi Touch Display 2, 5 in, {orient}, its face toward the operator", "box"),
+            H.Piece("pi5_top", "top", H.moved(H.pi5().val(), m @ PI_IN_PORTRAIT), "bought", H.PCB,
+                    "Pi 5 + Active Cooler on the display's back (camera in CAM/DISP 0, the display in CAM/DISP 1)",
+                    "box")]
+
 
 def cable_piece(g: dict | None = None, frame: np.ndarray | None = None, orient: str = "landscape",
                 dia: float = 3.0) -> "H.Piece":
@@ -191,7 +224,7 @@ def cable_piece(g: dict | None = None, frame: np.ndarray | None = None, orient: 
         seg = H._seg(a, b, dia).union(H._ball(b, dia))
         bar = seg if bar is None else bar.union(seg)
     return H.Piece("camera_cable", "top", bar.val(), "bought", CABLE_COL,
-                   "Raspberry Pi Camera Cable Standard - Mini, 500 mm", "cable")
+                   "Raspberry Pi Camera Cable Standard - Mini, 500 mm (drawn as its center line)", "cable")
 
 
 def report(g=None) -> dict:

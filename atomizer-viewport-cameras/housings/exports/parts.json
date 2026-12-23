@@ -10,7 +10,7 @@
   },
   "top": {
    "step": "exports/top_unit.step",
-   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + top_display_box + top_display_bezel + pi5_top + display_2in8_dsi"
+   "holds": "top_dock + dock_magnets + magnetic_base + base_arms + base_clamp + rod + top_camera_pod + top_pod_lid + cm3_top + touch_display_5in + pi5_top + camera_cable"
   }
  },
  "print_files": [
@@ -198,7 +198,7 @@
    "note": "the HQ Camera's tilting cradle: print as drawn, the ring and the tube's underside on the bed, the sector plate standing up; no supports",
    "bbox_mm": [
     74.7,
-    44.7,
+    44.6,
     33.5
    ],
    "volume_cm3": 8.2,
@@ -285,7 +285,7 @@
    "name": "top_pod_lid",
    "unit": "top",
    "material": "ASA",
-   "note": "closes the pod; slot for the ribbon",
+   "note": "closes the pod; slot for the ribbon at the rod's end",
    "bbox_mm": [
     31.6,
     31.6,
@@ -298,7 +298,7 @@
   },
   {
    "name": "top_display_box",
-   "unit": "top",
+   "unit": "top28",
    "material": "PETG",
    "note": "holds the Pi 5; stands on the cabinet top on a foot with 4 magnets; print on its back",
    "bbox_mm": [
@@ -313,7 +313,7 @@
   },
   {
    "name": "top_display_bezel",
-   "unit": "top",
+   "unit": "top28",
    "material": "PETG",
    "note": "holds the 2.8 in display; print face down",
    "bbox_mm": [
@@ -405,18 +405,18 @@
   ],
   "rod0": [
    0.0,
-   -151.2,
-   1667.5
+   -146.6,
+   1669.3
   ],
   "rod1": [
    0.0,
-   84.9,
-   1761.2
+   89.5,
+   1763.0
   ],
   "grip": [
    0.0,
-   61.6,
-   1752.0
+   66.3,
+   1753.8
   ],
   "j0": [
    -90.0,
@@ -424,14 +424,14 @@
    1670.4
   ],
   "knee": [
-   -61.0,
-   149.3,
-   1785.3
+   -62.4,
+   153.1,
+   1787.1
   ],
   "j2": [
    0.0,
-   53.5,
-   1772.4
+   58.2,
+   1774.3
   ],
   "base": [
    -90.0,
@@ -443,8 +443,8 @@
    195.0,
    1603.4
   ],
-  "reach": 196.27,
-  "knee_bend": 71.26,
+  "reach": 193.93,
+  "knee_bend": 73.15,
   "off_normal": 23.35,
   "below_level": 68.35,
   "facet": 45.0,
@@ -551,9 +551,44 @@
     "b": "led_ring",
     "overlap_mm3": 482.18,
     "by_design": "the TPU sleeve is 0.2 mm a side bigger than the ring's hole, so it grips"
+   },
+   {
+    "unit": "top",
+    "a": "rod",
+    "b": "camera_cable",
+    "overlap_mm3": 33.98,
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+   },
+   {
+    "unit": "top",
+    "a": "top_camera_pod",
+    "b": "camera_cable",
+    "overlap_mm3": 3.89,
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+   },
+   {
+    "unit": "top",
+    "a": "top_pod_lid",
+    "b": "camera_cable",
+    "overlap_mm3": 9.09,
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+   },
+   {
+    "unit": "top",
+    "a": "cm3_top",
+    "b": "camera_cable",
+    "overlap_mm3": 3.38,
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
+   },
+   {
+    "unit": "top",
+    "a": "pi5_top",
+    "b": "camera_cable",
+    "overlap_mm3": 85.48,
+    "by_design": "the cable is drawn as a 3 mm bar along its center line: it plugs into the camera and the Pi (whose Active Cooler is drawn as a block reaching over its camera port), goes out through the pod lid's 2 mm slot and lies on the rod"
    }
   ],
-  "pairs_checked": 90,
+  "pairs_checked": 95,
   "front_tilt_sweep": {
    "-15.0": {
     "gap_mm": 2.09,
@@ -662,13 +697,13 @@
    "0": {
     "gap_mm": 146.2,
     "nearest": "top_dock",
-    "arm_gap_mm": 174.9,
+    "arm_gap_mm": 174.5,
     "arm_nearest": "top_camera_pod"
    },
    "15": {
     "gap_mm": 117.8,
     "nearest": "top_dock",
-    "arm_gap_mm": 138.3,
+    "arm_gap_mm": 137.2,
     "arm_nearest": "top_camera_pod"
    },
    "30": {
@@ -698,7 +733,7 @@
    "90": {
     "gap_mm": 49.4,
     "nearest": "top_dock",
-    "arm_gap_mm": 126.3,
+    "arm_gap_mm": 126.4,
     "arm_nearest": "base_arms"
    },
    "105": {
