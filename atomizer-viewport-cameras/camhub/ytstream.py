@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """One YouTube stream: a camera's shared frames -> face blur, timestamp -> ffmpeg (libx264) -> RTMP -> YouTube.
 
-camhub.py starts one of these per stream and restarts it if it exits. It reads the camera's newest full-size frame
+camhub.py starts one of these for all the streams, a thread each, and restarts it if it exits. It reads the camera's newest full-size frame
 through frameshare.py like any other program on the Pi, so nothing it does (the Lambda, the network, ffmpeg) can
 hold the camera or the screen up.
 
@@ -14,7 +14,7 @@ Settings: the [youtube] table and its [[youtube.stream]] entries in camhub's TOM
 creates a broadcast titled "<title> stream <cam_name>, <time>" and its "end" ends every live broadcast whose title
 contains <title>, so no stream's title may appear inside another's.
 
-    ytstream.py --settings front.toml --camera hq                  # run by camhub.py
+    ytstream.py --settings front.toml --camera hq --camera wide    # run by camhub.py: a thread per stream
     ytstream.py --settings front.toml --camera hq --preview a.jpg  # one frame as it would be sent; no Lambda
 """
 import argparse
@@ -24,6 +24,7 @@ import re
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -49,7 +50,7 @@ DEFAULTS = {
     "yunet_model": str(HERE / "face_detection_yunet_2023mar.onnx"), "yunet_width": 960, "yunet_threshold": 0.5,
     "face_box_margin": 0.6, "face_hold_frames": 8,
     "mask_rects": [], "strict_rects": [], "strict_thresholds": {},
-    "cv_threads": 2, "snapshot_sec": 30, "broadcast_reuse_sec": 600,
+    "cv_threads": 2, "cpus": [], "snapshot_sec": 30, "broadcast_reuse_sec": 600,
 }
 
 
@@ -426,21 +427,9 @@ def stream_once(state, view, blur, reader):
             enc.kill()
 
 
-def main():
-    global S
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--settings", required=True)
-    ap.add_argument("--camera", required=True, help="the camera's name in the settings, which is its feed's name")
-    ap.add_argument("--preview", metavar="JPG", help="save one frame as it would be sent and exit; no Lambda")
-    args = ap.parse_args()
-    S = Settings(args.settings, args.camera)
-    try:  # the screen comes first: the kernel kills a stream before the camera program, and it yields the CPU
-        with open("/proc/self/oom_score_adj", "w") as f:
-            f.write("500")
-        os.nice(10)
-    except OSError:
-        pass
-    cv2.setNumThreads(S.cv_threads)
+def run_stream(settings_path, camera, preview=None):
+    """One stream, in its own thread: its settings are this thread's S."""
+    _local.s = Settings(settings_path, camera)
     reader = frameshare.Reader(S.cam)
     yuv = wait_for_frames(reader)
     w, h = reader.meta["width"], reader.meta["height"]
@@ -449,33 +438,98 @@ def main():
     log(f"{S.title!r}: {S.resolution} {view.out[0]}x{view.out[1]} at {S.fps} fps from the shared {w}x{h} frames, "
         f"picture {view.picture[0]}x{view.picture[1]}, face detection: {blur.describe()}, "
         f"{len(S.mask_rects)} fixed masks, {S.privacy}")
-    if args.preview:
+    if preview:
         frame, faces = render(yuv, view, blur)
-        cv2.imwrite(args.preview, frame)
-        log(f"Saved {args.preview}: {faces} face boxes")
-        return 0
+        cv2.imwrite(preview, frame)
+        log(f"Saved {preview}: {faces} face boxes")
+        return
     if not S.lambda_url:
         raise SystemExit("youtube.lambda_url isn't set")
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
-    state = create_broadcast()
-    quick = 0
+    delay = 30
     while True:
-        log("Starting stream")
-        t = time.monotonic()
-        stream_once(state, view, blur, reader)
-        if state["reused"]:
-            # A broadcast gone back to that keeps failing within a minute was probably ended (in YouTube Studio,
-            # say): forget it, and exit so that camhub starts over with a new one.
-            quick = quick + 1 if time.monotonic() - t < 60 else 0
-            if quick >= 3:
-                S.state_path.unlink(missing_ok=True)
-                raise SystemExit("The broadcast gone back to failed 3 times within a minute; exiting to start anew")
-            if time.monotonic() - t >= 60:
-                state["reused"] = False
-        log("Stream ended; retrying in 5 s")
-        time.sleep(5)
+        try:
+            state = create_broadcast()
+        except RuntimeError as e:  # the Lambda or the network: try again later; the other streams carry on
+            log(f"Could not start the broadcast ({e}); trying again in {delay} s")
+            time.sleep(delay)
+            delay = min(300, delay * 2)
+            continue
+        quick = 0
+        while True:
+            log("Starting stream")
+            t = time.monotonic()
+            stream_once(state, view, blur, reader)
+            if state["reused"]:
+                # A broadcast gone back to that keeps failing within a minute was probably ended (in YouTube
+                # Studio, say): forget it and start a new one.
+                quick = quick + 1 if time.monotonic() - t < 60 else 0
+                if quick >= 3:
+                    S.state_path.unlink(missing_ok=True)
+                    log("The broadcast gone back to failed 3 times within a minute; starting a new one")
+                    break
+                if time.monotonic() - t >= 60:
+                    state["reused"] = False
+            log("Stream ended; retrying in 5 s")
+            time.sleep(5)
 
 
-S = None
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--settings", required=True)
+    ap.add_argument("--camera", required=True, action="append",
+                    help="a camera's name in the settings (its feed's name); repeat it for several streams")
+    ap.add_argument("--preview", metavar="JPG", help="save one frame as it would be sent and exit; no Lambda")
+    args = ap.parse_args()
+    _local.s = Settings(args.settings, args.camera[0])
+    try:  # the screen comes first: the kernel kills the streams before the camera program, and they yield the CPU
+        with open("/proc/self/oom_score_adj", "w") as f:
+            f.write("500")
+        os.nice(10)
+        if S.cpus:  # the cores the streams may use (ffmpeg inherits them), so the screen keeps the others
+            os.sched_setaffinity(0, set(S.cpus))
+    except OSError:
+        pass
+    cv2.setNumThreads(S.cv_threads)
+    if args.preview:
+        run_stream(args.settings, args.camera[0], args.preview)
+        return 0
+    # One process, one thread per stream: a second Python with OpenCV and two more face models would cost the
+    # 1 GB Pi about 100 MB. OpenCV lets go of the GIL while it works, so the streams still run side by side.
+    failed = []
+
+    def guard(camera):
+        try:
+            run_stream(args.settings, camera)
+        except BaseException as e:  # a stream that can't run at all (a face model missing): end the process
+            failed.append(f"{camera}: {e}")
+            os.kill(os.getpid(), signal.SIGTERM)
+
+    stop = threading.Event()
+
+    def on_term(*_):  # systemd and camhub may both send SIGTERM: act on the first
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        stop.set()
+
+    signal.signal(signal.SIGTERM, on_term)
+    threads = [threading.Thread(target=guard, args=(c,), name=c, daemon=True) for c in args.camera]
+    for t in threads:
+        t.start()
+    while not stop.is_set() and any(t.is_alive() for t in threads):
+        stop.wait(1)
+    if failed:
+        print("; ".join(failed), flush=True)
+    # Exit at once, threads and all: each ffmpeg sees its input close and ends its stream cleanly.
+    os._exit(1 if failed or not stop.is_set() else 0)
+
+
+class _Proxy:
+    """S.<setting> is the calling thread's stream's setting."""
+
+    def __getattr__(self, name):
+        return getattr(_local.s, name)
+
+
+_local = threading.local()
+S = _Proxy()
 if __name__ == "__main__":
     sys.exit(main())

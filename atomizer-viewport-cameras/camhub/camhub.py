@@ -7,8 +7,8 @@ Each camera runs once, in one picamera2 instance with two outputs from the ISP:
 - main, the full field of view at full size (HQ 2028 x 1520, Module 3 2304 x 1296): shared with any program on the Pi
   through frameshare.py, copied only while someone reads it. Vision code reads the newest frame from there, and so
   does each YouTube stream.
-Each YouTube stream (ytstream.py: face blurring, timestamp, ffmpeg, the lab's streaming Lambda) runs as a child
-process that this program starts and restarts. It reads frames like any other program, so a stream, the network or
+The YouTube streams (ytstream.py: face blurring, timestamp, ffmpeg, the lab's streaming Lambda) run in a child
+process that this program starts and restarts, a thread per stream. It reads frames like any other program, so a stream, the network or
 YouTube failing can never stop the cameras or the screen.
 
 Settings (cameras, screen, streams) are in a TOML file; see front.toml. On the Pi, kiosk.sh runs this as a system
@@ -47,7 +47,7 @@ def log(msg):
 def load_settings(path):
     with open(path, "rb") as f:
         s = tomllib.load(f)
-    screen = {"rotate": 0, "labels": True, **s.get("screen", {})}
+    screen = {"rotate": 0, "labels": True, "cpus": [], **s.get("screen", {})}
     if screen["rotate"] not in (0, 90, 180, 270):
         raise SystemExit(f"screen.rotate {screen['rotate']!r}: use 0, 90, 180 or 270")
     cams = []
@@ -245,14 +245,15 @@ def resolve_cameras(cams, infos):
 
 # ---------------------------------------------------------------- YouTube streams: child processes
 class Child:
-    """A stream worker (ytstream.py): started, and restarted with a growing delay if it exits."""
+    """The stream worker (ytstream.py, a thread per stream): started, and restarted with a growing delay if it exits."""
 
-    def __init__(self, settings, stream):
-        self.name = stream.get("title", stream["camera"])
+    def __init__(self, settings, cameras):
+        self.name = "streams " + ", ".join(cameras)
         venv = os.path.join(HERE, "venv", "bin", "python")
         py = venv if os.path.exists(venv) else sys.executable
-        self.cmd = [py, "-u", os.path.join(HERE, "ytstream.py"), "--settings", settings["path"],
-                    "--camera", stream["camera"]]
+        self.cmd = [py, "-u", os.path.join(HERE, "ytstream.py"), "--settings", settings["path"]]
+        for c in cameras:
+            self.cmd += ["--camera", c]
         self.proc, self.next_start, self.delay, self.started = None, 0.0, 10.0, 0.0
         self.restarts = 0
 
@@ -368,6 +369,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     settings = load_settings(args.settings)
     screen = settings["screen"]
+    if screen["cpus"]:  # keep the cameras and the screen on their own cores, away from the face detectors
+        os.sched_setaffinity(0, set(screen["cpus"]))
     xdg = os.environ.get("XDG_RUNTIME_DIR")
     if xdg and not os.path.isdir(xdg):  # the service's runtime folder is shared (0755); Qt wants its own (0700)
         os.makedirs(xdg, mode=0o700, exist_ok=True)
@@ -410,8 +413,9 @@ def main(argv=None):
     children = []
     if not args.no_streams and settings["youtube"]["stream"]:
         if settings["youtube"]["lambda_url"]:
-            children = [Child(settings, st) for st in settings["youtube"]["stream"]
-                        if any(c.name == st["camera"] and c.pub for c in cameras)]
+            live = [st["camera"] for st in settings["youtube"]["stream"]
+                    if any(c.name == st["camera"] and c.pub for c in cameras)]
+            children = [Child(settings, live)] if live else []
         else:
             log("youtube.lambda_url isn't set: no streams")
 

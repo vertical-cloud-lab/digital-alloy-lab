@@ -5,6 +5,7 @@
 [screen]
 rotate = 0      # degrees clockwise: 90 or 270 for a panel mounted on its side
 labels = true   # each tile's label, top left
+cpus = [0, 1]   # the cores the cameras and the screen run on; the streams' face detectors get the others
 
 # One [[camera]] per camera, in screen order (left to right, or top to bottom on a portrait screen).
 [[camera]]
@@ -26,10 +27,10 @@ mode = "2304:1296"
 privacy = "unlisted"   # private, unlisted or public
 resolution = "720p"
 # Two face detectors check every frame sent: about 0.36 s of CPU per HQ frame and 0.27 s per wide one on a Pi 5.
-# At 5 fps the CPU ran out and the screen fell to 18 fps; at 2 fps, one core per stream, the screen keeps its 30.
-# Lower the streams' frame rate or size before the screen's.
-fps = 2
+# At 5 fps the CPU ran out and the screen fell to 18 fps. Lower the streams' frame rate or size before the screen's.
+fps = 1
 cv_threads = 1
+cpus = [2, 3]          # one core per stream, apart from the screen's (screen.cpus)
 bitrate = "1000k"
 
 # One [[youtube.stream]] per camera to stream. The Lambda titles a broadcast "<title> stream <cam_name>, <time>",
