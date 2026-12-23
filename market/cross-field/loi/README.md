@@ -162,10 +162,14 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     ([HDE supplements](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfhde/hde.cfm?id=H200001S006)). A
     regional printer could offer it a nearby second source.
 - **E1: the region's hydrogen plant is real, but its burners come from the turbine maker.** IPP Renewed's two
-  M501JAC units were delivered in 2023 for a start on a 30 % hydrogen blend. Sources disagree on the 100 % date: 2045
-  according to Mitsubishi Power and POWER Engineering, 2035 according to a January 2026 trade article. Regional
-  research partners exist: the University of Utah's flashback modeling and the Colorado School of Mines. NIST in
-  Boulder runs hydrogen fatigue tests (role only).
+  M501JAC units were delivered in 2023 and began commercial operation in 2025, built for a start on a 30 % hydrogen
+  blend. The project's spokesperson said Mitsubishi says they could burn 100 % hydrogen once their fuel nozzles are
+  replaced
+  ([Industrial Info, January 2026](https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263)),
+  which is the burner-tip change this part stands for. Sources disagree on the 100 % date: 2045 according to
+  Mitsubishi Power and POWER Engineering, 2035 according to a January 2026 trade article. Regional research
+  partners exist: the University of Utah's flashback modeling and the Colorado School of Mines. NIST in Boulder
+  runs hydrogen fatigue tests (role only).
 - **N1: Palo Verde loads about 204 bottom nozzles a year (190 to 220, thread 1).** Westinghouse supplies its fuel,
   and Framatome is licensed as a second source. No source tied Palo Verde to debris failures. Utah State's
   Experimental Fluid Dynamics Laboratory is the closest regional flow-test partner, and NovaTech has already tested
@@ -202,7 +206,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 138 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 139 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
@@ -240,6 +244,7 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
   spacer.
 - Does Xcel want more printed hot-section parts, and does PacifiCorp plan any for Lake Side? Both are calls, not
   searches.
-- Did IPP Renewed start hydrogen blending in 2026? No public source was found.
+- Did IPP Renewed start hydrogen blending in 2026? Its units have run since 2025, but in January 2026 the ACES
+  Delta hydrogen plant was still finishing (Industrial Info), and no later source says whether blending began.
 - Which FY2027 CINR deadlines apply to an NSUF-2 proposal for a printed capsule? The FY2026 cycle took letters of
   intent in January and full applications in June, but the FY2027 call was not found.

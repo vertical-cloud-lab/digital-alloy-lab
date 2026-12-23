@@ -129,24 +129,26 @@ targets:
     region: utah
     target_type: plant-owner
     relation_to_part: >-
-      owns the turbines: IPP Renewed's two M501JAC units were delivered in 2023 and were producing power by January
-      2026, with 30 % hydrogen blending planned to begin in Q2 2026 (Turbomachinery, Jan 2026) and a goal of 100 %
-      hydrogen by 2045 (Mitsubishi Power). The hydrogen comes from the ACES Delta electrolyzers and salt caverns
+      owns the turbines: IPP Renewed's two M501JAC units were delivered in 2023 and began commercial operation in
+      2025, and the coal units were mothballed in November 2025 (Industrial Info, Jan 2026). Blending 30 % hydrogen
+      was planned to begin in Q2 2026 (Turbomachinery, Jan 2026), with a goal of 100 % hydrogen by 2045 (Mitsubishi
+      Power). The project's spokesperson said Mitsubishi says the units could burn 100 % hydrogen once their fuel
+      nozzles are replaced (Industrial Info). The hydrogen comes from the ACES Delta electrolyzers and salt caverns
       next door. LADWP operates the site (Mitsubishi Power, 2023).
     role_to_approach: IPP Renewed project lead at IPA, with the plant engineering staff of its operating agent (LADWP)
     email_hook: >-
-      IPP Renewed is the first turbine plant in the region with a public path from 30 % to 100 % hydrogen, so
-      burner-tip life is your question too.
+      IPP Renewed's path from 30 % to 100 % hydrogen runs through new fuel nozzles, so burner-tip life at high
+      hydrogen is your question too.
     gain: >-
-      Earlier data on printed burner-tip alloys with more oxidation and creep margin, for the burner hardware each
-      step from 30 % toward 100 % hydrogen will need, from a Utah lab.
+      Earlier data on printed burner-tip alloys with more oxidation and creep margin, for the fuel nozzles each step
+      from 30 % toward 100 % hydrogen will need, from a Utah lab.
     letter_volume_hint: >-
-      Two M501JAC units at Delta (840 MW), on 30 % hydrogen from 2026 toward 100 % by 2045:
-      https://power.mhi.com/regions/amer/references/IPP-Renewed
+      Two M501JAC units at Delta (840 MW), in commercial operation since 2025; 30 % hydrogen planned from 2026,
+      100 % by 2045: https://power.mhi.com/regions/amer/references/IPP-Renewed
     letter_they_provide: >-
-      A statement of need: the blend schedule, how often burner hardware is replaced, and what limits it at higher
-      blends; operating data it can release; an introduction to its turbine maker's combustion group. No purchase
-      language.
+      A statement of need: the blend schedule, how often burner hardware is replaced, what limits it at higher
+      blends, and what the nozzle change for 100 % hydrogen involves; operating data it can release; an
+      introduction to its turbine maker's combustion group. No purchase language.
     likelihood: 3
     likelihood_reason: >-
       Utah, with a public hydrogen goal; but a public agency's letter needs management sign-off, and its burner
@@ -155,15 +157,17 @@ targets:
     value_reason: >-
       Owns the region's only turbines with a hydrogen-blend schedule and sets that schedule; it does not design or
       buy burner tips itself.
-    confidence: partly verified
+    confidence: verified
     sources:
       - https://power.mhi.com/regions/amer/references/IPP-Renewed
       - https://power.mhi.com/case/america_utah
       - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
       - https://www.power-eng.com/gas/gas-turbines/mitsubishi-power-gas-turbines-delivered-to-intermountain-power-project-in-utah/
+      - https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263
     notes: >-
       The 100 % date differs between sources: Mitsubishi Power's case page and the University of Utah (2025) give
-      2045, the January 2026 Turbomachinery article 2035. Whether blending began in Q2 2026 was not found. The same
+      2045, the January 2026 Turbomachinery article 2035. In January 2026 ACES Delta was still in its final steps to
+      commercial operation (Industrial Info); whether blending began in Q2 2026 was not found. The same
       units carry E2's row-1 vanes (see the E2 row). Ask with the University of Utah's flashback group, which already
       cites the plant.
 
@@ -1161,8 +1165,8 @@ targets:
     target_type: plant-owner
     relation_to_part: >-
       owns turbines that use the part: each M501JAC carries cooled first-stage vanes that are replaced or
-      refurbished at hot-gas-path inspections. No public source shows IPA buying vanes itself; they come through
-      the turbine maker.
+      refurbished at hot-gas-path inspections; both units have been in commercial operation since 2025 (Industrial
+      Info, Jan 2026). No public source shows IPA buying vanes itself; they come through the turbine maker.
     role_to_approach: IPP Renewed project lead at IPA, with the operating agent's (LADWP's) plant engineering
     email_hook: >-
       IPP Renewed's turbines will run hotter-burning hydrogen blends for decades, and their first-stage vanes set
@@ -1179,6 +1183,7 @@ targets:
     sources:
       - https://power.mhi.com/regions/amer/references/IPP-Renewed
       - https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission
+      - https://www.industrialinfo.com/news/article/new-energyai-ecosystem-takes-shape-in-utah--352263
     notes: Ask together with the E1 letter, as one statement of need for hydrogen-ready hot-section parts.
 
   - part_id: E2-cooled-vane
