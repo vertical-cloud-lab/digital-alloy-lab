@@ -892,24 +892,27 @@ targets:
     region: intermountain-west
     target_type: spine-device-maker
     relation_to_part: >-
-      sells printed porous cages: the Interwedge lateral cage and the Vertiwedge are additively manufactured
-      Ti-6Al-4V ELI (ASTM F3001), machined after printing, and tested to ASTM F2077, F2267 and F1877.
+      sells printed titanium cages: the Interwedge stand-alone lateral cage's spacer, lateral plate and staple are
+      additively manufactured Ti-6Al-4V ELI (ASTM F3001; K241487, 2024), tested to ASTM F2077, F2267 and F1877. Its
+      Vertiwedge intraosseous system, a partial vertebral body replacement, has components of F3001 or F136
+      titanium (K241468, 2024).
     role_to_approach: Head of product development or engineering
     email_hook: >-
-      Your lateral cages are printed and then machined, so the as-built lattice and the machined faces both have to
-      hold up.
+      Your Interwedge spacer, plate and staple are all printed titanium, so one set of alloy and build data covers
+      the whole construct.
     gain: >-
-      Lattice, alloy and machining-allowance data, and a regional lab for design iterations.
+      Alloy and build data for its printed spacers, plates and staples, and a regional lab for design iterations.
     letter_they_provide: >-
       A letter of intent: the cage sizes and lattice of interest, its test requirements, and a statement that it
       would evaluate printed cages from the lab's process.
     likelihood: 4
     likelihood_reason: Arizona; a young maker with recent printed-cage clearances.
     value: 5
-    value_reason: Owns printed porous titanium cages, the anchor family.
+    value_reason: Owns printed titanium cages, the anchor family.
     confidence: verified
     sources:
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf
+      - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241468.pdf
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261810
       - https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/d9554d51e434476717db1ccb7ba882fe309c0552/reference-parts/medical-implants/foundation-surgical-interwedge-vertiwedge/
     notes: >-
