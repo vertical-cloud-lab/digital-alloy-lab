@@ -1,0 +1,704 @@
+{
+ "data": [
+  {
+   "id": 32801304,
+   "data_storage_id": "634f4094-6306-46a8-a119-3f0e616ffbdf",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:50.458619Z",
+   "data_storage": {
+    "name": "source_key_checks.csv",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "fd35bc52424e",
+    "parent_id": null,
+    "dataset_id": "29e9bad7-45de-42c5-8f61-564d022c9701",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "634f4094-6306-46a8-a119-3f0e616ffbdf",
+    "path": "fd35bc52424e",
+    "created_at": "2026-12-23T02:53:50.407256Z",
+    "modified_at": "2026-12-23T02:53:50.564849Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/source_key_checks.csv",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 11237
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801302,
+   "data_storage_id": "ceae4c07-e2cc-43cd-80a4-c85329409f3d",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:50.136154Z",
+   "data_storage": {
+    "name": "unit_reconciliation.csv",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "f552a68bf1de",
+    "parent_id": null,
+    "dataset_id": "73e00eb9-9a30-422e-97d8-a9f89d9dff33",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "ceae4c07-e2cc-43cd-80a4-c85329409f3d",
+    "path": "f552a68bf1de",
+    "created_at": "2026-12-23T02:53:50.108786Z",
+    "modified_at": "2026-12-23T02:53:50.245836Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/unit_reconciliation.csv",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 679
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801300,
+   "data_storage_id": "bf7bfafd-efb0-4b0c-936a-ebff918d6d01",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:49.803491Z",
+   "data_storage": {
+    "name": "derived_fields.csv",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "2ab56ae36d2e",
+    "parent_id": null,
+    "dataset_id": "7b1f6f01-7365-42a5-b156-727d236690c6",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "bf7bfafd-efb0-4b0c-936a-ebff918d6d01",
+    "path": "2ab56ae36d2e",
+    "created_at": "2026-12-23T02:53:49.761225Z",
+    "modified_at": "2026-12-23T02:53:49.954738Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/derived_fields.csv",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 22999
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801298,
+   "data_storage_id": "176ea6f1-cd04-4202-a070-f3f6589cb808",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:49.400281Z",
+   "data_storage": {
+    "name": "method_text_checks.csv",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "34bd40246079",
+    "parent_id": null,
+    "dataset_id": "96868948-4295-4b17-bfdb-86e32f990dea",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "176ea6f1-cd04-4202-a070-f3f6589cb808",
+    "path": "34bd40246079",
+    "created_at": "2026-12-23T02:53:49.353778Z",
+    "modified_at": "2026-12-23T02:53:49.586211Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/method_text_checks.csv",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 10307
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801295,
+   "data_storage_id": "4602ba27-a51f-4c1b-a39b-198ab6774a95",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:47.450445Z",
+   "data_storage": {
+    "name": "reproduce_audit.py",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "2ebda7246766",
+    "parent_id": null,
+    "dataset_id": "00cf97d4-8f32-4e4f-805c-58bccac4797a",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "4602ba27-a51f-4c1b-a39b-198ab6774a95",
+    "path": "2ebda7246766",
+    "created_at": "2026-12-23T02:53:47.348649Z",
+    "modified_at": "2026-12-23T02:53:49.230275Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/reproduce_audit.py",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 13590
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801292,
+   "data_storage_id": "1325368f-cf74-4ff5-9ce3-fb21d4d91cfc",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:45.272203Z",
+   "data_storage": {
+    "name": "market_uncertainty.png",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "b697f14e5927",
+    "parent_id": null,
+    "dataset_id": "e3ea084a-9cbc-4bfd-a245-edca64f5b9b6",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "1325368f-cf74-4ff5-9ce3-fb21d4d91cfc",
+    "path": "b697f14e5927",
+    "created_at": "2026-12-23T02:53:45.193958Z",
+    "modified_at": "2026-12-23T02:53:47.131098Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/market_uncertainty.png",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 198608
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801290,
+   "data_storage_id": "e37d1ccf-afaf-4ddf-9bc7-59e91d9eb2b6",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:44.801676Z",
+   "data_storage": {
+    "name": "monte_carlo.csv",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "117074d7e414",
+    "parent_id": null,
+    "dataset_id": "2a8b02e9-8ec1-4835-a3a3-900b2a6bcae7",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "e37d1ccf-afaf-4ddf-9bc7-59e91d9eb2b6",
+    "path": "117074d7e414",
+    "created_at": "2026-12-23T02:53:44.774423Z",
+    "modified_at": "2026-12-23T02:53:45.007281Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/monte_carlo.csv",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 967
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801288,
+   "data_storage_id": "8a8f021a-ef39-4907-9c3b-5eafaeb770d6",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:44.454947Z",
+   "data_storage": {
+    "name": "one_at_a_time.csv",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "999eb0700df7",
+    "parent_id": null,
+    "dataset_id": "9b7cbccf-a3e0-48ba-845b-1097e4062383",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "8a8f021a-ef39-4907-9c3b-5eafaeb770d6",
+    "path": "999eb0700df7",
+    "created_at": "2026-12-23T02:53:44.410703Z",
+    "modified_at": "2026-12-23T02:53:44.628648Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/one_at_a_time.csv",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 4791
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801285,
+   "data_storage_id": "98c0a00e-94bd-4ffd-937b-76972c1a59c0",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:42.505650Z",
+   "data_storage": {
+    "name": "audit_tables_and_code.zip",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "6f25a4180f99",
+    "parent_id": null,
+    "dataset_id": "c5ba6958-d717-4e1f-8dbc-665cd05a244a",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "98c0a00e-94bd-4ffd-937b-76972c1a59c0",
+    "path": "6f25a4180f99",
+    "created_at": "2026-12-23T02:53:42.423281Z",
+    "modified_at": "2026-12-23T02:53:44.273114Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/audit_tables_and_code.zip",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 16076
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801283,
+   "data_storage_id": "b1552234-104a-47bb-8973-e3f88d25580e",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:42.136863Z",
+   "data_storage": {
+    "name": "README.txt",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "282847ccdc81",
+    "parent_id": null,
+    "dataset_id": "fd3310a2-89c8-48da-acf5-456e59cdb0f2",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "b1552234-104a-47bb-8973-e3f88d25580e",
+    "path": "282847ccdc81",
+    "created_at": "2026-12-23T02:53:42.097311Z",
+    "modified_at": "2026-12-23T02:53:42.283801Z",
+    "tags": null,
+    "file_path": "/workspace/am_market_audit/README.txt",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 1416
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801280,
+   "data_storage_id": "4e18334e-5294-43e3-8ccd-8b287c3d1d35",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:40.106518Z",
+   "data_storage": {
+    "name": "step013_msg000_img000.png",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "6142fc4758e3",
+    "parent_id": null,
+    "dataset_id": "eb41ca7a-addf-4510-8383-8722da161b4b",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "4e18334e-5294-43e3-8ccd-8b287c3d1d35",
+    "path": "6142fc4758e3",
+    "created_at": "2026-12-23T02:53:40.005482Z",
+    "modified_at": "2026-12-23T02:53:41.917536Z",
+    "tags": null,
+    "file_path": "/workspace/memory/step013_msg000_img000.png",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 78275
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801277,
+   "data_storage_id": "8d9130b0-88ec-41ab-a437-33d8d726a059",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:38.087061Z",
+   "data_storage": {
+    "name": "fe653533-783d-4913-bf4a-a8470f455403_memory_heron_c0_20261223T024947291279.jsonl",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "37b59ee9a8a9",
+    "parent_id": null,
+    "dataset_id": "f8b5b567-0aa2-4b1a-89c8-e24c7f3caa1c",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "8d9130b0-88ec-41ab-a437-33d8d726a059",
+    "path": "37b59ee9a8a9",
+    "created_at": "2026-12-23T02:53:37.975705Z",
+    "modified_at": "2026-12-23T02:53:39.852111Z",
+    "tags": null,
+    "file_path": "/workspace/memory/fe653533-783d-4913-bf4a-a8470f455403_memory_heron_c0_20261223T024947291279.jsonl",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 147667
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801274,
+   "data_storage_id": "79389845-68ce-4d8a-8849-252032e1d227",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:35.810333Z",
+   "data_storage": {
+    "name": "step012_msg000_img000.png",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "bd463de9d515",
+    "parent_id": null,
+    "dataset_id": "cbe40616-b73b-441a-b1d0-e05d83999738",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "79389845-68ce-4d8a-8849-252032e1d227",
+    "path": "bd463de9d515",
+    "created_at": "2026-12-23T02:53:35.733574Z",
+    "modified_at": "2026-12-23T02:53:37.821525Z",
+    "tags": null,
+    "file_path": "/workspace/memory/step012_msg000_img000.png",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 77846
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  },
+  {
+   "id": 32801271,
+   "data_storage_id": "a6ef198d-2dd0-472b-b59e-718a832363bf",
+   "operation": "create",
+   "actor_id": "fe653533-783d-4913-bf4a-a8470f455403",
+   "actor_type": "trajectory",
+   "timestamp": "2026-12-23T02:53:33.510756Z",
+   "data_storage": {
+    "name": "fe653533-783d-4913-bf4a-a8470f455403.ipynb",
+    "description": "",
+    "is_collection": false,
+    "status": "active",
+    "content": null,
+    "embedding": null,
+    "user_id": "[removed]",
+    "group_id": null,
+    "created_by": null,
+    "label": "07a6bef57914",
+    "parent_id": null,
+    "dataset_id": "d281c3fa-2840-4331-a490-93605e65ae42",
+    "project_id": null,
+    "share_status": "private",
+    "short_alias": null,
+    "id": "a6ef198d-2dd0-472b-b59e-718a832363bf",
+    "path": "07a6bef57914",
+    "created_at": "2026-12-23T02:53:33.392467Z",
+    "modified_at": "2026-12-23T02:53:35.590694Z",
+    "tags": null,
+    "file_path": "/workspace/notebooks/fe653533-783d-4913-bf4a-a8470f455403.ipynb",
+    "metadata": {
+     "trajectory_id": "fe653533-783d-4913-bf4a-a8470f455403",
+     "crow_name": "data analysis crow",
+     "job_data": [
+      {
+       "entry_id": "d4896260-1883-488c-8147-3d998dba0f5e",
+       "filename": "part_volumes.csv"
+      },
+      {
+       "entry_id": "7cedb3ca-60eb-4294-9a9c-873f9be3c08c",
+       "filename": "sources.csv"
+      }
+     ],
+     "size": 440754
+    },
+    "trajectory_id": null,
+    "project_name": null,
+    "project_description": null,
+    "is_kosmos_project": null
+   }
+  }
+ ]
+}

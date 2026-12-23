@@ -316,6 +316,10 @@ SOURCES = {
                               org="Luminant (Vistra) to the NRC", date="2023-06-01", url="https://www.nrc.gov/docs/ML2315/ML23152A266.pdf",
                               used_for="Comanche Peak adopts Westinghouse's PAD5 fuel performance model and FSLOCA method, so its fuel is "
                                        "Westinghouse's (inference)"),
+    "pwc_lumbar_2026": dict(title="Worldwide lumbar interbody fusion cages market research", org="PW Consulting (pmarketresearch.com), a trade report",
+                            date="2026-06-10", url="https://pmarketresearch.com/worldwide-lumbar-interbody-fusion-cages-market-research",
+                            used_for="trade estimate (method not public): printed titanium 36.5 % ($1.04B) and PEEK 51.5 % ($1.46B) of worldwide "
+                                     "lumbar cage revenue in 2025"),
     "peralta2016": dict(title="Towards rapid qualification of powder-bed laser additively manufactured parts (Integrating Materials and Manufacturing Innovation 5)",
                         org="Honeywell Aerospace et al., DARPA Open Manufacturing", date="2016", url="https://doi.org/10.1186/s40192-016-0052-5",
                         used_for="the faster-qualification cuts: 40 % of qualification time and 20 % of its cost (same as PR 591)"),
@@ -467,7 +471,7 @@ def i1_rows():
                                      "contract manufacturers (Lincotek, Tecomet, Orchid, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, "
                                      "others); conventional cages are machined PEEK or titanium, or titanium-coated PEEK",
           unit_counted="metal interbody cages implanted a year in the US, any route (printed share est. 40-80 %)",
-          price_am=(2000, 3000, 5000), price_conv=(2000, 3000, 5000), lead_am=(4, 8), lead_conv=(4, 12),
+          price_am="auto", price_conv="auto", lead_am=(4, 8), lead_conv=(4, 12),
           qual_difficulty_1to5=3,
           qual_route="FDA 510(k) (product codes MAX and ODP) under FDA's 2017 guidance on additively manufactured devices: worst-case "
                      "size and build orientation, ASTM F2077 static and dynamic tests, F2267 subsidence, F3001 powder and material, "
@@ -475,7 +479,7 @@ def i1_rows():
                      "months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual)",
           evidence="fusion stays and material shares primary (HCUP, ONN purchase orders); cages per procedure, outpatient share, printed "
                    "share and prices are estimates", status="sourced (stays, shares); estimate (units, prices)",
-          sources="anchors_next;hcup_2018;dykhouse2025;tritanium_cost;implants_anchors;anchor_inputs;openfda_510k;imp_catalog;4web_100k;4web_3k;fda_am_2017;edison_i1;edison_qual;peters2026",
+          sources="anchors_next;hcup_2018;dykhouse2025;tritanium_cost;implants_anchors;anchor_inputs;openfda_510k;imp_catalog;4web_100k;4web_3k;fda_am_2017;edison_i1;edison_qual;peters2026;pwc_lumbar_2026",
           method="units est.: 455,500 inpatient fusion stays (2018) x 1.15 for outpatient fusions = 524,000 procedures x 65 % with an "
                  "interbody device x 1.5 cages = 511,000 cages x 65 % metal (ONN, 2022) = 332,000, rounded to 330,000; low and high are the "
                  "field's 250,000 and 450,000. Cross-check: Edison's 470,000-650,000 interbody devices of all materials (from ONN's 1.1 million "
@@ -485,12 +489,14 @@ def i1_rows():
           notes="Printed share est. 40 / 55 / 80 % of metal cages: 120 cleared printed cage products from about 90 holders, with 33-47 "
                 "printed-cage 510(k) clearances a year in 2020-2026 (data/i1_cage_clearances_by_year.csv), and one mid-size printed maker "
                 "(4WEB) at 100,000 procedures by April 2025. No source publishes the share; Edison infers printed porous titanium is most of "
-                "ONN's 65 % metal (40-55 % of all interbody devices), which raised the first draft's 35 / 50 / 70 %."),
+                "ONN's 65 % metal (40-55 % of all interbody devices), which raised the first draft's 35 / 50 / 70 %. A trade report puts "
+                "printed titanium at 36.5 % of worldwide lumbar cage revenue in 2025, with PEEK at 51.5 % (pwc_lumbar_2026; method not "
+                "public); the US uses more metal than the world, and 55 % of the US's 65 % metal share is 36 % of all US cages."),
         r("I1-interbody-cage", "hospitals and ambulatory surgery centers", "end buyer", 1, "market family", I1_TOT,
           example_buyers="US hospitals and ASCs, mostly through group purchasing organizations; in the region: Intermountain Health, "
                          "University of Utah Health, HCA Mountain Division, Banner Health (hospital systems; their cage purchasing is not public)",
           unit_counted="metal interbody cages implanted a year in the US",
-          price_am=(2000, 3000, 5000),
+          price_am=(2000, 3000, 5000), price_conv=(2000, 3000, 5000),
           evidence="as the total row", status="estimate", sources="hcup_2018;dykhouse2025",
           method="the whole family: every cage is bought by a hospital or ASC, consigned through the device maker's sales force"),
         r("I1-interbody-cage", "spine device makers", "maker and seller (in-house or through contract manufacturers; not added)", 0,

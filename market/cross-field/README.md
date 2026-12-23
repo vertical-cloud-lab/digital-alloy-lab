@@ -124,7 +124,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 4-10 wk, conventional 20-44 wk.
 - **Qualification (difficulty 3 of 5):** OEM combustion rig tests at engine pressure for each hydrogen step (flashback margin, dynamics, NOx, metal temperature), then engine validation; printed IN718 to ASTM F3055 and OEM material specifications; no certifying body. Cost $666K-$3.38M, 21.8-53.3 months (thread 3).
 - **What a new alloy or process is worth:** $15.2M a year. est.: a printable burner alloy with more oxidation and creep margin than IN718 or Hastelloy X at hydrogen tip temperatures cuts replacements and tip rebuilds by 10 %: 0.10 x (10,100 x $15K aftermarket spend) = $15.2M/yr; the value of making 100 % hydrogen micromix burners possible at all is not counted
-- **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.5 months, thread 3's mid, 1,143 days) = 15.0 months sooner x $1.26M/month (benefit / 12) + 20% of the qualification cost (20% x $2.02M, thread 3's mid) = $19.4M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $19.4M. est.: 40% of the qualification time (40% x 37.55 months, thread 3's mid, 1,143 days) = 15.02 months sooner x $1,262,500/month (benefit / 12) + 20% of the qualification cost (20% x $2,021,320, thread 3's mid) = $19,366,649; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
 - **Evidence:** unit counts and burners per unit primary (orders, OEM pages); replacement rate and prices are estimates (no public burner price; one public fuel-nozzle set price, $481,500 for an LM6000 PG, agrees with the mid).
 
 ### `I1-interbody-cage`: porous Ti interbody cage
@@ -134,7 +134,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 | Customer type | Role | Added to total? | Units a year (low / **mid** / high) | Printed price (low / **mid** / high) | Conventional price | Example buyers |
 |---|---|---|---|---|---|---|
 | all (total) | total | total | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | $2K / **$3K** / $5K | see the rows below |
-| hospitals and ambulatory surgery centers | end buyer | yes | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | n/a | US hospitals and ASCs, mostly through group purchasing organizations; in the region: Intermountain Health, University of Utah Health, HCA Mountain Division, Banner Health (hospital systems; their cage purchasing is not public) |
+| hospitals and ambulatory surgery centers | end buyer | yes | 250,000 / **330,000** / 450,000 | $2K / **$3K** / $5K | $2K / **$3K** / $5K | US hospitals and ASCs, mostly through group purchasing organizations; in the region: Intermountain Health, University of Utah Health, HCA Mountain Division, Banner Health (hospital systems; their cage purchasing is not public) |
 | spine device makers | maker and seller (in-house or through contract manufacturers; not added) | no (subset) | 100,000 / **181,500** / 360,000 | $2K / **$3K** / $5K | n/a | Stryker (Tritanium), Globus Medical and NuVasive (Modulus), Medtronic (TiONIC), J&J DePuy Synthes (CONDUIT), Orthofix and SeaSpine, ATEC (IdentiTi), 4WEB, Camber, Highridge Medical (Westminster CO); in the region: Innovasis and Nexus Spine (Salt Lake City), Reliance Medical Systems and Vy Spine (Bountiful UT), Additive Implants (Phoenix), Foundation Surgical Group (Scottsdale), SpinePoint (Reno), Xtant Medical (Belgrade MT) |
 | contract manufacturers | maker for others (subset; not added) | no (subset) | 40,000 / **91,000** / 250,000 | $100 / **$300** / $600 | n/a | Lincotek (Rubbiano, Italy and US sites), Tecomet, Orchid Orthopedic Solutions, Marle, Croom Medical, 3D Systems, Oerlikon, PrinterPrezz, Amnovis |
 
@@ -143,7 +143,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 4-8 wk, conventional 4-12 wk.
 - **Qualification (difficulty 3 of 5):** FDA 510(k) (product codes MAX and ODP) under FDA's 2017 guidance on additively manufactured devices: worst-case size and build orientation, ASTM F2077 static and dynamic tests, F2267 subsidence, F3001 powder and material, ISO 10993 biocompatibility, cleaning validation; each line extension argued against the worst case. Clearance takes 5.5 months on average, 10.4 at the 90th percentile (peters2026); the test package est. $50-250K (edison_qual). Cost $199K-$1.06M, 10.0-28.7 months (thread 3).
 - **What a new alloy or process is worth:** $7.34M a year. est.: (a) line extensions: 38 printed-cage 510(k) clearances a year (2020-2026 mean of the cataloged products) x 50 % that a twin over the design envelope spares a new worst-case test set x $100K (ASTM F2077 and F2267 set; Edison's test-package estimate is $50-250K) = $1.9M; (b) a lattice or alloy that cuts revisions and subsidence worth 1 % of printed-cage spend (181,500 x $3K) = $5.45M; total $7.34M/yr
-- **What 40 % faster qualification is worth:** $4.87M. est.: 40% of the qualification time (40% x 19.4 months, thread 3's mid, 590 days) = 7.8 months sooner x $612K/month (benefit / 12) + 20% of the qualification cost (20% x $628K, thread 3's mid) = $4.87M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $4.87M. est.: 40% of the qualification time (40% x 19.38 months, thread 3's mid, 590 days) = 7.75 months sooner x $612,083/month (benefit / 12) + 20% of the qualification cost (20% x $628,305, thread 3's mid) = $4,871,117; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
 - **Evidence:** fusion stays and material shares primary (HCUP, ONN purchase orders); cages per procedure, outpatient share, printed share and prices are estimates.
 
 ### `E2-cooled-vane`: cooled row-1 vane segment
@@ -163,7 +163,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 8-16 wk, conventional 40-90 wk.
 - **Qualification (difficulty 5 of 5):** OEM hot-section material specification with multi-year creep-rupture, LCF and TMF data, coating and cooling-flow qualification, rig tests, then field validation across a hot-gas-path interval (24,000-32,000 h, about 3-4 years). Cost $460K-$2.43M, 21.2-63.7 months (thread 3).
 - **What a new alloy or process is worth:** $28.8M a year. est.: a crack-free printable alloy near 50 % gamma prime lets printed in-wall-cooled vanes go to row 1: 40 engines a year (about 6 % of the 700 replacement sets) each gain about 3 MW (Siemens' printed vane 1 saved more than 20 % of its cooling air; PSM's printed-vane upgrade added about 10 MW of gas-turbine output) for 6,000 h at $40/MWh = $28.8M for each year's adopters
-- **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.4 months, thread 3's mid, 1,292 days) = 17.0 months sooner x $2.4M/month (benefit / 12) + 20% of the qualification cost (20% x $1.45M, thread 3's mid) = $41M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $41M. est.: 40% of the qualification time (40% x 42.44 months, thread 3's mid, 1,292 days) = 16.98 months sooner x $2,400,000/month (benefit / 12) + 20% of the qualification cost (20% x $1,446,350, thread 3's mid) = $41,035,656; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
 - **Evidence:** fleet and orders from OEM statements; sets per year, segments per set, prices and lead times are estimates.
 
 ### `N2-irradiation-capsule`: irradiation-test capsule
@@ -184,7 +184,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 2-6 wk, conventional 8-26 wk.
 - **Qualification (difficulty 2 of 5):** the reactor operator's experiment safety basis (HFIR experiment authorization, ATR experiment safety analysis), NQA-1 fabrication records, pressure-boundary analysis and burst or proof tests; no ASME code case (ORNL qualified printed 316H rabbits this way; the draft ASME III-5 code case for LPBF 316H covers structural uses). Cost $132K-$846K, 7.3-26.8 months (thread 3).
 - **What a new alloy or process is worth:** $2.4M a year. est.: capsules printed in the candidate alloy are also specimens, and print in weeks: 10 % more data or time from 20 irradiation experiments a year at about $1.2M each = $2.4M/yr
-- **What 40 % faster qualification is worth:** $1.46M. est.: 40% of the qualification time (40% x 17.0 months, thread 3's mid, 518 days) = 6.8 months sooner x $200K/month (benefit / 12) + 20% of the qualification cost (20% x $489K, thread 3's mid) = $1.46M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $1.46M. est.: 40% of the qualification time (40% x 17.02 months, thread 3's mid, 518 days) = 6.81 months sooner x $200,000/month (benefit / 12) + 20% of the qualification cost (20% x $488,870, thread 3's mid) = $1,459,141; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
 - **Evidence:** HFIR count primary (ORNL); ATR and MITR counts and every price are estimates.
 
 ### `I3-patient-specific`: patient-specific CMF plate
@@ -205,7 +205,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 1.5-4 wk, conventional 0-1 wk.
 - **Qualification (difficulty 4 of 5):** 510(k) for a patient-matched design envelope (FDA's 2017 AM guidance), then per-part verification that each implant falls inside it; HDE for the talus devices (H200001, H230003); ISO 10993, ASTM F67/F136/F3001. Cost $149K-$790K, 9.2-26.0 months (thread 3).
 - **What a new alloy or process is worth:** $3.38M a year. est.: per-part design and verification engineering cut by $1,500 an implant (an envelope check from in-process data instead of manual review) x 2,250 implants = $3.38M/yr
-- **What 40 % faster qualification is worth:** $2.07M. est.: 40% of the qualification time (40% x 17.6 months, thread 3's mid, 535 days) = 7.0 months sooner x $281K/month (benefit / 12) + 20% of the qualification cost (20% x $470K, thread 3's mid) = $2.07M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $2.07M. est.: 40% of the qualification time (40% x 17.58 months, thread 3's mid, 535 days) = 7.03 months sooner x $281,250/month (benefit / 12) + 20% of the qualification cost (20% x $469,630, thread 3's mid) = $2,071,176; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
 - **Evidence:** HDE cap and holders primary; every count and price an estimate (no national count or public price).
 
 ### `N1-debris-filter`: debris-filter bottom nozzle
@@ -227,7 +227,7 @@ total. Rows marked "no (subset)" count makers, funders or a regional subset of b
 - **Lead time:** printed 6-12 wk, conventional 12-26 wk.
 - **Qualification (difficulty 5 of 5):** 10 CFR 50 Appendix B quality program; design change under 10 CFR 50.59 with lead use assemblies for several cycles and post-irradiation examination before region reloads (AMBN: first LUAs 2024, PIE 2025, region-reload readiness targeted for 2028); vendor material specifications; NRC advanced manufacturing guidance. Cost $1.07M-$5.58M, 40.1-111.7 months (thread 3).
 - **What a new alloy or process is worth:** $14.4M a year. est.: about 24 debris-related failed assemblies a year worldwide (field: assemblies x failure rate x debris share) x 30 % avoided by a finer filter that a qualified strut-scale alloy and process allow x $2M each (power suppression, inspections and lost fuel value; one mid-cycle outage is about $10M on average) = $14.4M/yr
-- **What 40 % faster qualification is worth:** $37.1M. est.: 40% of the qualification time (40% x 75.9 months, thread 3's mid, 2,310 days) = 30.4 months sooner x $1.2M/month (benefit / 12) + 20% of the qualification cost (20% x $3.33M, thread 3's mid) = $37.1M; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
+- **What 40 % faster qualification is worth:** $37.1M. est.: 40% of the qualification time (40% x 75.89 months, thread 3's mid, 2,310 days) = 30.35 months sooner x $1,200,000/month (benefit / 12) + 20% of the qualification cost (20% x $3,326,070, thread 3's mid) = $37,090,970; time and cost from thread 3 qualification/cross-field/summary.csv @374a620 (issue 638); cuts from peralta2016
 - **Evidence:** US loading primary (EIA); world total, prices and lead times estimates; assembly prices checked against two public fuel contracts.
 <!-- parts:end -->
 
@@ -381,8 +381,27 @@ What they changed:
 | `n1_debris` | Cross-checks of reloads and fabrication cost. Debris share of fuel failures |
 | `qual_value` | 510(k) timing and the size of a test package |
 
-An Edison analysis task audits the CSV's arithmetic and runs a Monte Carlo of spend and value
-([`edison/run_analysis.py`](edison/run_analysis.py)).
+An Edison analysis task audited the CSV as of 02:50 UTC ([`edison/run_analysis.py`](edison/run_analysis.py);
+answer, notebook, tables and code in [`edison/analysis/`](edison/analysis/)). It ran 150 recomputations:
+
+- **No derived cell disagreed** beyond rounding.
+- **The counted rows sum** to every total at low, mid and high.
+- **All 193 source references** exist in `sources.csv`.
+
+It raised two points, both fixed since:
+
+- I1's hospital row had no conventional price. It now carries the same $2,000-5,000 as the printed one.
+- The faster-qualification text rounded its intermediates. It now prints them in full.
+
+**Monte Carlo** (10,000 draws, triangular units, price and benefit, with benefit spanning 0.5x to 2x of mid). The cooled vane
+ranks first by the value of faster qualification in 60 % of draws, the debris filter in 39 % and the burner in 0.4 %. The yearly
+benefit drives every part's value most, then qualification time. N1's benefit estimate is the single assumption that most
+changes the ranking.
+
+![Edison's simulated ranges of annual spend and of the value of a 40 % faster qualification](edison/analysis/files/market_uncertainty.png)
+
+*From Edison's audit. Dots are medians and lines span the 10th to 90th percentiles. The medians sit above this table's mids
+because the high estimates are further from mid than the low ones.*
 
 ## Open questions
 
@@ -482,6 +501,7 @@ An Edison analysis task audits the CSV's arithmetic and runs a Monte Carlo of sp
 - `power_eng_2012`: [Nuclear fuel failure detection: innovative and critical analysis saves millions](https://www.power-eng.com/nuclear/nuclear-fuel-failure-detection-innovative-and-critical-analysis-saves-millions/). Power Engineering, 2012. *Used for:* a mid-cycle outage costs about $1 million a day and about $10 million on average (via fission_anchors)
 - `power_eng_nozzles`: [Repairing hot section nozzles can be cost-effective](https://www.power-eng.com/operations-maintenance/repairing-hot-section-nozzles-can-be-cost-effective/). Power Engineering, 2010s. *Used for:* buying new nozzle segments often costs about ten times their repair
 - `powermag_sgt800`: [Gas turbines meet surging demand with mid-size builds and plant upgrades](https://www.powermag.com/partner-content/gas-turbines-meet-surging-demand-with-mid-size-builds-and-plant-upgrades/). POWER (partner content), 2025. *Used for:* more than 620 SGT-800 installations (via energy_anchors)
+- `pwc_lumbar_2026`: [Worldwide lumbar interbody fusion cages market research](https://pmarketresearch.com/worldwide-lumbar-interbody-fusion-cages-market-research). PW Consulting (pmarketresearch.com), a trade report, 2026-06-10. *Used for:* trade estimate (method not public): printed titanium 36.5 % ($1.04B) and PEEK 51.5 % ($1.46B) of worldwide lumbar cage revenue in 2025
 - `rudling2024`: Fuel reliability assessment through radiochemistry analysis. Rudling et al., from IAEA data, 2024. *Used for:* debris fretting caused 33.7 % of identified PWR and 66.0 % of BWR fuel failures worldwide in 2011-2015 (via edison_n1)
 - `shropshire2009`: [Advanced fuel cycle cost basis](https://doi.org/10.2172/911948). Shropshire et al., INL, 2009. *Used for:* LWR fabrication $200-300/kgU (PWR) and $250-350/kgU (BWR), 2007 USD: about $115-138K a PWR assembly (via edison_n1)
 - `siemens_fy2025`: [Siemens Energy fulfills all commitments and increases mid-term outlook (FY2025 results)](https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-fulfills-all-commitments---and-increases-mid-term.html). Siemens Energy, 2025-11. *Used for:* 194 gas turbines sold in FY2025 (100 in FY2024, per the Q4 call)

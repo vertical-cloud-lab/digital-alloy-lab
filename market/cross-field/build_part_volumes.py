@@ -160,10 +160,10 @@ def derive(row, qual, qual_ref):
         months_saved = TIME_CUT * t_mid
         row["faster_qual_value_usd_mid"] = round(months_saved * benefit / 12 + COST_CUT * c_mid)
         row["faster_qual_value_method"] = (
-            f"est.: {TIME_CUT:.0%} of the qualification time ({TIME_CUT:.0%} x {t_mid:.1f} months, {how_t})"
-            f" = {months_saved:.1f} months sooner x {money(benefit / 12)}/month (benefit / 12) +"
-            f" {COST_CUT:.0%} of the qualification cost ({COST_CUT:.0%} x {money(c_mid)}, {how_c})"
-            f" = {money(row['faster_qual_value_usd_mid'])}; time and cost from {ref}; cuts from peralta2016")
+            f"est.: {TIME_CUT:.0%} of the qualification time ({TIME_CUT:.0%} x {t_mid:.2f} months, {how_t})"
+            f" = {months_saved:.2f} months sooner x ${benefit / 12:,.0f}/month (benefit / 12) +"
+            f" {COST_CUT:.0%} of the qualification cost ({COST_CUT:.0%} x ${c_mid:,.0f}, {how_c})"
+            f" = ${row['faster_qual_value_usd_mid']:,.0f}; time and cost from {ref}; cuts from peralta2016")
         keys = [k for k in row.get("sources", "").split(";") if k]
         row["sources"] = ";".join(keys + [k for k in ("peralta2016",) if k not in keys])
     if notes:
