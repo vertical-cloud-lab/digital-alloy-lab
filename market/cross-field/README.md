@@ -422,10 +422,10 @@ because the high estimates are further from mid than the low ones.*
 
 ## Sources
 
-**Link check (2026-12-23, 03:00 UTC):** 104 links from this README and `sources.csv`. 75 answered 200 to a script. 29 refused
-a script: DOI publishers, NRC, EIA, FDA, ORNL, Power Engineering, trade sites, and GitHub's rate limit. Of those 29, the
-FDA and NRC documents used here were opened with a browser-like fetch and are correct. The rest are pages that block
-scripted clients.
+**Link check (2026-12-23, 03:00 UTC, plus the three links added at 03:10):** 107 links from this README and `sources.csv`. 77
+answered 200 to a script. 30 refused a script: DOI publishers, NRC, EIA, FDA, ORNL, Power Engineering, trade sites, and
+GitHub's rate limit. Of those 30, the FDA, NRC and Nuclear Engineering International pages used here were opened with a
+browser-like fetch and are correct. The rest are pages that block scripted clients.
 
 <!-- sources:start -->
 - `4web_100k`: [4WEB Medical achieves the 100,000 spine procedure milestone](https://finanzen.net/nachricht/aktien/4web-medical-achieves-the-100-000-spine-procedure-milestone-using-its-proprietary-truss-implant-technology-14384291). 4WEB Medical (press release), 2025-04-09. *Used for:* one printed-cage maker: 100,000 procedures by April 2025 (3,000 implants in November 2014)
