@@ -61,10 +61,10 @@ What sets each part's calendar:
   on creep rupture tests that run for years.
 - **`I1-interbody-cage` and `I3-patient-specific`** are about a year and a half. Process and cleaning validation, then
   ISO 10993 and FDA's review, set the pace; the cage's dynamic tests run alongside.
-- **`N2-irradiation-capsule`** is the shortest and cheapest. Its tests are bench tests, and NSUF provides the
-  reactor time at no cost to the researcher (it doesn't pay the researcher's salaries, travel or other costs). Getting
-  that time takes an award from DOE's annual call, about 13 months from letter of intent to start, which is not in the
-  totals ([N2](#n2-irradiation-capsule-irradiation-test-capsule-ornl-lpbf-316h-hfir-rabbit)).
+- **`N2-irradiation-capsule`** is the shortest, and with `I3` the cheapest. Its tests are bench tests, and NSUF
+  provides the reactor time at no cost to the researcher (it doesn't pay the researcher's salaries, travel or other
+  costs). Getting that time takes an award from DOE's annual call, about 13 months from letter of intent to start,
+  which is not in the totals ([N2](#n2-irradiation-capsule-irradiation-test-capsule-ornl-lpbf-316h-hfir-rabbit)).
 
 **Beside the aerospace wave.** Here are all twelve parts sorted by mid-case calendar time, with the aerospace six from
 PR 590's
