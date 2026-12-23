@@ -1,0 +1,54 @@
+{
+ "F_Cu": {
+  "raster_components": 313,
+  "vector_islands": 313,
+  "raster_area_mm2": 13658.0,
+  "vector_area_mm2": 13657.2,
+  "pixel_mm": [
+   0.02,
+   0.02
+  ],
+  "vector_islands_not_found_in_raster": 0,
+  "raster_components_holding_2plus_vector_islands": 0,
+  "raster_components_without_vector_island": 0
+ },
+ "In1_Cu": {
+  "raster_components": 252,
+  "vector_islands": 252,
+  "raster_area_mm2": 14848.9,
+  "vector_area_mm2": 14849.5,
+  "pixel_mm": [
+   0.02,
+   0.02
+  ],
+  "vector_islands_not_found_in_raster": 0,
+  "raster_components_holding_2plus_vector_islands": 0,
+  "raster_components_without_vector_island": 0
+ },
+ "In2_Cu": {
+  "raster_components": 170,
+  "vector_islands": 170,
+  "raster_area_mm2": 13337.0,
+  "vector_area_mm2": 13328.5,
+  "pixel_mm": [
+   0.02,
+   0.02
+  ],
+  "vector_islands_not_found_in_raster": 0,
+  "raster_components_holding_2plus_vector_islands": 0,
+  "raster_components_without_vector_island": 0
+ },
+ "B_Cu": {
+  "raster_components": 230,
+  "vector_islands": 230,
+  "raster_area_mm2": 14258.3,
+  "vector_area_mm2": 14256.4,
+  "pixel_mm": [
+   0.02,
+   0.02
+  ],
+  "vector_islands_not_found_in_raster": 0,
+  "raster_components_holding_2plus_vector_islands": 0,
+  "raster_components_without_vector_island": 0
+ }
+}
