@@ -1,6 +1,7 @@
 # camhub settings for the front viewport unit: the HQ camera (imx477, M12 lens) and the Module 3 Wide (imx708),
 # side by side on the 5 in 800 x 480 HDMI panel, and one unlisted YouTube stream per camera.
-# The copy on the Pi (/etc/viewport-viewer/camhub.toml, mode 600) also has youtube.lambda_url. Never commit that.
+# The lab's streaming Lambda URL isn't here: it goes in /etc/viewport-viewer/lambda-url on the Pi (mode 600),
+# which systemd hands to the service (README.md). Never commit it.
 
 [screen]
 rotate = 0      # degrees clockwise: 90 or 270 for a panel mounted on its side
@@ -23,11 +24,12 @@ fps = 30
 mode = "2304:1296"
 
 [youtube]
-# lambda_url = "https://<id>.lambda-url.<region>.on.aws/"   # the lab's streaming Lambda: on the Pi only
+# The Lambda URL: /etc/viewport-viewer/lambda-url on the Pi (mode 600), not here
 privacy = "unlisted"   # private, unlisted or public
 resolution = "720p"
 # Two face detectors check every frame sent: about 0.36 s of CPU per HQ frame and 0.27 s per wide one on a Pi 5.
-# At 5 fps the CPU ran out and the screen fell to 18 fps. Lower the streams' frame rate or size before the screen's.
+# With both streams on, the screen kept 18 fps with them at 5 fps, 26 to 27 at 2 fps and 29.6 at 1 fps (README.md).
+# Lower the streams' frame rate or size before the screen's.
 fps = 1
 cv_threads = 1
 cpus = [2, 3]          # one core per stream, apart from the screen's (screen.cpus)

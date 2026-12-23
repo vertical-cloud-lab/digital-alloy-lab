@@ -1,6 +1,7 @@
 # camhub settings for the melt chamber unit: one Camera Module 3 (imx708, the standard lens, not the wide one) on
 # the 5 in Touch Display 2 (720 x 1280, portrait, on CAM/DISP 1), and one unlisted YouTube stream.
-# The copy on the Pi (/etc/viewport-viewer/camhub.toml, mode 600) also has youtube.lambda_url. Never commit that.
+# The lab's streaming Lambda URL isn't here: it goes in /etc/viewport-viewer/lambda-url on the Pi (mode 600),
+# which systemd hands to the service (README.md). Never commit it.
 
 [screen]
 rotate = 0      # the panel stands upright (portrait), as viewer.py ran it; 90 or 270 if it's mounted on its side
@@ -14,7 +15,7 @@ fps = 30
 mode = "2304:1296"   # the whole field of view, 2x2 binned
 
 [youtube]
-# lambda_url = "https://<id>.lambda-url.<region>.on.aws/"   # the lab's streaming Lambda: on the Pi only
+# The Lambda URL: /etc/viewport-viewer/lambda-url on the Pi (mode 600), not here
 privacy = "unlisted"
 resolution = "720p"
 fps = 5
