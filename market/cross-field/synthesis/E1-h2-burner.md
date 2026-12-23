@@ -146,8 +146,8 @@ Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vert
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's animated test order matches thread 3's head ([C8](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect)). For this part:
+Status at the threads' heads (second round). For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's animated test order matches thread 3's head ([C8](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect)). For this part:
 
-- **[C4. Values of time: the twin against thread 1's head](CONSISTENCY.md#c4-values-of-time-the-twin-against-thread-1s-head):** the twin values a month sooner at thread 1's head, $1.26M.
-- **[C5. Calendar time: thread 3's mid case against the twin's days](CONSISTENCY.md#c5-calendar-time-thread-3s-mid-case-against-the-twins-days):** thread 3's mid case reaches G5 on day 1,143 counting from powder-lot acceptance; the twin counts from funding and includes finding the print window.
-- **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** thread 1's "prints whole on FT-1" and thread 4's "printed at full size on FT-1" hold for the geometry only: FT-1 prints the injector in 316L until it has an IN718 powder.
+- **[C4. Values of time: the twin against thread 1's head](CONSISTENCY.md#c4-values-of-time-the-twin-against-thread-1s-head):** still matches: the twin values a month sooner at thread 1's head, $1.26M.
+- **[C5. Calendar time: thread 3's mid case against the twin's days](CONSISTENCY.md#c5-calendar-time-thread-3s-mid-case-against-the-twins-days):** resolved (thread 3, `845ca5a`): thread 3's mid case reaches G5 on day 1,143 counting from the start of qualification, as its README now says; the twin counts from funding and includes finding the print window.
+- **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** resolved (threads 1 and 4, `484f1d7` and `ce06ab7`): thread 1's label and all 11 letters now say FT-1 prints the injector's geometry in 316L, and the IN718 tips come from a partner's machine.

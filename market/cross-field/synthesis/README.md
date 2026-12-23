@@ -241,9 +241,9 @@ and the scatter is mostly between lots. The limit is the material: in thread 5's
 meet every requirement. **The ten-year variant shows that time is not the main limit either.** With 3,652 days and
 every requirement unchanged, G4 comes in 2-6 seeds of 12 per arm (4 for pKGFN, 6 for BOFN), against 0-2 at day 1,826
 of the same campaigns, and every arm's median seed still misses G4. The extra years go into retries that mostly fail:
-programs started rise from 24-29 to 45-55 per vertical-lab arm, 34-42 design-value sets fail in each, and 5-8 of each arm's 12 campaigns
-end with a process locked and no design values in hand. So doubling the horizon doesn't make E2 a five- or ten-year
-qualification for the stand-in alloy. What would change it, keeping the 500 h requirement, is an alloy with more
+programs started rise from 24-29 to 45-55 per vertical-lab arm, 34-42 design-value sets fail in each, and 5-8 of
+each arm's 12 campaigns end with a process locked and no design values in hand. So doubling the horizon doesn't make
+E2 a five- or ten-year qualification for the stand-in alloy. What would change it, keeping the 500 h requirement, is an alloy with more
 rupture margin and a long creep record: thread 3's reduced route, which prints a published alloy whose database a
 partner holds.
 

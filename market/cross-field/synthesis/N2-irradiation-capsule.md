@@ -142,7 +142,7 @@ Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vert
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's animated test order matches thread 3's head ([C8](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect)). For this part:
+Status at the threads' heads (second round). For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's animated test order matches thread 3's head ([C8](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect)). For this part:
 
 - **[C5. Calendar time: thread 3's mid case against the twin's days](CONSISTENCY.md#c5-calendar-time-thread-3s-mid-case-against-the-twins-days):** the twin's G5 (day 734-771) and thread 3's mid case (day 518) differ by about the twin's discovery phase; neither waits for the 13 months of a CINR award.
-- **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** "prints whole on FT-1" holds in 316L, lying down; thread 4's letters already say 316L and a 316H lot from the atomizer.
+- **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** "prints whole on FT-1" holds in 316L, lying down; thread 1's label now says so ("in 316L today and 316H from the atomizer"), as thread 4's letters already did.

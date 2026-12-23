@@ -74,7 +74,7 @@ Source: thread 2, [`assemblies/cross-field/README.md`](https://github.com/vertic
 
 ## 3. How it gets qualified (thread 3)
 
-**Planned route.** The fuel vendor's qualification under its 10 CFR 50 Appendix B program, then lead use under 10 CFR 50.59 and the plant's Technical Specifications: a strut-scale process window (strut diameter within about 10%), three confirmatory builds, unirradiated and irradiated tensile (N1-M05, the largest single cost), autoclave tests, strut mechanics and fatigue; CT, dye penetrant, mechanical tests and four loop campaigns (pressure drop, debris capture, flow endurance, GSI-191); then the 50.59 package, 8 lead use nozzles over one or two cycles with poolside inspections, and the region-reload review. Reduced route: a second printed nozzle from the same vendor, machine and powder reuses the material data.
+**Planned route.** The fuel vendor's qualification under its 10 CFR 50 Appendix B program, then lead use under 10 CFR 50.59 and the plant's Technical Specifications: a strut-scale process window (strut diameter within about 10%), three confirmatory builds, unirradiated and irradiated tensile (N1-M05, the largest single cost), autoclave tests, strut mechanics and fatigue; CT, dye penetrant, mechanical tests and four loop campaigns (pressure drop, debris capture, flow endurance, GSI-191); then the 50.59 package, 8 lead use nozzles over one or two cycles with poolside inspections, and the region-reload review. Thread 3 sizes the test and lead-use nozzles on the AMBN: one 214 mm nozzle per build on the vendor's EOS M 290, 70-140 machine hours each. Reduced route: a second printed nozzle from the same vendor, machine and powder reuses the material data.
 
 | | Low | **Mid** | High |
 |---|---|---|---|
@@ -126,7 +126,7 @@ Days from the day the money arrives, median seed in bold, then the 25th-75th per
 
 **What the speed-up is worth.** Reaching G4 sooner than the conventional lab, at thread 1's $1.05M a month: pKGFN 8.4 months, $8.87M; BOFN 12.2 months, $12.8M; standard GP 3.6 months, $3.81M. "At least": the conventional lab's median seed misses G4, so the months are counted to day 1,826 only. The fastest arm to G4 here is BOFN (vertical lab).
 
-**Caveat for this part.** FT-1 can't print Alloy 718 today; the twin's truth supplies its window, with a placeholder cobalt limit. The pressure drop is computed from the printed struts by a screen formula, not measured in a flow loop. Thread 3's G5 holds lead use over refueling outages after irradiated tensile at G3, so in five years only 0-2 seeds of 12 reach G5 in any arm, though 7-10 reach G4.
+**Caveat for this part.** FT-1 can't print Alloy 718 today; the twin's truth supplies its window, with a placeholder cobalt limit. The pressure drop is computed from the printed struts by a screen formula, not measured in a flow loop. Thread 3's G5 holds lead use over refueling outages after irradiated tensile at G3, so in five years only 0-2 seeds of 12 reach G5 in any arm, though 7-10 reach G4. The twin reads thread 3 at `2b3bc42`, where N1-T01's test nozzles took 20-60 days, not 30-80 (C7).
 
 Figures: the part's [function network](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_N1-debris-filter.png) in FLAIME's style, and the [network beside the vertical lab's floor plan](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/fig/dag_floor_N1-debris-filter.png), with each station marked by the nodes it serves ([`stations.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/97ef29c1775e0f57e897828a2c1b1081dc5ecbdf/vertical-lab/out/parts6-beyond/stations.md) maps every node to today's DAL equipment).
 
@@ -147,8 +147,10 @@ Source: thread 4, [`market/cross-field/loi_targets.csv`](https://github.com/vert
 
 ## 6. Where the threads disagree for this part
 
-For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's animated test order matches thread 3's head ([C8](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect)). For this part:
+Status at the threads' heads (second round). For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's animated test order matches thread 3's head ([C8](CONSISTENCY.md#c8-small-differences-with-no-downstream-effect)). For this part:
 
 - **[C4. Values of time: the twin against thread 1's head](CONSISTENCY.md#c4-values-of-time-the-twin-against-thread-1s-head):** the twin's campaigns were recorded with N1's earlier value of a month ($1.2M, thread 1 at `ae11b5c`), but its tables use the head's $1.05M; they match.
 - **[C5. Calendar time: thread 3's mid case against the twin's days](CONSISTENCY.md#c5-calendar-time-thread-3s-mid-case-against-the-twins-days):** thread 3's mid case reaches G5 on day 2,310, already past the twin's five-year horizon.
-- **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** the full-size filter strip prints on FT-1 as geometry only until FT-1 has an Alloy 718 powder.
+- **[C6. Printability: what FT-1 can print today](CONSISTENCY.md#c6-printability-what-ft-1-can-print-today):** resolved (threads 1 and 4): the full-size filter strip's geometry prints on FT-1 in 316L, and the Alloy 718 strut coupons and nozzles come from partners' machines.
+- **[C7. The twin ran on thread 3 at 2b3bc42, not its head](CONSISTENCY.md#c7-the-twin-ran-on-thread-3-at-2b3bc42-not-its-head):** open: thread 3's N1-T01 now takes 30-80 days instead of 20-60, a step the twin's G4 program reads; the grid was not rerun.
+- **[C9. N1's printed price against the cost of printing one](CONSISTENCY.md#c9-new-n1s-printed-price-against-the-cost-of-printing-one):** new and open: thread 1's printed price, $7,820 at the mid ($3,160-$15,200), is below thread 3's cost of one nozzle's M 290 build at service-bureau rates ($11,500-$45,000). A higher price would raise N1's value and score, not lower them.

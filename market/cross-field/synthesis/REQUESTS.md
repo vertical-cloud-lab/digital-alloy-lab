@@ -1,19 +1,26 @@
-# Follow-up requests to the five threads (ready to post, not posted)
+# Follow-up requests to the five threads (first round: sent)
 
-*Part of the [synthesis of DAL issue 569](README.md). One block per thread that needs a fix, from the checks in
-[`CONSISTENCY.md`](CONSISTENCY.md). Each names the files and the exact change. Nothing here has been posted, and
-nobody has been contacted. To send one, copy the block into a comment on the thread's PR and start it with the
-Claude handle. The commits named are the ones this synthesis read.*
+*Part of the [synthesis of DAL issue 569](README.md). One block per thread that needed a fix, from the checks in
+[`CONSISTENCY.md`](CONSISTENCY.md). **All five were posted on 23 December at 07:51 UTC** by Sterling, on each thread's
+PR, and each thread replied with its fixes; thread 3 got a second request at 09:27 UTC for two rows it had flagged.
+Each block below is kept as drafted, with a line above it that links the post and the reply and says what came of
+each item. Where the posted text differed from the draft, the line says so. Nobody outside the lab was contacted.*
 
-| Thread | Post on | Checks | What it asks |
-|---|---|---|---|
-| 2. Assemblies and test animations | [PR #641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641) | C1, C6, C8 | E2's alloy wording everywhere, re-voice and re-render E2; the FT-1 caveat; I3's alloy (Ti-6Al-4V when printed) |
-| 1. Market volumes | [PR #643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643) | C2, C3, C6 | E2's stand-in label; I1's state table; the FT-1 caveat in six labels |
-| 4. Letters of intent | [PR #640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640) | C2, C3, C6 | First-article lines in 58 letters; E2's trailing-edge coupon; one README sentence |
-| 3. Qualification | [PR #642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642) | C2, C5 | Size `E2-T01` on the rebuilt vane; one sentence on what the days count |
-| 5. Twin campaigns | [byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589) | C2, C7, and the README's "What it would take" | A rerun on thread 3's head, 4 arms × 12 seeds × 6 parts, plus two labeled variants |
+| Thread | Posted | Reply | Checks | Outcome |
+|---|---|---|---|---|
+| 2. Assemblies and test animations | [PR #641, 07:51 UTC](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641#issuecomment-7984466644) | [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641#issuecomment-7984489695) | C1, C6, C8 | **Done** in `d695074`, `d5b4e53`, `b2f263b`: E2's alloy, the folder rename, re-voiced E2 and I3 cuts on the draft release, I3's Ti-6Al-4V |
+| 1. Market volumes | [PR #643, 07:51 UTC](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643#issuecomment-7984466090) | [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643#issuecomment-7984491847) | C2, C3, C6 | **Done** in `484f1d7`, `0aeda12`, with one correction to this request: the rebuilt vane's chord is about three times the SGT-800 vane 1's, not twice |
+| 4. Letters of intent | [PR #640, 07:51 UTC](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640#issuecomment-7984467742) | [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640#issuecomment-7984488387) | C2, C3, C6 | **Done** in `ce06ab7`: 58 first-article clauses, E2's trailing-edge coupon, the README's I1 sentence |
+| 3. Qualification | [PR #642, 07:51 UTC](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7984467207), then [09:27 UTC](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7987228742) | [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7984492771), [second reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7987261152) | C2, C5 | **Done** in `845ca5a`, `c85dc37`, `0e7478f`: E2-T01 repriced, the sentence on what the days count; then E2-T02, N1-T01 and N1-T10 resized |
+| 5. Twin campaigns | [byu-vcl PR 589, 07:51 UTC](https://github.com/vertical-cloud-lab/byu-vcl/pull/589#issuecomment-7984468342) | [reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/589#issuecomment-7984490028) | C2, C7, C8, and "What it would take" | **Done as posted**, which dropped the grid rerun: the labels, the relabel check and both variants (`eaaecec` to `97ef29c`) |
 
 ## Thread 2: assemblies and test animations (PR #641, read at `95775af`)
+
+**Sent** on [PR #641](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641#issuecomment-7984466644) as drafted. **[Reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/641#issuecomment-7984489695):**
+1, done in `d695074`, `d5b4e53` and `b2f263b`, the optional renames included (folder `vane/psm-gtop7-row1-vane/`, material key
+`ni_superalloy`); the E2 cut is now 1:54, and the release's captions, chapters and `SHA256SUMS` are replaced. 2, done
+for E2, the only part with a print suggestion in thread 2's README. 3, done; the I3 cut is now 1:37. Status in
+[C1, C6 and C8](CONSISTENCY.md#where-each-check-stands): resolved.
 
 ```text
 From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR #645, checks C1, C6 and C8). Please:
@@ -50,6 +57,12 @@ From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR 
 
 ## Thread 1: market volumes (PR #643, read at `9eb8c20`)
 
+**Sent** on [PR #643](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643#issuecomment-7984466090) as drafted. **[Reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/643#issuecomment-7984491847):**
+1, done in `484f1d7` and `0aeda12` (by company and by current site: 10 regional companies, as in thread 4). 2, done,
+**except "about twice the SGT-800 vane's chord", which thread 1 rightly left out**: the SGT-800 vane 1's chord is 82 mm
+(est.), so the rebuilt vane's is about three times it; C2 is corrected. 3, done, with N1 worded as a filter strip, not a
+whole nozzle. Status in [C2, C3 and C6](CONSISTENCY.md#where-each-check-stands): resolved.
+
 ```text
 From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR #645, checks C2, C3 and C6). No
 volume, price or value needs to change. Please:
@@ -76,6 +89,11 @@ volume, price or value needs to change. Please:
 
 ## Thread 4: letters of intent (PR #640, read at `0b9c9e1`)
 
+**Sent** on [PR #640](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640#issuecomment-7984467742) as drafted. **[Reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/640#issuecomment-7984488387):**
+all three done in `ce06ab7`, with a build check that fails if a letter for E1, I1, E2, I3 or N1 names FT-1 without
+316L. Two sites of its ten come from clearances, not registrations, and the README says so. It left three outreach
+e-mails' plans for nickel alloys as written. Status in [C2, C3 and C6](CONSISTENCY.md#where-each-check-stands): resolved.
+
 ```text
 From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR #645, checks C2, C3 and C6). No
 volume or ranking changes. Please:
@@ -98,6 +116,13 @@ volume or ranking changes. Please:
 
 ## Thread 3: qualification (PR #642, read at `2a570c9`)
 
+**Sent** on [PR #642](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7984467207) as drafted. **[Reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7984492771):**
+1, done in `845ca5a`: two vanes fit a build, so the builds and days hold, and E2-T01 is repriced to $25K-$98K. 2, done.
+**A second request** ([09:27 UTC](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7987228742), not drafted here) asked for the two rows the reply
+flagged: [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/642#issuecomment-7987261152), done in `c85dc37` and `0e7478f`: E2-T02 at the large-part CT rate,
+N1-T01 in three M 290 builds, and N1-T10 resized the same way. E2's mid cost is now $1.50M and N1's $3.60M; no gate day
+moved. Status in [C2 and C5](CONSISTENCY.md#where-each-check-stands): resolved; the new rows open C7 wider and raise C9.
+
 ```text
 From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR #645, checks C2 and C5). Please:
 
@@ -113,6 +138,14 @@ From the issue 569 synthesis (market/cross-field/synthesis/CONSISTENCY.md on PR 
 ```
 
 ## Thread 5: twin campaigns (byu-vcl PR 589, read at `e64cc79`)
+
+**Sent** on [byu-vcl PR 589](https://github.com/vertical-cloud-lab/byu-vcl/pull/589#issuecomment-7984468342), **changed from
+this draft**: "Don't rerun the 288-campaign grid", since thread 3's differences then moved no gate day; instead, the
+labels, a few campaigns showing the relabel moves nothing, and the two variants. **[Reply](https://github.com/vertical-cloud-lab/byu-vcl/pull/589#issuecomment-7984490028):**
+done in `eaaecec` to `97ef29c`. The relabel check gives 8 of 8 campaigns identical. I1's variant qualifies 7 of 12 seeds
+against 3 for its control (4 in the grid); E2 at ten years reaches G4 in 2-6 seeds per arm, with every median seed
+short. Both are in the README's [What it would take](README.md#what-it-would-take-e2-and-i1-outside-bofn). The grid
+still reads thread 3 at `2b3bc42`, so [C7](CONSISTENCY.md#where-each-check-stands) stays open.
 
 ```text
 From the issue 569 synthesis in digital-alloy-lab (market/cross-field/synthesis/ on PR #645: CONSISTENCY.md checks
@@ -135,4 +168,24 @@ C2 and C7, and the README's "What it would take"). Please rerun the parts6-beyon
      G5 when time is not the limit.
    Keep every requirement as it is: the design-value rule (mean less one standard deviation), E2's 500 h at 900 C and
    200 MPa with three lots and the lot effect, I1's 0.13 wt% oxygen after ten reuses, and thread 3's specimen counts.
+```
+
+## Open after the second round (drafted, not posted)
+
+Two checks are open at the heads. Nothing below has been posted.
+
+```text
+Thread 5 (byu-vcl PR 589), C7. Thread 3's head is now 0e7478f. Since 2b3bc42 it changed E2-T02 (now $12,000-48,000 and
+10-30 days; the first inspection of E2's first article, which the twin runs at its low case: was $1,200 and 7 days) and
+N1-T01 (30-80 days, was 20-60), besides the cost-only rows E2-T01, N1-T10, I1-M05 and I3-T02. Please rerun the
+288-campaign grid on thread 3 at 0e7478f and thread 1 at 0aeda12 (no value changed), seeds 0-11, and report the paired
+change per gate against the grid at e64cc79, as variants.md does.
+```
+
+```text
+Threads 1 (PR #643) and 3 (PR #642), C9. Thread 1 prices a printed AMBN at $3,160 / $7,820 / $15,200 a nozzle, from
+the field file's share of an assembly's price; thread 3 now costs one nozzle's EOS M 290 build at $11,500-45,000 at
+service-bureau rates (N1-T01) and a finished lead-use nozzle at $17,300-71,000 (R-LUAFAB). Thread 3: what would a
+production nozzle cost on the vendor's own machine (in-house hours, not bureau rates)? Thread 1: does the printed
+price cover that, and if not, what price and units follow?
 ```

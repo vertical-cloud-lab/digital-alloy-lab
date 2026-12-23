@@ -99,7 +99,7 @@ FIELD = {"E1-h2-burner": "energy", "I1-interbody-cage": "medical implants", "E2-
          "N2-irradiation-capsule": "nuclear fission", "I3-patient-specific": "medical implants",
          "N1-debris-filter": "nuclear fission"}
 MATERIAL = {"E1-h2-burner": "IN718", "I1-interbody-cage": "Ti-6Al-4V ELI",
-            "E2-cooled-vane": "nickel superalloy (printed alloy not confirmed; C1)",
+            "E2-cooled-vane": "nickel superalloy (PSM's own, not public; C1)",
             "N2-irradiation-capsule": "316H stainless", "I3-patient-specific": "Ti-6Al-4V (printed; CP Ti when machined)",
             "N1-debris-filter": "Alloy 718"}
 # Can FT-1 print the part's own alloy today? FT-1's powders are AlSi10Mg, then 316L (thread 5's README and PR 629).
@@ -962,7 +962,9 @@ def fig_summary(rows: list[dict], rank: list[dict], path: Path) -> None:
             "or a simulation.\nG4 is shown because the median seed of every arm misses G5 within five years for E1, E2 "
             "and N1, and of pKGFN for I1 too; G5 days are in summary.csv and on each page.\nAnnual values count "
             "different things per part (thread 1's unit_counted): all US metal cages for I1, every row-1 vane segment "
-            "made worldwide for E2.", fontsize=8.3, color=TXT2, va="top", linespacing=1.35)
+            "made worldwide for E2.\nSo the rank measures market per qualification dollar: not readiness (the twin's "
+            "columns) and not the share a new supplier would win.", fontsize=8.3, color=TXT2, va="top",
+            linespacing=1.35)
     fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)
 

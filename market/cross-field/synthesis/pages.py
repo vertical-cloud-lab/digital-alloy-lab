@@ -35,11 +35,13 @@ NOTES = {
               "designs found 0.06% of them feasible (0.31% after); thread 5 labels it a judgment call. Thread 3's "
               "G5 holds about 8,000 h of field validation in a customer engine (E1-T10), so in five years 3-5 seeds "
               "of 12 reach G5 in the vertical lab and none in the conventional lab."),
-        issues=[("c4", "the twin values a month sooner at thread 1's head, $1.26M."),
-                ("c5", "thread 3's mid case reaches G5 on day 1,143 counting from powder-lot acceptance; the twin "
-                       "counts from funding and includes finding the print window."),
-                ("c6", "thread 1's \"prints whole on FT-1\" and thread 4's \"printed at full size on FT-1\" hold for "
-                       "the geometry only: FT-1 prints the injector in 316L until it has an IN718 powder.")],
+        issues=[("c4", "still matches: the twin values a month sooner at thread 1's head, $1.26M."),
+                ("c5", "resolved (thread 3, `845ca5a`): thread 3's mid case reaches G5 on day 1,143 counting from the "
+                       "start of qualification, as its README now says; the twin counts from funding and includes "
+                       "finding the print window."),
+                ("c6", "resolved (threads 1 and 4, `484f1d7` and `ce06ab7`): thread 1's label and all 11 letters now "
+                       "say FT-1 prints the injector's geometry in 316L, and the IN718 tips come from a partner's "
+                       "machine.")],
     ),
     "I1-interbody-cage": dict(
         route=("FDA 510(k) to a printed predicate (Stryker's own K152304), under FDA's 2017 guidance on additively "
@@ -55,16 +57,19 @@ NOTES = {
               "BOFN's 30 programs and 17 of the standard GP's 28. pKGFN passes the coupon screen (D2) in only 6 of 12 "
               "seeds. Thread 5 traces this to two mechanisms: in three seeds pKGFN abandons almost every set after a "
               "failed tensile, and in three it learns the true oxygen pickup per reuse and screens more strictly "
-              "than BOFN, which keeps the literature's 0.005 wt% per reuse. What it would take: "
+              "than BOFN, which keeps the literature's 0.005 wt% per reuse. **A labeled variant** (thread 5, "
+              "simulated, beside the grid): a pKGFN whose search knows that a set failing its tensile yields no "
+              "further data qualifies the cage in 7 of 12 seeds, against 3 for its control on the same runner and 4 "
+              "in the grid; BOFN still leads at 9. What is left is the model's elongation node. What it would take: "
               "[README](README.md#what-it-would-take-e2-and-i1-outside-bofn)."),
-        issues=[("c3", "thread 1's FDA lookup files Addivation Medical (K190291) under its 2019 New Jersey address "
-                       "and Xtant's TiPlus cages under Paradigm Spine, Germany, and counts Innovasis twice. By "
-                       "each company's current site the region has 10 cage companies, as thread 4 says; no market "
-                       "number moves."),
-                ("c6", "the cage prints whole on FT-1 as geometry only: Ti-6Al-4V needs another machine today, and "
-                       "the lattice struts are below FT-1's limit."),
+        issues=[("c3", "resolved (thread 1, `484f1d7` and `0aeda12`; thread 4, `ce06ab7`): thread 1 now counts by "
+                       "company and by each product's current site, Addivation in Reno and Xtant's TiPlus cages in "
+                       "Montana, so both threads count 10 regional cage companies; no market number moves."),
+                ("c6", "resolved (threads 1 and 4): the cage's geometry prints on FT-1 in 316L, and the Ti-6Al-4V "
+                       "cages and lattice coupons come from a finer-spot partner machine, since the struts are below "
+                       "FT-1's limit."),
                 ("c7", "the twin ran on thread 3 at `2b3bc42`, where I1-M05 had 16 specimens instead of 19; the twin "
-                       "doesn't read that row, so no gate day moves.")],
+                       "doesn't read that row, so no gate day moves. Thread 3's later changes don't touch I1.")],
     ),
     "E2-cooled-vane": dict(
         route=("No public specification covers a printed gamma-prime alloy: the OEM's alloy, process, coating and "
@@ -74,29 +79,36 @@ NOTES = {
                "super-solvus heat treatment; rupture tests to about 1,000 h, 3,000-10,000 h, and 10,000-30,000 h "
                "running past release (E2-M06, at G5); LCF, TMF, HCF, oxidation, hot corrosion and coating "
                "compatibility; then CT, water flow and thermography, a cut-up, coating, the part's share of an engine "
-               "validation and a lead row-1 set in a customer engine. Reduced route: print a published alloy whose "
-               "database a partner holds (ABD-900AM has more than 67,000 h of creep data), giving up DAL's own "
-               "alloy."),
+               "validation and a lead row-1 set in a customer engine. The builds and the CT are sized on thread 2's "
+               "rebuilt vane: two vanes a build on an EOS M 400-4 (E2-T01) and the large-part CT rate (E2-T02). "
+               "Reduced route: print a published alloy whose database a partner holds (ABD-900AM has more than "
+               "67,000 h of creep data), giving up DAL's own alloy."),
         twin=("FT-1 can't print the superalloy today; the twin's truth supplies a gamma-prime family (IN939 / CM247LC "
               "class) whose rupture base was raised from 2.30 to 2.35 decades before any campaign ran, when a check "
-              "of 60,000 random designs found it all but infeasible (0.27% of designs feasible, 0.64% after). The "
-              "twin still models the field thread's grade-D SGT-800 vane, with a full-size slice of the in-wall "
-              "cooling on FT-1 as the first article; thread 2's rebuilt 501F-class vane does not fit FT-1 even as a "
-              "slice (C2). Design values fail in 14-17 of the vertical lab's 24-28 programs, and first articles in 41 "
-              "of 73 (pKGFN) and 51 of 78 (BOFN). Why, and what it would take: "
-              "[README](README.md#what-it-would-take-e2-and-i1-outside-bofn)."),
-        issues=[("c1", "thread 2 calls the printed vane ABD-900AM; the paper it cites names no alloy for the vanes "
-                       "in service and calls ABD-900AM a candidate. Thread 2's files, captions and narration need "
-                       "the change listed in C1."),
-                ("c2", "thread 2's rebuilt vane (247 mm chord) is about twice the field model's chord. Thread 1's "
-                       "count and price and the twin's days don't depend on it, but the \"full-size slice on "
-                       "FT-1\" in threads 1, 4 and 5 no longer fits (a trailing-edge coupon does), and thread 3 "
-                       "should check its vane builds (E2-T01) against the larger vane."),
+              "of 60,000 random designs found it all but infeasible (0.27% of designs feasible, 0.64% after). Its "
+              "labels now name PSM's 501F-class vane beside the SGT-800 vane 1, with a trailing-edge coupon as the "
+              "first article; the relabel moves no result. Design values fail in 14-17 of the vertical lab's 24-28 "
+              "programs, and first articles in 41 of 73 (pKGFN) and 51 of 78 (BOFN). **A labeled ten-year variant** "
+              "(simulated): G4 comes in 2-6 seeds of 12 per arm instead of 0-2, and every arm's median seed still "
+              "misses it, so the limit is the material, not the horizon. The twin still reads thread 3 at "
+              "`2b3bc42`, where the CT in E2's first article cost $1,200 and 7 days at the low case, not $12,000 and "
+              "10 (C7). Why, and what it would take: [README](README.md#what-it-would-take-e2-and-i1-outside-bofn)."),
+        issues=[("c1", "resolved (thread 2, `d695074`, `d5b4e53`, `b2f263b`): the vane is now PSM's own "
+                       "(proprietary) nickel superalloy in thread 2's files, captions and re-voiced narration; "
+                       "ABD-900AM stays only as GT2023-102648's candidate alloy."),
+                ("c2", "resolved, and corrected here: the rebuilt vane's 247 mm chord is about three times the SGT-800 "
+                       "vane 1's (82 mm, est.), not twice; the 115 mm the first round gave was the energy thread's "
+                       "earlier model of PSM's own vane. Threads 1, 4 and 5 now describe PSM's vane and a "
+                       "trailing-edge coupon, and thread 3 repriced the vane builds (E2-T01, $25K-$98K) and their CT "
+                       "(E2-T02, $12K-$48K), which raised E2's mid cost from $1.45M to $1.50M; no rank moved."),
                 ("c5", "thread 3's G5 (day 1,292 at the mid case) needs field validation and long rupture tests; "
                        "the twin's G1 alone comes on day 715-1,087, so G5 falls past five years even with no "
                        "failure."),
-                ("c6", "no thread's FT-1 label says the superalloy can't be printed on FT-1 today except thread "
-                       "3's and thread 5's.")],
+                ("c6", "resolved (threads 1, 2 and 4): every label and all 11 letters say FT-1 prints the "
+                       "trailing-edge coupon's geometry in 316L, and the superalloy coupons come from a partner "
+                       "machine."),
+                ("c7", "open: the twin's E2 first article runs thread 3's E2-T02 at its low case, which thread 3 has "
+                       "since raised from $1,200 and 7 days to $12,000 and 10 days; the grid was not rerun.")],
     ),
     "N2-irradiation-capsule": dict(
         route=("The reactor's experiment safety basis, as ORNL did it: an NQA-1 procurement or dedication plan, the "
@@ -113,8 +125,8 @@ NOTES = {
               "included, qualifies at the median seed, and the vertical lab's lead is small."),
         issues=[("c5", "the twin's G5 (day 734-771) and thread 3's mid case (day 518) differ by about the twin's "
                        "discovery phase; neither waits for the 13 months of a CINR award."),
-                ("c6", "\"prints whole on FT-1\" holds in 316L, lying down; thread 4's letters already say 316L and "
-                       "a 316H lot from the atomizer.")],
+                ("c6", "\"prints whole on FT-1\" holds in 316L, lying down; thread 1's label now says so (\"in 316L "
+                       "today and 316H from the atomizer\"), as thread 4's letters already did.")],
     ),
     "I3-patient-specific": dict(
         route=("A 510(k) for the design envelope, as KLS Martin's K163579 (FDA's AM guidance, patient-matched section; "
@@ -126,12 +138,14 @@ NOTES = {
         twin=("FT-1 can't print titanium today; the twin's truth supplies its window. After G4 the twin prints 20 "
               "patient plates, each its own lot, and checks them against the envelope (profile deviation at most "
               "0.15 mm): 90-95% pass at the median seed."),
-        issues=[("c6", "the plate prints whole on FT-1 as geometry only until FT-1 has a titanium powder."),
+        issues=[("c6", "resolved (threads 1 and 4): the plate's geometry prints on FT-1 in 316L, and the Ti-6Al-4V "
+                       "plates come from partners' machines."),
                 ("c7", "the twin ran on thread 3 at `2b3bc42`, where I3-T02 cost up to $2,400 at BYU alone; it now "
                        "costs up to $8,000 with an outside lab. No gate day moves."),
-                ("c8", "thread 2 narrates and labels the plate as commercially pure titanium, but K163579's printed "
-                       "plates are Ti-6Al-4V (thread 3). The sizes agree: 100 x 8 mm on a 120 degree arc has a "
-                       "89.6 x 29.9 mm bounding box. No number moves.")],
+                ("c8", "resolved (thread 2, `d695074`; thread 5, `eaaecec`): the printed plate is Ti-6Al-4V in "
+                       "thread 2's narration, title card and README and in thread 5's anchor label, CP titanium only "
+                       "when machined. The sizes agree: 100 x 8 mm on a 120 degree arc has a 89.6 x 29.9 mm bounding "
+                       "box.")],
     ),
     "N1-debris-filter": dict(
         route=("The fuel vendor's qualification under its 10 CFR 50 Appendix B program, then lead use under 10 CFR "
@@ -140,34 +154,44 @@ NOTES = {
                "single cost), autoclave tests, strut mechanics and fatigue; CT, dye penetrant, mechanical tests and "
                "four loop campaigns (pressure drop, debris capture, flow endurance, GSI-191); then the 50.59 package, "
                "8 lead use nozzles over one or two cycles with poolside inspections, and the region-reload review. "
-               "Reduced route: a second printed nozzle from the same vendor, machine and powder reuses the material "
-               "data."),
+               "Thread 3 sizes the test and lead-use nozzles on the AMBN: one 214 mm nozzle per build on the "
+               "vendor's EOS M 290, 70-140 machine hours each. Reduced route: a second printed nozzle from the same "
+               "vendor, machine and powder reuses the material data."),
         twin=("FT-1 can't print Alloy 718 today; the twin's truth supplies its window, with a placeholder cobalt "
               "limit. The pressure drop is computed from the printed struts by a screen formula, not measured in a "
               "flow loop. Thread 3's G5 holds lead use over refueling outages after irradiated tensile at G3, so in "
-              "five years only 0-2 seeds of 12 reach G5 in any arm, though 7-10 reach G4."),
+              "five years only 0-2 seeds of 12 reach G5 in any arm, though 7-10 reach G4. The twin reads thread 3 at "
+              "`2b3bc42`, where N1-T01's test nozzles took 20-60 days, not 30-80 (C7)."),
         issues=[("c4", "the twin's campaigns were recorded with N1's earlier value of a month ($1.2M, thread 1 at "
                        "`ae11b5c`), but its tables use the head's $1.05M; they match."),
                 ("c5", "thread 3's mid case reaches G5 on day 2,310, already past the twin's five-year horizon."),
-                ("c6", "the full-size filter strip prints on FT-1 as geometry only until FT-1 has an Alloy 718 "
-                       "powder.")],
+                ("c6", "resolved (threads 1 and 4): the full-size filter strip's geometry prints on FT-1 in 316L, "
+                       "and the Alloy 718 strut coupons and nozzles come from partners' machines."),
+                ("c7", "open: thread 3's N1-T01 now takes 30-80 days instead of 20-60, a step the twin's G4 program "
+                       "reads; the grid was not rerun."),
+                ("c9", "new and open: thread 1's printed price, $7,820 at the mid ($3,160-$15,200), is below thread "
+                       "3's cost of one nozzle's M 290 build at service-bureau rates ($11,500-$45,000). A higher price "
+                       "would raise N1's value and score, not lower them.")],
     ),
 }
 
 ISSUE_TITLES = {
     "c1": "E2's printed alloy: ABD-900AM (thread 2) or not named (thread 4)",
-    "c2": "E2's size: thread 2's rebuilt vane against the field model",
+    "c2": "E2's size: thread 2's rebuilt vane against the field models",
     "c3": "I1's regional makers: thread 1's FDA lookup against thread 4",
     "c4": "Values of time: the twin against thread 1's head",
     "c5": "Calendar time: thread 3's mid case against the twin's days",
     "c6": "Printability: what FT-1 can print today",
     "c7": "The twin ran on thread 3 at 2b3bc42, not its head",
     "c8": "Small differences with no downstream effect",
+    "c9": "N1's printed price against the cost of printing one",
 }
+# headings that don't follow "Cn. title"
+HEADING = {"c9": "C9 (new). N1's printed price against the cost of printing one"}
 
 
 def anchor(cid: str) -> str:
-    t = f"{cid} {ISSUE_TITLES[cid]}".lower()
+    t = HEADING.get(cid, f"{cid} {ISSUE_TITLES[cid]}").lower()
     keep = "".join(ch for ch in t if ch.isalnum() or ch in " -")
     return keep.replace(" ", "-")
 
@@ -442,8 +466,9 @@ def page(D, pid, rows, rank, scen) -> str:
         "", "## 4. Discovery to qualification on the twin (thread 5)", "", section_twin(D, pid),
         "", "## 5. Letters of intent: the top three (thread 4)", "", section_loi(D, pid),
         "", "## 6. Where the threads disagree for this part", "",
-        f"For all six parts, the 182 volume figures in thread 4's letters match thread 1's head, and thread 2's "
-        f"animated test order matches thread 3's head ([C8](CONSISTENCY.md#{anchor('c8')})). For this part:", "",
+        f"Status at the threads' heads (second round). For all six parts, the 182 volume figures in thread 4's "
+        f"letters match thread 1's head, and thread 2's animated test order matches thread 3's head "
+        f"([C8](CONSISTENCY.md#{anchor('c8')})). For this part:", "",
     ]
     for cid, note in NOTES[pid]["issues"]:
         body.append(f"- **[{cid.upper()}. {ISSUE_TITLES[cid]}](CONSISTENCY.md#{anchor(cid)}):** {note}")
@@ -461,7 +486,7 @@ FT1_SENTENCE = {
     "I1-interbody-cage": "FT-1 can't print Ti-6Al-4V today, and the cage's 0.16-0.37 mm struts are below its "
                          "estimated 0.4 mm limit.",
     "E2-cooled-vane": "FT-1 can't print the superalloy today, and thread 2's rebuilt vane doesn't fit it even as a "
-                      "full-size slice.",
+                      "full-size slice, so FT-1 prints a trailing-edge coupon in 316L as a geometry check.",
     "N2-irradiation-capsule": "FT-1 prints 316L today, not 316H, and fits the 64 mm capsule only lying down.",
     "I3-patient-specific": "FT-1 can't print titanium today, so on FT-1 the plate is test geometry only.",
     "N1-debris-filter": "FT-1 can't print Alloy 718 today, so on FT-1 the filter strip is test geometry only.",
