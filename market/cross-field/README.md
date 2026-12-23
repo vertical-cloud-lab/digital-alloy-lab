@@ -70,8 +70,8 @@ Prices are in 2025-2026 US dollars per part.
 
 - **Ranked by the value of a 40 % faster qualification, the energy and fission parts lead.** In order: cooled vanes (E2),
   debris filters (N1), hydrogen burners (E1). Thread 3 puts their qualification at 1.8-4.4 years (E1), 1.8-5.3 years (E2) and
-  3.3-9.3 years (N1), and a qualified alloy or process there is worth $14-29M a year. Cutting 40 % of that time is worth
-  $19-41M per part. The vanes are the hardest part to qualify (difficulty 5) and the biggest market by spend (about $1.7B a
+  3.3-9.3 years (N1), and a qualified alloy or process there is worth $14-29M a year. Cutting 40 % of that time and 20 % of
+  its cost is worth $19-41M per part. The vanes are the hardest part to qualify (difficulty 5) and the biggest market by spend (about $1.7B a
   year at mid).
 - **The spine cage (I1) is the biggest unit market but the smallest qualification prize of the big three.** Its numbers:
   - about 330,000 metal cages a year in the US, about $1B of hospital spend, more than half of them printed (est.)
@@ -322,7 +322,7 @@ The Intermountain West holders, and the city on their latest clearance:
 | E1 | US fleet with announced hydrogen blending, by model and burner count | **Closed.** 9 plants, models for 8. Burner counts are sourced for the M501JAC and estimated for the rest |
 | E1 | New-unit vs retrofit split | **Closed, as an estimate.** In the US hydrogen fleet, about 60 % of burners are on new units and 40 % on retrofits and tests. Worldwide, new units are about half of the burners made a year |
 | E1 | One public price point | **Closed with a proxy.** No public price for a premix burner was found, by manual search or by Edison. The nearest public prices are fuel-nozzle sets from Pasadena's city council: GE's $481,500 for a new LM6000 PG set (2024), about $16K a nozzle (est. 30 a set), and an aftermarket bid of $486,427 for another unit's set (2025). The E1 mid of $15-20K a burner agrees. There is also a $3.73M hydrogen-burner development program |
-| I1 | Printed share of the 250,000-450,000 metal cages | **Estimated, not sourced:** 40 / 55 / 80 %. No source publishes it. The estimate rests on 38 printed-cage clearances a year, 4WEB's 100,000 procedures, and the shift of ONN's metal share to 65 % |
+| I1 | Printed share of the 250,000-450,000 metal cages | **Estimated, not sourced:** 40 / 55 / 80 %. No source publishes it. The estimate rests on 38 printed-cage clearances a year, 4WEB's 100,000 procedures, and the shift of ONN's metal share to 65 %. A trade report (method not public) puts printed titanium at 36.5 % of worldwide lumbar-cage revenue in 2025, which matches 55 % printed x 65 % metal = 36 % |
 | I1 | The 122 cleared cage products by maker and state | **Closed.** openFDA found 120 of them under 99 holder names, 9 of them in the Intermountain West |
 | E2 | A sourced count of hot-gas-path inspections a year | **Partly closed.** About 1,760 a year (range 1,500-2,500) from fleet size, hours and interval. No published count |
 | E2 | Printed share of replacement vanes | **Estimated:** about 1 % (Edison: under 5 %). No published figure. The documented programs are Siemens Energy, Baker Hughes and PSM |
