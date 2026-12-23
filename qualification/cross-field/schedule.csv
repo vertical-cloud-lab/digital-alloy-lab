@@ -128,7 +128,7 @@ N1-debris-filter,N1-M04,material,G3,Autoclave corrosion in simulated PWR primary
 N1-debris-filter,N1-M05,material,G3,"Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C",105,470,210,842,315,1215,True,True,True
 N1-debris-filter,N1-M06,material,G3,"Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate)",105,125,210,242,315,360,False,False,False
 N1-debris-filter,N1-M07,material,G3,High-cycle fatigue of mesh struts (flow-induced vibration),105,135,210,270,315,405,False,False,False
-N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co against the 0.10 wt % planning limit (1 per build)",105,115,210,228,315,340,False,False,False
+N1-debris-filter,N1-M08,material,G3,"Chemistry of printed material, including Co against the 0.05 wt % planning limit (1 per build)",105,115,210,228,315,340,False,False,False
 N1-debris-filter,N1-M09,material,G3,"Density, porosity and microstructure",105,115,210,228,315,340,False,False,False
 N1-debris-filter,N1-T01,part,G4,Build test nozzles: 3 full bottom nozzles plus filter strips,125,145,242,282,360,420,False,False,False
 N1-debris-filter,N1-T02,part,G4,"CT and dimensional inspection of each nozzle: strut diameters within about 10 %, mesh openings",145,155,282,302,420,450,False,False,False

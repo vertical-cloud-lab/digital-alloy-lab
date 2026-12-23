@@ -160,13 +160,19 @@ Two of them have two parts, so they are answered here as seven.
   test run cold: KEPCO Nuclear Fuel matched only the flow rate.
 
 **3. The cobalt limit for a low-cobalt 718** (N1-M01 and N1-M08).
-- **The planning limit is 0.10 wt % Co.** In 1982, Westinghouse specified its fuel-assembly Inconel 718 spring sets
-  and top and bottom grids at 0.10 wt % cobalt (actual 0.04 %). Its 304 stainless top and bottom nozzles were specified
-  at 0.12 % (actual 0.09 %). Source: [EPRI NP-2681, Table B-5](https://www.osti.gov/biblio/6736593).
-- **Commercial 718 allows ten times that.** ASTM B637 permits up to 1.0 % cobalt, and the 718 sources in VTT's 2020
-  review held 0.47-1.0 % ([VTT-R-00184-20](https://sarjaweb.vtt.fi/julkaisut/muut/2020/VTT-R-00184-20.pdf)).
-- **Today's limit for a printed nozzle is not public.** The 0.10 % figure is a planning value, to be confirmed in the
-  letter of intent ([#639](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/639)).
+- **The planning limit is 0.05 wt % Co,** the stricter of the two public figures, so powder that meets it meets both
+  (judgment).
+  - **0.05 %:** a 2021 ORNL report says cobalt "is specified as 0.05% maximum for high Ni alloys for nuclear
+    applications", citing a 2012 industry report on nickel alloys for fuel assemblies (A.N.T. International's, which is
+    not public) ([ORNL/SPR-2021/2093](https://doi.org/10.2172/1819561), section 6.1).
+  - **0.10 %:** in 1982, Westinghouse specified its fuel-assembly Inconel 718 spring sets and top and bottom grids at
+    0.10 wt % cobalt (actual 0.04 %), and its 304 stainless top and bottom nozzles at 0.12 % (actual 0.09 %)
+    ([EPRI NP-2681, Table B-5](https://www.osti.gov/biblio/6736593)).
+- **Commercial 718 allows ten to twenty times that.** ASTM B637 permits up to 1.0 % cobalt, and the 718 sources in
+  VTT's 2020 review held 0.47-1.0 % ([VTT-R-00184-20](https://sarjaweb.vtt.fi/julkaisut/muut/2020/VTT-R-00184-20.pdf)).
+- **Today's limit for a printed nozzle is not public.** The same ORNL report found that the permissible cobalt levels
+  in fuel hardware "were not found in open literature". The planning value is to be confirmed in the letter of intent
+  ([#639](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/639)).
 - **BYU can check it.** The ICP-MS measures cobalt at these levels.
 
 **4. ASTM F2077 static and fatigue access for `I1`** (I1-T03 to I1-T08).
@@ -732,7 +738,7 @@ N1-M05, the largest single cost.
 | N1-M05 | Irradiated tensile of printed 718: about 50 specimens irradiated in a research reactor, tested at RT and 300 C | fuel vendor qualification (Westinghouse precedent) | 50 specimens | n/a | n/a | n/a | outside |
 | N1-M06 | Strut and mesh mechanics: strut tensile, mesh crush and lateral impact (a debris-impact surrogate) | strut-scale data set | 20 specimens | n/a | n/a | n/a | BYU + outside |
 | N1-M07 | High-cycle fatigue of mesh struts (flow-induced vibration) | strut-scale data set | 12 specimens | 24 | 12 | 6 | BYU + outside |
-| N1-M08 | Chemistry of printed material, including Co against the 0.10 wt % planning limit (1 per build) | spec acceptance | 3 samples | n/a | n/a | n/a | BYU + outside |
+| N1-M08 | Chemistry of printed material, including Co against the 0.05 wt % planning limit (1 per build) | spec acceptance | 3 samples | n/a | n/a | n/a | BYU + outside |
 | N1-M09 | Density, porosity and microstructure | process control | 6 specimens | n/a | n/a | n/a | BYU |
 <!-- END generated: specimens N1-debris-filter -->
 
@@ -898,7 +904,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   the matrix prices handling and examination only (`R-IRR` and `R-PIE` are estimates). Engine runs and plant hours belong
   to the OEM and the plant.
 - **What is not public.**
-  - A fuel vendor's cobalt limit for a printed 718 nozzle (0.10 % is the 1982 value).
+  - A fuel vendor's cobalt limit for a printed 718 nozzle (the public figures are 0.10 % from 1982 and 0.05 % from a
+    2012 industry report, quoted by ORNL in 2021).
   - A per-capsule HFIR price.
   - Loop-campaign prices.
   - OEM rig and engine specifications.
@@ -918,7 +925,8 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
   - the minimum tensile properties of ASTM F3055, quoted from a secondary paper and not checked;
   - an "ECCC and ISO 6303" rule on test length, not checked (the matrix uses ASME's 20,000 h for 100,000 h instead);
   - industry durations given without sources;
-  - a cobalt limit of 0.05 wt % for in-core stainless steel, which the answer itself calls proprietary and unconfirmed;
+  - a cobalt limit of 0.05 wt % for in-core stainless steel, which the answer itself calls proprietary and unconfirmed
+    (the 0.05 % used in gap 3 is ORNL's figure for nickel alloys, found separately);
   - figures from inside the 2026 powder study that its abstract doesn't give (oxygen as a share of the limit, nitrogen,
     hydrogen).
 
@@ -941,7 +949,7 @@ The hand-off allowed two swaps if the data argued for them. Neither is made, and
 - **NRC and the nuclear record:**
   - 10 CFR 50 Appendix B and 50.59, the NRC's AMT pages, and the 2019 notice on lead test assemblies;
   - Westinghouse's NRC workshop slides (ML20344A013, ML23324A243) and the AMBN flysheet;
-  - EPRI NP-2681 (cobalt);
+  - EPRI NP-2681 and ORNL/SPR-2021/2093 (cobalt);
   - ORNL/TM-2025/4179, ORNL/TM-2026/4484 and ORNL/TM-2018/897 (capsules), and ORNL/TM-2021/2210 (the Browns Ferry
     channel fasteners);
   - ANL-AMMT-028 (the draft code case) and DOE O 414.1F;
