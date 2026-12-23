@@ -46,8 +46,9 @@ anchors/             the anchor meshes: the field threads' reconstructions (digi
                      MIT) and this thread's grade C rebuild of the E2 vane (STL and STEP)
 
 Anatomy (I1 and I3 scenes): BodyParts3D 4.0, (c) The Database Center for Life Science, licensed under CC BY 4.0
-(https://creativecommons.org/licenses/by/4.0/), a reference adult body, not a patient; meshes decimated, cut and
-placed by this thread. Everything else is rebuilt from public dimensions in assemblies/cross-field/scripts/ on the
+(https://creativecommons.org/licenses/by/4.0/), a reference adult body, not a patient; meshes scaled from mm,
+smoothed with one subdivision level, cut and placed by this thread. The resections, the fibula flap and the hardware
+are drawn by this thread (grade D). Everything else is rebuilt from public dimensions in assemblies/cross-field/scripts/ on the
 issue-637 branch. These are reconstructions, not the makers' CAD.
 """
 

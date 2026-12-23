@@ -706,6 +706,7 @@ def credits_card():
 
 
 def add_credits(cut):
+    cut.markers.append((cut.t(), "Sources and credits"))
     cut.frame(credits_card())
     d_nar = cut.say(N.OUTRO, "outro")
     cut.hold(max(4.0, d_nar))
