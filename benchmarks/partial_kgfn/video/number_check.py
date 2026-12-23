@@ -135,12 +135,12 @@ check("s2", "both", "4.9 times lower / 4.9\u00d7 lower", f"10^{abs(am['mean']):.
       "the write-up's 4.9; unrounded 4.95, and 10^0.69 (the shown mean) is 4.90")
 check("s2", "on screen", f"{iv(p['a-map'])}, p < 0.001", f"{iv(am)}, {pval(am['p'])}", "as above",
       on_screen("p < 0.001"), iv(p["a-map"]) == iv(am) and am["p"] < 1e-3)
-check("s2", "both", "four-node test problem: no clear difference, \u22120.00 [\u22120.34, +0.31]",
+check("s2", "both", "four-node test problem: no clear difference, 0.00 [\u22120.34, +0.31] (shown without the sign of \u22120.00)",
       "Manu, EIFN q = 1, M = 8, 48 seeds: -0.00 [-0.34, +0.31], p = 0.98",
       cite("RESULTS.md", "| Manu | 8 (first session) | 48 | -0.00 [-0.34, +0.31] | 0.98 |") + "; "
       + cite("RESULTS.md", "one four-node problem"),
       spoken("s2_manu", "four-node test problem, the two options showed no clear difference")
-      and on_screen("Four-node problem: (a) vs (d), \u22120.00 [\u22120.34, +0.31], no clear difference"), True)
+      and on_screen("Four-node problem: (a) vs (d), 0.00 [\u22120.34, +0.31], no clear difference"), True)
 
 # S3: batches on Manu (EIFN, MC pending points minus exact fantasy models, cost 2240)
 S3 = VD["s3"]
@@ -199,10 +199,10 @@ check("s4", "both", "48 seeds", f"(a) {min(c4['pkgfn_long']['n'])}, EIFN {min(c4
       PKS["seeds_at_budget"]["pkgfn_long"]["refined"]["24"] == 48 and min(c4["pkgfn_long"]["n"]) == 48
       and min(c4["eifn_sab"]["n"]) == 48, "the (d) line (dashed, no seed lines) averages 47 seeds from 23.75")
 largest = min((P[b]["mean"], b) for b in ("2", "4", "8", "12", "16", "20", "24"))[1]
-check("s4", "both", "lead largest at 16: 1.9 times / \u201c1.9\u00d7\u201d, \u201cAt 16 passes: 1.9\u00d7 lower\u201d",
+check("s4", "both", "lead largest 16 passes into the budget: 1.9 times / \u201c1.9\u00d7\u201d, \u201cAt 16 passes: 1.9\u00d7 lower\u201d",
       f"ratio {L['ratio_16']:.3f}; largest lead at {largest} of 2-24",
       "results_pkgfn/summary.json `lead_16_to_24`, `paired`; " + cite("RESULTS.md", "is largest at 16, 1.9 times lower regret"),
-      spoken("s4_lead16", "largest at 16 passes: 1.9 times") and on_screen("At 16 passes: 1.9\u00d7 lower"),
+      spoken("s4_lead16", "largest 16 passes into the budget: 1.9 times") and on_screen("At 16 passes: 1.9\u00d7 lower"),
       f"{L['ratio_16']:.1f}" == "1.9" and largest == "16")
 for n in ("16", "24"):
     c, v = L[n], VD["s4"]["paired_a_eifn"][n]
@@ -226,21 +226,21 @@ check("s4", "both", "whether EIFN closes the gap is unclear: a third on average,
       and spoken("s4_closes", "from none of it to three quarters")
       and on_screen("By 24, EIFN closes 32% of the lead on average (interval: none to \u00be)"),
       f"{L['lead_gone']:.0%}" == "32%" and ch["lo"] < 0 and 0.7 <= ch["hi"] / lead16 <= 0.8 and ch["p"] > 0.05)
-check("s4", "both", "the 25 seeds that finished first had suggested 60%; the easier seeds, it overstated",
+check("s4", "both", "an early look at the first 25 seeds to finish had suggested 60%; the easier seeds, it overstated",
       "25 seeds: 2.4\u00d7 at 16 to 1.4\u00d7 at 24, so 1 - log 1.4 / log 2.4 = "
       f"{1 - math.log10(1.4) / math.log10(2.4):.0%} closed",
       cite("RESULTS.md", "not the 60% that the 25 seeds finished before suggested") + "; "
       + cite("RESULTS.md", "overstated the closing: they were the easier seeds"),
-      spoken("s4_60", "The 25 seeds that finished first had suggested 60 percent; they were the easier seeds, and overstated it")
+      spoken("s4_60", "An early look, at the first 25 seeds to finish, had suggested 60 percent; those were the easier seeds, and overstated it")
       and on_screen("The first 25 seeds to finish (the easier ones) overstated it: 60%"),
       round(1 - math.log10(1.4) / math.log10(2.4), 1) == 0.6)
 Pc = PKS["paired"]["pkgfn_long - eifn_c (regret_recommended)"]["24"]
-check("s4", "both", "against issue 343's own EIFN runs, the lead at 24 is 1.3 times, not significant / "
+check("s4", "both", "issue 343's own EIFN runs, set up a little differently: a smaller lead at 24, 1.3 times, not significant / "
       "\u201c1.3\u00d7 at 24, interval spans 0\u201d",
       f"{iv(Pc)}, {times(Pc['mean'])}, {pval(Pc['p'])}, n = {Pc['n']} (C's rule, the only score C's runs have)",
       "results_pkgfn/summary.json `paired[pkgfn_long - eifn_c (regret_recommended)]`; "
       + cite("RESULTS.md", "1.3 times at 24 (interval reaching 0)"),
-      spoken("s4_c", "Against issue 343's own EIFN runs, the lead at 24 is 1.3 times, and not significant")
+      spoken("s4_c", "Issue 343's own EIFN runs, set up a little differently, give a smaller lead at 24: 1.3 times, and not significant")
       and on_screen("Issue 343's EIFN runs, on its score: 1.3\u00d7 at 24, interval spans 0"),
       times(Pc["mean"]) == "1.3\u00d7" and Pc["lo"] < 0 < Pc["hi"] and Pc["p"] > 0.05 and Pc["n"] == 48)
 Pd = PKS["paired"]["pkgfn_long - pkgfn_d_long (regret_refined)"]
@@ -314,8 +314,9 @@ check("s5", "on screen", "CALPHAD screen 1.4\u00d710\u207b\u2077; atomization 6.
       and on_screen("A screen wins per dollar, 21\u00d7 over"),
       f"{kc['kg_per_cost_median']:.1e}" == "1.4e-07" and f"{kp['kg_per_cost_median']:.1e}" == "6.5e-09"
       and round(kc["kg_per_cost_median"] / kp["kg_per_cost_median"]) == 21)
-check("s5", "spoken", "the next $1 screen beats the $300 atomization", "$1 against $300 (per dollar, as above)",
-      "run file `group_costs`", spoken("s5_why", "the next $1 screen beats the $300 atomization"), costs[:2] == [1.0, 300.0])
+check("s5", "spoken", "screening a new composition for $1 beats atomizing a screened one for $300",
+      "$1 against $300 (per dollar, as above)", "run file `group_costs`",
+      spoken("s5_why", "screening a new composition for $1 beats atomizing a screened one for $300"), costs[:2] == [1.0, 300.0])
 pk, ei = S5["pk_curve"][-1], S5["eifn_curve"][-1]
 check("s5", "both", "on this seed, EIFN ends lower; pKGFN better on 31 of the 48",
       f"seed 21 at 24: pKGFN {10 ** pk:.1e}, EIFN {10 ** ei:.1e}; {L['24']['a_better']} of {L['24']['n']}",

@@ -103,8 +103,11 @@ class Canvas:
         self.bg.set_xlim(0, W)
         self.bg.set_ylim(H, 0)
         self.bg.axis("off")
-        self.fade = Rectangle((0, 0), W, H, color="white", zorder=1000, alpha=0)
-        self.bg.add_patch(self.fade)
+        # the dip through white at scene changes: a figure-level patch, drawn over every axes
+        # (in the background axes it sat under the charts, which then vanished in one frame)
+        self.fade = Rectangle((0, 0), 1, 1, transform=self.fig.transFigure, facecolor="white", edgecolor="none",
+                              zorder=1000, alpha=0)
+        self.fig.add_artist(self.fade)
         self.synth = None
         if synth_label:
             self.synth = self.text(1890, 1048, SYNTH, size=SMALL, color=TEXT2, ha="right", va="center", z=900,
@@ -265,10 +268,13 @@ class S0(Scene):
         self.t2 = cv.text(110, 360, "Bayesian optimization on the lab's LPBF network", color=TEXT)
         self.t3 = cv.text(110, 435, "Issues 343 and 464 · December 2026", color=TEXT2)
         self.chain = Chain(cv, y_label=585, y_box=670, inside=[f"${c}" for c in GCOST])
-        self.note = cv.text(960, 860, SYNTH, ha="center", weight="semibold", z=20,
-                            bbox=dict(boxstyle="round,pad=0.55,rounding_size=0.8", fc="white", ec=TEXT2, lw=2.5))
+        # set in the corner label's weight and padding, so it lands exactly on it (no doubled text)
+        self.note = cv.text(960, 860, SYNTH, ha="center", z=20,
+                            bbox=dict(boxstyle="round,pad=0.35,rounding_size=0.6", fc="white", ec=TEXT2, lw=2.5))
         self.cv.synth.set_alpha(0)
         self.cv.synth.get_bbox_patch().set_alpha(0)
+        r = cv.fig.canvas.get_renderer()
+        self.x_end = 1890 - cv.synth.get_window_extent(r).width / 2   # the corner label's center
 
     def update(self, t):
         q = self.q
@@ -280,9 +286,10 @@ class S0(Scene):
         a = ease(t, q.s("s0_synthetic"), 0.5)
         fly = ease(t, q.T - 1.6, 1.0)
         # the notice shrinks into the corner label the other scenes keep
-        x0, y0, x1, y1 = 960, 860, 1890 - 412, 1048
+        x0, y0, x1, y1 = 960, 860, self.x_end, 1048
         self.note.set_position((x0 + (x1 - x0) * fly, y0 + (y1 - y0) * fly))
         self.note.set_fontsize(BODY + (SMALL - BODY) * fly)
+        self.note.get_bbox_patch().set_linewidth(2.5 - 1.5 * fly)
         self.note.set_alpha(a * (1 - ease(t, q.T - 0.7, 0.3)))
         self.note.get_bbox_patch().set_alpha(a * (1 - ease(t, q.T - 0.7, 0.3)))
         s = ease(t, q.T - 0.7, 0.3)
@@ -331,9 +338,9 @@ class S1(Scene):
         times = [q.kw("s1_calphad", "Cal-fad"), q.kw("s1_chain", "atomized"), q.kw("s1_chain", "single"),
                  q.kw("s1_chain", "pads"), q.kw("s1_chain", "monitored"), q.kw("s1_chain", "density"),
                  q.kw("s1_chain", "tensile")]
-        ghost = 0.22 * ease(t, q.s("s1_network") + 0.2, 0.6)  # the whole network, faint, while it is introduced
+        ghost = 0.5 * ease(t, q.s("s1_network") + 0.2, 0.6)  # the whole network, half strength, while it is introduced
         for i in range(7):
-            ch.show(i, ghost + (1 - 0.22) * ease(t, times[i] - 0.2, 0.4))
+            ch.show(i, ghost + (1 - 0.5) * ease(t, times[i] - 0.2, 0.4))
             # outline the step being named; the tensile test stays outlined once the goal is stated
             hl = ease(t, times[i] - 0.2, 0.3) * (1 - ease(t, times[i] + 1.0, 0.4))
             if i == 6 and t >= q.s("s1_goal"):
@@ -352,7 +359,7 @@ class S1(Scene):
         if t0 <= t < t1 + 0.6:
             u = ((t - t0) / 2.4) % 1.0
             x = CHAIN_X[0] + u * (CHAIN_X[-1] - CHAIN_X[0])
-            self.pulse.set_offsets([[x, ch.y_box + 62]])
+            self.pulse.set_offsets([[x, ch.y_box + 76]])
             self.pulse.set_alpha(min(1.0, 3 * (t1 + 0.6 - t)))
         else:
             self.pulse.set_offsets(np.empty((0, 2)))
@@ -433,15 +440,21 @@ class S2(Scene):
         for j in range(1, len(order)):
             px[order[j]] = max(px[order[j]], px[order[j - 1]] + 64)
         shift = max(0.0, px[order[-1]] - 600)
+        self.lead = {}
+        x_end = ax.transData.transform((24, 0))[0] + 8
         for name, col, label in keys:
-            self.lab[name] = cv.text(1455, px[name] - shift, label, alpha=0)
+            y_line = H - ax.transData.transform((24, ends[name]))[1]
+            self.lab[name] = cv.text(1462, px[name] - shift, label, alpha=0)
+            # a leader in the line's color, from its end to its label (labels are nudged apart)
+            self.lead[name], = cv.bg.plot([x_end, 1450], [y_line, px[name] - shift], color=C[col], lw=3, alpha=0,
+                                          solid_capstyle="round", zorder=4)
         self.chart = [ax]
         p = D["paired"]
         self.r1 = cv.text(110, 800, f"(a) vs (d): 1.6× lower · {sgn(p['a-d']['mean'])} "
-                          f"[{sgn(p['a-d']['lo'])}, {sgn(p['a-d']['hi'])}], p = 0.002", alpha=0)
+                          f"[{sgn(p['a-d']['lo'])}, {sgn(p['a-d']['hi'])}] log10, p = 0.002", alpha=0)
         self.r2 = cv.text(110, 866, f"(a) vs MAP GP: 4.9× lower · {sgn(p['a-map']['mean'])} "
-                          f"[{sgn(p['a-map']['lo'])}, {sgn(p['a-map']['hi'])}], p < 0.001", alpha=0)
-        self.r3 = cv.text(110, 932, f"Four-node problem: (a) vs (d), {MINUS}0.00 [{MINUS}0.34, +0.31], no clear difference",
+                          f"[{sgn(p['a-map']['lo'])}, {sgn(p['a-map']['hi'])}] log10, p < 0.001", alpha=0)
+        self.r3 = cv.text(110, 932, f"Four-node problem: (a) vs (d), 0.00 [{MINUS}0.34, +0.31], no clear difference",
                           color=TEXT2, alpha=0)
 
     def update(self, t):
@@ -494,6 +507,7 @@ class S2(Scene):
                 ln.set_alpha(0.16 * thin * c)
             self.thick[name].set_alpha(thick * c)
             self.lab[name].set_alpha(thick * c)
+            self.lead[name].set_alpha(thick * c)
         self.r1.set_alpha(ease(t, q.s("s2_result"), 0.5))
         self.r2.set_alpha(ease(t, q.kw("s2_result", "and four"), 0.5))
         self.r3.set_alpha(ease(t, q.s("s2_manu"), 0.5))
@@ -607,8 +621,8 @@ class S4(Scene):
         self.chain = Chain(cv, y_label=230, y_box=320, inside=[f"${c}" for c in GCOST])
         self.e_lab = cv.text(110, 470, "EIFN: a whole pass, $1,051 each", alpha=0)
         self.p_lab = cv.text(110, 545, "pKGFN: one step at a time, best value per $", alpha=0)
-        self.e_sw, = cv.bg.plot([60, 95], [470, 470], color=C["ei_a"], lw=10, alpha=0)
-        self.p_sw, = cv.bg.plot([60, 95], [545, 545], color=C["pk_a"], lw=10, alpha=0)
+        self.e_sw, = cv.bg.plot([46, 82], [470, 470], color=C["ei_a"], lw=10, alpha=0)
+        self.p_sw, = cv.bg.plot([46, 82], [545, 545], color=C["pk_a"], lw=10, alpha=0)
         self.budget = cv.text(110, 680, "Same start: 16 complete passes. Same budget: 24 more.", weight="semibold", alpha=0)
         self.steps = [s["g"] for s in D["s5"]["steps"][:40]]  # a real run's first choices (seed 21)
         self.part_a = [self.e_lab, self.p_lab, self.e_sw, self.p_sw, self.budget]
@@ -638,8 +652,8 @@ class S4(Scene):
         hs = [Line2D([], [], color=C["ei_a"], lw=6), Line2D([], [], color=C["pk_a"], lw=6),
               Line2D([], [], color=C["pk_d"], lw=6, ls=(0, (6, 3)))]
         self.legend = ax.legend(hs, ["EIFN", "pKGFN (a)", "pKGFN (d)"], loc="lower center", ncol=3, fontsize=BODY, frameon=True,
-                                framealpha=0.92, edgecolor="#dddddd", handlelength=1.4, borderpad=0.25, columnspacing=1.0,
-                                handletextpad=0.4, borderaxespad=0.2, bbox_to_anchor=(0.5, -0.01))
+                                framealpha=0.92, edgecolor="#dddddd", handlelength=1.2, borderpad=0.25, columnspacing=0.7,
+                                handletextpad=0.35, borderaxespad=0.2, bbox_to_anchor=(0.52, -0.01))
         self.legend.set_zorder(30)
         # markers at 16 and 24
         p = s4["paired_a_eifn"]
@@ -649,14 +663,15 @@ class S4(Scene):
             ya, ye = self.thick["pkgfn_long"][0][i], self.thick["eifn_sab"][0][i]
             br, = ax.plot([n, n], [ya, ye], color=TEXT, lw=4, alpha=0, zorder=8, marker="_", ms=22, mew=4)
             tx = ax.text(n - 0.4, ya - 0.65, ratio, fontsize=BODY, fontweight="semibold", color=TEXT, ha="right",
-                         va="center", alpha=0, zorder=9)
+                         va="center", alpha=0, zorder=9,
+                         bbox=dict(boxstyle="round,pad=0.12,rounding_size=0.3", fc="white", ec="none", alpha=0))
             self.marks[n] = (br, tx)
         # right-hand cards with the per-seed differences
         self.cards = {}
         for k, (n, head) in enumerate(((16, "At 16 passes: 1.9× lower"), (24, "At 24 passes: 1.5× lower"))):
             y0 = 200 + 262 * k
             c = p[str(n)]
-            bx = box(cv, 1535, y0 + 120, 700, 245, fc="white", ec="#d0d0d0", lw=2, z=2)
+            bx = box(cv, 1535, y0 + 123, 700, 252, fc="white", ec="#d0d0d0", lw=2, z=2)
             hd = cv.text(1200, y0 + 30, head, weight="semibold")
             sax = cv.axes(1210, y0 + 60, 1860, y0 + 125)
             sax.set_xlim(-2.4, 1.0)
@@ -670,7 +685,7 @@ class S4(Scene):
             arts = mean_ci_strip(sax, c["d"], c["mean"], c["lo"], c["hi"], 0, (C["pk_a"], C["ei_a"]), jitter=0.45, size=75)
             pv = "p < 0.001" if c["p"] < 1e-3 else f"p = {c['p']:.3f}"
             l1 = cv.text(1200, y0 + 160, f"{sgn(c['mean'])} [{sgn(c['lo'])}, {sgn(c['hi'])}] log10", alpha=0)
-            l2 = cv.text(1200, y0 + 215, f"{pv} · better on {c['a_better']} of {c['n']}", color=TEXT2, alpha=0)
+            l2 = cv.text(1200, y0 + 211, f"{pv} · better on {c['a_better']} of {c['n']}", color=TEXT2, alpha=0)
             self.cards[n] = (bx, hd, sax, arts, l1, l2)
         self.b1 = cv.text(110, 770, "By 24, EIFN closes 32% of the lead on average (interval: none to ¾)", alpha=0)
         self.b2 = cv.text(110, 830, "The first 25 seeds to finish (the easier ones) overstated it: 60%", color=TEXT2, alpha=0)
@@ -688,13 +703,17 @@ class S4(Scene):
         tp1 = q.e("s4_methods") + 0.6
         lit = np.zeros(7)
         color = C["ei_a"]
+        def pulse(x, d):   # 0.1 s rise, then a fall to 0 at d
+            return min(x / 0.1, 1.0) * max(0.0, 1 - x / d) if x >= 0 else 0.0
         if te0 <= t < tp0:
-            lit[:] = max(0.0, 1 - ((t - te0) % 1.1) / 0.8)
+            ps = te0 + 1.1 * int((t - te0) / 1.1)
+            if ps + 0.8 <= tp0:   # only pulses that finish before pKGFN takes over
+                lit[:] = pulse(t - ps, 0.8)
         elif tp0 <= t < tp1 + 3:
             k = int((t - tp0) / 0.55)
-            lev = max(0.0, 1 - ((t - tp0) % 0.55) / 0.45)
-            if k < len(self.steps):
-                lit[GROUPS.index(self.steps[k])] = lev
+            ps = tp0 + 0.55 * k
+            if k < len(self.steps) and ps + 0.45 <= tp1 + 3:
+                lit[GROUPS.index(self.steps[k])] = pulse(t - ps, 0.45)
             color = C["pk_a"]
         for i in range(7):
             ch.light(i, lit[i], color)
@@ -733,6 +752,7 @@ class S4(Scene):
             if nn == 16:
                 a = ease(t, q.kw("s4_lead16", "largest"), 0.5)
             set_alpha([br, tx], a)
+            tx.get_bbox_patch().set_alpha(0.85 * a)
         for nn, (bx, hd, sax, arts, l1, l2) in self.cards.items():
             a = ease(t, q.kw("s4_lead16", "largest") if nn == 16 else q.s("s4_lead24"), 0.5)
             set_alpha([bx, hd, l1, l2], a)
@@ -777,10 +797,10 @@ class S5(Scene):
         ax.set_ylim(-3.4, -1.2)
         ax.set_xticks([0, 8, 16, 24])
         log_ticks(ax, -3, -2)
-        self.rhdr = cv.text(990, 590, "Regret:", weight="semibold")
+        self.rhdr = cv.text(990, 590, "Regret:")
         self.rl = []
         for k, (lab, col, x0) in enumerate((("pKGFN (a)", "pk_a", 1205), ("EIFN", "ei_a", 1560))):
-            ln, = cv.bg.plot([x0, x0 + 45], [590, 590], color=C[col], lw=8)
+            ln, = cv.bg.plot([x0 - 10, x0 + 35], [590, 590], color=C[col], lw=8)
             self.rl.append((ln, cv.text(x0 + 58, 590, lab)))
         self.g = np.array(self.D["s4"]["grid"])
         self.pk = np.array([np.nan if v is None else v for v in D["pk_curve"]], float)
@@ -818,8 +838,9 @@ class S5(Scene):
         q = self.q
         t0 = q.s("s5_flash") + 0.3
         t1 = t0 + 6.0
-        t2 = q.s("s5_count") + 0.4
-        t3 = q.e("s5_count")
+        # the run ends as the narration gives its count ("screened 134"), so the counter already shows it
+        t3 = q.kw("s5_count", "screened")
+        t2 = t3 - 3.0
         k0, k1, k2 = 24, self.atom_step + 1, self.n
         if t < t0:
             return 0.0
@@ -876,7 +897,7 @@ class S5(Scene):
         set_alpha([self.all1, self.all2, self.all3], a1)
         a2 = ease(t, q.s("s5_why") - 0.2, 0.35)
         set_alpha([self.why1, self.why2, self.why3], a2)
-        self.why4.set_alpha(ease(t, q.kw("s5_why", "so the"), 0.4))
+        self.why4.set_alpha(ease(t, q.kw("s5_why", "beats"), 0.4))
         self.end1.set_alpha(ease(t, q.s("s5_seedresult"), 0.5))
         self.end2.set_alpha(ease(t, q.kw("s5_seedresult", "P-K-G-F-N"), 0.5))
 

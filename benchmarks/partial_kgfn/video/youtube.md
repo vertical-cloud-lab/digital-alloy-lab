@@ -22,8 +22,8 @@ Chapters
 1:03 2. Carrying the uncertainty
 1:59 3. Batches
 2:49 4. pKGFN against EIFN
-4:03 5. Where the money goes
-5:01 6. What to use now, and the data
+4:09 5. Where the money goes
+5:07 6. What to use now, and the data
 
 Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878
 Issue 343, pull request 381: https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/381
@@ -38,14 +38,16 @@ Every curve and count was drawn from the saved runs, and every number was checke
 Title: Which experiment next? pKGFN against EIFN on the lab's LPBF network (short version)
 
 ```
-A short cut of "Which experiment next?": the question, the lab's LPBF network and what each step costs, and how pKGFN (partial evaluations, one step at a time) compared with EIFN (whole passes) over the full budget on 48 seeds, and how sure that result is. Every frame and word is taken from the full video; nothing was re-drawn or re-voiced. The full video also covers carrying the model's uncertainty through the network, batches, where the money goes, and the comparisons that did not hold up.
+A short cut of "Which experiment next?": the question, the lab's laser powder bed fusion (LPBF) network and what each step costs, and how pKGFN (the partial knowledge gradient for function networks, which buys one step at a time) compared with EIFN (expected improvement for function networks, which buys whole passes) over the full budget on 48 seeds, and how sure that result is. Regret is how far the true value of a method's best guess falls short of the best possible; lower is better.
+
+Every frame and word is taken from the full video; nothing was re-drawn or re-voiced, so the scene numbers (1 and 4) are the full video's. The full video also covers carrying the model's uncertainty through the network, batches, where the money goes, and the comparisons that did not hold up.
 
 Every result comes from synthetic functions shaped like the lab's network, not from lab data.
 
 Chapters
 0:00 The question
 0:13 The steps and their costs
-0:32 pKGFN against EIFN, and the data
+0:33 pKGFN against EIFN, and the data
 
 Full video: (the main video's link)
 Data (Zenodo, concept DOI): https://doi.org/10.5281/zenodo.25142878

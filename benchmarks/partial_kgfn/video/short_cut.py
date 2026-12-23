@@ -14,12 +14,14 @@ covered.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BUILD = HERE / "build"
-XF = 0.4      # the dip through white between pieces (s)
+FPS = 30
+XF = 0.4      # the dip through white between pieces (s): the first piece fades out over half, the next fades in over half
 # (first line, last line, head, tail, lead, hold): head and tail are the seconds of the main video
 # kept before the first line and after the last; lines within a scene are 0.25 s apart, so under
 # 0.25 s keeps the neighboring lines' words and captions out. Lead and hold are the seconds the
@@ -60,14 +62,16 @@ def pieces() -> tuple[list[tuple[float, float, float, float]], list[float], list
     segs, starts, offs, ids = [], [], [], []
     length = 0.0
     for k, (first, last, head, tail, lead, hold) in enumerate(PIECES):
-        a = max(order[idx[first]]["start"] - head, 0.0)
-        b = min(order[idx[last]]["end"] + tail, tl["duration"])
+        # cut on whole frames (inward), so each piece's picture and sound have exactly the same length
+        a = math.ceil(max(order[idx[first]]["start"] - head, 0.0) * FPS - 1e-6) / FPS
+        b = math.floor(min(order[idx[last]]["end"] + tail, tl["duration"]) * FPS + 1e-6) / FPS
+        assert all(abs(v * FPS - round(v * FPS)) < 1e-6 for v in (lead, hold)), "holds must be whole frames"
         prev_end = order[idx[first] - 1]["end"] if idx[first] > 0 else 0.0
         next_start = order[idx[last] + 1]["start"] if idx[last] + 1 < len(order) else tl["duration"]
         assert prev_end < a and b < next_start, f"piece {k} takes in a word of a neighboring line"
-        assert tail + hold > XF + 0.02, "a piece must end with more silence than the dip"
-        assert k == 0 or lead + head >= XF, "a voice would start before the dip ends"
-        start = 0.0 if k == 0 else length - XF
+        assert tail + hold > XF / 2 + 0.02, "a piece must end with more silence than its fade"
+        assert k == 0 or lead + head >= XF / 2 + 0.02, "a voice would start inside the fade"
+        start = length
         segs.append((a, b, lead, hold))
         starts.append(start)
         offs.append(start + lead)
@@ -89,11 +93,15 @@ def check() -> int:
                           "-f", "f32le", "-"], check=True, capture_output=True).stdout
     audio = np.frombuffer(raw, dtype=np.float32)
     model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
-    segs_w, _ = model.transcribe(audio, beam_size=5, vad_filter=False, word_timestamps=True,
-                                 condition_on_previous_text=False)
-    heard = [(w.start, w.end, w.word) for sg in segs_w for w in sg.words]   # tokens keep their spaces
-    text = "".join(w for _, _, w in heard).strip()
     segs, starts, offs, length, ids = pieces()
+    # one piece at a time (in one pass over the whole short, Whisper dropped the last words before a join)
+    heard = []
+    for (a, b, lead, hold), st in zip(segs, starts):
+        n = lead + b - a + hold
+        segs_w, _ = model.transcribe(audio[int(st * sr):int((st + n) * sr)], beam_size=5, vad_filter=False,
+                                     word_timestamps=True, condition_on_previous_text=False)
+        heard += [(st + w.start, st + w.end, w.word) for sg in segs_w for w in sg.words]   # tokens keep their spaces
+    text = "".join(w for _, _, w in heard).strip()
     sub = {ln["id"]: ln["sub"] for sc in json.loads((HERE / "narration.json").read_text())["scenes"]
            for ln in sc["lines"]}
     line = {ln["id"]: ln for sc in json.loads((HERE / "timeline.json").read_text())["scenes"] for ln in sc["lines"]}
@@ -113,8 +121,8 @@ def check() -> int:
         return f"{20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12):.0f} / {20 * np.log10(np.max(np.abs(x)) + 1e-12):.0f}"
 
     rows = ["# Transcript check of the short version", "",
-            f"`{out.name}` ({length:.1f} s), transcribed in one pass by faster-whisper small.en (int8, beam 5,",
-            "word times), against the subtitle text of the lines it keeps, normalized as in",
+            f"`{out.name}` ({length:.1f} s), transcribed one piece at a time by faster-whisper small.en (int8,",
+            "beam 5, word times), against the subtitle text of the lines it keeps, normalized as in",
             "[`transcript_check.md`](transcript_check.md). Written by [`short_cut.py`](short_cut.py) `check`.", "",
             f"**{len(s_w) - n_err} of {len(s_w)} script words heard as written ({1 - n_err / len(s_w):.1%}); "
             f"{unexplained} difference(s) not explained in the note column.**", "",
@@ -127,7 +135,7 @@ def check() -> int:
     first_ids = [p[0] for p in PIECES]
     last_ids = [p[1] for p in PIECES]
     for k in range(1, len(segs)):
-        d0, d1 = starts[k], offs[k] + PIECES[k][2]
+        d0, d1 = starts[k] - XF / 2, starts[k] + XF / 2
         end_prev = offs[k - 1] + line[last_ids[k - 1]]["end"] - segs[k - 1][0]
         start_next = offs[k] + line[first_ids[k]]["start"] - segs[k][0]
         before = max((h for h in heard if h[1] <= (d0 + d1) / 2), key=lambda h: h[1])
@@ -188,26 +196,26 @@ def main() -> None:
     segs, starts, offs, length, _ = pieces()
     src = BUILD / "pkgfn_campaigns.mp4"
     out = BUILD / "pkgfn_campaigns_short.mp4"
-    # The pictures dip through white; the sound is cut, not crossfaded: every piece but the last
-    # drops its final XF seconds, which are silence, so no word is faded and the sound stays in step.
+    # Each piece fades in from white and out to white over half the dip (the last one fades out over
+    # the whole dip), and the pieces are joined end to end, so a join is a symmetric dip through white.
+    # (xfade's fadewhite is lopsided: the outgoing piece turns white in a fifth of the transition.)
+    # The sound is cut in the silences either side, never faded.
     f = []
     for k, (a, b, lead, hold) in enumerate(segs):
         n = lead + b - a + hold
         pad = [f"start_mode=clone:start_duration={lead:.3f}"] if lead > 0 else []
         pad += [f"stop_mode=clone:stop_duration={hold:.3f}"] if hold > 0 else []
-        f.append(f"[0:v]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS"
-                 + (",tpad=" + ":".join(pad) if pad else "") + f"[v{k}]")
-        keep = n - XF if k < len(segs) - 1 else n
+        fo = XF if k == len(segs) - 1 else XF / 2
+        f.append(f"[0:v]trim=start={a - 0.5 / FPS:.4f}:end={b - 0.5 / FPS:.4f},setpts=PTS-STARTPTS"
+                 + (",tpad=" + ":".join(pad) if pad else "")
+                 + f",fade=t=in:st=0:d={XF / 2:.3f}:color=white,fade=t=out:st={n - fo:.3f}:d={fo:.3f}:color=white[v{k}]")
         # asetpts=N/SR/TB after adelay: adelay leaves time stamps that atrim's end misreads, which
         # cut each delayed piece 0.157 s short and pulled the next voice into the dip
-        f.append(f"[0:a]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,"
+        f.append(f"[0:a]atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS,"
                  + (f"adelay=delays={round(lead * 1000)}:all=1," if lead > 0 else "")
-                 + f"asetpts=N/SR/TB,apad=whole_dur={keep:.3f},atrim=end={keep:.3f}[a{k}]")
-    vprev = "v0"
-    for k in range(1, len(segs)):
-        f.append(f"[{vprev}][v{k}]xfade=transition=fadewhite:duration={XF}:offset={starts[k]:.3f}[vx{k}]")
-        vprev = f"vx{k}"
-    f.append("".join(f"[a{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[aout]")
+                 + f"asetpts=N/SR/TB,apad=whole_dur={n:.3f},atrim=end={n:.3f}[a{k}]")
+    f.append("".join(f"[v{k}][a{k}]" for k in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=1[vout][aout]")
+    vprev = "vout"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-filter_complex", ";".join(f),
                     "-map", f"[{vprev}]", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
