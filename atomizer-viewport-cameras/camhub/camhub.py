@@ -37,6 +37,7 @@ import frameshare  # noqa: E402
 
 STALE_S = 3.0  # a tile says "no frames" once its camera has been silent this long
 RESTART_S = 30.0  # a camera that failed or has been silent this long makes the program exit, so systemd restarts it
+BOOT_S = 120.0  # this soon after boot, a camera that fails to start makes the program exit at once (see main)
 
 
 def log(msg):
@@ -409,6 +410,20 @@ def main(argv=None):
             if cam.error:
                 log(cam.error)
             cameras.append(cam)
+
+    # Right after boot, the Pi 5's camera receiver sometimes refuses a camera's first start ("rp1-cfe: Failed to start
+    # media pipeline: -32", on the front Pi at 2 of 4 boots on 23 December), and every retry in the same process fails
+    # too, while a new process a few seconds later starts it. So exit now: systemd starts camhub again in 5 s.
+    failed = [c for c in cameras if c.error and c.retry]
+    uptime = time.clock_gettime(time.CLOCK_BOOTTIME)
+    if failed and uptime < BOOT_S and not args.fake:
+        log(f"{failed[0].label}: {failed[0].error}, {uptime:.0f} s after boot; exiting so that it starts again")
+        for c in cameras:
+            try:
+                c.stop()
+            except Exception as e:
+                log(f"{c.label}: {e}")
+        return 1
 
     children = []
     if not args.no_streams and settings["youtube"]["stream"]:
