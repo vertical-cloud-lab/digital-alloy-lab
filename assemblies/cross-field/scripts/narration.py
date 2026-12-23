@@ -107,7 +107,7 @@ PARTS = {
                   "summary, is fitted to the reference jaw. The fibula segments and the 2 millimeter screws are "
                   "grade D."),
         tests={
-            "I3-T02": "An optical 3D scan of the test plates against their CAD.",
+            "I3-T02": "Dimensional inspection of the test plates against their CAD: the envelope first, then a whole-plate 3D scan.",
             "I3-T03": ("Static four-point bending of the worst-case plate, ASTM F382, beside the machined predicate: "
                        "six of each."),
             "I3-T04": ("Bending fatigue, the same way. In the FDA summary, the printed plates were equivalent to or "

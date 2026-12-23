@@ -142,18 +142,24 @@ rows that have a sequence number and writes `test_order.csv`, mapping each row t
 missing, it falls back to this thread's own order and labels every row "provisional"; no row here is provisional.
 Every frame of a test animation names its source commit.
 
-This thread polled the matrix every 30 minutes. The renders started at `374a6203`. At `bdcf240a` and `f063d9bb` the
-order, the rows and their stations stayed the same: only notes and wording changed, so no station was re-rendered.
-The wording changes were I3-T02's standard, and I3-T08's test, which now ends with "production record". The captions
-read `test_order.csv` when the cut is composed, so they name the latest commit. The narration picked up one new note:
-N1-T08's debris-load limit from the owners group's 46 tests (WCAP-17057-NP).
+This thread polled the matrix every 30 minutes. The renders started at `374a6203`. At `bdcf240a`, `f063d9bb` and
+`2a570c9a` the order, the rows and their stations stayed the same: only notes and wording changed, so no station was
+re-rendered. The wording changes were:
+
+- I3-T02's standard, and at `2a570c9a` its test, which is now a dimensional inspection of the envelope followed by a
+  whole-plate 3D scan;
+- I3-T08's test, which now ends with "production record";
+- the spine labs' names in the notes.
+
+The captions read `test_order.csv` when the cut is composed, so they name the latest commit. The narration picked up
+N1-T08's debris-load limit from the owners group's 46 tests (WCAP-17057-NP), and I3-T02's new wording.
 
 | Part | Stations in order: matrix row, test, what the station shows |
 |---|---|
 | `E1-h2-burner` | 1. T02 CT and dimensional inspection of every article (CT scanner); 2. T03 proof and helium leak test of the fuel circuit (proof and helium leak stand); 3. T04 flow calibration of each circuit (flow bench, tip down into a basin); 4. T09 cut-up of one article (saw, then a polished section); 5. T05 atmospheric combustion rig (atmospheric combustion rig, flame); 6. T06 high-pressure single-burner rig at engine pressure and preheat, hydrogen blends to 100 % (high-pressure rig: steel vessel cut open, quartz liner, flame); 7. T07 post-rig inspection (CT scanner again); 8. T08 engine validation (true-scale 501F-class engine, casing cut, push-in); 9. T10 field validation (site engine with generator, stack and borescope cart; push-in) |
 | `E2-cooled-vane` | 1. T02 CT and dimensional inspection (CT scanner); 2. T03 water flow test of the cooling circuit and hot-air thermography of the channels (water flow and hot-air thermography, IR monitor); 3. T04 metallurgical cut-up of one vane (saw, then a polished section); 4. T05 coat the test vanes (plasma spray gun over a turntable); 5. T06 engine validation (true-scale 501F-class engine, casing cut, push-in); 6. T07 field validation (site engine with generator, stack and borescope cart; push-in) |
 | `I1-interbody-cage` | 1. T02 CT and dimensional inspection of the test cages (CT scanner); 2. T03 static axial compression of the worst-case construct (ASTM F2077 blocks in a load frame, axial); 3. T04 static compression-shear of the worst-case construct (the same on a 45 degree fixture); 4. T05 static torsion of the worst-case construct (the same with the ram turning); 5. T06 dynamic axial compression to 5,000,000 cycles (axial cycling); 6. T07 dynamic compression-shear to 5,000,000 cycles (compression-shear cycling); 7. T08 dynamic torsion to 5,000,000 cycles (torsion cycling); 8. T09 subsidence into polyurethane foam blocks (cage pressed into foam blocks); 9. T10 expulsion (cage pushed out between foam blocks); 10. T11 impaction (inserter driving the cage in); 11. T12 wear debris assessment of the three dynamic series (digital microscope, beaker, funnel and filter with particles) |
-| `I3-patient-specific` | 1. T02 optical 3D scan of the test plates against their CAD (structured-light scanner over a turntable); 2. T03 static four-point bending of the worst-case plate against the predicate (ASTM F382 four-point rollers); 3. T04 bending fatigue of the worst-case plate against the predicate (the same, cycling); 4. T08 per-patient release, each patient a lot of one (the plate on a printed model of the patient's jaw, with witness coupons) |
+| `I3-patient-specific` | 1. T02 dimensional inspection of the test plates against their CAD: the envelope, then a whole-plate 3D scan (structured-light scanner over a turntable); 2. T03 static four-point bending of the worst-case plate against the predicate (ASTM F382 four-point rollers); 3. T04 bending fatigue of the worst-case plate against the predicate (the same, cycling); 4. T08 per-patient release, each patient a lot of one (the plate on a printed model of the patient's jaw, with witness coupons) |
 | `N1-debris-filter` | 1. T02 CT and dimensional inspection of each nozzle (CT scanner); 2. T03 dye penetrant and visual inspection; 50x microstructure of a witness section (dye penetrant under a UV lamp); 3. T04 mechanical tests of the nozzle (load frame); 4. T05 pressure drop (hydraulic flow loop); 5. T06 debris capture efficiency with standard debris sets (flow loop with debris injection); 6. T07 full-assembly flow endurance (full-assembly loop with 264 rods); 7. T08 GSI-191 in-vessel test (loop with a fiber bed on the nozzle); 8. T10 fabricate and insert lead use assemblies (true-scale PWR core; the mast lowers the assembly; push-in); 9. T11 lead use (spent-fuel pool, underwater camera circling) |
 | `N2-irradiation-capsule` | 1. T02 dimensional and visual inspection of every component (digital microscope and micrometer); 2. T03 CT of housings and caps (CT scanner); 3. T04 out-of-pile burst tests of sample capsules (burst stand: the capsule ruptures); 4. T05 hydrostatic pressure test of the welded capsules for insertion (hydrostatic proof stand); 5. T06 helium leak test of each sealed capsule (proof and helium leak stand); 6. T09 first irradiation (true-scale HFIR core cut open, the capsule lowered into the flux trap; push-in); 7. T10 post-irradiation examination (hot cell: window, tongs, saw; the capsule cut open) |
 
@@ -318,7 +324,9 @@ python compose.py stills && python compose.py evidence && python compose.py part
 python summary.py && python summary.py fidelity && python bundle.py
 ```
 
-The parts are `e1_burner`, `e2_vane`, `i1_cage`, `i3_plate`, `n1_nozzle` and `n2_capsule`.
+The parts are `e1_burner`, `e2_vane`, `i1_cage`, `i3_plate`, `n1_nozzle` and `n2_capsule`. A long test sequence
+can be split between processes: `tests.py --frames 1:200` renders a range, and `--frames 9999:1` renders backward
+from the end. Each process skips frames already on disk, so two of them started from opposite ends meet in the middle.
 [`stations.py`](scripts/stations.py) holds this thread's new test stations: the engine, rig, spine, foam, plate,
 loop, reactor, pool, HFIR and hot-cell stations. [`tests.py`](scripts/tests.py) holds PR 598's stations (CT,
 pressure, flow, cut-up) and lays out any sequence.
