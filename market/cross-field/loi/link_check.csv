@@ -7,6 +7,8 @@ https://accessgudid.nlm.nih.gov/devices/08720246785968,loi_targets.yaml,ok,runne
 "https://acnnewswire.com/press-release/english/63026/mitsubishi-power-concludes-licensing-agreement-with-aubert-&-duval,-leading-manufacturer-of-additive-manufacturing-metal-powders",loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/about-adapt/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://adapt.mines.edu/membership/member-list/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read the member names",200,2026-12-23
+https://atslab.com/2025/08/27/ats-colorado-springs-expanded-testing/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that the Colorado Springs lab, formerly Empirical Technologies, is a center of excellence for mechanical testing of medical devices",200,2026-12-23
+https://atslab.com/press-release/empirical-technologies-acquisition/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that ATS acquired Empirical Technologies as a wholly owned subsidiary (March 28, 2022)",200,2026-12-23
 https://babel.byu.edu/alumni,README.md loi_targets.yaml,ok,"lab network (BYU, through the CubXL Pi); the runner got 403. Read only which companies its alumni list names",403,2026-12-23
 https://bonezonepub.com/2022/02/08/innovasis-launches-3d-printed-stand-alone-titanium-alif-with-hanano-surface/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://cordis.europa.eu/article/id/447634-gas-turbine-runs-with-100-green-hydrogen-a-world-first,loi_targets.yaml,ok,runner,200,2026-12-23
@@ -138,7 +140,7 @@ https://www.nelsonlabs.com/find-a-test/medical-devices/,loi_targets.yaml,ok,runn
 https://www.nelsonlabs.com/testing-3d-printed-medical-devices-for-biocompatibility,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.nist.gov/document/2024-12-23-nist-additive-manufacturing-fatigue-and-fracture-project-facilities,loi_targets.yaml,ok,runner,206,2026-12-23
 https://www.nist.gov/programs-projects/materials-testing-hydrogen-gas,loi_targets.yaml,ok,runner,200,2026-12-23
-https://www.nrc.gov/docs/ML1933/ML19331A361.pdf,loi_targets.yaml,refused automated requests,"runner, lab network and browser all refused (403); open by hand",403,2026-12-23
+https://www.nrc.gov/docs/ML1933/ML19331A361.pdf,loi_targets.yaml,ok,"runner, lab network and browser refused (403); read through the WebFetch tool's download: APS's November 2019 supplement to its July 2018 request to load Framatome CE16HTP fuel, with Westinghouse fuel co-resident in transition cores",403,2026-12-23
 https://www.nsf.gov/policies/pappg/24-1/ch-2-proposal-preparation,template_energy.md template_medical.md template_nuclear.md,ok,runner,206,2026-12-23
 https://www.ornl.gov/?p=43479,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
 https://www.ornl.gov/news/3d-printed-steel-capsules-endure-nuclear-reactor-testing,loi_targets.yaml,ok,fetch tool (title and date read),403,2026-12-23
@@ -161,6 +163,7 @@ https://www.prnewswire.com/news-releases/siemens-to-supply-power-island-equipmen
 https://www.psm.com/psm-partners-with-eos/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.restor3d.com/company/about-us/,loi_targets.yaml,ok,"runner, plain GET with a browser user agent (the checker's request got 403); read that it does all design and most manufacturing in-house",200,2026-12-23
 https://www.ri.se/en/expanding-nuclear-power-layer-by-layer,loi_targets.yaml,ok,runner,200,2026-12-23
+https://www.sgs.com/en/news/2026/01/sgs-successfully-closes-applied-technical-services-acquisition,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.sme.org/technologies/articles/2020/october/3d-systems-announces-fda-clearance-for-products/,loi_targets.yaml,ok,runner,200,2026-12-23
 https://www.turbomachinerymag.com/view/utah-hydrogen-project-links-storage-gas-turbines-and-transmission,loi_targets.yaml,ok,runner,200,2026-12-23
 https://xtantmedical.com/product/fortilink-c-ibf-with-tiplus-technology/,loi_targets.yaml,ok,runner,200,2026-12-23

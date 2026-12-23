@@ -155,10 +155,11 @@ Each row gives its reasons in `likelihood_reason` and `value_reason`.
     BYU's spine biomechanics lab lists alumni at Nexus Spine and Reliance Medical Systems
     ([BABEL](https://babel.byu.edu/alumni)), and Reliance and Vy Spine share a co-founder
     ([FAMU-FSU](https://eng.famu.fsu.edu/node/16768)), so one introduction may reach both Bountiful makers.
-  - **Two regional labs cover the qualification tests:** Empirical Technologies (Colorado Springs) for the
-    mechanical tests, and Nelson Labs (Salt Lake City) for residue (cleaning validation) and biocompatibility tests.
-    Empirical's consulting group is also FDA's correspondent on two printed-cage clearances (Foundation Surgical
-    Group's K241487 and Carlsmed's K202034), so it can introduce the lab to makers.
+  - **Two regional labs cover the qualification tests:** ATS Colorado Springs (formerly Empirical Technologies;
+    ATS is now part of SGS) for the mechanical tests, and Nelson Labs (Salt Lake City) for residue (cleaning
+    validation) and biocompatibility tests. Empirical's consulting group was FDA's correspondent on two
+    printed-cage clearances (Foundation Surgical Group's K241487 and Carlsmed's K202034), so it may be able to
+    introduce the lab to makers.
   - Who prints for most of the makers is not public, so it is the first question on each call.
 - **N2: NSUF's rapid-turnaround call cannot fund the capsule's irradiation.** NSUF's 2026 program slides say
   irradiations that need ATR, MITR, TREAT or HFIR do not qualify for rapid-turnaround experiments "due to
@@ -231,7 +232,7 @@ against these, and never a number the signer has not agreed to.
 
 ## Links
 
-All 151 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
+All 154 source links in `loi_targets.yaml` were checked on 2026-12-23, along with the links in the templates, e-mails
 and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 
 - **Fixed:** three dead links (a patent gazette page, a removed brochure and a mistyped conference URL) were replaced.
@@ -243,10 +244,10 @@ and coverage notes. [`link_check.csv`](link_check.csv) has the result for each.
 - **How each link was read:** most loaded from the runner. Pages that refused the runner were retried through the
   lab's network (BYU, through the CubXL Pi), then in a browser, then with a fetch tool. DOIs were checked against
   their DOI metadata.
-- **Still unchecked:** 3 pages refused every automated request: an APS letter in NRC's ADAMS, NSUF's MITR page and
-  a DOE Idaho environmental review. Each sits beside a readable source for the same claim, and a person can open
-  them in a browser. Nexus Spine's October 2022 release, which also refused, was replaced by orthoworld's report of
-  the same milestone.
+- **Still unchecked:** 2 pages refused every automated request: NSUF's MITR page and a DOE Idaho environmental review.
+  Each sits beside a readable source for the same claim, and a person can open them in a browser. APS's 2019 letter
+  in NRC's ADAMS was read from the fetch tool's download. Nexus Spine's October 2022 release, which also refused,
+  was replaced by orthoworld's report of the same milestone.
 
 ## How to use this
 

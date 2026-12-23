@@ -710,18 +710,22 @@ targets:
       Nexxt Spine was not confirmed, and who prints Zyston Strut is not public. Nexxt Spine has its own row.
 
   - part_id: I1-interbody-cage
-    target: Empirical Technologies
-    short_name: Empirical Technologies (Empirical Testing)
-    unit_or_program: Mechanical testing and regulatory services for medical devices, including ASTM F2077
+    target: ATS Colorado Springs (formerly Empirical Technologies)
+    short_name: ATS Colorado Springs (formerly Empirical Technologies)
+    unit_or_program: >-
+      Mechanical testing of medical devices, including ASTM F2077, at the Colorado Springs lab of Applied Technical
+      Services (ATS), which SGS bought in January 2026
     location: Colorado Springs, CO
     region: intermountain-west
     target_type: materials-test-lab
     relation_to_part: >-
-      runs the qualifying test: it tests spinal implants to ASTM F2077 and says it supported the FDA clearance of a
-      lumbar cage with those tests, under an ISO/IEC 17025:2017 accredited framework (company page). Its staff
-      published on spinal implant testing at ASTM in 2012, as Empirical Testing Corp. Its consulting group is
-      FDA's correspondent on two printed titanium cage clearances: Foundation Surgical Group's Interwedge (K241487,
-      2024) and Carlsmed's patient-specific aprevo (K202034, 2020).
+      runs the qualifying test: the lab tests spinal implants to ASTM F2077, and its member profile says it supported
+      the FDA clearance of a lumbar cage with those tests, under an ISO/IEC 17025:2017 accredited framework. ATS
+      bought Empirical Technologies in March 2022, and in August 2025 called the lab, now ATS Colorado Springs, a
+      center of excellence for mechanical testing of medical devices; SGS completed its purchase of ATS in January
+      2026. Its staff published on spinal implant testing at ASTM in 2012, as Empirical Testing Corp. Empirical's
+      consulting group was FDA's correspondent on two printed titanium cage clearances: Foundation Surgical Group's
+      Interwedge (K241487, 2024) and Carlsmed's patient-specific aprevo (K202034, 2020).
     role_to_approach: Director of testing services or business development
     email_hook: >-
       You run ASTM F2077 for spine makers, so you see which printed cages pass and which do not.
@@ -731,7 +735,9 @@ targets:
       A letter of commitment to run ASTM F2077 static and dynamic tests on the lab's printed cages at a stated
       rate, and advice on worst-case selection.
     likelihood: 4
-    likelihood_reason: Intermountain West test lab; test vendors sign letters of commitment readily.
+    likelihood_reason: >-
+      Intermountain West test lab; test vendors sign letters of commitment readily, though the lab now belongs to a
+      large group (ATS, part of SGS).
     value: 4
     value_reason: Owns the qualifying test for the part.
     confidence: partly verified
@@ -741,9 +747,13 @@ targets:
       - https://store.astm.org/stp153520120016.html
       - https://www.accessdata.fda.gov/cdrh_docs/pdf24/K241487.pdf
       - https://www.accessdata.fda.gov/cdrh_docs/pdf20/K202034.pdf
+      - https://atslab.com/press-release/empirical-technologies-acquisition/
+      - https://atslab.com/2025/08/27/ats-colorado-springs-expanded-testing/
+      - https://www.sgs.com/en/news/2026/01/sgs-successfully-closes-applied-technical-services-acquisition
     notes: >-
-      Its claims (the clearance supported, the accreditation) are the company's own and were not checked against
-      the certificate. Put any quoted test rate in the private folder, not here.
+      The accreditation and the cage clearance it supported are the lab's own claims and were not checked against a
+      certificate. Whether Empirical's consulting group moved to ATS with the lab was not found. Address the letter to
+      ATS Colorado Springs. Put any quoted test rate in the private folder, not here.
 
   - part_id: I1-interbody-cage
     target: 3D Systems
@@ -919,7 +929,7 @@ targets:
     notes: >-
       Its cages are larger than the anchor; a full-size piece would need a section on FT-1. FDA's database gives the
       applicant's city as Scottsdale; the 2024 letter went to Empirical Technologies as its consultant, which makes
-      Empirical a natural introduction.
+      Empirical (now ATS Colorado Springs) a natural introduction.
 
   - part_id: I1-interbody-cage
     target: Spinepoint
@@ -1123,8 +1133,9 @@ targets:
       - https://www.nelsonlabs.com/find-a-test/medical-devices/
       - https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfstandards/asca-accredited-testing-laboratories.cfm?stds_id=99
     notes: >-
-      The same tests apply to I3's plates. Thread 3 (qualification/cross-field/test_matrix.csv, DAL issue 638)
-      lists it with other medical test labs; Empirical Technologies covers the mechanical tests.
+      The same tests apply to I3's plates. Thread 3 (qualification/cross-field/test_matrix.csv, DAL issue 638) lists
+      it with other medical test labs; ATS Colorado Springs (formerly Empirical Technologies) covers the mechanical
+      tests.
 
   # ---------------------------------------------------------------- E2-cooled-vane
   - part_id: E2-cooled-vane
