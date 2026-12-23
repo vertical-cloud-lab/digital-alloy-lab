@@ -1,0 +1,13 @@
+rank,part_id,wave,score,annual_value_usd_mid,qual_cost_usd_mid,value_per_qual_dollar,loi_targets_intermountain_west,loi_targets_ranked
+1,I1-interbody-cage,outside aerospace,22006.8,990000000,629805,1571.92,14,18
+2,E2-cooled-vane,outside aerospace,6927.7,1733940000,1501750,1154.61,6,11
+3,P6-horn,aerospace,977.8,9760000,119780,81.48,12,15
+4,E1-h2-burner,outside aerospace,910.8,368192000,2021320,182.15,5,11
+5,P1-injector,aerospace,257.5,47250000,1100800,42.92,6,15
+6,P5-kickbracket,aerospace,180.9,7500000,290180,25.85,7,11
+7,P3-fuelnozzle,aerospace,162.8,84000000,2579580,32.56,5,11
+8,N1-debris-filter,outside aerospace,124.0,148814600,3599520,41.34,3,9
+9,I3-patient-specific,outside aerospace,119.0,18742500,472430,39.67,3,9
+10,P2-tank,aerospace,63.3,5100000,725330,7.03,9,14
+11,N2-irradiation-capsule,outside aerospace,29.9,3649100,488870,7.46,4,7
+12,P4-pylonbracket,aerospace,13.6,1314400,481760,2.73,5,10

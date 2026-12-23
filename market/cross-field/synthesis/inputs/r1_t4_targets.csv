@@ -1,0 +1,66 @@
+rank,score,part_id,part_rank,target,location,region,likelihood,value
+1,25,I1-interbody-cage,1,Nexus Spine,"Salt Lake City, UT",utah,5,5
+2,25,I1-interbody-cage,2,Reliance Medical Systems,"Bountiful, UT",utah,5,5
+3,20,I1-interbody-cage,3,Innovasis,"Salt Lake City, UT",utah,4,5
+4,20,I1-interbody-cage,4,Vy Spine,"Bountiful, UT",utah,4,5
+5,20,I1-interbody-cage,5,Additive Implants,"Phoenix, AZ",intermountain-west,4,5
+6,20,I1-interbody-cage,6,Foundation Surgical Group,"Scottsdale, AZ",intermountain-west,4,5
+7,20,I1-interbody-cage,7,Spinepoint,"Reno, NV",intermountain-west,4,5
+8,20,E2-cooled-vane,1,Xcel Energy,"Keenesburg, CO",intermountain-west,4,5
+9,16,I1-interbody-cage,8,Nelson Labs,"Salt Lake City, UT",utah,4,4
+10,16,I1-interbody-cage,9,Zigg Design,"Nibley, UT",utah,4,4
+11,16,I1-interbody-cage,10,ATS Colorado Springs (formerly Empirical Technologies),"Colorado Springs, CO",intermountain-west,4,4
+12,16,E2-cooled-vane,2,Colorado School of Mines,"Golden, CO",intermountain-west,4,4
+13,16,I3-patient-specific,1,ATS Colorado Springs (formerly Empirical Technologies),"Colorado Springs, CO",intermountain-west,4,4
+14,16,E2-cooled-vane,3,Electric Power Research Institute (EPRI),"Charlotte, NC",national,4,4
+15,16,N1-debris-filter,1,NovaTech,"Lynchburg, VA",national,4,4
+16,15,E1-h2-burner,1,University of Utah,"Salt Lake City, UT",utah,5,3
+17,15,E2-cooled-vane,4,Utah State University,"Logan, UT",utah,5,3
+18,15,N2-irradiation-capsule,1,Utah State University,"Logan, UT",utah,5,3
+19,15,I1-interbody-cage,11,Addivation Medical,"Reno, NV",intermountain-west,3,5
+20,15,I1-interbody-cage,12,Highridge Medical,"Westminster, CO",intermountain-west,3,5
+21,15,I1-interbody-cage,13,Xtant Medical,"Belgrade, MT",intermountain-west,3,5
+22,15,N2-irradiation-capsule,2,Idaho National Laboratory,"Idaho Falls, ID",intermountain-west,3,5
+23,15,I3-patient-specific,2,3D Systems,"Littleton, CO",intermountain-west,3,5
+24,15,I3-patient-specific,3,Paragon 28 (Zimmer Biomet),"Englewood, CO",intermountain-west,3,5
+25,15,N1-debris-filter,2,Arizona Public Service,"Tonopah, AZ",intermountain-west,3,5
+26,15,I1-interbody-cage,14,4WEB Medical,"Frisco, TX",national,3,5
+27,15,I1-interbody-cage,15,Nexxt Spine,"Noblesville, IN",national,3,5
+28,15,E2-cooled-vane,5,Hanwha Power Systems Americas (PSM),"Jupiter, FL",national,3,5
+29,15,N2-irradiation-capsule,3,Oak Ridge National Laboratory,"Oak Ridge, TN",national,3,5
+30,15,I3-patient-specific,4,Carlsmed,"Carlsbad, CA",national,3,5
+31,15,I3-patient-specific,5,MedCAD,"Dallas, TX",national,3,5
+32,12,E1-h2-burner,2,Intermountain Power Agency,"Delta, UT",utah,3,4
+33,12,E2-cooled-vane,6,PacifiCorp (Rocky Mountain Power),"Vineyard, UT",utah,3,4
+34,12,N1-debris-filter,3,Utah State University,"Logan, UT",utah,4,3
+35,12,E1-h2-burner,3,"National Institute of Standards and Technology (NIST), Boulder","Boulder, CO",intermountain-west,3,4
+36,12,I1-interbody-cage,16,3D Systems,"Littleton, CO",intermountain-west,3,4
+37,12,E2-cooled-vane,7,Idaho National Laboratory,"Idaho Falls, ID",intermountain-west,3,4
+38,12,N2-irradiation-capsule,4,Kairos Power,"Albuquerque, NM; Alameda, CA",intermountain-west,3,4
+39,12,N2-irradiation-capsule,5,"Nuclear Science User Facilities (DOE, at INL)","Idaho Falls, ID",intermountain-west,3,4
+40,12,N1-debris-filter,4,"Nuclear Science User Facilities (DOE, at INL)","Idaho Falls, ID",intermountain-west,3,4
+41,12,E1-h2-burner,4,Colorado School of Mines,"Golden, CO",intermountain-west,4,3
+42,12,E1-h2-burner,5,Solar Turbines,"San Diego, CA",national,3,4
+43,12,E2-cooled-vane,8,Vistra,"Irving, TX (headquarters); Ontelaunee, PA (plant)",national,3,4
+44,12,N2-irradiation-capsule,6,"DOE Office of Nuclear Energy, AMMT program","Washington, DC (program run across national laboratories)",national,3,4
+45,12,N2-irradiation-capsule,7,MIT Nuclear Reactor Laboratory,"Cambridge, MA",national,3,4
+46,12,N1-debris-filter,5,Southern Nuclear,"Birmingham, AL (headquarters); Dothan, AL (plant)",national,3,4
+47,12,E1-h2-burner,6,San Diego State University,"San Diego, CA",national,4,3
+48,12,E1-h2-burner,7,"University of California, Irvine","Irvine, CA",national,4,3
+49,10,E1-h2-burner,8,GE Vernova,"Greenville, SC (gas power engineering)",national,2,5
+50,10,E1-h2-burner,9,Mitsubishi Power Americas,"Lake Mary, FL (Americas headquarters); Japan",national,2,5
+51,10,E1-h2-burner,10,Siemens Energy,"Orlando, FL (US AM center); Finspång, Sweden",national,2,5
+52,10,I1-interbody-cage,17,Globus Medical,"Audubon, PA",national,2,5
+53,10,I1-interbody-cage,18,VB Spine,US (Stryker's former US spine business),national,2,5
+54,10,E2-cooled-vane,9,Siemens Energy,"Finspång, Sweden; Orlando, FL (US)",national,2,5
+55,10,I3-patient-specific,6,KLS Martin L.P.,"Jacksonville, FL (US); Tuttlingen, Germany",national,2,5
+56,10,I3-patient-specific,7,Materialise,"Plymouth, MI (US); Leuven, Belgium",national,2,5
+57,10,I3-patient-specific,8,restor3d,"Durham, NC",national,2,5
+58,10,N1-debris-filter,6,Framatome,"Lynchburg, VA (US headquarters); Richland, WA (fuel plant)",national,2,5
+59,10,N1-debris-filter,7,Westinghouse Electric Company,"Cranberry Township, PA (headquarters); Columbia, SC (fuel plant)",national,2,5
+60,9,E2-cooled-vane,10,Intermountain Power Agency,"Delta, UT",utah,3,3
+61,8,E2-cooled-vane,11,Baker Hughes,"Houston, TX (headquarters)",national,2,4
+62,8,I3-patient-specific,9,US Army 3D Medical Applications Center (Walter Reed),"Bethesda, MD",national,2,4
+63,8,N1-debris-filter,8,Global Nuclear Fuel,"Wilmington, NC",national,2,4
+64,6,E1-h2-burner,11,ACES Delta (Chevron New Energies),"Delta, UT",utah,3,2
+65,6,N1-debris-filter,9,Tennessee Valley Authority,"Chattanooga, TN (headquarters); Athens, AL (plant)",national,2,3
