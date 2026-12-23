@@ -1,0 +1,474 @@
+{
+ "windows": {
+  "D": 32166,
+  "E": 8359
+ },
+ "physics": {
+  "sensor1": {
+   "linear_in_U_R2_median": 0.8520356006585303,
+   "linear_in_U_R2_p10": 0.6924066546650385,
+   "frac_speed_bins_R2_gt_0.9": 0.027777777777777776,
+   "A4_over_A3_median": 2.240940561211328,
+   "A4_over_A3_p10_p90": [
+    1.7176630528504178,
+    3.002360353585736
+   ],
+   "U4_over_U3": 2.015,
+   "speed_exponent": {
+    "0": {
+     "630-2330": 3.29,
+     "630-1000": 5.95,
+     "1700-2330": 1.63
+    },
+    "1": {
+     "630-2330": 3.11,
+     "630-1000": 5.98,
+     "1700-2330": 0.62
+    },
+    "2": {
+     "630-2330": 3.16,
+     "630-1000": 5.55,
+     "1700-2330": -2.87
+    },
+    "3": {
+     "630-2330": 2.97,
+     "630-1000": 5.83,
+     "1700-2330": -0.49
+    },
+    "4": {
+     "630-2330": 3.25,
+     "630-1000": 5.57,
+     "1700-2330": -1.26
+    }
+   },
+   "CV_across_levels_of_A_over_Uw2_median": 0.31893703742814583,
+   "CV_across_levels_of_excess_over_Uw2_median": 0.4815973176415982,
+   "speed_bins": 36
+  },
+  "sensor2": {
+   "linear_in_U_R2_median": 0.7610850984466517,
+   "linear_in_U_R2_p10": 0.6922685978271081,
+   "frac_speed_bins_R2_gt_0.9": 0.05555555555555555,
+   "A4_over_A3_median": 2.620708032123752,
+   "A4_over_A3_p10_p90": [
+    1.6842182659056566,
+    3.011799952448971
+   ],
+   "U4_over_U3": 2.015,
+   "speed_exponent": {
+    "0": {
+     "630-2330": 2.53,
+     "630-1000": 3.87,
+     "1700-2330": 1.71
+    },
+    "1": {
+     "630-2330": 2.17,
+     "630-1000": 3.83,
+     "1700-2330": 1.5
+    },
+    "2": {
+     "630-2330": 1.97,
+     "630-1000": 3.87,
+     "1700-2330": 1.55
+    },
+    "3": {
+     "630-2330": 1.92,
+     "630-1000": 3.76,
+     "1700-2330": 1.24
+    },
+    "4": {
+     "630-2330": 2.03,
+     "630-1000": 3.96,
+     "1700-2330": 1.37
+    }
+   },
+   "CV_across_levels_of_A_over_Uw2_median": 0.3446650541326995,
+   "CV_across_levels_of_excess_over_Uw2_median": 0.7169549684407461,
+   "speed_bins": 36
+  },
+  "sensor3": {
+   "linear_in_U_R2_median": 0.8424743424443932,
+   "linear_in_U_R2_p10": 0.7577782672731972,
+   "frac_speed_bins_R2_gt_0.9": 0.3055555555555556,
+   "A4_over_A3_median": 2.1074905638116954,
+   "A4_over_A3_p10_p90": [
+    1.706009024964818,
+    2.9696946335827743
+   ],
+   "U4_over_U3": 2.015,
+   "speed_exponent": {
+    "0": {
+     "630-2330": 3.16,
+     "630-1000": 6.02,
+     "1700-2330": 2.01
+    },
+    "1": {
+     "630-2330": 3.18,
+     "630-1000": 6.03,
+     "1700-2330": 1.24
+    },
+    "2": {
+     "630-2330": 3.65,
+     "630-1000": 5.71,
+     "1700-2330": -0.68
+    },
+    "3": {
+     "630-2330": 3.26,
+     "630-1000": 5.96,
+     "1700-2330": 0.8
+    },
+    "4": {
+     "630-2330": 3.31,
+     "630-1000": 5.77,
+     "1700-2330": -1.25
+    }
+   },
+   "CV_across_levels_of_A_over_Uw2_median": 0.3189417129925999,
+   "CV_across_levels_of_excess_over_Uw2_median": 0.4895206015584189,
+   "speed_bins": 36
+  }
+ },
+ "classifiers": {
+  "RF minimal-3 (paper's baseline: rpm, std, kurtosis of sensor 1) | binary": {
+   "acc": 0.7740160306256729,
+   "bal_acc": 0.7929751052536875,
+   "recall_per_level": [
+    0.8245508982035928,
+    0.576210400478183,
+    0.78070701018574,
+    0.6883971291866029,
+    1.0
+   ]
+  },
+  "RF minimal-3 (paper's baseline: rpm, std, kurtosis of sensor 1) | 5class": {
+   "acc": 0.5128603899988037,
+   "bal_acc": 0.51262462327942,
+   "recall_per_level": [
+    0.8431137724550898,
+    0.43335325762104004,
+    0.057519472738166565,
+    0.2679425837320574,
+    0.9611940298507463
+   ]
+  },
+  "RF minimal-7 (paper's baseline, 3 sensors) | binary": {
+   "acc": 0.8211508553654744,
+   "bal_acc": 0.8671321134081067,
+   "recall_per_level": [
+    0.9437125748502994,
+    0.438732815301853,
+    0.7279808268424206,
+    0.9952153110047847,
+    1.0
+   ]
+  },
+  "RF minimal-7 (paper's baseline, 3 sensors) | 5class": {
+   "acc": 0.5247039119511904,
+   "bal_acc": 0.524530032842001,
+   "recall_per_level": [
+    0.9652694610778443,
+    0.114166168559474,
+    0.0347513481126423,
+    0.5586124401913876,
+    0.9498507462686567
+   ]
+  },
+  "RF order features (rpm + 1x/2x/3x amplitudes, std, kurtosis; 3 sensors) | binary": {
+   "acc": 0.8163655939705706,
+   "bal_acc": 0.8803170456813985,
+   "recall_per_level": [
+    0.9868263473053892,
+    0.3927077106993425,
+    0.7022168963451169,
+    1.0,
+    1.0
+   ]
+  },
+  "RF order features (rpm + 1x/2x/3x amplitudes, std, kurtosis; 3 sensors) | 5class": {
+   "acc": 0.5503050604139251,
+   "bal_acc": 0.5502361523880767,
+   "recall_per_level": [
+    0.9976047904191617,
+    0.011356843992827256,
+    0.3271420011983224,
+    0.4180622009569378,
+    0.9970149253731343
+   ]
+  },
+  "RF FFT 1-400 Hz, sensor 1 (+rpm) | binary": {
+   "acc": 0.991506161024046,
+   "bal_acc": 0.9787425149700599,
+   "recall_per_level": [
+    0.9574850299401197,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "RF FFT 1-400 Hz, sensor 1 (+rpm) | 5class": {
+   "acc": 0.7855006579734418,
+   "bal_acc": 0.7852380383288652,
+   "recall_per_level": [
+    0.9952095808383233,
+    0.9252839210998207,
+    0.1749550629119233,
+    0.8307416267942583,
+    1.0
+   ]
+  },
+  "FCN on 2048 FFT coefficients, sensor 1 (2 hidden layers; paper's approach 2) | binary": {
+   "acc": 0.992064441520118,
+   "acc_seeds": [
+    0.9936595286517526,
+    0.9889938987917215,
+    0.99353989711688
+   ],
+   "bal_acc": 0.9955142189831728,
+   "recall_per_level": [
+    0.9988023952095808,
+    0.9796772265391512,
+    0.9952067106051528,
+    0.9940191387559809,
+    1.0
+   ]
+  },
+  "FCN on 2048 FFT coefficients, sensor 1 (2 hidden layers; paper's approach 2) | 5class": {
+   "acc": 0.761095824859433,
+   "acc_seeds": [
+    0.7558320373250389,
+    0.7583442995573633,
+    0.7691111376958967
+   ],
+   "bal_acc": 0.7583036622022702,
+   "recall_per_level": [
+    0.9988023952095808,
+    0.4303646144650329,
+    0.6141402037147993,
+    0.7511961722488039,
+    0.9970149253731343
+   ]
+  }
+ },
+ "best_binary": "FCN on 2048 FFT coefficients, sensor 1 (2 hidden layers; paper's approach 2) | binary",
+ "best_5class": "RF FFT 1-400 Hz, sensor 1 (+rpm) | 5class",
+ "confusion_5class_best": [
+  [
+   1662,
+   1,
+   5,
+   0,
+   2
+  ],
+  [
+   0,
+   1548,
+   111,
+   12,
+   2
+  ],
+  [
+   0,
+   1369,
+   292,
+   0,
+   8
+  ],
+  [
+   0,
+   225,
+   28,
+   1389,
+   30
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   1675
+  ]
+ ],
+ "accuracy_vs_speed": [
+  {
+   "speed_rpm": 1050.0,
+   "n": 456,
+   "acc_binary_best": 0.9978070175438597,
+   "acc_5class_best": 0.8179824561403509
+  },
+  {
+   "speed_rpm": 1150.0,
+   "n": 962,
+   "acc_binary_best": 0.9844074844074844,
+   "acc_5class_best": 0.8045738045738046
+  },
+  {
+   "speed_rpm": 1250.0,
+   "n": 997,
+   "acc_binary_best": 0.9638916750250752,
+   "acc_5class_best": 0.7291875626880642
+  },
+  {
+   "speed_rpm": 1350.0,
+   "n": 896,
+   "acc_binary_best": 0.9988839285714286,
+   "acc_5class_best": 0.7142857142857143
+  },
+  {
+   "speed_rpm": 1450.0,
+   "n": 943,
+   "acc_binary_best": 1.0,
+   "acc_5class_best": 0.7942735949098622
+  },
+  {
+   "speed_rpm": 1550.0,
+   "n": 983,
+   "acc_binary_best": 0.9989827060020345,
+   "acc_5class_best": 0.785350966429298
+  },
+  {
+   "speed_rpm": 1650.0,
+   "n": 918,
+   "acc_binary_best": 1.0,
+   "acc_5class_best": 0.7810457516339869
+  },
+  {
+   "speed_rpm": 1750.0,
+   "n": 927,
+   "acc_binary_best": 1.0,
+   "acc_5class_best": 0.7659115426105717
+  },
+  {
+   "speed_rpm": 1850.0,
+   "n": 1002,
+   "acc_binary_best": 1.0,
+   "acc_5class_best": 0.8592814371257484
+  },
+  {
+   "speed_rpm": 1950.0,
+   "n": 274,
+   "acc_binary_best": 1.0,
+   "acc_5class_best": 0.8868613138686131
+  }
+ ],
+ "iso21940": {
+  "note": "G = e*omega with e = U/M (mm/s). Mey et al. give U = m*r and speeds but not the rotating mass M, so G cannot be computed; listed: U*omega (kg*mm/s) = G*M, and the mass M at which each U would just meet G6.3 / G2.5 / G1.",
+  "rows": [
+   {
+    "level": 1,
+    "U_gmm": 45.9,
+    "rpm": 1060,
+    "U_omega_kg_mm_s": 5.1,
+    "M_kg_for_G6.3": 0.81,
+    "M_kg_for_G2.5": 2.04,
+    "M_kg_for_G1": 5.1
+   },
+   {
+    "level": 1,
+    "U_gmm": 45.9,
+    "rpm": 1600,
+    "U_omega_kg_mm_s": 7.69,
+    "M_kg_for_G6.3": 1.22,
+    "M_kg_for_G2.5": 3.08,
+    "M_kg_for_G1": 7.69
+   },
+   {
+    "level": 1,
+    "U_gmm": 45.9,
+    "rpm": 2330,
+    "U_omega_kg_mm_s": 11.2,
+    "M_kg_for_G6.3": 1.78,
+    "M_kg_for_G2.5": 4.48,
+    "M_kg_for_G1": 11.2
+   },
+   {
+    "level": 2,
+    "U_gmm": 60.7,
+    "rpm": 1060,
+    "U_omega_kg_mm_s": 6.74,
+    "M_kg_for_G6.3": 1.07,
+    "M_kg_for_G2.5": 2.7,
+    "M_kg_for_G1": 6.74
+   },
+   {
+    "level": 2,
+    "U_gmm": 60.7,
+    "rpm": 1600,
+    "U_omega_kg_mm_s": 10.17,
+    "M_kg_for_G6.3": 1.61,
+    "M_kg_for_G2.5": 4.07,
+    "M_kg_for_G1": 10.17
+   },
+   {
+    "level": 2,
+    "U_gmm": 60.7,
+    "rpm": 2330,
+    "U_omega_kg_mm_s": 14.81,
+    "M_kg_for_G6.3": 2.35,
+    "M_kg_for_G2.5": 5.92,
+    "M_kg_for_G1": 14.81
+   },
+   {
+    "level": 3,
+    "U_gmm": 75.5,
+    "rpm": 1060,
+    "U_omega_kg_mm_s": 8.38,
+    "M_kg_for_G6.3": 1.33,
+    "M_kg_for_G2.5": 3.35,
+    "M_kg_for_G1": 8.38
+   },
+   {
+    "level": 3,
+    "U_gmm": 75.5,
+    "rpm": 1600,
+    "U_omega_kg_mm_s": 12.65,
+    "M_kg_for_G6.3": 2.01,
+    "M_kg_for_G2.5": 5.06,
+    "M_kg_for_G1": 12.65
+   },
+   {
+    "level": 3,
+    "U_gmm": 75.5,
+    "rpm": 2330,
+    "U_omega_kg_mm_s": 18.42,
+    "M_kg_for_G6.3": 2.92,
+    "M_kg_for_G2.5": 7.37,
+    "M_kg_for_G1": 18.42
+   },
+   {
+    "level": 4,
+    "U_gmm": 152.1,
+    "rpm": 1060,
+    "U_omega_kg_mm_s": 16.88,
+    "M_kg_for_G6.3": 2.68,
+    "M_kg_for_G2.5": 6.75,
+    "M_kg_for_G1": 16.88
+   },
+   {
+    "level": 4,
+    "U_gmm": 152.1,
+    "rpm": 1600,
+    "U_omega_kg_mm_s": 25.48,
+    "M_kg_for_G6.3": 4.05,
+    "M_kg_for_G2.5": 10.19,
+    "M_kg_for_G1": 25.48
+   },
+   {
+    "level": 4,
+    "U_gmm": 152.1,
+    "rpm": 2330,
+    "U_omega_kg_mm_s": 37.11,
+    "M_kg_for_G6.3": 5.89,
+    "M_kg_for_G2.5": 14.84,
+    "M_kg_for_G1": 37.11
+   }
+  ]
+ },
+ "paper_reported_binary_eval_acc": {
+  "CNN raw, 2 conv blocks": 0.94,
+  "CNN raw, 4 conv blocks": 0.936,
+  "FCN on FFT, 0 hidden": 0.916,
+  "FCN on FFT, 2 hidden": 0.986,
+  "RF tsfresh 748 features": 0.932
+ }
+}

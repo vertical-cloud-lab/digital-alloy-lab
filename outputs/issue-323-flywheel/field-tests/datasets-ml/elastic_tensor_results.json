@@ -1,0 +1,395 @@
+{
+ "n_total": 1181,
+ "n_valid": 1181,
+ "metals_dft_vs_exp": [
+  {
+   "element": "Nb",
+   "mp_id": "mp-75",
+   "sg": 229,
+   "E_DFT_GPa": 57.5,
+   "E_exp_GPa": NaN,
+   "E_err_pct": null,
+   "rho_DFT": 8.4157,
+   "rho_exp": NaN,
+   "Erho_DFT": 6.833,
+   "Erho_exp": null
+  },
+  {
+   "element": "Cu",
+   "mp_id": "mp-30",
+   "sg": 225,
+   "E_DFT_GPa": 86.83,
+   "E_exp_GPa": 130,
+   "E_err_pct": -33.2,
+   "rho_DFT": 8.7998,
+   "rho_exp": 8.96,
+   "Erho_DFT": 9.867,
+   "Erho_exp": 14.5
+  },
+  {
+   "element": "V",
+   "mp_id": "mp-146",
+   "sg": 229,
+   "E_DFT_GPa": 86.59,
+   "E_exp_GPa": NaN,
+   "E_err_pct": null,
+   "rho_DFT": 6.2784,
+   "rho_exp": NaN,
+   "Erho_DFT": 13.792,
+   "Erho_exp": null
+  },
+  {
+   "element": "Zr",
+   "mp_id": "mp-131",
+   "sg": 194,
+   "E_DFT_GPa": 91.04,
+   "E_exp_GPa": NaN,
+   "E_err_pct": null,
+   "rho_DFT": 6.4385,
+   "rho_exp": NaN,
+   "Erho_DFT": 14.14,
+   "Erho_exp": null
+  },
+  {
+   "element": "W",
+   "mp_id": "mp-91",
+   "sg": 229,
+   "E_DFT_GPa": 380.37,
+   "E_exp_GPa": 411,
+   "E_err_pct": -7.5,
+   "rho_DFT": 18.8084,
+   "rho_exp": 19.3,
+   "Erho_DFT": 20.223,
+   "Erho_exp": 21.3
+  },
+  {
+   "element": "Fe",
+   "mp_id": "mp-13",
+   "sg": 229,
+   "E_DFT_GPa": 194.65,
+   "E_exp_GPa": 211,
+   "E_err_pct": -7.7,
+   "rho_DFT": 8.115,
+   "rho_exp": 7.87,
+   "Erho_DFT": 23.986,
+   "Erho_exp": 26.8
+  },
+  {
+   "element": "Al",
+   "mp_id": "mp-134",
+   "sg": 225,
+   "E_DFT_GPa": 65.32,
+   "E_exp_GPa": 70,
+   "E_err_pct": -6.7,
+   "rho_DFT": 2.7212,
+   "rho_exp": 2.7,
+   "Erho_DFT": 24.002,
+   "Erho_exp": 25.9
+  },
+  {
+   "element": "Mg",
+   "mp_id": "mp-153",
+   "sg": 194,
+   "E_DFT_GPa": 44.91,
+   "E_exp_GPa": 45,
+   "E_err_pct": -0.2,
+   "rho_DFT": 1.7644,
+   "rho_exp": 1.74,
+   "Erho_DFT": 25.453,
+   "Erho_exp": 25.9
+  },
+  {
+   "element": "Ti",
+   "mp_id": "mp-46",
+   "sg": 194,
+   "E_DFT_GPa": 123.15,
+   "E_exp_GPa": 116,
+   "E_err_pct": 6.2,
+   "rho_DFT": 4.5788,
+   "rho_exp": 4.51,
+   "Erho_DFT": 26.895,
+   "Erho_exp": 25.7
+  },
+  {
+   "element": "Ni",
+   "mp_id": "mp-23",
+   "sg": 225,
+   "E_DFT_GPa": 245.63,
+   "E_exp_GPa": 200,
+   "E_err_pct": 22.8,
+   "rho_DFT": 8.9336,
+   "rho_exp": 8.91,
+   "Erho_DFT": 27.495,
+   "Erho_exp": 22.4
+  },
+  {
+   "element": "Co",
+   "mp_id": "mp-54",
+   "sg": 194,
+   "E_DFT_GPa": 269.64,
+   "E_exp_GPa": 209,
+   "E_err_pct": 29.0,
+   "rho_DFT": 8.9953,
+   "rho_exp": 8.9,
+   "Erho_DFT": 29.975,
+   "Erho_exp": 23.5
+  },
+  {
+   "element": "Mo",
+   "mp_id": "mp-129",
+   "sg": 229,
+   "E_DFT_GPa": 322.31,
+   "E_exp_GPa": 329,
+   "E_err_pct": -2.0,
+   "rho_DFT": 10.0046,
+   "rho_exp": 10.2,
+   "Erho_DFT": 32.216,
+   "Erho_exp": 32.3
+  },
+  {
+   "element": "Cr",
+   "mp_id": "mp-90",
+   "sg": 229,
+   "E_DFT_GPa": 330.99,
+   "E_exp_GPa": NaN,
+   "E_err_pct": null,
+   "rho_DFT": 7.4555,
+   "rho_exp": NaN,
+   "Erho_DFT": 44.396,
+   "Erho_exp": null
+  },
+  {
+   "element": "Be",
+   "mp_id": "mp-87",
+   "sg": 194,
+   "E_DFT_GPa": 334.18,
+   "E_exp_GPa": 287,
+   "E_err_pct": 16.4,
+   "rho_DFT": 1.8883,
+   "rho_exp": 1.85,
+   "Erho_DFT": 176.976,
+   "Erho_exp": 155.1
+  }
+ ],
+ "metal_polymorphs_listed": [
+  {
+   "formula": "Mo",
+   "space_group": 229,
+   "E_GPa": 322.31,
+   "E_over_rho_MJ_per_kg": 32.216
+  },
+  {
+   "formula": "Fe",
+   "space_group": 229,
+   "E_GPa": 194.65,
+   "E_over_rho_MJ_per_kg": 23.986
+  },
+  {
+   "formula": "Zr",
+   "space_group": 194,
+   "E_GPa": 91.04,
+   "E_over_rho_MJ_per_kg": 14.14
+  },
+  {
+   "formula": "Al",
+   "space_group": 225,
+   "E_GPa": 65.32,
+   "E_over_rho_MJ_per_kg": 24.002
+  },
+  {
+   "formula": "V",
+   "space_group": 229,
+   "E_GPa": 86.59,
+   "E_over_rho_MJ_per_kg": 13.792
+  },
+  {
+   "formula": "Mg",
+   "space_group": 194,
+   "E_GPa": 44.91,
+   "E_over_rho_MJ_per_kg": 25.453
+  },
+  {
+   "formula": "Ni",
+   "space_group": 225,
+   "E_GPa": 245.63,
+   "E_over_rho_MJ_per_kg": 27.495
+  },
+  {
+   "formula": "Cu",
+   "space_group": 225,
+   "E_GPa": 86.83,
+   "E_over_rho_MJ_per_kg": 9.867
+  },
+  {
+   "formula": "Ti",
+   "space_group": 194,
+   "E_GPa": 123.15,
+   "E_over_rho_MJ_per_kg": 26.895
+  },
+  {
+   "formula": "Co",
+   "space_group": 194,
+   "E_GPa": 269.64,
+   "E_over_rho_MJ_per_kg": 29.975
+  },
+  {
+   "formula": "Nb",
+   "space_group": 229,
+   "E_GPa": 57.5,
+   "E_over_rho_MJ_per_kg": 6.833
+  },
+  {
+   "formula": "Be",
+   "space_group": 194,
+   "E_GPa": 334.18,
+   "E_over_rho_MJ_per_kg": 176.976
+  },
+  {
+   "formula": "Cr",
+   "space_group": 229,
+   "E_GPa": 330.99,
+   "E_over_rho_MJ_per_kg": 44.396
+  },
+  {
+   "formula": "W",
+   "space_group": 229,
+   "E_GPa": 380.37,
+   "E_over_rho_MJ_per_kg": 20.223
+  }
+ ],
+ "reinforcements": [
+  {
+   "formula": "B6O",
+   "material_id": "mp-1346",
+   "space_group": 166,
+   "density_g_cm3": 2.5965,
+   "E_GPa": 477.26,
+   "E_over_rho_MJ_per_kg": 183.807
+  },
+  {
+   "formula": "SiC",
+   "material_id": "mp-7631",
+   "space_group": 186,
+   "density_g_cm3": 3.1744,
+   "E_GPa": 433.76,
+   "E_over_rho_MJ_per_kg": 136.643
+  },
+  {
+   "formula": "SiC",
+   "material_id": "mp-8062",
+   "space_group": 216,
+   "density_g_cm3": 3.1727,
+   "E_GPa": 433.12,
+   "E_over_rho_MJ_per_kg": 136.516
+  },
+  {
+   "formula": "TiB2",
+   "material_id": "mp-1145",
+   "space_group": 191,
+   "density_g_cm3": 4.4865,
+   "E_GPa": 568.97,
+   "E_over_rho_MJ_per_kg": 126.82
+  },
+  {
+   "formula": "Si3N4",
+   "material_id": "mp-988",
+   "space_group": 176,
+   "density_g_cm3": 3.1348,
+   "E_GPa": 308.59,
+   "E_over_rho_MJ_per_kg": 98.439
+  },
+  {
+   "formula": "AlN",
+   "material_id": "mp-661",
+   "space_group": 186,
+   "density_g_cm3": 3.2026,
+   "E_GPa": 301.72,
+   "E_over_rho_MJ_per_kg": 94.21
+  },
+  {
+   "formula": "Al2O3",
+   "material_id": "mp-1143",
+   "space_group": 167,
+   "density_g_cm3": 3.8741,
+   "E_GPa": 364.84,
+   "E_over_rho_MJ_per_kg": 94.173
+  },
+  {
+   "formula": "TiC",
+   "material_id": "mp-631",
+   "space_group": 225,
+   "density_g_cm3": 4.8793,
+   "E_GPa": 427.77,
+   "E_over_rho_MJ_per_kg": 87.671
+  },
+  {
+   "formula": "VC",
+   "material_id": "mp-1282",
+   "space_group": 225,
+   "density_g_cm3": 5.8043,
+   "E_GPa": 501.24,
+   "E_over_rho_MJ_per_kg": 86.357
+  },
+  {
+   "formula": "MgO",
+   "material_id": "mp-1265",
+   "space_group": 225,
+   "density_g_cm3": 3.4785,
+   "E_GPa": 282.38,
+   "E_over_rho_MJ_per_kg": 81.179
+  },
+  {
+   "formula": "NbC",
+   "material_id": "mp-910",
+   "space_group": 225,
+   "density_g_cm3": 7.6171,
+   "E_GPa": 484.51,
+   "E_over_rho_MJ_per_kg": 63.609
+  },
+  {
+   "formula": "WC",
+   "material_id": "mp-1894",
+   "space_group": 187,
+   "density_g_cm3": 15.356,
+   "E_GPa": 674.14,
+   "E_over_rho_MJ_per_kg": 43.901
+  },
+  {
+   "formula": "Mo2C",
+   "material_id": "mp-1552",
+   "space_group": 60,
+   "density_g_cm3": 8.9467,
+   "E_GPa": 383.82,
+   "E_over_rho_MJ_per_kg": 42.9
+  },
+  {
+   "formula": "TaC",
+   "material_id": "mp-1086",
+   "space_group": 225,
+   "density_g_cm3": 14.2462,
+   "E_GPa": 527.32,
+   "E_over_rho_MJ_per_kg": 37.015
+  },
+  {
+   "formula": "HfC",
+   "material_id": "mp-21075",
+   "space_group": 225,
+   "density_g_cm3": 12.5876,
+   "E_GPa": 430.25,
+   "E_over_rho_MJ_per_kg": 34.18
+  }
+ ],
+ "reinforcements_missing": [
+  "Al4C3",
+  "AlB2",
+  "B4C",
+  "BN",
+  "Be2C",
+  "CrB2",
+  "HfB2",
+  "TiN",
+  "ZrB2",
+  "ZrC"
+ ],
+ "all_median_E_over_rho": 19.97
+}

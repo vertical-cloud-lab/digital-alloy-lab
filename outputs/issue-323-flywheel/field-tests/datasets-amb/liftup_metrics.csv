@@ -1,0 +1,5 @@
+data,signal,rest_position_um,final_position_um,step_um,rise_10_90_ms,t10_s,peak_um,overshoot_pct,settling_5pct_ms_after_t10,final_std_um
+experiment,y1 (sensor 1),-530.0,0.19,530.2,15.0,2.1482,129.3,24.4,75.0,0.87
+experiment,y2 (sensor 2),-494.4,0.16,494.5,15.0,2.1437,42.3,8.5,46.5,0.66
+simulation,y1 (sensor 1),-528.1,-0.01,528.1,19.0,2.1468,146.9,27.8,67.0,0.18
+simulation,y2 (sensor 2),-494.9,-0.01,494.9,16.95,2.1433,37.8,7.6,41.0,0.18

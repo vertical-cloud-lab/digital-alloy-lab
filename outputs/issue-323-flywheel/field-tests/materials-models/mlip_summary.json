@@ -1,0 +1,130 @@
+{
+ "mace-medium": {
+  "label": "MACE-MP-0 medium",
+  "MAE_Cij_GPa": 53.69377189483305,
+  "MAPE_E_VRH_pct": 26.29751752565479,
+  "E_VRH_err_pct": {
+   "Fe": -39.0,
+   "Ni": -10.0,
+   "Al": -19.2,
+   "Ti": -32.1,
+   "TiB2": -31.1
+  },
+  "mechanically_unstable": [
+   "Ti (min eigenvalue -21.7 GPa)"
+  ],
+  "Fe_magmom_muB": null,
+  "Ni_magmom_muB": null,
+  "alloys": {
+   "Fe": {
+    "E_VRH": 128.6,
+    "dE_pct_vs_Fe": 0.0,
+    "C11": 93.8,
+    "C12": 55.1,
+    "C44": 104.9
+   },
+   "Fe-9.3Ni (seed 1)": {
+    "E_VRH": 128.6,
+    "dE_pct_vs_Fe": -0.0,
+    "C11": 117.4,
+    "C12": 85.6,
+    "C44": 103.5
+   },
+   "Fe-9.3Ni (seed 2)": {
+    "E_VRH": 128.1,
+    "dE_pct_vs_Fe": -0.4,
+    "C11": 115.8,
+    "C12": 84.3,
+    "C44": 103.5
+   },
+   "Fe-9.3Co (seed 1)": {
+    "E_VRH": 134.5,
+    "dE_pct_vs_Fe": 4.6,
+    "C11": 119.2,
+    "C12": 83.3,
+    "C44": 105.8
+   }
+  }
+ },
+ "mace-mpa": {
+  "label": "MACE-MPA-0 medium",
+  "MAE_Cij_GPa": 33.48218671413975,
+  "MAPE_E_VRH_pct": 12.406291331448095,
+  "E_VRH_err_pct": {
+   "Fe": 21.6,
+   "Ni": 11.8,
+   "Al": 4.3,
+   "Ti": -14.8,
+   "TiB2": 9.5
+  },
+  "mechanically_unstable": [],
+  "Fe_magmom_muB": null,
+  "Ni_magmom_muB": null,
+  "alloys": {
+   "Fe": {
+    "E_VRH": 256.6,
+    "dE_pct_vs_Fe": 0.0,
+    "C11": 295.0,
+    "C12": 162.5,
+    "C44": 130.1
+   },
+   "Fe-9.3Ni (seed 1)": {
+    "E_VRH": 230.1,
+    "dE_pct_vs_Fe": -10.3,
+    "C11": 262.8,
+    "C12": 155.0,
+    "C44": 123.5
+   },
+   "Fe-9.3Ni (seed 2)": {
+    "E_VRH": 231.6,
+    "dE_pct_vs_Fe": -9.7,
+    "C11": 266.2,
+    "C12": 158.1,
+    "C44": 124.3
+   },
+   "Fe-9.3Co (seed 1)": {
+    "E_VRH": 262.5,
+    "dE_pct_vs_Fe": 2.3,
+    "C11": 304.4,
+    "C12": 169.5,
+    "C44": 133.0
+   }
+  }
+ },
+ "mace-omat": {
+  "label": "MACE-OMAT-0 medium",
+  "MAE_Cij_GPa": 35.03072363784953,
+  "MAPE_E_VRH_pct": 12.969266786600405,
+  "E_VRH_err_pct": {
+   "Fe": 28.2,
+   "Ni": 6.2,
+   "Al": 12.6,
+   "Ti": -9.2,
+   "TiB2": 8.6
+  },
+  "mechanically_unstable": [],
+  "Fe_magmom_muB": null,
+  "Ni_magmom_muB": null
+ },
+ "chgnet": {
+  "label": "CHGNet 0.3.0",
+  "MAE_Cij_GPa": 71.41745915378918,
+  "MAPE_E_VRH_pct": 58.637706647818916,
+  "E_VRH_err_pct": {
+   "Fe": -65.4,
+   "Ni": -3.3,
+   "Al": -83.2,
+   "Ti": -76.0,
+   "TiB2": -65.4
+  },
+  "mechanically_unstable": [
+   "Fe (min eigenvalue -7.4 GPa)"
+  ],
+  "Fe_magmom_muB": [
+   2.444
+  ],
+  "Ni_magmom_muB": [
+   0.068
+  ]
+ }
+}

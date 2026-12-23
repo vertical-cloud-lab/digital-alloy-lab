@@ -1,0 +1,288 @@
+{
+ "n": 312,
+ "yield_MPa_range": [
+  1005.9,
+  1344.2,
+  2510.3
+ ],
+ "families": {
+  "stainless (Cr >= 10 at%)": 153,
+  "other high Co/Ni (secondary hardening)": 85,
+  "maraging-type (Ni >= 10, Co >= 5 at%)": 60,
+  "Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)": 14
+ },
+ "at_pct_ranges_min_median_max": {
+  "Fe": [
+   61.996429005689265,
+   72.22001292536319,
+   86.0333809518093
+  ],
+  "C": [
+   0.0,
+   0.14101214827215175,
+   2.0105653709823197
+  ],
+  "Mn": [
+   0.009904104260805678,
+   0.010400798263468763,
+   3.000857645114974
+  ],
+  "Si": [
+   0.019683316421001556,
+   0.020495605530680343,
+   8.997806496916724
+  ],
+  "Cr": [
+   0.010208857204510632,
+   9.719101254524674,
+   18.59655777715545
+  ],
+  "Ni": [
+   0.009489972479079812,
+   8.090292810343964,
+   20.28409524092159
+  ],
+  "Mo": [
+   0.011109638722555689,
+   1.2800340489389963,
+   5.75673708142225
+  ],
+  "V": [
+   0.0,
+   0.011097120302127674,
+   4.74201013809754
+  ],
+  "N": [
+   0.0,
+   0.0,
+   0.6012674758341913
+  ],
+  "Nb": [
+   0.0,
+   0.0060591150704823096,
+   1.5200957660332601
+  ],
+  "Co": [
+   0.009027832547518226,
+   6.836342338141451,
+   18.984015458983535
+  ],
+  "W": [
+   0.0,
+   0.0,
+   2.930105483797417
+  ],
+  "Al": [
+   0.020785917540866065,
+   0.1055577767861163,
+   3.761387952154345
+  ],
+  "Ti": [
+   0.0,
+   0.0350600569248525,
+   2.9509422358559085
+  ]
+ },
+ "dataset_nn_distance_at_pct_median": 0.6528132652402328,
+ "dataset_nn_distance_at_pct_p95": 3.092503629907405,
+ "cv": {
+  "RandomForest": {
+   "MAE_mean": 95.494076126472,
+   "MAE_std": 9.002372974885978,
+   "RMSE_mean": 140.08974194784952,
+   "R2_mean": 0.7750195588843604,
+   "R2_pooled": 0.7792006386488775,
+   "folds": [
+    {
+     "MAE": 102.34684523809504,
+     "RMSE": 172.68327899018087,
+     "R2": 0.6511834216370311,
+     "best": {
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+     }
+    },
+    {
+     "MAE": 83.67805555555519,
+     "RMSE": 111.2441382003135,
+     "R2": 0.851884378483535,
+     "best": {
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+     }
+    },
+    {
+     "MAE": 89.95747580645148,
+     "RMSE": 126.25712431371821,
+     "R2": 0.8113511415990788,
+     "best": {
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+     }
+    },
+    {
+     "MAE": 108.89438306451599,
+     "RMSE": 144.9045608099244,
+     "R2": 0.8200564193940455,
+     "best": {
+      "max_features": 0.33,
+      "min_samples_leaf": 1
+     }
+    },
+    {
+     "MAE": 92.5936209677423,
+     "RMSE": 145.3596074251106,
+     "R2": 0.7406224333081113,
+     "best": {
+      "max_features": 1.0,
+      "min_samples_leaf": 1
+     }
+    }
+   ]
+  },
+  "GradientBoosting": {
+   "MAE_mean": 85.43605108202257,
+   "MAE_std": 11.097965656965952,
+   "RMSE_mean": 132.56449363435644,
+   "R2_mean": 0.7944375311751486,
+   "R2_pooled": 0.7987974021787696,
+   "folds": [
+    {
+     "MAE": 101.66280817919332,
+     "RMSE": 178.65140597528082,
+     "R2": 0.6266557893644529,
+     "best": {
+      "learning_rate": 0.03,
+      "max_depth": 3
+     }
+    },
+    {
+     "MAE": 70.6523428178635,
+     "RMSE": 103.30238266812957,
+     "R2": 0.8722775411758665,
+     "best": {
+      "learning_rate": 0.03,
+      "max_depth": 5
+     }
+    },
+    {
+     "MAE": 77.12713604616275,
+     "RMSE": 111.65229036708956,
+     "R2": 0.8524709087403122,
+     "best": {
+      "learning_rate": 0.03,
+      "max_depth": 5
+     }
+    },
+    {
+     "MAE": 93.4159834277169,
+     "RMSE": 133.140230267582,
+     "R2": 0.8480884287820537,
+     "best": {
+      "learning_rate": 0.03,
+      "max_depth": 3
+     }
+    },
+    {
+     "MAE": 84.32198493917637,
+     "RMSE": 136.0761588937002,
+     "R2": 0.7726949878130578,
+     "best": {
+      "learning_rate": 0.03,
+      "max_depth": 5
+     }
+    }
+   ]
+  },
+  "Dummy(mean)": {
+   "MAE_mean": 229.74452965311315,
+   "MAE_std": 9.695805689394827
+  }
+ },
+ "flywheel_steels": [
+  {
+   "steel": "AISI 4340",
+   "wt_pct": {
+    "C": 0.4,
+    "Mn": 0.7,
+    "Si": 0.25,
+    "Ni": 1.83,
+    "Cr": 0.8,
+    "Mo": 0.25
+   },
+   "RF_pred_MPa": 1450.868,
+   "RF_tree_std_MPa": 250.37633054264532,
+   "GB_pred_MPa": 1436.2863256225646,
+   "handbook_yield_MPa": [
+    860,
+    1675
+   ],
+   "handbook_note": "Q&T; 860 MPa (650 C temper) to 1675 MPa (205 C temper)",
+   "nn_distance_at_pct": 10.968873814912326,
+   "nn_yield_MPa": 1139.7,
+   "nn_composition": "Fe0.860C0.0125Mn0.00274Si0.000198Cr0.00439Ni0.0786Mo0.00284V0.000765Nb0.0000600Co0.0369Al0.000619",
+   "nn_distance_percentile_vs_dataset": 100.0
+  },
+  {
+   "steel": "300M",
+   "wt_pct": {
+    "C": 0.43,
+    "Mn": 0.78,
+    "Si": 1.63,
+    "Ni": 1.83,
+    "Cr": 0.83,
+    "Mo": 0.38,
+    "V": 0.08
+   },
+   "RF_pred_MPa": 1484.9508,
+   "RF_tree_std_MPa": 260.48068918704894,
+   "GB_pred_MPa": 1519.484542038159,
+   "handbook_yield_MPa": [
+    1586,
+    1724
+   ],
+   "handbook_note": "Q&T 300-315 C; 230 ksi (1586 MPa) design minimum to ~1700 MPa typical",
+   "nn_distance_at_pct": 9.488245847664727,
+   "nn_yield_MPa": 1139.7,
+   "nn_composition": "Fe0.860C0.0125Mn0.00274Si0.000198Cr0.00439Ni0.0786Mo0.00284V0.000765Nb0.0000600Co0.0369Al0.000619",
+   "nn_distance_percentile_vs_dataset": 100.0
+  },
+  {
+   "steel": "18Ni(300) maraging",
+   "wt_pct": {
+    "C": 0.01,
+    "Ni": 18.5,
+    "Co": 9.0,
+    "Mo": 4.8,
+    "Ti": 0.65,
+    "Al": 0.1
+   },
+   "RF_pred_MPa": 1561.4578,
+   "RF_tree_std_MPa": 342.01810089403165,
+   "GB_pred_MPa": 1517.9842273140566,
+   "handbook_yield_MPa": [
+    1790,
+    2070
+   ],
+   "handbook_note": "solution treated + aged 480 C; ~1790-2070 MPa",
+   "nn_distance_at_pct": 1.3065849063050947,
+   "nn_yield_MPa": 1012.8,
+   "nn_composition": "Fe0.689C0.00193Mn0.000105Si0.000206Cr0.000111Ni0.185Mo0.0362V0.000114Nb0.0000623Co0.0785Al0.00343Ti0.00507",
+   "nn_distance_percentile_vs_dataset": 71.15384615384616
+  }
+ ],
+ "rf_top_importances": {
+  "MagpieData avg_dev NUnfilled": 0.1323,
+  "at%_Ti": 0.1221,
+  "at%_Si": 0.0553,
+  "at%_C": 0.0476,
+  "MagpieData avg_dev MeltingT": 0.036,
+  "at%_Fe": 0.0324,
+  "MagpieData mean Electronegativity": 0.025,
+  "at%_Al": 0.0246,
+  "MagpieData avg_dev NdValence": 0.0229,
+  "MagpieData avg_dev NdUnfilled": 0.0224,
+  "MagpieData avg_dev NsUnfilled": 0.0203,
+  "MagpieData avg_dev GSmagmom": 0.0193
+ }
+}

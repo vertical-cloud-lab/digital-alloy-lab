@@ -1,0 +1,115 @@
+bearing,alloy,case,mode_label,critical_rpm,max_operating_rpm
+AMB,AISI 4340 Q&T,fixed_geometry,forward cylindrical (rigid-body),1150.0,5146.0
+AMB,AISI 4340 Q&T,fixed_geometry,forward shaft bending (tilt),32747.2,5146.0
+AMB,AISI 4340 Q&T,fixed_geometry,forward shaft bending (translational),34597.8,5146.0
+AMB,AISI 4340 Q&T,fixed_geometry,backward conical (rigid-body),860.6,5146.0
+AMB,AISI 4340 Q&T,fixed_geometry,backward cylindrical (rigid-body),1150.0,5146.0
+AMB,AISI 4340 Q&T,own_max_speed,forward cylindrical (rigid-body),1150.0,5146.0
+AMB,AISI 4340 Q&T,own_max_speed,forward shaft bending (tilt),32747.2,5146.0
+AMB,AISI 4340 Q&T,own_max_speed,forward shaft bending (translational),34597.8,5146.0
+AMB,AISI 4340 Q&T,own_max_speed,backward conical (rigid-body),860.6,5146.0
+AMB,AISI 4340 Q&T,own_max_speed,backward cylindrical (rigid-body),1150.0,5146.0
+stiff,AISI 4340 Q&T,fixed_geometry,forward shaft bending (translational),3874.8,5146.0
+stiff,AISI 4340 Q&T,fixed_geometry,"forward tilt, bearing + shaft",48730.8,5146.0
+stiff,AISI 4340 Q&T,fixed_geometry,"forward translational, bearing + shaft",49819.5,5146.0
+stiff,AISI 4340 Q&T,fixed_geometry,backward shaft bending (tilt),2873.7,5146.0
+stiff,AISI 4340 Q&T,fixed_geometry,backward shaft bending (translational),3872.2,5146.0
+stiff,AISI 4340 Q&T,own_max_speed,forward shaft bending (translational),3874.8,5146.0
+stiff,AISI 4340 Q&T,own_max_speed,"forward tilt, bearing + shaft",48730.8,5146.0
+stiff,AISI 4340 Q&T,own_max_speed,"forward translational, bearing + shaft",49819.5,5146.0
+stiff,AISI 4340 Q&T,own_max_speed,backward shaft bending (tilt),2873.7,5146.0
+stiff,AISI 4340 Q&T,own_max_speed,backward shaft bending (translational),3872.2,5146.0
+AMB,18Ni(300) maraging,fixed_geometry,forward cylindrical (rigid-body),1137.0,5146.0
+AMB,18Ni(300) maraging,fixed_geometry,forward shaft bending (tilt),31278.9,5146.0
+AMB,18Ni(300) maraging,fixed_geometry,forward shaft bending (translational),33036.4,5146.0
+AMB,18Ni(300) maraging,fixed_geometry,backward conical (rigid-body),850.8,5146.0
+AMB,18Ni(300) maraging,fixed_geometry,backward cylindrical (rigid-body),1137.0,5146.0
+AMB,18Ni(300) maraging,own_max_speed,forward cylindrical (rigid-body),1137.0,7015.8
+AMB,18Ni(300) maraging,own_max_speed,forward shaft bending (tilt),31278.9,7015.8
+AMB,18Ni(300) maraging,own_max_speed,forward shaft bending (translational),33036.4,7015.8
+AMB,18Ni(300) maraging,own_max_speed,backward conical (rigid-body),850.8,7015.8
+AMB,18Ni(300) maraging,own_max_speed,backward cylindrical (rigid-body),1137.0,7015.8
+stiff,18Ni(300) maraging,fixed_geometry,forward shaft bending (translational),3753.8,5146.0
+stiff,18Ni(300) maraging,fixed_geometry,"forward tilt, bearing + shaft",47395.7,5146.0
+stiff,18Ni(300) maraging,fixed_geometry,"forward translational, bearing + shaft",48416.5,5146.0
+stiff,18Ni(300) maraging,fixed_geometry,backward shaft bending (tilt),2783.2,5146.0
+stiff,18Ni(300) maraging,fixed_geometry,backward shaft bending (translational),3751.2,5146.0
+stiff,18Ni(300) maraging,own_max_speed,forward shaft bending (translational),3753.8,7015.8
+stiff,18Ni(300) maraging,own_max_speed,"forward tilt, bearing + shaft",47395.7,7015.8
+stiff,18Ni(300) maraging,own_max_speed,"forward translational, bearing + shaft",48416.5,7015.8
+stiff,18Ni(300) maraging,own_max_speed,backward shaft bending (tilt),2783.2,7015.8
+stiff,18Ni(300) maraging,own_max_speed,backward shaft bending (translational),3751.2,7015.8
+AMB,Ti-6Al-4V,fixed_geometry,forward cylindrical (rigid-body),1500.7,5146.0
+AMB,Ti-6Al-4V,fixed_geometry,forward shaft bending (tilt),32945.9,5146.0
+AMB,Ti-6Al-4V,fixed_geometry,forward shaft bending (translational),34703.4,5146.0
+AMB,Ti-6Al-4V,fixed_geometry,backward conical (rigid-body),1121.6,5146.0
+AMB,Ti-6Al-4V,fixed_geometry,backward cylindrical (rigid-body),1500.6,5146.0
+AMB,Ti-6Al-4V,own_max_speed,forward cylindrical (rigid-body),1500.7,6377.8
+AMB,Ti-6Al-4V,own_max_speed,forward shaft bending (tilt),32945.9,6377.8
+AMB,Ti-6Al-4V,own_max_speed,forward shaft bending (translational),34703.4,6377.8
+AMB,Ti-6Al-4V,own_max_speed,backward conical (rigid-body),1121.6,6377.8
+AMB,Ti-6Al-4V,own_max_speed,backward cylindrical (rigid-body),1500.6,6377.8
+stiff,Ti-6Al-4V,fixed_geometry,forward shaft bending (translational),4268.3,5146.0
+stiff,Ti-6Al-4V,fixed_geometry,"forward tilt, bearing + shaft",56946.3,5146.0
+stiff,Ti-6Al-4V,fixed_geometry,backward shaft bending (tilt),3158.6,5146.0
+stiff,Ti-6Al-4V,fixed_geometry,backward shaft bending (translational),4264.0,5146.0
+stiff,Ti-6Al-4V,own_max_speed,forward shaft bending (translational),4268.3,6377.8
+stiff,Ti-6Al-4V,own_max_speed,"forward tilt, bearing + shaft",56946.3,6377.8
+stiff,Ti-6Al-4V,own_max_speed,backward shaft bending (tilt),3158.6,6377.8
+stiff,Ti-6Al-4V,own_max_speed,backward shaft bending (translational),4264.0,6377.8
+AMB,Al 7075-T6,fixed_geometry,forward cylindrical (rigid-body),1838.3,5146.0
+AMB,Al 7075-T6,fixed_geometry,forward shaft bending (tilt),33310.4,5146.0
+AMB,Al 7075-T6,fixed_geometry,forward shaft bending (translational),34962.3,5146.0
+AMB,Al 7075-T6,fixed_geometry,backward conical (rigid-body),1371.9,5146.0
+AMB,Al 7075-T6,fixed_geometry,backward cylindrical (rigid-body),1838.2,5146.0
+AMB,Al 7075-T6,own_max_speed,forward cylindrical (rigid-body),1838.3,6063.3
+AMB,Al 7075-T6,own_max_speed,forward shaft bending (tilt),33310.4,6063.3
+AMB,Al 7075-T6,own_max_speed,forward shaft bending (translational),34962.3,6063.3
+AMB,Al 7075-T6,own_max_speed,backward conical (rigid-body),1371.9,6063.3
+AMB,Al 7075-T6,own_max_speed,backward cylindrical (rigid-body),1838.2,6063.3
+stiff,Al 7075-T6,fixed_geometry,forward shaft bending (translational),4501.2,5146.0
+stiff,Al 7075-T6,fixed_geometry,backward shaft bending (tilt),3326.5,5146.0
+stiff,Al 7075-T6,fixed_geometry,backward shaft bending (translational),4495.4,5146.0
+stiff,Al 7075-T6,own_max_speed,forward shaft bending (translational),4501.2,6063.3
+stiff,Al 7075-T6,own_max_speed,backward shaft bending (tilt),3326.5,6063.3
+stiff,Al 7075-T6,own_max_speed,backward shaft bending (translational),4495.4,6063.3
+AMB,Fe-TiB2 HMS,fixed_geometry,forward cylindrical (rigid-body),1184.6,5146.0
+AMB,Fe-TiB2 HMS,fixed_geometry,forward shaft bending (tilt),36249.7,5146.0
+AMB,Fe-TiB2 HMS,fixed_geometry,forward shaft bending (translational),38321.5,5146.0
+AMB,Fe-TiB2 HMS,fixed_geometry,backward conical (rigid-body),886.6,5146.0
+AMB,Fe-TiB2 HMS,fixed_geometry,backward cylindrical (rigid-body),1184.6,5146.0
+AMB,Fe-TiB2 HMS,own_max_speed,forward cylindrical (rigid-body),1184.6,3923.5
+AMB,Fe-TiB2 HMS,own_max_speed,forward shaft bending (tilt),36249.7,3923.5
+AMB,Fe-TiB2 HMS,own_max_speed,forward shaft bending (translational),38321.5,3923.5
+AMB,Fe-TiB2 HMS,own_max_speed,backward conical (rigid-body),886.6,3923.5
+AMB,Fe-TiB2 HMS,own_max_speed,backward cylindrical (rigid-body),1184.6,3923.5
+stiff,Fe-TiB2 HMS,fixed_geometry,forward shaft bending (translational),4155.2,5146.0
+stiff,Fe-TiB2 HMS,fixed_geometry,forward shaft bending (tilt),52013.2,5146.0
+stiff,Fe-TiB2 HMS,fixed_geometry,forward shaft bending (translational),53270.4,5146.0
+stiff,Fe-TiB2 HMS,fixed_geometry,backward shaft bending (tilt),3083.7,5146.0
+stiff,Fe-TiB2 HMS,fixed_geometry,backward shaft bending (translational),4153.0,5146.0
+stiff,Fe-TiB2 HMS,own_max_speed,forward shaft bending (translational),4155.2,3923.5
+stiff,Fe-TiB2 HMS,own_max_speed,forward shaft bending (tilt),52013.2,3923.5
+stiff,Fe-TiB2 HMS,own_max_speed,forward shaft bending (translational),53270.4,3923.5
+stiff,Fe-TiB2 HMS,own_max_speed,backward shaft bending (tilt),3083.7,3923.5
+stiff,Fe-TiB2 HMS,own_max_speed,backward shaft bending (translational),4153.0,3923.5
+AMB,Mn-Cu M2052,fixed_geometry,forward cylindrical (rigid-body),1122.1,5146.0
+AMB,Mn-Cu M2052,fixed_geometry,forward shaft bending (tilt),18632.5,5146.0
+AMB,Mn-Cu M2052,fixed_geometry,forward shaft bending (translational),19502.4,5146.0
+AMB,Mn-Cu M2052,fixed_geometry,backward conical (rigid-body),837.7,5146.0
+AMB,Mn-Cu M2052,fixed_geometry,backward cylindrical (rigid-body),1122.0,5146.0
+AMB,Mn-Cu M2052,own_max_speed,forward cylindrical (rigid-body),1122.1,2928.4
+AMB,Mn-Cu M2052,own_max_speed,forward shaft bending (tilt),18632.5,2928.4
+AMB,Mn-Cu M2052,own_max_speed,forward shaft bending (translational),19502.4,2928.4
+AMB,Mn-Cu M2052,own_max_speed,backward conical (rigid-body),837.7,2928.4
+AMB,Mn-Cu M2052,own_max_speed,backward cylindrical (rigid-body),1122.0,2928.4
+stiff,Mn-Cu M2052,fixed_geometry,forward shaft bending (translational),2497.5,5146.0
+stiff,Mn-Cu M2052,fixed_geometry,"forward tilt, bearing + shaft",38404.4,5146.0
+stiff,Mn-Cu M2052,fixed_geometry,"forward translational, bearing + shaft",38942.5,5146.0
+stiff,Mn-Cu M2052,fixed_geometry,backward shaft bending (tilt),1844.7,5146.0
+stiff,Mn-Cu M2052,fixed_geometry,backward shaft bending (translational),2494.0,5146.0
+stiff,Mn-Cu M2052,own_max_speed,forward shaft bending (translational),2497.5,2928.4
+stiff,Mn-Cu M2052,own_max_speed,"forward tilt, bearing + shaft",38404.4,2928.4
+stiff,Mn-Cu M2052,own_max_speed,"forward translational, bearing + shaft",38942.5,2928.4
+stiff,Mn-Cu M2052,own_max_speed,backward shaft bending (tilt),1844.7,2928.4
+stiff,Mn-Cu M2052,own_max_speed,backward shaft bending (translational),2494.0,2928.4

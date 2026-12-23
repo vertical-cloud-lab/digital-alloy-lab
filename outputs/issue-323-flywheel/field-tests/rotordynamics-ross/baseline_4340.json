@@ -1,0 +1,1057 @@
+{
+ "ross_version": "3.0.0",
+ "alloy": "AISI 4340 Q&T",
+ "omega_max_rad_s": 538.8871829699203,
+ "omega_max_rpm": 5145.993536311768,
+ "rotor": {
+  "m": 2614.1192470520673,
+  "Ip": 758.8344267150201,
+  "Id": 404.4075357192657,
+  "m_disk": 2367.5042237452685,
+  "m_shaft": 246.6150233067988
+ },
+ "disk": {
+  "m": 2367.5042237452685,
+  "Ip": 757.6013515984861,
+  "Id": 383.23974621876545,
+  "Ip_over_Id": 1.9768339768339767
+ },
+ "bearings": {
+  "AMB": {
+   "k": 20000000.0,
+   "c": 20000.0
+  },
+  "stiff": {
+   "k": 500000000.0,
+   "c": 2000.0
+  }
+ },
+ "elements_per_side": 5,
+ "cases": {
+  "AMB": {
+   "modes_at_1rad_s": [
+    {
+     "wd": 120.42735959894992,
+     "log_dec": 0.3606678364799437,
+     "kind": "cylindrical (rigid-body)",
+     "shaft_frac": 0.0498246927710182
+    },
+    {
+     "wd": 153.9696620946772,
+     "log_dec": 0.45956634730779794,
+     "kind": "conical (rigid-body)",
+     "shaft_frac": 0.04911468418693714
+    },
+    {
+     "wd": 3472.6307616470117,
+     "log_dec": 0.5147411817738763,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.953131028671502
+    },
+    {
+     "wd": 3486.9151388002006,
+     "log_dec": 0.5249629788653334,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.952409426035373
+    },
+    {
+     "wd": 15159.497995074707,
+     "log_dec": 0.08528638987417957,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.998209520803286
+    }
+   ],
+   "forward_criticals": [
+    {
+     "speed": 120.43235162765515,
+     "rpm": 1150.044244183355,
+     "kind": "cylindrical (rigid-body)",
+     "shaft_frac": 0.04981505097955833,
+     "log_dec": 0.36067148497456614,
+     "jumps": 1
+    }
+   ],
+   "backward_criticals": [
+    {
+     "speed": 90.1267464083698,
+     "rpm": 860.6470317409066,
+     "kind": "conical (rigid-body)",
+     "shaft_frac": 0.051559482061892786,
+     "log_dec": 0.4004366592338435,
+     "jumps": 1
+    },
+    {
+     "speed": 120.43235162765515,
+     "rpm": 1150.044244183355,
+     "kind": "cylindrical (rigid-body)",
+     "shaft_frac": 0.0498344990568684,
+     "log_dec": 0.3606641259729553,
+     "jumps": 1
+    }
+   ],
+   "first_bending_forward_critical": {
+    "speed": 3429.2754400712024,
+    "rpm": 32747.168250657996,
+    "kind": "shaft bending (tilt)",
+    "shaft_frac": 0.9450680357891956,
+    "log_dec": 0.5480668333642061,
+    "jumps": 1
+   },
+   "forward_criticals_to_6000_rad_s": [
+    {
+     "speed": 120.42512067963806,
+     "rpm": 1149.9751937161454,
+     "kind": "cylindrical (rigid-body)",
+     "shaft_frac": 0.04981505156367264,
+     "log_dec": 0.36067148474076927,
+     "jumps": 1
+    },
+    {
+     "speed": 3429.2754400712024,
+     "rpm": 32747.168250657996,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.9450680357891956,
+     "log_dec": 0.5480668333642061,
+     "jumps": 1
+    },
+    {
+     "speed": 3623.270000988924,
+     "rpm": 34599.679848837826,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.9530483865030095,
+     "log_dec": 0.5178573117566642,
+     "jumps": 1
+    }
+   ],
+   "ross_run_critical_speed": {
+    "wn": [
+     90.24833620060303,
+     120.6252961064302,
+     120.62589954680669,
+     3316.213540000094,
+     3372.9200920244552,
+     3443.429525812132
+    ],
+    "whirl": [
+     "Backward",
+     "Backward",
+     "Forward",
+     "Backward",
+     "Backward",
+     "Forward"
+    ]
+   },
+   "forward_tilt_freq_over_speed": {
+    "0.5": 2.0428975578079425,
+    "1.0": 1.9208250470765795,
+    "1.2": 1.9045062431552922
+   },
+   "log_dec_band": [
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 42.66436244162955,
+     "freq_hz": 6.790244176449548,
+     "whirl": "bwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.2359945714557284
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 120.42669315838533,
+     "freq_hz": 19.16650349636796,
+     "whirl": "bwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606595714376192
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 120.42802080442894,
+     "freq_hz": 19.166714797798477,
+     "whirl": "fwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606760357256209
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 550.4456550116261,
+     "freq_hz": 87.6061468985564,
+     "whirl": "fwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.24889104651272373
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 3452.666664041225,
+     "freq_hz": 549.5089664307653,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.5205618644393681
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 3476.7767308259586,
+     "freq_hz": 553.3462027378314,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5254279817899777
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 3495.9015070558703,
+     "freq_hz": 556.3900054103482,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.5066856181308969
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 3496.98468495064,
+     "freq_hz": 556.5623985265487,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5244921245481869
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 35.07507315681746,
+     "freq_hz": 5.582371272217348,
+     "whirl": "bwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.19854249261661439
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 120.42652711520293,
+     "freq_hz": 19.166477069774714,
+     "whirl": "bwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.36065751205735563
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 120.42818667281368,
+     "freq_hz": 19.16674119657181,
+     "whirl": "fwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.36067809245203647
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 669.4548215406929,
+     "freq_hz": 106.54704402490394,
+     "whirl": "fwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.21492553285853674
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 3448.0928673885714,
+     "freq_hz": 548.7810240847983,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.521763025024467
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 3474.252500726689,
+     "freq_hz": 552.9444590400312,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5255423338292431
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 3499.5123673688363,
+     "freq_hz": 556.9646916779711,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5243725273728558
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 3502.482834217135,
+     "freq_hz": 557.4374561601684,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.5041475594667857
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 29.694304637446866,
+     "freq_hz": 4.72599536472626,
+     "whirl": "bwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.17043119665385542
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 120.42636105320219,
+     "freq_hz": 19.166450640186437,
+     "whirl": "bwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606554523935849
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 120.42835252240359,
+     "freq_hz": 19.166767592353853,
+     "whirl": "fwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606801488669201
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 790.4296785319941,
+     "freq_hz": 125.80079050490465,
+     "whirl": "fwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.19049152439770853
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 3443.650449433507,
+     "freq_hz": 548.0739913079697,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.5228850083408741
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 3471.72867954503,
+     "freq_hz": 552.5427804234902,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5256560981019098
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 3502.040408030476,
+     "freq_hz": 557.3670418456084,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5242523524938575
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 3509.438066794739,
+     "freq_hz": 558.5444158052479,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.501338853549348
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 25.70524943405812,
+     "freq_hz": 4.091117510840495,
+     "whirl": "bwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.1488526083106644
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 120.42619497193274,
+     "freq_hz": 19.16642420753145,
+     "whirl": "bwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.36065339240898936
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 120.42851835276174,
+     "freq_hz": 19.166793985075067,
+     "whirl": "fwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606822050125109
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 912.4926225549368,
+     "freq_hz": 145.2277114145053,
+     "whirl": "fwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.1728311298731391
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 3439.3282927196474,
+     "freq_hz": 547.386098702141,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.5239355955950784
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 3469.2052723420625,
+     "freq_hz": 552.1411676937042,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5257692736364253
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 3504.5688018633236,
+     "freq_hz": 557.7694482221891,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5241316009519764
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 3516.8168218546084,
+     "freq_hz": 559.7187811468905,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.49821692392332195
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 22.640590054193645,
+     "freq_hz": 3.603361821642121,
+     "whirl": "bwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.13189470939554918
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 120.42602887113559,
+     "freq_hz": 19.16639777176853,
+     "whirl": "bwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606513321946252
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 120.42868416363511,
+     "freq_hz": 19.166820374695185,
+     "whirl": "fwd",
+     "kind": "cylindrical (rigid-body)",
+     "log_dec": 0.3606842607992347
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 1035.1079985971626,
+     "freq_hz": 164.74255461069708,
+     "whirl": "fwd",
+     "kind": "conical (rigid-body)",
+     "log_dec": 0.16008991875148104
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 3435.116482854083,
+     "freq_hz": 546.7157683426733,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.5249216143307742
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 3466.682284176716,
+     "freq_hz": 551.739621655827,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.5258818594677037
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 3507.097543793903,
+     "freq_hz": 558.1719100002446,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.524010273794082
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 3524.6774606573554,
+     "freq_hz": 560.9698406682076,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.49473072396561213
+    }
+   ],
+   "min_log_dec_band": 0.13189470939554918,
+   "unbalance_G2.5": {
+    "e_per_um": 4.639189943657549,
+    "U_kg_m": 0.012127395722445596,
+    "U_g_mm": 12127.395722445595,
+    "orbit_circular_check_max_abs_x_minus_y_um": 9.047667129391535e-11,
+    "peak_disk_amp_um": 40.65983587536758,
+    "peak_at_rpm": 1152.0974887653724,
+    "peak_brg_force_N": 776.8956535003957,
+    "peak_brg_force_at_rpm": 1152.0974887653724,
+    "band_max_disk_amp_um": 5.802955550541212,
+    "band_max_brg_force_N": 114.89463306416772,
+    "at_wmax_disk_amp_um": 4.897123082957548,
+    "at_wmax_brg_force_N": 109.33544060746532,
+    "unbalance_force_at_wmax_N": 3521.788392478345
+   },
+   "unbalance_G1": {
+    "e_per_um": 1.8556759774630196,
+    "U_kg_m": 0.004850958288978238,
+    "U_g_mm": 4850.958288978238,
+    "orbit_circular_check_max_abs_x_minus_y_um": 3.618863563849273e-11,
+    "peak_disk_amp_um": 16.26393435014703,
+    "peak_at_rpm": 1152.0974887653724,
+    "peak_brg_force_N": 310.75826140015823,
+    "peak_brg_force_at_rpm": 1152.0974887653724,
+    "band_max_disk_amp_um": 2.321182220216485,
+    "band_max_brg_force_N": 45.95785322566709,
+    "at_wmax_disk_amp_um": 1.9588492331830187,
+    "at_wmax_brg_force_N": 43.734176242986116,
+    "unbalance_force_at_wmax_N": 1408.7153569913378
+   }
+  },
+  "stiff": {
+   "modes_at_1rad_s": [
+    {
+     "wd": 405.6418354023953,
+     "log_dec": 0.00217557909979576,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5732017995602128
+    },
+    {
+     "wd": 517.7227348945634,
+     "log_dec": 0.002769578437526925,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.573493165706631
+    },
+    {
+     "wd": 5025.923048638079,
+     "log_dec": 0.03245202364093455,
+     "kind": "tilt, bearing + shaft",
+     "shaft_frac": 0.4861833862533354
+    },
+    {
+     "wd": 5058.220916454443,
+     "log_dec": 0.032725278538081486,
+     "kind": "translational, bearing + shaft",
+     "shaft_frac": 0.4851667726650341
+    },
+    {
+     "wd": 15505.955467255486,
+     "log_dec": 0.00917886570418056,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.9528931613464536
+    }
+   ],
+   "forward_criticals": [
+    {
+     "speed": 405.7693899957442,
+     "rpm": 3874.812250392345,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5726311732057159,
+     "log_dec": 0.0021784881509772838,
+     "jumps": 1
+    }
+   ],
+   "backward_criticals": [
+    {
+     "speed": 300.93011036912367,
+     "rpm": 2873.67087542614,
+     "kind": "shaft bending (tilt)",
+     "shaft_frac": 0.580671543897045,
+     "log_dec": 0.0023683627043401454,
+     "jumps": 1
+    },
+    {
+     "speed": 405.5129024614894,
+     "rpm": 3872.3629748572594,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5737751486370438,
+     "log_dec": 0.0021726568026877373,
+     "jumps": 1
+    }
+   ],
+   "first_bending_forward_critical": {
+    "speed": 405.7671300187896,
+    "rpm": 3874.7906692021297,
+    "kind": "shaft bending (translational)",
+    "shaft_frac": 0.5726311763909857,
+    "log_dec": 0.002178488134228689,
+    "jumps": 1
+   },
+   "forward_criticals_to_6000_rad_s": [
+    {
+     "speed": 405.7671300187896,
+     "rpm": 3874.7906692021297,
+     "kind": "shaft bending (translational)",
+     "shaft_frac": 0.5726311763909857,
+     "log_dec": 0.002178488134228689,
+     "jumps": 1
+    },
+    {
+     "speed": 5103.145940466773,
+     "rpm": 48731.45410467756,
+     "kind": "tilt, bearing + shaft",
+     "shaft_frac": 0.4773133583887474,
+     "log_dec": 0.03215410486362683,
+     "jumps": 1
+    },
+    {
+     "speed": 5217.0510037579115,
+     "rpm": 49819.167336636354,
+     "kind": "translational, bearing + shaft",
+     "shaft_frac": 0.4985981905313353,
+     "log_dec": 0.031887785847547624,
+     "jumps": 1
+    }
+   ],
+   "ross_run_critical_speed": {
+    "wn": [
+     300.93642462123654,
+     405.506351915177,
+     405.77667343784475,
+     4861.300630750656,
+     4904.644937660814,
+     5103.070950732914
+    ],
+    "whirl": [
+     "Mixed",
+     "Backward",
+     "Forward",
+     "Backward",
+     "Backward",
+     "Forward"
+    ]
+   },
+   "forward_tilt_freq_over_speed": {
+    "0.5": 3.1249165290920695,
+    "1.0": 2.339892701881952,
+    "1.2": 2.232378105954984
+   },
+   "log_dec_band": [
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 317.09266264021926,
+     "freq_hz": 50.46686467736166,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.002430031486564162
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 405.55169697003555,
+     "freq_hz": 64.54555725208759,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002173635039795774
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 405.731255477364,
+     "freq_hz": 64.57413487610312,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002177508468756858
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 841.9887326892832,
+     "freq_hz": 134.00666883517994,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.0025761323228659424
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 5014.856390811298,
+     "freq_hz": 798.1391834935998,
+     "whirl": "bwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.032554377836283156
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 5037.648293875121,
+     "freq_hz": 801.7666275286787,
+     "whirl": "fwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.03233051252380567
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 5049.851524876765,
+     "freq_hz": 803.7088320642825,
+     "whirl": "bwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.032766779622936074
+    },
+    {
+     "speed_frac": 0.5,
+     "speed_rpm": 2572.996768155884,
+     "wd": 5066.51598286288,
+     "freq_hz": 806.3610629267199,
+     "whirl": "fwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.03268387246216075
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 283.9899149212947,
+     "freq_hz": 45.19839874797086,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.002296524609913478
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 405.5292375460773,
+     "freq_hz": 64.54198272374563,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002173150773264791
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 405.7536856780572,
+     "freq_hz": 64.57770475341799,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.0021779925577119124
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 940.0536781201125,
+     "freq_hz": 149.6141896445334,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.0024809667360747223
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 5012.191955666891,
+     "freq_hz": 797.7151254698197,
+     "whirl": "bwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.0325775110831343
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 5040.737805477049,
+     "freq_hz": 802.2583385718651,
+     "whirl": "fwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.032295865542857204
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 5047.764971853895,
+     "freq_hz": 803.3767468366693,
+     "whirl": "bwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.032777082719738164
+    },
+    {
+     "speed_frac": 0.625,
+     "speed_rpm": 3216.245960194855,
+     "wd": 5068.595517403374,
+     "freq_hz": 806.6920311281699,
+     "whirl": "fwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.03267344972318795
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 255.90786604330972,
+     "freq_hz": 40.72900185689134,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.0021606540614108973
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 405.5067748754214,
+     "freq_hz": 64.53840767867571,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.0021726664903002875
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 405.77611263062283,
+     "freq_hz": 64.5812741137773,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002178476623988687
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 1043.100669218627,
+     "freq_hz": 166.01462764860852,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.0023846970773203162
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 5009.559145379688,
+     "freq_hz": 797.296100698388,
+     "whirl": "bwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.03259985511619331
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 5043.897358911412,
+     "freq_hz": 802.761197118907,
+     "whirl": "fwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.03225917120530214
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 5045.67764803944,
+     "freq_hz": 803.0445389337655,
+     "whirl": "bwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.03278737220464198
+    },
+    {
+     "speed_frac": 0.75,
+     "speed_rpm": 3859.495152233826,
+     "wd": 5070.674263196928,
+     "freq_hz": 807.0228737966454,
+     "whirl": "fwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.03266301400843809
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 232.02914026244383,
+     "freq_hz": 36.92858461413065,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.002027915491137191
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 405.48430895870683,
+     "freq_hz": 64.5348321169795,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002172182183903774
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 405.7985363354044,
+     "freq_hz": 64.58484295723571,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002178960673469548
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 1150.3034564945456,
+     "freq_hz": 183.0764811567999,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.0022931219911499143
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 5006.955820956668,
+     "freq_hz": 796.8817687479925,
+     "whirl": "bwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.03262147225391373
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 5043.589555267215,
+     "freq_hz": 802.7122086474312,
+     "whirl": "bwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.0327976480139202
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 5047.13364108032,
+     "freq_hz": 803.2762674233288,
+     "whirl": "fwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.03222018912762894
+    },
+    {
+     "speed_frac": 0.875,
+     "speed_rpm": 4502.744344272797,
+     "wd": 5072.752218486235,
+     "freq_hz": 807.3535906524625,
+     "whirl": "fwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.03265256538158333
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 211.63943395670094,
+     "freq_hz": 33.68346206737968,
+     "whirl": "bwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.001901723365036543
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 405.4618397959163,
+     "freq_hz": 64.53125603865425,
+     "whirl": "bwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.002171697857824641
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 405.82095679211227,
+     "freq_hz": 64.58841128374715,
+     "whirl": "fwd",
+     "kind": "shaft bending (translational)",
+     "log_dec": 0.00217944470385404
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 1260.9381865690407,
+     "freq_hz": 200.68454532579338,
+     "whirl": "fwd",
+     "kind": "shaft bending (tilt)",
+     "log_dec": 0.0022099897418127487
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 5004.380026758756,
+     "freq_hz": 796.4718183690075,
+     "whirl": "bwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.032642418554639896
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 5041.5006953767615,
+     "freq_hz": 802.3797562704393,
+     "whirl": "bwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.032807910083795806
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 5050.454197913563,
+     "freq_hz": 803.8047504571571,
+     "whirl": "fwd",
+     "kind": "tilt, bearing + shaft",
+     "log_dec": 0.03217864186593561
+    },
+    {
+     "speed_frac": 1.0,
+     "speed_rpm": 5145.993536311768,
+     "wd": 5074.829381519797,
+     "freq_hz": 807.6841814168616,
+     "whirl": "fwd",
+     "kind": "translational, bearing + shaft",
+     "log_dec": 0.03264210390602424
+    }
+   ],
+   "min_log_dec_band": 0.001901723365036543,
+   "unbalance_G2.5": {
+    "e_per_um": 4.639189943657549,
+    "U_kg_m": 0.012127395722445596,
+    "U_g_mm": 12127.395722445595,
+    "orbit_circular_check_max_abs_x_minus_y_um": 9.912383414079073e-08,
+    "peak_disk_amp_um": 6918.284182401987,
+    "peak_at_rpm": 3874.812250392345,
+    "peak_brg_force_N": 1457714.8269787792,
+    "peak_brg_force_at_rpm": 3874.812250392345,
+    "band_max_disk_amp_um": 6918.284182401987,
+    "band_max_brg_force_N": 1457714.8269787792,
+    "at_wmax_disk_amp_um": 11.096240250149096,
+    "at_wmax_brg_force_N": 2363.5833495900365,
+    "unbalance_force_at_wmax_N": 3521.788392478345
+   },
+   "unbalance_G1": {
+    "e_per_um": 1.8556759774630196,
+    "U_kg_m": 0.004850958288978238,
+    "U_g_mm": 4850.958288978238,
+    "orbit_circular_check_max_abs_x_minus_y_um": 3.96492734477949e-08,
+    "peak_disk_amp_um": 2767.3136729607945,
+    "peak_at_rpm": 3874.812250392345,
+    "peak_brg_force_N": 583085.9307915115,
+    "peak_brg_force_at_rpm": 3874.812250392345,
+    "band_max_disk_amp_um": 2767.3136729607945,
+    "band_max_brg_force_N": 583085.9307915115,
+    "at_wmax_disk_amp_um": 4.438496100059637,
+    "at_wmax_brg_force_N": 945.4333398360143,
+    "unbalance_force_at_wmax_N": 1408.7153569913378
+   }
+  }
+ },
+ "runtime_s": 18.24850082397461
+}

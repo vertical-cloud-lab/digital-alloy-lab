@@ -1,0 +1,977 @@
+bearing,speed_rpm,mode,freq_hz,whirl,log_dec,kind,shaft_strain_energy_frac
+AMB,0.0,0,19.1666,mixed,0.360668,cylindrical (rigid-body),0.0498
+AMB,0.0,1,19.1666,mixed,0.360668,cylindrical (rigid-body),0.0498
+AMB,0.0,2,24.3543,mixed,0.459552,conical (rigid-body),0.0492
+AMB,0.0,3,24.3546,mixed,0.459552,conical (rigid-body),0.0492
+AMB,0.0,4,552.6737,mixed,0.514766,shaft bending (tilt),0.9531
+AMB,0.0,5,552.6737,mixed,0.514766,shaft bending (tilt),0.9531
+AMB,0.0,6,554.9538,mixed,0.524965,shaft bending (translational),0.9524
+AMB,0.0,7,554.9538,mixed,0.524965,shaft bending (translational),0.9524
+AMB,102.92,0,19.1666,backward,0.360667,cylindrical (rigid-body),0.0498
+AMB,102.92,1,19.1666,forward,0.360668,cylindrical (rigid-body),0.0498
+AMB,102.92,2,22.7906,backward,0.4583,conical (rigid-body),0.0496
+AMB,102.92,3,26.0262,forward,0.458804,conical (rigid-body),0.0487
+AMB,102.92,4,552.5381,backward,0.515035,shaft bending (tilt),0.9531
+AMB,102.92,5,552.8103,forward,0.514494,shaft bending (tilt),0.9532
+AMB,102.92,6,554.8895,backward,0.524983,shaft bending (translational),0.9524
+AMB,102.92,7,555.0181,forward,0.524946,shaft bending (translational),0.9524
+AMB,205.84,0,19.1666,backward,0.360667,cylindrical (rigid-body),0.0498
+AMB,205.84,1,19.1666,forward,0.360668,cylindrical (rigid-body),0.0498
+AMB,205.84,2,21.3338,backward,0.45509,conical (rigid-body),0.05
+AMB,205.84,3,27.8052,forward,0.456096,conical (rigid-body),0.0482
+AMB,205.84,4,552.4032,backward,0.515299,shaft bending (tilt),0.9531
+AMB,205.84,5,552.9477,forward,0.514219,shaft bending (tilt),0.9532
+AMB,205.84,6,554.8252,backward,0.525002,shaft bending (translational),0.9524
+AMB,205.84,7,555.0825,forward,0.524927,shaft bending (translational),0.9524
+AMB,308.76,0,19.1666,backward,0.360667,cylindrical (rigid-body),0.0498
+AMB,308.76,1,19.1666,forward,0.360669,cylindrical (rigid-body),0.0498
+AMB,308.76,2,19.9821,backward,0.450035,conical (rigid-body),0.0503
+AMB,308.76,3,29.6891,forward,0.451544,conical (rigid-body),0.0476
+AMB,308.76,4,552.2693,backward,0.515561,shaft bending (tilt),0.9531
+AMB,308.76,5,553.086,forward,0.51394,shaft bending (tilt),0.9532
+AMB,308.76,6,554.7608,backward,0.525021,shaft bending (translational),0.9524
+AMB,308.76,7,555.1468,forward,0.524908,shaft bending (translational),0.9524
+AMB,411.679,0,18.7321,backward,0.443314,conical (rigid-body),0.0506
+AMB,411.679,1,19.1666,backward,0.360666,cylindrical (rigid-body),0.0498
+AMB,411.679,2,19.1666,forward,0.360669,cylindrical (rigid-body),0.0498
+AMB,411.679,3,31.6746,forward,0.445327,conical (rigid-body),0.047
+AMB,411.679,4,552.1361,backward,0.515819,shaft bending (tilt),0.953
+AMB,411.679,5,553.2252,forward,0.513657,shaft bending (tilt),0.9532
+AMB,411.679,6,554.6965,backward,0.525039,shaft bending (translational),0.9524
+AMB,411.679,7,555.2111,forward,0.52489,shaft bending (translational),0.9524
+AMB,514.599,0,17.5793,backward,0.435151,conical (rigid-body),0.0509
+AMB,514.599,1,19.1666,backward,0.360666,cylindrical (rigid-body),0.0498
+AMB,514.599,2,19.1666,forward,0.360669,cylindrical (rigid-body),0.0498
+AMB,514.599,3,33.7572,forward,0.437668,conical (rigid-body),0.0463
+AMB,514.599,4,552.0038,backward,0.516074,shaft bending (tilt),0.953
+AMB,514.599,5,553.3653,forward,0.51337,shaft bending (tilt),0.9533
+AMB,514.599,6,554.6322,backward,0.525058,shaft bending (translational),0.9524
+AMB,514.599,7,555.2755,forward,0.524871,shaft bending (translational),0.9524
+AMB,617.519,0,16.5185,backward,0.425797,conical (rigid-body),0.0511
+AMB,617.519,1,19.1666,backward,0.360666,cylindrical (rigid-body),0.0498
+AMB,617.519,2,19.1666,forward,0.36067,cylindrical (rigid-body),0.0498
+AMB,617.519,3,35.9316,forward,0.428817,conical (rigid-body),0.0455
+AMB,617.519,4,551.8722,backward,0.516325,shaft bending (tilt),0.953
+AMB,617.519,5,553.5064,forward,0.513079,shaft bending (tilt),0.9533
+AMB,617.519,6,554.5679,backward,0.525077,shaft bending (translational),0.9524
+AMB,617.519,7,555.3398,forward,0.524852,shaft bending (translational),0.9524
+AMB,720.439,0,15.5438,backward,0.415508,conical (rigid-body),0.0513
+AMB,720.439,1,19.1666,backward,0.360666,cylindrical (rigid-body),0.0498
+AMB,720.439,2,19.1666,forward,0.36067,cylindrical (rigid-body),0.0498
+AMB,720.439,3,38.192,forward,0.419034,conical (rigid-body),0.0447
+AMB,720.439,4,551.7415,backward,0.516573,shaft bending (tilt),0.953
+AMB,720.439,5,553.6485,forward,0.512784,shaft bending (tilt),0.9533
+AMB,720.439,6,554.5036,backward,0.525095,shaft bending (translational),0.9524
+AMB,720.439,7,555.4041,forward,0.524833,shaft bending (translational),0.9524
+AMB,823.359,0,14.6493,backward,0.404536,conical (rigid-body),0.0515
+AMB,823.359,1,19.1666,backward,0.360665,cylindrical (rigid-body),0.0498
+AMB,823.359,2,19.1666,forward,0.36067,cylindrical (rigid-body),0.0498
+AMB,823.359,3,40.5324,forward,0.408567,conical (rigid-body),0.0439
+AMB,823.359,4,551.6115,backward,0.516819,shaft bending (tilt),0.9529
+AMB,823.359,5,553.7915,forward,0.512485,shaft bending (tilt),0.9533
+AMB,823.359,6,554.4393,backward,0.525114,shaft bending (translational),0.9524
+AMB,823.359,7,555.4685,forward,0.524814,shaft bending (translational),0.9524
+AMB,926.279,0,13.8286,backward,0.393108,conical (rigid-body),0.0517
+AMB,926.279,1,19.1666,backward,0.360665,cylindrical (rigid-body),0.0498
+AMB,926.279,2,19.1666,forward,0.360671,cylindrical (rigid-body),0.0498
+AMB,926.279,3,42.9463,forward,0.397645,conical (rigid-body),0.043
+AMB,926.279,4,551.4823,backward,0.517061,shaft bending (tilt),0.9529
+AMB,926.279,5,553.9355,forward,0.512182,shaft bending (tilt),0.9534
+AMB,926.279,6,554.375,backward,0.525133,shaft bending (translational),0.9524
+AMB,926.279,7,555.5328,forward,0.524796,shaft bending (translational),0.9524
+AMB,1029.199,0,13.0758,backward,0.381426,conical (rigid-body),0.0518
+AMB,1029.199,1,19.1666,backward,0.360665,cylindrical (rigid-body),0.0498
+AMB,1029.199,2,19.1667,forward,0.360671,cylindrical (rigid-body),0.0498
+AMB,1029.199,3,45.4279,forward,0.386471,conical (rigid-body),0.042
+AMB,1029.199,4,551.3538,backward,0.5173,shaft bending (tilt),0.9529
+AMB,1029.199,5,554.0805,forward,0.511875,shaft bending (tilt),0.9534
+AMB,1029.199,6,554.3106,backward,0.525151,shaft bending (translational),0.9524
+AMB,1029.199,7,555.5971,forward,0.524777,shaft bending (translational),0.9524
+AMB,1132.119,0,12.3849,backward,0.369662,conical (rigid-body),0.0519
+AMB,1132.119,1,19.1666,backward,0.360664,cylindrical (rigid-body),0.0498
+AMB,1132.119,2,19.1667,forward,0.360671,cylindrical (rigid-body),0.0498
+AMB,1132.119,3,47.9711,forward,0.375216,conical (rigid-body),0.041
+AMB,1132.119,4,551.226,backward,0.517536,shaft bending (tilt),0.9529
+AMB,1132.119,5,554.2266,forward,0.511563,shaft bending (tilt),0.9534
+AMB,1132.119,6,554.2463,backward,0.52517,shaft bending (translational),0.9524
+AMB,1132.119,7,555.6615,forward,0.524758,shaft bending (translational),0.9524
+AMB,1235.038,0,11.7504,backward,0.357956,conical (rigid-body),0.052
+AMB,1235.038,1,19.1666,backward,0.360664,cylindrical (rigid-body),0.0498
+AMB,1235.038,2,19.1667,forward,0.360672,cylindrical (rigid-body),0.0498
+AMB,1235.038,3,50.5704,forward,0.36402,conical (rigid-body),0.04
+AMB,1235.038,4,551.099,backward,0.51777,shaft bending (tilt),0.9529
+AMB,1235.038,5,554.182,backward,0.525188,shaft bending (translational),0.9524
+AMB,1235.038,6,554.3736,forward,0.511247,shaft bending (tilt),0.9534
+AMB,1235.038,7,555.7258,forward,0.524739,shaft bending (translational),0.9524
+AMB,1337.958,0,11.1672,backward,0.346419,conical (rigid-body),0.0521
+AMB,1337.958,1,19.1666,backward,0.360664,cylindrical (rigid-body),0.0498
+AMB,1337.958,2,19.1667,forward,0.360672,cylindrical (rigid-body),0.0498
+AMB,1337.958,3,53.2205,forward,0.352995,conical (rigid-body),0.0389
+AMB,1337.958,4,550.9727,backward,0.518,shaft bending (tilt),0.9528
+AMB,1337.958,5,554.1177,backward,0.525207,shaft bending (translational),0.9524
+AMB,1337.958,6,554.5218,forward,0.510926,shaft bending (tilt),0.9535
+AMB,1337.958,7,555.7902,forward,0.52472,shaft bending (translational),0.9524
+AMB,1440.878,0,10.6303,backward,0.335137,conical (rigid-body),0.0522
+AMB,1440.878,1,19.1665,backward,0.360663,cylindrical (rigid-body),0.0498
+AMB,1440.878,2,19.1667,forward,0.360672,cylindrical (rigid-body),0.0498
+AMB,1440.878,3,55.9167,forward,0.342226,conical (rigid-body),0.0378
+AMB,1440.878,4,550.8471,backward,0.518228,shaft bending (tilt),0.9528
+AMB,1440.878,5,554.0534,backward,0.525225,shaft bending (translational),0.9524
+AMB,1440.878,6,554.671,forward,0.510601,shaft bending (tilt),0.9535
+AMB,1440.878,7,555.8545,forward,0.524701,shaft bending (translational),0.9524
+AMB,1543.798,0,10.1355,backward,0.324171,conical (rigid-body),0.0523
+AMB,1543.798,1,19.1665,backward,0.360663,cylindrical (rigid-body),0.0498
+AMB,1543.798,2,19.1667,forward,0.360673,cylindrical (rigid-body),0.0498
+AMB,1543.798,3,58.6546,forward,0.331775,conical (rigid-body),0.0366
+AMB,1543.798,4,550.7222,backward,0.518453,shaft bending (tilt),0.9528
+AMB,1543.798,5,553.9891,backward,0.525244,shaft bending (translational),0.9524
+AMB,1543.798,6,554.8214,forward,0.51027,shaft bending (tilt),0.9535
+AMB,1543.798,7,555.9189,forward,0.524682,shaft bending (translational),0.9524
+AMB,1646.718,0,9.6788,backward,0.313565,conical (rigid-body),0.0524
+AMB,1646.718,1,19.1665,backward,0.360663,cylindrical (rigid-body),0.0498
+AMB,1646.718,2,19.1667,forward,0.360673,cylindrical (rigid-body),0.0498
+AMB,1646.718,3,61.43,forward,0.321687,conical (rigid-body),0.0355
+AMB,1646.718,4,550.598,backward,0.518675,shaft bending (tilt),0.9528
+AMB,1646.718,5,553.9248,backward,0.525262,shaft bending (translational),0.9524
+AMB,1646.718,6,554.9728,forward,0.509936,shaft bending (tilt),0.9535
+AMB,1646.718,7,555.9832,forward,0.524663,shaft bending (translational),0.9524
+AMB,1749.638,0,9.2565,backward,0.303348,conical (rigid-body),0.0524
+AMB,1749.638,1,19.1665,backward,0.360662,cylindrical (rigid-body),0.0498
+AMB,1749.638,2,19.1667,forward,0.360673,cylindrical (rigid-body),0.0498
+AMB,1749.638,3,64.2394,forward,0.311989,conical (rigid-body),0.0343
+AMB,1749.638,4,550.4744,backward,0.518895,shaft bending (tilt),0.9528
+AMB,1749.638,5,553.8605,backward,0.525281,shaft bending (translational),0.9524
+AMB,1749.638,6,555.1254,forward,0.509596,shaft bending (tilt),0.9536
+AMB,1749.638,7,556.0475,forward,0.524644,shaft bending (translational),0.9524
+AMB,1852.558,0,8.8654,backward,0.293535,conical (rigid-body),0.0525
+AMB,1852.558,1,19.1665,backward,0.360662,cylindrical (rigid-body),0.0498
+AMB,1852.558,2,19.1667,forward,0.360674,cylindrical (rigid-body),0.0498
+AMB,1852.558,3,67.0796,forward,0.302698,conical (rigid-body),0.0331
+AMB,1852.558,4,550.3516,backward,0.519112,shaft bending (tilt),0.9527
+AMB,1852.558,5,553.7962,backward,0.525299,shaft bending (translational),0.9524
+AMB,1852.558,6,555.2792,forward,0.509251,shaft bending (tilt),0.9536
+AMB,1852.558,7,556.1119,forward,0.524625,shaft bending (translational),0.9524
+AMB,1955.478,0,8.5026,backward,0.284133,conical (rigid-body),0.0525
+AMB,1955.478,1,19.1665,backward,0.360662,cylindrical (rigid-body),0.0498
+AMB,1955.478,2,19.1667,forward,0.360674,cylindrical (rigid-body),0.0498
+AMB,1955.478,3,69.9474,forward,0.29382,conical (rigid-body),0.032
+AMB,1955.478,4,550.2293,backward,0.519326,shaft bending (tilt),0.9527
+AMB,1955.478,5,553.7319,backward,0.525318,shaft bending (translational),0.9524
+AMB,1955.478,6,555.4342,forward,0.508901,shaft bending (tilt),0.9536
+AMB,1955.478,7,556.1763,forward,0.524606,shaft bending (translational),0.9524
+AMB,2058.397,0,8.1654,backward,0.275141,conical (rigid-body),0.0526
+AMB,2058.397,1,19.1665,backward,0.360661,cylindrical (rigid-body),0.0498
+AMB,2058.397,2,19.1667,forward,0.360674,cylindrical (rigid-body),0.0498
+AMB,2058.397,3,72.8404,forward,0.285355,conical (rigid-body),0.0309
+AMB,2058.397,4,550.1077,backward,0.519538,shaft bending (tilt),0.9527
+AMB,2058.397,5,553.6676,backward,0.525336,shaft bending (translational),0.9524
+AMB,2058.397,6,555.5903,forward,0.508545,shaft bending (tilt),0.9537
+AMB,2058.397,7,556.2406,forward,0.524587,shaft bending (translational),0.9524
+AMB,2161.317,0,7.8516,backward,0.266552,conical (rigid-body),0.0526
+AMB,2161.317,1,19.1665,backward,0.360661,cylindrical (rigid-body),0.0498
+AMB,2161.317,2,19.1667,forward,0.360675,cylindrical (rigid-body),0.0498
+AMB,2161.317,3,75.7561,forward,0.277297,conical (rigid-body),0.0298
+AMB,2161.317,4,549.9867,backward,0.519748,shaft bending (tilt),0.9527
+AMB,2161.317,5,553.6034,backward,0.525354,shaft bending (translational),0.9524
+AMB,2161.317,6,555.7477,forward,0.508185,shaft bending (tilt),0.9537
+AMB,2161.317,7,556.305,forward,0.524568,shaft bending (translational),0.9524
+AMB,2264.237,0,7.5589,backward,0.258357,conical (rigid-body),0.0527
+AMB,2264.237,1,19.1665,backward,0.360661,cylindrical (rigid-body),0.0498
+AMB,2264.237,2,19.1667,forward,0.360675,cylindrical (rigid-body),0.0498
+AMB,2264.237,3,78.6923,forward,0.269635,conical (rigid-body),0.0288
+AMB,2264.237,4,549.8664,backward,0.519955,shaft bending (tilt),0.9526
+AMB,2264.237,5,553.5391,backward,0.525373,shaft bending (translational),0.9524
+AMB,2264.237,6,555.9063,forward,0.507818,shaft bending (tilt),0.9537
+AMB,2264.237,7,556.3693,forward,0.524549,shaft bending (translational),0.9524
+AMB,2367.157,0,7.2856,backward,0.250543,conical (rigid-body),0.0527
+AMB,2367.157,1,19.1665,backward,0.36066,cylindrical (rigid-body),0.0498
+AMB,2367.157,2,19.1667,forward,0.360675,cylindrical (rigid-body),0.0498
+AMB,2367.157,3,81.6472,forward,0.262356,conical (rigid-body),0.0279
+AMB,2367.157,4,549.7466,backward,0.520159,shaft bending (tilt),0.9526
+AMB,2367.157,5,553.4748,backward,0.525391,shaft bending (translational),0.9524
+AMB,2367.157,6,556.0663,forward,0.507447,shaft bending (tilt),0.9538
+AMB,2367.157,7,556.4337,forward,0.52453,shaft bending (translational),0.9524
+AMB,2470.077,0,7.0299,backward,0.243094,conical (rigid-body),0.0527
+AMB,2470.077,1,19.1665,backward,0.36066,cylindrical (rigid-body),0.0498
+AMB,2470.077,2,19.1667,forward,0.360676,cylindrical (rigid-body),0.0498
+AMB,2470.077,3,84.619,forward,0.255447,conical (rigid-body),0.027
+AMB,2470.077,4,549.6275,backward,0.520362,shaft bending (tilt),0.9526
+AMB,2470.077,5,553.4105,backward,0.52541,shaft bending (translational),0.9524
+AMB,2470.077,6,556.2275,forward,0.507069,shaft bending (tilt),0.9538
+AMB,2470.077,7,556.498,forward,0.524511,shaft bending (translational),0.9525
+AMB,2572.997,0,6.7902,backward,0.235995,conical (rigid-body),0.0528
+AMB,2572.997,1,19.1665,backward,0.36066,cylindrical (rigid-body),0.0498
+AMB,2572.997,2,19.1667,forward,0.360676,cylindrical (rigid-body),0.0498
+AMB,2572.997,3,87.6061,forward,0.248891,conical (rigid-body),0.0262
+AMB,2572.997,4,549.509,backward,0.520562,shaft bending (tilt),0.9526
+AMB,2572.997,5,553.3462,backward,0.525428,shaft bending (translational),0.9524
+AMB,2572.997,6,556.39,forward,0.506686,shaft bending (tilt),0.9538
+AMB,2572.997,7,556.5624,forward,0.524492,shaft bending (translational),0.9525
+AMB,2675.917,0,6.5653,backward,0.229229,conical (rigid-body),0.0528
+AMB,2675.917,1,19.1665,backward,0.360659,cylindrical (rigid-body),0.0498
+AMB,2675.917,2,19.1667,forward,0.360676,cylindrical (rigid-body),0.0498
+AMB,2675.917,3,90.6073,forward,0.242673,conical (rigid-body),0.0256
+AMB,2675.917,4,549.391,backward,0.52076,shaft bending (tilt),0.9526
+AMB,2675.917,5,553.2819,backward,0.525446,shaft bending (translational),0.9524
+AMB,2675.917,6,556.5539,forward,0.506296,shaft bending (tilt),0.9539
+AMB,2675.917,7,556.6268,forward,0.524473,shaft bending (translational),0.9525
+AMB,2778.837,0,6.3539,backward,0.222781,conical (rigid-body),0.0528
+AMB,2778.837,1,19.1665,backward,0.360659,cylindrical (rigid-body),0.0498
+AMB,2778.837,2,19.1667,forward,0.360677,cylindrical (rigid-body),0.0498
+AMB,2778.837,3,93.6211,forward,0.236775,conical (rigid-body),0.0251
+AMB,2778.837,4,549.2736,backward,0.520955,shaft bending (tilt),0.9526
+AMB,2778.837,5,553.2176,backward,0.525465,shaft bending (translational),0.9524
+AMB,2778.837,6,556.6911,forward,0.524454,shaft bending (translational),0.9525
+AMB,2778.837,7,556.7191,forward,0.505901,shaft bending (tilt),0.9539
+AMB,2881.756,0,6.1549,backward,0.216634,conical (rigid-body),0.0528
+AMB,2881.756,1,19.1665,backward,0.360659,cylindrical (rigid-body),0.0498
+AMB,2881.756,2,19.1667,forward,0.360677,cylindrical (rigid-body),0.0498
+AMB,2881.756,3,96.6465,forward,0.231183,conical (rigid-body),0.0247
+AMB,2881.756,4,549.1568,backward,0.521149,shaft bending (tilt),0.9525
+AMB,2881.756,5,553.1534,backward,0.525483,shaft bending (translational),0.9524
+AMB,2881.756,6,556.7555,forward,0.524435,shaft bending (translational),0.9525
+AMB,2881.756,7,556.8858,forward,0.505499,shaft bending (tilt),0.9539
+AMB,2984.676,0,5.9673,backward,0.210771,conical (rigid-body),0.0528
+AMB,2984.676,1,19.1665,backward,0.360658,cylindrical (rigid-body),0.0499
+AMB,2984.676,2,19.1667,forward,0.360677,cylindrical (rigid-body),0.0498
+AMB,2984.676,3,99.6824,forward,0.225879,conical (rigid-body),0.0245
+AMB,2984.676,4,549.0406,backward,0.52134,shaft bending (tilt),0.9525
+AMB,2984.676,5,553.0891,backward,0.525501,shaft bending (translational),0.9524
+AMB,2984.676,6,556.8199,forward,0.524416,shaft bending (translational),0.9525
+AMB,2984.676,7,557.0539,forward,0.50509,shaft bending (tilt),0.9539
+AMB,3087.596,0,5.7902,backward,0.205178,conical (rigid-body),0.0529
+AMB,3087.596,1,19.1665,backward,0.360658,cylindrical (rigid-body),0.0499
+AMB,3087.596,2,19.1667,forward,0.360678,cylindrical (rigid-body),0.0498
+AMB,3087.596,3,102.7279,forward,0.22085,conical (rigid-body),0.0245
+AMB,3087.596,4,548.9249,backward,0.521529,shaft bending (tilt),0.9525
+AMB,3087.596,5,553.0248,backward,0.52552,shaft bending (translational),0.9524
+AMB,3087.596,6,556.8842,forward,0.524396,shaft bending (translational),0.9525
+AMB,3087.596,7,557.2234,forward,0.504676,shaft bending (tilt),0.954
+AMB,3190.516,0,5.6228,backward,0.199839,conical (rigid-body),0.0529
+AMB,3190.516,1,19.1665,backward,0.360658,cylindrical (rigid-body),0.0499
+AMB,3190.516,2,19.1667,forward,0.360678,cylindrical (rigid-body),0.0498
+AMB,3190.516,3,105.7822,forward,0.216079,conical (rigid-body),0.0247
+AMB,3190.516,4,548.8097,backward,0.521717,shaft bending (tilt),0.9525
+AMB,3190.516,5,552.9605,backward,0.525538,shaft bending (translational),0.9524
+AMB,3190.516,6,556.9486,forward,0.524377,shaft bending (translational),0.9525
+AMB,3190.516,7,557.3945,forward,0.504254,shaft bending (tilt),0.954
+AMB,3293.436,0,5.4643,backward,0.194741,conical (rigid-body),0.0529
+AMB,3293.436,1,19.1665,backward,0.360657,cylindrical (rigid-body),0.0499
+AMB,3293.436,2,19.1667,forward,0.360678,cylindrical (rigid-body),0.0498
+AMB,3293.436,3,108.8444,forward,0.211554,conical (rigid-body),0.0251
+AMB,3293.436,4,548.6951,backward,0.521902,shaft bending (tilt),0.9525
+AMB,3293.436,5,552.8963,backward,0.525556,shaft bending (translational),0.9524
+AMB,3293.436,6,557.013,forward,0.524358,shaft bending (translational),0.9525
+AMB,3293.436,7,557.567,forward,0.503826,shaft bending (tilt),0.9541
+AMB,3396.356,0,5.3142,backward,0.189869,conical (rigid-body),0.0529
+AMB,3396.356,1,19.1665,backward,0.360657,cylindrical (rigid-body),0.0499
+AMB,3396.356,2,19.1667,forward,0.360679,cylindrical (rigid-body),0.0498
+AMB,3396.356,3,111.914,forward,0.207261,conical (rigid-body),0.0258
+AMB,3396.356,4,548.581,backward,0.522085,shaft bending (tilt),0.9524
+AMB,3396.356,5,552.832,backward,0.525574,shaft bending (translational),0.9524
+AMB,3396.356,6,557.0773,forward,0.524339,shaft bending (translational),0.9525
+AMB,3396.356,7,557.7411,forward,0.50339,shaft bending (tilt),0.9541
+AMB,3499.276,0,5.1717,backward,0.185212,conical (rigid-body),0.0529
+AMB,3499.276,1,19.1665,backward,0.360657,cylindrical (rigid-body),0.0499
+AMB,3499.276,2,19.1668,forward,0.360679,cylindrical (rigid-body),0.0498
+AMB,3499.276,3,114.9901,forward,0.203187,conical (rigid-body),0.0267
+AMB,3499.276,4,548.4675,backward,0.522266,shaft bending (tilt),0.9524
+AMB,3499.276,5,552.7677,backward,0.525592,shaft bending (translational),0.9524
+AMB,3499.276,6,557.1417,forward,0.52432,shaft bending (translational),0.9525
+AMB,3499.276,7,557.9167,forward,0.502947,shaft bending (tilt),0.9541
+AMB,3602.195,0,5.0363,backward,0.180757,conical (rigid-body),0.0529
+AMB,3602.195,1,19.1665,backward,0.360656,cylindrical (rigid-body),0.0499
+AMB,3602.195,2,19.1668,forward,0.360679,cylindrical (rigid-body),0.0498
+AMB,3602.195,3,118.0723,forward,0.199321,conical (rigid-body),0.028
+AMB,3602.195,4,548.3544,backward,0.522445,shaft bending (tilt),0.9524
+AMB,3602.195,5,552.7034,backward,0.525611,shaft bending (translational),0.9524
+AMB,3602.195,6,557.2061,forward,0.5243,shaft bending (translational),0.9525
+AMB,3602.195,7,558.094,forward,0.502497,shaft bending (tilt),0.9542
+AMB,3705.115,0,4.9076,backward,0.176493,conical (rigid-body),0.0529
+AMB,3705.115,1,19.1665,backward,0.360656,cylindrical (rigid-body),0.0499
+AMB,3705.115,2,19.1668,forward,0.36068,cylindrical (rigid-body),0.0498
+AMB,3705.115,3,121.16,forward,0.195651,conical (rigid-body),0.0295
+AMB,3705.115,4,548.2419,backward,0.522623,shaft bending (tilt),0.9524
+AMB,3705.115,5,552.6392,backward,0.525629,shaft bending (translational),0.9523
+AMB,3705.115,6,557.2705,forward,0.524281,shaft bending (translational),0.9525
+AMB,3705.115,7,558.2729,forward,0.50204,shaft bending (tilt),0.9542
+AMB,3808.035,0,4.7851,backward,0.172409,conical (rigid-body),0.0529
+AMB,3808.035,1,19.1665,backward,0.360656,cylindrical (rigid-body),0.0499
+AMB,3808.035,2,19.1668,forward,0.36068,cylindrical (rigid-body),0.0498
+AMB,3808.035,3,124.2527,forward,0.192167,conical (rigid-body),0.0314
+AMB,3808.035,4,548.1298,backward,0.522798,shaft bending (tilt),0.9524
+AMB,3808.035,5,552.5749,backward,0.525647,shaft bending (translational),0.9523
+AMB,3808.035,6,557.3349,forward,0.524262,shaft bending (translational),0.9525
+AMB,3808.035,7,558.4535,forward,0.501574,shaft bending (tilt),0.9542
+AMB,3910.955,0,4.6683,backward,0.168495,conical (rigid-body),0.053
+AMB,3910.955,1,19.1664,backward,0.360655,cylindrical (rigid-body),0.0499
+AMB,3910.955,2,19.1668,forward,0.36068,cylindrical (rigid-body),0.0498
+AMB,3910.955,3,127.35,forward,0.188859,conical (rigid-body),0.0336
+AMB,3910.955,4,548.0183,backward,0.522972,shaft bending (tilt),0.9524
+AMB,3910.955,5,552.5106,backward,0.525665,shaft bending (translational),0.9523
+AMB,3910.955,6,557.3992,forward,0.524243,shaft bending (translational),0.9525
+AMB,3910.955,7,558.6358,forward,0.501101,shaft bending (tilt),0.9543
+AMB,4013.875,0,4.5569,backward,0.164742,conical (rigid-body),0.053
+AMB,4013.875,1,19.1664,backward,0.360655,cylindrical (rigid-body),0.0499
+AMB,4013.875,2,19.1668,forward,0.360681,cylindrical (rigid-body),0.0498
+AMB,4013.875,3,130.4513,forward,0.185718,conical (rigid-body),0.0361
+AMB,4013.875,4,547.9072,backward,0.523143,shaft bending (tilt),0.9523
+AMB,4013.875,5,552.4464,backward,0.525683,shaft bending (translational),0.9523
+AMB,4013.875,6,557.4636,forward,0.524223,shaft bending (translational),0.9525
+AMB,4013.875,7,558.8198,forward,0.50062,shaft bending (tilt),0.9543
+AMB,4116.795,0,4.4505,backward,0.16114,conical (rigid-body),0.053
+AMB,4116.795,1,19.1664,backward,0.360655,cylindrical (rigid-body),0.0499
+AMB,4116.795,2,19.1668,forward,0.360681,cylindrical (rigid-body),0.0498
+AMB,4116.795,3,133.5564,forward,0.182736,conical (rigid-body),0.0391
+AMB,4116.795,4,547.7966,backward,0.523313,shaft bending (tilt),0.9523
+AMB,4116.795,5,552.3821,backward,0.525701,shaft bending (translational),0.9523
+AMB,4116.795,6,557.528,forward,0.524204,shaft bending (translational),0.9525
+AMB,4116.795,7,559.0056,forward,0.50013,shaft bending (tilt),0.9543
+AMB,4219.715,0,4.3488,backward,0.157682,conical (rigid-body),0.053
+AMB,4219.715,1,19.1664,backward,0.360654,cylindrical (rigid-body),0.0499
+AMB,4219.715,2,19.1668,forward,0.360681,cylindrical (rigid-body),0.0498
+AMB,4219.715,3,136.6648,forward,0.179904,conical (rigid-body),0.0424
+AMB,4219.715,4,547.6865,backward,0.523482,shaft bending (tilt),0.9523
+AMB,4219.715,5,552.3179,backward,0.52572,shaft bending (translational),0.9523
+AMB,4219.715,6,557.5924,forward,0.524185,shaft bending (translational),0.9525
+AMB,4219.715,7,559.1932,forward,0.499632,shaft bending (tilt),0.9544
+AMB,4322.635,0,4.2515,backward,0.154361,conical (rigid-body),0.053
+AMB,4322.635,1,19.1664,backward,0.360654,cylindrical (rigid-body),0.0499
+AMB,4322.635,2,19.1668,forward,0.360682,cylindrical (rigid-body),0.0498
+AMB,4322.635,3,139.7763,forward,0.177214,conical (rigid-body),0.0462
+AMB,4322.635,4,547.5769,backward,0.523648,shaft bending (tilt),0.9523
+AMB,4322.635,5,552.2536,backward,0.525738,shaft bending (translational),0.9523
+AMB,4322.635,6,557.6568,forward,0.524165,shaft bending (translational),0.9525
+AMB,4322.635,7,559.3827,forward,0.499125,shaft bending (tilt),0.9544
+AMB,4425.554,0,4.1584,backward,0.151167,conical (rigid-body),0.053
+AMB,4425.554,1,19.1664,backward,0.360654,cylindrical (rigid-body),0.0499
+AMB,4425.554,2,19.1668,forward,0.360682,cylindrical (rigid-body),0.0498
+AMB,4425.554,3,142.8905,forward,0.174661,conical (rigid-body),0.0504
+AMB,4425.554,4,547.4677,backward,0.523813,shaft bending (tilt),0.9523
+AMB,4425.554,5,552.1894,backward,0.525756,shaft bending (translational),0.9523
+AMB,4425.554,6,557.7212,forward,0.524146,shaft bending (translational),0.9525
+AMB,4425.554,7,559.574,forward,0.49861,shaft bending (tilt),0.9545
+AMB,4528.474,0,4.0692,backward,0.148096,conical (rigid-body),0.053
+AMB,4528.474,1,19.1664,backward,0.360653,cylindrical (rigid-body),0.0499
+AMB,4528.474,2,19.1668,forward,0.360682,cylindrical (rigid-body),0.0498
+AMB,4528.474,3,146.0071,forward,0.172237,conical (rigid-body),0.055
+AMB,4528.474,4,547.359,backward,0.523976,shaft bending (tilt),0.9523
+AMB,4528.474,5,552.1251,backward,0.525774,shaft bending (translational),0.9523
+AMB,4528.474,6,557.7855,forward,0.524127,shaft bending (translational),0.9525
+AMB,4528.474,7,559.7673,forward,0.498085,shaft bending (tilt),0.9545
+AMB,4631.394,0,3.9836,backward,0.14514,conical (rigid-body),0.053
+AMB,4631.394,1,19.1664,backward,0.360653,cylindrical (rigid-body),0.0499
+AMB,4631.394,2,19.1668,forward,0.360683,cylindrical (rigid-body),0.0498
+AMB,4631.394,3,149.1258,forward,0.169936,conical (rigid-body),0.06
+AMB,4631.394,4,547.2507,backward,0.524138,shaft bending (tilt),0.9522
+AMB,4631.394,5,552.0609,backward,0.525792,shaft bending (translational),0.9523
+AMB,4631.394,6,557.8499,forward,0.524107,shaft bending (translational),0.9525
+AMB,4631.394,7,559.9625,forward,0.497551,shaft bending (tilt),0.9545
+AMB,4734.314,0,3.9014,backward,0.142293,conical (rigid-body),0.053
+AMB,4734.314,1,19.1664,backward,0.360653,cylindrical (rigid-body),0.0499
+AMB,4734.314,2,19.1668,forward,0.360683,cylindrical (rigid-body),0.0498
+AMB,4734.314,3,152.2463,forward,0.167752,conical (rigid-body),0.0656
+AMB,4734.314,4,547.1428,backward,0.524298,shaft bending (tilt),0.9522
+AMB,4734.314,5,551.9966,backward,0.52581,shaft bending (translational),0.9523
+AMB,4734.314,6,557.9143,forward,0.524088,shaft bending (translational),0.9525
+AMB,4734.314,7,560.1598,forward,0.497007,shaft bending (tilt),0.9546
+AMB,4837.234,0,3.8225,backward,0.139551,conical (rigid-body),0.053
+AMB,4837.234,1,19.1664,backward,0.360652,cylindrical (rigid-body),0.0499
+AMB,4837.234,2,19.1668,forward,0.360683,cylindrical (rigid-body),0.0498
+AMB,4837.234,3,155.3685,forward,0.165681,conical (rigid-body),0.0716
+AMB,4837.234,4,547.0354,backward,0.524456,shaft bending (tilt),0.9522
+AMB,4837.234,5,551.9324,backward,0.525828,shaft bending (translational),0.9523
+AMB,4837.234,6,557.9787,forward,0.524069,shaft bending (translational),0.9525
+AMB,4837.234,7,560.3591,forward,0.496453,shaft bending (tilt),0.9546
+AMB,4940.154,0,3.7466,backward,0.136906,conical (rigid-body),0.053
+AMB,4940.154,1,19.1664,backward,0.360652,cylindrical (rigid-body),0.0499
+AMB,4940.154,2,19.1668,forward,0.360684,cylindrical (rigid-body),0.0498
+AMB,4940.154,3,158.4921,forward,0.163716,conical (rigid-body),0.078
+AMB,4940.154,4,546.9285,backward,0.524613,shaft bending (tilt),0.9522
+AMB,4940.154,5,551.8681,backward,0.525846,shaft bending (translational),0.9523
+AMB,4940.154,6,558.0431,forward,0.524049,shaft bending (translational),0.9525
+AMB,4940.154,7,560.5605,forward,0.495889,shaft bending (tilt),0.9547
+AMB,5043.074,0,3.6736,backward,0.134356,conical (rigid-body),0.053
+AMB,5043.074,1,19.1664,backward,0.360652,cylindrical (rigid-body),0.0499
+AMB,5043.074,2,19.1668,forward,0.360684,cylindrical (rigid-body),0.0498
+AMB,5043.074,3,161.6169,forward,0.161854,conical (rigid-body),0.085
+AMB,5043.074,4,546.8219,backward,0.524768,shaft bending (tilt),0.9522
+AMB,5043.074,5,551.8039,backward,0.525864,shaft bending (translational),0.9523
+AMB,5043.074,6,558.1075,forward,0.52403,shaft bending (translational),0.9525
+AMB,5043.074,7,560.7641,forward,0.495315,shaft bending (tilt),0.9547
+AMB,5145.994,0,3.6034,backward,0.131895,conical (rigid-body),0.053
+AMB,5145.994,1,19.1664,backward,0.360651,cylindrical (rigid-body),0.0499
+AMB,5145.994,2,19.1668,forward,0.360684,cylindrical (rigid-body),0.0498
+AMB,5145.994,3,164.7426,forward,0.16009,conical (rigid-body),0.0924
+AMB,5145.994,4,546.7158,backward,0.524922,shaft bending (tilt),0.9522
+AMB,5145.994,5,551.7396,backward,0.525882,shaft bending (translational),0.9523
+AMB,5145.994,6,558.1719,forward,0.52401,shaft bending (translational),0.9525
+AMB,5145.994,7,560.9698,forward,0.494731,shaft bending (tilt),0.9547
+AMB,5248.913,0,3.5357,backward,0.129518,conical (rigid-body),0.053
+AMB,5248.913,1,19.1664,backward,0.360651,cylindrical (rigid-body),0.0499
+AMB,5248.913,2,19.1668,forward,0.360685,cylindrical (rigid-body),0.0498
+AMB,5248.913,3,167.869,forward,0.15842,conical (rigid-body),0.1003
+AMB,5248.913,4,546.61,backward,0.525074,shaft bending (tilt),0.9521
+AMB,5248.913,5,551.6754,backward,0.5259,shaft bending (translational),0.9523
+AMB,5248.913,6,558.2363,forward,0.523991,shaft bending (translational),0.9525
+AMB,5248.913,7,561.1778,forward,0.494135,shaft bending (tilt),0.9548
+AMB,5351.833,0,3.4705,backward,0.127222,conical (rigid-body),0.053
+AMB,5351.833,1,19.1664,backward,0.360651,cylindrical (rigid-body),0.0499
+AMB,5351.833,2,19.1668,forward,0.360685,cylindrical (rigid-body),0.0498
+AMB,5351.833,3,170.996,forward,0.15684,conical (rigid-body),0.1087
+AMB,5351.833,4,546.5047,backward,0.525225,shaft bending (tilt),0.9521
+AMB,5351.833,5,551.6111,backward,0.525918,shaft bending (translational),0.9523
+AMB,5351.833,6,558.3007,forward,0.523971,shaft bending (translational),0.9525
+AMB,5351.833,7,561.3881,forward,0.493528,shaft bending (tilt),0.9548
+AMB,5454.753,0,3.4076,backward,0.125003,conical (rigid-body),0.053
+AMB,5454.753,1,19.1664,backward,0.36065,cylindrical (rigid-body),0.0499
+AMB,5454.753,2,19.1668,forward,0.360685,cylindrical (rigid-body),0.0498
+AMB,5454.753,3,174.1234,forward,0.155347,conical (rigid-body),0.1175
+AMB,5454.753,4,546.3998,backward,0.525374,shaft bending (tilt),0.9521
+AMB,5454.753,5,551.5469,backward,0.525936,shaft bending (translational),0.9523
+AMB,5454.753,6,558.3651,forward,0.523952,shaft bending (translational),0.9525
+AMB,5454.753,7,561.6007,forward,0.49291,shaft bending (tilt),0.9549
+AMB,5557.673,0,3.3468,backward,0.122856,conical (rigid-body),0.053
+AMB,5557.673,1,19.1664,backward,0.36065,cylindrical (rigid-body),0.0499
+AMB,5557.673,2,19.1668,forward,0.360686,cylindrical (rigid-body),0.0498
+AMB,5557.673,3,177.251,forward,0.153937,conical (rigid-body),0.1268
+AMB,5557.673,4,546.2953,backward,0.525522,shaft bending (tilt),0.9521
+AMB,5557.673,5,551.4827,backward,0.525954,shaft bending (translational),0.9523
+AMB,5557.673,6,558.4295,forward,0.523932,shaft bending (translational),0.9525
+AMB,5557.673,7,561.8158,forward,0.49228,shaft bending (tilt),0.9549
+AMB,5660.593,0,3.2882,backward,0.12078,conical (rigid-body),0.053
+AMB,5660.593,1,19.1664,backward,0.36065,cylindrical (rigid-body),0.0499
+AMB,5660.593,2,19.1668,forward,0.360686,cylindrical (rigid-body),0.0498
+AMB,5660.593,3,180.3786,forward,0.152608,conical (rigid-body),0.1366
+AMB,5660.593,4,546.1912,backward,0.525668,shaft bending (tilt),0.9521
+AMB,5660.593,5,551.4184,backward,0.525972,shaft bending (translational),0.9523
+AMB,5660.593,6,558.4939,forward,0.523913,shaft bending (translational),0.9525
+AMB,5660.593,7,562.0332,forward,0.491639,shaft bending (tilt),0.955
+AMB,5763.513,0,3.2316,backward,0.11877,conical (rigid-body),0.0531
+AMB,5763.513,1,19.1664,backward,0.360649,cylindrical (rigid-body),0.0499
+AMB,5763.513,2,19.1668,forward,0.360686,cylindrical (rigid-body),0.0498
+AMB,5763.513,3,183.5061,forward,0.151356,conical (rigid-body),0.1468
+AMB,5763.513,4,546.0875,backward,0.525813,shaft bending (tilt),0.9521
+AMB,5763.513,5,551.3542,backward,0.525989,shaft bending (translational),0.9523
+AMB,5763.513,6,558.5583,forward,0.523893,shaft bending (translational),0.9525
+AMB,5763.513,7,562.2532,forward,0.490984,shaft bending (tilt),0.955
+AMB,5866.433,0,3.1768,backward,0.116823,conical (rigid-body),0.0531
+AMB,5866.433,1,19.1664,backward,0.360649,cylindrical (rigid-body),0.0499
+AMB,5866.433,2,19.1668,forward,0.360687,cylindrical (rigid-body),0.0498
+AMB,5866.433,3,186.6333,forward,0.150179,conical (rigid-body),0.1574
+AMB,5866.433,4,545.9841,backward,0.525957,shaft bending (tilt),0.9521
+AMB,5866.433,5,551.29,backward,0.526007,shaft bending (translational),0.9523
+AMB,5866.433,6,558.6227,forward,0.523874,shaft bending (translational),0.9525
+AMB,5866.433,7,562.4757,forward,0.490317,shaft bending (tilt),0.9551
+AMB,5969.353,0,3.1239,backward,0.114938,conical (rigid-body),0.0531
+AMB,5969.353,1,19.1664,backward,0.360649,cylindrical (rigid-body),0.0499
+AMB,5969.353,2,19.1669,forward,0.360687,cylindrical (rigid-body),0.0498
+AMB,5969.353,3,189.76,forward,0.149074,conical (rigid-body),0.1684
+AMB,5969.353,4,545.8811,backward,0.526099,shaft bending (tilt),0.952
+AMB,5969.353,5,551.2257,backward,0.526025,shaft bending (translational),0.9523
+AMB,5969.353,6,558.6871,forward,0.523854,shaft bending (translational),0.9525
+AMB,5969.353,7,562.7009,forward,0.489637,shaft bending (tilt),0.9551
+AMB,6072.272,0,3.0726,backward,0.11311,conical (rigid-body),0.0531
+AMB,6072.272,1,19.1664,backward,0.360648,cylindrical (rigid-body),0.0499
+AMB,6072.272,2,19.1669,forward,0.360687,cylindrical (rigid-body),0.0498
+AMB,6072.272,3,192.8861,forward,0.148039,conical (rigid-body),0.1797
+AMB,6072.272,4,545.7785,backward,0.52624,shaft bending (tilt),0.952
+AMB,6072.272,5,551.1615,backward,0.526043,shaft bending (translational),0.9523
+AMB,6072.272,6,558.7516,forward,0.523835,shaft bending (translational),0.9525
+AMB,6072.272,7,562.9287,forward,0.488944,shaft bending (tilt),0.9552
+AMB,6175.192,0,3.023,backward,0.111337,conical (rigid-body),0.0531
+AMB,6175.192,1,19.1664,backward,0.360648,cylindrical (rigid-body),0.0499
+AMB,6175.192,2,19.1669,forward,0.360688,cylindrical (rigid-body),0.0498
+AMB,6175.192,3,196.0115,forward,0.147072,conical (rigid-body),0.1915
+AMB,6175.192,4,545.6763,backward,0.52638,shaft bending (tilt),0.952
+AMB,6175.192,5,551.0973,backward,0.526061,shaft bending (translational),0.9523
+AMB,6175.192,6,558.816,forward,0.523815,shaft bending (translational),0.9525
+AMB,6175.192,7,563.1592,forward,0.488237,shaft bending (tilt),0.9552
+stiff,0.0,0,64.5599,mixed,0.002176,shaft bending (translational),0.5732
+stiff,0.0,1,64.5599,mixed,0.002176,shaft bending (translational),0.5732
+stiff,0.0,2,82.2428,mixed,0.002769,shaft bending (tilt),0.5735
+stiff,0.0,3,82.2431,mixed,0.002769,shaft bending (tilt),0.5735
+stiff,0.0,4,799.8938,mixed,0.032452,"tilt, bearing + shaft",0.4862
+stiff,0.0,5,799.8938,mixed,0.032452,"tilt, bearing + shaft",0.4862
+stiff,0.0,6,805.0359,mixed,0.032725,"translational, bearing + shaft",0.4852
+stiff,0.0,7,805.0359,mixed,0.032725,"translational, bearing + shaft",0.4852
+stiff,102.92,0,64.5593,backward,0.002175,shaft bending (translational),0.5732
+stiff,102.92,1,64.5604,forward,0.002176,shaft bending (translational),0.5732
+stiff,102.92,2,80.5889,backward,0.002766,shaft bending (tilt),0.574
+stiff,102.92,3,83.931,forward,0.002772,shaft bending (tilt),0.5731
+stiff,102.92,4,799.8216,backward,0.032457,"tilt, bearing + shaft",0.4861
+stiff,102.92,5,799.9662,forward,0.032448,"tilt, bearing + shaft",0.4862
+stiff,102.92,6,804.9829,backward,0.032727,"translational, bearing + shaft",0.4851
+stiff,102.92,7,805.089,forward,0.032724,"translational, bearing + shaft",0.4852
+stiff,205.84,0,64.5587,backward,0.002175,shaft bending (translational),0.5732
+stiff,205.84,1,64.561,forward,0.002176,shaft bending (translational),0.5732
+stiff,205.84,2,78.9687,backward,0.002762,shaft bending (tilt),0.5744
+stiff,205.84,3,85.6529,forward,0.002773,shaft bending (tilt),0.5726
+stiff,205.84,4,799.7496,backward,0.032461,"tilt, bearing + shaft",0.486
+stiff,205.84,5,800.0388,forward,0.032444,"tilt, bearing + shaft",0.4863
+stiff,205.84,6,804.9298,backward,0.032729,"translational, bearing + shaft",0.4851
+stiff,205.84,7,805.142,forward,0.032722,"translational, bearing + shaft",0.4852
+stiff,308.76,0,64.5581,backward,0.002175,shaft bending (translational),0.5732
+stiff,308.76,1,64.5616,forward,0.002176,shaft bending (translational),0.5732
+stiff,308.76,2,77.3824,backward,0.002756,shaft bending (tilt),0.5748
+stiff,308.76,3,87.4086,forward,0.002773,shaft bending (tilt),0.5721
+stiff,308.76,4,799.6777,backward,0.032466,"tilt, bearing + shaft",0.486
+stiff,308.76,5,800.1115,forward,0.032439,"tilt, bearing + shaft",0.4864
+stiff,308.76,6,804.8768,backward,0.03273,"translational, bearing + shaft",0.4851
+stiff,308.76,7,805.1951,forward,0.03272,"translational, bearing + shaft",0.4852
+stiff,411.679,0,64.5576,backward,0.002175,shaft bending (translational),0.5733
+stiff,411.679,1,64.5621,forward,0.002176,shaft bending (translational),0.5731
+stiff,411.679,2,75.8298,backward,0.00275,shaft bending (tilt),0.5752
+stiff,411.679,3,89.1981,forward,0.002773,shaft bending (tilt),0.5716
+stiff,411.679,4,799.6061,backward,0.03247,"tilt, bearing + shaft",0.4859
+stiff,411.679,5,800.1845,forward,0.032434,"tilt, bearing + shaft",0.4865
+stiff,411.679,6,804.8237,backward,0.032732,"translational, bearing + shaft",0.4851
+stiff,411.679,7,805.2481,forward,0.032719,"translational, bearing + shaft",0.4853
+stiff,514.599,0,64.557,backward,0.002175,shaft bending (translational),0.5733
+stiff,514.599,1,64.5627,forward,0.002176,shaft bending (translational),0.5731
+stiff,514.599,2,74.3108,backward,0.002742,shaft bending (tilt),0.5755
+stiff,514.599,3,91.0212,forward,0.002771,shaft bending (tilt),0.5711
+stiff,514.599,4,799.5346,backward,0.032474,"tilt, bearing + shaft",0.4858
+stiff,514.599,5,800.2577,forward,0.03243,"tilt, bearing + shaft",0.4865
+stiff,514.599,6,804.7707,backward,0.032734,"translational, bearing + shaft",0.485
+stiff,514.599,7,805.3011,forward,0.032717,"translational, bearing + shaft",0.4853
+stiff,617.519,0,64.5564,backward,0.002175,shaft bending (translational),0.5733
+stiff,617.519,1,64.5633,forward,0.002176,shaft bending (translational),0.5731
+stiff,617.519,2,72.8253,backward,0.002734,shaft bending (tilt),0.5759
+stiff,617.519,3,92.8777,forward,0.002768,shaft bending (tilt),0.5705
+stiff,617.519,4,799.4633,backward,0.032478,"tilt, bearing + shaft",0.4858
+stiff,617.519,5,800.331,forward,0.032425,"tilt, bearing + shaft",0.4866
+stiff,617.519,6,804.7176,backward,0.032735,"translational, bearing + shaft",0.485
+stiff,617.519,7,805.3542,forward,0.032715,"translational, bearing + shaft",0.4853
+stiff,720.439,0,64.5558,backward,0.002175,shaft bending (translational),0.5733
+stiff,720.439,1,64.5639,forward,0.002176,shaft bending (translational),0.5731
+stiff,720.439,2,71.3729,backward,0.002725,shaft bending (tilt),0.5762
+stiff,720.439,3,94.7673,forward,0.002765,shaft bending (tilt),0.57
+stiff,720.439,4,799.3921,backward,0.032483,"tilt, bearing + shaft",0.4857
+stiff,720.439,5,800.4046,forward,0.032421,"tilt, bearing + shaft",0.4867
+stiff,720.439,6,804.6645,backward,0.032737,"translational, bearing + shaft",0.485
+stiff,720.439,7,805.4072,forward,0.032714,"translational, bearing + shaft",0.4853
+stiff,823.359,0,64.5553,backward,0.002175,shaft bending (translational),0.5733
+stiff,823.359,1,64.5644,forward,0.002176,shaft bending (translational),0.5731
+stiff,823.359,2,69.9535,backward,0.002714,shaft bending (tilt),0.5765
+stiff,823.359,3,96.6899,forward,0.00276,shaft bending (tilt),0.5694
+stiff,823.359,4,799.3212,backward,0.032487,"tilt, bearing + shaft",0.4856
+stiff,823.359,5,800.4784,forward,0.032416,"tilt, bearing + shaft",0.4868
+stiff,823.359,6,804.6115,backward,0.032739,"translational, bearing + shaft",0.485
+stiff,823.359,7,805.4602,forward,0.032712,"translational, bearing + shaft",0.4854
+stiff,926.279,0,64.5547,backward,0.002175,shaft bending (translational),0.5733
+stiff,926.279,1,64.565,forward,0.002176,shaft bending (translational),0.5731
+stiff,926.279,2,68.5668,backward,0.002703,shaft bending (tilt),0.5768
+stiff,926.279,3,98.645,forward,0.002755,shaft bending (tilt),0.5687
+stiff,926.279,4,799.2504,backward,0.032491,"tilt, bearing + shaft",0.4856
+stiff,926.279,5,800.5524,forward,0.032411,"tilt, bearing + shaft",0.4868
+stiff,926.279,6,804.5584,backward,0.03274,"translational, bearing + shaft",0.4849
+stiff,926.279,7,805.5132,forward,0.03271,"translational, bearing + shaft",0.4854
+stiff,1029.199,0,64.5541,backward,0.002175,shaft bending (translational),0.5734
+stiff,1029.199,1,64.5656,forward,0.002176,shaft bending (translational),0.5731
+stiff,1029.199,2,67.2123,backward,0.002691,shaft bending (tilt),0.5771
+stiff,1029.199,3,100.6325,forward,0.002749,shaft bending (tilt),0.5681
+stiff,1029.199,4,799.1798,backward,0.032495,"tilt, bearing + shaft",0.4855
+stiff,1029.199,5,800.6266,forward,0.032407,"tilt, bearing + shaft",0.4869
+stiff,1029.199,6,804.5053,backward,0.032742,"translational, bearing + shaft",0.4849
+stiff,1029.199,7,805.5662,forward,0.032709,"translational, bearing + shaft",0.4854
+stiff,1132.119,0,64.5536,backward,0.002175,shaft bending (translational),0.5734
+stiff,1132.119,1,64.5661,forward,0.002176,shaft bending (translational),0.573
+stiff,1132.119,2,65.8898,backward,0.002678,shaft bending (tilt),0.5774
+stiff,1132.119,3,102.6518,forward,0.002741,shaft bending (tilt),0.5674
+stiff,1132.119,4,799.1093,backward,0.032499,"tilt, bearing + shaft",0.4854
+stiff,1132.119,5,800.701,forward,0.032402,"tilt, bearing + shaft",0.487
+stiff,1132.119,6,804.4523,backward,0.032744,"translational, bearing + shaft",0.4849
+stiff,1132.119,7,805.6192,forward,0.032707,"translational, bearing + shaft",0.4855
+stiff,1235.038,0,64.553,backward,0.002175,shaft bending (translational),0.5734
+stiff,1235.038,1,64.5667,forward,0.002177,shaft bending (translational),0.573
+stiff,1235.038,2,64.5989,backward,0.002664,shaft bending (tilt),0.5777
+stiff,1235.038,3,104.7026,forward,0.002734,shaft bending (tilt),0.5667
+stiff,1235.038,4,799.039,backward,0.032503,"tilt, bearing + shaft",0.4854
+stiff,1235.038,5,800.7756,forward,0.032397,"tilt, bearing + shaft",0.487
+stiff,1235.038,6,804.3992,backward,0.032745,"translational, bearing + shaft",0.4849
+stiff,1235.038,7,805.6722,forward,0.032706,"translational, bearing + shaft",0.4855
+stiff,1337.958,0,63.3391,backward,0.00265,shaft bending (tilt),0.5779
+stiff,1337.958,1,64.5524,backward,0.002175,shaft bending (translational),0.5734
+stiff,1337.958,2,64.5673,forward,0.002177,shaft bending (translational),0.573
+stiff,1337.958,3,106.7845,forward,0.002725,shaft bending (tilt),0.566
+stiff,1337.958,4,798.9689,backward,0.032507,"tilt, bearing + shaft",0.4853
+stiff,1337.958,5,800.8504,forward,0.032392,"tilt, bearing + shaft",0.4871
+stiff,1337.958,6,804.3461,backward,0.032747,"translational, bearing + shaft",0.4848
+stiff,1337.958,7,805.7253,forward,0.032704,"translational, bearing + shaft",0.4855
+stiff,1440.878,0,62.1099,backward,0.002635,shaft bending (tilt),0.5782
+stiff,1440.878,1,64.5518,backward,0.002174,shaft bending (translational),0.5734
+stiff,1440.878,2,64.5679,forward,0.002177,shaft bending (translational),0.573
+stiff,1440.878,3,108.8971,forward,0.002715,shaft bending (tilt),0.5653
+stiff,1440.878,4,798.8989,backward,0.032512,"tilt, bearing + shaft",0.4852
+stiff,1440.878,5,800.9255,forward,0.032387,"tilt, bearing + shaft",0.4872
+stiff,1440.878,6,804.293,backward,0.032749,"translational, bearing + shaft",0.4848
+stiff,1440.878,7,805.7783,forward,0.032702,"translational, bearing + shaft",0.4855
+stiff,1543.798,0,60.911,backward,0.002619,shaft bending (tilt),0.5784
+stiff,1543.798,1,64.5513,backward,0.002174,shaft bending (translational),0.5734
+stiff,1543.798,2,64.5684,forward,0.002177,shaft bending (translational),0.573
+stiff,1543.798,3,111.0397,forward,0.002705,shaft bending (tilt),0.5645
+stiff,1543.798,4,798.8291,backward,0.032516,"tilt, bearing + shaft",0.4852
+stiff,1543.798,5,801.0008,forward,0.032382,"tilt, bearing + shaft",0.4873
+stiff,1543.798,6,804.2399,backward,0.03275,"translational, bearing + shaft",0.4848
+stiff,1543.798,7,805.8313,forward,0.032701,"translational, bearing + shaft",0.4856
+stiff,1646.718,0,59.7418,backward,0.002602,shaft bending (tilt),0.5786
+stiff,1646.718,1,64.5507,backward,0.002174,shaft bending (translational),0.5734
+stiff,1646.718,2,64.569,forward,0.002177,shaft bending (translational),0.573
+stiff,1646.718,3,113.212,forward,0.002695,shaft bending (tilt),0.5637
+stiff,1646.718,4,798.7594,backward,0.03252,"tilt, bearing + shaft",0.4851
+stiff,1646.718,5,801.0763,forward,0.032377,"tilt, bearing + shaft",0.4874
+stiff,1646.718,6,804.1868,backward,0.032752,"translational, bearing + shaft",0.4847
+stiff,1646.718,7,805.8842,forward,0.032699,"translational, bearing + shaft",0.4856
+stiff,1749.638,0,58.6018,backward,0.002585,shaft bending (tilt),0.5789
+stiff,1749.638,1,64.5501,backward,0.002174,shaft bending (translational),0.5735
+stiff,1749.638,2,64.5696,forward,0.002177,shaft bending (translational),0.5729
+stiff,1749.638,3,115.4135,forward,0.002683,shaft bending (tilt),0.5629
+stiff,1749.638,4,798.6899,backward,0.032524,"tilt, bearing + shaft",0.485
+stiff,1749.638,5,801.152,forward,0.032372,"tilt, bearing + shaft",0.4874
+stiff,1749.638,6,804.1337,backward,0.032754,"translational, bearing + shaft",0.4847
+stiff,1749.638,7,805.9372,forward,0.032697,"translational, bearing + shaft",0.4856
+stiff,1852.558,0,57.4905,backward,0.002567,shaft bending (tilt),0.5791
+stiff,1852.558,1,64.5496,backward,0.002174,shaft bending (translational),0.5735
+stiff,1852.558,2,64.5701,forward,0.002177,shaft bending (translational),0.5729
+stiff,1852.558,3,117.6435,forward,0.002671,shaft bending (tilt),0.562
+stiff,1852.558,4,798.6206,backward,0.032527,"tilt, bearing + shaft",0.485
+stiff,1852.558,5,801.228,forward,0.032367,"tilt, bearing + shaft",0.4875
+stiff,1852.558,6,804.0806,backward,0.032755,"translational, bearing + shaft",0.4847
+stiff,1852.558,7,805.9902,forward,0.032696,"translational, bearing + shaft",0.4856
+stiff,1955.478,0,56.4073,backward,0.002549,shaft bending (tilt),0.5793
+stiff,1955.478,1,64.549,backward,0.002174,shaft bending (translational),0.5735
+stiff,1955.478,2,64.5707,forward,0.002177,shaft bending (translational),0.5729
+stiff,1955.478,3,119.9016,forward,0.002659,shaft bending (tilt),0.5611
+stiff,1955.478,4,798.5514,backward,0.032531,"tilt, bearing + shaft",0.4849
+stiff,1955.478,5,801.3042,forward,0.032362,"tilt, bearing + shaft",0.4876
+stiff,1955.478,6,804.0275,backward,0.032757,"translational, bearing + shaft",0.4847
+stiff,1955.478,7,806.0432,forward,0.032694,"translational, bearing + shaft",0.4857
+stiff,2058.397,0,55.3517,backward,0.00253,shaft bending (tilt),0.5795
+stiff,2058.397,1,64.5484,backward,0.002174,shaft bending (translational),0.5735
+stiff,2058.397,2,64.5713,forward,0.002177,shaft bending (translational),0.5729
+stiff,2058.397,3,122.1871,forward,0.002646,shaft bending (tilt),0.5602
+stiff,2058.397,4,798.4823,backward,0.032535,"tilt, bearing + shaft",0.4848
+stiff,2058.397,5,801.3806,forward,0.032357,"tilt, bearing + shaft",0.4877
+stiff,2058.397,6,803.9744,backward,0.032759,"translational, bearing + shaft",0.4846
+stiff,2058.397,7,806.0962,forward,0.032692,"translational, bearing + shaft",0.4857
+stiff,2161.317,0,54.323,backward,0.002511,shaft bending (tilt),0.5796
+stiff,2161.317,1,64.5478,backward,0.002174,shaft bending (translational),0.5735
+stiff,2161.317,2,64.5718,forward,0.002177,shaft bending (translational),0.5729
+stiff,2161.317,3,124.4996,forward,0.002633,shaft bending (tilt),0.5593
+stiff,2161.317,4,798.4134,backward,0.032539,"tilt, bearing + shaft",0.4848
+stiff,2161.317,5,801.4573,forward,0.032352,"tilt, bearing + shaft",0.4877
+stiff,2161.317,6,803.9213,backward,0.03276,"translational, bearing + shaft",0.4846
+stiff,2161.317,7,806.1492,forward,0.032691,"translational, bearing + shaft",0.4857
+stiff,2264.237,0,53.3208,backward,0.002491,shaft bending (tilt),0.5798
+stiff,2264.237,1,64.5473,backward,0.002174,shaft bending (translational),0.5735
+stiff,2264.237,2,64.5724,forward,0.002177,shaft bending (translational),0.5729
+stiff,2264.237,3,126.8384,forward,0.002619,shaft bending (tilt),0.5583
+stiff,2264.237,4,798.3446,backward,0.032543,"tilt, bearing + shaft",0.4847
+stiff,2264.237,5,801.5343,forward,0.032346,"tilt, bearing + shaft",0.4878
+stiff,2264.237,6,803.8682,backward,0.032762,"translational, bearing + shaft",0.4846
+stiff,2264.237,7,806.2022,forward,0.032689,"translational, bearing + shaft",0.4857
+stiff,2367.157,0,52.3444,backward,0.002471,shaft bending (tilt),0.58
+stiff,2367.157,1,64.5467,backward,0.002174,shaft bending (translational),0.5736
+stiff,2367.157,2,64.573,forward,0.002177,shaft bending (translational),0.5729
+stiff,2367.157,3,129.2029,forward,0.002605,shaft bending (tilt),0.5573
+stiff,2367.157,4,798.276,backward,0.032547,"tilt, bearing + shaft",0.4847
+stiff,2367.157,5,801.6115,forward,0.032341,"tilt, bearing + shaft",0.4879
+stiff,2367.157,6,803.8151,backward,0.032763,"translational, bearing + shaft",0.4846
+stiff,2367.157,7,806.2551,forward,0.032687,"translational, bearing + shaft",0.4858
+stiff,2470.077,0,51.3933,backward,0.002451,shaft bending (tilt),0.5801
+stiff,2470.077,1,64.5461,backward,0.002174,shaft bending (translational),0.5736
+stiff,2470.077,2,64.5736,forward,0.002177,shaft bending (translational),0.5728
+stiff,2470.077,3,131.5925,forward,0.002591,shaft bending (tilt),0.5563
+stiff,2470.077,4,798.2075,backward,0.032551,"tilt, bearing + shaft",0.4846
+stiff,2470.077,5,801.6889,forward,0.032336,"tilt, bearing + shaft",0.488
+stiff,2470.077,6,803.762,backward,0.032765,"translational, bearing + shaft",0.4845
+stiff,2470.077,7,806.3081,forward,0.032686,"translational, bearing + shaft",0.4858
+stiff,2572.997,0,50.4669,backward,0.00243,shaft bending (tilt),0.5803
+stiff,2572.997,1,64.5456,backward,0.002174,shaft bending (translational),0.5736
+stiff,2572.997,2,64.5741,forward,0.002178,shaft bending (translational),0.5728
+stiff,2572.997,3,134.0067,forward,0.002576,shaft bending (tilt),0.5552
+stiff,2572.997,4,798.1392,backward,0.032554,"tilt, bearing + shaft",0.4845
+stiff,2572.997,5,801.7666,forward,0.032331,"tilt, bearing + shaft",0.4881
+stiff,2572.997,6,803.7088,backward,0.032767,"translational, bearing + shaft",0.4845
+stiff,2572.997,7,806.3611,forward,0.032684,"translational, bearing + shaft",0.4858
+stiff,2675.917,0,49.5645,backward,0.002409,shaft bending (tilt),0.5804
+stiff,2675.917,1,64.545,backward,0.002174,shaft bending (translational),0.5736
+stiff,2675.917,2,64.5747,forward,0.002178,shaft bending (translational),0.5728
+stiff,2675.917,3,136.4448,forward,0.002561,shaft bending (tilt),0.5541
+stiff,2675.917,4,798.071,backward,0.032558,"tilt, bearing + shaft",0.4845
+stiff,2675.917,5,801.8446,forward,0.032325,"tilt, bearing + shaft",0.4881
+stiff,2675.917,6,803.6557,backward,0.032768,"translational, bearing + shaft",0.4845
+stiff,2675.917,7,806.414,forward,0.032682,"translational, bearing + shaft",0.4858
+stiff,2778.837,0,48.6855,backward,0.002388,shaft bending (tilt),0.5806
+stiff,2778.837,1,64.5444,backward,0.002173,shaft bending (translational),0.5736
+stiff,2778.837,2,64.5753,forward,0.002178,shaft bending (translational),0.5728
+stiff,2778.837,3,138.9063,forward,0.002546,shaft bending (tilt),0.553
+stiff,2778.837,4,798.0029,backward,0.032562,"tilt, bearing + shaft",0.4844
+stiff,2778.837,5,801.9228,forward,0.03232,"tilt, bearing + shaft",0.4882
+stiff,2778.837,6,803.6026,backward,0.03277,"translational, bearing + shaft",0.4845
+stiff,2778.837,7,806.467,forward,0.032681,"translational, bearing + shaft",0.4859
+stiff,2881.756,0,47.8295,backward,0.002367,shaft bending (tilt),0.5807
+stiff,2881.756,1,64.5438,backward,0.002173,shaft bending (translational),0.5736
+stiff,2881.756,2,64.5758,forward,0.002178,shaft bending (translational),0.5728
+stiff,2881.756,3,141.3905,forward,0.002531,shaft bending (tilt),0.5518
+stiff,2881.756,4,797.935,backward,0.032566,"tilt, bearing + shaft",0.4843
+stiff,2881.756,5,802.0013,forward,0.032314,"tilt, bearing + shaft",0.4883
+stiff,2881.756,6,803.5494,backward,0.032772,"translational, bearing + shaft",0.4844
+stiff,2881.756,7,806.5199,forward,0.032679,"translational, bearing + shaft",0.4859
+stiff,2984.676,0,46.9958,backward,0.002345,shaft bending (tilt),0.5808
+stiff,2984.676,1,64.5433,backward,0.002173,shaft bending (translational),0.5736
+stiff,2984.676,2,64.5764,forward,0.002178,shaft bending (translational),0.5728
+stiff,2984.676,3,143.8968,forward,0.002516,shaft bending (tilt),0.5506
+stiff,2984.676,4,797.8672,backward,0.032569,"tilt, bearing + shaft",0.4843
+stiff,2984.676,5,802.0801,forward,0.032309,"tilt, bearing + shaft",0.4884
+stiff,2984.676,6,803.4963,backward,0.032773,"translational, bearing + shaft",0.4844
+stiff,2984.676,7,806.5729,forward,0.032677,"translational, bearing + shaft",0.4859
+stiff,3087.596,0,46.1838,backward,0.002324,shaft bending (tilt),0.5809
+stiff,3087.596,1,64.5427,backward,0.002173,shaft bending (translational),0.5737
+stiff,3087.596,2,64.577,forward,0.002178,shaft bending (translational),0.5727
+stiff,3087.596,3,146.4248,forward,0.0025,shaft bending (tilt),0.5493
+stiff,3087.596,4,797.7995,backward,0.032573,"tilt, bearing + shaft",0.4842
+stiff,3087.596,5,802.1591,forward,0.032303,"tilt, bearing + shaft",0.4885
+stiff,3087.596,6,803.4432,backward,0.032775,"translational, bearing + shaft",0.4844
+stiff,3087.596,7,806.6258,forward,0.032676,"translational, bearing + shaft",0.486
+stiff,3190.516,0,45.3929,backward,0.002302,shaft bending (tilt),0.581
+stiff,3190.516,1,64.5421,backward,0.002173,shaft bending (translational),0.5737
+stiff,3190.516,2,64.5776,forward,0.002178,shaft bending (translational),0.5727
+stiff,3190.516,3,148.9737,forward,0.002485,shaft bending (tilt),0.5481
+stiff,3190.516,4,797.732,backward,0.032577,"tilt, bearing + shaft",0.4842
+stiff,3190.516,5,802.2385,forward,0.032297,"tilt, bearing + shaft",0.4886
+stiff,3190.516,6,803.39,backward,0.032777,"translational, bearing + shaft",0.4844
+stiff,3190.516,7,806.6788,forward,0.032674,"translational, bearing + shaft",0.486
+stiff,3293.436,0,44.6226,backward,0.00228,shaft bending (tilt),0.5812
+stiff,3293.436,1,64.5416,backward,0.002173,shaft bending (translational),0.5737
+stiff,3293.436,2,64.5781,forward,0.002178,shaft bending (translational),0.5727
+stiff,3293.436,3,151.5431,forward,0.002469,shaft bending (tilt),0.5468
+stiff,3293.436,4,797.6646,backward,0.03258,"tilt, bearing + shaft",0.4841
+stiff,3293.436,5,802.3181,forward,0.032292,"tilt, bearing + shaft",0.4886
+stiff,3293.436,6,803.3369,backward,0.032778,"translational, bearing + shaft",0.4843
+stiff,3293.436,7,806.7317,forward,0.032672,"translational, bearing + shaft",0.486
+stiff,3396.356,0,43.8723,backward,0.002258,shaft bending (tilt),0.5813
+stiff,3396.356,1,64.541,backward,0.002173,shaft bending (translational),0.5737
+stiff,3396.356,2,64.5787,forward,0.002178,shaft bending (translational),0.5727
+stiff,3396.356,3,154.1323,forward,0.002454,shaft bending (tilt),0.5454
+stiff,3396.356,4,797.5973,backward,0.032584,"tilt, bearing + shaft",0.484
+stiff,3396.356,5,802.398,forward,0.032286,"tilt, bearing + shaft",0.4887
+stiff,3396.356,6,803.2837,backward,0.03278,"translational, bearing + shaft",0.4843
+stiff,3396.356,7,806.7847,forward,0.032671,"translational, bearing + shaft",0.486
+stiff,3499.276,0,43.1415,backward,0.002237,shaft bending (tilt),0.5814
+stiff,3499.276,1,64.5404,backward,0.002173,shaft bending (translational),0.5737
+stiff,3499.276,2,64.5793,forward,0.002178,shaft bending (translational),0.5727
+stiff,3499.276,3,156.7408,forward,0.002438,shaft bending (tilt),0.544
+stiff,3499.276,4,797.5302,backward,0.032587,"tilt, bearing + shaft",0.484
+stiff,3499.276,5,802.4782,forward,0.03228,"tilt, bearing + shaft",0.4888
+stiff,3499.276,6,803.2306,backward,0.032782,"translational, bearing + shaft",0.4843
+stiff,3499.276,7,806.8376,forward,0.032669,"translational, bearing + shaft",0.4861
+stiff,3602.195,0,42.4295,backward,0.002215,shaft bending (tilt),0.5815
+stiff,3602.195,1,64.5398,backward,0.002173,shaft bending (translational),0.5737
+stiff,3602.195,2,64.5798,forward,0.002178,shaft bending (translational),0.5727
+stiff,3602.195,3,159.368,forward,0.002423,shaft bending (tilt),0.5426
+stiff,3602.195,4,797.4631,backward,0.032591,"tilt, bearing + shaft",0.4839
+stiff,3602.195,5,802.5587,forward,0.032274,"tilt, bearing + shaft",0.4889
+stiff,3602.195,6,803.1774,backward,0.032783,"translational, bearing + shaft",0.4843
+stiff,3602.195,7,806.8906,forward,0.032667,"translational, bearing + shaft",0.4861
+stiff,3705.115,0,41.736,backward,0.002193,shaft bending (tilt),0.5815
+stiff,3705.115,1,64.5393,backward,0.002173,shaft bending (translational),0.5738
+stiff,3705.115,2,64.5804,forward,0.002178,shaft bending (translational),0.5727
+stiff,3705.115,3,162.0135,forward,0.002408,shaft bending (tilt),0.5412
+stiff,3705.115,4,797.3962,backward,0.032595,"tilt, bearing + shaft",0.4839
+stiff,3705.115,5,802.6394,forward,0.032268,"tilt, bearing + shaft",0.489
+stiff,3705.115,6,803.1243,backward,0.032785,"translational, bearing + shaft",0.4842
+stiff,3705.115,7,806.9435,forward,0.032666,"translational, bearing + shaft",0.4861
+stiff,3808.035,0,41.0603,backward,0.002171,shaft bending (tilt),0.5816
+stiff,3808.035,1,64.5387,backward,0.002173,shaft bending (translational),0.5738
+stiff,3808.035,2,64.581,forward,0.002178,shaft bending (translational),0.5726
+stiff,3808.035,3,164.6766,forward,0.002392,shaft bending (tilt),0.5397
+stiff,3808.035,4,797.3294,backward,0.032598,"tilt, bearing + shaft",0.4838
+stiff,3808.035,5,802.7205,forward,0.032262,"tilt, bearing + shaft",0.4891
+stiff,3808.035,6,803.0711,backward,0.032787,"translational, bearing + shaft",0.4842
+stiff,3808.035,7,806.9964,forward,0.032664,"translational, bearing + shaft",0.4861
+stiff,3910.955,0,40.402,backward,0.00215,shaft bending (tilt),0.5817
+stiff,3910.955,1,64.5381,backward,0.002173,shaft bending (translational),0.5738
+stiff,3910.955,2,64.5816,forward,0.002179,shaft bending (translational),0.5726
+stiff,3910.955,3,167.3569,forward,0.002377,shaft bending (tilt),0.5382
+stiff,3910.955,4,797.2628,backward,0.032602,"tilt, bearing + shaft",0.4838
+stiff,3910.955,5,802.8019,forward,0.032256,"tilt, bearing + shaft",0.4892
+stiff,3910.955,6,803.018,backward,0.032788,"translational, bearing + shaft",0.4842
+stiff,3910.955,7,807.0493,forward,0.032662,"translational, bearing + shaft",0.4862
+stiff,4013.875,0,39.7605,backward,0.002128,shaft bending (tilt),0.5818
+stiff,4013.875,1,64.5375,backward,0.002173,shaft bending (translational),0.5738
+stiff,4013.875,2,64.5821,forward,0.002179,shaft bending (translational),0.5726
+stiff,4013.875,3,170.0538,forward,0.002362,shaft bending (tilt),0.5366
+stiff,4013.875,4,797.1962,backward,0.032605,"tilt, bearing + shaft",0.4837
+stiff,4013.875,5,802.8837,forward,0.03225,"tilt, bearing + shaft",0.4893
+stiff,4013.875,6,802.9648,backward,0.03279,"translational, bearing + shaft",0.4842
+stiff,4013.875,7,807.1023,forward,0.032661,"translational, bearing + shaft",0.4862
+stiff,4116.795,0,39.1353,backward,0.002107,shaft bending (tilt),0.5819
+stiff,4116.795,1,64.537,backward,0.002172,shaft bending (translational),0.5738
+stiff,4116.795,2,64.5827,forward,0.002179,shaft bending (translational),0.5726
+stiff,4116.795,3,172.7668,forward,0.002347,shaft bending (tilt),0.535
+stiff,4116.795,4,797.1298,backward,0.032609,"tilt, bearing + shaft",0.4836
+stiff,4116.795,5,802.9116,backward,0.032791,"translational, bearing + shaft",0.4841
+stiff,4116.795,6,802.9657,forward,0.032244,"tilt, bearing + shaft",0.4893
+stiff,4116.795,7,807.1552,forward,0.032659,"translational, bearing + shaft",0.4862
+stiff,4219.715,0,38.526,backward,0.002086,shaft bending (tilt),0.582
+stiff,4219.715,1,64.5364,backward,0.002172,shaft bending (translational),0.5738
+stiff,4219.715,2,64.5833,forward,0.002179,shaft bending (translational),0.5726
+stiff,4219.715,3,175.4956,forward,0.002333,shaft bending (tilt),0.5333
+stiff,4219.715,4,797.0635,backward,0.032612,"tilt, bearing + shaft",0.4836
+stiff,4219.715,5,802.8584,backward,0.032793,"translational, bearing + shaft",0.4841
+stiff,4219.715,6,803.0481,forward,0.032238,"tilt, bearing + shaft",0.4894
+stiff,4219.715,7,807.2081,forward,0.032657,"translational, bearing + shaft",0.4862
+stiff,4322.635,0,37.9322,backward,0.002065,shaft bending (tilt),0.582
+stiff,4322.635,1,64.5358,backward,0.002172,shaft bending (translational),0.5738
+stiff,4322.635,2,64.5838,forward,0.002179,shaft bending (translational),0.5726
+stiff,4322.635,3,178.2395,forward,0.002318,shaft bending (tilt),0.5316
+stiff,4322.635,4,796.9973,backward,0.032615,"tilt, bearing + shaft",0.4835
+stiff,4322.635,5,802.8053,backward,0.032795,"translational, bearing + shaft",0.4841
+stiff,4322.635,6,803.1308,forward,0.032231,"tilt, bearing + shaft",0.4895
+stiff,4322.635,7,807.261,forward,0.032655,"translational, bearing + shaft",0.4863
+stiff,4425.554,0,37.3532,backward,0.002044,shaft bending (tilt),0.5821
+stiff,4425.554,1,64.5353,backward,0.002172,shaft bending (translational),0.5739
+stiff,4425.554,2,64.5844,forward,0.002179,shaft bending (translational),0.5725
+stiff,4425.554,3,180.9981,forward,0.002304,shaft bending (tilt),0.5299
+stiff,4425.554,4,796.9313,backward,0.032619,"tilt, bearing + shaft",0.4835
+stiff,4425.554,5,802.7521,backward,0.032796,"translational, bearing + shaft",0.484
+stiff,4425.554,6,803.2138,forward,0.032225,"tilt, bearing + shaft",0.4896
+stiff,4425.554,7,807.3139,forward,0.032654,"translational, bearing + shaft",0.4863
+stiff,4528.474,0,36.7888,backward,0.002023,shaft bending (tilt),0.5822
+stiff,4528.474,1,64.5347,backward,0.002172,shaft bending (translational),0.5739
+stiff,4528.474,2,64.585,forward,0.002179,shaft bending (translational),0.5725
+stiff,4528.474,3,183.771,forward,0.00229,shaft bending (tilt),0.5281
+stiff,4528.474,4,796.8653,backward,0.032622,"tilt, bearing + shaft",0.4834
+stiff,4528.474,5,802.6989,backward,0.032798,"translational, bearing + shaft",0.484
+stiff,4528.474,6,803.2971,forward,0.032219,"tilt, bearing + shaft",0.4897
+stiff,4528.474,7,807.3668,forward,0.032652,"translational, bearing + shaft",0.4863
+stiff,4631.394,0,36.2385,backward,0.002002,shaft bending (tilt),0.5822
+stiff,4631.394,1,64.5341,backward,0.002172,shaft bending (translational),0.5739
+stiff,4631.394,2,64.5856,forward,0.002179,shaft bending (translational),0.5725
+stiff,4631.394,3,186.5578,forward,0.002276,shaft bending (tilt),0.5263
+stiff,4631.394,4,796.7994,backward,0.032626,"tilt, bearing + shaft",0.4833
+stiff,4631.394,5,802.6457,backward,0.0328,"translational, bearing + shaft",0.484
+stiff,4631.394,6,803.3808,forward,0.032212,"tilt, bearing + shaft",0.4898
+stiff,4631.394,7,807.4197,forward,0.03265,"translational, bearing + shaft",0.4863
+stiff,4734.314,0,35.7018,backward,0.001982,shaft bending (tilt),0.5823
+stiff,4734.314,1,64.5335,backward,0.002172,shaft bending (translational),0.5739
+stiff,4734.314,2,64.5861,forward,0.002179,shaft bending (translational),0.5725
+stiff,4734.314,3,189.3579,forward,0.002262,shaft bending (tilt),0.5245
+stiff,4734.314,4,796.7337,backward,0.032629,"tilt, bearing + shaft",0.4833
+stiff,4734.314,5,802.5925,backward,0.032801,"translational, bearing + shaft",0.484
+stiff,4734.314,6,803.4649,forward,0.032206,"tilt, bearing + shaft",0.4899
+stiff,4734.314,7,807.4726,forward,0.032649,"translational, bearing + shaft",0.4864
+stiff,4837.234,0,35.1783,backward,0.001961,shaft bending (tilt),0.5823
+stiff,4837.234,1,64.533,backward,0.002172,shaft bending (translational),0.5739
+stiff,4837.234,2,64.5867,forward,0.002179,shaft bending (translational),0.5725
+stiff,4837.234,3,192.1711,forward,0.002249,shaft bending (tilt),0.5226
+stiff,4837.234,4,796.6681,backward,0.032632,"tilt, bearing + shaft",0.4832
+stiff,4837.234,5,802.5393,backward,0.032803,"translational, bearing + shaft",0.4839
+stiff,4837.234,6,803.5493,forward,0.032199,"tilt, bearing + shaft",0.49
+stiff,4837.234,7,807.5255,forward,0.032647,"translational, bearing + shaft",0.4864
+stiff,4940.154,0,34.6677,backward,0.001941,shaft bending (tilt),0.5824
+stiff,4940.154,1,64.5324,backward,0.002172,shaft bending (translational),0.5739
+stiff,4940.154,2,64.5873,forward,0.002179,shaft bending (translational),0.5725
+stiff,4940.154,3,194.9968,forward,0.002236,shaft bending (tilt),0.5206
+stiff,4940.154,4,796.6025,backward,0.032636,"tilt, bearing + shaft",0.4832
+stiff,4940.154,5,802.4862,backward,0.032805,"translational, bearing + shaft",0.4839
+stiff,4940.154,6,803.6341,forward,0.032192,"tilt, bearing + shaft",0.4901
+stiff,4940.154,7,807.5784,forward,0.032645,"translational, bearing + shaft",0.4864
+stiff,5043.074,0,34.1695,backward,0.001921,shaft bending (tilt),0.5825
+stiff,5043.074,1,64.5318,backward,0.002172,shaft bending (translational),0.5739
+stiff,5043.074,2,64.5878,forward,0.002179,shaft bending (translational),0.5725
+stiff,5043.074,3,197.8348,forward,0.002223,shaft bending (tilt),0.5187
+stiff,5043.074,4,796.5371,backward,0.032639,"tilt, bearing + shaft",0.4831
+stiff,5043.074,5,802.433,backward,0.032806,"translational, bearing + shaft",0.4839
+stiff,5043.074,6,803.7192,forward,0.032185,"tilt, bearing + shaft",0.4902
+stiff,5043.074,7,807.6313,forward,0.032644,"translational, bearing + shaft",0.4865
+stiff,5145.994,0,33.6835,backward,0.001902,shaft bending (tilt),0.5825
+stiff,5145.994,1,64.5313,backward,0.002172,shaft bending (translational),0.574
+stiff,5145.994,2,64.5884,forward,0.002179,shaft bending (translational),0.5724
+stiff,5145.994,3,200.6845,forward,0.00221,shaft bending (tilt),0.5166
+stiff,5145.994,4,796.4718,backward,0.032642,"tilt, bearing + shaft",0.4831
+stiff,5145.994,5,802.3798,backward,0.032808,"translational, bearing + shaft",0.4839
+stiff,5145.994,6,803.8048,forward,0.032179,"tilt, bearing + shaft",0.4903
+stiff,5145.994,7,807.6842,forward,0.032642,"translational, bearing + shaft",0.4865
+stiff,5248.913,0,33.2091,backward,0.001882,shaft bending (tilt),0.5826
+stiff,5248.913,1,64.5307,backward,0.002172,shaft bending (translational),0.574
+stiff,5248.913,2,64.589,forward,0.00218,shaft bending (translational),0.5724
+stiff,5248.913,3,203.5458,forward,0.002198,shaft bending (tilt),0.5146
+stiff,5248.913,4,796.4066,backward,0.032646,"tilt, bearing + shaft",0.483
+stiff,5248.913,5,802.3266,backward,0.03281,"translational, bearing + shaft",0.4838
+stiff,5248.913,6,803.8906,forward,0.032172,"tilt, bearing + shaft",0.4904
+stiff,5248.913,7,807.7371,forward,0.03264,"translational, bearing + shaft",0.4865
+stiff,5351.833,0,32.7461,backward,0.001863,shaft bending (tilt),0.5826
+stiff,5351.833,1,64.5301,backward,0.002172,shaft bending (translational),0.574
+stiff,5351.833,2,64.5896,forward,0.00218,shaft bending (translational),0.5724
+stiff,5351.833,3,206.4181,forward,0.002186,shaft bending (tilt),0.5125
+stiff,5351.833,4,796.3415,backward,0.032649,"tilt, bearing + shaft",0.483
+stiff,5351.833,5,802.2733,backward,0.032811,"translational, bearing + shaft",0.4838
+stiff,5351.833,6,803.9769,forward,0.032165,"tilt, bearing + shaft",0.4905
+stiff,5351.833,7,807.7899,forward,0.032639,"translational, bearing + shaft",0.4865
+stiff,5454.753,0,32.2942,backward,0.001844,shaft bending (tilt),0.5826
+stiff,5454.753,1,64.5295,backward,0.002171,shaft bending (translational),0.574
+stiff,5454.753,2,64.5901,forward,0.00218,shaft bending (translational),0.5724
+stiff,5454.753,3,209.3011,forward,0.002174,shaft bending (tilt),0.5103
+stiff,5454.753,4,796.2765,backward,0.032652,"tilt, bearing + shaft",0.4829
+stiff,5454.753,5,802.2201,backward,0.032813,"translational, bearing + shaft",0.4838
+stiff,5454.753,6,804.0636,forward,0.032158,"tilt, bearing + shaft",0.4906
+stiff,5454.753,7,807.8428,forward,0.032637,"translational, bearing + shaft",0.4866
+stiff,5557.673,0,31.853,backward,0.001825,shaft bending (tilt),0.5827
+stiff,5557.673,1,64.529,backward,0.002171,shaft bending (translational),0.574
+stiff,5557.673,2,64.5907,forward,0.00218,shaft bending (translational),0.5724
+stiff,5557.673,3,212.1946,forward,0.002162,shaft bending (tilt),0.5081
+stiff,5557.673,4,796.2116,backward,0.032655,"tilt, bearing + shaft",0.4828
+stiff,5557.673,5,802.1669,backward,0.032814,"translational, bearing + shaft",0.4838
+stiff,5557.673,6,804.1506,forward,0.032151,"tilt, bearing + shaft",0.4907
+stiff,5557.673,7,807.8957,forward,0.032635,"translational, bearing + shaft",0.4866
+stiff,5660.593,0,31.4221,backward,0.001807,shaft bending (tilt),0.5827
+stiff,5660.593,1,64.5284,backward,0.002171,shaft bending (translational),0.574
+stiff,5660.593,2,64.5913,forward,0.00218,shaft bending (translational),0.5724
+stiff,5660.593,3,215.0981,forward,0.002151,shaft bending (tilt),0.5059
+stiff,5660.593,4,796.1468,backward,0.032659,"tilt, bearing + shaft",0.4828
+stiff,5660.593,5,802.1137,backward,0.032816,"translational, bearing + shaft",0.4837
+stiff,5660.593,6,804.2381,forward,0.032143,"tilt, bearing + shaft",0.4908
+stiff,5660.593,7,807.9486,forward,0.032634,"translational, bearing + shaft",0.4866
+stiff,5763.513,0,31.0013,backward,0.001788,shaft bending (tilt),0.5828
+stiff,5763.513,1,64.5278,backward,0.002171,shaft bending (translational),0.5741
+stiff,5763.513,2,64.5918,forward,0.00218,shaft bending (translational),0.5724
+stiff,5763.513,3,218.0114,forward,0.00214,shaft bending (tilt),0.5036
+stiff,5763.513,4,796.0821,backward,0.032662,"tilt, bearing + shaft",0.4827
+stiff,5763.513,5,802.0605,backward,0.032818,"translational, bearing + shaft",0.4837
+stiff,5763.513,6,804.326,forward,0.032136,"tilt, bearing + shaft",0.4909
+stiff,5763.513,7,808.0014,forward,0.032632,"translational, bearing + shaft",0.4866
+stiff,5866.433,0,30.5903,backward,0.00177,shaft bending (tilt),0.5828
+stiff,5866.433,1,64.5273,backward,0.002171,shaft bending (translational),0.5741
+stiff,5866.433,2,64.5924,forward,0.00218,shaft bending (translational),0.5723
+stiff,5866.433,3,220.9341,forward,0.00213,shaft bending (tilt),0.5012
+stiff,5866.433,4,796.0175,backward,0.032665,"tilt, bearing + shaft",0.4827
+stiff,5866.433,5,802.0073,backward,0.032819,"translational, bearing + shaft",0.4837
+stiff,5866.433,6,804.4143,forward,0.032129,"tilt, bearing + shaft",0.491
+stiff,5866.433,7,808.0543,forward,0.03263,"translational, bearing + shaft",0.4867
+stiff,5969.353,0,30.1887,backward,0.001753,shaft bending (tilt),0.5829
+stiff,5969.353,1,64.5267,backward,0.002171,shaft bending (translational),0.5741
+stiff,5969.353,2,64.593,forward,0.00218,shaft bending (translational),0.5723
+stiff,5969.353,3,223.866,forward,0.002119,"tilt, bearing + shaft",0.4988
+stiff,5969.353,4,795.953,backward,0.032668,"tilt, bearing + shaft",0.4826
+stiff,5969.353,5,801.954,backward,0.032821,"translational, bearing + shaft",0.4837
+stiff,5969.353,6,804.503,forward,0.032121,"tilt, bearing + shaft",0.4911
+stiff,5969.353,7,808.1072,forward,0.032629,"translational, bearing + shaft",0.4867
+stiff,6072.272,0,29.7964,backward,0.001735,shaft bending (tilt),0.5829
+stiff,6072.272,1,64.5261,backward,0.002171,shaft bending (translational),0.5741
+stiff,6072.272,2,64.5935,forward,0.00218,shaft bending (translational),0.5723
+stiff,6072.272,3,226.8067,forward,0.002109,"tilt, bearing + shaft",0.4964
+stiff,6072.272,4,795.8886,backward,0.032672,"tilt, bearing + shaft",0.4826
+stiff,6072.272,5,801.9008,backward,0.032823,"translational, bearing + shaft",0.4836
+stiff,6072.272,6,804.5921,forward,0.032114,"tilt, bearing + shaft",0.4912
+stiff,6072.272,7,808.16,forward,0.032627,"translational, bearing + shaft",0.4867
+stiff,6175.192,0,29.413,backward,0.001718,shaft bending (tilt),0.5829
+stiff,6175.192,1,64.5255,backward,0.002171,shaft bending (translational),0.5741
+stiff,6175.192,2,64.5941,forward,0.00218,shaft bending (translational),0.5723
+stiff,6175.192,3,229.7561,forward,0.0021,"tilt, bearing + shaft",0.4939
+stiff,6175.192,4,795.8243,backward,0.032675,"tilt, bearing + shaft",0.4825
+stiff,6175.192,5,801.8476,backward,0.032824,"translational, bearing + shaft",0.4836
+stiff,6175.192,6,804.6817,forward,0.032106,"tilt, bearing + shaft",0.4913
+stiff,6175.192,7,808.2129,forward,0.032625,"translational, bearing + shaft",0.4867
