@@ -1045,16 +1045,17 @@ targets:
     target: Nelson Labs
     short_name: Nelson Labs (medical device testing)
     unit_or_program: >-
-      Medical device testing laboratory: biocompatibility (ISO 10993), cleaning, disinfection and sterilization
-      validation; ISO/IEC 17025 accredited, with FDA ASCA accreditation for biocompatibility tests
+      Medical device testing laboratory: biocompatibility (ISO 10993), chemical characterization, residual
+      manufacturing materials and sterilization validation; FDA ASCA accreditation for biocompatibility tests
     location: Salt Lake City, UT
     region: utah
     target_type: materials-test-lab
     relation_to_part: >-
-      runs the cage's non-mechanical tests: a printed cage's 510(k) needs cleaning validation of the lattice and ISO
-      10993 biocompatibility, which Nelson Labs sells from Salt Lake City under ISO/IEC 17025 and FDA's ASCA
-      program; it has published on testing 3D-printed devices for biocompatibility. Thread 3's test matrix names it
-      as an example lab for these tests.
+      runs the cage's non-mechanical tests: a printed cage's 510(k) needs cleaning validation of the lattice
+      (residual powder and process residues) and ISO 10993 biocompatibility. Nelson Labs sells tests for residual
+      manufacturing materials, chemical characterization, biocompatibility and sterilization validation from Salt
+      Lake City, has held FDA ASCA accreditation for biocompatibility tests since 2023, and has published on testing
+      3D-printed devices for biocompatibility. Thread 3's test matrix names it as an example lab for these tests.
     role_to_approach: Business development or technical lead for medical device chemistry and biocompatibility
     public_speaker: >-
       Matthew R. Jorgensen, chemistry and materials scientist, Nelson Labs (article on testing 3D-printed medical
@@ -1067,13 +1068,13 @@ targets:
       Early access to a new class of printed lattices for its cleaning and residue methods, and a regional client
       for the project's testing.
     letter_they_provide: >-
-      A letter of support: the tests and specimen counts it would run (cleaning validation, ISO 10993 screens), with
-      timing; any discount or in-kind testing it is willing to state.
+      A letter of support: the tests and specimen counts it would run (residues for cleaning validation, ISO 10993
+      screens), with timing; any discount or in-kind testing it is willing to state.
     likelihood: 4
     likelihood_reason: Utah; a commercial lab that sells this testing and works with device makers.
     value: 4
-    value_reason: Owns qualifying tests the cage needs (cleaning validation, biocompatibility).
-    confidence: partly verified
+    value_reason: Owns qualifying tests the cage needs (residues for cleaning validation, biocompatibility).
+    confidence: verified
     sources:
       - https://www.nelsonlabs.com/testing-3d-printed-medical-devices-for-biocompatibility
       - https://www.nelsonlabs.com/find-a-test/medical-devices/
