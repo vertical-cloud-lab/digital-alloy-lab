@@ -430,7 +430,7 @@ The measuring sheet's items 10–14 and F1–F7 replace them.
   | At the cart's old spot (0.9 m out, centered) | The forearm passes through the lid station. |
   | Further out, centered (1.25 m) | Too stretched: 99 % at the cone at the height that reaches the most, or 15 mm of clearance at 600 mm. |
   | Left, right, wall and overhead mounts | They can't do the cup cycle. |
-  | The same spot on the right (450 mm right, 1.05 m out) | Nearly as good for the cup (46 mm, 89 % stretched). It reaches the touchscreen, but neither the furnace lid fully open nor the door. |
+  | The same spot on the right (450 mm right, 1.05 m out) | Nearly as good for the cup, with the base 600 mm up (46 mm, 89 % stretched). It reaches the touchscreen, but neither the furnace lid fully open nor the door. |
 
   If the floor on the left isn't free, the right is the fallback.
 
@@ -450,7 +450,7 @@ The measuring sheet's items 10–14 and F1–F7 replace them.
   only about 160 mm is clear, see below. If the station can't go there, the lid goes on at a bench and the pot is
   open longer.
 - **F1, the floor at the spot.** The pedestal needs 0.45 × 0.45 m of floor, the parked arm about 0.6 × 0.6 m, and
-  the pot stand 0.4 × 0.4 m further left. That floor may hold the vacuum pump's lines, the argon cylinders, a
+  the pot stand (a 400 × 220 mm plate on a post) 0.75 m further left. That floor may hold the vacuum pump's lines, the argon cylinders, a
   walkway or the way out. The maker asks for 0.8–1.07 m round the machine to escape, and the pedestal stands about
   0.7 m in front of it, to the side of the lane. If it's not free, use the right-hand spot.
 - **F7, 10 and 13, the other steps.** Where the lid knob, latch, door, chamber front and stack really are decides
@@ -626,7 +626,7 @@ the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 | 21 | 9 | Which way the cone swings out, and its path | The Ø111 collar hangs 40–75 mm under the KF face, and must clear the frame as the cone swings. | Swing the cone slowly, with a Ø111 cardboard ring taped around the stock cup at that height. | — |
 | 22 | 4 | The side port's angle around the axis | The KF clamp's wing nut goes on the -x side, away from the couplings. | Photograph from below, with a protractor card on the flange. | — |
 | 23 | 14 | Free room in front of the cone for the lid station | The station, with a lid in it, sits 120–210 mm above the KF face, 175–345 mm in front of the axis and 180 mm wide, on a post 240 mm left of the axis with a 200 × 200 mm foot. | Tape; look for anything on the chamber's front, the cone's latches and the floor there. | nothing there |
-| 24 | F1–F4, F7 | Room for the arm's pedestal, and the structure round the atomizer (replaces the cart's parking area) | The arm is bolted down; the study below puts its base about 1.05 m out and 450 mm to one side of the cone, and its pedestal, parked arm and pot stand need about 0.6 × 0.6 m plus 0.4 × 0.4 m of floor. | Tape the free floor at the spots in sheet sketch S3; the walls and ceiling near the atomizer; ask Facilities about the slab (work order R4939); and tape the lid knob, latch, door and touchscreen from Mark A. | assumed clear; `params_r.ROOM`'s estimates |
+| 24 | F1–F4, F7 | Room for the arm's pedestal, and the structure round the atomizer (replaces the cart's parking area) | The arm is bolted down; the study below puts its base about 1.05 m out and 450 mm to one side of the cone, and its pedestal and parked arm need about 0.6 × 0.6 m of floor, and the pot stand a post 0.75 m further over. | Tape the free floor at the spots in sheet sketch S3; the walls and ceiling near the atomizer; ask Facilities about the slab (work order R4939); and tape the lid knob, latch, door and touchscreen from Mark A. | assumed clear; `params_r.ROOM`'s estimates |
 | 25 | F5–F6 | Power and ground for the arm (replaces the cart's ground point) | The UR control box needs one single-phase outlet; the pedestal, the lid station and the pot stand must be grounded or bonded. | The nearest 120 V outlet and its circuit; meter from the nearest building ground to the atomizer's frame. | — |
 | 26 | 15 | A free chamber port for the pressure switch | The "vented" interlock (T1). | Look for a spare 1/4 NPT or KF port on the chamber or its vent line. | — |
 | 27 | 16 | A mounting point behind the pot for the thermocouple bracket | The "cool" interlock (T3). | Tape from the axis to the frame members behind the pot, 190–210 mm under the KF face. | — |

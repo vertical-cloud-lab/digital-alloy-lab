@@ -171,25 +171,49 @@ def sketch_below():
 
 
 def sketch_room():
-    """Plan of the floor around the atomizer: candidate base spots for the fixed arm (all schematic)."""
-    fig, ax = plt.subplots(figsize=(2.3, 2.3))
+    """Plan of the floor in front of the atomizer: where the fixed arm's base would go (estimates, not measured).
+
+    The spots and footprints come from fixed_base_r.py's study (out/fixed_base.json): its pick on the left, and the
+    same spot on the right as the fallback.
+    """
+    import json
+    fb = json.loads((HERE / "out" / "fixed_base.json").read_text())
+    cands = {c["key"]: c for c in fb["candidates"]}
+    pick = cands[fb["recommended"]]
+    alt = cands["front_right_out" if fb["recommended"] != "front_right_out" else "front_left_out"]
+    fig, ax = plt.subplots(figsize=(3.3, 2.5))
     ax.set_aspect("equal")
     ax.axis("off")
-    ax.add_patch(Rectangle((-800, 0), 1500, 1000, fc="#eef1f4", ec="k", lw=0.7, zorder=1))
-    ax.text(-50, 520, "atomizer\n(size, place\nnot measured)", ha="center", va="center", fontsize=5.4)
-    ax.plot([0], [-120], marker="^", color=RED, ms=6, zorder=5)
-    ax.text(0, -260, "A", fontsize=6.4, color=RED, va="center", ha="center", fontweight="bold")
-    for (x, y), lab in (((-300, -1250), "front"), ((-1550, -300), "left"), ((850, -300), "right")):
-        ax.add_patch(Rectangle((x, y), 600, 600, fc="none", ec=BLUE, lw=0.8, ls="--", zorder=2))
-        ax.text(x + 300, y + 300, f"{lab}\nspot?", ha="center", va="center", fontsize=6, color=BLUE)
-    _tag(ax, (520, -1000), "F1", color=BLUE)
-    ax.plot([-1700, 1600], [1300, 1300], color="k", lw=2.2)
-    ax.text(-50, 1360, "wall behind? (F2)", ha="center", va="bottom", fontsize=6)
-    ax.plot([-1800, -1800], [-1500, 1250], color="k", lw=2.2, ls=(0, (6, 3)))
-    ax.text(-1850, 0, "wall\nleft? (F2)", ha="right", va="center", fontsize=6)
-    ax.text(-50, 1720, "ceiling above A? (F3)", ha="center", va="bottom", fontsize=6)
-    ax.set_xlim(-2500, 1700)
-    ax.set_ylim(-1500, 1900)
+    # the machine, roughly (params_r.ROOM): its front is the chamber's face, 120 mm in front of the axis
+    ax.add_patch(Rectangle((-800, -120), 1700, 820, fc="#eef1f4", ec="k", lw=0.7, zorder=1))
+    ax.text(380, 360, "atomizer\n(size estimated)", ha="center", va="center", fontsize=5.6)
+    ax.plot([0], [0], marker="o", ms=3.2, color=RED, zorder=5)
+    ax.text(70, 50, "A", fontsize=6.6, color=RED, va="bottom", ha="left", fontweight="bold")
+    # the pot's lane and the lid station
+    ax.add_patch(Rectangle((-60, R.PULL_OUT_Y), 120, -R.PULL_OUT_Y, fc="#fdebd0", ec="none", zorder=2))
+    ax.add_patch(Rectangle((-90, R.LID_STATION["y"] - 85), 180, 170, fc="none", ec="#6c3483", lw=0.6, ls="--",
+                           zorder=3))
+    for c, lab, col, ls in ((pick, "1st", BLUE, "-"), (alt, "2nd", GRAY, "--")):
+        (x0, y0, x1, y1) = c["footprints"][0][1]
+        bx, by = c["base_mm"][:2]
+        cx = (c["footprints"][1][1][0] + c["footprints"][1][1][2]) / 2
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec=col, lw=0.8, ls=ls, zorder=4))
+        ax.add_patch(Rectangle((bx - 225, by - 225), 450, 450, fc=col, alpha=0.2, ec="none", zorder=3))
+        ax.add_patch(Rectangle((cx - 110, by - 200), 220, 400, fc="none", ec=col, lw=0.6, ls=ls, zorder=4))
+        ax.text(bx, y0 - 60, lab, ha="center", va="top", fontsize=6.2, color=col, fontweight="bold")
+        ax.text(cx, by - 250, "pot\nstand", ha="center", va="top", fontsize=5.2, color=col)
+        _arrow(ax, (0, by), (bx, by), color=col, lw=0.6)
+        ax.text(bx / 2, by + 30, f"{abs(bx):.0f}", ha="center", va="bottom", fontsize=5.4, color=col)
+    by = pick["base_mm"][1]
+    _arrow(ax, (0, 0), (0, by), color=BLUE, lw=0.6)
+    ax.text(-40, by / 2 - 150, f"{abs(by):.0f}", ha="right", va="center", fontsize=5.4, color=BLUE, rotation=90)
+    _tag(ax, (pick["footprints"][0][1][0] + 70, pick["footprints"][0][1][3] + 90), "F1", color=BLUE)
+    ax.plot([-1750, 1650], [950, 950], color="k", lw=2.2)
+    ax.text(-50, 1000, "wall behind? (F2)   ceiling above A? (F3)", ha="center", va="bottom", fontsize=5.8)
+    ax.plot([-1750, -1750], [-1550, 950], color="k", lw=2.2, ls=(0, (6, 3)))
+    ax.text(-1690, 500, "wall left?\n(F2)", ha="left", va="center", fontsize=5.8)
+    ax.set_xlim(-1850, 1700)
+    ax.set_ylim(-1600, 1180)
     return _svg(fig)
 
 
@@ -272,11 +296,12 @@ MACHINE = [
 ]
 
 BASE = [
-    ("F1", "Free floor for a pedestal",
-     "The arm's base will be bolted down. For each spot in sketch S3 (in front of the cone, left, right), tape the "
-     "clear rectangle of floor, 0.5-1.5 m from Mark A, and list what is there now: mat, tape lines, cable covers, "
-     "cylinder rack, glovebox, door swings, the operator's path to the exit.",
-     "tape", blanks("front: free W × D / what's there", "left: ...", "right: ...")),
+    ("F1", "Free floor for the arm's pedestal",
+     "The arm's base will be bolted down. 1st choice (S3): a 450 mm square pedestal centered 450 mm left of Mark A "
+     "and 1050 mm in front of it; the parked arm needs 600 × 600 mm round it, and a pot stand on a post goes 750 mm "
+     "further left. 2nd: the same on the right. At each, tape the free floor and list what is there: mat, tape "
+     "lines, cable covers, cylinder rack, glovebox, door swings, the path to the exit.",
+     "tape", blanks("left (1st): free W × D / what's there", "right (2nd): ...")),
     ("F2", "Walls near the atomizer",
      "From Mark A to the nearest wall behind, left and right. What each wall is made of (concrete block, studs and "
      "drywall, the enclosure's panels: knock or use a stud finder), and what is on it 0.5-2.0 m up (outlets, "
@@ -293,7 +318,7 @@ BASE = [
     ("F5", "Power",
      "The nearest 120 V outlet to each spot: distance, type (5-15, 5-20, GFCI) and the circuit label on its plate. "
      "The UR control box needs one single-phase outlet.", "tape, look",
-     blanks("front spot", "left spot", "right spot")),
+     blanks("left spot", "right spot")),
     ("F6", "Ground",
      "The nearest building ground point (ground bar, the atomizer's bonding point, bonded conduit). With the "
      "multimeter on ohms, read it to the atomizer's frame.", "multimeter",
@@ -353,8 +378,8 @@ def table_optional():
     for (n1, w1, c1), (n2, w2, c2) in zip(OPTIONAL[:half], OPTIONAL[half:]):
         rows.append(f'<tr><td class="n">{n1}</td><td>{w1} <span class="now">(now: {c1})</span></td><td class="blk1"></td>'
                     f'<td class="n">{n2}</td><td>{w2} <span class="now">(now: {c2})</span></td><td class="blk1"></td></tr>')
-    return ('<table class="t opt"><colgroup><col style="width:3%"><col style="width:31%"><col style="width:16%">'
-            '<col style="width:3%"><col style="width:31%"><col style="width:16%"></colgroup>' + "".join(rows) + "</table>")
+    return ('<table class="t opt"><colgroup><col style="width:5%"><col style="width:31%"><col style="width:14%">'
+            '<col style="width:5%"><col style="width:31%"><col style="width:14%"></colgroup>' + "".join(rows) + "</table>")
 
 
 CSS = """
@@ -429,15 +454,15 @@ on a magnetic base, protractor card, multimeter, flashlight, stud finder, phone.
 {table_base()}
 </div></div>
 <div class="row">
-<div style="flex:2.45">
+<div style="flex:2.15">
 <h2 class="gray">Optional: only for repairing the stock cup</h2>
 {table_optional()}
 </div>
-<div class="fig" style="flex:1">{s3}<b>S3</b> Floor around the atomizer (schematic): where a pedestal could go.</div>
+<div class="fig" style="flex:1.3">{s3}<b>S3</b> Floor in front of the atomizer (schematic): the arm's pedestal, parked arm and pot stand, first and second choice.</div>
 </div>
 <div class="small">Generated by <code>atomizer-collection-cup/robot/measuring_sheet.py</code>. "CAD now" is what the design
-assumes (<code>params_r.py</code>); the README's table of 28 says why each matters. Items 1-18 and O1-O8 are the README's
-1-23 and 26-28 reordered; F1-F7 replace its cart items 24-25.</div>
+assumes (<code>params_r.py</code>); the README's table of 28 says why each matters, and its "Sheet" column maps
+its numbers to these.</div>
 </body></html>"""
 
 
