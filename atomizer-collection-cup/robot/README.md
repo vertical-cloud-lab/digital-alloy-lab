@@ -316,12 +316,12 @@ vendor's page blocks automated reads.
 
 - **Closing the pot:** the lid goes on at the lid station, right in front of the cone, locked by the same collar.
   - Between the adapter and the lid, the pot travels 0.47 m (`out/ur_path.json`): a 12.5 mm drop, the 260 mm
-    slide out under the station, 180 mm up to the lid and 12.5 mm into its socket. At 0.1-0.25 m/s, careful speeds
-    for an open pot, that is 2-5 s plus the corners and the 45° turn that pulls it into the lid's O-ring: about
-    5-8 s from the cone's socket to the lid's. On the cart it was 3.0 m and 15-20 s. It hasn't been timed.
+    slide out under the station, 180 mm up to the lid and 12.5 mm into its socket. At 0.1–0.25 m/s, careful speeds
+    for an open pot, that is 2–5 s plus the corners and the 45° turn that pulls it into the lid's O-ring: about
+    5–8 s from the cone's socket to the lid's. On the cart it was 3.0 m and 15–20 s. It hasn't been timed.
   - The chamber is vented with argon first. Argon is 1.4 times as dense as air, so an upright pot moved smoothly
     keeps a layer of it over the powder.
-  - In still gas, oxygen diffuses about 1.5-2 cm into argon in 5-8 s (D ≈ 0.2 cm²/s, depth ≈ √(2Dt)). The top of an
+  - In still gas, oxygen diffuses about 1.5–2 cm into argon in 5–8 s (D ≈ 0.2 cm²/s, depth ≈ √(2Dt)). The top of an
     816 g pile sits 84 mm under the pot's rim. So the risk is in how much the motion stirs the gas, and that
     hasn't been measured (see "Not done yet").
   - B′ has the same gap: its procedure fits a tri-clamp cap after sliding the pot out (`../procedure.md` §8).
@@ -429,7 +429,7 @@ The measuring sheet's items 10–14 and F1–F7 replace them.
   |---|---|
   | At the cart's old spot (0.9 m out, centered) | The forearm passes through the lid station. |
   | Further out, centered (1.25 m) | Too stretched: 99 % at the cone at the height that reaches the most, or 15 mm of clearance at 600 mm. |
-  | Left, right, wall and overhead mounts | They can't do the cup cycle. |
+  | Left, right, wall and overhead mounts | They can't do the cup cycle. From the left the collar is out of reach. On the right and on the wall the arm is fully stretched and runs into the pot it carries or the pot stand. Overhead, from 1.7 m up (head room), the pot near the floor is out of reach. |
   | The same spot on the right (450 mm right, 1.05 m out) | Nearly as good for the cup, with the base 600 mm up (46 mm, 89 % stretched). It reaches the touchscreen, but neither the furnace lid fully open nor the door. |
 
   If the floor on the left isn't free, the right is the fallback.
@@ -595,7 +595,7 @@ The largest lines are:
 **To take them, print [`measuring_sheet.pdf`](measuring_sheet.pdf)** (one Letter page, front and back, made by
 [`measuring_sheet.py`](measuring_sheet.py)). It puts the two that could change the design first (the clear room in
 front of the cone, and the floor), then the rest in the order you meet them at the machine, then what a fixed arm's
-base needs (items F1-F7, which replace 24 and 25 below), and last the stock-cup items, marked optional.
+base needs (items F1–F7, which replace 24 and 25 below), and last the stock-cup items, marked optional.
 
 Items 1–14 are from the lab's records (the Dec 23 status comment on this issue). Items 15–28 are what this design
 and the robot add; with the arm fixed in CB 154, items 24 and 25 now cover its base instead of the cart. "Sheet" is
@@ -626,7 +626,7 @@ the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 | 21 | 9 | Which way the cone swings out, and its path | The Ø111 collar hangs 40–75 mm under the KF face, and must clear the frame as the cone swings. | Swing the cone slowly, with a Ø111 cardboard ring taped around the stock cup at that height. | — |
 | 22 | 4 | The side port's angle around the axis | The KF clamp's wing nut goes on the -x side, away from the couplings. | Photograph from below, with a protractor card on the flange. | — |
 | 23 | 14 | Free room in front of the cone for the lid station | The station, with a lid in it, sits 120–210 mm above the KF face, 175–345 mm in front of the axis and 180 mm wide, on a post 240 mm left of the axis with a 200 × 200 mm foot. | Tape; look for anything on the chamber's front, the cone's latches and the floor there. | nothing there |
-| 24 | F1–F4, F7 | Room for the arm's pedestal, and the structure round the atomizer (replaces the cart's parking area) | The arm is bolted down; the study below puts its base about 1.05 m out and 450 mm to one side of the cone, and its pedestal and parked arm need about 0.6 × 0.6 m of floor, and the pot stand a post 0.75 m further over. | Tape the free floor at the spots in sheet sketch S3; the walls and ceiling near the atomizer; ask Facilities about the slab (work order R4939); and tape the lid knob, latch, door and touchscreen from Mark A. | assumed clear; `params_r.ROOM`'s estimates |
+| 24 | F1–F4, F7 | Room for the arm's pedestal, and the structure round the atomizer (replaces the cart's parking area) | The arm is bolted down; [the base study](#where-the-arm-goes-in-cb-154) puts its base about 1.05 m out and 450 mm to one side of the cone, and its pedestal and parked arm need about 0.6 × 0.6 m of floor, and the pot stand a post 0.75 m further over. | Tape the free floor at the spots in sheet sketch S3; the walls and ceiling near the atomizer; ask Facilities about the slab (work order R4939); and tape the lid knob, latch, door and touchscreen from Mark A. | assumed clear; `params_r.ROOM`'s estimates |
 | 25 | F5–F6 | Power and ground for the arm (replaces the cart's ground point) | The UR control box needs one single-phase outlet; the pedestal, the lid station and the pot stand must be grounded or bonded. | The nearest 120 V outlet and its circuit; meter from the nearest building ground to the atomizer's frame. | — |
 | 26 | 15 | A free chamber port for the pressure switch | The "vented" interlock (T1). | Look for a spare 1/4 NPT or KF port on the chamber or its vent line. | — |
 | 27 | 16 | A mounting point behind the pot for the thermocouple bracket | The "cool" interlock (T3). | Tape from the axis to the frame members behind the pot, 190–210 mm under the KF face. | — |
@@ -641,7 +641,7 @@ the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 - **Pressure stress in the adapter's and lid's bodies has no FEA.** The adapter's thermal stress has (above). The
   hand calcs cover the pins, the collar's slots and lip, and the ring's groove. A quick estimate puts the bodies'
   pressure stresses at about 1–2 MPa at +1.2 bar (the socket wall in hoop, the lid's 14 mm top as a plate).
-- **The argon layer in the open pot:** how much air reaches the powder in the 5-8 s between the cone and the lid.
+- **The argon layer in the open pot:** how much air reaches the powder in the 5–8 s between the cone and the lid.
   Measuring it needs an O₂ sensor in a pot on the bench.
 - **An argon nozzle over the lane,** for alloys that can take no air, isn't designed.
 - **The pedestal and its anchors** aren't designed past the loads above, and the UR10e manual's own stand-load
