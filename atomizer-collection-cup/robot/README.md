@@ -6,19 +6,21 @@ at the machine. It starts from the lab-built cup B′ in [`../README.md`](../REA
 robot needs.
 
 **Recommendation: build the twist-collar cup now and use it by hand from January.** The robot can use the same
-cup and adapter later, with $767 of interlocks and sensors added and one target screw in the collar.
+cup and adapter later, with $815 of interlocks, sensors and bonding added (the arm's pedestal isn't priced) and one
+target screw in the collar. In CB 154 the arm is bolted down beside the atomizer, with no mobile base: see
+"[Where the arm goes in CB 154](#where-the-arm-goes-in-cb-154)".
 
-![the UR10e unlocks the pot, slides it out, carries it to the lid fork on its cart and locks the lid on; refit is the same path backward](out/img/ur10e_cycle.gif)
+![the UR10e on its pedestal unlocks the pot, slides it out under the lid station, locks the lid on and sets the full pot in the pot stand; then it brings a clean pot from the stand and locks it on the machine](out/img/ur10e_cycle.gif)
 
 *The animation follows the solved arm path (`out/ur_path.json`). The left view shows the whole cell and the right
-view follows the pot. The machine, the cart and the gripper are ghosted so that the pot (steel) and its collar
-(bronze) stay in view. Full size: [`out/img/ur10e_cycle.mp4`](out/img/ur10e_cycle.mp4).*
+view follows the pot. The machine, the lid station and the gripper are ghosted so that the pot (steel) and its
+collar (bronze) stay in view. Full size: [`out/img/ur10e_cycle.mp4`](out/img/ur10e_cycle.mp4).*
 
 ## The answer: B′ now and convert it, the robot-friendly cup now, or repair the stock cup?
 
 | | **Twist-collar cup now** (recommended) | B′ now, converted later | Repair the stock cup and wait |
 |---|---|---|---|
-| **Cost of catalog parts** | **$1,641** now ([`BOM.md`](BOM.md)). The robot adds **$767** later; the cup itself gains only a target screw in the collar. | $1,228 now (`../BOM.md`). Converting it adds about $770 of parts (lines R1, R2 and R6–R12). B′'s adapter ends 39.7 mm under the KF face, and the socket needs 56.5 mm, so the conversion is a new adapter, a new top on the pot, the collar and the lid. It also means a second round of machining, welding and testing. | Generic parts cost $260, if the measurements in `../repair.md` match. The glass has to be cut and ground to length. Or buy the manufacturer's parts (see its draft quote, in the Dec 23 status comment on this issue). |
+| **Cost of catalog parts** | **$1,641** now ([`BOM.md`](BOM.md)). The robot adds **$815** later, plus its pedestal (not priced); the cup itself gains only a target screw in the collar. | $1,228 now (`../BOM.md`). Converting it adds about $770 of parts (lines R1, R2 and R6–R12). B′'s adapter ends 39.7 mm under the KF face, and the socket needs 56.5 mm, so the conversion is a new adapter, a new top on the pot, the collar and the lid. It also means a second round of machining, welding and testing. | Generic parts cost $260, if the measurements in `../repair.md` match. The glass has to be cut and ground to length. Or buy the manufacturer's parts (see its draft quote, in the Dec 23 status comment on this issue). |
 | **Weeks to the first run** (my estimate) | **3–4.** Parts arrive in about a week. The lathe work is B′'s, plus a socket, and the collar's three slots need a 4th axis. Then two welds, finish-turning, and the hydro and leak tests. No CAM has been written yet. | 2–3. B′'s G-code is written (`../cam/gcode/`). Converting it later takes another 3–4 weeks. | The manufacturer's parts arrive in late January at the earliest, and the lab has no spare cup glass or cup seals (both from the Dec 23 status comment). |
 | **Risk** | Moderate, and all in the first article: the helical slots, the female O-ring gland, and the H8/f7 fit. Plastic fit prints in week 1 test these before any metal is cut. The thermal margins are better than B′'s (below). | Lowest now: all of B′'s analysis and its CAM are done. But it is two builds instead of one. | Highest. The repaired cup is the design that failed: its valve seat and glass seals sit where hot metal lands. It can't be automated either, because the cup hangs on the KF clamp and has a valve in its bore. |
 | **By hand in January** | Yes: push the pot up and turn the collar 45°. | Yes: the tri-clamp. | Yes. |
@@ -74,9 +76,9 @@ It is a bayonet with a radial O-ring. Turning the collar does the job of a clamp
 pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 
 **The lid (6061)** has the same socket, O-ring and pins, so the same collar locks it.
-- It hangs by a Ø125 flange in the lid fork on the robot's cart. A notch in the flange's back edge sits on a
-  6 mm dowel in the fork. That holds the lid within ±1.4° of where the collar's slot mouths expect its pins (the
-  mouths flare ±2.2°).
+- It waits in the lid station, a fixed stand in front of the cone, hanging by a Ø125 flange in the station's fork.
+  A notch in the flange's back edge sits on a 6 mm dowel in the fork. That holds the lid within ±1.4° of where the
+  collar's slot mouths expect its pins (the mouths flare ±2.2°).
 - A check valve in a 1/8 NPT port on its axis lets you purge the pot with argon once the lid is on.
 - The fork's top plate sits 1 mm over the lid, so the lid can't ride up while the pot is pushed into its O-ring.
   A slot in the plate lets the port's boss through, and the valve stands clear above it.
@@ -96,13 +98,15 @@ pot rises that 1 mm onto the floor, and the floor takes the 504 N.
 | File | What it does |
 |---|---|
 | [`params_r.py`](params_r.py) | every size, in the frame of `../cad/parts.py`. z = 0 is the KF joint's mid-plane, the cup's KF face is at -2.0 and the floor at -238. x points to the operator's right and y away from the operator. |
-| [`cad_r.py`](cad_r.py) | the parametric CadQuery parts, as `out/cad/*.step` and `*.stl`: adapter, pins, O-ring, pot body, retaining ring, collar, lid, lid fork, fingertip and rest stand. Also the assembly on the machine (`out/twist_collar_cup.step`) and the interference sweep ([`out/checks.md`](out/checks.md)). |
+| [`cad_r.py`](cad_r.py) | the parametric CadQuery parts, as `out/cad/*.step` and `*.stl`: adapter, pins, O-ring, pot body, retaining ring, collar, lid, the lid station (and its fork alone), fingertip and the pot stand. Also the assembly on the machine with the lid station (`out/twist_collar_cup.step`) and the interference sweeps ([`out/checks.md`](out/checks.md)). |
 | [`handcalcs_r.py`](handcalcs_r.py) | pressure loads, pins, gland, torques, payload and the leak budget, in [`out/handcalcs_r.md`](out/handcalcs_r.md) |
-| [`ur_reach_r.py`](ur_reach_r.py) | the UR10e's inverse kinematics, link clearances and joint torques along the cycle, in [`out/ur_reach.md`](out/ur_reach.md) and `out/ur_path.json` |
+| [`fixed_base_r.py`](fixed_base_r.py) | where to bolt the arm down: candidate bases compared on the cup cycle, the atomizer's other steps, what each stands in and the loads, in [`out/fixed_base.md`](out/fixed_base.md) |
+| [`ur_reach_r.py`](ur_reach_r.py) | the UR10e's inverse kinematics, link clearances and joint torques along the cycle at the chosen base, in [`out/ur_reach.md`](out/ur_reach.md) and `out/ur_path.json` (`--short`: the 160 mm case, [`out/ur_reach_short.md`](out/ur_reach_short.md)) |
 | [`thermal_r.py`](thermal_r.py) | the folder's thermal FEA (`../analysis/thermal.py`) with the new joint, in [`out/thermal/summary.md`](out/thermal/summary.md) |
 | [`structural_r.py`](structural_r.py) | the folder's structural FEA (`../analysis/structural.py`) of the pot and of the adapter, with those temperatures, in [`out/structural_r.md`](out/structural_r.md) |
 | [`render_r.py`](render_r.py) | the pictures and the animation, in `out/img/` |
-| [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar and lid, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
+| [`drawings_r.py`](drawings_r.py) | dimensioned shop drawings of the adapter, pot, collar, lid, and the lid station and pot stand, in [`drawings/twist_collar_drawings.pdf`](drawings/twist_collar_drawings.pdf) (and one PNG per sheet) |
+| [`measuring_sheet.py`](measuring_sheet.py) | the printable sheet for the measurements below, [`measuring_sheet.pdf`](measuring_sheet.pdf) |
 | [`concepts.py`](concepts.py) | the forces for the four concepts, in `out/concepts.json` |
 | [`bom_r.py`](bom_r.py) | the bill of materials, in [`BOM.md`](BOM.md) |
 | [`vendor_research.md`](vendor_research.md) | the catalog search behind the concept table: clamps, couplings, latches, actuators, grippers and sensors, with links and how each price was read |
@@ -113,12 +117,14 @@ To rebuild, run these from `atomizer-collection-cup/`:
 python robot/cad_r.py
 python robot/handcalcs_r.py
 python robot/concepts.py
-python robot/ur_reach_r.py
+python robot/fixed_base_r.py   # about 15 min
+python robot/ur_reach_r.py     # then again with --short
 python robot/thermal_r.py      # the 8 cases, about 20 min on 4 cores
 python robot/structural_r.py   # uses the R_816 and hang-up temperature fields
-xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py
+xvfb-run -a -s "-screen 0 1920x1080x24" python robot/render_r.py   # and render_r.py anim-short
 python robot/drawings_r.py
 python robot/bom_r.py
+python robot/measuring_sheet.py
 ```
 
 ## Does it do what the issue asks?
@@ -239,7 +245,7 @@ vendor's page blocks automated reads.
 | **Clamp force against it** | The PTFE gasket seals by being crushed. A hand on the wing nut gives 3–6 kN (1–2 N·m), and an actuator has to match it, with 0.5–1 kN of band tension. | Only the pressure and the pot: 734 N at design, on three pins. The O-ring's squeeze is radial and set by the groove, so it needs no clamp force. | 1.19 kN is needed (475 N of O-ring squeeze, plus the pressure and the pot); set the springs to 1.8 kN. | 1.19 kN, about 0.4 kN for each latch |
 | **If air or power is lost** | A spring-closed clamp holds; an air- or motor-closed one drops the pot. The cell has no compressed air (byu-vcl PR 353, `notes/atomizer_automation.md`). | **It holds:** nothing is powered. Above +0.3 bar the pins sit loaded in their notch, and a 9 N·m twist can't turn them out. | Springs hold. A cylinder opens unless it is spring-return or locking, and none was found that fits. | Over-center latches hold. DE-STA-CO says its pneumatic toggle clamps stay locked on air loss; the 8051's page doesn't say. |
 | **Misalignment it takes** | ±1.5 mm, but the robot has to wrap a hinged band around a hanging joint | ±3 mm from the collar's and band's chamfers; ±2° of collar angle from the flared slot mouths; a 20° nose on the spigot. The arm works in force mode. | ±3 mm against a V-stop | ±3 mm for the hooks |
-| **Powder on the seal** | The gasket faces up on the pot, so powder lands on it. | **The O-ring is on the machine, facing in, and nothing lands on it.** The spigot's band is vertical: wipe it at the rest stand. | The O-ring faces down and stays clean; blow off the pot's flat face. | as for 3 |
+| **Powder on the seal** | The gasket faces up on the pot, so powder lands on it. | **The O-ring is on the machine, facing in, and nothing lands on it.** The spigot's band is vertical: wipe it at the pot stand. | The O-ring faces down and stays clean; blow off the pot's flat face. | as for 3 |
 | **Room in 240 mm** (couplings at r 62–66) | The jaws and an actuator stick out about 120 mm on one side, by the KF clamp and the side port. | Nothing is wider than r 55.5, 6.5 mm inside the couplings. The pot sits 26 mm above the floor seated and 7.5 mm while it slides out. | The rods and springs sit at r 55–60, at the couplings' height. | The latches reach r 70–110 and must miss the couplings. |
 | **By hand (January)** | yes, with the hand clamp | yes: push up and turn 45° | yes: slide in and flip a cam | yes: three latches |
 | **Main risk** | An automatic tri-clamp is a project of its own. | It is a new mechanism, so the risk is in the first article. | a pinch hazard, and more moving parts | One arm can't hold the pot up and flip a latch. |
@@ -263,8 +269,9 @@ vendor's page blocks automated reads.
   - a 2.5 mm chamfer on the collar's top and a 1 mm chamfer on the pin band, which together catch ±3 mm;
   - slot mouths that flare ±2 mm;
   - the spigot's 20° nose and the socket's 30° mouth.
-- **The rest stand** (`out/cad/rest_stand.*`) sits on the cart, is grounded through a lug, and holds the clean pot
-  until it is refitted. The lid fork holds the full pot with its lid on.
+- **The pot stand** (`out/cad/pot_stand.*`, drawing sheet 5) stands beside the arm's pedestal and is bonded through a
+  lug. It has two nests: the full pot goes into one with its lid on, and the clean pot waits in the other until it
+  is refitted.
 - **The robot checks that the pot is seated and sealed in five ways:**
   1. Its force sensor feels the collar drop into the notch at the end of the twist.
   2. The turn ends at the full 45°.
@@ -273,17 +280,22 @@ vendor's page blocks automated reads.
      reaches 346 °C in a 100 g hang-up. The collar's outside peaks at 93 °C.
   4. As the tool drops 4.5 mm to let go, its force sensor sees the pot's weight come off: the pins carry it.
   5. The chamber's rate of rise after pump-down shows the seal.
-- **Reach** (from `ur_reach_r.py`; all 89 poses solved). The arm's base sits 800 mm up on byu-vcl's MiR250 cart.
-  - The base has to stand about 900 mm in front of the pot's axis, on the operator's side. Only there does the
-    elbow clear both the chamber's front and the cart.
-  - The reach from shoulder to wrist is at most 0.944 m, of the 1.184 m available.
-  - The static joint torques are at most 39 % of rated: shoulder 130 N·m, elbow 58 N·m, wrist 1 20 N·m.
-  - The closest links come within 12.7 mm of the lid fork (the forearm and wrist 1, during the carry), 81 mm of
-    the lid's check valve, 67 mm of the cart (the upper arm) and 87 mm of the chamber's estimated position (the
-    elbow).
-- **The gripper and pot** clear everything in `cad_r.py`'s 99-state sweep. The sweep covers the machine, the
-  lid fork, and the lidded pot sliding out of the fork with its valve. The carry between them is checked as link
-  clearance in `ur_reach_r.py`, above.
+- **Reach** (from `ur_reach_r.py`, at the fixed base chosen in
+  "[Where the arm goes in CB 154](#where-the-arm-goes-in-cb-154)"). The base is on a floor pedestal 450 mm left of
+  the cone's axis and 1.05 m in front of it, 400 mm up. All 195 poses solve.
+  - The arm is at most 82 % stretched: 0.968 m from shoulder to wrist of the 1.184 m available.
+  - The static joint torques are at most 49 % of rated: shoulder 163 N·m, elbow 47 N·m, wrist 1 19 N·m.
+  - The closest links come within 53 mm of the lid station's fork (the forearm, while the collar turns) and 56 mm
+    of its post (the wrist, as the pot rises to the lid). The pot stand and the pedestal are farther off.
+- **The gripper and pot** clear everything in `cad_r.py`'s 125-state sweep ([`out/checks.md`](out/checks.md)).
+  The sweep covers:
+  - the cone, with the lid station in place;
+  - the rise to the lid, locking it on, and the lidded pot sliding out of the fork with its valve;
+  - the refit lane;
+  - the 160 mm case;
+  - the pot stand's nests.
+
+  The carry between them is checked as link clearance in `ur_reach_r.py`, above.
 
   | Pair | Closest |
   |---|---:|
@@ -302,25 +314,29 @@ vendor's page blocks automated reads.
 
 ### 5. Reactive powder
 
-- **Closing the pot:** the lid goes on at the cart's lid fork, locked by the same collar.
-  - Between the adapter and the fork, the pot travels 3.0 m (`out/ur_path.json`): a 12 mm drop, the 260 mm slide
-    out, 0.83 m up, 1.8 m out to the fork's side and round behind it, then 0.13 m in. At 0.25 m/s, a careful speed
-    for a carried pot, that is 12 s plus the corners: about 15–20 s. It hasn't been timed.
-  - The chamber is vented with argon first. Argon is 1.4 times as dense as air, so an upright pot carried
-    smoothly keeps a layer of it over the powder.
-  - In still gas, oxygen diffuses about 2.5–3 cm into argon in 15–20 s (D ≈ 0.2 cm²/s, depth ≈ √(2Dt)). The top of an
-    816 g pile sits 84 mm under the pot's rim. So the risk is in how much the carry's motion stirs the gas, and
-    that hasn't been measured (see "not done").
+- **Closing the pot:** the lid goes on at the lid station, right in front of the cone, locked by the same collar.
+  - Between the adapter and the lid, the pot travels 0.47 m (`out/ur_path.json`): a 12.5 mm drop, the 260 mm
+    slide out under the station, 180 mm up to the lid and 12.5 mm into its socket. At 0.1-0.25 m/s, careful speeds
+    for an open pot, that is 2-5 s plus the corners and the 45° turn that pulls it into the lid's O-ring: about
+    5-8 s from the cone's socket to the lid's. On the cart it was 3.0 m and 15-20 s. It hasn't been timed.
+  - The chamber is vented with argon first. Argon is 1.4 times as dense as air, so an upright pot moved smoothly
+    keeps a layer of it over the powder.
+  - In still gas, oxygen diffuses about 1.5-2 cm into argon in 5-8 s (D ≈ 0.2 cm²/s, depth ≈ √(2Dt)). The top of an
+    816 g pile sits 84 mm under the pot's rim. So the risk is in how much the motion stirs the gas, and that
+    hasn't been measured (see "Not done yet").
   - B′ has the same gap: its procedure fits a tri-clamp cap after sliding the pot out (`../procedure.md` §8).
-  - Powders that can take no air at all (fine Al, Mg, Ti or Zr) need a lid station at the machine's front, where
-    the lid goes on within seconds with argon flowing down from the cone. Measurement 23 below says where one
-    could go. Otherwise, use the glovebox route.
+  - For powders that can take no air at all (fine Al, Mg, Ti or Zr), an argon nozzle over the lane, between the
+    cone and the station, would keep the pot under flowing argon the whole way. It isn't designed. Otherwise, use
+    the glovebox route.
   - After the lid is on, purge the pot through the lid's check valve.
 - **Grounding:**
   - At the machine, the pot is bonded through metal: shoulder, collar, pins, adapter, KF clamp and cone. Keep the
     collar's bearing face bare or MoS₂-coated, because a PTFE washer there would insulate the pot. Check that pot
     to machine reads under 10 Ω.
-  - On the cart, the lid fork is bonded to the frame (BOM line T4), and the cart grounds at its parking spot.
+  - At the lid station, the lidded pot is bonded through the collar, the lid's pins and the bare lid to the fork.
+    The station and the pot stand are each bonded to the atomizer's bonding point (BOM line T4), and the arm's
+    pedestal to the building ground (measuring-sheet item F6). Nothing drives away, so there is no parking-spot
+    contact to trust.
   - By hand, use the clamp cable (BOM line R13) while emptying the pot.
 - **Temperature interlock:** the robot unlocks only when the pot's bottom reads below 60 °C, which is B′'s rule.
   - The sensors are two washer thermocouples on a spring bracket behind the pot, which stays on the machine (BOM
@@ -350,11 +366,133 @@ By hand, it is B′'s routine with a twist in place of the tri-clamp.
 - **To fit it,** push the pot up into the socket and turn the collar 45° to lock: counterclockwise as seen from
   above, so its front moves to your right.
 - **To take it off,** turn the collar back, which lowers the pot 6 mm, then lower it another 12.5 mm and slide it
-  toward you. Then put the lid on and turn its collar.
+  toward you. Then put the lid on and turn its collar: on the bench, or in the lid station, which works by hand
+  too (slide the pot out under it, lift it into the lid, turn the collar 45°, and slide the lidded pot out of the
+  fork).
 - B′'s lanyard and its clamp-on thermocouples stay for the hand version.
 - The robot version adds one thing to the cup: a 430 stainless set screw in the collar's OD, the locked
   sensor's target. Its sensors sit on brackets off the machine's frame and behind the pot, and on a chamber
   port.
+
+## Where the arm goes in CB 154
+
+In CB 154 the UR10e is bolted down beside the atomizer, with no mobile base. [`fixed_base_r.py`](fixed_base_r.py)
+compares eleven bases for one arm ([`out/fixed_base.md`](out/fixed_base.md)): floor pedestals in front of the cone,
+to its front left and front right at two distances, further out, to its left and right, a wall mount and an overhead
+mount, each at three heights. For each it solves the whole cup cycle (with `ur_reach_r.py`'s kinematics, link
+capsules and gravity torques). It also checks whether the arm reaches the other atomizer steps in byu-vcl's
+`notes/atomizer_automation.md`: the furnace lid's knob, closed and opening; the latch lever; the chamber door's knobs
+and edge; and the touchscreen. Last, it notes what the pedestal and parked arm stand in, and what the floor or
+structure carries. The positions of everything away from the cone are estimates (`params_r.ROOM`): from DAL
+PR 189's and byu-vcl PR 318's whole-machine models, `cb154-facility.md` and byu-vcl's pre-renovation floor plan.
+The measuring sheet's items 10–14 and F1–F7 replace them.
+
+![plan of the candidate bases round the atomizer](out/img/fixed_base_plan.png)
+
+**What a fixed arm changes in the cell:**
+- **The lid station is at the machine.** A lid station at floor height right in front of the cone doesn't work:
+  while the arm turns the collar, its wrist hangs about 75 mm above the floor and runs into the station. So the
+  station is raised. The lid's axis sits 260 mm in front of the cone's, over the end of the pot's slide, and the
+  fork's lower plate sits 140 mm above the KF face, 75 mm over the wrist. Its post stands 240 mm left of the lane,
+  clear of the wrist, on a 200 × 200 mm foot (drawing sheet 5).
+  1. The pot slides out under the lid and rises 180 mm into it.
+  2. The arm turns the collar to lock the lid on.
+  3. The lidded pot lifts 0.5 mm and slides 170 mm out of the fork.
+
+  The pot is open for about 5–8 s instead of 15–20 s.
+- **The pot stand** has two nests: the full pot goes into one, and the clean pot waits in the other.
+- **What goes with the cart:** the cart itself, its parking-spot ground contact, and the fork's spring gate, which
+  only held the pot while the cart moved.
+- **By hand first** is unchanged (section 6). The station works by hand too.
+
+**Recommendation: a floor pedestal 450 mm left of the cone's axis and 1.05 m in front of it, with the arm's base
+400 mm above the floor and the pot stand 750 mm further left.**
+- **The cup cycle, with margin** ([`out/ur_reach.md`](out/ur_reach.md)):
+  - all 195 poses solve, with no joint stepping more than 13° between poses;
+  - every link stays at least 53 mm from the machine, the lid station, the pot stand and the pedestal. The forearm
+    passes closest, over the station's fork, while the collar turns;
+  - the arm is at most 82 % stretched;
+  - the most static torque is 49 % of rated, at the shoulder (163 N·m); the elbow and wrist 1 reach 31 % and 36 %.
+- **The other steps:**
+  - it reaches the furnace lid's knob closed, 50° open and fully open, and both of the door's knobs and its edge
+    at 45° and 90°;
+  - it reaches the latch lever, but its wrist passes only 1.5 mm from the chamber's estimated face, so measure
+    that first;
+  - it can't reach the touchscreen, which is on the other side of the machine. Pressing its keys could also be
+    replaced by AMAZEMET's API, an open question in byu-vcl's notes.
+- **What it stands in:** the parked arm takes a 0.3 × 0.25 m corner of the space where someone stands to fit the
+  cup by hand: its front-left corner, furthest from the machine. It's clear of the door, the stack and the
+  touchscreen.
+- **Why this one:**
+
+  | Base | What decides it |
+  |---|---|
+  | At the cart's old spot (0.9 m out, centered) | The forearm passes through the lid station. |
+  | Further out, centered (1.25 m) | Too stretched: 99 % at the cone at the height that reaches the most, or 15 mm of clearance at 600 mm. |
+  | Left, right, wall and overhead mounts | They can't do the cup cycle. |
+  | The same spot on the right (450 mm right, 1.05 m out) | Nearly as good for the cup (46 mm, 89 % stretched). It reaches the touchscreen, but neither the furnace lid fully open nor the door. |
+
+  If the floor on the left isn't free, the right is the fallback.
+
+| Base | Cup cycle | Reach used | Furnace lid / latch / door / touchscreen | Stands in |
+|---|---|---:|---|---|
+| **Front left, 1.05 m out (recommended)** | solves, 53 mm clear | 82 % | 3/3, 1/1, 4/4, 0/5 | a corner of the cup-by-hand space |
+| Front right, 1.05 m out | solves, 46 mm | 89 % | 1/3, 1/1, 2/4, 5/5 | a corner of the cup-by-hand space |
+| Front left, 0.9 m out | solves, 56 mm | 92 % | 3/3, 1/1, 4/4, 0/5 | the door and the stack |
+| Front right, 0.9 m out | solves, 56 mm | 93 % | 1/3, 1/1, 2/4, 5/5 | the touchscreen |
+| Centered, 1.25 m out | solves, 15 mm | 90 % | 1/3, 1/1, 3/4, 1/5 | nothing |
+| Right of center, 1.2 m out | solves, 51 mm | 88 % | 0/3, 1/1, 2/4, 2/5 | nothing |
+| Centered, 0.9 m out (the cart's spot) | the forearm hits the station | | | the cup by hand, the lid and window |
+| Left, right, wall, overhead | can't do the cup cycle | | | |
+
+**What could overturn it** (the sheet's items):
+- **1 and 14, the lane and the station's space.** The station has to fit in front of the cone, over the lane. If
+  only about 160 mm is clear, see below. If the station can't go there, the lid goes on at a bench and the pot is
+  open longer.
+- **F1, the floor at the spot.** The pedestal needs 0.45 × 0.45 m of floor, the parked arm about 0.6 × 0.6 m, and
+  the pot stand 0.4 × 0.4 m further left. That floor may hold the vacuum pump's lines, the argon cylinders, a
+  walkway or the way out. The maker asks for 0.8–1.07 m round the machine to escape, and the pedestal stands about
+  0.7 m in front of it, to the side of the lane. If it's not free, use the right-hand spot.
+- **F7, 10 and 13, the other steps.** Where the lid knob, latch, door, chamber front and stack really are decides
+  which other steps the arm can reach. The latch, with 1.5 mm to spare, is the first to check.
+- **F4, the slab.** If anchors may not be drilled, the pedestal needs a ballast plate, a steel plate about 1 m
+  square and 400 kg, in place of anchors.
+- **F2 and F3, walls and ceiling.** A structural wall or column close on the left might carry a wall mount and free
+  the floor. Only a wall on the right was tried, and it failed on reach.
+- **2, the floor.** The pot clears it by 7.5 mm as it slides out.
+
+**Loads.** Static (gravity only, the arm with the 6.2 kg payload) is at most 174 N·m of overturning moment and 392
+N down. Size the pedestal and its anchors for what the arm does when it stops hard:
+- **UR's rule** for the mounting surface: ten times the base joint's torque (3,300 N·m) and five times the arm's
+  weight (1,633 N).
+- **UR's stand tables** ("Dimensioning the Stand") give the loads per arm. The UR10e's wasn't found online. The
+  nearest published one, the UR10 g-series, gives these emergency-stop loads: Mxy 1,690 N·m, Fz 2,240 N, Fxy
+  1,380 N, Mz 1,310 N·m.
+- **Envelope used here:** Mxy 1.7 kN·m, Fz 2.3 kN, Fxy 1.4 kN and Mz 3.3 kN·m. Apply the safety factor the
+  UR10e's table gives once it's in hand.
+- **Anchors:** on a 450 × 450 mm foot with four anchors on a 380 mm square, that is about 2.2 kN of tension and
+  3.1 kN of shear on each (most of the shear from UR's Mz rule).
+- **Stiffness:** a 200 × 200 × 6 mm steel tube 0.36 m tall, with the arm on top, has its first mode near 400 Hz,
+  far above the 45 Hz UR asks of a stand. How stiffly the slab holds the anchors matters more (F4).
+
+All of this is an estimate until the UR10e manual's table is in hand (BOM line T9 isn't priced, and no quote was
+asked).
+
+**If only about 160 mm is clear in front of the cone:**
+- **If the obstacle is the cooling-water hose loop,** tie it back and nothing changes.
+- **If it's low and fixed,** the arm takes a short path ([`out/ur_reach_short.md`](out/ur_reach_short.md),
+  [`out/img/ur10e_cycle_short.mp4`](out/img/ur10e_cycle_short.mp4)):
+  1. slide the pot out only 125 mm, enough to clear the adapter's pins (about 106 mm is the least);
+  2. lift it 115 mm in front of the cone;
+  3. carry it 135 mm forward under the station;
+  4. lift it into the lid.
+
+  This needs the obstacle under about 75 mm tall and at least 190 mm out from the axis. The wrist, low while it turns
+  the collar, is what limits the height: in the CAD it clears a 65 mm obstacle by 10 mm. The normal 260 mm slide
+  would run the pot into such an obstacle. At the recommended base the short path solves in 199 poses, with every
+  link 53 mm clear.
+- **If it's taller or closer,** the pot can't leave toward the front. It would have to drop and slide out sideways,
+  between the base rails (item 12), with the station moved to that side. That isn't designed.
 
 ## Bill of materials
 
@@ -364,7 +502,7 @@ machining is done in the lab's shop, as for B′, and isn't priced.
 | | Lines | Total |
 |---|---|---:|
 | **Manual now:** the adapter, pot, collar and lid; seals, pins, rings, check valve, grease and grounding; and B′'s alarms, test rig, fixture and lanyard (lines R14–R25, unchanged) | R1–R25 | **$1,640.57** |
-| **Robot later:** the pressure switch, the locked sensor, the two bottom thermocouples on the machine and the transmitter for the "cool" check, and the fork's bonding cable; the fingertips, fork and rest stand from shop stock | T1–T5 | **$767.14** |
+| **Robot later:** the pressure switch, the locked sensor, the two bottom thermocouples on the machine and the transmitter for the "cool" check, and bonding cables for the lid station and pot stand; the fingertips, lid station and pot stand from shop stock; the arm's pedestal (not priced) | T1–T5, T9 | **$814.58** |
 | **Optional:** a tool changer pair, only if the arm swaps tools; and a second 2F-85 (byu-vcl's cell has one) | T6–T8 | $6,484.00 |
 
 The largest lines are:
@@ -417,10 +555,13 @@ The largest lines are:
 
 ### Robot later
 
-1. **Tooling:**
+1. **Tooling and the cell:**
    - the fingertips for the 2F-85: PETG first, then 6061;
-   - the lid fork and the rest stand on the cart;
-   - the fork bonded to the cart's frame, and a ground contact at the cart's parking spot.
+   - the lid station at the machine and the pot stand beside the pedestal (drawing sheet 5): a PETG fit print of
+     the fork first, then 6061. Set the station's height from the KF face once sheet items 2 and 14 are measured;
+   - the arm's pedestal, anchored to the slab where "[Where the arm goes in CB 154](#where-the-arm-goes-in-cb-154)"
+     says (BOM line T9);
+   - bond the station and the stand to the atomizer (T4), and ground the pedestal.
 2. **Interlocks, into the UR's inputs:**
    - "vented", from the pressure switch (T1);
    - "locked", from the inductive sensor (T2);
@@ -433,16 +574,17 @@ The largest lines are:
    2. touch off upward in force mode, into the notches;
    3. close the gripper;
    4. twist, with a 9 N·m limit, following the helix down;
-   5. drop another 12.5 mm (18.5 mm below seated) and slide out;
-   6. lift and carry to the fork;
-   7. go into the fork and up into the lid;
-   8. lock the lid and let go. The lidded pot hangs in the fork by the lid's flange, keyed by the dowel, and a
-      spring gate across the slot keeps it there while the cart moves (the gate isn't drawn yet).
+   5. drop another 12.5 mm (18.5 mm below seated) and slide out 260 mm, under the lid station;
+   6. rise 180 mm to the lid, push up into its O-ring in force mode, and turn the collar 45° to lock it;
+   7. lift 0.5 mm and slide 170 mm out of the fork, toward the arm;
+   8. carry the lidded pot round the base to the pot stand's "full" nest, set it in, and let go.
 
-   Refit is the same path backward, with the clean pot from the rest stand.
+   Refit: take the clean pot from the other nest, carry it to the lane 170 mm in front of the station, lower it to
+   the slide height, slide it in under the station to the cone, rise, lock and let go. Between runs a person takes
+   the full pot away to empty it, puts the next lid in the station and a clean pot in the stand.
 4. **Find the pot every time.** The cone swings out with the cup, so once the cone is latched, the robot finds the
    collar with a force-mode touch-off or a fiducial on the adapter. How well the cone returns to the same place
-   is measurement 13.
+   is measurement 13 (sheet item 8).
 5. **Commission it in three steps:**
    1. run the cycle with the PETG pot;
    2. then with the steel pot, empty;
@@ -456,38 +598,39 @@ front of the cone, and the floor), then the rest in the order you meet them at t
 base needs (items F1-F7, which replace 24 and 25 below), and last the stock-cup items, marked optional.
 
 Items 1–14 are from the lab's records (the Dec 23 status comment on this issue). Items 15–28 are what this design
-and the robot add. "Now" is what the CAD assumes.
+and the robot add; with the arm fixed in CB 154, items 24 and 25 now cover its base instead of the cart. "Sheet" is
+the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 
-| # | What | Why | How | Now |
-|---|---|---|---|---|
-| 1 | The size stamped on the KF clamp, and its width | It must fit under the side port. The adapter keeps B′'s neck for it. | Read the stamp. Use calipers across the clamp at the hinge and at the wing nut. | B′'s check used McMaster's 26.4 mm clamp |
-| 2 | The centering ring's bore, and its O-ring | A 44 mm bore would leave a step inside the cone's 48.88. | Take the ring out at the next cup change. Use calipers on the bore and on the O-ring's section. | photo ~44 (low confidence); standard 49.4–50 |
-| 3 | The cone flange's OD at three angles | The KF clamp's fit. | Calipers at 0°, 60° and 120°. | 75.89 |
-| 4 | The stock cup's height, from the KF face to the bottom | The room under the cone. | Calipers or a tape, with the cup off the machine. | ~225 (the records); the folder's stock-cup model is 220 |
-| 5 | The glass: OD, wall, length and stamp | Only for repairing the stock cup. | Calipers; photograph the stamp. | 96–100 OD, 5–6 wall, ~110 long (`../repair.md`) |
-| 6 | The plates' seal grooves: ID, OD and depth | Only for the repair. | Calipers and a depth gauge. | `../repair.md` |
-| 7 | The tie rods: thread and bolt circle | Only for the repair. | A thread gauge; calipers across opposite rods. | — |
-| 8 | The valve: markings, bore and seat | Only for the repair. | Read the body; calipers. | DN65 butterfly (`../README.md`) |
-| 9 | The splash plate: its size, and which way it faces | Only for the repair. | Calipers; photograph it in place. | — |
-| 10 | The two "Splash Catching Plates" in the cabinet | Are they the cone shields? | Compare them with the training video. | — |
-| 11 | The stock cup's mass | Handling the old cup. | A bench scale. | ~6 kg |
-| 12 | The clear room in front of the cone, and where the hoses hang | The pot slides 260 mm forward, and the arm works in front of it. | Tape forward from the cone's axis, at 30, 120 and 210 mm under the KF face. Photograph the hoses with a scale. | B′'s M3 read ~160 mm clear from photos; the CAD has nothing out to y -260 |
-| 13 | Whether the cone face is level, and whether it comes back to the same place when latched | The robot needs ±2 mm and ±1°. | A level on a KF blank clamped to the face. A dial indicator on a magnetic base on the frame, touching the flange's OD and face, read over five swing-out-and-latch cycles. | assumed level, repeatable to ±2 mm |
-| 14 | Whether the spare blanks and clamps are KF-50 | The test blank (R16). | Read the stamps; calipers on the flange OD. | — |
-| 15 | Floor (or mat) to the KF face, at the cup's axis and 300 mm in front of it | At 18.5 mm below seated, the pot clears the floor by 7.5 mm while it slides out. | A tape from the floor to the face; a straightedge and feeler gauges for the floor's flatness in front. | 240 (photo 243.7) |
-| 16 | The couplings: their inner edge, their angle around the axis and their lowest point | The collar (r 55.5) clears them by 6.5 mm. | Calipers from the cone's neck to the couplings; photograph from below with a scale. | r 62–66, on the +x side, down to 70 under the face |
-| 17 | Where the ultrasonic tower and its cable are | The left side of the room. | Tape from the cone's axis; the height of the cable's lowest loop. | "left" only |
-| 18 | The chamber's front face and its underside, from the cone's axis | The elbow passes 87 mm under the chamber during the lift. | Tape horizontally (y) and vertically from the KF face. | y -120; 176 above the face (DAL PR 189's model) |
-| 19 | The blue cabinet's front and its underside | It is behind the pot. | Tape. | 165 back; 175 above the floor |
-| 20 | The base rails: their x positions, heights, and where their fronts end | The pot slides out between them. | Tape. | x -388 and +326; 110–175 above the floor; fronts at y -150 |
-| 21 | Which way the cone swings out, and its path | The Ø111 collar hangs 40–75 mm under the KF face, and must clear the frame as the cone swings. | Swing the cone slowly, with a Ø111 cardboard ring taped around the stock cup at that height. | — |
-| 22 | The side port's angle around the axis | The KF clamp's wing nut goes on the -x side, away from the couplings. | Photograph from below, with a protractor card on the flange. | — |
-| 23 | Free room on the machine's front for a lid station | Needed for alloys that can take no air. | Tape for a 150 × 150 mm space, 30–90 mm under the KF face, within 250 mm of the axis. | — |
-| 24 | The cart's parking area: about 0.8 × 0.6 m, with the arm's base 900 mm in front of the cone's axis | The reach study puts the cart's front edge 780 mm out. | Tape the floor, and note what's there. | assumed clear |
-| 25 | A ground point near the parking spot | The cart grounds there. | Find the nearest building ground, and meter to it. | — |
-| 26 | A free chamber port for the pressure switch | The "vented" interlock (T1). | Look for a spare 1/4 NPT or KF port on the chamber or its vent line. | — |
-| 27 | A mounting point behind the pot for the thermocouple bracket | The "cool" interlock (T3). | Tape from the axis to the frame members behind the pot, 190–210 mm under the KF face. | — |
-| 28 | A mounting point on the frame for the locked sensor's bracket | T2 has to face the collar's OD (r 55.5) at 45–75 mm under the KF face, 3 mm off it, and stay under 150 °C, so not on the adapter. | Tape from the axis to the nearest frame member at that height, on the -x side, away from the couplings. | — |
+| # | Sheet | What | Why | How | Now |
+|---|---|---|---|---|---|
+| 1 | 5 | The size stamped on the KF clamp, and its width | It must fit under the side port. The adapter keeps B′'s neck for it. | Read the stamp. Use calipers across the clamp at the hinge and at the wing nut. | B′'s check used McMaster's 26.4 mm clamp |
+| 2 | 7 | The centering ring's bore, and its O-ring | A 44 mm bore would leave a step inside the cone's 48.88. | Take the ring out at the next cup change. Use calipers on the bore and on the O-ring's section. | photo ~44 (low confidence); standard 49.4–50 |
+| 3 | 6 | The cone flange's OD at three angles | The KF clamp's fit. | Calipers at 0°, 60° and 120°. | 75.89 |
+| 4 | O1 | The stock cup's height, from the KF face to the bottom | The room under the cone. | Calipers or a tape, with the cup off the machine. | ~225 (the records); the folder's stock-cup model is 220 |
+| 5 | O2 | The glass: OD, wall, length and stamp | Only for repairing the stock cup. | Calipers; photograph the stamp. | 96–100 OD, 5–6 wall, ~110 long (`../repair.md`) |
+| 6 | O3 | The plates' seal grooves: ID, OD and depth | Only for the repair. | Calipers and a depth gauge. | `../repair.md` |
+| 7 | O4 | The tie rods: thread and bolt circle | Only for the repair. | A thread gauge; calipers across opposite rods. | — |
+| 8 | O5 | The valve: markings, bore and seat | Only for the repair. | Read the body; calipers. | DN65 butterfly (`../README.md`) |
+| 9 | O6 | The splash plate: its size, and which way it faces | Only for the repair. | Calipers; photograph it in place. | — |
+| 10 | O7 | The two "Splash Catching Plates" in the cabinet | Are they the cone shields? | Compare them with the training video. | — |
+| 11 | O8 | The stock cup's mass | Handling the old cup. | A bench scale. | ~6 kg |
+| 12 | 1 | The clear room in front of the cone, and where the hoses hang | The pot slides 260 mm forward, and the arm works in front of it. | Tape forward from the cone's axis, at 30, 120 and 210 mm under the KF face. Photograph the hoses with a scale. | ~160 mm clear from photos (B′'s M3); the design needs about 320 mm, or see the 160 mm case below |
+| 13 | 8 | Whether the cone face is level, and whether it comes back to the same place when latched | The robot needs ±2 mm and ±1°. | A level on a KF blank clamped to the face. A dial indicator on a magnetic base on the frame, touching the flange's OD and face, read over five swing-out-and-latch cycles. | assumed level, repeatable to ±2 mm |
+| 14 | 18 | Whether the spare blanks and clamps are KF-50 | The test blank (R16). | Read the stamps; calipers on the flange OD. | — |
+| 15 | 2 | Floor (or mat) to the KF face, at the cup's axis and 300 mm in front of it | At 18.5 mm below seated, the pot clears the floor by 7.5 mm while it slides out. | A tape from the floor to the face; a straightedge and feeler gauges for the floor's flatness in front. | 240 (photo 243.7) |
+| 16 | 3 | The couplings: their inner edge, their angle around the axis and their lowest point | The collar (r 55.5) clears them by 6.5 mm. | Calipers from the cone's neck to the couplings; photograph from below with a scale. | r 62–66, on the +x side, down to 70 under the face |
+| 17 | 13 | Where the ultrasonic tower and its cable are | The left side of the room. | Tape from the cone's axis; the height of the cable's lowest loop. | "left" only |
+| 18 | 10 | The chamber's front face and its underside, from the cone's axis | The lid station stands just in front of it, and the arm reaches over the station to the cone. | Tape horizontally (y) and vertically from the KF face. | y -120; underside 182 above the KF joint (estimates) |
+| 19 | 11 | The blue cabinet's front and its underside | It is behind the pot. | Tape. | 165 back; 175 above the floor |
+| 20 | 12 | The base rails: their x positions, heights, and where their fronts end | The pot slides out between them. | Tape. | x -388 and +326; 110–175 above the floor; fronts at y -150 |
+| 21 | 9 | Which way the cone swings out, and its path | The Ø111 collar hangs 40–75 mm under the KF face, and must clear the frame as the cone swings. | Swing the cone slowly, with a Ø111 cardboard ring taped around the stock cup at that height. | — |
+| 22 | 4 | The side port's angle around the axis | The KF clamp's wing nut goes on the -x side, away from the couplings. | Photograph from below, with a protractor card on the flange. | — |
+| 23 | 14 | Free room in front of the cone for the lid station | The station, with a lid in it, sits 120–210 mm above the KF face, 175–345 mm in front of the axis and 180 mm wide, on a post 240 mm left of the axis with a 200 × 200 mm foot. | Tape; look for anything on the chamber's front, the cone's latches and the floor there. | nothing there |
+| 24 | F1–F4, F7 | Room for the arm's pedestal, and the structure round the atomizer (replaces the cart's parking area) | The arm is bolted down; the study below puts its base about 1.05 m out and 450 mm to one side of the cone, and its pedestal, parked arm and pot stand need about 0.6 × 0.6 m plus 0.4 × 0.4 m of floor. | Tape the free floor at the spots in sheet sketch S3; the walls and ceiling near the atomizer; ask Facilities about the slab (work order R4939); and tape the lid knob, latch, door and touchscreen from Mark A. | assumed clear; `params_r.ROOM`'s estimates |
+| 25 | F5–F6 | Power and ground for the arm (replaces the cart's ground point) | The UR control box needs one single-phase outlet; the pedestal, the lid station and the pot stand must be grounded or bonded. | The nearest 120 V outlet and its circuit; meter from the nearest building ground to the atomizer's frame. | — |
+| 26 | 15 | A free chamber port for the pressure switch | The "vented" interlock (T1). | Look for a spare 1/4 NPT or KF port on the chamber or its vent line. | — |
+| 27 | 16 | A mounting point behind the pot for the thermocouple bracket | The "cool" interlock (T3). | Tape from the axis to the frame members behind the pot, 190–210 mm under the KF face. | — |
+| 28 | 17 | A mounting point on the frame for the locked sensor's bracket | T2 has to face the collar's OD (r 55.5) at 45–75 mm under the KF face, 3 mm off it, and stay under 150 °C, so not on the adapter. | Tape from the axis to the nearest frame member at that height, on the -x side, away from the couplings. | — |
 
 ## Not done yet
 
@@ -498,10 +641,14 @@ and the robot add. "Now" is what the CAD assumes.
 - **Pressure stress in the adapter's and lid's bodies has no FEA.** The adapter's thermal stress has (above). The
   hand calcs cover the pins, the collar's slots and lip, and the ring's groove. A quick estimate puts the bodies'
   pressure stresses at about 1–2 MPa at +1.2 bar (the socket wall in hoop, the lid's 14 mm top as a plate).
-- **The argon layer in the open pot:** how much air reaches the powder during the 15–20 s carry. Measuring it needs
-  an O₂ sensor in a pot on the bench.
-- **The lid station at the machine,** for alloys that can take no air, isn't designed. It needs measurement 23.
-- **The fork's spring gate,** which keeps the lidded pot in the fork while the cart moves, isn't drawn or priced.
-- **The real UR program:** this is a feasibility path, not a program, and nothing was run on the arm. The cart's
-  position and the chamber's front are estimates (measurements 18 and 24).
-- **Quotes:** none were requested, including a machining quote for the collar. Nothing was ordered.
+- **The argon layer in the open pot:** how much air reaches the powder in the 5-8 s between the cone and the lid.
+  Measuring it needs an O₂ sensor in a pot on the bench.
+- **An argon nozzle over the lane,** for alloys that can take no air, isn't designed.
+- **The pedestal and its anchors** aren't designed past the loads above, and the UR10e manual's own stand-load
+  table should be checked before anything is built.
+- **The arm's other steps** (furnace lid, latch, door, touchscreen) were checked for reach only: a tool pose at each,
+  from a few approach directions, with no forces and no gripper or tool designed for them.
+- **The real UR program:** this is a feasibility path, not a program, and nothing was run on the arm. The base's
+  spot, the room and every part of the machine away from the cone are estimates (sheet items 10–14 and F1–F7).
+- **Quotes:** none were requested, including a machining quote for the collar and a price for the pedestal.
+  Nothing was ordered.

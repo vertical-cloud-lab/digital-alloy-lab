@@ -273,7 +273,7 @@ def puck_and_liner():
 # ---------------------------------------------------------------------------------------------- the lid
 def lid_body():
     """The carrying lid, in the adapter's frame (it meets the pot where the adapter does): the same socket, gland,
-    pin band and pins, closed by a 14 mm top with a purge port, and a flange it hangs by in the lid fork."""
+    pin band and pins, closed by a 14 mm top with a purge port, and a flange it hangs by in the lid station's fork."""
     a, lid = R.AD, R.LID
     zf = a["z_floor"]
     zt = zf + lid["top_t"]

@@ -119,7 +119,7 @@ COL["h"] = COL["z_top"] - COL["z_bot"]                                  # 35.0
 
 # ---------------------------------------------------------------------------------------------- the lid
 LID = dict(top_t=14.0,            # socket floor (z -42, as the adapter's) to the lid's top (z -28)
-           flange_d=125.0, flange_t=6.0,   # hangs by this flange in the lid fork on the robot's cart
+           flange_d=125.0, flange_t=6.0,   # hangs by this flange in the lid station's fork, in front of the cone
            boss_d=16.0, boss_h=9.0,        # on the axis: the purge port, 1/8 NPT
            valve_d=20.0, valve_h=40.0,     # envelope of check valve R11 on the boss (check against the valve)
            # a notch in the flange's back edge (+y, over the 90 deg pin) that the fork's dowel sits in: 9.0 wide on a

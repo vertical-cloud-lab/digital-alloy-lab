@@ -256,7 +256,7 @@ MACHINE = [
      "the height of the cable's lowest loop above the floor.", "tape", blanks("left", "fwd / back", "cable low point"),
      "\"left\" only"),
     ("14", "Room for the lid station (S1, S2)", "A fixed stand will hold the lid in front of the cone, so the pot "
-     "is closed within seconds of leaving it. Its fork sits 120-210 mm above the KF face, 175-345 mm in front of the "
+     "is closed within seconds of leaving it. With a lid in it, it sits 120-210 mm above the KF face, 175-345 mm in front of the "
      "axis and 180 mm wide, on a post 240 mm left of the axis, down to a 200 × 200 mm foot. Is that space free? "
      "Anything on the chamber's front or the cone's latches near it?", "tape",
      blanks("free? / in the way", "foot: anchor or weight?"), "nothing there"),
