@@ -480,7 +480,13 @@ def anim(sub=3, size=(1600, 800), only=None, short=False):
         acts.append(add_scene(pl, M, ghost=True, cell=True, d=d))
         pass                                        # depth peeling crashes Mesa under Xvfb with two renderers
     pl.subplot(0, 0)
-    pl.camera_position = [(2700, -3300, 1900), (250, -700, 250), (0, 0, 1)]
+    pts = np.array([d["base_mm"], [0.0, 0.0, 0.0], d["stand_full"], d["stand_clean"],
+                    [0.0, R.LID_STATION["y"], R.LID_STATION["z"]]])
+    ctr = (pts.min(axis=0) + pts.max(axis=0)) / 2 + np.array([0.0, 0.0, 150.0])
+    span = float(np.max(pts.max(axis=0) - pts.min(axis=0)))
+    vdir = np.array([0.42, -0.78, 0.47])
+    vdir /= np.linalg.norm(vdir)
+    pl.camera_position = [tuple(ctr + (1.25 * span + 1300.0) * vdir), tuple(ctr), (0, 0, 1)]
     pl.camera.view_angle = 30
     fdir = Path("/tmp/render_r_frames")
     fdir.mkdir(parents=True, exist_ok=True)

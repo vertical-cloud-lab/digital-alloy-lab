@@ -1,0 +1,227 @@
+{
+ "candidate": "front_left_out",
+ "name": "Floor pedestal to the front left, further out",
+ "base_mm": [
+  -450.0,
+  -1050.0,
+  162.0
+ ],
+ "h_mm": 400.0,
+ "short_case": true,
+ "stand_full_mm": [
+  -1200.0,
+  -1135.0,
+  224.0
+ ],
+ "stand_clean_mm": [
+  -1200.0,
+  -965.0,
+  224.0
+ ],
+ "payload_kg": 6.179,
+ "frames": 199,
+ "all_solved": true,
+ "smooth": true,
+ "ik_max_err_mm": 0.0,
+ "max_joint_step_deg": 12.93,
+ "reach_shoulder_to_wrist_max_m": 0.968,
+ "reach_limit_m": 1.184,
+ "worst_clearance_mm": {
+  "base": {
+   "mm": 305.0,
+   "to": "floor",
+   "at": "tool in"
+  },
+  "shoulder": {
+   "mm": 416.8,
+   "to": "pot stand",
+   "at": "carry to the cone"
+  },
+  "upper arm": {
+   "mm": 121.9,
+   "to": "pedestal",
+   "at": "slide in"
+  },
+  "elbow": {
+   "mm": 294.3,
+   "to": "chamber (estimated)",
+   "at": "slide in"
+  },
+  "forearm": {
+   "mm": 53.4,
+   "to": "lid station fork",
+   "at": "unlock"
+  },
+  "wrist 1": {
+   "mm": 56.7,
+   "to": "lid station post",
+   "at": "rise"
+  },
+  "wrist 2": {
+   "mm": 56.7,
+   "to": "lid station post",
+   "at": "rise"
+  },
+  "wrist 3": {
+   "mm": 55.8,
+   "to": "lid station post",
+   "at": "rise"
+  }
+ },
+ "max_static_torque_Nm": [
+  0.0,
+  162.5,
+  47.1,
+  19.3,
+  0.0,
+  0.0
+ ],
+ "rated_torque_Nm": [
+  330,
+  330,
+  150,
+  54,
+  54,
+  54
+ ],
+ "torque_use_pct": [
+  0.0,
+  49.0,
+  31.0,
+  36.0,
+  0.0,
+  0.0
+ ],
+ "per_segment": {
+  "remove: tool in": {
+   "frames": 6,
+   "min_clear_mm": 84.8,
+   "tightest": "wrist 1 to lid in the station, with its valve"
+  },
+  "remove: tool up": {
+   "frames": 2,
+   "min_clear_mm": 81.2,
+   "tightest": "wrist 1 to lid in the station, with its valve"
+  },
+  "remove: close": {
+   "frames": 2,
+   "min_clear_mm": 81.2,
+   "tightest": "wrist 1 to lid in the station, with its valve"
+  },
+  "remove: unlock": {
+   "frames": 12,
+   "min_clear_mm": 53.4,
+   "tightest": "forearm to lid station fork"
+  },
+  "remove: drop": {
+   "frames": 5,
+   "min_clear_mm": 54.0,
+   "tightest": "forearm to lid station fork"
+  },
+  "remove: slide out": {
+   "frames": 5,
+   "min_clear_mm": 65.0,
+   "tightest": "wrist 2 to lid station foot"
+  },
+  "remove: rise in front of the cone": {
+   "frames": 5,
+   "min_clear_mm": 69.1,
+   "tightest": "wrist 1 to lid station fork"
+  },
+  "remove: forward under the lid": {
+   "frames": 5,
+   "min_clear_mm": 93.9,
+   "tightest": "wrist 3 to lid in the station, with its valve"
+  },
+  "remove: rise to the lid": {
+   "frames": 5,
+   "min_clear_mm": 114.4,
+   "tightest": "wrist 3 to lid station fork"
+  },
+  "remove: up into lid": {
+   "frames": 5,
+   "min_clear_mm": 108.7,
+   "tightest": "wrist 3 to lid station fork"
+  },
+  "remove: lock lid": {
+   "frames": 12,
+   "min_clear_mm": 106.3,
+   "tightest": "wrist 3 to lid station fork"
+  },
+  "remove: lidded out": {
+   "frames": 5,
+   "min_clear_mm": 128.4,
+   "tightest": "upper arm to pedestal"
+  },
+  "remove: carry to stand": {
+   "frames": 28,
+   "min_clear_mm": 86.8,
+   "tightest": "wrist 3 to lid station fork"
+  },
+  "remove: into the nest": {
+   "frames": 5,
+   "min_clear_mm": 71.7,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "remove: let go": {
+   "frames": 4,
+   "min_clear_mm": 69.5,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "remove: tool out": {
+   "frames": 6,
+   "min_clear_mm": 67.3,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "refit: tool in": {
+   "frames": 6,
+   "min_clear_mm": 67.3,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "refit: tool up": {
+   "frames": 2,
+   "min_clear_mm": 69.5,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "refit: close": {
+   "frames": 2,
+   "min_clear_mm": 71.7,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "refit: carry to the cone": {
+   "frames": 28,
+   "min_clear_mm": 87.2,
+   "tightest": "wrist 3 to pot stand"
+  },
+  "refit: down to the lane": {
+   "frames": 11,
+   "min_clear_mm": 75.0,
+   "tightest": "wrist 2 to floor"
+  },
+  "refit: slide in": {
+   "frames": 11,
+   "min_clear_mm": 55.8,
+   "tightest": "wrist 3 to lid station post"
+  },
+  "refit: rise": {
+   "frames": 5,
+   "min_clear_mm": 53.4,
+   "tightest": "forearm to lid station fork"
+  },
+  "refit: lock": {
+   "frames": 12,
+   "min_clear_mm": 60.8,
+   "tightest": "wrist 1 to lid in the station, with its valve"
+  },
+  "refit: let go": {
+   "frames": 4,
+   "min_clear_mm": 81.2,
+   "tightest": "wrist 1 to lid in the station, with its valve"
+  },
+  "refit: tool out": {
+   "frames": 6,
+   "min_clear_mm": 84.8,
+   "tightest": "wrist 1 to lid in the station, with its valve"
+  }
+ }
+}

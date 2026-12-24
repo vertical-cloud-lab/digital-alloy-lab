@@ -646,14 +646,20 @@ def main(keys=None):
                                       footprints=footprints(c)))
         print(f"   tasks: {sum(t['reachable'] for t in tr)}/{len(tr)}; blocks {blocks(c)} ({time.time() - t0:.0f} s)",
               flush=True)
+    if keys and (OUT / "fixed_base.json").exists():      # re-ran some: keep the others from the last full run
+        old = json.loads((OUT / "fixed_base.json").read_text())
+        new = {c["key"]: c for c in res["candidates"]}
+        order = [c0["key"] for c0 in CANDIDATES]
+        merged = {c["key"]: c for c in old["candidates"] if c["key"] in order}
+        merged.update(new)
+        res["candidates"] = [merged[k] for k in order if k in merged]
     for c in res["candidates"]:
         c["verdict"], c["why"] = judge(c)
     good = [c for c in res["candidates"] if c["verdict"] == "good"]
     pool = good or [c for c in res["candidates"] if c["verdict"] == "fair"]
     rec = None
-    if pool:
-        rec = max(pool, key=lambda c: (sum(t["reachable"] for t in c["tasks"]) - 4 * len(c["blocks"]),
-                                       c["cup"]["min_clear_mm"]))["key"]
+    if pool:   # the most of the four other steps (each counted as a whole), less one for each place it stands in
+        rec = max(pool, key=rec_key)["key"]
     res["recommended"] = rec
     OUT.mkdir(exist_ok=True)
     slim = json.loads(json.dumps(res, default=float))
@@ -671,6 +677,28 @@ ZONE_NAMES = {"cup_by_hand": "the cup by hand", "lid_and_window": "the lid and i
               "touchscreen": "the touchscreen", "door_and_stack": "the door and the stack"}
 TASK_GROUPS = [("lid", "Furnace lid (knob, opening it)"), ("latch", "Latch lever"),
                ("door", "Chamber door (knobs, opening it)"), ("touchscreen", "Touchscreen (center and edges)")]
+
+
+def step_score(c):
+    """The other steps as four, each the share of its poses reached (the touchscreen's five count as one step)."""
+    return sum(sum(t["reachable"] for t in c["tasks"] if t["task"] == g) /
+               max(1, sum(1 for t in c["tasks"] if t["task"] == g)) for g, _ in TASK_GROUPS)
+
+
+ROBUST = dict(clear_mm=25.0, reach_pct=90.0)   # the cup cycle with margin: what the recommendation asks first
+
+
+def robust(c):
+    cup = c["cup"]
+    return bool(cup.get("ok") and cup.get("smooth") and (cup.get("min_clear_mm") or -1) >= ROBUST["clear_mm"]
+                and (cup.get("reach_pct") or 999) <= ROBUST["reach_pct"])
+
+
+def rec_key(c):
+    """The cup cycle with margin first; then the other steps (four, each counted as a whole) less one for each place
+    a person works that the base stands in; then clearance up to 30 mm; then the least stretched."""
+    return (robust(c), round(step_score(c) - len(c["blocks"]), 2), min(c["cup"]["min_clear_mm"], 30.0),
+            -c["cup"]["reach_pct"])
 
 
 def judge(c):
@@ -707,7 +735,14 @@ def write_md(res, rec):
          "and refit (the clean pot from the 'clean' nest to the cone, slid in under the station, locked). Each was "
          "tried at three mounting heights; the table gives the best. Links are capsules round UR's DH skeleton; "
          "obstacles are boxes round the machine, the lid station (with a lid in it), the pot stand and the mount.",
-         "", "![plan](img/fixed_base_plan.png)", "",
+         "", "**How one is picked.** A candidate *works* when every pose of the cup cycle solves without a flip, every "
+         "link stays 10 mm clear and the arm is under 95 % stretched; at each height that works, the other steps are "
+         "tried too, and the height kept is the one with the arm under 93 % stretched that reaches the most. The "
+         f"recommendation asks first for the cup cycle with margin ({ROBUST['clear_mm']:.0f} mm of clearance, the arm "
+         f"at most {ROBUST['reach_pct']:.0f} % stretched), then for the most of the four other steps (each counted "
+         "as a whole: the touchscreen's five poses are one step), less one for each place a person works that its "
+         f"pedestal and parked arm stand in (more than {BLOCK_M2} m² of it), then clearance.", "",
+         "![plan](img/fixed_base_plan.png)", "",
          "| Candidate | Height (mm) | Cup cycle | Closest link | Most reach used (of 1.18 m) | Most torque (% of rated) | "
          "Other steps reached | Stands in | Static load on the mount | Verdict |",
          "|---|---:|---|---|---:|---:|---|---|---|---|"]
@@ -842,28 +877,34 @@ def plan_figure(res, rec=None, fn="fixed_base_plan.png"):
     for c in res["candidates"]:
         v = c.get("verdict", "fair")
         bx, by, _ = c["base_mm"]
-        lw = 2.6 if rec and c["key"] == rec else 1.2
-        for lab, (x0, y0, x1, y1) in c["footprints"]:
-            ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec=col[v], lw=lw * 0.6, ls="--", zorder=8))
-        ax.add_patch(Circle((bx, by), 95, fc=col[v], ec="k", lw=lw, alpha=0.85, zorder=9))
+        is_rec = bool(rec and c["key"] == rec)
+        lw = 2.6 if is_rec else 1.2
+        if v != "fails" or is_rec:          # footprints and nests only where the cup cycle works
+            for lab, (x0, y0, x1, y1) in c["footprints"]:
+                ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec=col[v], lw=lw * 0.6, ls="--",
+                                       zorder=8))
+        ax.add_patch(Circle((bx, by), 95, fc=col[v], ec="k", lw=lw, alpha=0.85 if v != "fails" else 0.5, zorder=9))
         lab = c["label"] if "label" in c else c["key"]
-        ax.text(bx, by - 150 if c["mount"] != "ceiling" else by + 140, lab, ha="center", va="center", fontsize=8.5,
+        up = c["mount"] == "ceiling" or c["key"] == "front_right_out"
+        ax.text(bx, by + 140 if up else by - 150, lab, ha="center", va="center", fontsize=8.5,
                 fontweight="bold" if rec and c["key"] == rec else "normal", color=col[v], zorder=10)
-        for nest in (c["stand_full"], c["stand_clean"]):
-            ax.add_patch(Circle(nest[:2], 46, fc="white", ec=col[v], lw=1.0, zorder=9))
+        if v != "fails" or is_rec:
+            for nest in (c["stand_full"], c["stand_clean"]):
+                ax.add_patch(Circle(nest[:2], 46, fc="white", ec=col[v], lw=1.0, zorder=9))
     ax.set_xlim(-1750, 1650)
     ax.set_ylim(-1650, 900)
     ax.set_xlabel("x (mm): to the operator's right")
     ax.set_ylabel("y (mm): into the machine")
     ax.grid(alpha=0.25)
     ax.set_title("Where the fixed UR10e could stand (seen from above; the operator at the bottom).\n"
-                 "Filled circles: the arm's base; dashed: its pedestal and parked arm, and its pot stand's two nests. "
-                 "Every position except the cone is an estimate.", fontsize=9.5)
+                 "Filled circles: the arm's base (bold: recommended); dashed, where the cup cycle works: its pedestal "
+                 "and parked arm, and its pot stand's two nests.\nEvery position except the cone is an estimate.",
+                 fontsize=9.5)
     from matplotlib.lines import Line2D
     ax.legend(handles=[Line2D([0], [0], marker="o", color="w", markerfacecolor=col[k], ms=11, label=l) for k, l in
                        (("good", "does the cup cycle and most other steps, stands in no one's way"),
                         ("fair", "works, with a catch (see the table)"), ("fails", "can't do the cup cycle"))],
-              loc="lower left", fontsize=8.5, framealpha=0.95)
+              loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=3, fontsize=8.5, framealpha=0.95)
     (OUT / "img").mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / "img" / fn, dpi=110, bbox_inches="tight")
     plt.close(fig)
@@ -872,8 +913,15 @@ def plan_figure(res, rec=None, fn="fixed_base_plan.png"):
 def report():
     """Rewrite fixed_base.md and the plan from out/fixed_base.json, without solving again."""
     res = json.loads((OUT / "fixed_base.json").read_text())
+    for c in res["candidates"]:
+        c["verdict"], c["why"] = judge(c)
+    good = [c for c in res["candidates"] if c["verdict"] == "good"]
+    pool = good or [c for c in res["candidates"] if c["verdict"] == "fair"]
+    res["recommended"] = max(pool, key=rec_key)["key"] if pool else None
+    (OUT / "fixed_base.json").write_text(json.dumps(res, indent=1))
     write_md(res, res["recommended"])
     plan_figure(res, res["recommended"])
+    print("recommended:", res["recommended"])
 
 
 if __name__ == "__main__":
