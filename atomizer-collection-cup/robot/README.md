@@ -288,7 +288,7 @@ vendor's page blocks automated reads.
   - The closest links come within 53 mm of the lid station's fork (the forearm, while the collar turns) and 56 mm
     of its post (the wrist, as it slides the clean pot in under the station and lifts it into the socket). The pot
     stand and the pedestal are farther off.
-- **The gripper and pot** clear everything in `cad_r.py`'s 125-state sweep ([`out/checks.md`](out/checks.md)).
+- **The gripper and pot** clear everything in `cad_r.py`'s 129-state sweep ([`out/checks.md`](out/checks.md)).
   The sweep covers:
   - the cone, with the lid station in place;
   - the rise to the lid, locking it on, and the lidded pot sliding out of the fork with its valve;
@@ -503,6 +503,8 @@ asked).
   the collar, is what limits the height: in the CAD and in the arm's model it clears a 65 mm obstacle by 10 mm. The
   normal 260 mm slide would run the pot into such an obstacle. At the recommended base the short path solves in 209
   poses. Apart from the wrist over the obstacle, every link stays at least 53 mm from everything.
+  The lid station's foot, 200 mm square beside the lane, would stand where such an obstacle lies, so it would need
+  to stand clear of it or the station to hang from the chamber's front or the frame. That isn't designed.
 - **If it's taller or closer,** the pot can't leave toward the front. It would have to drop and slide out sideways,
   between the base rails (item 12), with the station moved to that side. That isn't designed.
 

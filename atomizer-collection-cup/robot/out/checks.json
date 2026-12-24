@@ -1613,6 +1613,54 @@
    "hits": []
   },
   {
+   "at": "160 mm case",
+   "step": "short refit: in under the station",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -430.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short refit: in under the station",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -387.5,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short refit: in under the station",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -345.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short refit: in under the station",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -302.5,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
    "at": "pot stand",
    "step": "full pot: into its nest",
    "twist_deg": 45.0,
@@ -1750,7 +1798,7 @@
   ]
  },
  "sweep_summary": {
-  "states": 125,
+  "states": 129,
   "states_with_hits": 0,
   "pairs": []
  },
@@ -1788,5 +1836,5 @@
    "drop_used": 18.5
   }
  },
- "runtime_s": 1057.7
+ "runtime_s": 1480.4
 }
