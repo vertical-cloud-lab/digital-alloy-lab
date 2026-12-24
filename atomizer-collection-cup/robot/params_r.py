@@ -190,7 +190,7 @@ LID_STATION = dict(
                                      # floor (a guess, e.g. the hose loop on the floor; item 1 measures it)
 )
 LID_TOP_Z = AD["z_floor"] + LID["top_t"] + LID["boss_h"] + LID["valve_h"]   # +21: the check valve's top
-POT_STAND = dict(          # two nests (rest_stand()) on one plate, 170 mm apart, bonded to the pedestal
+POT_STAND = dict(          # two nests on one plate, 170 mm apart, bonded to the atomizer's bonding point
     pitch=170.0, plate=(400.0, 220.0, 12.0),
 )
 

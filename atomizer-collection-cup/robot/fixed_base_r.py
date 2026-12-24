@@ -104,7 +104,9 @@ def cup_path(cand, n=6, short=False):
     rise 115 mm in front of the cone, then go forward, for when only ~160 mm is clear); rise into the lid; lock it;
     slide the lidded pot out of the station toward the arm; carry it on an arc round the base to the stand's 'full'
     nest; set it in; let go. Refit: take the clean pot from the 'clean' nest, carry it to the lane in front of the
-    station, lower it to the slide height, slide it in under the station to the cone, rise and lock; let go."""
+    station, lower it to the slide height, slide it in under the station to the cone, rise and lock; let go
+    (short=True: come in under the station at the short path's height, then down in front of the cone and slide in
+    125 mm)."""
     import cad_r as C
     f, c = R.FINGERTIP, R.COL
     tw = c["twist_deg"]
@@ -177,8 +179,15 @@ def cup_path(cand, n=6, short=False):
     line("carry to the cone", tuple(sc), (sc[0], sc[1], zc), n, psi_c, 0.0, False)
     for pos, psi in arc(bxy, (sc[0], sc[1], zc), (0.0, y_in, zc), psi_c, 0.0, 4 * n):
         add("carry to the cone", pos, psi, 0.0, -22.5, 0, 0, f["closed_gap"], False)
-    line("down to the lane", (0, y_in, zc), (0, y_in, -R.DROP), 2 * n, 0, 0.0, False)
-    line("slide in", (0, y_in, -R.DROP), (0, 0, -R.DROP), 2 * n, 0, 0.0, False)
+    if not short:
+        line("down to the lane", (0, y_in, zc), (0, y_in, -R.DROP), 2 * n, 0, 0.0, False)
+        line("slide in", (0, y_in, -R.DROP), (0, 0, -R.DROP), 2 * n, 0, 0.0, False)
+    else:                       # over the low obstacle: in under the station high, down in front of the cone
+        ys, zr = ls["short_slide"], -R.DROP + ls["short_rise"]
+        line("down to the lane", (0, y_in, zc), (0, y_in, zr), 2 * n, 0, 0.0, False)
+        line("in under the station", (0, y_in, zr), (0, ys, zr), 2 * n, 0, 0.0, False)
+        line("down in front of the cone", (0, ys, zr), (0, ys, -R.DROP), n, 0, 0.0, False)
+        line("slide in", (0, ys, -R.DROP), (0, 0, -R.DROP), n, 0, 0.0, False)
     line("rise", (0, 0, -R.DROP), (0, 0, z0), n, 0, 0.0, False)
     for phi in np.linspace(0, tw, 2 * n + 1)[1:]:
         add("lock", (0, 0, C.pot_dz(float(phi))), 0, phi, phi - 22.5, 0, 0, f["closed_gap"], False)
@@ -316,9 +325,10 @@ def stand_nests(cand):
                 center=(cx, cy))
 
 
-def cell_boxes(cand, lid_in_station=False):
+def cell_boxes(cand, lid_in_station=False, obstacle=False):
     """Obstacles (m) for a candidate: the machine near the cone (ur_reach_r's, without the cart and its fork), the
-    rest of the atomizer (params_r.ROOM, estimates), the lid station, the pot stand and the candidate's own mount."""
+    rest of the atomizer (params_r.ROOM, estimates), the lid station, the pot stand and the candidate's own mount;
+    with obstacle=True, also the 160 mm case's low obstacle in front of the cone (cad_r.obstacle())."""
     m = R.MACHINE
     rm = R.ROOM
     b = {
@@ -357,6 +367,9 @@ def cell_boxes(cand, lid_in_station=False):
                              (px + ls["post"][0] / 2, yl + ls["post"][1] / 2, zt - R.LID["flange_t"] - R.FORK["plate_t"]))
     b["lid station foot"] = ((px - ls["foot"][0] / 2, yl - ls["foot"][1] / 2, ZF),
                              (px + ls["foot"][0] / 2, yl + ls["foot"][1] / 2, ZF + ls["foot"][2]))
+    if obstacle:
+        oy, oh = ls["short_obstacle"]
+        b["low obstacle (160 mm case)"] = ((-300, -700, ZF), (300, oy, ZF + oh))
     # the pot stand: a plate under the two nests on a bracket (as a box under the plate)
     st = stand_nests(cand)
     cx, cy = st["center"]

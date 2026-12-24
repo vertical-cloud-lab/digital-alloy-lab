@@ -30,6 +30,10 @@ import params_r as R  # noqa: E402
 
 IMG = HERE / "out" / "img"
 CACHE = Path("/tmp/render_r_cache_fixed")
+CAM_DIR = (0.50, -0.76, 0.42)     # the whole-cell view: from the operator's right front, looking down
+CAM_PAD = 300.0                   # mm round the base, the cone, the stand and the station
+CAM_TOP = 900.0                   # mm above the KF joint: the arm's elbow at its highest
+CAM_ZOOM = 1.45
 STEEL = (0.74, 0.77, 0.82)
 BRONZE = (0.86, 0.60, 0.28)
 FKM = (0.12, 0.12, 0.12)
@@ -434,7 +438,15 @@ SEG_TEXT = {"tool in": "tool in, open and 4.5 mm low", "tool up": "ribs up into 
             "let go": "open and drop the ribs", "tool out": "tool out",
             "carry to the cone": "the clean pot to the lane in front of the station",
             "down to the lane": "down to the slide height", "slide in": "slide in under the station to the cone",
-            "rise": "rise: spigot into the socket", "lock": "turn the collar 45°: locked on the machine"}
+            "rise": "rise: spigot into the socket", "lock": "turn the collar 45°: locked on the machine",
+            "in under the station": "in under the station, over the low obstacle (160 mm case)",
+            "down in front of the cone": "down in front of the cone (160 mm case)"}
+SEG_TEXT_SHORT = {"down to the lane": "down to the short path's height, over the low obstacle",
+                  "slide in": "slide in 125 mm to the cone", "slide out": "slide out 125 mm, as far as the obstacle"}
+
+
+def seg_text(seg, short=False):
+    return (SEG_TEXT_SHORT.get(seg) if short else None) or SEG_TEXT.get(seg, seg)
 
 
 def timeline(sub=3, short=False):
@@ -478,17 +490,24 @@ def anim(sub=3, size=(1600, 800), only=None, short=False):
         pl.subplot(0, j)
         pl.set_background("white")
         acts.append(add_scene(pl, M, ghost=True, cell=True, d=d))
+        if short:                                   # the 160 mm case's low obstacle (cad_r.obstacle())
+            oy, oh = R.LID_STATION["short_obstacle"]
+            pl.add_mesh(pv.Box((-300, 300, -700, oy, P.Z_FLOOR, P.Z_FLOOR + oh)), color=(0.80, 0.30, 0.30),
+                        opacity=0.55)
         pass                                        # depth peeling crashes Mesa under Xvfb with two renderers
     pl.subplot(0, 0)
     pts = np.array([d["base_mm"], [0.0, 0.0, 0.0], d["stand_full"], d["stand_clean"],
                     [0.0, R.LID_STATION["y"], R.LID_STATION["z"]]])
-    ctr = (pts.min(axis=0) + pts.max(axis=0)) / 2 + np.array([0.0, 0.0, 150.0])
-    span = float(np.max(pts.max(axis=0) - pts.min(axis=0)))
-    vdir = np.array([0.42, -0.78, 0.47])
+    lo, hi = pts.min(axis=0), pts.max(axis=0)
+    bounds = (lo[0] - CAM_PAD, hi[0] + CAM_PAD, lo[1] - CAM_PAD, hi[1] + CAM_PAD, P.Z_FLOOR, CAM_TOP)
+    ctr = np.array([(bounds[0] + bounds[1]) / 2, (bounds[2] + bounds[3]) / 2, (bounds[4] + bounds[5]) / 2])
+    vdir = np.array(CAM_DIR, dtype=float)
     vdir /= np.linalg.norm(vdir)
-    pl.camera_position = [tuple(ctr + (1.25 * span + 1300.0) * vdir), tuple(ctr), (0, 0, 1)]
+    pl.camera_position = [tuple(ctr + 4000.0 * vdir), tuple(ctr), (0, 0, 1)]
     pl.camera.view_angle = 30
-    fdir = Path("/tmp/render_r_frames")
+    pl.reset_camera(bounds=bounds)                  # fits the bounds' sphere, which leaves a margin
+    pl.camera.zoom(CAM_ZOOM)
+    fdir = Path(f"/tmp/render_r_frames{'_short' if short else ''}")
     fdir.mkdir(parents=True, exist_ok=True)
     for f_ in fdir.glob("*.png"):
         f_.unlink()
@@ -516,7 +535,7 @@ def anim(sub=3, size=(1600, 800), only=None, short=False):
             pl.add_mesh(links, color=UR_LINK, name="links", smooth_shading=True, opacity=0.9 if j == 0 else 0.45)
             pl.add_mesh(joints, color=UR_JOINT, name="joints", smooth_shading=True, opacity=0.9 if j == 0 else 0.45)
         pl.subplot(0, 0)
-        pl.add_text(f"{phase.upper()}: {SEG_TEXT.get(fr['seg'], fr['seg'])}", font_size=12, color="k", name="cap")
+        pl.add_text(f"{phase.upper()}: {seg_text(fr['seg'], short)}", font_size=12, color="k", name="cap")
         pl.add_text("the full pot waits in the stand; a person takes it away and loads the next lid" if phase == "refit"
                     else "a clean pot waits in the stand's other nest", position="lower_left", font_size=9,
                     color="dimgray", name="cap2")
@@ -540,11 +559,15 @@ def encode(fdir, fps=24, tag=""):
     subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(fdir / "f%04d.png"),
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-movflags", "+faststart", str(mp4)],
                    check=True)
-    vf = ("fps=8,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=80[p];"
-          "[b][p]paletteuse=dither=bayer:bayer_scale=3")     # under 5 MB, so GitHub shows it inline
-    subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(fdir / "f%04d.png"),
-                    "-vf", vf, str(gif)], check=True)
-    print("wrote", mp4, mp4.stat().st_size // 1024, "kB;", gif, gif.stat().st_size // 1024, "kB")
+    for g_fps, width, colors in ((8, 800, 80), (7, 800, 64), (6, 760, 64), (6, 700, 48)):
+        vf = (f"fps={g_fps},scale={width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors={colors}[p];"
+              "[b][p]paletteuse=dither=bayer:bayer_scale=3")
+        subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(fdir / "f%04d.png"),
+                        "-vf", vf, str(gif)], check=True)
+        if gif.stat().st_size < 4.9e6:              # under 5 MB, so GitHub shows it inline
+            break
+    print("wrote", mp4, mp4.stat().st_size // 1024, "kB;", gif, gif.stat().st_size // 1024, "kB",
+          f"({g_fps} fps, {width} px, {colors} colors)")
 
 
 def grid(fdir, picks, tag=""):
@@ -579,10 +602,11 @@ def main(argv):
                 ("refit", "slide in"), ("refit", "lock")]
         if short:
             want[1] = ("remove", "rise in front of the cone")
+            want[4] = ("refit", "in under the station")
         picks = []
         for ph_, w in want:
             idx = [i for i, (ph, fr, _) in enumerate(seq) if ph == ph_ and fr["seg"] == w]
-            picks.append((idx[len(idx) // 2], f"{ph_.upper()}: {SEG_TEXT[w]}"))
+            picks.append((idx[len(idx) // 2], f"{ph_.upper()}: {seg_text(w, short)}"))
         grid(fdir, picks, tag=tag)
     if what == "test":
         anim(only=[0, 60, 120, 170, 250, 330, 420])

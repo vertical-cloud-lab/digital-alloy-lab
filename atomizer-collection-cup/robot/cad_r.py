@@ -598,9 +598,11 @@ def refit_lane_states():
 
 def short_states():
     """The 160 mm case: slide out only short_slide, rise short_rise in front of the cone, go forward under the
-    station, then rise to the lid."""
+    station, then rise to the lid. Refit comes in at the same height: down in front of the station only to z1 (the
+    refit lane's states above it), in under the station to y1, then this path's rise and slide backwards."""
     ls = R.LID_STATION
     y1, z1 = ls["short_slide"], -R.DROP + ls["short_rise"]
+    y0 = ls["y"] - ls["approach"]
     st = [dict(step="short: slide out", twist=0.0, dz=-R.DROP, dy=float(y), tool=closed_tool())
           for y in np.linspace(0.0, y1, 6)[1:]]
     st += [dict(step="short: rise", twist=0.0, dz=float(z), dy=y1, tool=closed_tool())
@@ -609,6 +611,8 @@ def short_states():
            for y in np.linspace(y1, ls["y"], 5)[1:]]
     st += [dict(step="short: rise to the lid", twist=0.0, dz=float(z), dy=ls["y"], tool=closed_tool())
            for z in np.linspace(z1, ls["z"] - R.DROP, 4)[1:]]
+    st += [dict(step="short refit: in under the station", twist=0.0, dz=z1, dy=float(y), tool=closed_tool())
+           for y in np.linspace(y0, ls["y"], 5)[:-1]]
     return st
 
 
@@ -891,7 +895,8 @@ def write_md(res):
           f"clean pot comes down {ls['approach']:.0f} mm in front of the station and slides in under it; from y = "
           f"{ls['y']:.0f} on, refit is the cone's states backwards. **160 mm case:** slide out "
           f"{-ls['short_slide']:.0f} mm, rise {ls['short_rise']:.0f} mm, go forward under the station, rise to the "
-          f"lid, against a low obstacle from y = {sc['obstacle']['near_edge_y']:.0f} forward, "
+          "lid; refit comes in under the station at that height, drops in front of the cone and slides in; all "
+          f"against a low obstacle from y = {sc['obstacle']['near_edge_y']:.0f} forward, "
           f"{sc['obstacle']['height_over_floor']:.0f} mm tall (a guess until measuring-sheet item 1 is taken). "
           "**Pot stand:** the full lidded pot goes down into one nest, the clean pot comes up out of the other.", "",
           f"In the 160 mm case the closest the pot, collar or tool comes to the obstacle is "

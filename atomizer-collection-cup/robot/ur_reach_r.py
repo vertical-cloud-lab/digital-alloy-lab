@@ -165,7 +165,7 @@ def main(short=False):
     c = F.make(next(c for c in F.CANDIDATES if c["key"] == key), cr["h_mm"])
     hc = json.loads((OUT / "handcalcs_r.json").read_text())
     frames = F.cup_path(c, short=short)
-    bx, own = F.cell_boxes(c, lid_in_station=True)
+    bx, own = F.cell_boxes(c, lid_in_station=True, obstacle=short)
     (ok, smooth, _), sol, steps = F.solve(c, frames, bx, own)
     BASE_T = F.base_T(c)
     rows, worst_cl, tau_max, reach_max = [], {}, [0.0] * 6, 0.0
@@ -233,7 +233,10 @@ def write_md(res, tag=""):
          "## Smallest clearance of each link along the cycle", "",
          "Links are capsules round UR's DH skeleton with the drawing's offsets; obstacles are boxes round the machine "
          "(the parts near the cone from the CAD, the rest from `params_r.ROOM`'s estimates), the lid station with a "
-         "lid in it, the pot stand, the pedestal, and the pot itself. The gripper and pot are in `cad_r.py`'s sweeps.",
+         "lid in it, the pot stand, the pedestal, and the pot itself" + (
+             f" (here also the 160 mm case's low obstacle, {R.LID_STATION['short_obstacle'][1]:.0f} mm tall from "
+             f"y = {R.LID_STATION['short_obstacle'][0]:.0f} forward)" if res["short_case"] else "") +
+         ". The gripper and pot are in `cad_r.py`'s sweeps.",
          "", "| Link | Clearance (mm) | To | During |", "|---|---:|---|---|"]
     for k, v in res["worst_clearance_mm"].items():
         L.append(f"| {k} | {v['mm']} | {v['to']} | {v['at']} |")

@@ -286,7 +286,8 @@ vendor's page blocks automated reads.
   - The arm is at most 82 % stretched: 0.968 m from shoulder to wrist of the 1.184 m available.
   - The static joint torques are at most 49 % of rated: shoulder 163 N·m, elbow 47 N·m, wrist 1 19 N·m.
   - The closest links come within 53 mm of the lid station's fork (the forearm, while the collar turns) and 56 mm
-    of its post (the wrist, as the pot rises to the lid). The pot stand and the pedestal are farther off.
+    of its post (the wrist, as it slides the clean pot in under the station and lifts it into the socket). The pot
+    stand and the pedestal are farther off.
 - **The gripper and pot** clear everything in `cad_r.py`'s 125-state sweep ([`out/checks.md`](out/checks.md)).
   The sweep covers:
   - the cone, with the lid station in place;
@@ -304,11 +305,15 @@ vendor's page blocks automated reads.
   | pot to floor while it slides out | 7.5 mm |
   | tool to couplings | 6.1 mm |
 - **Payload,** with a 2F-85, a tool changer and a camera:
-  - 5.4 kg with an 816 g charge, and 6.2 kg with 1.6 kg. The center of mass is about 200 mm out from the flange.
+  - 5.4 kg with the design's 816 g charge, and 6.2 kg with a heavy 1.6 kg one. From the lid station to the pot
+    stand the lid adds 0.5–0.6 kg. The center of mass is about 200 mm out from the flange.
   - The UR10e carries 12.5 kg if it was built from 2021, and 10 kg before that. UR rates the 12.5 kg arm at full
     offset; for a 10 kg arm, check the manual's payload-offset chart.
-  - That puts 10.5–12.4 N·m on the flange, against 54 N·m for the wrist joints.
-  - The pot and fingertips weigh 3.9–4.7 kg, against the 2F-85's 5 kg form-fit rating.
+  - That puts 10.5–12.4 N·m on the flange (about 13.6 N·m with the lid on), against 54 N·m for the wrist joints.
+  - The pot and fingertips weigh 3.9–4.7 kg, against the 2F-85's 5 kg form-fit rating. **With the lid on** they
+    weigh 4.5 kg with the design charge but 5.3 kg with 1.6 kg, 0.3 kg over the rating. Charges up to about 1.3 kg
+    stay within it. For heavier ones, lighten the fingertips and the lid, or use a gripper rated for more. Neither
+    is designed yet.
 
 ![six frames of the cycle](out/img/path_grid.png)
 
@@ -384,8 +389,9 @@ capsules and gravity torques). It also checks whether the arm reaches the other 
 `notes/atomizer_automation.md`: the furnace lid's knob, closed and opening; the latch lever; the chamber door's knobs
 and edge; and the touchscreen. Last, it notes what the pedestal and parked arm stand in, and what the floor or
 structure carries. The positions of everything away from the cone are estimates (`params_r.ROOM`): from DAL
-PR 189's and byu-vcl PR 318's whole-machine models, `cb154-facility.md` and byu-vcl's pre-renovation floor plan.
-The measuring sheet's items 10–14 and F1–F7 replace them.
+PR 189's and byu-vcl PR 318's whole-machine models, [`cb154-facility.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/desktop-lpbf-fast-track/desktop-lpbf/fast-track/day0/cb154-facility.md) (on this repo's
+`claude/desktop-lpbf-fast-track` branch) and byu-vcl's pre-renovation floor plan.
+The measuring sheet's items 10–13 and F1–F7 replace them.
 
 ![plan of the candidate bases round the atomizer](out/img/fixed_base_plan.png)
 
@@ -428,11 +434,14 @@ The measuring sheet's items 10–14 and F1–F7 replace them.
   | Base | What decides it |
   |---|---|
   | At the cart's old spot (0.9 m out, centered) | The forearm passes through the lid station. |
-  | Further out, centered (1.25 m) | Too stretched: 99 % at the cone at the height that reaches the most, or 15 mm of clearance at 600 mm. |
+  | Further out, centered (1.25 m) | The forearm passes only 15–18 mm over the station's fork with the base 400 or 600 mm up. At 800 mm it clears by 32 mm, but the arm is 99 % stretched. |
   | Left, right, wall and overhead mounts | They can't do the cup cycle. From the left the collar is out of reach. On the right and on the wall the arm is fully stretched and runs into the pot it carries or the pot stand. Overhead, from 1.7 m up (head room), the pot near the floor is out of reach. |
-  | The same spot on the right (450 mm right, 1.05 m out) | Nearly as good for the cup, with the base 600 mm up (46 mm, 89 % stretched). It reaches the touchscreen, but neither the furnace lid fully open nor the door. |
+  | The same spot on the right (450 mm right, 1.05 m out) | Nearly as good for the cup, with the base 600 mm up (46 mm, 89 % stretched). It reaches the touchscreen and the door's knobs, but not the furnace lid's knob once the lid is open, nor the door's edge. |
 
-  If the floor on the left isn't free, the right is the fallback.
+  If the floor on the left isn't free, use the right. Two spots there work, on about the same floor: the mirror
+  image (450 mm right, 1.05 m out), which reaches the touchscreen, or 350 mm right and 1.2 m out, which stands in
+  nothing but reaches less (none of the furnace lid, two of the door's four poses, two of the touchscreen's five).
+  The study's ranking puts the second a little ahead; the sheet's sketch S3 marks the first.
 
 | Base | Cup cycle | Reach used | Furnace lid / latch / door / touchscreen | Stands in |
 |---|---|---:|---|---|
@@ -461,8 +470,8 @@ The measuring sheet's items 10–14 and F1–F7 replace them.
   the floor. Only a wall on the right was tried, and it failed on reach.
 - **2, the floor.** The pot clears it by 7.5 mm as it slides out.
 
-**Loads.** Static (gravity only, the arm with the 6.2 kg payload) is at most 174 N·m of overturning moment and 392
-N down. Size the pedestal and its anchors for what the arm does when it stops hard:
+**Loads.** Static (gravity only, the arm carrying the lidded pot with a 1.6 kg charge, 6.7 kg) is at most 174 N·m
+of overturning moment and 392 N down. Size the pedestal and its anchors for what the arm does when it stops hard:
 - **UR's rule** for the mounting surface: ten times the base joint's torque (3,300 N·m) and five times the arm's
   weight (1,633 N).
 - **UR's stand tables** ("Dimensioning the Stand") give the loads per arm. The UR10e's wasn't found online. The
@@ -487,10 +496,13 @@ asked).
   3. carry it 135 mm forward under the station;
   4. lift it into the lid.
 
-  This needs the obstacle under about 75 mm tall and at least 190 mm out from the axis. The wrist, low while it turns
-  the collar, is what limits the height: in the CAD it clears a 65 mm obstacle by 10 mm. The normal 260 mm slide
-  would run the pot into such an obstacle. At the recommended base the short path solves in 199 poses, with every
-  link 53 mm clear.
+  Refit is the same path backwards: the clean pot comes in under the station at that height, drops 115 mm in front
+  of the cone and slides 125 mm in.
+
+  This needs the obstacle under about 65 mm tall and at least 190 mm out from the axis. The wrist, low while it turns
+  the collar, is what limits the height: in the CAD and in the arm's model it clears a 65 mm obstacle by 10 mm. The
+  normal 260 mm slide would run the pot into such an obstacle. At the recommended base the short path solves in 209
+  poses. Apart from the wrist over the obstacle, every link stays at least 53 mm from everything.
 - **If it's taller or closer,** the pot can't leave toward the front. It would have to drop and slide out sideways,
   between the base rails (item 12), with the station moved to that side. That isn't designed.
 
@@ -620,7 +632,7 @@ the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 | 15 | 2 | Floor (or mat) to the KF face, at the cup's axis and 300 mm in front of it | At 18.5 mm below seated, the pot clears the floor by 7.5 mm while it slides out. | A tape from the floor to the face; a straightedge and feeler gauges for the floor's flatness in front. | 240 (photo 243.7) |
 | 16 | 3 | The couplings: their inner edge, their angle around the axis and their lowest point | The collar (r 55.5) clears them by 6.5 mm. | Calipers from the cone's neck to the couplings; photograph from below with a scale. | r 62–66, on the +x side, down to 70 under the face |
 | 17 | 13 | Where the ultrasonic tower and its cable are | The left side of the room. | Tape from the cone's axis; the height of the cable's lowest loop. | "left" only |
-| 18 | 10 | The chamber's front face and its underside, from the cone's axis | The lid station stands just in front of it, and the arm reaches over the station to the cone. | Tape horizontally (y) and vertically from the KF face. | y -120; underside 182 above the KF joint (estimates) |
+| 18 | 10 | The chamber's front face and its underside, from the cone's axis | The lid station stands just in front of it, and the arm reaches over the station to the cone. | Tape horizontally (y) and vertically from the KF face. | y -120; underside 176 above the KF joint in the cup's CAD, 182 in the arm study (estimates) |
 | 19 | 11 | The blue cabinet's front and its underside | It is behind the pot. | Tape. | 165 back; 175 above the floor |
 | 20 | 12 | The base rails: their x positions, heights, and where their fronts end | The pot slides out between them. | Tape. | x -388 and +326; 110–175 above the floor; fronts at y -150 |
 | 21 | 9 | Which way the cone swings out, and its path | The Ø111 collar hangs 40–75 mm under the KF face, and must clear the frame as the cone swings. | Swing the cone slowly, with a Ø111 cardboard ring taped around the stock cup at that height. | — |
@@ -644,11 +656,14 @@ the item's number on the measuring sheet, and "Now" is what the CAD assumes.
 - **The argon layer in the open pot:** how much air reaches the powder in the 5–8 s between the cone and the lid.
   Measuring it needs an O₂ sensor in a pot on the bench.
 - **An argon nozzle over the lane,** for alloys that can take no air, isn't designed.
+- **A heavy charge with the lid on:** with 1.6 kg of powder the lidded pot and fingertips are 0.3 kg over the
+  2F-85's 5 kg form-fit rating (section 4). Up to about 1.3 kg is within it; past that, the fingertips and lid need
+  lightening or the gripper a higher rating.
 - **The pedestal and its anchors** aren't designed past the loads above, and the UR10e manual's own stand-load
   table should be checked before anything is built.
 - **The arm's other steps** (furnace lid, latch, door, touchscreen) were checked for reach only: a tool pose at each,
   from a few approach directions, with no forces and no gripper or tool designed for them.
 - **The real UR program:** this is a feasibility path, not a program, and nothing was run on the arm. The base's
-  spot, the room and every part of the machine away from the cone are estimates (sheet items 10–14 and F1–F7).
+  spot, the room and every part of the machine away from the cone are estimates (sheet items 10–13 and F1–F7).
 - **Quotes:** none were requested, including a machining quote for the collar and a price for the pedestal.
   Nothing was ordered.
