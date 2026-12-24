@@ -304,7 +304,7 @@ def stand_nests(cand):
     line from the base out to the stand."""
     bx, by, bz = cand["base"]
     a = math.radians(cand["stand_deg"])
-    d = cand.get("stand_r", 650.0)
+    d = cand.get("stand_r", 750.0)
     cx, cy = bx + d * math.cos(a), by + d * math.sin(a)
     t = np.array([-math.sin(a), math.cos(a)]) * R.POT_STAND["pitch"] / 2
     zn = cand["nest_z"] - R.POT["z_bot"]                  # the pot's frame origin when it stands in a nest
@@ -390,6 +390,10 @@ CANDIDATES = [
          stand_deg=0.0),
     dict(key="far_front_right", name="Floor pedestal further out, right of center", mount="floor",
          xy=(350.0, -1200.0), stand_deg=0.0),
+    dict(key="front_left_out", name="Floor pedestal to the front left, further out", mount="floor",
+         xy=(-450.0, -1050.0), stand_deg=180.0),
+    dict(key="front_right_out", name="Floor pedestal to the front right, further out", mount="floor",
+         xy=(450.0, -1050.0), stand_deg=0.0),
     dict(key="left", name="Floor pedestal on the left, past the door", mount="floor", xy=(-1150.0, -350.0),
          stand_deg=225.0),
     dict(key="right", name="Floor pedestal on the right, past the touchscreen", mount="floor", xy=(950.0, -300.0),
@@ -501,7 +505,7 @@ def reach_task(cand, tgt, bx, own, rng):
                         d = U.seg_box_dist(s0, s1, lo, hi) - r
                         if d < cl:
                             cl, to = d, f"{ln} to {bn}"
-                reach = float(np.linalg.norm(Ts[4][:3, 3] - Ts[1][:3, 3]))
+                reach = float(np.linalg.norm(Ts[3][:3, 3] - Ts[1][:3, 3]))
                 if best is None or cl > best[1]:
                     best = (True, cl, to, reach)
                 if cl > 0.03:
@@ -540,6 +544,8 @@ def overlap_area(a, b):
     return max(w, 0.0) * max(h, 0.0)
 
 
+REACH_L = abs(R.UR["a2"]) + abs(R.UR["a3"])   # upper arm + forearm, m
+REACH_OK = 93.0    # % of it the arm may use: beyond that the elbow is within ~30 deg of straight, near its singularity
 BLOCK_M2 = 0.05    # less overlap than this (a strip under ~10 cm wide) only touches a zone's edge: the zones are estimates
 
 
@@ -572,7 +578,7 @@ def evaluate(c, hc, short=False):
         tau = U.torques(q, m, cog)
         tau_max = [max(a, abs(b)) for a, b in zip(tau_max, tau)]
         Ts = U.fk(q)
-        reach = max(reach, float(np.linalg.norm(Ts[4][:3, 3] - Ts[1][:3, 3])))
+        reach = max(reach, float(np.linalg.norm(Ts[3][:3, 3] - Ts[1][:3, 3])))   # shoulder to wrist 1, in-plane
         for k, v in clearance(q, fr, bx, own).items():
             if k not in worst_by or v[0] < worst_by[k][0]:
                 worst_by[k] = (v[0], v[1], fr["seg"])
@@ -583,6 +589,7 @@ def evaluate(c, hc, short=False):
                 min_clear_mm=round(tight[1][0] * 1000, 1), tightest=f"{tight[0]} to {tight[1][1]} ({tight[1][2]})",
                 torque_pct=[round(100 * t / r) for t, r in zip(tau_max, U.UR["torque_Nm"])],
                 torque_Nm=[round(t, 1) for t in tau_max], reach_m=round(reach, 3),
+                reach_pct=round(100 * reach / REACH_L),
                 wrench_static=dict(Fz_N=round(wr["Fz"]), Fxy_N=round(wr["Fxy"]), Mz_Nm=round(wr["Mz"], 1),
                                    Mxy_Nm=round(wr["Mxy"], 1)),
                 links={k: dict(mm=round(v[0] * 1000, 1), to=v[1], at=v[2]) for k, v in worst_by.items()},
@@ -609,20 +616,32 @@ def main(keys=None):
             print(f"{c0['key']:12s} h {h:5.0f}: ok {r.get('ok')} smooth {r.get('smooth')} clear "
                   f"{r.get('min_clear_mm')} ({r.get('tightest')}) torque {r.get('torque_pct')} "
                   f"({time.time() - t0:.0f} s)", flush=True)
-        good = [x for x in runs if x[1].get("ok") and x[1].get("smooth")]
-        pool = good or runs
-        c, r = max(pool, key=lambda x: (x[1].get("min_clear_mm") or -1e9) if x[1].get("ok") else -1e9)
-        bx, own = cell_boxes(c, lid_in_station=True)
-        tr = []
-        for tgt in tasks:
-            ok, cl, to, reach = reach_task(c, tgt, bx, own, rng)
-            tr.append(dict(task=tgt["task"], name=tgt["name"], reachable=bool(ok and cl is not None and cl > 0),
-                           clear_mm=None if cl is None else round(cl * 1000, 1), tightest=to,
-                           reach_m=None if reach is None else round(reach, 3)))
+        # the other steps, at every height where the cup cycle passes (or at the best one if none does)
+        def passes(r):
+            return bool(r.get("ok") and r.get("smooth") and (r.get("min_clear_mm") or -1) >= 10.0
+                        and (r.get("reach_pct") or 999) <= 95.0)
+        todo = [x for x in runs if passes(x[1])] or [max(runs, key=lambda x: (bool(x[1].get("ok")),
+                                                                               x[1].get("min_clear_mm") or -1e9))]
+        for c, r in todo:
+            bx, own = cell_boxes(c, lid_in_station=True)
+            r["tasks"] = []
+            for tgt in tasks:
+                ok, cl, to, reach = reach_task(c, tgt, bx, own, rng)
+                r["tasks"].append(dict(task=tgt["task"], name=tgt["name"],
+                                       reachable=bool(ok and cl is not None and cl > 0),
+                                       clear_mm=None if cl is None else round(cl * 1000, 1), tightest=to,
+                                       reach_m=None if reach is None else round(reach, 3)))
+            r["n_tasks"] = sum(t["reachable"] for t in r["tasks"])
+        # the height: the cup cycle passes, the arm under 93 % stretched, then the most other steps, then clearance
+        # up to 30 mm, then the least stretched
+        c, r = max(todo, key=lambda x: (passes(x[1]), (x[1].get("reach_pct") or 999) <= REACH_OK, x[1]["n_tasks"],
+                                        min(x[1].get("min_clear_mm") or -1e9, 30.0), -(x[1].get("reach_pct") or 999)))
+        tr = r.pop("tasks")
         res["candidates"].append(dict(key=c["key"], name=c["name"], mount=c["mount"], base_mm=c["base"], h_mm=c["h"],
                                       stand_full=c["stand_full"], stand_clean=c["stand_clean"],
                                       cup=r, heights={str(x[1]["h"]): {k: x[1].get(k) for k in (
-                                          "ok", "smooth", "min_clear_mm", "tightest", "torque_pct")} for x in runs},
+                                          "ok", "smooth", "min_clear_mm", "tightest", "torque_pct", "reach_pct",
+                                          "n_tasks")} for x in runs},
                                       tasks=tr, blocks=blocks(c), edges=blocks(c, edge=True),
                                       footprints=footprints(c)))
         print(f"   tasks: {sum(t['reachable'] for t in tr)}/{len(tr)}; blocks {blocks(c)} ({time.time() - t0:.0f} s)",
@@ -659,6 +678,8 @@ def judge(c):
     cup = c["cup"]
     if not (cup.get("ok") and cup.get("smooth")) or (cup.get("min_clear_mm") or -1) < 10:
         return "fails", "the cup cycle doesn't solve, or a link hits something"
+    if (cup.get("reach_pct") or 999) > 95.0:
+        return "fails", f"the arm is {cup['reach_pct']} % stretched at the cone, too near its elbow's singularity"
     n_ok = {g: sum(t["reachable"] for t in c["tasks"] if t["task"] == g) for g, _ in TASK_GROUPS}
     n_all = {g: sum(1 for t in c["tasks"] if t["task"] == g) for g, _ in TASK_GROUPS}
     missing = [g for g, _ in TASK_GROUPS if n_ok[g] < n_all[g]]
@@ -670,6 +691,8 @@ def judge(c):
         why.append("can't reach all of " + ", ".join(dict(TASK_GROUPS)[g].split(" (")[0].lower() for g in missing))
     if c["mount"] != "floor":
         why.append("needs a structure that may not be there")
+    if (cup.get("reach_pct") or 0) > REACH_OK:
+        why.append(f"{cup['reach_pct']} % stretched at the cone")
     if not why:
         return "good", "does the cup cycle and every other step checked, and stands in no one's way"
     return ("fair" if len(why) <= 1 or not bl else "fair"), "; ".join(why)
@@ -685,8 +708,9 @@ def write_md(res, rec):
          "tried at three mounting heights; the table gives the best. Links are capsules round UR's DH skeleton; "
          "obstacles are boxes round the machine, the lid station (with a lid in it), the pot stand and the mount.",
          "", "![plan](img/fixed_base_plan.png)", "",
-         "| Candidate | Height (mm) | Cup cycle | Closest link | Most torque (% of rated) | Other steps reached | "
-         "Stands in | Static load on the mount | Verdict |", "|---|---:|---|---|---:|---|---|---|---|"]
+         "| Candidate | Height (mm) | Cup cycle | Closest link | Most reach used (of 1.18 m) | Most torque (% of rated) | "
+         "Other steps reached | Stands in | Static load on the mount | Verdict |",
+         "|---|---:|---|---|---:|---:|---|---|---|---|"]
     for c in res["candidates"]:
         cup = c["cup"]
         if cup.get("reason"):
@@ -706,7 +730,8 @@ def write_md(res, rec):
         w = cup.get("wrench_static") or {}
         ld = f"Mxy {w.get('Mxy_Nm')} N·m, Fz {w.get('Fz_N')} N" if w else ""
         name = ("**" + c["name"] + "** (recommended)") if c["key"] == rec else c["name"]
-        L.append(f"| {name} | {c['h_mm']:.0f} | {okc} | {cl} | {tq} | {reached} | {bl} | {ld} | "
+        rp = f"{cup['reach_pct']} %" if cup.get("reach_pct") is not None else ""
+        L.append(f"| {name} | {c['h_mm']:.0f} | {okc} | {cl} | {rp} | {tq} | {reached} | {bl} | {ld} | "
                  f"{c['verdict']}: {c['why']} |")
     L += ["", "## Each of the other steps, from each base", "",
           "A step counts as reached when a tool pose solves (the tool 200 mm long, coming in along one of the listed "
@@ -725,7 +750,9 @@ def write_md(res, rec):
         cells = []
         for h, v in c["heights"].items():
             cells.append(f"{float(h):.0f} mm: {'solves' if v['ok'] and v['smooth'] else 'fails'}, "
-                         f"{v['min_clear_mm']} mm")
+                         f"{v['min_clear_mm']} mm" + (f", {v.get('reach_pct')} % reach" if v.get("reach_pct") else "")
+                         + (f", {v['n_tasks']}/{len(res['tasks'])} other steps" if v.get("n_tasks") is not None
+                            else ""))
         L.append(f"| {c['key']} | " + " | ".join(cells) + " |")
     L += ["", "The wall mount was also tried with its pot stand at four other spots round it (straight in front of it, "
           "toward the cone, further right, behind it); the cup cycle failed each time (a link into the wall or the "

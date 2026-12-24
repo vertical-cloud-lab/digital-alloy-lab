@@ -226,4 +226,4 @@ TOOL_IN = -110.0        # the tool comes in along its axis from this far back (m
 SLIDE_OUT = -260.0      # the pot slides out to here before it rises (85 mm clear of the chamber's front)
 
 # The arm's pedestal: chosen by fixed_base_r.py (robot/out/fixed_base.md). The base flange's center, machine frame.
-PEDESTAL = dict(base=(650.0, -900.0, P.Z_FLOOR + 600.0))
+PEDESTAL = dict(base=(0.0, -1250.0, P.Z_FLOOR + 800.0))   # fixed_base_r's pick: 1.25 m in front, 800 mm tall

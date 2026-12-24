@@ -105,11 +105,16 @@ ROBOT = [
             "the UR control box's analog inputs (24 V from the box), so the robot reads the pot's temperature itself "
             "before it unlocks; in R20's meter box", "AutomationDirect (ProSense)", "XTH2-01000F-K",
      "https://www.automationdirect.com/pn/XTH2-01000F-K", 1, 102.00, D, "head-mount; R19's two relays stay the alarms"),
-    ("T4", "Bonding cable for the lid fork to the cart's frame (the cart grounds at its parking spot)", MC, "6955K5",
-     "https://www.mcmaster.com/6955K5/", 1, 47.44, D, ""),
-    ("T5", "Fingertips (pair), the lid fork's three plates (welded, with a 6 mm dowel at the back that keys the "
-           "lid's notch) and the rest stand: 6061 and a dowel from shop stock, after PETG fit prints on the lab's "
-           "printers", "shop stock", "", "", 1, None, "", "not priced"),
+    ("T4", "Bonding cables: the lid station and the pot stand, each to the atomizer's bonding point (the arm's "
+           "pedestal is bonded through its own ground, sheet item F6)", MC, "6955K5",
+     "https://www.mcmaster.com/6955K5/", 2, 47.44, D, ""),
+    ("T5", "Fingertips (pair); the lid station (the fork's three plates, welded, with a 6 mm dowel at the back that "
+           "keys the lid's notch, on an arm, a 30 x 40 post and a 200 x 200 foot); the pot stand (a plate with two "
+           "nests, on a post): 6061 and a dowel from shop stock, after PETG fit prints of the fingertips and the "
+           "fork on the lab's printers", "shop stock", "", "", 1, None, "", "not priced"),
+    ("T9", "The arm's pedestal: steel tube about 200 x 200 x 6, welded to a 450 x 450 x 20 foot plate and a top plate "
+           "drilled to the UR10e's base pattern, with four concrete anchors sized to the loads in the README (the "
+           "slab is sheet item F4)", "shop-built", "", "", 1, None, "", "not priced; no quote asked"),
 ]
 OPTIONAL = [
     ("T6", "Tool changer, robot side, only if the arm swaps tools (manual release)", "Vention (OnRobot)",
@@ -155,7 +160,8 @@ def main():
          "tri-clamp, gaskets, tri-clamp caps and copper chill ring drop out: the spigot ring, collar and lid replace "
          "them.", ""] + m + [
          "", f"## Robot later: what the UR10e adds, ${tr:,.2f}", "",
-         "The interlocks, the sensors that let the robot check its work, grounding on the cart, and the tooling. "
+         "The interlocks, the sensors that let the robot check its work, bonding for the fixed stands, the "
+         "tooling, and the arm's pedestal. "
          "The adapter and pot don't change; the collar gets one tapped hole in its OD for T2's target, a 430 "
          "stainless set screw from shop stock.", ""] + r + [
          "", f"## Optional, not in either total: ${to:,.2f}", ""] + o + [

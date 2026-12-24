@@ -92,6 +92,12 @@ def sketch_side():
     pot(R.PULL_OUT_Y, -R.DROP, "--", 0.8)
     ax.text(R.PULL_OUT_Y - 62, -77, "new pot,\nslid out\n260 mm", ha="right", va="center", fontsize=5.6, color="#555")
     ax.text(0, -150, "pot\nseated", ha="center", va="center", fontsize=5.8, color="#555")
+    # 14: the lid station, raised in front of the cone (fork and lid; the post stands 240 mm to the left)
+    ls_ = R.LID_STATION
+    zt = ls_["z"] - 40.0
+    ax.add_patch(Rectangle((ls_["y"] - 85, zt), 170, 27, fc="none", ec="#6c3483", lw=0.7, ls="--", zorder=3))
+    ax.add_patch(Rectangle((ls_["y"] - 20, zf), 40, zt - zf, fc="none", ec="#6c3483", lw=0.5, ls=":", zorder=3))
+    _tag(ax, (ls_["y"] - 120, zt + 14), "14", color="#6c3483")
     # the axis and Mark A
     ax.plot([0, 0], [zf, 200], color=GRAY, lw=0.5, ls=(0, (6, 3, 1, 3)), zorder=2)
     ax.plot([0], [zf], marker="^", color=RED, ms=6, zorder=7)
@@ -101,7 +107,7 @@ def sketch_side():
         z = -2 - d
         _arrow(ax, (0, z), (-470, z))
         ax.text(-478, z, f"{d} under", fontsize=5.8, ha="right", va="center", color=RED)
-    _tag(ax, (-410, -60), "1")
+    _tag(ax, (-560, -77), "1")
     # 2: floor to the KF face at the axis, and the level along the slide-out path
     _arrow(ax, (75, zf), (75, -2), color=BLUE)
     _tag(ax, (75, -125), "2a", color=BLUE)
@@ -154,9 +160,11 @@ def sketch_below():
     ax.text(-198, -95, "\u2190 12 left rail\n    (~390 left)", fontsize=5.4, ha="left", va="center", color=RED)
     ax.text(198, -95, "12 right rail \u2192\n(~330 right)    ", fontsize=5.4, ha="right", va="center", color=RED)
     ax.text(-198, 120, "\u2190 13 tower\n    (left; where?)", fontsize=5.4, ha="left", va="center", color=RED)
-    ax.add_patch(matplotlib.patches.Arc((0, 0), 500, 500, theta1=200, theta2=340, color="#6c3483", lw=0.6, ls="--"))
-    _tag(ax, (150, -225), "14", color="#6c3483")
-    ax.text(150, -250, "within 250", fontsize=5.2, ha="center", va="center", color="#6c3483")
+    ls_ = R.LID_STATION
+    ax.add_patch(Rectangle((-90, ls_["y"] - 85), 180, 170, fc="none", ec="#6c3483", lw=0.7, ls="--", zorder=3))
+    ax.text(-198, ls_["y"] - 40, "\u2190 post\n    240 left", fontsize=5.2, ha="left", va="center", color="#6c3483")
+    _tag(ax, (148, -232), "14", color="#6c3483")
+    ax.text(150, -262, "lid station\n(raised)", fontsize=5.2, ha="center", va="center", color="#6c3483")
     ax.set_xlim(-200, 200)
     ax.set_ylim(-360, 160)
     return _svg(fig)
@@ -197,7 +205,8 @@ FIRST = [
      "suggests only about 160 mm is clear. Measure from the axis (38 mm behind the flange's front edge) forward to the "
      "first thing in the way, at the three depths below the KF face in sketch S1. Name what it is and give its top "
      "and bottom height. Then the lane's width at each depth: left and right edge from the axis. Photograph the "
-     "hoses and anything in the lane, with the tape in view.",
+     "hoses and anything in the lane, with the tape in view. If it is low (hoses on the floor), its height matters: "
+     "the pot can rise over something under about 65 mm.",
      "tape, square",
      blanks("30 under: forward / what", "120 under: forward / what", "210 under: forward / what",
             "lane width L / R at 30 / 120 / 210")),
@@ -246,9 +255,11 @@ MACHINE = [
     ("13", "The ultrasonic tower and its cable (left side)", "From the axis to the tower, left and forward or back; "
      "the height of the cable's lowest loop above the floor.", "tape", blanks("left", "fwd / back", "cable low point"),
      "\"left\" only"),
-    ("14", "Room for a lid station at the cone", "Is there a free 150 × 150 mm space on the machine's front, "
-     "30-90 mm below the KF face and within 250 mm of the axis? Where? A bracket there would hold the lid, so the pot "
-     "is closed within seconds of leaving the cone.", "tape", blanks("where", "size"), "not known"),
+    ("14", "Room for the lid station (S1, S2)", "A fixed stand will hold the lid in front of the cone, so the pot "
+     "is closed within seconds of leaving it. Its fork sits 120-210 mm above the KF face, 175-345 mm in front of the "
+     "axis and 180 mm wide, on a post 240 mm left of the axis, down to a 200 × 200 mm foot. Is that space free? "
+     "Anything on the chamber's front or the cone's latches near it?", "tape",
+     blanks("free? / in the way", "foot: anchor or weight?"), "nothing there"),
     ("15", "A free chamber port (pressure switch)", "A spare 1/4 NPT or KF port on the chamber or its vent line.",
      "look, photo", blanks("where", "type and size"), "not known"),
     ("16", "Mount behind the pot (thermocouple bracket)", "The nearest frame member behind the pot, 190-210 mm "

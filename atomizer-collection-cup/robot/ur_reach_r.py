@@ -174,7 +174,7 @@ def main(short=False):
         m, cog = F.payload(fr, hc)
         tau = torques(q, m, cog)
         Ts = fk(q)
-        reach_max = max(reach_max, float(np.linalg.norm(Ts[4][:3, 3] - Ts[1][:3, 3])))
+        reach_max = max(reach_max, float(np.linalg.norm(Ts[3][:3, 3] - Ts[1][:3, 3])))   # shoulder to wrist 1
         for k, v in cl.items():
             if k not in worst_cl or v[0] < worst_cl[k][0]:
                 worst_cl[k] = (v[0], v[1], fr["seg"])
@@ -222,8 +222,9 @@ def write_md(res, tag=""):
          f"- {res['frames']} frames, " + ("every one solved" if res["all_solved"] else "**not all solved**") +
          f" (largest IK error {res['ik_max_err_mm']} mm); the largest joint step between frames is "
          f"{res['max_joint_step_deg']}°" + (", so the path has no flips." if res["smooth"] else "."),
-         f"- Shoulder to wrist: at most {res['reach_shoulder_to_wrist_max_m']} m of the {res['reach_limit_m']} m the "
-         "upper arm and forearm give.",
+         f"- Shoulder to wrist 1, in the arm's plane: at most {res['reach_shoulder_to_wrist_max_m']} m of the "
+         f"{res['reach_limit_m']} m the upper arm and forearm give "
+         f"({100 * res['reach_shoulder_to_wrist_max_m'] / res['reach_limit_m']:.0f} %).",
          "- Static joint torques (gravity, links and payload), the most along the path, against UR's ratings:", "",
          "| Joint | Base | Shoulder | Elbow | Wrist 1 | Wrist 2 | Wrist 3 |", "|---|---:|---:|---:|---:|---:|---:|",
          "| Most (N m) | " + " | ".join(str(x) for x in res["max_static_torque_Nm"]) + " |",

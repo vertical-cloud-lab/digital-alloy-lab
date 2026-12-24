@@ -7,6 +7,7 @@ Sheets:
   2  the pot (316L): the spigot ring before welding, and the weldment (ring + 3 in tube + B′'s end cap)
   3  the twist collar (C95400): section, the slot developed flat, the bottom face's notches
   4  the carrying lid (6061): section and top view
+  5  the lid station and the pot stand (6061, fixed in CB 154): plan and front view, the pot stand's plan and section
 The helpers (dimension lines, hatched sections) are B′'s, from ../cad/drawings.py. General tolerances ISO 2768-mK
 unless stated. Dimensions in mm. Sizes marked * depend on a measurement still to be made on the machine
 (README.md, "Dimensions still to measure").
@@ -36,7 +37,7 @@ import params_r as R  # noqa: E402
 
 OUT = HERE / "drawings"
 OUT.mkdir(exist_ok=True)
-N_SHEETS = 4
+N_SHEETS = 5
 dim_h, dim_v, ext, leader, centreline = D.dim_h, D.dim_v, D.ext, D.leader, D.centreline
 F0 = R.Z_KF_FACE        # the adapter's datum: its KF face
 A, POT, COL, LID = R.AD, R.POT, R.COL, R.LID
@@ -414,7 +415,8 @@ def sheet_lid(pdf):
                  "Bare 6061 (no anodize): the lid bonds to the pot through its pins and the collar.",
                  "Purge port: 1/8 NPT on the axis, in a Ø16 boss, for the check valve (BOM R11). Purge with argon "
                  "after the lid is on. For the hydro test (B′'s rig, R24), fit the rig to this port.",
-                 f"Hangs in the lid fork on the cart by its Ø125 flange (the fork's slot is 101 wide). Key notch "
+                 f"Hangs in the lid station's fork, in front of the cone, by its Ø125 flange (the fork's slot is 101 "
+                 f"wide; sheet 5). Key notch "
                  f"{LID['key_w']:.1f} wide to R{LID['key_y0']:.1f}, over the 90° pin: it sits on the fork's Ø6 dowel."])
     ax = view(fig, [0.02, 0.17, 0.6, 0.8], (-110, 112), (-50, 40), "Section through the 90° pin")
     from shapely.affinity import scale as _scale
@@ -473,12 +475,127 @@ def sheet_lid(pdf):
     plt.close(fig)
 
 
+def sheet_stations(pdf):
+    """The lid station (fork, arm, post, foot) and the two-nest pot stand: the sizes that matter for fit."""
+    f, ls, ps = R.FORK, R.LID_STATION, R.POT_STAND
+    zf = P.Z_FLOOR
+    zt = A["z_floor"] + LID["top_t"]                         # the lid's top, lid frame
+    z_pl = zt - LID["flange_t"]                              # the lower plate's top
+    z_low = z_pl - f["plate_t"]
+    z_top0 = zt + f["top_gap"]
+    above = lambda z: z + ls["z"] - zf                       # noqa: E731  lid frame -> mm above the floor
+    fig = sheet("Lid station and pot stand (fixed, CB 154)", 5,
+                "6061-T6 plate and bar from shop stock; Ø6 dowel (BOM T5). Weld or bolt the fork's plates.",
+                [f"The lid's axis stands {-ls['y']:.0f} mm in front of the cone's axis, on the slide-out lane, with the "
+                 f"fork's lower plate {above(z_low):.0f} mm above the floor*. The post stands {-ls['post_x']:.0f} mm "
+                 "left of the axis, clear of the wrist as it turns the collar.",
+                 "The slot opens toward the operator (the arm's side). The lidded pot leaves the fork that way after "
+                 f"lifting {ls['lift']} mm, and the dowel in the slot's back keys the lid's notch (sheet 4).",
+                 "Bond the station and the pot stand to the atomizer's bonding point (BOM T4), under 10 Ω.",
+                 "* Set from the KF face once sheet items 2a and 14 are measured; anchor or weight the foot."])
+    # ---- lid station, plan
+    ax = view(fig, [0.02, 0.50, 0.46, 0.46], (-380, 130), (-200, 130), "Lid station, plan (lid's axis at 0, 0)")
+    w, d = f["w"], f["depth"]
+    plate = box(-w / 2, -d / 2, w / 2, d / 2).difference(box(-f["slot_w"] / 2, -d, f["slot_w"] / 2, 0))
+    from shapely.geometry import Point
+    plate = plate.difference(Point(0, 0).buffer(f["slot_w"] / 2, 128))
+    ax.plot(*plate.exterior.xy, color="k", lw=D.LW)
+    ax.add_patch(Rectangle((-w / 2, d / 2 - 10), w, 10, facecolor="0.85", edgecolor="k", lw=D.LW))
+    ax.add_patch(Circle((0, f["dowel_y"]), f["dowel_d"] / 2, facecolor="0.6", edgecolor="k", lw=0.6))
+    px, (pw, pd) = ls["post_x"], ls["post"]
+    fx, fy, ft = ls["foot"]
+    ax.add_patch(Rectangle((px - pw / 2, -40), -w / 2 - (px - pw / 2), 80, fill=False, lw=D.LW))
+    ax.add_patch(Rectangle((px - pw / 2, -pd / 2), pw, pd, facecolor="0.85", edgecolor="k", lw=D.LW, hatch=D.HATCH))
+    ax.add_patch(Rectangle((px - fx / 2, -fy / 2), fx, fy, fill=False, lw=0.6, ls=(0, (5, 3))))
+    ax.add_patch(Circle((0, 0), LID["flange_d"] / 2, fill=False, lw=0.5, ls=(0, (6, 2, 1, 2))))
+    ax.plot([-20, 20], [0, 0], color="k", lw=0.5)
+    ax.plot([0, 0], [-20, 20], color="k", lw=0.5)
+    dim_h(ax, -w / 2, w / 2, d / 2 + 14, f"{w:.0f}")
+    dim_v(ax, w / 2 + 12, -d / 2, d / 2, f"{d:.0f}")
+    dim_h(ax, -f["slot_w"] / 2, f["slot_w"] / 2, -d / 2 - 14, f"slot {f['slot_w']:.0f}, open toward the operator",
+          above=False)
+    dim_h(ax, px, 0, -150, f"post {-px:.0f} left of the lid's axis", above=False)
+    ext(ax, (px, -fy / 2), (px, -156))
+    ext(ax, (0, -d / 2), (0, -156))
+    leader(ax, (0, f["dowel_y"]), (40, 108), f"Ø{f['dowel_d']:.0f} dowel at {f['dowel_y']:.1f} behind the axis,\n"
+           f"{f['dowel_h']:.0f} proud (keys the lid's notch)")
+    leader(ax, (px, pd / 2), (-375, 120), f"post {pw:.0f} x {pd:.0f}, arm 80 wide x {f['plate_t']:.0f};\n"
+           f"foot {fx:.0f} x {fy:.0f} x {ft:.0f} (dashed) on the floor")
+    leader(ax, (-60, -55), (-330, -95), f"lid's flange Ø{LID['flange_d']:.0f} (dash-dot)")
+    ax.text(0, -190, "operator / arm side", ha="center", fontsize=7)
+    # ---- lid station, front view (from the operator's side)
+    a2 = view(fig, [0.50, 0.50, 0.48, 0.46], (-380, 140), (-10, 480), "Lid station, from the front (mm above the floor)")
+    hz = lambda z: above(z)                                  # noqa: E731
+    a2.add_patch(Rectangle((px - fx / 2, 0), fx, ft, facecolor="0.85", edgecolor="k", lw=D.LW))
+    a2.add_patch(Rectangle((px - pw / 2, ft), pw, hz(z_low) - ft, facecolor="0.9", edgecolor="k", lw=D.LW))
+    a2.add_patch(Rectangle((px - pw / 2, hz(z_low)), -w / 2 - (px - pw / 2), f["plate_t"], facecolor="0.9",
+                           edgecolor="k", lw=D.LW))
+    a2.add_patch(MPoly([(px + pw / 2, hz(z_low)), (px + pw / 2 + 60, hz(z_low)), (px + pw / 2, hz(z_low) - 60)],
+                       closed=True, facecolor="0.9", edgecolor="k", lw=0.6))
+    for x0_, x1_ in ((-w / 2, -f["slot_w"] / 2), (f["slot_w"] / 2, w / 2)):
+        a2.add_patch(Rectangle((x0_, hz(z_low)), x1_ - x0_, f["plate_t"], facecolor="0.8", edgecolor="k", lw=D.LW))
+    a2.add_patch(Rectangle((-w / 2, hz(z_top0)), w, f["plate_t"], facecolor="0.8", edgecolor="k", lw=D.LW))
+    a2.add_patch(Rectangle((-w / 2, hz(z_low)), w, hz(z_top0) + f["plate_t"] - hz(z_low), facecolor="0.95",
+                           edgecolor="k", lw=0.5, zorder=0))
+    # the lid hanging in it (thin lines), and its valve
+    rfl = LID["flange_d"] / 2
+    a2.add_patch(Rectangle((-rfl, hz(z_pl)), 2 * rfl, LID["flange_t"], fill=False, lw=0.5, ls=(0, (4, 2))))
+    rb = A["pin_band_od"] / 2
+    a2.add_patch(Rectangle((-rb, hz(A["z_bottom"])), 2 * rb, hz(z_pl) - hz(A["z_bottom"]), fill=False, lw=0.5,
+                           ls=(0, (4, 2))))
+    a2.add_patch(Rectangle((-10, hz(zt)), 20, LID["boss_h"] + LID["valve_h"], fill=False, lw=0.5, ls=(0, (4, 2))))
+    a2.text(16, hz(zt) + 30, "lid and check valve\n(dashed)", fontsize=6.5, va="center")
+    a2.plot([0, 0], [-5, 470], color="k", lw=0.5, ls=(0, (12, 3, 2, 3)))
+    a2.plot([-380, 140], [0, 0], color="k", lw=0.9)
+    a2.text(100, 6, "floor", fontsize=7)
+    x0 = 70
+    for k, (z, lab) in enumerate([(z_low, "lower plate"), (z_top0, "top plate"),
+                                  (zt + LID["boss_h"] + LID["valve_h"], "valve top")]):
+        ext(a2, (w / 2 if lab != "valve top" else 10, hz(z)), (x0 + 14 * k + 2, hz(z)))
+        dim_v(a2, x0 + 14 * k + 18, 0, hz(z), f"{hz(z):.0f} {lab}", fs=6.5)
+    dim_h(a2, -w / 2, w / 2, hz(z_top0) + f["plate_t"] + 12, f"{w:.0f}")
+    a2.text(-370, 455, f"Top plate {f['top_gap']:.0f} mm over the lid, slotted {f['top_slot_w']:.0f} wide for the "
+            "port's boss;\nthe back plate (10 thick, light) joins the two plates behind the lid.", fontsize=7,
+            va="top")
+    # ---- pot stand, plan and section
+    a3 = view(fig, [0.02, 0.17, 0.46, 0.30], (-230, 260), (-135, 125), "Pot stand, plan")
+    pw_, pdp, pt = ps["plate"]
+    rt = POT["tube_od"] / 2
+    a3.add_patch(Rectangle((-pw_ / 2, -pdp / 2), pw_, pdp, fill=False, lw=D.LW))
+    a3.add_patch(Rectangle((pw_ / 2, -10), 20, 20, fill=False, lw=D.LW))
+    for sx, lab in ((-1, "full pot,\nlidded"), (1, "clean pot")):
+        cx = sx * ps["pitch"] / 2
+        a3.add_patch(Circle((cx, 0), rt + 8, fill=False, lw=D.LW))
+        a3.add_patch(Circle((cx, 0), rt + 1, fill=False, lw=D.LW))
+        a3.text(cx, -rt - 22, lab, ha="center", va="top", fontsize=7)
+    dim_h(a3, -ps["pitch"] / 2, ps["pitch"] / 2, 60, f"pitch {ps['pitch']:.0f}")
+    dim_h(a3, -pw_ / 2, pw_ / 2, -pdp / 2 - 8, f"{pw_:.0f}", above=False)
+    dim_v(a3, -pw_ / 2 - 12, -pdp / 2, pdp / 2, f"{pdp:.0f}", side=-1)
+    leader(a3, (pw_ / 2 + 10, 0), (215, 70), "bonding lug")
+    a4 = view(fig, [0.50, 0.17, 0.48, 0.30], (-70, 70), (-20, 60), "Pot stand, section through a nest")
+    a4.add_patch(Rectangle((-70, -pt), 140, pt, facecolor="0.85", edgecolor="k", lw=D.LW, hatch=D.HATCH))
+    for sx in (-1, 1):
+        a4.add_patch(Rectangle((sx * (rt + 1), 0), sx * 7, 40, facecolor="0.85", edgecolor="k", lw=D.LW,
+                               hatch=D.HATCH))
+        a4.add_patch(MPoly([(sx * (rt + 1), 40), (sx * (rt + 8), 40), (sx * (rt + 8), 46), (sx * (rt + 6), 46)],
+                           closed=True, facecolor="0.85", edgecolor="k", lw=D.LW))
+    a4.plot([0, 0], [-15, 55], color="k", lw=0.5, ls=(0, (12, 3, 2, 3)))
+    dim_h(a4, -(rt + 1), rt + 1, 20, f"Ø{2 * (rt + 1):.1f} (the tube Ø{POT['tube_od']:.1f} + 2)", fs=6.5)
+    dim_h(a4, -(rt + 8), rt + 8, 52, f"Ø{2 * (rt + 8):.1f}", fs=6.5)
+    dim_v(a4, rt + 14, 0, 40, "40", fs=6.5)
+    dim_v(a4, -(rt + 16), -pt, 0, f"{pt:.0f}", side=-1, fs=6.5)
+    pdf.savefig(fig)
+    fig.savefig(OUT / "sheet5_stations.png", dpi=110)
+    plt.close(fig)
+
+
 def main(argv):
     with PdfPages(OUT / "twist_collar_drawings.pdf") as pdf:
         sheet_adapter(pdf)
         sheet_pot(pdf)
         sheet_collar(pdf)
         sheet_lid(pdf)
+        sheet_stations(pdf)
     print("wrote", OUT)
 
 

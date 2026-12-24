@@ -146,6 +146,82 @@
     "mass_kg": 2.996
    }
   ],
+  "lid_station": [
+   {
+    "part": "lid station: fork's lower plate and dowel",
+    "material": "6061",
+    "volume_cm3": 108.2,
+    "mass_kg": 0.292
+   },
+   {
+    "part": "lid station: fork's top plate",
+    "material": "6061",
+    "volume_cm3": 170.0,
+    "mass_kg": 0.459
+   },
+   {
+    "part": "lid station: fork's back plate",
+    "material": "6061",
+    "volume_cm3": 34.2,
+    "mass_kg": 0.092
+   },
+   {
+    "part": "lid station: arm and gusset",
+    "material": "6061",
+    "volume_cm3": 108.5,
+    "mass_kg": 0.293
+   },
+   {
+    "part": "lid station: post",
+    "material": "6061",
+    "volume_cm3": 441.6,
+    "mass_kg": 1.192
+   },
+   {
+    "part": "lid station: foot",
+    "material": "6061",
+    "volume_cm3": 400.0,
+    "mass_kg": 1.08
+   }
+  ],
+  "pot_stand": [
+   {
+    "part": "pot stand 0",
+    "material": "6061",
+    "volume_cm3": 1056.0,
+    "mass_kg": 2.851
+   },
+   {
+    "part": "pot stand 1",
+    "material": "6061",
+    "volume_cm3": 74.9,
+    "mass_kg": 0.202
+   },
+   {
+    "part": "pot stand 2",
+    "material": "6061",
+    "volume_cm3": 7.4,
+    "mass_kg": 0.02
+   },
+   {
+    "part": "pot stand 3",
+    "material": "6061",
+    "volume_cm3": 74.9,
+    "mass_kg": 0.202
+   },
+   {
+    "part": "pot stand 4",
+    "material": "6061",
+    "volume_cm3": 7.4,
+    "mass_kg": 0.02
+   },
+   {
+    "part": "pot stand 5",
+    "material": "6061",
+    "volume_cm3": 3.2,
+    "mass_kg": 0.009
+   }
+  ],
   "summary_kg": {
    "pot_empty_with_puck_liner_collar": 2.843,
    "lid": 0.591,
@@ -157,7 +233,7 @@
  "lid_static_interferences": [],
  "sweep": [
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -169,7 +245,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -181,7 +257,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -193,7 +269,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -205,7 +281,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -217,7 +293,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -229,7 +305,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -241,7 +317,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -253,7 +329,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool in",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -265,7 +341,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool up",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -277,7 +353,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool up",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -289,7 +365,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "tool up",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -301,7 +377,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 45.0,
    "dz": 0.0,
@@ -313,7 +389,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 42.5,
    "dz": 0.84,
@@ -325,7 +401,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 40.0,
    "dz": 0.99,
@@ -337,7 +413,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 37.5,
    "dz": 0.56,
@@ -349,7 +425,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 35.0,
    "dz": 0.12,
@@ -361,7 +437,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 32.5,
    "dz": -0.32,
@@ -373,7 +449,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 30.0,
    "dz": -0.75,
@@ -385,7 +461,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 27.5,
    "dz": -1.19,
@@ -397,7 +473,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 25.0,
    "dz": -1.63,
@@ -409,7 +485,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 22.5,
    "dz": -2.07,
@@ -421,7 +497,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 20.0,
    "dz": -2.5,
@@ -433,7 +509,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 17.5,
    "dz": -2.94,
@@ -445,7 +521,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 15.0,
    "dz": -3.38,
@@ -457,7 +533,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 12.5,
    "dz": -3.81,
@@ -469,7 +545,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 10.0,
    "dz": -4.25,
@@ -481,7 +557,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 7.5,
    "dz": -4.69,
@@ -493,7 +569,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 5.0,
    "dz": -5.13,
@@ -505,7 +581,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 2.5,
    "dz": -5.56,
@@ -517,7 +593,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "unlock",
    "twist_deg": 0.0,
    "dz": -6.0,
@@ -529,7 +605,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "drop",
    "twist_deg": 0.0,
    "dz": -8.08,
@@ -541,7 +617,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "drop",
    "twist_deg": 0.0,
    "dz": -10.17,
@@ -553,7 +629,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "drop",
    "twist_deg": 0.0,
    "dz": -12.25,
@@ -565,7 +641,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "drop",
    "twist_deg": 0.0,
    "dz": -14.33,
@@ -577,7 +653,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "drop",
    "twist_deg": 0.0,
    "dz": -16.42,
@@ -589,7 +665,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "drop",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -601,7 +677,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -613,7 +689,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -625,7 +701,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -637,7 +713,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -649,7 +725,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -661,7 +737,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -673,7 +749,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -685,7 +761,7 @@
    "hits": []
   },
   {
-   "at": "machine",
+   "at": "cone",
    "step": "slide out",
    "twist_deg": 0.0,
    "dz": -18.5,
@@ -697,164 +773,392 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -260.0,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -227.5,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -195.0,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -162.5,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -130.0,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -97.5,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -65.0,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": -32.5,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool in",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": 0.0,
-   "tool_dz": -4.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool up",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": 0.0,
-   "tool_dz": -3.0,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool up",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": 0.0,
-   "tool_dz": -1.5,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "tool up",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 85.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 45.0,
-   "dz": 0.0,
-   "dy": 0.0,
-   "tool_yaw": 22.5,
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 1.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 21.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 41.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 61.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 81.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 101.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 121.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 141.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "cone to lid",
+   "step": "rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 161.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "up into the lid",
+   "twist_deg": 0.0,
+   "dz": -18.5,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "up into the lid",
+   "twist_deg": 0.0,
+   "dz": -16.42,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "up into the lid",
+   "twist_deg": 0.0,
+   "dz": -14.33,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "up into the lid",
+   "twist_deg": 0.0,
+   "dz": -12.25,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "up into the lid",
+   "twist_deg": 0.0,
+   "dz": -10.17,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "up into the lid",
+   "twist_deg": 0.0,
+   "dz": -8.08,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 0.0,
+   "dz": -6.0,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 2.5,
+   "dz": -5.56,
+   "dy": 0.0,
+   "tool_yaw": -20.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 5.0,
+   "dz": -5.13,
+   "dy": 0.0,
+   "tool_yaw": -17.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 7.5,
+   "dz": -4.69,
+   "dy": 0.0,
+   "tool_yaw": -15.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 10.0,
+   "dz": -4.25,
+   "dy": 0.0,
+   "tool_yaw": -12.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 12.5,
+   "dz": -3.81,
+   "dy": 0.0,
+   "tool_yaw": -10.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 15.0,
+   "dz": -3.38,
+   "dy": 0.0,
+   "tool_yaw": -7.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 17.5,
+   "dz": -2.94,
+   "dy": 0.0,
+   "tool_yaw": -5.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 20.0,
+   "dz": -2.5,
+   "dy": 0.0,
+   "tool_yaw": -2.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 22.5,
+   "dz": -2.07,
+   "dy": 0.0,
+   "tool_yaw": 0.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 25.0,
+   "dz": -1.63,
+   "dy": 0.0,
+   "tool_yaw": 2.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 27.5,
+   "dz": -1.19,
+   "dy": 0.0,
+   "tool_yaw": 5.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 30.0,
+   "dz": -0.75,
+   "dy": 0.0,
+   "tool_yaw": 7.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 32.5,
+   "dz": -0.32,
+   "dy": 0.0,
+   "tool_yaw": 10.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 35.0,
+   "dz": 0.12,
+   "dy": 0.0,
+   "tool_yaw": 12.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 37.5,
+   "dz": 0.56,
+   "dy": 0.0,
+   "tool_yaw": 15.0,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 40.0,
+   "dz": 0.99,
+   "dy": 0.0,
+   "tool_yaw": 17.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "lid station",
+   "step": "lock the lid",
    "twist_deg": 42.5,
    "dz": 0.84,
    "dy": 0.0,
@@ -865,203 +1169,131 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 40.0,
-   "dz": 0.99,
+   "at": "lid station",
+   "step": "lock the lid",
+   "twist_deg": 45.0,
+   "dz": 0.0,
    "dy": 0.0,
-   "tool_yaw": 17.5,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 37.5,
-   "dz": 0.56,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
    "dy": 0.0,
-   "tool_yaw": 15.0,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 35.0,
-   "dz": 0.12,
-   "dy": 0.0,
-   "tool_yaw": 12.5,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -21.2,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 32.5,
-   "dz": -0.32,
-   "dy": 0.0,
-   "tool_yaw": 10.0,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -42.5,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 30.0,
-   "dz": -0.75,
-   "dy": 0.0,
-   "tool_yaw": 7.5,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -63.8,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 27.5,
-   "dz": -1.19,
-   "dy": 0.0,
-   "tool_yaw": 5.0,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -85.0,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 25.0,
-   "dz": -1.63,
-   "dy": 0.0,
-   "tool_yaw": 2.5,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -106.2,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 22.5,
-   "dz": -2.07,
-   "dy": 0.0,
-   "tool_yaw": 0.0,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -127.5,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 20.0,
-   "dz": -2.5,
-   "dy": 0.0,
-   "tool_yaw": -2.5,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -148.8,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 17.5,
-   "dz": -2.94,
-   "dy": 0.0,
-   "tool_yaw": -5.0,
+   "at": "lid station",
+   "step": "lidded pot out",
+   "twist_deg": 45.0,
+   "dz": 0.5,
+   "dy": -170.0,
+   "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 15.0,
-   "dz": -3.38,
-   "dy": 0.0,
-   "tool_yaw": -7.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 12.5,
-   "dz": -3.81,
-   "dy": 0.0,
-   "tool_yaw": -10.0,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 10.0,
-   "dz": -4.25,
-   "dy": 0.0,
-   "tool_yaw": -12.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 7.5,
-   "dz": -4.69,
-   "dy": 0.0,
-   "tool_yaw": -15.0,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 5.0,
-   "dz": -5.13,
-   "dy": 0.0,
-   "tool_yaw": -17.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
-   "twist_deg": 2.5,
-   "dz": -5.56,
-   "dy": 0.0,
-   "tool_yaw": -20.0,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "unlock",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
-   "dz": -6.0,
-   "dy": 0.0,
+   "dz": 260.0,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1069,11 +1301,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "drop",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
-   "dz": -8.08,
-   "dy": 0.0,
+   "dz": 213.58,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1081,11 +1313,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "drop",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
-   "dz": -10.17,
-   "dy": 0.0,
+   "dz": 167.17,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1093,11 +1325,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "drop",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
-   "dz": -12.25,
-   "dy": 0.0,
+   "dz": 120.75,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1105,11 +1337,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "drop",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
-   "dz": -14.33,
-   "dy": 0.0,
+   "dz": 74.33,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1117,11 +1349,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "drop",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
-   "dz": -16.42,
-   "dy": 0.0,
+   "dz": 27.92,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1129,11 +1361,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "drop",
+   "at": "refit lane",
+   "step": "refit: down in front",
    "twist_deg": 0.0,
    "dz": -18.5,
-   "dy": 0.0,
+   "dy": -430.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1141,11 +1373,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "slide out",
+   "at": "refit lane",
+   "step": "refit: in under the station",
    "twist_deg": 0.0,
    "dz": -18.5,
-   "dy": -32.5,
+   "dy": -387.5,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1153,11 +1385,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "slide out",
+   "at": "refit lane",
+   "step": "refit: in under the station",
    "twist_deg": 0.0,
    "dz": -18.5,
-   "dy": -65.0,
+   "dy": -345.0,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1165,11 +1397,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "slide out",
+   "at": "refit lane",
+   "step": "refit: in under the station",
    "twist_deg": 0.0,
    "dz": -18.5,
-   "dy": -97.5,
+   "dy": -302.5,
    "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1177,56 +1409,8 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "slide out",
-   "twist_deg": 0.0,
-   "dz": -18.5,
-   "dy": -130.0,
-   "tool_yaw": -22.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "slide out",
-   "twist_deg": 0.0,
-   "dz": -18.5,
-   "dy": -162.5,
-   "tool_yaw": -22.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "slide out",
-   "twist_deg": 0.0,
-   "dz": -18.5,
-   "dy": -195.0,
-   "tool_yaw": -22.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "slide out",
-   "twist_deg": 0.0,
-   "dz": -18.5,
-   "dy": -227.5,
-   "tool_yaw": -22.5,
-   "tool_dy": 0.0,
-   "tool_dz": 0.0,
-   "gap": 79.0,
-   "hits": []
-  },
-  {
-   "at": "lid fork",
-   "step": "slide out",
+   "at": "refit lane",
+   "step": "refit: in under the station",
    "twist_deg": 0.0,
    "dz": -18.5,
    "dy": -260.0,
@@ -1237,10 +1421,202 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
+   "at": "160 mm case",
+   "step": "short: slide out",
+   "twist_deg": 0.0,
+   "dz": -18.5,
+   "dy": -25.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: slide out",
+   "twist_deg": 0.0,
+   "dz": -18.5,
+   "dy": -50.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: slide out",
+   "twist_deg": 0.0,
+   "dz": -18.5,
+   "dy": -75.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: slide out",
+   "twist_deg": 0.0,
+   "dz": -18.5,
+   "dy": -100.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: slide out",
+   "twist_deg": 0.0,
+   "dz": -18.5,
+   "dy": -125.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise",
+   "twist_deg": 0.0,
+   "dz": 10.25,
+   "dy": -125.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise",
+   "twist_deg": 0.0,
+   "dz": 39.0,
+   "dy": -125.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise",
+   "twist_deg": 0.0,
+   "dz": 67.75,
+   "dy": -125.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -125.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: forward",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -158.8,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: forward",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -192.5,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: forward",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -226.2,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: forward",
+   "twist_deg": 0.0,
+   "dz": 96.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 118.17,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 139.83,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "160 mm case",
+   "step": "short: rise to the lid",
+   "twist_deg": 0.0,
+   "dz": 161.5,
+   "dy": -260.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "pot stand",
+   "step": "full pot: into its nest",
    "twist_deg": 45.0,
-   "dz": 0.5,
+   "dz": 60.0,
    "dy": 0.0,
    "tool_yaw": 22.5,
    "tool_dy": 0.0,
@@ -1249,11 +1625,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
+   "at": "pot stand",
+   "step": "full pot: into its nest",
    "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -32.5,
+   "dz": 45.0,
+   "dy": 0.0,
    "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1261,11 +1637,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
+   "at": "pot stand",
+   "step": "full pot: into its nest",
    "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -65.0,
+   "dz": 30.0,
+   "dy": 0.0,
    "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1273,11 +1649,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
+   "at": "pot stand",
+   "step": "full pot: into its nest",
    "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -97.5,
+   "dz": 15.0,
+   "dy": 0.0,
    "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1285,11 +1661,11 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
+   "at": "pot stand",
+   "step": "full pot: into its nest",
    "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -130.0,
+   "dz": 0.0,
+   "dy": 0.0,
    "tool_yaw": 22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
@@ -1297,56 +1673,84 @@
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
-   "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -162.5,
-   "tool_yaw": 22.5,
+   "at": "pot stand",
+   "step": "clean pot: out of its nest",
+   "twist_deg": 0.0,
+   "dz": 0.0,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
-   "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -195.0,
-   "tool_yaw": 22.5,
+   "at": "pot stand",
+   "step": "clean pot: out of its nest",
+   "twist_deg": 0.0,
+   "dz": 15.0,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
-   "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -227.5,
-   "tool_yaw": 22.5,
+   "at": "pot stand",
+   "step": "clean pot: out of its nest",
+   "twist_deg": 0.0,
+   "dz": 30.0,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   },
   {
-   "at": "lid fork",
-   "step": "lidded pot out",
-   "twist_deg": 45.0,
-   "dz": 0.5,
-   "dy": -260.0,
-   "tool_yaw": 22.5,
+   "at": "pot stand",
+   "step": "clean pot: out of its nest",
+   "twist_deg": 0.0,
+   "dz": 45.0,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
+   "tool_dy": 0.0,
+   "tool_dz": 0.0,
+   "gap": 79.0,
+   "hits": []
+  },
+  {
+   "at": "pot stand",
+   "step": "clean pot: out of its nest",
+   "twist_deg": 0.0,
+   "dz": 60.0,
+   "dy": 0.0,
+   "tool_yaw": -22.5,
    "tool_dy": 0.0,
    "tool_dz": 0.0,
    "gap": 79.0,
    "hits": []
   }
  ],
+ "short_case": {
+  "obstacle": {
+   "near_edge_y": -190.0,
+   "height_over_floor": 65.0
+  },
+  "margins_mm": {
+   "to_obstacle": 10.0,
+   "to_obstacle_at": "UR wrist 3, short: slide out",
+   "to_floor": 7.5
+  },
+  "normal_slide_hits": [
+   "catch puck",
+   "liner",
+   "pot body (spigot ring + tube + end cap)"
+  ]
+ },
  "sweep_summary": {
-  "states": 99,
+  "states": 125,
   "states_with_hits": 0,
   "pairs": []
  },
@@ -1384,5 +1788,5 @@
    "drop_used": 18.5
   }
  },
- "runtime_s": 550.1
+ "runtime_s": 1057.7
 }

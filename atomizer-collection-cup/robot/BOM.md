@@ -35,9 +35,9 @@ Everything for the cup on the machine, used by hand from January: adapter, pot, 
 | R25 | Secondary restraint: eye bolt and stainless lanyard to the pot (by hand only; the robot holds the pot) | McMaster-Carr | [8891T72 + 30345T259](https://www.mcmaster.com/8891T72/) | 1 | 37.19 | 37.19 | 2026-12-05 | B′'s B22 |
 | | **Total** | | | | | **1,640.57** | | |
 
-## Robot later: what the UR10e adds, $767.14
+## Robot later: what the UR10e adds, $814.58
 
-The interlocks, the sensors that let the robot check its work, grounding on the cart, and the tooling. The adapter and pot don't change; the collar gets one tapped hole in its OD for T2's target, a 430 stainless set screw from shop stock.
+The interlocks, the sensors that let the robot check its work, bonding for the fixed stands, the tooling, and the arm's pedestal. The adapter and pot don't change; the collar gets one tapped hole in its OD for T2's target, a 430 stainless set screw from shop stock.
 
 | Line | Item | Vendor | Part no. | Qty | Unit (USD) | Ext. (USD) | Checked | Note |
 |---|---|---|---|---:|---:|---:|---|---|
@@ -45,9 +45,10 @@ The interlocks, the sensors that let the robot check its work, grounding on the 
 | T2 | Locked check: inductive sensor M12, PNP N.O., 3 mm, 0-150 C, on a bracket off the machine's frame (not the adapter's neck, which reaches 346 C in a 100 g hang-up), looking at a ferritic (430) screw in the collar's OD that faces it only at 45 deg; the collar's outside peaks at 93 C | AutomationDirect (Contrinex) | [DW-HD-603-M12-200](https://www.automationdirect.com/pn/DW-HD-603-M12-200) | 1 | 226.00 | 226.00 | 2026-12-23 | the bracket's fixing point is measurement 28 |
 | T3 | Bottom thermocouples that stay on the machine: two washer thermocouples on a spring-plunger bracket behind the pot (they touch the end cap; the pot slides away from them). One goes to R19's second alarm in place of the pot's own; the other to T3b | Auber Instruments | [TC-K-WS](https://www.auberins.com/index.php?main_page=product_info&cPath=20_3&products_id=307) | 2 | 15.85 | 31.70 | 2026-12-05 | the bracket and plunger from shop stock |
 | T3b | The 'cool' check: type K to 4-20 mA transmitter, 0-1000 F, on the second T3 thermocouple, into one of the UR control box's analog inputs (24 V from the box), so the robot reads the pot's temperature itself before it unlocks; in R20's meter box | AutomationDirect (ProSense) | [XTH2-01000F-K](https://www.automationdirect.com/pn/XTH2-01000F-K) | 1 | 102.00 | 102.00 | 2026-12-23 | head-mount; R19's two relays stay the alarms |
-| T4 | Bonding cable for the lid fork to the cart's frame (the cart grounds at its parking spot) | McMaster-Carr | [6955K5](https://www.mcmaster.com/6955K5/) | 1 | 47.44 | 47.44 | 2026-12-23 |  |
-| T5 | Fingertips (pair), the lid fork's three plates (welded, with a 6 mm dowel at the back that keys the lid's notch) and the rest stand: 6061 and a dowel from shop stock, after PETG fit prints on the lab's printers | shop stock |  | 1 |  |  |  | not priced |
-| | **Total** | | | | | **767.14** | | |
+| T4 | Bonding cables: the lid station and the pot stand, each to the atomizer's bonding point (the arm's pedestal is bonded through its own ground, sheet item F6) | McMaster-Carr | [6955K5](https://www.mcmaster.com/6955K5/) | 2 | 47.44 | 94.88 | 2026-12-23 |  |
+| T5 | Fingertips (pair); the lid station (the fork's three plates, welded, with a 6 mm dowel at the back that keys the lid's notch, on an arm, a 30 x 40 post and a 200 x 200 foot); the pot stand (a plate with two nests, on a post): 6061 and a dowel from shop stock, after PETG fit prints of the fingertips and the fork on the lab's printers | shop stock |  | 1 |  |  |  | not priced |
+| T9 | The arm's pedestal: steel tube about 200 x 200 x 6, welded to a 450 x 450 x 20 foot plate and a top plate drilled to the UR10e's base pattern, with four concrete anchors sized to the loads in the README (the slab is sheet item F4) | shop-built |  | 1 |  |  |  | not priced; no quote asked |
+| | **Total** | | | | | **814.58** | | |
 
 ## Optional, not in either total: $6,484.00
 
@@ -58,4 +59,4 @@ The interlocks, the sensors that let the robot check its work, grounding on the 
 | T8 | Robotiq 2F-85: byu-vcl's cell has one; buying another | Robotiq | [2F-85](https://palletizing.robotiq.com/buy-robotiq-grippers-direct-adaptive-plug-and-play-cobot-grippers) | 1 | 5,240.00 | 5,240.00 | 2026-12-23 | MSRP 'from', on a promotion page |
 | | **Total** | | | | | **6,484.00** | | |
 
-**Cup by hand $1,640.57; with the robot's additions $2,407.71.** For comparison, B′ is $1,228.15 (`../BOM.md`).
+**Cup by hand $1,640.57; with the robot's additions $2,455.15.** For comparison, B′ is $1,228.15 (`../BOM.md`).
