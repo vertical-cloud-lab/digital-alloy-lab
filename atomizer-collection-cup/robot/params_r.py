@@ -166,17 +166,64 @@ KF_CLAMP_WING_DEG = 180.0   # the KF clamp's wing nut turned to -x, away from th
 DROP = 18.5                 # after unlocking, the pot drops this far below its seated height before it slides out
 PULL_OUT_Y = -260.0         # then it comes out toward the operator to here (M3: about 160 mm measured clear)
 
-# ------------------------------------------------------------------------------------- the robot's cart
-# byu-vcl's cell: a UR10e on a MiR250 (800 x 580) with a cabinet, the arm's base 800 mm above the floor. Parked
-# side-on in front of the machine; the lid fork is on a bracket at its side. Positions in the machine
-# frame (mm). The base has to sit about 900 mm behind the pot's axis: from 800 mm up, the elbow only clears the
-# chamber's front (elbow up) and the cart (not elbow down) from there (ur_reach_r.py). The lid fork's frame is the
-# lid's (the adapter's) frame, square to the machine like the adapter.
-CART = dict(
-    x=(-400.0, 400.0), y_front=-780.0, depth=580.0, top_z=P.Z_FLOOR + 800.0,
-    base=(0.0, -900.0, P.Z_FLOOR + 800.0), base_r=95.0,
-    fork=(430.0, -860.0, P.Z_FLOOR + 800.0 + 268.0),       # on a bracket off the cart's right side; the lidded
-                                                            # pot hangs in it while the cart moves (spring gate)
+# ------------------------------------------------------------------------------- the fixed cell (CB 154)
+# In CB 154 the UR10e is bolted down: no MiR250, nothing drives away (sgbaird, PR 647, 2026-12-24). The lid waits in
+# a lid station right in front of the cone, raised so the arm's wrist passes under it while the gripper works at the
+# cone (the wrist sits 240-360 mm in front of the pot and rises to about z +65). The pot slides out under it, rises
+# into the lid and locks: open for about 450 mm of travel, 5-8 s, against 15-20 s for the old carry to a cart. Then the
+# lidded pot slides out of the station toward the arm and goes to a two-nest pot stand by the pedestal: one nest for
+# the full pot, one for the clean pot that goes back on. Positions in the machine frame (mm).
+LID_STATION = dict(
+    y=PULL_OUT_Y,          # the lid's axis: over the end of the pot's slide
+    z=180.0,               # the lid's frame above the adapter's: its socket floor at z 138, its mouth at 121.5, the
+                           # fork's lower plate from z 140 (75 mm over the wrist at the cone) up to the top plate at 167
+    exit=170.0,            # the lidded pot slides this far out of the fork toward -y (the flange clears its front)
+    lift=0.5,              # and is lifted this much first, so its flange rides free between the fork's plates
+    approach=170.0,        # refit: the clean pot comes down this far in front of the station, then slides in under it
+    post_x=-240.0,         # the station's post, left of the lane, clear of the wrist as it turns the collar at the cone
+    post=(30.0, 40.0),     # its section (x, y)
+    foot=(200.0, 200.0, 10.0),   # its foot plate on the floor, anchored (two concrete screws) or weighted
+    short_slide=-125.0,    # if only ~160 mm is clear in front of the cone: slide this far, rise, then go forward
+    short_rise=115.0,      # (the pot's bottom then rides 122 mm over the floor; the tool's wrist, ~75 mm over it at
+                           # the cone, is what limits how tall a low obstacle may be)
+    short_obstacle=(-190.0, 65.0),   # the 160 mm case's low obstacle in the CAD sweep: near edge y, height over the
+                                     # floor (a guess, e.g. the hose loop on the floor; item 1 measures it)
+)
+LID_TOP_Z = AD["z_floor"] + LID["top_t"] + LID["boss_h"] + LID["valve_h"]   # +21: the check valve's top
+POT_STAND = dict(          # two nests (rest_stand()) on one plate, 170 mm apart, bonded to the pedestal
+    pitch=170.0, plate=(400.0, 220.0, 12.0),
+)
+
+# The atomizer around the cone, for placing the base. Estimates, not measurements: DAL PR 189's whole-machine model
+# (atomizer-viewport-cameras/cad/viz3d/model.py: AMAZEMET's 1000 x 800 x 1600 envelope, proportioned from the training
+# videos; its cone is at its x = 288) and byu-vcl PR 318's refined model (vertical-lab/repowder/model.py,
+# notes/repowder_refine.md). Converted as (x - 288, y, z - 238). That model's KF joint sits 56 mm higher than measured,
+# so heights near the cone may be that much high. The measuring sheet's items 10-13 and F1-F7 measure them.
+ROOM = dict(
+    chamber=((-403.0, -120.0, 182.0), (62.0, 120.0, 892.0)),      # D-shaped: flat front at y -120, half-round right end
+    cone_latches=[((-110.0, -150.0, 72.0), (-80.0, -105.0, 176.0)),  # the cone's two toggle latches on its front
+                  ((80.0, -150.0, 72.0), (110.0, -105.0, 176.0))],
+    furnace=dict(c=(-288.0, 0.0), r=135.0, z=(892.0, 1107.0), lid_top=1262.0),
+    lid_hinge=dict(x=-445.0, z=1110.0, open_deg=105.0),          # hinged on the left; opens up and over to the left
+    lid_knob=(-160.0, -15.0, 1225.0),                             # a ball on a stalk on the lid's right (two reads)
+    latch=dict(pivot=(-138.0, 72.0, 1092.0), grip=(-128.0, 72.0, 975.0)),   # over-center lever on the furnace's right
+    door=dict(x=-403.0, y=(-128.0, 128.0), z=(537.0, 877.0), hinge=(-423.0, 128.0), open_deg=100.0),   # left face
+    door_knobs=[(-440.0, -128.0, 797.0), (-440.0, -128.0, 602.0)],  # the two swing bolts' star knobs, front edge
+    stack=((-666.0, -60.0, 366.0), (-403.0, 60.0, 640.0)),        # the ultrasonic stack, riding on the door (45 deg)
+    hmi=dict(c=(512.0, 40.0, 1212.0), w=400.0, h=263.0, turn_deg=-25.0),   # Weintek touchscreen on an arm, faces front
+    cabinet=((-403.0, 165.0, -63.0), (342.0, 665.0, 1362.0)),     # the blue cabinet (and its frame) behind
+    heat_exchanger=((392.0, 140.0, -238.0), (872.0, 700.0, 662.0)),   # schematic in the model
+    vacuum_pump=((-1168.0, 120.0, -238.0), (-708.0, 340.0, 22.0)),    # schematic in the model
+)
+# Where people work, in plan (x0, y0, x1, y1): estimates for judging what a fixed base stands in
+ZONES = dict(
+    cup_by_hand=(-450.0, -1000.0, 450.0, -250.0),     # kneeling in front of the cone; the pot slides out toward you
+    lid_and_window=(-550.0, -800.0, 100.0, -250.0),  # standing to watch the melt through the lid and to open it
+    touchscreen=(250.0, -750.0, 750.0, -150.0),       # standing at the HMI
+    door_and_stack=(-1000.0, -750.0, -403.0, 450.0),  # the door's swing with the stack on it, and a person there
 )
 TOOL_IN = -110.0        # the tool comes in along its axis from this far back (mm), open and 4.5 mm low
 SLIDE_OUT = -260.0      # the pot slides out to here before it rises (85 mm clear of the chamber's front)
+
+# The arm's pedestal: chosen by fixed_base_r.py (robot/out/fixed_base.md). The base flange's center, machine frame.
+PEDESTAL = dict(base=(650.0, -900.0, P.Z_FLOOR + 600.0))

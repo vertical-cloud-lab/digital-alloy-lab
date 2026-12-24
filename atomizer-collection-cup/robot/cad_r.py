@@ -6,8 +6,10 @@ Frame and sizes: robot/params_r.py (z = 0 at the cone's KF joint, x to the opera
 operator). The cone, its KF flange and side port, the centering ring, O-ring, over-pressure ring and KF clamp are
 ../cad/parts.py's (as measured on 2026-12-04). Writes robot/out/:
 - twist_collar_cup.step (the cup on the cone, seated and locked), and a STEP and STL per part in robot/out/cad/;
-- checks.json / checks.md: masses, overlaps when seated, and the remove-and-refit sweep (tool approach, unlock,
-  drop, slide out; refit is the same states backwards), at the machine and at the lid fork.
+- checks.json / checks.md: masses, overlaps when seated, and the remove-and-refit sweeps of the fixed cell (CB 154):
+  at the cone (tool approach, unlock, drop, slide out; refit is the same states backwards) with the raised lid station
+  in front of it; the transfer from the cone up to the lid; the same states at the lid; the lidded pot leaving the
+  station; the 160 mm variant (slide 125 mm, rise, go forward) over a 90 mm obstacle; and the pot stand's nest.
 """
 
 import json
@@ -296,9 +298,9 @@ def check_valve():
 
 
 def lid_fork():
-    """The lid fork on the robot's cart, in the lid's frame: a plate with a slot open toward the robot (-y) that the
-    lid's flange rests on, with a dowel at the back that keys the flange's notch; and a top plate 1 mm over the
-    lid, slotted for the port boss, that stops the lid riding up while the pot is pushed into its O-ring."""
+    """The lid station's fork, in the lid's frame: a plate with a slot open toward the arm (-y) that the lid's flange
+    rests on, with a dowel at the back that keys the flange's notch; and a top plate 1 mm over the lid, slotted for the
+    port boss, that stops the lid riding up while the pot is pushed into its O-ring."""
     f, lid, a = R.FORK, R.LID, R.AD
     zt = a["z_floor"] + lid["top_t"]
     z_pl_top = zt - lid["flange_t"]
@@ -315,6 +317,23 @@ def lid_fork():
     top = top.cut(cq.Workplane("XY").circle(hw).extrude(f["plate_t"] + 2).val().translate((0, 0, z_top0 - 1)))
     back = box_span(-f["w"] / 2, f["w"] / 2, f["depth"] / 2 - 10, f["depth"] / 2, z_pl_top - f["plate_t"], z_top1)
     return [low, top, back]
+
+
+def lid_station():
+    """The fixed lid station in front of the cone (replaces the cart's fork), in the lid's frame: the fork, an arm
+    from its lower plate out to a post left of the lane, the post down to the floor, and its foot plate. The post
+    stands at x = post_x, clear of the wrist as it turns the collar at the cone."""
+    f, lid, a, ls = R.FORK, R.LID, R.AD, R.LID_STATION
+    zt = a["z_floor"] + lid["top_t"]
+    z_low = zt - lid["flange_t"] - f["plate_t"]
+    z_floor = P.Z_FLOOR - ls["z"]
+    px, (pw, pd) = ls["post_x"], ls["post"]
+    fx, fy, ft = ls["foot"]
+    arm = box_span(px - pw / 2, -f["w"] / 2 + 1.0, -40.0, 40.0, z_low, z_low + f["plate_t"])
+    post = box_span(px - pw / 2, px + pw / 2, -pd / 2, pd / 2, z_floor + ft, z_low)
+    gusset = box_span(px + pw / 2, px + pw / 2 + 60.0, -4.0, 4.0, z_low - 60.0, z_low)
+    foot = box_span(px - fx / 2, px + fx / 2, -fy / 2, fy / 2, z_floor, z_floor + ft)
+    return lid_fork() + [arm.fuse(gusset), post, foot]
 
 
 # ------------------------------------------------------------------------------------ the robot's tooling
@@ -362,15 +381,26 @@ def gripper_body(gap):
 
 
 def rest_stand():
-    """The grounded rest stand on the cart, in its own frame (the pot's bottom at z = 0): a nest that guides the
-    tube and a bonding lug."""
+    """One nest of the pot stand, in its own frame (the pot's bottom at z = 0): a ring that guides the tube."""
     p = R.POT
     rt = p["tube_od"] / 2
-    base = box_span(-70, 70, -70, 70, -12, 0)
     nest = PT.tube(rt + 8.0, rt + 1.0, 0.0, 40.0)
     flare = PT.revolve([(rt + 1.0, 40.0), (rt + 8.0, 40.0), (rt + 8.0, 46.0), (rt + 6.0, 46.0)])
-    lug = box_span(70, 90, -10, 10, -12, -4)
-    return [base, nest, flare, lug]
+    return [nest, flare]
+
+
+def pot_stand():
+    """The pot stand by the pedestal (replaces the cart's rest stand), in its own frame (the nests' floors at z = 0,
+    the nests at x = -/+ pitch/2): a plate with two nests, one for the full lidded pot, one for the clean pot, and a
+    bonding lug. It stands on its own post (or a shelf off the pedestal) at bench height."""
+    ps = R.POT_STAND
+    w, d, t = ps["plate"]
+    out = [box_span(-w / 2, w / 2, -d / 2, d / 2, -t, 0)]
+    for sx in (-1, 1):
+        for part in rest_stand():
+            out.append(part.translate((sx * ps["pitch"] / 2, 0, 0)))
+    out.append(box_span(w / 2, w / 2 + 20, -10, 10, -t, -t + 8))
+    return out
 
 
 # ---------------------------------------------------------------------------------------- the machine
@@ -443,15 +473,35 @@ def static_cup():
             ("radial O-ring AS568-235 (FKM)", cached("oring", oring_r), FKM, "FKM")]
 
 
+STATION_NAMES = ["lid station: fork's lower plate and dowel", "lid station: fork's top plate",
+                 "lid station: fork's back plate", "lid station: arm and gusset", "lid station: post",
+                 "lid station: foot"]
+GRAY = (0.35, 0.36, 0.38)
+
+
 def static_lid():
-    """The lid, its pins, O-ring and check valve (items 0-3), then the fork's plates (4-6)."""
+    """The lid, its pins, O-ring and check valve (items 0-3), then the lid station (4-9), in the lid's frame."""
     return ([("lid (6061)", cached("lid", lid_body), ALU, "6061"), ("lid pins (3)", cached("pins", pins), STEEL_DK, "416"),
              ("lid O-ring AS568-235 (FKM)", cached("oring", oring_r), FKM, "FKM"),
              ("check valve R11 (envelope)", cached("valve", check_valve), STEEL, "316")] +
-            [(f"lid fork plate {i}", s, (0.35, 0.36, 0.38), "6061") for i, s in enumerate(cached("fork", lid_fork))])
+            [(STATION_NAMES[i], sh, GRAY, "6061") for i, sh in enumerate(cached("station", lid_station))])
 
 
-N_LID = 4   # static_lid()[:N_LID] is the lid with what travels on it; the rest is the fork
+N_LID = 4   # static_lid()[:N_LID] is the lid with what travels on it; the rest is the station
+
+
+def in_cup_frame(items):
+    """Lid-frame items placed at the lid station in front of the cone."""
+    ls = R.LID_STATION
+    return [(n, sh.translate((0, ls["y"], ls["z"])), c, m) for n, sh, c, m in items]
+
+
+def obstacle():
+    """The 160 mm case: something low in front of the cone (the hose loop on the floor, say), from short_obstacle's
+    y forward, short_obstacle's height above the floor. Its size is a guess until item 1 is measured."""
+    y0, h = R.LID_STATION["short_obstacle"]
+    return [("low obstacle in front (160 mm case)", box_span(-300, 300, -700, y0, P.Z_FLOOR, P.Z_FLOOR + h),
+             (0.8, 0.3, 0.3), "steel")]
 
 
 # --------------------------------------------------------------------------------------------- checks
@@ -516,6 +566,52 @@ def path_states():
     return st
 
 
+def closed_tool(yaw=-22.5):
+    return dict(gap=R.FINGERTIP["closed_gap"], yaw=yaw, dy_local=0.0, dz=0.0)
+
+
+def transfer_states():
+    """From the end of the slide out (under the station) straight up to the drop's height under the lid."""
+    ls = R.LID_STATION
+    return [dict(step="rise to the lid", twist=0.0, dz=float(dz), dy=ls["y"], tool=closed_tool())
+            for dz in np.linspace(-R.DROP, ls["z"] - R.DROP, 10)[1:]]
+
+
+def lid_states():
+    """At the lid, in its frame: the pot rises into it (the drop backwards), then the collar turns 0 -> 45 deg (the
+    unlock backwards). The tool stays closed: it brought the pot up from the cone."""
+    names = {"drop": "up into the lid", "unlock": "lock the lid"}
+    return [dict(s, step=names[s["step"]]) for s in reversed(path_states()) if s["step"] in names]
+
+
+def refit_lane_states():
+    """Refit: the clean pot comes down in front of the station, at y = y - approach, to the lane's height, and slides
+    in under the station to y = -260 (from there on it is the slide out backwards, swept at the cone)."""
+    ls = R.LID_STATION
+    y0 = ls["y"] - ls["approach"]
+    st = [dict(step="refit: down in front", twist=0.0, dz=float(dz), dy=y0, tool=closed_tool())
+          for dz in np.linspace(ls["z"] + 80.0, -R.DROP, 7)]
+    st += [dict(step="refit: in under the station", twist=0.0, dz=-R.DROP, dy=float(y), tool=closed_tool())
+           for y in np.linspace(y0, ls["y"], 5)[1:]]
+    return st
+
+
+def short_states():
+    """The 160 mm case: slide out only short_slide, rise short_rise in front of the cone, go forward under the
+    station, then rise to the lid."""
+    ls = R.LID_STATION
+    y1, z1 = ls["short_slide"], -R.DROP + ls["short_rise"]
+    st = [dict(step="short: slide out", twist=0.0, dz=-R.DROP, dy=float(y), tool=closed_tool())
+          for y in np.linspace(0.0, y1, 6)[1:]]
+    st += [dict(step="short: rise", twist=0.0, dz=float(z), dy=y1, tool=closed_tool())
+           for z in np.linspace(-R.DROP, z1, 5)[1:]]
+    st += [dict(step="short: forward", twist=0.0, dz=z1, dy=float(y), tool=closed_tool())
+           for y in np.linspace(y1, ls["y"], 5)[1:]]
+    st += [dict(step="short: rise to the lid", twist=0.0, dz=float(z), dy=ls["y"], tool=closed_tool())
+           for z in np.linspace(z1, ls["z"] - R.DROP, 4)[1:]]
+    return st
+
+
 SKIP = {("adapter (316L, from 4 in bar)", "adapter pins (3)"), ("lid (6061)", "lid pins (3)")}
 
 
@@ -549,12 +645,12 @@ def sweep(states, statics, label):
 
 def lidded_exit(lid):
     """With the lid locked on, the pot lifts 0.5 mm (the flange then has 0.5 mm to each of the fork's plates) and
-    slides out toward the robot with the lid and its valve, the tool still closed on the collar at 45 deg; the
-    fork's plates and dowel stay. A lidded pot coming back runs it in reverse, until the notch meets the dowel."""
+    slides out toward the arm (-y) with the lid and its valve, the tool still closed on the collar at 45 deg, until
+    the flange is clear of the fork; the station stays."""
     travel, fork = lid[:N_LID], lid[N_LID:]
-    f, tw, lift = R.FINGERTIP, R.COL["twist_deg"], 0.5
+    f, tw, lift = R.FINGERTIP, R.COL["twist_deg"], R.LID_STATION["lift"]
     out = []
-    for dy in np.linspace(0.0, R.PULL_OUT_Y, 9):
+    for dy in np.linspace(0.0, -R.LID_STATION["exit"], 9):
         dy = float(dy)
         tool = dict(gap=f["closed_gap"], yaw=tw - 22.5, dy_local=0.0, dz=0.0)
         mv = moving(dict(twist=tw, dz=lift, dy=dy, tool=tool))
@@ -567,9 +663,54 @@ def lidded_exit(lid):
                 v = overlap(s, ss)
                 if v > 1e-3:
                     hits.append(dict(moving=n, static=ns, overlap_mm3=round(v, 3)))
-        out.append(dict(at="lid fork", step="lidded pot out", twist_deg=round(tw, 2), dz=lift, dy=round(dy, 1),
+        out.append(dict(at="lid station", step="lidded pot out", twist_deg=round(tw, 2), dz=lift, dy=round(dy, 1),
                         tool_yaw=round(tw - 22.5, 1), tool_dy=0.0, tool_dz=0.0, gap=f["closed_gap"], hits=hits))
     return out
+
+
+def stand_sweep():
+    """At the pot stand, in its frame: the full pot with its lid (collar at 45 deg) goes down into one nest and the
+    clean pot (collar at 0 deg) comes up out of the other, each held by the closed tool."""
+    stand = [(f"pot stand {i}", sh, GRAY, "6061") for i, sh in enumerate(cached("stand", pot_stand))]
+    lid = static_lid()[:N_LID]
+    h, px = -R.POT["z_bot"], R.POT_STAND["pitch"] / 2
+    out = []
+    for nest, x, tw in (("full", -px, R.COL["twist_deg"]), ("clean", px, 0.0)):
+        for up in np.linspace(60.0, 0.0, 5):
+            dz = h + float(up)
+            mv = moving(dict(twist=tw, dz=dz, dy=0.0, tool=closed_tool(tw - 22.5)))
+            if nest == "full":
+                mv += [(n, sh.translate((0, 0, dz)), c, m) for n, sh, c, m in lid]
+            hits = []
+            for n, sh, _, _ in mv:
+                if n.startswith("weld"):
+                    continue
+                for ns, ss, _, _ in stand:
+                    v = overlap(sh.translate((x, 0, 0)), ss)
+                    if v > 1e-3:
+                        hits.append(dict(moving=n, static=ns, overlap_mm3=round(v, 3)))
+            out.append(dict(at="pot stand", step=f"{nest} pot: into its nest" if nest == "full"
+                            else "clean pot: out of its nest", twist_deg=tw, dz=round(float(up), 1), dy=0.0,
+                            tool_yaw=tw - 22.5, tool_dy=0.0, tool_dz=0.0, gap=R.FINGERTIP["closed_gap"], hits=hits))
+    if out and out[-1]["step"].startswith("clean"):   # the clean pot leaves: list its states bottom-up
+        k = len(out) // 2
+        out = out[:k] + out[k:][::-1]
+    return out
+
+
+def short_margin(states, obs):
+    """Smallest gap from the pot, collar and tool to the low obstacle along the 160 mm path, and to the floor."""
+    floor = [x for x in machine() if x[0] == "concrete floor"][0][1]
+    best = dict(to_obstacle=1e9, to_obstacle_at="", to_floor=1e9)
+    for stt in states:
+        for n, sh, _, _ in moving(stt):
+            if n.startswith(("weld", "catch", "liner")):
+                continue
+            g = gap_between(sh, obs)
+            if g < best["to_obstacle"]:
+                best.update(to_obstacle=g, to_obstacle_at=f"{n}, {stt['step']}")
+            best["to_floor"] = min(best["to_floor"], gap_between(sh, floor))
+    return {k: (round(v, 1) if isinstance(v, float) else v) for k, v in best.items()}
 
 
 def clearances():
@@ -623,16 +764,17 @@ def main():
     stat = static_cup()
     mach = machine()
     seated = moving(dict(twist=R.COL["twist_deg"], dz=0.0, dy=0.0))
-    lid = static_lid()
+    lid = static_lid()              # the lid and the station, in the lid's frame
+    station = in_cup_frame(lid)     # the same, at the machine
     tool = [x for x in moving(dict(twist=45.0, dz=0.0, dy=0.0, tool=dict(gap=79.0, yaw=22.5, dy_local=0.0, dz=0.0)))
             if x[0].startswith(TOOL_PREFIX)]
-    stand = [(f"rest stand {i}", s, (0.35, 0.36, 0.38), "6061") for i, s in enumerate(rest_stand())]
+    stand = [(f"pot stand {i}", s, GRAY, "6061") for i, s in enumerate(cached("stand", pot_stand))]
 
     # ---- exports
     asm = cq.Assembly(name="twist_collar_cup")
     used = set()
     near = [x for x in mach if not x[0].startswith(("base rail", "blue cabinet", "chamber", "concrete"))]
-    for n, s, c, m in near + stat + seated:
+    for n, s, c, m in near + stat + seated + station:
         nm = "".join(ch if ch.isalnum() else "_" for ch in n)[:60]
         k = 1
         while nm in used:
@@ -643,9 +785,10 @@ def main():
     asm.save(str(OUT / "twist_collar_cup.step"))
     exports = {"adapter": stat[0][1], "adapter_pins": stat[1][1], "oring_AS568-235": stat[2][1],
                "pot_body": seated[0][1], "retaining_ring": seated[1][1], "collar": cached("collar", collar_home),
-               "lid": lid[0][1], "lid_fork": lid[N_LID][1].fuse(*[x[1] for x in lid[N_LID + 1:]]),
+               "lid": lid[0][1], "lid_fork": lid[N_LID][1].fuse(*[x[1] for x in lid[N_LID + 1:N_LID + 3]]),
+               "lid_station": lid[N_LID][1].fuse(*[x[1] for x in lid[N_LID + 1:]]),
                "fingertip": cached(("tips", 79.0), lambda: fingertips(79.0))[1],
-               "rest_stand": stand[0][1].fuse(*[s for _, s, _, _ in stand[1:]])}
+               "pot_stand": stand[0][1].fuse(*[s for _, s, _, _ in stand[1:]])}
     for k, s in exports.items():
         cq.exporters.export(s, str(OUT / "cad" / f"{k}.step"))
         cq.exporters.export(s, str(OUT / "cad" / f"{k}.stl"), tolerance=0.05, angularTolerance=0.2)
@@ -653,7 +796,7 @@ def main():
 
     # ---- masses
     res["mass"] = dict(cup_static=mass_table(stat), pot=mass_table(seated), lid=mass_table(lid[:N_LID]),
-                       tooling=mass_table(tool))
+                       tooling=mass_table(tool), lid_station=mass_table(lid[N_LID:]), pot_stand=mass_table(stand))
     m_pot = sum(r["mass_kg"] for r in res["mass"]["pot"])
     m_lid = sum(r["mass_kg"] for r in res["mass"]["lid"])
     m_tips = sum(r["mass_kg"] for r in res["mass"]["tooling"] if r["part"].startswith("fingertip"))
@@ -675,7 +818,7 @@ def main():
     lrows = []   # the lid, its pins, O-ring and valve in the fork, against each other and the fork's plates and dowel
     for i, (ni, si, _, _) in enumerate(lid):
         for nj, sj, _, _ in lid[i + 1:]:
-            if (ni, nj) in SKIP or (ni.startswith("lid fork") and nj.startswith("lid fork")):   # one weldment
+            if (ni, nj) in SKIP or (ni.startswith("lid station") and nj.startswith("lid station")):   # one weldment
                 continue
             v = overlap(si, sj)
             if v > 1e-3:
@@ -683,12 +826,25 @@ def main():
     res["lid_static_interferences"] = lrows
     print(f"static done ({time.time() - t0:.0f} s): {rows} {lrows}", flush=True)
 
-    # ---- the remove-and-refit sweep, at the machine and at the lid fork
-    sw = sweep(path_states(), stat + mach, "machine")
-    print(f"machine sweep done ({time.time() - t0:.0f} s)", flush=True)
-    sw += sweep(path_states(), lid, "lid fork")
+    # ---- the remove-and-refit sweeps of the fixed cell
+    sw = sweep(path_states(), stat + mach + station, "cone")
+    print(f"cone sweep done ({time.time() - t0:.0f} s)", flush=True)
+    sw += sweep(transfer_states(), stat + mach + station, "cone to lid")
+    sw += sweep(lid_states(), lid, "lid station")
     sw += lidded_exit(lid)
+    print(f"lid sweeps done ({time.time() - t0:.0f} s)", flush=True)
+    sw += sweep(refit_lane_states(), mach + station, "refit lane")
+    obs = obstacle()
+    sw += sweep(short_states(), stat + mach + station + obs, "160 mm case")
+    sw += stand_sweep()
     res["sweep"] = sw
+    normal = [x for x in path_states() if x["step"] == "slide out"]
+    res["short_case"] = dict(obstacle=dict(near_edge_y=R.LID_STATION["short_obstacle"][0],
+                                           height_over_floor=R.LID_STATION["short_obstacle"][1]),
+                             margins_mm=short_margin(short_states(), obs[0][1]),
+                             normal_slide_hits=sorted({h["moving"] for x in sweep(normal, obs, "normal slide")
+                                                       for h in x["hits"]}))
+    print(f"short case: {res['short_case']} ({time.time() - t0:.0f} s)", flush=True)
     res["sweep_summary"] = dict(states=len(sw), states_with_hits=sum(1 for s in sw if s["hits"]),
                                 pairs=sorted({(s["at"], h["moving"], h["static"]) for s in sw for h in s["hits"]}))
     print(f"sweeps done ({time.time() - t0:.0f} s): {res['sweep_summary']}", flush=True)
@@ -702,7 +858,7 @@ def main():
 def write_md(res):
     L = ["# Twist-collar cup: CAD checks", "", "Written by `robot/cad_r.py` from `robot/params_r.py`.", ""]
     L += ["## Masses", "", "| Part | Material | Mass (kg) |", "|---|---|---:|"]
-    for grp in ("cup_static", "pot", "lid"):
+    for grp in ("cup_static", "pot", "lid", "lid_station", "pot_stand"):
         for r in res["mass"][grp]:
             if r["part"].startswith("weld"):
                 continue
@@ -719,16 +875,29 @@ def write_md(res):
         L.append("None: every cup part against every other and against the machine (the pins pressed into their "
                  "holes are left out).")
     ss = res["sweep_summary"]
-    L += ["", "## The remove-and-refit sweep", "",
-          f"{ss['states']} states, {ss['states_with_hits']} with an overlap. At the machine: the tool comes in open and "
-          "4.5 mm low, lifts its ribs into the collar's notches and closes; the collar turns 45 → 0° while the helix "
-          f"lowers the pot 6 mm; the pot drops to {R.DROP} mm below seated; it slides out to y = {R.PULL_OUT_Y:.0f}. "
-          "Each state checks the pot, collar, ring, puck, liner, fingertips, 2F-85, tool changer and wrist against "
-          "the adapter, its pins and O-ring, the cone, the KF hardware and side port, the couplings, rails, cabinet, "
-          "chamber and floor, and the tool against the pot it carries. The same states run at the lid fork, and "
-          "then the lidded pot leaves it: up 0.5 mm and out to y = -260 with the lid and its check valve, against the "
-          "fork's plates and dowel. Refit is the same states backwards.", "",
-          "The lid sitting in its fork, against the fork's plates and dowel (its pins pressed into their holes left "
+    ls = R.LID_STATION
+    sc = res["short_case"]
+    L += ["", "## The remove-and-refit sweeps (fixed arm, lid station at the machine)", "",
+          f"{ss['states']} states, {ss['states_with_hits']} with an overlap. **At the cone:** the tool comes in open "
+          "and 4.5 mm low, lifts its ribs into the collar's notches and closes; the collar turns 45 → 0° while the "
+          f"helix lowers the pot 6 mm; the pot drops to {R.DROP} mm below seated; it slides out to y = "
+          f"{R.PULL_OUT_Y:.0f}, under the lid station (its lid's axis at y = {ls['y']:.0f}, {ls['z']:.0f} mm above "
+          "the adapter's frame). Each state checks the pot, collar, ring, puck, liner, fingertips, 2F-85, tool "
+          "changer and wrist against the adapter, its pins and O-ring, the cone, the KF hardware and side port, the "
+          "couplings, rails, cabinet, chamber, floor and the station with a lid in it, and the tool against the pot "
+          f"it carries. **Cone to lid:** the pot rises {ls['z']:.0f} mm under the lid. **At the lid station:** it "
+          "rises into the lid and the collar turns 0 → 45°; then the lidded pot lifts "
+          f"{ls['lift']} mm and slides {ls['exit']:.0f} mm out of the fork with its valve. **Refit lane:** the "
+          f"clean pot comes down {ls['approach']:.0f} mm in front of the station and slides in under it; from y = "
+          f"{ls['y']:.0f} on, refit is the cone's states backwards. **160 mm case:** slide out "
+          f"{-ls['short_slide']:.0f} mm, rise {ls['short_rise']:.0f} mm, go forward under the station, rise to the "
+          f"lid, against a low obstacle from y = {sc['obstacle']['near_edge_y']:.0f} forward, "
+          f"{sc['obstacle']['height_over_floor']:.0f} mm tall (a guess until measuring-sheet item 1 is taken). "
+          "**Pot stand:** the full lidded pot goes down into one nest, the clean pot comes up out of the other.", "",
+          f"In the 160 mm case the closest the pot, collar or tool comes to the obstacle is "
+          f"{sc['margins_mm']['to_obstacle']} mm ({sc['margins_mm']['to_obstacle_at']}); the normal 260 mm slide "
+          "would run " + (", ".join(sc["normal_slide_hits"]) or "nothing") + " into it.", "",
+          "The lid sitting in its station, against the fork's plates and dowel (its pins pressed into their holes left "
           "out): " + ("; ".join(f"{r['a']} × {r['b']} ({r['overlap_mm3']} mm³)" for r in res["lid_static_interferences"])
                       or "no overlaps") + ".", "",
           "| At | Step | Collar (°) | Pot dz | Pot dy | Tool yaw | Tool dy | Tool dz | Gap | Overlaps |",
