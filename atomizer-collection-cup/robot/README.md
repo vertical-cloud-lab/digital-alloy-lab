@@ -450,6 +450,11 @@ The largest lines are:
 
 ## Dimensions still to measure on the machine
 
+**To take them, print [`measuring_sheet.pdf`](measuring_sheet.pdf)** (one Letter page, front and back, made by
+[`measuring_sheet.py`](measuring_sheet.py)). It puts the two that could change the design first (the clear room in
+front of the cone, and the floor), then the rest in the order you meet them at the machine, then what a fixed arm's
+base needs (items F1-F7, which replace 24 and 25 below), and last the stock-cup items, marked optional.
+
 Items 1–14 are from the lab's records (the Dec 23 status comment on this issue). Items 15–28 are what this design
 and the robot add. "Now" is what the CAD assumes.
 
