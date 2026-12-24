@@ -503,8 +503,8 @@ asked).
   the collar, is what limits the height: in the CAD and in the arm's model it clears a 65 mm obstacle by 10 mm. The
   normal 260 mm slide would run the pot into such an obstacle. At the recommended base the short path solves in 209
   poses. Apart from the wrist over the obstacle, every link stays at least 53 mm from everything.
-  The lid station's foot, 200 mm square beside the lane, would stand where such an obstacle lies, so it would need
-  to stand clear of it or the station to hang from the chamber's front or the frame. That isn't designed.
+  The lid station's 200 mm square foot, beside the lane, would stand where such an obstacle lies. It would have to
+  move clear of it, or the station hang from the chamber's front or the frame. That isn't designed.
 - **If it's taller or closer,** the pot can't leave toward the front. It would have to drop and slide out sideways,
   between the base rails (item 12), with the station moved to that side. That isn't designed.
 
