@@ -57,6 +57,7 @@ passes a pad); and findings 2, 5, 6 and 7 of the report.
 | Mounting holes and sharp corners (`checks/mounting_holes.json`, `checks/sharp_corners.json`) | As round 2 at the mounting holes (report, finding 11). 72 sharp corners against round 2's 67 (finding 12) |
 | The scan head's RS-422 pairs, ringing and the barrier's capacitance, with the repo's own models ([`../../out/crosstalk_rerun.si.json`](../../out/crosstalk_rerun.si.json)) | Equal to round 2 in every figure |
 | Via holes against the paste apertures; courtyards; the buck converter's nets ([`../../out/via_under_paste.json`](../../out/via_under_paste.json), [`../../out/buck_nodes.json`](../../out/buck_nodes.json)) | Only U1's four thermal vias are under paste, as in round 2. No two courtyards overlap. The buck's switch, feedback and bootstrap nets are round 2's |
+| The order zip against a fresh plot of `round2b.kicad_pcb`, line by line ([`../../out/zip_vs_fresh_plot_round2b.json`](../../out/zip_vs_fresh_plot_round2b.json)) | 0 differing lines in its 14 files |
 
 Not done: JLCDFM (a vendor tool; the study ran it for round 2).
 
