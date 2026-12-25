@@ -65,8 +65,11 @@ an 0603 from `GATE_OUT` to `GND_L`) can take a resistor as well as a capacitor. 
 turns out to be a 5 V input (S6: nobody has this unit's interface sheet), R34 as 1 kΩ and 750 Ω in C79's place
 give 4.9 V from the 12 V driver, with 49 mW in R34 (arithmetic: 750 Ω beside R35's 10 kΩ is 698 Ω, and
 12 V × 698 / 1698; 7 V squared over 1 kΩ). That is two values on parts already placed, against board change 3's
-solder jumper. The source resistance becomes about 410 Ω, which would need checking against the laser's input and
-the cable once the input is known. This is a use for a footprint that is already there, not a request.
+solder jumper. The source resistance becomes about 410 Ω, so it suits only an input that draws well under 1 mA:
+one that draws the sibling guide's 6 mA would pull it down to about 2.5 V (arithmetic: 6 mA × 410 Ω, added
+13:39 UTC), and a 50 Ω input would get 0.5 V. So it fits a logic-level input that 12 V would damage, and nothing
+else; the measurement in S6's fix says which input it is. This is a use for a footprint that is already there,
+not a request.
 
 **Considered and not proposed**, because each adds parts for something the machine already covers or that a
 procedure covers better:
