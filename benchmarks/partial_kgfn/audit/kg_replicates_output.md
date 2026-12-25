@@ -22,17 +22,18 @@ published (a) runs used 2 threads, so these states are rebuilt with 2 (`PKGFN_RE
 | 3 | step0 | energy | yes | not stored | energy 8 | 28 / 13 of 28 | 8 / 5 of 8 | energy 8 | 28 / 28 of 28 | 8 / 8 of 8 |
 | 0 | step60 | scan | yes | 5e-09 (6 groups) | scan 4, calphad 2 | 7 / 7 of 15 | 4 / 4 of 6 | energy 4, powder 2 | 7 / 6 of 15 | 4 / 4 of 6 |
 | 3 | step60 | calphad | yes | 2e-10 (5 groups) | calphad 6 | 15 / 15 of 15 | 6 / 6 of 6 | energy 6 | 15 / 3 of 15 | 6 / 1 of 6 |
+| 6 | step60 | calphad | yes | 2e-09 (5 groups) | calphad 4, energy 2 | 7 / 3 of 15 | 4 / 2 of 6 | powder 5, energy 1 | 10 / 0 of 15 | 5 / 1 of 6 |
 
-Replicate 0 gives the run's logged group and value at 6 of 6 states.
+Replicate 0 gives the run's logged group and value at 7 of 7 states.
 
 | states | rule | two redraws pick the same group | the same candidate | a redraw picks the pooled choice's group | its candidate |
 |---|---|---|---|---|---|
 | start (4) | kg per cost (the code's) | 75% | 40% | 81% | 53% |
 | start (4) | gain per cost | 89% | 64% | 94% | 75% |
-| mid-run (2) | kg per cost (the code's) | 73% | 73% | 83% | 83% |
-| mid-run (2) | gain per cost | 73% | 30% | 83% | 42% |
-| all (6) | kg per cost (the code's) | 75% | 47% | 82% | 61% |
-| all (6) | gain per cost | 86% | 57% | 91% | 66% |
+| mid-run (3) | kg per cost (the code's) | 64% | 56% | 78% | 67% |
+| mid-run (3) | gain per cost | 71% | 20% | 83% | 33% |
+| all (7) | kg per cost (the code's) | 72% | 45% | 80% | 58% |
+| all (7) | gain per cost | 84% | 52% | 90% | 60% |
 
 ## How large the noise and the drift are, by group
 
@@ -48,12 +49,12 @@ about 5% of candidates would have |t| > 2.
 | start (4 states) | energy | 64 | +8.0e-04 | 6.4e-04 | 33 (52%) | 5.8e-04 | 3.2e-04 | 1 | -2.6e-04 | 27 (42%) | 0.63 |
 | start (4 states) | scan | 64 | -1.1e-04 | 1.3e-04 | 27 (42%) | 5.8e-06 | 2.6e-06 | 22 | -1.2e-04 | 53 (83%) | 1.02 |
 | start (4 states) | thermal | 64 | +4.0e-08 | 1.3e-06 | 23 (36%) | 0.0e+00 | 0.0e+00 | 62 | +4.0e-08 | 51 (80%) | 1.00 |
-| mid-run (2 states) | calphad | 32 | -4.5e-08 | 1.3e-07 | 7 (22%) | 0.0e+00 | 0.0e+00 | 29 | -6.6e-08 | 25 (78%) | 1.00 |
-| mid-run (2 states) | powder | 32 | -5.0e-05 | 1.7e-05 | 7 (22%) | 8.9e-06 | 7.6e-06 | 7 | -5.6e-05 | 27 (84%) | 1.22 |
-| mid-run (2 states) | energy | 32 | +1.9e-05 | 1.4e-05 | 13 (41%) | 2.6e-05 | 1.7e-05 | 4 | -4.9e-06 | 8 (25%) | 0.40 |
-| mid-run (2 states) | scan | 32 | +3.6e-06 | 2.6e-05 | 13 (41%) | 0.0e+00 | 0.0e+00 | 23 | +3.6e-06 | 20 (62%) | 1.00 |
-| mid-run (2 states) | thermal | 31 | -9.4e-06 | 3.8e-06 | 12 (39%) | 0.0e+00 | 0.0e+00 | 31 | -9.4e-06 | 22 (71%) | 1.00 |
-| mid-run (2 states) | mech | 1 | +1.3e-05 | 7.2e-05 | 1 (100%) | 0.0e+00 | 0.0e+00 | 1 | +1.3e-05 | 0 (0%) | 1.00 |
+| mid-run (3 states) | calphad | 48 | -4.5e-08 | 1.3e-07 | 16 (33%) | 0.0e+00 | 0.0e+00 | 45 | -6.6e-08 | 33 (69%) | 1.00 |
+| mid-run (3 states) | powder | 48 | -6.4e-05 | 1.9e-05 | 10 (21%) | 1.7e-05 | 1.6e-05 | 12 | -7.3e-05 | 40 (83%) | 1.07 |
+| mid-run (3 states) | energy | 48 | +6.1e-06 | 2.1e-05 | 23 (48%) | 9.6e-06 | 8.3e-06 | 18 | -6.2e-06 | 14 (29%) | 1.00 |
+| mid-run (3 states) | scan | 48 | +2.9e-06 | 2.6e-05 | 22 (46%) | 0.0e+00 | 0.0e+00 | 39 | +2.9e-06 | 27 (56%) | 1.00 |
+| mid-run (3 states) | thermal | 47 | -3.3e-06 | 2.7e-06 | 19 (40%) | 0.0e+00 | 0.0e+00 | 47 | -3.3e-06 | 32 (68%) | 1.00 |
+| mid-run (3 states) | mech | 1 | +1.3e-05 | 7.2e-05 | 1 (100%) | 0.0e+00 | 0.0e+00 | 1 | +1.3e-05 | 0 (0%) | 1.00 |
 
 ## The picked candidate
 
@@ -70,8 +71,26 @@ whether it is also the pick by gain per cost in replicate 0.
 | 3 | step0 | energy | 100 | +4.50e-03 | +3.55e-03 | 6.6e-04 | 3.77e-03 | -2.21e-04 | 0 of 8 | 0 of 8 | yes |
 | 0 | step60 | scan | 100 | +1.32e-04 | +9.82e-05 | 5.5e-05 | 1.22e-06 | +9.70e-05 | 0 of 6 | 5 of 6 | no |
 | 3 | step60 | calphad | 1 | +5.81e-06 | +7.23e-06 | 7.4e-07 | 0.00e+00 | +7.23e-06 | 0 of 6 | 6 of 6 | no |
+| 6 | step60 | calphad | 1 | +1.03e-06 | +1.44e-06 | 8.0e-07 | 0.00e+00 | +1.44e-06 | 0 of 6 | 6 of 6 | no |
 
-With the run's own fantasies, the step taken is also the pick by gain per cost at 2 of 6 states, and its gain is exactly 0 at 3.
+With the run's own fantasies, the step taken is also the pick by gain per cost at 2 of 7 states, and its gain is exactly 0 at 4.
+
+## One line per state
+
+The step the run took (the pick of its own fantasies), how much of its value is gain over all R x 8 fantasies,
+t = mean drift / its standard error over the R replicates, and what the two rules pick over the R replicates.
+
+| seed | state | spend | the run's step (cost) | its kg, the run's fantasies | mean kg | mean gain | fantasies' share of kg that is gain | replicates with gain exactly 0 | t of the drift | picks by kg per cost | picks by gain per cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | step0 | 16816 | calphad (1) | +4.30e-05 | +3.24e-05 | 2.37e-05 | 73% | 3 of 8 | +0.6 | calphad 4, energy 4 | energy 6, calphad 2 |
+| 1 | step0 | 16816 | calphad (1) | +1.36e-04 | +1.28e-04 | 1.53e-04 | 120% | 0 of 8 | -1.1 | calphad 8 | calphad 8 |
+| 2 | step0 | 16816 | calphad (1) | +7.51e-06 | +6.50e-06 | 0.00e+00 | 0% | 8 of 8 | +2.6 | energy 6, calphad 2 | energy 8 |
+| 3 | step0 | 16816 | energy (100) | +4.50e-03 | +3.55e-03 | 3.77e-03 | 106% | 0 of 8 | -1.0 | energy 8 | energy 8 |
+| 0 | step60 | 20589 | scan (100) | +1.32e-04 | +9.82e-05 | 1.22e-06 | 1% | 5 of 6 | +4.1 | scan 4, calphad 2 | energy 4, powder 2 |
+| 3 | step60 | 20143 | calphad (1) | +5.81e-06 | +7.23e-06 | 0.00e+00 | 0% | 6 of 6 | +23.9 | calphad 6 | energy 6 |
+| 6 | step60 | 19648 | calphad (1) | +1.03e-06 | +1.44e-06 | 0.00e+00 | 0% | 6 of 6 | +4.4 | calphad 4, energy 2 | powder 5, energy 1 |
+
+After step 0: at 3 of 3 states the step the run took has a gain of exactly 0 in all replicates or all but one, and at 3 of 3 the group picked most often by gain per cost is another group.
 
 ## Each group's best candidate per unit cost, pooled over the replicates
 
@@ -87,6 +106,7 @@ value in the row under each rule.
 | 3 | step0 | +0.575, 0.000 | +0.158, 0.278 | +35.499, 37.707 | +0.591, 1.050 | +0.053, 0.000 | - | - | energy | energy |
 | 0 | step60 | +0.801, 0.466 | +0.022, 0.469 | +0.588, 1.285 | +0.982, 0.076 | +0.027, 0.000 | - | +0.043, 0.000 | scan | energy |
 | 3 | step60 | +7.225, 0.000 | +0.051, 0.189 | +2.872, 2.037 | +0.277, 0.000 | +0.014, 0.000 | - | - | calphad | energy |
+| 6 | step60 | +1.438, 0.000 | +0.073, 0.219 | +0.759, 0.111 | +0.132, 0.000 | +0.203, 0.000 | - | - | calphad | powder |
 
 ## The same data, other NUTS draws
 

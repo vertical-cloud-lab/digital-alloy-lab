@@ -271,6 +271,30 @@ def summary() -> None:
                  f"{int((np.abs(kg - dr) <= 1e-15).sum())} of {kg.size} | {'yes' if same else 'no'} |")
     L += ["", f"With the run's own fantasies, the step taken is also the pick by gain per cost at {n_same} of {len(rows)} "
           f"states, and its gain is exactly 0 at {n_zero}."]
+    L += ["", "## One line per state", "",
+          "The step the run took (the pick of its own fantasies), how much of its value is gain over all R x 8 fantasies,",
+          "t = mean drift / its standard error over the R replicates, and what the two rules pick over the R replicates.", "",
+          "| seed | state | spend | the run's step (cost) | its kg, the run's fantasies | mean kg | mean gain | fantasies' share of kg that is gain | "
+          "replicates with gain exactly 0 | t of the drift | picks by kg per cost | picks by gain per cost |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    n_mid = n_mid_zero = n_mid_other = 0
+    for row in rows:
+        n, i, _ = pick(row, 0, "kg")
+        g = row["groups"][n]
+        kg, dr = np.array(g["kg"])[:, i], np.array(g["drift"])[:, i]
+        gain = kg - dr
+        t = dr.mean() / (dr.std(ddof=1) / np.sqrt(dr.size)) if dr.std(ddof=1) > 0 else float("nan")
+        by = {rule: Counter(pick(row, r, rule)[0] for r in range(row["R"])) for rule in ("kg", "gain")}
+        if row["step"] > 0:
+            n_mid += 1
+            n_mid_zero += int((np.abs(gain) <= 1e-15).sum() >= row["R"] - 1)
+            n_mid_other += by["gain"].most_common(1)[0][0] != n
+        L.append(f"| {row['seed']} | {row['state']} | {row['cost']:.0f} | {n} ({g['cost']:.0f}) | {kg[0]:+.2e} | {kg.mean():+.2e} | "
+                 f"{gain.mean():.2e} | {100 * gain.mean() / kg.mean():.0f}% | {int((np.abs(gain) <= 1e-15).sum())} of {kg.size} | "
+                 f"{t:+.1f} | " + " | ".join(", ".join(f"{k} {v}" for k, v in by[rule].most_common()) for rule in ("kg", "gain")) + " |")
+    if n_mid:
+        L += ["", f"After step 0: at {n_mid_zero} of {n_mid} states the step the run took has a gain of exactly 0 in all replicates "
+              f"or all but one, and at {n_mid_other} of {n_mid} the group picked most often by gain per cost is another group."]
     names = ("calphad", "powder", "energy", "scan", "thermal", "density", "mech")
     L += ["", "## Each group's best candidate per unit cost, pooled over the replicates", "",
           "For each group: the largest pooled kg per cost over its candidates, then the largest pooled gain per cost",

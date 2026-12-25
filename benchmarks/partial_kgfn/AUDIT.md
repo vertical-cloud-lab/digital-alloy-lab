@@ -242,7 +242,7 @@ PENDING_REC_RULE_CLAIMS
 window) in both arms and rescore the stored runs; say in the text that the lead is measurement
 count on the melt-pool nodes.
 
-### 3. Most of what pKGFN logs as a knowledge gradient is not information, and its choices are within the estimator's own error (confirmed at PENDING_KG_N rebuilt states; what it does to the regret is unverified)
+### 3. pKGFN's knowledge gradient includes a drift that is not information, and off the single tracks the drift is what picks the step: the CALPHAD screens and pads it buys mid-run have no information value by the run's own fantasies (confirmed at KGN_STATES rebuilt states; what it does to the regret is unverified)
 
 **Where.** `pkgfn_lpbf.py:444-456` (`lpbf_group_kg`: the mean over 8 fantasies of the inner
 maximum, minus the current maximum) and `:496-506` (the step taken is the largest value per unit
@@ -254,8 +254,10 @@ knowledge gradient's 8 fantasies and 257 inner points").
 
 **What is disclosed already.** `MCMC_DIMENSION.md:853-858` says the mixture mean with equal
 weights is not a martingale under the fantasies, so a knowledge gradient can come out negative;
-`orc/RESULTS.md:1087-1089` says the density and tensile groups' values are noisy around 0. The
-audit measured how far that goes.
+`orc/RESULTS.md:1087-1089` says the density and tensile groups' values are noisy around 0; and
+`pkgfn_lpbf.py:60-63` says the window is taken in expectation so that the tower property holds
+"for the window's own nodes", the single tracks' width and depth. The audit measured what is
+left for the other groups, and what it does to the choice of step.
 
 **Evidence.** For a candidate measurement, write x* for the current maximizer of the inner value
 U over the 257-point inner set, and U_f for the value after fantasy f. Then
@@ -263,44 +265,104 @@ U over the 257-point inner set, and U_f for the value after fantasy f. Then
     kg = gain + drift,   gain = mean_f [max_x U_f(x) - U_f(x*)] >= 0,   drift = mean_f U_f(x*) - U(x*).
 
 `gain` is what the measurement can change about the recommendation, and it is exactly 0 when the
-maximizer stays at x* in all 8 fantasies. `drift` is the change in the value at x* itself: for a
-martingale its expectation is 0, and either way it says nothing about what to measure.
-[`audit/kg_drift.py`](audit/kg_drift.py) rebuilds the step a published pKGFN (a) run took next
-(same models, recommendation, inner set, candidates and fantasy draws; the rebuilt best value per
-group equals the run's logged one to the printed digits) and splits every candidate's value
-([`audit/kg_drift_output.md`](audit/kg_drift_output.md); the split is the independent reviewer's,
-[`audit/pkgfn_review_kg_late.py`](audit/pkgfn_review_kg_late.py), which also checks
-`lpbf_group_kg` against explicit loops).
+maximizer stays at x* in all 8 fantasies. `drift` is the change in the value at x* itself. For a
+consistent model its expectation is 0 (measuring something cannot be expected to change what
+the current recommendation is worth), and either way it says nothing about what to measure.
+The split is the independent reviewer's ([`audit/pkgfn_review_kg_late.py`](audit/pkgfn_review_kg_late.py),
+which also checks `lpbf_group_kg` against explicit loops). Three checks use it.
 
-PENDING_KG
+1. *The starting state of 21 runs* ([`audit/kg_drift.py`](audit/kg_drift.py),
+   [`audit/kg_drift_output.md`](audit/kg_drift_output.md); the cached initial fits are the runs'
+   own, and the rebuilt pick is the group the run logged at 21 of 21). Of the 336 candidates per
+   group, the gain is exactly 0 for 88% of the CALPHAD screens, 79% of the pads, 96% of the
+   thermal candidates and 56% of the powders, against 13% of the single tracks. The first step is
+   a single track at 16 of the 21 and a CALPHAD screen at 5; of those 5 screens, 3 are all drift
+   (seeds 2, 4 and 20) and 4 would be a single track by gain per cost. The picked candidate's
+   value is under 2 standard errors of its 8-fantasy mean at 13 of 21.
 
-A simpler symptom, from all 48 runs
-([`audit/kg_sign_by_candidates_output.md`](audit/kg_sign_by_candidates_output.md)): when the
-density or tensile group has a single candidate, its logged value is positive at 44% and 45% of
-steps (1,981 and 2,248 steps). A knowledge gradient cannot be negative; a coin flip is what a
-value made of noise gives. The table's 97% to 100% positive for the groups with 16 candidates is the
-largest of 16 such values, which is positive most of the time whether or not any of them is
-information.
+2. *The same step with the 8 fantasies redrawn*
+   ([`audit/kg_replicates.py`](audit/kg_replicates.py),
+   [`audit/kg_replicates_output.md`](audit/kg_replicates_output.md)): everything the run had at
+   that state is kept (models, recommendation, inner set, candidates, window draws) and only
+   the fantasy normals change; replicate 0 uses the run's own and gives the run's logged step.
+   Two redraws pick the same group KGN_SAMEGROUP of the time and the same candidate
+   KGN_SAMECAND.
+
+3. *States after step 0, rebuilt exactly.* A later state needs the run's NUTS refits, and
+   those depend on the thread count (smaller points): refit with the runs' 2 threads, the
+   rebuilt state gives the run's logged value for every group to 5 digits or better at
+   KGN_EXACT of KGN_EXACT states, so these are the runs' own states and not look-alikes.
+
+KGN_TABLE
+
+So the claim has two halves, and the first comment's version ("most of what pKGFN logs as a
+knowledge gradient is not information") was too broad. **Single tracks:** the gain is the
+larger part of their values (it exceeds the size of the drift for 66% of the candidates at the
+starting states and 46% mid-run, and summed over candidates it is 1.5 to 1.9 times the drift),
+a single track is the first step at 16 of 21 starting states (19 by gain per cost), and single
+tracks take 62% of pKGFN's spend after the design. For them the knowledge gradient is mostly
+doing what it says. **Every other group:** the gain exceeds the size of the drift for 0% to 25%
+of the candidates at the starting states and 0% to 4% mid-run; at the median candidate the
+value *is* the drift (for powders it is a small gain minus a larger negative drift). And the
+drift is not noise that averages out: it has a fixed sign per candidate (|t| > 2 over the
+redraws for KGN_TSHARE of these groups' candidates, where noise would give 5%). Per dollar that
+offset is largest for the cheapest step: a drift of 1e-6 is nothing next to a single track's
+value, but divided by a CALPHAD screen's $1 it is the largest number on the table. A published
+run takes a mean of 127 CALPHAD screens, 36% of its steps (0.5% of its spend after the design),
+and 35 pads (14% of that spend).
+
+**Why the drift has a sign.** Two approximations, both disclosed, break the expectation: node
+means are passed through the network as plug-in values, and the 8 configurations keep equal
+weights under a fantasy. The code takes the window in expectation over width and depth, which
+repairs it for the single tracks only. A fantasy of an upstream node (a CALPHAD screen, a
+powder) or of a node the window does not contain moves the plug-in inputs of the nodes below
+it at x*, which sits on the modeled edge of the window, and the hinge turns a symmetric change
+into a one-sided one.
 
 **Tried to disprove it.** The split is exact (kg - gain - drift is 0 to rounding, and the code's
-value is reproduced to 1e-16 by explicit loops over fantasies). It is not a rebuild error: the
-rebuilt per-group values are the run's logged ones. The arithmetic of the port is right (sound
-list); what is at issue is what the number means when 8 fantasies and plug-in means leave a drift
-and a standard error as large as the value.
+value is reproduced to 1e-16 by explicit loops over fantasies). It is not a rebuild error: at
+every state above replicate 0 returns the run's logged group and value. It is not one unlucky
+set of fantasies: that is what the redraws are for, and the zero gain holds over all of them.
+It is not specific to the run's NUTS draws: a state rebuilt with other draws of the same
+posteriors (1 thread; seed 1, step 60, in the output's last table) has the same negative offset
+for powders, although there the CALPHAD screen it picks does carry gain, so the drift does not
+decide every step. A zero gain is a statement about the estimator and not
+about the measurement: the inner maximum is taken over 257 points (128 Sobol points, 128
+near the best completed points, and the recommendation), so a screen of a composition that
+none of the good ones is near cannot move it, and a continuous inner search might give that
+screen a positive gain. That does not rescue the logged
+value, which is a drift either way; it does mean that the rule's blindness to composition may
+sit in the inner set (one of the two known gaps) and not in its one-step horizon. What the check
+cannot say is how often over a whole run the drift decides: KGN_EXACT states
+after step 0 on KGN_SEEDS seeds is a small sample of about 16,800 steps.
 
-**Claims touched, and by how much.** No regret changes. What changes is what the benchmark shows
-about the *method*. "pKGFN leads EIFN" is read as support for a cost-aware knowledge gradient.
-If the values that pick each step are mostly drift and noise, then what beat EIFN is closer to
-"cheap melt-pool measurements near the current recommendation, on powders already made"
-(2) than to the knowledge gradient, and the explanation of the CALPHAD stops by
-knowledge gradient per dollar (1) rests on numbers of the same kind. PR 468's
-random-search arm is the test of this: by this finding it should end close to pKGFN. "Keep 8
-fantasies" does not follow from the probe (smaller points); the standard errors here say 8 is
-too few to rank the candidates.
+**Claims touched, and by how much.** No regret changes. Three readings do.
 
-**Smallest fix or check.** Estimate the value as `gain` (it is non-negative and has the drift's
-variance removed), log the standard error over fantasies next to it, and rerun a few seeds; and
-read the random-search arm against pKGFN with this in mind.
+- *"The knowledge gradient by group says why" (`orc/RESULTS.md:1061`), with CALPHAD "within a
+  factor of 2 of single tracks" per dollar and beating atomization "21 times over".* Those are
+  medians of logged values, which for CALPHAD are drift at the states rebuilt, and for powders
+  are a gain with a negative drift subtracted: by gain per dollar the best powder is level with
+  or above the best CALPHAD screen at KGN_POWDER.
+- *"This is the one-step ratio rule's myopia"* as the reason the composition side stops at
+  CALPHAD. At the rebuilt states the screens are bought on drift, and a rule on gain alone
+  would have bought single tracks or, at KGN_ATOMIZE, atomized a powder. Whether a
+  drift-free rule would atomize more over a run, and whether that would help on a problem
+  where the powder is worth almost nothing (finding 1), was not run.
+- *"pKGFN leads EIFN" as support for a cost-aware knowledge gradient.* The lead comes from the
+  single tracks (finding 2), where the estimator is sound. What the benchmark does not show is
+  that the method allocates well across groups: the pads, thermal steps and CALPHAD screens,
+  about a sixth of the spend and half of the steps, are chosen by a number that is not
+  information at the states rebuilt. PR 468's random-search arm is a test of how much the
+  allocation matters.
+
+"Keep the knowledge gradient's 8 fantasies and 257 inner points" does not follow from the probe
+(smaller points); with 8 fantasies two redraws of the same step disagree on the group a quarter
+of the time.
+
+**Smallest fix or check.** Rank candidates by `gain` (it is non-negative and has no drift) and
+log `drift` and the standard error over fantasies next to it; the `kg_reweight` option
+(`orc/step3.py:404`) addresses one of the two causes but is off. Then rerun a few seeds and
+compare the steps taken and the regret.
 
 ### 4. "Keep the SAAS prior": the MAP baseline uses priors BoTorch dropped in 0.12, and with the installed default most of its deficit goes (confirmed by reruns on the runner)
 
@@ -969,7 +1031,7 @@ ranking of near-tied candidates is within the estimate's error.
   lengthscales: a nit.
 - **The MAP arm's optimizer is not what fails**: no retries in 40 fits, and the best of 8
   restarts from prior samples equals the default start
-  ([`audit/eifn_review_map.py`](audit/eifn_review_map.py)). Its deficit is the prior (finding 4).
+  ([`audit/eifn_review_map.py`](audit/eifn_review_map.py)). Part of its deficit is its prior (finding 4).
 - **MC noise in EI is not a confound between (a) and (d)**: both use 64 base samples, and at the
   first step the 64-sample log EI at the pick is within 0.02 of a 2048-sample value for both.
 - **pKGFN's ledger and records** (independent review, rerun here:
