@@ -6,26 +6,27 @@ sign-flip p, seeds on which the first is lower.
 
 | arm | seeds | rule | geometric-mean regret x 1e-3 | mean regret x 1e-3 = violation + yield shortfall | recommendations that violate the window |
 |---|---|---|---|---|---|
-| pKGFN (a) | 32 | recorded in the run (refined) | 3.19 | 4.55 | |
-| pKGFN (a) | 32 | plug-in, refined (as published) | 2.91 | 4.23 = 2.17 + 2.06 | 16 of 32 |
-| pKGFN (a) | 32 | expected objective, refined | 2.29 | 2.97 = 0.18 + 2.79 | 5 of 32 |
-| pKGFN (a) | 32 | plug-in, C's rule | 3.34 | 4.98 = 2.64 + 2.34 | 18 of 32 |
-| pKGFN (a) | 32 | expected objective, C's rule | 3.02 | 4.04 = 1.47 + 2.56 | 16 of 32 |
-| EIFN, sample_around_best | 33 | recorded in the run (refined) | 4.70 | 7.02 | |
-| EIFN, sample_around_best | 33 | plug-in, refined (as published) | 4.87 | 7.26 = 5.50 + 1.76 | 19 of 33 |
-| EIFN, sample_around_best | 33 | expected objective, refined | 3.81 | 4.41 = 0.79 + 3.63 | 6 of 33 |
-| EIFN, sample_around_best | 33 | plug-in, C's rule | 4.66 | 6.70 = 4.57 + 2.12 | 19 of 33 |
-| EIFN, sample_around_best | 33 | expected objective, C's rule | 4.82 | 5.94 = 2.59 + 3.35 | 11 of 33 |
+| pKGFN (a) | 36 | recorded in the run (refined) | 3.23 | 4.71 | |
+| pKGFN (a) | 36 | plug-in, refined (as published) | 3.00 | 4.48 = 2.58 + 1.90 | 20 of 36 |
+| pKGFN (a) | 36 | expected objective, refined | 2.08 | 2.87 = 0.23 + 2.64 | 6 of 36 |
+| pKGFN (a) | 36 | plug-in, C's rule | 3.24 | 4.88 = 2.68 + 2.19 | 21 of 36 |
+| pKGFN (a) | 36 | expected objective, C's rule | 2.90 | 3.97 = 1.55 + 2.43 | 18 of 36 |
+| EIFN, sample_around_best | 36 | recorded in the run (refined) | 4.79 | 7.13 | |
+| EIFN, sample_around_best | 36 | plug-in, refined (as published) | 4.87 | 7.26 = 5.63 + 1.62 | 21 of 36 |
+| EIFN, sample_around_best | 36 | expected objective, refined | 3.78 | 4.36 = 0.87 + 3.49 | 7 of 36 |
+| EIFN, sample_around_best | 36 | plug-in, C's rule | 4.79 | 6.90 = 4.96 + 1.93 | 21 of 36 |
+| EIFN, sample_around_best | 36 | expected objective, C's rule | 4.98 | 6.11 = 2.97 + 3.13 | 13 of 36 |
 
 Within an arm, the same models, expected objective minus plug-in (refined):
 
-- pKGFN (a): -0.11 [-0.25, +0.03], p 0.158, 15 of 32
-- EIFN, sample_around_best: -0.11 [-0.25, +0.03], p 0.157, 19 of 33
+- pKGFN (a): -0.16 [-0.31, -0.02], p 0.042, 18 of 36
+- EIFN, sample_around_best: -0.11 [-0.25, +0.02], p 0.123, 21 of 36
+- the two arms averaged per seed (36 seeds both have): -0.13 [-0.22, -0.04], p 0.006, 26 of 36
 
-pKGFN (a) minus EIFN on the 32 seeds both have:
+pKGFN (a) minus EIFN on the 36 seeds both have:
 
-- plug-in, refined (as published): -0.21 [-0.40, -0.01], p 0.054, 20 of 32
-- expected objective, refined: -0.21 [-0.34, -0.08], p 0.003, 24 of 32
-- plug-in, C's rule: -0.14 [-0.31, +0.03], p 0.126, 21 of 32
-- expected objective, C's rule: -0.20 [-0.34, -0.06], p 0.009, 17 of 32
-- recorded in the runs (refined), same seeds: -0.15 [-0.33, +0.01], p 0.090, 22 of 32
+- plug-in, refined (as published): -0.21 [-0.41, -0.02], p 0.043, 22 of 36
+- expected objective, refined: -0.26 [-0.41, -0.12], p 0.001, 27 of 36
+- plug-in, C's rule: -0.17 [-0.33, -0.00], p 0.055, 24 of 36
+- expected objective, C's rule: -0.24 [-0.37, -0.10], p 0.002, 21 of 36
+- recorded in the runs (refined), same seeds: -0.17 [-0.35, -0.01], p 0.060, 24 of 36

@@ -206,7 +206,10 @@ def summary() -> None:
         if len(R) >= 3:
             L.append(f"- {name}: {paired(lg([r['expected_refined']['regret'] for r in R]) - lg([r['plugin_refined']['regret'] for r in R]))}")
     both = sorted(set(by["pkgfn_a"]) & set(by["eifn_sab"]))
-    if len(both) >= 3:
+    if len(both) >= 3:  # the two arms share each seed's starting data, so the seed is the unit: average the arms per seed
+        m = sum(lg([by[a][s]["expected_refined"]["regret"] for s in both]) - lg([by[a][s]["plugin_refined"]["regret"] for s in both])
+                for a in ("pkgfn_a", "eifn_sab")) / 2
+        L.append(f"- the two arms averaged per seed ({len(both)} seeds both have): {paired(m)}")
         L += ["", f"pKGFN (a) minus EIFN on the {len(both)} seeds both have:", ""]
         for key, label in rules:
             d = lg([by["pkgfn_a"][s][key]["regret"] for s in both]) - lg([by["eifn_sab"][s][key]["regret"] for s in both])
