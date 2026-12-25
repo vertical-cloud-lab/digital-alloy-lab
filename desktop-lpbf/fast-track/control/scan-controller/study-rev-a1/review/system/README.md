@@ -19,14 +19,15 @@ the machine model is in `model/`, two more findings came out of it (S4, S5), one
 and four from following the wires and the purchase list off the board (S7 to S10). All seven items are written:
 [interfaces](1-interfaces.md), [sequences](2-sequences.md), [beam stopped](3-beam-stopped.md),
 [safety split](4-safety-split.md), [software](5-software.md), [people](6-people.md) and
-[the changes, on the board and elsewhere](7-changes.md). Second checks of the findings are still running. The evidence is in two files that helper agents wrote and I
+[the changes, on the board and elsewhere](7-changes.md). Second checks of S2 to S5, S8, S9 and B1 are done and
+are written into each finding; they confirmed all seven and turned up S11 and S12. The evidence is in two files that helper agents wrote and I
 spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
 
 ## Findings so far
 
-S1 to S3, S5 and S7 to S10 need no change to the board. S4 and S6 can be closed without one, but each has a small
+S1 to S3, S5 and S7 to S12 need no change to the board. S4 and S6 can be closed without one, but each has a small
 board option that is the cleaner fix if the board is reordered. S1 to S4, S6 and S7 have to be closed before the
 laser is fired through the board. Findings B1 to B3 are in [item 3](3-beam-stopped.md), and nine smaller ones on
 the software are in [item 5](5-software.md) section 4.
@@ -296,3 +297,37 @@ it; the board's USB lead, the heartbeat adapter (S1) and the laser's serial adap
 - **Smallest fix:** after each layer's wait, read the controller's fault and its end-of-list report, and raise the
   real cause; log the report's end code and frame count with the layer. Goes to PR 556 (F6 in
   [item 7](7-changes.md)).
+
+### S12. The committed scan programs end a build on this path after a few layers, and the refusal comes after the purge and heat-up (should-fix; supervisor and scan programs)
+
+Found 10:49 UTC, while checking B1 a second way.
+
+- **Where:** `check_recipe()` and `build()` in `ftctl/supervisor.py` (the `load_layer` call), `Xy2Scan.load_layer()`
+  in `ftctl/hw/xy2.py`, `inward_program()` in `ftctl/backref.py` (PR 556); the programs in `process/out/`, made by
+  `process/scan_program.py`.
+- **What is already known, and whose it is:** the firmware refuses a list with a still or slow lit run
+  (`RUN_SLOW`, `MARK_SHORT`), which is right. PR 556's README (section 5) says the first-coupon program fails
+  this at 216 of its 500 layers and "needs fixing before first light on this path".
+- **What this adds:**
+  1. The supervisor turns each program's hatch toward the lens axis before it hands a layer to the card. Counted
+     that way, 298 of the 500 layers are refused, not 216.
+  2. The T3 program fails too, and PR 556's README does not count it: 84 of 366 layers as committed, 242 of 366
+     as the supervisor hands them over.
+  3. The supervisor's whole-recipe check, the one that runs before the purge, does not apply the controller's
+     rules. So the refusal arrives layer by layer. A build purges, heats, marks 3 layers on the Ø40 bed (1 on
+     the T3) and ends with `INTERNAL_ERROR: unexpected: Xy2Error("the layer breaks the controller's limits:
+     RUN_SLOW at record 8 (MARK_ABS)")`. A stopped build cannot be carried on ([item 2](2-sequences.md)
+     section 4), so the plate, the powder bed and the argon are spent. A later program that breaks a rule only
+     on a late layer would do the same after hours of building.
+- **Does it fail safe?** Yes. The laser never fires on a refused layer.
+- **How I checked:** [`checks/refused_layers.py`](checks/refused_layers.py), simulated, no hardware. PR 556's own
+  host check over every layer of both programs: for the file as committed it gives 216, PR 556's own number,
+  which is the check on my loop. The first three refused layers of each program, handed to the firmware's C core
+  past the host's check: each refused, `NAK LIMIT`, rule `RUN_SLOW`, at the same record. Then PR 556's supervisor
+  on the C core over layers 0 to the first refused one, which gives the stop quoted above.
+- **How sure:** high for the counts and for where the build stops. I did not trace why the turning adds refused
+  layers; `inward_program()` logs that it reverses or splits vectors, and split vectors are shorter.
+- **Smallest fix:** in `check_recipe()`, when the scan card has a `check()`, build every layer's records and
+  run it before the purge, and name the layer, rule and record as a recipe fault. Then fix the programs: the
+  hatch generator's zero-length and 20 µm marks (issue 550 found them) and whatever the turning adds. F12 and F13
+  in [item 7](7-changes.md).

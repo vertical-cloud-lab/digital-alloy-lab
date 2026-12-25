@@ -34,7 +34,7 @@ hurrySCAN 25 manual is public). Quotes and links are in
 
 | Case | What the head does (maker) | Who notices | Light on a beam that is not following |
 |---|---|---|---|
-| The head loses its ±15 V | PowerOK goes to 0; "the laser must be turned off immediately"; the beam may be deflected "in an unintended direction" | the status word: firmware only if a mask is set (S2); otherwise the supervisor's 0.2 s poll | **250 ms as shipped; 2 ms with the mask** |
+| The head loses its ±15 V | PowerOK goes to 0; "the laser must be turned off immediately"; the beam may be deflected "in an unintended direction" | the status word: firmware only if a mask is set (S2); otherwise the supervisor's 0.2 s poll | **250 ms as shipped (bound; 0 to 150 ms in eight simulated runs, `checks/c_core.py`); 2 ms with the mask (0 frames in the same runs)** |
 | The head overheats | TempOK goes to 0 first, with no need to stop at once. At a higher temperature PowerOK goes to 0, the output stage switches off and "the scanner's position is stationary". **It restarts by itself on cooling** | as above | as above. The firmware's fault is latched, so the laser does not come back with the head |
 | The head's cable is pulled, or the head side of the board dies (PS1, U31, U30) | no clock reaches the head, so no status comes back; the board's STATUS input idles high: all ones (verified: `kicad/design.py` R20-R22, U38) | as above. A head that is unpowered but still plugged in may read as noise, not all ones (unknown) | as above |
 | **One data pair is lost** (X or Y: a broken wire, one driver or isolator channel) | unknown for SCANLAB. Another maker's receiver discards the bad words for that axis and keeps the last good position | **nobody: the clock and the status word are still good** | **the rest of the layer.** The beam moves on one axis only. A vector that runs along the dead axis becomes a standing spot for as long as that vector lasts, tens of milliseconds, again and again |
@@ -70,13 +70,28 @@ checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a 
   allows 100 ms and a short board cuts at 75 ms, against programs that hold 50.2 ms at most.
 - **How I checked:** verified by reading the three files. The times are simulated (`sim/spice/README.md`) and the
   293 ms and 50.2 ms are the firmware comment's own figures. Nothing was measured.
+- **Second check (10:48 UTC), on the firmware's own C core:** [`checks/gate_on_runs.py`](checks/gate_on_runs.py)
+  ran both committed build programs through PR 556's driver into the C core and counted the frames with the gate
+  on, which is what the dwell timer would see. The two figures were worked out for the RTC4 card; on this path
+  they come out the same: the longest unbroken gate is **292.72 ms** on the T3 bed (layers 0 and 200) and
+  **50.24 ms** on the Ø40 (five layers), simulated. Then single 100 mm marks on the T3 bed: the C core accepted
+  and ran gate-on times of 300, 330, 360 and 390 ms, and 410 ms was refused (`GATE_LONG`). Three of those four
+  are longer than the shortest simulated board time with JP2 fitted, 323.6 ms. With JP2 open the 292.72 ms
+  contour is 2.2 times the longest board time (133.6 ms), so a T3 build on a board without the jumper stops at
+  its first contour on every board, not only a short one. A T3 layer sent to a controller set for the Ø40 bed is
+  refused (`BOX`), so the wrong limits row fails safe.
+- **What the board's own notes already say:** `sim/spice/README.md` change 1 lists the thin margin against the
+  293 ms contours (1.10 times at the short corner) and proposes C62 = 3.9 µF, which would give about 369 ms
+  there. That finding is theirs. What this one adds is the firmware's side: its 400 ms limit is above the short
+  corner with either capacitor, and neither the firmware nor the bring-up list knows whether JP2 is fitted.
 - **How sure:** high that the numbers disagree. Whether any board is that short: unknown until step 8 is run.
 - **Smallest fix:** in bring-up step 8, measure each board's dwell time with JP2 fitted as well as open, and write
   both on the board's sheet. Set each bed's `gate_on_max` under the installed board's measured time, not the
   nominal one. Add "JP2 fitted? measured time?" to the spare-board swap list (item 6). PR 649 and PR 556's bench
   list.
-- **Board option for round 4 (later):** bring JP2's state to a spare GPIO, so the firmware can refuse a bed whose
-  gate-on limit is longer than the board's.
+- **Board option, withdrawn:** I first proposed bringing JP2's state to a spare GPIO, so the firmware could refuse
+  a bed whose gate-on limit is longer than the board's. The gate review notes that every GPIO is in use, and the
+  measured time on the board's sheet does the job with no parts ([item 7](7-changes.md)).
 
 **B2. The firmware and the supervisor ignore the two status bits that say a mirror is not where it was told to be
 (should-fix as a bench question; firmware).**

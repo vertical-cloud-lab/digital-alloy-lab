@@ -2,7 +2,7 @@
 
 **Answer: no sequence I walked gives light that nobody asked for, and none leaves a commanded beam standing at
 power for longer than the board's dwell limit. Three things stand out. As planned today the machine never marks
-(S1, S4). A scan head that dies during a layer is lit for up to about 250 ms on mirrors that are no longer held,
+(S1, S4), and with those closed the committed scan programs end a build at its fourth layer or sooner (S12). A scan head that dies during a layer is lit for up to about 250 ms on mirrors that are no longer held,
 until the head mask is set (S2). And after any host failure the laser is left emission-enabled with only the gate
 holding it dark, until a person acts.**
 
@@ -77,13 +77,26 @@ Electrical notes the model does not carry (my reading of `design/spec.md`, not s
 As planned, the first layer's ARM is refused (S4). With a press added, the first build completes and the second
 fails at its first layer (S5).
 
+**With the committed scan programs (added 10:49 UTC).** The walks above use a short synthetic program. With the two
+build programs in `process/out/`, the firmware's own list rules end the build early, and they do it after the
+purge and heat-up rather than before: on the Ø40 bed three layers are marked and the fourth is refused, on the T3
+bed one is marked and the second is refused, and the run ends with `INTERNAL_ERROR` (S12 in the
+[README](README.md); `checks/refused_layers.py`, simulated on the firmware's C core). No light comes from a refused
+layer. PR 556's README already says the first-coupon program has to be fixed before first light on this path.
+
 ## 4. Pause and resume
 
 There is none to walk. The supervisor's only waiting state is HOLD (O2 between 1,000 and 1,500 ppm for up to
 600 s, or a closed-loop proposal waiting for a person), and it happens between layers with the laser enabled, the
 firmware armed and the gate low. Every fault and every stop request is terminal: `safe_stop()`, then STOPPED.
-Resuming a build means starting a new run on the remaining layers by hand. During HOLD the same rules as "between
-layers" apply: a permit drop latches a fault that ends the build at the next layer.
+During HOLD the same rules as "between layers" apply: a permit drop latches a fault that ends the build at the
+next layer.
+
+**Correction (10:40 UTC):** this section first said that resuming means starting a new run on the remaining layers
+by hand. That does not work as the program stands. A new program start with `run(startup=False)` fails at once
+(`INTERNAL_ERROR: transition IDLE -> PLATE_STEP not allowed`; `checks/no_startup_run.py`, simulated), and with
+`startup=True` it purges, heats and homes again and goes to the build's start height. So a stopped build is a lost
+build ([item 6](6-people.md) section 5.1).
 
 ## 5. Faults while a layer is being marked
 
@@ -92,7 +105,7 @@ marks). The second figure, where given, is with the fixes in.
 
 | Event | What each part does | Light lasts | Beam meanwhile | Left behind | To recover |
 |---|---|---|---|---|---|
-| **E-stop, or the lid or tube opened** | Safety relay opens in 15 ms: the laser's loops open and its supply drops within 500 ms more. SAFETY_OK falls: firmware aborts at its next poll (INTERLOCK), supervisor sends `EMOFF` | 17 ms by firmware; **515 ms by the safety function alone**, which is the only figure to count on | moving along its vectors | firmware fault INTERLOCK | close up, SAFETY RESET, LASER START, new run, RESET. If the program is started before SAFETY RESET, that run is lost (S5) |
+| **E-stop, or the lid or tube opened** | Safety relay opens in 15 ms: the laser's loops open and its supply drops within 500 ms more. SAFETY_OK falls: firmware aborts at its next poll (INTERLOCK), supervisor sends `EMOFF` | about 17 ms by firmware (an estimate: the relay's sheet gives no delay for its auxiliary output, so I took the safety outputs' 15 ms); **515 ms by the safety function alone**, which is the only figure to count on | moving along its vectors | firmware fault INTERLOCK | close up, SAFETY RESET, LASER START, new run, RESET. If the program is started before SAFETY RESET, that run is lost (S5) |
 | **O2 rises past the analyzer's set point** | Board's P1 drops the latch; firmware latches PERMIT; supervisor's own reading trips at 1,500 ppm | 201 µs | moving | fault PERMIT | new run; today also a Pico restart (S5) |
 | **Sample valve's coil loses power** | as above; the supervisor learns of it only from the controller's fault | 201 µs | moving | fault PERMIT | as above |
 | **Cabinet 24 V lost, USB stays** | Laser side of the board dies: gate and 0-10 V go to 0 V. Safety relay drops. Pico lives on USB and reports the fault | 0 (hold-up of the 24 V supply not modeled) | - | fault INTERLOCK; Pico still running | 24 V on, SAFETY RESET, LASER START, new run, RESET |
@@ -103,13 +116,27 @@ marks). The second figure, where given, is with the fixes in.
 | **Pico core 0 hangs** | Core 1 keeps running the list. Heartbeat stops: board's firmware watchdog drops ARM, gate and 0-10 V. Chip watchdog resets the Pico at 100 ms | 6.1 ms | moving | fault WATCHDOG_RESET | new run |
 | **Pico core 1 hangs** | Frames stop when the queued blocks run out: board's frame watchdog drops ARM | 38 µs after the last frame | still, at the last point sent | as above | new run |
 | **Pico restarts** | Pins float; R8 and R9 pull the request and the heartbeat low; both watchdogs drop. The latch keeps its state: it is not tied to the Pico's reset | under 38 µs | still | idle, no fault; supervisor loses the port and stops | new run |
-| **Head loses ±15 V, or its cable** | STATUS reads all ones. **Firmware does not look (mask 0, S2).** Supervisor's 0.2 s poll finds it and stops | **250 ms; 2 ms with the mask set** | **not held: wherever the mirrors drift** | fault STOPPED | restore, new run |
+| **Head loses ±15 V, or its cable** | STATUS reads all ones. **Firmware does not look (mask 0, S2).** Supervisor's 0.2 s poll finds it and stops | **250 ms (bound); 0 to 150 ms in eight runs of PR 556's supervisor on the firmware's C core, `checks/c_core.py`. 2 ms with the mask set, and 0 frames in the same runs** | **not held: wherever the mirrors drift** | fault STOPPED | restore, new run |
 | **Head reports a fault** (temperature, supply) | as above | 250 ms; 2 ms with the mask set | not held or not following | | clear the cause, new run |
 | **Frames leave the board but do not reach the mirrors, status still good** (item 3) | Nothing notices | **the rest of the layer** | still, or moving on one axis only | build goes on | found by eye or at the next layer |
 | **Laser fault** | Laser stops itself; supervisor reads its status within 0.2 s and stops the list | 0 | - | | clear the laser, new run |
 | **Laser cable J3 pulled** | Gate and 0-10 V inputs open. Nothing notices: `LASER_PG` is the board's own supply, not the cable | 0 if an open gate input reads low (unknown) | - | **layers go on unmarked** | found by eye |
 | **Field plug J4 pulled** | All four inputs read false: P1 drops the latch, firmware latches INTERLOCK | 201 µs | moving | | plug in, new run |
 | **A list holds the gate on with the mirrors still** | Refused before it runs by the host's and the firmware's limit checks (speed floor, shortest mark, longest gate). If it runs anyway: the board's dwell limit | 134 ms (574 ms with JP2 fitted) | still | fault PERMIT | new run |
+
+**A mains dip, rail by rail.** The model drops everything at once. In a real dip the supplies let go in the order
+of their hold-up, and nobody has computed that at the real loads. At full load the makers give 12 ms for the Pi's
+5 V supply and 20 ms for the 24 V supply (document: PR 500's `install/ups.md`) and 12 ms for each of the head's
+HDR-150-15 (maker: Mean Well's specification, read for S9); all three run well under full load, so they hold
+longer, and the laser's own ride-through is unknown. There is no UPS in the first build. Each order reduces to a
+row above: the Pi first is "host loses power" (252 ms, laser left enabled); the head's supply first, with the
+laser and the 24 V riding through, is "head loses ±15 V" (the worst one, and the reason S2 matters); the 24 V
+first is "cabinet 24 V lost" (dark at once, since the safety relay is on it).
+
+**What the supervisor records when the board stops a layer.** In the rows where the board's latch or the firmware
+ends the list (O2, the valve, the host beat, the dwell limit, J4), the layer is usually logged as finished and the
+fault appears at the next layer's start under another name; in the last layer the build is reported complete
+(S11, run on the firmware's C core: 7 of 8 cases).
 
 In the armed pause between layers the same events give no light at once. Those that latch a fault end the build
 at the next `start()`. Two do not: a head that fails in the pause is found by the supervisor only 0.2 s into the

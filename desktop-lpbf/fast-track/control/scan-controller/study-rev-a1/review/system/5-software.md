@@ -124,6 +124,14 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
    **Run on the firmware's C core (`checks/c_core.py`): 7 of 8 aborts were logged as a finished layer, and 7 of 8
    aborts in the last layer left the build reported complete.** Written up as S11 in the README.
 9. **The arming log line names the RTC5** (`supervisor.py` line 565). Wording.
+10. **The controller's list rules are applied one layer at a time, during the build.** `check_recipe()` runs the
+    field, back-reflection and envelope checks on the whole recipe before the purge, but not the driver's
+    `check()`. With the committed programs the fourth layer (Ø40) or the second (T3) is refused after the purge and
+    heat-up. Should-fix. Written up as S12 in the README (`checks/refused_layers.py`).
+11. **No test in PR 556 runs the T3 bed on this path,** and no program builds a real machine with `Xy2Scan`: it is
+    constructed only in tests, on the Ø40 bed and the S2 calibration field. `checks/gate_on_runs.py` is the first run of the T3 program
+    through the driver that I know of; its layers 0 and 200 pass and run, with a longest gate of 292.72 ms
+    (simulated). Later: add the T3 bed to PR 556's tests when F13 is done.
 
 ## 5. What I did not check
 

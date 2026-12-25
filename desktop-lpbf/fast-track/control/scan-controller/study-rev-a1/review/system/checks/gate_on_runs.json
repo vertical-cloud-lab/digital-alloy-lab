@@ -1,0 +1,171 @@
+{
+ "board_dwell_ms_simulated": {
+  "JP2 open": [
+   75.3,
+   100.0,
+   133.6
+  ],
+  "JP2 fitted": [
+   323.6,
+   430.0,
+   574.4
+  ]
+ },
+ "t3_program": {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "layers_in_program": 366,
+  "layers_run": [
+   0,
+   1,
+   2,
+   100,
+   200,
+   365
+  ],
+  "longest_gate_on_ms": 292.72,
+  "per_layer": {
+   "0": {
+    "frames": 3941390,
+    "gate_runs": 771,
+    "longest_gate_on_ms": 292.72,
+    "fault": "none",
+    "list_s": 39.41
+   },
+   "1": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 6148 (MARK_ABS)"
+   },
+   "2": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 317 (MARK_ABS)"
+   },
+   "100": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 1136 (MARK_ABS)"
+   },
+   "200": {
+    "frames": 4013711,
+    "gate_runs": 1521,
+    "longest_gate_on_ms": 292.72,
+    "fault": "none",
+    "list_s": 40.14
+   },
+   "365": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 317 (MARK_ABS)"
+   }
+  }
+ },
+ "d40_program": {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "layers_in_program": 500,
+  "layers_run": [
+   0,
+   1,
+   2,
+   100,
+   250,
+   499
+  ],
+  "longest_gate_on_ms": 50.24,
+  "per_layer": {
+   "0": {
+    "frames": 397333,
+    "gate_runs": 477,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.97
+   },
+   "1": {
+    "frames": 396568,
+    "gate_runs": 530,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.97
+   },
+   "2": {
+    "frames": 398005,
+    "gate_runs": 535,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.98
+   },
+   "100": {
+    "frames": 395306,
+    "gate_runs": 512,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.95
+   },
+   "250": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 8 (MARK_ABS)"
+   },
+   "499": {
+    "frames": 396707,
+    "gate_runs": 520,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.97
+   }
+  }
+ },
+ "t3_layer_with_bed_d40": {
+  "refused_by": "the host's check",
+  "why": "the layer breaks the controller's limits: BOX at record 4 (JUMP_ABS)"
+ },
+ "one_100mm_mark_on_t3": {
+  "300 ms": {
+   "frames": 31646,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 300.26,
+   "fault": "none",
+   "list_s": 0.32,
+   "mark_speed_mm_s": 333.3
+  },
+  "330 ms": {
+   "frames": 34646,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 330.26,
+   "fault": "none",
+   "list_s": 0.35,
+   "mark_speed_mm_s": 303.0
+  },
+  "360 ms": {
+   "frames": 37646,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 360.26,
+   "fault": "none",
+   "list_s": 0.38,
+   "mark_speed_mm_s": 277.8
+  },
+  "390 ms": {
+   "frames": 40646,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 390.26,
+   "fault": "none",
+   "list_s": 0.41,
+   "mark_speed_mm_s": 256.4
+  },
+  "410 ms": {
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 8 (MARK_ABS)",
+   "mark_speed_mm_s": 243.9
+  }
+ },
+ "firmware_gate_on_max_ms": {
+  "d40": 100.0,
+  "t3": 400.0,
+  "d25": 100.0,
+  "s2cal": 100.0
+ },
+ "margins": {
+  "t3: shortest board time (JP2 fitted) over the longest run": 1.105,
+  "t3: firmware limit over the shortest board time (JP2 fitted)": 1.236,
+  "t3: longest run over the longest board time with JP2 open": 2.191,
+  "d40: shortest board time (JP2 open) over the longest run": 1.499,
+  "d40: firmware limit over the shortest board time (JP2 open)": 1.328
+ }
+}

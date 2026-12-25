@@ -60,6 +60,8 @@ procedure covers better:
 | F8 | Per-bed gate-on limits under the installed board's measured dwell time | `ftctl/hw/xy2.py` `default_limits()` | B1 | should-fix |
 | F9 | PosAck in the bench list, then in the mask | `xy2-100/PROTOCOL.md` section 6 | B2 | should-fix as a bench question |
 | F10 | Compare firmware version, limits hash and the Pico's serial number at `connect()`; refuse to arm with the SERVICE flag set; open the port by serial number | `ftctl/hw/xy2.py` | items 5 and 6 | later |
+| F12 | In `check_recipe()`, run the controller's list rules over every layer before the purge (the driver's `check()`), and report the layer, rule and record as a recipe fault | `ftctl/supervisor.py`, `ftctl/hw/xy2.py` | S12 | should-fix |
+| F13 | Scan programs that pass the controller's rules: no zero-length or 20 µm marks from the hatch generator, and no short runs added when the hatch is turned toward the lens axis. PR 556's README already lists the first as open | `process/scan_program.py`, `ftctl/backref.py` `inward_program()`; issue 550's thread | S12 | should-fix |
 | F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
 
 ## 4. Bring-up: PR 649
