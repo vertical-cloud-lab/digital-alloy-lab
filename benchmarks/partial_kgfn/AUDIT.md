@@ -483,9 +483,9 @@ run, as a factor between geometric means with the paired d
 
 | arm (seeds) | published: MAP with the pre-0.12 priors over SAAS (a) | rerun: MAP with the installed default priors over SAAS (a) | the rerun against the published MAP |
 |---|---|---|---|
-| LPBF network, EIFN, best evaluated point (48) | 4.9x, +0.69 [+0.57, +0.82] | **2.5x**, +0.40 [+0.27, +0.53] | 2.0x lower, -0.29 [-0.39, -0.20] |
-| LPBF network, EIFN, the model's recommendation (48) | 3.8x, +0.58 [+0.39, +0.77] | 2.7x, +0.44 [+0.25, +0.62] | 1.4x lower, -0.14 [-0.30, +0.01] |
-| 20-input Manu, EIFN (24) | 8.0x, +0.90 [+0.25, +1.56] | 4.2x, +0.62 [+0.01, +1.25], p = 0.07 | 1.9x lower, -0.28 [-0.76, +0.20], p = 0.27 |
+| LPBF network, EIFN, best evaluated point (48) | 4.9x, +0.69 [+0.56, +0.82] | **2.5x**, +0.40 [+0.27, +0.53] | 2.0x lower, -0.29 [-0.39, -0.20] |
+| LPBF network, EIFN, the model's recommendation (48) | 3.8x, +0.58 [+0.39, +0.79] | 2.7x, +0.44 [+0.25, +0.62] | 1.4x lower, -0.14 [-0.30, +0.01] |
+| 20-input Manu, EIFN (24) | 8.0x, +0.90 [+0.28, +1.54] | 4.2x, +0.62 [+0.01, +1.25], p = 0.07 | 1.9x lower, -0.28 [-0.76, +0.20], p = 0.27 |
 | 20-input Manu, pKGFN, at cost 2240 (24) | 15.8x, +1.20 [+0.82, +1.59] | **1.2x**, +0.07 [-0.05, +0.20], p = 0.25 | 13x lower, -1.12 [-1.53, -0.73] |
 
 The end-of-run factors hide three things.
@@ -499,8 +499,7 @@ The end-of-run factors hide three things.
   sit on Manu's plateau (finding 8; regret 4.2e-4 against 3.5e-4), which the published MAP arm
   had not reached (5.6e-3). Before that SAAS is far ahead of the rerun as well: 23x at cost 840
   (+1.37 [+0.98, +1.77]), 9x at 1120, 1.7x at 1400, and 1.2x to 1.3x with intervals that reach 0
-  from 1680 on. So the
-  "16 times" is the old prior, and what a MAP fit with current priors loses to SAAS here is
+  from 1680 on. So the "16 times" is the old prior, and what a MAP fit with current priors loses to SAAS here is
   time: it is on the plateau after 12 to 16 evaluations' worth of spend, SAAS after 8.
 - **20-input Manu, EIFN.** The "8 times" is an end point and a count of runs. Along the
   published runs MAP over SAAS is 1.7x to 2.6x from 4 evaluations to 20, with intervals that
@@ -651,7 +650,7 @@ EIFN arm of two. The lead at 16 and over the last half of the budget stands.
 
 **Smallest fix or check.** Quote both arms where the 1.5x is quoted, or the pooled 1.4x.
 
-### 7. EIFN pays for a new composition and powder at every evaluation; pKGFN prints on powders it has (the asymmetry is confirmed, that it carries part of the lead is likely, its size is unverified)
+### 7. EIFN pays for a new composition and powder at every evaluation; pKGFN prints on powders it has (the asymmetry is confirmed; that it carries part of the lead is likely, and a direct test on a MAP model points the same way; its size on the SAAS arm is unverified)
 
 **Where.** `orc/lpbf.py:141` and `:176` (`cost += args.q * full`, with `full` = 1051: CALPHAD 1,
 atomization and powder measurements 300, the five downstream experiments 750);
@@ -684,14 +683,40 @@ At the last comparable point alone (EIFN's 24 evaluations, a spend of 17.1), pKG
 lead is -0.08 [-0.24, +0.07] (1.21x) against -0.27 (1.86x) for the published design at that
 spend; single points are noisy, which is why the table averages.
 
-**Why unverified.** This is a counterfactual, not a run. It assumes EIFN restricted to powders
-already made would do as well per evaluation as the EIFN that was run (it would search 8 inputs
-instead of 13, and finding 1 says the restriction costs it almost nothing at the optimum; nothing
-here tests it).
+**A direct test of the assumption** (second session;
+[`audit/reuse_eifn_rerun.py`](audit/reuse_eifn_rerun.py),
+[`audit/reuse_eifn_dimscaled_output.md`](audit/reuse_eifn_dimscaled_output.md)). The table above
+is a counterfactual, not a run. It assumes that an EIFN restricted to powders already made would
+do as well per evaluation as the EIFN that was run. An arm that does exactly that was run on the
+MAP model (a SAAS seed takes an hour, a MAP seed minutes): the audited EIFN code path, with the
+acquisition maximized over the eight process inputs on one of the seed's 16 design powders, the
+six nodes downstream of the powder observed, 750 charged, and 33 evaluations (the spend of 24
+full ones). It is compared with the same MAP model unrestricted at 1051 an evaluation (the
+`dimscaled` reruns of finding 4), on the same seeds and designs. d is reuse minus unrestricted:
+
+<!--REUSE_TABLE_START-->
+| comparison (15 seeds) | the model's recommendation (C's rule) | best evaluated point, noiseless |
+|---|---|---|
+| after the same number of evaluations (24) | -0.04 [-0.38, +0.31] | -0.05 [-0.22, +0.14] |
+| at the same spend (33 evaluations against 24) | -0.25 [-0.57, +0.08], 1.8x | -0.18 [-0.35, +0.01], 1.5x |
+| at the same spend, each seed's mean over the second half of the budget | -0.21 [-0.44, +0.03], 1.6x | -0.14 [-0.28, +0.02], 1.4x |
+
+So the assumption holds as far as 15 seeds can show: per evaluation the restricted arm is level
+with the unrestricted one. At equal spend it is ahead by 1.4 to 1.8 times, about what the
+counterfactual takes off pKGFN's lead, with intervals that reach 0. It printed on a median of 10
+of its 16 design powders.
+<!--REUSE_TABLE_END-->
+
+**What is still unverified.** The size on the arm that matters. The direct test is on a MAP
+model with BoTorch's default priors, not on the SAAS arm pKGFN is compared with, and its
+intervals include 0.
 
 **Claims touched, and by how much.** Recommendation 9's headline, PR 468's first bullet, narration
 `s4_lead16`, `s4_lead24` and `s6_partial`. About a third to a half of the lead could be the price
-of the powders: 1.7x to 1.4x for (a), and (d)'s lead would lose its interval.
+of the powders: 1.7x to 1.4x for (a), and (d)'s lead would lose its interval. Printing on a powder
+already made is itself a partial evaluation, so "partial evaluations beat full ones" is not
+contradicted; what is in question is whether the lead needs pKGFN's knowledge gradient and
+lineages, or only that one shortcut, which EIFN can take too.
 
 **Smallest fix or check.** One EIFN arm on the same 48 seeds that prints on a powder already
 made and optimizes only the process inputs, charged 750 (about an hour a seed, like the
@@ -818,25 +843,29 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
 2. *The arm pKGFN is compared with* ([`audit/search_miss.py`](audit/search_miss.py),
    [`audit/search_miss_output.md`](audit/search_miss_output.md)). Issue 464's baseline adds
    `sample_around_best` starts: half of the raw samples are drawn around the best observed points.
-   The same test on states of those runs gives a different picture. (The rebuilt incumbent
-   equals the file's to 1e-15 at 4 of the 5 states and to 9e-5 at the fifth; the run's seed
-   returns the file's pick to 4e-5 at two, and at the others a point 0.04 to 0.11 away in one
-   input, which at the one checked has the file's acquisition value: a flat direction.)<!--UPD_SEARCH-->
+   The same test on states of those runs, each rebuilt from its file, and two more searches:
+   the acquisition searched the way item C's runs search it (Sobol raw samples only), and the
+   published search given 400 iterations instead of 100.
 
-   | state | log EI reached with the run's seed | with three other seeds | 16 restarts from 512 raw samples |
-   |---|---|---|---|
-   | seed 0, before step 8 | -6.76 | -6.76, -6.82, -6.96 | -6.91 |
-   | seed 1, before step 12 | -6.95 | -6.95, -6.96, -6.97 | -6.95 |
-   | seed 2, before step 16 | -7.09 | -7.09, -7.10, -7.09 | -7.25 |
-   | seed 3, before step 20 | -7.69 | -7.69, -7.69, -7.69 | -7.70 |
-   | seed 4, before step 6 | -5.49 | -5.49, -5.49, -5.49 | -5.49 |
+<!--SEARCH_TABLE_START-->
+   | state | rebuilt incumbent minus the file's | log EI reached by the published search | three other seeds, same kind of starts | 16 restarts from 512 raw samples | four searches from Sobol starts only | 400 iterations |
+   |---|---|---|---|---|---|---|
+   | seed 0, before step 8 | +2e-16 | -6.76 | -6.76, -6.82, -6.96 | -6.91 | not run | not run |
+   | seed 1, before step 12 | +7e-16 | -6.95 | -6.95, -6.96, -6.97 | -6.95 | not run | not run |
+   | seed 2, before step 16 | -7e-16 | -7.09 | -7.09, -7.10, -7.09 | -7.25 | not run | not run |
+   | seed 3, before step 20 | -9e-05 | -7.69 | -7.69, -7.69, -7.69 | -7.70 | not run | not run |
+   | seed 4, before step 6 | -7e-16 | -5.49 | -5.49, -5.49, -5.49 | -5.49 | -5.52, -5.49, -5.49, -5.51 | -5.49 |
+   | seed 5, before step 24 | -2e-15 | -7.97 | -7.97, -7.97, -7.98 | -8.00 | -7.21, -7.25, -7.21, -7.19 | -7.97 |
+   | seed 6, before step 10 | -3e-16 | -6.72 | not run | not run | -6.75, -6.82, -7.04, -6.87 | not run |
+<!--SEARCH_TABLE_END-->
 
-   The published search is within 0.1 of the best of the five searches at 5 of 5 states and
-   never the worst. Agreement among searches that share their starting neighborhood shows a steady search,
-   not that the maximum is reached, so the later states are also searched the way item C's runs
-   search (Sobol raw samples only, four seeds) and once with 400 iterations instead of 100: at
-   the one state done so far the Sobol-only searches reach -5.52 to -5.49 and 400 iterations
-   change nothing.<!--UPD_SEARCH-->
+   <!--SEARCH_TEXT_START-->The published search is steady: with other seeds for the same kind of starts it is within 0.1
+   of the best at 6 of 6 states, and 400 iterations change nothing. Steady is not maximal. At 1
+   of the 3 states where Sobol-only searches were also run, all four of them found a point with
+   2.1 to 2.2 times the expected improvement of the published pick (0.73 to 0.78 in log EI,
+   and 0.79 to 0.82 on a 2048-sample reference), far from the best observed points; at the
+   other two they found nothing higher. So this arm's search converges, to the best local
+   maximum near the points it already has, and can miss a higher one elsewhere.<!--SEARCH_TEXT_END-->
 
    The 16-restart search is no better, and at two states it is worse (by 0.15 and 0.16 in log EI).
    `optimize_acqf` runs all restarts as one L-BFGS-B problem under the same 100-iteration limit
@@ -1053,8 +1082,10 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
 
 - **Fragile rows in issue 343** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md)).
   The 20-input Manu EIFN "8 times" (`MCMC_DIMENSION.md:61-62`, `:570`) is +0.90 [+0.28, +1.54] on
-  24 seeds with one seed at +5.18; MAP is worse on 16 of 24, and without the three largest
-  differences p = 0.08. The pKGFN "16 times" is solid (23 of 24 seeds). Item B at q = 12 (+0.29,
+  24 seeds with one seed at +5.11 (seed 5: MAP on the local optimum at 0.129, SAAS at the 1e-6
+  floor); MAP is worse on 16 of 24, and without the three largest differences p = 0.08. The pKGFN
+  "16 times" is solid as a comparison with that MAP arm (23 of 24 seeds). Finding 4 has what both
+  become with current priors, and how they look before the end of the budget. Item B at q = 12 (+0.29,
   "2.0 times") is better on 27 of 48 seeds with a median difference of +0.08 (p = 0.057 without
   three seeds); q = 24 is solid. The bold pKGFN batch result at q = 4 on Manu (-0.12) has a
   median difference of 0.00.
