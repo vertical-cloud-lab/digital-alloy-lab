@@ -235,7 +235,8 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
           "values (as a step does), and by the out-of-sample values; and the chosen group's out-of-sample value "
           "divided by atomization's (\"≤ 0\": atomization's out-of-sample value was not positive).", "",
           "| seed | step | compositions | chosen, 16 → full (in sample) | chosen, 16 → full (out of sample) | "
-          "chosen ÷ atomization, 16 / full (out of sample) |", "|---|---|---|---|---|---|"]
+          "chosen ÷ atomization, 16 / full (out of sample) | chosen ÷ atomization, 16 / full (in sample) |",
+          "|---|---|---|---|---|---|---|"]
     both, near = 0, 0
     for r, row in zip(S, rows):
         c, fb = r["choice"], row["choice_fresh"]
@@ -251,15 +252,26 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
             v = fr[b][p]["mean"] / pw
             return v, f"{v:.3g}"
 
+        def pg_in(p):
+            pw = r["searches"].get("powder", {}).get(p, {}).get("kg_per_cost")
+            if pw is None:
+                return None, "n/a"
+            if pw <= 0:
+                return None, "≤ 0"
+            v = c[p]["kg_per_cost"] / pw
+            return v, f"{v:.3g}"
+
         ins = c["full"]["group"] != c["s16"]["group"]
         oos = fb["full"] != fb["s16"]
         both += ins and oos
         v_full, s_full = pg("full")
         near += v_full is not None and v_full <= 2
-        row.update({"group_change_in_sample": ins, "group_change_out_of_sample": oos, "powder_ratio_full": v_full})
+        i16, ifull = pg_in("s16"), pg_in("full")
+        row.update({"group_change_in_sample": ins, "group_change_out_of_sample": oos, "powder_ratio_full": v_full,
+                    "powder_ratio_in_sample": {"s16": i16[0], "full": ifull[0]}})
         L.append(f"| {r['seed']} | {r['t']} | {r['n_records']['calphad']} | {c['s16']['group']} → {c['full']['group']}"
                  f"{' (changed)' if ins else ''} | {fb['s16']} → {fb['full']}{' (changed)' if oos else ''} | "
-                 f"{pg('s16')[1]} / {s_full} |")
+                 f"{pg('s16')[1]} / {s_full} | {i16[1]} / {ifull[1]} |")
     L += ["", f"**Decision rule** (fixed before the middle and late states came in): the full search changed the chosen "
           f"group both in sample and out of sample in **{both}** of {len(S)} states (material if at least 3), and "
           f"brought atomization within 2 times of the chosen group out of sample in **{near}** (material if at least 2).", ""]
@@ -294,7 +306,8 @@ def stored_powder_gap(A_: dict, summary: dict) -> list[str]:
     def st(v):
         v = np.array(v)
         return {"n": len(v), "median": float(np.median(v)), "p10": float(np.percentile(v, 10)),
-                "p90": float(np.percentile(v, 90)), "within2": float((v <= 2).mean()), "within10": float((v <= 10).mean())}
+                "p90": float(np.percentile(v, 90)),
+                **{f"within{k:g}": float((v <= k).mean()) for k in (1.5, 2, 3, 5, 10)}}
 
     out = {"all": st(allr), **{f"third{k + 1}": st(v) for k, v in rows.items()}, "steps": n_steps, "powder_chosen": n_pow}
     summary["stored_powder_gap"] = out
@@ -303,11 +316,12 @@ def stored_powder_gap(A_: dict, summary: dict) -> list[str]:
          f"at {n_pow}) where atomization's best knowledge gradient per dollar was positive and another group was chosen, "
          "the chosen group's value divided by atomization's. Steps a resumed run repeated from its log scored only the "
          "logged group and drop out.", "",
-         "| budget | steps | median | 10th percentile | 90th percentile | within 2× | within 10× |", "|---|---|---|---|---|---|---|"]
+         "| budget | steps | median | 10th percentile | 90th percentile | within 1.5× | within 2× | within 3× | within 5× | within 10× |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for k, lab in (("all", "whole run"), ("third1", "0–8 full evaluations"), ("third2", "8–16"), ("third3", "16–24")):
         o = out[k]
         L.append(f"| {lab} | {o['n']} | {o['median']:.0f}× | {o['p10']:.1f}× | {o['p90']:.0f}× | "
-                 f"{100 * o['within2']:.1f}% | {100 * o['within10']:.0f}% |")
+                 + " | ".join(f"{100 * o[f'within{k:g}']:.1f}%" for k in (1.5, 2, 3, 5, 10)) + " |")
     return L + [""]
 
 
