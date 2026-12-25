@@ -57,9 +57,9 @@ def main():
     bottom = sorted(past.get("bottom", {}).items(), key=lambda kv: -kv[1].get("fab", 0))
     j2_past = past.get("bottom", {}).get("J2", {}).get("fab", 0)
     refs = sorted((r for r, _ in bottom), key=natural)
-    rail_remark = (f"Edge rails: on the left and right edges only (the two {min(w, h):g} mm sides), none on the top or bottom "
-                   f"{max(w, h):g} mm edges: " + (f"{refs[0]} to {refs[-1]}" if len(refs) > 2 else and_list(refs))
-                   + " sit on the bottom edge" + (f", and J2's D-sub shell stands about {j2_past:.0f} mm past it" if j2_past else "")
+    rail_remark = (f"Edge rails on the left and right ({min(w, h):g} mm) edges only, none on the {max(w, h):g} mm edges: "
+                   + (f"{refs[0]} to {refs[-1]}" if len(refs) > 2 else and_list(refs))
+                   + " sit on the bottom edge" + (", and J2's shell stands about 4.6 mm past it" if j2_past else "")
                    + ".") if bottom else ""
 
     bom = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-bom.csv", encoding="utf-8-sig")))
@@ -95,14 +95,14 @@ def main():
           + via_note(b, vias) + " |",
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
-          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias): leave them as drawn, with no plugging or filling. No other via is in a pad."
+          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling. No other via is in a pad."
           + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
           "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
           "if the form also has an assembly remark, put it there too |",
           "", "## Assembly", "", "| Field | Enter | Where it comes from |", "|---|---|---|",
           f"| Assembly side | {' and '.join(sorted(layers))} | placement file: {len(cpl)} rows, " + ", ".join(f"{n} on {k}" for k, n in sorted(layers.items())) + " |",
-          "| PCBA type | **Standard** | the Pico 2 (C41407547) is offered for Standard assembly only |",
+          "| PCBA type | **Standard** | the Pico 2 (C41407547) is offered for Standard assembly only, with X-ray inspection: JLCPCB may add its fee for that |",
           f"| Edge rails / fiducials | **Added by JLCPCB, on the two {min(w, h):g} mm sides only**: say so in the remark (above) | "
           + rail_note(past, w, h) + " The board has no fiducials of its own (adversarial passes 2 and 3, findings A4 and C1) |",
           f"| BOM | tick all {len(bom)} rows | {shared_rows} rows share {shared_numbers} part numbers with another row "
@@ -112,6 +112,12 @@ def main():
              f"**check: in the BOM {in_bom_dnp}, in the placement file {in_cpl_dnp}**")
           + ("; their pads have no paste opening, so the stencil leaves them bare" if not dnp_paste else
              f"; **{dnp_paste} of their pads have a paste opening** (solder bumps on empty pads)") + " |",
+          "| Confirm Parts Placement / Confirm Production file | **Yes** / **Yes** | so that the placement (D3, C5, C1, below) and the "
+          "production files can be checked before the build (round 5's board review, C-4) |",
+          "| Mark on PCB (JLCPCB's order number) | your choice: \"Remove Mark\" (a small fee), or JLCPCB's own place | the board has no "
+          "`JLCJLCJLCJLC` text, so \"Specify position\" is not available (round 5's board review, C-4) |",
+          "| Quantity | your choice | stock is read for 5 boards (below) |",
+          "| Everything else | the form's defaults | FR-4, green mask, white silkscreen, 1 design, single pieces, no impedance control, no castellated holes, no edge plating |",
           "| Placement preview | look at D3 and C5 (both are turned from rev A), and at C1's polarity (the order gate cannot verify "
           "pin 1 of that can). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three "
           "LEDs anode first, and the placement file already puts the cathode on the ground pad (layout review, finding 10) "
@@ -144,15 +150,19 @@ def main():
     else:
         L += ["No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section."]
     L += ["", "## Not on the form", "",
-          "- JLCDFM was run once on round 4 (15:05 UTC, Dec 25; checks only, nothing ordered), on the zip before adversarial pass 2's",
-          "  paste change; this zip differs from that one only in the paste layer. All 85 BOM lines matched. The red results to expect:",
+          "- JLCDFM ran twice on round 4 (Dec 25; checks only, nothing ordered): its board check at 13:09 UTC on an export from before",
+          "  the last silkscreen change, and its assembly check at 15:05 UTC on the zip from before adversarial pass 2's paste change,",
+          "  which differs from this one only in the paste layer. Neither saw this zip: run the board check on it again on the day.",
+          "  In the assembly check all 85 BOM lines matched. The red results to expect:",
           "  \"Lead to hole distance\" at U1's four thermal vias; connectors at the board edge; the Pico's edge pads; and J1's leads read",
           "  as 0.56 mm too short, a false alarm (JLCPCB's 3D model for J1 is of another part; the maker's drawing gives 4.10 mm pins",
           "  through a 1.6 mm board). See `../../ROUNDS.md`, \"Order files\".",
-          "- The rails come attached. Take them off before the first USB connection, since the right one blocks the Pico's USB plug:",
-          "  clamp the board right up to the break line, bend the rail away, then look at C8 (an 0603 1.38 mm from the right edge, in",
-          "  the buck's ripple-injection network), R66 and the Pico's edge pads. JLCPCB also offers to remove them, for a fee",
-          "  (adversarial pass 4).",
+          "- The rails come attached. Take them off before the first USB connection, since the right one blocks the Pico's USB plug.",
+          "  Never clamp the top side at the right edge: the Pico's USB receptacle sits on the break line. Lay the board top side up",
+          "  with the break line on a bench edge (the underside is bare there), hold it down by hand away from the Pico, and press the",
+          "  rail down. Then look at R66 (0.99 mm from the edge), C8 (1.38 mm, in the buck's ripple-injection network) and the Pico's",
+          "  edge pads, and check continuity from C8 pad 2 to R1 pad 2 (C8 reaches the feedback node through a via 0.95 mm from the",
+          "  edge). JLCPCB also offers to remove the rails, for a fee (adversarial passes 4 and 5).",
           "- The silkscreen still wants a person's look before the order: `out/silkscreen_top.png` draws the top side as JLCPCB would",
           "  print it, and `layout/build_log.json` lists every text and where it went.", ""]
     (ORDER / "ORDER-FORM.md").write_text("\n".join(L))
@@ -200,7 +210,8 @@ def rail_note(past, w, h):
     t = []
     if past.get("bottom"):
         t.append(f"Fitted parts stand past the lower {long_:g} mm edge (fab outline / courtyard): {parts('bottom')}. "
-                 "J2's is the D-sub's shell and flange (4.62 mm by JLCPCB's own body outline), and J1's terminal block stands "
+                 "J2's is the D-sub's shell: the part JLCPCB fits stands 4.62 mm past by JLCPCB's own body outline (about 4.7 mm "
+                 "by Connfly's drawing, round 5's board review, C-1; KiCad's outline is drawn for another D-sub), and J1's terminal block stands "
                  "1.16 mm past by JLCPCB's body outline (adversarial pass 3). "
                  "A rail on that side would sit under them.")
     t.append(f"Past the upper {long_:g} mm edge: " + (parts("top") if past.get("top") else "nothing") + ".")
