@@ -283,7 +283,7 @@ PR 505's finding 21 already asks for the first two. The numbers are from `checks
     circuit is round 2's with C79 added and five values changed, as its circuit source says.
   - Not seen by this check: heights, copper, clearances and the order files.
 - **The board is on the critical path for accepting the scan head (added 12:09 UTC; the dates are the budget's and
-  the shop review's, on PR 294's branch).** No board is on order: the Dec 18 order was cancelled and refunded on
+  the shop review's, on PR 294's branch).** No board is on order: the Dec 18 order was canceled and refunded on
   Dec 21, and the budget gives about 7 to 10 working days from a new order. An order placed on Mon Dec 28 would
   then land about Jan 7 to 12 (my count, skipping Jan 1). The board's bench gate is Jan 12. "Only A30 can drive
   the head: no RTC4 or PC was bought", the shop review wants the head driven by Jan 15, and the head's return
