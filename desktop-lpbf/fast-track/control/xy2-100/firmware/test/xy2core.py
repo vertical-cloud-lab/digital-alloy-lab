@@ -64,6 +64,8 @@ def build() -> C.CDLL:
     lib.t_cfg.argtypes = [P, C.c_void_p]
     lib.t_check_list.argtypes = [C.c_char_p, C.c_uint32, C.c_char_p, C.c_uint8, C.POINTER(C.c_uint32)]
     lib.t_limits_ok.argtypes = [C.c_char_p]
+    lib.xy2_head_frame_ok.restype = C.c_bool
+    lib.xy2_head_frame_ok.argtypes = [C.c_uint32, C.c_uint8]
     lib.xy2_crc32.restype = C.c_uint32
     lib.xy2_crc32.argtypes = [C.c_char_p, C.c_size_t]
     lib.xy2_cobs_encode.restype = C.c_size_t
@@ -137,7 +139,7 @@ class CoreDevice:
         defaults = xy2.default_limits().pack()
         fl = defaults if flash == b"default" else flash
         self.c = self.L.t_new(fl, defaults, int(wd_reset), 0)
-        self.inp = Inputs(True, True, True, True, True, False, True, True, 0xD8)
+        self.inp = Inputs(True, True, True, True, True, False, True, True, xy2.head_frame())
         self.tx = bytearray()
         self.rx = bytearray()
         self.out = C.create_string_buffer(self.L.t_max_frame())

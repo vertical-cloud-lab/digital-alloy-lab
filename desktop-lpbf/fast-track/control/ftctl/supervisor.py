@@ -327,9 +327,7 @@ class Supervisor:
                 raise Fault(Code.O2_HIGH, f"O2 {s['o2_ppm']:.0f} ppm during the scan", t)
             if t - self._t_head >= 0.2:
                 self._t_head = t
-                hs = self.m.scan.head_status()
-                if not (hs.get("power") and hs.get("temp")):
-                    raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}", t)
+                self._require_head(t)
                 err = self.m.scan.last_error()
                 if err:
                     raise Fault(Code.RTC_ERROR, f"RTC5 get_last_error = {err}", t)
@@ -362,6 +360,14 @@ class Supervisor:
         for item in [o for o in self._oneshots if o[0] <= now + 1e-9]:
             self._oneshots.remove(item)
             item[1]()
+
+    def _require_head(self, t: float) -> None:
+        """The scan head reports PowerOK and TempOK, in a status frame that is a head's (a missing or unpowered head
+        reads nothing OK: hw/xy2.py head_status)."""
+        hs = self.m.scan.head_status()
+        if not (hs.get("power") and hs.get("temp")):
+            note = self.m.scan.head_note()
+            raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}" + (f" ({note})" if note else ""), t)
 
     def wait_until(self, cond: Callable[[], bool], timeout: float, poll: Optional[float] = None) -> bool:
         t_end = self.clock.now() + timeout
@@ -558,9 +564,7 @@ class Supervisor:
         if not self.wait_until(lambda: bool(self.m.laser.status() & (1 << STA_EMISSION)), 5.0, poll=0.2):
             raise Fault(Code.LASER_FAULT, f"EMON not acknowledged (STA {self.m.laser.status():#010x})",
                         self.clock.now())
-        hs = self.m.scan.head_status()
-        if not (hs.get("power") and hs.get("temp")):
-            raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}", self.clock.now())
+        self._require_head(self.clock.now())
         self.armed = True
         self.log.event("armed", "EMON", "emission enabled; the RTC5's LASERON gates the beam")
 

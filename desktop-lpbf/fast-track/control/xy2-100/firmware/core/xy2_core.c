@@ -131,6 +131,8 @@ bool xy2_limits_decode(const uint8_t raw[XY2_LIMITS_SIZE], xy2_limits_t *l) {
     t.corr_max = rd16(raw + 28);
     t.on_delay_max = (int16_t)rd16(raw + 30);
     t.status_mask_min = rd32(raw + 32);
+    t.status_shift = raw[37];
+    if (t.status_shift > XY2_STATUS_SHIFT_MAX) return false;
     t.crc = rd32(raw + 124);
     if (t.mark_len_min < 1 || t.speed_floor < 1 || t.power_max < 1) return false;
     if (!(XY2_ON_DELAY_FLOOR <= t.on_delay_min && t.on_delay_min <= 0 && 0 <= t.off_minus_on_max)) return false;
@@ -738,9 +740,18 @@ void xy2_init(xy2_t *c, const uint8_t *flash_block, const uint8_t *defaults, boo
     xy2_plat_gate_allow(false);
 }
 
+/* Is this 20-bit STATUS frame a head's? Whatever the masks say, the status word (16 bits, its bit 0 at frame bit
+ * `shift`) must carry its fixed bits: bit 9 and its copy, bit 1, read 0; bit 8 and its copy, bit 0, read 1; and bits
+ * 15-8 repeat bits 7-0 (SCANLAB RTC4 manual p. 82, RTC5 p. 266). With the head unplugged or unpowered the board's
+ * STATUS line reads all ones, and a shorted line all zeros; neither has the fixed bits, so neither is "head OK". */
+bool xy2_head_frame_ok(uint32_t raw, uint8_t shift) {
+    uint32_t w = (raw >> shift) & 0xFFFFu;
+    return raw != 0 && raw != 0xFFFFFu && (w & 0x0303u) == 0x0101u && (w >> 8) == (w & 0xFFu);
+}
+
 static bool head_ok(const xy2_t *c) {
-    uint32_t m = c->cfg.status_mask | c->lim.status_mask_min, raw = c->in.head_status;
-    return m == 0 || ((raw & m) == m && raw != 0 && raw != 0xFFFFFu);
+    uint32_t m = c->cfg.status_mask | c->lim.status_mask_min, raw = c->in.head_status & 0xFFFFFu;
+    return xy2_head_frame_ok(raw, c->lim.status_shift) && (raw & m) == m;
 }
 
 static uint32_t aborts; /* LIST_END validates a list only if no abort happened during its walk */

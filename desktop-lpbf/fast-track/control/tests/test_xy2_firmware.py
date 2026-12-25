@@ -340,7 +340,7 @@ def run_to_end(card, limit=100000):
 
 def test_driver_runs_a_layer_on_the_core(program):
     card, dev, cfg = make(program)
-    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020001
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020002
     assert dev.pos == card.park()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()

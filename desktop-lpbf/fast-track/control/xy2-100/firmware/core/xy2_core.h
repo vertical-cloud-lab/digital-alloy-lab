@@ -28,7 +28,7 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020001u /* 2.0.1 */
+#define XY2_FW_VERSION 0x00020002u /* 2.0.2: the head's fixed status bits are always required */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
 #define XY2_MAX_RECORDS 16384 /* per list: 192 KiB each, two lists */
@@ -41,6 +41,7 @@ extern "C" {
 #define XY2_PACKED_WORDS 5   /* 20 cells x 8 bits for the PIO */
 #define XY2_ON_DELAY_FLOOR (-2500) /* the most negative laser-on delay any block may allow: 125 frames */
 #define XY2_ON_DELAY_CEIL 2500     /* the most positive */
+#define XY2_STATUS_SHIFT_MAX 4      /* a 16-bit status word in the 20-bit STATUS frame */
 #define XY2_STALL_MAX 256          /* records in a row that take no frames (rule STALL) */
 /* The executor's frame ring and its budgets (see xy2_next_frame). */
 #define XY2_RING 512         /* frames; a power of two */
@@ -121,6 +122,7 @@ typedef struct {
     uint16_t poly_delay_max, mark_delay_max, corr_max;
     int16_t on_delay_max;
     uint32_t status_mask_min;
+    uint8_t status_shift; /* where the status word's bit 0 sits in the 20-bit STATUS frame: 1 as documented */
     uint8_t n_beds;
     xy2_bed_t bed[XY2_MAX_BEDS];
     uint32_t crc; /* the limits hash */
@@ -294,6 +296,8 @@ uint32_t xy2_crc32(const uint8_t *p, size_t n);
 size_t xy2_cobs_encode(const uint8_t *in, size_t n, uint8_t *out);           /* out: n + n/254 + 1 bytes */
 long xy2_cobs_decode(const uint8_t *in, size_t n, uint8_t *out, size_t cap); /* -1 on a bad block */
 bool xy2_limits_decode(const uint8_t raw[XY2_LIMITS_SIZE], xy2_limits_t *l); /* false if not well formed */
+/* Does this STATUS frame carry a head's status word (its fixed bits, its two bytes the same)? */
+bool xy2_head_frame_ok(uint32_t raw, uint8_t shift);
 /* The LIST_END walk: 0 if the list passes, else the rule; *index = the record. */
 int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_t bed, uint32_t *index);
 /* ticks for a move of squared length L2 at v (bits a tick, Q16.16): ceil(sqrt(L2) / (v / 65536) - 1e-9) in double */

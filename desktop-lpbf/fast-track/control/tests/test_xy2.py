@@ -88,8 +88,11 @@ def test_open_ping_and_config(program):
     assert abs(card.K - Config().scan.K() / 16) < 1e-9       # the RTC4's 16-bit field: same bits on either path
     hs = card.head_status()
     assert hs == dict(pos_x=True, pos_y=True, temp=True, power=True)
-    dev.head_raw = 0x58                                      # PowerOK (bit 7) low
-    assert not card.head_status()["power"]
+    dev.head_raw = xy2.head_frame(0x7D7D)                    # PowerOK (bit 7 of the status word, both copies) low
+    assert card.head_status() == dict(pos_x=True, pos_y=True, temp=True, power=False)
+    dev.head_raw = xy2.head_frame(0xFDFD, control=0)         # the control code isn't part of the check
+    assert all(card.head_status().values())
+    dev.head_raw = xy2.head_frame()
     for v1 in (struct.pack("<HBBBBBI", 250, 1, 1, 0, 0, 0, 0), struct.pack("<HBBBBBIB", 250, 1, 1, 0, 0, 0, 0, 0)):
         with pytest.raises(xy2.Nak) as e:                    # v1's CONFIG, with its gate-polarity field: refused
             card._req(xy2.CONFIG, v1)
@@ -591,21 +594,23 @@ def test_limits_block_needs_the_service_jumper(program):
 def test_head_status_floor_in_the_limits(program):
     """FW-9: status_mask_min in the limits block is ORed into CONFIG's mask, so a host mask of 0 can't turn the check
     off; a failing head refuses ARM and stops a running list."""
-    card, dev, cfg = make(program)
+    card, dev, cfg = make(program, status_mask=0)
     dev.service = True
     new = xy2.Limits.unpack(card.read_limits().pack())
-    new.status_mask_min = 0x80                               # PowerOK, set on the bench
+    new.status_mask_min = 0x100                              # PowerOK (the low copy), set on the bench
     card.write_limits(new)
     dev.service = False
     card.configure()                                         # status_mask 0 from the host
-    dev.head_raw = 0x58                                      # PowerOK low
+    assert dev.cfg["status_mask"] == 0
+    low = xy2.head_frame(0x7D7D)                             # PowerOK low in both copies: a live head with a fault
+    dev.head_raw = low
     with pytest.raises(xy2.Nak) as e:
         card.arm()
     assert e.value.code == xy2.HEAD
-    dev.head_raw = 0xD8
+    dev.head_raw = xy2.head_frame()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()
-    dev.set_inputs(head_raw=0x58)
+    dev.set_inputs(head_raw=low)
     assert card.status()["fault"] == xy2.F_HEAD_STATUS
 
 

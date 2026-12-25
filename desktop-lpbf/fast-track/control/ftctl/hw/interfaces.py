@@ -39,6 +39,10 @@ class ScanCard(ABC):
     def head_status(self) -> Dict[str, bool]:
         """{'power': ..., 'temp': ..., 'pos_x': ..., 'pos_y': ...} from the XY2-100 status word."""
 
+    def head_note(self) -> str:
+        """More about the last head status read, for a fault's message (the raw frame and what is wrong with it)."""
+        return ""
+
     @abstractmethod
     def last_error(self) -> int: ...
 

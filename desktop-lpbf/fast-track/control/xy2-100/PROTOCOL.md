@@ -94,9 +94,21 @@ busy), 12 `SERVICE`, 13 `PERMIT`, 14 `HEAD`, 15 `LIMITS`, 16 `HW`.
 | `host_timeout_ms` | u16 | 250 | host watchdog (§5); 50-2000 |
 | `offset_binary` | u8 | 1 | 1: XY2-100 word = position + 32768 (0x8000 at the field center); 0: two's complement. Confirm on the bench (§6) |
 | `swap_xy`, `flip_x`, `flip_y` | u8 × 3 | 0 | the head's mounting, applied after the correction table |
-| `status_mask` | u32 | 0 | bits of the 20-bit status frame that must be 1 for "head OK". The limits block's `status_mask_min` is ORed in, so once the bench has set it, a mask of 0 from the host doesn't turn the check off (FW-9). A frame of all ones or all zeros is never "head OK": that is a stuck line, and both the RS-422 receiver's fail-safe bias and the HEAD isolator read high with the head unplugged or unpowered |
+| `status_mask` | u32 | 0 | bits of the 20-bit status frame that must be 1 for "head OK", on top of the fixed bits below. The limits block's `status_mask_min` is ORed in, so once the bench has set it, a mask of 0 from the host doesn't turn the check off (FW-9). The driver sends PowerOK and TempOK, both copies, unless it is given another mask |
 | `parity_data_only` | u8 | 0 | 0: even parity over bits 0-18 (the `001` header and the data; sigrok, Tuet, Laseroids, Mesa, OISK); 1: over the 16 data bits only (OPAL, klipper-laser, Luos). Set from the RTC4 capture (§6) |
 | `bed` | u8 | 0 | which of the limits block's beds (its box and its longest gate-on time) the lists and GOTO are checked against. NAK `LIMIT` (rule `BED`) if the block doesn't define it |
+
+**"Head OK" always needs a head's frame, whatever the masks are** (firmware 2.0.2; `xy2_head_frame_ok()`). The STATUS
+frame is 20 bits: by the makers' documents, three control bits, a 16-bit status word sent MSB first and a parity
+slot, so bit n of the word is bit n + 1 of the frame as the PIO delivers it. That offset is the limits block's
+`status_shift`. In the word, bit 9 and its copy, bit 1, always read 0; bit 8 and its copy, bit 0, always read 1; and
+bits 15-8 repeat bits 7-0 (SCANLAB's RTC4 manual p. 82 and RTC5 manual p. 266; a healthy head reads `0xFDFD`). The
+firmware requires those four fixed bits and the two equal bytes before it looks at any mask. With the head
+unplugged or unpowered this board's STATUS line reads all ones (the RS-422 receiver's fail-safe bias, and the HEAD
+isolator's default), and a shorted line reads all zeros; neither has the fixed bits, so ARM gets NAK `HEAD` and a
+running list stops with HEAD_STATUS within the 1 ms poll, with no mask set at all. The control code and the parity
+slot are not checked: only Novanta's manual gives them. If the lab's head turns out to frame its word differently,
+ARM stays refused until `status_shift` says where the word is (§6).
 
 There is no gate-polarity field. GATE_OUT is active high by the board's parts (`spec.md` §3a), so "gate off" on
 the wire never depends on a setting.
@@ -132,7 +144,8 @@ with NAK `LIMITS`.
 | 30 | `on_delay_max` | i16 | the largest laser-on delay, 0.5 µs (FW-14). Without it, both laser delays shifted late by the same amount pass every other rule and light the laser in the mark delay after the run |
 | 32 | `status_mask_min` | u32 | head-status bits that must be 1 whatever CONFIG says (FW-9); 0 until the bench sets it |
 | 36 | `n_beds` | u8 | 1-4 |
-| 37 | (reserved) | 3 × u8 | 0 |
+| 37 | `status_shift` | u8 | where bit 0 of the head's status word sits in the 20-bit STATUS frame (§2.1): 1 by the makers' documents, 0-4. Confirmed on the bench (§6) |
+| 38 | (reserved) | 2 × u8 | 0 |
 | 40 | `bed[4]` | 4 × 20 bytes | each `x_min i16, x_max i16, y_min i16, y_max i16` (the bed's box in field bits, before correction; FW-7), `gate_on_max u32` (the longest gate-on time of one run, ticks; FW-8's "longest gate-on time per bed"), `name` 8 bytes (ASCII, zero-padded) |
 | 120 | (reserved) | u32 | 0 |
 | 124 | `crc` | u32 | CRC-32 over bytes 0-123: **the limits hash** |
@@ -143,6 +156,7 @@ Well formed means:
 - `mark_len_min ≥ 1`, `speed_floor ≥ 1`, `power_max ≥ 1`;
 - `−2500 ≤ on_delay_min ≤ 0 ≤ off_minus_on_max`, and `on_delay_min ≤ on_delay_max ≤ 2500` (±1.25 ms: the executor's
   lookahead and frame ring, §3.3).
+- `status_shift ≤ 4` (a 16-bit word in a 20-bit frame).
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
 
@@ -321,11 +335,17 @@ A latched fault needs RESET_FAULT, then ARM.
 
 - `offset_binary`: a GOTO to (+1000, 0) then (−1000, 0) must move the spot by about ±2.7 mm, not jump to the field's
   edge.
-- Which bits of the 20-bit STATUS frame are PowerOK, TempOK and the two PosAcks: watch `head_status` while the head's
-  ±15 V supply comes up from 0 and while the head moves; then set `status_mask`. The PIO samples STATUS 100 ns after
-  each rising CLK edge; if the cable and transceivers' round trip puts the head's bit later, move the `in` into the
-  low phase (`firmware/pico/xy2_100.pio`). Write the same bits into
-  `status_mask_min` with the SERVICE jumper, so the check can't be turned off from the host.
+- The STATUS frame, before anything else, because ARM is refused until it fits (§2.1): with the head powered and
+  still, read `head_status` and check that it is `0x7FBFA` or `0x7FBFB` (the word `0xFDFD` one bit up from the
+  frame's last bit). If the word sits elsewhere, set `status_shift` in the limits block; if no place gives the fixed
+  bits and two equal bytes, this head's frame isn't the documented one, and the rule in `xy2_head_frame_ok()` has to
+  be rewritten for it before the controller can arm. Unplug J2, then switch the head's ±15 V off: both must read
+  all ones and NAK `HEAD`. The PIO samples STATUS 100 ns after each rising CLK edge; if the cable and transceivers'
+  round trip puts the head's bit later, move the `in` into the low phase (`firmware/pico/xy2_100.pio`).
+- Which bits of the status word are PowerOK, TempOK and the two PosAcks (the driver's `status_bits`: 7, 6, 4 and 3,
+  from the RTC manuals; Novanta's table swaps the two PosAcks): watch `head_status` while the head's ±15 V supply
+  comes up from 0 and while the head moves. Then write PowerOK and TempOK into `status_mask_min` with the SERVICE
+  jumper, so the check can't be turned off from the host.
 - `parity_data_only` and `offset_binary` together, fastest: capture the RTC4's own frames for a jump to (+1000, 0)
   with the logic analyzer and compare them bit for bit with the controller's.
 - The DAC's full scale: the board's 0-10 V output reads about 9.970 V at code 65535 (simulated). Calibrate code to

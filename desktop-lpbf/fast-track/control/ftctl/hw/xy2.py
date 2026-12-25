@@ -86,9 +86,52 @@ F_HOST_TIMEOUT, F_INTERLOCK, F_UNDERRUN, F_WATCHDOG_RESET, F_HEAD_STATUS, F_LIST
  FL_O2_OK, FL_VALVE_OPEN, FL_SERVICE, FL_LASER_PG, FL_HW_ARM, FL_LIMITS_VALID) = (1 << i for i in range(17))
 # permit_drop bits: what was missing when the permit latch opened
 PD_O2, PD_VALVE, PD_HOST, PD_LATCH = 1, 2, 4, 8
-# A 20-bit STATUS frame of all ones or all zeros is a stuck line, never "head OK": the RS-422 receiver's fail-safe bias
-# and the HEAD isolator (default high) both read high with the head unplugged or unpowered (PROTOCOL.md §2.1).
+
+# The head's 20-bit STATUS frame, as the PIO delivers it (first bit received in bit 19). The makers' documents give
+# three control bits, a 16-bit status word sent MSB first and a parity slot (SCANLAB hurrySCAN manual; Novanta's SMC
+# reference gives the order), so bit n of the word is bit n + 1 of the frame: the limits block's status_shift, 1
+# unless the bench finds this head's frame differs. In the word, 1 = OK: bit 7 PowerOK, 6 TempOK, 4 and 3 the two
+# PosAcks; bit 1 always reads 0 and bit 0 always 1; bits 15-8 repeat bits 7-0 (RTC4 manual p. 82, RTC5 p. 266).
+# A frame is a head's only if those fixed bits are right and the two bytes agree, whatever the mask says: the
+# RS-422 receiver's fail-safe bias and the HEAD isolator (default high) both read all ones with the head unplugged or
+# unpowered, and a shorted line reads all zeros (PROTOCOL.md §2.1).
 STUCK = (0x00000, 0xFFFFF)
+STATUS_SHIFT = 1                  # the documented frame
+STATUS_SHIFT_MAX = 4              # a 16-bit word in a 20-bit frame
+HEAD_OK_WORD = 0xFDFD             # everything OK, reserved bits reading 1 (RTC5 manual p. 266), in both bytes
+
+
+def head_frame(word: int = HEAD_OK_WORD, shift: int = STATUS_SHIFT, control: int = 0b011) -> int:
+    """A STATUS frame carrying `word` (for the fakes and the tests): the control code in the top three bits, then
+    the word, and even parity in bit 0 when the word sits at the documented place."""
+    f = ((control << 17) | ((word & 0xFFFF) << shift)) & 0xFFFFF
+    if shift == 1:
+        f |= bin(f).count("1") & 1
+    return f
+
+
+def head_word(raw: int, shift: int = STATUS_SHIFT) -> int:
+    return (raw >> shift) & 0xFFFF
+
+
+def head_frame_fault(raw: int, shift: int = STATUS_SHIFT) -> Optional[str]:
+    """None if the frame carries a head's status word; otherwise what is wrong with it. The firmware's
+    xy2_head_frame_ok() decides the same way (tests/test_xy2_review.py holds the two together)."""
+    raw &= 0xFFFFF
+    if raw == 0xFFFFF:
+        return "all ones (no head on J2, or the head's side has no power)"
+    if raw == 0:
+        return "all zeros (the STATUS line is stuck low)"
+    w = head_word(raw, shift)
+    if w & 0x0303 != 0x0101:
+        return "the status word's fixed bits are wrong (bits 9 and 1 read 0 and bits 8 and 0 read 1 on a head)"
+    if w >> 8 != w & 0xFF:
+        return "the status word's two bytes differ"
+    return None
+
+
+def head_frame_ok(raw: int, shift: int = STATUS_SHIFT) -> bool:
+    return head_frame_fault(raw, shift) is None
 
 # list ops
 (JUMP_ABS, MARK_ABS, MOVE_ABS, JUMP_SPEED, MARK_SPEED, SCANNER_DELAYS, LASER_DELAYS, POWER, DIGITAL_OUT, WAIT, NOP, END,
@@ -306,7 +349,7 @@ class CorrectionTable:
 
 
 # ---------------------------------------------------------------------------------------------------- limits block
-_LIM_HEAD = struct.Struct("<IHHIHHIhhHHHhIB3x")            # 40 bytes
+_LIM_HEAD = struct.Struct("<IHHIHHIhhHHHhIBB2x")           # 40 bytes
 _LIM_BED = struct.Struct("<hhhhI8s")                       # 20 bytes
 LIMITS_MAGIC = 0x4D4C5958                                  # "XYLM"
 
@@ -318,8 +361,10 @@ class Limits:
 
     def __init__(self, power_max: int, mark_len_min: int, speed_floor: int, on_delay_min: int, off_minus_on_max: int,
                  poly_delay_max: int, mark_delay_max: int, corr_max: int, beds: Sequence[dict],
-                 status_mask_min: int = 0, writes: int = 0, on_delay_max: int = 1000):
+                 status_mask_min: int = 0, writes: int = 0, on_delay_max: int = 1000,
+                 status_shift: int = STATUS_SHIFT):
         self.on_delay_max = int(on_delay_max)
+        self.status_shift = int(status_shift)
         self.power_max = int(power_max)
         self.mark_len_min = int(mark_len_min)
         self.speed_floor = int(speed_floor)
@@ -336,7 +381,7 @@ class Limits:
         head = _LIM_HEAD.pack(LIMITS_MAGIC, 1, LIMITS_SIZE, self.writes, self.power_max, self.mark_len_min,
                               self.speed_floor, self.on_delay_min, self.off_minus_on_max, self.poly_delay_max,
                               self.mark_delay_max, self.corr_max, self.on_delay_max, self.status_mask_min,
-                              len(self.beds))
+                              len(self.beds), self.status_shift)
         beds = b"".join(_LIM_BED.pack(b["x_min"], b["x_max"], b["y_min"], b["y_max"], b["gate_on_max"],
                                       b.get("name", "").encode("ascii")[:8]) for b in self.beds)
         beds += bytes(_LIM_BED.size * (4 - len(self.beds)))
@@ -353,7 +398,7 @@ class Limits:
         if len(raw) != LIMITS_SIZE:
             raise ValueError("size")
         (magic, ver, size, writes, pmax, lmin, floor, ondm, offm, polym, markm, corrm, onmax, smask,
-         nb) = _LIM_HEAD.unpack_from(raw)
+         nb, sshift) = _LIM_HEAD.unpack_from(raw)
         if magic != LIMITS_MAGIC or ver != 1 or size != LIMITS_SIZE:
             raise ValueError("magic, version or size")
         if struct.unpack_from("<I", raw, 124)[0] != zlib.crc32(raw[:124]):
@@ -368,16 +413,17 @@ class Limits:
             beds.append(dict(x_min=x0, x_max=x1, y_min=y0, y_max=y1, gate_on_max=gmax,
                              name=name.rstrip(b"\x00").decode("ascii", "replace")))
         if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm or \
-                not ondm <= onmax <= ON_DELAY_CEIL:
+                not ondm <= onmax <= ON_DELAY_CEIL or sshift > STATUS_SHIFT_MAX:
             raise ValueError("a limit out of range")
-        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax)
+        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax, sshift)
 
     def as_dict(self) -> dict:
         return dict(power_max=self.power_max, mark_len_min=self.mark_len_min, speed_floor=self.speed_floor,
                     on_delay_min=self.on_delay_min, on_delay_max=self.on_delay_max,
                     off_minus_on_max=self.off_minus_on_max,
                     poly_delay_max=self.poly_delay_max, mark_delay_max=self.mark_delay_max, corr_max=self.corr_max,
-                    status_mask_min=self.status_mask_min, writes=self.writes, beds=self.beds, hash=self.hash)
+                    status_mask_min=self.status_mask_min, status_shift=self.status_shift, writes=self.writes,
+                    beds=self.beds, hash=self.hash)
 
 
 def _field_box(cfg: Config, area, margin_mm: float, K16: float) -> dict:
@@ -729,7 +775,7 @@ class Xy2Scan(ScanCard):
 
     def __init__(self, cfg: Config, timing: dict, link=None, port: str = "/dev/ttyACM0", *,
                  host_timeout_ms: int = 250, offset_binary: bool = True, parity_data_only: bool = False,
-                 status_mask: int = 0, bed=0, dac_full_V: float = 10.0,
+                 status_mask: Optional[int] = None, bed=0, dac_full_V: float = 10.0,
                  status_bits: Optional[Dict[str, int]] = None, skywriting: Optional[dict] = None,
                  correction: Optional[CorrectionTable] = None, heartbeat_hz: float = 20.0,
                  reply_timeout_s: float = 0.25, retries: int = 3):
@@ -741,11 +787,16 @@ class Xy2Scan(ScanCard):
         self.host_timeout_ms = int(host_timeout_ms)
         self.offset_binary = offset_binary
         self.parity_data_only = parity_data_only
-        self.status_mask = int(status_mask)
+        # CONFIG's status_mask (bits of the 20-bit frame that must read 1). None: PowerOK and TempOK, both copies,
+        # worked out at open() from status_bits and the limits block's status_shift, so the controller stops in its
+        # own 1 ms poll on the two bits the supervisor requires. An int is sent as it is (0: the fixed bits only).
+        self._mask_auto = status_mask is None
+        self.status_mask = 0 if status_mask is None else int(status_mask)
         self.bed = bed                    # the limits block's bed: an index, or its name ("d40", "s2cal"), resolved at open()
         self.dac_full_V = float(dac_full_V)
         # SCANLAB's head-status word on the RTC4 (manual p. 82; rtc5.py reads the same low byte): bit 3 PosAck X,
-        # 4 PosAck Y, 6 TempOK, 7 PowerOK. The raw XY2-100 STATUS frame's order is settled on the bench (PROTOCOL §6).
+        # 4 PosAck Y, 6 TempOK, 7 PowerOK. These are bits of the status word, not of the raw 20-bit frame: the word's
+        # place in the frame is the limits block's status_shift. Both are confirmed on the bench (PROTOCOL §6).
         self.status_bits = dict(pos_x=3, pos_y=4, temp=6, power=7) if status_bits is None else dict(status_bits)
         self.sky = skywriting
         self.correction = correction
@@ -859,7 +910,17 @@ class Xy2Scan(ScanCard):
                     limits_writes=p.get("limits_writes"), limits_state=p.get("limits_state"), bed=self.bed,
                     limits=lim.as_dict() if lim else None)
 
+    def status_shift(self) -> int:
+        return self.limits.status_shift if self.limits is not None else STATUS_SHIFT
+
+    def default_status_mask(self) -> int:
+        """PowerOK and TempOK in both copies of the status byte, as frame bits."""
+        sh = self.status_shift()
+        return sum((1 << b | 1 << (b + 8)) << sh for b in (self.status_bits["power"], self.status_bits["temp"]))
+
     def configure(self) -> None:
+        if self._mask_auto:
+            self.status_mask = self.default_status_mask()
         self._req(CONFIG, CONFIG_FMT.pack(PROTO, self.host_timeout_ms, int(self.offset_binary), 0, 0, 0,
                                           self.status_mask, int(self.parity_data_only), self.bed), "CONFIG")
 
@@ -893,6 +954,8 @@ class Xy2Scan(ScanCard):
         got = self.read_limits()
         if got.hash != new.hash:
             raise Xy2Error("the limits read back differ from the block written")
+        if self._mask_auto and self.status_mask != self.default_status_mask():
+            self.configure()                                       # the word moved in the frame: so does the mask
         return got
 
     def arm(self) -> None:
@@ -1098,9 +1161,21 @@ class Xy2Scan(ScanCard):
         self._req(STOP, where="STOP")
 
     def head_status(self) -> Dict[str, bool]:
+        """The head's status bits, decoded from the status word. Nothing is OK unless the frame is a head's (its
+        fixed bits right, its two bytes the same): a missing or unpowered head reads all ones."""
         raw = self.status()["head_status"]
-        ok = raw not in STUCK          # a stuck or unpowered STATUS line reads all ones (or zeros): nothing is OK
-        return {k: ok and bool(raw >> b & 1) for k, b in self.status_bits.items()}
+        sh = self.status_shift()
+        ok = head_frame_ok(raw, sh)
+        w = head_word(raw, sh)
+        return {k: ok and bool(w >> b & 1) for k, b in self.status_bits.items()}
+
+    def head_note(self) -> str:
+        """The last STATUS frame read, and what is wrong with it if it isn't a head's (for a fault's message)."""
+        if not self.st:
+            return ""
+        raw = self.st["head_status"]
+        why = head_frame_fault(raw, self.status_shift())
+        return f"STATUS frame 0x{raw:05X}" + (f": {why}" if why else "")
 
     def last_error(self) -> int:
         return int(self.st["fault"]) if self.st else 0
@@ -1166,7 +1241,7 @@ class FakeXy2Device:
         self.service = False
         self.laser_pg = True
         self.hw_arm = True
-        self.head_raw = 0xD8                                       # PosAck X/Y, TempOK, PowerOK in the low byte
+        self.head_raw = head_frame()                               # a healthy head: 0xFDFD at the documented place
         self.permit_drop = 0
         self.pos = (0, 0)
         self.frames = 0
@@ -1257,7 +1332,7 @@ class FakeXy2Device:
 
     def _head_ok(self) -> bool:
         m = self._mask()
-        return m == 0 or ((self.head_raw & m) == m and self.head_raw not in STUCK)
+        return head_frame_ok(self.head_raw, self.lim.status_shift) and (self.head_raw & m) == m
 
     def _reply(self, seq: int, rtype: int, payload: bytes = b"") -> None:
         if self.drop_replies > 0:
