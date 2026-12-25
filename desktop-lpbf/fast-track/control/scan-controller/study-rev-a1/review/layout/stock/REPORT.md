@@ -22,7 +22,9 @@ applied, read every line again from JLC (the last column of [`stock_reread.csv`]
 resolve, each with stock for five boards, and the script raises no stock flag. Its only flags are the Pico's two
 notes: Standard assembly only, and X-ray inspection. Under 1,000 at JLC: J2's C77838 460, U50's new number C2859595
 583, L1's C83451 970, the Pico 994. No line moved by more than 5 % since 10:15 except one resistor line that was
-restocked.
+restocked. The same script without patch 01, at 11:32 UTC, raises its error for U50: "stock 0 < 40 needed: out of
+stock for this order". So C16360 was still at 0 then, and the repo's own check sees it; its stored result dates
+from Dec 17.
 
 ## What should stop an order
 

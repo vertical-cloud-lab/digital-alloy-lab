@@ -26,7 +26,10 @@ With the order (none of these changes a file in `round2/`):
   `export.py` writes the BOM from, so a rerun of the export after the patch put C16360 back. It changes that table
   now. [`fixes/make_order_files.sh`](fixes/make_order_files.sh) runs the whole chain in a scratch copy: on round 2
   the gate passes, the BOM differs from the released one in U50's line only, and the placement file is identical.
-  Read U50's and L1's stock again on the day; L1's alternative is C354635.
+  Read U50's and L1's stock again on the day; L1's alternative is C354635. The repo's own stock check does that
+  for every line in under a minute: `python3 kicad/jlc_parts.py`. Its stored result is from Dec 17. Run here in
+  scratch copies, it raised its error for C16360 without patch 01 at 11:32 UTC ("stock 0 < 40 needed") and none
+  with patch 01 at 11:24 UTC.
 - **Via covering: "Tented"**, not "Plugged" (285 of the 351 vias are within 0.35 mm of a pad opening).
 - **Assembly type: Standard.** JLC places the Pico 2 on Standard only.
 - **Board: 4 layers, 1.6 mm, 1 oz outer and 0.5 oz inner copper**, as for rev A. No stackup has to be specified:
@@ -279,7 +282,7 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 | The difference list | Board files | Gerber pictures | Yes: no unexplained spot |
 | Every difference has a known cause | The table in section 4, each row explained | Round 2 rebuilt from rev A with the two committed scripts and compared object by object | Yes: the rebuilt board is round 2 |
 | U50 has no stock; C2859595 has | Script read of JLC and LCSC | My own request per part, 5 minutes later | Yes |
-| Every BOM line has stock for five boards once U50 is changed | My reads of JLC's and LCSC's records for all 77 numbers, at about 07:30 and 10:15 UTC | The repo's own resolver, `kicad/jlc_parts.py`, run in a scratch copy with patch 01 at 11:24 UTC | Yes: 84 lines, 77 numbers, each found with stock for five boards. Its only flags are the Pico's two notes (Standard assembly only; X-ray). Under 1,000 at JLC: J2 460, U50's new number 583, L1 970, the Pico 994 |
+| Every BOM line has stock for five boards once U50 is changed | My reads of JLC's and LCSC's records for all 77 numbers, at about 07:30 and 10:15 UTC | The repo's own resolver, `kicad/jlc_parts.py`, run in a scratch copy with patch 01 at 11:24 UTC | Yes: 84 lines, 77 numbers, each found with stock for five boards. Its only flags are the Pico's two notes (Standard assembly only; X-ray). Under 1,000 at JLC: J2 460, U50's new number 583, L1 970, the Pico 994. Control: the same script without patch 01, at 11:32 UTC, raises its error for U50 ("stock 0 < 40 needed: out of stock for this order"), so C16360 was still at 0 then |
 | Patches 01 and 02 give order files with the new number | `export.py check` on the patched BOM and placement file (08:47 UTC) | The export run again from scratch with the patches, as a person would (11:21 UTC) | **No, then yes.** The rerun wrote C16360 back, because patch 01 did not touch the stored table the BOM is written from. Patch 01 now does; rerun on round 2, round 2b and the candidate: the BOM differs from the released one in U50's line only (finding 14) |
 | UMW's thresholds | Helper's reading of the data sheets | My own reading of the two PDFs | Yes |
 | C4, C5 far from L1 | Path search on round 2's tracks | The same on rev A's tracks; the cause found in `gen_pcb.py`; U2, C12, C13, J6 confirmed unfitted | Yes |
