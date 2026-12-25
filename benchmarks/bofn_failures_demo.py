@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+# WARNING: weak acquisition search
+# The BO policies built on this code do not optimize their acquisition function. They score random
+# candidate lists (about 500 to 2,000 points, plus small random moves) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Toy study for issue #274: what should a BOFN campaign do with a failed run?
 
 The problem is a two-node function network:

@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO policies built on this code do not optimize their acquisition function. They score random
+# candidate lists (about 500 to 2,000 points, plus small random moves) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Failure-aware BOFN on the aluminum and copper networks (issue #274).
 
 One campaign = the source benchmark's best policy, BOFN with lot reuse (`eifn_reuse`: network
