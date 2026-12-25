@@ -28,7 +28,8 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020004u /* 2.0.4: STATUS counts the head's status frames and the ones that failed */
+#define XY2_FW_VERSION 0x00020005u /* 2.0.5: GATE_LONG holds the gate-on stretch, across runs whose windows join;
+                                    * a limits block's board_gate_max is at most 1 s */
 #define XY2_HEAD_NONE 0xFFFFFFFFu  /* STATUS's head_bad_raw when no frame has failed (a frame has 20 bits) */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
@@ -43,6 +44,7 @@ extern "C" {
 #define XY2_ON_DELAY_FLOOR (-2500) /* the most negative laser-on delay any block may allow: 125 frames */
 #define XY2_ON_DELAY_CEIL 2500     /* the most positive */
 #define XY2_STATUS_SHIFT_MAX 4      /* a 16-bit status word in the 20-bit STATUS frame */
+#define XY2_BOARD_GATE_CEIL 100000u /* the longest board_gate_max any block may give, ticks: 1 s */
 #define XY2_STALL_MAX 256          /* records in a row that take no frames (rule STALL) */
 /* The executor's frame ring and its budgets (see xy2_next_frame). */
 #define XY2_RING 512         /* frames; a power of two */

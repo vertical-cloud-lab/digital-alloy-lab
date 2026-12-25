@@ -165,12 +165,19 @@ BOARD_GATE_DEFAULT = 7530         # ticks: the shortest simulated time with JP2 
 # board time with JP2 open (their committed program holds the gate 50.24 ms at most on this path). The T3 bars: 300 ms
 # (their contours hold it 292.72 ms; the system review's checks/gate_on_runs.py for both figures).
 BED_GATE_NEED = {"d40": 6777, "t3": 30000, "d25": 6777, "s2cal": 6777}
+# The board's time is typed by hand, in seconds, and nothing else stands for the board's jumper: a value outside
+# these bounds is taken for a slip (430 for 430 ms, 75.3 for 75.3 ms) and refused. The simulated times above run
+# from 0.0753 to 0.5744 s.
+BOARD_DWELL_MIN_S = 0.05
+BOARD_DWELL_MAX_S = 1.0
+BOARD_GATE_CEIL = 100000          # ticks (1 s): a limits block with a longer board_gate_max is not well formed
 
 
 def gate_limit_ticks(board_dwell_s: float, margin: float = 0.9) -> int:
     """The longest gate_on_max a bed may have on a board whose own time limit was measured as board_dwell_s: margin
-    times it, in ticks (0.9 is an estimate for the timer's drift with temperature and supply, not a measured one)."""
-    return int(math.floor(board_dwell_s * margin / TICK + 1e-9))
+    times it, in ticks (0.9 is an estimate for the timer's drift with temperature and supply, not a measured one).
+    ValueError if board_dwell_s is not a time in seconds that a board could have (board_dwell_seconds)."""
+    return int(math.floor(board_dwell_seconds(board_dwell_s) * margin / TICK + 1e-9))
 
 
 ON_DELAY_FLOOR = -2500            # the firmware's lookahead bounds a negative laser-on delay: -1.25 ms (0.5 us units)
@@ -447,7 +454,8 @@ class Limits:
                              name=name.rstrip(b"\x00").decode("ascii", "replace")))
         board = struct.unpack_from("<I", raw, 120)[0]
         if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm or \
-                not ondm <= onmax <= ON_DELAY_CEIL or sshift > STATUS_SHIFT_MAX or board < 1:
+                not ondm <= onmax <= ON_DELAY_CEIL or sshift > STATUS_SHIFT_MAX or \
+                not 1 <= board <= BOARD_GATE_CEIL:
             raise ValueError("a limit out of range")
         return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax, sshift, board)
 
@@ -477,6 +485,22 @@ def _field_box(cfg: Config, area, margin_mm: float, K16: float) -> dict:
     return dict(x_min=clip(min(bx)), x_max=clip(max(bx)), y_min=clip(min(by)), y_max=clip(max(by)))
 
 
+class BoardDwellError(Xy2Error, ValueError):
+    """The board's own gate-on time limit as typed is not a time in seconds (board_dwell_seconds)."""
+
+
+def board_dwell_seconds(board_dwell_s) -> float:
+    """The board's own gate-on time limit as typed, checked: a real number of seconds (not a bool) from
+    BOARD_DWELL_MIN_S to BOARD_DWELL_MAX_S. Anything else is a BoardDwellError, which is a ValueError."""
+    if isinstance(board_dwell_s, bool) or not isinstance(board_dwell_s, (int, float, np.integer, np.floating)):
+        raise BoardDwellError(f"the board's own gate-on time limit must be a number of seconds, "
+                              f"not {board_dwell_s!r}")
+    if not BOARD_DWELL_MIN_S <= float(board_dwell_s) <= BOARD_DWELL_MAX_S:
+        raise BoardDwellError(f"the board's own gate-on time limit is given in seconds, from {BOARD_DWELL_MIN_S} to "
+                              f"{BOARD_DWELL_MAX_S} (0.43 for 430 ms): {board_dwell_s!r} is not such a time")
+    return float(board_dwell_s)
+
+
 def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0,
                    board_dwell_s: Optional[float] = None) -> Limits:
     """The built-in defaults (estimates until the bench sets them; the firmware's limits_default.h is generated from
@@ -500,15 +524,15 @@ def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0,
     get 67.7 ms, and so does the T3 bed, whose 292.7 ms contours are then refused when the layers are checked. A T3
     build needs JP2 fitted, the board's time measured that way, and this block written from it: the T3 bed then gets
     300 ms, or less on a board that measures under 333 ms (a board under 325 ms is too short for the T3 contours
-    with a tenth in hand, and they stay refused). The Pico can't read JP2, so this number is what stands for it."""
+    with a tenth in hand, and they stay refused). The Pico can't read JP2, so this number is what stands for it.
+    It is in seconds: a value that is not a real number from 0.05 to 1.0 (430 for 430 ms, 75.3, True) is a
+    ValueError here, and a block whose board_gate_max is over 1 s is not well formed for the firmware either."""
     cfg = cfg or Config()
     K16 = cfg.scan.K() / 16.0
     pmax = int(math.floor(cfg.laser.analog_V(300.0) / dac_full_V * DAC_MAX))
     floor = int(round(100.0 * K16 * TICK * 65536))
     beds = []
-    board = BOARD_GATE_DEFAULT if board_dwell_s is None else int(round(board_dwell_s / TICK))
-    if board < 2:
-        raise Xy2Error(f"the board's own gate-on time limit, {board_dwell_s!r} s, is not a time")
+    board = BOARD_GATE_DEFAULT if board_dwell_s is None else int(round(board_dwell_seconds(board_dwell_s) / TICK))
     usable = max(1, gate_limit_ticks(board * TICK))
     for name, area, margin in (("d40", FIELDS[("FT-1", "d40")].area, 2.0),
                                ("t3", FIELDS[("FT-1", "t3")].area, 2.0),
@@ -549,6 +573,8 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
     marker = [(0, 0)]
     n_mark = n_jump = n_move = 0
     in_run, run_t0, travel = False, 0, 0.0
+    g_on, g_off = 0, -2 ** 63      # rule GATE_LONG: the last gate-on stretch, [g_on, g_off) in 0.5 us cells,
+    p_off = -2 ** 63               # and the cell where the one before it ended
     nrec = len(recs)
     idle = 0                       # records in a row that took no frames (rule STALL)
 
@@ -623,7 +649,13 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
                         if lim is not None:
                             if travel * 20.0 * 65536.0 < float(lim.speed_floor) * float(off_h - on_h):
                                 fail(R_RUN_SLOW, k)
-                            if off_h - on_h > 20 * B["gate_on_max"]:
+                            if on_h > g_off:           # the gate is off for a cell or more: a new stretch
+                                p_off, g_on, g_off = g_off, on_h, off_h
+                            else:                      # the window touches or overlaps the last stretch: one stretch
+                                if on_h <= p_off:      # ... and the one before it, which is no longer kept
+                                    fail(R_GATE_LONG, k)
+                                g_on, g_off = min(g_on, on_h), max(g_off, off_h)
+                            if g_off - g_on > 20 * B["gate_on_max"]:
                                 fail(R_GATE_LONG, k)
                     in_run = False
                     hold(mark_delay, "mark_delay")
@@ -677,7 +709,20 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
 
 def check_list(blob: bytes, lim: Limits, bed: int = 0) -> Optional[Tuple[int, int]]:
     """The LIST_END checks (PROTOCOL.md §3.2): None if the list passes, else (rule, record index). The firmware's
-    xy2_check_list must give the same answer for every list (xy2-100/firmware/test/)."""
+    xy2_check_list must give the same answer for every list (xy2-100/firmware/test/).
+
+    GATE_LONG (rule 13) holds the gate-on stretch to the bed's gate_on_max, not each run: the executor ORs the runs'
+    windows [on_h, off_h), so two runs whose windows touch or overlap (no mark delay, or a laser-off delay longer
+    than the gap to the next run) keep the gate on from one into the other, and the board's own timer times the gate.
+    The walk (_walk) keeps the last stretch: a window that opens after the cell where it ends starts a new stretch,
+    any other joins it, and the list is refused at the mark whose window takes the stretch past 20 x gate_on_max
+    cells. A window that reaches back to the stretch before the last one (a laser-on delay stepped down between two
+    runs by more than the time between their starts) is refused under the same rule, because that stretch's start is
+    no longer kept. So for a list that passes and whose first move is not a mark, REPORT's gate_longest is never
+    above the bed's limit (tests/test_xy2_firmware.py). The walk does not clip a window at the list's first and last
+    frames as the executor does, so it can count up to a laser delay more than the executor sends there. Not
+    covered, here or in the firmware: the walk starts every list at (0, 0) and the executor where the mirrors are,
+    so a mark that is a list's first move can be longer than the walk took it to be."""
     if not 0 <= bed < len(lim.beds):
         return (R_BED, bed)
     if lim.beds[bed]["gate_on_max"] >= lim.board_gate_max:

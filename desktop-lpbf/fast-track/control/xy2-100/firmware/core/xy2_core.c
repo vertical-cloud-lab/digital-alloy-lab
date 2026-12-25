@@ -134,7 +134,7 @@ bool xy2_limits_decode(const uint8_t raw[XY2_LIMITS_SIZE], xy2_limits_t *l) {
     t.status_shift = raw[37];
     if (t.status_shift > XY2_STATUS_SHIFT_MAX) return false;
     t.board_gate_max = rd32(raw + 120);
-    if (t.board_gate_max < 1) return false;
+    if (t.board_gate_max < 1 || t.board_gate_max > XY2_BOARD_GATE_CEIL) return false;
     t.crc = rd32(raw + 124);
     if (t.mark_len_min < 1 || t.speed_floor < 1 || t.power_max < 1) return false;
     if (!(XY2_ON_DELAY_FLOOR <= t.on_delay_min && t.on_delay_min <= 0 && 0 <= t.off_minus_on_max)) return false;
@@ -182,6 +182,9 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
     int32_t jump_v = 0, mark_v = 0;
     int64_t jump_delay = 0, mark_delay = 0, poly_delay = 0, on_d = 0, off_d = 0;
     int64_t t = 0, t_prev = 0, run_t0 = 0;
+    /* The gate-on stretch (rule GATE_LONG), in 0.5 us cells: the last one's first cell and the cell after its last,
+     * and the cell after the last of the one before it. */
+    int64_t g_on = 0, g_off = INT64_MIN, p_off = INT64_MIN;
     int32_t px = 0, py = 0;
     bool in_run = false;
     double travel = 0.0;
@@ -235,7 +238,23 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
                     if (off_h > on_h) {
                         if (travel * 20.0 * 65536.0 < (double)l->speed_floor * (double)(off_h - on_h))
                             FAIL(XY2_RULE_RUN_SLOW, k);
-                        if (off_h - on_h > 20 * (int64_t)B->gate_on_max) FAIL(XY2_RULE_GATE_LONG, k);
+                        /* The executor ORs the windows, so the gate stays on from one run into the next when
+                         * their windows touch or overlap, and the board's timer times the gate, not the run: the
+                         * limit is on the stretch. A window that opens after the cell where the last stretch ends
+                         * starts a new one (the gate is off for a cell or more); any other joins the last stretch.
+                         * Only the last stretch is kept, so a window that reaches back to the one before it (a
+                         * laser-on delay stepped down between two runs by more than the time between their starts)
+                         * is refused: how long the gate would then stay on is not known here. */
+                        if (on_h > g_off) {
+                            p_off = g_off;
+                            g_on = on_h;
+                            g_off = off_h;
+                        } else {
+                            if (on_h <= p_off) FAIL(XY2_RULE_GATE_LONG, k);
+                            if (on_h < g_on) g_on = on_h;
+                            if (off_h > g_off) g_off = off_h;
+                        }
+                        if (g_off - g_on > 20 * (int64_t)B->gate_on_max) FAIL(XY2_RULE_GATE_LONG, k);
                     }
                     in_run = false;
                     t += mark_delay;

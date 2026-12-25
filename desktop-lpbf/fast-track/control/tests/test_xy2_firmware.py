@@ -340,7 +340,7 @@ def run_to_end(card, limit=100000):
 
 def test_driver_runs_a_layer_on_the_core(program):
     card, dev, cfg = make(program)
-    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020004
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020005
     assert dev.pos == card.park()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()
@@ -516,3 +516,358 @@ def test_core_host_watchdog(program):
     assert st["fault"] == xy2.F_HOST_TIMEOUT and not st["flags"] & xy2.FL_BUSY
     # stopped at the timeout (to the 1 ms poll), not when the host came back; the list started after its prefill
     assert abs(st["ticks"] - round(0.35 / xy2.TICK)) < 150
+
+
+# ---------------------------------------------------------------------------------------------------- gate stretch
+REPORT_KEYS = ("list", "list_crc", "bed", "end", "fault", "ticks", "gate_frames", "gate_cells", "gate_longest",
+               "power_max", "underruns", "permit_drop", "records", "limits_hash")
+
+
+def _report_from(dev, blob, start):
+    """Load, arm and run a list over packets on a device (the C core or the Python fake); its REPORT."""
+    seq = [0]
+
+    def req(t, p=b""):
+        seq[0] += 1
+        dev.write(xy2.make_packet(t, seq[0], p))
+        rt, _, rp = xy2.parse_packet(dev.read(4096)[:-1])
+        if rt == xy2.R_NAK:
+            code, rule, index = xy2.NAK_FMT.unpack(rp)
+            raise xy2.Nak(code, where=f"0x{t:02x}", rule=rule, index=index)
+        return rp
+    req(xy2.GOTO, struct.pack("<hh", *start))
+    n = len(blob) // 12
+    req(xy2.LIST_BEGIN, struct.pack("<BI", 1, n))
+    for first in range(0, n, 84):
+        req(xy2.LIST_DATA, struct.pack("<BI", 1, first) + blob[12 * first:12 * min(first + 84, n)])
+    req(xy2.LIST_END, struct.pack("<BII", 1, n, zlib.crc32(blob)))
+    req(xy2.ARM)
+    req(xy2.EXECUTE, b"\x01")
+    for _ in range(10000):
+        if not xy2.STATUS_FMT.unpack_from(req(xy2.STATUS))[0] & xy2.FL_BUSY:
+            break
+    return dict(zip(REPORT_KEYS, xy2.REPORT_FMT.unpack(req(xy2.REPORT))))
+
+
+def _longest(blob, start):
+    """The longest gate-on stretch the executor sends for a list, in 0.5 us cells (from render, the reference)."""
+    fr = xy2.render(blob, start=start)
+    return xy2.report_of(fr, fr["ticks"])["gate_longest"]
+
+
+def test_gate_long_holds_the_stretch_across_runs():
+    """The second review's F1. Six 61 ms marks end to end on the d40 bed with a POWER record between them, mark delay
+    0, the laser-off delay 500 us after the laser-on delay: each run's own window is inside gate_on_max (67.77 ms),
+    but each window overlaps the next, so the executor holds the gate on for 368 ms, past the board's own 75.3 ms.
+    Both walks now refuse it at the mark whose window takes the stretch past the bed's limit, and so do the core and
+    the fake at LIST_END."""
+    lim = xy2.default_limits()
+    b = lim.beds[0]
+    cy = (b["y_min"] + b["y_max"]) // 2
+    x0, x1 = b["x_min"] + 100, b["x_max"] - 100
+    R = xy2.rec
+    head = [R(xy2.JUMP_SPEED, xy2.q16(50.0)), R(xy2.MARK_SPEED, xy2.q16(2.6)), R(xy2.SCANNER_DELAYS, 0, 0),
+            R(xy2.LASER_DELAYS, 0, 1000), R(xy2.POWER, 1000), R(xy2.JUMP_ABS, x0, cy), R(xy2.WAIT, 30)]
+
+    def marks(n):
+        recs = list(head)
+        for i in range(n):
+            recs += [R(xy2.MARK_ABS, x1 if i % 2 == 0 else x0, cy), R(xy2.POWER, 1000)]
+        return b"".join(recs + [R(xy2.POWER, 0), R(xy2.END)])
+    limit = xy2.CELLS * b["gate_on_max"]
+    one, six = marks(1), marks(6)
+    assert 0.9 * limit < _longest(one, (x0, cy)) <= limit            # one run alone is inside the limit, and passes
+    assert xy2.check_list(one, lim) is None and xy2core.check_list(one, lim) is None
+    assert _longest(six, (x0, cy)) > 5 * limit > xy2.CELLS * lim.board_gate_max   # 368 ms in one stretch
+    assert xy2.check_list(six, lim) == xy2core.check_list(six, lim) == (xy2.R_GATE_LONG, 9)   # the second mark
+    for dev in (xy2core.CoreDevice(ticks_per_status=5000, flash=lim.pack()),
+                xy2.FakeXy2Device(ticks_per_status=5000, flash=lim.pack())):
+        with pytest.raises(xy2.Nak) as e:
+            _report_from(dev, six, (x0, cy))
+        assert (e.value.code, e.value.rule, e.value.index) == (xy2.LIMIT, xy2.R_GATE_LONG, 9)
+        rep = _report_from(dev, one, (x0, cy))
+        assert rep["end"] == 1 and rep["gate_longest"] == _longest(one, (x0, cy))
+
+
+def _touching(lim, start, n_marks, ticks_each, on, off, between=None):
+    """n marks of ticks_each frames end to end (1 bit a tick, no mark delay), a record between them."""
+    R = xy2.rec
+    x, y = start
+    recs = [R(xy2.JUMP_SPEED, xy2.q16(50.0)), R(xy2.MARK_SPEED, xy2.q16(1.0)), R(xy2.SCANNER_DELAYS, 0, 0),
+            R(xy2.LASER_DELAYS, on, off), R(xy2.POWER, 1000), R(xy2.JUMP_ABS, x, y), R(xy2.WAIT, 200)]
+    for i in range(n_marks):
+        x += ticks_each if i % 2 == 0 else -ticks_each
+        recs += [R(xy2.MARK_ABS, x, y), between or R(xy2.POWER, 1000)]
+    return b"".join(recs + [R(xy2.WAIT, 200), R(xy2.POWER, 0), R(xy2.END)])
+
+
+@pytest.mark.parametrize("on", [0, 400, -600])
+def test_gate_long_is_the_stretch_the_core_reports(on):
+    """Windows that touch (laser-off delay = laser-on delay, no mark delay) or overlap are one stretch on the core,
+    and that stretch is what GATE_LONG holds to the bed's limit: at the limit it runs and REPORT gives exactly the
+    limit, one cell over it is refused at the mark that goes over. One cell of gate-off between the windows (laser-off
+    delay one cell shorter) and they are stretches of their own, however many there are."""
+    lim = xy2.default_limits()
+    lim.speed_floor, lim.on_delay_min = 1, -700
+    lim.beds[0]["gate_on_max"] = 400                             # 4 ms
+    limit = xy2.CELLS * 400
+    b = lim.beds[0]
+    start = ((b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2)
+    last = 7 + 2 * 3                                             # the fourth mark's record
+    for between in (xy2.rec(xy2.POWER, 900), xy2.rec(xy2.NOP), xy2.rec(xy2.WAIT, 0), xy2.rec(xy2.DIGITAL_OUT, 1),
+                    xy2.rec(xy2.MARK_SPEED, xy2.q16(1.0)), xy2.rec(xy2.SCANNER_DELAYS, 0, 0)):
+        at = _touching(lim, start, 4, 100, on, on, between)      # 4 x 100 frames, touching: 8000 cells
+        over = _touching(lim, start, 4, 100, on, on + 1, between)
+        assert xy2.check_list(at, lim) is None and xy2core.check_list(at, lim) is None
+        assert xy2.check_list(over, lim) == xy2core.check_list(over, lim) == (xy2.R_GATE_LONG, last)
+        assert _longest(at, start) == limit and _longest(over, start) == limit + 1
+    at = _touching(lim, start, 4, 100, on, on)
+    for dev in (xy2core.CoreDevice(ticks_per_status=5000, flash=lim.pack()),
+                xy2.FakeXy2Device(ticks_per_status=5000, flash=lim.pack())):
+        rep = _report_from(dev, at, start)
+        assert rep["end"] == 1 and rep["fault"] == 0 and rep["gate_longest"] == limit
+    apart = _touching(lim, start, 40, 100, on, on - 1)           # 40 marks, the gate off for one cell between them
+    assert xy2.check_list(apart, lim) is None and xy2core.check_list(apart, lim) is None
+    rep = _report_from(xy2core.CoreDevice(ticks_per_status=5000, flash=lim.pack()), apart, start)
+    assert rep["end"] == 1 and rep["gate_longest"] == _longest(apart, start) == xy2.CELLS * 100 - 1
+
+
+def test_gate_long_refuses_a_window_that_reaches_back_past_the_last_stretch():
+    """The walk keeps the last stretch only. With the laser-on delay stepped down between runs a frame apart, a later
+    window can open before the last stretch did and join the one before it: here A (3.95 ms), then B one frame long
+    and opening 500 us late, then C opening inside A and running into B, which makes A, C and B one stretch over the
+    limit though no window and no pair in list order is. Such a window is refused under GATE_LONG. A window that
+    opens before the last stretch without reaching the one before it just lengthens the stretch."""
+    lim = xy2.default_limits()
+    lim.speed_floor = 1
+    lim.beds[0]["gate_on_max"] = 400
+    limit = xy2.CELLS * 400
+    b = lim.beds[0]
+    x, y = (b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2
+    R = xy2.rec
+    head = [R(xy2.JUMP_SPEED, xy2.q16(50.0)), R(xy2.MARK_SPEED, xy2.q16(1.0)), R(xy2.SCANNER_DELAYS, 0, 0),
+            R(xy2.POWER, 1000), R(xy2.JUMP_ABS, x, y), R(xy2.WAIT, 200)]
+    tail = [R(xy2.WAIT, 200), R(xy2.POWER, 0), R(xy2.END)]
+    a = [R(xy2.LASER_DELAYS, 0, 500), R(xy2.MARK_ABS, x + 370, y)]             # A: 7400 cells and 500 more
+
+    def bc(x):
+        return [R(xy2.LASER_DELAYS, 1000, 2000), R(xy2.MARK_ABS, x + 1, y),    # B opens 1000 cells after its run
+                R(xy2.LASER_DELAYS, 0, 1000), R(xy2.MARK_ABS, x + 2, y)]       # C opens 20 cells after B's run began
+    bridged = b"".join(head + a + bc(x + 370) + tail)
+    assert _longest(bridged, (x, y)) == 7400 + 2020 > limit                    # A, C and B in one stretch
+    k = len(head) + len(a) + 3
+    assert xy2.check_list(bridged, lim) == xy2core.check_list(bridged, lim) == (xy2.R_GATE_LONG, k)
+    alone = b"".join(head + bc(x) + tail)                                      # no A: C only lengthens B's stretch
+    assert xy2.check_list(alone, lim) is None and xy2core.check_list(alone, lim) is None
+    rep = _report_from(xy2core.CoreDevice(ticks_per_status=5000, flash=lim.pack()), alone, (x, y))
+    assert rep["end"] == 1 and rep["gate_longest"] == _longest(alone, (x, y)) == 2000
+
+
+def _joined_list(rng, lim, start):
+    """A random list of the kind the review found: marks end to end, some as polylines and some a frame or two long,
+    with POWER, NOP, WAIT, delay, speed and marker records and short jumps between them; laser-off delays from
+    shorter than the laser-on delay (the gate drops) to the longest the limits allow, and laser-on delays over the
+    limits' whole range, negative ones too."""
+    R = xy2.rec
+    cx, cy = start
+
+    def laser():
+        on = rng.choice([0, 0, lim.on_delay_min, lim.on_delay_max,
+                         rng.randrange(lim.on_delay_min, lim.on_delay_max + 1)])
+        d = rng.choice([0, 0, 1, -1, lim.off_minus_on_max, rng.randrange(-400, lim.off_minus_on_max + 1)])
+        return R(xy2.LASER_DELAYS, on, max(on + d, lim.on_delay_min))
+
+    def scanner():
+        return R(xy2.SCANNER_DELAYS, rng.choice([0, 0, 3]),
+                 rng.choice([0, 0, 0, 0, 1, 7, 60]) | (rng.choice([0, 0, 2, 9]) << 16))
+
+    def speed():
+        return R(xy2.MARK_SPEED, xy2.q16(rng.choice([4.0, 9.0, 20.0, 20.0])))
+    recs = [R(xy2.JUMP_SPEED, xy2.q16(40.0)), speed(), scanner(), laser(), R(xy2.POWER, 2000),
+            R(xy2.JUMP_ABS, cx, cy)]
+    x, y = cx, cy
+    for _ in range(rng.randrange(2, 30)):
+        if rng.random() < 0.35:                                  # a frame or a few: windows out of list order
+            x += rng.choice([-1, 1]) * rng.randrange(1, 60)
+        else:
+            x, y = cx + rng.randrange(-1500, 1500), cy + rng.randrange(-40, 40)
+        recs.append(xy2.rec_ramp(x, y, 500, 1500) if rng.random() < 0.15 else R(xy2.MARK_ABS, x, y))
+        for _ in range(rng.choice([0, 0, 1, 1, 1, 2])):
+            k = rng.randrange(10)
+            if k == 0:
+                recs.append(R(xy2.POWER, rng.randrange(lim.power_max)))
+            elif k == 1:
+                recs.append(R(xy2.NOP))
+            elif k == 2:
+                recs.append(R(xy2.WAIT, rng.choice([0, 0, 1, 3, 40, 150])))
+            elif k == 3:
+                recs.append(scanner())
+            elif k in (4, 5):
+                recs.append(laser())
+            elif k == 6:
+                recs.append(speed())
+            elif k == 7:
+                recs.append(R(xy2.JUMP_SPEED, xy2.q16(rng.choice([15.0, 40.0]))))
+            elif k == 8:
+                recs.append(R(xy2.DIGITAL_OUT, rng.randrange(2)))
+            else:
+                x += rng.choice([-30, 30])
+                recs.append(R(rng.choice([xy2.JUMP_ABS, xy2.MOVE_ABS]), x, y))
+    return b"".join(recs + [R(xy2.WAIT, rng.choice([0, 120])), R(xy2.POWER, 0), R(xy2.END)])
+
+
+def _joined_cases(n, seed):
+    rng = random.Random(seed)
+    for _ in range(n):
+        lim = xy2.default_limits()
+        lim.speed_floor = 1
+        lim.on_delay_min, lim.on_delay_max = rng.choice([(0, 1000), (-600, 1000), (-2500, 2500)])
+        lim.off_minus_on_max = rng.choice([1000, 1000, 2000])
+        lim.beds[0]["gate_on_max"] = rng.choice([150, 400, 900])
+        b = lim.beds[0]
+        start = ((b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2)
+        yield lim, start, _joined_list(rng, lim, start)
+
+
+def test_check_list_matches_on_joined_runs():
+    """C and Python give the same rule and record on lists whose gate windows touch, overlap or come out of order."""
+    seen = {}
+    for trial, (lim, start, blob) in enumerate(_joined_cases(4000, 6)):
+        want = xy2.check_list(blob, lim)
+        assert xy2core.check_list(blob, lim) == want, trial
+        seen[want and want[0]] = seen.get(want and want[0], 0) + 1
+    assert seen[None] > 400 and seen[xy2.R_GATE_LONG] > 400, seen
+
+
+def test_no_accepted_list_holds_the_gate_past_the_beds_limit():
+    """The property GATE_LONG is for: whatever list passes LIST_END, the longest gate-on stretch in its REPORT is at
+    most the bed's gate_on_max, on the C core, on the Python fake and in render. Many of the lists that pass have
+    runs joined into one stretch (a stretch longer than any one window), so the stretch is what is being held.
+    Every list here jumps to its first mark: the walk starts a list at (0, 0) and the executor where the mirrors
+    are, so a mark that is a list's first move is not covered by this property."""
+    ran = joined = near = 0
+    for trial, (lim, start, blob) in enumerate(_joined_cases(4000, 7)):
+        if xy2.check_list(blob, lim) is not None:
+            continue
+        assert xy2core.check_list(blob, lim) is None, trial
+        limit = xy2.CELLS * lim.beds[0]["gate_on_max"]
+        fr = xy2.render(blob, start=start)
+        longest = xy2.report_of(fr, fr["ticks"])["gate_longest"]
+        assert longest <= limit, trial
+        cells = xy2.CELLS * fr["ticks"]
+        joined += longest > max([min(b, cells) - max(a, 0) for a, b in fr["walk"]["wins"]], default=0)
+        near += longest > 0.8 * limit
+        if ran < 250:
+            ran += 1
+            for dev in (xy2core.CoreDevice(ticks_per_status=5000, flash=lim.pack()),
+                        xy2.FakeXy2Device(ticks_per_status=5000, flash=lim.pack())):
+                rep = _report_from(dev, blob, start)
+                assert rep["end"] == 1 and rep["fault"] == 0, trial
+                assert rep["gate_longest"] == longest <= limit, trial
+    assert ran == 250 and joined > 200 and near > 30, (ran, joined, near)
+
+
+def test_no_accepted_list_is_over_the_limit_with_windows_out_of_list_order():
+    """The same property where it is hardest to hold: marks a frame or a few long with the laser delays changed
+    after most of them, over the limits' whole range, so windows open before earlier ones and reach back over them,
+    and a limit of the same size as the delays. C and Python agree on every list, and no list that passes holds the
+    gate past the bed's limit (without the refusal of a window that reaches back past the last stretch, about one
+    passing list in fifty here did)."""
+    rng = random.Random(9)
+    R = xy2.rec
+    passed = joined = 0
+    for trial in range(3000):
+        lim = xy2.default_limits()
+        lim.speed_floor = 1
+        lim.on_delay_min, lim.on_delay_max = rng.choice([(-2500, 2500), (0, 1000), (-600, 2000)])
+        lim.off_minus_on_max = rng.choice([1000, 3000, 200])
+        lim.beds[0]["gate_on_max"] = rng.choice([20, 60, 150, 300])
+        b = lim.beds[0]
+        cx, cy = (b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2
+
+        def laser():
+            on = rng.randrange(lim.on_delay_min, lim.on_delay_max + 1)
+            return R(xy2.LASER_DELAYS, on, rng.randrange(max(lim.on_delay_min, on - 600),
+                                                         on + lim.off_minus_on_max + 1))
+        recs = [R(xy2.JUMP_SPEED, xy2.q16(40.0)), R(xy2.MARK_SPEED, xy2.q16(1.0)), R(xy2.SCANNER_DELAYS, 0, 0),
+                laser(), R(xy2.POWER, 2000), R(xy2.JUMP_ABS, cx, cy), R(xy2.WAIT, 130)]
+        x = cx
+        for _ in range(rng.randrange(2, 25)):
+            x += rng.choice([-1, 1]) * rng.choice([1, 1, 2, 3, 5, 12, 40])
+            recs.append(R(xy2.MARK_ABS, x, cy))
+            k = rng.random()
+            if k < 0.6:
+                recs.append(laser())
+            elif k < 0.75:
+                recs.append(R(xy2.WAIT, rng.choice([0, 1, 2, 10, 60])))
+            elif k < 0.85:
+                recs.append(R(xy2.SCANNER_DELAYS, 0, rng.choice([0, 1, 5])))
+        blob = b"".join(recs + [R(xy2.WAIT, 200), R(xy2.END)])
+        want = xy2.check_list(blob, lim)
+        assert xy2core.check_list(blob, lim) == want, trial
+        if want is None:
+            passed += 1
+            fr = xy2.render(blob, start=(cx, cy))
+            longest = xy2.report_of(fr, fr["ticks"])["gate_longest"]
+            assert longest <= xy2.CELLS * b["gate_on_max"], trial
+            joined += longest > max([c - max(a, 0) for a, c in fr["walk"]["wins"]], default=0)
+    assert passed > 600 and joined > 300, (passed, joined)
+
+
+# ---------------------------------------------------------------------------------------------------- board time
+@pytest.mark.parametrize("bad", [430, 75.3, 43, 1.0001, 0.0499, 0, 0.0, -0.1, True, False, float("nan"),
+                                 float("inf"), "0.43", b"0.43", [0.43], 0.43j])
+def test_board_dwell_must_be_a_time_in_seconds(bad):
+    """The second review's F2: default_limits(board_dwell_s=430), milliseconds typed as seconds, made a block whose
+    board_gate_max was 43,000,000 ticks, which rule 18 can never reach. The board's time is a real number of seconds
+    from 0.05 to 1.0, and anything else is a ValueError that says so."""
+    for make in (lambda: xy2.default_limits(board_dwell_s=bad), lambda: xy2.gate_limit_ticks(bad)):
+        with pytest.raises(ValueError) as e:
+            make()
+        assert "seconds" in str(e.value) and repr(bad) in str(e.value)
+
+
+def test_board_dwell_in_range_makes_a_well_formed_block(L):
+    with pytest.raises(ValueError):
+        xy2.gate_limit_ticks(None)
+    for good, ticks in ((0.05, 5000), (0.0753, 7530), (0.43, 43000), (np.float64(0.5744), 57440), (1, 100000),
+                        (1.0, 100000)):
+        lim = xy2.default_limits(board_dwell_s=good)
+        assert lim.board_gate_max == ticks <= xy2.BOARD_GATE_CEIL
+        assert xy2.gate_limit_ticks(good) == ticks * 9 // 10
+        assert all(b["gate_on_max"] <= xy2.gate_limit_ticks(good) < lim.board_gate_max for b in lim.beds)
+        assert L.t_limits_ok(lim.pack()) and xy2.Limits.unpack(lim.pack()).board_gate_max == ticks
+    assert xy2.default_limits().board_gate_max == xy2.BOARD_GATE_DEFAULT == 7530
+
+
+def test_limits_board_gate_max_has_a_ceiling_in_c_and_python(L):
+    """A block whose board_gate_max is over 100,000 ticks (1 s) is not well formed, for the C core and for Python
+    alike: 100,000 is, 100,001 is not. (0 was already not.) The core and the fake also refuse to store one."""
+    def well_formed(raw):
+        try:
+            xy2.Limits.unpack(raw)
+            return True
+        except ValueError:
+            return False
+    assert xy2.BOARD_GATE_CEIL == 100000
+    for ticks, ok in ((0, False), (1, True), (7530, True), (99999, True), (100000, True), (100001, False),
+                      (43000000, False), (0x7FFFFFFF, False), (0xFFFFFFFF, False)):
+        lim = xy2.default_limits()
+        lim.board_gate_max = ticks
+        raw = lim.pack()
+        assert bool(L.t_limits_ok(raw)) == well_formed(raw) == ok, ticks
+    rng = random.Random(8)
+    for _ in range(2000):                                        # and they agree wherever the field lands
+        lim = xy2.default_limits()
+        lim.board_gate_max = rng.choice([rng.randrange(0, 200002), rng.randrange(2 ** 32),
+                                         100000 + rng.randrange(-2, 3)])
+        raw = lim.pack()
+        assert bool(L.t_limits_ok(raw)) == well_formed(raw) == (1 <= lim.board_gate_max <= 100000)
+    for dev in (xy2core.CoreDevice(flash=None), xy2.FakeXy2Device(flash=None)):
+        for ticks, code in ((100001, xy2.BAD_ARG), (100000, None)):
+            lim = xy2.default_limits()
+            lim.board_gate_max, lim.writes = ticks, 1
+            dev.set_inputs(service=True)
+            dev.write(xy2.make_packet(xy2.LIMITS_WRITE, 5, lim.pack()))
+            rt, _, rp = xy2.parse_packet(dev.read(4096)[:-1])
+            assert (xy2.NAK_FMT.unpack(rp)[0] if rt == xy2.R_NAK else None) == code, (type(dev).__name__, ticks)

@@ -157,8 +157,8 @@ with NAK `LIMITS`.
 | 36 | `n_beds` | u8 | 1-4 |
 | 37 | `status_shift` | u8 | where bit 0 of the head's status word sits in the 20-bit STATUS frame (§2.1): 1 by the makers' documents, 0-4. Confirmed on the bench (§6) |
 | 38 | (reserved) | 2 × u8 | 0 |
-| 40 | `bed[4]` | 4 × 20 bytes | each `x_min i16, x_max i16, y_min i16, y_max i16` (the bed's box in field bits, before correction; FW-7), `gate_on_max u32` (the longest gate-on time of one run, ticks; FW-8's "longest gate-on time per bed"), `name` 8 bytes (ASCII, zero-padded) |
-| 120 | `board_gate_max` | u32 | the installed board's own gate-on time limit (its dwell timer, permit P3), in ticks: measured with JP2 as fitted, or 7530 (75.3 ms, the shortest it could be with JP2 open; simulated) until it is. The Pico can't read JP2, so this number stands for it. Every bed's `gate_on_max` must be below it (rule 18, §3.2; firmware 2.0.3) |
+| 40 | `bed[4]` | 4 × 20 bytes | each `x_min i16, x_max i16, y_min i16, y_max i16` (the bed's box in field bits, before correction; FW-7), `gate_on_max u32` (the longest time the gate may stay on without a break, ticks: rule 13, §3.2; FW-8's "longest gate-on time per bed"), `name` 8 bytes (ASCII, zero-padded) |
+| 120 | `board_gate_max` | u32 | the installed board's own gate-on time limit (its dwell timer, permit P3), in ticks, from 1 to 100,000 (1 s; the ceiling is firmware 2.0.5's): measured with JP2 as fitted, or 7530 (75.3 ms, the shortest it could be with JP2 open; simulated) until it is. The Pico can't read JP2, so this number stands for it. Every bed's `gate_on_max` must be below it (rule 18, §3.2; firmware 2.0.3) |
 | 124 | `crc` | u32 | CRC-32 over bytes 0-123: **the limits hash** |
 
 Well formed means:
@@ -168,9 +168,12 @@ Well formed means:
 - `−2500 ≤ on_delay_min ≤ 0 ≤ off_minus_on_max`, and `on_delay_min ≤ on_delay_max ≤ 2500` (±1.25 ms: the executor's
   lookahead and frame ring, §3.3).
 - `status_shift ≤ 4` (a 16-bit word in a 20-bit frame);
-- `board_gate_max ≥ 1`. A block written before this field existed has 0 here and is not well formed: write it again.
+- `1 ≤ board_gate_max ≤ 100000` (1 s). A block written before this field existed has 0 here and is not well formed:
+  write it again. The ceiling is from firmware 2.0.5: the board's timer runs from 75 ms to 575 ms over both JP2
+  settings and its parts' tolerances (simulated), and a number far above that (43,000,000, from 430 ms typed as
+  430 seconds) would leave rule 18 nothing to refuse.
 
-`xy2.default_limits(board_dwell_s=...)` makes the block for a board whose time limit was measured: each bed gets what its programs need (67.7 ms for the round beds and S2, 300 ms for the T3 bars), and never more than 0.9 of the board's time (0.9 is an estimate for the timer's drift, not a measured figure). With no time given it is made for 75.3 ms, so the T3 bed's 292.7 ms contours are refused (`GATE_LONG`) until the board has JP2 fitted, its time measured that way, and the block written from it. A board that measures under 325 ms with JP2 fitted is too short for those contours with a tenth in hand, and they stay refused.
+`xy2.default_limits(board_dwell_s=...)` makes the block for a board whose time limit was measured: each bed gets what its programs need (67.7 ms for the round beds and S2, 300 ms for the T3 bars), and never more than 0.9 of the board's time (0.9 is an estimate for the timer's drift, not a measured figure). With no time given it is made for 75.3 ms, so the T3 bed's 292.7 ms contours are refused (`GATE_LONG`) until the board has JP2 fitted, its time measured that way, and the block written from it. A board that measures under 325 ms with JP2 fitted is too short for those contours with a tenth in hand, and they stay refused. `board_dwell_s` is typed by hand and is in seconds: `default_limits` and `gate_limit_ticks` raise `ValueError` for a value that is not a real number from 0.05 to 1.0 (430, 75.3 and `True` are refused), so a slip of units can't put `board_gate_max` out of rule 18's reach.
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
 
@@ -249,7 +252,7 @@ index (for a run's rules, the index of the run's last mark). The list stays inva
 | 10 | `OFF_DELAY` | a laser-off delay minus laser-on delay over `off_minus_on_max` |
 | 11 | `POLY_DELAY` | a polygon delay over `poly_delay_max` |
 | 12 | `MARK_DELAY` | a mark delay over `mark_delay_max` |
-| 13 | `GATE_LONG` | a run gated for longer than the bed's `gate_on_max` (`off_h − on_h > 20 × gate_on_max`) |
+| 13 | `GATE_LONG` | a gate-on stretch longer than the bed's `gate_on_max` (more than `20 × gate_on_max` cells). The stretch is the gate as the executor sends it (§3: windows are ORed), not one run. A run's window `[on_h, off_h)` starts a new stretch if it opens after the cell where the last stretch ends (`on_h` > the largest `off_h` in it: the gate is off for a cell or more); otherwise it joins that stretch, which then runs from the smallest `on_h` to the largest `off_h` in it. So runs with no mark delay between them, or with a laser-off delay longer than the gap to the next run, count as one stretch, whatever records (POWER, NOP, WAIT, delays, speeds) lie between them. The walk keeps the last stretch only, so a window that opens at or before the end of the stretch before the last one is refused under this rule too (it takes a laser-on delay stepped down between two runs by more than the time between their starts, so runs that start within `(on_delay_max − on_delay_min) / 20` frames of each other: 50 frames, 0.5 ms, with the default block). Windows are not clipped to the list's own frames here as they are when sent, so at the list's two ends the walk can count up to a laser delay more than is sent. For a list that passes and whose first move is not a mark, REPORT's `gate_longest` is at most `20 × gate_on_max` (the walk starts every list at (0, 0) and the executor where the mirrors are, so the walk does not know the length of a mark that is a list's first move: not covered by this rule). Firmware 2.0.5; before it the rule held each run's own window (`off_h − on_h > 20 × gate_on_max`), and runs whose windows joined could hold the gate on for longer than `gate_on_max` and than `board_gate_max` |
 | 14 | `CORR` | (CORR_END) a correction entry over `corr_max`; index = grid point |
 | 15 | `BED` | (CONFIG) a bed the limits block doesn't define |
 | 16 | `ARG` | a field out of range: a POWER code outside 0-65535, a negative WAIT or jump delay, DIGITAL_OUT bits other than bit 0, a move longer than 2³¹ ticks |
