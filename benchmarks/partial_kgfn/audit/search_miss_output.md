@@ -23,8 +23,8 @@ shows that the search is steady, not that it reaches the maximum. For the states
 is also searched the way C's runs search it (Sobol raw samples only, 4 seeds), and once with the
 published settings and 400 L-BFGS-B iterations instead of 100.
 
-| seed | step | `acq` reached: the published search | default raw samples, by seed | 400 iterations | `ref`: the published search | default raw samples | 400 iterations | true objective: published | default raw samples | 400 iterations |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 4 | 6 | -5.49 | -5.52, -5.49, -5.49, -5.51 | -5.49 | -5.53 | -5.55, -5.52, -5.53, -5.54 | -5.53 | 0.6529 | 0.6701, 0.6568, 0.6528, 0.6560 | 0.6529 |
+| seed | step | rebuilt `best_f` minus the file's | `acq` reached: the published search | default raw samples, by seed | 400 iterations | `ref`: the published search | default raw samples | 400 iterations | true objective: published | default raw samples | 400 iterations |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 6 | -6.7e-16 | -5.49 | -5.52, -5.49, -5.49, -5.51 | -5.49 | -5.53 | -5.55, -5.52, -5.53, -5.54 | -5.53 | 0.6529 | 0.6701, 0.6568, 0.6528, 0.6560 | 0.6529 |
 
-At 0 of 1 states a search from default raw samples reaches more than 0.1 above the published pick. The default-start searches differ among themselves by 0.03 in log EI on average (largest 0.03). 400 iterations reach +0.00 more than 100 on average (largest gain +0.00).
+At 0 of 1 states a search from default raw samples reaches more than 0.1 above the published pick (0 of 1 on the 2048-sample reference at that pick). The best of the 4 default-start searches minus the published search: +0.00 in log EI on average (range +0.00 to +0.00); on the reference -0.00 (-0.00 to -0.00). The default-start searches differ among themselves by 0.03 in log EI on average (largest 0.03). 400 iterations reach +0.00 more than 100 on average (largest gain +0.00; 1 states).

@@ -29,6 +29,7 @@ Run from the repo root (about 4 minutes per state on a free core):
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import sys
 import time
@@ -86,18 +87,23 @@ def one_state(seed: int, b: int) -> dict:
            "best_f": best_f, "best_f_file": hist[b]["best_f"],
            "best_true_evaluated": float(lpbf.true_final(prob, X).max()), "f_star": run["f_star"],
            "file_pick": score(x_file), "searches": []}
-    for sd in [run_seed] + list(range(1, N_OTHER + 1)):
+    # SEARCH_MISS_QUICK=1: only the run's own seed and the default-start searches (the later states)
+    quick = bool(os.environ.get("SEARCH_MISS_QUICK"))
+    row["quick"] = quick
+    for sd in [run_seed] + ([] if quick else list(range(1, N_OTHER + 1))):
         t0 = time.perf_counter()
         x = mb._opt(acq, prob, 1, args, sd, sequential=True, options=opts)
         row["searches"].append({"search_seed": sd, **score(x), "seconds": time.perf_counter() - t0,
                                 "max_abs_x_minus_file": float((x[0] - x_file[0]).abs().max())})
         print(f"seed {seed} step {b}: search seed {sd}: {row['searches'][-1]}", flush=True)
-    strong = argparse.Namespace(**{**s, "restarts": 16, "raw": 512})
-    t0 = time.perf_counter()
-    x = mb._opt(acq, prob, 1, strong, run_seed, sequential=True, options=opts)
-    row["strong"] = {"restarts": 16, "raw": 512, **score(x), "seconds": time.perf_counter() - t0,
-                     "max_abs_x_minus_file": float((x[0] - x_file[0]).abs().max())}
-    print(f"seed {seed} step {b}: 16 restarts: {row['strong']}", flush=True)
+    row["strong"] = None
+    if not quick:
+        strong = argparse.Namespace(**{**s, "restarts": 16, "raw": 512})
+        t0 = time.perf_counter()
+        x = mb._opt(acq, prob, 1, strong, run_seed, sequential=True, options=opts)
+        row["strong"] = {"restarts": 16, "raw": 512, **score(x), "seconds": time.perf_counter() - t0,
+                         "max_abs_x_minus_file": float((x[0] - x_file[0]).abs().max())}
+        print(f"seed {seed} step {b}: 16 restarts: {row['strong']}", flush=True)
     # second session: the five searches above all take half of their raw samples around the best observed
     # points, so agreeing with each other does not show that they reach the maximum. The same acquisition
     # searched the way C's runs search it (Sobol raw samples only), from four seeds; and one search with
@@ -109,12 +115,14 @@ def one_state(seed: int, b: int) -> dict:
         row["default_starts"].append({"search_seed": sd, **score(x), "seconds": time.perf_counter() - t0,
                                       "max_abs_x_minus_file": float((x[0] - x_file[0]).abs().max())})
         print(f"seed {seed} step {b}: default starts, search seed {sd}: {row['default_starts'][-1]}", flush=True)
-    longer = argparse.Namespace(**{**s, "maxiter": 400})
-    t0 = time.perf_counter()
-    x = mb._opt(acq, prob, 1, longer, run_seed, sequential=True, options=opts)
-    row["longer"] = {"maxiter": 400, **score(x), "seconds": time.perf_counter() - t0,
-                     "max_abs_x_minus_file": float((x[0] - x_file[0]).abs().max())}
-    print(f"seed {seed} step {b}: 400 iterations: {row['longer']}", flush=True)
+    row["longer"] = None
+    if not quick:
+        longer = argparse.Namespace(**{**s, "maxiter": 400})
+        t0 = time.perf_counter()
+        x = mb._opt(acq, prob, 1, longer, run_seed, sequential=True, options=opts)
+        row["longer"] = {"maxiter": 400, **score(x), "seconds": time.perf_counter() - t0,
+                         "max_abs_x_minus_file": float((x[0] - x_file[0]).abs().max())}
+        print(f"seed {seed} step {b}: 400 iterations: {row['longer']}", flush=True)
     return row
 
 
@@ -130,6 +138,7 @@ def summary() -> None:
            "16 restarts | true objective at the picks: run's seed | other seeds | 16 restarts |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     miss_acq, miss_ref, miss_strong, miss_strong_ref, worst = [], [], [], [], 0
+    all_rows, rows = rows, [r for r in rows if r.get("strong")]
     for r in rows:
         s0, others, st = r["searches"][0], r["searches"][1:], r["strong"]
         best_acq = max([s["acq"] for s in r["searches"]] + [st["acq"]])
@@ -155,29 +164,41 @@ def summary() -> None:
             f"(median {np.median(sg):+.2f}; higher at {int((sg > 0.01).sum())} of {n} states, lower at "
             f"{int((sg < -0.01).sum())}); on the reference {sr.mean():+.2f} (median {np.median(sr):+.2f}).",
             f"The published search is the worst of the five at {worst} of {n} states.", ""]
-    more = [r for r in rows if r.get("default_starts")]
+    more = [r for r in all_rows if r.get("default_starts")]
     if more:
         out += ["## The same acquisition searched from default raw samples, and with more iterations", "",
                 "The five searches above take half of their raw samples around the best observed points, so their agreement",
                 "shows that the search is steady, not that it reaches the maximum. For the states below the same acquisition",
                 f"is also searched the way C's runs search it (Sobol raw samples only, {N_DEFAULT} seeds), and once with the",
                 "published settings and 400 L-BFGS-B iterations instead of 100.", "",
-                "| seed | step | `acq` reached: the published search | default raw samples, by seed | 400 iterations | "
+                "| seed | step | rebuilt `best_f` minus the file's | `acq` reached: the published search | default raw samples, by seed | 400 iterations | "
                 "`ref`: the published search | default raw samples | 400 iterations | true objective: published | default raw samples | 400 iterations |",
-                "|---|---|---|---|---|---|---|---|---|---|---|"]
-        above, spread, longer = 0, [], []
+                "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        above, above_ref, spread, longer, gain, gain_ref = 0, 0, [], [], [], []
         for r in more:
-            s0, ds, lo = r["searches"][0], r["default_starts"], r["longer"]
+            s0, ds, lo = r["searches"][0], r["default_starts"], r.get("longer")
             above += max(d["acq"] for d in ds) > s0["acq"] + 0.1
+            # the same comparison on the 2048-sample reference, at the default-start pick that is best by `acq`
+            d_best = max(ds, key=lambda d: d["acq"])
+            above_ref += d_best["ref"] > s0["ref"] + 0.1
+            gain.append(d_best["acq"] - s0["acq"])
+            gain_ref.append(d_best["ref"] - s0["ref"])
             spread.append(max(d["acq"] for d in ds) - min(d["acq"] for d in ds))
-            longer.append(lo["acq"] - s0["acq"])
-            out.append(f"| {r['seed']} | {r['step']} | {s0['acq']:.2f} | {', '.join(f'{d['acq']:.2f}' for d in ds)} | {lo['acq']:.2f} | "
-                       f"{s0['ref']:.2f} | {', '.join(f'{d['ref']:.2f}' for d in ds)} | {lo['ref']:.2f} | {s0['truth']:.4f} | "
-                       f"{', '.join(f'{d['truth']:.4f}' for d in ds)} | {lo['truth']:.4f} |")
+            if lo:
+                longer.append(lo["acq"] - s0["acq"])
+            fmt_lo = (lambda k, f: format(lo[k], f)) if lo else (lambda k, f: "-")
+            out.append(f"| {r['seed']} | {r['step']} | {r['best_f'] - r['best_f_file']:+.1e} | {s0['acq']:.2f} | "
+                       f"{', '.join(f'{d['acq']:.2f}' for d in ds)} | {fmt_lo('acq', '.2f')} | "
+                       f"{s0['ref']:.2f} | {', '.join(f'{d['ref']:.2f}' for d in ds)} | {fmt_lo('ref', '.2f')} | {s0['truth']:.4f} | "
+                       f"{', '.join(f'{d['truth']:.4f}' for d in ds)} | {fmt_lo('truth', '.4f')} |")
         out += ["", f"At {above} of {len(more)} states a search from default raw samples reaches more than 0.1 above the published "
-                f"pick. The default-start searches differ among themselves by {np.mean(spread):.2f} in log EI on average "
-                f"(largest {np.max(spread):.2f}). 400 iterations reach {np.mean(longer):+.2f} more than 100 on average "
-                f"(largest gain {np.max(longer):+.2f}).", ""]
+                f"pick ({above_ref} of {len(more)} on the 2048-sample reference at that pick). The best of the {N_DEFAULT} default-start "
+                f"searches minus the published search: {np.mean(gain):+.2f} in log EI on average (range {np.min(gain):+.2f} to "
+                f"{np.max(gain):+.2f}); on the reference {np.mean(gain_ref):+.2f} ({np.min(gain_ref):+.2f} to {np.max(gain_ref):+.2f}). "
+                f"The default-start searches differ among themselves by {np.mean(spread):.2f} in log EI on average "
+                f"(largest {np.max(spread):.2f})."
+                + (f" 400 iterations reach {np.mean(longer):+.2f} more than 100 on average (largest gain {np.max(longer):+.2f}; "
+                   f"{len(longer)} states)." if longer else ""), ""]
     OUT.write_text("\n".join(out))
     print("\n".join(out))
 

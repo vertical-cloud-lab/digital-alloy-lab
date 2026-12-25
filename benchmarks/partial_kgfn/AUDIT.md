@@ -376,8 +376,9 @@ which also checks `lpbf_group_kg` against explicit loops). Three checks use it.
 | 3 | step60 | 20143 | calphad (1) | +5.81e-06 | +7.23e-06 | 0.00e+00 | 0% | 6 of 6 | +23.9 | calphad 6 | energy 6 |
 | 3 | step180 | 29824 | mech (300) | +4.66e-05 | +3.34e-06 | 0.00e+00 | 0% | 4 of 4 | +0.1 | mech 2, calphad 1, energy 1 | energy 2, calphad 1, powder 1 |
 | 6 | step60 | 19648 | calphad (1) | +1.03e-06 | +1.44e-06 | 0.00e+00 | 0% | 6 of 6 | +4.4 | calphad 4, energy 2 | powder 5, energy 1 |
+| 7 | step120 | 24366 | energy (100) | +1.15e-04 | +1.26e-04 | 1.34e-04 | 106% | 0 of 4 | -2.3 | energy 4 | energy 4 |
 
-After step 0: at 4 of 5 states the step the run took has a gain of exactly 0 in all replicates or all but one, and at 5 of 5 the group picked most often by gain per cost is another group.
+After step 0: at 4 of 6 states the step the run took has a gain of exactly 0 in all replicates or all but one, and at 5 of 6 the group picked most often by gain per cost is another group.
 <!--KG_TABLE_END-->
 
 So the claim has two halves, and the first comment's version ("most of what pKGFN logs as a
@@ -1347,7 +1348,8 @@ RAW=benchmarks/partial_kgfn/audit/map_rerun_raw
 python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 47 --out $RAW/lpbf                                  # the LPBF MAP arm, default prior
 python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --out $RAW/manu_hd8           # 20-input Manu, EIFN
 python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --family pkgfn --out $RAW/manu_hd8   # and pKGFN
-python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun old 0 3 --out $RAW/lpbf                                         # the repo's prior: the calibration
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun old 0 23 --out $RAW/lpbf                                        # the repo's priors unchanged: the calibration (also with --problem manu_hd8, and --family pkgfn)
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --restarts 16 --raw 512 --out $RAW/manu_hd8   # a wider acquisition search
 python -m benchmarks.partial_kgfn.audit.map_prior_analysis                                                                        # writes map_prior_output.md
 python -W ignore -m benchmarks.partial_kgfn.audit.reuse_eifn_rerun 0 23 --evals 33 && python -m benchmarks.partial_kgfn.audit.reuse_eifn_rerun --summary
 python -W ignore -m benchmarks.partial_kgfn.audit.rec_rule_check pkgfn_a 0 47 && python -m benchmarks.partial_kgfn.audit.rec_rule_check --summary
