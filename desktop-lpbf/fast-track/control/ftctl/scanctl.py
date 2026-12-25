@@ -8,6 +8,7 @@ ScanCard.controller() returns None), so the supervisor calls them whatever card 
     require_head(sup)            the head's PowerOK and TempOK, with the status frame's own reason in the fault
     before_emission(sup)         arm(), after the operator's presses and before the laser is touched: the scan head,
                                  the board's RESET and its PERMIT, a fault left from before, the controller's ARM
+    laser_mode(sup, sta)         arm(), after configure() and before emission is enabled; and while armed
     load_list(sup, k, layer)     in place of scan.load_layer(): before it, the RESET prompt again if the permit
                                  dropped in the pause, and any other latched fault by its name (before_list)
     start_list(sup, k)           in place of scan.start(): a refusal is a fault under its own name
@@ -80,6 +81,15 @@ def require_head(sup, t: Optional[float] = None) -> None:
                     sup.clock.now() if t is None else t)
 
 
+def laser_mode(sup, sta: int, when: str = "before emission is enabled") -> None:
+    """The laser's status word must show the control mode configure() asked for: modulation on, and analog power
+    control on when the power comes from the scan controller's analog output (S3). Emission is not enabled otherwise."""
+    off = sup.m.laser.mode_faults(sta)
+    if off:
+        raise Fault(Code.LASER_FAULT, f"laser STA {sta:#010x} {when}: " + "; ".join(off), sup.clock.now(),
+                    dict(sta=sta))
+
+
 # ---------------------------------------------------------------------------------------------------- S4, S5
 def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
     """The board's permit latch sets only on a RESET press (SW2, or the button on J9) while its inputs hold. Wait
@@ -143,6 +153,7 @@ def before_emission(sup, timeout: float = RESET_TIMEOUT_S) -> None:
     """arm(), after the operator's SAFETY RESET and LASER START and before the laser is configured or emission
     enabled: the scan head first (S3), then the board's RESET and PERMIT (S4), a fault left by the last run or the
     last hold cleared, and the controller armed (S5). A refusal is reported here, by name, with the laser still off."""
+    require_head(sup)
     _make_ready(sup, "arming", True, timeout)
 
 

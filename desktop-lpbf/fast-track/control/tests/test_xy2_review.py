@@ -179,6 +179,7 @@ def test_s2_c_and_python_agree_on_what_a_heads_frame_is():
 import xy2rig  # noqa: E402
 from ftctl import scanctl  # noqa: E402
 from ftctl.faults import Code  # noqa: E402
+from ftctl.hw.ipg import ylr_mode_faults  # noqa: E402
 from ftctl.scanprog import synthetic  # noqa: E402
 
 
@@ -213,6 +214,68 @@ def spy_laser(r):
         emission(on)
     m.laser.configure, m.laser.emission = conf, emit
     return calls
+
+
+# ---------------------------------------------------------------------------------------------------- S3
+@pytest.mark.parametrize("took, words", [({"EEC", "DLE", "ABF"}, ["modulation"]),
+                                         ({"EMOD", "DLE", "ABF"}, ["analog power control"]),
+                                         ({"DLE", "ABF"}, ["modulation", "analog power control"])])
+def test_s3_emission_is_refused_unless_the_laser_took_its_mode(rig, took, words):
+    """S3: configure() returns normally but the status word doesn't show modulation mode, or analog control: emission
+    is never enabled, and the fault names what is off."""
+    r = rig()
+    calls = spy_laser(r)
+    r.m.laser.configure = lambda: (calls.append("configure"), setattr(r.w, "laser_cfg", set(took)))[0]
+    r.run(2)
+    r.assert_safe()
+    f = r.summary["fault"]
+    assert f["code"] == "LASER_FAULT" and all(w in f["message"] for w in words)
+    assert "before emission is enabled" in f["message"]
+    assert calls.count("EMON") == 0 and not r.w.emission
+    assert r.summary["layers_done"] == 0 and not r.w.markers
+
+
+def test_s3_the_head_is_checked_before_the_laser_is_touched(rig):
+    """S3: a head that isn't OK stops arm() before configure() and EMON, not after them."""
+    r = rig()
+    calls = spy_laser(r)
+    r.w.head["power"] = False
+    r.run(2)
+    r.assert_safe()
+    assert r.summary["fault"]["code"] == "SCANNER_FAULT"
+    assert calls == []
+
+
+def test_s3_a_mode_lost_while_armed_stops_the_build(rig):
+    """S3: the mode bits are read again while armed (every second, 5 Hz in a scan): a laser that drops out of
+    modulation mode under a live gate is a fault within that period."""
+    r = rig()
+    r.w.on_layer(1, lambda w: w.laser_cfg.discard("EMOD"))
+    r.run(3)
+    r.assert_safe()
+    f = r.summary["fault"]
+    assert f["code"] == "LASER_FAULT" and "modulation" in f["message"] and "while armed" in f["message"]
+    assert r.summary["layers_done"] == 1
+
+
+def test_s3_mode_bits_by_laser_and_power_source():
+    from ftctl.hw.ylr_ac import IpgYlrAc
+
+    ok = 1 << 12 | 1 << 4
+    assert ylr_mode_faults(ok) == [] and len(ylr_mode_faults(0)) == 2
+    assert "bit 12" in ylr_mode_faults(1 << 4)[0] and "bit 4" in ylr_mode_faults(1 << 12)[0]
+    serial = IpgYlrAc(power_source="serial")                 # the set point over the link: bit 4 must be off
+    assert serial.mode_faults(1 << 12) == [] and len(serial.mode_faults(ok)) == 1
+    assert IpgYlrAc(power_source="analog").mode_faults(ok) == []
+
+
+def test_s3_a_program_start_switches_emission_off(rig):
+    """The review's item 5, point 13: after a host crash the laser may still be emission-enabled; connect() sends
+    EMOFF before anything is purged or heated."""
+    r = rig()
+    r.w.emission = True
+    r.sup.connect()
+    assert not r.w.emission
 
 
 # ---------------------------------------------------------------------------------------------------- S4

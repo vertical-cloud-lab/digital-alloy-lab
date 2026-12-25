@@ -323,6 +323,7 @@ class Supervisor:
                 self._t_sta = t
                 sta = self.m.laser.status()
                 self._check_sta(t, sta, ready=s["LASER_READY"])
+                scanctl.laser_mode(self, sta, "while armed")     # S3: the mode must not change under a live gate
         if self.scanning:
             if s["o2_ppm"] > g.o2_trip_ppm:
                 raise Fault(Code.O2_HIGH, f"O2 {s['o2_ppm']:.0f} ppm during the scan", t)
@@ -455,6 +456,7 @@ class Supervisor:
         if prov is not None:            # FW-13: the scan controller's firmware version, build id and limits hash
             self.log.attrs["scan_controller"] = json.dumps(prov(), default=str)
         self.m.laser.open()
+        self.m.laser.emission(False)    # a run started after a crash must not purge and heat with emission enabled
         for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)
         self.log.event("info", "CONNECTED", "scan card, laser, I/O node")
@@ -557,6 +559,7 @@ class Supervisor:
             raise Fault(Code.BACK_REFLECTION, f"STA bit 3 (high back reflection) already set before arming "
                         f"(STA {sta:#010x}): inspect the plate and the optics, then reset the laser's errors",
                         self.clock.now(), dict(sta=sta))
+        scanctl.laser_mode(self, sta)                        # modulation and analog control on, or no emission
         self.m.laser.emission(True)
         if not self.wait_until(lambda: bool(self.m.laser.status() & (1 << STA_EMISSION)), 5.0, poll=0.2):
             raise Fault(Code.LASER_FAULT, f"EMON not acknowledged (STA {self.m.laser.status():#010x})",

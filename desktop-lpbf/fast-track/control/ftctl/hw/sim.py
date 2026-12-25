@@ -23,6 +23,7 @@ from typing import Callable, Dict, List, Optional, Set
 from ..config import Config, frost_point_C
 from ..scanprog import layer_time
 from .interfaces import ANALOG, INPUTS, OUTPUTS, Axis, Camera, HeaterZone, IoNode, Laser, Machine, ScanCard
+from .ipg import ylr_mode_faults
 
 NAN = float("nan")
 
@@ -341,6 +342,9 @@ class SimLaser(Laser):
         s |= (1 << 11) if not w.laser_ps else 0
         s |= 1 << 21                                   # keyswitch in REM
         return s
+
+    def mode_faults(self, sta: int):
+        return ylr_mode_faults(sta, analog=True)
 
     def reset_errors(self):
         self.w.laser_bits = 0

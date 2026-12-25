@@ -31,6 +31,24 @@ def decode_sta(word: int) -> List[str]:
     return [name for bit, name in sorted(STA_BITS.items()) if word & (1 << bit)]
 
 
+STA_ANALOG, STA_MODULATION = 4, 12
+
+
+def ylr_mode_faults(sta: int, analog: bool = True) -> List[str]:
+    """What a YLR's status word says is wrong with the control mode this machine needs (the system review's S3).
+    Bit 12, modulation enabled: without it the laser emits as soon as emission is enabled, whatever the gate does.
+    Bit 4, external (analog) power control: without it the power is the laser's stored set point, not the scan
+    controller's analog output. With the set point sent over the link instead (analog=False), bit 4 must be off."""
+    bad = []
+    if not sta & (1 << STA_MODULATION):
+        bad.append("modulation is not enabled (STA bit 12): the laser would emit without the gate")
+    if analog and not sta & (1 << STA_ANALOG):
+        bad.append("analog power control is not enabled (STA bit 4): the power would be the laser's stored set point")
+    if not analog and sta & (1 << STA_ANALOG):
+        bad.append("analog power control is enabled (STA bit 4) while the set point is sent over the link")
+    return bad
+
+
 class IpgError(RuntimeError):
     pass
 
@@ -76,6 +94,9 @@ class IpgYlr(Laser):
 
     def status(self) -> int:
         return int(self.query("STA"))
+
+    def mode_faults(self, sta: int) -> List[str]:
+        return ylr_mode_faults(sta, analog=True)
 
     def reset_errors(self) -> None:
         self.command("RERR")

@@ -35,9 +35,9 @@ import socket
 import socketserver
 import threading
 import time
-from typing import Callable, Dict, Optional
+from typing import Callable, Dict, List, Optional
 
-from .ipg import STA_BITS, IpgError, IpgYlr, decode_sta  # noqa: F401  (re-exported for callers)
+from .ipg import STA_BITS, IpgError, IpgYlr, decode_sta, ylr_mode_faults  # noqa: F401  (re-exported for callers)
 
 TCP_PORT = 10001
 BIT = dict(overheat=1, emission=2, back_reflection=3, ext_control=4, guide=8, psu_off=11, modulation=12, startup=15,
@@ -157,6 +157,9 @@ class IpgYlrAc(IpgYlr):
             self.command(c)
         if self.power_source == "serial":
             self.set_setpoint_pct(0.0)
+
+    def mode_faults(self, sta: int) -> List[str]:
+        return ylr_mode_faults(sta, analog=self.power_source == "analog")
 
     def emission(self, on: bool) -> None:
         """EMON/EMOFF, then read STA back: EMON must leave the emission bit set (a laser whose supply is off, e.g. an
