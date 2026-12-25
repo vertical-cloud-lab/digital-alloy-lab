@@ -128,6 +128,30 @@ def available_parent_outputs(model, node_idx):
 
 dko.retrieve_available_evaluations = available_parent_outputs
 
+# Change 6 (memory only): score raw samples in chunks. The authors evaluate all raw samples
+# in one batch (`init_batch_limit = raw_samples`); with this network's six nodes and more
+# training data, one batch of 700 KG evaluations needs over 4 GB (killed at a 4 GB cap). Each
+# candidate's value does not depend on the chunk it is scored in, so results are unchanged.
+INIT_CHUNK = int(os.environ.get("PKGFN_INIT_CHUNK", 20))
+_optimize_acqf = dko.optimize_acqf
+STATS = {"calls": 0, "s": 0.0}
+
+
+def _chunked_optimize_acqf(*args, **kwargs):
+    opts = dict(kwargs.get("options") or {})
+    raw = kwargs.get("raw_samples") or INIT_CHUNK
+    opts["init_batch_limit"] = min(int(opts.get("init_batch_limit", raw)), INIT_CHUNK)
+    kwargs["options"] = opts
+    t0 = time.time()
+    out = _optimize_acqf(*args, **kwargs)
+    STATS["calls"] += 1
+    STATS["s"] += time.time() - t0
+    return out
+
+
+dko.optimize_acqf = _chunked_optimize_acqf
+rot.optimize_acqf = _chunked_optimize_acqf  # Thompson-sample maximizers and the posterior-mean maximizer
+
 
 def _key(c):
     return tuple(round(float(v), 6) for v in c)

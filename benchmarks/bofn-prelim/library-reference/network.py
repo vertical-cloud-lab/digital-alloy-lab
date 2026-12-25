@@ -78,7 +78,8 @@ class NetworkPosterior(Posterior):
         for k, n in enumerate(ORDER):
             dims, parents = SPEC[n]
             gp = self.net.gps[n]
-            eps = base_samples[..., [k]]  # S x batch x q x 1
+            # single-output GPyTorch posteriors take base samples without the output dim
+            eps = base_samples[..., k]  # S x batch x q
             if not parents:
                 post = gp.posterior(X[..., dims])
                 vals[n] = post.rsample_from_base_samples(S, eps)[..., 0]

@@ -57,6 +57,12 @@ class run_record:
         return {"kind": kind, "kappa": kappa, "seed": seed, "budget": budget, "rows": self.rows, "counts": counts}
 
 
+def at_bound(x, tol=1e-6):
+    """Number of coordinates of a chosen design (or node input) that sit on 0 or 1."""
+    x = torch.as_tensor(x).reshape(-1)
+    return int(((x <= tol) | (x >= 1 - tol)).sum())
+
+
 def versions():
     import platform
 
@@ -78,21 +84,29 @@ def parse_seeds(s):
     return out
 
 
-def _cell(args):
-    kind, fn_module, fn_name, kappa, seed, budget = args
+PLANNERS = {  # kind -> (module, function); run each in the environment named in README.md
+    "ax_ei": ("ax_standard_bo", "run"),
+    "bofn_reuse_lib": ("bofn_reuse", "run"),
+    "tiered_lib": ("tiered_lib", "run"),
+    "pkgfn_ref": ("pkgfn_authors", "run"),
+    "random_stored": ("random_stored", "run"),
+}
+
+
+def run_one(kind, kappa, seed, budget=100_000.0):
+    """One (planner, kappa, seed) cell: resumable from ckpt/, log in logs/, result in results/."""
     warnings.filterwarnings("ignore")
     import logging
 
     logging.getLogger("ax").setLevel(logging.WARNING)
     torch.set_num_threads(1)
-    os.environ.setdefault("OMP_NUM_THREADS", "1")
     path = RESULTS / f"k{kappa:g}" / f"{kind}_s{seed}.json"
     if path.exists():
         return str(path), 0.0
-    mod = __import__(fn_module)
-    fn = getattr(mod, fn_name)
+    mod_name, fn_name = PLANNERS[kind]
+    fn = getattr(__import__(mod_name), fn_name)
     LOGS.mkdir(parents=True, exist_ok=True)
-    logf = open(LOGS / f"{kind}_k{kappa:g}_s{seed}.log", "w")
+    logf = open(LOGS / f"{kind}_k{kappa:g}_s{seed}.log", "a")
 
     def log(msg):
         logf.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
@@ -100,24 +114,31 @@ def _cell(args):
 
     t0 = time.time()
     res = fn(kappa, seed, budget, ckpt_dir=CKPT / f"k{kappa:g}" / f"{kind}_s{seed}", log=log)
-    res["wall_s"] = time.time() - t0
+    res["wall_s_this_process"] = time.time() - t0
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(res))
     tmp.rename(path)
+    log(f"done in {time.time() - t0:.0f}s")
     logf.close()
-    return str(path), res["wall_s"]
+    return str(path), res["wall_s_this_process"]
 
 
-def run_cells(kind, fn, kappas, seeds, workers, budget=100_000.0):
-    from multiprocessing import get_context
-
-    jobs = [(kind, fn.__module__, fn.__name__, k, s, budget) for k in kappas for s in parse_seeds(seeds)]
-    if workers <= 1:
-        for j in jobs:
-            p, w = _cell(j)
+def run_cells(kind, fn, kappas, seeds, workers=1, budget=100_000.0):
+    """Run cells one after another in this process (use run_queue.py for capped parallel runs)."""
+    for k in kappas:
+        for s in parse_seeds(seeds):
+            p, w = run_one(kind, k, s, budget)
             print(f"{time.strftime('%H:%M:%S')} {p} {w:.0f}s", flush=True)
-        return
-    with get_context("spawn").Pool(workers, maxtasksperchild=1) as pool:
-        for p, w in pool.imap_unordered(_cell, jobs):
-            print(f"{time.strftime('%H:%M:%S')} {p} {w:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser(description="run one cell")
+    ap.add_argument("kind", choices=sorted(PLANNERS))
+    ap.add_argument("kappa", type=float)
+    ap.add_argument("seed", type=int)
+    ap.add_argument("--budget", type=float, default=100_000.0)
+    a = ap.parse_args()
+    print(*run_one(a.kind, a.kappa, a.seed, a.budget))
