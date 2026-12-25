@@ -10,7 +10,10 @@
 #   2. Gerbers and drill files plotted with export.py's options;
 #   3. the netlist rebuilt from those Gerbers alone and compared with the netlist given;
 #   4. via-to-pad distances, vias beside other nets' pads, vias between a two-pad part's pads;
-#   5. if a reference dump is given: every difference from it.
+#   5. if a reference dump is given: every difference from it;
+#   6. JLCPCB's published limits, twice: each row measured from the board (jlc_table.py), and KiCad's rule engine with
+#      the limits as its rule file (jlc_drc.py with jlc_limits.kicad_dru);
+#   7. copper near the mounting holes, sharp track corners, and whether the pours are current (a refill changes nothing).
 # Results go to <work dir>/out; a short summary is printed.
 set -euo pipefail
 PCB=$(realpath "$1"); W=$(realpath -m "$2"); SCH=$(realpath "$3"); NET=$(realpath "$4"); REF=${5:-}
@@ -33,4 +36,10 @@ python3 "$HERE/via_pad_distance.py" "$W/gerbers" scan-controller "$W/out/board.j
 python3 "$HERE/via_other_net.py" "$W/out/board.json" "$W/out/board.json" "$W/out/via_other_net.json" 0.30 > "$W/out/via_other_net.log" 2>&1 || true
 python3 "$HERE/vias_between_pads.py" "$W/out/board.json" "$W/out/vias_between_pads.json" > "$W/out/vias_between_pads.log" 2>&1 || true
 if [ -n "$REF" ]; then python3 "$HERE/compare_boards.py" "$REF" "$W/out/board.json" "$W/out/compare.json" > "$W/out/compare.log" 2>&1 || true; fi
+python3 "$HERE/jlc_table.py" "board=$W/out/board.json" "$W/out/jlc_table.json" > "$W/out/jlc_table.log" 2>&1 || true
+python3 "$HERE/jlc_drc.py" "$HERE/jlc_limits.kicad_dru" "board=$B" "$W/out/jlc_drc.json" > "$W/out/jlc_drc.log" 2>&1 || true
+python3 "$HERE/mounting_holes.py" "$W/out/board.json" "$W/out/mounting_holes.json" > "$W/out/mounting_holes.log" 2>&1 || true
+python3 "$HERE/sharp_corners.py" "board=$W/out/board.json" "$W/out/sharp_corners.json" > "$W/out/sharp_corners.log" 2>&1 || true
+mkdir -p "$W/refill" && cp "$B" "$W/refill/board.kicad_pcb" && cp "$W/proj/scan-controller.kicad_pro" "$W/refill/board.kicad_pro"
+python3 "$HERE/refill_check.py" "$W/refill/board.kicad_pcb" "$W/out/refill_check.json" > "$W/out/refill_check.log" 2>&1 || true
 python3 "$HERE/check_summary.py" "$W"

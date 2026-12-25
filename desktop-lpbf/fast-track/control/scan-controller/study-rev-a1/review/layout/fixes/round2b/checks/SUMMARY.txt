@@ -3,6 +3,11 @@ Gerber netlist: 164 nets, 683 pins, 177 copper groups | shorts 0 | opens 0 | pin
 vias: 351 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 0 | under 0.20: 0 | closest 0.232
 vias beside another net's pad (ring within 0.30 mm): 43 {'0.15-0.20': 30, '0.20-0.25': 9, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 12
 vias between a two-pad part's pads: 15 | within 0.3 mm of the other pad: 1 ['C12']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 285
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 16, 'text_height': 199, 'text_thickness': 199}
+mounting holes: other-net tracks, pads or vias under hardware: {'MH4': {'standard washer, 7 mm': 1}} | smallest gap to other copper 0.3 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 13, 'F.Cu': 3, 'In2.Cu': 56} | segments on top of another: 17
+pours: a refill changes 0 of 16 | area before 52257.3786 after 52257.3786 mm2
 against the reference:
     footprints only a/b: [] []
     footprint diffs: 0 Counter()

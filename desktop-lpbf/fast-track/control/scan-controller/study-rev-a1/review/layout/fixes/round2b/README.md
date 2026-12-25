@@ -50,9 +50,13 @@ passes a pad); and findings 2, 5, 6 and 7 of the report.
 | Isolation, spacing, rings, holes, edge, from the zip's Gerbers | The same numbers as round 2: 3.5 mm barriers (0.94 mm at PS1 and PS2), different-net copper 0.15 mm, ring 0.15 mm, hole to other-net copper 0.30 mm, edge 0.65 mm |
 | The repo's order gate (`kicad/export.py check`) on a scratch copy with patches 01 and 02 | Passed ([`checks/ORDER-CHECKS.md`](checks/ORDER-CHECKS.md)): 0 of 351 vias within 0.20 mm of a pad |
 | The best-practices review's Pico test-point check | The same result as round 2: nothing under the seventh test point |
+| JLCPCB's published limits, each row measured from the board, and again by KiCad's rule engine with the limits as its rule file (`checks/jlc_table.json`, `checks/jlc_drc.json`) | No row under a limit; the same numbers as round 2. Only the silkscreen rules fire, as on round 2 |
+| The pours are current (`checks/refill_check.json`) | A refill changes none of the 16 |
+| Crosstalk, with the repo's own model (`sim/si/`) in a scratch copy ([`../../out/crosstalk_rerun.json`](../../out/crosstalk_rerun.json)) | The same 148 net pairs as round 2, each within 0.05 % of its limit of round 2's value. Worst pair 46.7 % of its limit, as in round 2 and rev A |
+| Temperatures, with the repo's own model (`sim/thermal/`) in a scratch copy ([`../../out/thermal_rerun.json`](../../out/thermal_rerun.json)) | Within 0.06 °C of rev A, and equal to round 2 to 0.1 °C, in all 30 cases |
+| Mounting holes and sharp corners (`checks/mounting_holes.json`, `checks/sharp_corners.json`) | As round 2 at the mounting holes (report, finding 11). 72 sharp corners against round 2's 67 (finding 12) |
 
-Not done: JLCDFM (a vendor tool; the study ran it for round 2), and the study's crosstalk and temperature
-simulations. The moved vias carry the same nets on the same layers, so neither should change, but neither was rerun.
+Not done: JLCDFM (a vendor tool; the study ran it for round 2).
 
 ## Files
 

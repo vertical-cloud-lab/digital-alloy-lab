@@ -4,7 +4,8 @@
 #   bash check_round2b.sh <work dir>        (scratch; results are copied to round2b/checks/)
 #
 # 1. ../scripts/check_board.sh: KiCad DRC with schematic parity (rule at 0.20 mm), the netlist rebuilt from freshly
-#    plotted Gerbers, via distances, and every difference from round 2's board file.
+#    plotted Gerbers, via distances, every difference from round 2's board file, JLCPCB's published limits (measured,
+#    and by KiCad's rule engine), copper near the mounting holes, sharp corners, and whether the pours are current.
 # 2. On the files inside round2b's order zip: the netlist rebuilt two ways (vector, and gerbv bitmaps), and a
 #    picture comparison with round 2's order zip, layer by layer.
 # 3. Isolation, spacing, rings, holes and edge distances from the zip's Gerbers.
@@ -50,6 +51,7 @@ cp "$W/summary.txt" "$HERE/round2b/checks/SUMMARY.txt"
 cp "$W/board/out/drc.json" "$HERE/round2b/checks/kicad_drc.json"
 cp "$W/board/out/compare.json" "$HERE/round2b/checks/against_round2.json"
 cp "$W/board/out/via_pad.json" "$W/board/out/via_other_net.json" "$W/board/out/vias_between_pads.json" "$HERE/round2b/checks/"
+cp "$W/board/out/jlc_table.json" "$W/board/out/jlc_drc.json" "$W/board/out/mounting_holes.json" "$W/board/out/sharp_corners.json" "$W/board/out/refill_check.json" "$HERE/round2b/checks/"
 cp "$W/zip_gerber_netlist.json" "$W/zip_raster_netlist.json" "$W/zip_image_diff.json" "$W/zip_copper_checks.json" "$HERE/round2b/checks/"
 # name the inputs by what they are, not by the scratch folder
 sed -i "s#$W/board/out/board.json#round2b.kicad_pcb#g; s#$W/r2bzip#rev-a1-round2b-gerbers.zip#g; s#$W/r2zip#rev-a1-round2-gerbers.zip#g; s#$W/#scratch/#g" "$HERE"/round2b/checks/*.json "$HERE"/round2b/checks/SUMMARY.txt
