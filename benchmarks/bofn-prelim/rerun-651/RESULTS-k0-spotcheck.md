@@ -1,23 +1,23 @@
-### kappa = 0 spot check: seeds [0, 1, 2, 3] (the seeds where new pKGFN finished)
+### kappa = 0 spot check: seeds [0, 1, 2, 3, 4, 5, 6, 7] (the seeds where new pKGFN finished)
 
-Tiered screening's ceiling on these seeds (best true objective on its own shortlist): 91.1% (per seed 89.8, 88.9, 90.9, 94.8); 87.3% over all 20 seeds.
+Tiered screening's ceiling on these seeds (best true objective on its own shortlist): 88.7% (per seed 89.8, 88.9, 90.9, 94.8, 87.7, 82.9, 88.1, 86.7); 87.3% over all 20 seeds.
 
 | Planner | search | seeds | $25k | $50k | $100k |
 |---|---|---|---|---|---|
-| pKGFN (picks the stage) | old | 4 | 16.9% ± 8.8 | 20.6% ± 11.6 | 53.4% ± 12.0 |
-| pKGFN (picks the stage) | new | 4 | 18.3% ± 5.3 | 37.0% ± 13.0 | 61.4% ± 15.3 |
-| pKGFN, any alloy | old | 4 | 63.4% ± 5.8 | 78.1% ± 3.9 | 90.9% ± 1.2 |
-| BOFN + powder reuse | old | 4 | 33.9% ± 4.8 | 66.4% ± 9.1 | 80.8% ± 12.5 |
+| pKGFN (picks the stage) | old | 8 | 22.6% ± 8.4 | 28.0% ± 9.5 | 51.6% ± 8.9 |
+| pKGFN (picks the stage) | new | 8 | 13.9% ± 4.1 | 40.1% ± 8.8 | 54.0% ± 9.6 |
+| pKGFN, any alloy | old | 8 | 59.4% ± 5.9 | 80.7% ± 2.7 | 90.9% ± 1.9 |
+| BOFN + powder reuse | old | 8 | 46.8% ± 7.3 | 69.0% ± 7.5 | 86.5% ± 6.7 |
 | BOFN + powder reuse | new | 4 | 46.8% ± 12.8 | 60.9% ± 10.2 | 89.8% ± 5.6 |
-| BOFN, full pipeline | old | 4 | 45.4% ± 12.5 | 63.5% ± 17.5 | 80.7% ± 15.4 |
-| BOFN, full pipeline | new | 4 | 42.9% ± 17.2 | 70.0% ± 7.5 | 99.4% ± 0.2 |
-| Standard BO | old | 4 | 28.4% ± 12.7 | 51.7% ± 9.3 | 90.2% ± 4.0 |
+| BOFN, full pipeline | old | 8 | 42.1% ± 10.2 | 66.9% ± 10.8 | 84.8% ± 7.9 |
+| BOFN, full pipeline | new | 8 | 48.4% ± 10.7 | 68.4% ± 8.7 | 92.4% ± 4.4 |
+| Standard BO | old | 8 | 18.1% ± 7.3 | 32.1% ± 8.6 | 79.1% ± 5.5 |
 | Standard BO | new | 4 | 24.2% ± 10.4 | 48.7% ± 5.4 | 57.4% ± 10.0 |
-| Tiered screening | old | 4 | 49.5% ± 8.8 | 60.8% ± 8.0 | 89.5% ± 1.2 |
-| Tiered screening | new | 4 | 48.5% ± 5.8 | 51.9% ± 5.4 | 75.2% ± 7.3 |
+| Tiered screening | old | 8 | 49.7% ± 6.7 | 60.3% ± 5.2 | 86.3% ± 1.5 |
+| Tiered screening | new | 8 | 33.4% ± 6.7 | 45.6% ± 4.6 | 65.5% ± 7.1 |
 | Tiered, no powder reuse | new | 4 | 46.8% ± 7.2 | 51.9% ± 5.4 | 70.6% ± 10.2 |
-| Random | new | 4 | 18.0% ± 13.3 | 30.6% ± 12.0 | 32.8% ± 10.2 |
-| Tiered screening, GP without the 0.25 scale floor | new | 4 | 34.2% ± 10.1 | 53.0% ± 10.2 | 85.1% ± 3.8 |
+| Random | new | 8 | 23.4% ± 9.7 | 29.7% ± 9.1 | 35.3% ± 7.8 |
+| Tiered screening, GP without the 0.25 scale floor | new | 8 | 31.1% ± 5.3 | 54.4% ± 5.3 | 83.1% ± 2.5 |
 | Standard BO, GP without the 0.25 scale floor | new | 4 | 25.4% ± 7.0 | 50.5% ± 12.1 | 73.8% ± 8.7 |
 
 All seeds each arm has (stored arms ran 12 seeds, 8 for BOFN + reuse and any-alloy pKGFN):
@@ -25,7 +25,7 @@ All seeds each arm has (stored arms ran 12 seeds, 8 for BOFN + reuse and any-all
 | Planner | search | seeds | $25k | $50k | $100k |
 |---|---|---|---|---|---|
 | pKGFN (picks the stage) | old | 12 | 26.5% ± 6.4 | 36.2% ± 8.0 | 57.0% ± 6.9 |
-| pKGFN (picks the stage) | new | 4 | 18.3% ± 5.3 | 37.0% ± 13.0 | 61.4% ± 15.3 |
+| pKGFN (picks the stage) | new | 8 | 13.9% ± 4.1 | 40.1% ± 8.8 | 54.0% ± 9.6 |
 | pKGFN, any alloy | old | 8 | 59.4% ± 5.9 | 80.7% ± 2.7 | 90.9% ± 1.9 |
 | BOFN + powder reuse | old | 8 | 46.8% ± 7.3 | 69.0% ± 7.5 | 86.5% ± 6.7 |
 | BOFN + powder reuse | new | 4 | 46.8% ± 12.8 | 60.9% ± 10.2 | 89.8% ± 5.6 |
@@ -44,28 +44,28 @@ Matched seeds only:
 
 | Comparison | n | $25k: mean diff (wins/ties/losses, Wilcoxon p) | $50k: mean diff (wins/ties/losses, Wilcoxon p) | $100k: mean diff (wins/ties/losses, Wilcoxon p) |
 |---|---|---|---|---|
-| pKGFN (picks the stage) (new) − Tiered screening (new) | 4 | -30.2 pts (0/0/4, p = 0.12) | -14.8 pts (1/0/3, p = 0.38) | -13.8 pts (1/0/3, p = 0.38) |
-| pKGFN (picks the stage) (old) − Tiered screening (old) | 4 | -32.6 pts (0/0/4, p = 0.12) | -40.2 pts (0/0/4, p = 0.12) | -36.1 pts (0/0/4, p = 0.12) |
-| pKGFN (picks the stage) (new) − pKGFN (picks the stage) (old) | 4 | +1.4 pts (2/1/1, p = 0.75) | +16.4 pts (2/1/1, p = 0.75) | +8.0 pts (3/0/1, p = 0.38) |
-| Tiered screening (new) − Tiered screening (old) | 4 | -1.0 pts (1/0/3, p = 0.88) | -9.0 pts (1/0/3, p = 0.38) | -14.3 pts (2/0/2, p = 0.62) |
+| pKGFN (picks the stage) (new) − Tiered screening (new) | 8 | -19.4 pts (1/0/7, p = 0.023) | -5.5 pts (3/0/5, p = 0.84) | -11.5 pts (3/0/5, p = 0.38) |
+| pKGFN (picks the stage) (old) − Tiered screening (old) | 8 | -27.1 pts (1/0/7, p = 0.039) | -32.3 pts (1/0/7, p = 0.039) | -34.7 pts (1/0/7, p = 0.016) |
+| pKGFN (picks the stage) (new) − pKGFN (picks the stage) (old) | 8 | -8.7 pts (3/1/4, p = 0.69) | +12.1 pts (5/1/2, p = 0.38) | +2.4 pts (4/0/4, p = 0.74) |
+| Tiered screening (new) − Tiered screening (old) | 8 | -16.3 pts (1/0/7, p = 0.11) | -14.7 pts (1/0/7, p = 0.055) | -20.8 pts (3/0/5, p = 0.11) |
 | BOFN + powder reuse (new) − Tiered screening (new) | 4 | -1.7 pts (2/0/2, p = 1) | +9.0 pts (3/0/1, p = 0.62) | +14.6 pts (3/0/1, p = 0.38) |
-| BOFN, full pipeline (new) − Tiered screening (new) | 4 | -5.6 pts (2/0/2, p = 0.88) | +18.1 pts (3/0/1, p = 0.25) | +24.2 pts (4/0/0, p = 0.12) |
+| BOFN, full pipeline (new) − Tiered screening (new) | 8 | +15.0 pts (6/0/2, p = 0.38) | +22.7 pts (6/0/2, p = 0.039) | +27.0 pts (8/0/0, p = 0.0078) |
 | Standard BO (new) − Tiered screening (new) | 4 | -24.4 pts (1/0/3, p = 0.38) | -3.1 pts (1/0/3, p = 0.62) | -17.8 pts (0/0/4, p = 0.12) |
-| Random (new) − Tiered screening (new) | 4 | -30.5 pts (1/0/3, p = 0.25) | -21.3 pts (1/0/3, p = 0.38) | -42.4 pts (0/0/4, p = 0.12) |
-| Random (new) − Tiered screening (old) | 4 | -31.5 pts (1/0/3, p = 0.38) | -30.2 pts (1/0/3, p = 0.38) | -56.7 pts (0/0/4, p = 0.12) |
-| pKGFN (picks the stage) (new) − Random (new) | 4 | +0.3 pts (2/1/1, p = 1) | +6.4 pts (2/0/2, p = 1) | +28.6 pts (3/0/1, p = 0.38) |
+| Random (new) − Tiered screening (new) | 8 | -9.9 pts (3/0/5, p = 0.38) | -15.9 pts (2/0/6, p = 0.25) | -30.2 pts (1/0/7, p = 0.055) |
+| Random (new) − Tiered screening (old) | 8 | -26.3 pts (2/0/6, p = 0.25) | -30.6 pts (2/0/6, p = 0.078) | -51.1 pts (0/0/8, p = 0.0078) |
+| pKGFN (picks the stage) (new) − Random (new) | 8 | -9.5 pts (3/1/4, p = 0.58) | +10.4 pts (5/0/3, p = 0.55) | +18.8 pts (5/0/3, p = 0.38) |
 
 | Method vs baseline | seeds | level (baseline's $100k mean) | method reaches it at | baseline at | ratio | 90% CI, unpaired (README) | 90% CI, paired | P(ratio ≥ 3), paired | ratio at 55% / 60% / 65% of the optimum |
 |---|---|---|---|---|---|---|---|---|---|
-| pKGFN (picks the stage) (new) vs Tiered screening (new) | 4 | 75.2% | never | $90.25k | never reaches it | 0.00–1.54× | 0.00–0.00× | 0.00 | 0.6× / 0.7× / — |
-| pKGFN (picks the stage) (old) vs Tiered screening (old) | 4 | 89.5% | never | $98.75k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.00 | — / — / — |
-| Tiered screening (new) vs Tiered screening (old) | 4 | 89.5% | never | $98.75k | never reaches it | 0.00–0.00× | 0.00–1.19× | 0.00 | 0.5× / 0.7× / 0.8× |
+| pKGFN (picks the stage) (new) vs Tiered screening (new) | 8 | 65.5% | never | $97.50k | never reaches it | 0.00–1.54× | 0.00–0.92× | 0.00 | — / — / — |
+| pKGFN (picks the stage) (old) vs Tiered screening (old) | 8 | 86.3% | never | $99.25k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.00 | — / — / — |
+| Tiered screening (new) vs Tiered screening (old) | 8 | 86.3% | never | $99.25k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.00 | 0.6× / 0.6× / 0.5× |
 | BOFN + powder reuse (new) vs Tiered screening (new) | 4 | 75.2% | $79.75k | $90.25k | 1.13× | 0.84–2.17× | 0.00–1.43× | 0.00 | 1.4× / 1.6× / 1.1× |
-| BOFN, full pipeline (new) vs Tiered screening (new) | 4 | 75.2% | $50.75k | $90.25k | 1.78× | 1.41–3.06× | 1.64–1.78× | 0.00 | 1.6× / 1.5× / 1.5× |
+| BOFN, full pipeline (new) vs Tiered screening (new) | 8 | 65.5% | $46.50k | $97.50k | 2.10× | 1.34–5.31× | 1.78–2.57× | 0.03 | 1.8× / 2.2× / 2.1× |
 | Standard BO (new) vs Tiered screening (new) | 4 | 75.2% | never | $90.25k | never reaches it | 0.00–0.93× | 0.00–0.00× | 0.00 | 0.6× / — / — |
-| Random (new) vs Tiered screening (new) | 4 | 75.2% | never | $90.25k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.00 | — / — / — |
-| Random (new) vs Tiered screening (old) | 4 | 89.5% | never | $98.75k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.00 | — / — / — |
-| pKGFN (picks the stage) (new) vs Random (new) | 4 | 32.8% | $48.50k | $76.00k | 1.57× | 0.00–5.75× | 0.00–6.08× | 0.12 | base never / base never / — |
+| Random (new) vs Tiered screening (new) | 8 | 65.5% | never | $97.50k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.01 | — / — / — |
+| Random (new) vs Tiered screening (old) | 8 | 86.3% | never | $99.25k | never reaches it | 0.00–0.00× | 0.00–0.00× | 0.00 | — / — / — |
+| pKGFN (picks the stage) (new) vs Random (new) | 8 | 35.3% | $49.75k | $76.00k | 1.53× | 0.00–2.51× | 0.00–2.51× | 0.00 | — / — / — |
 
 Every seed both arms have (full-pipeline BOFN and both screens were also run on seeds beyond 0-3 here, toward the stored 12):
 
