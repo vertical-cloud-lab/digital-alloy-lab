@@ -72,12 +72,14 @@ the part changes made, again with its silkscreen at 12:03 UTC, and again at 12:1
 11:52, 12:04 and 12:21 UTC, with the same result: KiCad
 DRC with parity against its own schematic 0 errors, the netlist rebuilt from its Gerbers 0 shorts and 0 opens,
 JLC's limits clean, the repo's signal models as the candidate's, and finding 11 (the mounting pads) fixed
-(section 11). The silkscreen answers finding 7. It has no order files yet. A dry run of its own export in a
-scratch copy (11:59, 12:05 and 12:23 UTC) shows what they need: its gate refuses until the footprint fit is run
-on its board, and then passes, with the four parts whose numbers changed left "unverified" for want of body
-records. Patch 04 in `fixes/` has the three records; with it the gate checks all 190 rows and passes. (The
-override for the two bare test pads, which the first two commits also lacked, is in round 4's own file since
-12:16 UTC.) What is left for it is JLCDFM and a person's look at the silkscreen.
+(section 11). The silkscreen answers finding 7. **Since 12:34 UTC it has order files of its own**
+([`../../round4/order/`](../../round4/order/), commit `2f9a2604`), written through its order gate. I checked them
+at 12:35 UTC as I checked round 2's (section 11): the BOM and the placement file are byte for byte the two files
+my dry run of its export had produced at 12:23 UTC; the zip is a plot of its board, line for line; the netlist
+rebuilt from the zip alone has no short and no open, two ways; the placement points sit on the paste openings; and
+the BOM and placement file name the same 190 parts. Patch 04, which the dry runs needed, is superseded: round 4
+made the same three body records itself. What is left for it is JLCDFM on its zip and a person's look at the
+silkscreen.
 
 The boards that exist, side by side (12:08 UTC):
 
@@ -86,7 +88,7 @@ The boards that exist, side by side (12:08 UTC):
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
-| Round 4 ([`../../round4/`](../../round4/), from the candidate; board at 11:48 UTC, silkscreen at 12:03 UTC, Q2's part at 12:16 UTC) | None yet | The same, and findings 7 (silkscreen) and 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13 | For its order files, the footprint fit on its board and patch 04 (body records for the three new part numbers; section 11); JLCDFM |
+| Round 4 ([`../../round4/`](../../round4/), from the candidate; board at 11:48 UTC, silkscreen at 12:03 UTC, Q2's part at 12:16 UTC, order files at 12:34 UTC) | [`../../round4/order/`](../../round4/order/), written by its own export through its gate; checked here as round 2's were (section 11) | The same, and findings 7 (silkscreen) and 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13 | JLCDFM on its zip; a person's look at the silkscreen |
 
 Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
@@ -352,10 +354,11 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 - [`fixes/round2b/`](fixes/round2b/): round 2 with the via fixes made, its order zip, the list of moved vias, a
   picture of each one before and after, and the check results. `fixes/make_round2b.sh` builds it from `round2/` (which it only reads),
   `fixes/move_between_pad_vias.py` is the second step's tool, and `fixes/check_round2b.sh` reruns its checks.
-- [`fixes/04-round4-order-gate.patch`](fixes/04-round4-order-gate.patch): for round 4, not for round 2. Body
-  records for round 4's three new part numbers (C75547, C92651, C2859595), against `round4/` as pushed at
-  12:16 UTC (section 11). Its first version, for the two earlier commits, also carried the override for the two
-  bare test pads, which round 4 has since taken in, and a record for C82045, which Q2 no longer uses.
+- [`fixes/04-round4-order-gate.patch`](fixes/04-round4-order-gate.patch): **superseded at 12:34 UTC**, kept for
+  the record. It held body records for round 4's three new part numbers (C75547, C92651, C2859595), against
+  `round4/` as pushed at 12:16 UTC, and the dry runs of section 11 used it. Round 4 has since added the same
+  records itself, so the patch is not needed and no longer applies. Its first version also carried the override
+  for the two bare test pads, which round 4 took in at 12:16 UTC.
 - [`fixes/make_order_files.sh`](fixes/make_order_files.sh): order files for any candidate board, written by the
   repo's own export through its gate in a scratch copy, with patches 01 and 02 and, for a board with moved parts,
   the footprint fit run again. With `RESOLVE=1` it first runs the repo's resolver live, which reads every line's
@@ -453,15 +456,16 @@ clearances as well. What this review can say about these, all verified as stated
   track, pour or drawing changed ([`against_round4_3e457239.json`](out/round4_d8188339/against_round4_3e457239.json)).
   So the checks that depend on copper and silkscreen alone (the signal models, the thermal model, the silkscreen
   measurements, isolation, paste, courtyards) were not run again and stand as recorded for the 12:03 board.
-- **Round 4's order files: a dry run of its own export, 11:59 UTC, again on the board with the silkscreen at
-  12:05 UTC, and again on the 12:16 commit at 12:23 UTC**
+- **Before round 4 had order files (it has them since 12:34 UTC; next bullet): a dry run of its own export,
+  11:59 UTC, again on the board with the silkscreen at 12:05 UTC, and again on the 12:16 commit at 12:23 UTC**
   ([`out/round4_805271fa/order_dry_run/`](out/round4_805271fa/order_dry_run/README.md) for the first,
   [`out/round4_d8188339/order_dry_run/`](out/round4_d8188339/order_dry_run/ORDER-CHECKS.md) for the last; scratch
   copies, nothing in `round4/` changed). On the first two commits its gate refused as pushed for two reasons:
   `cpl_landing` 46, because there is no footprint fit for this board yet, and `paste` 2, because its
   `order-overrides.json` was rev A's and had no entry for the Pico's two bare test pads. The 12:16 commit has that
   entry (patch 02's text), so now it refuses for the missing fit alone, and with the fit run on its board it
-  passes. So round 4 needs the footprint fit before its export writes order files. What the passing run shows:
+  passes. So round 4 needed the footprint fit before its export would write order files; its 12:34 commit ran
+  it. What the passing run shows:
   - The BOM has 85 rows for the same 190 parts. Against the released BOM five rows change and one is added:
     U50's (C2859595), the optocouplers' (C92651), Q1's (Q2 gets a row of its own: BSS138P, C75547, since 12:16;
     BSS138, C82045, before), and R8 and R9 move from the 100 kΩ row to R36's 4.7 kΩ row (C23162). Between the
@@ -497,6 +501,32 @@ clearances as well. What this review can say about these, all verified as stated
   - Stock for the changed numbers, read at 12:25 UTC from JLC's parts library and LCSC: C75547 (BSS138P,215)
     281,459 and 281,440; C92651 (6N137S-TA1-L) 98,145 and 98,185; C2859595 583 and 437; C23162 21.3 million at
     JLC. Since 12:16 UTC `round4/part-checks/` has reads of its own, which I did not check.
+- **Round 4's own order files, pushed at 12:34 UTC (commit `2f9a2604`,
+  [`../../round4/order/`](../../round4/order/)), checked at 12:35 UTC the way round 2's were**
+  ([`out/round4_2f9a2604/SUMMARY.txt`](out/round4_2f9a2604/SUMMARY.txt); the zip unpacked in a scratch folder,
+  nothing in `round4/` changed):
+  - Its gate record says passed: 190 of 190 rows land, 190 of 190 bodies checked, `paste` overridden for the
+    Pico's two bare test pads. The board file is the 12:16 commit's, unchanged.
+  - **The BOM and the placement file are byte for byte the two files of my dry run at 12:23 UTC** (sha256
+    `640b5392…` and `bd2d94d8…`). So what was checked on those holds for these, among it this review's own landing
+    code: the ten changed or moved rows land with pin 1 on pad 1, the other 180 as in round 2.
+  - The zip's 16 members are the 16 files in `order/gerbers/`. Against a fresh plot of the board, each of its 14
+    Gerber, drill and job files has 0 differing lines; the other two are drill maps, which JLC does not need.
+  - **The netlist rebuilt from the zip alone, two ways** (my vector reader, then gerbv bitmaps): 164 nets, 685
+    pins, 0 shorts, 0 opens, against round 4's own netlist.
+  - Placement points against the zip's paste Gerber: 138 of 138 two-pad parts at the middle of their two openings
+    (largest offset 0.0005 mm).
+  - BOM against placement file: 85 rows, 190 designators, none twice, the same 190 as the placement rows; 78 part
+    numbers, none blank. 13 rows share six part numbers, as in the released BOM, so all 85 rows want ticking on
+    the form.
+  - `round4/jlc_bodies.json` now holds the three new records itself, equal to patch 04's apart from the retrieval
+    time. Patch 04 is superseded.
+  - Stock: 75 of its 78 numbers are round 2's, read with no flag at 11:48 UTC; the other three at 12:25 UTC as
+    above.
+  - On the order form the choices are round 2's: tented vias (284 of its 354 are within 0.35 mm of a pad
+    opening), Standard assembly for the Pico 2, the remark that U1's four vias are intended, and D5, D6 and D9 left
+    as placed.
+  - Not done: JLCDFM on its zip. That and a person's look at the silkscreen are what is left.
 - **The 0.30 mm gap between CHASSIS and GND_H at MH2** (the log asks for it to be checked). It is the pours' own
   clearance: the same 0.30 mm on all four layers, and the same at MH1, MH3 and MH4 against logic ground
   (`out/mounting_holes_round2.json`). With the head's ground bled to chassis through 1 MΩ, almost no voltage stands

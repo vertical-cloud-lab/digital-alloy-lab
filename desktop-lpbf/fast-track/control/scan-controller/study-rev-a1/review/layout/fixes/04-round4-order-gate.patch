@@ -1,3 +1,7 @@
+Superseded at 12:34 UTC on 2026-12-25: round 4's commit 2f9a2604 added these three body records to
+round4/jlc_bodies.json itself (the same records, compared), so this patch is no longer needed and no longer
+applies. Kept as the record of what the dry run at 12:23 UTC used. It applied to round4/ at commit d8188339.
+
 --- a/desktop-lpbf/fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json
 +++ b/desktop-lpbf/fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json
 @@ -41,11 +41,13 @@
