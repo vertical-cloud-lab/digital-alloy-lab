@@ -46,6 +46,8 @@ candidates and the stock of all 84 BOM lines.
 | 8 | `kicad/assembly_checks.py`, the order gate | It fails round 2 on `paste`: A1's TP2 and TP3 have no paste. That is intended and right (the Pico 2 data sheet lets unused test points stay unconnected), but `export.py` will refuse to write order files | Verified by running the gate on Linux, where its DRC step also runs (and passes) | Patch 02 adds the override with the count pinned at 2. With patches 01 and 02 on a scratch copy, `export.py check` passes for round 2 ([`out/order_gate_round2_patched/`](out/order_gate_round2_patched/ORDER-CHECKS.md)) |
 | 9 | A1, Raspberry Pi Pico 2 (C41407547); L1 (C83451) | 34 Pico 2 left at JLC (395 on Dec 17), unchanged between 07:57 and 09:13 UTC. L1's part fell 39 % in two days and went from 987 to 970 in those 76 minutes; at that pace it lasts about three days | Verified live, two reads | Order soon. If L1's line shows short at order time, C354635 (CENKER CKCS6045-33uH/M, 29,409 in stock) has the same ratings and the same JLC footprint; the other alternatives are in the stock report |
 | 10 | D5, D9 (red), D6 (yellow) | JLC's library numbers these LEDs anode-first, so its pin-1 dot is at the opposite end from the other nine LEDs. The placement file is right: the cathode lands on the ground pad | Verified twice from JLC's library records | None. If JLC offers to turn them, decline |
+| 11 | The four mounting holes, MH4 above all. Picture: [`img/mounting_holes.png`](img/mounting_holes.png) | Each mounting pad is 6.4 mm across and the ground pour starts 0.3 mm outside it. At MH4 the XY_SYNC track passes 0.33 mm from the pad on the top layer. An M3 pan head (5.6 mm) or a 6 mm washer stays on the pad. A standard 7 mm washer reaches the pour at all four holes and, with 0.2 mm of play, lies over the edge of the XY_SYNC track. If it cuts through the solder mask, at MH4 the scan head's sync line is shorted to the box, and at MH2 the head's ground is tied hard to chassis, past its 1 MΩ and 4.7 nF. **Rev A is the same**, so this holds for the boards already ordered | Geometry verified two ways on both boards: from the board files (`scripts/mounting_holes.py`, `out/mounting_holes_round2.json`) and by KiCad's rule engine with a 0.5 mm rule around the mounting pads (one hit: XY_SYNC at MH4, 0.327 mm). Whether a washer cuts the mask is suspected, not tested | No board change. Fit the board with M3 pan-head screws and no washers, or 6 mm washers (DIN 433); not 7 mm washers and not toothed ones. On a re-spin, keep tracks and pour 1 mm off the mounting pads |
+| 12 | Inner layer In2 (52 places) and the bottom layer (12). Close-up: [`img/sharp_corners.png`](img/sharp_corners.png) | Where a track ended at a via that moved, the track still runs to the old spot and a new piece doubles back to the via. That leaves 67 corners sharper than 90° (the sharpest 9°) against 4 in rev A, and 16 short pieces lying on top of another track. No electrical effect: the wedge can only close up with copper of the same net. Some fabricators' checkers list such corners as acid traps | Verified by script on the board files (`scripts/sharp_corners.py`, `out/sharp_corners.json`). Round 2b has 72: its second step added 5 | None for the order. The mover (PR 650) should cut the track back to meet the via. `fixes/move_between_pad_vias.py --soft-corners` now does that for its own moves. Tried on round 2b in a scratch copy: 66 corners, KiCad DRC 0 / 0 / 0, netlist from the Gerbers 0 shorts and 0 opens. Round 2b as committed was built without the option and is unchanged |
 
 ## 3. Checked and found fine
 
@@ -66,6 +68,7 @@ candidates and the stock of all 84 BOM lines.
 | Decoupling | Distance from every capacitor's ground pad to its ground via | Within 0.45 mm of the pad edge for all but C19 (1.8 mm) and C66 (1.3 mm). The moves added 0.4 to 1.4 mm per pad |
 | Thermal relief | Pad-to-pour connection of every pad | Spokes (0.4 mm, gap 0.3 mm) on every pad, through-hole pins included, except the three that should be solid: U1's and U22's heat pads and the mounting holes |
 | Neck-downs | Narrowest track per net, both boards | Unchanged except +24V, 0.6 → 0.3 mm on a 1.8 mm stub that feeds only R4 (100 kΩ) |
+| Vias per net | Count per net on both boards | No net has fewer vias than in rev A. Seven signal nets have one or two more (ARM, AUX1_RAW, DAC_CS, DAC_MOSI, DAC_SCLK, DWELL_WIN, LASER_PG), from the connections that were made again. Round 2b has round 2's counts |
 | RS-422 pairs to the scan head | Length of both lines of each pair | 22 to 35 mm, mismatch up to 11 mm (rev A up to 10 mm): nothing at 2 MHz |
 | Copper balance | Copper share per layer | Top 81.8 %, In1 89.4 %, In2 79.6 %, bottom 85.3 %; each within 1 % of rev A |
 | Solder mask and paste | Openings against pads, from the Gerbers | Mask openings are pads only (733 front, 102 back), so every via is tented on both sides. Paste apertures 610 → 608 (TP2, TP3) |
@@ -150,6 +153,7 @@ In progress. The attempt and its result will be in [`round3-layout/`](round3-lay
 | Vias beside another net's pad (findings 4 and 5) | My count from the board file, pads taken as their bounding boxes: 28 in rev A, 47 in round 2, 31 in round 2b within 0.20 mm | KiCad's rule engine with the pads' true shapes (a rule of 0.2005 mm between a via and a surface-mount pad of another net): 26, 40 and 29 | Yes in substance. KiCad names the same parts in round 2 (R2, R5, R11, R13, R16, R52, R63, U57 pin 6) and drops the seven resistors in round 2b. The four 0805 capacitors sit at 0.20 mm by their boxes and just over it by their rounded corners |
 | The new U50 number needs no placement change | Helper's reading of JLC's library footprints | The repo's own `assembly_checks.py`, with the new number's library record fetched: 190 of 190 parts land, none turned | Yes |
 | The via fixes leave the circuit as it was (round 2b) | KiCad DRC with schematic parity | The netlist rebuilt from round 2b's order zip, two ways; the zip compared with round 2's picture by picture; the repo's order gate | Yes: 0 shorts, 0 opens, no spot away from a moved via |
+| A track 0.33 mm from MH4's pad (finding 11) | My measurement from the board file | KiCad's rule engine with a 0.5 mm rule between mounting pads and tracks or vias: one hit, XY_SYNC at MH4, 0.327 mm | Yes |
 | LED polarity | Helper's landing script | My own reading of JLC's pad positions and pin names | Yes |
 | J1, J3, J4 hole sizes | Helper's reading of KEFA's drawings | My own reading | Yes |
 | README's round 2 results | | KiCad 0/0/0: same. No via within 0.10 mm of a pad: same (closest 0.102 mm). `paste` fails for two pads: same. One 0.1 mm track end and two slivers: same | Yes. Crosstalk and temperature were not rerun |
@@ -179,7 +183,42 @@ In progress. The attempt and its result will be in [`round3-layout/`](round3-lay
 - [`scripts/`](scripts/): `dump_board.py` (board file to JSON), `compare_boards.py`, `gerber_lib.py`,
   `gerber_netlist.py`, `raster_netlist.py`, `negative_control.py`, `gerber_image_diff.py`, `copper_model.py`,
   `copper_checks.py`, `via_pad_distance.py`, `via_other_net.py`, `vias_between_pads.py`, `layout_review.py`,
-  `rail_path.py`, `test_repair.py`, `rework_room.py`, `closeup.py`, and `check_board.sh` with `check_summary.py`,
-  which run the DRC, the Gerber netlist, the via checks and the comparison on any candidate board.
+  `rail_path.py`, `test_repair.py`, `rework_room.py`, `mounting_holes.py`, `sharp_corners.py`, `closeup.py`, and
+  `check_board.sh` with `check_summary.py`, which run the DRC, the Gerber netlist, the via checks and the comparison
+  on any candidate board. `round3_netlist.py`, `round3_pad_nets.py` and `check_round3.sh` are for section 7.
 - [`out/`](out/): each script's result as JSON. [`img/`](img/): close-ups.
 - Raw vendor records and data sheet PDFs are not in the repository; the reports link them.
+
+## 11. For the round after this one
+
+The round log ([`../../ROUNDS.md`](../../ROUNDS.md), 09:15 UTC) plans a round 4 that starts from round 2b and adds board
+changes. What this review can say about those, all verified as stated:
+
+- **The 0.30 mm gap between CHASSIS and GND_H at MH2** (the log asks for it to be checked). It is the pours' own
+  clearance: the same 0.30 mm on all four layers, and the same at MH1, MH3 and MH4 against logic ground
+  (`out/mounting_holes_round2.json`). With the head's ground bled to chassis through 1 MΩ, almost no voltage stands
+  across it, and IPC-2221B's table 6-1 asks 0.13 mm under solder mask for up to 100 V, so it is enough for the
+  functional isolation the spec describes. It is not a 1 kV gap: the same table asks about 2.3 mm on the outer layers
+  and 1.5 mm inside at 1 kV. The capacitor's 1 kV rating is therefore a part rating and not a board rating, which is
+  fine for a static bleed and a radio-frequency path. A GND_L tie at J3 can use the same clearance.
+- **Where chassis copper is for a tie at J3.** The nearest CHASSIS copper to the LASER domain is R23's pad at
+  (66.1, 88.9), 8.7 mm from LASER copper and on the far side of the 3.5 mm barrier at x = 71.25 to 74.75. The tie has
+  to cross that barrier: a 1206 is too short to span it, so it needs a longer part or a chassis track let into the
+  barrier by a rule change. Not tried here.
+- **6N137S-TA1-L, C92651, for U20 and U21** (the log asks for JLCPCB's assembly library to be checked). It is in the
+  library as an extended part with 98,145 in stock at 09:26 UTC. JLC's footprint for it has the same pad numbers in
+  the same places around the same origin as the current part's (C16496, Everlight 6N137S(TA)), so the placement rows
+  of U20 and U21 stay as they are. JLC draws its pads 0.22 mm nearer the body than the board's; they overlap the
+  board's pads over 1.67 of their 1.78 mm length. Read from JLC's library records for both numbers. Its electrical
+  ratings were not read in this review.
+- **A BSS138 for Q2.** In JLC's library with stock at 09:26 UTC: onsemi BSS138LT1G (C82045, 242,490), Nexperia
+  BSS138P (C75547, 281,465), Diodes BSS138-7-F (C40912, 365,960). All three share one JLC footprint, with pads 1, 2
+  and 3 (gate, source, drain) placed as the current 2N7002's (C8545) are, so the placement row stays. Q1 and Q2
+  share one BOM line today; changing Q2 alone splits it.
+- **The finish.** The best-practices review counts five parts at 0.5 mm pitch; so does this one (U10, U12, U51,
+  U52, U53, with 0.15 mm between pads). Everything else is 0.65 mm or coarser.
+- **Mounting.** Finding 11 costs nothing to fix on a board that is being changed anyway: 1 mm of clear space
+  around each mounting pad.
+- **Checking the result.** `scripts/check_board.sh <board> <work dir> <schematic dir> <netlist>` runs KiCad's DRC with
+  parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, on any board.
+  `scripts/check_round3.sh` shows how to give it a netlist written from `design.py` when the circuit has changed.

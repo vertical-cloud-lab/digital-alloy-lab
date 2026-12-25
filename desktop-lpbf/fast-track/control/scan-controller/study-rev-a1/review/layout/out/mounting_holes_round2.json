@@ -1,0 +1,167 @@
+{
+ "board": "r2.json",
+ "play_mm": 0.2,
+ "hardware_radius_mm": {
+  "M3 pan head, 5.6 mm": 2.8,
+  "small washer, 6 mm": 3.0,
+  "standard washer, 7 mm": 3.5
+ },
+ "holes": [
+  {
+   "ref": "MH1",
+   "pos": [
+    5.0,
+    5.0
+   ],
+   "net": "unconnected-(MH1-Pad1)",
+   "pad_diameter": 6.4,
+   "hole": 3.2,
+   "gap_to_other_copper": {
+    "F.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "In1.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "In2.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "B.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    }
+   },
+   "under_hardware": {
+    "M3 pan head, 5.6 mm": [],
+    "small washer, 6 mm": [],
+    "standard washer, 7 mm": []
+   }
+  },
+  {
+   "ref": "MH2",
+   "pos": [
+    5.0,
+    93.0
+   ],
+   "net": "CHASSIS",
+   "pad_diameter": 6.4,
+   "hole": 3.2,
+   "gap_to_other_copper": {
+    "F.Cu": {
+     "mm": 0.3,
+     "net": "GND_H",
+     "what": "pour"
+    },
+    "In1.Cu": {
+     "mm": 0.3,
+     "net": "GND_H",
+     "what": "pour"
+    },
+    "In2.Cu": {
+     "mm": 0.3,
+     "net": "GND_H",
+     "what": "pour"
+    },
+    "B.Cu": {
+     "mm": 0.3,
+     "net": "GND_H",
+     "what": "pour"
+    }
+   },
+   "under_hardware": {
+    "M3 pan head, 5.6 mm": [],
+    "small washer, 6 mm": [],
+    "standard washer, 7 mm": []
+   }
+  },
+  {
+   "ref": "MH3",
+   "pos": [
+    161.0,
+    93.0
+   ],
+   "net": "CHASSIS_E",
+   "pad_diameter": 6.4,
+   "hole": 3.2,
+   "gap_to_other_copper": {
+    "F.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "In1.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "In2.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "B.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    }
+   },
+   "under_hardware": {
+    "M3 pan head, 5.6 mm": [],
+    "small washer, 6 mm": [],
+    "standard washer, 7 mm": []
+   }
+  },
+  {
+   "ref": "MH4",
+   "pos": [
+    106.0,
+    5.0
+   ],
+   "net": "unconnected-(MH4-Pad1)",
+   "pad_diameter": 6.4,
+   "hole": 3.2,
+   "gap_to_other_copper": {
+    "F.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "In1.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "In2.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    },
+    "B.Cu": {
+     "mm": 0.3,
+     "net": "GND",
+     "what": "pour"
+    }
+   },
+   "under_hardware": {
+    "M3 pan head, 5.6 mm": [],
+    "small washer, 6 mm": [],
+    "standard washer, 7 mm": [
+     {
+      "layer": "F.Cu",
+      "net": "XY_SYNC",
+      "what": "track",
+      "from_hole_center_mm": 3.527,
+      "covered_by_mm": 0.173
+     }
+    ]
+   }
+  }
+ ]
+}

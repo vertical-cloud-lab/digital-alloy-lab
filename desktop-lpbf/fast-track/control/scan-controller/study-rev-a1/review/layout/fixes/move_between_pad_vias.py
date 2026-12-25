@@ -2,6 +2,7 @@
 """Move vias out of the gap between the two pads of a two-pad part (finding 4 of ../REPORT.md).
 
     python3 move_between_pad_vias.py in.kicad_pcb out.kicad_pcb [--other-gap 0.30] [--reach 1.6] [--all-parts]
+                                     [--soft-corners]
 
 Why a second tool: the pcb-design skill's move_vias_off_pads.py keeps a via `--gap` away from pads of its own net,
 but only the copper clearance (0.15 mm on this board) away from another net's pad. A via that leaves a 0603's pad
@@ -14,7 +15,10 @@ nearer than --other-gap to the pad on the other net:
     board's own rules on every layer; a spot whose via or tracks would cut a piece off another net's pour is passed
     over while a spot that doesn't exists;
   - joins the pad to the new spot with one straight top-layer track, and extends every track that ended at the old
-    spot to the new one on its own layer, in its own width;
+    spot to the new one on its own layer, in its own width. With --soft-corners, where that straight piece would
+    leave a corner sharper than 90 degrees, the track is cut back and joined from there (corner 135 or 90 degrees),
+    shortened when the new spot lies on it, or turned toward the new spot from its far end. Round 2b as committed
+    was built without the option;
   - removes the old pad-to-via stub when nothing else used it;
   - refills the pours and writes out.kicad_pcb and out.moves.json. Vias it cannot place stay put and are listed.
 Nothing else on the board is touched. Run the checks on the result (../scripts/check_board.sh).
@@ -35,6 +39,7 @@ ap.add_argument("--other-gap", type=float, default=0.30, help="mm from the via's
 ap.add_argument("--own-gap", type=float, default=0.10, help="mm from the via's ring to pads of its own net")
 ap.add_argument("--reach", type=float, default=1.6, help="mm the via may move")
 ap.add_argument("--all-parts", action="store_true", help="also parts that are not fitted")
+ap.add_argument("--soft-corners", action="store_true", help="cut a track back rather than leave a corner under 90 degrees")
 A = ap.parse_args()
 if A.src.resolve() == A.dst.resolve():
     raise SystemExit("write to a new file, not over the input")
@@ -286,6 +291,54 @@ def add_track(a, b, w, layer, net):
     return t
 
 
+def angle_at(p, a, b):
+    """Angle in degrees at p between the directions to a and to b."""
+    v1, v2 = (a.x - p.x, a.y - p.y), (b.x - p.x, b.y - p.y)
+    n1, n2 = math.hypot(*v1), math.hypot(*v2)
+    if n1 < 1 or n2 < 1:
+        return 180.0
+    return math.degrees(math.acos(max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1]) / (n1 * n2)))))
+
+
+def join_carried(obs, pours, v, t, p0, q, r, net, c0):
+    """Bring a track that ended at the old via spot p0 to the new spot q without leaving a sharp corner."""
+    w, layer = t.GetWidth(), t.GetLayer()
+    at_start = t.GetStart() == p0
+    f = pcbnew.VECTOR2I(t.GetEnd() if at_start else t.GetStart())
+    if angle_at(p0, f, q) >= 89.5:
+        add_track(p0, q, w, layer, net)
+        return "straight piece from the old spot"
+    length = math.hypot(f.x - p0.x, f.y - p0.y)
+    ux, uy = (f.x - p0.x) / length, (f.y - p0.y) / length
+    along = (q.x - p0.x) * ux + (q.y - p0.y) * uy          # foot of q on the track, measured from p0
+    off = abs((q.x - p0.x) * uy - (q.y - p0.y) * ux)       # q's distance from the track's line
+
+    def set_end(pt):
+        (t.SetStart if at_start else t.SetEnd)(pt)
+
+    if off < MM(0.002) and along < length - MM(0.05):      # the new spot lies on the track
+        set_end(q)
+        return "shortened to the new spot"
+    for back, corner in ((off, 135), (off / 2, 117), (0.0, 90)):
+        d = along + back
+        if d > length - MM(0.05):
+            continue
+        m = pcbnew.VECTOR2I(int(round(p0.x + ux * d)), int(round(p0.y + uy * d)))
+        if seg_ok(obs, v, m, q, w, layer, net, c0) and not cuts_a_pour(pours, q, r, net, [(layer, m, q, w)]):
+            set_end(m)
+            add_track(m, q, w, layer, net)
+            return "cut back %.2f mm and joined, corner %d degrees" % (mm(d), corner)
+    # too short to cut back: turn the whole segment toward the new spot, if that leaves no sharp corner at its far end
+    others = [u for u in board.GetTracks() if not is_via(u) and u.m_Uuid.AsString() != t.m_Uuid.AsString()
+              and u.GetLayer() == layer and u.GetNetCode() == net and f in (u.GetStart(), u.GetEnd())]
+    if (all(angle_at(f, u.GetEnd() if u.GetStart() == f else u.GetStart(), q) >= 89.5 for u in others)
+            and seg_ok(obs, v, f, q, w, layer, net, c0) and not cuts_a_pour(pours, q, r, net, [(layer, f, q, w)])):
+        set_end(q)
+        return "turned toward the new spot from its far end"
+    add_track(p0, q, w, layer, net)
+    return "straight piece from the old spot, corner %.0f degrees" % angle_at(p0, f, q)
+
+
 def main():
     moves, stuck = [], []
     pours = pour_pieces()
@@ -343,14 +396,17 @@ def main():
             board.Remove(t)
         v.SetPosition(q)
         add_track(pc, q, w_ok, pcbnew.F_Cu, net)
-        for t in carry:
-            add_track(p0, q, t.GetWidth(), t.GetLayer(), net)
+        if A.soft_corners:
+            how = [join_carried(obs, pours, v, t, p0, q, r, net, c0) for t in carry]
+        else:
+            how = ["straight piece from the old spot" for t in carry if add_track(p0, q, t.GetWidth(), t.GetLayer(), net)]
         moves.append(dict(part=fp.GetReference(), value=fp.GetValue(), pad=name, net=v.GetNetname(),
                           other_pad=f"{fp.GetReference()}.{oth.GetNumber()}", other_net=oth.GetNetname(),
                           was=[mm(p0.x), mm(p0.y)], now=[mm(q.x), mm(q.y)], moved_mm=round(d_old, 2),
                           ring_to_other_pad_was=before, ring_to_other_pad_now=after,
                           stub_width_mm=mm(w_ok), old_stub_segments_removed=len(chain or []), cuts_a_pour=cut,
-                          tracks_extended=[dict(layer=board.GetLayerName(t.GetLayer()), width_mm=mm(t.GetWidth())) for t in carry]))
+                          tracks_extended=[dict(layer=board.GetLayerName(t.GetLayer()), width_mm=mm(t.GetWidth()), how=h)
+                                           for t, h in zip(carry, how)]))
         print(f"  moved {name} {v.GetNetname()} by {d_old:.2f} mm: ring to {fp.GetReference()}.{oth.GetNumber()} "
               f"({oth.GetNetname()}) {before:.2f} -> {after:.2f} mm" + (" (cuts a piece off a pour)" if cut else ""), flush=True)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
