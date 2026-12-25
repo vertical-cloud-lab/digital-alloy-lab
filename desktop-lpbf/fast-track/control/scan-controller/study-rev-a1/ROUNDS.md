@@ -131,7 +131,7 @@ On the bench, on the first round 4 board, with the laser disconnected:
 - The gate review's two bring-up checks for the bridges the fault list scores too kindly, the start-of-day measurement of T_max and the host timeout, and the dwell timer under a build's train of gates (whole-machine review, B4).
 - Measure the laser's modulation input before J3 is plugged in (whole-machine review, S6). C79's footprint can take a divider resistor if it is a 5 V input.
 
-For the order: JLCDFM was run at 15:05 UTC on the zip before the paste change (above). A person should look at the silkscreen once, and at D3, C5 and C1 in JLCPCB's preview. If JLCPCB offers to turn D5, D6 or D9, decline (layout finding 10).
+For the order: JLCDFM was run at 15:05 UTC on the zip before the paste change (above). A person should look at the silkscreen once ([`round4/out/silkscreen_top.png`](round4/out/silkscreen_top.png) draws the top side as JLCPCB would print it), and at D3, C5 and C1 in JLCPCB's preview. If JLCPCB offers to turn D5, D6 or D9, decline (layout finding 10).
 
 ## Open findings (updated 15:40 UTC, Dec 25)
 

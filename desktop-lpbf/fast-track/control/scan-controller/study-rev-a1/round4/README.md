@@ -15,7 +15,8 @@ board together. Rev A's `kicad/` and `production/`, and `round2/` and `round3/`,
 |---|---|
 | `design.py` | The circuit: every part, its pins' nets, value and LCSC number. `ROUND4_CHANGES` at its end lists what differs from rev A. `RESET_INPUT` is the switch for item 6 (off; see below) |
 | `gen_sch.py`, `*.kicad_sch`, `check_netlist.py` | The KiCad schematic written from `design.py`, and the check that its netlist equals `design.py` |
-| `layout/build_round4.py` | Builds `scan-controller.kicad_pcb` from the start board: new values and part numbers, C79 and its two connections, XY_SYNC's new path and the pour cut-outs at the mounting pads, then the silkscreen (`layout/silk.py`). `layout/build_log.json` is its record |
+| `layout/build_round4.py` | Builds `scan-controller.kicad_pcb` from the start board: new values and part numbers, C79 and its two connections, XY_SYNC's new path and the pour cut-outs at the mounting pads, no paste on the pads of the parts not fitted (adversarial pass 2), then the silkscreen (`layout/silk.py`). `layout/build_log.json` is its record |
+| `layout/silk_picture.py` | Draws `out/silkscreen_top.png`: the top side as JLCPCB would print it (silkscreen clipped at the mask openings, gold pads, outline), for a person's look before the order |
 | `layout/reset_input.py`, `layout/placement_rules.py` | Only used with `RESET_INPUT = True`: the item 6 parts and tracks, and the placement rule file for that board |
 | `scan-controller.kicad_pcb`, `.kicad_pro`, `.kicad_dru`, `lib/` | The board and its project |
 | `make_order.sh`, `export.py`, `order_form.py`, `assembly_checks.py`, `jlc_footprint_check.py`, `check_cpl_*.py`, `order-overrides.json`, `jlc_bodies.json` | The order files and their gate: footprint fit against JLCPCB's library, body collisions, the Gerbers, BOM and placement file, checksums, live stock, the order-form notes |
@@ -24,7 +25,7 @@ board together. Rev A's `kicad/` and `production/`, and `round2/` and `round3/`,
 | `checks/` | One script that runs every board check on any of the boards, the results for rev A, round 2, round 4 and the item 6 variant, and `TABLE.md` |
 | `circuit-checks/` | The gate, power-up and solder-fault simulations rerun on round 4's circuit beside rev A, and the item 6 variant's |
 | `adversarial/` | Each adversarial pass's report, what was done about every finding, and its scripts |
-| `out/` | ERC report, netlist, schematic PDF, and the footprint-fit and assembly-check records |
+| `out/` | ERC report, netlist, schematic PDF, the footprint-fit and assembly-check records, and `silkscreen_top.png` |
 
 ## Rebuild
 
@@ -39,8 +40,10 @@ cd .. && bash round4/checks/run_checks.sh round4 round4/scan-controller.kicad_pc
 /usr/bin/python3 round4/checks/make_table.py
 ```
 
-The build is repeatable: a rebuild from these scripts at 13:46 UTC gave the committed board item for item (2,474
-parts with their pads and nets, texts, tracks, vias and zones compared). The file's hash still differs between two
+The build is repeatable: a rebuild from these scripts at 13:46 UTC gave the board of that time item for item (2,474
+parts with their pads and nets, texts, tracks, vias and zones compared), and one at 15:21 UTC, after pass 2's paste
+change, gave the committed board item for item (227 parts with their pads, paste and nets; 1,718 track segments,
+354 vias, 16 zones, 15 rule areas and the drawings, compared as sets). The file's hash still differs between two
 builds, because KiCad writes new item identifiers and time stamps; so do the Gerbers' date lines.
 
 ## Item 6 (not kept)
@@ -56,6 +59,7 @@ the button held or stuck closed, a dip of the field 24 V sets the permit latch a
 
 - Everything here is simulated, modeled, calculated, read from a data sheet or measured on the board files.
   Nothing was measured on a board.
-- JLCDFM was not run on the zip (it needs a sign-in). Stock is a snapshot; JLCPCB reserves parts only when an
-  order is paid.
+- JLCDFM was run once, at 15:05 UTC (by Sterling; checks only), on the zip before pass 2's paste change. The zip
+  now differs from that one only in the paste layer (`../ROUNDS.md`, "Order files"). Stock is a snapshot; JLCPCB
+  reserves parts only when an order is paid.
 - The bench checks that only a board can answer are listed in `../ROUNDS.md`.
