@@ -109,6 +109,10 @@ def fp(p: float) -> str:
     return "< 0.001" if p < 0.001 else (f"{p:.3f}" if p < 0.1 else f"{p:.2f}")
 
 
+def peq(p: float) -> str:
+    return "p < 0.001" if p < 0.001 else f"p = {fp(p)}"
+
+
 def ratio(d: float) -> str:
     """A log10 difference as a factor, said the way the audit says it."""
     return f"{10 ** abs(d):.1f}x {'behind' if d > 0 else 'ahead'}"
@@ -184,6 +188,7 @@ def section_a(L: list) -> None:
     ck = np.array([[c["cost"] for c in P["(a)"][s]["checkpoints"] if c["cost_target"] == 2240][0] for s in seeds])
     fin = np.array([R[s]["history"][-1]["cost"] for s in seeds])
     gm = Counter(P["(a)"][s]["grid_match"] for s in seeds)
+    n3 = np.array([[c["n_per_node"][3] for c in P["(a)"][s]["checkpoints"] if c["cost_target"] == 2240][0] for s in seeds]) - 8
     L += ["### A1. Same seeds, starting state and budget", "",
           f"- {len(seeds)} seeds in every arm. The step-0 record (cost 560, the recommendation of the shared initial fit, "
           f"f* = {f_star:.4f}) is identical in the two families on {same0} of {len(seeds)} seeds, so the design and the "
@@ -193,7 +198,8 @@ def section_a(L: list) -> None:
           f"seeds. Its runs end at {fin.min()} to {fin.max()} ({int((fin > 2240).sum())} of {len(seeds)} past the budget; "
           "the state past it is not scored). pKGFN is scored up to 35 short, 2% of the 1,680 spent after the design.",
           f"- `pkgfn_rec` reproduces the run's own grid recommendation at 7 of 7 checkpoints on {gm.get(7, 0)} of "
-          f"{len(seeds)} seeds.", ""]
+          f"{len(seeds)} seeds. Final-node evaluations pKGFN (a) completed after the design, at the scored state: "
+          f"{n3.min()} to {n3.max()}, median {np.median(n3):.0f} (quoted: a median of 15); EIFN completed 24.", ""]
 
     # A2. the end of the budget
     pk = rec_at(P["(a)"], 2240)
@@ -220,7 +226,7 @@ def section_a(L: list) -> None:
           f"2 smallest {ds[2:-2].mean():+.2f} ({10 ** ds[2:-2].mean():.1f}x), without 5 and 5 {ds[5:-5].mean():+.2f} "
           f"({10 ** ds[5:-5].mean():.1f}x), without the 5 largest {ds[:-5].mean():+.2f} ({10 ** ds[:-5].mean():.1f}x). "
           f"Ratio of median regrets {np.median(pk) / np.median(e):.0f}x ({np.median(pk):.2e} against {np.median(e):.2e}). "
-          f"The eight seeds where pKGFN is better pull the mean down: d from {ds[0]:+.2f} to {ds[-1]:+.2f}.",
+          f"The {c['a_better']} seeds where pKGFN is better pull the mean down: d runs from {ds[0]:+.2f} to {ds[-1]:+.2f}.",
           f"- **The arithmetic mean goes the other way.** Mean regret {pk.mean():.2e} (pKGFN) against {e.mean():.2e} (EIFN): "
           f"pKGFN's largest final regret is {pk.max():.2e}, EIFN's is {e.max():.2e}. Seeds ending above 1e-3: "
           f"{int((pk > 1e-3).sum())} (pKGFN), {int((e > 1e-3).sum())} (EIFN); EIFN ends above pKGFN's corner-point regret "
@@ -315,6 +321,9 @@ def section_a(L: list) -> None:
             if abs((f_star - ys.max()) - h[-1]["regret_best_observed"]) < 1e-12:
                 bx.append(h[1 + int(ys.argmax())]["X"][0])
         bx = np.array(bx)
+        bx_fixed = bx.copy()
+        bx_fixed[:, 3] = opt[3]
+        e_fixed = f_star - f(bx_fixed)
         L += ["### A6. The true function (the one section that imports the problem)", "",
               f"- **Manu is noiseless here.** The largest |true final node - recorded `y_final`| over EIFN (a)'s "
               f"{len(ye)} evaluations is {noise:.1e}, so the best evaluated value is a number the experimenter has. "
@@ -329,7 +338,9 @@ def section_a(L: list) -> None:
               f"2240 is {geo(eifn_at(E['(a)'], 2240)):.2e}.",
               f"- EIFN (a)'s best evaluated point is one of its 24 chosen points on {len(bx)} of 48 seeds; its x4 is "
               f"{bx[:, 3].min():.3f} to {bx[:, 3].max():.3f} (median {np.median(bx[:, 3]):.3f}), on the bound on "
-              f"{int((bx[:, 3] <= -1 + 1e-9).sum())}.", ""]
+              f"{int((bx[:, 3] <= -1 + 1e-9).sum())}. With only its x4 moved to the optimum's, its regret is "
+              f"{geo(np.maximum(e_fixed, 0)):.2e} (median {np.median(e_fixed):.1e}): in x1, x2 and x3 pKGFN's recommendation "
+              "is the closer of the two.", ""]
     except Exception as exc:  # the rest of the file does not need the problem
         L += ["### A6. The true function", "", f"Skipped: importing the problem failed ({type(exc).__name__}: {exc}).", ""]
 
@@ -395,13 +406,16 @@ def section_b(L: list) -> None:
           "| sd of a new point's noisy objective minus its true objective | "
           + " | ".join(f"{(arr(k, 'y_final', slice(1, None), first=True) - yt[k]).std():.3f}" for k in arms) + " |", ""]
     d1, m1 = bf["(d)"][:, 0] - bf["(a)"][:, 0], bf["MAP"][:, 0] - bf["(a)"][:, 0]
-    L += [f"Step 1 uses the shared starting data in every arm ({int(np.allclose(reg['(a)'][:, 0], reg['(d)'][:, 0]) and np.allclose(reg['(a)'][:, 0], reg['MAP'][:, 0]))} "
-          f"= the best true values agree): (d)'s `best_f` minus (a)'s is {d1.mean():+.4f} [{boot_ci(d1)[0]:+.4f}, "
+    h = group_diff(infl["(a)"][:, 0], np.arange(len(seeds)) < 24)
+    shared = sum(reg["(a)"][i, 0] == reg["(d)"][i, 0] == reg["MAP"][i, 0] for i in range(len(seeds)))
+    L += [f"Step 1 uses the shared starting data in every arm (the best true evaluated value before it is the same in the "
+          f"three arms on {shared} of {len(seeds)} seeds): (d)'s `best_f` minus (a)'s is {d1.mean():+.4f} [{boot_ci(d1)[0]:+.4f}, "
           f"{boot_ci(d1)[1]:+.4f}] over the 48 seeds ({d1[:24].mean():+.4f} on seeds 0-23; quoted \"0.0015 to 0.003\"), "
           f"and MAP's minus (a)'s is {m1.mean():+.4f}. Step-1 `best_f` minus the best true evaluated value, seeds 0-23 "
           "against seeds 24-47: "
           + "; ".join(f"{k} {infl[k][:24, 0].mean():+.4f} against {infl[k][24:, 0].mean():+.4f}" for k in arms)
-          + " (the finding's first table row uses 24 starting states).", ""]
+          + f" (the finding's first table row uses 24 starting states; for (a) the difference between the halves is "
+          f"{h['obs']:+.4f} [{h['lo']:+.4f}, {h['hi']:+.4f}], permutation {peq(h['p'])}).", ""]
 
     # B3. the disproof attempt
     L += ["### B3. The split that \"tried to disprove that it matters\"", "",
@@ -462,17 +476,19 @@ def final(runs: dict[int, dict]) -> np.ndarray:
 
 def without_largest(d: np.ndarray, k: int = 3) -> str:
     t = np.sort(d)[:-k]
-    return f"{t.mean():+.2f}, p = {fp(flip_p(t))}"
+    return f"{t.mean():+.2f}, {peq(flip_p(t))}"
 
 
 def section_c(L: list) -> None:
     L += ["## C. Smaller points", "", "### C1. Fragile rows in issue 343", ""]
     a, m = load_dir(HD8 / "eifn" / "q1", "pending"), load_dir(HD8 / "eifn" / "q1", "pending_map")
     c = paired(final(m), final(a))
-    L += [f"- **20-input Manu, EIFN, MAP minus (a)** ({c['n']} seeds): {fmt(c)}, {c['x']:.1f}x, p = {fp(c['p'])}; largest "
-          f"difference {c['dv'].max():+.2f}; MAP worse on {c['b_better']} of {c['n']}; median {c['med']:+.2f}; without the "
-          f"three largest differences {without_largest(c['dv'])}. Quoted: +0.90 [+0.28, +1.54], one seed at +5.18, 16 of "
-          "24, p = 0.08."]
+    raw = np.log10(final(m)) - np.log10(final(a))
+    L += [f"- **20-input Manu, EIFN, MAP minus (a)** ({c['n']} seeds): {fmt(c)}, {c['x']:.1f}x, {peq(c['p'])}; largest "
+          f"difference {c['dv'].max():+.2f} with the 1e-6 floor and {raw.max():+.2f} without it (seed "
+          f"{int(raw.argmax())}: (a) ends at {final(a)[int(raw.argmax())]:.2e}, under the floor); MAP worse on "
+          f"{c['b_better']} of {c['n']}; median {c['med']:+.2f}; without the three largest differences "
+          f"{without_largest(c['dv'])}. Quoted: +0.90 [+0.28, +1.54], one seed at +5.18, 16 of 24, p = 0.08."]
     a, m = load_dir(HD8 / "pkgfn_rec" / "q1", "pending"), load_dir(HD8 / "pkgfn_rec" / "q1", "pending_map")
     c = paired(rec_at(m, 2240), rec_at(a, 2240))
     L += [f"- **20-input Manu, pKGFN, MAP minus (a)** ({c['n']} seeds): {fmt(c)}, {c['x']:.1f}x; MAP worse on "
@@ -481,11 +497,11 @@ def section_c(L: list) -> None:
         p_, f_ = (load_dir(FOLLOW / "b_qlarge" / "eifn" / f"q{q}", n) for n in ("pending_local", "fantasy_local"))
         c = paired(final(p_), final(f_))
         L += [f"- **Item B, q = {q}, MC pending points minus fantasy models** ({c['n']} seeds): {fmt(c)}, {c['x']:.1f}x, "
-              f"p = {fp(c['p'])}; fantasy better on {c['b_better']} of {c['n']}; median {c['med']:+.2f}; without the three "
+              f"{peq(c['p'])}; fantasy better on {c['b_better']} of {c['n']}; median {c['med']:+.2f}; without the three "
               f"largest differences {without_largest(c['dv'])}. Quoted: {quoted}."]
     p_, f_ = (load_dir(STEP3 / "pkgfn_rec" / "q4", n) for n in ("pending", "fantasy"))
     c = paired(rec_at(p_, 2240), rec_at(f_, 2240))
-    L += [f"- **Manu, pKGFN, q = 4, MC pending points minus fantasy models** ({c['n']} seeds): {fmt(c)}, p = {fp(c['p'])}; "
+    L += [f"- **Manu, pKGFN, q = 4, MC pending points minus fantasy models** ({c['n']} seeds): {fmt(c)}, {peq(c['p'])}; "
           f"median {c['med']:+.3f}; pending better on {c['a_better']}, fantasy on {c['b_better']}, "
           f"{int((np.abs(c['dv']) < 0.01).sum())} seeds within 0.01. Quoted: -0.12, median 0.00.", ""]
 
@@ -495,10 +511,10 @@ def section_c(L: list) -> None:
         a, d = (load_dir(FOLLOW / f"d_m{M}" / "eifn" / "q1", n) for n in ("pending", "pending_point"))
         c = paired(final(a), final(d))
         dd[M] = c["dv"]
-        L.append(f"- M = {M} ({c['n']} seeds): {fmt(c)}, p = {fp(c['p'])}; (a) better on {c['a_better']}, (d) on {c['b_better']}.")
+        L.append(f"- M = {M} ({c['n']} seeds): {fmt(c)}, {peq(c['p'])}; (a) better on {c['a_better']}, (d) on {c['b_better']}.")
     avg = (dd[32] + dd[64]) / 2
-    L += [f"- The two averaged per seed: {avg.mean():+.2f} [{boot_ci(avg)[0]:+.2f}, {boot_ci(avg)[1]:+.2f}], p = "
-          f"{fp(flip_p(avg))}; correlation of the two differences across seeds {np.corrcoef(dd[32], dd[64])[0, 1]:+.2f}.",
+    L += [f"- The two averaged per seed: {avg.mean():+.2f} [{boot_ci(avg)[0]:+.2f}, {boot_ci(avg)[1]:+.2f}], "
+          f"{peq(flip_p(avg))}; correlation of the two differences across seeds {np.corrcoef(dd[32], dd[64])[0, 1]:+.2f}.",
           "- Quoted: -0.20 (p = 0.21), -0.22 (p = 0.075), -0.21 (p = 0.035).", ""]
 
     L += ["### C3. Item E's \"default starts\" arm: `sample_around_best` minus default starts", "",
@@ -521,13 +537,14 @@ def section_c(L: list) -> None:
     L += ["### C5. Budget reading on Manu", "",
           "Cost of the state `pkgfn_rec` scores at the 2240 checkpoint, every pKGFN arm:", "",
           "| folder | q | arm | runs | smallest | median | largest | exactly 2240 |", "|---|---|---|---|---|---|---|---|"]
-    lo_all, n_all = 2240, 0
+    lo, n_all = {"q up to 8": 2240, "q = 12 and 24": 2240}, 0
     for root in (STEP3, HD8):
         for qd in sorted((root / "pkgfn_rec").glob("q*"), key=lambda p: int(p.name[1:])):
             for name in sorted({re.sub(r"_seed\d+\.json$", "", f.name) for f in qd.glob("*_seed*.json")}):
                 runs = load_dir(qd, name)
                 ck = np.array([[c["cost"] for c in r["checkpoints"] if c["cost_target"] == 2240][0] for r in runs.values()])
-                lo_all, n_all = min(lo_all, int(ck.min())), n_all + len(ck)
+                grp = "q up to 8" if int(qd.name[1:]) <= 8 else "q = 12 and 24"
+                lo[grp], n_all = min(lo[grp], int(ck.min())), n_all + len(ck)
                 L.append(f"| {root.name} | {qd.name[1:]} | {name} | {len(ck)} | {ck.min()} | {np.median(ck):.0f} | {ck.max()} | "
                          f"{int((ck == 2240).sum())} |")
     n_e, n_e2240 = 0, 0
@@ -535,8 +552,9 @@ def section_c(L: list) -> None:
         for f in (root / "eifn").glob("q*/*_seed*.json"):
             n_e += 1
             n_e2240 += jload(f)["history"][-1]["cost"] == 2240
-    L += ["", f"Over all {n_all} scored pKGFN runs the smallest is {lo_all} (quoted: between 2010 and 2240). EIFN: {n_e2240} of "
-          f"{n_e} run files in the two folders end at exactly 2240.", ""]
+    L += ["", f"Over the {n_all} scored pKGFN runs the smallest scored cost is {lo['q up to 8']} for q up to 8 (quoted: between "
+          f"2010 and 2240) and {lo['q = 12 and 24']} for q = 12 and 24, whose batches are large against what is left of the "
+          f"budget. EIFN: {n_e2240} of {n_e} run files in the two folders end at exactly 2240.", ""]
 
     L += ["### C6. pKGFN's loop on the LPBF network starts a step whenever any budget is left", ""]
     long_ = load_dir(PKL / "pk_lpbf" / "pkgfn" / "q1", "pending_long")

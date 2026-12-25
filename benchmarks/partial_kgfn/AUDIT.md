@@ -40,8 +40,10 @@ and item E's bold q = 2 result (decided by the 1e-6 floor). **Open, and able to 
 headline of issue 464 either way:** the EIFN baseline re-atomizes a powder at every evaluation
 that this problem does not need (a counterfactual from the committed runs puts the lead at 1.4
 times instead of 1.7), its acquisition search often stops short of the maximum, both arms
-recommend on the wrong side of the keyholing limit (PENDING_VERDICT_REC), and on the repo's other
-problem, Manu, the same pKGFN ends 12 times behind EIFN at equal cost.
+recommend on the wrong side of the keyholing limit (PENDING_VERDICT_REC). On the repo's other
+problem, Manu, the text never compares the two: pKGFN is 8 to 37 times ahead for the first half
+of the budget and 12 times behind at its end, where its recommendation stays 0.045 short in one
+input (finding 8).
 
 | headline | where | verdict |
 |---|---|---|
@@ -53,7 +55,7 @@ problem, Manu, the same pKGFN ends 12 times behind EIFN at equal cost.
 | Condition fantasy models exactly; they lead at q = 12 and 24 | recommendation 6, `s3_large` | Stands. q = 12 is the weaker of the two (27 of 48 seeds). |
 | One Sobol sequence for all nodes | recommendation 7 | Stands (index correlation 0.64 against 0.02). |
 | Greedy batches are fine | recommendation 8 | Recomputes. Not re-run. |
-| Partial evaluations beat full ones at equal cost at every budget | recommendation 9, PR 468, `s4_lead16`, `s6_partial` | From about 12 on, yes. Before 8, only on the refined score; by C's rule EIFN leads at 1 to 5 (finding 5). Part of the lead may be the price of powders EIFN re-buys (finding 7); on Manu pKGFN is 12x behind (finding 8). |
+| Partial evaluations beat full ones at equal cost at every budget | recommendation 9, PR 468, `s4_lead16`, `s6_partial` | From about 12 on, yes. Before 8, only on the refined score; by C's rule EIFN leads at 1 to 5 (finding 5). Part of the lead may be the price of powders EIFN re-buys (finding 7); on Manu pKGFN is far ahead for the first half of the budget and 12x behind at its end (finding 8). |
 | 1.9x at 16, still 1.5x at 24 | recommendation 9, PR 468, `s4_lead24` | 16 stands. At 24: 1.3x to 1.5x by EIFN arm (finding 6). |
 | ...but not through staged screening; a multi-step or budget-aware rule would be needed | recommendation 9, PR 468, `s5_why`, `s6_open` | Does not follow: nothing on this problem rewards screening (finding 1). |
 | The gain comes from single tracks and pads on the design powders | recommendation 9 | Stands, and is simpler than it reads: 4.3 times the melt-pool measurements, half the scatter around one limit (finding 2). |
@@ -478,7 +480,7 @@ made and optimizes only the process inputs, charged 750 (about an hour a seed, l
 `sample_around_best` arm). Until then, say that the baseline atomizes a new powder at every
 evaluation.
 
-### 8. On Manu, PR 381's pKGFN ends 12 times behind EIFN at equal cost, and no sentence compares them (confirmed; the cause is unverified)
+### 8. On Manu, no sentence compares pKGFN with EIFN: pKGFN is 8 to 37 times ahead for the first half of the budget and 12 times behind at its end (confirmed; the cause of the plateau is unverified)
 
 **Where.** `MCMC_DIMENSION.md:324` (EIFN on Manu, q = 1: 2.85e-05) and `:506-511` (pKGFN on Manu,
 q = 1: 3.57e-04). One table has the two in adjacent columns (`MCMC_DIMENSION.md:554-556`,
@@ -487,39 +489,86 @@ pKGFN: `mcmc_batch.py:361-375` (`node_candidates`), `:465-466`, `:494-527` (`run
 the defaults at `:820-821` (`--n-cand 16`, `--grid 64`).
 
 **Evidence** ([`audit/manu_pkgfn_vs_eifn_output.md`](audit/manu_pkgfn_vs_eifn_output.md);
-`test_audit.py::test_manu_pkgfn_ends_behind_eifn_at_equal_cost`). Same 48 seeds, same 8 starting
-evaluations, cost 2240, final regret:
+by cost, [`audit/recheck_other_output.md`](audit/recheck_other_output.md) section A, an
+independent recheck in the second session whose by-cost numbers were then recomputed a third
+time; `test_audit.py::test_manu_pkgfn_ends_behind_eifn_at_equal_cost` and
+`::test_manu_pkgfn_is_ahead_of_eifn_for_the_first_half_of_the_budget`). Same 48 seeds and the
+same 8 starting evaluations (the step-0 record is identical in the two families on 48 of 48
+seeds). Final regret at cost 2240:
 
 | | geometric mean | pKGFN minus EIFN, d | seeds pKGFN better |
 |---|---|---|---|
 | pKGFN (a), refined recommendation | 3.57e-4 | | |
 | EIFN (a), default starts, best evaluated point | 2.85e-5 | +1.10 [+0.84, +1.34], 12.5x | 8 of 48 |
-| EIFN (a), local starts | 2.97e-5 | +1.08 [+0.72, +1.40], 12.0x | 9 of 48 |
+| EIFN (a), default starts, its own recommendation | 3.19e-5 | +1.05 [+0.79, +1.29], 11.2x | 8 of 48 |
+| EIFN (a), local starts, best evaluated point | 2.97e-5 | +1.08 [+0.72, +1.40], 12.0x | 9 of 48 |
 
 The problem is noiseless, so EIFN's best evaluated point is a score it could act on. pKGFN's
 best *evaluated* final-node value is far worse than its recommendation (5.5e-2; it completes a
 median of 15 final-node evaluations), so the refined recommendation is the score that favors it.
-Scoring EIFN by its own model's recommendation instead (second session, to rule out that the
-gap is the score) leaves it: EIFN ends at 3.19e-5, and pKGFN minus EIFN is +1.05 [+0.79, +1.29],
-11.2x, pKGFN better on 8 of 48. No regret in this comparison is under the 1e-6 floor.
+The gap is not a few seeds (median d +1.33). One regret in the local-starts row is under the
+1e-6 floor (7.9e-7); none in the others.
 
-**Why the cause is unverified.** Manu's pKGFN has the known candidate-search gap in a cruder form
-than the LPBF version: 16 candidates per node, Sobol points for the two root nodes and observed
-parent values for the others, a 64-point Sobol inner set, no candidates near the recommendation
-and no gradient step. Its arms end within a factor of 2 of the regret of a corner point
-(5.14e-4, as `MCMC_DIMENSION.md:514-515` says). Whether a working search would close the 12x was
-not run.
+The first session stopped there and reported "12 times behind at equal cost". That is true of
+the end of the budget and of nothing before it. The same comparison at each of pKGFN's
+checkpoints, (a) on both sides, EIFN by its best evaluated point:
+
+| cost | pKGFN (a) | EIFN (a) | d | | seeds pKGFN better |
+|---|---|---|---|---|---|
+| 840 | 1.86e-3 | 6.82e-2 | -1.56 [-1.81, -1.32] | pKGFN 36.6x ahead | 45 of 48 |
+| 1120 | 5.12e-4 | 1.45e-2 | -1.45 [-1.69, -1.21] | 28.4x ahead | 46 of 48 |
+| 1400 | 4.34e-4 | 3.64e-3 | -0.92 [-1.20, -0.65] | 8.4x ahead | 40 of 48 |
+| 1680 | 4.07e-4 | 5.35e-4 | -0.12 [-0.40, +0.16] | level | 26 of 48 |
+| 1960 | 3.64e-4 | 1.04e-4 | +0.54 [+0.27, +0.81] | 3.5x behind | 14 of 48 |
+| 2240 | 3.57e-4 | 2.85e-5 | +1.10 [+0.84, +1.34] | 12.5x behind | 8 of 48 |
+
+With (d) on both sides the two cross at the same place (26x, 19x and 5.0x ahead up to 1400;
+1.3x, 6.3x and 13.3x behind from 1680). With MAP on both sides pKGFN is level at 840 and behind
+from 1120 on (21.8x at 2240). On the 20-input Manu (24 seeds) pKGFN (a) is ahead at every
+checkpoint (24x, 67x, 39x, 24x and 8.9x) and still 1.9x ahead at 2240, with an interval that
+includes 0 (-0.29 [-0.77, +0.17]); (d) the same (1.6x at 2240); MAP 1.1x to 2.8x behind and
+level at 2240.
+
+pKGFN's curve is a plateau, 5.1e-4 at cost 1120 and 3.6e-4 at 2240, and the plateau is one
+input. All 48 final recommendations of pKGFN (a) have x3 on its upper bound, where the optimum
+is, and x4 between -1 and -0.964, 25 of them at -1. The optimum is at
+x = (-0.555, 0.085, 1.000, -0.955), and the same point with x4 = -1 has regret 5.14e-4, which
+`MCMC_DIMENSION.md:514-515` says. Moving only x4 of each final recommendation to -0.955 leaves a
+regret of at most 1.9e-6. So pKGFN finds three of the four inputs at under half of EIFN's cost
+and then does not resolve the last 0.045 of the fourth within the budget, while EIFN gets there
+over its last 8 evaluations.
+
+Two cautions about the 12x. By arithmetic mean pKGFN ends lower (4.0e-4 against 6.6e-4): EIFN
+has 2 seeds above 1e-3 and 7 above the corner-point regret, pKGFN none above 5.2e-4, and the
+geometric mean rewards EIFN's many runs below 1e-4. And the two scores are not one rule:
+pKGFN's is a maximizer of the posterior mean refined by L-BFGS-B; EIFN's recorded recommendation
+is the best of 1,024 Sobol points and its evaluated points by posterior mean, with no gradient
+step (`mcmc_batch.py:345`). At the shared starting state, with the same models and no difference
+in data, the refined score is 1.8x below the best evaluated point (-0.26 [-0.39, -0.15]). That
+favors pKGFN, so it does not explain the end; it is part of the early lead.
+
+**Why the cause of the plateau is unverified.** Manu's pKGFN has the known candidate-search gap
+in a cruder form than the LPBF version: 16 candidates per node, Sobol points for the two root
+nodes and observed parent values for the others, a 64-point Sobol inner set, no candidates near
+the recommendation and no gradient step. That could be what keeps x4 from being resolved, and
+so could the number of final-node evaluations (a median of 15 against EIFN's 24). Neither was
+run.
 
 **Claims touched, and by how much.** Issue 464's question is whether partial evaluations pay
-off. In this repo they are ahead on one problem by 1.3x to 1.9x and behind on the other by 12x,
-and nothing says whether the 12x is the method or its search. It also bears on every pKGFN
-comparison on Manu (MC pending points against fantasy models, (d) against (a), MAP against SAAS;
-`MCMC_DIMENSION.md:506-511` and `:554-560`): they are between variants that share the crude
-search and sit near the corner-point regret, so they say little about which variant would be
-better with a working inner search.
+off. On Manu they do for any target looser than about 5e-4, by more than on the LPBF network
+(pKGFN is where EIFN gets at cost 1680 by cost 1120), and they stop paying below it. The first
+session's draft of this finding counted Manu against issue 464's headline ("behind on the other
+by 12x"), and its comment listed "ends 12x behind EIFN at equal cost" with no by-cost view. That
+reading is withdrawn: Manu is a mixed result that the published text does not report at all.
+It also bears on every comparison between pKGFN variants at the end of Manu's budget (MC pending
+points against fantasy models, (d) against (a), MAP against SAAS; `MCMC_DIMENSION.md:506-511`
+and `:554-560`): those arms sit on the plateau, so a difference there says how many runs left
+the corner, as `MCMC_DIMENSION.md:514-515` itself says, and little about which variant models
+better.
 
-**Smallest fix or check.** Say it where the two tables are. To find the cause, run Manu's pKGFN
-with the LPBF version's inner set (local candidates and the recommendation) on the 48 seeds.
+**Smallest fix or check.** Put the by-cost comparison where the two tables are. To find the
+cause of the plateau, run Manu's pKGFN with the LPBF version's inner set (local candidates and
+the recommendation) on the 48 seeds.
 
 ### 9. EIFN's acquisition search often stops short of the acquisition's maximum on the LPBF network (confirmed at PENDING_SEARCH_N rebuilt states; what it costs in regret is unverified)
 
@@ -664,7 +713,7 @@ the floor" was too strong: that holds for the mean, not for the rank test.
 **Smallest fix or check.** Report the unfloored d next to the floored one wherever a regret under
 1e-6 enters, or state the floor as the resolution of the comparison.
 
-### 12. EIFN's incumbent is a plug-in value, biased upward by a different amount in each arm (confirmed as an inconsistency; no sign that it drives a published gap)
+### 12. EIFN's incumbent is a plug-in value, biased upward by a different amount in each arm (confirmed as an inconsistency; whether it moves a published gap is untested)
 
 **Where.** `orc/lpbf.py:91-97` (`_plugin_objective`) and `:132-134` (`incumbent`), used at
 `:167`. `best_f` is the largest objective of the *propagated node means* over the evaluated
@@ -674,30 +723,48 @@ model's own expected objective, and the incumbent is not the quantity the sample
 with.
 
 **Evidence** ([`audit/eifn_review_incumbent.py`](audit/eifn_review_incumbent.py),
-[`audit/eifn_review_incumbent_files.py`](audit/eifn_review_incumbent_files.py) and their outputs).
+[`audit/eifn_review_incumbent_files.py`](audit/eifn_review_incumbent_files.py) and their outputs;
+[`audit/recheck_other_output.md`](audit/recheck_other_output.md) section B, an independent
+recheck in the second session).
 
 | | (a) | (d) | MAP |
 |---|---|---|---|
 | plug-in minus the model's expected objective at the incumbent, 24 starting states: mean (largest) | +0.011 (+0.059) | +0.007 (+0.040) | +0.011 (+0.059) |
-| `best_f` minus the best true evaluated value, all steps of the 48 published runs | +0.0006 | +0.0037 | +0.0100 |
+| `best_f` minus the best true evaluated value, all steps of the 48 published runs [interval over seeds] | +0.0006 [-0.0004, +0.0017] | +0.0037 [+0.0022, +0.0054] | +0.0100 [+0.0069, +0.0134] |
+| the best noisy observation minus the best true evaluated value, same steps | +0.0049 | +0.0071 | +0.0104 |
 | share of steps with `best_f` above the true optimum | 18% | 21% | 22% |
 
 For scale, the arms' final regrets are 0.0020, 0.0031 and 0.0098, and the yield-strength noise
-sd is 0.0051. On the same data, (d)'s incumbent is above (a)'s by 0.0015 to 0.003, because (a)
-averages the plug-in value over 8 configurations. Where `best_f` is above the true optimum no
-point can truly improve on it, and the search then favors uncertainty over the region near the
-optimum: picks beat the best true value at 1% to 2% of such steps, against 9% to 11% of the
-others (confounded: those are also the steps where a run is already close).
+sd is 0.0051. Three things the recheck added to the first session's table. Against the truth,
+(a)'s incumbent is not shown to be inflated at all (its interval includes 0); (d)'s and the MAP
+arm's are. The usual alternative, the best noisy observation (plain EI's incumbent), would be
+more inflated than the plug-in value in (a) and (d) and the same in the MAP arm, so the plug-in
+is the milder of the two choices, not a handicap peculiar to this code. And on the shared
+starting data, (d)'s incumbent is above (a)'s by +0.0010 [-0.0003, +0.0022] over the 48 seeds
+(the first session's "0.0015 to 0.003" was seeds 0 to 23 only). Where `best_f` is above the true
+optimum no point can truly improve on it, and the search then favors uncertainty over the
+region near the optimum: picks beat the best true value at 0% to 2% of such steps (0 of 256 in
+the MAP arm), against 9% to 11% of the others (confounded: those are also the steps where a run
+is already close).
 
-**Tried to disprove that it matters.** If the inflated incumbent caused the (a) over (d) gap, the
-gap would be larger on seeds where (d)'s incumbent overshot. It is not: -0.26 [-0.41, -0.11] on
-the 18 seeds where it never did against -0.16 [-0.32, -0.01] on the 30 where it did (correlation
-with the share of such steps +0.03). For the MAP arm there is a weak sign the other way (-0.59
-against -0.82, correlation -0.23). A one-step replay with the expected-objective incumbent at
-five states of one MAP run was inconclusive (better at 3, worse at 2).
+**Tried to disprove that it matters, and could not tell either way.** The first session split
+the seeds by whether (d)'s incumbent ever overshot the optimum, found the (a) over (d) gap no
+larger where it did (-0.16 [-0.32, -0.01] on 30 seeds against -0.26 [-0.41, -0.11] on 18;
+correlation with the share of such steps +0.03), and wrote "no sign that it drives a published
+gap". The recheck shows that split could only have detected a difference of 0.31 (80% power),
+more than the whole 0.20 gap, so it tests nothing. A measure that uses the size of the
+inflation instead does go with the gap: the correlation over seeds between the gap and the
+other arm's mean `best_f` minus best true value is -0.33 [-0.55, -0.03] for (d) and
+-0.43 [-0.62, -0.23] for the MAP arm, and a least-squares line puts the gap at zero inflation
+at -0.11 for (d) (all seeds: -0.20) and -0.53 for MAP (all seeds: -0.69). That is not a causal
+estimate either: the inflation is measured during the run, and a run whose model is poor has
+both a wrong incumbent and a bad end. At step 1, where the data are shared, the correlation is
+absent (+0.09 for (d), -0.12 for MAP). A one-step replay with the expected-objective incumbent
+at five states of one MAP run was inconclusive (better at 3, worse at 2).
 
-**Claims touched, and by how much.** Item C's (a) over (d) and SAAS over MAP gaps: probably
-little for the first; unknown, and possibly part of the MAP arm's deficit, for the second.
+**Claims touched, and by how much.** Item C's (a) over (d) and SAAS over MAP gaps. Unknown for
+both: between none and, on the observational line above, half of the first and a quarter of the
+second.
 
 **Smallest fix or check.** Take the incumbent from the network's own posterior mean of the
 objective at the evaluated points (`FullyBayesianNetwork.posterior`, `mcmc_network.py:482`) in
@@ -756,8 +823,13 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
 - **The atomization-20 arm** (`orc/RESULTS.md:1007-1009`) is compared with the base arm at equal
   numbers of *its own* full passes (871 against 1051), so at "2" and "4" it has spent 17% less.
   The conclusion ("the shared cost does not drive it") does not depend on it.
-- **Budget reading on Manu.** pKGFN arms are scored at the last state with cost <= 2240, which is
-  between 2010 and 2240 across arms and seeds; EIFN arms are at exactly 2240.
+- **Budget reading on Manu.** pKGFN arms are scored at the last state with cost <= 2240; EIFN
+  arms are at exactly 2240. For q = 1 that state is at 2200 to 2240 (median 2235), and for q up
+  to 8 no lower than 2010. For q = 12 and 24 it goes down to 1985 and 1545 (medians 2178 to 2188
+  and 1978 to 2092), because a batch is large against what is left of the budget, so pKGFN's
+  large-batch scores on Manu are at up to 41% less spend after the design than the EIFN scores
+  beside them ([`audit/recheck_other_output.md`](audit/recheck_other_output.md), C5; the first
+  session's "between 2010 and 2240" left those two out).
 - **Density and tensile knowledge gradients are negative in over half the steps** (medians -7.9e-9
   and -1.2e-9; `orc/RESULTS.md:1068-1076`). With 8 fantasies and a discrete inner set the
   estimate's error is as large as the value for these groups, which is one more reason to read
@@ -782,20 +854,26 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
   (2024)"; numbers on it cannot be set next to the paper's.
 - **pKGFN's loop starts a step whenever any budget is left** (`pkgfn_lpbf.py:604`,
   `while cost < budget`), so every one of the 48 runs ends past the budget (by 1 to 272, median
-  73); the authors' code never starts an evaluation that does not fit
+  71); the authors' code never starts an evaluation that does not fit
   (`run_one_trial.py:403-410`). The published tables read the last state within the budget, so
   nothing past it is credited and pKGFN is scored a little under it. No number changes.
-- **The refined score is not reproducible to the digit across machines, and its warm start is in
-  one arm only.** pKGFN's refinement also starts from its previous refined point
-  (`pkgfn_lpbf.py:585-587`); EIFN's does not (`orc/lpbf.py:154-159`). On the 48 starting fits it
-  makes no difference (sound list). On models rebuilt at the budget for three seeds
-  ([`audit/pkgfn_review_rebuild_output.jsonl`](audit/pkgfn_review_rebuild_output.jsonl)) it
-  changes log10 regret by -0.01, +0.03 and +0.13, so not in pKGFN's favor. The same rebuilds give
-  C's-rule regret equal to the logged one at every state, but a refined regret 0.02 to 0.13 off
-  in log10 (0.0080 against the logged 0.0102 on seed 2): 50 L-BFGS-B iterations on an objective
-  with a kink do not converge to one point, and the result depends on thread count and start.
-  It is one more reason to prefer C's rule or an average over states to a single refined value
-  (finding 5).
+- **NUTS draws depend on the thread count; the first draft mistook that for an irreproducible
+  refined score.** The same seed and data give different draws with 1 and 2 torch threads (node 7
+  of seed 1 at step 60: first lengthscale draw 2.13 against 3.25). The 48 pKGFN (a) runs used 2
+  threads, pKGFN (d) and EIFN 1 (the files' `threads`; `orc/pkgfn_lpbf.sh:92`), and the resume
+  script keeps the 2 "so its steps match the died logs" (`orc/pkgfn_lpbf.sh:147`). The first
+  session rebuilt pKGFN (a) states with 1 thread, found refined regrets 0.02 to 0.13 off in log10,
+  and wrote that the refined score does not reproduce across machines. That was the audit's
+  error. Rebuilt with 2 threads ([`audit/pkgfn_review_rebuild.py`](audit/pkgfn_review_rebuild.py),
+  `PKGFN_REBUILD_THREADS=2`), the runs reproduce on the runner: PENDING_THREADS. With 1 thread
+  the same state (seed 0, step 3) gives a C's-rule regret of 0.020 against the logged 0.043 and a
+  CALPHAD knowledge gradient of 6.5e-6 against 2.15e-5. So a rerun or a rebuild must use the run's
+  thread count. The job scripts set it (`orc/step3.sbatch:25`); no text says that the numbers
+  depend on it. With it, both scores reproduce.
+- **The refined recommendation's warm start is in one arm only.** pKGFN's refinement also starts
+  from its previous refined point (`pkgfn_lpbf.py:585-587`); EIFN's does not
+  (`orc/lpbf.py:154-159`). On the 48 starting fits it makes no difference (sound list).
+  PENDING_WARMSTART
 - **The initial-fit cache is keyed by seed only** (`mcmc_batch.py:160-166`) and would be reused
   under other NUTS settings. No harm found: each setting has its own output folder.
 - **All warnings are silenced** (`mcmc_batch.py:50`), so an L-BFGS-B search that stops at its
@@ -812,8 +890,9 @@ gradient step, and there is no random-search arm. PR 468's separate run is testi
 LPBF network. What this audit adds is where else they reach.
 
 **The candidate search reaches PR 381's pKGFN on Manu, in a cruder form** (16 Sobol candidates
-per root node, a 64-point inner set, no local candidates), and there pKGFN ends 12 times behind
-EIFN at equal cost: finding 8.
+per root node, a 64-point inner set, no local candidates). There pKGFN is far ahead of EIFN for
+the first half of the budget and then stays on a plateau one input short of the optimum, ending
+12 times behind at equal cost; whether the search is why was not run: finding 8.
 
 **EIFN's own search is short too, in a different way.** It optimizes its acquisition with
 BoTorch's multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, but from 4 restarts and
@@ -876,8 +955,9 @@ ranking of near-tied candidates is within the estimate's error.
   match by-hand GP algebra to 3e-15, for exact and fitted noise; the disclosed
   `condition_on_observations` problem is as described (plain conditioning misses the conditioned
   values by 3.3e-2) ([`audit/eifn_review_conditioning.py`](audit/eifn_review_conditioning.py)).
-- **NUTS fits are reproducible and in chain order**: a refit with the run's seed gives the cached
-  draws to 4e-11 ([`audit/eifn_review_nuts_repro.py`](audit/eifn_review_nuts_repro.py)), and the
+- **NUTS fits are reproducible and in chain order**: a refit with the run's seed and thread count
+  gives the cached draws to 4e-11 ([`audit/eifn_review_nuts_repro.py`](audit/eifn_review_nuts_repro.py);
+  with another thread count it gives other draws, smaller points), and the
   stored draws are not sorted (rank correlations of the noise draws across nodes are what
   independent chains give), so pairing draw i of every node, option (a), samples the product of
   the nodes' posteriors as intended.

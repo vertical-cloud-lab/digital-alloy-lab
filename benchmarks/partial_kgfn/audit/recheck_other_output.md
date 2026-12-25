@@ -10,7 +10,7 @@ Files: `orc/results/step3/{eifn,pkgfn,pkgfn_rec}/q1/pending*_seed{0..47}.json` a
 
 - 48 seeds in every arm. The step-0 record (cost 560, the recommendation of the shared initial fit, f* = 1.2417) is identical in the two families on 48 of 48 seeds, so the design and the initial fit are shared. Settings that differ between the two files: `batches`, `family`, `wilson`.
 - EIFN (steps, final cost): {(24, 2240): 48}. pKGFN is scored at the last state with cost <= 2240: cost 2205 to 2240, median 2235, exactly 2240 on 17 of 48 seeds. Its runs end at 2240 to 2280 (31 of 48 past the budget; the state past it is not scored). pKGFN is scored up to 35 short, 2% of the 1,680 spent after the design.
-- `pkgfn_rec` reproduces the run's own grid recommendation at 7 of 7 checkpoints on 48 of 48 seeds.
+- `pkgfn_rec` reproduces the run's own grid recommendation at 7 of 7 checkpoints on 48 of 48 seeds. Final-node evaluations pKGFN (a) completed after the design, at the scored state: 12 to 18, median 15 (quoted: a median of 15); EIFN completed 24.
 
 ### A2. The end of the budget (cost 2240)
 
@@ -23,7 +23,7 @@ pKGFN (a), refined recommendation: geometric mean 3.57e-04 (quoted 3.57e-4); sma
 | EIFN (a), local starts, best evaluated point | 2.97e-05 | +1.08 [+0.73, +1.40] | 12.0x | < 0.001 | 9 of 48 | +1.45 | 1 | 2.97e-5; +1.08 [+0.72, +1.40], 12.0x; 9 of 48 |
 | EIFN (a), local starts, its recommendation | 4.12e-05 | +0.94 [+0.61, +1.23] | 8.7x | < 0.001 | 9 of 48 | +1.34 | 0 | not in the audit |
 
-- **Not driven by a few seeds.** Median d +1.33 (21x); mean without the 2 largest and 2 smallest +1.15 (14.2x), without 5 and 5 +1.22 (16.4x), without the 5 largest +0.98 (9.5x). Ratio of median regrets 31x (5.14e-04 against 1.65e-05). The eight seeds where pKGFN is better pull the mean down: d from -1.46 to +2.49.
+- **Not driven by a few seeds.** Median d +1.33 (21x); mean without the 2 largest and 2 smallest +1.15 (14.2x), without 5 and 5 +1.22 (16.4x), without the 5 largest +0.98 (9.5x). Ratio of median regrets 31x (5.14e-04 against 1.65e-05). The 8 seeds where pKGFN is better pull the mean down: d runs from -1.46 to +2.49.
 - **The arithmetic mean goes the other way.** Mean regret 4.02e-04 (pKGFN) against 6.64e-04 (EIFN): pKGFN's largest final regret is 5.16e-04, EIFN's is 1.49e-02. Seeds ending above 1e-3: 0 (pKGFN), 2 (EIFN); EIFN ends above pKGFN's corner-point regret (5.14e-4) on 7 seeds.
 - **EIFN's `regret_recommended` is not the rule pKGFN is scored by.** It is the best of 1,024 Sobol points and EIFN's own evaluated points by posterior mean (`mcmc_batch.py:345`), with no L-BFGS-B step. At 2240 it is the best evaluated point on 29 of 48 seeds and a worse point on 19; it is never better. A refined recommendation from EIFN's models is not in the files.
 - "No regret in this comparison is under the 1e-6 floor" holds for the default-starts rows; the local-starts row has 1 (smallest 7.94e-07; unfloored d differs in the third decimal).
@@ -124,7 +124,7 @@ The two halves of the 4-input seeds at 2240, (a): seeds 0-23 +1.25 [+0.98, +1.49
 - The optimum is at x = (-0.555, 0.085, 1.000, -0.955). The same point with x4 = -1 has regret 5.14e-04 (published: 5.14e-4).
 - pKGFN (a)'s recorded regrets are reproduced from its recorded `x` to 1.8e-14.
 - **pKGFN's regret is in x4.** Moving only x4 of each final recommendation to the optimum's -0.955 leaves a regret of 1.02e-06 (geometric mean, floored at 1e-6; median 4.9e-08, largest 1.9e-06) against 3.57e-04 as recommended. The optimum with only x4 replaced by the recommended x4 has regret 3.56e-04. EIFN's regret at 2240 is 2.85e-05.
-- EIFN (a)'s best evaluated point is one of its 24 chosen points on 48 of 48 seeds; its x4 is -1.000 to -0.942 (median -0.952), on the bound on 5.
+- EIFN (a)'s best evaluated point is one of its 24 chosen points on 48 of 48 seeds; its x4 is -1.000 to -0.942 (median -0.952), on the bound on 5. With only its x4 moved to the optimum's, its regret is 1.33e-05 (median 9.1e-06): in x1, x2 and x3 pKGFN's recommendation is the closer of the two.
 
 ## B. Finding 12: EIFN's plug-in incumbent on the LPBF network
 
@@ -153,7 +153,7 @@ Each record has `best_noisy_observation`, the largest objective of the noisy nod
 | correlation of `best_f` with the best noisy observation over steps | +0.88 | +0.87 | +0.90 |
 | sd of a new point's noisy objective minus its true objective | 0.065 | 0.058 | 0.161 |
 
-Step 1 uses the shared starting data in every arm (1 = the best true values agree): (d)'s `best_f` minus (a)'s is +0.0010 [-0.0003, +0.0022] over the 48 seeds (+0.0015 on seeds 0-23; quoted "0.0015 to 0.003"), and MAP's minus (a)'s is +0.0103. Step-1 `best_f` minus the best true evaluated value, seeds 0-23 against seeds 24-47: (a) +0.0086 against -0.0067; (d) +0.0100 against -0.0061; MAP +0.0215 against +0.0009 (the finding's first table row uses 24 starting states).
+Step 1 uses the shared starting data in every arm (the best true evaluated value before it is the same in the three arms on 48 of 48 seeds): (d)'s `best_f` minus (a)'s is +0.0010 [-0.0003, +0.0022] over the 48 seeds (+0.0015 on seeds 0-23; quoted "0.0015 to 0.003"), and MAP's minus (a)'s is +0.0103. Step-1 `best_f` minus the best true evaluated value, seeds 0-23 against seeds 24-47: (a) +0.0086 against -0.0067; (d) +0.0100 against -0.0061; MAP +0.0215 against +0.0009 (the finding's first table row uses 24 starting states; for (a) the difference between the halves is +0.0152 [+0.0011, +0.0302], permutation p = 0.051).
 
 ### B3. The split that "tried to disprove that it matters"
 
@@ -187,10 +187,10 @@ Picks that beat the best true evaluated value (steps 2-24), by whether `best_f` 
 
 ### C1. Fragile rows in issue 343
 
-- **20-input Manu, EIFN, MAP minus (a)** (24 seeds): +0.90 [+0.27, +1.56], 8.0x, p = 0.013; largest difference +5.11; MAP worse on 16 of 24; median +1.00; without the three largest differences +0.56, p = 0.078. Quoted: +0.90 [+0.28, +1.54], one seed at +5.18, 16 of 24, p = 0.08.
+- **20-input Manu, EIFN, MAP minus (a)** (24 seeds): +0.90 [+0.27, +1.56], 8.0x, p = 0.013; largest difference +5.11 with the 1e-6 floor and +5.18 without it (seed 5: (a) ends at 8.44e-07, under the floor); MAP worse on 16 of 24; median +1.00; without the three largest differences +0.56, p = 0.078. Quoted: +0.90 [+0.28, +1.54], one seed at +5.18, 16 of 24, p = 0.08.
 - **20-input Manu, pKGFN, MAP minus (a)** (24 seeds): +1.20 [+0.82, +1.58], 15.8x; MAP worse on 23 of 24; median +0.95. Quoted: "16 times", 23 of 24.
 - **Item B, q = 12, MC pending points minus fantasy models** (48 seeds): +0.29 [+0.08, +0.50], 2.0x, p = 0.009; fantasy better on 27 of 48; median +0.08; without the three largest differences +0.19, p = 0.056. Quoted: +0.29, 27 of 48, median +0.08, p = 0.057 without three seeds.
-- **Item B, q = 24, MC pending points minus fantasy models** (48 seeds): +0.39 [+0.23, +0.57], 2.5x, p = < 0.001; fantasy better on 37 of 48; median +0.21; without the three largest differences +0.29, p = < 0.001. Quoted: solid.
+- **Item B, q = 24, MC pending points minus fantasy models** (48 seeds): +0.39 [+0.23, +0.57], 2.5x, p < 0.001; fantasy better on 37 of 48; median +0.21; without the three largest differences +0.29, p < 0.001. Quoted: solid.
 - **Manu, pKGFN, q = 4, MC pending points minus fantasy models** (48 seeds): -0.12 [-0.24, -0.01], p = 0.040; median -0.001; pending better on 30, fantasy on 18, 21 seeds within 0.01. Quoted: -0.12, median 0.00.
 
 ### C2. Item D's "level with (a)": (a) minus (d) on Manu with more draws
@@ -237,7 +237,7 @@ Cost of the state `pkgfn_rec` scores at the 2240 checkpoint, every pKGFN arm:
 | step3_hd8 | 1 | pending_map | 24 | 2200 | 2235 | 2240 | 10 |
 | step3_hd8 | 1 | pending_point | 24 | 2200 | 2240 | 2240 | 13 |
 
-Over all 600 scored pKGFN runs the smallest is 1545 (quoted: between 2010 and 2240). EIFN: 1320 of 1320 run files in the two folders end at exactly 2240.
+Over the 600 scored pKGFN runs the smallest scored cost is 2010 for q up to 8 (quoted: between 2010 and 2240) and 1545 for q = 12 and 24, whose batches are large against what is left of the budget. EIFN: 1320 of 1320 run files in the two folders end at exactly 2240.
 
 ### C6. pKGFN's loop on the LPBF network starts a step whenever any budget is left
 

@@ -322,6 +322,26 @@ def test_manu_pkgfn_ends_behind_eifn_at_equal_cost():
     assert m > 1.0 and lo > 0.8 and int((pk < e).sum()) == 8
 
 
+def test_manu_pkgfn_is_ahead_of_eifn_for_the_first_half_of_the_budget():
+    """The same comparison by cost (second session): pKGFN is far ahead up to cost 1400, level at
+    1680 and behind only at 1960 and 2240, where its recommendation sits one input short of the
+    optimum (x3 on its bound, x4 within 0.036 of its bound; the optimum has x4 = -0.955)."""
+    res = PK / "orc" / "results" / "step3"
+    means = {}
+    for ct in (840, 1120, 1400, 1680, 1960, 2240):
+        pk = lg([[c["regret"] for c in load(res / f"pkgfn_rec/q1/pending_seed{s}.json")["checkpoints"]
+                  if c["cost_target"] == ct][0] for s in range(48)])
+        e = lg([[h for h in load(res / f"eifn/q1/pending_seed{s}.json")["history"] if h["cost"] <= ct][-1]
+                ["regret_best_observed"] for s in range(48)])
+        means[ct] = paired(pk - e)[:3]
+    assert all(means[ct][2] < -0.6 for ct in (840, 1120, 1400))  # the whole interval: over 4x ahead
+    assert means[1680][1] < 0 < means[1680][2]  # level
+    assert means[1960][1] > 0.2 and means[2240][1] > 0.8  # behind
+    x = np.array([[c["x"] for c in load(res / f"pkgfn_rec/q1/pending_seed{s}.json")["checkpoints"]
+                   if c["cost_target"] == 2240][0] for s in range(48)]).reshape(48, -1)
+    assert (x[:, 2] > 1 - 1e-9).all() and x[:, 3].max() < -0.96 and int((x[:, 3] < -1 + 1e-9).sum()) == 25
+
+
 def test_map_baseline_uses_the_priors_from_before_botorch_012():
     """The MAP arm's Gamma priors are not the installed BoTorch's default (a LogNormal lengthscale
     prior scaled with the input dimension)."""
