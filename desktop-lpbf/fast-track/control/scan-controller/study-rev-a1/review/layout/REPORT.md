@@ -96,6 +96,11 @@ other layers every differing spot lies at a change in this table, apart from 146
 pour outlines, which shrink to single pixels when re-rendered at 2 µm per pixel (the same outline rounded
 differently). Picture: [`img/gerber_diff_layers.png`](img/gerber_diff_layers.png).
 
+**Nothing in round 2 was edited by hand.** Rev A's board, put through the via mover of PR 650 with its default
+options and then through `round2/round2_layout.py`, comes out as `round2.kicad_pcb`: the same 351 vias, 1,662 tracks,
+pads and drawings, and the same pour copper to 0.000001 mm² (`scripts/rebuild_round2.sh`,
+[`out/rebuild_round2.json`](out/rebuild_round2.json)). So the table below is the whole effect of those two scripts.
+
 | Difference | Count | Why |
 |---|---|---|
 | Footprints | 0 of 226 changed in reference, value, footprint, position, rotation, side, fields or drawing | Round 2 keeps the placement, so rev A's placement file still fits |
@@ -193,6 +198,7 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 |---|---|---|---|
 | 0 shorts, 0 opens | Vector Gerber netlist | gerbv bitmap netlist; and KiCad's own DRC connectivity | Yes |
 | The difference list | Board files | Gerber pictures | Yes: no unexplained spot |
+| Every difference has a known cause | The table in section 4, each row explained | Round 2 rebuilt from rev A with the two committed scripts and compared object by object | Yes: the rebuilt board is round 2 |
 | U50 has no stock; C2859595 has | Script read of JLC and LCSC | My own request per part, 5 minutes later | Yes |
 | UMW's thresholds | Helper's reading of the data sheets | My own reading of the two PDFs | Yes |
 | C4, C5 far from L1 | Path search on round 2's tracks | The same on rev A's tracks; the cause found in `gen_pcb.py`; U2, C12, C13, J6 confirmed unfitted | Yes |
@@ -237,7 +243,7 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
   `gerber_netlist.py`, `raster_netlist.py`, `negative_control.py`, `gerber_image_diff.py`, `copper_model.py`,
   `copper_checks.py`, `via_pad_distance.py`, `via_other_net.py`, `vias_between_pads.py`, `layout_review.py`,
   `rail_path.py`, `test_repair.py`, `rework_room.py`, `mounting_holes.py`, `sharp_corners.py`, `cpl_vs_paste.py`,
-  `thermal_relief.py`, `creepage.py`, `refill_check.py`, `crosstalk_rerun.sh` with `crosstalk_compare.py`, `thermal_compare.py`, `jlc_table.py`, `jlc_drc.py` with its rule files (`jlc_limits.kicad_dru`,
+  `thermal_relief.py`, `creepage.py`, `refill_check.py`, `crosstalk_rerun.sh` with `crosstalk_compare.py`, `thermal_compare.py`, `rebuild_round2.sh`, `jlc_table.py`, `jlc_drc.py` with its rule files (`jlc_limits.kicad_dru`,
   `jlc_limits_teeth.kicad_dru`, `track_angle.kicad_dru`), `closeup.py`, and
   `check_board.sh` with `check_summary.py`, which run the DRC, the Gerber netlist, the via checks and the comparison
   on any candidate board. `round3_netlist.py`, `round3_pad_nets.py` and `check_round3.sh` are for section 7.
