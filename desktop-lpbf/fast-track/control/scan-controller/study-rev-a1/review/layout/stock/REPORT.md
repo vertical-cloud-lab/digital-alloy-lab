@@ -11,6 +11,12 @@ needed. Every other line is in stock at JLC with at least 6 times what 5 boards 
 
 Per-line table: [`bom_stock.csv`](bom_stock.csv). Scripts: [`scripts/`](scripts/).
 
+**Read again at 10:12 to 10:18 UTC, all 77 numbers** ([`stock_reread.csv`](stock_reread.csv)). The answer is
+unchanged. U50's C16360 is still at 0 and C2859595 still at 583. No other line is at 0 or under 200. One thing
+changed for the better: **the Pico 2 (C41407547) was restocked, from 34 at 09:13 UTC to 994** (LCSC 960), read twice.
+L1's C83451 is at 970, where it was at 09:13. The largest fall is C1's C45162, 5,307 to 4,787, which is 800 times
+what five boards need. The tables below show the first read.
+
 ## What should stop an order
 
 | Line | Part | JLC stock | Needed for 5 boards | What to do |
@@ -27,7 +33,7 @@ Rule: JLC stock of 0, or under 5 times the 5-board need, or under 200 pieces.
 | Line | Part | JLC now | LCSC now | Dec 23 | Dec 17 | Need (5 / 2 boards) | Alternative in stock at JLC |
 |---|---|---|---|---|---|---|---|
 | U50 | C16360, TI SN74LVC1G02DBVR | 0 | 0 | 3 | 217 | 9 / 6 | C2859595, TI SN74LVC1G02DBVT: 583. See the ranking below |
-| A1 | C41407547, Raspberry Pi Pico 2 | 34 | 34 | 44 | 395 | 5 / 2 | None at JLC. If it runs out, buy Pico 2 boards from a distributor and fit them by hand, or consign them |
+| A1 | C41407547, Raspberry Pi Pico 2 | 34 (**994 at 10:15 UTC**, restocked) | 34 (960 at 10:15) | 44 | 395 | 5 / 2 | None at JLC. If it runs out, buy Pico 2 boards from a distributor and fit them by hand, or consign them |
 
 Two more lines pass the rule but are worth a look before a later order:
 
