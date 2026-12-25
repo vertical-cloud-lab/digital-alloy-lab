@@ -25,6 +25,45 @@ Simplest first. None is must-fix.
 | 4 | C60's value (permit P2's window) | Only if a long dry run shows the host's beat gaps near 160 ms ([item 5](5-software.md) section 4, point 3) | later; a value, not a layout change | real-time priority for the beat thread |
 | 5 | A different footprint for J9 than for JP1 and JP2 | A shunt on the wrong header ([item 6](6-people.md)). Change 1 removes it | later | mark the headers on the board's sheet |
 
+### For round 4's item 6: what the machine needs from the fifth input (added 12:00 UTC)
+
+Sterling's 11:22 UTC request for round 4 (issue 551) takes change 1 as its last item, "RESET as a fifth isolated
+24 V input like IN1 to IN3", kept only if the isolation barriers need no change and every check passes. I have not
+edited `round4/`. This is what the rest of the machine needs from that input. The numbers are arithmetic from the
+board's own values, not simulation.
+
+| | Point | Why | Source or check |
+|---|---|---|---|
+| a | The new terminal goes at the end of J4, as pin 6 beside `0V_F`. IN1 to IN4 keep pins 1 to 4 | Its only neighbor is then 0 V, and a stray strand there only stops the button working. Beside IN2, which carries 24 V whenever the sample valve opens, or IN1, a bridged pair would press RESET each time the valve opened or the oxygen reading came good, with nobody there. Beside IN4, a press would put 24 V on the 5 V input and on the USB adapter's pin. Pins 1 to 5 also keep PR 506's wire numbers and the bring-up fixture | `kicad/design.py` lines 349 to 356 (J4's pins and `FIELD_USE`). The 24 V on IN4 case is the machine-fit and installed reviews' finding |
+| b | A 6-pin 3.81 mm plug | It still fits no other socket on the board: J3 is 4-pin 3.81 mm, J1 is 2-pin 5.08 mm | `design.py`, footprints of J1, J3 and J4 |
+| c | The optocoupler's collector goes on `BTN_RC`, in parallel with SW2, and SW2 stays | PR 649's bring-up list presses SW2 with the lid off in steps 4 to 10. No GPIO is needed: the firmware reads the latch (GP0), not the button | `design.py` lines 427 to 433; `bring-up/CHECKLIST.md` on PR 649 |
+| d | J9 not fitted, or deleted | With the station's button on J4, J9 has no use, and an empty footprint cannot take JP1's or JP2's shunt. A shunt left on J9 holds RESET pressed: nothing shows, and no later press works ([item 6](6-people.md)). It also takes the gate review's bare node off the list | `design.py` (J9, JP1 and JP2 share one footprint) |
+| e | One capacitor across the new input's two LEDs, after the 4.7 kΩ: the 1 µF 50 V 1206 that is already on the parts list as C61 | This is the only input on J4 where a false "on" does something: at IN1 to IN3 it lasts microseconds and the latch ignores it, and here it clocks the latch. As IN1 to IN3 are drawn, nothing filters in that direction. C64 (100 nF) slows the release, but on a press the optocoupler empties it in 30 to 100 µs. So 24 V on the wire for that long, or 0.1 to 0.4 µC coupled into it, sets the latch whenever P1 and P2 are true. With 1 µF there, a press needs about 0.6 ms before the LED lights, and coupled noise has to bring about 3 µC | Estimates: 100 nF × 2 V out of C64; a transfer ratio of 50 to 160 % (the spec gives 50 % as the least); about 4 mA at 24 V; 4.7 kΩ × 1 µF × ln(24/21) = 0.63 ms; 1 µF × 3 V. Not simulated |
+| f | The terminal's label: "PERMIT RESET 24 V" | PR 505's drafts call the button PERMIT RESET (`06a` step 9, `06d` rule 14, `06e`). SW2 can keep "RESET", as round 4's item 4 has it | PR 505's files |
+| g | Three lines in the bring-up list | 24 V on pin 6 sets the latch once with P1 and P2 true; held on through a permit drop, it does not set it again (the welded-button case `design/spec.md` section 3a covers for SW2); and it does nothing with P1 or P2 false | for PR 649 |
+
+**How much a false set would matter.** The latch sets only while P1 and P2 are true, the firmware's own PERMIT
+fault stays latched until the host clears it, and people's safety does not run through this board
+([item 4](4-safety-split.md)). So a false set cannot hurt anyone. What it takes away is the one thing the button is
+for: a person deciding that the gate may come back (PR 505, `06d-alignment.md` rule 14). I rate point a
+should-fix, because pin order cannot be changed after the board is made, and point e later, because a capacitor
+can be added by hand across D55's place.
+
+**Which way, from the machine's side.** Keep the input if it goes in beside U41 to U44 without moving the barrier.
+The alternative is the optocoupler or small relay on J9 inside the box (W2). That works and needs no board change,
+but it is two hand-made joints on the node that sets the latch. Either way the wiring thread owes the same two
+things: the button at the station and one spare core of the status cable. `ROUNDS.md` No. 11 still gives the fix
+as "button on the box wall, wired to J9". PR 505's drafts need it at the station (`06e` section 7, finding 3:
+"a PERMIT RESET outside the board's box"), since the press comes between two other station presses.
+
+**One more use for round 4's item 3.** The unfitted footprint across `GATE_OUT` at J3 (C79 in `round4/design.py`,
+an 0603 from `GATE_OUT` to `GND_L`) can take a resistor as well as a capacitor. If the laser's modulation input
+turns out to be a 5 V input (S6: nobody has this unit's interface sheet), R34 as 1 kΩ and 750 Ω in C79's place
+give 4.9 V from the 12 V driver, with 49 mW in R34 (arithmetic: 750 Ω beside R35's 10 kΩ is 698 Ω, and
+12 V × 698 / 1698; 7 V squared over 1 kΩ). That is two values on parts already placed, against board change 3's
+solder jumper. The source resistance becomes about 410 Ω, which would need checking against the laser's input and
+the cable once the input is known. This is a use for a footprint that is already there, not a request.
+
 **Considered and not proposed**, because each adds parts for something the machine already covers or that a
 procedure covers better:
 

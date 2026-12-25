@@ -237,6 +237,10 @@ the software are in [item 5](5-software.md) section 4.
 - **Board option for round 4 (should-fix if the board is respun for other reasons; not a reason to respin):** put
   those two parts on the board as a fifth input like IN1 to IN3, and drop J9. The gate review also flagged J9's
   bare node for having no series resistor.
+- **Round 4 has taken this up (added 12:00 UTC).** Sterling's 11:22 UTC request for round 4 makes it the last
+  item, kept only if the barriers need no change. What the machine needs from that input is in
+  [item 7](7-changes.md), section 1: the new terminal as pin 6 beside `0V_F`, SW2 kept, J9 left empty, one
+  capacitor so that noise on the station's wire cannot clock the latch, and the name PERMIT RESET.
 
 ### S5. A fault left by the last run ends the next run at its first layer (should-fix; host driver and supervisor)
 
