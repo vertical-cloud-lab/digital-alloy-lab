@@ -1,0 +1,138 @@
+{
+ "C4": {
+  "x": 161.25,
+  "y": 42.5,
+  "rot": 180,
+  "was": {
+   "x": 22.6,
+   "y": 24.3,
+   "rot": 180.0
+  },
+  "value": "22uF",
+  "footprint": "C_1206_3216Metric",
+  "why": "finding No. 1",
+  "courtyard_overlaps": [],
+  "nearest_courtyard": {
+   "ref": "C5",
+   "mm": 0.21
+  },
+  "edge_mm": 2.51,
+  "keepouts": [],
+  "pad_clashes": [],
+  "foreign_copper": [
+   {
+    "pad": "C4.1",
+    "net": "VSYS",
+    "kind": "track"
+   },
+   {
+    "pad": "C4.1",
+    "net": "VSYS",
+    "kind": "track"
+   },
+   {
+    "pad": "C4.1",
+    "net": "VSYS",
+    "kind": "track"
+   },
+   {
+    "pad": "C4.1",
+    "net": "VSYS",
+    "kind": "via"
+   }
+  ],
+  "foreign_nets": [
+   "VSYS"
+  ],
+  "vias_in_pads": [],
+  "free": true
+ },
+ "C5": {
+  "x": 161.0,
+  "y": 45.0,
+  "rot": 180,
+  "was": {
+   "x": 26.85,
+   "y": 28.55,
+   "rot": -90.0
+  },
+  "value": "22uF",
+  "footprint": "C_1206_3216Metric",
+  "why": "finding No. 1",
+  "courtyard_overlaps": [],
+  "nearest_courtyard": {
+   "ref": "C10",
+   "mm": 0.16
+  },
+  "edge_mm": 2.76,
+  "keepouts": [],
+  "pad_clashes": [],
+  "foreign_copper": [
+   {
+    "pad": "C5.2",
+    "net": "+5V",
+    "kind": "track"
+   }
+  ],
+  "foreign_nets": [
+   "+5V"
+  ],
+  "vias_in_pads": [
+   {
+    "pad": "C5.1",
+    "net": "+5V"
+   }
+  ],
+  "free": true
+ },
+ "D3": {
+  "x": 161.5,
+  "y": 47.5,
+  "rot": 0,
+  "was": {
+   "x": 160.79,
+   "y": 44.19,
+   "rot": -90.0
+  },
+  "value": "B5819W",
+  "footprint": "D_SOD-123",
+  "why": "finding No. 1",
+  "courtyard_overlaps": [],
+  "nearest_courtyard": {
+   "ref": "C10",
+   "mm": 0.18
+  },
+  "edge_mm": 2.21,
+  "keepouts": [],
+  "pad_clashes": [],
+  "foreign_copper": [],
+  "foreign_nets": [],
+  "vias_in_pads": [],
+  "free": true
+ },
+ "C10": {
+  "x": 158.0,
+  "y": 48.0,
+  "rot": 270,
+  "was": {
+   "x": 163.54,
+   "y": 43.44,
+   "rot": -90.0
+  },
+  "value": "10uF",
+  "footprint": "C_0805_2012Metric",
+  "why": "finding No. 1",
+  "courtyard_overlaps": [],
+  "nearest_courtyard": {
+   "ref": "C5",
+   "mm": 0.16
+  },
+  "edge_mm": 7.08,
+  "keepouts": [],
+  "pad_clashes": [],
+  "foreign_copper": [],
+  "foreign_nets": [],
+  "vias_in_pads": [],
+  "free": true
+ }
+}
