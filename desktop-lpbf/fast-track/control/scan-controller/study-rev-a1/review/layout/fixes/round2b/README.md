@@ -55,6 +55,8 @@ passes a pad); and findings 2, 5, 6 and 7 of the report.
 | Crosstalk, with the repo's own model (`sim/si/`) in a scratch copy ([`../../out/crosstalk_rerun.json`](../../out/crosstalk_rerun.json)) | The same 148 net pairs as round 2, each within 0.05 % of its limit of round 2's value. Worst pair 46.7 % of its limit, as in round 2 and rev A |
 | Temperatures, with the repo's own model (`sim/thermal/`) in a scratch copy ([`../../out/thermal_rerun.json`](../../out/thermal_rerun.json)) | Within 0.06 °C of rev A, and equal to round 2 to 0.1 °C, in all 30 cases |
 | Mounting holes and sharp corners (`checks/mounting_holes.json`, `checks/sharp_corners.json`) | As round 2 at the mounting holes (report, finding 11). 72 sharp corners against round 2's 67 (finding 12) |
+| The scan head's RS-422 pairs, ringing and the barrier's capacitance, with the repo's own models ([`../../out/crosstalk_rerun.si.json`](../../out/crosstalk_rerun.si.json)) | Equal to round 2 in every figure |
+| Via holes against the paste apertures; courtyards; the buck converter's nets ([`../../out/via_under_paste.json`](../../out/via_under_paste.json), [`../../out/buck_nodes.json`](../../out/buck_nodes.json)) | Only U1's four thermal vias are under paste, as in round 2. No two courtyards overlap. The buck's switch, feedback and bootstrap nets are round 2's |
 
 Not done: JLCDFM (a vendor tool; the study ran it for round 2).
 
