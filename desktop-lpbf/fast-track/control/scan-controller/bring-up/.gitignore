@@ -1,0 +1,2 @@
+# rehearsals with bringup.py --dry-run; real boards write results/board-<N>.csv, which is committed
+results/DRY-RUN-*.csv

@@ -123,14 +123,14 @@ overshoot U31's input), and set to it if anything had changed them.
 
 | Event | What the Pico does | How fast | Tested |
 |---|---|---|---|
-| Power-up, reset | every output at its off level before anything else; GATE_REQ is the first pin set | first lines of the program | fake pins |
-| Any command before `HELLO` | refuses it, everything stays off | immediately | fake pins, emulator |
-| An unknown or malformed command, a value out of range, a non-printing byte, a line over 48 characters | `ERR ...: all outputs off` | immediately | fake pins (17 bad commands), emulator |
-| Lost USB: no line for 0.5 s (cable out, laptop asleep, `bringup.py` killed) | everything off, session closed; nothing restarts without a new `HELLO` | 0.5 s, plus up to one pass of the loop (about 2 ms, estimate) | fake pins, emulator |
-| A gate job runs out | the PIO leaves GATE_REQ low by itself; the loop then takes the pin back | at the job's end | PIO emulator, fake pins |
-| An exception in the program | everything off, `ERR crash`, then the Pico restarts | immediately | emulator (injected) |
-| The program hangs | WD_HB stops when its leases run out, so the board's heartbeat watchdog drops ARM; the PIO ends any gate job; the RP2350's watchdog resets the chip | ≤ 72 ms (WD_HB), then 3.3-6.1 ms (board); 2 s (reset) | PIO emulator, emulator (injected) |
-| Ctrl-C (Thonny's Stop, mpremote) | everything off, watchdog off, REPL | immediately | emulator |
+| Power-up, reset | every output at its off level before anything else; GATE_REQ is the first pin set | first lines of the program | fake pins; emulator (off levels before `HELLO`) |
+| Any command before `HELLO` | refuses it, everything stays off | immediately | fake pins |
+| An unknown or malformed command, a value out of range, a non-printing byte, a line over 48 characters | `ERR ...: all outputs off` | immediately (emulated: 4.4 ms after `FOO` was sent) | fake pins (17 bad commands); emulator |
+| Lost USB: no line for 0.5 s (cable out, laptop asleep, `bringup.py` killed) | everything off, session closed; nothing restarts without a new `HELLO` | 0.5 s, plus up to one pass of the loop (emulated: 505 ms after the last keepalive) | fake pins; emulator (keepalive stopped; USB unplugged and re-plugged) |
+| A gate job runs out | the PIO leaves GATE_REQ low by itself; the loop then takes the pin back | at the job's end (emulated: `GATE HIGH 50` was high for 50.000 ms) | pioemu, fake pins, emulator |
+| An exception in the program | everything off, `ERR crash`, then the Pico restarts | emulated: off within 4.6 ms, restart 205 ms later | emulator (injected into a copy) |
+| The program hangs | WD_HB stops when its leases run out, so the board's heartbeat watchdog drops ARM; the PIO ends any gate job; the RP2350's watchdog resets the chip | ≤ 72 ms (WD_HB; emulated: 64 ms), then 3.3-6.1 ms (board, simulated); 2 s (reset; emulated: 2.000 s). The frames keep running until the reset (a free-running state machine), so it is the heartbeat watchdog that drops ARM | pioemu, emulator (injected into a copy) |
+| Ctrl-C (Thonny's Stop, mpremote) | everything off, watchdog off, REPL | emulated: off within 3.6 ms; no watchdog reset in the next 3 s | emulator |
 
 Every stop takes each pin back from its state machine to a plain GPIO at its off level, so a stopped output can't be
 moved by whatever its state machine was doing. GATE_REQ goes high only on a `GATE` or `TEST` command, and only as a
@@ -173,14 +173,28 @@ so it needs no feed, and GATE_REQ has its own state machine.
 
 ## Tests without the board
 
-From this folder: `pip install pytest rp2040-pio-emulator pyserial`, then `python -m pytest -q tests/`.
+From this folder: `pip install pytest rp2040-pio-emulator pyserial`, then `python -m pytest -q tests/` (43 pass). The emulator run needs Node.js and its own downloads: [`tests/emu/README.md`](tests/emu/README.md).
 
 | Test | What it shows | Result |
 |---|---|---|
-| [`tests/test_pio_timing.py`](tests/test_pio_timing.py) | the three PIO programs, assembled by MicroPython's own assembler (v1.24.1, [`sim/mp_rp2_asm.py`](sim/mp_rp2_asm.py)), run cycle by cycle in pioemu 0.88.0 | 6 pass: the numbers in the table above (simulated) |
+| [`tests/test_pio_timing.py`](tests/test_pio_timing.py) | the three PIO programs, assembled by MicroPython's own assembler (v1.24.1, [`sim/mp_rp2_asm.py`](sim/mp_rp2_asm.py)), run cycle by cycle in pioemu 0.88.0 | 6 pass: the numbers in the Timing table (simulated) |
 | [`tests/test_pico_logic.py`](tests/test_pico_logic.py) | `main.py`'s own command handler and outputs on fake pins ([`sim/fakepico.py`](sim/fakepico.py)): every stop condition above, the bounds, the words each state machine gets | 32 pass |
 | [`tests/test_dry_run.py`](tests/test_dry_run.py) | `bringup.py --dry-run` driven through all of steps 1-11 by scripted answers; a fail, a quit and a walk-away; section C's step numbers match the program's | 5 pass |
-| `tests/emu/` | `main.py` on a real MicroPython build in an emulator | see below |
+| [`tests/emu/`](tests/emu/) | `main.py`, unmodified, on MicroPython's RP2040 build in [rp2040js](https://github.com/wokwi/rp2040js), with a harness that clocks the PIO from emulated time; every edge recorded with its emulated time | 7 scenarios, all as expected ([results](tests/emu/README.md#results-emulated-rp2040js-rp2040-micropython-build-at-125-mhz)): see below |
+
+**The emulator run** (emulated: rp2040js 1.4.4, MicroPython v1.29.0's RP2040 build at 125 MHz; the board's RP2350 at
+150 MHz has exact dividers where the RP2040 has fractional ones):
+
+| Check | Emulated |
+|---|---|
+| Before `HELLO` | GATE_REQ, WD_HB, SYNC and data low, CLK high |
+| SYNC | a rising edge every 9.994 µs (9.992 or 10.000 µs: 125 MHz / 4.164; 10.000 µs at 150 MHz / 5) |
+| CLK | 2.00 MHz, high 7 and low 8 state-machine cycles |
+| WD_HB | 1.000 ms high, 1.000 ms low; 1.067 ms low at each lease boundary |
+| GATE_REQ, `GATE PULSE 2` | 500.000 µs high, 500.000 µs low, 1.000 kHz exactly; `GATE HIGH 50`: 50.000 ms |
+| Lost keepalive; USB unplugged | everything off 505 ms after the last keepalive; 453 ms after the unplug, and still off after re-plugging (`session=0`) |
+| `FOO`; Ctrl-C | everything off within 4.4 ms; within 3.6 ms, with the watchdog off (no reset in the next 3 s) |
+| Injected crash; injected hang | off within 4.6 ms, then a restart; WD_HB stops after 64 ms and the watchdog resets the chip after 2.000 s |
 
 ## What still needs the real board
 

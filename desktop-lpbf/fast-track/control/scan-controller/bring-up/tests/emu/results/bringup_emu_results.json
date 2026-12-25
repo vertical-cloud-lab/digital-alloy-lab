@@ -1,0 +1,781 @@
+{
+ "label": "emulated (rp2040js 1.4.4 + emu harness, MicroPython v1.29.0 RPI_PICO build, RP2040 at 125 MHz)",
+ "main_sequence": {
+  "banner": [
+   "bringup 2026-12-25.1 ready: all outputs off; waiting for HELLO"
+  ],
+  "levels_before_hello": {
+   "GP2": 1,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0
+  },
+  "hello_reply": "OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off",
+  "frames_reply": "OK FRAMES ON",
+  "hb_reply": "OK HB ON",
+  "gate_reply": "OK GATE PULSE 2",
+  "stop_text": "EV STOP keepalive: nothing from the laptop for 500 ms; all outputs off",
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 1980000016,
+   "wall_s": 2.599,
+   "emu_per_wall": 0.7617,
+   "busy_wall_s": 2.565,
+   "emu_per_busy_wall": 0.772,
+   "resets": 0,
+   "edges": 3975757,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 240,
+   "serial_h2d_bytes": 43,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 48
+  },
+  "t_ms": {
+   "ready_seen_by": 600.0,
+   "hello_sent": 600.0,
+   "frames_on_sent": 620.0,
+   "hb_on_sent": 640.0,
+   "gate_pulse_sent": 660.0,
+   "last_K_sent": 980.000008,
+   "end": 1980.000016
+  },
+  "levels_just_before_hello_csv": {
+   "GP2": 1,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0,
+   "GP10": 0,
+   "GP11": 0,
+   "GP13": 1,
+   "GP15": 0,
+   "GP24": 1,
+   "GP25": 0
+  },
+  "SYNC_GP3": {
+   "window_ms": [
+    680.0,
+    980.000008
+   ],
+   "rising_period": {
+    "n": 30018,
+    "mean_ns": 9993.75,
+    "min_ns": 9992,
+    "max_ns": 10000,
+    "distinct_ns": [
+     9992,
+     10000
+    ]
+   },
+   "high": {
+    "n": 30018,
+    "mean_ns": 9494.0,
+    "min_ns": 9488,
+    "max_ns": 9496,
+    "distinct_ns": [
+     9488,
+     9496
+    ]
+   },
+   "low": {
+    "n": 30019,
+    "mean_ns": 499.75,
+    "min_ns": 496,
+    "max_ns": 504,
+    "distinct_ns": [
+     496,
+     504
+    ]
+   }
+  },
+  "CLK_GP2": {
+   "window_ms": [
+    680.0,
+    682.0
+   ],
+   "period": {
+    "n": 4002,
+    "mean_ns": 499.688,
+    "min_ns": 496,
+    "max_ns": 504,
+    "distinct_ns": [
+     496,
+     504
+    ]
+   },
+   "high": {
+    "n": 4002,
+    "mean_ns": 233.187,
+    "min_ns": 232,
+    "max_ns": 240,
+    "distinct_ns": [
+     232,
+     240
+    ]
+   },
+   "low": {
+    "n": 4002,
+    "mean_ns": 266.501,
+    "min_ns": 264,
+    "max_ns": 272,
+    "distinct_ns": [
+     264,
+     272
+    ]
+   }
+  },
+  "WD_HB_GP9": {
+   "window_ms": [
+    680.0,
+    980.000008
+   ],
+   "high": {
+    "n": 148,
+    "mean_ns": 999999.351,
+    "min_ns": 999992,
+    "max_ns": 1000000,
+    "distinct_ns": [
+     999992,
+     1000000
+    ]
+   },
+   "low": {
+    "n": 149,
+    "mean_ns": 1017001.611,
+    "min_ns": 999992,
+    "max_ns": 1066672,
+    "distinct_ns": [
+     999992,
+     1000000,
+     1066664,
+     1066672
+    ]
+   },
+   "lease_gap_lows": {
+    "n": 38,
+    "mean_ns": 1066666.105,
+    "min_ns": 1066664,
+    "max_ns": 1066672,
+    "distinct_ns": [
+     1066664,
+     1066672
+    ]
+   },
+   "period": {
+    "n": 148,
+    "mean_ns": 2016665.405,
+    "min_ns": 1999992,
+    "max_ns": 2066672,
+    "distinct_ns": [
+     1999992,
+     2000000,
+     2066664,
+     2066672
+    ]
+   }
+  },
+  "GATE_REQ_GP8": {
+   "window_ms": [
+    680.0,
+    980.000008
+   ],
+   "high": {
+    "n": 300,
+    "mean_ns": 500000.0,
+    "min_ns": 500000,
+    "max_ns": 500000,
+    "distinct_ns": [
+     500000
+    ]
+   },
+   "low": {
+    "n": 299,
+    "mean_ns": 500000.0,
+    "min_ns": 500000,
+    "max_ns": 500000,
+    "distinct_ns": [
+     500000
+    ]
+   },
+   "period": {
+    "n": 299,
+    "mean_ns": 1000000.0,
+    "min_ns": 1000000,
+    "max_ns": 1000000,
+    "distinct_ns": [
+     1000000
+    ]
+   }
+  },
+  "first_edge_after_cmd_ms": {
+   "GP3_after_FRAMES_ON": 621.880496,
+   "GP9_after_HB_ON": 641.180448,
+   "GP8_after_GATE_PULSE": 662.470304
+  },
+  "keepalive_stop": {
+   "last_K_ms": 980.000008,
+   "outputs": {
+    "GP2": {
+     "final_level": 1,
+     "off_level": 1,
+     "last_change_ms": 1485.092656
+    },
+    "GP3": {
+     "final_level": 0,
+     "off_level": 0,
+     "last_change_ms": 1485.107472
+    },
+    "GP4": {
+     "final_level": 0,
+     "off_level": 0,
+     "last_change_ms": 1485.092656
+    },
+    "GP5": {
+     "final_level": 0,
+     "off_level": 0,
+     "last_change_ms": 1485.092656
+    },
+    "GP6": {
+     "final_level": 0,
+     "off_level": 0,
+     "last_change_ms": null
+    },
+    "GP8": {
+     "final_level": 0,
+     "off_level": 0,
+     "last_change_ms": 1480.970304
+    },
+    "GP9": {
+     "final_level": 0,
+     "off_level": 0,
+     "last_change_ms": 1485.064888
+    }
+   },
+   "latest_change_after_last_K_ms": 505.10746399999994
+  },
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> FRAMES ON"
+   ],
+   [
+    640.0,
+    "<< OK FRAMES ON"
+   ],
+   [
+    640.0,
+    ">> HB ON"
+   ],
+   [
+    660.0,
+    "<< OK HB ON"
+   ],
+   [
+    660.0,
+    ">> GATE PULSE 2"
+   ],
+   [
+    680.0,
+    "<< OK GATE PULSE 2"
+   ],
+   [
+    680.0,
+    ">> K"
+   ],
+   [
+    780.0,
+    ">> K"
+   ],
+   [
+    880.0,
+    ">> K"
+   ],
+   [
+    980.0,
+    ">> K"
+   ]
+  ],
+  "wall_s": 8.0
+ },
+ "unknown_command": {
+  "reply": "ERR unknown command 'FOO' (HELP lists them): all outputs off",
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 830000000,
+   "wall_s": 1.329,
+   "emu_per_wall": 0.6246,
+   "busy_wall_s": 1.313,
+   "emu_per_busy_wall": 0.6322,
+   "resets": 0,
+   "edges": 518212,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 230,
+   "serial_h2d_bytes": 41,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 48
+  },
+  "t_FOO_sent_ms": 730.0,
+  "levels_after": {
+   "GP2": 1,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0
+  },
+  "last_change_after_FOO_ms": {
+   "GP2": 4.410624,
+   "GP3": 4.425536,
+   "GP4": 4.402128,
+   "GP5": 4.402128,
+   "GP6": -730.0,
+   "GP8": 4.323256,
+   "GP9": 4.382952
+  },
+  "GP8_edges_after_FOO": 2,
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> FRAMES ON"
+   ],
+   [
+    640.0,
+    ">> HB ON"
+   ],
+   [
+    660.0,
+    ">> GATE PULSE 2"
+   ],
+   [
+    680.0,
+    ">> K"
+   ],
+   [
+    730.0,
+    ">> FOO"
+   ],
+   [
+    780.0,
+    "<< OK FRAMES ON\r\nOK HB ON\r\nOK GATE PULSE 2\r\nERR unknown command 'FOO' (HELP lists them): all outputs off"
+   ]
+  ],
+  "wall_s": 2.1
+ },
+ "gate_high_50": {
+  "reply": "OK GATE HIGH 50",
+  "done": "EV GATE DONE",
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 730000000,
+   "wall_s": 1.082,
+   "emu_per_wall": 0.6748,
+   "busy_wall_s": 1.073,
+   "emu_per_busy_wall": 0.6806,
+   "resets": 0,
+   "edges": 18,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 158,
+   "serial_h2d_bytes": 27,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 48
+  },
+  "GP8_edges_after_cmd": [
+   [
+    622.533072,
+    1
+   ],
+   [
+    672.533072,
+    0
+   ]
+  ],
+  "GP8_high_ns": 50000000,
+  "t_cmd_ms": 620.0,
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> GATE HIGH 50"
+   ],
+   [
+    630.0,
+    "<< OK GATE HIGH 50"
+   ],
+   [
+    630.0,
+    ">> K"
+   ],
+   [
+    655.0,
+    ">> K"
+   ],
+   [
+    680.0,
+    ">> K"
+   ],
+   [
+    705.0,
+    ">> K"
+   ],
+   [
+    730.0,
+    "<< EV GATE DONE"
+   ]
+  ],
+  "wall_s": 1.2
+ },
+ "ctrl_c": {
+  "reply": "OK FRAMES ON\r\nOK HB ON\r\nOK GATE PULSE 2\r\nbringup stopped by Ctrl-C: all outputs off, watchdog off; REPL follows\r\nMicroPython v1.29.0 on 2026-08-24; Raspberry Pi Pico with RP2040\r\nType \"help()\" for more information.\r\n>>>",
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 3780000000,
+   "wall_s": 1.305,
+   "emu_per_wall": 2.8965,
+   "busy_wall_s": 1.291,
+   "emu_per_busy_wall": 2.9287,
+   "resets": 0,
+   "edges": 514505,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 347,
+   "serial_h2d_bytes": 38,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 48
+  },
+  "t_ctrl_c_ms": 730.0,
+  "levels_after": {
+   "GP2": 1,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0
+  },
+  "last_change_after_ctrl_c_ms": {
+   "GP2": 3.605632,
+   "GP3": 3.620352,
+   "GP4": 3.602632,
+   "GP5": 3.602632,
+   "GP6": -730.0,
+   "GP8": -0.029696,
+   "GP9": 2.913728
+  },
+  "chip_resets_in_3s_idle": 0,
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> FRAMES ON"
+   ],
+   [
+    640.0,
+    ">> HB ON"
+   ],
+   [
+    660.0,
+    ">> GATE PULSE 2"
+   ],
+   [
+    680.0,
+    ">> K"
+   ],
+   [
+    780.0,
+    "<< OK FRAMES ON\r\nOK HB ON\r\nOK GATE PULSE 2\r\nbringup stopped by Ctrl-C: all outputs off, watchdog off; REPL follows\r\nMicroPython v1.29.0 on 2026-08-24; Raspberry Pi Pico with RP2040\r\nType \"help()\" for more information.\r\n>>>"
+   ]
+  ],
+  "wall_s": 2.1
+ },
+ "usb_detach": {
+  "usb_configured_ms": [
+   13.73276,
+   1520.182408
+  ],
+  "unread_after_reattach": "OK FRAMES ON\r\nOK HB ON\r\n",
+  "status_after_reattach": "OK STATUS session=0 frames=0 hb=0 gate=LOW PERMIT=0 SERVICE=0 XY_STATUS=0 LASER_PG=0 ARM=0 HOST_OK=0 IN1=0 IN2=0 IN3=0 IN4=0",
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 1830000000,
+   "wall_s": 2.017,
+   "emu_per_wall": 0.9071,
+   "busy_wall_s": 1.993,
+   "emu_per_busy_wall": 0.9183,
+   "resets": 0,
+   "edges": 2491993,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 285,
+   "serial_h2d_bytes": 31,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 54
+  },
+  "t_detach_ms": 710.0,
+  "t_attach_ms": 1510.0,
+  "GP24_VBUS": [
+   [
+    0.0,
+    1
+   ],
+   [
+    710.0,
+    0
+   ],
+   [
+    1510.0,
+    1
+   ]
+  ],
+  "levels_before_attach": {
+   "GP2": 1,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0
+  },
+  "last_change_after_detach_ms": {
+   "GP2": 453.162488,
+   "GP3": 453.177376,
+   "GP4": 453.153992,
+   "GP5": 453.153992,
+   "GP6": -710.0,
+   "GP8": -710.0,
+   "GP9": 452.446792
+  },
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> FRAMES ON"
+   ],
+   [
+    640.0,
+    ">> HB ON"
+   ],
+   [
+    660.0,
+    ">> K"
+   ],
+   [
+    1810.0,
+    ">> STATUS"
+   ],
+   [
+    1830.0,
+    "<< ts off\r\nOK STATUS session=0 frames=0 hb=0 gate=LOW PERMIT=0 SERVICE=0 XY_STATUS=0 LASER_PG=0 ARM=0 HOST_OK=0 IN1=0 IN2=0 IN3=0 IN4=0"
+   ]
+  ],
+  "wall_s": 5.4
+ },
+ "crash": {
+  "reply": "ERR crash: RuntimeError('injected crash',); all outputs off; restarting the Pico",
+  "after_reset": "bringup 2026-12-25.1 ready: all outputs off; waiting for HELLO",
+  "chip_reset_events": [
+   {
+    "cause": "watchdog_force",
+    "t_ms": 934.929352
+   }
+  ],
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 2240000000,
+   "wall_s": 2.317,
+   "emu_per_wall": 0.9668,
+   "busy_wall_s": 2.285,
+   "emu_per_busy_wall": 0.9805,
+   "resets": 1,
+   "edges": 518851,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 314,
+   "serial_h2d_bytes": 43,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 96
+  },
+  "t_crash_sent_ms": 730.0,
+  "levels_just_before_reset": {
+   "GP2": 1,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0
+  },
+  "last_change_before_reset_ms": {
+   "GP2": 4.567024,
+   "GP3": 4.55208,
+   "GP4": 4.531016,
+   "GP5": 4.531016,
+   "GP6": -730.0,
+   "GP8": 0.946712,
+   "GP9": 4.509496
+  },
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> FRAMES ON"
+   ],
+   [
+    640.0,
+    ">> HB ON"
+   ],
+   [
+    660.0,
+    ">> GATE PULSE 2"
+   ],
+   [
+    680.0,
+    ">> K"
+   ],
+   [
+    730.0,
+    ">> CRASH"
+   ],
+   [
+    740.0,
+    "<< OK FRAMES ON\r\nOK HB ON\r\nOK GATE PULSE 2\r\nERR crash: RuntimeError('injected crash',); all outputs off; restarting the Pico"
+   ],
+   [
+    2240.0,
+    "<< bringup 2026-12-25.1 ready: all outputs off; waiting for HELLO"
+   ]
+  ],
+  "wall_s": 3.1
+ },
+ "hang": {
+  "chip_reset_events": [
+   {
+    "cause": "watchdog_timer",
+    "t_ms": 2807.940464
+   }
+  ],
+  "after_reset": "bringup 2026-12-25.1 ready: all outputs off; waiting for HELLO",
+  "exit": {
+   "event": "exit",
+   "reason": "quit",
+   "t_ns": 4220000016,
+   "wall_s": 11.937,
+   "emu_per_wall": 0.3535,
+   "busy_wall_s": 11.79,
+   "emu_per_busy_wall": 0.3579,
+   "resets": 1,
+   "edges": 10062469,
+   "edges_truncated": false,
+   "serial_d2h_bytes": 215,
+   "serial_h2d_bytes": 33,
+   "serial_h2d_dropped": 0,
+   "rp2040js_warnings": 96
+  },
+  "t_hang_sent_ms": 810.0,
+  "WD_HB_last_edge_after_hang_ms": 64.05124,
+  "WD_HB_last_level_before_reset": 0,
+  "WD_HB_edges_after_hang_before_reset": 64,
+  "reset_after_hang_ms": 1997.940464,
+  "SYNC_GP3_edges_between_hang_and_reset": 399838,
+  "levels_just_after_reset": {
+   "GP2": 0,
+   "GP3": 0,
+   "GP4": 0,
+   "GP5": 0,
+   "GP6": 0,
+   "GP8": 0,
+   "GP9": 0
+  },
+  "transcript": [
+   [
+    600.0,
+    ">> HELLO"
+   ],
+   [
+    620.0,
+    "<< OK HELLO bringup 2026-12-25.1 RP2040 125 MHz; all outputs off"
+   ],
+   [
+    620.0,
+    ">> FRAMES ON"
+   ],
+   [
+    640.0,
+    ">> HB ON"
+   ],
+   [
+    660.0,
+    ">> K"
+   ],
+   [
+    710.0,
+    ">> K"
+   ],
+   [
+    760.0,
+    ">> K"
+   ],
+   [
+    810.0,
+    ">> HANG"
+   ],
+   [
+    4220.0,
+    "<< OK FRAMES ON\r\nOK HB ON\r\nbringup 2026-12-25.1 ready: all outputs off; waiting for HELLO"
+   ]
+  ],
+  "wall_s": 24.9
+ }
+}
