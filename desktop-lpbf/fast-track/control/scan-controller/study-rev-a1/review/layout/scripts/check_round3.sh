@@ -90,6 +90,7 @@ if [ -n "$DEST" ]; then
   cp "$W/board/out/drc.json" "$DEST/kicad_drc.json"; cp "$W/board/out/compare.json" "$DEST/against_round2.json"
   cp "$W/board/out/gerber_netlist.json" "$W/raster_netlist.json" "$W/pad_nets.json" "$W/copper_checks.json" "$DEST/"
   cp "$W/board/out/via_pad.json" "$W/board/out/via_other_net.json" "$W/board/out/vias_between_pads.json" "$DEST/"
+  cp "$W/board/out/jlc_table.json" "$W/board/out/jlc_drc.json" "$W/board/out/mounting_holes.json" "$W/board/out/sharp_corners.json" "$W/board/out/refill_check.json" "$DEST/"
   cp "$W/ref/round3.net" "$W/ref/round3_parts.json" "$W/ref/round3_changes.json" "$DEST/"
   sed -i "s#$W/board/out/board.json#round3.kicad_pcb#g; s#$W/board/gerbers#gerbers plotted from round3.kicad_pcb#g; s#$W/#scratch/#g" "$DEST"/*.json "$DEST/SUMMARY.txt"
 fi

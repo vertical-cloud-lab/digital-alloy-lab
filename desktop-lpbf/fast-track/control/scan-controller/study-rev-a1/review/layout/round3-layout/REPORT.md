@@ -72,6 +72,8 @@ no code with the build or with `check_round3.py`. Results are in [`verify/`](ver
 | Isolation | Smallest copper gap per pair of domains on each layer, from the Gerbers | The same as round 2 for every pair. No net has copper in two domains |
 | Spacing | From the Gerbers | Smallest different-net gap 0.15 mm on every layer, via ring 0.149 mm, holes 0.265 mm apart, hole to other-net copper 0.30 mm, copper 0.65 mm from the edge: all as round 2 |
 | Vias near pads | From the Gerbers | 376 vias. The 18 with a hole under 0.20 mm from a pad are round 2's own 18 (main report, finding 3); no new via is among them |
+| JLCPCB's published limits | Each row of its capability table measured from the board (`../scripts/jlc_table.py`), and KiCad's rule engine with the limits as its rule file (`../scripts/jlc_drc.py`) | No row under a limit ([`verify/jlc_table.json`](verify/jlc_table.json)); 0 hits on copper, holes, rings or the edge. The silkscreen rules fire as on round 2 |
+| Mounting holes, sharp corners, pours | `../scripts/mounting_holes.py`, `sharp_corners.py`, `refill_check.py` | The mounting holes are as in round 2 (main report, finding 11). 72 track corners sharper than 90°: round 2's 67 and 5 from the new routing. The pours are current: a refill changes one pour's point list and no area |
 | The build is repeatable | `build_round3.py` run again in a scratch copy of the tree | Same tracks, vias, parts, pads, drawings and zone fills as the board in this folder. `check_round3.py` there: 0 failed checks |
 
 The via fixes of round 2b are not in this board: it starts from round 2 as the request said.

@@ -32,6 +32,11 @@ Gerber netlist: 145 nets, 714 pins, 192 copper groups | shorts 0 | opens 0 | pin
 vias: 376 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 7 | under 0.20: 18 | closest 0.102
 vias beside another net's pad (ring within 0.30 mm): 58 {'0.15-0.20': 43, '0.20-0.25': 11, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 13
 vias between a two-pad part's pads: 25 | within 0.3 mm of the other pad: 11 ['R11', 'R13', 'R16', 'R2', 'R5', 'R52', 'R63', 'C10', 'C12', 'C18', 'C41']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 298
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 16, 'text_height': 199, 'text_thickness': 199}
+mounting holes: other-net tracks, pads or vias under hardware: {'MH4': {'standard washer, 7 mm': 1}} | smallest gap to other copper 0.3 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 12, 'F.Cu': 5, 'In2.Cu': 55} | segments on top of another: 16
+pours: a refill changes 1 of 16 | area before 51981.1696 after 51981.1696 mm2
 against the reference:
     footprints only a/b: [] ['C73', 'C74', 'C75', 'C76', 'C77', 'D12', 'R70', 'R71', 'R72', 'R73', 'R74', 'R75', 'R76', 'R77', 'R78', 'R79', 'R80', 'R81', 'R82', 'R83', 'R84', 'U58', 'U59', 'U60', 'U61']
     footprint diffs: 2 Counter({'value': 1, 'fields': 1})
