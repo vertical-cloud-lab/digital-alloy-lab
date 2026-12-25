@@ -4,8 +4,8 @@ Written by `placer_fix/test_placer_fix.py`: `gen_pcb.py place` run on copies of 
 
 | | Gate | Checks failing (any level) |
 |---|---|---|
-| before | failed | 44 |
-| after | passed | 32 |
+| before | failed | 46 |
+| after | passed | 33 |
 
 Where the parts went (x, y in mm, rotation in degrees):
 
@@ -36,6 +36,7 @@ Checks whose result changed:
 | `U1-COUT-return` | should | FAIL | PASS | 3.7 -> 0.71 |
 | `U36.8-bypass` | later | FAIL | PASS | 2.1 -> 0.45 |
 | `auto:inductor:L1:+5V` | should | FAIL | PASS | 8.32 -> 0.23 |
+| `auto:serves:C30` | should | FAIL | PASS | 1.05 -> 0.07 |
 | `auto:serves:C4` | should | FAIL | PASS | 2.21 -> 0.07 |
 | `auto:serves:C5` | should | FAIL | PASS | 2.02 -> 0.09 |
 

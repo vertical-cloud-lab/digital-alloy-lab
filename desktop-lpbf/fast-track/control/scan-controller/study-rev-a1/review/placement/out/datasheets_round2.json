@@ -15,7 +15,7 @@
     {
      "src": "U1-CIN",
      "status": "FAIL",
-     "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 7.6 mm of copper, loop 16.0 mm",
+     "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 6.5 mm of copper, loop 14.9 mm",
      "level": "later"
     },
     {
@@ -55,7 +55,7 @@
     {
      "src": "U1-CIN",
      "status": "FAIL",
-     "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 7.6 mm of copper, loop 16.0 mm",
+     "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 6.5 mm of copper, loop 14.9 mm",
      "level": "later"
     }
    ],
@@ -83,7 +83,7 @@
     {
      "src": "L1@BUCK_SW~U1.8",
      "status": "PASS",
-     "text": "L1.1 to U1.8: 1.4 mm apart, 4.2 mm of copper",
+     "text": "L1.1 to U1.8: 1.4 mm apart, 3.4 mm of copper",
      "level": "later"
     },
     {
@@ -414,7 +414,7 @@
     {
      "src": "path",
      "status": "INFO",
-     "text": "D1.1 to U1.2: 52.2 mm of copper, 78 mohm, 24.8 nH, 4 layer changes, narrowest 0.60 mm"
+     "text": "D1.1 to U1.2: 51.1 mm of copper, 77 mohm, 24.6 nH, 4 layer changes, narrowest 0.80 mm"
     },
     {
      "src": "5V-to-PS1",
@@ -425,7 +425,7 @@
     {
      "src": "5V-to-PS2",
      "status": "FAIL",
-     "text": "L1.2 to PS2.2: 64.6 mm of copper, 103 mohm, 23.8 nH, 4 layer changes, narrowest 0.40 mm",
+     "text": "L1.2 to PS2.2: 63.7 mm of copper, 101 mohm, 23.5 nH, 4 layer changes, narrowest 0.40 mm",
      "level": "later"
     }
    ],
@@ -458,7 +458,7 @@
     {
      "src": "U1-CBST-sw",
      "status": "PASS",
-     "text": "C6.2 to U1.8: 1.8 mm apart, 3.1 mm of copper",
+     "text": "C6.2 to U1.8: 1.8 mm apart, 2.3 mm of copper",
      "level": "later"
     }
    ],
@@ -483,12 +483,12 @@
     {
      "src": "series_path",
      "status": "INFO",
-     "text": "J1 to U1 through F1 and D1: 59.3 mm of copper (J1.1-F1.1 4.1; F1.2-D1.2 3.0; D1.1-U1.2 52.2), 4 layer changes"
+     "text": "J1 to U1 through F1 and D1: 58.2 mm of copper (J1.1-F1.1 4.1; F1.2-D1.2 3.0; D1.1-U1.2 51.1), 4 layer changes"
     },
     {
      "src": "C1@+24V~U1.2",
      "status": "PASS",
-     "text": "C1.1 to U1.2: 1.5 mm apart, 2.5 mm of copper",
+     "text": "C1.1 to U1.2: 1.5 mm apart, 1.4 mm of copper",
      "level": "later"
     }
    ],
@@ -847,7 +847,7 @@
     {
      "src": "U22.3-bypass",
      "status": "PASS",
-     "text": "C35 (1uF) to U22.3: 1.2 mm apart, 2.3 mm of copper, loop 8.7 mm",
+     "text": "C35 (1uF) to U22.3: 1.2 mm apart, 1.5 mm of copper, loop 8.0 mm",
      "level": "later"
     },
     {
@@ -1028,7 +1028,7 @@
     {
      "src": "PS2.2-bypass",
      "status": "FAIL",
-     "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 10.2 mm of copper, loop 19.3 mm",
+     "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 9.4 mm of copper, loop 18.4 mm",
      "level": "later"
     },
     {
@@ -1198,7 +1198,7 @@
     {
      "src": "ratio_paths",
      "status": "PASS",
-     "text": "connector to TVS 10.7 mm, TVS to the IC 48.6 mm (4.5x)"
+     "text": "connector to TVS 10.7 mm, TVS to the IC 47.5 mm (4.4x)"
     }
    ],
    "what": [
@@ -1222,7 +1222,7 @@
     {
      "src": "inline",
      "status": "PASS",
-     "text": "D2@+24V: 3.6 mm of copper from D1@+24V, on a 0.0 mm stub off the 52.2 mm run to U1.2"
+     "text": "D2@+24V: 3.6 mm of copper from D1@+24V, on a 0.0 mm stub off the 51.1 mm run to U1.2"
     }
    ],
    "what": [
@@ -2037,7 +2037,7 @@
     {
      "src": "C14-c",
      "status": "PASS",
-     "text": "C14.1 to U10.6: 1.9 mm apart, 3.3 mm of copper",
+     "text": "C14.1 to U10.6: 1.9 mm apart, 2.6 mm of copper",
      "level": "later"
     },
     {
@@ -2061,7 +2061,7 @@
     {
      "src": "C61-rc",
      "status": "FAIL",
-     "text": "C61.2 to U52.7: 5.2 mm apart, 17.7 mm of copper",
+     "text": "C61.2 to U52.7: 5.2 mm apart, 16.2 mm of copper",
      "level": "later"
     },
     {
@@ -2085,7 +2085,7 @@
     {
      "src": "R61@DW_RC~U52.7",
      "status": "PASS",
-     "text": "R61.2 to U52.7: 1.4 mm apart, 5.7 mm of copper",
+     "text": "R61.2 to U52.7: 1.4 mm apart, 5.1 mm of copper",
      "level": "later"
     },
     {
@@ -2156,19 +2156,19 @@
     {
      "src": "U12.8-bypass",
      "status": "PASS",
-     "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+     "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.7 mm of copper, loop 8.8 mm",
      "level": "later"
     },
     {
      "src": "U51.8-bypass",
      "status": "PASS",
-     "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+     "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
      "level": "later"
     },
     {
      "src": "U52.8-bypass",
      "status": "FAIL",
-     "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.5 mm of copper, loop 14.0 mm",
+     "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.2 mm of copper, loop 13.2 mm",
      "level": "later"
     }
    ],
@@ -3086,7 +3086,7 @@
     {
      "src": "isolator_runs",
      "status": "INFO",
-     "text": "longest run on each isolator line (mm): XY_CLK 148, XY_SYNC 143, XY_X 145, XY_Y 145, XY_STATUS 123, H_CLK 33, H_SYNC 26, H_X 21, H_Y 22, H_STATUS 42, L_SCLK 14, L_MOSI 14, L_CS 15"
+     "text": "longest run on each isolator line (mm): XY_CLK 148, XY_SYNC 142, XY_X 145, XY_Y 145, XY_STATUS 123, H_CLK 33, H_SYNC 26, H_X 21, H_Y 22, H_STATUS 42, L_SCLK 14, L_MOSI 14, L_CS 15"
     }
    ],
    "what": [

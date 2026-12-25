@@ -66,7 +66,10 @@ GENERIC (each is off unless present; an empty object {} takes the defaults shown
         Every fitted capacitor from a supply net to ground must have, within reach, a pad of a fitted part that uses
         or makes that supply (an IC, module, regulator, inductor, transistor or connector; not another capacitor, a
         resistor, an LED or a test point). A capacitor placed beside a part that is not fitted fails here. Bulk
-        capacitors (bulk_uF and up) get the longer reach.
+        capacitors (bulk_uF and up) get the longer reach. A capacitor within "placed_for_mm" (2) of an unfitted IC
+        whose nearest fitted user is more than three times as far, and at least "placed_for_min_mm" (5) away, also
+        fails, at "placed_for_level" (default: the rule's level): it was placed for the unfitted IC, so it is either
+        meant to be left off with it, or misplaced.
     "inductor_has_capacitor": {"max_gap_mm": 6, "max_path_mm": 15, "level": "must"}
         For every fitted inductor of a switching converter (one pad on a switch node: a net with an IC, transistor
         or diode on it and no capacitor to ground): the other pad's net must have a capacitor to ground within
@@ -75,7 +78,9 @@ GENERIC (each is off unless present; an empty object {} takes the defaults shown
     "supply_pin_decoupling": {"max_gap_mm": 5, "max_path_mm": 12, "level": "should", "prefixes": ["U", "IC"]}
         Every fitted IC must have, for each supply net it is on, a fitted capacitor to ground within reach of one of
         its pads on that net. With pin types in the board (boards updated from a schematic), every power-input pad is
-        checked on its own. The path limit catches a capacitor that is near but joined by a long detour. Without pin
+        checked on its own. ESD clamp arrays (value or footprint matching "protection_regex", with no output pin),
+        transistors with U references and an IC's own VSS return pins are left out. The path limit catches a
+        capacitor that is near but joined by a long detour. Without pin
         types, a supply net is one named like a supply (+5V, VCC, VDD_IO ...), or with two or more capacitors to
         ground, or with 0.5 uF or more to ground; an RC-filtered signal is left alone. A pin that an explicit
         decouple rule names as its "pin" is judged by that rule instead (its limits, its level) and listed here
@@ -85,7 +90,11 @@ GENERIC (each is off unless present; an empty object {} takes the defaults shown
         A part with reference X counts only if its value or footprint says crystal, MHz or kHz.
     "protection_at_connector": {"value_regex": "...", "max_path_mm": 20, "level": "should", "connector_prefixes": [...]}
         Each fitted diode whose value matches (TVS and ESD parts) must be within that much copper of a connector pin
-        on the net it protects, or, if farther, still nearer the connector than every IC pin on that net.
+        on the net it protects, or, if farther, still nearer the connector than every IC pin on that net. A clamp on
+        a supply rail is listed, not judged, unless "rails": "judge".
+
+A rules file may also set "unfitted_value_regex" (for example "^NA[(/]"): parts whose value matches count as not
+fitted, for libraries that mark unfitted parts in the value rather than with KiCad's DNP flag.
 
 Tested on boards it was not written for: see ../oss/README.md.
 """
@@ -134,6 +143,13 @@ class Checker:
         self.netpads = allnets
         self.grounds = set(gl) if gl else {n for n in allnets if GROUND_RE.match(n)}
         self._class = {}
+        rx = rules.get("unfitted_value_regex")          # e.g. "^NA[(/]": parts whose value says not fitted
+        if rx:
+            for part in board.parts.values():
+                if re.search(rx, part.value):
+                    part.dnp = True
+                    for q in part.pads:
+                        q.dnp = True
 
     # ------------------------------------------------------------------ helpers
     def pads(self, spec):
@@ -221,17 +237,24 @@ class Checker:
 
     RAIL_NAME = re.compile(r"(?i)^/?(.*/)?([+-]?\d+V\d*|V(CC|DD|EE|SS|BUS|SYS|BAT|IN|OUT|REF|IO|A|D|M)\w*|[AD]?VDD\w*|\d+V\d+\w*|.*_(VCC|VDD|PWR))")
 
+    # an enable or reset input: an RC on it is a delay, not a supply's capacitor
+    CONTROL_PIN = re.compile(r"(?i)^[~!/]?\{?(N_?|X)?(EN|ENABLE|CE|RST|RESET|MR|CHIP_?PU|SHDN|RUN|PWR_?ON|POR)\}?$")
+
     def is_rail(self, net):
         """A supply net, told from a filtered signal: named like a supply, or carrying two or more capacitors to
         ground, or at least 0.5 uF to ground."""
         if net not in self._class:
             caps = self.rail_caps(net)
             total = sum(cap_farads(c.value) or 0.0 for (c, _, _) in caps)
-            self._class[net] = bool(caps) and (bool(self.RAIL_NAME.match(net)) or len(caps) >= 2 or total >= 0.5e-6)
+            pins = [q for q in self.netpads.get(net, ()) if q.pinfunc and q.pintype not in ("", "passive", "unspecified")]
+            control = bool(pins) and all(self.CONTROL_PIN.match(t) for q in pins for t in q.pinfunc.split("/"))
+            self._class[net] = bool(caps) and (bool(self.RAIL_NAME.match(net)) or
+                                               (not control and (len(caps) >= 2 or total >= 0.5e-6)))
         return self._class[net]
 
     def add(self, rid, typ, level, status, meas, text, for_=(), why="", source=""):
-        ratio = max([m[1] / m[2] for m in meas if m[2] and m[1] is not None and m[1] != float("inf")] +
+        ratio = max([(m[2] / max(m[1], 1e-9) if m[3:] == ("min",) else m[1] / m[2])
+                     for m in meas if m[2] and m[1] is not None and m[1] != float("inf")] +
                     [99.0 for m in meas if m[1] is None or m[1] == float("inf")] + [0.0])
         self.results.append(dict(id=rid, type=typ, level=level, status=status,
                                  measures=[dict(what=m[0], value=None if m[1] is None or m[1] == float("inf") else round(m[1], 2),
@@ -255,7 +278,7 @@ class Checker:
                 out.append((name, value, limit))
             else:
                 ok = ok and value >= limit - 1e-9
-                out.append((name, limit, value if value else 1e-9))      # ratio > 1 when below the minimum
+                out.append((name, value, limit, "min"))                   # add() turns this into limit / value
         return ok, out
 
     # ------------------------------------------------------------------ explicit rules
@@ -389,8 +412,12 @@ class Checker:
             for v in self.b.vias:
                 if v["net"] == q.net and q.bbox[0] <= v["x"] <= q.bbox[2] and q.bbox[1] <= v["y"] <= q.bbox[3]:
                     n += 1
+        smd = [q for q in pad if q.drill == 0]
+        own = [q for q in pad if q.drill > 0 and any(s.bbox[0] <= q.x <= s.bbox[2] and s.bbox[1] <= q.y <= s.bbox[3] for s in smd)]
+        n += len(own)
         ok, m = self.judge([("vias", float(n), r.get("min"), "min")])
-        return ("PASS" if ok else "FAIL"), m, f"{r['pad']}: {n} vias in the pad"
+        return ("PASS" if ok else "FAIL"), m, (f"{r['pad']}: {n} vias in the pad"
+                                              + (f" ({len(own)} of them the footprint's own, drill {min(q.drill for q in own):.2f} mm)" if own else ""))
 
     def rule_vias_near(self, r):
         pp, pad = self.pads(r["pad"])
@@ -516,8 +543,14 @@ class Checker:
                 la not in planes and lb not in planes
         ta = [t for t in self.b.tracks if t["net"] in A]
         tb = [t for t in self.b.tracks if t["net"] in B]
+        for z in self.b.zones:                  # b's pours: their outline edges, as tracks of no width
+            if z["net"] in B:
+                ring = z["outer"]
+                tb += [dict(net=z["net"], layer=z["layer"], a=ring[i], b=ring[(i + 1) % len(ring)], w=0.0,
+                            len=math.hypot(ring[(i + 1) % len(ring)][0] - ring[i][0], ring[(i + 1) % len(ring)][1] - ring[i][1]))
+                       for i in range(len(ring))]
         if not ta or not tb:
-            return "PASS", [], f"{'/'.join(A)} or {'/'.join(B)} has no track"
+            return "PASS", [], f"{'/'.join(A)} or {'/'.join(B)} has no track or pour"
         step, par, same_min, where = 0.2, 0.0, float("inf"), None
         for t in ta:
             n = max(1, int(t["len"] / step))
@@ -605,6 +638,16 @@ class Checker:
                 continue
             g, _, qb = self.gap(mine, users)
             text = f"{part.ref} ({part.value}) on {net}: nearest fitted user is {qb.name} at {g:.1f} mm"
+            unfit_ic = [q for q in unfit if self.b.parts[q.ref].prefix in o.get("placed_for_prefixes", ["U", "IC"])]
+            if unfit_ic and g <= lim:           # placed for an IC that is not fitted, with another user merely in reach
+                gu, _, qu = self.gap(mine, unfit_ic)            # (farther than lim, the plain check below fails it)
+                near_lim = max(3.0 * gu, o.get("placed_for_min_mm", 5.0))
+                if gu <= o.get("placed_for_mm", 2.0) and g > near_lim:
+                    self.add(f"auto:serves:{part.ref}", "capacitor_serves_something", o.get("placed_for_level", level),
+                             "FAIL", [("mm to the nearest fitted user", g, round(near_lim, 2))],
+                             f"{part.ref} ({part.value}) on {net}: placed {gu:.1f} mm from {qu.name}, which is not fitted; "
+                             f"the nearest fitted user is {qb.name} at {g:.1f} mm", [part.ref])
+                    continue
             if g > lim and unfit:
                 gu, _, qu = self.gap(mine, unfit)
                 if gu < g:
@@ -663,14 +706,23 @@ class Checker:
         for part in self.b.parts.values():
             if part.dnp or part.prefix not in prefixes or len(part.pads) < min_pads or self.skip_generic(part.ref, o):
                 continue
-            typed = [q for q in part.pads if q.pintype in ("power_in",) and q.net and q.net not in self.grounds]
+            if re.search(o.get("protection_regex", TVS_RE), part.value + " " + part.fpid) and \
+                    not any(q.pintype in ("output", "power_out", "tri_state") or re.match(r"(?i)^(V?OUT\d*|EN|ENABLE)$", q.pinfunc)
+                            for q in part.pads):
+                continue                        # a pure ESD clamp array (no switch, no output): its supply pin only biases the diodes
+            funcs = {q.pinfunc.upper() for q in part.pads if q.pinfunc}
+            if funcs and funcs <= {"G", "D", "S", "B", "C", "E"}:
+                continue                        # a transistor with a U reference
+            returns = {q.net for q in part.pads if q.net and GROUND_RE.match(q.pinfunc or "")} - self.grounds
+            typed = [q for q in part.pads if q.pintype in ("power_in",) and q.net and q.net not in self.grounds
+                     and q.net not in returns]
             groups = {}
             if typed:
                 for q in typed:
                     groups[(q.net, q.num)] = [q]
             else:
                 for q in part.pads:
-                    if q.net and q.net not in self.grounds and self.is_rail(q.net):
+                    if q.net and q.net not in self.grounds and q.net not in returns and self.is_rail(q.net):
                         groups.setdefault((q.net, ""), []).append(q)
             for (net, num), pins in groups.items():
                 if self.is_switch_node(net):
@@ -680,7 +732,8 @@ class Checker:
                     self.add(f"auto:decoupling:{part.ref}:{net}{':' + num if num else ''}", "supply_pin_decoupling",
                              "info", "INFO", [], f"{part.ref} on {net}: judged by the explicit rule {rid}", [part.ref])
                     continue
-                caps = self.rail_caps(net) or self.rail_caps(net, any_return=True)
+                caps = self.rail_caps(net) + [t for t in self.rail_caps(net, any_return=True) if t[2].net in returns]
+                caps = caps or self.rail_caps(net, any_return=True)
                 if not caps:
                     if typed:
                         named = bool(self.RAIL_NAME.match(net))
@@ -752,6 +805,13 @@ class Checker:
                 cp = [u for u in self.netpads[q.net] if self.b.parts[u.ref].prefix in conns and not self.b.parts[u.ref].dnp]
                 if not cp:
                     continue                    # this line does not reach a connector directly (a supply rail, say)
+                if o.get("rails", "info") != "judge" and self.is_rail(q.net):
+                    g, _, qc = self.gap([q], cp)
+                    self.add(f"auto:protection:{part.ref}:{q.net}", "protection_at_connector", "info", "INFO", [],
+                             f"{part.ref}.{q.num} ({part.value}) on {q.net}: a clamp on a supply rail, {g:.1f} mm in a "
+                             f"straight line from {qc.name} (not judged; set \"rails\": \"judge\" or write a named rule)",
+                             [part.ref])
+                    continue
                 p = self.path([q], cp)
                 if p is None:
                     g, _, qc = self.gap([q], cp)
@@ -769,7 +829,7 @@ class Checker:
                     ahead = []
                     for u in self.netpads[q.net]:
                         up = self.b.parts[u.ref]
-                        if up.dnp or up.prefix not in ("U", "IC", "Q", "A"):
+                        if up.dnp or up.ref == part.ref or up.prefix not in ("U", "IC", "Q", "A"):
                             continue
                         pu = self.path(cq, [u])
                         if pu and pu["length_mm"] < pl:
@@ -825,7 +885,8 @@ def report_md(results, board_path, rules_path, fail_on):
     rows = sorted(results, key=lambda r: (0 if id(r) in ids else order[r["status"]], -r["ratio"]))
     out = [f"# Placement check: {os.path.basename(board_path)}", "",
            f"Rules: `{os.path.basename(rules_path)}`. {len(results)} checks: {n['PASS']} pass, {n['FAIL']} fail, "
-           f"{n['INFO']} listed for information, {n['SKIP']} skipped (part not fitted), {n['ERROR']} rule errors.", "",
+           f"{n['INFO']} listed for information, {n['SKIP']} skipped (part not fitted, or needs routed copper), "
+           f"{n['ERROR']} rule errors.", "",
            f"**Gate ({', '.join(fail_on)}): {'FAILED, ' + str(len(gate)) + ' findings' if gate else 'passed'}**", "",
            "The gate's findings come first, then the other misses (levels the gate does not fail on: a worklist), then "
            "the rest; each group is sorted by how far it is over its limit (measured / limit).", "",

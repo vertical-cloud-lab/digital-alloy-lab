@@ -120,12 +120,12 @@
     },
     {
      "what": "copper mm",
-     "value": 2.53,
+     "value": 1.45,
      "limit": 20.0
     }
    ],
    "ratio": 0.15,
-   "text": "C1.1 to U1.2: 1.5 mm apart, 2.5 mm of copper",
+   "text": "C1.1 to U1.2: 1.5 mm apart, 1.4 mm of copper",
    "parts": [
     "C1"
    ],
@@ -170,17 +170,17 @@
     },
     {
      "what": "copper mm",
-     "value": 7.57,
+     "value": 6.49,
      "limit": 5.0
     },
     {
      "what": "loop mm",
-     "value": 15.98,
+     "value": 14.9,
      "limit": 12.0
     }
    ],
-   "ratio": 1.51,
-   "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 7.6 mm of copper, loop 16.0 mm",
+   "ratio": 1.3,
+   "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 6.5 mm of copper, loop 14.9 mm",
    "parts": [
     "C3"
    ],
@@ -200,12 +200,12 @@
     },
     {
      "what": "copper mm",
-     "value": 4.24,
+     "value": 3.41,
      "limit": 6.0
     }
    ],
-   "ratio": 0.71,
-   "text": "L1.1 to U1.8: 1.4 mm apart, 4.2 mm of copper",
+   "ratio": 0.57,
+   "text": "L1.1 to U1.8: 1.4 mm apart, 3.4 mm of copper",
    "parts": [
     "L1"
    ],
@@ -328,12 +328,12 @@
     },
     {
      "what": "copper mm",
-     "value": 3.08,
+     "value": 2.27,
      "limit": 6.0
     }
    ],
    "ratio": 0.6,
-   "text": "C6.2 to U1.8: 1.8 mm apart, 3.1 mm of copper",
+   "text": "C6.2 to U1.8: 1.8 mm apart, 2.3 mm of copper",
    "parts": [
     "C6"
    ],
@@ -478,12 +478,12 @@
     },
     {
      "what": "copper mm",
-     "value": 5.91,
+     "value": 4.43,
      "limit": 8.0
     }
    ],
    "ratio": 0.8,
-   "text": "R6.1 to U1.8: 4.0 mm apart, 5.9 mm of copper",
+   "text": "R6.1 to U1.8: 4.0 mm apart, 4.4 mm of copper",
    "parts": [
     "R6"
    ],
@@ -623,8 +623,8 @@
    "measures": [
     {
      "what": "vias",
-     "value": 4,
-     "limit": 4.0
+     "value": 4.0,
+     "limit": 4
     }
    ],
    "ratio": 1.0,
@@ -669,17 +669,17 @@
    "measures": [
     {
      "what": "copper mm",
-     "value": 64.6,
+     "value": 63.73,
      "limit": null
     },
     {
      "what": "mohm",
-     "value": 102.57,
+     "value": 101.38,
      "limit": 100.0
     },
     {
      "what": "nH",
-     "value": 23.78,
+     "value": 23.51,
      "limit": null
     },
     {
@@ -693,8 +693,8 @@
      "limit": 0.4
     }
    ],
-   "ratio": 1.03,
-   "text": "L1.2 to PS2.2: 64.6 mm of copper, 103 mohm, 23.8 nH, 4 layer changes, narrowest 0.40 mm",
+   "ratio": 1.01,
+   "text": "L1.2 to PS2.2: 63.7 mm of copper, 101 mohm, 23.5 nH, 4 layer changes, narrowest 0.40 mm",
    "parts": [],
    "why": "5 V feed to the laser side's DC-DC module",
    "source": ""
@@ -883,12 +883,12 @@
     },
     {
      "what": "copper mm",
-     "value": 36.54,
+     "value": 35.29,
      "limit": null
     }
    ],
    "ratio": 0.0,
-   "text": "R51.2 to U41.4: 23.7 mm apart, 36.5 mm of copper",
+   "text": "R51.2 to U41.4: 23.7 mm apart, 35.3 mm of copper",
    "parts": [
     "R51"
    ],
@@ -908,12 +908,12 @@
     },
     {
      "what": "copper mm",
-     "value": 34.87,
+     "value": 33.62,
      "limit": null
     }
    ],
    "ratio": 0.0,
-   "text": "R52.2 to U42.4: 23.4 mm apart, 34.9 mm of copper",
+   "text": "R52.2 to U42.4: 23.4 mm apart, 33.6 mm of copper",
    "parts": [
     "R52"
    ],
@@ -933,12 +933,12 @@
     },
     {
      "what": "copper mm",
-     "value": 44.54,
+     "value": 43.28,
      "limit": null
     }
    ],
    "ratio": 0.0,
-   "text": "R53.2 to U43.4: 28.3 mm apart, 44.5 mm of copper",
+   "text": "R53.2 to U43.4: 28.3 mm apart, 43.3 mm of copper",
    "parts": [
     "R53"
    ],
@@ -958,12 +958,12 @@
     },
     {
      "what": "copper mm",
-     "value": 18.55,
+     "value": 17.3,
      "limit": null
     }
    ],
    "ratio": 0.0,
-   "text": "R54.2 to U44.4: 15.0 mm apart, 18.6 mm of copper",
+   "text": "R54.2 to U44.4: 15.0 mm apart, 17.3 mm of copper",
    "parts": [
     "R54"
    ],
@@ -1166,17 +1166,17 @@
     },
     {
      "what": "copper mm",
-     "value": 1.62,
+     "value": 1.66,
      "limit": 6.0
     },
     {
      "what": "loop mm",
-     "value": 8.74,
+     "value": 8.77,
      "limit": 15.0
     }
    ],
    "ratio": 0.58,
-   "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+   "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.7 mm of copper, loop 8.8 mm",
    "parts": [],
    "why": "supply bypass for U12",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
@@ -1194,17 +1194,17 @@
     },
     {
      "what": "copper mm",
-     "value": 1.62,
+     "value": 1.66,
      "limit": 6.0
     },
     {
      "what": "loop mm",
-     "value": 8.74,
+     "value": 8.77,
      "limit": 15.0
     }
    ],
    "ratio": 0.58,
-   "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+   "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.7 mm of copper, loop 8.8 mm",
    "parts": [
     "C53"
    ],
@@ -1398,17 +1398,17 @@
     },
     {
      "what": "copper mm",
-     "value": 1.61,
+     "value": 1.64,
      "limit": 6.0
     },
     {
      "what": "loop mm",
-     "value": 8.72,
+     "value": 8.76,
      "limit": 15.0
     }
    ],
    "ratio": 0.58,
-   "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+   "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
    "parts": [],
    "why": "supply bypass for U51",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
@@ -1426,17 +1426,17 @@
     },
     {
      "what": "copper mm",
-     "value": 1.61,
+     "value": 1.64,
      "limit": 6.0
     },
     {
      "what": "loop mm",
-     "value": 8.72,
+     "value": 8.76,
      "limit": 15.0
     }
    ],
    "ratio": 0.58,
-   "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+   "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
    "parts": [
     "C66"
    ],
@@ -1456,17 +1456,17 @@
     },
     {
      "what": "copper mm",
-     "value": 3.48,
+     "value": 3.24,
      "limit": 6.0
     },
     {
      "what": "loop mm",
-     "value": 14.04,
+     "value": 13.2,
      "limit": 15.0
     }
    ],
    "ratio": 1.13,
-   "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.5 mm of copper, loop 14.0 mm",
+   "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.2 mm of copper, loop 13.2 mm",
    "parts": [],
    "why": "supply bypass for U52",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
@@ -1484,17 +1484,17 @@
     },
     {
      "what": "copper mm",
-     "value": 3.48,
+     "value": 3.24,
      "limit": 6.0
     },
     {
      "what": "loop mm",
-     "value": 14.04,
+     "value": 13.2,
      "limit": 15.0
     }
    ],
    "ratio": 1.13,
-   "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.5 mm of copper, loop 14.0 mm",
+   "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.2 mm of copper, loop 13.2 mm",
    "parts": [
     "C67"
    ],
@@ -1854,12 +1854,12 @@
     },
     {
      "what": "copper mm",
-     "value": 3.28,
+     "value": 2.64,
      "limit": 6.0
     }
    ],
    "ratio": 0.62,
-   "text": "C14.1 to U10.6: 1.9 mm apart, 3.3 mm of copper",
+   "text": "C14.1 to U10.6: 1.9 mm apart, 2.6 mm of copper",
    "parts": [
     "C14"
    ],
@@ -2029,12 +2029,12 @@
     },
     {
      "what": "copper mm",
-     "value": 5.74,
+     "value": 5.1,
      "limit": 6.0
     }
    ],
-   "ratio": 0.96,
-   "text": "R61.2 to U52.7: 1.4 mm apart, 5.7 mm of copper",
+   "ratio": 0.85,
+   "text": "R61.2 to U52.7: 1.4 mm apart, 5.1 mm of copper",
    "parts": [
     "R61"
    ],
@@ -2054,12 +2054,12 @@
     },
     {
      "what": "copper mm",
-     "value": 17.7,
+     "value": 16.19,
      "limit": 6.0
     }
    ],
-   "ratio": 2.95,
-   "text": "C61.2 to U52.7: 5.2 mm apart, 17.7 mm of copper",
+   "ratio": 2.7,
+   "text": "C61.2 to U52.7: 5.2 mm apart, 16.2 mm of copper",
    "parts": [
     "C61"
    ],
@@ -2154,12 +2154,12 @@
     },
     {
      "what": "copper mm",
-     "value": 6.99,
+     "value": 6.36,
      "limit": 25.0
     }
    ],
    "ratio": 0.37,
-   "text": "C15.1 to U10.3: 1.8 mm apart, 7.0 mm of copper",
+   "text": "C15.1 to U10.3: 1.8 mm apart, 6.4 mm of copper",
    "parts": [
     "C15"
    ],
@@ -2174,17 +2174,17 @@
    "measures": [
     {
      "what": "copper mm",
-     "value": 11.79,
+     "value": 10.89,
      "limit": null
     },
     {
      "what": "mohm",
-     "value": 69.8,
+     "value": 67.36,
      "limit": null
     },
     {
      "what": "nH",
-     "value": 10.07,
+     "value": 9.68,
      "limit": null
     },
     {
@@ -2199,7 +2199,7 @@
     }
    ],
    "ratio": 0.0,
-   "text": "C15@WD_CLR to U12.3: 11.8 mm of copper, 70 mohm, 10.1 nH, 4 layer changes, narrowest 0.20 mm",
+   "text": "C15@WD_CLR to U12.3: 10.9 mm of copper, 67 mohm, 9.7 nH, 4 layer changes, narrowest 0.20 mm",
    "parts": [],
    "why": "power-on clear to U12",
    "source": ""
@@ -3751,17 +3751,17 @@
     },
     {
      "what": "copper mm",
-     "value": 10.24,
+     "value": 9.36,
      "limit": 10.0
     },
     {
      "what": "loop mm",
-     "value": 19.31,
+     "value": 18.43,
      "limit": 25.0
     }
    ],
    "ratio": 1.22,
-   "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 10.2 mm of copper, loop 19.3 mm",
+   "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 9.4 mm of copper, loop 18.4 mm",
    "parts": [],
    "why": "DC-DC module PS2 input capacitor",
    "source": "B05xxS-1WR3 data sheet"
@@ -3779,17 +3779,17 @@
     },
     {
      "what": "copper mm",
-     "value": 10.24,
+     "value": 9.36,
      "limit": 10.0
     },
     {
      "what": "loop mm",
-     "value": 19.31,
+     "value": 18.43,
      "limit": 25.0
     }
    ],
    "ratio": 1.22,
-   "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 10.2 mm of copper, loop 19.3 mm",
+   "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 9.4 mm of copper, loop 18.4 mm",
    "parts": [
     "C33"
    ],
@@ -3867,17 +3867,17 @@
     },
     {
      "what": "copper mm",
-     "value": 2.3,
+     "value": 1.52,
      "limit": 10.0
     },
     {
      "what": "loop mm",
-     "value": 8.74,
+     "value": 7.97,
      "limit": 25.0
     }
    ],
-   "ratio": 0.35,
-   "text": "C35 (1uF) to U22.3: 1.2 mm apart, 2.3 mm of copper, loop 8.7 mm",
+   "ratio": 0.32,
+   "text": "C35 (1uF) to U22.3: 1.2 mm apart, 1.5 mm of copper, loop 8.0 mm",
    "parts": [],
    "why": "78L05 input capacitor",
    "source": "78L05 data sheet"
@@ -3895,17 +3895,17 @@
     },
     {
      "what": "copper mm",
-     "value": 2.3,
+     "value": 1.52,
      "limit": 10.0
     },
     {
      "what": "loop mm",
-     "value": 8.74,
+     "value": 7.97,
      "limit": 25.0
     }
    ],
-   "ratio": 0.35,
-   "text": "C35 (1uF) to U22.3: 1.2 mm apart, 2.3 mm of copper, loop 8.7 mm",
+   "ratio": 0.32,
+   "text": "C35 (1uF) to U22.3: 1.2 mm apart, 1.5 mm of copper, loop 8.0 mm",
    "parts": [
     "C35"
    ],
@@ -5910,17 +5910,17 @@
   {
    "id": "auto:serves:C30",
    "type": "capacitor_serves_something",
-   "level": "should",
-   "status": "PASS",
+   "level": "later",
+   "status": "FAIL",
    "measures": [
     {
-     "what": "gap mm",
+     "what": "mm to the nearest fitted user",
      "value": 5.23,
-     "limit": 20.0
+     "limit": 5.0
     }
    ],
-   "ratio": 0.26,
-   "text": "C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm",
+   "ratio": 1.05,
+   "text": "C30 (100nF) on +3V3_H: placed 1.3 mm from U37.2, which is not fitted; the nearest fitted user is U36.3 at 5.2 mm",
    "parts": [
     "C30"
    ],

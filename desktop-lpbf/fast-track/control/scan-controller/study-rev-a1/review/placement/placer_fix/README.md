@@ -43,12 +43,12 @@ board instead. Each copy is placed with two hash seeds, to check that the placem
 
 | | Gate | Checks failing (any level) | Parts that move between two runs |
 |---|---|---|---|
-| before | failed: the 7 checks of finding No. 1 | 44 | 10 |
-| after | passed | 32 | 0 |
+| before | failed: the 7 checks of finding No. 1 | 46 | 10 |
+| after | passed | 33 | 0 |
 
-C4 and C5 land 1.4 and 1.9 mm from L1's output pad, and TP2 beside them. Twelve checks go from fail to pass: the seven
-of finding No. 1, R16 and R17 (now at their pins), C30 at U36, and the amplifier's feedback parts C44 and R27. None
-goes from pass to fail.
+C4 and C5 land 1.4 and 1.9 mm from L1's output pad, and TP2 beside them. Thirteen checks go from fail to pass: the
+seven of finding No. 1, R16 and R17 (now at their pins), C30 (now beside U36, not the unfitted U37: two checks), and
+the amplifier's feedback parts C44 and R27 (compared at the same seed). None goes from pass to fail.
 
 ## What this doesn't show
 

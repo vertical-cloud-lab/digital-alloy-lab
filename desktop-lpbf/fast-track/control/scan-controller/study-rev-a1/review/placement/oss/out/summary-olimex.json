@@ -1,0 +1,107 @@
+[
+ {
+  "slug": "olimex-esp32-poe-M2",
+  "name": "Olimex ESP32-PoE rev M2",
+  "repo": "https://github.com/OLIMEX/ESP32-POE",
+  "path": "HARDWARE/ESP32-PoE-hardware-revision-M2/ESP32-PoE_Rev_M2.kicad_pcb",
+  "source": "a48aefca610ede3c000a1c92d3aa2effb6c1650e",
+  "format": 20221018,
+  "layers": 4,
+  "footprints": 143,
+  "tracks": 2528,
+  "vias": 233,
+  "zones": 628,
+  "seconds": 0.8,
+  "exit": 1,
+  "status": "checked",
+  "checks": 26,
+  "gate": "failed",
+  "pass": 24,
+  "fail": 2,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": [
+   {
+    "id": "auto:decoupling:U6:+3.3V:2",
+    "level": "should",
+    "text": "U6 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C22 (22uF/6.3V/20%/X5R/C0603) at 59.7 mm, 62.6 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U9:Spare1:1",
+    "level": "should",
+    "text": "U9 (TPS2378DDAR(HSOIC-8)) pin 1 on Spare1: nearest capacitor C27 (15uF/100V/20%/RM2.5/6.3x11mm(Farnell:1281844)) at 16.1 mm, 20.8 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "olimex-esp32-poe-iso-O",
+  "name": "Olimex ESP32-PoE-ISO rev O",
+  "repo": "https://github.com/OLIMEX/ESP32-POE-ISO",
+  "path": "HARDWARE/ESP32-PoE-ISO-Rev.O/ESP32-PoE-ISO_Rev_O.kicad_pcb",
+  "source": "c19307ecd8a9d8c5703de7a1571cd89945e39c01",
+  "format": 20221018,
+  "layers": 4,
+  "footprints": 147,
+  "tracks": 3790,
+  "vias": 327,
+  "zones": 597,
+  "seconds": 1.2,
+  "exit": 1,
+  "status": "checked",
+  "checks": 28,
+  "gate": "failed",
+  "pass": 25,
+  "fail": 3,
+  "error": 0,
+  "skip": 0,
+  "info": 0,
+  "failures": [
+   {
+    "id": "auto:decoupling:U6:+3.3V:2",
+    "level": "should",
+    "text": "U6 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C22 (22uF/6.3V/20%/X5R/C0603) at 39.3 mm, 38.5 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U5:Spare1:3",
+    "level": "should",
+    "text": "U5 (TX4138(ESOIC-8)) pin 3 on Spare1: nearest capacitor C27 (15uF/100V/20%/RM2.5/6.3x11mm(Farnell:1281844)) at 6.3 mm, 7.6 mm of copper"
+   },
+   {
+    "id": "auto:decoupling:U2:Spare1:1",
+    "level": "should",
+    "text": "U2 (TPS2378DDAR(HSOIC-8)) pin 1 on Spare1: nearest capacitor C24 (100nF/100V/10%/X7R/C0603) at 6.3 mm, 12.0 mm of copper"
+   }
+  ]
+ },
+ {
+  "slug": "olimex-esp32-evb-L",
+  "name": "Olimex ESP32-EVB rev L",
+  "repo": "https://github.com/OLIMEX/ESP32-EVB",
+  "path": "HARDWARE/REV-L/ESP32-EVB_Rev_L.kicad_pcb",
+  "source": "a3ec2f448109cb8f35ce7cb21a027bb7c837ab61",
+  "format": 20221018,
+  "layers": 2,
+  "footprints": 170,
+  "tracks": 3066,
+  "vias": 307,
+  "zones": 664,
+  "seconds": 1.0,
+  "exit": 1,
+  "status": "checked",
+  "checks": 32,
+  "gate": "failed",
+  "pass": 30,
+  "fail": 1,
+  "error": 0,
+  "skip": 0,
+  "info": 1,
+  "failures": [
+   {
+    "id": "auto:decoupling:U3:+3.3V:2",
+    "level": "should",
+    "text": "U3 (ESP32-WROOM-32E-N4) pin 2 on +3.3V: nearest capacitor C27 (100nF/50V/20%/Y5V/C0603) at 51.4 mm, 73.9 mm of copper"
+   }
+  ]
+ }
+]

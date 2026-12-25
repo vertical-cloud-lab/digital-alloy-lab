@@ -623,8 +623,8 @@
    "measures": [
     {
      "what": "vias",
-     "value": 4,
-     "limit": 4.0
+     "value": 4.0,
+     "limit": 4
     }
    ],
    "ratio": 1.0,
@@ -5780,17 +5780,17 @@
   {
    "id": "auto:serves:C30",
    "type": "capacitor_serves_something",
-   "level": "should",
-   "status": "PASS",
+   "level": "later",
+   "status": "FAIL",
    "measures": [
     {
-     "what": "gap mm",
+     "what": "mm to the nearest fitted user",
      "value": 5.23,
-     "limit": 20.0
+     "limit": 5.0
     }
    ],
-   "ratio": 0.26,
-   "text": "C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm",
+   "ratio": 1.05,
+   "text": "C30 (100nF) on +3V3_H: placed 1.3 mm from U37.2, which is not fitted; the nearest fitted user is U36.3 at 5.2 mm",
    "parts": [
     "C30"
    ],

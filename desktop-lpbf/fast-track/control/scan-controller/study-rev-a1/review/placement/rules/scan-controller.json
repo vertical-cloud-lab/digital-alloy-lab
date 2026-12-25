@@ -15,7 +15,8 @@
  "generic": {
   "capacitor_serves_something": {
    "max_gap_mm": 20.0,
-   "level": "should"
+   "level": "should",
+   "placed_for_level": "later"
   },
   "inductor_has_capacitor": {
    "max_gap_mm": 6.0,

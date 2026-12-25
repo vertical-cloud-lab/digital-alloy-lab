@@ -245,7 +245,10 @@ for i in range(1, 5):
         near("D54@FL4", opto, "reverse-protection diode across the optocoupler LED", level="later", gap=6.0, path=10.0, source="practice")
 
 GENERIC = {
-    "capacitor_serves_something": {"max_gap_mm": 20.0, "level": "should"},
+    "capacitor_serves_something": {"max_gap_mm": 20.0, "level": "should",
+                                   # C30 is U37's bypass capacitor: U37 and its TVS D24 are not fitted, C30 is
+                                   # (design.py:241). Harmless, so later: fit it with U37 or leave it off with it
+                                   "placed_for_level": "later"},
     "inductor_has_capacitor": {"max_gap_mm": 6.0, "max_path_mm": 15.0, "level": "should"},
     "supply_pin_decoupling": {"max_gap_mm": 5.0, "max_path_mm": 12.0, "level": "should", "prefixes": ["U"]},
     "protection_at_connector": {"max_path_mm": 20.0, "level": "should"},

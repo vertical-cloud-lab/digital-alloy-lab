@@ -1,6 +1,6 @@
 # Placement check: round 2 with the corrected placement for finding No. 1 (not rerouted: --unrouted)
 
-Rules: `scan-controller.json`. 294 checks: 181 pass, 39 fail, 68 listed for information, 6 skipped (part not fitted), 0 rule errors.
+Rules: `scan-controller.json`. 294 checks: 180 pass, 40 fail, 68 listed for information, 6 skipped (part not fitted, or needs routed copper), 0 rule errors.
 
 **Gate (must, should): passed**
 
@@ -43,6 +43,7 @@ The gate's findings come first, then the other misses (levels the gate does not 
 | FAIL | later | `C46-serves-U26.7` | C46 (1uF 25V) to U26.7: 2.1 mm apart, 2.7 mm of copper, loop 16.1 mm | gap mm 3; copper mm 6; loop mm 15 | 1.1 | C46 is the capacitor meant for this pin: amplifier supply bypass (OPA197 data sheet, layout) |
 | FAIL | later | `PS1.2-bypass` | C18 (10uF) to PS1.2: 5.2 mm apart, 6.6 mm of copper, loop 17.1 mm | gap mm 5; copper mm 10; loop mm 25 | 1.1 | DC-DC module PS1 input capacitor (B05xxS-1WR3 data sheet) |
 | FAIL | later | `C18-serves-PS1.2` | C18 (10uF) to PS1.2: 5.2 mm apart, 6.6 mm of copper, loop 17.1 mm | gap mm 5; copper mm 10; loop mm 25 | 1.1 | C18 is the capacitor meant for this pin: DC-DC module PS1 input capacitor (B05xxS-1WR3 data sheet) |
+| FAIL | later | `auto:serves:C30` | C30 (100nF) on +3V3_H: placed 1.3 mm from U37.2, which is not fitted; the nearest fitted user is U36.3 at 5.2 mm | mm to the nearest fitted user 5 | 1.1 |  |
 | FAIL | later | `U1-CIN` | C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 3.6 mm of copper, loop 12.3 mm | gap mm 3; copper mm 5; loop mm 12 | 1.0 | input capacitor (the ceramic one): the switching current loop VIN -> GND must be as small as possible (LM5164 data sheet, Layout Guidelines) |
 | FAIL | later | `U20.8-bypass` | C36 (10uF) to U20.8: 5.1 mm apart, 6.4 mm of copper, loop 15.4 mm | gap mm 5; copper mm 10; loop mm 20 | 1.0 | gate optocoupler bypass between pins 8 and 5 (6N137 data sheet: 0.1 uF between pins 8 and 5) |
 | FAIL | later | `PS1.4-bypass` | C19 (10uF) to PS1.4: 5.1 mm apart, 6.3 mm of copper, loop 15.5 mm | gap mm 5; copper mm 10; loop mm 25 | 1.0 | DC-DC module PS1 output capacitor (B05xxS-1WR3 data sheet) |
@@ -162,7 +163,6 @@ The gate's findings come first, then the other misses (levels the gate does not 
 | PASS | later | `D54@FL4~U44.1` | D54.1 to U44.1: 1.7 mm apart, 2.1 mm of copper | gap mm 6; copper mm 10 | 0.3 | reverse-protection diode across the optocoupler LED (practice) |
 | PASS | later | `R20-A` | R20.1 to U38.6: 1.3 mm apart, 1.6 mm of copper | gap mm 5; copper mm 8 | 0.3 | termination at the receiver's pins, the end of the line (RS-485 layout notes) |
 | PASS | should | `auto:serves:C18` | C18 (10uF) on +5V: nearest fitted user is PS1.2 at 5.2 mm | gap mm 20 | 0.3 |  |
-| PASS | should | `auto:serves:C30` | C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm | gap mm 20 | 0.3 |  |
 | PASS | should | `auto:serves:C19` | C19 (10uF) on +5V_H: nearest fitted user is PS1.4 at 5.1 mm | gap mm 20 | 0.2 |  |
 | PASS | should | `auto:protection:D21:SYNC_N` | D21.1 (SM712) on SYNC_N: 5.1 mm of copper from J2.2 | copper mm 20 | 0.2 |  |
 | PASS | later | `D2@+24V~D1@+24V` | D2.1 to D1.1: 1.1 mm apart, 1.4 mm of copper | gap mm 5; copper mm 10 | 0.2 | TVS clamps at the entry, before the 52 mm run to the buck (TVS as close as possible to the entry point (see DATASHEETS.md, entry)) |
