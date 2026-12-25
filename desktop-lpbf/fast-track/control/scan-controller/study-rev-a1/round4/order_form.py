@@ -56,9 +56,11 @@ def main():
     short_sides = "100 mm" if w >= h else "166 mm"
     bottom = sorted(past.get("bottom", {}).items(), key=lambda kv: -kv[1].get("fab", 0))
     j2_past = past.get("bottom", {}).get("J2", {}).get("fab", 0)
-    rail_remark = (f"Edge rails: on the two {w if w < h else h:g} mm sides only, please; "
-                   + and_list(sorted((r for r, _ in bottom), key=natural)) + f" stand past the lower {max(w, h):g} mm edge"
-                   + (f" (J2's D-sub shell by about {j2_past:.0f} mm)" if j2_past else "") + ".") if bottom else ""
+    refs = sorted((r for r, _ in bottom), key=natural)
+    rail_remark = (f"Edge rails: on the left and right edges only (the two {min(w, h):g} mm sides), none on the top or bottom "
+                   f"{max(w, h):g} mm edges: " + (f"{refs[0]} to {refs[-1]}" if len(refs) > 2 else and_list(refs))
+                   + " sit on the bottom edge" + (f", and J2's D-sub shell stands about {j2_past:.0f} mm past it" if j2_past else "")
+                   + ".") if bottom else ""
 
     bom = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-bom.csv", encoding="utf-8-sig")))
     cpl = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-cpl.csv", encoding="utf-8-sig")))
@@ -93,7 +95,7 @@ def main():
           + via_note(b, vias) + " |",
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
-          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias). No other via is in a pad."
+          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias): leave them as drawn, with no plugging or filling. No other via is in a pad."
           + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
           "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
@@ -147,6 +149,10 @@ def main():
           "  \"Lead to hole distance\" at U1's four thermal vias; connectors at the board edge; the Pico's edge pads; and J1's leads read",
           "  as 0.56 mm too short, a false alarm (JLCPCB's 3D model for J1 is of another part; the maker's drawing gives 4.10 mm pins",
           "  through a 1.6 mm board). See `../../ROUNDS.md`, \"Order files\".",
+          "- The rails come attached. Take them off before the first USB connection, since the right one blocks the Pico's USB plug:",
+          "  clamp the board right up to the break line, bend the rail away, then look at C8 (an 0603 1.38 mm from the right edge, in",
+          "  the buck's ripple-injection network), R66 and the Pico's edge pads. JLCPCB also offers to remove them, for a fee",
+          "  (adversarial pass 4).",
           "- The silkscreen still wants a person's look before the order: `out/silkscreen_top.png` draws the top side as JLCPCB would",
           "  print it, and `layout/build_log.json` lists every text and where it went.", ""]
     (ORDER / "ORDER-FORM.md").write_text("\n".join(L))

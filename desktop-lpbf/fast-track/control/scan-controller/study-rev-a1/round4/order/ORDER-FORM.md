@@ -1,6 +1,6 @@
 # Round 4: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-25 15:44 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-25 16:02 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -27,7 +27,7 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 | Copper weight | 1 oz outer, 0.5 oz inner | as rev A; nothing on the board is impedance-controlled, so no stackup has to be specified (the models assume JLC04161H-7628) |
 | Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; 284 of the 354 are within 0.35 mm of a pad opening (`checks/TABLE.md`), which rules out "Plugged" |
 | Smallest hole / track | 0.3 mm / 0.2 mm | measured from the board file (354 vias: 350 of 0.3 mm, 4 of 0.4 mm) |
-| Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad. Edge rails: on the two 100 mm sides only, please; J1, J2, J3 and J4 stand past the lower 166 mm edge (J2's D-sub shell by about 7 mm)." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); if the form also has an assembly remark, put it there too |
+| Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias): leave them as drawn, with no plugging or filling. No other via is in a pad. Edge rails: on the left and right edges only (the two 100 mm sides), none on the top or bottom 166 mm edges: J1 to J4 sit on the bottom edge, and J2's D-sub shell stands about 7 mm past it." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); if the form also has an assembly remark, put it there too |
 
 ## Assembly
 
@@ -64,5 +64,9 @@ Stock moves by the hour: read it again on the day (`bash make_order.sh --stock`)
   "Lead to hole distance" at U1's four thermal vias; connectors at the board edge; the Pico's edge pads; and J1's leads read
   as 0.56 mm too short, a false alarm (JLCPCB's 3D model for J1 is of another part; the maker's drawing gives 4.10 mm pins
   through a 1.6 mm board). See `../../ROUNDS.md`, "Order files".
+- The rails come attached. Take them off before the first USB connection, since the right one blocks the Pico's USB plug:
+  clamp the board right up to the break line, bend the rail away, then look at C8 (an 0603 1.38 mm from the right edge, in
+  the buck's ripple-injection network), R66 and the Pico's edge pads. JLCPCB also offers to remove them, for a fee
+  (adversarial pass 4).
 - The silkscreen still wants a person's look before the order: `out/silkscreen_top.png` draws the top side as JLCPCB would
   print it, and `layout/build_log.json` lists every text and where it went.
