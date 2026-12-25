@@ -60,9 +60,24 @@ def describe(c: dict) -> str:
     return "; ".join(parts) or "no fault"
 
 
-def fault_from(c: dict, text: str, t: float) -> Fault:
-    return Fault(code_for(c.get("fault", ""), c.get("cause", ())), f"{text}: {describe(c)}", t,
+def fault_from(c: dict, text: str, t: float, sup=None) -> Fault:
+    return Fault(code_for(c.get("fault", ""), c.get("cause", ())), f"{text}: {describe(c)}{_in3_note(sup, c)}", t,
                  dict(controller_fault=c.get("fault", ""), cause=list(c.get("cause", ()))))
+
+
+def _in3_note(sup, c: Optional[dict]) -> str:
+    """The controller says its interlock input (IN3) is open while the supervisor's own SAFETY_OK input reads closed:
+    the two come from the same relay, so the fault is in the wire to IN3 or in that input, and the note says so."""
+    if sup is None or not c or not (c.get("fault") == "INTERLOCK" or c.get("safety_ok") is False):
+        return ""
+    try:
+        closed = bool(sup.m.io.snapshot().get("SAFETY_OK"))      # read now: the last poll's may be from before
+    except Exception:                                            # noqa: BLE001  (a note must not add a fault)
+        return ""
+    if not closed:
+        return ""
+    return (". The supervisor's own SAFETY_OK input reads closed, so look at the wire from the safety relay to the "
+            "board's IN3, and at that input")
 
 
 def refused(e: ScanCardError, text: str, c: Optional[dict], t: float) -> Fault:
@@ -72,12 +87,20 @@ def refused(e: ScanCardError, text: str, c: Optional[dict], t: float) -> Fault:
                  dict(refusal=getattr(e, "refusal", "")))
 
 
+def _refused(sup, e: ScanCardError, text: str, c: Optional[dict]) -> Fault:
+    """refused(), with the IN3 note where the refusal is the controller's interlock input."""
+    f = refused(e, text, c, sup.clock.now())
+    if getattr(e, "refusal", "") == "INTERLOCK" or (c or {}).get("fault") == "INTERLOCK":
+        f.message += _in3_note(sup, dict(c or {}, fault="INTERLOCK"))
+    return f
+
+
 def card_error(sup, err, t: float) -> Fault:
     """The periodic check found the card's error word set while a list runs: say what it is."""
     c = sup.m.scan.controller()
     if c is None:
         return Fault(Code.RTC_ERROR, f"RTC5 get_last_error = {err}", t)
-    return fault_from(c, "the scan controller stopped the list", t)
+    return fault_from(c, "the scan controller stopped the list", t, sup)
 
 
 # ---------------------------------------------------------------------------------------------------- S12
@@ -140,8 +163,11 @@ def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
             code = Code.O2_TIMEOUT if "o2" in c["waiting"] else Code.RTC_ERROR
             raise Fault(code, f"{where}: the scan board's permit can't be set: {lacking}, for {timeout:.0f} s",
                         sup.clock.now(), dict(waiting=list(c["waiting"])))
+    why = f" The permit was lost since the last layer: {cause_text(c['cause'])}." if c.get("cause") else ""
     try:
-        sup.ask("scan_reset", "Press RESET on the scan controller board (its PERMIT LED, D62, is off)",
+        # The button a person can reach is the station's (the board's own SW2 and its LED D62 are inside its box)
+        sup.ask("scan_reset", f"{where}: press PERMIT RESET at the station (on the bench: SW2 on the scan controller "
+                              f"board).{why} Press it only when you know why the permit is off",
                 lambda: scan.controller()["permit"], timeout)
     except Fault as f:
         c = scan.controller()
@@ -160,7 +186,7 @@ def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
         raise Fault(Code.RTC_ERROR, f"{where}: the scan controller is still running a list", now())
     if c["fault"] and not at_arm:
         if c["fault"] != "PERMIT":
-            raise fault_from(c, f"{where}: the scan controller latched a fault in the pause", now())
+            raise fault_from(c, f"{where}: the scan controller latched a fault in the pause", now(), sup)
         sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
                       f"{describe(c)}. The board's RESET is needed again", cause=list(c["cause"]))
     if not c["permit"]:
@@ -171,15 +197,15 @@ def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
         try:
             scan.reset_fault()
         except ScanCardError as e:
-            raise refused(e, f"{where}: the scan controller will not clear its {c['fault']} fault, whose cause is "
-                          "still there", c, now()) from None
+            raise _refused(sup, e, f"{where}: the scan controller will not clear its {c['fault']} fault, whose "
+                           "cause is still there", c) from None
         did.append(f"cleared its {describe(c)}")
         c = scan.controller()
     if not c["armed"]:
         try:
             scan.arm()
         except ScanCardError as e:
-            raise refused(e, f"{where}: the scan controller refused to arm", scan.controller(), now()) from None
+            raise _refused(sup, e, f"{where}: the scan controller refused to arm", scan.controller()) from None
         did.append("armed")
     if did:
         sup.log.event("scan", "CONTROLLER_READY", f"{where}: scan controller {', '.join(did)}; PERMIT set")
@@ -220,9 +246,13 @@ def start_list(sup, k: int) -> None:
 
 # ---------------------------------------------------------------------------------------------------- S11
 def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
-    """After a layer's wait: the controller's fault and its end-of-list report (S11). "Not busy" also follows a list
-    the controller cut short, so the layer counts as scanned only if the report says END, with every planned frame
-    sent and no fault latched. The report goes in the layer's row and the log."""
+    """After a layer's wait: the controller's end-of-list report (S11). "Not busy" also follows a list the
+    controller cut short, so the layer counts as scanned only if its report says END, with every planned frame sent
+    and no fault of its own. The report goes in the layer's row and the log.
+
+    A fault the controller latched after the list's last frame (a permit lost in the moment before this read) is
+    not the layer's: the layer is complete, the fault is logged here, and the next layer's start deals with it as
+    with any fault of the pause (before_list: the RESET prompt for a lost permit, the fault's own name otherwise)."""
     scan = sup.m.scan
     rep = scan.layer_report()
     if rep is None:
@@ -236,11 +266,16 @@ def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
     sup.log.event("list", "REPORT", text, **{key: rep[key] for key in ("end", "fault", "cause", "frames", "planned",
                                                                        "gate_frames", "gate_longest_s", "underruns")})
     c = scan.controller()
-    if rep["end"] == "END" and rep["frames"] == rep["planned"] and not rep["fault"] and not c["fault"]:
+    if rep["end"] == "END" and rep["frames"] == rep["planned"] and not rep["fault"]:
+        if c["fault"]:
+            sup.log.event("warning", "SCAN_FAULT_AFTER_END", f"layer {k}: the list ran to its END, and the controller "
+                          f"has latched a fault since: {describe(c)}. The layer is complete", fault=c["fault"],
+                          cause=list(c["cause"]))
         return rep
-    what = dict(fault=rep["fault"] or c["fault"], cause=rep["cause"] or c["cause"], note=c.get("note", ""))
+    what = dict(fault=rep["fault"] or c["fault"], cause=rep["cause"] or c["cause"], note=c.get("note", ""),
+                safety_ok=c.get("safety_ok", True))
     raise fault_from(what, f"layer {k}: the scan controller cut the list short ({rep['end']} after {rep['frames']} of "
-                     f"{rep['planned']} frames); the layer is not complete", sup.clock.now())
+                     f"{rep['planned']} frames); the layer is not complete", sup.clock.now(), sup)
 
 
 # ---------------------------------------------------------------------------------------------------- S5

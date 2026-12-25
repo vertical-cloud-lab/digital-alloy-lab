@@ -21,11 +21,18 @@ import threading
 import time
 from typing import Callable, Optional
 
+try:
+    from .interfaces import ScanCardError
+except ImportError:                 # a supervisor without it (this file dropped into an older ftctl)
+    class ScanCardError(RuntimeError):
+        refusal = ""
+
 IDENT = "ft-beat"
 
 
-class BeatError(RuntimeError):
-    pass
+class BeatError(ScanCardError):
+    """The beat Pico is missing, is not the beat Pico, or its port did not open. A ScanCardError, so the supervisor
+    reports it as the scan path's own fault and not as an unexpected exception."""
 
 
 def find_port(serial_number: str) -> str:
@@ -83,7 +90,9 @@ class HostBeat:
         self.fed = 0                    # feeds sent
         self.withheld = 0               # periods with no feed: no check-in yet, or the last one is stale
         self.errors = 0                 # writes that failed (the Pico unplugged): the lease runs out by itself
-        self.worst_checkin_gap_s = 0.0  # the longest time between two check-ins, for sizing stale_s on a dry run
+        self.worst_checkin_gap_s = 0.0  # the longest time between two check-ins, armed or not
+        self.worst_checkin_gap_armed_s = 0.0   # ... and with the controller armed: the figure for sizing stale_s on a
+        #                                 dry run (the cooldown and the vent poll every 2 s, after it is disarmed)
         self.worst_feed_gap_s = 0.0     # the longest time between two feeds while feeding, against lease_ms
         self._stop = threading.Event()
         self._thread = None
@@ -97,17 +106,23 @@ class HostBeat:
             port = find_port(self.serial_number) if self.serial_number else self.port
             if not port:
                 raise BeatError("the host beat needs a port or the Pico's USB serial number")
-            self.link = SerialLink(port)
+            try:
+                self.link = SerialLink(port)
+            except Exception as e:                                 # noqa: BLE001  (pyserial's, or a missing device)
+                raise BeatError(f"the host beat's port {port} did not open: {e}") from None
         self.identity = self.query()
         return self.identity
 
     def query(self) -> str:
-        with self._lock:
-            self.link.write(b"\n?\n")
-            for _ in range(4):
-                line = self.link.readline().decode("ascii", "replace").strip()
-                if line.startswith(IDENT + " "):
-                    return line
+        try:
+            with self._lock:
+                self.link.write(b"\n?\n")
+                for _ in range(4):
+                    line = self.link.readline().decode("ascii", "replace").strip()
+                    if line.startswith(IDENT + " "):
+                        return line
+        except OSError as e:                                       # unplugged
+            raise BeatError(f"the host beat's Pico does not answer: {e}") from None
         raise BeatError("the device on the host beat's port did not answer as the beat Pico")
 
     def report(self) -> dict:
@@ -116,11 +131,14 @@ class HostBeat:
         return {k: int(v) for k, v in (p.split("=", 1) for p in parts)}
 
     # ------------------------------------------------------------------ the supervisor's side
-    def checkin(self) -> None:
-        """The supervisor's loop is alive: called on every poll."""
+    def checkin(self, armed: bool = True) -> None:
+        """The supervisor's loop is alive: called on every poll. armed: the controller was armed at its last status
+        (the gap up to this check-in then counts toward worst_checkin_gap_armed_s)."""
         now = self.clock()
         if self._last is not None:
             self.worst_checkin_gap_s = max(self.worst_checkin_gap_s, now - self._last)
+            if armed:
+                self.worst_checkin_gap_armed_s = max(self.worst_checkin_gap_armed_s, now - self._last)
         self._last = now
 
     def alive(self, now: Optional[float] = None) -> bool:
@@ -181,5 +199,6 @@ class HostBeat:
 
     def stats(self) -> dict:
         return dict(identity=self.identity, fed=self.fed, withheld=self.withheld, errors=self.errors,
-                    worst_checkin_gap_s=self.worst_checkin_gap_s, worst_feed_gap_s=self.worst_feed_gap_s,
+                    worst_checkin_gap_s=self.worst_checkin_gap_s,
+                    worst_checkin_gap_armed_s=self.worst_checkin_gap_armed_s, worst_feed_gap_s=self.worst_feed_gap_s,
                     stale_s=self.stale_s, period_s=self.period_s, lease_ms=self.lease_ms)

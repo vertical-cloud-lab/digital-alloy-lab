@@ -213,3 +213,49 @@ def test_a_hung_supervisor_stops_the_beat_and_the_board_cuts_the_list(long_squar
     limit = 0.3 + hb.stale_s + hb.period_s + hb.lease_ms / 1000.0 + xy2rig.P2_WINDOW_S + 0.25    # the rig's 0.1 s steps
     assert rep["end"] == "FAULT" and 0.3 + hb.stale_s - 0.1 <= ran_s <= limit < rep["planned"] * xy2.TICK
     assert r.log.layers[-1]["complete"] == 0.0
+
+
+@pytest.mark.parametrize("kind", ["fake", "core"])
+def test_a_beat_this_program_is_not_sending_stops_the_run_at_the_start(long_square, tmp_path, kind):
+    """The review's F17: before its first feed the program requires the board to report no host beat. With the
+    bring-up kit's bench beat left on J4 (or IN4 shorted), P2 would hold with this program hung, so the run stops at
+    connect(), before the purge, and says why. Nothing has been fed."""
+    if kind == "core" and not xy2rig.xy2core.available():
+        pytest.skip("no C compiler")
+    r = xy2rig.XyRig(long_square, tmp_path, kind, beat=True)     # (the check waits 1.5 s of real time)
+    r.other_beat = True
+    r.step()
+    r.run([0])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "RTC_ERROR", f
+    assert "a host beat on IN4 that this program is not sending" in f["message"]
+    assert r.beat.fed == 0 and r.pico.beat.feeds == 0 and not r.dev.executed
+    assert "PURGE" not in [e["code"] for e in r.events("state")] and not r.prompts
+
+
+@pytest.mark.parametrize("wrong", ["another device", "unplugged"])
+def test_a_missing_or_wrong_beat_pico_is_the_scan_paths_fault(long_square, tmp_path, wrong):
+    """The review's F22: the beat Pico missing, or another device on its port, ended the run as INTERNAL_ERROR
+    ("unexpected: BeatError"). It is the scan path's own fault now, named, and still before the purge."""
+    r = xy2rig.XyRig(long_square, tmp_path, "fake", beat=True)
+    if wrong == "unplugged":
+        r.pico.unplugged = True
+    else:
+        r.pico.readline = lambda: b"MicroPython v1.24 on a board that is not the beat Pico\r\n"
+    r.run([0])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "RTC_ERROR", f
+    assert ("does not answer" if wrong == "unplugged" else "did not answer as the beat Pico") in f["message"]
+    assert "unexpected" not in f["message"] and "PURGE" not in [e["code"] for e in r.events("state")]
+
+
+def test_the_figure_for_sizing_the_limit_is_the_armed_one(long_square, tmp_path):
+    """The review's F22: the cooldown and the vent poll every 2 s, after the controller is disarmed, so the longest
+    gap between check-ins read 2.0 s on every complete run. The gap with the controller armed is kept apart, and
+    that is the one to hold against the feeder's 2 s limit."""
+    r = xy2rig.XyRig(long_square, tmp_path, "fake", beat=True)
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    st = r.beat.stats()
+    assert st["worst_checkin_gap_s"] >= 1.9 and 0 < st["worst_checkin_gap_armed_s"] <= 0.5 + 1e-6, st
+    assert st["worst_checkin_gap_armed_s"] < r.beat.stale_s / 2

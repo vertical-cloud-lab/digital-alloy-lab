@@ -205,6 +205,9 @@ class IoNode(ABC):
         pass
 
 
+# A camera's capture() is called from the layer loop. It must return within about 1 s, or do its work off the loop:
+# with the scan board's host beat tied to the supervisor's loop (hw/beat.py), a call that keeps the loop for more
+# than about 2 s lets the board's permit latch clear, and a person has to press its RESET again.
 class Camera(ABC):
     @abstractmethod
     def capture(self, tag: str, layer: int) -> Optional[str]: ...

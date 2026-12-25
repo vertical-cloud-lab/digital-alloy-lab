@@ -109,6 +109,7 @@ class XyRig:
         self.press_reset = press_reset     # does the operator press the board's RESET when asked?
         self.latch = False
         self.host_beat = True              # P2
+        self.other_beat = False            # something else is driving IN4 (the bring-up kit's bench beat left on J4)
         # beat=True: P2 comes from the real chain instead: hw.beat.HostBeat feeding the Pico's program, with the
         # feeder thread run from the simulated clock (one step every 0.1 s)
         self.pico = self.beat = None
@@ -152,7 +153,7 @@ class XyRig:
         if self.beat is not None:
             if self.beat.running:                  # started by the driver's open(); stopped by its close()
                 self.beat.step(self.clock.now())
-            self.host_beat = self.pico.p2()
+            self.host_beat = self.pico.p2() or self.other_beat
         valve, relay = self.p1()
         if self.latch and not (valve and relay and self.host_beat):
             self.latch = False

@@ -296,6 +296,10 @@ def test_s4_arm_asks_for_the_boards_reset_and_waits_for_permit(xyrig, kind):
     assert t["scan_reset"] < t_press < t["CONTROLLER_READY"] <= t["EMON"]
     assert calls[:2] == ["configure", "EMON"]
     assert [row["complete"] for row in r.log.layers] == [1.0, 1.0]
+    # The review's F18: the button a person can reach is the station's; the board's own is inside its box
+    text = r.events("prompt", "scan_reset")[0]["text"]
+    assert text.startswith("arming: press PERMIT RESET at the station (on the bench: SW2 on the scan controller board)")
+    assert "The permit was lost" not in text and "only when you know why" in text
 
 
 @BOTH
@@ -349,6 +353,9 @@ def test_s4_permit_lost_in_the_pause_asks_for_reset_again(xyrig, kind):
     warn = r.events("warning", "SCAN_PERMIT")
     assert len(warn) == 1 and "layer 1" in warn[0]["text"] and "the O2 analyzer's relay opened" in warn[0]["text"]
     assert [row["complete"] for row in r.log.layers] == [1.0, 1.0, 1.0]
+    again = r.events("prompt", "scan_reset")[1]["text"]          # F18: between layers the prompt carries the cause
+    assert again.startswith("layer 1: press PERMIT RESET at the station")
+    assert "The permit was lost since the last layer: the O2 analyzer's relay opened." in again
 
 
 # ---------------------------------------------------------------------------------------------------- S5
@@ -401,6 +408,8 @@ def test_s5_a_fault_whose_cause_remains_is_named_before_emission(xyrig, kind):
     f = r.fault()
     assert f["code"] == "INTERLOCK_OPEN" and "will not clear its INTERLOCK fault" in f["message"]
     assert "NAK INTERLOCK" in f["message"] and calls == []
+    # the supervisor's own input reads closed, so the message points at the wire to IN3 (the review's F22)
+    assert "SAFETY_OK input reads closed, so look at the wire from the safety relay to the board's IN3" in f["message"]
 
 
 # ---------------------------------------------------------------------------------------------------- S11
@@ -486,6 +495,54 @@ def test_s11_the_list_after_a_cut_one_is_planned_from_where_the_mirrors_stopped(
     rep = card.layer_report()
     assert rep["end"] == "END" and rep["frames"] == rep["planned"], rep
     assert (card.status()["x"], card.st["y"]) == card.park()   # and a list that ran to its END leaves the beam parked
+
+
+@BOTH
+@pytest.mark.parametrize("k", [0, 1])
+def test_s11_a_permit_lost_after_the_last_frame_is_not_the_layers(xyrig, kind, k):
+    """The review's F20, a fault in this fix: the board's latch clears in the moment after layer k's last frame and
+    before the supervisor reads the report. The report says END with every frame, so the layer is complete; the
+    fault belongs to the pause, where the next layer's start asks for RESET again. Before, the build ended with "cut
+    the list short (END after N of N frames)"."""
+    r = xyrig(kind)
+    r.supervisor()
+    busy, seen = r.scan.busy, []
+
+    def busy_then_drop():
+        b = busy()
+        if not b and r.sup.scanning and r.sup.row["layer"] == k and not seen:
+            seen.append(r.clock.now())
+            r.trip_dwell()                                   # the latch clears with its inputs true
+        return b
+    r.scan.busy = busy_then_drop
+    r.summary = r.sup.run([0, 1])
+    assert seen and r.summary["result"] == "complete", r.fault()
+    assert [(row["complete"], row["scan_end"]) for row in r.log.layers] == [(1.0, 1.0), (1.0, 1.0)]
+    w = r.events("warning", "SCAN_FAULT_AFTER_END")
+    assert len(w) == 1 and f"layer {k}:" in w[0]["text"] and "fault PERMIT" in w[0]["text"]
+    assert r.prompts.count("scan_reset") == (2 if k == 0 else 1)     # asked again only if a layer follows
+    assert not r.dev.armed                                   # and the run still ends with the controller disarmed
+
+
+@BOTH
+def test_s11_a_list_cut_one_frame_short_is_still_a_cut_layer(xyrig, kind):
+    """F20's other side: the same loss one frame before the END is the layer's own, and ends the build."""
+    r = xyrig(kind)
+    r.supervisor()
+    planned = {}
+    load = r.scan.load_layer
+
+    def load_and_note(layer, laser_cfg=None):
+        planned.update(load(layer, laser_cfg))
+        return planned
+    r.scan.load_layer = load_and_note
+    r.in_layer(1, 0.0, lambda rig: rig.w.at(rig.clock.now() + planned["t_list_xy2"] - 0.1, lambda w: rig.trip_dwell()))
+    r.summary = r.sup.run([0, 1])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "RTC_ERROR" and "fault PERMIT" in f["message"], f
+    assert [row["complete"] for row in r.log.layers] == [1.0, 0.0]
+    rep = r.scan.layer_report()
+    assert rep["end"] == "FAULT" and 0 < rep["planned"] - rep["frames"] <= 0.2 / xy2.TICK
 
 
 # ---------------------------------------------------------------------------------------------------- S12

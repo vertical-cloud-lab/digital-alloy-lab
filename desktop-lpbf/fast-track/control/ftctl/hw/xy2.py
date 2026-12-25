@@ -825,7 +825,7 @@ class Xy2Scan(ScanCard):
                  status_mask: Optional[int] = None, bed=0, dac_full_V: float = 10.0,
                  status_bits: Optional[Dict[str, int]] = None, skywriting: Optional[dict] = None,
                  correction: Optional[CorrectionTable] = None, heartbeat_hz: float = 20.0,
-                 reply_timeout_s: float = 0.25, retries: int = 3, beat=None):
+                 reply_timeout_s: float = 0.25, retries: int = 3, beat=None, beat_quiet_s: float = 1.5):
         self.cfg = cfg
         self.timing = timing
         self.link = link
@@ -852,6 +852,7 @@ class Xy2Scan(ScanCard):
         # is fed only while the supervisor's loop checks in (checkin()), unlike the STATUS thread below, which feeds
         # the firmware's own host watchdog and runs for as long as this process does. None: something else drives IN4.
         self.beat = beat
+        self.beat_quiet_s = beat_quiet_s  # how long open() gives a beat it isn't sending to stop (_beat_must_be_ours)
         self.reply_timeout_s = reply_timeout_s
         self.retries = retries
         self.list_no = 0                  # the list loaded last (1 or 2); 0 = none
@@ -1016,6 +1017,15 @@ class Xy2Scan(ScanCard):
 
     def disarm(self) -> None:
         self._req(DISARM, where="DISARM")
+        self._refresh()
+
+    def _refresh(self) -> None:
+        """The cached status after a command that changes the armed flag (checkin() reads it, and no STATUS thread
+        runs while disarmed). Never raises: the command itself was acknowledged."""
+        try:
+            self.status()
+        except Xy2Error:
+            pass
 
     def reset_fault(self) -> None:
         self._req(RESET_FAULT, where="RESET_FAULT")
@@ -1143,11 +1153,16 @@ class Xy2Scan(ScanCard):
     # ------------------------------------------------------------------ ScanCard
     def open(self) -> None:
         if self.link is None:
-            self.link = SerialLink(self.port)
+            try:
+                self.link = SerialLink(self.port)
+            except Exception as e:                                 # noqa: BLE001  (pyserial's, or a missing device)
+                raise Xy2Error(f"the scan controller's port {self.port} did not open: {e}") from None
         if self.beat is not None:
             self.beat.open()                                       # the beat Pico answers by name, or the run stops here
-            self.beat.start()
         self.ping()
+        if self.beat is not None:
+            self._beat_must_be_ours()
+            self.beat.start()
         self.read_limits()
         names = [b["name"] for b in self.limits.beds]
         if isinstance(self.bed, str):
@@ -1221,6 +1236,7 @@ class Xy2Scan(ScanCard):
 
     def stop(self) -> None:
         self._req(STOP, where="STOP")
+        self._refresh()
 
     def head_status(self) -> Dict[str, bool]:
         """The head's status bits, decoded from the status word. Nothing is OK unless the frame is a head's (its
@@ -1308,7 +1324,21 @@ class Xy2Scan(ScanCard):
 
     def checkin(self) -> None:
         if self.beat is not None:
-            self.beat.checkin()
+            self.beat.checkin(armed=bool(self.st and self.st["flags"] & FL_ARMED))
+
+    def _beat_must_be_ours(self) -> None:
+        """Before this program's first feed, the board must report no host beat (IN4, its permit P2). If it reports
+        one, something else is making it (the bring-up kit's bench beat left on J4, a shorted input, another
+        program's feeder still running): P2 would then hold with this program hung, which is the case the beat is
+        for. A lease left by a run that ended a moment ago is given beat_quiet_s to run out."""
+        deadline = time.monotonic() + self.beat_quiet_s
+        while self.status()["flags"] & FL_HOST_OK:
+            if time.monotonic() >= deadline:
+                raise Xy2Error("the scan board reports a host beat on IN4 that this program is not sending (it has "
+                               f"not fed its beat Pico yet, and waited {self.beat_quiet_s:.1f} s): something else "
+                               "is driving IN4, such as the bring-up kit's bench beat or a wiring fault. The board's "
+                               "host permit would hold with this program stopped")
+            time.sleep(0.05)
 
     def close(self) -> None:
         self._stop_heartbeat()

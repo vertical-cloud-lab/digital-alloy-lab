@@ -23,6 +23,8 @@ lease comes from the supervisor's loop, so the beat stops when the loop does.
 | Case | What happens |
 |---|---|
 | A layer upload (the loop doesn't poll for a second or so) | The beat runs on: the gap is under 2 s |
+| A call from the layer loop that takes more than about 2 s (a slow camera capture, a very long upload) | Above about 2.4 s the lease runs out, the board's latch clears, and the next layer asks for RESET again. **A call from the layer loop has to return within about 1 s, or do its work off the loop** (the note at `Camera` in `ftctl/hw/interfaces.py` says so). The whole-machine review tried it: a 2.6 s capture took 4 presses for 3 layers |
+| Something else beats on IN4 when the program starts (the bring-up kit's bench beat left on J4, a shorted input) | `Xy2Scan.open()` reads the board's status before its first feed. If the board already reports a host beat, and it doesn't stop within 1.5 s, the run ends there, before the purge: P2 would otherwise hold with the program hung |
 | The supervisor's loop hangs | The last feed goes out at most 2.0 s later, the lease runs 0.4 s more, and the board's window closes 0.16 to 0.33 s after the last edge. The latch clears **under 3 s** after the hang (2.0 + 0.1 + 0.4 + 0.33), and the controller cuts a running list |
 | The program ends, or the host loses power | The same, or sooner: `close()` tells the Pico to stop at once |
 | The beat Pico is unplugged or resets | No edges. Its own watchdog resets it if its loop hangs, and it starts silent |
@@ -30,8 +32,12 @@ lease comes from the supervisor's loop, so the beat stops when the loop does.
 
 The three times are `HostBeat`'s arguments: `stale_s`, `period_s` and `lease_ms`. `stale_s` must be longer than the
 longest pause the supervisor's loop makes in a good build. `HostBeat.stats()` keeps the longest gap between two
-check-ins (`worst_checkin_gap_s`) and between two feeds; the driver puts them in the build file with the
-controller's versions. Read them after a dry run before choosing a shorter `stale_s`.
+check-ins with the controller armed (`worst_checkin_gap_armed_s`), the longest of all (`worst_checkin_gap_s`) and
+the longest between two feeds; the driver puts them in the build file with the controller's versions. Read the armed
+figure after a dry run before choosing a shorter `stale_s`. The other one reads 2.0 s on every complete run,
+because the cooldown and the vent poll every 2 s after the controller is disarmed. On a real clock those two waits
+will now and then let the lease run out, which shows as `expired` counts on the Pico and a blinking D61 with the
+laser off.
 
 ## Setting it up
 
@@ -42,18 +48,23 @@ controller's versions. Read them after a dry run before choosing a shorter `stal
    the driver: `Xy2Scan(..., beat=HostBeat(serial_number="..."))`. The scan controller is a second USB serial
    device on the same host, and `/dev/ttyACM` numbers follow the order of plugging in, so open the beat by serial
    number. `open()` also asks the device for its name (`ft-beat 1 ...`) and stops the run if another device answers.
+   A missing Pico, a port that doesn't open and a wrong device all end the run before the purge as the scan path's
+   own fault (`RTC_ERROR`, with the reason in the message).
 
 By hand, from any serial terminal: `?` reports, `F400` beats for 0.4 s (the Pico's LED is on while it beats), `S`
 stops.
 
 ## What is tested, and what is not
 
-Tested, on a simulated clock (`tests/test_host_beat.py`, 12 tests): the Pico program's logic (silent until fed,
+Tested, on a simulated clock (`tests/test_host_beat.py`, 17 tests): the Pico program's logic (silent until fed,
 50 Hz while leased, low when the lease runs out, the 1 s cap, noise on the line, the tick counter's wrap); the
 feeder (feeds only while the loop checks in, runs through a 1.5 s upload, stops within the times above); and the
 whole chain in the supervisor on the simulated machine, on the Python fake and on the firmware's C core: a build
 completes with P2 made by this chain, and a supervisor loop that hangs 0.3 s into a 4 s list has the list cut by
-the board about 2.8 s later, with the fault naming the host beat.
+the board about 2.8 s later, with the fault naming the host beat. Also: a beat on IN4 that the program isn't
+sending, a missing Pico and a wrong device each stop the run at the start. With PR 510's supervisor joined
+(`tests/test_xy2_pr510.py`), the beat runs through a 200 s hold: the hold's loop polls once a second, against the
+2 s limit.
 
 Not tested, because it needs the parts:
 
@@ -66,8 +77,13 @@ Not tested, because it needs the parts:
 
 These are not changed here:
 
-- **The wiring plan** (PR 506): wire 851's source is this Pico's GP15, with its ground on J4-5. That ties the
-  Pi's USB ground to the cabinet's 24 V return through the Pico, which the plan has to accept or isolate.
+- **The wiring plan** (PR 506): wire 851's source is this Pico's GP15, and it needs a return: this Pico's ground
+  to J4-5 (`0V_F`), run as a pair with wire 851. Without it the LED's 4 mA comes back through the scan board's own
+  USB cable. The review's note says the plan already joins J4-5 and the board's 0 V at one terminal, so this is a
+  second path between the same two grounds, not a new tie; I have not read PR 506's map from this branch. Put both
+  Picos on the same hub.
+- **The bring-up kit** (PR 649): its second Pico beats at 20 Hz for as long as it has power. Label it for the
+  bench only. If it is left on J4 in the machine, the program now refuses to start.
 - **The purchase list**: one more Pico and a USB lead. With the scan board, the laser's adapter, the heater
   controllers' adapter, the stage and the piston controller, this is the sixth USB serial device on a Pi with four
   ports, so a hub as well (the review's S10).
