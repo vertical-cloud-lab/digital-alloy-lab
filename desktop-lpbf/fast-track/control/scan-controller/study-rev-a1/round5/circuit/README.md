@@ -5,9 +5,14 @@ damage something once wired into FT-1, before it is ordered. Review 1 of 2 (the 
 [`../board/`](../board/).
 
 **Answer: order round 4 as it is.** I found no must-fix, and nothing I found needs a change to the board or its
-order files. Four should-fix items stand, all outside the board, and all four belong before the board is wired
-into the machine or a laser is connected to it (section 1). One of them, the dark gate optocoupler (the earlier
-reviews' B1), I missed in my cold list.
+order files. Four should-fix items stand. Three are fixed off the board: in the wiring plan, the enclosure and the
+bring-up text. The fourth is the earlier reviews' B1, the dark gate optocoupler: it concerns two parts on the
+board, it has no designed fix, and only a measurement settles it. I missed it in my cold list. All four belong
+before the board is wired into the machine or a laser is connected to it (section 1).
+
+On one point this answer differs from `ROUNDS.md`: it would rather sweep 20 loose optocouplers before ordering. I
+would not hold the order for that sweep, and say why under the should-fix table. That choice is a trade of time
+against a possible rework, and it is the reader's to make.
 
 The ratings are `ROUNDS.md`'s: **must-fix** if the board could fail, hurt someone, damage the laser or scan head, or
 be refused by the assembler; **should-fix** if it would cost a day or more on the bench or a respin; **later** for
@@ -33,23 +38,32 @@ review was measured on hardware: no board exists yet.
 
 None.
 
-### Should-fix: four, none on the board
+### Should-fix: four, none needing a board change before the order
 
 | | Place | What goes wrong | How I know | Smallest fix | Second, independent confirmation | New or known |
 |---|---|---|---|---|---|---|
-| **C1** | J1, R37, the Pico's USB ground; PR 506 wires 200 and 201 (X4:31, X4:32) | With J1's two wires swapped in the installed machine, +24 V lands on the board's `GND`. R37 (0 Ω) ties `GND` to the box and PE, and the USB cable ties it to the Pi's ground, which PR 506 ties to the cabinet's 0 V. That is a short of the cabinet's 24 V supply through the board, and the current leaves the box by whatever bonds it to PE: the strap the installed review asks for, and the DB-25 cable's shield and the head's housing. F1 and D1 sit in the + leg only, so neither is in the loop, and PR 506 has no DC fuse in this feed. R37, an 0805 jumper, carries 7 to 10 A and burns open; the USB ground then carries all of it, 11 to 15 A, in bursts of up to 2 s for as long as the supply keeps retrying. On a floating bench supply the same swap is harmless, which is why it looks safe. | *Measured on the files*: J1 pin 2 is `GND`, R37 joins `GND` to `CHASSIS_E`, the Pico's ground pins are `GND` (board file); PR 506's 0 V bond to PE and the Pi's ground on 0 V (`make_wiring.py`). *Calculated*: loop 0.094 Ω, R37's branch 0.039 Ω, the USB branch 0.082 Ω. *Data sheet*: Mean Well SDR-240-24, 10 A rated; above 150 % it limits its current, shuts down within 2 s and retries by itself. | No board change. PR 506: a fused terminal, 1 to 2 A, in the + feed at X4:31. Bring-up: before J1 is first plugged in the machine, a meter on the plug (pin 1 positive against pin 2, pin 2 at 0 V against PE). | First found by reading `design.py` and PR 506 ([`COLD-FINDINGS.md`](COLD-FINDINGS.md), C1). Confirmed from the board file's own copper and pads, which is a separate description of the circuit, and with the supply's data sheet: [`checks/j1_reversed.py`](checks/j1_reversed.py). | **New.** The earlier reviews call a reversed J1 harmless (section 3.3). |
+| **C1** | J1, R37, the Pico's USB ground; PR 506 wires 200 and 201 (X4:31, X4:32) | With J1's two wires swapped in the installed machine, +24 V lands on the board's `GND`. R37 (0 Ω) ties `GND` to the box and PE, and the USB cable ties it to the Pi's ground, which PR 506 ties to the cabinet's 0 V. That is a short of the cabinet's 24 V supply through the board, and the current leaves the box by whatever bonds it to PE: the strap the installed review asks for, and the DB-25 cable's shield and the head's housing. F1 and D1 sit in the + leg only, so neither is in the loop, and PR 506 has no DC fuse in this feed. R37, an 0805 jumper rated about 2 A, carries 7 to 10 A and the USB ground 4 to 5 A; when R37 opens, the USB ground (a contact rated about 1.8 A) carries all 11 to 15 A, in bursts of up to 2 s for as long as the supply keeps retrying. On a floating bench supply the same swap is harmless, which is why it looks safe. | *Measured on the files*: J1 pin 2 is `GND`, R37 joins `GND` to `CHASSIS_E`, the Pico's ground pins are `GND` (board file); PR 506's 0 V bond to PE and the Pi's ground on 0 V (`make_wiring.py`). *Calculated*: common path 0.094 Ω, R37's branch 0.039 Ω, the USB branch 0.082 Ω, from the feed's length and gauge with *estimates* for the cabinet's wires, the PE strap and the USB cable; the supply's own limit, 11 to 15 A, sets the current. *Data sheet*: Mean Well SDR-240-24, 10 A rated; above 150 % it limits its current, shuts down within 2 s and retries by itself. | No board change. PR 506: a fused terminal, 1 to 2 A, in the + feed at X4:31. Bring-up: before J1 is first plugged in the machine, a meter on the plug (pin 1 positive against pin 2, pin 2 at 0 V against PE). | First found by reading `design.py` and PR 506 ([`COLD-FINDINGS.md`](COLD-FINDINGS.md), C1). Confirmed from the board file's own copper and pads, which is a separate description of the circuit, and with the supply's data sheet: [`checks/j1_reversed.py`](checks/j1_reversed.py). | **New.** The earlier reviews call a reversed J1 harmless (section 3.3). |
 | **C15** | J4 pin 2, R42, D52; PR 506 X3:22 and X4:28, relay KA4, valve G-04 | IN2 is wired onto the + terminal of G-04's 24 VDC coil, and the wiring plan names no diode across that coil. When KA4 opens, the coil's current goes through the board's input: D52 conducts and R42 (4.7 kΩ, 1206) takes 0.4 to 2 kV for 0.05 to 1 ms and 3 to 97 mJ, at every switch-off. R42 is rated 200 V (LCSC's part record for C17936, UNI-ROYAL 1206W4F4701T5E; its overload rating, typically twice that, was not read). The likely end is R42 drifting or opening, which fails toward "no permit", plus kilovolt edges on a cable that also carries the O₂ permit and the heartbeat. | *Measured on the files*: PR 506 wire 524 and its valve tables. *Simulated* in ngspice over 0.1 to 1 H: clean opening 1.7 to 2.0 kV, arcing contact 376 V, with a diode 2.9 V. The coil's 0.44 A and its inductance are *estimates*. | No board change. A diode (1N4007 class) across G-04's coil leads in its junction box, cathode to +, before the valve is first switched with J4 plugged. | The simulation's energy agrees with the closed form (½LI² shared by the two resistances) within 0.4 %: [`checks/in2_coil_kick.py`](checks/in2_coil_kick.py). Two earlier reviews found the missing diode on their own. | **Known** as W4, with a conclusion I dispute: "The input survives it" (section 3.3). |
-| **C16** | SW2 and J9; the enclosure; PR 506; PR 556's supervisor | The permit latch needs a RESET press after every permit loss: each power-up, each time the O₂ relay or the valve drops, and each pause of the host's beat longer than 0.17 to 0.32 s (*calculated*), which includes every restart of the supervisor. SW2 is inside a die-cast box with six lid screws. J9 is a header "to a panel push button on the box", and no drawing, cutout, wire or parts list has that button. | *Measured on the files*: `design.py` (J9, SW2), the enclosure script's cutout list (the D-sub, three terminals and USB only), PR 506, PR 556's README. | No board change. A momentary push button on the box itself, wired to J9 with both wires inside the box. | Two separate file sets say the same: the enclosure's cutouts, and PR 506's wire and terminal lists. | **Known** (No. 11 in `ROUNDS.md`, S4 and W2 in the whole-machine review). |
+| **C16** | SW2 and J9; the enclosure; PR 506; PR 556's supervisor | The permit latch needs a RESET press after every permit loss: each power-up, each time the O₂ relay or the valve drops, and each pause of the host's beat longer than 0.17 to 0.32 s (*calculated*), which includes every restart of the supervisor. SW2 is inside a die-cast box with six lid screws. J9 is a header "to a panel push button on the box", and no drawing, cutout, wire or parts list has that button. | *Measured on the files*: `design.py` (J9, SW2), the enclosure script's cutout list (the D-sub, three terminals and USB only), PR 506, PR 556's README. | No board change, and nothing better than the earlier reviews' two choices. Their W2: a button at the operator station, through an optocoupler or relay inside the box onto J9, so that no logic node leaves the box; its limit is theirs too (a stuck contact plus a dip of the field 24 V of 2 ms or more sets the latch with no press). Or a plain contact on the box wall wired to J9, which keeps SW2's behavior but puts the press half a meter back under the cabinet. `ROUNDS.md` has chosen the station. My cold list proposed the box wall without knowing where the box sits. Either way, the button, its wire and its optocoupler or cutout are in no drawing or parts list yet. | Two separate file sets say the same: the enclosure's cutouts, and PR 506's wire and terminal lists. | **Known** (No. 11 in `ROUNDS.md`, S4 and W2 in the whole-machine review). |
 | **B1** | U20, U21 (Lite-On 6N137S-TA1-L), U27, U22 | Lite-On specifies the optocoupler at 2.7 to 3.6 V and at 4.5 to 5.5 V only. U27 runs from `+12V_L` and leaves its lockout at 3.7 to 4.65 V, when `+5V_L` is only 1.7 to 2.9 V, so the gate driver is awake while both optocouplers pass through supply bands in which nothing says what a dark output does. If it conducts, the gate comes on with no request. | *Data sheet* (my notes agree with the earlier reviews' reading: no statement about the output against supply anywhere in three revisions of the sheet). | The bench gate in `ROUNDS.md` ("Before a laser is connected to a round 4 board"), on every board. | My own bound on the exposure: in a normal power cycle the laser side spends at most about 0.4 ms in each band, per direction, with U27 awake (*simulated*, [`checks/laser_side_gaps.py`](checks/laser_side_gaps.py)). On the way up the DAC is at zero. That is a bound on the pulse, not an answer to the question. | **Known** (pass 2's B1, No. 13). **I missed it cold**: my notes had the two supply ranges, and my race model took a dark output as off. |
 
 Why none of these changes the order:
 
 - C1, C15 and C16 are fixed in the wiring plan, the enclosure and the bring-up text.
-- B1 has no designed board fix, and the question is settled by measurement, which the first boards can serve as
-  well as loose parts can. `ROUNDS.md` proposes a sweep of 20 loose parts before ordering; I would run it in
-  parallel with the order, not ahead of it. The footprint is the standard 8-pin one, so if this part fails the sweep,
-  another maker's part that passes the same sweep can be fitted by hand (*my judgment*; no alternative was checked).
-  What the order risks is boards that may not drive a laser until two parts are changed.
+- B1 is the one place where I differ from `ROUNDS.md`. It says "Better, before ordering: settle B1 on the part",
+  by sweeping 20 loose optocouplers, and "If any part conducts, the order waits for a board fix". I would order
+  now and run the sweep meanwhile (*my judgment*):
+  - The hard gate on every board, before a laser is connected, is what protects the machine. It is needed
+    whatever the sweep shows: `ROUNDS.md` says itself that 20 parts of another lot do not replace it.
+  - A sweep that fails has no board to wait for. The board fix is "not yet designed", and passes 3 and 4 found
+    that a plain supervisor on `ARM_L` closes it only in part.
+  - Nothing else on these boards needs a laser. The head link, the timing chain, the permits and the firmware can
+    all be brought up on them while B1 is measured.
+
+  What the order risks, plainly: if this part does conduct while dark, these boards cannot drive a laser as built.
+  The way out would be another maker's part in the same footprint that passes the same sweep (I did not check
+  that one exists), or the board fix that is not designed yet. If that risk is not acceptable, the sweep comes
+  first, and the board files stay as they are until it is done.
 
 ### Later: on the board, for a later revision or the bench
 
@@ -59,7 +73,7 @@ None of these needs action before the order. "Bench" means a step for the bring-
 |---|---|---|---|---|---|
 | C2 | `IN1`, `IN2`, `IN4` on Pico pins GP22, GP26, GP28 | The permit section is described as logic the RP2350 cannot influence except through `GATE_REQ`. That holds for the latch, `PERMIT`, `P2_OK` and `ARM`. It does not hold for P1 and P2: a pin driven low reads as "optocoupler lit", so firmware that drives GP22 and GP26 low makes `P1_OK` true with the oxygen high, and toggling GP28 keeps `P2_OK` true with the host dead. A person still has to press RESET. PR 556's firmware and PR 649's bring-up program leave these pins as inputs, so it takes a firmware fault. | *Measured on the files* (`checks/pins.py`); *calculated*: the pin has to sink 0.33 mA, the pad's weakest setting is 2 mA | Firmware now: set the pads' output-disable bit for GP22, GP26, GP27 and GP28 at boot and check it in the self-test. A later board: a buffer between each input net and its Pico pin. A series resistor does not do it: 10 kΩ leaves the net at half rail when the pin drives low, and through 100 kΩ the pad can no longer be read (erratum E9). | **New** as a hardware exposure |
 | C3 | U27 pins 3 and 4, R33, R31 | Armed with no request, IN+ sits at 0.958 of `+5V_L` and IN− at `+5V_L`. If IN+'s threshold is more than 4.2 % below IN−'s, the gate pulses while `+5V_L` ramps or drops out alone: 4.8 µs at 5 % mismatch, 22 µs at 8 %, 89 µs at 20 % on the way up; 4 to 79 µs at 12 V with `+5V_L` dropping alone. 297 of 4,320 data sheet corners give a pulse (a count, not a probability). R33 at 100 kΩ is **not** a fix: with Q2 leaking at its limit the armed level fails. About 22 kΩ from `ARM_L` to `GND_L` is (2.60 V armed at the worst corner, no pulse in any corner). | *Simulated* ([`checks/u27_race.py`](checks/u27_race.py)), closed form within 0.2 µs | The bench gate's step 4. Firmware: C25. A later board: 22 kΩ from `ARM_L` to `GND_L`. | **Known** ("The armed state" in `ROUNDS.md`: 0.1 V of mismatch, which is my 4.2 %). The 22 kΩ value and the 100 kΩ dead end are mine. |
-| C25 | PR 556 `main.c`, `tick()` | The firmware toggles its heartbeat whenever frames advance, whether or not `LASER_PG` is high. So with USB in first, the board is armed while the laser side ramps up, which is the one state in which C3 and one-optocoupler B1 can act at power-up. | *Measured on the files* (PR 556 at `25dec3e0`) | Firmware: start the heartbeat only once `LASER_PG` has been high for about 50 ms, and stop it when `LASER_PG` falls. The laser side then always ramps up unarmed. It does not cover a dip that stays above U23's own lockout (1.95 to 2.375 V), or both optocouplers conducting. | The fact is known; the firmware change is **new** |
+| C25 | PR 556 `main.c`, `tick()` | The firmware toggles its heartbeat whenever frames advance, whether or not `LASER_PG` is high. So with USB in first, the board is armed while the laser side ramps up, which is the one state in which C3 and one-optocoupler B1 can act at power-up. | *Measured on the files* (PR 556 at `25dec3e0`) | Firmware: start the heartbeat only once `LASER_PG` has been high for about 50 ms, and stop it when `LASER_PG` falls. The laser side then always ramps up unarmed. It does not cover a dip that stays above U23's own lockout (1.95 to 2.375 V), or both optocouplers conducting. The bench gate's armed steps (3 and 4) need `ARM` high through the ramps, so they must then be run with a build that beats whatever `LASER_PG` says. | The fact is known; the firmware change is **new** |
 | C4 | U56, U51, R11/C15, R63/C64 | U56 has no reset of its own; it is held clear at power-up because U51's output starts low, which rests on U51's internal power-on reset (no threshold in either maker's sheet). I found no sequence that sets the latch with nominal parts and cannot prove there is none. | *Data sheet*; *suspected* | Bench: with IN1 and IN2 on and the host beating, cycle the supply 20 times in each order and interrupt the 24 V for 1, 3, 10, 30 and 100 ms: D62 stays dark. The present list powers up with J4 unwired. | **New** as a bench step |
 | C12 | U52 pins 2 and 3 | B and /CLR are one net, and the function table has no row for both rising together. Nexperia's logic diagram makes the trigger the AND of the three inputs, and the reset is released one stage before /CLR reaches that AND, so either order of arrival gives one clean trigger after the reset is gone: it reduces to the two rows the table does have. | *Data sheet* (reading of a figure) | None. Bring-up step 5 shows it on the first board: if it failed, the gate would never open. | **Known**, same conclusion (best-practices review) |
 | C17 | `XY_CLK`, `XY_SYNC`, `XY_X`, `XY_Y`, `XY_Z` | No resistor on these nets. With the Pico in reset or BOOTSEL each rests on the pad's pull-down (36 to 113 kΩ) against the default-high isolator's input current (up to 20 µA): 0.3 V typically, up to 1.3 to 2.3 V at the worst corner, inside the isolator's undefined band. The head may see chatter while the Pico is flashed. The gate stays off. | *Measured on the files*, *data sheet*, *calculated* | Bench: Pico held in reset, meter on TP10 to TP13, scope on J2. A later board: 10 kΩ pull-ups. | **New** in its detail |
@@ -119,15 +133,19 @@ The faults the request names:
 - **Inrush and a live plug:** a live J1 plug uses 13.5 to 53.3 % of F1's melting figure (*simulated* in ngspice,
   [`checks/f1_hotplug.py`](checks/f1_hotplug.py)). F1's interrupting rating is 50 A against a prospective 70 to
   120 A at J1 (*calculated*); C1's cabinet fuse settles that too.
-- **Reverse polarity:** harmless on a floating supply (D1). In the machine: C1.
+- **Reverse polarity:** harmless on a floating supply: D1 blocks. The scan controller's README records that the
+  buck's input then sits at −0.5 V against its −0.3 V absolute maximum, at microamps (*simulated* there, an open
+  rev A1 item). I did not rework it. D2's cathode is on the same net and its anode on `GND` (*measured on the
+  files*), so D2 conducts forward beside that pin and shares D1's leakage; I see no harm in it (*reasoned*). In the
+  machine: C1.
 - **A wrong plug:** J4's 5-pin plug cannot enter J3's 4-pin header, which is the closed type with end walls
   (LCSC's part record and photo for C441184). J3's plug fits J4 in two positions and meets only resistors and
   LEDs. J1 has a different pitch.
 - **A shorted output on each connector:** item 6.
 - **The real box temperature:** I used one figure, 45 °C air inside the box, and did not build a thermal model. The
   installed review's model gives 38 °C inside at 25 °C room air and 52 to 56 °C at 35 °C with worst-case loads; its
-  U22 (61 to 87 °C) agrees with my estimate (59 to 87 °C). In that model PS2 and U20 reach their 85 °C limits first, at about 44 °C room air with worst-case loads. I have
-  nothing to add to it.
+  U22 (61 to 87 °C) agrees with my estimate (59 to 87 °C). In that model PS2 and U20 reach their 85 °C limits
+  first, at about 44 °C air with worst-case loads. I have nothing to add to it.
 
 ### Item 2. Every IC pin
 
@@ -221,9 +239,10 @@ parts' data sheets and the public documents collected in
 | Step response | within 1 % after about 6 µs | 100 µs |
 
 SCANLAB's sheet for this head names the channels 1 and 2 without saying which axis each is; a sibling head's manual
-has channel 1 as Y. The board calls pins 3/16 X and 4/17 Y, and PR 556 has a `swap_xy` setting for that. Levels, termination and the STATUS edge for the hurrySCAN 25 are **not public**: the comparison above uses
-Novanta's and RAYLASE's manuals for the same interface. The laser comparison uses IPG's guide for a sibling laser;
-nothing public describes the lab's 2015 unit.
+has channel 1 as Y. The board calls pins 3/16 X and 4/17 Y, and PR 556 has a `swap_xy` setting for that. Levels,
+termination and the STATUS edge for the hurrySCAN 25 are **not public**: the comparison above uses Novanta's and
+RAYLASE's manuals for the same interface. The laser comparison uses IPG's guide for a sibling laser; nothing public
+describes the lab's 2015 unit.
 
 ### Item 6. Off-board loads, cable faults and hot plugging
 
@@ -392,7 +411,10 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
    firmware as written. The Pico's pins GP22, GP26 and GP28 sit on the permit inputs themselves (C2).
 5. **Three of my own cold entries were wrong**, corrected in the cold list's second part before the comparison:
    the 100 kΩ candidate for C3 breaks the armed level; C4's "slow ramp" does not exist (the Pico's regulator ramps
-   in 0.65 ms); and U22's worry (C19) went away once I measured its copper.
+   in 0.65 ms); and U22's worry (C19) went away once I measured its copper. A fourth fell in the comparison: my
+   cold fix for C16, a button on the box wall, had already been weighed against the operator station and set aside.
+6. **Not wrong, but a judgment I do not share:** `ROUNDS.md`'s "Better, before ordering: settle B1 on the part".
+   Section 1 says why I would not hold the order for the sweep.
 
 ### 3.4 Earlier conclusions I checked my own way and agree with
 
