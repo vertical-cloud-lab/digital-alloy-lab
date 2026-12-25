@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO policies built on this code do not optimize their acquisition function. They score random candidate lists (about 500 to 2,000 points, plus small random moves) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # BOFN with failed vs. abandoned experiments: a benchmark on the lab's aluminum and copper networks
 
 Issue [#274](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/274). When a stage of
