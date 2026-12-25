@@ -76,6 +76,11 @@ def paired(d: np.ndarray, rng) -> str:
             f"first better on {int((d < 0).sum())} of {d.size} ({10 ** abs(d.mean()):.1f}x)")
 
 
+def short(d: np.ndarray, rng) -> str:
+    bs = np.array([d[rng.integers(0, d.size, d.size)].mean() for _ in range(10000)])
+    return f"{d.mean():+.2f} [{np.percentile(bs, 2.5):+.2f}, {np.percentile(bs, 97.5):+.2f}] ({10 ** abs(d.mean()):.1f}x)"
+
+
 def main() -> None:
     argparse.ArgumentParser(description=__doc__).parse_args()
     rng = np.random.default_rng(20261225)
@@ -121,6 +126,23 @@ def main() -> None:
             if name == "manu_hd8":  # a bimodal arm: a run either finds the optimum's basin or stays out of it
                 L += ["Runs that end stuck (final regret above 0.01): "
                       + ", ".join(f"{k} {sum(x > 0.01 for x in v.values())} of {len(v)}" for k, v in cols.items() if v) + ".", ""]
+        if runs.get("dimscaled"):  # the same comparison along the run, not only at its end (second session)
+            key = P["scores"][0]
+            n_all = 48 if name == "lpbf" else 24
+            seeds = sorted(int(s) for s in runs["dimscaled"])
+
+            def hist(tag, seed):
+                return json.loads((P["committed"] / f"pending{tag}_seed{seed}.json").read_text())["history"]
+
+            orc = {tag: {s: hist(tag, s) for s in seeds} for tag in ("_map", "", "_point")}
+            L += [f"**Along the run** (`{key}`, the {len(seeds)} seeds `dimscaled` has; d as above, with its factor):", "",
+                  "| evaluations after the design | dimscaled - ORC MAP | dimscaled - ORC SAAS (a) | dimscaled - ORC (d) | ORC MAP - ORC SAAS (a) |",
+                  "|---|---|---|---|---|"]
+            for step in (4, 8, 12, 16, 20, 24):
+                dm = lg([runs["dimscaled"][str(s)]["history"][step][key] for s in seeds])
+                c = {tag: lg([orc[tag][s][step][key] for s in seeds]) for tag in orc}
+                L.append(f"| {step} | " + " | ".join(short(x, rng) for x in (dm - c["_map"], dm - c[""], dm - c["_point"], c["_map"] - c[""])) + " |")
+            L.append("")
         secs = {k: np.median([r["total_seconds"] for r in v.values()]) for k, v in runs.items()}
         L += ["Median wall-clock per run on the runner (loaded, so only a rough guide): "
               + ", ".join(f"{k} {v:.0f} s" for k, v in secs.items()) + ".", ""]
@@ -151,6 +173,21 @@ def main() -> None:
             d = lg([cols[first][s] for s in seeds]) - lg([cols[second][s] for s in seeds])
             L.append(f"| {first} - {second} | {paired(d, rng)} |")
         L.append("")
+        seeds = sorted(cols["runner dimscaled"])
+        if len(seeds) >= 3:  # by cost: the arms end on the same plateau (AUDIT.md, finding 8), so the end hides when each got there
+            def at(rec, ct):
+                return [c["regret"] for c in rec["checkpoints"] if c["cost_target"] == ct][0]
+
+            orc = {tag: {s: json.loads((root / f"pending{tag}_seed{s}.json").read_text()) for s in seeds} for tag in ("_map", "", "_point")}
+            L += [f"**By cost** (the {len(seeds)} seeds `dimscaled` has; geometric-mean regret, and d with its factor):", "",
+                  "| cost | dimscaled | ORC MAP | ORC SAAS (a) | dimscaled - ORC MAP | dimscaled - ORC SAAS (a) | dimscaled - ORC (d) | ORC MAP - ORC SAAS (a) |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for ct in (840, 1120, 1400, 1680, 1960, 2240):
+                dm = lg([at(runs["dimscaled"][str(s)], ct) for s in seeds])
+                c = {tag: lg([at(orc[tag][s], ct) for s in seeds]) for tag in orc}
+                L.append(f"| {ct} | {10 ** dm.mean():.2e} | {10 ** c['_map'].mean():.2e} | {10 ** c[''].mean():.2e} | "
+                         + " | ".join(short(x, rng) for x in (dm - c["_map"], dm - c[""], dm - c["_point"], c["_map"] - c[""])) + " |")
+            L.append("")
     (HERE / "map_prior_output.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

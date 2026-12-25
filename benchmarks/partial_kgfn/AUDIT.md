@@ -997,7 +997,14 @@ ranking of near-tied candidates is within the estimate's error.
 ## What was not checked
 
 - **No BO-loop rerun of any SAAS arm.** The reruns here are the MAP arms (deterministic fits, a
-  few minutes a seed). Findings 7, 9 and 12 each name the run that would settle them.
+  few minutes a seed). Findings 3, 7, 8, 9 and 12 each name the run that would settle them, and
+  each needs SAAS arms on ORC: pKGFN with the drift removed from its knowledge gradient, EIFN
+  (a) on the design powders, Manu's pKGFN with a working inner search, EIFN with a longer
+  acquisition search, and EIFN with a consistent incumbent.
+- **pKGFN's states beyond the ones rebuilt.** A state of a published pKGFN (a) run takes about
+  ten minutes of NUTS refits to rebuild, so the knowledge-gradient split (finding 3) rests on
+  the starting states of 21 seeds and a handful of mid-run and late states of runs that were
+  never resumed, not on a sample of all the runs' steps (about 16,800).
 - **NUTS convergence.** One chain, 128 warmup steps, 8 kept draws per node, no diagnostics
   stored. The audit checked that refits reproduce and that held-out predictions are sound, not
   that 128 warmup steps reach the posterior.
@@ -1052,6 +1059,27 @@ python benchmarks/partial_kgfn/audit/recompute_464.py                  # issue 4
 python -m benchmarks.partial_kgfn.audit.<name>                         # every other script below
 ```
 
+The reruns write one file per seed (or one line per state) and skip what is already there, so
+an interrupted rerun continues where it stopped; `--summary` (or the analysis script) reads
+whatever is on disk:
+
+```bash
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+RAW=benchmarks/partial_kgfn/audit/map_rerun_raw
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 47 --out $RAW/lpbf                                  # the LPBF MAP arm, default prior
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --out $RAW/manu_hd8           # 20-input Manu, EIFN
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --family pkgfn --out $RAW/manu_hd8   # and pKGFN
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun old 0 3 --out $RAW/lpbf                                         # the repo's prior: the calibration
+python -m benchmarks.partial_kgfn.audit.map_prior_analysis                                                                        # writes map_prior_output.md
+python -W ignore -m benchmarks.partial_kgfn.audit.reuse_eifn_rerun 0 23 --evals 33 && python -m benchmarks.partial_kgfn.audit.reuse_eifn_rerun --summary
+python -W ignore -m benchmarks.partial_kgfn.audit.rec_rule_check pkgfn_a 0 47 && python -m benchmarks.partial_kgfn.audit.rec_rule_check --summary
+python -W ignore -m benchmarks.partial_kgfn.audit.kg_drift 0 0 && python -m benchmarks.partial_kgfn.audit.kg_drift --summary      # a starting state
+# a mid-run state of a pKGFN (a) run: NUTS refits with the runs' 2 threads, then the fantasies redrawn 6 times
+PKGFN_REBUILD_THREADS=2 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 python -W ignore -m benchmarks.partial_kgfn.audit.pkgfn_review_rebuild 0 60 6000
+PKGFN_REBUILD_THREADS=2 python -W ignore -m benchmarks.partial_kgfn.audit.kg_replicates 0 60 6 && python -m benchmarks.partial_kgfn.audit.kg_replicates --summary
+python -W ignore -m benchmarks.partial_kgfn.audit.search_miss 1 12 && python -m benchmarks.partial_kgfn.audit.search_miss --summary
+```
+
 | file in `audit/` | what it does |
 |---|---|
 | `test_audit.py` | each finding as an assertion on the problem or the committed per-seed files |
@@ -1075,8 +1103,9 @@ python -m benchmarks.partial_kgfn.audit.<name>                         # every o
 | `count_matched.py` (`_output.md`) | second session: the scatter around the keyholing limit against the number of melt-pool measurements, three ways |
 | `recheck_464.py` (`_output.md`), `s2_common.py` | second session: issue 464's comparisons recomputed again with new code |
 | `recheck_343.py` (`_output.md`) | second session: findings 10 and 11 (issue 343, items C and E) recomputed from the raw files by an independent reviewer, with attempts to break them |
+| `recheck_other.py` (`_output.md`) | second session: findings 8 and 12 and six smaller points recomputed from the raw files by a second independent reviewer; the Manu comparison by cost |
 | `powder_value_de.py` (`_output.md`) | second session: the value of a fixed powder by a gradient-free global search |
-| `eifn_review_*.py`, `pkgfn_review_*.py` and their outputs | the two independent reviewers' checks of EIFN and pKGFN, rerun here |
+| `eifn_review_*.py`, `pkgfn_review_*.py` and their outputs | the two independent reviewers' checks of EIFN and pKGFN, rerun here. `pkgfn_review_rebuild.py` refits a pKGFN run's state at a step; with `PKGFN_REBUILD_THREADS=2` (the runs' thread count) its draws go to `pkgfn_review_rebuild_cache_t2.json` and the state is the run's own. The files it wrote with 1 thread in the first session (`pkgfn_review_rebuild_output.jsonl`, `pkgfn_review_kg_late_output.txt`, `pkgfn_review_rebuild_cache.json`) are other draws from the same posteriors |
 | `random_anchor.py`, `random_anchor_manu.py` (`_output.md`) | random search on the scores that need no model |
-| `manu_pkgfn_vs_eifn.py` (`_output.md`) | PR 381's pKGFN and EIFN runs on Manu side by side |
+| `manu_pkgfn_vs_eifn.py` (`_output.md`) | PR 381's pKGFN and EIFN runs on Manu side by side at the end of the budget (by cost: `recheck_other.py`) |
 | `edison/` | the Edison Analysis question, reply and artifacts |
