@@ -957,7 +957,7 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
    The gain comes late: the two searches are level through 20 evaluations (-0.17 [-0.55, +0.20]
    at 20) and the wider one is ahead at each of the last four (-0.50, -0.63, -0.70 and -0.71 at
    21 to 24, every interval excluding 0). That is the stretch in which the published SAAS arm
-   leaves the narrow-search MAP arm behind (they are level until 18; finding 4), so the "8 times"
+   leaves the narrow-search MAP arm behind (they are level until 16 to 18; finding 4), so the "8 times"
    and its removal are both about the last sixth of the run.
 
    The second row is the published arm with only its search changed, and it does not gain from the same search (1.3x higher, +0.11 [-0.36, +0.54], p = 0.66; 24 seeds):
@@ -1031,7 +1031,7 @@ independent code in [`audit/recheck_343_output.md`](audit/recheck_343_output.md)
 
 | score | (d) over (a) at 24 | at steps 20 to 24 | averaged over steps 17 to 24 | MAP over (a) at 24 | averaged over steps 17 to 24 |
 |---|---|---|---|---|---|
-| best evaluated point, noiseless (published headline) | 1.58x | 1.49x to 1.63x | 1.52x, d = -0.18 [-0.29, -0.07] | 4.95x | 4.7x, -0.67 [-0.79, -0.56] |
+| best evaluated point, noiseless (published headline) | 1.58x | 1.49x to 1.63x | 1.52x, d = -0.18 [-0.29, -0.07] | 4.95x | 4.7x, -0.67 [-0.79, -0.55] |
 | the model's recommendation (C's rule) | 1.79x | 1.17x, 1.78x, 1.38x, 1.52x, 1.79x | 1.41x, d = -0.15 [-0.31, +0.01], p = 0.08 | 3.81x | 3.4x, -0.53 [-0.67, -0.39] |
 | the point with the best measured objective | 1.60x | | | 1.92x | |
 
@@ -1047,7 +1047,7 @@ at every one of the last five steps.
 
 **Withdrawn from the first draft.** It said that half of the gap by recommendation is there at
 step 0, on the same 16 starting evaluations, and read that as "the starting model, not the
-search". The arithmetic holds (-0.13 at step 0, p = 0.004; -0.13 [-0.35, +0.09] gained after).
+search". The arithmetic holds (-0.13 at step 0, p = 0.004; -0.13 [-0.35, +0.10] gained after).
 The reading does not: the step-0 gap is gone by step 7 (+0.005), it does not predict a seed's
 final gap (correlation -0.08), and the final gap is larger on the 22 seeds where the two arms
 started from the same recommendation (-0.37) than on the other 26 (-0.16). The second session's
@@ -1076,7 +1076,7 @@ end point.
 "Third session E"; [`audit/recheck_343_output.md`](audit/recheck_343_output.md), sections 11.1 to
 11.5; `test_audit.py::test_item_e_q2_is_decided_by_the_regret_floor`).
 `sample_around_best` minus local starts at q = 2: -0.31 [-0.62, -0.06], p = 0.024 as published;
-with the regrets as recorded, -0.27 [-0.59, +0.03], p = 0.09; with a floor of 1e-7, already
+with the regrets as recorded, -0.27 [-0.59, +0.04], p = 0.09; with a floor of 1e-7, already
 -0.29 [-0.59, +0.00], p = 0.07. Five final regrets are under the floor, four of them in the
 local-starts arm, so the floor removes part of that arm's best results. After Holm the published
 p was already 0.073 (0.19 without the floor), and the conclusion drawn ("it is nowhere worse, so it can
