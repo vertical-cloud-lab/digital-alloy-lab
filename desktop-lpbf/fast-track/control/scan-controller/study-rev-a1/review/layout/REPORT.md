@@ -88,7 +88,7 @@ The boards that exist, side by side (12:40 UTC):
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
-| Round 4 ([`../../round4/`](../../round4/), from the candidate; board at 11:48 UTC, silkscreen at 12:03 UTC, Q2's part at 12:16 UTC, order files at 12:34 UTC) | [`../../round4/order/`](../../round4/order/), written by its own export through its gate; checked here as round 2's were (section 11) | The same, and findings 7 (silkscreen) and 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13 | JLCDFM on its zip; a person's look at the silkscreen |
+| Round 4 ([`../../round4/`](../../round4/), from the candidate; board at 11:48 UTC, silkscreen at 12:03 UTC, Q2's part at 12:16 UTC, order files at 12:34 UTC) | [`../../round4/order/`](../../round4/order/), written by its own export through its gate; checked here as round 2's were (section 11) | The same, and findings 7 (silkscreen) and 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13 | JLCDFM on its zip; a person's look at the silkscreen, and at D3 and C5 in JLC's placement preview (both are turned from rev A) |
 
 Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
@@ -530,6 +530,10 @@ clearances as well. What this review can say about these, all verified as stated
   - On the order form the choices are round 2's: tented vias (284 of its 354 are within 0.35 mm of a pad
     opening), Standard assembly for the Pico 2, the remark that U1's four vias are intended, and D5, D6 and D9 left
     as placed.
+  - The two parts that are turned from rev A, D3 and C5, read from the board at 12:40 UTC: D3's pad 1, the
+    cathode, is on VSYS and its pad 2 on +5V, and JLC's library pad 1 (its cathode) lands on it; C5 and C4 have
+    +5V on the pad nearer L1's output pad. They are still worth a look in JLC's placement preview, as for the
+    candidate.
   - Not done: JLCDFM on its zip. That and a person's look at the silkscreen are what is left.
 - **The 0.30 mm gap between CHASSIS and GND_H at MH2** (the log asks for it to be checked). It is the pours' own
   clearance: the same 0.30 mm on all four layers, and the same at MH1, MH3 and MH4 against logic ground
