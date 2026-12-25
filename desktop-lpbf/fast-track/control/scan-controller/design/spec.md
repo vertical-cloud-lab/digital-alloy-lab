@@ -243,6 +243,34 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
   - With C1's ESR at 1 Ω, a 0.5 kV / 2 Ω surge takes VIN to 99.3 V before F1 melts and 148.7 V if it didn't
     (simulated); a bidirectional TVS at J1 alone leaves 131-147 V. If the 24 V wiring can carry surges, rev A1
     needs a lower clamp at VIN as well.
+- **Rev A1 change (issue 551, JLCPCB's hold of 2026-12-24): no vias in SMD pads.** Rev A has 291: 290 with
+  their hole in an SMD pad and one GND via whose hole is 0.036 mm from D5's pad 1 (`../kicad/assembly_checks.py`).
+  Freerouting put them there: the unrouted board has only U1's 4 locked thermal vias and the routed one has 343,
+  and KiCad 9's DSN export writes no `via_at_smd` control (checked). For rev A1, add `(control (via_at_smd off))`
+  to the DSN's `structure` before routing. The rule in `../kicad/scan-controller.kicad_dru` and `export.py`'s
+  order gate then refuse any via left in an SMD pad or within 0.10 mm of one. U1's thermal vias stay, locked, as
+  the rule's one exception.
+- **Rev A1 change (issue 551, `../sim/spice/FAULTS.md`): no single solder fault may turn the gate on.** On rev A,
+  GATE_REQ reaches the laser by one path (U13 → U57 → U20 → U27's IN−), and U27's other input (IN+) carries only
+  ARM. A bridge from U57's output (pin 4) to its VCC (pin 5), whose vias are 0.35 mm apart, puts GATE_OUT at
+  11.3 V with GATE_REQ low whenever the board is armed, with no permit, no T_max and no RESET (simulated twice:
+  `faults.py` and `handcheck_u57_bridge.py`). A bridge at U20's output (pins 5-6) does the same on the laser
+  side. Bridges from U55's, U56's or U57's permit pins to VCC bypass the permits and the latch (simulated).
+  In order of what they fix:
+  - **A second channel into U27's IN+.** Drive U21 from a second AND of GATE_REQ, ARM and PERMIT (a separate
+    74LVC1G11, placed away from U57) instead of from ARM alone. GATE_OUT then needs both channels, so one short
+    or open in either channel loses redundancy, not the gate. Q2 and U27 stay as they are.
+  - **Read GATE_FINAL back** through 1 kΩ, as GP0 and GP20 read PERMIT and P2_OK. GP6 can take it: it drives
+    XY2_Z, which the hurrySCAN 25 doesn't use. Firmware compares it with GATE_REQ and stops the frames on a
+    mismatch, which drops ARM within about 40 µs (§3), and with it U21 and U27's IN+. This also catches a fault
+    that appears after bring-up.
+  - **Make "go" the low level where an output sits next to VCC.** U55, U56 and U57 (SOT-23-6) have their output
+    on pin 4, 0.35 mm from VCC on pin 5 (measured), and each of those three bridges is dangerous (simulated). At
+    U57 the change is small: a 74LVC1G10 (3-input NAND, the same pinout) sinking U20's LED and R12 from +3V3, so
+    the output-to-VCC bridge turns the LED off. It doesn't help U57's pin 6 (an input, also beside VCC), or U20,
+    whose output means "go" when low and sits beside its ground pin. The second channel covers both.
+  - An open joint can't be pulled safe from the board side: it leaves the IC's own pin floating, out of reach of
+    any resistor on the pad. The second channel and the readback cover opens.
 
 ## 8. Board
 
