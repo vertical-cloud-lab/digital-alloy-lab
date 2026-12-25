@@ -9,12 +9,12 @@ pKGFN
     search's best per stage are both scored with the same estimator: common
     random numbers, S = 64, inner maximization continuous (one-shot, inner only
     for the stored candidates);
-  * brute force for the stage the new search picks: a grid over that item's
-    continuous settings, each scored with the inner max over a very large
-    discrete set (1,024 Sobol designs + the warm-start set + the candidate's own
-    design + the new search's inner maximizers);
-  * inner brute force at the new pick: per fantasy, the inner maximizer found by
-    L-BFGS-B against the best of 50,000 random designs.
+  * outer brute force for the stage the new search picks: a grid over that item's
+    continuous settings (101 points in 1-D, 21 x 21 in 2-D, 256 Sobol points
+    above), every grid point scored with the same estimator (continuous inner max);
+  * inner brute force at the new pick: per fantasy, the best of 50,000 random
+    designs, then L-BFGS-B from its 10 best (nested, independent of the one-shot
+    solution), against the one-shot KG.
 EIFN / EI
   * the stored pick (best of its list) and the new pick scored on the same
     estimator (CRN for network EI, exact for GP EI), and both against the best of
@@ -160,6 +160,8 @@ def check_pkgfn(kappa, replay_dir, seeds, its, brute_seeds, free_comp=False):
                 F = next(f for f in fams if f.name == new_stage)
                 item = F.items[r["item"]]
                 w, ww = quad[F.group]
+                # (1) outer brute force: a grid over the item's settings, every grid point
+                # scored with the same estimator (inner max continuous, one-shot, inner only)
                 if F.k == 0:
                     thetas = torch.zeros(1, 0)
                 elif F.k == 1:
@@ -168,26 +170,47 @@ def check_pkgfn(kappa, replay_dir, seeds, its, brute_seeds, free_comp=False):
                     g1 = torch.linspace(0, 1, 21)
                     thetas = torch.cartesian_prod(g1, g1)
                 else:
-                    thetas = NA.sobol(512, F.k, 77)
-                thetas = torch.cat([thetas, r["theta"].view(1, -1)]) if F.k else thetas
-                items = [item] * thetas.shape[0]
-                Z = F.z_of(thetas, items)
-                own = F.x_of(thetas, items, xstar)
-                # new search's inner maximizers at its pick, re-derived by one-shot with theta fixed
-                rr = NA.kg_optimize(net, [fixed_family(F, item, r["theta"])], eps, quad, shared, xstar, nustar, seed=2)
-                big = torch.cat([NA.sobol(1024, D, 4242), shared])
-                pools = torch.cat([big.unsqueeze(0).expand(thetas.shape[0], -1, -1), own.unsqueeze(1)], 1)
-                kgb = kg_discrete(net, F.group, Z, pools, eps, w, ww)
-                jb = int(kgb.argmax())
-                # inner brute force at the new pick: per fantasy, best of 50,000 random designs
-                rnd = torch.rand(50_000, D, generator=torch.Generator().manual_seed(99))
+                    thetas = NA.sobol(256, F.k, 77)
+                if F.k:
+                    grid = NA.Family(F.name, F.group, [(item, th) for th in thetas], 0,
+                                     z_of=lambda t, its: F.z_of(torch.stack([i[1] for i in its]), [i[0] for i in its]),
+                                     x_of=lambda t, its, xs: F.x_of(torch.stack([i[1] for i in its]), [i[0] for i in its], xs),
+                                     cost=lambda it: 1.0, n_raw=1, n_restarts=1, action=F.action)
+                    gr = NA.kg_optimize(net, [grid], eps, quad, shared, xstar, nustar, seed=3)
+                    kg_grid = torch.tensor([g["kg"] for g in gr])
+                    jb = int(kg_grid.argmax())
+                    grid_max, theta_b = float(kg_grid[jb]), thetas[jb].tolist()
+                else:
+                    grid_max, theta_b = r["kg"], []
+                # (2) inner brute force at the new pick, per fantasy: best of 50,000 random designs,
+                # then L-BFGS-B from its 10 best (nested, independent of the one-shot solution)
                 Zs = F.z_of(r["theta"].view(1, -1), [item])
+                own = F.x_of(r["theta"].view(1, -1), [item], xstar)
+                rnd = torch.rand(50_000, D, generator=torch.Generator().manual_seed(99))
                 with torch.no_grad():
-                    vin = torch.cat([NA.nu_fantasy(net, F.group, Zs, rnd[i : i + 1000].view(1, 1, -1, D).expand(1, w.shape[0], -1, -1), eps, w) for i in range(0, 50_000, 1000)], -1)[0]
-                entry["brute"] = {"stage": new_stage, "item": r["item"], "grid_points": int(thetas.shape[0]), "inner_set": int(pools.shape[1]),
-                                  "kg_brute_grid_max": float(kgb[jb]), "theta_brute": thetas[jb].tolist(), "kg_new": r["kg"], "kg_new_refit": rr[0]["kg"],
-                                  "kg_brute_at_new_theta": float(kgb[-1]) if F.k else float(kgb[0]),
-                                  "inner_rand50k_weighted_max": float((vin.max(-1).values * ww).sum()), "seconds": time.time() - tb}
+                    vin = torch.cat([NA.nu_fantasy(net, F.group, Zs, rnd[i : i + 1000].view(1, 1, -1, D).expand(1, w.shape[0], -1, -1), eps, w)
+                                     for i in range(0, 50_000, 1000)], -1)[0]  # [J, 50000]
+                best_j = []
+                for j in range(w.shape[0]):
+                    starts = torch.cat([rnd[vin[j].topk(10).indices], shared, own])
+                    fj = lambda Xc, j=j: NA.nu_fantasy(net, F.group, Zs.expand(Xc.shape[0], -1), Xc.view(-1, 1, 1, D), eps, w[j : j + 1]).view(-1)
+                    _, vj, _ = NA.maximize(fj, starts)
+                    best_j.append(float(vj.max()))
+                best_j = torch.tensor(best_j)
+                # one-shot inner maximizers at the new pick (re-derived with theta fixed)
+                rr = NA.kg_optimize(net, [fixed_family(F, item, r["theta"])], eps, quad, shared, xstar, nustar, seed=2)
+                base = float(rr[0]["kg"])  # placeholder overwritten below
+                with torch.no_grad():
+                    pool = torch.cat([shared, own])
+                    vpool = NA.nu_fantasy_pool(net, F.group, Zs, pool.unsqueeze(0), eps, w)[0]  # [J, M]
+                    base = float((vpool * ww.view(-1, 1)).sum(0).max())
+                entry["brute"] = {"stage": new_stage, "item": r["item"], "grid_points": int(thetas.shape[0]),
+                                  "kg_new": r["kg"], "kg_new_rederived": rr[0]["kg"], "kg_grid_max_same_estimator": grid_max, "theta_grid_best": theta_b,
+                                  "theta_new": r["theta"].tolist(),
+                                  "inner_first_term_rand50k": float((vin.max(-1).values * ww).sum()),
+                                  "inner_first_term_nested_lbfgs": float((best_j * ww).sum()),
+                                  "kg_nested_inner_vs_pool_base": float((best_j * ww).sum()) - base,
+                                  "seconds": time.time() - tb}
             res.append(entry)
             print(json.dumps({k: entry[k] for k in ("seed", "it", "old_choice", "new_choice", "chosen_kg_per_k", "stage_ratio_new_over_old")}), flush=True)
             if "brute" in entry:

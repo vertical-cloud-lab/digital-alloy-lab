@@ -1,8 +1,5 @@
 #!/bin/sh
-# Pool B queue after the kappa = 1 cheap planners: no-floor variants, then kappa = 0 and 0.5 cheap planners.
+# After pool B (kappa = 1 cheap planners, PID 11300) ends, its CPU joins the shared queue (queue.txt).
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BOFN_NO_REC=1
 while kill -0 11300 2>/dev/null; do sleep 20; done
-PY=/tmp/bofn-venv/bin/python
-$PY run_opt.py --kappas 1.0 --seeds 0-19 --kinds tiered_nofloor ei_nofloor tiered_naive_nofloor --workers 1 --kind-major >> logs/k1_nofloor.log 2>&1
-$PY run_opt.py --kappas 0.0 --seeds 0-19 --kinds tiered eifn random ei eifn_reuse tiered_naive --workers 1 --kind-major >> logs/k0_cheap.log 2>&1
-$PY run_opt.py --kappas 0.5 --seeds 0-19 --kinds tiered eifn random ei eifn_reuse tiered_naive --workers 1 --kind-major >> logs/k05_cheap.log 2>&1
+/tmp/bofn-venv/bin/python run_queue.py --queue queue.txt --log logs/queue_cells.log >> logs/queue_w3.log 2>&1

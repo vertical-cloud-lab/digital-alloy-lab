@@ -43,9 +43,23 @@ def mean_se(c):
     return m, se
 
 
+def matched(kappa):
+    """Old and new curves per planner on the same seeds (the seeds the new runs have;
+    old only where no new run exists yet). Random is the same code in both."""
+    old_r, new_r = AN.load("old", kappa), AN.load("new", kappa)
+    old, new = {}, {}
+    for k in set(old_r) | set(new_r):
+        seeds = {r["seed"] for r in new_r.get(k, [])}
+        o = [r for r in old_r.get(k, []) if not seeds or r["seed"] in seeds]
+        if o:
+            old[k] = AN.curves(o, kappa)
+        if k in new_r:
+            new[k] = AN.curves(new_r[k], kappa)
+    return old, new
+
+
 def headline(kappa, out):
-    old = {k: AN.curves(v, kappa) for k, v in AN.load("old", kappa).items()}
-    new = {k: AN.curves(v, kappa) for k, v in AN.load("new", kappa).items()}
+    old, new = matched(kappa)
     fig, ax = plt.subplots(figsize=(7.2, 4.6), dpi=200)
     style(ax)
     series = [("pkgfn", BLUE, "pKGFN"), ("tiered", ORANGE, "Tiered screening")]
@@ -76,15 +90,19 @@ def headline(kappa, out):
     ax.set_xlim(0, 100)
     ax.set_xlabel("New spend ($k)", color=INK, fontsize=10)
     ax.set_ylabel("Best alloy demonstrated (% of optimum)", color=INK, fontsize=10)
-    ax.set_title(f"κ = {kappa:g}: solid = optimized acquisition search, dashed = stored list search", color=INK, fontsize=10, loc="left")
+    from matplotlib.lines import Line2D
+
+    ax.legend(handles=[Line2D([], [], color=INK2, lw=2.2, label="optimized acquisition search (new), ±1 SE"),
+                       Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="stored list search (old), same seeds")],
+              loc="upper left", frameon=False, fontsize=8.5)
+    ax.set_title(f"Best alloy demonstrated against new spend, κ = {kappa:g}", color=INK, fontsize=10, loc="left")
     fig.subplots_adjust(right=0.74)
     fig.savefig(out, facecolor=SURF)
     plt.close(fig)
 
 
 def panels(kappa, out):
-    old = {k: AN.curves(v, kappa) for k, v in AN.load("old", kappa).items()}
-    new = {k: AN.curves(v, kappa) for k, v in AN.load("new", kappa).items()}
+    old, new = matched(kappa)
     kinds = [k for k in AN.KINDS if k in old or k in new]
     fig, axes = plt.subplots(2, 4, figsize=(12, 5.6), dpi=170, sharex=True, sharey=True)
     rnd = new.get("random", old.get("random"))
@@ -100,7 +118,8 @@ def panels(kappa, out):
             ax.fill_between(X, m - se, m + se, color=BLUE, alpha=0.15, lw=0)
             ax.plot(X, m, color=BLUE, lw=2.0)
         n_old, n_new = len(old.get(k, [])), len(new.get(k, []))
-        ax.set_title(f"{AN.NAMES[k]}\nnew n = {n_new}, old n = {n_old}", fontsize=9, color=INK, loc="left")
+        sub = f"{n_new} seeds, old on the same seeds" if n_new else f"old only, {n_old} seeds (new not run)"
+        ax.set_title(f"{AN.NAMES[k]}\n{sub}", fontsize=9, color=INK, loc="left")
         ax.set_xlim(0, 100)
     for ax in axes.flat[len(kinds):]:
         ax.axis("off")

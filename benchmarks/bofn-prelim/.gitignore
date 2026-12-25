@@ -1,2 +1,3 @@
 __pycache__/
 rerun-651/logs/*.tmp
+rerun-651/ckpt/claims/

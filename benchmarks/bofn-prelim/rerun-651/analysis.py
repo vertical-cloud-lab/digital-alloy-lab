@@ -34,10 +34,14 @@ NAMES = {
     "tiered": "Tiered screening",
     "tiered_naive": "Tiered, no powder reuse",
     "random": "Random",
+    "tiered_nofloor": "Tiered screening, GP without the 0.25 scale floor",
+    "ei_nofloor": "Standard BO, GP without the 0.25 scale floor",
+    "tiered_naive_nofloor": "Tiered, no reuse, GP without the 0.25 scale floor",
 }
+EXTRA = ["tiered_nofloor", "ei_nofloor", "tiered_naive_nofloor"]  # diagnostic variants, new search only
 
 
-def load(which, kappa, kinds=KINDS, seeds=None):
+def load(which, kappa, kinds=KINDS + EXTRA, seeds=None):
     out = {}
     root = ROOTS[which] / f"k{kappa:g}"
     for k in kinds:
@@ -96,7 +100,7 @@ def table(kappa, which_list=("old", "new"), seeds=None):
             "|---|---|---|---|---|---|---|---|---|---|"]
     data = {w: load(w, kappa, seeds=seeds) for w in which_list}
     C = {w: {k: curves(v, kappa) for k, v in data[w].items()} for w in which_list}
-    for k in KINDS:
+    for k in KINDS + EXTRA:
         for w in which_list:
             if k not in C[w]:
                 continue
@@ -109,7 +113,7 @@ def table(kappa, which_list=("old", "new"), seeds=None):
                     continue
                 m, b, tgt = crossing(c, cb)
                 cells.append(f"${m / 1e3:.1f}k (level {100 * tgt:.0f}%; base ${b / 1e3:.1f}k)" if np.isfinite(m) else f">$100k (level {100 * tgt:.0f}%)")
-                cells.append("—" if k == base else fmt_ratio(*speedup(c, cb)[:3]))
+                cells.append("—" if k == base else ("never reaches it" if not np.isfinite(m) else fmt_ratio(*speedup(c, cb)[:3])))
             rows.append(f"| {NAMES[k]} | {w} | {len(c)} | " + " | ".join(cells) + " |")
     return "\n".join(rows), C
 
@@ -130,13 +134,6 @@ def fallback_counts(kappa):
 def purchases(kappa, which):
     data = load(which, kappa)
     return {k: {g: np.mean([r["counts"][g] for r in v]) for g in ("C", "A", "L", "T")} for k, v in data.items()}
-
-
-if __name__ == "__main__":
-    for kap in [float(v) for v in sys.argv[1:]] or [1.0]:
-        t, C = table(kap)
-        print(f"\n### kappa = {kap:g} (optimum {A.optimum(kap):.4f})\n")
-        print(t)
 
 
 def paired_table(kappa, pairs, spends=(25_000, 50_000, 100_000)):
@@ -202,16 +199,17 @@ def kg_inner_table(kappa):
 
 
 def purchase_table(kappa):
+    """Mean purchases per run within the $100k, net of the shared seed data (32 CALPHAD
+    points plus 5 full evaluations, i.e. 37 CALPHAD, 5 atomize, 5 print, 5 tensile)."""
+    seed = {"C": 37, "A": 5, "L": 5, "T": 5}
     out = ["| Planner | search | n | CALPHAD | atomize | print | tensile |", "|---|---|---|---|---|---|---|"]
-    for k in KINDS:
+    for k in KINDS + EXTRA:
         for w in ("old", "new"):
             runs = load(w, kappa, kinds=[k]).get(k, [])
             if not runs:
                 continue
-            # exclude the shared seed data (32 CALPHAD + 5 full evaluations)
-            m = {g: np.mean([r["counts"][g] for r in runs]) for g in ("C", "A", "L", "T")}
-            m["C"] -= 32 + 5 * 0  # the 5 seed alloys reuse... see note: seed CALPHAD is 32 + up to 5
-            out.append(f"| {NAMES[k]} | {w} | {len(runs)} | {m['C']:.1f} | {m['A'] - 5:.1f} | {m['L'] - 5:.1f} | {m['T'] - 5:.1f} |")
+            m = {g: np.mean([r["counts"][g] for r in runs]) - seed[g] for g in seed}
+            out.append(f"| {NAMES[k]} | {w} | {len(runs)} | {m['C']:.1f} | {m['A']:.1f} | {m['L']:.1f} | {m['T']:.1f} |")
     return "\n".join(out)
 
 
@@ -221,7 +219,9 @@ def report(kappa):
         (("new", "pkgfn"), ("new", "tiered")), (("new", "eifn_reuse"), ("new", "tiered")), (("new", "random"), ("new", "tiered")),
         (("new", "pkgfn"), ("new", "random")), (("new", "pkgfn"), ("new", "eifn")), (("new", "pkgfn"), ("old", "pkgfn")),
         (("new", "tiered"), ("old", "tiered")), (("new", "eifn_reuse"), ("old", "eifn_reuse")), (("new", "eifn"), ("old", "eifn")),
-        (("new", "ei"), ("old", "ei")), (("new", "pkgfn_free"), ("old", "pkgfn_free")), (("new", "tiered_naive"), ("old", "tiered_naive"))]),
+        (("new", "ei"), ("old", "ei")), (("new", "pkgfn_free"), ("old", "pkgfn_free")), (("new", "tiered_naive"), ("old", "tiered_naive")),
+        (("new", "tiered_nofloor"), ("new", "tiered")), (("new", "ei_nofloor"), ("new", "ei")),
+        (("new", "tiered_naive_nofloor"), ("new", "tiered_naive")), (("new", "pkgfn"), ("new", "tiered_nofloor"))]),
         "", acq_gain_table(kappa), "", kg_inner_table(kappa), "", purchase_table(kappa)]
     fb = fallback_counts(kappa)
     parts += ["", "| Planner | KG fallback, old (stored search) | KG fallback, new (optimized search) |", "|---|---|---|"]
@@ -229,3 +229,9 @@ def report(kappa):
         (fo, no, so), (fn, nn, sn) = v["old"], v["new"]
         parts.append(f"| {NAMES[k]} | {fo}/{no} purchases ({so} seeds) | {fn}/{nn} purchases ({sn} seeds) |")
     return "\n".join(parts)
+
+
+if __name__ == "__main__":
+    for kap in [float(v) for v in sys.argv[1:]] or [1.0]:
+        print(report(kap))
+        print()

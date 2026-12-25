@@ -44,6 +44,35 @@ S_EI = 64  # base samples for network EI, as in the stored planners
 S_KG = {"pkgfn": int(os.environ.get("BOFN_SACQ_PKGFN", 64)), "pkgfn_free": int(os.environ.get("BOFN_SACQ_FREE", 32))}
 MAXITER = int(os.environ.get("OPT_MAXITER", 200))
 CKPT_EVERY = 5
+CLAIMS = Path(__file__).resolve().parent / "ckpt" / "claims"
+
+
+def gate(kind, kappa, seed):
+    """Let several runner pools share one queue without changing any result.
+
+    A cell (kind, kappa, seed) is claimed by creating ckpt/claims/k<kappa>_<kind>_s<seed>
+    exclusively. If another process holds the claim, or ckpt/claims/deadlines.json
+    ({kind or "*": unix time}) says no new cell of this kind may start any more (so no
+    run is left half-done at the time limit), this process idles without using CPU
+    and is stopped from outside. run_queue.py claims its cells itself (BOFN_QUEUE=1)."""
+    if os.environ.get("BOFN_QUEUE"):
+        return
+    CLAIMS.mkdir(parents=True, exist_ok=True)
+    try:
+        dl = json.loads((CLAIMS / "deadlines.json").read_text())
+        late = time.time() > float(dl.get(kind, dl.get("*", float("inf"))))
+    except (OSError, ValueError):
+        late = False
+    if not late:
+        try:
+            fd = os.open(CLAIMS / f"k{kappa:g}_{kind}_s{seed}", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()} {time.strftime('%H:%M:%S')}\n".encode())
+            os.close(fd)
+            return
+        except FileExistsError:
+            pass
+    while True:
+        time.sleep(600)
 
 
 # --------------------------------------------------------------------------- helpers
@@ -482,6 +511,8 @@ def run_pkgfn_opt(truth, seed, budget, log, free_comp=False):
 
 
 def run(kind, kappa, seed, budget, ckpt_dir=None):
+    if ckpt_dir is not None:  # called by a runner (run_opt.py / run_queue.py)
+        gate(kind, kappa, seed)
     truth = AlloyTruth(kappa)
     torch.manual_seed(seed)
     bofn_alloy.FIT_LOG.update(calls=0, failures=0)
