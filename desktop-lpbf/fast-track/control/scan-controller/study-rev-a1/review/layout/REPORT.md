@@ -64,12 +64,12 @@ Its first step exists since 11:05 UTC: the placement review's round 2b with the 
 That board passes this review's board checks as round 2b does (the table in section 11), and since 11:28 UTC it has
 order files that pass the repo's order gate.
 
-The boards that exist, side by side (11:30 UTC):
+The boards that exist, side by side (11:45 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
-| Round 2 ([`../../round2/`](../../round2/)) | Its zip, with rev A's BOM and placement file | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | U50's BOM line. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
-| Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | U50's BOM line; JLCDFM on its zip |
+| Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
+| Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
 | Round 4 as the round log plans it | None: not laid out | Finding 7 (silkscreen) and the other reviews' board changes as well | Not known yet | The layout, then all of the above |
 
@@ -444,9 +444,13 @@ changes. What this review can say about those, all verified as stated:
     short and no open.
 
   Still to do before that board is ordered: JLCDFM on its zip, and a look at D3 and C5 in JLC's placement preview.
-  The placement review's model gives 7 mV of ripple at L1 on this board against 49 mV on round 2. I did not rerun
-  this review's model on the routed candidate, but it had already given 3.7 mV for C4 and C5 at L1's pad against
-  32 mV as routed ([`buck/buck_rail.json`](buck/buck_rail.json)): two models, the same factor of seven to nine.
+  The placement review's model gives 7 mV of ripple at L1 on this board against 49 mV on round 2. This review's
+  model ([`buck/buck_rail.py`](buck/buck_rail.py)), run here at 11:41 UTC with the candidate's copper put in by the
+  placement review's wrapper (`../placement/scripts/buck_layout_model_fix.py`: 3.9, 2.2 and 2.3 mm of top-layer
+  track from L1's pad to C4, C5 and D3, the lengths `rail_path.py` measures), gives 4.3 mV at L1, 1.9 mV at PS2
+  and at PS1 and 1.4 mV at VSYS, against 32.3, 10.3, 8.3 and 5.4 mV as round 2 is routed, and 3.7 mV with the
+  capacitors on L1's pad itself ([`out/candidate_round2b_no1/buck_rail_routed.json`](out/candidate_round2b_no1/buck_rail_routed.json)).
+  Two models, about the same factor of seven. Both are models; a scope on a built board settles it.
   Not done here: the rest of round 4's list.
 - **Checking the result.** `scripts/check_board.sh <board> <work dir> <schematic dir> <netlist>` runs KiCad's DRC with
   parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, JLC's limits
