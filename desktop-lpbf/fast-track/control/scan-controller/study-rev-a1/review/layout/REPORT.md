@@ -38,8 +38,9 @@ With the order (none of these changes a file in `round2/`):
 - **Board: 4 layers, 1.6 mm, 1 oz outer and 0.5 oz inner copper**, as for rev A. No stackup has to be specified:
   nothing is impedance-controlled (the Dec 23 review's board-settings check, `review/2026-12-23/`). The spec names
   JLC04161H-7628, which the repo's models assume. JLC builds to the form, not to the job file in the zip.
-- **Tick all 84 BOM rows**, as in the first order: 13 rows share a part number with another row and come up
-  unticked (from the Dec 23 review; I could not see JLC's form).
+- **Tick all 84 BOM rows**, as in the first order: 13 rows share a part number with another row (counted from
+  the BOM: six numbers, on 13 rows). That JLC's form leaves those unticked is from the Dec 23 review; I could not
+  see the form.
 - **JLCDFM lists four results under U1** (the README's run). They are its thermal vias in the heat pad, and intended.
   JLC paused the first order on Dec 24 to ask about vias in pads (`scan-controller/README.md`). These four are the
   only vias left in a pad, so a line in the order's remark field saying they are intended may save a second pause.
@@ -57,21 +58,22 @@ On the built boards:
 round 2 passes. It has not been through JLCDFM, which I did not run, so run its zip through that first. Neither
 finding is a reason to hold round 2.
 
-**If the layout is opened for more than that**, as the round log now plans (a round 4 from round 2b with the
-capacitors at L1, the silkscreen, a chassis tie at J3 and two part changes), that board replaces both. It needs the same checks before
-it is ordered: `scripts/check_board.sh` runs them on any board, and section 11 has what this review found for it.
-Its first step exists since 11:05 UTC: the placement review's round 2b with the capacitors moved to L1 and routed.
-That board passes this review's board checks as round 2b does (the table in section 11), and since 11:28 UTC it has
-order files that pass the repo's order gate.
+**If the layout is opened for more than that**, that board replaces both. The round log has had it so since
+11:22 UTC: round 4 is being built on issue 551 from the placement review's candidate (round 2b with the capacitors
+at L1), with the silkscreen and two part changes (U20 and U21, Q2) to come. It needs the same checks before it is
+ordered: `scripts/check_board.sh` runs them on any board, and section 11 has what this review found for it,
+including a caution for its order files (the two part changes are finding 14's case). The board it starts from
+exists since 11:05 UTC. It passes this review's board checks as round 2b does (the table in section 11), and since
+11:28 UTC it has order files that pass the repo's order gate.
 
-The boards that exist, side by side (11:45 UTC):
+The boards that exist, side by side (11:50 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
-| Round 4 as the round log plans it | None: not laid out | Finding 7 (silkscreen) and the other reviews' board changes as well | Not known yet | The layout, then all of the above |
+| Round 4 as the round log has it (being built on issue 551 since 11:22 UTC, from the candidate) | None yet | Finding 7 (silkscreen) and the other reviews' two part changes as well | Not known yet | The layout; `scripts/check_board.sh` and `fixes/make_order_files.sh` on it; then JLCDFM |
 
 Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
@@ -357,8 +359,22 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 
 ## 11. For the round after this one
 
-The round log ([`../../ROUNDS.md`](../../ROUNDS.md), 09:15 UTC) plans a round 4 that starts from round 2b and adds board
-changes. What this review can say about those, all verified as stated:
+The round log ([`../../ROUNDS.md`](../../ROUNDS.md)) has had round 4 being built on issue 551 since 11:22 UTC. It
+starts from the placement review's candidate (round 2b with C4 and C5 at L1) and adds three board items: the
+silkscreen (its No. 5), 6N137S-TA1-L for U20 and U21 (No. 7) and a BSS138-class part for Q2 (No. 8). The chassis
+tie at J3 (No. 6) is now off the board, so the two bullets on it below are background. What this review can say
+about these, all verified as stated:
+
+- **Round 4's order files: the two part changes are finding 14's case.** `export.py` writes every part number in
+  the BOM from the stored table `kicad/out/jlc_parts.json`. Unless `jlc_parts.py` is run again after U20, U21 and
+  Q2 change, the BOM will still carry the old numbers (C16496 and C8545), and the gate would pass it, as it did
+  for U50 with the first version of patch 01 (verified for U50; the same code writes these lines). The order that
+  works is in
+  [`fixes/make_order_files.sh`](fixes/make_order_files.sh): the resolver, then the footprint fit
+  (`jlc_footprint_check.py`, with a library record for each new number), then the export. Each new number also
+  needs its body in `kicad/jlc_bodies.json`, as patch 01 adds for U50. Afterwards, compare the BOM with the
+  released one line by line: U50's line, U20 and U21's line and Q2's (split from Q1's) should differ, and nothing
+  else.
 
 - **The 0.30 mm gap between CHASSIS and GND_H at MH2** (the log asks for it to be checked). It is the pours' own
   clearance: the same 0.30 mm on all four layers, and the same at MH1, MH3 and MH4 against logic ground
