@@ -1,5 +1,12 @@
 # Round 4 at `805271fa`: a dry run of its own export and order gate
 
+**Superseded in two points at 12:16 UTC.** Round 4's commit `d8188339` took the override for the two bare test
+pads into its own `order-overrides.json` and changed Q2 to Nexperia's BSS138P (C75547). The run on that commit is
+in [`../../round4_d8188339/`](../../round4_d8188339/SUMMARY.txt). The patch linked below was rebuilt for it at
+12:26 UTC and now holds the three body records only (C75547, C92651, C2859595); the version this note describes,
+with the override entry and a record for C82045, is in the patch file's history. The rest of this note stands as
+the record of the 11:59 UTC run.
+
 Not order files. Round 4's board was pushed at 11:48 UTC on 2026-12-25 with its silkscreen still to do, and it had
 no order files. This is what its own `export.py gerbers jlc` says in a scratch copy of `round4/` (with `kicad/lib`
 and `design/board_spec.json` beside it), run at 11:59 UTC. Nothing in `round4/` was changed.
