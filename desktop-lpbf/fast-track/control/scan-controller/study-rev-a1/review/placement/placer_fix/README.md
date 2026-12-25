@@ -9,7 +9,7 @@ For a reorder of round 2, the smaller change is the hand placement in [`../out/f
 moved, then a local reroute. Regenerating the board with the patched placer would also move parts that are fine
 today, and it can't give back the ordered placement exactly (see "Repeatability" below).
 
-## `gen_pcb.patch` (29 changed lines)
+## `gen_pcb.patch` (31 changed lines)
 
 1. **Never anchor to a part that isn't fitted.** Neither pass of `anchor_for()` checked `dnp`. On its own this moves
    R16 and R17 (anchored to the unfitted J7) and C30 (unfitted U37) to the pins they serve. It also takes C4 and C5
@@ -25,7 +25,9 @@ today, and it can't give back the ordered placement exactly (see "Repeatability"
    R20-R22, TP31) land elsewhere between two runs, and other seeds also move R27, R28 and C44-C46. Sorted, the
    placement repeats.
 5. **An optional gate after placing.** With `PLACEMENT_RULES=<rules.json>`, `gen_pcb.py place` runs
-   `placement_check.py --unrouted` on the new placement and stops if it fails.
+   `placement_check.py --unrouted` on the new placement and stops if it fails. With `PLACEMENT_BASELINE=<report.json>`
+   as well (for this board, `../out/round2_unrouted.json`), it also stops when a part rated "later" today lands much
+   farther away than on round 2 (see the main README, "Using the gate").
 
 ## `design.patch` (1 line)
 

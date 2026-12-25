@@ -2,7 +2,7 @@
 """Fail a board when a part that must be close to another is not.
 
     python3 placement_check.py BOARD.kicad_pcb RULES.json [--md report.md] [--json report.json] [--fail-on must,should]
-                               [--unrouted] [--fill-zones]
+                               [--unrouted] [--fill-zones] [--baseline old.json [--ratchet 2] [--ratchet-level should]]
 
 DRC checks spacing and connection; a circuit simulation checks the netlist. Neither knows that a capacitor on the
 right net is on the wrong side of the board. This check reads where the parts are and how the copper runs between
@@ -13,6 +13,14 @@ specific to one board is in its rules file.
 
 Exit code: 0 = nothing failed at the levels in --fail-on; 1 = something failed; 2 = a rule could not be evaluated
 (a part or pad named in the rules is not on the board), which also counts as a failure.
+
+BASELINE (a ratchet for the next revision). Levels say how much each miss matters as it stands, so a miss rated
+"later" never fails the gate, however far the part moves in a later revision. With --baseline (a --json report of an
+earlier board, made the same way: routed against routed, --unrouted against --unrouted), a check at a level the gate
+doesn't fail on is raised to --ratchet-level (default should) when it fails and is more than --ratchet times (default
+2) worse, measured over limit, than in the baseline, or when it is a new miss over --ratchet times its limit. A rule
+that was measured on the baseline board and is skipped now because a part it names is no longer fitted is raised too
+(a regulator dropped from the BOM, say). Its text says so. Rules that pass, and info rules, are never raised.
 
 RULES FILE (JSON)
 
@@ -898,6 +906,28 @@ def report_md(results, board_path, rules_path, fail_on):
     return "\n".join(out) + "\n"
 
 
+def ratchet(results, base, tol, level, fail_on):
+    """Raise a failing, non-gating check to `level` when it is more than `tol` times worse than in `base`."""
+    old = {r["id"]: r for r in base}
+    for r in results:
+        b = old.get(r["id"])
+        if (r["status"] == "SKIP" and r["text"].startswith("not fitted") and r["level"] != "info"
+                and b and b["status"] in ("PASS", "FAIL")):
+            # measured on the baseline board, skipped now because a part it names is no longer fitted
+            r["level_rated"], r["level"], r["baseline_ratio"] = r["level"], level, b["ratio"]
+            r["status"], r["ratio"] = "FAIL", 99.0
+            r["text"] += " [measured on the baseline board; a part it names is no longer fitted]"
+            continue
+        if r["status"] != "FAIL" or r["level"] in fail_on or r["level"] == "info":
+            continue
+        before = b["ratio"] if b and b["status"] in ("PASS", "FAIL") else None
+        if r["ratio"] > tol * max(1.0, before or 0.0):
+            r["level_rated"], r["level"], r["baseline_ratio"] = r["level"], level, before
+            was = f"{before:.1f} x limit" if before is not None else "not measured there"
+            r["text"] += f" [worse than the baseline: {was}, now {r['ratio']:.1f}]"
+    return results
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("board")
@@ -909,15 +939,22 @@ def main(argv=None):
     ap.add_argument("--unrouted", action="store_true",
                     help="judge a placement before it is routed: copper lengths are taken as 1.25 x the straight line "
                          "between the pads, and rules that need real copper (type path) are skipped")
+    ap.add_argument("--baseline", help="a --json report of an earlier board: raise a non-gating miss that got more "
+                                       "than --ratchet times worse (see BASELINE)")
+    ap.add_argument("--ratchet", type=float, default=2.0)
+    ap.add_argument("--ratchet-level", default="should")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
     board = Board.load(a.board, planes=rules.get("planes"), fill_zones=a.fill_zones)
     res = Checker(board, rules, unrouted=a.unrouted).run()
     fail_on = [x.strip() for x in a.fail_on.split(",") if x.strip()]
+    if a.baseline:
+        res = ratchet(res, json.load(open(a.baseline))["results"], a.ratchet, a.ratchet_level, fail_on)
     gate = [r for r in res if (r["status"] == "FAIL" and r["level"] in fail_on) or r["status"] == "ERROR"]
     if a.json:
-        json.dump(dict(board=a.board, rules=a.rules, fail_on=fail_on, gate="failed" if gate else "passed", results=res),
+        json.dump(dict(board=a.board, rules=a.rules, fail_on=fail_on, baseline=a.baseline,
+                       ratchet=a.ratchet if a.baseline else None, gate="failed" if gate else "passed", results=res),
                   open(a.json, "w"), indent=1)
     if a.md:
         open(a.md, "w").write(report_md(res, a.board, a.rules, fail_on))

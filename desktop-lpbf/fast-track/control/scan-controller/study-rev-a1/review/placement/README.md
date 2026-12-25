@@ -153,6 +153,11 @@ series resistor (gate circuit).
    - **This board:** it fails rev A and round 2 on exactly the 7 checks of finding No. 1
      ([`out/round2.md`](out/round2.md), [`out/revA.md`](out/revA.md)). It passes round 2 and round 2b with the
      corrected placement (judged before routing). It lists 50 later rows as a worklist.
+   - **As a guard for round 4** ([`out/ratchet_test.md`](out/ratchet_test.md)): levels are today's ratings, so a
+     later-rated part could move far away without failing the gate. Moved 35 mm in a copy of round 2, C3 (the
+     buck's input capacitor), C22 and D20 pass it, and so does U30 marked not fitted. With `--baseline` (round 2's
+     own report) every one of them fails for the right rule, and round 2, round 2b and the corrected placement
+     raise nothing new.
    - **Other people's boards** ([`oss/`](oss/)): on 17 public KiCad boards with only the generic rules, 9 pass. Of the
      first 48 findings, 12 were true, 8 marginal, 6 unclear and 22 false. The checker fixes remove 17 of the false
      ones and none of the true ones. Libre Solar's BMS C1 passes with its own rules file, written from its data
@@ -186,6 +191,9 @@ And put a scope on the laser end of the gate cable at turn-off (finding 12).
 # KiCad 7 or later (its pcbnew Python module); nothing else
 python3 scripts/placement_check.py BOARD.kicad_pcb RULES.json --md report.md --json report.json
 python3 scripts/placement_check.py BOARD.kicad_pcb RULES.json --unrouted     # judge a placement before routing
+# the next revision of this board: nothing rated "later" may get more than 2 x worse than on round 2
+python3 scripts/placement_check.py NEW.kicad_pcb rules/scan-controller.json --baseline out/round2.json
+python3 scripts/placement_check.py NEW.kicad_pcb rules/scan-controller.json --unrouted --baseline out/round2_unrouted.json
 ```
 
 Exit code 0 = nothing failed at the levels in `--fail-on` (default `must,should`); 1 = a failure; 2 = a rule names a
@@ -196,7 +204,10 @@ connector than the IC it protects, and a crystal far from its pins. Each is off 
 defaults. The rule types (`near`, `decouple`, `inline`, `path`, `vias`, `vias_near`, `clear_under`, `apart`, `pair`) are in the script's
 docstring, and [`rules/scan-controller.json`](rules/scan-controller.json) and
 [`oss/rules/libresolar-bms-c1.json`](oss/rules/libresolar-bms-c1.json) are worked examples. Levels should be the
-review's ratings, so the gate fails only on what the review would fail.
+review's ratings, so the gate fails only on what the review would fail. Then give each later revision a baseline:
+`--baseline` takes an earlier `--json` report (made the same way, routed or `--unrouted`). It raises to should any
+check that fails and is more than `--ratchet` times (default 2) worse than there, or a new miss over that, or a rule
+skipped because a part it names is no longer fitted.
 
 ## Checked a second way
 
@@ -239,6 +250,7 @@ review's ratings, so the gate fails only on what the review would fail.
 | [`oss/`](oss/) | Item 5 on 17 open-source boards |
 | [`out/fix_no1/`](out/fix_no1/), [`scripts/move_check.py`](scripts/move_check.py), [`placer_fix/`](placer_fix/) | Item 6 |
 | [`scripts/placer_trace.py`](scripts/placer_trace.py), [`out/placer_trace.json`](out/placer_trace.json) | The placer replayed: each part's anchor and step |
+| [`scripts/test_ratchet.py`](scripts/test_ratchet.py), [`out/ratchet_test.md`](out/ratchet_test.md), [`out/round2_unrouted.json`](out/round2_unrouted.json) | The gate against a baseline: planted faults on round 2; round 2's unrouted report as the baseline for a new placement |
 | [`scripts/reach_check.py`](scripts/reach_check.py), [`out/reach_J3_*.json`](out/) | Which pads of a net share a pad's region once the board is split along every all-layer keep-out (any board) |
 | [`out/`](out/) | Every report, as Markdown and JSON, for round 2 and rev A |
 | [`img/`](img/) | The 5 V rail on round 2; the buck corner with the corrected placement |

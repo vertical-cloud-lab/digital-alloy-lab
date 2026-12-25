@@ -82,14 +82,16 @@ index b483554a..5e4fabbe 100644
  
      # ground planes on In1 per domain, and pours on F/In2/B (lower priority) after routing
      # thermal vias in the buck's exposed pad (0.3 mm drills: JLC's standard), locked so the router keeps clear of them
-@@ -727,6 +734,12 @@ def place():
+@@ -727,6 +734,14 @@ def place():
                            bbox=[round(v, 2) for v in b], dnp=p.dnp))
      json.dump(dict(board=[D.BOARD_W, D.BOARD_H], parts=parts, misses=misses), open(OUT / "placement.json", "w"), indent=1)
      print(f"placed {len(parts)} parts; misses: {misses}; saved {UNROUTED.name}")
 +    rules = os.environ.get("PLACEMENT_RULES")
 +    if rules:                               # the placement gate: fails when a part that must be close isn't
 +        check = os.environ.get("PLACEMENT_CHECK", str(HERE.parent / "study-rev-a1" / "review" / "placement" / "scripts" / "placement_check.py"))
-+        r = subprocess.run([sys.executable, check, str(UNROUTED), rules, "--unrouted", "--quiet", "--md", str(OUT / "placement_check.md")])
++        base = os.environ.get("PLACEMENT_BASELINE")   # an earlier --unrouted --json report: nothing may get much worse
++        r = subprocess.run([sys.executable, check, str(UNROUTED), rules, "--unrouted", "--quiet", "--md", str(OUT / "placement_check.md")]
++                           + (["--baseline", base] if base else []))
 +        if r.returncode:
 +            raise SystemExit(f"placement check failed (exit {r.returncode}): see {OUT / 'placement_check.md'}")
      return board
