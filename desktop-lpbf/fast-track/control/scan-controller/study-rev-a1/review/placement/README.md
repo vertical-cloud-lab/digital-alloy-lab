@@ -26,6 +26,33 @@ cost a day or more on the bench or a respin; **later** = everything else.
 
   ![The buck corner on round 2 with the four parts' new positions dashed in green](img/buck_corner_proposed.png)
 
+- **The move also routes.** On a copy of round 2b,
+  [`scripts/reroute_moves.py`](scripts/reroute_moves.py) applied it and reconnected the four parts with the layout
+  review's maze router (`review/layout/round3-layout/r3lib.py`, imported, not changed). It removed the 7 tracks and
+  vias that the new pads cover or crowd, then trimmed 8 pieces of old copper the new tracks left over. It added 26 mm
+  of 0.4 mm track and 5 vias. C4.1 runs straight to L1's pad, and C5.1 and D3.2 hang off C4.1. C4, C5 and C10 each
+  get a ground via. The loads keep the old In2 track from L1, joined to the west run by 3.5 mm of new track and one
+  via. D3.1 reaches the old VSYS track with 6.9 mm and one via. The result is
+  [`out/fix_no1/round2b_no1/`](out/fix_no1/round2b_no1/), which round 4 can start from:
+  - **KiCad DRC** with round 2b's own rules: 100 items and 0 unconnected, the same as round 2b. Three silkscreen
+    labels now sit over copper and three others no longer do ([`drc_round2b_no1.json`](out/fix_no1/drc_round2b_no1.json)).
+  - **The gate on the routed copper passes.** All 7 checks of No. 1 pass: C4.1 has 3.9 mm of copper to L1's pad,
+    C5.1 6.1 mm, and the output loop is 17.7 mm. With `--baseline out/round2.json` nothing else got worse
+    ([`gate_round2b_no1.md`](out/fix_no1/gate_round2b_no1.md)).
+  - **`sim_buck.py` on the rerouted copper:** ripple at L1 is 7 mV (round 2: 49 mV; ideal wire: 3 mV), or 118 mV
+    with the switching edges (543 mV). At PS1 and PS2 it is 0.8-1.0 mV (5-7 mV), and on VSYS 1.1 mV (5.4 mV). That is
+    nearly all of what the ideal move gives, 5 mV with C4 and C5 on L1's pad
+    ([`buck_round2b_no1.json`](out/fix_no1/buck_round2b_no1.json)).
+  - **Per passive** (`passives.py`, against round 2b): C4, C5, L1 and R1 now pass, and C7 and C33 come within 1.2
+    times their limits. 34 parts are beyond their limit, down from 38. One cost: C10 and D3 move away from the Pico's
+    VSYS pin, 23.0 → 30.6 mm of copper for C10 and 25.7 → 29.3 mm for D3. Both stay later, and VSYS ripple drops all
+    the same. Round 4 could put C10 at the Pico instead.
+  - **The same command on round 2** gives the same nine routes, DRC equal to round 2's (100 items, 0 unconnected),
+    and a passing gate against round 2's baseline ([`reroute_round2.json`](out/fix_no1/reroute_round2.json),
+    [`drc_round2_no1.json`](out/fix_no1/drc_round2_no1.json)). So the fix needs nothing from round 2b.
+
+  ![C4, C5, D3 and C10 on round 2b, before and after the move and reroute](img/fix_no1_rerouted.png)
+
 ## A note on the round 4 plan: `ROUNDS.md` No. 6 can't be routed as written
 
 `ROUNDS.md` No. 6 (the installed review's, should-fix): add 4.7 nF 1 kV and 1 MΩ from `GND_L` to the chassis at J3.
@@ -214,6 +241,7 @@ skipped because a part it names is no longer fitted.
 | Finding | First way | Second way |
 |---|---|---|
 | The corrected placement | `move_check.py` (shapely on KiCad's shapes) | KiCad DRC with the move applied, on round 2 and round 2b. A planted overlap (C4 at (161, 44)) is caught |
+| The corrected placement can be routed | `move_check.py` and DRC on the placement alone | `reroute_moves.py` routed it on round 2b. Then KiCad DRC with round 2b's rules (the same as round 2b's), the gate on the routed copper (passes), `sim_buck.py` on that copper (7 mV at L1) and `passives.py` (34 beyond their limits, down from 38) |
 | No. 1's ripple | `sim_buck.py` (time-domain switching model) | ngspice on the same copper; by hand |
 | The root cause | Reading `anchor_for()` | `placer_trace.py` replays every part's anchor; the patched placer, run, puts C4 and C5 at L1 |
 | BUCK_FB, the XY lines, `PERMIT`, `P2_OK` | `kicad_board.py`'s path model | pcbnew track lengths and via counts alone |
@@ -249,11 +277,12 @@ skipped because a part it names is no longer fitted.
 | [`CHECKS.md`](CHECKS.md) | Item 4 |
 | [`oss/`](oss/) | Item 5 on 17 open-source boards |
 | [`out/fix_no1/`](out/fix_no1/), [`scripts/move_check.py`](scripts/move_check.py), [`placer_fix/`](placer_fix/) | Item 6 |
+| [`scripts/reroute_moves.py`](scripts/reroute_moves.py), [`out/fix_no1/round2b_no1/`](out/fix_no1/round2b_no1/), [`out/fix_no1/reroute_round2b.json`](out/fix_no1/reroute_round2b.json) | Item 6 routed: a hand move applied and reconnected on a copy of a board with the layout review's router (any board), and round 2b with No. 1 fixed; the log lists every track and via removed or added, with the reason |
 | [`scripts/placer_trace.py`](scripts/placer_trace.py), [`out/placer_trace.json`](out/placer_trace.json) | The placer replayed: each part's anchor and step |
 | [`scripts/test_ratchet.py`](scripts/test_ratchet.py), [`out/ratchet_test.md`](out/ratchet_test.md), [`out/round2_unrouted.json`](out/round2_unrouted.json) | The gate against a baseline: planted faults on round 2; round 2's unrouted report as the baseline for a new placement |
 | [`scripts/reach_check.py`](scripts/reach_check.py), [`out/reach_J3_*.json`](out/) | Which pads of a net share a pad's region once the board is split along every all-layer keep-out (any board) |
 | [`out/`](out/) | Every report, as Markdown and JSON, for round 2 and rev A |
-| [`img/`](img/) | The 5 V rail on round 2; the buck corner with the corrected placement |
+| [`img/`](img/) | The 5 V rail on round 2; the buck corner with the corrected placement, placed and routed |
 
 To rerun everything from this folder (KiCad 9's pcbnew, ngspice 45, shapely, numpy):
 
@@ -267,4 +296,10 @@ python3 scripts/passives.py $B --md PASSIVES.md --json out/passives_round2.json
 python3 scripts/sim_buck.py $B out/buck_round2.json --sweep      # 18 cases; rev A: $A out/buck_revA.json (6)
 (cd sim && python3 rails.py all && python3 gate_path.py all && python3 aout.py all && python3 xy_lines.py all && python3 iso_ripple.py)
 python3 placer_fix/test_placer_fix.py                           # placer_fix/out/
+# No. 1 routed on round 2b. Copy round 2b's .kicad_pro and .kicad_dru beside the result under its name before DRC.
+F=out/fix_no1; N=$F/round2b_no1/round2b_no1.kicad_pcb
+python3 scripts/reroute_moves.py ../layout/fixes/round2b/round2b.kicad_pcb $F/moves.json $N \
+    --to C4.1=L1.2 --to C5.1=C4.1 --to D3.2=C5.1 --to C10.1=D3.1 --json $F/reroute_round2b.json --png img/fix_no1_rerouted.png
+python3 scripts/placement_check.py $N rules/scan-controller.json --md $F/gate_round2b_no1.md --json $F/gate_round2b_no1.json
+python3 scripts/sim_buck.py $N $F/buck_round2b_no1.json
 ```
