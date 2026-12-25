@@ -220,15 +220,27 @@ def test_item_c_headline_is_on_the_oracle_score():
         assert abs((a - m).mean() - want_map) < 0.006
 
 
-def test_item_c_half_of_the_a_minus_d_gap_is_there_before_any_bo_step():
-    """By recommendation, (a) is already ahead of (d) on the 16 starting points (same data, different
-    model); the part gained during the run has an interval that includes 0."""
-    a0, d0 = (lg([eifn_c(s, t)["history"][0]["regret_recommended"] for s in range(48)]) for t in ("", "_point"))
-    a1, d1 = (lg([eifn_c(s, t)["history"][-1]["regret_recommended"] for s in range(48)]) for t in ("", "_point"))
-    m0, lo0, hi0, p0 = paired(a0 - d0)
-    m, lo, hi, p = paired((a1 - d1) - (a0 - d0))
-    assert m0 < -0.1 and hi0 < 0
-    assert lo < 0 < hi and p > 0.1
+def test_item_c_gap_by_recommendation_is_a_noisy_end_point():
+    """By recommendation, (a) is ahead of (d) on the 16 starting points (same data, different model),
+    but that gap is gone by step 7 and does not predict a seed's final gap, so the first draft's "half
+    of the gap is the starting model" does not hold (second session). The end point (1.79x at 24) is
+    the largest of the last five steps; averaged over steps 17-24 the interval reaches 0. On the
+    oracle score the gap is steady."""
+    def series(tag, key):
+        return np.array([lg([e[key] for e in eifn_c(s, tag)["history"]]) for s in range(48)])
+
+    d = series("", "regret_recommended") - series("_point", "regret_recommended")
+    m0, lo0, hi0, p0 = paired(d[:, 0])
+    assert m0 < -0.1 and hi0 < 0  # the step-0 gap is there...
+    assert abs(d[:, 7].mean()) < 0.03  # ...and gone by step 7
+    assert abs(np.corrcoef(d[:, 0], d[:, 24])[0, 1]) < 0.2  # it does not predict the final gap
+    factors = 10 ** -d.mean(0)[20:25]
+    assert factors.min() < 1.25 and factors.max() > 1.7 and factors.argmax() == 4
+    m, lo, hi, p = paired(d[:, 17:25].mean(1))
+    assert lo < 0 < hi and p > 0.05
+    o = series("", "regret_best_observed") - series("_point", "regret_best_observed")
+    mo, loo, hio, po = paired(o[:, 17:25].mean(1))
+    assert hio < 0 and (10 ** -o.mean(0)[20:25]).min() > 1.4
 
 
 def test_item_e_q2_is_decided_by_the_regret_floor():
@@ -245,6 +257,15 @@ def test_item_e_q2_is_decided_by_the_regret_floor():
     m_r, lo_r, hi_r, p_r = paired(lg(a, floor=0) - lg(b, floor=0))
     assert hi_f < 0 and p_f < 0.05
     assert lo_r < 0 < hi_r and p_r > 0.05
+    # second session: the floor's effect is one run (seed 15 of the local-starts arm, 2.7e-8) ...
+    keep = np.arange(48) != 15
+    for fl in (FLOOR, 0):
+        m, lo, hi, pv = paired(lg(a[keep], floor=fl) - lg(b[keep], floor=fl))
+        assert hi < 0 and pv < 0.05 and -0.37 < m < -0.34
+    # ... and the floored result leans on one run the other way (seed 45, local starts stuck at 0.17)
+    keep = np.arange(48) != 45
+    m, lo, hi, pv = paired(lg(a[keep]) - lg(b[keep]))
+    assert -0.24 < m < -0.21 and hi > -0.03
 
 
 # ----------------------------------------------------------------------------- added later in the audit

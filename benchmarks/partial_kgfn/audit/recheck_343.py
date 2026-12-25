@@ -31,6 +31,7 @@ N_FLIP = 100_000
 N_REP = 20  # repeats of the bootstrap with other seeds, for its Monte Carlo error
 N_MANY = 400_000  # resamples for an interval end too close to 0 to place with 10,000
 FLOOR = 1e-6  # the published floor
+BUDGETS = {2240, 42040}  # Manu: (8 + 24) evaluations of cost 70; LPBF: (16 + 24) of cost 1051
 PUB_SEED, PUB_BOOT = 343, 2000  # the published resamples
 
 S1 = "orc/results/step3"
@@ -76,8 +77,8 @@ def read_arm(root: str, q: int, name: str, fam: str = "eifn") -> dict[int, dict]
 
 
 def finals(root: str, q: int, name: str, key: str = BO, fam: str = "eifn", lo: int = 0, hi: int = 10 ** 9) -> dict[int, float]:
-    """Final regret per seed. EIFN: ``key`` of the last history record (checked to be at one
-    common final cost and not truncated). pKGFN: ``regret`` of the ``pkgfn_rec`` checkpoint
+    """Final regret per seed. EIFN: ``key`` of the last history record (checked to be at the
+    problem's full budget and not truncated). pKGFN: ``regret`` of the ``pkgfn_rec`` checkpoint
     with cost target 2240 (the refined recommendation, the published pKGFN score)."""
     out = {}
     if fam == "pkgfn":
@@ -90,7 +91,7 @@ def finals(root: str, q: int, name: str, key: str = BO, fam: str = "eifn", lo: i
     else:
         runs = read_arm(root, q, name)
         costs = {r["history"][-1]["cost"] for r in runs.values()}
-        if len(costs) > 1 or any(r.get("truncated") for r in runs.values()):
+        if costs - BUDGETS or len(costs) > 1 or any(r.get("truncated") for r in runs.values()):
             PROBLEMS.append(f"{root} q{q} {name}: final costs {sorted(costs)}, truncated runs "
                             f"{sum(bool(r.get('truncated')) for r in runs.values())}")
         out = {s: float(r["history"][-1][key]) for s, r in runs.items()}
@@ -820,6 +821,7 @@ def main() -> None:
            "Carlo SE is sqrt(p(1 - p) / N).",
            f"- \"Published resamples\" is the published rule written again here ({PUB_BOOT:,} resamples from `default_rng({PUB_SEED})`), to check the "
            "printed digits of published intervals without Monte Carlo error.",
+           f"- Where an interval end is too close to 0 for that to place it, {N_MANY:,} resamples are used as well, and the text says so.",
            "- Verdicts: \"reproduced\" = my value rounds to the quoted digits; \"within Monte Carlo error\" = it does not, but is within half "
            "a printed unit plus 3 SD of the difference between my estimate and the quoted one (whose SD is scaled from mine by its number of "
            "resamples or sign vectors); otherwise \"NOT reproduced\".", ""]
@@ -829,7 +831,8 @@ def main() -> None:
     if PROBLEMS:
         out += ["## Problems met while reading the files", ""] + [f"- {p}" for p in dict.fromkeys(PROBLEMS)] + [""]
     else:
-        out += ["Every arm read has all its seeds at one final cost, none truncated, and no file pattern came up empty.", ""]
+        out += ["Every EIFN arm read has all its seeds at the full budget (cost 2240 on Manu, 42,040 on the LPBF network), none truncated, "
+                "and no file pattern came up empty.", ""]
     text = out + verdicts() + body
     OUT.write_text("\n".join(text) + "\n")
     print(f"wrote {OUT.relative_to(PK.parent.parent)} ({len(text)} lines); problems: {len(PROBLEMS)}")

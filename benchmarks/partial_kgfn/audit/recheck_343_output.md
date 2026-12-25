@@ -6,9 +6,10 @@ Independent recheck of AUDIT.md findings 10 and 11 (issue 343, items C and E), r
 - Intervals: 95% percentile bootstrap of the mean, 10,000 resamples, `default_rng(20261225)`. Their Monte Carlo SD is the standard deviation of each end over 20 more bootstraps with other seeds.
 - p: two-sided sign-flip test on |mean|, 100,000 random sign vectors, `default_rng(20261225)`, add-one estimate; its Monte Carlo SE is sqrt(p(1 - p) / N).
 - "Published resamples" is the published rule written again here (2,000 resamples from `default_rng(343)`), to check the printed digits of published intervals without Monte Carlo error.
+- Where an interval end is too close to 0 for that to place it, 400,000 resamples are used as well, and the text says so.
 - Verdicts: "reproduced" = my value rounds to the quoted digits; "within Monte Carlo error" = it does not, but is within half a printed unit plus 3 SD of the difference between my estimate and the quoted one (whose SD is scaled from mine by its number of resamples or sign vectors); otherwise "NOT reproduced".
 
-Every arm read has all its seeds at one final cost, none truncated, and no file pattern came up empty.
+Every EIFN arm read has all its seeds at the full budget (cost 2240 on Manu, 42,040 on the LPBF network), none truncated, and no file pattern came up empty.
 
 ## Verdicts
 

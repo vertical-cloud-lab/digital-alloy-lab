@@ -46,10 +46,10 @@ problem, Manu, the same pKGFN ends 12 times behind EIFN at equal cost.
 | headline | where | verdict |
 |---|---|---|
 | Carry aligned draws, (a) | PR 381, recommendation 1 | Stands. Pairing, estimator and gradients verified. |
-| (d) is a fallback; 1.6x behind (a) on the LPBF network | recommendation 2, narration `s2_result` | Stands on the oracle score; 1.8x by the model's recommendation, half of it there before the first step (finding 10). |
+| (d) is a fallback; 1.6x behind (a) on the LPBF network | recommendation 2, narration `s2_result` | Stands on the oracle score (1.5x to 1.6x, steady over the last third). By the model's recommendation it is 1.2x to 1.8x over the last five steps and 1.4x over the last third, with an interval reaching 0 (finding 10). |
 | Keep the SAAS prior: MAP 8x and 16x behind on the 20-input Manu, 4.9x on the LPBF network | recommendation 3, `s2_result`, `s6_draws` | Not as written (finding 4): PENDING_VERDICT_MAPROW |
 | Don't pass moments down the DAG | recommendation 4 | Recomputes. Not re-examined further. |
-| Batches: MC pending points with local starts; `sample_around_best` 2.0x lower at q = 2 | recommendation 5 | Stands, except the q = 2 figure (finding 11). |
+| Batches: MC pending points with local starts; `sample_around_best` 2.0x lower at q = 2 | recommendation 5 | Stands. The q = 2 figure excludes 0 or not depending on the floor, the test and one run (finding 11). |
 | Condition fantasy models exactly; they lead at q = 12 and 24 | recommendation 6, `s3_large` | Stands. q = 12 is the weaker of the two (27 of 48 seeds). |
 | One Sobol sequence for all nodes | recommendation 7 | Stands (index correlation 0.64 against 0.02). |
 | Greedy batches are fine | recommendation 8 | Recomputes. Not re-run. |
@@ -570,61 +570,93 @@ an EIFN whose search is also short; by how much each is held back is not known f
 more restarts and 1024 raw samples (the acquisition is a quarter of a step's time; NUTS is the
 rest), and compare with the committed arm, paired.
 
-### 10. Issue 343, item C: the 1.6x and 4.9x are on an oracle score; half of the (a) over (d) gap by recommendation is there before the first BO step (confirmed)
+### 10. Issue 343, item C: the 1.6x and 4.9x are on an oracle score; by the model's recommendation the (a) over (d) factor is the end of a noisy curve (confirmed; one sentence of the first draft withdrawn)
 
 **Where.** `MCMC_DIMENSION.md:619-622`, `:53-55` and `:62`; PR 381 (recommendations 2 and 3, and
 "C" under Results); narration `s2_seeds` and `s2_result`. The score: `regret_best_observed`,
-`orc/lpbf.py:145-151`, the best *noiseless* objective among the evaluated points.
+`orc/lpbf.py:145-151`, the best *noiseless* objective among the evaluated points. `:619-621` does
+name the score ("for the best evaluated point") and prints the recommendation's d beside it; the
+summary lines `:53-55` and `:62` give the factors with no score, and nothing says that "best" is
+judged by the noiseless value.
 
 **Evidence** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md), "Third session C"
-and "LPBF network, q = 1: geometric-mean regret by scoring rule";
+and "LPBF network, q = 1: geometric-mean regret by scoring rule"; recomputed a second time with
+independent code in [`audit/recheck_343_output.md`](audit/recheck_343_output.md);
 `test_audit.py::test_item_c_headline_is_on_the_oracle_score` and
-`::test_item_c_half_of_the_a_minus_d_gap_is_there_before_any_bo_step`).
+`::test_item_c_gap_by_recommendation_is_a_noisy_end_point`).
 
-| score at 24 | (d) over (a) | MAP over (a) |
-|---|---|---|
-| best evaluated point, noiseless (published headline) | 1.58x | 4.95x |
-| the model's recommendation (C's rule) | 1.79x | 3.81x |
-| the point with the best measured objective | 1.60x | 1.92x |
+| score | (d) over (a) at 24 | at steps 20 to 24 | averaged over steps 17 to 24 | MAP over (a) at 24 | averaged over steps 17 to 24 |
+|---|---|---|---|---|---|
+| best evaluated point, noiseless (published headline) | 1.58x | 1.49x to 1.63x | 1.52x, d = -0.18 [-0.29, -0.07] | 4.95x | 4.7x, -0.67 [-0.79, -0.56] |
+| the model's recommendation (C's rule) | 1.79x | 1.17x, 1.78x, 1.38x, 1.52x, 1.79x | 1.41x, d = -0.15 [-0.31, +0.01], p = 0.08 | 3.81x | 3.4x, -0.53 [-0.67, -0.39] |
+| the point with the best measured objective | 1.60x | | | 1.92x | |
 
-The noiseless value of an evaluated point is not something an experimenter has, and PR 381's own
+The noiseless value of an evaluated point is not something an experimenter has (in (a)'s runs
+the point with the best measured objective ends worse than it on 44 of 48 seeds), and PR 381's own
 recommendation 6 says to report the model's recommendation on a noisy network. The direction is
-the same on all three. By the recommendation, (a) minus (d) is -0.25 (p = 0.018, 29 of 48 seeds;
-p = 0.093 without the three most favorable seeds), and half of it is there at step 0, on the same
-16 starting evaluations: -0.13 (p = 0.004), since the two arms recommend from different models of
-the same data. The gain during the run is -0.13 [-0.35, +0.10] (p = 0.28). On the oracle score
-the arms are equal at step 0, so the published -0.20 [-0.32, -0.09] is all gained during the run.
+the same on all three scores. On the oracle score the gap is steady over the last third of the
+run. By the recommendation it is not: the value at 24 (-0.25, p = 0.018, 29 of 48 seeds) is the
+largest of the last five steps, the interval of d excludes 0 at 8 of the 24 steps, and over the
+last third (a) and (d) are not distinguishable (p = 0.08). MAP stays 2.9 to 4.0 times behind (a)
+at every one of the last five steps.
+
+**Withdrawn from the first draft.** It said that half of the gap by recommendation is there at
+step 0, on the same 16 starting evaluations, and read that as "the starting model, not the
+search". The arithmetic holds (-0.13 at step 0, p = 0.004; -0.13 [-0.35, +0.09] gained after).
+The reading does not: the step-0 gap is gone by step 7 (+0.005), it does not predict a seed's
+final gap (correlation -0.08), and the final gap is larger on the 22 seeds where the two arms
+started from the same recommendation (-0.37) than on the other 26 (-0.16). The second session's
+recomputation found this; the sentence and its test are replaced.
 
 For scale ([`audit/random_anchor_output.md`](audit/random_anchor_output.md)): 24 uniformly random
 evaluations end at 28e-3 on the oracle score, against 2.0e-3 for (a), 3.1e-3 for (d) and 9.8e-3
 for the MAP arm, so every model-based arm is far ahead of random search there (issue 464's missing
 random-search arm is about pKGFN's inner candidates, a different question; see below).
 
-**Claims touched, and by how much.** The headline factors move to 1.8x and 3.8x on the score the
-PR recommends; "(a) ahead of (d) on the LPBF network" stands on the oracle score and is weaker
-than it reads on the recommendation (half of it is the starting model, not the search).
+**Claims touched, and by how much.** The headline factors are oracle-score numbers. On the score
+the PR recommends, MAP is 3 to 4 times behind (a), and (d) is 1.2 to 1.8 times behind depending
+on the step: "(a) ahead of (d) on the LPBF network" stands on the oracle score and is not
+established on the recommendation.
 
-**Smallest fix or check.** Name the score next to the numbers and give the recommendation's
-alongside.
+**Smallest fix or check.** At `:53-55` and `:62`, name the score and say that "best" is judged by
+the noiseless value; give the recommendation's factor as an average over the last steps, not
+the end point.
 
-### 11. Issue 343, item E at q = 2: the bold result is decided by the 1e-6 regret floor (confirmed)
+### 11. Issue 343, item E at q = 2: the bold result rests on the 1e-6 regret floor and on two runs (confirmed, and said more narrowly than in the first draft)
 
 **Where.** `orc/analyze.py:31` (`FLOOR = 1e-6`, applied before the log);
 `MCMC_DIMENSION.md:656-658`; PR 381 ("E ... **-0.31 [-0.62, -0.06]**").
 
 **Evidence** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md), Summary and
-"Third session E"; `test_audit.py::test_item_e_q2_is_decided_by_the_regret_floor`).
+"Third session E"; [`audit/recheck_343_output.md`](audit/recheck_343_output.md), sections 11.1 to
+11.5; `test_audit.py::test_item_e_q2_is_decided_by_the_regret_floor`).
 `sample_around_best` minus local starts at q = 2: -0.31 [-0.62, -0.06], p = 0.024 as published;
-with the regrets as recorded, -0.27 [-0.59, +0.03], p = 0.09. Five final regrets are under the
-floor, four of them in the local-starts arm (seed 15 ends at 2.7e-8), so the floor removes part of
-that arm's best results. After Holm the published p was already 0.073, and the conclusion drawn
-("nowhere worse, so it can replace the helper") does not need the q = 2 result.
+with the regrets as recorded, -0.27 [-0.59, +0.03], p = 0.09; with a floor of 1e-7, already
+-0.29 [-0.59, +0.00], p = 0.07. Five final regrets are under the floor, four of them in the
+local-starts arm, so the floor removes part of that arm's best results. After Holm the published
+p was already 0.073 (0.19 without the floor), and the conclusion drawn ("nowhere worse, so it can
+replace the helper") does not need the q = 2 result.
+
+The second session's independent recomputation reproduces every number and narrows the reading:
+
+- *It is the mean that the floor decides.* A Wilcoxon signed-rank test gives p = 0.032 with the
+  floor and 0.047 without; a sign test gives 0.11 either way (30 of 48 seeds).
+- *The floor's effect is one run.* Seed 15 of the local-starts arm went from 2.6e-6 to 2.7e-8 at
+  its last batch and is 79% of the shift. Without that seed the result is the same with and
+  without the floor: -0.36 (p = 0.006) and -0.35 (p = 0.011).
+- *The floored result leans on one run the other way.* On seed 45 the local-starts run stayed at
+  a regret of 0.17; without it the published statistic is -0.22 [-0.44, -0.01], p = 0.050.
 
 22 of the 66 published comparisons have at least one final regret under the floor (all on Manu,
-none on the LPBF network); this is the only one whose interval moves across 0.
+none on the LPBF network); q = 2 is the only one whose interval changes sides. The q = 4 row's
+upper end sits on 0 with or without the floor (+0.011 and +0.010 with the published resamples,
+-0.002 and -0.005 with 10,000 others), so whether it excludes 0 is a matter of bootstrap
+resamples, not of the floor.
 
 **Claims touched, and by how much.** The bold in PR 381 and "2.0 times lower ... at q = 2"
-(`MCMC_DIMENSION.md:85-86`): not distinguishable from level without the floor.
+(`MCMC_DIMENSION.md:85-86`): a difference of about 2x whose interval excludes 0 or not depending
+on the floor, the test and one run. The first draft's "not distinguishable from level without
+the floor" was too strong: that holds for the mean, not for the rank test.
 
 **Smallest fix or check.** Report the unfloored d next to the floored one wherever a regret under
 1e-6 enters, or state the floor as the resolution of the comparison.
@@ -957,6 +989,7 @@ python -m benchmarks.partial_kgfn.audit.<name>                         # every o
 | `reuse_eifn_rerun.py`, `reuse_rerun_raw/`, `reuse_eifn_dimscaled_output.md` | a MAP EIFN arm that prints on the design powders at 750 an evaluation, against the same arm unrestricted |
 | `count_matched.py` (`_output.md`) | second session: the scatter around the keyholing limit against the number of melt-pool measurements, three ways |
 | `recheck_464.py` (`_output.md`), `s2_common.py` | second session: issue 464's comparisons recomputed again with new code |
+| `recheck_343.py` (`_output.md`) | second session: findings 10 and 11 (issue 343, items C and E) recomputed from the raw files by an independent reviewer, with attempts to break them |
 | `powder_value_de.py` (`_output.md`) | second session: the value of a fixed powder by a gradient-free global search |
 | `eifn_review_*.py`, `pkgfn_review_*.py` and their outputs | the two independent reviewers' checks of EIFN and pKGFN, rerun here |
 | `random_anchor.py`, `random_anchor_manu.py` (`_output.md`) | random search on the scores that need no model |

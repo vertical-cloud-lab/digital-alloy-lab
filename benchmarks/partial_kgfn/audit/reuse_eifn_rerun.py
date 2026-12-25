@@ -162,6 +162,7 @@ def summary(kind: str) -> None:
             return next(h[key] for h in runs[s]["history"] if h["batch"] == n)
 
         scores = (("regret_recommended", "the model's recommendation (C's rule)"),
+                  ("regret_best_noisy", "the point with the best measured objective"),
                   ("regret_best_observed", "best evaluated point, noiseless (oracle)"))
         L += ["## Per evaluation: both arms after n evaluations", "",
               "| n | score | reuse x 1e-3 (geometric mean) | unrestricted x 1e-3 | d |", "|---|---|---|---|---|"]
@@ -182,6 +183,18 @@ def summary(kind: str) -> None:
                 b = fl([val(free, s, n, key) for s in seeds])
                 L.append(f"| {n} | {m} | {label} | {10 ** c.lg(a).mean() * 1e3:.2f} | {10 ** c.lg(b).mean() * 1e3:.2f} | "
                          f"{c.fmt(c.paired(c.lg(a) - c.lg(b)), True)} |")
+        # each seed's mean of d over the second half of the comparable range, as in reuse_counterfactual.py
+        L += ["", "## Averaged over the second half of the run", "",
+              "Each seed's mean of d over unrestricted n = 13 to 24 (reuse at the same spend, or at the same n), then over seeds.", "",
+              "| score | at equal spend | at equal numbers of evaluations |", "|---|---|---|"]
+        for key, label in scores:
+            ds, dn = [], []
+            for s in seeds:
+                ds.append(np.mean([c.lg(fl([val(reuse, s, min(int(n * FULL / REUSE_COST), n_max), key)]))[0]
+                                   - c.lg(fl([val(free, s, n, key)]))[0] for n in range(13, 25)]))
+                dn.append(np.mean([c.lg(fl([val(reuse, s, n, key)]))[0] - c.lg(fl([val(free, s, n, key)]))[0]
+                                   for n in range(13, 25)]))
+            L.append(f"| {label} | {c.fmt(c.paired(np.array(ds)), True)} | {c.fmt(c.paired(np.array(dn)), True)} |")
         pw = [len({h["powder"] for h in reuse[s]["history"][1:]}) for s in seeds]
         L += ["", f"The reuse arm printed on a median of {np.median(pw):.0f} of the 16 design powders per run "
               f"(range {min(pw)} to {max(pw)}).", ""]
