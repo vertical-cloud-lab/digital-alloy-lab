@@ -1,7 +1,8 @@
 """Finding 6's open question on round 4's parts: what if the gate isolators' outputs conduct below their specified supply?
 
 Round 4 keeps rev A's gate circuit (R33 10 kohm) and changes two parts on it:
-  Q2       BSS138LT1G, threshold 0.85 to 1.5 V at 1 mA (onsemi data sheet BSS138LT1/D)
+  Q2       a BSS138: first onsemi's BSS138LT1G (0.85 to 1.5 V at 1 mA, data sheet BSS138LT1/D), then Nexperia's
+           BSS138P (0.9 to 1.5 V at 250 uA, round4/part-checks/REPORT.md). 0.85 and 1.5 V, run here, bracket both.
   U20, U21 Lite-On 6N137S-TA1-L, specified at 2.7 to 3.6 V and 4.5 to 5.5 V (data sheet DS70-2008-0035 rev. D);
            rev A's Everlight 6N137 is specified at 4.5 to 5.5 V only.
 Neither data sheet says what the output does below the specified supply with the LED dark. supply.py's what-if

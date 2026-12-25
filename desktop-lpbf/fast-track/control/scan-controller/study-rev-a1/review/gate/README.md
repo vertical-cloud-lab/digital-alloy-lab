@@ -39,10 +39,11 @@ new layout.
 
 I found nothing else in the gate circuit that argues against ordering round 2. Its layout was not reviewed here.
 
-**Round 4** ([`round4/design.py`](../../round4/design.py), read at commit `805271fa`) already has the first two rows:
-Q2 is a BSS138LT1G and R8, R9 are 4.7 kΩ. It also changes U20 and U21 to Lite-On's 6N137S-TA1-L. I checked those
-parts against the gate circuit ("Round 4's parts" under finding 6): the pins and levels fit, and no supply case
-turns the gate on. The bench ramp is still needed.
+**Round 4** ([`round4/design.py`](../../round4/design.py), read at commit `d8188339`) already has the first two rows:
+Q2 is Nexperia's BSS138P and R8, R9 are 4.7 kΩ. It also changes U20 and U21 to Lite-On's 6N137S-TA1-L. Its own
+part check ([`part-checks/REPORT.md`](../../round4/part-checks/REPORT.md)) reran `supply.py`'s cases for that Q2 and
+worked out its off-state margin. What I add is under finding 6 ("Round 4's parts"): no supply case turns the gate
+on at either end of Q2's threshold range, and the bench ramp is still needed.
 
 ## How to read "how I know"
 
@@ -235,12 +236,14 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   far below threshold is tens of µA, which drops under 0.3 V across R33 even at rev A's 10 kΩ, so ARM_L still reaches
   a valid high.
 - **Round 4's parts** (`round4/design.py` keeps rev A's gate circuit, with R33 at 10 kΩ):
-  - Q2, BSS138LT1G: threshold 0.85-1.5 V at 1 mA, pins 1 gate, 2 source, 3 drain (onsemi data sheet), which is what
-    the footprint's nets need. Simulated at both threshold limits over the same ramps, dips and stalls: no gate in
-    any of 1,800 runs ([`opto_window.py`](opto_window.py), [`out/opto_window.json`](out/opto_window.json)). The
-    0.85 V minimum stays above the 0.6 V that U21 guarantees when low. The part number is a placeholder there. If
-    another maker's BSS138 is picked, check its minimum threshold: at or below 0.6 V, Q2 may never switch fully off.
-    That is the safe direction, but the gate would not come on.
+  - Q2: round 4 first named onsemi's BSS138LT1G and now has Nexperia's BSS138P (0.9-1.5 V at 250 µA, from its part
+    check; I did not re-read that sheet). The BSS138LT1G sheet, which I read, gives 0.85-1.5 V at 1 mA and pins
+    1 gate, 2 source, 3 drain, which is what the footprint's nets need. Simulated at 0.85 and 1.5 V, which bracket
+    both parts, over the same ramps, dips and stalls: no gate in any of 1,800 runs
+    ([`opto_window.py`](opto_window.py), [`out/opto_window.json`](out/opto_window.json)). Round 4's part check
+    reaches the same with its own rerun. It also covers the other limit: the minimum threshold has to stay above
+    the 0.6 V that U21 guarantees when low, or Q2 never switches fully off (the safe direction, but the gate would
+    not come on). That margin is thin when hot, and the part check names the bring-up measurement that settles it.
   - U20 and U21, Lite-On 6N137S-TA1-L (data sheet read): specified at 2.7-3.6 V and at 4.5-5.5 V, low output 0.6 V
     maximum at 13 mA, threshold current 5 mA maximum, pull-up 330 Ω to 4 kΩ (the board's 1 kΩ is inside). The pins
     and the logic are the same.
