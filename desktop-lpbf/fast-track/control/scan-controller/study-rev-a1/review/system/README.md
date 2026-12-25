@@ -104,6 +104,7 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 | `gate_on_runs.py` | the longest gate-on time per bed against the board's own timer | B1 |
 | `commissioning_lists.py` | whether PR 508's commissioning lists pass this controller | B1, B4, C1, C2 |
 | `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
+| `sequences_on_the_rig.py` | five faults in the middle of a layer on PR 556's own rig after its fixes: what stops, what is left, what the next run needs | item 2 |
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |

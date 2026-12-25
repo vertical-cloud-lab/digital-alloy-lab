@@ -12,7 +12,10 @@ side of S1 to S5, S11, S12 and B1, and I re-ran each fix. The [README](README.md
 finding's state now. For this item: "as planned today the machine never marks" holds until the beat's Pico and the
 station's button exist; the program now asks for the press and makes the beat. A head that dies during a layer
 is now stopped by the firmware and not by the supervisor up to 250 ms later (`checks/after-58ea02d1/c_core.json`:
-no gate-on frame after the head's death, at that check's resolution). The model in `model/`
+no gate-on frame after the head's death, at that check's resolution). With the beat as PR 556 wrote it, a killed
+supervisor is still stopped first by the firmware's 250 ms host timeout; P2 follows up to 0.73 s after the process
+dies (a 0.4 s lease, then the board's window) and not at 333 ms. A loop that hangs in a live process is stopped by
+P2 alone, 2.65 to 2.85 s after the hang (`checks/host_beat_chain.py`, case 4). The model in `model/`
 still has the rules as they were read at `efac29e0`.
 
 The walks are done by the model in [`model/`](model/): `machine.py` holds the rules, each with the file it was read
@@ -175,6 +178,30 @@ marks). The second figure, where given, is with the fixes in.
 | **Laser cable J3 pulled** | Gate and 0-10 V inputs open. Nothing notices: `LASER_PG` is the board's own supply, not the cable | 0 if an open gate input reads low (unknown) | - | **layers go on unmarked** | found by eye |
 | **Field plug J4 pulled** | All four inputs read false: P1 drops the latch, firmware latches INTERLOCK | 201 µs | moving | | plug in, new run |
 | **A list holds the gate on with the mirrors still** | Refused before it runs by the host's and the firmware's limit checks (speed floor, shortest mark, longest gate). If it runs anyway: the board's dwell limit | 134 ms (574 ms with JP2 fitted) | still | fault PERMIT | new run |
+
+**A second way to seven of these rows, after PR 556's fixes (added 12:59 UTC).** The table above comes from this
+review's model. [`checks/sequences_on_the_rig.py`](checks/sequences_on_the_rig.py) and
+[`checks/host_beat_chain.py`](checks/host_beat_chain.py) put the same events to PR 556's own supervisor, driver and
+test rig at `2fd579e2`, with the host beat made by its new chain and the board's latch as logic. Each event comes
+0.3 s into a 5 s list. The rig steps 0.1 s, so it confirms what happens and who recovers, not the millisecond
+figures (those are `checks/c_core.py` and `checks/host_stops.py`, on the C code).
+
+| Event | List cut | Supervisor's fault | Left behind | A new run, once the cause is put right |
+|---|---|---|---|---|
+| E-stop pressed | within one step | `INTERLOCK_OPEN`, "safety relay open (lid, beam tube, E-stop, key or temperature switch)" | relay open, laser supply off, controller disarmed with fault INTERLOCK; the board's latch still set, as designed (IN3 is not in the hardware permit) | asks for SAFETY RESET, LASER START and the board's RESET; completes |
+| The lid opened | the same | the same | the same | the same |
+| The analyzer's relay opens for 5 s | within one step | `O2_HIGH`, "fault PERMIT (the O2 analyzer's relay opened)" | relay closed, laser supply on, emission switched off by the supervisor, latch cleared, controller disarmed with fault PERMIT | asks for the board's RESET only; completes |
+| The board's gate-on timer trips | within one step | `RTC_ERROR`, "fault PERMIT (the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never pressed)" | as the row above | as the row above |
+| The wire from the safety relay to IN3 breaks, relay still closed | within one step | `INTERLOCK_OPEN`, "fault INTERLOCK" | relay closed, laser supply on, emission switched off by the supervisor, latch still set | asks for the board's RESET only; completes |
+| The supervisor's loop hangs, process alive | 2.65 to 2.85 s after the hang | `RTC_ERROR`, "fault PERMIT (the host beat stopped)" | as the analyzer's row | the board's RESET |
+| The beat's Pico is unplugged | 0.6 s later | the same | the same | stops at `connect()` until the Pico is back |
+
+Three things this adds to the table above. The "333 ms" for a hung loop was the board's window alone: with the
+beat as PR 556 wrote it the loop gets 2 s of grace first, so the figure is under 3 s. During it the list runs as
+loaded, with every limit of the controller and the board in force; what is missing is the supervisor's own
+watching. In every row the next run comes up with the prompts it needs and completes, which is S5's fix seen from
+five more directions. And a broken wire to IN3 stops the build as an interlock fault while the supervisor's own
+SAFETY_OK input still reads closed: the two disagree, and the message could say so (later; F22's row).
 
 **What PR 510's recovery plan adds for a dead host (added 11:24 UTC).** Its `control/recovery.md` section 6: under
 the cap the Pi runs `ftctl` and the I/O node, so a hung Pi stops the build and "keeps its outputs where they were,
