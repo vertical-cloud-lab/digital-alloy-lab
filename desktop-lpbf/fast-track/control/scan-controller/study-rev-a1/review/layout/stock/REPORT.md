@@ -145,6 +145,10 @@ Second sources with stock, same package: Diodes 74LVC1G11W6-7 (C460526, 1,656), 
   library): C16360 0; C2859595 583 (Texas Instruments, SN74LVC1G02DBVT, minimum 1, attrition 0); C7394016 40,983;
   C131307 28; C232809 1,180; C41407547 34; C83451 987; C354635 29,409; C22046 31,769; C128412 43,586. All agree
   with the table. JLC's record for C16360 also shows a minimum purchase of 40 pieces, which no longer matters at 0.
+- **A fourth read by the reviewer at 09:13 UTC**, the same way: C16360 still 0; C2859595 581 (two fewer in 76
+  minutes); C7394016 40,973; the Pico 2 (C41407547) still 34; L1 (C83451) 970, 17 fewer in 76 minutes; C22046
+  31,719; C128412 43,586; D12's part C8598 1,420,229. L1's line is the one to watch before a Sunday order: have
+  C354635 ready as its replacement (table above).
 - **Thresholds, read again from the two PDFs:** UMW's table gives VIH 0.7 × VCC and VIL 0.3 × VCC for 2.3 to 5.5 V,
   −40 to 85 °C, and ±1 µA input leakage; TI's gives VIH 2 V and VIL 0.8 V at 3 to 3.6 V, and −40 to 125 °C.
 - **UMW's data sheet:** LCSC's copy against the one on UMW's own site. The text is the same except one SC70
