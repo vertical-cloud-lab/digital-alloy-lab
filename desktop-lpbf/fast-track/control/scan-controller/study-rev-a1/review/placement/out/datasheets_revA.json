@@ -1,6 +1,6 @@
 {
  "board": "scan-controller.kicad_pcb",
- "name": "revA",
+ "name": "scan-controller.kicad_pcb",
  "rows": [
   {
    "reqs": [

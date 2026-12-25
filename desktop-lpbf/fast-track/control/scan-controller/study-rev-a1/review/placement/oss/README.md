@@ -21,9 +21,9 @@ commit. The reports in `out/` hold only measurements, reference designators and 
 | `out/summary-generic.md`, `.json` | section 1's table; `out/<board>-generic.md` and `.json` are the per-board reports |
 | `out/libresolar-bms-c1-own-rules.md`, `.json` | section 2 |
 | `out/planted-*.md`, `.json` | section 3, current checker |
-| `out/patched-planted.txt` | section 3 with the suggested fixes applied |
-| `out/patched-vs-current-generic.txt` | every result on the 17 boards that changes with the suggested fixes (section 4) |
-| `suggested/kicad_board.diff`, `suggested/placement_check.diff` | the suggested fixes, as diffs against `3e878e7a` (not applied) |
+| `out/patched-planted.txt` | section 3, run when the fixes were first tried (kept as the record) |
+| `out/patched-vs-current-generic.txt` | every result on the 17 boards that changed with the fixes (section 4; kept as the record) |
+| `suggested/kicad_board.diff`, `suggested/placement_check.diff` | the fixes as diffs against `3e878e7a`; applied in `5829d950`, fix G with the change in section 4 |
 
 ## How to rerun
 

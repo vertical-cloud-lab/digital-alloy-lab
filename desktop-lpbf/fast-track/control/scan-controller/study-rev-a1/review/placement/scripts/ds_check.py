@@ -301,6 +301,67 @@ RATING = {
                        "the switching spikes ride the 5 V trunk; fix in the next layout, scope L1's pad on rev A"),
     "U1-9": ("should", "same as finding No. 1"),
     "U1-17": ("should", "goes away with finding No. 1: R1 already taps +5V at L1, where the capacitors belong"),
+    # later: why each one is not should-fix. "BP", "layout", "gate" = found first by that review on this pull request.
+    "U1-1": ("later", "over a working limit, not TI's (TI gives no number): C3 is 2.9 mm from VIN; the input loop is "
+                      "15 mm against 12. More switching noise on +24V, no failure. Tighten in the No. 1 re-placement"),
+    "U1-2": ("later", "same loop as U1-1"),
+    "U1-6": ("later", "switch node 10.3 mm of track against a working limit of 8: a little more ringing and emission"),
+    "U1-14": ("later", "C8 22 mm of copper from FB, so the FB node is 26 mm long (1.6 pF to the plane). The buck is "
+                       "stable as routed (sim_buck.py, which does not model pickup on FB). Worst case: jitter in the "
+                       "switching frequency. Move C8 to U1 in the No. 1 re-placement"),
+    "U1-22": ("later", "0.5 mm over a working limit"),
+    "U1-24": ("later", "4 vias against TI's 5 to 9. U1 carries about 0.4 A of its 1 A rating here (sim_buck.py's "
+                       "loads), a few tenths of a watt. The layout review counted the same 4 vias as intended"),
+    "U1-34": ("later", "168 mohm to PS1 at 0.19 A is about 32 mV, under 1 % of the 4.5 to 5.5 V the B05xxS modules "
+                       "accept. Measured against the rules file's 100 mohm working limit"),
+    "U1-37": ("later", "the bootstrap loop carries only gate-charge pulses; 12 mm of copper adds a few nH"),
+    "L1-8": ("later", "layer 2's ground plane lies between L1 and BUCK_FB, so little of the field reaches it. "
+                      "It goes away when C8 moves to U1"),
+    "U30-caps": ("later", "the AMS1117's stability is set by its output capacitor, which is 1.2 mm from its pin. The "
+                          "input capacitor is 20 mm of copper away (BP found the same)"),
+    "PS-caps": ("later", "0.1 to 1.1 mm over a working limit"),
+    "A1-12": ("later", "the Pico's own regulator sits behind VSYS on the module; 23 mm of copper adds a little "
+                       "inductance. The No. 1 move pushes D3 and C10 to about 20 mm; still later"),
+    "IN-4": ("later", "one ground via where two are asked: about 1 nH more in the clamp path (rule of thumb). That "
+                      "matters for nanosecond ESD edges, far less for the slow surges on +24V this part is for"),
+    "U26-2": ("later", "0.5 mm over a working limit"),
+    "U26-10": ("later", "D10 hangs on a 4.1 mm branch off AOUT: a few nH more in the clamp path, so a discharge on "
+                        "the 0-10 V cable clamps a little higher for a nanosecond (BP found the same)"),
+    "U27-4": ("later", "5 of the 40 mm of the 12 V gate output run without their return plane: a small loop, a "
+                       "little emission, no failure"),
+    "U10-15": ("later", "the timing capacitors are 1 to 3.3 uF; a few pF of track changes the time by far less than "
+                        "their tolerance. The worst coupling onto these nodes in sim/si/crosstalk.py (rev A) is 17 mV, "
+                        "from DAC_CS"),
+    "U10-17": ("later", "DWELL_WIN (Q) runs 3.8 mm beside GATE_DRV (CLR, the warned pair). sim/si/crosstalk.py "
+                        "gives 2 mV against 0.8 V for this pair on rev A"),
+    "U10-20": ("later", "0.4 mm over a working limit; but C67 also has no ground via (DEC-2)"),
+    "U10-1": ("later", "C62 (3.3 uF) joins the timing node only with JP2 in; its 17 mm of copper adds a few pF to "
+                       "3.3 uF. Timing unaffected"),
+    "DEC-2": ("later", "C66, C67 and C30 reach ground by track, a few mm further; C30 serves a part that is not "
+                       "fitted (layout found C66)"),
+    "DEC-6": ("later", "+3V3 has no 10 uF on the board; it comes from the Pico's regulator, which has its own output "
+                       "capacitor on the module. Each pin has its 100 nF"),
+    "MIX-2": ("later", "checked a second way for the worst run (WD_HB, 28 mm): layer 2's ground is solid under it, and "
+                       "sim/si/crosstalk.py already models that geometry (0.13 V against 0.8 V). The others are shorter"),
+    "RC-8": ("later", "the panel button's input, behind its RC filter (the gate review found the same)"),
+    "U23-2": ("later", "each isolator supply has a bypass capacitor, just farther than 2 mm; some supply noise into "
+                       "the isolator, no failure. Cause: capacitors placed at an enable pin (BP)"),
+    "U31-8": ("later", "only the 3.4 mm band in the middle is clear. The rating matters for high voltage across the "
+                       "barrier; here both sides are under 30 V"),
+    "U23-7": ("later", "as U31-8"),
+    "U20-2": ("later", "1.7 mm of copper over the other makers' 10 mm"),
+    "U20-8": ("later", "as U31-8: copper between the rows, under 30 V across"),
+    "U41-4": ("later", "as U31-8: pours between the rows, under 30 V across"),
+    "U33-2": ("later", "about 10 mm of copper against 6: placed at an enable pin, not the supply pin (BP)"),
+    "U33-3": ("later", "no resistor between the TVS and the SP3485 bus pins (BP found the same; their fix: next "
+                       "layout, since a damaged SP3485 is a hand rework)"),
+    "U33-11": ("later", "6 to 10 % of each outline overhangs a gap at the pin escapes"),
+    "U33-12": ("later", "two layer changes in each 20 mm bus line, about 1 nH each: invisible at XY2-100's 2 MHz "
+                        "clock"),
+    "TVS-4": ("later", "the layer change comes before the TVS, so a discharge meets about 1 nH before the clamp"),
+    "RS-1": ("later", "TVS on 4.1 to 7.7 mm branches (BP found the same): a few nH more in each clamp path"),
+    "RS-2": ("later", "one ground via each, counted a second way with pcbnew; a second via costs nothing in the next "
+                      "layout"),
 }
 DEFAULT_WHY = "works as laid out; costs nothing extra to fix in the same re-placement"
 
