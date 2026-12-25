@@ -86,6 +86,7 @@ None of these needs action before the order. "Bench" means a step for the bring-
 | C6 | R44 (470 Ω, 1206), U44 | 24 V on IN4: 49 mA and 1.1 W in a 0.25 W part. Fails toward "no heartbeat". | *Calculated* | A label at X4:30. | **Known** (the silkscreen says 5 V max) |
 | C22 | J3, J2 | `AOUT` shorted at a high set point: 0.21 W in R29 (0603) and PS2 at 103 to 119 mA against 83 mA. An XY2-100 pair shorted: up to 250 mA from a driver with no thermal shutdown in its sheet, and PS1 (200 mA) overloaded; the firmware stops because STATUS then reads all ones. | *Calculated*, *data sheet* | None for this order. | **Known** (best-practices and installed reviews) |
 | C26 | R21, R22, U33 to U36 | Head on, board off: the head's STATUS driver feeds `+3V3_H` backwards through the 680 Ω bias resistors, about 2 mA, so the rail floats to about 1 V with the drivers' enables tied to it. Starved, not driving. | *Estimate* | Bench: `+3V3_H` at TP30 with only the head powered. | New, minor |
+| C28 | R20 (120 Ω, 0603, 100 mW), the STATUS termination | It dissipates the square of the head driver's differential voltage over 120 Ω for as long as the head is on: 33 mW at 2.0 V, 80 mW at 3.1 V, 108 mW at 3.6 V. The head's driver is not public, so which of these applies is unknown. | *Calculated* ([`checks/passives_at_limits.py`](checks/passives_at_limits.py)); the 100 mW is *data sheet* (part record) | Bench: the voltage across R20 with the head on. A later board: an 0805 or 1206 part. | New, minor |
 | C27 | J9 pin 1 (`BTN_RC`) | A logic input with 10 kΩ and 100 nF and no series resistor or clamp. If its wire leaves the box, an 8 kV contact discharge lifts it by about 12 V against 6.5 V absolute maximum. | *Calculated* | Keep the button and both wires on the box (C16's fix does). | **Known** (best-practices review) |
 | C9 | J1 pin 2, R37, the USB shield | Three return paths for the board's 0 V. With the 0 V core open the board keeps running through PE and the USB shield, and nothing shows it. | *Measured on the files* | Bench: a meter check of the 0 V core. | **Known** (installed review, noise) |
 | C11 | J3 and the laser | The 2015 laser's own inputs are not public: input resistance, what it does with the gate input open, what it emits at 0 V on the analog input. | *Document* | Three meter readings on arrival, before J3 is plugged. | **Known** (S6) |
@@ -104,8 +105,8 @@ scripts was run. Their outputs are in [`checks/out/`](checks/out/).
 [`checks/netlist_three_ways.py`](checks/netlist_three_ways.py) reads `design.py`, the schematic's exported netlist and
 the board file with its own small parser and compares the net on every pin: 227 parts (9 not fitted), 685 pins, no
 difference either way, and a wrong net planted in a copy is caught (*measured on the files*). The three files did
-not change between the commit I started from and the branch head when this was written (`acca9b88`); the check
-was run again at the end.
+not change between the commit I started from and the branch head this report was finished on (`5a0f7daa`); the
+check was run again then.
 
 ### Item 1. Every part at its limits
 
@@ -127,6 +128,20 @@ supply's range (19.2 to 28.8 V), part tolerance and 45 °C air inside the box. *
 | R37 | 7 to 15 A | about 2 A | J1 swapped in the machine | **C1** |
 
 Rails (*calculated*): `+5V` 4.84 to 5.14 V; `+12V_L` 11.0 / 12.2 / 13.5 V; `+5V_H` 4.54 / 5.08 / 5.69 V.
+
+**Every capacitor and resistor against its nets:**
+[`checks/passives_at_limits.py`](checks/passives_at_limits.py) →
+[`checks/out/passives_at_limits.md`](checks/out/passives_at_limits.md), 61 fitted capacitors and 55 fitted
+resistors. Rated voltages are from LCSC's part record for each capacitor line, checked against a decode of the
+maker's part number (*data sheet*, two sources).
+
+- **Capacitors:** none sees more than 54 % of its rated voltage in normal use (C34: 13.5 V on a 25 V part). The
+  highest in a fault is C1 to C3 at 94 %, with D2 clamping a surge (93.6 V on 100 V parts). C34 and eight others
+  are X5R, rated to 85 °C; C34 sits beside PS2 and loses about half its capacitance at 12 V (*estimate*).
+- **Resistors:** eight pass their rating by a bound that takes the largest voltage their two nets allow. Seven
+  do so only in a named fault: R29, R34 and R44 (C22, C5, C6), R31 and R32 if U22 fails shorted (`ROUNDS.md`
+  No. 19), and R16 and R17 on a short at the unfitted AUX header. One is near its rating in normal use: R20,
+  the STATUS termination (C28).
 
 The faults the request names:
 
@@ -353,10 +368,11 @@ best-practices reviews, the README's fault tables, `spec.md` section 7). I check
 | **C24** "An analog clamp ... backs it" | New | not found by either helper |
 | **C25** the heartbeat ignores `LASER_PG` | The fact is known; the firmware change is new | "USB before 24 V ... ARM is true with the laser and head sides of the board still dead" (`review/system/2-sequences.md` lines 68 and 69); pass 4 lists "Whether the firmware stops frames or the heartbeat when `LASER_PG` falls" as unknown (`round4/adversarial/pass4.md` line 174); pass 7 answers it (line 199) |
 | **C26** the head back-feeding `+3V3_H` | New, minor | not found (my own search; the helpers' list ended at C25) |
+| **C28** R20 near its rating | New, minor | not found (my own search): R20 appears only as the fail-safe network |
 | **C27** J9 with no clamp | Known | "J9, the panel reset, goes to a 100 nF capacitor and a logic input with no clamp" (`review/best-practices/README.md` line 136) |
 | **B1** the dark optocoupler | Known; **missed by me** | pass 2, B1; `ROUNDS.md` No. 13 |
 
-In short: **new** are C1, C24, C26, the firmware side of C2 and of C25, four of the bring-up gaps in C7 and the
+In short: **new** are C1, C24, C26, C28, the firmware side of C2 and of C25, four of the bring-up gaps in C7 and the
 bench step in C4, plus details inside C3, C15, C17, C18 and C22. **Known** are C2's exposure, C3, C5, C6, C8 to
 C13, C15, C16, C18 to C23, C27 and B1. **Missed by me:** B1, and through it the reason the earlier reviews wrote a
 bench gate at all.
@@ -463,6 +479,8 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
   and settling.
 - **The one-shots' trigger wiring,** including U52's tied B and /CLR (C12).
 - **U22's and U30's copper** on the board file.
+- **Every fitted capacitor's rated voltage and every fitted resistor's power** against the nets it sits on
+  (61 and 55 parts): nothing over its rating in normal use; R20 is the closest (C28).
 - **The header type** at J3 and J4 for the wrong-plug case.
 
 ## 5. What I could not check
@@ -498,7 +516,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 - **Not cold in three ways,** all stated in the cold list: the issue thread I was started from names some earlier
   conclusions; `design.py` carries comments from earlier rounds; and two greps printed one fragment of `spec.md`
   section 7 and about fifteen lines of the folder's README before part 2 was pushed.
-- **Own checks.** Thirteen scripts in [`checks/`](checks/), all written for this review, with their outputs in
+- **Own checks.** Fourteen scripts in [`checks/`](checks/), all written for this review, with their outputs in
   `checks/out/`. None of the repo's scripts was run. ngspice 45.2 for the three circuit simulations.
 - **Data sheets.** Read from the makers' sites or the copies JLCPCB links for each LCSC number; notes with page
   numbers in [`datasheets/`](datasheets/). No PDF is committed.
@@ -511,7 +529,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 | [`COLD-FINDINGS.md`](COLD-FINDINGS.md) | the cold list, parts 1 and 2, as pushed |
 | [`checks/netlist_three_ways.py`](checks/netlist_three_ways.py) | `design.py`, netlist and board file compared pin by pin |
 | [`checks/first_pass.py`](checks/first_pass.py) | first calculations behind the cold list |
-| [`checks/limits_and_timing.py`](checks/limits_and_timing.py) | items 1 and 4 |
+| [`checks/limits_and_timing.py`](checks/limits_and_timing.py), [`checks/passives_at_limits.py`](checks/passives_at_limits.py) | items 1 and 4; every capacitor and resistor against its nets |
 | [`checks/pins.py`](checks/pins.py) | item 2 |
 | [`checks/u27_race.py`](checks/u27_race.py), [`checks/laser_side_gaps.py`](checks/laser_side_gaps.py) | item 3: the gate driver's race and the time in the optocouplers' unspecified bands |
 | [`checks/link_and_analog.py`](checks/link_and_analog.py) | item 5 |
