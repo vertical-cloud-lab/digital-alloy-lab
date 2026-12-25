@@ -28,6 +28,8 @@ only), **nothing there** (no part, wire or program on the other end), **mismatch
 | 24 V control supply (Mean Well SDR-240-24), safety relay, switches, the Pi, cables and plugs | on the Jan 4 list, not bought |
 | Sample valve G-04, percent-O2 sensor G6 | the valve is on the Jan 4 list; the sensor is deferred (S8) |
 | Host heartbeat adapter, the board's RESET button | on no list (S1, S4) |
+| The board itself (added 12:09 UTC) | not on order. Five were ordered on Dec 18; the order was "cancelled and refunded Dec 21", and the budget gives "about 7-10 working days after the new order" (`budget-35k/README.md` row A30 on PR 294's branch, Dec 23). One is for FT-1, one for the bench, three are spares |
+| The board's three mating plugs, the lead from J3 to the laser, the laser's M12 mates, a USB to RS-232 set (added 12:09 UTC) | on the Jan 4 change list since the Dec 19 shop review found them on no list (`shop/jan4-changes/power.csv`). The lead and the M12 mates wait for photographs of the laser's rear panel. J4's plug is listed as 5-pin |
 
 ## 2. The table
 

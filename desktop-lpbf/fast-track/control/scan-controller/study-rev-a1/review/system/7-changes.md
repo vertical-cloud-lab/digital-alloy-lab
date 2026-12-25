@@ -41,6 +41,8 @@ board's own values, not simulation.
 | e | One capacitor across the new input's two LEDs, after the 4.7 kΩ: the 1 µF 50 V 1206 that is already on the parts list as C61 | This is the only input on J4 where a false "on" does something: at IN1 to IN3 it lasts microseconds and the latch ignores it, and here it clocks the latch. As IN1 to IN3 are drawn, nothing filters in that direction. C64 (100 nF) slows the release, but on a press the optocoupler empties it in 30 to 100 µs. So 24 V on the wire for that long, or 0.1 to 0.4 µC coupled into it, sets the latch whenever P1 and P2 are true. With 1 µF there, a press needs about 0.6 ms before the LED lights, and coupled noise has to bring about 3 µC | Estimates: 100 nF × 2 V out of C64; a transfer ratio of 50 to 160 % (the spec gives 50 % as the least); about 4 mA at 24 V; 4.7 kΩ × 1 µF × ln(24/21) = 0.63 ms; 1 µF × 3 V. Not simulated |
 | f | The terminal's label: "PERMIT RESET 24 V" | PR 505's drafts call the button PERMIT RESET (`06a` step 9, `06d` rule 14, `06e`). SW2 can keep "RESET", as round 4's item 4 has it | PR 505's files |
 | g | Three lines in the bring-up list | 24 V on pin 6 sets the latch once with P1 and P2 true; held on through a permit drop, it does not set it again (the welded-button case `design/spec.md` section 3a covers for SW2); and it does nothing with P1 or P2 false | for PR 649 |
+| h | One pin count of status plug per machine (added 12:09 UTC) | Rev A and round 2 have a 5-pin J4; a round 4 board with this input has 6. A 5-pin plug goes into a 6-pin header in two places, as the installed review's `CABLES.md` shows for the 4-pin plug in today's J4. In the right place it works with no RESET. One pin over, SAFETY_OK's 24 V lands on IN4's 5 V input and the beat's pin on `0V_F`. So if round 2 is ordered now and round 4 later, the spares are not interchangeable at J4, and the swap list has to check the plug. If the first order is round 4, all five boards are alike and this does not arise | `../installed/CABLES.md` line 136; `budget-35k/adds.csv` row A30 (five boards) |
+| i | The Jan 4 list's plug for J4 becomes the 6-pin one (added 12:09 UTC) | `shop/jan4-changes/power.csv` lists "MC 1,5/5-ST-3,81", quantity 2, for J4 | PR 294's branch |
 
 **How much a false set would matter.** The latch sets only while P1 and P2 are true, the firmware's own PERMIT
 fault stays latched until the host clears it, and people's safety does not run through this board
@@ -107,7 +109,7 @@ is not a round 2 matter.
 | F4 | A step in `arm()`, after `EMON` where PR 505's operating draft puts the press, that asks for PERMIT RESET and waits for the PERMIT flag, in every `arm()`: first start, resume and take-up; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4, S13 | must-fix |
 | F5 | DISARM before the vent and in `safe_stop()`; RESET_FAULT in `arm()`; a test of two builds in a row with the permit tied to the valve | `ftctl/supervisor.py`, `ftctl/hw/xy2.py`, tests | S5, S13 | should-fix |
 | F6 | After each layer's wait, read the controller's fault and end-of-list report, raise the fault by its name with `permit_drop`'s cause, and log the report with the layer | `ftctl/supervisor.py` `build()` | S11 | should-fix |
-| F7 | A way to run without the percent-O2 sensor (a timed purge and vent), unless the sensor is bought | `ftctl/supervisor.py` `startup()`, `finish()`, `_check()` | S8 | should-fix |
+| F7 | A way to run without the percent-O2 sensor (a timed purge and vent), unless the sensor is bought. PR 562 has written it on its own copy of `ftctl` (`Gas.pct_fitted`, `--no-pct`, issue 544), which has no driver for this board: bring that path into the supervisor that has `hw/xy2.py` | `ftctl/supervisor.py` `startup()`, `finish()`, `_check()` | S8 | should-fix |
 | F8 | Per-bed gate-on limits under the installed board's measured dwell time | `ftctl/hw/xy2.py` `default_limits()` | B1 | should-fix |
 | F9 | PosAck in the bench list, then in the mask | `xy2-100/PROTOCOL.md` section 6 | B2 | should-fix as a bench question |
 | F10 | Compare firmware version, limits hash and the Pico's serial number at `connect()`; refuse to arm with the SERVICE flag set; open the port by serial number | `ftctl/hw/xy2.py` | items 5 and 6 | later |
@@ -116,6 +118,7 @@ is not a round 2 matter.
 | F14 | Where PR 510 and PR 556 are merged: a test of a hold, a resume and a take-up on the XY2-100 controller with the permit behind a latch, and a line in PR 510's hold text that a resume needs the board's RESET | PR 510's `tests/test_hold.py`, `control/README.md` section 14 | S13 | should-fix |
 | F15 | `EMOFF` and a status read in `connect()`, so that a run started after a crash does not purge and heat with emission still enabled | `ftctl/supervisor.py`, `ftctl/hw/ipg.py` | item 5, point 13 | later; two lines, with F2 |
 | F16 | At `connect()`, with the sample valve just shut, refuse to go on if the board reports it open (`FL_VALVE_OPEN`), unless the run declares PR 505's P1 BYPASS test plug. That catches the plug left in, a shorted input and a miswired J4, and turns the plug's log check into a program check | `ftctl/supervisor.py`, `ftctl/hw/xy2.py` | [item 6](6-people.md) section 2, point 5 | should-fix; a few lines |
+| F17 | At `connect()`, before the program sends its first beat, require the board to report the host beat absent (`FL_HOST_OK` clear). If it is present, something else is making it, such as the bring-up kit's second Pico, which sends 20 Hz for as long as it has power: P2 is then true with no program running. Refuse, and name the cause (added 12:09 UTC) | `ftctl/hw/xy2.py`, `ftctl/supervisor.py` | S1; [item 6](6-people.md) section 2, point 6 | should-fix; a few lines |
 | F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
 
 ## 4. Bring-up: PR 649
@@ -128,6 +131,7 @@ is not a round 2 matter.
 | B-4 | The spare-board list (six lines) | `bring-up/README.md` | item 6 | should-fix |
 | B-5 | "Unplug J3 before running this on an installed board" | `bring-up/README.md` | [item 5](5-software.md) | later |
 | B-6 | A train of gates like a build's: a minute of 40 ms on and 0.6 ms off with JP2 open, then 250 ms on and 1.3 ms off with JP2 fitted: no trip; then step 8's long gate must still trip in its band | `bring-up/CHECKLIST.md`, `pico/main.py` | B4 | should-fix; tell the gate review if it fails |
+| B-7 | Name where the bench gate's tools come from, before the boards land: the list asks for a 2-channel scope, a 24 V supply with a current limit and a second Pico. PR 345's survey of Dec 9 says the lab then owned no scope and no bench supply, the budget defers the PicoScope and borrows "a department scope" for one other test, and no purchase list I read has a loose Pico. Whether they are in hand now I could not tell from the repository (added 12:10 UTC) | `bring-up/CHECKLIST.md` ("You need"); `desktop-lpbf/fabrication-gaps.md` on PR 345's branch; `budget-35k/decisions.csv` row MON8 | [item 6](6-people.md) section 3 | should-fix; the bench gate has no float |
 
 ## 5. The safety circuit and its documents: PR 500, and `day0/` on PR 294
 
@@ -146,11 +150,12 @@ The circuit itself needs nothing from this review: it does not use the board, an
 
 | # | Change | File | Finding | Rating |
 |---|---|---|---|---|
-| P1 | The heartbeat adapter (a spare Pico would do) | `budget-35k/`, `shop/out/jan4.csv` | S1 | must-fix |
+| P1 | The heartbeat adapter: issue 550's addition A14, planned on Dec 17 and never listed. A spare Pico would do as an adapter that the program drives edge by edge. The bring-up kit's `host_beat.py`, which runs by itself, would not: it makes P2 true with no program running | `budget-35k/`, `shop/out/jan4.csv` | S1 | must-fix |
 | P2 | The percent-O2 transmitter back on the first order, or F7 | `budget-35k/decisions.csv` row G6 | S8 | should-fix |
 | P3 | The head's ±15 V supply: a low-ripple one, or filters and a measurement | `budget-35k/bought.csv` row L6 | S9 | should-fix |
 | P4 | PR 510 puts `ftctl` on the Pi 5: carry that into the wiring plan and the defaults, and draw the Pi's USB tree (six serial devices, four ports) | PR 510's `control/recovery.md`, PR 506's `wiring/`, `ftctl/config.py` | S10 | should-fix |
 | P5 | An optocoupler, a resistor, a diode for G-04 and the PERMIT RESET button for the station (PR 505's finding 22 asks for the button "inside the cap or as a named cut") | `shop/out/jan4.csv` | S4, W4 | with W2 and W4 |
+| P6 | If round 4 keeps the fifth input: the 6-pin plug for J4 in place of the Jan 4 change list's 5-pin one (quantity 2). The same list already has the board's other plugs, the lead to the laser, the M12 mates and the USB to RS-232 set, from the Dec 19 shop review (added 12:09 UTC) | `shop/jan4-changes/power.csv` | section 1, point i | with the round 4 decision |
 
 ## 7. Arrival checks and procedures: PR 294's arrival sheets and PR 505's drafts
 
@@ -163,6 +168,9 @@ The circuit itself needs nothing from this review: it does not use the board, an
 | A5 | The analyzer: its stored alarm configuration, fail-safe on, a power-off test of the contact | the analyzer's arrival sheet; `wiring/BENCH-TESTS.md` | item 1 | should-fix |
 | A6 | A dry build with J3 unplugged and a scope on the gate, through every sequence of item 2 | the commissioning plan | [item 6](6-people.md) | should-fix |
 | A7 | Operating rules that I did not find in PR 505's drafts: head supply last on and first off, and off before the Pico is flashed or J2 unplugged; a tag on the laser's gate lead; what a board fault mid-build means for the build. Already theirs: nothing else on the laser's modulation input (rule 12), and the guide-beam field check after any work on the board (task A4) | PR 505's `06d-alignment.md` and `06f-lockout-tagout.md` section 4 | items 1, 3 and 6 | should-fix |
+| A8 | The head's acceptance test on the bench, which has to fall inside its return window (Jan 21-25, the shop review's dates): say how the board is brought to run a list there. `EXECUTE` needs the board armed, and arming needs 24 V on IN1 to IN3, a beat on IN4, a RESET press and a limits block loaded. `GOTO` needs none of that: single steps to a point work unarmed, with the gate off. So either the test is written with `GOTO` steps, or the bench set has three 24 V jumpers and the bring-up kit's beat (added 12:09 UTC) | the shop review's head test, step 5b (`shop/rubber-duck-dec18.md` section 8); PR 505's task A4 | `xy2_core.c`, the `GOTO`, `EXECUTE` and `ARM` cases (read); S1 | should-fix |
+| A9 | The bring-up kit's second Pico: a label, "BENCH BEAT, never in the machine", and a line in the board's install list that J4 pin 4 goes to the adapter the program drives (added 12:09 UTC) | PR 649's `bring-up/README.md`; PR 505's `06d-alignment.md` | S1, F17 | should-fix |
+| A10 | A conflict I noticed and did not judge: the shop review's receiving table has the trace analyzer powered and read on room air the day it lands, and the control plan says its cell "should not sit in air". The analyzer's relay is P1's source (added 12:09 UTC) | `shop/rubber-duck-dec18.md` section 9; `control/README.md` lines 62-63 | item 1 | later; for the receiving sheet's owner |
 
 ## 7a. Commissioning lists: PR 508 (added 11:47 UTC)
 
@@ -179,6 +187,14 @@ PR 505's finding 21 already asks for the first two. The numbers are from `checks
 ## 8. For the reorder decision
 
 - **Nothing here stops a reorder of round 2,** and nothing here needs to be on it.
+- **The board is on the critical path for accepting the scan head (added 12:09 UTC; the dates are the budget's and
+  the shop review's, on PR 294's branch).** No board is on order: the Dec 18 order was cancelled and refunded on
+  Dec 21, and the budget gives about 7 to 10 working days from a new order. An order placed on Mon Dec 28 would
+  then land about Jan 7 to 12 (my count, skipping Jan 1). The board's bench gate is Jan 12. "Only A30 can drive
+  the head: no RTC4 or PC was bought", the shop review wants the head driven by Jan 15, and the head's return
+  window closes Jan 21-25. So each day spent waiting for a cleaner round comes off the head's test, and from
+  the machine's side the first round that passes its order checks is the one to order. Nothing this review found
+  needs a board change that would justify the wait.
 - **Nothing here is a reason to wait for the laser either,** with one caution: the gate's level (S6) is the only
   place where the laser's arrival could ask for a board change, and a divider or a lifted pin covers it on any
   board.

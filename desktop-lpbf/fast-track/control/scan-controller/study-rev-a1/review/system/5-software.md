@@ -181,6 +181,16 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     storyboard already shows it as a gap (chapter 6, beat 6.0014: "The requirement and the board disagree"), and
     beat 6.0018 notes that the bench gate has no numeric pass mark for the watchdog tests. Nothing in the machine
     depends on those 8 µs: the requirement is the thing to change. For issue 550's requirements and PR 649's list.
+19. **A beat that is not the program's** (added 12:09 UTC; should-fix, F17). PR 649's bring-up kit makes the host
+    beat with a second Pico running `host_beat.py`, 20 Hz for as long as it has power. Left on J4 pin 4, it makes
+    P2 true whether or not any control program is running, and nothing in the driver would notice. The status
+    word has the bit that tells: `FL_HOST_OK` (the board's read-back of P2). At `connect()`, before the program
+    has sent a beat, it must be clear; P2's window is at most 333 ms (simulated), so after any restart of the
+    program it has had time to drop. Read in `xy2_core.c` (status flags) and `ftctl/hw/xy2.py`; not run.
+20. **The run without the percent-O2 sensor exists on a third copy of `ftctl`** (added 12:09 UTC). PR 562 added
+    `Gas.pct_fitted` and `--no-pct` (issue 544). Its copy has the RTC4 and RTC5 drivers and no `hw/xy2.py`.
+    PR 556 has this board's driver, PR 510 has hold and resume, PR 508 has the commissioning lists, and PR 562
+    has this. S13 showed what joining two of them takes; F7 is the same work for this one.
 
 ## 5. What I did not check
 

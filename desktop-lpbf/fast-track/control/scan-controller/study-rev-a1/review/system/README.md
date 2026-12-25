@@ -65,6 +65,20 @@ Not in PR 505 or PR 508, in the passages I read (the board's passages of P-01, P
 README section 4; PR 508's README sections 5 and 6), nor in the helper's survey of PR 561, PR 562, PR 564 and
 PR 620: S2's default mask, S3, S5, S9, S12, S13 and the gate half of S7.
 
+**From the base branch and PR 562 (added 12:09 UTC).** The second helper's survey also covered PR 294's branch
+(issue 550's study in `control/custom-control/`, `budget-35k/`, `shop/`, `day0/`) and PR 562. I had read
+`budget-35k/` and `day0/` myself, but not the Dec 19 shop review or PR 562. Each line below I then read myself on
+the branch named.
+
+| My finding | What was already there | Where | What this review still adds |
+|---|---|---|---|
+| S1 | The beat's source was planned and priced on Dec 17 as addition A14 of issue 550's study: "a Pi output through a USB GPIO adapter", $5 to $20 (its estimate), due "before first light" on this path. The same README lists A14 a second time under "After first coupons". No budget, shop or wiring row followed. PR 649's bring-up kit has a bench source: a second Pico running `host_beat.py` | `control/custom-control/README.md` lines 264, 282 and 287 and `additions.csv` line 15 (PR 294's branch); `bring-up/pico/host_beat.py` (PR 649) | The bench source runs by itself, so it must never become the machine's source (S1 below; F17) |
+| S4 | The same study's permit board: "A front-panel button resets it, and only once every permit is true again" | `control/custom-control/gate-permit-board.md` lines 20-21 | as in the first table |
+| S8 | **PR 562 (issue 544) found it and wrote the fix on Dec 17-18:** `Gas.pct_fitted` and `--no-pct` in its copy of `ftctl`, because "FT-1 as bought could not have started a build" | `build-modules/README.md` lines 505-508 on `claude/build-modules-20261217` | That its copy has the RTC drivers and not this board's (`hw/xy2.py` is only on PR 556), so the fix is on a third copy of the supervisor: S13's problem again |
+| Item 1's "nothing at the other end", and the purchases in item 7 | **The Dec 19 shop review** found the board's three mating plugs "missing from every list", and the lead to the laser, the laser's M12 mates and a USB to RS-232 set as well. It put them on the Jan 4 change list, the lead and the mates to be added once the laser's rear panel is photographed. It added a reverse diode across each ±15 V supply, and left the earth bond of the ±15 V midpoint for PR 506 to decide | `shop/rubber-duck-dec18.md` section 8; `shop/jan4-changes/power.csv`; `shop/out/questions-dec19.md`, question 6 | The beat's source and the RESET button, which are on neither list; the level of the MODULATION input, which question 6 does not ask the maker (S6); the supplies' ripple (S9) |
+| B1 and PR 508's lists | The same review's table of what must be true before firing above low power: "`dump_circle_layer` chains about 32 loops into one gate of about 1 s" against PR 505's 50 ms rule, and two power ladders on different PRs | `shop/rubber-duck-dec18.md` section 6, rows 10 and 11 | That this controller refuses the lists (run), and what one loop takes |
+| The schedule (new to this review) | "Only A30 can drive the head: no RTC4 or PC was bought." The head's return window closes Jan 21-25, the laser's Jan 27-30, and the board's bench gate is Jan 12. The order of five boards placed Dec 18 was "cancelled and refunded Dec 21", with "about 7-10 working days after the new order" | `shop/rubber-duck-dec18.md` section 8; `budget-35k/README.md`, row A30 (Dec 23) | What it means for the reorder decision ([item 7](7-changes.md), section 8) |
+
 ## Findings so far
 
 S1 to S3, S5 and S7 to S13 need no change to the board. S4 and S6 can be closed without one, but each has a small
@@ -86,6 +100,15 @@ the software are in [item 5](5-software.md) section 4.
   "no program toggles a pin either" as mine (corrected 11:39 UTC). What I add: a week later none of the three
   branches has moved, the Pi has no pin for it, and the beat has to stop when the supervisor's loop does (the
   fix below).
+- **What was planned, and a bench source that must stay on the bench (added 12:09 UTC).** Issue 550's study
+  planned the source on Dec 17: addition A14, "a Pi output through a USB GPIO adapter", $5 to $20 (its estimate),
+  due before first light on this path (`control/custom-control/README.md` line 264, PR 294's branch). It never
+  became a row in the budget, the shop lists or the wiring. On the bench there is a source: PR 649's bring-up kit
+  uses a second Pico running `host_beat.py`, which sends 20 Hz for as long as it has power. That is right for
+  proving the circuit. In the machine it would make P2 true with no control program running at all, and my own
+  purchase row said "a spare Pico would do" without saying so. The machine's beat has to be made edge by edge by
+  the control program (F3). F17 has the program check for it: at `connect()`, before the program's first beat,
+  the board must report the host beat absent.
 - **How I checked (verified):** PR 506's `wiring/make_wiring.py` line 459 and `wiring/out/wire-list.csv` row 851-1;
   a search for the adapter in `budget-35k/`, `bom-full/`, `parts.csv`, `control/xy2-100/bom.csv` and
   `wiring/out/bom-rows.csv` on the four branches (no hit); PR 556's `ftctl/hw/xy2.py` lines 932-946 (`_beat` calls
@@ -290,6 +313,11 @@ the software are in [item 5](5-software.md) section 4.
 - **What the assumptions audit already says (added 11:49 UTC):** PR 561's rows CTL-03 and CTL-04 (Dec 18) mark the
   gate figures as taken from the 24-pin guide with "the 2015 EOS unit's connector and a YLR-SM sheet not read",
   and say "whether this unit has an analog input at all is unknown".
+- **What the shop review already asks (added 12:09 UTC):** its question 6 to the laser's maker asks for "the
+  pin-outs of ANALOG CONTROL (DA-15), INTERLOCK and RESET (M12) and the RS-232 port", because the board's gate
+  and 0-10 V "are wired to these", and its Jan 4 change list holds the lead to the laser until the rear panel is
+  photographed (`shop/out/questions-dec19.md`; `shop/jan4-changes/power.csv`, row L7). Neither asks what level
+  or load the MODULATION input takes, which is what this finding turns on.
 - **What I add:** that guide is not the EOS variant's. It is IPG's generic YLR-series guide (April 2015, Rev. B):
   its interface is a 24-pin Harting connector, and its text has no BNC, no 15-pin connector and no M12. Only the
   reseller's file name says "eos". The lab's laser has a BNC, a DA-15 and M12 interlock and reset connectors, and no
@@ -350,6 +378,15 @@ sheet is unchanged, and the request it goes with has not been sent.
   question LSO-L4). I read that at 11:30 UTC, after finding it again from the board's side and writing it up as
   mine. What I add is the run below and the date: on Dec 25 the budget row still defers the sensor, and neither
   supervisor has a way to run without it.
+- **Corrected 12:09 UTC: a third copy of the supervisor has one.** PR 562 (issue 544, head Dec 18) added
+  `Gas.pct_fitted` and `--no-pct` to its copy of `ftctl`, for this reason: "`ftctl` needed it in four places …
+  So FT-1 as bought could not have started a build" (`build-modules/README.md` lines 505-508). I had not read
+  PR 562; the second helper's survey found it and I checked it on the branch. That copy has the RTC4 and RTC5
+  drivers and no `hw/xy2.py`, and the flag is on none of PR 556, PR 510, PR 505 or the base branch
+  (`git grep pct_fitted`, 0 hits on each). So the fix for S8 is written; what is missing is one supervisor that
+  has it together with this board's driver (S13). With that path the sample valve opens 103 s into the purge, so
+  IN2 is true early and P1 then rests on the analyzer's relay alone while the cell is over its range. What that
+  relay does over range is one more thing for the analyzer's arrival sheet (A5).
 - **Why it is this board's business:** IN2 senses the coil of the trace analyzer's sample valve, and permit P1
   needs it. The supervisor opens that valve only once the percent sensor reads under 1.5 % O2, so the cell never
   sits in air.

@@ -66,6 +66,12 @@ box:
    and `FL_VALVE_OPEN`; verified in `ftctl/hw/xy2.py`, PR 556). At `connect()` the supervisor has just shut the
    sample valve, so "valve open" from the board means the plug is in, an input is shorted or J4 is miswired:
    refuse to go on, unless the run declares the plug. Goes to PR 556 (F16 in [item 7](7-changes.md)).
+6. **A beat source made to run by itself (should-fix; a label and a program check; added 12:09 UTC).** PR 649's
+   bring-up kit has a second Pico that sends the host beat for as long as it has power (`host_beat.py`: "Run this
+   on a SECOND Pico"). It is the right tool on the bench and for the head's first test. Wired into the machine,
+   because the real adapter is not bought yet (S1), it makes P2 true with no control program running, and nothing
+   would show it: the HOST LED is lit either way. Label it "BENCH BEAT, never in the machine" (A9), and have the
+   program refuse at `connect()` if the board already reports a beat before the program has sent one (F17).
 
 ## 3. Test
 
