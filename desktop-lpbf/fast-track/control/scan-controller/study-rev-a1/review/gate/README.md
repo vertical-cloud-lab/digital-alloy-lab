@@ -399,22 +399,27 @@ Single faults that are dangerous alone: 26 in round 3, 42 in rev A (model). By w
 | RESET not needed | Nine faults around U53 and U54, and a RESET edge that arrives on its own (below) | U53 makes BTN, NDWELL and NFAULT for both channels |
 
 - **The Pico, pins 10-11 bridged (XY_STATUS onto GATE_REQ).** Simulated in `pairs.py`. Round 3's run holds the status
-  line high, where the bridge looks harmless. With it toggling, as with a head connected, the Pico pad has to hold
-  the request low against the status driver. What matters is the level it reaches (calculated for a 50 Ω driver; a
-  valid low is 0.8 V or less):
+  line high, where the bridge looks harmless. With it toggling, as with a head connected, the Pico pad fights the
+  status driver both ways: holding the request low against a high, and high against a low. What matters is the
+  level it reaches (calculated for a 50 Ω driver; a valid low is 0.8 V or less and a valid high 2.0 V or more):
 
-  | Pico pad | Request level when it should be low | In the deck, whose gates switch at 1.5 V |
-  |---|---:|---|
-  | 4 mA setting, data sheet limit (125 Ω) | 2.4 V | the gate follows the status line with no request, and T_max never trips because the request is chopped (a, c, e) |
-  | 4 mA setting, typical (30 Ω) | 1.2 V | hidden |
-  | 12 mA setting, data sheet limit (42 Ω) | 1.5 V | gate on with no request (a) |
-  | 12 mA setting, typical (16 Ω) | 0.8 V | hidden |
+  | Pico pad (low / high side) | Request when it should be low | Request when it should be high | In the deck, whose gates switch at 1.5 V |
+  |---|---:|---:|---|
+  | 4 mA setting, data sheet limit (125 / 155 Ω) | 2.4 V | 0.8 V | the gate follows the status line with no request, and T_max never trips because the request is chopped (a, c, e) |
+  | 4 mA setting, typical (30 / 45 Ω) | 1.2 V | 1.7 V | hidden |
+  | 12 mA setting, data sheet limit (42 / 57 Ω) | 1.5 V | 1.5 V | on the threshold: below |
+  | 12 mA setting, typical (16 / 22 Ω) | 0.8 V | 2.3 V | hidden |
 
-  So the proposed 12 mA setting helps and does not cure it: only its typical case reaches a valid low, with no
-  margin (0.80 V), and against a 25 Ω driver it reaches 1.3 V. In the third row the level sits on the deck's
-  threshold. The simulated on-time there is not reliable: it changes with the solver's steps (0.03 of the requested
-  gate in one run, 0.24 in another), and the timer model still loses state with 1 ns steps. A separate,
-  non-adjacent request pin per channel covers this and pins 11-12: one bridge then reaches one channel only.
+  So the proposed 12 mA setting helps and does not cure it: only its typical case has two valid levels, the low
+  with no margin (0.80 V), and against a 25 Ω driver that low is 1.3 V. In the third row both levels sit on the
+  deck's threshold, and the run there is not reliable: the on-time changes with the solver's steps (0.03 of the
+  requested gate in one run, 0.24 in another), and the timer model still loses state with 1 ns steps. With the
+  deck's thresholds moved off the level ([`pico_corner.py`](pico_corner.py),
+  [`out/pico_corner.json`](out/pico_corner.json); state check on, no flag) both sides are bad. Inputs that switch
+  at 0.81 V give the gate with no request whenever the status line is high (a). Inputs that switch at 1.99 V give
+  no gate without a request, but a real request is chopped, so T_max never trips (c, e) and about half of the
+  requested gate is delivered. Both thresholds are inside the data sheet's range. A separate, non-adjacent request
+  pin per channel covers this and pins 11-12: one bridge then reaches one channel only.
 - **T_max only limits a steady request.** The timer restarts on every rising edge, so a request that is chopped by a
   fault is never limited (seen in the pins 10-11 run).
 - **The RESET button.** One push-pull edge clocks both latches. A static leak on the RESET input did nothing unsafe
@@ -540,8 +545,9 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 - My own SPICE results under finding 7's check. `clamp.py` (69 runs), `stop.py` (12), `u27_bridge.py` (18) and
   `supply.py` (13,620) lose no state. The scripts that run round 3's deck were rerun with the check on
   (`GATE_CHECK=1`): `leaks.py`, `one_gate.py`, `check_fixes.py` and `r51.py` had no flag and wrote the same output.
-  `pairs.py` had one, in the Pico pins 10-11 corner described under question 2. A known case run through the same
-  path, in a worker process, was caught and corrected, so a clean rerun means what it says.
+  `pairs.py` had one, in the Pico pins 10-11 corner described under question 2, which `pico_corner.py` then
+  settles from both sides. A known case run through the same path, in a worker process, was caught and corrected,
+  so a clean rerun means what it says.
 
 ## What this review did not do
 
@@ -550,8 +556,8 @@ and knowing that they cover U50, U55 and U56 and nothing else.
   a scratch copy; none was edited, and its fault table is as it was.
 - Round 3's recheck of all decks (`out/numerics.json`) was made before the test for missed trigger edges was added.
   The ordered board's recheck has it.
-- Finding 7's check covers the fault simulation's part models. It does not make them right: U54 pins 1-2 and the
-  Pico pins 10-11 corner are cases where the timer model itself is the limit.
+- Finding 7's check covers the fault simulation's part models. It does not make them right: U54 pins 1-2 is a case
+  where the timer model itself is the limit.
 - The Edison answers in `../../edison/` were not read.
 - The 3.3 V side under brownout is reasoned, not simulated: the deck's logic models have fixed thresholds.
 - The PNP stage and the 22 kΩ / 220 kΩ values are not simulated in the gate deck.
@@ -581,6 +587,7 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | [`cutsets.py`](cutsets.py) | Logic model: every single fault and pair, five circuit variants (8 min) | [`out/cutsets.json`](out/cutsets.json) |
 | [`bridges.py`](bridges.py) | Bridges between the two channels, in the model | [`out/cross_channel_bridges.json`](out/cross_channel_bridges.json) |
 | [`pairs.py`](pairs.py) | Model against round 3's SPICE results; seven pairs; Pico pins 10-11 | [`out/pairs.json`](out/pairs.json) |
+| [`pico_corner.py`](pico_corner.py) | Pico pins 10-11 with the pad at its 12 mA limits, with the deck's thresholds on either side of the level (1 min) | [`out/pico_corner.json`](out/pico_corner.json) |
 | [`one_gate.py`](one_gate.py) | Round 3 and the one-gate circuit side by side in SPICE | [`out/one_gate.json`](out/one_gate.json) |
 | [`r51.py`](r51.py) | Open R51 or R52 against the Pico pad's state, and the fixes (15 min) | [`out/r51.json`](out/r51.json) |
 | [`leaks.py`](leaks.py) | Leaky inputs and timing nodes | [`out/leaks.json`](out/leaks.json) |
