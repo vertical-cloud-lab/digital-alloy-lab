@@ -314,3 +314,23 @@ def test_map_baseline_uses_the_priors_from_before_botorch_012():
     assert "GammaPrior(3.0, 6.0)" in src and "GammaPrior(2.0, 0.15)" in src and "GammaPrior(1.1, 0.05)" in src
     gp = SingleTaskGP(torch.rand(8, 3), torch.rand(8, 1))
     assert type(gp.covar_module.lengthscale_prior).__name__ == "LogNormalPrior"
+
+
+def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
+    """On the noiseless network both arms' final recommendations sit on the violating side of the
+    keyholing limit on average, and EIFN's scatter around it is about twice pKGFN's: the square
+    root of the ratio of their width and depth measurements (172 against 40)."""
+    from benchmarks.partial_kgfn.lpbf_problem import demo
+
+    def g(x):
+        X = torch.tensor(x).unsqueeze(0)
+        with torch.no_grad():
+            Y = PROB.evaluate_true(X)
+            return float(demo.keyhole_constraint(torch.stack([Y[:, 4], Y[:, 5]], dim=-1)))
+
+    gp = np.array([g(at_budget(r, 24)["x_refined"]) for r in runs464["pk"]])
+    ge = np.array([g(at_budget(r, 24)["x_refined"]) for r in runs464["sab"]])
+    n_pk = np.median([N_INIT + at_budget(r, 24)["n_eval"][2] for r in runs464["pk"]])
+    assert gp.mean() > 0 and ge.mean() > 0 and int((gp > 0).sum()) == 36 and int((ge > 0).sum()) == 27
+    ratio = ge.std(ddof=1) / gp.std(ddof=1)
+    assert abs(ratio - np.sqrt(n_pk / 40)) < 0.15
