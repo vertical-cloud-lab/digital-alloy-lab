@@ -212,7 +212,7 @@ Written out, with the loop each one closes.
 | Pair | What sets it | Expected | Rating it stands against |
 |---|---|---|---|
 | `GND` to `0V_F` | The same 0 V rail at the cabinet; drop in 2 m of 20 AWG at 0.16 A | About 10 mV (model) | EL357N, 3750 V |
-| `GND` to `GND_H` | R23 1 MΩ to the chassis, and the head's own 0 V through its receivers | Near 0 V if the head's 0 V is earthed anywhere. **About 17 V at 60 Hz** if it is earthed nowhere and the two Class II supplies leak 1 nF each (estimate) | PS1 (RLT), 1000 VDC; isolators 150 kV/µs |
+| `GND` to `GND_H` | R23 1 MΩ to the chassis, and the head's own 0 V through its receivers | Near 0 V if the head's 0 V is earthed anywhere. **About 17 V at 60 Hz** if it is earthed nowhere and the two Class II supplies leak 1 nF each (estimate) | PS1 (RLT), 1000 VDC for one minute |
 | `GND` to `GND_L` | Nothing on the board; the laser | Undefined with isolated laser inputs; the laser's chassis voltage otherwise | PS2 (EVISUN), 1500 VDC; the 0.95 mm gap |
 
 - No expected voltage is near a rating. The risk is not breakdown at DC or 60 Hz; it is the fast edge
