@@ -206,6 +206,10 @@ class Nak(Xy2Error):
         super().__init__(f"{where}: NAK {NAK_NAMES.get(code, code)}{extra}")
 
 
+class NoReply(Xy2Error):
+    """A request that got no reply in time, on every try. The link itself raised nothing."""
+
+
 def cobs_encode(data: bytes) -> bytes:
     out = bytearray([0])
     code_i, code = 0, 1
@@ -954,25 +958,25 @@ class Xy2Scan(ScanCard):
         self.last_records = b""
         self.last_run = None              # run_records of the last list loaded (the prediction)
         self.last_report = None
+        self.boot = None                  # open(): the fault the controller held from before, and whether it cleared
         self.retried = 0
         self._hb_stop = threading.Event()
         self._hb = None
 
     # ------------------------------------------------------------------ packets
-    def _send(self, ptype: int, payload: bytes = b"") -> Tuple[int, bytes]:
-        """One request, one reply; resent on a timeout or a damaged reply (every command here is safe to repeat,
-        and EXECUTE's repeat is checked below)."""
+    def _send(self, ptype: int, payload: bytes = b"", tries: Optional[int] = None) -> Tuple[int, bytes]:
+        """One request, one reply; resent on a timeout or a damaged reply. Every command is safe to repeat but
+        EXECUTE, which start() sends one try at a time (tries=1) and asks about before it sends another."""
         with self.lock:
-            last = None
-            for attempt in range(self.retries + 1):
+            n = self.retries + 1 if tries is None else tries
+            for _ in range(n):
                 self.seq = (self.seq + 1) & 0xFFFF
                 self.link.write(make_packet(ptype, self.seq, payload))
                 rep = self._recv(self.seq)
                 if rep is not None:
                     return rep
                 self.retried += 1
-                last = attempt
-            raise Xy2Error(f"no reply to 0x{ptype:02x} after {last + 1} tries")
+            raise NoReply(f"no reply to 0x{ptype:02x} after {n} tr" + ("y" if n == 1 else "ies"))
 
     def _recv(self, seq: int) -> Optional[Tuple[int, bytes]]:
         deadline = time.monotonic() + self.reply_timeout_s
@@ -1282,13 +1286,19 @@ class Xy2Scan(ScanCard):
             self.stop()                                            # CONFIG is refused while armed or busy
         self.configure()
         st = self.status()
-        self.boot_fault = st["fault"]                              # e.g. WATCHDOG_RESET from before: logged, cleared
+        self.boot_fault = st["fault"]                              # e.g. WATCHDOG_RESET from before this run
+        cleared = False
         if st["flags"] & FL_FAULT:
             try:
                 self.reset_fault()
+                cleared = True
             except Nak:
                 pass          # its cause remains (the permit latch is clear until the purge is done and RESET is
                 #               pressed): the supervisor's arming step clears it then (scanctl.before_emission)
+        # For the supervisor's log (scanctl.at_connect): cleared here, the fault would otherwise leave no trace
+        self.boot = dict(fault=FAULT_NAMES.get(st["fault"], str(st["fault"])) if st["fault"] else "",
+                         cause=[k for bit, k in PD_KEYS if st["permit_drop"] & bit] if st["fault"] == F_PERMIT else [],
+                         cleared=cleared)
         if self.correction is not None:
             self.load_correction(self.correction)
         # Park the beam (gate off) where every list starts and ends, so the first list's jump is the one predicted.
@@ -1318,6 +1328,14 @@ class Xy2Scan(ScanCard):
             e.refusal = "LIMIT"
             raise e
         lst = 2 if self.list_no == 1 else 1                        # the list not running: load while the other runs
+        # The controller's report names a list by its number and CRC, and layer_report() and start() take a report
+        # that names this list as proof that this load ran. It must not read so already: the same layer run before
+        # (by the last program run, or two loads back when the load between was refused at its start) would have a
+        # list that never started logged as run to its END. Then the other list number is used. That case is only
+        # met with nothing running: a running list is the other number, and the report is then that list's.
+        old = self.report()
+        if old["list"] == lst and old["list_crc"] == zlib.crc32(blob) and not st["flags"] & FL_BUSY:
+            lst = 3 - lst
         self.upload(lst, blob)
         self.list_no = lst
         self.last_records = blob
@@ -1334,18 +1352,46 @@ class Xy2Scan(ScanCard):
             raise Xy2Error(f"controller fault {FAULT_NAMES.get(st['fault'], st['fault'])}: reset_fault() first")
         if not st["flags"] & FL_ARMED:
             self.arm()
-        try:
-            self._req(EXECUTE, struct.pack("<B", self.list_no), "EXECUTE")
-        except Nak as e:                                           # a lost ACK, then the resend found it running
+        self._execute()
+
+    def _execute(self) -> None:
+        """EXECUTE for the list loaded last, sent so that the list can't run twice. EXECUTE is the one command that
+        is not safe to repeat: sent again after a lost ACK, it found a list shorter than the reply timeout already
+        ended and ran it a second time. So it goes out one try at a time, and when no answer comes the controller
+        is asked what became of it before another is sent."""
+        payload = struct.pack("<B", self.list_no)
+        crc = zlib.crc32(self.last_records)
+        for _ in range(self.retries + 1):
+            try:
+                rtype, rp = self._send(EXECUTE, payload, tries=1)
+            except NoReply:
+                st = self.status()
+                if st["flags"] & FL_BUSY and st["list"] == self.list_no:
+                    return                                         # the ACK was lost, the list is running
+                rep = self.report()
+                if rep["list"] == self.list_no and rep["list_crc"] == crc:
+                    return                                         # it ran and has ended (load_layer: the report
+                continue                                           # can't be an older run's). Else: never arrived
+            if rtype != R_NAK:
+                return
+            code, rule, index = NAK_FMT.unpack_from(rp + bytes(max(0, NAK_FMT.size - len(rp))))
             st = self.status()
-            if not (e.code == BUSY and st["flags"] & FL_BUSY and st["list"] == self.list_no):
-                raise
+            if code == BUSY and st["flags"] & FL_BUSY and st["list"] == self.list_no:
+                return
+            raise Nak(code, "EXECUTE", rule, index)
+        raise NoReply(f"no reply to EXECUTE after {self.retries + 1} tries, and the controller's state says it took "
+                      "none of them")
 
     def busy(self) -> bool:
         return bool(self.status()["flags"] & FL_BUSY)
 
     def stop(self) -> None:
         self._req(STOP, where="STOP")
+        self._refresh()
+
+    def stop_once(self) -> None:
+        """STOP, one try (scanctl.stop_list, the stop sequence's first step). No answer is a NoReply at once."""
+        self._send(STOP, b"", tries=1)
         self._refresh()
 
     def head_status(self) -> Dict[str, bool]:
@@ -1412,6 +1458,8 @@ class Xy2Scan(ScanCard):
         """The end-of-list report for the list loaded last (PROTOCOL.md §4.1), with the frames that were planned."""
         rep = self.report()
         planned = self.last_run["ticks"] if self.last_run else 0
+        # Mine: the report names the list loaded last. load_layer() saw to it that the report did not read so when
+        # the list was loaded, so it does only once the controller has taken an EXECUTE for this load.
         mine = rep["list"] == self.list_no and rep["list_crc"] == zlib.crc32(self.last_records)
         if not mine:                      # the controller's report is of another list: the one loaded last never ran
             return dict(end="NONE", fault="", cause=[], frames=0, planned=planned, gate_frames=0, gate_longest_s=0.0,

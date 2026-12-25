@@ -575,8 +575,8 @@ def test_s11_a_permit_lost_after_the_last_frame_is_not_the_layers(xyrig, kind, k
 
 
 @BOTH
-def test_s11_a_list_cut_one_frame_short_is_still_a_cut_layer(xyrig, kind):
-    """F20's other side: the same loss one frame before the END is the layer's own, and ends the build."""
+def test_s11_a_list_cut_a_tenth_of_a_second_short_is_still_a_cut_layer(xyrig, kind):
+    """F20's other side: the same loss 0.1 s before the list's END is the layer's own, and ends the build."""
     r = xyrig(kind)
     r.supervisor()
     planned = {}
@@ -1292,8 +1292,8 @@ def test_the_stop_sequence_stops_the_stages_before_it_talks_to_a_controller_agai
     r.sup.run([0])                                            # one good layer, then a fault in the next run's layer
     r.supervisor()
     for obj, name, tag in ((r.m.piston, "stop", "piston.stop"), (r.m.recoater, "stop", "recoater.stop"),
-                           (r.scan, "disarm", "scan disarm"), (r.scan, "stop", "scan.stop")):
-        spy(obj, name, tag)
+                           (r.scan, "disarm", "scan disarm"), (r.scan, "stop_once", "scan.stop")):
+        spy(obj, name, tag)                                   # the stop sequence's STOP is the driver's one-try one
     set_out = r.sup.set_out
 
     def out(name, on):
@@ -1513,3 +1513,233 @@ def test_firmware_older_than_the_driver_needs_is_refused_by_name(program, kind):
         with pytest.raises(xy2.Xy2Error) as e:
             Xy2Scan(cfg, program.timing(), link=old, heartbeat_hz=0, reply_timeout_s=0.02).open()
         assert "firmware is 2.0.2" in str(e.value) and "needs 2.0.3 or later" in str(e.value)
+
+
+# ------------------------------------------------------------------ what the second fresh review of these fixes found
+def test_connect_sends_emoff_before_the_scan_controller_is_opened(xyrig):
+    """connect() opened the scan controller before the laser. When the controller did not open (a dead port, an old
+    firmware, a host beat that is not this program's), the EMOFF that connect() sends was skipped, and safe_stop()'s
+    own EMOFF met a laser port that had never been opened: a run started after a crash ended "stopped" with emission
+    still enabled. The laser is opened, and EMOFF sent, first."""
+    r = xyrig("fake")
+    r.supervisor()
+    r.w.emission = True                                       # left enabled by a run that crashed
+    calls, opened = [], [False]
+    laser_open, laser_emission = r.m.laser.open, r.m.laser.emission
+
+    def open_():
+        calls.append("open")
+        opened[0] = True
+        laser_open()
+
+    def emission(on):
+        calls.append(("emission", on, opened[0]))
+        if not opened[0]:                                     # as hw/ipg.py: the port exists only after open()
+            raise AttributeError("'NoneType' object has no attribute 'reset_input_buffer'")
+        laser_emission(on)
+    r.m.laser.open, r.m.laser.emission = open_, emission
+    port = UsbPort(r.dev)
+    port.unplugged = True
+    r.scan.link = xy2.SerialLink("/dev/ttyACM0", serial_port=port)
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "RTC_ERROR" and "/dev/ttyACM0" in r.fault()["message"]
+    assert calls[:2] == ["open", ("emission", False, True)], calls
+    assert not r.w.emission
+
+
+@BOTH
+def test_a_list_that_never_started_is_not_given_the_last_runs_report(xyrig, kind):
+    """Two runs of the same single layer, which is how a bench test is repeated. In the second the O2 relay opens
+    between the list's load and its start, so the controller never runs it. The controller's report was still the
+    first run's, of a list with the same number and CRC, and the row of the list that never ran read END with every
+    frame. The driver now loads such a list under the other list number, so the old report can't be taken for it."""
+    r = xyrig(kind)
+    r.run([0])
+    assert r.summary["result"] == "complete", r.fault()
+    ran = len(r.dev.executed)
+    r.supervisor()
+    after_load(r, 0, lambda rig: rig.open_relay(5.0))
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "O2_HIGH", r.fault()
+    assert len(r.dev.executed) == ran                         # the controller ran nothing in the second run
+    row = r.log.layers[-1]
+    assert (row["complete"], row["scan_end"], row["scan_frames"]) == (0.0, 0.0, 0.0), row
+    assert row["scan_frames_planned"] > 0
+    assert "the controller's report: NONE, 0 of" in r.events("list", "REPORT")[-1]["text"]
+
+
+class DropExecuteAck:
+    """A link that loses the reply to the first EXECUTE. The time the driver then waits for it passes on the device."""
+
+    def __init__(self, dev, t, wait_s):
+        self.dev, self.t, self.wait_s, self.dropped = dev, t, wait_s, 0
+
+    def write(self, data):
+        ptype, _, _ = xy2.parse_packet(data[:-1])
+        self.dev.write(data)
+        if ptype == xy2.EXECUTE and not self.dropped:
+            self.dropped = 1
+            while self.dev.read(4096):                        # the ACK is lost
+                pass
+            self.t[0] += self.wait_s
+
+    def read(self, n):
+        return self.dev.read(n)
+
+    def close(self):
+        pass
+
+
+@BOTH
+@pytest.mark.parametrize("wait_s", [0.20, 0.26])
+def test_a_lost_execute_ack_does_not_run_a_short_list_twice(kind, wait_s):
+    """A list of 40 ms, and the ACK to its EXECUTE lost. The driver sent EXECUTE again when no answer came: 200 ms
+    later the list had ended, and the controller ran it a second time (a layer exposed twice and logged complete);
+    260 ms later the controller's host watchdog had tripped, the resend was refused, and a list that had run to its
+    END was reported as not started. EXECUTE now goes out once, and the controller is asked what became of it."""
+    prog = synthetic(1, size=2.0)
+    t = [0.0]
+    dev = (xy2core.CoreDevice if kind == "core" else FakeXy2Device)(clock=lambda: t[0])
+    dev.set_inputs(permit=True, valve_open=True, o2_ok=True, host_ok=True, safety_ok=True)
+    cfg = Config()
+    card = Xy2Scan(cfg, prog.timing(), link=DropExecuteAck(dev, t, wait_s), heartbeat_hz=0, reply_timeout_s=0.02)
+    card.open()
+    card.arm()
+    lt = card.load_layer(prog.layer(0), cfg.laser)
+    assert lt["t_list_xy2"] < 0.1
+    card.start()                                              # no error: the list did run
+    for _ in range(200):
+        t[0] += 0.005
+        if not card.busy():
+            break
+    rep = card.layer_report()
+    assert len(dev.executed) == 1
+    assert rep["end"] == "END" and rep["frames"] == rep["planned"] > 0
+
+
+@BOTH
+def test_an_execute_that_never_arrived_is_sent_again(kind):
+    """The other half: the EXECUTE packet itself is lost, so the controller has nothing running and no report of
+    this list. Then the driver does send it again, and the list runs once."""
+    prog = synthetic(1, size=2.0)
+    t = [0.0]
+    dev = (xy2core.CoreDevice if kind == "core" else FakeXy2Device)(clock=lambda: t[0])
+    dev.set_inputs(permit=True, valve_open=True, o2_ok=True, host_ok=True, safety_ok=True)
+    cfg = Config()
+
+    class DropExecute:
+        lost = 0
+
+        def write(self, data):
+            if xy2.parse_packet(data[:-1])[0] == xy2.EXECUTE and not self.lost:
+                self.lost = 1
+                return                                        # never reaches the controller
+            dev.write(data)
+
+        def read(self, n):
+            return dev.read(n)
+
+        def close(self):
+            pass
+    link = DropExecute()
+    card = Xy2Scan(cfg, prog.timing(), link=link, heartbeat_hz=0, reply_timeout_s=0.02)
+    card.open()
+    card.arm()
+    card.load_layer(prog.layer(0), cfg.laser)
+    card.start()
+    assert link.lost == 1 and card.busy() and len(dev.executed) == 1
+
+
+@BOTH
+def test_a_fault_cleared_at_connect_is_in_the_log(xyrig, kind):
+    """The first run ends on the head's status (HEAD_STATUS latched). The head is healthy again before the second
+    run, so the driver's open() clears the fault at connect, and nothing said it had been there. It is now logged."""
+    r = xyrig(kind)
+
+    def head_dies(rig):
+        rig.dev.set_inputs(head_raw=ALL_ONES)
+        rig.step()
+    r.in_layer(1, 0.3, head_dies)
+    r.run([0, 1])
+    assert r.fault()["code"] == "SCANNER_FAULT" and r.controller_fault() == "HEAD_STATUS"
+    r.dev.set_inputs(head_raw=HEALTHY)
+    r.step()
+    r.run([0])
+    assert r.summary["result"] == "complete", r.fault()
+    old = r.events("warning", "SCAN_OLD_FAULT")
+    assert len(old) == 1 and "fault HEAD_STATUS" in old[0]["text"] and "cleared at connect" in old[0]["text"]
+    assert old[0]["data"]["cleared"] is True
+
+
+@BOTH
+def test_a_fault_whose_cause_remains_at_connect_is_logged_and_left_for_arming(xyrig, kind):
+    """A run that ended on the board's permit leaves PERMIT latched, and before the purge its cause is still there.
+    The log says so at connect; the RESET prompt at arming then does not call it a loss "since the last layer"."""
+    r = xyrig(kind)
+    r.in_layer(1, 0.3, lambda rig: rig.open_relay(5.0))
+    r.run([0, 1])
+    assert r.fault()["code"] == "O2_HIGH" and r.controller_fault() == "PERMIT"
+    r.run([0])
+    assert r.summary["result"] == "complete", r.fault()
+    old = r.events("warning", "SCAN_OLD_FAULT")
+    assert len(old) == 1 and "fault PERMIT (the O2 analyzer's relay opened)" in old[0]["text"]
+    assert "stays latched" in old[0]["text"] and old[0]["data"]["cleared"] is False
+    asked = r.events("prompt", "scan_reset")
+    assert len(asked) == 1 and asked[0]["text"].startswith("arming: press PERMIT RESET")
+    assert "since the last layer" not in asked[0]["text"]
+
+
+class SilentLink:
+    """A controller that stops answering with its USB still up: writes go nowhere, reads return nothing."""
+
+    def __init__(self, dev):
+        self.dev, self.silent, self.sent = dev, False, []
+
+    def write(self, data):
+        if self.silent:
+            self.sent.append(xy2.parse_packet(data[:-1])[0])
+        else:
+            self.dev.write(data)
+
+    def read(self, n):
+        return b"" if self.silent else self.dev.read(n)
+
+    def close(self):
+        pass
+
+
+def test_the_stop_sequence_sends_stop_once_before_emoff_to_a_silent_controller(xyrig):
+    """The scan controller stops answering during a list. The stop sequence's first step sent STOP with all of the
+    driver's retries (1.0 s at the default reply timeout) before EMOFF and the stages. It now sends STOP once, goes
+    on, and sends it again only at the end, where the controller is disarmed."""
+    r = xyrig("fake")
+    r.supervisor()
+    link = SilentLink(r.dev)
+    r.scan.link = link
+    seen = {}
+    emission = r.m.laser.emission
+
+    def emoff(on):
+        if not on and link.silent:
+            seen.setdefault("stops before EMOFF", link.sent.count(xy2.STOP))
+        return emission(on)
+    r.m.laser.emission = emoff
+    r.in_layer(0, 0.2, lambda rig: setattr(link, "silent", True))
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "RTC_ERROR", r.fault()
+    assert seen["stops before EMOFF"] == 1, (seen, link.sent)
+    assert not r.w.emission
+
+
+def test_a_refusal_after_startup_does_not_say_nothing_was_purged(xyrig):
+    """check_program()'s refusals end "Nothing was purged, heated or marked", which is so where run() calls it, before
+    the purge. Called on a machine that startup() has purged and heated, the sentence is left out."""
+    r = xyrig("fake", flash=None)                              # a new board: no limits block
+    r.supervisor()
+    with pytest.raises(scanctl.Fault) as e:
+        scanctl.check_program(r.sup, [0])
+    assert "Nothing was purged" in e.value.message
+    r.sup.sm.state = scanctl.S.READY                           # as after startup()
+    with pytest.raises(scanctl.Fault) as e:
+        scanctl.check_program(r.sup, [0])
+    assert "no valid limits block" in e.value.message and "Nothing was purged" not in e.value.message

@@ -31,6 +31,7 @@ from typing import Iterable, Optional, Sequence
 
 from .faults import Code, Fault
 from .hw.interfaces import ScanCardError
+from .states import S
 
 RESET_TIMEOUT_S = 600.0                 # as the other operator prompts
 INPUT_TEXT = {"o2": "the O2 analyzer's relay is open (IN1; LED D60)", "valve": "the sample valve is shut (IN2; LED D60)",
@@ -120,6 +121,12 @@ def card_error(sup, err, t: float) -> Fault:
 HOST_BEAT_WAIT_S = 3.0                  # after connect(): the feeder's first feeds, the Pico's first edges, the board
 
 
+def _untouched(sup) -> str:
+    """The sentence a refusal before the purge ends on, and nothing where the run is past that point (build() called
+    on a machine that startup() has already purged and heated)."""
+    return ". Nothing was purged, heated or marked" if sup.sm.state == S.IDLE else ""
+
+
 def check_controller(sup, wait_s: float = HOST_BEAT_WAIT_S) -> None:
     """Before the purge, what the controller reports now that no purge will change. Both were named only at arm(),
     after the purge and the heating. No valid limits block in its flash: it will refuse to arm. No host beat on the
@@ -133,13 +140,13 @@ def check_controller(sup, wait_s: float = HOST_BEAT_WAIT_S) -> None:
     if c.get("limits_valid") is False:
         raise Fault(Code.RTC_ERROR, "the scan controller has no valid limits block in its flash, so it will refuse to "
                     "arm (NAK LIMITS): write one on the bench, with the board's SERVICE jumper fitted "
-                    "(xy2-100/README.md). Nothing was purged, heated or marked", sup.clock.now())
+                    "(xy2-100/README.md)" + _untouched(sup), sup.clock.now())
     if "host" in c["waiting"] and not sup.wait_until(lambda: "host" not in scan.controller()["waiting"], wait_s,
                                                      poll=0.1):
         raise Fault(Code.RTC_ERROR, f"the scan board reports no host beat on IN4 (LED D61) {wait_s:.0f} s after this "
                     "program connected, so its permit can't be set and a RESET press would not take: check the beat "
-                    "Pico, the wire from its pin to IN4, and the beat's settings (xy2-100/host-beat/README.md). "
-                    "Nothing was purged, heated or marked", sup.clock.now(), dict(waiting=["host"]))
+                    "Pico, the wire from its pin to IN4, and the beat's settings (xy2-100/host-beat/README.md)"
+                    + _untouched(sup), sup.clock.now(), dict(waiting=["host"]))
 
 
 def check_program(sup, layers: Iterable[int]) -> None:
@@ -164,7 +171,7 @@ def check_program(sup, layers: Iterable[int]) -> None:
     for k, why in bad[:20]:
         sup.log.control_record(k, "scan controller rules", text="would be refused: " + why)
     raise Fault(Code.FIELD_LIMIT, f"the scan controller would refuse {len(bad)} of {n} layers ({counts}); the first is "
-                f"layer {k0}: {why0}. Nothing was purged, heated or marked", sup.clock.now(),
+                f"layer {k0}: {why0}" + _untouched(sup), sup.clock.now(),
                 dict(refused=len(bad), layers=n, first=k0, rules=rules))
 
 
@@ -199,7 +206,7 @@ def _prompt(sup, kind: str, text: str, cond, timeout: float) -> bool:
     return sup.wait_until(cond, timeout, poll=0.5)
 
 
-def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
+def _ask_reset(sup, c: dict, where: str, timeout: float, at_arm: bool = False) -> None:
     """The board's permit latch sets only on a RESET press (SW2, or the button on J9) while its inputs hold. Wait
     for the inputs, ask for the press, wait for the PERMIT flag."""
     scan = sup.m.scan
@@ -212,7 +219,10 @@ def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
             code = Code.O2_TIMEOUT if "o2" in c["waiting"] else Code.RTC_ERROR
             raise Fault(code, f"{where}: the scan board's permit can't be set: {lacking}, for {timeout:.0f} s",
                         sup.clock.now(), dict(waiting=list(c["waiting"])))
-    why = f" The permit was lost since the last layer: {cause_text(c['cause'])}." if c.get("cause") else ""
+    # Between layers the prompt says what the permit was lost to. At arming a cause is the last run's (logged at
+    # connect as SCAN_OLD_FAULT): no layer of this run has been scanned
+    why = (f" The permit was lost since the last layer: {cause_text(c['cause'])}."
+           if c.get("cause") and not at_arm else "")
     # The button a person can reach is the station's (the board's own SW2 and its LED D62 are inside its box)
     if not _prompt(sup, "scan_reset", f"{where}: press PERMIT RESET at the station (on the bench: SW2 on the scan "
                    f"controller board).{why} Press it only when you know why the permit is off",
@@ -279,7 +289,7 @@ def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
         else:
             raise fault_from(c, f"{where}: the scan controller latched a fault in the pause", now(), sup)
     if not c["permit"]:
-        _ask_reset(sup, c, where, timeout)
+        _ask_reset(sup, c, where, timeout, at_arm)
         c = scan.controller()
     did = []
     if c["fault"]:
@@ -398,6 +408,30 @@ def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
 
 
 # ---------------------------------------------------------------------------------------------------- S5
+def at_connect(sup) -> None:
+    """connect(), after the driver's open(): the fault the controller held from before this run, in the log. open()
+    clears it where its cause is gone (it has to, to configure the controller and park the beam), and a HEAD_STATUS,
+    UNDERRUN, WATCHDOG_RESET or HW fault of the last run then left no trace anywhere. One whose cause is still there
+    (PERMIT before the purge, INTERLOCK) stays latched, and arming deals with it by name."""
+    boot = getattr(sup.m.scan, "boot", None)
+    if not boot or not boot.get("fault"):
+        return
+    then = ("Its cause is gone: cleared at connect" if boot.get("cleared") else
+            "Its cause is still there, so it stays latched: arming clears it, or names it with the laser still off")
+    sup.log.event("warning", "SCAN_OLD_FAULT", f"the scan controller held a fault from before this run: "
+                  f"{describe(boot)}. {then}", fault=boot["fault"], cause=list(boot.get("cause") or ()),
+                  cleared=bool(boot.get("cleared")))
+
+
+def stop_list(sup) -> None:
+    """safe_stop()'s first step: STOP to the scan card. To a controller with a driver that can, one try only: a
+    controller that has stopped answering would otherwise hold EMOFF, the stages and the heaters back for all of the
+    driver's retries (1.0 s by default). stand_down() sends STOP again at the end if a list still runs."""
+    scan = sup.m.scan
+    once = getattr(scan, "stop_once", None)
+    (once or scan.stop)()
+
+
 def stand_down(sup) -> None:
     """Disarm the controller: before finish() shuts the sample valve for the vent, and in safe_stop(). Disarmed, a
     permit that drops latches no fault, so the next run does not start on one (S5). Never raises: it runs in the
@@ -408,6 +442,8 @@ def stand_down(sup) -> None:
         if c is None:
             return
         head_frames(sup, c, "at the end of the run")
+        if c["busy"]:                    # safe_stop()'s one-try STOP was not answered, or not taken
+            scan.stop()
         scan.disarm()
     except Exception as e:               # noqa: BLE001  (safe_stop goes on whatever a dead link raises)
         sup.log.event("warning", "SCAN_DISARM", f"the scan controller was not disarmed: {e!r}")

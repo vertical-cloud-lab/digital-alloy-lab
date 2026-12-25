@@ -453,12 +453,17 @@ class Supervisor:
 
     # ------------------------------------------------------------------ start-up
     def connect(self) -> None:
+        # The laser first, and EMOFF before the scan controller is opened. A run started after a crash must not purge
+        # and heat with emission enabled, and must not end "stopped" with it enabled because the controller's port,
+        # its firmware version or its host beat ended the run at open(): safe_stop()'s own EMOFF can't reach a laser
+        # whose port was never opened.
+        self.m.laser.open()
+        self.m.laser.emission(False)
         self.m.scan.open()
         prov = getattr(self.m.scan, "provenance", None)
         if prov is not None:            # FW-13: the scan controller's firmware version, build id and limits hash
             self.log.attrs["scan_controller"] = json.dumps(prov(), default=str)
-        self.m.laser.open()
-        self.m.laser.emission(False)    # a run started after a crash must not purge and heat with emission enabled
+        scanctl.at_connect(self)        # the fault the controller held from before this run, in the log
         for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)
         self.log.event("info", "CONNECTED", "scan card, laser, I/O node")
@@ -911,7 +916,8 @@ class Supervisor:
         self.fault = fault
         self.log.event("fault", fault.code.value, fault.message, **fault.data)
         self.scanning = False
-        steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", lambda: self.m.laser.emission(False)),
+        steps = [("scan.stop", lambda: scanctl.stop_list(self)),
+                 ("laser.emission(False)", lambda: self.m.laser.emission(False)),
                  ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
                  ("vibrator off", lambda: self.set_out("VIBRATOR", False))]
         if self.cfg.gas.loop:
@@ -941,7 +947,8 @@ class Supervisor:
             self.row = None
         # The scan controller disarmed, after every step above: on a dead link each request to it waits out its
         # retries, and the stages, the heaters and the argon should not wait for that. scan.stop has ended the list
-        # and the gate; disarming only keeps a fault from latching for the next run.
+        # and the gate (if its one try got no answer, stand_down() sends STOP again first); disarming only keeps a
+        # fault from latching for the next run.
         scanctl.stand_down(self)
         if self.sm.state not in (S.SAFE_STOP, S.STOPPED):
             self.sm.go(S.SAFE_STOP, fault.code.value)

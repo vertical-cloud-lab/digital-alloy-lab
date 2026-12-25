@@ -94,8 +94,8 @@ class ScanCard(ABC):
 
     def layer_report(self) -> Optional[dict]:
         """What the controller says the last list did, or None if the card keeps no such report: end ("END", "STOP",
-        "FAULT" or "RUNNING"), fault and cause (as controller()), frames (sent) and planned, gate_frames,
-        gate_longest_s."""
+        "FAULT" or "RUNNING", or "NONE" with no frames if the list loaded last never ran), fault and cause (as
+        controller()), frames (sent) and planned, gate_frames, gate_longest_s."""
         return None
 
     def layer_check(self, layer) -> Optional[str]:

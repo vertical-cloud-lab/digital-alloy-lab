@@ -46,12 +46,16 @@ mid-vector.
 
   A packet with a bad CRC, a bad length or an unknown type is dropped and counted (`rx_errors` in STATUS). The host
   retries on timeout. Every request gets exactly one reply.
-- **Resends are safe.** The host resends a request whose reply doesn't come, with a new `seq`, so every command must
-  be safe to receive twice:
+- **Resends are safe, except EXECUTE's.** The host resends a request whose reply doesn't come, with a new `seq`, so
+  every command but one is safe to receive twice:
   - LIST_DATA rewrites the same records;
   - a repeated LIST_END or CORR_END, for a list or table already valid with the same count and CRC, gets ACK;
-  - a repeated EXECUTE gets NAK `BUSY`, and the host then checks STATUS for its list running;
-  - a repeated LIMITS_WRITE carries a stale `writes` count and gets NAK `BAD_ARG`; the host then reads the block back.
+  - a repeated LIMITS_WRITE carries a stale `writes` count and gets NAK `BAD_ARG`; the host then reads the block back;
+  - a repeated EXECUTE gets NAK `BUSY` while its list still runs, but once a short list has ended it runs the list
+    again. So the host sends EXECUTE one try at a time. When no reply comes it asks before it sends another: STATUS
+    (is its list running?), then REPORT (does the report name its list, by number and CRC?). Either one means the
+    first EXECUTE was taken. For that to hold, the host never loads a list under a number whose report already names
+    that list (the same layer run before): it loads it under the other number.
 - **Heartbeat:** any valid packet from the host resets the host watchdog (§5). The host sends STATUS at 20 Hz
   whenever the controller is armed, from a thread of its own. The board's own host permit (P2, IN4) is a separate
   wire, so it doesn't share this link's failure modes: a spare Pico on USB makes its edges at 50 Hz, on a lease
