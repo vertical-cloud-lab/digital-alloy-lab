@@ -166,11 +166,15 @@ def main():
     print("disarmed: shortest upset that reaches 1 V at the laser:", res["disarmed_shortest_upset_that_reaches_1V_ns"])
 
     # trains of upsets, armed: an EFT burst (IEC 61000-4-4: 75 pulses, at 5 kHz or 100 kHz) and a showering arc
-    # (estimate: upsets of 100 ns at 1 MHz or 200 ns at 2 MHz, 0.2 ms long). 375 ns per EFT pulse is the bound for a 4 kV pulse
-    # and a 1 kV/us optocoupler, worked out in barrier_cases.py and NOISE.md.
+    # (estimate: upsets of 100 ns at 1 MHz or 200 ns at 2 MHz, 0.2 ms long). Upset per EFT pulse: 375 ns is the
+    # hand figure for a 4 kV pulse and a 1 kV/us optocoupler (barrier_cases.py); with the lead's inductance in the
+    # model (barrier_spice.py) it is up to 0.6 us with the GND_L tie fitted and up to 2.3 us without it.
     trains = []
     for name, W, period, n in (("EFT burst, 5 kHz, 75 pulses", 375e-9, 200e-6, 75),
                                ("EFT burst, 100 kHz, 75 pulses", 375e-9, 10e-6, 75),
+                               ("EFT burst, 100 kHz, 75 pulses, 0.6 us each (tie fitted, lead ringing)", 600e-9, 10e-6, 75),
+                               ("EFT burst, 100 kHz, 75 pulses, 2.3 us each (no tie, lead ringing)", 2.3e-6, 10e-6, 75),
+                               ("EFT burst, 5 kHz, 75 pulses, 2.3 us each (no tie, lead ringing)", 2.3e-6, 200e-6, 75),
                                ("showering arc, 100 ns upsets at 1 MHz for 0.2 ms (estimate)", 100e-9, 1e-6, 200),
                                ("showering arc, 200 ns upsets at 2 MHz for 0.2 ms (estimate)", 200e-9, 0.5e-6, 400)):
         ups = [(T0 + k * period, W) for k in range(n)]
@@ -221,11 +225,19 @@ def plot(res):
         ax.loglog(x, y, "o-", color=col, lw=2, ms=6, label=lab)
     ax.axhline(20000, color="#dc3c3d", lw=1.5, ls="--")
     ax.text(11, 23000, "the laser's 20 µs response (data sheet)", color="#dc3c3d", fontsize=10, va="bottom")
-    ax.axvspan(100, 375, color="#f2a600", alpha=0.15, lw=0)
-    ax.text(194, 0.62, "one fast-transient pulse:\n0.1 to 0.4 µs (model,\nbarrier_cases.py)", color=INK2, fontsize=9, ha="center", va="bottom")
+    t_thr = LASER_TAU * np.log(11.2 / (11.2 - 5.0)) * 1e9      # continuous 11.2 V into a first-order input, 5 V threshold
+    ax.axhline(t_thr, color="#dc3c3d", lw=1.0, ls=":")
+    ax.text(11, t_thr * 1.12, f"{t_thr / 1000:.1f} µs of gate reaches the laser's 5 V threshold (estimate of its input)",
+            color=INK2, fontsize=9, va="bottom", ha="left")
+    ax.axvspan(100, 600, color="#f2a600", alpha=0.24, lw=0)
+    ax.axvspan(600, 2300, color="#f2a600", alpha=0.10, lw=0)
+    ax.text(245, 0.62, "one fast-transient\npulse, GND_L tie\nfitted: up to 0.6 µs", color=INK2, fontsize=9, ha="center",
+            va="bottom")
+    ax.text(1175, 0.62, "no tie: up to 2.3 µs\n(the lead rings;\nbarrier_spice.py)", color=INK2, fontsize=9, ha="center",
+            va="bottom")
     ax.set_xlabel("how long the transient holds the optocoupler outputs low, ns", fontsize=11, color=INK)
     ax.set_ylabel("time GATE_OUT spends above 6 V at the laser, ns", fontsize=11, color=INK)
-    ax.set_title("A fast transient's false gate is as long as the upset, and far shorter than the laser responds to",
+    ax.set_title("A false gate lasts as long as the upset: 2.3 µs at most for one standard pulse, against 20 µs",
                  fontsize=12, color=INK, loc="left")
     ax.set_ylim(0.5, 60000)
     ax.grid(True, which="major", color=GRID, lw=0.8)
@@ -234,7 +246,7 @@ def plot(res):
     for s in ("left", "bottom"):
         ax.spines[s].set_color(AXIS)
     ax.tick_params(colors=INK2, labelsize=10)
-    ax.legend(frameon=False, fontsize=10, loc="upper left", bbox_to_anchor=(0.0, 0.93))
+    ax.legend(frameon=False, fontsize=10, loc="lower right", bbox_to_anchor=(1.0, 0.10))
     fig.text(0.01, 0.01, "Simulated (ngspice, the Dec 17 gate deck's laser-side models). 0.5 ns = no output at all.",
              fontsize=8.5, color=INK2)
     fig.tight_layout(rect=(0, 0.03, 1, 1))

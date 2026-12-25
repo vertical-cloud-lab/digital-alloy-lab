@@ -24,10 +24,15 @@ maker's document, named where it is used. **Simulated**: ngspice or the Dec 17 t
   terminal plugs are the wrong height. The status cable doesn't fit its gland. The wiring plan and
   the box disagree about shields, and three of the box's six cables are in no wire list.
 - **Keep the air around the box at or below 35 °C** (30 °C with the W5500 fitted or the lid covered).
-- **No single transient can make a gate the laser responds to** (longest upset 0.4 µs against 20 µs,
-  model). One case is not excluded: megahertz ringing lasting longer than 20 µs across the laser
-  barrier, as an arcing contact on an unsuppressed coil can make. The three board changes and a
-  shield bonded at both ends are what keep it off the barrier.
+- **One standard fast-transient pulse cannot make a gate the laser responds to, but on the board as
+  ordered the margin is about two.** The gate can be wrong for up to 2.3 µs when `GND_L` has no tie,
+  against about 5.4 µs for the laser to respond (simulated, with estimates for the lead's damping
+  and the laser's input). With the tie and a rated optocoupler, a pulse of up to 4 kV causes no upset
+  at all (simulated). My first summary said 0.4 µs and "50 times shorter"; a second check with the
+  lead's inductance in the circuit corrected that.
+- **One case is not excluded:** megahertz ringing lasting many microseconds across the laser barrier,
+  as an arcing contact on an unsuppressed coil can make. The three board changes, a shield bonded at
+  both ends and a suppressor on every coil are what keep it off the barrier.
 
 ## 1. Is the setup still true?
 
@@ -83,8 +88,10 @@ Full report: [`thermal/THERMAL.md`](thermal/THERMAL.md). All simulated; second c
 Full report: [`noise/NOISE.md`](noise/NOISE.md).
 
 - **False gate:** the answer above. The laser-side stage has no memory, so a false gate lasts as long
-  as the upset (simulated). Round 3's second gate channel does not help against a transient across
-  this barrier: both optocouplers sit on it with the same polarity (simulated).
+  as the upset (simulated). How long that is depends on what crosses the barrier: up to 2.3 µs for
+  one standard pulse with no tie, 0.6 µs with the tie and the plain 6N137, nothing with the tie and
+  a 10 kV/µs part (simulated). Round 3's second gate channel does not help against a transient
+  across this barrier: both optocouplers sit on it with the same polarity (simulated).
 - **Static:** a discharge onto the laser lead's return can put 1.9 to 6.9 kV across a 0.95 mm gap
   with no tie, 0.25 kV with one (model). USB is the weakest port: expect a dropped link, not damage.
 - **Ground loops:** small. With R37 at 0 Ω, 85 % of the board's 0.1 to 0.16 A returns in the PE strap
@@ -128,7 +135,7 @@ repeated: IN4 taking 24 V, pin names on the silkscreen, and nets on MH1 and MH4.
 
 | Where | What goes wrong | How sure | Smallest fix |
 |---|---|---|---|
-| `GND_L`, at J3 | Nothing ties the laser island to the chassis. A fast step between the laser and the box lands across the gate optocouplers (24 to 89 % of it), and a static discharge onto the lead's return can flash over the 0.95 mm gap at PS2 | Missing tie: verified. Step fraction: model, and the 89 % matches the Dec 17 field solve's 91 %. Flashover: suspected | C78 4.7 nF 1 kV and R85 1 MΩ, `GND_L` to `CHASSIS`, within 10 mm of J3 pin 2 |
+| `GND_L`, at J3 | Nothing ties the laser island to the chassis. A fast step between the laser and the box lands across the gate optocouplers (24 to 89 % of it) and rings there, so one standard pulse can hold the gate wrong for up to 2.3 µs. A static discharge onto the lead's return can flash over the 0.95 mm gap at PS2 | Missing tie: verified. Step fraction: model and ngspice agree, and the 89 % matches the Dec 17 field solve's 91 %. Upset length: simulated, with the lead's damping an estimate. Flashover: suspected | C78 4.7 nF 1 kV and R85 1 MΩ, `GND_L` to `CHASSIS`, within 10 mm of J3 pin 2 |
 | U20, U21 | The plain 6N137 has no common-mode rating, so nothing bounds how small a step upsets the gate | Verified in Everlight's sheet. The replacement's 10 kV/µs is from Lite-On's sheet, tested with a 350 Ω pull-up; the board uses 1 kΩ | BOM line: 6N137S-TA1-L, LCSC C92651. Check JLCPCB's assembly library first |
 | `GATE_OUT`, at J3 | A single upset passes to the laser at full height (11 V for as long as it lasts). Round 3's R33 removes the 0.25 µs filter rev A had when disarmed | Simulated | C79, a 10 nF footprint across J3 pins 1 and 2, not fitted. It takes a 0.25 µs upset to 2.6 V and costs 0.8 µs of edge delay |
 
@@ -211,6 +218,7 @@ Each report has its own longer list.
 | 6N137 rating | Everlight's PDF, read twice | The distributor's record shows where "5 kV/µs" came from | yes |
 | Casting walls | Fit agent: sections of Hammond's solid, and the drawing's vectors | My own ray casts on the solid: 2.250 mm at six heights | yes |
 | RESET with the lid on | Fit agent: geometry | My read of the spec, the box's BOM and the wiring plan: no button anywhere | yes |
+| Longest upset from one standard pulse | Hand: the barrier voltage follows the pulse's shape, 0.33 to 0.37 µs | ngspice with the lead's inductance: up to 2.3 µs with no tie; none with the tie and a rated part | **no: corrected** |
 | Hot-plug energy | ngspice | An earlier hand figure of 52 % was wrong (wrong fuse rating); the data sheet gives 15 to 39 % | corrected |
 | A molded DB-25 cable driving "do not connect" pins | Suspected at first | `design.py`: the Z driver is not fitted, so the pins are open | retracted |
 

@@ -3,19 +3,26 @@
 Part of the [installed review](../README.md). Labels: **verified** (read in a board file or a maker's
 document, named each time), **simulated** (ngspice), **model** (a hand formula), **estimate**,
 **suspected** (reasoned, not shown). Scripts: [`false_gate.py`](false_gate.py),
-[`barrier_cases.py`](barrier_cases.py), [`hotplug.py`](hotplug.py); their numbers are in [`out/`](out/).
+[`barrier_cases.py`](barrier_cases.py), [`barrier_spice.py`](barrier_spice.py), [`hotplug.py`](hotplug.py);
+their numbers are in [`out/`](out/).
 Source documents are listed in [`../sources/FACTS.md`](../sources/FACTS.md).
 
 ## Short answer
 
-- **No single fast transient can make a gate the laser responds to.** The laser-side stage has no
-  memory, so a false gate lasts only as long as the optocoupler is upset: at most about 0.4 µs for a
-  standard fast-transient pulse of 2 to 4 kV (model), against the 20 µs "typical response time" of
-  IPG's modulation input (data sheet for the 200 W sister model). That is 50 times shorter.
-- **One case is not excluded: sustained ringing at 1 to 2 MHz across the laser barrier** for longer
-  than 20 µs, as an arcing contact on an unsuppressed coil can make. A train of 200 ns upsets at 2 MHz
-  reached 4.7 V behind a 20 µs input, against the 5 V the laser needs (simulated; the train itself is
-  an estimate). It needs the transient to cross the barrier, which three cheap things prevent.
+- **One standard fast-transient pulse cannot make a gate the laser responds to, but on the board as
+  ordered the margin is about two, not fifty.** The laser-side stage has no memory, so a false gate
+  lasts as long as the optocoupler is upset. My hand formula gave 0.4 µs. A circuit model with the
+  laser lead's inductance in it gives up to 2.3 µs when `GND_L` has no tie, because the lead rings
+  against the barrier (simulated, lightly damped lead; 0.4 µs if it is well damped). The laser needs
+  about 5.4 µs of continuous gate to reach its 5 V threshold, if IPG's "typical response time" of
+  20 µs is the rise time of a simple input filter (estimate; the figure is the 200 W sister model's).
+- **With the tie and a rated optocoupler there is no upset at all** from a standard pulse of up to
+  4 kV, in every wiring case modeled (simulated).
+- **One case is not excluded: sustained ringing at 1 to 2 MHz across the laser barrier** for many
+  microseconds, as an arcing contact on an unsuppressed coil can make. A train of 200 ns upsets at
+  2 MHz reached 4.7 V behind the laser's input filter, against the 5 V the laser needs (simulated;
+  the train itself is an estimate). It needs the transient to cross the barrier, which three cheap
+  things prevent.
 - **The three things:** a 4.7 nF 1 kV capacitor with 1 MΩ across it from `GND_L` to the chassis at J3;
   optocouplers with a guaranteed common-mode rating in place of the plain 6N137 (Lite-On 6N137S-TA1-L,
   10 kV/µs minimum, same footprint, 98,200 in stock at LCSC on Dec 25); and the laser lead's shield
@@ -88,6 +95,22 @@ barrier). Inputs: 23.8 pF across the barrier (Dec 17 SI), 100 pF/m from the lead
 shield and 50 pF across the laser's own isolation (both estimates), 1 µH/m and 2 Ω for the lead
 (estimates).
 
+**Checked with a circuit model (simulated, `barrier_spice.py`).** The same inputs as a lumped ngspice
+circuit, with the lead's inductance in every case. Per 100 V of step:
+
+| Case | Hand: settles at, slope | ngspice: settles at, peak, slope |
+|---|---|---|
+| Isolated, shield at the box, no tie | 24 V, 4.8 kV/µs | 24 V, 47 V, 2.8 kV/µs |
+| Isolated, shield at the box, tie | 1.0 V, 0.2 kV/µs | 1.0 V, 2.0 V, 0.08 kV/µs |
+| Isolated, shield at the laser only, no tie | 89 V, 17.7 kV/µs | 89 V, 103 V, 15.3 kV/µs |
+| Isolated, shield at the laser only, tie | 3.8 V, 0.75 kV/µs | 3.8 V, 6.0 V, 0.32 kV/µs |
+| Commons tied, no tie | 17.6 kV/µs at 28 MHz | 196 V peak, 17.0 kV/µs at 28 MHz |
+| Commons tied, tie | 1.25 kV/µs at 2.0 MHz | 183 V peak, 1.14 kV/µs at 2.0 MHz |
+
+The two agree on where the voltage settles and on the ringing frequencies. The hand slopes are upper
+bounds, as intended. What the hand figures miss is that the voltage overshoots to about twice its
+settled value and keeps ringing: section 2 shows what that does to the length of an upset.
+
 So with no tie and a shield bonded only at the laser, **a 100 V step is already past every 6N137
 grade, the 10 kV/µs parts included.** With the tie and the shield bonded at the box, a full 2 kV step
 gives 4 kV/µs; with the tie but the shield open at the box, 15 to 25 kV/µs. A 2 kV step straight
@@ -134,36 +157,75 @@ gate deck's models of U27 (UCC27517), Q2 and the laser input, read from `sim/spi
   also means "go"). Round 3's second channel is a real gain against a stuck part and a solder fault,
   which is what it was built for. It is not a second barrier against noise.
 
-### How long can one upset last? (model)
+### How long can one upset last?
 
 An optocoupler's output is wrong while the slope across it is above its limit, plus its recovery
-(75 ns at 25 °C, 100 ns over temperature, data sheets). For the standard fast-transient pulse (5 ns
-rise, 50 ns wide, IEC 61000-4-4) placed fully across the barrier:
+(75 ns at 25 °C, 100 ns over temperature, data sheets).
+
+**First way, by hand (model).** The standard fast-transient pulse (5 ns rise, 50 ns wide,
+IEC 61000-4-4) placed fully across the barrier, keeping its shape:
 
 | Pulse | 1 kV/µs part (plain 6N137, other makers) | 10 kV/µs part (Lite-On 6N137-L, EL2611) | With the tie (0.5 % crosses) |
 |---|---|---|---|
 | 2 kV (industrial level, power ports) | 0.33 µs | 0.18 µs | none for a 5 kV/µs or 10 kV/µs part |
 | 4 kV (severe level) | 0.37 µs | 0.22 µs | none for a 5 kV/µs or 10 kV/µs part |
 
-These are 54 to 112 times shorter than 20 µs. Weak points of this bound: it assumes the part recovers
-as fast as its propagation delay after being overdriven by a kilovolt, which no data sheet states
-(Avago's note AN 1043 draws the output disturbed "for the length of the transient"); and the laser's
-20 µs is a "typical response time" for a sister model, with no minimum pulse width given. Both go on
-the bench list.
+**Second way, as a circuit (simulated, `barrier_spice.py`).** The same pulse from the standard
+generator's 50 Ω, driven between the laser's chassis and the box, with the lead's inductance and
+capacitance in the path. The table gives the last moment the slope across the barrier is still above
+the part's limit, plus 0.1 µs to recover, for a 2 kV and a 4 kV pulse:
+
+| Wiring | Tie | 1 kV/µs part | 10 kV/µs part |
+|---|---|---|---|
+| Isolated laser inputs, shield bonded at the box | no | 1.1 / 1.3 µs | 0.6 / 0.7 µs |
+| Isolated laser inputs, shield bonded at the box | yes | 0.2 / 0.4 µs | none |
+| Isolated laser inputs, shield at the laser only or none | no | 1.9 / **2.3 µs** | 0.8 / 1.1 µs |
+| Isolated laser inputs, shield at the laser only or none | yes | 0.2 / 0.2 µs | none |
+| Laser commons on its chassis, no shield bonded at both ends | no | 0.4 / 0.5 µs | 0.3 / 0.3 µs |
+| Laser commons on its chassis, no shield bonded at both ends | yes | 0.4 / 0.6 µs | none |
+
+- **The hand figure was too short for the board without a tie.** The lead's inductance rings against
+  the barrier's 24 pF and the lead's own capacitance at about 20 MHz, and with only 2 Ω of damping
+  (my estimate) the ringing keeps the slope above 1 kV/µs for 2 µs. With 10 Ω in the lead it is
+  0.9 µs, and with 50 Ω 0.3 µs. A PVC-insulated lead loses enough in its insulation to sit nearer
+  the 10 Ω figure (estimate); a low-loss one is the 2 Ω case.
+- **With the tie, a 10 kV/µs part is never taken past its rating** by a pulse of up to 4 kV, whatever
+  the wiring and whatever the damping. That is the case for fitting both.
+- **What the laser needs.** If the 20 µs "typical response time" is the 10 to 90 % rise of a simple
+  filter in front of a 5 V threshold (my estimate of its form; `false_gate.py` uses the same), a
+  continuous 11 V gate takes 5.4 µs to register. So the board as ordered has a margin of about two
+  against one standard pulse, and the board with the tie and a rated part is never upset by one.
+- **A bound, not an expectation:** a 2 kV step with no source resistance at all, and 2 Ω in the lead,
+  keeps the slope above 1 kV/µs for up to 7.9 µs with no tie, and above 10 kV/µs for up to 1.2 µs with
+  one. No real source is that stiff; the standard generator has 50 Ω and a discharge from a person
+  330 Ω. With the tie the ringing is at 2 MHz, where an optocoupler recovers within each cycle, so
+  the gate would chatter at about half duty, not hold.
+
+Weak points of all of this: it assumes the part recovers as fast as its propagation delay after
+being overdriven by a kilovolt, which no data sheet states (Avago's note AN 1043 draws the output
+disturbed "for the length of the transient"); Everlight gives the plain 6N137 no rating, so its real
+limit may be under 1 kV/µs; the lead's damping is an estimate; and the laser's 20 µs is a "typical
+response time" for a sister model, with no minimum pulse width given. All four go on the bench list.
 
 ### Pulse trains (simulated; the trains are estimates)
 
 | Train, armed, gate off | Duty | Peak after a 20 µs input | With 22 nF across `GATE_OUT` |
 |---|---|---|---|
-| IEC burst, 75 pulses at 5 kHz, 375 ns each | 0.2 % | 0.46 V | 0.32 V |
-| IEC burst, 75 pulses at 100 kHz, 375 ns each | 3.8 % | 0.69 V | 0.54 V |
+| IEC burst, 75 pulses at 5 kHz, 375 ns each (hand figure) | 0.2 % | 0.46 V | 0.32 V |
+| IEC burst, 75 pulses at 100 kHz, 375 ns each (hand figure) | 3.8 % | 0.69 V | 0.54 V |
+| IEC burst at 100 kHz, 0.6 µs each (tie fitted, plain 6N137) | 6 % | 1.08 V | 0.84 V |
+| IEC burst at 5 kHz, 2.3 µs each (no tie, ringing lead) | 1.2 % | 2.50 V | 1.82 V |
+| IEC burst at 100 kHz, 2.3 µs each (no tie, ringing lead) | 23 % | **3.75 V** | 3.10 V |
 | Arcing contact, 100 ns upsets at 1 MHz | 10 % | 1.27 V | 1.28 V |
 | Arcing contact, 200 ns upsets at 2 MHz | 40 % | **4.74 V** | 4.72 V |
 
 Second check by hand (`barrier_cases.py`): mean gate = 12 V × duty × 0.93, which gives 0.4 V at
 100 kHz and 4.5 V at 40 % duty. The laser needs 5 V to read "on" (IPG guide: 5 to 24 V).
 
-**What this means.** The IEC bursts are harmless. A showering arc is the case to respect: when a
+**What this means.** With the tie fitted the IEC bursts are harmless, and with a rated part as well
+there is nothing to add up. On the board as ordered, a 100 kHz burst whose every pulse rings the
+lead for 2.3 µs comes to 3.75 V of the 5 V the laser needs: under, with a third to spare, in a model
+whose damping is my estimate. A showering arc is the other case to respect: when a
 contact opens an inductive load with no suppressor, the gap breaks down again and again at up to
 megahertz rates for a millisecond or more (IEC 61000-4-4 annex A; a measurement paper in
 FACTS.md §17). Whether its edges reach this barrier at more than the optocoupler's limit depends on
@@ -180,9 +242,11 @@ long train: it only averages it.
 | 22 nF | 1.3 V | 1.65 / 1.38 µs |
 | 47 nF | 0.6 V | 3.47 / 2.88 µs |
 
-10 nF is the useful value: it takes a single upset under any threshold and costs 0.8 µs, about 4 % of
-the laser's own response. It belongs on the board as an unpopulated footprint, because the right
-value depends on the laser's real input, and it can also sit at the laser end of the lead.
+10 nF is the useful value against sub-microsecond upsets: it takes a 0.25 µs upset under any
+threshold and costs 0.8 µs, about 4 % of the laser's own response. It does little against a 2 µs
+upset (the tie and the rated part are what remove those); 47 nF would cover one at the price of
+3 µs on every edge, which is a timing decision for whoever owns the gate path. So it belongs on the
+board as an unpopulated footprint, and it can also sit at the laser end of the lead.
 
 ## 3. Static discharge, connector by connector
 
