@@ -1,6 +1,6 @@
 # Round 5, review 1 of 2: the round 4 board and its order files
 
-**Answer (17:00 UTC, Dec 25 2026).** I found no reason for the round 4 board to come back unusable, and no reason
+**Answer (16:57 UTC, Dec 25 2026).** I found no reason for the round 4 board to come back unusable, and no reason
 for the assembler to stop it. There is no must-fix and no should-fix finding on the board or in the order files.
 Every finding below is "later" by `ROUNDS.md`'s definitions, and all but three small ones were already known to an
 earlier review.
@@ -33,7 +33,7 @@ the mask openings).*
 | `round4/order/jlc/scan-controller-cpl.csv` | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` | no |
 | `round4/order/ORDER-FORM.md` | `198fcb9537b16730f424e74c4907b29f52227ec4017e87ba68113b2ccd69925c` | six times, after round 4's adversarial passes 2 to 7 (commits of 15:14, 15:44, 16:04, 16:18, 16:36 and 16:52 UTC). The fourth took in two points of my cold list (C-1's shell overhang and C-4). I read the whole form after the fifth, and the sixth's diff (a note on reading the stock) |
 
-`sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 16:55 UTC.
+`sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 16:54 UTC.
 
 ## Findings
 
@@ -72,7 +72,8 @@ Details, pages and numbers for C-1 to C-12 are in [`COLD-FINDINGS.md`](COLD-FIND
    and 0.04 mm, the new parts' library origins) (measured). Also C1's "+", and decline any offer to turn D5, D6 or
    D9, as the form says. U22 and U30 will show 0.72 and 0.18 mm off KiCad's origin: that is right, JLCPCB's
    library origins differ and the leads land on the pads.
-3. **Bring-up list:** add C-9's line for U30.
+3. **Bring-up list:** add C-9's line for U30, and have five 22 µF tantalum capacitors (case A, 6.3 V or more) on
+   the bench before the boards arrive, so that a ringing U30 costs minutes and not a wait for parts.
 4. **Box drawing:** C-1 and C-2's numbers.
 5. **Schematic source, when next opened:** N-1 and the "1.5 kVDC" notes (C-6).
 
