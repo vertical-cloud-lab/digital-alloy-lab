@@ -1,0 +1,248 @@
+{
+ "before": {
+  "gate": "failed",
+  "xy": {
+   "C4": [
+    22.6,
+    24.3,
+    180.0
+   ],
+   "C5": [
+    26.85,
+    28.55,
+    -90.0
+   ],
+   "TP2": [
+    23.6,
+    27.3,
+    0.0
+   ],
+   "TP3": [
+    157.35,
+    43.095,
+    0.0
+   ],
+   "D3": [
+    160.79,
+    44.19,
+    -90.0
+   ],
+   "C10": [
+    163.54,
+    43.44,
+    -90.0
+   ],
+   "R16": [
+    83.362,
+    14.95,
+    -90.0
+   ],
+   "R17": [
+    79.362,
+    21.49,
+    0.0
+   ],
+   "C30": [
+    33.865,
+    66.775,
+    180.0
+   ],
+   "C18": [
+    59.5,
+    46.73,
+    180.0
+   ]
+  },
+  "counts": {
+   "PASS": 173,
+   "FAIL": 44,
+   "INFO": 65,
+   "SKIP": 10
+  },
+  "unstable": [
+   "D20",
+   "D21",
+   "D22",
+   "D23",
+   "D24",
+   "D25",
+   "R20",
+   "R21",
+   "R22",
+   "TP31"
+  ]
+ },
+ "after": {
+  "gate": "passed",
+  "xy": {
+   "C4": [
+    162.15,
+    44.095,
+    -90.0
+   ],
+   "C5": [
+    159.4,
+    44.095,
+    -90.0
+   ],
+   "TP2": [
+    156.4,
+    45.595,
+    0.0
+   ],
+   "TP3": [
+    142.85,
+    29.095,
+    0.0
+   ],
+   "D3": [
+    138.54,
+    28.94,
+    180.0
+   ],
+   "C10": [
+    153.54,
+    45.94,
+    -90.0
+   ],
+   "R16": [
+    115.82,
+    2.5,
+    0.0
+   ],
+   "R17": [
+    100.388,
+    38.2,
+    0.0
+   ],
+   "C30": [
+    42.115,
+    77.275,
+    180.0
+   ],
+   "C18": [
+    60.25,
+    43.98,
+    90.0
+   ]
+  },
+  "counts": {
+   "PASS": 185,
+   "FAIL": 32,
+   "INFO": 65,
+   "SKIP": 10
+  },
+  "far": "PLACED FAR FROM THEIR ANCHOR: JP1 (next to A1: no room within 10 mm, searched 25 mm); D3 (next to A1: no room within 10 mm, searched 25 mm); C10 (next to A1: no room within 10 mm, searched 25 mm); C12 (next to L1: no room within 10 mm, searched 25 mm); R54 (next to A1: no room within 10 mm, searched 25 mm)",
+  "unstable": []
+ },
+ "changed": [
+  {
+   "id": "C44@OPA_FB~U26.2",
+   "level": "later",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 1.96,
+   "ratio_after": 0.9,
+   "text": "C44.2 to U26.2: 3.6 mm apart, 4.5 mm of copper"
+  },
+  {
+   "id": "R1-sense",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 8.72,
+   "ratio_after": 0.41,
+   "text": "R1.1 to C4.1: 6.1 mm apart, 7.7 mm of copper"
+  },
+  {
+   "id": "R16@AUX1_RAW~A1.20",
+   "level": "later",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 2.61,
+   "ratio_after": 0.1,
+   "text": "R16.1 to A1.20: 1.2 mm apart, 1.5 mm of copper"
+  },
+  {
+   "id": "R17@GATE_FINAL~U57.4",
+   "level": "later",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 2.06,
+   "ratio_after": 0.13,
+   "text": "R17.1 to U57.4: 1.6 mm apart, 1.9 mm of copper"
+  },
+  {
+   "id": "R27@OPA_FB~U26.2",
+   "level": "later",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 1.99,
+   "ratio_after": 0.74,
+   "text": "R27.2 to U26.2: 3.0 mm apart, 3.7 mm of copper"
+  },
+  {
+   "id": "U1-COUT-C4",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 27.41,
+   "ratio_after": 0.27,
+   "text": "C4.1 to L1.2: 1.4 mm apart, 1.7 mm of copper"
+  },
+  {
+   "id": "U1-COUT-C5",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 26.76,
+   "ratio_after": 0.38,
+   "text": "C5.1 to L1.2: 1.9 mm apart, 2.4 mm of copper"
+  },
+  {
+   "id": "U1-COUT-return",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 3.7,
+   "ratio_after": 0.71,
+   "text": "C5 (22uF) to L1.2: 1.9 mm apart, 2.4 mm of copper, loop 21.4 mm"
+  },
+  {
+   "id": "U36.8-bypass",
+   "level": "later",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 2.1,
+   "ratio_after": 0.45,
+   "text": "C30 (100nF) to U36.8: 1.3 mm apart, 1.7 mm of copper, loop 5.9 mm"
+  },
+  {
+   "id": "auto:inductor:L1:+5V",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 8.32,
+   "ratio_after": 0.23,
+   "text": "L1.2 (33uH) on +5V: nearest capacitor to ground is C4 (22uF) at 1.4 mm, 1.7 mm of copper"
+  },
+  {
+   "id": "auto:serves:C4",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 2.21,
+   "ratio_after": 0.07,
+   "text": "C4 (22uF) on +5V: nearest fitted user is L1.2 at 1.4 mm"
+  },
+  {
+   "id": "auto:serves:C5",
+   "level": "should",
+   "before": "FAIL",
+   "after": "PASS",
+   "ratio_before": 2.02,
+   "ratio_after": 0.09,
+   "text": "C5 (22uF) on +5V: nearest fitted user is L1.2 at 1.9 mm"
+  }
+ ]
+}

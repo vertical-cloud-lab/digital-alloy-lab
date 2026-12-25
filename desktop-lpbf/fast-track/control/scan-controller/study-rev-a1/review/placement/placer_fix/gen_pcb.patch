@@ -1,0 +1,97 @@
+diff --git a/desktop-lpbf/fast-track/control/scan-controller/kicad/gen_pcb.py b/desktop-lpbf/fast-track/control/scan-controller/kicad/gen_pcb.py
+index b483554a..5e4fabbe 100644
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/gen_pcb.py
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/gen_pcb.py
+@@ -167,14 +167,14 @@ def anchor_for(p, placed):
+     IC that shares a rail."""
+     if "near" in p.fields:
+         r = p.fields["near"]
+-        shared = [n for n in set(p.pins.values()) if n and n in D.PARTS[INDEX[r]].pins.values()]
++        shared = [n for n in sorted(set(p.pins.values()) - {None, ""}) if n and n in D.PARTS[INDEX[r]].pins.values()]
+         return r, shared
+     best = None
+-    for n in set(p.pins.values()):
++    for n in sorted(set(p.pins.values()) - {None, ""}):
+         if not n or n in GROUNDS or len(NETS[n]) > 6:
+             continue
+         for (r, _pin) in NETS[n]:
+-            if r == p.ref or r not in placed:
++            if r == p.ref or r not in placed or D.PARTS[INDEX[r]].dnp:     # never sit next to a part that isn't fitted
+                 continue
+             key = (len(NETS[n]), is_passive(r), abs(INDEX[r] - INDEX[p.ref]))
+             if best is None or key < best[0]:
+@@ -182,11 +182,14 @@ def anchor_for(p, placed):
+     if best:
+         return best[1], [best[2]]
+     best = None
+-    for n in set(p.pins.values()):
++    for n in sorted(set(p.pins.values()) - {None, ""}):
+         if not n or n in GROUNDS:
+             continue
+         for (r, _pin) in NETS[n]:
+-            if r == p.ref or r not in placed or is_passive(r):
++            if r == p.ref or r not in placed or D.PARTS[INDEX[r]].dnp:
++                continue
++            # an inductor anchors the capacitors on its nets: a converter's output capacitors belong at its inductor
++            if is_passive(r) and not (p.ref[0] == "C" and r[0] == "L"):
+                 continue
+             d = INDEX[p.ref] - INDEX[r]
+             key = (0 if d > 0 else 1, abs(d))
+@@ -198,7 +201,7 @@ def anchor_for(p, placed):
+     same = [q.ref for q in D.PARTS if q.block == p.block and q.ref in placed and q.ref != p.ref]
+     if same:
+         r = min(same, key=lambda q: (is_passive(q), abs(INDEX[q] - INDEX[p.ref])))
+-        return r, [n for n in set(p.pins.values()) if n]
++        return r, [n for n in sorted(set(p.pins.values()) - {None, ""}) if n]
+     return None, []
+ 
+ 
+@@ -277,7 +280,7 @@ def place_near(p, fp, anchor, shared, occ, fps, window=10.0, margin=0.15):
+                 fp.SetOrientationDegrees(ang)
+                 fp.SetPosition(V(x, y))
+                 occ.mark(box)
+-                return True
++                return win                  # the search window that found room (window, 2.5 x window or 200 mm)
+     return False
+ 
+ 
+@@ -517,7 +520,7 @@ def build():
+         occ.mark((b[0] - 0.3, b[1] - 0.3, b[2] + 0.3, b[3] + 0.3))
+         placed.append(p.ref)
+ 
+-    misses = []
++    misses, far = [], []
+     placed_set = set(placed)
+     # non-passives first (transistors, headers), then the passives in design order
+     for p in sorted(deferred, key=lambda q: (is_passive(q.ref), INDEX[q.ref])):
+@@ -526,6 +529,8 @@ def build():
+         ok = False
+         if anchor:
+             ok = place_near(p, fp, anchor, shared, occ, fps)
++            if ok and ok > 10.0:
++                far.append(f"{p.ref} (next to {anchor}: no room within 10 mm, searched {ok:g} mm)")
+         if not ok:
+             fp.SetOrientationDegrees(0)
+             ok = pack(fp, D.REGIONS[p.block], occ) or pack(fp, D.REGIONS[p.block], occ, margin=0.15, step=0.25)
+@@ -535,6 +540,8 @@ def build():
+             misses.append(p.ref)
+     if misses:
+         print("NOT PLACED:", misses)
++    if far:
++        print("PLACED FAR FROM THEIR ANCHOR:", "; ".join(far))
+ 
+     # ground planes on In1 per domain, and pours on F/In2/B (lower priority) after routing
+     # thermal vias in the buck's exposed pad (0.3 mm drills: JLC's standard), locked so the router keeps clear of them
+@@ -727,6 +734,12 @@ def place():
+                           bbox=[round(v, 2) for v in b], dnp=p.dnp))
+     json.dump(dict(board=[D.BOARD_W, D.BOARD_H], parts=parts, misses=misses), open(OUT / "placement.json", "w"), indent=1)
+     print(f"placed {len(parts)} parts; misses: {misses}; saved {UNROUTED.name}")
++    rules = os.environ.get("PLACEMENT_RULES")
++    if rules:                               # the placement gate: fails when a part that must be close isn't
++        check = os.environ.get("PLACEMENT_CHECK", str(HERE.parent / "study-rev-a1" / "review" / "placement" / "scripts" / "placement_check.py"))
++        r = subprocess.run([sys.executable, check, str(UNROUTED), rules, "--unrouted", "--quiet", "--md", str(OUT / "placement_check.md")])
++        if r.returncode:
++            raise SystemExit(f"placement check failed (exit {r.returncode}): see {OUT / 'placement_check.md'}")
+     return board
+ 
+ 
