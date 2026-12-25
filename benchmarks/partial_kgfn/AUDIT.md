@@ -62,6 +62,34 @@ input (finding 8).
 | The knowledge gradient by group says why; keep 8 fantasies and 257 inner points | recommendation 9, `orc/RESULTS.md` | Does not follow (finding 3). |
 | (d) keeps pace with (a) at a quarter of the compute | recommendation 9, `s4_d` | Stands as wall-clock; (a) ran on 2 threads (smaller points). |
 
+## What changed since the first session's comment
+
+The first session was cut off by a runner shutdown and left 16 preliminary findings in its
+comment on issue 464. The second session tried to disprove each one, with new code, small
+reruns and three independent reviewers (items C and E; the Manu comparison, the incumbent and
+the smaller points; every citation and quotation in this file). This table maps that comment's
+numbers to this file's and says what happened to each.
+
+| first comment | here | what the second session did to it |
+|---|---|---|
+| 1, composition and powder are worth almost nothing | finding 1 | Survives. A gradient-free global search agrees with the first solver to 5e-12 on 44 fixed-powder problems. |
+| 2, the lead is a tighter fix on one boundary | finding 2 | Survives, said more carefully: the square-root-of-count law holds within pKGFN; between arms the three ratios had intervals too wide to be a test; at matched counts pKGFN is not ahead. The recommendation-rule numbers are final here and smaller than the interim ones. |
+| 3, "at every budget" | finding 5 | Survives; recomputed with independent code. One caution added: the best measured point is weak support for the late lead. |
+| 4, "1.5 times at 24" | finding 6 | Survives, and one error corrected in its favor: the request did name the EIFN baseline (PR 381's own runs), against which the lead at 24 is 1.33x with p = 0.21. |
+| 5, the two PRs headline different scores | finding 5's table | Survives. |
+| 6, item C is on an oracle score | finding 10 | The oracle point survives. **Withdrawn:** "half of the (a) over (d) gap by recommendation is there on the 16 starting points". |
+| 7, item E's q = 2 result and the floor | finding 11 | Narrowed: the floor decides the mean, not a rank test, and its effect is one run. |
+| 8, runs do not reproduce across machines | finding 13 | Survives. |
+| 9, EIFN re-buys a powder at every evaluation | finding 7 | REUSE_ROW |
+| 10, what the benchmark measures | the next section | Survives. |
+| 11, "on Manu pKGFN ends 12x behind EIFN" | finding 8 | **True at the end of the budget only.** pKGFN is 8 to 37 times ahead up to half of it, level at two thirds, and ahead throughout on the 20-input Manu. It is a mixed result the text does not report, not a counterexample. |
+| 12, EIFN's acquisition search stops short | finding 9 | SEARCH_ROW |
+| 13, EIFN's plug-in incumbent | finding 12 | The inconsistency survives. **"It does not look like the cause of that gap" is changed to "untested"**: the split behind it could not have detected an effect of the size of the gap. |
+| 14, "most of what pKGFN logs as a knowledge gradient is not information" | finding 3 | **Narrowed.** True of every group but the single tracks, which carry 62% of the spend and whose values are mostly information. What survives is sharper: off the single tracks the drift picks the step. The late state quoted in the comment was not the run's own state (next row). |
+| 15, pKGFN's refined score is not reproducible across machines | smaller points | **Withdrawn as stated.** The audit's rebuilds used 1 thread and the runs 2, and NUTS draws depend on the thread count. THREADS_ROW |
+| 16, the stored optimum and the recommendation grid | smaller points | Survives. |
+| the MAP baseline's outdated prior | finding 4 | MAP_ROW |
+
 ## What the LPBF benchmark measures
 
 Most findings below follow from one property of the problem, so it comes first
@@ -271,14 +299,14 @@ the current recommendation is worth), and either way it says nothing about what 
 The split is the independent reviewer's ([`audit/pkgfn_review_kg_late.py`](audit/pkgfn_review_kg_late.py),
 which also checks `lpbf_group_kg` against explicit loops). Three checks use it.
 
-1. *The starting state of 21 runs* ([`audit/kg_drift.py`](audit/kg_drift.py),
-   [`audit/kg_drift_output.md`](audit/kg_drift_output.md); the cached initial fits are the runs'
-   own, and the rebuilt pick is the group the run logged at 21 of 21). Of the 336 candidates per
-   group, the gain is exactly 0 for 88% of the CALPHAD screens, 79% of the pads, 96% of the
-   thermal candidates and 56% of the powders, against 13% of the single tracks. The first step is
-   a single track at 16 of the 21 and a CALPHAD screen at 5; of those 5 screens, 3 are all drift
-   (seeds 2, 4 and 20) and 4 would be a single track by gain per cost. The picked candidate's
-   value is under 2 standard errors of its 8-fantasy mean at 13 of 21.
+1. *The starting state of 24 runs* ([`audit/kg_drift.py`](audit/kg_drift.py),
+   [`audit/kg_drift_output.md`](audit/kg_drift_output.md); seeds 0 to 23; the cached initial fits
+   are the runs' own, and the rebuilt pick is the group the run logged at 24 of 24). Of the 384
+   candidates per group, the gain is exactly 0 for 89% of the CALPHAD screens, 82% of the pads,
+   96% of the thermal candidates and 62% of the powders, against 13% of the single tracks. The
+   first step is a single track at 18 of the 24 and a CALPHAD screen at 6; of those 6 screens, 4
+   are all drift (seeds 2, 4, 20 and 23) and 5 would be a single track by gain per cost. The
+   picked candidate's value is under 2 standard errors of its 8-fantasy mean at 14 of 24.
 
 2. *The same step with the 8 fantasies redrawn*
    ([`audit/kg_replicates.py`](audit/kg_replicates.py),
@@ -299,7 +327,7 @@ So the claim has two halves, and the first comment's version ("most of what pKGF
 knowledge gradient is not information") was too broad. **Single tracks:** the gain is the
 larger part of their values (it exceeds the size of the drift for 66% of the candidates at the
 starting states and 46% mid-run, and summed over candidates it is 1.5 to 1.9 times the drift),
-a single track is the first step at 16 of 21 starting states (19 by gain per cost), and single
+a single track is the first step at 18 of 24 starting states (22 by gain per cost), and single
 tracks take 62% of pKGFN's spend after the design. For them the knowledge gradient is mostly
 doing what it says. **Every other group:** the gain exceeds the size of the drift for 0% to 25%
 of the candidates at the starting states and 0% to 4% mid-run; at the median candidate the
@@ -975,6 +1003,15 @@ in more than half of pKGFN's steps on the LPBF network (`orc/RESULTS.md:1068-107
 and the probe with 32 fantasies changed the choices from about the second step. Both say the
 ranking of near-tied candidates is within the estimate's error.
 
+**The discrete inner set reaches the reading of the knowledge gradient, not only the regret.**
+Finding 3 shows that off the single tracks the logged values are a drift, with a gain of exactly
+0 for most candidates. Part of that zero is the inner set: the inner maximum is over 257 points,
+so a CALPHAD screen or a powder at a composition that none of the good points is near cannot
+move it, whatever the fantasy says. A continuous inner search could give such a step a gain.
+So the per-group table of `orc/RESULTS.md:1068-1076` cannot be read as "what each kind of
+measurement is worth" until the inner search is fixed, which is one more thing PR 468's run on
+the search can settle.
+
 ## What was checked and found sound
 
 - **Every published number recomputes.** [`audit/recompute_343.py`](audit/recompute_343.py) and
@@ -1065,7 +1102,7 @@ ranking of near-tied candidates is within the estimate's error.
   acquisition search, and EIFN with a consistent incumbent.
 - **pKGFN's states beyond the ones rebuilt.** A state of a published pKGFN (a) run takes about
   ten minutes of NUTS refits to rebuild, so the knowledge-gradient split (finding 3) rests on
-  the starting states of 21 seeds and a handful of mid-run and late states of runs that were
+  the starting states of 24 seeds and a handful of mid-run and late states of runs that were
   never resumed, not on a sample of all the runs' steps (about 16,800).
 - **NUTS convergence.** One chain, 128 warmup steps, 8 kept draws per node, no diagnostics
   stored. The audit checked that refits reproduce and that held-out predictions are sound, not

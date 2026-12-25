@@ -6,15 +6,15 @@ mean over the 8 fantasies of how much the inner maximum exceeds the value at the
 maximizer, which carries no information about what to measure. s.e. is the standard error of the
 mean over the 8 fantasies.
 
-## The shared starting state (before each run's first step): 21 seeds (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20)
+## The shared starting state (before each run's first step): 24 seeds (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23)
 
 | group | cost | candidates | all drift (gain exactly 0) | mean drift | mean gain | median s.e. | a group's best kg is all drift | a group's best kg is under 2 s.e. |
 |---|---|---|---|---|---|---|---|---|
-| calphad | 1 | 336 | 295 (88%) | -4.38e-06 | 4.38e-06 | 5.6e-06 | 16 of 21 | 17 of 21 |
-| powder | 300 | 336 | 189 (56%) | -1.76e-04 | 5.25e-05 | 6.2e-05 | 15 of 21 | 18 of 21 |
-| energy | 100 | 336 | 43 (13%) | -2.75e-04 | 2.92e-03 | 1.7e-03 | 0 of 21 | 13 of 21 |
-| scan | 100 | 336 | 266 (79%) | -7.49e-05 | 7.59e-06 | 3.7e-04 | 16 of 21 | 18 of 21 |
-| thermal | 50 | 336 | 321 (96%) | -4.78e-06 | 3.46e-07 | 2.3e-05 | 20 of 21 | 20 of 21 |
+| calphad | 1 | 384 | 343 (89%) | -3.98e-06 | 3.83e-06 | 5.4e-06 | 19 of 24 | 18 of 24 |
+| powder | 300 | 384 | 237 (62%) | -1.54e-04 | 4.60e-05 | 5.9e-05 | 18 of 24 | 21 of 24 |
+| energy | 100 | 384 | 51 (13%) | -4.15e-04 | 2.95e-03 | 1.7e-03 | 0 of 24 | 15 of 24 |
+| scan | 100 | 384 | 314 (82%) | -7.92e-05 | 6.64e-06 | 3.2e-04 | 19 of 24 | 21 of 24 |
+| thermal | 50 | 384 | 369 (96%) | -7.35e-06 | 3.03e-07 | 2.3e-05 | 23 of 24 | 22 of 24 |
 
 | seed | the code's pick (largest kg per cost) | its kg | of which drift | s.e. | pick with the drift removed (largest gain per cost) | the run's logged choice |
 |---|---|---|---|---|---|---|
@@ -39,5 +39,8 @@ mean over the 8 fantasies.
 | 18 | energy | +3.25e-03 | -2.71e-03 | 3.9e-03 | energy (gain 5.95e-03) | energy |
 | 19 | energy | +1.05e-02 | +1.03e-02 | 1.9e-03 | energy (gain 8.69e-04) | energy |
 | 20 | calphad | +7.12e-05 | +7.12e-05 | 1.1e-04 | energy (gain 6.23e-03) | calphad |
+| 21 | energy | +6.56e-03 | +6.27e-03 | 9.7e-04 | energy (gain 3.54e-04) | energy |
+| 22 | energy | +1.05e-02 | -1.17e-02 | 8.6e-03 | energy (gain 2.22e-02) | energy |
+| 23 | calphad | +1.04e-05 | +1.04e-05 | 2.6e-06 | energy (gain 2.52e-03) | calphad |
 
-The rebuilt pick is the group the run logged at 21 of 21 states. The picked candidate's kg is under 2 standard errors at 13 of 21 and all drift at 3 of 21. With the drift removed the same candidates give another group at 5 of 21 states (by kg per cost: {'calphad': 5, 'energy': 16}; by gain per cost: {'energy': 19, 'calphad': 2}).
+The rebuilt pick is the group the run logged at 24 of 24 states. The picked candidate's kg is under 2 standard errors at 14 of 24 and all drift at 4 of 24. With the drift removed the same candidates give another group at 6 of 24 states (by kg per cost: {'calphad': 6, 'energy': 18}; by gain per cost: {'energy': 22, 'calphad': 2}).

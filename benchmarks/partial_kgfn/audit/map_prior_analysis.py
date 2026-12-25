@@ -126,6 +126,17 @@ def main() -> None:
             if name == "manu_hd8":  # a bimodal arm: a run either finds the optimum's basin or stays out of it
                 L += ["Runs that end stuck (final regret above 0.01): "
                       + ", ".join(f"{k} {sum(x > 0.01 for x in v.values())} of {len(v)}" for k, v in cols.items() if v) + ".", ""]
+        if runs.get("old"):  # the calibration step by step: where does the runner's unchanged arm leave ORC's run?
+            first = {}
+            for sd, r in sorted(runs["old"].items(), key=lambda t: int(t[0])):
+                orc_h = json.loads((P["committed"] / f"pending_map_seed{sd}.json").read_text())["history"]
+                diff = [i for i, (x, y) in enumerate(zip(r["history"], orc_h))
+                        if any(abs(x[k] - y[k]) > 1e-9 * max(1.0, abs(y[k])) for k in ("regret_best_observed", "regret_recommended"))]
+                first[int(sd)] = diff[0] if diff else None
+            same = [sd for sd, v in first.items() if v is None]
+            L += [f"**Calibration, step by step.** The runner's `old` rerun has ORC's recorded regrets at every step on {len(same)} of "
+                  f"{len(first)} seeds. First step at which they differ, by seed: "
+                  + ", ".join(f"{sd}: {'never' if v is None else v}" for sd, v in first.items()) + ".", ""]
         if runs.get("dimscaled"):  # the same comparison along the run, not only at its end (second session)
             key = P["scores"][0]
             n_all = 48 if name == "lpbf" else 24
