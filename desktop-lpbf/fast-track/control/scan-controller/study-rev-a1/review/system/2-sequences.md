@@ -164,6 +164,15 @@ marks). The second figure, where given, is with the fixes in.
 | **Field plug J4 pulled** | All four inputs read false: P1 drops the latch, firmware latches INTERLOCK | 201 µs | moving | | plug in, new run |
 | **A list holds the gate on with the mirrors still** | Refused before it runs by the host's and the firmware's limit checks (speed floor, shortest mark, longest gate). If it runs anyway: the board's dwell limit | 134 ms (574 ms with JP2 fitted) | still | fault PERMIT | new run |
 
+**What PR 510's recovery plan adds for a dead host (added 11:24 UTC).** Its `control/recovery.md` section 6: under
+the cap the Pi runs `ftctl` and the I/O node, so a hung Pi stops the build and "keeps its outputs where they were,
+and its node's watchdog hangs with it"; it asks for the Pi's hardware watchdog to be turned on, which resets the Pi
+in about 15 s and drops its outputs. Then the Pi is restarted and `python -m ftctl resume` takes the build up
+within 10 h. For the board that means: the list stops in 251 ms and the latch clears at 333 ms as above, the
+sample valve, the argon and the heaters stay as they were for up to 15 s (or until a person acts, if the watchdog
+is not turned on), and the laser stays emission-enabled until someone turns the key, because no program start
+sends emission-off ([item 5](5-software.md) section 4, point 13).
+
 **Two notes on the table (added 11:21 UTC).** "New run" in the last column is PR 556's supervisor, which has
 nothing else; on PR 510's a resume or a take-up applies once S13's fixes are in (section 4). And the firmware's host
 timeout is a setting the host itself sends, from 50 to 2,000 ms: at 2,000 ms a layer of the test program ran to its

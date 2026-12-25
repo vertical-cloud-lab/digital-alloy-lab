@@ -287,8 +287,9 @@ table already has the 500 ms row. No change to the board. Goes to PR 294 (`day0/
 Written up in [item 1](1-interfaces.md) section 4. S9: the head's planned ±15 V supplies (not ordered yet) have a
 rated ripple of 120 mV peak to peak, against the 10 mV that SCANLAB's manual for a sibling head allows. S10: the
 supervisor's code runs on a Windows PC, the budget says there is no PC and the Pi is the host, and nothing moves
-it (corrected 11:17 UTC: PR 510's README says once that `ftctl` runs on the Pi 5, so one document does name a
-computer that exists; the code's defaults, the wiring plan and the USB port count have not followed); the board's USB lead, the heartbeat adapter (S1) and the laser's serial adapter all wait on that.
+it (corrected 11:24 UTC: that was wrong. PR 510 decides it, in its `recovery.md` and its README section 15:
+`ftctl` runs on the Pi 5 beside the I/O node. What is left: PR 510 is not merged, the wiring plan and the code's
+defaults have not followed, and nobody has counted six USB serial devices onto the Pi's four ports); the board's USB lead, the heartbeat adapter (S1) and the laser's serial adapter all wait on that.
 
 ### S11. A layer that the controller aborts is logged as finished, and if it is the last layer the build is reported complete (should-fix; supervisor)
 

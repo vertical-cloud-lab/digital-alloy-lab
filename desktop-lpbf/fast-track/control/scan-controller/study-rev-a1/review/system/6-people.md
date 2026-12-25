@@ -111,6 +111,14 @@ PR 510 also takes an ended build up from a state file in a new run (`python -m f
    k is marked again over whatever part of it was already marked. PR 510's own note says to keep held builds out
    of fatigue tests unless the mark is machined away.
 
+**What PR 510 already plans (added 11:24 UTC).** Its `control/recovery.md` section 5 lists "A second scan controller
+board" as a spare to hold now ("A30 buys five assembled boards") with a swap time of "10 min: its cables, and its
+firmware from the Pi" (its estimate). That is a boxed spare, where only the plugs move; my 30 to 60 minutes is
+for changing the board inside the box. Keeping one spare boxed is the simpler plan, and it is theirs. What its one
+line leaves out is section 5.2 below: the limits block, the status mask, JP2 and the board's measured times stay
+with the board, and "its firmware from the Pi" works without opening the box only for a blank Pico or one that
+still runs the MicroPython bring-up program.
+
 ### 5.2 Between builds: what makes a spare interchangeable
 
 The Pico is soldered to the board, so everything in its flash stays with the board, and everything set by a shunt
@@ -118,7 +126,7 @@ or a part's tolerance stays with it too. The host checks one thing today: the pr
 
 | Per-board item | Where it lives | What goes wrong if the spare differs | Can the host see it today? |
 |---|---|---|---|
-| Firmware build | the Pico's flash | bring-up program still loaded: the run stops at `connect()`, safe, but flashing needs the lid off and the BOOTSEL button, with J1 pulled (the board has no reset button and the USB device has no reset interface) | protocol number only; the version and build id are logged, not compared |
+| Firmware build | the Pico's flash | bring-up program still loaded: the run stops at `connect()`, safe. Once the real firmware is on, any later flashing needs the lid off and the BOOTSEL button, with J1 pulled: the board has no reset button and the firmware has no USB reset interface (verified: `firmware/pico/CMakeLists.txt` lines 3 and 19-20). A Pico still on the MicroPython bring-up program can be sent to its bootloader over USB (MicroPython's `machine.bootloader()`; not tried on this board), and a blank one starts there | protocol number only; the version and build id are logged, not compared |
 | Limits block (power ceiling, speed floor, gate-on limit per bed) | the Pico's flash; writable only with JP1 fitted | none written: ARM refused. Written for the other bed: lists refused, or a gate-on limit that does not match JP2 (B1) | its hash is logged, not compared |
 | Status mask (`status_mask_min`) | the limits block | 0, the default: the head check is off again (S2) | no |
 | JP2 (T_MAX) | a shunt on the board | missing on a T3 build: the first contour trips the dwell limit after the purge and heat-up (B1) | no; the Pico cannot read it |

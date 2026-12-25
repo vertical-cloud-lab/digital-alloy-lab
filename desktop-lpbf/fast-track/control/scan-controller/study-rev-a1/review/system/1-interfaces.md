@@ -166,16 +166,17 @@ also asks for the USB serial ports to be opened by serial number (`/dev/serial/b
   driver's port name all hang on which computer runs `ftctl`. If it is the Pi, the supervisor and the I/O node
   share one small computer, whose 5 V supply holds up for 12 ms against the 24 V supply's 20 ms (document: PR 500's
   `install/ups.md`), and whose four USB ports would carry five devices: the board, the laser's serial adapter, the
-  heater controllers' adapter, the stage and the beat adapter (my count from the trace's list), and a sixth if
-  PR 510's piston Teensy is on USB too. So a hub, which
+  heater controllers' adapter, the stage and the beat adapter (my count from the trace's list), and a sixth,
+  PR 510's piston Teensy. So a hub, which
   nobody has chosen, and which the firmware's own failure table lists as a risk ("hub reset by EMI"). If it is a
   PC, one has to be found, and the USB lead to the board has to leave the cabinet area.
 - **How I checked:** the trace's section 6, and I read `pinode.py` lines 1-5 and the budget row myself. PR 556's
   own defaults show it in one code base: the laser on `COM3` (`config.py` line 225), a Windows name, and the scan
   board on `/dev/ttyACM0` (`hw/xy2.py` line 730), a Linux one.
 - **How sure:** high that the documents disagree.
-- **Smallest fix:** decide it in PR 294's thread and write it in one place (`control/README.md`); then S1's
-  adapter and the USB lead can be chosen. No change to the board either way.
+- **Smallest fix:** PR 510 has decided it; carry that into PR 506's wiring plan (the board's USB lead, the beat
+  adapter) and the defaults, and draw the Pi's USB tree: six serial devices on four ports, the scan board on a
+  port of its own. No change to the board either way.
 
 ## 5. How I checked, and what I did not
 

@@ -129,7 +129,9 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     field, back-reflection and envelope checks on the whole recipe before the purge, but not the driver's
     `check()`. With the committed programs the fourth layer (Ø40) or the second (T3) is refused after the purge and
     heat-up. Should-fix. Written up as S12 in the README (`checks/refused_layers.py`).
-11. **No test in PR 556 runs the T3 bed on this path,** and no program builds a real machine with `Xy2Scan`: it is
+11. **No test in PR 556 runs the T3 bed on this path,** and no program builds a real machine with `Xy2Scan`
+    (PR 510's README section 14 already says so: "No command runs a build on the machine yet"; that part is
+    theirs): it is
     constructed only in tests, on the Ø40 bed and the S2 calibration field. `checks/gate_on_runs.py` is the first run of the T3 program
     through the driver that I know of; its layers 0 and 200 pass and run, with a longest gate of 292.72 ms
     (simulated). Later: add the T3 bed to PR 556's tests when F13 is done.
@@ -137,6 +139,12 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
 12. **PR 510's hold, resume and take-up have never met this board's driver** (added 11:16 UTC). Joined as they
     stand, no resume works: the controller's fault is never cleared and nothing asks for the board's RESET.
     Should-fix. Written up as S13 in the README (`checks/hold_resume.py`).
+
+13. **A program start never switches the laser's emission off** (added 11:24 UTC). `connect()` opens the laser's
+    port and reads its identity, nothing more, on both branches. After a host crash the laser is still
+    emission-enabled from the run before, and it stays so through the next run's purge, heat-up and homing, with the
+    gate low. On PR 510 a take-up asks for the key to be turned off first, which ends it by hand. Send `EMOFF` in
+    `connect()` and read the status back. Later by `ROUNDS.md`'s scale, but it is two lines and belongs with F2.
 
 ## 5. What I did not check
 

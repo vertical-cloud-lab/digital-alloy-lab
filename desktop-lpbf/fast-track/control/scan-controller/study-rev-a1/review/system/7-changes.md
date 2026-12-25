@@ -63,6 +63,7 @@ procedure covers better:
 | F12 | In `check_recipe()`, run the controller's list rules over every layer before the purge (the driver's `check()`), and report the layer, rule and record as a recipe fault | `ftctl/supervisor.py`, `ftctl/hw/xy2.py` | S12 | should-fix |
 | F13 | Scan programs that pass the controller's rules: no zero-length or 20 µm marks from the hatch generator, and no short runs added when the hatch is turned toward the lens axis. PR 556's README already lists the first as open | `process/scan_program.py`, `ftctl/backref.py` `inward_program()`; issue 550's thread | S12 | should-fix |
 | F14 | Where PR 510 and PR 556 are merged: a test of a hold, a resume and a take-up on the XY2-100 controller with the permit behind a latch, and a line in PR 510's hold text that a resume needs the board's RESET | PR 510's `tests/test_hold.py`, `control/README.md` section 14 | S13 | should-fix |
+| F15 | `EMOFF` and a status read in `connect()`, so that a run started after a crash does not purge and heat with emission still enabled | `ftctl/supervisor.py`, `ftctl/hw/ipg.py` | item 5, point 13 | later; two lines, with F2 |
 | F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
 
 ## 4. Bring-up: PR 649
@@ -94,7 +95,7 @@ The circuit itself needs nothing from this review: it does not use the board, an
 | P1 | The heartbeat adapter (a spare Pico would do) | `budget-35k/`, `shop/out/jan4.csv` | S1 | must-fix |
 | P2 | The percent-O2 transmitter back on the first order, or F7 | `budget-35k/decisions.csv` row G6 | S8 | should-fix |
 | P3 | The head's ±15 V supply: a low-ripple one, or filters and a measurement | `budget-35k/bought.csv` row L6 | S9 | should-fix |
-| P4 | Which computer runs `ftctl`, written in one place | `control/README.md`, `budget-35k/decisions.csv` row 30 | S10 | should-fix |
+| P4 | PR 510 puts `ftctl` on the Pi 5: carry that into the wiring plan and the defaults, and draw the Pi's USB tree (six serial devices, four ports) | PR 510's `control/recovery.md`, PR 506's `wiring/`, `ftctl/config.py` | S10 | should-fix |
 | P5 | An optocoupler, a resistor, a diode for G-04 and a contact block for the station | `shop/out/jan4.csv` | S4, W4 | with W2 and W4 |
 
 ## 7. Arrival checks and procedures: PR 294's arrival sheets and PR 505's drafts
