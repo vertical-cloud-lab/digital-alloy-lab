@@ -240,8 +240,10 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   simulated the PNP stage's switching times.
 - **The lower threshold still switches off (calculated, not simulated):** U21 pulls NARM to 0.6 V at most (data sheet,
   at 13 mA; here it sinks 5 mA), against a minimum threshold of 0.8 V at 1 mA. The current that is left in Q2 that
-  far below threshold is tens of µA, which drops under 0.3 V across R33 even at rev A's 10 kΩ, so ARM_L still reaches
-  a valid high.
+  far below threshold is tens of µA, which R33 turns into a few tenths of a volt even at rev A's 10 kΩ, so ARM_L
+  still reaches a valid high. Round 4's part check works this out from the BSS138P's own curves: 3.6 µA at 25 °C
+  and 47 µA at 70 °C for the weakest part the data sheet allows, which leaves ARM_L at 4.1 V against the 2.4 V it
+  needs.
 - **Round 4's parts** (`round4/design.py` keeps rev A's gate circuit, with R33 at 10 kΩ):
   - Q2: round 4 first named onsemi's BSS138LT1G and now has Nexperia's BSS138P (0.9-1.5 V at 250 µA, from its part
     check; I did not re-read that sheet). The BSS138LT1G sheet, which I read, gives 0.85-1.5 V at 1 mA and pins
@@ -569,6 +571,7 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | UCC27517 (TI) | start threshold; input thresholds; IN- pulled to VDD | 3.70 / 4.20 / 4.65 V; 2.2 V typical, 2.4 V maximum high, 1.0 V minimum, 1.2 V typical low; yes |
 | BSS138 (onsemi) | threshold; pins | 0.8 / 1.3 / 1.5 V at 1 mA; 1 gate, 2 source, 3 drain |
 | BSS138LT1G (onsemi, BSS138LT1/D rev. 15) | threshold; pins | 0.85 V minimum, 1.5 V maximum at 1 mA; 1 gate, 2 source, 3 drain |
+| EL357N (Everlight) | typical turn-off time against load (Fig. 8, at 16 mA and 5 V) | about 30 µs at 1 kΩ, 0.09 ms at 10 kΩ, 0.4 ms at 100 kΩ |
 | 6N137S-TA1-L (Lite-On, DS70-2008-0035 rev. D) | supply; low output; threshold current; pull-up | 2.7-3.6 V and 4.5-5.5 V; 0.6 V maximum at 13 mA; 5 mA maximum; 330 Ω to 4 kΩ |
 
 ## Files
