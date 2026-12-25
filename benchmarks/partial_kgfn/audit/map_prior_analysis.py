@@ -18,6 +18,7 @@ Writes ``map_prior_output.md`` next to this file.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -66,9 +67,15 @@ def lg(a):
     return np.log10(np.maximum(np.asarray(a, float), FLOOR))
 
 
+def _own_rng(d: np.ndarray):
+    """A generator seeded by the differences themselves, so a row keeps its interval when other rows are added."""
+    return np.random.default_rng(int.from_bytes(hashlib.sha256(np.ascontiguousarray(d, dtype=float).tobytes()).digest()[:8], "little"))
+
+
 def paired(d: np.ndarray, rng) -> str:
     if d.size < 3:
         return "n < 3"
+    rng = _own_rng(d)
     bs = np.array([d[rng.integers(0, d.size, d.size)].mean() for _ in range(20000)])
     flips = rng.choice([-1.0, 1.0], size=(200000, d.size))
     p = ((np.abs((flips * d).mean(1)) >= abs(d.mean()) - 1e-15).sum() + 1) / 200001
@@ -77,6 +84,7 @@ def paired(d: np.ndarray, rng) -> str:
 
 
 def short(d: np.ndarray, rng) -> str:
+    rng = _own_rng(d)
     bs = np.array([d[rng.integers(0, d.size, d.size)].mean() for _ in range(10000)])
     return f"{d.mean():+.2f} [{np.percentile(bs, 2.5):+.2f}, {np.percentile(bs, 97.5):+.2f}] ({10 ** abs(d.mean()):.1f}x)"
 
@@ -114,7 +122,7 @@ def main() -> None:
             for first, second in (("runner old", "ORC MAP"), ("runner dimscaled", "runner old"), ("runner dimscaled", "ORC MAP"),
                                   ("runner dimscaled", "ORC SAAS (a)"), ("runner dimscaled", "ORC median model (d)"),
                                   ("ORC MAP", "ORC SAAS (a)"), ("runner dimscaled_r16", "runner dimscaled"),
-                                  ("runner dimscaled_r16", "ORC SAAS (a)")):
+                                  ("runner dimscaled_r16", "ORC SAAS (a)"), ("runner dimscaled_r16", "ORC MAP")):
                 if first not in cols or second not in cols:
                     continue
                 seeds = sorted(set(cols[first]) & set(cols[second]))
@@ -126,6 +134,30 @@ def main() -> None:
             if name == "manu_hd8":  # a bimodal arm: a run either finds the optimum's basin or stays out of it
                 L += ["Runs that end stuck (final regret above 0.01): "
                       + ", ".join(f"{k} {sum(x > 0.01 for x in v.values())} of {len(v)}" for k, v in cols.items() if v) + ".", ""]
+                wide, narrow = cols.get("runner dimscaled_r16"), cols.get("runner dimscaled")
+                if wide and narrow:  # is the wider search's gain only the runs it frees from the local optimum?
+                    common = sorted(set(wide) & set(narrow))
+                    L += [f"The wider search against the published one, split by where the runs end ({len(common)} seeds both have):", "",
+                          "| seeds | n | geometric-mean final regret, published search | wider search | wider - published |", "|---|---|---|---|---|"]
+                    for label, sel in (("end below 0.01 with both searches", lambda s: narrow[s] <= 0.01 and wide[s] <= 0.01),
+                                       ("stuck with the published search, freed by the wider one", lambda s: narrow[s] > 0.01 and wide[s] <= 0.01),
+                                       ("stuck with both", lambda s: narrow[s] > 0.01 and wide[s] > 0.01),
+                                       ("stuck with the wider search only", lambda s: narrow[s] <= 0.01 and wide[s] > 0.01)):
+                        ss = [s for s in common if sel(s)]
+                        if not ss:
+                            L.append(f"| {label} | 0 | | | |")
+                            continue
+                        a, b = lg([wide[s] for s in ss]), lg([narrow[s] for s in ss])
+                        dd = a - b
+                        L.append(f"| {label} | {len(ss)} | {10 ** b.mean():.2e} | {10 ** a.mean():.2e} | "
+                                 + (paired(dd, rng) if len(ss) >= 3 else f"{dd.mean():+.2f}") + " |")
+                    L.append("")
+                    saas = cols["ORC SAAS (a)"]
+                    ss = [s for s in common if wide[s] <= 0.01 and saas[s] <= 0.01]
+                    if len(ss) >= 3:
+                        dd = lg([wide[s] for s in ss]) - lg([saas[s] for s in ss])
+                        L += [f"On the {len(ss)} seeds where neither the wider-search MAP run nor ORC's SAAS (a) run ends stuck, "
+                              f"wider-search MAP - SAAS (a): {paired(dd, rng)}.", ""]
         if runs.get("old"):  # the calibration step by step: where does the runner's unchanged arm leave ORC's run?
             first = {}
             for sd, r in sorted(runs["old"].items(), key=lambda t: int(t[0])):

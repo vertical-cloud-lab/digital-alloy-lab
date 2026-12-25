@@ -464,7 +464,7 @@ log `drift` and the standard error over fantasies next to it; the `kg_reweight` 
 (`orc/step3.py:404`) addresses one of the two causes but is off. Then rerun a few seeds and
 compare the steps taken and the regret.
 
-### 4. "Keep the SAAS prior": the MAP baseline has priors BoTorch dropped in 0.12; with the installed default the 4.9 times on the LPBF network becomes 2.5, the 16 times on the 20-input Manu becomes none at the end of the budget, and the 8 times stays within its own error (confirmed by reruns on the runner; SAAS still leads, by less)
+### 4. "Keep the SAAS prior": the MAP baseline has priors BoTorch dropped in 0.12; with the installed default the 4.9 times on the LPBF network becomes 2.5, the 16 times on the 20-input Manu becomes none at the end of the budget, and the 8 times becomes 4.2, and none with a wider acquisition search (confirmed by reruns on the runner; SAAS still leads on the LPBF network, by less)
 
 **Where.** `orc/step3.py:141-169`: `fit_map_node` gives the MAP GP a Gamma(3, 6) lengthscale
 prior, Gamma(2, 0.15) on the outputscale and Gamma(1.1, 0.05) on the noise (`:156-159`). Its
@@ -496,12 +496,13 @@ run, as a factor between geometric means with the paired d
 
 | arm (seeds) | published: MAP with the pre-0.12 priors over SAAS (a) | rerun: MAP with the installed default priors over SAAS (a) | the rerun against the published MAP |
 |---|---|---|---|
-| LPBF network, EIFN, best evaluated point (48) | 4.9x, +0.69 [+0.56, +0.82] | **2.5x**, +0.40 [+0.27, +0.53] | 2.0x lower, -0.29 [-0.39, -0.20] |
-| LPBF network, EIFN, the model's recommendation (48) | 3.8x, +0.58 [+0.39, +0.79] | 2.7x, +0.44 [+0.25, +0.62] | 1.4x lower, -0.14 [-0.30, +0.01] |
-| 20-input Manu, EIFN (24) | 8.0x, +0.90 [+0.28, +1.54] | 4.2x, +0.62 [+0.01, +1.25], p = 0.07 | 1.9x lower, -0.28 [-0.76, +0.20], p = 0.27 |
-| 20-input Manu, pKGFN, at cost 2240 (24) | 15.8x, +1.20 [+0.82, +1.59] | **1.2x**, +0.07 [-0.05, +0.20], p = 0.25 | 13x lower, -1.12 [-1.53, -0.73] |
+| LPBF network, EIFN, best evaluated point (48) | 4.9x, +0.69 [+0.57, +0.82] | **2.5x**, +0.40 [+0.27, +0.53] | 2.0x lower, -0.29 [-0.39, -0.20] |
+| LPBF network, EIFN, the model's recommendation (48) | 3.8x, +0.58 [+0.39, +0.77] | 2.7x, +0.44 [+0.25, +0.62] | 1.4x lower, -0.14 [-0.30, +0.00], p = 0.07 |
+| 20-input Manu, EIFN (24) | 8.0x, +0.90 [+0.26, +1.57] | 4.2x, +0.62 [+0.01, +1.24], p = 0.07 | 1.9x lower, -0.28 [-0.77, +0.20], p = 0.27 |
+| 20-input Manu, EIFN, the rerun with a wider acquisition search (24) | | **1.2x the other way**, -0.09 [-0.75, +0.57], p = 0.80 | 9.8x lower, -0.99 [-1.51, -0.48] |
+| 20-input Manu, pKGFN, at cost 2240 (24) | 15.8x, +1.20 [+0.82, +1.58] | **1.2x**, +0.07 [-0.04, +0.19], p = 0.25 | 13x lower, -1.12 [-1.54, -0.72] |
 
-The end-of-run factors hide three things.
+The end-of-run factors hide four things.
 
 - **LPBF network.** The prior is worth the same 0.24 to 0.33 at every checkpoint from 4
   evaluations to 24, so the published 3.4x to 5.0x becomes 1.9x to 2.5x throughout; on the
@@ -511,7 +512,7 @@ The end-of-run factors hide three things.
 - **20-input Manu, pKGFN.** At the end of the budget the rerun is level with SAAS because both
   sit on Manu's plateau (finding 8; regret 4.2e-4 against 3.5e-4), which the published MAP arm
   had not reached (5.6e-3). Before that SAAS is far ahead of the rerun as well: 23x at cost 840
-  (+1.37 [+0.98, +1.77]), 9x at 1120, 1.7x at 1400, and 1.2x to 1.3x with intervals that reach 0
+  (+1.37 [+0.97, +1.76]), 9x at 1120, 1.7x at 1400, and 1.2x to 1.3x with intervals that reach 0
   from 1680 on. So the "16 times" is the old prior, and what a MAP fit with current priors loses to SAAS here is
   time: it is on the plateau after 12 to 16 evaluations' worth of spend, SAAS after 8.
 - **20-input Manu, EIFN.** The "8 times" is an end point and a count of runs. Along the
@@ -527,12 +528,15 @@ The end-of-run factors hide three things.
   this arm the prior is not shown to matter, and MAP against SAAS is a difference in how often a
   run ends on a local optimum.
 - **20-input Manu, EIFN, with a wider acquisition search.** The published search is 4 restarts
-  from 128 raw samples, the setting chosen for Manu's 4 inputs. The rerun arm again with 16
-  restarts from 512 raw samples (same model, seeds and iteration limit): <!--R16_START-->on the 18 seeds done so
-  far its final regret is 6 times lower (-0.79 [-1.31, -0.31] at 17 seeds), and it is level with
-  the published SAAS arm, whose search is the short one.<!--R16_END--> So the factor between MAP and SAAS on
-  this problem depends on the search settings at least as much as on the prior; what a wider
-  search would do for the SAAS arms was not run (finding 9).
+  from 128 raw samples, the setting chosen for Manu's 4 inputs. The default-prior arm was rerun
+  once more with 16 restarts from 512 raw samples (same model, seeds, designs and iteration
+  limit; 24 seeds). Its final regret is 5.1 times lower (-0.71 [-1.19, -0.23], p = 0.009; 5.6e-4
+  against 2.9e-3), level with the published SAAS arm (6.9e-4; -0.09 [-0.75, +0.57]), whose
+  search is the narrow one. The gain is not only runs freed from the local optimum (4 freed, 1
+  newly stuck, 6 stuck with either search): on the 13 seeds that end below 0.01 with both
+  searches the wider one ends 5.7 times lower (-0.75 [-1.35, -0.20]). So the factor between MAP
+  and SAAS on this problem depends on the search settings at least as much as on the prior;
+  what a wider search would do for the SAAS arms was not run (finding 9).
 
 **Why the old priors do badly** (first session; `audit/eifn_review_map_priors_hd.py` and
 `eifn_review_step1_priors.py`). On the 20-input Manu's root nodes (10 inputs, 2 of them active)
@@ -545,9 +549,17 @@ behind (a)'s, the default-prior MAP's +0.24 [+0.06, +0.43], and the default is b
 old by -0.31 [-0.50, -0.11], the size of the whole-run difference. A MAP fit under the SAAS prior
 itself is +0.50 [+0.26, +0.75] behind (a) at that step, no better than the old priors.
 
-**Tried to disprove it.** (1) *Is it the machine and not the prior?* On the LPBF network a rerun cannot match ORC's run step for step: the noise is a hash of the input
-bytes (finding 13), so the first 5e-8 difference in a pick starts a different run. The check
-there is statistical and is still running.<!--UPD_CAL--> (2) *Is the
+**Tried to disprove it.** (1) *Is it the machine and not the prior?* The repo's MAP arm was
+rerun unchanged on the runner (`old`) for each of the three arms. On the 20-input Manu with
+pKGFN the runner repeats ORC's committed runs step for step (4 of 4 seeds; finding 13 says why
+that arm can). On the LPBF network a rerun cannot match ORC's run step for step: the noise is a
+hash of the input bytes (finding 13), so the first 5e-8 difference in a pick starts a different
+run, and the check is statistical. On 19 seeds the runner's unchanged arm ends where ORC's does
+(+0.02 [-0.15, +0.19]; -0.05 [-0.29, +0.19] by the model's recommendation), and the default
+prior against it, both on the runner, is -0.36 [-0.55, -0.17] (p = 0.003, better on 14 of 19),
+which agrees with the -0.29 against ORC's arm in the table. On the 20-input Manu with EIFN the
+runner's unchanged arm is level with ORC's too <!--UPD_CAL-->(-0.16 [-0.71, +0.36] on 21 seeds; 9 of 21 runs
+end stuck, against ORC's 10 of 24)<!--UPD_CAL_END-->. (2) *Is the
 rerun a different model by accident?* No: its packed model equals the fitted GP, and the pKGFN
 scoring step rebuilt each rerun's models and matched the run's own record at 7 of 7 checkpoints
 on every seed. (3) *Is the comparison paired fairly?* The SAAS arms are ORC's committed runs and
@@ -563,7 +575,9 @@ fully Bayesian SAAS fit ends 2.5 times lower than a MAP GP with current priors, 
 lower even as a point estimate. Its three numbers do not. "4.9 times" is 2.5; "16 times (pKGFN)"
 is 1.2 with an interval that includes 1 at the end of the budget, and a large lead before it
 (23x at cost 840);
-"8 times (EIFN)" is 4.2 with an interval that touches 1 and is not shown to depend on the prior.
+"8 times (EIFN)" is 4.2 with an interval that touches 1, is not shown to depend on the prior,
+and is gone when the MAP arm's acquisition search is widened (1.2 times the other way, with an
+interval from 5.6 times lower to 3.7 times higher); the SAAS arms were not rerun with that search.
 "A MAP GP with the usual priors" and the narration's "a standard fit without the SAAS prior"
 describe priors that BoTorch replaced in 0.12; the pinned version is 0.17.2. The sentence that the regret
 "came mostly from the prior's fit" (`MCMC_DIMENSION.md:63-64`) is not what the reruns show on
