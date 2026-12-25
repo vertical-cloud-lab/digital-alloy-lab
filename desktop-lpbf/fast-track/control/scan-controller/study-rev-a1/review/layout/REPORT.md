@@ -416,6 +416,13 @@ changes. What this review can say about those, all verified as stated:
   So the move costs nothing that these checks measure, and it removes finding 2's cause (and has findings 3 and 4
   fixed, since it is built on round 2b).
 
+  Looked at as copper ([`img/buck_candidate.png`](img/buck_candidate.png), round 2b beside the candidate): C4, C5
+  and D3 hang in a row on one top-layer track from L1's output pad, each capacitor with its own ground via into the
+  plane. The loads still leave L1's pad through the via at the pad and the old In2 track, so the pad is where the
+  two branches meet; with 3.9 mm to the first capacitor that is as good as putting the capacitors in line. The In2
+  track passes under C4 and C5 with the ground plane between. TP3, the ground test point, is now 0.89 mm from C5's
+  ground pad (1.47 mm from R1's pad before): closer, and the same net. I see nothing in it to change.
+
   **Order files for it now exist**, in
   [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/): written at 11:28 UTC by the
   repo's own `export.py` through its order gate, in a scratch copy (`fixes/make_order_files.sh`). Two things had to
