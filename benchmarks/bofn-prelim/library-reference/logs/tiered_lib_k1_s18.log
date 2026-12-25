@@ -1,0 +1,25 @@
+09:38:54 tiered k1 s18 it  1 full  $   6440 best 0.3307 logNEI -3.58 bound 0/3 1.2s
+09:38:55 tiered k1 s18 it  2 full  $  10640 best 0.3307 logNEI -3.11 bound 2/3 1.4s
+09:38:57 tiered k1 s18 it  3 full  $  14840 best 0.3307 logNEI -3.34 bound 1/3 1.7s
+09:38:59 tiered k1 s18 it  4 full  $  19040 best 0.3307 logNEI -3.48 bound 0/3 1.9s
+09:39:01 tiered k1 s18 it  5 full  $  23240 best 0.3307 logNEI -3.69 bound 0/3 2.3s
+09:39:03 tiered k1 s18 it  6 full  $  27440 best 0.3307 logNEI -3.19 bound 0/3 2.3s
+09:39:06 tiered k1 s18 it  7 full  $  31640 best 0.3307 logNEI -3.45 bound 1/3 2.5s
+09:39:09 tiered k1 s18 it  8 full  $  35840 best 0.3307 logNEI -3.74 bound 1/3 3.2s
+09:39:13 tiered k1 s18 it  9 full  $  40040 best 0.3307 logNEI -4.21 bound 0/3 3.8s
+09:39:17 tiered k1 s18 it 10 reuse $  42740 best 0.3307 logNEI -4.28 bound 0/2 3.8s
+09:39:21 tiered k1 s18 it 11 full  $  46940 best 0.3698 logNEI -3.25 bound 0/3 4.0s
+09:39:24 tiered k1 s18 it 12 full  $  51140 best 0.3698 logNEI -4.31 bound 0/3 3.6s
+09:39:28 tiered k1 s18 it 13 full  $  55340 best 0.3698 logNEI -4.74 bound 0/3 4.0s
+09:39:32 tiered k1 s18 it 14 full  $  59540 best 0.3698 logNEI -5.51 bound 0/3 4.0s
+09:39:35 tiered k1 s18 it 15 full  $  63740 best 0.3698 logNEI -4.71 bound 0/3 2.8s
+09:39:39 tiered k1 s18 it 16 full  $  67940 best 0.3698 logNEI -5.99 bound 0/3 3.5s
+09:39:43 tiered k1 s18 it 17 reuse $  70640 best 0.3698 logNEI -6.24 bound 0/2 4.7s
+09:39:49 tiered k1 s18 it 18 full  $  74840 best 0.3908 logNEI -5.95 bound 0/3 5.8s
+09:39:56 tiered k1 s18 it 19 full  $  79040 best 0.3908 logNEI -5.69 bound 0/3 6.6s
+09:40:03 tiered k1 s18 it 20 full  $  83240 best 0.3991 logNEI -6.02 bound 0/3 7.4s
+09:40:09 tiered k1 s18 it 21 full  $  87440 best 0.3991 logNEI -6.34 bound 0/3 5.9s
+09:40:15 tiered k1 s18 it 22 full  $  91640 best 0.4148 logNEI -4.93 bound 0/3 5.8s
+09:40:21 tiered k1 s18 it 23 full  $  95840 best 0.4205 logNEI -5.70 bound 0/3 6.1s
+09:40:27 tiered k1 s18 it 24 reuse $  98540 best 0.4205 logNEI -4.87 bound 0/2 5.7s
+09:40:29 done in 97s

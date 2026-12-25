@@ -20,3 +20,6 @@
 09:29:36 tiered k1 s2 it 20 full  $  83240 best 0.4592 logNEI -10.10 bound 1/3 5.2s
 09:29:43 tiered k1 s2 it 21 full  $  87440 best 0.4592 logNEI -8.37 bound 1/3 6.9s
 09:29:50 tiered k1 s2 it 22 full  $  91640 best 0.4592 logNEI -8.10 bound 1/3 6.7s
+09:30:00 tiered k1 s2 it 23 full  $  95840 best 0.4592 logNEI -6.47 bound 1/3 9.4s
+09:30:09 tiered k1 s2 it 24 reuse $  98540 best 0.4592 logNEI -7.18 bound 2/2 9.5s
+09:30:11 done in 115s

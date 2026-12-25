@@ -32,7 +32,7 @@ KINDS = {
     "tiered_lib": (LIBREF, 1.5),
     "bofn_reuse_lib": (LIBREF, 2.0),
     "random_stored": (LIBREF, 1.5),
-    "pkgfn_ref": (PKGFN, 3.0),
+    "pkgfn_ref": (PKGFN, 2.0),
 }
 
 
@@ -44,6 +44,34 @@ def read_queue(path):
             k, kap, s = line.split()
             cells.append((k, float(kap), int(s)))
     return cells
+
+
+def running_elsewhere(cell):
+    """True if a process for this cell already runs (started by another queue runner)."""
+    k, kap, s = cell
+    want = ["common.py", k, f"{kap:g}", str(s)]
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit():
+            continue
+        try:
+            args = (d / "cmdline").read_bytes().decode(errors="ignore").split("\0")
+        except OSError:
+            continue
+        if "python" in " ".join(args[:1]) and any(args[i:i + 4] == want for i in range(len(args))):
+            return True
+    return False
+
+
+def limits(path, slots, total_gb):
+    """`<queue>.slots` may hold "<slots> <total GB>" to change the limits while the queue runs."""
+    f = Path(str(path) + ".slots")
+    if f.exists():
+        try:
+            a, b = f.read_text().split()[:2]
+            return int(a), float(b)
+        except ValueError:
+            pass
+    return slots, total_gb
 
 
 def done(cell):
@@ -60,8 +88,11 @@ def launch(cell, logdir):
         f"--uid={os.getuid()}", f"--gid={os.getgid()}", f"--working-directory={HERE}",
         "-E", f"HOME={os.environ.get('HOME', '/tmp')}", "-E", "OMP_NUM_THREADS=1", "-E", "MKL_NUM_THREADS=1",
         "-E", "OPENBLAS_NUM_THREADS=1", "-E", "PYTHONWARNINGS=ignore",
-        "/usr/bin/time", "-v", py, "common.py", k, f"{kap:g}", str(s),
     ]
+    for key, val in os.environ.items():  # pass the pKGFN effort settings through to the cell
+        if key.startswith("PKGFN_"):
+            cmd += ["-E", f"{key}={val}"]
+    cmd += ["/usr/bin/time", "-v", py, "common.py", k, f"{kap:g}", str(s)]
     return subprocess.Popen(cmd, stdout=out, stderr=subprocess.STDOUT), gb
 
 
@@ -87,11 +118,12 @@ def main():
                 fails[cell] = fails.get(cell, 0) + 1
         todo = [c for c in read_queue(a.queue) if not done(c) and c not in running and fails.get(c, 0) < a.max_fail]
         used = sum(gb for _, gb, _ in running.values())
+        slots, total_gb = limits(a.queue, a.slots, a.total_gb)
         for cell in todo:
-            if len(running) >= a.slots:
+            if len(running) >= slots:
                 break
             gb = KINDS[cell[0]][1]
-            if used + gb > a.total_gb:
+            if used + gb > total_gb or running_elsewhere(cell):
                 continue
             p, gb = launch(cell, logdir)
             running[cell] = (p, gb, time.time())

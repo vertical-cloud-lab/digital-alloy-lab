@@ -19,3 +19,6 @@
 09:29:37 tiered k1 s1 it 19 full  $  80540 best 0.3677 logNEI -4.69 bound 0/3 7.0s
 09:29:44 tiered k1 s1 it 20 full  $  84740 best 0.3725 logNEI -5.25 bound 0/3 7.3s
 09:29:52 tiered k1 s1 it 21 full  $  88940 best 0.3725 logNEI -5.34 bound 0/3 8.1s
+09:30:02 tiered k1 s1 it 22 full  $  93140 best 0.3725 logNEI -5.45 bound 0/3 10.3s
+09:30:16 tiered k1 s1 it 23 full  $  97340 best 0.4254 logNEI -4.98 bound 0/3 13.2s
+09:30:18 done in 122s

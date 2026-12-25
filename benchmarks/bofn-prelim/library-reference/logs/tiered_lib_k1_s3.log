@@ -18,3 +18,8 @@
 09:29:34 tiered k1 s3 it 18 full  $  74840 best 0.4712 logNEI -3.45 bound 0/3 7.2s
 09:29:41 tiered k1 s3 it 19 full  $  79040 best 0.4712 logNEI -5.85 bound 0/3 7.1s
 09:29:50 tiered k1 s3 it 20 full  $  83240 best 0.4712 logNEI -5.92 bound 0/3 8.8s
+09:30:02 tiered k1 s3 it 21 full  $  87440 best 0.4712 logNEI -5.71 bound 0/3 12.8s
+09:30:17 tiered k1 s3 it 22 full  $  91640 best 0.4712 logNEI -4.52 bound 0/3 14.8s
+09:30:27 tiered k1 s3 it 23 full  $  95840 best 0.4712 logNEI -4.02 bound 0/3 9.9s
+09:30:36 tiered k1 s3 it 24 reuse $  98540 best 0.4712 logNEI -4.45 bound 0/2 9.1s
+09:30:39 done in 143s

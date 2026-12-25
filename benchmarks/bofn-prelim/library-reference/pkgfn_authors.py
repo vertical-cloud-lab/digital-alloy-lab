@@ -133,7 +133,8 @@ dko.retrieve_available_evaluations = available_parent_outputs
 # in one batch (`init_batch_limit = raw_samples`); with this network's six nodes and more
 # training data, one batch of 700 KG evaluations needs over 4 GB (killed at a 4 GB cap). Each
 # candidate's value does not depend on the chunk it is scored in, so results are unchanged.
-INIT_CHUNK = int(os.environ.get("PKGFN_INIT_CHUNK", 20))
+# Measured (check/profile_pkgfn_acqf.py): about 100 MB and 130-180 ms per KG candidate.
+INIT_CHUNK = int(os.environ.get("PKGFN_INIT_CHUNK", 8))
 _optimize_acqf = dko.optimize_acqf
 STATS = {}
 
@@ -168,7 +169,8 @@ def _chunked_optimize_acqf(*args, **kwargs):
         kwargs["num_restarts"], kwargs["raw_samples"] = preset
         opts["batch_limit"] = preset[0]
     raw = kwargs.get("raw_samples") or INIT_CHUNK
-    opts["init_batch_limit"] = min(int(opts.get("init_batch_limit", raw)), INIT_CHUNK)
+    chunk = INIT_CHUNK if kind == "kg" else 64  # KG needs ~100 MB per candidate; TS and the posterior mean are light
+    opts["init_batch_limit"] = min(int(opts.get("init_batch_limit", raw)), chunk)
     kwargs["options"] = opts
     t0 = time.time()
     out = _optimize_acqf(*args, **kwargs)
