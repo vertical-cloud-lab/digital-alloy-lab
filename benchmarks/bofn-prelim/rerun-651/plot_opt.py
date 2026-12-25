@@ -20,7 +20,7 @@ sys.path.insert(0, str(HERE))
 import analysis as AN  # noqa: E402
 
 # reference palette (dataviz skill, light mode): first three categorical slots + text inks
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
+BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
 INK, INK2, GRID_C, SURF = "#191919", "#666666", "#e6e6e6", "#ffffff"
 X = AN.GRID / 1e3
 
@@ -75,7 +75,7 @@ def headline(kappa, out, title_extra=""):
     style(ax)
     series = [("pkgfn", BLUE, "pKGFN"), ("tiered", ORANGE, "Tiered screening")]
     if "tiered_nofloor" in new:  # the fairest baseline: optimized search and no GP scale floor (new only)
-        series.append(("tiered_nofloor", AQUA, "Tiered, GP without floor"))
+        series.append(("tiered_nofloor", YELLOW, "Tiered, no GP floor"))
     ends = []
     for k, col, lab in series:
         if k in old:
@@ -94,8 +94,8 @@ def headline(kappa, out, title_extra=""):
     cr = new.get(rk, old.get(rk))
     if cr is not None:
         m, se = mean_se(cr)
-        ax.plot(X, m, color=INK2, lw=1.6)
-        ends.append((m[-1], f"Random, {len(cr)} seeds", INK2))
+        ax.plot(X, m, color=AQUA, lw=1.6)  # random is aqua in every figure
+        ends.append((m[-1], f"Random, {len(cr)} seed{'s' if len(cr) != 1 else ''}", AQUA))
     # direct labels at the right ends, nudged apart
     ends.sort()
     ys = []
@@ -113,7 +113,7 @@ def headline(kappa, out, title_extra=""):
                        Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="stored list search (old), same seeds")],
               loc="upper left", frameon=False, fontsize=8.5)
     ax.set_title(f"Best alloy demonstrated against new spend, κ = {kappa:g}{title_extra}", color=INK, fontsize=10, loc="left")
-    fig.subplots_adjust(right=0.74)
+    fig.subplots_adjust(right=0.72)
     fig.savefig(out, facecolor=SURF)
     plt.close(fig)
 
@@ -135,7 +135,10 @@ def panels(kappa, out):
             ax.fill_between(X, m - se, m + se, color=BLUE, alpha=0.15, lw=0)
             ax.plot(X, m, color=BLUE, lw=2.0)
         n_old, n_new = len(old.get(k, [])), len(new.get(k, []))
-        sub = f"{n_new} seeds, old on the same seeds" if n_new else f"old only, {n_old} seeds (new not run)"
+        pl = lambda n: f"{n} seed{'s' if n != 1 else ''}"
+        sub = f"{pl(n_new)}, old on the same seeds" if n_new else f"old only, {pl(n_old)} (new not run)"
+        if k == "random":
+            sub = f"{pl(n_new or n_old)}, same code old and new"
         ax.set_title(f"{AN.NAMES[k]}\n{sub}", fontsize=9, color=INK, loc="left")
         ax.set_xlim(0, 100)
     for ax in axes.flat[len(kinds):]:

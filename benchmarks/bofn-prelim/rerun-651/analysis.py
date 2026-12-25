@@ -320,7 +320,7 @@ def search_check_table(kappa=1.0, kind="pkgfn"):
             grid_r.append(b["kg_grid_max_same_estimator"] / b["kg_new"])
             inner_r.append(b["kg_nested_inner_vs_pool_base"] / b["kg_new"])
             gb, ib = f"{grid_r[-1]:.3f} ({b['grid_points']} points)", f"{inner_r[-1]:.3f}"
-        f = lambda v: f"{v:.2f}" if v < 100 else f"{v:.0f}"
+        f = lambda v: f"{v:.2f}" if v < 100 else (f"{v:.0f}" if v < 1e4 else f"{v:.1e}")
         out.append(f"| {e['seed']}, {e['it']} | ${e['spent'] / 1e3:.1f}k | {e['old_choice']} | {e['new_choice']} | "
                    f"{c['old']:.4f} → {c['new']:.4f} ({r:.2f}×) | " + ", ".join(f(sr[g]) if g in sr else "—" for g in "CALT") + f" | {gb} | {ib} |")
     ratios, stage_r = np.array(ratios), np.array(stage_r)
