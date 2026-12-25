@@ -1,0 +1,49 @@
+Round 4's board as pushed at 11:48 UTC on 2026-12-25 (commit 805271fa, study-rev-a1/round4/scan-controller.kicad_pcb,
+sha256 f20d16d084f1ff02...), run through the layout review's check chain at 11:52 UTC. The silkscreen was still to do.
+Nothing in round4/ was changed: the board, its project and rule files, its schematic and its netlist were copied to a
+scratch folder (with kicad/lib for the footprint library).
+
+  scripts/check_board.sh <board> <work dir> <round 4's schematic> round4/out/scan-controller.net <the candidate's dump>
+
+The reference is the placement review's candidate (round2b_no1), which round 4 starts from.
+
+DRC: errors 0 {} | unconnected 0 | parity 0 | warnings {'copper_sliver': 2, 'silk_over_copper': 87, 'silk_edge_clearance': 12, 'track_dangling': 1}
+Gerber netlist: 164 nets, 685 pins, 177 copper groups | shorts 0 | opens 0 | pins missing on the board 0 | board net disagrees with copper 0 | plated holes touching no copper 0
+vias: 354 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 0 | under 0.20: 0 | closest 0.232
+vias beside another net's pad (ring within 0.30 mm): 43 {'0.15-0.20': 30, '0.20-0.25': 9, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 12
+vias between a two-pad part's pads: 11 | within 0.3 mm of the other pad: 1 ['C12']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 284
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 16, 'text_height': 199, 'text_thickness': 199}
+mounting holes: other-net tracks, pads or vias under hardware: none | smallest gap to other copper 0.5 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 13, 'F.Cu': 3, 'In2.Cu': 56} | segments on top of another: 14
+pours: a refill changes 0 of 16 | area before 52045.8063 after 52045.8063 mm2
+against the reference:
+    footprints only a/b: [] ['C79']
+    footprint diffs: 128 Counter({'fields': 123, 'value': 5})
+    pad diffs: 0 Counter()
+    vias: a 353 b 354 unchanged 353 moved 0 removed 0 added 1
+      via size changes: Counter()
+      added: [{'net': 'GND_L', 'at': [97.85, 84.4], 'dia': 0.6, 'drill': 0.3}]
+      removed: []
+    tracks: a 1712 b 1721 unchanged 1711 removed 1 added 10; nets changed 3
+      added widths {0.2: 9, 0.3: 1} removed widths {0.2: 1}
+      added layers {'F.Cu': 10} removed layers {'F.Cu': 1}
+    zones: [{"net": "GND", "layers": ["B.Cu"], "what": "only in a"}, {"net": "GND", "layers": ["B.Cu"], "what": "only in b"}, {"net": "GND", "layers": ["F.Cu"], "what": "only in a"}, {"net": "GND", "layers": ["F.Cu"], "what": "only in
+    drawings only a: []
+    drawings only b: []
+    settings: {}
+
+further checks on the same board:
+courtyards: 227 footprints, each with a courtyard, 0 overlaps (scripts/courtyards.py)
+via holes under paste: 4 of 354, all U1's; none other within 0.10 mm of an aperture (scripts/via_under_paste.py)
+isolation through the board (scripts/through_board.py): every list equal to the candidate's (6 domain pairs, 18 close
+    spots under 3.49 mm, 6 pieces of copper in a barrier band, all as before)
+room for an iron (scripts/rework_room.py): nearest-pad gap min 0.68 mm, none under 0.5, 26 parts under 1.0 mm, as the
+    candidate; C79 adds none
+mounting pads: 1.0 mm to the pour on the outer layers and 0.5 mm on the inner ones at all four (0.30 mm before);
+    nothing of another net under a pan head, a 6 mm washer or a 7 mm washer at any hole (XY_SYNC was under a 7 mm
+    washer at MH4 before)
+part numbers in round4/design.py against the released BOM: 190 fitted parts, the same 190; every one carries a
+    number; different from the released BOM: U50 (C2859595), U20 and U21 (C92651), Q2 (BSS138, C82045), R8 and R9
+    (4.7k, C23162, R36's line). C79 is new and not fitted.
+not run on it: the repo's order gate and export (round 4 had no order files yet), the SI and thermal models, JLCDFM.
