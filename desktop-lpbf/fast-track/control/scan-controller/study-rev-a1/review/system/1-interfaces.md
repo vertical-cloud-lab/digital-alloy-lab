@@ -132,9 +132,12 @@ The room O2 monitor's relay is in series with the argon valves' coils and does n
   will be this board, its cable and its firmware. Two separate supplies in series also each start in their own
   time, so one rail can lead the other at switch-on; the manual does not say what the head does with one rail (my
   reading of "balanced" is symmetric rails).
-- **How I checked:** the manual's lines are quoted in `evidence/laser_head_public.md` (H4); the HDR's figure is
-  quoted from Mean Well's specification in `../installed/sources/FACTS.md` line 582. I read both quotes, not the
-  makers' PDFs.
+- **How I checked, two ways:** the manual's lines are quoted in `evidence/laser_head_public.md` (H4), and the HDR's
+  figure in `../installed/sources/FACTS.md` line 582. Then I went to the makers: Mean Well's HDR-150
+  specification, downloaded, gives "RIPPLE & NOISE (max.) 120mVp-p" for the HDR-150-15, measured at 20 MHz
+  bandwidth; and page 23 of the hurrySCAN 10 manual, fetched again, has "a balanced source of ±(15+1.5) V with a
+  maximum current of 3 A per pole", "The residual ripple of the power source should not exceed 10 mV" and "Only
+  use a power supply with soft start".
 - **How sure:** medium. The manual is for a smaller sibling of the lab's head, and a data-sheet maximum is not
   what a given unit shows.
 - **Smallest fix:** since the supplies are not ordered, order a linear or low-noise ±15 V supply instead (a

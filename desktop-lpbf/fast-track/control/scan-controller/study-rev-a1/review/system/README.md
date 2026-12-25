@@ -109,6 +109,13 @@ the software are in [item 5](5-software.md) section 4.
   the laser does below 1 V, and FT-1's I/O list says "below 1 V the laser holds its 10 % minimum" (no source). If
   that is right, the clamp and the firmware's code 0 leave 40 W on with the gate ignored ([item 1](1-interfaces.md),
   J3-3).
+- **Second check, by running it** (`checks/laser_mode.py`, result in `checks/laser_mode.json`): on PR 556's
+  simulated machine, with a laser whose status word shows modulation off, or modulation and analog control both
+  off, the supervisor still switches emission on and completes a two-layer build with no fault and no warning.
+  The project's own model of the laser (`YlrAcSim`, scaled to 400 W) then gives, with emission on and the gate
+  low: 0 W in modulation mode; 400 W with modulation off and 10 V on the analog input; 200 W with both modes off
+  and a stored set point of 50 %. That model puts 0 W below its 10 % floor, where the I/O list says the laser
+  holds 10 %: the two documents disagree, and the laser will decide.
 - **How sure:** high that the check is missing (verified). How this laser answers is unknown until it is on the
   bench.
 - **Smallest fix:** after `configure()`, read the status word and require bit 12 (modulation enabled) and bit 4
