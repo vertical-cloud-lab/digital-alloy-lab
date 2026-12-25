@@ -1,0 +1,24 @@
+09:17:59 ax k1 s2 it  1 $   4210 y -0.3208 best 0.4592 rec 0.4592 node Sobol bound 0 0.0s
+09:18:00 ax k1 s2 it  2 $   8420 y -0.1839 best 0.4592 rec 0.4592 node MBM bound 3 0.8s
+09:18:01 ax k1 s2 it  3 $  12630 y 0.3067 best 0.4592 rec 0.4592 node MBM bound 1 0.9s
+09:18:02 ax k1 s2 it  4 $  16840 y 0.4829 best 0.4829 rec 0.4829 node MBM bound 1 0.8s
+09:18:03 ax k1 s2 it  5 $  21050 y 0.3245 best 0.4829 rec 0.4829 node MBM bound 1 1.0s
+09:18:04 ax k1 s2 it  6 $  25260 y 0.4248 best 0.4829 rec 0.4829 node MBM bound 2 0.9s
+09:18:05 ax k1 s2 it  7 $  29470 y 0.0087 best 0.4829 rec 0.4829 node MBM bound 3 0.9s
+09:18:07 ax k1 s2 it  8 $  33680 y -0.1474 best 0.4829 rec 0.4829 node MBM bound 4 0.8s
+09:18:08 ax k1 s2 it  9 $  37890 y 0.1503 best 0.4829 rec 0.4829 node MBM bound 3 0.9s
+09:18:09 ax k1 s2 it 10 $  42100 y 0.4187 best 0.4829 rec 0.4829 node MBM bound 4 0.7s
+09:18:10 ax k1 s2 it 11 $  46310 y 0.3788 best 0.4829 rec 0.4829 node MBM bound 2 0.8s
+09:18:10 ax k1 s2 it 12 $  50520 y -0.0348 best 0.4829 rec 0.4829 node MBM bound 0 0.7s
+09:18:12 ax k1 s2 it 13 $  54730 y 0.4513 best 0.4829 rec 0.4829 node MBM bound 2 1.0s
+09:18:13 ax k1 s2 it 14 $  58940 y 0.3149 best 0.4829 rec 0.4829 node MBM bound 2 0.9s
+09:18:14 ax k1 s2 it 15 $  63150 y 0.4783 best 0.4829 rec 0.4829 node MBM bound 2 0.9s
+09:18:15 ax k1 s2 it 16 $  67360 y 0.4415 best 0.4829 rec 0.4783 node MBM bound 2 0.7s
+09:18:16 ax k1 s2 it 17 $  71570 y 0.3703 best 0.4829 rec 0.4783 node MBM bound 1 0.8s
+09:18:17 ax k1 s2 it 18 $  75780 y 0.5166 best 0.5166 rec 0.4783 node MBM bound 3 0.8s
+09:18:18 ax k1 s2 it 19 $  79990 y 0.2720 best 0.5166 rec 0.5166 node MBM bound 3 0.7s
+09:18:19 ax k1 s2 it 20 $  84200 y 0.3980 best 0.5166 rec 0.5166 node MBM bound 4 0.8s
+09:18:20 ax k1 s2 it 21 $  88410 y 0.0273 best 0.5166 rec 0.5166 node MBM bound 5 0.7s
+09:18:21 ax k1 s2 it 22 $  92620 y 0.5318 best 0.5318 rec 0.5166 node MBM bound 3 0.7s
+09:18:22 ax k1 s2 it 23 $  96830 y 0.5443 best 0.5443 rec 0.5318 node MBM bound 4 0.8s
+09:18:22 done in 25s

@@ -1,0 +1,209 @@
+"""Stored, issue-651 and library-built planners side by side (issue 655).
+
+    /tmp/libref-venv/bin/python analysis.py 1 0.5 0 > out/tables.md
+
+For each `kappa`: best tested alloy at $25k, $50k and $100k (mean % of the optimum, 90%
+bootstrap interval over seeds), and the spend each planner's mean curve needs to first reach
+tiered screening's and random search's $100k mean level (90% interval from 2,000 bootstrap
+resamples of seeds, planner and reference resampled independently, as in the stored analysis;
+"> $100k" when the level is not reached). Each source is measured against its own tiered
+screening; random search is the same stored code in every source. Also: final recommended
+design against best tested design, and how often each library planner picks a bound.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import analyze as A  # noqa: E402
+
+GRID = A.GRID
+SOURCES = {
+    "stored": (HERE.parent / "results", {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
+    "651": (HERE.parent / "rerun-651" / "results-opt", {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
+    "library": (HERE / "results", {"ei": "ax_ei", "pkgfn": "pkgfn_ref", "bofn_reuse": "bofn_reuse_lib", "tiered": "tiered_lib", "random": "random_stored"}),
+}
+PLANNERS = {
+    "ei": "Standard BO",
+    "pkgfn": "pKGFN",
+    "bofn_reuse": "BOFN + powder reuse",
+    "tiered": "Tiered screening",
+    "random": "Random",
+}
+LABEL = {
+    ("library", "ei"): "Ax defaults",
+    ("library", "pkgfn"): "authors' code",
+    ("library", "bofn_reuse"): "BoTorch",
+    ("library", "tiered"): "BoTorch",
+    ("library", "random"): "stored code, re-run",
+}
+B = 2000
+
+
+def load(source, kappa, planner):
+    root, kinds = SOURCES[source]
+    kind = kinds[planner]
+    runs = []
+    for p in sorted((root / f"k{kappa:g}").glob(f"{kind}_s*.json")):
+        r = json.loads(p.read_text())
+        if r.get("kind") == kind:
+            runs.append(r)
+    if source == "library" and planner == "random" and not runs:  # k1: the stored runs are reused
+        return load("stored", kappa, "random")
+    return sorted(runs, key=lambda r: r["seed"])
+
+
+def curves(runs, kappa, metric="best_validated"):
+    return np.stack([A.curve(r["rows"], metric) for r in runs]) / A.optimum(kappa)
+
+
+def boot_mean(v, rng):
+    idx = rng.integers(0, len(v), (B, len(v)))
+    m = v[idx].mean(1)
+    return v.mean(), np.percentile(m, 5), np.percentile(m, 95)
+
+
+def first_cost(mean_curve, level):
+    hit = mean_curve >= level - 1e-12
+    return GRID[hit.argmax()] if hit.any() else np.inf
+
+
+def spend_to(C, R, rng):
+    """Spend for C's mean curve to reach R's mean $100k level, with a bootstrap interval."""
+    est = first_cost(C.mean(0), R[:, -1].mean())
+    bs = []
+    for _ in range(B):
+        c = C[rng.integers(0, len(C), len(C))]
+        r = R[rng.integers(0, len(R), len(R))]
+        bs.append(first_cost(c.mean(0), r[:, -1].mean()))
+    bs = np.array(bs)
+    return est, np.percentile(bs, 5), np.percentile(bs, 95)
+
+
+def fmt_k(v):
+    return "> $100k" if not np.isfinite(v) else f"${v / 1e3:.1f}k"
+
+
+def fmt_ci(est, lo, hi, pct=True):
+    if pct:
+        return f"{100 * est:.0f}% ({100 * lo:.0f}–{100 * hi:.0f})"
+    return f"{fmt_k(est)} ({fmt_k(lo)}–{fmt_k(hi)})"
+
+
+def table(kappa):
+    rng = np.random.default_rng(0)
+    out = [f"### `kappa = {kappa:g}` (optimum {A.optimum(kappa):.4f}; best tested alloy, % of the optimum, mean and 90% interval)", "",
+           "| Planner | Source | n | $25k | $50k | $100k | Spend to reach tiered's $100k level | Spend to reach random's $100k level |",
+           "|---|---|---|---|---|---|---|---|"]
+    refs = {}
+    for src in SOURCES:
+        t, r = load(src, kappa, "tiered"), load(src, kappa, "random")
+        refs[src] = (curves(t, kappa) if t else None, curves(r, kappa) if r else None)
+    for pl, name in PLANNERS.items():
+        for src in SOURCES:
+            runs = load(src, kappa, pl)
+            if not runs:
+                continue
+            C = curves(runs, kappa)
+            cells = [fmt_ci(*boot_mean(C[:, int(np.searchsorted(GRID, at))], rng)) for at in (25_000, 50_000, 100_000)]
+            T, R = refs[src]
+            if R is None:
+                R = refs["library"][1]
+            cells.append(fmt_ci(*spend_to(C, T, rng), pct=False) if T is not None else "–")
+            cells.append(fmt_ci(*spend_to(C, R, rng), pct=False) if R is not None else "–")
+            lab = LABEL.get((src, pl), "hand-written" if src == "stored" else "hand-written, optimized search")
+            out.append(f"| {name} | {src} ({lab}) | {len(runs)} | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def rec_table(kappa):
+    """Final recommended design against best tested design, at the end of the budget."""
+    out = [f"#### `kappa = {kappa:g}`: best tested design against the final recommended design ($100k, % of the optimum)", "",
+           "| Planner | Source | n | Best tested | Recommended: model's best printed design | Recommended: posterior-mean maximizer / tool's own pick |",
+           "|---|---|---|---|---|---|"]
+    ys = A.optimum(kappa)
+    for pl, name in PLANNERS.items():
+        for src in SOURCES:
+            runs = load(src, kappa, pl)
+            if not runs:
+                continue
+            last = [r["rows"][-1] for r in runs]
+            bt = np.array([max(x["best_validated"] for x in r["rows"]) for r in runs]) / ys
+            rp = np.array([x.get("rec_printed", np.nan) for x in last], dtype=float) / ys
+            rc = np.array([x.get("rec", np.nan) for x in last], dtype=float) / ys
+
+            def f(v):
+                v = v[np.isfinite(v)]
+                return f"{100 * v.mean():.0f}% (n={len(v)})" if len(v) else "–"
+
+            out.append(f"| {name} | {src} | {len(runs)} | {f(bt)} | {f(rp)} | {f(rc)} |")
+    return "\n".join(out)
+
+
+def bound_table(kappas):
+    out = ["| Planner | `kappa` | purchases | with a coordinate on a bound | share of free coordinates on a bound |", "|---|---|---|---|---|"]
+    for kappa in kappas:
+        for pl in ("ei", "tiered", "bofn_reuse", "pkgfn"):
+            runs = load("library", kappa, pl)
+            n = hit = cnt = free = 0
+            for r in runs:
+                for row in r["rows"]:
+                    if "at_bound" not in row:
+                        continue
+                    nf = row.get("n_free", 7)
+                    if not nf:
+                        continue
+                    n += 1
+                    hit += row["at_bound"] > 0
+                    cnt += row["at_bound"]
+                    free += nf
+            if n:
+                out.append(f"| {PLANNERS[pl]} ({LABEL[('library', pl)]}) | {kappa:g} | {n} | {100 * hit / n:.0f}% | {100 * cnt / free:.0f}% |")
+    return "\n".join(out)
+
+
+def paired(kappa, pl, a="library", b="stored"):
+    from scipy.stats import wilcoxon
+
+    ra, rb = load(a, kappa, pl), load(b, kappa, pl)
+    A_ = {r["seed"]: A.curve(r["rows"], "best_validated") / A.optimum(kappa) for r in ra}
+    B_ = {r["seed"]: A.curve(r["rows"], "best_validated") / A.optimum(kappa) for r in rb}
+    seeds = sorted(set(A_) & set(B_))
+    if len(seeds) < 3:
+        return None
+    res = {"n": len(seeds)}
+    for at in (25_000, 50_000, 100_000):
+        i = int(np.searchsorted(GRID, at))
+        d = np.array([A_[s][i] - B_[s][i] for s in seeds])
+        p = wilcoxon(d).pvalue if np.any(d != 0) else 1.0
+        res[at] = (d.mean(), np.mean(d > 0), np.mean(d < 0), p)
+    return res
+
+
+def paired_table(kappa):
+    out = [f"#### `kappa = {kappa:g}`: library version minus hand-written version, matched seeds (points of the optimum; wins/losses; Wilcoxon p)", "",
+           "| Planner | Against | n | $25k | $50k | $100k |", "|---|---|---|---|---|---|"]
+    for pl in ("ei", "pkgfn", "bofn_reuse", "tiered"):
+        for b in ("stored", "651"):
+            r = paired(kappa, pl, "library", b)
+            if r is None:
+                continue
+            cells = [f"{100 * m:+.1f} ({100 * w:.0f}%/{100 * lo:.0f}%; p={p:.2g})" for m, w, lo, p in (r[at] for at in (25_000, 50_000, 100_000))]
+            out.append(f"| {PLANNERS[pl]} | {b} | {r['n']} | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    kappas = [float(v) for v in sys.argv[1:]] or [1.0]
+    for k in kappas:
+        print(table(k), end="\n\n")
+        print(rec_table(k), end="\n\n")
+        print(paired_table(k), end="\n\n")
+    print("#### How often the library planners put a chosen setting on a bound of the box", "")
+    print(bound_table(kappas))

@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--items", type=int, default=3, help="node inputs (compositions, lots) to time per group")
     ap.add_argument("--settings", default="70:700:1,10:100:10,4:40:4,2:16:2", help="restarts:raw:batch_limit,...")
+    ap.add_argument("--full-items", type=int, default=1, help="items timed at the authors' 70:700 setting")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -86,6 +87,8 @@ def main():
             items = list(range(min(a.items, Z.shape[0])))
         for i in items:
             for (R, raw, bl) in settings:
+                if (R, raw) == (70, 700) and (i or 0) >= a.full_items:
+                    continue  # the authors' setting is slow; time it on the first item(s) only
                 torch.manual_seed(1234)
                 t0 = time.time()
                 if name == "C":

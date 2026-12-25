@@ -1,0 +1,84 @@
+[INFO 12-25 09:22:00] ax.api.client: Trial 0 marked COMPLETED.
+[INFO 12-25 09:22:00] ax.api.client: Trial 1 marked COMPLETED.
+[INFO 12-25 09:22:00] ax.api.client: Trial 2 marked COMPLETED.
+[INFO 12-25 09:22:00] ax.api.client: Trial 3 marked COMPLETED.
+[INFO 12-25 09:22:00] ax.api.client: Trial 4 marked COMPLETED.
+[INFO 12-25 09:22:00] ax.api.client: GenerationStrategy(name='Center+Sobol+MBM:fast', nodes=[CenterGenerationNode(next_node_name='Sobol', use_existing_trials_for_initialization=True), GenerationNode(name='Sobol', generator_specs=[GeneratorSpec(generator_enum=Sobol, generator_key_override=None)], transition_criteria=[MinTrials(transition_to='MBM'), MinTrials(transition_to='MBM')], suggested_experiment_status=ExperimentStatus.INITIALIZATION, pausing_criteria=[MaxTrialsAwaitingData(threshold=5)]), GenerationNode(name='MBM', generator_specs=[GeneratorSpec(generator_enum=BoTorch, generator_key_override=None)], transition_criteria=None, suggested_experiment_status=ExperimentStatus.OPTIMIZATION, pausing_criteria=None)]) chosen based on user input and problem structure.
+[INFO 12-25 09:22:00] ax.api.client: Generated new trial 5 with parameters {'zn_mg': 0.410408, 'cu': 0.192501, 'zr': 0.378495, 'sc': 0.851845, 'atomizer': 0.917987, 'power': 0.50188, 'speed': 0.797367} using GenerationNode Sobol.
+[INFO 12-25 09:22:00] ax.api.client: Trial 5 marked COMPLETED.
+[INFO 12-25 09:22:01] ax.api.client: Generated new trial 6 with parameters {'zn_mg': 0.132402, 'cu': 1.0, 'zr': 0.0, 'sc': 0.930812, 'atomizer': 0.0, 'power': 0.560402, 'speed': 0.205046} using GenerationNode MBM.
+[INFO 12-25 09:22:01] ax.api.client: Trial 6 marked COMPLETED.
+[INFO 12-25 09:22:02] ax.api.client: Generated new trial 7 with parameters {'zn_mg': 0.199231, 'cu': 0.782492, 'zr': 0.0, 'sc': 0.93017, 'atomizer': 0.0, 'power': 0.446147, 'speed': 0.438138} using GenerationNode MBM.
+[INFO 12-25 09:22:02] ax.api.client: Trial 7 marked COMPLETED.
+[WARNING 12-25 09:22:02] ax.adapter.cross_validation: Metric strength_net was unable to be reliably fit.
+[WARNING 12-25 09:22:02] ax.service.utils.best_point: Model fit is poor for objective metric(s) ['strength_net']; falling back on raw data for best point.
+[INFO 12-25 09:22:03] ax.api.client: Generated new trial 8 with parameters {'zn_mg': 0.302555, 'cu': 0.860134, 'zr': 0.0, 'sc': 0.904794, 'atomizer': 0.075208, 'power': 0.808271, 'speed': 0.27063} using GenerationNode MBM.
+[INFO 12-25 09:22:03] ax.api.client: Trial 8 marked COMPLETED.
+[WARNING 12-25 09:22:03] ax.adapter.cross_validation: Metric strength_net was unable to be reliably fit.
+[WARNING 12-25 09:22:03] ax.service.utils.best_point: Model fit is poor for objective metric(s) ['strength_net']; falling back on raw data for best point.
+[INFO 12-25 09:22:04] ax.api.client: Generated new trial 9 with parameters {'zn_mg': 0.246303, 'cu': 0.774731, 'zr': 0.02567, 'sc': 0.925336, 'atomizer': 0.061177, 'power': 0.640818, 'speed': 0.393573} using GenerationNode MBM.
+[INFO 12-25 09:22:04] ax.api.client: Trial 9 marked COMPLETED.
+[WARNING 12-25 09:22:05] ax.adapter.cross_validation: Metric strength_net was unable to be reliably fit.
+[WARNING 12-25 09:22:05] ax.service.utils.best_point: Model fit is poor for objective metric(s) ['strength_net']; falling back on raw data for best point.
+[INFO 12-25 09:22:06] ax.api.client: Generated new trial 10 with parameters {'zn_mg': 0.238923, 'cu': 0.678329, 'zr': 0.018971, 'sc': 0.947341, 'atomizer': 0.023817, 'power': 0.62429, 'speed': 0.476841} using GenerationNode MBM.
+[INFO 12-25 09:22:06] ax.api.client: Trial 10 marked COMPLETED.
+[WARNING 12-25 09:22:06] ax.adapter.cross_validation: Metric strength_net was unable to be reliably fit.
+[WARNING 12-25 09:22:06] ax.service.utils.best_point: Model fit is poor for objective metric(s) ['strength_net']; falling back on raw data for best point.
+[INFO 12-25 09:22:07] ax.api.client: Generated new trial 11 with parameters {'zn_mg': 0.287273, 'cu': 0.828231, 'zr': 0.06463, 'sc': 0.885907, 'atomizer': 0.134599, 'power': 0.618986, 'speed': 0.376539} using GenerationNode MBM.
+[INFO 12-25 09:22:07] ax.api.client: Trial 11 marked COMPLETED.
+[INFO 12-25 09:22:08] ax.api.client: Generated new trial 12 with parameters {'zn_mg': 0.306262, 'cu': 0.714854, 'zr': 0.0, 'sc': 0.916482, 'atomizer': 0.176095, 'power': 0.609846, 'speed': 0.477799} using GenerationNode MBM.
+[INFO 12-25 09:22:09] ax.api.client: Trial 12 marked COMPLETED.
+[INFO 12-25 09:22:10] ax.api.client: Generated new trial 13 with parameters {'zn_mg': 0.180903, 'cu': 0.697809, 'zr': 0.225357, 'sc': 0.875776, 'atomizer': 0.19608, 'power': 0.610021, 'speed': 0.334052} using GenerationNode MBM.
+[INFO 12-25 09:22:10] ax.api.client: Trial 13 marked COMPLETED.
+[INFO 12-25 09:22:11] ax.api.client: Generated new trial 14 with parameters {'zn_mg': 0.496659, 'cu': 1.0, 'zr': 0.0, 'sc': 0.9832, 'atomizer': 0.166599, 'power': 0.6076, 'speed': 0.335451} using GenerationNode MBM.
+[INFO 12-25 09:22:11] ax.api.client: Trial 14 marked COMPLETED.
+[INFO 12-25 09:22:13] ax.api.client: Generated new trial 15 with parameters {'zn_mg': 0.538012, 'cu': 1.0, 'zr': 0.0, 'sc': 0.666432, 'atomizer': 0.158099, 'power': 0.610399, 'speed': 0.851401} using GenerationNode MBM.
+[INFO 12-25 09:22:13] ax.api.client: Trial 15 marked COMPLETED.
+[INFO 12-25 09:22:15] ax.api.client: Generated new trial 16 with parameters {'zn_mg': 0.431885, 'cu': 1.0, 'zr': 0.0, 'sc': 0.825997, 'atomizer': 0.168955, 'power': 0.589362, 'speed': 0.419313} using GenerationNode MBM.
+[INFO 12-25 09:22:15] ax.api.client: Trial 16 marked COMPLETED.
+[INFO 12-25 09:22:17] ax.api.client: Generated new trial 17 with parameters {'zn_mg': 0.796507, 'cu': 0.4441, 'zr': 0.0, 'sc': 0.838745, 'atomizer': 0.159267, 'power': 0.582632, 'speed': 0.405841} using GenerationNode MBM.
+[INFO 12-25 09:22:17] ax.api.client: Trial 17 marked COMPLETED.
+[INFO 12-25 09:22:18] ax.api.client: Generated new trial 18 with parameters {'zn_mg': 1.0, 'cu': 1.0, 'zr': 0.0, 'sc': 0.378553, 'atomizer': 0.166893, 'power': 0.60216, 'speed': 0.413783} using GenerationNode MBM.
+[INFO 12-25 09:22:18] ax.api.client: Trial 18 marked COMPLETED.
+[INFO 12-25 09:22:20] ax.api.client: Generated new trial 19 with parameters {'zn_mg': 0.392764, 'cu': 1.0, 'zr': 0.0, 'sc': 1.0, 'atomizer': 0.151853, 'power': 0.569461, 'speed': 0.41946} using GenerationNode MBM.
+[INFO 12-25 09:22:20] ax.api.client: Trial 19 marked COMPLETED.
+[INFO 12-25 09:22:22] ax.api.client: Generated new trial 20 with parameters {'zn_mg': 0.8092, 'cu': 0.666698, 'zr': 0.0, 'sc': 0.800822, 'atomizer': 0.226173, 'power': 0.607455, 'speed': 0.387395} using GenerationNode MBM.
+[INFO 12-25 09:22:22] ax.api.client: Trial 20 marked COMPLETED.
+[INFO 12-25 09:22:23] ax.api.client: Generated new trial 21 with parameters {'zn_mg': 0.989072, 'cu': 0.784712, 'zr': 0.0, 'sc': 0.790216, 'atomizer': 0.32813, 'power': 0.616623, 'speed': 0.38382} using GenerationNode MBM.
+[INFO 12-25 09:22:23] ax.api.client: Trial 21 marked COMPLETED.
+[INFO 12-25 09:22:26] ax.api.client: Generated new trial 22 with parameters {'zn_mg': 0.767398, 'cu': 0.072935, 'zr': 0.0, 'sc': 0.768653, 'atomizer': 0.404078, 'power': 0.613649, 'speed': 0.350572} using GenerationNode MBM.
+[INFO 12-25 09:22:26] ax.api.client: Trial 22 marked COMPLETED.
+[INFO 12-25 09:22:28] ax.api.client: Generated new trial 23 with parameters {'zn_mg': 1.0, 'cu': 1.0, 'zr': 0.0, 'sc': 0.806782, 'atomizer': 0.400521, 'power': 0.607703, 'speed': 0.367571} using GenerationNode MBM.
+[INFO 12-25 09:22:28] ax.api.client: Trial 23 marked COMPLETED.
+[INFO 12-25 09:22:30] ax.api.client: Generated new trial 24 with parameters {'zn_mg': 1.0, 'cu': 1.0, 'zr': 0.0, 'sc': 0.742462, 'atomizer': 0.363963, 'power': 0.620038, 'speed': 0.31615} using GenerationNode MBM.
+[INFO 12-25 09:22:30] ax.api.client: Trial 24 marked COMPLETED.
+[INFO 12-25 09:22:32] ax.api.client: Generated new trial 25 with parameters {'zn_mg': 1.0, 'cu': 1.0, 'zr': 0.0, 'sc': 0.786391, 'atomizer': 0.39666, 'power': 0.629712, 'speed': 0.354128} using GenerationNode MBM.
+[INFO 12-25 09:22:32] ax.api.client: Trial 25 marked COMPLETED.
+[INFO 12-25 09:22:35] ax.api.client: Generated new trial 26 with parameters {'zn_mg': 0.699513, 'cu': 1.0, 'zr': 0.0, 'sc': 0.728955, 'atomizer': 0.458522, 'power': 0.637324, 'speed': 0.378733} using GenerationNode MBM.
+[INFO 12-25 09:22:35] ax.api.client: Trial 26 marked COMPLETED.
+[INFO 12-25 09:22:37] ax.api.client: Generated new trial 27 with parameters {'zn_mg': 0.514635, 'cu': 1.0, 'zr': 0.0, 'sc': 0.718043, 'atomizer': 0.586974, 'power': 0.644102, 'speed': 0.384718} using GenerationNode MBM.
+[INFO 12-25 09:22:37] ax.api.client: Trial 27 marked COMPLETED.
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/results/k1/ax_ei_s16.json 40.160637855529785
+	Command being timed: "/tmp/libref-venv/bin/python common.py ax_ei 1 16"
+	User time (seconds): 35.42
+	System time (seconds): 0.48
+	Percent of CPU this job got: 81%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:43.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 579176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 89184
+	Voluntary context switches: 59
+	Involuntary context switches: 6064
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 11720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

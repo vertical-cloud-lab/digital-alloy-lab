@@ -1,0 +1,2 @@
+# keep the run logs (issue 655 asks for full logs); the repo-wide .gitignore drops *.log
+!*.log

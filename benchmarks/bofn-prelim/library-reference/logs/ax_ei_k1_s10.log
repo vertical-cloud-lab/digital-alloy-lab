@@ -1,0 +1,24 @@
+09:20:04 ax k1 s10 it  1 $   4210 y -0.2281 best 0.2760 rec 0.2760 node Sobol bound 0 0.0s
+09:20:05 ax k1 s10 it  2 $   8420 y 0.3380 best 0.3380 rec 0.3380 node MBM bound 1 0.8s
+09:20:06 ax k1 s10 it  3 $  12630 y -0.3805 best 0.3380 rec 0.3380 node MBM bound 3 0.9s
+09:20:07 ax k1 s10 it  4 $  16840 y -0.1467 best 0.3380 rec 0.3380 node MBM bound 1 0.6s
+09:20:08 ax k1 s10 it  5 $  21050 y -0.2325 best 0.3380 rec 0.3380 node MBM bound 2 0.9s
+09:20:09 ax k1 s10 it  6 $  25260 y 0.3724 best 0.3724 rec 0.3724 node MBM bound 0 0.9s
+09:20:11 ax k1 s10 it  7 $  29470 y 0.4437 best 0.4437 rec 0.4437 node MBM bound 0 0.9s
+09:20:12 ax k1 s10 it  8 $  33680 y 0.3820 best 0.4437 rec 0.4437 node MBM bound 2 0.9s
+09:20:12 ax k1 s10 it  9 $  37890 y -0.2353 best 0.4437 rec 0.4437 node MBM bound 1 0.4s
+09:20:13 ax k1 s10 it 10 $  42100 y 0.0538 best 0.4437 rec 0.4437 node MBM bound 1 0.6s
+09:20:14 ax k1 s10 it 11 $  46310 y 0.1798 best 0.4437 rec 0.4437 node MBM bound 1 0.5s
+09:20:15 ax k1 s10 it 12 $  50520 y 0.5936 best 0.5936 rec 0.4437 node MBM bound 1 0.6s
+09:20:15 ax k1 s10 it 13 $  54730 y 0.4810 best 0.5936 rec 0.5936 node MBM bound 3 0.5s
+09:20:16 ax k1 s10 it 14 $  58940 y 0.3233 best 0.5936 rec 0.5936 node MBM bound 3 0.8s
+09:20:18 ax k1 s10 it 15 $  63150 y 0.5955 best 0.5955 rec 0.5936 node MBM bound 3 0.8s
+09:20:18 ax k1 s10 it 16 $  67360 y 0.5260 best 0.5955 rec 0.5955 node MBM bound 2 0.6s
+09:20:19 ax k1 s10 it 17 $  71570 y 0.5320 best 0.5955 rec 0.5955 node MBM bound 2 0.7s
+09:20:20 ax k1 s10 it 18 $  75780 y 0.5365 best 0.5955 rec 0.5955 node MBM bound 3 0.5s
+09:20:21 ax k1 s10 it 19 $  79990 y 0.6673 best 0.6673 rec 0.5955 node MBM bound 2 0.7s
+09:20:22 ax k1 s10 it 20 $  84200 y 0.6747 best 0.6747 rec 0.6673 node MBM bound 3 0.6s
+09:20:23 ax k1 s10 it 21 $  88410 y 0.5645 best 0.6747 rec 0.6747 node MBM bound 3 0.7s
+09:20:24 ax k1 s10 it 22 $  92620 y 0.3741 best 0.6747 rec 0.6747 node MBM bound 4 0.8s
+09:20:25 ax k1 s10 it 23 $  96830 y -0.0900 best 0.6747 rec 0.6747 node MBM bound 6 0.6s
+09:20:25 done in 23s

@@ -70,6 +70,7 @@ os.chdir(_cwd)
 
 import bofn_alloy  # noqa: E402
 import policies  # noqa: E402
+from common import at_bound, versions  # noqa: E402
 from bofn_alloy import COMP, COSTS, LAMBDA, ORDER, AlloyTruth, burden, design_of_build  # noqa: E402
 
 # node indices in the authors' layout: s, f, g, q, rho, U
@@ -134,18 +135,46 @@ dko.retrieve_available_evaluations = available_parent_outputs
 # candidate's value does not depend on the chunk it is scored in, so results are unchanged.
 INIT_CHUNK = int(os.environ.get("PKGFN_INIT_CHUNK", 20))
 _optimize_acqf = dko.optimize_acqf
-STATS = {"calls": 0, "s": 0.0}
+STATS = {}
+
+# Change 7 (optimizer effort, only with PKGFN_EFFORT=reduced; README.md gives the measured
+# cost of the authors' settings and what the cut loses). The authors use 10·d restarts and
+# 100·d raw samples (d = 7) for every node input and every Thompson-sample maximizer, one
+# restart at a time. "reduced" keeps the acquisition, the discretization set, the node choice
+# and the posterior-mean maximizer as they are, and runs each of those searches with fewer
+# restarts and raw samples, optimized as one batch (BoTorch's default).
+EFFORT = os.environ.get("PKGFN_EFFORT", "authors")
+PRESETS = {
+    "authors": {},
+    "reduced": {"kg": (int(os.environ.get("PKGFN_KG_RESTARTS", 2)), int(os.environ.get("PKGFN_KG_RAW", 16))),
+                "ts": (int(os.environ.get("PKGFN_TS_RESTARTS", 10)), int(os.environ.get("PKGFN_TS_RAW", 100)))},
+}
+
+
+def _kind(acq):
+    name = type(acq).__name__
+    if name == "ThompsonSamplingFN":
+        return "ts"
+    if name == "qSimpleRegret":
+        return "pm"
+    return "kg"  # PartialKnowledgeGradientFN, or FixedFeatureAcquisitionFunction around it
 
 
 def _chunked_optimize_acqf(*args, **kwargs):
     opts = dict(kwargs.get("options") or {})
+    kind = _kind(kwargs.get("acq_function", args[0] if args else None))
+    preset = PRESETS[EFFORT].get(kind)
+    if preset is not None:
+        kwargs["num_restarts"], kwargs["raw_samples"] = preset
+        opts["batch_limit"] = preset[0]
     raw = kwargs.get("raw_samples") or INIT_CHUNK
     opts["init_batch_limit"] = min(int(opts.get("init_batch_limit", raw)), INIT_CHUNK)
     kwargs["options"] = opts
     t0 = time.time()
     out = _optimize_acqf(*args, **kwargs)
-    STATS["calls"] += 1
-    STATS["s"] += time.time() - t0
+    st = STATS.setdefault(kind, {"calls": 0, "s": 0.0})
+    st["calls"] += 1
+    st["s"] += time.time() - t0
     return out
 
 
@@ -215,23 +244,14 @@ def score(truth, d, model):
     return best, rec_printed
 
 
-def save_ckpt(path, d, model, rows, it, rng_states):
-    torch.save(
-        {
-            "it": it,
-            "rows": rows,
-            "obs": d.obs,
-            "calphad": d.calphad,
-            "lots": d.lots,
-            "builds": d.builds,
-            "full": d.full,
-            "spent": d.spent,
-            "log": d.log,
-            "node_gp_state": [gp.state_dict() for gp in model.node_GPs],
-            "rng": rng_states,
-        },
-        path,
-    )
+FREE = {"C": 4, "A": 1, "L": 2, "T": 0}  # free node inputs per group: composition, atomizer setting, power and speed
+
+
+def save_state(path, **state):
+    """Everything a run needs to continue: inventory, GP network (shares the inventory), rows, RNG."""
+    tmp = Path(str(path) + ".tmp")
+    torch.save(state, tmp)
+    tmp.rename(path)
 
 
 def run(kappa, seed, budget=100_000.0, out=None, ckpt_dir=None, log=print, max_it=None):
@@ -239,19 +259,31 @@ def run(kappa, seed, budget=100_000.0, out=None, ckpt_dir=None, log=print, max_i
     problem = AlloyNetworkProblem()
     torch.manual_seed(seed)
     d, lab = policies.initial_data(truth, seed)
-    X, Y = node_data(d)
-    model = GaussianProcessNetwork(
-        train_X=X, train_Y=Y, dag=problem.dag, active_input_indices=problem.active_input_indices,
-        node_groups=problem.node_groups, problem=problem, noisy=False,
-    )
-    model.inventory = d
-    fit_gp_network(model)
-    best_design, best_post_mean = rot.optimize_posterior_mean(model=model, problem=problem, objective=OBJECTIVE)
-    bv, rp = score(truth, d, model)
-    rows = [{"spent": d.spent, "best_validated": bv, "rec_printed": rp, "rec": float(truth.objective(best_design.reshape(-1))),
-             "action": "init", "best_post_mean": float(best_post_mean)}]
-    it = 0
+    state = ckpt_dir / "latest.pt" if ckpt_dir is not None else None
     t_run = time.time()
+    if state is not None and state.exists():
+        st = torch.load(state, weights_only=False)
+        d, model, rows, it = st["d"], st["model"], st["rows"], st["it"]
+        best_design, best_post_mean = st["best_design"], st["best_post_mean"]
+        lab.d = d
+        model.inventory = d
+        torch.set_rng_state(st["rng"])
+        bv = rows[-1]["best_validated"]
+        t_prev = st.get("wall_s", 0.0)
+        log(f"resumed at it {it}, ${d.spent:.0f}")
+    else:
+        X, Y = node_data(d)
+        model = GaussianProcessNetwork(
+            train_X=X, train_Y=Y, dag=problem.dag, active_input_indices=problem.active_input_indices,
+            node_groups=problem.node_groups, problem=problem, noisy=False,
+        )
+        model.inventory = d
+        fit_gp_network(model)
+        best_design, best_post_mean = rot.optimize_posterior_mean(model=model, problem=problem, objective=OBJECTIVE)
+        bv, rp = score(truth, d, model)
+        rows = [{"spent": d.spent, "best_validated": bv, "rec_printed": rp, "rec": float(truth.objective(best_design.reshape(-1))),
+                 "action": "init", "best_post_mean": float(best_post_mean)}]
+        it, t_prev = 0, 0.0
     while d.spent + min(COSTS.values()) <= budget and (max_it is None or it < max_it):
         it += 1
         t0 = time.time()
@@ -265,6 +297,9 @@ def run(kappa, seed, budget=100_000.0, out=None, ckpt_dir=None, log=print, max_i
             log(f"it {it}: nothing affordable or available; stop")
             break
         group = GROUP_NAME[tuple(new_node)]
+        if d.spent + COSTS[group] > budget:  # the authors' loop stops when the chosen node does not fit
+            log(f"it {it}: chosen {group} does not fit the budget; stop")
+            break
         t_acq = time.time() - t0
         detail = act(lab, d, group, new_x)
         X, Y = node_data(d)
@@ -274,28 +309,32 @@ def run(kappa, seed, budget=100_000.0, out=None, ckpt_dir=None, log=print, max_i
             fit_gp_network(model, idx=j)
         best_design, best_post_mean = rot.optimize_posterior_mean(model=model, problem=problem, objective=OBJECTIVE)
         bv, rp = score(truth, d, model)
+        z = new_x.reshape(-1)
+        free = z[: FREE[group]]
         rows.append({
             "spent": d.spent, "best_validated": bv, "rec_printed": rp,
             "rec": float(truth.objective(best_design.reshape(-1))), "action": group,
-            "acq_per_dollar": dict(zip(["C", "A", "L", "T"], vals)), "node_input": [float(v) for v in new_x.reshape(-1)],
+            "acq_per_dollar": dict(zip(["C", "A", "L", "T"], vals)), "node_input": [float(v) for v in z],
+            "at_bound": at_bound(free) if FREE[group] else 0, "n_free": FREE[group],
             "detail": detail, "best_post_mean": float(best_post_mean),
             "best_design": [round(float(v), 5) for v in best_design.reshape(-1)],
             "t_acq_s": round(t_acq, 2), "t_step_s": round(time.time() - t0, 2),
         })
-        log(f"k{kappa:g} s{seed} it {it:3d} {group} ${d.spent:8.0f} best {bv:.4f} acq/$ {['%.2e' % v for v in vals]} {time.time() - t0:.0f}s")
+        log(f"k{kappa:g} s{seed} it {it:3d} {group} ${d.spent:8.0f} best {bv:.4f} rec_printed {rp:.4f} acq/$ {['%.2e' % v for v in vals]} {time.time() - t0:.0f}s")
         if ckpt_dir is not None:
             ckpt_dir.mkdir(parents=True, exist_ok=True)
-            rng = {"torch": torch.get_rng_state()}
-            save_ckpt(ckpt_dir / "latest.pt", d, model, rows, it, rng)
+            st = dict(d=d, model=model, rows=rows, it=it, best_design=best_design, best_post_mean=best_post_mean,
+                      rng=torch.get_rng_state(), wall_s=t_prev + time.time() - t_run)
+            save_state(state, **st)
             if it % 5 == 0:
-                save_ckpt(ckpt_dir / f"it{it:03d}.pt", d, model, rows, it, rng)
+                torch.save({"it": it, "node_gp_state": [gp.state_dict() for gp in model.node_GPs]}, ckpt_dir / f"model_it{it:03d}.pt")
     counts = {grp: sum(1 for g, _ in d.log if g == grp) for grp in COSTS}
     return {
         "kind": "pkgfn_ref", "kappa": kappa, "seed": seed, "budget": budget, "rows": rows, "counts": counts,
-        "settings": {"source": "frazier-lab/partial_kgfn@501924b", "num_fantasies": 8, "inner_samples": 64,
-                     "num_restarts": problem.dim * 10, "raw_samples": problem.dim * 100,
-                     "X_fantasies": "10 TS + 10 local (r=0.2) + posterior-mean maximizer"},
-        "wall_s": time.time() - t_run,
+        "settings": {"source": "frazier-lab/partial_kgfn@501924b", "effort": EFFORT, "presets": PRESETS[EFFORT],
+                     "authors_restarts_raw": [problem.dim * 10, problem.dim * 100], "num_fantasies": 8, "inner_samples": 64,
+                     "X_fantasies": "10 TS + 10 local (r=0.2) + posterior-mean maximizer", "init_chunk": INIT_CHUNK},
+        "optimize_acqf_time": STATS, "wall_s": t_prev + time.time() - t_run, "versions": versions(),
     }
 
 

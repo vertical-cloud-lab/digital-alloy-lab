@@ -1,0 +1,24 @@
+09:19:34 ax k1 s8 it  1 $   4210 y -0.2765 best -0.0487 rec -0.0487 node Sobol bound 0 0.0s
+09:19:35 ax k1 s8 it  2 $   8420 y -0.0185 best -0.0185 rec -0.0487 node MBM bound 4 0.6s
+09:19:36 ax k1 s8 it  3 $  12630 y -0.0449 best -0.0185 rec -0.0185 node MBM bound 6 0.6s
+09:19:36 ax k1 s8 it  4 $  16840 y 0.0034 best 0.0034 rec -0.0185 node MBM bound 7 0.5s
+09:19:37 ax k1 s8 it  5 $  21040 y -0.0228 best 0.0034 rec 0.0034 node MBM bound 7 0.8s
+09:19:38 ax k1 s8 it  6 $  25240 y -0.0300 best 0.0034 rec 0.0034 node MBM bound 7 0.6s
+09:19:39 ax k1 s8 it  7 $  29450 y 0.0000 best 0.0034 rec 0.0034 node MBM bound 7 0.9s
+09:19:40 ax k1 s8 it  8 $  33650 y -0.0300 best 0.0034 rec 0.0000 node MBM bound 7 0.6s
+09:19:41 ax k1 s8 it  9 $  37850 y 0.1109 best 0.1109 rec 0.0000 node MBM bound 7 0.5s
+09:19:42 ax k1 s8 it 10 $  42060 y 0.0261 best 0.1109 rec 0.1109 node MBM bound 7 0.6s
+09:19:43 ax k1 s8 it 11 $  46260 y 0.0240 best 0.1109 rec 0.1109 node MBM bound 7 0.7s
+09:19:44 ax k1 s8 it 12 $  50460 y 0.0336 best 0.1109 rec 0.1109 node MBM bound 6 0.5s
+09:19:44 ax k1 s8 it 13 $  54670 y 0.0353 best 0.1109 rec 0.1109 node MBM bound 6 0.5s
+09:19:45 ax k1 s8 it 14 $  58880 y -0.1050 best 0.1109 rec 0.1109 node MBM bound 7 0.3s
+09:19:46 ax k1 s8 it 15 $  63090 y 0.1484 best 0.1484 rec 0.1109 node MBM bound 6 0.5s
+09:19:47 ax k1 s8 it 16 $  67300 y 0.1553 best 0.1553 rec 0.1484 node MBM bound 6 0.7s
+09:19:48 ax k1 s8 it 17 $  71510 y -0.1314 best 0.1553 rec 0.1553 node MBM bound 5 1.0s
+09:19:50 ax k1 s8 it 18 $  75720 y 0.0332 best 0.1553 rec 0.1553 node MBM bound 6 0.7s
+09:19:51 ax k1 s8 it 19 $  79930 y -0.0779 best 0.1553 rec 0.1553 node MBM bound 5 0.7s
+09:19:52 ax k1 s8 it 20 $  84130 y 0.0360 best 0.1553 rec 0.1553 node MBM bound 7 0.7s
+09:19:53 ax k1 s8 it 21 $  88340 y 0.0139 best 0.1553 rec 0.1553 node MBM bound 6 1.0s
+09:19:55 ax k1 s8 it 22 $  92550 y -0.0654 best 0.1553 rec 0.1553 node MBM bound 6 0.8s
+09:19:56 ax k1 s8 it 23 $  96760 y -0.3750 best 0.1553 rec 0.1553 node MBM bound 7 0.9s
+09:19:57 done in 24s

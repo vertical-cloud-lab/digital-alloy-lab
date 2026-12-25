@@ -1,0 +1,24 @@
+09:21:15 ax k1 s14 it  1 $   4210 y -0.3542 best 0.4987 rec 0.4987 node Sobol bound 0 0.0s
+09:21:16 ax k1 s14 it  2 $   8420 y 0.2292 best 0.4987 rec 0.4987 node MBM bound 1 0.6s
+09:21:17 ax k1 s14 it  3 $  12630 y 0.4612 best 0.4987 rec 0.4987 node MBM bound 0 0.7s
+09:21:18 ax k1 s14 it  4 $  16840 y -0.1234 best 0.4987 rec 0.4987 node MBM bound 1 0.8s
+09:21:19 ax k1 s14 it  5 $  21050 y 0.1761 best 0.4987 rec 0.4987 node MBM bound 2 1.2s
+09:21:21 ax k1 s14 it  6 $  25260 y 0.4053 best 0.4987 rec 0.4987 node MBM bound 0 0.8s
+09:21:22 ax k1 s14 it  7 $  29470 y 0.6073 best 0.6073 rec 0.4987 node MBM bound 0 0.9s
+09:21:23 ax k1 s14 it  8 $  33680 y 0.3326 best 0.6073 rec 0.6073 node MBM bound 1 1.3s
+09:21:25 ax k1 s14 it  9 $  37890 y 0.2608 best 0.6073 rec 0.6073 node MBM bound 1 1.2s
+09:21:26 ax k1 s14 it 10 $  42100 y 0.5409 best 0.6073 rec 0.6073 node MBM bound 0 1.0s
+09:21:28 ax k1 s14 it 11 $  46310 y 0.4631 best 0.6073 rec 0.6073 node MBM bound 1 1.2s
+09:21:30 ax k1 s14 it 12 $  50520 y 0.1823 best 0.6073 rec 0.6073 node MBM bound 1 1.4s
+09:21:31 ax k1 s14 it 13 $  54730 y 0.5839 best 0.6073 rec 0.6073 node MBM bound 0 0.9s
+09:21:32 ax k1 s14 it 14 $  58940 y 0.5615 best 0.6073 rec 0.6073 node MBM bound 0 1.2s
+09:21:34 ax k1 s14 it 15 $  63150 y 0.2775 best 0.6073 rec 0.6073 node MBM bound 0 1.3s
+09:21:36 ax k1 s14 it 16 $  67360 y 0.5182 best 0.6073 rec 0.6073 node MBM bound 0 1.3s
+09:21:38 ax k1 s14 it 17 $  71570 y -0.0191 best 0.6073 rec 0.6073 node MBM bound 0 1.5s
+09:21:40 ax k1 s14 it 18 $  75780 y 0.4408 best 0.6073 rec 0.5839 node MBM bound 1 1.2s
+09:21:42 ax k1 s14 it 19 $  79990 y 0.4391 best 0.6073 rec 0.6073 node MBM bound 1 1.2s
+09:21:44 ax k1 s14 it 20 $  84200 y 0.6304 best 0.6304 rec 0.6073 node MBM bound 0 1.3s
+09:21:46 ax k1 s14 it 21 $  88410 y 0.2760 best 0.6304 rec 0.6304 node MBM bound 1 1.3s
+09:21:48 ax k1 s14 it 22 $  92620 y 0.6176 best 0.6304 rec 0.6304 node MBM bound 0 1.3s
+09:21:49 ax k1 s14 it 23 $  96830 y 0.6536 best 0.6536 rec 0.6304 node MBM bound 0 1.0s
+09:21:50 done in 37s
