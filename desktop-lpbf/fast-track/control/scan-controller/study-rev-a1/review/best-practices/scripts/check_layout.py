@@ -3,7 +3,7 @@
     python3 check_layout.py board.kicad_pcb out.json
 
 Checks: decoupling distance, reference copper under every track, isolation barriers, power track widths,
-protection order at connectors, mounting-hole keep-clear, silkscreen text sizes, through-hole fits, test points.
+protection order at connectors, silkscreen text sizes, through-hole fits, test points.
 Needs KiCad's pcbnew and shapely. Distances in mm.
 """
 import collections
@@ -148,35 +148,7 @@ for j in sorted(CONN):
         prot.append(row)
 OUT["connector_first_parts"] = prot
 
-# ---------------------------------------------------------------------------------------------------------------
-# 6. Mounting holes: nearest copper of another net and nearest part body (courtyard) to each hole's center.
-mh = []
-court = {}
-for ref, f in B.fp.items():
-    for lid in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
-        c = f.GetCourtyard(lid)
-        if c.OutlineCount():
-            from geom import poly_set
-            court[ref] = unary_union(poly_set(c))
-for ref in sorted(r for r in PADS if r.startswith("MH")):
-    p = PADS[ref][0]
-    c = Point(p["x"], p["y"])
-    near_part = min(((court[r].distance(c), r) for r in court if r != ref), default=(None, None))
-    near_cu = {}
-    for layer in ("F.Cu", "B.Cu"):
-        best = (99, None)
-        for net, kind, shp in B.copper(layer, with_zones=False):
-            if kind.startswith(f"pad {ref}:") or net == p["net"] and net:
-                continue
-            d = shp.distance(c)
-            if d < best[0]:
-                best = (d, f"{kind} {net}")
-        zd = min((shp.distance(c), n) for n, shp in B.zones[layer]) if B.zones[layer] else (None, None)
-        near_cu[layer] = dict(track_pad_via_mm=round(best[0], 2), what=best[1], pour_mm=round(zd[0], 2), pour_net=zd[1])
-    pad_r = max(p["sx"], p["sy"]) / 2
-    mh.append(dict(ref=ref, net=p["net"], at=[p["x"], p["y"]], drill=p["drill"][0], pad_d=round(2 * pad_r, 2), nearest_courtyard_mm=round(near_part[0], 2),
-                   nearest_part=near_part[1], copper=near_cu, to_edge_mm=round(B.outline.exterior.distance(c), 2)))
-OUT["mounting_holes"] = mh
+# 6. Mounting holes are checked in check_more.py (from the footprint's own position, not a pad of it).
 
 # ---------------------------------------------------------------------------------------------------------------
 # 7. Silkscreen text: height and stroke of every text item on the silkscreen layers (board text and footprint fields).

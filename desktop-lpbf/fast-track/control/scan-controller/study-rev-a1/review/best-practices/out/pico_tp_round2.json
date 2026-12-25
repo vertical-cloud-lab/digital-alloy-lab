@@ -1,0 +1,102 @@
+{
+ "near USB a": {
+  "board_xy": [
+   163.5,
+   14.5
+  ],
+  "copper_within_0p5mm": [
+   {
+    "what": "pad A1:",
+    "net": "",
+    "gap_mm": 0.425
+   },
+   {
+    "what": "pad A1:TP2",
+    "net": "",
+    "gap_mm": 0.5
+   },
+   {
+    "what": "pad A1:TP3",
+    "net": "",
+    "gap_mm": 0.0
+   }
+  ]
+ },
+ "near USB b": {
+  "board_xy": [
+   163.5,
+   16.5
+  ],
+  "copper_within_0p5mm": [
+   {
+    "what": "pad A1:",
+    "net": "",
+    "gap_mm": 0.425
+   },
+   {
+    "what": "pad A1:TP2",
+    "net": "",
+    "gap_mm": 0.0
+   }
+  ]
+ },
+ "near USB c": {
+  "board_xy": [
+   160.2,
+   15.5
+  ],
+  "copper_within_0p5mm": [
+   {
+    "what": "pad A1:TP1",
+    "net": "",
+    "gap_mm": 0.0
+   }
+  ]
+ },
+ "column 43": {
+  "board_xy": [
+   156.7,
+   13.0
+  ],
+  "copper_within_0p5mm": [
+   {
+    "what": "pad A1:TP4",
+    "net": "",
+    "gap_mm": 0.0
+   }
+  ]
+ },
+ "column 40.5": {
+  "board_xy": [
+   154.2,
+   13.0
+  ],
+  "copper_within_0p5mm": [
+   {
+    "what": "pad A1:TP5",
+    "net": "",
+    "gap_mm": 0.0
+   }
+  ]
+ },
+ "column 38": {
+  "board_xy": [
+   151.7,
+   13.0
+  ],
+  "copper_within_0p5mm": [
+   {
+    "what": "pad A1:TP6",
+    "net": "",
+    "gap_mm": 0.0
+   }
+  ]
+ },
+ "seventh (11.5, 30.5)": {
+  "board_xy": [
+   144.2,
+   16.5
+  ],
+  "copper_within_0p5mm": []
+ }
+}
