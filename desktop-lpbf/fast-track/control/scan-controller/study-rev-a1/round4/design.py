@@ -63,9 +63,10 @@ class Part:
 
 PARTS: list[Part] = []
 
-# round 4 part choices: (value, LCSC number, maker part number). Reasons and data sheet numbers: parts/REPORT.md
+# round 4 part choices: (value, LCSC number, maker part number). Reasons and data sheet numbers:
+# part-checks/REPORT.md
 OPTO_GATE = ("6N137S-TA1-L", "C92651", "6N137S-TA1-L")     # Lite-On, CMH/CML 10 kV/us minimum
-Q2_PART = ("BSS138", "C82045", "BSS138LT1G")               # placeholder until parts/REPORT.md picks the maker
+Q2_PART = ("BSS138P", "C75547", "BSS138P,215")             # Nexperia: threshold 0.9 to 1.5 V at 250 uA
 
 
 def add(*a, **k):
@@ -515,7 +516,7 @@ ROUND4_CHANGES = {
     "U50": "LCSC number C16360 -> C2859595 (same TI chip, SN74LVC1G02DBVT reel)",
     "U20": "Everlight 6N137S(TA) C16496 -> Lite-On 6N137S-TA1-L C92651",
     "U21": "Everlight 6N137S(TA) C16496 -> Lite-On 6N137S-TA1-L C92651",
-    "Q2": "2N7002 C8545 -> BSS138-class, threshold 1.5 V max",
+    "Q2": "2N7002 C8545 -> Nexperia BSS138P C75547 (threshold 0.9 to 1.5 V; the 2N7002 is 1.0 to 2.5 V)",
     "R8": "100k -> 4.7k",
     "R9": "100k -> 4.7k",
     "C79": "new, not fitted: 10 nF footprint across GATE_OUT at J3",

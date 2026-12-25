@@ -42,7 +42,7 @@ import design as D  # noqa: E402
 PCB = HERE / "scan-controller.kicad_pcb"
 OUT = HERE / "out"
 REN = HERE / "renders"
-SPEC = HERE.parent / "design" / "board_spec.json"
+SPEC = HERE.parents[1] / "design" / "board_spec.json"      # round 4 never writes it (no "spec" step here)
 OVERRIDES = HERE / "order-overrides.json"
 ORDER_STEPS = ("gerbers", "jlc")          # the steps that write files JLCPCB receives
 ZIP = "scan-controller-gerbers.zip"

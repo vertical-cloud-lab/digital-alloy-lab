@@ -365,19 +365,19 @@
    "ref": "Q2",
    "field": "Value",
    "from": "2N7002",
-   "to": "BSS138"
+   "to": "BSS138P"
   },
   {
    "ref": "Q2",
    "field": "LCSC",
    "from": "C8545",
-   "to": "C82045"
+   "to": "C75547"
   },
   {
    "ref": "Q2",
    "field": "MPN",
    "from": "",
-   "to": "BSS138LT1G"
+   "to": "BSS138P,215"
   },
   {
    "ref": "R1",

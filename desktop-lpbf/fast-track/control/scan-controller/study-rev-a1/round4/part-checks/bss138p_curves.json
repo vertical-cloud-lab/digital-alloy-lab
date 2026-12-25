@@ -1,0 +1,110 @@
+{
+ "source": "Nexperia BSS138P product data sheet, Rev. 1, 2 November 2010",
+ "method": "vector paths of the PDF, linear interpolation",
+ "fig7_subthreshold_25C_VDS5V": {
+  "minimum": {
+   "curve_spans_log10_A": [
+    -5.992,
+    -3.012
+   ],
+   "V_GS_at_1uA": 0.525,
+   "V_GS_at_3uA": 0.59,
+   "V_GS_at_10uA": 0.661,
+   "V_GS_at_26uA": 0.718,
+   "V_GS_at_100uA": 0.799,
+   "V_GS_at_250uA": 0.856,
+   "V_GS_at_1mA": 0.933,
+   "slope_mV_per_decade_1uA_to_10uA": 137.1,
+   "slope_mV_per_decade_10uA_to_100uA": 138.0,
+   "slope_mV_per_decade_100uA_to_1mA": 135.7,
+   "I_D_at_0.40V_uA": null,
+   "I_D_at_0.50V_uA": null,
+   "I_D_at_0.60V_uA": 3.57,
+   "I_D_at_0.70V_uA": 19.11,
+   "I_D_at_0.80V_uA": 101.57
+  },
+  "typical": {
+   "curve_spans_log10_A": [
+    -5.992,
+    -3.012
+   ],
+   "V_GS_at_1uA": 0.825,
+   "V_GS_at_3uA": 0.89,
+   "V_GS_at_10uA": 0.961,
+   "V_GS_at_26uA": 1.018,
+   "V_GS_at_100uA": 1.099,
+   "V_GS_at_250uA": 1.156,
+   "V_GS_at_1mA": 1.233,
+   "slope_mV_per_decade_1uA_to_10uA": 137.1,
+   "slope_mV_per_decade_10uA_to_100uA": 138.0,
+   "slope_mV_per_decade_100uA_to_1mA": 135.7,
+   "I_D_at_0.40V_uA": null,
+   "I_D_at_0.50V_uA": null,
+   "I_D_at_0.60V_uA": null,
+   "I_D_at_0.70V_uA": null,
+   "I_D_at_0.80V_uA": null
+  },
+  "maximum": {
+   "curve_spans_log10_A": [
+    -5.992,
+    -3.012
+   ],
+   "V_GS_at_1uA": 1.126,
+   "V_GS_at_3uA": 1.19,
+   "V_GS_at_10uA": 1.262,
+   "V_GS_at_26uA": 1.318,
+   "V_GS_at_100uA": 1.4,
+   "V_GS_at_250uA": 1.456,
+   "V_GS_at_1mA": 1.534,
+   "slope_mV_per_decade_1uA_to_10uA": 137.1,
+   "slope_mV_per_decade_10uA_to_100uA": 138.0,
+   "slope_mV_per_decade_100uA_to_1mA": 135.7,
+   "I_D_at_0.40V_uA": null,
+   "I_D_at_0.50V_uA": null,
+   "I_D_at_0.60V_uA": null,
+   "I_D_at_0.70V_uA": null,
+   "I_D_at_0.80V_uA": null
+  }
+ },
+ "fig12_threshold_at_250uA_vs_temperature": {
+  "maximum": {
+   "V_at_-40C": 1.677,
+   "V_at_0C": 1.57,
+   "V_at_25C": 1.502,
+   "V_at_50C": 1.424,
+   "V_at_70C": 1.36,
+   "V_at_85C": 1.31,
+   "V_at_100C": 1.257,
+   "V_at_125C": 1.164,
+   "V_at_150C": null,
+   "slope_mV_per_K_25_to_85C": -3.2,
+   "slope_mV_per_K_0_to_25C": -2.72
+  },
+  "typical": {
+   "V_at_-40C": 1.357,
+   "V_at_0C": 1.25,
+   "V_at_25C": 1.182,
+   "V_at_50C": 1.104,
+   "V_at_70C": 1.041,
+   "V_at_85C": 0.991,
+   "V_at_100C": 0.937,
+   "V_at_125C": 0.844,
+   "V_at_150C": null,
+   "slope_mV_per_K_25_to_85C": -3.18,
+   "slope_mV_per_K_0_to_25C": -2.72
+  },
+  "minimum": {
+   "V_at_-40C": 1.077,
+   "V_at_0C": 0.971,
+   "V_at_25C": 0.902,
+   "V_at_50C": 0.825,
+   "V_at_70C": 0.761,
+   "V_at_85C": 0.711,
+   "V_at_100C": 0.657,
+   "V_at_125C": 0.564,
+   "V_at_150C": null,
+   "slope_mV_per_K_25_to_85C": -3.18,
+   "slope_mV_per_K_0_to_25C": -2.76
+  }
+ }
+}
