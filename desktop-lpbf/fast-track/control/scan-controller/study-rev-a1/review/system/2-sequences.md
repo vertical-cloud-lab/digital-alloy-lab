@@ -1,0 +1,136 @@
+# Item 2. Sequences: what every part does, how long the laser can stay on, where the beam is, who recovers
+
+**Answer: no sequence I walked gives light that nobody asked for, and none leaves a commanded beam standing at
+power for longer than the board's dwell limit. Three things stand out. As planned today the machine never marks
+(S1, S4). A scan head that dies during a layer is lit for up to about 250 ms on mirrors that are no longer held,
+until the head mask is set (S2). And after any host failure the laser is left emission-enabled with only the gate
+holding it dark, until a person acts.**
+
+The walks are done by the model in [`model/`](model/): `machine.py` holds the rules, each with the file it was read
+from, and `run.py` tries every order and every fault. Full tables: [`model/out/startup.md`](model/out/startup.md),
+[`model/out/faults.md`](model/out/faults.md), [`model/out/recovery.md`](model/out/recovery.md).
+
+**Every time below is a worst case added up from three kinds of figure, none measured:** the board's are simulated
+(`sim/spice/README.md`), the firmware's and supervisor's are read from PR 556's code, and the safety relay's and
+the laser's are makers' figures quoted in PR 500's `install/safety-pl.md`. The model is logic only. It does not
+know analog transients, and it assumes the laser is dark with its gate low or its 0-10 V input at 0 V. Item 1 says
+which of those assumptions has a source.
+
+## 1. What light needs
+
+Seven things in series, and the board holds two of them:
+
+1. the safety relay closed (lid, tube, E-stop, key, bimetals), after SAFETY RESET;
+2. the laser's supply started (LASER START), after its loops closed;
+3. emission enabled by the host over RS-232 (`EMON`);
+4. the board's ARM: frames on SYNC and the firmware heartbeat both present;
+5. the board's permit latch: O2 relay closed, sample valve open, host beat present, RESET pressed since they all held;
+6. a list running with its gate bit high, for less than the dwell limit;
+7. the 0-10 V output above zero, which the firmware gives only inside a list and the board clamps when ARM drops.
+
+Items 1 and 2 are the safety circuit and do not pass through the board. Item 3 is the host alone.
+
+## 2. Power-up, in every order
+
+The model starts from everything off and tries every order of nine actions (cabinet 24 V, host, laser mains, head
+supply, lid and key, SAFETY RESET, LASER START, the board's RESET, starting the program) with time passing in
+between.
+
+| | As planned today | Host beat added | With the fixes |
+|---|---|---|---|
+| States reached | 114 | 132 | 135 |
+| Orders that reach marking | none (S1, S4) | only with a RESET press between the purge and the first layer | yes |
+| States with light nobody asked for | 0 | 0 | 0 |
+| States with light on a beam that is not moving | 0 | 0 | 0 |
+| States where the program has ended and the laser is still enabled | 0 | 0 | 0 |
+
+The order rules it finds are the expected ones (24 V before SAFETY RESET, SAFETY RESET before LASER START, laser
+and host on before the program, head on before arming) plus two that nobody has written down: **the board's RESET
+takes only after the purge has opened the sample valve, and it must come before the first layer**.
+
+Electrical notes the model does not carry (my reading of `design/spec.md`, not simulated here):
+
+- **USB before 24 V.** The Pico and the 3.3 V logic run from USB alone. Frames and the heartbeat start, so ARM is
+  true with the laser and head sides of the board still dead. `LASER_PG` is low, so the firmware refuses ARM. The
+  STATUS input reads all ones (S2).
+- **24 V before USB, or no host.** The Pico runs from the buck. With no host beat, the latch cannot set.
+- **The laser before the board, or the board before the laser.** An unpowered board holds the gate line low
+  through R34. Light also needs items 1 to 3, and the safety relay is on the same 24 V as the board.
+- **The board's own 24 V lost and restored while the laser stays enabled** (F1 blown, J1 pulled): this is the
+  one order where the laser side of the board powers up in front of an enabled laser. The gate review's item on
+  Q2's threshold at power-up covers it. I add only that it is reachable.
+- **The head powered or plugged with frames already running.** No light is involved. Plugging J2 live is a risk
+  to the line drivers, so the procedure should say power off first (item 6).
+
+## 3. A normal build
+
+| Step | Supervisor (`ftctl`) | Firmware | Board | Safety relay and laser | Head | Person |
+|---|---|---|---|---|---|---|
+| Program start, `connect()` | pings the controller, reads its limits, stops and clears it, parks the beam; opens the laser's port; switches every output off, the sample valve too | idle; frames and heartbeat run; parks at the middle of the bed | ARM true; latch clear (valve shut) | as left | holds the park point | starts the program |
+| Purge | argon; opens the sample valve under 1.5 % O2; waits for 1,000 ppm | idle | P1 true once the analyzer's relay closes; P2 true if the beat runs | | | |
+| Heat and home | heaters, axes | idle | | | | |
+| `arm()` | asks for SAFETY RESET, then LASER START; `configure()`; `EMON`; then checks the head's status | idle | **latch still clear: nobody has pressed RESET (S4)** | relay closes; supply starts; emission enabled, gate low | | presses SAFETY RESET, LASER START |
+| Each layer | recoats; `load_layer`; `start()` sends ARM (first layer only) and EXECUTE; polls status every 0.2 s | checks the list against its limits; runs it; stays armed after it | gate follows the list; dwell limit watches each pulse | emits while the gate is high | follows | |
+| Between layers | recoat, 10 s or more | armed, idle frames, beam at the park point | permits must keep holding: any drop latches a fault (S5) | enabled, dark | holds | |
+| End, `finish()` | `EMOFF`; cool down; shuts the sample valve; vents | still armed: latches PERMIT when the valve shuts (S5) | latch clears | emission off; supply still on | holds | opens the box when told |
+
+As planned, the first layer's ARM is refused (S4). With a press added, the first build completes and the second
+fails at its first layer (S5).
+
+## 4. Pause and resume
+
+There is none to walk. The supervisor's only waiting state is HOLD (O2 between 1,000 and 1,500 ppm for up to
+600 s, or a closed-loop proposal waiting for a person), and it happens between layers with the laser enabled, the
+firmware armed and the gate low. Every fault and every stop request is terminal: `safe_stop()`, then STOPPED.
+Resuming a build means starting a new run on the remaining layers by hand. During HOLD the same rules as "between
+layers" apply: a permit drop latches a fault that ends the build at the next layer.
+
+## 5. Faults while a layer is being marked
+
+"Light lasts" is from the fault to dark, as PR 556 ships plus a host beat and a RESET press (without those nothing
+marks). The second figure, where given, is with the fixes in.
+
+| Event | What each part does | Light lasts | Beam meanwhile | Left behind | To recover |
+|---|---|---|---|---|---|
+| **E-stop, or the lid or tube opened** | Safety relay opens in 15 ms: the laser's loops open and its supply drops within 500 ms more. SAFETY_OK falls: firmware aborts at its next poll (INTERLOCK), supervisor sends `EMOFF` | 17 ms by firmware; **515 ms by the safety function alone**, which is the only figure to count on | moving along its vectors | firmware fault INTERLOCK | close up, SAFETY RESET, LASER START, new run, RESET. If the program is started before SAFETY RESET, that run is lost (S5) |
+| **O2 rises past the analyzer's set point** | Board's P1 drops the latch; firmware latches PERMIT; supervisor's own reading trips at 1,500 ppm | 201 µs | moving | fault PERMIT | new run; today also a Pico restart (S5) |
+| **Sample valve's coil loses power** | as above; the supervisor learns of it only from the controller's fault | 201 µs | moving | fault PERMIT | as above |
+| **Cabinet 24 V lost, USB stays** | Laser side of the board dies: gate and 0-10 V go to 0 V. Safety relay drops. Pico lives on USB and reports the fault | 0 (hold-up of the 24 V supply not modeled) | - | fault INTERLOCK; Pico still running | 24 V on, SAFETY RESET, LASER START, new run, RESET |
+| **Mains dip taking 24 V and the head's ±15 V** | as above, and the mirrors are no longer held | 0 | - | as above | as above, and the head's supply |
+| **Host loses power, or the supervisor is killed** | Firmware's host timeout (250 ms) aborts; the host beat stops, so P2 drops the latch at 333 ms | 252 ms | moving | **laser still emission-enabled, gate low. Nothing but the host sends emission-off** | a person turns the key or presses the E-stop; host on; new run |
+| **Supervisor loop hangs, process alive** | The driver's heartbeat thread keeps the firmware's host timeout fed. Only the board's host-beat permit sees it | 333 ms (**the rest of the layer if the beat comes from a free-running thread or PWM**) | moving | laser still enabled; fault PERMIT | as above |
+| **USB cable pulled** | Firmware's host timeout; supervisor gives up after four tries of 0.25 s and sends `EMOFF` | 252 ms | moving | fault HOST | plug in, new run |
+| **Pico core 0 hangs** | Core 1 keeps running the list. Heartbeat stops: board's firmware watchdog drops ARM, gate and 0-10 V. Chip watchdog resets the Pico at 100 ms | 6.1 ms | moving | fault WATCHDOG_RESET | new run |
+| **Pico core 1 hangs** | Frames stop when the queued blocks run out: board's frame watchdog drops ARM | 38 µs after the last frame | still, at the last point sent | as above | new run |
+| **Pico restarts** | Pins float; R8 and R9 pull the request and the heartbeat low; both watchdogs drop. The latch keeps its state: it is not tied to the Pico's reset | under 38 µs | still | idle, no fault; supervisor loses the port and stops | new run |
+| **Head loses ±15 V, or its cable** | STATUS reads all ones. **Firmware does not look (mask 0, S2).** Supervisor's 0.2 s poll finds it and stops | **250 ms; 2 ms with the mask set** | **not held: wherever the mirrors drift** | fault STOPPED | restore, new run |
+| **Head reports a fault** (temperature, supply) | as above | 250 ms; 2 ms with the mask set | not held or not following | | clear the cause, new run |
+| **Frames leave the board but do not reach the mirrors, status still good** (item 3) | Nothing notices | **the rest of the layer** | still, or moving on one axis only | build goes on | found by eye or at the next layer |
+| **Laser fault** | Laser stops itself; supervisor reads its status within 0.2 s and stops the list | 0 | - | | clear the laser, new run |
+| **Laser cable J3 pulled** | Gate and 0-10 V inputs open. Nothing notices: `LASER_PG` is the board's own supply, not the cable | 0 if an open gate input reads low (unknown) | - | **layers go on unmarked** | found by eye |
+| **Field plug J4 pulled** | All four inputs read false: P1 drops the latch, firmware latches INTERLOCK | 201 µs | moving | | plug in, new run |
+| **A list holds the gate on with the mirrors still** | Refused before it runs by the host's and the firmware's limit checks (speed floor, shortest mark, longest gate). If it runs anyway: the board's dwell limit | 134 ms (574 ms with JP2 fitted) | still | fault PERMIT | new run |
+
+In the armed pause between layers the same events give no light at once. Those that latch a fault end the build
+at the next `start()`. Two do not: a head that fails in the pause is found by the supervisor only 0.2 s into the
+next layer, so the next layer starts on it (250 ms of light, as above; 0 with the mask set, because the armed
+firmware then aborts in the pause). And a host that dies in the pause leaves the laser enabled, as above.
+
+## 6. Shutdown
+
+| | What happens | What is left |
+|---|---|---|
+| Normal end | `EMOFF`, cool-down, valve shut, vent, beacon | Laser supply on until a person turns the key. Firmware fault PERMIT (S5). Head powered at the park point |
+| Program exits or is closed | The heartbeat thread dies with it: firmware latches HOST_TIMEOUT 250 ms later | Cleared at the next `open()` |
+| Cabinet off with USB still plugged | The Pico keeps running on USB with half the board dead | Any latched fault survives until USB is pulled too |
+| Everything off | | Nothing: the fault latch, the permit latch and ARM all start clear |
+
+## 7. What the model cannot tell, and what would
+
+- Whether the laser is dark with the gate low, with the gate open, and at 0 V analog: a bench test at arrival
+  (S3's fix), with a power meter.
+- Where the mirrors go when the head loses power or data: the maker's manual (item 1) and a bench test with the
+  guide beam.
+- The real times: scope the gate at J3 for each row above during bring-up. `bring-up/CHECKLIST.md` steps 6 to 11
+  already do this for the board's own rows, with no laser.
+- Analog transients at power-up and brown-out: the gate review's and the SPICE decks' ground, not this model's.
