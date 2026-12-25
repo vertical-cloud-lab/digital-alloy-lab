@@ -129,6 +129,7 @@ class Supervisor:
         self._recipe_checked = None
         self._field_checked = None
         self._br_checked = None
+        self._rules_checked = None
         self._oneshots = []                                     # [(t, fn)]: after()
         self.log.control_attrs["envelopes"] = "[]"
         self.log.control_attrs["mode"] = "0"
@@ -970,6 +971,9 @@ class Supervisor:
                 raise Fault(Code.BR_RULE, f"{len(bad)} back-reflection rule(s) broken by the recipe: "
                             + "; ".join(bad[:4]), self.clock.now())
             self._br_checked = bkey
+        if self._rules_checked != tuple(layers):               # the scan controller's own list rules, if it has any
+            scanctl.check_program(self, layers)
+            self._rules_checked = tuple(layers)
         if self.envelope is None:
             return
         key = (self.envelope.digest(), tuple(layers))

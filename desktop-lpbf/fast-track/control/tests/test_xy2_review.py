@@ -459,3 +459,63 @@ def test_s11_a_card_with_no_report_is_left_alone(rig):
     r.run(2)
     assert r.summary["result"] == "complete" and not r.log.events == []
     assert all(e["code"] != "scan_reset" for e in r.log.events)
+
+
+# ---------------------------------------------------------------------------------------------------- S12
+def tight_limits(gate_ticks=50):
+    lim = xy2.default_limits()
+    for b in lim.beds:
+        b["gate_on_max"] = gate_ticks                        # 0.5 ms: every hatch line of the square is longer
+    return lim.pack()
+
+
+@BOTH
+def test_s12_refused_layers_stop_the_build_before_the_purge(xyrig, kind):
+    """S12: a program with layers the controller's rules refuse is stopped at check_recipe(), before the purge, with
+    the layer, the rule and the record; before, it purged, heated, marked the layers up to the first refused one and
+    ended as INTERNAL_ERROR."""
+    r = xyrig(kind, flash=tight_limits())
+    r.run([0, 1, 2])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "FIELD_LIMIT", f
+    assert "would refuse 3 of 3 layers" in f["message"] and "layer 0: GATE_LONG at record" in f["message"]
+    assert "MARK_ABS" in f["message"]
+    states = [e["code"] for e in r.events("state")]
+    assert "PURGE" not in states and "HEAT" not in states and not r.prompts
+    assert not r.dev.executed and r.summary["layers_done"] == 0
+    assert not any(r.m.io.out[k] for k in ("ARGON", "ARGON_LOW", "HEAT_EN"))
+
+
+@BOTH
+def test_s12_a_list_refused_at_a_layer_is_named(xyrig, kind):
+    """Should a layer change after the recipe check (a closed-loop change), the refusal at load is a fault that names
+    the rule and the record, not INTERNAL_ERROR."""
+    r = xyrig(kind)
+    r.supervisor()
+    arm = r.sup.arm
+
+    def arm_then_tighten():
+        arm()
+        r.scan.limits.beds[0]["gate_on_max"] = 50            # after the recipe check: the driver's own check at load
+    r.sup.arm = arm_then_tighten
+    r.summary = r.sup.run([0, 1])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR" and "layer 0: the scan card did not take the list" in f["message"]
+    assert "GATE_LONG at record" in f["message"] and not r.dev.executed
+    assert Code.RTC_ERROR == scanctl.code_for("LIMIT")
+
+
+def test_s12_the_committed_program_is_refused_at_the_start(program, tmp_path):
+    """The process worker's committed program, if it is on this machine: the controller refuses some of its layers
+    (S12; fixing the program is issue 550's), and the build now says so before the purge."""
+    r = xy2rig.XyRig(program, tmp_path, "fake")
+    r.supervisor()
+    r.scan.open()
+    layers = list(range(min(program.n_layers, 12)))
+    bad = [k for k in layers if r.scan.layer_check(r.sup.prog.layer(k))]
+    if not bad:
+        pytest.skip("every layer of this program passes the controller's rules")
+    r.summary = r.sup.run(layers)
+    f = r.fault()
+    assert f["code"] == "FIELD_LIMIT" and f"would refuse {len(bad)} of {len(layers)} layers" in f["message"]
+    assert f"the first is layer {bad[0]}" in f["message"] and not r.dev.executed

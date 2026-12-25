@@ -5,6 +5,7 @@ S4, S5, S11 and S12).
 Each function is one call in the supervisor, and does nothing for a card without such a controller (an RTC card:
 ScanCard.controller() returns None), so the supervisor calls them whatever card is fitted:
 
+    check_program(sup, layers)   check_recipe(): every layer against the controller's list rules, before the purge
     require_head(sup)            the head's PowerOK and TempOK, with the status frame's own reason in the fault
     before_emission(sup)         arm(), after the operator's presses and before the laser is touched: the scan head,
                                  the board's RESET and its PERMIT, a fault left from before, the controller's ARM
@@ -77,6 +78,32 @@ def card_error(sup, err, t: float) -> Fault:
     if c is None:
         return Fault(Code.RTC_ERROR, f"RTC5 get_last_error = {err}", t)
     return fault_from(c, "the scan controller stopped the list", t)
+
+
+# ---------------------------------------------------------------------------------------------------- S12
+def check_program(sup, layers: Iterable[int]) -> None:
+    """Every layer of the program, as the supervisor will hand it to the card, against the controller's list rules,
+    before the purge (S12). The controller checks each list again when it is loaded; this only moves the refusal
+    from the first refused layer of a purged and heated build to the start."""
+    scan = sup.m.scan
+    bad, n = [], 0
+    for k in layers:
+        why = scan.layer_check(sup.prog.layer(k))
+        n += 1
+        if why:
+            bad.append((k, why))
+    if not bad:
+        return
+    rules = {}
+    for _, why in bad:
+        rules[why.split(" ")[0]] = rules.get(why.split(" ")[0], 0) + 1
+    counts = ", ".join(f"{r} {c}" for r, c in sorted(rules.items()))
+    k0, why0 = bad[0]
+    for k, why in bad[:20]:
+        sup.log.control_record(k, "scan controller rules", text="would be refused: " + why)
+    raise Fault(Code.FIELD_LIMIT, f"the scan controller would refuse {len(bad)} of {n} layers ({counts}); the first is "
+                f"layer {k0}: {why0}. Nothing was purged, heated or marked", sup.clock.now(),
+                dict(refused=len(bad), layers=n, first=k0, rules=rules))
 
 
 # ---------------------------------------------------------------------------------------------------- S3
