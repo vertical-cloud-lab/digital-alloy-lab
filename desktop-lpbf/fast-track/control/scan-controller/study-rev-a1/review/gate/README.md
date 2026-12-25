@@ -266,7 +266,9 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   way down as well as up). The worse case is +5V_L dropping out alone with +12V_L still up: the gate then comes on
   at 11.5 V in 270 of 270 runs, for up to 4.8 ms (6.7 ms with the limit at 4 V). A what-if, not a prediction: with
   outputs that stay off, 0 of 1,800 and 0 of 270. So the bench check has a second part: with the board idle and
-  +12V_L up, pull +5V_L down alone and watch GATE_OUT.
+  +12V_L up, pull +5V_L down alone and watch GATE_OUT. The ordered board carries Everlight's part, so its result
+  does not carry over to round 4's Lite-On part: repeat both parts on the first round 4 board, with the laser
+  disconnected.
 
 ### 7. The fault simulation can lose a latch's state
 
