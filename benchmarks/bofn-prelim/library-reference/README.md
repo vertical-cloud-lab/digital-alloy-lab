@@ -1,12 +1,14 @@
 # Library-built reference planners for `bofn-prelim` (issue 655)
 
-**Draft; the numbers below are being filled in as runs finish.**
-
 The MS&T benchmark's planners rebuilt from Ax, BoTorch and the pKGFN authors' own code
-(`frazier-lab/partial_kgfn`). They sit beside the hand-written planners in `../policies.py` (stored
-runs) and `../rerun-651/` (issue 651's rerun with an optimized search). Truth, costs, starting data,
-seeds, the $100k budget and the scoring all come from the stored benchmark (`../bofn_alloy.py`,
-`../policies.py`), imported unchanged.
+(`frazier-lab/partial_kgfn`). They sit beside the hand-written planners in `../policies.py` (the
+stored runs) and `../rerun-651/` (issue 651's rerun with an optimized search). Truth, costs,
+starting data, seeds, the $100k budget and the scoring all come from the stored benchmark
+(`../bofn_alloy.py`, `../policies.py`, `../analyze.py`), imported unchanged.
+
+## Short answer
+
+⟨SHORT ANSWER⟩
 
 ## Planners
 
@@ -15,8 +17,23 @@ seeds, the $100k budget and the scoring all come from the stored benchmark (`../
 | Standard BO (`ax_standard_bo.py`) | Ax 1.4.0 `Client` with every default: 7 continuous parameters on [0, 1], one objective, the 5 starting experiments attached as completed trials | Replaying Ax's trials through `bofn_alloy.Lab` on resume, so the lab's inventory matches Ax's experiment |
 | Tiered screening (`tiered_lib.py`) | Stage 1 is the stored screen (256 compositions, 4 kept). Stage 2 uses BoTorch: `SingleTaskGP` with its defaults, `fit_gpytorch_mll`, `qLogNoisyExpectedImprovement`, and `optimize_acqf` with `fixed_features` for each option | The option list (reprints of shortlisted lots, new lots of shortlisted alloys), because no built-in knows this lab's inventory. Not built in Ax: Ax counts abandoned trials as pending points, so trying every option and abandoning the rest would bias every later step. |
 | BOFN with powder reuse (`bofn_reuse.py`, `network.py`) | BoTorch: one `SingleTaskGP` per node (`Standardize`, `Normalize`), `qLogExpectedImprovement` on the network posterior with a `GenericMCObjective`, `optimize_acqf` for new alloys and `optimize_acqf_mixed` for reprints | (1) The network model, because BoTorch has no function-network model. (2) Comparing a new alloy with a reprint by log EI minus log cost, because BoTorch's cost-aware tools target multi-fidelity KG, not a choice between kinds of item. |
-| pKGFN (`pkgfn_authors.py`) | The authors' acquisition, optimizer, GP network, discretization set and node choice, imported unchanged at commit `501924b` in their pinned environment | The changes listed below |
+| pKGFN (`pkgfn_authors.py`) | The authors' acquisition, optimizer, GP network, discretization set and node choice, imported unchanged at commit `501924b` in their pinned environment | The 7 changes listed below |
 | Random (`random_stored.py`) | The stored code, re-run and compared with the stored runs | None |
+
+Recommendations, reported next to the best tested alloy:
+- Standard BO: Ax's own pick, `get_best_parameterization(use_model_predictions=True)`.
+- Tiered screening: the GP's best predicted tested design, which is what Ax's pick does.
+- BOFN: the network's best predicted printed design, and its posterior-mean maximizer over the
+  whole box.
+- pKGFN: the same pair. The authors' recommendation is the posterior-mean maximizer.
+
+## Results
+
+⟨TABLES⟩
+
+## How often the library planners pick a bound
+
+⟨BOUNDS⟩
 
 ## pKGFN from the authors' code
 
@@ -24,8 +41,9 @@ seeds, the $100k budget and the scoring all come from the stored benchmark (`../
   (2025-06-21), MIT License, "Copyright (c) 2024 frazier-lab". MIT allows use and modification
   with the notice kept. Nothing from their repository is copied here: the adapter imports it from
   a checkout, and the two-line patch is in `upstream.patch`.
-- **Environment:** their pinned versions (`pKGFN_env.yml`): Python 3.9, BoTorch 0.8.4,
-  GPyTorch 1.10, NumPy 1.23.5, SciPy 1.10.1, with torch 2.0.1 (CPU).
+- **Environment:** their pinned versions (`pKGFN_env.yml`: Python 3.9, BoTorch 0.8.4,
+  GPyTorch 1.10, NumPy 1.23.5, SciPy 1.10.1), with torch 2.0.1 (CPU). The full list is in
+  `env/pkgfn-requirements.txt`.
 
 **Every change** (also listed in the docstring of `pkgfn_authors.py`):
 
@@ -50,20 +68,40 @@ seeds, the $100k budget and the scoring all come from the stored benchmark (`../
    samples at once. On this network that needs more than 4 GB, and the runner's 16 GB has to
    hold several processes. A candidate's value doesn't depend on the chunk it is scored in.
 7. **Search effort, cut and measured.** The authors use 10·d = 70 restarts from 100·d = 700 raw
-   samples for every node input and every Thompson-sample maximizer, one restart at a time. On
-   this network one step at those settings takes 1–2 CPU-hours: the 10 Thompson-sample
-   maximizers alone take 221 s, the composition node 1,022 s, and each of the 37 or more
-   compositions on the atomize node about 111 s. The runs here use 2 restarts from 16 raw
-   samples for the KG searches and 10 restarts from 100 for the Thompson-sample maximizers. The
-   acquisition, discretization set, node choice and posterior-mean maximizer are unchanged.
-   `check/bench_pkgfn_search.py` measured what the cut loses on the same acquisition
-   (`out/bench_pkgfn_k1s0.json`): within 0.7% of the authors' best value on the composition
-   node, and identical (to 7 digits) on the atomize node.
+   samples for every node input and every Thompson-sample maximizer, one restart at a time. The
+   runs here use 2 restarts from 16 raw samples for the KG searches and 10 restarts from 100 for
+   the Thompson-sample maximizers. The acquisition, discretization set, node choice and
+   posterior-mean maximizer are unchanged. `check/bench_pkgfn_search.py` measured both settings
+   on the same acquisition, at the starting data of `kappa = 1`, seed 0
+   (`out/bench_pkgfn_k1s0.json`):
 
-**Reproducing one of the authors' examples (GPs-1, costs 1 and 49, budget 200).** The authors'
-`run_one_trial` with their settings: `repro/repro_gps1.py`, with the summary in
-`repro/gps1_summary.md`. Two things in their repository don't work as shipped:
+   | Search | Authors' setting (70 restarts / 700 raw) | 2 restarts / 16 raw |
+   |---|---|---|
+   | Composition node | 1,022 s, KG 0.002849 | 8.4 s, KG 0.002830 (99.3%) |
+   | Atomize node, first composition | 111 s, KG 0.0041341 | 3.4 s, KG 0.0041341 |
+   | Print node, first lot | 352 s | not measured: the benchmark was killed by its memory cap |
+   | 10 Thompson-sample maximizers plus local points | 221 s | – |
 
+**What it costs.** ⟨PKGFN COST⟩
+
+**Reproducing one of the authors' examples (GPs-1).** The authors' `run_one_trial` with their
+settings, on their GPs-1 problem: `repro/repro_gps1.py`, with the summary in
+`repro/gps1_summary.md` and their result files in `repro/results/`.
+- The setup: two nodes drawn from GP priors, costs 1 and 49, a 1-D input.
+- The paper (Buathong et al., ICML 2024, Appendix D.7) runs GPs-1 to a budget of 700 over 30
+  replications and reports pKGFN as performing comparably to the baselines there.
+- Here, for time, the budget is the runner's default of 200, with 3 pKGFN trials and 10 each for
+  EIFN and Random.
+
+⟨GPS1 TABLE⟩
+
+Per trial (0, 1, 2), the regret of the recommended design at cost 200 is:
+- pKGFN: 0.000, 1.252, 0.105;
+- EIFN: 0.231, 1.814, 0.024;
+- Random: 0.180, 0.088, 0.136.
+
+So the code runs as the authors describe and pKGFN lands where the baselines do, as the paper
+reports for GPs-1. Two things in their repository don't work as shipped:
 - Their GPs-1 runner hard-codes `impose_assump=False`, and in that mode pKGFN needs
   `parent_bounds`, which GPs-1 sets to `None` (TypeError). The reproduction uses
   `impose_assump=True`, the mode the alloy network needs.
@@ -72,20 +110,10 @@ seeds, the $100k budget and the scoring all come from the stored benchmark (`../
   x = −0.880. Regret is measured against the grid maximum. (`GPs2` can't be built as shipped: a
   ragged tensor in its constructor.)
 
-⟨GPS1 TABLE⟩
-
-## Results
-
-⟨TABLES⟩
-
-## How often the library planners pick a bound
-
-⟨BOUNDS⟩
-
 ## Ax's choices and the package versions
 
-Every Ax run used the generation strategy `Center+Sobol+MBM:fast`. After the 5 attached starting
-experiments, it generated one Sobol trial (all 20 seeds), then model-based trials:
+Every Ax run used the generation strategy `Center+Sobol+MBM:fast`. After the 5 attached
+starting experiments, it generated one Sobol trial (all 44 runs), then model-based trials:
 - model: `SingleTaskGP` with an RBF kernel and BoTorch's default priors, `GaussianLikelihood`
   with inferred noise (about 0.0065 at the first model-based step), and no BoTorch-level
   transforms;
@@ -97,7 +125,12 @@ experiments, it generated one Sobol trial (all 20 seeds), then model-based trial
 
 Each run's JSON records these choices (`ax_choices_first_mbm`, `ax_choices_last`, `ax_nodes`).
 Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, linear_operator
-0.6.2, Ax 1.4.0, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2. The pKGFN environment is listed above.
+0.6.2, Ax 1.4.0, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2. The full list is in
+`env/libref-requirements.txt`.
+
+## Which planners to keep, and which hand-written code to delete
+
+⟨KEEP DELETE⟩
 
 ## How the runs were made
 
@@ -105,7 +138,10 @@ Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, line
   (`systemd-run --scope -p MemoryMax=… -p MemorySwapMax=0`), so a process that outgrows its cap
   is killed alone and the runner survives. The caps add up to at most about 11.5 GB of the
   runner's 15.6 GB. Every process uses one thread.
-  - Caps come from measured peaks: Ax 0.58 GB, tiered 0.56 GB, BOFN 0.7 GB, pKGFN 1.6 GB.
+  - Measured peaks: Ax 0.57 GB, tiered 0.55 GB, BOFN 0.65 GB, random 0.57 GB, pKGFN 2 GB and
+    growing with the inventory (cap 3.5 GB).
+  - Mean time per run on this runner, sharing 4 vCPUs: Ax 36 s, tiered 2 min, BOFN 15 min,
+    random 19 s.
   - Two capped processes were killed and nothing else was affected: the pKGFN search benchmark
     (10 restarts optimized jointly need about 2.6 GB) and a first GPs-1 pKGFN attempt at a
     1.5 GB cap.
@@ -114,6 +150,8 @@ Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, line
   queue files, and `python common.py <planner> <kappa> <seed>` runs one cell.
 - **Logs.** Each cell has a log (`logs/<planner>_k<kappa>_s<seed>.log`) and its
   `/usr/bin/time -v` output (`.proc.log`).
+
+## What didn't fit, and how to finish it
 
 ⟨REMAINING⟩
 
@@ -125,9 +163,10 @@ Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, line
 | `ax_standard_bo.py`, `tiered_lib.py`, `bofn_reuse.py`, `network.py`, `pkgfn_authors.py`, `random_stored.py` | The planners |
 | `upstream.patch` | The two-line patch to the authors' code (change 3) |
 | `run_queue.py`, `queue*.txt` | Capped process queue and the cells it ran |
-| `analysis.py` | Tables (best tested, spend to reach a level, recommendations, paired tests, bounds) |
-| `check/` | pKGFN search benchmark and profile; 651's bound counts |
+| `analysis.py` | Tables (best tested, spend to reach a level, recommendations, paired tests, pKGFN per seed, bounds) |
+| `check/` | pKGFN search benchmark and profile, 651's bound counts, unfinished pKGFN rows |
 | `repro/` | GPs-1 reproduction with the authors' code |
+| `env/` | Frozen package lists of both environments |
 | `results/`, `ckpt/`, `logs/`, `out/` | Run results, saved states and models, logs, check outputs |
 
 These files were first written in run 51750159689, which ran out of memory before pushing

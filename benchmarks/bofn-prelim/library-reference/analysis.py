@@ -226,10 +226,10 @@ def pkgfn_seed_table(kappa):
     if not lib:
         return ""
     other = {src: {r["seed"]: r for r in load(src, kappa, "pkgfn")} for src in ("stored", "651")}
-    out = [f"#### `kappa = {kappa:g}`: pKGFN per seed, best tested alloy (% of the optimum) at $25k / $50k / $100k", "",
+    out = [f"#### `kappa = {kappa:g}`: pKGFN per seed, best tested alloy (% of the optimum) at $25k / $50k / $100k, and at the spend the authors' run has reached", "",
            "| Seed | Authors' code: spend so far | Authors' code | Stored (hand-written) | 651 (optimized search) | "
-           "Authors' code: recommended (best printed / posterior-mean maximizer) | Authors' code: steps C/A/L/T |",
-           "|---|---|---|---|---|---|---|"]
+           "At that spend: authors' / stored / 651 | Authors' code: recommended (best printed / posterior-mean maximizer) | Authors' code: steps C/A/L/T |",
+           "|---|---|---|---|---|---|---|---|"]
 
     def trip(rows, final=True):
         cells = []
@@ -251,7 +251,10 @@ def pkgfn_seed_table(kappa):
         o651 = trip(other["651"][s]["rows"]) if s in other["651"] else "–"
         rec = f"{100 * last.get('rec_printed', np.nan) / ys:.0f} / {100 * last.get('rec', np.nan) / ys:.0f}"
         spent = f"${last['spent'] / 1e3:.1f}k" + ("" if r["_final"] else " (running)")
-        out.append(f"| {s} | {spent} | {trip(rows, r['_final'])} | {sto} | {o651} | {rec} | {steps} |")
+        b = last["spent"]
+        same = " / ".join("–" if R is None else f"{100 * max(x['best_validated'] for x in R if x['spent'] <= b) / ys:.0f}"
+                          for R in (rows, other["stored"].get(s, {}).get("rows"), other["651"].get(s, {}).get("rows")))
+        out.append(f"| {s} | {spent} | {trip(rows, r['_final'])} | {sto} | {o651} | {same} | {rec} | {steps} |")
     return "\n".join(out)
 
 
