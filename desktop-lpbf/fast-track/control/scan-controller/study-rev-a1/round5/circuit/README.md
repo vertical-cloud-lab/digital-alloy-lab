@@ -31,7 +31,7 @@ review was measured on hardware: no board exists yet.
 4. [What I checked and found right](#4-what-i-checked-and-found-right)
 5. [What I could not check](#5-what-i-could-not-check)
 6. [How this was done](#6-how-this-was-done)
-7. [Checked again by the retry](#7-checked-again-by-the-retry-1747-to-1815-utc)
+7. [Checked again by the retry](#7-checked-again-by-the-retry-1747-to-1755-utc)
 
 ## 1. Findings
 
@@ -549,7 +549,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 | [`datasheets/`](datasheets/) | limits from every part's data sheet, and the public documents for the head, the link, the laser and the supply |
 | [`compare/`](compare/) | the earlier reviews' conclusions, extracted for the comparison |
 
-## 7. Checked again by the retry (17:47 to 18:15 UTC)
+## 7. Checked again by the retry (17:47 to 17:55 UTC)
 
 The first attempt (fable) ran out of its allowance after finishing this report. The retry (opus) did not redo it.
 It checked these things from the source files, without this review's scripts:
