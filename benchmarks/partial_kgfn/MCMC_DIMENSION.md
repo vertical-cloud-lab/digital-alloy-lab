@@ -125,10 +125,13 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    pays for a $300 atomization. Screening compositions in stages would need a multi-step or
    budget-aware rule. Keep the knowledge gradient's 8 fantasies and 257 inner points: 32
    fantasies or 1025 inner points changed which near-tied candidate won but not the regret or the
-   groups chosen, at 3.5 times the acquisition time (a probe on 8 seeds). **Two gaps qualify this
-   recommendation until they are checked** (written down on 2026-12-25, see the caveats): pKGFN
-   searched a weaker candidate set than EIFN (16 candidates per group and no gradient step, against
-   `optimize_acqf`), and no random-search arm was run.
+   groups chosen, at 3.5 times the acquisition time (a probe on 8 seeds). **PR 468 checked the two gaps
+   written down beforehand** (2026-12-25, [`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search); see the caveats). Random
+   search barely improves on the design's recommendation, and both methods end 3 to 6 times below
+   it at 24. A full candidate search for pKGFN (every eligible parent, gradient-refined inputs)
+   changes its choices but left atomization 11 to 71 times below the chosen group out of sample, so
+   most screened compositions would still stop at CALPHAD (an estimate of 97 to 99%). Its effect on
+   the lead over EIFN is untested.
 
 ## Using it
 
@@ -815,19 +818,22 @@ cheaper of the two).
 
 ## Caveats
 
-- **pKGFN on the LPBF network searched less hard than EIFN, and no random search was run**
-  (written down on 2026-12-25, before any check; untested until PR 468's check). EIFN picks each
-  point with BoTorch's `optimize_acqf` over all 13 inputs (128 Sobol raw samples plus 128
+- **pKGFN on the LPBF network searched less hard than EIFN** (written down on 2026-12-25 before any
+  check, and checked in PR 468 the same day: [`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search)). EIFN picks
+  each point with BoTorch's `optimize_acqf` over all 13 inputs (128 Sobol raw samples plus 128
   `sample_around_best` perturbations, then L-BFGS-B from 4 restarts). pKGFN
   ([`pkgfn_lpbf.py`](pkgfn_lpbf.py), `pkgfn_step`) scores at most 16 candidates per evaluation
   group (`group_candidates`: 8 Sobol inputs on random parent records, 8 near the recommendation on
-  the 4 best-scoring parents) and takes the argmax, with no gradient step. For atomization that is
-  at most 12 of the screened compositions at a step, so once 100 or more are screened most aren't
-  considered; the density and tensile groups score only their 16 best-scoring eligible records.
-  This touches recommendation 9 twice: pKGFN's lead over EIFN (a stronger search could raise or
-  lower it) and the 99% of screened compositions that stop at CALPHAD (an atomization outside the
-  12 is never seen). Separately, no arm sampled at random, so the runs don't show how much either
-  method gains over an uninformed policy on this network.
+  the 4 best-scoring parents) and takes the argmax, with no gradient step. At 9 states rebuilt from
+  the stored runs (seeds 0, 3 and 6 at 1, 12 and 22 full evaluations), a full search
+  ([`pkgfn_search.py`](orc/pkgfn_search.py): every eligible parent, inputs refined with L-BFGS-B)
+  raised a group's best knowledge gradient per dollar a median 1.5 to 3.1 times in sample. It changed
+  the chosen parent or inputs at 8 states and the chosen group at 3, 2 of them also out of sample.
+  It never brought atomization within 2 times of the chosen group out of sample. So the 99% holds in
+  substance, but whether the lead over EIFN depends on the search is untested; that would need
+  whole runs with the full search on many seeds. By a rule fixed before the later states came in,
+  the choices didn't change enough to propose them. The same check ran the random-search arm that
+  was missing (recommendation 9).
 - **Two benchmarks, most results on one.** Manu has 4 nodes with one or two inputs each (20
   inputs in the SAASBO variant), noiseless node functions, and `M = 8` NUTS draws per node, kept
   small (128 to 256 warmup steps; D adds 32 and 64). The third session added the lab's LPBF
@@ -948,7 +954,12 @@ Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17, 2026-12-20 and 202
 - **How far does a pKGFN step's peak memory grow?** With `--chunk 2` and the allocator settings,
   the 25 full-budget (a) runs that finished first peaked at 9.7 to 16.0 GiB (8.9 to 20.4 GiB by
   Slurm's count, with the died runs), and the 23 resumed runs at 11.7 to 24.1 GiB, so 32 GB was
-  enough; (d) peaked at 4.0 to 10.6 GiB.
+  enough; (d) peaked at 4.0 to 10.6 GiB. PR 468 found the main cause: with the knowledge
+  gradient's batched inputs, GPyTorch's fast predictive variance copies each node's cached factor
+  to the whole batch (257 × 8 × 8 copies of a 157 × 157 matrix late in a run, 3.2 GB per call),
+  and autograd keeps the copy. Its same-state checks compute values one inner point at a time and
+  gradients in GPyTorch's lazy layout, which gives the same values and peaks at about 3 GB there
+  ([`orc/pkgfn_search.py`](orc/pkgfn_search.py); `pkgfn_lpbf.py` is unchanged).
 - **Does a higher-fidelity knowledge gradient change pKGFN's choices or regret?** Its choices,
   yes; its regret, no. A probe reran pKGFN (a) from the same state as the full-budget runs with
   32 fantasies (8 seeds), 1025 inner points (8 seeds) or both (4 seeds), instead of 8 and 257
@@ -974,15 +985,21 @@ Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17, 2026-12-20 and 202
   (above). Until 16576486 finished the 23 seeds that died at ORC's file quotas, the comparison at
   24 covered the 25 that had finished, the easier seeds for every arm, which put the lead at 1.4
   times and EIFN's closing at about 60%; on all 48 it is about a third.
+- **Does pKGFN's result depend on its candidate search, and how does random search do?** (PR 468,
+  2026-12-25, [`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search)). Random search barely improves on the design's own
+  recommendation (refined regret 0.024 to 0.018 over 24 full evaluations); pKGFN (a) ends 5.0
+  times below it (6.0 by C's rule, lower on 47 of 48 seeds) and EIFN 3.3 times. A full candidate
+  search changes pKGFN's choices at most saved states but leaves atomization far from being chosen
+  (caveats), so the 99% of screened compositions that stop at CALPHAD is not an artifact of the 16
+  candidates; a rough extrapolation puts it at 97 to 99% with the full search.
 
 Still open:
 
-- **Does pKGFN's result depend on its candidate search, and how does random search do?** (written
-  down on 2026-12-25; being checked in PR 468). pKGFN's 16 candidates per group, with no gradient
-  step, against EIFN's `optimize_acqf` (caveats). Settled by comparing, on saved states, the best
-  knowledge gradient per dollar in each group under the 16-candidate search and a full one
-  (gradient-optimized inputs for every eligible parent, every eligible record where a group adds
-  no inputs), whole-run reruns with the full search, and a 48-seed random-search arm.
+- **Would a full candidate search change pKGFN's lead over EIFN?** Its choices change (above),
+  but nothing here measures the effect on regret: that needs whole runs with the full search
+  ([`orc/pkgfn_search.py`](orc/pkgfn_search.py) `run`) on many seeds. PR 468 didn't propose them,
+  since by the rule it fixed beforehand the choices didn't change materially, and a step of the
+  full search costs about 9 times the 16 candidates' acquisition time early in a run.
 - **Staged screening with a less myopic rule, and real CALPHAD data.** Whether a multi-step or
   budget-aware knowledge gradient atomizes screened compositions and does better, and whether
   real CALPHAD results are worth as little per dollar as the demo file's synthetic ones.

@@ -1,11 +1,25 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-25, PR 468's check of the two gaps).** Random search, missing until now, barely
+> improves on the design's own recommendation: at 24 full evaluations pKGFN (a)'s regret is 5.0
+> times lower than random search's (lower on 40 of 48 seeds; 6.0 times and 47 of 48 by C's rule),
+> and EIFN's 3.3 times. A full candidate search for pKGFN (every eligible parent, inputs refined
+> with L-BFGS-B), at 9 states rebuilt from the stored runs, changed the chosen parent or inputs at
+> 8 and the chosen group at 3 (2 of them also out of sample), and never brought atomization within
+> 2 times of the chosen group out of sample. So **the 99% of screened compositions that stop at
+> CALPHAD holds in substance** (97 to 99% by a rough extrapolation), and **pKGFN's lead over EIFN
+> stands as measured but can't be settled for a stronger search** without whole runs on many
+> seeds. By the rule fixed before the later states came in, the choices didn't change materially,
+> so no 48-seed rerun is proposed ([PR 468's check](#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search)).
+> The check also found why late pKGFN steps took so much memory: GPyTorch's fast predictive
+> variance copied each node's cached factor to the whole batch of inputs.
+
 > **Update (2026-12-25, two gaps in issue 464's comparison, written down before checking
 > them).** pKGFN scored at most 16 candidates per evaluation group and took the best, with no
 > gradient step, while EIFN searched with BoTorch's `optimize_acqf`; for atomization, the 16 cover
 > at most 12 of the screened compositions at a step. And there is no random-search arm. Both
 > touch pKGFN's lead over EIFN and the 99% of screened compositions that stop at CALPHAD, and
-> their effect is untested until PR 468's check on Dec 25 (caveats 6 and 7 in
+> PR 468 checked them the same day (the update above; caveats 6 and 7 in
 > [Issue 464 caveats](#issue-464-caveats)).
 
 > **Update (2026-12-23, issue 464's answer on all 48 seeds).** The 23 (a) seeds resumed from
@@ -1307,6 +1321,225 @@ cost doesn't credit a $300 powder whose payoff comes only through later single t
 tensile tests. A non-myopic or budget-aware acquisition tests that directly and is the better use
 of an array.
 
+### PR 468's check (2026-12-25): pKGFN's candidate search, and random search
+
+Caveats 6 and 7 below named two gaps in this comparison before anything was checked: pKGFN scored
+at most 16 candidates per group with no gradient step, against EIFN's `optimize_acqf`, and no arm
+sampled at random. PR 468 checked both on Dec 25, in two sessions on a GitHub Actions runner (4
+cores, 15 GB) with ORC's package versions (the first session was cut off at 12:49 UTC; the second
+finished its list). The node functions are the synthetic ones above, as in every run here. Tables:
+[`results_search/tables.md`](results_search/tables.md) (`summary.json` has every number).
+
+**In short.**
+
+- **Random search: both methods earn their keep.** 24 random full evaluations barely improve the
+  design's own recommendation (refined regret 0.024 to 0.018). At 24, pKGFN (a)'s regret is 5.0 times
+  lower than random search's (lower on 40 of 48 seeds; 6.0 times and 47 of 48 by C's rule), and
+  EIFN's 3.3 times lower (3.9 by C's rule).
+  Random single steps (7 seeds so far) do no better than random whole passes, so pKGFN's gain
+  comes from which steps it buys, not from buying cheap ones.
+- **pKGFN's lead over EIFN can't be settled with these runs.** As measured with the 16-candidate
+  search it stands (1.9 times at 16, 1.5 times at 24). A full search changes pKGFN's choices: the
+  chosen parent or inputs at 8 of 9 saved states, the chosen group at 3 in sample, and at 2 both
+  in sample and out of sample. Whether that raises or lowers the lead would take whole runs on many
+  seeds; two whole runs to about 1.5 full evaluations can't show it.
+- **The 99% holds in substance.** A full search raises atomization's best value about 3 times, but
+  the chosen group's value rises too. Re-scored out of sample, atomization stayed 11 to 71 times
+  below the chosen group wherever its value was positive, and never came within 2 times. A rough
+  extrapolation to the stored runs gives 1.4 to 3.2 times as many atomizations, with 97 to 99% of
+  screened compositions still stopping at CALPHAD. The whole runs with the full search atomized
+  nothing, like the stored runs over the same steps.
+- **By the rule fixed before the middle and late states came in, the choices are not materially
+  changed** (2 of 9 states with the group changed both ways, 3 needed; 0 with atomization within
+  2 times, 2 needed). So no 48-seed rerun is proposed.
+
+**Random search, 48 seeds** ([`random_lpbf.py`](random_lpbf.py)). Two arms start from C's
+16-point design and initial NUTS fit for each seed, with the stored runs' costs and budget; their
+random draws are seeded 464000 + seed. *Whole passes* buys 24 full evaluations at uniformly random
+points, scored by EIFN's rule. *Single steps* buys one step at a time, as pKGFN does: a group drawn
+uniformly among those that can run, an eligible parent record, new inputs drawn uniformly, and
+pKGFN's lineage rules, costs and scoring. Neither needs a model to choose, so the SAAS models are
+fitted, with the stored arms' NUTS seeds, only at the budgets read (0, 2, 4, 8, 12, 16, 20 and 24
+full evaluations). Geometric-mean regret over seeds:
+
+| arm | 0 | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| Random, whole passes, refined | 0.024 | 0.023 | 0.019 | 0.021 | 0.020 | 0.022 | 0.019 | 0.018 |
+| pKGFN (a), refined |  | 0.0077 | 0.0082 | 0.0075 | 0.0055 | 0.0047 | 0.0036 | 0.0035 |
+| pKGFN (d), refined |  | 0.014 | 0.0091 | 0.0069 | 0.0058 | 0.0054 | 0.0055 | 0.0046 (47) |
+| EIFN, `sample_around_best`, refined |  | 0.013 | 0.012 | 0.0099 | 0.0086 | 0.0089 | 0.0066 | 0.0054 |
+| Random, whole passes, C's rule | 0.025 | 0.023 | 0.023 | 0.022 | 0.022 | 0.025 | 0.023 | 0.021 |
+| pKGFN (a), C's rule |  | 0.015 | 0.015 | 0.0077 | 0.0047 | 0.0039 | 0.0037 | 0.0035 |
+| EIFN, C's runs, C's rule |  | 0.0095 | 0.0087 | 0.0060 | 0.0058 | 0.0062 | 0.0068 | 0.0047 |
+
+Column 0 is the design's own recommendation (random's checkpoint 0; the stored runs start from the
+same one). Random whole passes barely move it: 24 random full evaluations lower the refined regret
+from 0.024 to 0.018. **Every stored arm beats random search at every budget, under both scores**
+(sign-flip p ≤ 0.03 at every budget, p < 0.001 from 8 on). At 24, paired log10 regret against
+random, refined: pKGFN (a) −0.70 [−0.88, −0.52] (5.0 times lower; lower on 40 of 48 seeds), (d)
+−0.60 [−0.81, −0.39] (38 of 47), EIFN −0.52 [−0.70, −0.34] (37 of 48). By C's rule: (a) −0.78
+[−0.92, −0.65] (47 of 48), (d) −0.77, EIFN −0.59 and C's EIFN runs −0.66. pKGFN (a) gains most
+over random from 12 on (−0.56 to −0.72 refined); early, by C's rule, it gains less than EIFN (−0.17
+against −0.33 at 2).
+
+**Random single steps, 7 of 48 seeds so far** (seeds 0 to 6, run on cores the other jobs left
+free). They ask whether buying cheap single steps at all helps, without choosing them well. They
+don't: at 24, random single steps' refined regret is 0.037 against random whole passes' 0.018
+(lower on 1 of the 7 seeds), and by C's rule 0.021 against 0.021 (2 of 7). pKGFN (a) is lower
+than random single steps on all 7 seeds at 24, under both scores (−0.98 and −0.84 log10). So
+pKGFN's lead over whole passes comes from which steps it buys, not from buying cheap ones.
+
+**The same states** ([`pkgfn_search.py`](pkgfn_search.py) `same-state`). For seeds 0, 3 and 6,
+the state after each run's last step within 1, 12 and 22 full evaluations was rebuilt from the
+run's records, with each node's NUTS fit redone from the run's own seed. At every one of these
+states the 16-candidate search reproduces the logged next step to about 10 significant digits. That
+needs 2 threads, as the stored runs had on ORC: with 1 thread the refits take another
+floating-point path (at seed 3's step 17, CALPHAD's best value came out 13 times lower than
+logged). At each state, every group was searched four ways, which separates the two causes:
+
+- **16**: the 16 candidates as logged;
+- **16+grad**: the best of those 16 refined with gradients (L-BFGS-B through BoTorch's
+  `gen_candidates_scipy`), which changes only the inputs;
+- **all parents**: every eligible parent scored at its starting inputs, no gradient step, which
+  changes only which parents are considered;
+- **full**: both.
+
+Each search maximizes over the step's one set of 8 fantasies, so its best value is biased up. Each
+search's best candidate per group was therefore re-scored under 8 fresh sets (new fantasy normals,
+window draws and inner points: 64 fantasies in all), and the choices are read both ways. The
+settings are cheaper than a thorough search: 10 L-BFGS-B iterations, 1 Sobol start per parent (32
+for CALPHAD), and the gradient step from the best 4 starts (2 in the late states, which also score
+one candidate at a time).
+
+**What the full search changed** (per state; every group's values in
+[`results_search/tables.md`](results_search/tables.md)). The chosen group's best knowledge gradient
+per dollar divided by atomization's best shows how far atomization was from being chosen ("≤ 0":
+atomization's value was not positive). Compositions count CALPHAD records, the design's 16
+included.
+
+| state (seed:step) | full evaluations | compositions screened | chosen in sample: 16 → full | chosen out of sample: 16 → full | chosen ÷ atomization in sample, 16 / full | out of sample, 16 / full |
+|---|---|---|---|---|---|---|
+| 0:21 | 1 | 27 | single tracks (same) | single tracks (same) | 63 / 21 | ≤ 0 / 59 |
+| 0:170 | 12 | 69 | pads (same) | tensile → CALPHAD | ≤ 0 / 152 | ≤ 0 / ≤ 0 |
+| 0:275 | 22 | 91 | pads → single tracks | thermal → single tracks | ≤ 0 / 30 | ≤ 0 / 22 |
+| 3:17 | 1 | 23 | single tracks → CALPHAD | single tracks → CALPHAD | 98 / 36 | 53 / 16 |
+| 3:174 | 12 | 71 | density (same) | density (same) | 102 / 23 | 64 / 19 |
+| 3:308 | 22 | 125 | single tracks (same) | single tracks → thermal | 7 / 7 | ≤ 0 / ≤ 0 |
+| 6:24 | 1 | 30 | single tracks → CALPHAD | single tracks (same) | 294 / 146 | ≤ 0 / 71 |
+| 6:193 | 12 | 94 | single tracks (same) | single tracks (same) | 189 / 205 | ≤ 0 / ≤ 0 |
+| 6:315 | 22 | 125 | single tracks (same) | single tracks (same) | 11 / 11 | 9 / 11 |
+
+- **The chosen group** changed in sample at 3 of the 9 states (single tracks to CALPHAD at 3:17
+  and 6:24, pads to single tracks at 0:275), and at 2 of them (3:17 and 0:275) out of sample as
+  well. At 6:24 the in-sample change to
+  CALPHAD didn't hold out of sample. Out of sample alone it changed at 2 more (0:170 and 3:308),
+  between groups whose re-scored values lie within a standard error or two of each other. **The
+  chosen parent or inputs** changed at 8 of the 9.
+- **The two causes.** In sample, gradient-refined inputs alone (16+grad) raised a group's best value
+  by a median 1.25 to 2.45 times (CALPHAD 2.45, atomization 1.85, single tracks 1.47, pads 1.30,
+  thermal 1.25), and more parents alone (all parents) by 1.00 to 2.31 (thermal 2.31, atomization
+  1.74, CALPHAD 1.19, pads 1.08, single tracks 1.00); both together (full) by 1.45 to 3.10
+  (atomization 3.10, CALPHAD 2.79, thermal 2.67). So refined inputs matter most where a group's
+  inputs are continuous and few parents are eligible (CALPHAD, single tracks), and more parents
+  where many are (thermal); atomization gains from both. The group changes came from the gradient
+  step: 16+grad changed the group at 2 states, all parents at none, and the full search at 3.
+- **In-sample bias.** Each search's best value is its maximum over one set of 8 fantasies. Re-scored
+  under fresh fantasies, a search's best kept a median of only 0.13 to 0.33 of its in-sample value
+  (the 16 candidates 0.13, all parents 0.17, 16+grad and full 0.33). So much of a step's margin is
+  Monte Carlo noise, more so late in a run. At 0:170 the step's choice, pads at 0.62 ×1e-6 per
+  dollar in sample, came out at −0.50 ± 0.14 under fresh fantasies. At 3:308 no group's re-scored
+  value was above 0.04. Out of sample, the full search's best still beat the 16 candidates' by a
+  median 1.3 to 3.5 times per group.
+- **Atomization.** The full search raised atomization's best value a median 3.1 times in sample
+  (1.3 to 6.6), and 1.2 to 4.7 times out of sample at the 3 states where both values were positive.
+  But the chosen group's value rose too. Under the full search, the chosen group stayed 7 to 205
+  times above atomization in sample, and 11 to 71 times out of sample at the 6 states where
+  atomization's value was positive. It never came within 2 times.
+
+**The decision rule.** Fixed at 13:25 UTC, before the middle and late states came in, and posted
+in the PR thread: the choices count as materially changed if the full search changes the chosen
+group in sample and out of sample at 3 or more of the 9 states, or brings atomization within 2
+times of the chosen group out of sample at 2 or more. A changed parent or input alone doesn't
+count. Result: the group changed both ways at
+**2** of the 9 states, and atomization came within 2 times at **0**. **Not met**, so the
+choices are not materially changed, and no 48-seed rerun is proposed.
+
+**The cheaper settings.** Two checks of the settings above were queued after the 9 states: the
+atomization group alone at 3:308 with more effort (4 Sobol starts per parent, 20 iterations, the
+gradient step from the best 16 parents and all 16 candidates), and every group at 0:21 with the
+thorough settings (128 Sobol starts for CALPHAD, 8 refined; 4 per parent elsewhere; the gradient
+step from every parent and every candidate; 20 iterations). Both were still running when this was
+written; `tables.md` gets their results when they finish.
+
+**How far atomization was from being chosen in the stored runs.** Over the 48 stored (a) runs,
+16,883 steps, atomization was chosen at 65. At the 7,961 other steps where its best knowledge
+gradient per dollar was positive, the chosen group's value was a median 57 times atomization's
+(10th percentile 6.9 times). It was within 2 times at 1.3% of those steps, within 3 times at
+2.8% and within 5 times at 6.6%. The gap narrows over a run: a median of 105 times over the first
+8 full evaluations, 49 over the next 8 and 36 over the last (within 2 times: 0.6%, 1.0% and
+2.2%). Read with how much the full
+search narrows the gap, these give a rough idea of how many more steps would atomize.
+
+**What that means for the 99%.** In the stored runs the gap was smallest late in a run, where the
+full search narrowed it least. In sample, the full search divided the chosen group's lead over
+atomization by 2.0 to 3.0 at the three states at 1 full evaluation, by 4.3 and 0.9 at 12, and by
+0.9 and 1.0 at 22 (at 0:170 and 0:275 atomization's 16-candidate value wasn't positive).
+Narrowing each stored step's gap by the factor from its third of the budget (2.7 in the first,
+0.9 to 4.3 in the second, 1 in the last) would make atomization win at 28 to 143 more of the
+16,883 steps (63 with 2.6 in the second third), against the 65 where it won. That is between about
+1.4 and 3.2 times as many atomizations, with 97 to 99% of the screened compositions still stopping
+at CALPHAD. This is
+an extrapolation from 7 states, and in-sample values overstate both sides (below), so read it as
+an order of magnitude: a full search would not turn pKGFN into a staged screener.
+
+**Whole runs with the full search, 2 seeds** (`pkgfn_search.py run`, the first session). Seeds 0
+and 1 ran 30 steps each from the stored runs' design, fits and seeds, choosing every step by the
+full search (with the cheaper settings), and reached 1.49 and 1.06 full evaluations. They chose
+much the same groups as the stored runs over the same budget (CALPHAD/energy/scan/thermal 14/14/1/1
+against 13/15/0/1 for seed 0, 19/9/2/0 against 19/11/0/0 for seed 1), screened 14 and 19
+compositions against 13 and 19, and atomized none, like the stored runs. At 5 and 3 of their 30
+steps the 16 candidates would have chosen another group. Their regret was higher than the stored
+runs' at 7 of the 9 budgets compared (refined) and at 6 of 9 by C's rule, and equal at the rest.
+That is two seeds over the first 1 to 1.5 full evaluations, and these runs used 1 thread, so their
+NUTS refits also differ from the stored runs' after the first one (see below): they show the
+choices staying alike, not a difference in regret. The full search took 9 times the 16-candidate
+search's acquisition time per step (303 and 284 s against 35 and 33 s).
+
+**Memory: why late states grew to many gigabytes.** Rebuilt late states (about 300 steps, 160
+records on the busiest node) ran out of memory on the runner: two at once took it down to 0.4 GB free within 2 seconds, and
+one scoring a single candidate at a time reached 8.4 GB before the kernel killed it.
+PyTorch's profiler traced it to the posterior: `pkgfn_lpbf.propagate_mean_var` passes each node's
+model inputs shaped *groups × chunk × fantasies × draws × 1 × d*, and under GPyTorch's fast
+predictive variance the product with the node's cached root (n × k) is broadcast and copied to the
+whole batch: 257 × 1 × 8 × 8 copies of a 157 × 157 matrix, 3.2 GB per call, which autograd then
+keeps for the backward pass. `pkgfn_search.py` now computes values without gradients one inner point
+at a time, in pieces of 32 (`PKGFN_PIECE`), and values with gradients in the lazy batch layout with
+eager kernels off (`PKGFN_LIGHT=1`, the default). At seed 0's step 21 the 16 candidates' values are
+bitwise identical, gradients agree to 6e-13, and the best value matches the log. At seed 3's step
+308 the peak is 4.1 GB at chunk 2, and about 3 GB at chunk 1, and the best value matches the log
+to 9 digits. `pkgfn_lpbf.py` is unchanged, so the stored runs' code path is the one they ran.
+The same copying likely explains why ORC's long (a) runs peaked at 10 to 24 GiB late in a run; a
+rerun with this layout would need far less memory per task.
+
+**What changes in the docs and the videos.** Nothing measured before changes: the stored runs, the
+lead over EIFN as measured (1.9 times at 16, 1.5 at 24), the 99% (6044 of 6100), and every number
+in both videos stand. What changes is how they are qualified:
+
+- this file: the 2026-12-25 update at the top and caveats 6 and 7 below, which called the two gaps
+  untested (now checked, with what the check found);
+- [`../MCMC_DIMENSION.md`](../MCMC_DIMENSION.md): recommendation 9's closing sentence ("Two gaps
+  qualify this recommendation until they are checked"), the caveat on the candidate search, and the
+  open question on it, which this answers in part;
+- PR 468's description, which gains this check.
+
+No statement in the two videos (`../video/narration.json`) is contradicted, so none has to change.
+Three are worth a qualifier if the videos are cut again: `s4_lead16` and `s4_lead24` (the lead is
+pKGFN's with its 16-candidate search; a stronger search changes its choices, with an untested
+effect on regret), `s5_all` (the 99%: a full search would raise the atomized share from about 1%
+to 1 to 3%), and `s6_open` (a stronger candidate search is a third open question). Random search
+would make a useful reference line in `s4_watch`: it stays near the design's regret, 3 to 6 times
+above both methods at 24.
+
 ### Issue 464 caveats
 
 **Caveats.** (1) 23 of the 48 (a) runs at the full budget are runs resumed from the logs of
@@ -1323,8 +1556,8 @@ they give read 0.0000 and count as 5e-5). (5) The candidate sets
 are discrete (16 per group, half local), and pKGFN is the port's: mixture fantasies, plug-in
 means through the network for the inner value, one step at a time (q = 1).
 
-(6) **The two methods were not searched equally hard** (written down on 2026-12-25, before any
-check; its effect is untested until the check in PR 468). EIFN picks each point with BoTorch's
+(6) **The two methods were not searched equally hard** (written down on 2026-12-25 before any
+check, and checked the same day: [PR 468's check](#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search)). EIFN picks each point with BoTorch's
 `optimize_acqf` over all 13 inputs: 128 Sobol raw samples plus 128 `sample_around_best`
 perturbations, then L-BFGS-B from 4 restarts (up to 100 iterations). pKGFN (`pkgfn_step`) scores
 at most 16 candidates per group (`group_candidates`) and takes the argmax, with no gradient step.
@@ -1337,8 +1570,14 @@ records. Two results rest on this search: **pKGFN's lead over EIFN**, which a st
 could raise or lower (a better maximizer of the knowledge gradient isn't always a better choice
 for regret), and **the 99% of screened compositions that stop at CALPHAD**, since an atomization
 whose knowledge gradient per dollar is highest on a composition outside the 12 is never seen.
-(7) **There is no random-search arm.** Neither method was run against random search on this
-network, so these runs don't show how much either gains over an uninformed policy at this budget.
+**What the check found:** a full search (every eligible parent, inputs refined with L-BFGS-B)
+changes pKGFN's choices, the parent or inputs at 8 of 9 saved states and the group at 3 (2 of
+them also out of sample), but leaves atomization 11 to 71 times below the chosen group out of
+sample. So the 99% holds in substance (97 to 99% by a rough extrapolation). Its effect on the lead
+over EIFN is untested: that needs whole runs with the full search on many seeds, and by the rule
+fixed beforehand the choices didn't change enough to propose them. (7) **Random search** (no arm
+until PR 468's check): 24 random full evaluations barely improve the design's recommendation, and
+every arm here ends 3 to 6 times below random search at 24, under both scores.
 
 ## Caveats
 
@@ -1604,6 +1843,33 @@ The follow-ups (PR 468), from a folder under `/nobackup` on 2026-12-17 and from 
 The environment lock is in [`results_pkgfn/env/`](results_pkgfn/env/): the first run's pins and
 modules, except `tqdm` 4.70.2 instead of 4.70.1.
 
+PR 468's check (2026-12-25), run on a GitHub Actions runner (4 cores, 15 GB) with ORC's package
+versions ([`results_pkgfn/env/`](results_pkgfn/env/)), not on ORC:
+
+| file | what it does |
+|---|---|
+| [`random_lpbf.py`](random_lpbf.py) | the two random-search arms (whole passes; single steps), from the stored design and fits, scored at 2 to 24 full evaluations |
+| [`pkgfn_search.py`](pkgfn_search.py), [`../test_pkgfn_search.py`](../test_pkgfn_search.py) | pKGFN's full candidate search (every eligible parent, gradient-refined inputs), states rebuilt from the stored runs (`same-state`) and whole runs (`run`), and its 13 tests; the memory-light posterior (`PKGFN_LIGHT`, `PKGFN_PIECE`) |
+| [`search_analyze.py`](search_analyze.py) | the tables ([`results_search/tables.md`](results_search/tables.md), `summary.json`) |
+
+```bash
+# from the repo root, with ORC's package versions
+for s in $(seq 0 47); do
+  OMP_NUM_THREADS=1 python -m benchmarks.partial_kgfn.orc.random_lpbf --arm full --seed $s \
+    --out benchmarks/partial_kgfn/orc/results_random            # and --arm steps
+done
+# a same state: 2 threads for the refits, as on ORC, so the rebuilt state matches the log
+OMP_NUM_THREADS=2 SEARCH_THREADS=1 KG_CHUNK=1 python -m benchmarks.partial_kgfn.orc.pkgfn_search \
+  same-state --seed 3 --steps 308 --out benchmarks/partial_kgfn/orc/results_search --maxiter 10 \
+  --n-raw 1 --n-raw-calphad 32 --calphad-starts 2 --refine-top 2 --s16-grad-top 2 --fresh 8
+# a whole run with the full search (the first session: 1 thread, stopped after 30 steps)
+OMP_NUM_THREADS=1 python -m benchmarks.partial_kgfn.orc.pkgfn_search run --seed 0 --maxiter 10 \
+  --n-raw 1 --n-raw-calphad 32 --calphad-starts 3 --refine-top 3 --parts s16 all full \
+  --max-seconds <s>
+python -m benchmarks.partial_kgfn.orc.search_analyze
+python -m pytest benchmarks/partial_kgfn/test_pkgfn_search.py
+```
+
 ## Data
 
 Every file this run wrote under `out/` and `env/` in its ORC folder has a copy with a matching
@@ -1810,6 +2076,25 @@ from. Per folder ([`data_table.py`](data_table.py) `results_pkgfn/resume`):
 Only on ORC there, and not needed to reuse the results: the code snapshot and the copies of
 committed files above. The Dec 23 session wrote nothing on ORC: it read `sacct`, ran the fetch's
 `unscrub_logs.py` (no log had a scrubbed number, so it changed nothing) and streamed the files.
+
+### PR 468's check (2026-12-25)
+
+Run on a GitHub Actions runner, not on ORC, so nothing of it is on ORC. Every result is on this
+branch:
+
+- [`results_random/random/q1/`](results_random/random/q1/): `full_seed<s>.json`, random whole
+  passes for seeds 0 to 47, and `steps_seed<s>.json`, random single steps, lowest seeds first. Each
+  has the regret history at 0, 2, 4, 8, 12, 16, 20 and 24 full evaluations (both scores, the
+  recommendation and its inputs), the settings, threads, time and peak memory.
+- [`results_search/same_state/`](results_search/same_state/): `seed<s>_step<t>.json`, one per
+  rebuilt state: per group and search the best candidate (parent, inputs, knowledge gradient per
+  dollar, candidates scored, time), its fresh re-scorings, the logged next step and the check
+  against it, the settings, threads and peak memory.
+- `results_search/checks/<check>/same_state/`: the cheaper-settings checks, in the same format.
+- [`results_search/runs/`](results_search/runs/): the two whole runs with the full search
+  (`full_search_seed0.json`, `full_search_seed1.json`; the first session).
+- [`results_search/tables.md`](results_search/tables.md), `summary.json`: written by
+  `search_analyze.py` from the above and the stored runs.
 
 ### Zenodo
 
