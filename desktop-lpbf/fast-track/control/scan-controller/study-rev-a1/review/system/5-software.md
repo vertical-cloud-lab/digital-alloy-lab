@@ -306,6 +306,30 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     head's acceptance test has a number to read: zero failed frames in ten minutes of jumps with the stages and
     the vibrator running (A8).
 
+    **The filter tried on the C core (added 13:45 UTC).** PR 556 put F23 off because the frame count belongs in
+    `main.c`, which the runner cannot build. The filter is in `xy2_poll()` in the core, which the runner can
+    build. [`checks/status_filter_trial.py`](checks/status_filter_trial.py) changes that function in a temporary
+    copy (PR 556's files are untouched) and compares three builds at `213aabbe`. Time is counted in whole
+    milliseconds: 100 frames, then one poll. Simulated:
+
+    | The head's frame is wrong... | as PR 556 is | a fault on three polls running | a fault when every poll for 2 ms was bad |
+    |---|---|---|---|
+    | at one tick, or at two running | `HEAD_STATUS`, list cut | no fault; the list runs to its end | the same |
+    | at three ticks running | `HEAD_STATUS` | `HEAD_STATUS` | `HEAD_STATUS` |
+    | for good: the head dies | 100 more frames with the gate on (1 ms) | 300 (3 ms) | 300 (3 ms) |
+    | while three packets arrive inside one millisecond | `HEAD_STATUS` | **`HEAD_STATUS`** | no fault |
+    | at every other tick for a whole list (425 of 850 ticks) | `HEAD_STATUS` at the first | no fault, and nothing reports it | the same |
+    | at one tick in the pause between two lists | fault; the next list is refused | no fault; the next list is accepted | the same |
+    | at the moment `ARM` is asked for | `NAK HEAD`; accepted when asked again | the same | the same |
+
+    Two things I had not seen when I wrote the fix. **"Three polls" has to be counted in milliseconds, not in
+    polls.** `xy2_poll()` runs at the 1 ms tick and again for every USB packet (`xy2_handle_frame()`), so three
+    packets arriving together, as in a layer's upload during the pause, are three polls of the same moment
+    (the fourth row). And **the filter without the count hides a noisy line altogether** (the fifth row), so the
+    count is the half that cannot be left out: it is the only thing that would show such a line. The filter
+    costs 2 ms of light when a head really dies: 3 ms in all, against the 75 ms the board's own timer allows.
+    `ARM` still decides on one frame; a refusal there comes before any light, and the next request is accepted.
+
 ## 5. What I did not check
 
 The PIO programs' timing on real pins, the emulator results in PR 649, and anything about the laser's and the

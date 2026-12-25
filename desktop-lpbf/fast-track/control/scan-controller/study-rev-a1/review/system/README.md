@@ -111,6 +111,7 @@ after PR 556's fixes.
 | `one_bad_status_frame.py` | what one wrong status frame from the head does, for one 1 ms poll, in a list and between lists | S2, F23 |
 | `posack_ignored.py` | whether anything acts when the head's status says a mirror is not where it was told to be | B2 |
 | `analog_between_marks.py` | what the 0-10 V output holds while the gate is off, and where the beam rests | item 3, section 2a |
+| `status_filter_trial.py` | F23's filter tried on a temporary copy of the C core: count polls, or count milliseconds | F23 |
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
@@ -255,6 +256,15 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
    loop that already reads every frame, report the count, and fault on three bad polls running (3 ms, against
    the 150 ms this path had and the 75 ms the board's own timer allows). The head's first test then has a number
    to read ([item 5](5-software.md), section 4, point 24).
+   *Tried at 13:45 UTC on a temporary copy of the C core
+   ([`checks/status_filter_trial.py`](checks/status_filter_trial.py), simulated; PR 556's files untouched).
+   The filter works, with one correction to what I asked for: it has to count milliseconds, not polls, because
+   every USB packet polls too, and three packets inside one millisecond trip a count of three polls. Counted as
+   "every poll bad for 2 ms", one or two bad ticks no longer end the list, a bad tick in the pause no longer
+   refuses the next list, and a head that dies is cut after 300 frames (3 ms) instead of 100. The filter is in
+   the core, so it can be written and tested on the runner; only the count of failed frames needs `main.c`. The
+   count is the half that cannot be left out: with the filter alone, a line that is bad at every other poll
+   runs a whole list and nothing reports it.*
 10. **S13's fix is a test on a join, and the merge is still to come (added 13:16 UTC).** PR 556 did not merge
     PR 510. Its `tests/pr510_join.py` makes the joined `ftctl/` in a temporary folder, from PR 510's pinned commit
     (`bda5bdc4`) and its own tree, and `tests/pr510_scenarios.py` runs eleven cases on it. I ran both from here
@@ -301,7 +311,8 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
       (`sequences_on_the_rig.py`).
     - **Note 7, the 2 s rule (F21), written down.** It is now where the camera's `capture()` is declared and in
       the beat's README. The real calls are still to be timed on the Pi.
-    - **Still open from these notes,** as that commit says: F23 (note 9), F19 (note 5), F16 and F10.
+    - **Still open from these notes,** as that commit says: F23 (note 9), F19 (note 5), F16 and F10. Of F23,
+      the filter can be written and tested on the runner; note 9 has a trial of it (added 13:45 UTC).
     - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
       list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
       station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
