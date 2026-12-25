@@ -1,0 +1,24 @@
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/results/k0.5/bofn_reuse_lib_s5.json 816.4048039913177
+	Command being timed: "/tmp/libref-venv/bin/python common.py bofn_reuse_lib 0.5 5"
+	User time (seconds): 728.38
+	System time (seconds): 65.23
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 13:39.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 673748
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 29647035
+	Voluntary context switches: 719
+	Involuntary context switches: 64490
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9248
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

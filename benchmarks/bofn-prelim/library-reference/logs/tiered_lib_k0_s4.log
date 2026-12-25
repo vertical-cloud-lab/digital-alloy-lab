@@ -1,0 +1,24 @@
+10:20:28 tiered k0 s4 it  1 full  $   6440 best 0.0436 logNEI -5.87 bound 3/3 1.2s
+10:20:30 tiered k0 s4 it  2 full  $  10640 best 0.0436 logNEI -4.54 bound 3/3 1.5s
+10:20:32 tiered k0 s4 it  3 full  $  14840 best 0.0436 logNEI -4.37 bound 2/3 2.4s
+10:20:35 tiered k0 s4 it  4 full  $  19040 best 0.0436 logNEI -4.38 bound 3/3 2.6s
+10:20:37 tiered k0 s4 it  5 full  $  23240 best 0.1157 logNEI -5.05 bound 2/3 2.2s
+10:20:40 tiered k0 s4 it  6 full  $  27440 best 0.1157 logNEI -4.46 bound 3/3 2.4s
+10:20:44 tiered k0 s4 it  7 full  $  31640 best 0.1532 logNEI -4.00 bound 2/3 3.6s
+10:20:48 tiered k0 s4 it  8 full  $  35840 best 0.1532 logNEI -4.81 bound 1/3 3.9s
+10:20:51 tiered k0 s4 it  9 full  $  40040 best 0.2471 logNEI -5.45 bound 1/3 3.8s
+10:20:56 tiered k0 s4 it 10 full  $  44240 best 0.2669 logNEI -5.10 bound 0/3 4.7s
+10:21:02 tiered k0 s4 it 11 full  $  48440 best 0.2669 logNEI -4.82 bound 0/3 5.6s
+10:21:08 tiered k0 s4 it 12 full  $  52640 best 0.2669 logNEI -5.16 bound 0/3 5.9s
+10:21:14 tiered k0 s4 it 13 full  $  56840 best 0.2669 logNEI -5.51 bound 0/3 6.6s
+10:21:21 tiered k0 s4 it 14 full  $  61040 best 0.2669 logNEI -6.60 bound 0/3 7.1s
+10:21:29 tiered k0 s4 it 15 full  $  65240 best 0.2669 logNEI -5.28 bound 0/3 7.2s
+10:21:37 tiered k0 s4 it 16 full  $  69440 best 0.2669 logNEI -4.54 bound 0/3 8.0s
+10:21:45 tiered k0 s4 it 17 full  $  73640 best 0.2669 logNEI -5.76 bound 0/3 8.6s
+10:21:54 tiered k0 s4 it 18 full  $  77840 best 0.2669 logNEI -5.02 bound 0/3 8.2s
+10:22:03 tiered k0 s4 it 19 full  $  82040 best 0.3432 logNEI -4.20 bound 0/3 9.4s
+10:22:13 tiered k0 s4 it 20 full  $  86240 best 0.3599 logNEI -4.18 bound 0/3 10.0s
+10:22:22 tiered k0 s4 it 21 full  $  90440 best 0.3599 logNEI -4.40 bound 0/3 8.7s
+10:22:33 tiered k0 s4 it 22 full  $  94640 best 0.3599 logNEI -3.87 bound 0/3 10.9s
+10:22:44 tiered k0 s4 it 23 full  $  98840 best 0.3848 logNEI -4.37 bound 0/3 11.1s
+10:22:46 done in 139s

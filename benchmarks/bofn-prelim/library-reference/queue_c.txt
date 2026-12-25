@@ -1,0 +1,120 @@
+ax_ei 0 0
+ax_ei 0 1
+ax_ei 0 2
+ax_ei 0 3
+ax_ei 0 4
+ax_ei 0 5
+ax_ei 0 6
+ax_ei 0 7
+ax_ei 0 8
+ax_ei 0 9
+ax_ei 0 10
+ax_ei 0 11
+tiered_lib 0 0
+tiered_lib 0 1
+tiered_lib 0 2
+tiered_lib 0 3
+tiered_lib 0 4
+tiered_lib 0 5
+tiered_lib 0 6
+tiered_lib 0 7
+tiered_lib 0 8
+tiered_lib 0 9
+tiered_lib 0 10
+tiered_lib 0 11
+random_stored 0 0
+random_stored 0 1
+random_stored 0 2
+random_stored 0 3
+random_stored 0 4
+random_stored 0 5
+random_stored 0 6
+random_stored 0 7
+random_stored 0 8
+random_stored 0 9
+random_stored 0 10
+random_stored 0 11
+ax_ei 0.5 0
+ax_ei 0.5 1
+ax_ei 0.5 2
+ax_ei 0.5 3
+ax_ei 0.5 4
+ax_ei 0.5 5
+ax_ei 0.5 6
+ax_ei 0.5 7
+ax_ei 0.5 8
+ax_ei 0.5 9
+ax_ei 0.5 10
+ax_ei 0.5 11
+tiered_lib 0.5 0
+tiered_lib 0.5 1
+tiered_lib 0.5 2
+tiered_lib 0.5 3
+tiered_lib 0.5 4
+tiered_lib 0.5 5
+tiered_lib 0.5 6
+tiered_lib 0.5 7
+tiered_lib 0.5 8
+tiered_lib 0.5 9
+tiered_lib 0.5 10
+tiered_lib 0.5 11
+random_stored 0.5 0
+random_stored 0.5 1
+random_stored 0.5 2
+random_stored 0.5 3
+random_stored 0.5 4
+random_stored 0.5 5
+random_stored 0.5 6
+random_stored 0.5 7
+random_stored 0.5 8
+random_stored 0.5 9
+random_stored 0.5 10
+random_stored 0.5 11
+# ax_ei 0 12
+# ax_ei 0 13
+# ax_ei 0 14
+# ax_ei 0 15
+# ax_ei 0 16
+# ax_ei 0 17
+# ax_ei 0 18
+# ax_ei 0 19
+# tiered_lib 0 12
+# tiered_lib 0 13
+# tiered_lib 0 14
+# tiered_lib 0 15
+# tiered_lib 0 16
+# tiered_lib 0 17
+# tiered_lib 0 18
+# tiered_lib 0 19
+# random_stored 0 12
+# random_stored 0 13
+# random_stored 0 14
+# random_stored 0 15
+# random_stored 0 16
+# random_stored 0 17
+# random_stored 0 18
+# random_stored 0 19
+# ax_ei 0.5 12
+# ax_ei 0.5 13
+# ax_ei 0.5 14
+# ax_ei 0.5 15
+# ax_ei 0.5 16
+# ax_ei 0.5 17
+# ax_ei 0.5 18
+# ax_ei 0.5 19
+# tiered_lib 0.5 12
+# tiered_lib 0.5 13
+# tiered_lib 0.5 14
+# tiered_lib 0.5 15
+# tiered_lib 0.5 16
+# tiered_lib 0.5 17
+# tiered_lib 0.5 18
+# tiered_lib 0.5 19
+# random_stored 0.5 12
+# random_stored 0.5 13
+# random_stored 0.5 14
+# random_stored 0.5 15
+# random_stored 0.5 16
+# random_stored 0.5 17
+# random_stored 0.5 18
+# random_stored 0.5 19

@@ -1,0 +1,24 @@
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/results/k0/tiered_lib_s1.json 133.2834050655365
+	Command being timed: "/tmp/libref-venv/bin/python common.py tiered_lib 0 1"
+	User time (seconds): 100.15
+	System time (seconds): 8.09
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:17.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 562700
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 3706938
+	Voluntary context switches: 334
+	Involuntary context switches: 18424
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 13872
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

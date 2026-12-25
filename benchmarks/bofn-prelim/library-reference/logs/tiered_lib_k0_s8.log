@@ -1,0 +1,27 @@
+10:30:07 tiered k0 s8 it  1 full  $   6440 best -0.0336 logNEI -3.61 bound 1/3 1.5s
+10:30:09 tiered k0 s8 it  2 full  $  10640 best 0.2184 logNEI -4.15 bound 3/3 1.7s
+10:30:11 tiered k0 s8 it  3 full  $  14840 best 0.2184 logNEI -4.47 bound 3/3 1.7s
+10:30:13 tiered k0 s8 it  4 full  $  19040 best 0.2184 logNEI -4.37 bound 2/3 2.4s
+10:30:16 tiered k0 s8 it  5 reuse $  21740 best 0.2184 logNEI -5.76 bound 1/2 2.8s
+10:30:19 tiered k0 s8 it  6 full  $  25940 best 0.2184 logNEI -5.59 bound 3/3 2.8s
+10:30:22 tiered k0 s8 it  7 full  $  30140 best 0.2184 logNEI -6.81 bound 3/3 3.1s
+10:30:26 tiered k0 s8 it  8 reuse $  32840 best 0.2184 logNEI -7.28 bound 1/2 3.7s
+10:30:30 tiered k0 s8 it  9 reuse $  35540 best 0.2184 logNEI -5.49 bound 0/2 4.2s
+10:30:34 tiered k0 s8 it 10 reuse $  38240 best 0.2184 logNEI -6.13 bound 1/2 3.8s
+10:30:38 tiered k0 s8 it 11 reuse $  40940 best 0.2184 logNEI -6.65 bound 1/2 4.3s
+10:30:43 tiered k0 s8 it 12 full  $  45140 best 0.2184 logNEI -6.80 bound 3/3 4.5s
+10:30:47 tiered k0 s8 it 13 reuse $  47840 best 0.2184 logNEI -7.28 bound 2/2 4.6s
+10:30:52 tiered k0 s8 it 14 reuse $  50540 best 0.2184 logNEI -7.58 bound 2/2 4.3s
+10:30:56 tiered k0 s8 it 15 full  $  54740 best 0.2184 logNEI -9.27 bound 2/3 4.2s
+10:31:01 tiered k0 s8 it 16 reuse $  57440 best 0.2184 logNEI -8.33 bound 0/2 5.4s
+10:31:06 tiered k0 s8 it 17 full  $  61640 best 0.3093 logNEI -10.57 bound 2/3 4.7s
+10:31:11 tiered k0 s8 it 18 full  $  65840 best 0.3315 logNEI -4.40 bound 2/3 5.2s
+10:31:17 tiered k0 s8 it 19 full  $  70040 best 0.3315 logNEI -6.55 bound 2/3 5.6s
+10:31:22 tiered k0 s8 it 20 full  $  74240 best 0.3315 logNEI -6.71 bound 2/3 5.4s
+10:31:28 tiered k0 s8 it 21 full  $  78440 best 0.3315 logNEI -7.92 bound 2/3 5.1s
+10:31:34 tiered k0 s8 it 22 reuse $  81140 best 0.3315 logNEI -7.59 bound 2/2 6.1s
+10:31:40 tiered k0 s8 it 23 full  $  85340 best 0.3315 logNEI -8.26 bound 1/3 6.0s
+10:31:46 tiered k0 s8 it 24 full  $  89540 best 0.3315 logNEI -8.80 bound 2/3 6.3s
+10:31:53 tiered k0 s8 it 25 full  $  93740 best 0.3315 logNEI -7.66 bound 3/3 6.4s
+10:31:59 tiered k0 s8 it 26 full  $  97940 best 0.4186 logNEI -9.97 bound 1/3 6.7s
+10:32:02 done in 117s

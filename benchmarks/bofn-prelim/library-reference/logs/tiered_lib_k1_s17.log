@@ -1,0 +1,26 @@
+09:38:24 tiered k1 s17 it  1 full  $   6440 best 0.2284 logNEI -5.05 bound 0/3 1.5s
+09:38:25 tiered k1 s17 it  2 full  $  10640 best 0.2284 logNEI -3.65 bound 2/3 1.4s
+09:38:27 tiered k1 s17 it  3 full  $  14840 best 0.2284 logNEI -3.74 bound 3/3 1.5s
+09:38:29 tiered k1 s17 it  4 full  $  19040 best 0.2284 logNEI -4.23 bound 1/3 1.8s
+09:38:31 tiered k1 s17 it  5 full  $  23240 best 0.2284 logNEI -3.99 bound 1/3 2.2s
+09:38:34 tiered k1 s17 it  6 full  $  27440 best 0.2284 logNEI -4.11 bound 1/3 2.7s
+09:38:37 tiered k1 s17 it  7 reuse $  30140 best 0.2284 logNEI -4.14 bound 0/2 2.9s
+09:38:40 tiered k1 s17 it  8 full  $  34340 best 0.2533 logNEI -3.20 bound 1/3 3.2s
+09:38:43 tiered k1 s17 it  9 full  $  38540 best 0.4128 logNEI -3.42 bound 1/3 3.2s
+09:38:47 tiered k1 s17 it 10 full  $  42740 best 0.4461 logNEI -3.66 bound 1/3 3.5s
+09:38:50 tiered k1 s17 it 11 full  $  46940 best 0.4461 logNEI -4.03 bound 1/3 3.3s
+09:38:54 tiered k1 s17 it 12 full  $  51140 best 0.4461 logNEI -5.29 bound 0/3 3.6s
+09:38:57 tiered k1 s17 it 13 full  $  55340 best 0.4461 logNEI -5.28 bound 1/3 3.3s
+09:39:01 tiered k1 s17 it 14 full  $  59540 best 0.4461 logNEI -5.33 bound 1/3 3.5s
+09:39:05 tiered k1 s17 it 15 reuse $  62240 best 0.4461 logNEI -5.64 bound 1/2 4.2s
+09:39:09 tiered k1 s17 it 16 full  $  66440 best 0.4461 logNEI -6.05 bound 1/3 4.4s
+09:39:14 tiered k1 s17 it 17 reuse $  69140 best 0.4461 logNEI -7.71 bound 1/2 4.3s
+09:39:18 tiered k1 s17 it 18 full  $  73340 best 0.4461 logNEI -7.60 bound 1/3 4.1s
+09:39:23 tiered k1 s17 it 19 reuse $  76040 best 0.4461 logNEI -7.08 bound 1/2 5.7s
+09:39:29 tiered k1 s17 it 20 full  $  80240 best 0.4474 logNEI -6.66 bound 1/3 6.0s
+09:39:35 tiered k1 s17 it 21 full  $  84440 best 0.4474 logNEI -7.40 bound 1/3 5.6s
+09:39:41 tiered k1 s17 it 22 full  $  88640 best 0.4474 logNEI -7.64 bound 3/3 5.9s
+09:39:48 tiered k1 s17 it 23 reuse $  91340 best 0.4474 logNEI -6.60 bound 1/2 6.7s
+09:39:55 tiered k1 s17 it 24 full  $  95540 best 0.4474 logNEI -7.13 bound 2/3 6.9s
+09:40:02 tiered k1 s17 it 25 full  $  99740 best 0.4474 logNEI -7.50 bound 3/3 7.4s
+09:40:04 done in 102s

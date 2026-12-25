@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/common.py", line 144, in <module>
+    print(*run_one(a.kind, a.kappa, a.seed, a.budget))
+  File "/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/common.py", line 116, in run_one
+    res = fn(kappa, seed, budget, ckpt_dir=CKPT / f"k{kappa:g}" / f"{kind}_s{seed}", log=log)
+  File "/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/pkgfn_authors.py", line 292, in run
+    new_x, new_node, vals, cands = rot.get_suggested_node_and_input(
+  File "/tmp/upstream/partial_kgfn/partial_kgfn/run_one_trial.py", line 757, in get_suggested_node_and_input
+    candidate, acqf_val = optimize_discrete_acqf_for_function_network(
+  File "/tmp/upstream/partial_kgfn/partial_kgfn/optim/discrete_kgfn_optim.py", line 81, in optimize_discrete_acqf_for_function_network
+    node_inputs = retrieve_available_evaluations(
+AttributeError: 'NoneType' object has no attribute 'to'
+Command exited with non-zero status 1
+	Command being timed: "/tmp/pkgfn-venv/bin/python common.py pkgfn_ref 1 0"
+	User time (seconds): 213.59
+	System time (seconds): 15.73
+	Percent of CPU this job got: 80%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:45.20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1583348
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 7603369
+	Voluntary context switches: 114
+	Involuntary context switches: 35959
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

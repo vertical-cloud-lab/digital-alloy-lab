@@ -1,0 +1,432 @@
+[INFO 12-25 09:39:49] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: EIFN
+Trial: 0
+[INFO 12-25 09:39:49] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: EIFN
+Trial: 0
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:50] botorch: Initial best posterior mean for the objective: 1.373680 at tensor([[0.9776]])(Exact obj evaluation 1.372161)
+[INFO 12-25 09:39:50] botorch: Initial best posterior mean for the objective: 1.373680 at tensor([[0.9776]])(Exact obj evaluation 1.372161)
+[INFO 12-25 09:39:50] botorch: Remaining budget: 200
+[INFO 12-25 09:39:50] botorch: Remaining budget: 200
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:50] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:51] botorch: Optimizing the acquisition takes 0.9014 seconds
+[INFO 12-25 09:39:51] botorch: Optimizing the acquisition takes 0.9014 seconds
+[INFO 12-25 09:39:51] botorch: Evaluate the full network at input tensor([[0.8425]]) (acqf val: 0.1778): tensor([[0.0679, 0.5212]])
+[INFO 12-25 09:39:51] botorch: Evaluate the full network at input tensor([[0.8425]]) (acqf val: 0.1778): tensor([[0.0679, 0.5212]])
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:51] botorch: Best posterior mean for the objective: 1.446924 at tensor([[1.]])(Exact obj evaluation 1.330952)
+[INFO 12-25 09:39:51] botorch: Best posterior mean for the objective: 1.446924 at tensor([[1.]])(Exact obj evaluation 1.330952)
+[INFO 12-25 09:39:51] botorch: total cost used: 50
+[INFO 12-25 09:39:51] botorch: total cost used: 50
+[INFO 12-25 09:39:51] botorch: ==========================================================================
+[INFO 12-25 09:39:51] botorch: ==========================================================================
+[INFO 12-25 09:39:51] botorch: Remaining budget: 150
+[INFO 12-25 09:39:51] botorch: Remaining budget: 150
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:51] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:52] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:52] botorch: Optimizing the acquisition takes 0.5578 seconds
+[INFO 12-25 09:39:52] botorch: Optimizing the acquisition takes 0.5578 seconds
+[INFO 12-25 09:39:52] botorch: Evaluate the full network at input tensor([[1.]]) (acqf val: 0.0780): tensor([[-0.0999,  1.3310]])
+[INFO 12-25 09:39:52] botorch: Evaluate the full network at input tensor([[1.]]) (acqf val: 0.0780): tensor([[-0.0999,  1.3310]])
+[INFO 12-25 09:39:53] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:53] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:53] botorch: Best posterior mean for the objective: 1.376203 at tensor([[0.9677]])(Exact obj evaluation 1.375736)
+[INFO 12-25 09:39:53] botorch: Best posterior mean for the objective: 1.376203 at tensor([[0.9677]])(Exact obj evaluation 1.375736)
+[INFO 12-25 09:39:53] botorch: total cost used: 100
+[INFO 12-25 09:39:53] botorch: total cost used: 100
+[INFO 12-25 09:39:53] botorch: ==========================================================================
+[INFO 12-25 09:39:53] botorch: ==========================================================================
+[INFO 12-25 09:39:53] botorch: Remaining budget: 100
+[INFO 12-25 09:39:53] botorch: Remaining budget: 100
+[INFO 12-25 09:39:53] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:53] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:53] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:53] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:54] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:54] botorch: Optimizing the acquisition takes 0.9187 seconds
+[INFO 12-25 09:39:54] botorch: Optimizing the acquisition takes 0.9187 seconds
+[INFO 12-25 09:39:54] botorch: Evaluate the full network at input tensor([[-1.]]) (acqf val: 0.0579): tensor([[-0.8293,  0.3293]])
+[INFO 12-25 09:39:54] botorch: Evaluate the full network at input tensor([[-1.]]) (acqf val: 0.0579): tensor([[-0.8293,  0.3293]])
+[INFO 12-25 09:39:55] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:55] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:55] botorch: Best posterior mean for the objective: 1.376317 at tensor([[0.9673]])(Exact obj evaluation 1.375707)
+[INFO 12-25 09:39:55] botorch: Best posterior mean for the objective: 1.376317 at tensor([[0.9673]])(Exact obj evaluation 1.375707)
+[INFO 12-25 09:39:55] botorch: total cost used: 150
+[INFO 12-25 09:39:55] botorch: total cost used: 150
+[INFO 12-25 09:39:55] botorch: ==========================================================================
+[INFO 12-25 09:39:55] botorch: ==========================================================================
+[INFO 12-25 09:39:55] botorch: Remaining budget: 50
+[INFO 12-25 09:39:55] botorch: Remaining budget: 50
+[INFO 12-25 09:39:55] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:55] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:39:55] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:55] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:39:56] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:56] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:39:56] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:56] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:39:56] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:56] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:39:57] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:57] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:39:57] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:57] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:39:57] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:57] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:39:57] botorch: Optimizing the acquisition takes 1.6509 seconds
+[INFO 12-25 09:39:57] botorch: Optimizing the acquisition takes 1.6509 seconds
+[INFO 12-25 09:39:57] botorch: Evaluate the full network at input tensor([[-0.8161]]) (acqf val: 0.0718): tensor([[ 0.1406, -0.0140]])
+[INFO 12-25 09:39:57] botorch: Evaluate the full network at input tensor([[-0.8161]]) (acqf val: 0.0718): tensor([[ 0.1406, -0.0140]])
+[INFO 12-25 09:39:58] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:58] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:58] botorch: Best posterior mean for the objective: 1.655019 at tensor([[-0.8938]])(Exact obj evaluation 1.280360)
+[INFO 12-25 09:39:58] botorch: Best posterior mean for the objective: 1.655019 at tensor([[-0.8938]])(Exact obj evaluation 1.280360)
+[INFO 12-25 09:39:58] botorch: total cost used: 200
+[INFO 12-25 09:39:58] botorch: total cost used: 200
+[INFO 12-25 09:39:58] botorch: ==========================================================================
+[INFO 12-25 09:39:58] botorch: ==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+finished EIFN 0
+[INFO 12-25 09:39:58] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: Random
+Trial: 0
+[INFO 12-25 09:39:58] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: Random
+Trial: 0
+[INFO 12-25 09:39:59] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:59] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:39:59] botorch: Initial best posterior mean for the objective: 1.373680 at tensor([[0.9776]])(Exact obj evaluation 1.372161)
+[INFO 12-25 09:39:59] botorch: Initial best posterior mean for the objective: 1.373680 at tensor([[0.9776]])(Exact obj evaluation 1.372161)
+[INFO 12-25 09:39:59] botorch: Remaining budget: 200
+[INFO 12-25 09:39:59] botorch: Remaining budget: 200
+[INFO 12-25 09:39:59] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:39:59] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:39:59] botorch: Evaluate the full network at input tensor([[0.6421]]) (acqf val: N/A): tensor([[ 0.6545, -0.3636]])
+[INFO 12-25 09:39:59] botorch: Evaluate the full network at input tensor([[0.6421]]) (acqf val: N/A): tensor([[ 0.6545, -0.3636]])
+[INFO 12-25 09:40:00] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:00] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:00] botorch: Best posterior mean for the objective: 1.388831 at tensor([[1.]])(Exact obj evaluation 1.330952)
+[INFO 12-25 09:40:00] botorch: Best posterior mean for the objective: 1.388831 at tensor([[1.]])(Exact obj evaluation 1.330952)
+[INFO 12-25 09:40:00] botorch: total cost used: 50
+[INFO 12-25 09:40:00] botorch: total cost used: 50
+[INFO 12-25 09:40:00] botorch: ==========================================================================
+[INFO 12-25 09:40:00] botorch: ==========================================================================
+[INFO 12-25 09:40:00] botorch: Remaining budget: 150
+[INFO 12-25 09:40:00] botorch: Remaining budget: 150
+[INFO 12-25 09:40:00] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:40:00] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:40:00] botorch: Evaluate the full network at input tensor([[0.7265]]) (acqf val: N/A): tensor([[0.4193, 0.4885]])
+[INFO 12-25 09:40:00] botorch: Evaluate the full network at input tensor([[0.7265]]) (acqf val: N/A): tensor([[0.4193, 0.4885]])
+[INFO 12-25 09:40:01] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:01] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:01] botorch: Best posterior mean for the objective: 1.373842 at tensor([[0.9833]])(Exact obj evaluation 1.366179)
+[INFO 12-25 09:40:01] botorch: Best posterior mean for the objective: 1.373842 at tensor([[0.9833]])(Exact obj evaluation 1.366179)
+[INFO 12-25 09:40:01] botorch: total cost used: 100
+[INFO 12-25 09:40:01] botorch: total cost used: 100
+[INFO 12-25 09:40:01] botorch: ==========================================================================
+[INFO 12-25 09:40:01] botorch: ==========================================================================
+[INFO 12-25 09:40:01] botorch: Remaining budget: 100
+[INFO 12-25 09:40:01] botorch: Remaining budget: 100
+[INFO 12-25 09:40:01] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:40:01] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:40:01] botorch: Evaluate the full network at input tensor([[-0.4644]]) (acqf val: N/A): tensor([[ 0.7431, -1.0430]])
+[INFO 12-25 09:40:01] botorch: Evaluate the full network at input tensor([[-0.4644]]) (acqf val: N/A): tensor([[ 0.7431, -1.0430]])
+[INFO 12-25 09:40:02] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:02] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:02] botorch: Best posterior mean for the objective: 1.377873 at tensor([[0.9930]])(Exact obj evaluation 1.348953)
+[INFO 12-25 09:40:02] botorch: Best posterior mean for the objective: 1.377873 at tensor([[0.9930]])(Exact obj evaluation 1.348953)
+[INFO 12-25 09:40:02] botorch: total cost used: 150
+[INFO 12-25 09:40:02] botorch: total cost used: 150
+[INFO 12-25 09:40:02] botorch: ==========================================================================
+[INFO 12-25 09:40:02] botorch: ==========================================================================
+[INFO 12-25 09:40:02] botorch: Remaining budget: 50
+[INFO 12-25 09:40:02] botorch: Remaining budget: 50
+[INFO 12-25 09:40:02] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:40:02] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:40:02] botorch: Evaluate the full network at input tensor([[0.2486]]) (acqf val: N/A): tensor([[ 1.1450, -1.1117]])
+[INFO 12-25 09:40:02] botorch: Evaluate the full network at input tensor([[0.2486]]) (acqf val: N/A): tensor([[ 1.1450, -1.1117]])
+[INFO 12-25 09:40:03] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:03] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:03] botorch: Best posterior mean for the objective: 1.382712 at tensor([[1.]])(Exact obj evaluation 1.330952)
+[INFO 12-25 09:40:03] botorch: Best posterior mean for the objective: 1.382712 at tensor([[1.]])(Exact obj evaluation 1.330952)
+[INFO 12-25 09:40:03] botorch: total cost used: 200
+[INFO 12-25 09:40:03] botorch: total cost used: 200
+[INFO 12-25 09:40:03] botorch: ==========================================================================
+[INFO 12-25 09:40:03] botorch: ==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+finished Random 0
+[INFO 12-25 09:40:03] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: pKGFN
+Trial: 0
+[INFO 12-25 09:40:03] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: pKGFN
+Trial: 0
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:40:04] botorch: Initial best posterior mean for the objective: 1.373680 at tensor([[0.9776]])(Exact obj evaluation 1.372161)
+[INFO 12-25 09:40:04] botorch: Initial best posterior mean for the objective: 1.373680 at tensor([[0.9776]])(Exact obj evaluation 1.372161)
+[INFO 12-25 09:40:04] botorch: Remaining budget: 200
+[INFO 12-25 09:40:04] botorch: Remaining budget: 200
+[INFO 12-25 09:40:04] botorch: Imposing upstream-downstream restriction: True
+[INFO 12-25 09:40:04] botorch: Imposing upstream-downstream restriction: True
+[INFO 12-25 09:40:04] botorch: Generating initial points for par-KGFN (Disc) with radius: 0.2.
+[INFO 12-25 09:40:04] botorch: Generating initial points for par-KGFN (Disc) with radius: 0.2.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:04] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:05] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 1 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 2 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 3 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 4 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 5 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 6 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 7 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:06] botorch: Generated candidate batch 8 of 10.
+[INFO 12-25 09:40:07] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:07] botorch: Generated candidate batch 9 of 10.
+[INFO 12-25 09:40:07] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:07] botorch: Generated candidate batch 10 of 10.
+[INFO 12-25 09:40:07] botorch: Starting DKGFN optimization at node [0]
+[INFO 12-25 09:40:07] botorch: Starting DKGFN optimization at node [0]

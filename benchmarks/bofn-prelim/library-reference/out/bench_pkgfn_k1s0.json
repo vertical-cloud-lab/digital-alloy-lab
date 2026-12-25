@@ -1,0 +1,200 @@
+{
+ "t_posterior_mean_s": 21.0,
+ "t_discretization_s": 221.1,
+ "rows": [
+  {
+   "group": "C",
+   "item": null,
+   "restarts": 70,
+   "raw": 700,
+   "batch_limit": 1,
+   "seconds": 1022.48,
+   "best_kg": 0.002849126490038101,
+   "x": [
+    0.14281,
+    0.8059,
+    0.25719,
+    0.0074
+   ]
+  },
+  {
+   "group": "C",
+   "item": null,
+   "restarts": 10,
+   "raw": 100,
+   "batch_limit": 10,
+   "seconds": 33.79,
+   "best_kg": 0.002809919021341145,
+   "x": [
+    0.09482,
+    0.70155,
+    0.46166,
+    0.02224
+   ]
+  },
+  {
+   "group": "C",
+   "item": null,
+   "restarts": 4,
+   "raw": 32,
+   "batch_limit": 4,
+   "seconds": 19.31,
+   "best_kg": 0.002818146925421039,
+   "x": [
+    0.14442,
+    0.79948,
+    0.2717,
+    0.03175
+   ]
+  },
+  {
+   "group": "C",
+   "item": null,
+   "restarts": 2,
+   "raw": 16,
+   "batch_limit": 2,
+   "seconds": 8.43,
+   "best_kg": 0.002830471880584162,
+   "x": [
+    0.10583,
+    0.78337,
+    0.27346,
+    0.01578
+   ]
+  },
+  {
+   "group": "A",
+   "item": 0,
+   "restarts": 70,
+   "raw": 700,
+   "batch_limit": 1,
+   "seconds": 110.64,
+   "best_kg": 0.004134109114866891,
+   "x": [
+    0.17007
+   ]
+  },
+  {
+   "group": "A",
+   "item": 0,
+   "restarts": 10,
+   "raw": 100,
+   "batch_limit": 10,
+   "seconds": 48.62,
+   "best_kg": 0.004132723384235981,
+   "x": [
+    0.17015
+   ]
+  },
+  {
+   "group": "A",
+   "item": 0,
+   "restarts": 4,
+   "raw": 32,
+   "batch_limit": 4,
+   "seconds": 12.02,
+   "best_kg": 0.004134109078749504,
+   "x": [
+    0.16999
+   ]
+  },
+  {
+   "group": "A",
+   "item": 0,
+   "restarts": 2,
+   "raw": 16,
+   "batch_limit": 2,
+   "seconds": 3.4,
+   "best_kg": 0.004134108976726725,
+   "x": [
+    0.17023
+   ]
+  },
+  {
+   "group": "A",
+   "item": 1,
+   "restarts": 10,
+   "raw": 100,
+   "batch_limit": 10,
+   "seconds": 7.87,
+   "best_kg": 0.004117602663246234,
+   "x": [
+    0.23631
+   ]
+  },
+  {
+   "group": "A",
+   "item": 1,
+   "restarts": 4,
+   "raw": 32,
+   "batch_limit": 4,
+   "seconds": 2.54,
+   "best_kg": 0.0041189294289324385,
+   "x": [
+    0.22234
+   ]
+  },
+  {
+   "group": "A",
+   "item": 1,
+   "restarts": 2,
+   "raw": 16,
+   "batch_limit": 2,
+   "seconds": 1.33,
+   "best_kg": 0.004118926127107847,
+   "x": [
+    0.20314
+   ]
+  },
+  {
+   "group": "A",
+   "item": 2,
+   "restarts": 10,
+   "raw": 100,
+   "batch_limit": 10,
+   "seconds": 47.25,
+   "best_kg": 0.004123829999803097,
+   "x": [
+    0.36617
+   ]
+  },
+  {
+   "group": "A",
+   "item": 2,
+   "restarts": 4,
+   "raw": 32,
+   "batch_limit": 4,
+   "seconds": 20.91,
+   "best_kg": 0.004125194936846988,
+   "x": [
+    0.36612
+   ]
+  },
+  {
+   "group": "A",
+   "item": 2,
+   "restarts": 2,
+   "raw": 16,
+   "batch_limit": 2,
+   "seconds": 4.59,
+   "best_kg": 0.004125194895758855,
+   "x": [
+    0.3662
+   ]
+  },
+  {
+   "group": "L",
+   "item": 0,
+   "restarts": 70,
+   "raw": 700,
+   "batch_limit": 1,
+   "seconds": 352.34,
+   "best_kg": -0.0012675811679567772,
+   "x": [
+    0.56585,
+    0.58892
+   ]
+  }
+ ],
+ "note": "run killed by its 2.5 GB cap at L item 0, setting 10:100:10 (10 restarts optimized jointly); rows recovered from logs/bench_pkgfn_k1s0.log"
+}

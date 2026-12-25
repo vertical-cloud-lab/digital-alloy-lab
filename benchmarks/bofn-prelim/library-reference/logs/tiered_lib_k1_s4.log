@@ -1,0 +1,26 @@
+09:30:21 tiered k1 s4 it  1 full  $   6440 best -0.0280 logNEI -4.42 bound 1/3 1.8s
+09:30:23 tiered k1 s4 it  2 full  $  10640 best -0.0280 logNEI -4.85 bound 3/3 1.8s
+09:30:25 tiered k1 s4 it  3 full  $  14840 best 0.1015 logNEI -4.38 bound 2/3 2.4s
+09:30:28 tiered k1 s4 it  4 full  $  19040 best 0.1015 logNEI -4.63 bound 2/3 2.5s
+09:30:31 tiered k1 s4 it  5 full  $  23240 best 0.1460 logNEI -4.90 bound 2/3 3.3s
+09:30:35 tiered k1 s4 it  6 full  $  27440 best 0.1500 logNEI -4.90 bound 2/3 3.4s
+09:30:39 tiered k1 s4 it  7 full  $  31640 best 0.1500 logNEI -5.21 bound 1/3 4.2s
+09:30:43 tiered k1 s4 it  8 full  $  35840 best 0.1500 logNEI -5.54 bound 1/3 4.2s
+09:30:47 tiered k1 s4 it  9 full  $  40040 best 0.1500 logNEI -6.35 bound 2/3 4.4s
+09:30:53 tiered k1 s4 it 10 reuse $  42740 best 0.1500 logNEI -6.95 bound 1/2 5.2s
+09:30:58 tiered k1 s4 it 11 full  $  46940 best 0.1500 logNEI -7.23 bound 3/3 4.9s
+09:31:03 tiered k1 s4 it 12 full  $  51140 best 0.1655 logNEI -7.31 bound 2/3 5.9s
+09:31:11 tiered k1 s4 it 13 full  $  55340 best 0.1655 logNEI -6.46 bound 2/3 7.7s
+09:31:19 tiered k1 s4 it 14 full  $  59540 best 0.1655 logNEI -7.60 bound 3/3 8.2s
+09:31:27 tiered k1 s4 it 15 full  $  63740 best 0.1655 logNEI -7.90 bound 3/3 7.0s
+09:31:34 tiered k1 s4 it 16 full  $  67940 best 0.1655 logNEI -8.24 bound 1/3 7.4s
+09:31:42 tiered k1 s4 it 17 reuse $  70640 best 0.1655 logNEI -7.64 bound 1/2 7.6s
+09:31:49 tiered k1 s4 it 18 reuse $  73340 best 0.1655 logNEI -7.77 bound 1/2 7.3s
+09:31:57 tiered k1 s4 it 19 reuse $  76040 best 0.1655 logNEI -7.26 bound 1/2 7.5s
+09:32:05 tiered k1 s4 it 20 full  $  80240 best 0.1655 logNEI -7.39 bound 2/3 8.2s
+09:32:14 tiered k1 s4 it 21 reuse $  82940 best 0.1655 logNEI -8.56 bound 1/2 9.4s
+09:32:23 tiered k1 s4 it 22 full  $  87140 best 0.3641 logNEI -9.40 bound 1/3 8.7s
+09:32:29 tiered k1 s4 it 23 full  $  91340 best 0.3641 logNEI -4.83 bound 1/3 6.0s
+09:32:35 tiered k1 s4 it 24 full  $  95540 best 0.3641 logNEI -4.39 bound 1/3 6.2s
+09:32:42 tiered k1 s4 it 25 full  $  99740 best 0.3641 logNEI -5.01 bound 1/3 6.0s
+09:32:43 done in 145s

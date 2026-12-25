@@ -1,0 +1,105 @@
+09:28:14 start ('tiered_lib', 1.0, 1) cap 1.5 GB
+09:28:14 start ('tiered_lib', 1.0, 2) cap 1.5 GB
+09:28:14 start ('tiered_lib', 1.0, 3) cap 1.5 GB
+09:30:14 done ('tiered_lib', 1.0, 2) 120s
+09:30:14 start ('tiered_lib', 1.0, 4) cap 1.5 GB
+09:30:24 done ('tiered_lib', 1.0, 1) 130s
+09:30:24 start ('tiered_lib', 1.0, 5) cap 1.5 GB
+09:30:44 done ('tiered_lib', 1.0, 3) 150s
+09:30:44 start ('tiered_lib', 1.0, 6) cap 1.5 GB
+09:32:39 done ('tiered_lib', 1.0, 5) 135s
+09:32:39 start ('tiered_lib', 1.0, 7) cap 1.5 GB
+09:32:49 done ('tiered_lib', 1.0, 4) 155s
+09:32:49 start ('tiered_lib', 1.0, 8) cap 1.5 GB
+09:33:20 done ('tiered_lib', 1.0, 6) 155s
+09:33:20 start ('tiered_lib', 1.0, 9) cap 1.5 GB
+09:34:15 done ('tiered_lib', 1.0, 7) 95s
+09:34:15 start ('tiered_lib', 1.0, 10) cap 1.5 GB
+09:34:40 done ('tiered_lib', 1.0, 8) 110s
+09:34:40 done ('tiered_lib', 1.0, 9) 80s
+09:34:40 start ('tiered_lib', 1.0, 11) cap 1.5 GB
+09:34:40 start ('tiered_lib', 1.0, 12) cap 1.5 GB
+09:36:10 done ('tiered_lib', 1.0, 12) 90s
+09:36:10 start ('tiered_lib', 1.0, 13) cap 1.5 GB
+09:36:20 done ('tiered_lib', 1.0, 11) 100s
+09:36:20 start ('tiered_lib', 1.0, 14) cap 1.5 GB
+09:36:35 done ('tiered_lib', 1.0, 10) 140s
+09:36:35 start ('tiered_lib', 1.0, 15) cap 1.5 GB
+09:38:00 done ('tiered_lib', 1.0, 13) 110s
+09:38:00 start ('tiered_lib', 1.0, 16) cap 1.5 GB
+09:38:20 done ('tiered_lib', 1.0, 14) 120s
+09:38:20 start ('tiered_lib', 1.0, 17) cap 1.5 GB
+09:38:50 done ('tiered_lib', 1.0, 15) 135s
+09:38:50 start ('tiered_lib', 1.0, 18) cap 1.5 GB
+09:39:35 done ('tiered_lib', 1.0, 16) 95s
+09:39:35 start ('tiered_lib', 1.0, 19) cap 1.5 GB
+09:40:10 done ('tiered_lib', 1.0, 17) 110s
+09:40:10 start ('bofn_reuse_lib', 1.0, 1) cap 2.0 GB
+09:40:30 done ('tiered_lib', 1.0, 18) 100s
+09:40:30 start ('bofn_reuse_lib', 1.0, 2) cap 2.0 GB
+09:53:22 start ('bofn_reuse_lib', 1.0, 3) cap 2.0 GB
+10:08:28 done ('bofn_reuse_lib', 1.0, 3) 906s
+10:08:28 start ('bofn_reuse_lib', 1.0, 4) cap 2.0 GB
+10:25:48 done ('bofn_reuse_lib', 1.0, 4) 1040s
+10:25:48 start ('bofn_reuse_lib', 1.0, 5) cap 2.0 GB
+10:41:08 done ('bofn_reuse_lib', 1.0, 5) 920s
+10:41:08 start ('bofn_reuse_lib', 1.0, 6) cap 2.0 GB
+10:54:29 done ('bofn_reuse_lib', 1.0, 6) 800s
+10:54:29 start ('bofn_reuse_lib', 1.0, 7) cap 2.0 GB
+11:06:39 done ('bofn_reuse_lib', 1.0, 7) 730s
+11:06:39 start ('bofn_reuse_lib', 1.0, 8) cap 2.0 GB
+11:17:59 done ('bofn_reuse_lib', 1.0, 8) 680s
+11:17:59 start ('bofn_reuse_lib', 1.0, 9) cap 2.0 GB
+11:19:29 start ('bofn_reuse_lib', 1.0, 10) cap 2.0 GB
+11:32:59 done ('bofn_reuse_lib', 1.0, 10) 810s
+11:32:59 start ('bofn_reuse_lib', 1.0, 11) cap 2.0 GB
+11:35:49 done ('bofn_reuse_lib', 1.0, 9) 1070s
+11:35:49 start ('bofn_reuse_lib', 1.0, 12) cap 2.0 GB
+11:47:45 done ('bofn_reuse_lib', 1.0, 11) 885s
+11:49:20 done ('bofn_reuse_lib', 1.0, 12) 810s
+11:49:20 start ('bofn_reuse_lib', 1.0, 13) cap 2.0 GB
+11:56:00 start ('bofn_reuse_lib', 1.0, 14) cap 2.0 GB
+12:02:00 done ('bofn_reuse_lib', 1.0, 13) 760s
+12:02:00 start ('bofn_reuse_lib', 1.0, 15) cap 2.0 GB
+12:02:10 start ('bofn_reuse_lib', 1.0, 16) cap 2.0 GB
+12:07:50 done ('bofn_reuse_lib', 1.0, 14) 710s
+12:07:50 start ('bofn_reuse_lib', 1.0, 17) cap 2.0 GB
+12:14:25 done ('bofn_reuse_lib', 1.0, 15) 745s
+12:14:25 start ('bofn_reuse_lib', 1.0, 18) cap 2.0 GB
+12:15:10 done ('bofn_reuse_lib', 1.0, 16) 780s
+12:15:10 start ('bofn_reuse_lib', 1.0, 19) cap 2.0 GB
+12:21:30 done ('bofn_reuse_lib', 1.0, 17) 820s
+12:21:30 start ('bofn_reuse_lib', 0.0, 0) cap 2.0 GB
+12:26:15 done ('bofn_reuse_lib', 1.0, 18) 710s
+12:26:15 start ('bofn_reuse_lib', 0.0, 1) cap 2.0 GB
+12:27:50 done ('bofn_reuse_lib', 1.0, 19) 760s
+12:27:50 start ('bofn_reuse_lib', 0.5, 0) cap 2.0 GB
+12:35:11 done ('bofn_reuse_lib', 0.0, 0) 820s
+12:39:31 done ('bofn_reuse_lib', 0.0, 1) 795s
+12:39:31 start ('bofn_reuse_lib', 0.5, 1) cap 2.0 GB
+12:40:56 done ('bofn_reuse_lib', 0.5, 0) 785s
+12:40:56 start ('bofn_reuse_lib', 0.0, 2) cap 2.0 GB
+12:50:11 done ('bofn_reuse_lib', 0.5, 1) 640s
+12:50:11 start ('bofn_reuse_lib', 0.5, 2) cap 2.0 GB
+12:52:16 done ('bofn_reuse_lib', 0.0, 2) 680s
+12:52:16 start ('bofn_reuse_lib', 0.0, 3) cap 2.0 GB
+13:04:41 done ('bofn_reuse_lib', 0.5, 2) 870s
+13:04:41 start ('bofn_reuse_lib', 0.5, 3) cap 2.0 GB
+13:06:11 done ('bofn_reuse_lib', 0.0, 3) 835s
+13:06:11 start ('bofn_reuse_lib', 0.0, 4) cap 2.0 GB
+13:18:46 done ('bofn_reuse_lib', 0.0, 4) 755s
+13:18:46 start ('bofn_reuse_lib', 0.5, 4) cap 2.0 GB
+13:18:56 done ('bofn_reuse_lib', 0.5, 3) 855s
+13:18:56 start ('bofn_reuse_lib', 0.0, 5) cap 2.0 GB
+13:31:17 done ('bofn_reuse_lib', 0.5, 4) 750s
+13:31:17 start ('bofn_reuse_lib', 0.5, 5) cap 2.0 GB
+13:33:22 done ('bofn_reuse_lib', 0.0, 5) 865s
+13:33:22 start ('bofn_reuse_lib', 0.0, 6) cap 2.0 GB
+13:44:27 done ('bofn_reuse_lib', 0.0, 6) 665s
+13:44:27 start ('bofn_reuse_lib', 0.5, 6) cap 2.0 GB
+13:44:57 done ('bofn_reuse_lib', 0.5, 5) 820s
+13:44:57 start ('bofn_reuse_lib', 0.0, 7) cap 2.0 GB
+13:57:32 done ('bofn_reuse_lib', 0.0, 7) 755s
+13:57:32 start ('bofn_reuse_lib', 0.5, 7) cap 2.0 GB
+13:58:12 done ('bofn_reuse_lib', 0.5, 6) 825s
+13:58:12 start ('bofn_reuse_lib', 0.0, 8) cap 2.0 GB
