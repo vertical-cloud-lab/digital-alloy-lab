@@ -3,7 +3,9 @@
 Numbers below are copied from the makers' data sheets, fetched 2026-12-25. Nothing here is a judgment
 about the board. Conventions:
 
-- **Page** is the PDF page index (for Nexperia and TI sheets it equals the printed page number).
+- **Page** is the PDF page index. It equals the printed page number in every sheet except the Lite-On sheet
+  (section 3) and the Raspberry Pi documents (section 6), where the printed number is lower by the amount stated
+  there. The Semtech 1N4148W sheet has no printed page numbers.
 - "-" in a min/typ/max cell means the data sheet leaves that cell empty. "n/s" means not stated anywhere in the document.
 - **(graph)** marks a value read from a typical curve, not a table limit. Where the PDF holds the curve as vector
   data, the reading was taken from the curve's path coordinates (linear axes: about 1 % reading error; log-log
@@ -592,8 +594,9 @@ at 3 V and 25 °C, turning up sharply between 2 and 2.5 V.
 ## 6. Raspberry Pi Pico 2 and RP2350
 
 - **Maker:** Raspberry Pi Ltd
-- **Documents read** (page = PDF page index; the printed footer number is 1 lower in the Pico 2 data sheet and 2
-  lower in the RP2350 data sheet):
+- **Documents read** (page = PDF page index; the printed footer number is 1 lower in both the Pico 2 and the
+  RP2350 data sheet, for example RP PDF page 1336 is printed "1335"; PCN 32 prints "2" and "3" on its PDF pages
+  4 and 5):
   - **P2** = "Raspberry Pi Pico 2 Datasheet", "Release 5", "Build date 03/07/2026" (3 July 2026), build version
     d4e0f1799616, 24 pages. https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf (redirects to
     https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf)
@@ -1618,4 +1621,84 @@ in the sheets. All values "Ta=25℃".
   The 25 °C curve sits on or slightly above the table maxima (0.715 V at 1 mA, 0.855 V at 10 mA, 1 V at 50 mA), so
   it does not behave like a typical-device curve.
 
-<!-- END-OF-FILE-MARKER (more parts are appended above this line) -->
+---
+
+## 14. Things in these data sheets a board designer could trip over
+
+Each item states what a data sheet says or leaves out, with its page. Details are in the section named.
+
+1. **74LVC1G123 (section 1):** a rising edge on CLR is itself a trigger when A is LOW and B is HIGH (function
+   table row 6, p.4; Fig. 8 and 9, p.12). B and CLR rising together is not covered: no function-table row (p.4)
+   and no CLR-to-B setup, recovery or removal time (p.8-10).
+2. **74LVC1G123:** tW = K × REXT × CEXT with K = 1 is stated only for "CEXT > 10 nF" (note [3], p.10). Typical K
+   at 3.3 V and 10 kΩ is 1.06 at 1 nF and 1.21 at 100 pF (Fig. 16, p.15). No tW row has a minimum; the maximum is
+   1.8 µs against 1.2 µs typical at 100 pF (p.9). Nothing is given versus temperature.
+3. **74LVC1G123:** the Schmitt inputs still carry Δt/ΔV max 1 ms/V (p.5). Nexperia gives no leakage for the
+   REXT/CEXT pin; TI's SN74LVC1G123 gives ±0.25 µA (TI p.5-6). Power-up is covered only by the bullet
+   "Power-on-reset on outputs" (p.1).
+4. **UCC27517 (section 2):** the UVLO turn-on threshold is up to 4.65 V over −40 to 140 °C, above the 4.5 V
+   recommended minimum VDD (p.5-6).
+5. **UCC27517:** input thresholds are one-sided and given at VDD = 12 V: VIN_H typ 2.2 V, max 2.4 V, no minimum;
+   VIN_L min 1.0 V, typ 1.2 V, no maximum (p.6). OUT is "held LOW" during UVLO (p.13), but nothing is specified
+   for VDD = 0 V.
+6. **6N137-L (section 3):** the guaranteed LED threshold ITH max (5 mA) equals the recommended minimum drive IFH
+   (5 mA) (p.6-8); delay limits are at IF = 7.5 mA, RL = 350 Ω (p.9).
+7. **6N137-L:** VCC is specified in two windows only, 2.7 to 3.6 V and 4.5 to 5.5 V (p.6), and no output state
+   is stated while VCC ramps. Rev. C (the file on Lite-On's own site) prints ICCH in "uA"; Rev. D and E print mA.
+8. **BSS138P (section 4):** VGS(th) min 0.9 V is a 25 °C value. The minimum curve falls to 0.71 V at 85 °C and
+   0.56 V at 125 °C (Fig. 12, p.8), and at 25 °C it already passes 1 µA at VGS = 0.53 V (Fig. 7, p.7). RDSon is
+   guaranteed at VGS = 5 V and 10 V only (p.6).
+9. **2N7002, C8545 (section 5):** threshold up to 2.5 V, and RDS(on) guaranteed at VGS = 5 V and 10 V only (p.2);
+   the typical curve leaves its 6 Ω scale near VGS = 3 V (p.3). IDSS 80 nA has no hot row, and capacitance and
+   switching rows are marked "These parameters have no way to verify." (p.2). RDS(on) maxima differ between
+   revisions of the maker's sheet, and other makers' 2N7002 differ again (onsemi: IDSS 500 µA at 125 °C).
+10. **RP2350 (section 6):** GPIO26 to GPIO29 are "Standard" pads, not fault tolerant: absolute maximum
+    IOVDD + 0.5 V (RP p.1336; P2 p.15). The 5.5 V rating of the other GPIO pads needs IOVDD present; with
+    IOVDD = 0 V it is 3.63 V (RP p.1336).
+11. **RP2350:** erratum E9 (A2 stepping only): with the input enabled, a pad between VIL and VIH sources about
+    120 µA and sits near 2.2 V; an external pull-down has to be 8.2 kΩ or less (RP p.1359-1361). PCN 32 says old
+    and new Pico 2 units are both in the channel (PCN p.4-5).
+12. **RP2350:** pads reset to input buffer off, pull-down on, isolation latched, function NULL (RP p.554-555,
+    706). VOH min 2.62 V and VOL max 0.5 V are defined at the selected drive strength and "are not hard limits"
+    (RP p.1337, 1340). No time from power-up or RUN release to user code is given.
+13. **Pico 2:** 3V3_EN is pulled to VSYS, not to 3.3 V; the 3V3 pin is recommended for less than 300 mA (P2
+    p.10). The regulator's soft-start (typ 0.65 ms, max 1 ms) appears only in Richtek's sheet (RT p.4).
+14. **Chipanalog isolators (section 7):** with its own side's supply below UVLO an output is "Undetermined"
+    (374x p.19, 372x p.18). "A strongly driven input signal can weakly power the floating VDD through an internal
+    protection diode and cause undetermined output." (same pages).
+15. **Chipanalog:** tDO is 8 typ / 12 max in both sheets but printed in µs for the 374x and ns for the 372x (p.14
+    each). Pin 7 is NC on CA-IS3740 and ENA on CA-IS3741 (374x p.5). A CA-IS3740H with its inputs low draws 6.4
+    typ / 9.5 max mA on side A, against 1.3 / 2.1 mA with inputs high (374x p.11-12).
+16. **DAC8551 (section 8):** VIH min is 0.7 × VDD (3.5 V at VDD = 5 V) and VIL max 0.3 × VDD; before Revision D
+    the sheet said 2.4 V and 0.8 V (p.2, 6).
+17. **REF3025 (section 9):** the ordered part is in the REF30 column, which has no stable output-capacitor range
+    (the 0.1 to 22 µF row is REF30E only; p.2, 7, 9). The text disagrees with itself on the input bypass (0.1 µF,
+    p.23; "greater than 0.47µF", p.25) and on dropout (1 mV, p.19; 50 mV, p.25).
+18. **OPA197 (section 10):** swing limits (25 / 125 / 500 mV from a rail at no load / 10 kΩ / 2 kΩ) are 25 °C
+    values with the load returned to mid-supply (p.8, 10). No offset or CMRR limit is given for common-mode
+    voltages between (V+) − 3.5 V and (V+) − 1.5 V (p.7, 9, 24). Minimum supply is 4.5 V (p.5, 26).
+19. **EL357N(A) (section 11):** CTR 80 to 160 % is guaranteed only at IF = 5 mA, VCE = 5 V, 25 °C (p.3). The
+    typical curve gives 0.45× at 1 mA and 0.27× at 0.5 mA (Fig. 3, p.4), and at 1 mA a further 0.55× at 85 °C
+    (Fig. 4, p.4). 0.3 mA is off every graph.
+20. **EL357N(A):** VCE(sat) max 0.2 V is at IF = 20 mA, IC = 1 mA, and tr, tf max 18 µs are at RL = 100 Ω (p.3).
+    Typical TOFF at IF = 16 mA is 27 µs at 1 kΩ, 54 µs at 4.7 kΩ and 88 µs at 10 kΩ (Fig. 8, p.5). "The device is
+    not designed for reverse operation" (p.3).
+21. **TI single-gate logic (section 12):** SN74LVC1G08, 1G02, 1G11 and 1G175 inputs have an edge-rate limit of
+    10 ns/V at 3.3 V (p.5 of each); the SN74LVC3G14 has none. VOH and VOL at 16 and 24 mA are given at VCC = 3 V
+    only, and SN74LVC3G14 VOL at 24 mA is 0.75 V in the −40 to 125 °C column (3G14 p.4).
+22. **SN74LVC3G14:** thresholds have no typical values and no 3.3 V row; at 3 V, VT+ is 1.3 to 2.2 V and VT− is
+    0.6 to 1.3 V (p.4).
+23. **SN74LVC1G175:** the power-up state of Q is not stated. TI asks for 0.5 / 0.7 ns of CLR-inactive setup and
+    data hold at 3.3 V (p.6); Nexperia's 74LVC1G175 asks for 1.2 ns of each (Nexperia p.7-8).
+24. **TI LVC outputs:** inputs take 5.5 V at any VCC, but a driving output is limited to VCC + 0.5 V (1G08 p.4-5),
+    although the application text says outputs too can go "as high as 5.5V" (1G08 p.13).
+25. **KENTO LEDs (section 13):** the green part's VF 2.6 to 3.1 V is specified at IF = 5 mA, not 20 mA (p.3);
+    the typical curve reads 3.06 V at 20 mA (p.5). The yellow part's VF test current is 10 mA on p.3 and 20 mA
+    in its bin table (p.4).
+26. **1N4148W, C81598 (section 13):** the sheet is from SEMTECH ELECTRONICS LTD., not STMicroelectronics (p.1).
+    Its "Tj=25 °C" forward curve sits on the table maxima (0.71 V at 1 mA, 0.87 V at 10 mA; p.2).
+
+Numbers I am least sure of: every value marked (graph) is a reading of a typical curve; the Raspberry Pi news
+post quotes in 6.4 came through a text-fetch tool and were not checked against a rendered page; the 2N7002
+revisions are distributor-hosted copies because the maker's own site was not reached; and the 0.19 figure for
+EL357N CTR at 0.3 mA in 11.3 is my extrapolation, not data-sheet data.
