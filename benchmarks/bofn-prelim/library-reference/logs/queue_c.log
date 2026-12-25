@@ -45,3 +45,53 @@
 10:33:32 start ('tiered_lib', 0.0, 10) cap 1.0 GB
 10:35:47 done ('tiered_lib', 0.0, 10) 135s
 10:35:47 start ('tiered_lib', 0.0, 11) cap 1.0 GB
+10:38:17 done ('tiered_lib', 0.0, 11) 150s
+10:38:17 start ('random_stored', 0.0, 0) cap 1.0 GB
+10:38:43 done ('random_stored', 0.0, 0) 25s
+10:38:43 start ('random_stored', 0.0, 1) cap 1.0 GB
+10:39:13 done ('random_stored', 0.0, 1) 30s
+10:39:13 start ('random_stored', 0.0, 2) cap 1.0 GB
+10:39:38 done ('random_stored', 0.0, 2) 25s
+10:39:38 start ('random_stored', 0.0, 3) cap 1.0 GB
+10:40:03 done ('random_stored', 0.0, 3) 25s
+10:40:03 start ('random_stored', 0.0, 4) cap 1.0 GB
+10:40:28 done ('random_stored', 0.0, 4) 25s
+10:40:28 start ('random_stored', 0.0, 5) cap 1.0 GB
+10:40:53 done ('random_stored', 0.0, 5) 25s
+10:40:53 start ('random_stored', 0.0, 6) cap 1.0 GB
+10:41:18 done ('random_stored', 0.0, 6) 25s
+10:41:18 start ('random_stored', 0.0, 7) cap 1.0 GB
+10:41:48 done ('random_stored', 0.0, 7) 30s
+10:41:48 start ('random_stored', 0.0, 8) cap 1.0 GB
+10:42:13 done ('random_stored', 0.0, 8) 25s
+10:42:13 start ('random_stored', 0.0, 9) cap 1.0 GB
+10:42:38 done ('random_stored', 0.0, 9) 25s
+10:42:38 start ('random_stored', 0.0, 10) cap 1.0 GB
+10:43:03 done ('random_stored', 0.0, 10) 25s
+10:43:03 start ('random_stored', 0.0, 11) cap 1.0 GB
+10:43:28 done ('random_stored', 0.0, 11) 25s
+10:43:28 start ('ax_ei', 0.5, 0) cap 1.0 GB
+10:44:18 done ('ax_ei', 0.5, 0) 50s
+10:44:18 start ('ax_ei', 0.5, 1) cap 1.0 GB
+10:45:03 done ('ax_ei', 0.5, 1) 45s
+10:45:03 start ('ax_ei', 0.5, 2) cap 1.0 GB
+10:45:53 done ('ax_ei', 0.5, 2) 50s
+10:45:53 start ('ax_ei', 0.5, 3) cap 1.0 GB
+10:46:43 done ('ax_ei', 0.5, 3) 50s
+10:46:43 start ('ax_ei', 0.5, 4) cap 1.0 GB
+10:47:23 done ('ax_ei', 0.5, 4) 40s
+10:47:23 start ('ax_ei', 0.5, 5) cap 1.0 GB
+10:48:13 done ('ax_ei', 0.5, 5) 50s
+10:48:13 start ('ax_ei', 0.5, 6) cap 1.0 GB
+10:49:08 done ('ax_ei', 0.5, 6) 55s
+10:49:08 start ('ax_ei', 0.5, 7) cap 1.0 GB
+10:49:53 done ('ax_ei', 0.5, 7) 45s
+10:49:53 start ('ax_ei', 0.5, 8) cap 1.0 GB
+10:50:38 done ('ax_ei', 0.5, 8) 45s
+10:50:38 start ('ax_ei', 0.5, 9) cap 1.0 GB
+10:51:28 done ('ax_ei', 0.5, 9) 50s
+10:51:28 start ('ax_ei', 0.5, 10) cap 1.0 GB
+10:52:13 done ('ax_ei', 0.5, 10) 45s
+10:52:13 start ('ax_ei', 0.5, 11) cap 1.0 GB
+10:52:58 done ('ax_ei', 0.5, 11) 45s
+10:52:58 start ('tiered_lib', 0.5, 0) cap 1.0 GB

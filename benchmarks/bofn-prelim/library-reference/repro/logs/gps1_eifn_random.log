@@ -1,0 +1,447 @@
+[INFO 12-25 09:56:31] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: EIFN
+Trial: 1
+[INFO 12-25 09:56:31] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: EIFN
+Trial: 1
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:32] botorch: Initial best posterior mean for the objective: -0.414887 at tensor([[0.1709]])(Exact obj evaluation -0.406522)
+[INFO 12-25 09:56:32] botorch: Initial best posterior mean for the objective: -0.414887 at tensor([[0.1709]])(Exact obj evaluation -0.406522)
+[INFO 12-25 09:56:32] botorch: Remaining budget: 200
+[INFO 12-25 09:56:32] botorch: Remaining budget: 200
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:32] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:33] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:33] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:33] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:33] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:33] botorch: Optimizing the acquisition takes 0.9167 seconds
+[INFO 12-25 09:56:33] botorch: Optimizing the acquisition takes 0.9167 seconds
+[INFO 12-25 09:56:33] botorch: Evaluate the full network at input tensor([[0.0819]]) (acqf val: 0.0760): tensor([[1.3507, 0.1308]])
+[INFO 12-25 09:56:33] botorch: Evaluate the full network at input tensor([[0.0819]]) (acqf val: 0.0760): tensor([[1.3507, 0.1308]])
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:34] botorch: Best posterior mean for the objective: 0.173352 at tensor([[0.0497]])(Exact obj evaluation 0.212465)
+[INFO 12-25 09:56:34] botorch: Best posterior mean for the objective: 0.173352 at tensor([[0.0497]])(Exact obj evaluation 0.212465)
+[INFO 12-25 09:56:34] botorch: total cost used: 50
+[INFO 12-25 09:56:34] botorch: total cost used: 50
+[INFO 12-25 09:56:34] botorch: ==========================================================================
+[INFO 12-25 09:56:34] botorch: ==========================================================================
+[INFO 12-25 09:56:34] botorch: Remaining budget: 150
+[INFO 12-25 09:56:34] botorch: Remaining budget: 150
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:34] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:35] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:35] botorch: Optimizing the acquisition takes 1.0241 seconds
+[INFO 12-25 09:56:35] botorch: Optimizing the acquisition takes 1.0241 seconds
+[INFO 12-25 09:56:35] botorch: Evaluate the full network at input tensor([[0.0029]]) (acqf val: 0.0832): tensor([[1.3891, 0.2582]])
+[INFO 12-25 09:56:35] botorch: Evaluate the full network at input tensor([[0.0029]]) (acqf val: 0.0832): tensor([[1.3891, 0.2582]])
+[INFO 12-25 09:56:36] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:36] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:36] botorch: Best posterior mean for the objective: 0.259066 at tensor([[-0.0050]])(Exact obj evaluation 0.258945)
+[INFO 12-25 09:56:36] botorch: Best posterior mean for the objective: 0.259066 at tensor([[-0.0050]])(Exact obj evaluation 0.258945)
+[INFO 12-25 09:56:36] botorch: total cost used: 100
+[INFO 12-25 09:56:36] botorch: total cost used: 100
+[INFO 12-25 09:56:36] botorch: ==========================================================================
+[INFO 12-25 09:56:36] botorch: ==========================================================================
+[INFO 12-25 09:56:36] botorch: Remaining budget: 100
+[INFO 12-25 09:56:36] botorch: Remaining budget: 100
+[INFO 12-25 09:56:36] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:36] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:37] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:37] botorch: Optimizing the acquisition takes 1.1138 seconds
+[INFO 12-25 09:56:37] botorch: Optimizing the acquisition takes 1.1138 seconds
+[INFO 12-25 09:56:37] botorch: Evaluate the full network at input tensor([[-1.]]) (acqf val: 0.0574): tensor([[-0.8293,  0.3293]])
+[INFO 12-25 09:56:37] botorch: Evaluate the full network at input tensor([[-1.]]) (acqf val: 0.0574): tensor([[-0.8293,  0.3293]])
+[INFO 12-25 09:56:38] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:38] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:38] botorch: Best posterior mean for the objective: 0.329423 at tensor([[-0.9960]])(Exact obj evaluation 0.374456)
+[INFO 12-25 09:56:38] botorch: Best posterior mean for the objective: 0.329423 at tensor([[-0.9960]])(Exact obj evaluation 0.374456)
+[INFO 12-25 09:56:38] botorch: total cost used: 150
+[INFO 12-25 09:56:38] botorch: total cost used: 150
+[INFO 12-25 09:56:38] botorch: ==========================================================================
+[INFO 12-25 09:56:38] botorch: ==========================================================================
+[INFO 12-25 09:56:38] botorch: Remaining budget: 50
+[INFO 12-25 09:56:38] botorch: Remaining budget: 50
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:39] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:40] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:40] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:40] botorch: Optimizing the acquisition takes 1.1198 seconds
+[INFO 12-25 09:56:40] botorch: Optimizing the acquisition takes 1.1198 seconds
+[INFO 12-25 09:56:40] botorch: Evaluate the full network at input tensor([[-0.7498]]) (acqf val: 0.3239): tensor([[0.4011, 0.4028]])
+[INFO 12-25 09:56:40] botorch: Evaluate the full network at input tensor([[-0.7498]]) (acqf val: 0.3239): tensor([[0.4011, 0.4028]])
+[INFO 12-25 09:56:42] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:42] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:42] botorch: Best posterior mean for the objective: 0.616865 at tensor([[-0.8049]])(Exact obj evaluation -0.302826)
+[INFO 12-25 09:56:42] botorch: Best posterior mean for the objective: 0.616865 at tensor([[-0.8049]])(Exact obj evaluation -0.302826)
+[INFO 12-25 09:56:42] botorch: total cost used: 200
+[INFO 12-25 09:56:42] botorch: total cost used: 200
+[INFO 12-25 09:56:42] botorch: ==========================================================================
+[INFO 12-25 09:56:42] botorch: ==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+finished EIFN 1
+[INFO 12-25 09:56:42] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: Random
+Trial: 1
+[INFO 12-25 09:56:42] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: Random
+Trial: 1
+[INFO 12-25 09:56:42] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:42] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:42] botorch: Initial best posterior mean for the objective: -0.414887 at tensor([[0.1709]])(Exact obj evaluation -0.406522)
+[INFO 12-25 09:56:42] botorch: Initial best posterior mean for the objective: -0.414887 at tensor([[0.1709]])(Exact obj evaluation -0.406522)
+[INFO 12-25 09:56:42] botorch: Remaining budget: 200
+[INFO 12-25 09:56:42] botorch: Remaining budget: 200
+[INFO 12-25 09:56:42] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:42] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:42] botorch: Evaluate the full network at input tensor([[-0.8574]]) (acqf val: N/A): tensor([[-0.0611,  1.1794]])
+[INFO 12-25 09:56:42] botorch: Evaluate the full network at input tensor([[-0.8574]]) (acqf val: N/A): tensor([[-0.0611,  1.1794]])
+[INFO 12-25 09:56:43] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:43] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:43] botorch: Best posterior mean for the objective: 1.179387 at tensor([[-0.8559]])(Exact obj evaluation 1.147200)
+[INFO 12-25 09:56:43] botorch: Best posterior mean for the objective: 1.179387 at tensor([[-0.8559]])(Exact obj evaluation 1.147200)
+[INFO 12-25 09:56:43] botorch: total cost used: 50
+[INFO 12-25 09:56:43] botorch: total cost used: 50
+[INFO 12-25 09:56:43] botorch: ==========================================================================
+[INFO 12-25 09:56:43] botorch: ==========================================================================
+[INFO 12-25 09:56:43] botorch: Remaining budget: 150
+[INFO 12-25 09:56:43] botorch: Remaining budget: 150
+[INFO 12-25 09:56:43] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:43] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:43] botorch: Evaluate the full network at input tensor([[0.2336]]) (acqf val: N/A): tensor([[ 1.1651, -1.0083]])
+[INFO 12-25 09:56:43] botorch: Evaluate the full network at input tensor([[0.2336]]) (acqf val: N/A): tensor([[ 1.1651, -1.0083]])
+[INFO 12-25 09:56:44] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:44] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:44] botorch: Best posterior mean for the objective: 1.181894 at tensor([[-0.8735]])(Exact obj evaluation 1.473797)
+[INFO 12-25 09:56:44] botorch: Best posterior mean for the objective: 1.181894 at tensor([[-0.8735]])(Exact obj evaluation 1.473797)
+[INFO 12-25 09:56:44] botorch: total cost used: 100
+[INFO 12-25 09:56:44] botorch: total cost used: 100
+[INFO 12-25 09:56:44] botorch: ==========================================================================
+[INFO 12-25 09:56:44] botorch: ==========================================================================
+[INFO 12-25 09:56:44] botorch: Remaining budget: 100
+[INFO 12-25 09:56:44] botorch: Remaining budget: 100
+[INFO 12-25 09:56:44] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:44] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:44] botorch: Evaluate the full network at input tensor([[-0.8096]]) (acqf val: N/A): tensor([[ 0.1698, -0.2003]])
+[INFO 12-25 09:56:44] botorch: Evaluate the full network at input tensor([[-0.8096]]) (acqf val: N/A): tensor([[ 0.1698, -0.2003]])
+[INFO 12-25 09:56:46] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:46] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:46] botorch: Best posterior mean for the objective: 1.503032 at tensor([[-0.8902]])(Exact obj evaluation 1.378229)
+[INFO 12-25 09:56:46] botorch: Best posterior mean for the objective: 1.503032 at tensor([[-0.8902]])(Exact obj evaluation 1.378229)
+[INFO 12-25 09:56:46] botorch: total cost used: 150
+[INFO 12-25 09:56:46] botorch: total cost used: 150
+[INFO 12-25 09:56:46] botorch: ==========================================================================
+[INFO 12-25 09:56:46] botorch: ==========================================================================
+[INFO 12-25 09:56:46] botorch: Remaining budget: 50
+[INFO 12-25 09:56:46] botorch: Remaining budget: 50
+[INFO 12-25 09:56:46] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:46] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:46] botorch: Evaluate the full network at input tensor([[-0.5864]]) (acqf val: N/A): tensor([[ 0.6801, -0.5993]])
+[INFO 12-25 09:56:46] botorch: Evaluate the full network at input tensor([[-0.5864]]) (acqf val: N/A): tensor([[ 0.6801, -0.5993]])
+[INFO 12-25 09:56:47] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:47] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:47] botorch: Best posterior mean for the objective: 1.279417 at tensor([[-0.8700]])(Exact obj evaluation 1.423334)
+[INFO 12-25 09:56:47] botorch: Best posterior mean for the objective: 1.279417 at tensor([[-0.8700]])(Exact obj evaluation 1.423334)
+[INFO 12-25 09:56:47] botorch: total cost used: 200
+[INFO 12-25 09:56:47] botorch: total cost used: 200
+[INFO 12-25 09:56:47] botorch: ==========================================================================
+[INFO 12-25 09:56:47] botorch: ==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+finished Random 1
+[INFO 12-25 09:56:47] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: EIFN
+Trial: 2
+[INFO 12-25 09:56:47] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: EIFN
+Trial: 2
+[INFO 12-25 09:56:48] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:48] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:48] botorch: Initial best posterior mean for the objective: 0.373790 at tensor([[-0.7607]])(Exact obj evaluation 0.177145)
+[INFO 12-25 09:56:48] botorch: Initial best posterior mean for the objective: 0.373790 at tensor([[-0.7607]])(Exact obj evaluation 0.177145)
+[INFO 12-25 09:56:48] botorch: Remaining budget: 200
+[INFO 12-25 09:56:48] botorch: Remaining budget: 200
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:49] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:49] botorch: Optimizing the acquisition takes 0.9998 seconds
+[INFO 12-25 09:56:49] botorch: Optimizing the acquisition takes 0.9998 seconds
+[INFO 12-25 09:56:49] botorch: Evaluate the full network at input tensor([[-0.8694]]) (acqf val: 0.1096): tensor([[-0.1237,  1.4141]])
+[INFO 12-25 09:56:49] botorch: Evaluate the full network at input tensor([[-0.8694]]) (acqf val: 0.1096): tensor([[-0.1237,  1.4141]])
+[INFO 12-25 09:56:50] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:50] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:50] botorch: Best posterior mean for the objective: 1.415410 at tensor([[-0.8648]])(Exact obj evaluation 1.328956)
+[INFO 12-25 09:56:50] botorch: Best posterior mean for the objective: 1.415410 at tensor([[-0.8648]])(Exact obj evaluation 1.328956)
+[INFO 12-25 09:56:50] botorch: total cost used: 50
+[INFO 12-25 09:56:50] botorch: total cost used: 50
+[INFO 12-25 09:56:50] botorch: ==========================================================================
+[INFO 12-25 09:56:50] botorch: ==========================================================================
+[INFO 12-25 09:56:50] botorch: Remaining budget: 150
+[INFO 12-25 09:56:50] botorch: Remaining budget: 150
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:51] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:51] botorch: Optimizing the acquisition takes 0.9831 seconds
+[INFO 12-25 09:56:51] botorch: Optimizing the acquisition takes 0.9831 seconds
+[INFO 12-25 09:56:51] botorch: Evaluate the full network at input tensor([[-0.9835]]) (acqf val: 0.1483): tensor([[-0.7449,  0.3388]])
+[INFO 12-25 09:56:51] botorch: Evaluate the full network at input tensor([[-0.9835]]) (acqf val: 0.1483): tensor([[-0.7449,  0.3388]])
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:53] botorch: Best posterior mean for the objective: 1.430732 at tensor([[-0.8579]])(Exact obj evaluation 1.188606)
+[INFO 12-25 09:56:53] botorch: Best posterior mean for the objective: 1.430732 at tensor([[-0.8579]])(Exact obj evaluation 1.188606)
+[INFO 12-25 09:56:53] botorch: total cost used: 100
+[INFO 12-25 09:56:53] botorch: total cost used: 100
+[INFO 12-25 09:56:53] botorch: ==========================================================================
+[INFO 12-25 09:56:53] botorch: ==========================================================================
+[INFO 12-25 09:56:53] botorch: Remaining budget: 100
+[INFO 12-25 09:56:53] botorch: Remaining budget: 100
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:53] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:54] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:54] botorch: Optimizing the acquisition takes 1.1497 seconds
+[INFO 12-25 09:56:54] botorch: Optimizing the acquisition takes 1.1497 seconds
+[INFO 12-25 09:56:54] botorch: Evaluate the full network at input tensor([[-0.8421]]) (acqf val: 0.0698): tensor([[0.0165, 0.8373]])
+[INFO 12-25 09:56:54] botorch: Evaluate the full network at input tensor([[-0.8421]]) (acqf val: 0.0698): tensor([[0.0165, 0.8373]])
+[INFO 12-25 09:56:56] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:56] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:56] botorch: Best posterior mean for the objective: 1.638771 at tensor([[-0.8930]])(Exact obj evaluation 1.304054)
+[INFO 12-25 09:56:56] botorch: Best posterior mean for the objective: 1.638771 at tensor([[-0.8930]])(Exact obj evaluation 1.304054)
+[INFO 12-25 09:56:56] botorch: total cost used: 150
+[INFO 12-25 09:56:56] botorch: total cost used: 150
+[INFO 12-25 09:56:56] botorch: ==========================================================================
+[INFO 12-25 09:56:56] botorch: ==========================================================================
+[INFO 12-25 09:56:56] botorch: Remaining budget: 50
+[INFO 12-25 09:56:56] botorch: Remaining budget: 50
+[INFO 12-25 09:56:56] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:56] botorch: Generated candidate batch 1 of 2.
+[INFO 12-25 09:56:56] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:56] botorch: Generated candidate batch 2 of 2.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 1 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 2 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 3 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 4 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 5 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:57] botorch: Generated candidate batch 6 of 6.
+[INFO 12-25 09:56:57] botorch: Optimizing the acquisition takes 1.1174 seconds
+[INFO 12-25 09:56:57] botorch: Optimizing the acquisition takes 1.1174 seconds
+[INFO 12-25 09:56:57] botorch: Evaluate the full network at input tensor([[-0.9010]]) (acqf val: 0.2724): tensor([[-0.2947,  1.0396]])
+[INFO 12-25 09:56:57] botorch: Evaluate the full network at input tensor([[-0.9010]]) (acqf val: 0.2724): tensor([[-0.2947,  1.0396]])
+[INFO 12-25 09:56:58] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:58] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:58] botorch: Best posterior mean for the objective: 1.437584 at tensor([[-0.8748]])(Exact obj evaluation 1.487144)
+[INFO 12-25 09:56:58] botorch: Best posterior mean for the objective: 1.437584 at tensor([[-0.8748]])(Exact obj evaluation 1.487144)
+[INFO 12-25 09:56:58] botorch: total cost used: 200
+[INFO 12-25 09:56:58] botorch: total cost used: 200
+[INFO 12-25 09:56:58] botorch: ==========================================================================
+[INFO 12-25 09:56:58] botorch: ==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+finished EIFN 2
+[INFO 12-25 09:56:58] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: Random
+Trial: 2
+[INFO 12-25 09:56:58] botorch: ============================Start New Experiment=================================
+Experiment: GPs1_1_49
+Algorithm: Random
+Trial: 2
+[INFO 12-25 09:56:59] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:59] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:56:59] botorch: Initial best posterior mean for the objective: 0.373790 at tensor([[-0.7607]])(Exact obj evaluation 0.177145)
+[INFO 12-25 09:56:59] botorch: Initial best posterior mean for the objective: 0.373790 at tensor([[-0.7607]])(Exact obj evaluation 0.177145)
+[INFO 12-25 09:56:59] botorch: Remaining budget: 200
+[INFO 12-25 09:56:59] botorch: Remaining budget: 200
+[INFO 12-25 09:56:59] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:59] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:56:59] botorch: Evaluate the full network at input tensor([[0.5951]]) (acqf val: N/A): tensor([[ 0.7543, -1.0863]])
+[INFO 12-25 09:56:59] botorch: Evaluate the full network at input tensor([[0.5951]]) (acqf val: N/A): tensor([[ 0.7543, -1.0863]])
+[INFO 12-25 09:57:00] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:00] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:00] botorch: Best posterior mean for the objective: 0.371270 at tensor([[-0.7555]])(Exact obj evaluation 0.292434)
+[INFO 12-25 09:57:00] botorch: Best posterior mean for the objective: 0.371270 at tensor([[-0.7555]])(Exact obj evaluation 0.292434)
+[INFO 12-25 09:57:00] botorch: total cost used: 50
+[INFO 12-25 09:57:00] botorch: total cost used: 50
+[INFO 12-25 09:57:00] botorch: ==========================================================================
+[INFO 12-25 09:57:00] botorch: ==========================================================================
+[INFO 12-25 09:57:00] botorch: Remaining budget: 150
+[INFO 12-25 09:57:00] botorch: Remaining budget: 150
+[INFO 12-25 09:57:00] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:57:00] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:57:00] botorch: Evaluate the full network at input tensor([[-0.8180]]) (acqf val: N/A): tensor([[0.1321, 0.0466]])
+[INFO 12-25 09:57:00] botorch: Evaluate the full network at input tensor([[-0.8180]]) (acqf val: N/A): tensor([[0.1321, 0.0466]])
+[INFO 12-25 09:57:03] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:03] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:03] botorch: Best posterior mean for the objective: 0.374063 at tensor([[-0.7557]])(Exact obj evaluation 0.289899)
+[INFO 12-25 09:57:03] botorch: Best posterior mean for the objective: 0.374063 at tensor([[-0.7557]])(Exact obj evaluation 0.289899)
+[INFO 12-25 09:57:03] botorch: total cost used: 100
+[INFO 12-25 09:57:03] botorch: total cost used: 100
+[INFO 12-25 09:57:03] botorch: ==========================================================================
+[INFO 12-25 09:57:03] botorch: ==========================================================================
+[INFO 12-25 09:57:03] botorch: Remaining budget: 100
+[INFO 12-25 09:57:03] botorch: Remaining budget: 100
+[INFO 12-25 09:57:03] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:57:03] botorch: Optimizing the acquisition takes 0.0001 seconds
+[INFO 12-25 09:57:03] botorch: Evaluate the full network at input tensor([[0.9368]]) (acqf val: N/A): tensor([[-0.0999,  1.3307]])
+[INFO 12-25 09:57:03] botorch: Evaluate the full network at input tensor([[0.9368]]) (acqf val: N/A): tensor([[-0.0999,  1.3307]])
+[INFO 12-25 09:57:04] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:04] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:04] botorch: Best posterior mean for the objective: 1.386131 at tensor([[0.9572]])(Exact obj evaluation 1.370204)
+[INFO 12-25 09:57:04] botorch: Best posterior mean for the objective: 1.386131 at tensor([[0.9572]])(Exact obj evaluation 1.370204)
+[INFO 12-25 09:57:04] botorch: total cost used: 150
+[INFO 12-25 09:57:04] botorch: total cost used: 150
+[INFO 12-25 09:57:04] botorch: ==========================================================================
+[INFO 12-25 09:57:04] botorch: ==========================================================================
+[INFO 12-25 09:57:04] botorch: Remaining budget: 50
+[INFO 12-25 09:57:04] botorch: Remaining budget: 50
+[INFO 12-25 09:57:04] botorch: Optimizing the acquisition takes 0.0002 seconds
+[INFO 12-25 09:57:04] botorch: Optimizing the acquisition takes 0.0002 seconds
+[INFO 12-25 09:57:04] botorch: Evaluate the full network at input tensor([[-0.3949]]) (acqf val: N/A): tensor([[ 0.8144, -1.1182]])
+[INFO 12-25 09:57:04] botorch: Evaluate the full network at input tensor([[-0.3949]]) (acqf val: N/A): tensor([[ 0.8144, -1.1182]])
+[INFO 12-25 09:57:06] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:06] botorch: Generated candidate batch 1 of 1.
+[INFO 12-25 09:57:06] botorch: Best posterior mean for the objective: 1.421523 at tensor([[0.9650]])(Exact obj evaluation 1.375222)
+[INFO 12-25 09:57:06] botorch: Best posterior mean for the objective: 1.421523 at tensor([[0.9650]])(Exact obj evaluation 1.375222)
+[INFO 12-25 09:57:06] botorch: total cost used: 200
+[INFO 12-25 09:57:06] botorch: total cost used: 200
+[INFO 12-25 09:57:06] botorch: ==========================================================================
+[INFO 12-25 09:57:06] botorch: ==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+==========================================================================
+finished Random 2
+	Command being timed: "/tmp/pkgfn-venv/bin/python /home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/repro/repro_gps1.py --algos EIFN Random --trials 1-2 --budget 200"
+	User time (seconds): 32.85
+	System time (seconds): 3.94
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:47.11
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 862004
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1824253
+	Voluntary context switches: 46
+	Involuntary context switches: 5699
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 9736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

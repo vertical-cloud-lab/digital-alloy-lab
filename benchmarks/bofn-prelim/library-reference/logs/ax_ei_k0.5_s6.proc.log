@@ -1,0 +1,76 @@
+[INFO 12-25 10:48:18] ax.api.client: Trial 0 marked COMPLETED.
+[INFO 12-25 10:48:18] ax.api.client: Trial 1 marked COMPLETED.
+[INFO 12-25 10:48:18] ax.api.client: Trial 2 marked COMPLETED.
+[INFO 12-25 10:48:18] ax.api.client: Trial 3 marked COMPLETED.
+[INFO 12-25 10:48:18] ax.api.client: Trial 4 marked COMPLETED.
+[INFO 12-25 10:48:18] ax.api.client: GenerationStrategy(name='Center+Sobol+MBM:fast', nodes=[CenterGenerationNode(next_node_name='Sobol', use_existing_trials_for_initialization=True), GenerationNode(name='Sobol', generator_specs=[GeneratorSpec(generator_enum=Sobol, generator_key_override=None)], transition_criteria=[MinTrials(transition_to='MBM'), MinTrials(transition_to='MBM')], suggested_experiment_status=ExperimentStatus.INITIALIZATION, pausing_criteria=[MaxTrialsAwaitingData(threshold=5)]), GenerationNode(name='MBM', generator_specs=[GeneratorSpec(generator_enum=BoTorch, generator_key_override=None)], transition_criteria=None, suggested_experiment_status=ExperimentStatus.OPTIMIZATION, pausing_criteria=None)]) chosen based on user input and problem structure.
+[INFO 12-25 10:48:18] ax.api.client: Generated new trial 5 with parameters {'zn_mg': 0.01833, 'cu': 0.388947, 'zr': 0.365604, 'sc': 0.528185, 'atomizer': 0.681681, 'power': 0.304214, 'speed': 0.867939} using GenerationNode Sobol.
+[INFO 12-25 10:48:18] ax.api.client: Trial 5 marked COMPLETED.
+[INFO 12-25 10:48:19] ax.api.client: Generated new trial 6 with parameters {'zn_mg': 0.012819, 'cu': 0.779352, 'zr': 1.0, 'sc': 0.415278, 'atomizer': 0.663646, 'power': 0.684707, 'speed': 0.343422} using GenerationNode MBM.
+[INFO 12-25 10:48:19] ax.api.client: Trial 6 marked COMPLETED.
+[INFO 12-25 10:48:21] ax.api.client: Generated new trial 7 with parameters {'zn_mg': 0.061803, 'cu': 0.595399, 'zr': 0.985251, 'sc': 0.470904, 'atomizer': 0.507111, 'power': 0.537537, 'speed': 0.553877} using GenerationNode MBM.
+[INFO 12-25 10:48:21] ax.api.client: Trial 7 marked COMPLETED.
+[INFO 12-25 10:48:22] ax.api.client: Generated new trial 8 with parameters {'zn_mg': 0.203553, 'cu': 0.62868, 'zr': 0.919267, 'sc': 0.334989, 'atomizer': 0.579702, 'power': 0.562789, 'speed': 0.22153} using GenerationNode MBM.
+[INFO 12-25 10:48:22] ax.api.client: Trial 8 marked COMPLETED.
+[INFO 12-25 10:48:24] ax.api.client: Generated new trial 9 with parameters {'zn_mg': 0.235419, 'cu': 0.602687, 'zr': 0.89355, 'sc': 0.729436, 'atomizer': 0.586712, 'power': 0.483843, 'speed': 0.456702} using GenerationNode MBM.
+[INFO 12-25 10:48:24] ax.api.client: Trial 9 marked COMPLETED.
+[INFO 12-25 10:48:26] ax.api.client: Generated new trial 10 with parameters {'zn_mg': 0.0, 'cu': 0.707044, 'zr': 0.941776, 'sc': 0.495058, 'atomizer': 0.646264, 'power': 0.6305, 'speed': 0.538537} using GenerationNode MBM.
+[INFO 12-25 10:48:26] ax.api.client: Trial 10 marked COMPLETED.
+[INFO 12-25 10:48:28] ax.api.client: Generated new trial 11 with parameters {'zn_mg': 0.0, 'cu': 0.619554, 'zr': 0.94725, 'sc': 0.781686, 'atomizer': 0.588768, 'power': 0.516497, 'speed': 0.39341} using GenerationNode MBM.
+[INFO 12-25 10:48:28] ax.api.client: Trial 11 marked COMPLETED.
+[INFO 12-25 10:48:30] ax.api.client: Generated new trial 12 with parameters {'zn_mg': 0.242812, 'cu': 0.80699, 'zr': 0.946686, 'sc': 1.0, 'atomizer': 0.585384, 'power': 0.295518, 'speed': 0.487623} using GenerationNode MBM.
+[INFO 12-25 10:48:30] ax.api.client: Trial 12 marked COMPLETED.
+[INFO 12-25 10:48:32] ax.api.client: Generated new trial 13 with parameters {'zn_mg': 0.0, 'cu': 0.519231, 'zr': 0.941112, 'sc': 0.955062, 'atomizer': 0.579987, 'power': 0.565685, 'speed': 0.586534} using GenerationNode MBM.
+[INFO 12-25 10:48:32] ax.api.client: Trial 13 marked COMPLETED.
+[INFO 12-25 10:48:34] ax.api.client: Generated new trial 14 with parameters {'zn_mg': 0.0, 'cu': 0.673312, 'zr': 0.953518, 'sc': 0.509875, 'atomizer': 0.602828, 'power': 0.574942, 'speed': 0.413041} using GenerationNode MBM.
+[INFO 12-25 10:48:34] ax.api.client: Trial 14 marked COMPLETED.
+[INFO 12-25 10:48:35] ax.api.client: Generated new trial 15 with parameters {'zn_mg': 0.0, 'cu': 0.48873, 'zr': 0.853923, 'sc': 0.030504, 'atomizer': 0.414051, 'power': 0.57865, 'speed': 0.416968} using GenerationNode MBM.
+[INFO 12-25 10:48:35] ax.api.client: Trial 15 marked COMPLETED.
+[INFO 12-25 10:48:37] ax.api.client: Generated new trial 16 with parameters {'zn_mg': 0.0, 'cu': 0.872414, 'zr': 0.788425, 'sc': 0.0, 'atomizer': 0.0, 'power': 0.585583, 'speed': 0.444002} using GenerationNode MBM.
+[INFO 12-25 10:48:37] ax.api.client: Trial 16 marked COMPLETED.
+[INFO 12-25 10:48:39] ax.api.client: Generated new trial 17 with parameters {'zn_mg': 0.0, 'cu': 0.513088, 'zr': 1.0, 'sc': 0.0, 'atomizer': 0.944024, 'power': 0.586086, 'speed': 0.418196} using GenerationNode MBM.
+[INFO 12-25 10:48:39] ax.api.client: Trial 17 marked COMPLETED.
+[INFO 12-25 10:48:41] ax.api.client: Generated new trial 18 with parameters {'zn_mg': 0.0, 'cu': 0.847351, 'zr': 0.630235, 'sc': 0.0, 'atomizer': 0.501775, 'power': 0.592396, 'speed': 0.447442} using GenerationNode MBM.
+[INFO 12-25 10:48:41] ax.api.client: Trial 18 marked COMPLETED.
+[INFO 12-25 10:48:43] ax.api.client: Generated new trial 19 with parameters {'zn_mg': 0.0, 'cu': 0.300304, 'zr': 1.0, 'sc': 0.497467, 'atomizer': 0.416911, 'power': 0.591555, 'speed': 0.422843} using GenerationNode MBM.
+[INFO 12-25 10:48:43] ax.api.client: Trial 19 marked COMPLETED.
+[INFO 12-25 10:48:45] ax.api.client: Generated new trial 20 with parameters {'zn_mg': 0.0, 'cu': 0.598468, 'zr': 1.0, 'sc': 0.0, 'atomizer': 0.378743, 'power': 0.581483, 'speed': 0.411003} using GenerationNode MBM.
+[INFO 12-25 10:48:45] ax.api.client: Trial 20 marked COMPLETED.
+[INFO 12-25 10:48:47] ax.api.client: Generated new trial 21 with parameters {'zn_mg': 0.0, 'cu': 0.581966, 'zr': 0.247497, 'sc': 0.73624, 'atomizer': 0.370154, 'power': 0.589264, 'speed': 0.409993} using GenerationNode MBM.
+[INFO 12-25 10:48:48] ax.api.client: Trial 21 marked COMPLETED.
+[INFO 12-25 10:48:50] ax.api.client: Generated new trial 22 with parameters {'zn_mg': 0.0, 'cu': 0.525566, 'zr': 0.883807, 'sc': 0.0, 'atomizer': 0.299701, 'power': 0.533383, 'speed': 0.357373} using GenerationNode MBM.
+[INFO 12-25 10:48:50] ax.api.client: Trial 22 marked COMPLETED.
+[INFO 12-25 10:48:52] ax.api.client: Generated new trial 23 with parameters {'zn_mg': 0.155386, 'cu': 0.586953, 'zr': 0.890936, 'sc': 0.0, 'atomizer': 0.37216, 'power': 0.606603, 'speed': 0.419029} using GenerationNode MBM.
+[INFO 12-25 10:48:52] ax.api.client: Trial 23 marked COMPLETED.
+[INFO 12-25 10:48:55] ax.api.client: Generated new trial 24 with parameters {'zn_mg': 0.262953, 'cu': 0.616432, 'zr': 0.782312, 'sc': 0.0, 'atomizer': 0.338202, 'power': 0.670277, 'speed': 0.481579} using GenerationNode MBM.
+[INFO 12-25 10:48:55] ax.api.client: Trial 24 marked COMPLETED.
+[INFO 12-25 10:48:57] ax.api.client: Generated new trial 25 with parameters {'zn_mg': 0.150859, 'cu': 0.579694, 'zr': 0.904192, 'sc': 1.0, 'atomizer': 0.289405, 'power': 0.611596, 'speed': 0.411161} using GenerationNode MBM.
+[INFO 12-25 10:48:57] ax.api.client: Trial 25 marked COMPLETED.
+[INFO 12-25 10:48:59] ax.api.client: Generated new trial 26 with parameters {'zn_mg': 0.146256, 'cu': 0.572809, 'zr': 0.0, 'sc': 0.0, 'atomizer': 0.387296, 'power': 0.603347, 'speed': 0.415439} using GenerationNode MBM.
+[INFO 12-25 10:48:59] ax.api.client: Trial 26 marked COMPLETED.
+[INFO 12-25 10:49:01] ax.api.client: Generated new trial 27 with parameters {'zn_mg': 0.247518, 'cu': 0.587082, 'zr': 1.0, 'sc': 0.0, 'atomizer': 0.474533, 'power': 0.614833, 'speed': 0.436922} using GenerationNode MBM.
+[INFO 12-25 10:49:01] ax.api.client: Trial 27 marked COMPLETED.
+/home/runner/work/digital-alloy-lab/digital-alloy-lab/benchmarks/bofn-prelim/library-reference/results/k0.5/ax_ei_s6.json 46.428548097610474
+	Command being timed: "/tmp/libref-venv/bin/python common.py ax_ei 0.5 6"
+	User time (seconds): 38.40
+	System time (seconds): 0.49
+	Percent of CPU this job got: 76%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.79
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 578892
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 89159
+	Voluntary context switches: 54
+	Involuntary context switches: 6917
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 11720
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,24 @@
+10:51:33 ax k0.5 s10 it  1 $   4210 y -0.2294 best -0.0457 rec -0.0457 node Sobol bound 0 0.0s
+10:51:34 ax k0.5 s10 it  2 $   8420 y -0.0881 best -0.0457 rec -0.0457 node MBM bound 1 0.8s
+10:51:36 ax k0.5 s10 it  3 $  12630 y -0.0058 best -0.0058 rec -0.0058 node MBM bound 3 0.8s
+10:51:36 ax k0.5 s10 it  4 $  16840 y 0.0373 best 0.0373 rec 0.0373 node MBM bound 6 0.7s
+10:51:37 ax k0.5 s10 it  5 $  21050 y -0.0690 best 0.0373 rec 0.0373 node MBM bound 6 0.6s
+10:51:38 ax k0.5 s10 it  6 $  25260 y 0.0195 best 0.0373 rec 0.0373 node MBM bound 5 0.7s
+10:51:39 ax k0.5 s10 it  7 $  29470 y 0.0242 best 0.0373 rec 0.0373 node MBM bound 6 0.8s
+10:51:41 ax k0.5 s10 it  8 $  33670 y 0.0021 best 0.0373 rec 0.0373 node MBM bound 6 1.1s
+10:51:42 ax k0.5 s10 it  9 $  37880 y -0.0086 best 0.0373 rec 0.0373 node MBM bound 5 1.2s
+10:51:44 ax k0.5 s10 it 10 $  42090 y 0.0261 best 0.0373 rec 0.0373 node MBM bound 7 0.9s
+10:51:46 ax k0.5 s10 it 11 $  46290 y 0.0000 best 0.0373 rec 0.0373 node MBM bound 7 1.2s
+10:51:47 ax k0.5 s10 it 12 $  50500 y -0.0512 best 0.0373 rec 0.0373 node MBM bound 7 1.1s
+10:51:48 ax k0.5 s10 it 13 $  54700 y -0.0013 best 0.0373 rec 0.0373 node MBM bound 7 1.0s
+10:51:50 ax k0.5 s10 it 14 $  58910 y 0.0287 best 0.0373 rec 0.0373 node MBM bound 6 1.0s
+10:51:52 ax k0.5 s10 it 15 $  63120 y -0.4320 best 0.0373 rec 0.0373 node MBM bound 7 1.3s
+10:51:54 ax k0.5 s10 it 16 $  67330 y 0.1515 best 0.1515 rec 0.0373 node MBM bound 5 1.3s
+10:51:55 ax k0.5 s10 it 17 $  71530 y 0.0369 best 0.1515 rec 0.1515 node MBM bound 6 1.2s
+10:51:57 ax k0.5 s10 it 18 $  75740 y 0.1396 best 0.1515 rec 0.1515 node MBM bound 5 1.2s
+10:51:59 ax k0.5 s10 it 19 $  79950 y 0.1741 best 0.1741 rec 0.1515 node MBM bound 5 1.4s
+10:52:01 ax k0.5 s10 it 20 $  84160 y 0.1385 best 0.1741 rec 0.1741 node MBM bound 5 1.5s
+10:52:04 ax k0.5 s10 it 21 $  88370 y -0.2459 best 0.1741 rec 0.1741 node MBM bound 5 1.4s
+10:52:05 ax k0.5 s10 it 22 $  92580 y -0.0621 best 0.1741 rec 0.1741 node MBM bound 7 1.2s
+10:52:08 ax k0.5 s10 it 23 $  96790 y 0.1515 best 0.1741 rec 0.1741 node MBM bound 6 1.9s
+10:52:09 done in 38s
