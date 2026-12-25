@@ -51,6 +51,14 @@ def main():
     dnp = sorted((fp.GetReference() for fp in b.GetFootprints() if fp.IsDNP()), key=lambda r: (r.rstrip("0123456789"), int("".join(c for c in r if c.isdigit()) or 0)))
     dnp_paste = sum(1 for fp in b.GetFootprints() if fp.IsDNP() for p in fp.Pads()
                     if p.IsOnLayer(pcbnew.F_Paste) or p.IsOnLayer(pcbnew.B_Paste))
+    past = overhangs(b, box, edge)
+    long_sides = "166 mm" if w >= h else "100 mm"
+    short_sides = "100 mm" if w >= h else "166 mm"
+    bottom = sorted(past.get("bottom", {}).items(), key=lambda kv: -kv[1].get("fab", 0))
+    j2_past = past.get("bottom", {}).get("J2", {}).get("fab", 0)
+    rail_remark = (f"Edge rails: on the two {w if w < h else h:g} mm sides only, please; "
+                   + and_list(sorted((r for r, _ in bottom), key=natural)) + f" stand past the lower {max(w, h):g} mm edge"
+                   + (f" (J2's D-sub shell by about {j2_past:.0f} mm)" if j2_past else "") + ".") if bottom else ""
 
     bom = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-bom.csv", encoding="utf-8-sig")))
     cpl = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-cpl.csv", encoding="utf-8-sig")))
@@ -85,16 +93,16 @@ def main():
           + via_note(b, vias) + " |",
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
-          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias). No other via is in a pad.\" | "
+          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias). No other via is in a pad."
+          + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
-          "the first order to ask about vias in pads |",
+          "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
+          "if the form also has an assembly remark, put it there too |",
           "", "## Assembly", "", "| Field | Enter | Where it comes from |", "|---|---|---|",
           f"| Assembly side | {' and '.join(sorted(layers))} | placement file: {len(cpl)} rows, " + ", ".join(f"{n} on {k}" for k, n in sorted(layers.items())) + " |",
           "| PCBA type | **Standard** | the Pico 2 (C41407547) is offered for Standard assembly only |",
-          "| Edge rails / fiducials | **Added by JLCPCB** (the form's default) | if JLCPCB asks which sides: the two 100 mm "
-          "sides. J1's terminal block stands 0.63 mm past the bottom edge and J2, J3 and J4 come within 0.08 to 0.73 mm of "
-          "it, so a rail on that side meets them; no part is closer than 1.06 mm to a 100 mm side (R66, right). The board "
-          "has no fiducials of its own (adversarial pass 2, finding A4; measured with JLCPCB's body outlines at the placement rows) |",
+          f"| Edge rails / fiducials | **Added by JLCPCB, on the two {min(w, h):g} mm sides only**: say so in the remark (above) | "
+          + rail_note(past, w, h) + " The board has no fiducials of its own (adversarial passes 2 and 3, findings A4 and C1) |",
           f"| BOM | tick all {len(bom)} rows | {shared_rows} rows share {shared_numbers} part numbers with another row "
           f"({len(numbers)} part numbers, {len(designators)} designators); the form may leave such rows unticked |",
           f"| Not fitted | nothing to enter | {', '.join(dnp)} are left off on purpose: "
@@ -134,11 +142,67 @@ def main():
     else:
         L += ["No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section."]
     L += ["", "## Not on the form", "",
-          "- JLCDFM has not been run on this zip (it needs a sign-in). The layout review ran it on round 2 and got four results, all",
-          "  under U1: its thermal vias.",
-          "- The silkscreen still wants a person's look before the order: `layout/build_log.json` lists every text and where it went.", ""]
+          "- JLCDFM was run once on round 4 (15:05 UTC, Dec 25; checks only, nothing ordered), on the zip before adversarial pass 2's",
+          "  paste change; this zip differs from that one only in the paste layer. All 85 BOM lines matched. The red results to expect:",
+          "  \"Lead to hole distance\" at U1's four thermal vias; connectors at the board edge; the Pico's edge pads; and J1's leads read",
+          "  as 0.56 mm too short, a false alarm (JLCPCB's 3D model for J1 is of another part; the maker's drawing gives 4.10 mm pins",
+          "  through a 1.6 mm board). See `../../ROUNDS.md`, \"Order files\".",
+          "- The silkscreen still wants a person's look before the order: `out/silkscreen_top.png` draws the top side as JLCPCB would",
+          "  print it, and `layout/build_log.json` lists every text and where it went.", ""]
     (ORDER / "ORDER-FORM.md").write_text("\n".join(L))
     print(f"order/ORDER-FORM.md: {len(bom)} BOM rows, {len(cpl)} placement rows, {len(vias)} vias ({len(in_heat)} in U1's pad, {in_pads} in pads in all)")
+
+
+def overhangs(b, box, edge):
+    """How far each fitted part's fab and courtyard outlines stand past each side of the board outline, in mm
+    (adversarial pass 3, finding C1: JLCPCB's 3D-model outlines cover only part of J2, so they are not used here)."""
+    x0, y0 = mm(box.GetX() + edge / 2), mm(box.GetY() + edge / 2)
+    x1, y1 = mm(box.GetRight() - edge / 2), mm(box.GetBottom() - edge / 2)
+    out = collections.defaultdict(dict)
+    for fp in b.GetFootprints():
+        if fp.IsDNP():
+            continue
+        for name, layer in (("fab", pcbnew.F_Fab), ("courtyard", pcbnew.F_CrtYd)):
+            shapes = [g for g in fp.GraphicalItems() if g.GetLayer() == layer and isinstance(g, pcbnew.PCB_SHAPE)]
+            if not shapes:
+                continue
+            bb = shapes[0].GetBoundingBox()
+            for g in shapes[1:]:
+                bb.Merge(g.GetBoundingBox())
+            for side, d in (("left", x0 - mm(bb.GetX())), ("top", y0 - mm(bb.GetY())),
+                            ("right", mm(bb.GetRight()) - x1), ("bottom", mm(bb.GetBottom()) - y1)):
+                if d > 0.005:
+                    out[side].setdefault(fp.GetReference(), {})[name] = round(d, 2)
+    return out
+
+
+def natural(ref):
+    return (ref.rstrip("0123456789"), int("".join(c for c in ref if c.isdigit()) or 0))
+
+
+def and_list(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def rail_note(past, w, h):
+    """The edge-rail row's reasons, from overhangs()."""
+    def parts(side):
+        rows = sorted(past.get(side, {}).items(), key=lambda kv: -kv[1].get("fab", kv[1].get("courtyard", 0)))
+        return ", ".join(f"{r} {v.get('fab', 0):.2f} / {v.get('courtyard', 0):.2f} mm" for r, v in rows)
+    long_, short_ = max(w, h), min(w, h)
+    t = []
+    if past.get("bottom"):
+        t.append(f"Fitted parts stand past the lower {long_:g} mm edge (fab outline / courtyard): {parts('bottom')}. "
+                 "J2's is the D-sub's shell and flange (4.62 mm by JLCPCB's own body outline), and J1's terminal block stands "
+                 "1.16 mm past by JLCPCB's body outline (adversarial pass 3). "
+                 "A rail on that side would sit under them.")
+    t.append(f"Past the upper {long_:g} mm edge: " + (parts("top") if past.get("top") else "nothing") + ".")
+    sides = [f"the {s} one, {parts(s)}" for s in ("left", "right") if past.get(s)]
+    t.append(f"Past the {short_:g} mm sides: " + ("; ".join(sides) if sides else "nothing")
+             + (" (the Pico's USB receptacle, on the module about 1 mm above a rail)" if "A1" in past.get("right", {}) or "A1" in past.get("left", {}) else "")
+             + ".")
+    return " ".join(t)
 
 
 def via_note(b, vias):

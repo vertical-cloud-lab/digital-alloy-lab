@@ -1,6 +1,6 @@
 # Round 4: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-25 14:57 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-25 15:44 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -25,9 +25,9 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 | PCB thickness | 1.6 mm | board file |
 | Surface finish | **ENIG** | round log No. 10: fine-pitch parts (0.5 mm) should not sit on HASL |
 | Copper weight | 1 oz outer, 0.5 oz inner | as rev A; nothing on the board is impedance-controlled, so no stackup has to be specified (the models assume JLC04161H-7628) |
-| Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; most stand within 0.35 mm of a pad opening, which rules out "Plugged" (the count is in `checks/TABLE.md`) |
+| Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; 284 of the 354 are within 0.35 mm of a pad opening (`checks/TABLE.md`), which rules out "Plugged" |
 | Smallest hole / track | 0.3 mm / 0.2 mm | measured from the board file (354 vias: 350 of 0.3 mm, 4 of 0.4 mm) |
-| Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads |
+| Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad. Edge rails: on the two 100 mm sides only, please; J1, J2, J3 and J4 stand past the lower 166 mm edge (J2's D-sub shell by about 7 mm)." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); if the form also has an assembly remark, put it there too |
 
 ## Assembly
 
@@ -35,7 +35,7 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 |---|---|---|
 | Assembly side | Top | placement file: 190 rows, 190 on Top |
 | PCBA type | **Standard** | the Pico 2 (C41407547) is offered for Standard assembly only |
-| Edge rails / fiducials | **Added by JLCPCB** (the form's default) | if JLCPCB asks which sides: the two 100 mm sides. J1's terminal block stands 0.63 mm past the bottom edge and J2, J3 and J4 come within 0.08 to 0.73 mm of it, so a rail on that side meets them; no part is closer than 1.06 mm to a 100 mm side (R66, right). The board has no fiducials of its own (adversarial pass 2, finding A4; measured with JLCPCB's body outlines at the placement rows) |
+| Edge rails / fiducials | **Added by JLCPCB, on the two 100 mm sides only**: say so in the remark (above) | Fitted parts stand past the lower 166 mm edge (fab outline / courtyard): J2 7.26 / 7.73 mm, J3 0.05 / 0.53 mm, J1 0.05 / 0.53 mm, J4 0.05 / 0.53 mm. J2's is the D-sub's shell and flange (4.62 mm by JLCPCB's own body outline), and J1's terminal block stands 1.16 mm past by JLCPCB's body outline (adversarial pass 3). A rail on that side would sit under them. Past the upper 166 mm edge: nothing. Past the 100 mm sides: the right one, A1 0.05 / 0.53 mm (the Pico's USB receptacle, on the module about 1 mm above a rail). The board has no fiducials of its own (adversarial passes 2 and 3, findings A4 and C1) |
 | BOM | tick all 85 rows | 13 rows share 6 part numbers with another row (78 part numbers, 190 designators); the form may leave such rows unticked |
 | Not fitted | nothing to enter | C12, C13, C51, C79, D24, J6, J7, U2, U37 are left off on purpose: none of them is in the BOM or the placement file; their pads have no paste opening, so the stencil leaves them bare |
 | Placement preview | look at D3 and C5 (both are turned from rev A), and at C1's polarity (the order gate cannot verify pin 1 of that can). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three LEDs anode first, and the placement file already puts the cathode on the ground pad (layout review, finding 10) | layout review; `jlc/ORDER-CHECKS.md` |
@@ -59,6 +59,10 @@ Stock moves by the hour: read it again on the day (`bash make_order.sh --stock`)
 
 ## Not on the form
 
-- JLCDFM has not been run on this zip (it needs a sign-in). The layout review ran it on round 2 and got four results, all
-  under U1: its thermal vias.
-- The silkscreen still wants a person's look before the order: `layout/build_log.json` lists every text and where it went.
+- JLCDFM was run once on round 4 (15:05 UTC, Dec 25; checks only, nothing ordered), on the zip before adversarial pass 2's
+  paste change; this zip differs from that one only in the paste layer. All 85 BOM lines matched. The red results to expect:
+  "Lead to hole distance" at U1's four thermal vias; connectors at the board edge; the Pico's edge pads; and J1's leads read
+  as 0.56 mm too short, a false alarm (JLCPCB's 3D model for J1 is of another part; the maker's drawing gives 4.10 mm pins
+  through a 1.6 mm board). See `../../ROUNDS.md`, "Order files".
+- The silkscreen still wants a person's look before the order: `out/silkscreen_top.png` draws the top side as JLCPCB would
+  print it, and `layout/build_log.json` lists every text and where it went.
