@@ -1,0 +1,11 @@
+24 seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+geometric-mean regret of the best evaluated point before the step: 0.06527
+after ONE acquisition from the same 16 points:
+  (a) aligned NUTS draws [file]        geo-mean regret 0.00887; log10 minus (a) +0.00 [+0.00, +0.00]; mean true objective at the chosen point 0.7045 (median 0.7189)
+  (d) median of the draws [file]       geo-mean regret 0.00988; log10 minus (a) +0.05 [-0.07, +0.20]; mean true objective at the chosen point 0.6939 (median 0.7170)
+  MAP, priors before 0.12 [file]       geo-mean regret 0.03183; log10 minus (a) +0.55 [+0.35, +0.78]; mean true objective at the chosen point 0.6637 (median 0.6747)
+  MAP, BoTorch 0.17.2 default          geo-mean regret 0.01545; log10 minus (a) +0.24 [+0.06, +0.43]; mean true objective at the chosen point 0.6955 (median 0.7082)
+  MAP, SAAS prior                      geo-mean regret 0.02781; log10 minus (a) +0.50 [+0.26, +0.75]; mean true objective at the chosen point 0.6683 (median 0.6844)
+replay check (1 seeds): max |X(old, replayed) - X(file)| 5.0e-08
+  default minus old-prior MAP, log10 regret: -0.31 [-0.50, -0.11], better on 16, worse on 6 of 24
+  map_saas minus old-prior MAP, log10 regret: -0.06 [-0.30, +0.18], better on 9, worse on 9 of 24

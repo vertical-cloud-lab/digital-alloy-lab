@@ -1,0 +1,12 @@
+# python -W ignore -m benchmarks.partial_kgfn.audit.eifn_review_incumbent init 0 23   (run in two halves if over 2 minutes)
+24 states; f* = 0.72820; mean best true evaluated value 0.64242
+rule        mean incumbent   minus best true evaluated   minus truth at its own point   share above f*
+  plug a    0.65099        +0.00856                  +0.01914                     0.00
+  plug d    0.65245        +0.01003                  +0.02125                     0.00
+  plug MAP  0.66394        +0.02152                  +0.03755                     0.00
+  mc   a    0.64192        -0.00050                  +0.01024                     0.00
+  mc   d    0.64593        +0.00351                  +0.01472                     0.00
+  mc   MAP  0.65447        +0.01204                  +0.02759                     0.00
+  plug-in minus MC mean at the plug-in incumbent, a: mean +0.01080, max +0.05904
+  plug-in minus MC mean at the plug-in incumbent, d: mean +0.00652, max +0.03953
+  plug-in minus MC mean at the plug-in incumbent, MAP: mean +0.01046, max +0.05938

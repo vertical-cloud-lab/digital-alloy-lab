@@ -1,0 +1,901 @@
+# Audit of the BOFN benchmark code and conclusions (issues 343 and 464)
+
+State audited: `c070ecab` (PR 468's branch, stacked on PR 381). Asked for in
+[issue 464](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/464): find what is
+wrong, not confirm what is written. Nothing under audit was changed; everything the audit made is
+in [`audit/`](audit/). Runs were on a GitHub runner (4 cores, 2026-12-25), with the package
+versions of ORC's `pip_freeze.txt` (torch 2.15.0, BoTorch 0.17.2, GPyTorch 1.15.2, Pyro 1.9.2). No
+ORC jobs.
+
+Each finding is marked **confirmed** (reproduced by a script or test here, after an attempt to
+disprove it), **likely** (the evidence points one way, but the run that would settle it did not
+fit on the runner) or **unverified** (an estimate or a reading that still needs its check).
+"Published" means the text and tables at `c070ecab`: `MCMC_DIMENSION.md`, `orc/RESULTS.md`, the
+PR 381 and PR 468 descriptions and `video/narration.json`. d is a paired difference in log10
+regret over seeds, mean [95% bootstrap interval], with a sign-flip p; "1.5x" is a ratio of
+geometric means, as in the published tables.
+
+> **Draft in progress (11:40 UTC).** Parts marked `PENDING_...` are waiting for reruns that are
+> still running on the runner; the numbers next to them are not final.
+
+## Verdict
+
+No published number was found miscomputed. Every table of issues 343 and 464 recomputes from the
+raw per-seed files, the statistics are implemented correctly, the arms start from the same data,
+no arm sees the truth, and the estimators match BoTorch and by-hand algebra. What does not hold
+up is what several of the numbers are taken to mean, and three baselines. **Standing:** pKGFN
+ends below EIFN on the LPBF network from about 12 full evaluations on (1.3 to 1.9 times, against
+either EIFN arm and on every score an experimenter could compute); aligned draws (a) end below
+the median model (d) there; a fully Bayesian fit ends below a MAP fit there; exact conditioning,
+one Sobol sequence for all nodes, and the batch results at q = 12 and 24. **Not standing as
+written:** "at every budget" (true on one of two scores); "1.5 times at 24" (1.3 to 1.5,
+depending on the EIFN arm); "not through staged screening" and the multi-step rule it calls for
+(composition and powder are worth under a tenth of anyone's regret on this problem, so it cannot
+test screening); "the knowledge gradient by group says why" and "keep 8 fantasies" (the logged
+values are mostly drift and noise, PENDING_VERDICT_KG); "Keep the SAAS prior ... 8, 16 and 4.9
+times" (the MAP arm has priors BoTorch dropped in 0.12; with the installed default the 16
+becomes none, the 8 about PENDING_VERDICT_HD8 with an interval that includes 1, and the 4.9
+about PENDING_VERDICT_LPBF, and what is left is NUTS against MAP, not one prior against another);
+and item E's bold q = 2 result (decided by the 1e-6 floor). **Open, and able to move the
+headline of issue 464 either way:** the EIFN baseline re-atomizes a powder at every evaluation
+that this problem does not need (a counterfactual from the committed runs puts the lead at 1.4
+times instead of 1.7), its acquisition search often stops short of the maximum, both arms
+recommend on the wrong side of the keyholing limit (PENDING_VERDICT_REC), and on the repo's other
+problem, Manu, the same pKGFN ends 12 times behind EIFN at equal cost.
+
+| headline | where | verdict |
+|---|---|---|
+| Carry aligned draws, (a) | PR 381, recommendation 1 | Stands. Pairing, estimator and gradients verified. |
+| (d) is a fallback; 1.6x behind (a) on the LPBF network | recommendation 2, narration `s2_result` | Stands on the oracle score; 1.8x by the model's recommendation, half of it there before the first step (finding 10). |
+| Keep the SAAS prior: MAP 8x and 16x behind on the 20-input Manu, 4.9x on the LPBF network | recommendation 3, `s2_result`, `s6_draws` | Not as written (finding 4): PENDING_VERDICT_MAPROW |
+| Don't pass moments down the DAG | recommendation 4 | Recomputes. Not re-examined further. |
+| Batches: MC pending points with local starts; `sample_around_best` 2.0x lower at q = 2 | recommendation 5 | Stands, except the q = 2 figure (finding 11). |
+| Condition fantasy models exactly; they lead at q = 12 and 24 | recommendation 6, `s3_large` | Stands. q = 12 is the weaker of the two (27 of 48 seeds). |
+| One Sobol sequence for all nodes | recommendation 7 | Stands (index correlation 0.64 against 0.02). |
+| Greedy batches are fine | recommendation 8 | Recomputes. Not re-run. |
+| Partial evaluations beat full ones at equal cost at every budget | recommendation 9, PR 468, `s4_lead16`, `s6_partial` | From about 12 on, yes. Before 8, only on the refined score; by C's rule EIFN leads at 1 to 5 (finding 5). Part of the lead may be the price of powders EIFN re-buys (finding 7); on Manu pKGFN is 12x behind (finding 8). |
+| 1.9x at 16, still 1.5x at 24 | recommendation 9, PR 468, `s4_lead24` | 16 stands. At 24: 1.3x to 1.5x by EIFN arm (finding 6). |
+| ...but not through staged screening; a multi-step or budget-aware rule would be needed | recommendation 9, PR 468, `s5_why`, `s6_open` | Does not follow: nothing on this problem rewards screening (finding 1). |
+| The gain comes from single tracks and pads on the design powders | recommendation 9 | Stands, and is simpler than it reads: 4.3 times the melt-pool measurements, half the scatter around one limit (finding 2). |
+| The knowledge gradient by group says why; keep 8 fantasies and 257 inner points | recommendation 9, `orc/RESULTS.md` | Does not follow (finding 3). |
+| (d) keeps pace with (a) at a quarter of the compute | recommendation 9, `s4_d` | Stands as wall-clock; (a) ran on 2 threads (smaller points). |
+
+## What the LPBF benchmark measures
+
+Most findings below follow from one property of the problem, so it comes first
+([`audit/check_sensitivity_output.md`](audit/check_sensitivity_output.md),
+[`audit/check_optimum.json`](audit/check_optimum.json), and Edison's analytic reduction in
+[`audit/edison/answer.md`](audit/edison/answer.md)). At the optimum one input is interior: laser
+power, at 0.7145, where the keyholing limit (depth / width <= 0.8) binds. Speed, spot size,
+preheat and dwell sit on their upper bounds. Composition, rotation and contour do nothing: moving
+any of them by 0.1 changes the objective by under 0.03e-3, and the stored optimum and the audit's
+have quite different compositions and the same value to 1e-5.
+
+| move from the optimum | loss in the objective (x 1e-3) |
+|---|---|
+| any composition input, rotation or contour by 0.1 | 0.00 to 0.03 |
+| an atomization input by 0.1, power re-tuned | 0.01 to 0.11 |
+| hatch, preheat or dwell by 0.1 | 0.18 to 0.59 |
+| speed by 0.1, power re-tuned | 0.36 |
+| spot size by 0.1, power re-tuned | 2.1 |
+| power by 0.01, to the safe side | 0.54 |
+| power by 0.01, into keyholing | 3.45 |
+
+The arms end at mean regrets of 5.6e-3 to 7.9e-3 (finding 2 has the parts). About 2e-3 of that is
+position along a ridge: speed and power trade off along the keyholing limit at 0.36e-3 per 0.1 of
+speed, and the final recommendations are spread along it (speed above 0.9 on 42% of pKGFN's seeds
+and 31% of EIFN's). The larger part is which side of the limit the recommended power falls on,
+seen through noisy width and depth measurements (noise sd 0.023 and 0.024, 3% of each node's
+range): an error of 0.01 on the wrong side costs as much as the whole of that part, and the same
+error on the safe side a sixth of it. Issue 464's comparison is, in effect, a comparison of how
+two methods locate one noisy boundary, and of where they choose to stand next to it.
+
+## Findings, in order of how much each could change a conclusion
+
+### 1. The LPBF problem cannot test staged screening: composition and powder are worth almost nothing on it (confirmed)
+
+**Where.** The problem itself: `lpbf_problem.py:135-146` (the node functions, taken from
+`bofn_expanded_demo.py`) and `:112-131` (the window objective). The claims:
+`MCMC_DIMENSION.md:109-111` and `:122-126` (recommendation 9: "but not through staged screening",
+"Screening compositions in stages would need a multi-step or budget-aware rule"), `:927-928`,
+`:949-950` and `:964-966` (the first open question); `orc/RESULTS.md:1059-1061` and `:1083-1087`
+("This is the one-step ratio rule's myopia"), `:1297-1299`; the PR 468 description ("so staged
+screening would need a multi-step or budget-aware rule"); narration `s5_why` and `s6_open`.
+
+**Evidence.** [`audit/check_powder_value.py`](audit/check_powder_value.py) fixes the five
+composition and atomization inputs at a powder, re-optimizes the eight process inputs on the true
+function (SLSQP from many starts), and reports how far the result is from the global maximum:
+
+| powder held fixed | regret left after re-optimizing the process (x 1e-3) |
+|---|---|
+| the best of a seed's 16 design powders (48 seeds) | median 0.116, geometric mean 0.101, range 0.008 to 0.362 |
+| any one design powder (768) | median 0.70, largest 1.63 |
+| a random powder (300) | median 0.74, largest 1.59 |
+
+Edison's independent solve (analytic process optimum per powder, 1,000 random powders and the
+design powders of seeds 0-9; [`audit/edison/`](audit/edison/)) gives the same figures: median
+0.75, largest 1.64, and a best design powder between 0.02 and 0.36. The arms end at 3.5 (pKGFN (a))
+and 5.4 (EIFN) x 1e-3. In the runs themselves
+([`audit/decompose_regret.py`](audit/decompose_regret.py)), the part of the final regret that the
+recommended powder accounts for is 0.43 of pKGFN (a)'s mean 5.58 x 1e-3 and 0.62 of EIFN's 7.86:
+8% for both. The rest is the eight process inputs.
+
+**What it means.** Every design powder is already within 1.6e-3 of the optimum and the best one
+within 0.4e-3, so there is nothing for a new composition to win. A rule with perfect foresight
+would also leave screened compositions at CALPHAD and spend on the process side. "99% of the
+screened compositions stopped at CALPHAD" is the right decision on this problem, so it is not
+evidence that the one-step knowledge gradient is myopic, and the proposed follow-up (a multi-step
+or budget-aware rule) could lower the regret here by at most the 8% the powder accounts for. The
+data cannot separate "the rule undervalues the chain" from "the chain has no value".
+
+**Tried to disprove it.** A second solver (Edison's, analytic) agrees to the 9.4e-6 by which
+the stored optimum is low (smaller points). The decomposition of the runs' own recommendations gives the same 8% by a different
+route. Tests: `test_audit.py::test_composition_and_powder_are_worth_under_2e3` and
+`::test_one_design_powder_live`.
+
+**Claims touched, and by how much.** No number changes. The explanation ("the one-step ratio
+rule's myopia") and the next experiment it motivates lose their support; "not through staged
+screening" stands as a description of what pKGFN did, but not as a finding about staged screening.
+The $1 CALPHAD screens (127 a run, 0.5% of spend) are also untested as screens: there was nothing
+to screen for.
+
+**Smallest fix or check.** Reword those sentences. To test staged screening, first make it
+possible: a network on which the regret left with the best starting powder (the table's first
+row) is larger than the regret the methods reach, then the same two arms.
+
+### 2. pKGFN's lead is a tighter fix on one boundary, from 4.3 times the width and depth measurements; and both arms' recommendation rule stands on the wrong side of it (confirmed)
+
+**Where.** The recommendation: `orc/lpbf.py:145-160` and `pkgfn_lpbf.py:578-592`, both through
+`refine_recommendation_obj`, the maximizer of the *plug-in* objective (posterior means pushed
+through the network, then the window applied to the mean width and depth). The explanation it
+replaces: `MCMC_DIMENSION.md:120-126`, `orc/RESULTS.md:1057-1061` and `:1077-1087`, narration
+`s5_why`.
+
+**Evidence.**
+
+1. *The lead is all window violation.* Final regret at 24, refined recommendation, arithmetic
+   means x 1e-3 so that the parts add up ([`audit/decompose_regret_output.md`](audit/decompose_regret_output.md)):
+
+   | arm | mean regret | = window violation | + yield shortfall | recommendations outside the true window |
+   |---|---|---|---|---|
+   | pKGFN (a) | 5.58 | 3.44 | 2.14 | 36 of 48 |
+   | pKGFN (d) | 7.09 | 5.44 | 1.65 | 41 of 48 |
+   | EIFN, `sample_around_best` | 7.86 | 6.09 | 1.77 | 27 of 48 |
+
+   pKGFN (a) minus EIFN, paired: regret -2.28 [-4.53, -0.22], violation -2.65 [-4.98, -0.49],
+   yield shortfall +0.37 [-0.45, +1.22].
+2. *It is a twice-tighter scatter around the keyholing limit.* On the noiseless network, the
+   keyholing constraint g at each recommendation (g > 0 violates;
+   [`audit/boundary_margin_output.md`](audit/boundary_margin_output.md)):
+
+   | budget | pKGFN (a): mean g, sd | EIFN: mean g, sd | EIFN's sd over pKGFN's | square root of the ratio of their width and depth measurements |
+   |---|---|---|---|---|
+   | 8 | +0.0082, 0.0127 | +0.0069, 0.0223 | 1.76 | 1.81 (78 against 24) |
+   | 16 | +0.0042, 0.0064 | +0.0042, 0.0166 | 2.57 | 1.98 (126 against 32) |
+   | 24 | +0.0026, 0.0053 | +0.0029, 0.0114 | 2.14 | 2.07 (172 against 40) |
+
+   pKGFN buys a width and depth measurement for 100 on a powder it has, EIFN for 1051 with a new
+   powder (finding 7). 86% of pKGFN's single tracks (a median of 156 a run) are its "local" candidates, half
+   of them within 0.05 of the final recommendation's power, speed and spot size, on a median of
+   15 powders ([`audit/single_tracks_output.md`](audit/single_tracks_output.md)). Its precision is what that many more measurements of two noisy nodes
+   would give anyone: the scatter ratio is the square root of the count ratio at all three
+   budgets.
+3. *Both arms stand on the violating side.* The mean of g is positive at every budget for every
+   arm (at 24: +0.0026 with a standard error of 0.0008 for pKGFN (a), +0.0051 (0.0008) for (d),
+   +0.0029 (0.0016) for EIFN), where a unit of error costs 6.5 times what it costs on the safe
+   side. A maximizer of a plug-in estimate picks the place along the ridge where the modeled
+   limit is most optimistic. pKGFN's own knowledge gradient does not value points that way: its
+   inner value is the window objective in expectation over the width and depth posterior
+   (`pkgfn_lpbf.py:396-417`), chosen after the plug-in version gave negative knowledge gradients
+   on seed 0 (`orc/RESULTS.md:879-884`). The recommendation kept the plug-in rule.
+
+PENDING_REC_RULE
+
+**Tried to disprove it.** If the lead came from something other than measurement count, the
+scatter ratio would not track the square root of the count ratio at three budgets; it does. If
+the violation were an artifact of the refinement, C's rule (no refinement) would show a
+different lead at 16 and 24; it shows the same. The polished plug-in maximizer is, if anything,
+the riskier rule: EIFN's refined regret is 12% to 23% above its C's-rule regret from 2 to 16
+(`recompute_464_output.md`, section 11).
+
+**Claims touched, and by how much.** The explanation of the result. "The gain comes from single
+tracks and pads on the design powders" (recommendation 9) stands and can be said more simply: it
+is the gain from measuring the melt pool 4.3 times as often. Nothing in it needs staged
+decisions, lineages beyond "reuse a powder", or the composition side of the network.
+PENDING_REC_RULE_CLAIMS
+
+**Smallest fix or check.** Recommend by the expected objective (or any rule with a margin on the
+window) in both arms and rescore the stored runs; say in the text that the lead is measurement
+count on the melt-pool nodes.
+
+### 3. Most of what pKGFN logs as a knowledge gradient is not information, and its choices are within the estimator's own error (confirmed at PENDING_KG_N rebuilt states; what it does to the regret is unverified)
+
+**Where.** `pkgfn_lpbf.py:444-456` (`lpbf_group_kg`: the mean over 8 fantasies of the inner
+maximum, minus the current maximum) and `:496-506` (the step taken is the largest value per unit
+cost over all groups and candidates). The reading it bears on: `orc/RESULTS.md:1061-1089` (the
+knowledge-gradient table, "positive" in 97% to 100% of steps for five groups, and "The knowledge
+gradient by group says why"), `MCMC_DIMENSION.md:122-129` and the PR 468 description ("because a
+$1 screen's one-step knowledge gradient per dollar seldom pays for a $300 atomization", "Keep the
+knowledge gradient's 8 fantasies and 257 inner points").
+
+**What is disclosed already.** `MCMC_DIMENSION.md:853-858` says the mixture mean with equal
+weights is not a martingale under the fantasies, so a knowledge gradient can come out negative;
+`orc/RESULTS.md:1087-1089` says the density and tensile groups' values are noisy around 0. The
+audit measured how far that goes.
+
+**Evidence.** For a candidate measurement, write x* for the current maximizer of the inner value
+U over the 257-point inner set, and U_f for the value after fantasy f. Then
+
+    kg = gain + drift,   gain = mean_f [max_x U_f(x) - U_f(x*)] >= 0,   drift = mean_f U_f(x*) - U(x*).
+
+`gain` is what the measurement can change about the recommendation, and it is exactly 0 when the
+maximizer stays at x* in all 8 fantasies. `drift` is the change in the value at x* itself: for a
+martingale its expectation is 0, and either way it says nothing about what to measure.
+[`audit/kg_drift.py`](audit/kg_drift.py) rebuilds the step a published pKGFN (a) run took next
+(same models, recommendation, inner set, candidates and fantasy draws; the rebuilt best value per
+group equals the run's logged one to the printed digits) and splits every candidate's value
+([`audit/kg_drift_output.md`](audit/kg_drift_output.md); the split is the independent reviewer's,
+[`audit/pkgfn_review_kg_late.py`](audit/pkgfn_review_kg_late.py), which also checks
+`lpbf_group_kg` against explicit loops).
+
+PENDING_KG
+
+A simpler symptom, from all 48 runs
+([`audit/kg_sign_by_candidates_output.md`](audit/kg_sign_by_candidates_output.md)): when the
+density or tensile group has a single candidate, its logged value is positive at 44% and 45% of
+steps (1,981 and 2,248 steps). A knowledge gradient cannot be negative; a coin flip is what a
+value made of noise gives. The table's "positive at 99%" for the groups with 16 candidates is the
+largest of 16 such values, which is positive most of the time whether or not any of them is
+information.
+
+**Tried to disprove it.** The split is exact (kg - gain - drift is 0 to rounding, and the code's
+value is reproduced to 1e-16 by explicit loops over fantasies). It is not a rebuild error: the
+rebuilt per-group values are the run's logged ones. The arithmetic of the port is right (sound
+list); what is at issue is what the number means when 8 fantasies and plug-in means leave a drift
+and a standard error as large as the value.
+
+**Claims touched, and by how much.** No regret changes. What changes is what the benchmark shows
+about the *method*. "pKGFN leads EIFN" is read as support for a cost-aware knowledge gradient.
+If the values that pick each step are mostly drift and noise, then what beat EIFN is closer to
+"cheap melt-pool measurements near the current recommendation, on powders already made"
+(2) than to the knowledge gradient, and the explanation of the CALPHAD stops by
+knowledge gradient per dollar (1) rests on numbers of the same kind. PR 468's
+random-search arm is the test of this: by this finding it should end close to pKGFN. "Keep 8
+fantasies" does not follow from the probe (smaller points); the standard errors here say 8 is
+too few to rank the candidates.
+
+**Smallest fix or check.** Estimate the value as `gain` (it is non-negative and has the drift's
+variance removed), log the standard error over fantasies next to it, and rerun a few seeds; and
+read the random-search arm against pKGFN with this in mind.
+
+### 4. "Keep the SAAS prior": the MAP baseline uses priors BoTorch dropped in 0.12, and with the installed default most of its deficit goes (confirmed by reruns on the runner)
+
+**Where.** `orc/step3.py:141-169`: `fit_map_node` gives the MAP GP a Gamma(3, 6) lengthscale
+prior, Gamma(2, 0.15) on the outputscale and Gamma(1.1, 0.05) on the noise (`:156-159`; its
+comment says "BoTorch's priors before 0.12"). The claims: `MCMC_DIMENSION.md:61-64`
+(recommendation 3, "a MAP GP with the usual priors ended 8 times (EIFN) and 16 times (pKGFN)
+higher than SAAS, and on the LPBF network 4.9 times"), `:560`, `:570`, `:619-620`, `:764`; PR 381,
+recommendation 3; narration `s2_result` ("a standard fit without the SAAS prior") and `s6_draws`.
+
+**Why it matters.** The pinned BoTorch (0.17.2) no longer fits a `SingleTaskGP` with those
+priors. Since 0.12 its default is a LogNormal lengthscale prior whose location grows with the
+input dimension (Hvarfner et al. 2024, "Vanilla Bayesian optimization performs great in high
+dimensions"), introduced because the Gamma(3, 6) prior, with its mean of 0.5 on unit-scaled
+inputs, does badly as inputs are added. The 20-input Manu adds 8 inputs that do nothing to each
+root node, which is the case the new default was made for. So the published comparison is SAAS
+against a prior known to fail in that setting, not against "a standard fit" in the installed
+library (`test_audit.py::test_map_baseline_uses_the_priors_from_before_botorch_012`).
+
+**Evidence.** [`audit/map_prior_rerun.py`](audit/map_prior_rerun.py) reruns the published MAP arms
+through the audited code path (`orc/step3.py run --nodes map`, same seeds, designs and settings)
+with one change: the same Matern-5/2 ARD kernel with BoTorch 0.17.2's default priors
+(`get_covar_module_with_dim_scaled_prior`, the default LogNormal noise prior, outputs
+standardized as before). `old` is the repo's fit unchanged, as a calibration of the runner against
+ORC. Final regret, geometric means, and paired d ([`audit/map_prior_output.md`](audit/map_prior_output.md)):
+
+PENDING_MAP_TABLE
+
+**Tried to disprove it.** The runner's unchanged `old` arm matches ORC's committed MAP arm
+(PENDING_CALIBRATION), so the change is the prior and not the machine. The pKGFN scoring step
+rebuilt each rerun's models and matched the run's own record at 7 of 7 checkpoints on every seed.
+
+**Claims touched, and by how much.** PENDING_MAP_CLAIMS
+
+**Smallest fix or check.** Replace the MAP arm's priors with the installed default (one function)
+and rerun the three MAP arrays on ORC, where they take minutes; or keep the arm and call it what
+it is, a MAP GP with BoTorch's pre-0.12 priors.
+
+### 5. "pKGFN led EIFN at every budget" holds on one of the two published scores (confirmed)
+
+**Where.** `MCMC_DIMENSION.md:109-113` ("partial evaluations beat full ones at equal cost at every
+budget up to the full one", "pKGFN ... led EIFN at every budget") and `:909-910` ("Yes, at every
+budget"); the PR 468 description ("pKGFN leads EIFN at every budget"). `orc/RESULTS.md:977-985`
+and `MCMC_DIMENSION.md:919-921` do say that by C's rule pKGFN trails at 2 and 4; the two
+headlines dropped it. The scores: `pkgfn_lpbf.py:578-592` and `orc/lpbf.py:145-160`.
+
+**Evidence** ([`audit/recompute_464_output.md`](audit/recompute_464_output.md), sections 2, 4 and
+5; [`audit/alt_scores_464_output.md`](audit/alt_scores_464_output.md)). pKGFN (a) minus EIFN,
+48 seeds:
+
+| score | budgets 1 to 6 | budget 8 | budgets 12 to 24 |
+|---|---|---|---|
+| refined recommendation, EIFN `sample_around_best` | -0.18 [-0.29, -0.07] | -0.12 [-0.29, +0.05] | -0.24 [-0.37, -0.11] |
+| C's rule, the two EIFN arms pooled | +0.20 [+0.13, +0.27], EIFN ahead | level | -0.21 [-0.32, -0.10] |
+| pKGFN refined, EIFN (pooled) by C's rule: each arm's better rule early | -0.06 [-0.15, +0.03] | +0.02 [-0.14, +0.17] | -0.17 [-0.29, -0.06] |
+| best measured point (no model, no oracle) | EIFN 5x to 7x ahead at 2 and 4 | +0.01 to +0.16 | -0.23 to -0.47, pKGFN 1.7x to 3x ahead |
+| best completed point, noiseless (the oracle score of PR 381's item C) | EIFN 7x to 9x ahead at 2 and 4 | EIFN 2.6x to 3.5x ahead | -0.02 to +0.13, level |
+
+On the refined score pKGFN is ahead at all 24 integer budgets, with the interval below 0 at 21 of
+them. By C's rule EIFN is ahead at budgets 1 to 5 (1 to 6 against C's own EIFN runs).
+
+Two things make the early comparison hard to read either way. C's rule cannot credit pKGFN early:
+no point of its 1024-point grid has a regret below 1.06e-2 (21 of the 1024 are inside the window;
+`test_audit.py::test_recommendation_grid_cannot_score_below_1e2`), and no pKGFN run is under
+that floor at budgets 2 or 4 (a median of 0 new complete points by then). And the refined score at one state is noisy early: at budget 2
+the published d is -0.23, the first state at or past the budget gives -0.13, and the mean over the
+last full evaluation's worth of states -0.15 (at 16 and 24 the three agree to 0.03). The refined
+score is also the worse one for EIFN before 16: its refined regret is 12% to 23% above its own
+C's-rule regret at budgets 2 to 16 (finding 2 says why a polished plug-in maximizer is risky). With
+each arm on the rule that suits it early, the lead over budgets 1 to 6 is the table's third row:
+not distinguishable from none.
+
+**Claims touched, and by how much.** "At every budget" becomes "from about 12 full evaluations on,
+under every score an experimenter could compute; before 8, only by the refined recommendation".
+The late lead is the robust part: it holds against either EIFN arm, on both recommendation scores
+and on the best measured point. On the oracle score there is no lead at any budget.
+
+**Smallest fix or check.** Wording, in recommendation 9 and the PR 468 description.
+
+### 6. "Still 1.5 times lower at 24" depends on which EIFN arm and on a few seeds (confirmed)
+
+**Where.** `MCMC_DIMENSION.md:115-117`, the PR 468 description, narration `s4_lead24`;
+`orc/RESULTS.md:968-990`. The comparator is the `sample_around_best` EIFN arm, added for this
+issue; PR 381's own EIFN runs on the same seeds, design and fits (C's runs) are the other.
+
+**Evidence** ([`audit/recompute_464_output.md`](audit/recompute_464_output.md), sections 4 and 5;
+`test_audit.py::test_lead_at_24_depends_on_the_eifn_arm`). pKGFN (a) minus EIFN at 24, 48 seeds:
+
+| against | score | d | ratio of geometric means | seeds pKGFN better |
+|---|---|---|---|---|
+| EIFN `sample_around_best` | refined | -0.19 [-0.34, -0.05], p = 0.016 | 1.54x | 31 |
+| EIFN `sample_around_best` | C's rule | -0.20 [-0.33, -0.06], p = 0.007 | 1.57x | 32 |
+| EIFN, C's runs | C's rule | -0.12 [-0.31, +0.06], p = 0.21 | 1.33x | 26 |
+| the two EIFN arms pooled | C's rule | -0.16 [-0.29, -0.03], p = 0.020 | 1.44x | |
+
+"Times lower" is a ratio of geometric means, and the per-seed ratios have heavy tails: the median
+per-seed ratio is 1.25x and the ratio of medians 1.31x (0.98 against C's runs). On the refined
+score the Wilcoxon p is 0.037 and the sign test's 0.059; without the two most favorable seeds
+(36 and 32) d is -0.13 (p = 0.055). Holm's adjustment over the seven published budgets gives
+0.047 (refined) and 0.036 (C's rule). At 16 the lead survives all of this (Wilcoxon p = 0.002;
+-0.20, p = 0.005, without the three most favorable seeds). Over budgets 12 to 24 together it
+holds against every comparator (finding 5's table).
+
+Issue 464 fixed "pKGFN against EIFN at equal cost, 48 seeds" in advance, but not which EIFN arm,
+which score or which budget, so the choice among them is the reader's. `orc/RESULTS.md` and the
+narration (`s4_c`) give the 1.3x; recommendation 9 and the PR description give only the 1.5x.
+
+**Claims touched, and by how much.** At 24: 1.3x to 1.5x, with an interval excluding 0 against one
+EIFN arm of two. The lead at 16 and over the last half of the budget stands.
+
+**Smallest fix or check.** Quote both arms where the 1.5x is quoted, or the pooled 1.4x.
+
+### 7. EIFN pays for a new composition and powder at every evaluation; pKGFN prints on powders it has (the asymmetry is confirmed, that it carries part of the lead is likely, its size is unverified)
+
+**Where.** `orc/lpbf.py:141` and `:176` (`cost += args.q * full`, with `full` = 1051: CALPHAD 1,
+atomization and powder measurements 300, the five downstream experiments 750);
+`orc/RESULTS.md:876-878` ("C's runs are a valid baseline as they are"); pKGFN's lineages,
+`pkgfn_lpbf.py:146-240`.
+
+**Evidence.** pKGFN (a) spends 62% of its budget on single tracks, nearly all on the 16 design
+powders, and atomized 56 new compositions in 48 runs (`orc/RESULTS.md:1017-1061`). EIFN's 24
+evaluations spend 24 x 301 = 7,224 of their 25,224 (29%) on a new composition and powder each.
+By finding 1 that money buys almost nothing: the best design powder is within 0.4e-3 of the
+optimum on every seed, and a full evaluation printed on a powder already made would cost 750. So
+"partial evaluations beat full ones at equal cost" mixes two things: stopping part-way down the
+network, which needs pKGFN, and not re-making the powder, which does not.
+
+No arm separates them. The nearest question the committed runs answer
+([`audit/reuse_counterfactual.py`](audit/reuse_counterfactual.py)): where is pKGFN when it has
+spent what EIFN's n evaluations would cost at 750 each, next to the published design at the same
+spend? Each seed's mean of d over n = 13 to 24 (spends of 9.3 to 17.1 full passes; the runs stop
+at 24 evaluations, so nothing can be said past 17.1):
+
+| pKGFN | EIFN arm, score | published design, same spend | EIFN at 750 an evaluation |
+|---|---|---|---|
+| (a) | `sample_around_best`, refined | -0.23 [-0.34, -0.12], 1.70x | -0.15 [-0.26, -0.03], p = 0.019, 1.40x |
+| (a) | `sample_around_best`, C's rule | -0.23 [-0.35, -0.11], 1.69x | -0.13 [-0.25, -0.01], p = 0.044, 1.35x |
+| (a) | C's runs, C's rule | -0.10 [-0.23, +0.02], 1.27x | -0.09 [-0.21, +0.03], 1.24x |
+| (d) | `sample_around_best`, refined | -0.18 [-0.30, -0.06], 1.51x | -0.09 [-0.22, +0.03], p = 0.15, 1.24x |
+| (d) | `sample_around_best`, C's rule | -0.16 [-0.29, -0.02], 1.44x | -0.06 [-0.21, +0.08], 1.15x |
+
+At the last comparable point alone (EIFN's 24 evaluations, a spend of 17.1), pKGFN (a)'s refined
+lead is -0.08 [-0.24, +0.07] (1.21x) against -0.27 (1.86x) for the published design at that
+spend; single points are noisy, which is why the table averages.
+
+**Why unverified.** This is a counterfactual, not a run. It assumes EIFN restricted to powders
+already made would do as well per evaluation as the EIFN that was run (it would search 8 inputs
+instead of 13, and finding 1 says the restriction costs it almost nothing at the optimum; nothing
+here tests it).
+
+**Claims touched, and by how much.** Recommendation 9's headline, PR 468's first bullet, narration
+`s4_lead16`, `s4_lead24` and `s6_partial`. About a third to a half of the lead could be the price
+of the powders: 1.7x to 1.4x for (a), and (d)'s lead would lose its interval.
+
+**Smallest fix or check.** One EIFN arm on the same 48 seeds that prints on a powder already
+made and optimizes only the process inputs, charged 750 (about an hour a seed, like the
+`sample_around_best` arm). Until then, say that the baseline atomizes a new powder at every
+evaluation.
+
+### 8. On Manu, PR 381's pKGFN ends 12 times behind EIFN at equal cost, and the text never puts them side by side (confirmed; the cause is unverified)
+
+**Where.** `MCMC_DIMENSION.md:324` (EIFN on Manu, q = 1: 2.85e-05) and `:506-511` (pKGFN on Manu,
+q = 1: 3.57e-04), in separate tables and one figure, with no sentence comparing them. Manu's
+pKGFN: `mcmc_batch.py:361-375` (`node_candidates`), `:465-466`, `:494-527` (`run_pkgfn`), with
+the defaults at `:820-821` (`--n-cand 16`, `--grid 64`).
+
+**Evidence** ([`audit/manu_pkgfn_vs_eifn_output.md`](audit/manu_pkgfn_vs_eifn_output.md);
+`test_audit.py::test_manu_pkgfn_ends_behind_eifn_at_equal_cost`). Same 48 seeds, same 8 starting
+evaluations, cost 2240, final regret:
+
+| | geometric mean | pKGFN minus EIFN, d | seeds pKGFN better |
+|---|---|---|---|
+| pKGFN (a), refined recommendation | 3.57e-4 | | |
+| EIFN (a), default starts, best evaluated point | 2.85e-5 | +1.10 [+0.84, +1.34], 12.5x | 8 of 48 |
+| EIFN (a), local starts | 2.97e-5 | +1.08 [+0.72, +1.40], 12.0x | 9 of 48 |
+
+The problem is noiseless, so EIFN's best evaluated point is a score it could act on. pKGFN's
+best *evaluated* final-node value is far worse than its recommendation (5.5e-2; it completes a
+median of 15 final-node evaluations), so the refined recommendation is the score that favors it.
+
+**Why the cause is unverified.** Manu's pKGFN has the known candidate-search gap in a cruder form
+than the LPBF version: 16 candidates per node, Sobol points for the two root nodes and observed
+parent values for the others, a 64-point Sobol inner set, no candidates near the recommendation
+and no gradient step. Its arms end within a factor of 2 of the regret of a corner point
+(5.14e-4, as `MCMC_DIMENSION.md:514-515` says). Whether a working search would close the 12x was
+not run.
+
+**Claims touched, and by how much.** Issue 464's question is whether partial evaluations pay
+off. In this repo they are ahead on one problem by 1.3x to 1.9x and behind on the other by 12x,
+and nothing says whether the 12x is the method or its search. It also bears on every pKGFN
+comparison on Manu (MC pending points against fantasy models, (d) against (a), MAP against SAAS;
+`MCMC_DIMENSION.md:506-511` and `:554-560`): they are between variants that share the crude
+search and sit near the corner-point regret, so they say little about which variant would be
+better with a working inner search.
+
+**Smallest fix or check.** Say it where the two tables are. To find the cause, run Manu's pKGFN
+with the LPBF version's inner set (local candidates and the recommendation) on the 48 seeds.
+
+### 9. EIFN's acquisition search often stops short of the acquisition's maximum on the LPBF network (confirmed at PENDING_SEARCH_N rebuilt states; what it costs in regret is unverified)
+
+**Where.** `mcmc_batch.py:187-192` (`_opt`) with the defaults of `orc/step3.py:373-375`: 4
+L-BFGS-B restarts picked from 128 raw samples, 100 iterations, for 13 inputs
+(`MCMC_DIMENSION.md:303-304`). BOFN's own code scales both with the dimension (10 restarts and
+100 raw samples per input, plus the posterior-mean maximizer as a start). `mcmc_batch.py:50`
+silences all warnings, and BoTorch only logs at INFO when L-BFGS-B stops at its iteration limit,
+so a short search leaves no trace in the logs.
+
+**Evidence.** The test holds the acquisition function fixed and changes only the seed of the
+raw samples. A search that finds the maximum reaches the same value whatever that seed.
+
+1. *Three states of item C's runs* ([`audit/eifn_review_search.py`](audit/eifn_review_search.py),
+   output in [`audit/eifn_review_search_output.txt`](audit/eifn_review_search_output.txt)). Each
+   state is rebuilt from the run's file; the rebuilt incumbent equals the file's `best_f` and the
+   run's own seed returns the file's pick, so the rebuild is the run's.
+
+   | state | log EI reached with the run's seed | with other seeds |
+   |---|---|---|
+   | MAP arm, seed 0, before step 9 | -8.85 | -7.13, -6.24, -7.06, -8.27, -6.48 |
+   | (d), seed 0, before step 4 | -6.53 | -6.81, -6.49, -7.53, -32.9 |
+   | (a) on the same data and draws | -7.28 | -6.10, -6.12 |
+
+   At the MAP state the published pick is the worst of six, 13.5 times lower in EI than the best,
+   and the six picks are 0.67 to 0.92 apart in the unit box. The (d) search that ended at -32.9
+   stopped where no sample beats the incumbent.
+PENDING_SEARCH
+
+**Why unverified.** These are single steps. Whether a run with a search that finds the maximum
+ends at a lower regret was not run: one seed of EIFN (a) takes about an hour, and a comparison
+that could resolve 0.1 in log10 regret needs the 48.
+
+**Tried to disprove it.** The spread is not a rebuild error (the run's seed reproduces the
+file's pick to 3e-3 or better). It is not MC noise in the 64-sample estimate: a 2048-sample
+reference of the same acquisition at each pick ranks the picks the same way (the output's
+"reference" column). At step 1 the search is stable (replays match the files to 1e-10 for (d) and
+5e-8 for MAP), so it is a property of the later, sharper acquisition surfaces. PR 381 itself
+found the same thing on the 4-input Manu and says so (`orc/RESULTS.md:282`: "4x the restarts and
+raw samples recovers part of the gap"; `:590`: greedy's first step "from 4 restarts" missed the
+best point); the settings were then carried unchanged to 13 inputs.
+
+**Claims touched, and by how much.** Every EIFN number on the LPBF network carries this as extra
+noise, and the direction of the bias is against EIFN: item C's three arms and the EIFN baseline
+of issue 464. So "pKGFN leads EIFN" compares a pKGFN with a known weak candidate search against
+an EIFN whose search is also short; by how much each is held back is not known for either.
+
+**Smallest fix or check.** Rerun the `sample_around_best` EIFN arm on the 48 seeds with 16 or
+more restarts and 1024 raw samples (the acquisition is a quarter of a step's time; NUTS is the
+rest), and compare with the committed arm, paired.
+
+### 10. Issue 343, item C: the 1.6x and 4.9x are on an oracle score; half of the (a) over (d) gap by recommendation is there before the first BO step (confirmed)
+
+**Where.** `MCMC_DIMENSION.md:619-622`, `:53-55` and `:62`; PR 381 (recommendations 2 and 3, and
+"C" under Results); narration `s2_seeds` and `s2_result`. The score: `regret_best_observed`,
+`orc/lpbf.py:145-151`, the best *noiseless* objective among the evaluated points.
+
+**Evidence** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md), "Third session C"
+and "LPBF network, q = 1: geometric-mean regret by scoring rule";
+`test_audit.py::test_item_c_headline_is_on_the_oracle_score` and
+`::test_item_c_half_of_the_a_minus_d_gap_is_there_before_any_bo_step`).
+
+| score at 24 | (d) over (a) | MAP over (a) |
+|---|---|---|
+| best evaluated point, noiseless (published headline) | 1.58x | 4.95x |
+| the model's recommendation (C's rule) | 1.79x | 3.81x |
+| the point with the best measured objective | 1.60x | 1.92x |
+
+The noiseless value of an evaluated point is not something an experimenter has, and PR 381's own
+recommendation 6 says to report the model's recommendation on a noisy network. The direction is
+the same on all three. By the recommendation, (a) minus (d) is -0.25 (p = 0.018, 29 of 48 seeds;
+p = 0.093 without the three most favorable seeds), and half of it is there at step 0, on the same
+16 starting evaluations: -0.13 (p = 0.004), since the two arms recommend from different models of
+the same data. The gain during the run is -0.13 [-0.35, +0.10] (p = 0.28). On the oracle score
+the arms are equal at step 0, so the published -0.20 [-0.32, -0.09] is all gained during the run.
+
+For scale ([`audit/random_anchor_output.md`](audit/random_anchor_output.md)): 24 uniformly random
+evaluations end at 28e-3 on the oracle score, against 2.0e-3 for (a), 3.1e-3 for (d) and 9.8e-3
+for the MAP arm, so every model-based arm is far ahead of random search there (issue 464's missing
+random-search arm is about pKGFN's inner candidates, a different question; see below).
+
+**Claims touched, and by how much.** The headline factors move to 1.8x and 3.8x on the score the
+PR recommends; "(a) ahead of (d) on the LPBF network" stands on the oracle score and is weaker
+than it reads on the recommendation (half of it is the starting model, not the search).
+
+**Smallest fix or check.** Name the score next to the numbers and give the recommendation's
+alongside.
+
+### 11. Issue 343, item E at q = 2: the bold result is decided by the 1e-6 regret floor (confirmed)
+
+**Where.** `orc/analyze.py:31` (`FLOOR = 1e-6`, applied before the log);
+`MCMC_DIMENSION.md:656-658`; PR 381 ("E ... **-0.31 [-0.62, -0.06]**").
+
+**Evidence** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md), Summary and
+"Third session E"; `test_audit.py::test_item_e_q2_is_decided_by_the_regret_floor`).
+`sample_around_best` minus local starts at q = 2: -0.31 [-0.62, -0.06], p = 0.024 as published;
+with the regrets as recorded, -0.27 [-0.59, +0.03], p = 0.09. Five final regrets are under the
+floor, four of them in the local-starts arm (seed 15 ends at 2.7e-8), so the floor removes part of
+that arm's best results. After Holm the published p was already 0.073, and the conclusion drawn
+("nowhere worse, so it can replace the helper") does not need the q = 2 result.
+
+22 of the 66 published comparisons have at least one final regret under the floor (all on Manu,
+none on the LPBF network); this is the only one whose interval moves across 0.
+
+**Claims touched, and by how much.** The bold in PR 381 and "2.0 times lower ... at q = 2"
+(`MCMC_DIMENSION.md:85-86`): not distinguishable from level without the floor.
+
+**Smallest fix or check.** Report the unfloored d next to the floored one wherever a regret under
+1e-6 enters, or state the floor as the resolution of the comparison.
+
+### 12. EIFN's incumbent is a plug-in value, biased upward by a different amount in each arm (confirmed as an inconsistency; no sign that it drives a published gap)
+
+**Where.** `orc/lpbf.py:91-97` (`_plugin_objective`) and `:132-134` (`incumbent`), used at
+`:167`. `best_f` is the largest objective of the *propagated node means* over the evaluated
+points. The EI it enters (`mcmc_network.NetworkQLogEI`) averages the objective of *sampled* node
+values. The window penalty is a hinge, so at the same point the plug-in value sits above the
+model's own expected objective, and the incumbent is not the quantity the samples are compared
+with.
+
+**Evidence** ([`audit/eifn_review_incumbent.py`](audit/eifn_review_incumbent.py),
+[`audit/eifn_review_incumbent_files.py`](audit/eifn_review_incumbent_files.py) and their outputs).
+
+| | (a) | (d) | MAP |
+|---|---|---|---|
+| plug-in minus the model's expected objective at the incumbent, 24 starting states: mean (largest) | +0.011 (+0.059) | +0.007 (+0.040) | +0.011 (+0.059) |
+| `best_f` minus the best true evaluated value, all steps of the 48 published runs | +0.0006 | +0.0037 | +0.0100 |
+| share of steps with `best_f` above the true optimum | 18% | 21% | 22% |
+
+For scale, the arms' final regrets are 0.0020, 0.0031 and 0.0098, and the yield-strength noise
+sd is 0.0051. On the same data, (d)'s incumbent is above (a)'s by 0.0015 to 0.003, because (a)
+averages the plug-in value over 8 configurations. Where `best_f` is above the true optimum no
+point can truly improve on it, and the search then favors uncertainty over the region near the
+optimum: picks beat the best true value at 1% to 2% of such steps, against 9% to 11% of the
+others (confounded: those are also the steps where a run is already close).
+
+**Tried to disprove that it matters.** If the inflated incumbent caused the (a) over (d) gap, the
+gap would be larger on seeds where (d)'s incumbent overshot. It is not: -0.26 [-0.41, -0.11] on
+the 18 seeds where it never did against -0.16 [-0.32, -0.01] on the 30 where it did (correlation
+with the share of such steps +0.03). For the MAP arm there is a weak sign the other way (-0.59
+against -0.82, correlation -0.23). A one-step replay with the expected-objective incumbent at
+five states of one MAP run was inconclusive (better at 3, worse at 2).
+
+**Claims touched, and by how much.** Item C's (a) over (d) and SAAS over MAP gaps: probably
+little for the first; unknown, and possibly part of the MAP arm's deficit, for the second.
+
+**Smallest fix or check.** Take the incumbent from the network's own posterior mean of the
+objective at the evaluated points (`FullyBayesianNetwork.posterior`, `mcmc_network.py:482`) in
+every arm, and rerun (a) and (d) on 8 to 16 seeds.
+
+### 13. Runs do not reproduce across machines: the noise is a hash of the input bytes (confirmed)
+
+**Where.** `lpbf_problem.py:149-155` (`_noise`: sha256 of the row's bytes seeds the normal draw).
+
+**Evidence.** The same code, seed and package versions on this runner and on ORC give the same
+initial fit, and first chosen points that differ by 5e-8. The hash turns that into unrelated
+noise, and the runs differ from step 2 on (LPBF MAP arm, seed 0;
+`test_audit.py::test_noise_is_a_hash_of_the_input_bytes`). The 20-input Manu EIFN MAP arm, which
+has no noise, also differs from ORC from step 1 on (final regret 2.7e-5 against 3.2e-5 for seed
+0), while its pKGFN MAP arm reproduced ORC's committed run to nine digits on all PENDING seeds
+rerun here. On ORC itself every rerun and resume repeats exactly (72 of 72 cross-session reruns;
+7,665 of 7,665 replayed steps).
+
+**Claims touched, and by how much.** None of the published numbers. It limits what "reproduces"
+means: a rerun elsewhere gives another sample from the same distribution, so checks made off ORC
+(this audit's reruns included) compare distributions over seeds, not runs.
+
+**Smallest fix or check.** Round the inputs (to 1e-6, say) before hashing, or say in the
+reproduction notes that bitwise agreement needs ORC's nodes.
+
+### Smaller points
+
+Each is confirmed from the raw files unless marked; none changes a recommendation.
+
+- **Fragile rows in issue 343** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md)).
+  The 20-input Manu EIFN "8 times" (`MCMC_DIMENSION.md:61-62`, `:570`) is +0.90 [+0.28, +1.54] on
+  24 seeds with one seed at +5.18; MAP is worse on 16 of 24, and without the three largest
+  differences p = 0.08. The pKGFN "16 times" is solid (23 of 24 seeds). Item B at q = 12 (+0.29,
+  "2.0 times") is better on 27 of 48 seeds with a median difference of +0.08 (p = 0.057 without
+  three seeds); q = 24 is solid. The bold pKGFN batch result at q = 4 on Manu (-0.12) has a
+  median difference of 0.00.
+- **Item D's "level with (a)"** (`MCMC_DIMENSION.md:52-54`): (a) minus (d) on Manu is -0.20
+  (p = 0.21) at M = 32 and -0.22 (p = 0.075) at M = 64, and -0.21 (p = 0.035, post hoc) for the
+  two averaged per seed. "Not shown to differ, leaning to (a)" is what the data give; the text
+  says both, so this is wording only.
+- **Item E's "default starts" arm** (`orc/followup_analyze.py:190-192`) is the first session's
+  `pending` runs, not the like-for-like `pending_logmax`. Like for like the differences are -1.00,
+  -1.44 and -0.83 (published -1.09, -1.21, -0.65): 7x to 28x instead of 4.5x to 16x, the same
+  conclusion.
+- **The knowledge-gradient fidelity probe** (`MCMC_DIMENSION.md:126-129`, `:945-950`;
+  `orc/RESULTS.md:1297-1299`) has 4 to 8 seeds and at most 2 full evaluations of budget, with
+  intervals of +/- 0.3 to 0.6 on d. "Did not change the regret or the groups chosen" is "could
+  not have shown a change under about 2x"; with 32 fantasies it chose CALPHAD 159 times against
+  110. "Keep 8 fantasies and 257 inner points" is a cost decision, not a finding that more would
+  not help.
+- **Compute ratios.** All 48 pKGFN (a) runs used 2 threads, pKGFN (d) and EIFN 1. "(d) at a
+  quarter of (a)'s compute" and "5 to 21 times EIFN's compute" (`MCMC_DIMENSION.md:118-120`,
+  narration `s4_d`, `s6_partial`) are wall-clock: in core-seconds (d) is about 0.12 of (a), and
+  (a) about 43 times EIFN. PR 381's "1.9x the compute at q = 8" pairs runs from two sessions (2.1x
+  within one).
+- **The atomization-20 arm** (`orc/RESULTS.md:1007-1009`) is compared with the base arm at equal
+  numbers of *its own* full passes (871 against 1051), so at "2" and "4" it has spent 17% less.
+  The conclusion ("the shared cost does not drive it") does not depend on it.
+- **Budget reading on Manu.** pKGFN arms are scored at the last state with cost <= 2240, which is
+  between 2010 and 2240 across arms and seeds; EIFN arms are at exactly 2240.
+- **Density and tensile knowledge gradients are negative in over half the steps** (medians -7.9e-9
+  and -1.2e-9; `orc/RESULTS.md:1068-1076`). With 8 fantasies and a discrete inner set the
+  estimate's error is as large as the value for these groups, which is one more reason to read
+  the "per dollar" ranking of near-tied groups as noisy (it bears on the two known gaps below).
+- **Pre-specification** (`recompute_343_output.md`, "Fixed in advance, or chosen after seeing
+  data"). A's test was fixed in advance, as the text says. B to E's criteria were in the note a
+  day before the session; C's said only "the same signs as on Manu", with no score named. Issue
+  464 fixed the arms' cost and seeds, not the EIFN arm, score or budget (finding 6). The window in
+  expectation inside pKGFN's inner maximum was chosen after seed 0's first steps, as
+  `orc/RESULTS.md:879-884` says; seed 0 is one of the 48.
+- **The repo's "Manu" is not the function of Buathong et al.** (confirmed by reading;
+  `manufacturing_problem.py:57-100` against the authors'
+  `partial_kgfn/test_functions/manufacter_gp.py:28-57`). The network, bounds and costs (5, 10,
+  10, 45) are theirs. The node functions are not: each node here is a path of a GP conditioned on
+  5 random points with BoTorch's current defaults, where theirs is a prior draw from an empty
+  model with the 0.8.4 defaults and an outputscale of 10 on the last node; the optimum is 1.2417
+  here and -0.984 there. The conventions differ too (8 starting points against 2d + 1 = 9; the
+  budget here includes the starting design; the authors score every method at the posterior-mean
+  maximizer). `MCMC_DIMENSION.md:228` calls it "the four-node Manu network of Buathong et al.
+  (2024)"; numbers on it cannot be set next to the paper's.
+- **pKGFN's loop starts a step whenever any budget is left** (`pkgfn_lpbf.py:604`,
+  `while cost < budget`), so every one of the 48 runs ends past the budget (by 1 to 272, median
+  73); the authors' code never starts an evaluation that does not fit
+  (`run_one_trial.py:403-410`). The published tables read the last state within the budget, so
+  nothing past it is credited and pKGFN is scored a little under it. No number changes.
+- **The refined score is not reproducible to the digit across machines, and its warm start is in
+  one arm only.** pKGFN's refinement also starts from its previous refined point
+  (`pkgfn_lpbf.py:585-587`); EIFN's does not (`orc/lpbf.py:154-159`). On the 48 starting fits it
+  makes no difference (sound list). On models rebuilt at the budget for three seeds
+  ([`audit/pkgfn_review_rebuild_output.jsonl`](audit/pkgfn_review_rebuild_output.jsonl)) it
+  changes log10 regret by -0.01, +0.03 and +0.13, so not in pKGFN's favor. The same rebuilds give
+  C's-rule regret equal to the logged one at every state, but a refined regret 0.02 to 0.13 off
+  in log10 (0.0080 against the logged 0.0102 on seed 2): 50 L-BFGS-B iterations on an objective
+  with a kink do not converge to one point, and the result depends on thread count and start.
+  It is one more reason to prefer C's rule or an average over states to a single refined value
+  (finding 5).
+- **The initial-fit cache is keyed by seed only** (`mcmc_batch.py:160-166`) and would be reused
+  under other NUTS settings. No harm found: each setting has its own output folder.
+- **All warnings are silenced** (`mcmc_batch.py:50`), so an L-BFGS-B search that stops at its
+  iteration limit leaves no trace (finding 9).
+- **The stored LPBF optimum is 9.4e-6 low** (`lpbf_problem.py:251`, `optimum.json`): SLSQP from
+  600 starts and Edison's analytic solve both reach 0.7282117 against the stored 0.7282023, with
+  the keyholing constraint active. Every LPBF regret is 9.4e-6 too small, under 0.5% of any final
+  geometric mean (`test_audit.py::test_stored_optimum_is_9e6_below_the_maximum`).
+
+## The two known gaps: how far they reach
+
+Both were given as known and are not re-found here: pKGFN scores 16 candidates per group with no
+gradient step, and there is no random-search arm. PR 468's separate run is testing both on the
+LPBF network. What this audit adds is where else they reach.
+
+**The candidate search reaches PR 381's pKGFN on Manu, in a cruder form** (16 Sobol candidates
+per root node, a 64-point inner set, no local candidates), and there pKGFN ends 12 times behind
+EIFN at equal cost: finding 8.
+
+**EIFN's own search is short too, in a different way.** It optimizes its acquisition with
+BoTorch's multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, but from 4 restarts and
+128 raw samples in 13 dimensions, and it often stops short of the acquisition's maximum:
+finding 9. Both arms of issue 464's comparison are held back by their search, by amounts nobody has
+measured.
+
+**No random-search arm, issue 343.** On the score that needs no model, random search is far
+behind every model-based arm, so none of issue 343's EIFN comparisons is a comparison among
+methods that are no better than chance: on Manu random search ends at 0.25 against about 3e-5 for
+every EIFN arm ([`audit/random_anchor_manu_output.md`](audit/random_anchor_manu_output.md)), and on
+the LPBF network at 28e-3 against 2.0e-3 to 9.8e-3
+([`audit/random_anchor_output.md`](audit/random_anchor_output.md)). For pKGFN's *candidates* the
+question stays open on both problems.
+
+**The noisy knowledge gradient.** The density and tensile groups' knowledge gradient is negative
+in more than half of pKGFN's steps on the LPBF network (`orc/RESULTS.md:1068-1076`, `:1087-1089`),
+and the probe with 32 fantasies changed the choices from about the second step. Both say the
+ranking of near-tied candidates is within the estimate's error.
+
+## What was checked and found sound
+
+- **Every published number recomputes.** [`audit/recompute_343.py`](audit/recompute_343.py) and
+  [`audit/recompute_464.py`](audit/recompute_464.py) read only the raw per-seed files and import
+  none of the repo's analysis code. Issue 343: 66 of 66 published comparisons reproduce under the
+  published rule. Issue 464: 88 of 88 regret cells, 95 of 95 paired entries, the spend,
+  CALPHAD-stop and knowledge-gradient tables, the probe summary and the provenance counts.
+- **The statistics are implemented correctly**: paired log10 differences, the percentile
+  bootstrap, the two-sided sign-flip test and Holm's step-down adjustment. Paired t and Wilcoxon
+  tests agree with the sign-flip p wherever the text draws a conclusion, except as noted in
+  findings 6 and 11.
+- **The LPBF optimum** holds to 1e-5 (finding list, last item); the penalty of 1 is exact for the
+  window (the keyholing multiplier at the optimum is 0.133, so any penalty above that gives the
+  constrained maximum); stepping outside the window costs 6.5 times what backing off loses. **The
+  Manu optimum** holds to 2.3e-13.
+- **Costs**: the seven groups add up to 1051, every pKGFN step is charged its group's cost, and
+  the budget rule (the last state at or under the budget) never credits pKGFN with spend past it.
+- **Starting data**: on all 48 seeds the three arms of issue 464 start from the same 16
+  evaluations (Sobol, the seed's), the same noisy values and the same NUTS draws; their step-0
+  recommendations and regrets are identical
+  (`test_audit.py::test_all_arms_start_from_the_same_state`).
+- **No arm sees the truth.** Noise-free values are computed only to score regret
+  (`orc/lpbf.py:145-160`, `pkgfn_lpbf.py:578-597`) and are stored in the records without being
+  read back by any acquisition, fit or recommendation. A pKGFN evaluation is generated like a
+  full one: the group's nodes from the noiseless chain at the lineage's inputs, plus noise on
+  the observed nodes (`pkgfn_lpbf.py:221-234`), and both arms train on noisy parent readings.
+- **The refined recommendation's warm start** (pKGFN's refinement also starts from its previous
+  point, `pkgfn_lpbf.py:585-587`; EIFN's does not, `orc/lpbf.py:156`) gives pKGFN no advantage on
+  the 48 initial fits: chaining four refinements changes log10 regret by -0.002 on average, and a
+  2000-iteration refinement equals the 50-iteration one
+  ([`audit/check_refine_chain.py`](audit/check_refine_chain.py)). C's rule, which has no
+  refinement, gives the same lead at 16 and 24.
+- **The EI estimator and the sample flow** (independent review, checks rerun here).
+  `NetworkQLogEI` equals BoTorch's `qLogExpectedImprovement` to 4e-16 on a one-node network at
+  q = 1, q = 3 and with pending points, with BoTorch's smoothing constants
+  ([`audit/eifn_review_qlogei.py`](audit/eifn_review_qlogei.py)). Aligned draws, transforms, noise
+  and gradients match a by-hand propagation to 7e-15, and a deliberately mis-paired control
+  differs by 0.67 ([`audit/eifn_review_propagate.py`](audit/eifn_review_propagate.py)).
+- **Fantasy models**: `condition_noiseless`, `fantasize_network` and the mixture conditioning
+  match by-hand GP algebra to 3e-15, for exact and fitted noise; the disclosed
+  `condition_on_observations` problem is as described (plain conditioning misses the conditioned
+  values by 3.3e-2) ([`audit/eifn_review_conditioning.py`](audit/eifn_review_conditioning.py)).
+- **NUTS fits are reproducible and in chain order**: a refit with the run's seed gives the cached
+  draws to 4e-11 ([`audit/eifn_review_nuts_repro.py`](audit/eifn_review_nuts_repro.py)), and the
+  stored draws are not sorted (rank correlations of the noise draws across nodes are what
+  independent chains give), so pairing draw i of every node, option (a), samples the product of
+  the nodes' posteriors as intended.
+- **(d) is a coherent single GP**: the element-wise median of a node's draws has a log marginal
+  likelihood 0.36 nats below the best draw's and never below the worst's, and predicts held-out
+  node values as well as (a) (RMSE over sd 0.172 against 0.175;
+  [`audit/eifn_review_fits.py`](audit/eifn_review_fits.py)). `torch.median` takes the lower of
+  the two middle draws of 8 (`mcmc_network.py:151`), about 12% below the midpoint for
+  lengthscales: a nit.
+- **The MAP arm's optimizer is not what fails**: no retries in 40 fits, and the best of 8
+  restarts from prior samples equals the default start
+  ([`audit/eifn_review_map.py`](audit/eifn_review_map.py)). Its deficit is the prior (finding 4).
+- **MC noise in EI is not a confound between (a) and (d)**: both use 64 base samples, and at the
+  first step the 64-sample log EI at the pick is within 0.02 of a 2048-sample value for both.
+- **pKGFN's ledger and records** (independent review, rerun here:
+  [`audit/pkgfn_review_records.py`](audit/pkgfn_review_records.py), 48 runs, 16,883 steps, 22,259
+  records, no violation). Each step is charged its group's cost once and the spend sums to the
+  final cost; parent pointers and prefixes are consistent, with no duplicate records and at most
+  one density and one tensile child per lineage; truth and noise recompute from the inputs alone
+  to 1e-14; the standardized noise of pKGFN's own records has mean -0.006 and sd 1.005; the
+  chosen step is always the logged largest value per cost; the inner set has 257 points at every
+  step.
+- **pKGFN's training data and arithmetic**: new records enter the node GPs with the same input
+  layout as EIFN's and the parents' noisy observations
+  ([`audit/pkgfn_review_inputs.py`](audit/pkgfn_review_inputs.py)); `mixture_fantasy_condition`
+  matches the closed form to 1e-13, `propagate_mean_var` matches `propagate_mean` to 3e-13, and
+  `lpbf_group_kg` matches explicit loops to 1e-16 and does not depend on `chunk`
+  ([`audit/pkgfn_review_kg.py`](audit/pkgfn_review_kg.py)). What the knowledge gradient's value
+  means is another matter (finding 3).
+- **Provenance**: results files equal their logs at every one of 47,075 steps; the 23 resumed
+  seeds replay their 7,665 logged steps exactly and do not differ from the other 25 in any
+  headline difference; reading 32 of 48 runs from logs changes nothing.
+- **Recommendation 7** (one Sobol sequence for all nodes): separately seeded one-dimensional Sobol
+  normals do correlate by index, mean |corr| 0.64 at n = 64, against 0.02 for the columns of one
+  engine.
+
+## What was not checked
+
+- **No BO-loop rerun of any SAAS arm.** The reruns here are the MAP arms (deterministic fits, a
+  few minutes a seed). Findings 7, 9 and 12 each name the run that would settle them.
+- **NUTS convergence.** One chain, 128 warmup steps, 8 kept draws per node, no diagnostics
+  stored. The audit checked that refits reproduce and that held-out predictions are sound, not
+  that 128 warmup steps reach the posterior.
+- **The step-2 fixed-model numbers** (Wasserstein distances, the 11-13% understated spread,
+  time and memory at M = 8 to 256) and the hosted-runner checks (greedy against exact batches,
+  the Wilson bound) were recomputed from their stored files where a table exists but not rerun.
+- **Batches (q > 1)** beyond the unit checks of pending points and fantasy conditioning: the
+  q = 2 to 24 comparisons of issue 343 were recomputed from the raw files, not rerun.
+- **`BOTORCH_MCMC_INTERNALS.md`**, the Zenodo bundle (`orc/zenodo/`, off limits), the figures
+  and the video frames. The narration was checked line by line against the numbers, not the
+  pictures.
+- **pKGFN's inner search and the random-search arm on the LPBF network**: left to PR 468's run,
+  as asked.
+
+## Edison (rubber duck)
+
+One Edison Analysis job, task `e2933b47-2de8-4128-b02a-fe13c7760ae7`: the question
+([`audit/edison/question.md`](audit/edison/question.md)) attached `lpbf_problem.py`,
+`bofn_expanded_demo.py`, the design points of seeds 0-9 and the 1024-point recommendation grid,
+and asked for an independent recomputation of the optimum, the value of a fixed powder, the active
+constraints and their multipliers, the grid's best regrets and the asymmetry at the boundary. It
+gave none of the audit's numbers. The reply, the notebook, its code and results are in
+[`audit/edison/`](audit/edison/) (e-mail addresses and phone numbers scrubbed with
+`scripts/edison_redact.py`; none were found).
+
+Its reply is an opinion, and each number used above was checked against the audit's own scripts:
+
+| quantity | Edison | this audit |
+|---|---|---|
+| global maximum | 0.72821172 | 0.72821172 (`check_optimum.py`) |
+| active constraint and multiplier | keyholing, 0.13331 | keyholing, 0.13331 |
+| regret left with a random powder, median / largest (x 1e-3) | 0.75 / 1.64 (1,000 powders) | 0.74 / 1.59 (300 powders) |
+| best design powder, seeds 0-9 (x 1e-3) | 0.031 to 0.263 | the same to 0.01 (`check_powder_value.json`, shifted by the 9.4e-6 of the stored optimum) |
+| feasible grid points and the smallest grid regret | 21, 0.01058 | 21, 0.01057 (against the stored optimum) |
+| loss per unit of boundary error, violating / safe side | 0.867 / 0.133 (6.5 to 1) | 0.867 / 0.133 |
+
+Edison reduced the problem analytically (for a fixed powder the optimum is where depth / width
+reaches 0.8 with speed and spot size at 1), which is a global argument the audit's multi-start
+SLSQP is not; the two agree. Its last point, that an unbiased boundary estimate still has a
+first-order expected shortfall of half the mean absolute error and that a small margin on the safe
+side would lower it, is the reasoning behind finding 2; the audit tested it on the runs' own
+models rather than taking it from the reply.
+
+## How to rerun
+
+From the repo root, with the packages of `orc/results/env/pip_freeze.txt` (and `pytest`):
+
+```bash
+python -m pytest benchmarks/partial_kgfn/audit/test_audit.py -q        # the findings as assertions, under a minute
+python benchmarks/partial_kgfn/audit/recompute_343.py                  # issue 343 from the raw files
+python benchmarks/partial_kgfn/audit/recompute_464.py                  # issue 464 from the raw files
+python -m benchmarks.partial_kgfn.audit.<name>                         # every other script below
+```
+
+| file in `audit/` | what it does |
+|---|---|
+| `test_audit.py` | each finding as an assertion on the problem or the committed per-seed files |
+| `recompute_343.py`, `recompute_343_output.md`, `recompute_343_optimum_check.py` | issue 343's 66 published comparisons from the raw files, the regret floor, other tests, pre-specification |
+| `recompute_464.py`, `recompute_464_output.md`, `recompute_464_per_seed.csv` | issue 464's tables from the raw files and logs, budget rules, other tests, both EIFN arms, provenance |
+| `check_optimum.py` (`.json`, `_output.txt`) | the LPBF optimum by SLSQP, the multiplier, the recommendation grid's floor |
+| `check_sensitivity.py` (`_output.md`) | which inputs matter near the optimum |
+| `check_powder_value.py` (`.json`) | the regret left with the powder fixed and the process re-optimized |
+| `decompose_regret.py` (`.json`, `_output.md`) | final regret as violation + yield shortfall and as powder + process |
+| `boundary_margin.py` (`_output.md`) | the true keyholing constraint at each arm's recommendation: bias and scatter |
+| `single_tracks.py` (`_output.md`) | where pKGFN puts its single tracks |
+| `alt_scores_464.py` (`_output.md`) | pKGFN against EIFN on the best measured and best completed points |
+| `reuse_counterfactual.py` (`_output.md`) | pKGFN at the spend of EIFN's evaluations at 750 each |
+| `rec_rule_check.py` (`.jsonl`, `_output.md`) | refits each run's final models and recommends by the expected objective |
+| `check_refine_chain.py` (`.jsonl`) | whether pKGFN's warm-started refinement helps it |
+| `map_prior_rerun.py`, `map_prior_analysis.py`, `map_rerun/`, `map_prior_output.md` | the MAP baseline with BoTorch 0.17.2's default prior, rerun on the runner |
+| `random_anchor.py`, `random_anchor_manu.py` (`_output.md`) | random search on the scores that need no model |
+| `manu_pkgfn_vs_eifn.py` (`_output.md`) | PR 381's pKGFN and EIFN runs on Manu side by side |
+| `edison/` | the Edison Analysis question, reply and artifacts |
