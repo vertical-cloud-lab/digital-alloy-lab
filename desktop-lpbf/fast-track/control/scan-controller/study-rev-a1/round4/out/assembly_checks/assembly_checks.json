@@ -1,23 +1,23 @@
 {
  "meta": {
-  "generated_utc": "2026-12-25T13:02:25Z",
+  "generated_utc": "2026-12-25T13:27:13Z",
   "board": "fast-track/control/scan-controller/study-rev-a1/round4/scan-controller.kicad_pcb",
   "bom": "<staged>/jlc/scan-controller-bom.csv",
   "cpl": "<staged>/jlc/scan-controller-cpl.csv",
   "jlc_bodies": "fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json (80 LCSC parts)",
-  "runtime_s": 10.9,
+  "runtime_s": 7.2,
   "timings_s": {
-   "kicad_drc": 8.86,
-   "load_board": 0.72,
+   "kicad_drc": 5.34,
+   "load_board": 0.54,
    "via_in_smd_pad": 0.06,
    "fits": 0.2,
-   "cpl_landing+jlc_body_collision": 0.1,
-   "paste": 0.26,
-   "solder_mask": 0.48,
+   "cpl_landing+jlc_body_collision": 0.09,
+   "paste": 0.25,
+   "solder_mask": 0.47,
    "tht_smd_spacing": 0.0,
    "board_edge": 0.02,
    "fiducials": 0.0,
-   "silk_on_pads": 0.22
+   "silk_on_pads": 0.23
   },
   "thresholds": {
    "overlap_mm2": 0.01,

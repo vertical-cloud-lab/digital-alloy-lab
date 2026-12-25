@@ -1,6 +1,6 @@
 # Assembly checks: scan-controller.kicad_pcb
 
-Generated 2026-12-25T13:02:25Z by `assembly_checks.py` in 11 s. Board `fast-track/control/scan-controller/study-rev-a1/round4/scan-controller.kicad_pcb`, BOM `<staged>/jlc/scan-controller-bom.csv`, CPL `<staged>/jlc/scan-controller-cpl.csv`. JLC library data: fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json (80 LCSC parts).
+Generated 2026-12-25T13:27:13Z by `assembly_checks.py` in 7 s. Board `fast-track/control/scan-controller/study-rev-a1/round4/scan-controller.kicad_pcb`, BOM `<staged>/jlc/scan-controller-bom.csv`, CPL `<staged>/jlc/scan-controller-cpl.csv`. JLC library data: fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json (80 LCSC parts).
 
 | Check | Status | Count | Result |
 |---|---|---|---|

@@ -1514,246 +1514,6 @@
     "line": 0.15
    },
    {
-    "text": "TP1",
-    "for": "TP1",
-    "kind": "test point reference",
-    "x": 143.531,
-    "y": 27.726,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP2",
-    "for": "TP2",
-    "kind": "test point reference",
-    "x": 26.267,
-    "y": 28.622,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP3",
-    "for": "TP3",
-    "kind": "test point reference",
-    "x": 155.722,
-    "y": 46.534,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP10",
-    "for": "TP10",
-    "kind": "test point reference",
-    "x": 40.082,
-    "y": 40.436,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP11",
-    "for": "TP11",
-    "kind": "test point reference",
-    "x": 64.522,
-    "y": 6.309,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP12",
-    "for": "TP12",
-    "kind": "test point reference",
-    "x": 32.791,
-    "y": 38.409,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP13",
-    "for": "TP13",
-    "kind": "test point reference",
-    "x": 26.188,
-    "y": 40.436,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP14",
-    "for": "TP14",
-    "kind": "test point reference",
-    "x": 61.453,
-    "y": 16.309,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP15",
-    "for": "TP15",
-    "kind": "test point reference",
-    "x": 87.407,
-    "y": 25.081,
-    "angle": 0,
-    "height": 0.8,
-    "line": 0.15
-   },
-   {
-    "text": "TP16",
-    "for": "TP16",
-    "kind": "test point reference",
-    "x": 97.093,
-    "y": 15.886,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP17",
-    "for": "TP17",
-    "kind": "test point reference",
-    "x": 95.321,
-    "y": 23.205,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP18",
-    "for": "TP18",
-    "kind": "test point reference",
-    "x": 92.89,
-    "y": 10.799,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP19",
-    "for": "TP19",
-    "kind": "test point reference",
-    "x": 109.564,
-    "y": 39.955,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP20",
-    "for": "TP20",
-    "kind": "test point reference",
-    "x": 107.641,
-    "y": 34.049,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP21",
-    "for": "TP21",
-    "kind": "test point reference",
-    "x": 105.324,
-    "y": 29.787,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP22",
-    "for": "TP22",
-    "kind": "test point reference",
-    "x": 65.784,
-    "y": 43.332,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP30",
-    "for": "TP30",
-    "kind": "test point reference",
-    "x": 36.123,
-    "y": 78.189,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP31",
-    "for": "TP31",
-    "kind": "test point reference",
-    "x": 60.113,
-    "y": 81.986,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP40",
-    "for": "TP40",
-    "kind": "test point reference",
-    "x": 80.284,
-    "y": 70.108,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP41",
-    "for": "TP41",
-    "kind": "test point reference",
-    "x": 78.792,
-    "y": 65.095,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP42",
-    "for": "TP42",
-    "kind": "test point reference",
-    "x": 88.795,
-    "y": 71.405,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP43",
-    "for": "TP43",
-    "kind": "test point reference",
-    "x": 97.072,
-    "y": 84.403,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP44",
-    "for": "TP44",
-    "kind": "test point reference",
-    "x": 84.647,
-    "y": 89.302,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "TP45",
-    "for": "TP45",
-    "kind": "test point reference",
-    "x": 110.27,
-    "y": 88.558,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
     "text": "RESET",
     "for": "SW2",
     "kind": "name",
@@ -1847,7 +1607,7 @@
     "text": "RS-422 DRIVERS",
     "for": "board",
     "kind": "block name",
-    "x": 45.7,
+    "x": 44.5,
     "y": 77.5,
     "angle": 0,
     "height": 1.0,
@@ -1867,8 +1627,8 @@
     "text": "issue 551   BYU Vertical Cloud Lab   2026-12",
     "for": "board",
     "kind": "block name",
-    "x": 50.0,
-    "y": 5.0,
+    "x": 49.482,
+    "y": 5.041,
     "angle": 0,
     "height": 1.0,
     "line": 0.15
@@ -1984,6 +1744,36 @@
     "line": 0.3
    },
    {
+    "text": "C72",
+    "for": "C72",
+    "kind": "reference",
+    "x": 99.482,
+    "y": 36.939,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "C69",
+    "for": "C69",
+    "kind": "reference",
+    "x": 93.039,
+    "y": 36.671,
+    "angle": 90,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "D8",
+    "for": "D8",
+    "kind": "reference",
+    "x": 103.417,
+    "y": 59.076,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
     "text": "C7",
     "for": "C7",
     "kind": "reference",
@@ -1994,12 +1784,12 @@
     "line": 0.15
    },
    {
-    "text": "R53",
-    "for": "R53",
+    "text": "R34",
+    "for": "R34",
     "kind": "reference",
-    "x": 150.392,
-    "y": 28.061,
-    "angle": 0,
+    "x": 89.836,
+    "y": 73.968,
+    "angle": 90,
     "height": 1.0,
     "line": 0.15
    },
@@ -2097,9 +1887,9 @@
     "text": "U57",
     "for": "U57",
     "kind": "reference",
-    "x": 93.364,
-    "y": 37.505,
-    "angle": 90,
+    "x": 94.677,
+    "y": 41.026,
+    "angle": 0,
     "height": 1.0,
     "line": 0.15
    },
@@ -2130,16 +1920,6 @@
     "x": 72.414,
     "y": 35.25,
     "angle": 90,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "C72",
-    "for": "C72",
-    "kind": "reference",
-    "x": 99.482,
-    "y": 36.939,
-    "angle": 0,
     "height": 1.0,
     "line": 0.15
    },
@@ -2237,9 +2017,9 @@
     "text": "C49",
     "for": "C49",
     "kind": "reference",
-    "x": 90.211,
-    "y": 73.928,
-    "angle": 90,
+    "x": 87.559,
+    "y": 71.514,
+    "angle": 0,
     "height": 1.0,
     "line": 0.15
    },
@@ -2427,8 +2207,8 @@
     "text": "C36",
     "for": "C36",
     "kind": "reference",
-    "x": 102.928,
-    "y": 59.939,
+    "x": 99.707,
+    "y": 60.619,
     "angle": 0,
     "height": 1.0,
     "line": 0.15
@@ -2497,20 +2277,10 @@
     "text": "C63",
     "for": "C63",
     "kind": "reference",
-    "x": 91.282,
-    "y": 34.465,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
-    "text": "C69",
-    "for": "C69",
-    "kind": "reference",
-    "x": 93.606,
-    "y": 41.601,
-    "angle": 0,
-    "height": 1.0,
+    "x": 95.513,
+    "y": 35.615,
+    "angle": 90,
+    "height": 0.8,
     "line": 0.15
    },
    {
@@ -2574,16 +2344,6 @@
     "line": 0.15
    },
    {
-    "text": "D8",
-    "for": "D8",
-    "kind": "reference",
-    "x": 107.351,
-    "y": 56.782,
-    "angle": 90,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
     "text": "JP2",
     "for": "JP2",
     "kind": "reference",
@@ -2607,8 +2367,8 @@
     "text": "Q1",
     "for": "Q1",
     "kind": "reference",
-    "x": 96.241,
-    "y": 76.462,
+    "x": 91.069,
+    "y": 71.354,
     "angle": 0,
     "height": 1.0,
     "line": 0.15
@@ -2657,9 +2417,9 @@
     "text": "R24",
     "for": "R24",
     "kind": "reference",
-    "x": 107.869,
-    "y": 59.771,
-    "angle": 0,
+    "x": 107.249,
+    "y": 58.168,
+    "angle": 90,
     "height": 1.0,
     "line": 0.15
    },
@@ -2687,10 +2447,10 @@
     "text": "R36",
     "for": "R36",
     "kind": "reference",
-    "x": 91.235,
-    "y": 80.601,
-    "angle": 0,
-    "height": 1.0,
+    "x": 91.16,
+    "y": 75.224,
+    "angle": 90,
+    "height": 0.8,
     "line": 0.15
    },
    {
@@ -2727,10 +2487,10 @@
     "text": "R68",
     "for": "R68",
     "kind": "reference",
-    "x": 75.282,
-    "y": 43.408,
+    "x": 66.997,
+    "y": 43.283,
     "angle": 0,
-    "height": 1.0,
+    "height": 0.8,
     "line": 0.15
    },
    {
@@ -2847,7 +2607,7 @@
     "text": "C34",
     "for": "C34",
     "kind": "reference",
-    "x": 111.354,
+    "x": 109.806,
     "y": 59.759,
     "angle": 0,
     "height": 1.0,
@@ -2997,9 +2757,9 @@
     "text": "D9",
     "for": "D9",
     "kind": "reference",
-    "x": 93.864,
-    "y": 80.542,
-    "angle": 90,
+    "x": 91.308,
+    "y": 80.701,
+    "angle": 0,
     "height": 1.0,
     "line": 0.15
    },
@@ -3047,9 +2807,9 @@
     "text": "R26",
     "for": "R26",
     "kind": "reference",
-    "x": 96.532,
-    "y": 78.071,
-    "angle": 0,
+    "x": 95.864,
+    "y": 77.531,
+    "angle": 90,
     "height": 1.0,
     "line": 0.15
    },
@@ -3084,21 +2844,21 @@
     "line": 0.15
    },
    {
-    "text": "R34",
-    "for": "R34",
-    "kind": "reference",
-    "x": 86.635,
-    "y": 67.639,
-    "angle": 0,
-    "height": 1.0,
-    "line": 0.15
-   },
-   {
     "text": "R51",
     "for": "R51",
     "kind": "reference",
     "x": 135.77,
     "y": 29.842,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "R53",
+    "for": "R53",
+    "kind": "reference",
+    "x": 150.392,
+    "y": 28.061,
     "angle": 0,
     "height": 1.0,
     "line": 0.15
@@ -3327,7 +3087,7 @@
     "text": "C8",
     "for": "C8",
     "kind": "reference",
-    "x": 163.257,
+    "x": 162.989,
     "y": 32.137,
     "angle": 90,
     "height": 1.0,
@@ -3357,10 +3117,10 @@
     "text": "D20",
     "for": "D20",
     "kind": "reference",
-    "x": 54.23,
-    "y": 78.064,
+    "x": 51.971,
+    "y": 85.319,
     "angle": 0,
-    "height": 1.0,
+    "height": 0.8,
     "line": 0.15
    },
    {
@@ -4012,6 +3772,246 @@
     "angle": 0,
     "height": 1.0,
     "line": 0.15
+   },
+   {
+    "text": "TP1",
+    "for": "TP1",
+    "kind": "test point reference",
+    "x": 143.531,
+    "y": 27.726,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP2",
+    "for": "TP2",
+    "kind": "test point reference",
+    "x": 26.267,
+    "y": 28.622,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP3",
+    "for": "TP3",
+    "kind": "test point reference",
+    "x": 155.722,
+    "y": 46.534,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP10",
+    "for": "TP10",
+    "kind": "test point reference",
+    "x": 40.082,
+    "y": 40.436,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP11",
+    "for": "TP11",
+    "kind": "test point reference",
+    "x": 64.638,
+    "y": 6.401,
+    "angle": 0,
+    "height": 0.8,
+    "line": 0.15
+   },
+   {
+    "text": "TP12",
+    "for": "TP12",
+    "kind": "test point reference",
+    "x": 32.791,
+    "y": 38.409,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP13",
+    "for": "TP13",
+    "kind": "test point reference",
+    "x": 26.188,
+    "y": 40.436,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP14",
+    "for": "TP14",
+    "kind": "test point reference",
+    "x": 61.453,
+    "y": 16.309,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP15",
+    "for": "TP15",
+    "kind": "test point reference",
+    "x": 87.407,
+    "y": 25.081,
+    "angle": 0,
+    "height": 0.8,
+    "line": 0.15
+   },
+   {
+    "text": "TP16",
+    "for": "TP16",
+    "kind": "test point reference",
+    "x": 97.093,
+    "y": 15.886,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP17",
+    "for": "TP17",
+    "kind": "test point reference",
+    "x": 95.321,
+    "y": 23.205,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP18",
+    "for": "TP18",
+    "kind": "test point reference",
+    "x": 92.89,
+    "y": 10.799,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP19",
+    "for": "TP19",
+    "kind": "test point reference",
+    "x": 109.564,
+    "y": 39.955,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP20",
+    "for": "TP20",
+    "kind": "test point reference",
+    "x": 107.641,
+    "y": 34.049,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP21",
+    "for": "TP21",
+    "kind": "test point reference",
+    "x": 105.324,
+    "y": 29.787,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP22",
+    "for": "TP22",
+    "kind": "test point reference",
+    "x": 63.272,
+    "y": 43.332,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP30",
+    "for": "TP30",
+    "kind": "test point reference",
+    "x": 35.776,
+    "y": 78.282,
+    "angle": 0,
+    "height": 0.8,
+    "line": 0.15
+   },
+   {
+    "text": "TP31",
+    "for": "TP31",
+    "kind": "test point reference",
+    "x": 60.113,
+    "y": 81.986,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP40",
+    "for": "TP40",
+    "kind": "test point reference",
+    "x": 80.284,
+    "y": 70.108,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP41",
+    "for": "TP41",
+    "kind": "test point reference",
+    "x": 78.792,
+    "y": 65.095,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP42",
+    "for": "TP42",
+    "kind": "test point reference",
+    "x": 86.775,
+    "y": 68.44,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP43",
+    "for": "TP43",
+    "kind": "test point reference",
+    "x": 97.072,
+    "y": 84.403,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP44",
+    "for": "TP44",
+    "kind": "test point reference",
+    "x": 84.647,
+    "y": 89.302,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "TP45",
+    "for": "TP45",
+    "kind": "test point reference",
+    "x": 110.27,
+    "y": 88.558,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
    }
   ],
   "not_placed": [],
@@ -4021,19 +4021,13 @@
    "J3: pin numbers are 0.7 mm tall, the largest that fits behind every pad",
    "J4: pin numbers are 0.8 mm tall, the largest that fits behind every pad",
    "TP43: its name AOUT is 0.65 mm from its pad; the nearest other text, a connector's pin label, is 0.68 mm from it",
-   "C7: its reference is as near to a neighbor as to its own part",
-   "C49: its reference is as near to a neighbor as to its own part",
-   "D42: its reference is as near to a neighbor as to its own part",
-   "C69: its reference is as near to a neighbor as to its own part",
-   "D8: its reference is as near to a neighbor as to its own part",
-   "Q1: its reference is as near to a neighbor as to its own part",
-   "R36: its reference is as near to a neighbor as to its own part",
-   "R6: its reference is as near to a neighbor as to its own part",
-   "R68: its reference is as near to a neighbor as to its own part",
-   "R34: its reference is as near to a neighbor as to its own part",
-   "C8: its reference is as near to a neighbor as to its own part",
-   "D20: its reference is as near to a neighbor as to its own part",
-   "references placed before the others, for want of a spot otherwise: C7, R53"
+   "C7: its reference is within 0.25 mm of as near to a neighbor as to its own part",
+   "D42: its reference is right beside its own part (0.7 mm at most) and nearer still to a neighbor",
+   "R36: its reference is within 0.25 mm of as near to a neighbor as to its own part",
+   "R6: its reference is within 0.25 mm of as near to a neighbor as to its own part",
+   "C8: its reference is within 0.25 mm of as near to a neighbor as to its own part",
+   "D20: its reference is within 0.25 mm of as near to a neighbor as to its own part",
+   "references placed before the others, for want of a spot otherwise: C72, C69, D8, C7, R34"
   ],
   "test_points": {
    "TP12": {
@@ -4159,16 +4153,12 @@
   },
   "block_names_moved": [
    {
-    "text": "RS-422 DRIVERS",
-    "moved_mm": 1.2
-   },
-   {
     "text": "XY2-100 to the hurrySCAN 25",
     "moved_mm": 1.6
    },
    {
     "text": "issue 551   BYU Vertical Cloud Lab   2026-12",
-    "moved_mm": 1.2
+    "moved_mm": 1.27
    },
    {
     "text": "WATCHDOG AND GATE LOGIC",
@@ -4179,6 +4169,7 @@
     "moved_mm": 0.58
    }
   ],
+  "references_not_printed": [],
   "summary": {
    "texts": 297,
    "by_height_mm": {
@@ -4186,8 +4177,8 @@
     "1.3": 2,
     "1.2": 1,
     "1.1": 4,
-    "1.0": 266,
-    "0.8": 19,
+    "1.0": 260,
+    "0.8": 25,
     "0.7": 4
    },
    "not_placed": [],

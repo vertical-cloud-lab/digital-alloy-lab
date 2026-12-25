@@ -90,6 +90,7 @@ class Silk:
         self.placed = []                           # (x0, y0, x1, y1, label), grown by ALONG in the reading direction
         self.reserved = []                         # boxes of the block names, which other texts avoid if they can
         self.halos = []                            # (circle around a test point's pad, its reference): only its own texts go in
+        self.held = []                             # (box, reference): where a test point's reference would stand; names keep off
         self.core = {}
         self._ink = {}
         self.log = {"texts": [], "not_placed": [], "notes": []}
@@ -209,6 +210,10 @@ class Silk:
         for (hg, href) in self.halos:
             if ("halo", href) not in ignore and ("halo", "*") not in ignore and hg.intersects(g):
                 out.append(("halo", href))
+        if ("held", "*") not in ignore:
+            for (hg, href) in self.held:
+                if hg.intersects(g):
+                    out.append(("held", href))
         x0, y0, x1, y1 = self.grown(bx, ang)
         if along:
             x0, y0, x1, y1 = (x0, y0 - along, x1, y1 + along) if ang else (x0 - along, y0, x1 + along, y1)
@@ -281,7 +286,7 @@ class Silk:
         return None
 
     def around(self, s, anchor, label, kind, own=None, sizes=SIZES, gaps=None, angles=(0, 90), ignore=(), obj=None,
-               size_cost=2.0, need_owner=True, prefer=None, accept=None, cost_to=None):
+               size_cost=2.0, need_owner=True, prefer=None, accept=None, cost_to=None, owner_slack=0.0, dry=False):
         """Place text `s` beside the box `anchor`, as near as a free spot allows. Returns the box, or None.
         `accept(box)` can refuse a spot; with `cost_to` (a shape) the nearest spot is the one whose box is nearest to
         that shape, not the one whose middle is nearest to the anchor's middle."""
@@ -320,7 +325,7 @@ class Silk:
             bx = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
             if self.blockers(bx, ignore, ang):
                 continue
-            if need_owner and own and not self.owner_ok(bx, own):
+            if need_owner and own and not self.owner_ok(bx, own, owner_slack):
                 continue
             if accept is not None and not accept(bx):
                 continue
@@ -330,6 +335,9 @@ class Silk:
         if best is None:
             return None
         _, x, y, size, thick, ang = best
+        if dry:
+            i = self.ink(s, size, thick, ang)
+            return (x + i[0], y + i[1], x + i[2], y + i[3])
         return self.commit(obj or self.new_text(s), s, x, y, size, thick, ang, label, kind)
 
 
@@ -422,10 +430,15 @@ def connector_labels(S, board, parts):
     return miss
 
 
-def part_names(S):
-    """RESET at SW2, and the two jumpers by name. Placed after the test points, which have less choice."""
+PART_NAMES = {"SW2": "RESET", "JP2": "T_MAX 430 ms", "JP1": "SERVICE"}
+
+
+def part_names(S, refs):
+    """A part's name beside it: RESET at SW2 and the two jumpers' names. Placed after the test points' names, which
+    have less choice, and off the spots held for the test points' references."""
     miss = []
-    for ref, s in (("SW2", "RESET"), ("JP2", "T_MAX 430 ms"), ("JP1", "SERVICE")):
+    for ref in refs:
+        s = PART_NAMES[ref]
         if ref in S.core and S.around(s, S.core[ref], ref, "name", own=ref, need_owner=False) is None:
             miss.append(f"{s} at {ref}")
     return miss
@@ -552,10 +565,23 @@ def test_points(S, board, parts):
         else:
             side_of[ref] = "below" if ny > cy else "above"
         S.log.setdefault("test_points", {})[ref] = {"name": name, "name_to_pad_mm": round(d_own, 3), "side": side_of[ref]}
-    # the references, once every halo is known: beside the name, away from the pad if that is free
+    S.tp_name_box, S.tp_side = name_box, side_of
+    return miss
+
+
+def test_point_refs(S, board, parts, hold=False):
+    """The test points' references (TPnn), once every halo is known and the parts' own references stand: beside the
+    name, away from the pad if that is free. A test point is found by its name, so its reference gives way to a
+    part's reference and is left off where no spot reads as this pad's. With `hold`, nothing is placed: the spot
+    each reference would take is held, so that the names and block titles placed next keep off it."""
+    miss = []
+    refs = sorted((r for r in parts if r.startswith("TP")), key=lambda r: int(r[2:]))
+    pad, name_box, side_of = S.tp_pad, S.tp_name_box, S.tp_side
+    if not hold:
+        S.held = []
     for ref in refs:
         fp = board.FindFootprintByReference(ref)
-        own = (("halo", ref),)
+        own = (("halo", ref), ("held", "*"))
 
         def mine(bx, _ref=ref):         # nearer to its own pad than to any other test point's
             g = box(*bx)
@@ -565,31 +591,57 @@ def test_points(S, board, parts):
         r_box = None
         if ref in name_box:
             r_box = S.around(ref, name_box[ref], ref, "test point reference", obj=fp.Reference(), need_owner=False,
-                             gaps=(0.25, 0.4, 0.6), ignore=own, prefer={side_of[ref]: 3.0}, angles=(0,), accept=mine)
+                             gaps=(0.25, 0.4, 0.6), ignore=own, prefer={side_of[ref]: 3.0}, angles=(0,), accept=mine,
+                             dry=hold)
             both = (min(S.core[ref][0], name_box[ref][0]), min(S.core[ref][1], name_box[ref][1]),
                     max(S.core[ref][2], name_box[ref][2]), max(S.core[ref][3], name_box[ref][3]))
         else:
             both = S.core[ref]
         if r_box is None:
             r_box = S.around(ref, both, ref, "test point reference", obj=fp.Reference(), need_owner=False, ignore=own,
-                             gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3), accept=mine)
+                             gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3), accept=mine, dry=hold)
+        if hold:
+            if r_box is not None:
+                S.held.append((box(*r_box), ref))
+            continue
         if r_box is None and ref in name_box:
             # no spot that reads as this pad's: the name alone is printed, which is what a person probes by
             fp.Reference().SetVisible(False)
+            S.log.setdefault("test_point_references_not_printed", []).append(ref)
             S.log["notes"].append(f"{ref}: no free spot for its reference beside its own pad; its name is printed alone")
         elif r_box is None:
             miss.append(f"{ref} reference")
     return miss
 
 
+REF_NEAR = (0.15, 0.4, 0.7, 1.0)      # a reference's box stands within 1.0 mm of its own part ...
+REF_FAR = (1.4, 1.8)                  # ... or, where it is still nearer to its own part than to any other, within 1.8 mm
+REF_SLACK = 0.25                      # in a tight spot a neighbor may be this much nearer than the reference's own part
+REF_CLOSE = (0.15, 0.4, 0.7)          # last: right beside its own part (0.7 mm at most), however near a neighbor is
+REF_TIERS = [                         # tried in this order; the first that has a free spot wins
+    dict(sizes=[(1.0, 0.15)], gaps=REF_NEAR),
+    dict(sizes=[(0.8, 0.15)], gaps=REF_NEAR),
+    dict(sizes=[(1.0, 0.15), (0.8, 0.15)], gaps=REF_FAR),
+    dict(sizes=[(1.0, 0.15), (0.8, 0.15)], gaps=REF_NEAR, owner_slack=REF_SLACK, tight=True),
+    dict(sizes=[(1.0, 0.15), (0.8, 0.15)], gaps=REF_NEAR, in_halo=True),
+    dict(sizes=[(0.8, 0.15)], gaps=REF_NEAR, owner_slack=REF_SLACK, in_halo=True, tight=True),
+    dict(sizes=[(1.0, 0.15), (0.8, 0.15)], gaps=REF_CLOSE, any_owner=True),
+]
+
+
 def references(S, board, skip, first=()):
-    """Each part's reference beside its part, the most crowded parts first; `first` names references that choose
-    before all others (those an earlier pass found no spot for)."""
+    """Each part's reference beside its own part, the most crowded parts first; `first` names references that choose
+    before all others (those an earlier pass found no spot for). A reference is never printed nearer to another part
+    than to its own (REF_SLACK apart, within 1.0 mm): one that finds no such spot is returned, not moved away."""
     fps = [fp for fp in board.GetFootprints() if fp.GetReference() not in skip]
 
     def crowd(fp):
         c = box(*S.core[fp.GetReference()]) if fp.GetReference() in S.core else None
         return -len(S.core_tree.query(c.buffer(3.0), predicate="intersects")) if c is not None else 0
+
+    def clear(b_):      # inside a test point's circle, but still farther from that pad than the test point's own name
+        g = box(*b_)
+        return all(g.distance(S.tp_pad[r]) >= S.tp_name_d.get(r, TP_RING) + 0.15 for r in S.tp_pad)
 
     miss = []
     for fp in sorted(fps, key=lambda f: (f.GetReference() not in first, crowd(f), f.GetReference())):
@@ -600,21 +652,26 @@ def references(S, board, skip, first=()):
         if txt.GetLayer() != pcbnew.F_SilkS:
             continue
         core = S.core[ref]
-        bx = S.around(ref, core, ref, "reference", own=ref, obj=txt)
-        if bx is None:      # nothing nearer to this part than to a neighbor: take the nearest free spot
-            bx = S.around(ref, core, ref, "reference", own=ref, obj=txt, need_owner=False,
-                          gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8, 3.5, 4.5, 5.5))
+        bx = None
+        # in each tier, first a spot that leaves the test points' references theirs, then one that takes such a spot
+        for tier, take in ((t, k) for t in REF_TIERS for k in (False, True)):
+            ignore = ((("held", "*"),) if take else ()) + ((("halo", "*"),) if tier.get("in_halo") else ())
+            kw = dict(sizes=tier["sizes"], gaps=tier["gaps"], owner_slack=tier.get("owner_slack", 0.0),
+                      need_owner=not tier.get("any_owner"), ignore=ignore)
+            if tier.get("in_halo"):
+                kw.update(accept=clear)
+            bx = S.around(ref, core, ref, "reference", own=ref, obj=txt, **kw)
             if bx is not None:
-                S.log["notes"].append(f"{ref}: its reference is as near to a neighbor as to its own part")
-        if bx is None:      # last resort: inside a test point's circle, but still farther from that pad than its name
-            def clear(b_, _S=S):
-                g = box(*b_)
-                return all(g.distance(_S.tp_pad[r]) >= _S.tp_name_d.get(r, TP_RING) + 0.15 for r in _S.tp_pad)
-            bx = S.around(ref, core, ref, "reference", own=ref, obj=txt, need_owner=False, ignore=(("halo", "*"),),
-                          accept=clear, gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8, 3.5))
-            if bx is not None:
-                S.log["notes"].append(f"{ref}: its reference stands inside a test point's circle, farther from that "
-                                      f"pad than the test point's own name")
+                if tier.get("in_halo"):
+                    S.log["notes"].append(f"{ref}: its reference stands inside a test point's circle, farther from "
+                                          f"that pad than the test point's own name")
+                if tier.get("any_owner"):
+                    S.log["notes"].append(f"{ref}: its reference is right beside its own part (0.7 mm at most) and "
+                                          f"nearer still to a neighbor")
+                if tier.get("tight"):
+                    S.log["notes"].append(f"{ref}: its reference is within {REF_SLACK} mm of as near to a neighbor as "
+                                          f"to its own part")
+                break
         if bx is None:
             miss.append(ref)
     return miss
@@ -686,14 +743,15 @@ def apply(board, say):
     tp_halos(S, board, parts)
     miss = connector_labels(S, board, parts)
     miss += test_points(S, board, parts)
-    miss += part_names(S)
+    test_point_refs(S, board, parts, hold=True)
+    miss += part_names(S, ("SW2", "JP2", "JP1"))
     dropped = block_labels(S, board, keep)
     S.reserved = []
     done = {r for r in parts if r.startswith("TP")}
-    # a reference that finds no spot gets first choice in the next pass (at most four passes)
+    # a reference that finds no spot gets first choice in the next pass (at most eight passes)
     snap = (list(S.placed), list(S.log["texts"]), list(S.log["notes"]))
     first, missed = [], []
-    for _ in range(4):
+    for _ in range(8):
         S.placed, S.log["texts"], S.log["notes"] = list(snap[0]), list(snap[1]), list(snap[2])
         missed = references(S, board, done, first)
         if not missed:
@@ -701,7 +759,12 @@ def apply(board, say):
         first = missed + [r for r in first if r not in missed]
     if first:
         S.log["notes"].append(f"references placed before the others, for want of a spot otherwise: {', '.join(first)}")
-    miss += [f"{r} reference" for r in missed]
+    # a reference with no spot beside its own part is left off the board rather than printed beside another part
+    for r in missed:
+        board.FindFootprintByReference(r).Reference().SetVisible(False)
+        S.log["notes"].append(f"{r}: no free spot beside its own part; its reference is not printed")
+    S.log["references_not_printed"] = list(missed)
+    miss += test_point_refs(S, board, parts)
     sizes = {}
     for t in S.log["texts"]:
         sizes[t["height"]] = sizes.get(t["height"], 0) + 1

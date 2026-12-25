@@ -1,6 +1,6 @@
 # Round 4: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-25 13:10 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-25 13:27 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -8,11 +8,11 @@ the BOM and the placement file.
 
 | File | sha256 |
 |---|---|
-| [`scan-controller-gerbers.zip`](scan-controller-gerbers.zip) | `266708d43e0962566997a495b0d304628170b3250499bb124ab34e285e7c8f99` |
+| [`scan-controller-gerbers.zip`](scan-controller-gerbers.zip) | `3f1ca6e29475cb2640ab4d5050f9b1b9109d71b8c3d99c540b40395ec3dfa8ba` |
 | [`jlc/scan-controller-bom.csv`](jlc/scan-controller-bom.csv) | `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a` |
 | [`jlc/scan-controller-cpl.csv`](jlc/scan-controller-cpl.csv) | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` |
 
-The board they were made from: `scan-controller.kicad_pcb`, sha256 `87efe0deb8c6cca005120341f1153c22b18ea99ce5d3ad2bf66d50b0d3216c13`. Every file's sha256 is in
+The board they were made from: `scan-controller.kicad_pcb`, sha256 `dee7a5f9a176583c0e1ac6eb92aaf6667ee68f991c89c63c9f4d77a073a79bef`. Every file's sha256 is in
 [`SHA256SUMS`](SHA256SUMS) (`sha256sum -c SHA256SUMS` in this folder). The zip's hash changes with every export,
 because KiCad writes the time into each Gerber's header; the BOM and the placement file do not change.
 
@@ -25,7 +25,7 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 | PCB thickness | 1.6 mm | board file |
 | Surface finish | **ENIG** | round log No. 10: fine-pitch parts (0.5 mm) should not sit on HASL |
 | Copper weight | 1 oz outer, 0.5 oz inner | as rev A; nothing on the board is impedance-controlled, so no stackup has to be specified (the models assume JLC04161H-7628) |
-| Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; 284 of the 354 are within 0.35 mm of a pad opening (`checks/TABLE.md`), which rules out "Plugged" |
+| Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; most stand within 0.35 mm of a pad opening, which rules out "Plugged" (the count is in `checks/TABLE.md`) |
 | Smallest hole / track | 0.3 mm / 0.2 mm | measured from the board file (354 vias: 350 of 0.3 mm, 4 of 0.4 mm) |
 | Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads |
 
