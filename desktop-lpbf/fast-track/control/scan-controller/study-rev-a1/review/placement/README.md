@@ -143,7 +143,7 @@ it, and not counted here. "How checked" names the second way where there is one.
 
 | # | Rating | Where | What goes wrong | How checked | How sure | Smallest fix |
 |---|---|---|---|---|---|---|
-| 1 | **should** | C4, C5 at (22.6, 24.3) and (26.85, 28.55); L1.2 at (162.15, 37.84). `ROUNDS.md` No. 1 (found first by the layout review and `ROUNDS.md`) | 98 mm output loop: 49 mV of ripple at L1 (3 mV ideal), spikes on the 5 V trunk. Still regulates and is stable | Measured (gate, `passives.py`, `ds_check.py`); simulated three ways (`sim_buck.py` 49 mV, ngspice 55 mV, hand 35 + 45 mV); root cause replayed in the placer | High on the cause and placement; medium on the ripple size (the spikes are not sized) | The four-part move above, then reroute locally |
+| 1 | **should** | C4, C5 at (22.6, 24.3) and (26.85, 28.55); L1.2 at (162.15, 37.84). `ROUNDS.md` No. 1 (found first by the layout review and `ROUNDS.md`) | 98 mm output loop: 49 mV of ripple at L1 (3 mV ideal), spikes on the 5 V trunk. Still regulates and is stable | Measured (gate, `passives.py`, `ds_check.py`); simulated three ways (`sim_buck.py` 49 mV, ngspice 55 mV, hand 35 + 45 mV); root cause replayed in the placer | High on the cause and placement; medium on the ripple size (the spikes are not sized) | The four-part move above. Routed on round 2b and round 2 with no new DRC item; 7 mV (4.3 mV in the layout review's model) as routed: [`out/fix_no1/round2b_no1/`](out/fix_no1/round2b_no1/) |
 | 2 | later | `BUCK_FB`: C8 at (164.15, 29.5), 22 mm of copper from U1.5 | The FB node is 26 mm long, 1.6 pF to the plane, and runs under L1 on layer 3 (layer 2's ground between them). Worst case: switching-frequency jitter | Measured; lengths and vias again with pcbnew alone (26.1 mm, 3 vias) | High on the geometry; low that it matters | Move C8 beside U1 in the same re-placement |
 | 3 | later | R64 (`PERMIT`), R65 (`P2_OK`), the 1k read-back resistors, at the Pico's end | The safety lines themselves run 105 and 71 mm to them. They are driven lines: the worst coupling onto `PERMIT` in `sim/si/crosstalk.py` is 29 mV against 0.8 V | Measured; pcbnew track totals (116 and 85 mm with branches) | High | Put each resistor at its source (U56.4, U51.5) |
 | 4 | later | C37, C38 (U23's bypass capacitors), 24 and 20 mm of copper from U23.1 and U23.16 | U23.1 is the worst supply pin on the board: 1.55 Ω at 30 MHz, 112 mV dips when the gate logic switches. CA-IS3741 VDD1 runs from 2.5 V, so no failure. The cause (capacitors at an enable pin) was found by the best-practices review; the size of the effect is new | Measured; simulated as routed (`sim/`) | High | Move C37 to U23.1 |
@@ -263,6 +263,12 @@ review's ratings, so the gate fails only on what the review would fail. Then giv
 `--baseline` takes an earlier `--json` report (made the same way, routed or `--unrouted`). It raises to should any
 check that fails and is more than `--ratchet` times (default 2) worse than there, or a new miss over that, or a rule
 skipped because a part it names is no longer fitted.
+
+Run on the layout review's round 3 (`round3-layout/round3.kicad_pcb`, 25 parts added for a second gate channel) with
+this board's rules and round 2's baseline, the gate refuses it until rules exist for its 21 new resistors, capacitors
+and diodes (`coverage:` checks). The generic rules already find its four new logic ICs decoupled within their limits
+(U58 and U61 at 5.2 mm of copper from a capacitor), and no check that round 2 has changes
+([`out/gate_round3.json`](out/gate_round3.json)). `ROUNDS.md` No. 3 drops round 3 as drawn, so no rules were written.
 
 ## Checked a second way
 
