@@ -274,15 +274,15 @@
     "recommended_mm": null,
     "measured_mm": 0.65,
     "where": [
-     "pour GND_H on F.Cu",
+     "pour GND_L on F.Cu",
      [
-      12.61,
+      103.93,
       75.55
      ]
     ],
     "meets_limit": true,
     "meets_recommended": null,
-    "note": "outline taken as the rectangle 0.0, 0.0 to 166.0, 100.0"
+    "note": "outline from the board's Edge.Cuts shapes (6 pieces, arcs included), measured to the middle of the 0.1 mm outline stroke"
    },
    "mask_bridge": {
     "jlc": "Solder mask bridge, 1 oz, green: min pad spacing 0.10 mm",
@@ -593,15 +593,15 @@
     "recommended_mm": null,
     "measured_mm": 0.65,
     "where": [
-     "via BUCK_FB",
+     "pour GND_L on F.Cu",
      [
-      165.05,
-      30.27
+      103.93,
+      75.55
      ]
     ],
     "meets_limit": true,
     "meets_recommended": null,
-    "note": "outline taken as the rectangle 0.0, 0.0 to 166.0, 100.0"
+    "note": "outline from the board's Edge.Cuts shapes (6 pieces, arcs included), measured to the middle of the 0.1 mm outline stroke"
    },
    "mask_bridge": {
     "jlc": "Solder mask bridge, 1 oz, green: min pad spacing 0.10 mm",
@@ -912,15 +912,15 @@
     "recommended_mm": null,
     "measured_mm": 0.65,
     "where": [
-     "via BUCK_FB",
+     "pour GND_L on F.Cu",
      [
-      165.05,
-      30.27
+      103.93,
+      75.55
      ]
     ],
     "meets_limit": true,
     "meets_recommended": null,
-    "note": "outline taken as the rectangle 0.0, 0.0 to 166.0, 100.0"
+    "note": "outline from the board's Edge.Cuts shapes (6 pieces, arcs included), measured to the middle of the 0.1 mm outline stroke"
    },
    "mask_bridge": {
     "jlc": "Solder mask bridge, 1 oz, green: min pad spacing 0.10 mm",

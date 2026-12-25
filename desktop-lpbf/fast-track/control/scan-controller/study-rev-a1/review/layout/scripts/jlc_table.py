@@ -64,6 +64,33 @@ def pad_shape(p):
     return box(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
 
 
+def outline(B):
+    """The board outline as lines: Edge.Cuts segments, and arcs through their three points (shape 2 in the dump)."""
+    from shapely.geometry import MultiLineString
+    lines = []
+    for x in B["drawings"]:
+        if x.get("layer") != "Edge.Cuts":
+            continue
+        if x.get("shape") == 2 and "mid" in x:
+            (ax, ay), (bx, by), (cx, cy) = x["start"], x["mid"], x["end"]
+            dd = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by))
+            ux = ((ax * ax + ay * ay) * (by - cy) + (bx * bx + by * by) * (cy - ay) + (cx * cx + cy * cy) * (ay - by)) / dd
+            uy = ((ax * ax + ay * ay) * (cx - bx) + (bx * bx + by * by) * (ax - cx) + (cx * cx + cy * cy) * (bx - ax)) / dd
+            r = math.hypot(ax - ux, ay - uy)
+            a0, a1, a2 = (math.atan2(py - uy, px - ux) for px, py in ((ax, ay), (bx, by), (cx, cy)))
+            # go from a0 to a2 the way that passes a1
+            def sweep(direction):
+                d1 = (a1 - a0) * direction % (2 * math.pi)
+                d2 = (a2 - a0) * direction % (2 * math.pi)
+                return d2 if d1 <= d2 else None
+            span, direction = (sweep(1), 1) if sweep(1) is not None else (sweep(-1), -1)
+            pts = [(ux + r * math.cos(a0 + direction * span * i / 96), uy + r * math.sin(a0 + direction * span * i / 96)) for i in range(97)]
+            lines.append(pts)
+        elif "start" in x and "end" in x:
+            lines.append([x["start"], x["end"]])
+    return MultiLineString(lines)
+
+
 def closest(items_a, items_b, reach, ok):
     """Smallest distance between a shape of items_a and one of items_b, over the pairs ok(a, b) lets through."""
     if not items_a or not items_b:
@@ -212,18 +239,15 @@ def measure(path):
     put("via_diameter_minus_hole", d, f"{len(vias)} vias; sizes {sorted({(v['dia'], v['drill']) for v in vias})}")
     put("via_hole", min(v["drill"] for v in vias), f"smallest of {len(vias)}")
 
-    x0, y0, x1, y1 = 0.0, 0.0, 166.0, 100.0
-    eb = B.get("edge_bbox")
-    if isinstance(eb, list) and len(eb) == 4:
-        x0, y0, x1, y1 = [round(c + s, 3) for c, s in zip(eb, (0.05, 0.05, -0.05, -0.05))]
-    edge = Polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)]).exterior
+    edge = outline(B)
     best = None
     everything = [t for L in COPPER for t in tracks[L]] + vias + smd + pth + [f for L in COPPER for f in fills[L]]
     for it in everything:
         dd = it["g"].distance(edge)
         if best is None or dd < best[0]:
             best = (dd, it)
-    put("copper_to_edge", best[0], [best[1]["what"], best[1]["at"]], f"outline taken as the rectangle {x0}, {y0} to {x1}, {y1}")
+    put("copper_to_edge", best[0], [best[1]["what"], best[1]["at"]],
+        f"outline from the board's Edge.Cuts shapes ({len(edge.geoms)} pieces, arcs included), measured to the middle of the 0.1 mm outline stroke")
 
     best = None
     for side in ("F", "B"):

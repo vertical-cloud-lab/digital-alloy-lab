@@ -7,6 +7,8 @@
   },
   "under_60_degrees": 4,
   "segments_on_top_of_another": 0,
+  "branches_under_89_degrees": 0,
+  "branches_per_layer": {},
   "corners": [
    {
     "layer": "F.Cu",
@@ -65,7 +67,8 @@
     "width_mm": 0.8
    }
   ],
-  "overlaps": []
+  "overlaps": [],
+  "branches": []
  },
  "round 2": {
   "sharp_corners": 67,
@@ -76,6 +79,10 @@
   },
   "under_60_degrees": 60,
   "segments_on_top_of_another": 16,
+  "branches_under_89_degrees": 1,
+  "branches_per_layer": {
+   "In2.Cu": 1
+  },
   "corners": [
    {
     "layer": "B.Cu",
@@ -1241,6 +1248,22 @@
     ],
     "width_mm": 0.25
    }
+  ],
+  "branches": [
+   {
+    "layer": "In2.Cu",
+    "net": "+5V",
+    "at": [
+     157.222,
+     30.295
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     5.046,
+     0.322
+    ],
+    "width_mm": 0.4
+   }
   ]
  },
  "round 2b": {
@@ -1252,6 +1275,10 @@
   },
   "under_60_degrees": 65,
   "segments_on_top_of_another": 17,
+  "branches_under_89_degrees": 1,
+  "branches_per_layer": {
+   "In2.Cu": 1
+  },
   "corners": [
    {
     "layer": "B.Cu",
@@ -2501,6 +2528,22 @@
     ],
     "width_mm": 0.25
    }
+  ],
+  "branches": [
+   {
+    "layer": "In2.Cu",
+    "net": "+5V",
+    "at": [
+     157.222,
+     30.295
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     5.046,
+     0.322
+    ],
+    "width_mm": 0.4
+   }
   ]
  },
  "round 2b built with --soft-corners (trial, not committed)": {
@@ -2512,6 +2555,10 @@
   },
   "under_60_degrees": 59,
   "segments_on_top_of_another": 17,
+  "branches_under_89_degrees": 1,
+  "branches_per_layer": {
+   "In2.Cu": 1
+  },
   "corners": [
    {
     "layer": "B.Cu",
@@ -3676,6 +3723,22 @@
      0.821
     ],
     "width_mm": 0.25
+   }
+  ],
+  "branches": [
+   {
+    "layer": "In2.Cu",
+    "net": "+5V",
+    "at": [
+     157.222,
+     30.295
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     5.046,
+     0.322
+    ],
+    "width_mm": 0.4
    }
   ]
  }
