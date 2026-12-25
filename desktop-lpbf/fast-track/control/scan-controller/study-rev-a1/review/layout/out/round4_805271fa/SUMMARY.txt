@@ -46,7 +46,7 @@ mounting pads: 1.0 mm to the pour on the outer layers and 0.5 mm on the inner on
 part numbers in round4/design.py against the released BOM: 190 fitted parts, the same 190; every one carries a
     number; different from the released BOM: U50 (C2859595), U20 and U21 (C92651), Q2 (BSS138, C82045), R8 and R9
     (4.7k, C23162, R36's line). C79 is new and not fitted.
-not run on it: the repo's order gate and export (round 4 had no order files yet), the thermal model, JLCDFM.
+not run on it: the thermal model, JLCDFM.
 return paths (scripts/layout_review.py on the fresh Gerbers): the same 280 openings in the ground plane as the candidate;
     track off its reference 186.8 of 1569.0 mm on F.Cu (candidate 186.1 of 1563.5), In2.Cu and B.Cu unchanged
 pad-to-pour joins (scripts/thermal_relief.py): spokes on every pad that meets a pour (169 on F.Cu, one more than the
@@ -55,3 +55,8 @@ the repo's signal models (scripts/crosstalk_rerun.sh, 11:55 UTC), round 4 agains
     pairs, none new and none gone, no pair's figure changed; worst ETH_RST -> IN4 at 46.7 % of its limit on both;
     XY_SYNC's only pair (with XY_CLK, 40.1 mm on In2.Cu) is unchanged by its reroute at MH4; RS-422 legs and skews
     identical (largest 84.2 ps); worst overshoot 1.132 V on both; barrier values differing: 0
+round 4's own export and order gate, dry run in a scratch copy at 11:59 UTC (order_dry_run/README.md):
+    as pushed: refused (cpl_landing 46: no footprint fit yet; paste 2: no override for the two bare test pads)
+    with the fit run on its board and patch 02's override entry: passed; 85 BOM rows (5 changed, 1 added against the
+    released BOM), 6 placement rows differ (C4, C5, C10, D3, Q2, U50); 186 of 190 rows land by the gate's own data,
+    and Q2, U20, U21, U50 are "unverified" because round4/jlc_bodies.json has no record for the new numbers

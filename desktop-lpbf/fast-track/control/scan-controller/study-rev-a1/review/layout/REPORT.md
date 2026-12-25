@@ -69,17 +69,20 @@ at L1). The candidate exists since 11:05 UTC, passes this review's board checks 
 the part changes made and the silkscreen still to do. I ran this review's check chain on it at 11:52 UTC: KiCad
 DRC with parity against its own schematic 0 errors, the netlist rebuilt from its Gerbers 0 shorts and 0 opens,
 JLC's limits clean, the repo's signal models as the candidate's, and finding 11 (the mounting pads) fixed
-(section 11). It has no order files yet, and it needs
-the same checks again once the silkscreen is in: `scripts/check_board.sh` runs them on any board.
+(section 11). It has no order files yet. A dry run of its own export in a scratch copy at 11:59 UTC shows what
+they need: its gate refuses until the footprint fit is run on its board and the override for the two bare test
+pads is added, and then passes, with the four parts whose numbers changed left "unverified" for want of body
+records. It needs the same checks again once the silkscreen is in: `scripts/check_board.sh` runs them on any
+board.
 
-The boards that exist, side by side (11:58 UTC):
+The boards that exist, side by side (12:01 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
-| Round 4 ([`../../round4/`](../../round4/), pushed at 11:48 UTC from the candidate; silkscreen still to do) | None yet | The same, and finding 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13; 7 until the silkscreen is done | The silkscreen; `scripts/check_board.sh` again; order files through its gate; JLCDFM |
+| Round 4 ([`../../round4/`](../../round4/), pushed at 11:48 UTC from the candidate; silkscreen still to do) | None yet | The same, and finding 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13; 7 until the silkscreen is done | The silkscreen; for its order files, the footprint fit on its board, the override for the two bare test pads and body records for the three new part numbers (section 11); `scripts/check_board.sh` again; JLCDFM |
 
 Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
@@ -391,17 +394,28 @@ clearances as well. What this review can say about these, all verified as stated
   | Mounting pads (finding 11) | **Fixed.** 1.0 mm to the pour on the outer layers and 0.5 mm on the inner ones at all four holes (0.30 mm before). Nothing of another net lies under a 7 mm washer at any hole; XY_SYNC did at MH4 |
   | Differences from the candidate | C79 added (not fitted) with four GATE_OUT track pieces, one GND_L piece and one GND_L via; XY_SYNC rerouted at MH4 (69 mm taken out and put back); the pours re-cut around the mounting pads; the values of Q2, R8, R9, U20 and U21; a part number field on 123 footprints. No pad moved |
 
-  Not run on it: the repo's order gate and export (it had no order files yet), the thermal model, JLCDFM. Still
-  in it from this review's list: findings 5, 6, 12 and 13, and 7 until the silkscreen is done.
-- **Round 4's part numbers.** Finding 14's first half does not reach round 4: its copy of `design.py` carries a
-  number for every fitted part (its own `PICKS`), and `export.py` takes a part's own number before it looks at the
-  stored table. Read from the two files, not run. Against the released BOM its 190 fitted parts are the same 190,
-  and six differ: U50 (C2859595), U20 and U21 (C92651), Q2 (BSS138, C82045, marked a placeholder), R8 and R9
-  (4.7 kΩ, C23162, which is R36's line). So five BOM lines should change and one be added: U50's, the
-  optocouplers', Q1's (Q2 leaves it for a line of its own), the 100 kΩ line and the 4.7 kΩ line. The second half
-  still holds: the placement rows come from a stored footprint fit, so `jlc_footprint_check.py` has to be run on
-  round 4's board, with a library record for each new number and its body in `jlc_bodies.json`. Stock for the
-  new numbers at 09:26 UTC is in the two bullets on them below; `round4/` has no stock check of its own yet.
+  Not run on it: the thermal model, JLCDFM. Still in it from this review's list: findings 5, 6, 12 and 13, and 7
+  until the silkscreen is done.
+- **Round 4's order files: a dry run of its own export, 11:59 UTC**
+  ([`out/round4_805271fa/order_dry_run/`](out/round4_805271fa/order_dry_run/README.md); a scratch copy, nothing in
+  `round4/` changed). As pushed, its gate refuses: `cpl_landing` 46, because there is no footprint fit for this
+  board yet, and `paste` 2, because its `order-overrides.json` is rev A's and has no entry for the Pico's two bare
+  test pads. With the fit run on its board and patch 02's entry added, the gate passes. So round 4 needs those two
+  things before its export writes order files. What the passing run shows:
+  - The BOM has 85 rows for the same 190 parts. Against the released BOM five rows change and one is added:
+    U50's (C2859595), the optocouplers' (C92651), Q1's (Q2 gets a row of its own: BSS138, C82045, marked a
+    placeholder in the source), and R8 and R9 move from the 100 kΩ row to R36's 4.7 kΩ row (C23162).
+  - Finding 14's first half does not reach round 4: its `design.py` carries a number for every fitted part, and
+    `export.py` takes a part's own number before it looks at the stored table. The second half does, as above.
+  - Six placement rows differ from the released file: C4, C5, C10 and D3 (the candidate's move), Q2 by 0.08 mm and
+    U50 by 0.04 mm. This review's check of that file against the paste Gerber: 138 two-pad parts, none off.
+  - **The gate cannot check the four parts whose numbers changed.** It lists Q2, U20, U21 and U50 as
+    "unverified" and checks their bodies by courtyard only, because `round4/jlc_bodies.json` is rev A's and has no
+    record for C82045, C92651 or C2859595. The footprint fit, which reads JLC's library records, places all four:
+    U50 cleanly, and Q2, U20 and U21 with a residual of 0.28, 0.22 and 0.22 mm, because JLC draws those land
+    patterns with another lead span than the board's footprints (the two bullets on those parts below). Adding
+    the three records, as patch 01 does for C2859595 in `kicad/`, lets the gate check them itself.
+  - Stock for the new numbers at 09:26 UTC is in the two bullets below; `round4/` has no stock check of its own.
 - **The 0.30 mm gap between CHASSIS and GND_H at MH2** (the log asks for it to be checked). It is the pours' own
   clearance: the same 0.30 mm on all four layers, and the same at MH1, MH3 and MH4 against logic ground
   (`out/mounting_holes_round2.json`). With the head's ground bled to chassis through 1 MΩ, almost no voltage stands
