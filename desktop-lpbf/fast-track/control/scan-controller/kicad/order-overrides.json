@@ -1,0 +1,12 @@
+{
+  "note": "Overrides for export.py's order gate (issue 551). Each one names a check, says why it may fail for this order, and pins max_count, so a new instance of the same problem still stops the export. export.py saves every override it used next to the order files, in out/jlc/ORDER-CHECKS.md and out/jlc/order-checks.json.",
+  "overrides": [
+    {
+      "check": "via_in_smd_pad",
+      "reason": "JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. 291 = 290 vias with their hole in an SMD pad plus the GND via whose hole is 0.036 mm from D5's pad 1. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.",
+      "by": "Sterling (issue 551)",
+      "date": "2026-12-24",
+      "max_count": 291
+    }
+  ]
+}
