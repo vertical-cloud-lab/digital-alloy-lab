@@ -18,7 +18,7 @@ rest. Here "the board could fail" includes "the machine cannot work with the boa
 
 ## The answer
 
-Written 12:55 UTC on 2026-12-25 and brought up to date at 13:16 UTC, after the seven items, a second check of every finding I could test, and a re-run
+Written 12:55 UTC on 2026-12-25 and brought up to date at 13:16 and 14:09 UTC, after the seven items, a second check of every finding I could test, and a re-run
 of the fixes that PR 556 pushed while the review ran.
 
 **It fails safely. As the branches stood this morning it could not work, and nothing that stops it is on the
@@ -37,7 +37,8 @@ board.**
   (S5), a layer the controller cut short would have been logged as finished (S11), the committed scan programs
   are refused after the purge (S12), and the program cannot purge without a sensor that was deferred (S8).
 - **Today.** Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's side of S1 to S5, S11, S12 and B1,
-  and at 13:02 it tested hold, resume and take-up on a join of the two supervisors (S13).
+  and at 13:02 it tested hold, resume and take-up on a join of the two supervisors (S13). At 13:25 it took up
+  four of my notes on its fixes, and at 13:54 it added a count of failed status frames (the first half of F23).
   I re-ran each fix with the script that had found the problem ([the section on those fixes](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)).
   What is left is hardware, wiring, purchases and documents: the table below, and [item 7](7-changes.md) by file
   and thread.
@@ -52,7 +53,7 @@ board.**
   (its circuit source compared with rev A's at 13:57 UTC), and it closes the one power-up order in which the
   gate could pulse in front of an enabled laser. I did not review its layout or order files.
 
-| | Finding | Rating | Where the fix belongs | State at 13:16 UTC, Dec 25 |
+| | Finding | Rating | Where the fix belongs | State at 14:09 UTC, Dec 25 |
 |---|---|---|---|---|
 | S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`, and `6a848ab6` for a beat that is not the program's) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
 | S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix). The count is in since `578a8650` (13:54 UTC); the filter is open |
@@ -70,6 +71,8 @@ board.**
 | B1 | A bed's gate-on limit above the board's own timer | should-fix | PR 556; bring-up | done (`2fd579e2`), re-run. **Open:** measure each board and write its time |
 | B2 | The status bits that say a mirror is not where it was told to be are ignored | should-fix as a bench question | PR 556's bench list | **open**; shown a second way on the fixed firmware (`posack_ignored.py`): a whole list runs with the bit low |
 | B4 | The dwell timer has been tried with one long gate, not with a build's train of gates | should-fix as a bring-up step | PR 649 | **open** |
+| F21 | A call that keeps the supervisor's loop for more than about 2.4 s clears the board's latch | should-fix once a camera is fitted | PR 556, PR 510 | new with S1's fix. The rule is written on PR 556 (`6a848ab6`). **Open:** time the real calls on the Pi |
+| F23 | One bad status frame from the head ends a build | should-fix as a bench question | PR 556 firmware | new with S2's fix. The count of failed frames is done (`578a8650`), re-run. **Open:** the filter, tried here on a copy of the C core (`status_filter_trial.py`) |
 | B3 | A lost data pair is seen by nothing | later | none proposed | noted |
 
 S1 to S13 are written out under [The findings](#the-findings); B1 to B4 are in [item 3](3-beam-stopped.md).
