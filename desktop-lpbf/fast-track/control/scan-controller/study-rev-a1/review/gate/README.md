@@ -278,9 +278,12 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   - if U21's output opens once +5V_L is below 2.7 V, Q2 pulls IN+ low before the thresholds are reached: 0 of 1,800
     and 0 of 270, for every threshold pair.
 
-  The data sheet does not limit the difference between the two thresholds. I expect two inputs of one chip to match
-  far better than 0.1 V, but that is my expectation and not a number I can point to, and I tried no step between
-  0.1 and 0.4 V. It takes that mismatch and a laser-side supply event while armed, so the exposure is small; but a
+  Between those steps, with +5V_L falling at a 0.5 ms time constant (seven single runs, stored with the hand
+  formula beside each; they agree within 1 µs): at 100 mV apart, 1.4 µs with IN+ at 2.0 V and none with IN+ at
+  2.2 V; at 150 mV, 17-24 µs; at 200 mV, 36-47 µs, which is what `q2_margin.py` found for the same race; at 300 mV,
+  88 µs. So 0.1 V is the edge. The data sheet does not limit the difference between the two thresholds. I expect two
+  inputs of one chip to match far better than 0.1 V, but that is my expectation and not a number I can point to.
+  It takes that mismatch and a laser-side supply event while armed, so the exposure is small; but a
   build spends most of its non-firing time armed with no request, and the Q2 change does nothing for this state.
   On round 2 or round 4: run the bench check's two steps armed as well, on every board that will drive a laser,
   since the result depends on the individual U27. For the next layout (an idea, not simulated): a voltage detector

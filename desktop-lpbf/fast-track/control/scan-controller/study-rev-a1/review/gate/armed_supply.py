@@ -14,9 +14,12 @@ IN- = +5V_L + about 0.06 V, so the gate can come on only if the IN- threshold is
 0.1 V or more. In the grid that is the 2.0 / 2.4 V pair only.
 
     python3 armed_supply.py        -> out/armed_supply.json (about 3 min)
+    python3 armed_supply.py steps  -> only the threshold steps between 0.1 and 0.4 V, added to that file (seconds)
 """
 import json
+import math
 import os
+import sys
 from multiprocessing import Pool
 
 import opto_window
@@ -49,7 +52,30 @@ def one(job):                                                 # defined here so 
     return supply._one(job)
 
 
+def steps(tau=0.5 * supply.MS):
+    """+5V_L lost alone, armed, U21 conducting: IN- above IN+ in steps between the grid's 0.1 and 0.4 V, with the
+    hand formula beside each (gate on from IN- reading low to IN+ reading low, +12V_L at 12.2 V)."""
+    rows = []
+    for vihp, vihn in ((2.0, 2.1), (2.0, 2.15), (2.0, 2.2), (2.0, 2.3), (2.2, 2.3), (2.2, 2.35), (2.2, 2.4)):
+        kw = dict(vth2=1.5, von=4.2, voff=3.9, drop=1.7, r33="10k", vihp=vihp, vilp=vihp - 1.0, vihn=vihn,
+                  viln=vihn - 1.0)
+        r = supply.run([(0, 12.4), (1, 12.4)], 3 * supply.MS + 12 * tau, v5_kill_at=2 * supply.MS, v5_kill_tau=tau, **kw)
+        a, b = ((vihn - 1.0) * 201 - 12.2) / 200, (vihp - 1.0) / (230 / 240)
+        rows.append(dict(in_plus_threshold_V=vihp, in_minus_threshold_V=vihn, in_minus_above_in_plus_mV=round((vihn - vihp) * 1e3),
+                         gate_above_2V_us=r["gate_above_2V_us"], by_hand_us=round(tau * 1e6 * math.log(a / b), 1) if a > b else 0.0,
+                         state_changes_with_no_cause=r["state_changes_with_no_cause"]))
+    return rows
+
+
 def main():
+    key = "+5V_L lost alone, time constant 0.5 ms: threshold steps between 0.1 and 0.4 V (U21 conducts whatever its supply)"
+    path = os.path.join(HERE, "out", "armed_supply.json")
+    if sys.argv[1:] == ["steps"]:
+        out = json.load(open(path))
+        out[key] = steps()
+        json.dump(out, open(path, "w"), indent=1)
+        print(json.dumps(out[key], indent=1))
+        return
     W = supply.ramps()
     out = dict(about="Round 4's gate circuit (R33 10 kohm, Q2 threshold 0.85 or 1.5 V) armed with no request: U21's "
                      "LED lit, U20's dark. supply.py's waveforms and U27 ranges; 'drop' is the 78L05's dropout.")
@@ -78,8 +104,9 @@ def main():
                                                               r["gate_above_2V_us"])
             out["+5V_L lost alone: " + label] = s
             print("+5V_L lost alone:", label, json.dumps({k: v for k, v in s.items() if k != "worst"}), flush=True)
+    out[key] = steps()
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
-    json.dump(out, open(os.path.join(HERE, "out", "armed_supply.json"), "w"), indent=1)
+    json.dump(out, open(path, "w"), indent=1)
 
 
 if __name__ == "__main__":

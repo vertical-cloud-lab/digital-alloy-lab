@@ -339,5 +339,63 @@
   "highest_V": 0,
   "worst": [],
   "longest_us_by_time_constant": {}
- }
+ },
+ "+5V_L lost alone, time constant 0.5 ms: threshold steps between 0.1 and 0.4 V (U21 conducts whatever its supply)": [
+  {
+   "in_plus_threshold_V": 2.0,
+   "in_minus_threshold_V": 2.1,
+   "in_minus_above_in_plus_mV": 100,
+   "gate_above_2V_us": 1.4,
+   "by_hand_us": 0.5,
+   "state_changes_with_no_cause": 0
+  },
+  {
+   "in_plus_threshold_V": 2.0,
+   "in_minus_threshold_V": 2.15,
+   "in_minus_above_in_plus_mV": 150,
+   "gate_above_2V_us": 24.0,
+   "by_hand_us": 24.0,
+   "state_changes_with_no_cause": 0
+  },
+  {
+   "in_plus_threshold_V": 2.0,
+   "in_minus_threshold_V": 2.2,
+   "in_minus_above_in_plus_mV": 200,
+   "gate_above_2V_us": 46.5,
+   "by_hand_us": 46.4,
+   "state_changes_with_no_cause": 0
+  },
+  {
+   "in_plus_threshold_V": 2.0,
+   "in_minus_threshold_V": 2.3,
+   "in_minus_above_in_plus_mV": 300,
+   "gate_above_2V_us": 88.1,
+   "by_hand_us": 88.5,
+   "state_changes_with_no_cause": 0
+  },
+  {
+   "in_plus_threshold_V": 2.2,
+   "in_minus_threshold_V": 2.3,
+   "in_minus_above_in_plus_mV": 100,
+   "gate_above_2V_us": 0.0,
+   "by_hand_us": 0.0,
+   "state_changes_with_no_cause": 0
+  },
+  {
+   "in_plus_threshold_V": 2.2,
+   "in_minus_threshold_V": 2.35,
+   "in_minus_above_in_plus_mV": 150,
+   "gate_above_2V_us": 17.2,
+   "by_hand_us": 17.1,
+   "state_changes_with_no_cause": 0
+  },
+  {
+   "in_plus_threshold_V": 2.2,
+   "in_minus_threshold_V": 2.4,
+   "in_minus_above_in_plus_mV": 200,
+   "gate_above_2V_us": 36.4,
+   "by_hand_us": 36.1,
+   "state_changes_with_no_cause": 0
+  }
+ ]
 }
