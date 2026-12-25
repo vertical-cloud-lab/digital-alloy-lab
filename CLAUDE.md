@@ -344,6 +344,14 @@ and the password is then read by whatever runs next, for example as a shell comm
   persistent journal, ` watchdog.stop_on_reboot=0` in `cmdline.txt` and the `ramoops-pi5` line in `config.txt`
   (both kept as `*.bak-2026-12-23`), and `viewport-reboot-guard`. Undo steps are in
   `atomizer-viewport-cameras/viewer/README.md`.
+- Front, melt chamber and panel Pis, 2026-12-25 ([PR 258](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/258)):
+  the streams check that their YouTube broadcast is still live (`camhub/ytlive.py`, the public watch page)
+  and replace one that has ended. Front and melt chamber: `ytlive.py` added and `ytstream.py` replaced in
+  `/usr/local/lib/viewport-viewer/` (old copy kept as `ytstream.py.bak-2026-12-25`), and
+  `/usr/local/sbin/viewport-kiosk` updated. Panel Pi (`tag:rpi-5-3ray`): `~/picam-stream/device.py` patched with
+  `atomizer-viewport-cameras/panel-stream/device-live-check.patch` (original kept as `device.py.bak-2026-12-25`)
+  and `ytlive.py` next to it. Each stream may add `pacer-<camera>.json` next to its broadcast state. Undo steps
+  are in `atomizer-viewport-cameras/viewer/README.md`.
 
 ## Onshape: signing in through the browser (`ONSHAPE_USERNAME` / `ONSHAPE_PASSWORD`)
 

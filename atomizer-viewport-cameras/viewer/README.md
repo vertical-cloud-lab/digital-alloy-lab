@@ -354,6 +354,73 @@ To put the same protections on another Pi: copy `reboot-guard.sh` to
 `/usr/lib/systemd/system-shutdown/viewport-reboot-guard` (mode 755), and make the other three changes above.
 `~/picam-stream` (robot-arms' stream, without settings) is as it was.
 
+### All three Pis, 25 December: is the broadcast still live?
+
+On 23 December every live broadcast on the streaming channel ended, and the front and panel Pis went on sending
+video to theirs. Now each stream checks its broadcast's public page before going back to it and every 3 minutes,
+and replaces one that has ended ([camhub's README](../camhub/README.md#is-the-broadcast-still-live)). The panel Pi's
+`device.py` got the same change as a patch ([`../panel-stream/`](../panel-stream/README.md)).
+
+**What changed on each Pi, and how to undo it.** The files match this branch.
+
+| Pi | Change | Undo |
+|---|---|---|
+| Front | `ytlive.py` added and `ytstream.py` replaced in `/usr/local/lib/viewport-viewer/`. The old `ytstream.py`, from before `-shortest` (`4ec15fc`), is kept as `ytstream.py.bak-2026-12-25`. `/usr/local/sbin/viewport-kiosk` is this branch's `kiosk.sh` (it now installs `ytlive.py`). Only the stream worker was restarted, three times; the screen ran throughout | `cd /usr/local/lib/viewport-viewer && sudo cp ytstream.py.bak-2026-12-25 ytstream.py && sudo rm ytlive.py`, then restart the stream worker: `sudo pkill -f '^/usr/local/lib/viewport-viewer/venv/bin/python -u /usr/local/lib/viewport-viewer/ytstream.py'` (camhub starts it again 10 s later) |
+| Melt chamber | The same files. Its stream is still off (`lambda-url.off`), so nothing was restarted | The same, without the restart |
+| Panel | `~/picam-stream/device.py` patched (original kept as `device.py.bak-2026-12-25`) and `ytlive.py` next to it. `picam-stream@panel.service` restarted three times | `cd ~/picam-stream && cp device.py.bak-2026-12-25 device.py && rm ytlive.py`, then `sudo systemctl restart picam-stream@panel` |
+
+New files appear when they're needed: `pacer-<camera>.json` next to each stream's broadcast state (front and melt
+chamber: `/var/lib/private/viewport-viewer/`; panel: `~/picam-stream/pacer-panel.json`), after a refused request
+or a broadcast that ended, and `broadcast-<camera>.json.ended` when a broadcast is retired.
+
+**Restarting only the stream worker left two ffmpegs running on the front Pi.** Its worker dated from before
+`-shortest`, so when I stopped it at 07:45 UTC, its two ffmpegs went on running without their video, as on the melt
+chamber Pi on 23 December, and kept pushing to the same stream keys as the new worker's. CPU went from 45 % to
+65 %, and the streams fell to 0.7 and 0.9 fps out. I stopped the two at 08:08. From the next minute both streams
+sent 1.0 fps again at 43–44 % CPU. The workers started since then have `-shortest`, and stopping them left no
+ffmpeg behind.
+
+**Tested on the Pis** (25 December, 07:45 to 08:14 UTC). No live broadcast was ended except the test's own, and
+nothing was deleted.
+
+- **Front:** after each restart of the stream worker, both streams checked their saved broadcasts
+  (`YouTube: live, live since 2026-12-24T01:43:4x`), went back to them, and the watch found them live 60 s later.
+  The screen stayed at 29.7–30.0 fps. The two broadcasts from 23 December read as ended at 08:22:22 and 08:22:23 UTC.
+- **Panel:** the same after each service restart.
+- **Panel, with a second, test stream** titled `rePowder panel live-check test` (unlisted, faces blurred, 720p at
+  3 fps). It borrowed the camera through `device.py`'s pause file, so the panel's own stream sent its "camera in
+  use" card for those 8 minutes and its broadcast stayed live. The test title can't match any other stream's in the
+  Lambda's `end`.
+  1. Its saved broadcast was `UXyH7QXzEOk` (ended at 08:22:19 UTC on 23 December), "last frame sent 463 s ago",
+     as the panel Pi's was that afternoon. Two checks 30 s apart said it had ended, and it asked for a new
+     broadcast.
+  2. Restarted while that new broadcast was still waiting for video, it went back to it (`YouTube: waiting`), and
+     the broadcast went live 10 s after video started.
+  3. I ended that broadcast through the Lambda's `end`, under the test title, while video still reached it. The
+     watch found it ended, confirmed it 30 s later, and a new broadcast replaced it, live on YouTube 73 s after the
+     first one ended.
+  4. I stopped the test stream and ended its second broadcast the same way. Both test broadcasts read as ended,
+     and the panel's stream took its camera back. The Lambda also made a playlist,
+     `rePowder panel live-check test Livestreams Playlist`, for the two.
+  5. Started at 1 fps, the test stream's camera gave no frames within `device.py`'s 5 s wait, so the test ran at the
+     panel's own 3 fps. That's `device.py` as it was; the patch doesn't touch the camera.
+- **Melt chamber, with nothing streamed:** `ytstream.py`'s own code against the real YouTube page and a fake Lambda
+  on the Pi. A saved link to `UXyH7QXzEOk` was checked twice and replaced; with the fake Lambda refusing, the second
+  request waited for the pacer (5 s in the test, so it went quickly); and with YouTube unreachable, the saved
+  broadcast was kept.
+
+**On the front Pi with everything running:**
+
+| Front Pi, 25 December (UTC) | Screen, each camera | Streams | CPU (4 cores) | Stream worker (PSS) | Memory available |
+|---|---|---|---|---|---|
+| 07:21–07:41, before the change | 29.8–30.0 fps | 1.0 fps | 45–46 % | 298 MB | 216–220 MB |
+| 08:09–08:10, with the check | 29.9–30.0 fps | 1.0 fps | 43–44 % | 324–325 MB | 175–179 MB |
+| 08:14–08:16, with the memory fix | 28.7–29.4 fps | 1.0 fps | 37–39 % | 307–309 MB | 202–203 MB |
+
+The extra 27 MB was memory glibc kept after parsing a page; `ytlive.py` now gives it back after each check
+(`malloc_trim`). In the last row the cameras themselves ran at 29.0–29.8 fps, as they do when the lab is dark and
+they lengthen their exposure. The Pi stayed at 52–55 °C, with no throttling.
+
 ## What has been tested (`install.sh`, 28 November)
 
 Only on a CI runner, so far: no Pi, no camera and no labwc.

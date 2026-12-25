@@ -247,10 +247,10 @@ Each `[[youtube.stream]]` in the settings is one broadcast, made through the lab
   each, about 250 and 64 pixels tall in the 720p picture. YuNet also flagged one patch with no face in it. The faces
   in the distant crowd behind, 10 to 15 pixels tall, weren't found. People walking past a viewport are much closer
   than that.
-- **A restart goes back to the same broadcast** if a frame went out less than 10 minutes before, so the link keeps
-  working through a reboot. The broadcast, with its stream key, is kept in
-  `/var/lib/private/viewport-viewer/broadcast-<camera>.json` (mode 600). Past 10 minutes, or if the broadcast keeps
-  failing, it ends it and starts a new one.
+- **A restart goes back to the same broadcast** if a frame went out less than 10 minutes before and YouTube doesn't
+  say it has ended, so the link keeps working through a reboot. The broadcast, with its stream key, is kept in
+  `/var/lib/private/viewport-viewer/broadcast-<camera>.json` (mode 600). Past 10 minutes, or if the broadcast has
+  ended or keeps failing, it ends it and starts a new one. See [below](#is-the-broadcast-still-live).
 - **The Lambda's URL** is in `/etc/viewport-viewer/lambda-url` (mode 600, root), which systemd hands to the service
   as a credential. It isn't in the settings, so the settings can be committed and reinstalled freely. To set it,
   pipe it in without printing it, e.g. from the panel Pi's robot-arms settings:
@@ -262,6 +262,48 @@ Each `[[youtube.stream]]` in the settings is one broadcast, made through the lab
   sudo systemctl restart viewport-viewer
   ```
 - **The last frame sent** (blurred) is saved every 30 s as `/run/camhub/stream-<camera>.jpg`, to check over SSH.
+
+### Is the broadcast still live?
+
+YouTube can end a broadcast while video still reaches it, and nothing on the Pi's side shows it. On 23 December
+every live broadcast on the streaming channel ended, the front and panel Pis' three at 08:22:19 to 08:22:23 UTC, and
+the Pis went on sending video to them with healthy logs. So [`ytlive.py`](ytlive.py) reads the broadcast's public
+watch page from the Pi, as a browser does. That needs no credentials and no change to the Lambda, uses none of
+the channel's API quota, and works for unlisted broadcasts (not private ones: their page needs a login).
+
+| The page says | `ytlive.check()` | The stream |
+|---|---|---|
+| `isLive`, or `isLiveNow` in `liveBroadcastDetails` | live | keeps it |
+| an `endTimestamp` | ended | replaces it, if a second check 30 s later agrees |
+| "unavailable", and oEmbed answers 404 | ended (gone) | the same |
+| `isUpcoming` | waiting | keeps it: it's waiting for video |
+| anything else: no network, an HTTP error, a "confirm you're not a bot" page, a private video | unknown | keeps it |
+
+- **Before going back to a saved broadcast** after a restart, the stream checks it. A failed check keeps it.
+- **While streaming,** a thread checks every 3 minutes (`live_check_sec`). When two answers in a row, 30 s apart,
+  say it has ended, the stream stops sending to it and asks the Lambda for a new broadcast. The screen and the
+  shared frames come from camhub, another process, so they carry on. The log says
+  `Replaced broadcast <old>, which had ended, with broadcast <new>`.
+- **Requests for new broadcasts are spaced out** (`ytlive.Pacer`). A request the Lambda refuses, or one whose
+  broadcast ends within an hour, makes the next request wait 10 min, then 20, 40 and 80, then every 2 h
+  (`create_retry_sec`, `create_retry_max_sec`). The count is kept in `pacer-<camera>.json` next to the broadcast
+  state, so restarts don't reset it. Delete that file and restart the stream to ask again at once. A request that
+  never reached the Lambda (no network) doesn't count, and is tried again within 30 s to 5 min. Before, a refused
+  stream asked every 5 min. Each `create` makes four write calls to YouTube's API (a stream key, a broadcast,
+  binding the two, a playlist entry), against the channel's shared daily quota.
+- **What a check costs:** one page, 333 kB over gzip (1.3 MB unpacked), in 0.6 to 0.9 s. With two streams that's
+  about 0.3 GB a day for the front Pi. Parsing it left the stream worker 27 MB larger on the front Pi until
+  `ytlive.py` gave glibc's freed memory back after each check (`malloc_trim`).
+- **From a GitHub runner** the same page asks the visitor to sign in to prove it isn't a bot, which reads as
+  unknown, so only check from the Pis.
+- **No Lambda change is needed.** If one is wanted later, a `status` action that returns the broadcast's
+  `lifeCycleStatus` from `liveBroadcasts.list` would be the authoritative answer, and would cover private broadcasts
+  too, but every check would then cost quota.
+
+`ytlive.py` uses only the standard library and has nothing rePowder-specific in it. The panel Pi's `device.py` uses
+it through [`../panel-stream/device-live-check.patch`](../panel-stream/README.md). To check broadcasts by hand on a
+Pi: `python3 ytlive.py VIDEO_ID ...`. Tests, off the Pi: `python3 test_ytlive.py` (the `ytstream.py` cases need
+numpy, OpenCV and requests).
 
 ### What the Pi 5 can afford
 
@@ -290,8 +332,10 @@ See `front.toml`. Per camera: `name` (the feed's name), `sensor` (model or numbe
 `touch_invert_x`, `touch_invert_y`). Picture-in-picture, `[pip]`: `main` and `inset` (camera names), `corner`, `size`,
 `margin`, `color`, `marker` (`"auto"`, `"manual"` or `"off"`), `box`, `scale`, `match_every_s`, `min_score` and
 `enlarge_s`. YouTube: `privacy`, `resolution`, `fps`, `bitrate`, `cv_threads`, `cpus`, the face detectors'
-sizes and thresholds, `mask_rects` and `strict_rects` (as in robot-arms' `my_secrets_example.py`), and one
-`[[youtube.stream]]` per camera with `camera`, `title` and `cam_name` (and `rotation` for a camera on its side).
+sizes and thresholds, `mask_rects` and `strict_rects` (as in robot-arms' `my_secrets_example.py`), the broadcast
+check (`live_check_sec`, 180, or 0 for none; `live_confirm_sec`, 30; `create_retry_sec`, 600;
+`create_retry_max_sec`, 7200), and one `[[youtube.stream]]` per camera with `camera`, `title` and `cam_name` (and
+`rotation` for a camera on its side).
 
 ## Installing
 
