@@ -143,7 +143,10 @@ a fit question for the enclosure, not for assembly.
   pin-out in `../../../../design/spec.md`: clock 1−/14+, sync 2−/15+, X 3−/16+, Y 4−/17+, Z 5−/18+, status 6−/19+,
   all other pins open, shell on `CHASSIS`. The silkscreen has a pin-1 arrow above pin 1. It is only 0.5 mm wide, but
   it is in the silkscreen Gerber (`fig/J2_pin-1-end.png`). JLC's body outline is 18.3 mm deep against 21.1 mm in our
-  footprint. That is the flange offset the Dec 23 review reported, a mechanical matter outside this check.
+  footprint. That is the flange offset the Dec 23 review reported: the footprint is the variant with the pin rows
+  9.90 mm behind the flange, and CONNFLY's part has 7.2 mm. The holes are the same, so it solders, but the flange's
+  front face lands 1.16 mm inside the board edge, 2.2 mm short of where the box model has it. Confirmed later in this
+  review from the drill file and CONNFLY's drawing: the main report's finding 13.
 - **PS1** (rlt B0505S-1WR3) and **PS2** (EVISUN B0512S-1WR3): [verified] each maker's sheet gives 1 = input ground,
   2 = +Vin, 3 = 0 V out, 4 = +Vo. Ours are `GND`, `+5V`, `GND_H`, `+5V_H` (PS1) and `GND`, `+5V`, `GND_L`,
   `+12V_L` (PS2). JLC's pin 1 lands on our pad 1, the body is on the same side of the pins as ours, the holes are
