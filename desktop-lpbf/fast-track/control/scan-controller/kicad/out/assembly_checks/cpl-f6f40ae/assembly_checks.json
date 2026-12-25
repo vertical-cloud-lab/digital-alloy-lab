@@ -1,0 +1,3239 @@
+{
+ "meta": {
+  "generated_utc": "2026-12-25T05:07:24Z",
+  "board": "desktop-lpbf/fast-track/control/scan-controller/kicad/scan-controller.kicad_pcb",
+  "bom": "desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc/scan-controller-bom.csv",
+  "cpl": "/tmp/ac/cpl-f6f40ae.csv",
+  "jlc_bodies": "desktop-lpbf/fast-track/control/scan-controller/kicad/jlc_bodies.json (77 LCSC parts)",
+  "runtime_s": 26.7,
+  "timings_s": {
+   "kicad_drc": 18.08,
+   "load_board": 2.75,
+   "via_in_smd_pad": 0.38,
+   "fits": 1.13,
+   "cpl_landing+jlc_body_collision": 0.51,
+   "paste": 0.93,
+   "solder_mask": 1.64,
+   "tht_smd_spacing": 0.01,
+   "board_edge": 0.1,
+   "fiducials": 0.0,
+   "silk_on_pads": 1.07
+  },
+  "thresholds": {
+   "overlap_mm2": 0.01,
+   "cy_intrusion_mm": 0.1,
+   "stencil_mm": 0.12,
+   "area_ratio_min": 0.66,
+   "mask_dam_mm": 0.1,
+   "mask_expansion_mm": 0.0,
+   "tht_smd_mm": 2.5,
+   "edge_mm": 2.5,
+   "silk_clear_mm": 0.15,
+   "board_min_mm": [
+    70,
+    70
+   ],
+   "board_max_mm": [
+    460,
+    500
+   ]
+  },
+  "note": "Current board with the CPL of commit f6f40ae (2026-12-21), whose Mid Y was 100 mm off; fixed in cfd389c0."
+ },
+ "results": [
+  {
+   "check": "kicad_drc",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 DRC errors outside the via rule, 0 unconnected, 0 parity issues; the \"no via in SMD pad\" rule's 199 hits (KiCad's per-type report cap) are left to via_in_smd_pad.",
+   "threshold": "0 errors, 0 unconnected, 0 parity issues: kicad-cli pcb drc --severity-error --schematic-parity with the board's .kicad_dru (our rule set)",
+   "details": [
+    {
+     "kind": "counts",
+     "errors_by_type": {},
+     "unconnected": 0,
+     "schematic_parity": 0,
+     "parity_checked": true,
+     "via_rule_hits": 199,
+     "via_rule_capped": true,
+     "types_at_report_cap": [],
+     "kicad_version": "9.0.8",
+     "dru": "board's own .kicad_dru"
+    }
+   ],
+   "via_rule_hits": 199
+  },
+  {
+   "check": "via_in_smd_pad",
+   "status": "fail",
+   "count": 290,
+   "summary": "290 of 343 vias have their hole in or touching an SMD pad (283 under paste, 269 in pads of fitted parts) on 289 pads of 159 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
+   "threshold": "0 vias whose hole is within 0.01 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
+   "details": [
+    {
+     "kind": "counts",
+     "vias": 343,
+     "vias_in_smd_pads": 290,
+     "under_paste": 283,
+     "in_pads_of_fitted_parts": 269,
+     "hole_fully_inside_pad": 276,
+     "center_inside_pad": 287,
+     "pads_with_via": 289,
+     "parts": 159,
+     "excepted_U1_locked": 4,
+     "annulus_touches_pad_hole_clear": 9,
+     "by_part": {
+      "A1": 32,
+      "C1": 1,
+      "C2": 1,
+      "C3": 2,
+      "C4": 2,
+      "C5": 1,
+      "C6": 1,
+      "C7": 2,
+      "C8": 2,
+      "C10": 2,
+      "C12": 1,
+      "C13": 1,
+      "C15": 2,
+      "C16": 1,
+      "C17": 1,
+      "C18": 1,
+      "C20": 1,
+      "C22": 1,
+      "C23": 1,
+      "C24": 1,
+      "C25": 1,
+      "C26": 1,
+      "C27": 1,
+      "C28": 1,
+      "C29": 1,
+      "C31": 1,
+      "C32": 1,
+      "C33": 1,
+      "C34": 1,
+      "C35": 1,
+      "C36": 1,
+      "C37": 1,
+      "C38": 1,
+      "C39": 1,
+      "C40": 1,
+      "C41": 1,
+      "C42": 2,
+      "C43": 1,
+      "C45": 2,
+      "C47": 1,
+      "C48": 1,
+      "C49": 2,
+      "C50": 1,
+      "C51": 1,
+      "C53": 1,
+      "C54": 2,
+      "C61": 1,
+      "C62": 1,
+      "C63": 1,
+      "C64": 1,
+      "C65": 1,
+      "C66": 1,
+      "C67": 1,
+      "C68": 1,
+      "C69": 1,
+      "C70": 1,
+      "C71": 1,
+      "D2": 2,
+      "D3": 1,
+      "D4": 1,
+      "D6": 1,
+      "D7": 1,
+      "D8": 1,
+      "D9": 1,
+      "D10": 1,
+      "D11": 1,
+      "D20": 2,
+      "D21": 2,
+      "D22": 2,
+      "D23": 3,
+      "D24": 3,
+      "D25": 3,
+      "D41": 1,
+      "D43": 1,
+      "D51": 1,
+      "D52": 2,
+      "D53": 1,
+      "D54": 1,
+      "D61": 1,
+      "D62": 1,
+      "L1": 1,
+      "Q1": 2,
+      "Q2": 1,
+      "R1": 1,
+      "R2": 1,
+      "R4": 2,
+      "R5": 2,
+      "R8": 1,
+      "R9": 1,
+      "R11": 1,
+      "R13": 1,
+      "R16": 1,
+      "R18": 1,
+      "R21": 1,
+      "R22": 1,
+      "R23": 1,
+      "R26": 1,
+      "R27": 1,
+      "R28": 1,
+      "R29": 1,
+      "R30": 1,
+      "R31": 1,
+      "R32": 1,
+      "R33": 1,
+      "R34": 1,
+      "R35": 1,
+      "R37": 1,
+      "R41": 1,
+      "R42": 1,
+      "R43": 1,
+      "R44": 1,
+      "R51": 1,
+      "R52": 2,
+      "R53": 1,
+      "R54": 1,
+      "R63": 1,
+      "R64": 1,
+      "R65": 1,
+      "R66": 1,
+      "TP3": 1,
+      "TP10": 1,
+      "TP16": 1,
+      "TP21": 1,
+      "TP31": 1,
+      "TP42": 1,
+      "TP45": 1,
+      "U1": 1,
+      "U2": 2,
+      "U10": 2,
+      "U11": 4,
+      "U12": 3,
+      "U13": 1,
+      "U20": 1,
+      "U21": 2,
+      "U22": 1,
+      "U23": 11,
+      "U24": 2,
+      "U25": 1,
+      "U26": 3,
+      "U27": 2,
+      "U30": 2,
+      "U31": 11,
+      "U32": 7,
+      "U33": 4,
+      "U34": 4,
+      "U35": 4,
+      "U36": 4,
+      "U37": 6,
+      "U38": 4,
+      "U42": 1,
+      "U44": 1,
+      "U50": 4,
+      "U51": 1,
+      "U52": 1,
+      "U53": 4,
+      "U54": 2,
+      "U55": 3,
+      "U56": 4,
+      "U57": 5
+     }
+    },
+    {
+     "kind": "drc_crosscheck",
+     "drc_via_rule_hits": 199,
+     "script_hits": 290,
+     "drc_hits_not_in_script_list": 0,
+     "expected_drc_hits_at_least": 199,
+     "ok": true,
+     "missing_examples": []
+    },
+    {
+     "kind": "via",
+     "x": 160.79,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "SERVICE",
+     "uuid": "8fe605ac-69bc-4875-82b4-3fadb66f3e0e",
+     "pads": [
+      "A1:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 158.25,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "4ad57d4c-a171-4b57-8462-610b520dd690",
+     "pads": [
+      "A1:3"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 155.71,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "XY_CLK",
+     "uuid": "cdcfb434-a689-4235-bde9-ff339578367d",
+     "pads": [
+      "A1:4"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 150.63,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "XY_X",
+     "uuid": "32d20e8e-dd21-4c19-a0e9-6d67055002d9",
+     "pads": [
+      "A1:6"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 148.09,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "XY_Y",
+     "uuid": "91b4e146-83c0-4180-a8a6-2feb3927d9a0",
+     "pads": [
+      "A1:7"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 145.55,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "ca6ae563-8405-4912-92de-e14387f67493",
+     "pads": [
+      "A1:8"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 143.01,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "XY_Z",
+     "uuid": "7c7cfbd2-ea5e-4ca6-8c48-c0924047997e",
+     "pads": [
+      "A1:9"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 140.47,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "XY_STATUS",
+     "uuid": "832d243d-f643-469c-a4d4-bd233c767722",
+     "pads": [
+      "A1:10"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 137.93,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "GATE_REQ",
+     "uuid": "22269e47-06ae-4738-b9ae-01897138c586",
+     "pads": [
+      "A1:11"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 135.39,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "WD_HB",
+     "uuid": "cfc9162a-d2dd-4fbc-b5a9-4039f6fdf4d2",
+     "pads": [
+      "A1:12"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 132.85,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "e2b69b89-71aa-4b8b-ac61-6764f659ee81",
+     "pads": [
+      "A1:13"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 130.31,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "DAC_SCLK",
+     "uuid": "989a8708-664d-45af-b370-b7ed84496c50",
+     "pads": [
+      "A1:14"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 127.77,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "DAC_MOSI",
+     "uuid": "62d95327-7962-48d7-8572-0f1bf8377869",
+     "pads": [
+      "A1:15"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 125.23,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "LASER_PG",
+     "uuid": "3a963f9a-f8ba-4cbd-be92-01e645c0a033",
+     "pads": [
+      "A1:16"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 122.69,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "DAC_CS",
+     "uuid": "758cc880-734a-43d4-a0d2-bd7ac6635ce8",
+     "pads": [
+      "A1:17"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 120.15,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "514b32b8-ace4-4709-b164-19118383cab5",
+     "pads": [
+      "A1:18"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 117.61,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "ARM",
+     "uuid": "d7e1e75e-1f5c-44e6-969f-547489515386",
+     "pads": [
+      "A1:19"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 115.07,
+     "y": 5.81,
+     "drill": 0.3,
+     "net": "AUX1_RAW",
+     "uuid": "1fa84d21-1753-4d20-994d-0beb329e0134",
+     "pads": [
+      "A1:20"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 115.07,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "ETH_MISO",
+     "uuid": "97fb512a-21ab-42af-835c-9055a76005b0",
+     "pads": [
+      "A1:21"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 117.61,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "ETH_CS",
+     "uuid": "b732615c-6db0-4b61-9441-3512bb126f6d",
+     "pads": [
+      "A1:22"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 120.15,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "be245d61-ea1d-4a5e-963b-636ec004560b",
+     "pads": [
+      "A1:23"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 122.69,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "ETH_SCK",
+     "uuid": "f38b06cc-bf25-4b33-9e34-0e370213aa45",
+     "pads": [
+      "A1:24"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 125.23,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "ETH_MOSI",
+     "uuid": "85530476-4426-4987-9e52-61daa2b59c9b",
+     "pads": [
+      "A1:25"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 130.31,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "ETH_RST",
+     "uuid": "c79f7b94-f5e4-4e78-a664-554c86db6072",
+     "pads": [
+      "A1:27"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 132.85,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "15ed4981-c6fc-4cbd-91a1-7ee67c9da44f",
+     "pads": [
+      "A1:28"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 135.39,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "IN1",
+     "uuid": "221a2d56-8872-45ab-abcf-3247a99b2366",
+     "pads": [
+      "A1:29"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 143.01,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "IN3",
+     "uuid": "56dd8806-9f79-47f5-953a-9e5ee2ab0c11",
+     "pads": [
+      "A1:32"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 145.55,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "bcef5466-08f9-476c-9486-7b669299b0dc",
+     "pads": [
+      "A1:33"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 148.09,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "IN4",
+     "uuid": "19411ca5-7e55-4455-a381-273a18b5243a",
+     "pads": [
+      "A1:34"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 153.17,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "+3V3",
+     "uuid": "49005f4b-6154-4958-a1dd-4b6fc9b54cc5",
+     "pads": [
+      "A1:36"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 158.25,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "3e47c7ec-6b26-435a-8892-cdde20eb1336",
+     "pads": [
+      "A1:38"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 160.79,
+     "y": 25.19,
+     "drill": 0.3,
+     "net": "VSYS",
+     "uuid": "d83d0829-ba6d-46c2-bbdd-5902b7dd1930",
+     "pads": [
+      "A1:39"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 137.1,
+     "y": 36.365,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "52be7ad3-f6eb-4789-ace1-ac58b4eee385",
+     "pads": [
+      "C1:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 154.185,
+     "y": 76.1,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "46b52464-9113-4de9-bba9-6cb7c4c8997a",
+     "pads": [
+      "C2:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 149.6,
+     "y": 32.59,
+     "drill": 0.4,
+     "net": "+24V",
+     "uuid": "47313afa-a9e8-4044-bf31-84512daf6d23",
+     "pads": [
+      "C3:1"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 149.6,
+     "y": 29.64,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "346b85d7-727f-43d8-b45e-606c5cd9d607",
+     "pads": [
+      "C3:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 24.075,
+     "y": 24.3,
+     "drill": 0.3,
+     "net": "+5V",
+     "uuid": "55d9a37f-8deb-4170-8072-ab373ee7951e",
+     "pads": [
+      "C4:1"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 21.125,
+     "y": 24.3,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "c019e6ab-56a4-4729-b0b9-1133ba3f7e77",
+     "pads": [
+      "C4:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 26.85,
+     "y": 30.025,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "31ef3a60-3b02-48e8-8eb2-704600a34694",
+     "pads": [
+      "C5:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 154.625,
+     "y": 32.615,
+     "drill": 0.3,
+     "net": "BUCK_BST",
+     "uuid": "671cd1c2-db43-4372-9abb-46eca5e41376",
+     "pads": [
+      "C6:1"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 156.9,
+     "y": 28.745,
+     "drill": 0.3,
+     "net": "BUCK_RR",
+     "uuid": "cc1bd2ef-18b8-4200-9407-3791c146ed20",
+     "pads": [
+      "C7:1"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 156.9,
+     "y": 30.295,
+     "drill": 0.3,
+     "net": "+5V",
+     "uuid": "416f34dc-f986-4b04-bc39-6fc6db5dc02a",
+     "pads": [
+      "C7:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 164.15,
+     "y": 28.72,
+     "drill": 0.3,
+     "net": "BUCK_RR",
+     "uuid": "b561f59e-a7f0-4d71-81a7-082098baebc1",
+     "pads": [
+      "C8:1"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 164.15,
+     "y": 30.27,
+     "drill": 0.3,
+     "net": "BUCK_FB",
+     "uuid": "48e04141-b5c2-4cb4-ab14-7557723815c5",
+     "pads": [
+      "C8:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 163.54,
+     "y": 42.49,
+     "drill": 0.3,
+     "net": "VSYS",
+     "uuid": "250fded0-5e2a-44ad-bd75-5c701a20fedb",
+     "pads": [
+      "C10:1"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 163.54,
+     "y": 44.39,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "39a66c59-4522-441e-bcfc-c7331aab16da",
+     "pads": [
+      "C10:2"
+     ],
+     "fitted": true,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 31.3,
+     "y": 27.3,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "5bb061d4-ead2-4558-a775-d7411f89dcc8",
+     "pads": [
+      "C12:2"
+     ],
+     "fitted": false,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    },
+    {
+     "kind": "via",
+     "x": 7.775,
+     "y": 15.0,
+     "drill": 0.3,
+     "net": "GND",
+     "uuid": "dc6a9c4c-8895-455b-82da-f8913a9a55c0",
+     "pads": [
+      "C13:2"
+     ],
+     "fitted": false,
+     "hole_inside_pad": 1.0,
+     "under_paste": true,
+     "center_in_pad": true
+    }
+   ],
+   "details_truncated": 292
+  },
+  {
+   "check": "bom_lcsc",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 BOM/CPL problems in 190 fitted parts, 84 BOM rows, 190 CPL rows.",
+   "threshold": "every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with an LCSC number C<digits>; BOM designators = CPL designators (JLC places from these two files)",
+   "details": [
+    {
+     "kind": "counts",
+     "fitted": 190,
+     "bom_designators": 190,
+     "cpl_rows": 190
+    }
+   ]
+  },
+  {
+   "check": "cpl_landing",
+   "status": "fail",
+   "count": 190,
+   "summary": "190 of 190 CPL rows would put JLC's part off our pads or turned (position 190); taken separately, 190 rows have the wrong position and 0 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 0 land; 0 need a person's look.",
+   "threshold": "JLC's pads, placed from the CPL row as JLC does, within 0.5 mm of where they land on ours with pin 1 on pad 1 (estimate: half a 0402 pad length); parts whose polarity JLC's pin names cannot confirm are warnings",
+   "details": [
+    {
+     "kind": "counts",
+     "rows": 190,
+     "land": 0,
+     "fail": 190,
+     "warn": 0,
+     "by_kind": {
+      "position": 190
+     },
+     "position_wrong": 190,
+     "rotation_wrong": 0
+    },
+    {
+     "kind": "position",
+     "part": "A1",
+     "lcsc": "C41407547",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      138.888,
+      84.502
+     ],
+     "mid_needed": [
+      138.888,
+      -15.498
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "20",
+     "max_distance_to_our_pads_mm": 100.431,
+     "pin_mapping": "by pin number",
+     "confidence": "medium",
+     "symmetric": false
+    },
+    {
+     "kind": "position",
+     "part": "C1",
+     "lcsc": "C45162",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      141.1,
+      63.635
+     ],
+     "mid_needed": [
+      141.1,
+      -36.365
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.001,
+     "pin_mapping": "by pin number",
+     "confidence": "low",
+     "symmetric": false
+    },
+    {
+     "kind": "position",
+     "part": "C2",
+     "lcsc": "C55151",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      152.71,
+      23.9
+     ],
+     "mid_needed": [
+      152.71,
+      -76.1
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C3",
+     "lcsc": "C55151",
+     "cpl_rotation": 90.0,
+     "jlc_rotation_needed": 90,
+     "cpl_mid": [
+      149.6,
+      68.885
+     ],
+     "mid_needed": [
+      149.6,
+      -31.115
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.042,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C4",
+     "lcsc": "C12891",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      22.6,
+      75.7
+     ],
+     "mid_needed": [
+      22.6,
+      -24.3
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C5",
+     "lcsc": "C12891",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      26.85,
+      71.45
+     ],
+     "mid_needed": [
+      26.85,
+      -28.55
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 100.118,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C6",
+     "lcsc": "C1604",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      155.4,
+      67.385
+     ],
+     "mid_needed": [
+      155.4,
+      -32.615
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C7",
+     "lcsc": "C1613",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      156.9,
+      70.48
+     ],
+     "mid_needed": [
+      156.9,
+      -29.52
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 99.925,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C8",
+     "lcsc": "C14663",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      164.15,
+      70.505
+     ],
+     "mid_needed": [
+      164.15,
+      -29.495
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 99.925,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C10",
+     "lcsc": "C15850",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      163.54,
+      56.56
+     ],
+     "mid_needed": [
+      163.54,
+      -43.44
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 100.05,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C14",
+     "lcsc": "C106246",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      69.15,
+      84.25
+     ],
+     "mid_needed": [
+      69.15,
+      -15.75
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C15",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      65.35,
+      84.25
+     ],
+     "mid_needed": [
+      65.35,
+      -15.75
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C16",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      68.15,
+      89.75
+     ],
+     "mid_needed": [
+      68.15,
+      -10.25
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C17",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      79.888,
+      85.2
+     ],
+     "mid_needed": [
+      79.888,
+      -14.8
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C18",
+     "lcsc": "C15850",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      70.3,
+      53.27
+     ],
+     "mid_needed": [
+      70.3,
+      -46.73
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C19",
+     "lcsc": "C15850",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      69.55,
+      46.19
+     ],
+     "mid_needed": [
+      69.55,
+      -53.81
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 100.05,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C20",
+     "lcsc": "C12891",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      55.6,
+      38.75
+     ],
+     "mid_needed": [
+      55.6,
+      -61.25
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C22",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      41.445,
+      54.65
+     ],
+     "mid_needed": [
+      41.445,
+      -45.35
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C23",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      41.575,
+      45.35
+     ],
+     "mid_needed": [
+      41.575,
+      -54.65
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C24",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      55.155,
+      52.975
+     ],
+     "mid_needed": [
+      55.155,
+      -47.025
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C25",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      55.155,
+      47.025
+     ],
+     "mid_needed": [
+      55.155,
+      -52.975
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C26",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      67.115,
+      25.475
+     ],
+     "mid_needed": [
+      67.115,
+      -74.525
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C27",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      54.865,
+      33.225
+     ],
+     "mid_needed": [
+      54.865,
+      -66.775
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C28",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      47.865,
+      33.225
+     ],
+     "mid_needed": [
+      47.865,
+      -66.775
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C29",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      40.865,
+      33.225
+     ],
+     "mid_needed": [
+      40.865,
+      -66.775
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C30",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      33.865,
+      33.225
+     ],
+     "mid_needed": [
+      33.865,
+      -66.775
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C31",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      29.655,
+      22.775
+     ],
+     "mid_needed": [
+      29.655,
+      -77.225
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C32",
+     "lcsc": "C9192",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      6.95,
+      12.43
+     ],
+     "mid_needed": [
+      6.95,
+      -87.57
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C33",
+     "lcsc": "C15850",
+     "cpl_rotation": 90.0,
+     "jlc_rotation_needed": 90,
+     "cpl_mid": [
+      115.7,
+      58.0
+     ],
+     "mid_needed": [
+      115.7,
+      -42.0
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.05,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C34",
+     "lcsc": "C15850",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      109.7,
+      41.94
+     ],
+     "mid_needed": [
+      109.7,
+      -58.06
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C35",
+     "lcsc": "C28323",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      102.8,
+      35.5
+     ],
+     "mid_needed": [
+      102.8,
+      -64.5
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C36",
+     "lcsc": "C15850",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      102.8,
+      38.5
+     ],
+     "mid_needed": [
+      102.8,
+      -61.5
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C37",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      88.575,
+      57.65
+     ],
+     "mid_needed": [
+      88.575,
+      -42.35
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C38",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      88.325,
+      42.35
+     ],
+     "mid_needed": [
+      88.325,
+      -57.65
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C39",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      90.638,
+      39.225
+     ],
+     "mid_needed": [
+      90.638,
+      -60.775
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C40",
+     "lcsc": "C28323",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      86.638,
+      39.475
+     ],
+     "mid_needed": [
+      86.638,
+      -60.525
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C41",
+     "lcsc": "C28323",
+     "cpl_rotation": 270.0,
+     "jlc_rotation_needed": 270,
+     "cpl_mid": [
+      83.062,
+      31.8
+     ],
+     "mid_needed": [
+      83.062,
+      -68.2
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "1",
+     "max_distance_to_our_pads_mm": 100.05,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C42",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      82.312,
+      39.2
+     ],
+     "mid_needed": [
+      82.312,
+      -60.8
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C43",
+     "lcsc": "C106246",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      93.713,
+      29.615
+     ],
+     "mid_needed": [
+      93.713,
+      -70.385
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C44",
+     "lcsc": "C1653",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      94.775,
+      31.885
+     ],
+     "mid_needed": [
+      94.775,
+      -68.115
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C45",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      105.975,
+      27.635
+     ],
+     "mid_needed": [
+      105.975,
+      -72.365
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C46",
+     "lcsc": "C28323",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      106.225,
+      30.135
+     ],
+     "mid_needed": [
+      106.225,
+      -69.865
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C47",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      97.17,
+      42.485
+     ],
+     "mid_needed": [
+      97.17,
+      -57.515
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C48",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      83.12,
+      42.485
+     ],
+     "mid_needed": [
+      83.12,
+      -57.515
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C49",
+     "lcsc": "C28323",
+     "cpl_rotation": 90.0,
+     "jlc_rotation_needed": 90,
+     "cpl_mid": [
+      85.862,
+      26.2
+     ],
+     "mid_needed": [
+      85.862,
+      -73.8
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.05,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C50",
+     "lcsc": "C14663",
+     "cpl_rotation": 180.0,
+     "jlc_rotation_needed": 180,
+     "cpl_mid": [
+      82.612,
+      23.95
+     ],
+     "mid_needed": [
+      82.612,
+      -76.05
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C52",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      68.15,
+      74.25
+     ],
+     "mid_needed": [
+      68.15,
+      -25.75
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C53",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      68.15,
+      79.75
+     ],
+     "mid_needed": [
+      68.15,
+      -20.25
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    },
+    {
+     "kind": "position",
+     "part": "C54",
+     "lcsc": "C14663",
+     "cpl_rotation": 0.0,
+     "jlc_rotation_needed": 0,
+     "cpl_mid": [
+      89.888,
+      85.2
+     ],
+     "mid_needed": [
+      89.888,
+      -14.8
+     ],
+     "position_error_mm": 100.0,
+     "rotation_wrong": false,
+     "max_pad_error_mm": 100.0,
+     "worst_jlc_pad": "2",
+     "max_distance_to_our_pads_mm": 100.0,
+     "pin_mapping": "by pin number",
+     "confidence": "high",
+     "symmetric": true
+    }
+   ],
+   "details_truncated": 191
+  },
+  {
+   "check": "jlc_body_collision",
+   "status": "warn",
+   "count": 0,
+   "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 190 of 190 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board).",
+   "threshold": "JLC's library body (jlc_bodies.json, placed so its pads land on ours) must not overlap another JLC body (> 0.01 mm^2, JLC's own DFM test) or another part's pads, nor enter another part's courtyard deeper than 0.10 mm (IPC-7351 least-density courtyard excess, so it cannot reach that part's body)",
+   "details": [
+    {
+     "kind": "counts",
+     "parts_with_jlc_body": 190,
+     "parts_without": 0,
+     "colliding_pairs": 0,
+     "bodies_past_own_courtyard": 1
+    },
+    {
+     "kind": "body_past_own_courtyard",
+     "part": "J1",
+     "lcsc": "C441204",
+     "outside_by_more_than_tol_mm2": 5.832,
+     "of_which_off_board_mm2": 5.832,
+     "body_mm2": 129.706,
+     "courtyard_mm2": 170.948
+    }
+   ]
+  },
+  {
+   "check": "paste",
+   "status": "warn",
+   "count": 0,
+   "summary": "0 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (589 apertures of placed parts).",
+   "threshold": "every SMD pad of a placed part gets paste and every paste aperture has a pad (fail); overprint past the pad > 0.02 mm^2 and area ratio < 0.66 (IPC-7525) at a 0.12 mm stencil (warn; estimate: JLC does not publish its PCBA stencil, its standard ones are 0.10-0.20 mm, https://jlcpcb.com/help/article/instructions-for-stencil-order)",
+   "details": [
+    {
+     "kind": "counts",
+     "apertures": 589,
+     "min_area_ratio": 1.18
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.54,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    },
+    {
+     "kind": "paste_overprint",
+     "part": "A1",
+     "pad": "",
+     "outside_mm2": 3.806,
+     "aperture_mm2": 8.36
+    }
+   ]
+  },
+  {
+   "check": "solder_mask",
+   "status": "pass",
+   "count": 0,
+   "summary": "0 pad openings expose copper of another net; 0 parts or part pairs have a mask web under 0.10 mm between different-net pads (none; JLC may remove such webs, so solder can bridge).",
+   "threshold": "no other-net copper inside a pad opening (fail); mask web >= 0.10 mm between openings of different nets (published, green mask on 1 oz copper, https://jlcpcb.com/capabilities/pcb-capabilities; JLC turns thinner webs into one gang opening, https://jlcpcb.com/blog/basic-design-of-solder-mask: warn). Openings as in our Gerbers (0.00 mm expansion; JLC accepts 1:1)",
+   "details": []
+  },
+  {
+   "check": "tht_smd_spacing",
+   "status": "warn",
+   "count": 19,
+   "summary": "19 THT/SMD part pairs (27 pad pairs) closer than 2.5 mm (closest 1.425 mm, J4:1 to R41:1).",
+   "threshold": "THT pad to another placed part's SMD pad >= 2.5 mm (published, JLC blog on wave soldering, https://jlcpcb.com/blog/mixed-technology-pcb-assembly-combining-smt-and-tht; selective soldering asks 3-5 mm, https://jlcpcb.com/blog/selective-soldering; hand soldering: no number published); a soldering risk, not a hold, so warn",
+   "details": [
+    {
+     "kind": "counts",
+     "part_pairs": 19,
+     "pad_pairs": 27
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:1",
+     "smd": "R41:1",
+     "distance_mm": 1.425
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:2",
+     "smd": "R42:1",
+     "distance_mm": 1.429
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:3",
+     "smd": "R43:1",
+     "distance_mm": 1.429
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J4:4",
+     "smd": "R44:1",
+     "distance_mm": 1.429
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J3:1",
+     "smd": "D11:1",
+     "distance_mm": 1.45
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J3:3",
+     "smd": "D10:1",
+     "distance_mm": 1.454
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J3:4",
+     "smd": "R30:1",
+     "distance_mm": 1.519
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J1:1",
+     "smd": "F1:1",
+     "distance_mm": 1.675
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:1",
+     "smd": "C62:2",
+     "distance_mm": 1.85
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:1",
+     "smd": "A1:39",
+     "distance_mm": 1.86
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J9:1",
+     "smd": "SW2:1",
+     "distance_mm": 1.9
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:1",
+     "smd": "U53:1",
+     "distance_mm": 1.975
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:1",
+     "smd": "C8:1",
+     "distance_mm": 2.035
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:2",
+     "smd": "R61:2",
+     "distance_mm": 2.179
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:2",
+     "smd": "L1:2",
+     "distance_mm": 2.201
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J9:1",
+     "smd": "R63:2",
+     "distance_mm": 2.335
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP2:2",
+     "smd": "U52:8",
+     "distance_mm": 2.422
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "JP1:2",
+     "smd": "R66:2",
+     "distance_mm": 2.429
+    },
+    {
+     "kind": "tht_near_smd",
+     "tht": "J2:0",
+     "smd": "R23:2",
+     "distance_mm": 2.479
+    }
+   ]
+  },
+  {
+   "check": "board_edge",
+   "status": "warn",
+   "count": 0,
+   "summary": "0 parts have pads off the board; 11 parts have a body or pad closer than 2.5 mm to the edge (closest J1 0.00 mm); bodies past the edge: J1, J2. Board 166.0 x 100.0 mm.",
+   "threshold": "no pad of a placed part off the board and board size 70x70-460x500 mm (fail, published https://jlcpcb.com/capabilities/pcb-assembly-capabilities); component body >= 2.5 mm from the edge (published, https://jlcpcb.com/help/article/Terms-and-Conditions-of-JLCPCB-Assembly-Service), which JLC meets by adding 5 mm process rails on two sides by default (https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq), so warn only",
+   "details": [
+    {
+     "kind": "near_or_over_edge",
+     "part": "J1",
+     "pad_to_edge_mm": 8.2,
+     "body_outside_mm2": 12.028,
+     "body_to_edge_mm": 0,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "J2",
+     "pad_to_edge_mm": 8.464,
+     "body_outside_mm2": 245.045,
+     "body_to_edge_mm": 0,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "J3",
+     "pad_to_edge_mm": 5.464,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 0.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "J4",
+     "pad_to_edge_mm": 6.2,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 0.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R66",
+     "pad_to_edge_mm": 0.985,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.06,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "A1",
+     "pad_to_edge_mm": 1.75,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.297,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "C8",
+     "pad_to_edge_mm": 1.375,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.45,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "C10",
+     "pad_to_edge_mm": 1.735,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 1.835,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R8",
+     "pad_to_edge_mm": 2.025,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 2.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R9",
+     "pad_to_edge_mm": 2.025,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 2.1,
+     "body": "JLC"
+    },
+    {
+     "kind": "near_or_over_edge",
+     "part": "R64",
+     "pad_to_edge_mm": 2.025,
+     "body_outside_mm2": 0.0,
+     "body_to_edge_mm": 2.1,
+     "body": "JLC"
+    }
+   ]
+  },
+  {
+   "check": "fiducials",
+   "status": "warn",
+   "count": 1,
+   "summary": "No fiducial marks on the board: JLC adds them on the 5 mm process rails it adds by default (the rails stay on the delivered boards).",
+   "threshold": "fiducials are required for Standard PCBA; when the board has none JLC adds them on its process rails by default (published, https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order and https://jlcpcb.com/help/article/Terms-and-Conditions-of-JLCPCB-Assembly-Service), so a missing set is a warning",
+   "details": [
+    {
+     "kind": "no_fiducials"
+    }
+   ]
+  },
+  {
+   "check": "silk_on_pads",
+   "status": "warn",
+   "count": 120,
+   "summary": "120 silkscreen items (on 109 parts or the board) come within 0.15 mm of a pad opening or hole; JLC removes that silkscreen, so check that refdes and pin-1 marks stay readable.",
+   "threshold": "no silkscreen within 0.15 mm of exposed copper or holes (published, https://jlcpcb.com/blog/character-design-specifications: JLC removes it; warn only)",
+   "details": [
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.948,
+     "at": [
+      101.09,
+      34.25
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C65",
+     "item": "field Reference",
+     "clipped_mm2": 0.813,
+     "at": [
+      67.89,
+      26.33
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.812,
+     "at": [
+      77.15,
+      26.05
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R19",
+     "item": "field Reference",
+     "clipped_mm2": 0.769,
+     "at": [
+      67.38,
+      60.73
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.733,
+     "at": [
+      53.2,
+      34.25
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "board",
+     "item": "PCB_SHAPE",
+     "clipped_mm2": 0.73,
+     "at": [
+      77.15,
+      42.44
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R53",
+     "item": "field Reference",
+     "clipped_mm2": 0.63,
+     "at": [
+      151.04,
+      29.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C67",
+     "item": "field Reference",
+     "clipped_mm2": 0.63,
+     "at": [
+      87.42,
+      32.78
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "Q2",
+     "item": "field Reference",
+     "clipped_mm2": 0.599,
+     "at": [
+      82.36,
+      76.55
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D51",
+     "item": "field Reference",
+     "clipped_mm2": 0.598,
+     "at": [
+      123.53,
+      54.11
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R67",
+     "item": "field Reference",
+     "clipped_mm2": 0.596,
+     "at": [
+      69.65,
+      33.83
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "J4",
+     "item": "field Reference",
+     "clipped_mm2": 0.576,
+     "at": [
+      128.5,
+      88.94
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D3",
+     "item": "field Reference",
+     "clipped_mm2": 0.564,
+     "at": [
+      162.75,
+      44.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D8",
+     "item": "field Reference",
+     "clipped_mm2": 0.556,
+     "at": [
+      103.07,
+      55.96
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R24",
+     "item": "field Reference",
+     "clipped_mm2": 0.501,
+     "at": [
+      104.31,
+      58.21
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D52",
+     "item": "field Reference",
+     "clipped_mm2": 0.482,
+     "at": [
+      132.54,
+      54.11
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "MH3",
+     "item": "field Reference",
+     "clipped_mm2": 0.475,
+     "at": [
+      161.02,
+      88.81
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "JP2",
+     "item": "field Reference",
+     "clipped_mm2": 0.464,
+     "at": [
+      92.49,
+      27.27
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C45",
+     "item": "field Reference",
+     "clipped_mm2": 0.449,
+     "at": [
+      105.97,
+      70.88
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R29",
+     "item": "field Reference",
+     "clipped_mm2": 0.43,
+     "at": [
+      105.99,
+      73.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R34",
+     "item": "field Reference",
+     "clipped_mm2": 0.411,
+     "at": [
+      86.9,
+      74.01
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R27",
+     "item": "field Reference",
+     "clipped_mm2": 0.407,
+     "at": [
+      98.92,
+      67.83
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U55",
+     "item": "field Reference",
+     "clipped_mm2": 0.396,
+     "at": [
+      70.02,
+      36.06
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D9",
+     "item": "field Reference",
+     "clipped_mm2": 0.38,
+     "at": [
+      91.48,
+      77.58
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U24",
+     "item": "field Reference",
+     "clipped_mm2": 0.37,
+     "at": [
+      92.04,
+      61.49
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C54",
+     "item": "field Reference",
+     "clipped_mm2": 0.365,
+     "at": [
+      89.9,
+      13.31
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R52",
+     "item": "field Reference",
+     "clipped_mm2": 0.365,
+     "at": [
+      139.74,
+      26.97
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R51",
+     "item": "field Reference",
+     "clipped_mm2": 0.363,
+     "at": [
+      134.66,
+      26.97
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "SW2",
+     "item": "field Reference",
+     "clipped_mm2": 0.341,
+     "at": [
+      60.0,
+      31.21
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C20",
+     "item": "field Reference",
+     "clipped_mm2": 0.334,
+     "at": [
+      55.6,
+      63.06
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "TP41",
+     "item": "field Reference",
+     "clipped_mm2": 0.329,
+     "at": [
+      78.83,
+      59.81
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C27",
+     "item": "field Reference",
+     "clipped_mm2": 0.323,
+     "at": [
+      54.88,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "MH2",
+     "item": "field Reference",
+     "clipped_mm2": 0.317,
+     "at": [
+      5.02,
+      88.81
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C29",
+     "item": "field Reference",
+     "clipped_mm2": 0.316,
+     "at": [
+      40.86,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C30",
+     "item": "field Reference",
+     "clipped_mm2": 0.316,
+     "at": [
+      33.86,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C28",
+     "item": "field Reference",
+     "clipped_mm2": 0.316,
+     "at": [
+      47.86,
+      68.17
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "JP1",
+     "item": "field Reference",
+     "clipped_mm2": 0.305,
+     "at": [
+      160.77,
+      27.08
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R61",
+     "item": "field Reference",
+     "clipped_mm2": 0.298,
+     "at": [
+      86.43,
+      31.48
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R6",
+     "item": "field Reference",
+     "clipped_mm2": 0.294,
+     "at": [
+      153.18,
+      29.58
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R31",
+     "item": "field Reference",
+     "clipped_mm2": 0.289,
+     "at": [
+      98.66,
+      58.25
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U27",
+     "item": "field Reference",
+     "clipped_mm2": 0.288,
+     "at": [
+      87.04,
+      75.56
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D24",
+     "item": "field Reference",
+     "clipped_mm2": 0.288,
+     "at": [
+      33.7,
+      82.7
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "U13",
+     "item": "field Reference",
+     "clipped_mm2": 0.272,
+     "at": [
+      88.02,
+      15.56
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "D41",
+     "item": "field Reference",
+     "clipped_mm2": 0.269,
+     "at": [
+      119.0,
+      54.41
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R26",
+     "item": "field Reference",
+     "clipped_mm2": 0.263,
+     "at": [
+      93.0,
+      77.62
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "R4",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      149.36,
+      44.35
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C63",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      94.15,
+      32.28
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C52",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      68.15,
+      24.28
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "C15",
+     "item": "field Reference",
+     "clipped_mm2": 0.262,
+     "at": [
+      65.35,
+      14.28
+     ]
+    },
+    {
+     "kind": "silk_on_pad_or_hole",
+     "owner": "J7",
+     "item": "field Reference",
+     "clipped_mm2": 0.261,
+     "at": [
+      83.36,
+      16.53
+     ]
+    }
+   ],
+   "details_truncated": 120
+  }
+ ]
+}

@@ -350,7 +350,8 @@ def order(steps, dest, overrides):
     report(rows, blocked)
     if blocked:
         write_record(stage / "jlc", rows, blocked, [], wrote=False)
-        raise SystemExit(f"order gate: no order files written to {dest} (the refused set is in {stage})")
+        print(f"order gate: no order files written to {dest} (the refused set is in {stage})")
+        raise SystemExit(2)
     if "gerbers" in steps:
         if (dest / "gerbers").exists():
             shutil.rmtree(dest / "gerbers")
