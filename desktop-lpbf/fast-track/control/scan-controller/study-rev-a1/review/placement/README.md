@@ -36,6 +36,11 @@ cost a day or more on the bench or a respin; **later** = everything else.
   [`out/fix_no1/round2b_no1/`](out/fix_no1/round2b_no1/), which round 4 can start from:
   - **KiCad DRC** with round 2b's own rules: 100 items and 0 unconnected, the same as round 2b. Three silkscreen
     labels now sit over copper and three others no longer do ([`drc_round2b_no1.json`](out/fix_no1/drc_round2b_no1.json)).
+  - **The layout review's whole check chain** (its `check_board.sh`: DRC with schematic parity, the netlist rebuilt
+    from freshly plotted Gerbers, via distances, JLC's published limits, pours current) matches round 2b's own
+    summary line for line: 0 errors, 0 unconnected, 0 parity; 164 nets, 0 shorts, 0 opens; no via hole within
+    0.20 mm of a pad; nothing under JLC's limits. The only differences are the moved parts and two more vias
+    ([`out/fix_no1/check_board/`](out/fix_no1/check_board/)).
   - **The gate on the routed copper passes.** All 7 checks of No. 1 pass: C4.1 has 3.9 mm of copper to L1's pad,
     C5.1 6.1 mm, and the output loop is 17.7 mm. With `--baseline out/round2.json` nothing else got worse
     ([`gate_round2b_no1.md`](out/fix_no1/gate_round2b_no1.md)).
@@ -46,7 +51,8 @@ cost a day or more on the bench or a respin; **later** = everything else.
   - **Per passive** (`passives.py`, against round 2b): C4, C5, L1 and R1 now pass, and C7 and C33 come within 1.2
     times their limits. 34 parts are beyond their limit, down from 38. One cost: C10 and D3 move away from the Pico's
     VSYS pin, 23.0 → 30.6 mm of copper for C10 and 25.7 → 29.3 mm for D3. Both stay later, and VSYS ripple drops all
-    the same. Round 4 could put C10 at the Pico instead.
+    the same. C10 can't simply go to the Pico's pin instead: `move_check.py propose` finds no free spot within 7 mm
+    of it on the rerouted board.
   - **Not in this move: C3 and C8.** The layout review suggests they move in the same re-placement: C3 to U1's
     pins on the top layer (its finding 6), and C8, beyond L1 and 22 mm of copper from FB (13 mm in a straight line). Both rate later here (`U1-CIN`,
     `BUCK_FB`). C8 sits between the ripple node (R6, C7) and FB, so moving it alone only moves the long net from FB
@@ -251,7 +257,7 @@ skipped because a part it names is no longer fitted.
 | Finding | First way | Second way |
 |---|---|---|
 | The corrected placement | `move_check.py` (shapely on KiCad's shapes) | KiCad DRC with the move applied, on round 2 and round 2b. A planted overlap (C4 at (161, 44)) is caught |
-| The corrected placement can be routed | `move_check.py` and DRC on the placement alone | `reroute_moves.py` routed it on round 2b. Then KiCad DRC with round 2b's rules (the same as round 2b's), the gate on the routed copper (passes), `sim_buck.py` on that copper (7 mV at L1) and `passives.py` (34 beyond their limits, down from 38) |
+| The corrected placement can be routed | `move_check.py` and DRC on the placement alone | `reroute_moves.py` routed it on round 2b. Then KiCad DRC with round 2b's rules (the same as round 2b's), the layout review's `check_board.sh` (schematic parity, netlist from Gerbers, JLC limits: as round 2b), the gate on the routed copper (passes), `sim_buck.py` on that copper (7 mV at L1) and `passives.py` (34 beyond their limits, down from 38) |
 | No. 1's ripple | `sim_buck.py` (time-domain switching model) | ngspice on the same copper; by hand |
 | The root cause | Reading `anchor_for()` | `placer_trace.py` replays every part's anchor; the patched placer, run, puts C4 and C5 at L1 |
 | BUCK_FB, the XY lines, `PERMIT`, `P2_OK` | `kicad_board.py`'s path model | pcbnew track lengths and via counts alone |
