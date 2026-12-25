@@ -31,6 +31,8 @@ With the order (none of these changes a file in `round2/`):
 - **Tick all 84 BOM rows**, as in the first order: 13 rows share a part number with another row and come up
   unticked (from the Dec 23 review; I could not see JLC's form).
 - **JLCDFM lists four results under U1** (the README's run). They are its thermal vias in the heat pad, and intended.
+  JLC paused the first order on Dec 24 to ask about vias in pads (`scan-controller/README.md`). These four are the
+  only vias left in a pad, so a line in the order's remark field saying they are intended may save a second pause.
 - **If JLC's placement preview offers to turn D5, D6 or D9, decline** (finding 10).
 - The surface finish is the round log's item 10, from the best-practices review; this review has nothing against it.
 
