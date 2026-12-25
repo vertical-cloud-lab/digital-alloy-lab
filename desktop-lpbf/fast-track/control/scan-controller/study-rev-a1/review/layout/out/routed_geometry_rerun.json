@@ -1,0 +1,65 @@
+{
+ "rev A": {
+  "nets": 124,
+  "total_mm": 4719.9,
+  "over_own_ground_mm": 4007.9,
+  "no_reference_mm": 305.1,
+  "share_over_own_ground": 0.849,
+  "domain_min_same_layer": {
+   "LOGIC|HEAD": 0.948,
+   "LOGIC|LASER": 0.948,
+   "LOGIC|FIELD": 3.5,
+   "LOGIC|CHASSIS": 0.3,
+   "HEAD|LASER": 3.5,
+   "HEAD|FIELD": 45.25,
+   "HEAD|CHASSIS": 0.3,
+   "LASER|FIELD": 3.5,
+   "LASER|CHASSIS": 8.7,
+   "FIELD|CHASSIS": 17.305
+  },
+  "spilling": {},
+  "band_intrusions": 19
+ },
+ "round 2": {
+  "nets": 124,
+  "total_mm": 5087.8,
+  "over_own_ground_mm": 4164.1,
+  "no_reference_mm": 416.2,
+  "share_over_own_ground": 0.818,
+  "domain_min_same_layer": {
+   "LOGIC|HEAD": 0.948,
+   "LOGIC|LASER": 0.948,
+   "LOGIC|FIELD": 3.5,
+   "LOGIC|CHASSIS": 0.3,
+   "HEAD|LASER": 3.5,
+   "HEAD|FIELD": 45.25,
+   "HEAD|CHASSIS": 0.3,
+   "LASER|FIELD": 3.5,
+   "LASER|CHASSIS": 8.7,
+   "FIELD|CHASSIS": 17.305
+  },
+  "spilling": {},
+  "band_intrusions": 19
+ },
+ "round 2b": {
+  "nets": 124,
+  "total_mm": 5107.2,
+  "over_own_ground_mm": 4184.4,
+  "no_reference_mm": 418.3,
+  "share_over_own_ground": 0.819,
+  "domain_min_same_layer": {
+   "LOGIC|HEAD": 0.948,
+   "LOGIC|LASER": 0.948,
+   "LOGIC|FIELD": 3.5,
+   "LOGIC|CHASSIS": 0.3,
+   "HEAD|LASER": 3.5,
+   "HEAD|FIELD": 45.25,
+   "HEAD|CHASSIS": 0.3,
+   "LASER|FIELD": 3.5,
+   "LASER|CHASSIS": 8.7,
+   "FIELD|CHASSIS": 17.305
+  },
+  "spilling": {},
+  "band_intrusions": 19
+ }
+}
