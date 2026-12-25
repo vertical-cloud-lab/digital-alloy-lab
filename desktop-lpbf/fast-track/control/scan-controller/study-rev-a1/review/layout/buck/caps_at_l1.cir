@@ -42,15 +42,20 @@ Rc5 vo1 c5a 0.005
 Lc5 c5a c5b 1.2n
 Cc5 c5b 0 1.364e-05 ic=5
 Rn4 n4 0 1meg
-Ivo1 vo1 0 0.12
+.model dsch d(is=31.7u rs=0.051 n=1.373 cjo=110p m=0.35 eg=0.69 xti=2 bv=40)
+D3 vo1 vsys dsch
+Rc10 vsys c10a 0.005
+Lc10 c10a c10b 1.2n
+Cc10 c10b 0 4.97e-06 ic=4.7
+Ivsys vsys 0 0.12
 In33 n33 0 0.1
 In18 n18 0 0.22
 In4 n4 0 0.01
-.ic v(vo1)=5 v(n33)=5 v(n18)=5 v(n4)=5 v(fb)=1.2 v(rr)=5 v(gate)=0
+.ic v(vo1)=5 v(n33)=5 v(n18)=5 v(n4)=5 v(fb)=1.2 v(rr)=5 v(gate)=0 v(vsys)=4.7
 .options method=gear reltol=1e-4 abstol=1e-9 vntol=1e-6
 .tran 2n 2.6m 2.0m 5n uic
 .control
 run
-wrdata out/caps_at_l1_1.txt v(vo1) v(n33) v(n18) v(n4) v(sw) i(L1) v(fb) v(gate)
+wrdata out/caps_at_l1_1.txt v(vo1) v(n33) v(n18) v(n4) v(sw) i(L1) v(fb) v(gate) v(vsys)
 .endc
 .end

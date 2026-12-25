@@ -8,8 +8,11 @@ What is modeled: constant on-time control as the data sheet describes it (on-tim
 when FB falls below 1.2 V and the minimum off-time has passed), the two internal switches as resistors, L1, the type-3
 ripple network (R6, C7, C8), the divider (R1, R2), and the 5 V rail as a ladder of track resistance and inductance
 with each capacitor at its real distance from L1 (rail_path.py) and derated for 5 V bias (Samsung's curves, from
-review/2026-12-23/bom/samsung_dc_bias.json). What is not: the IC's internal delays, current limit, light-load mode,
-the DC-DC modules' own input ripple, and temperature. So the numbers are a model, to be checked with a scope.
+review/2026-12-23/bom/samsung_dc_bias.json). The Pico's supply branch is in: D3 (a Schottky diode, 9 mm from L1) feeds
+VSYS, where C10 (10 uF) sits, so C10 filters the rail through the diode's dynamic resistance; the "no_d3" case leaves
+that branch out to show how much it helps. What is not modeled: the IC's internal delays, current limit, light-load
+mode, the capacitors on the Pico module itself, the DC-DC modules' own input ripple, and temperature. So the numbers
+are a model, to be checked with a scope.
 """
 import json
 import pathlib
@@ -29,7 +32,8 @@ C10, C22 = 10e-6 * (1 - 0.503), 22e-6 * (1 - 0.38)   # at 5 V bias: CL21A106KAYN
 
 # rail segments as routed (mm on outer layer, mm on inner layer), from rail_path.py on round 2
 SEG = {"L1_to_C33": (55.2, 7.2), "C33_to_C18": (43.9, 0.0), "C18_to_C4C5": (8.2, 58.4)}
-LOADS = {"vo1": 0.12, "n33": 0.10, "n18": 0.22, "n4": 0.01}   # A: Pico (through D3), PS2, PS1, U2 idle (estimates)
+LOADS = {"vsys": 0.12, "n33": 0.10, "n18": 0.22, "n4": 0.01}   # A: Pico (through D3), PS2, PS1, U2 idle (estimates)
+D_SCHOTTKY = ".model dsch d(is=31.7u rs=0.051 n=1.373 cjo=110p m=0.35 eg=0.69 xti=2 bv=40)"   # a 1N5819-class diode
 
 
 def rl(mm):
@@ -37,7 +41,8 @@ def rl(mm):
 
 
 def deck(case, scale=1.0, loads=LOADS):
-    """case 'as_routed': capacitors where they are. 'caps_at_l1': C4 and C5 moved to L1's output pad."""
+    """case 'as_routed': capacitors where they are. 'caps_at_l1': C4 and C5 moved to L1's output pad.
+    'no_d3': as routed, with the Pico's load taken straight from the rail and C10 left out."""
     lines = [f"* LM5164 5 V rail, {case}",
              f"Vin vin 0 {VIN}", "Rvin vin vinx 0.05", "Cin vinx 0 1.7u",
              ".model swhs sw(vt=0.5 vh=0.05 ron=0.725 roff=1meg)", ".model swls sw(vt=0.5 vh=0.05 ron=0.34 roff=1meg)",
@@ -64,17 +69,19 @@ def deck(case, scale=1.0, loads=LOADS):
     lines += cap("c33", "n33", C10) + cap("c18", "n18", C10)
     far = "vo1" if case == "caps_at_l1" else "n4"
     lines += cap("c4", far, C22) + cap("c5", far, C22)
-    if case == "as_routed":
-        lines += ["Rn4 n4 0 1meg"]
+    lines += ["Rn4 n4 0 1meg"]
+    if case == "no_d3":
+        lines += ["Rvs vo1 vsys 1m"]
     else:
-        lines += ["Rn4 n4 0 1meg"]
+        lines += [D_SCHOTTKY, "D3 vo1 vsys dsch"] + cap("c10", "vsys", C10)
+        lines[-1] = lines[-1].replace("ic=5", "ic=4.7")
     for node, amp in loads.items():
         lines.append(f"I{node} {node} 0 {amp}")
-    lines += [".ic v(vo1)=5 v(n33)=5 v(n18)=5 v(n4)=5 v(fb)=1.2 v(rr)=5 v(gate)=0",
+    lines += [".ic v(vo1)=5 v(n33)=5 v(n18)=5 v(n4)=5 v(fb)=1.2 v(rr)=5 v(gate)=0" + ("" if case == "no_d3" else " v(vsys)=4.7"),
               ".options method=gear reltol=1e-4 abstol=1e-9 vntol=1e-6",
               ".tran 2n 2.6m 2.0m 5n uic",
               ".control", "run",
-              f"wrdata {OUT}/{case}_{scale:g}.txt v(vo1) v(n33) v(n18) v(n4) v(sw) i(L1) v(fb) v(gate)",
+              f"wrdata {OUT}/{case}_{scale:g}.txt v(vo1) v(n33) v(n18) v(n4) v(sw) i(L1) v(fb) v(gate) v(vsys)",
               ".endc", ".end"]
     return "\n".join(lines) + "\n"
 
@@ -89,7 +96,7 @@ def run(case, scale=1.0, loads=LOADS):
     import numpy as np
     d = np.loadtxt(OUT / f"{case}_{scale:g}.txt")
     t = d[:, 0]
-    cols = {"vo1": d[:, 1], "n33": d[:, 3], "n18": d[:, 5], "n4": d[:, 7], "sw": d[:, 9], "il": d[:, 11], "fb": d[:, 13], "gate": d[:, 15]}
+    cols = {"vo1": d[:, 1], "n33": d[:, 3], "n18": d[:, 5], "n4": d[:, 7], "sw": d[:, 9], "il": d[:, 11], "fb": d[:, 13], "gate": d[:, 15], "vsys": d[:, 17]}
     g = cols["gate"] > 0.5
     rises = t[1:][(~g[:-1]) & g[1:]]
     per = np.diff(rises)
@@ -101,7 +108,7 @@ def run(case, scale=1.0, loads=LOADS):
     # ripple on a uniform 1 ns grid, 0.2 to 99.8 percentile, so that the one-step numerical glitch the ideal switches
     # leave at each edge (under 0.1 ns wide) is not counted
     tu = np.arange(t[0], t[-1], 1e-9)
-    for k in ("vo1", "n33", "n18", "n4"):
+    for k in ("vo1", "n33", "n18", "n4", "vsys"):
         v = np.interp(tu, t, cols[k])
         lo, hi = np.percentile(v, [0.2, 99.8])
         res[k] = {"mean_V": round(float(v.mean()), 4), "ripple_pp_mV": round(float((hi - lo) * 1e3), 1)}
@@ -115,7 +122,7 @@ if __name__ == "__main__":
     import matplotlib.pyplot as plt
     results = []
     fig, axes = plt.subplots(2, 1, figsize=(9, 6.5), sharex=True)
-    for ax, case, title in ((axes[0], "as_routed", "As routed (rev A and round 2): first capacitor 62 mm from L1, C4 and C5 173 mm away"),
+    for ax, case, title in ((axes[0], "as_routed", "As routed (rev A and round 2): first capacitor on the rail 62 mm from L1, C4 and C5 173 mm away; C10 behind D3"),
                             (axes[1], "caps_at_l1", "Same circuit with C4 and C5 at L1's output pad")):
         res, t, c = run(case)
         results.append(res)
@@ -134,7 +141,9 @@ if __name__ == "__main__":
     fig.suptitle("Model: LM5164 output ripple along the 5 V rail, 24 V in, 0.45 A load", fontsize=10)
     fig.tight_layout()
     fig.savefig(OUT / "buck_rail.png", dpi=140)
-    # sensitivity: track parasitics x0.5 and x2, and a light and a heavy load
+    # sensitivity: the Pico branch left out, track parasitics x0.5 and x2, and a light and a heavy load
+    res, _, _ = run("no_d3")
+    results.append(res)
     for scale in (0.5, 2.0):
         res, _, _ = run("as_routed", scale)
         results.append(res)

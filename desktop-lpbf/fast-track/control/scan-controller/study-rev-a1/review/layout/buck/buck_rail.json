@@ -34,7 +34,7 @@
    ]
   },
   "loads_A": {
-   "vo1": 0.12,
+   "vsys": 0.12,
    "n33": 0.1,
    "n18": 0.22,
    "n4": 0.01
@@ -43,6 +43,74 @@
  "results": [
   {
    "case": "as_routed",
+   "track_scale": 1.0,
+   "t_on_ns": 526.7,
+   "f_sw_kHz": 419.6,
+   "period_ns_min_mean_max": [
+    2381.5,
+    2383.1,
+    2386.5
+   ],
+   "period_jitter_pct": 0.1,
+   "pulses": 251,
+   "il_pp_A": 0.299,
+   "vo1": {
+    "mean_V": 5.0915,
+    "ripple_pp_mV": 32.3
+   },
+   "n33": {
+    "mean_V": 5.0632,
+    "ripple_pp_mV": 10.3
+   },
+   "n18": {
+    "mean_V": 5.0508,
+    "ripple_pp_mV": 8.3
+   },
+   "n4": {
+    "mean_V": 5.0492,
+    "ripple_pp_mV": 1.8
+   },
+   "vsys": {
+    "mean_V": 4.7933,
+    "ripple_pp_mV": 5.4
+   }
+  },
+  {
+   "case": "caps_at_l1",
+   "track_scale": 1.0,
+   "t_on_ns": 526.7,
+   "f_sw_kHz": 415.4,
+   "period_ns_min_mean_max": [
+    2401.9,
+    2407.3,
+    2410.7
+   ],
+   "period_jitter_pct": 0.09,
+   "pulses": 250,
+   "il_pp_A": 0.3,
+   "vo1": {
+    "mean_V": 5.0384,
+    "ripple_pp_mV": 3.7
+   },
+   "n33": {
+    "mean_V": 5.0102,
+    "ripple_pp_mV": 1.9
+   },
+   "n18": {
+    "mean_V": 4.9977,
+    "ripple_pp_mV": 2.0
+   },
+   "n4": {
+    "mean_V": 4.9962,
+    "ripple_pp_mV": 2.0
+   },
+   "vsys": {
+    "mean_V": 4.7397,
+    "ripple_pp_mV": 1.5
+   }
+  },
+  {
+   "case": "no_d3",
    "track_scale": 1.0,
    "t_on_ns": 526.7,
    "f_sw_kHz": 421.1,
@@ -69,156 +137,146 @@
    "n4": {
     "mean_V": 5.0696,
     "ripple_pp_mV": 2.2
-   }
-  },
-  {
-   "case": "caps_at_l1",
-   "track_scale": 1.0,
-   "t_on_ns": 526.7,
-   "f_sw_kHz": 415.3,
-   "period_ns_min_mean_max": [
-    2401.8,
-    2407.8,
-    2412.4
-   ],
-   "period_jitter_pct": 0.1,
-   "pulses": 249,
-   "il_pp_A": 0.3,
-   "vo1": {
-    "mean_V": 5.0385,
-    "ripple_pp_mV": 3.8
    },
-   "n33": {
-    "mean_V": 5.0102,
-    "ripple_pp_mV": 2.0
-   },
-   "n18": {
-    "mean_V": 4.9978,
-    "ripple_pp_mV": 2.0
-   },
-   "n4": {
-    "mean_V": 4.9963,
-    "ripple_pp_mV": 2.0
+   "vsys": {
+    "mean_V": 5.1118,
+    "ripple_pp_mV": 46.2
    }
   },
   {
    "case": "as_routed",
    "track_scale": 0.5,
    "t_on_ns": 526.7,
-   "f_sw_kHz": 419.2,
+   "f_sw_kHz": 418.2,
    "period_ns_min_mean_max": [
-    2381.8,
-    2385.4,
-    2386.9
+    2386.1,
+    2391.1,
+    2396.3
    ],
-   "period_jitter_pct": 0.1,
+   "period_jitter_pct": 0.05,
    "pulses": 251,
    "il_pp_A": 0.299,
    "vo1": {
-    "mean_V": 5.0827,
-    "ripple_pp_mV": 26.6
+    "mean_V": 5.0736,
+    "ripple_pp_mV": 21.3
    },
    "n33": {
-    "mean_V": 5.0686,
-    "ripple_pp_mV": 11.9
+    "mean_V": 5.0594,
+    "ripple_pp_mV": 10.1
    },
    "n18": {
-    "mean_V": 5.0624,
-    "ripple_pp_mV": 9.9
+    "mean_V": 5.0532,
+    "ripple_pp_mV": 8.4
    },
    "n4": {
-    "mean_V": 5.0616,
-    "ripple_pp_mV": 2.5
+    "mean_V": 5.0524,
+    "ripple_pp_mV": 2.2
+   },
+   "vsys": {
+    "mean_V": 4.7751,
+    "ripple_pp_mV": 3.9
    }
   },
   {
    "case": "as_routed",
    "track_scale": 2.0,
    "t_on_ns": 526.7,
-   "f_sw_kHz": 425.9,
+   "f_sw_kHz": 422.0,
    "period_ns_min_mean_max": [
-    2342.3,
-    2348.1,
-    2352.4
+    2367.6,
+    2369.9,
+    2372.6
    ],
-   "period_jitter_pct": 0.1,
-   "pulses": 255,
-   "il_pp_A": 0.297,
+   "period_jitter_pct": 0.11,
+   "pulses": 253,
+   "il_pp_A": 0.298,
    "vo1": {
-    "mean_V": 5.1697,
-    "ripple_pp_mV": 85.4
+    "mean_V": 5.1214,
+    "ripple_pp_mV": 48.4
    },
    "n33": {
-    "mean_V": 5.1132,
-    "ripple_pp_mV": 16.1
+    "mean_V": 5.0649,
+    "ripple_pp_mV": 10.9
    },
    "n18": {
-    "mean_V": 5.0883,
-    "ripple_pp_mV": 9.9
+    "mean_V": 5.04,
+    "ripple_pp_mV": 6.9
    },
    "n4": {
-    "mean_V": 5.0852,
-    "ripple_pp_mV": 2.2
+    "mean_V": 5.0369,
+    "ripple_pp_mV": 1.8
+   },
+   "vsys": {
+    "mean_V": 4.8241,
+    "ripple_pp_mV": 7.9
    }
   },
   {
    "case": "as_routed load 0.25 A",
    "track_scale": 1.0,
    "t_on_ns": 526.7,
-   "f_sw_kHz": 412.7,
+   "f_sw_kHz": 411.5,
    "period_ns_min_mean_max": [
-    2417.6,
-    2422.9,
-    2427.9
+    2426.2,
+    2429.9,
+    2432.2
    ],
-   "period_jitter_pct": 0.09,
-   "pulses": 248,
+   "period_jitter_pct": 0.11,
+   "pulses": 247,
    "il_pp_A": 0.301,
    "vo1": {
-    "mean_V": 5.1192,
-    "ripple_pp_mV": 46.5
+    "mean_V": 5.1054,
+    "ripple_pp_mV": 36.6
    },
    "n33": {
-    "mean_V": 5.1035,
-    "ripple_pp_mV": 13.1
+    "mean_V": 5.0897,
+    "ripple_pp_mV": 11.2
    },
    "n18": {
-    "mean_V": 5.0966,
-    "ripple_pp_mV": 10.4
+    "mean_V": 5.0828,
+    "ripple_pp_mV": 9.0
    },
    "n4": {
-    "mean_V": 5.0957,
-    "ripple_pp_mV": 1.9
+    "mean_V": 5.0819,
+    "ripple_pp_mV": 1.7
+   },
+   "vsys": {
+    "mean_V": 4.831,
+    "ripple_pp_mV": 3.9
    }
   },
   {
    "case": "as_routed load 0.8 A",
    "track_scale": 1.0,
    "t_on_ns": 526.7,
-   "f_sw_kHz": 436.5,
+   "f_sw_kHz": 434.4,
    "period_ns_min_mean_max": [
-    2287.0,
-    2291.1,
-    2297.0
+    2295.8,
+    2301.8,
+    2307.4
    ],
-   "period_jitter_pct": 0.09,
-   "pulses": 262,
+   "period_jitter_pct": 0.08,
+   "pulses": 261,
    "il_pp_A": 0.294,
    "vo1": {
-    "mean_V": 5.0989,
-    "ripple_pp_mV": 45.7
+    "mean_V": 5.0721,
+    "ripple_pp_mV": 27.8
    },
    "n33": {
-    "mean_V": 5.0487,
-    "ripple_pp_mV": 13.0
+    "mean_V": 5.0218,
+    "ripple_pp_mV": 9.4
    },
    "n18": {
-    "mean_V": 5.0265,
-    "ripple_pp_mV": 10.5
+    "mean_V": 4.9997,
+    "ripple_pp_mV": 7.7
    },
    "n4": {
-    "mean_V": 5.0238,
-    "ripple_pp_mV": 2.6
+    "mean_V": 4.9969,
+    "ripple_pp_mV": 2.2
+   },
+   "vsys": {
+    "mean_V": 4.7485,
+    "ripple_pp_mV": 7.1
    }
   }
  ]
