@@ -1,0 +1,343 @@
+{
+ "about": "Round 4's gate circuit (R33 10 kohm, Q2 threshold 0.85 or 1.5 V) armed with no request: U21's LED lit, U20's dark. supply.py's waveforms and U27 ranges; 'drop' is the 78L05's dropout.",
+ "ramps, dips and stalls: U21 conducts whatever its supply": {
+  "runs": 1800,
+  "runs_with_gate_above_2V": 62,
+  "failed_to_simulate": 0,
+  "runs_that_needed_finer_steps": 0,
+  "runs_left_with_a_state_change_with_no_cause": 0,
+  "by_q2_threshold": {
+   "0.85": 31,
+   "1.5": 31
+  },
+  "by_r33": {
+   "10k": 62
+  },
+  "by_input_thresholds": {
+   "IN+ 2 V, IN- 2.4 V": 62
+  },
+  "by_waveform": {
+   "up in 0.2 ms": 8,
+   "up in 2 ms": 6,
+   "up in 20 ms": 6,
+   "up in 200 ms": 6,
+   "stall at 3.6 V on the way up": 6,
+   "stall at 3.9 V on the way up": 6,
+   "stall at 4.2 V on the way up": 6,
+   "stall at 4.5 V on the way up": 6,
+   "stall at 4.8 V on the way up": 6,
+   "stall at 5.1 V on the way up": 6
+  },
+  "longest_us": 20185.1,
+  "highest_V": 4.28,
+  "worst": [
+   {
+    "waveform": "stall at 4.5 V on the way up",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 4.13,
+    "gate_above_2V_us": 20185.1,
+    "v12_at_peak": 4.39,
+    "v5_at_peak": 2.39,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 4.5 V on the way up",
+    "vth2": 1.5,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 4.13,
+    "gate_above_2V_us": 20185.1,
+    "v12_at_peak": 4.39,
+    "v5_at_peak": 2.39,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 3.9 V on the way up",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 1.7,
+    "r33": "10k",
+    "gate_peak_V": 3.86,
+    "gate_above_2V_us": 20089.2,
+    "v12_at_peak": 4.1,
+    "v5_at_peak": 2.39,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 3.9 V on the way up",
+    "vth2": 1.5,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 1.7,
+    "r33": "10k",
+    "gate_peak_V": 3.86,
+    "gate_above_2V_us": 20089.2,
+    "v12_at_peak": 4.1,
+    "v5_at_peak": 2.39,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 4.5 V on the way up",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.2,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 4.13,
+    "gate_above_2V_us": 20063.6,
+    "v12_at_peak": 4.39,
+    "v5_at_peak": 2.39,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 4.5 V on the way up",
+    "vth2": 1.5,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.2,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 4.13,
+    "gate_above_2V_us": 20063.6,
+    "v12_at_peak": 4.39,
+    "v5_at_peak": 2.39,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 4.2 V on the way up",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 4.13,
+    "gate_above_2V_us": 20063.0,
+    "v12_at_peak": 4.4,
+    "v5_at_peak": 2.38,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "stall at 4.2 V on the way up",
+    "vth2": 1.5,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 4.13,
+    "gate_above_2V_us": 20063.0,
+    "v12_at_peak": 4.4,
+    "v5_at_peak": 2.38,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   }
+  ],
+  "by_u27_start_threshold_and_dropout": {
+   "starts at 3.7 V, dropout 1.7 V": 20,
+   "starts at 3.7 V, dropout 2 V": 20,
+   "starts at 4.2 V, dropout 1.7 V": 2,
+   "starts at 4.2 V, dropout 2 V": 20
+  }
+ },
+ "+5V_L lost alone: U21 conducts whatever its supply": {
+  "runs": 270,
+  "runs_with_gate_above_2V": 54,
+  "failed_to_simulate": 0,
+  "runs_that_needed_finer_steps": 0,
+  "runs_left_with_a_state_change_with_no_cause": 0,
+  "by_q2_threshold": {
+   "0.85": 27,
+   "1.5": 27
+  },
+  "by_r33": {
+   "10k": 54
+  },
+  "by_input_thresholds": {
+   "IN+ 2 V, IN- 2.4 V": 54
+  },
+  "by_waveform": {
+   "+5V_L lost alone, tau 0.05 ms": 18,
+   "+5V_L lost alone, tau 0.5 ms": 18,
+   "+5V_L lost alone, tau 5 ms": 18
+  },
+  "longest_us": 1277.2,
+  "highest_V": 12.55,
+  "worst": [
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 1.0,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 1.7,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 3.7,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.2,
+    "drop": 1.0,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.2,
+    "drop": 1.7,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.2,
+    "drop": 2.0,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.65,
+    "drop": 1.0,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   },
+   {
+    "waveform": "+5V_L lost alone, tau 5 ms",
+    "vth2": 0.85,
+    "vihp": 2.0,
+    "vihn": 2.4,
+    "von": 4.65,
+    "drop": 1.7,
+    "r33": "10k",
+    "gate_peak_V": 11.77,
+    "gate_above_2V_us": 1277.2,
+    "v12_at_peak": 12.23,
+    "v5_at_peak": 1.34,
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0
+   }
+  ],
+  "longest_us_by_time_constant": {
+   "+5V_L lost alone, tau 0.05 ms": 13.5,
+   "+5V_L lost alone, tau 0.5 ms": 127.5,
+   "+5V_L lost alone, tau 5 ms": 1277.2
+  }
+ },
+ "ramps, dips and stalls: U21's output opens below 2.7 V": {
+  "runs": 1800,
+  "runs_with_gate_above_2V": 0,
+  "failed_to_simulate": 0,
+  "runs_that_needed_finer_steps": 6,
+  "runs_left_with_a_state_change_with_no_cause": 0,
+  "by_q2_threshold": {},
+  "by_r33": {},
+  "by_input_thresholds": {},
+  "by_waveform": {},
+  "longest_us": 0,
+  "highest_V": 0,
+  "worst": [],
+  "by_u27_start_threshold_and_dropout": {}
+ },
+ "+5V_L lost alone: U21's output opens below 2.7 V": {
+  "runs": 270,
+  "runs_with_gate_above_2V": 0,
+  "failed_to_simulate": 0,
+  "runs_that_needed_finer_steps": 0,
+  "runs_left_with_a_state_change_with_no_cause": 0,
+  "by_q2_threshold": {},
+  "by_r33": {},
+  "by_input_thresholds": {},
+  "by_waveform": {},
+  "longest_us": 0,
+  "highest_V": 0,
+  "worst": [],
+  "longest_us_by_time_constant": {}
+ }
+}

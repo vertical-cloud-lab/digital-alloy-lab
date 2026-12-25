@@ -9,7 +9,9 @@ from makers' sites and from LCSC's data sheet server). Round 3 is a circuit only
 
 - **No new single fault turns the gate on with no request.** The two that remain are GATE_REQ itself held high and
   U27's own output stuck high. A third needs worst-case parts as well: +5V_L dropping out alone (finding 6), for
-  microseconds to about a millisecond. It is in rev A too.
+  microseconds to about a millisecond. It is in rev A too. The Q2 change closes it for the idle state only: armed
+  with no request it remains if U27's IN- threshold is above its IN+ threshold by about 0.1 V or more (finding 6,
+  "Armed with no request").
 - **Round 3 as drawn should not be laid out yet.** Six things in the circuit need fixing first (table below). All
   six fixes are small. Four are simulated, one is checked in the logic model and in SPICE, and one is calculated.
 - **Round 3 is not worth it as drawn.** One added gate (U59 into U21) gives the same protection against "gate on with
@@ -17,7 +19,7 @@ from makers' sites and from LCSC's data sheet server). Round 3 is a circuit only
   version can be tested one channel at a time, so a channel that is stuck on stays hidden for good.
 - **Two of the findings are also true of rev A, the ordered board, and of round 2:** Q2's threshold at power-up
   (finding 6) and the 100 kΩ pull-downs on GATE_REQ and WD_HB against erratum RP2350-E9 (finding 5). Both fixes are
-  value changes on the same footprints.
+  value changes on the same footprints. Neither covers the armed state under finding 6.
 - **The fault simulation itself can hide a hazard (finding 7).** Its latch and timer models can lose their state for
   a numerical reason, which makes a fault look fail-safe. In the ordered board's own fault table, 10 of the 292
   distinct simulations lost state this way and two verdicts are too kind: U53 pins 1-2 bridged defeats T_max, and U11
@@ -34,9 +36,11 @@ new layout.
 | R8, R9 | 4.7 kΩ in place of 100 kΩ, same footprints | 5 |
 | Bring-up, laser disconnected | Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear. Stop the frames, then the heartbeat, one at a time: the gate must drop each time | 7 |
 | Bench, once | Ramp the laser-side supply slowly up and down with a scope on GATE_OUT: the 5 V that feeds the isolated DC/DC, or +12V_L from a bench supply. Then, with +12V_L up and no request, pull +5V_L down alone. GATE_OUT must stay at 0 V throughout. This settles what the isolator outputs do below their specified supply | 6 |
+| Bench, every board | The same two steps armed with no request (frames and heartbeat running, so U21 is lit): GATE_OUT must stay at 0 V. Q2 does not cover this state, and the result depends on the individual U27 | 6 |
 | Start of day | Measure T_max and the host timeout through PERMIT and P2_OK: a leak at a timing node makes a timer run long | question 6 |
 | The fault table | Regenerate `sim/spice/out/faults.json` with the state check: two of its verdicts are too kind | 7 |
 
+Apart from the armed state under finding 6, which no part value on this board fixes and which the row above checks,
 I found nothing else in the gate circuit that argues against ordering round 2. Its layout was not reviewed here.
 
 **Round 4** ([`round4/design.py`](../../round4/design.py), read at commit `d8188339`) already has the first two rows:
@@ -258,6 +262,30 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   - U20 and U21, Lite-On 6N137S-TA1-L (data sheet read): specified at 2.7-3.6 V and at 4.5-5.5 V, low output 0.6 V
     maximum at 13 mA, threshold current 5 mA maximum, pull-up 330 Ω to 4 kΩ (the board's 1 kΩ is inside). The pins
     and the logic are the same.
+- **Armed with no request, Q2 does not help** (found at the end of the review; simulated,
+  [`armed_supply.py`](armed_supply.py), [`out/armed_supply.json`](out/armed_supply.json), and by hand). Everything
+  above has both isolators dark. With ARM on, U21 holds NARM low, so Q2 is off by intent and IN+ rides +5V_L through
+  R33. Only IN- (NGATE, pulled up to the same rail) holds the gate off, and the race between U27's two input
+  thresholds is open whatever Q2 is. By hand, with R33 at 10 kΩ: IN+ sits at 0.958 × +5V_L and IN- about 0.06 V
+  above +5V_L, so the gate can come on only if the IN- threshold is above the IN+ threshold by about 0.1 V or more.
+  On round 4's circuit, over the same waveforms and ranges, with U21 conducting whatever its supply:
+  - thresholds matched, IN- above IN+ by 40 or 100 mV, or IN- below IN+: no gate in 1,440 ramps, dips and stalls and
+    216 dropouts of +5V_L alone;
+  - IN- above IN+ by 0.4 V (2.4 against 2.0 V): the gate comes on in 62 of 360 ramps, dips and stalls, all of them
+    on the way up, at 4.3 V at most and for as long as the rail stalls there (20 ms); and in 54 of 54 dropouts of
+    +5V_L alone, at the full 12 V, for 13.5 µs, 128 µs and 1.28 ms with +5V_L falling at time constants of 0.05,
+    0.5 and 5 ms (by hand: 0.25 time constants, so 13 µs, 127 µs and 1.27 ms);
+  - if U21's output opens once +5V_L is below 2.7 V, Q2 pulls IN+ low before the thresholds are reached: 0 of 1,800
+    and 0 of 270, for every threshold pair.
+
+  The data sheet does not limit the difference between the two thresholds. I expect two inputs of one chip to match
+  far better than 0.1 V, but that is my expectation and not a number I can point to, and I tried no step between
+  0.1 and 0.4 V. It takes that mismatch and a laser-side supply event while armed, so the exposure is small; but a
+  build spends most of its non-firing time armed with no request, and the Q2 change does nothing for this state.
+  On round 2 or round 4: run the bench check's two steps armed as well, on every board that will drive a laser,
+  since the result depends on the individual U27. For the next layout (an idea, not simulated): a voltage detector
+  on +5V_L with an open-drain output on ARM_L holds IN+ low whenever +5V_L is below its threshold, which would close
+  this, the idle case and the isolator question below together, if it responds faster than the rail falls.
 - **One thing the data sheets cannot answer:** what a 6N137 output does with its LED dark and its supply below 4.5 V.
   If both outputs conduct there, the gate comes on at every power-up (simulated as a what-if, with both conducting
   below 4 V: 1,080 of 1,200 runs). A bench check on the ordered board settles this and finding 6 together: ramp the
@@ -478,7 +506,7 @@ Findings 3 and 4. Short pulses, long pauses, power-up and loss of supply are all
 | Case | Result | Where |
 |---|---|---|
 | Two faults at once | 8,128 pairs tried for round 3; 319 dangerous (48 gate on with no request), against 9 for rev A (3 gate on with no request), because every hidden fault in one channel pairs with every fault in the other. Seven confirmed in SPICE. | `cutsets.py`, `pairs.py` |
-| Laser-side power-up, power-down, brownout, +5V_L lost | Finding 6 | `supply.py` |
+| Laser-side power-up, power-down, brownout, +5V_L lost, idle and armed | Finding 6 | `supply.py`, `armed_supply.py` |
 | Laser-side supply lost with the gate on | Clean turn-off, no overshoot | `stop.py` |
 | 3.3 V side | Nothing found, by reasoning only | question 2 |
 | Leaky or damaged inputs | Below | `leaks.py` |
@@ -569,6 +597,9 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 - The 3.3 V side under brownout is reasoned, not simulated: the deck's logic models have fixed thresholds.
 - The PNP stage and the 22 kΩ / 220 kΩ values are not simulated in the gate deck.
 - Stock for the BSS138 or any other part was not checked.
+- The armed state (finding 6) was simulated on round 4's circuit only, late in the review, and nobody has checked
+  it but me. For round 3's R33 of 1 kΩ the by-hand margins are the smaller ones given there (about 20 mV at
+  power-up, 60 mV on a dropout).
 - Round 4's board was not reviewed. I read the gate-side part changes in its `design.py` (Q2, R8, R9, U20, U21) and
   nothing else of it.
 
@@ -605,6 +636,7 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | [`fixes_a1.py`](fixes_a1.py), [`check_fixes.py`](check_fixes.py) | The fixes as part-list edits, and round 3's deck run on them (7 min) | [`out/check_fixes.json`](out/check_fixes.json) |
 | [`q2_margin.py`](q2_margin.py) | Finding 6's exact condition: Q2's threshold against U27's input thresholds (3 min) | [`out/q2_margin.json`](out/q2_margin.json) |
 | [`opto_window.py`](opto_window.py) | Round 4's Q2 and isolators over the same supply cases and a +5V_L dropout, and the what-if on the isolators' outputs below their specified supply (5 min) | [`out/opto_window.json`](out/opto_window.json) |
+| [`armed_supply.py`](armed_supply.py) | The same supply cases and +5V_L dropout on round 4's circuit, armed with no request (3 min) | [`out/armed_supply.json`](out/armed_supply.json) |
 | [`led_chop.py`](led_chop.py) | U54 pins 1-2: the light the gate isolator's LED gets from a chopped drive, by a hand model (seconds) | [`out/led_chop.json`](out/led_chop.json) |
 | [`numerics.py`](numerics.py) | The fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins. `python3 numerics.py` for round 3 (60 min), `python3 numerics.py rev-a` for the ordered board (50 min) | [`out/numerics.json`](out/numerics.json), [`out/numerics_rev_a.json`](out/numerics_rev_a.json) |
 | [`fine_steps.py`](fine_steps.py) | The two changed verdicts again, with only the largest time step changed (12 min) | [`out/fine_steps.json`](out/fine_steps.json) |
