@@ -1,0 +1,34 @@
+{
+ "as PR 556 is: a fault at the first poll that finds the frame bad": {
+  "the_bad_frame_was_given": true,
+  "what_the_supervisor_read": {
+   "pos_x": false,
+   "pos_y": false,
+   "temp": false,
+   "power": false
+  },
+  "controller_fault_right_after": "HEAD_STATUS",
+  "result": "fault",
+  "fault": "SCANNER_FAULT",
+  "message": "scan head status {'pos_x': False, 'pos_y': False, 'temp': False, 'power': False} (STATUS frame 0x7FBEA: the status word's two bytes differ)",
+  "layers_done": 0,
+  "gate_on_frames_after_the_bad_frame": 0,
+  "status_frames_failed": 1
+ },
+ "trial 2: a fault when every poll for 2 ms has found the frame bad (three 1 ms ticks)": {
+  "the_bad_frame_was_given": true,
+  "what_the_supervisor_read": {
+   "pos_x": false,
+   "pos_y": false,
+   "temp": false,
+   "power": false
+  },
+  "controller_fault_right_after": "none",
+  "result": "fault",
+  "fault": "SCANNER_FAULT",
+  "message": "scan head status {'pos_x': False, 'pos_y': False, 'temp': False, 'power': False} (STATUS frame 0x7FBEA: the status word's two bytes differ)",
+  "layers_done": 0,
+  "gate_on_frames_after_the_bad_frame": 0,
+  "status_frames_failed": 1
+ }
+}

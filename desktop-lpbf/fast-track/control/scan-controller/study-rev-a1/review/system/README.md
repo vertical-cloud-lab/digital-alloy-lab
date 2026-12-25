@@ -39,7 +39,8 @@ board.**
 - **Today.** Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's side of S1 to S5, S11, S12 and B1,
   and at 13:02 it tested hold, resume and take-up on a join of the two supervisors (S13). At 13:25 it took up
   four of my notes on its fixes, and at 13:54 it added a count of failed status frames (the first half of F23).
-  At 14:28 it pushed what its own fresh review of those fixes found, on the supervisor's side (`7ab2b11d`).
+  At 14:28 and 14:35 it pushed what its own fresh review of those fixes found (`7ab2b11d`, `1e5a3d36`), one of
+  them a hole in B1's fix that my re-check had not tried.
   I re-ran each fix with the script that had found the problem ([the section on those fixes](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)).
   What is left is hardware, wiring, purchases and documents: the table below, and [item 7](7-changes.md) by file
   and thread.
@@ -71,7 +72,7 @@ board.**
 | S11 | A layer the controller cut short is logged as finished | should-fix | PR 556 | done (`8ea3d223`), re-run |
 | S12 | The committed scan programs are refused, and only after the purge | should-fix | PR 556; the scan programs | the early check is done (`58ea02d1`), re-run. **Open:** the programs still break the rules (F13) |
 | S13 | Hold, resume and take-up (PR 510) have never been joined to this board's driver | should-fix | PR 556 with PR 510 | tested on PR 556 (`9ebcd61a`) on a join of the two branches, and run here: 11 cases on two controllers, all resume or are taken up. **Open:** the merge itself, which is PR 510's |
-| B1 | A bed's gate-on limit above the board's own timer | should-fix | PR 556; bring-up | done (`2fd579e2`), re-run. **Open:** measure each board and write its time |
+| B1 | A bed's gate-on limit above the board's own timer | should-fix | PR 556; bring-up | done (`2fd579e2`), re-run. The rule limited each mark and not a stretch of marks that join; PR 556's own review found that, and firmware 2.0.5 closes it (`1e5a3d36`), re-run at 14:52. **Open:** measure each board and write its time |
 | B2 | The status bits that say a mirror is not where it was told to be are ignored | should-fix as a bench question | PR 556's bench list | **open**; shown a second way on the fixed firmware (`posack_ignored.py`): a whole list runs with the bit low |
 | B4 | The dwell timer has been tried with one long gate, not with a build's train of gates | should-fix as a bring-up step | PR 649 | **open** |
 | F21 | A call that keeps the supervisor's loop for more than about 2.4 s clears the board's latch | should-fix once a camera is fitted | PR 556, PR 510 | new with S1's fix. The rule is written on PR 556 (`6a848ab6`). **Open:** time the real calls on the Pi |
@@ -101,8 +102,8 @@ says which part was whose.
 
 The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
 the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/`,
-`checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/`, `checks/after-578a8650/` and
-`checks/after-7ab2b11d/` hold
+`checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/`, `checks/after-578a8650/`,
+`checks/after-7ab2b11d/` and `checks/after-1e5a3d36/` hold
 the same scripts' results after PR 556's fixes. `checks/drop_in_board_files.json` does not depend on PR 556: it
 reads this branch's three board files (the ordered board's at `b14bc1a3`, round 2's at `78173e59`, round 4's at
 `86b8ba46`) and PR 506's core map at `2837a3a2`. `checks/pins_from_the_board_files.json` reads the same three
@@ -122,6 +123,7 @@ the firmware).
 | `hold_resume.py` | PR 510's hold, resume and take-up on this board's driver | S13 |
 | `pr556_joined_run.py` | PR 556's own joined test of hold, resume and take-up, run from here and put in one table | S13 |
 | `gate_on_runs.py` | the longest gate-on time per bed against the board's own timer | B1 |
+| `joined_marks.py` | marks that join: whether the gate-on limit holds a stretch of marks or only each one (the hole PR 556's own review found in B1's fix) | B1 |
 | `commissioning_lists.py` | whether PR 508's commissioning lists pass this controller | B1, B4, C1, C2 |
 | `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
 | `sequences_on_the_rig.py` | five faults in the middle of a layer on PR 556's own rig after its fixes: what stops, what is left, what the next run needs | item 2 |
@@ -170,7 +172,7 @@ ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`), at 12:41 (`2
 (`9ebcd61a`), and wrote four more for what the fixes add (`reset_prompt.py`, `bench_head_test.py`,
 `host_beat_chain.py`, `pr556_joined_run.py`). The first results stay in `checks/*.json` (PR 556 at `efac29e0`);
 the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/`, `checks/after-9ebcd61a/`,
-`checks/after-213aabbe/`, `checks/after-578a8650/` and `checks/after-7ab2b11d/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
+`checks/after-213aabbe/`, `checks/after-578a8650/`, `checks/after-7ab2b11d/` and `checks/after-1e5a3d36/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
 below (`6a848ab6`) and wrote into its own README what the other documents need (`213aabbe`); note 11 has my
 re-run of those.
 
@@ -386,6 +388,30 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
       - `layer_upload_size.py` differs in three timings of the host's own code, by a millisecond.
 
       No earlier fix's result changed.
+    - **A hole in B1's fix that my re-check had not tried, found by that run's review and closed in firmware
+      2.0.5 (`1e5a3d36`, 14:35 UTC; added 14:52 UTC).** At 12:50 UTC I re-ran B1's fix with the committed programs
+      and with single long marks, and wrote "done". I did not try marks that join. That run's fresh review did:
+      the rule limited each run's gate window, and the executor keeps the gate on from one run into the next
+      when no mark delay lies between them (its case: six 61 ms marks with a power change between each two,
+      368 ms). The fix makes the rule limit the stretch, in the firmware and in the driver's check. From the
+      review's side ([`checks/joined_marks.py`](checks/joined_marks.py), through the driver's `load_layer()` into
+      the C core, d40 bed, limit 67.8 ms; simulated):
+
+      | Six 61 ms marks end to end | Firmware 2.0.4 (`7ab2b11d`) | Firmware 2.0.5 (`1e5a3d36`) |
+      |---|---|---|
+      | six powers, the committed timing (mark delay 0.55 ms) | taken: six gates of 61.3 ms | the same |
+      | one power (one polyline) | refused, `GATE_LONG` | the same |
+      | six powers, the mark delay set to 0 | **taken: the gate on for 366.3 ms unbroken** | refused by the driver's check, `GATE_LONG` |
+      | the same, with the driver's check switched off | taken: 366.3 ms | refused by the controller, `NAK LIMIT`, rule `GATE_LONG` |
+
+      So with the committed timing the hole was not reachable through the driver, and a scan program with a
+      mark delay of 0 reached it. On the board that list would have been cut by the dwell timer in the middle
+      of a layer (75 to 134 ms with JP2 open, simulated), which is the outcome B1's fix was to prevent. The
+      gate stays under the board's own protection either way. All 21 earlier scripts ran again on `1e5a3d36`
+      (`checks/after-1e5a3d36/`): the same results as at `7ab2b11d`, value for value, but for one host timing.
+      The same push has fixes to the beat Pico's program and its feeder (`99015eb3`: a timer that a garbage
+      collection could stop, an over-long line, the port opened again after a replug); `host_beat_chain.py`
+      gives the same results. Those findings are that run's.
     - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
       list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
       station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
