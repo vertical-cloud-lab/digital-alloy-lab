@@ -25,9 +25,9 @@
     scope: C
     check: "Slow edges (RC nodes, optocoupler collectors, resistor-slowed lines) go only into Schmitt-trigger inputs; plain 74LVC inputs need edges faster than about 10 ns/V."
     src: [B00, B03, B06, B12, B58, B87, C75]
-    dis: "TI's 74LVC1G123 sheet lists Schmitt action on the A and B inputs only; whether the clear pin tolerates a slow RC depends on the maker of the part fitted (here Nexperia, whose sheet was not reachable)."
+    dis: "TI's 74LVC1G123 sheet lists Schmitt action on the A and B inputs only; Nexperia's sheet for the same part number gives it on all three inputs. The fitted part is Nexperia's, so a swap to TI's version would bring the slow clear RC back as a question."
     r2: fail
-    n2: "Known, in the spec's rev A1 list: U50 (74LVC1G02, not Schmitt) takes IN1 and IN2 straight from optocoupler collectors with 10 k pull-ups, which turn off in the order of 100 us. The 1 ms power-on clear RC goes straight to three one-shots' clear pins. Effect: output chatter during the edge; it falls on the safe side because the latch drops at the first low."
+    n2: "Known, in the spec's rev A1 list: U50 (74LVC1G02, not Schmitt) takes IN1 and IN2 straight from optocoupler collectors with 10 k pull-ups, which turn off in the order of 100 us. The 1 ms power-on clear RC goes straight to three one-shots' clear pins; for the part that is fitted this is inside its rules: Nexperia's sheet (rev 8, read here) gives all three inputs, clear included, Schmitt action with 40 to 319 mV of hysteresis at 3.3 V. Effect at U50: output chatter during the edge; it falls on the safe side because the latch drops at the first low."
     r3: fail
     n3: "Round 3 adds a second plain gate, U60, on the same two slow nodes."
   - id: LG5
@@ -52,7 +52,7 @@
     src: [B13, F60]
     dis: "One forum answer says a power-up glitch of tens of nanoseconds matters only to a fast load."
     r2: pass
-    n2: "U10 and U12 have A at ground and B low at power-up; U51 was rewired on the board for exactly this, and one case remains and is written down (a host line already stuck on)."
+    n2: "U10 and U12 have A at ground and B low at power-up; U51 was rewired on the board for exactly this, and one case remains and is written down (a host line already stuck on). One more thing looked at here: U52 (dwell limit) has B and CLR on the same net, GATE_DRV, so its trigger is both rising together, which is not a row of the function table in either maker's sheet. Nexperia's logic symbol shows why it works: A, B and CLR feed one AND gate that fires the timer, and CLR also drives the reset, so the tied case is the documented 'CLR rising with B high' trigger. The simulation's model assumes the same. Bring-up step 8 shows it on the first board."
   - id: LG8
     scope: C
     check: "A latch that holds a permit is forced to its safe state at power-up (clear held until the supply is valid); its power-up state is not assumed."

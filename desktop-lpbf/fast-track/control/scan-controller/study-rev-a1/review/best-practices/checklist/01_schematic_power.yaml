@@ -17,7 +17,7 @@
     check: "Every symbol and footprint pin matches the data sheet of the exact part and package ordered, including pin 1, thermal pads, and the lead order of transistors, diodes and regulators."
     src: [A02, A03, D51, F34]
     r2: pass
-    n2: "The pin maps of 22 ICs in `design.py` were re-read here against their data-sheet pinouts as I know them (LM5164, UCC27517, 6N137, SP3485, DAC8551, REF3025, OPA197, AMS1117, 78L05 in SOT-89, the 74LVC parts, EL357N, CA-IS374x, CA-IS3722, 2N7002, PSM712); none is wrong. The Dec 23 review did this against the data sheets. `cpl_landing` (re-run here) fits JLCPCB's library footprint to each of the 190 placed parts with pin 1 on pad 1."
+    n2: "Pad nets were read from the round 2 board (not from `design.py`) and compared with pin tables read here in the makers' own sheets for the parts where a slip is easiest: U32 (Chipanalog CA-IS3722, figure 6-2: pin 2 out, 3 in, 6 out, 7 in; the CA-IS3721 is the mirror image, as the board's README says), U23 and U31 (CA-IS3741 and 3740, table 6-1: the reverse channel is pins 6 and 11, enables on 7 and 10), the four one-shots (Nexperia 74LVC1G123 rev 8 and TI's sheet), U53, U50, U55 to U57 and the three AND gates (TI's pin tables). All match. The rest (LM5164, UCC27517, 6N137, SP3485, DAC8551, REF3025, OPA197, AMS1117, 78L05 in SOT-89, EL357N, 2N7002, SM712, the diodes' cathodes, the Pico 2's 40 pins and its SPI pin functions, J2's pairs) match the pinouts as I know them, and the Dec 23 review read 23 order codes against their sheets with page numbers. `cpl_landing` (re-run here) fits JLCPCB's library footprint to each of the 190 placed parts with pin 1 on pad 1."
     r3: pass
     n3: "U58-U61's pin maps in `circuit_a1.py` match the 74LVC1G11, 1G02 and 1G175 pinouts. D12's cathode is on NARM, as its note says."
   - id: S3
@@ -160,7 +160,7 @@
     check: "The converter's output capacitors sit at the inductor's output pad, so the ripple current's loop is short; downstream loads branch off after them."
     src: [A38, B22, E65]
     r2: fail
-    n2: "C4 and C5 are 173 and 178 mm of 0.4 mm track from L1 (measured with `scripts/power_net.py`; the layout review measured the same lengths and simulated about 46 mV of ripple against 4 mV, loop stable). Rev A is the same. Cross-check: the layout review measured 173 and 178 mm and simulated about 32 mV peak-to-peak at the inductor (21 to 48 mV), 10 mV at PS2, 8 mV at PS1 and 2 mV at TP2, against 4 mV everywhere with the capacitors at L1; it calls the move a rev B change, not needed for round 2 to work. The placement review's tool reports the same lengths."
+    n2: "C4 and C5 are 173 and 178 mm of 0.4 mm track from L1 (measured with `scripts/power_net.py`). Rev A is the same. Cross-check: the layout review measured 173 and 178 mm and simulated about 32 mV peak-to-peak at the inductor (21 to 48 mV), 10 mV at PS2, 8 mV at PS1 and 2 mV at TP2, against 4 mV everywhere with the capacitors at L1; it calls the move a rev B change, not needed for round 2 to work. The placement review's tool reports the same lengths."
   - id: PW10
     scope: C
     check: "Each unregulated isolated DC-DC module always sees its minimum load (about 10 %), or everything on its output tolerates the light-load voltage; output capacitance is under the module's limit."
