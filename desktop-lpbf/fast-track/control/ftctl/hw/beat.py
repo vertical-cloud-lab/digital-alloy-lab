@@ -21,6 +21,8 @@ This is not a safety function. It tells the board that the control program is al
 """
 from __future__ import annotations
 
+import math
+import numbers
 import threading
 import time
 from typing import Callable, Optional
@@ -33,6 +35,7 @@ except ImportError:                 # a supervisor without it (this file dropped
 
 IDENT = "ft-beat"
 REOPEN_S = 1.0          # after its port fails, the feeder tries to open it again at most this often
+STALE_MAX_S = 10.0      # the longest stale_s taken: with the loop hung, the feeds stop at most this much later
 
 
 class BeatError(ScanCardError):
@@ -75,6 +78,10 @@ class HostBeat:
     by serial number (preferred) or by name. clock: seconds, monotonic. threaded=False: start() starts no thread,
     and the caller runs step() itself every period_s (the tests, on a simulated clock).
 
+    stale_s is a finite number of seconds, longer than period_s and at most STALE_MAX_S. Without the upper limit
+    (float("inf") was taken) the feeder never withholds, and the beat goes on with the loop hung. At or below
+    period_s it would withhold from a loop that checks in once a period.
+
     A port opened here is opened again after it fails (the module's note). A link passed in is the caller's: it is
     kept as it is, and a write that fails on it is only counted."""
 
@@ -83,6 +90,10 @@ class HostBeat:
                  clock: Callable[[], float] = time.monotonic, threaded: bool = True):
         if not 0 < period_s * 1000.0 < lease_ms <= 1000:
             raise ValueError("lease_ms must be longer than the feed period and at most 1000 (the Pico's own cap)")
+        if isinstance(stale_s, bool) or not isinstance(stale_s, numbers.Real) or not math.isfinite(stale_s) or \
+                not period_s < stale_s <= STALE_MAX_S:
+            raise ValueError(f"stale_s must be a number of seconds longer than the feed period and at most "
+                             f"{STALE_MAX_S:g}: the feeds have to stop when the loop's check-ins do")
         self.link = link
         self._ours = link is None       # the port is opened here, so step() can open it again; a link passed in is kept
         self.port = port

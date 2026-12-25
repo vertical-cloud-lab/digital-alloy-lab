@@ -139,6 +139,10 @@ bool xy2_limits_decode(const uint8_t raw[XY2_LIMITS_SIZE], xy2_limits_t *l) {
     if (t.mark_len_min < 1 || t.speed_floor < 1 || t.power_max < 1) return false;
     if (!(XY2_ON_DELAY_FLOOR <= t.on_delay_min && t.on_delay_min <= 0 && 0 <= t.off_minus_on_max)) return false;
     if (!(t.on_delay_min <= t.on_delay_max && t.on_delay_max <= XY2_ON_DELAY_CEIL)) return false;
+    /* The latest laser-off delay a list can set under this block. Past the ceiling, runs a frame long could leave
+     * more gate edges waiting beyond the ring than the executor holds (place_edge), and a list that passed LIST_END
+     * would end with fault LIST_ERROR. */
+    if ((int32_t)t.on_delay_max + t.off_minus_on_max > XY2_OFF_DELAY_CEIL) return false;
     *l = t;
     return true;
 }
@@ -189,6 +193,9 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
      * list has had a JUMP_ABS or MOVE_ABS, so px, py are the mirrors' own from here on. */
     int32_t px = 0, py = 0;
     bool placed = false;
+    /* The tick at which the list's first JUMP_ABS or MOVE_ABS ends its motion. Until then the mirrors are on their
+     * way from wherever the list found them, which need not be inside the bed's box. */
+    int64_t first_end = 0;
     bool in_run = false;
     double travel = 0.0;
     uint32_t idle = 0;
@@ -236,6 +243,7 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
                 travel = 0.0;
             }
             t += (int64_t)nt;
+            if (first) first_end = t;
             px = x;
             py = y;
             if (op == XY2_OP_JUMP_ABS) {
@@ -247,6 +255,12 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
                 } else {
                     int64_t on_h = 20 * run_t0 + on_d, off_h = 20 * t + off_d;
                     if (off_h > on_h) {
+                        /* A window that opens before the list's first move has ended its motion (a negative
+                         * laser-on delay) would have the gate on while the mirrors come from a point the walk does
+                         * not know. The frames the walk's first move is out by shift first_end and every window
+                         * alike, so this is decided the same wherever the list starts. A window that opens in the
+                         * hold after that move, with the mirrors at its target, passes. */
+                        if (on_h < 20 * first_end) FAIL(XY2_RULE_FIRST_MARK, k);
                         if (travel * 20.0 * 65536.0 < (double)l->speed_floor * (double)(off_h - on_h))
                             FAIL(XY2_RULE_RUN_SLOW, k);
                         /* The executor ORs the windows, so the gate stays on from one run into the next when
@@ -421,7 +435,19 @@ static inline int32_t dda_step(xy2_dda_t *d) {
 static inline xy2_slot_t *slot(xy2_exec_t *e, int64_t t) { return &e->ring[(uint32_t)t & (XY2_RING - 1)]; }
 
 /* An edge of a gate window at cell h (clipped at the list's start). False if it can't be placed (a broken
- * invariant: the list is stopped). */
+ * invariant: the list is stopped).
+ *
+ * Why a checked list's edges always fit. A record is read with the generator at most XY2_AHEAD - 1 frames past the
+ * output, and the ring holds XY2_RING frames from the output. A laser-on edge is at most XY2_ON_DELAY_CEIL cells
+ * (125 frames) after the generator's tick, so it is inside the ring. A laser-off edge is at most XY2_OFF_DELAY_CEIL
+ * cells (250 frames, the limits block's bound) after the tick where its run's last mark ends; that mark can be long,
+ * so the edge can be beyond the ring, and it waits in the far list. By the time the next run's last mark is read,
+ * the generator has reached that tick and the output is at most 255 frames behind it, so the waiting edge is at most
+ * 250 + 255 frames from the output: inside the ring, and already moved there (out_frame). So the far list holds one
+ * edge at a time, and no edge is behind the output, because a frame goes out only with the generator `need` frames
+ * past it. */
+_Static_assert(XY2_ON_DELAY_CEIL / XY2_CELLS + XY2_AHEAD <= XY2_RING, "a laser-on edge must land inside the ring");
+_Static_assert(XY2_OFF_DELAY_CEIL / XY2_CELLS + XY2_AHEAD <= XY2_RING, "one far edge at a time");
 static bool place_edge(xy2_exec_t *e, int64_t h, int8_t d) {
     if (h < 0) h = 0;
     int64_t f = h / XY2_CELLS;

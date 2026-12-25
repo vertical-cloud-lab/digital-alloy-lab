@@ -47,7 +47,7 @@ from .rtc5 import Rtc5Scan
 
 # ---------------------------------------------------------------------------------------------------- protocol v2
 PROTO = 2
-FW_VERSION = 0x00020006           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
+FW_VERSION = 0x00020007           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
 FW_MIN = 0x00020003               # the oldest the driver works with: from it the limits block carries the board's own
 #                                   gate-on time, and a block without it is not one this file can read
 TICK = 10e-6                      # one XY2-100 frame
@@ -190,6 +190,9 @@ def gate_limit_ticks(board_dwell_s: float, margin: float = 0.9) -> int:
 
 ON_DELAY_FLOOR = -2500            # the firmware's lookahead bounds a negative laser-on delay: -1.25 ms (0.5 us units)
 ON_DELAY_CEIL = 2500              # and its frame ring a positive one: +1.25 ms
+# The latest laser-off delay a limits block may allow (on_delay_max + off_minus_on_max): 2.5 ms, 250 frames. Past
+# it, runs a frame long could leave more gate edges waiting beyond the firmware's frame ring than its executor holds.
+OFF_DELAY_CEIL = 5000
 STALL_MAX = 256                   # records in a row that take no frames (the executor reads a few records a frame)
 DAC_MAX = 65535                   # DAC8551, 16 bits
 
@@ -466,8 +469,8 @@ class Limits:
                              name=name.rstrip(b"\x00").decode("ascii", "replace")))
         board = struct.unpack_from("<I", raw, 120)[0]
         if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm or \
-                not ondm <= onmax <= ON_DELAY_CEIL or sshift > STATUS_SHIFT_MAX or \
-                not 1 <= board <= BOARD_GATE_CEIL:
+                not ondm <= onmax <= ON_DELAY_CEIL or onmax + offm > OFF_DELAY_CEIL or \
+                sshift > STATUS_SHIFT_MAX or not 1 <= board <= BOARD_GATE_CEIL:
             raise ValueError("a limit out of range")
         return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax, sshift, board)
 
@@ -580,6 +583,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
     t = 0
     px, py = int(start[0]), int(start[1])
     placed = False                 # rule FIRST_MARK: the list has had a JUMP_ABS or MOVE_ABS, so px, py are its own
+    first_end = 0                  # ... and the tick at which that first one ended its motion
     segs = []                      # (t0, n, (x0, y0), (x1, y1), kind)
     wins = []                      # (on_h, off_h) in 0.5 us cells from EXECUTE
     pev = []                       # ("P", t, code) or ("R", t0, n, p0, p1)
@@ -648,6 +652,8 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
             if op == MARK_RAMP:
                 pev.append(("R", t, n, p0, p1))
             t += n
+            if first:
+                first_end = t
             px, py = x, y
             if op == JUMP_ABS:
                 n_jump += 1
@@ -664,6 +670,8 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
                     if off_h > on_h:
                         wins.append((on_h, off_h))
                         if lim is not None:
+                            if on_h < 20 * first_end:  # the gate would come on before the first move has ended
+                                fail(R_FIRST_MARK, k)
                             if travel * 20.0 * 65536.0 < float(lim.speed_floor) * float(off_h - on_h):
                                 fail(R_RUN_SLOW, k)
                             if on_h > g_off:           # the gate is off for a cell or more: a new stretch
@@ -737,18 +745,28 @@ def check_list(blob: bytes, lim: Limits, bed: int = 0) -> Optional[Tuple[int, in
     runs by more than the time between their starts) is refused under the same rule, because that stretch's start is
     no longer kept. So for a list that passes, REPORT's gate_longest is never above the bed's limit, wherever the
     mirrors are when the list starts (tests/test_xy2_firmware.py). The walk does not clip a window at the list's
-    first and last frames as the executor does, so it can count up to a laser delay more than the executor sends
-    there.
+    last frame as the executor does, so it can count up to a laser-off delay more than the executor sends there.
+    (No window of a list that passes opens before the list's first frame: rule 19 below.)
 
     FIRST_MARK (rule 19): the walk starts every list at (0, 0) and the executor where the mirrors are, so the walk
     knows a mark's length only after the list has fixed the position with a JUMP_ABS or MOVE_ABS. A MARK_ABS or
     MARK_RAMP before the list's first JUMP_ABS or MOVE_ABS is refused at that record, after BOX and before every
     rule that uses its length (NO_SPEED, MARK_SHORT, ARG, RUN_SLOW, GATE_LONG). The first JUMP_ABS or MOVE_ABS is
     itself still walked from (0, 0): its ARG check (a move longer than 2^31 ticks), whether it takes any frame (STALL)
-    and the list's total time are the walk's, not the executor's. It opens no gate window, and the frames it is out
-    by move every later window by the same amount, so MARK_SHORT, RUN_SLOW and GATE_LONG come out the same. Its
-    speed must be set whatever length the walk gives it (NO_SPEED): walked from (0, 0) to (0, 0) it has no length,
-    and run from where the mirrors are it would step them there in no frames."""
+    and the list's total time are the walk's, not the executor's. The frames it is out by move every later window
+    by the same amount, so MARK_SHORT, RUN_SLOW and GATE_LONG come out the same. Its speed must be set whatever
+    length the walk gives it (NO_SPEED): walked from (0, 0) to (0, 0) it has no length, and run from where the
+    mirrors are it would step them there in no frames.
+
+    The same rule refuses a gate window that opens before that first JUMP_ABS or MOVE_ABS has ended its motion
+    (on_h < 20 x the tick at which that move's frames end), at the last mark of the window's run, before RUN_SLOW and
+    GATE_LONG. It takes a negative laser-on delay. During that move the mirrors are on their way from wherever the
+    list found them (the power-on point, a GOTO point, where a stopped list left them, or a point of another bed
+    after CONFIG), which need not be inside the bed's box, and the walk cannot know the path. A window that opens in
+    the hold after the move (a jump delay or a WAIT), with the mirrors at its target, passes. The first move's
+    end and every window shift together with where the list starts, so the answer does not depend on it. So for a
+    list that passes, every frame with the gate on commands a point inside the bed's box, and no window is clipped
+    at the list's first frame."""
     if not 0 <= bed < len(lim.beds):
         return (R_BED, bed)
     if lim.beds[bed]["gate_on_max"] >= lim.board_gate_max:
@@ -1569,7 +1587,8 @@ class FakeXy2Device:
         self.corr: Optional[CorrectionTable] = None
         self.corr_enabled = False
         self.corr_build = None
-        self.armed = False
+        self.corr_mem = bytearray(4 * 65 * 65)                     # the table's memory, as the C core's: a new load is
+        self.armed = False                                         # written over the old one, and nothing clears it
         self.fault = 0
         # the board's inputs (all OK, jumper out)
         self.safety_ok = True
@@ -1836,6 +1855,8 @@ class FakeXy2Device:
                 "list", "list_crc", "bed", "end", "fault", "ticks", "gate_frames", "gate_cells", "gate_longest",
                 "power_max", "underruns", "permit_drop", "records", "limits_hash"))))
         elif t == LIST_BEGIN:
+            if len(p) != 5:                                        # a payload of the wrong length: BAD_ARG, as the
+                return self._nak(seq, BAD_ARG)                     # C core answers it (here and below)
             lst, n = struct.unpack("<BI", p)
             if lst not in (1, 2):
                 return self._nak(seq, BAD_ARG)
@@ -1847,6 +1868,8 @@ class FakeXy2Device:
             self.building[lst] = dict(n=n, data=bytearray(n * REC.size), got=0)
             ack()
         elif t == LIST_DATA:
+            if len(p) < 5:
+                return self._nak(seq, BAD_ARG)
             lst, first = struct.unpack_from("<BI", p)
             b = self.building.get(lst)
             data = p[5:]
@@ -1856,7 +1879,11 @@ class FakeXy2Device:
             b["got"] = max(b["got"], first + len(data) // REC.size)
             ack()
         elif t == LIST_END:
+            if len(p) != 9:
+                return self._nak(seq, BAD_ARG)
             lst, n, crc = struct.unpack("<BII", p)
+            if lst not in (1, 2):
+                return self._nak(seq, BAD_ARG)
             b = self.building.pop(lst, None)
             done = self.lists.get(lst)
             if b is None and done is not None and len(done) == n * REC.size and zlib.crc32(done) == crc:
@@ -1871,6 +1898,8 @@ class FakeXy2Device:
             self.list_bed[lst] = self.cfg["bed"]
             ack()
         elif t == EXECUTE:
+            if len(p) != 1:
+                return self._nak(seq, BAD_ARG)
             (lst,) = struct.unpack("<B", p)
             if self.fault:
                 return self._nak(seq, FAULT)
@@ -1895,9 +1924,13 @@ class FakeXy2Device:
             self._abort(F_STOPPED)
             ack()
         elif t == GOTO:
+            if len(p) != 4:
+                return self._nak(seq, BAD_ARG)
             if busy:
                 return self._nak(seq, BUSY)
             x, y = struct.unpack("<hh", p)
+            if self.cfg["bed"] >= len(self.lim.beds):
+                return self._nak(seq, LIMIT, R_BED, self.cfg["bed"])
             B = self.lim.beds[self.cfg["bed"]]
             if not (B["x_min"] <= x <= B["x_max"] and B["y_min"] <= y <= B["y_max"]):
                 return self._nak(seq, LIMIT, R_BOX, 0)
@@ -1933,33 +1966,43 @@ class FakeXy2Device:
         elif t == CORR_BEGIN:
             if locked:
                 return self._nak(seq, ARMED)
+            if len(p) != 4:
+                return self._nak(seq, BAD_ARG)
             n, step = struct.unpack("<HH", p)
             if (n - 1) * step != 65536 or step & (step - 1) or n > 65:
                 return self._nak(seq, BAD_ARG)
-            self.corr_build = dict(n=n, step=step, data=bytearray(4 * n * n))
-            self.corr_enabled = False
+            self.corr_build = dict(n=n, step=step)
+            self.corr = None                                       # the C core builds the new table over the old one:
+            self.corr_enabled = False                              # no table is loaded until a CORR_END passes
             ack()
         elif t == CORR_DATA:
             if locked:
                 return self._nak(seq, ARMED)
+            if len(p) < 4:
+                return self._nak(seq, BAD_ARG)
             (first,) = struct.unpack_from("<I", p)
             cb, data = self.corr_build, p[4:]
-            if cb is None or len(data) % 4 or 4 * first + len(data) > len(cb["data"]):
+            if cb is None or len(data) % 4 or 4 * first + len(data) > 4 * cb["n"] ** 2:
                 return self._nak(seq, BAD_ARG)
-            cb["data"][4 * first:4 * first + len(data)] = data
+            self.corr_mem[4 * first:4 * first + len(data)] = data
             ack()
         elif t == CORR_END:
             if locked:
                 return self._nak(seq, ARMED)
+            if len(p) != 5:
+                return self._nak(seq, BAD_ARG)
             crc, enable = struct.unpack("<IB", p)
             cb, self.corr_build = self.corr_build, None
             if cb is None and self.corr is not None and zlib.crc32(self.corr.blob()) == crc:
                 self.corr_enabled = bool(enable)                   # a resend after a lost ACK
                 return ack()
-            if cb is None or zlib.crc32(bytes(cb["data"])) != crc:
+            if cb is None:
                 return self._nak(seq, CORR_CRC)
-            pairs = np.frombuffer(bytes(cb["data"]), dtype="<i2").reshape(-1, 2)
             n = cb["n"]
+            mem = bytes(self.corr_mem[:4 * n * n])                 # cells this load did not send keep what they held
+            if zlib.crc32(mem) != crc:
+                return self._nak(seq, CORR_CRC)
+            pairs = np.frombuffer(mem, dtype="<i2").reshape(-1, 2)
             tab = CorrectionTable(pairs[:, 0].reshape(n, n), pairs[:, 1].reshape(n, n), cb["step"])
             m, k = tab.max_abs()
             if m > self.lim.corr_max:
@@ -1984,4 +2027,6 @@ class FakeXy2Device:
             self.flash = bytes(p)
             self._load_limits()
             self.lists = {1: None, 2: None}
+            if self.cfg["bed"] >= len(self.lim.beds):              # the bed CONFIG chose is not in the new block:
+                self.cfg["bed"] = 0                                # back to bed 0, as the C core does
             ack()

@@ -152,7 +152,7 @@ with NAK `LIMITS`.
 | 14 | `mark_len_min` | u16 | the shortest mark, bits; at least 1, so a zero-length mark is always refused (FW-5) |
 | 16 | `speed_floor` | u32 | bits per tick, Q16.16: MARK_SPEED's floor, and the floor on each run's travel over its gate-on time (FW-5) |
 | 20 | `on_delay_min` | i16 | the most negative laser-on delay, 0.5 µs (FW-14) |
-| 22 | `off_minus_on_max` | i16 | the longest laser-off delay minus laser-on delay, 0.5 µs (FW-14) |
+| 22 | `off_minus_on_max` | i16 | the longest laser-off delay minus laser-on delay, 0.5 µs (FW-14). With `on_delay_max` it gives the latest laser-off delay a list can set, `on_delay_max + off_minus_on_max`, which is at most 5000 (2.5 ms; firmware 2.0.7, below) |
 | 24 | `poly_delay_max` | u16 | ticks (FW-14) |
 | 26 | `mark_delay_max` | u16 | ticks (FW-14) |
 | 28 | `corr_max` | u16 | the largest correction entry, bits, either axis (FW-7) |
@@ -171,6 +171,13 @@ Well formed means:
 - `mark_len_min ≥ 1`, `speed_floor ≥ 1`, `power_max ≥ 1`;
 - `−2500 ≤ on_delay_min ≤ 0 ≤ off_minus_on_max`, and `on_delay_min ≤ on_delay_max ≤ 2500` (±1.25 ms: the executor's
   lookahead and frame ring, §3.3).
+- `on_delay_max + off_minus_on_max ≤ 5000` (2.5 ms, 250 frames; firmware 2.0.7). The sum is the latest laser-off
+  delay a list can set under the block. The executor reads a record at most 255 frames ahead of the frame it sends,
+  and its ring holds 512 frames, so a laser-off edge no more than 256 frames after its run is inside the ring before
+  the next run's edge is placed (§3.3); 5000 is the round figure under that. Before 2.0.7 a block could allow up to
+  35,267 (17.6 ms). With 6000 or more, a list of runs a frame long passed LIST_END and was then ended by the
+  executor with fault LIST_ERROR, because more gate edges were waiting beyond the ring than it holds. A block over
+  the ceiling is not well formed for 2.0.7: write it again. The default block has 2000.
 - `status_shift ≤ 4` (a 16-bit word in a 20-bit frame);
 - `1 ≤ board_gate_max ≤ 100000` (1 s). A block written before this field existed has 0 here and is not well formed:
   write it again. The ceiling is from firmware 2.0.5: the board's timer runs from 75 ms to 575 ms over both JP2
@@ -219,7 +226,10 @@ range. The controller applies the correction table (§3.1), then the mounting fl
   next frame. Frame j of a MARK_RAMP gets `p0 + round_half_up((p1 − p0) × j / n)`.
 
 A list runs from wherever the mirrors are when it starts, so its first move must be a JUMP_ABS or a MOVE_ABS: a
-mark before either is refused (rule `FIRST_MARK`, §3.2). The host's lists make a jump their first move.
+mark before either is refused (rule `FIRST_MARK`, §3.2). The gate must also stay off until that first move has
+ended its motion: a gate window that opens before then (a negative laser-on delay, with less jump delay or WAIT
+after the first move than the delay reaches back) is refused under the same rule. The host's lists make a jump
+their first move, and the default block allows no negative laser-on delay.
 
 The host builds a variable jump delay (the RTC's `set_delay_mode`) as a JUMP_ABS followed by a WAIT, with the
 jump delay in SCANNER_DELAYS set to 0. With sky-writing on, it brackets each run with MOVE_ABS run-in and run-out
@@ -252,6 +262,14 @@ from (0, 0) to (0, 0) it has no length, and run from where the mirrors are it wo
 Rule 19 keeps every mark behind such a record, and the frames it is out by shift every gate window alike, so the
 marks' and the runs' rules are decided on the list's own lengths and times.
 
+The way from where the mirrors are to that first record's target is the one part of a list the walk does not see.
+It need not be inside the active bed's box: the mirrors can be at the power-on point (0, 0), at a GOTO point, where
+a stopped list left them, or at a point of another bed that CONFIG has since replaced. Rule 19 therefore also
+refuses a gate window that opens before the first JUMP_ABS or MOVE_ABS has ended its motion (firmware 2.0.7). The
+end of that motion and every window shift together with where the list starts, so the answer is the same from any
+start. From the end of that motion on, every point a list commands is inside the box (rule 3, and a move's frames
+lie between its two ends), so no frame of a list that passes has the gate on outside the box.
+
 | rule | name | refused |
 |---:|---|---|
 | 1 | `OP` | an unknown op |
@@ -266,18 +284,19 @@ marks' and the runs' rules are decided on the list's own lengths and times.
 | 10 | `OFF_DELAY` | a laser-off delay minus laser-on delay over `off_minus_on_max` |
 | 11 | `POLY_DELAY` | a polygon delay over `poly_delay_max` |
 | 12 | `MARK_DELAY` | a mark delay over `mark_delay_max` |
-| 13 | `GATE_LONG` | a gate-on stretch longer than the bed's `gate_on_max` (more than `20 × gate_on_max` cells). The stretch is the gate as the executor sends it (§3: windows are ORed), not one run. A run's window `[on_h, off_h)` starts a new stretch if it opens after the cell where the last stretch ends (`on_h` > the largest `off_h` in it: the gate is off for a cell or more); otherwise it joins that stretch, which then runs from the smallest `on_h` to the largest `off_h` in it. So runs with no mark delay between them, or with a laser-off delay longer than the gap to the next run, count as one stretch, whatever records (POWER, NOP, WAIT, delays, speeds) lie between them. The walk keeps the last stretch only, so a window that opens at or before the end of the stretch before the last one is refused under this rule too (it takes a laser-on delay stepped down between two runs by more than the time between their starts, so runs that start within `(on_delay_max − on_delay_min) / 20` frames of each other: 50 frames, 0.5 ms, with the default block). Windows are not clipped to the list's own frames here as they are when sent, so at the list's two ends the walk can count up to a laser delay more than is sent. For a list that passes, REPORT's `gate_longest` is at most `20 × gate_on_max`, wherever the mirrors are when the list starts: a mark whose length the walk cannot know is refused under rule 19 (firmware 2.0.6; before it, a mark that was a list's first move was not covered). Firmware 2.0.5; before it the rule held each run's own window (`off_h − on_h > 20 × gate_on_max`), and runs whose windows joined could hold the gate on for longer than `gate_on_max` and than `board_gate_max` |
+| 13 | `GATE_LONG` | a gate-on stretch longer than the bed's `gate_on_max` (more than `20 × gate_on_max` cells). The stretch is the gate as the executor sends it (§3: windows are ORed), not one run. A run's window `[on_h, off_h)` starts a new stretch if it opens after the cell where the last stretch ends (`on_h` > the largest `off_h` in it: the gate is off for a cell or more); otherwise it joins that stretch, which then runs from the smallest `on_h` to the largest `off_h` in it. So runs with no mark delay between them, or with a laser-off delay longer than the gap to the next run, count as one stretch, whatever records (POWER, NOP, WAIT, delays, speeds) lie between them. The walk keeps the last stretch only, so a window that opens at or before the end of the stretch before the last one is refused under this rule too (it takes a laser-on delay stepped down between two runs by more than the time between their starts, so runs that start within `(on_delay_max − on_delay_min) / 20` frames of each other: 50 frames, 0.5 ms, with the default block). Windows are not clipped to the list's own frames here as they are when sent, so at the list's end the walk can count up to a laser-off delay more than is sent (from firmware 2.0.7 rule 19 leaves no window open before the list's first frame). For a list that passes, REPORT's `gate_longest` is at most `20 × gate_on_max`, wherever the mirrors are when the list starts: a mark whose length the walk cannot know is refused under rule 19 (firmware 2.0.6; before it, a mark that was a list's first move was not covered). Firmware 2.0.5; before it the rule held each run's own window (`off_h − on_h > 20 × gate_on_max`), and runs whose windows joined could hold the gate on for longer than `gate_on_max` and than `board_gate_max` |
 | 14 | `CORR` | (CORR_END) a correction entry over `corr_max`; index = grid point |
 | 15 | `BED` | (CONFIG) a bed the limits block doesn't define |
 | 16 | `ARG` | a field out of range: a POWER code outside 0-65535, a negative WAIT or jump delay, DIGITAL_OUT bits other than bit 0, a move longer than 2³¹ ticks |
 | 17 | `STALL` | more than 256 records in a row that take no frames (index: the 257th). The executor reads at most 24 records a frame (§3.3), so a long run of them would starve the frames |
 | 18 | `GATE_BOARD` | any list, when the active bed's `gate_on_max` is not below the limits block's `board_gate_max`: the board's own timer would cut a gate this bed's limit allows, in the middle of a layer. Index = the bed |
-| 19 | `FIRST_MARK` | a MARK_ABS or MARK_RAMP that comes before the list's first JUMP_ABS or MOVE_ABS (index = that mark). The walk starts every list at (0, 0), and the executor starts it where the mirrors are: after a GOTO, or where a stopped list left them. Until a JUMP_ABS or MOVE_ABS has fixed the position, the walk does not know how long a mark is, so `MARK_SHORT`, `RUN_SLOW` and `GATE_LONG` would be decided for a mark the list does not make. After one, the position is that record's target, and every later mark's length is the list's own. Order: checked after the mark's `BOX` and before its other rules (`NO_SPEED`, `MARK_SHORT`, `POWER` for a ramp, `ARG`) and its run's, so none of them is decided on a length taken from (0, 0). The driver's lists always make a jump their first move. Firmware 2.0.6; before it, on the d40 bed with the default block, a list whose first move was a mark to (`x_max` − 100, the bed's middle `y`) at 2.013 bits a tick passed as 67.73 ms from (0, 0), and held the gate on for 79.22 ms when run after a GOTO to (`x_min` + 100, the same `y`) |
+| 19 | `FIRST_MARK` | a mark before the list's first jump or move, or a gate window that opens before that first jump or move has ended. **The mark:** a MARK_ABS or MARK_RAMP that comes before the list's first JUMP_ABS or MOVE_ABS (index = that mark). The walk starts every list at (0, 0), and the executor starts it where the mirrors are: after a GOTO, or where a stopped list left them. Until a JUMP_ABS or MOVE_ABS has fixed the position, the walk does not know how long a mark is, so `MARK_SHORT`, `RUN_SLOW` and `GATE_LONG` would be decided for a mark the list does not make. After one, the position is that record's target, and every later mark's length is the list's own. Order: checked after the mark's `BOX` and before its other rules (`NO_SPEED`, `MARK_SHORT`, `POWER` for a ramp, `ARG`) and its run's, so none of them is decided on a length taken from (0, 0). The driver's lists always make a jump their first move. Firmware 2.0.6; before it, on the d40 bed with the default block, a list whose first move was a mark to (`x_max` − 100, the bed's middle `y`) at 2.013 bits a tick passed as 67.73 ms from (0, 0), and held the gate on for 79.22 ms when run after a GOTO to (`x_min` + 100, the same `y`). **The window:** a run whose gate window `[on_h, off_h)` has `on_h < 20 × t1`, where `t1` is the tick at which the list's first JUMP_ABS or MOVE_ABS ends its motion (index = the run's last mark; a run with no gate-on time has no check). It takes a negative laser-on delay that reaches back past the jump delay and any WAIT after that first move: during the move the mirrors are on the way from wherever the list found them, which need not be inside the bed's box. A window that opens in the hold after the move (`on_h ≥ 20 × t1`), with the mirrors at its target, passes. Order: at the run's last mark, before `RUN_SLOW` and `GATE_LONG`. Firmware 2.0.7; before it, with a block whose `on_delay_min` is −2500, a list of a JUMP_ABS to (0, `y_min` + 5) on the d40 bed and a mark with a laser-on delay of −2500 passed, and run from the power-on point (0, 0), which is outside that bed's box, it sent 124 frames with the gate on outside the box. The default block's `on_delay_min` is 0, so no list it accepts was affected |
 
 `GATE_BOARD` is checked first, before any record. The checks then run in this order within a record: `OP`,
 `NO_END`, then the record's own rules in the table's order, except that a mark's `FIRST_MARK` comes straight after
-its `BOX`. A run's `RUN_SLOW` and then `GATE_LONG` are checked at its last mark, after that mark's own rules. `STALL`
-for a record is checked just before the next record's `OP`.
+its `BOX`. A run's window is checked at its last mark, after that mark's own rules: `FIRST_MARK` (a window that
+opens before the list's first move has ended), then `RUN_SLOW`, then `GATE_LONG`. `STALL` for a record is checked
+just before the next record's `OP`.
 
 A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
 
@@ -287,7 +306,8 @@ A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
   512 frames, up to 256 ahead of the frame being sent. It reads at most 24 records and makes at most 3 frames each
   frame period. The output takes the oldest frame, adds its gate and sends it.
 - **The gate as edges.** A run's window `[on_h, off_h)` adds +1 at cell `on_h` and −1 at `off_h` in the ring (a short
-  list holds an edge beyond the ring); the output sums them cell by cell, so overlapping windows are ORed and a window
+  list holds an edge beyond the ring: 8 places, and the limits block's ceiling on the laser-off delay, §2.2, keeps
+  it to one edge at a time for a list that passed LIST_END); the output sums them cell by cell, so overlapping windows are ORed and a window
   with `off_h ≤ on_h` is nothing, as in §3. A frame goes out only once the generator is `1 + ceil(−on_delay_min / 20)`
   frames past it, so a negative laser-on delay can still open the gate before its run.
 - **The start.** After EXECUTE the generator fills the ring while idle frames go out (about 0.3 ms). The list's

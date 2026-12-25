@@ -28,8 +28,10 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020006u /* 2.0.6: FIRST_MARK refuses a mark that comes before the list's first JUMP_ABS or
-                                    * MOVE_ABS (its length depends on where the mirrors are when the list starts) */
+#define XY2_FW_VERSION 0x00020007u /* 2.0.7: FIRST_MARK also refuses a gate window that opens before the list's first
+                                    * JUMP_ABS or MOVE_ABS has ended its motion (the mirrors are then still coming
+                                    * from wherever the list found them), and a limits block's latest laser-off
+                                    * delay has a ceiling (XY2_OFF_DELAY_CEIL) */
 #define XY2_HEAD_NONE 0xFFFFFFFFu  /* STATUS's head_bad_raw when no frame has failed (a frame has 20 bits) */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
@@ -43,6 +45,10 @@ extern "C" {
 #define XY2_PACKED_WORDS 5   /* 20 cells x 8 bits for the PIO */
 #define XY2_ON_DELAY_FLOOR (-2500) /* the most negative laser-on delay any block may allow: 125 frames */
 #define XY2_ON_DELAY_CEIL 2500     /* the most positive */
+/* The latest laser-off delay any block may allow (on_delay_max + off_minus_on_max): 250 frames. It must stay within
+ * XY2_RING - XY2_AHEAD frames, so that a run's laser-off edge is inside the executor's ring before the next run's is
+ * placed (place_edge in xy2_core.c). */
+#define XY2_OFF_DELAY_CEIL 5000
 #define XY2_STATUS_SHIFT_MAX 4      /* a 16-bit status word in the 20-bit STATUS frame */
 #define XY2_BOARD_GATE_CEIL 100000u /* the longest board_gate_max any block may give, ticks: 1 s */
 #define XY2_STALL_MAX 256          /* records in a row that take no frames (rule STALL) */
@@ -52,7 +58,7 @@ extern "C" {
 #define XY2_GEN_RUN 3        /* frames generated per call while running (one is sent) */
 #define XY2_GEN_PREFILL 12   /* per call before the list's first frame (idle frames go out meanwhile) */
 #define XY2_RECS_PER_CALL 24 /* records read per call */
-#define XY2_FAR 8            /* gate edges beyond the ring */
+#define XY2_FAR 8            /* gate edges beyond the ring (a checked list has one at a time: place_edge) */
 /* the largest framed packet: header 5 + payload + CRC 4, COBS overhead, and the 0x00 */
 #define XY2_MAX_BODY (5 + XY2_MAX_PAYLOAD + 4)
 #define XY2_MAX_FRAME (XY2_MAX_BODY + XY2_MAX_BODY / 254 + 2)

@@ -293,8 +293,8 @@ def test_frames_with_ramps_negative_on_delay_and_overlaps():
     """MARK_RAMP, a negative laser-on delay (the gate opens before the run, which needs the lookahead), a laser-off
     delay shorter than the polygon delays, overlapping windows, long moves past the ring, and a hold at each end."""
     ran = 0
-    for lim, start, blob in _ramp_cases():
-        if xy2.check_list(blob, lim) is not None:
+    for lim, start, blob in _ramp_cases(32):                   # 32 lists, not 16: rule FIRST_MARK refuses more of them
+        if xy2.check_list(blob, lim) is not None:              # (a window that opens during the list's first jump)
             continue
         ran += 1
         f, rep, _ = _run_on_core(blob, lim, start=start)
@@ -355,7 +355,7 @@ def run_to_end(card, limit=100000):
 
 def test_driver_runs_a_layer_on_the_core(program):
     card, dev, cfg = make(program)
-    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020006
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020007
     assert dev.pos == card.park()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()
@@ -539,7 +539,8 @@ REPORT_KEYS = ("list", "list_crc", "bed", "end", "fault", "ticks", "gate_frames"
 
 
 def _report_from(dev, blob, start):
-    """Load, arm and run a list over packets on a device (the C core or the Python fake); its REPORT."""
+    """Load, arm and run a list over packets on a device (the C core or the Python fake); its REPORT. The list runs
+    from `start` (a GOTO), or with start None from wherever the device's mirrors are."""
     seq = [0]
 
     def req(t, p=b""):
@@ -550,7 +551,8 @@ def _report_from(dev, blob, start):
             code, rule, index = xy2.NAK_FMT.unpack(rp)
             raise xy2.Nak(code, where=f"0x{t:02x}", rule=rule, index=index)
         return rp
-    req(xy2.GOTO, struct.pack("<hh", *start))
+    if start is not None:
+        req(xy2.GOTO, struct.pack("<hh", *start))
     n = len(blob) // 12
     req(xy2.LIST_BEGIN, struct.pack("<BI", 1, n))
     for first in range(0, n, 84):
@@ -798,7 +800,7 @@ def test_no_accepted_list_is_over_the_limit_with_windows_out_of_list_order():
         lim = xy2.default_limits()
         lim.speed_floor = 1
         lim.on_delay_min, lim.on_delay_max = rng.choice([(-2500, 2500), (0, 1000), (-600, 2000)])
-        lim.off_minus_on_max = rng.choice([1000, 3000, 200])
+        lim.off_minus_on_max = rng.choice([1000, 2500, 200])   # 2500 + 2500: the laser-off delay's ceiling
         lim.beds[0]["gate_on_max"] = rng.choice([20, 60, 150, 300])
         b = lim.beds[0]
         cx, cy = (b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2
@@ -1019,7 +1021,8 @@ def test_no_accepted_list_holds_the_gate_past_the_limit_from_any_start():
     ran = 0
     passed = {xy2.JUMP_ABS: 0, xy2.MOVE_ABS: 0, None: 0}
     unplaced = refused = 0
-    for trial, (lim, goto, lead, blob) in enumerate(_any_start_cases(3000, 11)):
+    for trial, (lim, goto, lead, blob) in enumerate(_any_start_cases(3300, 11)):     # 3300, not 3000: FIRST_MARK
+        # now also refuses the lists whose first window opens during the first jump, and the counts below are kept
         want = xy2.check_list(blob, lim)
         assert xy2core.check_list(blob, lim) == want, trial
         unplaced += lead is None
@@ -1062,3 +1065,300 @@ def test_the_lists_first_move_needs_its_speed_whatever_length_the_walk_gives_it(
     later = b"".join([xy2.rec(xy2.JUMP_SPEED, v), xy2.rec(xy2.JUMP_ABS, 500, 0), xy2.rec(xy2.JUMP_SPEED, v),
                       xy2.rec(xy2.MOVE_ABS, 500, 0)] + tail)       # a later move of no length with mark speed unset
     assert xy2.check_list(later, lim, bed) is None and xy2core.check_list(later, lim, bed) is None
+
+
+# ---------------------------------------------------------------------------------------------------- first window
+def _gate_outside(lim, x, y, gate, bed=0):
+    """How many frames have the gate on while the commanded point is outside the bed's box."""
+    b = lim.beds[bed]
+    x, y = np.asarray(x), np.asarray(y)
+    inside = (x >= b["x_min"]) & (x <= b["x_max"]) & (y >= b["y_min"]) & (y <= b["y_max"])
+    return int(np.count_nonzero((np.asarray(gate) != 0) & ~inside))
+
+
+def _early_gate(lim, on=-2500, off=-1500, jump_delay=0, wait=None, marks=1, step=3000, then=()):
+    """Speeds, delays and power, a JUMP_ABS to (0, y_min + 5) on bed 0 (record 5), a WAIT if asked for, then `marks`
+    marks of `step` bits along x as one run at 20 bits a tick, and the records in `then`."""
+    y = lim.beds[0]["y_min"] + 5
+    R = xy2.rec
+    recs = [R(xy2.JUMP_SPEED, xy2.q16(20.0)), R(xy2.MARK_SPEED, xy2.q16(20.0)), R(xy2.SCANNER_DELAYS, jump_delay, 0),
+            R(xy2.LASER_DELAYS, on, off), R(xy2.POWER, 2000), R(xy2.JUMP_ABS, 0, y)]
+    if wait is not None:
+        recs.append(R(xy2.WAIT, wait))
+    recs += [R(xy2.MARK_ABS, step * (i + 1), y) for i in range(marks)]
+    return b"".join(recs + list(then) + [R(xy2.POWER, 0), R(xy2.END)])
+
+
+def test_a_gate_window_that_opens_during_the_lists_first_move_is_refused():
+    """The third review's finding. With a limits block that allows a negative laser-on delay, the first mark's gate
+    window can open during the list's first JUMP_ABS. That jump runs from wherever the mirrors are, here the
+    power-on point (0, 0), which is outside bed 0's box, and both walks take it from (0, 0) without looking at the
+    way there: they passed the list, and the core sent 124 frames with the gate on outside the box. Rule 19 now
+    refuses a window that opens before the list's first JUMP_ABS or MOVE_ABS has ended its motion, at the last mark
+    of the window's run, in C and in Python, and the core and the fake NAK it at LIST_END."""
+    lim = xy2.default_limits()
+    lim.on_delay_min = -2500                                     # a well-formed block: the floor the firmware allows
+    b = lim.beds[0]
+    assert not b["y_min"] <= 0 <= b["y_max"]                     # (0, 0) is outside bed 0's box
+    blob = _early_gate(lim)
+    fr = xy2.render(blob, start=(0, 0))                          # the list as the executor would send it from (0, 0)
+    assert _gate_outside(lim, fr["x"], fr["y"], fr["gate"]) == 124
+    assert xy2.check_list(blob, lim) == xy2core.check_list(blob, lim) == (19, 6)
+    for dev in _devices(lim):
+        with pytest.raises(xy2.Nak) as e:
+            _report_from(dev, blob, None)                        # no GOTO: from the power-on point
+        assert (e.value.code, e.value.rule, e.value.index) == (xy2.LIMIT, 19, 6), type(dev).__name__
+        assert str(e.value).startswith("0x12:") and dev.lists[1] is None                   # at LIST_END
+    R = xy2.rec
+    for kw, want in (
+            (dict(jump_delay=124), (19, 6)),                     # one frame short of the jump's end
+            (dict(jump_delay=125), None),                        # the window opens as the jump delay starts
+            (dict(wait=124), (19, 7)), (dict(wait=125), None),   # the same with a WAIT (the mark is record 7)
+            (dict(on=-1, off=0), (19, 6)), (dict(on=0, off=0), None),
+            (dict(marks=3, step=2000), (19, 8)),                 # a polyline: at the run's last mark
+            (dict(on=-2000, off=-2500, step=20), None),          # a window with no gate-on time is not a window
+            (dict(on=0, off=0, step=20, then=[R(xy2.LASER_DELAYS, -2500, -1500), R(xy2.MARK_ABS, 40, b["y_min"] + 5)]),
+             (19, 8)),                                           # a later run whose window reaches back that far
+            (dict(step=10), (19, 6))):                           # before RUN_SLOW, which this run also fails
+        blob = _early_gate(lim, **kw)
+        assert xy2.check_list(blob, lim) == xy2core.check_list(blob, lim) == want, kw
+    slow = _early_gate(lim, step=10, jump_delay=125)
+    assert xy2.check_list(slow, lim) == xy2core.check_list(slow, lim) == (xy2.R_RUN_SLOW, 6)
+    # a first MOVE_ABS is held to the same rule
+    for wait, want in ((124, (19, 7)), (125, None)):
+        y = b["y_min"] + 5
+        blob = b"".join([R(xy2.MARK_SPEED, xy2.q16(20.0)), R(xy2.LASER_DELAYS, -2500, -1500), R(xy2.POWER, 2000),
+                         R(xy2.MOVE_ABS, 0, y), R(xy2.WAIT, wait), R(xy2.MARK_ABS, 3000, y), R(xy2.POWER, 0),
+                         R(xy2.WAIT, 0), R(xy2.END)])
+        assert xy2.check_list(blob, lim) == xy2core.check_list(blob, lim) == (want and (19, 5)), wait
+
+
+def test_a_list_that_passes_has_no_gate_on_frame_outside_the_box_from_any_start():
+    """The lists of the test above that pass, run on the core from the power-on point (0, 0), which is outside bed
+    0's box, and from GOTO points at the box's corners: the frames are render's from that start, the gate comes on,
+    and no frame has the gate on with its point outside the box."""
+    lim = xy2.default_limits()
+    lim.on_delay_min = -2500
+    b = lim.beds[0]
+    for kw in (dict(jump_delay=125), dict(wait=125), dict(wait=300, marks=3, step=2000), dict(on=0, off=0)):
+        blob = _early_gate(lim, **kw)
+        assert xy2.check_list(blob, lim) is None and xy2core.check_list(blob, lim) is None
+        for start in (None, (b["x_min"], b["y_max"]), (b["x_max"], b["y_min"]), (0, b["y_min"] + 5)):
+            core, fake = _devices(lim)
+            for dev in (core, fake):
+                rep = _report_from(dev, blob, start)
+                assert rep["end"] == 1 and rep["fault"] == 0, (kw, start, type(dev).__name__)
+            f = core.list_frames()
+            _same_frames(xy2.render(blob, start=start or (0, 0)), f)
+            assert np.count_nonzero(f["gate"]) > 100 and _gate_outside(lim, f["x"], f["y"], f["gate"]) == 0
+
+
+# ---------------------------------------------------------------------------------------------------- far edges
+def _well_formed(raw):
+    try:
+        xy2.Limits.unpack(raw)
+        return True
+    except ValueError:
+        return False
+
+
+def _short_runs(lim, n_runs, lead_wait):
+    """n runs of one frame each (1100 bits at 1200 bits a tick, a NOP between them) on bed 0, with the latest
+    laser-off delay the block allows, after a WAIT of lead_wait frames. Returns the point to run it from and the
+    list."""
+    b = lim.beds[0]
+    cx, cy = -550, (b["y_min"] + b["y_max"]) // 2
+    R = xy2.rec
+    on = lim.on_delay_max
+    recs = [R(xy2.JUMP_SPEED, xy2.q16(40.0)), R(xy2.MARK_SPEED, xy2.q16(1200.0)), R(xy2.SCANNER_DELAYS, 0, 0),
+            R(xy2.LASER_DELAYS, on, on + lim.off_minus_on_max), R(xy2.POWER, 2000), R(xy2.JUMP_ABS, cx, cy),
+            R(xy2.WAIT, lead_wait)]
+    for i in range(n_runs):
+        recs += [R(xy2.MARK_ABS, cx + (1100 if i % 2 == 0 else 0), cy), R(xy2.NOP)]
+    return (cx, cy), b"".join(recs + [R(xy2.WAIT, 2000), R(xy2.POWER, 0), R(xy2.END)])
+
+
+@pytest.mark.parametrize("on_max, off_max", [(1000, 1000), (1000, 4000), (2500, 2500), (0, 5000), (1000, 4001),
+                                             (1000, 6000), (1000, 32767), (2500, 32767)])
+def test_no_list_a_well_formed_block_accepts_ends_in_list_error(L, on_max, off_max):
+    """The third review's second finding. The executor keeps a gate edge that lands beyond its 512-frame ring in a
+    list of 8 (XY2_FAR). A limits block could allow a laser-off delay of up to 35,267 (17.6 ms), and with it runs a
+    frame long left more than 8 edges waiting: both walks passed the list, the fake ran it to END and the core
+    ended it with fault LIST_ERROR. A block is now well formed only if on_delay_max + off_minus_on_max, the latest
+    laser-off delay a list can set, is at most 5000 (250 frames); the C core and Python decide it alike. Under every
+    well-formed block here, lists of 12 and of 300 one-frame runs at that latest delay run to END on the core and on
+    the fake, with render's frames."""
+    lim = xy2.default_limits()
+    lim.on_delay_max, lim.off_minus_on_max = on_max, off_max
+    raw = lim.pack()
+    ok = _well_formed(raw)
+    assert bool(L.t_limits_ok(raw)) == ok
+    if ok:
+        for n_runs, lead_wait in ((12, 0), (12, 250), (300, 0), (300, 250)):
+            start, blob = _short_runs(lim, n_runs, lead_wait)
+            assert xy2.check_list(blob, lim) is None and xy2core.check_list(blob, lim) is None
+            fr = xy2.render(blob, start=start)
+            core, fake = _devices(lim)
+            for dev in (core, fake):
+                rep = _report_from(dev, blob, start)
+                assert (rep["end"], xy2.FAULT_NAMES[rep["fault"]], rep["ticks"]) == (1, "none", fr["ticks"]), \
+                    (n_runs, lead_wait, type(dev).__name__)
+            _same_frames(fr, core.list_frames())
+    assert ok == (on_max + off_max <= 5000)
+
+
+def test_limits_laser_off_delay_has_a_ceiling_in_c_and_python(L):
+    """on_delay_max + off_minus_on_max at most 5000 (2.5 ms), in C and in Python alike: 5000 is well formed, 5001 is
+    not, wherever the two fields put it. The core and the fake refuse to store a block over it. The default block
+    has 2000."""
+    d = xy2.default_limits()
+    assert d.on_delay_max + d.off_minus_on_max == 2000 and L.t_limits_ok(d.pack()) and _well_formed(d.pack())
+    for on_min, on_max, off_max, ok in ((0, 1000, 4000, True), (0, 1000, 4001, False), (-2500, 2500, 2500, True),
+                                        (-2500, 2500, 2501, False), (0, 0, 5000, True), (0, 0, 5001, False),
+                                        (-200, -100, 5100, True), (-200, -100, 5101, False), (0, 1000, 6000, False),
+                                        (0, 1000, 32767, False), (-2500, -2500, 7500, True), (0, 2500, 0, True)):
+        lim = xy2.default_limits()
+        lim.on_delay_min, lim.on_delay_max, lim.off_minus_on_max = on_min, on_max, off_max
+        raw = lim.pack()
+        assert bool(L.t_limits_ok(raw)) == _well_formed(raw) == ok, (on_min, on_max, off_max)
+    rng = random.Random(12)
+    seen = {True: 0, False: 0}
+    for _ in range(3000):                                        # and they agree wherever the fields land
+        lim = xy2.default_limits()
+        lim.on_delay_min = rng.choice([0, -600, -2500])
+        lim.on_delay_max = rng.randrange(lim.on_delay_min, 2501)
+        lim.off_minus_on_max = rng.choice([rng.randrange(0, 32768), 5000 - lim.on_delay_max + rng.randrange(-2, 3)])
+        raw = lim.pack()
+        ok = lim.off_minus_on_max >= 0 and lim.on_delay_max + lim.off_minus_on_max <= 5000
+        assert bool(L.t_limits_ok(raw)) == _well_formed(raw) == ok
+        seen[ok] += 1
+    assert min(seen.values()) > 500, seen
+    for dev in (xy2core.CoreDevice(flash=None), xy2.FakeXy2Device(flash=None)):
+        for off_max, code in ((4001, xy2.BAD_ARG), (4000, None)):
+            lim = xy2.default_limits()
+            lim.off_minus_on_max, lim.writes = off_max, 1
+            dev.set_inputs(service=True)
+            dev.write(xy2.make_packet(xy2.LIMITS_WRITE, 5, lim.pack()))
+            rt, _, rp = xy2.parse_packet(dev.read(4096)[:-1])
+            assert (xy2.NAK_FMT.unpack(rp)[0] if rt == xy2.R_NAK else None) == code, (type(dev).__name__, off_max)
+    assert xy2.OFF_DELAY_CEIL == 5000
+
+
+def _answers(dev, steps):
+    """Send each step's packet to a device and name what came back; a callable step is run on the device instead."""
+    out = []
+    for seq, s in enumerate(steps, 1):
+        if callable(s):
+            s(dev)
+            continue
+        t, p = s
+        try:
+            dev.write(xy2.make_packet(t, seq, p))
+        except Exception as e:                                     # the model raised where the firmware answers
+            out.append(f"raises {type(e).__name__}")
+            continue
+        raw = dev.read(4096)
+        if not raw:
+            out.append("no reply")
+            continue
+        rt, rseq, rp = xy2.parse_packet(raw[:-1])
+        assert rseq == seq
+        if rt == xy2.R_NAK:
+            code, rule, index = xy2.NAK_FMT.unpack(rp)
+            out.append(f"NAK {xy2.NAK_NAMES.get(code, code)} rule {rule} index {index}")
+        else:
+            out.append("ACK" if rt == xy2.R_ACK else f"reply 0x{rt:02x} {rp.hex()}")
+    return out
+
+
+def _malformed_cases():
+    """(label, steps) for packets a correct host never sends: wrong payload lengths, a list number that is not 1 or
+    2, a bed the limits block no longer has, and a correction table's CRC after a new load has begun."""
+    P = struct.pack
+    one = xy2.rec(xy2.END)
+    end1 = (xy2.LIST_END, P("<BII", 1, 1, zlib.crc32(one)))
+    load1 = [(xy2.LIST_BEGIN, P("<BI", 1, 1)), (xy2.LIST_DATA, P("<BI", 1, 0) + one), end1]
+    hold = b"".join([xy2.rec(xy2.WAIT, 60000), xy2.rec(xy2.END)])  # a list that is still running after one frame
+    run_hold = [(xy2.LIST_BEGIN, P("<BI", 1, 2)), (xy2.LIST_DATA, P("<BI", 1, 0) + hold),
+                (xy2.LIST_END, P("<BII", 1, 2, zlib.crc32(hold))), (xy2.ARM, b""), (xy2.EXECUTE, b"\x01")]
+    lim1 = xy2.default_limits()
+    lim1.beds = lim1.beds[:1]
+    lim1.writes = 1
+    cfg3 = xy2.CONFIG_FMT.pack(xy2.PROTO, 250, 1, 0, 0, 0, 0, 0, 3)
+    one_bed = [(xy2.CONFIG, cfg3), lambda d: d.set_inputs(service=True), (xy2.LIMITS_WRITE, lim1.pack())]
+    dx = (np.arange(65 * 65).reshape(65, 65) % 7).astype(np.int16)
+    tab = xy2.CorrectionTable(dx, -dx, 1024)                       # not all zero: stale cells would show in a CRC
+    cb = tab.blob()
+    cells = tab.n ** 2
+    begin = (xy2.CORR_BEGIN, P("<HH", tab.n, tab.step))
+    table = [begin] + [(xy2.CORR_DATA, P("<I", f) + cb[4 * f:4 * min(f + 255, cells)]) for f in range(0, cells, 255)]
+    old_crc = (xy2.CORR_END, P("<IB", zlib.crc32(cb), 1))
+    zero_crc = (xy2.CORR_END, P("<IB", zlib.crc32(xy2.CorrectionTable.zero().blob()), 1))
+    cases = []
+    for name, t, sizes in (("CONFIG", xy2.CONFIG, (0, 12, 14)), ("LIST_BEGIN", xy2.LIST_BEGIN, (0, 4, 6)),
+                           ("LIST_DATA", xy2.LIST_DATA, (0, 2, 4)), ("LIST_END", xy2.LIST_END, (0, 8, 10)),
+                           ("EXECUTE", xy2.EXECUTE, (0, 2)), ("GOTO", xy2.GOTO, (0, 3, 5)),
+                           ("CORR_BEGIN", xy2.CORR_BEGIN, (0, 3, 5)), ("CORR_DATA", xy2.CORR_DATA, (0, 3)),
+                           ("CORR_END", xy2.CORR_END, (0, 4, 6))):
+        for n in sizes:
+            body = (b"\x01" + bytes(n))[:n]
+            cases.append((f"{name} with {n} bytes", [(t, body)]))
+            cases.append((f"{name} with {n} bytes, armed", [(xy2.ARM, b""), (t, body)]))
+    cases += [
+        ("LIMITS_WRITE with 127 bytes", [lambda d: d.set_inputs(service=True), (xy2.LIMITS_WRITE, lim1.pack()[:-1])]),
+        ("LIST_DATA and LIST_END with wrong lengths while a list is being loaded",
+         load1[:2] + [(xy2.LIST_DATA, b"\x01\x00"), (xy2.LIST_END, b"\x01" + bytes(7)), end1]),
+        ("GOTO with 3 bytes, then 4, while a list runs",
+         run_hold + [(xy2.GOTO, bytes(3)), (xy2.GOTO, P("<hh", 0, 11058))]),
+        ("CORR_END with 4 bytes while a table is being loaded", table + [(xy2.CORR_END, bytes(4)), old_crc]),
+    ]
+    for lst in (0, 3):
+        cases += [(f"LIST_BEGIN for list {lst}", [(xy2.LIST_BEGIN, P("<BI", lst, 1))]),
+                  (f"LIST_DATA for list {lst}", load1[:1] + [(xy2.LIST_DATA, P("<BI", lst, 0) + one)]),
+                  (f"LIST_END for list {lst}", [(xy2.LIST_END, P("<BII", lst, 0, 0))]),
+                  (f"LIST_END for list {lst} with list 1 loaded", load1 + [(xy2.LIST_END, P("<BII", lst, 1, zlib.crc32(one)))]),
+                  (f"EXECUTE for list {lst}", load1 + [(xy2.ARM, b""), (xy2.EXECUTE, bytes([lst]))])]
+    cases += [
+        ("CONFIG bed 3, a one-bed limits block, then GOTO", one_bed + [(xy2.GOTO, P("<hh", 0, 11058))]),
+        ("CONFIG bed 3, a one-bed limits block, then a list", one_bed + load1),
+        ("a table loaded, CORR_BEGIN, a bad CRC, then the old table's CRC",
+         table + [old_crc, begin, (xy2.CORR_END, P("<IB", 1, 1)), old_crc]),
+        ("a table loaded, a refused CORR_BEGIN, then the old table's CRC",
+         table + [old_crc, (xy2.CORR_BEGIN, P("<HH", 64, 1024)), old_crc]),
+        # the table's memory is not cleared by CORR_BEGIN: cells a load does not send keep what they held
+        ("a table loaded, CORR_BEGIN, then the old table's CRC over no new data", table + [old_crc, begin, old_crc]),
+        ("a table loaded, CORR_BEGIN, then a zero table's CRC over no new data", table + [old_crc, begin, zero_crc]),
+        ("half a table, then the whole table's CRC", table[:6] + [old_crc]),
+        ("a 33 x 33 load over a 65 x 65 table with no new data",
+         table + [old_crc, (xy2.CORR_BEGIN, P("<HH", 33, 2048)),
+                  (xy2.CORR_END, P("<IB", zlib.crc32(cb[:4 * 33 * 33]), 1))]),
+        ("a table loaded twice, the second with its ACK lost and CORR_END sent again",
+         table + [old_crc] + table + [old_crc, old_crc]),
+    ]
+    return cases
+
+
+def test_the_fake_answers_malformed_packets_as_the_core_does():
+    """The C core and FakeXy2Device give the same reply to every packet here, step by step: payloads of the wrong
+    length (NAK BAD_ARG, and the fake does not raise), lists 0 and 3, a bed that a new limits block no longer has
+    (both go back to bed 0), and the old correction table's CRC after CORR_BEGIN (no table is loaded then, and the
+    table's memory keeps the cells a new load does not send)."""
+    differ = []
+    for label, steps in _malformed_cases():
+        core = _answers(xy2core.CoreDevice(ticks_per_status=100), steps)
+        fake = _answers(xy2.FakeXy2Device(ticks_per_status=100), steps)
+        if core != fake:
+            differ.append(f"{label}: C core {core}, fake {fake}")
+    assert not differ, "\n".join(differ)
+    # the cases reach what they are meant to: the reviewer's four findings, as the C core answers them
+    cases = dict(_malformed_cases())
+    core = lambda label: _answers(xy2core.CoreDevice(ticks_per_status=100), cases[label])    # noqa: E731
+    bad_arg = "NAK BAD_ARG rule 0 index 0"
+    assert core("GOTO with 3 bytes") == [bad_arg] and core("LIST_END for list 3") == [bad_arg]
+    assert core("GOTO with 3 bytes, then 4, while a list runs")[-3:] == ["ACK", bad_arg, "NAK BUSY rule 0 index 0"]
+    assert core("CONFIG bed 3, a one-bed limits block, then GOTO") == ["ACK"] * 3
+    assert core("CONFIG bed 3, a one-bed limits block, then a list") == ["ACK"] * 5
+    assert core("a table loaded, CORR_BEGIN, a bad CRC, then the old table's CRC")[-3:] == \
+        ["ACK", "NAK CORR_CRC rule 0 index 0", "NAK CORR_CRC rule 0 index 0"]
+    assert core("a table loaded, CORR_BEGIN, then a zero table's CRC over no new data")[-1] == \
+        "NAK CORR_CRC rule 0 index 0"

@@ -320,11 +320,11 @@ test is still to run (§5.3).
 | Piece | What it does | Checked by |
 |---|---|---|
 | [`PROTOCOL.md`](PROTOCOL.md) (v2) | The link: packets, two lists of up to 16,384 records, the checks at LIST_END (refuse, never clamp), the limits block in flash, STATUS and REPORT | The two implementations below, held to each other |
-| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (69 tests) |
-| [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.6 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
+| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (81 tests) |
+| [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.7 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
 | [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (197 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
-| [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (23 tests, simulated clock); not run on a Pico |
+| [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (27 tests, simulated clock); not run on a Pico |
 
 How the Pico runs frames:
 - **Core 1 makes the frames.** It fills blocks of 16 frames (160 µs), up to four ahead. A DMA interrupt hands each
@@ -457,6 +457,11 @@ the points below, which are fixed, each with a test that fails on the code befor
 | A fault from the last run that the driver cleared at `connect()` left no trace (HEAD_STATUS, UNDERRUN, WATCHDOG_RESET, HW) | Logged at `connect()` as `SCAN_OLD_FAULT`, cleared or not |
 | With a controller that had stopped answering, the stop sequence sent STOP with all of the driver's retries (1.0 s) before EMOFF and the stages | STOP is sent once there. If a list still runs when the controller is disarmed at the end, STOP is sent again first |
 | The arming prompt called the last run's permit loss a loss "since the last layer". A refusal ended "Nothing was purged, heated or marked" wherever the check ran | Each is said only where it is so |
+| With a limits block that allows a negative laser-on delay, the first mark's gate window could open during the list's first jump, which runs from wherever the mirrors are: from the power-on point (0, 0), outside the d40 bed's box, an accepted list sent 124 frames with the gate on outside the box (the default block allows no negative laser-on delay) | Rule 19, `FIRST_MARK`, also refuses a gate window that opens before the list's first JUMP_ABS or MOVE_ABS has ended its motion, in C and in Python (firmware 2.0.7; PROTOCOL §3.2) |
+| A limits block could allow a laser-off delay of up to 17.6 ms. With 3 ms or more, a list of runs a frame long passed LIST_END and was ended by the executor with fault `LIST_ERROR`: more gate edges were waiting beyond its frame ring than it holds | A block is well formed only if `on_delay_max + off_minus_on_max`, the latest laser-off delay a list can set, is at most 5000 (2.5 ms), in C and in Python (firmware 2.0.7; PROTOCOL §2.2). The default block has 2000 |
+| The Python model of the controller that the tests use answered malformed packets differently from the C core (a wrong-length payload raised an error where the core answers NAK `BAD_ARG`; three more cases) | The model answers as the core does, and a test sends the same packets to both |
+| The host beat took any `stale_s`, so `inf` gave a feeder that never withholds. No test failed with the checks removed that keep a port from being opened again after `stop()`, or that keep a new start from feeding on the last run's check-in | `stale_s` must be longer than the feed period and at most 10 s. Tests for each (`tests/test_host_beat.py`, 27 tests) |
+| Lines that no test guarded: the reviewer removed each and the tests still passed (each of the three terms that make a layer complete after its list, the refusal to load onto a controller that is still running a list, and five more) | `tests/test_xy2_guards.py` (10 tests), each shown to fail with its line removed. Two are still without a test: the head check after EMON in `arm()`, and the supervisor's own 0.2 s check that names a list the controller stopped |
 
 **Fault codes.** No code was added. The controller's faults come up under the supervisor's existing ones, with the
 controller's own name and cause in the message:
@@ -527,6 +532,19 @@ was held again. `load_layer()` now plans from the position the controller report
   the rule needs a least gap in the limits block, and its value is a bench measurement (bring-up step 8).
 - PosAck in the status mask (F9). It needs F23's second step first: the controller acts on a single frame, so with
   PosAck in the mask a build would end at its first long jump (the review's `checks/posack_ignored.py`).
+
+**Known, and not changed** (from the second pass; read or measured in simulation, none tried on hardware):
+- A reply lost while the controller is armed costs the driver its reply timeout, 0.25 s, and the controller's host
+  watchdog trips after 250 ms without a packet. So one lost reply during a list cuts the list. It is reported as
+  cut, with the watchdog's name, and never as complete.
+- The beat's feeder looks for its Pico by port name once a second while the Pico is away. If the two Picos' names
+  swapped after both re-enumerated, it would write its three-byte query to the scan controller's port and read
+  there. The fix is the review's F10: open both ports by USB serial number.
+- The two lines the guard tests did not reach (the table above).
+- The review's own gate-low test list (`checks/commissioning_lists.py`, its last case) jumps to (0, 0) with no jump
+  speed set. Firmware 2.0.6 and later refuse that list (`NO_SPEED` at the jump): run from the park point it would
+  have stepped the mirrors there in no frames. With a JUMP_SPEED record before the jump it is accepted and runs as
+  the review meant: 101,500 frames, the gate never on, the asked power code for 1.0 s.
 
 ## 6. Field correction without correXion
 

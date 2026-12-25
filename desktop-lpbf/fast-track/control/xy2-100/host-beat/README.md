@@ -31,7 +31,9 @@ lease comes from the supervisor's loop, so the beat stops when the loop does.
 | The board powers up before the host program runs | The pin is low, so no edge reaches IN4 (the case §3a asks the host to avoid) |
 
 The three times are `HostBeat`'s arguments: `stale_s`, `period_s` and `lease_ms`. `stale_s` must be longer than the
-longest pause the supervisor's loop makes in a good build. `HostBeat.stats()` keeps the longest gap between two
+longest pause the supervisor's loop makes in a good build. `HostBeat` refuses a `stale_s` that is not a finite number of seconds, longer than
+`period_s` and at most 10 s (`STALE_MAX_S`). With no upper limit the feeder never withholds, and the beat goes on
+with the loop hung; at 10 s the latch clears under 11 s after a hang, with the other two times as they are. `HostBeat.stats()` keeps the longest gap between two
 check-ins with the controller armed (`worst_checkin_gap_armed_s`), the longest of all (`worst_checkin_gap_s`) and
 the longest between two feeds; the supervisor writes them into the build file with the controller's versions when
 it disarms the controller, and logs them (`HOST_BEAT`). It also counts
@@ -59,11 +61,12 @@ stops.
 
 ## What is tested, and what is not
 
-Tested, on a simulated clock (`tests/test_host_beat.py`, 23 tests): the Pico program's logic (silent until fed,
+Tested, on a simulated clock (`tests/test_host_beat.py`, 27 tests): the Pico program's logic (silent until fed,
 50 Hz while leased, low when the lease runs out, the 1 s cap, noise on the line, an over-long line dropped whole, the
 tick counter's wrap, the timer ending the lease while the loop is reading it); the feeder (feeds only while the loop
 checks in, runs through a 1.5 s upload, stops within the times above, opens its port again after the Pico has
-re-enumerated, feeds nothing to another device found on that port; and its thread, for 0.3 s on the real clock); and the
+re-enumerated, feeds nothing to another device found on that port, installs no port after `stop()`, feeds nothing
+after a new `start()` until the loop checks in again, refuses a `stale_s` out of its range; and its thread, for 0.3 s on the real clock); and the
 whole chain in the supervisor on the simulated machine, on the Python fake and on the firmware's C core: a build
 completes with P2 made by this chain, and a supervisor loop that hangs 0.3 s into a 4 s list has the list cut by
 the board about 2.8 s later, with the fault naming the host beat. Also: a beat on IN4 that the program isn't

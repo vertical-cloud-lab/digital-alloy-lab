@@ -349,6 +349,103 @@ def test_host_refuses_a_device_that_is_not_the_beat_pico():
         HostBeat(link=Other(), period_s=0.5, lease_ms=400)   # a lease shorter than the feed period would gap
 
 
+def test_host_refuses_a_stale_s_that_is_not_a_time_in_its_range():
+    """stale_s is a finite number of seconds, longer than the feed period and at most STALE_MAX_S. float("inf") was
+    taken before, and the feeder then never withheld. At the longest stale_s taken, the beat still stops after
+    the loop does."""
+    link = xy2rig.FakePico(Clock())
+    for bad in (float("inf"), float("-inf"), float("nan"), 0, -1.0, 0.05, 0.1, 10.001, 1e9, "2", None, True):
+        with pytest.raises(ValueError):
+            HostBeat(link=link, stale_s=bad, threaded=False)
+    with pytest.raises(ValueError):
+        HostBeat(link=link, stale_s=0.3, period_s=0.3, threaded=False)       # not longer than the feed period
+    for ok in (0.11, 1, 2.0, beat_mod.STALE_MAX_S):
+        assert HostBeat(link=link, stale_s=ok, threaded=False).stale_s == ok
+    assert beat_mod.STALE_MAX_S == 10.0
+    hb, pico, clk = make_beat(stale_s=beat_mod.STALE_MAX_S)
+    run(hb, pico, clk, 1.0, checkin_every=0.05)
+    t_stop = clk.t                                           # the loop stops for good
+    run(hb, pico, clk, beat_mod.STALE_MAX_S + 2.0)
+    assert not pico.p2() and hb.withheld > 0
+    assert t_stop + hb.stale_s - 0.2 <= pico.falls[-1] <= t_stop + hb.stale_s + hb.period_s + hb.lease_ms / 1000.0
+
+
+def test_host_start_does_not_feed_on_the_check_in_of_the_run_before():
+    """stop() forgets the last check-in. A start() within stale_s of it feeds nothing until the loop checks in
+    again."""
+    hb, pico, clk = make_beat()
+    run(hb, pico, clk, 1.0, checkin_every=0.05)
+    assert pico.p2() and hb.withheld == 0
+    hb.stop()                                                # the end of a run, 0.1 s after its last check-in
+    fed = hb.fed
+    hb.start()                                               # the next run starts at once: well within stale_s
+    run(hb, pico, clk, 1.0)                                  # its loop has not checked in yet
+    assert hb.fed == fed and hb.withheld == 10 and not hb.alive() and not pico.p2()
+    run(hb, pico, clk, 0.5, checkin_every=0.05)              # now it has
+    assert hb.fed > fed and pico.p2()
+
+
+def lost_port(monkeypatch):
+    """A HostBeat that opened its own port, running, with the loop checking in, after the Pico has gone from USB:
+    the port is closed and one try at opening it again has failed."""
+    clk, bus = Clock(), Bus(monkeypatch)
+    first = xy2rig.FakePico(clk)
+    bus.ports["/dev/ttyACM1"] = ("beat-sn", first)
+    hb = HostBeat(serial_number="beat-sn", clock=clk, threaded=False)
+    hb.open()
+    hb.start()
+    run(hb, first, clk, 0.5, checkin_every=0.05)
+    first.unplugged = True
+    del bus.ports["/dev/ttyACM1"]
+    run(hb, first, clk, 0.5, checkin_every=0.05)
+    assert hb.link is None and hb.running and hb.reopen_tries == 1 and hb.reopened == 0
+    return hb, clk, bus
+
+
+class CountedPico(xy2rig.FakePico):
+    closed = 0
+
+    def close(self):
+        self.closed += 1
+
+
+def test_host_reopen_that_outlasts_stop_does_not_install_its_port(monkeypatch):
+    """stop() comes while the feeder is opening the port again. The port it gets is closed and not installed: after
+    stop() the object holds no port, and the Pico found there is not fed."""
+    hb, clk, bus = lost_port(monkeypatch)
+    second = CountedPico(clk)                                # back on USB under another name
+    bus.ports["/dev/ttyACM2"] = ("beat-sn", second)
+
+    def opening(port):
+        hb.stop()                                            # the run ends while the port is being opened
+        return bus.open(port)
+    monkeypatch.setattr(beat_mod, "SerialLink", opening)
+    clk.t += beat_mod.REOPEN_S
+    hb.checkin()
+    assert hb.step() is False
+    assert hb.reopen_tries == 2 and not hb.running           # the try was made, and stop() ran inside it
+    assert hb.link is None and hb.reopened == 0 and second.closed == 1 and second.beat.feeds == 0
+
+
+def test_host_does_not_look_for_its_port_after_stop(monkeypatch):
+    """After stop() the feeder does not try to open a failed port again, even while the loop goes on checking in:
+    no port is opened, asked for its name or installed."""
+    hb, clk, bus = lost_port(monkeypatch)
+    second = CountedPico(clk)
+    bus.ports["/dev/ttyACM2"] = ("beat-sn", second)
+    opened = []
+    monkeypatch.setattr(beat_mod, "SerialLink", lambda port: opened.append(port) or bus.open(port))
+    hb.stop()
+    for _ in range(30):                                      # 3 s: three tries, if it were still running
+        hb.checkin()
+        assert hb.step() is False
+        clk.t += hb.period_s
+    assert opened == [] and hb.reopen_tries == 1 and hb.link is None and second.closed == 0
+    hb.start()                                               # the next run's start() without open(): it looks again
+    hb.checkin()
+    assert hb.step() is False and opened == ["/dev/ttyACM2"] and hb.link is second and hb.reopened == 1
+
+
 # ---------------------------------------------------------------------------------------------------- in the machine
 @pytest.fixture(scope="module")
 def long_square():
