@@ -112,7 +112,8 @@ def same_state_tables(summary: dict) -> list[str]:
             same = " (same)" if p != "s16" and c[p]["group"] == c["s16"]["group"] else ""
             return f"{c[p]['group']} {c[p]['kg_per_cost'] * 1e6:.3g}{same}"
         nref = {g: s.get("n_refined") for g, s in r["searches"].items() if s.get("n_refined") is not None}
-        L.append(f"| {r['seed']} | {r['t']} | {r['x_full']:.1f} | {r['n_records']['calphad']} | {cell('s16')} | "
+        L.append(f"| {r['seed']}{'' if r['seed'] in PLANNED_SEEDS else ' (extra)'} | {r['t']} | {r['x_full']:.1f} | "
+                 f"{r['n_records']['calphad']} | {cell('s16')} | "
                  f"{cell('s16_grad')} | {cell('all')} | {cell('full')} | "
                  f"{'all' if not r['opts'].get('refine_top') else 'best ' + str(r['opts']['refine_top'])} | "
                  f"{'yes' if r['s16_matches_log'] else 'no'} | {r['seconds']['search'] / 60:.0f} min |")
@@ -123,7 +124,9 @@ def same_state_tables(summary: dict) -> list[str]:
                                                                                      c["s16"].get("own"))
                                        for p in c if c[p].get("group")},
                      "search_seconds": r["seconds"]["search"], "refine_top": r["opts"].get("refine_top")})
-    L += ["", "**Per group, over the states:** the best knowledge gradient per dollar under each search divided by "
+    P = [r for r in S if r["seed"] in PLANNED_SEEDS]
+    L += ["", "**Per group, over the planned states** (seeds 0, 3 and 6; the extra states of other seeds are in the "
+          "rows above but not in these medians): the best knowledge gradient per dollar under each search divided by "
           "the 16-candidate search's (median and range over the states where the group had candidates and a "
           "positive 16-candidate value), and for atomization (powder), how far it was from being chosen: the chosen "
           "group's value divided by powder's, under the 16-candidate and the full search (median, range).", "",
@@ -131,7 +134,7 @@ def same_state_tables(summary: dict) -> list[str]:
     ratios = {}
     for g in GROUPS:
         rr = {p: [] for p in ("s16_grad", "all", "full")}
-        for r in S:
+        for r in P:
             s = r["searches"].get(g, {})
             v16 = s.get("s16", {}).get("kg_per_cost")
             if not s.get("s16", {}).get("n") or v16 is None or v16 <= 0:
@@ -144,7 +147,7 @@ def same_state_tables(summary: dict) -> list[str]:
             f = lambda v: f"{np.median(v):.2f} ({min(v):.2f}–{max(v):.2f})" if v else "n/a"  # noqa: E731
             L.append(f"| {g} | {f(rr['s16_grad'])} | {f(rr['all'])} | {f(rr['full'])} | {len(rr['full'])} |")
     gap = {"s16": [], "full": []}
-    for r in S:
+    for r in P:
         for p in gap:
             ch = r["choice"].get(p, {})
             pw = r["searches"].get("powder", {}).get(p, {})
@@ -154,16 +157,24 @@ def same_state_tables(summary: dict) -> list[str]:
           f"(range {min(gap['s16']):.3g}–{max(gap['s16']):.3g}, {len(gap['s16'])} states with a positive powder value); "
           f"full search median {np.median(gap['full']):.3g} (range {min(gap['full']):.3g}–{max(gap['full']):.3g}, "
           f"{len(gap['full'])} states)." if gap["s16"] and gap["full"] else "", ""]
-    n = len(rows)
+    planned = [w for w in rows if w["seed"] in PLANNED_SEEDS]
+    extra = [w for w in rows if w["seed"] not in PLANNED_SEEDS]
+    count = lambda ws, k: {p: sum(w[k].get(p, False) for w in ws) for p in ("s16_grad", "all", "full")}  # noqa: E731
+    n = len(planned)
     summary["same_state"] = {"states": rows, "ratios": ratios, "powder_gap": gap,
-                             "group_changes": {p: sum(r["group_changes"].get(p, False) for r in rows)
-                                               for p in ("s16_grad", "all", "full")},
-                             "input_changes": {p: sum(r["input_changes"].get(p, False) for r in rows)
-                                               for p in ("s16_grad", "all", "full")}, "n": n}
+                             "group_changes": count(planned, "group_changes"),
+                             "input_changes": count(planned, "input_changes"), "n": n,
+                             "extra": {"group_changes": count(extra, "group_changes"),
+                                       "input_changes": count(extra, "input_changes"), "n": len(extra)}}
     gc, ic = summary["same_state"]["group_changes"], summary["same_state"]["input_changes"]
-    L += [f"Over the {n} states, the chosen **group** changed in {gc['s16_grad']} (16+grad), {gc['all']} (all parents) "
-          f"and {gc['full']} (full); the chosen **parent or inputs** changed in {ic['s16_grad']}, {ic['all']} and "
-          f"{ic['full']}.", ""]
+    L += [f"Over the {n} planned states, the chosen **group** changed in {gc['s16_grad']} (16+grad), {gc['all']} "
+          f"(all parents) and {gc['full']} (full); the chosen **parent or inputs** changed in {ic['s16_grad']}, "
+          f"{ic['all']} and {ic['full']}."]
+    if extra:
+        xg, xi = summary["same_state"]["extra"]["group_changes"], summary["same_state"]["extra"]["input_changes"]
+        L[-1] += (f" In the {len(extra)} extra state{'s' if len(extra) > 1 else ''}: group {xg['s16_grad']}, {xg['all']} and {xg['full']}; parent "
+                  f"or inputs {xi['s16_grad']}, {xi['all']} and {xi['full']}.")
+    L += [""]
     L += fresh_tables(S, summary)
     return L
 
@@ -187,24 +198,25 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
     rows = []
     for r in S:
         fr, se = r["fresh"], r["searches"]
+        planned = r["seed"] in PLANNED_SEEDS  # the aggregates count the planned states only
         best = {}
         for p in parts:
             cand = [(fr[g][p]["mean"], g) for g in fr if p in fr[g]]
             best[p] = max(cand)[1] if cand else None
         for p in parts[1:]:
-            fch[p] += best[p] != best["s16"]
+            fch[p] += planned and best[p] != best["s16"]
         for p in parts:
             b, pw = best[p], fr.get("powder", {}).get(p)
-            if b and pw and pw["mean"] > 0:
+            if planned and b and pw and pw["mean"] > 0:
                 gap[p].append(fr[b][p]["mean"] / pw["mean"])
         for g in GROUPS:
             if g not in fr or "s16" not in fr[g]:
                 continue
             f16 = fr[g]["s16"]["mean"]
             for p in parts:
-                if p in fr[g] and se[g].get(p, {}).get("kg_per_cost", 0) > 0:
+                if planned and p in fr[g] and se[g].get(p, {}).get("kg_per_cost", 0) > 0:
                     shrink[p].append(fr[g][p]["mean"] / se[g][p]["kg_per_cost"])
-            if f16 > 0:
+            if planned and f16 > 0:
                 for p in parts[1:]:
                     if p in fr[g]:
                         ratios[g][p].append(fr[g][p]["mean"] / f16)
@@ -214,11 +226,13 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
                 v = fr[g][p]
                 ins = se[g][p]["kg_per_cost"] * 1e6
                 return (f"{ins:.3g} / " if p == "s16" else "") + f"{v['mean'] * 1e6:.3g} ± {(v['se'] or 0) * 1e6:.2g}"
-            L.append(f"| {r['seed']} | {r['t']} | {g} | " + " | ".join(cell(p) for p in parts) + " |")
+            L.append(f"| {r['seed']}{'' if planned else ' (extra)'} | {r['t']} | {g} | "
+                     + " | ".join(cell(p) for p in parts) + " |")
         rows.append({"seed": r["seed"], "t": r["t"], "choice_fresh": best})
     f = lambda v: f"{np.median(v):.2f} ({min(v):.2f}–{max(v):.2f}, {len(v)})" if v else "n/a"  # noqa: E731
-    L += ["", "Per group, each search's best re-scored out of sample, divided by the 16 candidates' best re-scored "
-          "the same way (median, range, states):", "", "| group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 |",
+    n_planned = sum(r["seed"] in PLANNED_SEEDS for r in S)
+    L += ["", "Per group, over the planned states, each search's best re-scored out of sample, divided by the 16 "
+          "candidates' best re-scored the same way (median, range, states):", "", "| group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 |",
           "|---|---|---|---|"]
     for g in GROUPS:
         if any(ratios[g].values()):
@@ -226,7 +240,8 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
     L += ["", "Out-of-sample value ÷ in-sample value of each search's best (median, range, group-states): "
           + "; ".join(f"{p} {f(shrink[p])}" for p in parts) + ".", "",
           "Choosing each search's group by the out-of-sample values instead, the group differs from the 16-candidate "
-          f"search's in {fch['s16_grad']} (16+grad), {fch['all']} (all parents) and {fch['full']} (full) of {len(S)} states. "
+          f"search's in {fch['s16_grad']} (16+grad), {fch['all']} (all parents) and {fch['full']} (full) of {n_planned} "
+          "planned states. "
           "Chosen ÷ powder out of sample: " + "; ".join(f"{p} {f(gap[p])}" for p in parts) + ".", ""]
     # PR 468's decision rule, fixed at 13:25 UTC on 2026-12-25 before the middle and late states
     # came in: the choices count as materially changed if the full search changes the chosen group
@@ -239,7 +254,6 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
           "chosen ÷ atomization, 16 / full (out of sample) | chosen ÷ atomization, 16 / full (in sample) |",
           "|---|---|---|---|---|---|---|"]
     both, near, x_both, x_near, n_extra = 0, 0, 0, 0, 0
-    n_planned = sum(r["seed"] in PLANNED_SEEDS for r in S)
     for r, row in zip(S, rows):
         c, fb = r["choice"], row["choice_fresh"]
         fr = r["fresh"]
@@ -277,14 +291,16 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
         i16, ifull = pg_in("s16"), pg_in("full")
         row.update({"group_change_in_sample": ins, "group_change_out_of_sample": oos, "powder_ratio_full": v_full,
                     "powder_ratio_in_sample": {"s16": i16[0], "full": ifull[0]}})
-        L.append(f"| {r['seed']} | {r['t']} | {r['n_records']['calphad']} | {c['s16']['group']} → {c['full']['group']}"
+        L.append(f"| {r['seed']}{'' if r['seed'] in PLANNED_SEEDS else ' (extra)'} | {r['t']} | "
+                 f"{r['n_records']['calphad']} | {c['s16']['group']} → {c['full']['group']}"
                  f"{' (changed)' if ins else ''} | {fb['s16']} → {fb['full']}{' (changed)' if oos else ''} | "
                  f"{pg('s16')[1]} / {s_full} | {i16[1]} / {ifull[1]} |")
     L += ["", f"**Decision rule** (fixed before the middle and late states came in, for the 9 planned states of seeds 0, "
           f"3 and 6): the full search changed the chosen group both in sample and out of sample in **{both}** of "
           f"{n_planned} states (material if at least 3), and brought atomization within 2 times of the chosen group out "
           f"of sample in **{near}** (material if at least 2)."
-          + (f" The extra states of other seeds, outside the rule: {x_both} and {x_near} of {n_extra}." if n_extra else ""), ""]
+          + (f" The extra state{'s' if n_extra > 1 else ''} of other seeds, outside the rule: {x_both} and {x_near} "
+             f"of {n_extra}." if n_extra else ""), ""]
     summary["same_state"]["fresh"] = {"ratios": ratios, "shrink": shrink, "group_changes": fch, "powder_gap": gap,
                                       "states": rows, "rule": {"group_both": both, "atomization_within_2": near,
                                                                "n": n_planned, "material": both >= 3 or near >= 2,

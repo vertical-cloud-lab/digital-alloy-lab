@@ -2005,6 +2005,33 @@
     },
     "search_seconds": 3620.000828069,
     "refine_top": 2
+   },
+   {
+    "seed": 8,
+    "t": 279,
+    "x": 21.775451950523312,
+    "compositions": 102,
+    "choice": {
+     "s16": "mech",
+     "s16_grad": "calphad",
+     "all": "mech",
+     "full": "calphad"
+    },
+    "s16_matches_log": true,
+    "group_changes": {
+     "s16": false,
+     "s16_grad": true,
+     "all": false,
+     "full": true
+    },
+    "input_changes": {
+     "s16": false,
+     "s16_grad": true,
+     "all": false,
+     "full": true
+    },
+    "search_seconds": 3079.911366416998,
+    "refine_top": 2
    }
   ],
   "ratios": {
@@ -2239,6 +2266,19 @@
    "full": 8
   },
   "n": 9,
+  "extra": {
+   "group_changes": {
+    "s16_grad": 1,
+    "all": 0,
+    "full": 1
+   },
+   "input_changes": {
+    "s16_grad": 1,
+    "all": 0,
+    "full": 1
+   },
+   "n": 1
+  },
   "fresh": {
    "ratios": {
     "calphad": {
@@ -2768,6 +2808,23 @@
       "s16": 11.125241873087829,
       "full": 10.960472658979937
      }
+    },
+    {
+     "seed": 8,
+     "t": 279,
+     "choice_fresh": {
+      "s16": "mech",
+      "s16_grad": "mech",
+      "all": "energy",
+      "full": "energy"
+     },
+     "group_change_in_sample": true,
+     "group_change_out_of_sample": true,
+     "powder_ratio_full": 11.69918241095744,
+     "powder_ratio_in_sample": {
+      "s16": 13.408156552635003,
+      "full": 11.49196691338436
+     }
     }
    ],
    "rule": {
@@ -2776,9 +2833,9 @@
     "n": 9,
     "material": false,
     "extra": {
-     "group_both": 0,
+     "group_both": 1,
      "atomization_within_2": 0,
-     "n": 0
+     "n": 1
     }
    }
   }

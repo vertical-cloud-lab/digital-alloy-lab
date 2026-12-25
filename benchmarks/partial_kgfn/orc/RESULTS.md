@@ -1429,6 +1429,7 @@ included.
 | 6:24 | 1 | 30 | single tracks → CALPHAD | single tracks (same) | 294 / 146 | ≤ 0 / 71 |
 | 6:193 | 12 | 94 | single tracks (same) | single tracks (same) | 189 / 205 | ≤ 0 / ≤ 0 |
 | 6:315 | 22 | 125 | single tracks (same) | single tracks (same) | 11 / 11 | 9 / 11 |
+| 8:279 (extra) | 22 | 102 | tensile → CALPHAD | tensile → single tracks | 13 / 11 | 9 / 12 |
 
 - **The chosen group** changed in sample at 3 of the 9 states (single tracks to CALPHAD at 3:17
   and 6:24, pads to single tracks at 0:275), and at 2 of them (3:17 and 0:275) out of sample as
@@ -1464,12 +1465,28 @@ count. Result: the group changed both ways at
 **2** of the 9 states, and atomization came within 2 times at **0**. **Not met**, so the
 choices are not materially changed, and no 48-seed rerun is proposed.
 
-**The cheaper settings.** Two checks of the settings above were queued after the 9 states: the
-atomization group alone at 3:308 with more effort (4 Sobol starts per parent, 20 iterations, the
-gradient step from the best 16 parents and all 16 candidates), and every group at 0:21 with the
-thorough settings (128 Sobol starts for CALPHAD, 8 refined; 4 per parent elsewhere; the gradient
-step from every parent and every candidate; 20 iterations). Both were still running when this was
-written; `tables.md` gets their results when they finish.
+**An extra late state** (seed 8's, run after the 9 when time allowed; outside the rule, and marked
+"(extra)" in the table). At 8:279 the full search changed the group both ways: in sample from
+tensile to CALPHAD (0.135 to 0.160 ×1e-6 per dollar), though CALPHAD's candidate re-scored at −0.02
+± 0.14; and out of sample from tensile (0.056 ± 0.018) to single tracks (0.126 ± 0.058), a
+candidate that scored only 0.018 in sample, so a step would not have taken it. Atomization stayed 9
+to 13 times below the chosen group both ways. Had the rule counted this state, the group criterion
+would have stood at 3 of 10, the count it required of 9, so that criterion is close; the
+atomization criterion would still have stood at 0.
+
+**The cheaper settings.** Two checks of the settings above were started after the 9 states, and one
+finished. **Atomization alone at 3:308 with more effort** (2 Sobol starts per parent, 391 starts in
+all; 20 iterations; the gradient step from the best 8 parents and the best 4 of the 16 candidates)
+found the same best value: 0.0484 ×1e-6 per dollar in sample against 0.0477 with the settings
+above, and −0.022 against −0.023 under the same fresh fantasies. So at the late state where
+atomization was closest in sample, the cheaper settings didn't understate it. **The whole full
+search at 0:21 with more effort** (4 Sobol starts per parent, 128 for CALPHAD with the gradient
+step from its best 8; every parent refined; 20 iterations) didn't finish. After 72 minutes it was
+still on single tracks, the third of five groups, and it was stopped at 17:55 UTC so that the
+session's last jobs could finish. So the cheaper settings are checked for one group at one state
+only. (A first try of both checks, with 4 starts per parent and 16 parents for atomization, was
+lost at 16:40 UTC, when the harness stopped the session's scheduler at its 2-hour limit and killed
+the jobs it had started.)
 
 **How far atomization was from being chosen in the stored runs.** Over the 48 stored (a) runs,
 16,883 steps, atomization was chosen at 65. At the 7,961 other steps where its best knowledge
