@@ -59,6 +59,10 @@ circuit as drawn.
 |---|---|---|---|---|
 | 1 | BOM line 82, U50 = C16360 (TI SN74LVC1G02DBVR) | JLCPCB and LCSC both show 0. JLC cannot quote the assembly with this line | Verified: read from JLC's parts library at 07:17, 07:52 and 07:57 UTC and from LCSC | BOM line to **C2859595** (TI SN74LVC1G02DBVT: the same chip on a 250-piece reel, 583 in stock, minimum 1). The placement row does not change: JLC's library footprint for the new number has pin 1 in the same corner, and the repo's own landing check places it right (190 of 190 land). Patch 01 changes the BOM line, `jlc_parts.py` and `jlc_bodies.json` |
 
+Not checked: whether JLC still holds parts from the first order. The Dec 23 review recorded that it would hold them
+until about Mon Dec 28 (`review/2026-12-23/README.md`); seeing whether any remain needs the account. If U50's are
+still held when the re-order is placed, the line can stay as it is. If not, C2859595.
+
 C7394016 (UMW) is **not a true drop-in**, though it would work here: same pinout and package, but CMOS input
 thresholds (0.7 and 0.3 × VCC against TI's 2.0 V and 0.8 V), 85 °C against 125 °C, 7.6 ns against 4.5 ns, and no CDM
 rating. Both data sheets were read. [`stock/REPORT.md`](stock/REPORT.md) has the comparison, the ranking of four
