@@ -12,7 +12,7 @@ mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the pu
 
 **Score: `regret_best_observed`.** Geometric-mean final regret (seeds):
 
-- runner old 1.00e-02 (19), runner dimscaled 4.99e-03 (48), runner dimscaled_r16 3.68e-03 (14), ORC MAP 9.80e-03 (48), ORC SAAS (a) 1.98e-03 (48), ORC median model (d) 3.13e-03 (48)
+- runner old 1.00e-02 (19), runner dimscaled 4.99e-03 (48), runner dimscaled_r16 3.67e-03 (20), ORC MAP 9.80e-03 (48), ORC SAAS (a) 1.98e-03 (48), ORC median model (d) 3.13e-03 (48)
 
 | first - second | on the seeds both have |
 |---|---|
@@ -22,13 +22,13 @@ mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the pu
 | runner dimscaled - ORC SAAS (a) | +0.40 [+0.27, +0.53], p 0.000, first better on 8 of 48 (2.5x) |
 | runner dimscaled - ORC median model (d) | +0.20 [+0.09, +0.31], p 0.001, first better on 15 of 48 (1.6x) |
 | ORC MAP - ORC SAAS (a) | +0.69 [+0.57, +0.82], p 0.000, first better on 4 of 48 (5.0x) |
-| runner dimscaled_r16 - runner dimscaled | -0.17 [-0.38, +0.05], p 0.173, first better on 10 of 14 (1.5x) |
-| runner dimscaled_r16 - ORC SAAS (a) | +0.23 [-0.02, +0.49], p 0.113, first better on 4 of 14 (1.7x) |
-| runner dimscaled_r16 - ORC MAP | -0.41 [-0.61, -0.20], p 0.003, first better on 12 of 14 (2.6x) |
+| runner dimscaled_r16 - runner dimscaled | -0.09 [-0.26, +0.08], p 0.328, first better on 13 of 20 (1.2x) |
+| runner dimscaled_r16 - ORC SAAS (a) | +0.34 [+0.13, +0.56], p 0.007, first better on 4 of 20 (2.2x) |
+| runner dimscaled_r16 - ORC MAP | -0.39 [-0.55, -0.23], p 0.000, first better on 17 of 20 (2.5x) |
 
 **Score: `regret_recommended`.** Geometric-mean final regret (seeds):
 
-- runner old 2.00e-02 (19), runner dimscaled 1.28e-02 (48), runner dimscaled_r16 1.25e-02 (14), ORC MAP 1.78e-02 (48), ORC SAAS (a) 4.66e-03 (48), ORC median model (d) 8.32e-03 (48)
+- runner old 2.00e-02 (19), runner dimscaled 1.28e-02 (48), runner dimscaled_r16 1.02e-02 (20), ORC MAP 1.78e-02 (48), ORC SAAS (a) 4.66e-03 (48), ORC median model (d) 8.32e-03 (48)
 
 | first - second | on the seeds both have |
 |---|---|
@@ -38,9 +38,9 @@ mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the pu
 | runner dimscaled - ORC SAAS (a) | +0.44 [+0.25, +0.62], p 0.000, first better on 10 of 48 (2.7x) |
 | runner dimscaled - ORC median model (d) | +0.19 [+0.01, +0.36], p 0.042, first better on 18 of 48 (1.5x) |
 | ORC MAP - ORC SAAS (a) | +0.58 [+0.39, +0.77], p 0.000, first better on 9 of 48 (3.8x) |
-| runner dimscaled_r16 - runner dimscaled | -0.01 [-0.30, +0.29], p 0.929, first better on 8 of 14 (1.0x) |
-| runner dimscaled_r16 - ORC SAAS (a) | +0.33 [-0.00, +0.64], p 0.074, first better on 4 of 14 (2.2x) |
-| runner dimscaled_r16 - ORC MAP | -0.30 [-0.55, -0.04], p 0.047, first better on 10 of 14 (2.0x) |
+| runner dimscaled_r16 - runner dimscaled | -0.11 [-0.33, +0.14], p 0.396, first better on 12 of 20 (1.3x) |
+| runner dimscaled_r16 - ORC SAAS (a) | +0.36 [+0.10, +0.59], p 0.013, first better on 4 of 20 (2.3x) |
+| runner dimscaled_r16 - ORC MAP | -0.32 [-0.52, -0.11], p 0.009, first better on 15 of 20 (2.1x) |
 
 **Calibration, step by step.** The runner's `old` rerun has ORC's recorded regrets at every step on 0 of 19 seeds. First step at which they differ, by seed: 0: 1, 1: 1, 2: 2, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2, 17: 1, 18: 1, 19: 1, 20: 1.
 
@@ -55,27 +55,27 @@ mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the pu
 | 20 | -0.33 [-0.43, -0.23] (2.1x) | +0.35 [+0.21, +0.48] (2.2x) | +0.17 [+0.06, +0.29] (1.5x) | +0.68 [+0.54, +0.81] (4.7x) |
 | 24 | -0.29 [-0.39, -0.20] (2.0x) | +0.40 [+0.27, +0.53] (2.5x) | +0.20 [+0.09, +0.31] (1.6x) | +0.69 [+0.57, +0.82] (5.0x) |
 
-**The wider search along the run** (`regret_best_observed`; `dimscaled_r16` - `dimscaled`, both on the runner, 14 seeds):
+**The wider search along the run** (`regret_best_observed`; `dimscaled_r16` - `dimscaled`, both on the runner, 20 seeds):
 
 | evaluations after the design | d |
 |---|---|
-| 4 | +0.02 [-0.12, +0.15] (1.1x) |
-| 8 | -0.01 [-0.12, +0.08] (1.0x) |
-| 12 | +0.06 [-0.06, +0.19] (1.2x) |
-| 16 | -0.02 [-0.15, +0.10] (1.1x) |
-| 20 | -0.12 [-0.33, +0.09] (1.3x) |
-| 21 | -0.12 [-0.35, +0.11] (1.3x) |
-| 22 | -0.12 [-0.35, +0.11] (1.3x) |
-| 23 | -0.14 [-0.35, +0.08] (1.4x) |
-| 24 | -0.17 [-0.38, +0.06] (1.5x) |
+| 4 | +0.01 [-0.09, +0.11] (1.0x) |
+| 8 | -0.04 [-0.16, +0.07] (1.1x) |
+| 12 | +0.05 [-0.07, +0.16] (1.1x) |
+| 16 | -0.05 [-0.15, +0.06] (1.1x) |
+| 20 | -0.06 [-0.22, +0.11] (1.1x) |
+| 21 | -0.06 [-0.24, +0.12] (1.2x) |
+| 22 | -0.06 [-0.24, +0.12] (1.2x) |
+| 23 | -0.07 [-0.25, +0.11] (1.2x) |
+| 24 | -0.09 [-0.26, +0.08] (1.2x) |
 
-Median wall-clock per run on the runner (loaded, so only a rough guide): dimscaled_r16 910 s, dimscaled 348 s, old 351 s.
+Median wall-clock per run on the runner (loaded, so only a rough guide): dimscaled_r16 855 s, dimscaled 348 s, old 351 s.
 
 ## The 20-input Manu (first session, 24 seeds, budget 2240)
 
 **Score: `regret_best_observed`.** Geometric-mean final regret (seeds):
 
-- runner old 4.09e-03 (24), runner dimscaled 2.87e-03 (24), runner dimscaled_r16 5.61e-04 (24), runner old_r16 2.98e-03 (20), ORC MAP 5.51e-03 (24), ORC SAAS (a) 6.89e-04 (24), ORC median model (d) 6.67e-04 (24)
+- runner old 4.09e-03 (24), runner dimscaled 2.87e-03 (24), runner dimscaled_r16 5.61e-04 (24), runner old_r16 5.22e-03 (24), ORC MAP 5.51e-03 (24), ORC SAAS (a) 6.89e-04 (24), ORC median model (d) 6.67e-04 (24)
 
 | first - second | on the seeds both have |
 |---|---|
@@ -88,12 +88,12 @@ Median wall-clock per run on the runner (loaded, so only a rough guide): dimscal
 | runner dimscaled_r16 - runner dimscaled | -0.71 [-1.19, -0.23], p 0.009, first better on 15 of 24 (5.1x) |
 | runner dimscaled_r16 - ORC SAAS (a) | -0.09 [-0.75, +0.57], p 0.798, first better on 14 of 24 (1.2x) |
 | runner dimscaled_r16 - ORC MAP | -0.99 [-1.51, -0.48], p 0.001, first better on 16 of 24 (9.8x) |
-| runner old_r16 - runner old | +0.13 [-0.41, +0.65], p 0.642, first better on 9 of 20 (1.4x) |
-| runner old_r16 - ORC MAP | -0.25 [-0.68, +0.17], p 0.293, first better on 13 of 20 (1.8x) |
-| runner old_r16 - ORC SAAS (a) | +0.63 [-0.11, +1.40], p 0.131, first better on 8 of 20 (4.3x) |
-| runner dimscaled_r16 - runner old_r16 | -0.87 [-1.37, -0.39], p 0.003, first better on 14 of 20 (7.5x) |
+| runner old_r16 - runner old | +0.11 [-0.36, +0.54], p 0.661, first better on 11 of 24 (1.3x) |
+| runner old_r16 - ORC MAP | -0.02 [-0.47, +0.42], p 0.920, first better on 14 of 24 (1.1x) |
+| runner old_r16 - ORC SAAS (a) | +0.88 [+0.19, +1.56], p 0.023, first better on 8 of 24 (7.6x) |
+| runner dimscaled_r16 - runner old_r16 | -0.97 [-1.46, -0.50], p 0.001, first better on 17 of 24 (9.3x) |
 
-Runs that end stuck (final regret above 0.01): runner old 12 of 24, runner dimscaled 10 of 24, runner dimscaled_r16 7 of 24, runner old_r16 10 of 20, ORC MAP 10 of 24, ORC SAAS (a) 3 of 24, ORC median model (d) 4 of 24.
+Runs that end stuck (final regret above 0.01): runner old 12 of 24, runner dimscaled 10 of 24, runner dimscaled_r16 7 of 24, runner old_r16 14 of 24, ORC MAP 10 of 24, ORC SAAS (a) 3 of 24, ORC median model (d) 4 of 24.
 
 The wider search against the published one, split by where the runs end (24 seeds both have):
 
@@ -133,21 +133,21 @@ On the 16 seeds where neither the wider-search MAP run nor ORC's SAAS (a) run en
 | 23 | -0.70 [-1.18, -0.24] (5.0x) |
 | 24 | -0.71 [-1.19, -0.23] (5.1x) |
 
-**The wider search along the run** (`regret_best_observed`; `old_r16` - `old`, both on the runner, 20 seeds):
+**The wider search along the run** (`regret_best_observed`; `old_r16` - `old`, both on the runner, 24 seeds):
 
 | evaluations after the design | d |
 |---|---|
-| 4 | -0.01 [-0.11, +0.10] (1.0x) |
-| 8 | +0.09 [-0.07, +0.26] (1.2x) |
-| 12 | +0.30 [+0.01, +0.63] (2.0x) |
-| 16 | +0.14 [-0.24, +0.54] (1.4x) |
-| 20 | +0.12 [-0.31, +0.53] (1.3x) |
-| 21 | +0.14 [-0.36, +0.63] (1.4x) |
-| 22 | +0.07 [-0.40, +0.56] (1.2x) |
-| 23 | +0.18 [-0.32, +0.68] (1.5x) |
-| 24 | +0.13 [-0.41, +0.65] (1.4x) |
+| 4 | -0.00 [-0.09, +0.09] (1.0x) |
+| 8 | +0.08 [-0.05, +0.22] (1.2x) |
+| 12 | +0.26 [+0.02, +0.54] (1.8x) |
+| 16 | +0.11 [-0.21, +0.44] (1.3x) |
+| 20 | +0.09 [-0.26, +0.43] (1.2x) |
+| 21 | +0.11 [-0.30, +0.52] (1.3x) |
+| 22 | +0.05 [-0.35, +0.46] (1.1x) |
+| 23 | +0.15 [-0.27, +0.57] (1.4x) |
+| 24 | +0.11 [-0.35, +0.55] (1.3x) |
 
-Median wall-clock per run on the runner (loaded, so only a rough guide): dimscaled_r16 188 s, dimscaled 97 s, old_r16 234 s, old 136 s.
+Median wall-clock per run on the runner (loaded, so only a rough guide): dimscaled_r16 188 s, dimscaled 97 s, old_r16 233 s, old 136 s.
 
 ## pKGFN on the 20-input Manu (first session, 24 seeds, the recommendation at cost 2240)
 

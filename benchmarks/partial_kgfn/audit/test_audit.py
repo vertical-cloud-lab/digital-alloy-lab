@@ -440,7 +440,8 @@ def test_default_priors_halve_the_map_arms_regret_on_the_lpbf_network():
 def test_a_wider_search_lowers_the_20_input_manu_map_arm_to_the_saas_arm():
     """Finding 9: on the 20-input Manu the default-prior MAP arm rerun with 16 restarts from 512
     raw samples (published: 4 from 128) ends 5.1x lower on the same 24 seeds, level with ORC's
-    SAAS (a) arm, whose search is the published one."""
+    SAAS (a) arm, whose search is the published one. The arm with the published priors does not
+    gain from the same search and stays 7.6x behind SAAS, so it takes both changes."""
     rerun = HERE / "map_rerun_raw" / "manu_hd8" / "eifn" / "q1"
     orc = PK / "orc" / "results" / "step3_hd8" / "eifn" / "q1"
     narrow = lg([_final(rerun / f"pending_map_dimscaled_seed{s}.json") for s in range(24)])
@@ -454,6 +455,15 @@ def test_a_wider_search_lowers_the_20_input_manu_map_arm_to_the_saas_arm():
     assert abs(m) < 0.15 and lo < 0 < hi
     both = (narrow < -2) & (wide < -2)  # runs that end below 0.01 with either search
     assert int(both.sum()) == 13 and float((wide - narrow)[both].mean()) < -0.6
+    # the published priors with the same wider search: no gain, and still about 8x behind SAAS
+    old_narrow = lg([_final(rerun / f"pending_map_old_seed{s}.json") for s in range(24)])
+    old_wide = lg([_final(rerun / f"pending_map_old_r16_seed{s}.json") for s in range(24)])
+    m, lo, hi, p = paired(old_wide - old_narrow)
+    assert abs(m) < 0.2 and lo < 0 < hi
+    m, lo, hi, p = paired(old_wide - saas)
+    assert 0.8 < m < 0.95 and lo > 0
+    m, lo, hi, p = paired(wide - old_wide)
+    assert m < -0.9 and hi < -0.4
 
 
 def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
