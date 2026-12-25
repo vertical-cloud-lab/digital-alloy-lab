@@ -1,0 +1,148 @@
+{
+ "rules": "jlc_limits_teeth.kicad_dru",
+ "kicad": "9.0.8",
+ "boards": {
+  "round2": {
+   "violations": 720,
+   "unconnected": 0,
+   "by_rule": {
+    "annular_width | T via ring 0.16 (measured 0.149 to 0.15)": {
+     "count": 199,
+     "smallest_actual_mm": 0.15,
+     "example": [
+      [
+       "Via [+12V_L] on F.Cu - B.Cu",
+       {
+        "x": 85.8625,
+        "y": 75.65
+       }
+      ]
+     ],
+     "severity": "error"
+    },
+    "clearance | T copper spacing 0.16 (measured 0.15)": {
+     "count": 216,
+     "smallest_actual_mm": 0.15,
+     "example": [
+      [
+       "Pad 1 [GND] of U12 on F.Cu",
+       {
+        "x": 64.6,
+        "y": 22.25
+       }
+      ],
+      [
+       "Pad 2 [WD_HB] of U12 on F.Cu",
+       {
+        "x": 64.6,
+        "y": 22.75
+       }
+      ]
+     ],
+     "severity": "error"
+    },
+    "copper_edge_clearance | T edge 0.7 (measured 0.65)": {
+     "count": 1,
+     "smallest_actual_mm": 0.65,
+     "example": [
+      [
+       "Segment on Edge.Cuts",
+       {
+        "x": 166.0,
+        "y": 0.0
+       }
+      ],
+      [
+       "Via [BUCK_FB] on F.Cu - B.Cu",
+       {
+        "x": 165.05,
+        "y": 30.27
+       }
+      ]
+     ],
+     "severity": "error"
+    },
+    "copper_sliver | board setup or built-in check": {
+     "count": 2,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "hole_clearance | T hole to other-net copper 0.31 (measured 0.30)": {
+     "count": 4,
+     "smallest_actual_mm": 0.3023,
+     "example": [
+      [
+       "Pad 1 [+12V_L] of TP40 on F.Cu",
+       {
+        "x": 82.8625,
+        "y": 73.55
+       }
+      ],
+      [
+       "Via [NARM] on F.Cu - B.Cu",
+       {
+        "x": 82.6945,
+        "y": 74.7405
+       }
+      ]
+     ],
+     "severity": "error"
+    },
+    "hole_to_hole | T hole-to-hole 0.27 (measured 0.265)": {
+     "count": 1,
+     "smallest_actual_mm": 0.2651,
+     "example": [
+      [
+       "Via [GND] on F.Cu - B.Cu",
+       {
+        "x": 133.015,
+        "y": 2.5
+       }
+      ],
+      [
+       "Via [GND] on F.Cu - B.Cu",
+       {
+        "x": 132.45,
+        "y": 2.51
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "silk_edge_clearance | board setup or built-in check": {
+     "count": 12,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_over_copper | board setup or built-in check": {
+     "count": 85,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "track_dangling | board setup or built-in check": {
+     "count": 1,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "track_width | board setup or built-in check": {
+     "count": 199,
+     "smallest_actual_mm": 0.2,
+     "example": [
+      [
+       "Track [+3V3] on F.Cu, length 0.8972 mm",
+       {
+        "x": 72.6,
+        "y": 30.75
+       }
+      ]
+     ],
+     "severity": "error"
+    }
+   }
+  }
+ }
+}

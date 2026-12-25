@@ -1,0 +1,962 @@
+{
+ "source": "https://jlcpcb.com/capabilities/pcb-capabilities (multilayer, 1 oz), read 2026-12-25",
+ "boards": {
+  "revA": {
+   "track_width": {
+    "jlc": "Min. track width, multilayer 1 oz",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.2,
+    "where": "627 tracks of this width",
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "track_spacing": {
+    "jlc": "Min. spacing, multilayer 1 oz",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "track IN1 on In2.Cu",
+     [
+      68.392,
+      39.14
+     ],
+     "track IN2 on In2.Cu",
+     [
+      68.143,
+      37.881
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pad_to_track": {
+    "jlc": "Pad to track clearance (1 oz): min 0.1 mm, stay well above if possible",
+    "limit_mm": 0.1,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "U54.1 (GATE_DRV)",
+     [
+      86.8625,
+      37.55
+     ],
+     "track NDWELL on F.Cu",
+     [
+      87.777,
+      37.196
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "mask_opening_to_track": {
+    "jlc": "Keep at least 0.09 mm between solder mask openings and neighboring traces",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "U54.1 (GATE_DRV)",
+     [
+      86.8625,
+      37.55
+     ],
+     "track NDWELL on F.Cu",
+     [
+      87.777,
+      37.196
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "mask openings are the pads themselves (expansion 0), so this is the pad to track gap"
+   },
+   "smd_pad_to_pad": {
+    "jlc": "SMD pad to pad clearance, different nets",
+    "limit_mm": 0.15,
+    "recommended_mm": null,
+    "measured_mm": 0.15,
+    "where": [
+     "U24.5 (L_CS)",
+     [
+      94.1125,
+      64.975
+     ],
+     "U24.6 (L_SCLK)",
+     [
+      94.1125,
+      64.325
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "via_hole_to_hole": {
+    "jlc": "Via hole-to-hole spacing",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.2641,
+    "where": [
+     "via GND_L",
+     [
+      106.75,
+      72.365
+     ],
+     "via GND_L",
+     [
+      107.3,
+      72.24
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pad_hole_to_hole": {
+    "jlc": "Pad hole-to-hole spacing",
+    "limit_mm": 0.45,
+    "recommended_mm": null,
+    "measured_mm": 0.55,
+    "where": [
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      2.6,
+      5.0
+     ],
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      5.0,
+      5.0
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "via_hole_to_track": {
+    "jlc": "Via hole to track",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.3016,
+    "where": [
+     "via XY_Y",
+     [
+      32.8469,
+      43.8205
+     ],
+     "track +5V on In2.Cu",
+     [
+      29.803,
+      41.698
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pth_to_track": {
+    "jlc": "PTH to track: 0.35 mm is recommended, minimum 0.28 mm",
+    "limit_mm": 0.28,
+    "recommended_mm": 0.35,
+    "measured_mm": 0.4518,
+    "where": [
+     "PS2.1 (GND)",
+     [
+      110.7,
+      46.19
+     ],
+     "track IN1 on In2.Cu",
+     [
+      108.789,
+      45.138
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "npth_to_track": {
+    "jlc": "NPTH to track",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": null,
+    "where": null,
+    "meets_limit": null,
+    "meets_recommended": null,
+    "note": "0 unplated holes on the board"
+   },
+   "inner_via_hole_to_copper": {
+    "jlc": "Inner layer via hole to copper clearance",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.3016,
+    "where": [
+     "via XY_Y",
+     [
+      32.8469,
+      43.8205
+     ],
+     "track +5V on In2.Cu",
+     [
+      29.803,
+      41.698
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "inner_pth_hole_to_copper": {
+    "jlc": "Inner layer PTH pad hole to copper clearance",
+    "limit_mm": 0.3,
+    "recommended_mm": null,
+    "measured_mm": 0.4518,
+    "where": [
+     "PS2.1 (GND)",
+     [
+      110.7,
+      46.19
+     ],
+     "track IN1 on In2.Cu",
+     [
+      108.789,
+      45.138
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pth_annular_ring": {
+    "jlc": "PTH annular ring, multilayer 1 oz: recommended 0.20 mm or above, absolute minimum 0.15 mm",
+    "limit_mm": 0.15,
+    "recommended_mm": 0.2,
+    "measured_mm": 0.15,
+    "where": [
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      2.6,
+      5.0
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": false,
+    "note": "32 plated pad holes under the recommended 0.20 mm, in MH1, MH2, MH3, MH4; smallest ring outside those parts 0.300 mm"
+   },
+   "via_diameter_minus_hole": {
+    "jlc": "Via diameter should be 0.1 mm (0.15 mm preferred) larger than the via hole",
+    "limit_mm": 0.1,
+    "recommended_mm": 0.15,
+    "measured_mm": 0.3,
+    "where": "343 vias; sizes [(0.6, 0.3), (0.8, 0.4)]",
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "via_hole": {
+    "jlc": "Min. via hole 0.15 mm, preferred 0.2 mm; 0.3 mm and up carries no surcharge",
+    "limit_mm": 0.15,
+    "recommended_mm": 0.2,
+    "measured_mm": 0.3,
+    "where": "smallest of 343",
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "copper_to_edge": {
+    "jlc": "Copper clearance from routed board edges",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.65,
+    "where": [
+     "pour GND_H on F.Cu",
+     [
+      12.61,
+      75.55
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "outline taken as the rectangle 0.0, 0.0 to 166.0, 100.0"
+   },
+   "mask_bridge": {
+    "jlc": "Solder mask bridge, 1 oz, green: min pad spacing 0.10 mm",
+    "limit_mm": 0.1,
+    "recommended_mm": null,
+    "measured_mm": 0.15,
+    "where": [
+     "U24.3 (DAC_OUT)",
+     [
+      89.8875,
+      64.325
+     ],
+     "U24.4 (DAC_OUT)",
+     [
+      89.8875,
+      64.975
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "between any two pad openings that do not touch, same net or not"
+   },
+   "plugged_vias_note": {
+    "jlc": "Plugged vias should have 0.35 mm or more clearance from other solder mask openings (only if 'Plugged' is chosen)",
+    "vias_closer_than_0.35_mm_to_a_front_pad_opening": 329,
+    "of": 343
+   },
+   "_counts": {
+    "tracks": 1122,
+    "arcs": 0,
+    "vias": 343,
+    "smd_pads": 631,
+    "plated_pad_holes": 102,
+    "unplated_holes": 0,
+    "pour_pieces": 49
+   }
+  },
+  "round2": {
+   "track_width": {
+    "jlc": "Min. track width, multilayer 1 oz",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.2,
+    "where": "896 tracks of this width",
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "track_spacing": {
+    "jlc": "Min. spacing, multilayer 1 oz",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "track IN1 on In2.Cu",
+     [
+      68.392,
+      39.14
+     ],
+     "track IN2 on In2.Cu",
+     [
+      68.143,
+      37.881
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pad_to_track": {
+    "jlc": "Pad to track clearance (1 oz): min 0.1 mm, stay well above if possible",
+    "limit_mm": 0.1,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "U54.1 (GATE_DRV)",
+     [
+      86.8625,
+      37.55
+     ],
+     "track NDWELL on F.Cu",
+     [
+      87.777,
+      37.196
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "mask_opening_to_track": {
+    "jlc": "Keep at least 0.09 mm between solder mask openings and neighboring traces",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "U54.1 (GATE_DRV)",
+     [
+      86.8625,
+      37.55
+     ],
+     "track NDWELL on F.Cu",
+     [
+      87.777,
+      37.196
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "mask openings are the pads themselves (expansion 0), so this is the pad to track gap"
+   },
+   "smd_pad_to_pad": {
+    "jlc": "SMD pad to pad clearance, different nets",
+    "limit_mm": 0.15,
+    "recommended_mm": null,
+    "measured_mm": 0.15,
+    "where": [
+     "U24.5 (L_CS)",
+     [
+      94.1125,
+      64.975
+     ],
+     "U24.6 (L_SCLK)",
+     [
+      94.1125,
+      64.325
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "via_hole_to_hole": {
+    "jlc": "Via hole-to-hole spacing",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.2652,
+    "where": [
+     "via GND",
+     [
+      133.015,
+      2.5
+     ],
+     "via GND",
+     [
+      132.45,
+      2.51
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pad_hole_to_hole": {
+    "jlc": "Pad hole-to-hole spacing",
+    "limit_mm": 0.45,
+    "recommended_mm": null,
+    "measured_mm": 0.55,
+    "where": [
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      2.6,
+      5.0
+     ],
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      5.0,
+      5.0
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "via_hole_to_track": {
+    "jlc": "Via hole to track",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.3016,
+    "where": [
+     "via XY_Y",
+     [
+      32.8469,
+      43.8205
+     ],
+     "track +5V on In2.Cu",
+     [
+      29.803,
+      41.698
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pth_to_track": {
+    "jlc": "PTH to track: 0.35 mm is recommended, minimum 0.28 mm",
+    "limit_mm": 0.28,
+    "recommended_mm": 0.35,
+    "measured_mm": 0.4518,
+    "where": [
+     "PS2.1 (GND)",
+     [
+      110.7,
+      46.19
+     ],
+     "track IN1 on In2.Cu",
+     [
+      108.789,
+      45.138
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "npth_to_track": {
+    "jlc": "NPTH to track",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": null,
+    "where": null,
+    "meets_limit": null,
+    "meets_recommended": null,
+    "note": "0 unplated holes on the board"
+   },
+   "inner_via_hole_to_copper": {
+    "jlc": "Inner layer via hole to copper clearance",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.3016,
+    "where": [
+     "via XY_Y",
+     [
+      32.8469,
+      43.8205
+     ],
+     "track +5V on In2.Cu",
+     [
+      29.803,
+      41.698
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "inner_pth_hole_to_copper": {
+    "jlc": "Inner layer PTH pad hole to copper clearance",
+    "limit_mm": 0.3,
+    "recommended_mm": null,
+    "measured_mm": 0.4518,
+    "where": [
+     "PS2.1 (GND)",
+     [
+      110.7,
+      46.19
+     ],
+     "track IN1 on In2.Cu",
+     [
+      108.789,
+      45.138
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pth_annular_ring": {
+    "jlc": "PTH annular ring, multilayer 1 oz: recommended 0.20 mm or above, absolute minimum 0.15 mm",
+    "limit_mm": 0.15,
+    "recommended_mm": 0.2,
+    "measured_mm": 0.15,
+    "where": [
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      2.6,
+      5.0
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": false,
+    "note": "32 plated pad holes under the recommended 0.20 mm, in MH1, MH2, MH3, MH4; smallest ring outside those parts 0.300 mm"
+   },
+   "via_diameter_minus_hole": {
+    "jlc": "Via diameter should be 0.1 mm (0.15 mm preferred) larger than the via hole",
+    "limit_mm": 0.1,
+    "recommended_mm": 0.15,
+    "measured_mm": 0.3,
+    "where": "351 vias; sizes [(0.6, 0.3), (0.8, 0.4)]",
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "via_hole": {
+    "jlc": "Min. via hole 0.15 mm, preferred 0.2 mm; 0.3 mm and up carries no surcharge",
+    "limit_mm": 0.15,
+    "recommended_mm": 0.2,
+    "measured_mm": 0.3,
+    "where": "smallest of 351",
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "copper_to_edge": {
+    "jlc": "Copper clearance from routed board edges",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.65,
+    "where": [
+     "via BUCK_FB",
+     [
+      165.05,
+      30.27
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "outline taken as the rectangle 0.0, 0.0 to 166.0, 100.0"
+   },
+   "mask_bridge": {
+    "jlc": "Solder mask bridge, 1 oz, green: min pad spacing 0.10 mm",
+    "limit_mm": 0.1,
+    "recommended_mm": null,
+    "measured_mm": 0.15,
+    "where": [
+     "U24.3 (DAC_OUT)",
+     [
+      89.8875,
+      64.325
+     ],
+     "U24.4 (DAC_OUT)",
+     [
+      89.8875,
+      64.975
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "between any two pad openings that do not touch, same net or not"
+   },
+   "plugged_vias_note": {
+    "jlc": "Plugged vias should have 0.35 mm or more clearance from other solder mask openings (only if 'Plugged' is chosen)",
+    "vias_closer_than_0.35_mm_to_a_front_pad_opening": 285,
+    "of": 351
+   },
+   "_counts": {
+    "tracks": 1662,
+    "arcs": 0,
+    "vias": 351,
+    "smd_pads": 631,
+    "plated_pad_holes": 102,
+    "unplated_holes": 0,
+    "pour_pieces": 46
+   }
+  },
+  "round2b": {
+   "track_width": {
+    "jlc": "Min. track width, multilayer 1 oz",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.2,
+    "where": "908 tracks of this width",
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "track_spacing": {
+    "jlc": "Min. spacing, multilayer 1 oz",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "track IN1 on In2.Cu",
+     [
+      68.392,
+      39.14
+     ],
+     "track IN2 on In2.Cu",
+     [
+      68.143,
+      37.881
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pad_to_track": {
+    "jlc": "Pad to track clearance (1 oz): min 0.1 mm, stay well above if possible",
+    "limit_mm": 0.1,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "U54.1 (GATE_DRV)",
+     [
+      86.8625,
+      37.55
+     ],
+     "track NDWELL on F.Cu",
+     [
+      87.777,
+      37.196
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "mask_opening_to_track": {
+    "jlc": "Keep at least 0.09 mm between solder mask openings and neighboring traces",
+    "limit_mm": 0.09,
+    "recommended_mm": null,
+    "measured_mm": 0.1516,
+    "where": [
+     "U54.1 (GATE_DRV)",
+     [
+      86.8625,
+      37.55
+     ],
+     "track NDWELL on F.Cu",
+     [
+      87.777,
+      37.196
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "mask openings are the pads themselves (expansion 0), so this is the pad to track gap"
+   },
+   "smd_pad_to_pad": {
+    "jlc": "SMD pad to pad clearance, different nets",
+    "limit_mm": 0.15,
+    "recommended_mm": null,
+    "measured_mm": 0.15,
+    "where": [
+     "U24.5 (L_CS)",
+     [
+      94.1125,
+      64.975
+     ],
+     "U24.6 (L_SCLK)",
+     [
+      94.1125,
+      64.325
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "via_hole_to_hole": {
+    "jlc": "Via hole-to-hole spacing",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.2652,
+    "where": [
+     "via GND",
+     [
+      133.015,
+      2.5
+     ],
+     "via GND",
+     [
+      132.45,
+      2.51
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pad_hole_to_hole": {
+    "jlc": "Pad hole-to-hole spacing",
+    "limit_mm": 0.45,
+    "recommended_mm": null,
+    "measured_mm": 0.55,
+    "where": [
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      2.6,
+      5.0
+     ],
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      5.0,
+      5.0
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "via_hole_to_track": {
+    "jlc": "Via hole to track",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.3016,
+    "where": [
+     "via XY_Y",
+     [
+      32.8469,
+      43.8205
+     ],
+     "track +5V on In2.Cu",
+     [
+      29.803,
+      41.698
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pth_to_track": {
+    "jlc": "PTH to track: 0.35 mm is recommended, minimum 0.28 mm",
+    "limit_mm": 0.28,
+    "recommended_mm": 0.35,
+    "measured_mm": 0.4518,
+    "where": [
+     "PS2.1 (GND)",
+     [
+      110.7,
+      46.19
+     ],
+     "track IN1 on In2.Cu",
+     [
+      108.789,
+      45.138
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "npth_to_track": {
+    "jlc": "NPTH to track",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": null,
+    "where": null,
+    "meets_limit": null,
+    "meets_recommended": null,
+    "note": "0 unplated holes on the board"
+   },
+   "inner_via_hole_to_copper": {
+    "jlc": "Inner layer via hole to copper clearance",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.3016,
+    "where": [
+     "via XY_Y",
+     [
+      32.8469,
+      43.8205
+     ],
+     "track +5V on In2.Cu",
+     [
+      29.803,
+      41.698
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "inner_pth_hole_to_copper": {
+    "jlc": "Inner layer PTH pad hole to copper clearance",
+    "limit_mm": 0.3,
+    "recommended_mm": null,
+    "measured_mm": 0.4518,
+    "where": [
+     "PS2.1 (GND)",
+     [
+      110.7,
+      46.19
+     ],
+     "track IN1 on In2.Cu",
+     [
+      108.789,
+      45.138
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": ""
+   },
+   "pth_annular_ring": {
+    "jlc": "PTH annular ring, multilayer 1 oz: recommended 0.20 mm or above, absolute minimum 0.15 mm",
+    "limit_mm": 0.15,
+    "recommended_mm": 0.2,
+    "measured_mm": 0.15,
+    "where": [
+     "MH1.1 (unconnected-(MH1-Pad1))",
+     [
+      2.6,
+      5.0
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": false,
+    "note": "32 plated pad holes under the recommended 0.20 mm, in MH1, MH2, MH3, MH4; smallest ring outside those parts 0.300 mm"
+   },
+   "via_diameter_minus_hole": {
+    "jlc": "Via diameter should be 0.1 mm (0.15 mm preferred) larger than the via hole",
+    "limit_mm": 0.1,
+    "recommended_mm": 0.15,
+    "measured_mm": 0.3,
+    "where": "351 vias; sizes [(0.6, 0.3), (0.8, 0.4)]",
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "via_hole": {
+    "jlc": "Min. via hole 0.15 mm, preferred 0.2 mm; 0.3 mm and up carries no surcharge",
+    "limit_mm": 0.15,
+    "recommended_mm": 0.2,
+    "measured_mm": 0.3,
+    "where": "smallest of 351",
+    "meets_limit": true,
+    "meets_recommended": true,
+    "note": ""
+   },
+   "copper_to_edge": {
+    "jlc": "Copper clearance from routed board edges",
+    "limit_mm": 0.2,
+    "recommended_mm": null,
+    "measured_mm": 0.65,
+    "where": [
+     "via BUCK_FB",
+     [
+      165.05,
+      30.27
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "outline taken as the rectangle 0.0, 0.0 to 166.0, 100.0"
+   },
+   "mask_bridge": {
+    "jlc": "Solder mask bridge, 1 oz, green: min pad spacing 0.10 mm",
+    "limit_mm": 0.1,
+    "recommended_mm": null,
+    "measured_mm": 0.15,
+    "where": [
+     "U24.3 (DAC_OUT)",
+     [
+      89.8875,
+      64.325
+     ],
+     "U24.4 (DAC_OUT)",
+     [
+      89.8875,
+      64.975
+     ]
+    ],
+    "meets_limit": true,
+    "meets_recommended": null,
+    "note": "between any two pad openings that do not touch, same net or not"
+   },
+   "plugged_vias_note": {
+    "jlc": "Plugged vias should have 0.35 mm or more clearance from other solder mask openings (only if 'Plugged' is chosen)",
+    "vias_closer_than_0.35_mm_to_a_front_pad_opening": 285,
+    "of": 351
+   },
+   "_counts": {
+    "tracks": 1693,
+    "arcs": 0,
+    "vias": 351,
+    "smd_pads": 631,
+    "plated_pad_holes": 102,
+    "unplated_holes": 0,
+    "pour_pieces": 45
+   }
+  }
+ }
+}
