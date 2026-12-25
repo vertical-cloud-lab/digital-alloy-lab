@@ -4185,5 +4185,35 @@
    "block_names_dropped": []
   }
  },
- "reset_input": false
+ "reset_input": false,
+ "paste_removed": [
+  {
+   "ref": "C12",
+   "pads": 2
+  },
+  {
+   "ref": "C13",
+   "pads": 2
+  },
+  {
+   "ref": "C51",
+   "pads": 2
+  },
+  {
+   "ref": "C79",
+   "pads": 2
+  },
+  {
+   "ref": "D24",
+   "pads": 3
+  },
+  {
+   "ref": "U2",
+   "pads": 4
+  },
+  {
+   "ref": "U37",
+   "pads": 8
+  }
+ ]
 }

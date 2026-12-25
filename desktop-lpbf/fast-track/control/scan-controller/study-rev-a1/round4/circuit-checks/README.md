@@ -26,7 +26,9 @@ number only (U50's other reel is one of them).
 
 - No number became worse in a way that adds a hazard. Three things are worse on paper; see "What got worse".
 - Power-up and supply drop-out: 0 of 6,210 runs put the gate above 2 V without a request (rev A: 58 of 1,035
-  at the 2N7002's 2.5 V maximum). Simulated.
+  at the 2N7002's 2.5 V maximum). Simulated, **on one assumption the data sheet does not back** (adversarial
+  pass 2, finding B1; see "Power-up and supply drop-out" below): that a dark optocoupler's output stays off at
+  any supply.
 - Fault list: 426 faults, 292 of 293 decks run. The 293rd is the U27 pins 5-4 bridge, which the study rates by
   estimate in rev A too. Every fault rev A has keeps its class and worst case, except R13 pins 1-2.
 - Pico pins 10-11 bridged: unchanged by R8 at 4.7 k.
@@ -108,6 +110,26 @@ request, R33 10 k.
 - Result: 0 of 1,035 at each of the six thresholds, 0 failed, 0 left with an unexplained state change.
 - `part-checks/q2_powerup.json` is confirmed: 58 of 1,035 at 2.5 V on rev A here as well, and 0 at every
   BSS138P threshold.
+
+**What these runs assume (added after adversarial pass 2, finding B1).** The decks' optocoupler model
+(`sim/spice/models.py`, `opto`) has no supply pin, and `cc_supply.py` never sets `supply.py`'s
+`opto_low_below`, so a dark optocoupler's output is off at every supply. Lite-On specifies the 6N137S-TA1-L at
+V_CC 2.7 to 3.6 V and 4.5 to 5.5 V only (data sheet, recommended operating conditions): what its output does with
+the LED dark below 2.7 V, and **between 3.6 and 4.5 V**, is not promised, and every laser-side ramp crosses both
+ranges. The gate review's line that the Lite-On part "moves the question down to 2.7 V" misses the second range.
+Pass 2's circuit helper built its own quasi-static model (not these decks; 14 waveforms, 180 corners):
+
+| Dark optocoupler outputs | Runs with the gate above 2 V (simulated) |
+|---|---|
+| off at any supply (the assumption above) | 0 of 2,520 |
+| both conduct while +5V_L is under 2.7 V | 1,720 of 2,520; +5V_L lost alone: 12.4 V for up to 4.77 ms |
+| both conduct only while +5V_L is between 3.6 and 4.5 V | 2,520 of 2,520; a stall there: 5.5 V for 20.8 ms |
+| only U20 conducts under 2.7 V | 0 of 2,520 |
+| only U21 conducts under 2.7 V | 255 of 2,520, all with U27's IN- threshold 0.4 V above its IN+ |
+
+No simulation can settle which row the real part is in. The bench check in `../../ROUNDS.md` ("Before a laser
+is connected to a round 4 board") does, on the first board, before any laser is connected. Rev A's Everlight part
+was specified at 4.5 to 5.5 V only, so this was as open on rev A and round 2.
 
 `q2_margin.py`'s case (+5V_L collapses alone, 0.5 ms time constant), extended down to lower U27 IN+ thresholds:
 

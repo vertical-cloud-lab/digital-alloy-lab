@@ -1,6 +1,6 @@
 # JLC footprint check: scan-controller.kicad_pcb
 
-Generated 2026-12-25T13:43:06Z by `jlc_footprint_check.py`. Board `scan-controller.kicad_pcb`, CPL `<staged>/scan-controller-cpl.csv`. JLC footprints: JLCEDA/EasyEDA official library (https://easyeda.com), cached in `/tmp/dl/easyeda`. Rotations are JLC's (counterclockwise-positive seen from the top, same sense as KiCad). Offsets are in KiCad's frame (x right, y down).
+Generated 2026-12-25T14:50:31Z by `jlc_footprint_check.py`. Board `scan-controller.kicad_pcb`, CPL `<staged>/scan-controller-cpl.csv`. JLC footprints: JLCEDA/EasyEDA official library (https://easyeda.com), cached in `/tmp/dl/easyeda`. Rotations are JLC's (counterclockwise-positive seen from the top, same sense as KiCad). Offsets are in KiCad's frame (x right, y down).
 
 Parts in CPL: 190; fitted against a JLC footprint: 190; schematic symbols read for pin names: 230.
 

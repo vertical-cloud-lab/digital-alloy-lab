@@ -6,13 +6,13 @@ The last column compares Round 4 with round 2: **worse than round 2**, better, N
 
 | | Rev A | Round 2 | Round 4 |
 |---|---|---|---|
-| Board file | `scan-controller.kicad_pcb` (sha256 `b0b17a3a06551484…`) | `round2.kicad_pcb` (sha256 `5eb25e9adbaefc90…`) | `scan-controller.kicad_pcb` (sha256 `dee7a5f9a176583c…`) |
+| Board file | `scan-controller.kicad_pcb` (sha256 `b0b17a3a06551484…`) | `round2.kicad_pcb` (sha256 `5eb25e9adbaefc90…`) | `scan-controller.kicad_pcb` (sha256 `bd74dd59f3a95f7a…`) |
 | Rule file | `scan-controller.kicad_dru` | `round2.kicad_dru` | `scan-controller.kicad_dru` |
 | `design.py` of the source dir | sha256 `cbbd122350e91ebb…` | sha256 `cbbd122350e91ebb…` | sha256 `5555eeec9cfdd2ec…` |
 | Parts and nets in the schematic netlist | 226 parts, 164 nets | 226 parts, 164 nets | 227 parts, 164 nets |
 | Checks that did not run (first key of each block in `summary.json`) | none | none | none |
 | Rows that do not apply | none | none | order_filed_passed: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/); cpl_filed_two_pad_parts_checked: the source folder files no out/jlc/ placement file |
-| Time for all steps | 420 s | 427 s | 253 s |
+| Time for all steps | 420 s | 427 s | 261 s |
 
 
 ## 1. KiCad DRC with schematic parity (`kicad-cli pcb drc --schematic-parity --all-track-errors --severity-all`)
@@ -45,7 +45,7 @@ The last column compares Round 4 with round 2: **worse than round 2**, better, N
 | ... checks failing with no override | 0 | 0 | n/a: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/) | n/a |
 | ... checks failing, overridden | 1 (via_in_smd_pad (count 291, at most 291)) | 1 (paste (count 2, at most 2)) | n/a: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/) | n/a |
 | ... checks that warn (count of items in brackets) | 7 (cpl_landing (0), jlc_body_collision (0), paste (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (120)) | 6 (cpl_landing (0), jlc_body_collision (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (127)) | n/a: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/) |  |
-| This board's own order files (`export.py gerbers jlc`: the record in the source folder's `order/`, else exported in scratch): gate passed | yes (exported in scratch by this run (export.py gerbers jlc --dest)) | yes (exported in scratch by this run (export.py gerbers jlc --dest); scratch copy patched with 01-u50-part-number.patch, 02-order-gate-bare-test-pads.patch; refused on paste with the source folder's overrides as they are) | yes (the source folder's order/jlc/ record, written 2026-12-25T13:27:13Z by export.py (not exported again)) |  |
+| This board's own order files (`export.py gerbers jlc`: the record in the source folder's `order/`, else exported in scratch): gate passed | yes (exported in scratch by this run (export.py gerbers jlc --dest)) | yes (exported in scratch by this run (export.py gerbers jlc --dest); scratch copy patched with 01-u50-part-number.patch, 02-order-gate-bare-test-pads.patch; refused on paste with the source folder's overrides as they are) | yes (the source folder's order/jlc/ record, written 2026-12-25T14:50:41Z by export.py (not exported again)) |  |
 | ... checks failing with no override | 0 | 0 | 0 |  |
 | ... checks failing, overridden | 1 (via_in_smd_pad (count 291, at most 291)) | 1 (paste (count 2, at most 2)) | 1 (paste (count 2, at most 2)) |  |
 | ... checks that warn (count of items in brackets) | 7 (cpl_landing (0), jlc_body_collision (0), paste (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (120)) | 6 (cpl_landing (0), jlc_body_collision (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (127)) | 6 (cpl_landing (0), jlc_body_collision (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (39)) |  |

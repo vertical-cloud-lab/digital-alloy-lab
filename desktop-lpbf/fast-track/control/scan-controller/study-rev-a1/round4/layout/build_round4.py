@@ -18,6 +18,7 @@ What it does, in order (the numbers are the items of the round 4 request):
   4.    silkscreen: silk.py (every reference at 1.0 mm by 0.15 mm where it fits, test point signal names, connector
         pin numbers and names, "5 V max", RESET), with no two texts overlapping.
   6.    if design.RESET_INPUT is true: RESET as a fifth isolated 24 V input on J4 pin 6 (reset_input.py).
+  -     no solder paste on the pads of the parts that are not fitted (adversarial pass 2, finding A1).
 Then the pours are refilled and the board is saved.
 """
 import json
@@ -317,6 +318,28 @@ def mounting_pads(board):
     say(f"   mounting pads: {MH_CLEARANCE} mm clearance override on {len(holes)} footprints, {len(cut)} pour cutouts")
 
 
+# ------------------------------------------------------------------------------------------------ pass 2, A1
+def no_paste_on_unfitted(board):
+    """No solder paste on the pads of the parts that are not fitted (adversarial pass 2, finding A1).
+
+    JLCPCB cuts its stencil from the paste layer whatever the BOM says, so an empty footprint's pads reflow into solder
+    bumps; at C79 a smeared print could join GATE_OUT to GND_L beside J3 pin 1. Copper and mask stay as they are, so a
+    part can still be fitted by hand later."""
+    for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+        if not fp.IsDNP():
+            continue
+        n = 0
+        for pad in fp.Pads():
+            ls = pad.GetLayerSet()
+            if ls.Contains(pcbnew.F_Paste) or ls.Contains(pcbnew.B_Paste):
+                ls.RemoveLayer(pcbnew.F_Paste)
+                ls.RemoveLayer(pcbnew.B_Paste)
+                pad.SetLayerSet(ls)
+                n += 1
+        if n:
+            LOG.setdefault("paste_removed", []).append({"ref": fp.GetReference(), "pads": n})
+
+
 # ------------------------------------------------------------------------------------------------ main
 def main():
     work = Path(tempfile.mkdtemp(prefix="r4build_"))
@@ -340,6 +363,8 @@ def main():
     route_c79(board, tpl)
     say("item 5: mounting pads")
     mounting_pads(board)
+    say("pass 2, A1: no paste on the pads of unfitted parts")
+    no_paste_on_unfitted(board)
     if reset:
         say("item 6: RESET as a fifth isolated input")
         reset_input.route(board, LOG, say, tpl, connect, drop_via, wire)

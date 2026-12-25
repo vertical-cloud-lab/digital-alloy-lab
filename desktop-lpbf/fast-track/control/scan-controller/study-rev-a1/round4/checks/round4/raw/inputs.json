@@ -1,6 +1,6 @@
 {
  "board": "scan-controller.kicad_pcb",
- "board_sha256": "dee7a5f9a176583c0e1ac6eb92aaf6667ee68f991c89c63c9f4d77a073a79bef",
+ "board_sha256": "bd74dd59f3a95f7ac8bc34a3aa88fbdd9e2cf03c41b98d27895b140aa835e4dd",
  "rule_file": "scan-controller.kicad_dru",
  "rule_file_sha256": "3e29271b45685926a0e5b90ebe3b0035d1364b6fa5229d489efe8ae9a5798e29",
  "rule_file_is_the_boards_own": true,

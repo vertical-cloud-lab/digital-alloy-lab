@@ -153,7 +153,8 @@ class Board:
                  "orient": fp.GetOrientationDegrees(), "flipped": fp.IsFlipped(), "courtyard": cy,
                  "dnp": bool(attrs & 256), "excl_pos": bool(attrs & 4), "excl_bom": bool(attrs & 8),
                  "tht": bool(attrs & 1), "smd": bool(attrs & 2), "pads": [], "value": fp.GetValue(),
-                 "lib": str(fp.GetFPID().GetLibNickname())}
+                 "lib": str(fp.GetFPID().GetLibNickname()),
+                 "lcsc": fp.GetFieldByName("LCSC").GetText().strip() if fp.HasFieldByName("LCSC") else ""}
             for p in fp.Pads():
                 onF, onB = p.IsOnLayer(pcbnew.F_Cu), p.IsOnLayer(pcbnew.B_Cu)
                 attr = p.GetAttribute()
@@ -912,6 +913,11 @@ def check_bom_lcsc(B, bom, bom_rows, cpl, cpl_dups):
             fails.append({"kind": "in_bom_more_than_once", "part": r, "rows": len(ent)})
         elif not re.fullmatch(r"C\d+", ent[0]["lcsc"] or ""):
             fails.append({"kind": "no_lcsc_number", "part": r, "lcsc": ent[0]["lcsc"]})
+        elif ent[0]["lcsc"] != B.fps[r].get("lcsc", ""):
+            # round 4, adversarial pass 2, finding A2: a BOM line edited by hand to another part of the same package (an AND
+            # gate for U50's NOR, 100 k for R8) passed every other check; JLCPCB places whatever the BOM names
+            fails.append({"kind": "bom_lcsc_differs_from_board", "part": r, "bom": ent[0]["lcsc"],
+                          "board": B.fps[r].get("lcsc", "") or "(no LCSC field)"})
     for r in sorted(bom, key=_natkey):
         if r not in B.fps:
             fails.append({"kind": "bom_part_not_on_board", "part": r})
@@ -930,7 +936,8 @@ def check_bom_lcsc(B, bom, bom_rows, cpl, cpl_dups):
         (": " + ", ".join("%s %s" % (f["kind"], f["part"]) for f in fails[:6])) if n else ""))
     return result("bom_lcsc", "fail" if n else "pass", n, summ,
                   "every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with "
-                  "an LCSC number C<digits>; BOM designators = CPL designators (JLC places from these two files)",
+                  "an LCSC number C<digits> equal to the footprint's LCSC field on the board; BOM designators = CPL "
+                  "designators (JLC places from these two files)",
                   [{"kind": "counts", "fitted": len(fitted), "bom_designators": len(bom), "cpl_rows": len(cpl or {})}]
                   + fails)
 

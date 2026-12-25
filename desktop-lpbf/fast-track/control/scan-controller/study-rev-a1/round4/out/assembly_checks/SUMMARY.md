@@ -1,6 +1,6 @@
 # Assembly checks: scan-controller.kicad_pcb
 
-Generated 2026-12-25T13:43:18Z by `assembly_checks.py` in 9 s. Board `fast-track/control/scan-controller/study-rev-a1/round4/scan-controller.kicad_pcb`, BOM `<staged>/jlc/scan-controller-bom.csv`, CPL `<staged>/jlc/scan-controller-cpl.csv`. JLC library data: fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json (80 LCSC parts).
+Generated 2026-12-25T14:50:41Z by `assembly_checks.py` in 7 s. Board `fast-track/control/scan-controller/study-rev-a1/round4/scan-controller.kicad_pcb`, BOM `<staged>/jlc/scan-controller-bom.csv`, CPL `<staged>/jlc/scan-controller-cpl.csv`. JLC library data: fast-track/control/scan-controller/study-rev-a1/round4/jlc_bodies.json (80 LCSC parts).
 
 | Check | Status | Count | Result |
 |---|---|---|---|
@@ -20,7 +20,7 @@ Thresholds (rule and source):
 
 - `kicad_drc`: 0 errors, 0 unconnected, 0 parity issues: kicad-cli pcb drc --severity-error --schematic-parity with the board's .kicad_dru (our rule set)
 - `via_in_smd_pad`: 0 vias whose hole is within 0.20 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)
-- `bom_lcsc`: every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with an LCSC number C<digits>; BOM designators = CPL designators (JLC places from these two files)
+- `bom_lcsc`: every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with an LCSC number C<digits> equal to the footprint's LCSC field on the board; BOM designators = CPL designators (JLC places from these two files)
 - `cpl_landing`: JLC's pads, placed from the CPL row as JLC does, within 0.5 mm of where they land on ours with pin 1 on pad 1 (estimate: half a 0402 pad length); parts whose polarity JLC's pin names cannot confirm are warnings
 - `jlc_body_collision`: JLC's library body (jlc_bodies.json, placed so its pads land on ours) must not overlap another JLC body (> 0.01 mm^2, JLC's own DFM test) or another part's pads, nor enter another part's courtyard deeper than 0.10 mm (IPC-7351 least-density courtyard excess, so it cannot reach that part's body)
 - `paste`: every SMD pad of a placed part gets paste and every paste aperture has a pad (fail); overprint past the pad > 0.02 mm^2 and area ratio < 0.66 (IPC-7525) at a 0.12 mm stencil (warn; estimate: JLC does not publish its PCBA stencil, its standard ones are 0.10-0.20 mm, https://jlcpcb.com/help/article/instructions-for-stencil-order)

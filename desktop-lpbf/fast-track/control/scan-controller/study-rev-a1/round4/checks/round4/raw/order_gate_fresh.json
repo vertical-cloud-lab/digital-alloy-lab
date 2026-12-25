@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-25T13:27:13Z",
+ "generated_utc": "2026-12-25T14:50:41Z",
  "board": "scan-controller.kicad_pcb",
- "board_sha256": "dee7a5f9a176583c0e1ac6eb92aaf6667ee68f991c89c63c9f4d77a073a79bef",
+ "board_sha256": "bd74dd59f3a95f7ac8bc34a3aa88fbdd9e2cf03c41b98d27895b140aa835e4dd",
  "wrote_order_files": true,
  "passed": true,
  "checks": [
@@ -29,7 +29,7 @@
    "count": 0,
    "state": "pass",
    "summary": "0 BOM/CPL problems in 190 fitted parts, 85 BOM rows, 190 CPL rows.",
-   "threshold": "every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with an LCSC number C<digits>; BOM designators = CPL designators (JLC places from these two files)",
+   "threshold": "every fitted part (not DNP, not excluded from the BOM, not TP/MH/FID) exactly once in the BOM with an LCSC number C<digits> equal to the footprint's LCSC field on the board; BOM designators = CPL designators (JLC places from these two files)",
    "override": null
   },
   {
@@ -124,7 +124,7 @@
   }
  ],
  "files": {
-  "scan-controller-gerbers.zip": "3f1ca6e29475cb2640ab4d5050f9b1b9109d71b8c3d99c540b40395ec3dfa8ba",
+  "scan-controller-gerbers.zip": "8edd1ae9d3c51b8dddd41074b5ca49a4e4ee9933a5cbc050eb4fce42ac772c02",
   "scan-controller-bom.csv": "640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a",
   "scan-controller-cpl.csv": "bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989"
  }

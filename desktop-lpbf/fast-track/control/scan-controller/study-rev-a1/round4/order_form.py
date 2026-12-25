@@ -49,6 +49,8 @@ def main():
                 continue
             break
     dnp = sorted((fp.GetReference() for fp in b.GetFootprints() if fp.IsDNP()), key=lambda r: (r.rstrip("0123456789"), int("".join(c for c in r if c.isdigit()) or 0)))
+    dnp_paste = sum(1 for fp in b.GetFootprints() if fp.IsDNP() for p in fp.Pads()
+                    if p.IsOnLayer(pcbnew.F_Paste) or p.IsOnLayer(pcbnew.B_Paste))
 
     bom = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-bom.csv", encoding="utf-8-sig")))
     cpl = list(csv.DictReader(open(ORDER / "jlc" / "scan-controller-cpl.csv", encoding="utf-8-sig")))
@@ -89,11 +91,17 @@ def main():
           "", "## Assembly", "", "| Field | Enter | Where it comes from |", "|---|---|---|",
           f"| Assembly side | {' and '.join(sorted(layers))} | placement file: {len(cpl)} rows, " + ", ".join(f"{n} on {k}" for k, n in sorted(layers.items())) + " |",
           "| PCBA type | **Standard** | the Pico 2 (C41407547) is offered for Standard assembly only |",
+          "| Edge rails / fiducials | **Added by JLCPCB** (the form's default) | if JLCPCB asks which sides: the two 100 mm "
+          "sides. J1's terminal block stands 0.63 mm past the bottom edge and J2, J3 and J4 come within 0.08 to 0.73 mm of "
+          "it, so a rail on that side meets them; no part is closer than 1.06 mm to a 100 mm side (R66, right). The board "
+          "has no fiducials of its own (adversarial pass 2, finding A4; measured with JLCPCB's body outlines at the placement rows) |",
           f"| BOM | tick all {len(bom)} rows | {shared_rows} rows share {shared_numbers} part numbers with another row "
           f"({len(numbers)} part numbers, {len(designators)} designators); the form may leave such rows unticked |",
           f"| Not fitted | nothing to enter | {', '.join(dnp)} are left off on purpose: "
           + ("none of them is in the BOM or the placement file" if not in_bom_dnp and not in_cpl_dnp else
-             f"**check: in the BOM {in_bom_dnp}, in the placement file {in_cpl_dnp}**") + " |",
+             f"**check: in the BOM {in_bom_dnp}, in the placement file {in_cpl_dnp}**")
+          + ("; their pads have no paste opening, so the stencil leaves them bare" if not dnp_paste else
+             f"; **{dnp_paste} of their pads have a paste opening** (solder bumps on empty pads)") + " |",
           "| Placement preview | look at D3 and C5 (both are turned from rev A), and at C1's polarity (the order gate cannot verify "
           "pin 1 of that can). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three "
           "LEDs anode first, and the placement file already puts the cathode on the ground pad (layout review, finding 10) "

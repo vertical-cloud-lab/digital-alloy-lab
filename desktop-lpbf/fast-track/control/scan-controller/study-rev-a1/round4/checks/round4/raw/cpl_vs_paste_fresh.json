@@ -4,6 +4,7 @@
  "largest_mm": 0.0005,
  "no_paste_within_6_mm": [
   "A1",
+  "J2",
   "PS1",
   "PS2"
  ],
