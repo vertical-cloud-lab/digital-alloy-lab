@@ -18,7 +18,8 @@ mid-vector.
   gate-on times (FW-5, FW-6, FW-7, FW-14). The host can read the limits but can't write them. Only the SERVICE
   jumper allows a write (FW-8).
 - **CONFIG, CORR_\* and LIMITS_WRITE are refused while armed or busy** (FW-15). A new CONFIG or limits block
-  invalidates both lists.
+  invalidates both lists. A new limits block also unloads the correction table (firmware 2.0.8): the table passed
+  the old block's `corr_max`, so the host loads it again and CORR_END checks it against the new block.
 - **MARK_RAMP** marks a vector while ramping the power along it, in one record.
 - **The DAC is the board's 16-bit DAC8551.** POWER codes are 0-65535. v1 used 12-bit codes.
 - **The board's gate permit** (O₂ AND host heartbeat AND dwell timer, [`spec.md` §3a](../scan-controller/design/spec.md))
@@ -84,7 +85,7 @@ mid-vector.
 | 0x1B | CORR_DATA | `first u32` (point index), `dx i16, dy i16` pairs | ACK; NAK `BAD_ARG`, `ARMED` |
 | 0x1C | CORR_END | `crc32 u32` over the `dx, dy` bytes; `enable u8` | ACK if CRC matches and every entry is within `corr_max`; NAK `CORR_CRC`, `LIMIT` (rule `CORR`, index = grid point), `ARMED` |
 | 0x1D | LIMITS_READ | none | LIMITS: the 128-byte block in use (§2.2) |
-| 0x1E | LIMITS_WRITE | the new 128-byte block | ACK: written to flash, read back, in effect, both lists invalidated. NAK `SERVICE` (the SERVICE jumper isn't fitted), `ARMED`, `BAD_ARG` (size, magic, version, CRC, a stale `writes` count or an inconsistent value) |
+| 0x1E | LIMITS_WRITE | the new 128-byte block | ACK: written to flash, read back, in effect, both lists invalidated, and the correction table unloaded and disabled (firmware 2.0.8; before it, a table loaded under the old block stayed in force, and a repeated CORR_END for it got ACK, whatever the new `corr_max`). The host loads the table again, and CORR_END checks it against the new block. NAK `SERVICE` (the SERVICE jumper isn't fitted), `ARMED`, `BAD_ARG` (size, magic, version, CRC, a stale `writes` count or an inconsistent value) |
 | 0x1F | REPORT | none | REPORT (§4.1): what the last list did |
 
 Replies: 0x80 ACK (no payload), 0x81 NAK (`code u16`, `rule u16`, `index u32`; `rule` and `index` are 0 except for
@@ -269,7 +270,9 @@ a stopped list left them, or at a point of another bed that CONFIG has since rep
 refuses a gate window that opens before the first JUMP_ABS or MOVE_ABS has ended its motion (firmware 2.0.7). The
 end of that motion and every window shift together with where the list starts, so the answer is the same from any
 start. From the end of that motion on, every point a list commands is inside the box (rule 3, and a move's frames
-lie between its two ends), so no frame of a list that passes has the gate on outside the box.
+lie between its two ends), so every gate-on frame of a list that passes commands a point inside the box. That is
+the point before the correction table (§3.1) and CONFIG's mounting: an enabled table moves it by up to `corr_max`
+bits on each axis, and the mounting's swap and flips then make the words on the wire.
 
 | rule | name | refused |
 |---:|---|---|
@@ -289,7 +292,7 @@ lie between its two ends), so no frame of a list that passes has the gate on out
 | 14 | `CORR` | (CORR_END) a correction entry over `corr_max`; index = grid point |
 | 15 | `BED` | (CONFIG) a bed the limits block doesn't define |
 | 16 | `ARG` | a field out of range: a POWER code outside 0-65535, a negative WAIT or jump delay, DIGITAL_OUT bits other than bit 0, a move longer than 2³¹ ticks |
-| 17 | `STALL` | more than 256 records in a row that take no frames (index: the 257th). The executor reads at most 24 records a frame (§3.3), so a long run of them would starve the frames |
+| 17 | `STALL` | more than 256 records in a row that take no frames (index: the 257th). The executor reads at most 24 records a frame (§3.3), so a long run of them would starve the frames. The rule bounds such records in a row only, not their share of a list: a list that averages more than 24 records a frame for long enough passes LIST_END, and the executor ends it with fault UNDERRUN, gate off (§3.3). No rule refuses such a list yet |
 | 18 | `GATE_BOARD` | any list, when the active bed's `gate_on_max` is not below the limits block's `board_gate_max`: the board's own timer would cut a gate this bed's limit allows, in the middle of a layer. Index = the bed |
 | 19 | `FIRST_MARK` | a mark before the list's first jump or move, or a gate window that opens before that first jump or move has ended. **The mark:** a MARK_ABS or MARK_RAMP that comes before the list's first JUMP_ABS or MOVE_ABS (index = that mark). The walk starts every list at (0, 0), and the executor starts it where the mirrors are: after a GOTO, or where a stopped list left them. Until a JUMP_ABS or MOVE_ABS has fixed the position, the walk does not know how long a mark is, so `MARK_SHORT`, `RUN_SLOW` and `GATE_LONG` would be decided for a mark the list does not make. After one, the position is that record's target, and every later mark's length is the list's own. Order: checked after the mark's `BOX` and before its other rules (`NO_SPEED`, `MARK_SHORT`, `POWER` for a ramp, `ARG`) and its run's, so none of them is decided on a length taken from (0, 0). The driver's lists always make a jump their first move. Firmware 2.0.6; before it, on the d40 bed with the default block, a list whose first move was a mark to (`x_max` − 100, the bed's middle `y`) at 2.013 bits a tick passed as 67.73 ms from (0, 0), and held the gate on for 79.22 ms when run after a GOTO to (`x_min` + 100, the same `y`). **The window:** a run whose gate window `[on_h, off_h)` has `on_h < 20 × t1`, where `t1` is the tick at which the list's first JUMP_ABS or MOVE_ABS ends its motion (index = the run's last mark; a run with no gate-on time has no check). It takes a negative laser-on delay that reaches back past the jump delay and any WAIT after that first move: during the move the mirrors are on the way from wherever the list found them, which need not be inside the bed's box. A window that opens in the hold after the move (`on_h ≥ 20 × t1`), with the mirrors at its target, passes. Order: at the run's last mark, before `RUN_SLOW` and `GATE_LONG`. Firmware 2.0.7; before it, with a block whose `on_delay_min` is −2500, a list of a JUMP_ABS to (0, `y_min` + 5) on the d40 bed and a mark with a laser-on delay of −2500 passed, and run from the power-on point (0, 0), which is outside that bed's box, it sent 124 frames with the gate on outside the box. The default block's `on_delay_min` is 0, so no list it accepts was affected |
 
@@ -316,8 +319,13 @@ A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
 - **Exact arithmetic.** Positions and ramp powers step by an integer DDA, `p0 + floor((2 d j + n) / 2n)` with no
   division a frame. `n` is the IEEE double expression of §3, built with `-ffp-contract=off`. At boot the firmware
   checks its double arithmetic against ten values computed in Python, and refuses ARM (NAK `HW`) if any differs.
-- **If the generator falls behind** (it shouldn't: `STALL` bounds the records that take no time), the list stops with
-  fault UNDERRUN.
+- **If the generator falls behind,** the list stops with fault UNDERRUN, gate off. A list that passed LIST_END can
+  do this. `STALL` (rule 17) bounds the records that take no time only in a row (256), not their share of a list,
+  and the generator reads at most 24 records a frame from a lead of at most 256 frames. So a list that averages
+  more than 24 records a frame uses the lead up, in tens of frames or in hundreds by how far over 24 it is. 60 NOPs
+  and a WAIT 1, 250 times, after a WAIT 300 (15258 records, 550 frames) passes LIST_END, and the core built for the
+  host ends it with fault UNDERRUN at frame 465; with 256 NOPs to each WAIT 1, at frame 326. The Python model has no
+  lead to use up, and ran both to their end. No rule refuses such a list yet.
 - **The platform** (`firmware/pico/main.c`): core 1 packs the frames into blocks of 16 (160 µs), up to four ahead,
   and a DMA interrupt hands each to two PIO state machines as the last one ends: the XY2-100 frames (5 words a frame)
   and the DAC8551 with the AUX1 marker (1 word a frame, written at the frame's SYNC edge, 3.33 µs into it in

@@ -357,7 +357,7 @@ def run_to_end(card, limit=100000):
 
 def test_driver_runs_a_layer_on_the_core(program):
     card, dev, cfg = make(program)
-    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020007
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020008
     assert dev.pos == card.park()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()
@@ -1364,3 +1364,77 @@ def test_the_fake_answers_malformed_packets_as_the_core_does():
         ["ACK", "NAK CORR_CRC rule 0 index 0", "NAK CORR_CRC rule 0 index 0"]
     assert core("a table loaded, CORR_BEGIN, then a zero table's CRC over no new data")[-1] == \
         "NAK CORR_CRC rule 0 index 0"
+
+
+def test_a_new_limits_block_unloads_the_correction_table():
+    """A correction table is checked against `corr_max` only at CORR_END (rule 14), so a table loaded under one
+    limits block must not stay in force under a block that forbids it. Before firmware 2.0.8, a 900-bit table loaded
+    under the default block (`corr_max` 1024) stayed loaded and enabled after a block with `corr_max` 10 was written,
+    and a repeated CORR_END for it got ACK, on the core and on the fake alike. Now an accepted LIMITS_WRITE unloads
+    and disables the table, as it invalidates the lists: STATUS has no CORR flag, the old table's CORR_END alone finds
+    no table (NAK CORR_CRC), a repeated LIMITS_WRITE (stale count, NAK BAD_ARG) changes nothing, a fresh load of the
+    old table is refused against the new block (NAK LIMIT, rule CORR), and a table within the new `corr_max` loads
+    and stays loaded when a LIMITS_WRITE is refused. A load in progress is left alone: its CORR_END is checked
+    against the block in force then."""
+    def load(bits):
+        """The packets that send a 65 x 65 table with every entry `bits`, and its CORR_END (enable)."""
+        tab = xy2.CorrectionTable(np.full((65, 65), bits, np.int16), np.full((65, 65), bits, np.int16), 1024)
+        cb = tab.blob()
+        data = [(xy2.CORR_DATA, struct.pack("<I", f) + cb[4 * f:4 * (f + 255)]) for f in range(0, 65 * 65, 255)]
+        end = (xy2.CORR_END, struct.pack("<IB", zlib.crc32(cb), 1))
+        return [(xy2.CORR_BEGIN, struct.pack("<HH", 65, 1024))] + data, end
+
+    def block(corr_max, writes):
+        lim = xy2.default_limits()
+        lim.corr_max, lim.writes = corr_max, writes
+        return xy2.LIMITS_WRITE, lim.pack()
+
+    old, old_end = load(900)
+    small, small_end = load(10)
+    sent = len(old)                                                # CORR_BEGIN and the CORR_DATA packets of one table
+    crc, bad_arg = "NAK CORR_CRC rule 0 index 0", "NAK BAD_ARG rule 0 index 0"
+    limit = f"NAK LIMIT rule {xy2.R_CORR} index 0"                 # every entry is the same size: grid point 0
+    want =(["ACK"] * sent + ["ACK"]                               # the 900-bit table loads under corr_max 1024
+            + ["ACK", crc, bad_arg]                                # the new block; the old CORR_END; the block again
+            + ["ACK"] * sent + [limit]                             # the old table sent again: over the new corr_max
+            + ["ACK"] * sent + ["ACK", bad_arg]                    # a 10-bit table loads; a refused block leaves it
+            + ["ACK"] * sent + ["ACK", limit])                     # a load in progress, corr_max 5, then its CORR_END
+    want_on = [True, False, False, False, False, True, True, False, False]
+    for dev in (xy2core.CoreDevice(ticks_per_status=100), xy2.FakeXy2Device(ticks_per_status=100)):
+        on = []
+
+        def flag(d):                                               # is the table enabled (STATUS's CORR flag)?
+            d.write(xy2.make_packet(xy2.STATUS, 0, b""))
+            on.append(bool(xy2.STATUS_FMT.unpack_from(xy2.parse_packet(d.read(4096)[:-1])[2])[0] & xy2.FL_CORR))
+
+        got = _answers(dev, old + [old_end, flag, lambda d: d.set_inputs(service=True),
+                                   block(10, 1), flag, old_end, flag, block(10, 1), flag]
+                       + old + [old_end, flag] + small + [small_end, flag, block(10, 1), flag]
+                       + small + [block(5, 2), flag, small_end, flag])
+        name = type(dev).__name__
+        assert got == want, f"{name}: {[(i, g, w) for i, (g, w) in enumerate(zip(got, want)) if g != w]}"
+        assert on == want_on, f"{name}: the CORR flag after each step {on}"
+        dev.write(xy2.make_packet(xy2.LIMITS_READ, 0, b""))
+        assert xy2.Limits.unpack(xy2.parse_packet(dev.read(4096)[:-1])[2][:xy2.LIMITS_SIZE]).corr_max == 5
+
+
+@pytest.mark.parametrize("dev_type", [xy2core.CoreDevice, xy2.FakeXy2Device])
+def test_the_driver_loads_its_correction_table_again_after_a_limits_write(program, dev_type):
+    """The driver's side of the test above. Firmware 2.0.8 unloads the table at LIMITS_WRITE, and the driver's
+    model of what a list does (last_run) is rendered with the driver's table. Before this, write_limits() left the
+    controller with no table and the driver with one. Now it loads the table again: one the new block allows is in
+    force afterwards, and one it forbids is refused by name, with the block written and no table on either side."""
+    tab = xy2.CorrectionTable(np.full((65, 65), 900, np.int16), np.full((65, 65), -900, np.int16), 1024)
+    card, dev, cfg = make(program, dev=dev_type(ticks_per_status=2000), correction=tab)
+    assert card.status()["flags"] & xy2.FL_CORR
+    dev.service = True
+    new = xy2.Limits.unpack(card.read_limits().pack())
+    new.power_max -= 1                                             # a block that still allows the table
+    card.write_limits(new)
+    assert card.status()["flags"] & xy2.FL_CORR and card.correction is tab
+    new.corr_max = 10                                              # and one that forbids it
+    with pytest.raises(xy2.Nak) as e:
+        card.write_limits(new)
+    assert (e.value.code, e.value.rule) == (xy2.LIMIT, xy2.R_CORR)
+    assert card.read_limits().corr_max == 10                       # the block is written all the same
+    assert not card.status()["flags"] & xy2.FL_CORR and card.correction is None

@@ -47,7 +47,7 @@ from .rtc5 import Rtc5Scan
 
 # ---------------------------------------------------------------------------------------------------- protocol v2
 PROTO = 2
-FW_VERSION = 0x00020007           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
+FW_VERSION = 0x00020008           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
 FW_MIN = 0x00020003               # the oldest the driver works with: from it the limits block carries the board's own
 #                                   gate-on time, and a block without it is not one this file can read
 TICK = 10e-6                      # one XY2-100 frame
@@ -1124,7 +1124,9 @@ class Xy2Scan(ScanCard):
 
     def write_limits(self, lim: Limits) -> Limits:
         """Service only (the board's SERVICE jumper fitted, disarmed): replace the limits block. The count of writes
-        goes up by one, as the controller requires; returns the block read back."""
+        goes up by one, as the controller requires; returns the block read back. This driver's correction table is
+        loaded again afterwards, so that the controller checks it against the new block: refused (Nak LIMIT, rule
+        CORR), the block is written all the same, the controller has no table, and this driver models none."""
         cur = self.read_limits()
         new = Limits(**{k: v for k, v in lim.as_dict().items() if k not in ("hash", "writes")}, writes=cur.writes + 1)
         self._req(LIMITS_WRITE, new.pack(), "LIMITS_WRITE")
@@ -1133,6 +1135,11 @@ class Xy2Scan(ScanCard):
             raise Xy2Error("the limits read back differ from the block written")
         if self._mask_auto and self.status_mask != self.default_status_mask():
             self.configure()                                       # the word moved in the frame: so does the mask
+        if self.correction is not None:
+            # Firmware 2.0.8 unloads the table with the old block, whose corr_max it had passed. Without this the
+            # controller ran with no correction while this driver's model of the list (last_run) still had one
+            table, self.correction = self.correction, None
+            self.load_correction(table)
         return got
 
     def arm(self) -> None:
@@ -2032,6 +2039,8 @@ class FakeXy2Device:
             self.flash = bytes(p)
             self._load_limits()
             self.lists = {1: None, 2: None}
+            self.corr = None                                       # it passed the old block's corr_max: unloaded and
+            self.corr_enabled = False                              # off, as in the C core (a load in progress stays)
             if self.cfg["bed"] >= len(self.lim.beds):              # the bed CONFIG chose is not in the new block:
                 self.cfg["bed"] = 0                                # back to bed 0, as the C core does
             ack()

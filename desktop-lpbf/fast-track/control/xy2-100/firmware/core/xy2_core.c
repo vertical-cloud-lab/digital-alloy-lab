@@ -1154,6 +1154,11 @@ static size_t dispatch(xy2_t *c, uint8_t t, uint16_t seq, const uint8_t *p, size
         c->lim_valid = true;
         c->flash_writes = nl.writes;
         c->list_valid[0] = c->list_valid[1] = false;
+        /* The correction table passed the old block's corr_max, not this one's: unloaded and off, as the lists are
+         * invalid. CORR_END's resend path then finds no table, so the host loads it again and CORR_END checks it
+         * against the new block. A load in progress is left alone: its CORR_END reads c->lim as it is then. */
+        c->corr_enabled = false;
+        c->corr_loaded = false;
         if (c->cfg.bed >= c->lim.n_beds) c->cfg.bed = 0;
         return ACK();
     }

@@ -28,10 +28,9 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020007u /* 2.0.7: FIRST_MARK also refuses a gate window that opens before the list's first
-                                    * JUMP_ABS or MOVE_ABS has ended its motion (the mirrors are then still coming
-                                    * from wherever the list found them), and a limits block's latest laser-off
-                                    * delay has a ceiling (XY2_OFF_DELAY_CEIL) */
+#define XY2_FW_VERSION 0x00020008u /* 2.0.8: an accepted LIMITS_WRITE also unloads and disables the correction table
+                                    * (it passed the old block's corr_max; the lists were already invalidated), so
+                                    * it is loaded again and CORR_END checks it against the new block */
 #define XY2_HEAD_NONE 0xFFFFFFFFu  /* STATUS's head_bad_raw when no frame has failed (a frame has 20 bits) */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
