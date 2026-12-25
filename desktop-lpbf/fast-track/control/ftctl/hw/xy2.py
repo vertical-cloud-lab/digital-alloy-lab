@@ -771,16 +771,28 @@ def run_records(blob: bytes, start=(0, 0), corr: Optional[CorrectionTable] = Non
 class SerialLink:
     """USB CDC-ACM to the Pico 2 (pyserial). The baud rate is ignored by CDC; the timeout bounds each read."""
 
-    def __init__(self, port: str = "/dev/ttyACM0", timeout_s: float = 0.01):
+    def __init__(self, port: str = "/dev/ttyACM0", timeout_s: float = 0.01, serial_port=None):
+        self.port = port
+        if serial_port is not None:                        # an open port handed in (the tests' stand-in for pyserial's)
+            self.s = serial_port
+            return
         import serial                                      # pyserial: only needed on the real machine
         self.s = serial.Serial(port, baudrate=115200, timeout=timeout_s, write_timeout=1.0)
         self.s.reset_input_buffer()
 
+    # pyserial's SerialException is an OSError: the cable pulled, the Pico reset, a write that timed out. To the
+    # supervisor it is the scan card's fault, as a refusal or a missing reply is.
     def write(self, data: bytes) -> None:
-        self.s.write(data)
+        try:
+            self.s.write(data)
+        except OSError as e:
+            raise Xy2Error(f"the scan controller's port {self.port} failed on a write: {e}") from None
 
     def read(self, n: int) -> bytes:
-        return self.s.read(max(1, min(n, self.s.in_waiting or 1)))
+        try:
+            return self.s.read(max(1, min(n, self.s.in_waiting or 1)))
+        except OSError as e:
+            raise Xy2Error(f"the scan controller's port {self.port} failed on a read: {e}") from None
 
     def close(self) -> None:
         self.s.close()
@@ -790,18 +802,24 @@ class TcpLink:
     """The same packets over TCP port 5100 (the optional W5500 on the controller board)."""
 
     def __init__(self, host: str, port: int = 5100, timeout_s: float = 0.01):
+        self.peer = f"{host}:{port}"
         self.sock = socket.create_connection((host, port), timeout=2.0)
         self.sock.settimeout(timeout_s)
         self.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
 
     def write(self, data: bytes) -> None:
-        self.sock.sendall(data)
+        try:
+            self.sock.sendall(data)
+        except OSError as e:                                   # a timeout too: part of the packet may have gone
+            raise Xy2Error(f"the scan controller's connection {self.peer} failed on a write: {e}") from None
 
     def read(self, n: int) -> bytes:
         try:
             return self.sock.recv(n)
-        except socket.timeout:
+        except socket.timeout:                                 # nothing yet: not an error
             return b""
+        except OSError as e:
+            raise Xy2Error(f"the scan controller's connection {self.peer} failed on a read: {e}") from None
 
     def close(self) -> None:
         self.sock.close()
@@ -1057,8 +1075,10 @@ class Xy2Scan(ScanCard):
 
     def upload(self, lst: int, blob: bytes) -> None:
         n = len(blob) // REC.size
-        if n > MAX_RECORDS:
-            raise Xy2Error(f"{n} records > {MAX_RECORDS} a list")
+        if n > MAX_RECORDS:                                        # the controller's own answer: NAK TOO_LONG
+            e = Xy2Error(self.too_long_text(n))
+            e.refusal = "TOO_LONG"
+            raise e
         self._req(LIST_BEGIN, struct.pack("<BI", lst, n), "LIST_BEGIN")
         for first in range(0, n, RECS_PER_PACKET):
             chunk = blob[first * REC.size:min(first + RECS_PER_PACKET, n) * REC.size]
@@ -1099,9 +1119,13 @@ class Xy2Scan(ScanCard):
             raise Xy2Error(f"sky-writing run-in or run-out at {q} bits leaves the field")
         return q
 
-    def build_records(self, layer, ramps: Optional[dict] = None) -> Tuple[bytes, dict]:
+    def build_records(self, layer, ramps: Optional[dict] = None,
+                      start: Optional[Tuple[int, int]] = None) -> Tuple[bytes, dict]:
         """The layer as records. `ramps` (optional): {segment index: (P0_W, P1_W)} turns that segment's mark into a
-        MARK_RAMP (one record per ramped vector)."""
+        MARK_RAMP (one record per ramped vector). `start`: where the mirrors will be when the list starts, in bits
+        (the park point if not given); only the first jump's delay depends on it. The list never relies on it: the
+        first record that moves is always a jump to the first vector's start, with the gate off, so a list that
+        starts somewhere else (after one that was cut short) cannot mark its way there."""
         tm, K = self.timing, self.K
         sky = self.sky
         R = [rec(DIGITAL_OUT, 1)]                                  # layer marker up
@@ -1116,18 +1140,20 @@ class Xy2Scan(ScanCard):
         R.append(rec(JUMP_SPEED, self.speed(tm["v_jump"])))
         cur_P = cur_v = None
         park = self.park()
-        pos = park                                                 # each list starts and ends at the park point
+        pos = park if start is None else start                     # each list ends at the park point
         n_mark = 0
         seg_i = 0
-        for start, run in polylines(layer):
-            s = self.bits(start)
+        first = True
+        for p0, run in polylines(layer):
+            s = self.bits(p0)
             pts = [self.bits(p1) for p1, *_ in run]
             P, v = run[0][1], run[0][2]                            # one power and speed a run (polylines)
             target = s
             if sky:
                 target = self._ext(s, self._unit(pts[0], s), v * K * sky.get("run_in_s", 200e-6))
             gap_mm = math.hypot(target[0] - pos[0], target[1] - pos[1]) / K
-            if gap_mm > 1e-3:
+            if gap_mm > 1e-3 or first:                             # the first jump always: see the docstring
+                first = False
                 R.append(rec(JUMP_ABS, *target))
                 jd = tm["jump_delay"] if gap_mm >= tm["jump_limit"] else (
                     tm["jump_delay_min"] + (tm["jump_delay"] - tm["jump_delay_min"]) * gap_mm / tm["jump_limit"])
@@ -1207,7 +1233,14 @@ class Xy2Scan(ScanCard):
         return check_list(blob, self.limits, self.bed)
 
     def load_layer(self, layer, laser_cfg=None) -> dict:
-        blob, info = self.build_records(layer)
+        # The list and its plan start where the controller's position is. That is the park point after every list
+        # that ran to its END, and wherever the mirrors stopped after one that was cut short (a fault, a STOP, a
+        # hold): planned from the park point, the first jump of the list after a cut one came out a few frames
+        # wrong, and the end-of-list report then read a whole layer as cut short. A list loaded while the other one
+        # runs starts at that one's end, the park point.
+        st = self.status()
+        start = self.park() if st["flags"] & FL_BUSY else (st["x"], st["y"])
+        blob, info = self.build_records(layer, start=start)
         bad = self.check(blob)
         if bad is not None:
             raise Xy2Error(f"the layer breaks the controller's limits: {self.refusal_text(blob, bad)}")
@@ -1215,13 +1248,6 @@ class Xy2Scan(ScanCard):
         self.upload(lst, blob)
         self.list_no = lst
         self.last_records = blob
-        # The plan starts where the controller's position is. That is the park point after every list that ran to
-        # its END, and wherever the mirrors stopped after one that was cut short (a fault, a STOP, a hold): planned
-        # from the park point, the first jump of the list after a cut one came out a few frames wrong, and the
-        # end-of-list report then read a whole layer as cut short. A list loaded while the other one runs starts at
-        # that one's end, the park point.
-        st = self.status()
-        start = self.park() if st["flags"] & FL_BUSY else (st["x"], st["y"])
         self.last_run = run_records(blob, start=start, corr=self.correction)
         lt = layer_time(layer, self.timing)
         lt.update(info)
@@ -1314,17 +1340,28 @@ class Xy2Scan(ScanCard):
         rep = self.report()
         planned = self.last_run["ticks"] if self.last_run else 0
         mine = rep["list"] == self.list_no and rep["list_crc"] == zlib.crc32(self.last_records)
+        if not mine:                      # the controller's report is of another list: the one loaded last never ran
+            return dict(end="NONE", fault="", cause=[], frames=0, planned=planned, gate_frames=0, gate_longest_s=0.0,
+                        underruns=0)
         fault = rep["fault"]
-        return dict(end=END_NAMES.get(rep["end"], str(rep["end"])) if mine else "NONE",
+        return dict(end=END_NAMES.get(rep["end"], str(rep["end"])),
                     fault=FAULT_NAMES.get(fault, str(fault)) if fault else "",
                     cause=[k for bit, k in PD_KEYS if rep["permit_drop"] & bit], frames=rep["ticks"], planned=planned,
                     gate_frames=rep["gate_frames"], gate_longest_s=rep["gate_longest"] * TICK / CELLS,
                     underruns=rep["underruns"])
 
     def layer_check(self, layer) -> Optional[str]:
-        """The controller's LIST_END rules on this layer, against the limits it reported (None: it passes)."""
+        """What the controller would refuse this layer's list for (None: it would take it): more records than a list
+        holds, or one of its LIST_END rules against the limits it reported."""
         blob, _ = self.build_records(layer)
+        n = len(blob) // REC.size
+        if n > MAX_RECORDS:
+            return self.too_long_text(n)
         return self.refusal_text(blob, self.check(blob))
+
+    @staticmethod
+    def too_long_text(n: int) -> str:
+        return f"TOO_LONG for a list: {n} records, and a list holds {MAX_RECORDS}"
 
     def refusal_text(self, blob: bytes, bad: Optional[Tuple[int, int]]) -> Optional[str]:
         if bad is None:

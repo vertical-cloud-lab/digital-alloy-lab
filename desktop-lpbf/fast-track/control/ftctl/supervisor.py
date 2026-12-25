@@ -912,7 +912,6 @@ class Supervisor:
         self.log.event("fault", fault.code.value, fault.message, **fault.data)
         self.scanning = False
         steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", lambda: self.m.laser.emission(False)),
-                 ("scan disarm", lambda: scanctl.stand_down(self)),
                  ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
                  ("vibrator off", lambda: self.set_out("VIBRATOR", False))]
         if self.cfg.gas.loop:
@@ -936,9 +935,14 @@ class Supervisor:
                 self.log.event("error", "SAFE_STOP_STEP", f"{name}: {e}")
         self.armed = False
         if self.row is not None:
+            scanctl.cut_report(self, self.row)             # how far a list that was cut got, by the controller's report
             self.row["t_end"] = self.clock.now()
             self.log.layer(self.row)
             self.row = None
+        # The scan controller disarmed, after every step above: on a dead link each request to it waits out its
+        # retries, and the stages, the heaters and the argon should not wait for that. scan.stop has ended the list
+        # and the gate; disarming only keeps a fault from latching for the next run.
+        scanctl.stand_down(self)
         if self.sm.state not in (S.SAFE_STOP, S.STOPPED):
             self.sm.go(S.SAFE_STOP, fault.code.value)
         if self.sm.state != S.STOPPED:

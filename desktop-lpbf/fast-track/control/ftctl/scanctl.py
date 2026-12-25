@@ -16,7 +16,8 @@ ScanCard.controller() returns None), so the supervisor calls them whatever card 
                                  controller's count of the head's failed status frames has risen
     start_list(sup, k)           in place of scan.start(): a refusal is a fault under its own name
     after_list(sup, k, row)      after each layer's wait: the fault and the end-of-list report
-    stand_down(sup)              finish(), before the vent shuts the sample valve; and safe_stop()
+    cut_report(sup, row)         safe_stop(): the report of a list that a fault cut, for the layer's row
+    stand_down(sup)              finish(), before the vent shuts the sample valve; and last in safe_stop()
 
 None of this is a safety function. The board's permits and the firmware's checks protect the laser, the optics and
 the build. People are protected by the interlock chain, which does not pass through the scan board or this code.
@@ -83,10 +84,15 @@ def _in3_note(sup, c: Optional[dict]) -> str:
 
 
 def refused(e: ScanCardError, text: str, c: Optional[dict], t: float) -> Fault:
-    """A Fault for a command the controller refused, named by its refusal."""
-    more = f" ({describe(c)})" if c and (c.get("fault") or c.get("note")) else ""
-    return Fault(code_for(getattr(e, "refusal", ""), (c or {}).get("cause", ())), f"{text}: {e}{more}", t,
-                 dict(refusal=getattr(e, "refusal", "")))
+    """A Fault for a command the controller refused, named by its refusal. A refusal that says only that a fault is
+    latched (NAK FAULT, and the driver's own refusal to start a list on one, which has no name) takes the code of
+    the fault the controller holds; a PERMIT refusal with no fault latched, that of the input the latch lacks."""
+    c = c or {}
+    refusal = getattr(e, "refusal", "")
+    name = (c.get("fault") or refusal) if refusal in ("", "FAULT") else refusal
+    cause = list(c.get("cause") or (c.get("waiting") or () if name == "PERMIT" else ()))
+    more = f" ({describe(c)})" if c.get("fault") or c.get("note") else ""
+    return Fault(code_for(name, cause), f"{text}: {e}{more}", t, dict(refusal=refusal))
 
 
 def _refused(sup, e: ScanCardError, text: str, c: Optional[dict]) -> Fault:
@@ -152,30 +158,38 @@ def laser_mode(sup, sta: int, when: str = "before emission is enabled") -> None:
 
 
 # ---------------------------------------------------------------------------------------------------- S4, S5
+def _prompt(sup, kind: str, text: str, cond, timeout: float) -> bool:
+    """A prompt as Supervisor.ask() makes one (logged, handed to the operator, the loop polled while it waits), but
+    returning whether the condition came true. Only the wait running out is this step's to name: a fault the poll
+    raises meanwhile (the lid, the room's O2 alarm, an operator's stop) goes up under its own code, with that code's
+    actions."""
+    sup.log.event("prompt", kind, text)
+    sup.operator(kind)
+    return sup.wait_until(cond, timeout, poll=0.5)
+
+
 def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
     """The board's permit latch sets only on a RESET press (SW2, or the button on J9) while its inputs hold. Wait
     for the inputs, ask for the press, wait for the PERMIT flag."""
     scan = sup.m.scan
     if c["waiting"]:
         lacking = "; ".join(INPUT_TEXT.get(k, k) for k in c["waiting"])
-        sup.log.event("prompt", "scan_permit_inputs", f"{where}: the scan board's permit can't be set yet: {lacking}")
-        if not sup.wait_until(lambda: not scan.controller()["waiting"], timeout, poll=0.5):
+        if not _prompt(sup, "scan_permit_inputs", f"{where}: the scan board's permit can't be set yet: {lacking}",
+                       lambda: not scan.controller()["waiting"], timeout):
             c = scan.controller()
             lacking = "; ".join(INPUT_TEXT.get(k, k) for k in c["waiting"])
             code = Code.O2_TIMEOUT if "o2" in c["waiting"] else Code.RTC_ERROR
             raise Fault(code, f"{where}: the scan board's permit can't be set: {lacking}, for {timeout:.0f} s",
                         sup.clock.now(), dict(waiting=list(c["waiting"])))
     why = f" The permit was lost since the last layer: {cause_text(c['cause'])}." if c.get("cause") else ""
-    try:
-        # The button a person can reach is the station's (the board's own SW2 and its LED D62 are inside its box)
-        sup.ask("scan_reset", f"{where}: press PERMIT RESET at the station (on the bench: SW2 on the scan controller "
-                              f"board).{why} Press it only when you know why the permit is off",
-                lambda: scan.controller()["permit"], timeout)
-    except Fault as f:
+    # The button a person can reach is the station's (the board's own SW2 and its LED D62 are inside its box)
+    if not _prompt(sup, "scan_reset", f"{where}: press PERMIT RESET at the station (on the bench: SW2 on the scan "
+                   f"controller board).{why} Press it only when you know why the permit is off",
+                   lambda: scan.controller()["permit"], timeout):
         c = scan.controller()
         lacking = "; ".join(INPUT_TEXT.get(k, k) for k in c["waiting"]) or "its inputs are true: RESET was not pressed"
-        raise Fault(Code.RTC_ERROR, f"{where}: the scan board's PERMIT did not set ({lacking}); {f.message}",
-                    sup.clock.now(), dict(waiting=list(c["waiting"]))) from None
+        raise Fault(Code.RTC_ERROR, f"{where}: the scan board's PERMIT did not set ({lacking}); operator prompt "
+                    f"'scan_reset' not answered in {timeout:.0f} s", sup.clock.now(), dict(waiting=list(c["waiting"])))
 
 
 def head_frames(sup, c: Optional[dict], where: str) -> None:
@@ -254,29 +268,28 @@ def load_list(sup, k: int, layer) -> dict:
     try:
         return sup.m.scan.load_layer(layer, sup.cfg.laser)
     except ScanCardError as e:
-        raise refused(e, f"layer {k}: the scan card did not take the list", sup.m.scan.controller(),
-                      sup.clock.now()) from None
+        raise _refused(sup, e, f"layer {k}: the scan card did not take the list", _state(sup)) from None
 
 
 def start_list(sup, k: int) -> None:
     try:
         sup.m.scan.start()
     except ScanCardError as e:
-        raise refused(e, f"layer {k}: the scan card did not start the list", sup.m.scan.controller(),
-                      sup.clock.now()) from None
+        raise _refused(sup, e, f"layer {k}: the scan card did not start the list", _state(sup)) from None
+
+
+def _state(sup) -> Optional[dict]:
+    """The controller's state for a refusal's message, or None if it can't be read (the refusal was a dead link)."""
+    try:
+        return sup.m.scan.controller()
+    except ScanCardError:
+        return None
 
 
 # ---------------------------------------------------------------------------------------------------- S11
-def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
-    """After a layer's wait: the controller's end-of-list report (S11). "Not busy" also follows a list the
-    controller cut short, so the layer counts as scanned only if its report says END, with every planned frame sent
-    and no fault of its own. The report goes in the layer's row and the log.
-
-    A fault the controller latched after the list's last frame (a permit lost in the moment before this read) is
-    not the layer's: the layer is complete, the fault is logged here, and the next layer's start deals with it as
-    with any fault of the pause (before_list: the RESET prompt for a lost permit, the fault's own name otherwise)."""
-    scan = sup.m.scan
-    rep = scan.layer_report()
+def _report(sup, k: int, row: Optional[dict]) -> Optional[dict]:
+    """The controller's end-of-list report, into the layer's row and the log."""
+    rep = sup.m.scan.layer_report()
     if rep is None:
         return None
     if row is not None:
@@ -287,6 +300,34 @@ def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
             f"gate on in {rep['gate_frames']}, longest gate {rep['gate_longest_s'] * 1e3:.2f} ms")
     sup.log.event("list", "REPORT", text, **{key: rep[key] for key in ("end", "fault", "cause", "frames", "planned",
                                                                        "gate_frames", "gate_longest_s", "underruns")})
+    return rep
+
+
+def cut_report(sup, row: dict) -> None:
+    """safe_stop(), for a layer whose list was started and whose report was not read, because a fault ended the wait
+    (the supervisor's own 0.2 s check, or any other fault while the list ran): how far the list got goes in the
+    layer's row and the log as it does for every other layer. Never raises: it runs in the path that must finish."""
+    if "t_scan_start" not in row or "scan_end" in row:
+        return
+    try:
+        _report(sup, int(row["layer"]), row)
+    except Exception as e:               # noqa: BLE001  (a dead link: the row is logged without the report)
+        sup.log.event("warning", "SCAN_REPORT", f"layer {row['layer']}: the scan controller's report of the list "
+                      f"that was cut was not read: {e!r}")
+
+
+def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
+    """After a layer's wait: the controller's end-of-list report (S11). "Not busy" also follows a list the
+    controller cut short, so the layer counts as scanned only if its report says END, with every planned frame sent
+    and no fault of its own. The report goes in the layer's row and the log.
+
+    A fault the controller latched after the list's last frame (a permit lost in the moment before this read) is
+    not the layer's: the layer is complete, the fault is logged here, and the next layer's start deals with it as
+    with any fault of the pause (before_list: the RESET prompt for a lost permit, the fault's own name otherwise)."""
+    scan = sup.m.scan
+    rep = _report(sup, k, row)
+    if rep is None:
+        return None
     c = scan.controller()
     head_frames(sup, c, f"layer {k}")
     if rep["end"] == "END" and rep["frames"] == rep["planned"] and not rep["fault"]:

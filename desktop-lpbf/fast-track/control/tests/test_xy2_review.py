@@ -767,6 +767,8 @@ def test_b1_the_build_stops_before_the_purge_and_not_at_the_boards_timer(xyrig, 
 # build, and nothing said how often a frame fails. From firmware 2.0.4 the controller counts the head's frames and
 # the ones that fail its check, and STATUS reports both, with the last frame that failed. The controller still stops
 # on the first bad frame its poll sees: whether it should wait for more is a bench question these counts answer.
+import dataclasses  # noqa: E402
+import math  # noqa: E402
 import types  # noqa: E402
 
 ONE_BIT_OFF = HEALTHY ^ 1 << 5    # a head's frame with one bit of the status word wrong: its two bytes differ
@@ -939,3 +941,372 @@ def test_f23_a_head_that_dies_in_a_layer_leaves_its_count_in_the_log(xyrig, kind
     w = r.events("warning", "SCAN_HEAD_FRAMES")
     assert len(w) == 1 and w[0]["text"].startswith("at the end of the run: ") and "all ones" in w[0]["text"]
     assert w[0]["data"]["failed"] >= 1
+
+
+# ---------------------------------------------------------------------------------------------------- review pass 1
+# Found by the fresh reviewers of these fixes (the first pass), each with the test that failed before its fix.
+def at_prompt(r, kind, fn, delay=5.0):
+    """Call fn(rig) `delay` s after the operator is shown the prompt `kind`."""
+    op = r.operator
+
+    def operator(k):
+        op(k)
+        if k == kind:
+            r.w.at(r.clock.now() + delay, lambda w: fn(r))
+    r.operator = operator
+
+
+@BOTH
+@pytest.mark.parametrize("what, code", [("room O2", "ROOM_O2_LOW"), ("stop", "OPERATOR_STOP")])
+def test_a_fault_during_the_reset_prompt_keeps_its_own_code(xyrig, kind, what, code):
+    """While the operator is asked for the board's RESET, the loop goes on polling. A fault it raises then (the
+    room's O2 alarm, an operator's stop) is that fault, with its own actions: it was reported as RTC_ERROR "PERMIT
+    did not set", and the room alarm then left the argon request on."""
+    r = xyrig(kind, press_reset=False)
+    events = {"room O2": lambda rig: setattr(rig.w, "room_o2_pct", 18.0),
+              "stop": lambda rig: rig.sup.request_stop(graceful=False)}
+    at_prompt(r, "scan_reset", events[what])
+    r.run([0, 1])
+    f = r.fault()
+    assert r.summary["result"] != "complete" and r.prompts.count("scan_reset") == 1
+    assert f["code"] == code, f
+    assert "PERMIT did not set" not in f["message"]
+    if what == "room O2":
+        assert not r.m.io.out["ARGON"] and not r.m.io.out["ARGON_LOW"]
+
+
+@BOTH
+def test_the_boards_inputs_prompt_reaches_the_operator(xyrig, kind):
+    """The prompt that names a missing latch input (no host beat on IN4 here) is shown to the operator like any
+    other, not only written to the log."""
+    r = xyrig(kind)
+    r.host_beat = False
+    r.run([0])
+    assert "scan_permit_inputs" in r.prompts and r.events("prompt", "scan_permit_inputs")
+    assert r.fault()["code"] == "RTC_ERROR" and "host beat is missing" in r.fault()["message"]
+
+
+@BOTH
+def test_a_list_after_a_cut_one_jumps_to_its_first_vector_before_it_marks(kind):
+    """A list is cut short far from the park point, and the next layer's first vector starts at the park point (the
+    bed's center). The records were built as if the mirrors stood at the park point, so they had no first jump, and
+    the controller marked, gate on, from where the mirrors had stopped to the first vector's end, while the report
+    still read END with every planned frame. Now the first record that moves is always a jump."""
+    cfg = Config()
+    dev = device(kind)
+    card = Xy2Scan(cfg, synthetic(1).timing(), link=dev, heartbeat_hz=0, reply_timeout_s=0.02)
+    card.open()
+    park = card.park()
+    assert card.bits((0.0, 0.0)) == park
+    far = Layer(0, 0.03, np.array([[-15.0, -12.0, 15.0, -12.0]]), np.array([200.0]), np.array([600.0]),
+                np.array([1], np.uint8), np.array([0], np.uint8))
+    card.load_layer(far, cfg.laser)
+    card.start()
+    card.status()
+    card.status()
+    card.stop()
+    st = card.status()
+    assert math.hypot(st["x"] - park[0], st["y"] - park[1]) / card.K > 5.0       # stopped well away from the park point
+    card.reset_fault()
+    lay = Layer(1, 0.03, np.array([[0.0, 0.0, 5.0, 0.0], [5.0, 1.0, 0.0, 1.0]]), np.array([200.0, 200.0]),
+                np.array([800.0, 800.0]), np.array([1, 1], np.uint8), np.array([0, 0], np.uint8))
+    card.load_layer(lay, cfg.laser)
+    card.start()
+    for _ in range(1000):
+        if not card.busy():
+            break
+    rep = card.layer_report()
+    assert rep["end"] == "END" and rep["frames"] == rep["planned"]
+    if kind == "core":                                       # every frame with the gate on lies on the two vectors
+        f = dev.list_frames()
+        x, y = f["x"][f["gate"] != 0], f["y"][f["gate"] != 0]
+    else:
+        tr = dev.last_trace()
+        x, y = tr["x_bits"][tr["gate"]], tr["y_bits"][tr["gate"]]
+    y_mm, x_mm = (y.astype(float) - park[1]) / card.K, (x.astype(float) - park[0]) / card.K
+    assert len(y_mm) > 1000 and -0.05 < y_mm.min() and y_mm.max() < 1.05 and -0.05 < x_mm.min() and x_mm.max() < 5.05
+    for kw in ({}, dict(start=(st["x"], st["y"])), dict(start=park)):
+        moves = [(op, a, b) for op, _f, a, b in xy2.iter_records(card.build_records(lay, **kw)[0]) if op in xy2.MOVES]
+        assert moves[0] == (xy2.JUMP_ABS, *park)             # wherever the list is taken to start
+
+
+def after_load(r, k, fn):
+    """Call fn(rig) once layer k's list is loaded, before it is started."""
+    load = r.scan.load_layer
+
+    def load_then(layer, laser_cfg=None):
+        out = load(layer, laser_cfg)
+        if (r.sup.row or {}).get("layer") == k:
+            fn(r)
+        return out
+    r.scan.load_layer = load_then
+
+
+BETWEEN = {"the O2 relay opens": lambda rig: rig.open_relay(5.0),
+           "IN3 opens": lambda rig: (setattr(rig, "in3_broken", True), rig.step()),
+           "the head goes": lambda rig: (rig.dev.set_inputs(head_raw=ALL_ONES), rig.step()),
+           "the board's time limit": lambda rig: rig.trip_dwell()}
+
+
+@BOTH
+@pytest.mark.parametrize("what, code, words", [
+    ("the O2 relay opens", "O2_HIGH", "the O2 analyzer's relay opened"),
+    ("IN3 opens", "INTERLOCK_OPEN", "look at the wire from the safety relay to the board's IN3"),
+    ("the head goes", "SCANNER_FAULT", "HEAD_STATUS"),
+    ("the board's time limit", "RTC_ERROR", "gate-on time limit")])
+def test_a_fault_latched_between_the_load_and_the_start_keeps_its_own_code(xyrig, kind, what, code, words):
+    """The controller latches a fault after layer 1's list is loaded and before it is started. The driver's start()
+    then refuses without a refusal name of its own ("controller fault X: reset_fault() first"), and the build ended
+    as RTC_ERROR whatever X was: an opened O2 relay without O2_HIGH's actions, an open interlock input without
+    INTERLOCK_OPEN's. The fault the controller holds now gives the code."""
+    r = xyrig(kind)
+    r.supervisor()
+    after_load(r, 1, BETWEEN[what])
+    r.summary = r.sup.run([0, 1])
+    f = r.fault()
+    assert f["code"] == code and words in f["message"], f
+    assert "layer 1: the scan card did not start the list" in f["message"]
+    assert [row["complete"] for row in r.log.layers] == [1.0, 0.0] and not r.w.emission
+
+
+def test_a_refusal_with_no_cause_of_its_own_takes_the_latched_faults_code():
+    """scanctl.refused(): NAK FAULT and the driver's own refusal say only that a fault is latched, so the code is
+    the latched fault's; NAK PERMIT with no fault latched takes the input the latch lacks; a refusal with a name
+    keeps it."""
+    def code(refusal, **c):
+        e = xy2.Xy2Error("refused")
+        e.refusal = refusal
+        return scanctl.refused(e, "x", dict(dict(fault="", cause=[], waiting=[], note=""), **c), 0.0).code
+    assert code("", fault="INTERLOCK") == Code.INTERLOCK_OPEN
+    assert code("FAULT", fault="HEAD_STATUS") == Code.SCANNER_FAULT
+    assert code("FAULT", fault="PERMIT", cause=["o2"]) == Code.O2_HIGH
+    assert code("FAULT", fault="PERMIT", cause=["host"]) == Code.RTC_ERROR
+    assert code("PERMIT", waiting=["o2"]) == Code.O2_HIGH
+    assert code("PERMIT", waiting=["valve"]) == Code.RTC_ERROR
+    assert code("HEAD", fault="PERMIT", cause=["o2"]) == Code.SCANNER_FAULT      # the refusal's own name comes first
+    assert code("INTERLOCK") == Code.INTERLOCK_OPEN and code("", fault="") == Code.RTC_ERROR
+    e = xy2.Xy2Error("no reply")                                                  # no controller state at all
+    assert scanctl.refused(e, "x", None, 0.0).code == Code.RTC_ERROR
+
+
+# A layer of more records than a list holds, each of which passes every rule: layer 0's hatch vectors cut into pieces
+def long_layer(prog, pieces=180):
+    lay = prog.layer(0)
+    keep = lay.kind == 0
+    t = np.linspace(0.0, 1.0, pieces + 1)
+    a, b = lay.segs[keep][:, None, :2], lay.segs[keep][:, None, 2:]
+    p = a + (b - a) * t[None, :, None]                       # points along each vector
+    segs = np.concatenate([p[:, :-1], p[:, 1:]], axis=2).reshape(-1, 4)
+    rep = lambda v: np.repeat(v[keep], pieces)               # noqa: E731
+    return Layer(0, lay.z_mm, segs, rep(lay.power_W), rep(lay.speed_mm_s), rep(lay.kind), rep(lay.part))
+
+
+class WithLayer:
+    """A program with one layer replaced."""
+
+    def __init__(self, prog, k, layer):
+        self._prog, self._k, self._layer = prog, k, layer
+
+    def __getattr__(self, name):
+        return getattr(self._prog, name)
+
+    def layer(self, k):
+        return self._layer if k == self._k else self._prog.layer(k)
+
+
+@BOTH
+def test_a_layer_of_more_records_than_a_list_holds_is_refused_before_the_purge(xyrig, square, kind):
+    """A layer whose every record passes the rules, but which has more records than a list holds (16,384), passed
+    the check before the purge and was refused when its list was loaded, after the purge and the heating."""
+    lay = long_layer(square)
+    cfg = Config()                                           # the pieces are not turned toward the lens axis as the
+    cfg = dataclasses.replace(cfg, backref=dataclasses.replace(cfg.backref, direction="off"))  # program's vectors are
+    r = xyrig(kind, prog=WithLayer(square, 1, lay), cfg=cfg)
+    r.supervisor()
+    r.scan.open()
+    blob, _ = r.scan.build_records(lay)
+    assert len(blob) // xy2.REC.size > xy2.MAX_RECORDS and r.scan.check(blob) is None
+    why = r.scan.layer_check(lay)
+    assert why and why.startswith("TOO_LONG ") and f"{len(blob) // xy2.REC.size} records" in why
+    assert r.scan.layer_check(square.layer(0)) is None
+    with pytest.raises(xy2.Xy2Error) as e:                   # the driver's own refusal at the load says the same
+        r.scan.load_layer(lay, r.cfg.laser)
+    assert "TOO_LONG" in str(e.value) and e.value.refusal == "TOO_LONG"
+    r.scan.close()
+    r.run([0, 1, 2])
+    f = r.fault()
+    assert f["code"] == "FIELD_LIMIT" and "would refuse 1 of 3 layers (TOO_LONG 1)" in f["message"], f
+    assert "layer 1: TOO_LONG" in f["message"] and "Nothing was purged" in f["message"]
+    assert r.clock.now() < 5.0 and not r.prompts and not r.m.io.out["ARGON"]
+
+
+class UsbPort:
+    """What pyserial's Serial is to SerialLink, on a test device. Unplugged, every call raises as pyserial's do
+    (serial.SerialException is an OSError)."""
+
+    def __init__(self, dev):
+        self.dev, self.unplugged = dev, False
+
+    def _there(self):
+        if self.unplugged:
+            raise OSError(5, "Input/output error")
+
+    @property
+    def in_waiting(self):
+        self._there()
+        return 4096
+
+    def write(self, data):
+        self._there()
+        return self.dev.write(data)
+
+    def read(self, n):
+        self._there()
+        return self.dev.read(n)
+
+    def close(self):
+        pass
+
+
+@BOTH
+def test_a_pulled_usb_cable_is_the_scan_cards_fault(xyrig, kind):
+    """The controller's USB cable is pulled 0.2 s into layer 1. pyserial raises an OSError, which was no ScanCardError:
+    the build ended as INTERNAL_ERROR "unexpected: OSError", and the driver's STATUS thread died of it. It is the scan
+    card's own fault now, and the stop sequence still runs to its end."""
+    r = xyrig(kind)
+    r.supervisor()
+    port = UsbPort(r.dev)
+    r.scan.link = xy2.SerialLink("/dev/ttyACM0", serial_port=port)
+    r.in_layer(1, 0.2, lambda rig: setattr(port, "unplugged", True))
+    r.summary = r.sup.run([0, 1])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR", f
+    assert "/dev/ttyACM0" in f["message"] and "Input/output error" in f["message"]
+    assert [row["complete"] for row in r.log.layers] == [1.0, 0.0]
+    assert not r.w.emission and not r.m.io.out["VIBRATOR"] and r.sup.sm.state.name == "STOPPED"
+    with pytest.raises(xy2.Xy2Error):
+        r.scan.status()
+
+
+def test_the_links_turn_a_dead_port_into_the_drivers_error():
+    """SerialLink and TcpLink: an OSError from the port or the socket is an Xy2Error (a ScanCardError); a read that
+    only timed out is no data."""
+    import socket
+
+    class Dead:
+        in_waiting = 1
+
+        def write(self, data):
+            raise OSError(19, "No such device")
+
+        def read(self, n):
+            raise OSError(5, "Input/output error")
+
+        sendall, recv = write, read
+
+    link = xy2.SerialLink("/dev/ttyACM7", serial_port=Dead())
+    for call in (lambda: link.write(b"x"), lambda: link.read(1)):
+        with pytest.raises(xy2.Xy2Error) as e:
+            call()
+        assert "/dev/ttyACM7" in str(e.value)
+    tcp = object.__new__(xy2.TcpLink)
+    tcp.sock, tcp.peer = Dead(), "10.0.0.2:5100"
+    for call in (lambda: tcp.write(b"x"), lambda: tcp.read(1)):
+        with pytest.raises(xy2.Xy2Error) as e:
+            call()
+        assert "10.0.0.2:5100" in str(e.value)
+
+    class Quiet(Dead):
+        def recv(self, n):
+            raise socket.timeout()
+    tcp.sock = Quiet()
+    assert tcp.read(1) == b""
+
+
+@BOTH
+def test_the_stop_sequence_stops_the_stages_before_it_talks_to_a_controller_again(xyrig, kind):
+    """safe_stop(): the stages and the vibrator are stopped before the controller is disarmed. Disarming came third,
+    and on a dead link each request to the controller waits out its retries, so the stages ran on meanwhile. It
+    also keeps the first five steps the ones PR 510 counts on (it inserts its recorder's stop at place 5)."""
+    r = xyrig(kind)
+    r.supervisor()
+    order = []
+
+    def spy(obj, name, tag):
+        fn = getattr(obj, name)
+
+        def wrapped(*a, **kw):
+            order.append(tag)
+            return fn(*a, **kw)
+        setattr(obj, name, wrapped)
+    r.sup.run([0])                                            # one good layer, then a fault in the next run's layer
+    r.supervisor()
+    for obj, name, tag in ((r.m.piston, "stop", "piston.stop"), (r.m.recoater, "stop", "recoater.stop"),
+                           (r.scan, "disarm", "scan disarm"), (r.scan, "stop", "scan.stop")):
+        spy(obj, name, tag)
+    set_out = r.sup.set_out
+
+    def out(name, on):
+        if name == "VIBRATOR" and not on:
+            order.append("vibrator off")
+        return set_out(name, on)
+    r.sup.set_out = out
+    r.in_layer(0, 0.2, lambda rig: setattr(rig.w, "estop_ok", False))
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "INTERLOCK_OPEN"
+    tail = order[order.index("scan.stop"):]
+    assert tail == ["scan.stop", "piston.stop", "recoater.stop", "vibrator off", "scan disarm"], order
+    assert not r.dev.armed
+
+
+@BOTH
+@pytest.mark.parametrize("ms", [100, 150, 200, 250, 300, 350, 400, 450])
+def test_a_cut_layers_report_is_in_its_row_whichever_check_found_the_cut(xyrig, kind, ms):
+    """The eight cut layers of S11 again. When the supervisor's own 0.2 s check saw the controller's fault before
+    the wait ended (2 of the 8), the report was never read: the row had no scan_end and the log no REPORT. The
+    stop sequence reads it now, so every cut layer's row says how far its list got."""
+    r = xyrig(kind)
+    r.in_layer(1, ms / 1000.0, lambda rig: rig.open_relay(5.0))
+    r.run([0, 1])
+    assert r.fault()["code"] == "O2_HIGH"
+    row = r.log.layers[1]
+    assert row["complete"] == 0.0 and row["scan_end"] == 0.0
+    assert 0 < row["scan_frames"] < row["scan_frames_planned"]
+    assert abs(row["scan_frames"] * xy2.TICK - ms / 1000.0) < 0.12
+    reps = r.events("list", "REPORT")
+    assert len(reps) == 2 and reps[1]["data"]["end"] == "FAULT" and reps[1]["data"]["fault"] == "PERMIT"
+
+
+@BOTH
+def test_a_list_the_supervisor_stopped_has_its_report_in_the_row(xyrig, kind):
+    """A fault of the supervisor's own in a list (the E-stop, seen on its SAFETY_OK input): the row and the log get
+    the controller's report of the list that was cut. A list that was loaded and never started has a report that
+    says so (NONE, no frames), not the frames of the list before it."""
+    r = xyrig(kind)
+    r.in_layer(1, 0.25, lambda rig: setattr(rig.w, "estop_ok", False))
+    r.run([0, 1])
+    assert r.fault()["code"] == "INTERLOCK_OPEN"
+    row = r.log.layers[1]
+    assert row["scan_end"] == 0.0 and 0 < row["scan_frames"] < row["scan_frames_planned"]
+    assert r.events("list", "REPORT")[1]["data"]["end"] in ("FAULT", "STOP")
+    r2 = xyrig(kind)
+    r2.supervisor()
+    after_load(r2, 1, BETWEEN["the O2 relay opens"])
+    r2.summary = r2.sup.run([0, 1])
+    row = r2.log.layers[1]
+    assert row["scan_end"] == 0.0 and row["scan_frames"] == 0.0 and row["scan_frames_planned"] > 0
+    rep = r2.events("list", "REPORT")[1]["data"]
+    assert rep["end"] == "NONE" and rep["frames"] == 0 and rep["fault"] == ""
+
+
+def test_the_stop_sequence_goes_on_when_the_report_cannot_be_read(xyrig):
+    """cut_report() on a dead link: a warning, and the row is still logged and the machine stopped."""
+    r = xyrig("fake")
+    r.supervisor()
+    port = UsbPort(r.dev)
+    r.scan.link = xy2.SerialLink("/dev/ttyACM0", serial_port=port)
+    r.in_layer(0, 0.2, lambda rig: setattr(port, "unplugged", True))
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "RTC_ERROR" and len(r.log.layers) == 1 and "scan_end" not in r.log.layers[0]
+    assert r.events("warning", "SCAN_REPORT") and r.events("warning", "SCAN_DISARM")
+    assert r.sup.sm.state.name == "STOPPED"

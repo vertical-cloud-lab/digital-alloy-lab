@@ -323,7 +323,7 @@ test is still to run (§5.3).
 | [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (37 tests) |
 | [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.4 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
-| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (122 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
+| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (165 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
 | [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (17 tests, simulated clock); not run on a Pico |
 
 How the Pico runs frames:
@@ -471,7 +471,9 @@ was held again. `load_layer()` now plans from the position the controller report
   on the bench (PROTOCOL §6). Two things to know for whoever adds it: `xy2_poll()` also runs on every packet, so
   the rule has to count 1 ms ticks, not calls; and the supervisor's own check reads one frame every 0.2 s while a
   list runs (`scanctl.require_head`), so it needs the same patience or it becomes the path that ends the build.
-- A read of the laser's output power after EMON with the gate low (F19): it needs the unit's reply format.
+- A read of the laser's output power after EMON with the gate low (F19). The driver takes `ROP`'s reply format
+  from IPG's guide, but what this unit answers with emission on and the gate low ("Low", or a small number) is not
+  confirmed, so the limit would be a guess. The review rates it "later": procedure A2 is the same test by a person.
 - At `connect()`, refuse to go on if the board reports the sample valve open (F16), and open the controller's
   port by its USB serial number, as the beat's already is (F10).
 
