@@ -180,6 +180,16 @@ checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a 
   gate is on), and the filter's length has to come from watching this head.
 - **How sure:** medium. The bit's meaning is from the hurrySCAN 10 manual, and SCANLAB's and another maker's
   tables disagree on which bit is X and which is Y.
+- **Second check (13:20 UTC):** [`checks/posack_ignored.py`](checks/posack_ignored.py), on the firmware's C core
+  at PR 556's `9ebcd61a`, simulated. With PosAck X or Y low in both copies of the status byte from 20 ms into a
+  list to its end, the list runs to its END: 84,945 frames with the bit low, 82,215 of them with the gate on, no
+  fault, the controller still armed. The driver reads the bit as false and nothing uses it:
+  `scanctl.require_head()` tests `power` and `temp` only, and the default mask since S2's fix is those two bits.
+  With the two PosAck bits added to the mask by hand, the controller stops at once with `HEAD_STATUS`, as it does
+  for TempOK with the default mask. So one mask value switches the path on. What is missing is the filter: the
+  firmware acts on a single frame (F23), and a real head drops PosAck for a moment on every long jump, so the
+  mask alone would end every build at its first long jump. F23's "bad on N polls running" is that filter, and
+  the bench log gives N.
 - **Smallest fix:** add PosAck to `PROTOCOL.md` section 6's bench list: log the status word through a test
   pattern with jumps and marks, then decide the filter and add both bits to the mask. PR 556.
 

@@ -62,7 +62,7 @@ board.**
 | S12 | The committed scan programs are refused, and only after the purge | should-fix | PR 556; the scan programs | the early check is done (`58ea02d1`), re-run. **Open:** the programs still break the rules (F13) |
 | S13 | Hold, resume and take-up (PR 510) have never been joined to this board's driver | should-fix | PR 556 with PR 510 | tested on PR 556 (`9ebcd61a`) on a join of the two branches, and run here: 11 cases on two controllers, all resume or are taken up. **Open:** the merge itself, which is PR 510's |
 | B1 | A bed's gate-on limit above the board's own timer | should-fix | PR 556; bring-up | done (`2fd579e2`), re-run. **Open:** measure each board and write its time |
-| B2 | The status bits that say a mirror is not where it was told to be are ignored | should-fix as a bench question | PR 556's bench list | **open** |
+| B2 | The status bits that say a mirror is not where it was told to be are ignored | should-fix as a bench question | PR 556's bench list | **open**; shown a second way on the fixed firmware (`posack_ignored.py`): a whole list runs with the bit low |
 | B4 | The dwell timer has been tried with one long gate, not with a build's train of gates | should-fix as a bring-up step | PR 649 | **open** |
 | B3 | A lost data pair is seen by nothing | later | none proposed | noted |
 
@@ -108,6 +108,7 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 | `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
 | `sequences_on_the_rig.py` | five faults in the middle of a layer on PR 556's own rig after its fixes: what stops, what is left, what the next run needs | item 2 |
 | `one_bad_status_frame.py` | what one wrong status frame from the head does, for one 1 ms poll, in a list and between lists | S2, F23 |
+| `posack_ignored.py` | whether anything acts when the head's status says a mirror is not where it was told to be | B2 |
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
