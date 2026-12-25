@@ -53,6 +53,7 @@ def one_state(seed: int, which: str, R: int) -> dict:
     from benchmarks.partial_kgfn import pkgfn_lpbf as pk
     from benchmarks.partial_kgfn.audit import pkgfn_review_common as c
     from benchmarks.partial_kgfn.audit.pkgfn_review_kg_late import kg_and_drift
+    from benchmarks.partial_kgfn.audit.pkgfn_review_rebuild import THREADS as rebuild_threads
     from benchmarks.partial_kgfn.audit.pkgfn_review_rebuild import rebuild
     from benchmarks.partial_kgfn.mcmc_network import num_draws
     from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective
@@ -89,6 +90,9 @@ def one_state(seed: int, which: str, R: int) -> dict:
     row = {"seed": seed, "step": step, "state": which if which == "budget" else f"step{step}",
            "cost": h[step]["cost"], "logged_group": nxt["group"] if nxt else None,
            "logged_kg_per_cost": nxt["kg_per_cost"] if nxt else None, "R": R, "fantasies": a.fantasies,
+           "logged_by_group": {n: v.get("kg_per_cost") for n, v in nxt["by_group"].items()} if nxt else None,
+           "logged_step_replayed": bool(nxt.get("replayed")) if nxt else None,
+           "rebuild_threads": rebuild_threads,
            "groups": {n: {"cost": float(costs[v["g"]]), "kind": v["kind"], "kg": [], "drift": []}
                       for n, v in groups.items()}}
     t0 = time.perf_counter()
@@ -100,6 +104,11 @@ def one_state(seed: int, which: str, R: int) -> dict:
             row["groups"][n]["kg"].append(kg.tolist())
             row["groups"][n]["drift"].append(drift.tolist())
         p = pick(row, r, "kg")
+        if r == 0 and row["logged_by_group"]:  # how close the rebuilt state is to the run's own, group by group
+            for n, g in row["groups"].items():
+                lg = row["logged_by_group"].get(n)
+                print(f"    {n}: rebuilt best kg/cost {max(g['kg'][0]) / g['cost']:+.4e}, logged "
+                      + (f"{lg:+.4e}" if lg is not None else "not stored (step replayed from a log)"), flush=True)
         print(f"seed {seed} step {step} replicate {r}: picks {p[0]} #{p[1]} (kg/cost {p[2]:+.3e})"
               + (f"; the run logged {row['logged_group']} ({row['logged_kg_per_cost']:+.3e})" if r == 0 else "")
               + f"; {time.perf_counter() - t0:.0f} s", flush=True)
@@ -231,7 +240,9 @@ if __name__ == "__main__":
         done = set()
         if ROWS.exists():
             done = {(r["seed"], r["state"]) for r in map(json.loads, filter(str.strip, ROWS.read_text().splitlines()))}
-        if (seed, state) in done:
+        if "--check" in sys.argv:  # replicate 0 only, printed next to the run's log, nothing written
+            one_state(seed, which, 1)
+        elif (seed, state) in done:
             print(f"skip seed {seed} {state} (done)")
         else:
             row = one_state(seed, which, R)

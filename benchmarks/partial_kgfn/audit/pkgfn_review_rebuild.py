@@ -22,6 +22,7 @@ several short calls (``fit`` does at most ``max_seconds`` of fitting and stops).
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 
@@ -35,7 +36,11 @@ from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples
 from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective, refine_recommendation_obj
 from benchmarks.partial_kgfn.pkgfn_lpbf import GROUP_NODES, GROUPS, Lineages
 
-CACHE = c.HERE / "pkgfn_review_rebuild_cache.json"
+# NUTS draws depend on the thread count (second session: the same seed and data give different
+# draws with 1 and 2 threads), and the published pKGFN (a) runs used 2. PKGFN_REBUILD_THREADS=2
+# refits with 2 threads and keeps those draws in a cache of their own.
+THREADS = int(os.environ.get("PKGFN_REBUILD_THREADS", "1"))
+CACHE = c.HERE / ("pkgfn_review_rebuild_cache.json" if THREADS == 1 else f"pkgfn_review_rebuild_cache_t{THREADS}.json")
 
 
 def rebuild(seed: int, step: int, run: dict, max_seconds: float = 100.0):
@@ -69,6 +74,7 @@ def rebuild(seed: int, step: int, run: dict, max_seconds: float = 100.0):
                     pending += 1
                     continue
                 t1 = time.perf_counter()
+                torch.set_num_threads(THREADS)
                 m = mb.fit_saas_node(data.tX[k], data.tY[k], warmup_steps=a.warmup, num_samples=a.samples,
                                      thinning=a.thinning, seed=nuts_seed)
                 cache[key] = {kk: v.tolist() for kk, v in get_mcmc_samples(m).items()}
