@@ -141,7 +141,7 @@ EOF
   GROUPS_="video render"
   if [ -n "$SETTINGS" ]; then
     GROUPS_="video render input"   # input: camhub reads taps from the touchscreen (touch.py), never a keyboard
-    for f in camhub.py frameshare.py locate.py touch.py ytstream.py vision_example.py requirements.txt \
+    for f in camhub.py frameshare.py locate.py touch.py ytstream.py ytlive.py vision_example.py requirements.txt \
              requirements-deface.txt; do
       install -m 644 "$CAMHUB/$f" "$LIB/$f"
     done
