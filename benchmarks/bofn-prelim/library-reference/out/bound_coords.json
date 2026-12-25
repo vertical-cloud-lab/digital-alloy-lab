@@ -128,12 +128,12 @@
  {
   "kappa": 1.0,
   "planner": "pkgfn_ref",
-  "purchases": 66,
-  "settings": 221,
-  "purchases_with_a_bound": 0.19696969696969696,
-  "share_on_optimum_bound": 0.049773755656108594,
-  "share_on_other_bound": 0.00904977375565611,
-  "purchases_with_other_bound": 0.030303030303030304,
+  "purchases": 80,
+  "settings": 263,
+  "purchases_with_a_bound": 0.175,
+  "share_on_optimum_bound": 0.045627376425855515,
+  "share_on_other_bound": 0.0076045627376425855,
+  "purchases_with_other_bound": 0.025,
   "new_alloys": 0,
   "pure_corners": 0
  },
@@ -182,14 +182,14 @@
  {
   "kappa": 0.5,
   "planner": "bofn_reuse_lib",
-  "purchases": 123,
-  "settings": 456,
-  "purchases_with_a_bound": 0.5121951219512195,
-  "share_on_optimum_bound": 0.14035087719298245,
-  "share_on_other_bound": 0.13596491228070176,
-  "purchases_with_other_bound": 0.4065040650406504,
-  "new_alloys": 42,
-  "pure_corners": 0
+  "purchases": 247,
+  "settings": 904,
+  "purchases_with_a_bound": 0.5182186234817814,
+  "share_on_optimum_bound": 0.14601769911504425,
+  "share_on_other_bound": 0.14380530973451328,
+  "purchases_with_other_bound": 0.3805668016194332,
+  "new_alloys": 82,
+  "pure_corners": 1
  },
  {
   "kappa": 0.0,
@@ -236,13 +236,13 @@
  {
   "kappa": 0.0,
   "planner": "bofn_reuse_lib",
-  "purchases": 153,
-  "settings": 571,
-  "purchases_with_a_bound": 0.6078431372549019,
-  "share_on_optimum_bound": 0.2031523642732049,
-  "share_on_other_bound": 0.12784588441331,
-  "purchases_with_other_bound": 0.33986928104575165,
-  "new_alloys": 53,
+  "purchases": 275,
+  "settings": 1035,
+  "purchases_with_a_bound": 0.6072727272727273,
+  "share_on_optimum_bound": 0.21159420289855072,
+  "share_on_other_bound": 0.11400966183574879,
+  "purchases_with_other_bound": 0.3018181818181818,
+  "new_alloys": 97,
   "pure_corners": 0
  },
  {
