@@ -17,6 +17,20 @@ sys.path.insert(0, str(HERE))
 import pkgfn_authors  # noqa: E402,F401  (puts the authors' code and ../ on the path for unpickling)
 import torch  # noqa: E402
 
+
+def is_running(kappa: str, seed: str) -> bool:
+    """True if a python process is running this cell (`common.py pkgfn_ref <kappa> <seed>`)."""
+    for cmd in Path("/proc").glob("[0-9]*/cmdline"):
+        try:
+            argv = cmd.read_bytes().split(b"\0")
+        except OSError:
+            continue
+        argv = [a.decode(errors="replace") for a in argv if a]
+        if argv and argv[0].endswith(("python", "python3")) and argv[-4:] == ["common.py", "pkgfn_ref", kappa, seed]:
+            return True
+    return False
+
+
 for st_path in sorted((HERE / "ckpt").glob("k*/pkgfn_ref_s*/latest.pt")):
     kap, cell = st_path.parent.parent.name, st_path.parent.name
     if (HERE / "results" / kap / f"{cell}.json").exists():
@@ -25,7 +39,9 @@ for st_path in sorted((HERE / "ckpt").glob("k*/pkgfn_ref_s*/latest.pt")):
     out = HERE / "out" / "partial" / kap / f"{cell}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     rows = st["rows"]
-    out.write_text(json.dumps({"kind": "pkgfn_ref", "kappa": float(kap[1:]), "seed": int(cell.rsplit("_s", 1)[1]),
-                               "partial": True, "it": st["it"], "spent": rows[-1]["spent"], "wall_s": st.get("wall_s"),
-                               "rows": rows}, indent=1))
-    print(out.relative_to(HERE), "it", st["it"], "spent", rows[-1]["spent"])
+    seed = cell.rsplit("_s", 1)[1]
+    status = "running" if is_running(kap[1:], seed) else "stopped"
+    out.write_text(json.dumps({"kind": "pkgfn_ref", "kappa": float(kap[1:]), "seed": int(seed),
+                               "partial": True, "status": status, "it": st["it"], "spent": rows[-1]["spent"],
+                               "wall_s": st.get("wall_s"), "rows": rows}, indent=1))
+    print(out.relative_to(HERE), "it", st["it"], "spent", rows[-1]["spent"], status)

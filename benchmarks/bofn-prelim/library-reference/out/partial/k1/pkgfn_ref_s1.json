@@ -3,6 +3,7 @@
  "kappa": 1.0,
  "seed": 1,
  "partial": true,
+ "status": "stopped",
  "it": 23,
  "spent": 4700.0,
  "wall_s": 7100.237689733505,

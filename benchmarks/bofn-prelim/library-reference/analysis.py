@@ -250,7 +250,7 @@ def pkgfn_seed_table(kappa):
         sto = trip(other["stored"][s]["rows"]) if s in other["stored"] else "–"
         o651 = trip(other["651"][s]["rows"]) if s in other["651"] else "–"
         rec = f"{100 * last.get('rec_printed', np.nan) / ys:.0f} / {100 * last.get('rec', np.nan) / ys:.0f}"
-        spent = f"${last['spent'] / 1e3:.1f}k" + ("" if r["_final"] else " (running)")
+        spent = f"${last['spent'] / 1e3:.1f}k" + ("" if r["_final"] else f" ({r.get('status', 'running')})")
         b = last["spent"]
         same = " / ".join("–" if R is None else f"{100 * max(x['best_validated'] for x in R if x['spent'] <= b) / ys:.0f}"
                           for R in (rows, other["stored"].get(s, {}).get("rows"), other["651"].get(s, {}).get("rows")))
