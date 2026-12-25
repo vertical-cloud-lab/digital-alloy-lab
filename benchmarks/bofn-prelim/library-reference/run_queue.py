@@ -28,11 +28,11 @@ LIBREF = os.environ.get("LIBREF_PY", "/tmp/libref-venv/bin/python")
 PKGFN = os.environ.get("PKGFN_PY", "/tmp/pkgfn-venv/bin/python")
 # kind -> (python, memory cap in GB); caps are about 1.5-2x the measured peak RSS
 KINDS = {
-    "ax_ei": (LIBREF, 1.5),
-    "tiered_lib": (LIBREF, 1.5),
+    "ax_ei": (LIBREF, 1.0),
+    "tiered_lib": (LIBREF, 1.0),
     "bofn_reuse_lib": (LIBREF, 2.0),
-    "random_stored": (LIBREF, 1.5),
-    "pkgfn_ref": (PKGFN, 2.5),
+    "random_stored": (LIBREF, 1.0),
+    "pkgfn_ref": (PKGFN, 3.5),
 }
 
 

@@ -1,0 +1,25 @@
+10:27:57 tiered k0 s7 it  1 full  $   6440 best -0.0388 logNEI -4.70 bound 0/3 1.2s
+10:27:59 tiered k0 s7 it  2 full  $  10640 best -0.0388 logNEI -4.45 bound 3/3 1.9s
+10:28:01 tiered k0 s7 it  3 full  $  14840 best 0.0854 logNEI -4.72 bound 2/3 1.8s
+10:28:02 tiered k0 s7 it  4 full  $  19040 best 0.0854 logNEI -4.66 bound 3/3 1.8s
+10:28:05 tiered k0 s7 it  5 full  $  23240 best 0.1470 logNEI -3.53 bound 2/3 2.6s
+10:28:08 tiered k0 s7 it  6 full  $  27440 best 0.1470 logNEI -4.26 bound 2/3 2.8s
+10:28:11 tiered k0 s7 it  7 full  $  31640 best 0.2416 logNEI -5.31 bound 1/3 3.1s
+10:28:15 tiered k0 s7 it  8 full  $  35840 best 0.2416 logNEI -4.59 bound 1/3 3.5s
+10:28:19 tiered k0 s7 it  9 full  $  40040 best 0.2416 logNEI -4.32 bound 1/3 4.5s
+10:28:24 tiered k0 s7 it 10 full  $  44240 best 0.2416 logNEI -5.16 bound 0/3 4.7s
+10:28:28 tiered k0 s7 it 11 full  $  48440 best 0.2416 logNEI -5.14 bound 1/3 4.1s
+10:28:34 tiered k0 s7 it 12 full  $  52640 best 0.2416 logNEI -5.42 bound 1/3 5.5s
+10:28:39 tiered k0 s7 it 13 reuse $  55340 best 0.2452 logNEI -6.33 bound 1/2 5.6s
+10:28:45 tiered k0 s7 it 14 full  $  59540 best 0.2452 logNEI -6.96 bound 2/3 5.3s
+10:28:51 tiered k0 s7 it 15 full  $  63740 best 0.2452 logNEI -6.71 bound 2/3 6.3s
+10:28:58 tiered k0 s7 it 16 full  $  67940 best 0.2452 logNEI -5.49 bound 2/3 6.9s
+10:29:05 tiered k0 s7 it 17 full  $  72140 best 0.2452 logNEI -5.86 bound 1/3 6.6s
+10:29:11 tiered k0 s7 it 18 full  $  76340 best 0.2452 logNEI -6.01 bound 1/3 6.7s
+10:29:18 tiered k0 s7 it 19 full  $  80540 best 0.2780 logNEI -7.30 bound 2/3 6.1s
+10:29:25 tiered k0 s7 it 20 full  $  84740 best 0.2780 logNEI -5.45 bound 2/3 7.3s
+10:29:33 tiered k0 s7 it 21 full  $  88940 best 0.2780 logNEI -6.02 bound 2/3 8.4s
+10:29:40 tiered k0 s7 it 22 full  $  93140 best 0.2780 logNEI -6.26 bound 2/3 6.8s
+10:29:48 tiered k0 s7 it 23 reuse $  95840 best 0.2780 logNEI -7.47 bound 2/2 7.6s
+10:29:55 tiered k0 s7 it 24 reuse $  98540 best 0.3813 logNEI -7.96 bound 1/2 7.6s
+10:29:57 done in 122s
