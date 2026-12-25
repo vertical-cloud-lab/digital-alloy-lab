@@ -299,7 +299,10 @@ MECHS: List[Mech] = [
     Mech("supervisor: head status", "supervisor", 0.25,
          lambda s, w: sup_alive(s) and s.sup == "scan" and usb_ok(s) and head_word(s) != "ok",
          lambda s, w: _safe_stop(s, "SCANNER_FAULT")),
-    Mech("supervisor: controller fault", "supervisor", 0.25,
+    # supervisor.wait_until tests "not busy" every 0.05 s and reads the controller's fault only every 0.2 s, so about
+    # three aborts in four are taken for the end of the layer and found at the next layer's start(), one recoat later
+    # (10 s here: an estimate)
+    Mech("supervisor: controller fault, found at the next layer's start", "supervisor", 10.0,
          lambda s, w: sup_alive(s) and s.sup == "scan" and usb_ok(s) and s.fw == "fault",
          lambda s, w: _safe_stop(s, "CONTROLLER_FAULT")),
     Mech("supervisor: controller silent", "supervisor", 1.0,

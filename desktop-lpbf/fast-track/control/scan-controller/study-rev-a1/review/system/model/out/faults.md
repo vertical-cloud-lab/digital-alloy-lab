@@ -167,16 +167,16 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 
 | Fault | Light lasts | Beam meanwhile | Ended by | Then | End: firmware / supervisor / laser |
 |---|---|---|---|---|---|
-| E-stop pressed, or a lid opened | 65 ms | moving | supervisor: SAFETY_OK low | supervisor: controller fault (267 ms); chain: laser's interlock loops open (515 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
-| O2 rises past the analyzer's set point | 50 ms | moving | supervisor: O2 reading | supervisor: controller fault (252.2 ms); nothing: light stays on | fault PERMIT / stopped O2_HIGH / emission off |
-| The sample valve's coil loses power | 252.2 ms | moving | supervisor: controller fault | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
-| Cabinet 24 V lost; host, laser and head supply stay up | 65 ms | loose | supervisor: SAFETY_OK low | supervisor: head status (250 ms); supervisor: controller fault (252 ms); chain: laser's interlock loops open (515 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
-| Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up | 65 ms | loose | supervisor: SAFETY_OK low | supervisor: head status (250 ms); supervisor: controller fault (252 ms); chain: laser's interlock loops open (515 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| E-stop pressed, or a lid opened | 65 ms | moving | supervisor: SAFETY_OK low | chain: laser's interlock loops open (515 ms); supervisor: controller fault, found at the next layer's start (10 s); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| O2 rises past the analyzer's set point | 50 ms | moving | supervisor: O2 reading | supervisor: controller fault, found at the next layer's start (10 s); nothing: light stays on | fault PERMIT / stopped O2_HIGH / emission off |
+| The sample valve's coil loses power | 10 s | moving | supervisor: controller fault, found at the next layer's start | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
+| Cabinet 24 V lost; host, laser and head supply stay up | 65 ms | loose | supervisor: SAFETY_OK low | supervisor: head status (250 ms); chain: laser's interlock loops open (515 ms); supervisor: controller fault, found at the next layer's start (10 s); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up | 65 ms | loose | supervisor: SAFETY_OK low | supervisor: head status (250 ms); chain: laser's interlock loops open (515 ms); supervisor: controller fault, found at the next layer's start (10 s); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | Host loses power | no limit | moving | nothing | - | fault HOST / none / **still enabled** |
 | USB cable pulled | 1 s | moving | supervisor: controller silent | nothing: light stays on | fault HOST / stopped LINK_LOST / emission off |
 | Supervisor process killed | no limit | moving | nothing | - | fault HOST / none / **still enabled** |
 | Supervisor loop hangs, process alive | no limit | moving | nothing | - | fault PERMIT / hung / **still enabled** |
-| Host-beat source or its wire fails | 585 ms | moving | supervisor: controller fault | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
+| Host-beat source or its wire fails | 10 s | moving | supervisor: controller fault, found at the next layer's start | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
 | Pico core 0 hangs | 1 s | moving | supervisor: controller silent | nothing: light stays on | fault WDT / stopped LINK_LOST / emission off |
 | Pico core 1 hangs (frames stop) | 1 s | still | supervisor: controller silent | nothing: light stays on | fault WDT / stopped LINK_LOST / emission off |
 | Pico restarts | 1 s | still | firmware: started again | supervisor: controller silent (1 s); nothing: light stays on | idle / stopped LINK_LOST / emission off |
@@ -186,8 +186,8 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 | Frames no longer reach the mirrors, status word still good | no limit | still | nothing | - | armed / ready / **still enabled** |
 | Laser fault | 0 | - | - | - | fault STOPPED / stopped LASER_FAULT / emission off |
 | Laser cable (J3) pulled | no limit | moving | nothing | - | armed / ready / **still enabled** |
-| Field plug (J4) pulled | 252 ms | moving | supervisor: controller fault | nothing: light stays on | fault INTERLOCK / stopped CONTROLLER_FAULT / emission off |
-| The list holds the gate on with the mirrors still | 386 ms | still | supervisor: controller fault | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
+| Field plug (J4) pulled | 10 s | moving | supervisor: controller fault, found at the next layer's start | nothing: light stays on | fault INTERLOCK / stopped CONTROLLER_FAULT / emission off |
+| The list holds the gate on with the mirrors still | 10 s | still | supervisor: controller fault, found at the next layer's start | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
 
 ### In the armed pause, then the next layer starts
 

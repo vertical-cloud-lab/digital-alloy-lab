@@ -1,0 +1,129 @@
+# Item 5. Software and firmware against what the board expects
+
+**Answer: the pins, polarities and timing of the real firmware (PR 556) and of the bring-up program (PR 649) match
+the board, and a wrong or missing firmware cannot produce light, because the laser is enabled only after the host
+has talked to the right firmware. What does not match is the sequence around the board's two latches and its two
+heartbeats: S1, S4 and S5, and the smaller items in section 4.**
+
+Read on the branches of PR 556 (`claude/xy2-100-linux-20261217`) and PR 649 (`claude/issue-551-20261225-0426`) as
+fetched 2026-12-25. Verified means I read it in the file named. Nothing was run on a Pico.
+
+## 1. Pins, polarity and timing
+
+| The board expects (`design/spec.md` section 2, netlist) | Real firmware, `firmware/pico/main.c` and `xy2_100.pio` | Bring-up, `bring-up/pico/main.py` | Verdict |
+|---|---|---|---|
+| GP2 CLK, GP3 SYNC, GP4 X, GP5 Y, GP6 Z to the isolator | same pin numbers; Z not driven | same; Z held low | match |
+| SYNC: a rising edge every frame, inside U10's window (about 30 µs) | frames every 10 µs whenever the firmware runs, armed or not; if core 1 stops, the PIO stalls with SYNC low | a fixed frame every 10.000 µs from the PIO | match, 3 frames of margin |
+| WD_HB (GP9): rising edges inside U12's window (3.3 ms at the short end, simulated) | toggled once a millisecond from the main loop, only if core 1's frame count moved: a 2 ms period | 2 ms period from a PIO that runs on leases the loop tops up | match; margin 1.65 at the short end (section 4.6) |
+| GATE_REQ (GP8) active high, R8 to ground | PIO side-set; forced low at the pad before the PIO owns it; dropped on a stall and on every abort | high only for bounded jobs (1 s, or 1 kHz for 120 s) | match |
+| DAC on GP10, GP11, GP13 | a second PIO program; code 0 in every idle frame | lines held idle: the DAC stays at 0 V | match |
+| Inputs GP0 PERMIT, GP12 LASER_PG, GP14 ARM, GP20 HOST_OK, GP22, GP26, GP27 (IN1-IN3), with the board's own pulls | read every millisecond; internal pulls switched off | read only, never driven | match |
+| GP28 (IN4, the host beat) | never set up or read; the pad keeps its reset state | read | later: set it up like the others |
+| GP7 STATUS from the head | sampled 100 ns after each rising CLK | not exercised (J2 unplugged) | the bit order and the mask are bench work (S2) |
+| GP1 SERVICE (JP1) | the limits block is written only with it fitted | read | match |
+| JP2 (long dwell limit) | cannot be read | cannot be read | later: see item 6 |
+| RESET (SW2, J9) | cannot press it, cannot see it | a person presses SW2 in step 4 | S4 |
+
+How I checked: the pin enum at `main.c` line 44, `pins_init()` (lines 235-248), `tick()` (lines 218-233), the header
+of `xy2_100.pio`, and lines 34-48 of the bring-up `main.py`, against the board's GPIO table.
+
+## 2. Who trips first
+
+The timeouts from shortest to longest, with where each lives. A fault's name depends on which one wins.
+
+| Time | What | Where |
+|---|---|---|
+| 27-38 µs (simulated) | frames stopped: ARM, gate and 0-10 V drop | board, U10 |
+| 41-201 µs (simulated) | O2 relay or sample valve: latch clears | board, P1 |
+| 1 ms | the firmware's poll of SAFETY_OK, the permit, ARM, the head and the host timer | firmware |
+| 3.3-6.1 ms (simulated) | firmware heartbeat stopped: ARM drops | board, U12 |
+| 15 ms (maker) | safety relay off | safety circuit |
+| 75-134 ms, or 324-574 ms with JP2 (simulated) | gate held high: latch clears | board, P3 |
+| 100 ms | chip watchdog resets the Pico (2 s in the bring-up program) | firmware |
+| 162-333 ms (simulated) | host beat stopped: latch clears | board, P2 |
+| 250 ms | no packet from the host: abort | firmware |
+| 0.05 s and 0.2 s | the supervisor's loop and its laser and controller status reads | host |
+| 0.5 s after the loops open (maker) | laser diode power off | laser |
+| 1 s | the driver gives up on a silent controller (4 tries of 0.25 s) | host |
+| 5 s | the Pi node drops heaters, vibrator, lights and blower. It has no laser output | Pi |
+
+Two pairs overlap. The host beat (162-333 ms) and the firmware's host timer (250 ms) watch nearly the same thing,
+so a dead host is reported as PERMIT on one board and HOST_TIMEOUT on another. Only PERMIT needs the board's RESET.
+And the analyzer's relay and the supervisor's O2 trip are both planned at 1,500 ppm (section 4.4).
+
+## 3. Version check, and the wrong firmware
+
+`open()` pings the controller and checks the protocol number (2). It logs the firmware version, build id and limits
+hash in the build file, but compares none of them with anything.
+
+| What is on the Pico | What happens | Light possible? |
+|---|---|---|
+| Nothing (a new Pico) | pins float; R8 and R9 hold GATE_REQ and WD_HB low: no frames, ARM false. The host finds no serial port and stops at `connect()` | no |
+| The bring-up program | all outputs off until its laptop program says HELLO. The driver's packets are an error to it. No reply: the run stops at `connect()`, before the purge | no |
+| MicroPython alone, or someone's test script | to give light it would have to make 100 kHz frames, the heartbeat and a gate request, with the latch set by a person, **and** the laser would have to be enabled, which only the supervisor does, after a good ping | no, unless the laser was left enabled by a crashed run (item 2) and someone then drives the board by hand |
+| PR 556's firmware, older protocol | refused at the ping | no |
+| PR 556's firmware, a debug or modified build with the same protocol number | accepted. Its limits block still has to be valid for ARM | yes, as far as that build allows |
+| PR 556's firmware, no limits block (a new board) | ARM refused (`NAK LIMITS`) until the block is written with JP1 fitted | no |
+| PR 556's firmware on a board of another revision | accepted: the firmware cannot tell which board it is on | depends on what the revision changed |
+
+So the wrong-firmware cases fail safe today. Two gaps are worth closing, both later:
+
+- **The host should refuse a firmware it does not expect.** Put the expected firmware version (or build id) and
+  limits hash in the machine's configuration and compare them at `connect()`. Goes to PR 556.
+- **The firmware should know its board.** If round 4 changes any pin's meaning (a second gate request, a gate
+  read-back), rev A firmware on a round 4 board, or the reverse, would be accepted. Two or three strap resistors
+  on spare GPIOs, read at start-up and reported in PONG, close that. It belongs on the board only if round 4
+  changes the pin map. The five rev A boards will stay in the lab as spares either way.
+
+The bring-up program driving an installed board is the remaining case: it can hold the gate request high for 1 s.
+Its README has the person confirm that no laser is connected. With a laser connected and left enabled it would give
+light only if the latch were also set and the 0-10 V input did not matter, since it never writes the DAC. I would
+add one line to `bring-up/README.md`: unplug J3 before running it on a board that is installed. Goes to PR 649.
+
+## 4. The supervisor and driver against the board
+
+Findings S1 to S5 are in the README. The rest, each later unless marked:
+
+1. **Emission is enabled before the head is checked.** `arm()` sends `EMON`, waits for the laser to confirm, and
+   only then reads the head's status (`supervisor.py` lines 558-563). With the laser gating properly it makes no
+   difference. In S3's worst case it does: light at `EMON` on a head that is not there. Check the head first.
+   Should-fix, with S3. PR 556.
+2. **The host-beat fix in S1 needs care.** A beat toggled directly by the supervisor's loop stops whenever the
+   loop is busy, and `load_layer()` uploads a whole layer over USB inside the loop, between layers, with the
+   firmware armed. A beat that stops there clears the latch and ends the build (S5). A free-running thread or PWM
+   never stops, so a hung loop marks on to the end of the layer (model: 60 s against 333 ms). What works: a small
+   thread that toggles the pin at 20 Hz only while a counter that the loop bumps has moved within a time you
+   choose, say 2 s. PR 556.
+3. **The beat window is tight for a Linux host.** P2 drops 162-333 ms after the last edge, 3 to 6 beats at 20 Hz.
+   A stall that long (a log write to an SD card, a busy USB bus) clears the latch and ends the build, and there
+   is no resume. What P2 protects is a host that has stopped watching, and a second of unwatched marking harms
+   nothing, since P1 covers O2 without the host. Measure the beat's worst gap over a long dry run before the first
+   build. If it comes near 160 ms, give the beat thread real-time priority, or lengthen the window (C60, a value
+   change). Should-fix as a measurement; the board change only if the measurement asks for it.
+4. **The O2 relay and the supervisor trip at the same 1,500 ppm**, and the supervisor's hold band (1,000 to
+   1,500 ppm for up to 600 s) only works below the relay's point. Above it the latch clears, and the build ends
+   at the next layer even if the O2 comes back. Either set the relay above the supervisor's trip, so that the
+   software acts first and the board is the backstop, or teach the hold to ask for RESET and clear the fault.
+   Record the set point in the commissioning sheet. Should-fix. `control/custom-control/gate-permit-board.md` and
+   PR 556.
+5. **The supervisor does not watch the controller between layers.** It reads the controller's fault and the
+   head's status only while scanning. A permit drop or a dead head in the pause is found at the next `start()`.
+   Read them in the pause too. PR 556.
+6. **The heartbeat's margin is 1.65 at the short end of U12's window**, and `tick()` runs from the main loop,
+   which can wait up to 2 ms in a USB write. A long logic-analyzer capture of WD_HB on the bench (the firmware
+   project's parts list has the analyzer) would show the longest gap. PR 556's bench list.
+7. **The driver opens `/dev/ttyACM0` by default.** With a second USB serial device on the host (the beat adapter
+   may be one), the numbers can swap between boots. The ping makes that fail safe, but it will puzzle someone.
+   Open the port by the Pico's USB serial number, and log it. PR 556.
+8. **A layer that the controller aborts is usually logged as finished.** `build()` waits for "not busy", tested
+   every 0.05 s, and an abort makes the controller not busy at once. The controller's fault is read only every
+   0.2 s, so about three aborts in four leave the wait as a normal end (`supervisor.py` lines 366-379 and 328-334).
+   The layer is logged complete, the next layer is spread, and the fault surfaces at the next `start()` as
+   `INTERNAL_ERROR`. In the last layer it does not surface at all, and the build is reported as done. After the
+   wait, read the controller's end-of-list report and fault, and raise the real cause. Should-fix. PR 556.
+9. **The arming log line names the RTC5** (`supervisor.py` line 565). Wording.
+
+## 5. What I did not check
+
+The PIO programs' timing on real pins, the emulator results in PR 649, and anything about the laser's and the
+head's real behavior. The USB stall in 4.6 and the beat gap in 4.3 are reasoning from the code, not measurements.

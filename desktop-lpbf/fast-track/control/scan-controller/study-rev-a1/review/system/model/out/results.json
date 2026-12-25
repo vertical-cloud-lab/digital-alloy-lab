@@ -2583,12 +2583,12 @@
     "ended_by": "supervisor: SAFETY_OK low",
     "then": [
      [
-      0.267,
-      "supervisor: controller fault"
-     ],
-     [
       0.515,
       "chain: laser's interlock loops open"
+     ],
+     [
+      10.017,
+      "supervisor: controller fault, found at the next layer's start"
      ],
      [
       null,
@@ -2610,8 +2610,8 @@
     "ended_by": "supervisor: O2 reading",
     "then": [
      [
-      0.252201,
-      "supervisor: controller fault"
+      10.002201,
+      "supervisor: controller fault, found at the next layer's start"
      ],
      [
       null,
@@ -2628,9 +2628,9 @@
     }
    },
    "While marking: The sample valve's coil loses power": {
-    "light_s": 0.252201,
+    "light_s": 10.002201,
     "beam": "moving",
-    "ended_by": "supervisor: controller fault",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
     "then": [
      [
       null,
@@ -2656,12 +2656,12 @@
       "supervisor: head status"
      ],
      [
-      0.252,
-      "supervisor: controller fault"
-     ],
-     [
       0.515,
       "chain: laser's interlock loops open"
+     ],
+     [
+      10.002,
+      "supervisor: controller fault, found at the next layer's start"
      ],
      [
       null,
@@ -2687,12 +2687,12 @@
       "supervisor: head status"
      ],
      [
-      0.252,
-      "supervisor: controller fault"
-     ],
-     [
       0.515,
       "chain: laser's interlock loops open"
+     ],
+     [
+      10.002,
+      "supervisor: controller fault, found at the next layer's start"
      ],
      [
       null,
@@ -2770,9 +2770,9 @@
     }
    },
    "While marking: Host-beat source or its wire fails": {
-    "light_s": 0.585,
+    "light_s": 10.335,
     "beam": "moving",
-    "ended_by": "supervisor: controller fault",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
     "then": [
      [
       null,
@@ -2949,9 +2949,9 @@
     }
    },
    "While marking: Field plug (J4) pulled": {
-    "light_s": 0.252,
+    "light_s": 10.002,
     "beam": "moving",
-    "ended_by": "supervisor: controller fault",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
     "then": [
      [
       null,
@@ -2968,9 +2968,9 @@
     }
    },
    "While marking: The list holds the gate on with the mirrors still": {
-    "light_s": 0.386,
+    "light_s": 10.136,
     "beam": "still",
-    "ended_by": "supervisor: controller fault",
+    "ended_by": "supervisor: controller fault, found at the next layer's start",
     "then": [
      [
       null,
