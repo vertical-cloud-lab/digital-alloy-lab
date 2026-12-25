@@ -36,19 +36,23 @@ def main():
     u1 = b.FindFootprintByReference("U1")
     heat = max(u1.Pads(), key=lambda p: p.GetSize().x * p.GetSize().y)
     in_heat = [v for v in vias if heat.GetBoundingBox().Contains(v.GetPosition())]
-    in_pads = 0
+    # vias whose ring touches a surface-mount copper pad, and those touching one other than U1's heat pad
+    # (adversarial passes 7 and 8: the ring, not only the center; copper pads only; the box grown by the ring)
+    in_pads = other_pads = 0
     for v in vias:
+        r = v.GetWidth(pcbnew.F_Cu) // 2
+        hits = []
         for fp in b.GetFootprints():
-            if not fp.GetBoundingBox().Contains(v.GetPosition()):
+            bb = fp.GetBoundingBox()
+            bb.Inflate(r)
+            if not bb.Contains(v.GetPosition()):
                 continue
-            for p in fp.Pads():
-                # the via's ring, not only its center (adversarial pass 7, K-L5)
-                if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.HitTest(v.GetPosition(), v.GetWidth(pcbnew.F_Cu) // 2):
-                    in_pads += 1
-                    break
-            else:
-                continue
-            break
+            hits += [(fp.GetReference(), p.GetNumber()) for p in fp.Pads()
+                     if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.IsOnCopperLayer() and p.HitTest(v.GetPosition(), r)]
+        if hits:
+            in_pads += 1
+            if any(h != ("U1", heat.GetNumber()) for h in hits):
+                other_pads += 1
     dnp = sorted((fp.GetReference() for fp in b.GetFootprints() if fp.IsDNP()), key=lambda r: (r.rstrip("0123456789"), int("".join(c for c in r if c.isdigit()) or 0)))
     dnp_paste = sum(1 for fp in b.GetFootprints() if fp.IsDNP() for p in fp.Pads()
                     if p.IsOnLayer(pcbnew.F_Paste) or p.IsOnLayer(pcbnew.B_Paste))
@@ -97,8 +101,8 @@ def main():
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
           f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling."
-          + (" No other via is in a surface-mount pad." if in_pads == len(in_heat) else
-             f" **CHECK: {in_pads - len(in_heat)} other via(s) touch a surface-mount pad; this remark is not true as written.**")
+          + (" No other via is in a surface-mount pad." if other_pads == 0 else
+             f" **CHECK: {other_pads} other via(s) touch a surface-mount pad; this remark is not true as written.**")
           + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
           "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
@@ -153,7 +157,8 @@ def main():
             "`python3 part-checks/stock_read.py order/jlc/scan-controller-bom.csv /tmp/stock.csv --pages`. That touches no upload file;",
             "`make_order.sh` would export the zip again, with a new hash (adversarial pass 6). The reader exits with 0 when every line is in stock;",
             "2 when a line is short, unread or cannot be bought; and 3 when the site answers HTTP 403 twice: start the lab's tunnel and add",
-            "`--proxy 127.0.0.1:1080`. Add `--boards N` for a quantity other than 5 (adversarial pass 7)."]
+            "`--proxy 127.0.0.1:1080`. Add `--boards N` for a quantity other than 5, and read its last line (\"N lines flagged, M of them",
+            "stop an order\"), since a bad argument also exits with 2 (adversarial passes 7 and 8)."]
     else:
         L += ["No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section."]
     L += ["", "## Not on the form", "",

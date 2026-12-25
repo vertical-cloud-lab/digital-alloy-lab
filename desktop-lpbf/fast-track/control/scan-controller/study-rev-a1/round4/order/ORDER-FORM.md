@@ -1,6 +1,6 @@
 # Round 4: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-25 16:49 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-25 17:02 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -63,7 +63,8 @@ Stock moves by the hour: read it again on the day, from `round4/`, with
 `python3 part-checks/stock_read.py order/jlc/scan-controller-bom.csv /tmp/stock.csv --pages`. That touches no upload file;
 `make_order.sh` would export the zip again, with a new hash (adversarial pass 6). The reader exits with 0 when every line is in stock;
 2 when a line is short, unread or cannot be bought; and 3 when the site answers HTTP 403 twice: start the lab's tunnel and add
-`--proxy 127.0.0.1:1080`. Add `--boards N` for a quantity other than 5 (adversarial pass 7).
+`--proxy 127.0.0.1:1080`. Add `--boards N` for a quantity other than 5, and read its last line ("N lines flagged, M of them
+stop an order"), since a bad argument also exits with 2 (adversarial passes 7 and 8).
 
 ## Not on the form
 
