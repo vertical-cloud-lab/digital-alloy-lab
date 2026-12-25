@@ -7,8 +7,8 @@ one resistor to round 3's deck and reports which hazards appear (faults.py's rul
 b = with a permit missing, c = past T_max, d = with frames or heartbeat stopped, e = with no RESET) and whether the
 requested gate still gets through. Resistor values are real; only the timing capacitors are scaled in faults.py.
 """
-import concurrent.futures as cf
 import json
+import multiprocessing
 import pathlib
 
 import pairs                      # sets up the deck and the extra-line hook
@@ -48,8 +48,9 @@ def both(v):
 
 
 if __name__ == "__main__":
-    with cf.ThreadPoolExecutor(4) as ex:
-        rows = list(ex.map(job, CASES)) + list(ex.map(both, ("1Meg", "470k", "220k")))
+    # separate processes, not threads: pairs.run() keeps the extra netlist lines in a module global
+    with multiprocessing.Pool(4) as pool:
+        rows = pool.map(job, CASES, chunksize=1) + pool.map(both, ("1Meg", "470k", "220k", "100k", "47k"), chunksize=1)
     for r in rows:
         print(r["node"], r["leak"], "to", r["to"], "->", r["hazards"] or "-", r["us"], r["requested_gate_delivered"], flush=True)
     (HERE / "out" / "leaks.json").write_text(json.dumps(dict(

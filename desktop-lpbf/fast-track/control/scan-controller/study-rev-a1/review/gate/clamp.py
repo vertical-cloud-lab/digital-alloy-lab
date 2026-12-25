@@ -4,8 +4,8 @@ A standalone ngspice deck of the laser side as circuit_a1.py has it: U20 and U21
 with a current limit, which faults_models.py's 20 ohm switch does not have), R31, R32, R33 (1 k), Q2, U27, R34, R35,
 the laser's gate input, and the analog chain DAC -> R26/C43 -> Q1 clamp -> OPA197 (gain 4) -> R29 -> AOUT.
 
-Cases: one gate pulse after a pause (C76 charged), a pulse train with short gaps, power-up, and logic-side power loss
-while the gate is on. Every number printed is simulated with the stated model values; none is measured.
+Cases: one gate pulse after a pause (C76 charged), short pulses after a pause, and power-up (loss of the supply with
+the gate on is in stop.py). Every number printed is simulated with the stated model values; none is measured.
 
   python3 clamp.py            # all cases -> out/clamp.json and a table on stdout
 """
@@ -108,7 +108,8 @@ def power_up(**kw):
 
 
 def power_loss(t_off=3 * MS, **kw):
-    """The gate has been on 1 ms (clamp open, DAC at full scale) when the board's 24 V goes away."""
+    """Superseded by stop.py: here the 12 V source sinks current through its 20 ohm, which a DC/DC cannot do.
+    The gate has been on 1 ms (clamp open, DAC at full scale) when the board's 24 V goes away."""
     t_end = 60 * MS
     d = run(deck([(2 * MS, t_end)], t_end, rails_off_at=t_off, **kw), f"tran 1u {t_end} 0 5u", SAVE,
             options=".options method=gear reltol=1e-3 abstol=1e-9 vntol=1e-4")
@@ -152,6 +153,5 @@ if __name__ == "__main__":
             for dac, lab in ((0.0, "DAC at zero scale (its power-on state, data sheet)"), (2.5, "DAC at full scale (not its power-on state: shows the window)")):
                 r = dict(case="power-up, no request", circuit=name, dac=lab, vth_q1=vth1, **power_up(vth1=vth1, dac=dac, **kw))
                 out["power"].append(r); print(r, flush=True)
-    for name, kw in (("as drawn", {}), ("2N7002 in D12's place, C76 to +5V_L", dict(dump="fet", c76_to="v5"))):
-        r = dict(case="24 V lost with the gate on", circuit=name, **power_loss(**kw)); out["power"].append(r); print(r, flush=True)
+    # loss of the supply with the gate on: see stop.py (power_loss() above lets the 12 V source sink, which is wrong)
     (HERE / "out" / "clamp.json").write_text(json.dumps(out, indent=1) + "\n")

@@ -11,8 +11,8 @@
 Hazards as in faults.py: a = gate on with no request, b = with a permit missing, c = past T_max, d = with frames or
 heartbeat stopped, e = with no RESET. Times are simulated microseconds on faults.py's scaled clock.
 """
-import concurrent.futures as cf
 import json
+import multiprocessing
 import pathlib
 
 from scratch import load
@@ -39,6 +39,7 @@ def bridge(a, b, n=2):
 
 
 def run(first, pull=None, extra=(), sub=None):
+    """One deck with extra lines. Not thread-safe (STATE is a module global): call from one thread per process."""
     STATE.update(extra=list(extra), sub=dict(sub or {}))
     deck_fault = None if first is None else tuple(first)
     r = f.evaluate(f.run_deck(deck_fault, pull))
@@ -121,8 +122,9 @@ if __name__ == "__main__":
             print("   differs:", r, flush=True)
     nom = f.evaluate(f.run_deck(None))
     out["no fault"] = {k: round(nom[k], 1) for k in "abcde"}
-    with cf.ThreadPoolExecutor(4) as ex:
-        out["pairs"] = dict(ex.map(pair_job, PAIRS))
+    # separate processes, not threads: STATE (the extra netlist lines) is a module global, and threads would share it
+    with multiprocessing.Pool(4) as pool:
+        out["pairs"] = dict(pool.map(pair_job, list(PAIRS), chunksize=1))
     for k, v in out["pairs"].items():
         print(k, v, flush=True)
     # Pico pins 10-11 with a live status line. Sequential: the pad strengths are module globals.

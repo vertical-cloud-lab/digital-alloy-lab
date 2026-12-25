@@ -795,6 +795,36 @@
     "e": 0.0
    },
    "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A and IN1_B",
+   "what": "both channels' O2 inputs",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A and IN1_B",
+   "what": "both channels' O2 inputs",
+   "leak": "47k",
+   "to": "ground",
+   "hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 65.2,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 30.2
+   },
+   "requested_gate_delivered": 1.0
   }
  ]
 }
