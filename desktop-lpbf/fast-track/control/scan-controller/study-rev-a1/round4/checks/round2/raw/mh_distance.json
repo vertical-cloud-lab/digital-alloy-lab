@@ -1,0 +1,675 @@
+{
+ "limit_mm": 0.5,
+ "holes": [
+  {
+   "ref": "MH1",
+   "at": [
+    5.0,
+    5.0
+   ],
+   "net": "",
+   "pad_diameter_mm": 6.4,
+   "hole_mm": 3.2,
+   "layers": {
+    "F.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       8.09,
+       6.65
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "In1.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       6.65,
+       8.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "In2.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       6.65,
+       8.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "B.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       6.65,
+       8.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    }
+   },
+   "closer_than_limit": [
+    {
+     "layer": "F.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In1.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In2.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "B.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    }
+   ]
+  },
+  {
+   "ref": "MH2",
+   "at": [
+    5.0,
+    93.0
+   ],
+   "net": "CHASSIS",
+   "pad_diameter_mm": 6.4,
+   "hole_mm": 3.2,
+   "layers": {
+    "F.Cu": {
+     "track": {
+      "gap_mm": 2.08,
+      "net": "GND_H",
+      "what": "track 0.30 mm",
+      "at": [
+       5.0,
+       87.57
+      ]
+     },
+     "via": {
+      "gap_mm": 1.955,
+      "net": "GND_H",
+      "what": "via",
+      "at": [
+       4.47,
+       87.57
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND_H",
+      "what": "pour",
+      "at": [
+       6.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": 1.332,
+      "net": "GND_H",
+      "what": "pad C32.1",
+      "at": [
+       5.15,
+       88.47
+      ]
+     }
+    },
+    "In1.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 1.955,
+      "net": "GND_H",
+      "what": "via",
+      "at": [
+       4.47,
+       87.57
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND_H",
+      "what": "pour",
+      "at": [
+       6.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "In2.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 1.955,
+      "net": "GND_H",
+      "what": "via",
+      "at": [
+       4.47,
+       87.57
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND_H",
+      "what": "pour",
+      "at": [
+       6.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "B.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 1.955,
+      "net": "GND_H",
+      "what": "via",
+      "at": [
+       4.47,
+       87.57
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND_H",
+      "what": "pour",
+      "at": [
+       6.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    }
+   },
+   "closer_than_limit": [
+    {
+     "layer": "F.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND_H",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In1.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND_H",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In2.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND_H",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "B.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND_H",
+     "gap_mm": 0.3
+    }
+   ]
+  },
+  {
+   "ref": "MH3",
+   "at": [
+    161.0,
+    93.0
+   ],
+   "net": "CHASSIS_E",
+   "pad_diameter_mm": 6.4,
+   "hole_mm": 3.2,
+   "layers": {
+    "F.Cu": {
+     "track": {
+      "gap_mm": 2.311,
+      "net": "GND",
+      "what": "track 0.30 mm",
+      "at": [
+       159.15,
+       98.35
+      ]
+     },
+     "via": {
+      "gap_mm": 2.515,
+      "net": "GND",
+      "what": "via",
+      "at": [
+       158.25,
+       98.35
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       162.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": 1.682,
+      "net": "GND",
+      "what": "pad C51.1",
+      "at": [
+       159.5,
+       97.65
+      ]
+     }
+    },
+    "In1.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 2.515,
+      "net": "GND",
+      "what": "via",
+      "at": [
+       158.25,
+       98.35
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       162.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "In2.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 2.515,
+      "net": "GND",
+      "what": "via",
+      "at": [
+       158.25,
+       98.35
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       162.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "B.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 2.515,
+      "net": "GND",
+      "what": "via",
+      "at": [
+       158.25,
+       98.35
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       162.65,
+       96.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    }
+   },
+   "closer_than_limit": [
+    {
+     "layer": "F.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In1.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In2.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "B.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    }
+   ]
+  },
+  {
+   "ref": "MH4",
+   "at": [
+    106.0,
+    5.0
+   ],
+   "net": "",
+   "pad_diameter_mm": 6.4,
+   "hole_mm": 3.2,
+   "layers": {
+    "F.Cu": {
+     "track": {
+      "gap_mm": 0.327,
+      "net": "XY_SYNC",
+      "what": "track 0.20 mm",
+      "at": [
+       106.0,
+       8.63
+      ]
+     },
+     "via": {
+      "gap_mm": 2.673,
+      "net": "AUX1_RAW",
+      "what": "via",
+      "at": [
+       111.87,
+       6.91
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       108.91,
+       3.06
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "In1.Cu": {
+     "track": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     },
+     "via": {
+      "gap_mm": 2.673,
+      "net": "AUX1_RAW",
+      "what": "via",
+      "at": [
+       111.87,
+       6.91
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       107.94,
+       7.91
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "In2.Cu": {
+     "track": {
+      "gap_mm": 0.596,
+      "net": "XY_Y",
+      "what": "track 0.20 mm",
+      "at": [
+       108.75,
+       7.75
+      ]
+     },
+     "via": {
+      "gap_mm": 2.673,
+      "net": "AUX1_RAW",
+      "what": "via",
+      "at": [
+       111.87,
+       6.91
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       106.0,
+       1.5
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    },
+    "B.Cu": {
+     "track": {
+      "gap_mm": 2.873,
+      "net": "AUX1_RAW",
+      "what": "track 0.20 mm",
+      "at": [
+       111.87,
+       6.91
+      ]
+     },
+     "via": {
+      "gap_mm": 2.673,
+      "net": "AUX1_RAW",
+      "what": "via",
+      "at": [
+       111.87,
+       6.91
+      ]
+     },
+     "pour": {
+      "gap_mm": 0.3,
+      "net": "GND",
+      "what": "pour",
+      "at": [
+       107.65,
+       8.09
+      ]
+     },
+     "pad": {
+      "gap_mm": null,
+      "note": "none within 3 mm"
+     }
+    }
+   },
+   "closer_than_limit": [
+    {
+     "layer": "F.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In1.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "In2.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "B.Cu",
+     "kind": "pour",
+     "what": "pour",
+     "net": "GND",
+     "gap_mm": 0.3
+    },
+    {
+     "layer": "F.Cu",
+     "kind": "track",
+     "what": "track 0.20 mm",
+     "net": "XY_SYNC",
+     "gap_mm": 0.327
+    }
+   ]
+  }
+ ],
+ "smallest": {
+  "track": {
+   "gap_mm": 0.327,
+   "hole": "MH4",
+   "layer": "F.Cu",
+   "net": "XY_SYNC"
+  },
+  "via": {
+   "gap_mm": 1.955,
+   "hole": "MH2",
+   "layer": "B.Cu",
+   "net": "GND_H"
+  },
+  "pour": {
+   "gap_mm": 0.3,
+   "hole": "MH1",
+   "layer": "B.Cu",
+   "net": "GND"
+  },
+  "pad": {
+   "gap_mm": 1.332,
+   "hole": "MH2",
+   "layer": "F.Cu",
+   "net": "GND_H"
+  }
+ },
+ "items_closer_than_limit": {
+  "track": 1,
+  "via": 0,
+  "pour": 16,
+  "pad": 0
+ }
+}

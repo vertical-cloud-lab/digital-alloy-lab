@@ -1,0 +1,8585 @@
+{
+ "limits": {
+  "min_text_height_mm": 1.0,
+  "min_text_stroke_mm": 0.15,
+  "pad_clearance_mm": 0.15
+ },
+ "texts": 248,
+ "texts_by_kind": {
+  "reference": 226,
+  "board text": 22
+ },
+ "texts_by_side": {
+  "front": 248
+ },
+ "strokes": 837,
+ "mask_openings": {
+  "front": 733,
+  "back": 102
+ },
+ "sizes": {
+  "texts_under_min_height": 232,
+  "texts_under_min_stroke": 232,
+  "smallest_height_mm": 0.8,
+  "smallest_stroke_mm": 0.12,
+  "by_height_and_stroke": {
+   "0.8 mm high, 0.12 mm stroke": 227,
+   "0.85 mm high, 0.1275 mm stroke": 2,
+   "0.9 mm high, 0.135 mm stroke": 3,
+   "1 mm high, 0.15 mm stroke": 8,
+   "1.1 mm high, 0.22 mm stroke": 4,
+   "1.2 mm high, 0.24 mm stroke": 1,
+   "1.3 mm high, 0.26 mm stroke": 2,
+   "1.5 mm high, 0.3 mm stroke": 1
+  },
+  "under_min_height": [
+   {
+    "text": "D9",
+    "of": "D9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.46,
+     77.62
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R14",
+    "of": "R14",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     85.43,
+     14.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U22",
+    "of": "U22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     108.0,
+     59.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C31",
+    "of": "C31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.66,
+     75.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C62",
+    "of": "C62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.9,
+     29.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C23",
+    "of": "C23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.58,
+     53.22
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U23",
+    "of": "U23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.1,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R42",
+    "of": "R42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     122.86,
+     86.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R53",
+    "of": "R53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     151.08,
+     29.19
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R21",
+    "of": "R21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.36,
+     75.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C36",
+    "of": "C36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.8,
+     63.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP43",
+    "of": "TP43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.16,
+     86.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP12",
+    "of": "TP12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     32.62,
+     40.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "Q2",
+    "of": "Q2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.36,
+     76.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U37",
+    "of": "U37",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.4,
+     72.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C46",
+    "of": "C46",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     106.22,
+     68.19
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U1",
+    "of": "U1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     152.0,
+     33.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D61",
+    "of": "D61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.86,
+     44.7
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP18",
+    "of": "TP18",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.64,
+     10.65
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C6",
+    "of": "C6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     155.4,
+     31.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R31",
+    "of": "R31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.7,
+     58.27
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C44",
+    "of": "C44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.78,
+     66.69
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C41",
+    "of": "C41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.74,
+     68.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U13",
+    "of": "U13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.0,
+     15.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U34",
+    "of": "U34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     58.4,
+     72.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U54",
+    "of": "U54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.0,
+     36.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C37",
+    "of": "C37",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.58,
+     40.92
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP42",
+    "of": "TP42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.89,
+     66.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R12",
+    "of": "R12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.6,
+     41.73
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "F1",
+    "of": "F1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     146.13,
+     84.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R7",
+    "of": "R7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.35,
+     23.23
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C22",
+    "of": "C22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.45,
+     43.92
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J6",
+    "of": "J6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     15.27,
+     12.62
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP31",
+    "of": "TP31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     56.37,
+     81.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP11",
+    "of": "TP11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     64.6,
+     8.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "MH4",
+    "of": "MH4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     106.0,
+     0.85
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C2",
+    "of": "C2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     152.71,
+     73.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C35",
+    "of": "C35",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.8,
+     66.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U55",
+    "of": "U55",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.0,
+     36.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C72",
+    "of": "C72",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.39,
+     36.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U11",
+    "of": "U11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.0,
+     15.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R29",
+    "of": "R29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     73.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R26",
+    "of": "R26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.03,
+     77.64
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "MH3",
+    "of": "MH3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     161.0,
+     88.85
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R63",
+    "of": "R63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     58.43,
+     29.88
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C53",
+    "of": "C53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     18.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C48",
+    "of": "C48",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.12,
+     58.95
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R9",
+    "of": "R9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     134.64,
+     3.93
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D52",
+    "of": "D52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     132.52,
+     54.15
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D4",
+    "of": "D4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     21.77,
+     18.37
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R37",
+    "of": "R37",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.75,
+     87.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R66",
+    "of": "R66",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     163.11,
+     33.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J3",
+    "of": "J3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     99.0,
+     89.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "L1",
+    "of": "L1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     159.9,
+     33.9
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R38",
+    "of": "R38",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.65,
+     24.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U12",
+    "of": "U12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     21.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R4",
+    "of": "R4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     149.42,
+     44.38
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "JP1",
+    "of": "JP1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     160.79,
+     27.12
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "MH2",
+    "of": "MH2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     5.0,
+     88.85
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D20",
+    "of": "D20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     52.62,
+     85.3
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U36",
+    "of": "U36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     44.4,
+     72.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D7",
+    "of": "D7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.28,
+     57.57
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R18",
+    "of": "R18",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     56.35,
+     65.23
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U26",
+    "of": "U26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.0,
+     69.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP19",
+    "of": "TP19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.89,
+     36.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U44",
+    "of": "U44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     133.3,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C29",
+    "of": "C29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     40.87,
+     68.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U53",
+    "of": "U53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.0,
+     29.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R32",
+    "of": "R32",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     77.4,
+     58.27
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C50",
+    "of": "C50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.61,
+     77.48
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U24",
+    "of": "U24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.0,
+     61.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R35",
+    "of": "R35",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.78,
+     93.43
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R60",
+    "of": "R60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.65,
+     32.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C12",
+    "of": "C12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.35,
+     25.62
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C54",
+    "of": "C54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.89,
+     13.37
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C63",
+    "of": "C63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.15,
+     32.32
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C67",
+    "of": "C67",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.4,
+     32.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R61",
+    "of": "R61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.47,
+     31.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R15",
+    "of": "R15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.89,
+     40.27
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C38",
+    "of": "C38",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.33,
+     59.08
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C17",
+    "of": "C17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     79.89,
+     13.37
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D8",
+    "of": "D8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.05,
+     55.99
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R52",
+    "of": "R52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     139.72,
+     27.01
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C60",
+    "of": "C60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     76.0,
+     35.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C43",
+    "of": "C43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.71,
+     71.81
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C65",
+    "of": "C65",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.89,
+     26.37
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R44",
+    "of": "R44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     130.48,
+     86.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C25",
+    "of": "C25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.16,
+     51.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J2",
+    "of": "J2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.0,
+     85.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C33",
+    "of": "C33",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     114.02,
+     42.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U2",
+    "of": "U2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.0,
+     17.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C64",
+    "of": "C64",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     61.75,
+     32.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C61",
+    "of": "C61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.0,
+     35.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "JP2",
+    "of": "JP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.53,
+     27.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J9",
+    "of": "J9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     53.75,
+     30.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D62",
+    "of": "D62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.14,
+     35.16
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U42",
+    "of": "U42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     122.3,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C68",
+    "of": "C68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     96.65,
+     28.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R62",
+    "of": "R62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.07,
+     40.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C14",
+    "of": "C14",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     69.15,
+     14.32
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D21",
+    "of": "D21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     45.81,
+     82.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R27",
+    "of": "R27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.95,
+     67.86
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D60",
+    "of": "D60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.62,
+     32.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R64",
+    "of": "R64",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.58,
+     1.07
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C42",
+    "of": "C42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.31,
+     62.23
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U20",
+    "of": "U20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     108.04,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "MH1",
+    "of": "MH1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     5.0,
+     0.85
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U30",
+    "of": "U30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     63.0,
+     57.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C66",
+    "of": "C66",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     76.15,
+     26.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C69",
+    "of": "C69",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.21,
+     36.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP10",
+    "of": "TP10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     35.91,
+     40.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U52",
+    "of": "U52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.0,
+     29.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C3",
+    "of": "C3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     147.3,
+     31.11
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U35",
+    "of": "U35",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     51.4,
+     72.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R28",
+    "of": "R28",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.28,
+     67.19
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C8",
+    "of": "C8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     165.58,
+     29.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R2",
+    "of": "R2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     151.65,
+     42.84
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R30",
+    "of": "R30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.91,
+     86.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C18",
+    "of": "C18",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.3,
+     45.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J1",
+    "of": "J1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     150.5,
+     86.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C7",
+    "of": "C7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     158.33,
+     29.52
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U38",
+    "of": "U38",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.4,
+     72.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R3",
+    "of": "R3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     147.17,
+     43.91
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C45",
+    "of": "C45",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     70.94
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C30",
+    "of": "C30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.87,
+     68.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C70",
+    "of": "C70",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     75.07,
+     39.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U32",
+    "of": "U32",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     53.4,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C52",
+    "of": "C52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     24.32
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R8",
+    "of": "R8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     138.68,
+     1.07
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R20",
+    "of": "R20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     27.8,
+     77.97
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U41",
+    "of": "U41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     116.8,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D1",
+    "of": "D1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     150.46,
+     78.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D51",
+    "of": "D51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     123.52,
+     54.15
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP44",
+    "of": "TP44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.78,
+     86.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C10",
+    "of": "C10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     165.22,
+     43.44
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R19",
+    "of": "R19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.42,
+     60.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R1",
+    "of": "R1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     42.16
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U50",
+    "of": "U50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     28.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D41",
+    "of": "D41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     118.98,
+     54.47
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R69",
+    "of": "R69",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     95.71,
+     34.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C47",
+    "of": "C47",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.17,
+     58.95
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D6",
+    "of": "D6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.11,
+     9.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "PS1",
+    "of": "PS1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     63.0,
+     42.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C28",
+    "of": "C28",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     47.87,
+     68.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "PS2",
+    "of": "PS2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     110.7,
+     42.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U33",
+    "of": "U33",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.4,
+     72.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D53",
+    "of": "D53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     123.69,
+     60.9
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP20",
+    "of": "TP20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.64,
+     33.9
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP41",
+    "of": "TP41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.87,
+     59.87
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C51",
+    "of": "C51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     160.1,
+     96.67
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U57",
+    "of": "U57",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     96.0,
+     36.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D25",
+    "of": "D25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.73,
+     82.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R16",
+    "of": "R16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.79,
+     14.95
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R68",
+    "of": "R68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.29,
+     42.45
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "Q1",
+    "of": "Q1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.53,
+     71.23
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R10",
+    "of": "R10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.65,
+     14.18
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C4",
+    "of": "C4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     22.6,
+     26.15
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R13",
+    "of": "R13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.05,
+     41.73
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R51",
+    "of": "R51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     134.64,
+     27.01
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C27",
+    "of": "C27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     54.87,
+     68.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C13",
+    "of": "C13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     9.25,
+     16.85
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D2",
+    "of": "D2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     144.96,
+     70.35
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D23",
+    "of": "D23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.77,
+     82.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C32",
+    "of": "C32",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     6.95,
+     85.72
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R34",
+    "of": "R34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.96,
+     74.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C40",
+    "of": "C40",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.64,
+     62.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D43",
+    "of": "D43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.98,
+     59.58
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R41",
+    "of": "R41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     119.05,
+     86.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C34",
+    "of": "C34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     109.7,
+     59.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C20",
+    "of": "C20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.6,
+     63.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP3",
+    "of": "TP3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     157.35,
+     41.45
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP45",
+    "of": "TP45",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     109.84,
+     90.35
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R22",
+    "of": "R22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.07,
+     79.97
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C15",
+    "of": "C15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.35,
+     14.32
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U10",
+    "of": "U10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     11.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R6",
+    "of": "R6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     29.59
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "A1",
+    "of": "A1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     114.44,
+     27.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D10",
+    "of": "D10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.41,
+     85.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R11",
+    "of": "R11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     61.35,
+     11.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D5",
+    "of": "D5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.14,
+     40.95
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R65",
+    "of": "R65",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     126.34,
+     29.19
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U21",
+    "of": "U21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.24,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP22",
+    "of": "TP22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.86,
+     37.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U43",
+    "of": "U43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.8,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U56",
+    "of": "U56",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.0,
+     36.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U27",
+    "of": "U27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.0,
+     75.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R43",
+    "of": "R43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     126.67,
+     86.75
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP30",
+    "of": "TP30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.16,
+     76.08
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP2",
+    "of": "TP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.6,
+     25.65
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C39",
+    "of": "C39",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.64,
+     59.34
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP13",
+    "of": "TP13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.34,
+     40.2
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C26",
+    "of": "C26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.11,
+     73.09
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP1",
+    "of": "TP1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     146.1,
+     27.47
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C1",
+    "of": "C1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     141.1,
+     42.56
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C49",
+    "of": "C49",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.18,
+     73.8
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J4",
+    "of": "J4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     128.5,
+     89.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP17",
+    "of": "TP17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.39,
+     20.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP16",
+    "of": "TP16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.11,
+     15.65
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U51",
+    "of": "U51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     74.0,
+     29.05
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C24",
+    "of": "C24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.16,
+     45.59
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R23",
+    "of": "R23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.45,
+     90.97
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D11",
+    "of": "D11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.78,
+     85.5
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C5",
+    "of": "C5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     28.7,
+     28.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D3",
+    "of": "D3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.79,
+     44.19
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R36",
+    "of": "R36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.39,
+     75.62
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "SW2",
+    "of": "SW2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     60.0,
+     31.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP15",
+    "of": "TP15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.11,
+     20.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D22",
+    "of": "D22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.8,
+     82.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D42",
+    "of": "D42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.98,
+     54.47
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "J7",
+    "of": "J7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.36,
+     16.57
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R5",
+    "of": "R5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     145.6,
+     44.56
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D24",
+    "of": "D24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.76,
+     82.74
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R67",
+    "of": "R67",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     69.61,
+     33.87
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R54",
+    "of": "R54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     132.59,
+     29.01
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R33",
+    "of": "R33",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     81.87,
+     82.7
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U31",
+    "of": "U31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     40.1,
+     50.0
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R24",
+    "of": "R24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.37,
+     58.25
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C16",
+    "of": "C16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     8.82
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP21",
+    "of": "TP21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.11,
+     29.55
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "U25",
+    "of": "U25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.0,
+     61.6
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "R17",
+    "of": "R17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     79.36,
+     20.06
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP40",
+    "of": "TP40",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.86,
+     71.9
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C19",
+    "of": "C19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.23,
+     53.81
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "C71",
+    "of": "C71",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.39,
+     37.32
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "TP14",
+    "of": "TP14",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     64.6,
+     18.1
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "D54",
+    "of": "D54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     138.73,
+     57.4
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "+24V  GND",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     152.96,
+     82.9
+    ],
+    "h": 0.8
+   },
+   {
+    "text": "logic only, no code",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     51.2,
+     31.6
+    ],
+    "h": 0.85
+   },
+   {
+    "text": "RP2350 reads it only",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     51.2,
+     33.3
+    ],
+    "h": 0.85
+   },
+   {
+    "text": "ISOLATION BARRIER  3.5 mm",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     14.0,
+     50.0
+    ],
+    "h": 0.9
+   },
+   {
+    "text": "GATE DRIVER",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     84.0,
+     85.5
+    ],
+    "h": 0.9
+   },
+   {
+    "text": "STATUS INPUTS",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     131.25,
+     61.0
+    ],
+    "h": 0.9
+   }
+  ],
+  "under_min_stroke": [
+   {
+    "text": "D9",
+    "of": "D9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.46,
+     77.62
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R14",
+    "of": "R14",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     85.43,
+     14.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U22",
+    "of": "U22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     108.0,
+     59.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C31",
+    "of": "C31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.66,
+     75.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C62",
+    "of": "C62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.9,
+     29.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C23",
+    "of": "C23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.58,
+     53.22
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U23",
+    "of": "U23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.1,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R42",
+    "of": "R42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     122.86,
+     86.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R53",
+    "of": "R53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     151.08,
+     29.19
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R21",
+    "of": "R21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.36,
+     75.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C36",
+    "of": "C36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.8,
+     63.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP43",
+    "of": "TP43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.16,
+     86.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP12",
+    "of": "TP12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     32.62,
+     40.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "Q2",
+    "of": "Q2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.36,
+     76.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U37",
+    "of": "U37",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.4,
+     72.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C46",
+    "of": "C46",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     106.22,
+     68.19
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U1",
+    "of": "U1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     152.0,
+     33.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D61",
+    "of": "D61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.86,
+     44.7
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP18",
+    "of": "TP18",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.64,
+     10.65
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C6",
+    "of": "C6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     155.4,
+     31.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R31",
+    "of": "R31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.7,
+     58.27
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C44",
+    "of": "C44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.78,
+     66.69
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C41",
+    "of": "C41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.74,
+     68.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U13",
+    "of": "U13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.0,
+     15.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U34",
+    "of": "U34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     58.4,
+     72.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U54",
+    "of": "U54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.0,
+     36.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C37",
+    "of": "C37",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.58,
+     40.92
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP42",
+    "of": "TP42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.89,
+     66.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R12",
+    "of": "R12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.6,
+     41.73
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "F1",
+    "of": "F1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     146.13,
+     84.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R7",
+    "of": "R7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.35,
+     23.23
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C22",
+    "of": "C22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.45,
+     43.92
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J6",
+    "of": "J6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     15.27,
+     12.62
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP31",
+    "of": "TP31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     56.37,
+     81.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP11",
+    "of": "TP11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     64.6,
+     8.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "MH4",
+    "of": "MH4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     106.0,
+     0.85
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C2",
+    "of": "C2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     152.71,
+     73.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C35",
+    "of": "C35",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.8,
+     66.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U55",
+    "of": "U55",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.0,
+     36.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C72",
+    "of": "C72",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.39,
+     36.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U11",
+    "of": "U11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.0,
+     15.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R29",
+    "of": "R29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     73.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R26",
+    "of": "R26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.03,
+     77.64
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "MH3",
+    "of": "MH3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     161.0,
+     88.85
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R63",
+    "of": "R63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     58.43,
+     29.88
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C53",
+    "of": "C53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     18.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C48",
+    "of": "C48",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.12,
+     58.95
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R9",
+    "of": "R9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     134.64,
+     3.93
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D52",
+    "of": "D52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     132.52,
+     54.15
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D4",
+    "of": "D4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     21.77,
+     18.37
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R37",
+    "of": "R37",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.75,
+     87.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R66",
+    "of": "R66",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     163.11,
+     33.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J3",
+    "of": "J3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     99.0,
+     89.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "L1",
+    "of": "L1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     159.9,
+     33.9
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R38",
+    "of": "R38",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.65,
+     24.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U12",
+    "of": "U12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     21.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R4",
+    "of": "R4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     149.42,
+     44.38
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "JP1",
+    "of": "JP1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     160.79,
+     27.12
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "MH2",
+    "of": "MH2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     5.0,
+     88.85
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D20",
+    "of": "D20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     52.62,
+     85.3
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U36",
+    "of": "U36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     44.4,
+     72.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D7",
+    "of": "D7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.28,
+     57.57
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R18",
+    "of": "R18",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     56.35,
+     65.23
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U26",
+    "of": "U26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.0,
+     69.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP19",
+    "of": "TP19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.89,
+     36.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U44",
+    "of": "U44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     133.3,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C29",
+    "of": "C29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     40.87,
+     68.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U53",
+    "of": "U53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.0,
+     29.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R32",
+    "of": "R32",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     77.4,
+     58.27
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C50",
+    "of": "C50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.61,
+     77.48
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U24",
+    "of": "U24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.0,
+     61.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R35",
+    "of": "R35",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.78,
+     93.43
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R60",
+    "of": "R60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.65,
+     32.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C12",
+    "of": "C12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.35,
+     25.62
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C54",
+    "of": "C54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.89,
+     13.37
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C63",
+    "of": "C63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.15,
+     32.32
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C67",
+    "of": "C67",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.4,
+     32.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R61",
+    "of": "R61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.47,
+     31.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R15",
+    "of": "R15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.89,
+     40.27
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C38",
+    "of": "C38",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.33,
+     59.08
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C17",
+    "of": "C17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     79.89,
+     13.37
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D8",
+    "of": "D8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.05,
+     55.99
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R52",
+    "of": "R52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     139.72,
+     27.01
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C60",
+    "of": "C60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     76.0,
+     35.25
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C43",
+    "of": "C43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.71,
+     71.81
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C65",
+    "of": "C65",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.89,
+     26.37
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R44",
+    "of": "R44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     130.48,
+     86.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C25",
+    "of": "C25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.16,
+     51.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J2",
+    "of": "J2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.0,
+     85.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C33",
+    "of": "C33",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     114.02,
+     42.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U2",
+    "of": "U2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.0,
+     17.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C64",
+    "of": "C64",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     61.75,
+     32.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C61",
+    "of": "C61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.0,
+     35.25
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "JP2",
+    "of": "JP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.53,
+     27.25
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J9",
+    "of": "J9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     53.75,
+     30.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D62",
+    "of": "D62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.14,
+     35.16
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U42",
+    "of": "U42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     122.3,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C68",
+    "of": "C68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     96.65,
+     28.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R62",
+    "of": "R62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.07,
+     40.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C14",
+    "of": "C14",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     69.15,
+     14.32
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D21",
+    "of": "D21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     45.81,
+     82.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R27",
+    "of": "R27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.95,
+     67.86
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D60",
+    "of": "D60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.62,
+     32.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R64",
+    "of": "R64",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.58,
+     1.07
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C42",
+    "of": "C42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.31,
+     62.23
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U20",
+    "of": "U20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     108.04,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "MH1",
+    "of": "MH1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     5.0,
+     0.85
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U30",
+    "of": "U30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     63.0,
+     57.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C66",
+    "of": "C66",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     76.15,
+     26.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C69",
+    "of": "C69",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.21,
+     36.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP10",
+    "of": "TP10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     35.91,
+     40.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U52",
+    "of": "U52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.0,
+     29.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C3",
+    "of": "C3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     147.3,
+     31.11
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U35",
+    "of": "U35",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     51.4,
+     72.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R28",
+    "of": "R28",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.28,
+     67.19
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C8",
+    "of": "C8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     165.58,
+     29.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R2",
+    "of": "R2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     151.65,
+     42.84
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R30",
+    "of": "R30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.91,
+     86.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C18",
+    "of": "C18",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.3,
+     45.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J1",
+    "of": "J1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     150.5,
+     86.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C7",
+    "of": "C7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     158.33,
+     29.52
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U38",
+    "of": "U38",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.4,
+     72.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R3",
+    "of": "R3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     147.17,
+     43.91
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C45",
+    "of": "C45",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     70.94
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C30",
+    "of": "C30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.87,
+     68.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C70",
+    "of": "C70",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     75.07,
+     39.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U32",
+    "of": "U32",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     53.4,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C52",
+    "of": "C52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     24.32
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R8",
+    "of": "R8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     138.68,
+     1.07
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R20",
+    "of": "R20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     27.8,
+     77.97
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U41",
+    "of": "U41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     116.8,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D1",
+    "of": "D1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     150.46,
+     78.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D51",
+    "of": "D51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     123.52,
+     54.15
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP44",
+    "of": "TP44",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.78,
+     86.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C10",
+    "of": "C10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     165.22,
+     43.44
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R19",
+    "of": "R19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.42,
+     60.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R1",
+    "of": "R1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     42.16
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U50",
+    "of": "U50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     28.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D41",
+    "of": "D41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     118.98,
+     54.47
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R69",
+    "of": "R69",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     95.71,
+     34.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C47",
+    "of": "C47",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.17,
+     58.95
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D6",
+    "of": "D6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.11,
+     9.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "PS1",
+    "of": "PS1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     63.0,
+     42.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C28",
+    "of": "C28",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     47.87,
+     68.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "PS2",
+    "of": "PS2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     110.7,
+     42.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U33",
+    "of": "U33",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.4,
+     72.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D53",
+    "of": "D53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     123.69,
+     60.9
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP20",
+    "of": "TP20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.64,
+     33.9
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP41",
+    "of": "TP41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.87,
+     59.87
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C51",
+    "of": "C51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     160.1,
+     96.67
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U57",
+    "of": "U57",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     96.0,
+     36.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D25",
+    "of": "D25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.73,
+     82.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R16",
+    "of": "R16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.79,
+     14.95
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R68",
+    "of": "R68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.29,
+     42.45
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "Q1",
+    "of": "Q1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.53,
+     71.23
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R10",
+    "of": "R10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.65,
+     14.18
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C4",
+    "of": "C4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     22.6,
+     26.15
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R13",
+    "of": "R13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.05,
+     41.73
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R51",
+    "of": "R51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     134.64,
+     27.01
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C27",
+    "of": "C27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     54.87,
+     68.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C13",
+    "of": "C13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     9.25,
+     16.85
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D2",
+    "of": "D2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     144.96,
+     70.35
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D23",
+    "of": "D23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.77,
+     82.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C32",
+    "of": "C32",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     6.95,
+     85.72
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R34",
+    "of": "R34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.96,
+     74.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C40",
+    "of": "C40",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.64,
+     62.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D43",
+    "of": "D43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.98,
+     59.58
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R41",
+    "of": "R41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     119.05,
+     86.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C34",
+    "of": "C34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     109.7,
+     59.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C20",
+    "of": "C20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.6,
+     63.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP3",
+    "of": "TP3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     157.35,
+     41.45
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP45",
+    "of": "TP45",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     109.84,
+     90.35
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R22",
+    "of": "R22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.07,
+     79.97
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C15",
+    "of": "C15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.35,
+     14.32
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U10",
+    "of": "U10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     11.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R6",
+    "of": "R6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     29.59
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "A1",
+    "of": "A1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     114.44,
+     27.25
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D10",
+    "of": "D10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.41,
+     85.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R11",
+    "of": "R11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     61.35,
+     11.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D5",
+    "of": "D5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.14,
+     40.95
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R65",
+    "of": "R65",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     126.34,
+     29.19
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U21",
+    "of": "U21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.24,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP22",
+    "of": "TP22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.86,
+     37.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U43",
+    "of": "U43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.8,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U56",
+    "of": "U56",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.0,
+     36.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U27",
+    "of": "U27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.0,
+     75.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R43",
+    "of": "R43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     126.67,
+     86.75
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP30",
+    "of": "TP30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.16,
+     76.08
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP2",
+    "of": "TP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.6,
+     25.65
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C39",
+    "of": "C39",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.64,
+     59.34
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP13",
+    "of": "TP13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.34,
+     40.2
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C26",
+    "of": "C26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.11,
+     73.09
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP1",
+    "of": "TP1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     146.1,
+     27.47
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C1",
+    "of": "C1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     141.1,
+     42.56
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C49",
+    "of": "C49",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.18,
+     73.8
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J4",
+    "of": "J4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     128.5,
+     89.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP17",
+    "of": "TP17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.39,
+     20.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP16",
+    "of": "TP16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.11,
+     15.65
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U51",
+    "of": "U51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     74.0,
+     29.05
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C24",
+    "of": "C24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.16,
+     45.59
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R23",
+    "of": "R23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.45,
+     90.97
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D11",
+    "of": "D11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.78,
+     85.5
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C5",
+    "of": "C5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     28.7,
+     28.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D3",
+    "of": "D3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.79,
+     44.19
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R36",
+    "of": "R36",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.39,
+     75.62
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "SW2",
+    "of": "SW2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     60.0,
+     31.25
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP15",
+    "of": "TP15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.11,
+     20.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D22",
+    "of": "D22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.8,
+     82.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D42",
+    "of": "D42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.98,
+     54.47
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "J7",
+    "of": "J7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.36,
+     16.57
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R5",
+    "of": "R5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     145.6,
+     44.56
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D24",
+    "of": "D24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.76,
+     82.74
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R67",
+    "of": "R67",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     69.61,
+     33.87
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R54",
+    "of": "R54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     132.59,
+     29.01
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R33",
+    "of": "R33",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     81.87,
+     82.7
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U31",
+    "of": "U31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     40.1,
+     50.0
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R24",
+    "of": "R24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.37,
+     58.25
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C16",
+    "of": "C16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     8.82
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP21",
+    "of": "TP21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.11,
+     29.55
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "U25",
+    "of": "U25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.0,
+     61.6
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "R17",
+    "of": "R17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     79.36,
+     20.06
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP40",
+    "of": "TP40",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.86,
+     71.9
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C19",
+    "of": "C19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.23,
+     53.81
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "C71",
+    "of": "C71",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.39,
+     37.32
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "TP14",
+    "of": "TP14",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     64.6,
+     18.1
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "D54",
+    "of": "D54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     138.73,
+     57.4
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "+24V  GND",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     152.96,
+     82.9
+    ],
+    "stroke": 0.12
+   },
+   {
+    "text": "logic only, no code",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     51.2,
+     31.6
+    ],
+    "stroke": 0.1275
+   },
+   {
+    "text": "RP2350 reads it only",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     51.2,
+     33.3
+    ],
+    "stroke": 0.1275
+   },
+   {
+    "text": "ISOLATION BARRIER  3.5 mm",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     14.0,
+     50.0
+    ],
+    "stroke": 0.135
+   },
+   {
+    "text": "GATE DRIVER",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     84.0,
+     85.5
+    ],
+    "stroke": 0.135
+   },
+   {
+    "text": "STATUS INPUTS",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     131.25,
+     61.0
+    ],
+    "stroke": 0.135
+   }
+  ]
+ },
+ "text_against_text": {
+  "texts_whose_box_overlaps_another_texts_box": 62,
+  "box_pairs": 34,
+  "texts_whose_strokes_touch_another_texts_strokes": 37,
+  "stroke_pairs": 19,
+  "reference_texts_whose_box_overlaps_another_reference_texts": 48,
+  "reference_texts_whose_strokes_touch_another_reference_texts": 28,
+  "reference_stroke_pairs": 14,
+  "box_pair_list": [
+   [
+    "R14 (R14)",
+    "R16 (R16)"
+   ],
+   [
+    "U22 (U22)",
+    "C34 (C34)"
+   ],
+   [
+    "C62 (C62)",
+    "C68 (C68)"
+   ],
+   [
+    "TP43 (TP43)",
+    "D10 (D10)"
+   ],
+   [
+    "Q2 (Q2)",
+    "C50 (C50)"
+   ],
+   [
+    "C46 (C46)",
+    "0-10 V DAC (board)"
+   ],
+   [
+    "D61 (D61)",
+    "C18 (C18)"
+   ],
+   [
+    "R31 (R31)",
+    "C47 (C47)"
+   ],
+   [
+    "C35 (C35)",
+    "0-10 V DAC (board)"
+   ],
+   [
+    "MH3 (MH3)",
+    "R37 (R37)"
+   ],
+   [
+    "R63 (R63)",
+    "SW2 (SW2)"
+   ],
+   [
+    "D4 (D4)",
+    "W5500 (option) (board)"
+   ],
+   [
+    "R66 (R66)",
+    "USB (board)"
+   ],
+   [
+    "U26 (U26)",
+    "R27 (R27)"
+   ],
+   [
+    "U53 (U53)",
+    "JP2 (JP2)"
+   ],
+   [
+    "R32 (R32)",
+    "TP41 (TP41)"
+   ],
+   [
+    "C67 (C67)",
+    "R61 (R61)"
+   ],
+   [
+    "C38 (C38)",
+    "C39 (C39)"
+   ],
+   [
+    "C43 (C43)",
+    "Q1 (Q1)"
+   ],
+   [
+    "C25 (C25)",
+    "U32 (U32)"
+   ],
+   [
+    "U2 (U2)",
+    "W5500 (option) (board)"
+   ],
+   [
+    "C64 (C64)",
+    "SW2 (SW2)"
+   ],
+   [
+    "C14 (C14)",
+    "R10 (R10)"
+   ],
+   [
+    "R27 (R27)",
+    "R28 (R28)"
+   ],
+   [
+    "C42 (C42)",
+    "U25 (U25)"
+   ],
+   [
+    "TP44 (TP44)",
+    "D11 (D11)"
+   ],
+   [
+    "TP44 (TP44)",
+    "GATE DRIVER (board)"
+   ],
+   [
+    "R69 (R69)",
+    "U57 (U57)"
+   ],
+   [
+    "D6 (D6)",
+    "WATCHDOG AND GATE LOGIC (board)"
+   ],
+   [
+    "U33 (U33)",
+    "C26 (C26)"
+   ],
+   [
+    "C4 (C4)",
+    "TP2 (TP2)"
+   ],
+   [
+    "R34 (R34)",
+    "U27 (U27)"
+   ],
+   [
+    "D43 (D43)",
+    "STATUS INPUTS (board)"
+   ],
+   [
+    "C16 (C16)",
+    "WATCHDOG AND GATE LOGIC (board)"
+   ]
+  ],
+  "stroke_pair_list": [
+   [
+    "R14 (R14)",
+    "R16 (R16)"
+   ],
+   [
+    "U22 (U22)",
+    "C34 (C34)"
+   ],
+   [
+    "C62 (C62)",
+    "C68 (C68)"
+   ],
+   [
+    "TP43 (TP43)",
+    "D10 (D10)"
+   ],
+   [
+    "C46 (C46)",
+    "0-10 V DAC (board)"
+   ],
+   [
+    "D61 (D61)",
+    "C18 (C18)"
+   ],
+   [
+    "R31 (R31)",
+    "C47 (C47)"
+   ],
+   [
+    "R66 (R66)",
+    "USB (board)"
+   ],
+   [
+    "C67 (C67)",
+    "R61 (R61)"
+   ],
+   [
+    "C43 (C43)",
+    "Q1 (Q1)"
+   ],
+   [
+    "U2 (U2)",
+    "W5500 (option) (board)"
+   ],
+   [
+    "C64 (C64)",
+    "SW2 (SW2)"
+   ],
+   [
+    "C14 (C14)",
+    "R10 (R10)"
+   ],
+   [
+    "R27 (R27)",
+    "R28 (R28)"
+   ],
+   [
+    "C42 (C42)",
+    "U25 (U25)"
+   ],
+   [
+    "TP44 (TP44)",
+    "D11 (D11)"
+   ],
+   [
+    "D6 (D6)",
+    "WATCHDOG AND GATE LOGIC (board)"
+   ],
+   [
+    "C4 (C4)",
+    "TP2 (TP2)"
+   ],
+   [
+    "C16 (C16)",
+    "WATCHDOG AND GATE LOGIC (board)"
+   ]
+  ]
+ },
+ "text_against_drawings": {
+  "texts_whose_strokes_cross_a_silkscreen_drawing": 55,
+  "text_and_drawing_pairs": 72,
+  "of_them_only_their_own_footprints": 0,
+  "list": [
+   {
+    "text": "D9",
+    "of": "D9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.46,
+     77.62
+    ],
+    "crosses_drawings_of": [
+     "R36"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "U23",
+    "of": "U23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.1,
+     50.0
+    ],
+    "crosses_drawings_of": [
+     "U20"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "Q2",
+    "of": "Q2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.36,
+     76.55
+    ],
+    "crosses_drawings_of": [
+     "C50"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R7",
+    "of": "R7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.35,
+     23.23
+    ],
+    "crosses_drawings_of": [
+     "C4"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "U55",
+    "of": "U55",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.0,
+     36.1
+    ],
+    "crosses_drawings_of": [
+     "R67"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C72",
+    "of": "C72",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.39,
+     36.82
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R29",
+    "of": "R29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     73.2
+    ],
+    "crosses_drawings_of": [
+     "C45"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "J3",
+    "of": "J3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     99.0,
+     89.0
+    ],
+    "crosses_drawings_of": [
+     "D10"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "L1",
+    "of": "L1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     159.9,
+     33.9
+    ],
+    "crosses_drawings_of": [
+     "JP1"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "U12",
+    "of": "U12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     21.05
+    ],
+    "crosses_drawings_of": [
+     "TP14"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R4",
+    "of": "R4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     149.42,
+     44.38
+    ],
+    "crosses_drawings_of": [
+     "R3"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "D20",
+    "of": "D20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     52.62,
+     85.3
+    ],
+    "crosses_drawings_of": [
+     "J2"
+    ],
+    "drawings": 3
+   },
+   {
+    "text": "U26",
+    "of": "U26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.0,
+     69.6
+    ],
+    "crosses_drawings_of": [
+     "R28"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "TP19",
+    "of": "TP19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.89,
+     36.8
+    ],
+    "crosses_drawings_of": [
+     "TP20"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C50",
+    "of": "C50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.61,
+     77.48
+    ],
+    "crosses_drawings_of": [
+     "Q2"
+    ],
+    "drawings": 3
+   },
+   {
+    "text": "C12",
+    "of": "C12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     30.35,
+     25.62
+    ],
+    "crosses_drawings_of": [
+     "U2"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C54",
+    "of": "C54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.89,
+     13.37
+    ],
+    "crosses_drawings_of": [
+     "TP18"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C63",
+    "of": "C63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.15,
+     32.32
+    ],
+    "crosses_drawings_of": [
+     "U53"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R15",
+    "of": "R15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.89,
+     40.27
+    ],
+    "crosses_drawings_of": [
+     "U57"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "C43",
+    "of": "C43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.71,
+     71.81
+    ],
+    "crosses_drawings_of": [
+     "Q1"
+    ],
+    "drawings": 3
+   },
+   {
+    "text": "C65",
+    "of": "C65",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.89,
+     26.37
+    ],
+    "crosses_drawings_of": [
+     "C52",
+     "board"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "C64",
+    "of": "C64",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     61.75,
+     32.05
+    ],
+    "crosses_drawings_of": [
+     "SW2"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "J9",
+    "of": "J9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     53.75,
+     30.75
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "D62",
+    "of": "D62",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.14,
+     35.16
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "U42",
+    "of": "U42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     122.3,
+     50.0
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "D21",
+    "of": "D21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     45.81,
+     82.74
+    ],
+    "crosses_drawings_of": [
+     "D22"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "C42",
+    "of": "C42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.31,
+     62.23
+    ],
+    "crosses_drawings_of": [
+     "U25"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "U20",
+    "of": "U20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     108.04,
+     50.0
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C45",
+    "of": "C45",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     70.94
+    ],
+    "crosses_drawings_of": [
+     "C46"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C52",
+    "of": "C52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     24.32
+    ],
+    "crosses_drawings_of": [
+     "U12"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "PS1",
+    "of": "PS1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     63.0,
+     42.8
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R68",
+    "of": "R68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.29,
+     42.45
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "Q1",
+    "of": "Q1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.53,
+     71.23
+    ],
+    "crosses_drawings_of": [
+     "C43"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C4",
+    "of": "C4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     22.6,
+     26.15
+    ],
+    "crosses_drawings_of": [
+     "TP2"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R13",
+    "of": "R13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.05,
+     41.73
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "D23",
+    "of": "D23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.77,
+     82.74
+    ],
+    "crosses_drawings_of": [
+     "D24"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "R34",
+    "of": "R34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.96,
+     74.05
+    ],
+    "crosses_drawings_of": [
+     "C49"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C20",
+    "of": "C20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.6,
+     63.1
+    ],
+    "crosses_drawings_of": [
+     "R18"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "TP3",
+    "of": "TP3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     157.35,
+     41.45
+    ],
+    "crosses_drawings_of": [
+     "L1"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C15",
+    "of": "C15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.35,
+     14.32
+    ],
+    "crosses_drawings_of": [
+     "U10"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "U10",
+    "of": "U10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     11.05
+    ],
+    "crosses_drawings_of": [
+     "TP11"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R6",
+    "of": "R6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     29.59
+    ],
+    "crosses_drawings_of": [
+     "R53"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "U21",
+    "of": "U21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.24,
+     50.0
+    ],
+    "crosses_drawings_of": [
+     "U23",
+     "board"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "U43",
+    "of": "U43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.8,
+     50.0
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "TP2",
+    "of": "TP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.6,
+     25.65
+    ],
+    "crosses_drawings_of": [
+     "C4"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "C49",
+    "of": "C49",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.18,
+     73.8
+    ],
+    "crosses_drawings_of": [
+     "TP40"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "TP17",
+    "of": "TP17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.39,
+     20.05
+    ],
+    "crosses_drawings_of": [
+     "U13"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "D3",
+    "of": "D3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.79,
+     44.19
+    ],
+    "crosses_drawings_of": [
+     "C10"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "TP15",
+    "of": "TP15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.11,
+     20.1
+    ],
+    "crosses_drawings_of": [
+     "U13"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "D22",
+    "of": "D22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.8,
+     82.74
+    ],
+    "crosses_drawings_of": [
+     "D23"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "D24",
+    "of": "D24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.76,
+     82.74
+    ],
+    "crosses_drawings_of": [
+     "D25"
+    ],
+    "drawings": 2
+   },
+   {
+    "text": "U31",
+    "of": "U31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     40.1,
+     50.0
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R24",
+    "of": "R24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.37,
+     58.25
+    ],
+    "crosses_drawings_of": [
+     "D8"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "TP21",
+    "of": "TP21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.11,
+     29.55
+    ],
+    "crosses_drawings_of": [
+     "board"
+    ],
+    "drawings": 1
+   },
+   {
+    "text": "R17",
+    "of": "R17",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     79.36,
+     20.06
+    ],
+    "crosses_drawings_of": [
+     "U11"
+    ],
+    "drawings": 1
+   }
+  ]
+ },
+ "mask_openings_against_silkscreen": {
+  "texts_clipped_by_an_opening": 77,
+  "texts_with_more_than_15_pct_clipped": 13,
+  "texts_with_more_than_half_clipped": 0,
+  "texts_within_clearance_of_an_opening": 89,
+  "texts_with_more_than_15_pct_within_clearance": 46,
+  "strokes_clipped_by_an_opening": 4,
+  "strokes_within_clearance_of_an_opening": 36,
+  "footprints_with_a_clipped_stroke": 1,
+  "silkscreen_area_clipped_mm2": 6.908,
+  "clipped_texts": [
+   "C15 (C15)",
+   "C20 (C20)",
+   "C27 (C27)",
+   "C28 (C28)",
+   "C29 (C29)",
+   "C30 (C30)",
+   "C31 (C31)",
+   "C45 (C45)",
+   "C5 (C5)",
+   "C50 (C50)",
+   "C51 (C51)",
+   "C52 (C52)",
+   "C54 (C54)",
+   "C6 (C6)",
+   "C61 (C61)",
+   "C63 (C63)",
+   "C65 (C65)",
+   "C67 (C67)",
+   "C69 (C69)",
+   "D1 (D1)",
+   "D21 (D21)",
+   "D22 (D22)",
+   "D23 (D23)",
+   "D24 (D24)",
+   "D3 (D3)",
+   "D41 (D41)",
+   "D42 (D42)",
+   "D51 (D51)",
+   "D52 (D52)",
+   "D60 (D60)",
+   "D8 (D8)",
+   "D9 (D9)",
+   "J4 (J4)",
+   "J7 (J7)",
+   "JP1 (JP1)",
+   "JP2 (JP2)",
+   "MH2 (MH2)",
+   "MH3 (MH3)",
+   "Q1 (Q1)",
+   "Q2 (Q2)",
+   "R1 (R1)",
+   "R19 (R19)",
+   "R2 (R2)",
+   "R20 (R20)",
+   "R24 (R24)",
+   "R26 (R26)",
+   "R27 (R27)",
+   "R29 (R29)",
+   "R3 (R3)",
+   "R31 (R31)",
+   "R34 (R34)",
+   "R4 (R4)",
+   "R51 (R51)",
+   "R52 (R52)",
+   "R53 (R53)",
+   "R54 (R54)",
+   "R6 (R6)",
+   "R61 (R61)",
+   "R67 (R67)",
+   "R68 (R68)",
+   "R69 (R69)",
+   "R7 (R7)",
+   "R9 (R9)",
+   "SW2 (SW2)",
+   "TP16 (TP16)",
+   "TP2 (TP2)",
+   "TP41 (TP41)",
+   "U10 (U10)",
+   "U11 (U11)",
+   "U12 (U12)",
+   "U13 (U13)",
+   "U24 (U24)",
+   "U25 (U25)",
+   "U27 (U27)",
+   "U50 (U50)",
+   "U55 (U55)",
+   "U57 (U57)"
+  ],
+  "clipped_strokes": [
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     101.09,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.676615
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     53.2,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.599509
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     26.06
+    ],
+    "area_in_an_opening_mm2": 0.617551
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     42.45
+    ],
+    "area_in_an_opening_mm2": 0.549999
+   }
+  ],
+  "texts": [
+   {
+    "text": "D8",
+    "of": "D8",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.05,
+     55.99
+    ],
+    "area_in_an_opening_mm2": 0.170121,
+    "share_in_an_opening": 0.301,
+    "share_within_clearance": 0.465,
+    "openings": [
+     "U20.7"
+    ]
+   },
+   {
+    "text": "C65",
+    "of": "C65",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.89,
+     26.37
+    ],
+    "area_in_an_opening_mm2": 0.16285,
+    "share_in_an_opening": 0.227,
+    "share_within_clearance": 0.453,
+    "openings": [
+     "C52.1",
+     "C52.2"
+    ]
+   },
+   {
+    "text": "Q2",
+    "of": "Q2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.36,
+     76.55
+    ],
+    "area_in_an_opening_mm2": 0.159243,
+    "share_in_an_opening": 0.284,
+    "share_within_clearance": 0.433,
+    "openings": [
+     "C50.1",
+     "C50.2"
+    ]
+   },
+   {
+    "text": "R53",
+    "of": "R53",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     151.08,
+     29.19
+    ],
+    "area_in_an_opening_mm2": 0.184304,
+    "share_in_an_opening": 0.235,
+    "share_within_clearance": 0.399,
+    "openings": [
+     "C3.2"
+    ]
+   },
+   {
+    "text": "R19",
+    "of": "R19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     67.42,
+     60.75
+    ],
+    "area_in_an_opening_mm2": 0.183558,
+    "share_in_an_opening": 0.247,
+    "share_within_clearance": 0.396,
+    "openings": [
+     "U30.2"
+    ]
+   },
+   {
+    "text": "D3",
+    "of": "D3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     162.79,
+     44.19
+    ],
+    "area_in_an_opening_mm2": 0.141465,
+    "share_in_an_opening": 0.276,
+    "share_within_clearance": 0.387,
+    "openings": [
+     "C10.2"
+    ]
+   },
+   {
+    "text": "D9",
+    "of": "D9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     91.46,
+     77.62
+    ],
+    "area_in_an_opening_mm2": 0.11116,
+    "share_in_an_opening": 0.209,
+    "share_within_clearance": 0.385,
+    "openings": [
+     "R36.1",
+     "R36.2"
+    ]
+   },
+   {
+    "text": "J4",
+    "of": "J4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     128.5,
+     89.0
+    ],
+    "area_in_an_opening_mm2": 0.068017,
+    "share_in_an_opening": 0.205,
+    "share_within_clearance": 0.366,
+    "openings": [
+     "R43.1"
+    ]
+   },
+   {
+    "text": "C67",
+    "of": "C67",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.4,
+     32.82
+    ],
+    "area_in_an_opening_mm2": 0.106617,
+    "share_in_an_opening": 0.167,
+    "share_within_clearance": 0.358,
+    "openings": [
+     "R61.1"
+    ]
+   },
+   {
+    "text": "J7",
+    "of": "J7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     83.36,
+     16.57
+    ],
+    "area_in_an_opening_mm2": 0.051972,
+    "share_in_an_opening": 0.169,
+    "share_within_clearance": 0.335,
+    "openings": [
+     "R16.2"
+    ]
+   },
+   {
+    "text": "JP2",
+    "of": "JP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.53,
+     27.25
+    ],
+    "area_in_an_opening_mm2": 0.056286,
+    "share_in_an_opening": 0.094,
+    "share_within_clearance": 0.284,
+    "openings": [
+     "C62.2"
+    ]
+   },
+   {
+    "text": "R67",
+    "of": "R67",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     69.61,
+     33.87
+    ],
+    "area_in_an_opening_mm2": 0.117254,
+    "share_in_an_opening": 0.161,
+    "share_within_clearance": 0.283,
+    "openings": [
+     "D60.2"
+    ]
+   },
+   {
+    "text": "D51",
+    "of": "D51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     123.52,
+     54.15
+    ],
+    "area_in_an_opening_mm2": 0.09533,
+    "share_in_an_opening": 0.134,
+    "share_within_clearance": 0.278,
+    "openings": [
+     "U42.1"
+    ]
+   },
+   {
+    "text": "R27",
+    "of": "R27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.95,
+     67.86
+    ],
+    "area_in_an_opening_mm2": 0.085123,
+    "share_in_an_opening": 0.122,
+    "share_within_clearance": 0.247,
+    "openings": [
+     "R28.1"
+    ]
+   },
+   {
+    "text": "R29",
+    "of": "R29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     73.2
+    ],
+    "area_in_an_opening_mm2": 0.10866,
+    "share_in_an_opening": 0.138,
+    "share_within_clearance": 0.242,
+    "openings": [
+     "C45.1",
+     "C45.2"
+    ]
+   },
+   {
+    "text": "D52",
+    "of": "D52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     132.52,
+     54.15
+    ],
+    "area_in_an_opening_mm2": 0.14197,
+    "share_in_an_opening": 0.188,
+    "share_within_clearance": 0.237,
+    "openings": [
+     "U43.2"
+    ]
+   },
+   {
+    "text": "R6",
+    "of": "R6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     29.59
+    ],
+    "area_in_an_opening_mm2": 0.089812,
+    "share_in_an_opening": 0.163,
+    "share_within_clearance": 0.235,
+    "openings": [
+     "R53.1"
+    ]
+   },
+   {
+    "text": "C28",
+    "of": "C28",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     47.87,
+     68.2
+    ],
+    "area_in_an_opening_mm2": 0.043668,
+    "share_in_an_opening": 0.06,
+    "share_within_clearance": 0.217,
+    "openings": [
+     "U35.2",
+     "U35.3"
+    ]
+   },
+   {
+    "text": "C30",
+    "of": "C30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.87,
+     68.2
+    ],
+    "area_in_an_opening_mm2": 0.034714,
+    "share_in_an_opening": 0.05,
+    "share_within_clearance": 0.214,
+    "openings": [
+     "U37.2",
+     "U37.3"
+    ]
+   },
+   {
+    "text": "U55",
+    "of": "U55",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.0,
+     36.1
+    ],
+    "area_in_an_opening_mm2": 0.081195,
+    "share_in_an_opening": 0.109,
+    "share_within_clearance": 0.211,
+    "openings": [
+     "R67.1",
+     "R67.2"
+    ]
+   },
+   {
+    "text": "R4",
+    "of": "R4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     149.42,
+     44.38
+    ],
+    "area_in_an_opening_mm2": 0.06425,
+    "share_in_an_opening": 0.132,
+    "share_within_clearance": 0.208,
+    "openings": [
+     "R3.1"
+    ]
+   },
+   {
+    "text": "C45",
+    "of": "C45",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     105.97,
+     70.94
+    ],
+    "area_in_an_opening_mm2": 0.085724,
+    "share_in_an_opening": 0.131,
+    "share_within_clearance": 0.204,
+    "openings": [
+     "C46.1",
+     "C46.2"
+    ]
+   },
+   {
+    "text": "C54",
+    "of": "C54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     89.89,
+     13.37
+    ],
+    "area_in_an_opening_mm2": 0.066901,
+    "share_in_an_opening": 0.103,
+    "share_within_clearance": 0.202,
+    "openings": [
+     "TP18.1"
+    ]
+   },
+   {
+    "text": "C29",
+    "of": "C29",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     40.87,
+     68.2
+    ],
+    "area_in_an_opening_mm2": 0.041073,
+    "share_in_an_opening": 0.059,
+    "share_within_clearance": 0.199,
+    "openings": [
+     "U36.2",
+     "U36.3"
+    ]
+   },
+   {
+    "text": "R34",
+    "of": "R34",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.96,
+     74.05
+    ],
+    "area_in_an_opening_mm2": 0.065657,
+    "share_in_an_opening": 0.089,
+    "share_within_clearance": 0.198,
+    "openings": [
+     "C49.1",
+     "C49.2"
+    ]
+   },
+   {
+    "text": "U27",
+    "of": "U27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     87.0,
+     75.6
+    ],
+    "area_in_an_opening_mm2": 0.052377,
+    "share_in_an_opening": 0.081,
+    "share_within_clearance": 0.197,
+    "openings": [
+     "C49.1",
+     "R34.1"
+    ]
+   },
+   {
+    "text": "U13",
+    "of": "U13",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     88.0,
+     15.6
+    ],
+    "area_in_an_opening_mm2": 0.066469,
+    "share_in_an_opening": 0.098,
+    "share_within_clearance": 0.196,
+    "openings": [
+     "C54.1",
+     "R14.1"
+    ]
+   },
+   {
+    "text": "C20",
+    "of": "C20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     55.6,
+     63.1
+    ],
+    "area_in_an_opening_mm2": 0.083972,
+    "share_in_an_opening": 0.124,
+    "share_within_clearance": 0.191,
+    "openings": [
+     "R18.2"
+    ]
+   },
+   {
+    "text": "JP1",
+    "of": "JP1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     160.79,
+     27.12
+    ],
+    "area_in_an_opening_mm2": 0.061062,
+    "share_in_an_opening": 0.11,
+    "share_within_clearance": 0.188,
+    "openings": [
+     "A1.39"
+    ]
+   },
+   {
+    "text": "R24",
+    "of": "R24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     104.37,
+     58.25
+    ],
+    "area_in_an_opening_mm2": 0.067956,
+    "share_in_an_opening": 0.094,
+    "share_within_clearance": 0.188,
+    "openings": [
+     "D8.2"
+    ]
+   },
+   {
+    "text": "MH3",
+    "of": "MH3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     161.0,
+     88.85
+    ],
+    "area_in_an_opening_mm2": 0.06938,
+    "share_in_an_opening": 0.084,
+    "share_within_clearance": 0.187,
+    "openings": [
+     "R37.2"
+    ]
+   },
+   {
+    "text": "C27",
+    "of": "C27",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     54.87,
+     68.2
+    ],
+    "area_in_an_opening_mm2": 0.026421,
+    "share_in_an_opening": 0.043,
+    "share_within_clearance": 0.185,
+    "openings": [
+     "U34.2",
+     "U34.3"
+    ]
+   },
+   {
+    "text": "TP2",
+    "of": "TP2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.6,
+     25.65
+    ],
+    "area_in_an_opening_mm2": 0.014426,
+    "share_in_an_opening": 0.023,
+    "share_within_clearance": 0.177,
+    "openings": [
+     "C4.1"
+    ]
+   },
+   {
+    "text": "C52",
+    "of": "C52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     68.15,
+     24.32
+    ],
+    "area_in_an_opening_mm2": 0.042615,
+    "share_in_an_opening": 0.062,
+    "share_within_clearance": 0.172,
+    "openings": [
+     "U12.5"
+    ]
+   },
+   {
+    "text": "Q1",
+    "of": "Q1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.53,
+     71.23
+    ],
+    "area_in_an_opening_mm2": 0.039343,
+    "share_in_an_opening": 0.076,
+    "share_within_clearance": 0.172,
+    "openings": [
+     "C43.1",
+     "C43.2"
+    ]
+   },
+   {
+    "text": "R26",
+    "of": "R26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.03,
+     77.64
+    ],
+    "area_in_an_opening_mm2": 0.024587,
+    "share_in_an_opening": 0.031,
+    "share_within_clearance": 0.167,
+    "openings": [
+     "D9.2",
+     "R36.2"
+    ]
+   },
+   {
+    "text": "R3",
+    "of": "R3",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     147.17,
+     43.91
+    ],
+    "area_in_an_opening_mm2": 0.046244,
+    "share_in_an_opening": 0.087,
+    "share_within_clearance": 0.167,
+    "openings": [
+     "R5.1"
+    ]
+   },
+   {
+    "text": "D21",
+    "of": "D21",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     45.81,
+     82.74
+    ],
+    "area_in_an_opening_mm2": 0.048556,
+    "share_in_an_opening": 0.07,
+    "share_within_clearance": 0.166,
+    "openings": [
+     "D22.2"
+    ]
+   },
+   {
+    "text": "R52",
+    "of": "R52",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     139.72,
+     27.01
+    ],
+    "area_in_an_opening_mm2": 0.080925,
+    "share_in_an_opening": 0.105,
+    "share_within_clearance": 0.164,
+    "openings": [
+     "A1.30",
+     "A1.31"
+    ]
+   },
+   {
+    "text": "D24",
+    "of": "D24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.76,
+     82.74
+    ],
+    "area_in_an_opening_mm2": 0.048555,
+    "share_in_an_opening": 0.069,
+    "share_within_clearance": 0.163,
+    "openings": [
+     "D25.2"
+    ]
+   },
+   {
+    "text": "U24",
+    "of": "U24",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.0,
+     61.55
+    ],
+    "area_in_an_opening_mm2": 0.037842,
+    "share_in_an_opening": 0.056,
+    "share_within_clearance": 0.157,
+    "openings": [
+     "C39.2"
+    ]
+   },
+   {
+    "text": "D22",
+    "of": "D22",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     41.8,
+     82.74
+    ],
+    "area_in_an_opening_mm2": 0.048556,
+    "share_in_an_opening": 0.066,
+    "share_within_clearance": 0.156,
+    "openings": [
+     "D23.2"
+    ]
+   },
+   {
+    "text": "R51",
+    "of": "R51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     134.64,
+     27.01
+    ],
+    "area_in_an_opening_mm2": 0.057982,
+    "share_in_an_opening": 0.079,
+    "share_within_clearance": 0.154,
+    "openings": [
+     "A1.28",
+     "A1.29"
+    ]
+   },
+   {
+    "text": "D23",
+    "of": "D23",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     37.77,
+     82.74
+    ],
+    "area_in_an_opening_mm2": 0.048556,
+    "share_in_an_opening": 0.065,
+    "share_within_clearance": 0.154,
+    "openings": [
+     "D24.2"
+    ]
+   },
+   {
+    "text": "D41",
+    "of": "D41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     118.98,
+     54.47
+    ],
+    "area_in_an_opening_mm2": 0.063278,
+    "share_in_an_opening": 0.096,
+    "share_within_clearance": 0.153,
+    "openings": [
+     "U41.1"
+    ]
+   },
+   {
+    "text": "C61",
+    "of": "C61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.0,
+     35.25
+    ],
+    "area_in_an_opening_mm2": 0.078405,
+    "share_in_an_opening": 0.12,
+    "share_within_clearance": 0.152,
+    "openings": [
+     "C67.1"
+    ]
+   },
+   {
+    "text": "C15",
+    "of": "C15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     65.35,
+     14.32
+    ],
+    "area_in_an_opening_mm2": 0.034145,
+    "share_in_an_opening": 0.053,
+    "share_within_clearance": 0.148,
+    "openings": [
+     "U10.4"
+    ]
+   },
+   {
+    "text": "C63",
+    "of": "C63",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     94.15,
+     32.32
+    ],
+    "area_in_an_opening_mm2": 0.034145,
+    "share_in_an_opening": 0.048,
+    "share_within_clearance": 0.147,
+    "openings": [
+     "U53.5"
+    ]
+   },
+   {
+    "text": "U57",
+    "of": "U57",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     96.0,
+     36.1
+    ],
+    "area_in_an_opening_mm2": 0.058127,
+    "share_in_an_opening": 0.087,
+    "share_within_clearance": 0.145,
+    "openings": [
+     "R69.1"
+    ]
+   },
+   {
+    "text": "SW2",
+    "of": "SW2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     60.0,
+     31.25
+    ],
+    "area_in_an_opening_mm2": 0.088308,
+    "share_in_an_opening": 0.112,
+    "share_within_clearance": 0.145,
+    "openings": [
+     "C64.2"
+    ]
+   },
+   {
+    "text": "C6",
+    "of": "C6",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     155.4,
+     31.18
+    ],
+    "area_in_an_opening_mm2": 0.023,
+    "share_in_an_opening": 0.05,
+    "share_within_clearance": 0.141,
+    "openings": [
+     "R6.1"
+    ]
+   },
+   {
+    "text": "MH2",
+    "of": "MH2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     5.0,
+     88.85
+    ],
+    "area_in_an_opening_mm2": 0.046513,
+    "share_in_an_opening": 0.057,
+    "share_within_clearance": 0.132,
+    "openings": [
+     "C32.1"
+    ]
+   },
+   {
+    "text": "R31",
+    "of": "R31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     98.7,
+     58.27
+    ],
+    "area_in_an_opening_mm2": 0.03009,
+    "share_in_an_opening": 0.042,
+    "share_within_clearance": 0.131,
+    "openings": [
+     "C47.1"
+    ]
+   },
+   {
+    "text": "TP41",
+    "of": "TP41",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.87,
+     59.87
+    ],
+    "area_in_an_opening_mm2": 0.040927,
+    "share_in_an_opening": 0.052,
+    "share_within_clearance": 0.131,
+    "openings": [
+     "R32.1"
+    ]
+   },
+   {
+    "text": "C31",
+    "of": "C31",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     29.66,
+     75.8
+    ],
+    "area_in_an_opening_mm2": 0.051152,
+    "share_in_an_opening": 0.08,
+    "share_within_clearance": 0.123,
+    "openings": [
+     "U38.8"
+    ]
+   },
+   {
+    "text": "C50",
+    "of": "C50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.61,
+     77.48
+    ],
+    "area_in_an_opening_mm2": 0.0646,
+    "share_in_an_opening": 0.093,
+    "share_within_clearance": 0.123,
+    "openings": [
+     "Q2.1"
+    ]
+   },
+   {
+    "text": "R69",
+    "of": "R69",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     95.71,
+     34.55
+    ],
+    "area_in_an_opening_mm2": 0.058879,
+    "share_in_an_opening": 0.072,
+    "share_within_clearance": 0.121,
+    "openings": [
+     "C63.2"
+    ]
+   },
+   {
+    "text": "C5",
+    "of": "C5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     28.7,
+     28.55
+    ],
+    "area_in_an_opening_mm2": 0.010594,
+    "share_in_an_opening": 0.023,
+    "share_within_clearance": 0.119,
+    "openings": [
+     "C12.1"
+    ]
+   },
+   {
+    "text": "R61",
+    "of": "R61",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     86.47,
+     31.5
+    ],
+    "area_in_an_opening_mm2": 0.010261,
+    "share_in_an_opening": 0.014,
+    "share_within_clearance": 0.111,
+    "openings": [
+     "U52.5",
+     "U52.6",
+     "U52.7"
+    ]
+   },
+   {
+    "text": "R9",
+    "of": "R9",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     134.64,
+     3.93
+    ],
+    "area_in_an_opening_mm2": 0.01339,
+    "share_in_an_opening": 0.024,
+    "share_within_clearance": 0.11,
+    "openings": [
+     "A1.12"
+    ]
+   },
+   {
+    "text": "R7",
+    "of": "R7",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     23.35,
+     23.23
+    ],
+    "area_in_an_opening_mm2": 0.030741,
+    "share_in_an_opening": 0.066,
+    "share_within_clearance": 0.109,
+    "openings": [
+     "C4.1"
+    ]
+   },
+   {
+    "text": "U50",
+    "of": "U50",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     28.6
+    ],
+    "area_in_an_opening_mm2": 0.03704,
+    "share_in_an_opening": 0.05,
+    "share_within_clearance": 0.101,
+    "openings": [
+     "C65.1"
+    ]
+   },
+   {
+    "text": "R1",
+    "of": "R1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     153.22,
+     42.16
+    ],
+    "area_in_an_opening_mm2": 0.015112,
+    "share_in_an_opening": 0.032,
+    "share_within_clearance": 0.098,
+    "openings": [
+     "R2.1"
+    ]
+   },
+   {
+    "text": "C69",
+    "of": "C69",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     90.21,
+     36.8
+    ],
+    "area_in_an_opening_mm2": 0.026948,
+    "share_in_an_opening": 0.037,
+    "share_within_clearance": 0.097,
+    "openings": [
+     "U54.5"
+    ]
+   },
+   {
+    "text": "TP16",
+    "of": "TP16",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     92.11,
+     15.65
+    ],
+    "area_in_an_opening_mm2": 0.04224,
+    "share_in_an_opening": 0.05,
+    "share_within_clearance": 0.096,
+    "openings": [
+     "C54.2"
+    ]
+   },
+   {
+    "text": "U25",
+    "of": "U25",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.0,
+     61.6
+    ],
+    "area_in_an_opening_mm2": 0.029674,
+    "share_in_an_opening": 0.041,
+    "share_within_clearance": 0.096,
+    "openings": [
+     "C42.1"
+    ]
+   },
+   {
+    "text": "C71",
+    "of": "C71",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.39,
+     37.32
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.093,
+    "openings": [
+     "C61.2"
+    ]
+   },
+   {
+    "text": "R54",
+    "of": "R54",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     132.59,
+     29.01
+    ],
+    "area_in_an_opening_mm2": 0.01137,
+    "share_in_an_opening": 0.015,
+    "share_within_clearance": 0.083,
+    "openings": [
+     "R51.1"
+    ]
+   },
+   {
+    "text": "U11",
+    "of": "U11",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     78.0,
+     15.6
+    ],
+    "area_in_an_opening_mm2": 0.017635,
+    "share_in_an_opening": 0.028,
+    "share_within_clearance": 0.081,
+    "openings": [
+     "C17.1"
+    ]
+   },
+   {
+    "text": "R15",
+    "of": "R15",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     97.89,
+     40.27
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.081,
+    "openings": [
+     "U57.4"
+    ]
+   },
+   {
+    "text": "C51",
+    "of": "C51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     160.1,
+     96.67
+    ],
+    "area_in_an_opening_mm2": 0.00164,
+    "share_in_an_opening": 0.003,
+    "share_within_clearance": 0.081,
+    "openings": [
+     "MH3.1"
+    ]
+   },
+   {
+    "text": "U26",
+    "of": "U26",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     100.0,
+     69.6
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.077,
+    "openings": [
+     "R28.1",
+     "R28.2"
+    ]
+   },
+   {
+    "text": "D60",
+    "of": "D60",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     71.62,
+     32.55
+    ],
+    "area_in_an_opening_mm2": 0.014053,
+    "share_in_an_opening": 0.018,
+    "share_within_clearance": 0.075,
+    "openings": [
+     "U51.4"
+    ]
+   },
+   {
+    "text": "U12",
+    "of": "U12",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     21.05
+    ],
+    "area_in_an_opening_mm2": 0.004847,
+    "share_in_an_opening": 0.007,
+    "share_within_clearance": 0.071,
+    "openings": [
+     "C53.1",
+     "TP14.1"
+    ]
+   },
+   {
+    "text": "D42",
+    "of": "D42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     127.98,
+     54.47
+    ],
+    "area_in_an_opening_mm2": 0.011998,
+    "share_in_an_opening": 0.017,
+    "share_within_clearance": 0.071,
+    "openings": [
+     "U43.1"
+    ]
+   },
+   {
+    "text": "R68",
+    "of": "R68",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     70.29,
+     42.45
+    ],
+    "area_in_an_opening_mm2": 0.015036,
+    "share_in_an_opening": 0.018,
+    "share_within_clearance": 0.066,
+    "openings": [
+     "D61.2"
+    ]
+   },
+   {
+    "text": "U10",
+    "of": "U10",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     66.0,
+     11.05
+    ],
+    "area_in_an_opening_mm2": 0.00076,
+    "share_in_an_opening": 0.001,
+    "share_within_clearance": 0.062,
+    "openings": [
+     "C16.1",
+     "TP11.1"
+    ]
+   },
+   {
+    "text": "C42",
+    "of": "C42",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     82.31,
+     62.23
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.057,
+    "openings": [
+     "U25.1"
+    ]
+   },
+   {
+    "text": "TP19",
+    "of": "TP19",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     103.89,
+     36.8
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.056,
+    "openings": [
+     "TP20.1"
+    ]
+   },
+   {
+    "text": "R2",
+    "of": "R2",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     151.65,
+     42.84
+    ],
+    "area_in_an_opening_mm2": 0.010187,
+    "share_in_an_opening": 0.02,
+    "share_within_clearance": 0.054,
+    "openings": [
+     "R4.2"
+    ]
+   },
+   {
+    "text": "D1",
+    "of": "D1",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     150.46,
+     78.1
+    ],
+    "area_in_an_opening_mm2": 0.001582,
+    "share_in_an_opening": 0.003,
+    "share_within_clearance": 0.043,
+    "openings": [
+     "C2.1"
+    ]
+   },
+   {
+    "text": "R20",
+    "of": "R20",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     27.8,
+     77.97
+    ],
+    "area_in_an_opening_mm2": 0.00523,
+    "share_in_an_opening": 0.007,
+    "share_within_clearance": 0.03,
+    "openings": [
+     "R22.1"
+    ]
+   },
+   {
+    "text": "TP30",
+    "of": "TP30",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     33.16,
+     76.08
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.017,
+    "openings": [
+     "U37.5",
+     "U37.6"
+    ]
+   },
+   {
+    "text": "C4",
+    "of": "C4",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     22.6,
+     26.15
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.013,
+    "openings": [
+     "TP2.1"
+    ]
+   },
+   {
+    "text": "U51",
+    "of": "U51",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     74.0,
+     29.05
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.013,
+    "openings": [
+     "C66.1"
+    ]
+   },
+   {
+    "text": "C49",
+    "of": "C49",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     84.18,
+     73.8
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.011,
+    "openings": [
+     "TP40.1"
+    ]
+   },
+   {
+    "text": "D5",
+    "of": "D5",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     102.14,
+     40.95
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.003,
+    "openings": [
+     "R12.1"
+    ]
+   },
+   {
+    "text": "C43",
+    "of": "C43",
+    "kind": "reference",
+    "side": "front",
+    "at": [
+     93.71,
+     71.81
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.001,
+    "openings": [
+     "Q1.1"
+    ]
+   },
+   {
+    "text": "USB",
+    "of": "board",
+    "kind": "board text",
+    "side": "front",
+    "at": [
+     163.0,
+     31.0
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.001,
+    "openings": [
+     "C8.2"
+    ]
+   }
+  ],
+  "strokes": [
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     101.09,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.676615,
+    "share_in_an_opening": 0.204,
+    "share_within_clearance": 0.288,
+    "openings": [
+     "C72.2",
+     "D5.1",
+     "D5.2",
+     "D62.1",
+     "TP21.1"
+    ]
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     53.2,
+     34.25
+    ],
+    "area_in_an_opening_mm2": 0.599509,
+    "share_in_an_opening": 0.181,
+    "share_within_clearance": 0.222,
+    "openings": [
+     "J9.1",
+     "J9.2"
+    ]
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     26.06
+    ],
+    "area_in_an_opening_mm2": 0.617551,
+    "share_in_an_opening": 0.064,
+    "share_within_clearance": 0.085,
+    "openings": [
+     "C52.1",
+     "C52.2",
+     "J7.4"
+    ]
+   },
+   {
+    "of": "TP43",
+    "side": "front",
+    "at": [
+     97.16,
+     87.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP43.1"
+    ]
+   },
+   {
+    "of": "TP12",
+    "side": "front",
+    "at": [
+     32.62,
+     41.85
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP12.1"
+    ]
+   },
+   {
+    "of": "TP18",
+    "side": "front",
+    "at": [
+     89.64,
+     12.3
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP18.1"
+    ]
+   },
+   {
+    "of": "TP42",
+    "side": "front",
+    "at": [
+     89.89,
+     67.83
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP42.1"
+    ]
+   },
+   {
+    "of": "TP31",
+    "side": "front",
+    "at": [
+     56.37,
+     83.4
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP31.1"
+    ]
+   },
+   {
+    "of": "TP11",
+    "side": "front",
+    "at": [
+     64.6,
+     9.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP11.1"
+    ]
+   },
+   {
+    "of": "TP19",
+    "side": "front",
+    "at": [
+     103.89,
+     38.45
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP19.1"
+    ]
+   },
+   {
+    "of": "TP10",
+    "side": "front",
+    "at": [
+     35.91,
+     41.85
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP10.1"
+    ]
+   },
+   {
+    "of": "TP44",
+    "side": "front",
+    "at": [
+     89.79,
+     87.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP44.1"
+    ]
+   },
+   {
+    "of": "TP20",
+    "side": "front",
+    "at": [
+     103.64,
+     35.55
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP20.1"
+    ]
+   },
+   {
+    "of": "TP41",
+    "side": "front",
+    "at": [
+     78.87,
+     61.52
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP41.1"
+    ]
+   },
+   {
+    "of": "TP3",
+    "side": "front",
+    "at": [
+     157.35,
+     43.1
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP3.1"
+    ]
+   },
+   {
+    "of": "TP45",
+    "side": "front",
+    "at": [
+     109.85,
+     92.0
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP45.1"
+    ]
+   },
+   {
+    "of": "TP22",
+    "side": "front",
+    "at": [
+     65.86,
+     39.45
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP22.1"
+    ]
+   },
+   {
+    "of": "TP30",
+    "side": "front",
+    "at": [
+     33.16,
+     77.73
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP30.1"
+    ]
+   },
+   {
+    "of": "TP2",
+    "side": "front",
+    "at": [
+     23.6,
+     27.3
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP2.1"
+    ]
+   },
+   {
+    "of": "TP13",
+    "side": "front",
+    "at": [
+     29.35,
+     41.85
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP13.1"
+    ]
+   },
+   {
+    "of": "TP1",
+    "side": "front",
+    "at": [
+     146.1,
+     29.12
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP1.1"
+    ]
+   },
+   {
+    "of": "TP17",
+    "side": "front",
+    "at": [
+     90.39,
+     21.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP17.1"
+    ]
+   },
+   {
+    "of": "TP16",
+    "side": "front",
+    "at": [
+     92.11,
+     17.3
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP16.1"
+    ]
+   },
+   {
+    "of": "TP15",
+    "side": "front",
+    "at": [
+     87.11,
+     21.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP15.1"
+    ]
+   },
+   {
+    "of": "TP21",
+    "side": "front",
+    "at": [
+     100.11,
+     31.2
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP21.1"
+    ]
+   },
+   {
+    "of": "TP40",
+    "side": "front",
+    "at": [
+     82.86,
+     73.55
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP40.1"
+    ]
+   },
+   {
+    "of": "TP14",
+    "side": "front",
+    "at": [
+     64.6,
+     19.75
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.079,
+    "openings": [
+     "TP14.1"
+    ]
+   },
+   {
+    "of": "board",
+    "side": "front",
+    "at": [
+     77.15,
+     42.45
+    ],
+    "area_in_an_opening_mm2": 0.549999,
+    "share_in_an_opening": 0.057,
+    "share_within_clearance": 0.076,
+    "openings": [
+     "C37.1",
+     "C37.2",
+     "R13.2"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     91.41,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.026,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     95.19,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.026,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     119.0,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.026,
+    "openings": [
+     "J4.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     122.78,
+     90.69
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.026,
+    "openings": [
+     "J4.1"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     93.13,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J3",
+    "side": "front",
+    "at": [
+     93.43,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J3.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     120.73,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J4.1"
+    ]
+   },
+   {
+    "of": "J4",
+    "side": "front",
+    "at": [
+     121.03,
+     89.7
+    ],
+    "area_in_an_opening_mm2": 0.0,
+    "share_in_an_opening": 0.0,
+    "share_within_clearance": 0.004,
+    "openings": [
+     "J4.1"
+    ]
+   }
+  ]
+ },
+ "test_points": {
+  "what": "a label with the test point's own name (net or value) within 2 mm of its pad, no other label nearer to the pad, and no other test point nearer to that label",
+  "test_points": 24,
+  "by_state": {
+   "no label with its name": 24
+  },
+  "rows": [
+   {
+    "ref": "TP1",
+    "net": "+24V",
+    "name_in_design": "24V",
+    "at": [
+     146.1,
+     29.11
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "Pico 2",
+    "nearest_other_label_gap_mm": 12.01,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP2",
+    "net": "+5V",
+    "name_in_design": "5V",
+    "at": [
+     23.6,
+     27.3
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "W5500 (option)",
+    "nearest_other_label_gap_mm": 8.8,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP3",
+    "net": "GND",
+    "name_in_design": "GND",
+    "at": [
+     157.35,
+     43.09
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "24 V to 5 V buck",
+    "nearest_other_label_gap_mm": 5.46,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP10",
+    "net": "XY_CLK",
+    "name_in_design": "CLK",
+    "at": [
+     35.91,
+     41.85
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "RP2350 reads it only",
+    "nearest_other_label_gap_mm": 7.49,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP11",
+    "net": "XY_SYNC",
+    "name_in_design": "SYNC",
+    "at": [
+     64.6,
+     9.75
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "issue 551   BYU Vertical Cloud Lab   2026-12",
+    "nearest_other_label_gap_mm": 2.27,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP12",
+    "net": "XY_X",
+    "name_in_design": "X",
+    "at": [
+     32.62,
+     41.85
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "RP2350 reads it only",
+    "nearest_other_label_gap_mm": 8.67,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP13",
+    "net": "XY_Y",
+    "name_in_design": "Y",
+    "at": [
+     29.34,
+     41.85
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "ISOLATION BARRIER  3.5 mm",
+    "nearest_other_label_gap_mm": 9.06,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP14",
+    "net": "WD_HB",
+    "name_in_design": "HB",
+    "at": [
+     64.6,
+     19.75
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 10.54,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP15",
+    "net": "ARM",
+    "name_in_design": "ARM",
+    "at": [
+     87.11,
+     21.75
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 11.47,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP16",
+    "net": "GATE_REQ",
+    "name_in_design": "GREQ",
+    "at": [
+     92.11,
+     17.3
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 7.42,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP17",
+    "net": "GATE_DRV",
+    "name_in_design": "GDRV",
+    "at": [
+     90.39,
+     21.7
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 11.45,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP18",
+    "net": "+3V3",
+    "name_in_design": "3V3",
+    "at": [
+     89.64,
+     12.3
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 2.02,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP19",
+    "net": "GATE_FINAL",
+    "name_in_design": "GOUT",
+    "at": [
+     103.89,
+     38.45
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "Pico 2",
+    "nearest_other_label_gap_mm": 24.48,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP20",
+    "net": "PERMIT",
+    "name_in_design": "PRMT",
+    "at": [
+     103.64,
+     35.55
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "Pico 2",
+    "nearest_other_label_gap_mm": 24.32,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP21",
+    "net": "DWELL_WIN",
+    "name_in_design": "DWL",
+    "at": [
+     100.11,
+     31.2
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "WATCHDOG AND GATE LOGIC",
+    "nearest_other_label_gap_mm": 23.32,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP22",
+    "net": "P2_OK",
+    "name_in_design": "HOST",
+    "at": [
+     65.86,
+     39.45
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "RP2350 reads it only",
+    "nearest_other_label_gap_mm": 15.32,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP30",
+    "net": "+3V3_H",
+    "name_in_design": "3V3H",
+    "at": [
+     33.16,
+     77.72
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "XY2-100 to the hurrySCAN 25",
+    "nearest_other_label_gap_mm": 1.0,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP31",
+    "net": "GND_H",
+    "name_in_design": "GNDH",
+    "at": [
+     56.37,
+     83.4
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "XY2-100 to the hurrySCAN 25",
+    "nearest_other_label_gap_mm": 2.62,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP40",
+    "net": "+12V_L",
+    "name_in_design": "12VL",
+    "at": [
+     82.86,
+     73.55
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "GATE DRIVER",
+    "nearest_other_label_gap_mm": 10.64,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP41",
+    "net": "+5V_L",
+    "name_in_design": "5VL",
+    "at": [
+     78.87,
+     61.52
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "GATE DRIVER",
+    "nearest_other_label_gap_mm": 22.71,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP42",
+    "net": "DAC_OUT",
+    "name_in_design": "DAC",
+    "at": [
+     89.89,
+     67.83
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "0-10 V DAC",
+    "nearest_other_label_gap_mm": 11.31,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP43",
+    "net": "AOUT",
+    "name_in_design": "AOUT",
+    "at": [
+     97.16,
+     87.75
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "LASER (isolated)",
+    "nearest_other_label_gap_mm": 5.89,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP44",
+    "net": "GATE_OUT",
+    "name_in_design": "GATE",
+    "at": [
+     89.78,
+     87.75
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "GATE DRIVER",
+    "nearest_other_label_gap_mm": 1.67,
+    "state": "no label with its name"
+   },
+   {
+    "ref": "TP45",
+    "net": "GND_L",
+    "name_in_design": "GNDL",
+    "at": [
+     109.84,
+     92.0
+    ],
+    "own_name_label": null,
+    "own_name_label_gap_mm": null,
+    "nearest_other_label": "LASER (isolated)",
+    "nearest_other_label_gap_mm": 9.74,
+    "state": "no label with its name"
+   }
+  ]
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "board": {
+  "sharp_corners": 4,
+  "per_layer": {
+   "F.Cu": 3,
+   "In2.Cu": 1
+  },
+  "under_60_degrees": 4,
+  "segments_on_top_of_another": 0,
+  "branches_under_89_degrees": 0,
+  "branches_per_layer": {},
+  "corners": [
+   {
+    "layer": "F.Cu",
+    "net": "+5V",
+    "at": [
+     115.7,
+     46.93
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     3.98,
+     2.926
+    ],
+    "width_mm": 0.4
+   },
+   {
+    "layer": "F.Cu",
+    "net": "ST_N",
+    "at": [
+     27.157,
+     78.008
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     0.676,
+     0.337
+    ],
+    "width_mm": 0.25
+   },
+   {
+    "layer": "F.Cu",
+    "net": "ST_N",
+    "at": [
+     27.157,
+     78.008
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     1.12,
+     0.0
+    ],
+    "width_mm": 0.25
+   },
+   {
+    "layer": "In2.Cu",
+    "net": "+24V",
+    "at": [
+     148.6,
+     44.73
+    ],
+    "degrees": 45.0,
+    "legs_mm": [
+     2.822,
+     4.128
+    ],
+    "width_mm": 0.8
+   }
+  ],
+  "overlaps": [],
+  "branches": []
+ }
+}

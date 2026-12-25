@@ -1,0 +1,748 @@
+{
+ "label": "round4",
+ "board_file": "scan-controller.kicad_pcb",
+ "board_sha256": "87efe0deb8c6cca0",
+ "rule_file": "scan-controller.kicad_dru",
+ "rule_file_is_the_boards_own": true,
+ "boards_own_project_file_differs_from_the_sources": false,
+ "design_py_sha256": "982596c98b87e634",
+ "schematic_sha256": {
+  "field.kicad_sch": "f0e0e1b74c6a1bd4",
+  "head.kicad_sch": "ee0ac9b517eeaff0",
+  "laser.kicad_sch": "15b0531733a9f763",
+  "mcu.kicad_sch": "8d3997c3cc8287bc",
+  "permit.kicad_sch": "ee9b52166767fb7c",
+  "power.kicad_sch": "4d08f2ace4682e5d",
+  "scan-controller.kicad_sch": "4e060b4b071659db"
+ },
+ "netlist_components": 227,
+ "netlist_nets": 164,
+ "drc_errors": 0,
+ "drc_errors_by_type": {},
+ "drc_unconnected": 0,
+ "drc_parity": 0,
+ "drc_parity_items": [],
+ "drc_warnings": 22,
+ "drc_warnings_by_type": {
+  "copper_sliver": 2,
+  "silk_edge_clearance": 11,
+  "silk_over_copper": 8,
+  "track_dangling": 1
+ },
+ "drc_kicad_version": "9.0.8",
+ "gerber_nets": 164,
+ "gerber_pins": 685,
+ "gerber_copper_groups": 177,
+ "gerber_vector_shorts": 0,
+ "gerber_vector_opens": 0,
+ "gerber_vector_other_faults": 0,
+ "gerber_vector_other_faults_by_kind": {},
+ "gerber_raster_um_per_pixel": 20.0,
+ "gerber_raster_nets": 164,
+ "gerber_raster_pins": 685,
+ "gerber_raster_shorts": 0,
+ "gerber_raster_opens": 0,
+ "gerber_raster_other_faults": 0,
+ "gerber_raster_other_faults_by_kind": {},
+ "order_filed_passed": "N/A: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+ "order_filed_fail_not_overridden": "N/A: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+ "order_filed_fail_overridden": "N/A: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+ "order_filed_warn": "N/A: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+ "order_filed_pass": "N/A: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+ "order_filed_overrides_used": "N/A: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+ "order_fresh_passed": true,
+ "order_fresh_fail_not_overridden": 0,
+ "order_fresh_fail_not_overridden_list": [],
+ "order_fresh_fail_overridden": 1,
+ "order_fresh_fail_list": [
+  "paste (2)"
+ ],
+ "order_fresh_fail_summaries": {
+  "paste": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (587 apertures of placed parts)."
+ },
+ "order_fresh_warn": 6,
+ "order_fresh_warn_list": [
+  "cpl_landing (0)",
+  "jlc_body_collision (0)",
+  "tht_smd_spacing (19)",
+  "board_edge (0)",
+  "fiducials (1)",
+  "silk_on_pads (39)"
+ ],
+ "order_fresh_pass": 4,
+ "order_fresh_pass_list": [
+  "kicad_drc",
+  "via_in_smd_pad",
+  "bom_lcsc",
+  "solder_mask"
+ ],
+ "order_fresh_overrides_used": [
+  "paste (count 2, at most 2)"
+ ],
+ "order_fresh_refused_with_the_source_folders_own_overrides": [],
+ "order_fresh_rows_that_do_not_land": [],
+ "order_fresh_checks": {
+  "kicad_drc": "pass (0)",
+  "via_in_smd_pad": "pass (0)",
+  "bom_lcsc": "pass (0)",
+  "cpl_landing": "warn (0)",
+  "jlc_body_collision": "warn (0)",
+  "paste": "fail, overridden (2)",
+  "solder_mask": "pass (0)",
+  "tht_smd_spacing": "warn (19)",
+  "board_edge": "warn (0)",
+  "fiducials": "warn (1)",
+  "silk_on_pads": "warn (39)"
+ },
+ "order_fresh_counts": {
+  "kicad_drc": 0,
+  "via_in_smd_pad": 0,
+  "bom_lcsc": 0,
+  "cpl_landing": 0,
+  "jlc_body_collision": 0,
+  "paste": 2,
+  "solder_mask": 0,
+  "tht_smd_spacing": 19,
+  "board_edge": 0,
+  "fiducials": 1,
+  "silk_on_pads": 39
+ },
+ "order_fresh_from": "the source folder's order/jlc/ record, written 2026-12-25T13:02:25Z by export.py (not exported again)",
+ "order_fresh_record_written_utc": "2026-12-25T13:02:25Z",
+ "order_gate_patches": [],
+ "order_gate_own_order_files": "record",
+ "order_gate_overrides_in_the_source_folder": [
+  "paste"
+ ],
+ "order_files_in_the_source_folders_out_jlc": false,
+ "silk_on_pads_assembly_checks": 39,
+ "order_zip_differing_lines": 0,
+ "order_zip_files_compared": 14,
+ "order_zip_files_in_zip": 16,
+ "order_zip_files_the_zip_lacks": [],
+ "order_zip_files_not_plotted_by_the_test": [
+  "scan-controller-NPTH-drl_map.gbr",
+  "scan-controller-PTH-drl_map.gbr"
+ ],
+ "order_zip_files_that_differ": [],
+ "order_zip_sha256": "266708d43e096256",
+ "order_zip_board_sha256": "87efe0deb8c6cca0",
+ "placement_exit": 0,
+ "placement_gate": "passed",
+ "placement_checks": 294,
+ "placement_fail_must": 0,
+ "placement_fail_should": 0,
+ "placement_fail_later": 50,
+ "placement_errors": 0,
+ "placement_skipped": 1,
+ "placement_failing_gate_checks": [],
+ "placement_baseline_exit": 0,
+ "placement_baseline_gate": "passed",
+ "placement_baseline_raised": 0,
+ "placement_baseline_raised_list": [],
+ "iso_overlap_through_board_mm2": 0.0,
+ "iso_smallest_gap_tracks_vias_pours_mm": 2.827,
+ "iso_gaps_tracks_vias_pours_mm": {
+  "FIELD | HEAD": 45.25,
+  "FIELD | LASER": 3.5,
+  "FIELD | LOGIC": 3.5,
+  "HEAD | LASER": 3.5,
+  "HEAD | LOGIC": 2.827,
+  "LASER | LOGIC": 2.827
+ },
+ "iso_gaps_pad_to_pad_mm": {
+  "FIELD | HEAD": [
+   null,
+   null
+  ],
+  "FIELD | LASER": [
+   6.308,
+   [
+    "D41.1",
+    "PS2.4"
+   ]
+  ],
+  "FIELD | LOGIC": [
+   4.3,
+   [
+    "U41.1",
+    "U41.4"
+   ]
+  ],
+  "HEAD | LASER": [
+   5.125,
+   [
+    "C19.2",
+    "U21.5"
+   ]
+  ],
+  "HEAD | LOGIC": [
+   0.94,
+   [
+    "PS1.3",
+    "PS1.2"
+   ]
+  ],
+  "LASER | LOGIC": [
+   0.94,
+   [
+    "PS2.3",
+    "PS2.2"
+   ]
+  ]
+ },
+ "iso_gaps_gerber_copper_mm": {
+  "FIELD | HEAD": 45.25,
+  "FIELD | LASER": 3.5,
+  "FIELD | LOGIC": 3.5,
+  "HEAD | LASER": 3.5,
+  "HEAD | LOGIC": 0.94,
+  "LASER | LOGIC": 0.94
+ },
+ "iso_gaps_gerber_copper_at": {
+  "FIELD | HEAD": "J4.1 (FIN1)",
+  "FIELD | LASER": "J4.1 (FIN1)",
+  "FIELD | LOGIC": "U44.2 (0V_F)",
+  "HEAD | LASER": "C19.1 (+5V_H)",
+  "HEAD | LOGIC": "PS1.3 (GND_H)",
+  "LASER | LOGIC": "PS2.3 (GND_L)"
+ },
+ "iso_chassis_gaps_mm": {
+  "CHASSIS | FIELD": 17.3,
+  "CHASSIS | HEAD": 0.0,
+  "CHASSIS | LASER": 8.7,
+  "CHASSIS | LOGIC": 0.0
+ },
+ "iso_bridging_parts": {
+  "PS1": 0.94,
+  "PS2": 0.94,
+  "U32": 3.0,
+  "U41": 4.3,
+  "U42": 4.3,
+  "U43": 4.3,
+  "U44": 4.3,
+  "U23": 7.25,
+  "U31": 7.25,
+  "U20": 7.53,
+  "U21": 7.53
+ },
+ "iso_bridging_parts_not_fitted": [],
+ "iso_bridging_parts_under_3_5_mm": {
+  "PS1": 0.94,
+  "PS2": 0.94,
+  "U32": 3.0
+ },
+ "iso_chassis_parts": {
+  "R23": 0.8,
+  "R37": 0.8,
+  "C51": 0.9,
+  "C32": 1.8,
+  "J2": 4.161
+ },
+ "iso_copper_in_bands_outside_pads": [
+  "+5V track on In2.Cu, x 47.4 to 52.4: 0.14 mm into the band (LOGIC | HEAD, LASER, FIELD), 0.39 mm2 outside pads, 3.36 mm from the other domain's tracks, vias and pours"
+ ],
+ "iso_copper_in_bands_outside_pads_count": 1,
+ "iso_close_spots_under_3_49_mm": 18,
+ "iso_closest_spot_without_pads": "2.827 mm: GND_H pour on F.Cu to +5V track on In2.Cu (HEAD | LOGIC)",
+ "iso_close_spots_by_other": {
+  "GND_H pour | +5V track": 12,
+  "GND_L pour | +5V track": 4,
+  "H_STATUS track | +5V track": 2
+ },
+ "iso_nets_in_two_domains": 0,
+ "iso_gerber_copper_in_bands_or_two_domains": 10,
+ "copper_spacing_min_mm": 0.15,
+ "copper_ring_min_mm": 0.1489,
+ "copper_hole_to_hole_min_mm": 0.2652,
+ "copper_hole_to_other_net_min_mm": 0.3012,
+ "copper_to_edge_min_mm": 0.65,
+ "copper_share_pct": {
+  "F.Cu": 81.3,
+  "In1.Cu": 89.3,
+  "In2.Cu": 79.5,
+  "B.Cu": 84.9
+ },
+ "buck_sim_ripple_L1_mV": 7.4,
+ "buck_sim_ripple_L1_with_edges_mV": 118.0,
+ "buck_sim_ripple_PS1_mV": 0.8,
+ "buck_sim_ripple_PS2_mV": 1.0,
+ "buck_sim_ripple_VSYS_mV": 1.1,
+ "buck_sim_f_kHz": 419.0,
+ "buck_sim_jitter_pct": 0.02,
+ "buck_sim_short_long_periods": [
+  0,
+  0
+ ],
+ "buck_sim_stable": true,
+ "buck_sim_all_cases_stable": true,
+ "buck_sim_ripple_L1_ideal_mV": 2.7,
+ "buck_sim_copper": {
+  "hiL": {
+   "total_len_mm": 224.367,
+   "r_ohm": 0.459,
+   "l_nH": 98.182
+  },
+  "loL": {
+   "total_len_mm": 224.367,
+   "r_ohm": 0.459,
+   "l_nH": 71.487
+  }
+ },
+ "rail_L1_to_C4_mm": 3.9,
+ "rail_L1_to_C5_mm": 6.1,
+ "rail_L1_to_D3_mm": 8.4,
+ "rail_L1_to_PS1_mm": 113.5,
+ "rail_L1_to_PS2_mm": 64.7,
+ "rail_first_capacitor": "C4 (22uF) at 3.9 mm",
+ "rail_layer_changes_to_C4": 0,
+ "buck_model_topology": "C4 and C5 between L1 and C33: L1 - C4 - C5 - D3, then the ladder to C33 and C18",
+ "buck_model_chain_holds": {
+  "C5": true,
+  "D3": true
+ },
+ "buck_model_ripple_L1_mV": 4.3,
+ "buck_model_ripple_PS2_mV": 1.9,
+ "buck_model_ripple_PS1_mV": 1.9,
+ "buck_model_ripple_VSYS_mV": 1.5,
+ "buck_model_f_kHz": 415.7,
+ "buck_model_jitter_pct": 0.09,
+ "buck_model_segments_mm_outer_inner": {
+  "L1_to_C4": [
+   3.9,
+   0
+  ],
+  "C4_to_C5": [
+   2.3,
+   0
+  ],
+  "C5_to_D3": [
+   2.3,
+   0
+  ],
+  "L1_to_C33": [
+   51.2,
+   11.2
+  ],
+  "C33_to_C18": [
+   43.9,
+   0.0
+  ],
+  "C18_to_C4C5": [
+   8.2,
+   58.4
+  ]
+ },
+ "buck_model_ripple_L1_with_the_reviews_typed_lengths_mV": 4.3,
+ "xtalk_worst_pct_of_limit": 46.7,
+ "xtalk_worst_pair": "ETH_RST onto IN4",
+ "xtalk_pairs": 148,
+ "xtalk_tracks_read": 1718,
+ "xtalk_vias_read": 354,
+ "xtalk_next_worst": [
+  "XY_X onto XY_Y 42.6 %",
+  "XY_Y onto XY_X 42.6 %",
+  "P2_OK onto IN1 40.8 %"
+ ],
+ "xtalk_largest_difference_from_committed_rev_A_pct_of_limit": 3.02,
+ "xtalk_same_pairs_as_committed_rev_A": false,
+ "ring_worst_overshoot_default_drive_V": 0.057,
+ "ring_worst_net_default_drive": "XY_SYNC",
+ "ring_worst_overshoot_strongest_drive_V": 1.132,
+ "ring_worst_net_strongest_drive": "XY_CLK",
+ "ring_any_net_recrosses_threshold": false,
+ "ring_longest_line_mm": 147.6,
+ "ring_lines": {
+  "XY_CLK": {
+   "length_mm": 147.6,
+   "default_V": 0.016,
+   "strongest_V": 1.132
+  },
+  "XY_SYNC": {
+   "length_mm": 143.4,
+   "default_V": 0.057,
+   "strongest_V": 1.112
+  },
+  "XY_X": {
+   "length_mm": 146.2,
+   "default_V": 0.015,
+   "strongest_V": 1.128
+  },
+  "XY_Y": {
+   "length_mm": 146.2,
+   "default_V": 0.016,
+   "strongest_V": 1.129
+  },
+  "XY_Z": {
+   "length_mm": 126.7,
+   "default_V": 0.011,
+   "strongest_V": 1.052
+  },
+  "DAC_SCLK": {
+   "length_mm": 66.9,
+   "default_V": 0.01,
+   "strongest_V": 0.525
+  },
+  "GATE_REQ": {
+   "length_mm": 65.6,
+   "default_V": 0.007,
+   "strongest_V": 0.509
+  },
+  "WD_HB": {
+   "length_mm": 91.4,
+   "default_V": 0.045,
+   "strongest_V": 0.79
+  }
+ },
+ "barrier_values": 326,
+ "barrier_copper_in_bands_not_pads": 0,
+ "barrier_copper_in_bands_not_pads_list": [],
+ "barrier_nets_in_two_domains": 0,
+ "rs422_largest_skew_ps": 84.2,
+ "rs422_longest_leg_mm": 35.26,
+ "rs422_gives_committed_rev_A_skews": false,
+ "thermal_hottest_typ_25C": 56.8,
+ "thermal_hottest_typ_44C": 75.0,
+ "thermal_case_names": [
+  "1590D_shelf / typical / 25C",
+  "1590D_shelf / typical / 44C"
+ ],
+ "thermal_hottest_any_case_C": 90.1,
+ "thermal_hottest_case": "1590D_shelf / max / 44C",
+ "thermal_cases": 30,
+ "thermal_smallest_part_margin_K": -5.1,
+ "thermal_smallest_margin_part": "PS2 in 1590D_shelf / max / 44C",
+ "thermal_largest_difference_from_committed_rev_A_C": 0.62,
+ "thermal_cases_C": {
+  "1590D_panel / typical / 25C": 52.723,
+  "1590D_panel / typical / 35C": 62.326,
+  "1590D_panel / typical / 44C": 70.963,
+  "1590D_panel / max / 25C": 65.98,
+  "1590D_panel / max / 35C": 75.414,
+  "1590D_panel / max / 44C": 83.897,
+  "1590D_shelf / typical / 25C": 56.832,
+  "1590D_shelf / typical / 35C": 66.391,
+  "1590D_shelf / typical / 44C": 74.988,
+  "1590D_shelf / max / 25C": 72.285,
+  "1590D_shelf / max / 35C": 81.656,
+  "1590D_shelf / max / 44C": 90.08,
+  "1590D_painted_shelf / typical / 25C": 53.597,
+  "1590D_painted_shelf / typical / 35C": 62.991,
+  "1590D_painted_shelf / typical / 44C": 71.449,
+  "1590D_painted_shelf / max / 25C": 67.421,
+  "1590D_painted_shelf / max / 35C": 76.529,
+  "1590D_painted_shelf / max / 44C": 84.727,
+  "plastic_din / typical / 25C": 45.885,
+  "plastic_din / typical / 35C": 55.119,
+  "plastic_din / typical / 44C": 63.452,
+  "plastic_din / max / 25C": 56.171,
+  "plastic_din / max / 35C": 65.069,
+  "plastic_din / max / 44C": 73.108,
+  "open_panel / typical / 25C": 41.487,
+  "open_panel / typical / 35C": 50.971,
+  "open_panel / typical / 44C": 59.517,
+  "open_panel / max / 25C": 48.935,
+  "open_panel / max / 35C": 58.217,
+  "open_panel / max / 44C": 66.586
+ },
+ "thermal_placement_source": "design/board_spec.json (from the routed board)",
+ "thermal_copper_source": "routed board (scan-controller.kicad_pcb), copper rasterized at 0.5 mm by thermal/out/copper_raster.npz; matched: same file (sha256)",
+ "thermal_power_W": {
+  "typical": 2.230759130966074,
+  "max": 3.995457999541395,
+  "max_noeth": 3.144751218898749
+ },
+ "via_count": 354,
+ "via_holes_in_U1_thermal_pad": 4,
+ "via_holes_in_or_touching_pad": 0,
+ "via_holes_under_0_10_mm": 0,
+ "via_holes_under_0_15_mm": 0,
+ "via_holes_under_0_20_mm": 0,
+ "via_hole_closest_mm": 0.232,
+ "via_hole_closest_pad": "U53.2",
+ "via_holes_under_paste": 4,
+ "via_holes_under_paste_by_part": {
+  "U1": 4
+ },
+ "via_beside_other_net_pad_0_20": 31,
+ "via_beside_other_net_pad_0_30": 43,
+ "via_beside_other_net_pad_by_distance": {
+  "0.15-0.20": 30,
+  "0.20-0.25": 9,
+  "0.25-0.30": 4
+ },
+ "via_other_net_via_pairs_0_30": 12,
+ "via_between_pads": 11,
+ "via_between_pads_near_other_pad": 1,
+ "via_between_pads_near_other_pad_parts": [
+  "C12"
+ ],
+ "sharp_corners": 72,
+ "sharp_corners_per_layer": {
+  "B.Cu": 13,
+  "F.Cu": 3,
+  "In2.Cu": 56
+ },
+ "segments_on_top_of_another": 14,
+ "sharp_branches": 1,
+ "jlc_rows_under_limit": 0,
+ "jlc_rows_under_limit_list": [],
+ "jlc_rows_under_recommended": 1,
+ "jlc_rows_under_recommended_list": [
+  "pth_annular_ring"
+ ],
+ "jlc_rows_measured": 17,
+ "jlc_smallest_mm": {
+  "track_width": 0.2,
+  "track_spacing": 0.1516,
+  "pad_to_track": 0.1516,
+  "mask_opening_to_track": 0.1516,
+  "smd_pad_to_pad": 0.15,
+  "via_hole_to_hole": 0.2652,
+  "pad_hole_to_hole": 0.55,
+  "via_hole_to_track": 0.3016,
+  "pth_to_track": 0.4518,
+  "npth_to_track": null,
+  "inner_via_hole_to_copper": 0.3016,
+  "inner_pth_hole_to_copper": 0.4518,
+  "pth_annular_ring": 0.15,
+  "via_diameter_minus_hole": 0.3,
+  "via_hole": 0.3,
+  "copper_to_edge": 0.65,
+  "mask_bridge": 0.15
+ },
+ "jlc_rule_hits_copper_drill": 0,
+ "jlc_rule_hits_copper_drill_by_rule": {},
+ "jlc_rule_hits_silkscreen_capped_at_199": {
+  "silk_edge_clearance": 15,
+  "text_height": 23
+ },
+ "jlc_vias_within_0_35_of_pad_opening": 284,
+ "track_angle_kicad_hits": 164,
+ "refill_changed": 0,
+ "refill_zone_layers": 16,
+ "refill_area_before_mm2": 52048.1406,
+ "refill_area_after_mm2": 52048.1406,
+ "refill_largest_area_change_mm2": 0.0,
+ "refill_pours_whose_area_changes": 0,
+ "refill_total_area_change_mm2": 0.0,
+ "mh_track_min_mm": 0.596,
+ "mh_track_min_at": "MH4 In2.Cu XY_Y",
+ "mh_via_min_mm": 1.955,
+ "mh_via_min_at": "MH2 B.Cu GND_H",
+ "mh_pour_min_mm": 0.5,
+ "mh_pour_min_at": "MH1 In1.Cu GND",
+ "mh_pad_min_mm": 1.332,
+ "mh_pad_min_at": "MH2 F.Cu GND_H",
+ "mh_tracks_vias_under_0_5_mm": 0,
+ "mh_pour_layers_under_0_5_mm": 0,
+ "mh_per_hole": {
+  "MH1": {
+   "track": "none within 3 mm",
+   "via": "none within 3 mm",
+   "pour": "0.500 (In1.Cu, GND)"
+  },
+  "MH2": {
+   "track": "2.080 (F.Cu, GND_H)",
+   "via": "1.955 (B.Cu, GND_H)",
+   "pour": "0.500 (In1.Cu, GND_H)"
+  },
+  "MH3": {
+   "track": "2.311 (F.Cu, GND)",
+   "via": "2.515 (B.Cu, GND)",
+   "pour": "0.500 (In1.Cu, GND)"
+  },
+  "MH4": {
+   "track": "0.596 (In2.Cu, XY_Y)",
+   "via": "2.673 (B.Cu, AUX1_RAW)",
+   "pour": "0.500 (In1.Cu, GND)"
+  }
+ },
+ "mh_pour_per_hole_per_layer": {
+  "MH1": {
+   "F.Cu": 1.0,
+   "In1.Cu": 0.5,
+   "In2.Cu": 0.5,
+   "B.Cu": 1.0
+  },
+  "MH2": {
+   "F.Cu": 1.0,
+   "In1.Cu": 0.5,
+   "In2.Cu": 0.5,
+   "B.Cu": 1.0
+  },
+  "MH3": {
+   "F.Cu": 1.0,
+   "In1.Cu": 0.5,
+   "In2.Cu": 0.5,
+   "B.Cu": 1.0
+  },
+  "MH4": {
+   "F.Cu": 1.0,
+   "In1.Cu": 0.5,
+   "In2.Cu": 0.5,
+   "B.Cu": 1.0
+  }
+ },
+ "mh_track_per_hole_per_layer": {
+  "MH1": {
+   "F.Cu": null,
+   "In1.Cu": null,
+   "In2.Cu": null,
+   "B.Cu": null
+  },
+  "MH2": {
+   "F.Cu": 2.08,
+   "In1.Cu": null,
+   "In2.Cu": null,
+   "B.Cu": null
+  },
+  "MH3": {
+   "F.Cu": 2.311,
+   "In1.Cu": null,
+   "In2.Cu": null,
+   "B.Cu": null
+  },
+  "MH4": {
+   "F.Cu": 1.1,
+   "In1.Cu": null,
+   "In2.Cu": 0.596,
+   "B.Cu": 2.873
+  }
+ },
+ "mh_nets": {
+  "MH1": "no net",
+  "MH2": "CHASSIS",
+  "MH3": "CHASSIS_E",
+  "MH4": "no net"
+ },
+ "mh_under_7_mm_washer": 0,
+ "mh_under_hardware": {},
+ "mh_review_script_smallest_gap_mm": 0.5,
+ "silk_texts": 297,
+ "silk_texts_by_kind": {
+  "reference": 227,
+  "board text": 70
+ },
+ "silk_strokes": 839,
+ "silk_texts_under_1_0_mm": 23,
+ "silk_texts_under_0_15_mm_stroke": 0,
+ "silk_smallest_height_mm": 0.7,
+ "silk_smallest_stroke_mm": 0.15,
+ "silk_sizes": {
+  "0.7 mm high, 0.15 mm stroke": 4,
+  "0.8 mm high, 0.15 mm stroke": 19,
+  "1 mm high, 0.15 mm stroke": 266,
+  "1.1 mm high, 0.22 mm stroke": 4,
+  "1.2 mm high, 0.24 mm stroke": 1,
+  "1.3 mm high, 0.26 mm stroke": 2,
+  "1.5 mm high, 0.3 mm stroke": 1
+ },
+ "silk_texts_box_overlaps_text": 95,
+ "silk_texts_strokes_touch_text": 0,
+ "silk_ref_texts_box_overlaps_ref_text": 37,
+ "silk_ref_texts_strokes_touch_ref_text": 0,
+ "silk_texts_cross_drawing": 0,
+ "silk_text_drawing_pairs": 0,
+ "silk_texts_clipped_by_mask_opening": 0,
+ "silk_texts_over_15_pct_clipped": 0,
+ "silk_texts_over_half_clipped": 0,
+ "silk_texts_within_0_15_of_opening": 0,
+ "silk_strokes_clipped_by_mask_opening": 8,
+ "silk_strokes_within_0_15_of_opening": 43,
+ "silk_items_clipped_total": 8,
+ "silk_area_clipped_mm2": 2.466,
+ "silk_overlap_kicad_hits": 27,
+ "silk_overlap_kicad_by_kind": {
+  "outline or other shape against outline or other shape": 27
+ },
+ "silk_ref_texts_touching_kicad": 0,
+ "silk_text_height_kicad_hits": 23,
+ "silk_text_stroke_kicad_hits": 0,
+ "silk_ref_texts_overlapping_test_repair": 37,
+ "silk_ref_texts_15_to_50_pct_removed_test_repair": 0,
+ "silk_ref_texts_over_half_removed_test_repair": 0,
+ "silk_ref_texts_under_another_body_test_repair": 7,
+ "silk_labels": 70,
+ "silk_test_points": 24,
+ "silk_test_points_with_printed_name": 22,
+ "silk_test_points_own_name_beside": 24,
+ "silk_test_points_measured": 24,
+ "silk_test_points_by_state": {
+  "named": 24
+ },
+ "silk_test_points_other_label_beside": 1,
+ "silk_test_points_other_label_beside_list": [
+  "TP43 AOUT: \"2\" at 0.68 mm (its own name at 0.69 mm)"
+ ],
+ "silk_test_points_name_farther_than_2_mm": [],
+ "silk_test_points_label_nearer_to_another": [],
+ "silk_test_points_no_label_with_name": [],
+ "silk_clipped_kicad_hits": 8,
+ "silk_clipped_kicad_list_is_capped_at_199": false,
+ "silk_clipped_kicad_by_kind": {
+  "reference texts": 0,
+  "other texts": 0,
+  "outline strokes": 8
+ },
+ "silk_clipped_same_items_as_kicad": true,
+ "silk_clipped_only_in_kicads_list": [],
+ "silk_clipped_only_in_this_check": [],
+ "courtyard_overlaps": 0,
+ "courtyard_missing": 0,
+ "courtyard_overlap_list": [],
+ "caps_fitted": 61,
+ "caps_under_2x_rating": 0,
+ "caps_under_2x_rating_list": [],
+ "caps_no_rating_found": 0,
+ "caps_no_rating_found_list": [],
+ "caps_lowest_rating_over_voltage": {
+  "ref": "C6",
+  "nets": [
+   "BUCK_BST",
+   "BUCK_SW"
+  ],
+  "rated_V": 50.0,
+  "at_most_V": 24.0,
+  "rated_over_voltage": 2.08
+ },
+ "caps_not_covered_by_stock_table": 0,
+ "caps_not_covered_by_stock_table_list": [],
+ "cpl_filed_two_pad_parts_checked": "N/A: the source folder files no out/jlc/ placement file",
+ "cpl_filed_two_pad_parts_off_paste": "N/A: the source folder files no out/jlc/ placement file",
+ "cpl_fresh_two_pad_parts_checked": 138,
+ "cpl_fresh_two_pad_parts_off_paste": 0,
+ "cpl_fresh_two_pad_parts_off_paste_list": [],
+ "cpl_fresh_largest_offset_mm": 0.0005,
+ "cpl_fresh_no_paste_within_6_mm": [
+  "A1",
+  "PS1",
+  "PS2"
+ ],
+ "not_run": {},
+ "not_applicable": {
+  "order_gate: order_filed_passed": "the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)",
+  "order_gate: cpl_filed_two_pad_parts_checked": "the source folder files no out/jlc/ placement file"
+ },
+ "seconds_all_steps": 300,
+ "seconds_per_step": {
+  "prep": 2.4,
+  "thermal": 219.5,
+  "si": 31.3,
+  "order_gate": 1.1,
+  "raster_netlist": 6.6,
+  "drc": 4.0,
+  "gerber_netlist": 1.3,
+  "buck_sim": 267.1,
+  "placement_gate": 7.1,
+  "isolation": 11.1,
+  "vias": 2.4,
+  "buck_rail": 11.1,
+  "refill": 1.8,
+  "jlc": 10.1,
+  "mounting_holes": 1.6,
+  "courtyards": 0.5,
+  "cap_ratings": 0.0,
+  "silk": 9.6
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "board": "scan-controller.kicad_pcb",
+ "board_sha256": "87efe0deb8c6cca005120341f1153c22b18ea99ce5d3ad2bf66d50b0d3216c13",
+ "rule_file": "scan-controller.kicad_dru",
+ "rule_file_sha256": "3e29271b45685926a0e5b90ebe3b0035d1364b6fa5229d489efe8ae9a5798e29",
+ "rule_file_is_the_boards_own": true,
+ "project_file_sha256": "8826c3f0a34d450b4fb1618a1134a750321cf2f0ffd7bad4227528febb754252",
+ "boards_own_project_file_differs_from_the_sources": false,
+ "schematic_sha256": {
+  "field.kicad_sch": "f0e0e1b74c6a1bd4",
+  "head.kicad_sch": "ee0ac9b517eeaff0",
+  "laser.kicad_sch": "15b0531733a9f763",
+  "mcu.kicad_sch": "8d3997c3cc8287bc",
+  "permit.kicad_sch": "ee9b52166767fb7c",
+  "power.kicad_sch": "4d08f2ace4682e5d",
+  "scan-controller.kicad_sch": "4e060b4b071659db"
+ },
+ "design_py_sha256": "982596c98b87e634dd26be4c237b2681a616712d734e4d5f6b6584776cba3fbc",
+ "netlist_components": 227,
+ "netlist_nets": 164
+}

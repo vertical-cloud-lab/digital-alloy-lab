@@ -1,0 +1,2760 @@
+{
+ "reference_texts": 226,
+ "hard_to_read": [
+  {
+   "ref": "Q2",
+   "text_at": [
+    82.36,
+    76.55
+   ],
+   "share_removed_near_pads": 0.47,
+   "pads": [
+    "C50.1",
+    "C50.2"
+   ],
+   "overlaps_text_of": [
+    "C50"
+   ],
+   "under_body_of": [
+    [
+     "C50",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ref": "JP2",
+   "text_at": [
+    92.53,
+    27.25
+   ],
+   "share_removed_near_pads": 0.33,
+   "pads": [
+    "C62.2"
+   ],
+   "overlaps_text_of": [
+    "U53"
+   ],
+   "under_body_of": [
+    [
+     "C62",
+     0.48
+    ]
+   ]
+  },
+  {
+   "ref": "Q1",
+   "text_at": [
+    93.53,
+    71.24
+   ],
+   "share_removed_near_pads": 0.27,
+   "pads": [
+    "C43.1",
+    "C43.2"
+   ],
+   "overlaps_text_of": [
+    "C43"
+   ],
+   "under_body_of": [
+    [
+     "C43",
+     0.44
+    ]
+   ]
+  },
+  {
+   "ref": "C67",
+   "text_at": [
+    87.4,
+    32.82
+   ],
+   "share_removed_near_pads": 0.26,
+   "pads": [
+    "R61.1"
+   ],
+   "overlaps_text_of": [
+    "R61"
+   ],
+   "under_body_of": [
+    [
+     "R61",
+     0.4
+    ]
+   ]
+  },
+  {
+   "ref": "R34",
+   "text_at": [
+    86.96,
+    74.05
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "C49.1",
+    "C49.2"
+   ],
+   "overlaps_text_of": [
+    "U27"
+   ],
+   "under_body_of": [
+    [
+     "C49",
+     0.45
+    ]
+   ]
+  },
+  {
+   "ref": "R61",
+   "text_at": [
+    86.47,
+    31.5
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "U52.5",
+    "U52.6",
+    "U52.7",
+    "U52.8"
+   ],
+   "overlaps_text_of": [
+    "C67"
+   ],
+   "under_body_of": [
+    [
+     "U52",
+     0.32
+    ]
+   ]
+  },
+  {
+   "ref": "R27",
+   "text_at": [
+    98.95,
+    67.86
+   ],
+   "share_removed_near_pads": 0.24,
+   "pads": [
+    "R28.1"
+   ],
+   "overlaps_text_of": [
+    "R28",
+    "U26"
+   ],
+   "under_body_of": [
+    [
+     "R28",
+     0.33
+    ]
+   ]
+  },
+  {
+   "ref": "MH3",
+   "text_at": [
+    161.0,
+    88.85
+   ],
+   "share_removed_near_pads": 0.23,
+   "pads": [
+    "R37.2"
+   ],
+   "overlaps_text_of": [
+    "R37"
+   ],
+   "under_body_of": [
+    [
+     "R37",
+     0.35
+    ]
+   ]
+  },
+  {
+   "ref": "U27",
+   "text_at": [
+    87.0,
+    75.6
+   ],
+   "share_removed_near_pads": 0.21,
+   "pads": [
+    "C49.1",
+    "R34.1"
+   ],
+   "overlaps_text_of": [
+    "R34"
+   ],
+   "under_body_of": [
+    [
+     "C49",
+     0.21
+    ]
+   ]
+  },
+  {
+   "ref": "SW2",
+   "text_at": [
+    60.0,
+    31.25
+   ],
+   "share_removed_near_pads": 0.18,
+   "pads": [
+    "C64.2"
+   ],
+   "overlaps_text_of": [
+    "R63",
+    "C64"
+   ],
+   "under_body_of": [
+    [
+     "C64",
+     0.25
+    ]
+   ]
+  },
+  {
+   "ref": "C50",
+   "text_at": [
+    82.61,
+    77.48
+   ],
+   "share_removed_near_pads": 0.17,
+   "pads": [
+    "Q2.1"
+   ],
+   "overlaps_text_of": [
+    "Q2"
+   ],
+   "under_body_of": [
+    [
+     "Q2",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ref": "R31",
+   "text_at": [
+    98.7,
+    58.27
+   ],
+   "share_removed_near_pads": 0.17,
+   "pads": [
+    "C47.1"
+   ],
+   "overlaps_text_of": [
+    "C47"
+   ],
+   "under_body_of": [
+    [
+     "C47",
+     0.25
+    ]
+   ]
+  },
+  {
+   "ref": "TP2",
+   "text_at": [
+    23.6,
+    25.65
+   ],
+   "share_removed_near_pads": 0.17,
+   "pads": [
+    "C4.1"
+   ],
+   "overlaps_text_of": [
+    "C4"
+   ],
+   "under_body_of": [
+    [
+     "C4",
+     0.38
+    ]
+   ]
+  },
+  {
+   "ref": "U25",
+   "text_at": [
+    84.0,
+    61.6
+   ],
+   "share_removed_near_pads": 0.17,
+   "pads": [
+    "C40.2",
+    "C42.1"
+   ],
+   "overlaps_text_of": [
+    "C42"
+   ],
+   "under_body_of": [
+    [
+     "C42",
+     0.21
+    ]
+   ]
+  },
+  {
+   "ref": "R69",
+   "text_at": [
+    95.71,
+    34.55
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "C63.2"
+   ],
+   "overlaps_text_of": [
+    "U57"
+   ],
+   "under_body_of": [
+    [
+     "C63",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "U26",
+   "text_at": [
+    100.0,
+    69.6
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "R28.1",
+    "R28.2"
+   ],
+   "overlaps_text_of": [
+    "R27"
+   ],
+   "under_body_of": [
+    [
+     "R28",
+     0.34
+    ]
+   ]
+  },
+  {
+   "ref": "C4",
+   "text_at": [
+    22.6,
+    26.15
+   ],
+   "share_removed_near_pads": 0.14,
+   "pads": [
+    "TP2.1"
+   ],
+   "overlaps_text_of": [
+    "TP2"
+   ],
+   "under_body_of": [
+    [
+     "TP2",
+     0.41
+    ]
+   ]
+  },
+  {
+   "ref": "TP41",
+   "text_at": [
+    78.87,
+    59.87
+   ],
+   "share_removed_near_pads": 0.13,
+   "pads": [
+    "R32.1"
+   ],
+   "overlaps_text_of": [
+    "R32"
+   ],
+   "under_body_of": [
+    [
+     "R32",
+     0.22
+    ]
+   ]
+  },
+  {
+   "ref": "C42",
+   "text_at": [
+    82.31,
+    62.23
+   ],
+   "share_removed_near_pads": 0.12,
+   "pads": [
+    "U25.1"
+   ],
+   "overlaps_text_of": [
+    "U25"
+   ],
+   "under_body_of": [
+    [
+     "U25",
+     0.3
+    ]
+   ]
+  },
+  {
+   "ref": "C43",
+   "text_at": [
+    93.71,
+    71.81
+   ],
+   "share_removed_near_pads": 0.08,
+   "pads": [
+    "Q1.1"
+   ],
+   "overlaps_text_of": [
+    "Q1"
+   ],
+   "under_body_of": [
+    [
+     "Q1",
+     0.44
+    ]
+   ]
+  },
+  {
+   "ref": "C64",
+   "text_at": [
+    61.75,
+    32.05
+   ],
+   "share_removed_near_pads": 0.02,
+   "pads": [
+    "SW2.1"
+   ],
+   "overlaps_text_of": [
+    "SW2"
+   ],
+   "under_body_of": [
+    [
+     "SW2",
+     0.43
+    ]
+   ]
+  },
+  {
+   "ref": "U53",
+   "text_at": [
+    92.0,
+    29.05
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "JP2"
+   ],
+   "under_body_of": [
+    [
+     "JP2",
+     0.25
+    ]
+   ]
+  },
+  {
+   "ref": "D8",
+   "text_at": [
+    103.05,
+    55.99
+   ],
+   "share_removed_near_pads": 0.44,
+   "pads": [
+    "U20.7"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U20",
+     0.55
+    ]
+   ]
+  },
+  {
+   "ref": "J4",
+   "text_at": [
+    128.5,
+    89.0
+   ],
+   "share_removed_near_pads": 0.44,
+   "pads": [
+    "R43.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R43",
+     0.56
+    ]
+   ]
+  },
+  {
+   "ref": "D3",
+   "text_at": [
+    162.79,
+    44.19
+   ],
+   "share_removed_near_pads": 0.43,
+   "pads": [
+    "C10.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C10",
+     0.7
+    ]
+   ]
+  },
+  {
+   "ref": "R19",
+   "text_at": [
+    67.42,
+    60.75
+   ],
+   "share_removed_near_pads": 0.41,
+   "pads": [
+    "U30.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U30",
+     0.52
+    ]
+   ]
+  },
+  {
+   "ref": "C65",
+   "text_at": [
+    67.89,
+    26.37
+   ],
+   "share_removed_near_pads": 0.4,
+   "pads": [
+    "C52.1",
+    "C52.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C52",
+     0.61
+    ]
+   ]
+  },
+  {
+   "ref": "D9",
+   "text_at": [
+    91.46,
+    77.62
+   ],
+   "share_removed_near_pads": 0.37,
+   "pads": [
+    "R36.1",
+    "R36.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R36",
+     0.65
+    ]
+   ]
+  },
+  {
+   "ref": "R51",
+   "text_at": [
+    134.64,
+    27.01
+   ],
+   "share_removed_near_pads": 0.33,
+   "pads": [
+    "A1.28",
+    "A1.29"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "A1",
+     0.56
+    ]
+   ]
+  },
+  {
+   "ref": "R52",
+   "text_at": [
+    139.72,
+    27.01
+   ],
+   "share_removed_near_pads": 0.33,
+   "pads": [
+    "A1.30",
+    "A1.31"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "A1",
+     0.56
+    ]
+   ]
+  },
+  {
+   "ref": "R6",
+   "text_at": [
+    153.22,
+    29.59
+   ],
+   "share_removed_near_pads": 0.3,
+   "pads": [
+    "R53.1",
+    "R53.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R53",
+     0.55
+    ]
+   ]
+  },
+  {
+   "ref": "JP1",
+   "text_at": [
+    160.79,
+    27.12
+   ],
+   "share_removed_near_pads": 0.29,
+   "pads": [
+    "A1.39"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "A1",
+     0.47
+    ]
+   ]
+  },
+  {
+   "ref": "R29",
+   "text_at": [
+    105.97,
+    73.21
+   ],
+   "share_removed_near_pads": 0.29,
+   "pads": [
+    "C45.1",
+    "C45.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C45",
+     0.45
+    ]
+   ]
+  },
+  {
+   "ref": "R53",
+   "text_at": [
+    151.08,
+    29.19
+   ],
+   "share_removed_near_pads": 0.29,
+   "pads": [
+    "C3.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C3",
+     0.41
+    ]
+   ]
+  },
+  {
+   "ref": "C45",
+   "text_at": [
+    105.97,
+    70.94
+   ],
+   "share_removed_near_pads": 0.27,
+   "pads": [
+    "C46.1",
+    "C46.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C46",
+     0.47
+    ]
+   ]
+  },
+  {
+   "ref": "C51",
+   "text_at": [
+    160.1,
+    96.67
+   ],
+   "share_removed_near_pads": 0.26,
+   "pads": [
+    "MH3.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "MH3",
+     0.37
+    ]
+   ]
+  },
+  {
+   "ref": "C54",
+   "text_at": [
+    89.89,
+    13.37
+   ],
+   "share_removed_near_pads": 0.26,
+   "pads": [
+    "TP18.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "TP18",
+     0.61
+    ]
+   ]
+  },
+  {
+   "ref": "R67",
+   "text_at": [
+    69.61,
+    33.87
+   ],
+   "share_removed_near_pads": 0.26,
+   "pads": [
+    "D60.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D60",
+     0.38
+    ]
+   ]
+  },
+  {
+   "ref": "C27",
+   "text_at": [
+    54.87,
+    68.2
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "U34.2",
+    "U34.3"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U34",
+     0.46
+    ]
+   ]
+  },
+  {
+   "ref": "C28",
+   "text_at": [
+    47.87,
+    68.2
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "U35.2",
+    "U35.3"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U35",
+     0.46
+    ]
+   ]
+  },
+  {
+   "ref": "C29",
+   "text_at": [
+    40.87,
+    68.2
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "U36.2",
+    "U36.3"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U36",
+     0.46
+    ]
+   ]
+  },
+  {
+   "ref": "C30",
+   "text_at": [
+    33.87,
+    68.2
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "U37.2",
+    "U37.3"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U37",
+     0.46
+    ]
+   ]
+  },
+  {
+   "ref": "J7",
+   "text_at": [
+    83.36,
+    16.57
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "R16.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R16",
+     0.42
+    ]
+   ]
+  },
+  {
+   "ref": "R9",
+   "text_at": [
+    134.64,
+    3.93
+   ],
+   "share_removed_near_pads": 0.25,
+   "pads": [
+    "A1.12",
+    "A1.13"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "A1",
+     0.51
+    ]
+   ]
+  },
+  {
+   "ref": "R4",
+   "text_at": [
+    149.42,
+    44.38
+   ],
+   "share_removed_near_pads": 0.24,
+   "pads": [
+    "R3.1",
+    "R3.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R3",
+     0.47
+    ]
+   ]
+  },
+  {
+   "ref": "R7",
+   "text_at": [
+    23.35,
+    23.23
+   ],
+   "share_removed_near_pads": 0.24,
+   "pads": [
+    "C4.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C4",
+     0.59
+    ]
+   ]
+  },
+  {
+   "ref": "U55",
+   "text_at": [
+    70.0,
+    36.1
+   ],
+   "share_removed_near_pads": 0.24,
+   "pads": [
+    "R67.1",
+    "R67.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R67",
+     0.45
+    ]
+   ]
+  },
+  {
+   "ref": "C20",
+   "text_at": [
+    55.6,
+    63.1
+   ],
+   "share_removed_near_pads": 0.23,
+   "pads": [
+    "R18.1",
+    "R18.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R18",
+     0.45
+    ]
+   ]
+  },
+  {
+   "ref": "R24",
+   "text_at": [
+    104.37,
+    58.25
+   ],
+   "share_removed_near_pads": 0.23,
+   "pads": [
+    "D8.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D8",
+     0.31
+    ]
+   ]
+  },
+  {
+   "ref": "D51",
+   "text_at": [
+    123.52,
+    54.15
+   ],
+   "share_removed_near_pads": 0.22,
+   "pads": [
+    "U42.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U42",
+     0.53
+    ]
+   ]
+  },
+  {
+   "ref": "D52",
+   "text_at": [
+    132.52,
+    54.15
+   ],
+   "share_removed_near_pads": 0.22,
+   "pads": [
+    "U43.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U43",
+     0.38
+    ]
+   ]
+  },
+  {
+   "ref": "R26",
+   "text_at": [
+    93.03,
+    77.64
+   ],
+   "share_removed_near_pads": 0.21,
+   "pads": [
+    "D9.2",
+    "R36.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R36",
+     0.24
+    ]
+   ]
+  },
+  {
+   "ref": "U24",
+   "text_at": [
+    92.0,
+    61.55
+   ],
+   "share_removed_near_pads": 0.18,
+   "pads": [
+    "C39.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C39",
+     0.28
+    ]
+   ]
+  },
+  {
+   "ref": "C61",
+   "text_at": [
+    86.0,
+    35.25
+   ],
+   "share_removed_near_pads": 0.17,
+   "pads": [
+    "C67.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C67",
+     0.24
+    ]
+   ]
+  },
+  {
+   "ref": "MH2",
+   "text_at": [
+    5.0,
+    88.85
+   ],
+   "share_removed_near_pads": 0.17,
+   "pads": [
+    "C32.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C32",
+     0.28
+    ]
+   ]
+  },
+  {
+   "ref": "C15",
+   "text_at": [
+    65.35,
+    14.32
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "U10.4"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U10",
+     0.48
+    ]
+   ]
+  },
+  {
+   "ref": "C52",
+   "text_at": [
+    68.15,
+    24.32
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "U12.5"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U12",
+     0.27
+    ]
+   ]
+  },
+  {
+   "ref": "C63",
+   "text_at": [
+    94.15,
+    32.32
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "U53.5"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U53",
+     0.27
+    ]
+   ]
+  },
+  {
+   "ref": "D21",
+   "text_at": [
+    45.82,
+    82.74
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "D22.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D22",
+     0.59
+    ]
+   ]
+  },
+  {
+   "ref": "D22",
+   "text_at": [
+    41.8,
+    82.74
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "D23.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D23",
+     0.59
+    ]
+   ]
+  },
+  {
+   "ref": "D23",
+   "text_at": [
+    37.78,
+    82.74
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "D24.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D24",
+     0.59
+    ]
+   ]
+  },
+  {
+   "ref": "D24",
+   "text_at": [
+    33.75,
+    82.74
+   ],
+   "share_removed_near_pads": 0.16,
+   "pads": [
+    "D25.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D25",
+     0.59
+    ]
+   ]
+  },
+  {
+   "ref": "R1",
+   "text_at": [
+    153.22,
+    42.15
+   ],
+   "share_removed_near_pads": 0.15,
+   "pads": [
+    "R2.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R2",
+     0.24
+    ]
+   ]
+  },
+  {
+   "ref": "R2",
+   "text_at": [
+    151.65,
+    42.83
+   ],
+   "share_removed_near_pads": 0.15,
+   "pads": [
+    "R4.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R4",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "R3",
+   "text_at": [
+    147.17,
+    43.9
+   ],
+   "share_removed_near_pads": 0.15,
+   "pads": [
+    "R5.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R5",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "R68",
+   "text_at": [
+    70.29,
+    42.45
+   ],
+   "share_removed_near_pads": 0.15,
+   "pads": [
+    "D61.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D61",
+     0.22
+    ]
+   ]
+  },
+  {
+   "ref": "C6",
+   "text_at": [
+    155.4,
+    31.18
+   ],
+   "share_removed_near_pads": 0.14,
+   "pads": [
+    "R6.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R6",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "D41",
+   "text_at": [
+    118.98,
+    54.47
+   ],
+   "share_removed_near_pads": 0.14,
+   "pads": [
+    "U41.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U41",
+     0.48
+    ]
+   ]
+  },
+  {
+   "ref": "TP19",
+   "text_at": [
+    103.89,
+    36.8
+   ],
+   "share_removed_near_pads": 0.14,
+   "pads": [
+    "TP20.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "TP20",
+     0.44
+    ]
+   ]
+  },
+  {
+   "ref": "C36",
+   "text_at": [
+    102.8,
+    63.18
+   ],
+   "share_removed_near_pads": 0.13,
+   "pads": [
+    "C35.1",
+    "C35.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C35",
+     0.28
+    ]
+   ]
+  },
+  {
+   "ref": "C49",
+   "text_at": [
+    84.18,
+    73.8
+   ],
+   "share_removed_near_pads": 0.13,
+   "pads": [
+    "TP40.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "TP40",
+     0.44
+    ]
+   ]
+  },
+  {
+   "ref": "C5",
+   "text_at": [
+    28.7,
+    28.55
+   ],
+   "share_removed_near_pads": 0.13,
+   "pads": [
+    "C12.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C12",
+     0.21
+    ]
+   ]
+  },
+  {
+   "ref": "U10",
+   "text_at": [
+    66.0,
+    11.05
+   ],
+   "share_removed_near_pads": 0.13,
+   "pads": [
+    "C16.1",
+    "TP11.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "TP11",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "U12",
+   "text_at": [
+    66.0,
+    21.05
+   ],
+   "share_removed_near_pads": 0.13,
+   "pads": [
+    "C53.1",
+    "TP14.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "TP14",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "C31",
+   "text_at": [
+    29.65,
+    75.8
+   ],
+   "share_removed_near_pads": 0.12,
+   "pads": [
+    "U38.8"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U38",
+     0.25
+    ]
+   ]
+  },
+  {
+   "ref": "D5",
+   "text_at": [
+    102.14,
+    40.95
+   ],
+   "share_removed_near_pads": 0.12,
+   "pads": [
+    "R12.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "R12",
+     0.29
+    ]
+   ]
+  },
+  {
+   "ref": "R15",
+   "text_at": [
+    97.89,
+    40.27
+   ],
+   "share_removed_near_pads": 0.12,
+   "pads": [
+    "U57.4"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U57",
+     0.28
+    ]
+   ]
+  },
+  {
+   "ref": "C69",
+   "text_at": [
+    90.21,
+    36.8
+   ],
+   "share_removed_near_pads": 0.11,
+   "pads": [
+    "U54.5"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U54",
+     0.22
+    ]
+   ]
+  },
+  {
+   "ref": "TP30",
+   "text_at": [
+    33.16,
+    76.08
+   ],
+   "share_removed_near_pads": 0.11,
+   "pads": [
+    "U37.5",
+    "U37.6",
+    "U37.7"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U37",
+     0.26
+    ]
+   ]
+  },
+  {
+   "ref": "U57",
+   "text_at": [
+    96.0,
+    36.1
+   ],
+   "share_removed_near_pads": 0.11,
+   "pads": [
+    "R69.1"
+   ],
+   "overlaps_text_of": [
+    "R69"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "TP1",
+   "text_at": [
+    146.1,
+    27.47
+   ],
+   "share_removed_near_pads": 0.08,
+   "pads": [
+    "A1.33",
+    "A1.34"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "A1",
+     0.22
+    ]
+   ]
+  },
+  {
+   "ref": "C68",
+   "text_at": [
+    96.65,
+    28.82
+   ],
+   "share_removed_near_pads": 0.06,
+   "pads": [
+    "C62.1"
+   ],
+   "overlaps_text_of": [
+    "C62"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "J2",
+   "text_at": [
+    37.0,
+    85.1
+   ],
+   "share_removed_near_pads": 0.06,
+   "pads": [
+    "D24.2"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D24",
+     0.22
+    ]
+   ]
+  },
+  {
+   "ref": "C38",
+   "text_at": [
+    88.32,
+    59.08
+   ],
+   "share_removed_near_pads": 0.04,
+   "pads": [
+    "C40.1"
+   ],
+   "overlaps_text_of": [
+    "C39"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C62",
+   "text_at": [
+    94.9,
+    29.1
+   ],
+   "share_removed_near_pads": 0.04,
+   "pads": [
+    "C68.1"
+   ],
+   "overlaps_text_of": [
+    "C68"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "TP3",
+   "text_at": [
+    157.35,
+    41.45
+   ],
+   "share_removed_near_pads": 0.04,
+   "pads": [
+    "L1.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "L1",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "U22",
+   "text_at": [
+    108.0,
+    59.5
+   ],
+   "share_removed_near_pads": 0.04,
+   "pads": [
+    "C34.2"
+   ],
+   "overlaps_text_of": [
+    "C34"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C14",
+   "text_at": [
+    69.15,
+    14.32
+   ],
+   "share_removed_near_pads": 0.03,
+   "pads": [
+    "U10.5"
+   ],
+   "overlaps_text_of": [
+    "R10"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R17",
+   "text_at": [
+    79.36,
+    20.06
+   ],
+   "share_removed_near_pads": 0.01,
+   "pads": [
+    "U11.4"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U11",
+     0.21
+    ]
+   ]
+  },
+  {
+   "ref": "C12",
+   "text_at": [
+    30.35,
+    25.62
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U2",
+     0.52
+    ]
+   ]
+  },
+  {
+   "ref": "C18",
+   "text_at": [
+    70.3,
+    45.05
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "D61"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C25",
+   "text_at": [
+    55.16,
+    51.54
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "U32"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C26",
+   "text_at": [
+    67.11,
+    73.09
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "U33"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C3",
+   "text_at": [
+    147.3,
+    31.11
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "C1",
+     0.35
+    ]
+   ]
+  },
+  {
+   "ref": "C34",
+   "text_at": [
+    109.7,
+    59.74
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "U22"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C39",
+   "text_at": [
+    90.64,
+    59.34
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "C38"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "C47",
+   "text_at": [
+    97.17,
+    58.94
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "R31"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "D10",
+   "text_at": [
+    98.41,
+    85.5
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "TP43"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "D11",
+   "text_at": [
+    90.78,
+    85.5
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "TP44"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "D20",
+   "text_at": [
+    52.62,
+    85.3
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "J2",
+     0.32
+    ]
+   ]
+  },
+  {
+   "ref": "D61",
+   "text_at": [
+    71.86,
+    44.7
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "C18"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "J3",
+   "text_at": [
+    99.01,
+    89.0
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "D10",
+     0.23
+    ]
+   ]
+  },
+  {
+   "ref": "L1",
+   "text_at": [
+    159.9,
+    33.89
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "JP1",
+     0.48
+    ]
+   ]
+  },
+  {
+   "ref": "R10",
+   "text_at": [
+    70.65,
+    14.18
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "C14"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R14",
+   "text_at": [
+    85.43,
+    14.0
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "R16"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R16",
+   "text_at": [
+    84.79,
+    14.95
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "R14"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R28",
+   "text_at": [
+    100.28,
+    67.19
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "R27"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R32",
+   "text_at": [
+    77.4,
+    58.27
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "TP41"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R37",
+   "text_at": [
+    162.75,
+    87.1
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "MH3"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "R63",
+   "text_at": [
+    58.43,
+    29.88
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "SW2"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "TP15",
+   "text_at": [
+    87.11,
+    20.1
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U13",
+     0.21
+    ]
+   ]
+  },
+  {
+   "ref": "TP43",
+   "text_at": [
+    97.16,
+    86.1
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "D10"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "TP44",
+   "text_at": [
+    89.78,
+    86.1
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "D11"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "U21",
+   "text_at": [
+    86.24,
+    50.0
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U23",
+     1.0
+    ]
+   ]
+  },
+  {
+   "ref": "U23",
+   "text_at": [
+    97.1,
+    50.0
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "U20",
+     0.92
+    ]
+   ]
+  },
+  {
+   "ref": "U32",
+   "text_at": [
+    53.4,
+    50.0
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "C25"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "U33",
+   "text_at": [
+    65.4,
+    72.0
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [
+    "C26"
+   ],
+   "under_body_of": []
+  },
+  {
+   "ref": "U13",
+   "text_at": [
+    88.0,
+    15.6
+   ],
+   "share_removed_near_pads": 0.21,
+   "pads": [
+    "C54.1",
+    "R14.1"
+   ],
+   "overlaps_text_of": [],
+   "under_body_of": []
+  }
+ ],
+ "counts": {
+  "more_than_half_removed_near_pads": 0,
+  "15_to_50_pct_removed": 57,
+  "overlapping_another_reference": 48,
+  "under_another_parts_body": 91
+ },
+ "silkscreen_labels": [
+  {
+   "text": "+24V  GND",
+   "at": [
+    153.0,
+    82.9
+   ],
+   "h": 0.8,
+   "w": 0.12
+  },
+  {
+   "text": "logic only, no code",
+   "at": [
+    51.2,
+    31.6
+   ],
+   "h": 0.85,
+   "w": 0.13
+  },
+  {
+   "text": "RP2350 reads it only",
+   "at": [
+    51.2,
+    33.3
+   ],
+   "h": 0.85,
+   "w": 0.13
+  },
+  {
+   "text": "ISOLATION BARRIER  3.5 mm",
+   "at": [
+    14.0,
+    50.0
+   ],
+   "h": 0.9,
+   "w": 0.14
+  },
+  {
+   "text": "GATE DRIVER",
+   "at": [
+    84.0,
+    85.5
+   ],
+   "h": 0.9,
+   "w": 0.14
+  },
+  {
+   "text": "STATUS INPUTS",
+   "at": [
+    131.2,
+    61.0
+   ],
+   "h": 0.9,
+   "w": 0.14
+  },
+  {
+   "text": "W5500 (option)",
+   "at": [
+    25.0,
+    17.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "RS-422 DRIVERS",
+   "at": [
+    44.5,
+    77.5
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "XY2-100 to the hurrySCAN 25",
+   "at": [
+    46.0,
+    79.5
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "issue 551   BYU Vertical Cloud Lab   2026-12",
+   "at": [
+    50.0,
+    6.2
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "WATCHDOG AND GATE LOGIC",
+   "at": [
+    79.5,
+    9.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "0-10 V DAC",
+   "at": [
+    106.5,
+    67.5
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "24 V to 5 V buck",
+   "at": [
+    155.9,
+    49.9
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "USB",
+   "at": [
+    163.0,
+    31.0
+   ],
+   "h": 1.0,
+   "w": 0.15
+  },
+  {
+   "text": "LASER (isolated)",
+   "at": [
+    103.0,
+    80.5
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "FIELD (isolated)",
+   "at": [
+    128.5,
+    83.0
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "Pico 2",
+   "at": [
+    131.2,
+    33.0
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "24 V IN",
+   "at": [
+    153.0,
+    85.0
+   ],
+   "h": 1.1,
+   "w": 0.22
+  },
+  {
+   "text": "HEAD (isolated)",
+   "at": [
+    13.0,
+    54.5
+   ],
+   "h": 1.2,
+   "w": 0.24
+  },
+  {
+   "text": "LOGIC",
+   "at": [
+    12.0,
+    46.0
+   ],
+   "h": 1.3,
+   "w": 0.26
+  },
+  {
+   "text": "GATE PERMIT",
+   "at": [
+    51.2,
+    29.4
+   ],
+   "h": 1.3,
+   "w": 0.26
+  },
+  {
+   "text": "FT-1 SCAN CONTROLLER   rev A",
+   "at": [
+    50.0,
+    3.2
+   ],
+   "h": 1.5,
+   "w": 0.3
+  }
+ ],
+ "test_points": [
+  {
+   "ref": "TP1",
+   "name_in_design": "24V",
+   "net": "+24V",
+   "at": [
+    146.1,
+    29.1
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.4,
+   "nearest_other_pad": "C3.2 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP1",
+    "text_at": [
+     146.1,
+     27.47
+    ],
+    "share_removed_near_pads": 0.08,
+    "pads": [
+     "A1.33",
+     "A1.34"
+    ],
+    "overlaps_text_of": [],
+    "under_body_of": [
+     [
+      "A1",
+      0.22
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP2",
+   "name_in_design": "5V",
+   "net": "+5V",
+   "at": [
+    23.6,
+    27.3
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.35,
+   "nearest_other_pad": "C4.1 (+5V)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP2",
+    "text_at": [
+     23.6,
+     25.65
+    ],
+    "share_removed_near_pads": 0.17,
+    "pads": [
+     "C4.1"
+    ],
+    "overlaps_text_of": [
+     "C4"
+    ],
+    "under_body_of": [
+     [
+      "C4",
+      0.38
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP3",
+   "name_in_design": "GND",
+   "net": "GND",
+   "at": [
+    157.3,
+    43.1
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.47,
+   "nearest_other_pad": "R1.1 (+5V)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP3",
+    "text_at": [
+     157.35,
+     41.45
+    ],
+    "share_removed_near_pads": 0.04,
+    "pads": [
+     "L1.1"
+    ],
+    "overlaps_text_of": [],
+    "under_body_of": [
+     [
+      "L1",
+      0.23
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP10",
+   "name_in_design": "CLK",
+   "net": "XY_CLK",
+   "at": [
+    35.9,
+    41.9
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.73,
+   "nearest_other_pad": "U31.3 (XY_CLK)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP11",
+   "name_in_design": "SYNC",
+   "net": "XY_SYNC",
+   "at": [
+    64.6,
+    9.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.57,
+   "nearest_other_pad": "U10.1 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP12",
+   "name_in_design": "X",
+   "net": "XY_X",
+   "at": [
+    32.6,
+    41.9
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.73,
+   "nearest_other_pad": "U31.5 (XY_X)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP13",
+   "name_in_design": "Y",
+   "net": "XY_Y",
+   "at": [
+    29.3,
+    41.9
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.73,
+   "nearest_other_pad": "U31.8 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP14",
+   "name_in_design": "HB",
+   "net": "WD_HB",
+   "at": [
+    64.6,
+    19.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.57,
+   "nearest_other_pad": "U12.1 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP15",
+   "name_in_design": "ARM",
+   "net": "ARM",
+   "at": [
+    87.1,
+    21.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.75,
+   "nearest_other_pad": "U13.3 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP15",
+    "text_at": [
+     87.11,
+     20.1
+    ],
+    "share_removed_near_pads": 0.0,
+    "pads": [],
+    "overlaps_text_of": [],
+    "under_body_of": [
+     [
+      "U13",
+      0.21
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP16",
+   "name_in_design": "GREQ",
+   "net": "GATE_REQ",
+   "at": [
+    92.1,
+    17.3
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.3,
+   "nearest_other_pad": "C54.2 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP17",
+   "name_in_design": "GDRV",
+   "net": "GATE_DRV",
+   "at": [
+    90.4,
+    21.7
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.7,
+   "nearest_other_pad": "U13.4 (GATE_DRV)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP18",
+   "name_in_design": "3V3",
+   "net": "+3V3",
+   "at": [
+    89.6,
+    12.3
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.27,
+   "nearest_other_pad": "C54.1 (+3V3)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP19",
+   "name_in_design": "GOUT",
+   "net": "GATE_FINAL",
+   "at": [
+    103.9,
+    38.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.31,
+   "nearest_other_pad": "R12.1 (GATE_FINAL)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP19",
+    "text_at": [
+     103.89,
+     36.8
+    ],
+    "share_removed_near_pads": 0.14,
+    "pads": [
+     "TP20.1"
+    ],
+    "overlaps_text_of": [],
+    "under_body_of": [
+     [
+      "TP20",
+      0.44
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP20",
+   "name_in_design": "PRMT",
+   "net": "PERMIT",
+   "at": [
+    103.6,
+    35.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.4,
+   "nearest_other_pad": "TP19.1 (GATE_FINAL)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP21",
+   "name_in_design": "DWL",
+   "net": "DWELL_WIN",
+   "at": [
+    100.1,
+    31.2
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.3,
+   "nearest_other_pad": "D62.1 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP22",
+   "name_in_design": "HOST",
+   "net": "P2_OK",
+   "at": [
+    65.9,
+    39.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.59,
+   "nearest_other_pad": "U55.2 (GND)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP30",
+   "name_in_design": "3V3H",
+   "net": "+3V3_H",
+   "at": [
+    33.2,
+    77.7
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.52,
+   "nearest_other_pad": "U37.6 (Z_P)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP30",
+    "text_at": [
+     33.16,
+     76.08
+    ],
+    "share_removed_near_pads": 0.11,
+    "pads": [
+     "U37.5",
+     "U37.6",
+     "U37.7"
+    ],
+    "overlaps_text_of": [],
+    "under_body_of": [
+     [
+      "U37",
+      0.26
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP31",
+   "name_in_design": "GNDH",
+   "net": "GND_H",
+   "at": [
+    56.4,
+    83.4
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.32,
+   "nearest_other_pad": "D20.1 (CLK_N)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP40",
+   "name_in_design": "12VL",
+   "net": "+12V_L",
+   "at": [
+    82.9,
+    73.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.28,
+   "nearest_other_pad": "C50.1 (+12V_L)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP41",
+   "name_in_design": "5VL",
+   "net": "+5V_L",
+   "at": [
+    78.9,
+    61.5
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.27,
+   "nearest_other_pad": "R32.1 (+5V_L)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP41",
+    "text_at": [
+     78.87,
+     59.87
+    ],
+    "share_removed_near_pads": 0.13,
+    "pads": [
+     "R32.1"
+    ],
+    "overlaps_text_of": [
+     "R32"
+    ],
+    "under_body_of": [
+     [
+      "R32",
+      0.22
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "TP42",
+   "name_in_design": "DAC",
+   "net": "DAC_OUT",
+   "at": [
+    89.9,
+    67.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.85,
+   "nearest_other_pad": "U24.4 (DAC_OUT)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  },
+  {
+   "ref": "TP43",
+   "name_in_design": "AOUT",
+   "net": "AOUT",
+   "at": [
+    97.2,
+    87.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.7,
+   "nearest_other_pad": "J3.2 (GND_L)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP43",
+    "text_at": [
+     97.16,
+     86.1
+    ],
+    "share_removed_near_pads": 0.0,
+    "pads": [],
+    "overlaps_text_of": [
+     "D10"
+    ],
+    "under_body_of": []
+   }
+  },
+  {
+   "ref": "TP44",
+   "name_in_design": "GATE",
+   "net": "GATE_OUT",
+   "at": [
+    89.8,
+    87.8
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 1.85,
+   "nearest_other_pad": "D11.1 (GATE_OUT)",
+   "name_printed_nearby": [],
+   "reference_text_problem": {
+    "ref": "TP44",
+    "text_at": [
+     89.78,
+     86.1
+    ],
+    "share_removed_near_pads": 0.0,
+    "pads": [],
+    "overlaps_text_of": [
+     "D11"
+    ],
+    "under_body_of": []
+   }
+  },
+  {
+   "ref": "TP45",
+   "name_in_design": "GNDL",
+   "net": "GND_L",
+   "at": [
+    109.8,
+    92.0
+   ],
+   "pad_mm": 1.5,
+   "nearest_other_pad_mm": 3.48,
+   "nearest_other_pad": "J3.4 (GND_L)",
+   "name_printed_nearby": [],
+   "reference_text_problem": null
+  }
+ ],
+ "nets_total": 130,
+ "nets_with_test_point": 24
+}
