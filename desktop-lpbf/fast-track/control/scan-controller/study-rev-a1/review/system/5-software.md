@@ -330,6 +330,11 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     costs 2 ms of light when a head really dies: 3 ms in all, against the 75 ms the board's own timer allows.
     `ARM` still decides on one frame; a refusal there comes before any light, and the next request is accepted.
 
+    *State at 14:07 UTC: the count is on PR 556 (`578a8650`, firmware 2.0.4), and the supervisor logs a rise in it
+    after each layer. Re-run here on that head: the trial's fifth row now reports 42,500 failed frames of
+    92,026. The filter is open. PR 556's README adds that the supervisor's own 0.2 s check of the head acts on
+    one frame as well (`scanctl.require_head`), so a filter in the firmware alone would leave that path.*
+
 ## 5. What I did not check
 
 The PIO programs' timing on real pins, the emulator results in PR 649, and anything about the laser's and the

@@ -27,6 +27,9 @@ Cases, each on a fresh controller with a healthy head, 20 ms into the test progr
 - the frame wrong at one tick in the pause between two lists, with the controller armed;
 - the frame wrong at the moment ARM is asked for.
 
+From PR 556's 578a8650 (firmware 2.0.4) the firmware counts the status frames it reads and the ones that fail, and
+each case records both counts as STATUS reports them, so the noisy-line case shows whether anything now reports it.
+
 Time here is counted in whole milliseconds by this script: 100 frames, then one poll, as the firmware's tick does.
 Packets are handled at the millisecond they arrive in. Simulated; nothing here says how often a real frame is wrong.
 """
@@ -149,7 +152,8 @@ def child(src, k):
         st = card.status()
         d = dict(fault=name(st["fault"]), armed_after=bool(st["flags"] & xy2.FL_ARMED),
                  list_end=rep.get("end"), frames_run=rep.get("frames"), frames_planned=rep.get("planned"),
-                 frames_after=n1 - n0, gate_on_frames_after=on1 - on0)
+                 frames_after=n1 - n0, gate_on_frames_after=on1 - on0,
+                 status_frames_counted=st.get("head_frames"), status_frames_failed=st.get("head_bad_frames"))
         d.update(extra or {})
         return d
 
@@ -282,6 +286,8 @@ def main():
             "head dies: ms until the list stopped": d["ms_until_the_list_stopped"],
             "three packets inside one ms": v["the frame wrong while three packets arrive inside one millisecond"]["fault"],
             "every other tick bad, whole list": v["the frame wrong at every other tick for the whole list"]["fault"],
+            "every other tick bad: status frames the firmware counted as failed (None before firmware 2.0.4)":
+                v["the frame wrong at every other tick for the whole list"]["status_frames_failed"],
             "one bad tick in the pause: next list": v["the frame wrong at one tick in the pause between two lists, armed"]["next_list"],
             "ARM with the frame bad": v["the frame wrong at the moment ARM is asked for"]["arm_with_the_frame_bad"],
         }

@@ -55,7 +55,7 @@ board.**
 | | Finding | Rating | Where the fix belongs | State at 13:16 UTC, Dec 25 |
 |---|---|---|---|---|
 | S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`, and `6a848ab6` for a beat that is not the program's) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
-| S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix) |
+| S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix). The count is in since `578a8650` (13:54 UTC); the filter is open |
 | S3 | Nothing confirms the laser is in modulation mode before emission | must-fix | PR 556 supervisor; first emission | the program's check is done (`25e8fee7`), re-run. **Open:** the two-minute test at first emission (A2) |
 | S4 | No station has the board's RESET, and the program never asks for the press | must-fix | PR 556 supervisor; PR 506; one board option | the prompt is done (`4c8bb18a`), tried here. **Open:** the station's button (W2). Round 4 built the board option and did not keep it (13:37 UTC); W2 carries what it found |
 | S6 | The gate's 12 V level against a laser input nobody has measured | must-fix as an arrival rule | the laser's arrival sheet; a board option | **open** |
@@ -95,8 +95,8 @@ says which part was whose.
 
 The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
 the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/`,
-`checks/after-2fd579e2/`, `checks/after-9ebcd61a/` and `checks/after-213aabbe/` hold the same scripts' results
-after PR 556's fixes.
+`checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/` and `checks/after-578a8650/` hold
+the same scripts' results after PR 556's fixes.
 
 | Script | What it checks | Finding |
 |---|---|---|
@@ -133,8 +133,8 @@ for two more: the host beat (S1) and the gate-on limits (B1). S13 followed at 13
 ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`), at 12:41 (`2fd579e2`) and at 13:02
 (`9ebcd61a`), and wrote four more for what the fixes add (`reset_prompt.py`, `bench_head_test.py`,
 `host_beat_chain.py`, `pr556_joined_run.py`). The first results stay in `checks/*.json` (PR 556 at `efac29e0`);
-the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/`, `checks/after-9ebcd61a/` and
-`checks/after-213aabbe/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
+the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/`, `checks/after-9ebcd61a/`,
+`checks/after-213aabbe/` and `checks/after-578a8650/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
 below (`6a848ab6`) and wrote into its own README what the other documents need (`213aabbe`); note 11 has my
 re-run of those.
 
@@ -319,6 +319,14 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
       the beat's README. The real calls are still to be timed on the Pi.
     - **Still open from these notes,** as that commit says: F23 (note 9), F19 (note 5), F16 and F10. Of F23,
       the filter can be written and tested on the runner; note 9 has a trial of it (added 13:45 UTC).
+    - **F23's count followed at 13:54 UTC (`578a8650`, firmware 2.0.4; added 14:07 UTC).** The firmware counts
+      the status frames it reads and the ones that fail, `STATUS` reports both, and the supervisor logs a rise
+      after each layer. All 20 scripts ran again on that head (`checks/after-578a8650/`): the 19 that existed
+      give the same results as at `213aabbe`, value for value. In the trial's noisy-line case (the frame bad
+      at every other poll for a whole list, with the trial's filter in) the count reads 42,500 failed frames
+      of 92,026, so that case is no longer silent. The filter is still open, by that run's choice: it waits
+      for what the count reads on the bench. Its README adds a point I had missed: the supervisor's own
+      0.2 s check of the head acts on one frame too, and would need the same patience.
     - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
       list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
       station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
@@ -425,7 +433,7 @@ line in italics under its heading says where it stands now.
 
 ### S2. The firmware's scan-head check is off until someone sets a mask (must-fix; firmware)
 
-*State at 13:02 UTC: fixed on PR 556 (`c201c71d`) and re-run here. The mask and the 2003 head's status framing are still bench work. With the check always on, one bad frame ends a build: F23.*
+*State at 14:07 UTC: fixed on PR 556 (`c201c71d`) and re-run here. The mask and the 2003 head's status framing are still bench work. With the check always on, one bad frame ends a build: F23, whose count of failed frames is in since `578a8650` and whose filter is open.*
 
 - **Where:** `head_ok()`, `control/xy2-100/firmware/core/xy2_core.c` line 741, and its Python twin,
   `ftctl/hw/xy2.py` line 1258 (PR 556).

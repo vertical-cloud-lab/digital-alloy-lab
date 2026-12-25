@@ -1,0 +1,86 @@
+{
+ "status_bits_in_the_driver": {
+  "pos_x": 3,
+  "pos_y": 4,
+  "temp": 6,
+  "power": 7
+ },
+ "default_mask": "0x18180",
+ "mask_with_both_posack_bits_added": "0x1b1b0",
+ "PosAck X low for the rest of the list, default mask": {
+  "mask_sent_to_the_controller": "0x18180",
+  "good_frame": "0x7fbfa",
+  "frame_with_the_bit_low": "0x7ebea",
+  "what_the_driver_reads": {
+   "pos_x": false,
+   "pos_y": true,
+   "temp": true,
+   "power": true
+  },
+  "fault_right_after": "none",
+  "list_end": "END",
+  "frames_run": 86926,
+  "frames_planned": 86926,
+  "frames_run_with_the_bit_low": 84945,
+  "gate_on_frames_with_the_bit_low": 82215,
+  "fault_at_the_end": "none",
+  "still_armed": true
+ },
+ "PosAck Y low for the rest of the list, default mask": {
+  "mask_sent_to_the_controller": "0x18180",
+  "good_frame": "0x7fbfa",
+  "frame_with_the_bit_low": "0x7dbda",
+  "what_the_driver_reads": {
+   "pos_x": true,
+   "pos_y": false,
+   "temp": true,
+   "power": true
+  },
+  "fault_right_after": "none",
+  "list_end": "END",
+  "frames_run": 86926,
+  "frames_planned": 86926,
+  "frames_run_with_the_bit_low": 84945,
+  "gate_on_frames_with_the_bit_low": 82215,
+  "fault_at_the_end": "none",
+  "still_armed": true
+ },
+ "PosAck X low, the two PosAck bits added to the mask": {
+  "mask_sent_to_the_controller": "0x1b1b0",
+  "good_frame": "0x7fbfa",
+  "frame_with_the_bit_low": "0x7ebea",
+  "what_the_driver_reads": {
+   "pos_x": false,
+   "pos_y": true,
+   "temp": true,
+   "power": true
+  },
+  "fault_right_after": "HEAD_STATUS",
+  "list_end": "FAULT",
+  "frames_run": 1981,
+  "frames_planned": 86926,
+  "frames_run_with_the_bit_low": 0,
+  "gate_on_frames_with_the_bit_low": 0,
+  "fault_at_the_end": "HEAD_STATUS",
+  "still_armed": false
+ },
+ "TempOK low for the rest of the list, default mask (for comparison)": {
+  "mask_sent_to_the_controller": "0x18180",
+  "good_frame": "0x7fbfa",
+  "frame_with_the_bit_low": "0x77b7a",
+  "what_the_driver_reads": {
+   "pos_x": true,
+   "pos_y": true,
+   "temp": false,
+   "power": true
+  },
+  "fault_right_after": "HEAD_STATUS",
+  "list_end": "FAULT",
+  "frames_run": 1981,
+  "frames_planned": 86926,
+  "frames_run_with_the_bit_low": 0,
+  "gate_on_frames_with_the_bit_low": 0,
+  "fault_at_the_end": "HEAD_STATUS",
+  "still_armed": false
+ }
+}
