@@ -478,6 +478,10 @@ clearances as well. What this review can say about these, all verified as stated
     patterns with another lead span than the board's footprints (the two bullets on those parts below). With
     the three records added, the gate checks them itself: 190 of 190 rows land and 190 of 190 bodies are checked,
     with the same BOM and placement file.
+  - The zip the export writes is a plot of round 4's board, line for line: 0 differing lines in each of its 14
+    Gerber, drill and job files against a fresh plot (`scripts/zip_vs_fresh_plot.sh`, 12:34 UTC,
+    [`zip_vs_fresh_plot.json`](out/round4_d8188339/zip_vs_fresh_plot.json)). It also holds two drill maps, as the
+    first order's zip did; JLC needs neither.
   - **The landing checked a second way** (12:31 UTC, [`landing_own_check.json`](out/round4_d8188339/landing_own_check.json)):
     this review's own `footprints/scripts/landing.py`, which shares no code with the repo's landing check, on the
     dry run's BOM and placement file. The ten changed or moved rows (Q2, U20, U21, U50, R8, R9, C4, C5, C10, D3)
