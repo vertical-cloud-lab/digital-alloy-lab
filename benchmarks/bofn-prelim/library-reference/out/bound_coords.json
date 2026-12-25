@@ -44,13 +44,13 @@
  {
   "kappa": 1.0,
   "planner": "bofn_reuse_lib",
-  "purchases": 527,
-  "settings": 2224,
-  "purchases_with_a_bound": 0.618595825426945,
-  "share_on_optimum_bound": 0.17760791366906475,
-  "share_on_other_bound": 0.09847122302158273,
-  "purchases_with_other_bound": 0.2656546489563567,
-  "new_alloys": 234,
+  "purchases": 589,
+  "settings": 2448,
+  "purchases_with_a_bound": 0.6179966044142614,
+  "share_on_optimum_bound": 0.17565359477124182,
+  "share_on_other_bound": 0.10212418300653595,
+  "purchases_with_other_bound": 0.2767402376910017,
+  "new_alloys": 254,
   "pure_corners": 0
  },
  {
@@ -128,12 +128,12 @@
  {
   "kappa": 1.0,
   "planner": "pkgfn_ref",
-  "purchases": 49,
-  "settings": 163,
-  "purchases_with_a_bound": 0.1836734693877551,
-  "share_on_optimum_bound": 0.049079754601226995,
-  "share_on_other_bound": 0.006134969325153374,
-  "purchases_with_other_bound": 0.02040816326530612,
+  "purchases": 66,
+  "settings": 221,
+  "purchases_with_a_bound": 0.19696969696969696,
+  "share_on_optimum_bound": 0.049773755656108594,
+  "share_on_other_bound": 0.00904977375565611,
+  "purchases_with_other_bound": 0.030303030303030304,
   "new_alloys": 0,
   "pure_corners": 0
  },
@@ -180,6 +180,18 @@
   "pure_corners": 0
  },
  {
+  "kappa": 0.5,
+  "planner": "bofn_reuse_lib",
+  "purchases": 123,
+  "settings": 456,
+  "purchases_with_a_bound": 0.5121951219512195,
+  "share_on_optimum_bound": 0.14035087719298245,
+  "share_on_other_bound": 0.13596491228070176,
+  "purchases_with_other_bound": 0.4065040650406504,
+  "new_alloys": 42,
+  "pure_corners": 0
+ },
+ {
   "kappa": 0.0,
   "xstar": [
    0.2805,
@@ -219,6 +231,18 @@
   "share_on_other_bound": 0.31017964071856285,
   "purchases_with_other_bound": 0.5742574257425742,
   "new_alloys": 0,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 0.0,
+  "planner": "bofn_reuse_lib",
+  "purchases": 153,
+  "settings": 571,
+  "purchases_with_a_bound": 0.6078431372549019,
+  "share_on_optimum_bound": 0.2031523642732049,
+  "share_on_other_bound": 0.12784588441331,
+  "purchases_with_other_bound": 0.33986928104575165,
+  "new_alloys": 53,
   "pure_corners": 0
  },
  {

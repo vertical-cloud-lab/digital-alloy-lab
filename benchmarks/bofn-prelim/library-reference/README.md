@@ -20,11 +20,14 @@ the method:
   - At $100k: 82% of the optimum against the stored 84% at `kappa = 1` (−1.6 points on matched
     seeds, p = 0.78), and 73% against 78% at 0.5 (p = 0.42).
   - At `kappa = 0`: 57% against 71%, worse on 11 of 12 seeds (p = 0.02).
-  - The cause is the search, not the model. BoTorch's GP with log EI, maximized over the stored
-    planner's own candidate list (2,048 Sobol points plus perturbations of the 5 best), reaches
-    79% at `kappa = 0` (`check/ei_on_stored_list.py`). Ax maximizes over the whole box. At
-    `kappa = 0` it sends 49 of its 276 new alloys (18%) to pure corners, with all 7 settings on
-    a bound; at `kappa = 1` it sends 12 of 460 (3%).
+  - The difference is mainly the search, not the model.
+    - BoTorch's default GP with log EI, choosing from the stored planner's own candidate list
+      (2,048 Sobol points plus perturbations of the 5 best), reaches 79% at `kappa = 0`
+      (`check/ei_on_stored_list.py`).
+    - Ax maximizes over the whole box. At `kappa = 0` it sends 49 of its 276 new alloys (18%)
+      to pure corners, with all 7 settings on a bound; at `kappa = 1`, 12 of 460 (3%).
+    - Ax's outcome transforms and noisy EI also differ, so this separates the search from the
+      model only approximately.
   - So the stored planner's edge at `kappa = 0` comes from a candidate list that rarely holds
     a corner, not from a better method. Quote Ax's number as what standard BO gives out of the
     box.
@@ -42,13 +45,14 @@ the method:
   - At 0.5 and 0 it is about 6 points lower (72% against 78%, 79% against 85%). That is not
     significant on 12 seeds.
 - **BOFN with powder reuse (BoTorch): same.**
-  - 92% at `kappa = 1` on 18 seeds so far, against the stored 90% and 651's 89%. On matched seeds that is +2.6 points against stored (better on 13 of 18, p = 0.10) and +2.1 against 651 (p = 0.83).
-  - At `kappa` 0 and 0.5 its runs are still going (see what didn't fit).
+  - 91% at `kappa = 1`, against the stored 90% and 651's 89%. On matched seeds that is +1.1 points against stored (better on 14 of 20, p = 0.18) and +1.9 against 651 (p = 0.93).
+  - At `kappa = 0`, on 5 seeds so far: 90% against the stored 87% (8 seeds), +5.9 points on 5 matched seeds (p = 1).
+  - At `kappa = 0.5`, on 4 seeds so far: 93% against the stored 87% (8 seeds), +13.1 points on 4 matched seeds (p = 0.62).
 - **pKGFN: different. The authors' code is the published method; the stored version isn't.**
   - From the same starting data, the authors' code atomizes powder and runs CALPHAD where the
     stored code prints.
-  - After $17k on seed 0, it hasn't beaten the best starting alloy: 33% of the optimum,
-    against 36% for the stored run and 63% for 651's at the same spend.
+  - After $22k on seed 0, its best tested alloy is 39% of the optimum (from 33% at the start), against 69% for the stored run and 79% for 651's at the same spend.
+  - Steps so far (CALPHAD/atomize/print/test): seed 0 25/6/5/3 in 39 steps ($22.4k); seed 1 20/3/0/0 in 23 steps ($4.7k); seed 2 5/2/0/0 in 7 steps ($3.0k).
   - Neither version has a bug; they compute the value of a step differently. Re-drawing the
     authors' random numbers at the starting state (`check/pkgfn_kg_noise.py`) shows that their
     KG estimate is mostly an offset shared by every candidate. The offset varies by 0.004–0.007
@@ -65,17 +69,16 @@ the method:
   - Ax, tiered and BOFN recommend a design within 1 point of their best tested one, except Ax
     at `kappa = 0` (53% against 57%).
   - 651's pKGFN recommends a better design than it tested (88% against 84%), as 651 found.
-  - The authors' pKGFN recommendation, the posterior-mean maximizer, jumps between 1% and 35% of
-    the optimum from step to step. On seed 1 it puts all 4 composition settings at 0 on every
-    step.
+  - The authors' pKGFN recommendation, the posterior-mean maximizer, jumps between 0% and 77%
+    of the optimum from step to step. It puts all 4 composition settings at 0 on 5 of 39 steps on seed 0, 23 of 23 steps on seed 1, 1 of 7 steps on seed 2.
 
 ## Planners
 
 | Planner | Built from | Custom code (one line each) |
 |---|---|---|
 | Standard BO (`ax_standard_bo.py`) | Ax 1.4.0 `Client` with every default: 7 continuous parameters on [0, 1], one objective, the 5 starting experiments attached as completed trials | Replaying Ax's trials through `bofn_alloy.Lab` on resume, so the lab's inventory matches Ax's experiment |
-| Tiered screening (`tiered_lib.py`) | Stage 1 is the stored screen (256 compositions, 4 kept). Stage 2 uses BoTorch: `SingleTaskGP` with its defaults, `fit_gpytorch_mll`, `qLogNoisyExpectedImprovement`, and `optimize_acqf` with `fixed_features` for each option | The option list (reprints of shortlisted lots, new lots of shortlisted alloys), because no built-in knows this lab's inventory. Not built in Ax: Ax counts abandoned trials as pending points, so trying every option and abandoning the rest would bias every later step. |
-| BOFN with powder reuse (`bofn_reuse.py`, `network.py`) | BoTorch: one `SingleTaskGP` per node (`Standardize`, `Normalize`), `qLogExpectedImprovement` on the network posterior with a `GenericMCObjective`, `optimize_acqf` for new alloys and `optimize_acqf_mixed` for reprints | (1) The network model, because BoTorch has no function-network model. (2) Comparing a new alloy with a reprint by log EI minus log cost, because BoTorch's cost-aware tools target multi-fidelity KG, not a choice between kinds of item. |
+| Tiered screening (`tiered_lib.py`) | Stage 1 is the stored screen (256 compositions, 4 kept). Stage 2 uses BoTorch: `SingleTaskGP` with its defaults, `fit_gpytorch_mll`, `qLogNoisyExpectedImprovement` (BoTorch's default 512 quasi-MC samples), and `optimize_acqf` with `fixed_features` for each option (20 restarts from 1,024 raw samples) | The option list (reprints of shortlisted lots, new lots of shortlisted alloys), because no built-in knows this lab's inventory. Not built in Ax: Ax counts abandoned trials as pending points, so trying every option and abandoning the rest would bias every later step. |
+| BOFN with powder reuse (`bofn_reuse.py`, `network.py`) | BoTorch: one `SingleTaskGP` per node (`Standardize`, `Normalize`), `qLogExpectedImprovement` on the network posterior with a `GenericMCObjective`, `optimize_acqf` for new alloys and `optimize_acqf_mixed` for reprints. 20 restarts from 1,024 raw samples (Ax's defaults); 128 quasi-MC samples of the network per evaluation, fewer than BoTorch's default of 512, to keep a run near 15 minutes | (1) The network model, because BoTorch has no function-network model. (2) Comparing a new alloy with a reprint by log EI minus log cost, because BoTorch's cost-aware tools target multi-fidelity KG, not a choice between kinds of item. |
 | pKGFN (`pkgfn_authors.py`) | The authors' acquisition, optimizer, GP network, discretization set and node choice, imported unchanged at commit `501924b` in their pinned environment | The 7 changes listed below |
 | Random (`random_stored.py`) | The stored code, re-run and compared with the stored runs | None |
 
@@ -121,12 +124,12 @@ How to read the tables:
 | pKGFN | 651 (hand-written, optimized search) | 20 | 64% (58–70) | 72% (67–77) | 84% (81–87) | $18.5k ($8.5k–$27.8k) | $37.8k ($21.2k–$60.8k) |
 | BOFN + powder reuse | stored (hand-written) | 20 | 61% (50–70) | 74% (65–82) | 90% (86–94) | $26.2k ($16.8k–$42.8k) | $38.5k ($20.8k–$59.0k) |
 | BOFN + powder reuse | 651 (hand-written, optimized search) | 20 | 59% (47–70) | 76% (67–85) | 89% (82–95) | $25.0k ($12.8k–$41.5k) | $40.0k ($23.5k–$51.5k) |
-| BOFN + powder reuse | library (BoTorch) | 18 | 59% (48–72) | 77% (67–87) | 92% (86–97) | $32.2k ($15.5k–$48.6k) | $39.2k ($20.8k–$54.0k) |
-| Tiered screening | stored (hand-written) | 20 | 46% (38–54) | 56% (50–62) | 63% (59–66) | $99.5k ($48.2k–> $100k) | > $100k (> $100k–> $100k) |
-| Tiered screening | 651 (hand-written, optimized search) | 20 | 42% (32–51) | 49% (42–57) | 58% (51–63) | $99.8k ($38.8k–> $100k) | > $100k (> $100k–> $100k) |
-| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 20 | 48% (39–57) | 57% (52–63) | 63% (60–67) | $95.8k ($44.2k–> $100k) | > $100k ($94.8k–> $100k) |
+| BOFN + powder reuse | library (BoTorch) | 20 | 60% (49–70) | 77% (68–85) | 91% (85–96) | $32.0k ($17.0k–$47.2k) | $38.8k ($20.8k–$53.0k) |
+| Tiered screening | stored (hand-written) | 20 | 46% (38–54) | 56% (50–62) | 63% (59–66) | $99.5k ($51.0k–> $100k) | > $100k (> $100k–> $100k) |
+| Tiered screening | 651 (hand-written, optimized search) | 20 | 42% (32–51) | 49% (41–57) | 58% (51–64) | $99.8k ($38.8k–> $100k) | > $100k (> $100k–> $100k) |
+| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 20 | 48% (39–56) | 57% (52–63) | 63% (59–67) | $95.8k ($44.2k–> $100k) | > $100k ($94.5k–> $100k) |
 | Tiered screening | library (BoTorch) | 20 | 47% (39–54) | 54% (48–61) | 65% (62–68) | $99.2k ($78.2k–> $100k) | > $100k ($90.8k–> $100k) |
-| Random | stored (hand-written) | 20 | 52% (43–60) | 61% (55–67) | 68% (65–72) | $76.0k ($29.5k–$92.8k) | $92.8k ($59.0k–> $100k) |
+| Random | stored (hand-written) | 20 | 52% (43–60) | 61% (54–67) | 68% (65–72) | $76.0k ($29.5k–$92.8k) | $92.8k ($59.0k–> $100k) |
 | Random | 651 (hand-written, optimized search) | 20 | 52% (43–61) | 61% (54–67) | 68% (65–72) | $38.0k ($8.5k–$92.8k) | $92.8k ($59.0k–> $100k) |
 | Random | library (stored code, re-run) | 20 | 52% (43–61) | 61% (55–67) | 68% (65–72) | $92.8k ($46.5k–> $100k) | $92.8k ($59.0k–> $100k) |
 
@@ -142,7 +145,7 @@ How to read the tables:
 | pKGFN | 651 | 20 | 84% (n=20) | 88% (n=20) | – |
 | BOFN + powder reuse | stored | 20 | 90% (n=20) | 90% (n=20) | – |
 | BOFN + powder reuse | 651 | 20 | 89% (n=20) | 89% (n=20) | – |
-| BOFN + powder reuse | library | 18 | 92% (n=18) | 92% (n=18) | 92% (n=18) |
+| BOFN + powder reuse | library | 20 | 91% (n=20) | 91% (n=20) | 91% (n=20) |
 | Tiered screening | stored | 20 | 63% (n=20) | 63% (n=20) | 44% (n=20) |
 | Tiered screening | 651 | 20 | 58% (n=20) | 58% (n=20) | – |
 | Tiered screening | 651 floor removed | 20 | 63% (n=20) | 63% (n=20) | – |
@@ -158,8 +161,8 @@ How to read the tables:
 | Standard BO | stored | 20 | -0.6 (35%/55%; p=0.5) | +1.8 (45%/55%; p=0.9) | -1.6 (65%/35%; p=0.78) |
 | Standard BO | 651 | 20 | +3.4 (40%/40%; p=0.88) | +5.5 (70%/30%; p=0.2) | +9.0 (75%/25%; p=0.048) |
 | Standard BO | 651 floor removed | 20 | -4.7 (40%/50%; p=0.25) | -0.0 (60%/40%; p=0.93) | +2.5 (65%/35%; p=0.26) |
-| BOFN + powder reuse | stored | 18 | -0.0 (61%/39%; p=0.64) | +4.6 (78%/22%; p=0.12) | +2.6 (72%/28%; p=0.099) |
-| BOFN + powder reuse | 651 | 18 | +1.9 (61%/39%; p=0.77) | +1.3 (67%/33%; p=0.42) | +2.1 (39%/61%; p=0.83) |
+| BOFN + powder reuse | stored | 20 | -0.8 (55%/45%; p=0.7) | +3.1 (75%/25%; p=0.18) | +1.1 (70%/30%; p=0.18) |
+| BOFN + powder reuse | 651 | 20 | +1.4 (60%/40%; p=0.84) | +0.7 (65%/35%; p=0.47) | +1.9 (45%/55%; p=0.93) |
 | Tiered screening | stored | 20 | +0.8 (30%/20%; p=0.58) | -1.8 (25%/35%; p=0.64) | +2.2 (40%/20%; p=0.14) |
 | Tiered screening | 651 | 20 | +5.2 (40%/0%; p=0.012) | +4.7 (40%/20%; p=0.16) | +7.3 (40%/20%; p=0.05) |
 | Tiered screening | 651 floor removed | 20 | -1.2 (25%/15%; p=1) | -3.3 (15%/30%; p=0.21) | +1.7 (35%/25%; p=0.43) |
@@ -168,8 +171,9 @@ How to read the tables:
 
 | Seed | Authors' code: spend so far | Authors' code | Stored (hand-written) | 651 (optimized search) | At that spend: authors' / stored / 651 | Authors' code: recommended (best printed / posterior-mean maximizer) | Authors' code: steps C/A/L/T |
 |---|---|---|---|---|---|---|---|
-| 0 | $17.1k (running) | – / – / – | 69 / 75 / 87 | 79 / 79 / 79 | 33 / 36 / 63 | 28 / 34 | 17/6/3/2 |
+| 0 | $22.4k (running) | – / – / – | 69 / 75 / 87 | 79 / 79 / 79 | 39 / 69 / 79 | 39 / 50 | 25/6/5/3 |
 | 1 | $4.7k (stopped) | – / – / – | 91 / 91 / 91 | 52 / 79 / 79 | 10 / 10 / 10 | 10 / 20 | 20/3/0/0 |
+| 2 | $3.0k (running) | – / – / – | 77 / 77 / 77 | 72 / 82 / 83 | 66 / 66 / 66 | 66 / 69 | 5/2/0/0 |
 
 ### `kappa = 0.5` (optimum 0.5307; best tested alloy, % of the optimum, mean and 90% interval)
 
@@ -179,9 +183,10 @@ How to read the tables:
 | Standard BO | library (Ax defaults) | 12 | 33% (20–45) | 52% (39–65) | 73% (61–84) | $92.8k ($59.0k–> $100k) | $46.5k ($25.5k–$80.0k) |
 | pKGFN | stored (hand-written) | 12 | 34% (23–44) | 55% (44–65) | 66% (56–74) | > $100k (> $100k–> $100k) | $50.0k ($25.2k–> $100k) |
 | BOFN + powder reuse | stored (hand-written) | 8 | 46% (34–60) | 64% (48–79) | 87% (80–92) | $88.0k ($47.2k–$99.2k) | $33.2k ($11.2k–$75.5k) |
-| Tiered screening | stored (hand-written) | 12 | 43% (34–52) | 60% (52–67) | 78% (74–82) | $99.0k ($80.8k–> $100k) | $37.2k ($18.8k–$63.0k) |
-| Tiered screening | library (BoTorch) | 12 | 36% (27–45) | 55% (45–64) | 72% (66–78) | $99.5k ($71.2k–> $100k) | $40.2k ($28.8k–$71.2k) |
-| Random | library (stored code, re-run) | 12 | 43% (30–56) | 48% (34–59) | 52% (41–63) | > $100k (> $100k–> $100k) | $97.0k ($8.5k–> $100k) |
+| BOFN + powder reuse | library (BoTorch) | 4 | 39% (34–44) | 72% (64–83) | 93% (89–98) | $48.5k ($41.5k–$54.5k) | $39.8k ($30.8k–$42.0k) |
+| Tiered screening | stored (hand-written) | 12 | 43% (34–52) | 60% (53–68) | 78% (74–82) | $99.0k ($79.8k–> $100k) | $37.2k ($18.8k–$64.6k) |
+| Tiered screening | library (BoTorch) | 12 | 36% (27–45) | 55% (46–64) | 72% (67–78) | $99.5k ($71.2k–> $100k) | $40.2k ($30.2k–$71.2k) |
+| Random | library (stored code, re-run) | 12 | 43% (29–56) | 48% (34–60) | 52% (40–63) | > $100k (> $100k–> $100k) | $97.0k ($8.5k–> $100k) |
 
 #### `kappa = 0.5`: best tested design against the final recommended design ($100k, % of the optimum)
 
@@ -191,6 +196,7 @@ How to read the tables:
 | Standard BO | library | 12 | 73% (n=12) | – | 72% (n=12) |
 | pKGFN | stored | 12 | 66% (n=12) | 67% (n=12) | – |
 | BOFN + powder reuse | stored | 8 | 87% (n=8) | 87% (n=8) | – |
+| BOFN + powder reuse | library | 4 | 93% (n=4) | 93% (n=4) | 95% (n=4) |
 | Tiered screening | stored | 12 | 78% (n=12) | 78% (n=12) | – |
 | Tiered screening | library | 12 | 72% (n=12) | – | 72% (n=12) |
 | Random | library | 12 | 52% (n=12) | 52% (n=12) | 23% (n=12) |
@@ -200,6 +206,7 @@ How to read the tables:
 | Planner | Against | n | $25k | $50k | $100k |
 |---|---|---|---|---|---|
 | Standard BO | stored | 12 | -7.9 (50%/50%; p=0.42) | +1.2 (50%/50%; p=0.85) | -5.0 (42%/58%; p=0.42) |
+| BOFN + powder reuse | stored | 4 | -0.2 (75%/25%; p=0.88) | +14.9 (50%/50%; p=0.62) | +13.1 (50%/50%; p=0.62) |
 | Tiered screening | stored | 12 | -7.1 (8%/67%; p=0.055) | -5.1 (42%/50%; p=0.46) | -6.1 (42%/50%; p=0.52) |
 
 ### `kappa = 0` (optimum 0.4848; best tested alloy, % of the optimum, mean and 90% interval)
@@ -214,12 +221,13 @@ How to read the tables:
 | pKGFN | 651 (hand-written, optimized search) | 8 | 14% (7–20) | 40% (26–55) | 54% (38–71) | > $100k ($58.5k–> $100k) | $49.8k ($31.5k–> $100k) |
 | BOFN + powder reuse | stored (hand-written) | 8 | 47% (35–59) | 69% (56–81) | 87% (73–95) | $88.5k ($62.2k–> $100k) | $11.2k ($9.8k–$44.2k) |
 | BOFN + powder reuse | 651 (hand-written, optimized search) | 4 | 47% (25–72) | 61% (45–77) | 90% (79–100) | $63.2k ($20.8k–$89.2k) | $20.8k ($4.2k–$37.2k) |
+| BOFN + powder reuse | library (BoTorch) | 5 | 44% (27–61) | 77% (52–92) | 90% (77–99) | $57.8k ($33.5k–> $100k) | $15.5k ($4.2k–$30.8k) |
 | Tiered screening | stored (hand-written) | 12 | 43% (35–52) | 64% (57–71) | 85% (83–88) | $99.2k ($82.8k–> $100k) | $20.2k ($13.5k–$28.8k) |
-| Tiered screening | 651 (hand-written, optimized search) | 12 | 35% (26–43) | 50% (41–60) | 64% (52–74) | $97.5k ($44.0k–> $100k) | $28.5k ($20.2k–$45.0k) |
-| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 12 | 32% (26–38) | 55% (47–63) | 76% (66–84) | $98.8k ($60.8k–> $100k) | $30.2k ($23.2k–$39.5k) |
-| Tiered screening | library (BoTorch) | 12 | 34% (27–40) | 63% (54–72) | 79% (70–86) | $99.8k ($57.0k–> $100k) | $27.5k ($19.2k–$38.2k) |
-| Random | 651 (hand-written, optimized search) | 20 | 20% (10–30) | 25% (17–35) | 37% (29–45) | > $100k (> $100k–> $100k) | $92.8k ($33.8k–> $100k) |
-| Random | library (stored code, re-run) | 12 | 23% (10–37) | 28% (15–41) | 36% (25–47) | > $100k (> $100k–> $100k) | $88.5k ($21.2k–> $100k) |
+| Tiered screening | 651 (hand-written, optimized search) | 12 | 35% (27–42) | 50% (41–60) | 64% (53–76) | $97.5k ($45.0k–> $100k) | $28.5k ($20.2k–$45.0k) |
+| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 12 | 32% (26–38) | 55% (47–63) | 76% (67–84) | $98.8k ($60.8k–> $100k) | $30.2k ($23.2k–$38.8k) |
+| Tiered screening | library (BoTorch) | 12 | 34% (27–40) | 63% (54–72) | 79% (70–85) | $99.8k ($57.0k–> $100k) | $27.5k ($19.2k–$38.2k) |
+| Random | 651 (hand-written, optimized search) | 20 | 20% (10–29) | 25% (16–34) | 37% (29–45) | > $100k (> $100k–> $100k) | $92.8k ($33.8k–> $100k) |
+| Random | library (stored code, re-run) | 12 | 23% (10–37) | 28% (16–41) | 36% (25–47) | > $100k (> $100k–> $100k) | $88.5k ($21.2k–> $100k) |
 
 #### `kappa = 0`: best tested design against the final recommended design ($100k, % of the optimum)
 
@@ -233,6 +241,7 @@ How to read the tables:
 | pKGFN | 651 | 8 | 54% (n=8) | 56% (n=8) | – |
 | BOFN + powder reuse | stored | 8 | 87% (n=8) | 87% (n=8) | – |
 | BOFN + powder reuse | 651 | 4 | 90% (n=4) | 90% (n=4) | – |
+| BOFN + powder reuse | library | 5 | 90% (n=5) | 90% (n=5) | 86% (n=5) |
 | Tiered screening | stored | 12 | 85% (n=12) | 85% (n=12) | – |
 | Tiered screening | 651 | 12 | 64% (n=12) | 64% (n=12) | – |
 | Tiered screening | 651 floor removed | 12 | 76% (n=12) | 76% (n=12) | – |
@@ -247,6 +256,8 @@ How to read the tables:
 | Standard BO | stored | 12 | -7.3 (25%/50%; p=0.25) | -0.4 (50%/50%; p=0.91) | -14.3 (8%/92%; p=0.021) |
 | Standard BO | 651 | 4 | -13.1 (0%/75%; p=0.25) | -21.1 (25%/75%; p=0.25) | +11.6 (75%/25%; p=0.38) |
 | Standard BO | 651 floor removed | 4 | -14.3 (0%/50%; p=0.5) | -22.9 (25%/75%; p=0.25) | -4.9 (50%/50%; p=0.62) |
+| BOFN + powder reuse | stored | 5 | +6.1 (60%/40%; p=0.81) | +7.5 (80%/20%; p=0.44) | +5.9 (60%/40%; p=1) |
+| BOFN + powder reuse | 651 | 4 | +2.2 (75%/25%; p=0.88) | +28.9 (100%/0%; p=0.12) | +6.7 (50%/50%; p=0.62) |
 | Tiered screening | stored | 12 | -9.6 (42%/50%; p=0.21) | -0.4 (58%/42%; p=0.85) | -6.6 (42%/58%; p=0.38) |
 | Tiered screening | 651 | 12 | -1.0 (25%/58%; p=0.62) | +13.4 (75%/17%; p=0.12) | +14.7 (50%/42%; p=0.17) |
 | Tiered screening | 651 floor removed | 12 | +1.2 (25%/33%; p=0.94) | +8.6 (67%/17%; p=0.084) | +2.8 (42%/50%; p=0.9) |
@@ -274,18 +285,20 @@ on its branch at `a14314c1`, the latest per run, so about the first 20 purchases
 |---|---|---|---|---|---|---|---|
 | Standard BO (Ax defaults) | 1 | 460 | 75% | 11% | 16% | 59% | 12 of 460 |
 | Tiered screening (BoTorch) | 1 | 502 | 63% | 11% | 29% | 49% | – |
-| BOFN + powder reuse (BoTorch) | 1 | 527 | 62% | 18% | 10% | 27% | 0 of 234 |
+| BOFN + powder reuse (BoTorch) | 1 | 589 | 62% | 18% | 10% | 28% | 0 of 254 |
 | Standard BO (651, `TinyGP` with its 0.25 floor) | 1 | 400 | 83% | 12% | 21% | 65% | 16 of 368 |
 | Standard BO (651, floor removed) | 1 | 400 | 76% | 10% | 16% | 60% | 2 of 386 |
 | Tiered screening (651, with the floor) | 1 | 495 | 81% | 13% | 44% | 69% | – |
 | Tiered screening (651, floor removed) | 1 | 455 | 64% | 11% | 31% | 53% | – |
 | BOFN + powder reuse (651, with the floor) | 1 | 540 | 63% | 18% | 11% | 32% | 0 of 254 |
 | pKGFN (651; builds only, each with the settings chosen for it) | 1 | 734 | 6% | 2% | 1% | 3% | 0 of 62 |
-| pKGFN (authors' code, runs so far; every node input) | 1 | 49 | 18% | 5% | 1% | 2% | – |
+| pKGFN (authors' code, runs so far; every node input) | 1 | 66 | 20% | 5% | 1% | 3% | – |
 | Standard BO (Ax defaults) | 0.5 | 276 | 84% | 12% | 28% | 68% | 26 of 276 |
 | Tiered screening (BoTorch) | 0.5 | 308 | 66% | 10% | 33% | 53% | – |
+| BOFN + powder reuse (BoTorch) | 0.5 | 123 | 51% | 14% | 14% | 41% | 0 of 42 |
 | Standard BO (Ax defaults) | 0 | 276 | 88% | 20% | 31% | 78% | 49 of 276 |
 | Tiered screening (BoTorch) | 0 | 303 | 75% | 16% | 31% | 57% | – |
+| BOFN + powder reuse (BoTorch) | 0 | 153 | 61% | 20% | 13% | 34% | 0 of 53 |
 | Standard BO (651, `TinyGP` with its 0.25 floor) | 0 | 80 | 100% | 26% | 41% | 95% | 8 of 66 |
 | Standard BO (651, floor removed) | 0 | 80 | 84% | 14% | 17% | 70% | 0 of 76 |
 | Tiered screening (651, with the floor) | 0 | 298 | 89% | 17% | 44% | 76% | – |
@@ -357,11 +370,11 @@ on its branch at `a14314c1`, the latest per run, so about the first 20 purchases
 **How it behaves here, and why.** From the same starting data, the two versions start
 differently:
 
-| Version | First steps (seed 0) | First steps (seed 1) |
-|---|---|---|
-| Authors' code | atomize ×4, then mostly CALPHAD | CALPHAD ×6, atomize, CALPHAD … |
-| Stored | print first; 1 test in the first 3 steps, 3 in the first 10 | print ×3, atomize, test … |
-| 651 | prints first on 12 of 13 seeds | |
+| Version | First steps (seed 0) | First steps (seed 1) | All 20 seeds |
+|---|---|---|---|
+| Authors' code | atomize ×4, then mostly CALPHAD | CALPHAD ×6, atomize, CALPHAD … | (seeds 0–2 only; step counts in the short answer) |
+| Stored | print first; 1 test in the first 3 steps, 3 in the first 10 | print ×3, atomize, test … | prints first on 19 of 20 seeds; 37 CALPHAD steps out of 997 |
+| 651 | print, test, print, print, test … | print, test, print, test … | prints first on 18 of 20 seeds; 484 CALPHAD steps out of 1,491 |
 
 At that same starting state, the KG values the stored code computes
 (`policies.run_pkgfn(..., verbose=True)`) are:
@@ -395,27 +408,28 @@ random numbers 20 times (`out/pkgfn_kg_noise_k1_s*.json`):
 **What it costs.** Measured on this runner, each run on one thread and sharing 2 physical
 cores with 3 other runs:
 
-| | Seed 0 | Seed 1 |
-|---|---|---|
-| Steps, spend | 28 steps, $17.1k (still running) | 23 steps, $4.7k (stopped at 12:00 to free memory for BOFN) |
-| Wall time, CPU time | 2 h 19 min; 7,450 CPU-s | 1 h 58 min |
-| Seconds per step | 210–454, mean 296 | 197–930, mean 308 |
-| Spend per step so far | $610 | $204 |
-| Memory | 2.1 GB, growing with the inventory | not recorded (stopped by a signal) |
+| | Seed 0 | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Steps, spend | 39 steps, $22.4k (running) | 23 steps, $4.7k (stopped) | 7 steps, $3.0k (running) |
+| Wall time; CPU time | 3 h 21 min | 1 h 58 min | 0 h 41 min |
+| Seconds per step | 210–454, mean 310 | 197–930, mean 308 | 286–386, mean 346 |
+| Spend per step | $573 | $204 | $436 |
+| Peak memory | 3.3 GB | not recorded | 2.3 GB |
 
-- **Reduced search (as run here).** Reaching $100k takes about 160 steps at seed 0's spend per
-  step and about 490 at seed 1's. That is 12–36 CPU-hours per run, more if the steps keep
-  slowing as the inventory grows.
-  - All 60 runs (20 seeds × 3 `kappa` values) need about 700–2,200 CPU-hours.
-  - That is 12–36 hours on a cluster with one core and 4 GB per run.
-  - This runner fits one or two such runs at a time, so they don't fit a 6-hour job.
+Seed 1 was stopped at 12:00 to free memory for BOFN. Peak memory grows with the inventory (seed 0 3.3 GB, seed 2 2.3 GB against a 3.5 GB cap), so a full run needs about 4–5 GB.
+
+- **Reduced search (as run here).** About 321 s per step on one thread (CPU time is about 90% of it). Reaching $100k takes about
+  174 to 489 steps at the spend per step seen so far, so 16–44 CPU-hours per run. It is more if the
+  steps keep slowing as the inventory grows.
+  - All 60 runs (20 seeds × 3 `kappa` values) need about 930–2,600 CPU-hours.
+  - On a cluster with one core and 4 GB per run, that is a day or two.
+  - This runner fits two such runs at a time next to anything else.
 - **The authors' own search (change 7 undone).** At the starting data, one step costs about
   7,100 CPU-s: Thompson-sample maximizers 221 s, composition node 1,022 s, 37 compositions ×
   111 s for the atomize node, and 5 lots × 352 s for the print node.
   - Each CALPHAD step adds a composition and each atomize step adds a lot, so later steps cost
     more.
-  - That is at least 330–980 CPU-hours per run, and at least 20,000–59,000 CPU-hours for 60
-    runs.
+  - That is at least 340–970 CPU-hours per run, and at least 21,000–58,000 CPU-hours for 60 runs.
 - **For comparison:** the paper reports 100–510 s per pKGFN step on 8 cores for its own
   problems (Appendix F, arXiv 2311.02146v2).
 
@@ -426,7 +440,7 @@ settings, on their GPs-1 problem: `repro/repro_gps1.py`, with the summary in
 - The paper (Buathong et al., ICML 2024, Appendix D.7) runs GPs-1 to a budget of 700 over 30
   replications and reports pKGFN as performing comparably to the baselines there.
 - Here, for time, the budget is the runner's default of 200, with 3 pKGFN trials and 10 each for
-  EIFN and Random.
+  EIFN and Random. Cells are the mean ± standard error over trials.
 
 | Method | trials | metric | cost 50 | cost 100 | cost 150 | cost 200 | node evaluations (node 1, node 2) | seconds per run |
 |---|---|---|---|---|---|---|---|---|
@@ -480,13 +494,13 @@ Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, line
 - **Tiered screening: `tiered_lib.py`** (BoTorch). It matches the stored planner at
   `kappa = 1`, where both sit at the shortlist's ceiling. At `kappa = 0` and 0.5 it is about
   6 points lower, which is not significant on 12 seeds.
-- **BOFN with powder reuse: `bofn_reuse.py` and `network.py`** (BoTorch). It matches or beats
-  the stored planner at `kappa = 1`.
+- **BOFN with powder reuse: `bofn_reuse.py` and `network.py`** (BoTorch). It matches the
+  stored planner and 651's at `kappa = 1`.
 - **Random: the stored code** (`policies.run("random", …)`). The re-run is identical.
 - **pKGFN: the authors' code through `pkgfn_authors.py`.** It is the method as published.
   Finishing its runs needs a cluster (below). Until they exist, label the stored pKGFN numbers
   as a hand-written approximation that behaves differently: it prints existing powders first
-  and rarely runs CALPHAD.
+  and rarely runs CALPHAD (37 of its 997 steps over 20 seeds).
 
 **Delete once the library planners replace them in the main README:**
 
@@ -516,7 +530,10 @@ The stored variants without a library version here can't go until one exists:
   is killed alone and the runner survives. The caps add up to at most about 11.5 GB of the
   runner's 15.6 GB. Every process uses one thread.
   - Measured peaks: Ax 0.57 GB, tiered 0.55 GB, BOFN 0.65 GB, random 0.57 GB. pKGFN reached
-    2.1 GB after 28 steps and grows with the inventory (cap 3.5 GB).
+    3.3 GB after 39 steps (seed 0) and grows with the inventory. Its cap is 3.5 GB.
+    - Seed 0's cap was raised to 4 GB at 12:31 UTC and to 4.5 GB at 13:22.
+    - Seed 2's cap was set to 3 GB.
+    - The total stayed under 11.7 GB.
   - Mean time per run on this runner, sharing 4 vCPUs: Ax 36 s, tiered 2 min, BOFN 15 min,
     random 19 s.
   - Two capped processes were killed and nothing else was affected: the pKGFN search benchmark
@@ -531,12 +548,12 @@ The stored variants without a library version here can't go until one exists:
 ## What didn't fit, and how to finish it
 
 - **pKGFN from the authors' code (priority 1).** Two partial runs at `kappa = 1`:
-  - seed 0 to $17.1k;
+  - seed 0 to $22.4k;
   - seed 1 to $4.7k.
 
   All other runs at `kappa = 1`, and every run at 0 and 0.5, are still to do. The cost is above;
   each run resumes from its saved state.
-- **BOFN with powder reuse at `kappa` = 0 and 0.5.** Seeds 0–7 are running. About 15 minutes per run on
+- **BOFN with powder reuse at `kappa` = 0 and 0.5.** `kappa = 0`: seeds 0, 1, 2, 3, 4 done; to do: 5, 6, 7, 8, 9, 10, 11; `kappa = 0.5`: seeds 0, 1, 2, 3 done; to do: 4, 5, 6, 7, 8, 9, 10, 11. The stored runs have seeds 0–7. About 15 minutes per run on
   one thread.
 - **Standard BO, tiered screening and random search at `kappa` = 0 and 0.5, seeds 12–19.** The
   stored runs have only seeds 0–11 there, so these add no matched pairs. All three take about

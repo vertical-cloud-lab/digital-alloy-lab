@@ -10,12 +10,12 @@
 | pKGFN | 651 (hand-written, optimized search) | 20 | 64% (58–70) | 72% (67–77) | 84% (81–87) | $18.5k ($8.5k–$27.8k) | $37.8k ($21.2k–$60.8k) |
 | BOFN + powder reuse | stored (hand-written) | 20 | 61% (50–70) | 74% (65–82) | 90% (86–94) | $26.2k ($16.8k–$42.8k) | $38.5k ($20.8k–$59.0k) |
 | BOFN + powder reuse | 651 (hand-written, optimized search) | 20 | 59% (47–70) | 76% (67–85) | 89% (82–95) | $25.0k ($12.8k–$41.5k) | $40.0k ($23.5k–$51.5k) |
-| BOFN + powder reuse | library (BoTorch) | 18 | 59% (48–72) | 77% (67–87) | 92% (86–97) | $32.2k ($15.5k–$48.6k) | $39.2k ($20.8k–$54.0k) |
-| Tiered screening | stored (hand-written) | 20 | 46% (38–54) | 56% (50–62) | 63% (59–66) | $99.5k ($48.2k–> $100k) | > $100k (> $100k–> $100k) |
-| Tiered screening | 651 (hand-written, optimized search) | 20 | 42% (32–51) | 49% (42–57) | 58% (51–63) | $99.8k ($38.8k–> $100k) | > $100k (> $100k–> $100k) |
-| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 20 | 48% (39–57) | 57% (52–63) | 63% (60–67) | $95.8k ($44.2k–> $100k) | > $100k ($94.8k–> $100k) |
+| BOFN + powder reuse | library (BoTorch) | 20 | 60% (49–70) | 77% (68–85) | 91% (85–96) | $32.0k ($17.0k–$47.2k) | $38.8k ($20.8k–$53.0k) |
+| Tiered screening | stored (hand-written) | 20 | 46% (38–54) | 56% (50–62) | 63% (59–66) | $99.5k ($51.0k–> $100k) | > $100k (> $100k–> $100k) |
+| Tiered screening | 651 (hand-written, optimized search) | 20 | 42% (32–51) | 49% (41–57) | 58% (51–64) | $99.8k ($38.8k–> $100k) | > $100k (> $100k–> $100k) |
+| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 20 | 48% (39–56) | 57% (52–63) | 63% (59–67) | $95.8k ($44.2k–> $100k) | > $100k ($94.5k–> $100k) |
 | Tiered screening | library (BoTorch) | 20 | 47% (39–54) | 54% (48–61) | 65% (62–68) | $99.2k ($78.2k–> $100k) | > $100k ($90.8k–> $100k) |
-| Random | stored (hand-written) | 20 | 52% (43–60) | 61% (55–67) | 68% (65–72) | $76.0k ($29.5k–$92.8k) | $92.8k ($59.0k–> $100k) |
+| Random | stored (hand-written) | 20 | 52% (43–60) | 61% (54–67) | 68% (65–72) | $76.0k ($29.5k–$92.8k) | $92.8k ($59.0k–> $100k) |
 | Random | 651 (hand-written, optimized search) | 20 | 52% (43–61) | 61% (54–67) | 68% (65–72) | $38.0k ($8.5k–$92.8k) | $92.8k ($59.0k–> $100k) |
 | Random | library (stored code, re-run) | 20 | 52% (43–61) | 61% (55–67) | 68% (65–72) | $92.8k ($46.5k–> $100k) | $92.8k ($59.0k–> $100k) |
 
@@ -31,7 +31,7 @@
 | pKGFN | 651 | 20 | 84% (n=20) | 88% (n=20) | – |
 | BOFN + powder reuse | stored | 20 | 90% (n=20) | 90% (n=20) | – |
 | BOFN + powder reuse | 651 | 20 | 89% (n=20) | 89% (n=20) | – |
-| BOFN + powder reuse | library | 18 | 92% (n=18) | 92% (n=18) | 92% (n=18) |
+| BOFN + powder reuse | library | 20 | 91% (n=20) | 91% (n=20) | 91% (n=20) |
 | Tiered screening | stored | 20 | 63% (n=20) | 63% (n=20) | 44% (n=20) |
 | Tiered screening | 651 | 20 | 58% (n=20) | 58% (n=20) | – |
 | Tiered screening | 651 floor removed | 20 | 63% (n=20) | 63% (n=20) | – |
@@ -47,8 +47,8 @@
 | Standard BO | stored | 20 | -0.6 (35%/55%; p=0.5) | +1.8 (45%/55%; p=0.9) | -1.6 (65%/35%; p=0.78) |
 | Standard BO | 651 | 20 | +3.4 (40%/40%; p=0.88) | +5.5 (70%/30%; p=0.2) | +9.0 (75%/25%; p=0.048) |
 | Standard BO | 651 floor removed | 20 | -4.7 (40%/50%; p=0.25) | -0.0 (60%/40%; p=0.93) | +2.5 (65%/35%; p=0.26) |
-| BOFN + powder reuse | stored | 18 | -0.0 (61%/39%; p=0.64) | +4.6 (78%/22%; p=0.12) | +2.6 (72%/28%; p=0.099) |
-| BOFN + powder reuse | 651 | 18 | +1.9 (61%/39%; p=0.77) | +1.3 (67%/33%; p=0.42) | +2.1 (39%/61%; p=0.83) |
+| BOFN + powder reuse | stored | 20 | -0.8 (55%/45%; p=0.7) | +3.1 (75%/25%; p=0.18) | +1.1 (70%/30%; p=0.18) |
+| BOFN + powder reuse | 651 | 20 | +1.4 (60%/40%; p=0.84) | +0.7 (65%/35%; p=0.47) | +1.9 (45%/55%; p=0.93) |
 | Tiered screening | stored | 20 | +0.8 (30%/20%; p=0.58) | -1.8 (25%/35%; p=0.64) | +2.2 (40%/20%; p=0.14) |
 | Tiered screening | 651 | 20 | +5.2 (40%/0%; p=0.012) | +4.7 (40%/20%; p=0.16) | +7.3 (40%/20%; p=0.05) |
 | Tiered screening | 651 floor removed | 20 | -1.2 (25%/15%; p=1) | -3.3 (15%/30%; p=0.21) | +1.7 (35%/25%; p=0.43) |
@@ -57,8 +57,9 @@
 
 | Seed | Authors' code: spend so far | Authors' code | Stored (hand-written) | 651 (optimized search) | At that spend: authors' / stored / 651 | Authors' code: recommended (best printed / posterior-mean maximizer) | Authors' code: steps C/A/L/T |
 |---|---|---|---|---|---|---|---|
-| 0 | $17.1k (running) | – / – / – | 69 / 75 / 87 | 79 / 79 / 79 | 33 / 36 / 63 | 28 / 34 | 17/6/3/2 |
+| 0 | $22.4k (running) | – / – / – | 69 / 75 / 87 | 79 / 79 / 79 | 39 / 69 / 79 | 39 / 50 | 25/6/5/3 |
 | 1 | $4.7k (stopped) | – / – / – | 91 / 91 / 91 | 52 / 79 / 79 | 10 / 10 / 10 | 10 / 20 | 20/3/0/0 |
+| 2 | $3.0k (running) | – / – / – | 77 / 77 / 77 | 72 / 82 / 83 | 66 / 66 / 66 | 66 / 69 | 5/2/0/0 |
 
 ### `kappa = 0.5` (optimum 0.5307; best tested alloy, % of the optimum, mean and 90% interval)
 
@@ -68,9 +69,10 @@
 | Standard BO | library (Ax defaults) | 12 | 33% (20–45) | 52% (39–65) | 73% (61–84) | $92.8k ($59.0k–> $100k) | $46.5k ($25.5k–$80.0k) |
 | pKGFN | stored (hand-written) | 12 | 34% (23–44) | 55% (44–65) | 66% (56–74) | > $100k (> $100k–> $100k) | $50.0k ($25.2k–> $100k) |
 | BOFN + powder reuse | stored (hand-written) | 8 | 46% (34–60) | 64% (48–79) | 87% (80–92) | $88.0k ($47.2k–$99.2k) | $33.2k ($11.2k–$75.5k) |
-| Tiered screening | stored (hand-written) | 12 | 43% (34–52) | 60% (52–67) | 78% (74–82) | $99.0k ($80.8k–> $100k) | $37.2k ($18.8k–$63.0k) |
-| Tiered screening | library (BoTorch) | 12 | 36% (27–45) | 55% (45–64) | 72% (66–78) | $99.5k ($71.2k–> $100k) | $40.2k ($28.8k–$71.2k) |
-| Random | library (stored code, re-run) | 12 | 43% (30–56) | 48% (34–59) | 52% (41–63) | > $100k (> $100k–> $100k) | $97.0k ($8.5k–> $100k) |
+| BOFN + powder reuse | library (BoTorch) | 4 | 39% (34–44) | 72% (64–83) | 93% (89–98) | $48.5k ($41.5k–$54.5k) | $39.8k ($30.8k–$42.0k) |
+| Tiered screening | stored (hand-written) | 12 | 43% (34–52) | 60% (53–68) | 78% (74–82) | $99.0k ($79.8k–> $100k) | $37.2k ($18.8k–$64.6k) |
+| Tiered screening | library (BoTorch) | 12 | 36% (27–45) | 55% (46–64) | 72% (67–78) | $99.5k ($71.2k–> $100k) | $40.2k ($30.2k–$71.2k) |
+| Random | library (stored code, re-run) | 12 | 43% (29–56) | 48% (34–60) | 52% (40–63) | > $100k (> $100k–> $100k) | $97.0k ($8.5k–> $100k) |
 
 #### `kappa = 0.5`: best tested design against the final recommended design ($100k, % of the optimum)
 
@@ -80,6 +82,7 @@
 | Standard BO | library | 12 | 73% (n=12) | – | 72% (n=12) |
 | pKGFN | stored | 12 | 66% (n=12) | 67% (n=12) | – |
 | BOFN + powder reuse | stored | 8 | 87% (n=8) | 87% (n=8) | – |
+| BOFN + powder reuse | library | 4 | 93% (n=4) | 93% (n=4) | 95% (n=4) |
 | Tiered screening | stored | 12 | 78% (n=12) | 78% (n=12) | – |
 | Tiered screening | library | 12 | 72% (n=12) | – | 72% (n=12) |
 | Random | library | 12 | 52% (n=12) | 52% (n=12) | 23% (n=12) |
@@ -89,6 +92,7 @@
 | Planner | Against | n | $25k | $50k | $100k |
 |---|---|---|---|---|---|
 | Standard BO | stored | 12 | -7.9 (50%/50%; p=0.42) | +1.2 (50%/50%; p=0.85) | -5.0 (42%/58%; p=0.42) |
+| BOFN + powder reuse | stored | 4 | -0.2 (75%/25%; p=0.88) | +14.9 (50%/50%; p=0.62) | +13.1 (50%/50%; p=0.62) |
 | Tiered screening | stored | 12 | -7.1 (8%/67%; p=0.055) | -5.1 (42%/50%; p=0.46) | -6.1 (42%/50%; p=0.52) |
 
 ### `kappa = 0` (optimum 0.4848; best tested alloy, % of the optimum, mean and 90% interval)
@@ -103,12 +107,13 @@
 | pKGFN | 651 (hand-written, optimized search) | 8 | 14% (7–20) | 40% (26–55) | 54% (38–71) | > $100k ($58.5k–> $100k) | $49.8k ($31.5k–> $100k) |
 | BOFN + powder reuse | stored (hand-written) | 8 | 47% (35–59) | 69% (56–81) | 87% (73–95) | $88.5k ($62.2k–> $100k) | $11.2k ($9.8k–$44.2k) |
 | BOFN + powder reuse | 651 (hand-written, optimized search) | 4 | 47% (25–72) | 61% (45–77) | 90% (79–100) | $63.2k ($20.8k–$89.2k) | $20.8k ($4.2k–$37.2k) |
+| BOFN + powder reuse | library (BoTorch) | 5 | 44% (27–61) | 77% (52–92) | 90% (77–99) | $57.8k ($33.5k–> $100k) | $15.5k ($4.2k–$30.8k) |
 | Tiered screening | stored (hand-written) | 12 | 43% (35–52) | 64% (57–71) | 85% (83–88) | $99.2k ($82.8k–> $100k) | $20.2k ($13.5k–$28.8k) |
-| Tiered screening | 651 (hand-written, optimized search) | 12 | 35% (26–43) | 50% (41–60) | 64% (52–74) | $97.5k ($44.0k–> $100k) | $28.5k ($20.2k–$45.0k) |
-| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 12 | 32% (26–38) | 55% (47–63) | 76% (66–84) | $98.8k ($60.8k–> $100k) | $30.2k ($23.2k–$39.5k) |
-| Tiered screening | library (BoTorch) | 12 | 34% (27–40) | 63% (54–72) | 79% (70–86) | $99.8k ($57.0k–> $100k) | $27.5k ($19.2k–$38.2k) |
-| Random | 651 (hand-written, optimized search) | 20 | 20% (10–30) | 25% (17–35) | 37% (29–45) | > $100k (> $100k–> $100k) | $92.8k ($33.8k–> $100k) |
-| Random | library (stored code, re-run) | 12 | 23% (10–37) | 28% (15–41) | 36% (25–47) | > $100k (> $100k–> $100k) | $88.5k ($21.2k–> $100k) |
+| Tiered screening | 651 (hand-written, optimized search) | 12 | 35% (27–42) | 50% (41–60) | 64% (53–76) | $97.5k ($45.0k–> $100k) | $28.5k ($20.2k–$45.0k) |
+| Tiered screening | 651 floor removed (hand-written, optimized search, no floor) | 12 | 32% (26–38) | 55% (47–63) | 76% (67–84) | $98.8k ($60.8k–> $100k) | $30.2k ($23.2k–$38.8k) |
+| Tiered screening | library (BoTorch) | 12 | 34% (27–40) | 63% (54–72) | 79% (70–85) | $99.8k ($57.0k–> $100k) | $27.5k ($19.2k–$38.2k) |
+| Random | 651 (hand-written, optimized search) | 20 | 20% (10–29) | 25% (16–34) | 37% (29–45) | > $100k (> $100k–> $100k) | $92.8k ($33.8k–> $100k) |
+| Random | library (stored code, re-run) | 12 | 23% (10–37) | 28% (16–41) | 36% (25–47) | > $100k (> $100k–> $100k) | $88.5k ($21.2k–> $100k) |
 
 #### `kappa = 0`: best tested design against the final recommended design ($100k, % of the optimum)
 
@@ -122,6 +127,7 @@
 | pKGFN | 651 | 8 | 54% (n=8) | 56% (n=8) | – |
 | BOFN + powder reuse | stored | 8 | 87% (n=8) | 87% (n=8) | – |
 | BOFN + powder reuse | 651 | 4 | 90% (n=4) | 90% (n=4) | – |
+| BOFN + powder reuse | library | 5 | 90% (n=5) | 90% (n=5) | 86% (n=5) |
 | Tiered screening | stored | 12 | 85% (n=12) | 85% (n=12) | – |
 | Tiered screening | 651 | 12 | 64% (n=12) | 64% (n=12) | – |
 | Tiered screening | 651 floor removed | 12 | 76% (n=12) | 76% (n=12) | – |
@@ -136,21 +142,9 @@
 | Standard BO | stored | 12 | -7.3 (25%/50%; p=0.25) | -0.4 (50%/50%; p=0.91) | -14.3 (8%/92%; p=0.021) |
 | Standard BO | 651 | 4 | -13.1 (0%/75%; p=0.25) | -21.1 (25%/75%; p=0.25) | +11.6 (75%/25%; p=0.38) |
 | Standard BO | 651 floor removed | 4 | -14.3 (0%/50%; p=0.5) | -22.9 (25%/75%; p=0.25) | -4.9 (50%/50%; p=0.62) |
+| BOFN + powder reuse | stored | 5 | +6.1 (60%/40%; p=0.81) | +7.5 (80%/20%; p=0.44) | +5.9 (60%/40%; p=1) |
+| BOFN + powder reuse | 651 | 4 | +2.2 (75%/25%; p=0.88) | +28.9 (100%/0%; p=0.12) | +6.7 (50%/50%; p=0.62) |
 | Tiered screening | stored | 12 | -9.6 (42%/50%; p=0.21) | -0.4 (58%/42%; p=0.85) | -6.6 (42%/58%; p=0.38) |
 | Tiered screening | 651 | 12 | -1.0 (25%/58%; p=0.62) | +13.4 (75%/17%; p=0.12) | +14.7 (50%/42%; p=0.17) |
 | Tiered screening | 651 floor removed | 12 | +1.2 (25%/33%; p=0.94) | +8.6 (67%/17%; p=0.084) | +2.8 (42%/50%; p=0.9) |
 
-#### How often the library planners put a chosen setting on a bound of the box 
-| Planner | `kappa` | purchases | with a coordinate on a bound | share of free coordinates on a bound |
-|---|---|---|---|---|
-| Standard BO (Ax defaults) | 1 | 460 | 75% | 27% |
-| Tiered screening (BoTorch) | 1 | 502 | 63% | 40% |
-| BOFN + powder reuse (BoTorch) | 1 | 527 | 62% | 28% |
-| Standard BO (651, `TinyGP` with its 0.25 floor) | 1 | 220 | 91% | 44% |
-| BOFN + powder reuse (651, with the floor) | 1 | 300 | 70% | 33% |
-| Tiered screening (651, with the floor) | 1 | 274 | 82% | 56% |
-| Tiered screening (651, floor removed) | 1 | 115 | 48% | 25% |
-| Standard BO (Ax defaults) | 0.5 | 276 | 84% | 40% |
-| Tiered screening (BoTorch) | 0.5 | 308 | 66% | 42% |
-| Standard BO (Ax defaults) | 0 | 276 | 88% | 51% |
-| Tiered screening (BoTorch) | 0 | 303 | 75% | 47% |
