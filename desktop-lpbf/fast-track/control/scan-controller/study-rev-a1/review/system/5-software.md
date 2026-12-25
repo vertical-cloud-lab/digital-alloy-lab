@@ -333,7 +333,11 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     *State at 14:07 UTC: the count is on PR 556 (`578a8650`, firmware 2.0.4), and the supervisor logs a rise in it
     after each layer. Re-run here on that head: the trial's fifth row now reports 42,500 failed frames of
     92,026. The filter is open. PR 556's README adds that the supervisor's own 0.2 s check of the head acts on
-    one frame as well (`scanctl.require_head`), so a filter in the firmware alone would leave that path.*
+    one frame as well (`scanctl.require_head`), so a filter in the firmware alone would leave that path.
+    Confirmed by a run at 14:11 UTC ([`checks/status_filter_supervisor.py`](checks/status_filter_supervisor.py),
+    simulated): with the trial's filter in, one wrong frame at one of the supervisor's reads raises no fault in
+    the controller, and the supervisor ends the build with `SCANNER_FAULT`. It reads one frame in 20,000 where
+    the firmware's poll reads one in 100, so it is the rarer path, but it is still one frame.*
 
 ## 5. What I did not check
 

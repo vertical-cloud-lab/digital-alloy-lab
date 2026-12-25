@@ -121,6 +121,7 @@ the same scripts' results after PR 556's fixes.
 | `posack_ignored.py` | whether anything acts when the head's status says a mirror is not where it was told to be | B2 |
 | `analog_between_marks.py` | what the 0-10 V output holds while the gate is off, and where the beam rests | item 3, section 2a |
 | `status_filter_trial.py` | F23's filter tried on a temporary copy of the C core: count polls, or count milliseconds | F23 |
+| `status_filter_supervisor.py` | the same filter with the supervisor running: one wrong frame at one of its own 0.2 s reads of the head | F23 |
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
@@ -329,7 +330,11 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
       at every other poll for a whole list, with the trial's filter in) the count reads 42,500 failed frames
       of 92,026, so that case is no longer silent. The filter is still open, by that run's choice: it waits
       for what the count reads on the bench. Its README adds a point I had missed: the supervisor's own
-      0.2 s check of the head acts on one frame too, and would need the same patience.
+      0.2 s check of the head acts on one frame too, and would need the same patience. Tried here at 14:11 UTC
+      ([`checks/status_filter_supervisor.py`](checks/status_filter_supervisor.py), simulated): with the trial's
+      filter in the firmware and one wrong frame in hand at one of the supervisor's reads, the controller
+      raises no fault, and the supervisor ends the build itself with `SCANNER_FAULT`. So the filter has two
+      places to go: the firmware's poll and `scanctl.require_head`.
     - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
       list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
       station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
