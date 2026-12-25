@@ -11,13 +11,16 @@ each state change against the part's own pins:
   - a state changed with no cause at its pins from 10 ns before to 1 us after (a change that comes up to 1 us
     early, for example a Schmitt input that switches inside its hysteresis band on a slow edge, is counted but let
     through: it moves an edge and loses no state);
-  - the latch's clock rose with D and CLR high and the latch did not set.
+  - the latch's clock rose with D and CLR high and the latch did not set;
+  - a one-shot saw a trigger edge at its pins and its trigger window never opened.
 A run with such an event is repeated with 1 ns steps forced around that instant (breakpoints from an unconnected PWL
 source; no model is changed) until none is left, and the verdicts with and without are compared.
 
     python3 numerics.py                       # every simulated single fault of round 3 -> out/numerics.json
     python3 numerics.py short,U53:1,U53:2     # one fault, printed
     python3 numerics.py rev-a                 # the same for the ordered board's own study -> out/numerics_rev_a.json
+    GATE_CHECK=1 python3 pairs.py             # any other script here that uses round 3's deck, with the check on
+                                              # (NUMERICS_LOG=<file> collects the runs that needed finer steps)
 """
 import json
 import math
@@ -34,25 +37,14 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 SC = HERE.parents[2]
-REV_A = len(sys.argv) > 1 and sys.argv[1] == "rev-a"
-from scratch import load
-
-if REV_A:                                    # the ordered board's own study: faults.py as it is, from the scratch copy
-    root = pathlib.Path(os.environ.get("GATE_SCRATCH") or (pathlib.Path(tempfile.gettempdir()) / "gate-review-r3"))
-    if not (root / "sim" / "spice" / "faults.py").exists():
-        load(root)
-        for m in [k for k in sys.modules if k in ("faults", "faults_a1", "circuit_a1")]:
-            del sys.modules[m]
-    sys.path.insert(0, str(root / "sim" / "spice"))
-    import faults as f
-    A = None
-else:
-    f, A = load()
+REV_A = __name__ == "__main__" and "rev-a" in sys.argv[1:]
+f = None              # the study's faults module, set by attach()
 
 PORTS = {"lvc175": "clk vss d q vcc clr", "lvc3g14": "a1 y3 a2 vss y2 a3 y1 vcc", "lvc123": "a b clr vss q cext rcx vcc",
          "ucc": "vdd vss inp inn out"}
 INNER = {"lvc175": ["sm", "ckl", "ckd"], "lvc3g14": ["hm1", "hm2", "hm3"], "lvc123": ["am", "bm", "qm", "clm", "trigd"],
          "ucc": ["hpm", "hnm", "uvm"]}
+SKIP = {"short_U27-5_U27-4"}     # oscillates at tens of MHz and does not finish (the studies estimate it; u27_bridge.py)
 LOOK = 10e-9          # a cause must show at the pins within this long before the change,
 AHEAD = 1e-6          # or this long after it (the change then came early, which only moves an edge)
 MAX_TRIES = 6
@@ -107,7 +99,7 @@ def simulate(deck, windows):
                f"linearize\n{lets}\nwrite {raw} {' '.join(f.SAVE)}\n.endc\n.end\n")
         (pathlib.Path(td) / "deck.cir").write_text(text + "\n" + ctl)
         t0 = time.time()
-        r = subprocess.run(["ngspice", "-b", "deck.cir"], capture_output=True, text=True, timeout=3600, cwd=td)
+        r = subprocess.run(["ngspice", "-b", "deck.cir"], capture_output=True, text=True, timeout=1200, cwd=td)
         if not raw.exists() or not acc.exists():
             raise RuntimeError("ngspice failed\n" + (r.stdout + r.stderr)[-2000:])
         d, a = f.read_raw(raw), f.read_raw(acc)
@@ -168,6 +160,14 @@ def detect(deck, d):
             clm, trg = d[x + "clm"] > 0.5, d[x + "trigd"] > 0.5
             done = (V(pin["rcx"]) - vss) > vdd * (1 - math.exp(-float(par["k"])))
             check(f"{ref} timer", d[x + "qm"], up & clm & trg, ~up | ~clm | (~trg & done))
+            # a trigger edge (A falling, B rising or CLR rising, with the other two enabling) must open the window
+            am, bm = d[x + "am"] > 0.5, d[x + "bm"] > 0.5
+            edge = ((am[:-1] & ~am[1:] & bm[1:] & clm[1:]) | (~bm[:-1] & bm[1:] & ~am[1:] & clm[1:])
+                    | (~clm[:-1] & clm[1:] & bm[1:] & ~am[1:])) & np.broadcast_to(up, t.shape)[1:]
+            for j in np.nonzero(edge)[0] + 1:
+                hi = min(int(np.searchsorted(t, t[j] + float(par["tdis"]) + 20e-9)), len(t) - 1)
+                if not trg[j - 1:hi + 1].any():
+                    flags.append((f"{ref} timer missed a trigger edge", float(t[j - 1]), float(t[j])))
     return sorted(flags, key=lambda z: z[1]), early
 
 
@@ -208,15 +208,43 @@ def run_deck(fault, pull=None, var="", keep_deck=False, **kw):
             entry["as_the_study_ran_it"] = dict(cls=c0, hazards="".join(k for k in "abcde" if v0[k]))
             entry["with_fine_steps"] = dict(cls=c1, hazards="".join(k for k in "abcde" if v1[k]))
     LOG.append(entry)
+    if first[1] and os.environ.get("NUMERICS_LOG"):
+        with open(os.environ["NUMERICS_LOG"], "a") as fh:
+            fh.write(json.dumps(entry, default=float) + "\n")
     return d
 
 
 NOM = None
-f.run_deck = run_deck
 
 
-def _init(nom_path):
+def attach(fmod):
+    """Put the checked run_deck in place of the study's own."""
+    global f
+    f = fmod
+    fmod.run_deck = run_deck
+
+
+def study(rev_a):
+    """Import the study's faults module (round 3's, or the ordered board's own) and put the checked run_deck in it."""
+    from scratch import load
+    if rev_a:                                # faults.py as it is, from the scratch copy, without round 3's parts
+        root = pathlib.Path(os.environ.get("GATE_SCRATCH") or (pathlib.Path(tempfile.gettempdir()) / "gate-review-r3"))
+        if not (root / "sim" / "spice" / "faults.py").exists():
+            load(root)
+            for m in [k for k in sys.modules if k in ("faults", "faults_a1", "circuit_a1")]:
+                del sys.modules[m]
+        sys.path.insert(0, str(root / "sim" / "spice"))
+        import faults
+        attach(faults)
+    else:
+        attach(load()[0])
+
+
+def _init(nom_path, rev_a):
+    """Pool workers start as fresh interpreters (forkserver), so each one sets itself up."""
     global NOM
+    if f is None:
+        study(rev_a)
     NOM = json.loads(pathlib.Path(nom_path).read_text())
 
 
@@ -250,23 +278,24 @@ def study_rows():
 
 if __name__ == "__main__":
     t_start = time.time()
+    study(REV_A)
     nom_d = run_deck(None)
     nom = f.evaluate(nom_d)
     nom_path = pathlib.Path(tempfile.gettempdir()) / f"numerics_nom_{os.getpid()}.json"
     nom_path.write_text(json.dumps(nom, default=float))
-    _init(nom_path)
+    _init(nom_path, REV_A)
     print("no fault:", {k: nom[k] for k in "abcde"}, "on", nom["on_fraction"], "events per try", LOG[-1]["events_per_try"], flush=True)
     nominal_log = dict(LOG[-1])
-    if len(sys.argv) > 1 and "," in sys.argv[1]:
-        p = sys.argv[1].split(",")
+    if [a for a in sys.argv[1:] if "," in a]:
+        p = [a for a in sys.argv[1:] if "," in a][0].split(",")
         x = dict(id="one", kind="short", a=p[1], b=p[2]) if p[0] == "short" else dict(id="one", kind="open", pin=p[1])
         print(json.dumps(job(x)[1], indent=1, default=float))
         sys.exit(0)
-    groups = unique_sims()
+    groups = {k: v for k, v in unique_sims().items() if v[0]["id"] not in SKIP}
     sims = [v[0] for v in groups.values()]
     print(len(sims), "decks to check", flush=True)
     res = {}
-    with multiprocessing.Pool(4, initializer=_init, initargs=(nom_path,)) as pool:
+    with multiprocessing.Pool(4, initializer=_init, initargs=(nom_path, REV_A)) as pool:
         for n, (fid, r) in enumerate(pool.imap_unordered(job, sims, chunksize=1)):
             res[fid] = r
             ev = [q for q in r.get("runs", []) if q["events_per_try"][0]]

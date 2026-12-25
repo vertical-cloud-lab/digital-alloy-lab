@@ -60,6 +60,9 @@ def load(variant):
     argv, sys.argv = sys.argv, ["x"]
     A = importlib.import_module("faults_a1")
     sys.argv = argv
+    if os.environ.get("GATE_CHECK"):          # numerics.py: check every state change, finer steps where one fails
+        import numerics
+        numerics.attach(A.f)
     return A.f
 
 
