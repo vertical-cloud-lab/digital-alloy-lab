@@ -8,7 +8,7 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 
 | Fault | Light lasts | Beam meanwhile | Ended by | Then | End: firmware / supervisor / laser |
 |---|---|---|---|---|---|
-| E-stop pressed, or a lid opened | 15 ms | moving | chain: safety relay opens | (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| E-stop pressed, or a lid opened | 17 ms | moving | firmware: SAFETY_OK low | supervisor: SAFETY_OK low (65 ms); chain: laser's interlock loops open (515 ms); (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | O2 rises past the analyzer's set point | 201 us | moving | board: O2 and valve permit | supervisor: O2 reading (50 ms); (the list runs out: not a protection) (60 s) | fault PERMIT / stopped O2_HIGH / emission off |
 | The sample valve's coil loses power | 201 us | moving | board: O2 and valve permit | (the list runs out: not a protection) (60 s) | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
 | Cabinet 24 V lost; host, laser and head supply stay up | 0 | - | - | - | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
@@ -61,7 +61,7 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 
 | Fault | Light lasts | Beam meanwhile | Ended by | Then | End: firmware / supervisor / laser |
 |---|---|---|---|---|---|
-| E-stop pressed, or a lid opened | 15 ms | moving | chain: safety relay opens | (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| E-stop pressed, or a lid opened | 17 ms | moving | firmware: SAFETY_OK low | supervisor: SAFETY_OK low (65 ms); chain: laser's interlock loops open (515 ms); (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | O2 rises past the analyzer's set point | 201 us | moving | board: O2 and valve permit | supervisor: O2 reading (50 ms); (the list runs out: not a protection) (60 s) | fault PERMIT / stopped O2_HIGH / emission off |
 | The sample valve's coil loses power | 201 us | moving | board: O2 and valve permit | (the list runs out: not a protection) (60 s) | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
 | Cabinet 24 V lost; host, laser and head supply stay up | 0 | - | - | - | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
@@ -114,7 +114,7 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 
 | Fault | Light lasts | Beam meanwhile | Ended by | Then | End: firmware / supervisor / laser |
 |---|---|---|---|---|---|
-| E-stop pressed, or a lid opened | 15 ms | moving | chain: safety relay opens | (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| E-stop pressed, or a lid opened | 17 ms | moving | firmware: SAFETY_OK low | supervisor: SAFETY_OK low (65 ms); chain: laser's interlock loops open (515 ms); (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | O2 rises past the analyzer's set point | 2.2 ms | moving | firmware: permit low | supervisor: O2 reading (50 ms); (the list runs out: not a protection) (60 s) | fault PERMIT / stopped O2_HIGH / emission off |
 | The sample valve's coil loses power | 2.2 ms | moving | firmware: permit low | (the list runs out: not a protection) (60 s) | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
 | Cabinet 24 V lost; host, laser and head supply stay up | 0 | - | - | - | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
@@ -167,11 +167,11 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 
 | Fault | Light lasts | Beam meanwhile | Ended by | Then | End: firmware / supervisor / laser |
 |---|---|---|---|---|---|
-| E-stop pressed, or a lid opened | 15 ms | moving | chain: safety relay opens | nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| E-stop pressed, or a lid opened | 65 ms | moving | supervisor: SAFETY_OK low | supervisor: controller fault (267 ms); chain: laser's interlock loops open (515 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | O2 rises past the analyzer's set point | 50 ms | moving | supervisor: O2 reading | supervisor: controller fault (252.2 ms); nothing: light stays on | fault PERMIT / stopped O2_HIGH / emission off |
 | The sample valve's coil loses power | 252.2 ms | moving | supervisor: controller fault | nothing: light stays on | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
-| Cabinet 24 V lost; host, laser and head supply stay up | 15 ms | loose | chain: safety relay opens | supervisor: head status (250 ms); supervisor: controller fault (252 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
-| Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up | 15 ms | loose | chain: safety relay opens | supervisor: head status (250 ms); supervisor: controller fault (252 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| Cabinet 24 V lost; host, laser and head supply stay up | 65 ms | loose | supervisor: SAFETY_OK low | supervisor: head status (250 ms); supervisor: controller fault (252 ms); chain: laser's interlock loops open (515 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up | 65 ms | loose | supervisor: SAFETY_OK low | supervisor: head status (250 ms); supervisor: controller fault (252 ms); chain: laser's interlock loops open (515 ms); nothing: light stays on | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | Host loses power | no limit | moving | nothing | - | fault HOST / none / **still enabled** |
 | USB cable pulled | 1 s | moving | supervisor: controller silent | nothing: light stays on | fault HOST / stopped LINK_LOST / emission off |
 | Supervisor process killed | no limit | moving | nothing | - | fault HOST / none / **still enabled** |
@@ -220,7 +220,7 @@ Each fault is put in while a layer is being marked and again in the armed pause 
 
 | Fault | Light lasts | Beam meanwhile | Ended by | Then | End: firmware / supervisor / laser |
 |---|---|---|---|---|---|
-| E-stop pressed, or a lid opened | 15 ms | moving | chain: safety relay opens | (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
+| E-stop pressed, or a lid opened | 17 ms | moving | firmware: SAFETY_OK low | supervisor: SAFETY_OK low (65 ms); chain: laser's interlock loops open (515 ms); (the list runs out: not a protection) (60 s) | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |
 | O2 rises past the analyzer's set point | 201 us | moving | board: O2 and valve permit | supervisor: O2 reading (50 ms); (the list runs out: not a protection) (60 s) | fault PERMIT / stopped O2_HIGH / emission off |
 | The sample valve's coil loses power | 201 us | moving | board: O2 and valve permit | (the list runs out: not a protection) (60 s) | fault PERMIT / stopped CONTROLLER_FAULT / emission off |
 | Cabinet 24 V lost; host, laser and head supply stay up | 0 | - | - | - | fault INTERLOCK / stopped INTERLOCK_OPEN / emission off |

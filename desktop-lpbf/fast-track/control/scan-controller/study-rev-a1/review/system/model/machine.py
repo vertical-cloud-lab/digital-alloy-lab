@@ -16,7 +16,8 @@ Sources (branches as fetched 2026-12-25):
   firmware   PR 556: control/xy2-100/firmware/core/xy2_core.c (xy2_poll, ARM, RESET_FAULT, idle_frame), pico/main.c
   driver     PR 556: control/ftctl/hw/xy2.py (open, start, arm, _beat, head_status)
   supervisor PR 556: control/ftctl/supervisor.py (connect, startup, arm, build, safe_stop, _check)
-  chain      control/ftctl/interlock.py (G9SE-201: outputs off within 15 ms; the laser needs START after its loops close)
+  chain      control/ftctl/interlock.py and PR 500's install/safety-pl.md (G9SE-201: outputs off within 15 ms; the
+             laser's diode power off within 500 ms of its loops opening; it needs START after they close)
 """
 from __future__ import annotations
 
@@ -282,7 +283,9 @@ MECHS: List[Mech] = [
     # the safety chain: nothing here passes through the board
     Mech("chain: safety relay opens", "chain", 0.015, lambda s, w: s.g9se and not (s.devices and s.v24),
          lambda s, w: replace(s, g9se=False)),
-    Mech("chain: laser supply off", "chain", 0.0, lambda s, w: s.ps and not (s.g9se and s.laser_ac),
+    # PR 500's install/safety-pl.md section 1: relay off within 15 ms, then the laser's diode power off within 500 ms
+    # of its loops opening (1,000 ms with one loop failed)
+    Mech("chain: laser's interlock loops open", "chain", 0.5, lambda s, w: s.ps and not (s.g9se and s.laser_ac),
          lambda s, w: replace(s, ps=False, emon=False)),
     # the supervisor
     Mech("supervisor: SAFETY_OK low", "supervisor", 0.05, lambda s, w: sup_alive(s) and _armed(s) and not s.g9se,

@@ -435,10 +435,18 @@
  "faults": {
   "shipped": {
    "While marking: E-stop pressed, or a lid opened": {
-    "light_s": 0.015,
+    "light_s": 0.017,
     "beam": "moving",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "firmware: SAFETY_OK low",
     "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
      [
       60.0,
       "(the list runs out: not a protection)"
@@ -1145,10 +1153,18 @@
   },
   "fixed": {
    "While marking: E-stop pressed, or a lid opened": {
-    "light_s": 0.015,
+    "light_s": 0.017,
     "beam": "moving",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "firmware: SAFETY_OK low",
     "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
      [
       60.0,
       "(the list runs out: not a protection)"
@@ -1852,10 +1868,18 @@
   },
   "no_mod": {
    "While marking: E-stop pressed, or a lid opened": {
-    "light_s": 0.015,
+    "light_s": 0.017,
     "beam": "moving",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "firmware: SAFETY_OK low",
     "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
      [
       60.0,
       "(the list runs out: not a protection)"
@@ -2554,10 +2578,18 @@
   },
   "no_mod_no_analog": {
    "While marking: E-stop pressed, or a lid opened": {
-    "light_s": 0.015,
+    "light_s": 0.065,
     "beam": "moving",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "supervisor: SAFETY_OK low",
     "then": [
+     [
+      0.267,
+      "supervisor: controller fault"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
      [
       null,
       "nothing"
@@ -2615,9 +2647,9 @@
     }
    },
    "While marking: Cabinet 24 V lost; host, laser and head supply stay up": {
-    "light_s": 0.015,
+    "light_s": 0.065,
     "beam": "loose",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "supervisor: SAFETY_OK low",
     "then": [
      [
       0.25,
@@ -2626,6 +2658,10 @@
      [
       0.252,
       "supervisor: controller fault"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
      ],
      [
       null,
@@ -2642,9 +2678,9 @@
     }
    },
    "While marking: Mains dip: 24 V and the head's +/-15 V lost; host and laser stay up": {
-    "light_s": 0.015,
+    "light_s": 0.065,
     "beam": "loose",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "supervisor: SAFETY_OK low",
     "then": [
      [
       0.25,
@@ -2653,6 +2689,10 @@
      [
       0.252,
       "supervisor: controller fault"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
      ],
      [
       null,
@@ -3244,10 +3284,18 @@
   },
   "free_beat": {
    "While marking: E-stop pressed, or a lid opened": {
-    "light_s": 0.015,
+    "light_s": 0.017,
     "beam": "moving",
-    "ended_by": "chain: safety relay opens",
+    "ended_by": "firmware: SAFETY_OK low",
     "then": [
+     [
+      0.065,
+      "supervisor: SAFETY_OK low"
+     ],
+     [
+      0.515,
+      "chain: laser's interlock loops open"
+     ],
      [
       60.0,
       "(the list runs out: not a protection)"
