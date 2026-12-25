@@ -85,8 +85,8 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   longer, because the optocoupler then turns off into about 0.5 MΩ in place of 10 kΩ, and the deck's optocoupler
   delay does not grow with its load. I expect milliseconds (suspected, not simulated).
 - **Smallest fix:** a second 10 kΩ pull-up on IN1 and on IN2. Simulated: an open R51 or R52 then has no effect in any
-  pad state. The optocouplers still pull 5 kΩ low: 0.66 mA against about 4.5 mA in their LEDs (calculated; EL357N(A)
-  transfer ratio 80 % minimum, data sheet).
+  pad state. The optocouplers still pull 5 kΩ low: 0.66 mA against about 4.2 mA in their LEDs, so a transfer ratio
+  of 16 % is enough (calculated; the EL357N(A) is rated at 80 % minimum, unsaturated, data sheet).
 - **Also tried:** having the Pico read P1_OK and P1_OK_B in place of IN1 and IN2. That removes the static fault but
   leaves the line on 1 MΩ, so I would not rely on it alone.
 
