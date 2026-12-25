@@ -519,3 +519,160 @@ def test_s12_the_committed_program_is_refused_at_the_start(program, tmp_path):
     f = r.fault()
     assert f["code"] == "FIELD_LIMIT" and f"would refuse {len(bad)} of {len(layers)} layers" in f["message"]
     assert f"the first is layer {bad[0]}" in f["message"] and not r.dev.executed
+
+
+# ---------------------------------------------------------------------------------------------------- B1
+import struct  # noqa: E402
+import zlib  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+from ftctl.scanprog import Layer  # noqa: E402
+
+# The board's own gate-on time limit at the short end of its parts' tolerances, and the committed programs' longest
+# gate-on runs on this path. All simulated: scan-controller/sim/spice/README.md §4 and the review's
+# checks/gate_on_runs.py.
+SHORTEST_S = {"JP2 open": 0.0753, "JP2 fitted": 0.3236}
+LONGEST_RUN_S = {"d40": 0.05024, "t3": 0.29272}
+MARK_MM = {"d40": 30.0, "t3": 100.0}
+
+
+def jp2_fitted(dwell_s=SHORTEST_S["JP2 fitted"]) -> bytes:
+    """The limits block the bench writes for a board whose time limit measured dwell_s with JP2 fitted."""
+    return xy2.default_limits(board_dwell_s=dwell_s).pack()
+
+
+def one_mark(kind, bed, ms, flash=b"default"):
+    """One straight mark through the field's center that holds the gate on for about `ms`, as records for `bed`."""
+    cfg = Config().for_bed(bed)
+    dev = device(kind, flash=flash, ticks_per_status=20000)
+    card = Xy2Scan(cfg, synthetic(1).timing(), link=dev, bed=bed, heartbeat_hz=0, reply_timeout_s=0.02)
+    card.open()
+    h = MARK_MM[bed] / 2
+    lay = Layer(0, 0.03, np.array([[-h, 0.0, h, 0.0]]), np.array([200.0]), np.array([2 * h / (ms / 1e3)]),
+                np.array([1], np.uint8), np.array([0], np.uint8))
+    return card, dev, cfg, lay, card.build_records(lay)[0]
+
+
+def gate_ms(lim, name):
+    return {b["name"]: b["gate_on_max"] for b in lim.beds}[name] * xy2.TICK * 1e3
+
+
+def test_b1_every_beds_limit_is_under_the_boards_own_time():
+    """B1: the built-in gate-on limits were the board's nominal times (100 ms, and 400 ms for the T3 bed against a
+    nominal 430 ms), over what a board at the short end of its tolerance passes (75.3 ms, and 323.6 ms with JP2
+    fitted). Now a limits block is made for a stated board time, every bed's limit is at most 0.9 of it, and with no
+    time stated it is made for the shortest a board could have with JP2 open."""
+    lim = xy2.default_limits()
+    assert lim.board_gate_max * xy2.TICK == pytest.approx(SHORTEST_S["JP2 open"])
+    for dwell in (None, 0.0753, 0.100, 0.1336, 0.3236, 0.3300, 0.430, 0.5744):
+        lim = xy2.default_limits(board_dwell_s=dwell)
+        board_ms = (dwell or SHORTEST_S["JP2 open"]) * 1e3
+        assert lim.board_gate_max * xy2.TICK * 1e3 == pytest.approx(board_ms)
+        assert xy2.Limits.unpack(lim.pack()).board_gate_max == lim.board_gate_max
+        for b in lim.beds:
+            assert b["gate_on_max"] * xy2.TICK * 1e3 <= 0.9 * board_ms + 1e-9, (dwell, b["name"])
+        for name in ("d40", "d25", "s2cal"):                 # the round beds' programs fit on every board
+            assert gate_ms(lim, name) > LONGEST_RUN_S["d40"] * 1e3
+    # The T3 bed: its contours fit only on a board measured with JP2 fitted, and not on one at the very short corner
+    assert gate_ms(xy2.default_limits(), "t3") < SHORTEST_S["JP2 open"] * 1e3 < LONGEST_RUN_S["t3"] * 1e3
+    assert gate_ms(xy2.default_limits(board_dwell_s=0.3236), "t3") < LONGEST_RUN_S["t3"] * 1e3
+    for dwell in (0.3260, 0.430, 0.5744):
+        assert LONGEST_RUN_S["t3"] * 1e3 < gate_ms(xy2.default_limits(board_dwell_s=dwell), "t3") <= 300.0 + 1e-9
+    with pytest.raises(xy2.Xy2Error):
+        xy2.default_limits(board_dwell_s=0.0)
+
+
+@BOTH
+@pytest.mark.parametrize("bed, ms", [("d40", 80), ("d40", 95), ("t3", 330), ("t3", 360), ("t3", 390)])
+def test_b1_a_gate_longer_than_a_short_board_passes_is_refused(kind, bed, ms):
+    """B1: one straight mark that holds the gate on for longer than a short-running board passes was accepted and run
+    by the controller (the review's checks/gate_on_runs.py: 330, 360 and 390 ms on the T3 bed). It is refused now when
+    the list is loaded, by the host's check and by the controller's own, also with the block written for the shortest
+    board that has JP2 fitted."""
+    for dwell in (None, SHORTEST_S["JP2 fitted"]) if bed == "t3" else (None,):
+        card, dev, cfg, lay, blob = one_mark(kind, bed, ms, b"default" if dwell is None else jp2_fitted(dwell))
+        with pytest.raises(xy2.Nak) as e:
+            card.upload(1, blob)                             # past the host's check: the controller's own
+        assert (e.value.code, e.value.rule) == (xy2.LIMIT, xy2.R_GATE_LONG) and dev.lists[1] is None
+        assert card.check(blob) == (xy2.R_GATE_LONG, e.value.index)
+        text = card.layer_check(lay)
+        assert "GATE_LONG at record" in text and "the board's own time limit as" in text
+        with pytest.raises(xy2.Xy2Error):
+            card.load_layer(lay, cfg.laser)
+
+
+@BOTH
+@pytest.mark.parametrize("bed, ms, dwell", [("d40", 60, None), ("t3", 60, None), ("t3", 285, 0.3236),
+                                            ("t3", 295, 0.430)])
+def test_b1_a_gate_the_board_passes_still_runs(kind, bed, ms, dwell):
+    """What every board of that kind passes still runs to END, and the gate's longest run in the controller's report
+    is under the block's board time by a tenth or more."""
+    card, dev, cfg, lay, blob = one_mark(kind, bed, ms, b"default" if dwell is None else jp2_fitted(dwell))
+    card.load_layer(lay, cfg.laser)
+    card.start()
+    for _ in range(100):
+        if not card.busy():
+            break
+    rep = card.layer_report()
+    assert rep["end"] == "END" and not rep["fault"], rep
+    assert rep["gate_longest_s"] == pytest.approx(ms / 1e3, abs=0.002)
+    assert rep["gate_longest_s"] <= 0.9 * card.limits.board_gate_max * xy2.TICK
+
+
+@BOTH
+def test_b1_a_bed_whose_limit_is_not_under_the_boards_time_takes_no_list(kind):
+    """The limits block carries the installed board's own time limit, and a bed whose gate-on limit is not below it
+    takes no list (rule GATE_BOARD): a block edited by hand, or one with the T3 bed's 300 ms on a board whose time was
+    measured with JP2 open. The other beds of the same block are not affected."""
+    lim = xy2.default_limits()
+    lim.beds[1]["gate_on_max"] = xy2.BED_GATE_NEED["t3"]
+    card, dev, cfg, lay, blob = one_mark(kind, "t3", 20, lim.pack())
+    assert card.check(blob) == (xy2.R_GATE_BOARD, 1)
+    with pytest.raises(xy2.Nak) as e:
+        card.upload(1, blob)
+    assert (e.value.code, e.value.rule, e.value.index) == (xy2.LIMIT, xy2.R_GATE_BOARD, 1) and dev.lists[1] is None
+    text = card.layer_check(lay)
+    assert text.startswith("GATE_BOARD for bed 1") and "300.0 ms" in text and "75.3 ms" in text
+    card, dev, cfg, lay, blob = one_mark(kind, "d40", 20, lim.pack())
+    assert card.check(blob) is None
+    card.upload(1, blob)
+    for gmax, bad in ((lim.board_gate_max, (xy2.R_GATE_BOARD, 0)), (lim.board_gate_max - 1, None)):
+        lim.beds[0]["gate_on_max"] = gmax                    # equal is refused; one tick under passes
+        assert xy2.check_list(blob, lim, 0) == bad
+        if kind == "core":
+            assert xy2core.check_list(blob, lim, 0) == bad
+
+
+@BOTH
+def test_b1_a_block_without_the_boards_time_is_not_a_limits_block(kind):
+    """A block with no board time (zero: one written before the field existed) is not well formed, in Python and in
+    C, so the controller stays on its built-in defaults and refuses ARM until a block with the board's time is
+    written."""
+    raw = bytearray(xy2.default_limits().pack())
+    struct.pack_into("<I", raw, 120, 0)
+    struct.pack_into("<I", raw, 124, zlib.crc32(bytes(raw[:124])))
+    with pytest.raises(ValueError):
+        xy2.Limits.unpack(bytes(raw))
+    dev = device(kind, flash=bytes(raw))
+    card = Xy2Scan(Config(), synthetic(1).timing(), link=dev, heartbeat_hz=0, reply_timeout_s=0.02)
+    card.open()
+    assert card.pong["limits_state"] != 0 and not card.status()["flags"] & xy2.FL_LIMITS_VALID
+    with pytest.raises(xy2.Nak):
+        card.arm()
+    assert card.limits.board_gate_max == xy2.BOARD_GATE_DEFAULT      # the built-in defaults, reported as such
+
+
+@BOTH
+def test_b1_the_build_stops_before_the_purge_and_not_at_the_boards_timer(xyrig, kind):
+    """B1 on the whole machine: a 20 mm square's contour holds the gate on for 99 ms. The old 100 ms limit accepted
+    it, and a board whose timer runs short (75.3 ms) would have cut it in the first layer, after the purge and the
+    heat-up. Now its layers are refused at the recipe check, and the message gives the bed's limit and the board's
+    time."""
+    r = xyrig(kind, prog=synthetic(2, size=20.0))
+    r.run([0, 1])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "FIELD_LIMIT", f
+    assert "would refuse 2 of 2 layers" in f["message"] and "GATE_LONG at record" in f["message"]
+    assert "67.8 ms" in f["message"] and "75.3 ms" in f["message"]
+    assert "PURGE" not in [e["code"] for e in r.events("state")] and not r.dev.executed

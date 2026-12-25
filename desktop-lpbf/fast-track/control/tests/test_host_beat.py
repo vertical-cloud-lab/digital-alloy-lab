@@ -173,7 +173,9 @@ def test_host_refuses_a_device_that_is_not_the_beat_pico():
 # ---------------------------------------------------------------------------------------------------- in the machine
 @pytest.fixture(scope="module")
 def long_square():
-    return synthetic(3, size=20.0)                           # each list runs about 4 s
+    # each list runs about 4 s. Its contour holds the gate on for 59 ms, under the round beds' 67.7 ms (a 20 mm
+    # square's contour would hold it for 99 ms, which the controller refuses now: review B1)
+    return synthetic(3, size=12.0, hatch=0.03)
 
 
 @pytest.mark.parametrize("kind", ["fake", "core"])

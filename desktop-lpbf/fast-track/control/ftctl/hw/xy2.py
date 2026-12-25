@@ -78,9 +78,10 @@ NAK_NAMES = {1: "BAD_ARG", 2: "LIST_CRC", 3: "LIST_INVALID", 4: "NOT_ARMED", 5: 
 # LIMIT rules (PROTOCOL.md §3.2)
 RULE_NAMES = {1: "OP", 2: "NO_END", 3: "BOX", 4: "NO_SPEED", 5: "SPEED_FLOOR", 6: "MARK_SHORT", 7: "RUN_SLOW",
               8: "POWER", 9: "ON_DELAY", 10: "OFF_DELAY", 11: "POLY_DELAY", 12: "MARK_DELAY", 13: "GATE_LONG",
-              14: "CORR", 15: "BED", 16: "ARG", 17: "STALL"}
+              14: "CORR", 15: "BED", 16: "ARG", 17: "STALL",
+              18: "GATE_BOARD"}
 (R_OP, R_NO_END, R_BOX, R_NO_SPEED, R_SPEED_FLOOR, R_MARK_SHORT, R_RUN_SLOW, R_POWER, R_ON_DELAY, R_OFF_DELAY,
- R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG, R_STALL) = range(1, 18)
+ R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG, R_STALL, R_GATE_BOARD) = range(1, 19)
 
 FAULT_NAMES = {0: "none", 1: "HOST_TIMEOUT", 2: "INTERLOCK", 3: "UNDERRUN", 4: "WATCHDOG_RESET", 5: "HEAD_STATUS",
                6: "LIST_ERROR", 7: "STOPPED", 8: "PERMIT", 9: "HW"}
@@ -150,6 +151,25 @@ MARKS = (MARK_ABS, MARK_RAMP)
 MOVES = (JUMP_ABS, MARK_ABS, MOVE_ABS, MARK_RAMP)
 MAX_RECORDS = 16384               # per list: 192 KiB of the RP2350's 520 KiB (firmware/core/xy2_core.h)
 RECS_PER_PACKET = (MAX_PAYLOAD - 5) // REC.size       # 84
+# The scan board's own gate-on time limit (its dwell timer, U52; scan-controller/design/spec.md §3a), simulated over
+# its parts' tolerances (scan-controller/sim/spice/README.md §4): shortest, nominal, longest, in seconds. JP2 open is
+# for the round beds, JP2 fitted for the T3 bars. Estimates until each board is measured (bring-up step 8).
+BOARD_DWELL_S = {"JP2 open": (0.0753, 0.100, 0.1336), "JP2 fitted": (0.3236, 0.430, 0.5744)}
+BOARD_GATE_DEFAULT = 7530         # ticks: the shortest simulated time with JP2 open, until the bench writes this
+#                                   board's measured time (default_limits(board_dwell_s=...)): the T3 bed's contours
+#                                   are refused until the time measured with JP2 fitted is in the limits block
+# The longest gate-on time each bed's programs need, in ticks. The round beds and S2: 0.9 of the shortest simulated
+# board time with JP2 open (their committed program holds the gate 50.24 ms at most on this path). The T3 bars: 300 ms
+# (their contours hold it 292.72 ms; the system review's checks/gate_on_runs.py for both figures).
+BED_GATE_NEED = {"d40": 6777, "t3": 30000, "d25": 6777, "s2cal": 6777}
+
+
+def gate_limit_ticks(board_dwell_s: float, margin: float = 0.9) -> int:
+    """The longest gate_on_max a bed may have on a board whose own time limit was measured as board_dwell_s: margin
+    times it, in ticks (0.9 is an estimate for the timer's drift with temperature and supply, not a measured one)."""
+    return int(math.floor(board_dwell_s * margin / TICK + 1e-9))
+
+
 ON_DELAY_FLOOR = -2500            # the firmware's lookahead bounds a negative laser-on delay: -1.25 ms (0.5 us units)
 ON_DELAY_CEIL = 2500              # and its frame ring a positive one: +1.25 ms
 STALL_MAX = 256                   # records in a row that take no frames (the executor reads a few records a frame)
@@ -371,9 +391,10 @@ class Limits:
     def __init__(self, power_max: int, mark_len_min: int, speed_floor: int, on_delay_min: int, off_minus_on_max: int,
                  poly_delay_max: int, mark_delay_max: int, corr_max: int, beds: Sequence[dict],
                  status_mask_min: int = 0, writes: int = 0, on_delay_max: int = 1000,
-                 status_shift: int = STATUS_SHIFT):
+                 status_shift: int = STATUS_SHIFT, board_gate_max: int = BOARD_GATE_DEFAULT):
         self.on_delay_max = int(on_delay_max)
         self.status_shift = int(status_shift)
+        self.board_gate_max = int(board_gate_max)
         self.power_max = int(power_max)
         self.mark_len_min = int(mark_len_min)
         self.speed_floor = int(speed_floor)
@@ -394,7 +415,7 @@ class Limits:
         beds = b"".join(_LIM_BED.pack(b["x_min"], b["x_max"], b["y_min"], b["y_max"], b["gate_on_max"],
                                       b.get("name", "").encode("ascii")[:8]) for b in self.beds)
         beds += bytes(_LIM_BED.size * (4 - len(self.beds)))
-        body = head + beds + bytes(4)
+        body = head + beds + struct.pack("<I", self.board_gate_max)
         return body + struct.pack("<I", zlib.crc32(body))
 
     @property
@@ -421,18 +442,19 @@ class Limits:
                 raise ValueError(f"bed {i}")
             beds.append(dict(x_min=x0, x_max=x1, y_min=y0, y_max=y1, gate_on_max=gmax,
                              name=name.rstrip(b"\x00").decode("ascii", "replace")))
+        board = struct.unpack_from("<I", raw, 120)[0]
         if lmin < 1 or floor < 1 or pmax < 1 or not ON_DELAY_FLOOR <= ondm <= 0 <= offm or \
-                not ondm <= onmax <= ON_DELAY_CEIL or sshift > STATUS_SHIFT_MAX:
+                not ondm <= onmax <= ON_DELAY_CEIL or sshift > STATUS_SHIFT_MAX or board < 1:
             raise ValueError("a limit out of range")
-        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax, sshift)
+        return cls(pmax, lmin, floor, ondm, offm, polym, markm, corrm, beds, smask, writes, onmax, sshift, board)
 
     def as_dict(self) -> dict:
         return dict(power_max=self.power_max, mark_len_min=self.mark_len_min, speed_floor=self.speed_floor,
                     on_delay_min=self.on_delay_min, on_delay_max=self.on_delay_max,
                     off_minus_on_max=self.off_minus_on_max,
                     poly_delay_max=self.poly_delay_max, mark_delay_max=self.mark_delay_max, corr_max=self.corr_max,
-                    status_mask_min=self.status_mask_min, status_shift=self.status_shift, writes=self.writes,
-                    beds=self.beds, hash=self.hash)
+                    status_mask_min=self.status_mask_min, status_shift=self.status_shift,
+                    board_gate_max=self.board_gate_max, writes=self.writes, beds=self.beds, hash=self.hash)
 
 
 def _field_box(cfg: Config, area, margin_mm: float, K16: float) -> dict:
@@ -452,7 +474,8 @@ def _field_box(cfg: Config, area, margin_mm: float, K16: float) -> dict:
     return dict(x_min=clip(min(bx)), x_max=clip(max(bx)), y_min=clip(min(by)), y_max=clip(max(by)))
 
 
-def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0) -> Limits:
+def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0,
+                   board_dwell_s: Optional[float] = None) -> Limits:
     """The built-in defaults (estimates until the bench sets them; the firmware's limits_default.h is generated from
     this). From issue 550's numbers (custom-control/firmware-requirements.md):
     - power ceiling 300 W (below 400 W until IPG says whether this laser has back-reflection protection), as a DAC code
@@ -464,23 +487,36 @@ def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0) -> Li
       the same amount would pass the other rules and light the laser during the mark delay that follows;
     - correction entries at most 1024 bits (2.8 mm; the simulated calibration needs under 50);
     - beds 0-3: the Ø40, the T3 plate, the Ø25 (each with a 2 mm margin for sky-writing run-in and run-out) and S2's
-      Ø62.1 calibration field, with their longest gate-on time: 100 ms for the round beds and S2 (no good program
-      holds the gate past 50.2 ms), 400 ms for the T3 bars (their contours run 293 ms; the board's dwell timer is
-      430 ms with JP2)."""
+      Ø62.1 calibration field, with their longest gate-on time: what the bed's programs need (BED_GATE_NEED), and
+      never more than 0.9 of the installed board's own time limit (gate_limit_ticks), so that no list the controller
+      accepts is cut by the board's timer in the middle of a layer (the system review's B1);
+    - board_gate_max: the installed board's own time limit, which every bed's limit must be below (rule GATE_BOARD).
+
+    board_dwell_s is that time as measured on the installed board with JP2 as fitted (bring-up step 8). Without it the
+    block is made for the shortest time the board could have with JP2 open (75.3 ms, simulated): the round beds and S2
+    get 67.7 ms, and so does the T3 bed, whose 292.7 ms contours are then refused when the layers are checked. A T3
+    build needs JP2 fitted, the board's time measured that way, and this block written from it: the T3 bed then gets
+    300 ms, or less on a board that measures under 333 ms (a board under 325 ms is too short for the T3 contours
+    with a tenth in hand, and they stay refused). The Pico can't read JP2, so this number is what stands for it."""
     cfg = cfg or Config()
     K16 = cfg.scan.K() / 16.0
     pmax = int(math.floor(cfg.laser.analog_V(300.0) / dac_full_V * DAC_MAX))
     floor = int(round(100.0 * K16 * TICK * 65536))
     beds = []
-    for name, area, margin, gmax in (("d40", FIELDS[("FT-1", "d40")].area, 2.0, 10000),
-                                     ("t3", FIELDS[("FT-1", "t3")].area, 2.0, 40000),
-                                     ("d25", FIELDS[("FT-1", "d25")].area, 2.0, 10000),
-                                     ("s2cal", ("circle", FIELDS[("S2", None)].d_mm), 0.0, 10000)):
+    board = BOARD_GATE_DEFAULT if board_dwell_s is None else int(round(board_dwell_s / TICK))
+    if board < 2:
+        raise Xy2Error(f"the board's own gate-on time limit, {board_dwell_s!r} s, is not a time")
+    usable = max(1, gate_limit_ticks(board * TICK))
+    for name, area, margin in (("d40", FIELDS[("FT-1", "d40")].area, 2.0),
+                               ("t3", FIELDS[("FT-1", "t3")].area, 2.0),
+                               ("d25", FIELDS[("FT-1", "d25")].area, 2.0),
+                               ("s2cal", ("circle", FIELDS[("S2", None)].d_mm), 0.0)):
         b = _field_box(cfg, area, margin, K16)
-        b.update(gate_on_max=gmax, name=name)
+        b.update(gate_on_max=min(BED_GATE_NEED[name], usable), name=name)
         beds.append(b)
     return Limits(power_max=pmax, mark_len_min=1, speed_floor=floor, on_delay_min=0, off_minus_on_max=1000,
-                  poly_delay_max=50, mark_delay_max=110, corr_max=1024, beds=beds, on_delay_max=1000)
+                  poly_delay_max=50, mark_delay_max=110, corr_max=1024, beds=beds, on_delay_max=1000,
+                  board_gate_max=board)
 
 
 # ---------------------------------------------------------------------------------------------------- list rules
@@ -641,6 +677,8 @@ def check_list(blob: bytes, lim: Limits, bed: int = 0) -> Optional[Tuple[int, in
     xy2_check_list must give the same answer for every list (xy2-100/firmware/test/)."""
     if not 0 <= bed < len(lim.beds):
         return (R_BED, bed)
+    if lim.beds[bed]["gate_on_max"] >= lim.board_gate_max:
+        return (R_GATE_BOARD, bed)        # the board as jumpered would cut a gate this bed's limit allows
     try:
         _walk(list(iter_records(blob)), (0, 0), lim, bed)
     except _Fail as f:
@@ -1241,8 +1279,17 @@ class Xy2Scan(ScanCard):
     def refusal_text(self, blob: bytes, bad: Optional[Tuple[int, int]]) -> Optional[str]:
         if bad is None:
             return None
+        rule = RULE_NAMES.get(bad[0], bad[0])
+        lim, bed = self.limits, self.bed
+        gate = ""
+        if lim is not None and isinstance(bed, int) and 0 <= bed < len(lim.beds):
+            gate = (f": bed {lim.beds[bed]['name']!r} may hold the gate on for {lim.beds[bed]['gate_on_max'] * TICK * 1e3:.1f} ms, "
+                    f"and the limits block gives the board's own time limit as {lim.board_gate_max * TICK * 1e3:.1f} ms "
+                    f"(measured with JP2 as fitted, or the shortest it could be with JP2 open)")
+        if bad[0] in (R_BED, R_GATE_BOARD):                         # these two name a bed, not a record
+            return f"{rule} for bed {bad[1]}" + (gate if bad[0] == R_GATE_BOARD else "")
         op = OP_NAMES.get(REC.unpack_from(blob, REC.size * bad[1])[0], "?") if bad[1] * REC.size < len(blob) else "?"
-        return f"{RULE_NAMES.get(bad[0], bad[0])} at record {bad[1]} ({op})"
+        return f"{rule} at record {bad[1]} ({op})" + (gate if bad[0] == R_GATE_LONG else "")
 
     def list_time(self) -> Optional[float]:
         st = self.status()

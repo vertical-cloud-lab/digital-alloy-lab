@@ -28,7 +28,7 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020002u /* 2.0.2: the head's fixed status bits are always required */
+#define XY2_FW_VERSION 0x00020003u /* 2.0.3: every bed's gate-on limit under the board's own (board_gate_max) */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
 #define XY2_MAX_RECORDS 16384 /* per list: 192 KiB each, two lists */
@@ -76,6 +76,7 @@ enum {
     XY2_RULE_OP = 1, XY2_RULE_NO_END, XY2_RULE_BOX, XY2_RULE_NO_SPEED, XY2_RULE_SPEED_FLOOR, XY2_RULE_MARK_SHORT,
     XY2_RULE_RUN_SLOW, XY2_RULE_POWER, XY2_RULE_ON_DELAY, XY2_RULE_OFF_DELAY, XY2_RULE_POLY_DELAY,
     XY2_RULE_MARK_DELAY, XY2_RULE_GATE_LONG, XY2_RULE_CORR, XY2_RULE_BED, XY2_RULE_ARG, XY2_RULE_STALL,
+    XY2_RULE_GATE_BOARD,
 };
 /* faults */
 enum {
@@ -123,6 +124,7 @@ typedef struct {
     int16_t on_delay_max;
     uint32_t status_mask_min;
     uint8_t status_shift; /* where the status word's bit 0 sits in the 20-bit STATUS frame: 1 as documented */
+    uint32_t board_gate_max; /* the installed board's own gate-on time limit as measured, ticks: beds must be below */
     uint8_t n_beds;
     xy2_bed_t bed[XY2_MAX_BEDS];
     uint32_t crc; /* the limits hash */

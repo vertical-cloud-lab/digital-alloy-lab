@@ -150,7 +150,7 @@ with NAK `LIMITS`.
 | 37 | `status_shift` | u8 | where bit 0 of the head's status word sits in the 20-bit STATUS frame (§2.1): 1 by the makers' documents, 0-4. Confirmed on the bench (§6) |
 | 38 | (reserved) | 2 × u8 | 0 |
 | 40 | `bed[4]` | 4 × 20 bytes | each `x_min i16, x_max i16, y_min i16, y_max i16` (the bed's box in field bits, before correction; FW-7), `gate_on_max u32` (the longest gate-on time of one run, ticks; FW-8's "longest gate-on time per bed"), `name` 8 bytes (ASCII, zero-padded) |
-| 120 | (reserved) | u32 | 0 |
+| 120 | `board_gate_max` | u32 | the installed board's own gate-on time limit (its dwell timer, permit P3), in ticks: measured with JP2 as fitted, or 7530 (75.3 ms, the shortest it could be with JP2 open; simulated) until it is. The Pico can't read JP2, so this number stands for it. Every bed's `gate_on_max` must be below it (rule 18, §3.2; firmware 2.0.3) |
 | 124 | `crc` | u32 | CRC-32 over bytes 0-123: **the limits hash** |
 
 Well formed means:
@@ -159,7 +159,10 @@ Well formed means:
 - `mark_len_min ≥ 1`, `speed_floor ≥ 1`, `power_max ≥ 1`;
 - `−2500 ≤ on_delay_min ≤ 0 ≤ off_minus_on_max`, and `on_delay_min ≤ on_delay_max ≤ 2500` (±1.25 ms: the executor's
   lookahead and frame ring, §3.3).
-- `status_shift ≤ 4` (a 16-bit word in a 20-bit frame).
+- `status_shift ≤ 4` (a 16-bit word in a 20-bit frame);
+- `board_gate_max ≥ 1`. A block written before this field existed has 0 here and is not well formed: write it again.
+
+`xy2.default_limits(board_dwell_s=...)` makes the block for a board whose time limit was measured: each bed gets what its programs need (67.7 ms for the round beds and S2, 300 ms for the T3 bars), and never more than 0.9 of the board's time (0.9 is an estimate for the timer's drift, not a measured figure). With no time given it is made for 75.3 ms, so the T3 bed's 292.7 ms contours are refused (`GATE_LONG`) until the board has JP2 fitted, its time measured that way, and the block written from it. A board that measures under 325 ms with JP2 fitted is too short for those contours with a tenth in hand, and they stay refused.
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
 
@@ -243,8 +246,9 @@ index (for a run's rules, the index of the run's last mark). The list stays inva
 | 15 | `BED` | (CONFIG) a bed the limits block doesn't define |
 | 16 | `ARG` | a field out of range: a POWER code outside 0-65535, a negative WAIT or jump delay, DIGITAL_OUT bits other than bit 0, a move longer than 2³¹ ticks |
 | 17 | `STALL` | more than 256 records in a row that take no frames (index: the 257th). The executor reads at most 24 records a frame (§3.3), so a long run of them would starve the frames |
+| 18 | `GATE_BOARD` | any list, when the active bed's `gate_on_max` is not below the limits block's `board_gate_max`: the board's own timer would cut a gate this bed's limit allows, in the middle of a layer. Index = the bed |
 
-The checks run in this order within a record: `OP`, `NO_END`, then the record's own rules in the table's order. A run's
+`GATE_BOARD` is checked first, before any record. The checks then run in this order within a record: `OP`, `NO_END`, then the record's own rules in the table's order. A run's
 `RUN_SLOW` and then `GATE_LONG` are checked at its last mark, after that mark's own rules. `STALL` for a record is
 checked just before the next record's `OP`.
 
@@ -354,5 +358,9 @@ A latched fault needs RESET_FAULT, then ARM.
 - The DAC's full scale: the board's 0-10 V output reads about 9.970 V at code 65535 (simulated). Calibrate code to
   volts with a meter, then volts to watts with the power meter. The DAC updates 3.33 µs into each frame (simulated):
   scope the analog output against the gate and fold the offset into the laser delays if it matters.
-- The limits: set `power_max`, the delay bounds and each bed's box and `gate_on_max` from the delay test pattern and
-  the beds' drawings, then write them with the SERVICE jumper fitted, and record the hash.
+- The board's own gate-on time limit, with JP2 as it will be used (open for the round beds, fitted for the T3
+  bars), and again whenever JP2 changes or the Pico moves to another board: time GATE_FINAL on a scope while the
+  gate is held on past the limit (the board's bring-up step 8; guide beam only). Make the limits block from that
+  time with `xy2.default_limits(board_dwell_s=...)`, so that every bed's `gate_on_max` is under it (§2.2).
+- The limits: set `power_max`, the delay bounds and each bed's box from the delay test pattern and the beds'
+  drawings, then write them with the SERVICE jumper fitted, and record the hash.

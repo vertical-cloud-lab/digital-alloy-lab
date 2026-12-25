@@ -133,6 +133,8 @@ bool xy2_limits_decode(const uint8_t raw[XY2_LIMITS_SIZE], xy2_limits_t *l) {
     t.status_mask_min = rd32(raw + 32);
     t.status_shift = raw[37];
     if (t.status_shift > XY2_STATUS_SHIFT_MAX) return false;
+    t.board_gate_max = rd32(raw + 120);
+    if (t.board_gate_max < 1) return false;
     t.crc = rd32(raw + 124);
     if (t.mark_len_min < 1 || t.speed_floor < 1 || t.power_max < 1) return false;
     if (!(XY2_ON_DELAY_FLOOR <= t.on_delay_min && t.on_delay_min <= 0 && 0 <= t.off_minus_on_max)) return false;
@@ -173,6 +175,10 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
     } while (0)
     if (bed >= l->n_beds) FAIL(XY2_RULE_BED, bed);
     const xy2_bed_t *B = &l->bed[bed];
+    /* The board's own timer cuts the gate after board_gate_max, whatever this code allows: a bed whose limit is not
+     * below it (the wrong T_MAX jumper for this bed, or a limit not set from this board's measured time) is refused
+     * here, when the list is loaded, and not by the board in the middle of a layer. */
+    if (B->gate_on_max >= l->board_gate_max) FAIL(XY2_RULE_GATE_BOARD, bed);
     int32_t jump_v = 0, mark_v = 0;
     int64_t jump_delay = 0, mark_delay = 0, poly_delay = 0, on_d = 0, off_d = 0;
     int64_t t = 0, t_prev = 0, run_t0 = 0;
