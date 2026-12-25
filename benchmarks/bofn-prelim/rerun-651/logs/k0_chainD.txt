@@ -1,0 +1,8 @@
+tiered_nofloor 0.0 0
+ei_nofloor 0.0 0
+tiered_nofloor 0.0 1
+ei_nofloor 0.0 1
+tiered_nofloor 0.0 2
+ei_nofloor 0.0 2
+tiered_nofloor 0.0 3
+ei_nofloor 0.0 3

@@ -1,0 +1,113 @@
+seeds done (new): {'pkgfn': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'pkgfn_free': [0], 'eifn_reuse': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'eifn': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'ei': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'tiered': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'tiered_naive': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'random': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'tiered_nofloor': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'ei_nofloor': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], 'tiered_naive_nofloor': [0, 1, 2]}
+
+== best alloy at $25k / $50k / $100k (all seeds each arm has) ==
+pKGFN (picks the stage)                                 old: n=20  62.0% ± 5.2  69.6% ± 3.5  83.8% ± 1.8
+pKGFN (picks the stage)                                 new: n=20  64.0% ± 3.6  72.3% ± 3.3  83.9% ± 1.6
+pKGFN, any alloy                                        old: n=20  51.2% ± 6.4  60.6% ± 5.2  81.6% ± 4.7
+pKGFN, any alloy                                        new: n= 1  71.9% ± 0.0  71.9% ± 0.0  89.8% ± 0.0
+BOFN + powder reuse                                     old: n=20  61.0% ± 6.1  73.8% ± 5.1  90.0% ± 2.4
+BOFN + powder reuse                                     new: n=20  58.8% ± 6.9  76.2% ± 5.1  89.1% ± 3.7
+BOFN, full pipeline                                     old: n=20  50.1% ± 6.1  76.8% ± 4.6  85.8% ± 4.1
+BOFN, full pipeline                                     new: n=20  55.0% ± 7.0  77.1% ± 5.4  87.7% ± 4.6
+Standard BO                                             old: n=20  48.5% ± 6.8  63.2% ± 5.2  83.8% ± 2.8
+Standard BO                                             new: n=20  44.4% ± 7.1  59.5% ± 6.0  73.2% ± 5.8
+Tiered screening                                        old: n=20  46.1% ± 5.0  55.9% ± 3.5  62.7% ± 2.2
+Tiered screening                                        new: n=20  41.6% ± 5.7  49.4% ± 4.7  57.6% ± 3.6
+Tiered, no powder reuse                                 old: n=20  44.5% ± 5.3  51.6% ± 4.2  57.4% ± 3.3
+Tiered, no powder reuse                                 new: n=20  41.0% ± 5.8  48.1% ± 4.9  58.6% ± 3.4
+Random                                                  old: n=20  52.2% ± 5.2  61.1% ± 3.8  68.4% ± 2.2
+Random                                                  new: n=20  52.2% ± 5.2  61.1% ± 3.8  68.4% ± 2.2
+Tiered screening, GP without the 0.25 scale floor       new: n=20  48.0% ± 5.3  57.5% ± 3.5  63.2% ± 2.2
+Standard BO, GP without the 0.25 scale floor            new: n=20  52.6% ± 6.2  65.0% ± 5.8  79.7% ± 5.2
+Tiered, no reuse, GP without the 0.25 scale floor       new: n= 3  55.0% ± 8.4  61.4% ± 3.2  65.1% ± 0.5
+
+== same, old restricted to the seeds the new arm has ==
+pKGFN (picks the stage)        n=20 old 62.0% ± 5.2  69.6% ± 3.5  83.8% ± 1.8 | new 64.0% ± 3.6  72.3% ± 3.3  83.9% ± 1.6
+pKGFN, any alloy               n= 1 old 48.4% ± 0.0  74.0% ± 0.0  90.8% ± 0.0 | new 71.9% ± 0.0  71.9% ± 0.0  89.8% ± 0.0
+BOFN + powder reuse            n=20 old 61.0% ± 6.1  73.8% ± 5.1  90.0% ± 2.4 | new 58.8% ± 6.9  76.2% ± 5.1  89.1% ± 3.7
+BOFN, full pipeline            n=20 old 50.1% ± 6.1  76.8% ± 4.6  85.8% ± 4.1 | new 55.0% ± 7.0  77.1% ± 5.4  87.7% ± 4.6
+Standard BO                    n=20 old 48.5% ± 6.8  63.2% ± 5.2  83.8% ± 2.8 | new 44.4% ± 7.1  59.5% ± 6.0  73.2% ± 5.8
+Tiered screening               n=20 old 46.1% ± 5.0  55.9% ± 3.5  62.7% ± 2.2 | new 41.6% ± 5.7  49.4% ± 4.7  57.6% ± 3.6
+Tiered, no powder reuse        n=20 old 44.5% ± 5.3  51.6% ± 4.2  57.4% ± 3.3 | new 41.0% ± 5.8  48.1% ± 4.9  58.6% ± 3.4
+Random                         n=20 old 52.2% ± 5.2  61.1% ± 3.8  68.4% ± 2.2 | new 52.2% ± 5.2  61.1% ± 3.8  68.4% ± 2.2
+
+== headline ratios (matched seeds) ==
+| Method vs baseline | seeds | level (baseline's $100k mean) | method reaches it at | baseline at | ratio | 90% CI, unpaired (README) | 90% CI, paired | P(ratio ≥ 3), paired | ratio at 55% / 60% / 65% of the optimum |
+|---|---|---|---|---|---|---|---|---|---|
+| pKGFN (picks the stage) (old) vs Tiered screening (old) | 20 | 62.7% | $26.50k | $99.50k | 3.75× | 2.14–5.66× | 2.25–5.61× | 0.76 | 2.4× / 4.0× / base never |
+| pKGFN (picks the stage) (new) vs Tiered screening (new) | 20 | 57.6% | $18.50k | $99.75k | 5.39× | 3.54–11.74× | 4.24–7.53× | 0.99 | 5.4× / base never / base never |
+| pKGFN (picks the stage) (new) vs Tiered screening (old) | 20 | 62.7% | $21.25k | $99.50k | 4.68× | 2.51–6.32× | 2.82–5.38× | 0.89 | 2.8× / 4.2× / base never |
+| BOFN + powder reuse (old) vs Tiered screening (old) | 20 | 62.7% | $26.25k | $99.50k | 3.79× | 2.22–5.94× | 2.58–5.54× | 0.75 | 2.6× / 4.0× / base never |
+| BOFN + powder reuse (new) vs Tiered screening (new) | 20 | 57.6% | $25.00k | $99.75k | 3.99× | 2.32–7.82× | 2.70–5.87× | 0.89 | 3.8× / base never / base never |
+| pKGFN (picks the stage) (old) vs Random (old) | 20 | 68.4% | $36.50k | $92.75k | 2.54× | 1.12–5.08× | 1.13–4.42× | 0.23 | 1.6× / 2.2× / 2.9× |
+| pKGFN (picks the stage) (new) vs Random (new) | 20 | 68.4% | $37.75k | $92.75k | 2.46× | 1.53–4.36× | 1.53–3.95× | 0.32 | 1.9× / 2.4× / 3.3× |
+| BOFN + powder reuse (new) vs Random (new) | 20 | 68.4% | $40.00k | $92.75k | 2.32× | 1.68–3.71× | 1.73–3.71× | 0.24 | 1.3× / 1.7× / 2.5× |
+| BOFN, full pipeline (new) vs Random (new) | 20 | 68.4% | $38.00k | $92.75k | 2.44× | 1.83–3.64× | 1.74–3.58× | 0.06 | 1.2× / 1.4× / 2.4× |
+| Standard BO (new) vs Random (new) | 20 | 68.4% | $71.75k | $92.75k | 1.29× | 0.00–2.20× | 0.00–2.20× | 0.00 | 0.9× / 0.9× / 1.4× |
+| pKGFN, any alloy (new) vs Random (new) | 1 | 74.0% | $51.25k | $88.50k | 1.73× | 1.73–1.73× | 1.73–1.73× | 0.00 | 11.1× / 11.1× / 5.5× |
+| Random (old) vs Tiered screening (old) | 20 | 62.7% | $76.00k | $99.50k | 1.31× | 1.02–3.37× | 1.05–3.37× | 0.09 | 1.5× / 1.8× / base never |
+| Random (new) vs Tiered screening (new) | 20 | 57.6% | $38.00k | $99.75k | 2.62× | 1.08–11.74× | 1.13–11.74× | 0.45 | 2.9× / base never / base never |
+| pKGFN (picks the stage) (new) vs Standard BO (new) | 20 | 73.2% | $60.00k | $97.00k | 1.62× | 0.97–4.56× | 0.98–3.50× | 0.10 | 2.1× / 2.6× / 2.4× |
+| pKGFN (picks the stage) (new) vs BOFN, full pipeline (new) | 20 | 87.7% | never | $97.00k | never reaches it | 0.00–1.15× | 0.00–1.03× | 0.00 | 1.6× / 1.7× / 1.4× |
+| pKGFN (picks the stage) (new) vs Tiered screening, GP without the 0.25 scale floor (new) | 20 | 63.2% | $23.50k | $95.75k | 4.07× | 2.36–6.08× | 2.71–5.89× | 0.88 | 2.6× / 3.4× / base never |
+| pKGFN (picks the stage) (new) vs Standard BO, GP without the 0.25 scale floor (new) | 20 | 79.7% | $98.00k | $97.00k | 0.99× | 0.00–2.46× | 0.00–2.14× | 0.00 | 1.9× / 1.9× / 1.7× |
+| pKGFN, any alloy (new) vs Tiered screening (new) | 1 | 60.9% | $8.00k | $94.50k | 11.81× | 11.81–11.81× | 11.81–11.81× | 1.00 | 9.7× / 11.8× / base never |
+
+== rec_printed (credits untested builds) at $100k ==
+pKGFN (picks the stage)        old: n=20 85.9% ± 1.5
+pKGFN (picks the stage)        new: n=20 88.0% ± 1.6
+pKGFN, any alloy               old: n=20 84.5% ± 4.3
+pKGFN, any alloy               new: n=1 89.8% ± 0.0
+BOFN + powder reuse            old: n=20 90.0% ± 2.4
+BOFN + powder reuse            new: n=20 89.1% ± 3.7
+Tiered screening               old: n=20 62.7% ± 2.2
+Tiered screening               new: n=20 57.6% ± 3.6
+
+== KG fallback ==
+{'pkgfn': {'old': (4, 492, 10), 'new': (0, 1491, 20)}, 'pkgfn_free': {'old': (0, 0, 0), 'new': (0, 83, 1)}}
+
+== corner picks (share of chosen continuous coordinates at a bound) ==
+ei                     36% of coordinates at a bound; 128/460 picks with 4+ of 7 coordinates at a bound
+ei_nofloor             27% of coordinates at a bound; 72/460 picks with 4+ of 7 coordinates at a bound
+tiered                 61% of coordinates at a bound; 346/529 picks with 2+ of 3 process settings at a bound
+tiered_nofloor         45% of coordinates at a bound; 234/507 picks with 2+ of 3 process settings at a bound
+tiered_naive           62% of coordinates at a bound; 299/460 picks with 2+ of 3 process settings at a bound
+tiered_naive_nofloor   41% of coordinates at a bound; 26/69 picks with 2+ of 3 process settings at a bound
+eifn                   33% of coordinates at a bound; 70/460 picks with 4+ of 7 coordinates at a bound
+eifn_reuse             33% of coordinates at a bound; 87/579 picks with 4+ of 7 coordinates at a bound
+
+== acquisition gains, new vs old list ==
+| Planner | decisions | median new / old-list | 10th–90th percentile | share where new > old-list by >1% |
+|---|---|---|---|---|
+| BOFN, full pipeline | 441 | 1.62× | 1.19–3.74× | 100% |
+| BOFN + powder reuse | 559 | 1.77× | 1.22–3.96× | 100% |
+| Standard BO | 460 | 1.39× | 1.03–2.53× | 93% |
+| Tiered screening | 529 | 1.37× | 1.03–85.56× | 95% |
+| Tiered, no powder reuse | 460 | 1.45× | 1.02–38.75× | 95% |
+
+| Planner | stage | steps | discrete inner set gives < 1% of the continuous KG | median continuous / discrete, other steps |
+|---|---|---|---|---|
+| pKGFN (picks the stage) | A | 1153 | 75% | 4.43× |
+| pKGFN (picks the stage) | C | 1490 | 85% | 8.92× |
+| pKGFN (picks the stage) | L | 1132 | 34% | 3.68× |
+| pKGFN (picks the stage) | T | 1275 | 85% | 10.14× |
+| pKGFN, any alloy | A | 71 | 92% | 3.75× |
+| pKGFN, any alloy | A+L | 61 | 28% | 4.16× |
+| pKGFN, any alloy | A+L_any | 61 | 33% | 4.00× |
+| pKGFN, any alloy | A_any | 71 | 92% | 8.11× |
+| pKGFN, any alloy | C | 83 | 84% | 3.90× |
+| pKGFN, any alloy | L | 61 | 48% | 4.24× |
+| pKGFN, any alloy | T | 81 | 86% | 23.62× |
+
+== wall time per run (s), new ==
+pkgfn                  n=20 median 3438  max 4074  iterations median 75
+pkgfn_free             n=1 median 4886  max 4886  iterations median 83
+eifn_reuse             n=20 median 233  max 413  iterations median 29
+eifn                   n=20 median 125  max 188  iterations median 23
+ei                     n=20 median 32  max 49  iterations median 23
+tiered                 n=20 median 82  max 102  iterations median 26
+tiered_naive           n=20 median 54  max 66  iterations median 23
+random                 n=20 median 17  max 24  iterations median 0
+tiered_nofloor         n=20 median 95  max 140  iterations median 26
+ei_nofloor             n=20 median 41  max 46  iterations median 23
+tiered_naive_nofloor   n=3 median 66  max 71  iterations median 23
