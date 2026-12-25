@@ -130,7 +130,42 @@ Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, line
 
 ## Which planners to keep, and which hand-written code to delete
 
-⟨KEEP DELETE⟩
+**Keep, as the reference planners from now on:**
+- **Standard BO: `ax_standard_bo.py`** (Ax defaults). It matches the stored planner at
+  `kappa = 1` and 0.5. At `kappa = 0` it trails it, because of its box-wide search (see the
+  short answer). That is how Ax behaves for anyone who uses its defaults, so it is the fair
+  baseline; quote the stored number next to it at `kappa = 0`.
+- **Tiered screening: `tiered_lib.py`** (BoTorch). It matches the stored planner at
+  `kappa = 1`, where both sit at the shortlist's ceiling. At `kappa = 0` and 0.5 it is about
+  6 points lower, which is not significant on 12 seeds.
+- **BOFN with powder reuse: `bofn_reuse.py` and `network.py`** (BoTorch). It matches or beats
+  the stored planner at `kappa = 1`.
+- **Random: the stored code** (`policies.run("random", …)`). The re-run is identical.
+- **pKGFN: the authors' code through `pkgfn_authors.py`.** It is the method as published.
+  Finishing its runs needs a cluster (below). Until they exist, label the stored pKGFN numbers
+  as a hand-written approximation that behaves differently: it prints existing powders first
+  and rarely runs CALPHAD.
+
+**Delete once the library planners replace them in the main README:**
+
+| Hand-written code | Lines | Replaced by |
+|---|---|---|
+| `TinyGP` in `../bofn_alloy.py` | 113–156 | BoTorch `SingleTaskGP` (Ax, tiered) |
+| `Network` in `../bofn_alloy.py` (node GPs, network samples, KG) | 253–325 | `network.py` (BOFN), the authors' `GaussianProcessNetwork` (pKGFN) |
+| `eps_for`, `network_ei_pool`, `expected_improvement` in `../policies.py` | 67–71, 112–125 | `qLogExpectedImprovement`, `LogExpectedImprovement` |
+| The standard BO, tiered and BOFN-with-reuse branches of `run_full_policy` in `../policies.py` | 140–239 | `ax_standard_bo.py`, `tiered_lib.py`, `bofn_reuse.py` |
+| `run_pkgfn` in `../policies.py` | 240–410 | `pkgfn_authors.py`, once its runs are done |
+| `../rerun-651/policies_opt.py` and `../rerun-651/netacq.py` | all (855) | the library planners |
+
+Keep the benchmark itself: `AlloyTruth`, `Data`, `Lab`, `design_of_build`, `sobol` and
+`local_perturb` in `../bofn_alloy.py`; `initial_data`, `calphad_shortlist` and the random branch
+in `../policies.py`; and `../analyze.py`. One dependency must move first: `policies.recommend`
+and `Recorder` score every stored planner's recommendation with the hand-written `Network`.
+Switch them to `network.py` before deleting `Network`.
+
+The stored variants without a library version here can't go until one exists:
+- full-pipeline BOFN (`eifn`): `bofn_reuse.py` with the reuse option switched off;
+- `tiered_naive`, `pkgfn_free` and `pkgfn_la`.
 
 ## How the runs were made
 
@@ -153,7 +188,41 @@ Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, line
 
 ## What didn't fit, and how to finish it
 
-⟨REMAINING⟩
+⟨REMAINING LIST⟩
+
+**Setup** (from the repository root):
+
+```bash
+# library planners (Ax, BoTorch): Python 3.14
+uv venv -p 3.14 /tmp/libref-venv
+uv pip install --python /tmp/libref-venv/bin/python -r benchmarks/bofn-prelim/library-reference/env/libref-requirements.txt \
+    --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu
+# the authors' pKGFN: their pinned environment and their code at commit 501924b, plus upstream.patch
+uv venv -p 3.9 /tmp/pkgfn-venv
+uv pip install --python /tmp/pkgfn-venv/bin/python -r benchmarks/bofn-prelim/library-reference/env/pkgfn-requirements.txt \
+    --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu
+git clone https://github.com/frazier-lab/partial_kgfn /tmp/upstream/partial_kgfn
+git -C /tmp/upstream/partial_kgfn checkout 501924b9568f834920e9e5502135107d3be85a02
+git -C /tmp/upstream/partial_kgfn apply "$PWD/benchmarks/bofn-prelim/library-reference/upstream.patch"
+```
+
+**Run or resume one cell** (each resumes from its own `ckpt/` state; one thread per process):
+
+```bash
+cd benchmarks/bofn-prelim/library-reference
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+# pKGFN at the search effort used here (change 7); PKGFN_SRC points at the patched checkout
+export PKGFN_SRC=/tmp/upstream/partial_kgfn PKGFN_EFFORT=reduced PKGFN_KG_RESTARTS=2 PKGFN_KG_RAW=16 \
+       PKGFN_TS_RESTARTS=10 PKGFN_TS_RAW=100 PKGFN_INIT_CHUNK=4
+/tmp/pkgfn-venv/bin/python common.py pkgfn_ref 1 0      # resumes seed 0 from ckpt/k1/pkgfn_ref_s0/latest.pt
+/tmp/libref-venv/bin/python common.py bofn_reuse_lib 0.5 3
+# or a whole queue, each cell under its own memory cap (needs sudo for systemd-run)
+/tmp/libref-venv/bin/python run_queue.py queue_p.txt --slots 2 --total-gb 7
+```
+
+On a cluster, give each cell one core and about 4 GB (pKGFN) or 1–2 GB (the rest), for
+example a job array over the lines of a queue file, with
+`common.py $(sed -n "${SLURM_ARRAY_TASK_ID}p" queue_p.txt)`.
 
 ## Files
 
