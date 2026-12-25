@@ -106,6 +106,10 @@ The wider search against the published one, split by where the runs end (24 seed
 
 On the 16 seeds where neither the wider-search MAP run nor ORC's SAAS (a) run ends stuck, wider-search MAP - SAAS (a): -0.49 [-1.17, +0.23], p 0.202, first better on 12 of 16 (3.1x).
 
+On the 13 seeds where neither ORC's published MAP run nor ORC's SAAS (a) run ends stuck, that MAP run - SAAS (a): +0.09 [-0.58, +0.75], p 0.787, first better on 6 of 13 (1.2x).
+
+On the 13 seeds where neither the default-prior MAP run with the published search nor ORC's SAAS (a) run ends stuck, that MAP run - SAAS (a): -0.24 [-0.83, +0.38], p 0.453, first better on 8 of 13 (1.7x).
+
 **Calibration, step by step.** The runner's `old` rerun has ORC's recorded regrets at every step on 0 of 24 seeds. First step at which they differ, by seed: 0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 2, 9: 1, 10: 1, 11: 3, 12: 2, 13: 2, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 2.
 
 **Along the run** (`regret_best_observed`, the 24 seeds `dimscaled` has; d as above, with its factor):

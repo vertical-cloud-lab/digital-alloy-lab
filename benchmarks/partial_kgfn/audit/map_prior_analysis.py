@@ -161,6 +161,14 @@ def main() -> None:
                         dd = lg([wide[s] for s in ss]) - lg([saas[s] for s in ss])
                         L += [f"On the {len(ss)} seeds where neither the wider-search MAP run nor ORC's SAAS (a) run ends stuck, "
                               f"wider-search MAP - SAAS (a): {paired(dd, rng)}.", ""]
+                    # the same under the published search: is MAP against SAAS only a count of stuck runs there?
+                    for label, col in (("ORC's published MAP run", cols["ORC MAP"]),
+                                       ("the default-prior MAP run with the published search", narrow)):
+                        ss = [s for s in sorted(set(col) & set(saas)) if col[s] <= 0.01 and saas[s] <= 0.01]
+                        if len(ss) >= 3:
+                            dd = lg([col[s] for s in ss]) - lg([saas[s] for s in ss])
+                            L += [f"On the {len(ss)} seeds where neither {label} nor ORC's SAAS (a) run ends stuck, "
+                                  f"that MAP run - SAAS (a): {paired(dd, rng)}.", ""]
         if runs.get("old"):  # the calibration step by step: where does the runner's unchanged arm leave ORC's run?
             first = {}
             for sd, r in sorted(runs["old"].items(), key=lambda t: int(t[0])):

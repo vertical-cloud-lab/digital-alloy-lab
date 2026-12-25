@@ -24,19 +24,22 @@ up is what several of the numbers are taken to mean, and two baselines.
 
 **Standing.** pKGFN ends below EIFN on the LPBF network from about 12 full evaluations on (1.3
 to 1.9 times, against either EIFN arm and on every score an experimenter could compute);
-aligned draws (a) end below the median model (d) there; a fully Bayesian SAAS fit ends below a
+aligned draws (a) end below the median model (d) there on the oracle score the text reports (1.5
+to 1.6 times; on the model's recommendation the direction is the same and the interval reaches 0,
+finding 10); a fully Bayesian SAAS fit ends below a
 MAP fit there (by 2.5 times once the MAP fit has current priors); exact conditioning, one Sobol sequence for all nodes, and the batch results at
 q = 12 and 24.
 
 **Standing with a smaller number.** "Still 1.5 times lower at 24": 1.3 to 1.5, and 1.33 with
-p = 0.21 against the baseline the request named (finding 6). "Keep the SAAS prior ... 8, 16 and
-4.9 times": the MAP arm has priors BoTorch dropped in 0.12, and with the installed default the
-4.9 becomes 2.5, the 16 becomes none at the end of the budget (SAAS gets there sooner), and the 8
-becomes 4.2 with an interval that touches 1 (finding 4), and none once the MAP arm's acquisition
-search is widened as well; with the published priors the wider search changes nothing (finding
-9).
+p = 0.21 against the baseline the request named (finding 6). "Keep the SAAS prior ... 4.9
+times" on the LPBF network: the MAP arm has priors BoTorch dropped in 0.12, and with the
+installed default the 4.9 becomes 2.5 (finding 4).
 
-**Not standing as written.** "At every budget": true on one of the two published scores; by
+**Not standing as written.** The same recommendation's "8 and 16 times" on the 20-input Manu:
+with the installed default priors the 16 becomes none at the end of the budget (SAAS gets there
+sooner), and the 8 becomes 4.2 with an interval that touches 1 (finding 4), and none once the
+MAP arm's acquisition search is widened as well; with the published priors the wider search
+changes nothing (finding 9). "At every budget": true on one of the two published scores; by
 PR 381's own rule EIFN leads for the first 5 evaluations (finding 5). "Not through staged
 screening" and the multi-step rule it calls for: composition and powder are worth under a tenth
 of anyone's regret on this problem, so it cannot test screening (finding 1). "The knowledge
@@ -63,9 +66,9 @@ its end, where its recommendation stays 0.045 short in one input (finding 8).
 |---|---|---|
 | Carry aligned draws, (a) | PR 381, recommendation 1 | Stands. Pairing, estimator and gradients verified. |
 | (d) is a fallback; 1.6x behind (a) on the LPBF network | recommendation 2, narration `s2_result` | Stands on the oracle score (1.5x to 1.6x, steady over the last third). By the model's recommendation it is 1.2x to 1.8x over the last five steps and 1.4x over the last third, with an interval reaching 0 (finding 10). |
-| Keep the SAAS prior: MAP 8x and 16x behind on the 20-input Manu, 4.9x on the LPBF network | recommendation 3, `s2_result`, `s6_draws` | The direction stands, the numbers do not (finding 4): the MAP arm has BoTorch's pre-0.12 priors. With the installed default: 2.5x on the LPBF network (from 4.9x); level at the end of the budget for pKGFN on the 20-input Manu (from 16x), where SAAS gets there sooner; 4.2x for EIFN there (from 8x), with an interval that touches 1, and level once the MAP arm's acquisition search is widened as well (finding 9). |
+| Keep the SAAS prior: MAP 8x and 16x behind on the 20-input Manu, 4.9x on the LPBF network | recommendation 3, `s2_result`, `s6_draws` | The direction stands on the LPBF network; none of the three numbers does (finding 4): the MAP arm has BoTorch's pre-0.12 priors. With the installed default: 2.5x on the LPBF network (from 4.9x); level at the end of the budget for pKGFN on the 20-input Manu (from 16x), where SAAS gets there sooner; 4.2x for EIFN there (from 8x), with an interval that touches 1, and level once the MAP arm's acquisition search is widened as well (finding 9), so on the 20-input Manu a lead for SAAS at the end of the budget is not shown. |
 | Don't pass moments down the DAG | recommendation 4 | Recomputes. Not re-examined further. |
-| Batches: MC pending points with local starts; `sample_around_best` 2.0x lower at q = 2 | recommendation 5 | Stands. The q = 2 figure excludes 0 or not depending on the floor, the test and one run (finding 11). |
+| Batches: MC pending points with local starts; `sample_around_best` 2.0x lower at q = 2 | recommendation 5 | The recommendation stands (`sample_around_best` is nowhere worse). The bold q = 2 figure does not stand as written: its interval excludes 0 or not depending on the floor, the test and one run (finding 11). |
 | Condition fantasy models exactly; they lead at q = 12 and 24 | recommendation 6, `s3_large` | Stands. q = 12 is the weaker of the two (27 of 48 seeds). |
 | One Sobol sequence for all nodes | recommendation 7 | Stands (index correlation 0.64 against 0.02). |
 | Greedy batches are fine | recommendation 8 | Recomputes. Not re-run. |
@@ -98,11 +101,11 @@ numbers to this file's and says what happened to each.
 | 10, what the benchmark measures | the next section | Survives. |
 | 11, "on Manu pKGFN ends 12x behind EIFN" | finding 8 | **True at the end of the budget only.** pKGFN is 8 to 37 times ahead up to half of it, level at two thirds, and ahead throughout on the 20-input Manu. It is a mixed result the text does not report, not a counterexample. |
 | 12, EIFN's acquisition search stops short | finding 9 | **Changed twice.** At single steps it holds on item C's arms (three states) and not on the arm pKGFN is compared with, whose search is steady at 6 of 6 states and which ends no lower than item C's (a) runs; so "the EIFN baseline is held back by its search" is not supported as written. Whole-run reruns of the MAP arms then showed what the settings cost where that could be tested: on the 20-input Manu, 5.1x for the arm with the default priors (-0.71 [-1.19, -0.23]), which brings it level with SAAS, and nothing shown for the arm with the published priors; on the LPBF network the same search is not shown to change the MAP arm's final regret (1.2x lower on the best evaluated point, -0.09 [-0.26, +0.08]; 20 seeds). No SAAS arm was rerun. |
-| 13, EIFN's plug-in incumbent | finding 12 | The inconsistency survives. **"It does not look like the cause of that gap" is changed to "untested"**: the split behind it could not have detected an effect of the size of the gap. |
+| 13, EIFN's plug-in incumbent | finding 12 | The inconsistency survives. **"it does not look like the cause of that gap" is changed to "untested"**: the split behind it could not have detected an effect of the size of the gap. |
 | 14, "most of what pKGFN logs as a knowledge gradient is not information" | finding 3 | **Narrowed.** True of every group but the single tracks, which carry 62% of the spend and whose values are mostly information. What survives is sharper: off the single tracks the drift picks the step. The late state quoted in the comment was not the run's own state (next row). |
 | 15, pKGFN's refined score is not reproducible across machines | smaller points | **Withdrawn as stated.** The audit's rebuilds used 1 thread and the runs 2, and NUTS draws depend on the thread count. With 2 threads the runner reproduces every group's logged knowledge gradient at every state rebuilt, and the refined point at all but one. What is left is narrower: the numbers depend on the thread count and no text says so, and the warm start is worth up to 0.2 in log10 at single late states. |
-| 16, the stored optimum and the recommendation grid | smaller points | Survives. |
-| the MAP baseline's outdated prior | finding 4 | Survives, with final numbers: 4.9x becomes 2.5x on the LPBF network (48 seeds; the comment had "about 2.5x" at 38), 16x becomes level at the end of the budget, 8x becomes 4.2x with an interval that touches 1. **Added:** both Manu factors are end points (with pKGFN, SAAS is far ahead of the default-prior MAP for the first half of the budget; with EIFN the gap is a count of runs that end on a local optimum, the same with either prior). **Changed:** "the unchanged arm matches ORC's" rested on results that died with the runner. Rerun, it repeats ORC's runs step for step on the Manu pKGFN arm (4 of 4 seeds) and is level with ORC's arm on the other two (19 and 24 seeds), which is all a rerun on another machine can show there. **Added late in the session:** with a wider acquisition search the 20-input Manu's MAP arm ends level with SAAS (finding 9). |
+| 16, the stored optimum and the recommendation grid | smaller points (the optimum) and finding 5 (the grid) | Survives. |
+| the MAP baseline's outdated prior | finding 4 | Survives, with final numbers: 4.9x becomes 2.5x on the LPBF network (48 seeds; the comment had "about 2.5x" at 38), 16x becomes level at the end of the budget, 8x becomes 4.2x with an interval that touches 1. **Added:** both Manu factors are end points (with pKGFN, SAAS is far ahead of the default-prior MAP for the first half of the budget; with EIFN, under the published search, the gap is in the runs that end on a local optimum, as many with either prior). **Changed:** "the unchanged arm matches ORC's" rested on results that died with the runner. Rerun, it repeats ORC's runs step for step on the Manu pKGFN arm (4 of 4 seeds) and is level with ORC's arm on the other two (19 and 24 seeds), which is all a rerun on another machine can show there. **Added late in the session:** with a wider acquisition search the 20-input Manu's MAP arm ends level with SAAS (finding 9). |
 
 ## What the LPBF benchmark measures
 
@@ -164,7 +167,7 @@ function (SLSQP from many starts), and reports how far the result is from the gl
 
 Edison's independent solve (analytic process optimum per powder, 1,000 random powders and the
 design powders of seeds 0-9; [`audit/edison/`](audit/edison/)) gives the same figures: median
-0.75, largest 1.64, and a best design powder between 0.02 and 0.36. The arms end at 3.5 (pKGFN (a))
+0.75, largest 1.64, and a best design powder between 0.03 and 0.26 on its ten seeds. The arms end at 3.5 (pKGFN (a))
 and 5.4 (EIFN) x 1e-3. In the runs themselves
 ([`audit/decompose_regret.py`](audit/decompose_regret.py)), the part of the final regret that the
 recommended powder accounts for is 0.43 of pKGFN (a)'s mean 5.58 x 1e-3 and 0.62 of EIFN's 7.86:
@@ -493,7 +496,10 @@ kernel was kept so that the priors are the one change. The model the rerun hands
 acquisition is the fitted GP to 1e-13
 (`test_audit.py::test_the_reruns_default_prior_model_is_the_fitted_gp`). Regret at the end of the
 run, as a factor between geometric means with the paired d
-([`audit/map_prior_output.md`](audit/map_prior_output.md) has each arm along the run):
+([`audit/map_prior_output.md`](audit/map_prior_output.md) has each arm along the run). Every
+interval is this audit's bootstrap of the per-seed differences, so in the published column an
+end can differ from the printed one in the second decimal (the text prints the two 20-input Manu
+rows as [+0.28, +1.54] and [+0.82, +1.59]):
 
 | arm (seeds) | published: MAP with the pre-0.12 priors over SAAS (a) | rerun: MAP with the installed default priors over SAAS (a) | the rerun against the published MAP |
 |---|---|---|---|
@@ -527,7 +533,9 @@ The end-of-run factors hide four things.
   priors leave that count at 10 of 24, 7 of them the same seeds, and the rerun is level with
   SAAS until 16 evaluations (from 1.2x behind to 2.0x ahead, every interval including 0). So
   under the published search the prior is not shown to matter on this arm, and MAP against SAAS
-  is a difference in how often a run ends on a local optimum.
+  is a difference in how often a run ends on a local optimum: on the 13 seeds where neither run
+  ends above 0.01 the published MAP arm is level with SAAS (+0.09 [-0.58, +0.75]), and so is the
+  rerun on its 13 (-0.24 [-0.83, +0.38]).
 - **20-input Manu, EIFN: the prior and the search together.** The published search is 4
   restarts from 128 raw samples, the setting chosen for Manu's 4 inputs. Both MAP arms were rerun
   with 16 restarts from 512 raw samples (same models, seeds, designs and iteration limit; finding
@@ -950,14 +958,15 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
 
    On the 20-input Manu the wider search frees 4 of the 10 runs that end on the local optimum of
    finding 4 and strands 1 that did not; on the 13 seeds that end below 0.01 with both searches
-   it ends 5.7 times lower (-0.75 [-1.35, -0.20]), so the gain is in the late, precise steps as
-   well as in the choice of basin. With it the MAP arm is level with the published SAAS (a) arm
+   it ends 5.7 times lower (-0.75 [-1.35, -0.20]), so the wider search's gain is in the late,
+   precise steps as well as in the choice of basin. (That is a gain over a search both published
+   arms share; between those two the gap is in the stuck runs, finding 4.) With it the MAP arm is level with the published SAAS (a) arm
    (-0.09 [-0.75, +0.57]; 5.6e-4 against 6.9e-4), which was searched with the published settings
    (`test_audit.py::test_a_wider_search_lowers_the_20_input_manu_map_arm_to_the_saas_arm`).
    The gain comes late: the two searches are level through 20 evaluations (-0.17 [-0.55, +0.20]
    at 20) and the wider one is ahead at each of the last four (-0.50, -0.63, -0.70 and -0.71 at
    21 to 24, every interval excluding 0). That is the stretch in which the published SAAS arm
-   leaves the narrow-search MAP arm behind (they are level until 16 to 18; finding 4), so the "8 times"
+   leaves the narrow-search MAP arm behind (they are level through 16 evaluations, 1.7 times apart at 20 with an interval that includes 0, and 4.2 at 24; finding 4), so the "8 times"
    and its removal are both about the last sixth of the run.
 
    The second row is the published arm with only its search changed, and it does not gain from the same search (1.3x higher, +0.11 [-0.36, +0.54], p = 0.66; 24 seeds):
@@ -1067,7 +1076,7 @@ established on the recommendation.
 is the oracle one; give the recommendation's factor as an average over the last steps, not the
 end point.
 
-### 11. Issue 343, item E at q = 2: the bold result rests on the 1e-6 regret floor and on two runs (confirmed, and said more narrowly than in the first draft)
+### 11. Issue 343, item E at q = 2: the bold result rests on the 1e-6 regret floor, whose effect is one run (confirmed, and said more narrowly than in the first draft)
 
 **Where.** `orc/analyze.py:31` (`FLOOR = 1e-6`, applied before the log);
 `MCMC_DIMENSION.md:656-658`; PR 381 ("E ... **-0.31 [-0.62, -0.06]**").
@@ -1106,7 +1115,7 @@ the floor" was too strong: that holds for the mean, not for the rank test.
 **Smallest fix or check.** Report the unfloored d next to the floored one wherever a regret under
 1e-6 enters, or state the floor as the resolution of the comparison.
 
-### 12. EIFN's incumbent is a plug-in value, biased upward by a different amount in each arm (confirmed as an inconsistency; whether it moves a published gap is untested)
+### 12. EIFN's incumbent is a plug-in value: above the model's own expected objective in every arm, and above the truth in the (d) and MAP arms (confirmed as an inconsistency; whether it moves a published gap is untested)
 
 **Where.** `orc/lpbf.py:91-97` (`_plugin_objective`) and `:132-134` (`incumbent`), used at
 `:167`. `best_f` is the largest objective of the *propagated node means* over the evaluated
@@ -1144,7 +1153,8 @@ is already close).
 the seeds by whether (d)'s incumbent ever overshot the optimum, found the (a) over (d) gap no
 larger where it did (-0.16 [-0.32, -0.01] on 30 seeds against -0.26 [-0.41, -0.11] on 18;
 correlation with the share of such steps +0.03), and wrote "no sign that it drives a published
-gap". The recheck shows that split could only have detected a difference of 0.31 (80% power),
+gap" in the first draft of this file (in its comment: "it does not look like the cause of that
+gap"). The recheck shows that split could only have detected a difference of 0.31 (80% power),
 more than the whole 0.20 gap, so it tests nothing. A measure that uses the size of the
 inflation instead does go with the gap: the correlation over seeds between the gap and the
 other arm's mean `best_f` minus best true value is -0.33 [-0.55, -0.03] for (d) and
@@ -1163,7 +1173,7 @@ second.
 objective at the evaluated points (`FullyBayesianNetwork.posterior`, `mcmc_network.py:482`) in
 every arm, and rerun (a) and (d) on 8 to 16 seeds.
 
-### 13. Runs do not reproduce across machines: the noise is a hash of the input bytes (confirmed)
+### 13. EIFN runs do not reproduce across machines, and on the LPBF network the noise is a hash of the input bytes (confirmed)
 
 **Where.** `lpbf_problem.py:149-155` (`_noise`: sha256 of the row's bytes seeds the normal draw).
 
@@ -1263,8 +1273,8 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
   and wrote that the refined score does not reproduce across machines. That was the audit's
   error. Rebuilt with 2 threads ([`audit/pkgfn_review_rebuild.py`](audit/pkgfn_review_rebuild.py),
   `PKGFN_REBUILD_THREADS=2`), the runs reproduce on the runner: every group's logged knowledge gradient to 6 digits or better
-  at all 8 states rebuilt (seeds 0, 3, 6 and 7; steps 3, 60, 120 and 180, and seed 0's last
-  step), and the refined point to 1e-9 at 7 of the 8. With 1 thread
+  at all 8 states rebuilt (the 7 later states of finding 3, and seed 0 at step 3), and the
+  refined point to 1e-9 at 7 of the 8. With 1 thread
   the same state (seed 0, step 3) gives a C's-rule regret of 0.020 against the logged 0.043 and a
   CALPHAD knowledge gradient of 6.5e-6 against 2.15e-5. So a rerun or a rebuild must use the run's
   thread count. The job scripts set it (`orc/step3.sbatch:25`); no text says that the numbers
@@ -1306,8 +1316,8 @@ the first half of the budget and then stays on a plateau one input short of the 
 
 **EIFN's own search is a gap of another kind.** It optimizes its acquisition with BoTorch's
 multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, but from 4 restarts and 128 raw
-samples whatever the dimension. On the 20-input Manu that costs the MAP arm a factor of 5 in
-final regret (finding 9). On the LPBF network single steps of item C's arms stop short of what another seed finds, and a whole-run rerun of the MAP arm with the wider search ends 1.2 times lower with an interval that includes 0 (20 seeds). On the `sample_around_best` arm that issue 464 compares pKGFN with, the
+samples whatever the dimension. On the 20-input Manu that costs the MAP arm with the default priors a factor of 5 in
+final regret, and the arm with the published priors nothing that 24 seeds can show (finding 9). On the LPBF network single steps of item C's arms stop short of what another seed finds, and a whole-run rerun of the MAP arm with the wider search ends 1.2 times lower with an interval that includes 0 (20 seeds). On the `sample_around_best` arm that issue 464 compares pKGFN with, the
 search is steady at every state checked and that arm ends no lower than item C's, so no cost to
 issue 464's baseline is shown; none is excluded either, since no SAAS arm was rerun with a wider
 search.
@@ -1345,7 +1355,7 @@ the search can settle.
   bootstrap, the two-sided sign-flip test and Holm's step-down adjustment. Paired t and Wilcoxon
   tests agree with the sign-flip p wherever the text draws a conclusion, except as noted in
   findings 6 and 11.
-- **The LPBF optimum** holds to 1e-5 (finding list, last item); the penalty of 1 is exact for the
+- **The LPBF optimum** holds to 1e-5 (smaller points, last item); the penalty of 1 is exact for the
   window (the keyholing multiplier at the optimum is 0.133, so any penalty above that gives the
   constrained maximum); stepping outside the window costs 6.5 times what backing off loses. **The
   Manu optimum** holds to 2.3e-13.

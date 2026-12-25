@@ -464,6 +464,12 @@ def test_a_wider_search_lowers_the_20_input_manu_map_arm_to_the_saas_arm():
     assert 0.8 < m < 0.95 and lo > 0
     m, lo, hi, p = paired(wide - old_wide)
     assert m < -0.9 and hi < -0.4
+    # under the published search MAP against SAAS is the stuck runs: level where neither ends above 0.01
+    published = lg([_final(orc / f"pending_map_seed{s}.json") for s in range(24)])
+    for arm in (published, narrow):
+        free = (arm < -2) & (saas < -2)
+        m, lo, hi, p = paired((arm - saas)[free])
+        assert int(free.sum()) == 13 and abs(m) < 0.3 and lo < 0 < hi
 
 
 def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
