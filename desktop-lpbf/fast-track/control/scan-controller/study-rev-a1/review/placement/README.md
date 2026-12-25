@@ -106,6 +106,9 @@ series resistor (gate circuit).
    routed, on round 2 and rev A.
    - **Buck:** ripple at L1's pad 3 mV with ideal wire, 49 mV as routed (rev A 52), 5 mV with C4 and C5 at L1. At PS2
      and PS1 it is 7 and 5 mV. Stable in all 18 variants tried.
+   - **Ripple on the other rails:** PS1 and PS2 filter the buck's 420 kHz. As routed it adds 0.06 mV to +5V_H and
+     0.14 mV to +12V_L, against the modules' own 1.6 and 2.0 mV in the model ([`sim/iso_ripple.py`](sim/iso_ripple.py)).
+     VSYS carries 5.4 mV (1.3 mV with ideal wire).
    - **Rails:** DC drops under 6 mV. At every logic IC the routed impedance is 0.2 Ω or less at 30 MHz, except U23.1
      (item 4 above).
    - **Dips:** up to 1.04 V on U27's 12.5 V when the gate drives, against a 3.9 V undervoltage lockout. 133-162 mV on
@@ -221,6 +224,6 @@ python3 scripts/placement_check.py $A rules/scan-controller.json --md out/revA.m
 python3 scripts/ds_check.py $B --md DATASHEETS.md --json out/datasheets_round2.json
 python3 scripts/passives.py $B --md PASSIVES.md --json out/passives_round2.json
 python3 scripts/sim_buck.py $B out/buck_round2.json --sweep      # 18 cases; rev A: $A out/buck_revA.json (6)
-(cd sim && python3 rails.py all && python3 gate_path.py all && python3 aout.py all && python3 xy_lines.py all)
+(cd sim && python3 rails.py all && python3 gate_path.py all && python3 aout.py all && python3 xy_lines.py all && python3 iso_ripple.py)
 python3 placer_fix/test_placer_fix.py                           # placer_fix/out/
 ```

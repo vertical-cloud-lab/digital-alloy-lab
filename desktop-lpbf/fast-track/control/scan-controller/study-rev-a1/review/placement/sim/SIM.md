@@ -105,6 +105,35 @@ The local capacitors are in the deck. The source is AC-grounded. Values are idea
   reaches that, so the size of the change says less than whether the routed value is good enough. At 30 MHz the routed
   value is 0.2 Ω or less at every logic IC except U23.1.
 
+### Ripple on each rail
+
+Added after the helper's run, by [`iso_ripple.py`](iso_ripple.py) (`out/iso_ripple.json`). +5V's ripple comes from
+`../scripts/sim_buck.py` (20 MHz bandwidth, so without the edge spikes). PS1 and PS2 are unregulated, so whatever
+ripple reaches their inputs goes on toward their outputs. `iso_ripple.py` feeds `sim/spice/isosupply.py`'s switching
+model of each module (its calibration as committed there) with the mean and the 20 MHz ripple that `sim_buck.py`
+finds at the module's input pin, as a triangle at the buck's 420 kHz. The loads are the heavy case: head cable
+plugged, laser armed with the gate on.
+
+| Rail | Ideal wire | As routed | C4, C5 at L1 | Matters? |
+|---|---|---|---|---|
+| +5V at L1.2 | 2.7 mV | 49 mV | 5.2 mV | finding No. 1 |
+| +5V at PS1.2 / PS2.2 (module inputs) | 2.7 / 2.7 mV | 5.2 / 7.3 mV | 0.8 / 0.8 mV | No |
+| VSYS (the Pico's input, behind D3) | 1.3 mV | 5.4 mV | 0.9 mV | No: the Pico's own regulator follows |
+| +5V_H (PS1 output), total / at 420 kHz | 1.68 / 0.03 mV | 1.73 / 0.06 mV | 1.65 / 0.01 mV | No |
+| +12V_L (PS2 output), total / at 420 kHz | 2.05 / 0.05 mV | 2.25 / 0.14 mV | 1.97 / 0.02 mV | No |
+| +3V3_H (U30), +5V_L (U22) | at most the rail above at 420 kHz | at most 0.06 / 0.14 mV | | No |
+
+- With no ripple at their inputs the modules' own ripple in this model is 1.63 mV (+5V_H) and 1.95 mV (+12V_L).
+  The 420 kHz that the copper adds is filtered by the module's output resistance (calibrated to its load
+  regulation, 1.6 Ω and 5.7 Ω) into its output capacitors. So the copper changes the isolated rails by 0.2 mV at
+  most.
+- The model's own ripple is smaller than a real module's switching noise. The comparison between cases is the
+  result here, not the absolute level.
+- The AMS1117 and 78L05 models are ideal (exact output whenever they have headroom), so they show no ripple. Their
+  data sheets give ripple rejection only at 120 Hz. Their outputs are bounded by the rail they regulate from, at
+  420 kHz.
+- +3V3 comes from the Pico's own regulator, which isn't modeled. Its input, VSYS, carries 5.4 mV as routed.
+
 ### Transients: dips when the big loads switch
 
 Each dip is an IC's own VCC pad minus its own ground node.
@@ -331,6 +360,7 @@ python3 rails.py round2 --planes-all       # out/rails_round2_planes_all.json
 python3 gate_path.py all                   # out/gate_path_<board>.json (some ideal cases time out at 90 s; recorded as failed)
 python3 aout.py all                        # out/aout_<board>.json (two-pole model unless --model points at TI's OPAx197.LIB)
 python3 xy_lines.py all                    # out/xy_lines_<board>.json (a few minutes)
+python3 iso_ripple.py                      # out/iso_ripple.json (about a minute; needs out/buck_round2.json)
 ```
 
 `simlib.py` holds the shared models: capacitors, sources, loads, ground pins and the case switch.
