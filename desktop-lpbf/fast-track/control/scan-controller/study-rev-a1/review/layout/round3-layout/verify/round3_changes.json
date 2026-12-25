@@ -1,0 +1,356 @@
+{
+ "added_parts": {
+  "C73": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "C74": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "C75": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "C76": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LASER",
+   "pins": {
+    "1": "CLAMP_G",
+    "2": "GND_L"
+   }
+  },
+  "C77": {
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   }
+  },
+  "D12": {
+   "value": "B5819W",
+   "footprint": "Diode_SMD:D_SOD-123",
+   "dnp": false,
+   "lcsc": "C8598",
+   "domain": "LASER",
+   "pins": {
+    "1": "NARM",
+    "2": "CLAMP_G"
+   }
+  },
+  "R70": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "GATE_REQ",
+    "2": "GREQ_A"
+   }
+  },
+  "R71": {
+   "value": "1k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "GATE_REQ",
+    "2": "GREQ_B"
+   }
+  },
+  "R72": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LASER",
+   "pins": {
+    "1": "NARM",
+    "2": "CLAMP_G"
+   }
+  },
+  "R73": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN1",
+    "2": "IN1_RB"
+   }
+  },
+  "R74": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN2",
+    "2": "IN2_RB"
+   }
+  },
+  "R75": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN3",
+    "2": "IN3_RB"
+   }
+  },
+  "R76": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN4",
+    "2": "IN4_RB"
+   }
+  },
+  "R77": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN1",
+    "2": "IN1_A"
+   }
+  },
+  "R78": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN2",
+    "2": "IN2_A"
+   }
+  },
+  "R79": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN1",
+    "2": "IN1_B"
+   }
+  },
+  "R80": {
+   "value": "100k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN2",
+    "2": "IN2_B"
+   }
+  },
+  "R81": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "IN1_A"
+   }
+  },
+  "R82": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "IN2_A"
+   }
+  },
+  "R83": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "IN1_B"
+   }
+  },
+  "R84": {
+   "value": "1M",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "+3V3",
+    "2": "IN2_B"
+   }
+  },
+  "U58": {
+   "value": "74LVC1G11",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "P1_OK_B",
+    "2": "GND",
+    "3": "P2_OK",
+    "4": "PERMITS_B",
+    "5": "+3V3",
+    "6": "NFAULT"
+   }
+  },
+  "U59": {
+   "value": "74LVC1G11",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "GREQ_B",
+    "2": "GND",
+    "3": "ARM",
+    "4": "GATE_B",
+    "5": "+3V3",
+    "6": "PERMIT_B"
+   }
+  },
+  "U60": {
+   "value": "74LVC1G02",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "IN1_B",
+    "2": "IN2_B",
+    "3": "GND",
+    "4": "P1_OK_B",
+    "5": "+3V3"
+   }
+  },
+  "U61": {
+   "value": "74LVC1G175",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+   "dnp": false,
+   "lcsc": "",
+   "domain": "LOGIC",
+   "pins": {
+    "1": "BTN",
+    "2": "GND",
+    "3": "PERMITS_B",
+    "4": "PERMIT_B",
+    "5": "+3V3",
+    "6": "PERMITS_B"
+   }
+  }
+ },
+ "changed_pins": {
+  "A1.29": [
+   "IN1",
+   "IN1_RB"
+  ],
+  "A1.31": [
+   "IN2",
+   "IN2_RB"
+  ],
+  "A1.32": [
+   "IN3",
+   "IN3_RB"
+  ],
+  "A1.34": [
+   "IN4",
+   "IN4_RB"
+  ],
+  "U13.1": [
+   "GATE_REQ",
+   "GREQ_A"
+  ],
+  "R13.1": [
+   "ARM",
+   "GATE_B"
+  ],
+  "Q1.1": [
+   "NARM",
+   "CLAMP_G"
+  ],
+  "U50.1": [
+   "IN1",
+   "IN1_A"
+  ],
+  "U50.2": [
+   "IN2",
+   "IN2_A"
+  ]
+ },
+ "changed_values": {
+  "R33": [
+   "10k",
+   "1k"
+  ]
+ },
+ "new_nets": [
+  "CLAMP_G",
+  "GATE_B",
+  "GREQ_A",
+  "GREQ_B",
+  "IN1_A",
+  "IN1_B",
+  "IN1_RB",
+  "IN2_A",
+  "IN2_B",
+  "IN2_RB",
+  "IN3_RB",
+  "IN4_RB",
+  "P1_OK_B",
+  "PERMITS_B",
+  "PERMIT_B"
+ ],
+ "nets_gone": []
+}

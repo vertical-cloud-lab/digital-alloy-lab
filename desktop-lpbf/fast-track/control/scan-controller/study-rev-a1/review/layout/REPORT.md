@@ -20,7 +20,9 @@ checked in [`fixes/round2b/`](fixes/round2b/): round 2 with 28 vias moved and no
 check that round 2 passes. It is the better board by a small margin and can be ordered in round 2's place once it
 has been through JLCDFM, which I did not run. Neither finding is a reason to hold round 2.
 
-Round 3 on top of round 2 (item 7) is still being laid out as this is written; section 7 will say how far it got.
+Round 3 on top of round 2 (item 7) is done: it routes with 0 DRC errors and matches round 3's netlist with no
+short and no open (section 7). It is not a board to order: the gate review has since advised dropping round 3's
+circuit as drawn.
 
 ## 1. What stops an order
 
@@ -57,10 +59,11 @@ candidates and the stock of all 84 BOM lines.
 | Netlist from the Gerbers and drill files alone | Two independent ways: my own Gerber reader (copper overlap per layer, joined by plated holes), and gerbv bitmaps at 20 µm per pixel with pixel connectivity. Pad positions come from the board file because the Gerbers carry no net or pin attributes; net names come from a fresh netlist of the schematic | 164 nets, 683 pins, **0 shorts, 0 opens** both ways. No copper group without a pad, no plated hole touching no copper. Two planted faults (one open on GATE_OUT, one bridge on U57 pins 4 and 5) were both caught |
 | Every difference from rev A | Board files object by object (`scripts/compare_boards.py`), then the two Gerber sets picture by picture (`scripts/gerber_image_diff.py`) | See section 4. Every differing spot in the Gerbers ties to a listed change |
 | All 190 fitted parts: footprint, pin 1, polarity, rotation | JLC's library footprint for each part number placed from its placement row; makers' pin tables against the schematic | 190 of 190 land on their pads. [`footprints/REPORT.md`](footprints/REPORT.md) |
+| The placement file and the Gerbers share one coordinate frame | From the order files alone (`scripts/cpl_vs_paste.py`): for each two-pad part, the placement point against the two nearest openings in the paste Gerber | 138 of 138 points lie at the middle of their two openings, within 0.001 mm. A shifted origin, a flipped axis or a mirrored board would fail every one |
 | J1, J3, J4 holes | KEFA's drawings, read twice | 1.60 mm and 1.40 mm are the maker's own "PCB hole" figures; the drill file has 1.6 × 2 and 1.4 × 9 |
 | KiCad DRC with schematic parity | `kicad-cli pcb drc --schematic-parity --all-track-errors` | 0 errors, 0 unconnected, 0 parity. 100 warnings: 85 silkscreen over copper, 12 silkscreen near the edge, 2 slivers on In2.Cu, 1 loose track end 0.1 mm long at (81.18, 30.10) |
 | Vias in pads | From the Gerbers | 294 holes in or touching a pad in rev A, 4 in round 2 (U1's thermal vias, intended) |
-| Isolation between the four domains | Smallest copper gap per domain pair on each layer, from the Gerbers | 3.5 mm across every barrier on every layer; 0.94 mm only at PS1 and PS2 (pins 2 and 3 of the isolated converters). Identical to rev A, pad for pad |
+| Isolation between the four domains | Smallest copper gap per domain pair on each layer, from the Gerbers | 3.5 mm across every barrier on every layer. Closer only at the two isolated converters, PS1 and PS2: 0.94 mm between each one's pins 2 and 3, 1.5 mm from pin 3 to the +5V track at pin 2, 2.2 mm from pour to pin. Identical to rev A, pad for pad. A second count from the board file lists every pair of copper items of two domains under 3.5 mm: all are at PS1 or PS2 |
 | Chassis | The same measurement for the mounting holes and the DB-25 shell | The mounting-hole pads are 0.3 mm from the HEAD pour (at MH2) and the LOGIC pour (at MH4). That is as designed and not a barrier: the head's ground is tied to chassis there by 1 MΩ with 4.7 nF, and logic ground by 0 Ω at MH3 (`design/spec.md`). FIELD and LASER copper stay 17 mm and 8.7 mm from chassis copper. Same in rev A |
 | Spacing, rings, holes, edge, against JLC's published limits | From the Gerbers (`scripts/copper_checks.py`) | Different-net copper 0.15 mm at the closest (JLC 0.09). Via ring 0.15 mm. Hole wall to other-net copper 0.30 mm (JLC 0.2 to 0.3). Holes 0.265 mm apart at the closest, two ground vias (JLC 0.2). Copper 0.65 mm from the edge (JLC 0.2) |
 | Thin copper and slivers | Copper narrower than 0.15 mm and longer than 0.3 mm, each layer | None on either board. KiCad's two "slivers" are wedge tips 0.2 × 0.04 mm |
@@ -137,7 +140,42 @@ holes at pads (294 → 4) agrees with it.
 
 ## 7. Round 3 laid out on top of round 2
 
-In progress. The attempt and its result will be in [`round3-layout/`](round3-layout/).
+**It routes; it did not get stuck.** [`round3-layout/round3.kicad_pcb`](round3-layout/) is round 2's board with round
+3's 25 new parts placed in free space and wired: **0 DRC errors, 0 unconnected**. No round 2 part, pour, rule area or
+drawing moved. The full account, the scripts that build it and its pictures are in
+[`round3-layout/REPORT.md`](round3-layout/REPORT.md). A helper session laid it out; I then checked the finished board
+with this review's own scripts, which share no code with the build.
+
+![Round 3 on round 2: new copper with a white edge, round 2 copper with a new net in yellow](round3-layout/img/round3_new_copper.png)
+
+| Check (mine, independent of the build) | Result |
+|---|---|
+| KiCad DRC with parity against rev A's schematic | 0 errors, 0 unconnected. The 35 parity messages are exactly round 3's change list: 25 new parts, 9 re-netted pins, R33's value |
+| Every pad's net against a netlist written from `design.py` and `circuit_a1.py` alone | 251 parts, 785 pads, 0 differences. A planted error was caught |
+| Netlist rebuilt from the board's Gerbers, by vectors and by gerbv bitmaps | 145 nets, 714 pins, 0 shorts, 0 opens, both ways |
+| What happened to round 2's copper | 1,611 of 1,662 tracks and 345 of 351 vias unchanged. Everything removed or re-netted is on a net that round 3 re-nets |
+| Isolation gaps and spacing, from the Gerbers | The same as round 2 for every pair of domains and every layer. No net in two domains |
+| The build script run again in a scratch copy | The same board, object for object |
+
+What it cost, and where a real layout would differ:
+
+- **Round 2's copper had to be cut**: 16 tracks and vias deleted and 41 re-netted, three of the four cuts on the inner
+  layer In2. A built round 2 board cannot be reworked into round 3.
+- **No room at U50.** The four resistors that belong at U50's inputs (R77, R78, R81, R82) sit at the optocoupler end,
+  so two 100 kΩ nodes run 59 and 82 mm, side by side at 0.15 mm for 47 mm. Pickup is estimated at a few tenths of a
+  volt for about a microsecond, under the gate's threshold; not simulated. Moving C64 by 0.8 mm would open the space,
+  which the rule "keep everything else fixed" did not allow.
+- **U58 and U61 have their decoupling capacitors 5.2 mm of track from the supply pin** (U59 and U60: 1.7 and 1.8 mm).
+- **20 pad pairs between a new part and a neighbor are closer than the fault study's 1.0 mm screen**, the closest
+  0.66 mm. The study assumed none, and four have no safe reading by inspection (R80.2 to U60.4, R75.1 to TP1, R72.1 to
+  TP42, C76.1 to R34.2).
+- The positions suggested in `circuit_a1.py` for U58, U59 and U61 land on existing pads.
+- U60 takes U50's part number, so round 3 needs two of the part that is out of stock; patch 01 covers both.
+
+Not done: a BOM and placement file for it, JLC's rotations for the new parts, the fault study with this layout's
+bridges, and the round 2b via fixes (it starts from round 2, as asked). The round log now says to drop round 3's
+circuit as drawn, so this is a test of fit and a set of tools (`build_round3.py` places and routes parts on a fixed
+board, `scripts/check_round3.sh` checks any board against a netlist written from `design.py`), not a board to order.
 
 ## 8. Checked a second way
 
@@ -154,6 +192,7 @@ In progress. The attempt and its result will be in [`round3-layout/`](round3-lay
 | The new U50 number needs no placement change | Helper's reading of JLC's library footprints | The repo's own `assembly_checks.py`, with the new number's library record fetched: 190 of 190 parts land, none turned | Yes |
 | The via fixes leave the circuit as it was (round 2b) | KiCad DRC with schematic parity | The netlist rebuilt from round 2b's order zip, two ways; the zip compared with round 2's picture by picture; the repo's order gate | Yes: 0 shorts, 0 opens, no spot away from a moved via |
 | A track 0.33 mm from MH4's pad (finding 11) | My measurement from the board file | KiCad's rule engine with a 0.5 mm rule between mounting pads and tracks or vias: one hit, XY_SYNC at MH4, 0.327 mm | Yes |
+| Parts land on their pads | JLC's library footprints placed from the placement rows onto the board file's pads: 190 of 190 | The placement points against the paste Gerber in the order zip, with no board file: 138 of 138 two-pad parts centered on their openings | Yes |
 | LED polarity | Helper's landing script | My own reading of JLC's pad positions and pin names | Yes |
 | J1, J3, J4 hole sizes | Helper's reading of KEFA's drawings | My own reading | Yes |
 | README's round 2 results | | KiCad 0/0/0: same. No via within 0.10 mm of a pad: same (closest 0.102 mm). `paste` fails for two pads: same. One 0.1 mm track end and two slivers: same | Yes. Crosstalk and temperature were not rerun |
@@ -183,9 +222,12 @@ In progress. The attempt and its result will be in [`round3-layout/`](round3-lay
 - [`scripts/`](scripts/): `dump_board.py` (board file to JSON), `compare_boards.py`, `gerber_lib.py`,
   `gerber_netlist.py`, `raster_netlist.py`, `negative_control.py`, `gerber_image_diff.py`, `copper_model.py`,
   `copper_checks.py`, `via_pad_distance.py`, `via_other_net.py`, `vias_between_pads.py`, `layout_review.py`,
-  `rail_path.py`, `test_repair.py`, `rework_room.py`, `mounting_holes.py`, `sharp_corners.py`, `closeup.py`, and
+  `rail_path.py`, `test_repair.py`, `rework_room.py`, `mounting_holes.py`, `sharp_corners.py`, `cpl_vs_paste.py`,
+  `closeup.py`, and
   `check_board.sh` with `check_summary.py`, which run the DRC, the Gerber netlist, the via checks and the comparison
   on any candidate board. `round3_netlist.py`, `round3_pad_nets.py` and `check_round3.sh` are for section 7.
+- [`round3-layout/`](round3-layout/): item 7. The board, the scripts that build and check it, its report and
+  pictures, and `verify/` with this review's independent check of it.
 - [`out/`](out/): each script's result as JSON. [`img/`](img/): close-ups.
 - Raw vendor records and data sheet PDFs are not in the repository; the reports link them.
 
