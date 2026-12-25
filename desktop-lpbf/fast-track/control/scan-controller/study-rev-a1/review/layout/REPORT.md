@@ -72,7 +72,7 @@ circuit as drawn.
 
 | # | Where | What goes wrong | How sure | Smallest fix |
 |---|---|---|---|---|
-| 1 | BOM line 82, U50 = C16360 (TI SN74LVC1G02DBVR) | JLCPCB and LCSC both show 0. JLC cannot quote the assembly with this line | Verified: read from JLC's parts library at 07:17, 07:52 and 07:57 UTC and from LCSC | BOM line to **C2859595** (TI SN74LVC1G02DBVT: the same chip on a 250-piece reel, 583 in stock, minimum 1). The placement row does not change: JLC's library footprint for the new number has pin 1 in the same corner, and the repo's own landing check places it right (190 of 190 land). Patch 01 changes the BOM line, `jlc_parts.py` and `jlc_bodies.json` |
+| 1 | BOM line 82, U50 = C16360 (TI SN74LVC1G02DBVR) | JLCPCB and LCSC both show 0. JLC cannot quote the assembly with this line | Verified: read from JLC's parts library at 07:17, 07:52 and 07:57 UTC and from LCSC | BOM line to **C2859595** (TI SN74LVC1G02DBVT: the same chip on a 250-piece reel, 583 in stock, minimum 1). The placement row does not change: JLC's library footprint for the new number has pin 1 in the same corner around the same origin, and the repo's own landing check places it right (190 of 190 land). JLC draws the new number's pads 0.2 mm nearer the body and 1.0 mm long instead of 1.1; with the row as it is they lie wholly on the board's pads (read again from both library records at 11:20 UTC). Patch 01 changes the BOM line, `jlc_parts.py` and `jlc_bodies.json` |
 
 Not checked: whether JLC still holds parts from the first order. The Dec 23 review recorded that it would hold them
 until about Mon Dec 28 (`review/2026-12-23/README.md`); seeing whether any remain needs the account. If U50's are
