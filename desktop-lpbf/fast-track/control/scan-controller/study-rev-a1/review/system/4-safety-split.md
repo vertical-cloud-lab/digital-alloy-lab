@@ -1,8 +1,17 @@
 # Item 4. The safety split: is the safety circuit enough without the board?
 
-**Answer: yes for people, and no plan credits the board with protecting people. One fire-safety rule (GAS-06,
-"lasing needs chamber O2 below the set point") is carried only by the supervisor and by this board's O2 permit, and
-neither is rated. That is a decision for the LSO and EHS, not a defect of the board.**
+**Answer: yes for people. The safety chain reaches the laser without touching the board, and the safety
+calculation (PR 500) counts nothing the board does. Two documents written for the Laser Safety Officer do lean on
+the gate path, though: the numbers sheet gives the beam's stop time as 1 ms by the laser gate and 20 ms by the
+safety relay, where the safety calculation's own figure is up to 515 ms, and the request says the scan card's list
+"stops in hardware", which was true of the RTC4 and is not true of this board (finding S7, must-fix in those two
+documents). One fire-safety rule (GAS-06, "lasing needs chamber O2 below the set point") is carried only by the
+supervisor and by this board's O2 permit, and neither is rated. That is a decision for the LSO and EHS, not a
+defect of the board.**
+
+*Correction, 10:20 UTC: this note's first version said no plan credits the board. My search then used the words
+"gate permit", "dwell limit" and "parked or stationary beam" and missed the sheet, which says "laser gate". The
+off-board trace (`evidence/other_ends.md`, list C) turned it up, and I read both documents myself.*
 
 Edison's answer (`../../edison/`, quoted in `ROUNDS.md`) says the gate chain is functional only. This note checks the
 machine against that: what stops the laser with the board taken out of the picture, and where a document leans on
@@ -58,9 +67,46 @@ PR 506 keeps K3 and its cable for the RTC4 fallback. With the scan board in, K3 
    table). A relay that reads "good" with the analyzer off would make P1 worthless without anyone noticing.
 3. **The supervisor's arming log line still says "the RTC5's LASERON gates the beam"** (`supervisor.py`, `arm()`).
    Wording only, but it is the line an operator reads at the moment emission is enabled. Later; PR 556.
-4. **Nothing else.** I searched the fast-track documents for the gate permit, the dwell limit and a parked or
-   stationary beam. The safety documents that mention a stopped beam (LAS-13, `safety.md` 4.2 and 4.3) all take
-   the passive route.
+4. **The numbers sheet for the LSO gives stop times that the safety function does not meet (S7, must-fix; a
+   document change).** See below.
+5. **The LSO request describes the RTC4's hardware stop (S7).** `day0/README.md` section 1.2: "A relay on its
+   auxiliary output pulls the scan card's /STOP input, so the list stops in hardware." With the scan board, that
+   auxiliary output goes to IN3, which only the Pico's firmware reads (section 3).
+6. **Nothing else that I found.** The safety documents that mention a stopped beam (LAS-13, `safety.md` 4.2 and
+   4.3) all take the passive route. Two searches: the fast-track documents for the gate permit, the dwell limit
+   and a parked or stationary beam; then `fast-track/day0/`, `fast-track/README.md`, `safety.md`, `pareto/safety/`
+   and PR 500's `install/` for "laser gate", "stops in hardware" and "/STOP".
+
+### S7. The stop times given to the Laser Safety Officer credit the gate and leave out the laser's own 500 ms (must-fix; documents)
+
+- **Where:** `fast-track/day0/lso-numbers.md` rows 23 to 25, written by `day0/lso_numbers.py` lines 70-72 (PR 294's
+  branch); `day0/README.md` section 1.2, the request that sends the sheet.
+- **What it says:** "Energy on a stationary spot before the beam stops: laser gate (12 µs) and wiring, 1 ms:
+  0.4 J", "safety relay into the laser's interlock loop, 20 ms: 8.0 J", "a slow path, 100 ms: 40.0 J".
+- **What goes wrong:** the 1 ms row is this board's gate output. Edison's answer, the board's own spec and the
+  laser maker ("the modulation signal is not intended to be used for functional safety", IPG's YLR guide) all say
+  it cannot be counted. The 20 ms row is the safety relay alone. PR 500's safety calculation, written later, puts
+  the whole path at up to 515 ms (relay 15 ms, then the laser removes diode power within 500 ms) and 1,015 ms with
+  one loop failed. At 400 W that is 206 J and 406 J (P x t, my arithmetic), 26 and 51 times the sheet's 8 J, and
+  5 and 10 times its slowest row. The sheet is what the LSO is asked to judge the interlock by. PR 500's
+  `install/` documents do not mention the sheet, so nothing corrects it.
+- **A newer table already has it right.** The Pareto safety study's `pareto/safety/out/nhz-300w.md` (from `nhz.py`,
+  300 W) lists three rows: the scan card's stop and the laser gate, the G9SE's outputs (15 ms), and "laser removes
+  diode power (IPG guide, 500 ms): 150 J". It also notes that `day0/lso_numbers.py`'s hazard distances are short
+  by a factor of √2. FT-1's sheet was not brought up to it.
+- **How I checked:** verified by reading the sheet, its script, `day0/README.md` lines 28-31 and 74, PR 500's
+  `install/safety-pl.md` lines 80, 88-89 and 280-281, and `pareto/safety/README.md` lines 597-607. `git log` dates
+  the sheet's last change to Dec 13 and PR 500's note to Dec 18. The request has not been sent ("Nobody has been
+  contacted", `day0/README.md`).
+- **How sure:** high that the documents disagree. The 500 ms itself is IPG's figure for the laser family, not
+  measured on this unit (S6).
+- **Smallest fix:** in `lso_numbers.py`, replace the three rows with `nhz.py`'s three at 400 W (gate path, marked
+  "functional, not counted"; relay 15 ms; laser 500 ms, with 1,015 ms for one loop failed, citing `safety-pl.md`
+  section 7), and take `nhz.py`'s √2 correction with them. In `day0/README.md` section 1.2, replace the /STOP
+  sentence with what the scan board does: the auxiliary output tells the controller's firmware, which stops the
+  list; not counted. PR 500's `safety-pl.md` line 88 words the same path for the RTC ("pulls the RTC's /STOP low
+  and stops the scan list in hardware"); it does not count it, so that is wording only. Goes to PR 294 (the
+  `day0/` files) and PR 500's thread (it owns the stop time).
 
 ## 5. What I did not check
 
