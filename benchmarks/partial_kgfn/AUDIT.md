@@ -33,9 +33,10 @@ depending on the EIFN arm); "not through staged screening" and the multi-step ru
 (composition and powder are worth under a tenth of anyone's regret on this problem, so it cannot
 test screening); "the knowledge gradient by group says why" and "keep 8 fantasies" (the logged
 values are mostly drift and noise, PENDING_VERDICT_KG); "Keep the SAAS prior ... 8, 16 and 4.9
-times" (the MAP arm has priors BoTorch dropped in 0.12; with the installed default the 16
-becomes none, the 8 about PENDING_VERDICT_HD8 with an interval that includes 1, and the 4.9
-about PENDING_VERDICT_LPBF, and what is left is NUTS against MAP, not one prior against another);
+times" (the MAP arm has priors BoTorch dropped in 0.12; with the installed default the 4.9
+becomes 2.5, the 16 becomes none at the end of the budget, and the 8 is 4.2 with an interval
+that touches 1 and is not shown to depend on the prior; SAAS still leads, and no arm says
+whether by its prior or by NUTS);
 and item E's bold q = 2 result (decided by the 1e-6 floor). **Open, and able to move the
 headline of issue 464 either way:** the EIFN baseline re-atomizes a powder at every evaluation
 that this problem does not need (a counterfactual from the committed runs puts the lead at 1.4
@@ -50,7 +51,7 @@ input (finding 8).
 |---|---|---|
 | Carry aligned draws, (a) | PR 381, recommendation 1 | Stands. Pairing, estimator and gradients verified. |
 | (d) is a fallback; 1.6x behind (a) on the LPBF network | recommendation 2, narration `s2_result` | Stands on the oracle score (1.5x to 1.6x, steady over the last third). By the model's recommendation it is 1.2x to 1.8x over the last five steps and 1.4x over the last third, with an interval reaching 0 (finding 10). |
-| Keep the SAAS prior: MAP 8x and 16x behind on the 20-input Manu, 4.9x on the LPBF network | recommendation 3, `s2_result`, `s6_draws` | Not as written (finding 4): PENDING_VERDICT_MAPROW |
+| Keep the SAAS prior: MAP 8x and 16x behind on the 20-input Manu, 4.9x on the LPBF network | recommendation 3, `s2_result`, `s6_draws` | The direction stands, the numbers do not (finding 4): the MAP arm has BoTorch's pre-0.12 priors. With the installed default: 2.5x on the LPBF network (from 4.9x); level at the end of the budget for pKGFN on the 20-input Manu (from 16x), where SAAS gets there sooner; 4.2x for EIFN there (from 8x), with an interval that touches 1. |
 | Don't pass moments down the DAG | recommendation 4 | Recomputes. Not re-examined further. |
 | Batches: MC pending points with local starts; `sample_around_best` 2.0x lower at q = 2 | recommendation 5 | Stands. The q = 2 figure excludes 0 or not depending on the floor, the test and one run (finding 11). |
 | Condition fantasy models exactly; they lead at q = 12 and 24 | recommendation 6, `s3_large` | Stands. q = 12 is the weaker of the two (27 of 48 seeds). |
@@ -87,9 +88,9 @@ numbers to this file's and says what happened to each.
 | 12, EIFN's acquisition search stops short | finding 9 | SEARCH_ROW |
 | 13, EIFN's plug-in incumbent | finding 12 | The inconsistency survives. **"It does not look like the cause of that gap" is changed to "untested"**: the split behind it could not have detected an effect of the size of the gap. |
 | 14, "most of what pKGFN logs as a knowledge gradient is not information" | finding 3 | **Narrowed.** True of every group but the single tracks, which carry 62% of the spend and whose values are mostly information. What survives is sharper: off the single tracks the drift picks the step. The late state quoted in the comment was not the run's own state (next row). |
-| 15, pKGFN's refined score is not reproducible across machines | smaller points | **Withdrawn as stated.** The audit's rebuilds used 1 thread and the runs 2, and NUTS draws depend on the thread count. THREADS_ROW |
+| 15, pKGFN's refined score is not reproducible across machines | smaller points | **Withdrawn as stated.** The audit's rebuilds used 1 thread and the runs 2, and NUTS draws depend on the thread count. With 2 threads the runner reproduces every group's logged knowledge gradient at every state rebuilt, and the refined point at all but one. What is left is narrower: the numbers depend on the thread count and no text says so, and the warm start is worth up to 0.2 in log10 at single late states. |
 | 16, the stored optimum and the recommendation grid | smaller points | Survives. |
-| the MAP baseline's outdated prior | finding 4 | MAP_ROW |
+| the MAP baseline's outdated prior | finding 4 | Survives, with final numbers: 4.9x becomes 2.5x on the LPBF network (48 seeds; the comment had "about 2.5x" at 38), 16x becomes level at the end of the budget, 8x becomes 4.2x with an interval that touches 1. **Added:** both Manu factors are end points (with pKGFN, SAAS is far ahead of the default-prior MAP for the first half of the budget; with EIFN the gap is a count of runs that end on a local optimum, the same with either prior). **Changed:** "the unchanged arm matches ORC's" rested on results that died with the runner; see finding 4 for the calibration as rerun.<!--UPD_CAL--> |
 
 ## What the LPBF benchmark measures
 
@@ -297,7 +298,7 @@ on 22 and 17 runs) were larger than the final ones.
 window) in both arms and rescore the stored runs; say in the text that the lead is measurement
 count on the melt-pool nodes.
 
-### 3. pKGFN's knowledge gradient includes a drift that is not information, and off the single tracks the drift is what picks the step: the CALPHAD screens and pads it buys mid-run have no information value by the run's own fantasies (confirmed at KGN_STATES rebuilt states; what it does to the regret is unverified)
+### 3. pKGFN's knowledge gradient includes a drift that is not information, and off the single tracks the drift is what picks the step: at 4 of 5 exact mid-run states the step the run bought had no gain in its fantasies<!--UPD_KG--> (confirmed at those states; how often over a run, and what it does to the regret, unverified)
 
 **Where.** `pkgfn_lpbf.py:444-456` (`lpbf_group_kg`: the mean over 8 fantasies of the inner
 maximum, minus the current maximum) and `:496-506` (the step taken is the largest value per unit
@@ -340,15 +341,29 @@ which also checks `lpbf_group_kg` against explicit loops). Three checks use it.
    [`audit/kg_replicates_output.md`](audit/kg_replicates_output.md)): everything the run had at
    that state is kept (models, recommendation, inner set, candidates, window draws) and only
    the fantasy normals change; replicate 0 uses the run's own and gives the run's logged step.
-   Two redraws pick the same group KGN_SAMEGROUP of the time and the same candidate
-   KGN_SAMECAND.
+   Two redraws pick the same group 75% of the time at the starting states and 54% mid-run,
+   and the same candidate 40% and 46%.<!--UPD_KG-->
 
 3. *States after step 0, rebuilt exactly.* A later state needs the run's NUTS refits, and
    those depend on the thread count (smaller points): refit with the runs' 2 threads, the
-   rebuilt state gives the run's logged value for every group to 5 digits or better at
-   KGN_EXACT of KGN_EXACT states, so these are the runs' own states and not look-alikes.
+   rebuilt state gives the run's logged value for every group to 6 digits or better at
+   5 of 5 states<!--UPD_KG-->, so these are the runs' own states and not look-alikes.
 
-KGN_TABLE
+<!--KG_TABLE_START-->
+| seed | state | spend | the run's step (cost) | its kg, the run's fantasies | mean kg | mean gain | fantasies' share of kg that is gain | replicates with gain exactly 0 | t of the drift | picks by kg per cost | picks by gain per cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | step0 | 16816 | calphad (1) | +4.30e-05 | +3.24e-05 | 2.37e-05 | 73% | 3 of 8 | +0.6 | calphad 4, energy 4 | energy 6, calphad 2 |
+| 1 | step0 | 16816 | calphad (1) | +1.36e-04 | +1.28e-04 | 1.53e-04 | 120% | 0 of 8 | -1.1 | calphad 8 | calphad 8 |
+| 2 | step0 | 16816 | calphad (1) | +7.51e-06 | +6.50e-06 | 0.00e+00 | 0% | 8 of 8 | +2.6 | energy 6, calphad 2 | energy 8 |
+| 3 | step0 | 16816 | energy (100) | +4.50e-03 | +3.55e-03 | 3.77e-03 | 106% | 0 of 8 | -1.0 | energy 8 | energy 8 |
+| 0 | step60 | 20589 | scan (100) | +1.32e-04 | +9.82e-05 | 1.22e-06 | 1% | 5 of 6 | +4.1 | scan 4, calphad 2 | energy 4, powder 2 |
+| 0 | step180 | 30271 | scan (100) | +4.03e-05 | +2.41e-05 | 6.25e-06 | 26% | 0 of 4 | +5.5 | scan 2, calphad 1, density 1 | energy 2, scan 1, powder 1 |
+| 3 | step60 | 20143 | calphad (1) | +5.81e-06 | +7.23e-06 | 0.00e+00 | 0% | 6 of 6 | +23.9 | calphad 6 | energy 6 |
+| 3 | step180 | 29824 | mech (300) | +4.66e-05 | +3.34e-06 | 0.00e+00 | 0% | 4 of 4 | +0.1 | mech 2, calphad 1, energy 1 | energy 2, calphad 1, powder 1 |
+| 6 | step60 | 19648 | calphad (1) | +1.03e-06 | +1.44e-06 | 0.00e+00 | 0% | 6 of 6 | +4.4 | calphad 4, energy 2 | powder 5, energy 1 |
+
+After step 0: at 4 of 5 states the step the run took has a gain of exactly 0 in all replicates or all but one, and at 5 of 5 the group picked most often by gain per cost is another group.
+<!--KG_TABLE_END-->
 
 So the claim has two halves, and the first comment's version ("most of what pKGFN logs as a
 knowledge gradient is not information") was too broad. **Single tracks:** the gain is the
@@ -360,7 +375,8 @@ doing what it says. **Every other group:** the gain exceeds the size of the drif
 of the candidates at the starting states and 0% to 4% mid-run; at the median candidate the
 value *is* the drift (for powders it is a small gain minus a larger negative drift). And the
 drift is not noise that averages out: it has a fixed sign per candidate (|t| > 2 over the
-redraws for KGN_TSHARE of these groups' candidates, where noise would give 5%). Per dollar that
+redraws for 58% to 88% of these groups' candidates at the starting states and 62% to 84%
+mid-run<!--UPD_KG-->, where noise would give 5%). Per dollar that
 offset is largest for the cheapest step: a drift of 1e-6 is nothing next to a single track's
 value, but divided by a CALPHAD screen's $1 it is the largest number on the table. A published
 run takes a mean of 127 CALPHAD screens, 36% of its steps (0.5% of its spend after the design),
@@ -388,8 +404,8 @@ none of the good ones is near cannot move it, and a continuous inner search migh
 screen a positive gain. That does not rescue the logged
 value, which is a drift either way; it does mean that the rule's blindness to composition may
 sit in the inner set (one of the two known gaps) and not in its one-step horizon. What the check
-cannot say is how often over a whole run the drift decides: KGN_EXACT states
-after step 0 on KGN_SEEDS seeds is a small sample of about 16,800 steps.
+cannot say is how often over a whole run the drift decides: 5 states<!--UPD_KG-->
+after step 0 on 3 seeds is a small sample of about 16,800 steps.
 
 **Claims touched, and by how much.** No regret changes. Three readings do.
 
@@ -397,10 +413,10 @@ after step 0 on KGN_SEEDS seeds is a small sample of about 16,800 steps.
   factor of 2 of single tracks" per dollar and beating atomization "21 times over".* Those are
   medians of logged values, which for CALPHAD are drift at the states rebuilt, and for powders
   are a gain with a negative drift subtracted: by gain per dollar the best powder is level with
-  or above the best CALPHAD screen at KGN_POWDER.
+  or above the best CALPHAD screen at all three states rebuilt at step 60.<!--UPD_KG-->
 - *"This is the one-step ratio rule's myopia"* as the reason the composition side stops at
   CALPHAD. At the rebuilt states the screens are bought on drift, and a rule on gain alone
-  would have bought single tracks or, at KGN_ATOMIZE, atomized a powder. Whether a
+  would most often have bought a single track at 4 of the 5 and atomized a powder at the fifth.<!--UPD_KG--> Whether a
   drift-free rule would atomize more over a run, and whether that would help on a problem
   where the powder is worth almost nothing (finding 1), was not run.
 - *"pKGFN leads EIFN" as support for a cost-aware knowledge gradient.* The lead comes from the
@@ -419,14 +435,15 @@ log `drift` and the standard error over fantasies next to it; the `kg_reweight` 
 (`orc/step3.py:404`) addresses one of the two causes but is off. Then rerun a few seeds and
 compare the steps taken and the regret.
 
-### 4. "Keep the SAAS prior": the MAP baseline uses priors BoTorch dropped in 0.12, and with the installed default most of its deficit goes (confirmed by reruns on the runner)
+### 4. "Keep the SAAS prior": the MAP baseline has priors BoTorch dropped in 0.12; with the installed default the 4.9 times on the LPBF network becomes 2.5, the 16 times on the 20-input Manu becomes none at the end of the budget, and the 8 times stays within its own error (confirmed by reruns on the runner; SAAS still leads, by less)
 
 **Where.** `orc/step3.py:141-169`: `fit_map_node` gives the MAP GP a Gamma(3, 6) lengthscale
-prior, Gamma(2, 0.15) on the outputscale and Gamma(1.1, 0.05) on the noise (`:156-159`; its
-comment says "BoTorch's priors before 0.12"). The claims: `MCMC_DIMENSION.md:61-64`
-(recommendation 3, "a MAP GP with the usual priors ended 8 times (EIFN) and 16 times (pKGFN)
-higher than SAAS, and on the LPBF network 4.9 times"), `:560`, `:570`, `:619-620`, `:764`; PR 381,
-recommendation 3; narration `s2_result` ("a standard fit without the SAAS prior") and `s6_draws`.
+prior, Gamma(2, 0.15) on the outputscale and Gamma(1.1, 0.05) on the noise (`:156-159`). Its
+comment says so ("BoTorch's priors before 0.12 (the ones the original p-KGFN code was written
+with)"); the text built on it does not. The claims: `MCMC_DIMENSION.md:61-64` (recommendation 3,
+"a MAP GP with the usual priors ended 8 times (EIFN) and 16 times (pKGFN) higher than SAAS, and on
+the LPBF network 4.9 times"), `:560`, `:570`, `:619-620`, `:764`; PR 381, recommendation 3;
+narration `s2_result` ("a standard fit without the SAAS prior") and `s6_draws`.
 
 **Why it matters.** The pinned BoTorch (0.17.2) no longer fits a `SingleTaskGP` with those
 priors. Since 0.12 its default is a LogNormal lengthscale prior whose location grows with the
@@ -434,27 +451,90 @@ input dimension (Hvarfner et al. 2024, "Vanilla Bayesian optimization performs g
 dimensions"), introduced because the Gamma(3, 6) prior, with its mean of 0.5 on unit-scaled
 inputs, does badly as inputs are added. The 20-input Manu adds 8 inputs that do nothing to each
 root node, which is the case the new default was made for. So the published comparison is SAAS
-against a prior known to fail in that setting, not against "a standard fit" in the installed
-library (`test_audit.py::test_map_baseline_uses_the_priors_from_before_botorch_012`).
+against a prior known to fail in that setting, not against "the usual priors" or "a standard fit"
+in the installed library (`test_audit.py::test_map_baseline_uses_the_priors_from_before_botorch_012`).
 
 **Evidence.** [`audit/map_prior_rerun.py`](audit/map_prior_rerun.py) reruns the published MAP arms
 through the audited code path (`orc/step3.py run --nodes map`, same seeds, designs and settings)
-with one change: the same Matern-5/2 ARD kernel with BoTorch 0.17.2's default priors
-(`get_covar_module_with_dim_scaled_prior`, the default LogNormal noise prior, outputs
-standardized as before). `old` is the repo's fit unchanged, as a calibration of the runner against
-ORC. Final regret, geometric means, and paired d ([`audit/map_prior_output.md`](audit/map_prior_output.md)):
+with one function replaced: `dimscaled` keeps the repo's Matern-5/2 ARD kernel and gives it the
+installed default's priors (`get_covar_module_with_dim_scaled_prior`, the default LogNormal noise
+prior, outputs standardized as before). BoTorch's default kernel is RBF with that same prior; the
+kernel was kept so that the priors are the one change. The model the rerun hands to the
+acquisition is the fitted GP to 1e-13
+(`test_audit.py::test_the_reruns_default_prior_model_is_the_fitted_gp`). Regret at the end of the
+run, as a factor between geometric means with the paired d
+([`audit/map_prior_output.md`](audit/map_prior_output.md) has each arm along the run):
 
-PENDING_MAP_TABLE
+| arm (seeds) | published: MAP with the pre-0.12 priors over SAAS (a) | rerun: MAP with the installed default priors over SAAS (a) | the rerun against the published MAP |
+|---|---|---|---|
+| LPBF network, EIFN, best evaluated point (48) | 4.9x, +0.69 [+0.57, +0.82] | **2.5x**, +0.40 [+0.27, +0.53] | 2.0x lower, -0.29 [-0.39, -0.20] |
+| LPBF network, EIFN, the model's recommendation (48) | 3.8x, +0.58 [+0.39, +0.77] | 2.7x, +0.44 [+0.25, +0.62] | 1.4x lower, -0.14 [-0.30, +0.01] |
+| 20-input Manu, EIFN (24) | 8.0x, +0.90 [+0.25, +1.56] | 4.2x, +0.62 [+0.01, +1.25], p = 0.07 | 1.9x lower, -0.28 [-0.76, +0.20], p = 0.27 |
+| 20-input Manu, pKGFN, at cost 2240 (19 of 24 so far<!--UPD-->) | 15.8x, +1.20 [+0.82, +1.59] | **1.0x**, -0.00 [-0.11, +0.09]<!--UPD--> | 11x lower, -1.05 [-1.51, -0.61]<!--UPD--> |
 
-**Tried to disprove it.** The runner's unchanged `old` arm matches ORC's committed MAP arm
-(PENDING_CALIBRATION), so the change is the prior and not the machine. The pKGFN scoring step
-rebuilt each rerun's models and matched the run's own record at 7 of 7 checkpoints on every seed.
+The end-of-run factors hide three things.
 
-**Claims touched, and by how much.** PENDING_MAP_CLAIMS
+- **LPBF network.** The prior is worth the same 0.24 to 0.33 at every checkpoint from 4
+  evaluations to 24, so the published 3.4x to 5.0x becomes 1.9x to 2.5x throughout; on the
+  model's recommendation it is worth less (1.4x, interval reaching 0). SAAS (a) stays ahead of
+  the rerun on 40 of 48 seeds, and the median model (d), a point estimate taken from the same
+  NUTS draws, on 33 of 48 (1.6x, +0.20 [+0.09, +0.31]).
+- **20-input Manu, pKGFN.** At the end of the budget the rerun is level with SAAS because both
+  sit on Manu's plateau (finding 8; regret 4.4e-4 for both), which the published MAP arm had not
+  reached (5.6e-3). Before that SAAS is far ahead of the rerun as well: 37x at cost 840, 9x at 1120, 1.5x at 1400, level from 1680<!--UPD-->. So the
+  "16 times" is the old prior, and what a MAP fit with current priors loses to SAAS here is
+  time: it is on the plateau after 12 to 16 evaluations' worth of spend, SAAS after 8.
+- **20-input Manu, EIFN.** The "8 times" is an end point and a count of runs. Along the
+  published runs MAP over SAAS is 1.7x to 2.6x from 4 evaluations to 20, with intervals that
+  include 0 from 8 on, and 8.0x at 24. What grows is the gap between runs that keep improving and
+  runs that have stopped on a local optimum of the function: 10 of 24 published MAP runs end
+  above 0.01, 8 of them at one value (0.129 to 0.130, on different seeds), against 3 of 24 SAAS
+  runs (8 seeds for MAP only, 1 for SAAS only; exact paired p = 0.04). The default
+  priors leave that count at 10 of 24, 7 of them the same seeds, and the rerun is level with
+  SAAS until 16 evaluations (from 1.2x behind to 2.0x ahead, every interval including 0). So on
+  this arm the prior is not shown to matter, and MAP against SAAS is a difference in how often a
+  run ends on a local optimum. The same arm with a wider acquisition search (16 restarts from 512 raw samples) is
+  running on the seeds that end stuck.<!--UPD_R16-->
+
+**Why the old priors do badly** (first session; `audit/eifn_review_map_priors_hd.py` and
+`eifn_review_step1_priors.py`). On the 20-input Manu's root nodes (10 inputs, 2 of them active)
+the old priors leave the fit no better than the mean at 20 and at 32 points (error over the box
+1.03 and 0.92 of the output's standard deviation, medians of 8 fits), where the default priors
+reach 0.39 and 0.29 and a MAP fit under the SAAS prior 0.33 and 0.32. On the LPBF network, one acquisition from the
+same 16 points on 24 seeds, scored on the true function (the new picks computed on the runner,
+whose replay of the old-prior pick matches the committed file to 5e-8): the old-prior MAP's pick is +0.55 [+0.35, +0.78]
+behind (a)'s, the default-prior MAP's +0.24 [+0.06, +0.43], and the default is better than the
+old by -0.31 [-0.50, -0.11], the size of the whole-run difference. A MAP fit under the SAAS prior
+itself is +0.50 [+0.26, +0.75] behind (a) at that step, no better than the old priors.
+
+**Tried to disprove it.** (1) *Is it the machine and not the prior?* On the LPBF network a rerun cannot match ORC's run step for step: the noise is a hash of the input
+bytes (finding 13), so the first 5e-8 difference in a pick starts a different run. The check
+there is statistical and is still running.<!--UPD_CAL--> (2) *Is the
+rerun a different model by accident?* No: its packed model equals the fitted GP, and the pKGFN
+scoring step rebuilt each rerun's models and matched the run's own record at 7 of 7 checkpoints
+on every seed. (3) *Is the comparison paired fairly?* The SAAS arms are ORC's committed runs and
+the reruns are the runner's, from the same seeds and designs; the same-machine evidence is the
+one-step replay above. (4) What the reruns do not separate: the prior from the inference. The
+remaining lead is of SAAS fit by NUTS over a point estimate with another prior, and the one-step
+replay suggests the SAAS prior without NUTS would not have it. No arm fits the default prior by
+NUTS. The 4-input Manu rows (MAP level with SAAS for EIFN, 1.8x behind for pKGFN) were not rerun,
+and neither was BoTorch's default RBF kernel.
+
+**Claims touched, and by how much.** Recommendation 3's direction stands on the LPBF network: a
+fully Bayesian SAAS fit ends 2.5 times lower than a MAP GP with current priors, and 1.6 times
+lower even as a point estimate. Its three numbers do not. "4.9 times" is 2.5; "16 times (pKGFN)"
+is none at the end of the budget and a large lead before it (37x at cost 840<!--UPD-->);
+"8 times (EIFN)" is 4.2 with an interval that touches 1 and is not shown to depend on the prior.
+"A MAP GP with the usual priors" and the narration's "a standard fit without the SAAS prior"
+describe priors that BoTorch replaced in 0.12; the pinned version is 0.17.2. The sentence that the regret
+"came mostly from the prior's fit" (`MCMC_DIMENSION.md:63-64`) is not what the reruns show on
+the LPBF network: 0.29 of the 0.69 was the outdated prior, and these arms cannot assign the
+other 0.40 to the prior or to NUTS.
 
 **Smallest fix or check.** Replace the MAP arm's priors with the installed default (one function)
 and rerun the three MAP arrays on ORC, where they take minutes; or keep the arm and call it what
-it is, a MAP GP with BoTorch's pre-0.12 priors.
+it is, a MAP GP with BoTorch's pre-0.12 priors. To say "prior" and not "inference", add one arm:
+NUTS with the default prior, or MAP with the SAAS prior.
 
 ### 5. "pKGFN led EIFN at every budget" holds on one of the two published scores (confirmed)
 
@@ -982,15 +1062,26 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
   session rebuilt pKGFN (a) states with 1 thread, found refined regrets 0.02 to 0.13 off in log10,
   and wrote that the refined score does not reproduce across machines. That was the audit's
   error. Rebuilt with 2 threads ([`audit/pkgfn_review_rebuild.py`](audit/pkgfn_review_rebuild.py),
-  `PKGFN_REBUILD_THREADS=2`), the runs reproduce on the runner: PENDING_THREADS. With 1 thread
+  `PKGFN_REBUILD_THREADS=2`), the runs reproduce on the runner: every group's logged knowledge gradient to 6 digits or better
+  at all 6 states rebuilt (seeds 0, 3 and 6; steps 3, 60 and 180)<!--UPD_KG-->, and the refined
+  point to 1e-9 at 5 of the 6. With 1 thread
   the same state (seed 0, step 3) gives a C's-rule regret of 0.020 against the logged 0.043 and a
   CALPHAD knowledge gradient of 6.5e-6 against 2.15e-5. So a rerun or a rebuild must use the run's
   thread count. The job scripts set it (`orc/step3.sbatch:25`); no text says that the numbers
-  depend on it. With it, both scores reproduce.
+  depend on it. One residue is not explained: at seed 6, step 60, every group's knowledge gradient
+  matches the log and the refined point does not (regret 0.0122 rebuilt against 0.0147 logged,
+  0.19 apart in one input; the rebuilt point has the higher model objective), so the refinement
+  has a dependence that the models and the thread count do not fix.
 - **The refined recommendation's warm start is in one arm only.** pKGFN's refinement also starts
   from its previous refined point (`pkgfn_lpbf.py:585-587`); EIFN's does not
   (`orc/lpbf.py:154-159`). On the 48 starting fits it makes no difference (sound list).
-  PENDING_WARMSTART
+  Later it does: at five mid-run states rebuilt exactly, dropping the warm start changes the
+  refined regret by 0.00, -0.10 and +0.02 in log10 at step 60 (seeds 0, 3, 6) and by +0.22 and
+  +0.19 at step 180 (seeds 0, 3), so at the two late states the warm start is worth about what
+  the lead is on that score. At one of the two it helps by crowding out a start: the refinement
+  uses 3 starts, and without the warm start it reaches a higher model objective at a point that is
+  worse in truth. Five states cannot say which way it goes over 48 runs. The lead does not rest
+  on it: C's rule has no refinement and gives the same lead (finding 5).<!--UPD_KG-->
 - **The initial-fit cache is keyed by seed only** (`mcmc_batch.py:160-166`) and would be reused
   under other NUTS settings. No harm found: each setting has its own output folder.
 - **All warnings are silenced** (`mcmc_batch.py:50`), so an L-BFGS-B search that stops at its

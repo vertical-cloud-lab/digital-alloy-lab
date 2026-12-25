@@ -357,6 +357,39 @@ def test_map_baseline_uses_the_priors_from_before_botorch_012():
     assert type(gp.covar_module.lengthscale_prior).__name__ == "LogNormalPrior"
 
 
+def test_the_reruns_default_prior_model_is_the_fitted_gp():
+    """`map_prior_rerun.fit_map_node_dimscaled` packs its fit as a one-draw SAAS model, the way
+    the audited `fit_map_node` does. The packed model's posterior is the fitted GP's, and its
+    lengthscale prior is the installed default's (on a Matern-5/2 kernel; the default kernel is RBF)."""
+    from botorch.fit import fit_gpytorch_mll
+    from botorch.models import SingleTaskGP
+    from botorch.models.transforms.input import Normalize
+    from botorch.models.transforms.outcome import Standardize
+    from botorch.models.utils.gpytorch_modules import get_covar_module_with_dim_scaled_prior
+    from gpytorch.mlls import ExactMarginalLogLikelihood
+
+    from benchmarks.partial_kgfn.audit import map_prior_rerun as mpr
+
+    d, n = 10, 20
+    torch.manual_seed(3)
+    X = torch.rand(n, d, dtype=torch.double) * 2 - 1
+    Y = (torch.sin(3 * X[:, :1]) + 0.3 * X[:, 1:2] ** 2 + 0.05 * torch.randn(n, 1, dtype=torch.double)) * 7 + 3
+    torch.manual_seed(0)
+    covar = get_covar_module_with_dim_scaled_prior(ard_num_dims=d, use_rbf_kernel=False)
+    gp = SingleTaskGP(X, Y, covar_module=covar, input_transform=Normalize(d=d), outcome_transform=Standardize(m=1))
+    fit_gpytorch_mll(ExactMarginalLogLikelihood(gp.likelihood, gp))
+    packed = mpr.fit_map_node_dimscaled(X, Y, seed=0)
+    Xt = torch.rand(50, d, dtype=torch.double) * 2 - 1
+    with torch.no_grad():
+        p1, p2 = gp.posterior(Xt), packed.posterior(Xt)
+    assert float((p1.mean.squeeze() - p2.mean.squeeze()).abs().max()) < 1e-8
+    assert float(((p1.variance.squeeze() - p2.variance.squeeze()).abs() / p1.variance.squeeze()).max()) < 1e-8
+    default = SingleTaskGP(X, Y).covar_module
+    assert type(default).__name__ == "RBFKernel" and type(covar).__name__ == "MaternKernel"
+    assert abs(float(default.lengthscale_prior.loc) - float(covar.lengthscale_prior.loc)) < 1e-12
+    assert abs(float(default.lengthscale_prior.scale) - float(covar.lengthscale_prior.scale)) < 1e-12
+
+
 def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
     """On the noiseless network both arms' final recommendations sit on the violating side of the
     keyholing limit on average, and EIFN's scatter around it is about twice pKGFN's: the square
