@@ -1,0 +1,153 @@
+# Checklist source, part 2: logic levels, default states, timing parts, the microcontroller module.
+- area: Logic, default states and timing parts
+  items:
+  - id: LG1
+    scope: C
+    check: "Every node whose state matters before firmware runs (driver inputs, enables, safety-related lines) has an external pull to its safe state."
+    src: [A09, B01, C80, D50, D53, A10]
+    dis: "Forum commenters prefer a microcontroller's internal pulls for plain inputs. For the RP2350, one write-up asks for 8.2 k or less on lines into gate logic because of erratum E9; the data sheet says the pads reset with the input buffer off, so a weak pull-down holds through reset."
+    r2: pass
+    n2: "GATE_REQ and WD_HB have 100 k to ground (R8, R9); ARM is made in hardware; the gate driver's inputs have R31-R33. RP2350 data sheet, read here: pads reset with input enable 0 and the pull-down on, and E9 does not act in that state. Firmware must never leave GP8 or GP9 as an enabled, undriven input on an A2 chip."
+  - id: LG2
+    scope: C
+    check: "A written power-up walk-through exists: the order rails rise, what each output does while the microcontroller is in reset or its boot loader, and what happens with each rail missing in turn."
+    src: [A08, C82, C83, D48, D52, B72, B40]
+    r2: pass
+    n2: "Simulated and written up in `sim/spice/README.md`: power-up with the logic side first and with the laser side first, the 12 V rail ramping and collapsing armed and unarmed, the latch forced to power up set. One bug was found that way and fixed on the board (P2 at power-up)."
+  - id: LG3
+    scope: C
+    check: "No CMOS input floats or rests between thresholds in any state (reset, unplugged cable, unpowered isolated side); unused inputs are tied to a rail."
+    src: [B01, B42, B48, B39]
+    dis: "One isolator maker says its enable pins may float (internal pull-up) and in the same sheet advises tying them."
+    r2: pass
+    n2: "From `design.py`: transceiver enables are hard-wired; isolator enables are tied; the isolators' default levels are chosen by suffix (H or L). Only firmware-owned pins can float: GP15 (AUX, connector not fitted) and GP16 (Ethernet MISO, module not fitted)."
+  - id: LG4
+    scope: C
+    check: "Slow edges (RC nodes, optocoupler collectors, resistor-slowed lines) go only into Schmitt-trigger inputs; plain 74LVC inputs need edges faster than about 10 ns/V."
+    src: [B00, B03, B06, B12, B58, B87, C75]
+    dis: "TI's 74LVC1G123 sheet lists Schmitt action on the A and B inputs only; whether the clear pin tolerates a slow RC depends on the maker of the part fitted (here Nexperia, whose sheet was not reachable)."
+    r2: fail
+    n2: "Known, in the spec's rev A1 list: U50 (74LVC1G02, not Schmitt) takes IN1 and IN2 straight from optocoupler collectors with 10 k pull-ups, which turn off in the order of 100 us. The 1 ms power-on clear RC goes straight to three one-shots' clear pins. Effect: output chatter during the edge; it falls on the safe side because the latch drops at the first low."
+    r3: fail
+    n3: "Round 3 adds a second plain gate, U60, on the same two slow nodes."
+  - id: LG5
+    scope: C
+    check: "For each input with a series or pull resistor, worst-case input leakage times the resistance still leaves the pin beyond its threshold (74LVC: up to 5 uA, so 0.5 V across 100 k and 5 V across 1 M)."
+    src: [B02]
+    dis: "TI's design guide sizes pull resistors from the edge time wanted and calls 1 k to 10 k typical."
+    r2: pass
+    n2: "All pulls on gate inputs are 10 k or less, except the 100 k pull-downs on two driven lines."
+    r3: fail
+    n3: "R77-R80 (100 k in series) with R81-R84 (1 M pull-ups): at the data-sheet leakage limit a low reads 0.1 + 0.29 + 0.45 = 0.84 V against a 0.8 V limit, and with the shared 10 k pull-up open, 1 M cannot hold a high (the study's own spot check found the same). Typical leakage is a thousand times smaller, so this is a worst-case margin, and the low-side error reads 'not OK'."
+  - id: LG6
+    scope: C
+    check: "One-shot timing parts are inside the range the data sheet characterizes, the width is computed with the sheet's K for the real supply and capacitor, and capacitor tolerance, temperature and aging are in the shortest and longest window."
+    src: [B08, B09, B10, B11, B15]
+    dis: "TI's application note reads a different K from its curves than the data-sheet table implies, and an older family's sheet adds a rule that triggers closer than 0.3 pulse widths may not retrigger."
+    r2: unknown
+    n2: "R60 is 249 k and the JP2 option makes 4.3 uF, both beyond TI's curves (to 200 k and 1 uF). The simulated corners are wide already (dwell 75-134 ms, 324-574 ms with JP2). Measure the four pulse widths on the rev A boards, warm and cold."
+  - id: LG7
+    scope: C
+    check: "When a power-on clear releases a one-shot, the levels on its trigger inputs cannot form a trigger (a rising clear with A low and B high starts a full pulse)."
+    src: [B13]
+    r2: pass
+    n2: "U10 and U12 have A at ground and B low at power-up; U51 was rewired on the board for exactly this, and one case remains and is written down (a host line already stuck on)."
+  - id: LG8
+    scope: C
+    check: "A latch that holds a permit is forced to its safe state at power-up (clear held until the supply is valid); its power-up state is not assumed."
+    src: [B05, D61]
+    r2: pass
+    n2: "U56's clear is the permit input itself, which is false at power-up; simulated with the latch forced to power up set: gate at 0 V until RESET."
+    r3: pass
+    n3: "U61 is wired the same way (clear and D on PERMITS_B)."
+  - id: LG9
+    scope: C
+    check: "Microfarad-size timing capacitors on a one-shot have a safe discharge path when the supply falls fast (a clamp diode from the timing node to the supply where the family's sheet asks for it)."
+    src: [B14]
+    dis: "The 74LVC1G123 sheet has no such note; older '123 families do."
+    r2: unknown
+    n2: "No clamp diodes on C60, C61 and C62. The 3.3 V rail falls slowly (the Pico's regulator and the board's capacitors), so the current is probably small. Not measured."
+  - id: LG10
+    scope: C
+    check: "A hardware watchdog on a heartbeat is tested for stuck high, stuck low and toggling too fast; a retriggerable one-shot only catches the first two."
+    src: [D55, D56, D57]
+    r2: fail
+    n2: "By design the two watchdogs are time-outs: a line stuck either way drops ARM in 3.3-6.1 ms (simulated), a line toggling too fast does not. The dwell limit (P3) bounds what a runaway loop that still toggles can do. The heartbeat must come from the main loop after its own checks: a firmware rule, not checked here."
+  - id: LG11
+    scope: C
+    check: "Debounce and delay RCs are computed over the threshold spread of the input they drive."
+    src: [B04, B87, B77]
+    r2: pass
+    n2: "RESET: 10 k and 100 nF into a 74LVC3G14, about 0.6-1.3 ms. Extra clock edges on the latch only latch the same input again."
+    r3: pass
+    n3: "Clamp delay R72 and C76 from a 5 V level into a 2N7002 with a 1.0-2.5 V threshold: 2.2-6.9 ms, which matches the 'about 5 ms' in `circuit_a1.py`."
+- area: Microcontroller module (Pico 2, RP2350)
+  items:
+  - id: MC1
+    scope: C
+    check: "RP2350-E9: on A2 chips every input can be pulled low through 8.2 k or less, including inputs behind series resistors and inputs read by PIO; or the design states that it needs A3 or A4 chips."
+    src: [C60, C66, C67, C69, C102, C103, C104, C68, C70]
+    r2: pass
+    n2: "Each input's source, from `design.py`: logic outputs (ARM, permit read-backs through 1 k), isolator outputs (XY_STATUS, LASER_PG), a jumper to ground (SERVICE), optocoupler collectors against 10 k (IN1-IN4)."
+    r3: fail
+    n3: "R73-R76 put 100 k between IN1-IN4 and GP22, GP26, GP27 and GP28. On an A2 chip those inputs stay near 2.2 V and read high."
+  - id: MC2
+    scope: P
+    check: "The chip stepping the design accepts is written down, and each module's stepping is read (package marking, or CHIP_ID in firmware) before the design relies on it."
+    src: [C61, C62, C63, C65, C64]
+    dis: "Raspberry Pi's notice says Pico 2 moved to A4 from July 2025 with old and new stock in the channel; a forum post by one of its engineers says boards were still being built with A2 until stock ran out."
+    r2: unknown
+    n2: "Not written down anywhere in the board's documents. Read the marking on the five rev A boards when they arrive."
+  - id: MC3
+    scope: C
+    check: "Any active-low control line driven by a GPIO has an external pull-up, so it idles inactive while the pad sits pulled down in reset."
+    src: [C81, B62]
+    r2: fail
+    n2: "DAC_CS (GP13) goes to the isolator with no pull-up, so the DAC is selected during reset. Low cost: with no clock the DAC8551 latches nothing, it powers up at zero scale, and the clamp holds the output while ARM is low."
+  - id: MC4
+    scope: C
+    check: "The module's supply pins are used as its data sheet says: 5 V into VSYS through a Schottky diode, nothing on VBUS, VSYS inside 1.8-5.5 V, 3V3_EN and ADC_VREF unloaded, AGND grounded, RUN open or to a button."
+    src: [C84, C85, C86, C87, C91, C92, C93, C90, C94]
+    dis: "The RP2350 sheet says RUN may float in one place and treats it differently in its reset chapter; the Pico 2 web page gives a narrower VSYS range than the data sheet."
+    r2: pass
+    n2: "`design.py`: +5V through D3 (B5819W) to pin 39; pins 30, 35, 37 and 40 unconnected; pin 33 to GND."
+  - id: MC5
+    scope: C
+    check: "What happens with the USB cable in and the board's own supply off is decided and safe: the module then powers everything on its 3.3 V pin."
+    src: [C88, C82, A79]
+    dis: "One article says never to use a PC's USB port for a first power-up; a commenter answers that USB hosts must be current limited."
+    r2: pass
+    n2: "D3 blocks the back-feed into +5V. On USB alone the logic runs but both isolated modules are off, so the head and laser sides are dead and LASER_PG reads 0."
+  - id: MC6
+    scope: L
+    check: "The carrier's land pattern and paste openings follow the module's data sheet, and nothing on the carrier lies under the module's bare test points."
+    src: [C95, C96, C97, C51, A52, A53, C59]
+    r2: pass
+    n2: "`scripts/check_pico_tp.py`: the footprint's six test pads sit exactly on the data sheet's Figure 5 positions; the seventh point, new on the Pico 2 (1.1 V core rail), has no pad, via or track within 0.5 mm on the top layer. 40 paste zones of 3.8 x 2.2 mm and the four USB shell pads are there."
+  - id: MC7
+    scope: P
+    check: "Firmware can be loaded and recovered with the module soldered down (BOOTSEL and USB reachable, or BOOTSEL, RUN and the debug pads brought out)."
+    src: [C100, A12, A11]
+    r2: pass
+    n2: "The USB socket is at the board edge and BOOTSEL is on top of the module. There is no button on RUN and the footprint's three debug pads have no net, so entering the boot loader means removing power, and there is no debugger access."
+  - id: MC8
+    scope: C
+    check: "GPIO drive strength and slew settings are part of the review: fast or strong settings only on short nets or with a series resistor; total GPIO current under the limit."
+    src: [C78, C79, E55, E53, E56]
+    dis: "Critical-length rules range from one sixth to one half of the edge's travel distance, by author."
+    r2: pass
+    n2: "Simulated in the board README: at the default 4 mA and slow slew the XY2-100 lines are clean; at 12 mA and fast slew they overshoot by 1.1 V. The firmware note says to keep the default."
+    r3: unknown
+    n3: "Round 3 proposes 12 mA on GP8 (GATE_REQ) to win a short against GP9. That is the setting the simulation warns about; the overshoot and the coupling into WD_HB, the neighboring pin, need a re-run."
+  - id: MC9
+    scope: P
+    check: "The module's second pass through reflow is accounted for, and after assembly its castellated joints are inspected and VSYS-to-ground resistance measured before power."
+    src: [C98, C99, C52, C53]
+    r2: unknown
+    n2: "The Pico 2 data sheet gives no profile or pass limit; JLCPCB's Standard PCBA peak is 240 C. The five rev A boards are the test: inspect all 40 joints."
+  - id: MC10
+    scope: P
+    check: "Firmware allows for the chip's reset, boot, USB and DMA errata on the stepping fitted."
+    src: [C71, C72, C73, C74]
+    r2: unknown
+    n2: "Firmware is outside this review. No erratum is filed against PIO or SPI; two touch chained DMA."

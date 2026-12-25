@@ -1,0 +1,185 @@
+- area: "Protection parts and their layout"
+  items:
+    - id: PR1
+      scope: L
+      check: "Each protection diode sits at its connector and in the path: the copper runs connector pin, diode pad, then on to the protected part, with no branch to the diode and no via before it."
+      src: [A24, B84, E58]
+      r2: fail
+      n2: "check_fab.py traced every protected line through its clamp pad. In the path: CLK_P, SYNC_P, X_N, Y_P, Y_N, ST_P, ST_N (0 to 1.75 mm from the pin's track). On a branch: CLK_N 4.0 mm, SYNC_N 5.1 mm, X_P 7.7 mm, AOUT 4.1 mm, GATE_OUT 11.0 mm. A branch adds about 1 nH per mm between the line and the clamp, so the first nanosecond of a discharge passes the diode. The SP3485EN is the standard part (2 kV human-body class), not the ESD-hardened one, so the diode does the work. Same in rev A."
+    - id: PR2
+      scope: L
+      check: "Each protection diode's ground pad reaches its ground plane through a via at the pad, not through a length of track, and no unprotected track runs beside the stretch between connector and diode."
+      src: [B85, E59]
+      r2: pass
+      n2: "check_rest.py: every clamp ground pad lies on the top ground pour of its domain and has a via 0.7 to 1.6 mm away."
+    - id: PR3
+      scope: C
+      check: "A push-button or other input wired to a front panel is treated as a place where static enters: a protection part at its connector, because a debounce RC is a filter and not a clamp."
+      src: [B86, E19]
+      r2: fail
+      n2: "J9 (panel RESET) goes straight to C64 100 nF and U53's input with no clamp and no series resistor. An 8 kV contact discharge from the 150 pF test network would lift 100 nF to about 12 V against the 6.5 V maximum of an LVC input (own arithmetic); 4 kV gives about 6 V. The board's README already lists a series resistor at C64 for the next revision; a clamp diode at J9 would complete it."
+    - id: PR4
+      scope: P
+      check: "Each external port has a named immunity target (static discharge, burst, surge levels from the standard that applies), so the protection can be judged against a number."
+      src: [E17, E18, E19, E20]
+      dis: "The levels differ by which standard is taken: the industrial generic standard asks 4 kV contact and 8 kV air discharge, the laboratory-equipment standard 4 kV and 4 kV, and both have been revised since the editions these summaries quote."
+      r2: unknown
+      n2: "No target is written down. The simulations in the repo use a 0.5 kV surge on the 24 V input (and find no margin there) and a discharge on the RS-422 lines. For a lab machine that is not sold this is a choice, not a defect, but the choice should be stated."
+
+- area: "Layout: placement, return paths and copper"
+  items:
+    - id: LY1
+      scope: L
+      check: "Each supply pin has its bypass capacitor at that pin (isolator makers ask for 2 mm), with the capacitor's ground end on the plane through its own via. A capacitor at an enable or other pin tied to the rail does not count."
+      src: [A13, A30, B37, B88, E37, E38, E39, A39]
+      dis: "How close and how connected is argued. Isolator makers give 2 mm; Altium's checklist accepts 15 mm; Hubing says position hardly matters when power and ground planes are 0.5 mm apart or less, and matters a lot when they are 1 mm apart, as here. Some authors route the supply through the capacitor to the pin, others put separate vias on each. Value recipes differ too (one 100 nF, one 1 uF, or several values)."
+      r2: fail
+      n2: "check_layout.py measured pad edge to pad edge for 55 supply pins. Most are 1.2 to 2.6 mm. Outside: U23 pin 1 (VDD1) 6.7 mm, because C37 sits at pins 7 and 8 (the enable); U34, U35, U36 pin 8 (VCC) 6.3 mm, because C27 to C29 sit at pins 2 and 3 (the enables); U52 pin 8 3.4 mm; U20 pin 8 5.1 mm; U30 input 12.8 mm from C19. At these speeds (2 Mbit/s, edges of a few ns) the extra 5 to 8 nH costs tens of millivolts, so this is a next-layout item, not a fault. The Pico's 3.3 V pin has no capacitor of its own within 50 mm; the module carries its own."
+    - id: LY2
+      scope: L
+      check: "Every signal track runs beside a continuous ground reference on the adjacent layer for its whole length, and the layer stack was chosen so that each routing layer has one. Fast module pins are treated as fast whatever their toggle rate."
+      src: [A31, A33, E29, E32, E33, E35, E36, B43, C101, E54]
+      dis: "Stack choice is argued: Hartley and Hubing prefer ground on both inner layers with power routed as tracks; TI's isolator guide and Analog Devices still draw signal, ground, power, signal. Peterson accepts slow signals crossing a gap; Ritchey's test board is cited as showing that gaps matter less than taught when a plane is close."
+      r2: fail
+      n2: "The stack is signal / solid ground / signal and pour / signal and pour. check_fabasm.py: In1 has no tracks and one unbroken pour per domain (good), but most routing is on In2 (2,803 mm, against 1,532 mm on top and 1,018 mm on the bottom), whose only near reference is the bottom pour, itself cut by the bottom tracks; the solid plane is 1.07 mm away. check_layout.py: 942 of 5,352 mm of track has no copper on the adjacent layer (WD_HB 39.6 of 91.5 mm, XY_STATUS 34.2, PERMIT 30.1, DAC_CS 29.9, ARM 26.8). The repo's signal-integrity study already found the consequence that matters (WD_HB under three signals, 197 mV pickup against 2.0 V) and lists the reroute. No limit is crossed (worst simulated crosstalk 47 % of its limit), so this costs margin against outside interference, not function."
+    - id: LY3
+      scope: L
+      check: "Where a fast signal changes layers, a ground via sits beside the signal via so the return current can follow."
+      src: [A34, E34]
+      dis: "Whether a decoupling capacitor may serve as the return path between a ground and a power plane is argued; it does not arise here because every reference is ground."
+      r2: pass
+      n2: "check_fabasm.py: for the clocked lines the farthest signal via is 3.7 to 5.9 mm from a ground via (XY_CLK 5.3, XY_X 4.0, XY_Y 3.7, XY_Z 5.9, XY_STATUS 5.7, DAC_SCLK 7.0, GATE_REQ 6.1 mm). That is far for a purist and short against the edge lengths here (a 2 ns edge is about 300 mm long)."
+    - id: LY4
+      scope: L
+      check: "Parallel runs of fast or sensitive tracks are spaced by about three times their height over the plane, or the coupling is calculated; guard tracks are not used as a cure."
+      src: [E48, E49, A41]
+      dis: "Hubing calls the 3-W rule neither necessary nor sufficient and asks for a calculation instead."
+      r2: pass
+      n2: "The repo's study (sim/si) solves every pair that runs together, on one layer or one above the other: 154 cases, worst 374 mV against 0.8 V. Not re-run here."
+    - id: LY5
+      scope: L
+      check: "No acute-angle junctions, pockets or copper slivers; right-angle corners are not counted as defects."
+      src: [A42, E50, E51]
+      dis: "TI application notes and some university checklists still ask for 45 degree bends in place of 90; Hubing, Bogatin and Peterson say right angles do not matter below microwave speeds. Whether acid traps still occur with current etching is also disputed."
+      r2: pass
+      n2: "KiCad's rule check reports 2 copper slivers (warnings) and no acute-angle errors."
+    - id: LY6
+      scope: L
+      check: "Through-hole pins on pours have thermal-relief spokes wide enough for their current, and both pads of each small chip part see similar copper, so parts do not tombstone."
+      src: [A43, A44, C42, E71, E72]
+      dis: "One experienced forum poster connects power pins solidly and leaves soldering to the assembler; JLCPCB calls spokes on ground connections mandatory for its selective soldering. Two posters say 0805 and larger parts do not tombstone whatever the copper."
+      r2: pass
+      n2: "check_more.py: every zone uses spokes 0.4 mm wide with a 0.3 mm gap; only the mounting holes, U1 and U22 (heat) connect solidly. JLCPCB asks for a 0.4 to 0.6 mm gap; 0.3 mm is a little under."
+    - id: LY7
+      scope: L
+      check: "Vias in an exposed thermal pad are small (0.3 mm), few, on solid copper, and how they are finished is a stated choice."
+      src: [A46, E69, B24, E07]
+      dis: "Sources conflict. One TI note says to leave thermal vias open, another says to tent them on the back; IPC-4761 discourages a via covered from one side only; forum posters report both solder loss through open vias and voids over tented ones."
+      r2: pass
+      n2: "check_fabasm.py: U1's pad has 4 vias of 0.3 mm, locked, on the pad's net, open in the pad and tented underneath; the paste is four separate windows. Round 2's rule file names them as the one exception to its no-via-in-pad rule."
+    - id: LY8
+      scope: L
+      check: "A test pad on a fast net sits on the track or at its end, not on a long branch."
+      src: [E57, E54]
+      r2: pass
+      n2: "The fastest edges on the board are a few nanoseconds (Pico pins at 4 mA, slow slew), for which a branch of some centimeters is still short. Not measured per pad."
+    - id: LY9
+      scope: L
+      check: "A transistor used as a clamp or switch is fully on at the gate voltage it gets and fully off at the worst-case low level of what drives it."
+      src: [B75, B70]
+      r2: pass
+      n2: "Q1 and Q2 (2N7002) are driven from NARM: 5 V when on (the data sheet specifies on-resistance at 5 V), and the 6N137's low level, at most 0.6 V, when off, against a 1.0 V minimum threshold."
+      r3: pass
+      n3: "Round 3 adds R72, C76 and D12 in front of Q1's gate. R72 is in parallel with D12, so at rest the gate still sits at the 6N137's low level (at most 0.6 V)."
+
+- area: "Fabrication limits (JLCPCB)"
+  items:
+    - id: FB1
+      scope: F
+      check: "Track width, spacing, via and hole sizes are above the fabricator's limits with margin, and outside its extra-cost classes."
+      src: [C00, C01, C02, C03, C04, E10, A41]
+      dis: "JLCPCB's own pages differ on the ring minimum for plated holes (0.13, 0.15 and 0.20 mm appear) and advise staying about 30 % above any stated minimum. A Hackaday reviewer argues the opposite fault is common: over-conservative CAD defaults."
+      r2: pass
+      n2: "check_fabasm.py: tracks 0.2 mm and wider (limit 0.09), board rule for spacing 0.15 mm (limit 0.09), vias 0.3 mm hole in a 0.6 mm pad (347) and 0.4 in 0.8 mm (4), smallest ring on a component hole 0.30 mm (J2, PS1, PS2), via hole to via hole 0.27 mm at the closest (limit 0.2)."
+    - id: FB2
+      scope: F
+      check: "Every hole that takes a pin is a pad, not a via; plated and non-plated holes are marked as intended; slots are drawn as slots."
+      src: [C06, C07, C08, C09]
+      r2: pass
+      n2: "check_fabasm.py: 15 parts with holes, all plated pads; no slots and no non-plated holes on the board; the four M3 holes are plated."
+    - id: FB3
+      scope: F
+      check: "Copper keeps the fabricator's distance from the routed edge, the rule for it is not left at the CAD default of zero, and holes near the edge are listed."
+      src: [C10, C11, A47]
+      r2: pass
+      n2: "Board rule 0.5 mm; measured smallest copper-to-edge distance 0.65 mm on all four layers; no hole within 1 mm of the edge."
+    - id: FB4
+      scope: F
+      check: "The outline is one closed shape on one layer, and inside corners have a radius the router can cut."
+      src: [C12, C13, C58]
+      r2: pass
+      n2: "Five lines and one arc (the 6 mm radius notch) form one closed outline; no cutouts."
+    - id: FB5
+      scope: F
+      check: "Fits to mating parts and the enclosure allow for the fabricator's tolerances: 0.2 mm on routed edges and 10 % on thickness."
+      src: [C14]
+      r2: unknown
+      n2: "Depends on the enclosure and the panel cutouts; the installed review covers the fit."
+    - id: FB6
+      scope: F
+      check: "Solder mask: a dam of 0.10 mm or more stays between neighboring pads of fine-pitch parts, and mask openings are not enlarged beyond the fabricator's rule."
+      src: [C15, C16, A59]
+      r2: pass
+      n2: "check_fab.py: mask expansion is 0; the 0.5 mm pitch parts (U10, U12, U51, U52, U53) and U24 have 0.15 mm between pads, so a 0.15 mm dam. The repo's own order check agrees (no web under 0.10 mm)."
+    - id: FB7
+      scope: F
+      check: "Vias meant to be covered have no mask opening on either side in the files (not left to an order option), and a covered 0.3 mm via beside a pad is still treated as possibly open."
+      src: [C17, C18, C20, C22, E07, E08]
+      dis: "JLCPCB's pages say both to draw the covering in the files and to rely on the order option. NCAB says mask alone does not reliably close a 0.3 mm hole; Altium's summary treats plain tenting as acceptable."
+      r2: pass
+      n2: "check_vias.py: all 351 vias are covered on both sides in the board file, except U1's four through the pad opening. Seven holes are 0.10 to 0.13 mm from a pad of their own net (U41 to U44 pin 4 at 0.102 mm, U10 pin 8, U51 pin 2, U12 pin 3), and eleven more at 0.15 to 0.16 mm: if the mask does not close them they can take a little solder from that pad, on the same net."
+    - id: FB8
+      scope: F
+      check: "No open via lies in or touches the pad of a chip part or a fine-pitch lead; a via that must be in a pad is ordered filled and capped."
+      src: [C19, C21, A45, E70]
+      dis: "JLCPCB's assembly FAQ says such an order normally continues and ships; this board's rev A order was paused for it. One forum poster accepts 0.15 mm vias under passives."
+      r2: pass
+      n2: "This is the fault round 2 exists to fix. check_vias.py and the repo's own check, re-run here, both find 0 of 351 vias in or within 0.10 mm of a pad of another kind; rev A had 291 of 343."
+    - id: FB9
+      scope: F
+      check: "Silkscreen text is at least as tall and as thick as the fabricator prints legibly (JLCPCB: 1.0 mm tall, 0.15 mm stroke), and the rule check is set to those numbers."
+      src: [C23, A54]
+      r2: fail
+      n2: "check_layout.py: 227 of 248 texts are 0.8 mm tall with a 0.12 mm stroke. The board's rule check allows 0.6 mm and 0.10 mm, so it does not report them. JLCPCB widens thin strokes and does not promise legibility below its minimum. Assembly does not use the legend; a person finding R51 with a probe does."
+    - id: FB10
+      scope: F
+      check: "Silkscreen stays 0.15 mm clear of pad openings, and the marks that matter (pin 1, polarity, connector labels) are still whole after the fabricator clips the rest."
+      src: [C24, C46, A61]
+      r2: fail
+      n2: "The repo's order check counts 127 silkscreen items within 0.15 mm of a pad opening on round 2 (120 on rev A); KiCad reports 85 over copper. JLCPCB removes those parts of the legend. Which marks lose a piece was not listed; the layout review checked pin 1 and polarity against the placement file, which is what the assembler uses."
+    - id: FB11
+      scope: F
+      check: "Impedance, coupling and creepage numbers use the fabricator's real layer stack, and controlled impedance is ordered only if needed."
+      src: [C26, C27]
+      r2: pass
+      n2: "sim/si states the JLC04161H-7628 stack with the same numbers as JLCPCB's page (0.2104 mm prepreg, 1.065 mm core). No controlled impedance is needed: each RS-422 leg on the board is 18 to 31 mm."
+    - id: FB12
+      scope: F
+      check: "Copper is spread evenly enough over each layer that the board stays flat and etches evenly."
+      src: [A37]
+      dis: "The 30 % figure for JLCPCB comes from a forum comment and is disputed in the same thread."
+      r2: pass
+      n2: "check_fabasm.py: 82, 90, 80 and 86 % copper on the four layers."
+    - id: FB13
+      scope: F
+      check: "Teardrops where a narrow track enters a via or hole whose ring is near the fabricator's minimum."
+      src: [C57, E52]
+      dis: "JLCPCB advises teardrops on every track under 0.5 mm; Altium's author says they matter only when the ring is near the minimum."
+      r2: na
+      n2: "Rings are 0.15 mm on vias and 0.30 mm or more on component holes, about twice the minimum. The board has no teardrops."
+    - id: FB14
+      scope: F
+      check: "The performance class the board is built and inspected to (IPC class 1, 2 or 3) is stated, not left to the supplier's default."
+      src: [E09, E11]
+      r2: unknown
+      n2: "Nothing in the repo's order notes states it; JLCPCB's default applies. No cost seen for a lab board."

@@ -1,0 +1,189 @@
+# Checklist source, part 1: schematic, parts, power. Rendered by scripts/build_checklist.py into CHECKLIST.md.
+# scope: C circuit, L layout, F fab and assembly files, P process and bring-up.
+# r2 / r3: pass, fail, na (doesn't apply), unknown (can't tell). r3 is filled in only where it differs from the default
+# (circuit and process items: same as round 2; layout and fab items: na, because round 3 is not laid out).
+- area: Schematic and parts
+  items:
+  - id: S1
+    scope: C
+    check: "The schematic rules check (ERC) runs with no open errors, and is run again after any late edit."
+    src: [A00, A01]
+    r2: pass
+    n2: "`kicad/out/erc.rpt`: 0 errors, 0 warnings. DRC with schematic parity run here: 0 parity issues."
+    r3: unknown
+    n3: "Round 3 edits `design.py`'s part list only. No schematic was generated from it, so no ERC has run on it."
+  - id: S2
+    scope: C
+    check: "Every symbol and footprint pin matches the data sheet of the exact part and package ordered, including pin 1, thermal pads, and the lead order of transistors, diodes and regulators."
+    src: [A02, A03, D51]
+    r2: pass
+    n2: "The pin maps of 22 ICs in `design.py` were re-read here against their data-sheet pinouts as I know them (LM5164, UCC27517, 6N137, SP3485, DAC8551, REF3025, OPA197, AMS1117, 78L05 in SOT-89, the 74LVC parts, EL357N, CA-IS374x, CA-IS3722, 2N7002, PSM712); none is wrong. The Dec 23 review did this against the data sheets. `cpl_landing` (re-run here) fits JLCPCB's library footprint to each of the 190 placed parts with pin 1 on pad 1."
+    r3: pass
+    n3: "U58-U61's pin maps in `circuit_a1.py` match the 74LVC1G11, 1G02 and 1G175 pinouts. D12's cathode is on NARM, as its note says."
+  - id: S3
+    scope: C
+    check: "A pin-compatible substitute, or an alternate the assembler proposes, has every used pin re-read from its own data sheet."
+    src: [A04]
+    r2: unknown
+    n2: "U50 (C16360, TI SN74LVC1G02DBVR) showed no stock at JLCPCB on Dec 24. The study names a UMW part as a candidate and says its pinout is unchecked. A reorder of round 2 needs U50 too."
+  - id: S4
+    scope: C
+    check: "Each connector's pin numbering and orientation is checked against the mating part from the data sheet's viewing side, and against the device at the other end."
+    src: [A05, D11, D12, D13, D14, D16, D31]
+    dis: "DB-25 pinouts differ between scan-head makers: SCANLAB's SCANcube and several others put +15 V, GND and -15 V on pins 9-13 and 22-25, which the hurrySCAN 20/25/30 marks do-not-connect."
+    r2: pass
+    n2: "J2's pads on the round 2 board: pairs on 1-6 and 14-19, 7-13 and 20-25 open, shell to CHASSIS (`out/more_round2.json`). SCANLAB's pin-out sheet for the hurrySCAN 20/25/30, read here, gives the same pins and marks 5 and 18 do-not-connect without the z option; U37 and D24, the only parts on those pins, are not fitted."
+  - id: S5
+    scope: P
+    check: "For every cable between this board and another device, the pinout is traced end to end and recorded: straight-through or crossed, connector gender at each end, which conductors are twisted together."
+    src: [A06, D15, D24]
+    r2: unknown
+    n2: "The head's DIGITAL IN is a 25-pin female D-sub (SCANLAB's sheet) and J2 is female too, so the cable is male to male, pin n to pin n, with pairs 1/14, 2/15, 3/16, 4/17 and 6/19 twisted. Many stock DB-25 cables are crossed, part-wired or paired differently. The Dec 23 review lists the cable and the laser's split lead as not yet bought."
+  - id: S6
+    scope: C
+    check: "At every transceiver, isolator and connector pin the direction and the differential polarity (+ to +, - to -) are traced net by net."
+    src: [A07, D18]
+    r2: pass
+    n2: "`design.py`: SP3485 A (pin 6) goes to the + pins 14-19 and B (pin 7) to the - pins 1-6; isolator channel directions match their loads. Confirm with a scope on CLOCK at first power-up."
+  - id: S7
+    scope: C
+    check: "Each IC's circuit is compared with its data-sheet application circuit and every deviation is listed with a reason."
+    src: [A27, B16, B18, B19, B20]
+    dis: "One teacher's slides quote the advice to treat application notes as wrong until proven right. The practical rule is the same: compare, then justify."
+    r2: pass
+    n2: "LM5164: bootstrap capacitor 2.2 nF as the data sheet requires, on-time resistor 31.6 k, ripple network giving about 30 mV at FB, enable divider on at about 12.5 V. One value departs from the data sheet's method (item PW7)."
+  - id: S8
+    scope: C
+    check: "Every ceramic capacitor whose value matters is taken at its real capacitance under DC bias, from the maker's curve for that part."
+    src: [A14, B89]
+    dis: "One maker's white paper reports a further slow loss under sustained bias, larger than the immediate one."
+    r2: pass
+    n2: "`review/2026-12-23/bom/samsung_dc_bias.json`: the 22 uF parts give 13.6 uF and the 10 uF parts 5 uF at 5 V. Timing capacitors are C0G, or 50 V X7R used at 3.3 V."
+  - id: S9
+    scope: C
+    check: "Every passive's voltage rating covers the worst case on its net, including what the input protection lets through."
+    src: [A14, A17, B20, B78]
+    r2: pass
+    n2: "BOM read here: C1-C3 are 100 V parts behind a TVS that clamps at 93.6 V or less; capacitors on the 12 V isolated rail are 25 V or 50 V parts. The 6.4 V of margin at the TVS's full surge current is thin (item PW3)."
+  - id: S10
+    scope: C
+    check: "Each resistor that carries real power has its worst-case dissipation inside its package rating (about 0.1 W for 0603)."
+    src: [A26, B59, B74]
+    r2: fail
+    n2: "Known from the Dec 23 review and unchanged in round 2 (footprints read from the board): R20 (120 ohm STATUS terminator, 0603) sees up to about 0.09 W; R29 (49.9 ohm, 0603) about 0.21 W into a shorted analog output; R34 (100 ohm, 0603) opens on a shorted gate output, which fails safe. R41-R43 (4.7 k on 24 V) are 1206: 0.09 W at 24 V, 0.14 W at 28.8 V."
+  - id: S11
+    scope: C
+    check: "A rail-by-rail load table exists, and every regulator and DC-DC module has margin at its rail's peak load."
+    src: [A18, C89, B33, B35]
+    r2: pass
+    n2: "Isolated rails: simulated from empty to full load with at least 1.8 V of regulator headroom (board README). Heat: thermal run, 57 C hottest in 25 C air. The Pico's 3V3 pin feeds all the 3.3 V logic: my estimate is 75-105 mA against its 300 mA limit."
+  - id: S12
+    scope: F
+    check: "BOM and placement file agree one to one, every line has a full part number, and parts not to be fitted are in neither."
+    src: [A64, C43, C44]
+    r2: pass
+    n2: "`assembly_checks.py` re-run here on round 2 with rev A's BOM and CPL: 190 fitted parts, 84 BOM rows, 190 CPL rows, 0 problems."
+  - id: S13
+    scope: P
+    check: "On the order day every BOM line is in stock at the assembler in the quantity needed, and single-source parts have a checked alternate."
+    src: [A65, A66, C50]
+    r2: unknown
+    n2: "An order-day check. Known today: U50 was out of stock on Dec 24 (item S3)."
+  - id: S14
+    scope: C
+    check: "Signals between parts on different supplies meet the receiver's thresholds and stay inside its maximum input rating, including when one side is unpowered."
+    src: [A25, B63, B07, C76, C77, B41]
+    dis: "The RP2350 data sheet gives 5 V tolerance only while its 3.3 V rail is up, and not on GPIO26-28; the Pico 2 data sheet says less about it."
+    r2: pass
+    n2: "The DAC needs 3.5 V for a high and its isolator side runs from the same 5 V rail. Every Pico input comes from a part powered by the Pico's own 3.3 V pin, so none is driven while the Pico is off; GPIO26-28 (IN2-IN4) see only that rail through 10 k."
+  - id: S15
+    scope: C
+    check: "Each tactile switch footprint's switched pin pair is checked against the data sheet, so a rotated part cannot be permanently closed."
+    src: [A28]
+    r2: pass
+    n2: "SW2's pads are 1, 1, 2, 2 on BTN_RC and GND; `cpl_landing` fits JLCPCB's footprint with its pin names."
+- area: Power entry, converters and regulators
+  items:
+  - id: PW1
+    scope: C
+    check: "The power inlet has a fuse, reverse-polarity protection and a TVS, and the inrush into the input capacitors is checked against the fuse and the supply."
+    src: [A16, E61, E62, B81, B83, B82]
+    dis: "Fast or time-delay is argued by application; makers agree only that the fuse's melting I2t must exceed the inrush I2t with pulse derating."
+    r2: fail
+    n2: "F1, D1, D2 and C1 are there and the 24 V input is simulated. Known: the simulation puts a hot-plug through 1 m of cable at 52 % of F1's melting I2t, and the board README says to plug in with the supply off or fit a slow-blow fuse. Littelfuse's pulse derating (48 % for 100 pulses, 22 % for 100,000) turns that into a number: the fuse may open after tens of hot-plugs. Round 2 keeps the fast fuse."
+  - id: PW2
+    scope: C
+    check: "The fuse is rated for the circuit: steady current at most 75 % of its rating, voltage rating at least the supply's, interrupting rating at least the supply's short-circuit current."
+    src: [B79, B80, E61]
+    r2: pass
+    n2: "About 0.15 A through a 1 A, 63 V fuse. Interrupting rating 50 A: fine on a bench or cabinet 24 V supply."
+  - id: PW3
+    scope: C
+    check: "The input TVS clamps below the weakest downstream rating with margin at the surge current expected."
+    src: [B78, A17]
+    r2: pass
+    n2: "Fine on a bench or cabinet supply: a 58 V load dump passes without the TVS conducting (simulated). The margin is thin beyond that: the SMBJ58A clamps at up to 93.6 V against 100 V ratings, and the board's own simulation of a 0.5 kV surge reaches 66-99 V (known, in the README). A TVS with a lower stand-off voltage would leave more room on a 24 V supply."
+  - id: PW4
+    scope: C
+    check: "The input network is damped against hot-plug ringing (an electrolytic's ESR or an RC snubber beside the ceramics)."
+    src: [B83, B20]
+    r2: pass
+    n2: "C1, a 33 uF electrolytic, sits beside 4.4 uF of ceramic; the simulation shows a 25.4 V peak on hot-plug."
+  - id: PW5
+    scope: C
+    check: "Every regulator's input stays between its minimum operating and absolute maximum voltage in every state, and a linear regulator's dissipation suits its package."
+    src: [A17, B33, B35, B36]
+    r2: fail
+    n2: "Known: U22 (78L05 on the 12 V isolated rail) drops 7-8 V; the Dec 23 review asks for a dropping resistor ahead of it and round 2 does not add one. The thermal run still leaves margin. The AMS1117s have 1.8 V of headroom (simulated)."
+  - id: PW6
+    scope: C
+    check: "Each linear regulator's and reference's output capacitor is of a type and ESR inside that part's stability range."
+    src: [A15, B32, B34, B68]
+    dis: "The AMS1117 data sheet asks for a tantalum and gives no ESR range; TI's LM1117 gives 0.3-22 ohm. Many boards run 1117s on ceramics without trouble, and a commenter on the cited article makes that point."
+    r2: fail
+    n2: "U30 (AMS1117-3.3) has a 22 uF ceramic, C20, on its output: milliohms of ESR, outside the LM1117 window. Already on the spec's rev A1 list; round 2 leaves it. The 78L05 and REF3025 are within their data sheets. Scope +3V3_H on the rev A boards."
+  - id: PW7
+    scope: C
+    check: "Constant-on-time buck: the ripple-injection parts follow the data sheet's equations, including the coupling capacitor, which should not be far larger than the equation gives."
+    src: [B16, B17, B21]
+    r2: unknown
+    n2: "R6 and C7 give about 30 mV at FB, over the 20 mV asked. C8 is 100 nF where TI's worked example uses 56 pF; the settling time it sets is about 3 x 31.6 k x 100 nF = 9.5 ms. The layout review's simulation shows a stable loop; a load-step measurement would settle it."
+  - id: PW8
+    scope: L
+    check: "Buck layout: the input ceramic is at the VIN and GND pins on the IC's layer, the inductor beside SW with small SW copper and no vias, the feedback divider at FB with its trace away from SW and the inductor, and unbroken ground beneath."
+    src: [A38, B22, B23, E65, E66, E68, E67]
+    dis: "One reviewed design followed a vendor layout that moves the switch node to another layer; the reviewer argues against it."
+    r2: pass
+    n2: "Measured pad to pad (`out/rest_round2.json`): C3 2.9 mm from VIN and 4.6 mm from GND, L1 1.4 mm from SW, 10 mm of SW track with no via, R1 and R2 within 2.1 mm of FB, on-time resistor 3.5 mm. Not tight, but in order. The feedback net is 26 mm long because C8 sits 11.5 mm from FB."
+  - id: PW9
+    scope: L
+    check: "The converter's output capacitors sit at the inductor's output pad, so the ripple current's loop is short; downstream loads branch off after them."
+    src: [A38, B22, E65]
+    r2: fail
+    n2: "C4 and C5 are 173 and 178 mm of 0.4 mm track from L1 (measured with `scripts/power_net.py`; the layout review measured the same lengths and simulated about 46 mV of ripple against 4 mV, loop stable). Rev A is the same."
+  - id: PW10
+    scope: C
+    check: "Each unregulated isolated DC-DC module always sees its minimum load (about 10 %), or everything on its output tolerates the light-load voltage; output capacitance is under the module's limit."
+    src: [A19, B25, B26, B27, E64]
+    dis: "A forum thread gives 47 uF as the limit for one B0505S; Mornsun's sheet gives 2400 uF. Limits depend on the maker."
+    r2: pass
+    n2: "Head rail with the cable unplugged: about 20 mA against a 20 mA minimum (my sum of the regulator, bleed resistor, LED, isolators, idle transceivers and bias). Nothing sits directly on the module outputs except regulators and parts rated 20 V or more. The fitted modules are not Mornsun's (the BOM gives other makers), so Mornsun's figures are stand-ins."
+  - id: PW11
+    scope: C
+    check: "Each isolated module's input is protected against a shorted module, and the modules are never connected to a live rail."
+    src: [E63, B28]
+    r2: unknown
+    n2: "PS1 and PS2 are soldered to the 5 V rail with no fuse of their own. A shorted module would pull the buck into its current limit through 0.4 mm track; not analyzed here."
+  - id: PW12
+    scope: C
+    check: "Where module ripple matters (references, analog outputs), it is filtered or shown to be harmless."
+    src: [B29]
+    r2: pass
+    n2: "The analog output is simulated: settles to 1 LSB in 13.9 us with no overshoot. Module ripple reaches the op-amp only through its supply rejection."
+  - id: PW13
+    scope: L
+    check: "Power tracks are sized for their current on their layer, with inner layers counted separately, and with enough vias."
+    src: [A40, E02, C26]
+    dis: "Rules of thumb differ by a factor of several; IPC-2152 replaced the old IPC-2221 chart, which is conservative for inner layers."
+    r2: pass
+    n2: "+5V is 0.4 mm throughout, 91 mm of it on 0.5 oz inner copper: 0.37 A for 10 K by the old inner-layer chart against about 0.3 A of load. +24V is 0.8 mm. The Dec 23 review estimates 0.1 V of drop."

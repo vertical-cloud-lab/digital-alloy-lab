@@ -1,0 +1,206 @@
+- area: "Assembly (JLCPCB PCBA)"
+  items:
+    - id: AS1
+      scope: F
+      check: "The surface finish suits the finest lead pitch on the board: hot-air-leveled solder (HASL) leaves uneven pads, so parts at 0.5 mm pitch or finer get a flat finish (ENIG), or the bridging risk is accepted in writing."
+      src: [C28, C29]
+      dis: "JLCPCB's own guide gives the 0.5 mm line and, in the same article, says no single pitch marks where HASL stops working. Many hobby boards with 0.5 mm parts are built on HASL without trouble."
+      r2: fail
+      n2: "Five parts are 0.5 mm pitch VSSOP-8 with 0.35 mm pads and 0.15 mm gaps: U10 and U12 (the two watchdog one-shots), U51 (host heartbeat), U52 (dwell limit) and U53. The order is lead-free HASL. A bridge between their pins is exactly the fault the bring-up list says can keep a watchdog from timing out (U10 6-8, U12 6-8, U51 5-8, U52 5-8). Rev A was built the same way, so the five boards being assembled will show how often it happens."
+    - id: AS2
+      scope: F
+      check: "Finest pitch, smallest passive and board size are inside the assembly service chosen."
+      src: [C30, C31, C49]
+      r2: pass
+      n2: "Finest pitch 0.5 mm and smallest passive 0603, against 0.35 mm and 01005 for Standard PCBA; 166 x 100 mm is inside 70 x 70 to 460 x 500 mm."
+    - id: AS3
+      scope: F
+      check: "It is stated who adds process rails, tooling holes and fiducials; fine-pitch parts have two local fiducials or the designer accepts alignment from the rails."
+      src: [C32, C33, C54, A58]
+      dis: "JLCPCB's FAQ says customers need not add fiducials because it adds them on its rails; Sierra and Altium ask for three global marks on the board and local ones at fine-pitch parts."
+      r2: pass
+      n2: "No fiducials on the board; the repo's order check records that JLCPCB adds them on the 5 mm rails it adds by default, and that the rails stay on the delivered boards. No local marks at the 0.5 mm parts."
+    - id: AS4
+      scope: F
+      check: "Parts that overhang or sit close to the board edge are listed, and none collides with a process rail or sits where breaking a rail off will stress it (ceramic capacitors especially)."
+      src: [C34, C35, A62]
+      dis: "JLCPCB gives 2.5 mm from the edge in one place and 0.5 mm minimum, 1 to 3 mm recommended, in another."
+      r2: unknown
+      n2: "check_fabasm.py: J1 to J4 and the Pico's USB socket reach past the edge (by design). Close to the right-hand edge: R66 (pad 0.99 mm from the edge), C8 100 nF (1.38 mm), C10 10 uF (1.74 mm), R64, R8, R9 (2.02 mm). The rev A order was accepted with the same placement. What cannot be told from the files is which edges carry the rails and whether they are scored: if the right-hand edge is one, do not snap that rail off by hand next to C8 and C10."
+    - id: AS5
+      scope: F
+      check: "Neighboring parts keep the assembler's gaps, every footprint has a courtyard and none overlap, and land patterns come from one stated density level."
+      src: [C36, C37, C38, E03, E04]
+      r2: pass
+      n2: "check_fabasm.py: every footprint has a courtyard, none overlap (closest pair PS1 and R68 at 0.03 mm), no pads of different parts closer than 0.2 mm. The repo's check with JLCPCB's own part bodies finds no collision among 190 placed parts. Footprints are KiCad's standard library ones except the module and the DC-DC modules."
+    - id: AS6
+      scope: F
+      check: "Surface-mount parts keep clear of through-hole pads that will be soldered afterwards (JLCPCB: 2.5 mm for wave, 5 mm for selective soldering)."
+      src: [C39, C40]
+      dis: "JLCPCB's pages give 2.5 mm, 3 to 4 mm with validation, and 5 mm, depending on the process, and its FAQ says small batches are soldered by hand."
+      r2: fail
+      n2: "The repo's order check, re-run on round 2: 19 pairs of through-hole and surface-mount parts are closer than 2.5 mm, the closest 1.43 mm (J4 pin 1 to R41 pin 1). On five boards these joints are made by hand, and rev A was accepted this way, so the cost is a slower or refused order only if the quantity grows."
+    - id: AS7
+      scope: F
+      check: "Through-hole parts are all on one side, each is in the assembler's library for fitting or is listed as fitted by us, and tall or odd parts have room to be placed by hand."
+      src: [C40, C41, C53]
+      r2: pass
+      n2: "check_fabasm.py: no part on the bottom. J6 and J7 are marked not fitted and left out of the placement file; the other through-hole parts are in the BOM with LCSC numbers (the repo's check: 190 fitted parts, 84 BOM rows, 190 placement rows)."
+    - id: AS8
+      scope: F
+      check: "Rotation and polarity of every polarized or multi-pin part are checked in the assembler's placement view against the silkscreen, because library zero-angles differ."
+      src: [C45, C46, C47, A54, A56, A63]
+      r2: pass
+      n2: "The repo's check lands every placement row on JLCPCB's own footprint: 0 of 190 wrong in position or rotation; C1's pin 1 cannot be told from the data and needs a person's look in the placement view. The layout review checked footprint, pin 1, polarity and rotation of every fitted part separately."
+    - id: AS9
+      scope: P
+      check: "At ordering: placement confirmation and production-file confirmation are selected, the files have been through the assembler's own DFM tool, and every flagged item is opened and cleared or explained."
+      src: [C47, C48, C56, C25, A72]
+      r2: unknown
+      n2: "An order-day step. For rev A the assembler's check did its job: it paused the order for the vias in pads."
+      r3: na
+      n3: "No order yet."
+    - id: AS10
+      scope: F
+      check: "Paste openings exist for every fitted surface-mount pad and none without a pad; each opening meets the stencil ratios (area ratio 0.66, aspect ratio 1.5) for the foil used."
+      src: [C51, E05, E06, A60]
+      dis: "TI accepts an area ratio down to 0.57 with electroformed foils; JLCPCB treats 0.66 as the floor."
+      r2: pass
+      n2: "check_fabasm.py: 587 openings; the smallest (0.35 x 1.25 mm, the 0.5 mm pitch parts) has area ratio 1.14 and aspect ratio 2.9 on 0.12 mm foil, 0.91 and 2.3 on 0.15 mm. The repo's check: no fitted pad without paste except the two Pico test pads left bare on purpose."
+    - id: AS11
+      scope: C
+      check: "Every part, and any module, tolerates the assembler's lead-free reflow peak, including a second pass for a module that was itself reflowed."
+      src: [C52, C29, C98]
+      r2: pass
+      n2: "The Pico 2 data sheet describes reflow-soldering the board as a module and gives the land pattern for it. Not checked part by part for the rest; all are standard reflow parts except the through-hole ones, which are soldered afterwards."
+
+- area: "Mechanical and connectors"
+  items:
+    - id: ME1
+      scope: L
+      check: "Nothing lies under a screw head, washer or standoff on either side, and mounting holes are far enough from the edge that the laminate between does not crack."
+      src: [A48, A49]
+      r2: pass
+      n2: "check_more.py: 3.2 mm holes in 6.4 mm pads, centers 5 mm from two edges (3.4 mm of laminate), nearest part outline 3.9 mm from a center. At MH4 an XY_SYNC track passes 3.53 mm from the center, 0.33 mm outside the pad: a 7 mm washer would sit on it over the mask. Use the screw head or a 6 mm washer there."
+    - id: ME2
+      scope: P
+      check: "Before ordering, copper and outline are printed at full size and the real parts laid on the print, or every footprint is compared with its maker's drawing, mounting holes and connectors included."
+      src: [A51, A02]
+      r2: pass
+      n2: "Rev A's terminal holes were under the makers' sizes (J1 1.4 mm, J3 and J4 1.2 mm), one of the faults round 2 fixes. For round 2 the layout review compared every fitted part's footprint with its drawing."
+      r3: na
+      n3: "No layout yet."
+    - id: ME3
+      scope: F
+      check: "Each pin hole is the pin's largest dimension (the diagonal for a square pin) plus the fabricator's allowance (0.1 mm at least; IPC-2222 suggests 0.15 to 0.25 mm), given as a finished size."
+      src: [C05, A70]
+      dis: "JLCPCB asks for at least 0.1 mm over the pin; its own soldering article uses the IPC allowance of 0.15 to 0.25 mm."
+      r2: pass
+      n2: "check_fabasm.py: J1 1.6 mm, J3 and J4 1.4 mm (the round 2 change), J2 1.0 mm, PS1 and PS2 1.0 mm, pin headers 1.0 mm for 0.64 mm square pins (diagonal 0.91 mm: under the 0.1 mm allowance on paper, and the footprint everyone uses)."
+    - id: ME4
+      scope: C
+      check: "No connector can be mated turned round, shifted or into the wrong socket in a way that puts power on a signal pin: connectors are keyed, differ in size, or a wrong mating is harmless."
+      src: [A29]
+      r2: pass
+      n2: "J1 is 5.08 mm pitch, J3 (4 pins) and J4 (5 pins) are 3.81 mm, J2 is a D-sub. J3's 4-pin plug does fit in J4's 5-pin header; J4 has only optocoupler inputs and their common, so nothing is driven. The 5-pin plug does not fit J3."
+    - id: ME5
+      scope: F
+      check: "Each connector carries its function and pin names on the silkscreen, readable from the side the wires come in, with voltage and polarity on power; the board shows its name and revision."
+      src: [A55, A57]
+      r2: fail
+      n2: "check_layout.py: the only pin label is '+24V GND' at J1; J3 and J4 have no pin names (the board's review of Dec 23 lists it). The title reads 'FT-1 SCAN CONTROLLER rev A1' at 1.5 mm. A miswired J4 or J3 is the likely result of a bare connector, and IN4 is not 24 V tolerant (LA13)."
+    - id: ME6
+      scope: L
+      check: "A footprint that exists in several mechanical variants (pin row offset, mounting style) matches the part number in the BOM."
+      src: [A02, A03]
+      r2: fail
+      n2: "J2 still uses the D-sub footprint with the pin rows 9.90 mm from the front edge. The board's review of Dec 23 says the part that is fitted matches the 7.70 mm variant (same holes) and lists the change for the next revision; round 2 did not make it. The holes are the same, so it solders; the connector's face sits about 2.2 mm from where the drawing puts it, which matters to the panel cutout."
+
+- area: "Test points and bring-up"
+  items:
+    - id: TB1
+      scope: L
+      check: "A test point on every rail, a ground point in every ground domain, and one on each signal likely to be probed; all on one side, labeled, and clear of tall parts."
+      src: [A74, A75]
+      r2: pass
+      n2: "check_fabasm.py: 24 test pads on top: +24V, +5V, +3V3, +3V3_H, +12V_L, +5V_L; GND, GND_H, GND_L; clock, sync, X, Y, heartbeat, arm, gate request, gate at four stages, permits, DAC and analog out. None on +5V_H or in the field-input domain (its nets are on J4)."
+    - id: TB2
+      scope: C
+      check: "An indicator LED on the input and on one rail per isolated domain."
+      src: [A76]
+      r2: pass
+      n2: "D4 (power), D7 (head side), D8 (laser side), plus gate, arm and permit LEDs."
+    - id: TB3
+      scope: C
+      check: "Each regulator output can be disconnected from its loads by a link, to bring up one block at a time and to measure current."
+      src: [A77]
+      r2: fail
+      n2: "There is no link between the buck and its loads or after either DC-DC module; the only links are JP1, JP2 and R37. Cost: a short on a rail has to be found with everything connected. A convenience, not a risk."
+    - id: TB4
+      scope: P
+      check: "A written first-power-up procedure: inspect, check rails for shorts unpowered, power from a current-limited bench supply, verify rails before connecting a computer or a load."
+      src: [A78, A79, C55]
+      dis: "One commenter says a computer's USB port is safe as a first supply because hosts must limit current."
+      r2: pass
+      n2: "bring-up/CHECKLIST.md (written for rev A) has the inspection, unpowered meter checks and a 24 V supply limited to 0.3 A, then eleven powered steps on the gate chain. It assumes untested, unwashed boards. It does not start with a reading of each rail at its test point; add that line."
+      r3: na
+      n3: "No board yet. The list will need the start-of-day test that round 3's README says 33 faults depend on."
+    - id: TB5
+      scope: P
+      check: "After assembly, the joints that the layout made risky are inspected under magnification before power."
+      src: [C99, A78]
+      r2: pass
+      n2: "Section A of the bring-up list names the joints to look at, the 0.5 mm parts among them."
+      r3: na
+      n3: "No board yet."
+
+- area: "Release process"
+  items:
+    - id: PC1
+      scope: P
+      check: "The layout rule check runs with the chosen fabricator's limits loaded, not CAD defaults, and every remaining message is cleared or explained in writing."
+      src: [A68, C56]
+      r2: fail
+      n2: "check_fabasm.py read the board's rules: spacing 0.15 mm, track 0.15 mm, hole 0.3 mm, hole to copper 0.25 mm, copper to edge 0.5 mm are all at or above JLCPCB's limits. Two are not: silkscreen text (0.6 mm tall and 0.10 mm stroke allowed, against 1.0 and 0.15 mm), which is why FB9 was never reported, and the minimum ring (0.10 mm, against 0.15 mm for component holes; no hole uses it). The rule check itself is clean: 0 errors, 0 unconnected, 0 schematic differences, 100 warnings (85 silkscreen over copper, 12 silkscreen near the edge, 2 slivers, 1 dangling track)."
+      r3: na
+      n3: "No board files to release yet."
+    - id: PC2
+      scope: P
+      check: "Zones are refilled and the rule check re-run immediately before export, and all fabrication files are exported in one pass from that state."
+      src: [A69]
+      r2: pass
+      n2: "check_more.py refilled the zones in memory: none of 16 changed. replot_compare.py plotted the Gerbers again from the board: 13 of 13 files match the ones in round 2's zip."
+      r3: na
+      n3: "No board files to release yet."
+    - id: PC3
+      scope: P
+      check: "The exported files are opened in a viewer other than the CAD tool and looked at layer by layer: layers present and aligned, drills registered, mask open on every pad to be soldered."
+      src: [A67, A60, A61]
+      r2: unknown
+      n2: "No record of a look in a second viewer for round 2. gerber_silk.py here reads the silkscreen Gerber directly as a partial stand-in. The assembler's production-file confirmation covers the rest if it is selected."
+      r3: na
+      n3: "No board files to release yet."
+    - id: PC4
+      scope: P
+      check: "Order form, fabrication notes and files agree on layer count and order, thickness, copper weight, finish and via covering."
+      src: [A71]
+      r2: unknown
+      n2: "An order-day step; the finish is the open choice (AS1)."
+      r3: na
+      n3: "No board files to release yet."
+    - id: PC5
+      scope: P
+      check: "The revision printed on the board corresponds to a recorded state of the design files from which the outputs were made."
+      src: [A57]
+      r2: pass
+      n2: "Round 2 prints 'rev A1', and its board file, rule file and Gerber zip are committed together; replot_compare.py shows the zip was plotted from that board file. For rev A the export script records the board file's hash beside the outputs."
+      r3: na
+      n3: "No board files to release yet."
+    - id: PC6
+      scope: P
+      check: "The order is placed after a pause and one more pass with fresh eyes against a written list of past mistakes, and the list of known faults carried into the new board is read out before the money is spent."
+      src: [A73]
+      r2: pass
+      n2: "This study and its reviews are that pass. The list of known rev A1 faults that round 2 still carries is in the board's README and its Dec 23 review."
+      r3: na
+      n3: "No board files to release yet."

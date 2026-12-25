@@ -1,0 +1,193 @@
+{
+ "items": 138,
+ "source_rows": 420,
+ "source_rows_cited": 420,
+ "distinct_pages": 229,
+ "rows_by_kind": {
+  "standard": 13,
+  "part maker's data sheet or application note": 201,
+  "the fabricator's and assembler's own pages (JLCPCB)": 60,
+  "a company's design guide (Altium, Sierra Circuits and others)": 30,
+  "a teacher's or reviewer's article, talk or checklist": 75,
+  "forum post or thread": 41
+ },
+ "round2": {
+  "pass": 85,
+  "unknown": 26,
+  "fail": 25,
+  "na": 2
+ },
+ "round3": {
+  "unknown": 23,
+  "pass": 41,
+  "fail": 16,
+  "na": 58
+ },
+ "items_with_disagreement": 60,
+ "by_area": {
+  "Schematic and parts": {
+   "round2": {
+    "pass": 11,
+    "unknown": 3,
+    "fail": 1
+   },
+   "round3": {
+    "unknown": 4,
+    "pass": 9,
+    "fail": 1,
+    "na": 1
+   }
+  },
+  "Power entry, converters and regulators": {
+   "round2": {
+    "fail": 4,
+    "pass": 7,
+    "unknown": 2
+   },
+   "round3": {
+    "fail": 3,
+    "pass": 5,
+    "unknown": 2,
+    "na": 3
+   }
+  },
+  "Logic, default states and timing parts": {
+   "round2": {
+    "pass": 7,
+    "fail": 2,
+    "unknown": 2
+   },
+   "round3": {
+    "pass": 6,
+    "fail": 3,
+    "unknown": 2
+   }
+  },
+  "Microcontroller module (Pico 2, RP2350)": {
+   "round2": {
+    "pass": 6,
+    "unknown": 3,
+    "fail": 1
+   },
+   "round3": {
+    "fail": 2,
+    "unknown": 4,
+    "pass": 3,
+    "na": 1
+   }
+  },
+  "Isolation, grounding, chassis and shields": {
+   "round2": {
+    "pass": 5,
+    "fail": 2,
+    "unknown": 2
+   },
+   "round3": {
+    "na": 5,
+    "fail": 2,
+    "unknown": 2
+   }
+  },
+  "RS-422 link to the scan head (XY2-100)": {
+   "round2": {
+    "pass": 5,
+    "unknown": 4,
+    "fail": 1
+   },
+   "round3": {
+    "pass": 5,
+    "unknown": 4,
+    "fail": 1
+   }
+  },
+  "Laser gate, analog command and field inputs": {
+   "round2": {
+    "pass": 9,
+    "unknown": 3,
+    "na": 1,
+    "fail": 2
+   },
+   "round3": {
+    "pass": 9,
+    "unknown": 4,
+    "fail": 2
+   }
+  },
+  "Protection parts and their layout": {
+   "round2": {
+    "fail": 2,
+    "pass": 1,
+    "unknown": 1
+   },
+   "round3": {
+    "na": 2,
+    "fail": 1,
+    "unknown": 1
+   }
+  },
+  "Layout: placement, return paths and copper": {
+   "round2": {
+    "fail": 2,
+    "pass": 7
+   },
+   "round3": {
+    "na": 8,
+    "pass": 1
+   }
+  },
+  "Fabrication limits (JLCPCB)": {
+   "round2": {
+    "pass": 9,
+    "unknown": 2,
+    "fail": 2,
+    "na": 1
+   },
+   "round3": {
+    "na": 14
+   }
+  },
+  "Assembly (JLCPCB PCBA)": {
+   "round2": {
+    "fail": 2,
+    "pass": 7,
+    "unknown": 2
+   },
+   "round3": {
+    "na": 10,
+    "pass": 1
+   }
+  },
+  "Mechanical and connectors": {
+   "round2": {
+    "pass": 4,
+    "fail": 2
+   },
+   "round3": {
+    "na": 5,
+    "pass": 1
+   }
+  },
+  "Test points and bring-up": {
+   "round2": {
+    "pass": 4,
+    "fail": 1
+   },
+   "round3": {
+    "na": 3,
+    "pass": 1,
+    "fail": 1
+   }
+  },
+  "Release process": {
+   "round2": {
+    "fail": 1,
+    "pass": 3,
+    "unknown": 2
+   },
+   "round3": {
+    "na": 6
+   }
+  }
+ },
+ "uncited_source_rows": []
+}
