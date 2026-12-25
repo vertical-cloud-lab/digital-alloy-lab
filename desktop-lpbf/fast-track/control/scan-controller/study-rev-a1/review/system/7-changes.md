@@ -47,14 +47,15 @@ fault stays latched until the host clears it, and people's safety does not run t
 ([item 4](4-safety-split.md)). So a false set cannot hurt anyone. What it takes away is the one thing the button is
 for: a person deciding that the gate may come back (PR 505, `06d-alignment.md` rule 14). I rate point a
 should-fix, because pin order cannot be changed after the board is made, and point e later, because a capacitor
-can be added by hand across D55's place.
+can be added by hand across the new input's reverse diode.
 
 **Which way, from the machine's side.** Keep the input if it goes in beside U41 to U44 without moving the barrier.
 The alternative is the optocoupler or small relay on J9 inside the box (W2). That works and needs no board change,
 but it is two hand-made joints on the node that sets the latch. Either way the wiring thread owes the same two
 things: the button at the station and one spare core of the status cable. `ROUNDS.md` No. 11 still gives the fix
-as "button on the box wall, wired to J9". PR 505's drafts need it at the station (`06e` section 7, finding 3:
-"a PERMIT RESET outside the board's box"), since the press comes between two other station presses.
+as "button on the box wall, wired to J9". PR 505's drafts need it at the station: `procedures/README.md` asks for
+"a PERMIT RESET outside the board's box (LSO-L5)", and `06e` section 7, finding 3, notes that the `now` station
+has no place for it yet. The press comes between two other station presses.
 
 **One more use for round 4's item 3.** The unfitted footprint across `GATE_OUT` at J3 (C79 in `round4/design.py`,
 an 0603 from `GATE_OUT` to `GND_L`) can take a resistor as well as a capacitor. If the laser's modulation input
