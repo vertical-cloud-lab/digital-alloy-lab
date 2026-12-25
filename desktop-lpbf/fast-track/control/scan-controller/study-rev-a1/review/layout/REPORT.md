@@ -409,6 +409,8 @@ changes. What this review can say about those, all verified as stated:
   | Copper from L1's pad | C4 3.9 mm, C5 6.1 mm, D3 8.4 mm, all on the top layer with no via (`rail_path.py`; the placement review's 3.9 and 6.1 mm found again). PS2 65 mm, PS1 114 mm | C4 173 mm, C5 178 mm |
   | Ground of the moved capacitors | C4, C5 and C10 each have a ground via 0.45 mm from the pad's edge, and the top pour reaches each pad | |
   | Courtyards, paste, isolation, the buck's nodes | No courtyard overlaps another; only U1's four holes are under paste; the isolation list is round 2b's, item for item; switch node, feedback and bootstrap nets unchanged | The same |
+  | Pad-to-pour joins; track over its own ground plane | Spokes everywhere but U1's heat pad and U22's tab, the same counts as round 2. Top-layer track off its reference plane: 186 of 1,564 mm | Round 2: 183 of 1,532 mm |
+  | The repo's crosstalk, RS-422, ringing and barrier models (`scripts/crosstalk_rerun.sh`, 11:34 UTC) | 148 net pairs, the worst (ETH_RST to IN4) at 46.7 % of its limit; largest skew within an RS-422 pair 84 ps; worst modeled overshoot 1.13 V; the barrier model's values unchanged | The same figures |
   | Room for an iron | The four moved parts sit 0.68 to 0.70 mm pad to pad, and C4's body is 0.86 mm from L1's (4.5 mm tall). No pad gap under 0.5 mm anywhere; 26 parts under 1.0 mm | 20 parts under 1.0 mm |
 
   So the move costs nothing that these checks measure, and it removes finding 2's cause (and has findings 3 and 4
