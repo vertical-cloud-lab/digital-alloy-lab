@@ -1,0 +1,47 @@
+draw 0
+draw 1
+draw 2
+draw 3
+draw 4
+draw 5
+draw 6
+draw 7
+draw 8
+draw 9
+draw 10
+draw 11
+draw 12
+draw 13
+draw 14
+draw 15
+draw 16
+draw 17
+draw 18
+draw 19
+CALPHAD KG over 20 draws: mean across compositions 7.33e-03, sd of one estimate 6.48e-03, mean of the per-draw max over 17 compositions 7.73e-03
+  at the run's first composition: mean 7.29e-03, sd 6.44e-03 (the run's own estimate: 1.37e-02)
+print KG at the existing lots: mean [0.007338635107258876, 0.007338633723331205, 0.00733863533653506, 0.007338636656851258, 0.007338634001677039], sd 6.58e-03
+per dollar: CALPHAD sd / $10 = 6.48e-04; best print mean / $2,500 = 2.94e-06
+	Command being timed: "/tmp/pkgfn-venv/bin/python check/pkgfn_kg_noise.py 1 1"
+	User time (seconds): 72.36
+	System time (seconds): 0.91
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:14.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 561928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 356276
+	Voluntary context switches: 24
+	Involuntary context switches: 6107
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
