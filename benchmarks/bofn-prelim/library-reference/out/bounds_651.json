@@ -39,20 +39,20 @@
   "planner": "tiered",
   "purchases": 274,
   "share_with_a_bound": 0.8175182481751825,
-  "share_of_settings_on_a_bound": 0.4594594594594595
+  "share_of_settings_on_a_bound": 0.56353591160221
  },
  {
   "kappa": "k1",
   "planner": "tiered_naive",
   "purchases": 209,
   "share_with_a_bound": 0.861244019138756,
-  "share_of_settings_on_a_bound": 0.5056890012642224
+  "share_of_settings_on_a_bound": 0.6379585326953748
  },
  {
   "kappa": "k1",
   "planner": "tiered_nofloor",
   "purchases": 115,
   "share_with_a_bound": 0.4782608695652174,
-  "share_of_settings_on_a_bound": 0.205
+  "share_of_settings_on_a_bound": 0.25308641975308643
  }
 ]

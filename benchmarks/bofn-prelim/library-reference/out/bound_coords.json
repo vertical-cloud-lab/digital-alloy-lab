@@ -1,0 +1,212 @@
+[
+ {
+  "kappa": 1.0,
+  "xstar": [
+   0.6472,
+   0.6023,
+   1.0,
+   0.0,
+   0.4694,
+   0.2261,
+   0.0
+  ],
+  "ystar": 0.6944653658482292,
+  "on_bound": [
+   2,
+   3,
+   6
+  ]
+ },
+ {
+  "kappa": 1.0,
+  "planner": "ax_ei",
+  "purchases": 460,
+  "settings": 3220,
+  "purchases_with_a_bound": 0.7521739130434782,
+  "share_on_optimum_bound": 0.11459627329192547,
+  "share_on_other_bound": 0.15993788819875776,
+  "purchases_with_other_bound": 0.591304347826087,
+  "new_alloys": 460,
+  "pure_corners": 12
+ },
+ {
+  "kappa": 1.0,
+  "planner": "tiered_lib",
+  "purchases": 502,
+  "settings": 1385,
+  "purchases_with_a_bound": 0.6254980079681275,
+  "share_on_optimum_bound": 0.10758122743682311,
+  "share_on_other_bound": 0.28808664259927796,
+  "purchases_with_other_bound": 0.4900398406374502,
+  "new_alloys": 0,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 1.0,
+  "planner": "bofn_reuse_lib",
+  "purchases": 498,
+  "settings": 2101,
+  "purchases_with_a_bound": 0.6104417670682731,
+  "share_on_optimum_bound": 0.17467872441694432,
+  "share_on_other_bound": 0.09376487386958592,
+  "purchases_with_other_bound": 0.25301204819277107,
+  "new_alloys": 221,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 1.0,
+  "planner": "651:ei",
+  "purchases": 220,
+  "settings": 1436,
+  "purchases_with_a_bound": 0.9090909090909091,
+  "share_on_optimum_bound": 0.1469359331476323,
+  "share_on_other_bound": 0.2917827298050139,
+  "purchases_with_other_bound": 0.8136363636363636,
+  "new_alloys": 194,
+  "pure_corners": 15
+ },
+ {
+  "kappa": 1.0,
+  "planner": "651:tiered",
+  "purchases": 274,
+  "settings": 724,
+  "purchases_with_a_bound": 0.8175182481751825,
+  "share_on_optimum_bound": 0.12569060773480664,
+  "share_on_other_bound": 0.43784530386740333,
+  "purchases_with_other_bound": 0.6934306569343066,
+  "new_alloys": 0,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 1.0,
+  "planner": "651:tiered_nofloor",
+  "purchases": 115,
+  "settings": 324,
+  "purchases_with_a_bound": 0.4782608695652174,
+  "share_on_optimum_bound": 0.07407407407407407,
+  "share_on_other_bound": 0.17901234567901234,
+  "purchases_with_other_bound": 0.3565217391304348,
+  "new_alloys": 0,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 1.0,
+  "planner": "651:eifn_reuse",
+  "purchases": 300,
+  "settings": 1347,
+  "purchases_with_a_bound": 0.7,
+  "share_on_optimum_bound": 0.18930957683741648,
+  "share_on_other_bound": 0.13882702301410543,
+  "purchases_with_other_bound": 0.39666666666666667,
+  "new_alloys": 149,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 1.0,
+  "planner": "651:pkgfn",
+  "purchases": 298,
+  "settings": 733,
+  "purchases_with_a_bound": 0.08389261744966443,
+  "share_on_optimum_bound": 0.020463847203274217,
+  "share_on_other_bound": 0.017735334242837655,
+  "purchases_with_other_bound": 0.0436241610738255,
+  "new_alloys": 27,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 1.0,
+  "planner": "pkgfn_ref",
+  "purchases": 49,
+  "settings": 163,
+  "purchases_with_a_bound": 0.1836734693877551,
+  "share_on_optimum_bound": 0.049079754601226995,
+  "share_on_other_bound": 0.006134969325153374,
+  "purchases_with_other_bound": 0.02040816326530612,
+  "new_alloys": 0,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 0.5,
+  "xstar": [
+   0.3503,
+   0.2708,
+   1.0,
+   0.0,
+   0.4605,
+   0.1507,
+   0.0
+  ],
+  "ystar": 0.5314935630494431,
+  "on_bound": [
+   2,
+   3,
+   6
+  ]
+ },
+ {
+  "kappa": 0.5,
+  "planner": "ax_ei",
+  "purchases": 276,
+  "settings": 1932,
+  "purchases_with_a_bound": 0.8369565217391305,
+  "share_on_optimum_bound": 0.11904761904761904,
+  "share_on_other_bound": 0.28467908902691513,
+  "purchases_with_other_bound": 0.6811594202898551,
+  "new_alloys": 276,
+  "pure_corners": 26
+ },
+ {
+  "kappa": 0.5,
+  "planner": "tiered_lib",
+  "purchases": 308,
+  "settings": 834,
+  "purchases_with_a_bound": 0.6590909090909091,
+  "share_on_optimum_bound": 0.09592326139088729,
+  "share_on_other_bound": 0.3261390887290168,
+  "purchases_with_other_bound": 0.5292207792207793,
+  "new_alloys": 0,
+  "pure_corners": 0
+ },
+ {
+  "kappa": 0.0,
+  "xstar": [
+   0.2805,
+   0.1888,
+   0.0,
+   0.0,
+   0.3,
+   0.1182,
+   0.0
+  ],
+  "ystar": 0.4847733347799211,
+  "on_bound": [
+   2,
+   3,
+   6
+  ]
+ },
+ {
+  "kappa": 0.0,
+  "planner": "ax_ei",
+  "purchases": 276,
+  "settings": 1932,
+  "purchases_with_a_bound": 0.8804347826086957,
+  "share_on_optimum_bound": 0.20238095238095238,
+  "share_on_other_bound": 0.3105590062111801,
+  "purchases_with_other_bound": 0.7753623188405797,
+  "new_alloys": 276,
+  "pure_corners": 49
+ },
+ {
+  "kappa": 0.0,
+  "planner": "tiered_lib",
+  "purchases": 303,
+  "settings": 835,
+  "purchases_with_a_bound": 0.7491749174917491,
+  "share_on_optimum_bound": 0.15568862275449102,
+  "share_on_other_bound": 0.31017964071856285,
+  "purchases_with_other_bound": 0.5742574257425742,
+  "new_alloys": 0,
+  "pure_corners": 0
+ }
+]

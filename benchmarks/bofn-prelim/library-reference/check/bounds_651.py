@@ -3,7 +3,8 @@
 Reads 651's saved states (`../rerun-651/ckpt/k<kappa>/<planner>_s<seed>/it*.pt`, the latest
 one per run) and counts, for every purchase after the 5 starting experiments, the settings the
 planner chose in that purchase: all 7 for a new alloy; atomizer setting, power and speed for a
-new lot of an existing alloy; power and speed for a reprint. Same rule as the library runs
+new lot of an existing alloy (every new lot in tiered screening, whose screen fixes the
+composition); power and speed for a reprint. Same rule as the library runs
 (`common.at_bound`, tolerance 1e-6). The saved states stop a few steps before the end of a
 run (every 5 steps), so the counts cover about the first 20 purchases.
 
@@ -28,7 +29,7 @@ def on_bound(v):
     return int(sum(1 for t in v if t <= TOL or t >= 1 - TOL))
 
 
-def run_counts(st):
+def run_counts(st, tiered=False):
     builds, lots = st["builds"], st["lots"]
     seen_lot = set()
     out = []
@@ -40,7 +41,7 @@ def run_counts(st):
             continue  # the starting experiments
         L = lots[lot]
         comp_new = all(not torch.equal(L["c"], lots[k]["c"]) for k in range(lot))
-        if first and comp_new:
+        if first and comp_new and not tiered:  # tiered: the screen fixes the composition
             free = [float(t) for t in L["c"]] + [float(L["a"])] + list(b["pv"])
         elif first:
             free = [float(L["a"])] + list(b["pv"])
@@ -61,7 +62,7 @@ def main(root=PRELIM / "rerun-651" / "ckpt"):
         st = torch.load(files[-1], weights_only=False)
         if "builds" not in st:
             continue
-        res.setdefault((kap, plan), []).extend(run_counts(st))
+        res.setdefault((kap, plan), []).extend(run_counts(st, tiered=plan.startswith("tiered")))
     rows = []
     for (kap, plan), c in sorted(res.items()):
         n = len(c)
