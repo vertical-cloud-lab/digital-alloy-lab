@@ -442,7 +442,10 @@ clearances as well. What this review can say about these, all verified as stated
   **A third commit followed at 12:16 UTC (`d8188339`)**: Q2 as Nexperia's BSS138P (C75547), the override for the
   two bare test pads in round 4's own `order-overrides.json`, and its part checks. The chain was run again at
   12:21 UTC ([`out/round4_d8188339/SUMMARY.txt`](out/round4_d8188339/SUMMARY.txt)): DRC with parity 0 errors, the
-  Gerber netlist 164 nets and 685 pins with no short and no open, and every other count as before. Against the
+  Gerber netlist 164 nets and 685 pins with no short and no open, and every other count as before. On this commit
+  the netlist was also rebuilt the second way, from gerbv bitmaps at 20 µm per pixel
+  ([`raster_netlist.json`](out/round4_d8188339/raster_netlist.json)): the same 164 nets and 685 pins, no short and
+  no open. One open and one short planted in a copy of its Gerbers were both caught. Against the
   12:03 board the only differences are Q2's value and its part number field: no footprint moved, and no pad, via,
   track, pour or drawing changed ([`against_round4_3e457239.json`](out/round4_d8188339/against_round4_3e457239.json)).
   So the checks that depend on copper and silkscreen alone (the signal models, the thermal model, the silkscreen

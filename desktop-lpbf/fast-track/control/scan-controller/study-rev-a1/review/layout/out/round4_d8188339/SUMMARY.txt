@@ -31,6 +31,11 @@ against the reference:
     drawings only b: []
     settings: {}
 
+the netlist a second way, on this commit's Gerbers at 12:30 UTC (raster_netlist.json): gerbv bitmaps at 20 um per pixel,
+    connectivity traced through the pixels and the plated holes: 164 nets, 685 pins, 177 copper groups, shorts 0, opens 0,
+    no pin missing, no pad without copper. Control (scripts/negative_control.py on a copy of the Gerbers): one draw of
+    GATE_OUT removed -> opens 1 (GATE_OUT); U57.4 (GATE_FINAL) bridged to U57.5 (+3V3) -> shorts 1. Both caught.
+
 what the comparison shows: against the 12:03 board the only differences are Q2's value (BSS138 -> BSS138P) and its part
 number field (C82045 -> C75547). No footprint moved; no pad, via, track, pour or drawing changed. So the checks that
 depend on copper and silkscreen alone were not run again on this commit and stand as recorded for 3e457239
