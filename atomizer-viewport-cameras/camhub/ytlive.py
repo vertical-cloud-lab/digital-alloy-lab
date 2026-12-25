@@ -12,7 +12,7 @@ page, as a browser would, and answers one of:
     unknown   anything else: no network, an HTTP error, a "confirm you're not a bot" page (what a datacenter address
               gets), a private video, a page laid out differently. Keep the broadcast.
 
-It works for public and unlisted broadcasts, not private ones. A page is about 1.3 MB, under 0.3 MB over gzip, and
+It works for public and unlisted broadcasts, not private ones (whose page needs a login). A page is about 1.3 MB, under 0.3 MB over gzip, and
 takes under a second. No API quota is used.
 
 Watch checks one broadcast every few minutes in a thread of its own, and sets .ended only after two checks in a
@@ -55,6 +55,7 @@ def fetch(url, timeout=20):
         with urllib.request.urlopen(req, timeout=timeout) as r:
             raw, code, enc = r.read(), r.status, r.headers.get("Content-Encoding")
     except urllib.error.HTTPError as e:
+        e.close()
         return e.code, ""
     if enc == "gzip":
         raw = gzip.decompress(raw)
@@ -128,6 +129,11 @@ def confirmed(video_id, wait=30, log=print, check=check):
     if status != ENDED:
         log(f"Broadcast {video_id}: the second check says {status} ({detail}), so not ended")
     return status, detail
+
+
+def span(seconds):
+    """A wait, for a log: "45 s", "12 min", "2.0 h"."""
+    return f"{seconds:.0f} s" if seconds < 90 else f"{seconds / 60:.0f} min" if seconds < 5400 else f"{seconds / 3600:.1f} h"
 
 
 class Watch:

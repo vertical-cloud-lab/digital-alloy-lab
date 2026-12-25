@@ -171,6 +171,11 @@ def retire(state, pacer):
         pass
 
 
+def checkable():
+    """Whether the broadcast's liveness is checked: a private broadcast's page needs a login."""
+    return bool(S.live_check_sec) and S.privacy != "private"
+
+
 def thread_log():
     """log() for another thread: S is this thread's."""
     cam = S.cam
@@ -182,8 +187,8 @@ def create_broadcast(pacer):
     state = saved_broadcast(pacer)
     if state:
         age = time.time() - state["last_sent"]
-        status, detail = (ytlive.confirmed(state.get("video_id"), S.live_confirm_sec, log) if S.live_check_sec
-                          else ("not checked", "live_check_sec = 0"))
+        status, detail = (ytlive.confirmed(state.get("video_id"), S.live_confirm_sec, log) if checkable()
+                          else ("not checked", "live_check_sec = 0, or a private broadcast"))
         if status != ytlive.ENDED:
             log(f"Going back to broadcast {state.get('video_id')} (last frame sent {age:.0f} s ago; YouTube: "
                 f"{status}, {detail}), so its link keeps working")
@@ -194,7 +199,7 @@ def create_broadcast(pacer):
         retire(state, pacer)
     wait = pacer.wait()
     if wait > 0:
-        log(f"Waiting {wait / 60:.0f} min before asking for a new broadcast ({pacer.why()})")
+        log(f"Waiting {ytlive.span(wait)} before asking for a new broadcast ({pacer.why()})")
         time.sleep(wait)
     try:
         call_lambda("end")
@@ -506,6 +511,9 @@ def run_stream(settings_path, camera, preview=None):
     if not S.lambda_url:
         raise SystemExit("youtube.lambda_url isn't set")
     pacer = ytlive.Pacer(S.pacer_path, S.create_retry_sec, S.create_retry_max_sec, log=log)
+    if not checkable():
+        log("Not checking whether the broadcast is live: " + ("a private broadcast's page needs a login"
+                                                              if S.live_check_sec else "live_check_sec = 0"))
     delay, replacing = 30, None
     while True:
         try:
@@ -516,7 +524,7 @@ def run_stream(settings_path, camera, preview=None):
             delay = min(300, delay * 2)
             continue
         except Refused as e:  # YouTube may have been asked: the pacer spaces the next request out
-            log(f"No new broadcast ({e}); asking again in {pacer.wait() / 60:.0f} min")
+            log(f"No new broadcast ({e}); asking again in {ytlive.span(pacer.wait())}")
             continue
         delay = 30
         if replacing and not state["reused"]:
@@ -524,7 +532,7 @@ def run_stream(settings_path, camera, preview=None):
         replacing = None
         watch = ytlive.Watch(state.get("video_id"), every=S.live_check_sec, first=min(60, S.live_check_sec),
                              confirm=S.live_confirm_sec, log=thread_log())
-        if S.live_check_sec:
+        if checkable():
             watch.start()
         quick = 0
         try:

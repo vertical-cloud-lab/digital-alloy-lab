@@ -359,6 +359,15 @@ cam_name = "hq"
         self.assertTrue(ytstream.create_broadcast(self.pacer())["reused"])
         self.assertEqual(self.fake.calls, [])
 
+    def test_private_broadcast_is_not_checked(self):  # its page needs a login: never a reason to replace it
+        ytstream._local.s.privacy = "private"
+        self.save(T_ENDED := ENDED_ID)
+        ytstream.save_broadcast({**json.loads(ytstream.S.state_path.read_text()), "privacy_status": "private"})
+        self.fake.pages[T_ENDED] = "ended"
+        state = ytstream.create_broadcast(self.pacer())
+        self.assertEqual((state["video_id"], state["reused"], self.fake.calls), (ENDED_ID, True, []))
+        self.assertFalse(ytstream.checkable())
+
     def test_refused_requests_are_spaced_out(self):
         self.fake.lambda_mode = "refuse"
         pacer, t0, tries = self.pacer(), time.monotonic(), 0
