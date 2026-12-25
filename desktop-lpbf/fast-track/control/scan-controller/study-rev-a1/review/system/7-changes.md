@@ -51,7 +51,10 @@ is that run's, simulated twice with independent decks. What follows it into the 
   clears and sets itself in the pause between two layers, the build goes on and completes with one RESET
   prompt: the program logs that the permit dropped and that "the board's RESET is needed again", then finds
   the permit set, clears the controller's fault and arms. Nobody is asked. The same during a list ends the
-  build with the list cut (`O2_HIGH`, "fault PERMIT"), so there a person still decides.
+  build with the list cut (`O2_HIGH`, "fault PERMIT"), so there a person still decides. `ROUNDS.md` (14:04
+  UTC) names the firmware's latched PERMIT fault as the second barrier in this case. Case 5 shows its limit:
+  in the pause the program clears that fault itself at its next look, because the permit reads set. It holds
+  for a person only once F24 is in (added 14:08 UTC).
 - **How much it matters.** It takes a stuck contact and a supply dip together, and nobody's safety runs through
   this latch ([item 4](4-safety-split.md)). What is lost in that case is the latch's whole purpose, a person
   deciding that the gate may come back, and in the pause nothing notices. By `ROUNDS.md`'s definitions that is
