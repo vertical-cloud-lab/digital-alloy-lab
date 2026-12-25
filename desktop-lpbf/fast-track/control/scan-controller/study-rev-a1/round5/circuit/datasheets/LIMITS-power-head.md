@@ -526,3 +526,513 @@ TJ and TSTG -65 to +150 °C; RθJL 30 °C/W typical; RθJA 120 °C/W typical. Fe
   "24A, 8/20µs - Level 2(Line-Ground) & Level 3 (Line-Line)".
 - SPICE table (p. 4): 7 V diode BV 7.5 V, Cjo 146 pF, Rs 0.28 Ω; 12 V diode BV 13.3 V, Cjo 123 pF, Rs 0.40 Ω;
   lead inductance 0.6 nH.
+
+---
+
+## A5. Sunlord SWPA6045S330MT (LCSC C83451)
+
+- Maker: Shenzhen Sunlord Electronics Co., Ltd.
+- Part: SWPA6045S330MT (SWPA series, 6045 size, S = standard, 330 = 33 µH, M = ±20 %, T = tape)
+- URL: datasheet download on https://jlcpcb.com/partdetail/C83451 (JLCPCB-hosted copy of Sunlord's catalog
+  pages; Sunlord's own site was not tried)
+- Document: "Wire Wound SMD Power Inductors - SWPA Series", footer "Revised 2025/5/8", 20 pages. The PDF is
+  page images with no text layer, so every number below was read from the rendered pages.
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Inductance | | 33 µH | | ±20 % (code M), measured "@100kHz,1V" | 13 |
+| DC resistance | | 0.137 Ω | 0.178 Ω | | 13 |
+| Self-resonant frequency | 7.8 MHz | | | | 13 |
+| Saturation current Isat | | 1.80 A (column "Typ.") | 1.65 A (column "Max.") | "Isat: DC current at which the inductance drops approximate 30% from its value without current" | 13, 16 |
+| Heat rating current Irms | | 1.60 A (column "Typ.") | 1.45 A (column "Max.") | "Irms: DC current that causes the temperature rise (ΔT=40°C) from 20°C ambient" | 13, 16 |
+| Rated current | | | | "Rated current: Isat or Irms, whichever is smaller" | 16 |
+| Operating temperature | -40 °C | | +125 °C | "(Including self-heating)" | 1 |
+| Size (SWPA6045S) | | | | A 6.0 ±0.3 mm, B 6.0 ±0.3 mm, C 4.5 mm max | 2 |
+
+- The table really is headed "Max." for the smaller current and "Typ." for the larger one, in both the Isat
+  and Irms columns (p. 13). "All test data is referenced to 20°C ambient" (p. 16).
+- Neighboring rows (p. 13, same columns: L, DCR max/typ, SRF min, Isat "Max."/"Typ.", Irms "Max."/"Typ."):
+  SWPA6045S270MT 27 µH, 0.133/0.102 Ω, 9.2 MHz, 1.90/2.10 A, 1.65/1.80 A.
+  SWPA6045S300MT 30 µH, 0.172/0.132 Ω, 7.8 MHz, 1.70/1.80 A, 1.50/1.60 A.
+  SWPA6045S360MT 36 µH, 0.225/0.173 Ω, 7.8 MHz, 1.62/1.80 A, 1.40/1.50 A (p. 14).
+- The series' "Inductance vs. DC Current" and "Temperature vs. DC Current" graphs (p. 20) show only the
+  1.0 µH, 3.3 µH and 10 µH parts of the 6045S series; there is no curve for 33 µH.
+
+---
+
+## A6. 33 µF 100 V aluminum electrolytic RVT2A330M1010 (LCSC C45162)
+
+- Maker: Honor Elec ("HONORCAP" on the sheet), per the JLCPCB page for C45162
+- Part: RVT2A330M1010 = RVT series, 2A = 100 V, 330 = 33 µF, M = ±20 %, 1010 = 10 × 10.2 mm case (part-number
+  key, p. 4)
+- URL: datasheet download on https://jlcpcb.com/partdetail/C45162
+- Document: "RVT Chip Type Aluminum Electrolytic Capacitors" product guide, 5 pages, no revision printed (PDF
+  created 2021-12-06). Most of the PDF is outlines, so the numbers below were read from the rendered pages.
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Category temperature range | -55 °C | | +105 °C | | 1 |
+| Rated voltage | | 100 V DC | | series range 4 to 100 V DC | 1 |
+| Capacitance tolerance | | | ±20 % | 120 Hz, +20 °C | 1 |
+| Leakage current | | | 0.01 CV (µA) or 3 µA | "after 2 minutes"; C in µF, V in volts (0.01 × 33 × 100 = 33 µA, computed) | 1 |
+| Dissipation factor tan δ | | | 0.14 | 100 V column, 20 °C, 120 Hz | 1 |
+| Case size, 33 µF 100 V | | 10 × 10.2 mm | | "Standard Size" table | 2 |
+| Rated ripple current, 33 µF 100 V | | | 136 mA rms | "Rated ripple current (mA, 105°C, 120Hz)" | 2 |
+| Ripple-current frequency coefficient | | | | 50 Hz 0.70; 120 Hz 1.00; 300 Hz 1.17; 1 kHz 1.36; ≥10 kHz 1.50 | 2 |
+| Load life | | 2000 h | | at 105 °C, "After applying rated voltage with max ripple current for 2000hrs at 105°C": capacitance change within ±30 % of initial, DF not more than 200 % of the specified value, leakage not more than the specified value | 1 |
+| Shelf life | | 1000 h | | at 105 °C: capacitance within ±30 %, DF ≤ 200 %, leakage within 300 % of the specified value | 1 |
+| Impedance ratio, 100 V, ≥ Φ8 | | | Z(-25 °C)/Z(+20 °C) = 2; Z(-40 °C)/Z(+20 °C) = 3 | 120 Hz | 1 |
+
+- ESR or impedance at 100 kHz: not given anywhere in this sheet (only tan δ at 120 Hz and the low-temperature
+  impedance ratio at 120 Hz).
+- Computed from the sheet's own numbers, not printed in it: ripple at ≥10 kHz = 136 mA × 1.50 = 204 mA rms;
+  ESR at 120 Hz implied by tan δ 0.14 max = 0.14 / (2π × 120 Hz × 33 µF) = 5.6 Ω max.
+- Footnote on the size table: "all designs and specifications are for reference only and are subject to
+  change without prior notice".
+
+---
+
+## A7. Isolated 1 W DC-DC modules B0505S-1WR3 and B0512S-1WR3 (LCSC C512048 and C7465188)
+
+Three documents are involved, because the JLCPCB pages do not name Mornsun for either number:
+
+- C512048 "B0505S-1WR3" is listed with maker "rlt"; its datasheet download is a Chinese sheet from Luoding
+  Ruilüte Electronics Technology (罗定市瑞率特电子科技有限公司, www.rlt-otte.com).
+- C7465188 "B0512S-1WR3" is listed with maker "EVISUN"; its datasheet download is a Chinese sheet from
+  Xingning Yicheng Electronics Technology (兴宁市易成电子科技有限公司).
+- Mornsun's own B_S-1WR3 datasheet was fetched from Mornsun's site as the reference for the part number.
+
+Translations from the two Chinese sheets are mine; the Chinese is quoted where the wording matters.
+
+### A7a. Mornsun B_S-1WR3 series (the maker the part number comes from)
+
+- Maker: MORNSUN Guangzhou Science & Technology Co., Ltd.
+- Parts: B0505S-1WR3, B0512S-1WR3
+- URL: https://www.mornsun-power.com/public/uploads/pdf/B_S-1WR3.pdf
+- Document: "B_S-1WR3 Series, 1W isolated DC-DC converter, Fixed input voltage, unregulated single output",
+  version 2026.09.07-A/7, 6 pages
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Input voltage, 05xx parts | 4.5 V | 5 V | 5.5 V | nominal (range) | 1 |
+| Input surge voltage | -0.7 V | | 9 V | 5 VDC input, "1sec. max." | 2 |
+| Output current, B0505S-1WR3 | 20 mA | | 200 mA | "Max./Min." 200/20 | 1 |
+| Output current, B0512S-1WR3 | 9 mA | | 84 mA | "Max./Min." 84/9 | 1 |
+| Full-load efficiency, B0505S-1WR3 | 78 % | 82 % | | | 1 |
+| Full-load efficiency, B0512S-1WR3 | 79 % | 83 % | | | 1 |
+| Capacitive load, B0505S-1WR3 | | | 2400 µF | note 3 (p. 6): "The maximum capacitive load offered were tested at input voltage range and full load" | 1, 6 |
+| Capacitive load, B0512S-1WR3 | | | 560 µF | same note | 1, 6 |
+| Input current, full load / no load, 5 V in, 5 V out | | 244 / 8 mA | 257 / -- mA | | 2 |
+| Input current, full load / no load, 5 V in, 9/12/15 V out | | 241 / 12 mA | 254 / -- mA | | 2 |
+| Reflected ripple current | | 15 mA | | "Refer to DC-DC Converter Application Notes for detailed description of reflected ripple current test method" | 2 |
+| Input filter | | | | "Capacitance filter" | 2 |
+| Hot plug | | | | "Unavailable" | 2 |
+| Output voltage accuracy | | | | "See output regulation curves (Fig. 1)" (table below) | 2 |
+| Linear (line) regulation, other than 3.3 V output | | | 1.2 | per "Input voltage change: ±1%"; unit column blank | 2 |
+| Load regulation, 5 V in, 5 V out | | 10 % | 15 % | 10 % to 100 % load | 2 |
+| Load regulation, 5 V in, 12 V out | | 7 % | 10 % | 10 % to 100 % load | 2 |
+| Ripple and noise, other than 24 V output | | 30 mVp-p | 75 mVp-p | 20 MHz bandwidth, "parallel cable" method | 2 |
+| Temperature coefficient | | ±0.02 %/°C | | full load | 2 |
+| Short-circuit protection | | | | "Continuous, self-recovery" | 2 |
+| Isolation test voltage | 1500 VDC | | | input-output, 1 minute, leakage 1 mA max | 3 |
+| Isolation test voltage, 5 V input | 3000 VDC | | | 1 second, leakage 1 mA max | 3 |
+| Insulation resistance | 1000 MΩ | | | at 500 VDC | 3 |
+| Isolation capacitance | | 20 pF | | input-output, 100 kHz / 0.1 V | 3 |
+| Operating temperature | -40 °C | | 105 °C | 5 V input: "Derating when operating temperature≥85℃, (see Fig. 2)" | 3 |
+| Case temperature rise | | 25 °C | | Ta = 25 °C | 3 |
+| Switching frequency, 5 V input | | 270 kHz | | full load, nominal input voltage | 3 |
+| MTBF | 3500 k hours | | | MIL-HDBK-217F at 25 °C | 3 |
+
+Output regulation curve, "3.3/5VDC input other output" (Fig. 1, p. 3; nominal input voltage; straight lines
+read off the figure's own labels). The curve is drawn from 10 % to 100 % load only:
+
+| Output current | Max. line | Typ. line | Min. line |
+|---|---|---|---|
+| 10 % of rated | +10 % | +5 % | 0 % |
+| 100 % of rated | +2.5 % | -2.5 % | -7.5 % |
+| below 10 % | not drawn | not drawn | not drawn |
+
+- Temperature derating, 5 V input (Fig. 2, p. 4, read from the graph): 100 % output power from -40 °C to
+  85 °C, falling to about 80 % at 105 °C.
+- Efficiency versus load, B0505S-1WR3 at Vin = 5 V (graph, p. 4, read by eye): about 75 % at 10 % load, about
+  83 % at 20 %, about 85 % from 30 % to 100 %.
+- Recommended capacitors (Table 1, p. 5): Vin 5 VDC: Cin 4.7 µF/16 V. Vo 5 VDC: Cout 10 µF/16 V. Vo 12 VDC:
+  Cout 2.2 µF/25 V. "Choosing suitable filter capacitor values is very important for a smooth operation of
+  the modules, particularly to avoid start-up problems caused by capacitor values that are too high."
+- EMC filter (Table 2, p. 5), 5 V input: C1/C2 4.7 µF/25 V; CY 100 pF/4 kV (3.3/5/9 V outputs) or
+  1000 pF/4 kV (12/15/24 V outputs); LDM 6.8 µH; C3 as Cout in Table 1.
+- Note 2 (p. 6): "If the product is not operated within the required load range, the product performance
+  cannot be guaranteed to comply with all parameters in the datasheet".
+- The datasheet itself does not state an output voltage for loads under 10 % or at no load.
+
+Mornsun's application documents on light load, start-up and capacitors:
+
+- "MORNSUN Fixed Input Voltage DC-DC Converter Application Guide 2021" (25 pages),
+  https://www.mornsun-power.com/public/uploads/enfiles/mornsun_fixed_input_voltage_dc-dc_converter_application_guide_2021.pdf
+  - FAQ 4.2 (pp. 23-24): "The converters can be used at no-load or light-load applications. However, under
+    this condition, the conversion efficiency of the converters is relatively low and some indicators may not
+    meet the requirements of datasheet. From the view of reliability, it's better to avoid these applications
+    and the minimum output current of the converters should be no less than 10% of rated one. It's suggested
+    to use the converters at 30-80% load or to choose the converters with lower power."
+  - FAQ 4.1 (p. 23): hot-plug "will produce several times or even more of large current and voltage spikes
+    ... Therefore, the converters don't support hot-plug."
+  - FAQ 4.3 (p. 24), start-up failure reasons: "Reason 1: In actual application, the capacitive load exceeds
+    the maximum value indicated in datasheet. Larger output capacitor requires larger starting current";
+    "Reason 2: Limited to the maximum power provided by the current-sensitive power supply ... (the
+    converters require a large starting power at start-up). It is recommended to select the products with
+    small starting current or connect a small resistance or NTC at the input terminal"; "Reason 4: ... the
+    output voltage of the fixed voltage converter will decrease as the load becomes larger".
+  - Section 3.8 (p. 23): "too large capacitance or low ESR (equivalent series resistance) may cause the
+    module to work unstable or bad start-up."
+  - Note 1 (p. 21): "For MORNSUN's fixed input, unregulated output converters, it's recommended to connect
+    conventional ceramic capacitors, not tantalum capacitor. Because the latter's ESR is very small and
+    appears dummy output short when start-up, resulting in the input current impacts and damages the
+    converter. Usually, inrush current of a 10uF tantalum capacitor has reached the limit of internal
+    components."
+  - Selection step (pp. 5-6): "It is recommended that start-up current of converter supplied by the power
+    supply is 1.3 - 1.6 times to ensure normal operation of the converter".
+  - FAQ 4.5 (p. 25): "The isolation voltage indicator in the datasheet is only for a one-minute test."
+  - FAQ 4.6 (p. 25): "R3 series products' capacitive load has been greatly improved, such as the B0505S-1WR3
+    capacitive load is up to 2400μF."
+- "Fixed Input Unregulated Output Series Product General Failure Analysis" (4 pages, PDF created 2010),
+  https://www.mornsun-power.com/public/uploads/migrationfile/supportfile/Fixed%20Input%20Unregulated%20Output%20Series%20Product.pdf
+  - Row "Output voltage is higher than rating" (p. 1): causes "Output end is disconnected or without load",
+    "The load is lower than 10% of rated load"; solution "Make sure 8% of rated load is connected to the
+    output end when operating. If there is no load in the application, connect in parallel 8% of rated load
+    at the output end to ensure the load of module is up to 10% minimum."
+  - Row "Fails after a certain period of operation" (p. 1): cause 1 "The module operates under no load or the
+    load is lower than 10% of rated load (large power margin)"; cause 2 "Too large an output external
+    filtering capacitor"; solution "Capacitance is determined by the output current, according to the
+    principle 1uF/100mA."
+  - Row "The output voltage is lower than rating" (p. 1), cause 5: "No capacitors are connected at the two
+    ends of linear regulators (78L05 etc) or connected at the wrong position."
+  - This older note predates the R3 series; it gives no number for how high the output goes.
+
+### A7b. What JLCPCB lists for C512048: "rlt" B0505S-1WR3
+
+- Maker on the sheet: 罗定市瑞率特电子科技有限公司 (www.rlt-otte.com)
+- URL: datasheet download on https://jlcpcb.com/partdetail/C512048
+- Document: "B-S-1WR3 系列" DC/DC converters, "A1 版", 3 pages (PDF created 2020-04-09), Chinese only
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Input voltage, 05xx parts | 4.5 V | 5 V | 5.5 V | "电压范围 ≤±10%" | 1, 2 |
+| Output, B0505S-1WR3 | 20 mA ("最小电流") | 5 V | 200 mA ("最大电流") | | 1 |
+| Efficiency, B0505S-1WR3 | | 81 % | | | 1 |
+| Switching frequency | | 100 kHz | | 100 % load, nominal input | 2 |
+| Short circuit | | | | "可持续短路保护" (continuous short-circuit protection); feature list "输出短路保护自恢复" (self-recovering) | 1, 2 |
+| Case temperature rise | | 15 °C | 25 °C | | 2 |
+| Temperature coefficient | | 0.03 %/°C | | 100 % load | 2 |
+| Isolation voltage | | 1000 VDC | | 1 minute, leakage under 1 mA | 2 |
+| Insulation resistance | | 1000 MΩ | | at 500 V | 2 |
+| Operating temperature | -40 °C | | +85 °C | (the feature list on p. 1 says -45 °C to 85 °C) | 1, 2 |
+| No-load power consumption | | 10 % of rated power | | "空载功耗 10%额定功率(典型值)" | 2 |
+| Line regulation | | | ±1.2 | per 1 % input change | 2 |
+| Load regulation | | ≤ ±10 % | ±15 % | 10 % to 100 % load | 2 |
+| Ripple and noise | | ≤ 75 mVp-p | 100 mVp-p | 20 MHz bandwidth | 2 |
+| Isolation capacitance | | n/s | | not given | |
+| Maximum capacitive load | | n/s | | not given as a limit; see the capacitor table below | |
+
+- Tolerance envelope graph ("误差包络曲线图", p. 2; 10 % to 100 % load only): upper line +10 % at 10 % load to
+  +2.5 % at 100 %; "典型负载曲线" (typical) about +7.5 % at 10 % load to -2.5 % at 100 %; lower line about 0 % at
+  10 % load to -7.5 % at 100 % (read from a small figure).
+- Temperature graph (p. 2): flat at 100 % then falling to 0; the temperature axis has no numbers.
+- Capacitor table ("容性负载值表", p. 3): input 3.3 or 5 V: 4.7 µF; output 3.3 or 5 V: 10 µF; output 9 V:
+  4.7 µF; output 12 V: 2.2 µF; output 15/24 V: 1/0.47 µF.
+- Note 1 (p. 3): "尽量避免空载使用,当负载的实际功耗小于模块输出额定功率的 10%或有空载现象,建议在输出端外接假负载" (avoid
+  no-load use; when the real load is under 10 % of rated power, or at no load, fit a dummy load at the output;
+  size it at 5 to 10 % of rated power, R = U²/(10 % × 1 W)).
+- Note 2 (p. 3): "过载保护：通常工作条件下，该产品输出电路对于过载情况无保护功能" (under normal working conditions the
+  output circuit has no protection against overload; the sheet suggests a resettable fuse in series with the
+  input).
+- Note 3 (p. 3): the output capacitor "不能过大,否则容易造成模块启动时过流或启动不良" (must not be too large, or the
+  module may over-current or fail to start).
+- Note 4 (p. 3): "使用钽电容会造成模块损坏" (tantalum capacitors can damage the module).
+- Note 5 (p. 3): suggests a linear regulator with thermal protection in series at the input or output for
+  regulation and over-voltage/over-current protection.
+- Pins (p. 3): 1 -Vin, 2 +Vin, 3 0V, 4 +Vo.
+- Oddity in the selection table (p. 1): the row labeled B0512S-1WR3 shows 15 V, 7 mA min, 67 mA max and the
+  row labeled B0515S-1WR3 shows 12 V, 9 mA, 83 mA (the two rows look swapped for the 5 V input group).
+
+### A7c. What JLCPCB lists for C7465188: "EVISUN" B0512S-1WR3
+
+- Maker on the sheet: 兴宁市易成电子科技有限公司
+- URL: datasheet download on https://jlcpcb.com/partdetail/C7465188
+- Document: "B_S-1WR3 系列", 版本 V1.0 (file title "B_S-1WR3 系列_V1.0_20210902"), 5 pages, Chinese only
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Input voltage, 05xx parts | 4.5 V | 5 V | 5.5 V | | 1 |
+| Input surge voltage ("输入冲击电压"), 5 V input | -0.7 V | | 9 V | | 2 |
+| Output current, B0512S-1WR3 | 8.4 mA (light load) | | 84 mA (full load) | "Max(满载)/Min(轻载)" 84/8.4 | 1 |
+| Output current, B0505S-1WR3 | 20 mA | | 200 mA | 200/20 | 1 |
+| Maximum capacitive load, B0512S-1WR3 | | | 560 µF | note 2: the external output capacitor must not exceed this, or start-up and long-term reliability suffer | 1, 2 |
+| Maximum capacitive load, B0505S-1WR3 | | | 2400 µF | | 1 |
+| Efficiency at full load, B0512S-1WR3 | 79 % | 83 % | | | 1 |
+| Efficiency at full load, B0505S-1WR3 | 82 % | 86 % | | | 1 |
+| Input current, full load / no load, 5 V input | | 240 / 6 mA | 250 / 10 mA | | 2 |
+| Reflected ripple current | | 15 mA | | | 2 |
+| Hot plug | | | | "不支持" (not supported) | 2 |
+| Line regulation, other than 3.3 V out | | | ±1.2 % | input change ±1 % | 2 |
+| Load regulation, 12 V output | | 3 % | 10 % | 10 % to 100 % load | 2 |
+| Load regulation, 5 V output | | 5 % | 15 % | 10 % to 100 % load | 2 |
+| Ripple and noise, other than 24 V out | | 30 mVp-p | 75 mVp-p | 20 MHz bandwidth | 2 |
+| Temperature drift | | ±0.02 %/°C | | 100 % load | 2 |
+| Output short-circuit protection | | | | "可持续,自恢复" (continuous, self-recovering) | 2 |
+| Operating temperature | -40 °C | | +105 °C | derate at ≥ 85 °C (Fig. 2) | 3 |
+| Case temperature rise | | 25 °C | | Ta = 25 °C | 3 |
+| Isolation voltage | 1500 VDC | | | 1 minute, leakage under 1 mA | 3 |
+| Isolation voltage | 3000 VDC | | | 1 second, leakage under 1 mA | 3 |
+| Insulation resistance | 1000 MΩ | | | 500 VDC | 3 |
+| Isolation capacitance | | 20 pF | | input-output, 100 kHz / 0.1 V | 3 |
+| Switching frequency | | 200-340 kHz | | 100 % load, nominal input | 3 |
+| No-load power | | about 10 % of rated output power | | "空载功耗约为额定输出功率的10%" | 2 |
+
+- Tolerance envelope, "其它输出" (outputs other than 3.3 V; Fig. 1, p. 3; nominal input; drawn from 10 % to
+  100 % load only): Max +10 % at 10 % load to +2.5 % at 100 %; Typ +5 % to -2.5 %; Min 0 % to -7.5 %.
+- Temperature derating (Fig. 2, p. 4): axis marks -40, 0, 40, 85, 105 °C; 100 % to 85 °C.
+- Recommended capacitors (Table 1, p. 4): Vin 5 V: Cin 4.7 µF/16 V; Vout 5 V: 10 µF/16 V; Vout 12 V:
+  2.2 µF/25 V. "若电容太大，很可能会造成启动问题" (too large a capacitor may well cause start-up problems).
+- EMC circuit (Table 2, p. 5): C1/C2 4.7 µF/25 V, CY 270 pF/2 kV, LDM 6.8 µH.
+- Usage notes (p. 5): "尽量避免空载使用,当负载的实际功耗小于模块的输出额定功率的10 %或有空载现象，建议在输出端外接假负载"
+  (avoid no load; below 10 % of rated power fit a dummy load of 5 to 10 % of rated power,
+  R = Uo²/(Po × 10 %)); "输出端外接电容其容值不宜过大，否则容易造成模块启动时过流或启动不良" (too large an output capacitor
+  causes over-current or poor start-up).
+- Pins (p. 4): 1 -Vin, 2 +Vin, 3 -Vout, 4 +Vout.
+
+---
+
+## A8. AMS1117-3.3 (LCSC C6186)
+
+- Maker: Advanced Monolithic Systems, Inc.
+- Part: AMS1117-3.3, SOT-223 (pins 1 Ground/Adjust, 2 VOUT, 3 VIN; "TAB IS OUTPUT")
+- URL: http://www.advanced-monolithic.com/pdf/ds1117.pdf (maker's site; byte-identical to the JLCPCB
+  download for C6186)
+- Document: "AMS1117 1A Low Dropout Voltage Regulator", no revision printed (PDF created 2009-08-27), 8 pages
+
+"Electrical Characteristics at IOUT = 0 mA, and TJ = +25°C unless otherwise specified." "Parameters
+identified with boldface type apply over the full operating temperature range." Where a row has two lines,
+the second (boldface on the rendered page) is the full-temperature line.
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Input voltage, absolute maximum | | | 15 V | | 2 |
+| Power dissipation | | | "Internally limited" | | 2 |
+| Operating junction temperature | -40 °C | | 125 °C | control section and power transistor | 2 |
+| Output voltage, AMS1117-3.3 | 3.251 V | 3.300 V | 3.349 V | VIN = 4.8 V, 25 °C | 2 |
+| Output voltage, AMS1117-3.3 | 3.201 V | 3.300 V | 3.399 V | VIN = 4.8 V, full temperature | 2 |
+| Line regulation, AMS1117-3.3 | | 0.5 mV | 10 mV | 1.5 V ≤ (VIN - VOUT) ≤ 12 V, 25 °C | 2 |
+| Line regulation, AMS1117-3.3 | | 1.0 mV | 10 mV | same, full temperature | 2 |
+| Load regulation, AMS1117-3.3 | | 3 mV | 15 mV | VIN = 4.75 V, 0 ≤ IOUT ≤ 0.8 A, 25 °C | 3 |
+| Load regulation, AMS1117-3.3 | | 7 mV | 25 mV | same, full temperature | 3 |
+| Dropout voltage (VIN - VOUT) | | 1.1 V | 1.3 V | ΔVOUT = 1 %, IOUT = 0.8 A, full temperature; note 4 "Dropout voltage is specified up to 0.8A load. For currents over 0.8A dropout will be higher" | 3 |
+| Current limit | 900 mA | 1,100 mA | 1,500 mA | (VIN - VOUT) = 1.5 V, full temperature | 3 |
+| Minimum load current (row for the adjustable AMS1117) | | 5 mA | 10 mA | (VIN - VOUT) = 1.5 V; note 5 below | 3 |
+| Quiescent current (fixed versions) | | 5 mA | 11 mA | (VIN - VOUT) = 1.5 V, full temperature | 3 |
+| Adjust pin current (adjustable version) | | 55 µA | 120 µA | IOUT = 10 mA, 1.5 V ≤ (VIN - VOUT) ≤ 12 V | 3 |
+| Ripple rejection, AMS1117-3.3 | 60 dB | 72 dB | | f = 120 Hz, COUT = 22 µF tantalum, IOUT = 1 A, VIN = 4.75 V | 3 |
+| Thermal regulation | | 0.008 %/W | 0.04 %/W | TA = 25 °C, 30 ms pulse | 3 |
+| RMS output noise | | 0.003 % of VOUT | | TA = 25 °C, 10 Hz to 10 kHz | 3 |
+| Thermal resistance junction-to-case | | | 15 °C/W | all packages | 3 |
+| Thermal resistance, SOT-223 | | | φJA = 90 °C/W | "With package soldering to copper area over backside ground plane or internal power plane φJA can vary from 46°C/W to >90°C/W depending on mounting technique and the size of the copper area." | 2 |
+| Thermal shutdown | | 165 °C | | "Thermal protection circuitry will shut-down the regulator should the junction temperature exceed 165°C at the sense point." | 4 |
+
+- Dropout versus load: no curve in the sheet. Besides the 0.8 A row: "Operates Down to 1V Dropout" and "The
+  dropout voltage of the device is guaranteed maximum 1.3V, decreasing at lower load currents." (p. 1)
+- Note 5 (p. 3): "Minimum load current is defined as the minimum output current required to maintain
+  regulation. When 1.5V ≤ (VIN - VOUT) ≤ 12V the device is guaranteed to regulate if the output current is
+  greater than 10mA." The minimum-load row is listed for device "AMS1117" (adjustable); the fixed versions
+  have the quiescent-current row instead, and their load regulation is specified from 0 A.
+- Note 2 (p. 3): "Line and Load regulation are guaranteed up to the maximum power dissipation of 1.2 W for
+  SOT-223, 2.2W for TO-252 and 780mW for 8-Lead SOIC. ... Guaranteed maximum power dissipation will not be
+  available over the full input/output range."
+- Output capacitor (p. 4, "Stability"): "The circuit design used in the AMS1117 series requires the use of
+  an output capacitor as part of the device frequency compensation. The addition of 22µF solid tantalum on
+  the output will ensure stability for all operating conditions." "Without bypassing the adjustment terminal
+  smaller capacitors can be used with equally good results." "To further improve stability and transient
+  response of these devices larger values of output capacitor can be used." No ESR range or minimum ESR is
+  stated anywhere in the sheet, and ceramic capacitors are not mentioned.
+- Protection (p. 4): "Microsecond surge currents of 50A to 100A can be handled by the internal diode between
+  the input and output pins of the device. ... If high value output capacitors are used, such as 1000µF to
+  5000µF and the input pin is instantaneously shorted to ground, damage can occur."
+- Thermal (p. 5): "maximum junction temperature ratings of 125°C should not be exceeded under continuous
+  normal load conditions"; junction to tab 15 °C/W; "Thermal resistance from tab to ambient can be as low as
+  30°C/W"; Table 1 (1/16" FR-4, 1 oz copper, tab on topside copper): 2500 mm² top and 2500 mm² back 55 °C/W;
+  225 mm² top and 2500 mm² back 65 °C/W; 100 mm² top and 2500 mm² back 80 °C/W; 1000 mm² top and no back
+  copper 65 °C/W.
+- Short-circuit current graph (p. 6): typical curves versus input/output differential; not read here.
+
+---
+
+## A9. 78L05 in SOT-89 as LCSC C347258: UMW 78L05
+
+- Maker: UMW (Youtai Semiconductor; footer "UTD Semiconductor Co., Limited", www.umw-ic.com). UMW's own
+  sheet was fetched, so it is the primary source; ST's L78L is added at the end only as a sibling reference.
+- Part: UMW 78L05, SOT-89 (order code "UMW 78Lxx", marking 78Lxx, SOT-89, 1000 per reel, p. 21)
+- URL: datasheet download on https://jlcpcb.com/partdetail/C347258
+- Document: "UMW 78Lxx Linear Integrated Circuit", Jan. 2025, 22 pages
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Input voltage, absolute maximum | | | 35 V | "for VO=3.3 to 18V" | 2 |
+| Power dissipation, SOT-89 | | | 400 mW | absolute maximum table | 2 |
+| Junction temperature range (TOPR) | -20 °C | | 120 °C | | 2 |
+| Output voltage | 4.8 V | 5 V | 5.2 V | TJ = 25 °C (VI = 10 V, IO = 40 mA) | 4 |
+| Output voltage | 4.75 V | | 5.25 V | 7.5 V ≤ VI ≤ 20 V, IO = 1 to 40 mA | 4 |
+| Output voltage | 4.75 V | | 5.25 V | 7.5 V ≤ VI ≤ VMAX, IO = 1 to 70 mA; note 2 "Power dissipation<0.75W" | 4, 12 |
+| Output voltage, "78LXXA" grade (note 3) | 4.9 V | 5 V | 5.1 V | TJ = 25 °C; 4.85 to 5.15 V over the same line and load ranges | 4, 12 |
+| Load regulation | | 11 mV | 60 mV | TJ = 25 °C, IO = 1 to 100 mA | 4 |
+| Load regulation | | 5 mV | 30 mV | TJ = 25 °C, IO = 1 to 40 mA | 4 |
+| Line regulation | | 8 mV | 150 mV | 7 V ≤ VI ≤ 20 V, TJ = 25 °C | 4 |
+| Line regulation | | 6 mV | 100 mV | 8 V ≤ VI ≤ 20 V, TJ = 25 °C | 4 |
+| Quiescent current | | 2 mA | 5.5 mA | | 4 |
+| Quiescent current change | | | 1.5 mA | 8 V ≤ VI ≤ 20 V | 4 |
+| Quiescent current change | | | 0.1 mA | 1 mA ≤ IO ≤ 40 mA | 4 |
+| Output noise voltage | | 40 µV | | 10 Hz to 100 kHz | 4 |
+| Temperature coefficient of VO | | 0.65 mV/°C | | IO = 5 mA | 4 |
+| Ripple rejection | 40 dB | 49 dB | | 8 V ≤ VI ≤ 20 V, f = 120 Hz, TJ = 25 °C | 4 |
+| Dropout voltage | | 1.7 V | | TJ = 25 °C | 4 |
+| Thermal resistance junction-to-ambient | | n/s | | not given in UMW's sheet (only the 400 mW limit) | |
+| Short-circuit or peak current | | n/s | | no number; features say "Short circuit current limiting" | 1 |
+
+- Table header conditions as printed: "(VI=10V, IO=40mA, 0<TJ<25°C, C1=0.33µF, CO=0.1µF, unless otherwise
+  specified) (Note 1)". The "0<TJ<25°C" is what the sheet prints.
+- Input range in practice: the output-voltage rows are specified from VI = 7.5 V (7 V for line regulation) up
+  to 20 V; absolute maximum 35 V.
+- Note 1 (p. 12): "The Maximum steady state usable output current and input voltage are very dependent on
+  the heating sinking and/or lead temperature length of the package. The date above respresent pulse test
+  conditions with junction temperatures as indicated at the initiation of test."
+- Capacitors (p. 13, "Typical Application"): C1 0.33 µF at the input, C0 0.1 µF at the output. "Bypass
+  capacitors are recommended for optimum stability and transient response and should be located as close as
+  possible to the regulators". No minimum, maximum or ESR requirement is stated.
+- Features (p. 1): "Maximum output current of 100mA", "Thermal overload protection", "Short circuit current
+  limiting".
+- Typical graphs (p. 15, read by eye, roughly ±0.1 V and ±5 °C): Fig. 11 "78L05 Dropout Characteristics"
+  (Tj = 25 °C): the output reaches 5.0 V at about Vin 6.5 V for Io = 1 mA, 6.75 V for 40 mA and 6.95 V for
+  100 mA. Fig. 7 "78L05/12/24 Thermal Shutdown" (Vin = 10 V, Io = 0 mA): the output collapses at about
+  TA = 110 to 115 °C. Fig. 9 "Output Characteristics" (Io = 0 mA): output flat at 5 V for Vin up to the
+  30 V end of the 78L05 trace.
+- Pinning (p. 1): the SOT-89 drawing labels its three leads, in order, Output, GND, Input. It prints no pin
+  numbers for SOT-89 and does not label the tab. The TO-92 drawing numbers the same order 1 Output, 2 GND,
+  3 Input, and the block diagram (p. 1) and typical application (p. 13) use 3 = input, 1 = output, 2 = GND.
+
+Sibling reference, STMicroelectronics L78L (not the part on the board):
+
+- URL: https://www.st.com/resource/en/datasheet/l78l.pdf, DS0424 Rev 30, August 2024, 41 pages
+- Absolute maximum DC input voltage 30 V for VO = 3.3 to 9 V (Table 1, p. 4); operating junction 0 to 125 °C
+  (C and AC grades), -40 to 125 °C (AB grade).
+- Thermal data (Table 2, p. 4): SOT-89 RthJC 15 °C/W max; RthJA 55 °C/W max with the footnote "Considering
+  6 cm² of copper Board heat-sink". TO-92 RthJA 200 °C/W.
+- L78L05AB/AC (Table 13, p. 10; VI = 10 V, IO = 40 mA, CI = 0.33 µF, CO = 0.1 µF): VO 4.8/5/5.2 V at 25 °C;
+  4.75 to 5.25 V for IO = 1 to 40 mA with VI = 7 to 20 V, and for IO = 1 to 70 mA with VI = 10 V; line
+  regulation 150 mV max (VI = 7.3 to 20 V) and 100 mV max (8 to 20 V); load regulation 60 mV max (1 to
+  100 mA) and 30 mV max (1 to 40 mA); quiescent current 6 mA max at 25 °C and 5.5 mA max at 125 °C; supply
+  voltage rejection 41 dB min, 49 dB typ; dropout voltage 2 V typ (no max).
+- L78L05C (Table 4, p. 5): VO 4.6/5/5.4 V at 25 °C, 4.5 to 5.5 V over line and load; dropout voltage 2 V typ.
+- Features and description (p. 1): "No external components are required"; "employ internal current limiting
+  and thermal shutdown". No thermal-shutdown temperature or short-circuit current is given as a table row;
+  the sheet has typical graphs only ("Figure 6. L78L05/12/24 thermal shutdown", p. 15, and "Figure 12. L78L
+  short-circuit output current", p. 16), which were not read.
+
+---
+
+## A10. MaxLinear (Sipex/Exar) SP3485EN (LCSC C8963: SP3485EN-L/TR)
+
+- Maker: MaxLinear (formerly Exar, formerly Sipex)
+- Part: SP3485EN-L/TR, 8-pin NSOIC, -40 °C to 85 °C (ordering table, p. 9)
+- URL: https://www.maxlinear.com/ds/sp3485.pdf (maker's site)
+- Document: "SP3485 3.3V Low Power Half-Duplex RS-485 Transceiver with 10Mbps Data Rate", Rev. 2.0.2,
+  August 5, 2021, 9 pages
+- The JLCPCB download for C8963 is the older Exar issue (SP3485_100_061912, Rev. 1.0.0, June 2012). Where it
+  differs it is noted, because parts in stock may have been characterized to either.
+
+Pins (p. 4): 1 RO, 2 RE (active low), 3 DE (active high), 4 DI, 5 GND, 6 A (non-inverting driver output /
+receiver input), 7 B (inverting), 8 VCC.
+
+Absolute maximum ratings (p. 2):
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| VCC | | | 6.0 V | | 2 |
+| Input voltages, logic | -0.3 V | | 6.0 V | | 2 |
+| Input voltages, drivers | -0.3 V | | 6.0 V | | 2 |
+| Input voltages, receivers (A, B) | -15 V | | +15 V | printed "±15V"; no statement about VCC = 0 in this section | 2 |
+| Outputs, drivers (A, B) | -15 V | | +15 V | printed "±15V" | 2 |
+| Outputs, receivers | -0.3 V | | 6.0 V | | 2 |
+| Receiver output current | | | ±60 mA | added in Rev. 2.0.2 | 2, 9 |
+| Maximum junction temperature | | | 125 °C | | 2 |
+| Power dissipation | | | 600 mW | "derate 6.90mW/°C above 70°C" | 2 |
+| θJA, 8-pin NSOIC | | 128.4 °C/W | | | 2 |
+| ESD, HBM | | | ±2 kV | | 2 |
+
+Electrical characteristics ("Unless otherwise noted: TAMB = TMIN to TMAX and VCC = 3.3V ±5%", pp. 2-3).
+Figure 1's load is two resistors R in series across A-B, so R = 50 Ω is a 100 Ω differential load and
+R = 27 Ω is 54 Ω:
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Supply voltage | 3.135 V | 3.3 V | 3.465 V | the "VCC = 3.3V ±5%" test condition; no separate operating-range row | 2 |
+| Differential output voltage, unloaded | | | VCC | R = ∞ | 2 |
+| Differential output voltage, RS-422 load | 2 V | | VCC | R = 50 Ω (100 Ω across A-B) | 2 |
+| Differential output voltage, RS-485 load | 1.5 V | | VCC | R = 27 Ω (54 Ω across A-B) | 2 |
+| Change in magnitude of VOD for complementary states | | | 0.2 V | R = 27 Ω or 50 Ω | 2 |
+| Driver common-mode output voltage | | | 3 V | R = 27 Ω or 50 Ω | 2 |
+| Logic input high (DE, DI, RE) | 2.0 V | | | | 2 |
+| Logic input low (DE, DI, RE) | | | 0.8 V | | 2 |
+| Logic input current | | | ±10 µA | | 2 |
+| Driver short-circuit current, VOUT = HIGH | | | ±250 mA | -7 V ≤ VO ≤ +12 V | 2 |
+| Driver short-circuit current, VOUT = LOW | | | ±250 mA | -7 V ≤ VO ≤ +12 V | 2 |
+| Maximum data rate (driver) | 10 Mbps | | | RE = VCC, DE = VCC | 2 |
+| Driver input to output, tPLH | | 17 ns | 60 ns | Figs. 2 and 9 (RL 54 Ω, CL 15 pF shown in Fig. 2). Rev. 1.0.0: 20 / 40 / 60 ns | 2 |
+| Driver input to output, tPHL | | 17 ns | 60 ns | Rev. 1.0.0: 20 / 40 / 60 ns | 2 |
+| Differential driver skew, abs(tDO1 - tDO2) | | 2 ns | 10 ns | | 2 |
+| Driver rise or fall time | | 5 ns | 20 ns | 10 % to 90 % | 2 |
+| Driver enable to output high / low | | 35 / 30 ns | 120 ns | | 2 |
+| Driver disable from low / high | | 20 ns | 120 ns | | 2 |
+| Driver enable from shutdown | | | 250 ns | CL = 50 pF, RL = 500 Ω | 2 |
+| Time to shutdown | 50 ns | 200 ns | 600 ns | RE high and DE low together | 2 |
+| Receiver differential input threshold | -0.2 V | | +0.2 V | -7 V ≤ VCM ≤ 12 V | 3 |
+| Receiver input hysteresis | | 20 mV | | VCM = 0 V | 3 |
+| Receiver output high | VCC - 0.4 V | | | VID = 200 mV, -1.5 mA | 3 |
+| Receiver output low | | | 0.4 V | VID = -200 mV, 2.5 mA | 3 |
+| Receiver three-state output current | | | ±1 µA | 0 V ≤ VO ≤ VCC, RE = VCC | 3 |
+| Receiver input resistance | 12 kΩ | | | -7 V ≤ VCM ≤ 12 V (Rev. 1.0.0 adds typ 15 kΩ) | 3 |
+| Input current (A, B), VIN = 12 V | | | 1.0 mA | "DE = 0V, VCC = 0V or 3.6V" | 3 |
+| Input current (A, B), VIN = -7 V | | | -0.8 mA | "DE = 0V, VCC = 0V or 3.6V" | 3 |
+| Maximum data rate (receiver) | 10 Mbps | | | RE = 0 V, DE = 0 V | 3 |
+| Receiver input to output, tPLH | | 40 ns | 100 ns | Rev. 1.0.0: 40 / 70 / 100 ns | 3 |
+| Receiver input to output, tPLH | | | 70 ns | TAMB = 25 °C, VCC = 3.3 V | 3 |
+| Receiver input to output, tPHL | | 35 ns | 100 ns | Rev. 1.0.0: 40 / 70 / 100 ns | 3 |
+| Receiver input to output, tPHL | | | 70 ns | TAMB = 25 °C, VCC = 3.3 V | 3 |
+| Differential receiver skew, abs(tRPHL - tRPLH) | | 4 ns | | | 3 |
+| Receiver enable / disable times | | 10 ns | 60 ns | | 3 |
+| Receiver enable from shutdown | | | 1800 ns | CL = 15 pF, RL = 1 kΩ | 3 |
+| Supply current, no load, driver enabled | | 425 µA | 2000 µA | RE, DI = 0 V or VCC; DE = VCC (Rev. 1.0.0: typ 1000 µA) | 3 |
+| Supply current, no load, driver disabled | | 300 µA | 1500 µA | RE = 0 V, DE = 0 V (Rev. 1.0.0: typ 800 µA) | 3 |
+| Shutdown supply current | | 50 nA | | "In shutdown, the devices typically draw only 50nA" | 7 |
+
+- A/B with VCC = 0: the only statement is the input-current row above, which is specified for "VCC = 0V or
+  3.6V" at VIN = +12 V and -7 V. The ±15 V absolute maximum carries no VCC condition.
+- Driver (p. 7): "The typical voltage output swing with no load will be 0 volts to 3.3 Volts. With a load of
+  54Ω across the differential outputs, the drivers can maintain greater than 1.5V voltage levels." "The
+  250mA ISC maximum limit on the driver output allows the SP3485 to withstand an infinite short circuit over
+  the -7.0V to 12V common mode range without catastrophic damage to the IC."
+- Receiver fail-safe (p. 7): "The receiver is equipped with a fail-safe feature that guarantees the receiver
+  output will be in a HIGH state when the input is left unconnected."
+- Receive truth table as printed in Rev. 2.0.2 (p. 7): RE = 0, DE = X: VA - VB "-50mV" gives RO = 1;
+  "-200mV" gives RO = 0; "Open/Shorted" gives RO = 1 (RE and DE shown as X); RE = 1, DE = 1: High-Z;
+  RE = 1, DE = 0: Shutdown. The rows carry no ≥ or ≤ signs. The DC table two pages earlier still gives the
+  threshold as -0.2 V min, +0.2 V max, so the table and the truth table do not say the same thing about a
+  shorted or idle (0 V differential) bus. Rev. 1.0.0's truth table reads "+0.2V" gives 1, "-0.2V" gives 0,
+  "Inputs Open" gives 1, with no "Shorted" entry.
+- Thermal shutdown: not mentioned anywhere in either revision (no thermal-protection feature, limit or
+  description; only the 125 °C maximum junction temperature and the short-circuit current limit).
+- Shutdown (p. 3 note 1, p. 7): "the part is guaranteed not to enter shutdown if RE is high and DE is low
+  for less than 50ns. If the inputs are in this state for at least 600ns, the parts are guaranteed to enter
+  shutdown." "the receiver and driver times increase significantly when coming out of shutdown."
+- Test generator for the timing figures (p. 5): "PRR = 250kHz, 50% duty cycle, tR < 6.0ns, ZO = 50Ω".
+- Revision history (p. 9): Rev. 2.0.0 (06/27/16) "Update timing specifications ... Update typical supply
+  current information ... Update transmit and receive truth tables on page 7. Update Receiver section";
+  Rev. 2.0.1 (09/06/17) "Remove GND from Differential Output Voltage min ... Added maximum junction
+  temperature, package power dissipation and ESD rating"; Rev. 2.0.2 (08/05/21) removed the receiver "Short
+  circuit current" row (Rev. 1.0.0 had 7 mA min, 60 mA max for 0 V ≤ VCM ≤ VCC).

@@ -587,4 +587,762 @@ at 3 V and 25 °C, turning up sharply between 2 and 2.5 V.
 | Crss | typ 3.5, max 10 pF | max 5.0 pF |
 | VGS maximum | ±30 V (VGSM ±40 V pulsed, tp ≤ 50 µs) | ±20 V continuous (±40 V non-repetitive, tp ≤ 50 µs) |
 
+---
+
+## 6. Raspberry Pi Pico 2 and RP2350
+
+- **Maker:** Raspberry Pi Ltd
+- **Documents read** (page = PDF page index; the printed footer number is 1 lower in the Pico 2 data sheet and 2
+  lower in the RP2350 data sheet):
+  - **P2** = "Raspberry Pi Pico 2 Datasheet", "Release 5", "Build date 03/07/2026" (3 July 2026), build version
+    d4e0f1799616, 24 pages. https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf (redirects to
+    https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf)
+  - **RP** = "RP2350 Datasheet", "Release 9", "Build date 19/11/2026" (19 November 2026), build version
+    f6dffdf503a8, 1371 pages. https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf (redirects to
+    https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008373-DS-4-rp2350-datasheet.pdf)
+  - **PCN** = "PCN 32 – Products moving to RP2350 A4 silicon stepping" (Pico 2), "Release 1", 21 Jul 2025, 6 pages.
+    https://pip-assets.raspberrypi.com/categories/1262-pcn/documents/RP-008978-PC-1-Pico%202%20Products%20Moving%20to%20RP2350%20A4%20Silicon%20Stepping.pdf
+  - **RT** = Richtek "RT6150A/B Current Mode Buck-Boost Converter", "DS6150A/B-06 July 2018", 13 pages (the Pico 2
+    regulator; read because neither Raspberry Pi document gives its ramp time or enable threshold).
+    https://www.richtek.com/assets/product_file/RT6150A=RT6150B/DS6150AB-06.pdf
+  - **News** = raspberrypi.com post "RP2350 A4, RP2354, and a new Hacking Challenge", 29 July 2025.
+    https://www.raspberrypi.com/news/rp2350-a4-rp2354-and-a-new-hacking-challenge/ A direct download returned
+    HTTP 403; it was read through a text-fetch tool that returns short excerpts only, so the quotes from it below
+    are short and were not checked against a rendered page.
+
+### 6.1 Pico 2 board: supply, regulator, 3V3 pin, RUN, ADC pins
+
+| Parameter | Min | Typ | Max | Conditions / source text | Doc, page |
+|---|---|---|---|---|---|
+| VSYS | 1.8 V | - | 5.5 V | "VSYS Min 1.8 V", "VSYS Max 5.5 V"; "allowed range 1.8 V to 5.5 V". The powerchain text writes "~1.8 V to 5.5 V" | P2 p.10, 13, 16 |
+| VSYS via an added diode-OR source | ~2.3 V | - | 5.5 V | "any other fixed supply in the range ~2.3 V to 5.5 V" (source feeding VSYS through a Schottky diode) | P2 p.17 |
+| VBUS | - | 5 V | - | "5 V ± 10%."; reaches VSYS through Schottky D1 (PMEG6010ELR in the schematic) | P2 p.13, 16, 21 |
+| Operating temperature | −20 °C | - | 85 °C | "85°C (including self-heating)"; "Recommended maximum ambient temperature of operation is 70°C." | P2 p.13 |
+| 3.3 V regulator | | | | "RT6150 buck-boost SMPS"; schematic U2 = **RT6150B-33GQW**, L1 2.2 µH, C1 47 µF on VSYS, C2 47 µF on 3V3 (reading of figure) | P2 p.16, 21 |
+| 3V3 pin, current for external circuits | - | - | **300 mA (recommended)** | "maximum output current will depend on RP2350 load and VSYS voltage, it is recommended to keep the load on this pin less than 300 mA" | P2 p.10 |
+| 3V3_EN | | | | "connects to the on-board SMPS enable pin, and is pulled high (to VSYS) via a 100 kΩ resistor. To disable the 3.3 V (which also de-powers the RP2350), short this pin low." Schematic: R2 100 kΩ from VSYS to EN | P2 p.10, 16, 21 |
+| Regulator soft-start / ramp time, enable threshold | n/s | n/s | n/s | **Not stated in the Pico 2 or RP2350 data sheet.** Richtek values in the next rows | P2, RP |
+| RT6150 soft-start time tSS | - | 0.65 ms | 1 ms | "Time from when EN signal asserts to output voltage IOUT = 0mA"; table condition "VIN = VOUT = 3.6V, TA = 25°C". Text: "the output voltage will increase to its setting value within 1ms". Richtek's typical curves use COUT = 20 µF; the Pico 2 schematic has 47 µF | RT p.4, 9 |
+| RT6150 EN and PS input, logic-high | 1.2 V | - | - | same table conditions | RT p.5 |
+| RT6150 EN and PS input, logic-low | - | - | 0.4 V | | RT p.5 |
+| RT6150 input UVLO, high level (rising) | - | 1.65 V | 1.8 V | "VINA voltage must be greater than 1.65V to enable the converter" | RT p.4, 9 |
+| RT6150 input UVLO, low level (falling) | 1.4 V | 1.55 V | - | "if VINA voltage drops below 1.55V, the converter is disabled" | RT p.4, 9 |
+| RT6150 absolute maximum, VOUT, VIN, EN, PS, VINA, FB | −0.3 V | - | 6 V | | RT p.4 |
+| RT6150 output current | - | - | "Up to 800mA Continuous Output Current" (feature list); switch current limit min 1.6 A at VIN = 3.6 V | | RT p.1, 4 |
+| RT6150 shutdown behavior | | | | "the load is disconnected from the input. This also means that the output voltage can drop below the input voltage during shutdown." | RT p.9 |
+| GPIO23 / PS pin | | | | "When PS is low (the default on Pico 2) the regulator is in Pulse Frequency Modulation mode"; schematic R8 100 kΩ from PS to GND | P2 p.16, 21 |
+| RUN pin (board pin 30) | | ~50 kΩ pull-up | | "RUN is the RP2350 enable pin, and has an internal (on-chip) pull-up resistor to 3.3 V of about ~50 kΩ. To reset RP2350, short this pin low." No external part on RUN in the schematic (reading of figure) | P2 p.10, 21 |
+| GPIO26 to GPIO29 (ADC-capable) input voltage | - | - | IOVDD + about 0.3 V | "have an internal reverse diode to the IOVDD (3V3) rail and so the input voltage must not exceed IOVDD plus about 300 mV. Also, if the RP2350 is unpowered, applying a voltage to these GPIO pins will 'leak' through the diode into the IOVDD rail. Normal digital GPIO pins 0-25 (and also the debug pins) do not have this restriction and therefore voltage can safely be applied to these pins when RP2350 is unpowered." | P2 p.15 |
+| GPIO voltage | | 3.3 V | | "GPIO is powered from the on-board 3.3 V rail and is therefore fixed at 3.3 V" | P2 p.15 |
+| ADC_VREF | | | | "generated from the SMPS 3.3 V by using an R-C filter (201 Ω into 2.2 μF)"; ADC draws "about 150 μA" giving an "inherent offset of about 150 μA × 200 = ~30 mV" | P2 p.15 |
+| Board-internal GPIOs | | | | GPIO29: VSYS/3 (ADC3); GPIO25: user LED (R3 470 Ω, schematic); GPIO24: VBUS sense; GPIO23: SMPS power-save pin | P2 p.9, 21 |
+| Typical VBUS current | | 12.4 mA (hello_serial); 14.26 mA "USB Boot mode - peak during boot"; 0.388 mA "RUN low" | | 5 V VBUS, typical, "not guaranteed maximum values" | P2 p.14 |
+
+The Pico 2 data sheet says nothing about silicon steppings, erratum E9, or a boot time.
+
+### 6.2 RP2350 GPIO pads: absolute maximum and DC limits (Tables 1673, 1674, 1680, 1683)
+
+Pin types on the QFN-60 package (RP2350A, the chip on Pico 2), RP p.1332-1335:
+
+- GPIO0 to GPIO25, RUN, SWCLK, SWDIO: "Digital IO (FT)" / "Digital In (FT)". "Fault Tolerant Digital. These pins
+  are described as Fault Tolerant, which in this case means that very little current flows into the pin whilst
+  it is below 3.63 V and IOVDD is 0 V. Additionally, they will tolerate voltages up to 5.5 V, provided IOVDD is
+  powered to 3.3 V."
+- GPIO26_ADC0 to GPIO29_ADC3: "Digital IO / Analogue" = "**Standard Digital** and ADC input" (not FT).
+- Reset state of every GPIO in Table 1674: "Pull-Down". RUN, SWCLK, SWDIO: "Pull-Up".
+
+| Parameter | Min | Typ | Max | Conditions | Page (RP) |
+|---|---|---|---|---|---|
+| Absolute maximum, IOVDD | −0.5 V | - | 3.63 V | | 1336 |
+| Absolute maximum, voltage at IO (Standard), VPIN | −0.5 V | - | IOVDD + 0.5 V | applies to GPIO26-29 on QFN-60 | 1336 |
+| Absolute maximum, voltage at IO (FT), VPIN_FT | −0.5 V | - | 5.5 V | IOVDD = 3.3 V; comment "IOVDD must be present" | 1336 |
+| same | −0.5 V | - | 4.2 V | IOVDD = 2.5 V | 1336 |
+| same | −0.5 V | - | 3.63 V | IOVDD = 1.8 V | 1336 |
+| same | −0.5 V | - | **3.63 V** | **IOVDD = 0 V** | 1336 |
+| Absolute maximum output current per pin | n/s | n/s | n/s | no per-pin current rating in Table 1680 | 1336 |
+| Pin input leakage IIN | - | - | 1 µA | (erratum E9 exceeds this on A2, see 6.4) | 1337 |
+| VIH, Standard IO | 2 V | - | IOVDD + 0.3 V | IOVDD = 3.3 V | 1337 |
+| VIH, FT | 2 V | - | 5.5 V | IOVDD = 3.3 V; "IOVDD must be powered to tolerate input voltages above 3.63V" | 1337 |
+| VIL | −0.3 V | - | 0.8 V | IOVDD = 3.3 V | 1337 |
+| VHYS | 0.2 V | - | - | IOVDD = 3.3 V, "Schmitt Trigger enabled" | 1337 |
+| VOH | 2.62 V | - | IOVDD | IOVDD = 3.3 V; "IOH = 2, 4, 8 or 12mA depending on setting" | 1337 |
+| VOL | 0 | - | 0.5 V | IOVDD = 3.3 V; "IOL = 2, 4, 8 or 12mA depending on setting" | 1337 |
+| Pull-up resistance RPU | 32 kΩ | - | 86 kΩ | IOVDD = 3.3 V | 1338 |
+| Pull-down resistance RPD | 36 kΩ | - | 113 kΩ | IOVDD = 3.3 V | 1338 |
+| IIOVDD_MAX | - | - | 100 mA | "Sum of all current being sourced by GPIO pins" | 1338 |
+| IIOVSS_MAX | - | - | 100 mA | "Sum of all current being sunk into GPIO pins" | 1338 |
+| IOVDD operating | 1.62 V | 1.8 / 3.3 V | 3.63 V | | 1341 |
+| ADC input voltage range VPIN_ADC | 0 | - | ADC_AVDD | text: "The maximum ADC input voltage is determined by the digital IO supply voltage (IOVDD), not the ADC supply voltage (ADC_AVDD)"; "Voltages greater than IOVDD will result in leakage currents through the ESD protection diodes." | 966-967, 1339 |
+| ADC input impedance RIN_ADC | 100 kΩ | - | - | | 1339 |
+| RUN pin | | about 50 kΩ pull-up to IOVDD | | "Global asynchronous reset pin, which has an internal (on-chip) pull-up resistor to IOVDD of about 50 kΩ. Reset when driven low, run when driven high. If no external reset is required, this pin can left floating, or be tied directly to IOVDD." No RUN threshold or minimum low time is listed separately (it is a "Digital In (FT)" pin) | 18, 1335 |
+
+- How to read VOH/VOL (RP p.1340): "These are not hard limits, nor do they mean that they will always source (or
+  sink) the selected amount of milliamps." and "The Output High Voltage (VOH) is defined as the lowest voltage the
+  output pin can be when driven to a logic 1 with a particular selected drive strength; e.g., 4 mA sourced by the
+  pin whilst in 4mA drive strength mode."
+- Figure 154 (RP p.1341), "Typical Current vs Voltage curves of a GPIO output", "a typical part at room
+  temperature", starting at 3.3 V; values read from the embedded image by pixel position (graph, about ±0.02 V):
+
+| Load current | 2 mA setting, high / low | 4 mA setting, high / low | 8 mA setting, high / low | 12 mA setting, high / low |
+|---|---|---|---|---|
+| 2 mA | 3.17 V / 0.09 V | 3.21 / 0.06 | 3.24 / 0.04 | 3.25 / 0.03 |
+| 4 mA | 3.04 / 0.18 | 3.12 / 0.12 | 3.19 / 0.07 | 3.21 / 0.06 |
+| 8 mA | 2.76 / 0.36 | 2.94 / 0.24 | 3.09 / 0.15 | 3.12 / 0.13 |
+| 12 mA | 2.42 / 0.56 | 2.74 / 0.37 | 2.97 / 0.22 | 3.03 / 0.19 |
+| 16 mA | 1.98 / 0.78 | 2.52 / 0.50 | 2.86 / 0.30 | 2.93 / 0.25 |
+| 20 mA | 1.14 / 1.04 | 2.27 / 0.64 | 2.73 / 0.38 | 2.83 / 0.32 |
+| 24 mA | curve ends at 20 mA | 1.95 / 0.80 | 2.59 / 0.46 | 2.72 / 0.38 |
+
+  In the same figure the dotted "Minimum VOH limit" is drawn at 2.62 V (matches the table) but the dotted
+  "Maximum VOL limit" is drawn at about **0.27 V**, while Table 1683 gives VOL max **0.5 V** at IOVDD = 3.3 V
+  (0.3 V at 1.8 V, 0.4 V at 2.5 V). The data sheet does not explain the difference.
+
+### 6.3 PADS_BANK0 GPIOx register and what the bits do (RP p.706-707, 544-546, 554-555)
+
+Register "PADS_BANK0: GPIO0", offset 0x004 (Table 885). The tables for GPIO1 to GPIO29 print the same reset values
+(checked GPIO25 to GPIO29). **Reset value 0x116** (computed from the fields below: ISO 1, DRIVE 1, PDE 1,
+SCHMITT 1).
+
+| Bits | Field text (verbatim) | Reset |
+|---|---|---|
+| 31:9 | "Reserved" | - |
+| 8 | "ISO: Pad isolation control. Remove this once the pad is configured by software." | 0x1 |
+| 7 | "OD: Output disable. Has priority over output enable from peripherals" | 0x0 |
+| 6 | "IE: Input enable" | 0x0 |
+| 5:4 | "DRIVE: Drive strength." 0 = 2mA, 1 = 4mA, 2 = 8mA, 3 = 12mA | 0x1 (4 mA) |
+| 3 | "PUE: Pull up enable" | 0x0 |
+| 2 | "PDE: Pull down enable" | 0x1 |
+| 1 | "SCHMITT: Enable schmitt trigger" | 0x1 |
+| 0 | "SLEWFAST: Slew rate control. 1 = Fast, 0 = Slow" | 0x0 |
+
+- **OD overrides a peripheral's output enable.** Besides the field text above, RP p.545: "You can use this register
+  to disable the pad's output driver by overriding the Output Enable signal from the function controlling the
+  pad."
+- IO mux reset (IO_BANK0 GPIO0_CTRL, RP p.554-555): FUNCSEL reset 0x1f ("31 == NULL"); OEOVER reset 0x0 ("NORMAL
+  drive output enable from peripheral signal selected by funcsel"; 2 = "DISABLE disable output", 3 = "ENABLE
+  enable output"); OUTOVER reset 0x0.
+- Pull resistors (RP p.544-545): "A pull-up or pull-down can be enabled, to set the output signal level when the
+  output driver is disabled." Setting both PDE and PUE enables "bus keeper mode".
+- Input buffer (RP p.544): "The input buffer can be disabled, to reduce current consumption when the pad is
+  unused, unconnected or connected to an analogue signal."
+- ISO (RP p.545-546): when ISO is set "the control signals currently presented to that pad are latched until the
+  isolation is disabled. This includes the output enable state, output high/low level, and pull-up/pull-down
+  resistor enable. The input signal from the pad back into the switched core domain is not isolated."
+  "Non-SDK applications ported from RP2040 must clear the ISO bit before using a GPIO ... The SDK automatically
+  clears the ISO bit when gpio_set_function() is called."
+- Reset of the latches (RP p.546): reset by "Power-on reset", "Brownout reset", "RUN pin being asserted low",
+  "SW-DP CDBGRSTREQ", "RP-AP rescue reset". "The latches reset to the reset value of the signal being isolated.
+  ... Resetting the isolation latch forces the pad to assume its reset state even if it is currently isolated."
+- ADC pins used as ADC inputs (RP p.966): "always disable the pin's digital functions by setting IE low and OD
+  high in the pin's pad control register."
+
+### 6.4 Erratum RP2350-E9 (RP Appendix D.5.1, p.1359-1361) and steppings (Appendix C, p.1350-1351)
+
+- "Summary: Increased leakage current on Bank 0 GPIO when pad input is enabled". "Affects: RP2350 A2".
+  "Fixed by: RP2350 A3, Documentation".
+- What goes wrong (verbatim extracts):
+  - "For GPIO pads 0 through 47: Increased leakage current when Bank 0 GPIO pads are configured as inputs and the
+    pad is somewhere between VIL and VIH (the undefined logic region)."
+  - "During this condition the pad can source current (the exact amount is dependent on the chip itself and the
+    exact pad voltage, but typically around 120μA). This leakage will hold the pad at around 2.2 V as that is the
+    effective source voltage of the leakage, and can only be overcome with a suitably low impedance driver / pull."
+  - "The pad pull-down (if enabled) is significantly weaker than the leakage current in this state and therefore
+    isn't strong enough to pull the pad voltage low."
+  - "Driving / pulling the pad input low with a low impedance source of 8.2 kΩ or less will overcome the erroneous
+    leakage and drive the voltage below the level where the leakage current occurs, so in this case if the pad is
+    driven / pulled low it will stay low."
+  - "The erroneous leakage only occurs (and continues to occur) when the pad input enable is enabled; disabling
+    the input enable will reset (remove) the leakage."
+  - "The pad pull-up still works."
+  - Conditions listed: "1. The voltage on the pad is in the undefined logic region. 2. Input buffer is enabled in
+    GPIO0.IE 3. Output buffer is disabled (e.g. selecting the NULL GPIO function) 4. Isolation is clear in
+    GPIO0.ISO, or the previous were true at the point isolation was set".
+  - "This doesn't affect the pull-down behaviour of the pads immediately following a PoR or RUN reset because the
+    input enable field is initially clear. The pull-down resistor functions normally in this state."
+  - "This issue does also affect the SWD pads ... However, both SWD pads are pull-up by default, so there is no
+    ill effect." QSPI and USB pins are stated as unaffected.
+- Workaround (verbatim extracts): "If pad pull-down behaviour is required, clear the pad input enable in GPIO0.IE
+  ... To read the state of a pad pulled-down GPIO from software, enable the input buffer by setting GPIO0.IE
+  immediately before reading, and then re-disable immediately afterwards." "Alternatively an external pull-down
+  of 8.2 kΩ or less can be used." "PIO programs can't toggle pad controls and therefore external pulls may be
+  required, depending on your application."
+- Figure 157, "GPIO Pad leakage for IOVDD=3.3 V", "a typical chip" (graph, read from the image; negative =
+  current out of the pad):
+
+| Vpin | Schmitt trigger enabled | Input enabled, no Schmitt | Input disabled |
+|---|---|---|---|
+| ≤ 1.2 V | 0 | 0 | 0 |
+| 1.3 V | about −115 µA | 0 | 0 |
+| 1.4 V | −114 µA | about −42 µA | 0 |
+| 1.5 V | −112 µA | −99 µA | 0 |
+| 1.8 V | −100 µA | −96 µA | 0 |
+| 2.0 V | −85 µA | −85 µA | 0 |
+| 2.2 V | −22 µA | −22 µA | 0 |
+| 2.4 V | about −0.5 µA | same | 0 |
+| ≥ 2.5 V | 0 | 0 | 0 |
+
+  The figure's "Received Logic Value" trace goes from 0 to 1 between 1.2 and 1.3 V with the Schmitt trigger and
+  between 1.4 and 1.5 V without it. For IOVDD = 1.8 V (Figure 158) the text gives "the peak current is around
+  30μA".
+- Steppings (RP p.1350-1351): "A2 is the first generally available version of RP2350". A3 hardware changes
+  include "Fix Appendix D.5.1. RP2350-E9 ... The pad circuit is modified to eliminate the erroneous leakage path
+  through the input buffer." A4: "This stepping has no hardware changes." (bootrom changes only). A3 and A4 both
+  read CHIP_ID.REVISION 0x3; they differ in the "bootrom version byte at offset 0x00000013" (0x3 or 0x4). A2 reads
+  REVISION 0x2. "To determine the stepping of an unknown device, check the package markings ... Software running
+  on the device can also read the CHIP_ID.REVISION register field, or call the rp2350_chip_version() SDK
+  function."
+- **Do Pico 2 boards ship with a fixed stepping?** Official statements found:
+  - PCN 32 (PCN p.4-5), "Notification date 1st July 2025", products "Pico 2, Pico 2W, Pico2H, Pico 2WH": "Pico 2
+    products ... will transition to using the new RP2350A A4 silicon stepping." Note: "Some Pico 2 products will
+    be made with RP2350A A3 stepping during the transition to full production using A4." "Transition Date(s) July
+    2025. There will be a transition period where both old and new units are available in the distribution
+    channel." Electrical: "Errata 9 has been fixed, so any external circuitry used to work around this issue may
+    need to be reviewed." Identification: "The part number printed on the top of the device will have the suffix
+    A4".
+  - News post (short excerpts): "Eventually all Pico 2 products will use the A4 stepping."; "approximately 30,000
+    units of A3 inventory will be used to build Pico 2 and Pico 2 W products."; "We have already ceased
+    production of A2, moved all production to A4"; "external resistors are no longer required to pull inputs
+    low"; "keep IOVDD powered when 5V is applied to any GPIO pad, otherwise the pad will be damaged."
+  - Neither source says that every Pico 2 on sale today is A3 or A4; a given board has to be checked by its chip
+    marking or CHIP_ID. The Pico 2 data sheet (Release 5, July 2026) does not mention steppings.
+
+### 6.5 Reset, RUN and time before user code runs
+
+| Parameter | Min | Typ | Max | Conditions / text | Page (RP) |
+|---|---|---|---|---|---|
+| Power-on reset threshold DVDDTH.POR | 0.924 V | 0.957 V | 0.99 V | on DVDD (1.1 V core supply from the on-chip regulator) | 463 |
+| tPOR.ASSERT | - | 3 µs | 10 µs | "power-on reset assertion delay" | 463 |
+| Brownout tBOD.ACTIVE | - | 55 µs | 80 µs | "between por_n going high and detection becoming active" | 464, 466 |
+| Core regulator input VREG_VIN / VREG_AVDD | 2.7 V / 3.135 V | 3.3 V | 5.5 V / 3.63 V | "VREG_AVDD also powers the chip's power-on reset and brownout detection blocks" | 402, 1342 |
+| Time from power-up or RUN release to user code | n/s | n/s | n/s | **No figure is given.** Related statements below | - |
+
+- RUN (RP p.453): "The chip can be reset by taking the RUN pin low. This holds the chip in reset irrespective of the
+  state of the core power supply (DVDD), the power-on reset block, and brownout detection block. RUN can be used to
+  extend the initial power-on reset, or can be driven from an external source to start and stop the chip as
+  required. If RUN is not used, it should be tied high."
+- Boot clock (RP p.513, 1351): "During boot, the ROSC runs at a nominal 11 MHz and is guaranteed to be in the range
+  4.6 MHz to 19.6 MHz without randomisation"; on A3 and later the bootrom changes "increase the boot clk_sys
+  frequency by a factor of 4, to approximately 48 MHz" and "reduce boot time".
+- Optional double-tap delay (OTP BOOT_FLAGS1, RP p.1231): "DOUBLE_TAP: Enable entering BOOTSEL mode via double-tap
+  of the RUN/RSTn pin. Adds a significant delay to boot time"; "The minimum is 50 milliseconds, and each unit of
+  this field adds an additional 50 milliseconds" (up to 400 ms). OTP reset value is "undef"; whether it is
+  programmed on a Pico 2 is not stated.
+- Crystal start-up (RP p.508-509, Section 8.2.4): "The Pico SDK xosc_init function sets this value. The 1 ms
+  default is sufficient for the Hardware design with RP2350 which runs the XOSC at 12 MHz." This wait is in SDK
+  start-up code, after the bootrom has handed over.
+- Supply sequencing (RP p.402): "RP2350's power supplies may be powered up or down in any order" except VREG_VIN
+  and VREG_AVDD, "which should be powered up together".
+
+---
+
+## 7. Chipanalog CA-IS3740HW (C528653), CA-IS3741LW (C428891), CA-IS3722HS (C428879)
+
+- **Maker:** Shanghai Chipanalog Microelectronics Co., Ltd.
+- **Data sheets read (maker's site, English):**
+  - "CA-IS374x High-Speed Four-Channel Digital Isolators" (CA-IS3740, CA-IS3741, CA-IS3742), "Version 1.08",
+    revision date 2024/12/17, 27 pages.
+    https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS374xdatasheetVersion1.08en20241217.pdf
+  - "CA-IS372x High-Speed Dual-Channel Digital Isolators" (CA-IS3720, CA-IS3721, CA-IS3722), "Version 1.08",
+    revision date 2024/12/17, 25 pages.
+    https://e.chipanalog.com/Public/Uploads/uploadfile/files/20250123/CAIS372xdatasheetVersion1.08en20241217.pdf
+- The copies JLCPCB links from its part pages are older Chinese-language issues: CA-IS374x "Version 1.05,
+  2023/09/13" (the same file for C528653 and C428891) and a combined CA-IS371x/2x sheet marked "修订版 C"
+  (revision C). Per the revision histories (p.4 and p.3 of the English sheets), versions 1.05 to 1.08 changed
+  certification, package-outline and tape information only. Numbers below are from the English Version 1.08.
+- Ordering tables (374x p.2, 372x p.2): CA-IS3740HW = 4 inputs on side A, 0 on side B, default output **High**,
+  5.0 kVRMS, output enable "Yes", SOIC16-WB. CA-IS3741LW = 3 inputs on side A, 1 on side B, default output **Low**,
+  5.0 kVRMS, output enable "Yes", SOIC16-WB. CA-IS3722HS = 1 input each side, default output **High**, 3.75 kVRMS,
+  output enable "N/A", SOIC8-NB.
+
+### 7.1 Pinouts (374x p.5; 372x p.4)
+
+| Pin | CA-IS3740 (16-pin) | CA-IS3741 (16-pin) | | Pin | CA-IS3722 (SOIC8) |
+|---|---|---|---|---|---|
+| 1 | VDDA | VDDA | | 1 | VDDA |
+| 2 | GNDA | GNDA | | 2 | VO1 (side A output; its input VI1 is pin 7) |
+| 3 | VI1 | VI1 | | 3 | VI2 (side A input; its output VO2 is pin 6) |
+| 4 | VI2 | VI2 | | 4 | GNDA |
+| 5 | VI3 | VI3 | | 5 | GNDB |
+| 6 | VI4 | **VO4** (side A output) | | 6 | VO2 |
+| 7 | **NC** | **ENA** | | 7 | VI1 |
+| 8 | GNDA | GNDA | | 8 | VDDB |
+| 9 | GNDB | GNDB | | | |
+| 10 | **ENB** | **ENB** | | | |
+| 11 | VO4 | **VI4** (side B input) | | | |
+| 12 | VO3 | VO3 | | | |
+| 13 | VO2 | VO2 | | | |
+| 14 | VO1 | VO1 | | | |
+| 15 | GNDB | GNDB | | | |
+| 16 | VDDB | VDDB | | | |
+
+- NC (CA-IS3740 pin 7): "Not internally connected. It can be left floating, tied to VDDA or tied to GNDA."
+- ENA / ENB: "Output enable B. Output pin on side B is enabled when ENB is high or floating; Output pin on side B
+  is open and in high-impedance state when ENB is low." (same wording for ENA and side A). Note 2: "With internal
+  pull-up resistors, these pins can be connected to logic high or left floating to enable the outputs. If ENA,
+  ENB are unused, it is recommended to connect these pins to a logic level, especially in the noisy environment."
+  The pull-up value is not given.
+- CA-IS3741 enable table (Table 9-2, p.19): ENA controls "A-side output VO4"; ENB controls "B-side outputs VO1,
+  VO2, VO3". CA-IS3740: ENB controls VO1 to VO4; there is no ENA.
+- CA-IS3722 in SOIC8 has no enable pin and no NC pin. (The 16-pin W package of the 372x has NC pins 2, 6, 8, 10,
+  11, 15; that is not the "S" package.)
+
+### 7.2 Default output: what H and L mean, and when the default applies
+
+- 374x p.1: "When the input is either not powered or is open-circuit, the default output is low for devices with
+  suffix L and high for devices with suffix H". The 372x p.1 has the same sentence.
+- Operation mode table (374x Table 9-1, p.19; 372x Table 9-1, p.18). PU = "Powered up (VDD ≥ VDD(UVLO+))",
+  PD = "Powered down (VDD ≤ VDD(UVLO-))":
+
+| VDDI (input side) | VDDO (output side) | Input | Enable (374x only) | Output | Text |
+|---|---|---|---|---|---|
+| PU | PU | H | H or open | H | "Normal operation mode" |
+| PU | PU | L | H or open | L | |
+| PU | PU | **Open** | H or open | **Default** | "When input VIx is open, the corresponding channel output goes to its default logic state." |
+| X | PU | X | L | Z | "A low level of Enable pin causes the output to be high impedance." |
+| **PD** | PU | X | H or open | **Default** | "When VDDI is unpowered, a channel output assumes the logic state based on its default option." |
+| X | **PD** | X | X | **Undetermined** | "If the output side VDDO is unpowered, a channel output is undetermined." |
+
+- Notes under the table: "A strongly driven input signal can weakly power the floating VDD through an internal
+  protection diode and cause undetermined output." and (as printed, the inequality signs look reversed) "The
+  outputs are in undetermined state when VDD(UVLO+) < VDDI, VDDO < VDD(UVLO-)."
+- **Internal pull-up or pull-down on the data inputs:** no resistor or current value is given. The only evidence
+  is the "Open" row above and the input leakage limits (IIH max 20 µA, IIL min −20 µA).
+- **Output when its own side's supply is below UVLO:** "Undetermined" (table row above). The data sheets do not
+  say high-impedance, low or high.
+
+### 7.3 Limits (identical in the two family sheets unless a row says otherwise)
+
+| Parameter | Min | Typ | Max | Conditions | Page (374x / 372x) |
+|---|---|---|---|---|---|
+| Absolute maximum VDDA, VDDB | −0.5 V | - | 7.0 V | peak, to local ground | 6 / 6 |
+| Absolute maximum voltage at VIx, VOx, ENx | −0.5 V | - | VDD_ + 0.5 V | "Maximum voltage must not be exceed 7 V." | 6 / 6 |
+| Absolute maximum output current IO | −20 mA | - | 20 mA | | 6 / 6 |
+| TJ / TSTG | - / −65 °C | - | 150 °C / 150 °C | | 6 / 6 |
+| ESD | - | - | ±6000 V HBM, ±2000 V CDM | all pins | 6 / 6 |
+| Supply voltage VDDA, VDDB | 2.375 V | 3.3 / 5.0 V | 5.5 V | recommended | 6 / 6 |
+| VDD(UVLO+), rising | 1.95 V | 2.24 V | 2.375 V | each side | 6 / 6 |
+| VDD(UVLO−), falling | 1.88 V | 2.10 V | 2.325 V | | 6 / 6 |
+| UVLO hysteresis | 70 mV | 140 mV | 250 mV | | 6 / 6 |
+| IOH (recommended) | −4 mA / −2 mA / −1 mA | - | - | VDDO = 5 V / 3.3 V / 2.5 V | 6 / 6 |
+| IOL (recommended) | - | - | 4 mA / 2 mA / 1 mA | VDDO = 5 V / 3.3 V / 2.5 V | 6 / 6 |
+| VIH, "Logic input High" VIT+(IN) | 2.0 V | - | - | **same 2.0 V at VDD = 5 V and 3.3 V** | 6, 10 / 6, 10 |
+| VIL, "Logic input Low" VIT−(IN) | - | - | 0.8 V | | 6, 10 / 6, 10 |
+| Input hysteresis | n/s | n/s | n/s | revision history: Version 1.02 "removed VI(HYS)"; the features still list Schmitt trigger inputs | 4 / 3 |
+| IIH | - | - | 20 µA | "VIH = VDDA at INx or ENx" | 10 / 10 |
+| IIL | −20 µA | - | - | "VIL = 0 V at INx" (ENx not listed for IIL) | 10 / 10 |
+| VOH | VDDO − 0.4 V | 4.8 V | - | VDD = 5 V, IOH = −4 mA | 10 / 10 |
+| VOH | VDDO − 0.4 V | 3.1 V | - | VDD = 3.3 V, IOH = −2 mA | 10 / 10 |
+| VOL | - | 0.2 V | 0.4 V | IOL = 4 mA (5 V) or 2 mA (3.3 V) | 10 / 10 |
+| Output impedance ZO | - | 50 Ω | - | "50 Ω ± 40%" | 10 / 10 |
+| CMTI | 100 kV/µs | 150 kV/µs | - | "VI = VDDI or 0 V, VCM = 1200 V" | 10 / 10 |
+| Input capacitance | - | 2 pF | - | | 10 / 10 |
+| Data rate | 0 | - | 150 Mbps | | 6 / 6 |
+| Minimum pulse width PWmin | - | - | 5 ns | (printed in the MAX column) | 14 / 14 |
+| tPLH, tPHL | 5 ns | 12 ns | **16 ns (374x); 15 ns (372x)** | VDD = 5 V or 3.3 V, CL = 15 pF | 14 / 14 |
+| Pulse width distortion | - | 0.2 ns | 4.5 ns | | 14 / 14 |
+| Channel-to-channel skew tsk(o) | - | 0.4 ns | 2.5 ns | "Same-direction channels" | 14 / 14 |
+| Part-to-part skew tsk(pp) | - | 2.0 ns | 4.5 ns | same supply, temperature, load | 14 / 14 |
+| tr, tf | - | 2.5 ns | 4 ns | CL = 15 pF | 14 / 14 |
+| tPHZ / tPLZ (374x) | - | 8 / 8 ns | 13 / 17 ns | 5 V and 3.3 V; 1 kΩ load, Fig. 8-2 | 14 / - |
+| tPZH (374x) | - | 10 ns (L parts); 15 ns (H parts) | 20 ns (L); 30 ns (H) | | 14 / - |
+| tPZL (374x) | - | 10 ns (L); 15 ns (H) | 25 ns (L); 30 ns (H) | | 14 / - |
+| tDO, "Default Output Delay Time from Input Power Loss" | - | 8 | 12 | **unit printed "µs" in the 374x sheet and "ns" in the 372x sheet**; Fig. 8-3 / 8-2 with "Power Supply Ramp Rate = 10 mV/ns" and a 2.15 V level marked on VDDI | 14, 17 / 14, 15 |
+| tSU, start-up time | - | 15 µs | 40 µs | no test figure referenced | 14 / 14 |
+| Bypass | | | | "bypass VDDA and VDDB pins with 0.1μF to 1μF low-ESR ceramic capacitors" | 20 / 19 |
+
+### 7.4 Supply current (mA, typ / max; "All Channels Switching", 50 % duty square wave, CL = 15 pF)
+
+| Device and condition | IDDA at 5 V | IDDB at 5 V | IDDA at 3.3 V | IDDB at 3.3 V | Page |
+|---|---|---|---|---|---|
+| CA-IS3740, DC, inputs in the default state (VIN = VDDA for the H part), ENB high | 1.3 / 2.1 | 2.7 / 3.9 | 1.4 / 2.0 | 2.6 / 3.7 | 374x 11-12 |
+| CA-IS3740, DC, inputs opposite to default (**VIN = 0 V for the H part**), ENB high | **6.4 / 9.5** | 2.7 / 4.0 | **6.2 / 9.3** | 2.6 / 3.8 | 374x 11-12 |
+| CA-IS3740, 1 Mbps (500 kHz) | 3.9 / 5.8 | 4.4 / 6.1 | 3.8 / 5.7 | 3.7 / 5.1 | 374x 11-12 |
+| CA-IS3740, 10 Mbps (5 MHz) | 3.9 / 5.8 | 18.7 / 24.8 | 3.8 / 5.7 | 13.2 / 17.5 | 374x 11-12 |
+| CA-IS3741, DC, inputs in the default state (VIN = 0 V for the L part), enables high | 1.6 / 2.5 | 2.5 / 3.9 | 1.5 / 2.4 | 2.4 / 3.7 | 374x 11-12 |
+| CA-IS3741, DC, inputs opposite to default (VIN = VDDI for the L part) | 4.2 / 6.9 | 3.5 / 5.4 | 4.1 / 6.8 | 3.3 / 5.2 | 374x 11-12 |
+| CA-IS3741, 1 Mbps (500 kHz) | 3.3 / 5.2 | 4.1 / 6.2 | 3.0 / 4.9 | 3.6 / 5.4 | 374x 11-12 |
+| CA-IS3741, 10 Mbps (5 MHz) | 6.9 / 9.9 | 14.0 / 19.5 | 5.5 / 8.0 | 10.0 / 13.9 | 374x 11-12 |
+| CA-IS3722, DC, inputs in the default state (VIN = VDDI for the H part) | 1.6 / 3.2 | 1.6 / 3.2 | 1.2 / 1.9 | 1.2 / 1.9 | 372x 11-12 |
+| CA-IS3722, DC, inputs opposite to default (VIN = 0 V for the H part) | 2.9 / 5.8 | 2.9 / 5.8 | 2.3 / 3.3 | 2.3 / 3.3 | 372x 11-12 |
+| CA-IS3722, 1 Mbps (500 kHz) | 2.1 / 3.2 | 2.1 / 3.2 | 1.9 / 2.9 | 1.9 / 2.9 | 372x 11-12 |
+| CA-IS3722, 10 Mbps (5 MHz) | 5.6 / 7.8 | 5.6 / 7.8 | 4.2 / 5.9 | 4.2 / 5.9 | 372x 11-12 |
+
+No 2 Mbps row exists in either sheet. Supply-current tables assume both sides at the same voltage ("VDDA = VDDB").
+
+---
+
+## 8. TI DAC8551 (DAC8551IADGKR; LCSC C524800)
+
+- **Maker:** Texas Instruments
+- **URL:** https://www.ti.com/lit/ds/symlink/dac8551.pdf
+- **Revision:** SLAS429E, "APRIL 2005 – REVISED JUNE 2017", 31 pages (package addendum dated 10-Nov-2025).
+- **Grade:** the electrical table has two columns of limits, "DAC8551" and "DAC8551A". The data sheet does not say
+  in words which orderable is which; the addendum (p.26) lists DAC8551IADGKR and DAC8551IDGKR, both marked "D81".
+  The "A" rows are shown below next to the others.
+- **Pinout, DGK (VSSOP-8), p.3:** 1 VDD, 2 VREF, 3 VFB, 4 VOUT, 5 SYNC (active low), 6 SCLK, 7 DIN, 8 GND.
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Absolute maximum "Input voltage" to GND (the supply row) | −0.3 V | - | 6 V | | 4 |
+| Absolute maximum digital input voltage to GND | −0.3 V | - | VDD + 0.3 V | | 4 |
+| Absolute maximum output voltage to GND | −0.3 V | - | VDD + 0.3 V | no separate row for VREF | 4 |
+| Supply voltage VDD | 2.7 V | - | 5.5 V | | 4, 6 |
+| Reference input voltage VREF | 0 | - | VDD | | 4, 5 |
+| **VIH (DIN, SCLK, SYNC)** | **0.7 × VDD** (3.5 V at VDD = 5 V) | - | - | 3 V ≤ VDD ≤ 5.5 V | 6 |
+| VIH | 0.9 × VDD | - | - | 2.7 V ≤ VDD < 3 V | 6 |
+| **VIL** | - | - | **0.3 × VDD** (1.5 V at VDD = 5 V) | 3 V ≤ VDD ≤ 5.5 V | 6 |
+| VIL | - | - | 0.1 × VDD | 2.7 V ≤ VDD < 3 V | 6 |
+| Logic input current | - | ±1 µA (printed in the TYP column) | - | | 6 |
+| Logic pin capacitance | - | - | 3 pF | | 6 |
+| Relative accuracy | - | - | ±12 LSB (DAC8551); ±16 LSB (DAC8551A) | line through codes 485 and 64741 at VREF = 5 V | 5 |
+| Differential nonlinearity | - | - | ±1 LSB | 2.5 V ≤ VREF ≤ 5.5 V, 0 to 105 °C; or 4.2 V < VREF ≤ 5.5 V, −40 to 105 °C | 5 |
+| Differential nonlinearity | - | - | ±2 LSB | 2.5 V ≤ VREF ≤ 4.2 V, −40 to 0 °C | 5 |
+| Zero-code error | - | ±2 mV | ±12 mV | "Measured by line passing through codes 485 and 64741" | 5 |
+| Full-scale error | - | ±0.05 % FSR | ±0.5 % FSR | same | 5 |
+| Gain error | - | ±0.02 % FSR | ±0.15 % (DAC8551); ±0.2 % (DAC8551A) | same | 5 |
+| Zero-code error drift | - | ±5 µV/°C | - | | 5 |
+| Gain temperature coefficient | - | ±1 ppm of FSR/°C | - | | 5 |
+| PSRR | - | 0.75 mV/V | - | RL = 2 kΩ, CL = 200 pF | 5 |
+| Output voltage range | 0 | - | VREF | | 5 |
+| Output settling time | - | 8 µs | 10 µs | "To ±0.003% FSR, 0200h to FD00h, RL = 2 kΩ, 0 pF < CL < 200 pF" | 5 |
+| Output settling time | - | 12 µs | - | "RL = 2 kΩ, CL = 50 pF" as printed | 5 |
+| Slew rate | - | 1.8 V/µs | - | | 5 |
+| Capacitive load stability | - | 470 pF (RL = ∞); 1000 pF (RL = 2 kΩ) | - | | 5 |
+| Code change glitch impulse | - | 0.1 nV-s | - | "1 LSB change around major carry" | 5 |
+| Digital feedthrough | - | 0.1 nV-s | - | "50 kΩ series resistance on digital lines" | 5 |
+| DC output impedance | - | 1 Ω | - | at mid-code | 5 |
+| Short-circuit current | - | 50 mA (VDD = 5 V); 20 mA (VDD = 3 V) | - | | 5 |
+| Power-up time from power-down mode | - | 2.5 µs (5 V); 5 µs (3 V) | - | | 5 |
+| Reference current | - | 40 µA | 75 µA | VREF = VDD = 5 V | 5 |
+| Reference current | - | 30 µA | 45 µA | VREF = VDD = 3.6 V | 5 |
+| Reference input impedance | - | 125 kΩ | - | Fig. 46 draws VREF feeding the string through 62 kΩ and a 50 kΩ + 50 kΩ feedback pair | 5, 16 |
+| Supply current IDD | - | 160 µA | 250 µA | VDD = 3.6 to 5.5 V, code 32768, no load, excludes reference current | 6 |
+| SCLK cycle time t1 | 33 ns (VDD 3.6 to 5.5 V); 50 ns (2.7 to 3.6 V) | - | - | "Maximum SCLK frequency is 30 MHz at VDD = 3.6 V to 5.5 V and 20 MHz at VDD = 2.7 V to 3.6 V." | 7 |
+| SCLK high t2 / low t3 | 13 ns / 13 ns (22.5 ns low at 2.7 to 3.6 V) | - | - | | 7 |
+| SYNC to SCLK rising edge setup t4 | 0 ns | - | - | | 7 |
+| Data setup t5 / hold t6 | 5 ns / 4.5 ns | - | - | relative to the SCLK falling edge | 7 |
+| 24th SCLK falling edge to SYNC rising edge t7 | 0 ns | - | - | | 7 |
+| Minimum SYNC high time t8 | 33 ns (3.6 to 5.5 V); 50 ns (2.7 to 3.6 V) | - | - | | 7 |
+| 24th SCLK falling edge to SYNC falling edge t9 | 100 ns | - | - | VDD = 2.7 to 5.5 V | 7 |
+
+- **Clock edge (p.3, 18):** "Data is clocked into the 24-bit input shift register on each falling edge of the
+  serial clock input." "On the 24th falling edge of the serial clock, the last data bit is clocked in and the
+  programmed function is executed".
+- **Frame (p.19):** 24 bits: "The first six bits are unused bits. The next two bits (PD1 and PD0) are control
+  bits ... The next 16 bits are the data bits." PD1 PD0 = 00 normal; 01 "Output typically 1 kΩ to GND"; 10
+  "Output typically 100 kΩ to GND"; 11 "High-Z" (p.18).
+- **SYNC rising before 24 clocks (p.19):** "if SYNC is brought HIGH before the 24th falling edge, it acts as an
+  interrupt to the write sequence. The shift register is reset, and the write sequence is seen as invalid.
+  Neither an update of the DAC register contents nor a change in the operating mode occurs".
+- **Power-on reset (p.17):** "On power up, the DAC registers are filled with zeros and the output voltages are
+  0 V; they remain that way until a valid write sequence is made to the DAC." No supply threshold or ramp
+  condition is given for the reset.
+- **Output stage (p.17):** "giving an output range of 0 V to VDD. It is capable of driving a load of 2 kΩ in
+  parallel with 1000 pF to GND." Transfer function VO = DIN / 65536 × VREF (p.16).
+- **Output swing versus load, Fig. 7 (p.8), "VDD = 5.5V, VREF = VDD − 10mV" (graph, coarse):** loaded with FFFFh
+  the output holds about 5.5 V up to roughly 4 to 5 mA sourced, then falls to about 5.0 V at 8 mA and 4.6 V at
+  10 mA. Loaded with 0000h it stays within about 0.1 V of ground up to 10 mA sunk. (The axis label reads
+  "VOUT (mV)" with ticks 0 to 6; volts is meant.)
+- Revision history, p.2 (Revision C to D, February 2017): "Changed Input HIGH voltage 5 V MIN value From: 2.4
+  To:0.7 X VDD" and "Changed Input LOW voltage 5 V MAX value From: 0.8 To: 0.3 X VDD". The front page still lists
+  "Relative Accuracy: 8LSB" although the table maximum became ±12 / ±16 LSB in the same revision.
+
+---
+
+## 9. TI REF3025 (REF3025AIDBZR; LCSC C11334)
+
+- **Maker:** Texas Instruments
+- **URL:** https://www.ti.com/lit/ds/sbvs032/sbvs032.pdf (the `symlink/ref3025.pdf` address returned 404)
+- **Revision:** SBVS032K, "MARCH 2002 – REVISED DECEMBER 2025", 37 pages. The sheet covers two families: "REF30"
+  (REF3025AIDBZR is in this column of the Device Comparison table, p.2) and the newer "REF30E"
+  (REF3025EAIDBZR). **Only the REF30 column applies to the ordered part**; the two differ in several rows.
+- **Pinout, DBZ (SOT-23-3), p.3:** 1 IN, 2 OUT, 3 GND.
+
+| Parameter (REF30 / REF3025 unless noted) | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Absolute maximum supply, IN to GND | - | - | 7 V (REF30xx); 6 V (REF30xxE) | | 4 |
+| Absolute maximum output short-circuit current | - | - | 70 mA | "Short circuit to ground." | 4 |
+| Input voltage VIN, recommended | VOUT + 0.05 V | - | 5.5 V | REF30xx; "For IL > 0mA, see respective electrical table." | 4 |
+| Load current, recommended | - | - | 25 mA | REF30xx. No negative (sink) limit is given for REF30xx; the REF30xxE row is −10 to +10 mA | 4 |
+| Output voltage, REF3025 | 2.495 V | 2.5 V | 2.505 V | TA = 25 °C, VIN = 5 V, ILOAD = 0 mA | 8 |
+| Initial accuracy | - | - | 0.2 % | | 8 |
+| Output noise | - | 28 µVPP | - | row condition printed "ƒ = 10Hz to 1kHz" | 8 |
+| Output noise | - | 80 µVrms | - | 10 Hz to 10 kHz | 8 |
+| Line regulation | - | 120 µV/V | 325 µV/V | VREF + 50 mV ≤ VIN ≤ 5.5 V | 8 |
+| Temperature drift | - | 20 ppm/°C | 50 ppm/°C | 0 to 70 °C, box method | 9 |
+| Temperature drift | - | 28 / 30 ppm/°C | 60 / 65 ppm/°C | −30 to +85 °C / −40 to +85 °C | 9 |
+| Temperature drift | - | 35 ppm/°C | 75 ppm/°C | −40 to +125 °C | 9 |
+| Load regulation | - | 3 | 100 | unit printed "ppm"; 0 mA < ILOAD < 25 mA, VIN = VREF + 500 mV (sourcing only) | 9 |
+| Thermal hysteresis | - | 25 ppm | 100 ppm | | 9 |
+| Long-term stability | - | 24 ppm (0 to 1000 h); 15 ppm (1000 to 2000 h) | - | | 9 |
+| Dropout voltage VDO | - | 1 mV | 50 mV | table condition ILOAD = 0 mA | 9 |
+| Short-circuit current ISC | - | 45 mA | - | | 9 |
+| Turn-on settling time | - | 120 µs | - | "To 0.1% with CL = 1μF" | 9 |
+| Quiescent current | - | 42 µA | 50 µA (25 °C); 59 µA (−40 to +125 °C) | | 9 |
+| Stable output capacitor range | n/s | n/s | n/s | **No row for REF30.** The REF30E table has CL 0.1 µF min to 22 µF max with "ESR ... from 10mΩ to 500mΩ" and CIN min 0.1 µF | 7, 9 |
+
+- Capacitive load, p.23: "For normal operation, the REF30 does not require a capacitor on the output. If a
+  capacitive load is connected, take special care when using low equivalent series resistance (ESR) capacitors
+  and high capacitance. This precaution is especially true for low-output voltage devices; therefore, for the
+  REF3012 use a low-ESR capacitance of 10μF or less." Front page: "the REF30 does not require a load capacitor
+  to be stable."
+- Input bypass: p.23 "A supply bypass capacitor of 0.1μF is always recommended."; p.25 "Use a supply bypass
+  capacitor greater than 0.47µF." (the two statements differ).
+- Dropout wording: p.19 "the REF30 can be operated with a supply of only 1mV above the output voltage in an
+  unloaded condition"; p.25 "can be operated with a supply of only 50mV above the output voltage". Both point
+  to a "dropout voltage versus load" plot "on the front page", but the front-page plot in this revision is
+  "Output Voltage vs Temperature (REF3025E)".
+- Supply ramp, p.19: "Supply voltages below the specified levels can cause the REF30 to momentarily draw
+  currents greater than the typical quiescent current. Use a power supply with a fast rising edge and low
+  output impedance to easily prevent this issue."
+- Typical curves for REF30 exist for "Maximum Load Current vs Temperature" (Fig. 6-33) and "Output Voltage vs
+  Load Current" (Fig. 6-41), p.15-16; not read out here.
+
+---
+
+## 10. TI OPA197 (OPA197IDR; LCSC C79274)
+
+- **Maker:** Texas Instruments
+- **URL:** https://www.ti.com/lit/ds/symlink/opa197.pdf
+- **Revision:** SBOS737C, "JANUARY 2016 – REVISED MARCH 2018", 56 pages.
+- Two electrical tables: 6.7 "VS = ±4 V to ±18 V (VS = 8 V to 36 V)" and 6.8 "VS = ±2.25 V to ±4 V (VS = 4.5 V
+  to 8 V)". Both are "at TA = 25°C, VCM = VOUT = VS / 2, and RLOAD = 10 kΩ connected to VS / 2".
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Absolute maximum supply VS = (V+) − (V−) | - | - | 40 V single, ±20 V dual | | 5 |
+| Absolute maximum input, common-mode | (V−) − 0.5 V | - | (V+) + 0.5 V | | 5 |
+| Absolute maximum input, differential | - | - | (V+) − (V−) + 0.2 V | | 5 |
+| Absolute maximum input current | - | - | ±10 mA | | 5 |
+| Output short circuit | | | "Continuous" | "Short-circuit to ground, one amplifier per package." | 5 |
+| **Supply voltage, recommended** | **4.5 V (±2.25 V)** | - | 36 V (±18 V) | | 5 |
+| Operating temperature | −40 °C | - | 125 °C | | 5 |
+| Input offset voltage | - | ±25 µV | ±100 µV | VS = ±18 V | 7 |
+| Input offset voltage | - | ±10 µV | ±100 µV | VCM = (V+) − 1.5 V | 7 |
+| Input offset voltage, low supply | - | ±5 µV | ±100 µV | VS = ±2.25 V, VCM = (V+) − 3 V | 9 |
+| Input offset voltage in the transition region | | | | "(V+) – 3.5 V < VCM < (V+) – 1.5 V: See Common-Mode Voltage Range section" (no limit given) | 9 |
+| Offset drift | - | ±0.5 µV/°C | ±2.5 µV/°C | VCM = (V+) − 3 V, −40 to +125 °C | 7, 9 |
+| Offset drift | - | ±0.8 µV/°C | ±4.5 µV/°C | VCM = (V+) − 1.5 V | 7, 9 |
+| Input bias current | - | ±5 pA | ±20 pA (25 °C); ±5 nA (−40 to +125 °C) | | 7, 9 |
+| **Common-mode voltage range** | (V−) − 0.1 V | - | (V+) + 0.1 V | | 7, 9 |
+| CMRR | 120 dB | 140 dB | - | VS = ±18 V, (V−) − 0.1 V < VCM < (V+) − 3 V | 7 |
+| CMRR | 100 dB | 120 dB | - | VS = ±18 V, (V+) − 1.5 V < VCM < (V+) | 7 |
+| CMRR, low supply | 90 dB | 110 dB | - | VS = ±2.25 V, (V−) − 0.1 V < VCM < (V+) − 3 V | 9 |
+| CMRR in (V+) − 3 V < VCM < (V+) − 1.5 V | | | | "See Typical Characteristics" (no limit) | 7, 9 |
+| Open-loop gain | 120 dB | 143 dB | - | VS = ±18 V, (V−) + 0.3 V < VO < (V+) − 0.3 V, RLOAD = 10 kΩ | 7 |
+| Open-loop gain, low supply | 104 dB | 134 dB | - | VS = ±2.25 V, same output range, 10 kΩ | 9 |
+| GBW ("Unity gain bandwidth") | - | 10 MHz | - | | 8, 10 |
+| Slew rate | - | 20 V/µs | - | VS = ±18 V, G = 1, 10-V step | 8 |
+| Slew rate, low supply | - | 14 V/µs | - | G = 1, 1-V step | 10 |
+| Settling time to 0.01 % | - | 1.4 µs (10-V step); 0.9 µs (5-V step) | - | VS = ±18 V, G = 1 | 8 |
+| Overload recovery | - | 200 ns | - | VIN × G = VS | 8 |
+| **Output swing from the negative rail** | - | 5 mV | 25 mV | **No load** | 8, 10 |
+| same | - | 95 mV | 125 mV | **RLOAD = 10 kΩ** (to VS / 2) | 8, 10 |
+| same | - | 430 mV | 500 mV | RLOAD = 2 kΩ (to VS / 2) | 8, 10 |
+| Output swing from the positive rail | - | 5 / 95 / 430 mV | 25 / 125 / 500 mV | no load / 10 kΩ / 2 kΩ; identical in both supply tables | 8, 10 |
+| Short-circuit current | - | ±65 mA | - | VS = ±18 V; also ±65 mA at VS = ±2.25 V | 8, 10 |
+| Capacitive load drive | | | | table: "See Typical Characteristics"; text: "directly drives up to 1 nF of pure capacitive load" in unity gain | 8, 22 |
+| Open-loop output impedance | - | 375 Ω | - | f = 1 MHz, IO = 0 A | 8 |
+| Quiescent current per amplifier | - | 1 mA | 1.3 mA (25 °C); 1.5 mA (−40 to +125 °C) | IO = 0 A | 8, 10 |
+| Thermal protection | - | 140 °C | - | | 8, 10 |
+
+- The swing rows are 25 °C values (table header); no over-temperature swing limit is given. The load in the
+  swing rows returns to mid-supply, not to the negative rail.
+- Fig. 14 (p.14), "Output Voltage Swing from Negative Power Supply vs Output Current (Maximum Supply)", VS = ±18 V
+  (graph, coarse): at 25 °C about (V−) + 0.4 V at 10 mA, + 0.8 V at 20 mA, + 1.8 V at 40 mA.
+- Phase reversal (p.22): "The OPAx197 family has internal phase-reversal protection." "Input signals beyond the
+  rails do not cause phase reversal; instead, the output limits into the appropriate rail."
+- Thermal protection (p.22): "turning off the op amp output drive for temperatures above 140°C"; "the thermal
+  protection forces the output to a high-impedance state".
+- Capacitive load (p.23): "improve capacitive load drive by inserting a small (10-Ω to 20-Ω) resistor, RISO, in
+  series with the output". Table 3 pairs a load with RISO for 45° / 60° phase margin: 100 pF: 47.0 / 360.0 Ω;
+  1000 pF: 24.0 / 100.0 Ω; 0.01 µF: 20.0 / 51.0 Ω; 0.1 µF: 6.2 / 15.8 Ω; 1 µF: 2.0 / 4.7 Ω.
+- Input stage (p.24): "There is a small transition region, typically (V+) –3 V to (V+) – 1.5 V in which both
+  input pairs are on ... within this region PSRR, CMRR, offset voltage, offset drift, noise and THD performance
+  may be degraded".
+- **Below minimum supply (p.26):** "The OPAx197 has a single functional mode and is operational when the
+  power-supply voltage is greater than 4.5 V (±2.25 V)." Nothing is stated about the output state below 4.5 V
+  or during supply ramp.
+
+---
+
+## 11. Everlight EL357N(A)(TA)-VG (LCSC C359074)
+
+- **Maker:** Everlight Electronics (JLCPCB's public page for C359074 names Everlight and this part number).
+- **Part number in data sheet:** "EL357N(X)(Y)-VG" with "X = CTR Rank (A, B, C, D, E, F or none)", "Y = Tape and
+  reel option (TA, TB or none)", "V = VDE (option)", "G = Halogen free" (p.6). So this part is rank **A**
+  ("EL357NA" in the CTR table), TA reel (3500 units).
+- **URL:** https://www.everlighteurope.com/custom/files/datasheets/DPC-0000014.pdf (the link on the JLCPCB part page)
+- **Revision:** "EL357N-G Series", "Issue No: DPC-0000014 Rev. 10", footer "Release Date : 01.SEP. 2026" with the
+  overprint "Ver.:10 Release Date:09/17/2026", 14 pages.
+- Pins (p.1): 1 Anode, 2 Cathode, 3 Emitter, 4 Collector. Marking (p.8): "EL / 357N / RYWWV", "R denotes CTR Rank".
+
+### 11.1 Absolute maximum ratings ("Ta=25°C", p.2)
+
+| Parameter | Rating | Conditions (verbatim where quoted) | Page |
+|---|---|---|---|
+| **Forward current IF** | **50 mA** | | 2 |
+| Peak forward current IFP | 1 A | "(1us, pulse)" | 2 |
+| **Reverse voltage VR** | **6 V** | see the IR note under 11.2 | 2 |
+| Input power dissipation PD | 70 mW | "Derating factor (about Ta=100°C)" 2.9 "mW/C" | 2 |
+| Output power dissipation PC | 150 mW | "Derating factor (above Ta = 70°C)" 3.7 mW/°C | 2 |
+| Collector current IC | 50 mA | | 2 |
+| Collector-emitter voltage VCEO | 80 V | | 2 |
+| Emitter-collector voltage VECO | 7 V | | 2 |
+| Total power dissipation PTOT | 200 mW | | 2 |
+| Isolation voltage VISO | 3750 V rms | "AC for 1 minute, R.H.= 40 ~ 60% R.H."; pins 1-2 shorted, pins 3-4 shorted | 2 |
+| Operating temperature | −55 to +110 °C | | 2 |
+| Storage temperature | −55 to +125 °C | | 2 |
+| Soldering temperature | 260 °C | "For 10 seconds" | 2 |
+
+### 11.2 Electrical limits ("Ta=25°C unless specified otherwise", p.3)
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Forward voltage VF | - | 1.2 V | 1.4 V | IF = 20 mA | 3 |
+| Reverse current IR | - | - | 10 µA | VR = 4 V | 3 |
+| Input capacitance Cin | - | 30 pF | 250 pF | V = 0, f = 1 kHz | 3 |
+| Collector-emitter dark current ICEO | - | - | 100 nA | VCE = 20 V, IF = 0 mA | 3 |
+| BVCEO | 80 V | - | - | IC = 0.1 mA | 3 |
+| BVECO | 7 V | - | - | IE = 0.01 mA | 3 |
+| CTR, EL357N (no rank) | 50 % | - | 600 % | **IF = 5 mA, VCE = 5 V** | 3 |
+| **CTR, EL357NA (this part)** | **80 %** | - | **160 %** | **IF = 5 mA, VCE = 5 V** | 3 |
+| CTR, other ranks | NB 130, NC 200, ND 300, NE 100, NF 150 % | - | NB 260, NC 400, ND 600, NE 200, NF 300 % | IF = 5 mA, VCE = 5 V | 3 |
+| **VCE(sat)** | - | 0.1 V | 0.2 V | **IF = 20 mA, IC = 1 mA** | 3 |
+| Isolation resistance RIO | 5×10^10 Ω | - | - | VIO = 500 V dc, 40 to 60 % R.H. | 3 |
+| Floating capacitance CIO | - | 0.6 pF | 1.0 pF | VIO = 0, f = 1 MHz | 3 |
+| **Rise time tr** | - | - | 18 µs | **VCE = 2 V, IC = 2 mA, RL = 100 Ω** | 3 |
+| **Fall time tf** | - | - | 18 µs | same | 3 |
+
+- Reverse-voltage note (p.3): "Reverse Voltage(VR) Condition is applied to IR test only The device is not designed
+  for reverse operation".
+- p.3: "* Typical values at Ta = 25°C". p.5: "The graphs shown in this datasheet are representing typical data
+  only and do not show guaranteed values".
+- Not stated anywhere: a CTR limit at any other IF, VCE or temperature; a limit on ton, toff or storage time; a
+  CTR-versus-lifetime (aging) figure. The disclaimer says only "performance may vary over time" (p.14).
+- Switching test circuit, Fig. 13, p.6 (reading of figure): common emitter, RL from VCC to the collector, output
+  taken at the collector, emitter grounded, LED driven through RIN. The waveform marks tr and ton on the edge
+  where the output falls and tf and toff on the edge where it rises, between "10%" and "90%" levels.
+
+### 11.3 CTR versus forward current (Fig. 3, p.4, graph, vector data)
+
+Fig. 3 is titled "Normalized Collector Current vs Forward Current" but its y-axis is labeled "Normalized Current
+Transfer Ratio,CTR"; annotations "TA=25°C" and "Normalized to IF=5mA ,VCE=5V". The x-axis runs from **0.5 mA** to
+100 mA and the curves stop near 50 mA. Values are relative to CTR at IF = 5 mA, VCE = 5 V (reading error about 2 %).
+
+| IF | VCE = 10 V | VCE = 5 V | VCE = 0.4 V |
+|---|---|---|---|
+| 0.5 mA (left edge of the axis) | 0.28 | **0.27** | 0.245 |
+| 0.7 mA | 0.37 | 0.35 | 0.32 |
+| **1 mA** | 0.47 | **0.45** | 0.415 |
+| 2 mA | 0.70 | 0.68 | 0.63 |
+| 3 mA | 0.85 | 0.82 | 0.745 |
+| 4 mA | 0.96 | 0.92 | 0.76 |
+| **5 mA** | 1.04 | **1.00** | 0.73 |
+| 10 mA | 1.31 | 1.215 | 0.58 |
+| 20 mA | 1.54 | 1.27 | 0.43 |
+| 30 mA | 1.34 | 1.06 | 0.35 |
+| 50 mA (end of curves) | 0.905 | 0.74 | 0.26 |
+
+- Peaks: VCE = 10 V: 1.54 near 20 mA; VCE = 5 V: 1.32 near 16 mA; VCE = 0.4 V: 0.76 near 4 mA.
+- **0.3 mA is not on any CTR graph.** Fig. 3 starts at 0.5 mA, the Fig. 2 curves leave the bottom of the plot just
+  above 1 mA, and the lowest curve in Fig. 4 is IF = 0.5 mA. Between 0.5 and 1 mA the 5 V curve has a log-log
+  slope of about 0.74 (CTR roughly proportional to IF^0.74). Carrying that slope down to 0.3 mA would give about
+  0.19; that number is my extrapolation, not data-sheet data.
+- Cross-checks between figures: Fig. 2 ("Normalized Collector Current vs Forward Current", same normalization),
+  divided by IF / 5 mA, gives 0.68 / 0.82 / 1.00 / 1.23 / 1.27 at 2 / 3 / 5 / 10 / 20 mA for VCE = 5 V, and Fig. 4 at
+  25 °C gives 0.275 at 0.5 mA and 0.453 at 1 mA. All agree with the table within 3 %.
+- Fig. 2 normalized collector current (IC relative to IC at 5 mA, 5 V), VCE = 10 / 5 / 0.4 V: 2 mA: 0.28 / 0.27 /
+  0.25; 5 mA: 1.04 / 1.00 / 0.73; 10 mA: 2.60 / 2.45 / 1.16; 20 mA: 6.0 / 5.1 / 1.70; 50 mA: 8.9 / 7.2 / 2.6.
+
+### 11.4 Collector current (CTR) versus temperature (Fig. 4, p.4, graph, vector data)
+
+Fig. 4 "Normalized Collector Current vs Ambient Temperature", annotations "VCE=5V" and "Normalized to IF=5mA
+,TA=25°C"; curves for IF = 0.5, 1, 5, 10 and 25 mA from −55 to +110 °C. At 25 °C the curves read 0.0275 (0.5 mA),
+0.091 (1 mA), 1.00 (5 mA), 2.43 (10 mA) and 5.9 (25 mA). The table gives each curve **divided by its own 25 °C
+value**, which is the change of CTR with temperature at a fixed IF (reading error about 4 %).
+
+| TA | IF = 0.5 mA | IF = 1 mA | IF = 5 mA | IF = 10 mA | IF = 25 mA |
+|---|---|---|---|---|---|
+| −55 °C | 1.82 | 1.48 | 1.00 | 0.90 | 1.04 |
+| −40 °C | 1.76 | 1.43 | 1.03 | 0.97 | 1.06 |
+| −20 °C | 1.55 | 1.38 | 1.06 | 1.02 | 1.10 |
+| 0 °C | 1.31 | 1.21 | 1.06 | 1.03 | 1.06 |
+| 25 °C | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 50 °C | 0.745 | 0.79 | 0.87 | 0.90 | 0.90 |
+| 70 °C | 0.59 | 0.65 | 0.76 | 0.82 | 0.82 |
+| 85 °C | 0.50 | 0.55 | 0.69 | 0.74 | 0.76 |
+| 100 °C | 0.43 | 0.47 | 0.61 | 0.67 | 0.69 |
+| 110 °C | 0.39 | 0.42 | 0.57 | 0.63 | 0.67 |
+
+### 11.5 Other typical curves (p.4-5, graph)
+
+**Fig. 1, forward voltage** (vector data, about 1 % reading error):
+
+| IF | 110 °C | 25 °C | −55 °C |
+|---|---|---|---|
+| 0.1 mA | 0.78 V | 0.96 V | 1.105 V |
+| 0.3 mA | 0.855 V | 1.02 V | 1.15 V |
+| 0.5 mA | 0.89 V | 1.04 V | 1.17 V |
+| 1 mA | 0.93 V | 1.08 V | 1.20 V |
+| 2 mA | 0.98 V | 1.11 V | 1.22 V |
+| 5 mA | 1.04 V | 1.16 V | 1.26 V |
+| 10 mA | 1.09 V | 1.20 V | 1.30 V |
+| 20 mA | 1.155 V | 1.26 V | 1.35 V |
+| 50 mA | 1.28 V | 1.40 V | 1.48 V |
+
+(The 25 °C curve reads 1.26 V at 20 mA; the table on p.3 gives typ 1.2 V, max 1.4 V at 20 mA.)
+
+**Fig. 5 and Fig. 6, collector current versus VCE** ("TA=25°C"). The plotted sample gives IC = 11.1 mA at IF = 5 mA,
+VCE = 5 V, a CTR of about 220 %, which is above the rank A window. The low-current curves are drawn in coarse
+steps (0.1 to 0.25 mA).
+
+| IF | IC at VCE = 0.2 V | 0.4 V | 1.0 V | 5 V |
+|---|---|---|---|---|
+| 0.5 mA | 0.2 mA | 0.2 mA | 0.3 mA | not plotted |
+| 1 mA | 0.74 mA | 0.85 mA | 0.85 mA | 0.9 to 1.1 mA |
+| 2 mA | 2.0 mA | 2.65 mA | 2.65 mA | not plotted |
+| 5 mA | 5.0 mA | 8.0 mA | 10.4 mA | 11.1 mA |
+| 10 mA | 7.8 mA | 12.9 mA | 19.9 mA | 27.2 mA |
+| 20 mA | 10.0 mA | 18.3 mA | 27.1 mA | 43.6 mA |
+
+**Fig. 9, VCE(sat) versus temperature** at "IF=5mA IC=1mA" (a different drive from the table's IF = 20 mA): 0.055 V
+at −55 °C, 0.066 V at −20 °C, 0.076 V at 0 °C, 0.089 V at 25 °C, 0.099 V at 40 °C, 0.125 V at 80 °C, 0.146 V at
+110 °C.
+
+**Fig. 7, collector dark current versus temperature:**
+
+| TA | VCE = 48 V | VCE = 5 V |
+|---|---|---|
+| 25 °C | 2 nA | 0.5 nA |
+| 50 °C | 13 nA | 3.3 nA |
+| 70 °C | 83 nA | 26 nA |
+| 85 °C | 360 nA | 140 nA |
+| 100 °C | 1.5 µA | 0.7 µA |
+| 110 °C | 4.0 µA | 2.1 µA |
+
+**Fig. 8, "Switching Time vs Load Resistance"** ("TA=25°C", "IF=16mA", "VCC=5V"; y-axis "Switching Speed(us)"; RL
+from 1 to 100 kΩ). The curve labels are TON, Ts and TOFF; Fig. 13 defines ton and toff but not Ts.
+
+| RL | TON | Ts | TOFF |
+|---|---|---|---|
+| 1 kΩ | 1.3 µs | 18.5 µs | 27 µs |
+| 2 kΩ | 1.3 µs | 20 µs | 36 µs |
+| 3.3 kΩ | 1.3 µs | 20 µs | 45 µs |
+| 4.7 kΩ | 1.3 µs | 21 µs | 54 µs |
+| 10 kΩ | 1.2 µs | 24 µs | 88 µs |
+| 22 kΩ | 1.2 µs | 32 µs | 150 µs |
+| 47 kΩ | 1.2 µs | 43 µs | 255 µs |
+| 100 kΩ | 1.1 µs | 59 µs | 390 µs |
+
+No switching curve is given for any IF other than 16 mA.
+
+**Derating figures, and where they disagree with the ratings table:**
+
+- Fig. 10 and Fig. 11 carry the same title, "Input Current vs Ambient Temperature". Fig. 10: 50 mA flat to 25 °C,
+  then a straight line to 8 mA at 110 °C. Fig. 11: **60 mA** flat to 25 °C, then a straight line to 8 mA at 110 °C.
+  The ratings table gives IF 50 mA.
+- Fig. 12 "Collector Power Dissipation vs Ambient Temperature": 150 mW flat to 25 °C, then a straight line to
+  24 mW at 110 °C (83 mW at 70 °C). The ratings table says 150 mW with derating "above Ta = 70°C" at 3.7 mW/°C.
+
 <!-- END-OF-FILE-MARKER (more parts are appended above this line) -->

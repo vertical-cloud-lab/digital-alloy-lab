@@ -1,0 +1,590 @@
+{
+ "rails": {
+  "V5": {
+   "lo": 4.8390598019801985,
+   "nom": 4.992,
+   "hi": 5.144635151515152
+  },
+  "V12": {
+   "lo": 11.011636175276397,
+   "nom": 12.222924317776986,
+   "hi": 13.480091334162255
+  },
+  "V5H": {
+   "lo": 4.541097224325395,
+   "nom": 5.080304004204204,
+   "hi": 5.690918399999999
+  },
+  "I5L": {
+   "nom": 27.899999999999995,
+   "hi": 39.96000000000001
+  },
+  "I12": {
+   "nom": 38.09925187032418,
+   "hi": 54.2592518703242
+  },
+  "I3H": {
+   "nom": 86.56306306306305,
+   "hi": 136.4972972972973
+  },
+  "I5H": {
+   "nom": 96.76306306306306,
+   "hi": 152.6972972972973
+  }
+ },
+ "limits": [
+  {
+   "part": "F1",
+   "what": "continuous current at 19.2 V in, typical load",
+   "stress": 0.0939613578972574,
+   "limit": 0.75,
+   "unit": "A",
+   "use_pct": 12.5,
+   "ok": true,
+   "how": "buck output power / 0.85 / 19.2 V; limit = 75 % of 1 A (Littelfuse rerating at 25 C)",
+   "note": ""
+  },
+  {
+   "part": "F1",
+   "what": "continuous current at the buck's 11.6 V turn-off, both modules at full load",
+   "stress": 0.30983772819472616,
+   "limit": 0.6,
+   "unit": "A",
+   "use_pct": 51.6,
+   "ok": true,
+   "how": "worst load; limit = 60 % of 1 A (75 % x 80 % at 70 C)",
+   "note": ""
+  },
+  {
+   "part": "D1 SS210",
+   "what": "reverse voltage, J1 reversed at 28.8 V",
+   "stress": 28.8,
+   "limit": 100,
+   "unit": "V",
+   "use_pct": 28.8,
+   "ok": true,
+   "how": "blocks the reversed supply",
+   "note": ""
+  },
+  {
+   "part": "D2 SMBJ58A",
+   "what": "supply against stand-off",
+   "stress": 28.8,
+   "limit": 58,
+   "unit": "V",
+   "use_pct": 49.7,
+   "ok": true,
+   "how": "no conduction in normal use",
+   "note": ""
+  },
+  {
+   "part": "U1 LM5164",
+   "what": "input voltage with D2 clamping a surge",
+   "stress": 93.6,
+   "limit": 100,
+   "unit": "V",
+   "use_pct": 93.6,
+   "ok": true,
+   "how": "D2 clamp at 6.4 A (data sheet) against VIN absolute maximum",
+   "note": ""
+  },
+  {
+   "part": "U1 LM5164",
+   "what": "output current, typical",
+   "stress": 0.3071813623564184,
+   "limit": 1.0,
+   "unit": "A",
+   "use_pct": 30.7,
+   "ok": true,
+   "how": "sum of the 5 V loads",
+   "note": ""
+  },
+  {
+   "part": "U1 LM5164",
+   "what": "output current, both modules at full load",
+   "stress": 0.611,
+   "limit": 1.0,
+   "unit": "A",
+   "use_pct": 61.1,
+   "ok": true,
+   "how": "Pico 100 mA + 257 mA + 254 mA",
+   "note": ""
+  },
+  {
+   "part": "L1",
+   "what": "peak current in overload against saturation",
+   "stress": 1.75,
+   "limit": 1.65,
+   "unit": "A",
+   "use_pct": 106.1,
+   "ok": false,
+   "how": "LM5164 peak limit maximum against Isat (30 % drop); only in a fault, the limit still acts each cycle",
+   "note": "Only while the output is overloaded or shorted. The part loses 30 % of its inductance at 1.65 A, it does not fail, and the LM5164 limits every cycle. No change."
+  },
+  {
+   "part": "L1",
+   "what": "peak current, typical load",
+   "stress": 0.4571813623564184,
+   "limit": 1.65,
+   "unit": "A",
+   "use_pct": 27.7,
+   "ok": true,
+   "how": "load + half the 0.30 A ripple",
+   "note": ""
+  },
+  {
+   "part": "PS1 B0505S",
+   "what": "output current, head plugged in",
+   "stress": 96.76306306306306,
+   "limit": 200,
+   "unit": "mA",
+   "use_pct": 48.4,
+   "ok": true,
+   "how": "+3V3_H load + AMS1117 quiescent + R18",
+   "note": ""
+  },
+  {
+   "part": "PS1 B0505S",
+   "what": "minimum load, head unplugged and no frames",
+   "stress": 18.0,
+   "limit": 20,
+   "unit": "mA",
+   "use_pct": 111.1,
+   "ok": false,
+   "how": "R18 + AMS1117 quiescent + idle drivers, isolators, bias, LED; the module wants 10 % (20 mA)",
+   "note": "Below 10 % load the module's output rises above its +10 % band. Everything on +5V_H is the AMS1117 (15 V maximum input) and R18, so nothing is stressed. No change."
+  },
+  {
+   "part": "PS2 B0512S",
+   "what": "output current, armed and gating, typical",
+   "stress": 38.09925187032418,
+   "limit": 84,
+   "unit": "mA",
+   "use_pct": 45.4,
+   "ok": true,
+   "how": "+5V_L load + 78L05 + OPA197 + U27 + laser inputs",
+   "note": ""
+  },
+  {
+   "part": "PS2 B0512S",
+   "what": "output current, worst",
+   "stress": 54.2592518703242,
+   "limit": 84,
+   "unit": "mA",
+   "use_pct": 64.6,
+   "ok": true,
+   "how": "data sheet maxima",
+   "note": ""
+  },
+  {
+   "part": "U30 AMS1117",
+   "what": "input headroom at the lowest +5V_H",
+   "stress": 1.1420972243253953,
+   "limit": 1.3,
+   "unit": "V",
+   "use_pct": 113.8,
+   "ok": false,
+   "how": "lowest +5V_H minus the highest 3.3 V output, against the 1.3 V dropout at 0.8 A (less at 0.1 A)",
+   "note": "Only with every tolerance at its bad end and all four drivers at a current they cannot reach into 120 ohm. The result would be +3V3_H a few tens of mV low, and the drivers work down to 3.135 V. Bench: read TP30 with the head plugged in."
+  },
+  {
+   "part": "U30 AMS1117",
+   "what": "dissipation",
+   "stress": 0.17951008780837324,
+   "limit": 0.72,
+   "unit": "W",
+   "use_pct": 24.9,
+   "ok": true,
+   "how": "(Vin - 3.3) x load + Vin x 5 mA; limit for 125 C at 60 C board and 90 K/W",
+   "note": ""
+  },
+  {
+   "part": "SP3485 (U33-U36, U38)",
+   "what": "supply range, low",
+   "stress": 3.201,
+   "limit": 3.135,
+   "unit": "V",
+   "use_pct": 97.9,
+   "ok": true,
+   "how": "AMS1117 lowest output against VCC 3.3 V - 5 %",
+   "note": ""
+  },
+  {
+   "part": "SP3485 (U33-U36, U38)",
+   "what": "supply range, high",
+   "stress": 3.399,
+   "limit": 3.465,
+   "unit": "V",
+   "use_pct": 98.1,
+   "ok": true,
+   "how": "AMS1117 highest output against VCC 3.3 V + 5 %",
+   "note": ""
+  },
+  {
+   "part": "U22 78L05 (SOT-89)",
+   "what": "dissipation, armed and gating, typical",
+   "stress": 0.22596543710153183,
+   "limit": 0.4,
+   "unit": "W",
+   "use_pct": 56.5,
+   "ok": true,
+   "how": "(+12V_L - 5) x load + +12V_L x quiescent; limit = UMW absolute maximum",
+   "note": ""
+  },
+  {
+   "part": "U22 78L05 (SOT-89)",
+   "what": "dissipation, worst",
+   "stress": 0.4229949520510161,
+   "limit": 0.4,
+   "unit": "W",
+   "use_pct": 105.7,
+   "ok": false,
+   "how": "data sheet maxima and the highest +12V_L",
+   "note": "Finding N1: the part's own absolute maximum, before any derating for the box temperature. Bench: its case temperature in the closed box, armed and gating."
+  },
+  {
+   "part": "U22 78L05 (SOT-89)",
+   "what": "input headroom",
+   "stress": 5.761636175276397,
+   "limit": 1.7,
+   "unit": "V",
+   "use_pct": 29.5,
+   "ok": true,
+   "how": "lowest +12V_L minus the highest output against the dropout",
+   "note": ""
+  },
+  {
+   "part": "U26 OPA197",
+   "what": "supply for 10.02 V out into 10 k",
+   "stress": 11.011636175276397,
+   "limit": 10.195,
+   "unit": "V",
+   "use_pct": 92.6,
+   "ok": true,
+   "how": "full scale + R29 drop + swing limit at 10 k (125 mV maximum)",
+   "note": ""
+  },
+  {
+   "part": "U27 UCC27517",
+   "what": "supply",
+   "stress": 13.480091334162255,
+   "limit": 18,
+   "unit": "V",
+   "use_pct": 74.9,
+   "ok": true,
+   "how": "highest +12V_L against the recommended maximum (20 V absolute)",
+   "note": ""
+  },
+  {
+   "part": "D11 SMAJ15A",
+   "what": "gate high level against stand-off",
+   "stress": 13.480091334162255,
+   "limit": 15,
+   "unit": "V",
+   "use_pct": 89.9,
+   "ok": true,
+   "how": "highest +12V_L",
+   "note": ""
+  },
+  {
+   "part": "D10 SMAJ12A",
+   "what": "full scale against stand-off",
+   "stress": 10.06012012012012,
+   "limit": 12,
+   "unit": "V",
+   "use_pct": 83.8,
+   "ok": true,
+   "how": "REF3025 +0.2 %, resistors 0.1 %",
+   "note": ""
+  },
+  {
+   "part": "U24 DAC8551",
+   "what": "logic high from U23 at 5 V",
+   "stress": 4.35,
+   "limit": 3.675,
+   "unit": "V",
+   "use_pct": 84.5,
+   "ok": true,
+   "how": "isolator VOH (VDD - 0.4 V) against VIH = 0.7 x VDD",
+   "note": ""
+  },
+  {
+   "part": "U24 DAC8551, U25, U23, U20, U21",
+   "what": "+5V_L against 5.5 V",
+   "stress": 5.25,
+   "limit": 5.5,
+   "unit": "V",
+   "use_pct": 95.5,
+   "ok": true,
+   "how": "78L05 highest output",
+   "note": ""
+  },
+  {
+   "part": "U20, U21 6N137-L",
+   "what": "LED current, nominal",
+   "stress": 11.799999999999999,
+   "limit": 15,
+   "unit": "mA",
+   "use_pct": 78.7,
+   "ok": true,
+   "how": "(3.3 V - 0.15 V gate output drop - 1.38 V typical VF) / 150 ohm against the recommended maximum",
+   "note": ""
+  },
+  {
+   "part": "U20, U21 6N137-L",
+   "what": "LED current, worst",
+   "stress": 7.006666666666663,
+   "limit": 5,
+   "unit": "mA",
+   "use_pct": 71.4,
+   "ok": true,
+   "how": "low rail, LVC output drop at 12 mA, highest VF; against the 5 mA threshold maximum",
+   "note": ""
+  },
+  {
+   "part": "R12, R13",
+   "what": "dissipation",
+   "stress": 0.024576,
+   "limit": 0.1,
+   "unit": "W",
+   "use_pct": 24.6,
+   "ok": true,
+   "how": "0603",
+   "note": ""
+  },
+  {
+   "part": "R41-R43 (1206)",
+   "what": "dissipation at 19.2 V",
+   "stress": 0.04787234042553191,
+   "limit": 0.25,
+   "unit": "W",
+   "use_pct": 19.1,
+   "ok": true,
+   "how": "LED current 3.2 mA",
+   "note": ""
+  },
+  {
+   "part": "R41-R43 (1206)",
+   "what": "dissipation at 24.0 V",
+   "stress": 0.08341276595744682,
+   "limit": 0.25,
+   "unit": "W",
+   "use_pct": 33.4,
+   "ok": true,
+   "how": "LED current 4.2 mA",
+   "note": ""
+  },
+  {
+   "part": "R41-R43 (1206)",
+   "what": "dissipation at 28.8 V",
+   "stress": 0.12875744680851064,
+   "limit": 0.25,
+   "unit": "W",
+   "use_pct": 51.5,
+   "ok": true,
+   "how": "LED current 5.2 mA",
+   "note": ""
+  },
+  {
+   "part": "U41-U43 EL357N",
+   "what": "LED current at 19.2 V against what the pull-up needs",
+   "stress": 1.5957446808510638,
+   "limit": 0.45,
+   "unit": "mA",
+   "use_pct": 28.2,
+   "ok": true,
+   "how": "collector current available at a saturated transfer ratio of 50 % (estimate) against 0.33 mA + 0.12 mA pad leakage",
+   "note": ""
+  },
+  {
+   "part": "R44 (1206)",
+   "what": "dissipation with 5 V on IN4",
+   "stress": 0.030723404255319147,
+   "limit": 0.25,
+   "unit": "W",
+   "use_pct": 12.3,
+   "ok": true,
+   "how": "the intended use",
+   "note": ""
+  },
+  {
+   "part": "R44 (1206)",
+   "what": "dissipation with 24 V on IN4 (a wrong landing)",
+   "stress": 1.0963617021276595,
+   "limit": 0.25,
+   "unit": "W",
+   "use_pct": 438.5,
+   "ok": false,
+   "how": "X4:30 sits beside 24 V terminals",
+   "note": "Finding C6."
+  },
+  {
+   "part": "U44 EL357N",
+   "what": "LED current with 24 V on IN4",
+   "stress": 48.297872340425535,
+   "limit": 50,
+   "unit": "mA",
+   "use_pct": 96.6,
+   "ok": true,
+   "how": "absolute maximum",
+   "note": ""
+  },
+  {
+   "part": "R34 (0603)",
+   "what": "dissipation, gate high into a short",
+   "stress": 1.5129000000000001,
+   "limit": 0.1,
+   "unit": "W",
+   "use_pct": 1512.9,
+   "ok": false,
+   "how": "J3 pins 1-2 shorted",
+   "note": "Finding C5."
+  },
+  {
+   "part": "R34 (0603)",
+   "what": "dissipation, gate high into 6 mA",
+   "stress": 0.0036,
+   "limit": 0.1,
+   "unit": "W",
+   "use_pct": 3.6,
+   "ok": true,
+   "how": "the laser's guide value",
+   "note": ""
+  },
+  {
+   "part": "R29 (0603)",
+   "what": "dissipation, AOUT shorted at full scale",
+   "stress": 0.21082750000000003,
+   "limit": 0.1,
+   "unit": "W",
+   "use_pct": 210.8,
+   "ok": false,
+   "how": "OPA197 short-circuit current 65 mA",
+   "note": "Only while marking at full power into a shorted cable; twice the 0603's rating. Later: an 0805 or 1206 in a new board."
+  },
+  {
+   "part": "R37 (0805, 0 ohm)",
+   "what": "current with J1 reversed in the machine",
+   "stress": 15.0,
+   "limit": 2.0,
+   "unit": "A",
+   "use_pct": 750.0,
+   "ok": false,
+   "how": "supply-limited fault current against a jumper's rating (C1)",
+   "note": "Finding C1."
+  },
+  {
+   "part": "A1 Pico 2",
+   "what": "3V3 pin load",
+   "stress": 45.0,
+   "limit": 300,
+   "unit": "mA",
+   "use_pct": 15.0,
+   "ok": true,
+   "how": "LEDs, two opto LEDs, three isolators, logic: estimate",
+   "note": ""
+  }
+ ],
+ "timing": [
+  {
+   "name": "Frame watchdog window",
+   "ref": "U10, R10, C14",
+   "min": 26.897715180000002,
+   "nom": 31.906000000000002,
+   "max": 37.36735002,
+   "unit": "us",
+   "need": "frames every 10 us (PR 556): one missing frame is tolerated, two are not at the low end",
+   "how": "K 1.06 (Nexperia Fig. 16, 1 nF), +-10 % assumed; R 1 %; C0G 5 %"
+  },
+  {
+   "name": "Firmware heartbeat window",
+   "ref": "U12, R38, C52",
+   "min": 3.63839186853,
+   "nom": 4.99,
+   "max": 6.193673428800002,
+   "unit": "ms",
+   "need": "a rising edge every 2 ms (PR 556 tick): a tick late by more than (minimum - 2 ms) drops ARM",
+   "how": "K 1.00, +5 % maximum in the data sheet, -7 % assumed; X7R"
+  },
+  {
+   "name": "Host heartbeat window (P2)",
+   "ref": "U51, R60, C60",
+   "min": 168.72318445781696,
+   "nom": 246.51,
+   "max": 323.9876315332801,
+   "unit": "ms",
+   "need": "a falling edge every 50 ms or less (>= 20 Hz): two beats may be lost",
+   "how": "K 0.99 (1 uF), +-10 % assumed; 3 % for 0.25 uA pin leakage against 249 k"
+  },
+  {
+   "name": "T_max, JP2 open",
+   "ref": "U52, R61, C61",
+   "min": 69.85599488999999,
+   "nom": 98.99999999999999,
+   "max": 126.3257424,
+   "unit": "ms",
+   "need": "the firmware's per-bed gate limit must be below this board's measured value (PR 556 board_gate_max)",
+   "how": "as above"
+  },
+  {
+   "name": "T_max, JP2 fitted",
+   "ref": "U52, R61, C61 + C62",
+   "min": 300.38077802699996,
+   "nom": 425.7,
+   "max": 543.2006923200001,
+   "unit": "ms",
+   "need": "as above",
+   "how": "as above"
+  },
+  {
+   "name": "Dwell fault filter",
+   "ref": "R62, C63, U53",
+   "min": 0.4000000000000001,
+   "nom": 0.6500000000000001,
+   "max": 0.9540000000000002,
+   "unit": "us",
+   "need": "longer than the 5 to 16 ns race at each gate edge; shorter than anything a person sees",
+   "how": "RC time to U53's threshold (0.36 to 0.58 of the rail)"
+  },
+  {
+   "name": "Power-on clear",
+   "ref": "R11, C15",
+   "min": 0.45000000000000007,
+   "nom": 0.6500000000000001,
+   "max": 0.9803999999999999,
+   "unit": "ms",
+   "need": "longer than the Pico regulator's 0.65 ms ramp (1 ms maximum, Richtek) for the clear to act",
+   "how": "RC time to VT+ (1.20 to 1.90 V of 3.3 V)"
+  },
+  {
+   "name": "Gate turn-on delay, GATE_REQ to J3",
+   "ref": "U13, U57, U20, U27, R34",
+   "min": 60,
+   "nom": 110,
+   "max": 300,
+   "unit": "ns",
+   "need": "the laser's guide value: 20 us response",
+   "how": "logic 2 x 1 to 5 ns; opto 25 to 100 ns; driver 4 to 30 ns; 100 ohm x (1 nF TVS + cable)"
+  },
+  {
+   "name": "Frames stop to gate off",
+   "ref": "U10, U11, U13, U57, U20, U27",
+   "min": 26.897715180000002,
+   "nom": 31.906000000000002,
+   "max": 37.66735002,
+   "unit": "us",
+   "need": "bring-up step: 40 us or less",
+   "how": "the frame window plus the gate path"
+  },
+  {
+   "name": "0-10 V step, 10 to 90 %",
+   "ref": "U24, R26, C43, U26, C44",
+   "min": 2,
+   "nom": 3,
+   "max": 5,
+   "unit": "us",
+   "need": "the laser's guide value: 100 us",
+   "how": "DAC slew 1.8 V/us; two 1 us and 0.66 us poles"
+  }
+ ]
+}
