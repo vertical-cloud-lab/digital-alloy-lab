@@ -323,6 +323,8 @@ test is still to run (§5.3).
 | [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (37 tests) |
 | [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (49 KB of flash, about 458 KB of the 520 KB of RAM). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
+| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (107 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
+| [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (17 tests, simulated clock); not run on a Pico |
 
 How the Pico runs frames:
 - **Core 1 makes the frames.** It fills blocks of 16 frames (160 µs), up to four ahead. A DMA interrupt hands each
@@ -385,8 +387,90 @@ python -m pytest tests/test_xy2.py tests/test_xy2_firmware.py tests/test_xy2_pio
 - **The program fails FW-5.** With the default limits, LIST_END refuses `build_first_coupons_15mm` at 216 of its 500
   layers (`RUN_SLOW`): marks of about 20 µm, each lit for about 270 µs with the RTC-style delays. With sky-writing on,
   8 layers are still refused, each for a zero-length mark. The program needs fixing before first light on this path.
-  The RTC4 path would run it as it is.
+  The RTC4 path would run it as it is. As the supervisor hands the layers to the card (hatch turned toward the lens
+  axis), the whole-machine review counted 298 of 500, and 242 of the T3 program's 366. The supervisor now stops such
+  a program at the recipe check, before the purge (§5.4, S12).
+- **The T3 bed waits for a measurement.** Its 292.7 ms contours are refused until the board's own gate-on time limit
+  is measured with JP2 fitted and the limits block is written from it (§5.4, B1; PROTOCOL §6).
 - **The prior-work survey** is in [`prior-work.md`](prior-work.md).
+
+### 5.4 With the supervisor: what the whole-machine review changed
+
+The review of issue 551's board (`scan-controller/study-rev-a1/review/system/` on the branch
+`study/scan-controller-rev-a1`) ran this supervisor and the firmware's C core together, in simulation. Each row below
+has tests that failed before its fix: `tests/test_xy2_review.py`, `tests/test_host_beat.py` and
+`tests/test_xy2_pr510.py`, on the Python fake and on the C core.
+
+**None of this is a safety function.** The board's permits and these checks protect the laser, the optics and the
+build. People are protected by the interlock chain, which doesn't pass through the scan board or this code. Nothing
+here has run on hardware.
+
+| Finding | What happens now |
+|---|---|
+| S2: a dead or unplugged head read as healthy | FW-9 above: the status word's fixed bits and its two equal bytes are always required |
+| S3: the laser's mode was not confirmed | `arm()` checks the scan head first. After `configure()` it reads the laser's status and enables emission only if modulation, and analog control where the power is analog, read on. The same bits are checked at every status read while armed. `connect()` sends EMOFF, so a run started after a crash doesn't purge and heat with emission still enabled |
+| S4: nothing asked for the board's RESET | `arm()` names any input the latch is waiting for (the O₂ relay, the sample valve, the host beat), asks for the press ("press PERMIT RESET at the station (on the bench: SW2 on the scan controller board)") and waits up to 600 s for the PERMIT flag, all with the laser still off. A permit lost in the pause between layers is named with its cause and asked for again at the next layer |
+| S5: a fault left by the last run ended the next one | At `arm()` a latched fault is cleared if its cause is gone, and named before emission if it isn't. The controller is disarmed at the end of a run, before the vent shuts the sample valve, and in `safe_stop()`. Two builds in a row are tested |
+| S11: a layer the controller cut short was logged complete | After every list the supervisor reads the controller's report. A layer is complete only if the report says END with every planned frame and no fault of its own; otherwise the build stops with the controller's own name for the fault and its cause. The layer table has three more columns: `scan_end`, `scan_frames`, `scan_frames_planned`. A fault latched after a list's last frame belongs to the pause: it is logged, and the next layer's start deals with it |
+| S12: layers were refused after the purge | `check_recipe()` runs every layer through the controller's list rules, against the limits it reported, before anything is purged or heated. The fault gives the count, the first layer, the rule and the record |
+| S1: nothing made the host beat for IN4 | [`host-beat/`](host-beat/README.md): the beat runs only while the supervisor's loop checks in. If the loop hangs, the board's latch clears in under 3 s and the controller cuts the list. A beat on IN4 that the program isn't sending stops the run at the start |
+| B1: gate-on limits above the board's own timer | The limits block records the installed board's own time limit (`board_gate_max`), each bed's limit is at most 0.9 of it, and a bed that isn't below it takes no list (`GATE_BOARD`). Until the board is measured with JP2 fitted, the T3 bed's contours are refused |
+| S13: hold, resume and take-up with PR 510 | Tested on a joined copy made in a temporary folder (below). PR 510 is not merged here |
+
+**Fault codes.** No code was added. The controller's faults come up under the supervisor's existing ones, with the
+controller's own name and cause in the message:
+
+| The controller says | The supervisor's code |
+|---|---|
+| INTERLOCK (its IN3), or ARM refused for it | `INTERLOCK_OPEN`. If the supervisor's own SAFETY_OK input reads closed, the message points at the wire to IN3 |
+| HEAD_STATUS, or ARM refused for the head | `SCANNER_FAULT`, with the raw status frame and what is wrong with it |
+| PERMIT lost because the O₂ relay opened | `O2_HIGH` |
+| The latch's inputs never come true at `arm()`, with the O₂ relay open | `O2_TIMEOUT` |
+| Layers the list rules refuse, at the recipe check | `FIELD_LIMIT` |
+| Anything else: PERMIT for another cause, HOST_TIMEOUT, UNDERRUN, STOPPED, a refused command, a dead USB link, the beat Pico missing or wrong, RESET never pressed | `RTC_ERROR` |
+
+**What PR 510 needs** (its supervisor has hold, resume and the take-up of an ended build; this branch has neither).
+[`tests/pr510_join.py`](../tests/pr510_join.py) joins the two in a temporary folder with a three-way merge of each
+file, and [`tests/test_xy2_pr510.py`](../tests/test_xy2_pr510.py) runs the review's cases on the result: a layer cut
+by the lid, by the O₂ relay, by the board's gate-on time limit and by a lost reply is held once and redone; a hold a
+person asked for; the host beat through a 200 s hold; an ended build taken up on the same board and on a spare one.
+All pass, and PR 510's own 301 tests pass on the joined copy (300 passed, 1 skipped). For that, PR 510 needs:
+
+1. Five conflicts settled when the branches meet (`RESOLVE` in `pr510_join.py`): both branches' imports in
+   `hw/sim.py`; both sets of new columns in `logger.py`'s `LAYER_FIELDS`; in `supervisor.arm()`, PR 510's dew-point
+   and pump steps first and its `_chain_watch` line kept; and in `_layer()`, where PR 510 moved the layer loop's
+   body, this branch's three calls: `scanctl.load_list`, `scanctl.start_list` and `scanctl.after_list`.
+2. One change to its own code (`EXTRA`): its layer loop turns any exception from a device into `INTERNAL_ERROR`. A
+   refusal by the scan card (`ScanCardError`) should keep its own name there, through `scanctl.refused`.
+3. Its hold prompt and its recovery notes should say that the resume's `arm()` asks for the board's PERMIT RESET
+   again when the latch has cleared, and whatever shows prompts to the operator has to show `scan_reset` and
+   `scan_permit_inputs`.
+4. Its fault table and layer-table columns need the rows above.
+5. The hold's loop polls once a second, against the beat feeder's 2 s limit. If PR 510 lengthens that poll, the
+   board's latch clears in every hold.
+
+The joined test also found a fault in this branch, now fixed: after a list that was cut short, the driver planned
+the next list's first jump from the park point, so the redo of a held layer came out a few frames off its plan and
+was held again. `load_layer()` now plans from the position the controller reports.
+
+**What other documents need.** They are not changed here.
+
+| Document | What it needs |
+|---|---|
+| The wiring plan (PR 506) | A source for wire 851 (the beat Pico's GP15) and its return to J4-5. A PERMIT RESET button at the station, wired to the board's J9, since the prompt now asks for it and the board's own SW2 is inside its box |
+| The purchase list (PR 294) | One more Pico and a USB lead for the beat; a USB hub (the beat is the sixth USB serial device on four ports); the station's RESET button and its contact block |
+| The board's bring-up list (PR 649) | Step 8 with JP2 fitted as well as open, and both times written on the board's sheet, since the limits block is now made from the measured time. "JP2 fitted? measured time?" on the spare-board list. A label on the kit's bench beat Pico |
+| The operating procedures (PR 505) | The RESET press now comes before EMON, with the laser off. The T3 changeover needs JP2 fitted, the board's time measured and the limits block written again |
+| The safety documents | Nothing from these changes. None of them is a safety function |
+
+**Still open from the review's later notes** (written while these fixes went in; not done here):
+- One bad status frame from the head, at one 1 ms poll, ends a build now that the frame is always checked (its
+  F23). The review asks for a count of failed frames first, then a fault only on three bad polls running. That
+  changes when the firmware faults, and the per-frame count belongs in `firmware/pico/main.c`, which can't be built
+  on the runner that made these changes.
+- A read of the laser's output power after EMON with the gate low (F19): it needs the unit's reply format.
+- At `connect()`, refuse to go on if the board reports the sample valve open (F16), and open the controller's
+  port by its USB serial number, as the beat's already is (F10).
 
 ## 6. Field correction without correXion
 
