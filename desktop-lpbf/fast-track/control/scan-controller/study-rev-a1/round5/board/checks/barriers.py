@@ -128,6 +128,28 @@ def main(zipdir, rebuild_path, xml_path, board_path, out_path, extra=''):
                 p, q = nearest_points(A, B)
                 ov = A.intersection(B).area
                 out['adjacent_layers'].append(dict(a=a, la=LAYERS[la], b=b_, lb=LAYERS[lb], plan_gap=round(dist, 3), overlap_mm2=round(ov, 3), at=[round(p.x, 2), round(-p.y, 2)]))
+    # every place where copper of two domains is closer than 3.5 mm on one layer (not only the smallest per pair)
+    LIMIT = 3.5
+    spots = {}
+    for li in range(4):
+        items = [(k, gdom[(li, k)]) for k in range(len(isl[li])) if gdom[(li, k)][0]]
+        geoms = [isl[li][k] for k, _ in items]
+        tree = STRtree(geoms)
+        for i, (k, (d, n)) in enumerate(items):
+            for j in tree.query(geoms[i].buffer(LIMIT), predicate='intersects'):
+                j = int(j)
+                d2, n2 = items[j][1]
+                if j <= i or d2 == d:
+                    continue
+                dist = geoms[i].distance(geoms[j])
+                if dist >= LIMIT - 1e-6:
+                    continue
+                pa, pb = nearest_points(geoms[i], geoms[j])
+                key = (tuple(sorted((d, d2))), LAYERS[li], round(pa.x / 4), round(pa.y / 4))
+                row = dict(a=d, net_a=n, b=d2, net_b=n2, layer=LAYERS[li], gap=round(dist, 3), at=[round(pa.x, 2), round(-pa.y, 2)], to=[round(pb.x, 2), round(-pb.y, 2)])
+                if key not in spots or dist < spots[key]['gap']:
+                    spots[key] = row
+    out['under_3p5'] = sorted(spots.values(), key=lambda r: (r['gap'], r['layer']))
     json.dump(out, open(out_path, 'w'), indent=1)
     print('domains:', doms)
     print('copper groups with two schematic names (shorts if any):', multi)
@@ -150,6 +172,13 @@ def main(zipdir, rebuild_path, xml_path, board_path, out_path, extra=''):
             best[key] = r
     for key, r in sorted(best.items(), key=lambda kv: kv[1]['plan_gap']):
         print(f"   {key[0]:10s} {key[1]:10s} {r['plan_gap']:7.3f}  overlap {r['overlap_mm2']:8.3f} mm2  ({r['a']} on {r['la']} against {r['b']} on {r['lb']}) at KiCad ({r['at'][0]}, {r['at'][1]})")
+    print('\nevery place under 3.5 mm between two domains on one layer (smallest per 4 mm cell):')
+    seen = set()
+    for r in out['under_3p5']:
+        key = (r['a'], r['b'], r['at'][0] // 4, r['at'][1] // 4)
+        tag = '' if key not in seen else '  (same place, another layer)'
+        seen.add(key)
+        print(f"   {r['gap']:6.3f} mm  {r['a']} {r['net_a']} against {r['b']} {r['net_b']} on {r['layer']} at KiCad ({r['at'][0]}, {r['at'][1]}){tag}")
 
 if __name__ == '__main__':
     main(*sys.argv[1:7])

@@ -60,7 +60,11 @@ for f in d['_findings']:
     A("")
     A(f"- **What:** {f['what']}")
     A(f"- **How known:** {f['how_known']}")
+    if f.get('second_check'):
+        A(f"- **Second check:** {f['second_check']}")
     A(f"- **Fix:** {f['fix']}")
+    if f.get('class_note'):
+        A(f"- **Why this class:** {f['class_note']}")
     A("")
 A("## Not checked")
 A("")

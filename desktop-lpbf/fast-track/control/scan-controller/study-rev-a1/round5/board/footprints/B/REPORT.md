@@ -4,7 +4,7 @@ Round 5 board review, item 1 (second half) and item 2 ("each JLCPCB part number 
 and package the design means"). A helper agent did this work cold, from the round 4 board file, the BOM, the placement
 file and the data sheets LCSC links for each part number; it was told not to open `ROUNDS.md`, `review/`,
 `round4/adversarial/` or `round4/checks/`. Its session could not write report files, so I (the reviewer) wrote this
-page with `make_report.py` from its record, `parts.json`, as that stood at 16:12 UTC, Dec 25 2026. Its scripts are in `scripts/`.
+page with `make_report.py` from its record, `parts.json`, as that stood at 16:16 UTC, Dec 25 2026. Its scripts are in `scripts/`.
 
 **Result: no pin map, polarity or land pattern is wrong on any of the 60 part numbers, and every BOM line is the
 part, value, voltage rating and package the schematic means. 10 notes (classes: B, C; A would stop the
@@ -102,7 +102,9 @@ each entry of `parts.json` gives the URL and the PDF's sha256.
 
 - **What:** The AMS1117 sheet's 'Stability' paragraph (p. 4) reads: 'The circuit design used in the AMS1117 series requires the use of an output capacitor as part of the device frequency compensation. The addition of 22uF solid tantalum on the output will ensure stability for all operating conditions.' It gives no ESR range and names no other capacitor type. On +3V3_H the board has C20, a 22 uF X5R ceramic, and eight 100 nF ceramics (C23, C25-C31) and nothing else (file). A ceramic's ESR is a few milliohm to a few tens of milliohm (suspected, not read from a sheet), far below a tantalum's, so stability is not covered by the maker's statement. What could go wrong: ringing after load steps or a steady oscillation on +3V3_H, the supply of the five RS-422 transceivers and of the head side of U31 / U32 (suspected; nothing was measured). Many boards run this regulator with ceramic output capacitors without trouble; that is general experience, not evidence about this board.
 - **How known:** ds p. 4 (AMS1117) + file (the parts on +3V3_H) + lcsc (C12891 is an X5R ceramic)
+- **Second check:** A second document, for the same regulator type from another maker: TI's LM1117 sheet (https://www.ti.com/lit/ds/symlink/lm1117.pdf, p. 15, section 9.2.2.1.3 'Output Capacitor') says the output capacitor 'must meet the required conditions for both minimum amount of capacitance and equivalent series resistance (ESR)' and 'The ESR of the output capacitor should range between 0.3 ohm to 22 ohm'. It agrees in kind: this regulator type wants some ESR. It is not AMS's part, and AMS gives no number, so it does not prove that the AMS1117 needs 0.3 ohm.
 - **Fix:** No board change. Either order as is and look at +3V3_H (TP30) on a scope at bring-up, with the four drivers working into the terminated cable and again with the cable unplugged; if it rings or oscillates, replace C20 by hand with a 22 uF solid tantalum of 6.3 V or more in case A (EIA 3216), positive end on pad 1 (+3V3_H), which fits the 1206 pads. Or, to settle it before ordering, change C20's BOM line to such a tantalum: C20 then becomes a polarized part on an unpolarized footprint, so its direction must be checked by eye in JLCPCB's placement preview. I did not choose or check a tantalum part number.
+- **Why this class:** Low on the B scale: I expect the board to work as it is. It was C5 in my first pass; raised to B because the maker's stated stability condition is not met and TI's sheet for the same regulator type sets an ESR floor.
 
 ### B-C1 (class C). R44 / U44 / J4 pin 4 (notes on field.kicad_sch)
 
@@ -118,7 +120,7 @@ each entry of `parts.json` gives the URL and the PDF's sha256.
 
 ### B-C3 (class C). D7, D60, D61, D62 (green C12624 on 3.3 V nets through 1k)
 
-- **What:** VF of KT-0603G is 2.5-3.0 V at 5 mA (ds p. 3), so these run at about 0.4-0.8 mA (calc): dim but visible (175-360 mcd at 5 mA).
+- **What:** VF of KT-0603G is 2.5-3.0 V at 5 mA (ds p. 3), so through 1k from 3.3 V these run at 0.3-0.8 mA by that VF range (calc); VF is lower at such small currents, so the upper end is the more likely (suspected). Dim but visible: the part gives 175-360 mcd at 5 mA (ds p. 3).
 - **How known:** ds + calc
 - **Fix:** None needed; 470R would make them brighter.
 
