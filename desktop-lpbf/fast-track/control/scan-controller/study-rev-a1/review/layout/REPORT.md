@@ -68,10 +68,11 @@ at L1). The candidate exists since 11:05 UTC, passes this review's board checks 
 11:28 UTC has order files that pass the repo's order gate. **Round 4's own board was pushed at 11:48 UTC** with
 the part changes made and the silkscreen still to do. I ran this review's check chain on it at 11:52 UTC: KiCad
 DRC with parity against its own schematic 0 errors, the netlist rebuilt from its Gerbers 0 shorts and 0 opens,
-JLC's limits clean, and finding 11 (the mounting pads) fixed (section 11). It has no order files yet, and it needs
+JLC's limits clean, the repo's signal models as the candidate's, and finding 11 (the mounting pads) fixed
+(section 11). It has no order files yet, and it needs
 the same checks again once the silkscreen is in: `scripts/check_board.sh` runs them on any board.
 
-The boards that exist, side by side (12:00 UTC):
+The boards that exist, side by side (11:58 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
@@ -385,11 +386,13 @@ clearances as well. What this review can say about these, all verified as stated
   | JLC's limits, measured row by row and by KiCad's rule engine | No row under a limit; 0 hits on copper and drill |
   | Pours | A refill changes 0 of 16 |
   | Courtyards, paste, isolation, room for an iron | 227 courtyards with no overlap; only U1's four holes under paste; every isolation list equal to the candidate's; no pad gap under 0.5 mm |
+  | Pad-to-pour joins and return paths | As the candidate's, with C79's ground pad added: spokes on every pad that meets a pour but the heat pads of U1 and U22; the same openings in the ground plane; track off its reference 186.8 of 1,569.0 mm on the top layer (candidate 186.1 of 1,563.5), the other layers unchanged |
+  | The repo's signal models (crosstalk, RS-422 pairs, ringing, barrier), against the candidate | The same 148 coupled pairs, none new, none gone, no figure changed. Worst pair ETH_RST → IN4 at 46.7 % of its limit; XY_SYNC's one pair (with XY_CLK on In2) is untouched by its reroute at MH4; largest pair skew 84.2 ps; worst overshoot 1.132 V; barrier values identical |
   | Mounting pads (finding 11) | **Fixed.** 1.0 mm to the pour on the outer layers and 0.5 mm on the inner ones at all four holes (0.30 mm before). Nothing of another net lies under a 7 mm washer at any hole; XY_SYNC did at MH4 |
   | Differences from the candidate | C79 added (not fitted) with four GATE_OUT track pieces, one GND_L piece and one GND_L via; XY_SYNC rerouted at MH4 (69 mm taken out and put back); the pours re-cut around the mounting pads; the values of Q2, R8, R9, U20 and U21; a part number field on 123 footprints. No pad moved |
 
-  Not run on it: the repo's order gate and export (it had no order files yet), the signal and thermal models,
-  JLCDFM. Still in it from this review's list: findings 5, 6, 12 and 13, and 7 until the silkscreen is done.
+  Not run on it: the repo's order gate and export (it had no order files yet), the thermal model, JLCDFM. Still
+  in it from this review's list: findings 5, 6, 12 and 13, and 7 until the silkscreen is done.
 - **Round 4's part numbers.** Finding 14's first half does not reach round 4: its copy of `design.py` carries a
   number for every fitted part (its own `PICKS`), and `export.py` takes a part's own number before it looks at the
   stored table. Read from the two files, not run. Against the released BOM its 190 fitted parts are the same 190,
