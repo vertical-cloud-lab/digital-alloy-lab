@@ -195,3 +195,11 @@ also asks for the USB serial ports to be opened by serial number (`/dev/serial/b
 - Everything else in the table is the helpers' reading, with file and line in the two evidence files.
 - I did not read the makers' PDFs for the analyzer, the supplies or the safety relay, PR 505's procedure drafts,
   or anything about the parts as delivered. Nothing was measured.
+- **The board's side of the tables, checked against the board files (added 14:24 UTC).** The "Pin" and "Board
+  side" columns came from the board's description. In the three `.kicad_pcb` files (the ordered board's, round
+  2's and round 4's), every pad of J1, J2, J3, J4 and J9 carries the net these tables give it: J1 2 of 2, J2 all
+  25 pins and the shell (14/1 clock, 15/2 sync, 16/3 X, 17/4 Y, 18/5 Z, 19/6 status, the + line on the higher
+  number; 7 to 13 and 20 to 25 on nothing; the shell on `CHASSIS`), J3 4 of 4, J4 5 of 5, J9 2 of 2
+  ([`checks/pins_from_the_board_files.py`](checks/pins_from_the_board_files.py)). The connectors' places and
+  footprints are the same on all three ([`checks/drop_in_board_files.py`](checks/drop_in_board_files.py)).
+  This says the copper agrees with the tables' board side; it says nothing new about the far ends.

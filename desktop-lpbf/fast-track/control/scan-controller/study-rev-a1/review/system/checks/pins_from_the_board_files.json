@@ -1,0 +1,571 @@
+{
+ "what": "pin numbers in the two programs and item 1's connector pins against the nets in the board files; read only, nothing built or measured",
+ "pico_footprint": {
+  "ordered": {
+   "corner_pads": {
+    "1": [
+     -9.69,
+     -24.13
+    ],
+    "20": [
+     -9.69,
+     24.13
+    ],
+    "21": [
+     9.69,
+     24.13
+    ],
+    "40": [
+     9.69,
+     -24.13
+    ]
+   },
+   "side": "F.Cu",
+   "row_spacing_mm": 19.38,
+   "pads_1_to_20_down_the_left_and_21_to_40_up_the_right": true
+  },
+  "round 2": {
+   "corner_pads": {
+    "1": [
+     -9.69,
+     -24.13
+    ],
+    "20": [
+     -9.69,
+     24.13
+    ],
+    "21": [
+     9.69,
+     24.13
+    ],
+    "40": [
+     9.69,
+     -24.13
+    ]
+   },
+   "side": "F.Cu",
+   "row_spacing_mm": 19.38,
+   "pads_1_to_20_down_the_left_and_21_to_40_up_the_right": true
+  },
+  "round 4": {
+   "corner_pads": {
+    "1": [
+     -9.69,
+     -24.13
+    ],
+    "20": [
+     -9.69,
+     24.13
+    ],
+    "21": [
+     9.69,
+     24.13
+    ],
+    "40": [
+     9.69,
+     -24.13
+    ]
+   },
+   "side": "F.Cu",
+   "row_spacing_mm": 19.38,
+   "pads_1_to_20_down_the_left_and_21_to_40_up_the_right": true
+  }
+ },
+ "net_on_each_gpio_round_4": {
+  "GP0": "PERMIT_RB",
+  "GP1": "SERVICE",
+  "GP2": "XY_CLK",
+  "GP3": "XY_SYNC",
+  "GP4": "XY_X",
+  "GP5": "XY_Y",
+  "GP6": "XY_Z",
+  "GP7": "XY_STATUS",
+  "GP8": "GATE_REQ",
+  "GP9": "WD_HB",
+  "GP10": "DAC_SCLK",
+  "GP11": "DAC_MOSI",
+  "GP12": "LASER_PG",
+  "GP13": "DAC_CS",
+  "GP14": "ARM",
+  "GP15": "AUX1_RAW",
+  "GP16": "ETH_MISO",
+  "GP17": "ETH_CS",
+  "GP18": "ETH_SCK",
+  "GP19": "ETH_MOSI",
+  "GP20": "HOST_RB",
+  "GP21": "ETH_RST",
+  "GP22": "IN1",
+  "GP26": "IN2",
+  "GP27": "IN3",
+  "GP28": "IN4"
+ },
+ "same_on_all_three_boards": true,
+ "ground_pads_all_on_GND": {
+  "ordered": true,
+  "round 2": true,
+  "round 4": true
+ },
+ "other_pico_pads_round_4": {
+  "RUN": null,
+  "ADC_VREF": null,
+  "3V3": "+3V3",
+  "3V3_EN": null,
+  "VSYS": "VSYS",
+  "VBUS": null
+ },
+ "pr556_firmware": [
+  {
+   "name": "PIN_PERMIT",
+   "gpio": 0,
+   "net": "PERMIT_RB",
+   "expected": "PERMIT_RB",
+   "ok": true
+  },
+  {
+   "name": "PIN_SERVICE",
+   "gpio": 1,
+   "net": "SERVICE",
+   "expected": "SERVICE",
+   "ok": true
+  },
+  {
+   "name": "PIN_CLK",
+   "gpio": 2,
+   "net": "XY_CLK",
+   "expected": "XY_CLK",
+   "ok": true
+  },
+  {
+   "name": "PIN_SYNC",
+   "gpio": 3,
+   "net": "XY_SYNC",
+   "expected": "XY_SYNC",
+   "ok": true
+  },
+  {
+   "name": "PIN_STATUS",
+   "gpio": 7,
+   "net": "XY_STATUS",
+   "expected": "XY_STATUS",
+   "ok": true
+  },
+  {
+   "name": "PIN_GATE",
+   "gpio": 8,
+   "net": "GATE_REQ",
+   "expected": "GATE_REQ",
+   "ok": true
+  },
+  {
+   "name": "PIN_HB",
+   "gpio": 9,
+   "net": "WD_HB",
+   "expected": "WD_HB",
+   "ok": true
+  },
+  {
+   "name": "PIN_DAC_SCK",
+   "gpio": 10,
+   "net": "DAC_SCLK",
+   "expected": "DAC_SCLK",
+   "ok": true
+  },
+  {
+   "name": "PIN_DAC_DIN",
+   "gpio": 11,
+   "net": "DAC_MOSI",
+   "expected": "DAC_MOSI",
+   "ok": true
+  },
+  {
+   "name": "PIN_LASER_PG",
+   "gpio": 12,
+   "net": "LASER_PG",
+   "expected": "LASER_PG",
+   "ok": true
+  },
+  {
+   "name": "PIN_DAC_SYNC",
+   "gpio": 13,
+   "net": "DAC_CS",
+   "expected": "DAC_CS",
+   "ok": true
+  },
+  {
+   "name": "PIN_ARM",
+   "gpio": 14,
+   "net": "ARM",
+   "expected": "ARM",
+   "ok": true
+  },
+  {
+   "name": "PIN_AUX1",
+   "gpio": 15,
+   "net": "AUX1_RAW",
+   "expected": "AUX1_RAW",
+   "ok": true
+  },
+  {
+   "name": "PIN_HOST_OK",
+   "gpio": 20,
+   "net": "HOST_RB",
+   "expected": "HOST_RB",
+   "ok": true
+  },
+  {
+   "name": "PIN_IN1",
+   "gpio": 22,
+   "net": "IN1",
+   "expected": "IN1",
+   "ok": true
+  },
+  {
+   "name": "PIN_IN2",
+   "gpio": 26,
+   "net": "IN2",
+   "expected": "IN2",
+   "ok": true
+  },
+  {
+   "name": "PIN_IN3",
+   "gpio": 27,
+   "net": "IN3",
+   "expected": "IN3",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 1 (X)",
+   "gpio": 4,
+   "net": "XY_X",
+   "expected": "XY_X",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 2 (Y)",
+   "gpio": 5,
+   "net": "XY_Y",
+   "expected": "XY_Y",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 3 (Z)",
+   "gpio": 6,
+   "net": "XY_Z",
+   "expected": "XY_Z",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 4 (not driven: STATUS)",
+   "gpio": 7,
+   "net": "XY_STATUS",
+   "expected": "XY_STATUS",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 5 (GATE)",
+   "gpio": 8,
+   "net": "GATE_REQ",
+   "expected": "GATE_REQ",
+   "ok": true
+  }
+ ],
+ "pr556_firmware_all_match": true,
+ "pr649_bring_up": [
+  {
+   "name": "CLK",
+   "gpio": 2,
+   "kind": "driven",
+   "net": "XY_CLK",
+   "expected": "XY_CLK",
+   "ok": true
+  },
+  {
+   "name": "SYNC",
+   "gpio": 3,
+   "kind": "driven",
+   "net": "XY_SYNC",
+   "expected": "XY_SYNC",
+   "ok": true
+  },
+  {
+   "name": "XDAT",
+   "gpio": 4,
+   "kind": "driven",
+   "net": "XY_X",
+   "expected": "XY_X",
+   "ok": true
+  },
+  {
+   "name": "YDAT",
+   "gpio": 5,
+   "kind": "driven",
+   "net": "XY_Y",
+   "expected": "XY_Y",
+   "ok": true
+  },
+  {
+   "name": "ZDAT",
+   "gpio": 6,
+   "kind": "driven",
+   "net": "XY_Z",
+   "expected": "XY_Z",
+   "ok": true
+  },
+  {
+   "name": "GATE_REQ",
+   "gpio": 8,
+   "kind": "driven",
+   "net": "GATE_REQ",
+   "expected": "GATE_REQ",
+   "ok": true
+  },
+  {
+   "name": "WD_HB",
+   "gpio": 9,
+   "kind": "driven",
+   "net": "WD_HB",
+   "expected": "WD_HB",
+   "ok": true
+  },
+  {
+   "name": "DAC_SCLK",
+   "gpio": 10,
+   "kind": "driven",
+   "net": "DAC_SCLK",
+   "expected": "DAC_SCLK",
+   "ok": true
+  },
+  {
+   "name": "DAC_MOSI",
+   "gpio": 11,
+   "kind": "driven",
+   "net": "DAC_MOSI",
+   "expected": "DAC_MOSI",
+   "ok": true
+  },
+  {
+   "name": "DAC_CS",
+   "gpio": 13,
+   "kind": "driven",
+   "net": "DAC_CS",
+   "expected": "DAC_CS",
+   "ok": true
+  },
+  {
+   "name": "AUX1",
+   "gpio": 15,
+   "kind": "driven",
+   "net": "AUX1_RAW",
+   "expected": "AUX1_RAW",
+   "ok": true
+  },
+  {
+   "name": "PERMIT",
+   "gpio": 0,
+   "kind": "read",
+   "net": "PERMIT_RB",
+   "expected": "PERMIT_RB",
+   "ok": true
+  },
+  {
+   "name": "SERVICE",
+   "gpio": 1,
+   "kind": "read",
+   "net": "SERVICE",
+   "expected": "SERVICE",
+   "ok": true
+  },
+  {
+   "name": "XY_STATUS",
+   "gpio": 7,
+   "kind": "read",
+   "net": "XY_STATUS",
+   "expected": "XY_STATUS",
+   "ok": true
+  },
+  {
+   "name": "LASER_PG",
+   "gpio": 12,
+   "kind": "read",
+   "net": "LASER_PG",
+   "expected": "LASER_PG",
+   "ok": true
+  },
+  {
+   "name": "ARM",
+   "gpio": 14,
+   "kind": "read",
+   "net": "ARM",
+   "expected": "ARM",
+   "ok": true
+  },
+  {
+   "name": "HOST_OK",
+   "gpio": 20,
+   "kind": "read",
+   "net": "HOST_RB",
+   "expected": "HOST_RB",
+   "ok": true
+  },
+  {
+   "name": "IN1",
+   "gpio": 22,
+   "kind": "read",
+   "net": "IN1",
+   "expected": "IN1",
+   "ok": true
+  },
+  {
+   "name": "IN2",
+   "gpio": 26,
+   "kind": "read",
+   "net": "IN2",
+   "expected": "IN2",
+   "ok": true
+  },
+  {
+   "name": "IN3",
+   "gpio": 27,
+   "kind": "read",
+   "net": "IN3",
+   "expected": "IN3",
+   "ok": true
+  },
+  {
+   "name": "IN4",
+   "gpio": 28,
+   "kind": "read",
+   "net": "IN4",
+   "expected": "IN4",
+   "ok": true
+  }
+ ],
+ "pr649_bring_up_all_match": true,
+ "gpios_with_a_net_that_a_program_does_not_name": [
+  {
+   "gpio": 16,
+   "net": "ETH_MISO",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 17,
+   "net": "ETH_CS",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 18,
+   "net": "ETH_SCK",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 19,
+   "net": "ETH_MOSI",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 21,
+   "net": "ETH_RST",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 28,
+   "net": "IN4",
+   "pr556": false,
+   "pr649": true
+  }
+ ],
+ "gpios_with_no_net": [],
+ "connectors_against_item_1": {
+  "J1": {
+   "ordered": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J2": {
+   "ordered": {
+    "pads": 26,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 26,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 26,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J3": {
+   "ordered": {
+    "pads": 4,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 4,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 4,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J4": {
+   "ordered": {
+    "pads": 5,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 5,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 5,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J9": {
+   "ordered": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   }
+  }
+ },
+ "connectors_all_match": true
+}

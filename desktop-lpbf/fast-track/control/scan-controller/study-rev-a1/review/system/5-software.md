@@ -33,6 +33,24 @@ fetched 2026-12-25. Verified means I read it in the file named. Nothing was run 
 How I checked: the pin enum at `main.c` line 44, `pins_init()` (lines 235-248), `tick()` (lines 218-233), the header
 of `xy2_100.pio`, and lines 34-48 of the bring-up `main.py`, against the board's GPIO table.
 
+**Checked a second way at 14:24 UTC, against the board files in place of the board's table**
+([`checks/pins_from_the_board_files.py`](checks/pins_from_the_board_files.py), reading only). The table above
+compares each program with the board's description of itself. The script takes the net on each of the Pico's
+pads from the three `.kicad_pcb` files (the ordered board's, round 2's and round 4's) and compares:
+
+- The Pico's footprint is numbered as the Pico is on all three boards (pads 1 to 20 down one side and 21 to 40
+  back up the other, seen from above, on the front), and its eight ground pads are on `GND`. A mirrored
+  footprint is the error that would move every signal at once.
+- All 26 GPIOs have a net, the same net on all three boards.
+- PR 556's firmware at `578a8650`: the 17 pins in its enum, and the 5 its PIO program reaches by counting up
+  from SYNC (X, Y, Z, the STATUS slot it does not drive, and the gate request), each sit on the pad whose net
+  has that name. 22 of 22.
+- PR 649's bring-up program at `24ce2057`: its 11 driven pins and its 10 inputs, the same. 21 of 21.
+- Named by neither program: GP16 to GP19 and GP21, the W5500 option's five lines (J6 has no module). Named by
+  the bring-up program only: GP28, IN4, which is the row above.
+
+A net's name is the schematic's, so this does not follow a net to the part at its far end on the board.
+
 ## 2. Who trips first
 
 The timeouts from shortest to longest, with where each lives. A fault's name depends on which one wins.

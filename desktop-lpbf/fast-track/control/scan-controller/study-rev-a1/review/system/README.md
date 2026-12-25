@@ -102,7 +102,8 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 `checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/` and `checks/after-578a8650/` hold
 the same scripts' results after PR 556's fixes. `checks/drop_in_board_files.json` does not depend on PR 556: it
 reads this branch's three board files (the ordered board's at `b14bc1a3`, round 2's at `78173e59`, round 4's at
-`86b8ba46`) and PR 506's core map at `2837a3a2`.
+`86b8ba46`) and PR 506's core map at `2837a3a2`. `checks/pins_from_the_board_files.json` reads the same three
+files, PR 556's firmware at `578a8650` and PR 649's bring-up program at `24ce2057`.
 
 | Script | What it checks | Finding |
 |---|---|---|
@@ -129,6 +130,7 @@ reads this branch's three board files (the ordered board's at `b14bc1a3`, round 
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
 | `drop_in_board_files.py` | the ordered board's, round 2's and round 4's board files compared from the outside: outline, holes, connectors, pin nets; and round 4's printed pin names against their pads and the wiring plan's names | item 7, section 8 |
+| `pins_from_the_board_files.py` | the pin numbers in PR 556's firmware and PR 649's bring-up program, and item 1's connector pins, against the nets on the pads in the three board files | items 1 and 5 |
 
 ## Findings fixed on PR 556 today, re-run from the review's side
 
