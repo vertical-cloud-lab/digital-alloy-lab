@@ -424,7 +424,10 @@ clearances as well. What this review can say about these, all verified as stated
 
   Close-ups: [the gate's test points](out/round4_3e457239/silk_gate_test_points.png) and
   [J3](out/round4_3e457239/silk_j3.png). Each test point there has its name beside its number. So finding 7 is
-  answered in round 4, with the 29 small texts as the remainder.
+  answered in round 4, with the 29 small texts as the remainder. For the person's look that is still due, the
+  whole top side as one picture, silkscreen over pads: [`silk_full.png`](out/round4_3e457239/silk_full.png)
+  (rendered from the 12:03 board; the 12:16 commit changed no drawing). Read off it: all 24 test points carry
+  their net name, J3 and J4 carry pin numbers with a pin-1 mark, and J1, J3, J4 and J9 carry pin names.
 
   **The repo's thermal model on this board** (12:08 to 12:20 UTC, run the way section 3's temperature row
   describes, with a rerun of rev A beside it as the reference;
