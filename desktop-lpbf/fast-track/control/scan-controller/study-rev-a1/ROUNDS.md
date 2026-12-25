@@ -10,6 +10,7 @@ A finding is a **must-fix** if the board could fail, hurt someone, damage the la
 | 2 | those two fixed | **5 V buck's output capacitors C4 and C5 are 136-139 mm from L1** (two reviewers, re-measured from the board files; also true of rev A). Must-fix. U50's part has no stock |
 | 3 | second path to the laser gate | dropped: adds hidden faults no start-of-day test can find |
 | 4 | from the placement review's `round2b_no1`: items 1 to 5 of issue 551 (below). Item 6, RESET as a fifth 24 V input, was built and not kept | adversarial pass 1: seven part references printed away from their parts (should-fix, fixed); with item 6, a held RESET button sets the latch again after a dip of the field 24 V (must-fix, so item 6 was dropped). Pass 2: running |
+| 5 | nothing yet: two fresh reviewers on round 4's final files, one on the board and order files (`round5/board/`), one on the circuit in the machine (`round5/circuit/`), started 14:58 UTC, Dec 25 | running |
 
 ## Round 4 (issue 551, Dec 25, from 11:23 UTC)
 
@@ -81,6 +82,8 @@ One script runs every board check on all three boards ([`round4/checks/`](round4
 | `jlc/scan-controller-cpl.csv` | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` |
 
 Settings: 4 layers, 1.6 mm, ENIG, tented vias, Standard assembly on the top side, and the remark "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad." Live stock for all 85 BOM lines is in [`order/stock.csv`](round4/order/stock.csv) (read from JLCPCB's and LCSC's public part pages, 13:43 to 13:49 UTC, with no sign-in): none is at zero and every line is enough for five boards. Four are under 1,000 at JLCPCB: J2 (C77838) 385, U50 (C2859595) 583, L1 (C83451) 915 and the Pico 2 (C41407547) 994. The new parts: C92651 98,145, C75547 281,471, and 4.7 kΩ C23162 over 21 million.
+
+**JLCDFM on this zip, BOM and placement file (15:05 UTC, Dec 25; checks only, nothing ordered).** All 85 BOM lines matched. The assembly check gives round 2's counts, with one fewer silkscreen warning. "Lead to hole distance" lists four results, U1's thermal vias. The other red results are the same as round 2's: connectors at the board edge, the Pico's edge pads, and J1's leads read as 0.56 mm too short. That last one is a false alarm: JLCPCB's 3D model for J1 is of another part, and the maker's drawing gives 4.10 mm pins through a 1.6 mm board. The board check, run at 13:09 UTC on the export before the last silkscreen change, matches round 2 except for two sharp-corner warnings and fewer silkscreen ones. D3, C5 and C1 still need a look in the placement preview.
 
 ### The adversarial passes
 
