@@ -81,7 +81,7 @@ the BOM and placement file name the same 190 parts. Patch 04, which the dry runs
 made the same three body records itself. What is left for it is JLCDFM on its zip and a person's look at the
 silkscreen.
 
-The boards that exist, side by side (12:08 UTC):
+The boards that exist, side by side (12:40 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
