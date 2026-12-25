@@ -5,13 +5,15 @@ S4, S5, S11 and S12).
 Each function is one call in the supervisor, and does nothing for a card without such a controller (an RTC card:
 ScanCard.controller() returns None), so the supervisor calls them whatever card is fitted:
 
-    check_program(sup, layers)   check_recipe(): every layer against the controller's list rules, before the purge
+    check_program(sup, layers)   check_recipe(): before the purge, what the controller lacks that no purge gives it
+                                 (a limits block, the host beat), then every layer against its list rules
     require_head(sup)            the head's PowerOK and TempOK, with the status frame's own reason in the fault
     before_emission(sup)         arm(), after the operator's presses and before the laser is touched: the scan head,
                                  the board's RESET and its PERMIT, a fault left from before, the controller's ARM
     laser_mode(sup, sta)         arm(), after configure() and before emission is enabled; and while armed
     load_list(sup, k, layer)     in place of scan.load_layer(): before it, the RESET prompt again if the permit
-                                 dropped in the pause, and any other latched fault by its name (before_list)
+                                 dropped in the pause, a host watchdog trip of the pause cleared, and any other
+                                 latched fault by its name (before_list)
     head_frames(sup, c, where)   at each of these looks and at stand_down(): a warning in the log when the
                                  controller's count of the head's failed status frames has risen
     start_list(sup, k)           in place of scan.start(): a refusal is a fault under its own name
@@ -24,6 +26,7 @@ the build. People are protected by the interlock chain, which does not pass thro
 """
 from __future__ import annotations
 
+import json
 from typing import Iterable, Optional, Sequence
 
 from .faults import Code, Fault
@@ -44,6 +47,8 @@ def code_for(fault: str, cause: Sequence[str] = ()) -> Code:
         return Code.INTERLOCK_OPEN
     if fault in ("HEAD_STATUS", "HEAD"):
         return Code.SCANNER_FAULT
+    if fault in ("LIMIT", "TOO_LONG"):           # a list its rules refuse: the code the check before the purge gives
+        return Code.FIELD_LIMIT
     if fault == "PERMIT" and "o2" in cause:
         return Code.O2_HIGH
     return Code.RTC_ERROR
@@ -112,11 +117,37 @@ def card_error(sup, err, t: float) -> Fault:
 
 
 # ---------------------------------------------------------------------------------------------------- S12
+HOST_BEAT_WAIT_S = 3.0                  # after connect(): the feeder's first feeds, the Pico's first edges, the board
+
+
+def check_controller(sup, wait_s: float = HOST_BEAT_WAIT_S) -> None:
+    """Before the purge, what the controller reports now that no purge will change. Both were named only at arm(),
+    after the purge and the heating. No valid limits block in its flash: it will refuse to arm. No host beat on the
+    board's IN4 a few seconds after connect(), where the driver started this program's beat: the board's permit
+    can't be set. (The O2 relay and the sample valve are expected to be missing here: the purge is what makes
+    them.)"""
+    scan = sup.m.scan
+    c = scan.controller()
+    if c is None:
+        return
+    if c.get("limits_valid") is False:
+        raise Fault(Code.RTC_ERROR, "the scan controller has no valid limits block in its flash, so it will refuse to "
+                    "arm (NAK LIMITS): write one on the bench, with the board's SERVICE jumper fitted "
+                    "(xy2-100/README.md). Nothing was purged, heated or marked", sup.clock.now())
+    if "host" in c["waiting"] and not sup.wait_until(lambda: "host" not in scan.controller()["waiting"], wait_s,
+                                                     poll=0.1):
+        raise Fault(Code.RTC_ERROR, f"the scan board reports no host beat on IN4 (LED D61) {wait_s:.0f} s after this "
+                    "program connected, so its permit can't be set and a RESET press would not take: check the beat "
+                    "Pico, the wire from its pin to IN4, and the beat's settings (xy2-100/host-beat/README.md). "
+                    "Nothing was purged, heated or marked", sup.clock.now(), dict(waiting=["host"]))
+
+
 def check_program(sup, layers: Iterable[int]) -> None:
     """Every layer of the program, as the supervisor will hand it to the card, against the controller's list rules,
     before the purge (S12). The controller checks each list again when it is loaded; this only moves the refusal
     from the first refused layer of a purged and heated build to the start."""
     scan = sup.m.scan
+    check_controller(sup)
     bad, n = [], 0
     for k in layers:
         why = scan.layer_check(sup.prog.layer(k))
@@ -221,10 +252,19 @@ def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
     if c["busy"]:
         raise Fault(Code.RTC_ERROR, f"{where}: the scan controller is still running a list", now())
     if c["fault"] and not at_arm:
-        if c["fault"] != "PERMIT":
+        if c["fault"] == "PERMIT":
+            sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
+                          f"{describe(c)}. The board's RESET is needed again", cause=list(c["cause"]))
+        elif c["fault"] == "HOST_TIMEOUT":
+            # Its cause is over by now (this program is talking to the controller), no list was running, and the
+            # board's own permit for the host is the beat on IN4, not this watchdog. In a list the same stall cuts
+            # the layer, and after_list() ends the build on it.
+            sup.log.event("warning", "SCAN_HOST_TIMEOUT", f"{where}: the scan controller's host watchdog tripped in "
+                          "the pause (fault HOST_TIMEOUT): this program or its link sent it nothing for longer than "
+                          "the watchdog's time while it was armed and idle. No list was running. The fault is "
+                          "cleared and the controller armed again; in a list the same stall cuts the layer short")
+        else:
             raise fault_from(c, f"{where}: the scan controller latched a fault in the pause", now(), sup)
-        sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
-                      f"{describe(c)}. The board's RESET is needed again", cause=list(c["cause"]))
     if not c["permit"]:
         _ask_reset(sup, c, where, timeout)
         c = scan.controller()
@@ -257,8 +297,9 @@ def before_emission(sup, timeout: float = RESET_TIMEOUT_S) -> None:
 
 def before_list(sup, k: int, timeout: float = RESET_TIMEOUT_S) -> None:
     """Before a layer's list is loaded: if the board's permit dropped in the pause since the last layer (an O2 rise
-    the supervisor waited out, the valve, the host beat), ask for RESET again and re-arm; any other fault the
-    controller latched in the pause is raised by its name (S4, S5)."""
+    the supervisor waited out, the valve, the host beat), ask for RESET again and re-arm; if only the controller's
+    host watchdog tripped (this program stalled with no list running), log it, clear it and re-arm; any other fault
+    the controller latched in the pause is raised by its name (S4, S5)."""
     _make_ready(sup, f"layer {k}", False, timeout)
 
 
@@ -356,3 +397,26 @@ def stand_down(sup) -> None:
         scan.disarm()
     except Exception as e:               # noqa: BLE001  (safe_stop goes on whatever a dead link raises)
         sup.log.event("warning", "SCAN_DISARM", f"the scan controller was not disarmed: {e!r}")
+    try:
+        record(sup)
+    except Exception as e:               # noqa: BLE001
+        sup.log.event("warning", "SCAN_RECORD", f"the scan controller's record was not written again: {e!r}")
+
+
+def record(sup) -> None:
+    """The build file's record of the controller, written again as the armed time ends. connect() writes it before
+    the host beat's first feed, so the beat's counts and worst gaps over the build are only known here. They are
+    also logged, with the figure to read before choosing a shorter stale_s. Nothing is asked of the controller."""
+    prov = getattr(sup.m.scan, "provenance", None)
+    if prov is None or "scan_controller" not in sup.log.attrs:      # no such record, or connect() never wrote one
+        return
+    p = prov()
+    sup.log.attrs["scan_controller"] = json.dumps(p, default=str)
+    hb = p.get("host_beat")
+    if hb:
+        sup.log.event("scan", "HOST_BEAT", f"the host beat up to here: {hb.get('fed')} feeds, {hb.get('withheld')} "
+                      f"periods withheld, {hb.get('errors')} not sent; the longest gap between two check-ins with the "
+                      f"controller armed {hb.get('worst_checkin_gap_armed_s', 0.0):.2f} s (feeds stop after "
+                      f"{hb.get('stale_s', 0.0):.1f} s), between two feeds {hb.get('worst_feed_gap_s', 0.0):.2f} s "
+                      f"(the lease is {hb.get('lease_ms')} ms)",
+                      **{k: v for k, v in hb.items() if isinstance(v, (int, float))})

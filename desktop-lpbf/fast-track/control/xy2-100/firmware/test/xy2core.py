@@ -33,8 +33,17 @@ def build() -> C.CDLL:
     out = HERE / "build" / "libxy2core.so"
     srcs = [HERE.parent / "core" / "xy2_core.c", HERE.parent / "core" / "xy2_core.h", HERE / "host_plat.c",
             HERE / "Makefile"]
-    if not out.exists() or out.stat().st_mtime < max(s.stat().st_mtime for s in srcs):
-        subprocess.run(["make", "-s", "-B", "-C", str(HERE)], check=True)
+    # One build at a time: four pytest workers on a fresh checkout each found no library and ran make at once, and
+    # some then loaded a file another was still writing. The others wait here and find it built.
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out.parent / ".lock", "w") as lock:
+        try:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        except ImportError:                                    # no fcntl (Windows): as before
+            pass
+        if not out.exists() or out.stat().st_mtime < max(s.stat().st_mtime for s in srcs):
+            subprocess.run(["make", "-s", "-B", "-C", str(HERE)], check=True)
     lib = C.CDLL(str(out))
     P = C.c_void_p
     lib.t_new.restype = P

@@ -33,7 +33,8 @@ lease comes from the supervisor's loop, so the beat stops when the loop does.
 The three times are `HostBeat`'s arguments: `stale_s`, `period_s` and `lease_ms`. `stale_s` must be longer than the
 longest pause the supervisor's loop makes in a good build. `HostBeat.stats()` keeps the longest gap between two
 check-ins with the controller armed (`worst_checkin_gap_armed_s`), the longest of all (`worst_checkin_gap_s`) and
-the longest between two feeds; the driver puts them in the build file with the controller's versions. It also counts
+the longest between two feeds; the supervisor writes them into the build file with the controller's versions when
+it disarms the controller, and logs them (`HOST_BEAT`). It also counts
 the periods whose feed did not go out because of the port (`errors`) and the feeder's tries at opening it again and
 the ones that found the Pico (`reopen_tries`, `reopened`). Read the armed
 figure after a dry run before choosing a shorter `stale_s`. The other one reads 2.0 s on every complete run,

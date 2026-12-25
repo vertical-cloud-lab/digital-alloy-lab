@@ -15,6 +15,7 @@ JoinError and the test fails: the lists need another look.
 
 None of this is a safety function.
 """
+import hashlib
 import pathlib
 import shutil
 import subprocess
@@ -71,9 +72,20 @@ def _layer_fields(ours: str, theirs: str) -> str:
     return head + "," + tail + ours
 
 
+def _ours_is(ours: str, digest: str, what: str) -> None:
+    """A rule that keeps PR 510's side of a conflict whole was written for one text on this branch's side. If this
+    branch changes that text later, the rule would drop the change without a word: stop instead."""
+    got = hashlib.sha256(ours.encode()).hexdigest()[:16]
+    if got != digest:
+        raise JoinError(f"{what}: this branch's side of the conflict is not the text the rule was written for "
+                        f"(sha256 {got}, was {digest}). The rule keeps PR 510's side whole: check that nothing this "
+                        "branch needs there is dropped, then update the digest in tests/pr510_join.py")
+
+
 def _arm_start(ours: str, theirs: str) -> str:
     """supervisor.arm(): PR 510's docstring and its dew-point and pump steps; this branch's steps follow them and
-    merge by themselves."""
+    merge by themselves. This branch's side is only its docstring and the two prompts both branches have."""
+    _ours_is(ours, ARM_START_OURS, "supervisor.arm()")
     return theirs
 
 
@@ -88,6 +100,7 @@ def _armed_event(ours: str, theirs: str) -> str:
 def _layer_body(ours: str, theirs: str) -> str:
     """PR 510 moved the layer loop's body into _layer(). Its version, with this branch's three calls in the scan
     block: the list loaded and started through scanctl, and the controller's report read after the wait."""
+    _ours_is(ours, LAYER_BODY_OURS, "the layer loop's body")
     t = _replace_once(theirs, "planned = self.m.scan.load_layer(layer, self.cfg.laser)\n",
                       "planned = scanctl.load_list(self, k, layer)\n", "_layer(): the list's load")
     t = _replace_once(t, "        self.m.scan.start()\n", "        scanctl.start_list(self, k)\n", "_layer(): the list's start")
@@ -96,6 +109,10 @@ def _layer_body(ours: str, theirs: str) -> str:
                          '        self.log.event("list", "END", f"layer {k}", card_s=self.m.scan.list_time())\n',
                          "_layer(): the list's end")
 
+
+# sha256 (16 hex digits) of this branch's side of the two conflicts whose rules keep PR 510's side whole (_ours_is)
+ARM_START_OURS = "514378f7abf45686"
+LAYER_BODY_OURS = "e4430d07df6409c5"
 
 # file -> [(text found in either side of the conflict, rule)]
 RESOLVE: Dict[str, List[Tuple[str, Callable[[str, str], str]]]] = {
@@ -187,8 +204,10 @@ def join(dest: pathlib.Path, commit: str = PR510) -> dict:
                     raise JoinError(f"{path}: both branches added this file, differently")
                 for name, data in (("ours", o), ("base", b), ("theirs", t)):
                     (tmp / name).write_bytes(data)
-                r = _git("merge-file", "-p", "-L", "ours", "-L", "base", "-L", "theirs", str(tmp / "ours"),
-                         str(tmp / "base"), str(tmp / "theirs"), check=False, cwd=tmp)
+                # merge.conflictStyle is set here: with a user's diff3 or zdiff3 each conflict gets a third part,
+                # which _resolve() does not expect
+                r = _git("-c", "merge.conflictStyle=merge", "merge-file", "-p", "-L", "ours", "-L", "base", "-L",
+                         "theirs", str(tmp / "ours"), str(tmp / "base"), str(tmp / "theirs"), check=False, cwd=tmp)
                 if r.returncode < 0 or r.returncode > 127:
                     raise JoinError(f"{path}: git merge-file failed: {r.stderr.decode()[:300]}")
                 text, how = r.stdout.decode(), "merged"

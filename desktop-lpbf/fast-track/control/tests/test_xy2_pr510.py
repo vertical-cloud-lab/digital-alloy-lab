@@ -156,3 +156,37 @@ def test_s13_an_ended_build_is_taken_up_from_its_state_file(joined, kind, name, 
     assert [row[:4] for row in second["rows"]] == TAKEN_UP and second["holds"] == []
     assert second["lists_run"] == lists                      # a spare board has run only the take-up's three
     assert len(second["reset_presses"]) == 2                 # the first run's, and the take-up's
+
+
+def test_s13_the_join_does_not_depend_on_the_users_conflict_style(tmp_path, monkeypatch):
+    """With merge.conflictStyle set to diff3 in a user's git config, and the temporary folder inside a git repository
+    (git merge-file reads the setting only there), each conflict carries a third part, the base, which the rules took
+    for this branch's side: a conflict marker was then left in the joined files. The join sets the style itself."""
+    import tempfile
+
+    why = pr510_join.missing()
+    if why:
+        pytest.skip(why)
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    monkeypatch.setattr(tempfile, "tempdir", str(repo))
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "merge.conflictStyle")
+    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "diff3")
+    dest = tmp_path / "control"
+    pr510_join.join(dest)
+    for p in (dest / "ftctl").rglob("*.py"):
+        text = p.read_text()
+        assert not any(mark in text for mark in ("|||||||", "<<<<<<<", ">>>>>>>")), p
+        compile(text, str(p), "exec")
+
+
+def test_s13_a_rule_that_keeps_pr510s_side_stops_if_this_branchs_side_changes():
+    """Two rules settle a conflict by taking PR 510's side whole. Each was written for one text on this branch's
+    side; a later change to that text here would be dropped without a word, so the rule stops the join instead."""
+    with pytest.raises(pr510_join.JoinError) as e:
+        pr510_join._arm_start("    def arm(self):\n        something_new()\n", "theirs")
+    assert "not the text the rule was written for" in str(e.value)
+    with pytest.raises(pr510_join.JoinError):
+        pr510_join._layer_body("changed", "theirs")

@@ -199,10 +199,19 @@ def xyrig(square, tmp_path):
 
 
 def spy_laser(r):
-    """Record the order of the laser's configure() and emission(True) and of the scan controller's ARM."""
+    """Record the order of the laser's configure() and emission(True), and of the scan controller's ARM when the
+    rig's driver exists already (after r.supervisor())."""
     calls = []
     m = r.m
     configure, emission = m.laser.configure, m.laser.emission
+    scan = getattr(r, "scan", None)
+    if scan is not None:
+        arm = scan.arm
+
+        def armed():
+            arm()
+            calls.append("ARM")
+        scan.arm = armed
 
     def conf():
         calls.append("configure")
@@ -281,20 +290,21 @@ def test_s3_a_program_start_switches_emission_off(rig):
 # ---------------------------------------------------------------------------------------------------- S4
 @BOTH
 def test_s4_arm_asks_for_the_boards_reset_and_waits_for_permit(xyrig, kind):
-    """S4: the board's latch starts every build cleared (connect() shuts the sample valve). arm() asks for the RESET
-    press after the purge and waits for the controller's PERMIT flag; only then is the laser configured and emission
-    enabled, and the build runs."""
+    """S4: on this rig the board's latch is clear when a build starts (connect() shuts the sample valve, and the rig's
+    latch follows it). arm() asks for the RESET press after the purge and waits for the controller's PERMIT flag;
+    only then is the controller armed, the laser configured and emission enabled, in that order, and the build
+    runs."""
     r = xyrig(kind)
+    r.supervisor()
     calls = spy_laser(r)
-    arm = r.dev.__class__.__name__
-    r.run([0, 1])
+    r.summary = r.sup.run([0, 1])
     assert r.summary["result"] == "complete", r.fault()
-    assert r.prompts == ["safety_reset", "laser_start", "scan_reset"] and arm
+    assert r.prompts == ["safety_reset", "laser_start", "scan_reset"]
     t_press, took = r.presses[0]
     assert took and len(r.presses) == 1
     t = {e["code"]: e["t"] for e in r.log.events if e["kind"] in ("prompt", "scan", "armed")}
     assert t["scan_reset"] < t_press < t["CONTROLLER_READY"] <= t["EMON"]
-    assert calls[:2] == ["configure", "EMON"]
+    assert calls == ["ARM", "configure", "EMON"]
     assert [row["complete"] for row in r.log.layers] == [1.0, 1.0]
     # The review's F18: the button a person can reach is the station's; the board's own is inside its box
     text = r.events("prompt", "scan_reset")[0]["text"]
@@ -320,7 +330,7 @@ def test_s4_missing_board_inputs_are_named(xyrig, kind):
     """S4: RESET can't take while one of the latch's inputs is false. With no host beat on IN4 (finding S1's state)
     the prompt says so, and the fault names it."""
     r = xyrig(kind)
-    r.host_beat = False
+    r.w.at(60.0, lambda w: setattr(r, "host_beat", False))   # lost in the purge (missing at the start: see below)
     r.run([0])
     f = r.fault()
     assert f["code"] == "RTC_ERROR" and "the host beat is missing (IN4" in f["message"]
@@ -455,9 +465,10 @@ def test_s11_the_report_is_logged_with_each_layer(xyrig, kind):
     assert len(reps) == 2 and all(e["data"]["end"] == "END" and e["data"]["frames"] == e["data"]["planned"]
                                   for e in reps)
     from ftctl.logger import read_h5
-    h5 = read_h5(r.summary["paths"]["h5"]) if "paths" in r.summary and "h5" in r.summary["paths"] else None
-    if h5 is not None:
-        assert list(h5["layers"]["scan_end"]) == [1.0, 1.0]
+    h5 = read_h5(r.summary["files"]["hdf5"])                 # and in the build file
+    assert list(h5["layers"]["scan_end"]) == [1.0, 1.0]
+    assert list(h5["layers"]["scan_frames"]) == [row["scan_frames"] for row in r.log.layers]
+    assert list(h5["layers"]["scan_frames_planned"]) == [row["scan_frames_planned"] for row in r.log.layers]
 
 
 def test_s11_a_card_with_no_report_is_left_alone(rig):
@@ -584,9 +595,9 @@ def test_s12_a_list_refused_at_a_layer_is_named(xyrig, kind):
     r.sup.arm = arm_then_tighten
     r.summary = r.sup.run([0, 1])
     f = r.fault()
-    assert f["code"] == "RTC_ERROR" and "layer 0: the scan card did not take the list" in f["message"]
+    assert f["code"] == "FIELD_LIMIT" and "layer 0: the scan card did not take the list" in f["message"]
     assert "GATE_LONG at record" in f["message"] and not r.dev.executed
-    assert Code.RTC_ERROR == scanctl.code_for("LIMIT")
+    assert Code.FIELD_LIMIT == scanctl.code_for("LIMIT") == scanctl.code_for("TOO_LONG")   # as before the purge
 
 
 def test_s12_the_committed_program_is_refused_at_the_start(program, tmp_path):
@@ -980,7 +991,7 @@ def test_the_boards_inputs_prompt_reaches_the_operator(xyrig, kind):
     """The prompt that names a missing latch input (no host beat on IN4 here) is shown to the operator like any
     other, not only written to the log."""
     r = xyrig(kind)
-    r.host_beat = False
+    r.w.at(60.0, lambda w: setattr(r, "host_beat", False))   # lost in the purge
     r.run([0])
     assert "scan_permit_inputs" in r.prompts and r.events("prompt", "scan_permit_inputs")
     assert r.fault()["code"] == "RTC_ERROR" and "host beat is missing" in r.fault()["message"]
@@ -1310,3 +1321,156 @@ def test_the_stop_sequence_goes_on_when_the_report_cannot_be_read(xyrig):
     assert r.fault()["code"] == "RTC_ERROR" and len(r.log.layers) == 1 and "scan_end" not in r.log.layers[0]
     assert r.events("warning", "SCAN_REPORT") and r.events("warning", "SCAN_DISARM")
     assert r.sup.sm.state.name == "STOPPED"
+
+
+def starve_status(r, k, stall_s):
+    """No STATUS reaches the controller for stall_s in the pause after layer k (this program stalled: a long write,
+    the camera). The rig sends the driver's STATUS from its clock and swallows a failed one, as the driver's thread
+    does."""
+    status = r.scan.status
+    quiet = {"until": -1.0}
+
+    def status_or_stalled():
+        if r.clock.now() < quiet["until"]:
+            raise xy2.Xy2Error("(the STATUS thread is starved: nothing is sent)")
+        return status()
+    dwell = r.sup.dwell
+
+    def dwell_then_stall(why):
+        if why == "after the scan" and r.sup.row["layer"] == k:
+            quiet["until"] = r.clock.now() + stall_s
+            r.scan.status = status_or_stalled
+        return dwell(why)
+    r.sup.dwell = dwell_then_stall
+
+
+@BOTH
+def test_a_host_watchdog_trip_in_the_pause_does_not_end_the_build(xyrig, kind):
+    """The controller's host watchdog (250 ms while armed) trips in the pause after layer 0, with no list running:
+    this program did not send STATUS for 0.4 s. Layer 1's start ended the build on the latched HOST_TIMEOUT. It is
+    now logged, cleared and the controller armed again, as a permit lost in the pause is: nothing was cut, and the
+    same stall in a list still cuts that layer and ends the build (S11)."""
+    r = xyrig(kind)
+    r.supervisor()
+    starve_status(r, 0, 0.4)
+    r.summary = r.sup.run([0, 1, 2])
+    assert r.summary["result"] == "complete", r.fault()
+    warn = r.events("warning", "SCAN_HOST_TIMEOUT")
+    assert len(warn) == 1 and "layer 1" in warn[0]["text"] and "HOST_TIMEOUT" in warn[0]["text"]
+    ready = [e["text"] for e in r.events("scan", "CONTROLLER_READY")]
+    assert any("layer 1" in t and "cleared its fault HOST_TIMEOUT" in t and "armed" in t for t in ready)
+    assert r.prompts.count("scan_reset") == 1                # the board's latch never cleared: no second press
+    assert [row["complete"] for row in r.log.layers] == [1.0, 1.0, 1.0]
+
+
+@BOTH
+def test_another_fault_latched_in_the_pause_still_ends_the_build(xyrig, kind):
+    """Only the permit and the host watchdog are taken up between layers. The head's status failing in the pause
+    is the scanner's fault, by its name."""
+    r = xyrig(kind)
+    r.supervisor()
+    dwell = r.sup.dwell
+
+    def dwell_and_fail(why):
+        if why == "after the scan" and r.sup.row["layer"] == 0:
+            r.dev.set_inputs(head_raw=ALL_ONES)
+            r.sup.wait_until(lambda: False, 1.0)
+            r.dev.set_inputs(head_raw=HEALTHY)
+        return dwell(why)
+    r.sup.dwell = dwell_and_fail
+    r.summary = r.sup.run([0, 1, 2])
+    f = r.fault()
+    assert f["code"] == "SCANNER_FAULT" and "latched a fault in the pause" in f["message"] and "HEAD_STATUS" in f["message"]
+    assert r.summary["layers_done"] == 1
+
+
+@BOTH
+def test_the_host_beats_counts_over_the_build_are_in_the_build_file(xyrig, kind):
+    """The build file's record of the controller was written at connect(), before the host beat's first feed, so
+    its counts and worst gaps were those of a beat that had not started. It is written again when the controller
+    is disarmed, and logged."""
+    import json
+
+    from ftctl.logger import read_h5
+    r = xyrig(kind, beat=True)
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    rec = json.loads(read_h5(r.summary["files"]["hdf5"])["attrs"]["scan_controller"])
+    hb = rec["host_beat"]
+    assert rec["fw_version"] and hb["fed"] > 100 and hb["withheld"] == 0
+    assert 0 < hb["worst_checkin_gap_armed_s"] < hb["stale_s"] and 0 < hb["worst_feed_gap_s"] < hb["lease_ms"] / 1e3
+    ev = r.events("scan", "HOST_BEAT")
+    assert len(ev) == 1 and ev[0]["data"]["fed"] == hb["fed"]
+    assert ev[0]["data"]["worst_checkin_gap_armed_s"] == hb["worst_checkin_gap_armed_s"]
+
+
+@BOTH
+def test_a_run_left_hot_disarms_the_controller_too(xyrig, kind):
+    """run(finish=False) leaves the box hot and under argon, and the controller disarmed as finish() does: armed,
+    it would latch PERMIT when the next run's connect() shuts the sample valve."""
+    r = xyrig(kind)
+    r.run([0], finish=False)
+    assert r.summary["result"] == "complete" and not r.dev.armed and r.controller_fault() == ""
+    assert not r.w.emission
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    assert not any("cleared" in e["text"] for e in r.events("scan", "CONTROLLER_READY"))
+
+
+def test_a_scan_card_error_outside_a_layers_steps_is_the_cards_fault(xyrig):
+    """run(): a ScanCardError that no step catches (here from the driver's open(): no reply to PING) ends the run as
+    the scan card's fault under its own name, not as INTERNAL_ERROR."""
+    r = xyrig("fake")
+    r.supervisor()
+    port = UsbPort(r.dev)
+    port.unplugged = True
+    r.scan.link = xy2.SerialLink("/dev/ttyACM0", serial_port=port)
+    r.summary = r.sup.run([0])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR" and f["message"].startswith("scan card: the scan controller's port /dev/ttyACM0")
+
+
+@BOTH
+def test_no_host_beat_at_the_start_stops_the_build_before_the_purge(xyrig, kind):
+    """The board reports no host beat on IN4 when the program starts (the beat Pico's wire is off, or there is no
+    beat Pico). It was named at arm(), 17 minutes of purge and heating later. A beat that only starts a moment
+    after connect() is waited for."""
+    r = xyrig(kind)
+    r.host_beat = False
+    r.step()                                                 # the board's inputs as they are now
+    r.run([0, 1])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR" and "no host beat on IN4" in f["message"] and "Nothing was purged" in f["message"]
+    assert r.clock.now() < 10.0 and not r.prompts and not r.m.io.out["ARGON"] and not r.dev.executed
+    r2 = xyrig(kind)
+    r2.host_beat = False
+    r2.step()
+    r2.w.at(1.0, lambda w: setattr(r2, "host_beat", True))
+    r2.run([0])
+    assert r2.summary["result"] == "complete", r2.fault()
+
+
+@BOTH
+def test_no_limits_block_stops_the_build_before_the_purge(xyrig, kind):
+    """A new board: no valid limits block in its flash, so the controller runs on its built-in defaults and refuses
+    to arm. That too was found at arm(), after the purge."""
+    r = xyrig(kind, flash=None)
+    r.run([0, 1])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR" and "no valid limits block" in f["message"] and "Nothing was purged" in f["message"]
+    assert r.clock.now() < 10.0 and not r.prompts and not r.m.io.out["ARGON"]
+
+
+@BOTH
+def test_firmware_older_than_the_driver_needs_is_refused_by_name(program, kind):
+    """PONG's firmware version: the fake reports the version of the firmware it stands for, which is the core's; a
+    controller older than the driver can read is refused at open() by that name, not by a ValueError from its limits
+    block."""
+    card, dev, cfg = make(program, kind)
+    assert card.pong["fw_version"] == xy2.FW_VERSION >= xy2.FW_MIN and xy2.fw_text(0x00020005) == "2.0.5"
+    if kind == "fake":
+        old = FakeXy2Device(ticks_per_status=2000)
+        old.fw_version = xy2.FW_MIN - 1
+        with pytest.raises(xy2.Xy2Error) as e:
+            Xy2Scan(cfg, program.timing(), link=old, heartbeat_hz=0, reply_timeout_s=0.02).open()
+        assert "firmware is 2.0.2" in str(e.value) and "needs 2.0.3 or later" in str(e.value)

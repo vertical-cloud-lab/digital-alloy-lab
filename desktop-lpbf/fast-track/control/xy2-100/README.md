@@ -320,10 +320,10 @@ test is still to run (§5.3).
 | Piece | What it does | Checked by |
 |---|---|---|
 | [`PROTOCOL.md`](PROTOCOL.md) (v2) | The link: packets, two lists of up to 16,384 records, the checks at LIST_END (refuse, never clamp), the limits block in flash, STATUS and REPORT | The two implementations below, held to each other |
-| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (37 tests) |
+| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (63 tests) |
 | [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.5 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
-| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (165 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
+| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (180 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
 | [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (23 tests, simulated clock); not run on a Pico |
 
 How the Pico runs frames:
@@ -364,7 +364,7 @@ python -m pytest tests/test_xy2.py tests/test_xy2_firmware.py tests/test_xy2_pio
 | FW-5 | Speed floor at LIST_END | Done | `SPEED_FLOOR` (MARK_SPEED), `MARK_SHORT` (zero length included) and `RUN_SLOW`: a run's travel over its gate-on time, laser and polygon delays included | Host: the same rule and record as Python on 1,000 program lists and 2,500 fuzzed ones |
 | FW-6 | Power ceiling | Done | `POWER` refuses any code over `power_max`, a MARK_RAMP end included; no clamping. The analog clamp is the board's | Host |
 | FW-7 | Field box | Done | `BOX` for every point at LIST_END, and for GOTO; `CORR` at CORR_END refuses entries over `corr_max` | Host |
-| FW-8 | Limits block | Done | 128 bytes in flash, loaded at boot, hash in PONG, STATUS and REPORT. Written only with the SERVICE jumper fitted and disarmed, with a write count. It carries the installed board's own gate-on time limit (`board_gate_max`), and each bed's longest gate-on time is at most 0.9 of it (the system review's B1; `xy2.default_limits(board_dwell_s=...)`) | Host |
+| FW-8 | Limits block | Done | 128 bytes in flash, loaded at boot, hash in PONG, STATUS and REPORT. Written only with the SERVICE jumper fitted and disarmed, with a write count. It carries the installed board's own gate-on time limit (`board_gate_max`). The firmware takes no list for a bed whose longest gate-on time is not below it (rule 18), and the block `xy2.default_limits(board_dwell_s=...)` makes gives each bed at most 0.9 of it (the system review's B1; the 0.9 is that function's, not a rule of the firmware) | Host |
 | FW-9 | Head status into the gate | Done | A frame is "head OK" only with the status word's fixed bits and its two equal bytes, whatever the masks are, so a missing or unpowered head (all ones) refuses ARM and stops a list with no mask set (the system review's S2). On top of that the mask is CONFIG's OR the limits block's floor; the driver sends PowerOK and TempOK by default. The word's place in the frame (`status_shift`) and its bits are confirmed on the bench (PROTOCOL §6) | Host; the STATUS sampling simulated |
 | FW-10 | The chain as an input | Done | SAFETY_OK (IN3) low stops the list (INTERLOCK) and refuses ARM | Host |
 | FW-11 | One choke point, fixed timing | Done | Frames come from PIO and DMA; gate and position in the same frame, and power at a fixed point in it. One call (in EXECUTE, after its checks) lets the gate through | Simulated; the bench's logic analyzer is next |
@@ -414,9 +414,35 @@ here has run on hardware.
 | S11: a layer the controller cut short was logged complete | After every list the supervisor reads the controller's report. A layer is complete only if the report says END with every planned frame and no fault of its own; otherwise the build stops with the controller's own name for the fault and its cause. The layer table has three more columns: `scan_end`, `scan_frames`, `scan_frames_planned`. A fault latched after a list's last frame belongs to the pause: it is logged, and the next layer's start deals with it |
 | S12: layers were refused after the purge | `check_recipe()` runs every layer through the controller's list rules, against the limits it reported, before anything is purged or heated. The fault gives the count, the first layer, the rule and the record |
 | S1: nothing made the host beat for IN4 | [`host-beat/`](host-beat/README.md): the beat runs only while the supervisor's loop checks in. If the loop hangs, the board's latch clears in under 3 s and the controller cuts the list. A beat on IN4 that the program isn't sending stops the run at the start |
-| B1: gate-on limits above the board's own timer | The limits block records the installed board's own time limit (`board_gate_max`), each bed's limit is at most 0.9 of it, and a bed that isn't below it takes no list (`GATE_BOARD`). Until the board is measured with JP2 fitted, the T3 bed's contours are refused |
+| B1: gate-on limits above the board's own timer | The limits block records the installed board's own time limit (`board_gate_max`), a bed whose limit isn't below it takes no list (`GATE_BOARD`), and the block `default_limits()` makes gives each bed at most 0.9 of it. Until the board is measured with JP2 fitted, the T3 bed's contours are refused |
 | S13: hold, resume and take-up with PR 510 | Tested on a joined copy made in a temporary folder (below). PR 510 is not merged here |
 | F23, the review's note on the S2 fix: one bad status frame ends a build, and nothing said how often a frame fails | Firmware 2.0.4 counts every status frame it reads from the head and every one that fails the check, and STATUS reports both counts with the last frame that failed (PROTOCOL §2.1, §4). The supervisor logs a rise in the count after each layer and at the end of a run (`SCAN_HEAD_FRAMES`), and a HEAD_STATUS fault's message names the frame that failed even when the next one is healthy. The controller still stops on the first bad frame its poll sees (see "Still open") |
+
+**What the fresh reviews of these fixes found.** After the nine fixes, two fresh reviewers read the changed code and
+probed it. Their first pass was not clean. What it found is fixed, each with a test that fails on the code before:
+
+| Found | What happens now |
+|---|---|
+| A fault raised while the operator is asked for the board's RESET (the room's O₂ alarm, an operator's stop) was renamed `RTC_ERROR`, and the room alarm then left the argon request on | It keeps its own code and actions. The prompt that names a missing latch input now reaches the operator as well as the log |
+| A list loaded after one that was cut short could mark from where the mirrors had stopped to its first vector's end | The first record that moves is always a jump, and `load_layer()` plans from the position the controller reports |
+| A fault latched between a list's load and its start lost its code | `scanctl.refused()` takes the latched fault's code when the refusal has no name of its own |
+| A layer of more records than a list holds (16,384) passed the check before the purge | `layer_check()` refuses it (`TOO_LONG`) |
+| A pulled USB cable ended the build as `INTERNAL_ERROR`, and killed the driver's STATUS thread | The links turn the port's error into the driver's own (`RTC_ERROR`, naming the port) |
+| `safe_stop()` disarmed the controller before it stopped the stages, so a dead link's retries delayed them | It disarms last, after the stages, the heaters and the argon |
+| 2 of 8 cut layers had no report in their row | `safe_stop()` reads the report of a list that a fault cut (`scanctl.cut_report`). A list that was loaded and never started reports `NONE` with no frames |
+| The gate-on limit was checked for each run, not for the time the gate stays on: six 61 ms marks in a row were accepted and held the gate 368 ms | Rule 13 limits the gate-on stretch, in C and in Python (firmware 2.0.5; PROTOCOL §3.2) |
+| A board time typed in the wrong unit (430 for 430 ms) left rule 18 nothing to refuse | `default_limits(board_dwell_s=)` takes only 0.05 to 1.0 s, and a block's `board_gate_max` is at most 1 s |
+| The controller's host watchdog tripping in the pause between two layers ended the build | Logged, cleared and re-armed at the next layer (the table below) |
+| The host beat's counts and worst gaps were written to the build file at `connect()`, before the first feed | Written again when the controller is disarmed, and logged (`HOST_BEAT`) |
+| No limits block, or no host beat, was named only at `arm()`, after the purge and the heating | Both stop the build before the purge (`scanctl.check_controller`) |
+| A list refused at a layer was `RTC_ERROR`, and the same refusal before the purge `FIELD_LIMIT` | `FIELD_LIMIT` in both places |
+| Firmware older than the driver can read gave a bare `ValueError` | `open()` refuses it by name (2.0.3 is the oldest), and the fake reports the version it stands for |
+| The beat Pico's `Timer` was not kept in a name (MicroPython can collect it and stop the wave); an over-long line's tail was read as a command; the feeder never opened its port again after the Pico re-enumerated | Fixed in `host-beat/main.py` and `hw/beat.py`. Not run on a Pico: [`host-beat/README.md`](host-beat/README.md) gives the bench checks |
+| Three tests did not test what they said (an HDF5 check that never ran, an arming-order check that passed with the order wrong, two paths with no test) | Rewritten, and checked by breaking the code they guard |
+| Four test workers on a fresh checkout each built the C core at once, and some loaded a half-written library (7 of 100 loads) | The host build takes a lock |
+
+Not changed: a laser that refuses EMOFF at `connect()` still ends the run as `INTERNAL_ERROR`, as every error of the
+laser's driver does in this supervisor.
 
 **Fault codes.** No code was added. The controller's faults come up under the supervisor's existing ones, with the
 controller's own name and cause in the message:
@@ -427,8 +453,11 @@ controller's own name and cause in the message:
 | HEAD_STATUS, or ARM refused for the head | `SCANNER_FAULT`, with the raw status frame and what is wrong with it |
 | PERMIT lost because the O₂ relay opened | `O2_HIGH` |
 | The latch's inputs never come true at `arm()`, with the O₂ relay open | `O2_TIMEOUT` |
-| Layers the list rules refuse, at the recipe check | `FIELD_LIMIT` |
-| Anything else: PERMIT for another cause, HOST_TIMEOUT, UNDERRUN, STOPPED, a refused command, a dead USB link, the beat Pico missing or wrong, RESET never pressed | `RTC_ERROR` |
+| Layers the list rules refuse, or with more records than a list holds: at the recipe check, and again when a list is loaded | `FIELD_LIMIT` |
+| A fault latched between a list's load and its start | The latched fault's own code, as in the rows above |
+| HOST_TIMEOUT latched in the pause between two layers (this program stalled with no list running) | No fault: logged (`SCAN_HOST_TIMEOUT`), cleared, and the controller armed again. In a list it cuts the layer and ends the build |
+| No valid limits block, or no host beat on IN4 a few seconds after `connect()` | `RTC_ERROR`, before the purge |
+| Anything else: PERMIT for another cause, HOST_TIMEOUT in a list, UNDERRUN, STOPPED, a refused command, a dead or unplugged USB link, the beat Pico missing or wrong, RESET never pressed | `RTC_ERROR` |
 
 **What PR 510 needs** (its supervisor has hold, resume and the take-up of an ended build; this branch has neither).
 [`tests/pr510_join.py`](../tests/pr510_join.py) joins the two in a temporary folder with a three-way merge of each
@@ -449,6 +478,9 @@ All pass, and PR 510's own 301 tests pass on the joined copy (300 passed, 1 skip
 4. Its fault table and layer-table columns need the rows above.
 5. The hold's loop polls once a second, against the beat feeder's 2 s limit. If PR 510 lengthens that poll, the
    board's latch clears in every hold.
+6. Its `safe_stop()` inserts the recorder's stop at place 5 of the stop sequence's steps. This branch keeps the
+   first five steps as they were and disarms the controller after all of them, so the two merge without a conflict.
+   Inserting by the step's name would not depend on that.
 
 The joined test also found a fault in this branch, now fixed: after a list that was cut short, the driver planned
 the next list's first jump from the park point, so the redo of a held layer came out a few frames off its plan and

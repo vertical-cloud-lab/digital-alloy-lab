@@ -173,7 +173,7 @@ Well formed means:
   settings and its parts' tolerances (simulated), and a number far above that (43,000,000, from 430 ms typed as
   430 seconds) would leave rule 18 nothing to refuse.
 
-`xy2.default_limits(board_dwell_s=...)` makes the block for a board whose time limit was measured: each bed gets what its programs need (67.7 ms for the round beds and S2, 300 ms for the T3 bars), and never more than 0.9 of the board's time (0.9 is an estimate for the timer's drift, not a measured figure). With no time given it is made for 75.3 ms, so the T3 bed's 292.7 ms contours are refused (`GATE_LONG`) until the board has JP2 fitted, its time measured that way, and the block written from it. A board that measures under 325 ms with JP2 fitted is too short for those contours with a tenth in hand, and they stay refused. `board_dwell_s` is typed by hand and is in seconds: `default_limits` and `gate_limit_ticks` raise `ValueError` for a value that is not a real number from 0.05 to 1.0 (430, 75.3 and `True` are refused), so a slip of units can't put `board_gate_max` out of rule 18's reach.
+`xy2.default_limits(board_dwell_s=...)` makes the block for a board whose time limit was measured: each bed gets what its programs need (67.77 ms for the round beds and S2, 300 ms for the T3 bars), and never more than 0.9 of the board's time (0.9 is an estimate for the timer's drift, not a measured figure). With no time given it is made for 75.3 ms, so the T3 bed's 292.7 ms contours are refused (`GATE_LONG`) until the board has JP2 fitted, its time measured that way, and the block written from it. A board that measures under 325 ms with JP2 fitted is too short for those contours with a tenth in hand, and they stay refused. `board_dwell_s` is typed by hand and is in seconds: `default_limits` and `gate_limit_ticks` raise `ValueError` for a value that is not a real number from 0.05 to 1.0 (430, 75.3 and `True` are refused), so a slip of units can't put `board_gate_max` out of rule 18's reach.
 
 ## 3. List records (12 bytes: `op u8`, `flags u8`, `rsv u16`, `a i32`, `b i32`)
 
@@ -290,7 +290,7 @@ A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
 
 | field | type | meaning |
 |---|---|---|
-| `flags` | u32 | bit 0 busy, 1 armed, 2 list 1 valid, 3 list 2 valid, 4 fault latched, 5 SAFETY_OK (IN3), 6 gate enabled (armed, no fault, SAFETY_OK, PERMIT and HW_ARM), 7 correction enabled, 8 head OK (by the mask), 9 PERMIT (GP0, the permit latch), 10 HOST_OK (GP20, permit P2), 11 O2_OK (IN1), 12 VALVE_OPEN (IN2), 13 SERVICE (JP1 fitted), 14 LASER_PG (GP12), 15 HW_ARM (GP14: SYNC_OK AND HB_OK), 16 limits valid (a good block from flash) |
+| `flags` | u32 | bit 0 busy, 1 armed, 2 list 1 valid, 3 list 2 valid, 4 fault latched, 5 SAFETY_OK (IN3), 6 gate enabled (armed, no fault, SAFETY_OK, PERMIT and HW_ARM), 7 correction enabled, 8 head OK (the frame is a head's, §2.1, and every bit the masks require reads 1), 9 PERMIT (GP0, the permit latch), 10 HOST_OK (GP20, permit P2), 11 O2_OK (IN1), 12 VALVE_OPEN (IN2), 13 SERVICE (JP1 fitted), 14 LASER_PG (GP12), 15 HW_ARM (GP14: SYNC_OK AND HB_OK), 16 limits valid (a good block from flash) |
 | `fault` | u16 | 0 none, 1 HOST_TIMEOUT, 2 INTERLOCK, 3 UNDERRUN, 4 WATCHDOG_RESET, 5 HEAD_STATUS, 6 LIST_ERROR, 7 STOPPED, 8 PERMIT, 9 HW |
 | `list` | u8 | the list running (0 none) |
 | `pos` | u32 | records done in the running list |

@@ -156,10 +156,10 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | INTERLOCK_OPEN | G9SE status output low | the G9SE opens both laser loops; K3 pulls the RTC5's /STOP low |
 | LASER_FAULT | Error/Ready low; STA bits 1, 6, 19, 24, 25, 29, 30, 31; supply dropped with the chain closed | the laser's own protection |
 | BACK_REFLECTION | STA bit 3, polled at 5 Hz while scanning, and read once before arming: the supervisor won't arm on a standing alarm (issue 451) | the laser, if it has the protection |
-| SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`) | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
+| SCANNER_FAULT | head PowerOK or TempOK lost (`get_head_status`); or the Pico 2 controller's HEAD_STATUS fault or HEAD refusal | RTC5: `set_laser_control` bits 16, 17, 19, 20, 28 suppress LASERON and stop the list |
 | COOLING_FAULT | scan head water flow switch open | - |
 | DOOR_SIGN_DARK | only with the optional lit door sign fitted (`Config.door_sign = True`): its interlock relay (SIGN_LIT) open while SAFETY_OK is high: refuses to arm, or stops the build (#412) | - (the sign warns; the chain doesn't depend on it) |
-| RTC_ERROR | `get_last_error` ≠ 0, or a list running > 1 s past its plan | - |
+| RTC_ERROR | `get_last_error` ≠ 0, or a list running > 1 s past its plan; or a refusal or latched fault of the Pico 2 controller with no code of its own, named in the message (`xy2-100/README.md` §5.4) | - |
 | O2_HIGH | O₂ > 1500 ppm during a scan, or with the loop's blower on after the purge (#426), or a box O₂ signal lost (4-20 mA < 3.6 mA), or a trace cell that never rose after its valve opened in the purge (§1.1) | - |
 | O2_TIMEOUT | the purge, or a hold, does not get under 1000 ppm in time | - |
 | ROOM_O2_LOW | the room monitor's relay, its 4-20 mA below 19.5 %, or that signal lost | the OX-6 relay drops K4, which closes both argon valves (and stops the loop's blower, if fitted) |
@@ -175,7 +175,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | OPERATOR_STOP, INTERNAL_ERROR | stop request; an exception in a driver | - |
 | ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
 | GAS_FLOW_LOST | the loop only (§1.6): the nozzle's flow switch (LOOP_FLOW_OK) or the box pressure switch (BOX_P_OK, +2 mbar) open for 1 s while armed, or for 60 s in the purge (the blower feeds the trace O₂ sample, and it can't start until the argon has the box over +2 mbar), from 5 s after the blower starts; a warning otherwise | BOX_P_OK and K4 are in the blower relay's coil: a box that can't hold +2 mbar, or a room O₂ alarm, stops the blower |
-| FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
+| FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`); or a layer whose list the Pico 2 controller's rules refuse | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 | BR_RULE | a vector of the recipe (before the purge), or of a layer as released, breaking a back-reflection rule: within 15 mm of the lens axis, or marked slower than 100 mm/s (a parked beam); outward hatch too, if `BackReflection.direction` is `"enforce"` (with the default `"inward"` the supervisor turns the hatch first) (§1.5; tested in `tests/test_backref.py`) | the laser's back-reflection protection, if it has it |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its

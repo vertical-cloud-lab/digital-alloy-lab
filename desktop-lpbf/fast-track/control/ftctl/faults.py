@@ -56,7 +56,9 @@ TABLE = {
                            "as LASER_FAULT; the build is not resumed until the plate and the layer are inspected "
                            "(Edison round 2 ranks back reflection the top risk for the used laser)",
                            "the laser's back-reflection protection, if this unit has it (ask IPG with the serial)"),
-    Code.SCANNER_FAULT: ("RTC5 get_head_status: Power or Temperature status not OK (XY2-100 status via the converter)",
+    Code.SCANNER_FAULT: ("RTC5 get_head_status: Power or Temperature status not OK (XY2-100 status via the converter); "
+                         "or the Pico 2 controller's HEAD_STATUS fault or HEAD refusal (the head's status frame failed "
+                         "its check)",
                          "stop_execution, EMOFF, stop stages",
                          "set_laser_control bits 16, 17, 19, 20 + 28: the RTC5 suppresses the laser signals and stops "
                          "the list on its own"),
@@ -67,7 +69,10 @@ TABLE = {
                           "refuse to arm; while armed: stop_execution, EMOFF, stop stages, SAFE_STOP. Fix the sign "
                           "before the next build",
                           "- (the sign warns people outside the strip doors; the chain does not depend on it)"),
-    Code.RTC_ERROR: ("get_last_error != 0, or a list that runs past its planned time by > 1 s", "stop_execution, EMOFF",
+    Code.RTC_ERROR: ("get_last_error != 0, or a list that runs past its planned time by > 1 s; or a refusal or latched "
+                     "fault of the Pico 2 controller that has no code of its own (its board's permit not set or lost, "
+                     "the board's gate-on time limit, no limits block, no host beat, a dead link), named in the "
+                     "message (ftctl/scanctl.py)", "stop_execution, EMOFF",
                      "-"),
     Code.O2_HIGH: ("box O2 > o2_trip_ppm while a layer is being scanned, or, with the loop fitted (#426), at any time "
                    "after the purge while the blower is on (air drawn in on its suction side); also a box O2 signal "
@@ -116,7 +121,9 @@ TABLE = {
                     "the enable relay's NC contacts: unpowered, the recipe reaches the laser; the power ceiling clamp"),
     Code.FIELD_LIMIT: ("a vector of the recipe (checked before the purge) or of a layer's list as released (checked just "
                        "before it is loaded) lies outside the state's scan field: the largest round field every aperture "
-                       "passes (cad/ft_checks.py field_limits, #363), or outside the bed (config.ScanField, field.py)",
+                       "passes (cad/ft_checks.py field_limits, #363), or outside the bed (config.ScanField, field.py); "
+                       "or a layer whose list the Pico 2 controller's rules refuse (before the purge, and when the "
+                       "list is loaded)",
                        "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
                        "a beam on an aperture's edge heats it: the window-ring and beam-tube thermocouples (WINDOW_HOT, "
                        "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),

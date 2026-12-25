@@ -47,6 +47,9 @@ from .rtc5 import Rtc5Scan
 
 # ---------------------------------------------------------------------------------------------------- protocol v2
 PROTO = 2
+FW_VERSION = 0x00020005           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
+FW_MIN = 0x00020003               # the oldest the driver works with: from it the limits block carries the board's own
+#                                   gate-on time, and a block without it is not one this file can read
 TICK = 10e-6                      # one XY2-100 frame
 CELLS = 20                        # 0.5 us cells a frame
 FIELD_MAX16 = 32767
@@ -111,6 +114,11 @@ STUCK = (0x00000, 0xFFFFF)
 STATUS_SHIFT = 1                  # the documented frame
 STATUS_SHIFT_MAX = 4              # a 16-bit word in a 20-bit frame
 HEAD_OK_WORD = 0xFDFD             # everything OK, reserved bits reading 1 (RTC5 manual p. 266), in both bytes
+
+
+def fw_text(version: int) -> str:
+    """A firmware version as PONG carries it (0x00020005) in words: 2.0.5."""
+    return f"{version >> 16 & 0xFFFF}.{version >> 8 & 0xFF}.{version & 0xFF}"
 
 
 def head_frame(word: int = HEAD_OK_WORD, shift: int = STATUS_SHIFT, control: int = 0b011) -> int:
@@ -521,7 +529,7 @@ def default_limits(cfg: Optional[Config] = None, dac_full_V: float = 10.0,
 
     board_dwell_s is that time as measured on the installed board with JP2 as fitted (bring-up step 8). Without it the
     block is made for the shortest time the board could have with JP2 open (75.3 ms, simulated): the round beds and S2
-    get 67.7 ms, and so does the T3 bed, whose 292.7 ms contours are then refused when the layers are checked. A T3
+    get 67.77 ms, and so does the T3 bed, whose 292.7 ms contours are then refused when the layers are checked. A T3
     build needs JP2 fitted, the board's time measured that way, and this block written from it: the T3 bed then gets
     300 ms, or less on a board that measures under 333 ms (a board under 325 ms is too short for the T3 contours
     with a tenth in hand, and they stay refused). The Pico can't read JP2, so this number is what stands for it.
@@ -1013,6 +1021,10 @@ class Xy2Scan(ScanCard):
         if proto != PROTO:
             raise Xy2Error(f"controller speaks protocol {proto}, this driver {PROTO}")
         proto, fw, build, up, lhash, lwrites, lstate = PONG_FMT.unpack_from(rp)
+        if fw < FW_MIN:                   # said here, by name: its limits block would not even unpack
+            raise Xy2Error(f"the scan controller's firmware is {fw_text(fw)}, and this driver needs {fw_text(FW_MIN)} "
+                           f"or later (it is written for {fw_text(FW_VERSION)}): build xy2-100/firmware/pico and flash "
+                           "it")
         self.pong = dict(proto=proto, fw_version=fw, build_id=build, uptime_ms=up, limits_hash=lhash,
                          limits_writes=lwrites, limits_state=lstate)
         self.limits_state = lstate
@@ -1287,8 +1299,10 @@ class Xy2Scan(ScanCard):
         start = self.park() if st["flags"] & FL_BUSY else (st["x"], st["y"])
         blob, info = self.build_records(layer, start=start)
         bad = self.check(blob)
-        if bad is not None:
-            raise Xy2Error(f"the layer breaks the controller's limits: {self.refusal_text(blob, bad)}")
+        if bad is not None:               # the controller's own answer would be NAK LIMIT
+            e = Xy2Error(f"the layer breaks the controller's limits: {self.refusal_text(blob, bad)}")
+            e.refusal = "LIMIT"
+            raise e
         lst = 2 if self.list_no == 1 else 1                        # the list not running: load while the other runs
         self.upload(lst, blob)
         self.list_no = lst
@@ -1374,7 +1388,7 @@ class Xy2Scan(ScanCard):
         if fl & FL_SERVICE:
             note.append("the SERVICE jumper is fitted")
         return dict(permit=bool(fl & FL_PERMIT), waiting=waiting, safety_ok=bool(fl & FL_SAFETY_OK),
-                    armed=bool(fl & FL_ARMED), busy=bool(fl & FL_BUSY),
+                    armed=bool(fl & FL_ARMED), busy=bool(fl & FL_BUSY), limits_valid=bool(fl & FL_LIMITS_VALID),
                     fault=FAULT_NAMES.get(fault, str(fault)) if fault else "",
                     cause=[k for bit, k in PD_KEYS if st["permit_drop"] & bit] if fault == F_PERMIT else [],
                     note="; ".join(note), head_frames=st["head_frames"], head_bad_frames=st["head_bad_frames"],
@@ -1507,6 +1521,7 @@ class FakeXy2Device:
         self.head_raw = head_frame()                               # a healthy head: 0xFDFD at the documented place
         self.head_frames = 0                                       # the head's status frames read, and the ones that
         self.head_bad_frames = 0                                   # failed the check; both wrap (firmware 2.0.4)
+        self.fw_version = FW_VERSION                               # what PONG reports
         self.head_bad_raw: Optional[int] = None                    # the last frame that failed
         self._head_seen = 0                                        # the device's frames already in the two counts
         self._ticks_passed = 0                                     # with ticks_per_status: the frames STATUS has run
@@ -1724,7 +1739,7 @@ class FakeXy2Device:
         busy = self.run is not None
         locked = self.armed or busy                                # FW-15: nothing that moves the beam changes now
         if t == PING:
-            self._reply(seq, R_PONG, PONG_FMT.pack(PROTO, 0x00020000, 0xF7C0DE, int((self.clock() - self.boot) * 1000),
+            self._reply(seq, R_PONG, PONG_FMT.pack(PROTO, self.fw_version, 0xF7C0DE, int((self.clock() - self.boot) * 1000),
                                                    self.lim.hash, self.lim.writes, 0 if self.lim_valid else 1))
         elif t == CONFIG:
             if len(p) != CONFIG_FMT.size:
