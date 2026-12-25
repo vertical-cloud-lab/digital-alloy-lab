@@ -125,7 +125,10 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    pays for a $300 atomization. Screening compositions in stages would need a multi-step or
    budget-aware rule. Keep the knowledge gradient's 8 fantasies and 257 inner points: 32
    fantasies or 1025 inner points changed which near-tied candidate won but not the regret or the
-   groups chosen, at 3.5 times the acquisition time (a probe on 8 seeds).
+   groups chosen, at 3.5 times the acquisition time (a probe on 8 seeds). **Two gaps qualify this
+   recommendation until they are checked** (written down on 2026-12-25, see the caveats): pKGFN
+   searched a weaker candidate set than EIFN (16 candidates per group and no gradient step, against
+   `optimize_acqf`), and no random-search arm was run.
 
 ## Using it
 
@@ -812,6 +815,19 @@ cheaper of the two).
 
 ## Caveats
 
+- **pKGFN on the LPBF network searched less hard than EIFN, and no random search was run**
+  (written down on 2026-12-25, before any check; untested until PR 468's check). EIFN picks each
+  point with BoTorch's `optimize_acqf` over all 13 inputs (128 Sobol raw samples plus 128
+  `sample_around_best` perturbations, then L-BFGS-B from 4 restarts). pKGFN
+  ([`pkgfn_lpbf.py`](pkgfn_lpbf.py), `pkgfn_step`) scores at most 16 candidates per evaluation
+  group (`group_candidates`: 8 Sobol inputs on random parent records, 8 near the recommendation on
+  the 4 best-scoring parents) and takes the argmax, with no gradient step. For atomization that is
+  at most 12 of the screened compositions at a step, so once 100 or more are screened most aren't
+  considered; the density and tensile groups score only their 16 best-scoring eligible records.
+  This touches recommendation 9 twice: pKGFN's lead over EIFN (a stronger search could raise or
+  lower it) and the 99% of screened compositions that stop at CALPHAD (an atomization outside the
+  12 is never seen). Separately, no arm sampled at random, so the runs don't show how much either
+  method gains over an uninformed policy on this network.
 - **Two benchmarks, most results on one.** Manu has 4 nodes with one or two inputs each (20
   inputs in the SAASBO variant), noiseless node functions, and `M = 8` NUTS draws per node, kept
   small (128 to 256 warmup steps; D adds 32 and 64). The third session added the lab's LPBF
@@ -961,6 +977,12 @@ Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17, 2026-12-20 and 202
 
 Still open:
 
+- **Does pKGFN's result depend on its candidate search, and how does random search do?** (written
+  down on 2026-12-25; being checked in PR 468). pKGFN's 16 candidates per group, with no gradient
+  step, against EIFN's `optimize_acqf` (caveats). Settled by comparing, on saved states, the best
+  knowledge gradient per dollar in each group under the 16-candidate search and a full one
+  (gradient-optimized inputs for every eligible parent, every eligible record where a group adds
+  no inputs), whole-run reruns with the full search, and a 48-seed random-search arm.
 - **Staged screening with a less myopic rule, and real CALPHAD data.** Whether a multi-step or
   budget-aware knowledge gradient atomizes screened compositions and does better, and whether
   real CALPHAD results are worth as little per dollar as the demo file's synthetic ones.

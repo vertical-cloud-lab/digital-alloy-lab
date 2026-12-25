@@ -1,5 +1,13 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-25, two gaps in issue 464's comparison, written down before checking
+> them).** pKGFN scored at most 16 candidates per evaluation group and took the best, with no
+> gradient step, while EIFN searched with BoTorch's `optimize_acqf`; for atomization, the 16 cover
+> at most 12 of the screened compositions at a step. And there is no random-search arm. Both
+> touch pKGFN's lead over EIFN and the 99% of screened compositions that stop at CALPHAD, and
+> their effect is untested until PR 468's check on Dec 25 (caveats 6 and 7 in
+> [Issue 464 caveats](#issue-464-caveats)).
+
 > **Update (2026-12-23, issue 464's answer on all 48 seeds).** The 23 (a) seeds resumed from
 > their died logs (16576486) all finished on Dec 20. Each repeated its whole log exactly as
 > logged (261 to 381 steps, 7,665 in all), then carried on to the full budget
@@ -1314,6 +1322,23 @@ of the 3 h 10 min arrays killed for memory, have regrets to four decimals (5 of 
 they give read 0.0000 and count as 5e-5). (5) The candidate sets
 are discrete (16 per group, half local), and pKGFN is the port's: mixture fantasies, plug-in
 means through the network for the inner value, one step at a time (q = 1).
+
+(6) **The two methods were not searched equally hard** (written down on 2026-12-25, before any
+check; its effect is untested until the check in PR 468). EIFN picks each point with BoTorch's
+`optimize_acqf` over all 13 inputs: 128 Sobol raw samples plus 128 `sample_around_best`
+perturbations, then L-BFGS-B from 4 restarts (up to 100 iterations). pKGFN (`pkgfn_step`) scores
+at most 16 candidates per group (`group_candidates`) and takes the argmax, with no gradient step.
+In a group with new inputs, 8 candidates are Sobol inputs on random parent records and 8 are the
+recommendation's inputs, as they are and perturbed (σ = 0.025), on the 4 best-scoring parents.
+For atomization that is at most 12 of the screened compositions at a step (the 4 best-scoring
+plus 8 random ones), so once 100 or more are screened, most aren't considered at any one step.
+The density and tensile groups, which add no inputs, score only the 16 best-scoring eligible
+records. Two results rest on this search: **pKGFN's lead over EIFN**, which a stronger search
+could raise or lower (a better maximizer of the knowledge gradient isn't always a better choice
+for regret), and **the 99% of screened compositions that stop at CALPHAD**, since an atomization
+whose knowledge gradient per dollar is highest on a composition outside the 12 is never seen.
+(7) **There is no random-search arm.** Neither method was run against random search on this
+network, so these runs don't show how much either gains over an uninformed policy at this budget.
 
 ## Caveats
 
