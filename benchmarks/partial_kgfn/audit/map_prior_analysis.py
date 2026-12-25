@@ -189,6 +189,19 @@ def main() -> None:
                 c = {tag: lg([orc[tag][s][step][key] for s in seeds]) for tag in orc}
                 L.append(f"| {step} | " + " | ".join(short(x, rng) for x in (dm - c["_map"], dm - c[""], dm - c["_point"], c["_map"] - c[""])) + " |")
             L.append("")
+        for wide_kind, narrow_kind in (("dimscaled_r16", "dimscaled"), ("old_r16", "old")):  # the wider search along the run
+            if not (runs.get(wide_kind) and runs.get(narrow_kind)):
+                continue
+            key = P["scores"][0]
+            seeds = sorted(set(runs[wide_kind]) & set(runs[narrow_kind]), key=int)
+            if len(seeds) < 3:
+                continue
+            L += [f"**The wider search along the run** (`{key}`; `{wide_kind}` - `{narrow_kind}`, both on the runner, {len(seeds)} seeds):", "",
+                  "| evaluations after the design | d |", "|---|---|"]
+            for st in (4, 8, 12, 16, 20, 21, 22, 23, 24):
+                L.append(f"| {st} | " + short(lg([runs[wide_kind][s]["history"][st][key] for s in seeds])
+                                             - lg([runs[narrow_kind][s]["history"][st][key] for s in seeds]), rng) + " |")
+            L.append("")
         secs = {k: np.median([r["total_seconds"] for r in v.values()]) for k, v in runs.items()}
         L += ["Median wall-clock per run on the runner (loaded, so only a rough guide): "
               + ", ".join(f"{k} {v:.0f} s" for k, v in secs.items()) + ".", ""]
