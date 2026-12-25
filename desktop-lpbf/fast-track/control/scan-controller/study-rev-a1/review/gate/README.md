@@ -40,7 +40,9 @@ new layout.
 I found nothing else in the gate circuit that argues against ordering round 2. Its layout was not reviewed here.
 
 **Round 4** ([`round4/design.py`](../../round4/design.py), read at commit `d8188339`) already has the first two rows:
-Q2 is Nexperia's BSS138P and R8, R9 are 4.7 kΩ. It also changes U20 and U21 to Lite-On's 6N137S-TA1-L. Its own
+Q2 is Nexperia's BSS138P and R8, R9 are 4.7 kΩ. It also changes U20 and U21 to Lite-On's 6N137S-TA1-L. Its order
+BOM ([`scan-controller-bom.csv`](../../round4/order/jlc/scan-controller-bom.csv), commit `2f9a2604`) lists the same
+parts, with R33 at 10 kΩ and R31, R32 at 1 kΩ as simulated here. Its own
 part check ([`part-checks/REPORT.md`](../../round4/part-checks/REPORT.md)) reran `supply.py`'s cases for that Q2 and
 worked out its off-state margin. What I add is under finding 6 ("Round 4's parts"): no supply case turns the gate
 on at either end of Q2's threshold range, and the bench ramp is still needed. A diff of the two `design.py` files
