@@ -43,7 +43,7 @@ Recommendations, reported next to the best tested alloy:
   a checkout, and the two-line patch is in `upstream.patch`.
 - **Environment:** their pinned versions (`pKGFN_env.yml`: Python 3.9, BoTorch 0.8.4,
   GPyTorch 1.10, NumPy 1.23.5, SciPy 1.10.1), with torch 2.0.1 (CPU). The full list is in
-  `env/pkgfn-requirements.txt`.
+  `requirements/pkgfn-requirements.txt`.
 
 **Every change** (also listed in the docstring of `pkgfn_authors.py`):
 
@@ -164,7 +164,7 @@ starting experiments, it generated one Sobol trial (all 44 runs), then model-bas
 Each run's JSON records these choices (`ax_choices_first_mbm`, `ax_choices_last`, `ax_nodes`).
 Versions: Python 3.14.4, torch 2.16.0+cpu, BoTorch 0.19.0, GPyTorch 1.15.2, linear_operator
 0.6.2, Ax 1.4.0, NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2. The full list is in
-`env/libref-requirements.txt`.
+`requirements/libref-requirements.txt`.
 
 ## Which planners to keep, and which hand-written code to delete
 
@@ -233,11 +233,11 @@ The stored variants without a library version here can't go until one exists:
 ```bash
 # library planners (Ax, BoTorch): Python 3.14
 uv venv -p 3.14 /tmp/libref-venv
-uv pip install --python /tmp/libref-venv/bin/python -r benchmarks/bofn-prelim/library-reference/env/libref-requirements.txt \
+uv pip install --python /tmp/libref-venv/bin/python -r benchmarks/bofn-prelim/library-reference/requirements/libref-requirements.txt \
     --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu
 # the authors' pKGFN: their pinned environment and their code at commit 501924b, plus upstream.patch
 uv venv -p 3.9 /tmp/pkgfn-venv
-uv pip install --python /tmp/pkgfn-venv/bin/python -r benchmarks/bofn-prelim/library-reference/env/pkgfn-requirements.txt \
+uv pip install --python /tmp/pkgfn-venv/bin/python -r benchmarks/bofn-prelim/library-reference/requirements/pkgfn-requirements.txt \
     --index-strategy unsafe-best-match --extra-index-url https://download.pytorch.org/whl/cpu
 git clone https://github.com/frazier-lab/partial_kgfn /tmp/upstream/partial_kgfn
 git -C /tmp/upstream/partial_kgfn checkout 501924b9568f834920e9e5502135107d3be85a02
@@ -273,7 +273,7 @@ example a job array over the lines of a queue file, with
 | `analysis.py` | Tables (best tested, spend to reach a level, recommendations, paired tests, pKGFN per seed, bounds) |
 | `check/` | pKGFN search benchmark and profile, 651's bound counts, unfinished pKGFN rows |
 | `repro/` | GPs-1 reproduction with the authors' code |
-| `env/` | Frozen package lists of both environments |
+| `requirements/` | Frozen package lists of both environments |
 | `results/`, `ckpt/`, `logs/`, `out/` | Run results, saved states and models, logs, check outputs |
 
 These files were first written in run 51750159689, which ran out of memory before pushing
