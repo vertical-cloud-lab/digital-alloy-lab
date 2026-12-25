@@ -30,3 +30,16 @@
  74LVC3G14,U53,VSSOP-8_2.3x2mm_P0.5mm,C98856
  74LVC1G11,"U55,U57",SOT-23-6,C22046
  74LVC1G175,U56,SOT-23-6,C128412
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc_parts.json
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc_parts.json
+@@ -1408,8 +1408,8 @@
+   },
+   "U50": {
+    "line": 74,
+-   "lcsc": "C16360",
+-   "mpn": "SN74LVC1G02DBVR",
++   "lcsc": "C2859595",
++   "mpn": "SN74LVC1G02DBVT",
+    "value": "74LVC1G02",
+    "basic_or_extended": "extended"
+   },

@@ -21,8 +21,12 @@ paste openings): it has rev A's circuit and placement, and none of the other cha
 
 With the order (none of these changes a file in `round2/`):
 
-- **BOM:** U50's line reads C2859595 (patch 01). Patch 02 lets `export.py` write the order files. Read U50's and
-  L1's stock again on the day; L1's alternative is C354635.
+- **BOM:** U50's line reads C2859595 (patch 01). Patch 02 lets `export.py` write the order files. **Patch 01 was
+  incomplete until 11:26 UTC** (finding 14): it left `kicad/out/jlc_parts.json` alone, the stored table that
+  `export.py` writes the BOM from, so a rerun of the export after the patch put C16360 back. It changes that table
+  now. [`fixes/make_order_files.sh`](fixes/make_order_files.sh) runs the whole chain in a scratch copy: on round 2
+  the gate passes, the BOM differs from the released one in U50's line only, and the placement file is identical.
+  Read U50's and L1's stock again on the day; L1's alternative is C354635.
 - **Via covering: "Tented"**, not "Plugged" (285 of the 351 vias are within 0.35 mm of a pad opening).
 - **Assembly type: Standard.** JLC places the Pico 2 on Standard only.
 - **Board: 4 layers, 1.6 mm, 1 oz outer and 0.5 oz inner copper**, as for rev A. No stackup has to be specified:
@@ -51,18 +55,19 @@ finding is a reason to hold round 2.
 capacitors at L1, the silkscreen, a chassis tie at J3 and two part changes), that board replaces both. It needs the same checks before
 it is ordered: `scripts/check_board.sh` runs them on any board, and section 11 has what this review found for it.
 Its first step exists since 11:05 UTC: the placement review's round 2b with the capacitors moved to L1 and routed.
-That board passes this review's board checks as round 2b does (the table in section 11). It has no order files yet.
+That board passes this review's board checks as round 2b does (the table in section 11), and since 11:28 UTC it has
+order files that pass the repo's order gate.
 
-The boards that exist, side by side (11:20 UTC):
+The boards that exist, side by side (11:30 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, with rev A's BOM and placement file | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | U50's BOM line. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | U50's BOM line; JLCDFM on its zip |
-| The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | None yet | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | Gerbers and a placement file exported and checked (four placement rows change); JLCDFM; U50's BOM line |
+| The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
 | Round 4 as the round log plans it | None: not laid out | Finding 7 (silkscreen) and the other reviews' board changes as well | Not known yet | The layout, then all of the above |
 
-Findings 8, 9 and 10 are about the order gate, stock and JLC's LED numbering, not about a board.
+Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
 Round 3 on top of round 2 (item 7) is done: it routes with 0 DRC errors and matches round 3's netlist with no
 short and no open (section 7). It is not a board to order: the gate review has since advised dropping round 3's
@@ -72,7 +77,7 @@ circuit as drawn.
 
 | # | Where | What goes wrong | How sure | Smallest fix |
 |---|---|---|---|---|
-| 1 | BOM line 82, U50 = C16360 (TI SN74LVC1G02DBVR) | JLCPCB and LCSC both show 0. JLC cannot quote the assembly with this line | Verified: read from JLC's parts library at 07:17, 07:52 and 07:57 UTC and from LCSC | BOM line to **C2859595** (TI SN74LVC1G02DBVT: the same chip on a 250-piece reel, 583 in stock, minimum 1). The placement row does not change: JLC's library footprint for the new number has pin 1 in the same corner around the same origin, and the repo's own landing check places it right (190 of 190 land). JLC draws the new number's pads 0.2 mm nearer the body and 1.0 mm long instead of 1.1; with the row as it is they lie wholly on the board's pads (read again from both library records at 11:20 UTC). Patch 01 changes the BOM line, `jlc_parts.py` and `jlc_bodies.json` |
+| 1 | BOM line 82, U50 = C16360 (TI SN74LVC1G02DBVR) | JLCPCB and LCSC both show 0. JLC cannot quote the assembly with this line | Verified: read from JLC's parts library at 07:17, 07:52 and 07:57 UTC and from LCSC | BOM line to **C2859595** (TI SN74LVC1G02DBVT: the same chip on a 250-piece reel, 583 in stock, minimum 1). The placement row does not change: JLC's library footprint for the new number has pin 1 in the same corner around the same origin, and the repo's own landing check places it right (190 of 190 land). JLC draws the new number's pads 0.2 mm nearer the body and 1.0 mm long instead of 1.1; with the row as it is they lie wholly on the board's pads (read again from both library records at 11:20 UTC). Patch 01 changes the BOM line, `jlc_parts.py`, `jlc_bodies.json` and U50's entry in `kicad/out/jlc_parts.json` (the last added at 11:26 UTC, finding 14) |
 
 Not checked: whether JLC still holds parts from the first order. The Dec 23 review recorded that it would hold them
 until about Mon Dec 28 (`review/2026-12-23/README.md`); seeing whether any remain needs the account. If U50's are
@@ -99,6 +104,7 @@ candidates and the stock of all 84 BOM lines.
 | 11 | The four mounting holes, MH4 above all. Picture: [`img/mounting_holes.png`](img/mounting_holes.png) | Each mounting pad is 6.4 mm across and the ground pour starts 0.3 mm outside it. At MH4 the XY_SYNC track passes 0.33 mm from the pad on the top layer. An M3 pan head (5.6 mm) or a 6 mm washer stays on the pad. A standard 7 mm washer reaches the pour at all four holes and, with 0.2 mm of play, lies over the edge of the XY_SYNC track. If it cuts through the solder mask, at MH4 the scan head's sync line is shorted to the box, and at MH2 the head's ground is tied hard to chassis, past its 1 MΩ and 4.7 nF. **Rev A is the same**, so this holds for the boards already ordered | Geometry verified two ways on both boards: from the board files (`scripts/mounting_holes.py`, `out/mounting_holes_round2.json`) and by KiCad's rule engine with a 0.5 mm rule around the mounting pads (one hit: XY_SYNC at MH4, 0.327 mm). Whether a washer cuts the mask is suspected, not tested | No board change. The enclosure's parts list (`enclosure/out/enclosure_bom.csv`) puts an M3 external-tooth lock washer under each board screw, type "to select". Select the 6 mm size (DIN 6797 A for M3 is 3.2 × 6 mm in [McMaster's](https://www.mcmaster.com/products/din-6797-lock-washers/) and [RS's](https://uk.rs-online.com/web/p/washers/0276847) listings): with all the play taken up its teeth end at the pad's edge. Not a 7 mm one. At MH1 and MH4 the pads join nothing, so the washer can be left off there, which takes the XY_SYNC risk away entirely; the bonds that matter are MH2 and MH3. Below the board, the standoff the parts list names (Harwin R30-1010802, a 5.5 mm hex in [DigiKey's listing](https://www.digikey.be/en/products/detail/harwin-inc/R30-1010802/2264464)) is 6.35 mm across its corners and stops 0.13 mm short of the bottom pour with full play; a 6 mm hex would reach it. On a re-spin, keep tracks and pour 1 mm off the mounting pads |
 | 12 | Inner layer In2 (52 places) and the bottom layer (12). Close-up: [`img/sharp_corners.png`](img/sharp_corners.png) | Where a track ended at a via that moved, the track still runs to the old spot and a new piece doubles back to the via. That leaves 67 corners sharper than 90° (the sharpest 9°) against 4 in rev A, and 16 short pieces lying on top of another track. No electrical effect: the wedge can only close up with copper of the same net. Some fabricators' checkers list such corners as acid traps | Verified by script on the board files (`scripts/sharp_corners.py`, `out/sharp_corners.json`) and by KiCad's own track-angle rule, pair by pair (section 8). Round 2b has 72: its second step added 5 | None for the order. The mover (PR 650) should cut the track back to meet the via. `fixes/move_between_pad_vias.py --soft-corners` now does that for its own moves. Tried on round 2b in a scratch copy: 66 corners, KiCad DRC 0 / 0 / 0, netlist from the Gerbers 0 shorts and 0 opens. Round 2b as committed was built without the option and is unchanged |
 | 13 | J2, the DB-25 (CONNFLY DS1037-25FNAKT74-0CC, C77838), at the connector edge | Its footprint is KiCad's variant with the pin rows 9.90 mm behind the flange. CONNFLY's drawing for the fitted part gives 7.2 mm ("Right Angle (7.2 mm) Type"): 8.10 mm from the flange's front face to the near pin row, where the footprint's model has 10.30 mm. The holes are the same in both, so the part solders. In CONNFLY's drawing the flange's lower edge is level with the seating plane (the board locks start there), so the flange sits over the board and not against its edge; that is read from the drawing, not measured on a part. But the flange's front face lands 1.16 mm inside the board edge, not 1.04 mm beyond it on the box wall where the box model has it: 2.2 mm short. With jack posts on the wall the plug then stops short of full mate (3.4 mm with the real wall, the installed review's figure). **Rev A is the same.** The Dec 23 review listed it for the next revision; round 2 keeps every part where it was, so it is still there | Verified, two readings of each number: the near pin row is 9.26 mm from the edge in the order's drill file (`scripts/j2_flange.py`, [`out/j2_flange.json`](out/j2_flange.json); the Dec 23 review measured the same); 8.10, 9.52 and 10.94 mm to near row, board locks and far row read from CONNFLY's drawing by me, as that review read them. Whether the plug mates is the installed review's analysis, not checked here | None on the board for this order. The installed review's fix needs no board change: a 2.4 mm conductive spacer frame between flange and wall, or J2's own jack screws brought through the wall ([`../installed/fit/FIT.md`](../installed/fit/FIT.md), B1). In a new layout, KiCad's `EdgePinOffset7.70mm` variant of the same footprint, which moves the connector's pins 2.2 mm toward the edge |
+| 14 | `kicad/export.py` and its two stored tables, `kicad/out/jlc_parts.json` and `kicad/out/jlc_footprint_check/result.json` | The export writes each BOM line's part number from the first table, and each placement row's rotation and origin from the second. Both were made for rev A and are not refreshed by the export. So after a part number is changed in `jlc_parts.py`, a rerun of the export still writes the old number, and the gate passes it (it has no stock check): the first version of patch 01 did exactly that with U50. And after a part is turned on the board, its placement row keeps the old rotation; the gate does catch that (`cpl_landing`). On the placement review's candidate it refused C5 and D3 until the fit was run again. Neither touches round 2 as long as its BOM is the patched file: round 2 turns no part | Verified by running it, 11:21 to 11:28 UTC: the export on scratch copies of round 2, round 2b and the candidate, before and after each fix (`fixes/make_order_files.sh`) | For this order: patch 01 as it is now. For round 4: `jlc_parts.py`, then `jlc_footprint_check.py` on the new board, then `export.py`, as the script does. Later: make the export refuse when a stored table is older than `jlc_parts.py` or the board |
 
 ## 3. Checked and found fine
 
@@ -273,6 +279,8 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 | The difference list | Board files | Gerber pictures | Yes: no unexplained spot |
 | Every difference has a known cause | The table in section 4, each row explained | Round 2 rebuilt from rev A with the two committed scripts and compared object by object | Yes: the rebuilt board is round 2 |
 | U50 has no stock; C2859595 has | Script read of JLC and LCSC | My own request per part, 5 minutes later | Yes |
+| Every BOM line has stock for five boards once U50 is changed | My reads of JLC's and LCSC's records for all 77 numbers, at about 07:30 and 10:15 UTC | The repo's own resolver, `kicad/jlc_parts.py`, run in a scratch copy with patch 01 at 11:24 UTC | Yes: 84 lines, 77 numbers, each found with stock for five boards. Its only flags are the Pico's two notes (Standard assembly only; X-ray). Under 1,000 at JLC: J2 460, U50's new number 583, L1 970, the Pico 994 |
+| Patches 01 and 02 give order files with the new number | `export.py check` on the patched BOM and placement file (08:47 UTC) | The export run again from scratch with the patches, as a person would (11:21 UTC) | **No, then yes.** The rerun wrote C16360 back, because patch 01 did not touch the stored table the BOM is written from. Patch 01 now does; rerun on round 2, round 2b and the candidate: the BOM differs from the released one in U50's line only (finding 14) |
 | UMW's thresholds | Helper's reading of the data sheets | My own reading of the two PDFs | Yes |
 | C4, C5 far from L1 | Path search on round 2's tracks | The same on rev A's tracks; the cause found in `gen_pcb.py`; U2, C12, C13, J6 confirmed unfitted | Yes |
 | Ripple about 32 mV | ngspice model | Hand estimate: 0.3 A of ripple current into about 0.1 Ω of track and capacitor impedance at 420 kHz gives 30 mV | Yes, as an order of magnitude |
@@ -313,13 +321,17 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 ## 10. Files
 
 - [`fixes/`](fixes/): three patches, checked with `git apply --check` against the branch, not applied.
-  `01-u50-part-number.patch` (BOM, `jlc_parts.py` and the new number's record in `jlc_bodies.json`),
+  `01-u50-part-number.patch` (BOM, `jlc_parts.py`, the new number's record in `jlc_bodies.json`, and U50's entry in
+  the stored table `out/jlc_parts.json`),
   `02-order-gate-bare-test-pads.patch` (`order-overrides.json`), `03-generator-buck-capacitors-at-l1.patch`
   (`design.py`; it only takes effect when the board is generated again, which places and routes everything anew, so
   it is for rev B and not for round 2).
 - [`fixes/round2b/`](fixes/round2b/): round 2 with the via fixes made, its order zip, the list of moved vias, a
   picture of each one before and after, and the check results. `fixes/make_round2b.sh` builds it from `round2/` (which it only reads),
   `fixes/move_between_pad_vias.py` is the second step's tool, and `fixes/check_round2b.sh` reruns its checks.
+- [`fixes/make_order_files.sh`](fixes/make_order_files.sh): order files for any candidate board, written by the
+  repo's own export through its gate in a scratch copy, with patches 01 and 02 and, for a board with moved parts,
+  the footprint fit run again. Run on round 2, round 2b and the placement review's candidate.
 - [`stock/`](stock/), [`footprints/`](footprints/): items 4 and 3, each with its own report, tables and scripts.
 - [`buck/`](buck/): the 5 V rail model (`buck_rail.py`, needs ngspice), its figure and numbers.
 - [`scripts/`](scripts/): `dump_board.py` (board file to JSON), `compare_boards.py`, `gerber_lib.py`,
@@ -397,13 +409,28 @@ changes. What this review can say about those, all verified as stated:
   | Room for an iron | The four moved parts sit 0.68 to 0.70 mm pad to pad, and C4's body is 0.86 mm from L1's (4.5 mm tall). No pad gap under 0.5 mm anywhere; 26 parts under 1.0 mm | 20 parts under 1.0 mm |
 
   So the move costs nothing that these checks measure, and it removes finding 2's cause (and has findings 3 and 4
-  fixed, since it is built on round 2b). What it does not have yet is order files. Its Gerbers and its placement file have to be
-  exported: C4, C5, C10 and D3 get new placement rows, and C5 and D3 are turned, so `scripts/cpl_vs_paste.py` has to
-  be run on the new file and D3's polarity looked at in JLC's preview. Then the zip checks of
-  `fixes/check_round2b.sh`, and JLCDFM. The placement review's model gives 7 mV of ripple at L1 on this board against
-  49 mV on round 2. I did not rerun this review's model on the routed candidate, but it had already given 3.7 mV for
-  C4 and C5 at L1's pad against 32 mV as routed ([`buck/buck_rail.json`](buck/buck_rail.json)): two models, the same
-  factor of seven to nine. Not done here: the rest of round 4's list.
+  fixed, since it is built on round 2b).
+
+  **Order files for it now exist**, in
+  [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/): written at 11:28 UTC by the
+  repo's own `export.py` through its order gate, in a scratch copy (`fixes/make_order_files.sh`). Two things had to
+  be done first, and both will be needed for round 4 (finding 14): patch 01's new hunk, and the footprint fit run
+  again on the new board. Without the fit the export kept the old rotation for the two turned parts, C5 and D3, and
+  the gate refused the files, which is the gate doing its job. With it:
+
+  - the gate passes: all 190 placement rows land JLC's footprint on the board's pads with pin 1 on pad 1, and no
+    JLC body touches another part, the four moved parts beside L1 included;
+  - five placement rows differ from the released file: C4 and C10 moved; C5 moved and 270 → 180; D3 moved and
+    270 → 0; U50 0.04 mm, from JLC's narrower land pattern for the new number. The BOM differs in U50's line only;
+  - apart from the gate: every two-pad part's placement point is at the middle of its paste openings (138 parts,
+    none off by more than 0.02 mm), and the netlist rebuilt from the zip, by vectors and from bitmaps, has no
+    short and no open.
+
+  Still to do before that board is ordered: JLCDFM on its zip, and a look at D3 and C5 in JLC's placement preview.
+  The placement review's model gives 7 mV of ripple at L1 on this board against 49 mV on round 2. I did not rerun
+  this review's model on the routed candidate, but it had already given 3.7 mV for C4 and C5 at L1's pad against
+  32 mV as routed ([`buck/buck_rail.json`](buck/buck_rail.json)): two models, the same factor of seven to nine.
+  Not done here: the rest of round 4's list.
 - **Checking the result.** `scripts/check_board.sh <board> <work dir> <schematic dir> <netlist>` runs KiCad's DRC with
   parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, JLC's limits
   (measured, and as KiCad rules), the mounting-hole and corner checks and the pour refill, on any board.
