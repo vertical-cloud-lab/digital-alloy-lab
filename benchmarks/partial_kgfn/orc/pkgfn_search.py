@@ -166,7 +166,7 @@ class StepState:
 
         from benchmarks.partial_kgfn.mcmc_network import num_draws
         from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective
-        from benchmarks.partial_kgfn.pkgfn_lpbf import expected_objective, inner_set, propagate_mean_var
+        from benchmarks.partial_kgfn.pkgfn_lpbf import expected_objective, inner_set
 
         prob = lin.prob
         self.models, self.lin, self.prob, self.x_rec, self.costs, self.args, self.seed = (
@@ -227,7 +227,6 @@ def propagate_mean_var_fant(models, prob, X: torch.Tensor, known: dict, fant: di
     """``pkgfn_lpbf.propagate_mean_var(..., batch_ndim=3, known=known)`` with the evaluated
     group's nodes (``fant``: node -> ``(P, z, cf)``) conditioned by ``fantasy_mean_var``
     instead of fantasy models. The group's nodes have no parents inside the group."""
-    from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
 
     from benchmarks.partial_kgfn.mcmc_network import topological_order
     from benchmarks.partial_kgfn.pkgfn_lpbf import WINDOW_NODES
@@ -258,11 +257,87 @@ def propagate_mean_var_fant(models, prob, X: torch.Tensor, known: dict, fant: di
             if k in WINDOW_NODES:
                 var[k] = vk
             continue
-        x1 = x_in.movedim(-2, 0).unsqueeze(-2)
-        post = BatchedMultiOutputGPyTorchModel.posterior(models[k], x1)
-        outs[k] = post.mean[..., 0, 0].movedim(0, -1)
+        outs[k], vk = node_mean_var(models[k], x_in, k in WINDOW_NODES)
         if k in WINDOW_NODES:
-            var[k] = post.variance[..., 0, 0].movedim(0, -1)
+            var[k] = vk
+    return torch.stack(torch.broadcast_tensors(*outs), dim=-1), var
+
+
+# The memory-light node posterior (PR 468). ``pkgfn_lpbf.propagate_mean_var`` evaluates each node
+# at the G inner points one at a time (``G x batch x 1 x d``, so that no G x G covariance is
+# formed), which makes the GP's batch ``G x chunk x F x C`` (16,448 at chunk 1). Under BoTorch's
+# posterior settings GPyTorch then multiplies by the node's cached n x k root of the inverse
+# training covariance, and ``torch.matmul`` expands and copies that root to the whole batch:
+# 16,448 n^2 doubles, 3.2 GB for the busiest node late in a run (n = 157 single-track records).
+# That is where the 7-9 GB peaks on a GitHub runner came from (and likely ORC's 10-24 GiB). With
+# gradients, autograd also keeps each copy until the backward pass, so they add up over the nodes.
+#   - Without gradients, the points are still evaluated one at a time (the stored runs' path, the
+#     same values), but ``PIECE`` inner points at a time, so a copy is G / PIECE times smaller.
+#   - With gradients, the inner points are the posterior's point dimension (``batch x G x d``):
+#     the batch is ``chunk x F x C``, the copy G times smaller, the test kernel is kept lazy (only
+#     its diagonal is evaluated) and the predictive covariance of a node whose variance isn't used
+#     is skipped. A point's posterior mean and variance don't depend on the other test points,
+#     so the values agree to rounding (checked against the per-point path, PR 468).
+# PKGFN_LIGHT=0 restores the per-point evaluation of every inner point at once.
+LIGHT = os.environ.get("PKGFN_LIGHT", "1") == "1"
+PIECE = int(os.environ.get("PKGFN_PIECE", "32"))
+
+
+def node_mean_var(model, x_in: torch.Tensor, want_var: bool):
+    """Posterior mean (and variance) of one node at ``x_in`` (``batch x G x d``, batch
+    right-aligned against the model's), each point on its own: ``batch x G``."""
+    from contextlib import ExitStack
+
+    import gpytorch
+    from botorch.models.gpytorch import BatchedMultiOutputGPyTorchModel
+
+    if LIGHT and torch.is_grad_enabled():
+        with ExitStack() as es:
+            es.enter_context(gpytorch.settings.max_eager_kernel_size(0))
+            if not want_var:
+                es.enter_context(gpytorch.settings.skip_posterior_variances())
+            post = BatchedMultiOutputGPyTorchModel.posterior(model, x_in)
+            return post.mean[..., 0], (post.variance[..., 0] if want_var else None)
+    G = x_in.shape[-2]
+    step = PIECE if LIGHT else G
+    ms, vs = [], []
+    for i in range(0, G, step):
+        x1 = x_in[..., i:i + step, :].movedim(-2, 0).unsqueeze(-2)
+        post = BatchedMultiOutputGPyTorchModel.posterior(model, x1)
+        ms.append(post.mean[..., 0, 0].movedim(0, -1))
+        if want_var:
+            vs.append(post.variance[..., 0, 0].movedim(0, -1))
+    return torch.cat(ms, dim=-1), (torch.cat(vs, dim=-1) if want_var else None)
+
+
+def propagate_mean_var(models, prob, X: torch.Tensor, batch_ndim: int, known: dict | None = None):
+    """``pkgfn_lpbf.propagate_mean_var`` with each node's posterior from ``node_mean_var``."""
+    from benchmarks.partial_kgfn.mcmc_network import topological_order
+    from benchmarks.partial_kgfn.pkgfn_lpbf import WINDOW_NODES
+
+    known = known or {}
+    dag, aii_all = prob.dag, prob.active_input_indices
+    outs: list = [None] * prob.n_nodes
+    var: dict = {}
+    for k in topological_order(dag):
+        if k in known:
+            mk, v = known[k]
+            pad = (1,) * (batch_ndim + 1 - mk.dim())
+            outs[k] = mk.reshape(pad + mk.shape)
+            if k in WINDOW_NODES:
+                var[k] = v.reshape(pad + v.shape)
+            continue
+        aii = list(aii_all[k])
+        x_act = X[..., aii].reshape((1,) * batch_ndim + (X.shape[-2], len(aii)))
+        parents = dag.get_parent_nodes(k)
+        if parents:
+            par = torch.stack(torch.broadcast_tensors(*[outs[j] for j in parents]), dim=-1)
+            x_in = torch.cat([x_act.expand(par.shape[:-1] + (len(aii),)), par], dim=-1)
+        else:
+            x_in = x_act
+        outs[k], vk = node_mean_var(models[k], x_in, k in WINDOW_NODES)
+        if k in WINDOW_NODES:
+            var[k] = vk
     return torch.stack(torch.broadcast_tensors(*outs), dim=-1), var
 
 
@@ -301,7 +376,7 @@ class GroupKG:
     def kg_of_inputs(self, inputs: dict[int, torch.Tensor]) -> torch.Tensor:
         """The loop body of ``lpbf_group_kg`` for one chunk (equal weights, as the runs)."""
         from benchmarks.partial_kgfn.mcmc_network import mixture_fantasy_condition
-        from benchmarks.partial_kgfn.pkgfn_lpbf import expected_objective, propagate_mean_var
+        from benchmarks.partial_kgfn.pkgfn_lpbf import expected_objective
 
         st = self.st
         mods = list(st.models)

@@ -227,8 +227,45 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
           "Choosing each search's group by the out-of-sample values instead, the group differs from the 16-candidate "
           f"search's in {fch['s16_grad']} (16+grad), {fch['all']} (all parents) and {fch['full']} (full) of {len(S)} states. "
           "Chosen ÷ powder out of sample: " + "; ".join(f"{p} {f(gap[p])}" for p in parts) + ".", ""]
+    # PR 468's decision rule, fixed at 13:25 UTC on 2026-12-25 before the middle and late states
+    # came in: the choices count as materially changed if the full search changes the chosen group
+    # in at least 3 states both in sample and out of sample, or brings atomization within 2 times of
+    # the chosen group's value out of sample in at least 2 states.
+    L += ["**Per state, in sample and out of sample.** The group each search would choose by its in-sample "
+          "values (as a step does), and by the out-of-sample values; and the chosen group's out-of-sample value "
+          "divided by atomization's (\"≤ 0\": atomization's out-of-sample value was not positive).", "",
+          "| seed | step | compositions | chosen, 16 → full (in sample) | chosen, 16 → full (out of sample) | "
+          "chosen ÷ atomization, 16 / full (out of sample) |", "|---|---|---|---|---|---|"]
+    both, near = 0, 0
+    for r, row in zip(S, rows):
+        c, fb = r["choice"], row["choice_fresh"]
+        fr = r["fresh"]
+
+        def pg(p):
+            pw = fr.get("powder", {}).get(p, {}).get("mean")
+            b = fb[p]
+            if pw is None or b is None:
+                return None, "n/a"
+            if pw <= 0:
+                return None, "≤ 0"
+            v = fr[b][p]["mean"] / pw
+            return v, f"{v:.3g}"
+
+        ins = c["full"]["group"] != c["s16"]["group"]
+        oos = fb["full"] != fb["s16"]
+        both += ins and oos
+        v_full, s_full = pg("full")
+        near += v_full is not None and v_full <= 2
+        row.update({"group_change_in_sample": ins, "group_change_out_of_sample": oos, "powder_ratio_full": v_full})
+        L.append(f"| {r['seed']} | {r['t']} | {r['n_records']['calphad']} | {c['s16']['group']} → {c['full']['group']}"
+                 f"{' (changed)' if ins else ''} | {fb['s16']} → {fb['full']}{' (changed)' if oos else ''} | "
+                 f"{pg('s16')[1]} / {s_full} |")
+    L += ["", f"**Decision rule** (fixed before the middle and late states came in): the full search changed the chosen "
+          f"group both in sample and out of sample in **{both}** of {len(S)} states (material if at least 3), and "
+          f"brought atomization within 2 times of the chosen group out of sample in **{near}** (material if at least 2).", ""]
     summary["same_state"]["fresh"] = {"ratios": ratios, "shrink": shrink, "group_changes": fch, "powder_gap": gap,
-                                      "states": rows}
+                                      "states": rows, "rule": {"group_both": both, "atomization_within_2": near,
+                                                               "n": len(S), "material": both >= 3 or near >= 2}}
     return L
 
 

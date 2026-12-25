@@ -1,0 +1,183 @@
+# PR 468: random search, and pKGFN with a full candidate search
+
+Written by `orc/search_analyze.py`. Synthetic node functions shaped like the lab's LPBF network, not lab data.
+
+## Random search (48 seeds)
+
+Geometric-mean regret at each budget (full evaluations after the design), with the number of seeds. `full`: 24 uniformly random full evaluations, scored by EIFN's rule; `steps`: uniformly random single steps (a random group that can run, a random eligible parent, random new inputs), scored by pKGFN's rule (`random_lpbf.py`).
+
+**refined**
+
+| arm | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| Random, whole passes | 0.023 (48) | 0.019 (48) | 0.021 (48) | 0.02 (48) | 0.022 (48) | 0.019 (48) | 0.018 (48) |
+| Random, single steps | 0.031 (4) | 0.028 (4) | 0.013 (4) | 0.014 (4) | 0.028 (4) | 0.02 (4) | 0.028 (4) |
+| pKGFN (a) | 0.0077 (48) | 0.0082 (48) | 0.0075 (48) | 0.0055 (48) | 0.0047 (48) | 0.0036 (48) | 0.0035 (48) |
+| pKGFN (d) | 0.014 (48) | 0.0091 (48) | 0.0069 (48) | 0.0058 (48) | 0.0054 (48) | 0.0055 (48) | 0.0046 (47) |
+| EIFN, sample_around_best | 0.013 (48) | 0.012 (48) | 0.0099 (48) | 0.0086 (48) | 0.0089 (48) | 0.0066 (48) | 0.0054 (48) |
+| EIFN, C's runs | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+
+**C's rule**
+
+| arm | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| Random, whole passes | 0.023 (48) | 0.023 (48) | 0.022 (48) | 0.022 (48) | 0.025 (48) | 0.023 (48) | 0.021 (48) |
+| Random, single steps | 0.023 (4) | 0.028 (4) | 0.021 (4) | 0.019 (4) | 0.019 (4) | 0.019 (4) | 0.019 (4) |
+| pKGFN (a) | 0.015 (48) | 0.015 (48) | 0.0077 (48) | 0.0047 (48) | 0.0039 (48) | 0.0037 (48) | 0.0035 (48) |
+| pKGFN (d) | 0.018 (48) | 0.016 (48) | 0.011 (48) | 0.0062 (48) | 0.0043 (48) | 0.0045 (48) | 0.0037 (47) |
+| EIFN, sample_around_best | 0.011 (48) | 0.011 (48) | 0.0088 (48) | 0.0084 (48) | 0.0075 (48) | 0.0054 (48) | 0.0055 (48) |
+| EIFN, C's runs | 0.0095 (48) | 0.0087 (48) | 0.006 (48) | 0.0058 (48) | 0.0062 (48) | 0.0068 (48) | 0.0047 (48) |
+
+**Paired against random search (whole passes):** mean log10 regret difference (arm minus random) [95% interval], sign-flip p, and seeds where the arm was lower / seeds compared. Negative favors the arm.
+
+*refined*
+
+| arm − random | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| pKGFN (a) | -0.47 [-0.64, -0.30], p < 0.001, 39/48 | -0.38 [-0.53, -0.23], p < 0.001, 34/48 | -0.46 [-0.64, -0.27], p < 0.001, 36/48 | -0.56 [-0.74, -0.40], p < 0.001, 39/48 | -0.68 [-0.87, -0.51], p < 0.001, 42/48 | -0.72 [-0.93, -0.53], p < 0.001, 43/48 | -0.70 [-0.88, -0.52], p < 0.001, 40/48 |
+| pKGFN (d) | -0.22 [-0.38, -0.04], p 0.02, 30/48 | -0.33 [-0.51, -0.17], p < 0.001, 29/48 | -0.50 [-0.72, -0.29], p < 0.001, 37/48 | -0.55 [-0.74, -0.36], p < 0.001, 38/48 | -0.62 [-0.82, -0.41], p < 0.001, 37/48 | -0.54 [-0.74, -0.34], p < 0.001, 35/48 | -0.60 [-0.81, -0.39], p < 0.001, 38/47 |
+| EIFN, sample_around_best | -0.24 [-0.37, -0.10], p 0.002, 34/48 | -0.20 [-0.37, -0.02], p 0.03, 36/48 | -0.34 [-0.51, -0.17], p < 0.001, 33/48 | -0.37 [-0.56, -0.18], p < 0.001, 35/48 | -0.40 [-0.55, -0.25], p < 0.001, 38/48 | -0.47 [-0.62, -0.32], p < 0.001, 39/48 | -0.52 [-0.70, -0.34], p < 0.001, 37/48 |
+| EIFN, C's runs | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| Random, single steps | +0.30 [+0.06, +0.61], p 0.13, 0/4 | +0.22 [-0.31, +0.69], p 0.63, 1/4 | -0.05 [-0.50, +0.34], p 0.88, 2/4 | -0.10 [-0.42, +0.12], p 0.88, 2/4 | +0.10 [-0.02, +0.19], p 0.25, 1/4 | -0.02 [-0.56, +0.38], p 0.88, 2/4 | +0.29 [-0.18, +0.80], p 0.50, 1/4 |
+
+*C's rule*
+
+| arm − random | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| pKGFN (a) | -0.17 [-0.25, -0.10], p < 0.001, 30/48 | -0.18 [-0.26, -0.10], p < 0.001, 34/48 | -0.46 [-0.59, -0.34], p < 0.001, 38/48 | -0.68 [-0.82, -0.53], p < 0.001, 44/48 | -0.80 [-0.94, -0.66], p < 0.001, 46/48 | -0.79 [-0.96, -0.64], p < 0.001, 43/48 | -0.78 [-0.92, -0.65], p < 0.001, 47/48 |
+| pKGFN (d) | -0.10 [-0.19, -0.02], p 0.02, 28/48 | -0.15 [-0.23, -0.08], p < 0.001, 32/48 | -0.31 [-0.44, -0.19], p < 0.001, 32/48 | -0.56 [-0.69, -0.43], p < 0.001, 41/48 | -0.76 [-0.93, -0.60], p < 0.001, 41/48 | -0.70 [-0.85, -0.56], p < 0.001, 42/48 | -0.77 [-0.90, -0.63], p < 0.001, 42/47 |
+| EIFN, sample_around_best | -0.33 [-0.43, -0.22], p < 0.001, 38/48 | -0.32 [-0.43, -0.22], p < 0.001, 38/48 | -0.40 [-0.53, -0.28], p < 0.001, 39/48 | -0.43 [-0.56, -0.29], p < 0.001, 40/48 | -0.52 [-0.64, -0.40], p < 0.001, 44/48 | -0.62 [-0.77, -0.49], p < 0.001, 46/48 | -0.59 [-0.70, -0.46], p < 0.001, 43/48 |
+| EIFN, C's runs | -0.38 [-0.50, -0.27], p < 0.001, 36/48 | -0.42 [-0.57, -0.28], p < 0.001, 36/48 | -0.57 [-0.71, -0.43], p < 0.001, 42/48 | -0.59 [-0.70, -0.46], p < 0.001, 45/48 | -0.60 [-0.71, -0.50], p < 0.001, 46/48 | -0.53 [-0.68, -0.39], p < 0.001, 42/48 | -0.66 [-0.83, -0.51], p < 0.001, 43/48 |
+| Random, single steps | +0.11 [-0.08, +0.30], p 0.50, 1/4 | +0.04 [-0.01, +0.12], p 0.75, 1/4 | +0.07 [-0.10, +0.24], p 0.50, 1/4 | -0.04 [-0.28, +0.26], p 1.00, 2/4 | -0.16 [-0.44, +0.27], p 0.63, 3/4 | +0.01 [-0.32, +0.44], p 1.00, 2/4 | -0.07 [-0.28, +0.13], p 0.75, 2/4 |
+
+**Paired against random search (single steps):** mean log10 regret difference (arm minus random) [95% interval], sign-flip p, and seeds where the arm was lower / seeds compared. Negative favors the arm.
+
+*refined*
+
+| arm − random | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| pKGFN (a) | -0.37 [-0.52, -0.22], p 0.13, 4/4 | -0.61 [-1.13, -0.22], p 0.13, 4/4 | -0.23 [-0.94, +0.62], p 0.63, 3/4 | -0.39 [-1.20, +0.10], p 0.63, 3/4 | -0.89 [-1.50, -0.37], p 0.13, 4/4 | -0.78 [-1.45, -0.18], p 0.25, 3/4 | -0.95 [-1.43, -0.35], p 0.13, 4/4 |
+| pKGFN (d) | -0.34 [-0.63, -0.06], p 0.25, 3/4 | -0.51 [-0.94, -0.06], p 0.25, 3/4 | +0.05 [-0.96, +0.91], p 1.00, 2/4 | -0.34 [-1.10, +0.34], p 0.63, 3/4 | -0.62 [-0.82, -0.47], p 0.13, 4/4 | -0.62 [-1.39, +0.03], p 0.25, 3/4 | -0.77 [-1.16, -0.07], p 0.25, 3/3 |
+| EIFN, sample_around_best | -0.26 [-0.56, +0.07], p 0.37, 3/4 | -0.50 [-0.86, -0.00], p 0.25, 3/4 | -0.24 [-0.86, +0.45], p 0.63, 3/4 | -0.27 [-1.25, +0.79], p 0.63, 3/4 | -0.27 [-0.63, -0.01], p 0.25, 3/4 | -0.31 [-0.69, +0.06], p 0.37, 3/4 | -0.67 [-1.14, -0.22], p 0.13, 4/4 |
+| EIFN, C's runs | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+
+*C's rule*
+
+| arm − random | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| pKGFN (a) | -0.24 [-0.36, -0.09], p 0.25, 3/4 | -0.30 [-0.61, -0.01], p 0.25, 3/4 | -0.37 [-0.80, -0.02], p 0.25, 3/4 | -0.41 [-0.80, -0.13], p 0.13, 4/4 | -0.73 [-0.94, -0.51], p 0.13, 4/4 | -0.86 [-1.17, -0.56], p 0.13, 4/4 | -0.92 [-1.18, -0.63], p 0.13, 4/4 |
+| pKGFN (d) | -0.14 [-0.28, -0.01], p 0.25, 3/4 | -0.17 [-0.34, -0.03], p 0.13, 4/4 | -0.19 [-0.70, +0.13], p 1.00, 1/4 | -0.48 [-0.92, -0.04], p 0.25, 3/4 | -0.50 [-0.84, -0.07], p 0.25, 3/4 | -0.53 [-0.89, -0.10], p 0.25, 3/4 | -0.79 [-0.97, -0.49], p 0.25, 3/3 |
+| EIFN, sample_around_best | -0.63 [-0.91, -0.36], p 0.13, 4/4 | -0.48 [-0.92, +0.05], p 0.25, 3/4 | -0.40 [-0.66, +0.04], p 0.25, 3/4 | -0.48 [-1.33, +0.38], p 0.38, 3/4 | -0.72 [-1.11, -0.34], p 0.13, 4/4 | -0.78 [-1.21, -0.34], p 0.13, 4/4 | -0.64 [-1.16, -0.11], p 0.13, 4/4 |
+| EIFN, C's runs | -0.54 [-0.70, -0.33], p 0.13, 4/4 | -0.57 [-0.91, -0.08], p 0.25, 3/4 | -0.28 [-0.79, +0.23], p 0.50, 2/4 | -0.19 [-0.66, +0.27], p 0.63, 3/4 | -0.18 [-0.51, +0.22], p 0.50, 3/4 | -0.35 [-0.51, -0.13], p 0.13, 4/4 | -0.32 [-0.56, -0.04], p 0.25, 3/4 |
+
+## The same states under four searches
+
+Each row is a saved state of a stored pKGFN (a) run (the state after step t, rebuilt from its records with its own NUTS seeds; the 16-candidate search reproduces the logged next step). Searches: **16** (the runs' 16 candidates per group), **16+grad** (those refined with L-BFGS-B), **all parents** (every eligible parent at the starting inputs, no gradient step), **full** (both). The chosen group and its knowledge gradient per dollar (×1e-6) under each search; "same" marks the 16-candidate choice.
+
+| seed | step | full evals | compositions | 16 | 16+grad | all parents | full | refined parents | s16 = log | search time |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 21 | 1.0 | 27 | energy 5.74 | energy 7.2 (same) | energy 6.33 (same) | energy 7.2 (same) | best 4 | yes | 4 min |
+| 0 | 170 | 11.9 | 69 | scan 0.619 | scan 0.622 (same) | scan 0.671 (same) | scan 0.679 (same) | best 4 | yes | 51 min |
+| 3 | 17 | 1.0 | 23 | energy 7.21 | calphad 17.3 | energy 7.21 (same) | calphad 17.3 | best 4 | yes | 4 min |
+| 6 | 24 | 1.0 | 30 | energy 1.6 | energy 1.97 (same) | energy 1.6 (same) | calphad 2.47 | best 4 | yes | 16 min |
+
+**Per group, over the states:** the best knowledge gradient per dollar under each search divided by the 16-candidate search's (median and range over the states where the group had candidates and a positive 16-candidate value), and for atomization (powder), how far it was from being chosen: the chosen group's value divided by powder's, under the 16-candidate and the full search (median, range).
+
+| group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 | states |
+|---|---|---|---|---|
+| calphad | 2.61 (1.47–6.41) | 2.14 (1.01–4.55) | 4.15 (1.47–6.41) | 4 |
+| powder | 2.81 (1.85–3.10) | 3.19 (1.21–3.33) | 3.79 (3.10–6.61) | 3 |
+| energy | 1.29 (1.23–2.30) | 1.05 (1.00–1.67) | 1.29 (1.23–2.30) | 4 |
+| scan | 1.16 (1.01–1.66) | 1.12 (1.00–1.20) | 1.32 (1.10–1.94) | 4 |
+| thermal | 1.15 (1.00–2.16) | 2.01 (1.00–2.44) | 2.13 (1.37–5.99) | 4 |
+| mech | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 1 |
+
+Chosen ÷ powder: 16-candidate search median 97.9 (range 63.3–294, 3 states with a positive powder value); full search median 91 (range 21–152, 4 states).
+
+Over the 4 states, the chosen **group** changed in 1 (16+grad), 0 (all parents) and 2 (full); the chosen **parent or inputs** changed in 4, 2 and 4.
+
+**Out of sample.** Each search maximizes the knowledge gradient under one set of 8 fantasies, so its best value is biased up, more so the more candidates it searched. Re-scored under 8 fresh sets (fresh fantasy normals, window draws and inner points; 64 fantasies in all), each search's best candidate per group, per dollar ×1e-6, mean ± standard error:
+
+| seed | step | group | 16: in sample / fresh | 16+grad | all parents | full |
+|---|---|---|---|---|---|---|
+| 0 | 21 | calphad | 1.25 / -0.796 ± 0.99 | -0.405 ± 0.92 | 0.0547 ± 0.77 | -0.405 ± 0.92 |
+| 0 | 21 | powder | 0.0906 / -0.195 ± 0.1 | -0.0211 ± 0.068 | 0.0659 ± 0.061 | 0.0724 ± 0.053 |
+| 0 | 21 | energy | 5.74 / 3.61 ± 0.58 | 4.24 ± 0.95 | 3.44 ± 0.69 | 4.24 ± 0.95 |
+| 0 | 21 | scan | 0.873 / -0.144 ± 0.62 | 0.307 ± 0.5 | 0.214 ± 0.56 | 0.492 ± 0.49 |
+| 0 | 21 | thermal | 1.11 / 0.893 ± 0.24 | 0.882 ± 0.23 | 1.52 ± 0.15 | 1.84 ± 0.18 |
+| 0 | 170 | calphad | 0.0187 / 0.0175 ± 0.021 | 0.104 ± 0.042 | 0.0763 ± 0.034 | 0.104 ± 0.042 |
+| 0 | 170 | powder | -0.000884 / -0.000878 ± 0.00092 | -0.000207 ± 0.00052 | -0.00102 ± 0.00061 | -8.98e-05 ± 0.00059 |
+| 0 | 170 | energy | 0.057 / 0.0233 ± 0.064 | 0.0668 ± 0.045 | 0.0524 ± 0.057 | 0.0668 ± 0.045 |
+| 0 | 170 | scan | 0.619 / -0.497 ± 0.14 | -0.476 ± 0.14 | -0.497 ± 0.15 | -0.473 ± 0.15 |
+| 0 | 170 | thermal | 0.0177 / 0.0134 ± 0.004 | 0.0172 ± 0.0048 | 0.0134 ± 0.004 | 0.0261 ± 0.0058 |
+| 0 | 170 | density | -0.431 / -0.0443 ± 0.073 | -0.0443 ± 0.073 | -0.0443 ± 0.073 | -0.0443 ± 0.073 |
+| 0 | 170 | mech | 0.0181 / 0.0258 ± 0.065 | 0.0258 ± 0.065 | 0.0258 ± 0.065 | 0.0258 ± 0.065 |
+| 3 | 17 | calphad | 7.07 / 3.2 ± 1.8 | 6.24 ± 1.2 | 0.932 ± 2.8 | 6.24 ± 1.2 |
+| 3 | 17 | powder | 0.0736 / 0.0807 ± 0.028 | -0.224 ± 0.11 | 0.192 ± 0.03 | 0.38 ± 0.038 |
+| 3 | 17 | energy | 7.21 / 4.26 ± 2.1 | 4.86 ± 2.5 | 4.26 ± 2.1 | 4.86 ± 2.5 |
+| 3 | 17 | scan | 1.85 / -0.555 ± 0.44 | -0.442 ± 0.52 | -0.371 ± 0.51 | -0.523 ± 0.52 |
+| 3 | 17 | thermal | 0.226 / -0.416 ± 0.079 | -0.399 ± 0.082 | -0.48 ± 0.11 | -0.48 ± 0.11 |
+| 6 | 24 | calphad | 0.424 / -0.0202 ± 0.47 | 2.3 ± 0.79 | 0.085 ± 0.68 | -0.691 ± 2.3 |
+| 6 | 24 | powder | 0.00546 / -0.00577 ± 0.02 | 0.0354 ± 0.029 | 0.00804 ± 0.0058 | 0.0354 ± 0.029 |
+| 6 | 24 | energy | 1.6 / 2.3 ± 0.33 | 2.52 ± 0.32 | 2.3 ± 0.33 | 2.52 ± 0.32 |
+| 6 | 24 | scan | 0.536 / 0.511 ± 0.0082 | 0.5 ± 0.074 | 0.511 ± 0.0082 | 0.834 ± 0.036 |
+| 6 | 24 | thermal | 0.0161 / 0.021 ± 0.0032 | 0.0329 ± 0.012 | -0.0396 ± 0.035 | 0.0322 ± 0.024 |
+
+Per group, each search's best re-scored out of sample, divided by the 16 candidates' best re-scored the same way (median, range, states):
+
+| group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 |
+|---|---|---|---|
+| calphad | 3.94 (1.95–5.93, 2) | 2.32 (0.29–4.36, 2) | 3.94 (1.95–5.93, 2) |
+| powder | -2.78 (-2.78–-2.78, 1) | 2.38 (2.38–2.38, 1) | 4.71 (4.71–4.71, 1) |
+| energy | 1.16 (1.10–2.86, 4) | 1.00 (0.95–2.24, 4) | 1.16 (1.10–2.86, 4) |
+| scan | 0.98 (0.98–0.98, 1) | 1.00 (1.00–1.00, 1) | 1.63 (1.63–1.63, 1) |
+| thermal | 1.28 (0.99–1.57, 3) | 1.00 (-1.89–1.70, 3) | 1.95 (1.54–2.06, 3) |
+| mech | 1.00 (1.00–1.00, 1) | 1.00 (1.00–1.00, 1) | 1.00 (1.00–1.00, 1) |
+
+Out-of-sample value ÷ in-sample value of each search's best (median, range, group-states): s16 0.52 (-2.15–1.43, 20); s16_grad 0.51 (-1.44–2.09, 21); all 0.54 (-1.34–1.43, 21); full 0.51 (-1.34–2.09, 21).
+
+Choosing each search's group by the out-of-sample values instead, the group differs from the 16-candidate search's in 2 (16+grad), 1 (all parents) and 2 (full) of 4 states. Chosen ÷ powder out of sample: s16 52.81 (52.81–52.81, 1); s16_grad 71.20 (71.20–71.20, 1); all 52.18 (22.20–285.89, 3); full 58.57 (16.42–71.20, 3).
+
+**Per state, in sample and out of sample.** The group each search would choose by its in-sample values (as a step does), and by the out-of-sample values; and the chosen group's out-of-sample value divided by atomization's ("≤ 0": atomization's out-of-sample value was not positive).
+
+| seed | step | compositions | chosen, 16 → full (in sample) | chosen, 16 → full (out of sample) | chosen ÷ atomization, 16 / full (out of sample) |
+|---|---|---|---|---|---|
+| 0 | 21 | 27 | energy → energy | energy → energy | ≤ 0 / 58.6 |
+| 0 | 170 | 69 | scan → scan | mech → calphad (changed) | ≤ 0 / ≤ 0 |
+| 3 | 17 | 23 | energy → calphad (changed) | energy → calphad (changed) | 52.8 / 16.4 |
+| 6 | 24 | 30 | energy → calphad (changed) | energy → energy | ≤ 0 / 71.2 |
+
+**Decision rule** (fixed before the middle and late states came in): the full search changed the chosen group both in sample and out of sample in **1** of 4 states (material if at least 3), and brought atomization within 2 times of the chosen group out of sample in **0** (material if at least 2).
+
+## How far atomization was from being chosen in the stored runs
+
+pKGFN (a), 48 seeds, the 16-candidate search: at the 7961 steps (of 16883; atomization was chosen at 65) where atomization's best knowledge gradient per dollar was positive and another group was chosen, the chosen group's value divided by atomization's. Steps a resumed run repeated from its log scored only the logged group and drop out.
+
+| budget | steps | median | 10th percentile | 90th percentile | within 2× | within 10× |
+|---|---|---|---|---|---|---|
+| whole run | 7961 | 57× | 6.9× | 609× | 1.3% | 15% |
+| 0–8 full evaluations | 2888 | 105× | 12.4× | 1055× | 0.6% | 8% |
+| 8–16 | 2158 | 49× | 7.1× | 483× | 1.0% | 15% |
+| 16–24 | 2915 | 36× | 5.0× | 309× | 2.2% | 21% |
+
+## Whole runs with the full search
+
+pKGFN (a) from the same design, fits and seeds, choosing each step by the full search (every eligible parent scored; the gradient step from the best starts), against the stored run of the same seed (the 16-candidate search). At every step the run also records what the 16-candidate search would have chosen at the same state.
+
+| seed | steps | full evals reached | groups chosen (cal/pow/ene/scan/the/den/mech) | stored run, same budget | steps where the 16-candidate choice differs in group | acquisition per step (full ÷ 16 here) |
+|---|---|---|---|---|---|---|
+| 0 | 30 | 1.49 | 14/0/14/1/1/0/0 | 13/0/15/0/1/0/0 | 5 of 30 | 303 s (9×) |
+| 1 | 30 | 1.06 | 19/0/9/2/0/0/0 | 19/0/11/0/0/0/0 | 3 of 30 | 284 s (9×) |
+
+Compositions screened (CALPHAD steps), atomized, and stopped at CALPHAD, in the full-search run and in the stored run up to the same budget; the 16-candidate search at step 1 (the same state in both) against the stored run's logged step 1; and per group, the median over steps of the best knowledge gradient per dollar from all parents (no gradient) and from the full search, each divided by the 16 candidates'.
+
+- seed 0: screened / atomized / stopped: full search 14 / 0 / 14; stored run 13 / 0 / 13. Step 1, 16 candidates here vs logged: calphad 4.29609e-05 vs calphad 4.29609e-05. Gain over 16 (all parents, full): calphad 1.56, 2.83 (30); powder 1.00, 3.30 (24); energy 1.00, 1.19 (29); scan 1.35, 2.07 (30); thermal 1.00, 1.32 (30); density 1.00, 1.00 (3)
+- seed 1: screened / atomized / stopped: full search 19 / 0 / 19; stored run 19 / 0 / 19. Step 1, 16 candidates here vs logged: calphad 0.000136197 vs calphad 0.000136197. Gain over 16 (all parents, full): calphad 1.15, 2.03 (30); powder 1.16, 1.83 (29); energy 1.00, 1.38 (30); scan 1.00, 2.76 (29); thermal 1.07, 3.50 (30)
+
+log10 regret, full search vs the stored run of the same seed, at the budgets reached:
+
+- seed 0, refined: 0: -2.49 vs -2.49; 0.25: -1.89 vs -2.50; 0.5: -2.24 vs -2.03; 0.75: -1.95 vs -2.53; 1.0: -2.17 vs -2.34; 1.25: -2.29 vs -2.24
+- seed 0, C's rule: 0: -1.98 vs -1.98; 0.25: -1.69 vs -1.69; 0.5: -1.69 vs -1.98; 0.75: -1.69 vs -1.98; 1.0: -1.78 vs -1.98; 1.25: -1.78 vs -1.98
+- seed 1, refined: 0: -1.21 vs -1.21; 0.25: -1.37 vs -1.44; 0.5: -1.49 vs -1.91; 0.75: -1.58 vs -2.38; 1.0: -1.50 vs -2.29
+- seed 1, C's rule: 0: -1.09 vs -1.09; 0.25: -1.47 vs -1.57; 0.5: -1.57 vs -1.81; 0.75: -1.78 vs -1.81; 1.0: -1.78 vs -1.78
+
