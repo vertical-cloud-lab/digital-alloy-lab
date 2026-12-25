@@ -27,3 +27,5 @@
 12:25:29 bofn_reuse k1 s19 it 27 full  $  91020 best 0.6935 logEI -4.62 bound 1/7 36.6s
 12:26:03 bofn_reuse k1 s19 it 28 reuse $  93720 best 0.6935 logEI -5.95 bound 2/2 34.3s
 12:26:43 bofn_reuse k1 s19 it 29 reuse $  96420 best 0.6935 logEI -5.99 bound 2/2 40.3s
+12:27:29 bofn_reuse k1 s19 it 30 reuse $  99120 best 0.6935 logEI -6.03 bound 0/2 45.7s
+12:27:48 done in 756s

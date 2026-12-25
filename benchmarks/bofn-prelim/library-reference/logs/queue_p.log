@@ -7,3 +7,4 @@
 09:55:41 start ('pkgfn_ref', 1.0, 0) cap 2.5 GB
 10:02:06 start ('pkgfn_ref', 1.0, 1) cap 2.5 GB
 12:01:53 FAILED rc=-15 ('pkgfn_ref', 1.0, 1) 7186s
+12:35:13 start ('pkgfn_ref', 1.0, 2) cap 2.5 GB
