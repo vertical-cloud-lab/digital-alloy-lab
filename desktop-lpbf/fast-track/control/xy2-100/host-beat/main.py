@@ -39,9 +39,11 @@ class Beat:
         self.expired = 0            # leases that ran out (the host went quiet while the beat was running)
         self.bad = 0
         self.buf = ""
+        self.skip = False           # inside an over-long line: drop what arrives, up to and including its newline
 
     def beating(self, now_ms) -> bool:
-        return self.deadline is not None and self.diff(self.deadline, now_ms) > 0
+        deadline = self.deadline    # read once: the timer's tick() can end the lease (None) between two reads here
+        return deadline is not None and self.diff(deadline, now_ms) > 0
 
     def feed(self, ms, now_ms) -> None:
         ms = max(0, min(int(ms), MAX_LEASE_MS))
@@ -65,9 +67,10 @@ class Beat:
         return self.level
 
     def report(self, now_ms) -> str:
-        left = max(0, self.diff(self.deadline, now_ms)) if self.deadline is not None else 0
+        deadline = self.deadline    # read once, as in beating(); beating= and lease_ms= come from the same read
+        left = max(0, self.diff(deadline, now_ms)) if deadline is not None else 0
         return "ft-beat %d beating=%d lease_ms=%d edges=%d feeds=%d expired=%d bad=%d" % (
-            VERSION, 1 if self.beating(now_ms) else 0, left, self.edges, self.feeds, self.expired, self.bad)
+            VERSION, 1 if left > 0 else 0, left, self.edges, self.feeds, self.expired, self.bad)
 
     def line(self, text, now_ms):
         """One line from the host. Returns the reply, or None."""
@@ -85,24 +88,34 @@ class Beat:
         return None
 
     def chars(self, data, now_ms):
-        """Bytes as they arrive: complete lines are acted on; an over-long line is dropped. Returns the replies."""
+        """Bytes as they arrive: complete lines are acted on. A line of more than 16 characters is dropped whole, up
+        to and including its newline, and counted once in bad: its tail is never read as a line. Returns the replies."""
         out = []
         for ch in data:
             if ch in "\r\n":
-                if self.buf:
+                if self.skip:
+                    self.skip = False
+                elif self.buf:
                     r = self.line(self.buf, now_ms)
                     if r is not None:
                         out.append(r)
                 self.buf = ""
+            elif self.skip:
+                pass
             elif len(self.buf) < 16:
                 self.buf += ch
             else:
                 self.buf = ""
+                self.skip = True
                 self.bad += 1
         return out
 
 
+_timer = None           # main()'s Timer, also held here for as long as the program runs (the note in main())
+
+
 def main():     # pragma: no cover  (the Pico's side: pins, the timer, USB and the watchdog)
+    global _timer
     import sys
     import time
 
@@ -117,7 +130,11 @@ def main():     # pragma: no cover  (the Pico's side: pins, the timer, USB and t
 
     def on_tick(_t):                            # the edges come from a timer, not from the loop that reads USB
         out.value(beat.tick(time.ticks_ms()))
-    Timer(period=HALF_PERIOD_MS, mode=Timer.PERIODIC, callback=on_tick)
+    # The Timer has to stay referenced. On the rp2 port its __del__ is deinit, so a Timer that nothing refers to
+    # is cancelled at the next garbage collection: the wave would stop for good with the LED and "?" still saying
+    # it beats. This name lives as long as the loop below, and the module's _timer holds it as well.
+    timer = Timer(period=HALF_PERIOD_MS, mode=Timer.PERIODIC, callback=on_tick)
+    _timer = timer
     wdt = WDT(timeout=2000)                     # this loop hung: the Pico resets and its pin floats (no edges)
     poll = select.poll()
     poll.register(sys.stdin, select.POLLIN)

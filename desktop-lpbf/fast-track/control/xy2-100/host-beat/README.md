@@ -27,13 +27,15 @@ lease comes from the supervisor's loop, so the beat stops when the loop does.
 | Something else beats on IN4 when the program starts (the bring-up kit's bench beat left on J4, a shorted input) | `Xy2Scan.open()` reads the board's status before its first feed. If the board already reports a host beat, and it doesn't stop within 1.5 s, the run ends there, before the purge: P2 would otherwise hold with the program hung |
 | The supervisor's loop hangs | The last feed goes out at most 2.0 s later, the lease runs 0.4 s more, and the board's window closes 0.16 to 0.33 s after the last edge. The latch clears **under 3 s** after the hang (2.0 + 0.1 + 0.4 + 0.33), and the controller cuts a running list |
 | The program ends, or the host loses power | The same, or sooner: `close()` tells the Pico to stop at once |
-| The beat Pico is unplugged or resets | No edges. Its own watchdog resets it if its loop hangs, and it starts silent |
+| The beat Pico is unplugged or resets | No edges while it is away, so the board's latch clears and a running list is cut. Its own watchdog resets it if its loop hangs, and it starts silent. It comes back as a new USB device, and the port opened before is dead: the feeder closes that port and looks for the Pico again, at most once a second, by serial number (or by the port name) and with the same name check as at the start. Nothing is fed until it answers, and after that only under the same check-in rule. `open()` at the start of the next run opens the port anew too, so the program does not have to be restarted |
 | The board powers up before the host program runs | The pin is low, so no edge reaches IN4 (the case §3a asks the host to avoid) |
 
 The three times are `HostBeat`'s arguments: `stale_s`, `period_s` and `lease_ms`. `stale_s` must be longer than the
 longest pause the supervisor's loop makes in a good build. `HostBeat.stats()` keeps the longest gap between two
 check-ins with the controller armed (`worst_checkin_gap_armed_s`), the longest of all (`worst_checkin_gap_s`) and
-the longest between two feeds; the driver puts them in the build file with the controller's versions. Read the armed
+the longest between two feeds; the driver puts them in the build file with the controller's versions. It also counts
+the periods whose feed did not go out because of the port (`errors`) and the feeder's tries at opening it again and
+the ones that found the Pico (`reopen_tries`, `reopened`). Read the armed
 figure after a dry run before choosing a shorter `stale_s`. The other one reads 2.0 s on every complete run,
 because the cooldown and the vent poll every 2 s after the controller is disarmed. On a real clock those two waits
 will now and then let the lease run out, which shows as `expired` counts on the Pico and a blinking D61 with the
@@ -56,9 +58,11 @@ stops.
 
 ## What is tested, and what is not
 
-Tested, on a simulated clock (`tests/test_host_beat.py`, 17 tests): the Pico program's logic (silent until fed,
-50 Hz while leased, low when the lease runs out, the 1 s cap, noise on the line, the tick counter's wrap); the
-feeder (feeds only while the loop checks in, runs through a 1.5 s upload, stops within the times above); and the
+Tested, on a simulated clock (`tests/test_host_beat.py`, 23 tests): the Pico program's logic (silent until fed,
+50 Hz while leased, low when the lease runs out, the 1 s cap, noise on the line, an over-long line dropped whole, the
+tick counter's wrap, the timer ending the lease while the loop is reading it); the feeder (feeds only while the loop
+checks in, runs through a 1.5 s upload, stops within the times above, opens its port again after the Pico has
+re-enumerated, feeds nothing to another device found on that port; and its thread, for 0.3 s on the real clock); and the
 whole chain in the supervisor on the simulated machine, on the Python fake and on the firmware's C core: a build
 completes with P2 made by this chain, and a supervisor loop that hangs 0.3 s into a 4 s list has the list cut by
 the board about 2.8 s later, with the fault naming the host beat. Also: a beat on IN4 that the program isn't
@@ -70,6 +74,17 @@ Not tested, because it needs the parts:
 
 - `main.py` on a real Pico: the timer, USB and the watchdog are not run by the tests. Check the wave on a scope
   (50 Hz, 0 and 3.3 V), then pull the USB cable and check that the pin goes low and stays low.
+- That the wave outlives MicroPython's garbage collection. On the rp2 port a `Timer` that nothing refers to is
+  cancelled when garbage is collected, and the LED and the `?` reply go on saying that it beats. `main()` keeps its
+  timer in a name of its own and in the module's `_timer` for that reason, and no test here can run it. Keep the
+  Pico fed for several minutes (a dry run, or a script that sends `F400` every 0.1 s) and send `?` every minute
+  or so: `edges=` must have risen by about 50 for each second, every time. Then do the same across a `gc.collect()`. The program never returns to a prompt, so run a
+  bench copy with `import gc` at the top and `gc.collect()` as the first line of the `while True:` loop: `edges=`
+  must keep rising there too. (MicroPython also collects by itself when its heap fills. How often this loop makes
+  it do that has not been measured, so the bench copy is the sure check.)
+- The feeder opening its port again on real USB: the tests use a fake bus in place of pyserial. In a dry run, pull
+  the beat Pico's cable, plug it back, and check that the wave returns without restarting the program
+  (`reopened` in `HostBeat.stats()` goes up by one).
 - The board's real window. The 162 to 333 ms is simulated. Measure it on the board (stop the beat, time D61).
 - The host's real timing: the longest check-in gap over a long dry run on the Pi.
 
@@ -80,7 +95,7 @@ These are not changed here:
 - **The wiring plan** (PR 506): wire 851's source is this Pico's GP15, and it needs a return: this Pico's ground
   to J4-5 (`0V_F`), run as a pair with wire 851. Without it the LED's 4 mA comes back through the scan board's own
   USB cable. The review's note says the plan already joins J4-5 and the board's 0 V at one terminal, so this is a
-  second path between the same two grounds, not a new tie; I have not read PR 506's map from this branch. Put both
+  second path between the same two grounds, not a new tie (PR 506's map was not read from this branch). Put both
   Picos on the same hub.
 - **The bring-up kit** (PR 649): its second Pico beats at 20 Hz for as long as it has power. Label it for the
   bench only. If it is left on J4 in the machine, the program now refuses to start.

@@ -4,9 +4,13 @@
 The beat must run through a layer upload, when the supervisor's loop doesn't poll, and must stop when the loop stops
 for good. It is not a safety function: it tells the board that the control program is alive.
 """
+import threading
+import time
+
 import pytest
 
 import xy2rig
+from ftctl.hw import beat as beat_mod
 from ftctl.hw import xy2
 from ftctl.hw.beat import BeatError, HostBeat
 from ftctl.scanprog import synthetic
@@ -82,6 +86,56 @@ def test_pico_lease_across_the_tick_counters_wrap():
     assert b.beating(period - 1) and b.beating(50) and b.beating(299) and not b.beating(300)
 
 
+def test_pico_reads_the_lease_once_where_the_timer_can_end_it():
+    """The timer's callback can run between two steps of the loop's beating() or report() and end the lease there.
+    Each reads the deadline once: a second read would give None, and ticks_diff(None, now) is a TypeError that ends
+    main() (the watchdog then restarts the Pico)."""
+    class Raced(PROG.Beat):
+        """The timer fires once, at fire_ms, right after the next read of the deadline."""
+        fire_ms = None
+
+        @property
+        def deadline(self):
+            value = self._deadline
+            if self.fire_ms is not None:
+                t, self.fire_ms = self.fire_ms, None
+                self.tick(t)
+            return value
+
+        @deadline.setter
+        def deadline(self, value):
+            self._deadline = value
+
+    b = Raced()
+    b.feed(400, 0)                                           # the lease ends at 400
+    b.fire_ms = 400
+    assert b.beating(399) and b.expired == 1                 # the loop's answer for 399; the tick ended the lease
+    assert not b.beating(399)
+    b.feed(400, 1000)
+    b.fire_ms = 1400
+    assert b.report(1399).startswith("ft-beat 1 beating=1 lease_ms=1 ")      # both figures from the one read
+    assert b.report(1399).startswith("ft-beat 1 beating=0 lease_ms=0 ") and b.expired == 2
+
+
+def test_pico_drops_an_over_long_line_whole():
+    """A line of more than 16 characters is dropped up to and including its newline. Only its first 17 characters
+    were: seventeen characters of noise and then "F400" renewed the lease."""
+    b = PROG.Beat()
+    assert b.chars("X" * 17 + "F400\n", 0) == []
+    assert b.feeds == 0 and not b.beating(1) and b.bad == 1
+    assert b.chars("X" * 17 + "?\n", 10) == [] and b.bad == 2   # nor is its tail answered
+
+
+def test_pico_reads_the_line_after_an_over_long_one():
+    b = PROG.Beat()
+    for ch in "X" * 40 + "\r\n" + "F400\n":                  # as main() reads them, one character at a time
+        b.chars(ch, 0)
+    assert b.feeds == 1 and b.beating(1)
+    assert b.bad == 1                                        # the long line is counted once, whatever its length
+    b.chars("S\n" + "Y" * 17 + "\nF400\n?\n", 500)            # and in one read
+    assert b.feeds == 2 and b.beating(501) and b.bad == 2
+
+
 # ---------------------------------------------------------------------------------------------------- the host side
 def make_beat(**kw):
     clk = Clock()
@@ -152,6 +206,131 @@ def test_host_stop_and_unplug():
     assert hb.step() is False and hb.errors == 1
 
 
+class Bus:
+    """The host's USB serial ports, for a HostBeat that opens its own: port name -> (serial number, device). It
+    stands in for pyserial in ftctl.hw.beat (find_port's rule and SerialLink)."""
+
+    def __init__(self, monkeypatch):
+        self.ports = {}
+        monkeypatch.setattr(beat_mod, "find_port", self.find)
+        monkeypatch.setattr(beat_mod, "SerialLink", self.open)
+
+    def find(self, serial_number):
+        found = [name for name, (sn, _) in self.ports.items() if sn == serial_number]
+        if len(found) != 1:
+            raise BeatError(f"{len(found)} USB serial devices have the serial number {serial_number!r}")
+        return found[0]
+
+    def open(self, port):
+        return self.ports[port][1]                           # KeyError: no such port
+
+
+def test_host_opens_its_port_again_after_the_pico_re_enumerates(monkeypatch):
+    """The beat Pico restarts, or its cable is reseated, and it comes back as a new USB device, here under another
+    port name. Every write to the old port fails, and open() on the same object reused it, so the beat stayed off
+    until the program was restarted. The feeder now closes the dead port and looks for the Pico again by serial
+    number, at most once a second. Nothing is fed until it has answered by name, and then only while the loop
+    checks in."""
+    clk, bus = Clock(), Bus(monkeypatch)
+    first = xy2rig.FakePico(clk)
+    bus.ports["/dev/ttyACM1"] = ("beat-sn", first)
+    hb = HostBeat(serial_number="beat-sn", clock=clk, threaded=False)
+    hb.open()
+    hb.start()
+    run(hb, first, clk, 1.0, checkin_every=0.05)
+    assert first.p2() and hb.link is first
+
+    first.unplugged = True                                   # the Pico restarts: its port is gone
+    del bus.ports["/dev/ttyACM1"]
+    fed = hb.fed
+    run(hb, first, clk, 3.0, checkin_every=0.05)             # the loop checks in all the while
+    assert hb.fed == fed                                     # nothing to feed
+    second = xy2rig.FakePico(clk)                            # back on USB under another name, and silent
+    bus.ports["/dev/ttyACM2"] = ("beat-sn", second)
+    tries = hb.stats().get("reopen_tries")
+    run(hb, second, clk, 1.5, checkin_every=0.05)
+    assert second.p2() and hb.fed > fed                      # the beat is back, with the program still running
+    assert hb.link is second and second.beat.feeds == hb.fed - fed
+    st = hb.stats()
+    assert 2 <= tries <= 3 and st["reopen_tries"] == tries + 1 and st["reopened"] == 1     # once a second in the 3 s
+    assert st["errors"] >= 30 and st["identity"].startswith("ft-beat 1 ")
+
+    second.unplugged = True                                  # again, and this time the loop stops as well
+    del bus.ports["/dev/ttyACM2"]
+    run(hb, second, clk, 0.5, checkin_every=0.05)
+    run(hb, second, clk, 3.0)                                # no check-in for 3 s: past stale_s
+    third = xy2rig.FakePico(clk)
+    bus.ports["/dev/ttyACM1"] = ("beat-sn", third)
+    run(hb, third, clk, 3.0)                                 # the Pico is back and the loop is not: no feed
+    assert third.beat.feeds == 0 and not third.p2()
+    run(hb, third, clk, 1.0, checkin_every=0.05)             # the loop is back: the beat is back
+    assert third.p2() and hb.link is third and hb.stats()["reopened"] == 2
+
+    hb.stop()                                                # the end of a run; the Pico restarts before the next
+    del bus.ports["/dev/ttyACM1"]
+    third.unplugged = True
+    with pytest.raises(BeatError):
+        hb.open()                                            # still away: the next run stops here, by name
+    fourth = xy2rig.FakePico(clk)
+    bus.ports["/dev/ttyACM3"] = ("beat-sn", fourth)
+    assert hb.open().startswith("ft-beat 1 ") and hb.link is fourth    # the same object opens the port anew
+    hb.start()
+    run(hb, fourth, clk, 1.0, checkin_every=0.05)
+    assert fourth.p2()
+    hb.close()
+    assert hb.link is None and not hb.running
+
+
+def test_host_does_not_feed_another_device_that_took_the_port(monkeypatch):
+    """Opened by name, the port can belong to another device after a replug. The feeder asks it for its name, as
+    open() does, closes it again and feeds it nothing."""
+    class Other:
+        def __init__(self):
+            self.got, self.closed = b"", 0
+
+        def write(self, data):
+            self.got += data
+
+        def readline(self):
+            return b"MicroPython v1.24 on a board that is not the beat Pico\r\n"
+
+        def close(self):
+            self.closed += 1
+
+    clk, bus = Clock(), Bus(monkeypatch)
+    pico, other = xy2rig.FakePico(clk), Other()
+    bus.ports["/dev/ttyACM1"] = ("", pico)
+    hb = HostBeat(port="/dev/ttyACM1", clock=clk, threaded=False)
+    hb.open()
+    hb.start()
+    run(hb, pico, clk, 0.5, checkin_every=0.05)
+    pico.unplugged = True
+    bus.ports["/dev/ttyACM1"] = ("", other)
+    run(hb, pico, clk, 3.0, checkin_every=0.05)
+    assert other.got.count(b"?") == other.closed >= 2 and b"F" not in other.got
+    assert hb.link is None and hb.stats()["reopened"] == 0
+
+
+def test_host_feeder_thread_feeds_and_ends():
+    """The feeder as a thread on the real clock (the other tests run step() themselves): it feeds while the loop
+    checks in, and stop() ends it."""
+    pico = xy2rig.FakePico(time.monotonic)
+    hb = HostBeat(link=pico, period_s=0.01)
+    hb.open()
+    hb.start()
+    t_end = time.monotonic() + 0.3
+    while time.monotonic() < t_end:
+        hb.checkin()
+        time.sleep(0.01)
+    assert any(t.name == "host-beat" for t in threading.enumerate())
+    hb.stop()
+    fed = hb.fed
+    assert fed >= 3 and pico.beat.feeds == fed and not hb.running
+    assert not any(t.name == "host-beat" for t in threading.enumerate())
+    time.sleep(0.05)
+    assert hb.fed == fed and not pico.beat.beating(int(time.monotonic() * 1000))
+
+
 def test_host_refuses_a_device_that_is_not_the_beat_pico():
     class Other:
         def write(self, data):
@@ -181,7 +360,9 @@ def long_square():
 @pytest.mark.parametrize("kind", ["fake", "core"])
 def test_a_build_runs_on_the_real_beat_chain(long_square, tmp_path, kind):
     """The supervisor's poll checks in, the feeder leases the Pico, the Pico's edges make P2, and the board's RESET
-    takes. The beat keeps running through every layer's upload; at the end of the run it stops."""
+    takes, once. Over the two layers the lease never runs out. This rig's upload takes no simulated time, so the
+    test does not show the beat running through an upload: test_host_beat_runs_through_a_layer_upload does, on the
+    feeder alone. The run leaves the beat running; it stops when the driver is closed, which the test does itself."""
     if kind == "core" and not xy2rig.xy2core.available():
         pytest.skip("no C compiler")
     r = xy2rig.XyRig(long_square, tmp_path, kind, beat=True)
@@ -189,6 +370,7 @@ def test_a_build_runs_on_the_real_beat_chain(long_square, tmp_path, kind):
     assert r.summary["result"] == "complete", r.fault()
     assert r.pico.beat.expired == 0 and r.beat.fed > 100
     assert r.prompts.count("scan_reset") == 1
+    assert r.beat.running                                    # still fed after the run: what stops it is the close
     r.scan.close()
     r.clock.sleep(1.0)
     assert not r.host_beat and not r.beat.running

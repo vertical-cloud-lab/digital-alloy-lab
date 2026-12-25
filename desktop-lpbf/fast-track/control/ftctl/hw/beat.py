@@ -13,6 +13,10 @@ thread here sends the Pico "F<lease_ms>" every period_s, but only while the last
 After the loop stops, the last feed goes out at most stale_s later, the lease runs lease_ms more, and the board's
 window closes 162 to 333 ms after the last edge: with the defaults, 2.0 + 0.1 + 0.4 + 0.33 = under 3 s.
 
+When the Pico restarts or its cable is reseated it comes back as a new USB device, and the port opened before is
+dead. The feeder then closes that port and looks for the Pico again, at most every REOPEN_S, by the rule open()
+uses. Until it has answered by name nothing is fed, and after that it is fed under the same check-in rule.
+
 This is not a safety function. It tells the board that the control program is alive.
 """
 from __future__ import annotations
@@ -28,6 +32,7 @@ except ImportError:                 # a supervisor without it (this file dropped
         refusal = ""
 
 IDENT = "ft-beat"
+REOPEN_S = 1.0          # after its port fails, the feeder tries to open it again at most this often
 
 
 class BeatError(ScanCardError):
@@ -68,7 +73,10 @@ class HostBeat:
 
     link: an object with write(bytes), readline() -> bytes and close() (a test's fake); otherwise the port is opened
     by serial number (preferred) or by name. clock: seconds, monotonic. threaded=False: start() starts no thread,
-    and the caller runs step() itself every period_s (the tests, on a simulated clock)."""
+    and the caller runs step() itself every period_s (the tests, on a simulated clock).
+
+    A port opened here is opened again after it fails (the module's note). A link passed in is the caller's: it is
+    kept as it is, and a write that fails on it is only counted."""
 
     def __init__(self, link=None, port: Optional[str] = None, serial_number: Optional[str] = None,
                  stale_s: float = 2.0, period_s: float = 0.1, lease_ms: int = 400,
@@ -76,6 +84,7 @@ class HostBeat:
         if not 0 < period_s * 1000.0 < lease_ms <= 1000:
             raise ValueError("lease_ms must be longer than the feed period and at most 1000 (the Pico's own cap)")
         self.link = link
+        self._ours = link is None       # the port is opened here, so step() can open it again; a link passed in is kept
         self.port = port
         self.serial_number = serial_number
         self.stale_s = float(stale_s)
@@ -89,41 +98,88 @@ class HostBeat:
         self._last_feed = None
         self.fed = 0                    # feeds sent
         self.withheld = 0               # periods with no feed: no check-in yet, or the last one is stale
-        self.errors = 0                 # writes that failed (the Pico unplugged): the lease runs out by itself
+        self.errors = 0                 # periods whose feed did not go out because of the link: the write failed, or
+        #                                 the port is closed until the Pico is found again. The lease runs out by itself
+        self.reopen_tries = 0           # times the feeder tried to open the port again after it failed
+        self.reopened = 0               # ... and found the beat Pico there
+        self._last_try = None           # when it last tried
         self.worst_checkin_gap_s = 0.0  # the longest time between two check-ins, armed or not
         self.worst_checkin_gap_armed_s = 0.0   # ... and with the controller armed: the figure for sizing stale_s on a
         #                                 dry run (the cooldown and the vent poll every 2 s, after it is disarmed)
         self.worst_feed_gap_s = 0.0     # the longest time between two feeds while feeding, against lease_ms
         self._stop = threading.Event()
         self._thread = None
-        self._lock = threading.Lock()
+        self._lock = threading.Lock()       # which link is in use, and every write to it and read from it
+        self._opening = threading.Lock()    # one thread at a time opens the port
 
     # ------------------------------------------------------------------ the link
     def open(self) -> str:
         """Open the port and check that the device there is the beat Pico (it answers "?" with its name), so the
-        feed never goes to another USB serial device."""
-        if self.link is None:
-            port = find_port(self.serial_number) if self.serial_number else self.port
-            if not port:
-                raise BeatError("the host beat needs a port or the Pico's USB serial number")
-            try:
-                self.link = SerialLink(port)
-            except Exception as e:                                 # noqa: BLE001  (pyserial's, or a missing device)
-                raise BeatError(f"the host beat's port {port} did not open: {e}") from None
-        self.identity = self.query()
-        return self.identity
+        feed never goes to another USB serial device. A port this object opened before is closed and opened again:
+        once the Pico has restarted or been replugged, the old one is dead."""
+        if not self._ours:
+            self.identity = self.query()
+            return self.identity
+        with self._opening:
+            with self._lock:
+                self._drop()
+            link, identity = self._connect()
+            with self._lock:
+                self.link, self.identity = link, identity
+        return identity
+
+    def _connect(self):
+        """A new link to the beat Pico and its answer to "?". The port is found by serial number (preferred) or
+        taken by name. A device that does not answer as the beat Pico is closed again."""
+        port = find_port(self.serial_number) if self.serial_number else self.port
+        if not port:
+            raise BeatError("the host beat needs a port or the Pico's USB serial number")
+        try:
+            link = SerialLink(port)
+        except Exception as e:                                 # noqa: BLE001  (pyserial's, or a missing device)
+            raise BeatError(f"the host beat's port {port} did not open: {e}") from None
+        try:
+            return link, self._ask(link)
+        except OSError as e:                                       # unplugged
+            self._close(link)
+            raise BeatError(f"the host beat's Pico does not answer: {e}") from None
+        except Exception:
+            self._close(link)
+            raise
+
+    @staticmethod
+    def _ask(link) -> str:
+        """The device's answer to "?", if it is the beat Pico's. An OSError (unplugged) is left to the caller."""
+        link.write(b"\n?\n")
+        for _ in range(4):
+            line = link.readline().decode("ascii", "replace").strip()
+            if line.startswith(IDENT + " "):
+                return line
+        raise BeatError("the device on the host beat's port did not answer as the beat Pico")
+
+    @staticmethod
+    def _close(link) -> None:
+        try:
+            link.close()
+        except Exception:                                          # noqa: BLE001  (a port that is already gone)
+            pass
+
+    def _drop(self) -> None:
+        """Close the port this object opened and forget it (the caller holds the lock)."""
+        link, self.link = self.link, None
+        if link is not None:
+            self._close(link)
 
     def query(self) -> str:
-        try:
-            with self._lock:
-                self.link.write(b"\n?\n")
-                for _ in range(4):
-                    line = self.link.readline().decode("ascii", "replace").strip()
-                    if line.startswith(IDENT + " "):
-                        return line
-        except OSError as e:                                       # unplugged
-            raise BeatError(f"the host beat's Pico does not answer: {e}") from None
-        raise BeatError("the device on the host beat's port did not answer as the beat Pico")
+        with self._lock:
+            if self.link is None:
+                raise BeatError("the host beat's Pico does not answer: its port is closed until it is found again")
+            try:
+                return self._ask(self.link)
+            except OSError as e:                                   # unplugged
+                if self._ours:
+                    self._drop()
+                raise BeatError(f"the host beat's Pico does not answer: {e}") from None
 
     def report(self) -> dict:
         """The Pico's own counts: beating, lease_ms, edges, feeds, expired, bad."""
@@ -147,34 +203,73 @@ class HostBeat:
 
     # ------------------------------------------------------------------ the feeder
     def step(self, now: Optional[float] = None) -> bool:
-        """One period of the feeder: feed the Pico if the loop checked in within stale_s. Returns whether it fed."""
+        """One period of the feeder: feed the Pico if the loop checked in within stale_s. Returns whether it fed.
+
+        A write that fails closes a port this object opened. The next periods feed nothing and try to open it again
+        (_reopen); a period that opens it does not feed, so the first feed to it passes the check above anew."""
         now = self.clock() if now is None else now
         if not self.alive(now):
             self.withheld += 1
             self._last_feed = None
             return False
-        try:
-            with self._lock:
-                self.link.write(b"F%d\n" % self.lease_ms)
-        except Exception:                                          # noqa: BLE001  (unplugged: the lease runs out)
-            self.errors += 1
+        with self._lock:
+            link = self.link
+            if link is not None:
+                try:
+                    link.write(b"F%d\n" % self.lease_ms)
+                except Exception:                                  # noqa: BLE001  (unplugged: the lease runs out)
+                    self.errors += 1
+                    if self._ours:
+                        self._drop()
+                    return False
+                if self._last_feed is not None:
+                    self.worst_feed_gap_s = max(self.worst_feed_gap_s, now - self._last_feed)
+                self._last_feed = now
+                self.fed += 1
+                return True
+        self.errors += 1
+        self._reopen(now)
+        return False
+
+    def _reopen(self, now: float) -> bool:
+        """Try to open the port again, at most once every REOPEN_S. Called from step(), so it runs in the feeder's
+        thread and the supervisor's loop never waits for it: the lock on the link is held only to put the new link
+        in place, not while the port is looked for, opened and asked for its name."""
+        if not self._ours or not self.running:
             return False
-        if self._last_feed is not None:
-            self.worst_feed_gap_s = max(self.worst_feed_gap_s, now - self._last_feed)
-        self._last_feed = now
-        self.fed += 1
-        return True
+        if self._last_try is not None and now - self._last_try < REOPEN_S:
+            return False
+        if not self._opening.acquire(blocking=False):              # open() is doing it
+            return False
+        try:
+            self._last_try = now
+            self.reopen_tries += 1
+            try:
+                link, identity = self._connect()
+            except Exception:                                      # noqa: BLE001  (not back yet, or not the beat Pico)
+                return False
+            with self._lock:
+                if self.link is None and self.running:
+                    self.link, self.identity = link, identity
+                    self.reopened += 1
+                    return True
+            self._close(link)                                      # stop() or open() came first
+            return False
+        finally:
+            self._opening.release()
 
     def start(self) -> None:
         self.running = True
         if not self.threaded or (self._thread is not None and self._thread.is_alive()):
             return
-        self._stop.clear()
-        self._thread = threading.Thread(target=self._run, name="host-beat", daemon=True)
+        # each thread gets its own event: a step that is opening the port can outlast stop()'s wait, and that
+        # thread must still end after it, whatever start() does next
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._run, args=(self._stop,), name="host-beat", daemon=True)
         self._thread.start()
 
-    def _run(self) -> None:
-        while not self._stop.wait(self.period_s):
+    def _run(self, stop: threading.Event) -> None:
+        while not stop.wait(self.period_s):
             self.step()
 
     def stop(self) -> None:
@@ -185,20 +280,26 @@ class HostBeat:
             self._thread.join(timeout=1.0)
         self._thread = None
         self._last = None
-        if self.link is not None:
-            try:
-                with self._lock:
+        with self._lock:
+            if self.link is not None:
+                try:
                     self.link.write(b"S\n")
-            except Exception:                                      # noqa: BLE001
-                self.errors += 1
+                except Exception:                                  # noqa: BLE001
+                    self.errors += 1
+                    if self._ours:
+                        self._drop()
 
     def close(self) -> None:
         self.stop()
-        if self.link is not None:
-            self.link.close()
+        with self._lock:
+            if self._ours:
+                self._drop()
+            elif self.link is not None:
+                self.link.close()
 
     def stats(self) -> dict:
         return dict(identity=self.identity, fed=self.fed, withheld=self.withheld, errors=self.errors,
+                    reopen_tries=self.reopen_tries, reopened=self.reopened,
                     worst_checkin_gap_s=self.worst_checkin_gap_s,
                     worst_checkin_gap_armed_s=self.worst_checkin_gap_armed_s, worst_feed_gap_s=self.worst_feed_gap_s,
                     stale_s=self.stale_s, period_s=self.period_s, lease_ms=self.lease_ms)
