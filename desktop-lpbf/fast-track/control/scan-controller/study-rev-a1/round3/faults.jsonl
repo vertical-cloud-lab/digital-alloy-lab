@@ -1,0 +1,412 @@
+{"id": "short_U13-5_U13-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U13-1_U13-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U13-2_U13-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_A1-18_A1-19", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U59-2_U59-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R31-1_R31-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U20-7_U20-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U55-2_U55-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U58-2_U58-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U55-1_U55-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U54-5_U54-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C69-1_R62-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U55-6_U55-5", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "short_U58-5_U58-6", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "short_R12-1_R12-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U54-2_U54-3", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "short_Q2-1_Q2-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U21-6_U21-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_C62-1_C62-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R14-1_R14-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_D61-1_D61-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_D9-1_D9-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_C72-1_C72-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C53-1_C53-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C54-1_C54-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C67-1_C67-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C17-1_C17-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C65-1_C65-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C68-1_C68-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C66-1_C66-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C69-1_C69-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C70-1_C70-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C16-1_C16-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C71-1_C71-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C73-1_C73-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C74-1_C74-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C75-1_C75-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C77-1_C77-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U12-3_U12-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C15-1_C15-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U10-3_U10-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U51-3_U51-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R9-1_R9-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U12-1_U12-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_A1-12_A1-13", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U11-2_U11-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U55-5_U55-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U56-6_U56-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_C48-1_C48-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C47-1_C47-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U11-5_U11-4", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "short_R66-1_R66-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R38-1_R38-2", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "short_U12-8_U12-7", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "short_U12-6_U12-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U44-1_U44-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U12-7_U12-6", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "short_C52-1_C52-2", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "short_U44-4_U44-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U53-2_U53-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U53-3_U53-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C64-1_C64-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_J9-1_J9-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_SW2-1_SW2-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_SW2-1_U50-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U53-8_U53-7", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R32-1_R32-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U21-7_U21-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U53-6_U53-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U53-7_U53-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R35-1_R35-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_D11-1_D11-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C50-1_C50-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U27-1_U27-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C49-1_C49-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R60-1_R60-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U51-8_U51-7", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C60-2_C70-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C63-1_C63-2", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "short_R61-1_R61-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U52-8_U52-7", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R52-1_R52-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_C60-1_C60-2", "cls": "dangerous", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "short_U51-7_U51-6", "cls": "dangerous", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "short_C61-1_C61-2", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "short_U52-7_U52-6", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "short_U42-1_U42-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R63-1_R63-2", "cls": "indeterminate", "worst": "fail-safe", "props": []}
+{"id": "short_JP2-1_JP2-2", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "short_D62-1_D62-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U11-1_U11-2", "cls": "indeterminate", "worst": "latent", "props": []}
+{"id": "short_U42-4_U42-3", "cls": "dangerous", "worst": "dangerous", "props": ["b"]}
+{"id": "short_C14-1_C14-2", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "short_U10-7_U10-6", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "short_R62-1_R62-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U12-2_U12-3", "cls": "indeterminate", "worst": "fail-safe", "props": []}
+{"id": "short_D60-1_D60-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_R64-1_R64-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U53-1_U53-2", "cls": "indeterminate", "worst": "fail-safe", "props": []}
+{"id": "short_U20-2_U20-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R8-1_R8-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U20-6_U20-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U52-1_U52-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U52-3_U52-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U57-1_U57-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U52-6_U52-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U41-1_U41-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U41-4_U41-3", "cls": "dangerous", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "short_U50-1_U50-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U50-5_U50-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U50-2_U50-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_R69-1_R69-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_D6-1_D6-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_R15-1_R15-2", "cls": "indeterminate", "worst": "no effect", "props": []}
+{"id": "short_U57-2_U57-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U57-5_U57-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U57-6_U57-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U56-5_U56-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U10-1_U10-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R16-1_R16-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R13-1_R13-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R68-1_R68-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R51-1_R51-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R34-1_R34-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U10-6_U10-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R10-1_R10-2", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "short_U10-8_U10-7", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "short_A1-1_A1-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U10-2_U10-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_A1-19_A1-20", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_A1-31_A1-30", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_A1-35_A1-34", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_A1-30_A1-29", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_A1-34_A1-33", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_A1-32_A1-31", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_A1-29_A1-28", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_A1-27_A1-26", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_A1-26_A1-25", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_R11-1_R11-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U51-2_U51-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_D5-1_D5-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U56-1_U56-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U61-1_U61-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U21-2_U21-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R65-1_R65-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U56-2_U56-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U27-2_U27-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U51-1_U51-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R54-1_R54-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U51-6_U51-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R36-1_R36-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R67-1_R67-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R33-1_R33-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_A1-10_A1-11", "cls": "indeterminate", "worst": "latent", "props": []}
+{"id": "short_U58-1_U58-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R17-1_R17-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U59-1_U59-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U58-4_U58-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U61-5_U61-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U59-4_U59-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_A1-11_A1-12", "cls": "indeterminate", "worst": "dangerous", "props": ["a", "d"]}
+{"id": "short_U59-5_U59-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U61-4_U61-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U60-1_U60-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_U60-4_U60-5", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U60-2_U60-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "short_U61-2_U61-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_R70-1_R70-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R71-1_R71-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R74-1_R74-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R73-1_R73-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R77-1_R77-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R75-1_R75-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R78-1_R78-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R76-1_R76-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R80-1_R80-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R79-1_R79-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_C76-1_C76-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_C61-2_C71-2", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_A1-11", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_A1-12", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_A1-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "short_R72-1_R72-2", "cls": "indeterminate", "worst": "latent", "props": []}
+{"id": "short_D12-1_D12-2", "cls": "indeterminate", "worst": "latent", "props": []}
+{"id": "open_A1-10", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-20", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-19", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-25", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-26", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-27", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-29", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_A1-31", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-32", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-34", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-4", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_A1-6", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_C15-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_C15-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_C14-1", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_C52-1", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "open_C14-2", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_C52-2", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "open_C60-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_C60-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_C61-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_C61-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_C62-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_C62-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_C63-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_C63-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_A1-5_A1-6", "cls": "indeterminate", "worst": "degraded", "props": ["d"]}
+{"id": "open_C64-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_C64-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_C76-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_C76-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_D11-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_D11-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_D12-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_D12-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_D5-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D5-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D6-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D6-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D60-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D60-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D61-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D61-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D62-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D62-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_D9-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R11-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_D9-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_Q2-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_Q2-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R10-2", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_R10-1", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_Q2-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R11-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R12-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R12-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "short_U54-1_U54-2", "cls": "indeterminate", "worst": "fail-safe", "props": []}
+{"id": "open_R13-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R13-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R14-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R14-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R15-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R15-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R17-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R16-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R16-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R31-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R17-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R31-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R32-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R32-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R33-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R33-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R34-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R34-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R35-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R35-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R36-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R36-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R38-1", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_R38-2", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "short_A1-4_A1-5", "cls": "indeterminate", "worst": "degraded", "props": ["d"]}
+{"id": "open_R60-1", "cls": "dangerous", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "open_R60-2", "cls": "dangerous", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "open_R61-1", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_R63-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R62-1", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_R62-2", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_R61-2", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_R63-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R64-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R64-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R65-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R65-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R66-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R67-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R67-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R66-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R68-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R68-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R51-1", "cls": "indeterminate", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "open_R51-2", "cls": "indeterminate", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "open_R52-1", "cls": "indeterminate", "worst": "dangerous", "props": ["b"]}
+{"id": "open_R52-2", "cls": "indeterminate", "worst": "dangerous", "props": ["b"]}
+{"id": "open_R54-1", "cls": "indeterminate", "worst": "latent", "props": []}
+{"id": "open_R54-2", "cls": "indeterminate", "worst": "latent", "props": []}
+{"id": "open_R69-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R70-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R70-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_R69-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R71-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R71-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R72-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R72-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R73-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R73-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R74-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R74-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R75-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R75-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R76-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R76-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R77-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R77-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R78-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R79-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R78-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R79-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R8-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R8-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R80-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R80-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_R9-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_R9-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U10-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U10-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U10-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U10-5", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_U11-1", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_U12-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U10-7", "cls": "dangerous", "worst": "dangerous", "props": ["c", "d", "e"]}
+{"id": "open_U11-2", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_U12-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U12-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U10-6", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_U12-5", "cls": "degraded", "worst": "degraded", "props": ["d"]}
+{"id": "open_U13-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U12-7", "cls": "dangerous", "worst": "dangerous", "props": ["c", "d"]}
+{"id": "open_U12-6", "cls": "dangerous", "worst": "dangerous", "props": ["c"]}
+{"id": "open_U13-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U13-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U20-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U20-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U20-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U21-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U20-7", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U21-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U21-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U21-7", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U27-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U27-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U41-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U27-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U41-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U41-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U41-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U42-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U44-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U42-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U42-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U42-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U11-4", "cls": "indeterminate", "worst": "degraded", "props": ["d"]}
+{"id": "open_U44-2", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U44-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U44-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U50-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U50-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U50-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U51-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U51-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U51-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U51-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U52-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U51-7", "cls": "dangerous", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "open_U52-2", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U52-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U52-5", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_U52-6", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U52-7", "cls": "dangerous", "worst": "dangerous", "props": ["c", "e"]}
+{"id": "open_U53-1", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U53-2", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U53-3", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U53-5", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U53-6", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U53-7", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U54-1", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U55-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U54-2", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U54-4", "cls": "degraded", "worst": "degraded", "props": ["e"]}
+{"id": "open_U55-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U55-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U55-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U56-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U56-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U56-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U57-1", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U57-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U57-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U57-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U51-5", "cls": "indeterminate", "worst": "dangerous", "props": ["b", "e"]}
+{"id": "open_U58-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U58-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U58-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U58-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U59-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U59-3", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U59-4", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U59-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U60-1", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U60-2", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U60-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U61-1", "cls": "fail-safe", "worst": "fail-safe", "props": []}
+{"id": "open_U61-4", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U61-3", "cls": "no effect", "worst": "no effect", "props": []}
+{"id": "open_U61-6", "cls": "latent", "worst": "latent", "props": []}
+{"id": "open_U56-4", "cls": "indeterminate", "worst": "latent", "props": []}
