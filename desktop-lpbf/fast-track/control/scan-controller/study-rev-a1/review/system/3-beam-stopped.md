@@ -85,11 +85,10 @@ LASER domain's row, U22, and R4/R5). By reading, not simulated:
 - `+5V_L` falling alone, the gate review's worst case, takes a fault on the board itself: U22, or a short on its
   rail. I found no wiring or sequence event that does it.
 - What is left is an interruption of a few milliseconds: long enough for the 5 V rail to dip, too short to reset
-  the Pico, so the rails dip and come back with the board still armed. A loose plug at J1, a header that was not
-  seated at assembly ([item 6](6-people.md), section 1) or a cabinet terminal that opens for a moment would do
-  that. It is the only machine event I can find that makes the gate review's "dips and stalls" while armed. J1's
-  header is the plain right-angle type (`KF2EDGR-5.08-2P` in `kicad/design.py`), which holds its plug by
-  friction.
+  the Pico, so the rails dip and come back with the board still armed. A plug at J1 that is not pushed home, or a
+  cabinet terminal that opens for a moment, would do that. It is the only machine event I can find that makes
+  the gate review's "dips and stalls" while armed. J1's header is the plain right-angle type
+  (`KF2EDGR-5.08-2P` in `kicad/design.py`), which holds its plug by friction.
 
 **What it changes.**
 

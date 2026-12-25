@@ -19,7 +19,7 @@ connectors (`../installed/CABLES.md` sections 5 to 7). I build on it and do not 
 
 | Step | What can go wrong for the machine | Who has it |
 |---|---|---|
-| The assembler fits the SMD parts and the Pico; the three green headers have undersized holes | a header stands off or tilts, and J1 "comes loose in the box" | the bring-up list, part A (PR 649) |
+| The assembler fits the SMD parts and the Pico; on rev A the three green headers have undersized holes | a header stands off or tilts, and J1 "comes loose in the box" | the bring-up list, part A (PR 649). Round 2 repaired the holes (`ROUNDS.md`, round 1's findings; the layout review's "three connectors' holes"), so this row is for a rev A board only (added 13:24 UTC) |
 | JP1 (SERVICE), JP2 (T_MAX) and J9 (RESET) are the same bare 2-pin 2.54 mm header | a shunt meant for JP2 goes on J9: the latch is clocked by RESET's edge (U56 is an edge-clocked flip-flop), so it gets one press and never another, and the gate stays off after the first trip. That fails dark. Or the shunt goes on JP1: the board runs in service mode, where the limits can be rewritten, and nothing refuses to build in it (section 5.2) | **mine**: mark the three on the board's sheet and check them in the swap list below. On a reorder, a different footprint for J9 (a 2-pin JST or a 3.81 mm terminal) ends the mix-up; later |
 | Each board gets its own Pico, soldered down | firmware, the limits block and the status mask live on that board, not in the machine | **mine**: section 5 |
 | Nothing on the board says which of the five it is | results, measured times and the installed board cannot be matched | the bring-up list numbers them 1-5 with a marker; the firmware could report the Pico's own serial number (section 5) |
