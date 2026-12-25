@@ -1,6 +1,6 @@
 # Round 5, review 1 of 2: the round 4 board and its order files
 
-**Answer (16:55 UTC, Dec 25 2026).** I found no reason for the round 4 board to come back unusable, and no reason
+**Answer (17:00 UTC, Dec 25 2026).** I found no reason for the round 4 board to come back unusable, and no reason
 for the assembler to stop it. There is no must-fix and no should-fix finding on the board or in the order files.
 Every finding below is "later" by `ROUNDS.md`'s definitions, and all but three small ones were already known to an
 earlier review.
@@ -139,10 +139,15 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
    Pico 2, the isolators, PS1, PS2, U1, L1, C1, J2, the terminals, the optocouplers, the headers, SW2, F1), 60 by
    the second (`footprints/B/`: every diode, LED and transistor, the regulators, reference, DAC, op-amp, gate
    driver, RS-422 parts, logic, and the capacitor and resistor lines), and my own separate reading of the pin
-   tables and drawings of 17 of the part numbers that would ruin the board (the three isolators, PS1, PS2, J2,
-   the three terminals, U1, U27, Q2, U50, U30, the RS-422 part, U22, the gate optocoupler). Pads, holes, pin 1,
-   numbering and polarity: nothing wrong. For every IC the pin names in JLCPCB's own library symbol agree with
-   the data-sheet pin map, a reading that does not depend on the helpers'. Heights are from the makers' drawings
+   tables and drawings of 28 of the part numbers that would ruin the board: the three isolators, PS1, PS2, J2,
+   the three terminals, U1, U27, Q2, U50, U30, the RS-422 part, U22 and the gate optocoupler in the cold pass;
+   then, after it, the one-shot, the two AND gates, the Schmitt inverter, the flip-flop, the DAC, the reference,
+   the op-amp, the field optocoupler, the TVS array and Q1, and the Pico 2's 40 pins by name. Pads, holes,
+   pin 1, numbering and polarity: nothing wrong. No enable or strap pin sits at a wrong level either: the
+   isolators' and gate optocouplers' enables are high, the four RS-422 drivers are enabled with their receivers
+   off, the one receiver is enabled with its driver off, and the DAC's feedback pin is tied to its output (the
+   netlist against the pin tables). For every IC the pin names in JLCPCB's own library symbol agree with the
+   data-sheet pin map, a reading that does not depend on the helpers'. Heights are from the makers' drawings
    where the cold list names one (PS1, PS2, J2, the terminals) and from KiCad's 3D models for the rest.
 2. **The order files on their own.** From only the zip, the BOM and the placement file, with JLCPCB's library
    footprint for each part number: 190 designators in the BOM = 190 placement rows = 190 fitted schematic parts;
@@ -157,7 +162,12 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
    lies under every fast net, the nearest capacitor to each supply pin, isolation, copper per layer, thermal
    relief on every plane-connected through-hole pad, and JLCPCB's fabrication limits (nine distances, all inside).
 4. **Assembly.** Paste on all 582 fitted surface-mount pads but the Pico's TP2 and TP3 (deliberate), none on a
-   through-hole or unfitted pad; a mask opening over all 837 pad faces; mask webs of 0.15 mm; JLCPCB's library
+   through-hole or unfitted pad. The Pico 2's 40 paste openings are 2.2 by 3.8 mm on 1.6 by 3.2 mm pads (measured
+   on the paste Gerber): 163 % of the pad, which is what Raspberry Pi's Pico 2 data sheet asks for (section 3.2,
+   Figure 6), so they are larger than the pads on purpose. Every pour meets its pads through 0.4 mm spokes,
+   except the four mounting pads, U1's heat pad and U22's tab, which are solid on purpose (board file): small
+   parts are not heated unevenly, and hand rework is possible. A mask opening over all 837 pad faces; mask webs
+   of 0.15 mm; JLCPCB's library
    bodies at the placement rows (no overlap; smallest gap 0.83 mm); tall parts beside small ones; the mating
    plugs' widths and reach; the room between the connectors' courtyards along the edge (J2 to J3 25.9 mm, J3 to
    J4 9.8 mm, J4 to J1 4.6 mm; the plugs are no wider than their headers); washers at the mounting holes.
