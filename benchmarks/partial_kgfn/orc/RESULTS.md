@@ -1408,8 +1408,9 @@ Each search maximizes over the step's one set of 8 fantasies, so its best value 
 search's best candidate per group was therefore re-scored under 8 fresh sets (new fantasy normals,
 window draws and inner points: 64 fantasies in all), and the choices are read both ways. The
 settings are cheaper than a thorough search: 10 L-BFGS-B iterations, 1 Sobol start per parent (32
-for CALPHAD), and the gradient step from the best 4 starts (2 in the late states, which also score
-one candidate at a time).
+for CALPHAD), and the gradient step from the best 4 starts at 0:21, 3:17, 6:24 and 0:170, and from
+the best 2 at the other five, which also score one candidate at a time with the memory-light
+posterior (below).
 
 **What the full search changed** (per state; every group's values in
 [`results_search/tables.md`](results_search/tables.md)). The chosen group's best knowledge gradient
@@ -1431,10 +1432,9 @@ included.
 
 - **The chosen group** changed in sample at 3 of the 9 states (single tracks to CALPHAD at 3:17
   and 6:24, pads to single tracks at 0:275), and at 2 of them (3:17 and 0:275) out of sample as
-  well. At 6:24 the in-sample change to
-  CALPHAD didn't hold out of sample. Out of sample alone it changed at 2 more (0:170 and 3:308),
-  between groups whose re-scored values lie within a standard error or two of each other. **The
-  chosen parent or inputs** changed at 8 of the 9.
+  well. At 6:24 the in-sample change to CALPHAD didn't hold out of sample. Out of sample alone it
+  changed at 2 more (0:170 and 3:308), between groups whose re-scored values lie within a standard
+  error or two of each other. **The chosen parent or inputs** changed at 8 of the 9.
 - **The two causes.** In sample, gradient-refined inputs alone (16+grad) raised a group's best value
   by a median 1.25 to 2.45 times (CALPHAD 2.45, atomization 1.85, single tracks 1.47, pads 1.30,
   thermal 1.25), and more parents alone (all parents) by 1.00 to 2.31 (thermal 2.31, atomization
@@ -1477,8 +1477,8 @@ gradient per dollar was positive, the chosen group's value was a median 57 times
 (10th percentile 6.9 times). It was within 2 times at 1.3% of those steps, within 3 times at
 2.8% and within 5 times at 6.6%. The gap narrows over a run: a median of 105 times over the first
 8 full evaluations, 49 over the next 8 and 36 over the last (within 2 times: 0.6%, 1.0% and
-2.2%). Read with how much the full
-search narrows the gap, these give a rough idea of how many more steps would atomize.
+2.2%). Read with how much the full search narrows the gap, these give a rough idea of how many
+more steps would atomize.
 
 **What that means for the 99%.** In the stored runs the gap was smallest late in a run, where the
 full search narrowed it least. In sample, the full search divided the chosen group's lead over
@@ -1488,28 +1488,30 @@ Narrowing each stored step's gap by the factor from its third of the budget (2.7
 0.9 to 4.3 in the second, 1 in the last) would make atomization win at 28 to 143 more of the
 16,883 steps (63 with 2.6 in the second third), against the 65 where it won. That is between about
 1.4 and 3.2 times as many atomizations, with 97 to 99% of the screened compositions still stopping
-at CALPHAD. This is
-an extrapolation from 7 states, and in-sample values overstate both sides (below), so read it as
-an order of magnitude: a full search would not turn pKGFN into a staged screener.
+at CALPHAD. This is an extrapolation from 7 states, and in-sample values overstate both sides, so
+read it as an order of magnitude: a full search would not turn pKGFN into a staged screener.
 
 **Whole runs with the full search, 2 seeds** (`pkgfn_search.py run`, the first session). Seeds 0
 and 1 ran 30 steps each from the stored runs' design, fits and seeds, choosing every step by the
 full search (with the cheaper settings), and reached 1.49 and 1.06 full evaluations. They chose
-much the same groups as the stored runs over the same budget (CALPHAD/energy/scan/thermal 14/14/1/1
-against 13/15/0/1 for seed 0, 19/9/2/0 against 19/11/0/0 for seed 1), screened 14 and 19
+much the same groups as the stored runs over the same budget (CALPHAD, single tracks, pads and
+thermal: 14, 14, 1 and 1 steps against 13, 15, 0 and 1 for seed 0; 19, 9, 2 and 0 against 19,
+11, 0 and 0 for seed 1), screened 14 and 19
 compositions against 13 and 19, and atomized none, like the stored runs. At 5 and 3 of their 30
 steps the 16 candidates would have chosen another group. Their regret was higher than the stored
-runs' at 7 of the 9 budgets compared (refined) and at 6 of 9 by C's rule, and equal at the rest.
+runs' at 7 of the 9 budgets compared under both scores (refined: lower at the other 2; C's rule:
+equal at the other 2).
 That is two seeds over the first 1 to 1.5 full evaluations, and these runs used 1 thread, so their
 NUTS refits also differ from the stored runs' after the first one (see below): they show the
 choices staying alike, not a difference in regret. The full search took 9 times the 16-candidate
 search's acquisition time per step (303 and 284 s against 35 and 33 s).
 
 **Memory: why late states grew to many gigabytes.** Rebuilt late states (about 300 steps, 160
-records on the busiest node) ran out of memory on the runner: two at once took it down to 0.4 GB free within 2 seconds, and
-one scoring a single candidate at a time reached 8.4 GB before the kernel killed it.
-PyTorch's profiler traced it to the posterior: `pkgfn_lpbf.propagate_mean_var` passes each node's
-model inputs shaped *groups × chunk × fantasies × draws × 1 × d*, and under GPyTorch's fast
+records on the busiest node) ran out of memory on the runner: two at once took it down to 0.4 GB
+free within 2 seconds, and one scoring a single candidate at a time reached 8.4 GB before the
+kernel killed it. PyTorch's profiler traced it to the posterior: `pkgfn_lpbf.propagate_mean_var`
+passes each node's model inputs shaped *inner points × chunk × fantasies × draws × 1 × d*, and
+under GPyTorch's fast
 predictive variance the product with the node's cached root (n × k) is broadcast and copied to the
 whole batch: 257 × 1 × 8 × 8 copies of a 157 × 157 matrix, 3.2 GB per call, which autograd then
 keeps for the backward pass. `pkgfn_search.py` now computes values without gradients one inner point
