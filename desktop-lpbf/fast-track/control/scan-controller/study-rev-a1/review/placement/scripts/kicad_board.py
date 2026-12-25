@@ -134,6 +134,13 @@ class Stackup:
             z_air = 120.0 * math.pi / (u + 1.393 + 0.667 * math.log(u + 1.444))
         return z_air / C0 * 1e6          # H/m -> nH/mm
 
+    def strip_C_pF_per_mm(self, layer, width, er=4.4):
+        """Capacitance to the return plane, from the same strip model (C' = eps_eff / (c^2 L'))."""
+        h = max(self.height(layer) - (self.copper[layer] + 0.0152) / 2, 0.02)
+        outer = layer in (self.layers[0], self.layers[-1])
+        eeff = (er + 1) / 2 + (er - 1) / 2 / math.sqrt(1 + 12 * h / width) if outer else er
+        return eeff / (C0 * C0 * self.strip_L_nH_per_mm(layer, width) * 1e-6) * 1e9      # F/m -> pF/mm
+
     def strip_R_mohm_per_mm(self, layer, width):
         return RHO_CU / (width * 1e-3 * self.copper[layer] * 1e-3) * 1e-3 * 1e3
 

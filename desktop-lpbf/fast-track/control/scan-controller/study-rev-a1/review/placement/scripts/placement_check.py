@@ -35,7 +35,8 @@ level "info" is measured and listed but never fails.
     near      "a", "b": pads. Limits: "max_gap_mm" (pad edge to pad edge, straight line) and "max_path_mm"
               (length of the copper between them; both pads must be on one net).
     decouple  "pin": a supply pin, "return": its ground pin (optional), "cap": one capacitor or a list (the best one
-              counts; omit it to accept any fitted capacitor between the two nets). Limits: "max_gap_mm" and
+              counts; omit it to accept any fitted capacitor between the two nets, optionally of at least
+              "min_uF"). Limits: "max_gap_mm" and
               "max_path_mm" from the pin to the capacitor's pad on the pin's net, and "max_loop_mm" = that path +
               the capacitor's length + the copper from its other pad back to the return pin.
     inline    "part": a pad of a protection or termination part, "from": the pad the disturbance comes in at (a
@@ -57,7 +58,9 @@ GENERIC (each is off unless present; an empty object {} takes the defaults shown
     "supply_pin_decoupling": {"max_gap_mm": 5, "max_path_mm": 12, "level": "should", "prefixes": ["U", "IC"]}
         Every fitted IC must have, for each supply net it is on, a fitted capacitor to ground within reach of one of
         its pads on that net. With pin types in the board (boards updated from a schematic), every power-input pad is
-        checked on its own. The path limit catches a capacitor that is near but joined by a long detour.
+        checked on its own. The path limit catches a capacitor that is near but joined by a long detour. Without pin
+        types, a supply net is one named like a supply (+5V, VCC, VDD_IO ...), or with two or more capacitors to
+        ground, or with 0.5 uF or more to ground; an RC-filtered signal is left alone.
     "crystal": {"max_gap_mm": 6, "max_path_mm": 12, "level": "should", "prefixes": ["Y", "X"]}
         Each crystal pin must reach an IC pad and, if its net has a capacitor to ground, that capacitor within reach.
     "protection_at_connector": {"value_regex": "...", "max_path_mm": 20, "level": "should", "connector_prefixes": [...]}
@@ -176,6 +179,17 @@ class Checker:
                 out.append((part, q, other[0]))
         return out
 
+    RAIL_NAME = re.compile(r"(?i)^/?(.*/)?([+-]?\d+V\d*|V(CC|DD|EE|SS|BUS|SYS|BAT|IN|OUT|REF|IO|A|D|M)\w*|[AD]?VDD\w*|\d+V\d+\w*|.*_(VCC|VDD|PWR))")
+
+    def is_rail(self, net):
+        """A supply net, told from a filtered signal: named like a supply, or carrying two or more capacitors to
+        ground, or at least 0.5 uF to ground."""
+        if net not in self._class:
+            caps = self.rail_caps(net)
+            total = sum(cap_farads(c.value) or 0.0 for (c, _, _) in caps)
+            self._class[net] = bool(caps) and (bool(self.RAIL_NAME.match(net)) or len(caps) >= 2 or total >= 0.5e-6)
+        return self._class[net]
+
     def add(self, rid, typ, level, status, meas, text, for_=(), why="", source=""):
         ratio = max([m[1] / m[2] for m in meas if m[2] and m[1] is not None and m[1] != float("inf")] +
                     [99.0 for m in meas if m[1] is None or m[1] == float("inf")] + [0.0])
@@ -246,8 +260,10 @@ class Checker:
         ret = self.pads(r["return"])[1] if r.get("return") else None
         gnd = ret[0].net if ret else None
         caps = r.get("cap")
-        if caps is None:
+        if caps is None or r.get("any_cap"):
             cands = [(c, q, o) for (c, q, o) in self.rail_caps(net) if gnd is None or o.net == gnd]
+            if r.get("min_uF"):
+                cands = [t for t in cands if (cap_farads(t[0].value) or 0.0) >= r["min_uF"] * 1e-6 * 0.999]
         else:
             cands = []
             for ref in ([caps] if isinstance(caps, str) else caps):
@@ -270,9 +286,12 @@ class Checker:
             if ret is not None:
                 pr = self.path([o], ret)
                 loop = (pl + math.hypot(q.x - o.x, q.y - o.y) + pr["length_mm"]) if pr and p else float("inf")
-            key = (pl if "max_path_mm" in r or "max_loop_mm" in r else g, g)
-            if best is None or key < best[0]:
-                best = (key, c, g, pl, loop)
+            # the capacitor that comes closest to meeting every limit is the one that counts
+            key = max(g / r.get("max_gap_mm", 1e9), pl / r.get("max_path_mm", 1e9), (loop or 0.0) / r.get("max_loop_mm", 1e9), 0.0)
+            if "max_gap_mm" not in r and "max_path_mm" not in r and "max_loop_mm" not in r:
+                key = g
+            if best is None or (key, g) < best[0]:
+                best = ((key, g), c, g, pl, loop)
         _, c, g, pl, loop = best
         meas = [("gap mm", g, r.get("max_gap_mm"), "max"), ("copper mm", pl, r.get("max_path_mm"), "max")]
         text = f"{c.ref} ({c.value}) to {r['pin']}: {g:.1f} mm apart, " + (f"{pl:.1f} mm of copper" if pl != float("inf") else "no copper path")
@@ -351,6 +370,8 @@ class Checker:
             if len(rails) != 1 or not any(n in self.grounds for n in nets):
                 continue
             net = rails[0]
+            if o.get("rails_only", True) and not self.is_rail(net):
+                continue                        # a filter or timing capacitor: its place is a matter for a named rule
             mine = [q for q in part.pads if q.net == net]
             users = self.users_of(net)
             unfit = [q for q in self.netpads.get(net, ()) if self.b.parts[q.ref].dnp and not self.is_cap(self.b.parts[q.ref])]
@@ -412,7 +433,7 @@ class Checker:
                     groups[(q.net, q.num)] = [q]
             else:
                 for q in part.pads:
-                    if q.net and q.net not in self.grounds and self.rail_caps(q.net):
+                    if q.net and q.net not in self.grounds and self.is_rail(q.net):
                         groups.setdefault((q.net, ""), []).append(q)
             for (net, num), pins in groups.items():
                 caps = self.rail_caps(net)
