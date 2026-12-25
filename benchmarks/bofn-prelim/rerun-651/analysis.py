@@ -137,3 +137,95 @@ if __name__ == "__main__":
         t, C = table(kap)
         print(f"\n### kappa = {kap:g} (optimum {A.optimum(kap):.4f})\n")
         print(t)
+
+
+def paired_table(kappa, pairs, spends=(25_000, 50_000, 100_000)):
+    """Seed-matched comparisons (same seed = same starting alloys)."""
+    from scipy.stats import wilcoxon
+
+    out = ["| Comparison | n | " + " | ".join(f"${s / 1e3:.0f}k: mean diff (wins/ties/losses, Wilcoxon p)" for s in spends) + " |",
+           "|---|---|" + "---|" * len(spends)]
+    for (wa, ka), (wb, kb) in pairs:
+        A_ = {r["seed"]: A.curve(r["rows"], "best_validated") / A.optimum(kappa) for r in load(wa, kappa, kinds=[ka]).get(ka, [])}
+        B_ = {r["seed"]: A.curve(r["rows"], "best_validated") / A.optimum(kappa) for r in load(wb, kappa, kinds=[kb]).get(kb, [])}
+        seeds = sorted(set(A_) & set(B_))
+        if not seeds:
+            continue
+        cells = []
+        for s in spends:
+            i = int(np.searchsorted(GRID, s))
+            dlt = np.array([A_[k][i] - B_[k][i] for k in seeds])
+            p = wilcoxon(dlt).pvalue if np.any(np.abs(dlt) > 1e-12) else 1.0
+            cells.append(f"{100 * dlt.mean():+.1f} pts ({(dlt > 1e-12).sum()}/{(np.abs(dlt) <= 1e-12).sum()}/{(dlt < -1e-12).sum()}, p = {p:.2g})")
+        out.append(f"| {NAMES[ka]} ({wa}) − {NAMES[kb]} ({wb}) | {len(seeds)} | " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def acq_gain_table(kappa):
+    """Per decision, in the new runs: acquisition value of the optimized pick over the
+    best of the stored planner's candidate list, both on the same model and the same
+    common-random-number estimator."""
+    out = ["| Planner | decisions | median new / old-list | 10th–90th percentile | share where new > old-list by >1% |", "|---|---|---|---|---|"]
+    for k in ("eifn", "eifn_reuse", "ei", "tiered", "tiered_naive"):
+        runs = load("new", kappa, kinds=[k]).get(k, [])
+        rat = []
+        for r in runs:
+            for e in r["iters"]:
+                if k in ("eifn", "eifn_reuse"):
+                    if "ei_new_design" in e and e.get("ei_old_list", 0) > 0:
+                        rat.append(e["ei_new_design"] / e["ei_old_list"])
+                elif "ei" in e and "ei_old_list" in e:
+                    rat.append(float(np.exp(e["ei"] - e["ei_old_list"])))  # log-EI stored
+        if rat:
+            rat = np.array(rat)
+            out.append(f"| {NAMES[k]} | {len(rat)} | {np.median(rat):.2f}× | {np.percentile(rat, 10):.2f}–{np.percentile(rat, 90):.2f}× | {np.mean(rat > 1.01):.0%} |")
+    return "\n".join(out)
+
+
+def kg_inner_table(kappa):
+    """pKGFN new runs: KG with the continuous inner max over KG with the inner max on the
+    discrete warm-start set alone, at the same optimized candidate, per stage."""
+    out = ["| Planner | stage | decisions | KG = 0 on the discrete inner set | median continuous / discrete (where both > 0) |", "|---|---|---|---|---|"]
+    for k in ("pkgfn", "pkgfn_free"):
+        runs = load("new", kappa, kinds=[k]).get(k, [])
+        by = {}
+        for r in runs:
+            for e in r["iters"]:
+                for fam, v in e.get("families", {}).items():
+                    by.setdefault(fam, []).append((v["kg"], v["kg_disc_inner"]))
+        for fam, v in sorted(by.items()):
+            v = np.array(v)
+            both = (v[:, 0] > 0) & (v[:, 1] > 0)
+            med = np.median(v[both, 0] / v[both, 1]) if both.any() else float("nan")
+            out.append(f"| {NAMES[k]} | {fam} | {len(v)} | {np.mean(v[:, 1] <= 1e-12):.0%} | {med:.1f}× |")
+    return "\n".join(out)
+
+
+def purchase_table(kappa):
+    out = ["| Planner | search | n | CALPHAD | atomize | print | tensile |", "|---|---|---|---|---|---|---|"]
+    for k in KINDS:
+        for w in ("old", "new"):
+            runs = load(w, kappa, kinds=[k]).get(k, [])
+            if not runs:
+                continue
+            # exclude the shared seed data (32 CALPHAD + 5 full evaluations)
+            m = {g: np.mean([r["counts"][g] for r in runs]) for g in ("C", "A", "L", "T")}
+            m["C"] -= 32 + 5 * 0  # the 5 seed alloys reuse... see note: seed CALPHAD is 32 + up to 5
+            out.append(f"| {NAMES[k]} | {w} | {len(runs)} | {m['C']:.1f} | {m['A'] - 5:.1f} | {m['L'] - 5:.1f} | {m['T'] - 5:.1f} |")
+    return "\n".join(out)
+
+
+def report(kappa):
+    t, _ = table(kappa)
+    parts = [f"### kappa = {kappa:g} (optimum {A.optimum(kappa):.4f})", "", t, "", paired_table(kappa, [
+        (("new", "pkgfn"), ("new", "tiered")), (("new", "eifn_reuse"), ("new", "tiered")), (("new", "random"), ("new", "tiered")),
+        (("new", "pkgfn"), ("new", "random")), (("new", "pkgfn"), ("new", "eifn")), (("new", "pkgfn"), ("old", "pkgfn")),
+        (("new", "tiered"), ("old", "tiered")), (("new", "eifn_reuse"), ("old", "eifn_reuse")), (("new", "eifn"), ("old", "eifn")),
+        (("new", "ei"), ("old", "ei")), (("new", "pkgfn_free"), ("old", "pkgfn_free")), (("new", "tiered_naive"), ("old", "tiered_naive"))]),
+        "", acq_gain_table(kappa), "", kg_inner_table(kappa), "", purchase_table(kappa)]
+    fb = fallback_counts(kappa)
+    parts += ["", "| Planner | KG fallback, old (stored search) | KG fallback, new (optimized search) |", "|---|---|---|"]
+    for k, v in fb.items():
+        (fo, no, so), (fn, nn, sn) = v["old"], v["new"]
+        parts.append(f"| {NAMES[k]} | {fo}/{no} purchases ({so} seeds) | {fn}/{nn} purchases ({sn} seeds) |")
+    return "\n".join(parts)

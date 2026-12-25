@@ -132,8 +132,43 @@ def load_ckpt(path):
     return d, net, st, dev
 
 
+class TinyGPNoFloor(TinyGP):
+    """TinyGP with the output scale set to the observed spread (as BoTorch's Standardize
+    does), without the 0.25 floor meant for node outputs on [0, 1]. Used only by the
+    `*_nofloor` variants, to show separately what the floor does to GP-EI once EI is
+    actually maximized. Same code as `bofn_alloy.TinyGP.__init__` otherwise."""
+
+    def __init__(self, X, y, noise=1e-6):
+        from botorch.fit import fit_gpytorch_mll
+        from botorch.models import SingleTaskGP
+        from gpytorch.mlls import ExactMarginalLogLikelihood
+
+        n, d = X.shape
+        self.X, self.y = X, y
+        self.ym = y.mean()
+        self.ys = y.std().clamp_min(1e-6) if n > 1 else torch.tensor(0.25)
+        Y = ((y - self.ym) / self.ys).unsqueeze(-1)
+        model = SingleTaskGP(X, Y, train_Yvar=torch.full_like(Y, noise), outcome_transform=None)
+        bofn_alloy.FIT_LOG["calls"] += 1
+        try:
+            fit_gpytorch_mll(ExactMarginalLogLikelihood(model.likelihood, model))
+        except Exception:
+            bofn_alloy.FIT_LOG["failures"] += 1
+        self.ls = model.covar_module.lengthscale.detach().reshape(-1)
+        self.const = model.mean_module.constant.detach().reshape(())
+        self.noise = noise
+        self.Xs = X / self.ls
+        K = self._k(self.Xs, self.Xs) + (noise + 1e-8) * torch.eye(n)
+        L = torch.linalg.cholesky(K)
+        self.Linv = torch.linalg.solve_triangular(L, torch.eye(n), upper=False)
+        self.alpha = self.Linv.T @ (self.Linv @ (Y.squeeze(-1) - self.const))
+
+
 # --------------------------------------------------------------------------- full-evaluation planners
 def run_full_opt(kind, truth, seed, budget, log):
+    nofloor = kind.endswith("_nofloor")
+    kind = kind.replace("_nofloor", "")
+    GP = TinyGPNoFloor if nofloor else TinyGP
     d, lab = initial_data(truth, seed)
     rec = Recorder(truth, d)
     net = Network(d)
@@ -192,7 +227,7 @@ def run_full_opt(kind, truth, seed, budget, log):
             else:
                 lab.full_eval(x)
         elif kind in ("ei", "tiered_naive"):
-            gp = TinyGP(X, y)
+            gp = GP(X, y)
             if kind == "ei":
                 Pold = torch.cat([OLD.sobol(2048, D, seed=it + 50 * seed), OLD.local_perturb(X[y.topk(min(5, len(y))).indices], 64, 0.05, g)])
                 eold = OLD.expected_improvement(gp, Pold, y.max())
@@ -214,7 +249,7 @@ def run_full_opt(kind, truth, seed, budget, log):
             entry.update(choice="full", x=x.tolist())
             lab.full_eval(x)
         elif kind == "tiered":
-            gp = TinyGP(X, y)
+            gp = GP(X, y)
             options = []
             for ci, c in enumerate(shortlist):
                 for i, L in enumerate(d.lots):
