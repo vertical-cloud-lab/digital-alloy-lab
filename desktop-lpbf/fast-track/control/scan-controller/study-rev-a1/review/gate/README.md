@@ -2,8 +2,8 @@
 
 Asked for on [PR 653](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/653) (2026-12-25). Scope:
 [`round3/circuit_a1.py`](../../round3/circuit_a1.py) on top of [`kicad/design.py`](../../../kicad/design.py). Nothing
-outside this folder was edited, nothing was ordered, and no vendor was contacted. Round 3 is a circuit only: it has no
-layout yet.
+outside this folder was edited, nothing was ordered, and no vendor was contacted (public data sheets were downloaded
+from makers' sites and from LCSC's data sheet server). Round 3 is a circuit only: it has no layout yet.
 
 ## Short answer
 
@@ -33,7 +33,7 @@ new layout.
 | Q2 | A FET with a threshold of 1.5 V or less, for example BSS138, on the same footprint | 6 |
 | R8, R9 | 4.7 kΩ in place of 100 kΩ, same footprints | 5 |
 | Bring-up, laser disconnected | Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear. Stop the frames, then the heartbeat, one at a time: the gate must drop each time | 7 |
-| Bench, once | Ramp the 5 V input slowly up and down with a scope on GATE_OUT. This also settles what the 6N137 outputs do below 4.5 V | 6 |
+| Bench, once | Ramp the laser-side supply slowly up and down with a scope on GATE_OUT: the 5 V that feeds the isolated DC/DC, or +12V_L from a bench supply. This also settles what the isolator outputs do below their specified supply | 6 |
 | Start of day | Measure T_max and the host timeout through PERMIT and P2_OK: a leak at a timing node makes a timer run long | question 6 |
 | The fault table | Regenerate `sim/spice/out/faults.json` with the state check: two of its verdicts are too kind | 7 |
 
@@ -249,9 +249,9 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
     and the logic are the same.
 - **One thing the data sheets cannot answer:** what a 6N137 output does with its LED dark and its supply below 4.5 V.
   If both outputs conduct there, the gate comes on at every power-up (simulated as a what-if, with both conducting
-  below 4 V: 1,080 of 1,200 runs).
-  A bench check on the ordered board settles this and finding 6 together: ramp the 5 V input slowly, both ways, with
-  a scope on GATE_OUT. Round 4's Lite-On part moves the question down to 2.7 V and does not remove it. The same
+  below 4 V: 1,080 of 1,200 runs). A bench check on the ordered board settles this and finding 6 together: ramp the
+  laser-side supply slowly, both ways, with a scope on GATE_OUT (the 5 V that feeds the isolated DC/DC, or +12V_L
+  from a bench supply). Round 4's Lite-On part moves the question down to 2.7 V and does not remove it. The same
   what-if on round 4's circuit: with both outputs conducting below 4 V the gate comes on in 1,590 of 1,800 runs
   (5.8 V at most); below 2.7 V, in 960 of 1,800 (4.65 V at most, for as long as the rail stalls there, and on the
   way down as well as up). A what-if, not a prediction: with outputs that stay off, 0 of 1,800.
@@ -327,11 +327,14 @@ board's fault table as well as to round 3's.
   with this bridge the gate either does not come on as it should or does not drop at T_max. Round 3's run of all
   decks was made before the test for missed trigger edges was added; rerun alone with it, round 3's U54 deck keeps
   the same flag and the same verdict.
-- **What to do on the board:** two bring-up checks catch both bridges on an assembled board, with the laser
-  disconnected. Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear (U53 pins 1-2).
-  Stop the frames with the heartbeat running, then the heartbeat with the frames running: the gate must drop each
-  time (U11 pins 1-2). The ordered board's fault table should be regenerated with the check: one more dangerous
-  row, one more degraded.
+- **What to do on the board:** two bring-up checks catch both bridges on an assembled board wherever they do harm,
+  with the laser disconnected. Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear
+  (U53 pins 1-2). Stop the frames with the heartbeat running, then the heartbeat with the frames running: the gate
+  must drop each time (U11 pins 1-2). The checks are the hazards themselves (c and d in the runs above), so they
+  fail exactly on a board whose inputs read the fighting level as a high. On a board that reads it as a low, the
+  U53 bridge blocks the permit, which shows as a gate that never comes on, and the U11 bridge passes the check and
+  does no harm: either watchdog still drops ARM. The ordered board's fault table should be regenerated with the
+  check: one more dangerous row, one more degraded.
 - **Rows that differ for another reason:** ten rows of round 3's `faults.jsonl` do not match a rerun of the circuit
   as committed, with no numerical event involved. The study's README gives the reason: the table predates R81-R84.
   With those pull-ups an open R77-R80 is fail-safe (the table says latent), and an open R51 is still dangerous (b).
