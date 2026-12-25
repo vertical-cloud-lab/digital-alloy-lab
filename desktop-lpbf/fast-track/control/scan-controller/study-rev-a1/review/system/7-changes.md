@@ -87,6 +87,7 @@ is not a round 2 matter.
 | B-3 | Step 8 with JP2 fitted as well as open | `bring-up/CHECKLIST.md` | B1 | should-fix |
 | B-4 | The spare-board list (six lines) | `bring-up/README.md` | item 6 | should-fix |
 | B-5 | "Unplug J3 before running this on an installed board" | `bring-up/README.md` | [item 5](5-software.md) | later |
+| B-6 | A train of gates like a build's: a minute of 40 ms on and 0.6 ms off with JP2 open, then 250 ms on and 1.3 ms off with JP2 fitted: no trip; then step 8's long gate must still trip in its band | `bring-up/CHECKLIST.md`, `pico/main.py` | B4 | should-fix; tell the gate review if it fails |
 
 ## 5. The safety circuit and its documents: PR 500, and `day0/` on PR 294
 
@@ -122,12 +123,27 @@ The circuit itself needs nothing from this review: it does not use the board, an
 | A6 | A dry build with J3 unplugged and a scope on the gate, through every sequence of item 2 | the commissioning plan | [item 6](6-people.md) | should-fix |
 | A7 | Operating rules that I did not find in PR 505's drafts: head supply last on and first off, and off before the Pico is flashed or J2 unplugged; a tag on the laser's gate lead; what a board fault mid-build means for the build. Already theirs: nothing else on the laser's modulation input (rule 12), and the guide-beam field check after any work on the board (task A4) | PR 505's `06d-alignment.md` and `06f-lockout-tagout.md` section 4 | items 1, 3 and 6 | should-fix |
 
+## 7a. Commissioning lists: PR 508 (added 11:47 UTC)
+
+PR 505's finding 21 already asks for the first two. The numbers are from `checks/commissioning_lists.py`
+(simulated).
+
+| # | Change | File | Finding | Rating |
+|---|---|---|---|---|
+| C1 | The dump circle as one loop a gate: as written, the 1 s and 5 s lists are refused when loaded (`GATE_LONG`). A loop is 40.7 ms on this controller, not 31 ms | `ftctl/commission.py` `dump_circle_layer()`, `power_ladder()` | PR 505's finding 21; [item 5](5-software.md) point 16 | should-fix |
+| C2 | A scan object made for the `s2cal` bed for the burned grid: on the Ø40 bed's limits the grid is refused (`BOX`) | `ftctl/commission.py`, `ftctl/hw/xy2.py` | item 5, point 16 | should-fix |
+| C3 | A command for the gate-low test: a power set point, a wait, no mark | `ftctl/commission.py` or `ftctl/hw/xy2.py` | S3; item 5, point 17 | with A2 |
+| C4 | Check 6 (the gate's response) needs a photodiode that is an option and not bought; say what shows a laser that ignores its gate without it (A2 does) | `commissioning/README.md` section 6 | S3 | later |
+
 ## 8. For the reorder decision
 
 - **Nothing here stops a reorder of round 2,** and nothing here needs to be on it.
 - **Nothing here is a reason to wait for the laser either,** with one caution: the gate's level (S6) is the only
   place where the laser's arrival could ask for a board change, and a divider or a lifted pin covers it on any
   board.
+- **One question only a board on the bench can answer, the same for every round (added 11:47 UTC):** whether the
+  dwell timer behaves under a build's train of gates (B4, bring-up step B-6). I have no evidence that it does
+  not; it has not been tried in simulation or on the bring-up list.
 - **What does have to happen before the laser is fired through any of these boards** is the must-fix list off the
   board: W1, W2, F1 to F4, D1, D2, P1, A1 and A2.
 - **Corrected 11:39 UTC:** this list first ended "only A1's measurement is already in a plan; the rest has not been

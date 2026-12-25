@@ -88,9 +88,13 @@ checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a 
   commissioning lists hold the gate far past the limit (PR 508's power ladder for 5 s, its dump circle for about
   1 s), so its alignment draft cuts every list into gates of 50 ms or less, and its lockout draft fits JP2 only
   for the T3 bed and logs both jumpers (README section 4 finding 21; `06d-alignment.md` rule 13;
-  `06f-lockout-tagout.md` section 4). PR 556's own rule (`GATE_LONG`, 100 ms on the Ø40 bed) should refuse those
-  lists when they are loaded, before the board's timer is reached; I did not run PR 508's lists through it. The
-  T3 bed's margin with JP2 fitted is what this finding adds.
+  `06f-lockout-tagout.md` section 4). PR 556's own rule (`GATE_LONG`, 100 ms) refuses both
+  lists when they are loaded, before the board's timer is reached: I ran PR 508's builders through PR 556's driver
+  ([`checks/commissioning_lists.py`](checks/commissioning_lists.py), simulated, 11:47 UTC). One loop of the dump
+  circle passes, and on this controller it holds the gate for 40.7 ms, not the 31 ms that the circle's length
+  gives: the gate stays on through the polygon delay at each of its 36 corners. That is still under their 50 ms
+  and under the board's 75.3 ms short corner (1.85 times). The T3 bed's margin with JP2 fitted is what this
+  finding adds.
 - **How sure:** high that the numbers disagree. Whether any board is that short: unknown until step 8 is run.
 - **Smallest fix:** in bring-up step 8, measure each board's dwell time with JP2 fitted as well as open, and write
   both on the board's sheet. Set each bed's `gate_on_max` under the installed board's measured time, not the
@@ -114,6 +118,32 @@ checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a 
   tables disagree on which bit is X and which is Y.
 - **Smallest fix:** add PosAck to `PROTOCOL.md` section 6's bench list: log the status word through a test
   pattern with jumps and marks, then decide the filter and add both bits to the mask. PR 556.
+
+**B4. The dwell timer has been tried with one long gate; a build gives it hundreds of gates less than a
+millisecond apart (should-fix as a bench step; a question, not a known fault; added 11:47 UTC).**
+
+- **Where:** U52 (74LVC1G123) with C61, 1 µF, and with JP2 another 3.3 µF (`design/spec.md` section 3a);
+  the cases in `sim/spice/README.md` section 4; `bring-up/CHECKLIST.md` step 8 (PR 649).
+- **What the timer is asked to do:** open a fresh window at every rising edge of the gate. The board's simulation
+  tries a 50.2 ms gate, a gate held past the limit and a burst of fifty 2 µs pulses, with the one-shot as an ideal
+  timer. Step 8 holds the gate once for 0.5 s.
+- **What a build gives it** ([`checks/commissioning_lists.py`](checks/commissioning_lists.py), frames from the
+  firmware's C core, simulated): layer 0 of the coupon program is 477 gates of 4.0 to 50.2 ms with gaps down to
+  0.63 ms; layer 0 of the T3 program is 771 gates of 41.7 to 292.7 ms with gaps down to 1.33 ms; PR 508's burned
+  grid is 155 gates of 1.3 to 3.3 ms, 0.83 ms apart.
+- **Why I ask:** the maker gives the part's pulse width with 28 pF, 0.01 µF and 0.1 µF, and its retrigger time
+  grows with the capacitor (TI's SN74LVC1G123 data sheet, sections 5.6 to 5.9 and figure 5-7, read today). The
+  board uses 1 µF and 4.3 µF. The simulation notes know this and widen the timing constant as an estimate.
+  Nothing I read says what the real part does when it is triggered again 0.6 ms after a 40 ms gate with a
+  capacitor that size.
+- **What could go wrong:** a window that comes up short clears the latch in the middle of a layer and ends the
+  build, dark. A window that comes up long makes the limit looser than the board's sheet says. I have no evidence
+  of either.
+- **How sure:** low that there is a problem. High that it is untested, in simulation and in the bring-up list.
+- **Smallest fix:** one more bring-up step on the first board: a minute of 40 ms on and 0.6 ms off with JP2 open,
+  then 250 ms on and 1.3 ms off with JP2 fitted: no trip. Then step 8's long gate straight after: it must still
+  trip inside its band. PR 649. If either fails it is a matter for the gate review, and it applies to every
+  round of the board alike.
 
 **B3. A lost data pair is seen by nothing (later; no fix proposed on the board).**
 

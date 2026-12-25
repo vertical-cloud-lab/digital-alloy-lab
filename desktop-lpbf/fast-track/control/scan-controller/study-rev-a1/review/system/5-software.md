@@ -153,6 +153,29 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     for other threads, Dec 18) names five things that PR 556 and PR 510 do not have: the host beat on IN4, a
     guide-laser command, a way to run without the percent-O2 sensor, a command that opens one argon valve by
     hand, and a timed vent. The first and third are S1 and S8 here. None is on either branch a week later.
+16. **The commissioning lists on this controller** (added 11:47 UTC). PR 508 wrote its lists for the RTC4. Put through
+    PR 556's driver and the firmware's C core ([`checks/commissioning_lists.py`](checks/commissioning_lists.py),
+    simulated, default limits):
+
+    | List (PR 508's builder) | Result | Longest gate |
+    |---|---|---|
+    | Dump circle, 1 s: the first emission as written | refused when loaded, `GATE_LONG` | – |
+    | Dump circle, 5 s: the power ladder's list | refused when loaded, `GATE_LONG` | – |
+    | Dump circle, one loop | runs | 40.7 ms |
+    | Dump circle, 32 loops, one loop a gate (PR 505's rule 13; my construction) | runs: 32 gates, 0.8 ms apart | 40.7 ms |
+    | Burned grid, 9 × 9 and 8 × 8, controller on the `s2cal` bed | runs | 3.3 ms |
+    | Burned grid, controller left on the Ø40 bed | refused when loaded, `BOX` | – |
+    | Rung 1 track | runs | 10.3 ms |
+    | Single-layer pads | runs | 26.0 ms |
+
+    The two refusals confirm PR 505's finding 21 from the firmware's side, and they come before any light. Three
+    things for PR 508 and PR 556 beyond it: a loop is 40.7 ms here, not 31 ms; the driver takes its bed when it is
+    constructed, so the burned grid needs a scan object made for `s2cal`, and nothing in PR 508 or the supervisor
+    makes one; and none of these lists has been run on this driver by either branch's tests.
+17. **A gate-low test of the laser can be a list** (added 11:47 UTC). A list with a power set point, a jump and a
+    1 s wait, and no mark, passes the controller's rules and runs with the gate low throughout and the analog
+    output at the set value for the whole second (same script: 100,000 frames at the asked code, none with the
+    gate on). That is S3's first test. No command builds such a list today.
 
 ## 5. What I did not check
 

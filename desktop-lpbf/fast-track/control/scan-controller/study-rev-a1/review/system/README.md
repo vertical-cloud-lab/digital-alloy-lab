@@ -164,7 +164,9 @@ the software are in [item 5](5-software.md) section 4.
   the periodic status read. Add two steps at the first emission into the dump (task A7 in PR 505's
   `06d-alignment.md`), both at the 10 % floor first, so that a laser which ignores its gate puts 40 W into the
   dump and not 400 W: emission on, gate low, analog at the floor: no light; and gate high, analog at 0 V: read
-  the power. Goes to the supervisor and to PR 505.
+  the power. The first can be a list with a power set point and a wait and no mark: the controller accepts it and
+  holds the analog output at the set value for the whole wait with the gate low (`checks/commissioning_lists.py`,
+  simulated). Goes to the supervisor and to PR 505.
 - **Corrected 11:39 UTC:** the first test read "analog at full scale", as an arrival step. PR 505's drafts allow no
   emission on arrival and take first light to 10, 25 and 50 % before full power, so the test belongs at A7 and
   starts at the floor. PR 508's check 6 (the gate pulsed at 1 to 50 kHz, a photodiode in the dump's mouth) would
