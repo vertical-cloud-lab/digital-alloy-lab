@@ -48,7 +48,7 @@ board.**
 | | Finding | Rating | Where the fix belongs | State at NOW UTC, Dec 25 |
 |---|---|---|---|---|
 | S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
-| S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work |
+| S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix) |
 | S3 | Nothing confirms the laser is in modulation mode before emission | must-fix | PR 556 supervisor; first emission | the program's check is done (`25e8fee7`), re-run. **Open:** the two-minute test at first emission (A2) |
 | S4 | No station has the board's RESET, and the program never asks for the press | must-fix | PR 556 supervisor; PR 506; one board option | the prompt is done (`4c8bb18a`), tried here. **Open:** the station's button (W2), or round 4's item 6 |
 | S6 | The gate's 12 V level against a laser input nobody has measured | must-fix as an arrival rule | the laser's arrival sheet; a board option | **open** |
@@ -105,6 +105,7 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 | `commissioning_lists.py` | whether PR 508's commissioning lists pass this controller | B1, B4, C1, C2 |
 | `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
 | `sequences_on_the_rig.py` | five faults in the middle of a layer on PR 556's own rig after its fixes: what stops, what is left, what the next run needs | item 2 |
+| `one_bad_status_frame.py` | what one wrong status frame from the head does, for one 1 ms poll, in a list and between lists | S2, F23 |
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
@@ -140,8 +141,8 @@ fix means the committed scan programs now stop at the start: 298 of 500 coupon l
 fix all 366 T3 layers are (242 before), 215 of them by `GATE_LONG`, until the block is written for a board
 measured with JP2 fitted.
 
-**Read from the machine's side: eight notes, for that run, PR 505 and PR 506.** Only the sixth is a fault in the
-fixes, and it is a small one.
+**Read from the machine's side: nine notes, for that run, PR 505 and PR 506.** The sixth is a small fault in the
+fixes. The ninth is a consequence of a fix that I asked for.
 
 1. **The press now comes before `EMON`, and PR 505's draft has it after.** `arm()` asks for the board's RESET with
    the laser still off, then sets and reads back the laser's mode, then sends `EMON`. PR 505's operating draft
@@ -227,6 +228,17 @@ fixes, and it is a small one.
      and the board cuts it at 75 to 134 ms: B1 as it was, reachable only by that slip. A label on the lid with
      the measured time, the date and JP2's state costs nothing.
    The T3 bed also waits for that measurement before it can run at all, which is the right way round.
+9. **S2's fix has a side I did not think through when I asked for it: one bad status frame now ends a build
+   (added 13:02 UTC; should-fix as a bench question, F23).** The firmware checks the head's frame on every 1 ms
+   poll while armed, on the last frame received, with no parity check, no "bad on N polls running" and no count
+   of failed frames. In [`checks/one_bad_status_frame.py`](checks/one_bad_status_frame.py) one bit wrong for one
+   poll cuts the list at once and disarms the controller, during a list and in the pause between lists alike.
+   Before the fix the same frame did nothing, because nothing was looking. How often a real frame fails is
+   unknown: the head is a 2003 unit with no manual, the status sampling is only simulated, and the cable shares
+   a cabinet with stepper drives and a relay that work between layers. Smallest fix: count failed frames in the
+   loop that already reads every frame, report the count, and fault on three bad polls running (3 ms, against
+   the 150 ms this path had and the 75 ms the board's own timer allows). The head's first test then has a number
+   to read ([item 5](5-software.md), section 4, point 24).
 
 ## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 
@@ -327,7 +339,7 @@ line in italics under its heading says where it stands now.
 
 ### S2. The firmware's scan-head check is off until someone sets a mask (must-fix; firmware)
 
-*State at 12:55 UTC: fixed on PR 556 (`c201c71d`) and re-run here. The mask and the 2003 head's status framing are still bench work.*
+*State at 13:02 UTC: fixed on PR 556 (`c201c71d`) and re-run here. The mask and the 2003 head's status framing are still bench work. With the check always on, one bad frame ends a build: F23.*
 
 - **Where:** `head_ok()`, `control/xy2-100/firmware/core/xy2_core.c` line 741, and its Python twin,
   `ftctl/hw/xy2.py` line 1258 (PR 556).

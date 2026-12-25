@@ -12,7 +12,8 @@ side of S1 to S5, S11, S12 and B1, and I re-ran each fix. The [README](README.md
 finding's state now. For this item: the firmware now checks the head's status whatever the mask is, so the "about
 250 ms as PR 556 ships" case becomes the firmware's own stop, which this item puts at 2 ms. In `checks/c_core.py`
 after the fix no gate-on frame follows the head's death, at that check's resolution; the 2 ms itself is still an
-estimate from the code and not a measurement. B1 is fixed in the limits block. B2, B3 and B4 stand as written.
+estimate from the code and not a measurement. The same check now ends a build on one bad frame
+([item 5](5-software.md), section 4, point 24). B1 is fixed in the limits block. B2, B3 and B4 stand as written.
 
 The board sees the commands it sends, not where the mirrors are. So the cases split in two.
 

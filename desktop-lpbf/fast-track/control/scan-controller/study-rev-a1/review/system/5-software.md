@@ -269,6 +269,35 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     in the Pico's flash and the Pico cannot read JP2, so the number has to be kept true by a list: after a board
     swap or a JP2 change, time bring-up step 8 again and write the block again (B-4).
 
+24. **With S2 fixed, one bad status frame ends a build, and nothing counts bad frames** (added 13:02 UTC;
+    should-fix as a bench question, F23). This follows from the fix I asked for in F1, and I had not thought it
+    through. Since `c201c71d` the firmware's 1 ms poll checks the head's frame whenever the controller is armed,
+    in a list or between lists: the fixed bits must be right and the word's two bytes equal. The frame it looks at
+    is whichever one the PIO received last (`firmware/pico/main.c` line 158, `ctl.head_raw = pio_sm_get(...)`,
+    and line 114). There is no parity check on it, no "bad on N polls running", and no count of frames that fail.
+    [`checks/one_bad_status_frame.py`](checks/one_bad_status_frame.py), on the firmware's C core at `2fd579e2`:
+
+    | One frame wrong, for one poll only | Result |
+    |---|---|
+    | one bit of the status word, during a list (three different bits tried) | `HEAD_STATUS` at once; the list is cut at 1,981 of 86,926 frames; controller disarmed. In the supervisor that ends the build |
+    | the same in the pause between two lists, controller armed | `HEAD_STATUS`; the next list is refused |
+    | a bit of the frame outside the 16-bit word (its lowest bit, its highest) | nothing; the list runs to its end. So the frame's parity is not looked at |
+    | any of these on PR 556 as found (`efac29e0`, mask 0) | nothing: the check was off, which was S2 |
+
+    How often a real frame fails is unknown, and it is the head's side of the board that nobody has seen work:
+    a 2003 head with no manual, a status line sampled by a PIO program whose timing is only simulated, and a cable
+    that shares a cabinet with stepper drives, a vibrator relay and the laser's supply, all of them busy in the
+    pause between layers while the controller is armed. Two ways a frame could fail without anything being wrong
+    with the head: a bit error on the line, and a head that does not latch its status once per frame, so that a
+    position-acknowledge bit changing between the two copies makes the bytes differ for one frame. The second is
+    a guess about a part I cannot read; it would show within seconds of the first jumps. The poll sees one frame
+    in a hundred, so a rate that looks harmless on a scope can still end a five-hour build.
+    **Smallest fix:** in core 1's loop, where every frame is already read, count the frames that fail the check
+    and put the count in the report; and fault only when the frame is bad on three polls running. Three polls is
+    3 ms, against the 150 ms this path had before S2's fix and the 75 ms the board's own timer allows. Then the
+    head's acceptance test has a number to read: zero failed frames in ten minutes of jumps with the stages and
+    the vibrator running (A8).
+
 ## 5. What I did not check
 
 The PIO programs' timing on real pins, the emulator results in PR 649, and anything about the laser's and the
