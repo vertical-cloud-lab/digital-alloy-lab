@@ -25,14 +25,19 @@ PAD_GAP = 0.15        # text to a pad's copper (the mask opening is 0.05 mm outs
 SILK_GAP = 0.10       # text to a footprint's silkscreen outline
 TEXT_GAP = 0.12       # text to text (drawn strokes' boxes)
 ALONG = 0.30          # more room at each end of a text along its reading direction, so two never read as one
+BLOCK_ALONG = 1.0     # the same for a block's title, which must not read as part of a signal name beside it
 BARRIER_IN = 0.5      # a text may reach this far into a 3.5 mm isolation band, no further
 EDGE_GAP = 0.6        # text to the board edge
 WASHER_R = 3.7        # mm: a 7 mm washer with 0.2 mm of play
+TP_NEAR = 1.0         # a test point's name sits within this of its pad when a spot allows it (2.0 at most)
+TP_OWN = 0.5          # and is nearer to its own pad than to any other test point's pad by this much
+TP_HALO = 0.35        # no other text comes nearer to a test point's pad than its name plus this
+TP_RING = 0.65        # how near a text can come to a test point's pad: its footprint's silkscreen ring is in the way
 
 PIN_NAMES = {
     "J1": {"1": "+24V", "2": "GND"},
     "J3": {"1": "GATE", "2": "GND", "3": "AOUT", "4": "GND"},
-    "J4": {"1": "IN1", "2": "IN2", "3": "IN3", "4": "IN4", "5": "0V", "6": "IN5"},
+    "J4": {"1": "IN1", "2": "IN2", "3": "IN3", "4": "IN4", "5": "0V", "6": "RESET"},
     "J9": {"1": "RESET", "2": "GND"},
 }
 # block names that move on purpose: (dx, dy) from where rev A had them
@@ -84,6 +89,7 @@ class Silk:
         self.vias = []
         self.placed = []                           # (x0, y0, x1, y1, label), grown by ALONG in the reading direction
         self.reserved = []                         # boxes of the block names, which other texts avoid if they can
+        self.halos = []                            # (circle around a test point's pad, its reference): only its own texts go in
         self.core = {}
         self._ink = {}
         self.log = {"texts": [], "not_placed": [], "notes": []}
@@ -190,8 +196,9 @@ class Silk:
         x0, y0, x1, y1 = bx
         return (x0, y0 - ALONG, x1, y1 + ALONG) if ang else (x0 - ALONG, y0, x1 + ALONG, y1)
 
-    def blockers(self, bx, ignore=(), ang=0):
-        """What a text box would touch: [(kind, ref)]; empty when the spot is free."""
+    def blockers(self, bx, ignore=(), ang=0, along=0.0):
+        """What a text box would touch: [(kind, ref)]; empty when the spot is free. `along` asks for that much more
+        room at each end of the text."""
         out = []
         g = box(*bx)
         if not self.inside.contains(g):
@@ -199,7 +206,12 @@ class Silk:
         for i in self.tree.query(g, predicate="intersects"):
             if self.hard_tag[i] not in ignore:
                 out.append(self.hard_tag[i])
+        for (hg, href) in self.halos:
+            if ("halo", href) not in ignore and ("halo", "*") not in ignore and hg.intersects(g):
+                out.append(("halo", href))
         x0, y0, x1, y1 = self.grown(bx, ang)
+        if along:
+            x0, y0, x1, y1 = (x0, y0 - along, x1, y1 + along) if ang else (x0 - along, y0, x1 + along, y1)
         for (a0, b0, a1, b1, lab) in self.placed:
             if x0 - TEXT_GAP < a1 and a0 - TEXT_GAP < x1 and y0 - TEXT_GAP < b1 and b0 - TEXT_GAP < y1:
                 out.append(("text", lab))
@@ -252,25 +264,27 @@ class Silk:
         self.b.Add(t)
         return t
 
-    def try_at(self, s, x, y, ang, sizes=SIZES, ignore=()):
+    def try_at(self, s, x, y, ang, sizes=SIZES, ignore=(), along=0.0):
         """The first size that is free at exactly (x, y): (size, thick) or None."""
         for size, thick in sizes:
             i = self.ink(s, size, thick, ang)
-            if not self.blockers((x + i[0], y + i[1], x + i[2], y + i[3]), ignore, ang):
+            if not self.blockers((x + i[0], y + i[1], x + i[2], y + i[3]), ignore, ang, along):
                 return size, thick
         return None
 
-    def fixed(self, s, spots, label, kind, sizes=SIZES, ignore=(), obj=None):
+    def fixed(self, s, spots, label, kind, sizes=SIZES, ignore=(), obj=None, along=0.0):
         """Place text `s` at the first free spot of `spots` [(x, y, angle)]. Returns the box, or None."""
         for (x, y, ang) in spots:
-            got = self.try_at(s, x, y, ang, sizes, ignore)
+            got = self.try_at(s, x, y, ang, sizes, ignore, along)
             if got:
                 return self.commit(obj or self.new_text(s), s, x, y, got[0], got[1], ang, label, kind)
         return None
 
     def around(self, s, anchor, label, kind, own=None, sizes=SIZES, gaps=None, angles=(0, 90), ignore=(), obj=None,
-               size_cost=2.0, need_owner=True, prefer=None):
-        """Place text `s` beside the box `anchor`, as near as a free spot allows. Returns the box, or None."""
+               size_cost=2.0, need_owner=True, prefer=None, accept=None, cost_to=None):
+        """Place text `s` beside the box `anchor`, as near as a free spot allows. Returns the box, or None.
+        `accept(box)` can refuse a spot; with `cost_to` (a shape) the nearest spot is the one whose box is nearest to
+        that shape, not the one whose middle is nearest to the anchor's middle."""
         gaps = gaps or (0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8)
         x0, y0, x1, y1 = anchor
         acx, acy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -292,6 +306,9 @@ class Silk:
                         spots += [(x0 - g - w / 2, cy, "left"), (x1 + g + w / 2, cy, "right")]
                     for cx, cy, side in spots:
                         cost = math.hypot(cx - acx, cy - acy) + k * size_cost + (0.35 if ang else 0.0)
+                        if cost_to is not None:
+                            cost = box(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2).distance(cost_to) + \
+                                0.05 * math.hypot(cx - acx, cy - acy) + k * size_cost + (0.35 if ang else 0.0)
                         if prefer and side in prefer:
                             cost -= prefer[side]
                         cands.append((cost, cx, cy, w, h, ox, oy, size, thick, ang))
@@ -304,6 +321,8 @@ class Silk:
             if self.blockers(bx, ignore, ang):
                 continue
             if need_owner and own and not self.owner_ok(bx, own):
+                continue
+            if accept is not None and not accept(bx):
                 continue
             total = cost + self.soft(bx, own)
             if best is None or total < best[0]:
@@ -347,9 +366,17 @@ def connector_labels(S, board, parts):
     lines = [f"{n} {names[n]}" for n in sorted(names)]
     w = max(S.ink(s, 1.0, 0.15, 0)[2] - S.ink(s, 1.0, 0.15, 0)[0] for s in lines)
     x_mid = j3[2] + 0.45 + w / 2
-    for k, s in enumerate(lines):
-        need(S.fixed(s, [(x_mid, 94.0 + 1.6 * k, 0), (x_mid + 0.2, 94.0 + 1.6 * k, 0), (x_mid, 93.7 + 1.55 * k, 0)], "J3", "pin name"),
-             f"J3 list line {s!r}")
+    # one start and one line spacing for the whole list: the first that is free for every line (the later ones start
+    # lower, to keep the list clear of the test point beside the connector)
+    for (x0, y0, dy) in ((x_mid, 94.0, 1.6), (x_mid + 0.2, 94.0, 1.6), (x_mid, 94.3, 1.5), (x_mid, 94.6, 1.4),
+                         (x_mid + 0.2, 94.6, 1.4), (x_mid, 94.75, 1.35), (x_mid, 93.7, 1.55)):
+        if all(S.try_at(s, x0, y0 + dy * k, 0, [(1.0, 0.15)]) for k, s in enumerate(lines)):
+            for k, s in enumerate(lines):
+                S.fixed(s, [(x0, y0 + dy * k, 0)], "J3", "pin name", sizes=[(1.0, 0.15)])
+            break
+    else:
+        for s in lines:
+            need(None, f"J3 list line {s!r}")
     pin_digits(S, board, "J3")
     # --- J4 (status inputs): each pin's name heads its column, above the pin's series resistor; numbers behind the pads
     j4 = board.FindFootprintByReference("J4")
@@ -372,6 +399,10 @@ def connector_labels(S, board, parts):
         need(S.fixed(names[n], [(x, y_name, 0), (x, y_name - 0.3, 0), (x, y_name - 0.6, 0)], "J4", "pin name"), f"J4 pin {n} name")
     x4, _ = pad_xy(board, "J4", "4")
     need(S.fixed("5 V\nmax", [(x4, y_name - 2.5, 0), (x4, y_name - 2.8, 0), (x4, y_name - 3.1, 0)], "J4", "limit"), "5 V max at IN4")
+    if "6" in names:        # item 6: the terminal reads "24 V / PERMIT / RESET" down its column (PR 505 calls the button PERMIT RESET)
+        x6, _ = pad_xy(board, "J4", "6")
+        need(S.fixed("24 V\nPERMIT", [(x6 - dx, y_name - dy, 0) for dy in (2.5, 2.8, 3.1) for dx in (0.0, 0.2, 0.4)],
+                     "J4", "pin name"), "24 V PERMIT above RESET at J4 pin 6")
     pin_digits(S, board, "J4")
     # --- J1 (24 V in): pin 1's name runs up beside the fuse above it, pin 2's sits above its pad
     j1 = S.core["J1"]
@@ -388,10 +419,15 @@ def connector_labels(S, board, parts):
             bx = pad_box(board, "J9", n)
             s = f"{PIN_NAMES['J9'][n]} {n}"
             need(S.around(s, bx, "J9", "pin name", angles=(0,), need_owner=False, prefer={"left": 3.0}), f"J9 pin {n}")
-    # --- RESET at SW2, and the two jumpers by name
+    return miss
+
+
+def part_names(S):
+    """RESET at SW2, and the two jumpers by name. Placed after the test points, which have less choice."""
+    miss = []
     for ref, s in (("SW2", "RESET"), ("JP2", "T_MAX 430 ms"), ("JP1", "SERVICE")):
-        if ref in S.core:
-            need(S.around(s, S.core[ref], ref, "name", own=ref, need_owner=False), f"{s} at {ref}")
+        if ref in S.core and S.around(s, S.core[ref], ref, "name", own=ref, need_owner=False) is None:
+            miss.append(f"{s} at {ref}")
     return miss
 
 
@@ -410,7 +446,7 @@ def pin_digits(S, board, ref):
         for k, dx in enumerate((0.0, -0.75, 0.75, -0.9, 0.9, -1.05, 1.05)):
             px = x + dx - (i[0] + i[2]) / 2
             bx = (px + i[0], y + i[1], px + i[2], y + i[3])
-            if S.blockers(bx):
+            if S.blockers(bx, ignore=(("halo", "*"),)):
                 continue
             g = box(*bx)            # a digit beside the pin's track reads better than one printed across it
             on_track = sum(S.top_tracks[j].intersection(g).area for j in S.track_tree.query(g, predicate="intersects"))
@@ -437,61 +473,118 @@ def pin_digits(S, board, ref):
             S.log["notes"].append(f"{ref} pin {p.GetNumber()}: no room for a digit behind the pad")
 
 
-def test_points(S, board, parts):
-    miss = []
+def tp_pads(board, parts):
+    out = {}
     for ref in sorted((r for r in parts if r.startswith("TP")), key=lambda r: int(r[2:])):
-        fp = board.FindFootprintByReference(ref)
+        p = next(iter(board.FindFootprintByReference(ref).Pads()))
+        out[ref] = Point(mm(p.GetPosition().x), mm(p.GetPosition().y)).buffer(mm(max(p.GetSize().x, p.GetSize().y)) / 2)
+    return out
+
+
+def tp_halos(S, board, parts):
+    """Before any text is placed: a circle around every test point's pad that only its own name and reference may
+    enter (pin numbers behind a connector's pads apart). TP_RING is how near a name can come: the footprint's own
+    silkscreen ring is in the way."""
+    S.tp_pad = tp_pads(board, parts)
+    S.tp_name_d = {}
+    S.halos = [(g.buffer(TP_RING + TP_HALO), ref) for ref, g in S.tp_pad.items()]
+
+
+def test_points(S, board, parts):
+    """Each test point's signal name goes beside its own pad: nearer to it than to any other test point's pad, and
+    nearer to the pad than any other text on the board. The reference (TPnn) goes beside the name, on the side away
+    from the pad when that is free. A circle around each pad (its halo: out to the name's distance plus TP_HALO)
+    keeps every other text out, before and after."""
+    miss = []
+    refs = sorted((r for r in parts if r.startswith("TP")), key=lambda r: int(r[2:]))
+    pad = S.tp_pad
+
+    def crowd(ref):         # the most hemmed-in pads choose first
+        near_tp = sum(1 for r in refs if r != ref and pad[r].distance(pad[ref]) < 3.0)
+        near_tx = sum(1 for (a0, b0, a1, b1, _) in S.placed if box(a0, b0, a1, b1).distance(pad[ref]) < 1.5)
+        return -(2 * near_tx + near_tp)
+
+    name_box, side_of = {}, {}
+    for ref in sorted(refs, key=lambda r: (crowd(r), int(r[2:]))):
         name = TP_NAME(parts[ref].pins["1"])
-        core = S.core[ref]
-        # reference and name as one line "TPnn NAME" when a spot allows it, else each on its own
-        whole = f"{ref} {name}"
-        done = False
-        for size, thick in SIZES:
-            iw = S.ink(whole, size, thick, 0)
-            ir = S.ink(ref, size, thick, 0)
-            inm = S.ink(name, size, thick, 0)
-            w, h = iw[2] - iw[0], iw[3] - iw[1]
-            wr, wn = ir[2] - ir[0], inm[2] - inm[0]
-            gap = w - wr - wn
-            cx, cy = (core[0] + core[2]) / 2, (core[1] + core[3]) / 2
-            spots = []
-            for g in (0.15, 0.4, 0.7, 1.0):
-                spots += [(core[2] + g, cy), (core[0] - g - w, cy), (cx - w / 2, core[1] - g - h / 2), (cx - w / 2, core[3] + g + h / 2),
-                          (core[0], core[1] - g - h / 2), (core[2] - w, core[1] - g - h / 2), (core[0], core[3] + g + h / 2),
-                          (core[2] - w, core[3] + g + h / 2)]
-            for (lx, my) in spots:                      # lx: left end of the line, my: its middle height
-                bx = (lx, my - h / 2, lx + w, my + h / 2)
-                if S.blockers(bx) or not S.owner_ok(bx, ref, slack=0.3):
-                    continue
-                xr = lx - ir[0]
-                yr = my - (ir[1] + ir[3]) / 2
-                S.commit(fp.Reference(), ref, xr, yr, size, thick, 0, ref, "test point reference")
-                xn = lx + wr + gap - inm[0]
-                yn = my - (inm[1] + inm[3]) / 2
-                S.commit(S.new_text(name), name, xn, yn, size, thick, 0, ref, "test point signal")
-                done = True
+        g_pad, core = pad[ref], S.core[ref]
+        # texts already on the board (the connectors' pin names and numbers): the name has to be nearer than they are
+        others = [box(a0, b0, a1, b1).distance(g_pad) for (a0, b0, a1, b1, lab) in S.placed if lab != ref]
+        limit = min(others + [99.0]) - TP_HALO
+
+        def ok(bx, far, _g=g_pad, _ref=ref, _limit=limit):
+            g = box(*bx)
+            d = g.distance(_g)
+            if d > far or d > _limit:
+                return False
+            return all(g.distance(pad[r]) >= d + TP_OWN for r in refs if r != _ref)
+
+        n_box = None
+        tries = [(TP_NEAR, (0.02, 0.15, 0.3, 0.5, 0.75), (0,)), (TP_NEAR, (0.02, 0.15, 0.3, 0.5, 0.75), (90,)),
+                 (2.0, (1.0, 1.3, 1.6), (0, 90))]
+        own = (("halo", ref),)
+        for far, gaps, angles in tries:
+            n_box = S.around(name, core, ref, "test point signal", need_owner=False, gaps=gaps, angles=angles, ignore=own,
+                             accept=lambda bx, far=far: ok(bx, far), cost_to=g_pad, prefer={"right": 0.10, "left": 0.05})
+            if n_box is not None:
                 break
-            if done:
-                break
-        if done:
-            continue
-        # stacked: the reference beside the pad and the name beside the reference, away from the pad
-        r_box = S.around(ref, core, ref, "test point reference", own=ref, obj=fp.Reference())
-        if r_box is None:
-            r_box = S.around(ref, core, ref, "test point reference", own=ref, obj=fp.Reference(), need_owner=False,
-                             gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8, 3.5, 4.5))
-        if r_box is None:
-            miss.append(f"{ref} reference")
-            continue
-        both = (min(core[0], r_box[0]), min(core[1], r_box[1]), max(core[2], r_box[2]), max(core[3], r_box[3]))
-        n_box = S.around(name, r_box, ref, "test point signal", need_owner=False, gaps=(0.15, 0.3, 0.5)) or \
-            S.around(name, both, ref, "test point signal", need_owner=False, gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8, 3.5))
+        if n_box is None:       # a pin number stands as near as a name can: the nearest free spot, and say how it reads
+            n_box = S.around(name, core, ref, "test point signal", need_owner=False, ignore=own,
+                             gaps=(0.02, 0.15, 0.3, 0.5, 0.75, 1.0, 1.3, 1.6, 2.0, 2.5, 3.0), cost_to=g_pad,
+                             accept=lambda bx: all(box(*bx).distance(pad[r]) >= box(*bx).distance(pad[ref]) + TP_OWN
+                                                   for r in refs if r != ref))
+            if n_box is not None:
+                d = box(*n_box).distance(g_pad)
+                nearest = min(others + [99.0])
+                S.log["notes"].append(f"{ref}: its name {name} is {d:.2f} mm from its pad; the nearest other text, a "
+                                      f"connector's pin label, is {nearest:.2f} mm from it")
         if n_box is None:
             miss.append(f"{ref} signal name {name}")
+            continue
+        d_own = box(*n_box).distance(g_pad)
+        S.tp_name_d[ref] = d_own
+        S.halos = [(hg, hr) for (hg, hr) in S.halos if hr != ref] + [(g_pad.buffer(max(d_own, TP_RING) + TP_HALO), ref)]
+        name_box[ref] = n_box
+        nx, ny = (n_box[0] + n_box[2]) / 2, (n_box[1] + n_box[3]) / 2
+        cx, cy = g_pad.centroid.x, g_pad.centroid.y
+        if abs(nx - cx) >= abs(ny - cy):
+            side_of[ref] = "right" if nx > cx else "left"
+        else:
+            side_of[ref] = "below" if ny > cy else "above"
+        S.log.setdefault("test_points", {})[ref] = {"name": name, "name_to_pad_mm": round(d_own, 3), "side": side_of[ref]}
+    # the references, once every halo is known: beside the name, away from the pad if that is free
+    for ref in refs:
+        fp = board.FindFootprintByReference(ref)
+        own = (("halo", ref),)
+
+        def mine(bx, _ref=ref):         # nearer to its own pad than to any other test point's
+            g = box(*bx)
+            d = g.distance(pad[_ref])
+            return d <= 4.0 and all(g.distance(pad[r]) >= d + 0.3 for r in refs if r != _ref)
+
+        r_box = None
+        if ref in name_box:
+            r_box = S.around(ref, name_box[ref], ref, "test point reference", obj=fp.Reference(), need_owner=False,
+                             gaps=(0.25, 0.4, 0.6), ignore=own, prefer={side_of[ref]: 3.0}, angles=(0,), accept=mine)
+            both = (min(S.core[ref][0], name_box[ref][0]), min(S.core[ref][1], name_box[ref][1]),
+                    max(S.core[ref][2], name_box[ref][2]), max(S.core[ref][3], name_box[ref][3]))
+        else:
+            both = S.core[ref]
+        if r_box is None:
+            r_box = S.around(ref, both, ref, "test point reference", obj=fp.Reference(), need_owner=False, ignore=own,
+                             gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3), accept=mine)
+        if r_box is None and ref in name_box:
+            # no spot that reads as this pad's: the name alone is printed, which is what a person probes by
+            fp.Reference().SetVisible(False)
+            S.log["notes"].append(f"{ref}: no free spot for its reference beside its own pad; its name is printed alone")
+        elif r_box is None:
+            miss.append(f"{ref} reference")
     return miss
 
 
-def references(S, board, skip):
+def references(S, board, skip, first=()):
+    """Each part's reference beside its part, the most crowded parts first; `first` names references that choose
+    before all others (those an earlier pass found no spot for)."""
     fps = [fp for fp in board.GetFootprints() if fp.GetReference() not in skip]
 
     def crowd(fp):
@@ -499,7 +592,7 @@ def references(S, board, skip):
         return -len(S.core_tree.query(c.buffer(3.0), predicate="intersects")) if c is not None else 0
 
     miss = []
-    for fp in sorted(fps, key=lambda f: (crowd(f), f.GetReference())):
+    for fp in sorted(fps, key=lambda f: (f.GetReference() not in first, crowd(f), f.GetReference())):
         ref = fp.GetReference()
         if ref not in S.core:
             continue
@@ -513,6 +606,15 @@ def references(S, board, skip):
                           gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8, 3.5, 4.5, 5.5))
             if bx is not None:
                 S.log["notes"].append(f"{ref}: its reference is as near to a neighbor as to its own part")
+        if bx is None:      # last resort: inside a test point's circle, but still farther from that pad than its name
+            def clear(b_, _S=S):
+                g = box(*b_)
+                return all(g.distance(_S.tp_pad[r]) >= _S.tp_name_d.get(r, TP_RING) + 0.15 for r in _S.tp_pad)
+            bx = S.around(ref, core, ref, "reference", own=ref, obj=txt, need_owner=False, ignore=(("halo", "*"),),
+                          accept=clear, gaps=(0.15, 0.4, 0.7, 1.0, 1.4, 1.8, 2.3, 2.8, 3.5))
+            if bx is not None:
+                S.log["notes"].append(f"{ref}: its reference stands inside a test point's circle, farther from that "
+                                      f"pad than the test point's own name")
         if bx is None:
             miss.append(ref)
     return miss
@@ -546,7 +648,8 @@ def block_labels(S, board, keep):
             for a in range(0, 360, 15):
                 spots.append((cx + r * math.cos(math.radians(a)), cy + 0.6 * r * math.sin(math.radians(a)), ang))
         ignore = (("barrier", "board"),) if "BARRIER" in s else ()
-        bx = S.fixed(s, spots, "board", "block name", sizes=[(size, thick)], ignore=ignore, obj=t)
+        bx = S.fixed(s, spots, "board", "block name", sizes=[(size, thick)], ignore=ignore, obj=t, along=BLOCK_ALONG - ALONG) or \
+            S.fixed(s, spots, "board", "block name", sizes=[(size, thick)], ignore=ignore, obj=t)
         if bx is None:
             say = S.say
             i0 = S.ink(s, size, thick, ang)
@@ -580,12 +683,25 @@ def apply(board, say):
                 continue
             keep.append((d, s))
             S.reserved.append(text_middle(d)[2])
+    tp_halos(S, board, parts)
     miss = connector_labels(S, board, parts)
     miss += test_points(S, board, parts)
+    miss += part_names(S)
     dropped = block_labels(S, board, keep)
     S.reserved = []
     done = {r for r in parts if r.startswith("TP")}
-    miss += [f"{r} reference" for r in references(S, board, done)]
+    # a reference that finds no spot gets first choice in the next pass (at most four passes)
+    snap = (list(S.placed), list(S.log["texts"]), list(S.log["notes"]))
+    first, missed = [], []
+    for _ in range(4):
+        S.placed, S.log["texts"], S.log["notes"] = list(snap[0]), list(snap[1]), list(snap[2])
+        missed = references(S, board, done, first)
+        if not missed:
+            break
+        first = missed + [r for r in first if r not in missed]
+    if first:
+        S.log["notes"].append(f"references placed before the others, for want of a spot otherwise: {', '.join(first)}")
+    miss += [f"{r} reference" for r in missed]
     sizes = {}
     for t in S.log["texts"]:
         sizes[t["height"]] = sizes.get(t["height"], 0) + 1
