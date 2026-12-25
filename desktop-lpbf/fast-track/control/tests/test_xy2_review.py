@@ -401,3 +401,61 @@ def test_s5_a_fault_whose_cause_remains_is_named_before_emission(xyrig, kind):
     f = r.fault()
     assert f["code"] == "INTERLOCK_OPEN" and "will not clear its INTERLOCK fault" in f["message"]
     assert "NAK INTERLOCK" in f["message"] and calls == []
+
+
+# ---------------------------------------------------------------------------------------------------- S11
+@BOTH
+@pytest.mark.parametrize("ms", [100, 150, 200, 250, 300, 350, 400, 450])
+def test_s11_a_cut_layer_is_a_fault_under_its_own_name(xyrig, kind, ms):
+    """S11: the board's O2 permit drops at eight moments in the last layer's list (the simulated world places each to
+    within its 50 ms step). The controller cuts the list short and is at once "not busy". Every time, the layer is
+    logged incomplete and the build ends with the real cause; before, 7 of 8 were logged complete and the build was
+    reported complete."""
+    r = xyrig(kind)
+    r.in_layer(1, ms / 1000.0, lambda rig: rig.open_relay(5.0))
+    r.run([0, 1])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "O2_HIGH", f
+    assert "PERMIT" in f["message"] and "the O2 analyzer's relay opened" in f["message"]
+    assert [row["complete"] for row in r.log.layers] == [1.0, 0.0] and r.summary["layers_done"] == 1
+    rep = r.scan.layer_report()
+    assert rep["end"] == "FAULT" and 0 < rep["frames"] < rep["planned"]
+    assert abs(rep["frames"] * xy2.TICK - ms / 1000.0) < 0.12        # the list stopped where the permit dropped
+    assert not r.events("list", "END")[1:]                   # only layer 0 has a list END
+
+
+@BOTH
+def test_s11_the_gate_on_time_limit_is_named(xyrig, kind):
+    """S11: the latch clears with both permits true, which is what the board's gate-on time limit does."""
+    r = xyrig(kind)
+    r.in_layer(0, 0.2, lambda rig: rig.trip_dwell())
+    r.run([0, 1])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR" and "gate-on time limit" in f["message"] and "PERMIT" in f["message"]
+    assert r.log.layers[0]["complete"] == 0.0 and r.summary["layers_done"] == 0
+
+
+@BOTH
+def test_s11_the_report_is_logged_with_each_layer(xyrig, kind):
+    r = xyrig(kind)
+    r.run([0, 1])
+    assert r.summary["result"] == "complete"
+    for row in r.log.layers:
+        assert row["scan_end"] == 1.0 and row["scan_frames"] == row["scan_frames_planned"] > 0
+    reps = r.events("list", "REPORT")
+    assert len(reps) == 2 and all(e["data"]["end"] == "END" and e["data"]["frames"] == e["data"]["planned"]
+                                  for e in reps)
+    from ftctl.logger import read_h5
+    h5 = read_h5(r.summary["paths"]["h5"]) if "paths" in r.summary and "h5" in r.summary["paths"] else None
+    if h5 is not None:
+        assert list(h5["layers"]["scan_end"]) == [1.0, 1.0]
+
+
+def test_s11_a_card_with_no_report_is_left_alone(rig):
+    """The RTC cards and the simulated card keep no such report: the new steps do nothing for them."""
+    r = rig()
+    assert r.m.scan.controller() is None and r.m.scan.layer_report() is None
+    assert r.m.scan.layer_check(r.prog.layer(0)) is None
+    r.run(2)
+    assert r.summary["result"] == "complete" and not r.log.events == []
+    assert all(e["code"] != "scan_reset" for e in r.log.events)

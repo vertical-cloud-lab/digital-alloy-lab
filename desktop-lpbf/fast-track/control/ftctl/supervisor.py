@@ -332,7 +332,7 @@ class Supervisor:
                 scanctl.require_head(self, t)
                 err = self.m.scan.last_error()
                 if err:
-                    raise Fault(Code.RTC_ERROR, f"RTC5 get_last_error = {err}", t)
+                    raise scanctl.card_error(self, err, t)
         if t - self._t_flags >= 0.5:
             self._t_flags = t
             self._check_axes(t)
@@ -810,6 +810,7 @@ class Supervisor:
                             self.clock.now())
             row["t_scan_end"] = self.clock.now()
             row["scan_s"] = row["t_scan_end"] - row["t_scan_start"]
+            scanctl.after_list(self, k, row)               # "not busy" also follows a list the controller cut short
             self.log.event("list", "END", f"layer {k}", card_s=self.m.scan.list_time())
             if self._low_between():                       # #426: low flow through the recoat
                 self.wait_until(lambda: False, self.cfg.scan_hold_s, poll=0.1)

@@ -12,6 +12,7 @@ ScanCard.controller() returns None), so the supervisor calls them whatever card 
     load_list(sup, k, layer)     in place of scan.load_layer(): before it, the RESET prompt again if the permit
                                  dropped in the pause, and any other latched fault by its name (before_list)
     start_list(sup, k)           in place of scan.start(): a refusal is a fault under its own name
+    after_list(sup, k, row)      after each layer's wait: the fault and the end-of-list report
     stand_down(sup)              finish(), before the vent shuts the sample valve; and safe_stop()
 
 None of this is a safety function. The board's permits and the firmware's checks protect the laser, the optics and
@@ -68,6 +69,14 @@ def refused(e: ScanCardError, text: str, c: Optional[dict], t: float) -> Fault:
     more = f" ({describe(c)})" if c and (c.get("fault") or c.get("note")) else ""
     return Fault(code_for(getattr(e, "refusal", ""), (c or {}).get("cause", ())), f"{text}: {e}{more}", t,
                  dict(refusal=getattr(e, "refusal", "")))
+
+
+def card_error(sup, err, t: float) -> Fault:
+    """The periodic check found the card's error word set while a list runs: say what it is."""
+    c = sup.m.scan.controller()
+    if c is None:
+        return Fault(Code.RTC_ERROR, f"RTC5 get_last_error = {err}", t)
+    return fault_from(c, "the scan controller stopped the list", t)
 
 
 # ---------------------------------------------------------------------------------------------------- S3
@@ -180,6 +189,31 @@ def start_list(sup, k: int) -> None:
     except ScanCardError as e:
         raise refused(e, f"layer {k}: the scan card did not start the list", sup.m.scan.controller(),
                       sup.clock.now()) from None
+
+
+# ---------------------------------------------------------------------------------------------------- S11
+def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
+    """After a layer's wait: the controller's fault and its end-of-list report (S11). "Not busy" also follows a list
+    the controller cut short, so the layer counts as scanned only if the report says END, with every planned frame
+    sent and no fault latched. The report goes in the layer's row and the log."""
+    scan = sup.m.scan
+    rep = scan.layer_report()
+    if rep is None:
+        return None
+    if row is not None:
+        row["scan_end"] = 1.0 if rep["end"] == "END" else 0.0
+        row["scan_frames"] = float(rep["frames"])
+        row["scan_frames_planned"] = float(rep["planned"])
+    text = (f"layer {k}: the controller's report: {rep['end']}, {rep['frames']} of {rep['planned']} frames, "
+            f"gate on in {rep['gate_frames']}, longest gate {rep['gate_longest_s'] * 1e3:.2f} ms")
+    sup.log.event("list", "REPORT", text, **{key: rep[key] for key in ("end", "fault", "cause", "frames", "planned",
+                                                                       "gate_frames", "gate_longest_s", "underruns")})
+    c = scan.controller()
+    if rep["end"] == "END" and rep["frames"] == rep["planned"] and not rep["fault"] and not c["fault"]:
+        return rep
+    what = dict(fault=rep["fault"] or c["fault"], cause=rep["cause"] or c["cause"], note=c.get("note", ""))
+    raise fault_from(what, f"layer {k}: the scan controller cut the list short ({rep['end']} after {rep['frames']} of "
+                     f"{rep['planned']} frames); the layer is not complete", sup.clock.now())
 
 
 # ---------------------------------------------------------------------------------------------------- S5
