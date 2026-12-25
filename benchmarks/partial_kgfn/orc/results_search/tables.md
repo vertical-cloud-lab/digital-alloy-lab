@@ -79,22 +79,24 @@ Each row is a saved state of a stored pKGFN (a) run (the state after step t, reb
 | 0 | 21 | 1.0 | 27 | energy 5.74 | energy 7.2 (same) | energy 6.33 (same) | energy 7.2 (same) | best 4 | yes | 4 min |
 | 0 | 170 | 11.9 | 69 | scan 0.619 | scan 0.622 (same) | scan 0.671 (same) | scan 0.679 (same) | best 4 | yes | 51 min |
 | 3 | 17 | 1.0 | 23 | energy 7.21 | calphad 17.3 | energy 7.21 (same) | calphad 17.3 | best 4 | yes | 4 min |
+| 3 | 174 | 11.9 | 71 | density 0.375 | density 0.375 (same) | density 0.375 (same) | density 0.375 (same) | best 2 | yes | 27 min |
 | 6 | 24 | 1.0 | 30 | energy 1.6 | energy 1.97 (same) | energy 1.6 (same) | calphad 2.47 | best 4 | yes | 16 min |
 
 **Per group, over the states:** the best knowledge gradient per dollar under each search divided by the 16-candidate search's (median and range over the states where the group had candidates and a positive 16-candidate value), and for atomization (powder), how far it was from being chosen: the chosen group's value divided by powder's, under the 16-candidate and the full search (median, range).
 
 | group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 | states |
 |---|---|---|---|---|
-| calphad | 2.61 (1.47–6.41) | 2.14 (1.01–4.55) | 4.15 (1.47–6.41) | 4 |
-| powder | 2.81 (1.85–3.10) | 3.19 (1.21–3.33) | 3.79 (3.10–6.61) | 3 |
-| energy | 1.29 (1.23–2.30) | 1.05 (1.00–1.67) | 1.29 (1.23–2.30) | 4 |
-| scan | 1.16 (1.01–1.66) | 1.12 (1.00–1.20) | 1.32 (1.10–1.94) | 4 |
-| thermal | 1.15 (1.00–2.16) | 2.01 (1.00–2.44) | 2.13 (1.37–5.99) | 4 |
+| calphad | 2.45 (1.47–6.41) | 1.82 (1.01–4.55) | 2.45 (1.47–6.41) | 5 |
+| powder | 2.96 (1.85–3.37) | 2.64 (1.21–3.33) | 4.06 (3.10–6.61) | 4 |
+| energy | 1.32 (1.23–6.12) | 1.00 (1.00–1.67) | 1.32 (1.23–6.76) | 5 |
+| scan | 1.23 (1.01–3.05) | 1.15 (1.00–7.44) | 1.36 (1.10–7.49) | 5 |
+| thermal | 1.23 (1.00–8.59) | 2.43 (1.00–27.22) | 2.67 (1.37–38.92) | 5 |
+| density | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 1 |
 | mech | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 1.00 (1.00–1.00) | 1 |
 
-Chosen ÷ powder: 16-candidate search median 97.9 (range 63.3–294, 3 states with a positive powder value); full search median 91 (range 21–152, 4 states).
+Chosen ÷ powder: 16-candidate search median 99.8 (range 63.3–294, 4 states with a positive powder value); full search median 35.7 (range 21–152, 5 states).
 
-Over the 4 states, the chosen **group** changed in 1 (16+grad), 0 (all parents) and 2 (full); the chosen **parent or inputs** changed in 4, 2 and 4.
+Over the 5 states, the chosen **group** changed in 1 (16+grad), 0 (all parents) and 2 (full); the chosen **parent or inputs** changed in 4, 2 and 4.
 
 **Out of sample.** Each search maximizes the knowledge gradient under one set of 8 fantasies, so its best value is biased up, more so the more candidates it searched. Re-scored under 8 fresh sets (fresh fantasy normals, window draws and inner points; 64 fantasies in all), each search's best candidate per group, per dollar ×1e-6, mean ± standard error:
 
@@ -117,6 +119,13 @@ Over the 4 states, the chosen **group** changed in 1 (16+grad), 0 (all parents) 
 | 3 | 17 | energy | 7.21 / 4.26 ± 2.1 | 4.86 ± 2.5 | 4.26 ± 2.1 | 4.86 ± 2.5 |
 | 3 | 17 | scan | 1.85 / -0.555 ± 0.44 | -0.442 ± 0.52 | -0.371 ± 0.51 | -0.523 ± 0.52 |
 | 3 | 17 | thermal | 0.226 / -0.416 ± 0.079 | -0.399 ± 0.082 | -0.48 ± 0.11 | -0.48 ± 0.11 |
+| 3 | 174 | calphad | 0.0605 / -0.0178 ± 0.021 | -0.0388 ± 0.028 | -0.0513 ± 0.036 | -0.0388 ± 0.028 |
+| 3 | 174 | powder | 0.00368 / 0.00235 ± 0.0056 | 0.00806 ± 0.0071 | 0.00212 ± 0.0055 | 0.00816 ± 0.006 |
+| 3 | 174 | energy | 0.0259 / 0.0292 ± 0.011 | 0.105 ± 0.036 | 0.0292 ± 0.011 | 0.121 ± 0.04 |
+| 3 | 174 | scan | 0.0273 / 0.0234 ± 0.0036 | 0.0774 ± 0.0047 | 0.0106 ± 0.062 | 0.00956 ± 0.062 |
+| 3 | 174 | thermal | 0.00104 / -0.00378 ± 0.0035 | 0.000596 ± 0.0025 | -0.0822 ± 0.037 | -0.0567 ± 0.031 |
+| 3 | 174 | density | 0.375 / 0.152 ± 0.15 | 0.152 ± 0.15 | 0.152 ± 0.15 | 0.152 ± 0.15 |
+| 3 | 174 | mech | -0.129 / -0.103 ± 0.11 | -0.103 ± 0.11 | -0.103 ± 0.11 | -0.103 ± 0.11 |
 | 6 | 24 | calphad | 0.424 / -0.0202 ± 0.47 | 2.3 ± 0.79 | 0.085 ± 0.68 | -0.691 ± 2.3 |
 | 6 | 24 | powder | 0.00546 / -0.00577 ± 0.02 | 0.0354 ± 0.029 | 0.00804 ± 0.0058 | 0.0354 ± 0.029 |
 | 6 | 24 | energy | 1.6 / 2.3 ± 0.33 | 2.52 ± 0.32 | 2.3 ± 0.33 | 2.52 ± 0.32 |
@@ -128,15 +137,16 @@ Per group, each search's best re-scored out of sample, divided by the 16 candida
 | group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 |
 |---|---|---|---|
 | calphad | 3.94 (1.95–5.93, 2) | 2.32 (0.29–4.36, 2) | 3.94 (1.95–5.93, 2) |
-| powder | -2.78 (-2.78–-2.78, 1) | 2.38 (2.38–2.38, 1) | 4.71 (4.71–4.71, 1) |
-| energy | 1.16 (1.10–2.86, 4) | 1.00 (0.95–2.24, 4) | 1.16 (1.10–2.86, 4) |
-| scan | 0.98 (0.98–0.98, 1) | 1.00 (1.00–1.00, 1) | 1.63 (1.63–1.63, 1) |
+| powder | 0.33 (-2.78–3.43, 2) | 1.64 (0.90–2.38, 2) | 4.09 (3.47–4.71, 2) |
+| energy | 1.18 (1.10–3.62, 5) | 1.00 (0.95–2.24, 5) | 1.18 (1.10–4.14, 5) |
+| scan | 2.15 (0.98–3.31, 2) | 0.73 (0.45–1.00, 2) | 1.02 (0.41–1.63, 2) |
 | thermal | 1.28 (0.99–1.57, 3) | 1.00 (-1.89–1.70, 3) | 1.95 (1.54–2.06, 3) |
+| density | 1.00 (1.00–1.00, 1) | 1.00 (1.00–1.00, 1) | 1.00 (1.00–1.00, 1) |
 | mech | 1.00 (1.00–1.00, 1) | 1.00 (1.00–1.00, 1) | 1.00 (1.00–1.00, 1) |
 
-Out-of-sample value ÷ in-sample value of each search's best (median, range, group-states): s16 0.52 (-2.15–1.43, 20); s16_grad 0.51 (-1.44–2.09, 21); all 0.54 (-1.34–1.43, 21); full 0.51 (-1.34–2.09, 21).
+Out-of-sample value ÷ in-sample value of each search's best (median, range, group-states): s16 0.52 (-3.63–1.43, 26); s16_grad 0.51 (-1.44–2.09, 27); all 0.28 (-2.90–1.43, 27); full 0.42 (-1.40–2.09, 27).
 
-Choosing each search's group by the out-of-sample values instead, the group differs from the 16-candidate search's in 2 (16+grad), 1 (all parents) and 2 (full) of 4 states. Chosen ÷ powder out of sample: s16 52.81 (52.81–52.81, 1); s16_grad 71.20 (71.20–71.20, 1); all 52.18 (22.20–285.89, 3); full 58.57 (16.42–71.20, 3).
+Choosing each search's group by the out-of-sample values instead, the group differs from the 16-candidate search's in 2 (16+grad), 1 (all parents) and 2 (full) of 5 states. Chosen ÷ powder out of sample: s16 58.64 (52.81–64.48, 2); s16_grad 45.00 (18.80–71.20, 2); all 61.78 (22.20–285.89, 4); full 38.57 (16.42–71.20, 4).
 
 **Per state, in sample and out of sample.** The group each search would choose by its in-sample values (as a step does), and by the out-of-sample values; and the chosen group's out-of-sample value divided by atomization's ("≤ 0": atomization's out-of-sample value was not positive).
 
@@ -145,9 +155,10 @@ Choosing each search's group by the out-of-sample values instead, the group diff
 | 0 | 21 | 27 | energy → energy | energy → energy | ≤ 0 / 58.6 | 63.3 / 21 |
 | 0 | 170 | 69 | scan → scan | mech → calphad (changed) | ≤ 0 / ≤ 0 | ≤ 0 / 152 |
 | 3 | 17 | 23 | energy → calphad (changed) | energy → calphad (changed) | 52.8 / 16.4 | 97.9 / 35.7 |
+| 3 | 174 | 71 | density → density | density → density | 64.5 / 18.6 | 102 / 23.4 |
 | 6 | 24 | 30 | energy → calphad (changed) | energy → energy | ≤ 0 / 71.2 | 294 / 146 |
 
-**Decision rule** (fixed before the middle and late states came in): the full search changed the chosen group both in sample and out of sample in **1** of 4 states (material if at least 3), and brought atomization within 2 times of the chosen group out of sample in **0** (material if at least 2).
+**Decision rule** (fixed before the middle and late states came in): the full search changed the chosen group both in sample and out of sample in **1** of 5 states (material if at least 3), and brought atomization within 2 times of the chosen group out of sample in **0** (material if at least 2).
 
 ## How far atomization was from being chosen in the stored runs
 
