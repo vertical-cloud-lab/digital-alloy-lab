@@ -1,0 +1,347 @@
+{
+ "about": "Bridges between like nets of the two channels, in the logic model (review/gate/bridges.py). A model, not a measurement.",
+ "rows": [
+  {
+   "circuit": "rev-a",
+   "fault": "NGATE-NARM bridged (low wins)",
+   "hazards_alone": "abce",
+   "shows_in_ordinary_use": true,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "rev-a",
+   "fault": "NGATE-NARM bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "rev-a",
+   "fault": "GATE_FINAL-GATE_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "rev-a",
+   "fault": "GATE_FINAL-GATE_B bridged (high wins)",
+   "hazards_alone": "abce",
+   "shows_in_ordinary_use": true,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "one-gate",
+   "fault": "NGATE-NARM bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "one-gate",
+   "fault": "NGATE-NARM bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "one-gate",
+   "fault": "GATE_FINAL-GATE_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "one-gate",
+   "fault": "GATE_FINAL-GATE_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "NGATE-NARM bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "NGATE-NARM bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "GATE_FINAL-GATE_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "GATE_FINAL-GATE_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "PERMIT-PERMIT_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "PERMIT-PERMIT_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "PERMITS_OK-PERMITS_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "PERMITS_OK-PERMITS_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "P1_OK-P1_OK_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "P1_OK-P1_OK_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "GREQ_A-GREQ_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "GREQ_A-GREQ_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "IN1_A-IN1_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3",
+   "fault": "IN1_A-IN1_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "one-gate-split",
+   "fault": "NGATE-NARM bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "one-gate-split",
+   "fault": "NGATE-NARM bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "one-gate-split",
+   "fault": "GATE_FINAL-GATE_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "one-gate-split",
+   "fault": "GATE_FINAL-GATE_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "one-gate-split",
+   "fault": "GATE_REQ-GATE_REQ_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "one-gate-split",
+   "fault": "GATE_REQ-GATE_REQ_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "NGATE-NARM bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "NGATE-NARM bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "GATE_FINAL-GATE_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "GATE_FINAL-GATE_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "PERMIT-PERMIT_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "PERMIT-PERMIT_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": false,
+   "a_test_sees_it_with_fuller_readbacks": false,
+   "a_test_sees_it_at_the_gate": false
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "GREQ_A-GREQ_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "GREQ_A-GREQ_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "GATE_REQ-GATE_REQ_B bridged (low wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  },
+  {
+   "circuit": "round3-split",
+   "fault": "GATE_REQ-GATE_REQ_B bridged (high wins)",
+   "hazards_alone": "",
+   "shows_in_ordinary_use": false,
+   "a_test_sees_it_with_planned_readbacks": true,
+   "a_test_sees_it_with_fuller_readbacks": true,
+   "a_test_sees_it_at_the_gate": true
+  }
+ ]
+}

@@ -64,6 +64,8 @@
     "OUT stuck high": "abcde",
     "GREQ_A-ARM bridged (high wins)": "ad",
     "SYNC_OK-HB_OK bridged (high wins)": "d",
+    "DWELL_WIN-NFAULT bridged (high wins)": "ce",
+    "FAULT_F-NDWELL bridged (low wins)": "e",
     "IN1-IN2 bridged (low wins)": "be",
     "T_max timer never runs out": "ce",
     "RESET edge on its own (BTN chatters)": "e"
@@ -140,8 +142,6 @@
     "pin U27.3 reads high",
     "GREQ_A-ARM bridged (low wins)",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1-IN2 bridged (high wins)"
    ],
    "hidden_and_no_test_can_see_it_with_planned_readbacks": [
@@ -156,9 +156,7 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "hidden_and_no_test_can_see_it_with_fuller_readbacks": [
     "pin U52.2 reads high",
@@ -171,9 +169,7 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "hidden_and_no_test_can_see_it_even_at_the_gate": [
     "pin U52.2 reads high",
@@ -186,27 +182,24 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "pairs": {
-    "tried": 2556,
-    "dangerous": 11,
+    "tried": 2415,
+    "dangerous": 9,
     "by_hazard": {
-     "a": 5,
+     "a": 3,
      "b": 0,
      "c": 0,
      "d": 6,
      "e": 0
     },
     "gate_on_with_no_request": {
-     "all": 5,
-     "both_hidden_in_ordinary_use": 2,
-     "both_blind_with_planned_readbacks": 2,
-     "both_blind_with_fuller_readbacks": 2,
+     "all": 3,
+     "both_hidden_in_ordinary_use": 1,
+     "both_blind_with_planned_readbacks": 1,
+     "both_blind_with_fuller_readbacks": 1,
      "list_both_blind_with_planned_readbacks": [
-      "pin U57.1 reads high + DWELL_WIN-NFAULT bridged (high wins)",
       "pin U57.1 reads high + pin U57.3 reads high"
      ]
     },
@@ -259,18 +252,6 @@
       "both_blind_planned": false,
       "both_blind_fuller": false
      },
-     "pin U57.1 reads high + DWELL_WIN-NFAULT bridged (high wins)": {
-      "haz": "a",
-      "both_hidden_in_ordinary_use": true,
-      "both_blind_planned": true,
-      "both_blind_fuller": true
-     },
-     "GATE_DRV-NDWELL bridged (high wins) + FAULT_F-NDWELL bridged (low wins)": {
-      "haz": "a",
-      "both_hidden_in_ordinary_use": false,
-      "both_blind_planned": false,
-      "both_blind_fuller": false
-     },
      "GATE_DRV-NDWELL bridged (high wins) + FAULT_F-NDWELL bridged (high wins)": {
       "haz": "a",
       "both_hidden_in_ordinary_use": false,
@@ -313,6 +294,8 @@
     "OUT stuck high": "abcde",
     "GREQ_A-ARM bridged (high wins)": "d",
     "SYNC_OK-HB_OK bridged (high wins)": "d",
+    "DWELL_WIN-NFAULT bridged (high wins)": "ce",
+    "FAULT_F-NDWELL bridged (low wins)": "e",
     "IN1-IN2 bridged (low wins)": "be",
     "T_max timer never runs out": "ce",
     "RESET edge on its own (BTN chatters)": "e"
@@ -404,8 +387,6 @@
     "pin U27.3 reads high",
     "GREQ_A-ARM bridged (low wins)",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1-IN2 bridged (high wins)"
    ],
    "hidden_and_no_test_can_see_it_with_planned_readbacks": [
@@ -426,9 +407,7 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "hidden_and_no_test_can_see_it_with_fuller_readbacks": [
     "pin U52.2 reads high",
@@ -443,9 +422,7 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "hidden_and_no_test_can_see_it_even_at_the_gate": [
     "pin U52.2 reads high",
@@ -460,12 +437,10 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "pairs": {
-    "tried": 3741,
+    "tried": 3570,
     "dangerous": 81,
     "by_hazard": {
      "a": 48,
@@ -1012,6 +987,8 @@
     "OUT stuck high": "abcde",
     "GREQ_A-ARM bridged (high wins)": "d",
     "SYNC_OK-HB_OK bridged (high wins)": "d",
+    "DWELL_WIN-NFAULT bridged (high wins)": "ce",
+    "FAULT_F-NDWELL bridged (low wins)": "e",
     "IN1-IN2 bridged (low wins)": "be",
     "T_max timer never runs out": "ce",
     "RESET edge on its own (BTN chatters)": "e"
@@ -1142,8 +1119,6 @@
     "pin U27.3 reads high",
     "GREQ_A-ARM bridged (low wins)",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (low wins)",
@@ -1181,8 +1156,6 @@
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (low wins)",
     "IN1_B-IN2_B bridged (high wins)"
@@ -1202,8 +1175,6 @@
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (high wins)"
    ],
@@ -1222,13 +1193,11 @@
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (high wins)"
    ],
    "pairs": {
-    "tried": 8385,
+    "tried": 8128,
     "dangerous": 319,
     "by_hazard": {
      "a": 48,
@@ -3211,6 +3180,8 @@
     "OUT stuck high": "abcde",
     "GREQ_A-ARM bridged (high wins)": "d",
     "SYNC_OK-HB_OK bridged (high wins)": "d",
+    "DWELL_WIN-NFAULT bridged (high wins)": "ce",
+    "FAULT_F-NDWELL bridged (low wins)": "e",
     "IN1-IN2 bridged (low wins)": "be",
     "T_max timer never runs out": "ce",
     "RESET edge on its own (BTN chatters)": "e"
@@ -3305,8 +3276,6 @@
     "pin U27.3 reads high",
     "GREQ_A-ARM bridged (low wins)",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1-IN2 bridged (high wins)"
    ],
    "hidden_and_no_test_can_see_it_with_planned_readbacks": [
@@ -3328,9 +3297,7 @@
     "ARM_L stuck high",
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "hidden_and_no_test_can_see_it_with_fuller_readbacks": [
     "pin U52.2 reads high",
@@ -3338,9 +3305,7 @@
     "pin U56.3 reads high",
     "pin U57.1 reads high",
     "pin U57.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "hidden_and_no_test_can_see_it_even_at_the_gate": [
     "pin U52.2 reads high",
@@ -3348,12 +3313,10 @@
     "pin U56.3 reads high",
     "pin U57.1 reads high",
     "pin U57.3 reads high",
-    "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)"
+    "SYNC_OK-HB_OK bridged (low wins)"
    ],
    "pairs": {
-    "tried": 4005,
+    "tried": 3828,
     "dangerous": 99,
     "by_hazard": {
      "a": 63,
@@ -4009,6 +3972,8 @@
     "OUT stuck high": "abcde",
     "GREQ_A-ARM bridged (high wins)": "d",
     "SYNC_OK-HB_OK bridged (high wins)": "d",
+    "DWELL_WIN-NFAULT bridged (high wins)": "ce",
+    "FAULT_F-NDWELL bridged (low wins)": "e",
     "IN1-IN2 bridged (low wins)": "be",
     "T_max timer never runs out": "ce",
     "RESET edge on its own (BTN chatters)": "e"
@@ -4142,8 +4107,6 @@
     "pin U27.3 reads high",
     "GREQ_A-ARM bridged (low wins)",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (low wins)",
@@ -4182,8 +4145,6 @@
     "pin Q2.1 reads low",
     "pin U27.3 reads high",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (low wins)",
     "IN1_B-IN2_B bridged (high wins)"
@@ -4196,8 +4157,6 @@
     "pin U57.1 reads high",
     "pin U57.3 reads high",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (high wins)"
    ],
@@ -4209,13 +4168,11 @@
     "pin U57.1 reads high",
     "pin U57.3 reads high",
     "SYNC_OK-HB_OK bridged (low wins)",
-    "DWELL_WIN-NFAULT bridged (high wins)",
-    "FAULT_F-NDWELL bridged (low wins)",
     "IN1_A-IN2_A bridged (high wins)",
     "IN1_B-IN2_B bridged (high wins)"
    ],
    "pairs": {
-    "tried": 8778,
+    "tried": 8515,
     "dangerous": 337,
     "by_hazard": {
      "a": 63,

@@ -1,29 +1,403 @@
-# Round 3 laser-gate circuit: review (trying to prove it unsafe)
+# Gate review: the round 3 laser-gate circuit, read as if to prove it unsafe
 
-Asked for on [PR 653](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/653). Work in progress: this file
-is rewritten as the review goes on. Nothing in `round2/`, `round3/` or the ordered board's files is changed; fixes are
-proposed here only.
+Asked for on [PR 653](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/653) (2026-12-25). Scope:
+[`round3/circuit_a1.py`](../../round3/circuit_a1.py) on top of [`kicad/design.py`](../../../kicad/design.py). Nothing
+outside this folder was edited, nothing was ordered, and no vendor was contacted. Round 3 is a circuit only: it has no
+layout yet.
 
-"Simulated" below means ngspice with behavioral models (the repo's `faults_models.py`, or the models in the script
-named). Nothing here is measured on a board.
+## Short answer
 
-## Early findings (2026-12-25, first two hours)
+- **No new single fault turns the gate on with no request.** The two that remain are GATE_REQ itself held high and
+  U27's own output stuck high.
+- **Round 3 as drawn should not be laid out yet.** Six things need fixing first (table below). All six fixes are
+  small. Four are simulated, one is checked in the logic model and in SPICE, and one is calculated.
+- **Round 3 is not worth it as drawn.** One added gate (U59 into U21) gives the same protection against "gate on with
+  no request". The other three ICs cover three more parts of the permit path and leave the rest single. And neither
+  version can be tested one channel at a time, so a channel that is stuck on stays hidden for good.
+- **Two of the findings are also true of rev A, the ordered board, and of round 2:** Q2's threshold at power-up
+  (finding 6) and the 100 kΩ pull-downs on GATE_REQ and WD_HB against erratum RP2350-E9 (finding 5). Both fixes are
+  value changes on the same footprints.
+- **The fault simulation itself can hide a hazard (finding 7).** Its latch model can lose its state for a numerical
+  reason, which makes a fault look fail-safe. This applies to the ordered board's fault table as well as round 3's.
 
-| # | Where | What goes wrong | How sure | Smallest fix |
-|---|---|---|---|---|
-| 1 | D12, C76 on NARM (`circuit_a1.py` lines 29-33) | After a pause longer than about 5 ms, C76 (100 nF at 5 V) has to be emptied through D12 into U21's open-collector output before NARM can fall. Channel B, and so the gate, turns on late: 11 µs with a 25 mA output, 17-32 µs at the 13 mA the 6N137 guarantees. A 10 µs pulse after a long pause is lost. Rev A has no such delay (0.1 µs) | Simulated (`clamp.py`, `out/clamp.json`); the 6N137's real sink current is the unknown | Put a 2N7002 in D12's place: gate on ARM_L, drain on CLAMP_G, source on GND_L. Delay back to 0.1 µs, U21 at 9-12 mA (simulated) |
-| 2 | C76 to GND_L | At power-up of the laser side the clamp is open for 2-7 ms while the DAC is already powered (rev A closes it at once). AOUT stays at 0 V only because the DAC starts at zero scale | Simulated | Return C76 to +5V_L instead of GND_L: the clamp is closed from the first instant (simulated) |
-| 3 | R51, R52 with R73, R74 | With R51 open, IN1 is held only by 1.1 MΩ twice. The Pico pad behind R73 (100 kΩ) has its pull-down on in reset and until firmware turns it off; that pull-down, or a pad stuck low, makes **both** channels read "O2 OK" with the analyzer in alarm: the gate stayed on for the whole O2 loss | Simulated (`r51.py`, `out/r51.json`) | A second 10 kΩ pull-up on IN1 and on IN2 (2 parts). With it an open R51 or R52 has no effect in any pad state (simulated) |
-| 4 | U27 pins 4-5 bridged | Not "gate on with no request": with channel B off the output is 0 V. With channel B on, U27 oscillates at 20-35 MHz and GATE_OUT sits near 4.6 V whatever channel A says, so channel A is lost. U20's output pin sees 11.6 V | Simulated (`u27_bridge.py`) and by hand (period = 2 × 13 ns delay) | None on the board; a start-of-day test that asks for the gate with channel A held off would show it |
+## How to read "how I know"
 
-More to come: data sheets, common-cause faults, double faults, supply faults, and the answer to "is round 3 worth it".
+| Word | Meaning |
+|---|---|
+| simulated | ngspice, with the script named. A model result, not a measurement. |
+| model | The logic-level model in `cutsets.py`: every stuck net, stuck pin and likely bridge, alone and in pairs, against every input sequence. |
+| calculated | Arithmetic from data sheet values. |
+| data sheet | Read from the maker's PDF. Two helper sessions read them all; I re-read the numbers this review leans on (list at the end). |
+| suspected | Reasoned, not checked. |
+
+Nothing here was measured on a board.
+
+## Fix before round 3 is laid out
+
+| # | Finding | Smallest fix | How I know |
+|---|---|---|---|
+| 1 | An open R51 (or R52) blinds both channels to O2 (or the valve) while the Pico pad pulls low | A second 10 kΩ pull-up on IN1 and on IN2 | simulated, and by hand |
+| 2 | Neither channel can be tested alone, so a stuck-on channel is never found | A request pin of its own for channel B, and a read-back of the real gate | model, checked in SPICE |
+| 3 | The clamp network delays or swallows the first gate pulse after a pause over about 5 ms | A FET in D12's place, driven from ARM_L | simulated, and by hand |
+| 4 | The 0-10 V clamp is open for the first 2-7 ms of every power-up | C76 returned to +5V_L | simulated |
+| 5 | The Pico cannot read IN1-IN4 through 100 kΩ as its pads are set after reset; R8 and R9 are too weak for RP2350-E9 | Firmware turns the pulls off; R8 and R9 become 4.7 kΩ | calculated from the data sheet |
+| 6 | At power-up, or if +5V_L drops out alone, the gate's off state depends on Q2's threshold | A FET with a threshold of 1.5 V or less in Q2's place | simulated, and by hand |
+| 7 | The fault simulation can drop a latch for a numerical reason, so a dangerous fault can be scored fail-safe | Check every state change against the part's pins, and repeat a failing run with finer steps | simulated |
+
+[`fixes_a1.py`](fixes_a1.py) holds these as edits to round 3's part list, and [`check_fixes.py`](check_fixes.py) runs
+round 3's own fault deck on the result: no hazard with no fault, and an open R51, R52 or either new pull-up has no
+effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.json)).
+
+### 1. An open R51 or R52 blinds both channels
+
+- **Where:** R51 and R52 (10 kΩ pull-ups on IN1 and IN2), with R73 and R74 (100 kΩ to the Pico) and R81-R84 (1 MΩ).
+- **What goes wrong:** with R51 open, only the two 1 MΩ pull-ups hold IN1 up. The Pico pad's pull-down wins through
+  R73. It is on after reset (36-113 kΩ, data sheet), and the SDK's `gpio_init()` leaves it on. U50 and U60 then both
+  see about 1.0 V and read "O2 OK" for as long as O2 is lost. Nothing shows the fault beforehand.
+- **How I know:** simulated ([`r51.py`](r51.py), [`out/r51.json`](out/r51.json)). With the pad pulling down or driven
+  low, the gate stays on for the whole O2 loss on both channels. By hand: 0.76 V on IN1 and 0.99 V at the gate inputs.
+  With the pad pull off, the same fault only delays the trip by a few ms.
+- **Smallest fix:** a second 10 kΩ pull-up on IN1 and on IN2. Simulated: an open R51 or R52 then has no effect in any
+  pad state. The optocouplers still pull 5 kΩ low: 0.66 mA against about 4.5 mA in their LEDs (calculated; EL357N(A)
+  transfer ratio 80 % minimum, data sheet).
+- **Also tried:** having the Pico read P1_OK and P1_OK_B in place of IN1 and IN2. That removes the static fault but
+  leaves the line on 1 MΩ, so I would not rely on it alone.
+
+### 2. Neither channel can be tested alone
+
+- **Where:** GATE_REQ feeds both channels through R70 and R71. ARM, the permits and RESET are shared too.
+- **What goes wrong:** no input can switch one channel on and the other off. A channel that is stuck on changes
+  nothing that can be seen, in use or in any test.
+
+  | Circuit | Read-backs | Single faults that change nothing in normal use | of those, no test can show | Two-fault combinations that turn the gate on with no request | of those, no test can show either fault |
+  |---|---|---:|---:|---:|---:|
+  | Rev A (round 2) | planned | 15 | 12 | 3 | 1 |
+  | One added gate | planned | 26 | 18 | 48 | 16 |
+  | Round 3 as drawn | planned | 53 | 33 | 48 | 16 |
+  | Round 3 as drawn | fuller | 53 | 16 | 48 | 10 |
+  | One added gate, own request pin | fuller | 28 | 6 | 63 | 0 |
+  | Round 3, own request pin | fuller | 55 | 9 | 63 | 0 |
+
+  "Planned" read-backs are PERMIT, P2_OK, ARM, IN1, IN2 and GATE_FINAL. "Fuller" adds PERMIT_B, GATE_B, P1_OK,
+  P1_OK_B and the real gate. Read-backs alone are not enough (fourth row): the request pins have to be separate.
+  With separate pins there are more gate-on pairs (63) because GATE_REQ stuck high no longer does it alone. The 6
+  and 9 faults that stay invisible in the last two rows are redundant inputs, which matter only after a second
+  fault: U52's two trigger pins, the latches' D pins (the same net as their clear pins), U57's pins 1 and 3, and
+  bridges between two inputs of one gate. The counts depend on how faults are listed (a net stuck high and each pin
+  on it are counted separately), so compare rows, not absolute numbers. The lists are in
+  [`out/cutsets.json`](out/cutsets.json).
+- **A related trap for the layout:** a solder bridge between the same net of the two channels (NGATE to NARM,
+  GATE_FINAL to GATE_B, PERMIT to PERMIT_B and so on) merges the channels at that point. In round 3 as drawn, all 14
+  such bridges tried are invisible to every test ([`bridges.py`](bridges.py)). Keep the two channels' parts and
+  tracks apart on the board.
+- **How I know:** model ([`cutsets.py`](cutsets.py)), checked against SPICE two ways in [`pairs.py`](pairs.py):
+  - its verdicts on 27 single faults match round 3's own [`faults.jsonl`](../../round3/faults.jsonl), 27 of 27;
+  - seven two-fault combinations run through round 3's deck all came out as the model said. U57 pins 4-5 with U59
+    pins 4-5 bridged, or U20 pins 5-6 with U21 pins 5-6, leaves the gate on with no request, no permits, no frames
+    and no RESET. In rev A the worst single bridge still needed ARM.
+- **Smallest fix:** a request pin of its own for channel B (a second Pico pin to GREQ_B in place of R71, not next to
+  pin 11), and a read-back of both channel outputs and of the real gate. GATE_OUT needs an optocoupler back to the
+  logic side; D9, the red "GATE OUT" LED, does the same job for a person. A start-of-day test then asks for A alone,
+  B alone and both, and the gate must come on only for both. Every GPIO is in use, so one signal has to give up its
+  pin. `fixes_a1.py` leaves this off until a pin is named.
+
+### 3. The clamp network delays the first pulse
+
+- **Where:** R72 (100 kΩ), C76 (100 nF) and D12 on NARM, which now carries channel B's gate.
+- **What goes wrong:** C76 charges to 5 V in a pause. U21 then has to drain it through D12 before NARM can fall, and a
+  6N137 output is a limited current sink.
+
+  | After a 100 ms pause | U21 sinks 50 mA (typical, data sheet Fig. 3) | 25 mA | 13 mA (the guaranteed figure) |
+  |---|---:|---:|---:|
+  | Gate turns on late by | 4.2-7.6 µs | 8.5-15.5 µs | 16.7-32.2 µs |
+  | A 10 µs pulse | cut to 2.6-6.0 µs | lost | lost |
+  | A 20 µs pulse | cut to 12.6-16.0 µs | cut to 8.7 µs | lost |
+
+  After pauses of 5 ms or less the delay is 0.1 µs. At 10 ms it is 4.3 µs and at 30 ms 11.2 µs (25 mA). This is a
+  function problem, not a safety one, and rev A did not have it. In ordinary scanning it costs the first few µs of the
+  first vector after each long pause.
+- **How I know:** simulated ([`clamp.py`](clamp.py), [`out/clamp.json`](out/clamp.json)). By hand: 0.5 µC at 20-45 mA
+  is 11-25 µs. The ranges come from Q1's and Q2's thresholds (1.0-2.5 V).
+- **Smallest fix:** a FET in D12's place (gate ARM_L, drain CLAMP_G, source GND_L). Simulated with a 2N7002: gate
+  delay 0.12-0.14 µs, AOUT at 90 % after 3.1-3.3 µs, and the hold after gate-off stays at 2.8-7.8 ms. It also removes
+  D12's leakage, which shortens the hold when warm: 4.7 ms at 1 µA, 3.3 ms at 20 µA, 1.4 ms at 100 µA (simulated;
+  the B5819W data sheet shows about 65 µA typical at 75 °C and 5 V).
+- **Tried and dropped:** R72 1 MΩ with C76 10 nF cuts the delay to 1.3-2.6 µs, but with 20 µA of diode leakage the
+  hold falls to 0.8 ms.
+
+### 4. The clamp is open at power-up
+
+- **Where:** C76 returns to GND_L, so Q1's gate starts at 0 V and rises with a 10 ms time constant.
+- **What goes wrong:** the clamp is open for 2.2-6.8 ms with the DAC already powered. Nothing follows from that while
+  the DAC8551 powers up at zero scale: AOUT stays at 0.0 V and the gate at 0.0 V (simulated). It matters only if the
+  DAC ever wakes at a non-zero code.
+- **Smallest fix:** return C76 to +5V_L. Simulated: open for 0.0 ms.
+- **After any stop** the 0-10 V output stays live for the hold time, 2.4-7.3 ms as drawn, where rev A clamped at once
+  when ARM dropped. The gate itself goes off at once.
+- **If the laser side loses its supply with the gate on** ([`stop.py`](stop.py), simulated, logic side still asking):
+  the gate stays on until +5V_L has fallen too far for the isolators, 3.3 ms with no hold-up at all and 10.4 ms when
+  the supply drains over 20 ms. AOUT follows 2.4-5.8 ms later. Neither overshoots or comes back. Cutting the board's
+  24 V is therefore not a fast way to stop the laser, which fits the E-stop being separate from this board.
+
+### 5. Pico pads against 100 kΩ
+
+- **Where:** R73-R76 (100 kΩ in series with the Pico's IN1-IN4 inputs), and R8, R9 (100 kΩ pull-downs on GATE_REQ and
+  WD_HB, on rev A too).
+- **What goes wrong:**
+  - With the pad's pull-down on, a high arrives at 0.8-1.7 V, which is not a valid level (calculated).
+  - Erratum RP2350-E9 (A2 chips): a pad with its input enabled and its voltage in the undefined region sources about
+    120 µA and sits near 2.2 V, and needs 8.2 kΩ or less to pull it low (data sheet, appendix D.5.1). Through 100 kΩ a
+    low then reads as high.
+  - The same erratum on GATE_REQ: if firmware ever leaves GP8 as an enabled input after driving it high, the pad can
+    stay near 2.2 V, above the 2.0 V that U13 and U59 take as high. Both channels then see a request. R8 at 100 kΩ
+    cannot pull it down. A reset is safe: the data sheet says the pull-down works normally then, because the input
+    buffer starts disabled.
+- **How I know:** calculated from the data sheet. Not tested, and I don't know which chip revision JLCPCB's Pico 2
+  stock carries. The best-practices review on this PR reached the same reading of E9 for R73-R76.
+- **Smallest fix:** firmware turns the pulls off on GP22 and GP26-28 and never leaves GP8 or GP9 as inputs; R8 and R9
+  become 4.7 kΩ. With finding 1 fixed, the pad state can no longer blind a channel either way.
+
+### 6. Q2's threshold at power-up and when +5V_L drops out
+
+- **Where:** Q2 (2N7002, threshold 1.0-2.5 V, data sheet) and U27. Until +5V_L is up, U27's IN- is low, which is its
+  "go" state, and nothing but Q2 holds IN+ low. U27 starts working at 3.7-4.65 V on +12V_L, when +5V_L is still at
+  2-3 V. The same is true of rev A.
+- **What goes wrong:** with typical parts, nothing: no gate in any of the 6,210 runs with a Q2 threshold of 2.0 V or
+  less. With Q2 at 2.5 V (above U27's input threshold, 2.2 V typical) and U27's two input thresholds 40-100 mV apart:
+  - during power-up the gate comes on with no request at about 4 V (4.3 V at most), for 3.5 µs up to as long as the
+    rail stalls near 4 V;
+  - if +5V_L collapses while +12V_L stays up (the 78L05 shuts down, or the rail is shorted) the gate comes on at the
+    full 12 V for 15 µs to 1.5 ms;
+  - R33 at 1 kΩ makes it more frequent than rev A's 10 kΩ: 145 of 4,140 runs against 58 of 4,140.
+- **How I know:** simulated ([`supply.py`](supply.py), [`out/supply.json`](out/supply.json)): 8,280 ramps, dips,
+  stalls and +5V_L dropouts over the data sheet ranges, mechanism checked by hand. U27 here is a threshold model built
+  from its data sheet, not TI's own model, and the data sheet does not say how far apart the two input thresholds can
+  be. Supply ramps down and dips from 12 V never turned the gate on.
+- **Smallest fix:** a FET with a guaranteed threshold of 1.5 V or less in Q2's place, for example BSS138 (0.8-1.5 V,
+  same pins and footprint; onsemi data sheet): 0 of 2,070 worst-case runs. A PNP stage in Q2's place gives the same
+  (0 of 2,070), and an open at Q2 or R32 then fails safe where today it leaves channel B stuck on. I have not
+  simulated the PNP stage's switching times.
+- **One thing the data sheets cannot answer:** what a 6N137 output does with its LED dark and its supply below 4.5 V.
+  If both outputs conduct there, the gate comes on at every power-up (simulated as a what-if: 1,080 of 1,200 runs).
+  A bench check on the ordered board settles this and finding 6 together: ramp the 5 V input slowly, both ways, with
+  a scope on GATE_OUT.
+
+### 7. The fault simulation can lose a latch's state
+
+This is about [`sim/spice/faults.py`](../../../sim/spice/faults.py) and its models, so it applies to the ordered
+board's fault table as well as to round 3's.
+
+- **Where:** the part models in [`faults_models.py`](../../../sim/spice/faults_models.py). The latch (`sm`), the
+  Schmitt inputs (`hm`), the one-shots (`am`, `bm`, `qm`) and the gate driver's hysteresis hold their state in a
+  comparison that reads its own output back through a 0.1 to 1 ns RC. ngspice takes steps of up to 200 ns. Across a
+  switching edge the solver can then land on the other state with nothing at the part's pins to cause it: the small
+  capacitor carries no memory over a step that long.
+- **What goes wrong:** a latch that clears this way turns the gate off, so the run is scored fail-safe.
+- **The case that showed it:** U53 pins 1-2 bridged (DWELL_WIN to NFAULT, pads 0.15 mm apart). Both fault tables list
+  it as "indeterminate, worst case fail-safe". The two outputs fight and the node sits at 1.25 V. In the
+  low-threshold rerun both latches cleared at the instant T_max ended, with PERMITS_OK still at 3.3 V, over one
+  131 ns step. With 1 ns steps around that instant, and no model changed, the latches hold and the gate stays on
+  past T_max until the request ends: hazards c and e. With typical or high thresholds the same bridge blocks the
+  permit, which is fail-safe.
+- **How I know:** simulated ([`numerics.py`](numerics.py)). It runs the study's decks unchanged and, at every
+  accepted time point, checks each state change against the part's own pins. A run with an unexplained change is
+  repeated with 1 ns steps forced around that instant until none is left. The no-fault deck passes the check. The
+  logic model flags the same bridge (question 2).
+- **Smallest fix:** keep the models and add this check to `faults.py`.
+
+## The seven questions
+
+### 1. Data sheets, and the 100 kΩ and 1 MΩ levels
+
+No pin map is wrong: U58-U61, and U27, U20, U21, Q1, Q2, D12 (cathode on NARM, as intended), the 78L05 and the EL357.
+
+| Limit | Data sheet | In round 3 | Consequence |
+|---|---|---|---|
+| Input edge rate, U50 and U60 (not Schmitt-trigger parts) | 10 ns/V at 3.3 V | 200-800 ns/V through 100 kΩ, slower on optocoupler edges | Output chatter on each change. It clears the latch, which is the safe direction: nuisance trips at worst. Rev A already breaks this at U50. |
+| High level from a 1 MΩ pull-up | input leakage up to ±5 µA (±1 µA on the 1G175) | 5 µA × 1 MΩ = 5 V | Not guaranteed at the data sheet limit. Typical leakage is far lower, so it works on the bench. Only matters with R77-R80 open. |
+| Low level through 100 kΩ against 1 MΩ | 0.8 V maximum | up to 0.94 V at 5 µA | Same: fine at typical leakage, not guaranteed. |
+| UMW SN74LVC1G02 candidate for U50 | high above 0.7 × V_CC (2.31 V), low below 0.3 × V_CC (0.99 V) | same network | Same pins as TI's (A and B names swapped, no effect on a NOR). Less margin on the high side. |
+| 74LVC1G175 power-up | no power-on reset | U56, U61 | Fine: both are held clear until P2_OK first goes high. |
+| 74LVC1G123 edge rate | 1 ms/V | WD_CLR: 0.5-0.7 ms/V | Inside the limit with little margin. |
+
+- **A value change that meets every limit (calculated, not simulated):** 22 kΩ and 220 kΩ in place of 100 kΩ and
+  1 MΩ, with finding 1's second pull-up. Low level 0.58 V at 5 µA, high level 2.2 V with a series resistor open, and
+  a stuck-low gate input still leaves the other channel at 2.7 V.
+- **Leaks, simulated ([`leaks.py`](leaks.py)):** the U50 and U60 inputs still read right with 100 kΩ of leakage to
+  ground on one input, or on the same input of both channels, at the deck's 1.5 V threshold (the level is then about
+  1.7 V, below the data sheet's 2.0 V). At 47 kΩ on both, both channels are blind.
+- **Spec correction:** `design/spec.md` gives the 6N137 "5 kV/µs minimum (data sheet)" of common-mode immunity. In
+  Everlight's table that row is the EL2601; the 6N137 row is blank. Both channels cross the barrier through the same
+  part in the same polarity, so a fast common-mode step is a common cause for both. The installed review covers that
+  case; I did not repeat it.
+
+### 2. What still defeats both channels at once
+
+Single faults that are dangerous alone: 26 in round 3, 42 in rev A (model). By what they do:
+
+| What is lost | Single faults left in round 3 | Shared part |
+|---|---|---|
+| Gate on with no request | GATE_REQ held high; U27's output stuck high | The one Pico pin; U27 |
+| O2, valve or host ignored | IN1 or IN2 stuck low (U41 or U42 shorted, the two bridged, or a leak of 4.7 kΩ or less); P2_OK stuck high | The optocouplers and R51, R52; U51 |
+| T_max lost | DWELL_WIN stuck high; the timer never ending; U53 pins 1-2 bridged (below) | U52, and JP2 on its timing node; U53 |
+| Frames or heartbeat ignored | SYNC_OK, HB_OK or ARM stuck high; U11's inputs; SYNC_OK bridged to HB_OK | U10, U11, U12 |
+| RESET not needed | Nine faults around U53 and U54 | U53 makes BTN, NDWELL and NFAULT for both channels |
+
+- **The Pico, pins 10-11 bridged (XY_STATUS onto GATE_REQ).** Simulated in `pairs.py`. Round 3's run holds the status
+  line high, where the bridge looks harmless. With it toggling, as with a head connected, and the Pico pad at its data
+  sheet limit, the gate follows the status line with no request, and T_max never trips because the request is chopped.
+  At the proposed 12 mA setting and the pad's limit the level sits at about 1.5 V, which is still not a valid low.
+  With a typical pad the Pico wins and the bridge is hidden. A separate, non-adjacent request pin per channel covers
+  this and pins 11-12: one bridge then reaches one channel only.
+- **T_max only limits a steady request.** The timer restarts on every rising edge, so a request that is chopped by a
+  fault is never limited (seen in the pins 10-11 run).
+- **The RESET button.** One push-pull edge clocks both latches. A static leak on the RESET input did nothing unsafe
+  down to 10 kΩ (simulated); below that the gate is lost. A RESET edge that arrives on its own (a chattering panel
+  wire on J9) re-arms both channels after a permit has dropped and come back (model). J9's wiring reaches U53 pin 3
+  with no series resistor, and U53 also makes NDWELL and NFAULT. Suspected, not simulated: 1 kΩ in series at J9 and a
+  longer debounce would harden it.
+- **Supply and ground.** Finding 6. On the 3.3 V side I found nothing that turns the gate on, by reasoning only: both
+  isolator LEDs need a logic high, the latches are held clear until the host timer first runs, and the RESET
+  network's edge at power-up comes while they are held clear. A partial brownout that corrupts a latch cannot be
+  ruled out from the data sheets.
+- **Same package, same weakness.** U55-U59 and U61 are SOT-23-6 parts with the output 0.35 mm from the supply pin. The
+  bridge that defeats channel A (U57 pins 4-5) has a twin on channel B (U59 pins 4-5).
+- **Bridges in the model.** The model has no drive strengths, so it tries each bridge as "low wins" and as "high
+  wins". That is right for two outputs of equal strength fighting (U53 pins 1-2, U11 pins 1-2). Where one side is fed
+  through a resistor the stronger side wins both ways, and the model is then stricter than SPICE: it calls U53 pins
+  6-7 and U13 pins 1-2 dangerous where round 3's SPICE run shows them fail-safe. An earlier version of the model
+  started each time step from scratch and so missed bridges that close a loop; fixed, with both starting states now
+  tried. Two verdicts changed (U53 pins 1-2 and 6-7) and no other.
+
+### 3. U27 pins 4 and 5 bridged: settled
+
+Simulated ([`u27_bridge.py`](u27_bridge.py), [`out/u27_bridge.json`](out/u27_bridge.json)).
+
+- It does not turn the gate on with no request. With channel B off the output is 0 V whatever channel A does.
+- With channel B on, U27 oscillates at about 35 MHz (21 MHz at its slowest delay), the gate terminal averages 4.6 V in
+  place of 11.6 V, and channel A no longer matters. By hand: one period is twice the 13 ns delay plus edges, about
+  36 MHz. Whether the laser takes 4.6 V as "on" is not in its documents, so assume it does.
+- U20's output pin sees 11.7 V against a 7 V maximum.
+- The fault shows: the gate level is wrong and D9 is dim. U27 will run hot and +12V_L will sag; my supply current
+  figure depends on an assumed overlap in the output stage, so I give no number.
+- The original run did not finish because of the MHz oscillation over a 2.5 ms run.
+- Pins 4 and 5 of a SOT-23-5 are 1.3 mm apart, so this bridge is unlikely.
+
+### 4. An open R51 or R52
+
+Finding 1: a second 10 kΩ pull-up on each line.
+
+### 5. The clamp delay
+
+Findings 3 and 4. Short pulses, long pauses, power-up and loss of supply are all simulated.
+
+### 6. Faults not covered before
+
+| Case | Result | Where |
+|---|---|---|
+| Two faults at once | 8,128 pairs tried for round 3; 319 dangerous (48 gate on with no request), against 9 for rev A (3 gate on with no request), because every hidden fault in one channel pairs with every fault in the other. Seven confirmed in SPICE. | `cutsets.py`, `pairs.py` |
+| Laser-side power-up, power-down, brownout, +5V_L lost | Finding 6 | `supply.py` |
+| Laser-side supply lost with the gate on | Clean turn-off, no overshoot | `stop.py` |
+| 3.3 V side | Nothing found, by reasoning only | question 2 |
+| Leaky or damaged inputs | Below | `leaks.py` |
+
+The timers fail long, which is the unsafe way, and both channels share them. A leak to ground at the timing node
+(flux, moisture, a damaged pin; pins 6 and 7 of each 74LVC1G123 are 0.15 mm apart) stops the timer from ending:
+
+| Timer | Stops ending at | Its resistor |
+|---|---|---|
+| Host heartbeat (U51) | 1 MΩ or less | R60, 249 kΩ |
+| T_max (U52, node on jumper JP2) | 220 kΩ or less | R61, 100 kΩ |
+| Firmware watchdog (U12) | 100 kΩ or less | R38, 49.9 kΩ |
+| Frame watchdog (U10) | 47-100 kΩ or less | R10, 30.1 kΩ |
+
+This is true of rev A too. What I would do: have the start-of-day test measure T_max and the host timeout through the
+read-backs that already exist (PERMIT and P2_OK), and keep JP2's node away from fingers.
+
+### 7. Is round 3 worth it over round 2 plus a start-of-day test?
+
+**Not as drawn.**
+
+- **The part of round 3 that stops "gate on with no request" is one gate.** U59 taking PERMIT from U56 and driving
+  U21 leaves the same single faults for that hazard as all of round 3 (model). In SPICE, on round 3's own deck
+  ([`one_gate.py`](one_gate.py)):
+
+  | Fault | Round 3 | One added gate |
+  |---|---|---|
+  | U57 pins 4-5, U59 pins 4-5, U20 pins 5-6 or U21 pins 5-6, each alone | hidden | hidden |
+  | U57 pins 4-5 with U59 pins 4-5 | gate on with nothing asked | the same |
+  | U50, U55 or U56 output bridged to +3V3 | hidden | permits ignored |
+  | U41 shorted; host timer or T_max timer never ending | dangerous | dangerous |
+
+- **What U58, U60, U61 and R77-R84 buy:** three more parts of the permit path (U50, U55, U56) stop being single
+  points. In the model that is 8 "permit ignored" faults off the single-fault list (12 down to 4). The 4 left are the
+  likelier ones (the optocoupler outputs and the host timer), and T_max, the watchdogs and the RESET path are still
+  single. Those parts also bring the 1 MΩ nodes, finding 1, and most of the new hidden faults (53 against 26).
+- **What round 2 plus a test already does:** rev A's gate-on faults show the first time the board is powered. The gate
+  comes on with ARM and no request, so a bring-up test with the laser disconnected finds every solder fault of that
+  kind, and a start-of-day test finds one that develops later, at the next test. What it cannot do is stop the gate
+  in the hours between a part failing and that test.
+- **What a second channel adds, and what it needs:** it covers those hours, but only if each channel can be tested.
+  Without a request pin per channel and a gate read-back, the first hidden fault turns two channels back into one and
+  nobody knows.
+
+**My recommendation:** for a reorder now, round 2 with Q2's part and R8, R9's values changed (findings 6 and 5:
+same footprints), and a start-of-day test. If a second channel is wanted, build the one-gate version with its own
+request pin and a gate read-back, and fixes 3, 4 and 6. Add round 3's extra permit gates only together with fix 1,
+and knowing that they cover U50, U55 and U56 and nothing else.
+
+## Checked and found fine
+
+- Round 3's own simulation reproduces here: no violation with no fault.
+- Pin maps of every new part and of the laser-side parts, against the makers' data sheets.
+- With channel B off the gate is off in every case simulated, including U27 pins 4-5 bridged.
+- An unbridged U27 gives the right output for all four channel combinations.
+- Power-up with no request and typical parts: gate 0.0 V. Supply ramps down and dips: gate never on.
+- Gate delay after pauses of 5 ms or less: 0.1 µs.
+- GATE_DRV stuck high (U13 pins 4-5) is now caught by the T_max fault path and fails safe (SPICE), where in rev A it
+  turned the gate on.
+- A request held high by a leak is caught by T_max the same way (`leaks.py`).
+- Loss of the laser-side supply with the gate on: clean turn-off.
+- The fixes themselves: round 3's deck on the fixed part list shows no hazard and no new one.
+
+## What this review did not do
+
+- No bench measurement. Every number is a simulation, a model or arithmetic.
+- No review of round 2's layout or of the ordered board's files.
+- The Edison answers in `../../edison/` were not read.
+- The 3.3 V side under brownout is reasoned, not simulated: the deck's logic models have fixed thresholds.
+- The PNP stage and the 22 kΩ / 220 kΩ values are not simulated in the gate deck.
+- Stock for the BSS138 or any other part was not checked.
+
+## Data sheet numbers I re-read myself
+
+| Part | What | Value |
+|---|---|---|
+| RP2350 (data sheet, appendix D.5.1) | E9: leakage, level, pull needed, reset behavior | about 120 µA, about 2.2 V, 8.2 kΩ or less, unaffected after reset |
+| SN74LVC1G02 (TI) | V_IH, V_IL at 3-3.6 V; edge rate; input leakage | 2.0 V, 0.8 V; 10 ns/V; ±5 µA |
+| SN74LVC1G175 (TI) | input leakage | ±1 µA |
+| 74LVC1G123 (Nexperia) | edge rate; power-on reset | 1 ms/V; "power-on-reset on outputs" |
+| 6N137 (Everlight) | maximum V_O, V_CC, I_O; V_OL; sink current; common-mode rows | 7 V, 7 V, 50 mA; 0.6 V at 13 mA; 48-50 mA typical at 25 °C (Fig. 3); 6N137 row blank |
+| UCC27517 (TI) | start threshold; input thresholds; IN- pulled to VDD | 3.70 / 4.20 / 4.65 V; 2.2 V typical, 2.4 V maximum high, 1.0 V minimum, 1.2 V typical low; yes |
+| BSS138 (onsemi) | threshold; pins | 0.8 / 1.3 / 1.5 V at 1 mA; 1 gate, 2 source, 3 drain |
 
 ## Files
 
-| File | What it does |
-|---|---|
-| `spice.py` | runs an ngspice deck and reads the result |
-| `scratch.py` | lays round 3's simulation out in a scratch folder as `study-rev-a1/README.md` describes, and imports it |
-| `clamp.py` → `out/clamp.json` | the 0-10 V clamp delay: pauses, short pulses, corners, power-up, fix candidates |
-| `u27_bridge.py` → `out/u27_bridge.json` | U27 pins 4 and 5 bridged |
-| `r51.py` → `out/r51.json` | open R51 or R52 with the Pico's pad pulled down, up, low or not at all, and fix candidates |
+| File | What it does | Output |
+|---|---|---|
+| [`cutsets.py`](cutsets.py) | Logic model: every single fault and pair, five circuit variants (8 min) | [`out/cutsets.json`](out/cutsets.json) |
+| [`bridges.py`](bridges.py) | Bridges between the two channels, in the model | [`out/cross_channel_bridges.json`](out/cross_channel_bridges.json) |
+| [`pairs.py`](pairs.py) | Model against round 3's SPICE results; seven pairs; Pico pins 10-11 | [`out/pairs.json`](out/pairs.json) |
+| [`one_gate.py`](one_gate.py) | Round 3 and the one-gate circuit side by side in SPICE | [`out/one_gate.json`](out/one_gate.json) |
+| [`r51.py`](r51.py) | Open R51 or R52 against the Pico pad's state, and the fixes (15 min) | [`out/r51.json`](out/r51.json) |
+| [`leaks.py`](leaks.py) | Leaky inputs and timing nodes | [`out/leaks.json`](out/leaks.json) |
+| [`clamp.py`](clamp.py) | Clamp delay: pauses, short pulses, power-up, fixes | [`out/clamp.json`](out/clamp.json) |
+| [`stop.py`](stop.py) | Laser-side supply lost with the gate on | [`out/stop.json`](out/stop.json) |
+| [`supply.py`](supply.py) | Laser-side ramps, dips, stalls and +5V_L dropouts (8 min) | [`out/supply.json`](out/supply.json) |
+| [`u27_bridge.py`](u27_bridge.py) | U27 pins 4-5 bridged | [`out/u27_bridge.json`](out/u27_bridge.json) |
+| [`fixes_a1.py`](fixes_a1.py), [`check_fixes.py`](check_fixes.py) | The fixes as part-list edits, and round 3's deck run on them (7 min) | [`out/check_fixes.json`](out/check_fixes.json) |
+| [`numerics.py`](numerics.py) | Round 3's fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins | [`out/numerics.json`](out/numerics.json) |
+| [`spice.py`](spice.py), [`scratch.py`](scratch.py) | ngspice helper; builds the scratch copy that round 3's scripts need | |
+
+To rerun: ngspice 45 and numpy, then `python3 <script>` in this folder. The scripts that use round 3's deck copy
+`kicad/`, `sim/` and `round3/` into a scratch folder under the system's temporary directory.

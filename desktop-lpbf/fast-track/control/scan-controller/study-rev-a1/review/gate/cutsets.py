@@ -4,6 +4,9 @@ A second method, independent of the ngspice fault study (faults_a1.py). The chai
 kicad/design.py and round3/circuit_a1.py; the timers are abstracted (a watchdog output is "alive" or not, the T_max
 window expires in a step marked `held`). A fault is a net stuck at 0 or 1, one input pin stuck at 0 or 1 (an open pin
 can read either way), two neighboring pins bridged (wired-AND and wired-OR both tried), or a timer that never runs out.
+A bridge is tried both ways because the model has no drive strengths: SPICE with real output resistances can be
+kinder (round 3's study rates U13 pins 1-2 fail-safe, where "high wins" here defeats the watchdogs). A bridge that
+closes a feedback loop keeps the state it had in the step before, and both starting states are tried.
 
 For each fault set the model explores every reachable state under all 256 input vectors (bit-parallel) next to the
 fault-free machine, and reports
@@ -98,14 +101,22 @@ class Machine:
             else: self.special.add(f[1])
         self.has_b = "PERMIT_B" in self.nets
 
+    def keys(self):
+        """Names of the state bits: the latches, the T_max window, the previous clocks, and for each bridge what its
+        two outputs were driving in the step before (a bridge that closes a feedback loop keeps its previous state)."""
+        return ["LA", "LB", "win", "trig", "cLA", "cLB"] + [f"br{k}{x}" for k in range(len(self.bridge)) for x in "ab"]
+
     def step(self, state):
-        """state = (latch A, latch B, window open, previous trigger, previous clock A, previous clock B)."""
-        la, lb, win, ptrig, pca, pcb = [ALL if x else 0 for x in state]
+        """state = (latch A, latch B, window open, previous trigger, previous clock A, previous clock B, and two bits
+        per bridge)."""
+        la, lb, win, ptrig, pca, pcb = [ALL if x else 0 for x in state[:6]]
         held = EV["held"]
         v, raw, new = {}, {}, {}
-        partner = {}
-        for a_, b_, mode in self.bridge:
+        partner, seed = {}, {}
+        for k, (a_, b_, mode) in enumerate(self.bridge):
             partner[a_] = (b_, mode); partner[b_] = (a_, mode)
+            seed[a_] = ALL if state[6 + 2 * k] else 0
+            seed[b_] = ALL if state[7 + 2 * k] else 0
         for _ in range(10):
             before = dict(v)
             for g in self.G:
@@ -141,12 +152,15 @@ class Machine:
                         new[g[3]] = x; new["c" + g[3]] = clk
                 if net in self.stuck: x = ALL if self.stuck[net] else 0
                 raw[net] = x
-                if net in partner and partner[net][0] in raw:
+                if net in partner:
                     o, mode = partner[net]
-                    x = (x & raw[o]) if mode == "and" else (x | raw[o])
+                    ro = raw[o] if o in raw else seed[o]      # not worked out yet in this step: what it drove before
+                    x = (x & ro) if mode == "and" else (x | ro)
                     v[o] = x
                 v[net] = x
             if v == before: break
+        for k, (a_, b_, mode) in enumerate(self.bridge):
+            new[f"br{k}a"], new[f"br{k}b"] = raw[a_], raw[b_]
         return v, new
 
 
@@ -165,7 +179,10 @@ def explore(variant, faults, reads=READ_PLANNED, mode="hazard"):
     allowed = {"hazard": same, "ordinary": same & (((ALL ^ EV["greq"]) & (ALL ^ EV["held"])) | fine), "test": ALL}[mode]
     # the 74LVC1G175 has no power-on reset: start the faulty board's latches both ways (the fault-free one clears at
     # power-up because the host one-shot starts cleared)
-    starts = [((a_, b_, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0), 0, 0, 1) for a_ in (0, 1) for b_ in (0, 1)]
+    # and a bridge's two outputs may start either way
+    KF, KN = F.keys(), N.keys()
+    starts = [((a_, b_, 0, 0, 0, 0) + br, (0, 0, 0, 0, 0, 0), 0, 0, 1) for a_ in (0, 1) for b_ in (0, 1)
+              for br in itertools.product((0, 1), repeat=len(KF) - 6)]
     seen, todo = set(starts), list(starts)
     haz = set(); diff_out = lost = diff_read = False
     while todo:
@@ -196,8 +213,8 @@ def explore(variant, faults, reads=READ_PLANNED, mode="hazard"):
         while v:
             if v & 1:
                 bit = 1 << i
-                nfs = tuple(1 if nf.get(k, 0) & bit else 0 for k in ("LA", "LB", "win", "trig", "cLA", "cLB"))
-                nns = tuple(1 if nn.get(k, 0) & bit else 0 for k in ("LA", "LB", "win", "trig", "cLA", "cLB"))
+                nfs = tuple(1 if nf.get(k, 0) & bit else 0 for k in KF)
+                nns = tuple(1 if nn.get(k, 0) & bit else 0 for k in KN)
                 st = (nfs, nns, 1 if rv2 & bit else 0, 1 if gd & bit else 0, 0)
                 if st not in seen:
                     seen.add(st); todo.append(st)
