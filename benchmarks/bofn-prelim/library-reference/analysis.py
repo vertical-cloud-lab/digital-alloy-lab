@@ -7,8 +7,9 @@ bootstrap interval over seeds), and the spend each planner's mean curve needs to
 tiered screening's and random search's $100k mean level (90% interval from 2,000 bootstrap
 resamples of seeds, planner and reference resampled independently, as in the stored analysis;
 "> $100k" when the level is not reached). Each source is measured against its own tiered
-screening; random search is the same stored code in every source. Also: final recommended
-design against best tested design, and how often each library planner picks a bound.
+screening; random search is the same stored code in every source. "651 floor removed" is
+651's own rerun of standard BO and tiered screening without `TinyGP`'s output-scale floor. Also: final recommended
+design against best tested design. Bound counts are in `check/bound_coords.py`.
 """
 
 from __future__ import annotations
@@ -28,6 +29,8 @@ SOURCES = {
     "stored": (HERE.parent / "results", {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
     # R651 may point at a newer copy of 651's results (git archive of its branch); default: this branch's copy
     "651": (Path(__import__("os").environ.get("R651", HERE.parent / "rerun-651" / "results-opt")), {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
+    # 651's runs with TinyGP's 0.25 output-scale floor removed (its own check of the floor)
+    "651 floor removed": (Path(__import__("os").environ.get("R651", HERE.parent / "rerun-651" / "results-opt")), {"ei": "ei_nofloor", "tiered": "tiered_nofloor"}),
     "library": (HERE / "results", {"ei": "ax_ei", "pkgfn": "pkgfn_ref", "bofn_reuse": "bofn_reuse_lib", "tiered": "tiered_lib", "random": "random_stored"}),
 }
 PLANNERS = {
@@ -49,6 +52,8 @@ B = 2000
 
 def load(source, kappa, planner):
     root, kinds = SOURCES[source]
+    if planner not in kinds:
+        return []
     kind = kinds[planner]
     runs = []
     for p in sorted((root / f"k{kappa:g}").glob(f"{kind}_s*.json")):
@@ -114,11 +119,11 @@ def table(kappa):
             C = curves(runs, kappa)
             cells = [fmt_ci(*boot_mean(C[:, int(np.searchsorted(GRID, at))], rng)) for at in (25_000, 50_000, 100_000)]
             T, R = refs[src]
-            if R is None:
-                R = refs["library"][1]
+            if R is None:  # same stored random-search code in every source
+                R = refs["651"][1] if src == "651 floor removed" and refs["651"][1] is not None else refs["library"][1]
             cells.append(fmt_ci(*spend_to(C, T, rng), pct=False) if T is not None else "–")
             cells.append(fmt_ci(*spend_to(C, R, rng), pct=False) if R is not None else "–")
-            lab = LABEL.get((src, pl), "hand-written" if src == "stored" else "hand-written, optimized search")
+            lab = LABEL.get((src, pl), "hand-written" if src == "stored" else "hand-written, optimized search" + (", no floor" if "floor" in src else ""))
             out.append(f"| {name} | {src} ({lab}) | {len(runs)} | " + " | ".join(cells) + " |")
     return "\n".join(out)
 
@@ -147,36 +152,6 @@ def rec_table(kappa):
     return "\n".join(out)
 
 
-def bound_table(kappas):
-    out = ["| Planner | `kappa` | purchases | with a coordinate on a bound | share of free coordinates on a bound |", "|---|---|---|---|---|"]
-    for kappa in kappas:
-        for pl in ("ei", "tiered", "bofn_reuse", "pkgfn"):
-            runs = load("library", kappa, pl)
-            n = hit = cnt = free = 0
-            for r in runs:
-                for row in r["rows"]:
-                    if "at_bound" not in row:
-                        continue
-                    nf = row.get("n_free", 7)
-                    if not nf:
-                        continue
-                    n += 1
-                    hit += row["at_bound"] > 0
-                    cnt += row["at_bound"]
-                    free += nf
-            if n:
-                out.append(f"| {PLANNERS[pl]} ({LABEL[('library', pl)]}) | {kappa:g} | {n} | {100 * hit / n:.0f}% | {100 * cnt / free:.0f}% |")
-        f651 = HERE / "out" / "bounds_651.json"  # check/bounds_651.py, from 651's saved states (first ~20 purchases per run)
-        if f651.exists():
-            names = {"ei": "Standard BO (651, `TinyGP` with its 0.25 floor)", "tiered": "Tiered screening (651, with the floor)",
-                     "tiered_nofloor": "Tiered screening (651, floor removed)", "eifn_reuse": "BOFN + powder reuse (651, with the floor)"}
-            for r in json.loads(f651.read_text()):
-                if r["kappa"] == f"k{kappa:g}" and r["planner"] in names:
-                    out.append(f"| {names[r['planner']]} | {kappa:g} | {r['purchases']} | {100 * r['share_with_a_bound']:.0f}% | "
-                               f"{100 * r['share_of_settings_on_a_bound']:.0f}% |")
-    return "\n".join(out)
-
-
 def paired(kappa, pl, a="library", b="stored"):
     from scipy.stats import wilcoxon
 
@@ -199,7 +174,7 @@ def paired_table(kappa):
     out = [f"#### `kappa = {kappa:g}`: library version minus hand-written version, matched seeds (points of the optimum; wins/losses; Wilcoxon p)", "",
            "| Planner | Against | n | $25k | $50k | $100k |", "|---|---|---|---|---|---|"]
     for pl in ("ei", "pkgfn", "bofn_reuse", "tiered"):
-        for b in ("stored", "651"):
+        for b in ("stored", "651", "651 floor removed"):
             r = paired(kappa, pl, "library", b)
             if r is None:
                 continue
@@ -267,5 +242,4 @@ if __name__ == "__main__":
         t = pkgfn_seed_table(k)
         if t:
             print(t, end="\n\n")
-    print("#### How often the library planners put a chosen setting on a bound of the box", "")
-    print(bound_table(kappas))
+    # How often each planner picks a bound: check/bound_coords.py (out/bound_coords.md)

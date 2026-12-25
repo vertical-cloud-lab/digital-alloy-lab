@@ -17,6 +17,7 @@ latest per run, so about the first 20 purchases of each run).
 """
 import glob
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -97,7 +98,8 @@ def pkgfn_rows(kappa):
 
 def r651_rows(kappa, plan):
     out = []
-    for d in sorted(glob.glob(str(PRELIM / "rerun-651" / "ckpt" / f"k{kappa:g}" / f"{plan}_s*"))):
+    root = Path(os.environ.get("R651_CKPT", PRELIM / "rerun-651" / "ckpt"))  # e.g. a git archive of 651's latest branch
+    for d in sorted(glob.glob(str(root / f"k{kappa:g}" / f"{plan}_s*"))):
         files = sorted(glob.glob(d + "/it*.pt"))
         if not files:
             continue
@@ -140,7 +142,7 @@ def summarize(rows, xstar):
 
 
 LABEL = {"ax_ei": "Standard BO (Ax defaults)", "tiered_lib": "Tiered screening (BoTorch)", "bofn_reuse_lib": "BOFN + powder reuse (BoTorch)",
-         "651:ei": "Standard BO (651, `TinyGP` with its 0.25 floor)", "651:tiered": "Tiered screening (651, with the floor)",
+         "651:ei": "Standard BO (651, `TinyGP` with its 0.25 floor)", "651:ei_nofloor": "Standard BO (651, floor removed)", "651:tiered": "Tiered screening (651, with the floor)",
          "651:tiered_nofloor": "Tiered screening (651, floor removed)", "651:eifn_reuse": "BOFN + powder reuse (651, with the floor)",
          "651:pkgfn": "pKGFN (651; builds only, each with the settings chosen for it)", "pkgfn_ref": "pKGFN (authors' code, runs so far; every node input)"}
 
