@@ -13,12 +13,6 @@
  "silkscreen_bottom_stroke_mm_by_width": {},
  "paste_top_openings_by_size": [
   {
-   "shape": "FreePoly0",
-   "w": null,
-   "l": null,
-   "n": 1
-  },
-  {
    "shape": "RR",
    "w": 0.35,
    "l": 1.25,
@@ -175,6 +169,12 @@
    "n": 2
   },
   {
+   "shape": "Poly",
+   "w": 1.733,
+   "l": 4.6,
+   "n": 1
+  },
+  {
    "shape": "RR",
    "w": 1.78,
    "l": 2.0,
@@ -212,31 +212,8 @@
   }
  ],
  "paste_top_flash_count": 608,
+ "paste_top_openings_of_a_shape_not_read": 0,
  "mask_top_openings_by_size": [
-  {
-   "shape": "FreePoly0",
-   "w": null,
-   "l": null,
-   "n": 1
-  },
-  {
-   "shape": "FreePoly1",
-   "w": null,
-   "l": null,
-   "n": 5
-  },
-  {
-   "shape": "FreePoly2",
-   "w": null,
-   "l": null,
-   "n": 4
-  },
-  {
-   "shape": "FreePoly3",
-   "w": null,
-   "l": null,
-   "n": 1
-  },
   {
    "shape": "RR",
    "w": 0.35,
@@ -406,6 +383,12 @@
    "n": 30
   },
   {
+   "shape": "Poly",
+   "w": 1.6,
+   "l": 3.196,
+   "n": 10
+  },
+  {
    "shape": "RR",
    "w": 1.6,
    "l": 3.2,
@@ -428,6 +411,12 @@
    "w": 1.7,
    "l": 5.7,
    "n": 2
+  },
+  {
+   "shape": "Poly",
+   "w": 1.733,
+   "l": 4.6,
+   "n": 1
   },
   {
    "shape": "RR",
@@ -503,6 +492,7 @@
   }
  ],
  "mask_top_flash_count": 733,
+ "mask_top_openings_of_a_shape_not_read": 0,
  "mask_bottom_openings_by_size": [
   {
    "shape": "C",
@@ -572,6 +562,7 @@
   }
  ],
  "mask_bottom_flash_count": 102,
+ "mask_bottom_openings_of_a_shape_not_read": 0,
  "drill_count_by_size": {
   "0.30": 347,
   "0.40": 4,
@@ -624,5 +615,30 @@
    ]
   }
  ],
- "via_size_holes_under_a_bottom_mask_opening": []
+ "via_size_holes_under_a_bottom_mask_opening": [],
+ "paste_openings_with_center_off_the_mask_opening": [],
+ "paste_openings_touching_no_top_mask_opening": [],
+ "component_holes": 102,
+ "component_holes_not_open_in_top_mask": [],
+ "component_holes_not_open_in_bottom_mask": [],
+ "mask_top_openings_with_no_copper_pad_at_the_same_point": [],
+ "holes_not_inside_a_top_copper_pad": [],
+ "mask_bottom_openings_with_no_copper_pad_at_the_same_point": [],
+ "holes_not_inside_a_bottom_copper_pad": [],
+ "files": [
+  "round2-B_Cu.gbl",
+  "round2-B_Mask.gbs",
+  "round2-B_Paste.gbp",
+  "round2-B_Silkscreen.gbo",
+  "round2-Edge_Cuts.gm1",
+  "round2-F_Cu.gtl",
+  "round2-F_Mask.gts",
+  "round2-F_Paste.gtp",
+  "round2-F_Silkscreen.gto",
+  "round2-In1_Cu.g1",
+  "round2-In2_Cu.g2",
+  "round2-NPTH.drl",
+  "round2-PTH.drl",
+  "round2-job.gbrjob"
+ ]
 }

@@ -62,6 +62,19 @@ index cb7b644f..d1e630a1 100644
  **Stock and price.** Check stock for boards × quantity on the order day. Extended parts each add a loading fee. Economic assembly is cheaper but excludes some parts and options. Tariff and shipping can add half again to a small order, so compare totals, not merchandise.
  
  **JLCDFM** (jlcdfm.com), the free checker. If a terms prompt appears, leave it to the user.
+diff --git a/.claude/skills/pcb-design/references/kicad.md b/.claude/skills/pcb-design/references/kicad.md
+index 98929463..147c6a90 100644
+--- a/.claude/skills/pcb-design/references/kicad.md
++++ b/.claude/skills/pcb-design/references/kicad.md
+@@ -7,6 +7,8 @@
+ 
+ **Vias in pads.** KiCad allows a same-net via in a pad. Copy `scripts/no-via-in-pad.kicad_dru` to `<board>.kicad_dru` before routing. Lock thermal vias that belong in a pad: the rule and both scripts exempt locked vias.
+ 
++**Silkscreen text.** `scripts/silkscreen-text.kicad_dru` adds two rules that report text below the board house's height and stroke; append them to `<board>.kicad_dru` and set the numbers.
++
+ **Python.** Use KiCad's own Python (`import pcbnew`), on Windows under `KiCad\<version>\bin\python.exe`. It ignores `PYTHONPATH` there, so add folders with `sys.path`. Keep a reference to anything you remove from a board, or it can crash. Refill zones and save before running DRC.
+ 
+ **Freerouting.** Export a DSN, route, import the SES. Add `(control (via_at_smd off))` to the DSN's `structure` to keep vias out of pads, then check with the rule anyway. It needs Java.
 diff --git a/.claude/skills/pcb-design/references/review-checklist.md b/.claude/skills/pcb-design/references/review-checklist.md
 new file mode 100644
 index 00000000..6d476ef6
@@ -108,3 +121,23 @@ index 00000000..6d476ef6
 +- List every known fault the new files still carry. A layout-only fix is not a clean board.
 +- Check that only what was meant to change has changed: parts, positions, nets, then rerun every check.
 +- If the first boards are not yet powered, say what waiting for them would tell you.
+diff --git a/.claude/skills/pcb-design/scripts/silkscreen-text.kicad_dru b/.claude/skills/pcb-design/scripts/silkscreen-text.kicad_dru
+new file mode 100644
+index 00000000..fc0bcca5
+--- /dev/null
++++ b/.claude/skills/pcb-design/scripts/silkscreen-text.kicad_dru
+@@ -0,0 +1,14 @@
++# Silkscreen text at the board house's printable minimum, as KiCad custom rules (tested with KiCad 9).
++# Append to <board>.kicad_dru below its "(version 1)" line and set the two numbers to the board house's
++# (JLCPCB's standard legend: 1.0 mm tall, 0.15 mm stroke). KiCad's own minimums are often left lower,
++# so small text passes DRC and prints unreadable.
++(rule "silkscreen text height (fab minimum)"
++  (layer "?.Silkscreen")
++  (condition "A.Type == 'Text' || A.Type == 'Field'")
++  (constraint text_height (min 1.0mm))
++  (severity warning))
++(rule "silkscreen text stroke (fab minimum)"
++  (layer "?.Silkscreen")
++  (condition "A.Type == 'Text' || A.Type == 'Field'")
++  (constraint text_thickness (min 0.15mm))
++  (severity warning))

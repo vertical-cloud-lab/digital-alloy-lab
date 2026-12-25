@@ -25,7 +25,7 @@
     check: "A pin-compatible substitute, or an alternate the assembler proposes, has every used pin re-read from its own data sheet."
     src: [A04, F32, F39]
     r2: unknown
-    n2: "U50 (C16360, TI SN74LVC1G02DBVR) showed no stock at JLCPCB on Dec 24. The study names a UMW part as a candidate and says its pinout is unchecked. A reorder of round 2 needs U50 too."
+    n2: "U50 (C16360, TI SN74LVC1G02DBVR) showed no stock at JLCPCB on Dec 24. The study names a UMW part as a candidate and says its pinout is unchecked. A reorder of round 2 needs U50 too. The layout review's stock check of Dec 25 settles the choice: C2859595 is the same TI part on another reel, and it calls the UMW part not a true drop-in."
   - id: S4
     scope: C
     check: "Each connector's pin numbering and orientation is checked against the mating part from the data sheet's viewing side, and against the device at the other end."

@@ -12,8 +12,8 @@
   "forum post or thread": 111
  },
  "round2": {
-  "pass": 85,
-  "unknown": 27,
+  "pass": 86,
+  "unknown": 26,
   "fail": 26,
   "na": 2
  },
@@ -181,13 +181,19 @@
   "Release process": {
    "round2": {
     "fail": 1,
-    "pass": 3,
-    "unknown": 3
+    "pass": 4,
+    "unknown": 2
    },
    "round3": {
     "na": 7
    }
   }
+ },
+ "regret_rows": 52,
+ "regret_rows_round2": {
+  "pass": 41,
+  "fail": 9,
+  "unknown": 8
  },
  "uncited_source_rows": [
   "F06",

@@ -67,7 +67,7 @@
     src: [B14]
     dis: "The 74LVC1G123 sheet has no such note; older '123 families do."
     r2: unknown
-    n2: "No clamp diodes on C60, C61 and C62. The 3.3 V rail falls slowly (the Pico's regulator and the board's capacitors), so the current is probably small. Not measured."
+    n2: "No clamp diodes on C60, C61 and C62. TI's limit is 30 mA through the part's own protection diode, which it turns into a slowest fall time of VCC x C / 30 mA: 0.11 ms for 1 uF and 0.47 ms for the 4.3 uF that JP2 makes. The carrier itself has only 1.5 uF on +3V3 (fifteen 100 nF parts, counted from the board); the bulk is on the Pico. When the rail falls, the timing capacitor carries its share of the load current through that diode, about load x 4.3 / (4.3 + rail capacitance): near 10 mA if the Pico holds 47 uF at a 120 mA load, and over 30 mA only if it held under about 13 uF (own arithmetic; the Pico's capacitor value was not found). Not measured."
   - id: LG10
     scope: C
     check: "A hardware watchdog on a heartbeat is tested for stuck high, stuck low and toggling too fast; a retriggerable one-shot only catches the first two."

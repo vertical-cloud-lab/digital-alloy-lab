@@ -183,8 +183,8 @@
       scope: P
       check: "The exported files are opened in a viewer other than the CAD tool and looked at layer by layer: layers present and aligned, drills registered, mask open on every pad to be soldered."
       src: [A67, A60, A61, F09]
-      r2: unknown
-      n2: "No record of a look in a second viewer for round 2. gerber_read.py here reads the Gerber and drill files without KiCad as a partial stand-in: 351 via-size holes, none under a bottom mask opening and only U1's four under a top one; 40 paste openings of 0.35 x 1.25 mm; 2,683 of 3,577 mm of silkscreen stroke drawn 0.12 mm wide. The assembler's production-file confirmation covers the rest if it is selected."
+      r2: pass
+      n2: "Done here two ways without KiCad. (1) `scripts/gerbv_render.sh` draws the round 2 zip with gerbv 2.10; I looked at the four pictures in `out/gerbv/`: all four copper layers, mask, paste, silkscreen and drills line up with the outline, the isolation channels are bare on every copper layer, and the bottom mask is open only at through-hole pads and mounting holes. (2) `scripts/gerber_read.py` reads the same files as numbers: 14 files; each of the 733 top and 102 bottom mask openings sits on a copper pad; all 453 holes sit inside a copper pad on both outer layers; all 608 paste openings are centered on a mask opening; all 102 component holes are open in the mask on both sides; of the 351 via-size holes none is under a bottom mask opening and only U1's four are under a top one. No person has looked yet: the order page's own preview is the place for that."
       r3: na
       n3: "No board files to release yet."
     - id: PC4

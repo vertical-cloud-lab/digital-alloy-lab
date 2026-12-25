@@ -51,7 +51,7 @@
     src: [D22, D23, B50, E22, D25, F43]
     dis: "SCANLAB tells users to earth the head supply's ground; IPG's scanner manual says not to earth its supply return; TI says isolate, then reference the floating side at one point."
     r2: unknown
-    n2: "SCANLAB's sheet (read here) gives the hurrySCAN's DB-25 no ground pin, so GND_H meets the head only through 1 M and 4.7 nF to chassis and through the receivers' inputs. Measure GND_H against the head's supply ground at first power-up, at DC and with the galvos and laser running. TP31 (GNDH) is there if a wire is needed."
+    n2: "SCANLAB's sheet (read here) gives the hurrySCAN's DB-25 no ground pin, so GND_H meets the head only through 1 M and 4.7 nF to chassis and through the receivers' inputs. Measure GND_H against the head's supply ground at first power-up, at DC and with the galvos and laser running. TP31 (GNDH) is there if a wire is needed. The installed review reaches the same point from the wiring side (the head's earth is not decided; about 17 V AC expected if its 0 V is earthed nowhere)."
   - id: IS8
     scope: L
     check: "Ground is split only where isolation needs it: inside each domain one unbroken plane, no analog/digital cuts, and no trace crossing a slot in its reference."

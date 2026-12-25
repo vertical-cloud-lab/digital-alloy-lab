@@ -122,6 +122,33 @@ def main():
         out.append(f"| {it['id']} | {check} ({SCOPE[it['scope']]}) | {'; '.join(links)} | {WORD[it['r2']]}. {cell(it.get('n2', ''))} | {WORD[it['r3']]}. {cell(it['n3'])} |")
         rows.append([it["id"], it["area"], SCOPE[it["scope"]], it["check"], "".join(k for k in ORDER if k in letters), " ".join(sorted(seen)), it.get("dis", ""),
                      it["r2"], it.get("n2", ""), it["r3"], it["n3"], " ".join(it["src"])])
+    # ---- mistakes people report having made (rows flagged regret), with the item each maps to and its round 2 result
+    cite = collections.defaultdict(list)
+    for it in items:
+        for s in it["src"]:
+            cite[s].append(it)
+    reg = [k for k in sorted(src) if src[k].get("regret") is True]
+    tally = collections.Counter()
+    out += ["", "## Mistakes people report having made", "",
+            f"{len(reg)} of the source rows describe a mistake someone made and paid for, not a rule. Each is listed with the item it was merged into and that",
+            "item's round 2 result. A row from a page that asks not to be copied shows its topic only.", "",
+            "| What happened to them | Source | Item | Round 2 |", "|---|---|---|---|"]
+    for k in reg:
+        r = src[k]
+        what = r["support"]
+        if what.startswith("Subreddit wiki or moderator post"):
+            what = r["topic"]
+        what = cell(what)
+        if len(what) > 260:
+            cut = what[:260]
+            what = (cut[: cut.rfind(". ") + 1] if cut.rfind(". ") > 120 else cut.rstrip() + "…")
+        its = cite.get(k, [])
+        for it in its:
+            tally[it["r2"]] += 1
+        out.append(f"| {what} | [{short(r['source_title'], 40)}]({r['source_url']}) {KIND[r['source_kind']][0]} | {', '.join(i['id'] for i in its) or 'not in the checklist'} | "
+                   f"{', '.join(WORD[i['r2']] for i in its) or '-'} |")
+    counts["regret_rows"] = len(reg)
+    counts["regret_rows_round2"] = dict(tally)
     open(os.path.join(HERE, "CHECKLIST.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
     with open(os.path.join(HERE, "checklist.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
