@@ -210,8 +210,9 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
 - **J7** 1 × 4 header: AUX1 (layer marker), AUX2 (LASERON copy), GND, GND (for the PicoScope later).
 - **JP1** SERVICE and **JP2** T_MAX shunts, **J9** panel RESET button (2 × 1 headers, 2.54 mm).
 - **LEDs:** PWR (+5V), HEAD (+3V3_H), LASER (+5V_L), ARMED (ARM), GATE (GATE_FINAL), GATE_L (laser-side output), IN1-IN3, O₂+VALVE, HOST, PERMIT.
-- **Test points** (1.5 mm pads, labeled): 24V, 5V, 3V3, GND; CLK, SYNC, X, Y, HB, WD_OK, GATE_REQ, GATE_DRV; 3V3_H,
-  GND_H; 12V_L, 5V_L, DAC, AOUT, GATE_OUT, GND_L.
+- **Test points** (1.5 mm pads): 24V, 5V, 3V3, GND; CLK, SYNC, X, Y, HB, WD_OK, GATE_REQ, GATE_DRV; 3V3_H,
+  GND_H; 12V_L, 5V_L, DAC, AOUT, GATE_OUT, GND_L. Rev A's silkscreen carries only their reference numbers (TP1-TP45),
+  not these names; [`../bring-up/board_map.png`](../bring-up/board_map.png) maps one to the other.
 - **Chassis:** the DB-25's shell and board locks and all four mounting holes are `CHASSIS` (the box, through metal
   standoffs). GND_H to chassis through 1 MΩ ∥ 4.7 nF (1 kV) next to the DB-25 (bleeds static, gives HF common-mode
   current a short path). GND to chassis through 0 Ω at the 24 V entry (fitted; a 1 MΩ ∥ 10 nF option). GND_L has no
@@ -279,6 +280,18 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
     or a timer that drops the gate when its capacitor is shorted.
   - `../sim/spice/FAULTS.md` adds two more: the O₂ and valve contacts in series on the 24 V side, so that a bridge
     between U50's inputs can't mask one of them, and a self-test at every boot that reads GATE_FINAL back.
+- **Rev A1 change (issue 551, a student read of `../bring-up/CHECKLIST.md`, 2026-12-25): a silkscreen the bench
+  can follow.** Rev A prints only reference designators. The bench list needs names and pin numbers, so `bring-up/`
+  carries a board map instead. For rev A1:
+  - print each test point's name beside its number;
+  - label SW2 `RESET`, JP2 `T_MAX 430 ms` and JP1 `SERVICE`;
+  - number and name J3's and J4's pins;
+  - move D10's and D11's reference text off TP43 and TP44, where it makes TP44 unreadable (TP43, the analog output,
+    sits at about 0 V and would pass a gate check by mistake);
+  - fix the other overlaps the read found (Q2 under C50's text, C14 on R10's, R61 on C67's, D61 on C18's, U21
+    under U23's body);
+  - bring the Pico's RUN pin (A1 pin 30, no net on rev A) to a test point or a small reset button, so that bench
+    step 11 needn't hold a wire on a castellation.
 
 ## 8. Board
 

@@ -396,9 +396,13 @@ and bridges from the solder that comes back up (estimate,
 every single open joint on the gate, permit, watchdog and dwell chain was simulated, starting with the joints that
 have vias, and the results were turned into a bench list.
 
-**The bench list:** [`bring-up/CHECKLIST.md`](bring-up/CHECKLIST.md), one page: the joints to look at under a loupe,
-the unpowered resistance checks, and eleven powered steps with a 2.0 kΩ dummy load on J3. Every dangerous fault the
-simulation found is caught by at least one of them **before any laser is connected**.
+**The bench list:** [`bring-up/CHECKLIST.md`](bring-up/CHECKLIST.md), one page: the joints to look at under a loupe
+(and the J1, J3 and J4 headers, whose holes are under KEFA's size), the unpowered resistance checks, and eleven powered
+steps with a 2.0 kΩ dummy load on J3. Every dangerous fault the simulation found is caught by at least one of them
+**before any laser is connected**. The powered steps are run by [`bring-up/bringup.py`](bring-up/bringup.py) on a
+laptop and [`bring-up/pico/main.py`](bring-up/pico/main.py) on the board's Pico, which make the frames, the
+heartbeat and the gate request; the person judges each step ([`bring-up/README.md`](bring-up/README.md)). A second
+Pico makes the host beat, and [`bring-up/board_map.png`](bring-up/board_map.png) shows where everything is.
 
 **How it was simulated** ([`sim/spice/FAULTS.md`](sim/spice/FAULTS.md)): one ngspice netlist of the whole chain
 (U10-U13, U50-U57, U20, U21, Q2, U27, the field inputs, the Pico's pins), with a pin-accurate model of each IC, so a
@@ -437,7 +441,7 @@ pads have vias, 0.35 mm apart): GATE_OUT follows ARM alone, ignoring GATE_REQ, t
 separate deck built from the original gate models
 ([`sim/spice/handcheck_u57_bridge.py`](sim/spice/handcheck_u57_bridge.py)) gives GATE_OUT 11.3 V with GATE_REQ low,
 and about 143 mA from +3V3 into U57's output, past its 50 mA absolute maximum (simulated, data sheet). D5 lights at
-power-up with the Pico held in reset, which is the first bench step. - **U56 pins 4-5** (PERMIT to +3V3): the latch,
+power-up with the Pico held in BOOTSEL, which is the first bench step. - **U56 pins 4-5** (PERMIT to +3V3): the latch,
 P1 and P2 are bypassed. T_max still ends each pulse at U57, but the gate comes back without RESET. D62 lights before
 RESET. - **R61 open** (DW_RC): only leakage recharges C61, so DWELL_WIN times out late or never, and T_max is lost
 (the simulation agrees with both 1 MΩ pulls). Only the T_max step (hold GATE_REQ for 0.5 s) shows it. - **U11 pins
@@ -564,7 +568,7 @@ review after the first comment on issue 549:
 | [`kicad/out/`](kicad/out/) | Gerbers and drill (zip), JLC BOM and CPL with the order gate's record (`jlc/ORDER-CHECKS.md`), the assembly checks (`assembly_checks/`, with the board as ordered on Dec 21 and the `f6f40ae` CPL), the JLC footprint check (`jlc_footprint_check/`), `schematic.pdf`, DRC and ERC reports, STEP (zipped), netlist, JLC price reads and the live quote page's screenshot |
 | [`kicad/renders/`](kicad/renders/) | KiCad 3D renders: top, bottom, perspective, front edge, and one per block |
 | [`sim/spice/`](sim/spice/) | ngspice decks (`*.cir`), the Python that writes and runs them, results (`out/*.json`) and plots (`img/`). For the Dec 24 hold: `FAULTS.md` and `faults*.py` (every single short and open on the gate chain, simulated) and `handcheck_u57_bridge.py` (the U57 pins 4-5 bridge, checked in a separate deck) |
-| [`bring-up/`](bring-up/) | `CHECKLIST.md`: the one-page inspection and bench list for the five rev A boards, run before any laser is connected |
+| [`bring-up/`](bring-up/) | `CHECKLIST.md`: the one-page inspection and bench list for the five rev A boards, run before any laser is connected; `pico/main.py` (MicroPython + PIO) and `bringup.py`, the programs that run its powered steps, with their tests; `pico/host_beat.py` for a second Pico; `board_map.png` |
 | [`sim/si/`](sim/si/) | On-board signal integrity from the routed copper |
 | [`sim/fields/`](sim/fields/) | Interference from FT-1's neighbors, shielding of the three enclosure options, placement |
 | [`sim/thermal/`](sim/thermal/) | Thermal model of the board in the 1590D |
