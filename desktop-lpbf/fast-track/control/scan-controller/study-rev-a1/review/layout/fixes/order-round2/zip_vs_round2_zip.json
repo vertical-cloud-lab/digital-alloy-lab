@@ -1,0 +1,373 @@
+{
+ "round2_zip": "study-rev-a1/round2/rev-a1-round2-gerbers.zip",
+ "export_zip": "written by export.py gerbers jlc on round 2 with patches 01 and 02 (fixes/make_order_files.sh)",
+ "files": [
+  {
+   "file": "B_Cu.gbl",
+   "lines": 11299,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:08-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:08*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "B_Mask.gbs",
+   "lines": 181,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "B_Paste.gbp",
+   "lines": 16,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "B_Silkscreen.gbo",
+   "lines": 183,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "Edge_Cuts.gm1",
+   "lines": 34,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "F_Cu.gtl",
+   "lines": 40705,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:08-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:08*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "F_Mask.gts",
+   "lines": 1112,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "F_Paste.gtp",
+   "lines": 894,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "F_Silkscreen.gto",
+   "lines": 23260,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:09-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:09*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "In1_Cu.g1",
+   "lines": 10919,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:08-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:08*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "In2_Cu.g2",
+   "lines": 13866,
+   "differing_lines": 4,
+   "the_differing_lines": [
+    [
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8*",
+     "G04 #@! TF.GenerationSoftware,KiCad,Pcbnew,9.0.8+dfsg-1*"
+    ],
+    [
+     "G04 #@! TF.CreationDate,2026-12-24T23:47:08-07:00*",
+     "G04 #@! TF.CreationDate,2026-12-25T11:27:37+00:00*"
+    ],
+    [
+     "G04 #@! TF.ProjectId,round2,726f756e-6432-42e6-9b69-6361645f7063,rev?*",
+     "G04 #@! TF.ProjectId,scan-controller,7363616e-2d63-46f6-9e74-726f6c6c6572,rev?*"
+    ],
+    [
+     "G04 Created by KiCad (PCBNEW 9.0.8) date 2026-12-24 23:47:08*",
+     "G04 Created by KiCad (PCBNEW 9.0.8+dfsg-1) date 2026-12-25 11:27:37*"
+    ]
+   ]
+  },
+  {
+   "file": "NPTH-drl_map.gbr",
+   "only_in": "export zip"
+  },
+  {
+   "file": "NPTH.drl",
+   "lines": 13,
+   "differing_lines": 3,
+   "the_differing_lines": [
+    [
+     "; DRILL file {KiCad 9.0.8} date 2026-12-24T23:47:09-0700",
+     "; DRILL file {KiCad 9.0.8+dfsg-1} date 2026-12-25T11:27:38+0000"
+    ],
+    [
+     "; #@! TF.CreationDate,2026-12-24T23:47:09-07:00",
+     "; #@! TF.CreationDate,2026-12-25T11:27:38+00:00"
+    ],
+    [
+     "; #@! TF.GenerationSoftware,Kicad,Pcbnew,9.0.8",
+     "; #@! TF.GenerationSoftware,Kicad,Pcbnew,9.0.8+dfsg-1"
+    ]
+   ]
+  },
+  {
+   "file": "PTH-drl_map.gbr",
+   "only_in": "export zip"
+  },
+  {
+   "file": "PTH.drl",
+   "lines": 487,
+   "differing_lines": 3,
+   "the_differing_lines": [
+    [
+     "; DRILL file {KiCad 9.0.8} date 2026-12-24T23:47:09-0700",
+     "; DRILL file {KiCad 9.0.8+dfsg-1} date 2026-12-25T11:27:38+0000"
+    ],
+    [
+     "; #@! TF.CreationDate,2026-12-24T23:47:09-07:00",
+     "; #@! TF.CreationDate,2026-12-25T11:27:38+00:00"
+    ],
+    [
+     "; #@! TF.GenerationSoftware,Kicad,Pcbnew,9.0.8",
+     "; #@! TF.GenerationSoftware,Kicad,Pcbnew,9.0.8+dfsg-1"
+    ]
+   ]
+  },
+  {
+   "file": "job.gbrjob",
+   "lines": 171,
+   "differing_lines": 15,
+   "the_differing_lines": [
+    [
+     "      \"Version\": \"9.0.8\"",
+     "      \"Version\": \"9.0.8+dfsg-1\""
+    ],
+    [
+     "    \"CreationDate\": \"2026-12-24T23:47:09-07:00\"",
+     "    \"CreationDate\": \"2026-12-25T11:27:37+00:00\""
+    ],
+    [
+     "      \"Name\": \"round2\",",
+     "      \"Name\": \"scan-controller\","
+    ],
+    [
+     "      \"GUID\": \"726f756e-6432-42e6-9b69-6361645f7063\",",
+     "      \"GUID\": \"7363616e-2d63-46f6-9e74-726f6c6c6572\","
+    ],
+    [
+     "      \"Path\": \"round2-F_Cu.gtl\",",
+     "      \"Path\": \"scan-controller-F_Cu.gtl\","
+    ],
+    [
+     "      \"Path\": \"round2-In1_Cu.g1\",",
+     "      \"Path\": \"scan-controller-In1_Cu.g1\","
+    ],
+    [
+     "      \"Path\": \"round2-In2_Cu.g2\",",
+     "      \"Path\": \"scan-controller-In2_Cu.g2\","
+    ],
+    [
+     "      \"Path\": \"round2-B_Cu.gbl\",",
+     "      \"Path\": \"scan-controller-B_Cu.gbl\","
+    ],
+    [
+     "      \"Path\": \"round2-F_Paste.gtp\",",
+     "      \"Path\": \"scan-controller-F_Paste.gtp\","
+    ],
+    [
+     "      \"Path\": \"round2-B_Paste.gbp\",",
+     "      \"Path\": \"scan-controller-B_Paste.gbp\","
+    ],
+    [
+     "      \"Path\": \"round2-F_Silkscreen.gto\",",
+     "      \"Path\": \"scan-controller-F_Silkscreen.gto\","
+    ],
+    [
+     "      \"Path\": \"round2-B_Silkscreen.gbo\",",
+     "      \"Path\": \"scan-controller-B_Silkscreen.gbo\","
+    ],
+    [
+     "      \"Path\": \"round2-F_Mask.gts\",",
+     "      \"Path\": \"scan-controller-F_Mask.gts\","
+    ],
+    [
+     "      \"Path\": \"round2-B_Mask.gbs\",",
+     "      \"Path\": \"scan-controller-B_Mask.gbs\","
+    ],
+    [
+     "      \"Path\": \"round2-Edge_Cuts.gm1\",",
+     "      \"Path\": \"scan-controller-Edge_Cuts.gm1\","
+    ]
+   ]
+  }
+ ],
+ "differing_lines_total": 65
+}
