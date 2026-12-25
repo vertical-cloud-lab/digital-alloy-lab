@@ -113,3 +113,33 @@
 11:07:09 start ('tiered_lib', 0.5, 8) cap 1.0 GB
 11:09:09 done ('tiered_lib', 0.5, 8) 120s
 11:09:09 start ('tiered_lib', 0.5, 9) cap 1.0 GB
+11:11:09 done ('tiered_lib', 0.5, 9) 120s
+11:11:09 start ('tiered_lib', 0.5, 10) cap 1.0 GB
+11:12:59 done ('tiered_lib', 0.5, 10) 110s
+11:12:59 start ('tiered_lib', 0.5, 11) cap 1.0 GB
+11:14:44 done ('tiered_lib', 0.5, 11) 105s
+11:14:44 start ('random_stored', 0.5, 0) cap 1.0 GB
+11:15:09 done ('random_stored', 0.5, 0) 25s
+11:15:09 start ('random_stored', 0.5, 1) cap 1.0 GB
+11:15:34 done ('random_stored', 0.5, 1) 25s
+11:15:34 start ('random_stored', 0.5, 2) cap 1.0 GB
+11:15:54 done ('random_stored', 0.5, 2) 20s
+11:15:54 start ('random_stored', 0.5, 3) cap 1.0 GB
+11:16:14 done ('random_stored', 0.5, 3) 20s
+11:16:14 start ('random_stored', 0.5, 4) cap 1.0 GB
+11:16:34 done ('random_stored', 0.5, 4) 20s
+11:16:34 start ('random_stored', 0.5, 5) cap 1.0 GB
+11:16:54 done ('random_stored', 0.5, 5) 20s
+11:16:54 start ('random_stored', 0.5, 6) cap 1.0 GB
+11:17:14 done ('random_stored', 0.5, 6) 20s
+11:17:14 start ('random_stored', 0.5, 7) cap 1.0 GB
+11:17:39 done ('random_stored', 0.5, 7) 25s
+11:17:39 start ('random_stored', 0.5, 8) cap 1.0 GB
+11:17:59 done ('random_stored', 0.5, 8) 20s
+11:17:59 start ('random_stored', 0.5, 9) cap 1.0 GB
+11:18:19 done ('random_stored', 0.5, 9) 20s
+11:18:19 start ('random_stored', 0.5, 10) cap 1.0 GB
+11:18:39 done ('random_stored', 0.5, 10) 20s
+11:18:39 start ('random_stored', 0.5, 11) cap 1.0 GB
+11:19:04 done ('random_stored', 0.5, 11) 25s
+11:19:04 queue empty
