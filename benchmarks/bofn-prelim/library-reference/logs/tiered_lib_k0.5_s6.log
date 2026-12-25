@@ -1,0 +1,25 @@
+11:03:48 tiered k0.5 s6 it  1 full  $   6440 best 0.3389 logNEI -5.04 bound 0/3 1.5s
+11:03:49 tiered k0.5 s6 it  2 full  $  10640 best 0.3389 logNEI -5.88 bound 3/3 1.1s
+11:03:51 tiered k0.5 s6 it  3 reuse $  13340 best 0.3389 logNEI -6.30 bound 2/2 1.9s
+11:03:53 tiered k0.5 s6 it  4 full  $  17540 best 0.3389 logNEI -7.61 bound 3/3 2.2s
+11:03:55 tiered k0.5 s6 it  5 full  $  21740 best 0.3389 logNEI -7.27 bound 3/3 2.3s
+11:03:58 tiered k0.5 s6 it  6 full  $  25940 best 0.3389 logNEI -9.78 bound 2/3 2.9s
+11:04:02 tiered k0.5 s6 it  7 full  $  30140 best 0.3389 logNEI -7.05 bound 3/3 3.0s
+11:04:04 tiered k0.5 s6 it  8 full  $  34340 best 0.3389 logNEI -7.54 bound 2/3 2.6s
+11:04:07 tiered k0.5 s6 it  9 full  $  38540 best 0.4436 logNEI -4.74 bound 1/3 2.8s
+11:04:11 tiered k0.5 s6 it 10 full  $  42740 best 0.4436 logNEI -3.73 bound 1/3 4.2s
+11:04:15 tiered k0.5 s6 it 11 full  $  46940 best 0.4436 logNEI -3.92 bound 1/3 3.9s
+11:04:19 tiered k0.5 s6 it 12 full  $  51140 best 0.4436 logNEI -4.36 bound 0/3 4.0s
+11:04:25 tiered k0.5 s6 it 13 full  $  55340 best 0.4436 logNEI -4.20 bound 1/3 5.3s
+11:04:29 tiered k0.5 s6 it 14 full  $  59540 best 0.4436 logNEI -4.68 bound 0/3 4.9s
+11:04:35 tiered k0.5 s6 it 15 full  $  63740 best 0.4436 logNEI -4.90 bound 0/3 5.1s
+11:04:40 tiered k0.5 s6 it 16 full  $  67940 best 0.4436 logNEI -4.65 bound 0/3 5.6s
+11:04:46 tiered k0.5 s6 it 17 full  $  72140 best 0.4436 logNEI -5.03 bound 0/3 6.0s
+11:04:52 tiered k0.5 s6 it 18 full  $  76340 best 0.4436 logNEI -4.54 bound 0/3 5.8s
+11:04:58 tiered k0.5 s6 it 19 full  $  80540 best 0.4436 logNEI -4.70 bound 0/3 5.9s
+11:05:04 tiered k0.5 s6 it 20 full  $  84740 best 0.4436 logNEI -3.95 bound 0/3 6.1s
+11:05:12 tiered k0.5 s6 it 21 full  $  88940 best 0.4436 logNEI -4.79 bound 0/3 7.3s
+11:05:19 tiered k0.5 s6 it 22 reuse $  91640 best 0.4436 logNEI -5.47 bound 1/2 7.6s
+11:05:26 tiered k0.5 s6 it 23 reuse $  94340 best 0.4436 logNEI -5.73 bound 1/2 7.3s
+11:05:35 tiered k0.5 s6 it 24 full  $  98540 best 0.4436 logNEI -5.85 bound 0/3 8.1s
+11:05:36 done in 110s

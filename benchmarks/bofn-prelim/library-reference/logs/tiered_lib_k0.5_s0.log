@@ -13,3 +13,15 @@
 10:53:48 tiered k0.5 s0 it 13 full  $  55340 best 0.4512 logNEI -4.67 bound 0/3 6.0s
 10:53:54 tiered k0.5 s0 it 14 reuse $  58040 best 0.4512 logNEI -6.60 bound 0/2 6.1s
 10:54:00 tiered k0.5 s0 it 15 full  $  62240 best 0.4512 logNEI -6.85 bound 1/3 6.4s
+10:54:07 tiered k0.5 s0 it 16 full  $  66440 best 0.4512 logNEI -6.73 bound 1/3 6.0s
+10:54:11 tiered k0.5 s0 it 17 full  $  70640 best 0.4512 logNEI -7.19 bound 3/3 4.3s
+10:54:15 tiered k0.5 s0 it 18 reuse $  73340 best 0.4512 logNEI -6.96 bound 0/2 4.6s
+10:54:21 tiered k0.5 s0 it 19 reuse $  76040 best 0.4512 logNEI -6.10 bound 0/2 5.7s
+10:54:27 tiered k0.5 s0 it 20 reuse $  78740 best 0.4512 logNEI -6.81 bound 0/2 6.0s
+10:54:33 tiered k0.5 s0 it 21 full  $  82940 best 0.4512 logNEI -7.03 bound 2/3 5.9s
+10:54:39 tiered k0.5 s0 it 22 full  $  87140 best 0.4512 logNEI -6.73 bound 2/3 6.1s
+10:54:45 tiered k0.5 s0 it 23 reuse $  89840 best 0.4512 logNEI -6.78 bound 1/2 5.7s
+10:54:50 tiered k0.5 s0 it 24 reuse $  92540 best 0.4512 logNEI -7.01 bound 0/2 5.4s
+10:54:56 tiered k0.5 s0 it 25 reuse $  95240 best 0.4512 logNEI -6.94 bound 1/2 5.6s
+10:55:02 tiered k0.5 s0 it 26 full  $  99440 best 0.4519 logNEI -7.34 bound 0/3 5.7s
+10:55:03 done in 123s

@@ -95,3 +95,21 @@
 10:52:13 start ('ax_ei', 0.5, 11) cap 1.0 GB
 10:52:58 done ('ax_ei', 0.5, 11) 45s
 10:52:58 start ('tiered_lib', 0.5, 0) cap 1.0 GB
+10:55:08 done ('tiered_lib', 0.5, 0) 130s
+10:55:08 start ('tiered_lib', 0.5, 1) cap 1.0 GB
+10:57:08 done ('tiered_lib', 0.5, 1) 120s
+10:57:08 start ('tiered_lib', 0.5, 2) cap 1.0 GB
+10:58:58 done ('tiered_lib', 0.5, 2) 110s
+10:58:59 start ('tiered_lib', 0.5, 3) cap 1.0 GB
+11:00:44 done ('tiered_lib', 0.5, 3) 105s
+11:00:44 start ('tiered_lib', 0.5, 4) cap 1.0 GB
+11:02:34 done ('tiered_lib', 0.5, 4) 110s
+11:02:34 start ('tiered_lib', 0.5, 5) cap 1.0 GB
+11:03:44 done ('tiered_lib', 0.5, 5) 70s
+11:03:44 start ('tiered_lib', 0.5, 6) cap 1.0 GB
+11:05:39 done ('tiered_lib', 0.5, 6) 115s
+11:05:39 start ('tiered_lib', 0.5, 7) cap 1.0 GB
+11:07:09 done ('tiered_lib', 0.5, 7) 90s
+11:07:09 start ('tiered_lib', 0.5, 8) cap 1.0 GB
+11:09:09 done ('tiered_lib', 0.5, 8) 120s
+11:09:09 start ('tiered_lib', 0.5, 9) cap 1.0 GB
