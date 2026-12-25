@@ -21,6 +21,16 @@ matches the data sheet, and C18, C19, C33 and D7 have moved clear
 option C). The CPL sat 100 mm off the Gerbers in Y until Dec 22, and now matches them
 ([below](#the-cpls-100-mm-y-offset-fixed-dec-22)).
 
+**JLCPCB's hold of Dec 24: the boards are assembled with their vias in pads.** 291 vias sit open in SMD pads, which
+KiCad's default rules allow, and Sterling chose to have the five boards assembled as they are. A DRC rule now flags
+those vias, and `export.py` runs eleven checks the way an assembler would and writes no order files unless each
+failure has a written override ([below](#jlcpcbs-via-in-pad-hold-dec-24-checks-that-run-before-an-order-goes-out)).
+Solder can wick into those vias, so every single short and open on the gate chain was simulated. A few leave the gate
+on: a bridge between U57's pins 4 and 5, both with vias, turns GATE_OUT on with GATE_REQ low (simulated). **Before any
+laser is connected, run [`bring-up/CHECKLIST.md`](bring-up/CHECKLIST.md) on each board.** It lists the joints to
+inspect and the bench step that finds each dangerous fault
+([below](#solder-faults-in-the-gate-chain-dec-25-what-to-check-before-a-laser-is-connected)).
+
 - **Cost.**
   - 5 bare boards from JLCPCB: **$40.70** (quoted live, 2026-12-17).
   - 5 assembled boards: about **$388** for the boards, the parts and the assembly. Delivered with UPS and JLC's 35 %
@@ -108,6 +118,7 @@ chain (the G9SE and the interlocks).
 | **ngspice: 0-10 V laser power** (DAC, op-amp, cable, the laser's input) | Settles to 1 LSB in 13.9 µs, against the laser's 100 µs. No overshoot, at most 5 mV at power-up, and the output only falls at power loss (simulated). When ARM drops, as on an MCU reset, the clamp holds the input at 104 mV or less, under the 1 V that commands 10 % power, and the gate is off at the same moment (simulated). Full scale reads 9.970 V, 0.30 % low: calibrate it in firmware. Noise is 1.0 mV rms (estimate). | [`sim/spice/`](sim/spice/) |
 | **ngspice: gate and watchdogs** | When the XY2-100 stream stops, the gate drops in 27-38 µs. When the firmware hangs, it drops in 3.3-6.1 ms (simulated, at every tolerance corner). Neither watchdog trips in normal running: the shortest windows are 2.7× and 1.7× the normal period. | [`sim/spice/`](sim/spice/) |
 | **ngspice: gate permits** | An O₂ or valve drop cuts the gate in 41-201 µs, and a host stop in 162-333 ms. The dwell limit is 75-134 ms, or 324-574 ms with JP2. The latch keeps the gate off until RESET (simulated). The run found a power-up bug, now fixed on the board: with no host, P2 now stays false at power-up and a RESET leaves the gate off (simulated). | [`sim/spice/`](sim/spice/) |
+| **ngspice: single solder faults in the gate chain** (every short between neighboring pins and every open joint, from the routed board; Dec 25) | Of 423 faults, 53 can turn the gate on when it must be off, 20 of them at a via joint. The worst is a bridge between U57 pins 4 and 5: GATE_OUT then follows ARM alone (11.3 V with GATE_REQ low). Each of the 53 is found by a step of [`bring-up/CHECKLIST.md`](bring-up/CHECKLIST.md) before a laser is connected; 50 latent faults show nothing on the bench (simulated; 84 faults reasoned, estimate). | [`sim/spice/FAULTS.md`](sim/spice/FAULTS.md) |
 | **ngspice: 24 V input** (TVS, reverse polarity, inrush, load dump) | Fine on the cabinet's 24 V supply (simulated). Reverse polarity leaves the buck's input at −0.02 V for the first millisecond and −0.5 V at DC, at microamps. Hot-plugging peaks at 25.4 V. A 58 V load dump passes without the TVS conducting. A 0.5 kV surge blows F1 within 8 µs, but until then takes the buck's input to 66-99 V against its 100 V rating (C1's ESR 0.3-1 Ω), and to 149 V if the fuse were slower; it also puts up to 473 V across the 100 V reverse diode. A rev A1 item if the 24 V wiring can ever carry surges. | [`sim/spice/`](sim/spice/) |
 | **ngspice: isolated supplies** | Both isolated rails regulate from empty to full load: +3V3_H at 3.298-3.300 V and +5V_L at 4.999-5.000 V, with at least 1.8 V of regulator headroom (simulated). | [`sim/spice/`](sim/spice/) |
 | **Signal integrity on the board** (2D field solver + ngspice on the routed copper) | The RS-422 pairs are 94-117 Ω differential, but each leg is only 18-31 mm, so they are lumped wires: the cable and the head's termination set the signal (simulated). Crosstalk is small: clock onto the gate path 5 mV against a 0.8 V margin, gate onto the analog chain 2 mV against 25 mV; the worst of 154 cases is 374 mV against 0.8 V. No copper crosses a barrier; what crosses is 24-25 pF of module capacitance per barrier (measured, simulated). | [`sim/si/`](sim/si/) |
@@ -377,6 +388,78 @@ made, without touching them.
   QFP or BGA.
 - **Vias near pads for ink-plugged vias.** Our vias are tented, not plugged.
 
+## Solder faults in the gate chain (Dec 25): what to check before a laser is connected
+
+With 291 vias open in SMD pads, the likeliest assembly faults are joints starved by solder wicking into a via (opens)
+and bridges from the solder that comes back up (estimate,
+[`review/2026-12-25/jlcdfm/`](review/2026-12-25/jlcdfm/REPORT.md)). So every single short between neighboring pins and
+every single open joint on the gate, permit, watchdog and dwell chain was simulated, starting with the joints that
+have vias, and the results were turned into a bench list.
+
+**The bench list:** [`bring-up/CHECKLIST.md`](bring-up/CHECKLIST.md), one page: the joints to look at under a loupe,
+the unpowered resistance checks, and eleven powered steps with a 2.0 kΩ dummy load on J3. Every dangerous fault the
+simulation found is caught by at least one of them **before any laser is connected**.
+
+**How it was simulated** ([`sim/spice/FAULTS.md`](sim/spice/FAULTS.md)): one ngspice netlist of the whole chain
+(U10-U13, U50-U57, U20, U21, Q2, U27, the field inputs, the Pico's pins), with a pin-accurate model of each IC, so a
+fault is an edit at a real pin. The fault list comes from the routed board: 423 faults (157 shorts between neighboring
+pads, 266 opens), 207 of them at a pad with a via. 339 were simulated; 84, mostly supply-pin opens, are reasoned from
+the data sheets (estimates). Each runs through the same steps as the bench list, and GATE_OUT is checked for being on
+with GATE_REQ low, with a permit missing, past T_max, after the watchdogs' inputs stop, and without a RESET.
+
+| Class | Meaning | Faults | At a via joint |
+|---|---|---|---|
+| **Dangerous** | GATE_OUT can be on with GATE_REQ low, with a permit missing, or past T_max | **53** (11 only as sub-µs pulses) | 20 |
+| Indeterminate | a node sits between the logic thresholds; 9 of these have a dangerous worst case | 29 | 19 |
+| Degraded | only a watchdog or the RESET latch is bypassed; T_max and the permits still bound the gate | 30 | 12 |
+| Latent | the gate is right, but a redundant path is lost | 88 | 40 |
+| No effect | | 85 | 41 |
+| Fail-safe | the gate won't come on, or drops early | 138 | 75 |
+
+**The dangerous faults, and the step of the bench list that finds each** (simulated, E where reasoned):
+
+| Faults | What they do | Found at |
+|---|---|---|
+| U57 4-5, U20 5-6, U27 4-5 (E) | the gate follows ARM alone: on with GATE_REQ low, with no permit, past T_max, with no RESET | step 1 (D5 lit) or 3 (TP44 not 0 V) |
+| U55 4-5, U56 4-5, U56 5-6, U57 5-6; opens of U55:4, U56:6, U57:6 | the permits and the latch are bypassed | step 1 (D62 lit) or 6 |
+| U50 1-2, 2-3, 4-5, U41 3-4, U42 3-4, A1 28-29, A1 31-32; opens of U50:1, U50:2, U50:4, U55:1 | an O₂ or valve drop is masked | step 6 |
+| U51 6-7, C60; opens of U51:7, U55:3, R60 (2) | the host-beat permit never times out | step 7 |
+| U52 6-7, C61, C61:2-C71:2, JP2; opens of U52:5, U52:7, R61 (2) | T_max is lost, or becomes JP2's 430 ms | step 8 |
+| U13 1-2, U13:1 open, A1 10-11 | the gate follows ARM, for up to T_max | step 10 only |
+| U10 and U12 7-8, R10, R38; opens of U10:6, U10:7, U12:6, U12:7, C14 (2), C52 (2) | a watchdog's timing is lost; 11 of these 12 pass only sub-µs pulses | step 3 (D6 dark or flickering) |
+| VCC-pin opens of U50, U52, U55 (E) | the part's output floats | step 2, 4, 6 or 8 |
+
+The main simulated sequence missed U13 1-2: it showed only after a supplementary sequence (RESET while the frames are
+stopped, then frames with GATE_REQ low), added after the hand check below. That is bench step 10.
+
+**Checked by hand** against the schematic's netlist and the data sheets: - **U57 pins 4-5** (GATE_FINAL to +3V3; both
+pads have vias, 0.35 mm apart): GATE_OUT follows ARM alone, ignoring GATE_REQ, the permits, T_max and the latch. A
+separate deck built from the original gate models
+([`sim/spice/handcheck_u57_bridge.py`](sim/spice/handcheck_u57_bridge.py)) gives GATE_OUT 11.3 V with GATE_REQ low,
+and about 143 mA from +3V3 into U57's output, past its 50 mA absolute maximum (simulated, data sheet). D5 lights at
+power-up with the Pico held in reset, which is the first bench step. - **U56 pins 4-5** (PERMIT to +3V3): the latch,
+P1 and P2 are bypassed. T_max still ends each pulse at U57, but the gate comes back without RESET. D62 lights before
+RESET. - **R61 open** (DW_RC): only leakage recharges C61, so DWELL_WIN times out late or never, and T_max is lost
+(the simulation agrees with both 1 MΩ pulls). Only the T_max step (hold GATE_REQ for 0.5 s) shows it. - **U11 pins
+4-5** (ARM to +3V3): both watchdogs are bypassed, and D6 lights at power-up. The frames-stop step finds it. T_max and
+the permits still bound the gate.
+
+**What no bench test finds** (FAULTS.md lists each): 50 latent faults change nothing that can be seen. The ones that
+matter are on the ARM path into U27's IN+ (Q2's joints, U21 pins 5-6, R33), which leave the gate on one opto; the
+ground-pin opens of the logic parts, which leave a logic low at 0.6-0.7 V against V_IL 0.8 V (E); and open decoupling
+capacitors. An open input can also read safe on the day and drift later: 9 indeterminate faults have a dangerous worst
+case (among them U56:4, U56:5, R51, R52 and A1 11-12). Inspection is the only screen for these. A bridge that sat
+powered during a test may have overstressed the part (about 140 mA against a 50 mA rating, E), so replace the part
+rather than only reflowing the joint.
+
+**For rev A1** ([`design/spec.md`](design/spec.md) §7): - move every via off the pads; - give U27's IN+ a second,
+independent channel of GATE_REQ, ARM and PERMIT, so that no single short or open can hold the gate on; - read
+GATE_FINAL back on GP6, so firmware can drop ARM when it disagrees with GATE_REQ; - make "go" the low level at U57,
+whose output sits beside VCC; - put 10 kΩ between each permit net and the Pico; - give the one-shots' timing pins more
+than 0.15 mm.
+
+FAULTS.md adds two more: the O₂ and valve contacts in series, and a self-test at every boot.
+
 ## Found by the pinout review: fixed on this board
 
 A second agent checked every IC's pins against its data sheet without seeing this board's design notes (Dec 17,
@@ -480,7 +563,8 @@ review after the first comment on issue 549:
 | [`kicad/`](kicad/) | KiCad 9 project. The schematic is generated by `gen_sch.py` (the root sheet and six blocks: power, MCU, head, laser, field, permit) and the board by `gen_pcb.py`; `scan-controller.kicad_pcb` is the routed board. `lib/` holds the custom DC-DC footprint, its 3D model and the symbols. `export.py` writes DRC, Gerbers, the JLC BOM and CPL, the STEP and the renders; `jlc_parts.py` and `jlc_assembled.py` read JLC's prices. For JLC's Dec 21 hold: `fix_ps_bodies.py` (the PS1/PS2 fix), `jlc_footprint_check.py` (JLC's footprints against ours: rotations, origins, body collisions), `check_cpl_landing.py` (JLC's pads at the CPL's coordinates) and `plot_ps_fix.py` (the before/after figure). For the Dec 22 CPL offset: `check_cpl_gerbers.py` (the CPL and JLC's footprints over the Gerbers themselves). For the Dec 24 hold: `scan-controller.kicad_dru` (the via-in-pad DRC rule, written by `gen_pcb.py`), `assembly_checks.py` (the order gate's eleven checks), `jlc_bodies.json` (JLC's library bodies and pads for the 77 LCSC parts, so the checks run offline) and `order-overrides.json` (the overrides the gate accepts, each with its reason) |
 | [`kicad/out/`](kicad/out/) | Gerbers and drill (zip), JLC BOM and CPL with the order gate's record (`jlc/ORDER-CHECKS.md`), the assembly checks (`assembly_checks/`, with the board as ordered on Dec 21 and the `f6f40ae` CPL), the JLC footprint check (`jlc_footprint_check/`), `schematic.pdf`, DRC and ERC reports, STEP (zipped), netlist, JLC price reads and the live quote page's screenshot |
 | [`kicad/renders/`](kicad/renders/) | KiCad 3D renders: top, bottom, perspective, front edge, and one per block |
-| [`sim/spice/`](sim/spice/) | ngspice decks (`*.cir`), the Python that writes and runs them, results (`out/*.json`) and plots (`img/`) |
+| [`sim/spice/`](sim/spice/) | ngspice decks (`*.cir`), the Python that writes and runs them, results (`out/*.json`) and plots (`img/`). For the Dec 24 hold: `FAULTS.md` and `faults*.py` (every single short and open on the gate chain, simulated) and `handcheck_u57_bridge.py` (the U57 pins 4-5 bridge, checked in a separate deck) |
+| [`bring-up/`](bring-up/) | `CHECKLIST.md`: the one-page inspection and bench list for the five rev A boards, run before any laser is connected |
 | [`sim/si/`](sim/si/) | On-board signal integrity from the routed copper |
 | [`sim/fields/`](sim/fields/) | Interference from FT-1's neighbors, shielding of the three enclosure options, placement |
 | [`sim/thermal/`](sim/thermal/) | Thermal model of the board in the 1590D |

@@ -1,6 +1,6 @@
 # Circuit simulations of the scan controller (issue 551)
 
-Six ngspice 45.2 simulations of the FT-1 scan controller board ([`design/spec.md`](../../design/spec.md); routed
+Seven ngspice 45.2 simulations of the FT-1 scan controller board ([`design/spec.md`](../../design/spec.md); routed
 board [`kicad/scan-controller.kicad_pcb`](../../kicad/scan-controller.kicad_pcb)). Every number is labeled by where
 it comes from: **simulated** (an ngspice run), **model** (a formula, or a number a model was fitted to), **estimate**,
 **data sheet** or **published**. Part references and values are the board's, from
@@ -22,6 +22,7 @@ case's numbers in `out/<simulation>.json`. Every plot has a 1920 × 1080 copy fo
 | [4. Gate permits](#4-gate-permits-permitpy) (new) | Every permit drops the gate, and the latch keeps it off until RESET. The dwell filter ignores the race at gate edges with 20× margin. With U51 rewired on the board, P2 now stays false at power-up with no host. JP2's dwell limit has thin margin. | O₂ or valve drop → gate low in 41-201 µs; host stops → 162-333 ms; T_max 75-134 ms, or 324-574 ms with JP2 (simulated) |
 | [5. 24 V input](#5-24-v-input-input24py) | Fine on a bench 24 V supply: hot-plug and reverse polarity do no harm. Surges beyond that leave the LM5164 no margin and overstress D1. | Hot-plug peaks at 25.4 V at J1; reverse polarity leaves VIN at −0.02 V for the first ms, about −0.5 V at DC; a 0.5 kV surge takes VIN to 66-99 V before F1 melts (C1's ESR 0.3-1 Ω), against the LM5164's 100 V, and 149 V if F1 held (simulated) |
 | [6. Isolated supplies](#6-isolated-supplies-isosupplypy) | Both isolated rails regulate from empty to full load with plenty of headroom. | +3V3_H 3.298-3.300 V, +5V_L 4.999-5.000 V; regulator headroom ≥ 1.80 V and ≥ 7.02 V (simulated) |
+| [7. Single solder faults in the gate chain](FAULTS.md) (new, Dec 25: `faults.py`) | Every short between neighboring pins and every open joint on the gate, permit, watchdog and dwell chain, from the routed board. 53 of 423 can turn the gate on when it must be off; each is found by a step of [`../../bring-up/CHECKLIST.md`](../../bring-up/CHECKLIST.md) before a laser is connected. | U57 pins 4-5 bridged: GATE_OUT 11.3 V with GATE_REQ low (simulated twice: `faults.py` and `handcheck_u57_bridge.py`); 339 faults simulated, 84 reasoned (estimate) |
 
 ## Fixed on the board (simulated)
 

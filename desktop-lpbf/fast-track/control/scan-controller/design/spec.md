@@ -271,6 +271,14 @@ on the LOGIC side (10 kΩ pull-ups to +3V3); a 1N4148W across each opto LED take
     whose output means "go" when low and sits beside its ground pin. The second channel covers both.
   - An open joint can't be pulled safe from the board side: it leaves the IC's own pin floating, out of reach of
     any resistor on the pad. The second channel and the readback cover opens.
+  - **Keep the Pico's castellations off the permit nets.** IN1-IN4 go straight to A1 pins 29, 31, 32 and 34, so a
+    bridge to the next castellation (A1 28-29, IN1 to GND; A1 31-32, IN2 to IN3) masks an O₂ or valve drop
+    (simulated). Put 10 kΩ or more between each permit net and its Pico pin.
+  - **Give the one-shots' timing pins room.** U51's and U52's pins 6 and 7 are 0.15 mm apart (VSSOP-8 at 0.5 mm
+    pitch, measured), and a bridge there removes the host-beat permit or T_max (simulated). Use a wider package,
+    or a timer that drops the gate when its capacitor is shorted.
+  - `../sim/spice/FAULTS.md` adds two more: the O₂ and valve contacts in series on the 24 V side, so that a bridge
+    between U50's inputs can't mask one of them, and a self-test at every boot that reads GATE_FINAL back.
 
 ## 8. Board
 
