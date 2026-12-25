@@ -3,9 +3,9 @@
     - id: PR1
       scope: L
       check: "Each protection diode sits at its connector and in the path: the copper runs connector pin, diode pad, then on to the protected part, with no branch to the diode and no via before it."
-      src: [A24, B84, E58]
+      src: [A24, B84, E58, F24]
       r2: fail
-      n2: "check_fab.py traced every protected line through its clamp pad. In the path: CLK_P, SYNC_P, X_N, Y_P, Y_N, ST_P, ST_N (0 to 1.75 mm from the pin's track). On a branch: CLK_N 4.0 mm, SYNC_N 5.1 mm, X_P 7.7 mm, AOUT 4.1 mm, GATE_OUT 11.0 mm. A branch adds about 1 nH per mm between the line and the clamp, so the first nanosecond of a discharge passes the diode. The SP3485EN is the standard part (2 kV human-body class), not the ESD-hardened one, so the diode does the work. Same in rev A."
+      n2: "check_fab.py traced every protected line through its clamp pad. In the path: CLK_P, SYNC_P, X_N, Y_P, Y_N, ST_P, ST_N (0 to 1.75 mm from the pin's track). On a branch: CLK_N 4.0 mm, SYNC_N 5.1 mm, X_P 7.7 mm, AOUT 4.1 mm, GATE_OUT 11.0 mm. A branch adds about 1 nH per mm between the line and the clamp, so the first nanosecond of a discharge passes the diode. The SP3485EN is the standard part (2 kV human-body class), not the ESD-hardened one, so the diode does the work. Same in rev A. Cross-check: the placement review's copper reader gives the same branches (11.0, 7.7, 5.1, 4.1 and 4.1 mm), and a drawing of each net here shows them. The installed review calls D10 and D11 'at the pin'; it read the netlist, and in copper D11 sits 1.5 mm from J3 pin 1 but is connected the long way round."
     - id: PR2
       scope: L
       check: "Each protection diode's ground pad reaches its ground plane through a via at the pad, not through a length of track, and no unprotected track runs beside the stretch between connector and diode."
@@ -31,14 +31,14 @@
     - id: LY1
       scope: L
       check: "Each supply pin has its bypass capacitor at that pin (isolator makers ask for 2 mm), with the capacitor's ground end on the plane through its own via. A capacitor at an enable or other pin tied to the rail does not count."
-      src: [A13, A30, B37, B88, E37, E38, E39, A39]
+      src: [A13, A30, B37, B88, E37, E38, E39, A39, F14, F23]
       dis: "How close and how connected is argued. Isolator makers give 2 mm; Altium's checklist accepts 15 mm; Hubing says position hardly matters when power and ground planes are 0.5 mm apart or less, and matters a lot when they are 1 mm apart, as here. Some authors route the supply through the capacitor to the pin, others put separate vias on each. Value recipes differ too (one 100 nF, one 1 uF, or several values)."
       r2: fail
-      n2: "check_layout.py measured pad edge to pad edge for 55 supply pins. Most are 1.2 to 2.6 mm. Outside: U23 pin 1 (VDD1) 6.7 mm, because C37 sits at pins 7 and 8 (the enable); U34, U35, U36 pin 8 (VCC) 6.3 mm, because C27 to C29 sit at pins 2 and 3 (the enables); U52 pin 8 3.4 mm; U20 pin 8 5.1 mm; U30 input 12.8 mm from C19. At these speeds (2 Mbit/s, edges of a few ns) the extra 5 to 8 nH costs tens of millivolts, so this is a next-layout item, not a fault. The Pico's 3.3 V pin has no capacitor of its own within 50 mm; the module carries its own."
+      n2: "check_layout.py measured pad edge to pad edge for 55 supply pins. Most are 1.2 to 2.6 mm. Outside: U23 pin 1 (VDD1) 6.7 mm, because C37 sits at pins 7 and 8 (the enable); U34, U35, U36 pin 8 (VCC) 6.3 mm, because C27 to C29 sit at pins 2 and 3 (the enables); U52 pin 8 3.4 mm; U20 pin 8 5.1 mm; U30 input 12.8 mm from C19. At these speeds (2 Mbit/s, edges of a few ns) the extra 5 to 8 nH costs tens of millivolts, so this is a next-layout item, not a fault. The Pico's 3.3 V pin has no capacitor of its own within 50 mm; the module carries its own. Cross-check: the placement review measured the same distances (U23 pin 1 6.7 mm, U34 to U36 pin 8 6.3 mm with 10 to 11 mm of copper, U52 3.4 mm, U30 input 12.8 mm)."
     - id: LY2
       scope: L
       check: "Every signal track runs beside a continuous ground reference on the adjacent layer for its whole length, and the layer stack was chosen so that each routing layer has one. Fast module pins are treated as fast whatever their toggle rate."
-      src: [A31, A33, E29, E32, E33, E35, E36, B43, C101, E54]
+      src: [A31, A33, E29, E32, E33, E35, E36, B43, C101, E54, F66]
       dis: "Stack choice is argued: Hartley and Hubing prefer ground on both inner layers with power routed as tracks; TI's isolator guide and Analog Devices still draw signal, ground, power, signal. Peterson accepts slow signals crossing a gap; Ritchey's test board is cited as showing that gaps matter less than taught when a plane is close."
       r2: fail
       n2: "The stack is signal / solid ground / signal and pour / signal and pour. check_fabasm.py: In1 has no tracks and one unbroken pour per domain (good), but most routing is on In2 (2,803 mm, against 1,532 mm on top and 1,018 mm on the bottom), whose only near reference is the bottom pour, itself cut by the bottom tracks; the solid plane is 1.07 mm away. check_layout.py: 942 of 5,352 mm of track has no copper on the adjacent layer (WD_HB 39.6 of 91.5 mm, XY_STATUS 34.2, PERMIT 30.1, DAC_CS 29.9, ARM 26.8). The repo's signal-integrity study already found the consequence that matters (WD_HB under three signals, 197 mV pickup against 2.0 V) and lists the reroute. No limit is crossed (worst simulated crosstalk 47 % of its limit), so this costs margin against outside interference, not function."
@@ -66,7 +66,7 @@
     - id: LY6
       scope: L
       check: "Through-hole pins on pours have thermal-relief spokes wide enough for their current, and both pads of each small chip part see similar copper, so parts do not tombstone."
-      src: [A43, A44, C42, E71, E72]
+      src: [A43, A44, C42, E71, E72, F10]
       dis: "One experienced forum poster connects power pins solidly and leaves soldering to the assembler; JLCPCB calls spokes on ground connections mandatory for its selective soldering. Two posters say 0805 and larger parts do not tombstone whatever the copper."
       r2: pass
       n2: "check_more.py: every zone uses spokes 0.4 mm wide with a 0.3 mm gap; only the mounting holes, U1 and U22 (heat) connect solidly. JLCPCB asks for a 0.4 to 0.6 mm gap; 0.3 mm is a little under."
@@ -116,7 +116,7 @@
     - id: FB4
       scope: F
       check: "The outline is one closed shape on one layer, and inside corners have a radius the router can cut."
-      src: [C12, C13, C58]
+      src: [C12, C13, C58, F35]
       r2: pass
       n2: "Five lines and one arc (the 6 mm radius notch) form one closed outline; no cutouts."
     - id: FB5
@@ -137,24 +137,24 @@
       src: [C17, C18, C20, C22, E07, E08]
       dis: "JLCPCB's pages say both to draw the covering in the files and to rely on the order option. NCAB says mask alone does not reliably close a 0.3 mm hole; Altium's summary treats plain tenting as acceptable."
       r2: pass
-      n2: "check_vias.py: all 351 vias are covered on both sides in the board file, except U1's four through the pad opening. Seven holes are 0.10 to 0.13 mm from a pad of their own net (U41 to U44 pin 4 at 0.102 mm, U10 pin 8, U51 pin 2, U12 pin 3), and eleven more at 0.15 to 0.16 mm: if the mask does not close them they can take a little solder from that pad, on the same net."
+      n2: "check_vias.py: all 351 vias are covered on both sides in the board file, except U1's four through the pad opening. Seven holes are 0.10 to 0.13 mm from a pad of their own net (U41 to U44 pin 4 at 0.102 mm, U10 pin 8, U51 pin 2, U12 pin 3), and eleven more at 0.15 to 0.16 mm: if the mask does not close them they can take a little solder from that pad, on the same net. Cross-check: the layout review lists the same seven and eleven, and proposes running the via mover again at 0.20 mm."
     - id: FB8
       scope: F
       check: "No open via lies in or touches the pad of a chip part or a fine-pitch lead; a via that must be in a pad is ordered filled and capped."
-      src: [C19, C21, A45, E70]
+      src: [C19, C21, A45, E70, F20]
       dis: "JLCPCB's assembly FAQ says such an order normally continues and ships; this board's rev A order was paused for it. One forum poster accepts 0.15 mm vias under passives."
       r2: pass
       n2: "This is the fault round 2 exists to fix. check_vias.py and the repo's own check, re-run here, both find 0 of 351 vias in or within 0.10 mm of a pad of another kind; rev A had 291 of 343."
     - id: FB9
       scope: F
       check: "Silkscreen text is at least as tall and as thick as the fabricator prints legibly (JLCPCB: 1.0 mm tall, 0.15 mm stroke), and the rule check is set to those numbers."
-      src: [C23, A54]
+      src: [C23, A54, F22]
       r2: fail
-      n2: "check_layout.py: 227 of 248 texts are 0.8 mm tall with a 0.12 mm stroke. The board's rule check allows 0.6 mm and 0.10 mm, so it does not report them. JLCPCB widens thin strokes and does not promise legibility below its minimum. Assembly does not use the legend; a person finding R51 with a probe does."
+      n2: "check_layout.py: 227 of 248 texts are 0.8 mm tall with a 0.12 mm stroke. The board's rule check allows 0.6 mm and 0.10 mm, so it does not report them. JLCPCB widens thin strokes and does not promise legibility below its minimum. Assembly does not use the legend; a person finding R51 with a probe does. Cross-check: the layout review found the same sizes, and gerber_read.py reads 2,683 of 3,577 mm of top silkscreen stroke as 0.12 mm wide in the Gerber itself."
     - id: FB10
       scope: F
       check: "Silkscreen stays 0.15 mm clear of pad openings, and the marks that matter (pin 1, polarity, connector labels) are still whole after the fabricator clips the rest."
-      src: [C24, C46, A61]
+      src: [C24, C46, A61, F22]
       r2: fail
       n2: "The repo's order check counts 127 silkscreen items within 0.15 mm of a pad opening on round 2 (120 on rev A); KiCad reports 85 over copper. JLCPCB removes those parts of the legend. Which marks lose a piece was not listed; the layout review checked pin 1 and polarity against the placement file, which is what the assembler uses."
     - id: FB11

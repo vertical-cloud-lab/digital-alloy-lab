@@ -4,7 +4,7 @@
   - id: IS1
     scope: L
     check: "No net, pour or trace is common to both sides of an isolation barrier; only isolators, optocouplers and isolated DC-DC modules straddle it, and all layers are free of copper under them."
-    src: [A22, A23, A32, E28, E73, B31, B38]
+    src: [A22, A23, A32, E28, E73, B31, B38, F12]
     dis: "Whether to add a capacitor between isolated grounds for RF is not agreed (see IS4)."
     r2: pass
     n2: "`scripts/check_layout.py`: no copper in the 15 keep-out bands on any layer. `scripts/check_rest.py`: no net has pads in two domains. The layout review's netlist rebuilt from the Gerbers has no shorts."
@@ -18,37 +18,37 @@
   - id: IS3
     scope: L
     check: "Each barrier is labeled with its insulation grade and the voltages on both sides, and its real smallest distance (often a part's own pads, not the drawn band) meets the table for that grade; any shortfall has a recorded acceptance."
-    src: [E12, E13, E14, E15, E16, E76, E00, E01]
+    src: [E12, E13, E14, E15, E16, E76, E00, E01, F57]
     dis: "JLCPCB's blog and IPC-2221B give different spacing figures for the same voltage; IEC 60664-1 figures depend on pollution degree and material group."
     r2: pass
     n2: "Measured here (`out/rest_round2.json`): 3.50 mm between pours, but 0.95 mm between pins 2 and 3 of PS1 and of PS2, which is the real barrier. Both sides are extra-low voltage, so the barrier is functional, and the board README records the 0.95 mm and accepts it. The silkscreen still says 'ISOLATION BARRIER 3.5 mm'."
   - id: IS4
     scope: C
     check: "For each isolated ground there is a stated path for common-mode current (a resistor in parallel with a capacitor to chassis, a stitching capacitor or a choke), with the capacitor's voltage rating and the copper gap around it in agreement."
-    src: [B30, E45, E75, A23]
-    dis: "Values and whether to fit the pair at all vary by source."
+    src: [B30, E45, E75, A23, F15]
+    dis: "Values and whether to fit the pair at all vary by source. The top-voted Stack Exchange answer (score 88) bonds signal ground straight to the case at every mounting hole and rejects a resistor and capacitor link; other answers in the same thread keep the grounds apart and join them at the supply."
     r2: fail
-    n2: "Known. The head side has 1 M and 4.7 nF, 1 kV to chassis, but CHASSIS copper is 0.30 mm from GND_H at MH2 (measured; Dec 23 review), less than a 1 kV capacitor implies. The laser side has no tie at all: the board's simulation puts 91 % of a fast common-mode step on the laser cable across that barrier. The README gives an off-board fix for rev A (4.7 nF, 1 kV with 1 M from J3's GND_L pin to the box)."
+    n2: "Known. The head side has 1 M and 4.7 nF, 1 kV to chassis, but CHASSIS copper is 0.30 mm from GND_H at MH2 (measured; Dec 23 review), less than a 1 kV capacitor implies. The laser side has no tie at all: the board's simulation puts 91 % of a fast common-mode step on the laser cable across that barrier. The README gives an off-board fix for rev A (4.7 nF, 1 kV with 1 M from J3's GND_L pin to the box). One number to carry into the fix: the installed review's patch for a GND_L tie to chassis assumes 3.5 mm between CHASSIS and GND_H copper; on the board it is 0.30 mm at MH2 (check_rest.py, and the layout review's own data)."
     r3: fail
     n3: "The study README lists the GND_L tie as 'not in the circuit yet'."
   - id: IS5
     scope: C
     check: "The connection of every plated mounting hole is a recorded decision (which ground, through what), and the set of holes makes no unintended DC path between isolated domains through the enclosure."
-    src: [A50, E44, E46]
+    src: [A50, E44, E46, F16]
     dis: "One forum voice says leave everything floating; EMC teachers bond logic ground to chassis, one at the I/O edge and one at the power entry."
     r2: fail
     n2: "Known: MH1 and MH4 are plated with no net though the spec says all four holes are CHASSIS (read from the board). MH2 is CHASSIS (head side, through 1 M and 4.7 nF) and MH3 is tied to logic ground through 0 ohm, so the box joins the two only through the 1 M: no unintended path."
   - id: IS6
     scope: P
     check: "A cable shield reaches the enclosure through the connector's metal shell, bonded all round at the panel; a trace from the shell's board pins to a mounting hole is a pigtail and is not the only bond. Bond points are bare metal."
-    src: [E42, E43, E47, D24, D46]
-    dis: "One end or both: EMC teachers say both ends, all round; one-end grounding survives for low-frequency electric-field shields. One head maker lists the D-sub shell as not connected at the head."
+    src: [E42, E43, E47, D24, D46, F51]
+    dis: "One end or both: EMC teachers say both ends, all round; one-end grounding survives for low-frequency electric-field shields. One head maker lists the D-sub shell as not connected at the head. Stack Exchange answers split the same way: one accepted answer grounds the shield at the receiving end only, others bond it to the enclosure at both ends."
     r2: unknown
     n2: "On the board the DB-25's shell pads reach MH2 through 10 mm of track (measured). Whether the shell also meets the box wall metal to metal, and whether the die-cast box is bare there, is an enclosure question (see the installed review)."
   - id: IS7
     scope: P
     check: "An isolated RS-422 or RS-485 common is referenced to the far device's ground at exactly one point, on purpose; a floating reference is measured before it is trusted."
-    src: [D22, D23, B50, E22, D25]
+    src: [D22, D23, B50, E22, D25, F43]
     dis: "SCANLAB tells users to earth the head supply's ground; IPG's scanner manual says not to earth its supply return; TI says isolate, then reference the floating side at one point."
     r2: unknown
     n2: "SCANLAB's sheet (read here) gives the hurrySCAN's DB-25 no ground pin, so GND_H meets the head only through 1 M and 4.7 nF to chassis and through the receivers' inputs. Measure GND_H against the head's supply ground at first power-up, at DC and with the galvos and laser running. TP31 (GNDH) is there if a wire is needed."
@@ -77,14 +77,14 @@
   - id: RS2
     scope: C
     check: "Termination sits only at the receiving end of each pair, at the receiver's pins."
-    src: [D20, B44]
+    src: [D20, B44, F44]
     dis: "TI's multipoint RS-485 note terminates both cable ends; for point-to-point RS-422 the makers read here terminate the receiver only."
     r2: pass
     n2: "No terminators on the five outgoing pairs; R20 (120 ohm) across the STATUS pair at U38."
   - id: RS3
     scope: C
     check: "The idle differential voltage set by fail-safe bias exceeds the receiver threshold with margin (TI's target: 250 mV), with the cable unplugged and with the far end unpowered, and firmware reads a steady level as 'no status'."
-    src: [B45, D21]
+    src: [B45, D21, F44]
     dis: "TI's note derives a lower bias resistance for the same target and notes that receivers with built-in fail-safe need less."
     r2: pass
     n2: "680 ohm each side of 120 ohm on 3.3 V: 268 mV, 0.24 V at a 3.0 V rail. Thin against 250 mV but above the 200 mV threshold. The README already tells firmware not to read a high STATUS as 'head OK'."
@@ -130,8 +130,8 @@
   - id: RS10
     scope: C
     check: "The TVS's clamping voltage is compared with the transceiver's absolute maximum, and where it is higher, pulse-rated series resistors (10-20 ohm) sit between TVS and transceiver."
-    src: [B49, E60]
-    dis: "Whether a resistor is needed depends on the residual current the transceiver's own protection must carry; TI shows the calculation."
+    src: [B49, E60, F45]
+    dis: "Whether a resistor is needed depends on the residual current the transceiver's own protection must carry; TI shows the calculation. On Stack Exchange an accepted answer calls this TVS array unsafe for a transceiver rated -8 to +12.5 V, the question notes it is used everywhere, and another answer says it suffices for cabling inside one building."
     r2: fail
     n2: "The PSM712 clamps at up to 19 V at 1 A and 26 V at 17 A; the SP3485's bus pins are rated 15 V with 2 kV of human-body ESD (figures from the makers' sheets as summarized in the research notes). No series resistors are fitted. Cost: a transceiver lost to a hard ESD or burst hit on a cable pin."
 - area: Laser gate, analog command and field inputs
@@ -139,17 +139,17 @@
   - id: LA1
     scope: C
     check: "Every laser-facing output has an off state defined by hardware alone while the microcontroller is unpowered, in reset, in its boot loader or unprogrammed, and with each rail missing or ramping."
-    src: [D48, D52, D53, B72, B56, C82]
+    src: [D48, D52, D53, B72, B56, C82, F42]
     dis: "A forum answer for another microcontroller family accepts a pull-down alone; others ask for a measurement because an upstream part can drive the line."
     r2: pass
     n2: "Simulated (gate and watchdogs, gate permits, analog output): the gate is at 0 V at power-up whichever side comes first, and the analog output stays under 5 mV. Measure it once on a rev A board."
   - id: LA2
     scope: C
     check: "Optocoupler stage: LED off means gate off; LED current is inside the part's range with a guard band; the enable pin is tied; the pull-up is inside the sheet's range; the bypass capacitor is at the part."
-    src: [D51, B52, B53, B54, B55, B56, A20]
+    src: [D51, B52, B53, B54, B55, B56, A20, F13, F46, F61]
     dis: "Makers' sheets differ on the plain 6N137's common-mode transient rating (none guaranteed, 1 kV/us, 5 kV/us)."
     r2: pass
-    n2: "150 ohm from a 3.3 V gate: about 12.7 mA nominal, 9-15 mA at the corners, inside 5-15 mA. Pin 7 tied to the 5 V rail, 1 k pull-ups, bypass capacitors 4-5 mm from the pins (measured). LED off gives NGATE high, which holds the driver off."
+    n2: "150 ohm from a 3.3 V gate: about 11 mA nominal. Counting the gate's own output drop (2.4 V guaranteed at 16 mA from a 3.0 V supply), the low corner is about 7 mA and the high corner about 14 mA, inside 5-15 mA (own arithmetic; an earlier pass here left the output drop out). Pin 7 tied to the 5 V rail, 1 k pull-ups, bypass capacitors 4-5 mm from the pins (measured). LED off gives NGATE high, which holds the driver off."
   - id: LA3
     scope: C
     check: "Gate driver inputs: the voltage that reaches IN+ exceeds its high threshold after any series resistance and the internal pull-down, and IN-'s internal pull-up to the driver's supply cannot lift a low-voltage part above its rating."
@@ -202,7 +202,7 @@
   - id: LA10
     scope: C
     check: "Interlock and permit inputs read 'not permitted' for an open circuit, an unpowered sensor or an unplugged connector."
-    src: [D63, A29]
+    src: [D63, A29, F56]
     r2: pass
     n2: "An input is OK only while current flows in its optocoupler; the host heartbeat must keep toggling."
   - id: LA11
@@ -215,7 +215,7 @@
   - id: LA12
     scope: C
     check: "Off-state current in field wiring cannot switch an optocoupler input on: a resistor across the LED sets a threshold current."
-    src: [B61, A21]
+    src: [B61, A21, F47]
     r2: fail
     n2: "IN1-IN3 have 4.7 k, an indicator LED and the optocoupler LED in series, with only a reverse diode across them. Nothing shunts leakage, so the input switches on at a fraction of a milliamp (my estimate: 0.2-0.5 mA), and 'on' means OK for the O2 and valve permits. Dry contacts leak nothing; a transistor output or a damp terminal can."
   - id: LA13

@@ -22,7 +22,7 @@ Each line: URL, what happened, and where the same content was looked for instead
 - https://redlib.perennialte.ch/r/PrintedCircuitBoard/wiki/pcb_review_tips : Redlib mirror, HTTP 410.
 - https://l.opnxng.com/r/PrintedCircuitBoard/wiki/pcb_review_tips : Redlib mirror, socket hang up.
 
-Result: no item in A-community.jsonl cites Reddit. The only view of the wiki was a search snippet (review-posting rules and layout cleanup tips), which is not cited.
+Result: no item in A-community.jsonl cites Reddit (a later pass through the lab's network read it; see the last section). The only view of the wiki was a search snippet (review-posting rules and layout cleanup tips), which is not cited.
 
 ### Electronics Stack Exchange: not reachable by any route tried
 
@@ -33,7 +33,7 @@ Result: no item in A-community.jsonl cites Reddit. The only view of the wiki was
 - https://www.bing.com/search?q=site:electronics.stackexchange.com+... : returned unrelated results (site filter ignored), so no question URLs could be found.
 - https://www.mojeek.com/search?q=site:electronics.stackexchange.com+... : HTTP 403.
 
-Result: no item cites Stack Exchange. The same topics (decoupling, test points, reset and strap pins, pull resistors, connector pinouts, footprints) were covered from EEVblog threads, the azonenberg checklist, FEDEVEL, Altium and Hackaday instead.
+Result: no item in A-community.jsonl cites Stack Exchange (a later pass read it through its API; see the last section). The same topics (decoupling, test points, reset and strap pins, pull resistors, connector pinouts, footprints) were covered from EEVblog threads, the azonenberg checklist, FEDEVEL, Altium and Hackaday instead.
 
 ### Other
 
@@ -246,3 +246,77 @@ One line per URL: what happened, and what was used instead where there was a sub
 - Ralph Morrison: no text of his own opened. Represented through Barry Olney's column on iconnect007.com.
 - Rick Hartley: the podcast transcript lists the four-layer stacks he rejects but does not state the one he recommends; the ground-on-outer-layers attribution in one item comes from a forum thread and is marked as unconfirmed.
 - IPC-2152, IPC-7351/7352, IPC-A-610, J-STD-001, IEC 60664-1, IEC 62368-1, IEC 61000-4-x, ISO 13849-1 and IEC 61508 are paywalled. Values come from tables of contents on the publisher's site or from pages that reproduce the tables with attribution; each item says which.
+
+## Stack Exchange and Reddit, read through the lab's network (`F-se-reddit.jsonl`)
+
+Both sites refuse GitHub's runners. This pass went out through a lab computer instead: Stack Exchange through its public API, Reddit as plain page loads with no account. Twelve rows rest on the subreddit's wiki and moderator posts, which ask not to be copied to other sites; those rows keep our own one-line check and the link, and no summary of the page.
+
+
+Session of 2026-12-25, about 25 minutes, 110 network requests in total (79 Stack Exchange API calls,
+31 Reddit page loads). Everything went through the local SOCKS tunnel (API calls with curl) or the
+already-running tunneled Chrome (Reddit pages, attached over DevTools). Nothing was signed in to,
+clicked, typed into or solved. No hostname, address or account of this machine is recorded here.
+
+### Reddit
+
+| Route | What came back | What was done |
+|---|---|---|
+| `old.reddit.com/r/PrintedCircuitBoard/wiki/index` in the tunneled Chrome | HTTP 200 but redirected to `/login/`: a login wall saying accounts are now required for old Reddit and offering "continue without an account on reddit.com" | One attempt only. Not retried, nothing clicked. Counted as attempt 1 of 2. |
+| `www.reddit.com/r/PrintedCircuitBoard/wiki/index/` in the tunneled Chrome | HTTP 200, the real wiki page, no login wall, no bot check | Attempt 2 succeeded, so the rest of the Reddit reading used `www.reddit.com` only. |
+| `www.reddit.com/r/PrintedCircuitBoard/top/?t=all` | HTTP 200, but only the first 3 posts are in the server-rendered page; the rest load on scroll | Not scrolled. Used the subreddit search sorted by top (4 searches) to find highly voted threads instead. |
+| Thread pages on `www.reddit.com` | HTTP 200; only the first 19 to 25 comments of each thread are server-rendered, deeper replies sit behind "more replies" | Not expanded (no clicking). Scores quoted in the items are for the comments that were rendered. |
+| Reddit with plain curl through the tunnel | 403 (reported by the caller before this session) | Not retried. |
+| Reddit JSON endpoints (`.json`) | Not tried | Avoided to stay within two attempts at anything that might be walled. |
+
+Reddit pages actually read: the wiki index (review instructions), wiki schematic tips, wiki layout tips,
+wiki BOM tips, the pinned posting rules, the moderator's "fix these issues before posting" list, the
+moderator's RS-485 starter circuit post, three discussion threads on beginners' schematic mistakes,
+beginners' layout mistakes and what reviewers dislike, one thread on owning up to mistakes, and seven
+review-request threads.
+
+Three things to know about the Reddit material:
+
+- **The wiki pages and the two moderator posts carry a copyright notice** that forbids copying their
+  content to another subreddit or website and forbids using it to train software. The items in
+  `F-se-reddit.jsonl` restate the checks in new words and link the page. Do not paste wiki text into
+  the public repository; link it.
+- A first pass over six threads saved the comment scores but not the comment text (a selector bug in
+  my reader), so five of them were loaded a second time. That is why the Reddit page count is higher
+  than the number of distinct pages.
+- When the page text was saved, any dotted-number string that looks like an address was replaced by
+  `[redacted-ip]`. One false positive: a USB specification section number in the schematic-tips page.
+
+### Electronics Stack Exchange
+
+| Route | What came back | What was done |
+|---|---|---|
+| Website HTML with curl | 403 (reported by the caller) | Not retried. |
+| API `api.stackexchange.com/2.3` through the tunnel | 200 on all 79 calls; daily quota went from 297 to 218; no `backoff` field was ever returned | Used throughout, with a custom filter that returns question bodies, answers and comments and leaves out user names. |
+
+The API's `q=` search matches only posts containing every word, so several of the requested topics
+returned nothing useful. These are gaps in the source, not refusals:
+
+| Topic asked for | Result |
+|---|---|
+| XY2-100 galvo interface | 0 results for `XY2-100`; `galvo` returned only unrelated questions. |
+| RP2350 erratum E9 (GPIO pad leakage) | 3 questions mention RP2350, none mentions the erratum. The one used is about the reset-state pull-down on RP2040 and RP2350. |
+| Pico 2 module test points | Not searched on its own; the RP2350 query returned nothing on it. |
+| D-sub connector with mirrored pinout | No question of its own; found only as a highly voted comment on a first-board question. |
+| JLCPCB assembly rotation mistakes | The one hit was unrelated; a general question on pick-and-place rotation references was used. |
+| 74LVC or 74HC slow input edges and when a Schmitt trigger is needed | No direct hit in five differently worded queries. Not covered. |
+| 74LVC1G123 or 74HC123 as a watchdog | One old question on a 74123 against a 4538 as watchdog, plus two questions on 74HC123 power-up behavior and on driving an optocoupler from it. Low scores. |
+| Laser interlock or safety watchdog | One low-score question on wiring an interlock, and one accepted answer on why a vehicle interlock loop uses a current source. No highly voted material. |
+| Digital isolator layout and ground split | Only low-score questions (highest answer score 1). One accepted answer on the isolator's default output state was used. |
+| B0505S minimum load | No question naming the part gives a rule; two questions on similar 1 W isolated modules were used. |
+| SM712 with a series resistor | Nothing on the series resistor; one accepted answer on the SM712's clamping voltage against a transceiver's limits was used. |
+| Constant-on-time buck output capacitor placement and ripple | No direct hit; one accepted answer on how sensitive such controllers are to feedback noise was used. |
+| Optocoupler input threshold for 24 V inputs | The one question on a misbehaving 24 V optocoupler input has no answers. A question on the resistor across the LED was used. |
+| Optocoupler current-transfer-ratio aging margin | 0 results. |
+| Reverse-polarity protection, fuse inrush, chassis ground, cable shield, HASL against ENIG, via in pad, thermal relief, decoupling placement | Found, with accepted or highly voted answers. |
+
+### Not done
+
+- No "top of all time" list beyond the first three posts, and no reading of comment replies hidden
+  behind "more replies".
+- No second page of any Stack Exchange search; each query took the top 5 to 12 results only.
+- Scores are as of 2026-12-25 and will drift.

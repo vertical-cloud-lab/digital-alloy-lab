@@ -4,7 +4,7 @@
   - id: LG1
     scope: C
     check: "Every node whose state matters before firmware runs (driver inputs, enables, safety-related lines) has an external pull to its safe state."
-    src: [A09, B01, C80, D50, D53, A10]
+    src: [A09, B01, C80, D50, D53, A10, F40, F41]
     dis: "Forum commenters prefer a microcontroller's internal pulls for plain inputs. For the RP2350, one write-up asks for 8.2 k or less on lines into gate logic because of erratum E9; the data sheet says the pads reset with the input buffer off, so a weak pull-down holds through reset."
     r2: pass
     n2: "GATE_REQ and WD_HB have 100 k to ground (R8, R9); ARM is made in hardware; the gate driver's inputs have R31-R33. RP2350 data sheet, read here: pads reset with input enable 0 and the pull-down on, and E9 does not act in that state. Firmware must never leave GP8 or GP9 as an enabled, undriven input on an A2 chip."
@@ -17,7 +17,7 @@
   - id: LG3
     scope: C
     check: "No CMOS input floats or rests between thresholds in any state (reset, unplugged cable, unpowered isolated side); unused inputs are tied to a rail."
-    src: [B01, B42, B48, B39]
+    src: [B01, B42, B48, B39, F28, F29]
     dis: "One isolator maker says its enable pins may float (internal pull-up) and in the same sheet advises tying them."
     r2: pass
     n2: "From `design.py`: transceiver enables are hard-wired; isolator enables are tied; the isolators' default levels are chosen by suffix (H or L). Only firmware-owned pins can float: GP15 (AUX, connector not fitted) and GP16 (Ethernet MISO, module not fitted)."
@@ -38,7 +38,7 @@
     r2: pass
     n2: "All pulls on gate inputs are 10 k or less, except the 100 k pull-downs on two driven lines."
     r3: fail
-    n3: "R77-R80 (100 k in series) with R81-R84 (1 M pull-ups): at the data-sheet leakage limit a low reads 0.1 + 0.29 + 0.45 = 0.84 V against a 0.8 V limit, and with the shared 10 k pull-up open, 1 M cannot hold a high (the study's own spot check found the same). Typical leakage is a thousand times smaller, so this is a worst-case margin, and the low-side error reads 'not OK'."
+    n3: "R77-R80 (100 k in series) with R81-R84 (1 M pull-ups): at the data-sheet leakage limit a low reads 0.1 + 0.29 + 0.45 = 0.84 V against a 0.8 V limit, and with the shared 10 k pull-up open, 1 M cannot hold a high (the study's own spot check found the same). The layout review's stock report does the same sum for the TI part and gets 0.48 V typical and 0.94 V at the leakage limit. Typical leakage is a thousand times smaller, so this is a worst-case margin, and the low-side error reads 'not OK'. What is not a margin question: the 1 M and 100 k form a divider, so a healthy low already sits 0.3 V up, at the input of a gate without hysteresis (LG4)."
   - id: LG6
     scope: C
     check: "One-shot timing parts are inside the range the data sheet characterizes, the width is computed with the sheet's K for the real supply and capacitor, and capacitor tolerance, temperature and aging are in the shortest and longest window."
@@ -49,7 +49,8 @@
   - id: LG7
     scope: C
     check: "When a power-on clear releases a one-shot, the levels on its trigger inputs cannot form a trigger (a rising clear with A low and B high starts a full pulse)."
-    src: [B13]
+    src: [B13, F60]
+    dis: "One forum answer says a power-up glitch of tens of nanoseconds matters only to a fast load."
     r2: pass
     n2: "U10 and U12 have A at ground and B low at power-up; U51 was rewired on the board for exactly this, and one case remains and is written down (a host line already stuck on)."
   - id: LG8
@@ -70,7 +71,8 @@
   - id: LG10
     scope: C
     check: "A hardware watchdog on a heartbeat is tested for stuck high, stuck low and toggling too fast; a retriggerable one-shot only catches the first two."
-    src: [D55, D56, D57]
+    src: [D55, D56, D57, F55]
+    dis: "Forum answers go further: one prefers a small separate microcontroller with its own watchdog, another says one-shots are too open to stray pulses for a safety function and proposes a counter."
     r2: fail
     n2: "By design the two watchdogs are time-outs: a line stuck either way drops ARM in 3.3-6.1 ms (simulated), a line toggling too fast does not. The dwell limit (P3) bounds what a runaway loop that still toggles can do. The heartbeat must come from the main loop after its own checks: a firmware rule, not checked here."
   - id: LG11
@@ -90,7 +92,7 @@
     r2: pass
     n2: "Each input's source, from `design.py`: logic outputs (ARM, permit read-backs through 1 k), isolator outputs (XY_STATUS, LASER_PG), a jumper to ground (SERVICE), optocoupler collectors against 10 k (IN1-IN4)."
     r3: fail
-    n3: "R73-R76 put 100 k between IN1-IN4 and GP22, GP26, GP27 and GP28. On an A2 chip those inputs stay near 2.2 V and read high."
+    n3: "R73-R76 put 100 k between IN1-IN4 and GP22, GP26, GP27 and GP28. On an A2 chip, with the input buffer left on, such a pin stays near 2.2 V when the line goes low and reads high ('not OK'). Two firmware conditions follow, on any stepping: the pad's own pull-down, on by default after reset and 36 to 113 k by the data sheet, must be switched off, or a high line reads 0.8 to 1.7 V at the pin (own arithmetic); and on A2 the input buffer may be on only while reading. Neither touches the hardware permit chain, which does not go through the Pico. The gate review found the same pad pull-down from the other side (R51 open)."
   - id: MC2
     scope: P
     check: "The chip stepping the design accepts is written down, and each module's stepping is read (package marking, or CHIP_ID in firmware) before the design relies on it."
@@ -101,7 +103,7 @@
   - id: MC3
     scope: C
     check: "Any active-low control line driven by a GPIO has an external pull-up, so it idles inactive while the pad sits pulled down in reset."
-    src: [C81, B62]
+    src: [C81, B62, F40, F67]
     r2: fail
     n2: "DAC_CS (GP13) goes to the isolator with no pull-up, so the DAC is selected during reset. Low cost: with no clock the DAC8551 latches nothing, it powers up at zero scale, and the clamp holds the output while ARM is low."
   - id: MC4
@@ -121,7 +123,7 @@
   - id: MC6
     scope: L
     check: "The carrier's land pattern and paste openings follow the module's data sheet, and nothing on the carrier lies under the module's bare test points."
-    src: [C95, C96, C97, C51, A52, A53, C59]
+    src: [C95, C96, C97, C51, A52, A53, C59, F59]
     r2: pass
     n2: "`scripts/check_pico_tp.py`: the footprint's six test pads sit exactly on the data sheet's Figure 5 positions; the seventh point, new on the Pico 2 (1.1 V core rail), has no pad, via or track within 0.5 mm on the top layer. 40 paste zones of 3.8 x 2.2 mm and the four USB shell pads are there."
   - id: MC7

@@ -1,29 +1,29 @@
 {
- "items": 138,
- "source_rows": 420,
- "source_rows_cited": 420,
- "distinct_pages": 229,
+ "items": 140,
+ "source_rows": 490,
+ "source_rows_cited": 488,
+ "distinct_pages": 283,
  "rows_by_kind": {
   "standard": 13,
   "part maker's data sheet or application note": 201,
   "the fabricator's and assembler's own pages (JLCPCB)": 60,
   "a company's design guide (Altium, Sierra Circuits and others)": 30,
   "a teacher's or reviewer's article, talk or checklist": 75,
-  "forum post or thread": 41
+  "forum post or thread": 111
  },
  "round2": {
   "pass": 85,
-  "unknown": 26,
-  "fail": 25,
+  "unknown": 27,
+  "fail": 26,
   "na": 2
  },
  "round3": {
   "unknown": 23,
   "pass": 41,
   "fail": 16,
-  "na": 58
+  "na": 60
  },
- "items_with_disagreement": 60,
+ "items_with_disagreement": 63,
  "by_area": {
   "Schematic and parts": {
    "round2": {
@@ -170,10 +170,10 @@
   "Test points and bring-up": {
    "round2": {
     "pass": 4,
-    "fail": 1
+    "fail": 2
    },
    "round3": {
-    "na": 3,
+    "na": 4,
     "pass": 1,
     "fail": 1
    }
@@ -182,12 +182,15 @@
    "round2": {
     "fail": 1,
     "pass": 3,
-    "unknown": 2
+    "unknown": 3
    },
    "round3": {
-    "na": 6
+    "na": 7
    }
   }
  },
- "uncited_source_rows": []
+ "uncited_source_rows": [
+  "F06",
+  "F36"
+ ]
 }
