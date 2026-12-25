@@ -166,10 +166,11 @@ def main():
     print("disarmed: shortest upset that reaches 1 V at the laser:", res["disarmed_shortest_upset_that_reaches_1V_ns"])
 
     # trains of upsets, armed: an EFT burst (IEC 61000-4-4: 75 pulses, at 5 kHz or 100 kHz) and a showering arc
-    # (estimate: upsets of 100 ns at 1 MHz for 1 ms). 250 ns per EFT pulse is the bound worked out in NOISE.md.
+    # (estimate: upsets of 100 ns at 1 MHz or 200 ns at 2 MHz, 0.2 ms long). 375 ns per EFT pulse is the bound for a 4 kV pulse
+    # and a 1 kV/us optocoupler, worked out in barrier_cases.py and NOISE.md.
     trains = []
-    for name, W, period, n in (("EFT burst, 5 kHz, 75 pulses", 250e-9, 200e-6, 75),
-                               ("EFT burst, 100 kHz, 75 pulses", 250e-9, 10e-6, 75),
+    for name, W, period, n in (("EFT burst, 5 kHz, 75 pulses", 375e-9, 200e-6, 75),
+                               ("EFT burst, 100 kHz, 75 pulses", 375e-9, 10e-6, 75),
                                ("showering arc, 100 ns upsets at 1 MHz for 0.2 ms (estimate)", 100e-9, 1e-6, 200),
                                ("showering arc, 200 ns upsets at 2 MHz for 0.2 ms (estimate)", 200e-9, 0.5e-6, 400)):
         ups = [(T0 + k * period, W) for k in range(n)]
@@ -185,7 +186,7 @@ def main():
     filt = []
     for cf in (0.0, 4.7e-9, 10e-9, 22e-9, 47e-9):
         row = dict(C_filter_nF=cf * 1e9, tau_us=100 * (cf + 470e-12) * 1e6)
-        for W in (100e-9, 250e-9, 1e-6):
+        for W in (100e-9, 250e-9, 375e-9, 1e-6):
             r = one("filt", armed=True, upsets=[(T0, W)], c_filter=cf, tstop=T0 + W + 12e-6)
             row[f"peak_V_W{W * 1e9:.0f}ns"] = r["peak_V"]
         d = run("edge", deck("edge", armed=True, upsets=[(T0, 60e-6)], c_filter=cf, tstop=T0 + 120e-6, tmax="5n"))
@@ -220,8 +221,8 @@ def plot(res):
         ax.loglog(x, y, "o-", color=col, lw=2, ms=6, label=lab)
     ax.axhline(20000, color="#dc3c3d", lw=1.5, ls="--")
     ax.text(11, 23000, "the laser's 20 µs response (data sheet)", color="#dc3c3d", fontsize=10, va="bottom")
-    ax.axvspan(50, 250, color="#f2a600", alpha=0.15, lw=0)
-    ax.text(112, 0.62, "one EFT or ESD pulse\n(estimate, NOISE.md)", color=INK2, fontsize=9, ha="center", va="bottom")
+    ax.axvspan(100, 375, color="#f2a600", alpha=0.15, lw=0)
+    ax.text(194, 0.62, "one fast-transient pulse:\n0.1 to 0.4 µs (model,\nbarrier_cases.py)", color=INK2, fontsize=9, ha="center", va="bottom")
     ax.set_xlabel("how long the transient holds the optocoupler outputs low, ns", fontsize=11, color=INK)
     ax.set_ylabel("time GATE_OUT spends above 6 V at the laser, ns", fontsize=11, color=INK)
     ax.set_title("A fast transient's false gate is as long as the upset, and far shorter than the laser responds to",

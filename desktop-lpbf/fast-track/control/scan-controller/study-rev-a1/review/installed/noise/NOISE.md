@@ -1,0 +1,271 @@
+# Electrical noise at the scan board as installed
+
+Part of the [installed review](../README.md). Labels: **verified** (read in a board file or a maker's
+document, named each time), **simulated** (ngspice), **model** (a hand formula), **estimate**,
+**suspected** (reasoned, not shown). Scripts: [`false_gate.py`](false_gate.py),
+[`barrier_cases.py`](barrier_cases.py), [`hotplug.py`](hotplug.py); their numbers are in [`out/`](out/).
+Source documents are listed in [`../sources/FACTS.md`](../sources/FACTS.md).
+
+## Short answer
+
+- **No single fast transient can make a gate the laser responds to.** The laser-side stage has no
+  memory, so a false gate lasts only as long as the optocoupler is upset: at most about 0.4 µs for a
+  standard fast-transient pulse of 2 to 4 kV (model), against the 20 µs "typical response time" of
+  IPG's modulation input (data sheet for the 200 W sister model). That is 50 times shorter.
+- **One case is not excluded: sustained ringing at 1 to 2 MHz across the laser barrier** for longer
+  than 20 µs, as an arcing contact on an unsuppressed coil can make. A train of 200 ns upsets at 2 MHz
+  reached 4.7 V behind a 20 µs input, against the 5 V the laser needs (simulated; the train itself is
+  an estimate). It needs the transient to cross the barrier, which three cheap things prevent.
+- **The three things:** a 4.7 nF 1 kV capacitor with 1 MΩ across it from `GND_L` to the chassis at J3;
+  EL2611 optocouplers in place of the plain 6N137; and the laser lead's shield bonded all round at the
+  box. With all three, a 2 kV, 5 ns step straight between the laser's chassis and the box puts about
+  4 kV/µs across a part rated for 10 kV/µs (model). With the tie alone it can be 15 to 25 kV/µs for a
+  few nanoseconds.
+- **Round 3's second gate channel does not help here.** Both optocouplers sit on the same barrier and
+  work with the same polarity, so one transient upsets both (simulated).
+- **A static discharge onto the laser lead's conductors can exceed what the barrier's 0.95 mm gap
+  holds** (model, suspected): 1.9 to 6.9 kV on `GND_L` with no chassis tie, 0.25 kV with one.
+- **Ground loops are small.** With R37 at 0 Ω, about 85 % of the board's 0.1 to 0.16 A return current
+  flows in the PE strap instead of the 0 V wire (model). It does no harm, but it contradicts the wiring
+  plan's rule of one 0 V to PE bond; decide it and write it down.
+- **Hot-plugging J1 is safe for the fuse** (15 to 39 % of its melting energy, simulated), though still
+  not a habit to have.
+
+## 1. Where a transient gets in
+
+The board has three isolated islands besides its logic ground. What each island is tied to decides
+where a transient lands. Verified in `kicad/scan-controller.kicad_pcb` and
+`round2/round2.kicad_pcb` by listing every part with pads on two grounds.
+
+| Island | Tie to the chassis on the board | Tied to what by the wiring | Result |
+|---|---|---|---|
+| `GND` (logic, 24 V return) | R37 0 Ω at MH3, 13 mm from J1 (C51 10 nF not fitted) | Cabinet 0 V through `scan_24v`; the Pi through USB | Solid |
+| `GND_H` (head) | R23 1 MΩ ∥ C32 4.7 nF 1 kV at MH2 and the DB-25 shell | The head's receivers; no ground pin in the cable (SCANLAB's pin-out has none) | Held for fast edges; see section 5 for 60 Hz |
+| `GND_L` (laser) | **none** (only PS2, U20, U21 and U23 bridge it) | The laser's modulation and analog returns | Floats, or follows the laser |
+| `0V_F` (status inputs) | none | Cabinet 0 V at X4:32, the same rail as J1's return | Bypassed by the wiring, harmless |
+
+The `GND_L` tie is not a new idea: the Dec 17 SI study asked for it (`sim/si/README.md`, item 2), the
+main README lists it for rev A1, and the study's README lists it under "not in the circuit yet".
+What is new here is why it matters more than "an AC tie worth fitting":
+
+1. **IPG's guide lists the modulation pair and the analog pair as isolated** (YLR-series user guide,
+   Table 2-6 and page 2-26, for the YLR-200-SM-EOS; the lab's YLR-400-SM-EOS may differ). With such a
+   laser, nothing sets `GND_L`'s voltage: not at DC, and not for a fast edge.
+2. **The plain 6N137 has no common-mode rating.** Everlight's sheet (DPC-0000120 Rev. 8, page 4) shows
+   dashes in both rows for the 6N137, 5 kV/µs minimum for the EL2601 and 10 kV/µs (20 kV/µs with the
+   recommended drive) for the EL2611. Vishay and Avago guarantee 1 kV/µs at a 10 V step for their
+   6N137. The BOM review's "5 kV/µs CMTI" came from LCSC's listing. Verified by reading the PDF.
+3. **Round 3 takes away the one filter rev A had** (section 2).
+
+### How much of a step reaches the barrier (model, `barrier_cases.py`)
+
+A fast step between the laser's chassis and the box, 5 ns rise, per 100 V of step:
+
+| Laser inputs | Lead's shield | No tie | With the 4.7 nF tie |
+|---|---|---|---|
+| Isolated (IPG guide) | Bonded at the box | 24 % of the step, 4.8 kV/µs | 1.0 %, 0.2 kV/µs |
+| Isolated | Bonded at the laser only, or no shield | 89 %, 17.7 kV/µs | 3.8 %, 0.75 kV/µs |
+| Commons tied to the laser's chassis | Not bonded at both ends | 17.6 kV/µs, ringing at 28 MHz | 1.25 kV/µs, ringing at 2 MHz for about 1.3 µs |
+| Commons tied to the laser's chassis | Bonded at both ends | Small: the shield carries the step, and the conductors follow it (not modeled) | Small |
+
+The 89 % agrees with the Dec 17 SI study's 91 %, which was found another way (a field solve of the
+barrier). Inputs: 23.8 pF across the barrier (Dec 17 SI), 100 pF/m from the lead's conductors to its
+shield and 50 pF across the laser's own isolation (both estimates), 1 µH/m and 2 Ω for the lead
+(estimates).
+
+So with no tie and a shield bonded only at the laser, **a 100 V step is already past every 6N137
+grade, the EL2611 included.** With the tie and the shield bonded at the box, a full 2 kV step gives
+4 kV/µs; with the tie but the shield open at the box, 15 to 25 kV/µs. A 2 kV step straight between
+the two chassis is the test level at a port, not what couples onto a 1.35 m lead in practice.
+
+## 2. What an upset does to the gate (simulated, `false_gate.py`)
+
+The deck takes an upset as given: an optocoupler output forced low for a width W. It uses the Dec 17
+gate deck's models of U27 (UCC27517), Q2 and the laser input, read from `sim/spice/models.py`.
+
+![Time the false gate spends above 6 V against the length of the upset](img/false_gate.png)
+
+| State | Upset of 50 ns | 100 ns | 250 ns | 1 µs |
+|---|---|---|---|---|
+| Rev A, armed, gate off (U20 alone holds it) | 8.1 V peak | 10.2 V | 11.2 V for 250 ns | 11.2 V for 1.0 µs |
+| Rev A, disarmed, 35 pF on `ARM_L` (estimate) | 0 V | 0 V | 0.8 V | 11.2 V for 0.74 µs |
+| Round 3 (R33 1 kΩ, both carry the gate), 35 pF | 5.7 V | 9.4 V | 11.2 V for 225 ns | 11.2 V for 0.98 µs |
+
+- **The gate follows the upset.** U27 is a plain gate driver with 13 ns of delay; nothing after the
+  optocouplers stretches or latches a pulse. After a 20 µs first-order input, a 1 µs upset leaves
+  1.2 V and a 5 µs upset 4.7 V.
+- **Rev A, disarmed, swallows upsets up to about 0.25 µs.** U21's upset has to let `ARM_L` rise
+  through R33 (10 kΩ) against Q2's and U27's capacitance. The Dec 17 deck has 5 pF there, which gives
+  28 ns; with 35 pF (my estimate of the real node) it is about 250 ns. Second check by hand: 10 kΩ ×
+  35 pF × ln(5 / (5 − 2.2)) = 0.2 µs to U27's threshold.
+- **Round 3 gives that up.** Its R33 is 1 kΩ because U21 now carries the second gate channel, so the
+  same sum is 20 ns. The two channels then fail together for a transient across this barrier: same
+  barrier, same parts, same polarity (LED on means "go", and an upset pulls both outputs low, which
+  also means "go"). Round 3's second channel is a real gain against a stuck part and a solder fault,
+  which is what it was built for. It is not a second barrier against noise.
+
+### How long can one upset last? (model)
+
+An optocoupler's output is wrong while the slope across it is above its limit, plus its recovery
+(75 ns at 25 °C, 100 ns over temperature, data sheets). For the standard fast-transient pulse (5 ns
+rise, 50 ns wide, IEC 61000-4-4) placed fully across the barrier:
+
+| Pulse | 1 kV/µs part (plain 6N137, other makers) | 10 kV/µs part (EL2611) | With the tie (0.5 % crosses) |
+|---|---|---|---|
+| 2 kV (industrial level, power ports) | 0.33 µs | 0.18 µs | none for a 5 kV/µs or 10 kV/µs part |
+| 4 kV (severe level) | 0.37 µs | 0.22 µs | none for a 5 kV/µs or 10 kV/µs part |
+
+These are 54 to 112 times shorter than 20 µs. Weak points of this bound: it assumes the part recovers
+as fast as its propagation delay after being overdriven by a kilovolt, which no data sheet states
+(Avago's note AN 1043 draws the output disturbed "for the length of the transient"); and the laser's
+20 µs is a "typical response time" for a sister model, with no minimum pulse width given. Both go on
+the bench list.
+
+### Pulse trains (simulated; the trains are estimates)
+
+| Train, armed, gate off | Duty | Peak after a 20 µs input | With 22 nF across `GATE_OUT` |
+|---|---|---|---|
+| IEC burst, 75 pulses at 5 kHz, 375 ns each | 0.2 % | 0.46 V | 0.32 V |
+| IEC burst, 75 pulses at 100 kHz, 375 ns each | 3.8 % | 0.69 V | 0.54 V |
+| Arcing contact, 100 ns upsets at 1 MHz | 10 % | 1.27 V | 1.28 V |
+| Arcing contact, 200 ns upsets at 2 MHz | 40 % | **4.74 V** | 4.72 V |
+
+Second check by hand (`barrier_cases.py`): mean gate = 12 V × duty × 0.93, which gives 0.4 V at
+100 kHz and 4.5 V at 40 % duty. The laser needs 5 V to read "on" (IPG guide: 5 to 24 V).
+
+**What this means.** The IEC bursts are harmless. A showering arc is the case to respect: when a
+contact opens an inductive load with no suppressor, the gap breaks down again and again at up to
+megahertz rates for a millisecond or more (IEC 61000-4-4 annex A; a measurement paper in
+FACTS.md §17). Whether its edges reach this barrier at more than the optocoupler's limit depends on
+the wiring, and I cannot show that they do or do not. A capacitor across the output does not fix a
+long train: it only averages it.
+
+### What a capacitor across `GATE_OUT` does (simulated)
+
+| Capacitor | 250 ns upset peaks at | Real edge delayed by (on / off) |
+|---|---|---|
+| none | 11.2 V | 0 / 0 µs |
+| 4.7 nF | 4.6 V | 0.40 / 0.34 µs |
+| 10 nF | 2.6 V | 0.78 / 0.66 µs |
+| 22 nF | 1.3 V | 1.65 / 1.38 µs |
+| 47 nF | 0.6 V | 3.47 / 2.88 µs |
+
+10 nF is the useful value: it takes a single upset under any threshold and costs 0.8 µs, about 4 % of
+the laser's own response. It belongs on the board as an unpopulated footprint, because the right
+value depends on the laser's real input, and it can also sit at the laser end of the lead.
+
+## 3. Static discharge, connector by connector
+
+Levels: 4 kV contact and 8 kV air is the generic industrial requirement (IEC 61000-6-2); 8 kV contact
+is the standard's top level. The generator is 150 pF through 330 Ω. None of this was tested.
+
+| Where a charged person touches | What takes the discharge | Verdict |
+|---|---|---|
+| Lid, walls, hood, gland nuts, DB-25 shell | The casting, then the PE strap and the cables' shields. `GND` joins the chassis at one point (MH3, 13 mm from J1), so little of it crosses the board | Fine if the PE strap is fitted. It is not in the wire list yet |
+| DB-25 pins (cable off, or the far plug in hand) | PSM712 clamps on every RS-422 line (verified in `design.py`), `GND_H` held by C32 | Fine (data sheet level, not tested) |
+| USB plug or the Pi's end of the cable | The Pico 2's connector shell goes straight to `GND`; D+ and D− have 27 Ω and nothing else (Pico 2 data sheet, appendix B); RP2350 pins are rated 2 kV human-body model | Weakest port. Expect a dropped link rather than damage. The heartbeat permit then drops the gate |
+| J3 pins or the laser lead's free end: `GATE_OUT`, `AOUT` | D11 SMAJ15A at the pin with R34 100 Ω back to the driver; D10 SMAJ12A at the pin with R29 49.9 Ω back to the amplifier (verified in `design.py`) | Fine |
+| J3 pins or the laser lead's free end: **`GND_L`** | Nothing. 150 pF shares its charge with 24 pF (lead off) or about 160 pF (lead on): 3.5 to 6.9 kV, or 1.9 to 3.9 kV, lands across the barrier, whose smallest gap is 0.95 mm at PS2's pins, good for about 2.4 kV at this altitude (estimate) | **Suspected flashover.** With the 4.7 nF tie: 0.12 to 0.25 kV |
+| J4 pins or the status cable's free end | 4.7 kΩ 1206 in series, then two LEDs with a 1N4148W across them; `0V_F` is the cabinet's 0 V | Fine. The 470 Ω on IN4 is the soft one |
+| J1 pins or the 24 V cable's free end | D2 SMBJ58A after F1 and D1; C1 and the ceramics | Fine |
+| RESET button SW2, test points, the Pico | Only reachable with the lid off | Wear a wrist strap with the lid off |
+
+## 4. Ground loops through USB and the PC
+
+Written out, with the loop each one closes.
+
+1. **`GND` is bonded to PE twice:** at the cabinet (X2:8, the wiring plan's single bond) and at the
+   box (R37, 0 Ω, to the casting and its strap). The loop is the `scan_24v` cable and the strap.
+   At DC the return current divides by resistance (model): 12 % in the 0 V core, 85 to 88 % in the
+   strap. That is 0.09 to 0.14 A in a PE conductor. At 60 Hz the loop (about 0.5 m² if the two take
+   different routes) picks up 0.2 mV per µT, a few milliamps. Neither matters electrically.
+   - Keep R37 at 0 Ω. It gives a discharge on the box, and the cables' shield currents, a path that
+     does not cross the logic. The Dec 17 fields study reached the same choice.
+   - Write the second bond into the wiring plan, and add the strap to the wire list.
+   - The option on the board (R37 1 MΩ with C51 10 nF) stays open if a loop ever shows up; with it,
+     20 % of the return current moves to the USB ground instead (model).
+2. **USB ground in parallel with the 24 V return.** The Pico's USB shell and ground are `GND`. If the
+   host's ground is bonded to 0 V or PE (a Pi wired to the cabinet's 0 V, or a mains-earthed laptop),
+   about 3 % of the return current flows in the USB cable (model), and any fast current in that loop
+   crosses the logic plane from the Pico's connector at one end of the board's right edge to MH3 at
+   the other, 78 mm (verified positions).
+   - Plug the cable straight into the host, route it with the 24 V cable and the strap, and keep it at
+     2 m or less. A laptop on its charger is the worst host; a floating Pi is the best.
+   - An isolating USB repeater breaks this loop and is the remedy if links drop when a contactor
+     opens. Not needed in advance.
+3. **The heartbeat adapter** shares the cabinet's 0 V at X4:32 with the status inputs, and lands on a
+   24 V terminal (X4:30) while IN4 is built for 3.3 to 5 V (470 Ω). At 24 V that is 44 mA through the
+   optocoupler's LED, close to its 50 mA limit and above a small indicator LED's rating (model).
+   This is in the machine-fit review's list; it is repeated here because the wiring decides it.
+4. **The laser is on a different building circuit** from the cabinet. The lead's shield, bonded at
+   both ends, joins the two earths. That is wanted (it is what keeps the step off the barrier), and
+   the shield is sized for it; do not open it at one end to "break the loop".
+5. **The laser's commons may bypass the LOGIC|LASER barrier** if the laser ties its returns to its
+   chassis. That is harmless at DC (nothing on the board depends on `GND_L` floating), and it is the
+   "commons tied" rows of section 1 for fast edges.
+6. **The head.** The pin-out sheet names no shield pin and does not say whether the head's 0 V
+   meets its housing. If it does, the ±15 V supplies are earthed through the head's mount, and a
+   second bond in the cabinet would close a loop through the head cable.
+
+## 5. Voltage between the isolated grounds
+
+| Pair | What sets it | Expected | Rating it stands against |
+|---|---|---|---|
+| `GND` to `0V_F` | The same 0 V rail at the cabinet; drop in 2 m of 20 AWG at 0.16 A | About 10 mV (model) | EL357N, 3750 V |
+| `GND` to `GND_H` | R23 1 MΩ to the chassis, and the head's own 0 V through its receivers | Near 0 V if the head's 0 V is earthed anywhere. **About 17 V at 60 Hz** if it is earthed nowhere and the two Class II supplies leak 1 nF each (estimate) | PS1 (RLT), 1000 VDC; isolators 150 kV/µs |
+| `GND` to `GND_L` | Nothing on the board; the laser | Undefined with isolated laser inputs; the laser's chassis voltage otherwise | PS2 (EVISUN), 1500 VDC; the 0.95 mm gap |
+
+- No expected voltage is near a rating. The risk is not breakdown at DC or 60 Hz; it is the fast edge
+  of section 1 and the static charge of section 3.
+- 17 V at 45 µA is a nuisance, not a hazard, but it will confuse anyone probing the head side with an
+  earthed scope. **Bond the ±15 V midpoint to PE at one point** (the wiring plan leaves it open),
+  after checking with a meter whether the head already does it.
+- PS1 is the weaker module (1000 VDC for one minute, RLT's sheet); `design/spec.md` already says so.
+
+## 6. The 24 V supply and hot-plugging
+
+- **Supply standing in.** Until the SDR-240-24 is bought, the board's 24 V comes from the HRP-600-24
+  or a lab supply. The HRP's ripple limit is 150 mV peak to peak against the SDR's 50 mV (data
+  sheets). The board's buck takes 6 to 100 V (LM5164 data sheet), so neither matters to it. On the
+  HRP the board shares a rail with the heaters' DC relays; the entry (F1, D1, D2 at 58 V, 100 V
+  parts) has margin for their switching.
+- **Plugging J1 in live** (simulated, `hotplug.py`): 22 to 41 A for a few microseconds through F1,
+  15 to 39 % of its melting energy (0.0423 A²s, Littelfuse 466 series data sheet); 24 % with my best
+  guesses. By the usual pulse-derating guide for fuses (not re-read today) that is good for thousands
+  of cycles in the nominal case and at least a hundred in the worst. `+24V` peaks at 24 to 28 V, far
+  under D2 and the buck's limit. An earlier figure of 52 % in this review's notes was wrong (it
+  assumed a smaller fuse rating).
+- **Still do not hot-plug as a habit.** The contacts of a pluggable terminal block are not made to
+  break or make 30 A, and EVISUN's sheet for PS2 says hot-plugging is "not supported" (PS2 sits
+  behind the buck's soft start, so J1 does not hot-plug it).
+- **J3 with the laser on.** The pins mate in any order. `GATE_OUT` is off unless a job is running, and
+  `AOUT` is clamped to zero by Q1 when disarmed, so a live plug-in asks nothing of the laser. The
+  risk is the static charge of section 3. Rule: laser key off, then plug.
+- **J2 with the head on.** The RS-422 lines are protected (PSM712). The head may move its mirrors on
+  a half-mated plug. Rule: head supply off, then plug.
+- **USB.** Made for it. With 24 V off and USB in, the Pico and all 3.3 V logic run from USB (D3
+  blocks the board's 5 V rail; verified in `design.py`), and the head and laser sides stay dead.
+  Unplugging USB with 24 V on leaves the board running from its own 5 V; the heartbeat permit drops.
+
+## 7. Checked and found fine
+
+- Reverse voltage on a status input: the 1N4148W spans both LEDs, so a reversed 24 V sees 4.7 kΩ and
+  a diode (verified in `design.py`).
+- Status optocoupler margin: 4.4 mA at 24 V into an EL357N rank A (CTR 80 % minimum) against a
+  0.33 mA pull-up load, nine times over at 25 °C and still three to four times with the LED at half
+  output and the part hot (model from the data sheet's curves).
+- Gate optocoupler drive: 7.3 to 11.8 mA against a 5 mA maximum threshold, inside Avago's 6.3 to
+  10 mA guard band for 20 % LED loss at the low end (model).
+- Isolation ratings against the voltages of section 5.
+- A fast transient on `AOUT`: the laser's analog input responds in 20 µs (IPG guide), and the Dec 17
+  fields study found 2.5 mV against 0.1 V there.
+- The J1 entry against hot-plug overshoot (section 6).
+
+## 8. What I could not check
+
+- No bench work. Every upset width is a model; every train is an estimate.
+- The lab's laser is a YLR-400-SM-EOS. Its guide was not found; the facts above are from the 200 W
+  sister model's. IPG's own page for the specification sheet did not load from the runner.
+- The optocoupler's recovery after a kilovolt of overdrive is not in any data sheet.
+- Real coupling from the machine's contactors and valves to the laser lead: that is the fields
+  rerun's subject ([`../fields/`](../fields/)), and it too is a model.

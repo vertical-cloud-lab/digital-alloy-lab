@@ -1,0 +1,210 @@
+{
+ "label": "simulated (ngspice); cable inductance, ESR and bias loss are estimates; fuse figures are data sheet",
+ "fuse": {
+  "part": "Littelfuse 0466001.NRHF",
+  "I2t_melting_A2s": 0.0423,
+  "R_cold_ohm": 0.075,
+  "pulse_limit_share_by_count": {
+   "100000": 0.22,
+   "10000": 0.29,
+   "1000": 0.38,
+   "100": 0.48
+  }
+ },
+ "nominal": {
+  "L_cable_uH": 1.5999999999999999,
+  "ESR_C1_ohm": 1.0,
+  "C_ceramic_uF": 3.5,
+  "I_peak_A": 29.3095226,
+  "I2t_A2s": 0.01022865971262717,
+  "share_of_melting_I2t": 0.24181228635052412,
+  "V_peak_on_24V": 23.6661041
+ },
+ "worst": {
+  "L_cable_uH": 0.7999999999999999,
+  "ESR_C1_ohm": 0.5,
+  "C_ceramic_uF": 4.4,
+  "I_peak_A": 40.6077748,
+  "I2t_A2s": 0.01657928032682467,
+  "share_of_melting_I2t": 0.39194516139065416,
+  "V_peak_on_24V": 23.6661327
+ },
+ "best": {
+  "L_cable_uH": 3.0,
+  "ESR_C1_ohm": 2.0,
+  "C_ceramic_uF": 3.5,
+  "I_peak_A": 22.3269304,
+  "I2t_A2s": 0.00650236473380495,
+  "share_of_melting_I2t": 0.15372020647293028,
+  "V_peak_on_24V": 27.566416
+ },
+ "rows": [
+  {
+   "L_cable_uH": 0.7999999999999999,
+   "ESR_C1_ohm": 0.5,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 38.5014076,
+   "I2t_A2s": 0.015563794858151524,
+   "share_of_melting_I2t": 0.3679384127222583,
+   "V_peak_on_24V": 23.6661328
+  },
+  {
+   "L_cable_uH": 0.7999999999999999,
+   "ESR_C1_ohm": 0.5,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 40.6077748,
+   "I2t_A2s": 0.01657928032682467,
+   "share_of_melting_I2t": 0.39194516139065416,
+   "V_peak_on_24V": 23.6661327
+  },
+  {
+   "L_cable_uH": 0.7999999999999999,
+   "ESR_C1_ohm": 1.0,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 35.9774773,
+   "I2t_A2s": 0.010580846159422692,
+   "share_of_melting_I2t": 0.25013820707855067,
+   "V_peak_on_24V": 23.6660992
+  },
+  {
+   "L_cable_uH": 0.7999999999999999,
+   "ESR_C1_ohm": 1.0,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 38.3959022,
+   "I2t_A2s": 0.011566236239092892,
+   "share_of_melting_I2t": 0.2734334808296192,
+   "V_peak_on_24V": 23.6660979
+  },
+  {
+   "L_cable_uH": 0.7999999999999999,
+   "ESR_C1_ohm": 2.0,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 34.8030479,
+   "I2t_A2s": 0.007345178600324938,
+   "share_of_melting_I2t": 0.17364488416843826,
+   "V_peak_on_24V": 26.6308457
+  },
+  {
+   "L_cable_uH": 0.7999999999999999,
+   "ESR_C1_ohm": 2.0,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 37.3446567,
+   "I2t_A2s": 0.008314960299180702,
+   "share_of_melting_I2t": 0.19657116546526485,
+   "V_peak_on_24V": 26.1911859
+  },
+  {
+   "L_cable_uH": 1.5999999999999999,
+   "ESR_C1_ohm": 0.5,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 32.7831792,
+   "I2t_A2s": 0.015370101858512083,
+   "share_of_melting_I2t": 0.3633593819979216,
+   "V_peak_on_24V": 23.6661328
+  },
+  {
+   "L_cable_uH": 1.5999999999999999,
+   "ESR_C1_ohm": 0.5,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 34.4150392,
+   "I2t_A2s": 0.01632372106456372,
+   "share_of_melting_I2t": 0.3859035712662818,
+   "V_peak_on_24V": 23.6661328
+  },
+  {
+   "L_cable_uH": 1.5999999999999999,
+   "ESR_C1_ohm": 1.0,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 29.3095226,
+   "I2t_A2s": 0.01022865971262717,
+   "share_of_melting_I2t": 0.24181228635052412,
+   "V_peak_on_24V": 23.6661041
+  },
+  {
+   "L_cable_uH": 1.5999999999999999,
+   "ESR_C1_ohm": 1.0,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 31.3667412,
+   "I2t_A2s": 0.01112743959382608,
+   "share_of_melting_I2t": 0.2630600376791036,
+   "V_peak_on_24V": 23.666103
+  },
+  {
+   "L_cable_uH": 1.5999999999999999,
+   "ESR_C1_ohm": 2.0,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 27.7448543,
+   "I2t_A2s": 0.006914869185536813,
+   "share_of_melting_I2t": 0.16347208476446368,
+   "V_peak_on_24V": 27.5234905
+  },
+  {
+   "L_cable_uH": 1.5999999999999999,
+   "ESR_C1_ohm": 2.0,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 29.9531897,
+   "I2t_A2s": 0.007812876058492424,
+   "share_of_melting_I2t": 0.18470156166648757,
+   "V_peak_on_24V": 27.394241
+  },
+  {
+   "L_cable_uH": 3.0,
+   "ESR_C1_ohm": 0.5,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 28.6443045,
+   "I2t_A2s": 0.0152436530969901,
+   "share_of_melting_I2t": 0.3603700495742341,
+   "V_peak_on_24V": 23.6661329
+  },
+  {
+   "L_cable_uH": 3.0,
+   "ESR_C1_ohm": 0.5,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 29.7957422,
+   "I2t_A2s": 0.016148822506784365,
+   "share_of_melting_I2t": 0.3817688535882829,
+   "V_peak_on_24V": 23.6661328
+  },
+  {
+   "L_cable_uH": 3.0,
+   "ESR_C1_ohm": 1.0,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 24.3047395,
+   "I2t_A2s": 0.009956627730480087,
+   "share_of_melting_I2t": 0.23538127022411554,
+   "V_peak_on_24V": 23.6661115
+  },
+  {
+   "L_cable_uH": 3.0,
+   "ESR_C1_ohm": 1.0,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 25.9653335,
+   "I2t_A2s": 0.010764870857197998,
+   "share_of_melting_I2t": 0.2544886727469976,
+   "V_peak_on_24V": 23.6661107
+  },
+  {
+   "L_cable_uH": 3.0,
+   "ESR_C1_ohm": 2.0,
+   "C_ceramic_uF": 3.5,
+   "I_peak_A": 22.3269304,
+   "I2t_A2s": 0.00650236473380495,
+   "share_of_melting_I2t": 0.15372020647293028,
+   "V_peak_on_24V": 27.566416
+  },
+  {
+   "L_cable_uH": 3.0,
+   "ESR_C1_ohm": 2.0,
+   "C_ceramic_uF": 4.4,
+   "I_peak_A": 24.1776963,
+   "I2t_A2s": 0.007296951320489542,
+   "share_of_melting_I2t": 0.17250475934963458,
+   "V_peak_on_24V": 27.7505187
+  }
+ ],
+ "hot_plugs_survived": {
+  "nominal": 10000,
+  "worst": 100,
+  "best": 100000
+ }
+}
