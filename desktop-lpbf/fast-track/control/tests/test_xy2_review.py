@@ -1855,6 +1855,9 @@ def test_a_controller_found_armed_at_connect_is_said_to_be_so(program, kind):
                                 log=types.SimpleNamespace(event=lambda *a, **kw: events.append(a)))
     scanctl.at_connect(sup)
     assert [e[1] for e in events] == ["SCAN_FOUND_ARMED"] and "found armed at connect" in events[0][2]
+    # the fourth pass: the text said "as a program that ended without its stop sequence leaves it". That is so only
+    # within the host watchdog's time: left alone for longer, the controller is found disarmed with HOST_TIMEOUT
+    assert "host watchdog" in events[0][2] and "another program" in events[0][2]
 
 
 def test_the_status_thread_sends_one_try_and_a_driver_never_opened_says_so(program):
@@ -1883,3 +1886,103 @@ def test_the_status_thread_sends_one_try_and_a_driver_never_opened_says_so(progr
     with pytest.raises(xy2.Xy2Error) as e:
         never.stop()
     assert "/dev/ttyACM9 was never opened" in str(e.value)
+
+
+# ------------------------------------------------------------------ what the fourth fresh review of these fixes found
+class OneStopLost:
+    """A link on which one STOP never arrives: the first after `go` is set. Every other packet arrives and is
+    answered. `after` is what the host sent from then on."""
+
+    def __init__(self, dev):
+        self.dev, self.go, self.lost, self.after = dev, False, False, []
+
+    def write(self, data):
+        t = xy2.parse_packet(data[:-1])[0]
+        if self.lost:
+            self.after.append(t)
+        elif self.go and t == xy2.STOP:
+            self.lost = True
+            return
+        self.dev.write(data)
+
+    def read(self, n):
+        return self.dev.read(n)
+
+    def close(self):
+        pass
+
+
+@BOTH
+def test_the_owed_stop_goes_out_before_the_cut_layers_report_is_read(xyrig, kind):
+    """The third pass's tests counted STOPs, and passed with either of the two calls that send the owed STOP
+    removed, because the other one sent it. This one holds the first call (cut_report): with a layer cut and its
+    STOP not answered, STOP is sent again before the report is read, so the layer's row records a list that was
+    stopped, not one still running."""
+    r = xyrig(kind)
+    r.supervisor()
+    link = OneStopLost(r.dev)
+    r.scan.link = link
+
+    def stop(rig):
+        link.go = True
+        rig.sup.request_stop(False)
+    r.in_layer(0, 0.2, stop)
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "OPERATOR_STOP" and link.lost, r.fault()
+    assert xy2.STOP in link.after and xy2.REPORT in link.after, link.after
+    assert link.after.index(xy2.STOP) < link.after.index(xy2.REPORT), link.after
+    assert r.events("list", "REPORT")[-1]["data"]["end"] == "STOP"
+    assert r.controller_fault() == "STOPPED" and not r.scan.controller()["armed"]
+
+
+@BOTH
+def test_the_owed_stop_goes_out_when_no_layer_is_open(xyrig, kind):
+    """And this one holds the second call (stand_down), the only one reached when the run stops with no layer's
+    list running: here at the RESET prompt, before the first layer. The stop sequence's one STOP never arrives,
+    and the next packet the controller is sent is STOP again, before it is asked anything."""
+    r = xyrig(kind, press_reset=False)
+    link = OneStopLost(r.dev)
+
+    def stop(rig):
+        link.go = True
+        rig.sup.request_stop(graceful=False)
+    at_prompt(r, "scan_reset", stop)                         # before the supervisor is made: it takes r.operator
+    r.supervisor()
+    r.scan.link = link
+    r.summary = r.sup.run([0, 1])
+    assert r.fault()["code"] == "OPERATOR_STOP" and link.lost, r.fault()
+    assert link.after and link.after[0] == xy2.STOP, link.after
+    assert not r.scan.controller()["armed"]
+
+
+@BOTH
+def test_an_old_fault_is_logged_when_open_fails_after_clearing_it(xyrig, kind):
+    """The driver's open() clears a fault whose cause is gone, then loads its correction table and parks the
+    beam. When one of those raised, connect() never reached the log line for the fault that had just been cleared,
+    and the next run found none. It is logged all the same, and a driver whose open() fails early has no record
+    left from an open() before."""
+    r = xyrig(kind)
+    r.run([0])
+    assert r.summary["result"] == "complete", r.fault()
+    r.dev.set_inputs(permit=True, valve_open=True, o2_ok=True, host_ok=True, safety_ok=True)
+    card = Xy2Scan(r.cfg, r.prog.timing(), link=r.dev, heartbeat_hz=0, reply_timeout_s=0.02)
+    card.open()
+    card.arm()
+    r.dev.set_inputs(permit=False)                           # the permit drops with the controller armed: latched
+    r.dev.set_inputs(permit=True)                            # and its cause is gone by the next run
+    assert r.controller_fault() == "PERMIT"
+    r.supervisor()
+
+    def no_park(*a, **kw):
+        raise xy2.Xy2Error("the park move was refused")
+    r.scan.park = no_park                                    # open() has cleared the fault by the time it parks
+    r.summary = r.sup.run([0])
+    assert r.summary["result"] != "complete" and "park move was refused" in r.fault()["message"], r.fault()
+    old = r.events("warning", "SCAN_OLD_FAULT")
+    assert len(old) == 1 and "PERMIT" in old[0]["text"], r.log.events
+    r.scan.boot = dict(fault="HW", cause=[], cleared=True, armed=False, busy=False)
+    r.scan.link = None                                       # an open() that fails at its port
+    r.scan.port = "/dev/ttyACM9"
+    with pytest.raises(xy2.Xy2Error):
+        r.scan.open()
+    assert r.scan.boot is None

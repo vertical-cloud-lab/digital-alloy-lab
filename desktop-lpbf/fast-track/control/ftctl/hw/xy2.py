@@ -1129,16 +1129,22 @@ class Xy2Scan(ScanCard):
         CORR), the block is written all the same, the controller has no table, and this driver models none."""
         cur = self.read_limits()
         new = Limits(**{k: v for k, v in lim.as_dict().items() if k not in ("hash", "writes")}, writes=cur.writes + 1)
-        self._req(LIMITS_WRITE, new.pack(), "LIMITS_WRITE")
+        try:
+            self._req(LIMITS_WRITE, new.pack(), "LIMITS_WRITE")
+        except Nak as e:
+            # When the ACK is lost, the resend is refused for its count of writes (BAD_ARG) with the block written.
+            # The block read back says which it was: a refusal, or that
+            if e.code != BAD_ARG or self.read_limits().hash != new.hash:
+                raise
+        # From here the block is written, and firmware 2.0.8 has unloaded the correction table with the old block,
+        # whose corr_max it had passed. This driver models none (last_run) until its own is loaded again below
+        table, self.correction = self.correction, None
         got = self.read_limits()
         if got.hash != new.hash:
             raise Xy2Error("the limits read back differ from the block written")
         if self._mask_auto and self.status_mask != self.default_status_mask():
             self.configure()                                       # the word moved in the frame: so does the mask
-        if self.correction is not None:
-            # Firmware 2.0.8 unloads the table with the old block, whose corr_max it had passed. Without this the
-            # controller ran with no correction while this driver's model of the list (last_run) still had one
-            table, self.correction = self.correction, None
+        if table is not None:
             self.load_correction(table)
         return got
 
@@ -1173,7 +1179,8 @@ class Xy2Scan(ScanCard):
         for first in range(0, npts, per):
             self._req(CORR_DATA, struct.pack("<I", first) + blob[4 * first:4 * min(first + per, npts)], "CORR_DATA")
         self._req(CORR_END, struct.pack("<IB", zlib.crc32(blob), int(enable)), "CORR_END")
-        self.correction = table
+        self.correction = table if enable else None                # the table in force: open() and write_limits()
+        #                                                            load it again, and last_run is rendered with it
 
     def upload(self, lst: int, blob: bytes) -> None:
         n = len(blob) // REC.size
@@ -1291,6 +1298,7 @@ class Xy2Scan(ScanCard):
 
     # ------------------------------------------------------------------ ScanCard
     def open(self) -> None:
+        self.boot = None                                           # not the last open()'s, if this one raises early
         if self.link is None:
             try:
                 self.link = SerialLink(self.port)

@@ -459,11 +459,13 @@ class Supervisor:
         # whose port was never opened.
         self.m.laser.open()
         self.m.laser.emission(False)
-        self.m.scan.open()
+        try:
+            self.m.scan.open()
+        finally:                        # the fault the controller held from before this run, in the log: also when
+            scanctl.at_connect(self)    # open() raises after it has cleared that fault (its table or its park move)
         prov = getattr(self.m.scan, "provenance", None)
         if prov is not None:            # FW-13: the scan controller's firmware version, build id and limits hash
             self.log.attrs["scan_controller"] = json.dumps(prov(), default=str)
-        scanctl.at_connect(self)        # the fault the controller held from before this run, in the log
         for name in ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER"):
             self.set_out(name, False)
         self.log.event("info", "CONNECTED", "scan card, laser, I/O node")

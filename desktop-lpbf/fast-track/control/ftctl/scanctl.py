@@ -419,9 +419,13 @@ def at_connect(sup) -> None:
     if not boot:
         return
     if boot.get("armed") or boot.get("busy"):
+        # Its host watchdog disarms a controller that hears nothing for its timeout (250 ms), so one found armed was
+        # sent a packet a moment ago: by another program that has its port, or by one that ended just before this
         sup.log.event("warning", "SCAN_FOUND_ARMED", "the scan controller was found "
-                      + ("running a list" if boot.get("busy") else "armed") + " at connect, as a program that "
-                      "ended without its stop sequence leaves it: stopped and disarmed")
+                      + ("running a list" if boot.get("busy") else "armed") + " at connect. Its host watchdog "
+                      "disarms it when no packet comes, so something sent it one within that time: another program "
+                      "that has its port open, or one that ended a moment ago without its stop sequence. This "
+                      "program stopped and disarmed it")
     # STOPPED is the mark of a STOP command (every stop sequence sends one), not a fault of the controller's own
     if not boot.get("fault") or boot["fault"] == "STOPPED":
         return

@@ -1438,3 +1438,66 @@ def test_the_driver_loads_its_correction_table_again_after_a_limits_write(progra
     assert (e.value.code, e.value.rule) == (xy2.LIMIT, xy2.R_CORR)
     assert card.read_limits().corr_max == 10                       # the block is written all the same
     assert not card.status()["flags"] & xy2.FL_CORR and card.correction is None
+
+
+class _LosesTheAck:
+    """A link that loses the reply to the first LIMITS_WRITE. The controller acts on the packet all the same."""
+
+    def __init__(self, dev):
+        self.dev, self.lost, self.writes = dev, False, 0
+
+    def write(self, data):
+        self.dev.write(data)
+        if xy2.parse_packet(bytes(data).rstrip(b"\0"))[0] == xy2.LIMITS_WRITE:
+            self.writes += 1
+            if not self.lost:
+                self.lost = True
+                self.dev.read(4096)
+
+    def read(self, n):
+        return self.dev.read(n)
+
+    def __getattr__(self, name):
+        return getattr(self.dev, name)
+
+
+@pytest.mark.parametrize("dev_type", [xy2core.CoreDevice, xy2.FakeXy2Device])
+def test_a_limits_write_whose_ack_is_lost_still_loads_the_table_again(program, dev_type):
+    """What the fourth review found in the test above's fix. When the ACK to LIMITS_WRITE is lost, the resend is
+    refused for its stale count of writes (NAK BAD_ARG), and write_limits() raised that before it loaded the table
+    again: the block was written, the controller had no table, and the driver still modeled one. Now the block read
+    back says whether BAD_ARG was a refusal or a lost ACK. A block the controller really refuses still raises, and
+    leaves the table in force on both sides."""
+    tab = xy2.CorrectionTable(np.full((65, 65), 9, np.int16), np.full((65, 65), -9, np.int16), 1024)
+    link = _LosesTheAck(dev_type(ticks_per_status=2000))
+    card, dev, cfg = make(program, dev=link, correction=tab)
+    link.dev.service = True
+    new = xy2.Limits.unpack(card.read_limits().pack())
+    new.power_max -= 1
+    got = card.write_limits(new)                                   # the first reply is lost; the resend gets BAD_ARG
+    assert link.writes == 2 and got.power_max == new.power_max == card.read_limits().power_max
+    assert card.status()["flags"] & xy2.FL_CORR and card.correction is tab
+    bad = xy2.Limits.unpack(got.pack())
+    bad.on_delay_max, bad.off_minus_on_max = 4000, 4000            # not well formed (2.0.7): refused, nothing written
+    with pytest.raises(xy2.Nak) as e:
+        card.write_limits(bad)
+    assert e.value.code == xy2.BAD_ARG and card.read_limits().hash == got.hash
+    assert card.status()["flags"] & xy2.FL_CORR and card.correction is tab
+
+
+@pytest.mark.parametrize("dev_type", [xy2core.CoreDevice, xy2.FakeXy2Device])
+def test_a_table_loaded_switched_off_is_not_switched_on_by_a_limits_write(program, dev_type):
+    """Also from the fourth review: write_limits() loaded the driver's table again with enable on, so a table
+    loaded with enable=False was switched on by a limits write. The driver's `correction` is now the table in
+    force: a table loaded switched off is not it, is not modeled in last_run, and is not loaded again."""
+    tab = xy2.CorrectionTable(np.full((65, 65), 9, np.int16), np.full((65, 65), -9, np.int16), 1024)
+    card, dev, cfg = make(program, dev=dev_type(ticks_per_status=2000))
+    card.load_correction(tab, enable=False)
+    assert not card.status()["flags"] & xy2.FL_CORR and card.correction is None
+    dev.service = True
+    new = xy2.Limits.unpack(card.read_limits().pack())
+    new.power_max -= 1
+    card.write_limits(new)
+    assert not card.status()["flags"] & xy2.FL_CORR and card.correction is None
+    card.load_correction(tab)
+    assert card.status()["flags"] & xy2.FL_CORR and card.correction is tab
