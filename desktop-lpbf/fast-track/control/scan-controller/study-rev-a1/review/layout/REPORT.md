@@ -23,7 +23,11 @@ With the order (none of these changes a file in `round2/`):
   L1's stock again on the day; L1's alternative is C354635.
 - **Via covering: "Tented"**, not "Plugged" (285 of the 351 vias are within 0.35 mm of a pad opening).
 - **Assembly type: Standard.** JLC places the Pico 2 on Standard only.
-- **Stackup: JLC04161H-7628**, picked on the form. The job file in the zip lists KiCad's default stack.
+- **Board: 4 layers, 1.6 mm, 1 oz outer and 0.5 oz inner copper**, as for rev A. No stackup has to be specified:
+  nothing is impedance-controlled (the Dec 23 review's board-settings check, `review/2026-12-23/`). The spec names
+  JLC04161H-7628, which the repo's models assume. JLC builds to the form, not to the job file in the zip.
+- **Tick all 84 BOM rows**, as in the first order: 13 rows share a part number with another row and come up
+  unticked (from the Dec 23 review; I could not see JLC's form).
 - **JLCDFM lists four results under U1** (the README's run). They are its thermal vias in the heat pad, and intended.
 - **If JLC's placement preview offers to turn D5, D6 or D9, decline** (finding 10).
 - The surface finish is the round log's item 10, from the best-practices review; this review has nothing against it.
@@ -87,7 +91,7 @@ candidates and the stock of all 84 BOM lines.
 | All 190 fitted parts: footprint, pin 1, polarity, rotation | JLC's library footprint for each part number placed from its placement row; makers' pin tables against the schematic | 190 of 190 land on their pads. [`footprints/REPORT.md`](footprints/REPORT.md) |
 | The placement file and the Gerbers share one coordinate frame | From the order files alone (`scripts/cpl_vs_paste.py`): for each two-pad part, the placement point against the two nearest openings in the paste Gerber | 138 of 138 points lie at the middle of their two openings, within 0.001 mm. A shifted origin, a flipped axis or a mirrored board would fail every one |
 | J1, J3, J4 holes | KEFA's drawings, read twice | 1.60 mm and 1.40 mm are the maker's own "PCB hole" figures; the drill file has 1.6 × 2 and 1.4 × 9 |
-| The job file in the zip | Read | 4 layers, 1.6 mm, 166.1 × 100.1 mm. It lists KiCad's default stack (three 0.48 mm dielectrics), not the JLC04161H-7628 stack the spec names. JLC builds what the order form says, so the stack has to be picked there; nothing on this board depends on impedance |
+| The job file in the zip | Read | 4 layers, 1.6 mm, 166.1 × 100.1 mm. It lists KiCad's default stack (three 0.48 mm dielectrics), not the JLC04161H-7628 stack the spec names. JLC builds what the order form says, not the job file. Nothing on this board depends on impedance, and the Dec 23 review's board-settings check found that no stackup has to be specified |
 | Layer order in the zip | File names, the layer attribute inside each copper Gerber, and the job file | All three agree: `F_Cu.gtl` is L1, `In1_Cu.g1` L2, `In2_Cu.g2` L3, `B_Cu.gbl` L4, and L2 is the layer with the ground planes. The naming is the same as in rev A's zip. The unplated-drill file is empty, which is right: the board has no unplated hole |
 | Outline and mounting holes against `design/board_spec.json` | Read from the outline Gerber and the drill file alone | 166 × 100 mm, closed; the notch is an arc of radius 6.000 mm centered at (83, 100.2); four 3.2 mm holes at (5, 5), (5, 93), (106, 5) and (161, 93): all as `board_spec.json` and the enclosure model have them. (`design/spec.md` calls the notch 5.5 mm; the files agree on 6.0.) The other two 3.2 mm holes are the DB-25's board locks |
 | No part sits on another | Which tests the project switches off; then every footprint's courtyard from the board file, compared pair by pair with my own geometry code (`scripts/courtyards.py`, [`out/courtyards_round2.json`](out/courtyards_round2.json)) | The project ignores three of KiCad's tests: two that compare footprints with the library, and silkscreen overlap (run separately, finding 7). Courtyard overlap is on and reports none. My count: all 226 footprints have a courtyard and no two overlap; one part moved onto another on purpose was caught. Round 2b is the same, and so are the round 3 layout's 251 footprints |
