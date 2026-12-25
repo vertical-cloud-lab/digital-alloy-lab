@@ -117,3 +117,41 @@ board (vias, nets, texts) are never flagged. All `review/...` scripts below are 
   5 V. Each row it touches says so (`completed`). With no such capacitor on the board it changes nothing.
 - `make_table.py`: `TABLE.md` from three `summary.json` files.
 - `revA/`, `round2/`, `round4/`, `standin_round2b_no1/`: results (`summary.json`, `raw/`, `timings.tsv`).
+- `item6_variant/`: the same run on round 4 with item 6 switched on (see below). It is not a column of `TABLE.md`.
+
+## The item 6 variant (built, checked, not kept)
+
+Item 6 is RESET as a fifth isolated 24 V input: J4 as a 6-pin with the new terminal on pin 6, one more EL357N
+(U45) across barrier B3 beside U41 to U44, C80, D45, D55 and R45 on the field side, and J9 removed. It is one switch
+in `../design.py` (`RESET_INPUT`), so the board with it is built by the same scripts. The run below is on that board
+with the final silkscreen rules, 13:31 to 13:38 UTC on Dec 25:
+
+```
+# in a copy of round4/ with RESET_INPUT = True:
+python3 gen_sch.py && /usr/bin/python3 layout/build_round4.py && /usr/bin/python3 layout/placement_rules.py
+bash make_order.sh
+# from study-rev-a1/:
+PLACEMENT_RULES=<copy>/placement-rules.json JOBS=2 bash round4/checks/run_checks.sh round4_item6 \
+    <copy>/scan-controller.kicad_pcb <copy> round4/checks/item6_variant
+```
+
+Every step ran (295 keys, none not run). Against round 4 without it:
+
+| Check | Round 4 | With item 6 |
+|---|---|---|
+| KiCad DRC with parity: errors / unconnected / parity | 0 / 0 / 0 | 0 / 0 / 0 |
+| Netlist rebuilt from the Gerbers, two ways: shorts / opens | 0 / 0 | 0 / 0 |
+| Order gate | passes, one override (paste, 2) | the same |
+| Placement gate, with the rule file adjusted for the new parts (201 rules: the review's 198, 4 added for the new parts, the C64 to J9 rule removed) | exit 0 | exit 0 |
+| Isolation: copper of one domain over another's; smallest gap between two domains' tracks, vias and pours | 0 mm²; 2.827 mm | the same on every domain pair; U45's own pads are 4.3 mm apart across B3, as U41 to U44's |
+| Rule areas (10 isolation barriers, 4 at the edge, the notch): names, layers, outlines and what each keeps out | 15 | the same 15, identical point for point; also identical to the start board's |
+| Buck ripple at L1 (simulated, two models) | 7.4 / 4.3 mV | 7.4 / 4.3 mV |
+| Crosstalk, worst pair (model) | 46.7 % of its limit | 46.7 %; the new pairs onto BTN_RC reach 4.7 % (NFAULT) |
+| Hottest point (model) | 90.1 °C | 90.1 °C |
+| Via holes under 0.20 mm from a pad | 0 | 0 |
+| Test points named at their pads | 24 of 24 | 24 of 24 |
+
+So the variant needs no barrier change and passes the board checks. It is not kept because of a circuit finding
+that no board check can see: with the button held or stuck closed, a dip of the field 24 V sets the permit latch
+again with nobody pressing (`../circuit-checks/README.md`, `../adversarial/pass1.md`).
+

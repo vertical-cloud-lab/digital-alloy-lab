@@ -1,0 +1,50 @@
+{
+ "rules": "silkscreen-text.kicad_dru",
+ "kicad": "9.0.8",
+ "boards": {
+  "board": {
+   "violations": 51,
+   "unconnected": 0,
+   "by_rule": {
+    "copper_sliver | board setup or built-in check": {
+     "count": 2,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_edge_clearance | board setup or built-in check": {
+     "count": 11,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_over_copper | board setup or built-in check": {
+     "count": 7,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "text_height | silkscreen text height (fab minimum)": {
+     "count": 30,
+     "smallest_actual_mm": 0.7,
+     "example": [
+      [
+       "PCB text '1' on F.Silkscreen",
+       {
+        "x": 92.535428,
+        "y": 89.643966
+       }
+      ]
+     ],
+     "severity": "warning"
+    },
+    "track_dangling | board setup or built-in check": {
+     "count": 1,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    }
+   }
+  }
+ }
+}

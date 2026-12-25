@@ -1,0 +1,129 @@
+{
+ "order_files_in_the_source_folders_out_jlc": false,
+ "patches_applied_to_the_scratch_copy": [],
+ "overrides_in_the_source_folder": [
+  "paste"
+ ],
+ "own_order_files": "record",
+ "board_sha256": "be4b00535195ba2191a9b5fb1ebd9cd2ba70546cfc04b5089be50440fa3b83a7",
+ "order_zip_present": true,
+ "filed": {
+  "ran": false,
+  "not_applicable": true,
+  "why": "the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/)"
+ },
+ "fresh": {
+  "ran": true,
+  "exit": null,
+  "passed": true,
+  "written_utc": "2026-12-25T13:30:40Z",
+  "board_sha256": "be4b00535195ba2191a9b5fb1ebd9cd2ba70546cfc04b5089be50440fa3b83a7",
+  "pass": [
+   "kicad_drc",
+   "via_in_smd_pad",
+   "bom_lcsc",
+   "solder_mask"
+  ],
+  "warn": [
+   "cpl_landing (0)",
+   "jlc_body_collision (0)",
+   "tht_smd_spacing (18)",
+   "board_edge (0)",
+   "fiducials (1)",
+   "silk_on_pads (39)"
+  ],
+  "fail": [
+   "paste (2)"
+  ],
+  "fail_not_overridden": [],
+  "fail_summaries": {
+   "paste": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (599 apertures of placed parts)."
+  },
+  "overrides_used": [
+   {
+    "check": "paste",
+    "count_now": 2,
+    "max_count": 2,
+    "by": "layout review, PR 653 (to be confirmed by Sterling)",
+    "date": "2026-12-25",
+    "from": "order-overrides.json"
+   }
+  ],
+  "refused_with_the_source_folders_own_overrides": [],
+  "placement_rows_that_do_not_land": [],
+  "checks": {
+   "kicad_drc": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 DRC errors outside the via rule, 0 unconnected, 0 parity issues; the \"no via in SMD pad\" rule's 0 hits are left to via_in_smd_pad."
+   },
+   "via_in_smd_pad": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 of 361 vias have their hole in an SMD pad or within 0.20 mm of one (0 under paste, 0 in pads of fitted parts) on 0 pads of 0 parts; 4 locked U1 thermal vias excepted. DRC's 0 via-rule hits all appear in this list."
+   },
+   "bom_lcsc": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 BOM/CPL problems in 194 fitted parts, 84 BOM rows, 194 CPL rows."
+   },
+   "cpl_landing": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 of 194 CPL rows would put JLC's part off our pads or turned (none); taken separately, 0 rows have the wrong position and 0 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 194 land; 1 need a person's look (C1 pin1_unverifiable)."
+   },
+   "jlc_body_collision": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 194 of 194 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board)."
+   },
+   "paste": {
+    "status": "fail",
+    "count": 2,
+    "state": "fail, overridden",
+    "summary": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (599 apertures of placed parts)."
+   },
+   "solder_mask": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 pad openings expose copper of another net; 0 parts or part pairs have a mask web under 0.10 mm between different-net pads (none; JLC may remove such webs, so solder can bridge)."
+   },
+   "tht_smd_spacing": {
+    "status": "warn",
+    "count": 18,
+    "state": "warn",
+    "summary": "18 THT/SMD part pairs (25 pad pairs) closer than 2.5 mm (closest 1.425 mm, J4:1 to R41:1)."
+   },
+   "board_edge": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 parts have pads off the board; 11 parts have a body or pad closer than 2.5 mm to the edge (closest J1 0.00 mm); bodies past the edge: J1, J2. Board 166.0 x 100.0 mm."
+   },
+   "fiducials": {
+    "status": "warn",
+    "count": 1,
+    "state": "warn",
+    "summary": "No fiducial marks on the board: JLC adds them on the 5 mm process rails it adds by default (the rails stay on the delivered boards)."
+   },
+   "silk_on_pads": {
+    "status": "warn",
+    "count": 39,
+    "state": "warn",
+    "summary": "39 silkscreen items (on 27 parts or the board) come within 0.15 mm of a pad opening or hole; JLC removes that silkscreen, so check that refdes and pin-1 marks stay readable."
+   }
+  },
+  "from": "the source folder's order/jlc/ record, written 2026-12-25T13:30:40Z by export.py (not exported again)",
+  "files_as_recorded": {
+   "scan-controller-gerbers.zip": true,
+   "scan-controller-bom.csv": true,
+   "scan-controller-cpl.csv": true
+  }
+ }
+}

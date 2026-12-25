@@ -81,7 +81,9 @@ def inputs(name):
             continue
         h = lambda q: hashlib.sha256(q.read_bytes()).hexdigest()     # noqa: E731
         ts = lambda q: time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(q.stat().st_mtime))   # noqa: E731
-        out[k] = dict(file=str(src).replace(str(SC) + "/", ""), sha256_as_simulated=h(copy), copied=ts(copy),
+        out[k] = dict(file=(str(src)[len(str(SC)) + 1:] if str(src).startswith(str(SC) + "/") else
+                            "a design folder outside the repository: " + "/".join(src.parts[-2:])),
+                      sha256_as_simulated=h(copy), copied=ts(copy),
                       sha256_now=h(src) if src.exists() else "file is gone",
                       changed_since=(h(src) != h(copy)) if src.exists() else True,
                       last_changed=ts(src) if src.exists() else None)

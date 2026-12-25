@@ -68,7 +68,7 @@ def main(name):
         finally:
             f.build = base
         print(r8 or "as designed", rows[list(rows)[-1]], flush=True)
-    out = dict(about=__doc__.split("\n\n")[2].replace("\n", " "), design=json.loads((SCRATCH / name / "setup.json").read_text())["design"].replace(str(HERE.parents[2]) + "/", ""),
+    out = dict(about=__doc__.split("\n\n")[2].replace("\n", " "), design=cc_faults.rel(json.loads((SCRATCH / name / "setup.json").read_text())["design"]),
                label="simulated (ngspice 45.2, the fault deck's behavioral models); the pad's leak is a model built on the "
                      "erratum's two numbers", r8=rows)
     (HERE / "out" / f"e9_{name}.json").write_text(json.dumps(out, indent=1, default=float) + "\n")

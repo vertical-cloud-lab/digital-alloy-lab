@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build round 4's board: the placement review's round2b_no1 board with every agreed fix of issue 551's round 4 list.
 
-    python3 layout/build_round4.py [--no-silk] [--reset-input]
+    python3 layout/build_round4.py [--no-silk]
 
 Reads  review/placement/out/fix_no1/round2b_no1/round2b_no1.kicad_pcb (never written), ../design.py (round 4's part
        list) and ../out/symbol_paths.json (written by ../gen_sch.py).
@@ -10,14 +10,14 @@ Needs KiCad 9's pcbnew module, numpy, scipy and matplotlib (the maze router is t
 
 What it does, in order (the numbers are the items of the round 4 request):
   1, 2. every footprint's value, LCSC number and maker's part number are set from design.py: U50 is C2859595, U20 and
-        U21 are the 6N137S-TA1-L, Q2 is a BSS138, R8 and R9 are 4.7 kohm. No pad, track or via moves for these.
+        U21 are the 6N137S-TA1-L, Q2 is a BSS138P, R8 and R9 are 4.7 kohm. No pad, track or via moves for these.
   3.    C79, a 0603 footprint marked "do not populate", goes across GATE_OUT and GND_L 3 mm from J3 pin 1.
   5.    XY_SYNC's top-layer track dips away from MH4's pad, the four mounting pads get a 0.5 mm clearance override (so
         KiCad's own rule check holds every other net's copper that far away on every layer), and the outer layers'
         pours get a round cutout 1.0 mm outside each mounting pad.
   4.    silkscreen: silk.py (every reference at 1.0 mm by 0.15 mm where it fits, test point signal names, connector
         pin numbers and names, "5 V max", RESET), with no two texts overlapping.
-  6.    with --reset-input: RESET as a fifth isolated 24 V input (reset_input.py). Off by default.
+  6.    if design.RESET_INPUT is true: RESET as a fifth isolated 24 V input on J4 pin 6 (reset_input.py).
 Then the pours are refilled and the board is saved.
 """
 import json
@@ -89,6 +89,16 @@ def apply_fields(board):
             raise SystemExit(f"{ref}: DNP differs between the board and design.py")
 
 
+def ensure_net(board, name):
+    """The board's net of this name; a net that round 4 adds is created."""
+    net = board.FindNet(name)
+    if net is None:
+        net = pcbnew.NETINFO_ITEM(board, name)
+        board.Add(net)
+        LOG.setdefault("nets_added", []).append(name)
+    return net
+
+
 def add_parts(board):
     sym_paths = json.loads((R4 / "out" / "symbol_paths.json").read_text())
     on_board = {fp.GetReference() for fp in board.GetFootprints()}
@@ -125,7 +135,7 @@ def add_parts(board):
         for pad in fp.Pads():
             n = p.pins.get(pad.GetNumber())
             if n:
-                pad.SetNet(board.FindNet(n))
+                pad.SetNet(ensure_net(board, n))
         LOG["parts_added"].append({"ref": p.ref, "value": p.value, "footprint": p.footprint, "x": x, "y": y, "rot": rot,
                                    "domain": p.domain, "dnp": bool(p.dnp),
                                    "pads": {pad.GetNumber(): [pad.GetNetname(), *xy_of(pad.GetPosition())] for pad in fp.Pads()}})
@@ -316,17 +326,23 @@ def main():
     board = pcbnew.LoadBoard(str(work / f"{PROJECT}.kicad_pcb"))
     tpl = next(t for t in board.GetTracks() if L.is_via(t) and not t.IsLocked() and abs(mm(t.GetWidth(pcbnew.F_Cu)) - 0.6) < 1e-6
                and abs(mm(t.GetDrillValue()) - 0.3) < 1e-6)
+    reset = bool(getattr(D, "RESET_INPUT", False))
+    LOG["reset_input"] = reset
+    if reset:
+        import reset_input
+        say("item 6: J4 with six pins, R41 to R44 with their pins, J9 removed")
+        reset_input.swap_parts(board, LOG, say, tpl, ensure_net, {p.ref: p for p in D.PARTS})
+        PLACE.update(reset_input.PLACE)
     say("items 1 and 2: values and part numbers")
     apply_fields(board)
-    say("item 3: C79")
+    say("item 3: C79" + (", and item 6's new parts" if reset else ""))
     add_parts(board)
     route_c79(board, tpl)
     say("item 5: mounting pads")
     mounting_pads(board)
-    if "--reset-input" in sys.argv:
-        import reset_input
+    if reset:
         say("item 6: RESET as a fifth isolated input")
-        reset_input.apply(board, LOG, say, tpl, connect, drop_via, wire)
+        reset_input.route(board, LOG, say, tpl, connect, drop_via, wire)
     for net in sorted({r["net"] for r in LOG["routes"]}):
         if net not in ("GND", "GND_L", "GND_H", "0V_F"):
             n = len(L.components(board, net))

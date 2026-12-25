@@ -320,3 +320,162 @@ name. To carry on a stopped fault study, use `--steps faults,e9,levels,table`. S
 4. **Rerun on the final files.** The design file and board changed during this run; repeat `cc_scratch.py` and `cc_boards.py` (2 s) on what gets ordered, and the whole runner if item 6 is switched on.
 5. **U54 pins 1-2.** Still unsettled, carried over from the gate review; it needs a bench check.
 6. **C79.** Leave it unfitted, or rerun the gate deck with it in.
+
+## Item 6: RESET as a fifth isolated 24 V input (built, checked, not kept)
+
+Item 6 was built as a variant of round 4 (`design.py` with `RESET_INPUT = True`; the switch is committed, off). It
+needs no change to an isolation barrier and passes every board check in `../checks/`. It is not kept, because of the
+one row marked worse in the table below: with the station's button held or stuck closed, a dip of the field 24 V
+clears the permit latch and sets it again with nobody pressing. Round 4's contact input (SW2 and J9) stays cleared
+in the same case. The adversarial pass found the same with a deck of its own
+(`../adversarial/pass1/race.py`), so two independent simulations agree. `../../ROUNDS.md` says what a later
+round would need to keep it.
+
+
+Run 2026-12-25, 13:15 to 13:32 UTC, on a copy of the variant's design folder (design.py with RESET_INPUT = True, board rebuilt 13:03 UTC). Outputs are `out/*_item6.json`; nothing of round 4's results is overwritten.
+
+Labels: simulated = ngspice 45.2 behavioral models; board file = read from the .kicad_pcb with pcbnew and shapely; calculated; data sheet; estimate. Nothing here is a bench measurement.
+
+### Round 4 (items 1 to 5) against the variant
+
+| Check | Round 4 | Variant | Result |
+|---|---|---|---|
+| Parts that differ from rev A in the circuit | 6 | 13 (adds C80, D45, D55, R45, U45, 6-pin J4; J9 gone) | as intended |
+| Bridge candidates (board file) | 158 pad pairs, 289 pads | 163 pairs (6 added, 1 removed, 0 gaps changed), 299 pads | 5 more pairs, none onto another part's net |
+| Foreign-net pads within 1.0 mm of a new part's or J4's pad (board file) | n/a | 0 of 18 pads | no new close pair |
+| BTN_RC copper (board file) | about 48 mm, 2 vias, 6 foreign pads within 1.0 mm | about 146 mm, 5 vias, 11 foreign pads within 1.0 mm | worse: longer reset node; no bridge candidate added |
+| Fault list | 426 faults, 293 decks | 442 faults (with J4 5-6), 310 decks; 34 decks run | 276 decks not run |
+| No-fault deck, hazards a to e (simulated) | 0.0 µs | 0.0 µs, on fraction 1.0 | same |
+| The 19 new faults (simulated, FIN5 at 0 V) | n/a | 18 no effect, 1 fail-safe (U45 4-3); hazards a to e 0 in all | none dangerous |
+| 24 rows on BTN_RC, BTN, PERMITS_OK, U56 | 5 dangerous, 3 indeterminate, 12 fail-safe, 2 latent, 2 no effect | identical in class, worst case and hazards | same |
+| permit.py summary (simulated) | 21 entries | all equal (32 values) | same, by construction |
+| Press until BTN's edge | contact discharges C64 directly (not simulated) | 1.05 to 1.21 ms at 24 V; 0.82 to 1.58 ms over 19 to 30 V (simulated) | slower: the intended filter |
+| Release until BTN_RC is back over V_T+ | 0.50 to 1.10 ms (calculated, R63 x C64) | 0.91 to 6.34 ms (simulated) | slower; harmless for a hand press |
+| Reset contact stuck closed, field 24 V dips and returns | PERMIT stays clear (simulated: BTN_RC to GND bridge is fail-safe) | PERMIT sets again with no press for dips of 2 ms or more (simulated) | **worse: the main finding** |
+| What registers as a press | contact to GND under 2.2 to 6.5 kΩ (calculated) | 4.53 to 7.17 V on FIN5, 33 to 540 µA (simulated) | 5 V mix-up is part-dependent |
+| Isolation | BTN_RC (3.3 V logic node) leaves the board on J9 | no logic node leaves the board; 4.3 mm pad gap across U45 (board file) | better |
+
+### 1. Setup and bridge candidates (board file)
+
+- **Added pad pairs and their gaps:** C80 1-2 1.8 mm, D45 1-2 0.7 mm, D55 1-2 2.4 mm, R45 1-2 1.8 mm, U45 1-2 1.9 mm, U45 4-3 1.9 mm. Removed: J9 1-2 (0.844 mm).
+- **Nearest foreign pads of the new parts:**
+  - D45:1 (FL5) to U45:2 (0V_F): 1.887 mm.
+  - U45:1 (FL5) to D54:2 (0V_F): 2.131 mm.
+  - D55 and C80 to each other: 2.661 mm (FA5 to 0V_F, the same two nets as their own pads).
+  - R45:1 (FIN5) to J4:5 (0V_F): 2.893 mm.
+  - U45:4 (BTN_RC) to D2:2 (GND): 4.944 mm.
+  - U45:3 (GND) to D2:1 (+24V): 6.693 mm.
+- **J4:** the pin 5 to pin 6 pad gap is 1.71 mm, the same as every adjacent pair on J4. J4:6 (FIN5) is 4.355 mm from R45:2 (FA5), 6.211 mm from R44:1 (FIN4) and 7.685 mm from J1:1 (+24V_IN). So no solder bridge on the board puts 24 V on FIN5.
+- **BTN_RC's new track:**
+  - Foreign pads newly within 1.0 mm: C37:2 (GND) 0.575 mm, R62:2 (FAULT_F) 0.662 mm, U53:8 (+3V3) 0.859 mm, U53:7 (NDWELL) 0.925 mm, U53:6 (FAULT_F) 0.983 mm.
+  - U53:1 (DWELL_WIN) is nearer: 0.425 mm against 0.725 mm.
+  - The nearest foreign track is unchanged at 0.152 mm (DW_C, NFAULT). New track neighbors are GATE_DRV and DWELL_WIN at 0.35 mm.
+  - These are gaps to a track under solder mask, so none is in the fault list.
+- **Field side to logic side:** the FL5 track is 5.823 mm from the BTN_RC track. FL5's track passes U45:2 (0V_F) at 0.8 mm; FIN5 and FA5 have no foreign pad within 1.0 mm.
+
+### 2. Fault study (simulated, numerical fix attached)
+
+- **What the deck models:** it does model the permit chain, the field inputs and the button. For the variant, `cc_scratch.py` adds R45, C80, D45, D55 and U45 to the netlist, with FIN5 held at 0 V.
+- **Limits of the deck:**
+  - The timeline presses only SW2, never FIN5.
+  - It is time-scaled, with C80 at its real 1 µF.
+  - The optocoupler is a threshold switch (on above 1 mA), not a CTR model.
+  - J4 has no deck line; its bridge was added by hand and its opens are estimates.
+- **What ran:** the no-fault deck, the supplementary sequence, and 34 decks covering 43 rows (40 simulated, 3 by the study's own estimate: open SW2-1, U56-2, U56-5). No errors.
+- **New rows:** bridges D45 1-2, U45 1-2, D55 1-2, C80 1-2, R45 1-2, J4 5-6 and all 12 opens are no effect. Bridge U45 4-3 (BTN_RC to GND) is fail-safe, on fraction 0.0, the same netlist as U53 3-4.
+- **Existing rows, unchanged from round 4:**
+  - Dangerous (hazards b, e): U55 5-4, U56 6-5, U56 5-4, open U55-4, open U56-6.
+  - Indeterminate: open U56-4 and open U56-5 (worst case dangerous); R63 1-2 (worst case fail-safe).
+- **One numerical difference:** deck U53 6-5 showed a state change with no cause on its first pass on the variant only. The fine-step rerun settled it; the verdict is fail-safe as in round 4.
+- **Removed with J9:** one fail-safe bridge and two no-effect opens.
+
+Behavior of the new faults during a station press (estimates by reasoning; not simulated):
+
+| Fault | Effect during a press |
+|---|---|
+| Open on R45, D45, U45 (any pin) or J4:6 | station input dead; SW2 still resets |
+| Open C80 | filter gone: a press registers in 0.017 to 0.153 ms at 24 V (simulated) |
+| Open D55 | latent: no reverse-polarity protection |
+| Bridge D45 1-2 | indicator dark; threshold falls to about 1.7 to 4.2 V (calculated), so 5 V always reads as a press |
+| Bridge U45 1-2, D55 1-2 or C80 1-2 | input dead; R45 dissipates up to 123 mW at 24 V, 191 mW at 30 V (calculated) |
+| Bridge R45 1-2 | first press puts field 24 V across C80 and both LEDs with no limit: LEDs destroyed or field supply pulled down; no reset |
+| Bridge J4 5-6 | a press shorts field 24 V to 0V_F through the button; the permits drop while it lasts |
+
+### 3. permit.py and the new input stage
+
+**permit.py:** all 21 summary entries equal round 4's (51 s). Its deck is typed in and has no fifth input, so this shows only that nothing else moved.
+
+**Stage deck (`cc_reset_item6.py`, simulated, 30 s):** values come from design.py; CTR is 50 to 600 % as given; U53 thresholds are data sheet (V_T− 0.6 to 1.3 V, V_T+ 1.3 to 2.2 V). D45 is the repo's model of the fitted part, 3.1 V at 5 mA, not 2 V. A second pass with a 2.0 V LED is in the JSON.
+
+**(a) Press and release**
+
+| | With C80 | Without C80 |
+|---|---|---|
+| 24 V on FIN5 until BTN crosses, at 24 V | 1.05 to 1.21 ms | 0.017 to 0.153 ms |
+| Same, at 19 V | 1.35 to 1.58 ms | up to 0.208 ms |
+| Same, at 30 V | 0.82 to 0.95 ms | down to 0.014 ms |
+| Release until BTN_RC is back over V_T+ | 0.91 to 1.71 ms (CTR 50 %); 3.85 to 6.34 ms (CTR 600 %) | 0.52 to 1.15 ms |
+
+- LED current while pressed is 3.02 / 4.08 / 5.35 mA at 19 / 24 / 30 V.
+- With a 2.0 V LED the 24 V press time is 0.77 to 0.93 ms.
+- The design note's "about 0.6 ms" should read about 1.1 ms.
+
+**(b) Button stuck closed, field 24 V returns, IN1 and IN2 made.** The number is how long BTN's edge comes after the permit inputs; a positive value means the latch sets with no press.
+
+| 24 V rise time | C80 fitted | C80 left out |
+|---|---|---|
+| 0.1 ms | +1.06 to +1.24 ms: sets in every corner | +0.027 to +0.190 ms: sets in every corner |
+| 10 ms | +2.12 to +3.62 ms: sets in every corner | −0.67 to −0.10 ms (no set) when IN1/IN2 are at CTR 50 % and U45 at 600 %; otherwise +0.33 to +1.99 ms (sets) |
+| 100 ms | a race: −5.57 ms to +12.57 ms depending on the CTR combination | a race: −9.40 ms to +12.40 ms |
+
+**(d) Same fault, 24 V dips to 0 V and returns in 0.1 ms**
+
+| Dip length | C80 fitted |
+|---|---|
+| 0.05 and 0.2 ms | PERMIT cleared and stays clear (BTN_RC peaks at 0.51 V or less) |
+| 0.5 and 1 ms | depends on CTR and thresholds |
+| 2 ms and longer | cleared and set again in every corner and CTR combination, BTN +0.42 to +1.22 ms after the permits |
+
+Without C80 the 2 ms result is the same, with BTN +0.022 to +0.19 ms after the permits. The deck has no optocoupler turn-off storage (the repo's estimate is 40 to 200 µs), so real parts may ride through the shortest dips.
+
+**(c) Slow sweep on FIN5**
+
+- No part registers a press below 4.53 V (CTR 600 %, 33 µA into FIN5).
+- Every part registers above 7.17 V (CTR 50 %, 540 µA).
+- At 5 V it depends on the part: BTN_RC is 2.754 V at CTR 50 % (no press) and 0.027 V at 600 % (press).
+- At 12 V and 24 V every part reads a press.
+- A leak from 24 V under about 0.58 MΩ can register on the most sensitive part, and under about 31 kΩ on every part (calculated from the sweep).
+- The model's CTR is constant, so real parts need more than this near the threshold.
+
+### Answers to the three questions
+
+1. **PERMIT without a press:** no single solder fault on the new parts or J4 does it. The path that does is outside the board: a stuck station button or FIN5 on field 24 V, plus a field 24 V dip of 2 ms or more.
+2. **Gate on with no request:** no. Hazard a is 0.0 µs in all 19 new rows and in the no-fault deck; the new input reaches only U56's clock.
+3. **A permit drop failing to clear the latch:** no new fault does it. Hazard b is 0 in all 19, and the clear is asynchronous on U56 pin 6, which no new part touches. The faults that do block it are the same rows as in round 4.
+
+### If item 6 is kept
+
+- **Should-fix (must-fix if the manual reset is a safety function):** remove the stuck-button re-arm, then rerun these checks. Two candidates, neither simulated:
+  - An RC delay on U56's D input only (clear stays direct), longer than BTN's lag behind the permits (up to 12.6 ms for a 100 ms return).
+  - Clock the latch on release instead of press.
+- **Should-fix:** correct the design note to about 1.1 ms and a 3.1 V LED.
+
+### Not run
+
+- The other 276 fault decks of the variant.
+- Any press through FIN5 inside the fault timeline.
+- gate.py, analog.py, supply.py, and the E9 and Pico-level decks on the variant. A text search finds no BTN, FIN, PERMITS_OK or J9 in gate.py or analog.py; the others were not checked line by line.
+- Logic-supply power-up with a held button, in either design.
+- A high-impedance (open-feed) dip.
+- Temperature and C80 tolerance in the stage deck.
+- The EL357N data sheet was not re-read: CTR 50 to 600 % is as given, and rank A's range is not verified.
+
+### Commands (from `circuit-checks/`, `PYTHONDONTWRITEBYTECODE=1`, at most 2 workers)
+
+```
+python3 -B cc_scratch.py item6 <variant folder>                        # 1 s
+python3 -B cc_boards.py item6 --against round4 --tracks BTN_RC,FIN5,FA5,FL5   # 2 s
+python3 -B cc_faults.py item6 --workers 2 --extra "J4:5,J4:6" --only ids:<the 33 selected decks>,short_J4-5_J4-6   # 138 s
+python3 -B cc_gate.py item6 permit                                      # 51 s
+python3 -B cc_reset_item6.py item6                                      # 30 s
+```

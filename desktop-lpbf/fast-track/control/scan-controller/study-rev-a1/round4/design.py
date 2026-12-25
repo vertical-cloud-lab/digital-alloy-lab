@@ -2,7 +2,7 @@
 
 This is study-rev-a1/round4's copy of kicad/design.py (rev A, the ordered board), with round 4's circuit changes made
 in place. Each change carries a "round 4" comment; ROUND4_CHANGES at the end lists them, and README.md says why.
-One source for the schematic (gen_sch.py), the board edits (build/) and the BOM/CPL (export.py). Rev A's circuit is
+One source for the schematic (gen_sch.py), the board edits (layout/) and the BOM/CPL (export.py). Rev A's circuit is
 the one in ../../design/spec.md. Symbols and footprints are KiCad 9's stock libraries, except the few in ./lib (custom).
 
 Board frame: KiCad mm, origin at the board's top-left corner, +x right, +y down; the field connector edge is y = 100.
@@ -10,6 +10,14 @@ Board frame: KiCad mm, origin at the board's top-left corner, +x right, +y down;
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+
+# round 4, item 6 (whole-machine review, S4): RESET as a fifth isolated 24 V input on J4 pin 6, in parallel with SW2,
+# and J9 removed. One switch, so the board with and without it both come from this file.
+# NOT KEPT in round 4, so the switch stays off. The variant needs no barrier change and passes every board check,
+# but with the station's button held or stuck closed, a dip of the field 24 V of 2 ms or more clears the permit
+# latch and sets it again with nobody pressing (simulated twice, independently: circuit-checks/README.md and
+# adversarial/pass1/race.py). SW2 and J9 stay cleared in that case. ../ROUNDS.md says what would let it in.
+RESET_INPUT = False
 
 BOARD_W, BOARD_H = 166.0, 100.0
 NOTCH = dict(cx=83.0, cy=100.2, r=6.0)          # the Hammond 1590D's front-middle screw boss (r 4.94) + 0.74 mm
@@ -364,10 +372,16 @@ for i, (n, lab) in enumerate([("+12V_L", "12VL"), ("+5V_L", "5VL"), ("DAC_OUT", 
 # ================================================================================================
 # FIELD: four read-only 24 V status inputs (never in the safety chain)
 # ================================================================================================
-add("J4", "Status in", "Connector_Generic:Conn_01x05",
-    "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
-    {"1": "FIN1", "2": "FIN2", "3": "FIN3", "4": "FIN4", "5": "0V_F"}, "FIELD", "FIELD", lcsc="C441185",
-    mpn="KF2EDGR-3.81-5P", pos=(128.5, 95.0, 0))
+if RESET_INPUT:      # round 4, item 6: the new terminal is pin 6, beside 0V_F; IN1 to IN4 keep pins 1 to 4
+    add("J4", "Status in", "Connector_Generic:Conn_01x06",
+        "Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.81_1x06_P3.81mm_Horizontal",
+        {"1": "FIN1", "2": "FIN2", "3": "FIN3", "4": "FIN4", "5": "0V_F", "6": "FIN5"}, "FIELD", "FIELD",
+        lcsc="C441186", mpn="KF2EDGR-3.81-6P", pos=(128.5, 95.0, 0))
+else:
+    add("J4", "Status in", "Connector_Generic:Conn_01x05",
+        "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+        {"1": "FIN1", "2": "FIN2", "3": "FIN3", "4": "FIN4", "5": "0V_F"}, "FIELD", "FIELD", lcsc="C441185",
+        mpn="KF2EDGR-3.81-5P", pos=(128.5, 95.0, 0))
 xs = [119.5, 125.0, 130.5, 136.0]
 FIELD_USE = {1: "O2 OK: the trace analyzer's alarm relay (energized below the set point), 24 V",
              2: "TRACE_SAMPLE valve coil sense (open = energized), 24 V",
@@ -386,6 +400,23 @@ for i in range(1, 5):
     add(f"U4{i}", "EL357N(A)", "Isolator:LTV-357T", "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
         {"1": f"FL{i}", "2": "0V_F", "3": "GND", "4": f"IN{i}"}, "FIELD", "LOGIC_ISO", lcsc="C359074",
         mpn="EL357N(A)(TA)-VG", pos=(xs[i - 1], BAR_H, "led_down"))
+if RESET_INPUT:
+    # round 4, item 6: PERMIT RESET from a 24 V push button at the station, built like IN1 to IN3. U45's transistor
+    # pulls BTN_RC low the way SW2 does, so the latch sees one more button and nothing else changes: it still sets
+    # only on the press's edge, and only while every permit is true. C80 is the one addition to the IN1 to IN3
+    # circuit (whole-machine review, point e): this is the only input where a false "on" does something, and with
+    # 1 uF across the two LEDs a press has to last about 1.1 ms at 24 V before BTN's edge (simulated, with the
+    # fitted green LED's 3.1 V: 0.8 to 1.6 ms over 19 to 30 V).
+    FIELD_USE[5] = "PERMIT RESET: a push button at the station, 24 V while pressed"
+    R("R45", "4.7k", "FIN5", "FA5", "FIELD", "FIELD", size="1206")
+    LED("D45", "green", "FA5", "FL5", "FIELD", "FIELD", note="PERMIT RESET")
+    add("D55", "1N4148W", "Diode:1N4148W", "Diode_SMD:D_SOD-123", {"1": "FA5", "2": "0V_F"}, "FIELD", "FIELD",
+        lcsc="C81598", note="reverse protection")
+    C("C80", "1uF 50V X7R", "FA5", "0V_F", "FIELD", "FIELD", size="1206",
+      note="filter: a press must last about 1.1 ms at 24 V before it counts (simulated)")
+    add("U45", "EL357N(A)", "Isolator:LTV-357T", "Package_SO:SO-4_4.4x3.6mm_P2.54mm",
+        {"1": "FL5", "2": "0V_F", "3": "GND", "4": "BTN_RC"}, "FIELD", "LOGIC_ISO", lcsc="C359074",
+        mpn="EL357N(A)(TA)-VG", pos=(BAR_X["B3"], 63.0, 0), note="PERMIT RESET: in parallel with SW2")
 
 
 # ================================================================================================
@@ -447,9 +478,10 @@ R("R63", "10k", "+3V3", "BTN_RC", "LOGIC", "PERMIT")
 C("C64", "100nF", "BTN_RC", "GND", "LOGIC", "PERMIT", note="debounce")
 add("SW2", "RESET", "Switch:SW_Push", "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", {"1": "BTN_RC", "2": "GND"},
     "LOGIC", "PERMIT", lcsc="C318884", mpn="TS-1187A-B-A-B", note="permit reset (on the board)", pos=(60.0, 35.0, 0))
-add("J9", "RESET (panel)", "Connector_Generic:Conn_01x02",
-    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", {"1": "BTN_RC", "2": "GND"}, "LOGIC", "PERMIT",
-    note="to a panel push button on the box, in parallel with SW2")
+if not RESET_INPUT:      # round 4, item 6 removes J9: the station's button comes in on J4 pin 6 instead
+    add("J9", "RESET (panel)", "Connector_Generic:Conn_01x02",
+        "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", {"1": "BTN_RC", "2": "GND"}, "LOGIC", "PERMIT",
+        note="to a panel push button on the box, in parallel with SW2")
 R("R64", "1k", "PERMIT", "PERMIT_RB", "LOGIC", "PERMIT", note="read-back only (GP0)")
 R("R65", "1k", "P2_OK", "HOST_RB", "LOGIC", "PERMIT", note="read-back only (GP20)")
 R("R66", "10k", "+3V3", "SERVICE", "LOGIC", "PERMIT")
@@ -521,6 +553,14 @@ ROUND4_CHANGES = {
     "R9": "100k -> 4.7k",
     "C79": "new, not fitted: 10 nF footprint across GATE_OUT at J3",
 }
+if RESET_INPUT:
+    ROUND4_CHANGES.update({
+        "J4": "5-pin header C441185 -> 6-pin C441186; pin 6 is the new PERMIT RESET input (FIN5)",
+        "R45": "new: 4.7k 1206, PERMIT RESET input", "D45": "new: green LED, PERMIT RESET input",
+        "D55": "new: 1N4148W, PERMIT RESET input", "C80": "new: 1 uF 50 V 1206 across the PERMIT RESET input's LEDs",
+        "U45": "new: EL357N across barrier B3, collector on BTN_RC in parallel with SW2",
+        "J9": "removed (the header for a panel button in parallel with SW2)",
+    })
 
 # net classes
 POWER_NETS = {"+24V_IN", "+24V_F", "+24V", "+5V", "VSYS", "+3V3", "+3V3_AUX", "+5V_H", "+3V3_H", "+12V_L", "+5V_L",

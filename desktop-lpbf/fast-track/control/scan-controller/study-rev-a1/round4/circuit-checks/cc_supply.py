@@ -31,8 +31,12 @@ SC = HERE.parents[2]
 
 def rel(q):
     """A path as the repo names it (no machine paths in out/)."""
-    q = str(q) if q else q
-    return q.replace(str(SC) + "/", "") if q else q
+    if not q:
+        return q
+    q = str(q)
+    if q.startswith(str(SC) + "/"):
+        return q[len(str(SC)) + 1:]
+    return "a design folder outside the repository: " + "/".join(pathlib.Path(q).parts[-2:])
 
 
 def jobs_for(vth2, r33):

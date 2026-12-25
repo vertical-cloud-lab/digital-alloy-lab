@@ -330,8 +330,10 @@ GROUPS = [
      "FAULT_RAW rises; R62/C63 ignore the nanosecond race at each gate edge, and U53 squares it up.",
      _refs("U52", "R61", "C61", "C62", "JP2", "C67", "U53", "C68", "U54", "C69", "R62", "C63")),
     ("permit", "Latch, RESET and the final AND (U55, U56, U57)",
-     "PERMITS_OK = P1 AND P2 AND no dwell fault (U55) clears the latch (U56) the moment one drops; RESET (SW2, or a "
-     "panel button on J9) sets it again only while all hold. GATE_FINAL = GATE_DRV AND DWELL_WIN AND PERMIT (U57) "
+     "PERMITS_OK = P1 AND P2 AND no dwell fault (U55) clears the latch (U56) the moment one drops; RESET (SW2, or "
+     + ("the station's PERMIT RESET button on J4 pin 6 through U45" if getattr(design, "RESET_INPUT", False)
+        else "a panel button on J9")
+     + ") sets it again only while all hold. GATE_FINAL = GATE_DRV AND DWELL_WIN AND PERMIT (U57) "
      "feeds the gate opto. D62 shows PERMIT.",
      _refs("U55", "C70", "U56", "C71", "R63", "C64", "SW2", "J9", "U57", "C72", "R69", "D62")),
     ("permit", "Read-backs and SERVICE jumper",
@@ -379,14 +381,24 @@ GROUPS = [
      lambda p: p.ref == "J3" or (p.domain == "LASER" and p.ref.startswith("TP"))),
     ("laser", "Other LASER parts", "", lambda p: p.domain == "LASER"),
 ]
-GROUPS.append(("field", "Status connector", "J4: the four 24 V inputs and their 0 V (0V_F), isolated from the "
-               "logic side.", lambda p: p.ref == "J4"))
+if getattr(design, "RESET_INPUT", False):
+    GROUPS.append(("field", "Status connector", "J4: the four status inputs, their 0 V (0V_F) and, on pin 6, the "
+                   "PERMIT RESET input; all isolated from the logic side.", lambda p: p.ref == "J4"))
+else:
+    GROUPS.append(("field", "Status connector", "J4: the four 24 V inputs and their 0 V (0V_F), isolated from the "
+                   "logic side.", lambda p: p.ref == "J4"))
 for _i in range(1, 5):
     GROUPS.append(("field", f"Status input {_i}",
                    f"R4{_i} (4.7k) limits the current, D4{_i} lights while the input is on, D5{_i} takes reverse "
                    f"voltage, and U4{_i} (EL357N) crosses the barrier and pulls IN{_i} low; R5{_i} is its logic-side "
                    f"pull-up. Read only, never in the safety chain.",
                    _refs(f"R4{_i}", f"D4{_i}", f"D5{_i}", f"U4{_i}", f"R5{_i}")))
+if getattr(design, "RESET_INPUT", False):
+    GROUPS.append(("field", "PERMIT RESET input (round 4, item 6)",
+                   "A 24 V push button at the station on J4 pin 6. R45 (4.7k) limits the current, C80 (1 uF) makes a "
+                   "press last about 1.1 ms at 24 V before it counts, D45 lights while it is pressed, D55 takes reverse "
+                   "voltage, and U45 (EL357N) crosses the barrier and pulls BTN_RC low, in parallel with SW2 on the "
+                   "permit sheet.", _refs("R45", "C80", "D45", "D55", "U45")))
 GROUPS += [
     ("field", "Other FIELD parts", "", lambda p: p.domain == "FIELD"),
     ("power", "Other parts", "", lambda p: True),

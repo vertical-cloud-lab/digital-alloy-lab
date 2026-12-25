@@ -67,6 +67,17 @@ def led_is(vf10, n=1.7, rs=4.0):
     return 0.01 * math.exp(-(vf10 - 0.01 * rs) / (n * VT27))
 
 
+def public_path(q):
+    """A path as out/ may name it: inside the repo, relative to the scan-controller folder; outside it (a design
+    folder under /tmp), only its last two parts."""
+    if not q:
+        return q
+    q = str(q)
+    if q.startswith(str(SC) + "/"):
+        return q[len(str(SC)) + 1:]
+    return "a design folder outside the repository: " + "/".join(pathlib.Path(q).parts[-2:])
+
+
 def load_design(path, modname):
     spec = importlib.util.spec_from_file_location(modname, str(path))
     m = importlib.util.module_from_spec(spec)
@@ -232,6 +243,64 @@ def build(name, design_path, board_path=None, quiet=False):
     sys.path.insert(0, str(root / "sim" / "spice"))
     deck_scope = set(re.findall(r"\"([A-Z]+[0-9]+)\"", (root / "sim" / "spice" / "faults.py").read_text().split("def node")[0]))
     extra_pads, dnp_new, fitted_new = [], [], []
+
+    def deck_kind(ref):
+        """How faults.py's part_lines can write a new part: its generic lines cover resistors, capacitors and EL357N
+        optocouplers named U4x; a green LED and a small-signal diode need one more line each."""
+        v = P[ref].value
+        if ref.startswith("R") or ref.startswith("C"):
+            return "passive"
+        if ref.startswith("U4") and v.startswith("EL357"):
+            return "opto"
+        if ref.startswith("D") and v.startswith("LED"):
+            return "led"
+        if ref.startswith("D") and v.startswith("1N4148"):
+            return "diode"
+        return None
+
+    new_fitted = [d["ref"] for d in diff if d["change"] == "new part" and not d["dnp"]]
+    removed = [d["ref"] for d in diff if d["change"] == "removed"]
+    in_deck = {r: deck_kind(r) for r in new_fitted} if new_fitted and all(deck_kind(r) for r in new_fitted) else {}
+    if in_deck:
+        fp = "sim/spice/faults.py"
+        optos = sorted(r for r, k in in_deck.items() if k == "opto")
+        others = sorted(r for r, k in in_deck.items() if k != "opto")
+        q = lambda refs: "".join(f', "{r}"' for r in refs)        # noqa: E731
+        why = ("fault deck: the new parts " + ", ".join(sorted(in_deck)) + " are written into the netlist from design.py "
+               "like the other field inputs' parts (IN1 to IN3), so their bridges and open joints are simulated")
+        if optos:
+            S.sub(fp, '"U27", "U41", "U42", "U43", "U44"]\n', f'"U27", "U41", "U42", "U43", "U44"{q(optos)}]\n', why, "scope")
+            S.sub(fp, 'if r in ("U41", "U42", "U43", "U44"):', f'if r in ("U41", "U42", "U43", "U44"{q(optos)}):',
+                  "fault deck: an opened pin of the new optocoupler is pulled like those of U41 to U44 (LED side to the "
+                  "field side's rails, transistor side to the logic side's)", "scope")
+        if others:
+            S.sub(fp, '"R41", "R42", "R43", "R44", "D41", "D42", "D43"]\n',
+                  f'"R41", "R42", "R43", "R44", "D41", "D42", "D43"{q(others)}]\n', why, "scope")
+        leds = sorted(r for r, k in in_deck.items() if k == "led")
+        if leds:
+            S.sub(fp, 'if ref in ("D5", "D6", "D9", "D60", "D61", "D62", "D41", "D42", "D43"):',
+                  f'if ref in ("D5", "D6", "D9", "D60", "D61", "D62", "D41", "D42", "D43"{q(leds)}):',
+                  "fault deck: the new LED uses the deck's green LED model (3.1 V at 5 mA, as D41 to D43)", "model")
+        diodes = sorted(r for r, k in in_deck.items() if k == "diode")
+        if diodes:
+            tup = "(" + "".join(f'"{r}", ' for r in diodes) + ")"
+            S.sub(fp, '    if ref in ("JP2", "J9"):\n        return []',
+                  f'    if ref in {tup}:      # pin 1 cathode, pin 2 anode (KiCad D symbol)\n'
+                  '        return [f"D{ref} {nd(\'2\')} {nd(\'1\')} d4148", ".model d4148 d is=2.52n n=1.752 rs=0.568 bv=100 ibv=100u"]\n'
+                  '    if ref in ("JP2", "J9"):\n        return []',
+                  "fault deck: a 1N4148W line for the new protection diode (a textbook 1N4148 model: model)", "model")
+        # the new field terminal: held at 0 V (nothing pressed), like the bench with nothing wired to it
+        old_nets = {n for q2 in old.PARTS for n in q2.pins.values()}
+        new_nets = sorted({n for r in in_deck for n in P[r].pins.values() if n and n not in old_nets and n.startswith("FIN")})
+        if new_nets:
+            S.sub(fp, '"VF3 n_FIN3 0 24",\n', '"VF3 n_FIN3 0 24", ' + ", ".join(f'"V{n} n_{n} 0 0"' for n in new_nets) + ",\n",
+                  "fault deck stimulus: the new field terminal (" + ", ".join(new_nets) + ") is held at 0 V: no press on "
+                  "the new input. The deck's RESET presses stay where they are, on SW2 across BTN_RC", "stimulus")
+    if removed:
+        for r in removed:
+            if r == "J9":
+                S.sub("sim/spice/faults.py", '"JP2", "SW2", "J9", "D60"', '"JP2", "SW2", "D60"',
+                      "fault deck: J9 is not in this design (it wrote no line in the deck: an open header)", "scope")
     for d in diff:
         ref = d["ref"]
         if d["change"] == "new part":
@@ -239,14 +308,19 @@ def build(name, design_path, board_path=None, quiet=False):
             if d["dnp"]:
                 dnp_new.append(ref)
                 handled[ref] = "not fitted: its pads are bridge candidates, no part in any deck"
+            elif ref in in_deck:
+                handled[ref] = "in the fault deck (written from design.py); in no other deck"
             else:
                 fitted_new.append(ref)
                 not_modeled.append(dict(ref=ref, change=f"new part ({d['value']}): its pads are bridge candidates, but "
                                                         "the part itself is in no deck; its open joints and any "
                                                         "bridge onto a net the fault deck lacks are reported as not run"))
         elif d["change"] == "removed":
-            not_modeled.append(dict(ref=ref, change="removed from the design; the decks still hold it"
-                                    if ref in deck_scope else "removed (not in any deck)"))
+            if ref == "J9":
+                handled[ref] = "removed; taken out of the fault deck's part list (it wrote no line there)"
+            else:
+                not_modeled.append(dict(ref=ref, change="removed from the design; the decks still hold it"
+                                        if ref in deck_scope else "removed (not in any deck)"))
         elif ref not in handled:
             circuit = {k: v for k, v in d.items() if k in ("value", "pins", "dnp")}
             if circuit:
@@ -269,7 +343,7 @@ def build(name, design_path, board_path=None, quiet=False):
             ins += (f"        elif ref in {st}:\n            f[\"estimate\"] = (\"no effect\", \"not fitted (dnp in "
                     "design.py): two bare pads, no joint to open\")\n")
         if fitted_new:
-            st = "{" + ", ".join(f'"{r}"' for r in fitted_new) + "}"
+            st = "{" + ", ".join(f'"{r}"' for r in fitted_new) + ",}"
             ins += (f"        elif ref in {st}:\n            f[\"estimate\"] = (\"not run\", \"a part of this design that "
                     "the fault deck does not model: its open joints are not simulated\")\n")
         S.sub("sim/spice/faults.py", "        elif ref in (\"JP2\", \"J9\"):\n", ins + "        elif ref in (\"JP2\", \"J9\"):\n",
@@ -297,7 +371,7 @@ def build(name, design_path, board_path=None, quiet=False):
                 substitutions=S.rows, bridge_candidates=board)
     (root / "setup.json").write_text(json.dumps(info, indent=1, default=str) + "\n")
     (HERE / "out").mkdir(exist_ok=True)
-    rel = lambda q: str(q).replace(str(SC) + "/", "") if q else q                 # noqa: E731  (no machine paths in out/)
+    rel = public_path                                           # no machine or scratch paths in out/
     pub = dict(info, design=rel(design_path), board=rel(board_path),
                differs_from_rev_a=[d for d in diff if d["change"] != "changed" or any(k in d for k in ("value", "pins", "dnp"))],
                part_numbers_only=[d["ref"] for d in diff if d["change"] == "changed" and not any(k in d for k in ("value", "pins", "dnp"))])
