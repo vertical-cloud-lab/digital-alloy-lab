@@ -16,8 +16,12 @@ This script reruns item C's q = 1 EIFN arm through the audited code path, unchan
   (``get_covar_module_with_dim_scaled_prior(use_rbf_kernel=False)``, the default LogNormal noise
   prior, no outputscale since the outputs are standardized).
 
+``--problem manu_hd8`` reruns instead the first session's q = 1 EIFN MAP arm on the 20-input Manu
+(``orc/step3.py run --nodes map --dummies 8``, seeds 0-23), the "8x" of the same recommendation.
+
 Run from the repo root:
     python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 47 --out /tmp/audit/map_rerun
+    python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --out /tmp/audit/map_rerun_hd8
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ import torch
 
 HERE = Path(__file__).resolve().parent
 C_OUT = HERE.parent / "orc" / "results_followup" / "c_lpbf"
+HD8_OUT = HERE.parent / "orc" / "results" / "step3_hd8"
 
 
 def fit_map_node_dimscaled(train_X: torch.Tensor, train_Y: torch.Tensor, seed: int | None = None):
@@ -67,13 +72,16 @@ def main() -> None:
     p.add_argument("first", type=int)
     p.add_argument("last", type=int)
     p.add_argument("--out", default="/tmp/audit/map_rerun")
+    p.add_argument("--problem", choices=["lpbf", "manu_hd8"], default="lpbf")
     a = p.parse_args()
     out = Path(a.out)
+    src_out = C_OUT if a.problem == "lpbf" else HD8_OUT
+    extra = ["--problem", "lpbf", "--n-init", "16", "--no-wilson"] if a.problem == "lpbf" else ["--dummies", "8"]
     (out / "init").mkdir(parents=True, exist_ok=True)
-    shutil.copy(C_OUT / "optimum.json", out / "optimum.json")
+    shutil.copy(src_out / "optimum.json", out / "optimum.json")
     for seed in range(a.first, a.last + 1):
-        src = C_OUT / "init" / f"seed{seed}.json"
-        if not (out / "init" / src.name).exists():
+        src = src_out / "init" / f"seed{seed}.json"
+        if src.exists() and not (out / "init" / src.name).exists():
             shutil.copy(src, out / "init" / src.name)
 
     from benchmarks.partial_kgfn.orc import step3
@@ -82,8 +90,7 @@ def main() -> None:
         step3.fit_map_node = fit_map_node_dimscaled  # install_node_variant looks the name up at call time
     for seed in range(a.first, a.last + 1):
         sys.argv = ["step3", "run", "--out", str(out), "--family", "eifn", "--method", "pending", "--q", "1",
-                    "--seed", str(seed), "--nodes", "map", "--problem", "lpbf", "--n-init", "16", "--no-wilson",
-                    "--tag", f"_{a.kind}"]
+                    "--seed", str(seed), "--nodes", "map", *extra, "--tag", f"_{a.kind}"]
         # every run patches mcmc_batch afresh, so reload it and step3 between seeds
         import importlib
 
