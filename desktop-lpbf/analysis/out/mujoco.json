@@ -1,0 +1,572 @@
+{
+ "model": {
+  "bodies": 151,
+  "geoms": 6867,
+  "meshes": 6867
+ },
+ "sweep": {
+  "recoater": [
+   {
+    "other": "Recoater ball screw (M12, 10 mm lead)",
+    "at": 0.0,
+    "depth_mm": 1.6,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   },
+   {
+    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+    "at": 0.0,
+    "depth_mm": 1.06,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "piston": [
+   {
+    "other": "zstage",
+    "at": -8.67,
+    "depth_mm": 7.67,
+    "verdict": "convex-decomposition artefact; exact B-rep check clear"
+   }
+  ],
+  "door": [
+   {
+    "other": "Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)",
+    "at": 23.75,
+    "depth_mm": 0.62,
+    "verdict": "convex-decomposition artefact; exact B-rep check clear"
+   },
+   {
+    "other": "Door friction facings (2 x slip-clutch facing, \u00d822 x \u00d812.2 x 1.4, keyed to the housing, one on each face; friction about 0.25-0.4 on steel)",
+    "at": 0.0,
+    "depth_mm": 0.17,
+    "verdict": "convex-decomposition artefact; exact B-rep check clear"
+   }
+  ],
+  "gdoor": [],
+  "cartridge": [
+   {
+    "other": "Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)",
+    "at": -93.75,
+    "depth_mm": 1.79,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "drawer": [
+   {
+    "other": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
+    "at": -15.0,
+    "depth_mm": 10.7,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "zstage": [],
+  "bincam": [
+   {
+    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+    "at": -1.63,
+    "depth_mm": 7.35,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "bincrank": [
+   {
+    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+    "at": -90.0,
+    "depth_mm": 2.5,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "bincrankl": [
+   {
+    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+    "at": 90.0,
+    "depth_mm": 2.5,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ]
+ },
+ "dynamics": {
+  "recoater": {
+   "moving_mass_kg": 0.81,
+   "move": "0 to 0.206 m in 2 s (quintic)",
+   "peak": 0.35,
+   "hold_at_end": 0.0,
+   "unit": "N",
+   "final_error": -0.0
+  },
+  "piston": {
+   "moving_mass_kg": 0.703,
+   "move": "0 to -0.04 m in 2 s (quintic)",
+   "peak": 9.04,
+   "hold_at_end": 6.89,
+   "unit": "N",
+   "final_error": -3.4e-05
+  },
+  "door": {
+   "moving_mass_kg": 2.521,
+   "move": "0 to 1.65806 rad in 3 s (quintic)",
+   "peak": 1.42,
+   "hold_at_end": 1.08,
+   "unit": "N\u00b7m",
+   "final_error": -0.005616
+  },
+  "gdoor": {
+   "moving_mass_kg": 1.176,
+   "move": "0 to 0.47 m in 2 s (quintic)",
+   "peak": 1.06,
+   "hold_at_end": 0.0,
+   "unit": "N",
+   "final_error": -0.0
+  },
+  "cartridge": {
+   "moving_mass_kg": 0.446,
+   "move": "0 to -0.125 m in 2 s (quintic)",
+   "peak": 0.15,
+   "hold_at_end": 0.0,
+   "unit": "N",
+   "final_error": 0.0
+  },
+  "drawer": {
+   "moving_mass_kg": 0.222,
+   "move": "0 to -0.12 m in 2 s (quintic)",
+   "peak": 0.11,
+   "hold_at_end": 0.0,
+   "unit": "N",
+   "final_error": 0.0
+  },
+  "zstage": {
+   "moving_mass_kg": 0.31,
+   "move": "0 to -0.045 m in 2 s (quintic)",
+   "peak": 3.79,
+   "hold_at_end": 2.94,
+   "unit": "N",
+   "final_error": -1.5e-05
+  }
+ },
+ "door_drop": {
+  "self_closing_until_deg": 0.0,
+  "door_mass_kg": 2.521,
+  "peak_speed_rad_s": 15.111,
+  "tip_speed_m_s": 1.93,
+  "peak_stop_torque_Nm": 25.6,
+  "t_s": 0.373,
+  "balance": {
+   "springs_Nm_per_rad": 0.9557,
+   "preload_deg": 12.3,
+   "friction_Nm": 0.95,
+   "releases": [
+    {
+     "start_deg": 0.0,
+     "end_deg": -0.01,
+     "moved_deg": 0.01,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.1,
+     "t_s": 2.0
+    },
+    {
+     "start_deg": 5.0,
+     "end_deg": 4.99,
+     "moved_deg": 0.01,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 10.0,
+     "end_deg": 10.01,
+     "moved_deg": 0.01,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 15.0,
+     "end_deg": 15.02,
+     "moved_deg": 0.02,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 20.0,
+     "end_deg": 20.04,
+     "moved_deg": 0.04,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 25.0,
+     "end_deg": 25.06,
+     "moved_deg": 0.06,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 30.0,
+     "end_deg": 30.07,
+     "moved_deg": 0.07,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 35.0,
+     "end_deg": 35.08,
+     "moved_deg": 0.08,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 40.0,
+     "end_deg": 40.09,
+     "moved_deg": 0.09,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 45.0,
+     "end_deg": 45.09,
+     "moved_deg": 0.09,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 50.0,
+     "end_deg": 50.09,
+     "moved_deg": 0.09,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 55.0,
+     "end_deg": 55.09,
+     "moved_deg": 0.09,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 60.0,
+     "end_deg": 60.08,
+     "moved_deg": 0.08,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 65.0,
+     "end_deg": 65.07,
+     "moved_deg": 0.07,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 70.0,
+     "end_deg": 70.05,
+     "moved_deg": 0.05,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 75.0,
+     "end_deg": 75.04,
+     "moved_deg": 0.04,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 80.0,
+     "end_deg": 80.01,
+     "moved_deg": 0.01,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 85.0,
+     "end_deg": 84.98,
+     "moved_deg": 0.02,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 90.0,
+     "end_deg": 89.95,
+     "moved_deg": 0.05,
+     "peak_speed_rad_s": 0.0,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    },
+    {
+     "start_deg": 95.0,
+     "end_deg": 94.91,
+     "moved_deg": 0.09,
+     "peak_speed_rad_s": 0.001,
+     "tip_speed_m_s": 0.0,
+     "peak_stop_torque_Nm": 0.0,
+     "t_s": 0
+    }
+   ],
+   "max_moved_deg": 0.09,
+   "max_tip_speed_m_s": 0.0
+  },
+  "note": "contacts off, hinge damping zero; MuJoCo's soft joint limit stands in for the hard stop and the seal, so the stop torque depends on its stiffness; the friction pack is the joint's dry friction with a 1 ms time constant (MuJoCo's soft friction creeps under a steady load below it, faster the softer it is); the free edge is 128 mm from the hinge axis"
+ },
+ "mass_by_module": {
+  "process": {
+   "mass_kg": 95.5,
+   "com_mm": [
+    -23.3,
+    -0.4,
+    60.9
+   ]
+  },
+  "gas": {
+   "mass_kg": 58.5,
+   "com_mm": [
+    733.6,
+    43.0,
+    -67.3
+   ]
+  },
+  "rack": {
+   "mass_kg": 107.9,
+   "com_mm": [
+    -704.8,
+    -22.1,
+    17.2
+   ]
+  },
+  "tray": {
+   "mass_kg": 29.6,
+   "com_mm": [
+    -356.2,
+    58.2,
+    -61.1
+   ]
+  }
+ },
+ "transit": [
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    0.0,
+    3.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    2.0,
+    0.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.0,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 4
+    },
+    "process": {
+     "slide_mm": 0.004,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    },
+    "gas": {
+     "slide_mm": 0.001,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 4
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    2.0,
+    2.0,
+    -3.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 1.319,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 1
+    },
+    "process": {
+     "slide_mm": 1.314,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 0
+    },
+    "gas": {
+     "slide_mm": 1.057,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 1
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    4.0,
+    0.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.014,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 3
+    },
+    "process": {
+     "slide_mm": 0.041,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 2
+    },
+    "gas": {
+     "slide_mm": 0.021,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 3
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    4.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.044,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 2
+    },
+    "process": {
+     "slide_mm": 0.071,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 2
+    },
+    "gas": {
+     "slide_mm": 0.014,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 3
+    }
+   }
+  },
+  {
+   "tray_accel_m_s2": [
+    0.0,
+    6.0,
+    0.0
+   ],
+   "result": {
+    "rack": {
+     "slide_mm": 0.809,
+     "tilt_deg": 0.0,
+     "min_feet_in_contact": 0
+    },
+    "process": {
+     "slide_mm": 0.926,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 0
+    },
+    "gas": {
+     "slide_mm": 0.096,
+     "tilt_deg": 0.001,
+     "min_feet_in_contact": 0
+    }
+   }
+  }
+ ],
+ "runtime_s": 4036.0
+}

@@ -1,0 +1,71 @@
+1. (rezaei2026powderdegradationand pages 24-25): Sina Rezaei, Sara Biamino, Federica Bondioli, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. Powder degradation and recycling strategies for aluminum alloys in additive manufacturing: a comprehensive review. Jul 2026. URL: https://doi.org/10.3390/app16136822, doi:10.3390/app16136822. This article has 1 citations.
+
+2. (rezaei2026powderdegradationand pages 30-32): Sina Rezaei, Sara Biamino, Federica Bondioli, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. Powder degradation and recycling strategies for aluminum alloys in additive manufacturing: a comprehensive review. Jul 2026. URL: https://doi.org/10.3390/app16136822, doi:10.3390/app16136822. This article has 1 citations.
+
+3. (rezaei2026powderdegradationand pages 41-42): Sina Rezaei, Sara Biamino, Federica Bondioli, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. Powder degradation and recycling strategies for aluminum alloys in additive manufacturing: a comprehensive review. Jul 2026. URL: https://doi.org/10.3390/app16136822, doi:10.3390/app16136822. This article has 1 citations.
+
+4. (lalh2023optimizationofti6al4v pages 40-44): MS Lalh. Optimization of ti-6al-4v powders for laser powder bed fusion: utilization of offsize powders and impacts of carbon additions on printability. Unknown journal, 2023.
+
+5. (stegman2023theinfluenceof pages 1-2): Benjamin Thomas Stegman, Jack Lopez, William Jarosinski, Haiyan Wang, and Xinghang Zhang. The influence of powder particle size distributions on mechanical properties of alloy 718 by laser powder bed fusion. Metals, 13:1384, Aug 2023. URL: https://doi.org/10.3390/met13081384, doi:10.3390/met13081384. This article has 19 citations.
+
+6. (talebi2021characterisationofspreadability pages 18-22): FAA Talebi. Characterisation of spreadability behaviour of ti6al4v powders for additive manufacturing. Unknown journal, 2021.
+
+7. (mathias2024metalpowderas pages 13-14): Laura E. T. Mathias, Vitor E. Pinotti, Bruna F. Batistão, Nicolas Rojas-Arias, Gustavo Figueira, Angelo F. Andreoli, and Piter Gargarella. Metal powder as feedstock for laser-based additive manufacturing: from production to powder modification. Journal of Materials Research, 39:19-47, Dec 2023. URL: https://doi.org/10.1557/s43578-023-01271-8, doi:10.1557/s43578-023-01271-8. This article has 89 citations and is from a peer-reviewed journal.
+
+8. (cattano2019feasibilitystudieson pages 65-67): G Cattano. Feasibility studies on laser powder bed fusion of powders mixtures based on aluminium alloys or high entropy alloys. Unknown journal, 2019.
+
+9. (xue2023effectofparticle pages 1-2): Muhan Xue, Xinyue Chen, Xia Ji, Xinliang Xie, Qi Chao, and Guohua Fan. Effect of particle size distribution on the printing quality and tensile properties of ti-6al-4v alloy produced by lpbf process. Metals, 13:604, Mar 2023. URL: https://doi.org/10.3390/met13030604, doi:10.3390/met13030604. This article has 48 citations.
+
+10. (rezaei2026powderdegradationand pages 19-20): Sina Rezaei, Sara Biamino, Federica Bondioli, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. Powder degradation and recycling strategies for aluminum alloys in additive manufacturing: a comprehensive review. Jul 2026. URL: https://doi.org/10.3390/app16136822, doi:10.3390/app16136822. This article has 1 citations.
+
+11. (rezaei2026powderdegradationand pages 27-29): Sina Rezaei, Sara Biamino, Federica Bondioli, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. Powder degradation and recycling strategies for aluminum alloys in additive manufacturing: a comprehensive review. Jul 2026. URL: https://doi.org/10.3390/app16136822, doi:10.3390/app16136822. This article has 1 citations.
+
+12. (sargioti2025physicochemicalandtoxicological pages 2-4): Nikoletta Sargioti, Leonidas Karavias, Leonidas Gargalis, Anna Karatza, Elias P. Koumoulos, and Evangelia K. Karaxi. Physicochemical and toxicological properties of particles emitted from scalmalloy during the lpbf process. Toxics, 13:398, May 2025. URL: https://doi.org/10.3390/toxics13050398, doi:10.3390/toxics13050398. This article has 6 citations.
+
+13. (dietrich2016anewapproach pages 1-3): S. Dietrich, M. Wunderer, A. Huissel, and M.F. Zaeh. A new approach for a flexible powder production for additive manufacturing. Procedia Manufacturing, 6:88-95, Jan 2016. URL: https://doi.org/10.1016/j.promfg.2016.11.012, doi:10.1016/j.promfg.2016.11.012. This article has 129 citations and is from a peer-reviewed journal.
+
+14. (rezaei2026powderdegradationand pages 29-30): Sina Rezaei, Sara Biamino, Federica Bondioli, Daniele Ugues, Paolo Fino, and Mariangela Lombardi. Powder degradation and recycling strategies for aluminum alloys in additive manufacturing: a comprehensive review. Jul 2026. URL: https://doi.org/10.3390/app16136822, doi:10.3390/app16136822. This article has 1 citations.
+
+15. (groarke2021powdercharacterization—methodsstandards pages 33-38): Robert Groarke, Rajani K. Vijayaraghavan, Daniel Powell, Allan Rennie, and Dermot Brabazon. Powder characterization—methods, standards, and state of the art. Fundamentals of Laser Powder Bed Fusion of Metals, pages 491-527, Jun 2021. URL: https://doi.org/10.1016/b978-0-12-824090-8.00006-8, doi:10.1016/b978-0-12-824090-8.00006-8. This article has 61 citations.
+
+16. (groarke2021powdercharacterization—methodsstandards pages 1-5): Robert Groarke, Rajani K. Vijayaraghavan, Daniel Powell, Allan Rennie, and Dermot Brabazon. Powder characterization—methods, standards, and state of the art. Fundamentals of Laser Powder Bed Fusion of Metals, pages 491-527, Jun 2021. URL: https://doi.org/10.1016/b978-0-12-824090-8.00006-8, doi:10.1016/b978-0-12-824090-8.00006-8. This article has 61 citations.
+
+17. (dietrich2016anewapproach pages 3-4): S. Dietrich, M. Wunderer, A. Huissel, and M.F. Zaeh. A new approach for a flexible powder production for additive manufacturing. Procedia Manufacturing, 6:88-95, Jan 2016. URL: https://doi.org/10.1016/j.promfg.2016.11.012, doi:10.1016/j.promfg.2016.11.012. This article has 129 citations and is from a peer-reviewed journal.
+
+18. (groarke2021powdercharacterization—methodsstandards pages 9-12): Robert Groarke, Rajani K. Vijayaraghavan, Daniel Powell, Allan Rennie, and Dermot Brabazon. Powder characterization—methods, standards, and state of the art. Fundamentals of Laser Powder Bed Fusion of Metals, pages 491-527, Jun 2021. URL: https://doi.org/10.1016/b978-0-12-824090-8.00006-8, doi:10.1016/b978-0-12-824090-8.00006-8. This article has 61 citations.
+
+19. (stella2026processabilityofrecycleda pages 60-65): E Rossetto Stella. Processability of recycled aluminum alloy powders: a study of secondary alsi10mg and alsi9cu3 powders. Unknown journal, 2026.
+
+20. (dodge2026ultrasonicatomizationof pages 7-10): Brendon S. Dodge, Suyash Niraula, Naiyer Shokri, Justin D. Gillham, and Thomas A. Berfield. Ultrasonic atomization of a refractory high-entropy alloy tizrnbhfta for additive manufacturing. Jul 2026. URL: https://doi.org/10.3390/powders5030025, doi:10.3390/powders5030025. This article has 2 citations.
+
+21. (scientific2023comparisonofultrasonic pages 7-8): International Scientific, B. Bałasz, M. Bielecki, W. Gulbiński, and Ł. Słoboda. Comparison of ultrasonic and other atomization methods in metal powder production. Journal of Achievements in Materials and Manufacturing Engineering, 116:11-24, Jan 2023. URL: https://doi.org/10.5604/01.3001.0016.3393, doi:10.5604/01.3001.0016.3393. This article has 41 citations.
+
+22. (priyadarshi2024newinsightsinto pages 13-15): Abhinav Priyadarshi, Shazamin Bin Shahrani, Tomasz Choma, Lukasz Zrodowski, Ling Qin, Chu Lun Alex Leung, Samuel J. Clark, Kamel Fezzaa, Jiawei Mi, Peter D. Lee, Dmitry Eskin, and Iakovos Tzanakis. New insights into the mechanism of ultrasonic atomization for the production of metal powders in additive manufacturing. Mar 2024. URL: https://doi.org/10.1016/j.addma.2024.104033, doi:10.1016/j.addma.2024.104033. This article has 110 citations and is from a highest quality peer-reviewed journal.
+
+23. (park2022nasasapproachto pages 43-47): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+24. (moroni2020onstandardizationefforts pages 9-12): Giovanni Moroni, Stefano Petrò, and Huan Shao. On standardization efforts for additive manufacturing. Lecture Notes in Mechanical Engineering, pages 156-172, Jan 2020. URL: https://doi.org/10.1007/978-3-030-46212-3\_11, doi:10.1007/978-3-030-46212-3\_11. This article has 25 citations and is from a peer-reviewed journal.
+
+25. (gibbons2024metalpowderfeedstock pages 7-8): Duncan W. Gibbons, Preyin Govender, and Andre F. van der Merwe. Metal powder feedstock evaluation and management for powder bed fusion: a review of literature, standards, and practical guidelines. Progress in Additive Manufacturing, 9:805-833, Jul 2023. URL: https://doi.org/10.1007/s40964-023-00484-x, doi:10.1007/s40964-023-00484-x. This article has 64 citations and is from a peer-reviewed journal.
+
+26. (park2022nasasapproachto pages 34-43): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+27. (park2022nasasapproachto pages 22-34): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+28. (park2022nasasapproachto pages 58-69): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+29. (park2022nasasapproachto pages 47-58): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+30. (reding2018metaldustexplosion pages 6-7): Nicholas S. Reding and Mark B. Shiflett. Metal dust explosion hazards: a technical review. Industrial & Engineering Chemistry Research, 57:11473-11482, Aug 2018. URL: https://doi.org/10.1021/acs.iecr.8b02465, doi:10.1021/acs.iecr.8b02465. This article has 57 citations and is from a peer-reviewed journal.
+
+31. (benson2012safetyconsiderationswhen pages 5-6): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+32. (nalbocUnknownyearexperimentaldeterminationof pages 3-5): I Nălboc, C Lupu, M Prodan, A Szolloşi-Moţa, and A Jurca. Experimental determination of explosion characteristics for aluminum powder derived from technological processes. Unknown journal, Unknown year.
+
+33. (benson2012safetyconsiderationswhen pages 3-5): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.
+
+34. (lemkowitz2014areviewof pages 15-17): Saul M. Lemkowitz and Hans J. Pasman. A review of the fire and explosion hazards of particulates. Kona Powder and Particle Journal, 31:53-81, Jan 2014. URL: https://doi.org/10.14356/kona.2014010, doi:10.14356/kona.2014010. This article has 37 citations and is from a peer-reviewed journal.
+
+35. (cadwallader2003dustcombustionsafety pages 34-38): L. C. Cadwallader. Dust combustion safety issues for fusion applications. ArXiv, May 2003. URL: https://doi.org/10.2172/910731, doi:10.2172/910731. This article has 3 citations.
+
+36. (benson2012safetyconsiderationswhen pages 2-3): JM Benson. Safety considerations when handling metal powders. Unknown journal, 2012.

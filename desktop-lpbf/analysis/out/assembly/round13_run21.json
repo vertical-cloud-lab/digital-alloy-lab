@@ -1,0 +1,56 @@
+{
+ "before": {
+  "file": "results_run17.json",
+  "checked": 117,
+  "passed": 114,
+  "screws_ok": 140,
+  "screws": 141
+ },
+ "after": {
+  "file": "results_run21.json",
+  "checked": 118,
+  "passed": 113,
+  "screws_ok": 140,
+  "screws": 143
+ },
+ "fetch": {
+  "steps": 0,
+  "passed": 0,
+  "person": 0,
+  "failed": []
+ },
+ "presenter": {
+  "planned": 0,
+  "driven": 0
+ },
+ "still_failing": [
+  {
+   "id": "C15",
+   "label": "One M6 x 25 down each leg's \u00d811 bore (300 mm bit extension: the legs are 140 mm longer sin",
+   "why": "ore #1: nutrunner: approach: end pose in collision; also no way with nutrunner_angle"
+  },
+  {
+   "id": "F06",
+   "label": "Eight M6 x 25 base-plate-to-leg screws, from under the plate",
+   "why": "316 #6: approach: no clear way in to the hole's mouth (no IK (out of reach or joint limit))"
+  },
+  {
+   "id": "F18",
+   "label": "Recoater rail with its carriage, carriage block, ball nut and arm (bought and pre-assemble",
+   "why": "released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne"
+  },
+  {
+   "id": "F39",
+   "label": "Cover-slide drawer (2-040 in its half-dovetail, put in on the bench) into the lid's front ",
+   "why": "arm A: A/gr/left_finger_tip hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) (3.0 mm deep); pushed home instead, but no clear way t"
+  },
+  {
+   "id": "F03",
+   "label": "Optics posts (moved here: they blocked the side-wall parts and the right latch) onto the b",
+   "why": "arm B: approach: end pose in collision; arm A: approach: end pose in collision; arm B: approach: end pose in collision; arm A: approach: end pose in collision"
+  }
+ ],
+ "fixed": [
+  "F35"
+ ]
+}

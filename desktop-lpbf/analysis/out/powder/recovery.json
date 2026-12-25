@@ -1,0 +1,438 @@
+{
+ "method": "(also printed in the report). Nothing here is measured. Each number is a range: the low end takes every assumption at its\nfavorable end, the high end at its unfavorable end.\n  1. Load on the floor after the last layer, by zone (g): the film the blade leaves in its lane, the ridges that spill round the\n     blade's ends, what lies under the dose chute and behind the parked blade, what is pushed past the slot, and fallout everywhere.\n  2. Reach: rectangles from the model and from each tool's geometry. Inside its reach a tool removes a share of the loose powder\n     and leaves a film; outside, everything stays.\n  3. Carry-over = (loose powder left in the next build's blade lane)\n               + f_pick x (film left in that lane)                 [adhered fines the next powder picks up over ~500 strokes]\n               + f_mob  x (powder left outside the lane)           [moved by gas flow, vibration, the door]\n               + what the tool itself brings back, if it is shared between alloys\n               + what the fixed powder path holds (the slot's walls; with the funnel block, its pocket).",
+ "modules": {
+  "M50": {
+   "none": {
+    "floor_reached_pct": 0.0,
+    "load_reached_pct": [
+     0.0,
+     0.0
+    ],
+    "left_g": [
+     1.83,
+     4.85
+    ],
+    "left_in_lane_g": [
+     0.806,
+     1.537
+    ],
+    "carry_floor_mg": [
+     469.8,
+     1868.3
+    ],
+    "zones_reached_pct": {
+     "lane": 0.0,
+     "ridge": 0.0,
+     "dose": 0.0,
+     "park": 0.0,
+     "past": 0.0
+    }
+   },
+   "V": {
+    "floor_reached_pct": 37.0,
+    "load_reached_pct": [
+     61.0,
+     57.0
+    ],
+    "left_g": [
+     0.72,
+     2.18
+    ],
+    "left_in_lane_g": [
+     0.316,
+     0.692
+    ],
+    "carry_floor_mg": [
+     196.0,
+     840.4
+    ],
+    "zones_reached_pct": {
+     "lane": 65.0,
+     "ridge": 81.0,
+     "dose": 0.0,
+     "park": 0.0,
+     "past": 0.0
+    }
+   },
+   "A": {
+    "floor_reached_pct": 59.0,
+    "load_reached_pct": [
+     92.0,
+     90.0
+    ],
+    "left_g": [
+     0.16,
+     0.71
+    ],
+    "left_in_lane_g": [
+     0.007,
+     0.073
+    ],
+    "carry_floor_mg": [
+     2.7,
+     105.6
+    ],
+    "zones_reached_pct": {
+     "lane": 100.0,
+     "ridge": 100.0,
+     "dose": 100.0,
+     "park": 79.0,
+     "past": 20.0
+    }
+   },
+   "B": {
+    "floor_reached_pct": 60.0,
+    "load_reached_pct": [
+     78.0,
+     71.0
+    ],
+    "left_g": [
+     0.43,
+     1.74
+    ],
+    "left_in_lane_g": [
+     0.12,
+     0.368
+    ],
+    "carry_floor_mg": [
+     85.1,
+     477.3
+    ],
+    "zones_reached_pct": {
+     "lane": 90.0,
+     "ridge": 90.0,
+     "dose": 4.0,
+     "park": 0.0,
+     "past": 33.0
+    }
+   },
+   "C": {
+    "floor_reached_pct": 69.0,
+    "load_reached_pct": [
+     89.0,
+     83.0
+    ],
+    "left_g": [
+     0.22,
+     1.08
+    ],
+    "left_in_lane_g": [
+     0.007,
+     0.081
+    ],
+    "carry_floor_mg": [
+     3.9,
+     149.7
+    ],
+    "zones_reached_pct": {
+     "lane": 100.0,
+     "ridge": 100.0,
+     "dose": 100.0,
+     "park": 14.0,
+     "past": 0.0
+    }
+   },
+   "A+V": {
+    "floor_reached_pct": 70.0,
+    "load_reached_pct": [
+     93.0,
+     91.0
+    ],
+    "left_g": [
+     0.13,
+     0.63
+    ],
+    "left_in_lane_g": [
+     0.007,
+     0.073
+    ],
+    "carry_floor_mg": [
+     2.5,
+     98.4
+    ],
+    "zones_reached_pct": {
+     "lane": 100.0,
+     "ridge": 100.0,
+     "dose": 100.0,
+     "park": 79.0,
+     "past": 20.0
+    }
+   },
+   "_load": {
+    "total_g": [
+     1.83,
+     4.85
+    ],
+    "lane_g": [
+     0.81,
+     1.54
+    ],
+    "ridge_g": [
+     0.74,
+     2.23
+    ],
+    "dose_g": [
+     0.1,
+     0.3
+    ],
+    "park_g": [
+     0.12,
+     0.56
+    ],
+    "past_g": [
+     0.06,
+     0.22
+    ],
+    "balance": {
+     "dosed_g": 73.3,
+     "bed_g": 40.7,
+     "overflow_g": 32.6,
+     "bed_cm3": 30.4
+    }
+   }
+  },
+  "L75": {
+   "none": {
+    "floor_reached_pct": 0.0,
+    "load_reached_pct": [
+     0.0,
+     0.0
+    ],
+    "left_g": [
+     2.64,
+     7.43
+    ],
+    "left_in_lane_g": [
+     0.697,
+     1.346
+    ],
+    "carry_floor_mg": [
+     421.1,
+     1954.4
+    ],
+    "zones_reached_pct": {
+     "lane": 0.0,
+     "ridge": 0.0,
+     "dose": 0.0,
+     "park": 0.0,
+     "past": 0.0
+    }
+   },
+   "V": {
+    "floor_reached_pct": 35.0,
+    "load_reached_pct": [
+     68.0,
+     65.0
+    ],
+    "left_g": [
+     0.86,
+     2.69
+    ],
+    "left_in_lane_g": [
+     0.282,
+     0.626
+    ],
+    "carry_floor_mg": [
+     179.4,
+     833.0
+    ],
+    "zones_reached_pct": {
+     "lane": 64.0,
+     "ridge": 81.0,
+     "dose": 0.0,
+     "park": 0.0,
+     "past": 0.0
+    }
+   },
+   "A": {
+    "floor_reached_pct": 57.0,
+    "load_reached_pct": [
+     94.0,
+     93.0
+    ],
+    "left_g": [
+     0.17,
+     0.79
+    ],
+    "left_in_lane_g": [
+     0.006,
+     0.063
+    ],
+    "carry_floor_mg": [
+     2.7,
+     110.1
+    ],
+    "zones_reached_pct": {
+     "lane": 100.0,
+     "ridge": 100.0,
+     "dose": 100.0,
+     "park": 79.0,
+     "past": 20.0
+    }
+   },
+   "B": {
+    "floor_reached_pct": 57.0,
+    "load_reached_pct": [
+     81.0,
+     77.0
+    ],
+    "left_g": [
+     0.54,
+     2.27
+    ],
+    "left_in_lane_g": [
+     0.119,
+     0.357
+    ],
+    "carry_floor_mg": [
+     86.4,
+     525.2
+    ],
+    "zones_reached_pct": {
+     "lane": 89.0,
+     "ridge": 90.0,
+     "dose": 4.0,
+     "park": 0.0,
+     "past": 33.0
+    }
+   },
+   "C": {
+    "floor_reached_pct": 68.0,
+    "load_reached_pct": [
+     92.0,
+     89.0
+    ],
+    "left_g": [
+     0.23,
+     1.22
+    ],
+    "left_in_lane_g": [
+     0.006,
+     0.071
+    ],
+    "carry_floor_mg": [
+     3.8,
+     158.9
+    ],
+    "zones_reached_pct": {
+     "lane": 100.0,
+     "ridge": 100.0,
+     "dose": 100.0,
+     "park": 14.0,
+     "past": 0.0
+    }
+   },
+   "A+V": {
+    "floor_reached_pct": 69.0,
+    "load_reached_pct": [
+     95.0,
+     94.0
+    ],
+    "left_g": [
+     0.14,
+     0.72
+    ],
+    "left_in_lane_g": [
+     0.006,
+     0.063
+    ],
+    "carry_floor_mg": [
+     2.4,
+     102.5
+    ],
+    "zones_reached_pct": {
+     "lane": 100.0,
+     "ridge": 100.0,
+     "dose": 100.0,
+     "park": 79.0,
+     "past": 20.0
+    }
+   },
+   "_load": {
+    "total_g": [
+     2.64,
+     7.43
+    ],
+    "lane_g": [
+     0.7,
+     1.35
+    ],
+    "ridge_g": [
+     1.66,
+     4.98
+    ],
+    "dose_g": [
+     0.1,
+     0.31
+    ],
+    "park_g": [
+     0.12,
+     0.56
+    ],
+    "past_g": [
+     0.06,
+     0.22
+    ],
+    "balance": {
+     "dosed_g": 165.0,
+     "bed_g": 91.7,
+     "overflow_g": 73.3,
+     "bed_cm3": 68.4
+    }
+   }
+  }
+ },
+ "tool_borne_mg_if_shared": {
+  "A": [
+   75.0,
+   376.0
+  ],
+  "B": [
+   195.0,
+   976.0
+  ],
+  "C": [
+   20.0,
+   100.0
+  ],
+  "V": [
+   5.0,
+   274.0
+  ]
+ },
+ "slot_walls": {
+  "area_cm2": 65.6,
+  "film_mg": [
+   20.0,
+   197.0
+  ],
+  "to_next_alloy_mg": [
+   2.0,
+   98.0
+  ]
+ },
+ "overflow": {
+  "funnel": {
+   "stagnant_wedge_g": 17.0,
+   "wedge_surface_cm2": 17.0,
+   "mixes_into_next_mg": [
+    53.0,
+    535.0
+   ],
+   "walls_cm2": 105.0,
+   "walls_to_next_mg": [
+    3.0,
+    158.0
+   ],
+   "if_vibrated_mg": 16901.0
+  },
+  "bin": {
+   "stagnant_wedge_g": 0.0,
+   "walls_cm2": 65.6,
+   "walls_to_next_mg": [
+    2.0,
+    98.0
+   ]
+  }
+ }
+}

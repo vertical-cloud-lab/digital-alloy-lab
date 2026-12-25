@@ -1,0 +1,217 @@
+{
+ "results": [
+  {
+   "job": "chamber_door_open",
+   "module": "M50",
+   "variant": {
+    "arm_x": -450.0
+   },
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "draw-latch cylinders throw both latches open (the door stays shut: springs and friction hold it)",
+     "ok": true,
+     "why": "",
+     "frames": 10,
+     "secs": 1.5
+    },
+    {
+     "label": "to the door handle",
+     "ok": true,
+     "why": "",
+     "frames": 156,
+     "secs": 3.87,
+     "branch": 0,
+     "branches": 8,
+     "planned": true,
+     "waypoints": 5,
+     "tried": []
+    },
+    {
+     "label": "in round the bar",
+     "ok": true,
+     "why": "",
+     "frames": 40,
+     "secs": 2.61,
+     "length_mm": 78.2,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "close on the bar",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 12.3
+    },
+    {
+     "label": "pull the door to 20 deg against its friction pack",
+     "ok": true,
+     "why": "",
+     "frames": 20,
+     "secs": 1.32,
+     "length_mm": 39.6,
+     "turn_deg": 20.0
+    },
+    {
+     "label": "let go: the door stays at 20 deg",
+     "ok": true,
+     "why": "",
+     "frames": 5,
+     "secs": 0.8,
+     "gap_mm": 40.0
+    },
+    {
+     "label": "straight off the bar",
+     "ok": true,
+     "why": "",
+     "frames": 35,
+     "secs": 0.47,
+     "length_mm": 70.0,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "up and away from the door's arc",
+     "ok": true,
+     "why": "",
+     "frames": 50,
+     "secs": 0.66,
+     "length_mm": 98.5,
+     "turn_deg": 0.0
+    },
+    {
+     "label": "the door drive opens it the rest of the way (20 -> 95 deg; flow controls set a 2 s stroke)",
+     "ok": true,
+     "why": "",
+     "frames": 15,
+     "secs": 1.58
+    }
+   ],
+   "arm_x": -450.0,
+   "n_frames": 336,
+   "robot_time_s": 13.6,
+   "max_force_N": 15.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 0.0,
+   "tool_kg": 1.23,
+   "audit": {
+    "frames": 336,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 6.2,
+    "min_clearance_pair": [
+     "ur/gr/left_finger_tip",
+     "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)"
+    ],
+    "min_clearance_frame": 204,
+    "peak_torque_pct": 32.6,
+    "peak_torque_joint": "elbow",
+    "tip": {
+     "mass_kg": 299.8,
+     "cog_mm": [
+      14,
+      26,
+      376
+     ],
+     "cog_margin_mm": 199.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 1.99
+    },
+    "tip_frame": 207
+   },
+   "plan_s": 13.8,
+   "audit_s": 12.8,
+   "note": "",
+   "variants_tried": [
+    {
+     "variant": {
+      "arm_x": -450.0
+     },
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0
+    }
+   ]
+  },
+  {
+   "job": "chamber_door_powered",
+   "module": "M50",
+   "variant": {},
+   "ok": true,
+   "planned_to_end": true,
+   "failed_step": null,
+   "steps": [
+    {
+     "label": "the door actuator closes the door (95 -> 0 deg)",
+     "ok": true,
+     "why": "",
+     "frames": 24,
+     "secs": 2.0
+    },
+    {
+     "label": "latch cylinders throw both latches shut",
+     "ok": true,
+     "why": "",
+     "frames": 10,
+     "secs": 1.5
+    }
+   ],
+   "arm_x": 0.0,
+   "n_frames": 34,
+   "robot_time_s": 3.5,
+   "max_force_N": 0.0,
+   "force_mode_N": 100.0,
+   "payload_kg": 0.0,
+   "tool_kg": 1.23,
+   "audit": {
+    "frames": 34,
+    "frames_in_collision": 0,
+    "frames_movers": 0,
+    "first_bad": [],
+    "bad_frames": [],
+    "min_clearance_mm": 20.1,
+    "min_clearance_pair": [
+     "ur/wrist2",
+     "Guard door rail (top + bottom)"
+    ],
+    "min_clearance_frame": 0,
+    "peak_torque_pct": 30.8,
+    "peak_torque_joint": "elbow",
+    "tip": {
+     "mass_kg": 299.8,
+     "cog_mm": [
+      -5,
+      19,
+      378
+     ],
+     "cog_margin_mm": 206.0,
+     "force_N": 0.0,
+     "tips_at_N": null,
+     "tips_about": null,
+     "slides_at_N": null,
+     "factor": 2.06
+    },
+    "tip_frame": 0
+   },
+   "plan_s": 0.0,
+   "audit_s": 3.2,
+   "note": "",
+   "variants_tried": [
+    {
+     "variant": {},
+     "ok": true,
+     "failed_step": null,
+     "bad_frames": 0
+    }
+   ]
+  }
+ ],
+ "runtime_s": 108.0
+}
