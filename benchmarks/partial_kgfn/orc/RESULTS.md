@@ -1534,13 +1534,13 @@ in both videos stand. What changes is how they are qualified:
   open question on it, which this answers in part;
 - PR 468's description, which gains this check.
 
-No statement in the two videos (`../video/narration.json`) is contradicted, so none has to change.
-Three are worth a qualifier if the videos are cut again: `s4_lead16` and `s4_lead24` (the lead is
-pKGFN's with its 16-candidate search; a stronger search changes its choices, with an untested
-effect on regret), `s5_all` (the 99%: a full search would raise the atomized share from about 1%
-to 1 to 3%), and `s6_open` (a stronger candidate search is a third open question). Random search
-would make a useful reference line in `s4_watch`: it stays near the design's regret, 3 to 6 times
-above both methods at 24.
+No statement in the two videos (both read `../video/narration.json`) is contradicted, so none has
+to change. Four lines are worth a qualifier if the videos are cut again: `s4_lead16` and
+`s4_lead24`, in both (the lead is pKGFN's with its 16-candidate search; a stronger search changes
+its choices, with an untested effect on regret), and in the long video `s5_all` (the 99%: a full
+search would raise the atomized share from about 1% to 1 to 3%) and `s6_open` (a stronger
+candidate search is a third open question). Random search would make a useful reference line in
+`s4_watch`: it stays near the design's regret, 3 to 6 times above both methods at 24.
 
 ### Issue 464 caveats
 
@@ -1555,8 +1555,9 @@ synthetic ones, and its costs are the file's; whether real CALPHAD results are a
 per dollar as these is the question for the lab's data. (4) Runs read from logs, now only those
 of the 3 h 10 min arrays killed for memory, have regrets to four decimals (5 of the 17,054 values
 they give read 0.0000 and count as 5e-5). (5) The candidate sets
-are discrete (16 per group, half local), and pKGFN is the port's: mixture fantasies, plug-in
-means through the network for the inner value, one step at a time (q = 1).
+are discrete (16 per group, half local; caveat 6 gives what a full search changes), and pKGFN is
+the port's: mixture fantasies, plug-in means through the network for the inner value, one step at
+a time (q = 1).
 
 (6) **The two methods were not searched equally hard** (written down on 2026-12-25 before any
 check, and checked the same day: [PR 468's check](#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search)). EIFN picks each point with BoTorch's
