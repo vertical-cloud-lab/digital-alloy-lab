@@ -85,7 +85,9 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   low, the gate stays on for the whole O2 loss on both channels. By hand: 0.76 V on IN1 and 0.99 V at the gate inputs.
   With the pad pull off, the same fault only delays the trip: by 3-8 µs in the deck. On the board it will be
   longer, because the optocoupler then turns off into about 0.5 MΩ in place of 10 kΩ, and the deck's optocoupler
-  delay does not grow with its load. I expect milliseconds (suspected, not simulated).
+  delay does not grow with its load. The EL357N's typical turn-off time is about 0.09 ms at 10 kΩ and 0.4 ms at
+  100 kΩ, where its curve ends (data sheet, Fig. 8, at 16 mA). Carried on to 0.5 MΩ that is about a millisecond.
+  Extrapolated, not simulated.
 - **Smallest fix:** a second 10 kΩ pull-up on IN1 and on IN2. Simulated: an open R51 or R52 then has no effect in any
   pad state. The optocouplers still pull 5 kΩ low: 0.66 mA against about 4.2 mA in their LEDs, so a transfer ratio
   of 16 % is enough (calculated; the EL357N(A) is rated at 80 % minimum, unsaturated, data sheet).
