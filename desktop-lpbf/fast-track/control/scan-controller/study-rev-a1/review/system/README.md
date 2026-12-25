@@ -16,19 +16,97 @@ Ratings are `ROUNDS.md`'s: **must-fix** if the board could fail, hurt someone, d
 refused by the assembler; **should-fix** if it would cost a day or more on the bench or a respin; **later** for the
 rest. Here "the board could fail" includes "the machine cannot work with the board in it".
 
-This file is being written as the review runs. Status: the three leads from the first run are settled (S1-S3),
-the machine model is in `model/`, two more findings came out of it (S4, S5), one from the makers' documents (S6),
-and four from following the wires and the purchase list off the board (S7 to S10). All seven items are written:
-[interfaces](1-interfaces.md), [sequences](2-sequences.md), [beam stopped](3-beam-stopped.md),
-[safety split](4-safety-split.md), [software](5-software.md), [people](6-people.md) and
-[the changes, on the board and elsewhere](7-changes.md). Second checks of S2 to S5, S8, S9 and B1 are done and
-are written into each finding; they confirmed all seven and turned up S11, S12 and S13. S13 also corrects what
-items 2 and 6 first said about pause and resume. At 11:30 UTC I read the procedure drafts (PR 505) for the first
-time: they had found parts of S1, S4, S8, S11 and B1 on Dec 18, and the next section says what was theirs. The
-evidence is in two files that helper agents wrote and I
-spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
-[`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
-laser and the head).
+## The answer
+
+Written NOW UTC on 2026-12-25, after the seven items, a second check of every finding I could test, and a re-run
+of the fixes that PR 556 pushed while the review ran.
+
+**It fails safely. As the branches stood this morning it could not work, and nothing that stops it is on the
+board.**
+
+- **Fails safely.** In every sequence I walked ([item 2](2-sequences.md)), a fault at or around this board ends
+  with the gate to the laser low. People are not protected through the board: the safety relay opens the laser's
+  own interlock loops, and the board is only told ([item 4](4-safety-split.md)). Two documents for the Laser
+  Safety Officer credit the board's gate with a stop time it may not be given (S7). The two cases in which the
+  board's protections would not have acted were both off the board: a dead or unplugged scan head read as
+  healthy (S2), and a laser left out of modulation mode ignores the gate altogether (S3). One connection could
+  damage the laser: the gate's 12 V level comes from a guide that does not describe this laser's connectors, so
+  J3 stays unplugged until that input is measured (S6).
+- **Could not work.** The gate could never have opened: nothing made the host beat (S1), nothing asked for the
+  RESET press, and no station has the button (S4). Past that, a second build would have ended at its first layer
+  (S5), a layer the controller cut short would have been logged as finished (S11), the committed scan programs
+  are refused after the purge (S12), and the program cannot purge without a sensor that was deferred (S8).
+- **Today.** Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's side of S1 to S5, S11, S12 and B1.
+  I re-ran each fix with the script that had found the problem ([the section on those fixes](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)).
+  What is left is hardware, wiring, purchases and documents: the table below, and [item 7](7-changes.md) by file
+  and thread.
+- **For the reorder.** Nothing here has to go on the board. One option makes the machine simpler, and it is now
+  round 4's item 6: RESET as a fifth isolated 24 V input. [Item 7](7-changes.md), section 1, has what the rest
+  of the machine needs from that input. Round 4's unfitted footprint at J3 would also take the divider that S6
+  may call for.
+
+| | Finding | Rating | Where the fix belongs | State at NOW UTC, Dec 25 |
+|---|---|---|---|---|
+| S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
+| S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work |
+| S3 | Nothing confirms the laser is in modulation mode before emission | must-fix | PR 556 supervisor; first emission | the program's check is done (`25e8fee7`), re-run. **Open:** the two-minute test at first emission (A2) |
+| S4 | No station has the board's RESET, and the program never asks for the press | must-fix | PR 556 supervisor; PR 506; one board option | the prompt is done (`4c8bb18a`), tried here. **Open:** the station's button (W2), or round 4's item 6 |
+| S6 | The gate's 12 V level against a laser input nobody has measured | must-fix as an arrival rule | the laser's arrival sheet; a board option | **open** |
+| S7 | Stop times given to the Laser Safety Officer credit the gate | must-fix | PR 500's `safety-pl.md`; `day0/` | **open**; the larger half was PR 561's finding |
+| S5 | A fault left by the last run ends the next one | should-fix | PR 556 | done (`4c8bb18a`), re-run |
+| S8 | The percent-O2 sensor is deferred and the program cannot run without it | should-fix | purchases, or PR 562's `--no-pct` joined to this driver | **open**; PR 505 and PR 562 found it first |
+| S9 | The head's planned ±15 V supplies have 12 times the ripple a sibling head's manual allows | should-fix | purchases | **open** |
+| S10 | Six USB serial devices on a Pi with four ports; PR 510's choice of host not carried into the wiring | should-fix | PR 510, PR 506 | **open** |
+| S11 | A layer the controller cut short is logged as finished | should-fix | PR 556 | done (`8ea3d223`), re-run |
+| S12 | The committed scan programs are refused, and only after the purge | should-fix | PR 556; the scan programs | the early check is done (`58ea02d1`), re-run. **Open:** the programs still break the rules (F13) |
+| S13 | Hold, resume and take-up (PR 510) have never been joined to this board's driver | should-fix | PR 556 with PR 510 | on PR 556's list; unchanged at `2fd579e2` |
+| B1 | A bed's gate-on limit above the board's own timer | should-fix | PR 556; bring-up | done (`2fd579e2`), re-run. **Open:** measure each board and write its time |
+| B2 | The status bits that say a mirror is not where it was told to be are ignored | should-fix as a bench question | PR 556's bench list | **open** |
+| B4 | The dwell timer has been tried with one long gate, not with a build's train of gates | should-fix as a bring-up step | PR 649 | **open** |
+| B3 | A lost data pair is seen by nothing | later | none proposed | noted |
+
+S1 to S13 are written out under [The findings](#the-findings); B1 to B4 are in [item 3](3-beam-stopped.md).
+Smaller points are in the item files, and every proposed change is a row in [item 7](7-changes.md). Parts of S1,
+S4, S7, S8, S11 and B1 had been found by other FT-1 threads before this review;
+[the section on what they had found](#what-other-ft-1-threads-had-already-found-added-1139-utc-extended-1149-utc)
+says which part was whose.
+
+## What is in this folder
+
+| File | What it is |
+|---|---|
+| [1-interfaces.md](1-interfaces.md) | every pin that leaves the board, what the far end drives or expects, and whether they match |
+| [2-sequences.md](2-sequences.md) | power-up in any order, a first build, a stop, a crash, a cable out, a restart |
+| [3-beam-stopped.md](3-beam-stopped.md) | what acts, and how fast, when the beam stops moving with the laser on (B1 to B4) |
+| [4-safety-split.md](4-safety-split.md) | what protects people, what protects the machine, and where documents mix the two |
+| [5-software.md](5-software.md) | firmware, bring-up program and supervisor against the board, pin by pin and step by step |
+| [6-people.md](6-people.md) | assembly, a wrong plug, testing, repair, and swapping a spare board in the middle of a build |
+| [7-changes.md](7-changes.md) | every change, by file or thread: on the board, and everywhere else |
+| `checks/` | the scripts behind the findings and their results (table below) |
+| `model/` | a small model of the machine around the board (`machine.py`, `run.py`), used for items 2 and 3 |
+| `evidence/` | two surveys that helper agents wrote and I spot-checked: [`other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and [`laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the laser and the head) |
+
+The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
+the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/` and
+`checks/after-2fd579e2/` hold the same scripts' results after PR 556's fixes.
+
+| Script | What it checks | Finding |
+|---|---|---|
+| `c_core.py` | the firmware's own C code, built for the host: no head, a head that dies mid-layer, no RESET press, a fault left behind, a cut layer | S2, S4, S5, S11 |
+| `laser_mode.py` | whether anything notices a laser that is not in modulation mode | S3 |
+| `second_build.py` | two builds in a row | S5 |
+| `reset_prompt.py` | the RESET press as the supervisor asks for it, with the board's latch modeled | S4 |
+| `host_beat_chain.py` | PR 556's host beat from the machine's side: a busy loop, a hung loop, an unplugged or wrong Pico | S1 |
+| `layer_upload_size.py` | how much a layer's load sends to the controller between two polls | S1 |
+| `no_pct_sensor.py` | a build with no percent-O2 sensor fitted | S8 |
+| `refused_layers.py` | where in a build the controller's rules stop the committed programs | S12 |
+| `hold_resume.py` | PR 510's hold, resume and take-up on this board's driver | S13 |
+| `gate_on_runs.py` | the longest gate-on time per bed against the board's own timer | B1 |
+| `commissioning_lists.py` | whether PR 508's commissioning lists pass this controller | B1, B4, C1, C2 |
+| `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
+| `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
+| `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
+| `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
 
 ## Findings fixed on PR 556 today, re-run from the review's side
 
@@ -198,14 +276,17 @@ the branch named.
 | B1 and PR 508's lists | The same review's table of what must be true before firing above low power: "`dump_circle_layer` chains about 32 loops into one gate of about 1 s" against PR 505's 50 ms rule, and two power ladders on different PRs | `shop/rubber-duck-dec18.md` section 6, rows 10 and 11 | That this controller refuses the lists (run), and what one loop takes |
 | The schedule (new to this review) | "Only A30 can drive the head: no RTC4 or PC was bought." The head's return window closes Jan 21-25, the laser's Jan 27-30, and the board's bench gate is Jan 12. The order of five boards placed Dec 18 was "cancelled and refunded Dec 21", with "about 7-10 working days after the new order" | `shop/rubber-duck-dec18.md` section 8; `budget-35k/README.md`, row A30 (Dec 23) | What it means for the reorder decision ([item 7](7-changes.md), section 8) |
 
-## Findings so far
+## The findings
 
 S1 to S3, S5 and S7 to S13 need no change to the board. S4 and S6 can be closed without one, but each has a small
 board option that is the cleaner fix if the board is reordered. S1 to S4, S6 and S7 have to be closed before the
-laser is fired through the board. Findings B1 to B3 are in [item 3](3-beam-stopped.md), and nine smaller ones on
-the software are in [item 5](5-software.md) section 4.
+laser is fired through the board. Findings B1 to B4 are in [item 3](3-beam-stopped.md), and the smaller ones on
+the software are in [item 5](5-software.md) section 4. Each finding below is as it was written when found; the
+line in italics under its heading says where it stands now.
 
 ### S1. The host heartbeat that the gate needs has no source (must-fix; wiring, parts and host software)
+
+*State at 12:55 UTC: the program is written on PR 556 (`a12107f5`) and tried here (`checks/host_beat_chain.py`). The Pico, its wire and its return, and a start-up command that uses it are still open.*
 
 - **Where:** J4 pin 4 (IN4), from cabinet terminal X4:30 by wire 851.
 - **What goes wrong:** permit P2 needs a signal of 20 Hz or more on IN4 (`design/spec.md` §3a). Wire 851 starts at
@@ -245,6 +326,8 @@ the software are in [item 5](5-software.md) section 4.
 
 ### S2. The firmware's scan-head check is off until someone sets a mask (must-fix; firmware)
 
+*State at 12:55 UTC: fixed on PR 556 (`c201c71d`) and re-run here. The mask and the 2003 head's status framing are still bench work.*
+
 - **Where:** `head_ok()`, `control/xy2-100/firmware/core/xy2_core.c` line 741, and its Python twin,
   `ftctl/hw/xy2.py` line 1258 (PR 556).
 - **What goes wrong:** the STATUS line idles high on the board: R21 and R22 bias the receiver U38 to a 1 with the
@@ -280,6 +363,8 @@ the software are in [item 5](5-software.md) section 4.
   with the mask still at 0.
 
 ### S3. Nothing confirms the laser is in modulation mode before emission is switched on (must-fix; supervisor and arrival checks)
+
+*State at 12:55 UTC: the program's check is on PR 556 (`25e8fee7`) and re-run here. The test at first emission (A2) is still open.*
 
 - **Where:** `configure()` in `ftctl/hw/ipg.py` (line 72) and `ftctl/hw/ylr_ac.py` (line 147); the arming steps in
   `ftctl/supervisor.py` lines 551-565.
@@ -325,6 +410,8 @@ the software are in [item 5](5-software.md) section 4.
   bought (`commissioning/README.md` section 6).
 
 ### S4. No station has the board's RESET button, and the program never asks for the press (must-fix; wiring and supervisor, with one board option)
+
+*State at 12:55 UTC: the prompt is on PR 556 (`4c8bb18a`) and tried here (`checks/reset_prompt.py`). The station's button is still open, and round 4's item 6 is building the board option.*
 
 - **Where:** the permit latch U56, its button SW2 and header J9 (`design/spec.md` section 3a); `connect()`,
   `startup()` and `arm()` in `ftctl/supervisor.py`; PR 506's wiring plan.
@@ -385,6 +472,8 @@ the software are in [item 5](5-software.md) section 4.
   capacitor so that noise on the station's wire cannot clock the latch, and the name PERMIT RESET.
 
 ### S5. A fault left by the last run ends the next run at its first layer (should-fix; host driver and supervisor)
+
+*State at 12:55 UTC: fixed on PR 556 (`4c8bb18a`) and re-run here.*
 
 - **Where:** `open()` and `start()` in `ftctl/hw/xy2.py` (lines 1029-1092), `finish()` in `ftctl/supervisor.py`
   (lines 863-899), `RESET_FAULT` in `xy2_core.c` (lines 987-990). All PR 556.
@@ -536,6 +625,8 @@ defaults have not followed, and nobody has counted six USB serial devices onto t
 
 ### S11. A layer that the controller aborts is logged as finished, and if it is the last layer the build is reported complete (should-fix; supervisor)
 
+*State at 12:55 UTC: fixed on PR 556 (`8ea3d223`) and re-run here.*
+
 - **Where:** `build()` and `wait_until()` in `ftctl/supervisor.py` (lines 366-379 and 328-334, PR 556).
 - **What goes wrong:** when the board's latch clears mid-layer (O2, the host beat, the dwell limit), the firmware
   aborts the list and is at once "not busy". The supervisor waits for "not busy", tested every 0.05 s, and reads
@@ -566,6 +657,8 @@ defaults have not followed, and nobody has counted six USB serial devices onto t
   [item 7](7-changes.md)).
 
 ### S12. The committed scan programs end a build on this path after a few layers, and the refusal comes after the purge and heat-up (should-fix; supervisor and scan programs)
+
+*State at 12:55 UTC: the check before the purge is on PR 556 (`58ea02d1`) and re-run here. The programs themselves still break the controller's rules (F13).*
 
 Found 10:49 UTC, while checking B1 a second way.
 
@@ -600,6 +693,8 @@ Found 10:49 UTC, while checking B1 a second way.
   in [item 7](7-changes.md).
 
 ### S13. Hold, resume and the take-up of an ended build exist on PR 510, have never been joined to this board's driver, and joined as they stand none of them works (should-fix; supervisor and driver)
+
+*State at 12:55 UTC: on PR 556's list, not fixed yet; `checks/hold_resume.py` gives the same result at `2fd579e2`.*
 
 Found 11:16 UTC. It also corrects two things I wrote: item 2 said there was no pause to walk, and item 6 said a
 build could not be carried on after a program restart. Both hold for PR 556's supervisor only.
