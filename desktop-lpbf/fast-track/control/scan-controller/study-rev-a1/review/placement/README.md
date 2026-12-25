@@ -290,6 +290,7 @@ and diodes (`coverage:` checks). The generic rules already find its four new log
 | C37 at U23 | `passives.py` (24.3 mm of copper) | `sim/rails.py`: U23.1 is the worst supply pin (1.55 Ω at 30 MHz) |
 | R16, R17, C61 (findings 7 and 14) | `passives.py`'s copper paths (36.9, 32.2 and 16.2 mm) | pcbnew alone, on round 2. R16's net has only its two pads: 37.3 mm of track and 3 vias. For R17 and C61, the net's total track (43.3 and 21.2 mm) and the straight line (25.9 and 6.1 mm) bracket the path |
 | U1's thermal pad has 4 vias (finding 8) | `ds_check.py` | The layout review's via check counts the same four, the only vias left in a pad |
+| The clear band under the isolators (finding 15) | `ds_check.py`: 3.4 mm between the pad rows, copper on both sides | The layout review's `through_board.py` (commit `f0603620`): 3.36 mm under U32, where one +5V track on In2 reaches 0.14 mm into the band, as on rev A |
 | The long lines at the default drive | `sim/xy_lines.py` | `sim/si/ringing.py` (an independent earlier model) agrees |
 | `sim/` outputs | the helper's run | `rails.py round2` rerun here: identical JSON |
 | `ROUNDS.md` No. 6 can't reach J3 | `reach_check.py` (regions between all-layer keep-outs) | `keepout_probe.py`: a CHASSIS track on three layers and a via drawn across B1. KiCad DRC refuses all four on round 2b, round 2 and rev A |
