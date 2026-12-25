@@ -31,6 +31,7 @@ review was measured on hardware: no board exists yet.
 4. [What I checked and found right](#4-what-i-checked-and-found-right)
 5. [What I could not check](#5-what-i-could-not-check)
 6. [How this was done](#6-how-this-was-done)
+7. [Checked again by the retry](#7-checked-again-by-the-retry-1747-to-1815-utc)
 
 ## 1. Findings
 
@@ -78,7 +79,7 @@ None of these needs action before the order. "Bench" means a step for the bring-
 | C12 | U52 pins 2 and 3 | B and /CLR are one net, and the function table has no row for both rising together. Nexperia's logic diagram makes the trigger the AND of the three inputs, and the reset is released one stage before /CLR reaches that AND, so either order of arrival gives one clean trigger after the reset is gone: it reduces to the two rows the table does have. | *Data sheet* (reading of a figure) | None. Bring-up step 5 shows it on the first board: if it failed, the gate would never open. | **Known**, same conclusion (best-practices review) |
 | C17 | `XY_CLK`, `XY_SYNC`, `XY_X`, `XY_Y`, `XY_Z` | No resistor on these nets. With the Pico in reset or BOOTSEL each rests on the pad's pull-down (36 to 113 kΩ) against the default-high isolator's input current (up to 20 µA): 0.3 V typically, up to 1.3 to 2.3 V at the worst corner, inside the isolator's undefined band. The head may see chatter while the Pico is flashed. The gate stays off. | *Measured on the files*, *data sheet*, *calculated* | Bench: Pico held in reset, meter on TP10 to TP13, scope on J2. A later board: 10 kΩ pull-ups. | **New** in its detail |
 | C18 | PR 556 `xy2_100.pio` against U31, U33, the cable, the head, U38, U32 | STATUS is sampled 87 ns after CLK rises. The board's share of the round trip is 70 / 81 / 192 ns (minimum / typical / maximum), so with a fast head and a short cable the sample sits 3 ns from the bit's edge; with typical parts, 14 ns plus the head's delay. A sample in the cell's last cycle would have 90 ns or more on both sides in every case. | *Calculated* ([`checks/link_and_analog.py`](checks/link_and_analog.py)); the head's delay and edge are not public | Firmware: sample in the cell's last cycle. Bench: scope CLK at TP10 against `XY_STATUS` (U32 pin 2) once with the real head. | **Known** as bench work; the board's own delay figures are mine |
-| C24 | PR 556 `PROTOCOL.md` line 147 | It says of the firmware's power ceiling: "An analog clamp after the DAC backs it". The board's clamp (Q1) forces the output to zero when disarmed. It is not a ceiling: nothing in hardware limits the 0-10 V output below full scale, and a broken feedback loop can put up to 13.4 V on J3 (*calculated*). | *Measured on the files* | Correct the sentence. | **New** |
+| C24 | PR 556 `PROTOCOL.md` line 147 (line 153 at the PR's head, `6b4855a3`) | It says of the firmware's power ceiling: "An analog clamp after the DAC backs it". The board's clamp (Q1) forces the output to zero when disarmed. It is not a ceiling: nothing in hardware limits the 0-10 V output below full scale, and a broken feedback loop can put up to 13.4 V on J3 (*calculated*). | *Measured on the files* | Correct the sentence. | **New** |
 | C13, C23 | U12 against PR 556's `tick()` | The heartbeat window is 3.64 to 6.19 ms against a triggering edge every 2 ms (the firmware toggles the pin every 1 ms, and U12 triggers on one polarity). `tick()` runs from the main loop and toggles once per call, and a USB reply that the host does not read blocks for 2 ms. One such timeout stretches the gap between triggering edges to 3 to 4 ms, and replies timing out back to back hold it at 4 ms: over the shortest window, under the nominal 4.99 ms. On a board with a short window `ARM` then blinks and the firmware latches a fault. Fail-safe, a nuisance. | *Calculated*, *measured on the files* | Bench: log the longest gap between `WD_HB` edges under USB load. | **Known** (whole-machine review, software item 6) |
 | C8 | PS1, U30 to U38 against U13 and U57 | Nothing in hardware ties the gate to the head's link. If the head side loses power, only the firmware notices (STATUS reads all ones). | *Measured on the files* | None on the board. Bench: pull J2 during a dry run and time `GATE_REQ`. | **Known** in effect (whole-machine review) |
 | C10 | U52 | `T_max` restarts at every gate edge, so it bounds one unbroken pulse, not the dose of a pulse train. | *Measured on the files* | Say so in `spec.md`. | **Known** (whole-machine review, B4) |
@@ -441,7 +442,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
    200 V (part record). The
    same text asks for the diode, so the action is right and only its urgency changes: fit it before the valve is
    first switched with J4 plugged.
-3. **"An analog clamp after the DAC backs it"** (PR 556, `PROTOCOL.md` line 147, of the firmware's power ceiling).
+3. **"An analog clamp after the DAC backs it"** (PR 556, `PROTOCOL.md` line 147 at `25dec3e0`, line 153 at `6b4855a3`, of the firmware's power ceiling).
    The board has no ceiling below full scale (C24).
 4. **"The RP2350 drives only GATE_REQ into it"** (`design.py`'s header for the permit section). True of the
    firmware as written. The Pico's pins GP22, GP26 and GP28 sit on the permit inputs themselves (C2).
@@ -547,5 +548,30 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 | [`checks/regulator_copper.py`](checks/regulator_copper.py) | U22's and U30's copper on the board file |
 | [`datasheets/`](datasheets/) | limits from every part's data sheet, and the public documents for the head, the link, the laser and the supply |
 | [`compare/`](compare/) | the earlier reviews' conclusions, extracted for the comparison |
+
+## 7. Checked again by the retry (17:47 to 18:15 UTC)
+
+The first attempt (fable) ran out of its allowance after finishing this report. The retry (opus) did not redo it.
+It checked these things from the source files, without this review's scripts:
+
+- **Round 4 has not moved under the review.** `design.py`, the board file and the schematic sheets are unchanged
+  since `0f7f78c2` (15:14 UTC), before the cold list; since then only `out/silkscreen_top.png` was added (*measured
+  on the files*, `git diff`).
+- **C1's premises.** `design.py`: J1 pin 1 is `+24V_IN` into F1 and then D1, pin 2 is `GND`; R37 is a 0 Ω 0805
+  from `GND` to `CHASSIS_E`, and MH3 puts `CHASSIS_E` on the box through a metal standoff. PR 506
+  (`make_wiring.py` at `2837a3a2`): wire 200 runs X3:34 to X4:31 with no fuse ("its own input protection: issue
+  551"); 0 V is bonded to PE at X2:8 to X1:9; the Pi's ground is tied "to the control 0 V at X2". So a swapped J1
+  closes a loop from +24 V through R37 and the box to PE, and through the USB cable to the Pi's 0 V, with F1 and
+  D1 outside it. As stated.
+- **C15's premises.** PR 506: X3:22 is "G-04 trace-cell valve + <- KA4:14", and wire 524 runs X3:22 to X4:28,
+  "TRACE_SAMPLE coil sense -> the scan controller's IN2"; no diode, suppressor or varistor appears anywhere in
+  the file. `design.py`: FIN2 runs through R42 (4.7 kΩ, 1206) to D42 and U42's LED in series, with D52's anode on
+  `0V_F` and its cathode on `FA2`. So when KA4 opens, the coil's current returns through D52 and R42. As stated.
+- **C16's premises.** No cutout, button or reset in `enclosure/scan_enclosure.py` or `scan_enclosure_extra.py`;
+  no J9 or PERMIT RESET wire in PR 506. As stated.
+- **PR 556 moved after the review read it:** seven commits, `25dec3e0` to `6b4855a3` (15:46 to 16:48 UTC). They
+  touch the host software, `PROTOCOL.md`, `xy2_core.c` (list checks, limits, the step generator, dispatch) and the
+  host-beat README. `main.c` and `xy2_100.pio` are unchanged, so C2, C13, C18, C25 and the pin check stand.
+  C24's sentence is unchanged and now at line 153.
 
 **One line: order round 4 as it is.**
