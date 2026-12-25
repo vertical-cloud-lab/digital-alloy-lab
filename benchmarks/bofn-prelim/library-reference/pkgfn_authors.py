@@ -325,6 +325,7 @@ def run(kappa, seed, budget=100_000.0, out=None, ckpt_dir=None, log=print, max_i
             "detail": detail, "best_post_mean": float(best_post_mean),
             "best_design": [round(float(v), 5) for v in best_design.reshape(-1)],
             "t_acq_s": round(t_acq, 2), "t_step_s": round(time.time() - t0, 2),
+            "optimize_acqf_s_so_far": {k: round(v["s"], 1) for k, v in STATS.items()},  # this process: ts, pm, kg
         })
         log(f"k{kappa:g} s{seed} it {it:3d} {group} ${d.spent:8.0f} best {bv:.4f} rec_printed {rp:.4f} acq/$ {['%.2e' % v for v in vals]} {time.time() - t0:.0f}s")
         if ckpt_dir is not None:

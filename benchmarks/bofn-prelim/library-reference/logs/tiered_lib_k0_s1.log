@@ -1,0 +1,26 @@
+10:13:39 tiered k0 s1 it  1 full  $   6440 best 0.0996 logNEI -4.45 bound 0/3 1.7s
+10:13:41 tiered k0 s1 it  2 full  $  10640 best 0.0996 logNEI -3.42 bound 3/3 1.4s
+10:13:43 tiered k0 s1 it  3 full  $  14840 best 0.1097 logNEI -3.55 bound 3/3 1.8s
+10:13:44 tiered k0 s1 it  4 reuse $  17540 best 0.1097 logNEI -3.56 bound 2/2 1.9s
+10:13:47 tiered k0 s1 it  5 full  $  21740 best 0.2212 logNEI -4.23 bound 0/3 2.6s
+10:13:50 tiered k0 s1 it  6 full  $  25940 best 0.2212 logNEI -3.87 bound 2/3 2.7s
+10:13:52 tiered k0 s1 it  7 full  $  30140 best 0.2212 logNEI -3.93 bound 3/3 2.4s
+10:13:56 tiered k0 s1 it  8 full  $  34340 best 0.3404 logNEI -2.94 bound 0/3 3.2s
+10:13:59 tiered k0 s1 it  9 full  $  38540 best 0.3404 logNEI -4.43 bound 2/3 3.7s
+10:14:03 tiered k0 s1 it 10 full  $  42740 best 0.3404 logNEI -4.02 bound 0/3 3.9s
+10:14:07 tiered k0 s1 it 11 full  $  46940 best 0.3404 logNEI -4.44 bound 1/3 4.0s
+10:14:12 tiered k0 s1 it 12 full  $  51140 best 0.3826 logNEI -3.90 bound 1/3 4.8s
+10:14:18 tiered k0 s1 it 13 full  $  55340 best 0.3826 logNEI -4.63 bound 1/3 5.3s
+10:14:24 tiered k0 s1 it 14 full  $  59540 best 0.3826 logNEI -6.45 bound 0/3 6.4s
+10:14:31 tiered k0 s1 it 15 full  $  63740 best 0.4047 logNEI -4.22 bound 1/3 7.0s
+10:14:38 tiered k0 s1 it 16 full  $  67940 best 0.4047 logNEI -6.37 bound 1/3 6.5s
+10:14:44 tiered k0 s1 it 17 full  $  72140 best 0.4121 logNEI -5.53 bound 1/3 6.5s
+10:14:50 tiered k0 s1 it 18 full  $  76340 best 0.4294 logNEI -6.06 bound 1/3 5.4s
+10:14:57 tiered k0 s1 it 19 full  $  80540 best 0.4324 logNEI -6.40 bound 1/3 6.8s
+10:15:04 tiered k0 s1 it 20 reuse $  83240 best 0.4324 logNEI -6.71 bound 2/2 7.4s
+10:15:12 tiered k0 s1 it 21 full  $  87440 best 0.4324 logNEI -6.44 bound 2/3 8.1s
+10:15:22 tiered k0 s1 it 22 reuse $  90140 best 0.4324 logNEI -6.85 bound 2/2 9.7s
+10:15:31 tiered k0 s1 it 23 reuse $  92840 best 0.4324 logNEI -7.35 bound 1/2 8.8s
+10:15:41 tiered k0 s1 it 24 full  $  97040 best 0.4324 logNEI -7.83 bound 1/3 9.9s
+10:15:48 tiered k0 s1 it 25 reuse $  99740 best 0.4324 logNEI -7.92 bound 1/2 7.6s
+10:15:50 done in 133s

@@ -12,3 +12,13 @@
 10:05:21 ax k0 s4 it 12 $  50470 y 0.0000 best 0.1664 rec 0.1664 node MBM bound 6 0.6s
 10:05:22 ax k0 s4 it 13 $  54670 y 0.0360 best 0.1664 rec 0.1664 node MBM bound 7 0.7s
 10:05:24 ax k0 s4 it 14 $  58880 y 0.0216 best 0.1664 rec 0.1664 node MBM bound 6 1.0s
+10:05:26 ax k0 s4 it 15 $  63080 y 0.0349 best 0.1664 rec 0.1664 node MBM bound 6 1.3s
+10:05:28 ax k0 s4 it 16 $  67290 y 0.0261 best 0.1664 rec 0.1664 node MBM bound 7 1.2s
+10:05:29 ax k0 s4 it 17 $  71490 y 0.0506 best 0.1664 rec 0.1664 node MBM bound 6 0.6s
+10:05:30 ax k0 s4 it 18 $  75700 y -0.3600 best 0.1664 rec 0.1664 node MBM bound 7 0.8s
+10:05:32 ax k0 s4 it 19 $  79900 y -0.0171 best 0.1664 rec 0.1664 node MBM bound 7 0.8s
+10:05:33 ax k0 s4 it 20 $  84110 y -0.1328 best 0.1664 rec 0.1664 node MBM bound 7 0.8s
+10:05:34 ax k0 s4 it 21 $  88320 y -0.0863 best 0.1664 rec 0.1664 node MBM bound 6 0.6s
+10:05:36 ax k0 s4 it 22 $  92530 y 0.0332 best 0.1664 rec 0.1664 node MBM bound 6 0.7s
+10:05:37 ax k0 s4 it 23 $  96730 y -0.0697 best 0.1664 rec 0.1664 node MBM bound 7 0.7s
+10:05:38 done in 32s

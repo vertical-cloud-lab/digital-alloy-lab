@@ -208,11 +208,61 @@ def paired_table(kappa):
     return "\n".join(out)
 
 
+def _at(rows, budget, ys):
+    """Best tested at `budget` (% of the optimum), or None if the run hasn't spent that much yet."""
+    if rows[-1]["spent"] < budget and not rows[-1].get("_final"):
+        return None
+    v = [r["best_validated"] for r in rows if r["spent"] <= budget]
+    return 100 * max(v) / ys
+
+
+def pkgfn_seed_table(kappa):
+    """Per seed: the authors' pKGFN (finished or not) next to the stored and 651 pKGFN runs of the same seed."""
+    ys = A.optimum(kappa)
+    lib = {r["seed"]: dict(r, _final=True) for r in load("library", kappa, "pkgfn")}
+    for p in sorted((HERE / "out" / "partial" / f"k{kappa:g}").glob("pkgfn_ref_s*.json")):  # check/dump_pkgfn_partial.py
+        r = json.loads(p.read_text())
+        lib.setdefault(r["seed"], dict(r, _final=False))
+    if not lib:
+        return ""
+    other = {src: {r["seed"]: r for r in load(src, kappa, "pkgfn")} for src in ("stored", "651")}
+    out = [f"#### `kappa = {kappa:g}`: pKGFN per seed, best tested alloy (% of the optimum) at $25k / $50k / $100k", "",
+           "| Seed | Authors' code: spend so far | Authors' code | Stored (hand-written) | 651 (optimized search) | "
+           "Authors' code: recommended (best printed / posterior-mean maximizer) | Authors' code: steps C/A/L/T |",
+           "|---|---|---|---|---|---|---|"]
+
+    def trip(rows, final=True):
+        cells = []
+        for b in (25_000, 50_000, 100_000):
+            rr = [dict(x) for x in rows]
+            if final:
+                rr[-1]["_final"] = True
+            v = _at(rr, b, ys)
+            cells.append("–" if v is None else f"{v:.0f}")
+        return " / ".join(cells)
+
+    for s in sorted(lib):
+        r = lib[s]
+        rows = r["rows"]
+        last = rows[-1]
+        acts = [x.get("action") for x in rows[1:]]
+        steps = "/".join(str(acts.count(g)) for g in "CALT")
+        sto = trip(other["stored"][s]["rows"]) if s in other["stored"] else "–"
+        o651 = trip(other["651"][s]["rows"]) if s in other["651"] else "–"
+        rec = f"{100 * last.get('rec_printed', np.nan) / ys:.0f} / {100 * last.get('rec', np.nan) / ys:.0f}"
+        spent = f"${last['spent'] / 1e3:.1f}k" + ("" if r["_final"] else " (running)")
+        out.append(f"| {s} | {spent} | {trip(rows, r['_final'])} | {sto} | {o651} | {rec} | {steps} |")
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
     kappas = [float(v) for v in sys.argv[1:]] or [1.0]
     for k in kappas:
         print(table(k), end="\n\n")
         print(rec_table(k), end="\n\n")
         print(paired_table(k), end="\n\n")
+        t = pkgfn_seed_table(k)
+        if t:
+            print(t, end="\n\n")
     print("#### How often the library planners put a chosen setting on a bound of the box", "")
     print(bound_table(kappas))
