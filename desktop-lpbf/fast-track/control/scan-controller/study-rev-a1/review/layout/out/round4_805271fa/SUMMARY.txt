@@ -1,3 +1,7 @@
+[Note added 12:30 UTC: round 4 has a later commit, d8188339 (12:16 UTC: Q2 as BSS138P C75547, the paste override in
+its own file). Its run is in ../round4_d8188339/SUMMARY.txt. fixes/04-round4-order-gate.patch was rebuilt for that
+commit and now holds three body records only; the version this file describes is in the patch's history.]
+
 Round 4's board as pushed at 11:48 UTC on 2026-12-25 (commit 805271fa, study-rev-a1/round4/scan-controller.kicad_pcb,
 sha256 f20d16d084f1ff02...), run through the layout review's check chain at 11:52 UTC. The silkscreen was still to do.
 Nothing in round4/ was changed: the board, its project and rule files, its schematic and its netlist were copied to a
