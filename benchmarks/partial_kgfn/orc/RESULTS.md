@@ -1337,7 +1337,7 @@ finished its list). The node functions are the synthetic ones above, as in every
   design's own recommendation (refined regret 0.024 to 0.018). At 24, pKGFN (a)'s regret is 5.0 times
   lower than random search's (lower on 40 of 48 seeds; 6.0 times and 47 of 48 by C's rule), and
   EIFN's 3.3 times lower (3.9 by C's rule).
-  Random single steps (12 seeds) do no better than random whole passes, so pKGFN's gain
+  Random single steps (16 seeds) do no better than random whole passes, so pKGFN's gain
   comes from which steps it buys, not from buying cheap ones.
 - **pKGFN's lead over EIFN can't be settled with these runs.** As measured with the 16-candidate
   search it stands (1.9 times at 16, 1.5 times at 24). A full search changes pKGFN's choices: the
@@ -1384,13 +1384,14 @@ random, refined: pKGFN (a) −0.70 [−0.88, −0.52] (5.0 times lower; lower on
 over random from 12 on (−0.56 to −0.72 refined); early, by C's rule, it gains less than EIFN (−0.17
 against −0.33 at 2).
 
-**Random single steps, 12 of 48 seeds** (seeds 0 to 11, run on cores the other jobs left free).
+**Random single steps, 16 of 48 seeds** (seeds 0 to 15, run on cores the other jobs left free).
 They ask whether buying cheap single steps at all helps, without choosing them well. They don't: at
-24, random single steps' refined regret is 0.031 (geometric mean over the 12 seeds) against random
-whole passes' 0.018 (48 seeds); on the same seeds single steps are lower on 4 of 12 (paired log10
-+0.31 [−0.01, 0.65]). By C's rule it is 0.020 against 0.021, lower on 5 of 12. pKGFN (a) is lower
-than random single steps on all 12 seeds at 24, under both scores (−0.93 and −0.76 log10). So
-pKGFN's lead over whole passes comes from which steps it buys, not from buying cheap ones.
+24, random single steps' refined regret is 0.029 (geometric mean over the 16 seeds) against random
+whole passes' 0.018 (48 seeds); on the same seeds single steps are lower on 7 of 16 (paired log10
++0.19 [−0.11, 0.47]). By C's rule it is 0.020 against 0.021, lower on 7 of 16. pKGFN (a) is lower
+than random single steps on 15 of the 16 seeds at 24, refined, and on all 16 by C's rule (−0.94 and
+−0.78 log10). So pKGFN's lead over whole passes comes from which steps it buys, not from buying
+cheap ones.
 
 **The same states** ([`pkgfn_search.py`](pkgfn_search.py) `same-state`). For seeds 0, 3 and 6,
 the state after each run's last step within 1, 12 and 22 full evaluations was rebuilt from the
