@@ -1,0 +1,5 @@
+(version 1)
+(rule "no via in SMD pad"
+  (severity error)
+  (constraint physical_hole_clearance (min 0.01mm))
+  (condition "A.Type == 'Via' && B.Pad_Type == 'SMD' && !(A.Locked && B.memberOfFootprint('U1'))"))

@@ -313,9 +313,31 @@ def add_zone(board, layer, net, pts, prio=0, name=""):
     return z
 
 
+# Custom DRC rules (KiCad reads <project>.kicad_dru next to the .kicad_pro). KiCad allows a same-net via inside a pad
+# by default, so the released board (294 of 343 vias in SMD pads) passed DRC with 0 errors and JLCPCB paused its
+# assembly on Dec 24 (issue 551). A hole inside a pad reports 0 mm, so the minimum has to be above zero. The one
+# exception is U1's four locked thermal vias (the LM5164's exposed pad, which its data sheet asks for).
+# `kicad-cli pcb drc --severity-error --exit-code-violations` turns it into a gate; the DRC report stops at 199 hits,
+# so assembly_checks.py gives the full count.
+DRU = """(version 1)
+(rule "no via in SMD pad"
+  (severity error)
+  (constraint physical_hole_clearance (min 0.01mm))
+  (condition "A.Type == 'Via' && B.Pad_Type == 'SMD' && !(A.Locked && B.memberOfFootprint('U1'))"))
+"""
+
+
+def write_rules(pcb_path):
+    """Write the custom DRC rules next to the board, so a rebuild keeps them."""
+    dru = pathlib.Path(pcb_path).with_suffix(".kicad_dru")
+    dru.write_text(DRU)
+    return dru
+
+
 def write_project(pcb_path):
     """Merge the net classes and the board's design rules into the board's .kicad_pro (KiCad 9 keeps them there,
-    not in the .kicad_pcb). Other keys (the schematic's) are left as they are."""
+    not in the .kicad_pcb). Other keys (the schematic's) are left as they are. Also writes the .kicad_dru."""
+    write_rules(pcb_path)
     pro = pathlib.Path(pcb_path).with_suffix(".kicad_pro")
     d = json.loads(pro.read_text()) if pro.exists() else {"meta": {"filename": pro.name, "version": 3}}
     classes = []
