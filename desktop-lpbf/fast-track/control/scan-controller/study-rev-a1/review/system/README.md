@@ -15,16 +15,20 @@ refused by the assembler; **should-fix** if it would cost a day or more on the b
 rest. Here "the board could fail" includes "the machine cannot work with the board in it".
 
 This file is being written as the review runs. Status: the three leads from the first run are settled (S1-S3),
-the machine model is in `model/`, two more findings came out of it (S4, S5), and one from the makers' documents
-(S6). Items 2, 4 and 5 are written ([sequences](2-sequences.md), [safety split](4-safety-split.md),
-[software](5-software.md)); the rest are in progress. What the makers' public documents say about the laser and the
-head is in [`evidence/laser_head_public.md`](evidence/laser_head_public.md).
+the machine model is in `model/`, two more findings came out of it (S4, S5), one from the makers' documents (S6),
+and two from following the wires and the purchase list off the board (S7, S8). Items 2 to 5 are written
+([sequences](2-sequences.md), [beam stopped](3-beam-stopped.md), [safety split](4-safety-split.md),
+[software](5-software.md)); the rest are in progress. The evidence is in two files that helper agents wrote and I
+spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
+[`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
+laser and the head).
 
 ## Findings so far
 
-S1 to S3 and S5 need no change to the board. S4 and S6 can be closed without one, but each has a small board
-option that is the cleaner fix if the board is reordered. Each has to be closed before the laser is fired through
-the board.
+S1 to S3, S5, S7 and S8 need no change to the board. S4 and S6 can be closed without one, but each has a small
+board option that is the cleaner fix if the board is reordered. S1 to S4, S6 and S7 have to be closed before the
+laser is fired through the board. Findings B1 to B3 are in [item 3](3-beam-stopped.md), and nine smaller ones on
+the software are in [item 5](5-software.md) section 4.
 
 ### S1. The host heartbeat that the gate needs has no source (must-fix; wiring, parts and host software)
 
@@ -39,9 +43,15 @@ the board.
   `wiring/out/bom-rows.csv` on the four branches (no hit); PR 556's `ftctl/hw/xy2.py` lines 932-946 (`_beat` calls
   `self.status()`) and `ftctl/hw/pinode.py` line 31.
 - **How sure:** high.
-- **Smallest fix:** choose the adapter, add it to the parts list and to wire 851, and have the supervisor's own
-  loop toggle it. A free-running thread or a hardware PWM keeps beating when the program hangs, which is the case
-  P2 is there for. Goes to PR 556 (host driver), PR 506 (wire 851) and `budget-35k`.
+- **Smallest fix:** choose the adapter (a spare Pico on USB would do; the bring-up kit already drives IN4 from
+  one), add it to the parts list and to wire 851, and drive it from a small thread that toggles the pin at 20 Hz
+  only while a counter that the supervisor's loop bumps has moved within a time you choose, say 2 s. Goes to PR 556
+  (host driver), PR 506 (wire 851) and `budget-35k`.
+- **Correction (10:03 UTC):** this fix first read "have the supervisor's own loop toggle it". That is wrong: the
+  loop uploads each layer over USB between layers, the beat would stop there, the latch would clear, and the build
+  would end. A free-running thread or a hardware PWM is wrong the other way: it keeps beating when the program
+  hangs, which is the case P2 is there for (model: 60 s of marking against 333 ms). See
+  [item 5](5-software.md) section 4, point 2.
 
 ### S2. The firmware's scan-head check is off until someone sets a mask (must-fix; firmware)
 
@@ -60,8 +70,12 @@ the board.
 - **How sure:** high for the code (verified). Where limp or saturated mirrors point, and what 0.2 s at power does
   there, is unknown.
 - **Smallest fix:** in `head_ok()`, return false for all ones and all zeros whatever the mask is. That needs no
-  knowledge of the bit order, and it makes the code match `PROTOCOL.md`. Then set `status_mask_min` on the bench.
-  Goes to PR 556.
+  knowledge of the bit order, and it makes the code match `PROTOCOL.md`. Better, also require the word's fixed
+  bits: SCANLAB's RTC manuals show one bit that is always 0, one that is always 1, and the status byte sent twice
+  (`evidence/laser_head_public.md`, H1), which catches a stuck line of either polarity. Then set `status_mask_min`
+  on the bench. Goes to PR 556.
+- **Maker's word on it:** when the head's PowerOK bit drops, "the laser must be turned off immediately"
+  (hurrySCAN 10 manual, a sibling of the lab's head; same evidence file, H2).
 
 ### S3. Nothing confirms the laser is in modulation mode before emission is switched on (must-fix; supervisor and arrival checks)
 
@@ -81,10 +95,12 @@ the board.
   with the beam parked.
 - **How sure:** high that the check is missing (verified). How this laser answers is unknown until it is on the
   bench.
-- **Smallest fix:** after `configure()`, read the status word and require "modulation enabled" and "external
-  control enabled" before `EMON`; after `EMON` with the gate low, require the laser's power reading to be off
-  before the first list; repeat the mode check in the periodic status read. Add one arrival step: emission on,
-  gate low, analog at full scale, no light. Goes to the supervisor and the laser's arrival checks.
+- **Smallest fix:** after `configure()`, read the status word and require bit 12 (modulation enabled) and bit 4
+  (analog power control enabled), as IPG's guides define them (`evidence/laser_head_public.md`, L4), before
+  `EMON`; check the head before `EMON`, not after it ([item 5](5-software.md) section 4, point 1); after `EMON`
+  with the gate low, require the laser's power reading to be off before the first list; repeat the mode check in
+  the periodic status read. Add one arrival step: emission on, gate low, analog at full scale, no light. Goes to
+  the supervisor and the laser's arrival checks.
 
 ### S4. Nothing in the machine presses the board's RESET (must-fix; wiring and supervisor, with one board option)
 
@@ -168,3 +184,39 @@ the board.
   (the UCC27517 runs from 4.5 V), and R34 in a 1206 or larger. That covers a 5 V input and a 50 Ω input with no
   adapter in the cable. On the five rev A boards the same is a bodge: lift U27's supply pin, or put a divider in
   the BNC adapter.
+
+### S7. The stop times given to the Laser Safety Officer credit the gate and leave out the laser's own 500 ms (must-fix; documents)
+
+Written up in [item 4](4-safety-split.md). In short: FT-1's numbers sheet for the LSO
+(`fast-track/day0/lso-numbers.md`) gives the time before a stationary beam stops as 1 ms by "laser gate (12 µs)
+and wiring" and 20 ms by "safety relay into the laser's interlock loop". The first is this board's gate path,
+which nobody may count. The second leaves out the laser's own time to remove diode power: PR 500's safety
+calculation gives up to 515 ms for the whole path, and 1,015 ms with one loop failed (206 J and 406 J at 400 W,
+against the sheet's 8 J). The request that sends the sheet also says the scan card's list "stops in hardware",
+which was the RTC4's /STOP input; this board's IN3 is read by firmware only. The Pareto safety study's newer
+table already has the 500 ms row. No change to the board. Goes to PR 294 (`day0/lso_numbers.py`,
+`day0/README.md` section 1.2) and PR 500's thread.
+
+### S8. The purchase plan defers the percent-O2 sensor, and the control program cannot run without it (should-fix; purchases and supervisor)
+
+- **Where:** `fast-track/budget-35k/decisions.csv`, row "Exhaust percent-O2 transmitter (G6)": "later", "defer",
+  "after first coupons" (PR 294's branch, Dec 19); `ftctl/supervisor.py` `_check()` lines 288-293, `startup()`
+  lines 471-475 and `finish()` line 894; `ftctl/hw/pinode.py` lines 37-51 (PR 556; PR 510's copy reads the same).
+- **Why it is this board's business:** IN2 senses the coil of the trace analyzer's sample valve, and permit P1
+  needs it. The supervisor opens that valve only once the percent sensor reads under 1.5 % O2, so the cell never
+  sits in air.
+- **What goes wrong:** the budget row gives what is lost as "no percent-range O2 reading on the exhaust; the lid
+  opens after a timed air purge". But with the transmitter unfitted its 4-20 mA loop reads open, and the
+  supervisor ends every run at its first check with `O2_HIGH: o2_pct signal lost`. With that check taken out, the
+  purge never opens the sample valve, IN2 never goes high, the board's latch can never set, and the purge times
+  out. The supervisor has no timed purge and no timed vent (`finish()` waits up to 3 h for 19.5 % on the same
+  sensor). The likely answer on the day is to force the valve open, which puts the trace cell in air and takes
+  the meaning out of half of P1.
+- **How I checked, two ways:** verified by reading the row and the three functions. Then ran PR 556's supervisor
+  on its simulated machine with that loop open from the start (`checks/no_pct_sensor.py`, result in
+  `checks/no_pct_sensor.json`): fault `O2_HIGH`, "o2_pct signal lost (4-20 mA loop below 3.6 mA)", at 0.0 s; and
+  with the lost-signal check bypassed for that channel, `O2_TIMEOUT` with the sample valve never opened.
+- **How sure:** high for the software. Whether the purchase decision still stands is for PR 294.
+- **Smallest fix:** buy the transmitter with the first order (the control README prices it at about $600,
+  document). The other way is a supervisor mode with a timed purge before the valve opens and a timed vent,
+  which trusts a timer to keep the cell out of air. Goes to PR 294 (`budget-35k/decisions.csv`) and PR 556.

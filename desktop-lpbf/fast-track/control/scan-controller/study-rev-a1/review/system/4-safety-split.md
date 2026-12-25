@@ -9,7 +9,7 @@ documents). One fire-safety rule (GAS-06, "lasing needs chamber O2 below the set
 supervisor and by this board's O2 permit, and neither is rated. That is a decision for the LSO and EHS, not a
 defect of the board.**
 
-*Correction, 10:20 UTC: this note's first version said no plan credits the board. My search then used the words
+*Correction, 10:10 UTC: this note's first version said no plan credits the board. My search then used the words
 "gate permit", "dwell limit" and "parked or stationary beam" and missed the sheet, which says "laser gate". The
 off-board trace (`evidence/other_ends.md`, list C) turned it up, and I read both documents myself.*
 
