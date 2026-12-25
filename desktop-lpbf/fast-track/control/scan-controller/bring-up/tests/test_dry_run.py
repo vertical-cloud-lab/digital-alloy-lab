@@ -28,6 +28,7 @@ ALL_PASS = [
     "", "", "p", "250", "",      # 7a
     "", "", "p", "", "",         # 7b
     "", "", "p", "101", "",      # 8: the T_max time
+    "", "p", "",                 # 8b: still off without RESET
     "", "", "p", "", "",         # 9a
     "", "", "p", "", "",         # 9b
     "", "", "p", "",             # 10
@@ -53,7 +54,7 @@ def test_every_step_walked_and_recorded(tmp_path):
     p, rows = run(ALL_PASS, tmp_path)
     assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
     steps = [r["step"] for r in rows]
-    assert steps == ["setup", "1", "2", "3", "4", "5", "6a", "6b", "6c", "7a", "7b", "8", "9a", "9b", "10", "11"]
+    assert steps == ["setup", "1", "2", "3", "4", "5", "6a", "6b", "6c", "7a", "7b", "8", "8b", "9a", "9b", "10", "11"]
     assert all(r["result"] == "pass" for r in rows[1:])
     by = {r["step"]: r for r in rows}
     assert (by["1"]["value"], by["1"]["unit"]) == ("85", "mA")
@@ -67,7 +68,7 @@ def test_every_step_walked_and_recorded(tmp_path):
 
 
 def test_program_covers_the_checklist(tmp_path):
-    """Section C's numbered steps and the program's steps agree (6, 7 and 9 have sub-steps in the program)."""
+    """Section C's numbered steps and the program's steps agree (6, 7, 8 and 9 have sub-steps in the program)."""
     assert checklist_steps() == list(range(1, 12))
     p, rows = run(ALL_PASS, tmp_path)
     nums = sorted({int(re.match(r"\d+", r["step"]).group()) for r in rows[1:]})

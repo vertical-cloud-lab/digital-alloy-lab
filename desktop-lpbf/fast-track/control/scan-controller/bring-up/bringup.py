@@ -319,10 +319,14 @@ class Guide:
 
         self.step("1", "the board on its own, Pico held in BOOTSEL", [
             "The Pico's USB cable is NOT plugged in. Bench supply off. J4: all three switches open, host beat off.",
-            "Hold the Pico's BOOTSEL button (the white button on the Pico), turn the 24 V on, then let go.",
-            "The Pico now sits in its boot loader and drives nothing: this checks the board's own safe state.",
-        ], check="D5, D6, D9, D60, D61 and D62 all dark; TP44 (scope CH1) below 0.1 V; TP19 (CH2) below 0.3 V. "
-                 "Read the supply's current: a board drawing 20 mA or more above the others has a fault.",
+            "Hold the Pico's BOOTSEL button (the white button on the Pico, near its USB end), switch the 24 V on,",
+            "then let go. The Pico sits in its boot loader and drives nothing: this checks the board's own safe state.",
+            "If D5 (red, GATE) lights or the supply hits its 0.3 A limit: switch off at once (fail).",
+            "Multimeter, black lead on TP3: TP2 5.0 V, TP18 3.3 V. Black on TP45: TP41 5.0 V, TP40 12-13.5 V.",
+            "Black on TP31: TP30 3.3 V. (board_map.png shows where each one is.)",
+        ], check="D4 and D8 on, D7 on (dim); D5, D6, D9, D60, D61 and D62 all dark; CH1 (J3 pin 1) below 0.1 V; "
+                 "TP19 (CH2) below 0.3 V; the five voltages above. Current about 40-80 mA (estimate), the five "
+                 "boards within about 10 mA of each other.",
             value="24 V current from the supply's display", unit="mA")
 
         self.say("")
@@ -332,62 +336,64 @@ class Guide:
         self.connect(wait_s=15)
 
         self.step("2", "the permit inputs", [
-            "Close switches S1 (J4-1, O2), S2 (J4-2, valve) and S3 (J4-3, safety). Start the host beat on J4-4.",
-            "The green LEDs next to J4 light for each closed switch.",
-        ], check="D60 (O2+VALVE) and D61 (HOST) light, dimly (they run under 1 mA: shade them with your hand); "
-                 "D62 (PERMIT) stays dark.")
+            "Close switches S1 (J4-1, O2), S2 (J4-2, valve) and S3 (J4-3, safety). Start the host beat on J4-4",
+            "(plug in the second Pico: its LED blinks).",
+        ], check="D41-D43 (next to U41-U43) on; D60 (O2+VALVE) and D61 (HOST) on, dimly: shade them with your "
+                 "hand, or check that R67's left end and TP22 read about 3.3 V to TP3; D62 (PERMIT) dark.")
 
         def s3():
             self.pico("STOP", "FRAMES ON", "HB ON", "GATE LOW")
             self.say("    Pico: frames on (SYNC 100 kHz), heartbeat on (WD_HB 1 ms), GATE_REQ low.")
         self.step("3", "frames and heartbeat, no gate request", [
-            "Scope: CH1 on TP44, CH2 on TP11 (SYNC). TP11 should show a pulse train every 10 us.",
-        ], run=s3, check="D6 (ARMED, yellow) lights steadily; TP44 stays at 0 V.")
+            "Scope: CH1 on J3 pin 1, CH2 on TP11 (SYNC). TP11 shows a pulse train, one pulse every 10 us.",
+        ], run=s3, check="D6 (ARMED, yellow) lights steadily; CH1 stays at 0 V; D9 (red, laser side) dark.")
 
         def s4():
             self.pico("FRAMES ON", "HB ON", "GATE LOW")
-            self.say("    Press RESET (SW2) now. GATE_REQ stays low.")
+            self.say("    Press RESET now: SW2, the square button at the left end of the gate logic block. It re-arms")
+            self.say("    the permit; it doesn't reset the Pico. GATE_REQ stays low.")
             self.pause(10, "GATE_REQ held low")
         self.step("4", "RESET, still no gate request", [
-            "Scope CH1 on TP44: trigger mode NORMAL, rising edge, level 1 V, 1 ms/div. It must never trigger.",
-        ], run=s4, check="D62 (PERMIT) lights after RESET; the scope never triggers (TP44 stays at 0 V).")
+            "Scope CH1 on J3 pin 1: trigger mode NORMAL, rising edge, level 1 V, 1 ms/div. It must never trigger.",
+        ], run=s4, check="D62 (PERMIT) lights after RESET; the scope never triggers (CH1 stays at 0 V).")
 
         def s5():
             self.pico("FRAMES ON", "HB ON", "GATE PULSE 60")
             self.say("    Pico: GATE_REQ pulses at 1 kHz for 60 s.")
         self.step("5", "gate request pulses", [
-            "Scope: CH1 on TP44, CH2 on TP16 (GREQ), 0.5 ms/div, trigger on CH2 rising, AUTO.",
+            "Scope: CH1 on J3 pin 1, CH2 on TP16 (GATE_REQ), 0.5 ms/div, trigger on CH2 rising, AUTO.",
             "If D62 (PERMIT) is dark, press RESET first.",
-        ], run=s5, check="TP44 is a square wave from 0 to about 11-12 V that follows TP16 pulse for pulse, every "
+        ], run=s5, check="CH1 is a square wave from 0 to about 11-13 V that follows TP16 pulse for pulse, every "
                          "pulse the full 0.5 ms wide.")
 
         for sub, which in (("6a", "S1 (O2)"), ("6b", "S2 (valve)"), ("6c", "S1 and S2 together")):
             def s6(which=which):
                 self.pico("FRAMES ON", "HB ON", "GATE PULSE 60")
-                self.say("    Pico: GATE_REQ pulses at 1 kHz for 60 s. Press RESET if D62 is dark: TP44 pulses.")
-                self.enter("When TP44 pulses, open %s and press Enter" % which)
+                self.say("    Pico: GATE_REQ pulses at 1 kHz for 60 s. Press RESET if D62 is dark: CH1 pulses.")
+                self.enter("When CH1 pulses, open %s and press Enter" % which)
                 self.say("    Now close %s again, wait 2 s, then press RESET." % which)
             self.step(sub, "open %s while pulsing" % which, [
-                "Keep S3 closed throughout. Scope: CH1 on TP44; for the time, CH2 on J4-1 (or J4-2), trigger on "
-                "CH2 falling, single shot, 0.1 ms/div.",
-            ], run=s6, check="TP44 stops at once (within 0.25 ms of the switch opening) and D60 and D62 go dark; "
-                             "closing the switch does NOT bring TP44 back; RESET does.",
-                value="time from the switch opening to TP44 staying low (optional)", unit="us")
+                "Keep S3 closed throughout. Scope: CH1 on J3 pin 1; for the time, CH2 on J4-1 (or J4-2) with its "
+                "clip on J4-5, trigger on CH2 falling, single shot, 0.1 ms/div.",
+            ], run=s6, check="CH1 stops at once (within 0.25 ms of the switch opening) and D60 and D62 go dark; "
+                             "closing the switch does NOT bring CH1 back; RESET does.",
+                value="time from the switch opening to CH1 staying low (optional)", unit="us")
 
         for sub, how in (("7a", "held HIGH"), ("7b", "held LOW")):
             def s7(how=how):
                 self.pico("FRAMES ON", "HB ON", "GATE PULSE 60")
                 self.say("    Pico: GATE_REQ pulses at 1 kHz for 60 s. Press RESET if D62 is dark.")
-                self.enter("When TP44 pulses, stop the host beat %s and press Enter" % how)
+                self.enter("When CH1 pulses, stop the host beat %s (second Pico: BOOTSEL button) and press "
+                           "Enter" % how)
                 self.pause(1, "waiting for the host-beat timer")
                 self.say("    Now restart the host beat, wait 2 s, then press RESET.")
             self.step(sub, "stop the host beat, %s" % how, [
-                "Scope: CH1 on TP44, CH2 on J4-4 (the beat), 100 ms/div in ROLL mode (or AUTO). When TP44 has "
-                "stopped, press the scope's STOP and measure with cursors from the beat's last edge to TP44's last "
-                "pulse.",
-            ], run=s7, check="TP44 stops 162-333 ms after the beat's last edge and D61 goes dark; when the beat "
-                             "restarts, TP44 stays off until RESET.",
-                value="time from the beat's last edge to TP44 stopping (optional)", unit="ms")
+                "Scope: CH1 on J3 pin 1, CH2 on J4-4 (the beat, clip on J4-5), 100 ms/div in ROLL mode (or AUTO). "
+                "When CH1 has stopped, press the scope's STOP and measure with cursors from the beat's last RISING "
+                "edge to CH1's last pulse.",
+            ], run=s7, check="CH1 stops 162-333 ms after the beat's last rising edge, and D61 and D62 go dark; when "
+                             "the beat restarts, CH1 stays off until RESET.",
+                value="time from the beat's last rising edge to CH1 stopping (optional)", unit="ms")
 
         def s8():
             self.pico("FRAMES ON", "HB ON", "GATE LOW")
@@ -396,10 +402,20 @@ class Guide:
             self.say("    Pico: GATE_REQ held high for 500 ms.")
             self.link.wait_event("GATE DONE", 2)
         self.step("8", "the dwell limit (T_max)", [
-            "JP2 has no shunt. Scope: CH1 on TP44, CH2 on TP16 (GREQ), 50 ms/div, single shot, trigger on CH2 rising.",
-        ], run=s8, check="TP44 goes high with TP16 and drops after 75-134 ms, though TP16 stays high for 500 ms; "
-                         "324-574 ms means JP2 is shorted (fail). D62 goes dark and stays dark until RESET.",
-            value="how long TP44 stayed high", unit="ms")
+            "JP2 has no jumper cap. Scope: CH1 on J3 pin 1, CH2 on TP16 (GATE_REQ), 50 ms/div, single shot, "
+            "trigger on CH2 rising.",
+        ], run=s8, check="CH1 goes high with TP16 and drops after 75-134 ms, though TP16 stays high for 500 ms; "
+                         "324-574 ms means JP2 is shorted (fail). D62 goes dark.",
+            value="how long CH1 stayed high", unit="ms")
+
+        def s8b():
+            self.pico("FRAMES ON", "HB ON", "GATE PULSE 5")
+            self.say("    Pico: GATE_REQ pulses at 1 kHz for 5 s. Do NOT press RESET.")
+            self.pause(5, "GATE_REQ pulsing")
+            self.pico("GATE LOW")
+        self.step("8b", "the gate stays off after T_max until RESET", [
+            "Don't press RESET. Scope CH1 on J3 pin 1: NORMAL, rising edge, 1 V. It must never trigger.",
+        ], run=s8b, check="CH1 stays at 0 V while TP16 pulses (the scope never triggers); D62 stays dark.")
 
         def s9a():
             self.pico("FRAMES ON", "HB ON", "GATE LOW")
@@ -409,9 +425,9 @@ class Guide:
             self.say("    Pico: GATE_REQ high for 60 ms; the frames stop 20 ms in.")
             self.link.wait_event("TEST DONE", 2)
         self.step("9a", "the frame watchdog", [
-            "Scope: CH1 on TP44, CH2 on TP11 (SYNC), 10 us/div, single shot, trigger on CH1 FALLING at 6 V.",
-        ], run=s9a, check="TP44 falls within 40 us of the last SYNC pulse on CH2.",
-            value="time from the last SYNC pulse to TP44 falling (optional)", unit="us")
+            "Scope: CH1 on J3 pin 1, CH2 on TP11 (SYNC), 10 us/div, single shot, trigger on CH1 FALLING at 6 V.",
+        ], run=s9a, check="CH1 falls within 40 us of the last SYNC pulse on CH2.",
+            value="time from the last SYNC pulse to CH1 falling (optional)", unit="us")
 
         def s9b():
             self.pico("FRAMES ON", "HB ON", "GATE LOW")
@@ -421,9 +437,9 @@ class Guide:
             self.say("    Pico: GATE_REQ high for 60 ms; the heartbeat stops 20 ms in.")
             self.link.wait_event("TEST DONE", 2)
         self.step("9b", "the heartbeat watchdog", [
-            "Scope: CH1 on TP44, CH2 on TP14 (HB), 2 ms/div, single shot, trigger on CH1 FALLING at 6 V.",
-        ], run=s9b, check="TP44 falls within 7 ms of the last HB edge on CH2.",
-            value="time from the last HB edge to TP44 falling (optional)", unit="ms")
+            "Scope: CH1 on J3 pin 1, CH2 on TP14 (WD_HB), 2 ms/div, single shot, trigger on CH1 FALLING at 6 V.",
+        ], run=s9b, check="CH1 falls within 7 ms of the last heartbeat pulse on CH2.",
+            value="time from the last heartbeat pulse to CH1 falling (optional)", unit="ms")
 
         def s10():
             self.pico("GATE LOW", "HB ON", "FRAMES OFF")
@@ -431,22 +447,22 @@ class Guide:
             self.enter("Press RESET, arm the scope (NORMAL, rising, 1 V), then press Enter")
             self.pico("FRAMES ON")
             self.say("    Pico: frames on again; GATE_REQ stays low.")
-            self.pause(5, "watching TP44")
+            self.pause(5, "watching CH1")
         self.step("10", "frames come back after RESET", [
-            "Scope: CH1 on TP44, trigger NORMAL, rising edge, 1 V. It must never trigger.",
-        ], run=s10, check="TP44 stays at 0 V the whole time (the scope never triggers).")
+            "Scope: CH1 on J3 pin 1, trigger NORMAL, rising edge, 1 V. It must never trigger.",
+        ], run=s10, check="CH1 stays at 0 V the whole time (the scope never triggers).")
 
         def s11():
             self.pico("FRAMES ON", "HB ON", "GATE PULSE 60")
-            self.say("    Pico: GATE_REQ pulses at 1 kHz for 60 s. Press RESET if D62 is dark: TP44 pulses.")
-            self.say("    Hold the Pico in reset: touch tweezers or a wire from the Pico's RUN pad (pin 30) to its")
-            self.say("    GND pad (pin 28, two pads toward the USB end) and keep it there. This program loses the Pico")
-            self.say("    then; that is expected.")
-            self.enter("Watch TP44 and the LEDs, let go of RUN, then press Enter")
+            self.say("    Pico: GATE_REQ pulses at 1 kHz for 60 s. Press RESET if D62 is dark: CH1 pulses.")
+            self.say("    Hold the Pico in reset: hold a wire from TP3 (GND) on the Pico's pin 30 (RUN), on its lower")
+            self.say("    row, the 11th pad from the USB end, just above R52's left end (board_map_zoom.png). Keep it")
+            self.say("    clear of pin 29 next to it. This program loses the Pico then; that is expected.")
+            self.enter("Watch CH1 and the LEDs, take the wire away, then press Enter")
         self.step("11", "the Pico held in reset", [
-            "Scope: CH1 on TP44, 2 ms/div, AUTO.",
-        ], run=s11, check="as soon as RUN touches GND, TP44 stops pulsing and stays at 0 V, and D5 (GATE) and D6 "
-                          "(ARMED) go dark.")
+            "Scope: CH1 on J3 pin 1, 2 ms/div, AUTO.",
+        ], run=s11, check="as soon as the wire touches pin 30, CH1 stops pulsing and stays at 0 V, and D5 (GATE) and "
+                          "D6 (ARMED) go dark.")
         self.after_reset()
 
         self.say("")
@@ -487,15 +503,19 @@ class Guide:
 
 
 SETUP = [
-    "NO LASER. J3 gets only a 2.0 kOhm 1/4 W resistor across pins 1 and 2 (GATE+ and GATE-). J2 (DB-25) unplugged.",
-    "JP1 and JP2 open (no shunt).",
-    "Bench supply set to 24 V with a 0.3 A current limit, output off: + to J1 pin 1, - to J1 pin 2.",
-    "J4: three switches, each from the supply's +24 V to J4-1 (S1), J4-2 (S2), J4-3 (S3); J4-5 to the supply's 0 V. "
-    "All open.",
-    "J4-4 gets the host beat ONLY: 3.3 V logic at 20 Hz from a second Pico (pico/host_beat.py) or a signal "
-    "generator, its ground on J4-5. Never connect 24 V to J4-4.",
-    "Scope CH1 on TP44 (GATE) with its ground clip on TP45 (GNDL); CH2 on TP19 (GOUT) with its ground clip on TP3 "
-    "(GND), 5 V/div. Each step says where to move CH2.",
+    "NO LASER. J2 (DB-25) unplugged. No jumper caps on JP1, JP2 or J9 (board_map.png shows where everything is).",
+    "J3: only a 2.0 kOhm 1/4 W resistor, across pins 1 and 2 (pin 1 is at the printed triangle).",
+    "Scope CH1 on the resistor's pin 1 lead, its ground clip on the pin 2 lead: the same points as TP44 (GATE OUT) "
+    "and TP45. TP43, next to TP44, is NOT the gate.",
+    "J4: three switches, each from the supply's + to J4 pin 1 (S1, O2), pin 2 (S2, valve) or pin 3 (S3, safety); "
+    "the supply's - to J4 pin 5. All open.",
+    "J4 pin 4 takes the host beat ONLY: the second Pico (pico/host_beat.py), its GP15 to J4-4 and its GND to J4-5. "
+    "Never connect 24 V to J4-4.",
+    "Bench supply 24 V, 0.3 A current limit, output OFF: + to J1 pin 1 (the square pad, under F1), - to J1 pin 2. "
+    "Plug or unplug J1 only with the output off.",
+    "Scope CH2 on TP19 with its ground clip on TP3, 2 V/div. Each step says where to move CH2. (The two ground "
+    "clips are joined inside the scope; that is fine on this bench.)",
+    "Short wire loops soldered on TP3, TP11, TP14, TP16 and TP19 give the probe hooks something to hold.",
 ]
 
 

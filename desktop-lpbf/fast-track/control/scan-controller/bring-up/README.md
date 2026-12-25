@@ -51,6 +51,36 @@ confirm that no laser is connected. Step 1 runs with the Pico held in BOOTSEL an
 tells you when to plug it in. At each step you answer `p` (pass), `f` (fail), `r` (run the step again), `s` (skip) or
 `q` (quit). Ctrl-C stops it at any time and turns everything off. Commit `results/board-<N>.csv` when you're done.
 
+The board prints only part numbers, so [`board_map.png`](board_map.png) and [`board_map_zoom.png`](board_map_zoom.png)
+show where each test point, LED, button, connector pin and inspected joint is, read from the routed board by
+[`board_map.py`](board_map.py).
+
+## When a step fails
+
+The program records the fail and goes on to the other steps; the board never drives a laser until it is repaired and
+has passed A, B and C again. The single faults each step finds, from [`FAULTS.md`](../sim/spice/FAULTS.md) (simulated
+unless marked E):
+
+| Step | What you see | Joints to suspect |
+|---|---|---|
+| 1 | D5 lit, about 25 mA more at 24 V (E) | U57 4-5 (GATE_FINAL to +3V3). Replace U57: about 143 mA flowed into its output (S) |
+| 1 | D62 lit | U56 4-5, U57 5-6 |
+| 2 | D60 or D61 dark | U50 or U51 unpowered (an open VCC or GND pin, E) |
+| 3 | CH1 not at 0 V | U20 5-6, U27 4-5 (E) |
+| 3 | D6 dark or flickering | U10 or U12 7-8, R10, R38, C14, C52; opens of U10 or U12 pins 6 and 7 |
+| 4 | CH1 triggers | U57 4-5; Pico pins 11-12 (the gate pulses with WD_HB) |
+| 4 | D62 dark | U53, U55 or U56 unpowered, among others (E) |
+| 6 | CH1 keeps pulsing | U50 1-2, 2-3, 4-5; Pico pins 28-29, 31-32; U41 or U42 3-4; U55 4-5; U56 4-5; opens of U50 pins 1, 2, 4, U55 pins 1, 4, U56 pin 6, U57 pin 6, R51, R52 |
+| 7 | CH1 keeps pulsing | U51 6-7, C60; opens of U55 pin 3, U51 pin 7, R60 |
+| 8 | CH1 stays high past 134 ms | C61, the C61-C71 gap, U52 6-7; opens of U52 pins 5 and 7, R61 |
+| 8, 8b | D62 stays on after CH1 drops, or CH1 pulses again without RESET | C63, U54 2-3 (the dwell fault never clears the permit) |
+| 9 | CH1 doesn't fall | U11 4-5, U10 6-7, U12 6-7 (a watchdog bypassed) |
+| 10 | CH1 triggers | U13 1-2, an open U13 pin 1, Pico pins 10-11 (only this step shows them) |
+| 11 | D6 stays on | ARM held high: U11 4-5 (E) |
+
+A bridge that sat powered through a test may have overstressed the parts on both sides of it: replace them rather than
+only reflowing the joint.
+
 ## Pins
 
 From the schematic netlist ([`../kicad/out/scan-controller.net`](../kicad/out/scan-controller.net), re-exported from
