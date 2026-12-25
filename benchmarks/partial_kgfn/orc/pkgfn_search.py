@@ -349,7 +349,7 @@ def make_acquisition(gkg: GroupKG, scale: float = 1.0):
             self.gkg = gkg
 
         def forward(self, X: torch.Tensor) -> torch.Tensor:
-            parents = [int(round(float(p))) for p in X[..., 0, 0]]
+            parents = [int(round(float(p))) for p in X[..., 0, 0].detach()]
             U = X[..., 0, 1:]
 
             def fn(u, i):
@@ -450,7 +450,7 @@ def best_per_parent(par: list[int], v: torch.Tensor, k: int = 1) -> list[int]:
 
 def search_group(st: StepState, g: int, cands: list, maxiter: int, n_raw: int, n_raw_calphad: int,
                  calphad_starts: int, parts: tuple = ("s16", "s16_grad", "all", "full"),
-                 refine_top: int = 0) -> dict:
+                 refine_top: int = 0, s16_grad_top: int = 0) -> dict:
     """The four searches of one group at one state. Each returns its best knowledge gradient per
     unit cost, the parent and inputs that give it, and the number of candidates it scored."""
     from benchmarks.partial_kgfn.pkgfn_lpbf import GROUP_INPUTS
@@ -484,10 +484,15 @@ def search_group(st: StepState, g: int, cands: list, maxiter: int, n_raw: int, n
         return out
     if "s16_grad" in parts:
         t1 = time.perf_counter()
-        Ug, vg = refine(gkg, p16, U16, maxiter, v16)
+        top = sorted(range(len(p16)), key=lambda i: -float(v16[i]))[:s16_grad_top or len(p16)]
+        Ug, vg = U16.clone(), v16.clone()
+        Ug[top], vg[top] = refine(gkg, [p16[i] for i in top], U16[top], maxiter, v16[top])
         v16b = torch.maximum(vg, v16)  # L-BFGS-B keeps its start's value or better; guard anyway
         U16b = torch.where((vg >= v16).unsqueeze(-1), Ug, U16)
+        out["n_refined_16"] = len(top)
         pick("s16_grad", p16, U16b, v16b, k16, secs=time.perf_counter() - t1)
+    if "all" not in parts and "full" not in parts:
+        return out
     t1 = time.perf_counter()
     nr = n_raw_calphad if g == 0 else n_raw
     pa, Ua, ka = starts_all(st, g, cands, nr)
@@ -519,7 +524,7 @@ def search_group(st: StepState, g: int, cands: list, maxiter: int, n_raw: int, n
 
 
 def full_step(models, lin, x_rec, costs, args, seed, maxiter=20, n_raw=4, n_raw_calphad=128, calphad_starts=8,
-              parts=("s16", "s16_grad", "all", "full"), choose="full", refine_top=0) -> dict:
+              parts=("s16", "s16_grad", "all", "full"), choose="full", refine_top=0, s16_grad_top=0) -> dict:
     """One pKGFN step: every group searched (``search_group``), the choice by ``choose``'s best
     knowledge gradient per unit cost. Returns the choice (as ``pkgfn_step`` does) and the searches."""
     from benchmarks.partial_kgfn.pkgfn_lpbf import GROUP_NODES, GROUPS
@@ -532,7 +537,8 @@ def full_step(models, lin, x_rec, costs, args, seed, maxiter=20, n_raw=4, n_raw_
         if not eligible(lin, g):
             res[name] = {"s16": {"n": 0}, "all": {"n": 0}, "full": {"n": 0}, "s16_grad": {"n": 0}}
             continue
-        res[name] = search_group(st, g, c16[g], maxiter, n_raw, n_raw_calphad, calphad_starts, parts, refine_top)
+        res[name] = search_group(st, g, c16[g], maxiter, n_raw, n_raw_calphad, calphad_starts, parts, refine_top,
+                                 s16_grad_top)
         sel = res[name].get(choose, {})
         if sel.get("n") and sel["kg_per_cost"] > best["value"]:
             gkg = GroupKG(st, g)
@@ -684,7 +690,8 @@ def run_full_search(seed: int, args, opts: dict, max_seconds: float, out_path: P
     return write(False)
 
 
-DEFAULT_OPTS = {"maxiter": 20, "n_raw": 4, "n_raw_calphad": 128, "calphad_starts": 8, "refine_top": 0}
+DEFAULT_OPTS = {"maxiter": 20, "n_raw": 4, "n_raw_calphad": 128, "calphad_starts": 8, "refine_top": 0,
+                "s16_grad_top": 0}
 
 
 def main() -> None:
