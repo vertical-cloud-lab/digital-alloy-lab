@@ -32,7 +32,7 @@ else:
             t = c.get_task(i, verbose=True)
             if str(t.status) in ("success", "fail", "cancelled", "truncated"):
                 raw = json.loads(t.model_dump_json()); (H / f"{k}.json").write_text(json.dumps(raw, indent=1), encoding="utf-8")
-                a = getattr(t, "formatted_answer", None) or getattr(t, "answer", None)
+                a = raw["environment_frame"]["state"]["state"]["response"]["answer"]["formatted_answer"]
                 (H / f"{k}.md").write_text(f"{a or t.status}\n", encoding="utf-8"); print(k, t.status, len(a or "")); left.pop(k)
         if not left: break
         time.sleep(30)
