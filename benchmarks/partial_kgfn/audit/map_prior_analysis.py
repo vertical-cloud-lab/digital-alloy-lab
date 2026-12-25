@@ -88,7 +88,8 @@ def main() -> None:
     L = ["# The MAP baseline with BoTorch's current default prior", "",
          "Written by `audit/map_prior_analysis.py` from reruns on the audit's runner (`map_prior_rerun.py`).",
          "`old` is the repo's `fit_map_node` unchanged (Gamma(3, 6) lengthscale prior, as before BoTorch 0.12);",
-         "`dimscaled` is the same Matern-5/2 ARD kernel with BoTorch 0.17.2's default priors. ORC arms are the",
+         "`dimscaled` is the same Matern-5/2 ARD kernel with BoTorch 0.17.2's default priors; `dimscaled_r16` is",
+         "`dimscaled` with 16 restarts from 512 raw samples in the acquisition search instead of 4 from 128. ORC arms are the",
          "committed runs. d = log10 regret (first) - log10 regret (second) at the end of the run, paired by seed;",
          "mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the published analysis.", ""]
     for name, P in PROBLEMS.items():
@@ -103,8 +104,9 @@ def main() -> None:
 
         for key in P["scores"]:
             cols = {}
-            for kind in ("old", "dimscaled"):
-                cols[f"runner {kind}"] = {int(s): r["history"][-1][key] for s, r in runs.get(kind, {}).items()}
+            for kind in ("old", "dimscaled", "dimscaled_r16"):
+                if runs.get(kind):
+                    cols[f"runner {kind}"] = {int(s): r["history"][-1][key] for s, r in runs[kind].items()}
             n_all = 48 if name == "lpbf" else 24
             for tag, label in (("_map", "ORC MAP"), ("", "ORC SAAS (a)"), ("_point", "ORC median model (d)")):
                 cols[label] = {s: committed(tag, s, key) for s in range(n_all)}
@@ -113,13 +115,19 @@ def main() -> None:
             L += ["| first - second | on the seeds both have |", "|---|---|"]
             for first, second in (("runner old", "ORC MAP"), ("runner dimscaled", "runner old"), ("runner dimscaled", "ORC MAP"),
                                   ("runner dimscaled", "ORC SAAS (a)"), ("runner dimscaled", "ORC median model (d)"),
-                                  ("ORC MAP", "ORC SAAS (a)")):
+                                  ("ORC MAP", "ORC SAAS (a)"), ("runner dimscaled_r16", "runner dimscaled"),
+                                  ("runner dimscaled_r16", "ORC SAAS (a)")):
+                if first not in cols or second not in cols:
+                    continue
                 seeds = sorted(set(cols[first]) & set(cols[second]))
                 if len(seeds) < 3:
                     continue
                 d = lg([cols[first][s] for s in seeds]) - lg([cols[second][s] for s in seeds])
                 L.append(f"| {first} - {second} | {paired(d, rng)} |")
             L.append("")
+            if name == "manu_hd8":  # a bimodal arm: a run either finds the optimum's basin or stays out of it
+                L += ["Runs that end stuck (final regret above 0.01): "
+                      + ", ".join(f"{k} {sum(x > 0.01 for x in v.values())} of {len(v)}" for k, v in cols.items() if v) + ".", ""]
         secs = {k: np.median([r["total_seconds"] for r in v.values()]) for k, v in runs.items()}
         L += ["Median wall-clock per run on the runner (loaded, so only a rough guide): "
               + ", ".join(f"{k} {v:.0f} s" for k, v in secs.items()) + ".", ""]

@@ -23,6 +23,10 @@ This script reruns item C's q = 1 EIFN arm through the audited code path, unchan
 scores it as published, with ``orc/pkgfn_rec.py`` (the recommendation at cost 2240), one fresh
 process per seed.
 
+``--restarts 16 --raw 512`` (EIFN arms) reruns with a stronger acquisition search than the
+published 4 restarts from 128 raw samples, tagged ``_r16``: the same MAP model and seeds, so the
+pair measures what the search effort is worth on this network.
+
 Run from the repo root:
     python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 47 --out /tmp/audit/map_rerun
     python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --out /tmp/audit/map_rerun_hd8
@@ -81,6 +85,9 @@ def main() -> None:
     p.add_argument("--problem", choices=["lpbf", "manu_hd8"], default="lpbf")
     p.add_argument("--family", choices=["eifn", "pkgfn"], default="eifn")
     p.add_argument("--single", action="store_true", help="internal: one pKGFN seed in this process")
+    p.add_argument("--restarts", type=int, default=None,
+                   help="EIFN only: L-BFGS-B restarts of the acquisition search (published: 4); tags the run _rN")
+    p.add_argument("--raw", type=int, default=None, help="EIFN only: raw samples of the search (published: 128)")
     a = p.parse_args()
     if a.family == "pkgfn" and a.problem != "manu_hd8":
         raise SystemExit("--family pkgfn is for --problem manu_hd8")
@@ -114,9 +121,13 @@ def main() -> None:
         print(pkgfn_rec.evaluate_run((out / "pkgfn" / "q1" / f"pending_map_{a.kind}_seed{seed}.json").resolve(),
                                      out.resolve()), flush=True)
         return
+    tag = f"_{a.kind}"
+    if a.restarts is not None:  # a stronger acquisition search (audit finding on EIFN's search)
+        extra += ["--restarts", str(a.restarts), "--raw", str(a.raw if a.raw is not None else 128)]
+        tag += f"_r{a.restarts}"
     for seed in range(a.first, a.last + 1):
         sys.argv = ["step3", "run", "--out", str(out), "--family", "eifn", "--method", "pending", "--q", "1",
-                    "--seed", str(seed), "--nodes", "map", *extra, "--tag", f"_{a.kind}"]
+                    "--seed", str(seed), "--nodes", "map", *extra, "--tag", tag]
         # every run patches mcmc_batch afresh, so reload it and step3 between seeds
         import importlib
 

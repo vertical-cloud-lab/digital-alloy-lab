@@ -334,3 +334,52 @@ def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
     assert gp.mean() > 0 and ge.mean() > 0 and int((gp > 0).sum()) == 36 and int((ge > 0).sum()) == 27
     ratio = ge.std(ddof=1) / gp.std(ddof=1)
     assert abs(ratio - np.sqrt(n_pk / 40)) < 0.15
+
+
+# ----------------------------------------------------------------------------- the acquisitions
+
+
+def test_eifn_search_is_4_restarts_from_128_raw_samples_for_13_inputs(runs464):
+    """Every published LPBF EIFN run searched its acquisition from 4 restarts and 128 raw samples
+    (BOFN's and the pKGFN authors' code use 10 and 100 per input: 130 and 1300 here)."""
+    for r in runs464["sab"] + runs464["c"]:
+        assert (r["settings"]["restarts"], r["settings"]["raw"], r["settings"]["maxiter"]) == (4, 128, 100)
+    assert PROB.bounds.shape[-1] == 13
+
+
+def test_eifn_incumbent_overshoots_most_in_the_map_arm():
+    """EI's incumbent (``best_f``, a plug-in value) minus the best true value evaluated so far,
+    averaged over all steps of item C's 48 runs: about 0 for (a), larger for (d), largest for the
+    MAP arm; and it is above the true optimum at about a fifth of all steps."""
+    mean, above = {}, {}
+    for tag in ("", "_point", "_map"):
+        diffs, over = [], []
+        for s in range(48):
+            h = eifn_c(s, tag)["history"]
+            X0 = draw_sobol_samples(bounds=PROB.bounds, n=N_INIT, q=1, seed=s).squeeze(-2)
+            best = float(PROB.objective_true(X0).max())
+            for e in h[1:]:
+                diffs.append(e["best_f"] - best)
+                over.append(e["best_f"] > F_STAR)
+                best = max(best, max(e["y_final_true"]))
+        mean[tag], above[tag] = float(np.mean(diffs)), float(np.mean(over))
+    assert abs(mean[""]) < 0.002 and 0.002 < mean["_point"] < 0.006 and 0.007 < mean["_map"] < 0.013
+    assert all(0.15 < v < 0.25 for v in above.values())
+
+
+def test_pkgfn_knowledge_gradient_with_one_candidate_is_a_coin_flip(runs464):
+    """A knowledge gradient cannot be negative. When the density or tensile group has a single
+    candidate, the value pKGFN logs for it is positive at fewer than half of the steps."""
+    for name in ("density", "mech"):
+        v = [e["by_group"][name]["kg_per_cost"] for r in runs464["pk"] for e in r["history"][1:]
+             if e["by_group"].get(name, {}).get("n") == 1 and e["by_group"][name].get("kg_per_cost") is not None]
+        assert len(v) > 1500 and 0.40 < np.mean(np.array(v) > 0) < 0.50
+
+
+def test_pkgfn_runs_all_end_past_the_budget(runs464):
+    """``while cost < budget`` starts a step whenever any budget is left, so every run's last
+    step overshoots; the published tables read the last state within the budget."""
+    budget = (N_INIT + 24) * FULL
+    over = [r["history"][-1]["cost"] - budget for r in runs464["pk"]]
+    assert min(over) > 0 and max(over) < 300
+    assert all(at_budget(r, 24)["cost"] <= budget for r in runs464["pk"])
