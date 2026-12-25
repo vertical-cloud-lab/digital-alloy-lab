@@ -1,6 +1,6 @@
 # Order checks: scan-controller.kicad_pcb
 
-Written by `kicad/export.py` at 2026-12-25T13:27:13Z. Board sha256 `dee7a5f9a176…`. **Passed:** every check passed or has an override with a reason.
+Written by `kicad/export.py` at 2026-12-25T13:43:18Z. Board sha256 `dee7a5f9a176…`. **Passed:** every check passed or has an override with a reason.
 
 | Check | Result | Count | What it found |
 |---|---|---|---|
@@ -22,6 +22,6 @@ Written by `kicad/export.py` at 2026-12-25T13:27:13Z. Board sha256 `dee7a5f9a176
 
 ## Files
 
-- `scan-controller-gerbers.zip`: sha256 `3f1ca6e29475cb2640ab4d5050f9b1b9109d71b8c3d99c540b40395ec3dfa8ba`
+- `scan-controller-gerbers.zip`: sha256 `b23593fdf8dfc817828f8f173f9ccbd0ca59934d3348267146e02ef45fad7d24`
 - `scan-controller-bom.csv`: sha256 `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a`
 - `scan-controller-cpl.csv`: sha256 `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989`

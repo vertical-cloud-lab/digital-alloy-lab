@@ -1,6 +1,6 @@
 # Round 4: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-25 13:27 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-25 13:49 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -8,7 +8,7 @@ the BOM and the placement file.
 
 | File | sha256 |
 |---|---|
-| [`scan-controller-gerbers.zip`](scan-controller-gerbers.zip) | `3f1ca6e29475cb2640ab4d5050f9b1b9109d71b8c3d99c540b40395ec3dfa8ba` |
+| [`scan-controller-gerbers.zip`](scan-controller-gerbers.zip) | `b23593fdf8dfc817828f8f173f9ccbd0ca59934d3348267146e02ef45fad7d24` |
 | [`jlc/scan-controller-bom.csv`](jlc/scan-controller-bom.csv) | `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a` |
 | [`jlc/scan-controller-cpl.csv`](jlc/scan-controller-cpl.csv) | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` |
 
@@ -25,7 +25,7 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 | PCB thickness | 1.6 mm | board file |
 | Surface finish | **ENIG** | round log No. 10: fine-pitch parts (0.5 mm) should not sit on HASL |
 | Copper weight | 1 oz outer, 0.5 oz inner | as rev A; nothing on the board is impedance-controlled, so no stackup has to be specified (the models assume JLC04161H-7628) |
-| Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; most stand within 0.35 mm of a pad opening, which rules out "Plugged" (the count is in `checks/TABLE.md`) |
+| Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; 284 of the 354 are within 0.35 mm of a pad opening (`checks/TABLE.md`), which rules out "Plugged" |
 | Smallest hole / track | 0.3 mm / 0.2 mm | measured from the board file (354 vias: 350 of 0.3 mm, 4 of 0.4 mm) |
 | Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads |
 
@@ -41,7 +41,20 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 
 ## Stock
 
-No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section.
+[`stock.csv`](stock.csv) (sha256 `20c91ad2e365fac88f345bf8681d5f2add1492dc8de57467ed11fe8c47d3da53`): JLCPCB's and LCSC's stock of every BOM line, read live from their public
+part pages between 2026-12-25T13:43:19Z and 2026-12-25T13:49:01Z by `part-checks/stock_read.py`. 85 lines, 78 part numbers; need is for 5 boards, with JLCPCB's minimum and attrition per line.
+
+**1 line(s) flagged:** L1 (C83451): no LCSC record
+
+| Under 1,000 at JLCPCB | Part number | JLCPCB stock | Needed | Stock over need |
+|---|---|---|---|---|
+| J2 (DB-25 female (XY2-100)) | C77838 | 385 | 5 | 77 times |
+| U50 (74LVC1G02) | C2859595 | 583 | 5 | 117 times |
+| L1 (33uH) | C83451 | 915 | 6 | 152 times |
+| A1 (Raspberry Pi Pico 2) | C41407547 | 994 | 5 | 199 times |
+
+The thinnest lines by stock over need: U10 and others (C77273, 58 times); J2 (C77838, 77 times); U50 (C2859595, 117 times).
+Stock moves by the hour: read it again on the day (`bash make_order.sh --stock`).
 
 ## Not on the form
 
