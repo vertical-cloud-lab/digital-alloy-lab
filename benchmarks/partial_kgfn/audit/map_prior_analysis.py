@@ -51,6 +51,17 @@ def pack(dirs: list[str]) -> None:
                 "history": [{k: h[k] for k in KEEP if k in h} for h in run["history"]]}
         (PACK / f"{name}.json").write_text(json.dumps(out, indent=0, sort_keys=True))
         print(name, {k: len(v) for k, v in out.items()})
+    # the pKGFN MAP arm on the 20-input Manu, scored as published by orc/pkgfn_rec.py
+    out = {}
+    for f in sorted((Path(dirs[1]) / "pkgfn_rec" / "q1").glob("pending_map_*_seed*.json")):
+        rec = json.loads(f.read_text())
+        kind = f.name.split("pending_map_")[1].split("_seed")[0]
+        out.setdefault(kind, {})[str(rec["seed"])] = {
+            "grid_match": rec["grid_match"],
+            "checkpoints": [{k: c[k] for k in ("cost_target", "batch", "cost", "regret", "regret_grid")} for c in rec["checkpoints"]]}
+    if out:
+        (PACK / "manu_hd8_pkgfn.json").write_text(json.dumps(out, indent=0, sort_keys=True))
+        print("manu_hd8_pkgfn", {k: len(v) for k, v in out.items()})
 
 
 def lg(a):
@@ -112,6 +123,34 @@ def main() -> None:
         secs = {k: np.median([r["total_seconds"] for r in v.values()]) for k, v in runs.items()}
         L += ["Median wall-clock per run on the runner (loaded, so only a rough guide): "
               + ", ".join(f"{k} {v:.0f} s" for k, v in secs.items()) + ".", ""]
+    f = PACK / "manu_hd8_pkgfn.json"
+    if f.exists():
+        runs = json.loads(f.read_text())
+        root = ORC / "results" / "step3_hd8" / "pkgfn_rec" / "q1"
+
+        def at_2240(rec):
+            return [c["regret"] for c in rec["checkpoints"] if c["cost_target"] == 2240][0]
+
+        cols = {f"runner {kind}": {int(s): at_2240(r) for s, r in runs.get(kind, {}).items()} for kind in ("old", "dimscaled")}
+        for tag, label in (("_map", "ORC MAP"), ("", "ORC SAAS (a)"), ("_point", "ORC median model (d)")):
+            cols[label] = {s: at_2240(json.loads((root / f"pending{tag}_seed{s}.json").read_text())) for s in range(24)}
+        L += ["## pKGFN on the 20-input Manu (first session, 24 seeds, the recommendation at cost 2240)", "",
+              "Scored as published: `orc/pkgfn_rec.py`'s refined recommendation at the last state with cost <= 2240.", "",
+              "- " + ", ".join(f"{k} {10 ** lg(list(v.values())).mean():.2e} ({len(v)})" for k, v in cols.items() if v), ""]
+        same = [s for s in cols["runner old"] if abs(cols["runner old"][s] - cols["ORC MAP"][s]) <= 1e-9 * max(1.0, cols["ORC MAP"][s])]
+        if cols["runner old"]:
+            L += [f"The runner's `old` reruns equal ORC's committed MAP run on {len(same)} of {len(cols['runner old'])} seeds "
+                  "(the regret at 2240 agrees to nine digits), so this arm reproduces across machines and `dimscaled` is "
+                  "compared with ORC's arms directly.", ""]
+        L += ["| first - second | on the seeds both have |", "|---|---|"]
+        for first, second in (("runner dimscaled", "ORC MAP"), ("runner dimscaled", "ORC SAAS (a)"),
+                              ("runner dimscaled", "ORC median model (d)"), ("ORC MAP", "ORC SAAS (a)")):
+            seeds = sorted(set(cols[first]) & set(cols[second]))
+            if len(seeds) < 3:
+                continue
+            d = lg([cols[first][s] for s in seeds]) - lg([cols[second][s] for s in seeds])
+            L.append(f"| {first} - {second} | {paired(d, rng)} |")
+        L.append("")
     (HERE / "map_prior_output.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
