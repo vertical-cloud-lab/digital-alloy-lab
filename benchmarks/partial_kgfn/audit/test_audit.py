@@ -245,3 +245,72 @@ def test_item_e_q2_is_decided_by_the_regret_floor():
     m_r, lo_r, hi_r, p_r = paired(lg(a, floor=0) - lg(b, floor=0))
     assert hi_f < 0 and p_f < 0.05
     assert lo_r < 0 < hi_r and p_r > 0.05
+
+
+# ----------------------------------------------------------------------------- added later in the audit
+
+
+def test_only_power_matters_near_the_optimum():
+    """A move of 0.1 in composition, rotation or contour changes the objective by under 0.05e-3;
+    a move of 0.01 in power costs about 6 times more on the keyholing side than on the safe side,
+    and on that side it is as large as the arms' final regrets."""
+    x0 = torch.tensor(json.loads((HERE / "check_optimum.json").read_text())["x"])
+
+    def f(x):
+        with torch.no_grad():
+            return float(PROB.objective_true(x.unsqueeze(0)))
+
+    f0 = f(x0)
+    for i in (0, 1, 2, 9, 10):
+        x = x0.clone()
+        x[i] = x0[i] - 0.1 if x0[i] >= 0.1 else x0[i] + 0.1
+        assert f0 - f(x) < 5e-5
+    up, down = x0.clone(), x0.clone()
+    up[5] += 0.01
+    down[5] -= 0.01
+    assert 3e-3 < f0 - f(up) < 4e-3 and 4e-4 < f0 - f(down) < 7e-4
+
+
+def test_eifn_at_750_an_evaluation_would_take_about_a_third_of_the_lead(runs464):
+    """A counterfactual, not a run: pKGFN at the spend of EIFN's n evaluations if each reused a
+    powder (750 instead of 1051), against the published design at the same spend, averaged over
+    n = 13 to 24 per seed. The lead shrinks from 1.7x to 1.4x and keeps its interval."""
+    cf, same = [], []
+    for pk, e in zip(runs464["pk"], runs464["sab"]):
+        a, b = [], []
+        for n in range(13, 25):
+            spend = N_INIT * FULL + 750 * n
+            x = lg([h for h in pk["history"] if h["cost"] <= spend + 1e-6][-1]["regret_refined"])
+            a.append(x - lg(e["history"][n]["regret_refined"]))
+            b.append(x - lg([h for h in e["history"] if h["cost"] <= spend + 1e-6][-1]["regret_refined"]))
+        cf.append(np.mean(a))
+        same.append(np.mean(b))
+    m1, lo1, hi1, p1 = paired(np.array(same))
+    m2, lo2, hi2, p2 = paired(np.array(cf))
+    assert abs(m1 - (-0.23)) < 0.01 and abs(m2 - (-0.15)) < 0.01 and hi2 < 0
+
+
+def test_manu_pkgfn_ends_behind_eifn_at_equal_cost():
+    """PR 381's own runs on Manu, same seeds, same starting data, cost 2240: pKGFN's refined
+    recommendation against EIFN's best evaluated point (the problem is noiseless)."""
+    res = PK / "orc" / "results" / "step3"
+    pk = lg([[c["regret"] for c in load(res / f"pkgfn_rec/q1/pending_seed{s}.json")["checkpoints"]
+              if c["cost_target"] == 2240][0] for s in range(48)])
+    e = lg([load(res / f"eifn/q1/pending_seed{s}.json")["history"][-1]["regret_best_observed"] for s in range(48)])
+    m, lo, hi, p = paired(pk - e)
+    assert m > 1.0 and lo > 0.8 and int((pk < e).sum()) == 8
+
+
+def test_map_baseline_uses_the_priors_from_before_botorch_012():
+    """The MAP arm's Gamma priors are not the installed BoTorch's default (a LogNormal lengthscale
+    prior scaled with the input dimension)."""
+    import inspect
+
+    from botorch.models import SingleTaskGP
+
+    from benchmarks.partial_kgfn.orc import step3
+
+    src = inspect.getsource(step3.fit_map_node)
+    assert "GammaPrior(3.0, 6.0)" in src and "GammaPrior(2.0, 0.15)" in src and "GammaPrior(1.1, 0.05)" in src
+    gp = SingleTaskGP(torch.rand(8, 3), torch.rand(8, 1))
+    assert type(gp.covar_module.lengthscale_prior).__name__ == "LogNormalPrior"
