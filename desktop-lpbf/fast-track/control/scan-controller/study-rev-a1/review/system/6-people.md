@@ -28,7 +28,9 @@ connectors (`../installed/CABLES.md` sections 5 to 7). I build on it and do not 
 
 The board's own plugs: see the installed review's table. Its verdict stands: the three terminal plugs differ in
 pitch or pin count, and the one slip that does damage is 24 V on IN4 at the cabinet's terminal X4:30. Round 4's
-silkscreen prints "5 V max" at IN4 and the pin names at J1, J3 and J4 (added 14:10 UTC); the slip itself is at the
+silkscreen prints "5 V max" at IN4 and the pin names at J1, J3 and J4 (added 14:10 UTC; each name stands at the pad
+with that net, and IN1 to IN4 are the wiring plan's own names for those cores' far ends:
+[`checks/drop_in_board_files.py`](checks/drop_in_board_files.py), added 14:20 UTC); the slip itself is at the
 cabinet's terminal, where only the wiring plan's label helps. Beyond the box:
 
 1. **Anything with a BNC plug fits the laser's MODULATION INPUT (should-fix; procedure and a label).** The bench

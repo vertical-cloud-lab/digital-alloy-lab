@@ -1,0 +1,980 @@
+{
+ "what": "the three board files compared from the outside; read only, nothing built or measured",
+ "files": {
+  "ordered": "kicad/scan-controller.kicad_pcb",
+  "round 2": "study-rev-a1/round2/round2.kicad_pcb",
+  "round 4": "study-rev-a1/round4/scan-controller.kicad_pcb"
+ },
+ "footprints": {
+  "ordered": 226,
+  "round 2": 226,
+  "round 4": 227
+ },
+ "outline": {
+  "ordered": {
+   "items": 6,
+   "width_mm": 166.0,
+   "height_mm": 100.0,
+   "x": [
+    0.0,
+    166.0
+   ],
+   "y": [
+    0.0,
+    100.0
+   ]
+  },
+  "round 2": {
+   "items": 6,
+   "width_mm": 166.0,
+   "height_mm": 100.0,
+   "x": [
+    0.0,
+    166.0
+   ],
+   "y": [
+    0.0,
+    100.0
+   ]
+  },
+  "round 4": {
+   "items": 6,
+   "width_mm": 166.0,
+   "height_mm": 100.0,
+   "x": [
+    0.0,
+    166.0
+   ],
+   "y": [
+    0.0,
+    100.0
+   ]
+  }
+ },
+ "round_2_to_round_4": {
+  "parts_a_person_or_the_machine_meets": 51,
+  "of_those_that_differ": [],
+  "of_those_that_differ_in_more_than_a_hole_size": [],
+  "differences": [],
+  "only_in_the_first": [],
+  "only_in_the_second": [
+   "C79"
+  ],
+  "other_parts": 175,
+  "other_parts_moved": [
+   {
+    "part": "C10",
+    "value": "10uF",
+    "by_mm": 7.175,
+    "rotation": [
+     -90.0,
+     -90.0
+    ]
+   },
+   {
+    "part": "C4",
+    "value": "22uF",
+    "by_mm": 139.839,
+    "rotation": [
+     180.0,
+     180.0
+    ]
+   },
+   {
+    "part": "C5",
+    "value": "22uF",
+    "by_mm": 135.155,
+    "rotation": [
+     -90.0,
+     180.0
+    ]
+   },
+   {
+    "part": "D3",
+    "value": "B5819W",
+    "by_mm": 3.385,
+    "rotation": [
+     -90.0,
+     0.0
+    ]
+   }
+  ],
+  "other_parts_value_changed": [
+   {
+    "part": "Q2",
+    "was": "2N7002",
+    "now": "BSS138P"
+   },
+   {
+    "part": "R8",
+    "was": "100k",
+    "now": "4.7k"
+   },
+   {
+    "part": "R9",
+    "was": "100k",
+    "now": "4.7k"
+   },
+   {
+    "part": "U20",
+    "was": "6N137S",
+    "now": "6N137S-TA1-L"
+   },
+   {
+    "part": "U21",
+    "was": "6N137S",
+    "now": "6N137S-TA1-L"
+   }
+  ],
+  "other_parts_footprint_changed": []
+ },
+ "ordered_to_round_2": {
+  "parts_a_person_or_the_machine_meets": 51,
+  "of_those_that_differ": [
+   "J1",
+   "J3",
+   "J4"
+  ],
+  "of_those_that_differ_in_more_than_a_hole_size": [],
+  "differences": [
+   {
+    "part": "J1",
+    "what": "pad 1: the drilled hole only",
+    "was": [
+     [
+      0.0,
+      0.0,
+      "+24V_IN",
+      [
+       "1.4"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      0.0,
+      0.0,
+      "+24V_IN",
+      [
+       "1.6"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J1",
+    "what": "pad 2: the drilled hole only",
+    "was": [
+     [
+      5.08,
+      0.0,
+      "GND",
+      [
+       "1.4"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      5.08,
+      0.0,
+      "GND",
+      [
+       "1.6"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 1: the drilled hole only",
+    "was": [
+     [
+      0.0,
+      0.0,
+      "GATE_OUT",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      0.0,
+      0.0,
+      "GATE_OUT",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 2: the drilled hole only",
+    "was": [
+     [
+      3.81,
+      0.0,
+      "GND_L",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      3.81,
+      0.0,
+      "GND_L",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 3: the drilled hole only",
+    "was": [
+     [
+      7.62,
+      0.0,
+      "AOUT",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      7.62,
+      0.0,
+      "AOUT",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 4: the drilled hole only",
+    "was": [
+     [
+      11.43,
+      0.0,
+      "GND_L",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      11.43,
+      0.0,
+      "GND_L",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 1: the drilled hole only",
+    "was": [
+     [
+      0.0,
+      0.0,
+      "FIN1",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      0.0,
+      0.0,
+      "FIN1",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 2: the drilled hole only",
+    "was": [
+     [
+      3.81,
+      0.0,
+      "FIN2",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      3.81,
+      0.0,
+      "FIN2",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 3: the drilled hole only",
+    "was": [
+     [
+      7.62,
+      0.0,
+      "FIN3",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      7.62,
+      0.0,
+      "FIN3",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 4: the drilled hole only",
+    "was": [
+     [
+      11.43,
+      0.0,
+      "FIN4",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      11.43,
+      0.0,
+      "FIN4",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 5: the drilled hole only",
+    "was": [
+     [
+      15.24,
+      0.0,
+      "0V_F",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      15.24,
+      0.0,
+      "0V_F",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   }
+  ],
+  "only_in_the_first": [],
+  "only_in_the_second": [],
+  "other_parts": 175,
+  "other_parts_moved": [],
+  "other_parts_value_changed": [],
+  "other_parts_footprint_changed": []
+ },
+ "ordered_to_round_4": {
+  "parts_a_person_or_the_machine_meets": 51,
+  "of_those_that_differ": [
+   "J1",
+   "J3",
+   "J4"
+  ],
+  "of_those_that_differ_in_more_than_a_hole_size": [],
+  "differences": [
+   {
+    "part": "J1",
+    "what": "pad 1: the drilled hole only",
+    "was": [
+     [
+      0.0,
+      0.0,
+      "+24V_IN",
+      [
+       "1.4"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      0.0,
+      0.0,
+      "+24V_IN",
+      [
+       "1.6"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J1",
+    "what": "pad 2: the drilled hole only",
+    "was": [
+     [
+      5.08,
+      0.0,
+      "GND",
+      [
+       "1.4"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      5.08,
+      0.0,
+      "GND",
+      [
+       "1.6"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 1: the drilled hole only",
+    "was": [
+     [
+      0.0,
+      0.0,
+      "GATE_OUT",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      0.0,
+      0.0,
+      "GATE_OUT",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 2: the drilled hole only",
+    "was": [
+     [
+      3.81,
+      0.0,
+      "GND_L",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      3.81,
+      0.0,
+      "GND_L",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 3: the drilled hole only",
+    "was": [
+     [
+      7.62,
+      0.0,
+      "AOUT",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      7.62,
+      0.0,
+      "AOUT",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J3",
+    "what": "pad 4: the drilled hole only",
+    "was": [
+     [
+      11.43,
+      0.0,
+      "GND_L",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      11.43,
+      0.0,
+      "GND_L",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 1: the drilled hole only",
+    "was": [
+     [
+      0.0,
+      0.0,
+      "FIN1",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      0.0,
+      0.0,
+      "FIN1",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 2: the drilled hole only",
+    "was": [
+     [
+      3.81,
+      0.0,
+      "FIN2",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      3.81,
+      0.0,
+      "FIN2",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 3: the drilled hole only",
+    "was": [
+     [
+      7.62,
+      0.0,
+      "FIN3",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      7.62,
+      0.0,
+      "FIN3",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 4: the drilled hole only",
+    "was": [
+     [
+      11.43,
+      0.0,
+      "FIN4",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      11.43,
+      0.0,
+      "FIN4",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   },
+   {
+    "part": "J4",
+    "what": "pad 5: the drilled hole only",
+    "was": [
+     [
+      15.24,
+      0.0,
+      "0V_F",
+      [
+       "1.2"
+      ]
+     ]
+    ],
+    "now": [
+     [
+      15.24,
+      0.0,
+      "0V_F",
+      [
+       "1.4"
+      ]
+     ]
+    ]
+   }
+  ],
+  "only_in_the_first": [],
+  "only_in_the_second": [
+   "C79"
+  ],
+  "other_parts": 175,
+  "other_parts_moved": [
+   {
+    "part": "C10",
+    "value": "10uF",
+    "by_mm": 7.175,
+    "rotation": [
+     -90.0,
+     -90.0
+    ]
+   },
+   {
+    "part": "C4",
+    "value": "22uF",
+    "by_mm": 139.839,
+    "rotation": [
+     180.0,
+     180.0
+    ]
+   },
+   {
+    "part": "C5",
+    "value": "22uF",
+    "by_mm": 135.155,
+    "rotation": [
+     -90.0,
+     180.0
+    ]
+   },
+   {
+    "part": "D3",
+    "value": "B5819W",
+    "by_mm": 3.385,
+    "rotation": [
+     -90.0,
+     0.0
+    ]
+   }
+  ],
+  "other_parts_value_changed": [
+   {
+    "part": "Q2",
+    "was": "2N7002",
+    "now": "BSS138P"
+   },
+   {
+    "part": "R8",
+    "was": "100k",
+    "now": "4.7k"
+   },
+   {
+    "part": "R9",
+    "was": "100k",
+    "now": "4.7k"
+   },
+   {
+    "part": "U20",
+    "was": "6N137S",
+    "now": "6N137S-TA1-L"
+   },
+   {
+    "part": "U21",
+    "was": "6N137S",
+    "now": "6N137S-TA1-L"
+   }
+  ],
+  "other_parts_footprint_changed": []
+ },
+ "printed_pin_names_by_board": {
+  "ordered": [],
+  "round 2": [],
+  "round 4": [
+   "0V",
+   "1 +24V",
+   "1 GATE",
+   "2 GND",
+   "2 GND",
+   "3 AOUT",
+   "4 GND",
+   "5 V max",
+   "GND 2",
+   "IN1",
+   "IN2",
+   "IN3",
+   "IN4",
+   "RESET 1"
+  ]
+ },
+ "round_4_printed_pin_names": [
+  {
+   "connector": "J4",
+   "printed": "IN1",
+   "at_pad": "1",
+   "off_mm": 0.0,
+   "pad_net": "FIN1",
+   "expected_net": "FIN1",
+   "ok": true
+  },
+  {
+   "connector": "J4",
+   "printed": "IN2",
+   "at_pad": "2",
+   "off_mm": 0.0,
+   "pad_net": "FIN2",
+   "expected_net": "FIN2",
+   "ok": true
+  },
+  {
+   "connector": "J4",
+   "printed": "IN3",
+   "at_pad": "3",
+   "off_mm": 0.0,
+   "pad_net": "FIN3",
+   "expected_net": "FIN3",
+   "ok": true
+  },
+  {
+   "connector": "J4",
+   "printed": "5 V max",
+   "at_pad": "4",
+   "off_mm": 0.0,
+   "pad_net": "FIN4",
+   "expected_net": "FIN4",
+   "ok": true
+  },
+  {
+   "connector": "J4",
+   "printed": "IN4",
+   "at_pad": "4",
+   "off_mm": 0.0,
+   "pad_net": "FIN4",
+   "expected_net": "FIN4",
+   "ok": true
+  },
+  {
+   "connector": "J4",
+   "printed": "0V",
+   "at_pad": "5",
+   "off_mm": 0.0,
+   "pad_net": "0V_F",
+   "expected_net": "0V_F",
+   "ok": true
+  },
+  {
+   "connector": "J1",
+   "printed": "2 GND",
+   "at_pad": "2",
+   "off_mm": 0.3,
+   "pad_net": "GND",
+   "expected_net": "GND",
+   "ok": true
+  },
+  {
+   "connector": "J1",
+   "printed": "1 +24V",
+   "at_pad": "1",
+   "off_mm": 1.88,
+   "pad_net": "+24V_IN",
+   "expected_net": "+24V_IN",
+   "ok": true
+  },
+  {
+   "connector": "J9",
+   "printed": "RESET 1",
+   "at_pad": "1",
+   "off_mm": 0.08,
+   "pad_net": "BTN_RC",
+   "expected_net": "BTN_RC",
+   "ok": true
+  },
+  {
+   "connector": "J9",
+   "printed": "GND 2",
+   "at_pad": "2",
+   "off_mm": 0.08,
+   "pad_net": "GND",
+   "expected_net": "GND",
+   "ok": true
+  },
+  {
+   "connector": "J3",
+   "printed": "1 GATE",
+   "at_pad": "1",
+   "off_mm": null,
+   "pad_net": "GATE_OUT",
+   "expected_net": "GATE_OUT",
+   "ok": true
+  },
+  {
+   "connector": "J3",
+   "printed": "2 GND",
+   "at_pad": "2",
+   "off_mm": null,
+   "pad_net": "GND_L",
+   "expected_net": "GND_L",
+   "ok": true
+  },
+  {
+   "connector": "J3",
+   "printed": "3 AOUT",
+   "at_pad": "3",
+   "off_mm": null,
+   "pad_net": "AOUT",
+   "expected_net": "AOUT",
+   "ok": true
+  },
+  {
+   "connector": "J3",
+   "printed": "4 GND",
+   "at_pad": "4",
+   "off_mm": null,
+   "pad_net": "GND_L",
+   "expected_net": "GND_L",
+   "ok": true
+  }
+ ],
+ "round_4_printed_pin_names_all_at_the_right_pad": true,
+ "wiring_plan_cores_to_the_board": [
+  {
+   "cable": "scan_status",
+   "core": "1",
+   "cabinet_end": "X4:27 (SC_O2, from ao3000 core 6)",
+   "plan_far_end": "J4 IN1",
+   "printed_on_round_4": "IN1",
+   "pad": "1",
+   "pad_net": "FIN1",
+   "ok": true
+  },
+  {
+   "cable": "scan_status",
+   "core": "2",
+   "cabinet_end": "X4:28 (SC_TS, from X3:22)",
+   "plan_far_end": "J4 IN2",
+   "printed_on_round_4": "IN2",
+   "pad": "2",
+   "pad_net": "FIN2",
+   "ok": true
+  },
+  {
+   "cable": "scan_status",
+   "core": "3",
+   "cabinet_end": "X4:29 (SC_SOK, from A1 X1)",
+   "plan_far_end": "J4 IN3",
+   "printed_on_round_4": "IN3",
+   "pad": "3",
+   "pad_net": "FIN3",
+   "ok": true
+  },
+  {
+   "cable": "scan_status",
+   "core": "4",
+   "cabinet_end": "X4:30 (SC_HB)",
+   "plan_far_end": "J4 IN4",
+   "printed_on_round_4": "IN4",
+   "pad": "4",
+   "pad_net": "FIN4",
+   "ok": true
+  },
+  {
+   "cable": "scan_status",
+   "core": "5",
+   "cabinet_end": "X4:32 (0 V; twin ferrule with scan 24 V core 2)",
+   "plan_far_end": "J4 0V_F",
+   "printed_on_round_4": "0V",
+   "pad": "5",
+   "pad_net": "0V_F",
+   "ok": true
+  },
+  {
+   "cable": "scan_24v",
+   "core": "1",
+   "cabinet_end": "X4:31 (+24 V from X3:34)",
+   "plan_far_end": "J1 +24 V",
+   "printed_on_round_4": "1 +24V",
+   "pad": "1",
+   "pad_net": "+24V_IN",
+   "ok": true
+  },
+  {
+   "cable": "scan_24v",
+   "core": "2",
+   "cabinet_end": "X4:32 (0 V)",
+   "plan_far_end": "J1 0 V",
+   "printed_on_round_4": "2 GND",
+   "pad": "2",
+   "pad_net": "GND",
+   "ok": true
+  }
+ ],
+ "wiring_plan_every_far_end_name_is_printed_at_the_right_pad": true
+}

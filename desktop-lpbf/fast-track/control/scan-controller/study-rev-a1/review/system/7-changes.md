@@ -260,6 +260,24 @@ PR 505's finding 21 already asks for the first two. The numbers are from `checks
   silkscreen names J4's pins and prints "5 V max" at IN4, which is where [item 6](6-people.md)'s wrong-wire
   cases are. I did not review its layout or order files; those belong to its own run and the layout review.
   If they hold, I see no reason on the machine's side to order round 2 in its place.
+- **The same checked a second way, from the board files (added 14:20 UTC;
+  [`checks/drop_in_board_files.py`](checks/drop_in_board_files.py), reading only).** The circuit sources say
+  what was meant; the three `.kicad_pcb` files are what gets made. All three outlines are 166.0 x 100.0 mm. I
+  compared the 51 parts that the enclosure, a cable or a hand meets: seven connectors, four mounting holes, the
+  RESET button, two jumpers, the Pico (and so its USB socket), 24 test points and 12 indicator LEDs.
+  - Round 2 to round 4: none of the 51 differs in footprint, side, place, rotation, value, or in any pad's
+    place, net or hole. Round 4 adds C79, changes five values (Q2, R8, R9, U20 and U21, the list the circuit
+    sources gave) and moves four parts, none of them one of the 51: C4 and C5 go to the 5 V buck, and C10 and
+    D3 make room (the capacitors' distance was another review's finding, in `ROUNDS.md`).
+  - The ordered board to round 2: the only difference among the 51 is the drilled holes of J1, J3 and J4,
+    0.2 mm wider (round 2's repair of the undersized holes). Places and nets are the same, so the ordered board, round 2 and round 4
+    take the same enclosure, cables and plugs.
+  - Round 4's printed pin names: all 14, at J1, J3, J4 and J9, stand at the pad that carries that net. Each
+    far-end name in the wiring plan's two cables to the board (`scan_status` cores 1 to 5 and `scan_24v` cores
+    1 and 2, in `wiring/out/core-maps.csv` on PR 506 at `2837a3a2`) is printed at a pad with the matching net.
+    The plan's `0V_F` is printed as "0V" and its J1 "0 V" as "2 GND". The ordered board and round 2 print
+    none of these names, so on those a person counts pins from pin 1.
+  - Not seen by this check: heights, copper, clearances and the order files.
 - **The board is on the critical path for accepting the scan head (added 12:09 UTC; the dates are the budget's and
   the shop review's, on PR 294's branch).** No board is on order: the Dec 18 order was cancelled and refunded on
   Dec 21, and the budget gives about 7 to 10 working days from a new order. An order placed on Mon Dec 28 would

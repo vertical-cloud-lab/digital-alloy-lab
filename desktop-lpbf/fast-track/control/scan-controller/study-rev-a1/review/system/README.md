@@ -50,7 +50,8 @@ board.**
   13:53 UTC). Every round keeps the same 5-pin J4, so spares stay alike. Round 4's unfitted footprint at J3
   would take the divider that S6 may call for, if the laser's input turns out to be a high-impedance one.
   Round 4's final board is a drop-in for round 2 from the machine's side: same connectors, pins and firmware
-  (its circuit source compared with rev A's at 13:57 UTC), and it closes the one power-up order in which the
+  (its circuit source compared with rev A's at 13:57 UTC, and the three board files compared at 14:20 UTC: all 51
+  outside parts in the same place with the same nets), and it closes the one power-up order in which the
   gate could pulse in front of an enabled laser. I did not review its layout or order files.
 
 | | Finding | Rating | Where the fix belongs | State at 14:09 UTC, Dec 25 |
@@ -99,7 +100,9 @@ says which part was whose.
 The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
 the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/`,
 `checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/` and `checks/after-578a8650/` hold
-the same scripts' results after PR 556's fixes.
+the same scripts' results after PR 556's fixes. `checks/drop_in_board_files.json` does not depend on PR 556: it
+reads this branch's three board files (the ordered board's at `b14bc1a3`, round 2's at `78173e59`, round 4's at
+`86b8ba46`) and PR 506's core map at `2837a3a2`.
 
 | Script | What it checks | Finding |
 |---|---|---|
@@ -125,6 +128,7 @@ the same scripts' results after PR 556's fixes.
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
+| `drop_in_board_files.py` | the ordered board's, round 2's and round 4's board files compared from the outside: outline, holes, connectors, pin nets; and round 4's printed pin names against their pads and the wiring plan's names | item 7, section 8 |
 
 ## Findings fixed on PR 556 today, re-run from the review's side
 
