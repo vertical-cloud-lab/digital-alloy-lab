@@ -475,6 +475,11 @@ clearances as well. What this review can say about these, all verified as stated
     patterns with another lead span than the board's footprints (the two bullets on those parts below). With
     the three records added, the gate checks them itself: 190 of 190 rows land and 190 of 190 bodies are checked,
     with the same BOM and placement file.
+  - **The landing checked a second way** (12:31 UTC, [`landing_own_check.json`](out/round4_d8188339/landing_own_check.json)):
+    this review's own `footprints/scripts/landing.py`, which shares no code with the repo's landing check, on the
+    dry run's BOM and placement file. The ten changed or moved rows (Q2, U20, U21, U50, R8, R9, C4, C5, C10, D3)
+    land with JLC's pin 1 on pad 1; Q2's library pins are gate, source, drain on pads 1, 2, 3. The other 180 rows
+    have round 2's part number and round 2's cover figure.
   - **[`fixes/04-round4-order-gate.patch`](fixes/04-round4-order-gate.patch)** holds the three body records
     (C75547, C92651, C2859595) as a patch against `round4/` at `d8188339`. Tested at 12:24 UTC as a person would
     use it: a fresh copy of `round4/`, `git apply`, the footprint fit, the export, which passed with 190 of 190
