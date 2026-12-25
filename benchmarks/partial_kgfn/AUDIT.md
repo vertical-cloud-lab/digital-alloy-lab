@@ -15,37 +15,47 @@ PR 381 and PR 468 descriptions and `video/narration.json`. d is a paired differe
 regret over seeds, mean [95% bootstrap interval], with a sign-flip p; "1.5x" is a ratio of
 geometric means, as in the published tables.
 
-> **Draft in progress (11:40 UTC).** Parts marked `PENDING_...` are waiting for reruns that are
-> still running on the runner; the numbers next to them are not final.
-
 ## Verdict
 
 No published number was found miscomputed. Every table of issues 343 and 464 recomputes from the
 raw per-seed files, the statistics are implemented correctly, the arms start from the same data,
 no arm sees the truth, and the estimators match BoTorch and by-hand algebra. What does not hold
-up is what several of the numbers are taken to mean, and three baselines. **Standing:** pKGFN
-ends below EIFN on the LPBF network from about 12 full evaluations on (1.3 to 1.9 times, against
-either EIFN arm and on every score an experimenter could compute); aligned draws (a) end below
-the median model (d) there; a fully Bayesian fit ends below a MAP fit there; exact conditioning,
-one Sobol sequence for all nodes, and the batch results at q = 12 and 24. **Not standing as
-written:** "at every budget" (true on one of two scores); "1.5 times at 24" (1.3 to 1.5,
-depending on the EIFN arm); "not through staged screening" and the multi-step rule it calls for
-(composition and powder are worth under a tenth of anyone's regret on this problem, so it cannot
-test screening); "the knowledge gradient by group says why" and "keep 8 fantasies" (the logged
-values are mostly drift and noise, PENDING_VERDICT_KG); "Keep the SAAS prior ... 8, 16 and 4.9
-times" (the MAP arm has priors BoTorch dropped in 0.12; with the installed default the 4.9
-becomes 2.5, the 16 becomes none at the end of the budget, and the 8 is 4.2 with an interval
-that touches 1 and is not shown to depend on the prior; SAAS still leads, and no arm says
-whether by its prior or by NUTS);
-and item E's bold q = 2 result (decided by the 1e-6 floor). **Open, and able to move the
-headline of issue 464 either way:** the EIFN baseline re-atomizes a powder at every evaluation
-that this problem does not need (a counterfactual from the committed runs puts the lead at 1.4
-times instead of 1.7), its acquisition search often stops short of the maximum, both arms
-recommend on the wrong side of the keyholing limit (a rule that takes the window in expectation
-lowers the regret of both by about 1.4 times and leaves pKGFN's lead where it was). On the repo's other
-problem, Manu, the text never compares the two: pKGFN is 8 to 37 times ahead for the first half
-of the budget and 12 times behind at its end, where its recommendation stays 0.045 short in one
-input (finding 8).
+up is what several of the numbers are taken to mean, and two baselines.
+
+**Standing.** pKGFN ends below EIFN on the LPBF network from about 12 full evaluations on (1.3
+to 1.9 times, against either EIFN arm and on every score an experimenter could compute);
+aligned draws (a) end below the median model (d) there; a fully Bayesian SAAS fit ends below a
+MAP fit there; exact conditioning, one Sobol sequence for all nodes, and the batch results at
+q = 12 and 24.
+
+**Standing with a smaller number.** "Still 1.5 times lower at 24": 1.3 to 1.5, and 1.33 with
+p = 0.21 against the baseline the request named (finding 6). "Keep the SAAS prior ... 8, 16 and
+4.9 times": the MAP arm has priors BoTorch dropped in 0.12, and with the installed default the
+4.9 becomes 2.5, the 16 becomes none at the end of the budget (SAAS gets there sooner), and the 8
+is 4.2 with an interval that touches 1 and does not depend on the prior (finding 4).
+
+**Not standing as written.** "At every budget": true on one of the two published scores; by
+PR 381's own rule EIFN leads for the first 5 evaluations (finding 5). "Not through staged
+screening" and the multi-step rule it calls for: composition and powder are worth under a tenth
+of anyone's regret on this problem, so it cannot test screening (finding 1). "The knowledge
+gradient by group says why" and "keep 8 fantasies": single tracks aside, the logged values are a
+drift or fantasy noise, and at 4 of 5<!--UPD_KG--> mid-run states rebuilt exactly the step the
+run bought changes the recommendation in none of its fantasies (finding 3). Item E's bold q = 2
+result: its interval excludes 0 only with the 1e-6 regret floor, by one run (finding 11).
+
+**Open, and able to move the headline of issue 464.** The EIFN baseline atomizes a new powder at
+every evaluation, which this problem does not reward. From the committed runs, pricing EIFN's
+evaluations as prints on a powder already made puts pKGFN's lead at 1.4 times instead of 1.7,
+and in a direct rerun on a MAP model an EIFN restricted to the design powders ends
+1.3 to 2.0 times lower at equal spend than the unrestricted one, with intervals that reach 0 (13
+seeds so far)<!--UPD_REUSE--> (finding 7). So part of "partial evaluations beat full ones" may
+be "do not remake the powder". Two things that looked open are less so: both arms recommend on
+the wrong side of the keyholing limit, and a rule that takes the window in expectation lowers
+the regret of both by about 1.4 times but leaves pKGFN's lead where it was (finding 2); and
+EIFN's acquisition search, unsteady at single steps of item C's arms, is steady on the arm
+pKGFN is compared with (finding 9). On the repo's other problem, Manu, the text never compares
+the two: pKGFN is 8 to 37 times ahead for the first half of the budget and 12 times behind at
+its end, where its recommendation stays 0.045 short in one input (finding 8).
 
 | headline | where | verdict |
 |---|---|---|
@@ -82,7 +92,7 @@ numbers to this file's and says what happened to each.
 | 6, item C is on an oracle score | finding 10 | The oracle point survives. **Withdrawn:** "half of the (a) over (d) gap by recommendation is there on the 16 starting points". |
 | 7, item E's q = 2 result and the floor | finding 11 | Narrowed: the floor decides the mean, not a rank test, and its effect is one run. |
 | 8, runs do not reproduce across machines | finding 13 | Survives. |
-| 9, EIFN re-buys a powder at every evaluation | finding 7 | REUSE_ROW |
+| 9, EIFN re-buys a powder at every evaluation | finding 7 | Survives, and its untested assumption now has a direct test: an EIFN arm restricted to the design powders (MAP model) does as well per evaluation as the unrestricted one and ends lower at equal spend, with intervals that reach 0.<!--UPD_REUSE--> |
 | 10, what the benchmark measures | the next section | Survives. |
 | 11, "on Manu pKGFN ends 12x behind EIFN" | finding 8 | **True at the end of the budget only.** pKGFN is 8 to 37 times ahead up to half of it, level at two thirds, and ahead throughout on the 20-input Manu. It is a mixed result the text does not report, not a counterexample. |
 | 12, EIFN's acquisition search stops short | finding 9 | **Narrowed.** It holds at the three states of item C's arms. On the arm pKGFN is compared with, the same test finds a steady search at every state checked, and that arm ends no lower than item C's (a) runs, so "the EIFN baseline is held back by its search" is withdrawn. More restarts under the same iteration limit do not help. |
@@ -122,7 +132,12 @@ range): an error of 0.01 on the wrong side costs as much as the whole of that pa
 error on the safe side a sixth of it. Issue 464's comparison is, in effect, a comparison of how
 two methods locate one noisy boundary, and of where they choose to stand next to it.
 
-## Findings, in order of how much each could change a conclusion
+## Findings
+
+The numbers are the first draft's and are kept because the tests and outputs cite them. In order
+of how much each could change a conclusion, after the second session's checks: 1, 7, 2, 4, 3, 5,
+6, 8, 10, 11, 9, 12, 13. Finding 7 moved up (its untested assumption now has a direct test) and
+finding 9 moved down (it does not reach the arm pKGFN is compared with).
 
 ### 1. The LPBF problem cannot test staged screening: composition and powder are worth almost nothing on it (confirmed)
 
@@ -470,7 +485,7 @@ run, as a factor between geometric means with the paired d
 | LPBF network, EIFN, best evaluated point (48) | 4.9x, +0.69 [+0.57, +0.82] | **2.5x**, +0.40 [+0.27, +0.53] | 2.0x lower, -0.29 [-0.39, -0.20] |
 | LPBF network, EIFN, the model's recommendation (48) | 3.8x, +0.58 [+0.39, +0.77] | 2.7x, +0.44 [+0.25, +0.62] | 1.4x lower, -0.14 [-0.30, +0.01] |
 | 20-input Manu, EIFN (24) | 8.0x, +0.90 [+0.25, +1.56] | 4.2x, +0.62 [+0.01, +1.25], p = 0.07 | 1.9x lower, -0.28 [-0.76, +0.20], p = 0.27 |
-| 20-input Manu, pKGFN, at cost 2240 (19 of 24 so far<!--UPD-->) | 15.8x, +1.20 [+0.82, +1.59] | **1.0x**, -0.00 [-0.11, +0.09]<!--UPD--> | 11x lower, -1.05 [-1.51, -0.61]<!--UPD--> |
+| 20-input Manu, pKGFN, at cost 2240 (24) | 15.8x, +1.20 [+0.82, +1.59] | **1.2x**, +0.07 [-0.05, +0.20], p = 0.25 | 13x lower, -1.12 [-1.53, -0.73] |
 
 The end-of-run factors hide three things.
 
@@ -480,8 +495,10 @@ The end-of-run factors hide three things.
   the rerun on 40 of 48 seeds, and the median model (d), a point estimate taken from the same
   NUTS draws, on 33 of 48 (1.6x, +0.20 [+0.09, +0.31]).
 - **20-input Manu, pKGFN.** At the end of the budget the rerun is level with SAAS because both
-  sit on Manu's plateau (finding 8; regret 4.4e-4 for both), which the published MAP arm had not
-  reached (5.6e-3). Before that SAAS is far ahead of the rerun as well: 37x at cost 840, 9x at 1120, 1.5x at 1400, level from 1680<!--UPD-->. So the
+  sit on Manu's plateau (finding 8; regret 4.2e-4 against 3.5e-4), which the published MAP arm
+  had not reached (5.6e-3). Before that SAAS is far ahead of the rerun as well: 23x at cost 840
+  (+1.37 [+0.98, +1.77]), 9x at 1120, 1.7x at 1400, and 1.2x to 1.3x with intervals that reach 0
+  from 1680 on. So the
   "16 times" is the old prior, and what a MAP fit with current priors loses to SAAS here is
   time: it is on the plateau after 12 to 16 evaluations' worth of spend, SAAS after 8.
 - **20-input Manu, EIFN.** The "8 times" is an end point and a count of runs. Along the
@@ -525,7 +542,8 @@ and neither was BoTorch's default RBF kernel.
 **Claims touched, and by how much.** Recommendation 3's direction stands on the LPBF network: a
 fully Bayesian SAAS fit ends 2.5 times lower than a MAP GP with current priors, and 1.6 times
 lower even as a point estimate. Its three numbers do not. "4.9 times" is 2.5; "16 times (pKGFN)"
-is none at the end of the budget and a large lead before it (37x at cost 840<!--UPD-->);
+is 1.2 with an interval that includes 1 at the end of the budget, and a large lead before it
+(23x at cost 840);
 "8 times (EIFN)" is 4.2 with an interval that touches 1 and is not shown to depend on the prior.
 "A MAP GP with the usual priors" and the narration's "a standard fit without the SAAS prior"
 describe priors that BoTorch replaced in 0.12; the pinned version is 0.17.2. The sentence that the regret
@@ -1017,8 +1035,8 @@ initial fit, and first chosen points that differ by 5e-8. The hash turns that in
 noise, and the runs differ from step 2 on (LPBF MAP arm, seed 0;
 `test_audit.py::test_noise_is_a_hash_of_the_input_bytes`). The 20-input Manu EIFN MAP arm, which
 has no noise, also differs from ORC from step 1 on (final regret 2.7e-5 against 3.2e-5 for seed
-0), while its pKGFN MAP arm reproduced ORC's committed run to nine digits on all PENDING seeds
-rerun here. On ORC itself every rerun and resume repeats exactly (72 of 72 cross-session reruns;
+0), while its pKGFN MAP arm reproduced ORC's committed run step for step, to nine digits, on
+the seeds rerun here (finding 4 has the count).<!--UPD_CAL--> On ORC itself every rerun and resume repeats exactly (72 of 72 cross-session reruns;
 7,665 of 7,665 replayed steps).
 
 **Claims touched, and by how much.** None of the published numbers. It limits what "reproduces"
@@ -1202,8 +1220,9 @@ the search can settle.
   point, `pkgfn_lpbf.py:585-587`; EIFN's does not, `orc/lpbf.py:156`) gives pKGFN no advantage on
   the 48 initial fits: chaining four refinements changes log10 regret by -0.002 on average, and a
   2000-iteration refinement equals the 50-iteration one
-  ([`audit/check_refine_chain.py`](audit/check_refine_chain.py)). C's rule, which has no
-  refinement, gives the same lead at 16 and 24.
+  ([`audit/check_refine_chain.py`](audit/check_refine_chain.py)). Later in a run it moves
+  single states by up to 0.2 in log10, in either direction (smaller points). C's rule, which
+  has no refinement, gives the same lead at 16 and 24.
 - **The EI estimator and the sample flow** (independent review, checks rerun here).
   `NetworkQLogEI` equals BoTorch's `qLogExpectedImprovement` to 4e-16 on a one-node network at
   q = 1, q = 3 and with pending points, with BoTorch's smoothing constants
