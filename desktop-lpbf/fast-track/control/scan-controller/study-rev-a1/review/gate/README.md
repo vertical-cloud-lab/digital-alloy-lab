@@ -463,14 +463,20 @@ Findings 3 and 4. Short pulses, long pauses, power-up and loss of supply are all
 | Leaky or damaged inputs | Below | `leaks.py` |
 
 The timers fail long, which is the unsafe way, and both channels share them. A leak to ground at the timing node
-(flux, moisture, a damaged pin; pins 6 and 7 of each 74LVC1G123 are 0.15 mm apart) stops the timer from ending:
+(flux, moisture, a damaged pin; pins 6 and 7 of each 74LVC1G123 are 0.15 mm apart) makes the timer run long, and
+below a limit it never ends:
 
-| Timer | Stops ending at | Its resistor |
-|---|---|---|
-| Host heartbeat (U51) | 1 MΩ or less | R60, 249 kΩ |
-| T_max (U52, node on jumper JP2) | 220 kΩ or less | R61, 100 kΩ |
-| Firmware watchdog (U12) | 100 kΩ or less | R38, 49.9 kΩ |
-| Frame watchdog (U10) | 47-100 kΩ or less | R10, 30.1 kΩ |
+| Timer | Its resistor | Simulated: runs long from | Simulated: outlasts the test window from | By hand: never ends at or below |
+|---|---|---|---|---|
+| Host heartbeat (U51) | R60, 249 kΩ | 1 MΩ | 470 kΩ | 430 kΩ |
+| T_max (U52, node on jumper JP2) | R61, 100 kΩ | 220 kΩ | 220 kΩ | 170 kΩ |
+| Firmware watchdog (U12) | R38, 49.9 kΩ | 220 kΩ | 100 kΩ | 86 kΩ |
+| Frame watchdog (U10) | R10, 30.1 kΩ | 100 kΩ | 47 kΩ | 57 kΩ |
+
+By hand: the node can charge only to R_leak / (R + R_leak) of the supply, and the model's timer ends at 0.63 of it.
+So a timer never ends with a leak of 1.7 times its resistor or less, runs about twice as long at 2 times, and 25 %
+long at 4 times. The leaks tried in the simulation (1 MΩ, 470 kΩ, 220 kΩ, 100 kΩ, 47 kΩ) agree with that at every
+node.
 
 This is true of rev A too. What I would do: have the start-of-day test measure T_max and the host timeout through the
 read-backs that already exist (PERMIT and P2_OK), and keep JP2's node away from fingers.
