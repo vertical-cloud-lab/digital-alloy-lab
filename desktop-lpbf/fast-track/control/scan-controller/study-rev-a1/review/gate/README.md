@@ -20,7 +20,7 @@ layout yet.
   value changes on the same footprints.
 - **The fault simulation itself can hide a hazard (finding 7).** Its latch and timer models can lose their state for
   a numerical reason, which makes a fault look fail-safe. In the ordered board's own fault table, 10 of the 292
-  simulated faults lost state this way and two verdicts are too kind: U53 pins 1-2 bridged defeats T_max, and U11
+  distinct simulations lost state this way and two verdicts are too kind: U53 pins 1-2 bridged defeats T_max, and U11
   pins 1-2 bridged defeats a watchdog. Round 3's table has the same two. Two bring-up checks catch both bridges.
 
 ## What applies to the board being reordered
@@ -38,6 +38,11 @@ new layout.
 | The fault table | Regenerate `sim/spice/out/faults.json` with the state check: two of its verdicts are too kind | 7 |
 
 I found nothing else in the gate circuit that argues against ordering round 2. Its layout was not reviewed here.
+
+**Round 4** ([`round4/design.py`](../../round4/design.py), read at commit `805271fa`) already has the first two rows:
+Q2 is a BSS138LT1G and R8, R9 are 4.7 kΩ. It also changes U20 and U21 to Lite-On's 6N137S-TA1-L. I checked those
+parts against the gate circuit ("Round 4's parts" under finding 6): the pins and levels fit, and no supply case
+turns the gate on. The bench ramp is still needed.
 
 ## How to read "how I know"
 
@@ -75,7 +80,9 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   see about 1.0 V and read "O2 OK" for as long as O2 is lost. Nothing shows the fault beforehand.
 - **How I know:** simulated ([`r51.py`](r51.py), [`out/r51.json`](out/r51.json)). With the pad pulling down or driven
   low, the gate stays on for the whole O2 loss on both channels. By hand: 0.76 V on IN1 and 0.99 V at the gate inputs.
-  With the pad pull off, the same fault only delays the trip by a few ms.
+  With the pad pull off, the same fault only delays the trip: by 3-8 µs in the deck. On the board it will be
+  longer, because the optocoupler then turns off into about 0.5 MΩ in place of 10 kΩ, and the deck's optocoupler
+  delay does not grow with its load. I expect milliseconds (suspected, not simulated).
 - **Smallest fix:** a second 10 kΩ pull-up on IN1 and on IN2. Simulated: an open R51 or R52 then has no effect in any
   pad state. The optocouplers still pull 5 kΩ low: 0.66 mA against about 4.5 mA in their LEDs (calculated; EL357N(A)
   transfer ratio 80 % minimum, data sheet).
@@ -157,9 +164,11 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
 - **What goes wrong:** the clamp is open for 2.2-6.8 ms with the DAC already powered. Nothing follows from that while
   the DAC8551 powers up at zero scale: AOUT stays at 0.0 V and the gate at 0.0 V (simulated). It matters only if the
   DAC ever wakes at a non-zero code.
-- **Smallest fix:** return C76 to +5V_L. Simulated: open for 0.0 ms.
-- **After any stop** the 0-10 V output stays live for the hold time, 2.4-7.3 ms as drawn, where rev A clamped at once
-  when ARM dropped. The gate itself goes off at once.
+- **Smallest fix:** return C76 to +5V_L. Simulated: open for 0.0 ms. If the DAC did wake at full scale, AOUT would
+  still reach 2.5-4.1 V while the rails rise, against 9.95 V as drawn.
+- **After any stop** the 0-10 V output stays live for the hold time, 2.4-7.3 ms as drawn (down to 1.0 ms after a
+  10 µs pulse, which does not empty C76), where rev A clamped at once when ARM dropped. The gate itself goes off at
+  once.
 - **If the laser side loses its supply with the gate on** ([`stop.py`](stop.py), simulated, logic side still asking):
   the gate stays on until +5V_L has fallen too far for the isolators, 3.3 ms with no hold-up at all and 10.4 ms when
   the supply drains over 20 ms. AOUT follows 2.4-5.8 ms later. Neither overshoots or comes back. Cutting the board's
@@ -189,11 +198,12 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   "go" state, and nothing but Q2 holds IN+ low. U27 starts working at 3.7-4.65 V on +12V_L, when +5V_L is still at
   2-3 V. The same is true of rev A.
 - **What goes wrong:** with typical parts, nothing: no gate in any of the 6,210 runs with a Q2 threshold of 2.0 V or
-  less. With Q2 at 2.5 V (above U27's input threshold, 2.2 V typical) and U27's two input thresholds 40-100 mV apart:
-  - during power-up the gate comes on with no request at about 4 V (4.3 V at most), for 3.5 µs up to as long as the
-    rail stalls near 4 V;
+  less. With Q2 at 2.5 V (above U27's input threshold, 2.2 V typical) and U27's IN- threshold above its IN+
+  threshold (by 40 mV or more at power-up, 100 mV or more on a dropout, of the steps tried):
+  - during power-up the gate comes on with no request at about 4 V (4.3 V at most), for microseconds up to as long
+    as the rail stalls near 4 V (20 ms in the longest run);
   - if +5V_L collapses while +12V_L stays up (the 78L05 shuts down, or the rail is shorted) the gate comes on at the
-    full 12 V for 15 µs to 1.5 ms;
+    full 12 V, for microseconds up to 1.5 ms (table below);
   - R33 at 1 kΩ makes it more frequent than rev A's 10 kΩ: 145 of 4,140 runs against 58 of 4,140.
 - **How I know:** simulated ([`supply.py`](supply.py), [`out/supply.json`](out/supply.json)): 8,280 ramps, dips,
   stalls and +5V_L dropouts over the data sheet ranges, mechanism checked by hand. U27 here is a threshold model built
@@ -208,8 +218,8 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   | IN- threshold above IN+ by | R33 1 kΩ (round 3) | R33 10 kΩ (rev A) |
   |---|---|---|
   | 50 mV | no gate | no gate |
-  | 100 mV | gate on for 14-20 µs once Q2's threshold is above IN+'s | 1.5 µs, and only at the lowest IN+ threshold tried (2.0 V) |
-  | 200 mV | 48-66 µs | 36-47 µs once Q2's threshold is 0.1 V above IN+'s |
+  | 100 mV | gate on for 14-20 µs once Q2's threshold is above IN+'s | about 1.5 µs, and only at the lowest IN+ threshold tried (2.0 V) |
+  | 200 mV | 48-66 µs | 36-47 µs once Q2's threshold is 0.1 V above IN+'s; none at the highest IN+ threshold tried (2.4 V) |
 
   U27's own input pulls tilt it the safe way (230 kΩ down on IN+, 200 kΩ up to +12V_L on IN-, data sheet). By hand:
   about 60 mV with R33 at 1 kΩ and 110 mV at 10 kΩ when +5V_L drops out, and about 20 mV and 100 mV at power-up,
@@ -224,10 +234,24 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   at 13 mA; here it sinks 5 mA), against a minimum threshold of 0.8 V at 1 mA. The current that is left in Q2 that
   far below threshold is tens of µA, which drops under 0.3 V across R33 even at rev A's 10 kΩ, so ARM_L still reaches
   a valid high.
+- **Round 4's parts** (`round4/design.py` keeps rev A's gate circuit, with R33 at 10 kΩ):
+  - Q2, BSS138LT1G: threshold 0.85-1.5 V at 1 mA, pins 1 gate, 2 source, 3 drain (onsemi data sheet), which is what
+    the footprint's nets need. Simulated at both threshold limits over the same ramps, dips and stalls: no gate in
+    any of 1,800 runs ([`opto_window.py`](opto_window.py), [`out/opto_window.json`](out/opto_window.json)). The
+    0.85 V minimum stays above the 0.6 V that U21 guarantees when low. The part number is a placeholder there. If
+    another maker's BSS138 is picked, check its minimum threshold: at or below 0.6 V, Q2 may never switch fully off.
+    That is the safe direction, but the gate would not come on.
+  - U20 and U21, Lite-On 6N137S-TA1-L (data sheet read): specified at 2.7-3.6 V and at 4.5-5.5 V, low output 0.6 V
+    maximum at 13 mA, threshold current 5 mA maximum, pull-up 330 Ω to 4 kΩ (the board's 1 kΩ is inside). The pins
+    and the logic are the same.
 - **One thing the data sheets cannot answer:** what a 6N137 output does with its LED dark and its supply below 4.5 V.
-  If both outputs conduct there, the gate comes on at every power-up (simulated as a what-if: 1,080 of 1,200 runs).
+  If both outputs conduct there, the gate comes on at every power-up (simulated as a what-if, with both conducting
+  below 4 V: 1,080 of 1,200 runs).
   A bench check on the ordered board settles this and finding 6 together: ramp the 5 V input slowly, both ways, with
-  a scope on GATE_OUT.
+  a scope on GATE_OUT. Round 4's Lite-On part moves the question down to 2.7 V and does not remove it. The same
+  what-if on round 4's circuit: with both outputs conducting below 4 V the gate comes on in 1,590 of 1,800 runs
+  (5.8 V at most); below 2.7 V, in 960 of 1,800 (4.65 V at most, for as long as the rail stalls there, and on the
+  way down as well as up). A what-if, not a prediction: with outputs that stay off, 0 of 1,800.
 
 ### 7. The fault simulation can lose a latch's state
 
@@ -253,8 +277,9 @@ board's fault table as well as to round 3's.
   | With a state change that nothing at the part's pins explains | 10 | 12 |
   | Verdict changed once the state was kept | 3 | 2 |
 
-  Both no-fault decks pass. U27 pins 4-5 bridged is left out: it oscillates at tens of MHz and does not finish, in
-  the study's run and in mine (question 3 covers it).
+  Both no-fault decks pass. U27 pins 4-5 bridged is left out of both counts: it oscillates at tens of MHz and does
+  not finish, in the study's run and in mine (question 3 covers it). Round 3's file lists it as its one error, so
+  it holds 370 decks.
 
   | Fault | In the fault tables | With the state kept |
   |---|---|---|
@@ -349,7 +374,7 @@ Single faults that are dangerous alone: 26 in round 3, 42 in rev A (model). By w
 | O2, valve or host ignored | IN1 or IN2 stuck low (U41 or U42 shorted, the two bridged, or a leak of 4.7 kΩ or less); P2_OK stuck high | The optocouplers and R51, R52; U51 |
 | T_max lost | DWELL_WIN stuck high; the timer never ending; U53 pins 1-2 bridged (finding 7) | U52, and JP2 on its timing node; U53 |
 | Frames or heartbeat ignored | SYNC_OK, HB_OK or ARM stuck high; U11's inputs; U11 pins 1-2 bridged (finding 7) | U10, U11, U12 |
-| RESET not needed | Nine faults around U53 and U54 | U53 makes BTN, NDWELL and NFAULT for both channels |
+| RESET not needed | Nine faults around U53 and U54, and a RESET edge that arrives on its own (below) | U53 makes BTN, NDWELL and NFAULT for both channels |
 
 - **The Pico, pins 10-11 bridged (XY_STATUS onto GATE_REQ).** Simulated in `pairs.py`. Round 3's run holds the status
   line high, where the bridge looks harmless. With it toggling, as with a head connected, the Pico pad has to hold
@@ -477,8 +502,9 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 - An unbridged U27 gives the right output for all four channel combinations.
 - Power-up with no request and typical parts: gate 0.0 V. Supply ramps down and dips: gate never on.
 - Gate delay after pauses of 5 ms or less: 0.1 µs.
-- GATE_DRV stuck high (U13 pins 4-5) is now caught by the T_max fault path and fails safe (SPICE), where in rev A it
-  turned the gate on.
+- GATE_DRV stuck high (U13 pins 4-5) is caught by the T_max fault path and fails safe in SPICE, in round 3 and in
+  the ordered board's table alike. The logic model rates it dangerous in rev A and not in round 3; the model has
+  no durations, so I take SPICE's verdict for a bridge that is there from power-up.
 - A request held high by a leak is caught by T_max the same way (`leaks.py`).
 - Loss of the laser-side supply with the gate on: clean turn-off.
 - The fixes themselves: round 3's deck on the fixed part list shows no hazard and no new one. That deck leaves out
@@ -502,6 +528,8 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 - The 3.3 V side under brownout is reasoned, not simulated: the deck's logic models have fixed thresholds.
 - The PNP stage and the 22 kΩ / 220 kΩ values are not simulated in the gate deck.
 - Stock for the BSS138 or any other part was not checked.
+- Round 4's board was not reviewed. I read the gate-side part changes in its `design.py` (Q2, R8, R9, U20, U21) and
+  nothing else of it.
 
 ## Data sheet numbers I re-read myself
 
@@ -514,6 +542,8 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | 6N137 (Everlight) | maximum V_O, V_CC, I_O; V_OL; sink current; common-mode rows | 7 V, 7 V, 50 mA; 0.6 V at 13 mA; 48-50 mA typical at 25 °C (Fig. 3); 6N137 row blank |
 | UCC27517 (TI) | start threshold; input thresholds; IN- pulled to VDD | 3.70 / 4.20 / 4.65 V; 2.2 V typical, 2.4 V maximum high, 1.0 V minimum, 1.2 V typical low; yes |
 | BSS138 (onsemi) | threshold; pins | 0.8 / 1.3 / 1.5 V at 1 mA; 1 gate, 2 source, 3 drain |
+| BSS138LT1G (onsemi, BSS138LT1/D rev. 15) | threshold; pins | 0.85 V minimum, 1.5 V maximum at 1 mA; 1 gate, 2 source, 3 drain |
+| 6N137S-TA1-L (Lite-On, DS70-2008-0035 rev. D) | supply; low output; threshold current; pull-up | 2.7-3.6 V and 4.5-5.5 V; 0.6 V maximum at 13 mA; 5 mA maximum; 330 Ω to 4 kΩ |
 
 ## Files
 
@@ -531,6 +561,7 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | [`u27_bridge.py`](u27_bridge.py) | U27 pins 4-5 bridged | [`out/u27_bridge.json`](out/u27_bridge.json) |
 | [`fixes_a1.py`](fixes_a1.py), [`check_fixes.py`](check_fixes.py) | The fixes as part-list edits, and round 3's deck run on them (7 min) | [`out/check_fixes.json`](out/check_fixes.json) |
 | [`q2_margin.py`](q2_margin.py) | Finding 6's exact condition: Q2's threshold against U27's input thresholds (3 min) | [`out/q2_margin.json`](out/q2_margin.json) |
+| [`opto_window.py`](opto_window.py) | Round 4's Q2 and isolators over the same supply cases, and the what-if on the isolators' outputs below their specified supply (4 min) | [`out/opto_window.json`](out/opto_window.json) |
 | [`numerics.py`](numerics.py) | The fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins. `python3 numerics.py` for round 3 (60 min), `python3 numerics.py rev-a` for the ordered board (50 min) | [`out/numerics.json`](out/numerics.json), [`out/numerics_rev_a.json`](out/numerics_rev_a.json) |
 | [`fine_steps.py`](fine_steps.py) | The two changed verdicts again, with only the largest time step changed (12 min) | [`out/fine_steps.json`](out/fine_steps.json) |
 | [`spice.py`](spice.py), [`scratch.py`](scratch.py) | ngspice helper; builds the scratch copy that round 3's scripts need | |
