@@ -320,7 +320,7 @@ test is still to run (§5.3).
 | Piece | What it does | Checked by |
 |---|---|---|
 | [`PROTOCOL.md`](PROTOCOL.md) (v2) | The link: packets, two lists of up to 16,384 records, the checks at LIST_END (refuse, never clamp), the limits block in flash, STATUS and REPORT | The two implementations below, held to each other |
-| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (88 tests) |
+| [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (90 tests) |
 | [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.8 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
 | [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (214 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
@@ -549,8 +549,9 @@ fixed, and five points that should be. One was a fault in the second pass's own 
 **The fourth pass**, by two more new reviewers on the third pass's fixes only (the changes after `c029c66c`), was
 not clean either: nothing that must be fixed, four points that should be and three smaller ones, all in those last
 fixes. Its differential fuzz of the correction-table and limits packets (about 52,000 short sequences on the C core
-and the Python model) found no difference between the two. These are fixed, each with a test that fails on the code
-before; the fixes themselves have had no fresh review:
+and the Python model) found no difference between the two. These are fixed. Each fix has a test that fails on the
+code before, except the two tests of the owed STOP: they hold calls that were already there, and each fails with
+its call removed:
 
 | Found | What happens now |
 |---|---|
@@ -560,12 +561,26 @@ before; the fixes themselves have had no fresh review:
 | The third pass's tests passed with either of the two calls that send the owed STOP removed, since the other sent it | A test for each: STOP goes out again before the cut layer's report is read, and when no layer is open |
 | Smaller: `open()` cleared an old fault and could then fail (its table, its park move) before `connect()` logged that fault; `PROTOCOL.md` said the UNDERRUN case sets in "in tens of frames or in hundreds", which the core does not bear out, and gave one case a repeat count no list can hold | Logged all the same, and a failed `open()` leaves no record from the one before; the paragraph now gives the cases as measured |
 
-**Known, and not changed** (from the second, third and fourth passes; read or measured in simulation, none tried on hardware):
-- A list that averages well over 24 records a frame for long enough passes LIST_END and is ended by the executor
-  with fault UNDERRUN, gate off (the third pass's case: 60 NOPs and a one-frame WAIT, 250 times, cut at frame 465 of
-  550 on the core built for the host; with 40 NOPs to each WAIT it runs to its end). Rule 17 bounds only such
+**The fifth pass**, by two more new reviewers on the fourth pass's fixes only (`7a28119c`), was not clean either:
+again nothing that must be fixed. It found a fault in the fourth pass's own fix: `write_limits()` dropped the
+driver's table as soon as the block was written, so a write whose read back then got no reply left the driver with
+no table, and the next `open()` would have loaded none. The driver now drops its table only when the controller
+refuses it for the new block, with a test that fails on the code before. It also found that `PROTOCOL.md` still
+tied the UNDERRUN case to a list's average, where a stretch after the first 256 frames decides it (the paragraph
+now says so, with the cases as measured), and that the sentence about the fourth pass's tests was too broad
+(corrected above). Its two smaller points are in the list below, not fixed. **These last changes have had no fresh
+review.**
+
+**Known, and not changed** (from the second to the fifth pass; read or measured in simulation, none tried on hardware):
+- A list with a long enough stretch of more than 24 records a frame, after its first 256 frames, passes LIST_END
+  and is ended by the executor with fault UNDERRUN, gate off (the third pass's case: after a WAIT 300, 60 NOPs and a
+  one-frame WAIT, 250 times, cut at frame 465 of 550 on the core built for the host). Rule 17 bounds only such
   records in a row. The Python model has no lead to use up and runs these lists to their end, so the two differ
   here. No program the planner makes comes near it. It needs a rule of its own.
+- A correction table whose load is refused or cut off part way leaves the controller with no table in force, while
+  the driver keeps its last one until the next load or `open()`. If the reply to a load's last packet is lost, the
+  controller has the table and the driver does not. A controller found armed is not logged as that if `open()`
+  fails between its STOP and its record of what it found. (The fifth pass's smaller points.)
 - The Python model's STATUS gives the list's end position while a list runs, where the C core gives the position
   as it moves. The first move's tick count is cut to 32 bits, which matters only at jump speeds of one or two
   counts. If the laser's port does not open, the scan controller is left as it was found.

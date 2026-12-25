@@ -1501,3 +1501,45 @@ def test_a_table_loaded_switched_off_is_not_switched_on_by_a_limits_write(progra
     assert not card.status()["flags"] & xy2.FL_CORR and card.correction is None
     card.load_correction(tab)
     assert card.status()["flags"] & xy2.FL_CORR and card.correction is tab
+
+
+@pytest.mark.parametrize("dev_type", [xy2core.CoreDevice, xy2.FakeXy2Device])
+def test_a_limits_write_that_fails_after_the_write_keeps_the_drivers_table(program, dev_type):
+    """What the fifth review found in the fix above: it dropped the driver's table as soon as the block was
+    written, so when the read back then got no reply, write_limits() raised with the table gone, and the next
+    open() loaded none: later lists would have run uncorrected with nothing said. The driver drops its table only
+    when the controller refuses it for the new block. After any other failure it keeps it, and open() loads it."""
+    tab = xy2.CorrectionTable(np.full((65, 65), 9, np.int16), np.full((65, 65), -9, np.int16), 1024)
+    inner = dev_type(ticks_per_status=2000)
+
+    class DeafAfterTheWrite:
+        """The link dies once LIMITS_WRITE has been answered."""
+        dead = False
+
+        def write(self, data):
+            if not self.dead:
+                inner.write(data)
+
+        def read(self, n):
+            return b"" if self.dead else inner.read(n)
+
+    link = DeafAfterTheWrite()
+    card, dev, cfg = make(program, dev=link, correction=tab)
+    inner.service = True
+    new = xy2.Limits.unpack(card.read_limits().pack())
+    new.power_max -= 1
+    req = card._req
+
+    def req_then_dead(ptype, *a, **kw):
+        out = req(ptype, *a, **kw)
+        if ptype == xy2.LIMITS_WRITE:
+            link.dead = True
+        return out
+    card._req = req_then_dead
+    with pytest.raises(xy2.NoReply):
+        card.write_limits(new)                                     # written; the read back gets no reply
+    assert card.correction is tab
+    link.dead, card._req = False, req
+    assert card.read_limits().power_max == new.power_max and not card.status()["flags"] & xy2.FL_CORR
+    card.open()                                                    # the next open() loads the table again
+    assert card.status()["flags"] & xy2.FL_CORR and card.correction is tab

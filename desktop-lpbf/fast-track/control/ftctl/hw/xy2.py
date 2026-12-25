@@ -1126,7 +1126,8 @@ class Xy2Scan(ScanCard):
         """Service only (the board's SERVICE jumper fitted, disarmed): replace the limits block. The count of writes
         goes up by one, as the controller requires; returns the block read back. This driver's correction table is
         loaded again afterwards, so that the controller checks it against the new block: refused (Nak LIMIT, rule
-        CORR), the block is written all the same, the controller has no table, and this driver models none."""
+        CORR), the block is written all the same, the controller has no table, and this driver drops its own. If
+        the link fails after the write instead, the driver keeps its table, and the next open() loads it again."""
         cur = self.read_limits()
         new = Limits(**{k: v for k, v in lim.as_dict().items() if k not in ("hash", "writes")}, writes=cur.writes + 1)
         try:
@@ -1137,15 +1138,19 @@ class Xy2Scan(ScanCard):
             if e.code != BAD_ARG or self.read_limits().hash != new.hash:
                 raise
         # From here the block is written, and firmware 2.0.8 has unloaded the correction table with the old block,
-        # whose corr_max it had passed. This driver models none (last_run) until its own is loaded again below
-        table, self.correction = self.correction, None
+        # whose corr_max it had passed
         got = self.read_limits()
         if got.hash != new.hash:
             raise Xy2Error("the limits read back differ from the block written")
         if self._mask_auto and self.status_mask != self.default_status_mask():
             self.configure()                                       # the word moved in the frame: so does the mask
-        if table is not None:
-            self.load_correction(table)
+        if self.correction is not None:
+            try:
+                self.load_correction(self.correction)
+            except Nak as e:
+                if e.code == LIMIT and e.rule == R_CORR:           # the new block forbids this table: dropped, so
+                    self.correction = None                         # that neither side has one. Any other failure
+                raise                                              # keeps it for the next open() to load again
         return got
 
     def arm(self) -> None:
@@ -1179,8 +1184,9 @@ class Xy2Scan(ScanCard):
         for first in range(0, npts, per):
             self._req(CORR_DATA, struct.pack("<I", first) + blob[4 * first:4 * min(first + per, npts)], "CORR_DATA")
         self._req(CORR_END, struct.pack("<IB", zlib.crc32(blob), int(enable)), "CORR_END")
-        self.correction = table if enable else None                # the table in force: open() and write_limits()
-        #                                                            load it again, and last_run is rendered with it
+        self.correction = table if enable else None                # the table open() and write_limits() load
+        #                                                            again, and last_run is rendered with: the last
+        #                                                            one the controller accepted switched on
 
     def upload(self, lst: int, blob: bytes) -> None:
         n = len(blob) // REC.size
