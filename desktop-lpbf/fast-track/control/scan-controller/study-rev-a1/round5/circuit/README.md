@@ -184,6 +184,12 @@ the netlist and the data sheets (*measured on the files*).
 
 The one thing this table found is C2: `IN1`, `IN2` and `IN4` are Pico pins as well as permit inputs.
 
+**The firmware's pin numbers against the board:** [`checks/firmware_pins.py`](checks/firmware_pins.py) →
+[`checks/out/firmware_pins.md`](checks/out/firmware_pins.md) reads PR 556's `main.c` and `xy2_100.pio` at
+`25dec3e0` and compares each `PIN_*` name with the net on that Pico pin: all 17 match (*measured on the files*).
+Two inputs lie inside pin groups that a PIO program writes, GP7 (`XY_STATUS`) and GP14 (`ARM`); the programs set
+neither as an output, so the writes have no effect.
+
 ### Item 3. Startup, brownout and shutdown
 
 *Reasoned* from the netlist and the data sheets, with [`checks/u27_race.py`](checks/u27_race.py) and
@@ -473,6 +479,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
   amplifier, the gate driver, the FETs, the one-shots, gates and flip-flop, and the Pico's pins.
 - **The buck:** 4.99 V, 396 kHz, 0.30 A ripple, on at 12.45 V and off at 11.6 V, minimum on-time, ripple network.
 - **Logic levels** across all four domains: 39 pairs.
+- **PR 556's firmware pin numbers** against the nets on the Pico's pins: 17 names and two PIO pin groups.
 - **The 24 V inputs:** 3.2 to 5.2 mA over 19.2 to 28.8 V, 0.13 W at most in a 0.25 W resistor; reversed, 6 mA.
 - **The XY2-100 link:** clock, setup and hold, levels, edges, cable length, pin-out, fail-safe bias.
 - **The DAC's serial timing** through its isolator, and the 0-10 V output's scale, error budget, floor, headroom
@@ -516,7 +523,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 - **Not cold in three ways,** all stated in the cold list: the issue thread I was started from names some earlier
   conclusions; `design.py` carries comments from earlier rounds; and two greps printed one fragment of `spec.md`
   section 7 and about fifteen lines of the folder's README before part 2 was pushed.
-- **Own checks.** Fourteen scripts in [`checks/`](checks/), all written for this review, with their outputs in
+- **Own checks.** Fifteen scripts in [`checks/`](checks/), all written for this review, with their outputs in
   `checks/out/`. None of the repo's scripts was run. ngspice 45.2 for the three circuit simulations.
 - **Data sheets.** Read from the makers' sites or the copies JLCPCB links for each LCSC number; notes with page
   numbers in [`datasheets/`](datasheets/). No PDF is committed.
@@ -530,7 +537,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 | [`checks/netlist_three_ways.py`](checks/netlist_three_ways.py) | `design.py`, netlist and board file compared pin by pin |
 | [`checks/first_pass.py`](checks/first_pass.py) | first calculations behind the cold list |
 | [`checks/limits_and_timing.py`](checks/limits_and_timing.py), [`checks/passives_at_limits.py`](checks/passives_at_limits.py) | items 1 and 4; every capacitor and resistor against its nets |
-| [`checks/pins.py`](checks/pins.py) | item 2 |
+| [`checks/pins.py`](checks/pins.py), [`checks/firmware_pins.py`](checks/firmware_pins.py) | item 2: every IC pin; PR 556's pin numbers against the board |
 | [`checks/u27_race.py`](checks/u27_race.py), [`checks/laser_side_gaps.py`](checks/laser_side_gaps.py) | item 3: the gate driver's race and the time in the optocouplers' unspecified bands |
 | [`checks/link_and_analog.py`](checks/link_and_analog.py) | item 5 |
 | [`checks/connector_faults.py`](checks/connector_faults.py), [`checks/in2_coil_kick.py`](checks/in2_coil_kick.py), [`checks/j1_reversed.py`](checks/j1_reversed.py), [`checks/f1_hotplug.py`](checks/f1_hotplug.py) | item 6 |
