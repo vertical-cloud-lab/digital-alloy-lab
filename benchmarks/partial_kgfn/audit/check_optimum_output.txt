@@ -1,0 +1,8 @@
+SLSQP: 600 of 600 starts ended feasible, 521 s
+constrained maximum of yield strength: 0.7282117243  (stored f* 0.7282023110, difference +9.413e-06)
+starts ending within 1e-6 of the best: 547; within 1e-3: 600; distinct local maxima (rounded 1e-4): 1
+x at the constrained maximum: [1.0, 0.285, 0.142, 0.0, 0.7664, 0.7145, 1.0, 1.0, 0.0127, 0.3381, 0.6135, 1.0, 1.0]
+penalized maximum (L-BFGS-B, PENALTY=1): 0.7282117241, violation there 0.00e+00  (difference from stored f* +9.413e-06)
+multiplier of the keyholing constraint at the optimum: 0.1333 per unit of depth/width (the L1 penalty is exact when PENALTY = 1 exceeds it)
+recommendation grid (1024 Sobol points, seed 4242): 21 feasible; smallest regrets x1e3: [10.57, 15.48, 15.62, 16.47, 20.2, 22.01, 23.36, 23.38]
+grid points with regret below 5e-3: 0, below 1e-2: 0, below 2.4e-2: 11
