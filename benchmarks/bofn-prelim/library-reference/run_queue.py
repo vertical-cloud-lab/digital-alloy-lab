@@ -32,7 +32,7 @@ KINDS = {
     "tiered_lib": (LIBREF, 1.5),
     "bofn_reuse_lib": (LIBREF, 2.0),
     "random_stored": (LIBREF, 1.5),
-    "pkgfn_ref": (PKGFN, 2.0),
+    "pkgfn_ref": (PKGFN, 2.5),
 }
 
 

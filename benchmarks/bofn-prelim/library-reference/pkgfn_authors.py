@@ -124,7 +124,11 @@ def available_parent_outputs(model, node_idx):
                 rows.append([cal["s"], B["rho"]])
     else:
         raise KeyError(k)
-    return torch.tensor(rows) if rows else None
+    # No available input (e.g. no untested build yet): return an empty table, not None. The
+    # authors' caller does `.to(torch.double)` before its own None check, so None crashes it; an
+    # empty table takes their own "no valid input" path and returns (None, -inf) for the group.
+    ncol = {NODE["q"]: 1, NODE["rho"]: 3, NODE["U"]: 2}[k]
+    return torch.tensor(rows, dtype=torch.double) if rows else torch.zeros(0, ncol, dtype=torch.double)
 
 
 dko.retrieve_available_evaluations = available_parent_outputs

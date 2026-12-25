@@ -135,6 +135,8 @@ def run(kappa, seed, budget=100_000.0, ckpt_dir=None, log=print):
         log(f"bofn_reuse k{kappa:g} s{seed} it {it:2d} {kind:5s} ${d.spent:7.0f} best {rec.rows[-1]['best_validated']:.4f} logEI {logei:.2f} bound {at_bound(free)}/{free.numel()} {time.time() - t0:.1f}s")
         if ckpt_dir is not None:
             ckpt_dir.mkdir(parents=True, exist_ok=True)
+            for gp in net.gps.values():  # drop GPyTorch's test-time caches (12 MB -> 0.2 MB); rebuilt on the next call
+                gp.prediction_strategy = None
             torch.save({"d": d, "net": net, "it": it, "rows": rec.rows, "fit_log": dict(network.FIT_LOG), "rng": torch.get_rng_state()}, str(state) + ".tmp")
             (ckpt_dir / "state.pt.tmp").rename(state)
             if it % 5 == 0:
