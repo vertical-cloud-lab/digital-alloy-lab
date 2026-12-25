@@ -1743,3 +1743,38 @@ def test_a_refusal_after_startup_does_not_say_nothing_was_purged(xyrig):
     with pytest.raises(scanctl.Fault) as e:
         scanctl.check_program(r.sup, [0])
     assert "no valid limits block" in e.value.message and "Nothing was purged" not in e.value.message
+
+
+@BOTH
+def test_arm_reads_the_head_again_after_emon(xyrig, kind):
+    """arm() reads the scan head once more after EMON is acknowledged, before it calls the machine armed (the second
+    pass found that this line could be removed with every test passing). The head's status goes bad as emission is
+    enabled: arming ends there, on the head, and no list is loaded."""
+    r = xyrig(kind)
+    r.supervisor()
+    emission, load, loads = r.m.laser.emission, r.scan.load_layer, []
+
+    def emon(on):
+        emission(on)
+        if on:
+            r.dev.set_inputs(head_raw=ALL_ONES)
+            r.step()
+    r.m.laser.emission = emon
+    r.scan.load_layer = lambda *a, **kw: (loads.append(1), load(*a, **kw))[1]
+    r.summary = r.sup.run([0])
+    f = r.fault()
+    assert f["code"] == "SCANNER_FAULT" and f["message"].startswith("scan head status"), f
+    assert not loads and not r.events("armed", "EMON") and not r.w.emission
+
+
+@BOTH
+def test_the_supervisors_own_check_names_a_list_the_controller_stopped(xyrig, kind):
+    """While a list runs, the supervisor's 0.2 s check reads the controller's fault word and ends the build on it by
+    the controller's name for it (the second pass found no test for that branch: the end of the wait catches the
+    same fault a moment later, under the same code). At 200 ms into the list this check is the one that sees it."""
+    r = xyrig(kind)
+    r.in_layer(1, 0.2, lambda rig: rig.open_relay(5.0))
+    r.run([0, 1])
+    f = r.fault()
+    assert f["code"] == "O2_HIGH"
+    assert f["message"].startswith("the scan controller stopped the list: fault PERMIT (the O2 analyzer's relay opened)")
