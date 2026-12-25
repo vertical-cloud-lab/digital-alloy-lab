@@ -1,0 +1,298 @@
+"""pKGFN from the authors' code, adapted to the alloy network (issue 655).
+
+The acquisition (`PartialKnowledgeGradientFN`), its optimizer
+(`optimize_discrete_acqf_for_function_network`), the GP network model, the node GP
+initializer, the inner-max candidate set (10 Thompson-sample maximizers, 10 local points,
+the posterior-mean maximizer) and the node choice (`get_suggested_node_and_input`, algo
+"pKGFN", impose_assump=True) are imported unchanged from
+frazier-lab/partial_kgfn (MIT license) at commit 501924b, the code of Buathong et al.,
+ICML 2024. Run it in the authors' pinned environment (Python 3.9, BoTorch 0.8.4,
+GPyTorch 1.10); see README.md.
+
+What this file adds, and why the authors' code can't do it as is (every change is also
+listed in README.md and in `upstream.patch`):
+
+1. The problem: the alloy network's DAG, node groups, inputs and costs, as one
+   `SyntheticTestFunction` like the authors' own test problems.
+2. The starting data, the budget and the scoring of the stored runs (`policies.initial_data`,
+   $100k of new spend, best tested alloy). The authors' `run_one_trial` starts from Sobol
+   designs and keeps no physical inventory.
+3. The objective subtracts the known critical-mineral burden, which depends on the
+   composition, so it needs X. The authors' acquisition and Thompson sampler call the
+   objective without X; `upstream.patch` passes X in those two places.
+4. Which parent outputs may be combined. With impose_assump=True the authors combine every
+   observed output of every parent group (a cartesian product). Here parent outputs come
+   bundled in physical items: a composition's CALPHAD result, a powder lot (f, g, q), an
+   untested build (s, rho). `available_parent_outputs` replaces
+   `retrieve_available_evaluations` with that inventory, and the CALPHAD group feeds the
+   atomizer node, which the authors' subset test (`set(group).issubset(parents)`) skips.
+5. Mapping the chosen node input back to the item (composition, lot or build) and running
+   it through `bofn_alloy.Lab`, which enforces the physical rules and the costs.
+
+    /tmp/pkgfn-venv/bin/python pkgfn_authors.py --kappa 1 --seed 0
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import warnings
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PRELIM = HERE.parent
+UPSTREAM = Path(os.environ.get("PKGFN_SRC", "/tmp/upstream/partial_kgfn"))
+sys.path.insert(0, str(PRELIM))
+sys.path.insert(0, str(UPSTREAM))
+
+import torch  # noqa: E402
+
+torch.set_default_dtype(torch.double)
+
+from botorch.acquisition.objective import GenericMCObjective  # noqa: E402
+from botorch.test_functions import SyntheticTestFunction  # noqa: E402
+
+_cwd = os.getcwd()
+os.chdir(UPSTREAM)  # the authors' modules read a data file relative to their repo root at import
+import partial_kgfn.optim.discrete_kgfn_optim as dko  # noqa: E402
+import partial_kgfn.run_one_trial as rot  # noqa: E402
+from partial_kgfn.models.dag import DAG  # noqa: E402
+from partial_kgfn.models.decoupled_gp_network import (  # noqa: E402
+    GaussianProcessNetwork,
+    fit_gp_network,
+    initialize_GP,
+)
+
+os.chdir(_cwd)
+
+import bofn_alloy  # noqa: E402
+import policies  # noqa: E402
+from bofn_alloy import COMP, COSTS, LAMBDA, ORDER, AlloyTruth, burden, design_of_build  # noqa: E402
+
+# node indices in the authors' layout: s, f, g, q, rho, U
+NODE = {n: i for i, n in enumerate(ORDER)}
+assert ORDER == ["s", "f", "g", "q", "rho", "U"]
+GROUP_NAME = {(0, 1, 2): "C", (3,): "A", (4,): "L", (5,): "T"}
+
+
+class AlloyNetworkProblem(SyntheticTestFunction):
+    """The alloy network in the authors' problem format (compare their PharmaFunctionNetwork)."""
+
+    impose_assumption = True
+    dim = 7
+    n_nodes = 6
+    _bounds = [(0.0, 1.0) for _ in range(7)]
+    parent_nodes = [[], [], [], [2], [1, 2, 3], [0, 4]]
+    dag = DAG(parent_nodes=parent_nodes)
+    active_input_indices = [[0, 1, 2, 3], [0, 1, 2, 3], [0, 1, 2, 3], [4], [5, 6], []]
+    node_groups = [[0, 1, 2], [3], [4], [5]]
+    node_dims = [4, 4, 4, 2, 5, 2]
+
+    def __init__(self, **kwargs) -> None:
+        # group cost = sum over the group's nodes, so CALPHAD's $10 sits on its first node
+        self.node_costs = [COSTS["C"], 0.0, 0.0, COSTS["A"], COSTS["L"], COSTS["T"]]
+        self.parent_bounds = None
+        super().__init__(**kwargs)
+
+    def evaluate_true(self, X):  # evaluations go through bofn_alloy.Lab
+        return None
+
+
+OBJECTIVE = GenericMCObjective(lambda Y, X: Y[..., NODE["U"]] - LAMBDA * burden(X))
+
+
+def available_parent_outputs(model, node_idx):
+    """Replacement for the authors' `retrieve_available_evaluations` (change 4)."""
+    d = model.inventory
+    k = int(node_idx)
+    if k == NODE["q"]:  # atomize: any composition that has a CALPHAD result
+        rows = [[v["g"]] for v in d.calphad.values()]
+    elif k == NODE["rho"]:  # print: an existing powder lot
+        rows = []
+        for L in d.lots:
+            cal = d.calphad[_key(L["c"])]
+            rows.append([cal["f"], cal["g"], L["q"]])
+    elif k == NODE["U"]:  # tensile: an untested build
+        rows = []
+        for B in d.builds:
+            if not B["tested"]:
+                cal = d.calphad[_key(d.lots[B["lot"]]["c"])]
+                rows.append([cal["s"], B["rho"]])
+    else:
+        raise KeyError(k)
+    return torch.tensor(rows) if rows else None
+
+
+dko.retrieve_available_evaluations = available_parent_outputs
+
+
+def _key(c):
+    return tuple(round(float(v), 6) for v in c)
+
+
+def node_data(d):
+    X, Y = [], []
+    for n in ORDER:
+        x, y = d.tensors(n)
+        X.append(x)
+        Y.append(y.unsqueeze(-1))
+    return X, Y
+
+
+def act(lab, d, group, z):
+    """Run the chosen node input through the lab (change 5); returns a short label."""
+    z = z.detach().reshape(-1)
+    if group == "C":
+        lab.calphad(z.clone())
+        return {"comp": [round(float(v), 5) for v in z]}
+    if group == "A":
+        a, g = float(z[0]), float(z[1])
+        comps = list(d.calphad.items())
+        i = min(range(len(comps)), key=lambda j: abs(comps[j][1]["g"] - g))  # first exact match
+        c = torch.tensor(comps[i][0])
+        lab.atomize(c, a)
+        return {"comp": [round(float(v), 5) for v in c], "a": round(a, 5), "g_gap": abs(comps[i][1]["g"] - g)}
+    if group == "L":
+        P, v, f, g, q = (float(t) for t in z)
+        best, gap = None, 1e9
+        for i, L in enumerate(d.lots):
+            cal = d.calphad[_key(L["c"])]
+            e = abs(cal["f"] - f) + abs(cal["g"] - g) + abs(L["q"] - q)
+            if e < gap:
+                best, gap = i, e
+        lab.print_(best, [P, v])
+        return {"lot": best, "pv": [round(P, 5), round(v, 5)], "gap": gap}
+    s, rho = float(z[0]), float(z[1])
+    best, gap = None, 1e9
+    for j, B in enumerate(d.builds):
+        if B["tested"]:
+            continue
+        cal = d.calphad[_key(d.lots[B["lot"]]["c"])]
+        e = abs(cal["s"] - s) + abs(B["rho"] - rho)
+        if e < gap:
+            best, gap = j, e
+    lab.tensile(best)
+    return {"build": best, "gap": gap}
+
+
+def score(truth, d, model):
+    best = max(v for _, v in d.full)
+    Xb = torch.stack([design_of_build(d, j) for j in range(len(d.builds))])
+    from botorch.sampling.normal import SobolQMCNormalSampler
+
+    with torch.no_grad():  # network posterior mean of the objective at every printed design
+        Xq = Xb.unsqueeze(-2)
+        smp = SobolQMCNormalSampler(torch.Size([512]), seed=0)(model.posterior(Xq))
+        nub = OBJECTIVE(smp, X=Xq).mean(0).reshape(-1)
+    rec_printed = float(truth.objective(Xb[nub.argmax()]))
+    return best, rec_printed
+
+
+def save_ckpt(path, d, model, rows, it, rng_states):
+    torch.save(
+        {
+            "it": it,
+            "rows": rows,
+            "obs": d.obs,
+            "calphad": d.calphad,
+            "lots": d.lots,
+            "builds": d.builds,
+            "full": d.full,
+            "spent": d.spent,
+            "log": d.log,
+            "node_gp_state": [gp.state_dict() for gp in model.node_GPs],
+            "rng": rng_states,
+        },
+        path,
+    )
+
+
+def run(kappa, seed, budget=100_000.0, out=None, ckpt_dir=None, log=print, max_it=None):
+    truth = AlloyTruth(kappa)
+    problem = AlloyNetworkProblem()
+    torch.manual_seed(seed)
+    d, lab = policies.initial_data(truth, seed)
+    X, Y = node_data(d)
+    model = GaussianProcessNetwork(
+        train_X=X, train_Y=Y, dag=problem.dag, active_input_indices=problem.active_input_indices,
+        node_groups=problem.node_groups, problem=problem, noisy=False,
+    )
+    model.inventory = d
+    fit_gp_network(model)
+    best_design, best_post_mean = rot.optimize_posterior_mean(model=model, problem=problem, objective=OBJECTIVE)
+    bv, rp = score(truth, d, model)
+    rows = [{"spent": d.spent, "best_validated": bv, "rec_printed": rp, "rec": float(truth.objective(best_design.reshape(-1))),
+             "action": "init", "best_post_mean": float(best_post_mean)}]
+    it = 0
+    t_run = time.time()
+    while d.spent + min(COSTS.values()) <= budget and (max_it is None or it < max_it):
+        it += 1
+        t0 = time.time()
+        new_x, new_node, vals, cands = rot.get_suggested_node_and_input(
+            algo="pKGFN", remaining_budget=budget - d.spent, problem=problem, model=model,
+            best_obs_val=bv, best_post_mean=best_post_mean, best_design=best_design,
+            objective=OBJECTIVE, impose_assump=True,
+        )
+        vals = [float(v) for v in vals]
+        if not any(v > -float("inf") for v in vals) or new_x is None or (isinstance(new_x, list) and not new_x):
+            log(f"it {it}: nothing affordable or available; stop")
+            break
+        group = GROUP_NAME[tuple(new_node)]
+        t_acq = time.time() - t0
+        detail = act(lab, d, group, new_x)
+        X, Y = node_data(d)
+        for j in new_node:  # refit the evaluated nodes, as the authors' loop does
+            model.train_X[j], model.train_Y[j] = X[j], Y[j]
+            model.node_GPs[j] = initialize_GP(train_X=X[j], train_Y=Y[j], modified_prior=False, noisy=False)
+            fit_gp_network(model, idx=j)
+        best_design, best_post_mean = rot.optimize_posterior_mean(model=model, problem=problem, objective=OBJECTIVE)
+        bv, rp = score(truth, d, model)
+        rows.append({
+            "spent": d.spent, "best_validated": bv, "rec_printed": rp,
+            "rec": float(truth.objective(best_design.reshape(-1))), "action": group,
+            "acq_per_dollar": dict(zip(["C", "A", "L", "T"], vals)), "node_input": [float(v) for v in new_x.reshape(-1)],
+            "detail": detail, "best_post_mean": float(best_post_mean),
+            "best_design": [round(float(v), 5) for v in best_design.reshape(-1)],
+            "t_acq_s": round(t_acq, 2), "t_step_s": round(time.time() - t0, 2),
+        })
+        log(f"k{kappa:g} s{seed} it {it:3d} {group} ${d.spent:8.0f} best {bv:.4f} acq/$ {['%.2e' % v for v in vals]} {time.time() - t0:.0f}s")
+        if ckpt_dir is not None:
+            ckpt_dir.mkdir(parents=True, exist_ok=True)
+            rng = {"torch": torch.get_rng_state()}
+            save_ckpt(ckpt_dir / "latest.pt", d, model, rows, it, rng)
+            if it % 5 == 0:
+                save_ckpt(ckpt_dir / f"it{it:03d}.pt", d, model, rows, it, rng)
+    counts = {grp: sum(1 for g, _ in d.log if g == grp) for grp in COSTS}
+    return {
+        "kind": "pkgfn_ref", "kappa": kappa, "seed": seed, "budget": budget, "rows": rows, "counts": counts,
+        "settings": {"source": "frazier-lab/partial_kgfn@501924b", "num_fantasies": 8, "inner_samples": 64,
+                     "num_restarts": problem.dim * 10, "raw_samples": problem.dim * 100,
+                     "X_fantasies": "10 TS + 10 local (r=0.2) + posterior-mean maximizer"},
+        "wall_s": time.time() - t_run,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kappa", type=float, default=1.0)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--budget", type=float, default=100_000.0)
+    ap.add_argument("--out", default=str(HERE / "results"))
+    ap.add_argument("--ckpt", default=str(HERE / "ckpt"))
+    a = ap.parse_args()
+    warnings.filterwarnings("ignore")
+    torch.set_num_threads(1)
+    path = Path(a.out) / f"k{a.kappa:g}" / f"pkgfn_ref_s{a.seed}.json"
+    if path.exists():
+        print("exists", path)
+        return
+    res = run(a.kappa, a.seed, a.budget, ckpt_dir=Path(a.ckpt) / f"k{a.kappa:g}" / f"pkgfn_ref_s{a.seed}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(res))
+
+
+if __name__ == "__main__":
+    main()
