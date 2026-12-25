@@ -68,6 +68,7 @@ import argparse
 import gzip
 import json
 import math
+import os
 import resource
 import sys
 import time
@@ -617,8 +618,14 @@ def same_state(seed: int, t: int, opts: dict, fresh: int = 0) -> dict:
     run = load_run(seed)
     args = run_args(run)
     t0 = time.perf_counter()
+    fit_threads = torch.get_num_threads()
     state = rebuild(run, t, args)
     t_rebuild = time.perf_counter() - t0
+    # The NUTS refits need the stored runs' thread count to land on their draws (see the module
+    # docstring); the searches don't (a knowledge gradient's value moves by about 1e-12 with it),
+    # so SEARCH_THREADS can give the searches fewer threads and the runner more processes.
+    if os.environ.get("SEARCH_THREADS"):
+        torch.set_num_threads(int(os.environ["SEARCH_THREADS"]))
     step = full_step(state["models"], state["lin"], state["x_rec"], state["costs"], args, 1000 * seed + t + 1,
                      choose="s16", **opts)
     logged = run["history"][t + 1]
@@ -649,7 +656,8 @@ def same_state(seed: int, t: int, opts: dict, fresh: int = 0) -> dict:
                 choice["s16"]["kg_per_cost"], logged.get("kg_per_cost"), rel_tol=1e-6, abs_tol=1e-15),
             "check": check, "choice": choice, "searches": res, "opts": opts,
             "seconds": {"rebuild": t_rebuild, "fits": state["fit_seconds"], "search": step["seconds"]},
-            "threads": torch.get_num_threads()}
+            "threads": torch.get_num_threads(), "fit_threads": fit_threads,
+            "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}
 
 
 def run_full_search(seed: int, args, opts: dict, max_seconds: float, out_path: Path, every: int = 5) -> dict:
