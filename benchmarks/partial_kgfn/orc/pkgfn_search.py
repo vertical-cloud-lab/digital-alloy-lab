@@ -617,6 +617,12 @@ def same_state(seed: int, t: int, opts: dict, fresh: int = 0) -> dict:
 
     run = load_run(seed)
     args = run_args(run)
+    # KG_CHUNK sets how many candidates are scored at once (the runs' --chunk, 2). A candidate's
+    # value doesn't depend on the others in its chunk, but the peak memory grows with the chunk
+    # and with the nodes' data: late in a run (about 160 points on the busiest node), one chunk of
+    # 2 took about 7 GB for a moment on a GitHub runner (PR 468), so late states use 1.
+    if os.environ.get("KG_CHUNK"):
+        args.chunk = int(os.environ["KG_CHUNK"])
     t0 = time.perf_counter()
     fit_threads = torch.get_num_threads()
     state = rebuild(run, t, args)
@@ -656,7 +662,7 @@ def same_state(seed: int, t: int, opts: dict, fresh: int = 0) -> dict:
                 choice["s16"]["kg_per_cost"], logged.get("kg_per_cost"), rel_tol=1e-6, abs_tol=1e-15),
             "check": check, "choice": choice, "searches": res, "opts": opts,
             "seconds": {"rebuild": t_rebuild, "fits": state["fit_seconds"], "search": step["seconds"]},
-            "threads": torch.get_num_threads(), "fit_threads": fit_threads,
+            "threads": torch.get_num_threads(), "fit_threads": fit_threads, "chunk": args.chunk,
             "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024}
 
 
