@@ -146,13 +146,18 @@ The room O2 monitor's relay is in series with the argon valves' coils and does n
 
 ### S10. The documents and the code disagree on which computer runs the supervisor, and nothing follows through on the one that exists (should-fix; a decision)
 
-**Corrected 11:17 UTC.** The title first read "No document or code puts the supervisor on a computer that exists".
-One document does: PR 510's `control/README.md` section 15.3 says "So under the cap `ftctl` runs on the Pi 5", and
-asks for the USB serial ports to be opened by serial number (`/dev/serial/by-id/...`), which is also point 7 of
-[item 5](5-software.md) section 4 and is theirs first. The same branch's code and comments still speak of "the
-PC" (the UPS note, the hold's shutdown messages, `config.py` line 533), and it adds one more USB device, the
-piston's Teensy. So the finding is narrower than its first title: the choice is written once, in an open PR, and
-the wiring plan, the code's defaults and the USB port count have not followed it.
+**Corrected twice, last at 11:24 UTC.** The title first read "No document or code puts the supervisor on a
+computer that exists". That was wrong. PR 510, which I had only skimmed, decides it and writes it down in three
+places: `control/recovery.md` ("What runs where": "The Pi 5 runs `ftctl` itself", beside its I/O node as a service
+at 127.0.0.1:5055), `control/README.md` section 15 ("runs on the Pi 5 beside its I/O node") and section 15.3, which
+also asks for the USB serial ports to be opened by serial number (`/dev/serial/by-id/...`; point 7 of
+[item 5](5-software.md) section 4 is theirs first). What is left of this finding:
+
+- PR 510 is not merged, and PR 556's and PR 506's documents still describe a PC, so the wiring plan has no USB lead
+  from the Pi to the board.
+- The code's defaults have not followed: the laser on `COM3` on both branches.
+- Nobody has counted the Pi's USB ports. PR 510 itself adds the piston's Teensy on USB serial; neither its README
+  nor its `recovery.md` mentions a hub (searched).
 
 - **Where:** `ftctl/hw/pinode.py` and `ftctl/config.py` (the supervisor runs on a Windows PC, talks to the Pi over
   Ethernet, and opens the laser on `COM3`); `budget-35k/decisions.csv` row 30 ("the scan controller board drives
