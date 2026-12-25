@@ -1,6 +1,6 @@
 # Round 4: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-25 16:16 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-25 16:33 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -12,8 +12,8 @@ the BOM and the placement file.
 | [`jlc/scan-controller-bom.csv`](jlc/scan-controller-bom.csv) | `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a` |
 | [`jlc/scan-controller-cpl.csv`](jlc/scan-controller-cpl.csv) | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` |
 
-The board they were made from: `scan-controller.kicad_pcb`, sha256 `bd74dd59f3a95f7ac8bc34a3aa88fbdd9e2cf03c41b98d27895b140aa835e4dd`. Every file's sha256 is in
-[`SHA256SUMS`](SHA256SUMS) (`sha256sum -c SHA256SUMS` in this folder). The zip's hash changes with every export,
+The board they were made from: `scan-controller.kicad_pcb`, sha256 `bd74dd59f3a95f7ac8bc34a3aa88fbdd9e2cf03c41b98d27895b140aa835e4dd`. The sha256 of every file but this form and
+`stock.csv` (whose hash is below) is in [`SHA256SUMS`](SHA256SUMS) (`sha256sum -c SHA256SUMS` in this folder). The zip's hash changes with every export,
 because KiCad writes the time into each Gerber's header; the BOM and the placement file do not change.
 
 ## PCB
@@ -27,7 +27,7 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 | Copper weight | 1 oz outer, 0.5 oz inner | as rev A; nothing on the board is impedance-controlled, so no stackup has to be specified (the models assume JLC04161H-7628) |
 | Via covering | **Tented** (not plugged, not filled) | the vias are 0.3 mm holes with tented mask; 284 of the 354 are within 0.35 mm of a pad opening (`checks/TABLE.md`), which rules out "Plugged" |
 | Smallest hole / track | 0.3 mm / 0.2 mm | measured from the board file (354 vias: 350 of 0.3 mm, 4 of 0.4 mm) |
-| Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling. No other via is in a pad. Edge rails on the left and right (100 mm) edges only, none on the 166 mm edges: J1 to J4 sit on the bottom edge, and J2's shell stands about 4.6 mm past it." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); if the form also has an assembly remark, put it there too |
+| Remark for the PCB | "The 4 vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling. No other via is in a surface-mount pad. Edge rails on the left and right (100 mm) edges only, none on the 166 mm edges: J1 to J4 sit on the bottom edge, and J2's shell stands about 4.6 mm past it." | counted from the board file: 4 vias in U1's heat pad, 4 vias in a surface-mount pad in all. JLCPCB paused the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); if the form also has an assembly remark, put it there too |
 
 ## Assembly
 
@@ -59,7 +59,9 @@ part pages between 2026-12-25T14:50:42Z and 2026-12-25T14:55:26Z by `part-checks
 | A1 (Raspberry Pi Pico 2) | C41407547 | 994 | 5 | 199 times |
 
 The thinnest lines by stock over need: U10 and others (C77273, 58 times); J2 (C77838, 92 times); U50 (C2859595, 116 times).
-Stock moves by the hour: read it again on the day (`bash make_order.sh --stock`).
+Stock moves by the hour: read it again on the day, from `round4/`, with
+`python3 part-checks/stock_read.py order/jlc/scan-controller-bom.csv /tmp/stock.csv --pages`. That touches no upload file;
+`make_order.sh` would export the zip again, with a new hash (adversarial pass 6).
 
 ## Not on the form
 

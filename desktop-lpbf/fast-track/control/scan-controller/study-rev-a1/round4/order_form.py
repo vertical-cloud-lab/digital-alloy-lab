@@ -82,8 +82,8 @@ def main():
           "## The three files to upload", "", "| File | sha256 |", "|---|---|"]
     for f in ("scan-controller-gerbers.zip", "jlc/scan-controller-bom.csv", "jlc/scan-controller-cpl.csv"):
         L.append(f"| [`{f}`]({f}) | `{sha(ORDER / f)}` |")
-    L += ["", f"The board they were made from: `scan-controller.kicad_pcb`, sha256 `{sha(board_file)}`. Every file's sha256 is in",
-          "[`SHA256SUMS`](SHA256SUMS) (`sha256sum -c SHA256SUMS` in this folder). The zip's hash changes with every export,",
+    L += ["", f"The board they were made from: `scan-controller.kicad_pcb`, sha256 `{sha(board_file)}`. The sha256 of every file but this form and",
+          "`stock.csv` (whose hash is below) is in [`SHA256SUMS`](SHA256SUMS) (`sha256sum -c SHA256SUMS` in this folder). The zip's hash changes with every export,",
           "because KiCad writes the time into each Gerber's header; the BOM and the placement file do not change.", "",
           "## PCB", "", "| Field | Enter | Where it comes from |", "|---|---|---|",
           f"| Layers | {b.GetCopperLayerCount()} | board file |",
@@ -95,7 +95,7 @@ def main():
           + via_note(b, vias) + " |",
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
-          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling. No other via is in a pad."
+          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling. No other via is in a surface-mount pad."
           + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
           "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
@@ -146,7 +146,9 @@ def main():
             L.append(f"| {r['designators']} ({r['value']}) | {r['lcsc']} | {num(r['jlc_stock']):,} | {r['need_part_number']} | {float(r['stock_over_need']):.0f} times |")
         L += ["", "The thinnest lines by stock over need: " + "; ".join(
             f"{r['designators'].split(',')[0]}{' and others' if ',' in r['designators'] else ''} ({r['lcsc']}, {float(r['stock_over_need']):.0f} times)" for r in thin) + ".",
-            "Stock moves by the hour: read it again on the day (`bash make_order.sh --stock`)."]
+            "Stock moves by the hour: read it again on the day, from `round4/`, with",
+            "`python3 part-checks/stock_read.py order/jlc/scan-controller-bom.csv /tmp/stock.csv --pages`. That touches no upload file;",
+            "`make_order.sh` would export the zip again, with a new hash (adversarial pass 6)."]
     else:
         L += ["No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section."]
     L += ["", "## Not on the form", "",
