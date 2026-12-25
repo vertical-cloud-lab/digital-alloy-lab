@@ -311,8 +311,48 @@ out["test_points"] = {"what": "a label with the test point's own name (net or va
                               "and no other test point nearer to that label" % NAME_MAX,
                       "test_points": len(tps), "by_state": dict(collections.Counter(r["state"] for r in tp_rows)), "rows": tp_rows}
 
+# ---------------------------------------------------------------- each part's reference against its own part
+# Added after the first adversarial pass: a reference printed 2 to 4 mm from its part, beside another part, passes
+# every test above. Measured from the reference's drawn strokes to the part's pads and fab outline (its "body"),
+# and to the nearest other part's. Test points are left out: their reference stands beside their signal name.
+REF_FAR = 1.0
+bodies = {}
+for f in b.GetFootprints():
+    gs = [bbox(p) for p in f.Pads()]
+    gs += [bbox(g) for g in f.GraphicalItems() if g.GetClass() == "PCB_SHAPE" and g.GetLayerName() in ("F.Fab", "B.Fab")]
+    if gs:
+        bodies[f.GetReference()] = unary_union(gs)
+ref_rows, not_printed = [], []
+for f in b.GetFootprints():
+    ref = f.GetReference()
+    if ref not in bodies or (ref.startswith("TP") and ref[2:].isdigit()):
+        continue
+    t = f.Reference()
+    if t.GetLayer() not in SIDES:
+        continue
+    if not t.IsVisible():
+        not_printed.append(ref)
+        continue
+    ps = pcbnew.SHAPE_POLY_SET()
+    t.TransformTextToPolySet(ps, 0, MAXERR, pcbnew.ERROR_INSIDE)
+    g = polys(ps)
+    if g is None:
+        continue
+    own = g.distance(bodies[ref])
+    od, o = min(((g.distance(v), k) for k, v in bodies.items() if k != ref), key=lambda q: q[0])
+    ref_rows.append({"ref": ref, "to_own_part_mm": round(own, 3), "nearest_other_part": o, "to_it_mm": round(od, 3)})
+far = sorted((r for r in ref_rows if r["to_own_part_mm"] > REF_FAR), key=lambda r: -r["to_own_part_mm"])
+out["references"] = {"what": "each part's printed reference (test points apart): its strokes' distance to its own part's pads and fab "
+                             "outline, and to the nearest other part's",
+                     "printed": len(ref_rows), "not_printed": sorted(not_printed), "limit_mm": REF_FAR,
+                     "farther_than_limit": len(far),
+                     "farther_than_limit_and_nearer_to_another_part": sum(r["to_it_mm"] < r["to_own_part_mm"] for r in far),
+                     "largest_distance_mm": max((r["to_own_part_mm"] for r in ref_rows), default=None),
+                     "farther_than_limit_rows": far}
+
 json.dump(out, open(sys.argv[2], "w"), indent=1)
 m = out["mask_openings_against_silkscreen"]
+print("references:", {k: v for k, v in out["references"].items() if not isinstance(v, (list, str))})
 print("test points:", out["test_points"]["test_points"], out["test_points"]["by_state"])
 print("texts", out["texts"], out["texts_by_kind"], "| strokes", out["strokes"], "| openings", out["mask_openings"])
 print("sizes:", {k: v for k, v in out["sizes"].items() if not isinstance(v, list)})

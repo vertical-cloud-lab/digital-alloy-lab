@@ -22,6 +22,23 @@
    ]
   },
   {
+   "ref": "R36",
+   "text_at": [
+    91.16,
+    75.22
+   ],
+   "share_removed_near_pads": 0.07,
+   "pads": [
+    "Q1.2",
+    "R36.1",
+    "R36.2"
+   ],
+   "overlaps_text_of": [
+    "R34"
+   ],
+   "under_body_of": []
+  },
+  {
    "ref": "U54",
    "text_at": [
     85.36,
@@ -133,22 +150,6 @@
    ],
    "overlaps_text_of": [
     "U1"
-   ],
-   "under_body_of": []
-  },
-  {
-   "ref": "R26",
-   "text_at": [
-    96.53,
-    78.07
-   ],
-   "share_removed_near_pads": 0.03,
-   "pads": [
-    "R26.1",
-    "R26.2"
-   ],
-   "overlaps_text_of": [
-    "Q1"
    ],
    "under_body_of": []
   },
@@ -272,6 +273,23 @@
    ]
   },
   {
+   "ref": "R31",
+   "text_at": [
+    98.01,
+    58.96
+   ],
+   "share_removed_near_pads": 0.02,
+   "pads": [
+    "C47.1",
+    "C47.2",
+    "R31.1"
+   ],
+   "overlaps_text_of": [
+    "C36"
+   ],
+   "under_body_of": []
+  },
+  {
    "ref": "U11",
    "text_at": [
     80.73,
@@ -304,6 +322,21 @@
    "under_body_of": []
   },
   {
+   "ref": "C36",
+   "text_at": [
+    99.71,
+    60.62
+   ],
+   "share_removed_near_pads": 0.01,
+   "pads": [
+    "C36.2"
+   ],
+   "overlaps_text_of": [
+    "R31"
+   ],
+   "under_body_of": []
+  },
+  {
    "ref": "C39",
    "text_at": [
     93.51,
@@ -316,21 +349,6 @@
    "overlaps_text_of": [
     "C47",
     "U24"
-   ],
-   "under_body_of": []
-  },
-  {
-   "ref": "C63",
-   "text_at": [
-    91.28,
-    34.47
-   ],
-   "share_removed_near_pads": 0.01,
-   "pads": [
-    "C63.1"
-   ],
-   "overlaps_text_of": [
-    "U53"
    ],
    "under_body_of": []
   },
@@ -369,6 +387,22 @@
    ]
   },
   {
+   "ref": "R34",
+   "text_at": [
+    89.84,
+    73.97
+   ],
+   "share_removed_near_pads": 0.01,
+   "pads": [
+    "R34.1",
+    "R34.2"
+   ],
+   "overlaps_text_of": [
+    "R36"
+   ],
+   "under_body_of": []
+  },
+  {
    "ref": "TP3",
    "text_at": [
     155.72,
@@ -380,22 +414,6 @@
    ],
    "overlaps_text_of": [
     "C10"
-   ],
-   "under_body_of": []
-  },
-  {
-   "ref": "U34",
-   "text_at": [
-    54.95,
-    76.42
-   ],
-   "share_removed_near_pads": 0.01,
-   "pads": [
-    "U34.6",
-    "U34.7"
-   ],
-   "overlaps_text_of": [
-    "D20"
    ],
    "under_body_of": []
   },
@@ -443,6 +461,22 @@
    "under_body_of": []
   },
   {
+   "ref": "C8",
+   "text_at": [
+    162.99,
+    32.14
+   ],
+   "share_removed_near_pads": 0.0,
+   "pads": [],
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "JP1",
+     0.27
+    ]
+   ]
+  },
+  {
    "ref": "D10",
    "text_at": [
     103.48,
@@ -458,15 +492,18 @@
   {
    "ref": "D20",
    "text_at": [
-    54.23,
-    78.06
+    51.97,
+    85.32
    ],
    "share_removed_near_pads": 0.0,
    "pads": [],
-   "overlaps_text_of": [
-    "U34"
-   ],
-   "under_body_of": []
+   "overlaps_text_of": [],
+   "under_body_of": [
+    [
+     "J2",
+     0.35
+    ]
+   ]
   },
   {
    "ref": "D4",
@@ -530,19 +567,6 @@
    "pads": [],
    "overlaps_text_of": [
     "C51"
-   ],
-   "under_body_of": []
-  },
-  {
-   "ref": "Q1",
-   "text_at": [
-    96.24,
-    76.46
-   ],
-   "share_removed_near_pads": 0.0,
-   "pads": [],
-   "overlaps_text_of": [
-    "R26"
    ],
    "under_body_of": []
   },
@@ -652,26 +676,13 @@
     "D60"
    ],
    "under_body_of": []
-  },
-  {
-   "ref": "U53",
-   "text_at": [
-    90.97,
-    33.1
-   ],
-   "share_removed_near_pads": 0.0,
-   "pads": [],
-   "overlaps_text_of": [
-    "C63"
-   ],
-   "under_body_of": []
   }
  ],
  "counts": {
   "more_than_half_removed_near_pads": 0,
   "15_to_50_pct_removed": 0,
-  "overlapping_another_reference": 37,
-  "under_another_parts_body": 7
+  "overlapping_another_reference": 35,
+  "under_another_parts_body": 9
  },
  "silkscreen_labels": [
   {
@@ -839,7 +850,7 @@
   {
    "text": "RS-422 DRIVERS",
    "at": [
-    45.7,
+    44.5,
     77.5
    ],
    "h": 1.0,
@@ -864,19 +875,19 @@
    "w": 0.15
   },
   {
-   "text": "GND 2",
+   "text": "issue 551   BYU Vertical Cloud Lab   2026-12",
    "at": [
-    49.6,
-    35.6
+    49.5,
+    5.0
    ],
    "h": 1.0,
    "w": 0.15
   },
   {
-   "text": "issue 551   BYU Vertical Cloud Lab   2026-12",
+   "text": "GND 2",
    "at": [
-    50.0,
-    5.0
+    49.6,
+    35.6
    ],
    "h": 1.0,
    "w": 0.15

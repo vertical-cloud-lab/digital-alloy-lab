@@ -6,13 +6,13 @@ The last column compares Round 4 with round 2: **worse than round 2**, better, N
 
 | | Rev A | Round 2 | Round 4 |
 |---|---|---|---|
-| Board file | `scan-controller.kicad_pcb` (sha256 `b0b17a3a06551484…`) | `round2.kicad_pcb` (sha256 `5eb25e9adbaefc90…`) | `scan-controller.kicad_pcb` (sha256 `87efe0deb8c6cca0…`) |
+| Board file | `scan-controller.kicad_pcb` (sha256 `b0b17a3a06551484…`) | `round2.kicad_pcb` (sha256 `5eb25e9adbaefc90…`) | `scan-controller.kicad_pcb` (sha256 `dee7a5f9a176583c…`) |
 | Rule file | `scan-controller.kicad_dru` | `round2.kicad_dru` | `scan-controller.kicad_dru` |
-| `design.py` of the source dir | sha256 `cbbd122350e91ebb…` | sha256 `cbbd122350e91ebb…` | sha256 `982596c98b87e634…` |
+| `design.py` of the source dir | sha256 `cbbd122350e91ebb…` | sha256 `cbbd122350e91ebb…` | sha256 `5555eeec9cfdd2ec…` |
 | Parts and nets in the schematic netlist | 226 parts, 164 nets | 226 parts, 164 nets | 227 parts, 164 nets |
 | Checks that did not run (first key of each block in `summary.json`) | none | none | none |
 | Rows that do not apply | none | none | order_filed_passed: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/); cpl_filed_two_pad_parts_checked: the source folder files no out/jlc/ placement file |
-| Time for all steps | 420 s | 427 s | 300 s |
+| Time for all steps | 420 s | 427 s | 253 s |
 
 
 ## 1. KiCad DRC with schematic parity (`kicad-cli pcb drc --schematic-parity --all-track-errors --severity-all`)
@@ -45,7 +45,7 @@ The last column compares Round 4 with round 2: **worse than round 2**, better, N
 | ... checks failing with no override | 0 | 0 | n/a: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/) | n/a |
 | ... checks failing, overridden | 1 (via_in_smd_pad (count 291, at most 291)) | 1 (paste (count 2, at most 2)) | n/a: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/) | n/a |
 | ... checks that warn (count of items in brackets) | 7 (cpl_landing (0), jlc_body_collision (0), paste (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (120)) | 6 (cpl_landing (0), jlc_body_collision (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (127)) | n/a: the source folder files no out/jlc/ BOM and placement file (its order files are the ones in order/) |  |
-| This board's own order files (`export.py gerbers jlc`: the record in the source folder's `order/`, else exported in scratch): gate passed | yes (exported in scratch by this run (export.py gerbers jlc --dest)) | yes (exported in scratch by this run (export.py gerbers jlc --dest); scratch copy patched with 01-u50-part-number.patch, 02-order-gate-bare-test-pads.patch; refused on paste with the source folder's overrides as they are) | yes (the source folder's order/jlc/ record, written 2026-12-25T13:02:25Z by export.py (not exported again)) |  |
+| This board's own order files (`export.py gerbers jlc`: the record in the source folder's `order/`, else exported in scratch): gate passed | yes (exported in scratch by this run (export.py gerbers jlc --dest)) | yes (exported in scratch by this run (export.py gerbers jlc --dest); scratch copy patched with 01-u50-part-number.patch, 02-order-gate-bare-test-pads.patch; refused on paste with the source folder's overrides as they are) | yes (the source folder's order/jlc/ record, written 2026-12-25T13:27:13Z by export.py (not exported again)) |  |
 | ... checks failing with no override | 0 | 0 | 0 |  |
 | ... checks failing, overridden | 1 (via_in_smd_pad (count 291, at most 291)) | 1 (paste (count 2, at most 2)) | 1 (paste (count 2, at most 2)) |  |
 | ... checks that warn (count of items in brackets) | 7 (cpl_landing (0), jlc_body_collision (0), paste (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (120)) | 6 (cpl_landing (0), jlc_body_collision (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (127)) | 6 (cpl_landing (0), jlc_body_collision (0), tht_smd_spacing (19), board_edge (0), fiducials (1), silk_on_pads (39)) |  |
@@ -161,10 +161,10 @@ The last column compares Round 4 with round 2: **worse than round 2**, better, N
 | Check | Rev A | Round 2 | Round 4 | Round 4 against round 2 |
 |---|---|---|---|---|
 | Texts on the silkscreen | 248 (226 reference, 22 board text) | 248 (226 reference, 22 board text) | 297 (227 reference, 70 board text) |  |
-| Texts under 1.0 mm high (JLCPCB's minimum) | 232 (smallest 0.8 mm) | 232 (smallest 0.8 mm) | 23 (smallest 0.7 mm) | better |
+| Texts under 1.0 mm high (JLCPCB's minimum) | 232 (smallest 0.8 mm) | 232 (smallest 0.8 mm) | 29 (smallest 0.7 mm) | better |
 | Texts with a stroke under 0.15 mm (JLCPCB's minimum) | 232 (thinnest 0.12 mm) | 232 (thinnest 0.12 mm) | 0 (thinnest 0.15 mm) | better |
-| KiCad's rule engine with `silkscreen-text.kicad_dru`: height hits, stroke hits (199 = 199 or more) | 398 (199, 199) | 398 (199, 199) | 23 (23, 0) | better |
-| Texts whose box overlaps another text's box | 62 (reference texts among themselves: 48 (`test_repair.py`: 48)) | 62 (reference texts among themselves: 48 (`test_repair.py`: 48)) | 95 (reference texts among themselves: 37 (`test_repair.py`: 37)) | **worse than round 2** |
+| KiCad's rule engine with `silkscreen-text.kicad_dru`: height hits, stroke hits (199 = 199 or more) | 398 (199, 199) | 398 (199, 199) | 29 (29, 0) | better |
+| Texts whose box overlaps another text's box | 62 (reference texts among themselves: 48 (`test_repair.py`: 48)) | 62 (reference texts among themselves: 48 (`test_repair.py`: 48)) | 94 (reference texts among themselves: 35 (`test_repair.py`: 35)) | **worse than round 2** |
 | Texts whose strokes touch another text's strokes | 37 (reference texts among themselves: 28 (KiCad: 28)) | 37 (reference texts among themselves: 28 (KiCad: 28)) | 0 (reference texts among themselves: 0 (KiCad: 0)) | better |
 | Texts whose strokes cross a silkscreen outline | 55 (72 text and outline pairs) | 55 (72 text and outline pairs) | 0 (0 text and outline pairs) | better |
 | KiCad's silkscreen-overlap test switched on: hits | 119 (73 outline or other shape against reference text, 27 outline or other shape against outline or other shape, 14 reference text against reference text, 5 other text against reference text) | 119 (73 outline or other shape against reference text, 27 outline or other shape against outline or other shape, 14 reference text against reference text, 5 other text against reference text) | 27 (27 outline or other shape against outline or other shape) | better |
@@ -173,7 +173,8 @@ The last column compares Round 4 with round 2: **worse than round 2**, better, N
 | Texts and strokes clipped, together | 81 (KiCad's own list (silk_over_copper): 81; the same items: yes) | 85 (KiCad's own list (silk_over_copper): 85; the same items: yes) | 8 (KiCad's own list (silk_over_copper): 8; the same items: yes) | better |
 | Silkscreen items within 0.15 mm of a pad opening or hole (`assembly_checks.py`) | 120 (texts within 0.15 mm: 89; strokes: 36 (`tools/silk_checks.py`)) | 127 (texts within 0.15 mm: 89; strokes: 43 (`tools/silk_checks.py`)) | 39 (texts within 0.15 mm: 0; strokes: 43 (`tools/silk_checks.py`)) | better |
 | Reference texts with 15 to 50 % of their box within 0.15 mm of pads (`test_repair.py`) | 57 (more than half: 0) | 57 (more than half: 0) | 0 (more than half: 0) | better |
-| Reference texts more than a fifth inside another part's courtyard (`test_repair.py`) | 91 | 91 | 7 | better |
+| Reference texts more than a fifth inside another part's courtyard (`test_repair.py`) | 91 | 91 | 9 | better |
+| Part references printed more than 1.0 mm from their own part (strokes to pads and fab outline; test points apart) | 0 (of 202 printed; nearer to another part: 0; farthest 0.926 mm) | 0 (of 202 printed; nearer to another part: 0; farthest 0.926 mm) | 0 (of 203 printed; nearer to another part: 0; farthest 0.937 mm) |  |
 | Test points with any label in a 4 by 3 mm window around them (`test_repair.py`; it does not read the label) | 0 (of 24) | 0 (of 24) | 22 (of 24) | better |
 | Test points with their own name beside them: within 2 mm of the pad, no other label nearer, no other test point nearer to the label (`tools/silk_checks.py`) | 0 (of 24; no label with its name: TP1 +24V, TP2 +5V, TP3 GND, TP10 XY_CLK and 20 more) | 0 (of 24; no label with its name: TP1 +24V, TP2 +5V, TP3 GND, TP10 XY_CLK and 20 more) | 24 (of 24) | better |
 | Test points with another label beside them, nearer than their own name | 2 (TP30 +3V3_H: "XY2-100 to the hurrySCAN 25" at 1.00 mm (its own name nowhere), TP44 GATE_OUT: "GATE DRIVER" at 1.67 mm (its own name nowhere)) | 2 (TP30 +3V3_H: "XY2-100 to the hurrySCAN 25" at 1.00 mm (its own name nowhere), TP44 GATE_OUT: "GATE DRIVER" at 1.67 mm (its own name nowhere)) | 1 (TP43 AOUT: "2" at 0.68 mm (its own name at 0.69 mm)) | better |

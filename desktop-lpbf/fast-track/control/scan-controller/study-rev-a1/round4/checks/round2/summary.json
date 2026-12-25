@@ -819,6 +819,12 @@
   "TP44 GATE_OUT",
   "TP45 GND_L"
  ],
+ "silk_part_refs_far_from_own_part": 0,
+ "silk_part_refs_far_and_nearer_to_another": 0,
+ "silk_part_refs_printed": 202,
+ "silk_part_refs_not_printed": [],
+ "silk_part_refs_largest_distance_mm": 0.926,
+ "silk_part_refs_far_list": [],
  "silk_clipped_kicad_hits": 85,
  "silk_clipped_kicad_list_is_capped_at_199": false,
  "silk_clipped_kicad_by_kind": {
@@ -888,6 +894,6 @@
   "buck_sim": 425.6,
   "mounting_holes": 8.2,
   "order_gate": 50.6,
-  "silk": 38.0
+  "silk": 9.8
  }
 }

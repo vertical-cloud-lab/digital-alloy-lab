@@ -565,6 +565,18 @@ def _():
             "silk_test_points_no_label_with_name": [show(r) for r in rows if r["state"] == "no label with its name"]}
 
 
+@block("silk", ["silk_part_refs_far_from_own_part"])
+def _():
+    """Each part's printed reference against its own part (tools/silk_checks.py; test points apart)."""
+    r = J("silk_checks.json")["references"]
+    return {"silk_part_refs_far_from_own_part": r["farther_than_limit"],
+            "silk_part_refs_far_and_nearer_to_another": r["farther_than_limit_and_nearer_to_another_part"],
+            "silk_part_refs_printed": r["printed"], "silk_part_refs_not_printed": r["not_printed"],
+            "silk_part_refs_largest_distance_mm": r["largest_distance_mm"],
+            "silk_part_refs_far_list": ["%s %.1f mm (%s at %.1f mm)" % (q["ref"], q["to_own_part_mm"], q["nearest_other_part"], q["to_it_mm"])
+                                        for q in r["farther_than_limit_rows"]]}
+
+
 @block("silk", ["silk_clipped_kicad_hits", "silk_clipped_same_items_as_kicad"])
 def _():
     """The clipped silkscreen of tools/silk_checks.py against KiCad's own list (drc.json, silk_over_copper), item by item:

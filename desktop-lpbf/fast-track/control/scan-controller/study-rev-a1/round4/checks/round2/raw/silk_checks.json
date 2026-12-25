@@ -8722,5 +8722,15 @@
     "state": "no label with its name"
    }
   ]
+ },
+ "references": {
+  "what": "each part's printed reference (test points apart): its strokes' distance to its own part's pads and fab outline, and to the nearest other part's",
+  "printed": 202,
+  "not_printed": [],
+  "limit_mm": 1.0,
+  "farther_than_limit": 0,
+  "farther_than_limit_and_nearer_to_another_part": 0,
+  "largest_distance_mm": 0.926,
+  "farther_than_limit_rows": []
  }
 }

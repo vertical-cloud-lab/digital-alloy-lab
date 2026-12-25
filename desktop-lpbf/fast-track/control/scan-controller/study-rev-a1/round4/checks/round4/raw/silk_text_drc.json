@@ -3,7 +3,7 @@
  "kicad": "9.0.8",
  "boards": {
   "board": {
-   "violations": 45,
+   "violations": 51,
    "unconnected": 0,
    "by_rule": {
     "copper_sliver | board setup or built-in check": {
@@ -25,7 +25,7 @@
      "severity": "warning"
     },
     "text_height | silkscreen text height (fab minimum)": {
-     "count": 23,
+     "count": 29,
      "smallest_actual_mm": 0.7,
      "example": [
       [

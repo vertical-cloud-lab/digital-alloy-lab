@@ -5,7 +5,7 @@
   "paste"
  ],
  "own_order_files": "record",
- "board_sha256": "87efe0deb8c6cca005120341f1153c22b18ea99ce5d3ad2bf66d50b0d3216c13",
+ "board_sha256": "dee7a5f9a176583c0e1ac6eb92aaf6667ee68f991c89c63c9f4d77a073a79bef",
  "order_zip_present": true,
  "filed": {
   "ran": false,
@@ -16,8 +16,8 @@
   "ran": true,
   "exit": null,
   "passed": true,
-  "written_utc": "2026-12-25T13:02:25Z",
-  "board_sha256": "87efe0deb8c6cca005120341f1153c22b18ea99ce5d3ad2bf66d50b0d3216c13",
+  "written_utc": "2026-12-25T13:27:13Z",
+  "board_sha256": "dee7a5f9a176583c0e1ac6eb92aaf6667ee68f991c89c63c9f4d77a073a79bef",
   "pass": [
    "kicad_drc",
    "via_in_smd_pad",
@@ -119,7 +119,7 @@
     "summary": "39 silkscreen items (on 27 parts or the board) come within 0.15 mm of a pad opening or hole; JLC removes that silkscreen, so check that refdes and pin-1 marks stay readable."
    }
   },
-  "from": "the source folder's order/jlc/ record, written 2026-12-25T13:02:25Z by export.py (not exported again)",
+  "from": "the source folder's order/jlc/ record, written 2026-12-25T13:27:13Z by export.py (not exported again)",
   "files_as_recorded": {
    "scan-controller-gerbers.zip": true,
    "scan-controller-bom.csv": true,

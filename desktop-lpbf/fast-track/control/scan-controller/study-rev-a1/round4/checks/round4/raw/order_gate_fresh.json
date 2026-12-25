@@ -1,7 +1,7 @@
 {
- "generated_utc": "2026-12-25T13:02:25Z",
+ "generated_utc": "2026-12-25T13:27:13Z",
  "board": "scan-controller.kicad_pcb",
- "board_sha256": "87efe0deb8c6cca005120341f1153c22b18ea99ce5d3ad2bf66d50b0d3216c13",
+ "board_sha256": "dee7a5f9a176583c0e1ac6eb92aaf6667ee68f991c89c63c9f4d77a073a79bef",
  "wrote_order_files": true,
  "passed": true,
  "checks": [
@@ -124,7 +124,7 @@
   }
  ],
  "files": {
-  "scan-controller-gerbers.zip": "266708d43e0962566997a495b0d304628170b3250499bb124ab34e285e7c8f99",
+  "scan-controller-gerbers.zip": "3f1ca6e29475cb2640ab4d5050f9b1b9109d71b8c3d99c540b40395ec3dfa8ba",
   "scan-controller-bom.csv": "640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a",
   "scan-controller-cpl.csv": "bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989"
  }

@@ -311,6 +311,11 @@ ROWS = [
     ("Silkscreen items within 0.15 mm of a pad opening or hole (`assembly_checks.py`)", "silk_on_pads_assembly_checks", "low", lambda s: "texts within 0.15 mm: %s; strokes: %s (`tools/silk_checks.py`)" % (s.get("silk_texts_within_0_15_of_opening"), s.get("silk_strokes_within_0_15_of_opening")), ""),
     ("Reference texts with 15 to 50 % of their box within 0.15 mm of pads (`test_repair.py`)", "silk_ref_texts_15_to_50_pct_removed_test_repair", "low", lambda s: "more than half: %s" % s.get("silk_ref_texts_over_half_removed_test_repair"), ""),
     ("Reference texts more than a fifth inside another part's courtyard (`test_repair.py`)", "silk_ref_texts_under_another_body_test_repair", "low", None, ""),
+    ("Part references printed more than 1.0 mm from their own part (strokes to pads and fab outline; test points apart)", "silk_part_refs_far_from_own_part", "low",
+     lambda s: "of %s printed; nearer to another part: %s; farthest %s mm%s%s" % (
+         s.get("silk_part_refs_printed"), s.get("silk_part_refs_far_and_nearer_to_another"), s.get("silk_part_refs_largest_distance_mm"),
+         ("; not printed: " + ", ".join(s["silk_part_refs_not_printed"])) if s.get("silk_part_refs_not_printed") else "",
+         ("; " + cap(s["silk_part_refs_far_list"], 8)) if s.get("silk_part_refs_far_list") else ""), ""),
     ("Test points with any label in a 4 by 3 mm window around them (`test_repair.py`; it does not read the label)", "silk_test_points_with_printed_name", "high", lambda s: "of %s" % s.get("silk_test_points"), ""),
     ("Test points with their own name beside them: within 2 mm of the pad, no other label nearer, no other test point nearer to the label (`tools/silk_checks.py`)",
      "silk_test_points_own_name_beside", "high", lambda s: "of %s%s%s%s" % (
