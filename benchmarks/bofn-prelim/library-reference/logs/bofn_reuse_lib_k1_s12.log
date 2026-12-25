@@ -1,0 +1,12 @@
+11:36:01 bofn_reuse k1 s12 it  1 full  $   4210 best 0.5215 logEI -3.23 bound 2/7 7.9s
+11:36:10 bofn_reuse k1 s12 it  2 reuse $   6910 best 0.5215 logEI -3.14 bound 0/2 9.2s
+11:36:22 bofn_reuse k1 s12 it  3 full  $  11120 best 0.5922 logEI -2.79 bound 1/7 11.2s
+11:36:35 bofn_reuse k1 s12 it  4 reuse $  13820 best 0.5922 logEI -3.85 bound 0/2 13.4s
+11:36:49 bofn_reuse k1 s12 it  5 reuse $  16520 best 0.5926 logEI -2.89 bound 0/2 14.5s
+11:37:05 bofn_reuse k1 s12 it  6 full  $  20730 best 0.5926 logEI -3.11 bound 1/7 16.0s
+11:37:24 bofn_reuse k1 s12 it  7 reuse $  23430 best 0.6645 logEI -3.67 bound 0/2 18.4s
+11:37:44 bofn_reuse k1 s12 it  8 full  $  27640 best 0.6645 logEI -3.42 bound 2/7 19.9s
+11:37:57 bofn_reuse k1 s12 it  9 reuse $  30340 best 0.6645 logEI -3.49 bound 0/2 13.5s
+11:38:16 bofn_reuse k1 s12 it 10 full  $  34550 best 0.6645 logEI -3.84 bound 2/7 18.8s
+11:38:37 bofn_reuse k1 s12 it 11 full  $  38760 best 0.6645 logEI -2.88 bound 1/7 20.6s
+11:38:59 bofn_reuse k1 s12 it 12 reuse $  41460 best 0.6645 logEI -3.97 bound 0/2 22.0s
