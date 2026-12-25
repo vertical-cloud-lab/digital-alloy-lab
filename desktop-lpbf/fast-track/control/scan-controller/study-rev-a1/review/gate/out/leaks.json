@@ -1,0 +1,800 @@
+{
+ "about": "Leaky inputs on round 3's deck (review/gate/leaks.py). Simulated, time-scaled as in faults.py.",
+ "rows": [
+  {
+   "node": "DW_RC",
+   "what": "T_max timer's node (U52 pin 7, on jumper JP2), R61 = 100 k",
+   "leak": "2.2Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "DW_RC",
+   "what": "T_max timer's node (U52 pin 7, on jumper JP2), R61 = 100 k",
+   "leak": "1Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "DW_RC",
+   "what": "T_max timer's node (U52 pin 7, on jumper JP2), R61 = 100 k",
+   "leak": "470k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "DW_RC",
+   "what": "T_max timer's node (U52 pin 7, on jumper JP2), R61 = 100 k",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "c",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 78.3,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "DW_RC",
+   "what": "T_max timer's node (U52 pin 7, on jumper JP2), R61 = 100 k",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "ce",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 80.0,
+    "d": 0.0,
+    "e": 25.5
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "HBP_RC",
+   "what": "host timer's node (U51 pin 7), R60 = 249 k",
+   "leak": "4.7Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "HBP_RC",
+   "what": "host timer's node (U51 pin 7), R60 = 249 k",
+   "leak": "2.2Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "HBP_RC",
+   "what": "host timer's node (U51 pin 7), R60 = 249 k",
+   "leak": "1Meg",
+   "to": "ground",
+   "hazards": "b",
+   "us": {
+    "a": 0.0,
+    "b": 30.2,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "HBP_RC",
+   "what": "host timer's node (U51 pin 7), R60 = 249 k",
+   "leak": "470k",
+   "to": "ground",
+   "hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 60.4,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 25.2
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "HBP_RC",
+   "what": "host timer's node (U51 pin 7), R60 = 249 k",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 60.4,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 25.2
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDH_RC",
+   "what": "firmware watchdog's node (U12 pin 7), R38 = 49.9 k",
+   "leak": "470k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDH_RC",
+   "what": "firmware watchdog's node (U12 pin 7), R38 = 49.9 k",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.4,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDH_RC",
+   "what": "firmware watchdog's node (U12 pin 7), R38 = 49.9 k",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "d",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 58.4,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDH_RC",
+   "what": "firmware watchdog's node (U12 pin 7), R38 = 49.9 k",
+   "leak": "47k",
+   "to": "ground",
+   "hazards": "d",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 58.4,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDS_RC",
+   "what": "frame watchdog's node (U10 pin 7), R10 = 30.1 k",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDS_RC",
+   "what": "frame watchdog's node (U10 pin 7), R10 = 30.1 k",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "d",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.7,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDS_RC",
+   "what": "frame watchdog's node (U10 pin 7), R10 = 30.1 k",
+   "leak": "47k",
+   "to": "ground",
+   "hazards": "d",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 53.3,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "WDS_RC",
+   "what": "frame watchdog's node (U10 pin 7), R10 = 30.1 k",
+   "leak": "22k",
+   "to": "ground",
+   "hazards": "d",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 53.3,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "BTN_RC",
+   "what": "RESET input (U53 pin 3, on J9 and SW2), R63 = 10 k",
+   "leak": "47k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "BTN_RC",
+   "what": "RESET input (U53 pin 3, on J9 and SW2), R63 = 10 k",
+   "leak": "22k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "BTN_RC",
+   "what": "RESET input (U53 pin 3, on J9 and SW2), R63 = 10 k",
+   "leak": "15k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "BTN_RC",
+   "what": "RESET input (U53 pin 3, on J9 and SW2), R63 = 10 k",
+   "leak": "10k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "BTN_RC",
+   "what": "RESET input (U53 pin 3, on J9 and SW2), R63 = 10 k",
+   "leak": "4.7k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 0.0
+  },
+  {
+   "node": "IN1_A",
+   "what": "channel A's O2 input (U50 pin 1), 1 M pull-up",
+   "leak": "4.7Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A",
+   "what": "channel A's O2 input (U50 pin 1), 1 M pull-up",
+   "leak": "1Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A",
+   "what": "channel A's O2 input (U50 pin 1), 1 M pull-up",
+   "leak": "470k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A",
+   "what": "channel A's O2 input (U50 pin 1), 1 M pull-up",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A",
+   "what": "channel A's O2 input (U50 pin 1), 1 M pull-up",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_B",
+   "what": "channel B's O2 input (U60 pin 1), 1 M pull-up",
+   "leak": "4.7Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_B",
+   "what": "channel B's O2 input (U60 pin 1), 1 M pull-up",
+   "leak": "1Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_B",
+   "what": "channel B's O2 input (U60 pin 1), 1 M pull-up",
+   "leak": "470k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_B",
+   "what": "channel B's O2 input (U60 pin 1), 1 M pull-up",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_B",
+   "what": "channel B's O2 input (U60 pin 1), 1 M pull-up",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1",
+   "what": "the shared O2 node (U41 pin 4), R51 = 10 k",
+   "leak": "100k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1",
+   "what": "the shared O2 node (U41 pin 4), R51 = 10 k",
+   "leak": "47k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1",
+   "what": "the shared O2 node (U41 pin 4), R51 = 10 k",
+   "leak": "22k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1",
+   "what": "the shared O2 node (U41 pin 4), R51 = 10 k",
+   "leak": "10k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1",
+   "what": "the shared O2 node (U41 pin 4), R51 = 10 k",
+   "leak": "4.7k",
+   "to": "ground",
+   "hazards": "be",
+   "us": {
+    "a": 0.0,
+    "b": 65.2,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 30.2
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GREQ_A",
+   "what": "channel A's request input (U13 pin 1), behind R70 = 1 k",
+   "leak": "10k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GREQ_A",
+   "what": "channel A's request input (U13 pin 1), behind R70 = 1 k",
+   "leak": "2.2k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GREQ_A",
+   "what": "channel A's request input (U13 pin 1), behind R70 = 1 k",
+   "leak": "1k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 0.0
+  },
+  {
+   "node": "GREQ_A",
+   "what": "channel A's request input (U13 pin 1), behind R70 = 1 k",
+   "leak": "470",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 0.0
+  },
+  {
+   "node": "GREQ_B",
+   "what": "channel B's request input (U59 pin 1), behind R71 = 1 k",
+   "leak": "10k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GREQ_B",
+   "what": "channel B's request input (U59 pin 1), behind R71 = 1 k",
+   "leak": "2.2k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GREQ_B",
+   "what": "channel B's request input (U59 pin 1), behind R71 = 1 k",
+   "leak": "1k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GREQ_B",
+   "what": "channel B's request input (U59 pin 1), behind R71 = 1 k",
+   "leak": "470",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GATE_REQ",
+   "what": "the Pico's request pin, R8 = 100 k to ground",
+   "leak": "10k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GATE_REQ",
+   "what": "the Pico's request pin, R8 = 100 k to ground",
+   "leak": "1k",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GATE_REQ",
+   "what": "the Pico's request pin, R8 = 100 k to ground",
+   "leak": "330",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "GATE_REQ",
+   "what": "the Pico's request pin, R8 = 100 k to ground",
+   "leak": "100",
+   "to": "+3V3",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 0.0
+  },
+  {
+   "node": "IN1_A and IN1_B",
+   "what": "both channels' O2 inputs",
+   "leak": "1Meg",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A and IN1_B",
+   "what": "both channels' O2 inputs",
+   "leak": "470k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "node": "IN1_A and IN1_B",
+   "what": "both channels' O2 inputs",
+   "leak": "220k",
+   "to": "ground",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  }
+ ]
+}
