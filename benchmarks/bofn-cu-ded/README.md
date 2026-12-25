@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO policies built on this code do not optimize their acquisition function. They score random candidate lists (about 500 to 2,000 points, plus small random moves) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # BOFN on a copper/DED network: does choosing the stage beat tiered screening?
 
 Copper and blown-powder DED version of [`../bofn-prelim/`](../bofn-prelim/README.md), the aluminum LPBF benchmark behind the MS&T26 preliminary results, built for the ONR YIP copper proposal (`near-term-submissions/onr-yip/onr-yip-technical-proposal-cu-ded.tex`, Figs. `fig:synth` and `fig:sim`; issue 205). It asks the same question on the copper workflow: with eight priced stages from a $10 calculation to a $3,100 deposition session, does cost-aware partial evaluation (pKGFN, [Buathong et al., ICML 2024](https://proceedings.mlr.press/v235/buathong24a.html)) reach good alloys with less money than tiered screening or whole-pipeline BO? `bofn-prelim/` and its 292 stored runs are unchanged.
