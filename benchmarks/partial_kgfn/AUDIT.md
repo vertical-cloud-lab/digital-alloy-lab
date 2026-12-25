@@ -39,7 +39,7 @@ PR 381's own rule EIFN leads for the first 5 evaluations (finding 5). "Not throu
 screening" and the multi-step rule it calls for: composition and powder are worth under a tenth
 of anyone's regret on this problem, so it cannot test screening (finding 1). "The knowledge
 gradient by group says why" and "keep 8 fantasies": single tracks aside, the logged values are a
-drift or fantasy noise, and at 4 of 5<!--UPD_KG--> mid-run states rebuilt exactly the step the
+drift or fantasy noise, and at 5 of 7 later states rebuilt exactly the step the
 run bought changes the recommendation in none of its fantasies (finding 3). Item E's bold q = 2
 result: its interval excludes 0 only with the 1e-6 regret floor, by one run (finding 11).
 
@@ -313,7 +313,7 @@ on 22 and 17 runs) were larger than the final ones.
 window) in both arms and rescore the stored runs; say in the text that the lead is measurement
 count on the melt-pool nodes.
 
-### 3. pKGFN's knowledge gradient includes a drift that is not information, and off the single tracks the drift is what picks the step: at 4 of 5 exact mid-run states the step the run bought had no gain in its fantasies<!--UPD_KG--> (confirmed at those states; how often over a run, and what it does to the regret, unverified)
+### 3. pKGFN's knowledge gradient includes a drift that is not information, and off the single tracks the drift is what picks the step: at 5 of 7 later states rebuilt exactly, the step the run bought had no gain in its fantasies (confirmed at those states; how often over a run, and what it does to the regret, unverified)
 
 **Where.** `pkgfn_lpbf.py:444-456` (`lpbf_group_kg`: the mean over 8 fantasies of the inner
 maximum, minus the current maximum) and `:496-506` (the step taken is the largest value per unit
@@ -356,13 +356,17 @@ which also checks `lpbf_group_kg` against explicit loops). Three checks use it.
    [`audit/kg_replicates_output.md`](audit/kg_replicates_output.md)): everything the run had at
    that state is kept (models, recommendation, inner set, candidates, window draws) and only
    the fantasy normals change; replicate 0 uses the run's own and gives the run's logged step.
-   Two redraws pick the same group 75% of the time at the starting states and 54% mid-run,
-   and the same candidate 40% and 46%.<!--UPD_KG-->
+   Two redraws pick the same group 75% of the time at the four starting states and 59% at
+   the six mid-run states, and the same candidate 40% and 46%. Ranking by gain alone is
+   steadier at the starting states (89% and 64%) and no steadier mid-run (63% and 21%): the
+   fantasy noise is in the gain as well as in the drift.
 
 3. *States after step 0, rebuilt exactly.* A later state needs the run's NUTS refits, and
    those depend on the thread count (smaller points): refit with the runs' 2 threads, the
    rebuilt state gives the run's logged value for every group to 6 digits or better at
-   5 of 5 states<!--UPD_KG-->, so these are the runs' own states and not look-alikes.
+   7 of 7 states (seeds 0, 3, 6 and 7 at steps 60, 120 or 180, and seed 0's last step before
+   the budget ran out), so these are the runs' own states and not look-alikes. In the table,
+   "energy" is a single track and "scan" a pad.
 
 <!--KG_TABLE_START-->
 | seed | state | spend | the run's step (cost) | its kg, the run's fantasies | mean kg | mean gain | fantasies' share of kg that is gain | replicates with gain exactly 0 | t of the drift | picks by kg per cost | picks by gain per cost |
@@ -377,22 +381,29 @@ which also checks `lpbf_group_kg` against explicit loops). Three checks use it.
 | 3 | step180 | 29824 | mech (300) | +4.66e-05 | +3.34e-06 | 0.00e+00 | 0% | 4 of 4 | +0.1 | mech 2, calphad 1, energy 1 | energy 2, calphad 1, powder 1 |
 | 6 | step60 | 19648 | calphad (1) | +1.03e-06 | +1.44e-06 | 0.00e+00 | 0% | 6 of 6 | +4.4 | calphad 4, energy 2 | powder 5, energy 1 |
 | 7 | step120 | 24366 | energy (100) | +1.15e-04 | +1.26e-04 | 1.34e-04 | 106% | 0 of 4 | -2.3 | energy 4 | energy 4 |
+| 0 | budget | 41894 | mech (300) | +2.56e-05 | -1.53e-05 | 0.00e+00 | -0% | 3 of 3 | -0.5 | energy 2, mech 1 | energy 3 |
 
-After step 0: at 4 of 6 states the step the run took has a gain of exactly 0 in all replicates or all but one, and at 5 of 6 the group picked most often by gain per cost is another group.
+After step 0: at 5 of 7 states the step the run took has a gain of exactly 0 in all replicates or all but one, and at 6 of 7 the group picked most often by gain per cost is another group.
 <!--KG_TABLE_END-->
+
+At those 5 states the gain is exactly 0 under the run's own fantasies too: two CALPHAD screens,
+two tensile tests (one of them the last purchase of seed 0's run) and a pad. The other two are
+the single track at seed 7, step 120, whose value is all gain, and the pad at seed 0, step 180,
+a third gain in the run's fantasies and a quarter over the redraws.
 
 So the claim has two halves, and the first comment's version ("most of what pKGFN logs as a
 knowledge gradient is not information") was too broad. **Single tracks:** the gain is the
 larger part of their values (it exceeds the size of the drift for 66% of the candidates at the
-starting states and 46% mid-run, and summed over candidates it is 1.5 to 1.9 times the drift),
+starting states and 43% at the later ones, and summed over candidates it is 1.5 to 2.0 times the drift),
 a single track is the first step at 18 of 24 starting states (22 by gain per cost), and single
 tracks take 62% of pKGFN's spend after the design. For them the knowledge gradient is mostly
 doing what it says. **Every other group:** the gain exceeds the size of the drift for 0% to 25%
-of the candidates at the starting states and 0% to 4% mid-run; at the median candidate the
+of the candidates at the starting states and 0% to 5% later; at the median candidate the
 value *is* the drift (for powders it is a small gain minus a larger negative drift). And the
 drift is not noise that averages out: it has a fixed sign per candidate (|t| > 2 over the
-redraws for 58% to 88% of these groups' candidates at the starting states and 62% to 84%
-mid-run<!--UPD_KG-->, where noise would give 5%). Per dollar that
+redraws for 58% to 88% of these groups' candidates at the starting states and 50% to 87%
+later, where noise alone would give 9% with the 8 redraws of the starting states and 13% with
+the 3 to 6 of the later ones). Per dollar that
 offset is largest for the cheapest step: a drift of 1e-6 is nothing next to a single track's
 value, but divided by a CALPHAD screen's $1 it is the largest number on the table. A published
 run takes a mean of 127 CALPHAD screens, 36% of its steps (0.5% of its spend after the design),
@@ -420,8 +431,8 @@ none of the good ones is near cannot move it, and a continuous inner search migh
 screen a positive gain. That does not rescue the logged
 value, which is a drift either way; it does mean that the rule's blindness to composition may
 sit in the inner set (one of the two known gaps) and not in its one-step horizon. What the check
-cannot say is how often over a whole run the drift decides: 5 states<!--UPD_KG-->
-after step 0 on 3 seeds is a small sample of about 16,800 steps.
+cannot say is how often over a whole run the drift decides: 7 states
+after step 0 on 4 seeds is a small sample of about 16,800 steps.
 
 **Claims touched, and by how much.** No regret changes. Three readings do.
 
@@ -429,10 +440,12 @@ after step 0 on 3 seeds is a small sample of about 16,800 steps.
   factor of 2 of single tracks" per dollar and beating atomization "21 times over".* Those are
   medians of logged values, which for CALPHAD are drift at the states rebuilt, and for powders
   are a gain with a negative drift subtracted: by gain per dollar the best powder is level with
-  or above the best CALPHAD screen at all three states rebuilt at step 60.<!--UPD_KG-->
+  or above the best CALPHAD screen at all 7 later states (the best screen's gain, pooled over
+  the redraws, is exactly 0 at 6 of them).
 - *"This is the one-step ratio rule's myopia"* as the reason the composition side stops at
   CALPHAD. At the rebuilt states the screens are bought on drift, and a rule on gain alone
-  would most often have bought a single track at 4 of the 5 and atomized a powder at the fifth.<!--UPD_KG--> Whether a
+  would most often have bought a single track at 6 of the 7 and atomized a powder at the seventh
+  (seed 6, step 60). Whether a
   drift-free rule would atomize more over a run, and whether that would help on a problem
   where the powder is worth almost nothing (finding 1), was not run.
 - *"pKGFN leads EIFN" as support for a cost-aware knowledge gradient.* The lead comes from the
@@ -444,7 +457,7 @@ after step 0 on 3 seeds is a small sample of about 16,800 steps.
 
 "Keep the knowledge gradient's 8 fantasies and 257 inner points" does not follow from the probe
 (smaller points); with 8 fantasies two redraws of the same step disagree on the group a quarter
-of the time.
+of the time at the starting states and two times in five mid-run.
 
 **Smallest fix or check.** Rank candidates by `gain` (it is non-negative and has no drift) and
 log `drift` and the standard error over fantasies next to it; the `kg_reweight` option
@@ -819,7 +832,7 @@ better.
 cause of the plateau, run Manu's pKGFN with the LPBF version's inner set (local candidates and
 the recommendation) on the 48 seeds.
 
-### 9. EIFN's acquisition search stops short of the acquisition's maximum at three states of item C's arms on the LPBF network; on the arm pKGFN is compared with it is steady at 5 of 5 states<!--UPD_SEARCH--> (confirmed at those states; no sign in the committed runs that it costs regret)
+### 9. EIFN's acquisition search, set for 4 inputs, falls short on the larger problems: on the 20-input Manu a wider search lowers the MAP arm's final regret several times over, and on the LPBF network single steps of item C's arms end well short of the maximum (confirmed on that arm and at those states; on the arm pKGFN is compared with the search is mostly sound, and its cost in regret on the LPBF network is unverified)
 
 **Where.** `mcmc_batch.py:187-192` (`_opt`) with the defaults of `orc/step3.py:373-375`: 4
 L-BFGS-B restarts picked from 128 raw samples, 100 iterations (`MCMC_DIMENSION.md:303-304`,
@@ -866,12 +879,15 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
 <!--SEARCH_TABLE_END-->
 
    <!--SEARCH_TEXT_START-->The published search is steady: with other seeds for the same kind of starts it is within 0.1
-   of the best at 6 of 6 states, and 400 iterations change nothing. Steady is not maximal. At 1
-   of the 3 states where Sobol-only searches were also run, all four of them found a point with
-   2.1 to 2.2 times the expected improvement of the published pick (0.73 to 0.78 in log EI,
-   and 0.79 to 0.82 on a 2048-sample reference), far from the best observed points; at the
-   other two they found nothing higher. So this arm's search converges, to the best local
-   maximum near the points it already has, and can miss a higher one elsewhere.<!--SEARCH_TEXT_END-->
+   of the best at 6 of 6 states, and 400 iterations change nothing. Steady is not always
+   maximal. At 1 of the 5 states where Sobol-only searches were also run, all four of them found
+   a point with 2.1 to 2.2 times the expected improvement of the published pick (0.73 to 0.78 in
+   log EI, 0.79 to 0.82 on a 2048-sample reference), far from the best observed points. At the
+   other 4 the published search is the best of the five, and at the two latest of those the
+   Sobol-only searches are 1.0 and 4.1 apart among themselves, which is item C's picture again.
+   So `sample_around_best` makes the search converge, to the best maximum near the points the
+   run already has; it is the better of the two searches at most states and can miss a higher
+   maximum elsewhere.<!--SEARCH_TEXT_END-->
 
    The 16-restart search is no better, and at two states it is worse (by 0.15 and 0.16 in log EI).
    With the pinned scipy (1.18.1), BoTorch 0.17.2 does not use its per-restart L-BFGS-B and
@@ -886,12 +902,25 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
    [-0.12, +0.27] at 24, and +0.04 [-0.11, +0.18] averaged over evaluations 13 to 24 (+0.05
    [-0.10, +0.18] on the oracle score).
 
-**What is and is not shown.** Single steps of item C's arms end well short of what another seed
-finds. That the shortfall costs regret is not shown, and the one comparison the committed runs
-allow (item 3) points the other way: the arm whose search is steady ends level with item C's
-(a) arm, whose search was unsteady at the one state of it tested. A run with a search that provably finds the maximum was not made: one seed
-of EIFN (a) takes about an hour, and a comparison that could resolve 0.1 in log10 regret needs
-the 48.
+4. *A wider search over whole runs* ([`audit/map_prior_rerun.py`](audit/map_prior_rerun.py) with
+   `--restarts 16 --raw 512`; [`audit/map_prior_output.md`](audit/map_prior_output.md)). The MAP
+   arms are the ones cheap enough to rerun whole. The default-prior MAP arm of finding 4 was run
+   again with 16 restarts from 512 raw samples in place of 4 from 128: same model, seeds,
+   designs and iteration limit, both arms on the runner.
+
+<!--R16_TABLE_START-->
+   | problem (seeds) | final regret, published search | wider search | wider minus published | runs that end above 0.01 |
+   |---|---|---|---|---|
+   | 20-input Manu (17 so far) | | | -0.79 [-1.31, -0.31], p = 0.008, 6x lower | |
+   | LPBF network (running) | | | | |
+<!--R16_TABLE_END-->
+
+**What is and is not shown.** <!--SEARCH_SHOWN_START-->On the 20-input Manu the search settings cost the MAP arm a
+large factor in final regret (item 4). On the LPBF network single steps of item C's arms end
+well short of what another seed finds, and the arm with the steadier search ends level with
+them (item 3).<!--SEARCH_SHOWN_END--> No SAAS arm was rerun with a wider search: one seed of
+EIFN (a) takes about an hour, and a comparison that could resolve 0.1 in log10 regret needs the
+48.
 
 **Tried to disprove it.** The spread is not a rebuild error (the run's seed reproduces the
 file's pick to 3e-3 or better). It is not MC noise in the 64-sample estimate: a 2048-sample
@@ -902,12 +931,15 @@ found the same thing on the 4-input Manu and says so (`orc/RESULTS.md:282`: "4x 
 raw samples recovers part of the gap"; `:590`: greedy's first step "from 4 restarts" missed the
 best point); the settings were then carried unchanged to 13 inputs.
 
-**Claims touched, and by how much.** Item C's three arms ((a), (d) and MAP) carry this as extra
-noise at single steps; they share the search settings, so it is not a bias between them unless
-one arm's surfaces are harder to search, which three states cannot say. The first comment's
-wider statement, that issue 464's EIFN baseline is held back by a short search, does not
-survive: on that arm the search is steady at the states checked, and the arm ends no lower than
-item C's.
+**Claims touched, and by how much.** *The 20-input Manu's EIFN numbers* (recommendation 3's "8
+times", and "(d) still matches (a)", `MCMC_DIMENSION.md:570`): every arm there was searched with
+the 4-input settings, and the one arm rerun with a wider search improved by more than the
+factor the published text draws its conclusion from. Which way a wider search would move the
+SAAS arms is unknown. *Item C's three arms on the LPBF network* share the search settings, so
+the shortfall is not a bias between them unless one arm's surfaces are harder to search, which
+three states cannot say. *Issue 464's EIFN baseline*: the first comment's statement that it is
+held back by a short search is not supported as written. Its search is the better of the two at
+most states checked, and the arm ends no lower than item C's.
 
 **Smallest fix or check.** Log the L-BFGS-B stopping status instead of silencing it, and scale the
 raw samples and the iteration limit with the dimension (more restarts alone do not help). To
@@ -1164,8 +1196,8 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
   and wrote that the refined score does not reproduce across machines. That was the audit's
   error. Rebuilt with 2 threads ([`audit/pkgfn_review_rebuild.py`](audit/pkgfn_review_rebuild.py),
   `PKGFN_REBUILD_THREADS=2`), the runs reproduce on the runner: every group's logged knowledge gradient to 6 digits or better
-  at all 6 states rebuilt (seeds 0, 3 and 6; steps 3, 60 and 180)<!--UPD_KG-->, and the refined
-  point to 1e-9 at 5 of the 6. With 1 thread
+  at all 8 states rebuilt (seeds 0, 3, 6 and 7; steps 3, 60, 120 and 180, and seed 0's last
+  step), and the refined point to 1e-9 at 7 of the 8. With 1 thread
   the same state (seed 0, step 3) gives a C's-rule regret of 0.020 against the logged 0.043 and a
   CALPHAD knowledge gradient of 6.5e-6 against 2.15e-5. So a rerun or a rebuild must use the run's
   thread count. The job scripts set it (`orc/step3.sbatch:25`); no text says that the numbers
@@ -1176,13 +1208,15 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
 - **The refined recommendation's warm start is in one arm only.** pKGFN's refinement also starts
   from its previous refined point (`pkgfn_lpbf.py:585-587`); EIFN's does not
   (`orc/lpbf.py:154-159`). On the 48 starting fits it makes no difference (sound list).
-  Later it does: at five mid-run states rebuilt exactly, dropping the warm start changes the
-  refined regret by 0.00, -0.10 and +0.02 in log10 at step 60 (seeds 0, 3, 6) and by +0.22 and
-  +0.19 at step 180 (seeds 0, 3), so at the two late states the warm start is worth about what
-  the lead is on that score. At one of the two it helps by crowding out a start: the refinement
-  uses 3 starts, and without the warm start it reaches a higher model objective at a point that is
-  worse in truth. Five states cannot say which way it goes over 48 runs. The lead does not rest
-  on it: C's rule has no refinement and gives the same lead (finding 5).<!--UPD_KG-->
+  Later it can: at seven later states rebuilt exactly, dropping the warm start changes the
+  refined regret by 0.00, -0.10 and +0.02 in log10 at step 60 (seeds 0, 3, 6), by 0.00 at step
+  120 (seed 7), by +0.22 and +0.19 at step 180 (seeds 0, 3), and by -0.02 at the last step of
+  seed 0's run. So at the two step-180 states the warm start is worth about what the lead is on
+  that score, and at the one end-of-budget state rebuilt it is worth nothing. At one of the two
+  it helps by crowding out a start: the refinement uses 3 starts, and without the warm start it
+  reaches a higher model objective at a point that is worse in truth. Seven states cannot say
+  which way it goes over 48 runs. The lead does not rest on it: C's rule has no refinement and
+  gives the same lead (finding 5).
 - **The initial-fit cache is keyed by seed only** (`mcmc_batch.py:160-166`) and would be reused
   under other NUTS settings. No harm found: each setting has its own output folder.
 - **All warnings are silenced** (`mcmc_batch.py:50`), so an L-BFGS-B search that stops at its
