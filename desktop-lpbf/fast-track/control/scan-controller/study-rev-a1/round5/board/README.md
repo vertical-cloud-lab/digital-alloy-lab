@@ -31,7 +31,7 @@ the mask openings).*
 | `round4/order/scan-controller-gerbers.zip` | `8edd1ae9d3c51b8dddd41074b5ca49a4e4ee9933a5cbc050eb4fce42ac772c02` | once (commit `0f7f78c2`, which reached me at 15:31 UTC): the paste was taken off the seven unfitted parts' pads. I compared old and new with my own Gerber reader: copper, mask, outline, drill and silkscreen are identical. Everything here is on the new zip |
 | `round4/order/jlc/scan-controller-bom.csv` | `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a` | no |
 | `round4/order/jlc/scan-controller-cpl.csv` | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` | no |
-| `round4/order/ORDER-FORM.md` | `198fcb9537b16730f424e74c4907b29f52227ec4017e87ba68113b2ccd69925c` | six times, after round 4's adversarial passes 2 to 7 (commits of 15:14, 15:44, 16:04, 16:18, 16:36 and 16:52 UTC). The fourth took in two points of my cold list (C-1's shell overhang and C-4). I read the whole form after the fifth, and the sixth's diff (a note on reading the stock) |
+| `round4/order/ORDER-FORM.md` | `bbc5cd72d4719cca0c31aeffc6ddb4f2f35d3f9d8b8753b917d274c93a44a885` | seven times, after round 4's adversarial passes 2 to 8 (commits of 15:14, 15:44, 16:04, 16:18, 16:36, 16:52 and 17:03 UTC). The fourth took in two points of my cold list (C-1's shell overhang and C-4). I read the whole form again after the sixth, and the seventh's diff (its time stamp and one sentence on reading the stock reader's output). Round 4's own loop ended with pass 8: no must-fix and no should-fix |
 
 `sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 17:03 UTC.
 
@@ -64,7 +64,10 @@ Details, pages and numbers for C-1 to C-12 are in [`COLD-FINDINGS.md`](COLD-FIND
 ## To carry along with the order (no file changes)
 
 1. **On the day:** run JLCDFM's board check on the final zip, and read the stock again. Both are already in the
-   order form. JLCPCB's own checks have never seen this zip.
+   order form. JLCDFM has not seen this zip. Its assembly check (run by hand at 15:05 UTC, recorded in
+   `ROUNDS.md`) saw this BOM, this placement file and the zip from before the paste change; my own comparison of
+   the two zips finds them the same in copper, mask, outline, drill and silkscreen, so the gap is the paste
+   taken off the unfitted parts' pads and nothing else.
 2. **In JLCPCB's placement preview, look at ten parts.** They are the only ones that differ from what JLCPCB
    accepted for the Dec 23 order: Q2, R8, R9, U20, U21 and U50 (new part numbers), and C4, C5, C10 and D3
    (moved; C5 and D3 also turned). Of the placement file's 190 rows, 184 are character for character the rows of
@@ -206,7 +209,7 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
 
    ![The 24 test points](img/test_points.png)
 6. **`ORDER-FORM.md`.** Layers, size, thickness, finish, via covering, smallest hole and track, the 85 BOM rows,
-   the remark's claims and the rail sides are right against the files. With round 4's changes up to 16:52 UTC I
+   the remark's claims and the rail sides are right against the files. With round 4's changes up to 17:03 UTC I
    find nothing missing, and nothing JLCPCB would stop to ask about that the remark does not answer already.
 
 ## What I could not check
