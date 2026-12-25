@@ -36,7 +36,8 @@ With the order (none of these changes a file in `round2/`):
   numbers as the patched stored one, the gate passes, and the BOM and placement file come out byte for byte as
   the ones named in [`fixes/order-round2/`](fixes/order-round2/). At 12:25 UTC, my last read, C16360 was still 0
   at JLC and at LCSC and C2859595 had 583. L1's C83451 had 864, down from 970 at 11:48 UTC; its alternative
-  C354635 had 29,406 at 11:49 UTC.
+  C354635 had 29,406 at 11:49 UTC. J2's C77838 had 385 at 12:44 UTC, down from 460 at 12:25 UTC; that is still
+  77 times the five pieces an order takes.
 - **Via covering: "Tented"**, not "Plugged" (285 of the 351 vias are within 0.35 mm of a pad opening).
 - **Assembly type: Standard.** JLC places the Pico 2 on Standard only, and its part page says X-ray inspection is
   required for it, so expect that line on the quote (the repo's resolver notes both).
@@ -525,8 +526,10 @@ clearances as well. What this review can say about these, all verified as stated
     the form.
   - `round4/jlc_bodies.json` now holds the three new records itself, equal to patch 04's apart from the retrieval
     time. Patch 04 is superseded.
-  - Stock: 75 of its 78 numbers are round 2's, read with no flag at 11:48 UTC; the other three at 12:25 UTC as
-    above.
+  - Stock: all 78 of its part numbers read at JLC and LCSC between 12:41 and 12:45 UTC
+    ([`stock/round4_bom_stock.csv`](stock/round4_bom_stock.csv)). None is at 0. Under 1,000 at JLC are the same
+    four lines as for round 2: J2's C77838 385 (460 at 12:25 UTC), U50's C2859595 583, L1's C83451 864, the
+    Pico 2 994. The thinnest line holds 57 times its five-board quantity (C77273); J2 holds 77 times.
   - On the order form the choices are round 2's: tented vias (284 of its 354 are within 0.35 mm of a pad
     opening), Standard assembly for the Pico 2, the remark that U1's four vias are intended, and D5, D6 and D9 left
     as placed.

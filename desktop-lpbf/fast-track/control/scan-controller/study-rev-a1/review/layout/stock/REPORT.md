@@ -39,6 +39,16 @@ C83451 was at 864**, about 100 fewer than 37 minutes earlier, which is its faste
 times what five boards need, and C354635 stands behind it. Round 4's numbers: C75547 (Nexperia BSS138P,215) 281,459 at JLC and 281,440
 at LCSC; C92651 (Lite-On 6N137S-TA1-L) 98,145 and 98,185; C23162 (4.7 kΩ, basic) 21.3 million at JLC.
 
+**Round 4's own BOM, every line, 12:41 to 12:45 UTC.** Round 4 got order files at 12:34 UTC, so this review's
+script read all 78 part numbers of `round4/order/jlc/scan-controller-bom.csv` once
+([`round4_bom_stock.csv`](round4_bom_stock.csv), sorted by JLC stock). None is at 0. The same four lines are under
+1,000 at JLC: **J2's C77838 385** (460 twenty minutes earlier, its largest step today; LCSC 92), U50's C2859595
+583, L1's C83451 864, the Pico 994. The thinnest line by stock over the five-board quantity is still C77273
+(1,154 for 20 pieces, 57 times); J2 holds 77 times its five pieces. 46 numbers are extended parts and 32 basic;
+all are offered for Economic and Standard assembly except the Pico 2, which is Standard only. J2 and L1 are on
+round 2's BOM too, so the figures hold for either order. No alternative was searched for J2; a drop-in would
+need the same pin-row and flange geometry (finding 13 of the main report).
+
 ## What should stop an order
 
 | Line | Part | JLC stock | Needed for 5 boards | What to do |
