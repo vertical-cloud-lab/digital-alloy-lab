@@ -14,7 +14,7 @@ Nothing was built, powered or measured. Nobody was contacted. No file outside th
   (due Dec 23) and the heater supply (`FT/budget-35k/bought.csv:2, 3, 5, 11`). No document read says any of
   them has been opened, photographed or measured.
 - Not bought: the board itself ("re-order pending", `FT/budget-35k/bought.csv:8`); the head's ±15 V supplies
-  ("pending", "no order email through Dec 22", `bought.csv:15`); and everything on the Jan 4 list, which
+  ("pending", "no order email through Dec 22", `FT/budget-35k/bought.csv:15`); and everything on the Jan 4 list, which
   includes the 24 V control supply, the safety relay, every switch, the Pi, and the cables and plugs
   (`FT/shop/out/jan4.csv:144, 177, 246-254`).
 
@@ -47,6 +47,10 @@ not open the makers' PDFs again. For cable fit and bonds I used `INST/CABLES.md`
 `INST/setup/current_setup.md`. I checked the lines I cite. One of their statements differs from its source (the
 valve's suppressor, section 3.2).
 
+**A sibling file.** `SC/study-rev-a1/review/system/evidence/laser_head_public.md` appeared in this folder while I
+worked. It reads the makers' public documents. I read only its closing lists (lines 804-861) and did not
+reconcile the two files. "No source" in this file means none in the FT-1 documents I read.
+
 Comments are cited by date and time (UTC) on PR 294 or issue 551.
 
 ## A. One table per connector
@@ -75,7 +79,7 @@ Comments are cited by date and time (UTC) on PR 294 or issue 551.
 
 | board pin | net | other end: part | its terminal or pin | voltage | current | timing | polarity | state when unplugged | state when the other end is unpowered | source | kind |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| J3-1 | `GATE_OUT` | IPG YLR-400-SM-EOS (built 2015, used; in transit), MODULATION INPUT | a BNC (listing photos); center contact assumed; not mapped | board: 12 V through 100 Ω, 11 V or more at 6 mA (doc). Laser: 5 to 24 VDC (ds, sister) | 6 mA sink (ds, sister) | typical response 20 µs (ds, sister). Highest rate and shortest pulse: not found for this unit | active high (the board spec's statement; no line quoted for this unit) | laser input left open: not stated. Board side: a 10 kΩ pull-down holds the gate low | not stated | `FT/parts.csv:2`; `INST/sources/FACTS.md:444-456`; `SC/design/spec.md:128-131, 172-173`; `SC/kicad/design.py:332-341` | ds (sister); none for this unit |
+| J3-1 | `GATE_OUT` | IPG YLR-400-SM-EOS (built 2015, used; in transit), MODULATION INPUT | a BNC (listing photos); center contact assumed; not mapped | board: 12 V through 100 Ω, 11 V or more at 6 mA (doc). Laser: 5 to 24 VDC (ds, sister) | 6 mA sink (ds, sister) | typical response 20 µs (ds, sister). Highest rate and shortest pulse: not found for this unit | active high (the board spec's statement; no line quoted for this unit) | laser input left open: not stated. (Board plugged in but unpowered: its 10 kΩ pull-down holds the line low, doc) | not stated | `FT/parts.csv:2`; `INST/sources/FACTS.md:444-456`; `SC/design/spec.md:128-131, 172-173`; `SC/kicad/design.py:332-341` | ds (sister); none for this unit |
 | J3-2 | `GND_L` | the same input's return | BNC shell assumed. Sister: pin 16 "Modulation −"; the pair is "differential" and "isolated" | 0 V of the board's isolated LASER side | return | - | - | - | - | `INST/sources/FACTS.md:444-447, 466-469` | ds (sister); none for this unit |
 | J3-3 | `AOUT` | the same laser, ANALOG CONTROL | a DA-15 (listing photos); pin not mapped. Sister: pin 12 | board: 0-10 V. Laser: 1 to 10 VDC = 10 to 100 % (ds, sister) | 1 mA sink (ds, sister); "about 10 kΩ" is an inference | typical response 20 µs as INST read the guide (ds, sister); 100 µs in the control plan and the I/O list (doc) | positive | below 1 V or open: not stated (ds, sister). The I/O list says "below 1 V the laser holds its 10 % minimum" (doc, no source). Board side: the clamp holds 104 mV or less when ARM drops (est, simulated) | not stated | `INST/sources/FACTS.md:457-463`; `FT/control/io-list.csv:6`; `FT/control/README.md:497`; `SC/README.md:118` | ds (sister); doc; none |
 | J3-4 | `GND_L` (the same net as J3-2) | ANALOG CONTROL's common | not mapped. Sister: pin 14 "Isolated Analog Com" | 0 V | return | - | - | - | - | `INST/sources/FACTS.md:457-459, 466-469`; `SC/kicad/design.py:338-341` | ds (sister); none for this unit |
@@ -88,7 +92,7 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
 | board pin | net | other end: part | its terminal or pin | voltage | current | timing | polarity | state when unplugged | state when the other end is unpowered | source | kind |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | J4-1 | `FIN1` (IN1, O₂ OK) | Alpha Omega Series 3000 trace analyzer (used; due Dec 23), one alarm relay. Which relay and which contact: open | relay COM gets +24 V from X3:36 (`ao3000` core 5); the contact returns on core 6 to X4:27, then `scan_status` core 1. Alarm 1 is 26 COM, 27 NO, 28 NC (ds) | 24 V when O₂ is OK (doc) | about 4 to 4.4 mA (est). Relay rated 10 A at 30 VDC; minimum load not stated (ds) | the relay's delay and hysteresis: not in the repo. Board: the gate drops 41-201 µs after the input falls (est, simulated) | high = OK | reads "not OK" (doc) | depends on DIP bank SW6. Fail-safe ON: the relay changes state when the analyzer loses power. Factory setting: OFF (ds). Which applies: open | `W:wiring/out/core-maps.csv:102-103, 124`; `W:wiring/out/terminals.csv:65, 104`; `INST/sources/FACTS.md:529-540`; `SC/design/spec.md:103, 201`; `SC/README.md:120` | doc; ds |
-| J4-2 | `FIN2` (IN2, TRACE_SAMPLE) | the + side of valve G-04's coil (2-way, normally closed, 24 VDC; not bought), switched by relay KA4 from the Pi's GPIO 23 through MOS module U4 | X3:22 (V4+, from KA4:14), then X4:28 and `scan_status` core 2 | 24 V while the coil is energized (doc) | about 4 to 4.4 mA into the board (est); the coil is about 10 W (doc) | follows the supervisor: on when `o2_pct` is under 1.5 %, off at the vent (code) | high = coil energized | reads "valve shut" | Pi off or KA4 released: 0 V. At the Pi's boot, the MOS module's output with a floating input is not stated (doc) | `W:wiring/out/terminals.csv:51, 105`; `W:wiring/out/wire-list.csv:116-117, 131, 182`; `FT/control/io-list.csv:59`; `FT/shop/out/jan4.csv:293`; `FT/parts.csv:40` | doc |
+| J4-2 | `FIN2` (IN2, TRACE_SAMPLE) | the + side of valve G-04's coil (2-way, normally closed, 24 VDC; not bought), switched by relay KA4 from the Pi's GPIO 23 through MOS module U4 | X3:22 (V4+, from KA4:14), then X4:28 and `scan_status` core 2 | 24 V while the coil is energized (doc) | about 4 to 4.4 mA into the board (est); the coil is about 10 W (doc) | follows the supervisor: on when `o2_pct` is under 1.5 %, off at the vent (code) | high = coil energized | reads as valve shut: permit P1 false | Pi off or KA4 released: 0 V. At the Pi's boot, the MOS module's output with a floating input is not stated (doc) | `W:wiring/out/terminals.csv:51, 105`; `W:wiring/out/wire-list.csv:116-117, 131, 182`; `FT/control/io-list.csv:59`; `FT/shop/out/jan4.csv:293`; `FT/parts.csv:40` | doc |
 | J4-3 | `FIN3` (IN3, SAFETY_OK) | Omron G9SE-201 safety relay (A1; not bought), auxiliary output X1 | A1:X1, wire 330-4 to X4:29, then `scan_status` core 3 | 24 V while the safety outputs are closed (ds) | about 4 to 5 mA into the board (est). X1 is a PNP output, 100 mA, shared with K3's coil, the Pi's opto and K5's coil (ds, doc) | "Outputs drop within 15 ms" (ds); X1's own delay is not given. The firmware polls IN3 every 1 ms (doc) | high = chain closed | reads "chain open": the firmware stops the list and refuses ARM (doc). No hardware permit uses IN3 | the same: X1 low | `W:wiring/out/wire-list.csv:83-85, 183`; `FT/control/io-list.csv:34`; `FT/control/README.md:376-380`; `FW:control/xy2-100/PROTOCOL.md:303-305`; `SC/design/spec.md:203` | ds; doc |
 | J4-4 | `FIN4` (IN4, host heartbeat) | "(USB GPIO adapter, issue 549)". No part, no order, no program | wire 851-1 to X4:30 (22 AWG, no length given), then `scan_status` core 4 | 3.3 to 5 V logic only (doc). X4:30 is on the 24 V strip, next to X4:31 | about 4.5 mA at 3.3 V, about 8 mA at 5 V (est). At 24 V: 48.5 mA and 1.1 W in a 0.25 W resistor (est) | 20 Hz or more (spec, wiring plan) or "10 Hz or more" (design script). Permit P2 ends about 250 ms after the last edge: 162-333 ms (est, simulated) | toggling; falling edges count | permit P2 false: the latch can't be set, so no gate | the same | `W:wiring/out/wire-list.csv:184`; `W:wiring/out/core-maps.csv:127`; `SC/kicad/design.py:357`; `SC/design/spec.md:104, 204`; `SC/review/2026-12-23/machine-fit/REPORT.md:19-24`; `SC/README.md:120` | doc; none for the source |
 | J4-5 | `0V_F` | the cabinet's 0 V | X4:32, one twin ferrule with J1's 0 V core; `scan_status` core 5 | 0 V | return of the four inputs | - | - | all four inputs read false | - | `W:wiring/out/terminals.csv:109`; `W:wiring/out/core-maps.csv:128` | doc |
@@ -98,7 +102,7 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
 | board pin | net | other end: part | its terminal or pin | voltage | current | timing | polarity | state when unplugged | state when the other end is unpowered | source | kind |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | J9-1, J9-2 | `BTN_RC`, `GND` | "a panel push button on the box". No part chosen, no hole in the box, on no parts list | - | 3.3 V through a 10 kΩ pull-up (doc) | - | debounce 10 kΩ and 100 nF (doc) | closing to `GND` = RESET, momentary | RESET only from SW2, inside the closed box | - | `SC/kicad/design.py:427-433`; `SC/design/spec.md:111-114, 211`; `SC/enclosure/README.md:140-151`; `INST/README.md:22-25` | doc; none for the button |
-| Pico 2 micro-USB | VBUS, D+, D−, `GND` | the host: a Pi 5 (planned, not bought), a lab laptop (bench), or a PC (older documents) | a host USB-A port; a 2 m A to micro-B cable on the box's parts list; on no wiring table; no cabinet gland | 5 V | not stated | USB CDC; the firmware stops the list 250 ms after the last valid packet (doc) | - | list stops after 250 ms; the Pico keeps running on the board's 5 V | the same | `SC/design/spec.md:15, 36, 43-44`; `SC/enclosure/README.md:146, 219-222, 274`; `FW:control/xy2-100/PROTOCOL.md:31-33, 94, 314`; `FT/shop/rubber-duck-dec18.md:1685`; `INST/CABLES.md:33` | doc |
+| Pico 2 micro-USB | VBUS, D+, D−, `GND` | the host: a Pi 5 (planned, not bought), a lab laptop (bench), or a PC (older documents) | a host USB-A port; a 2 m A to micro-B cable on the box's parts list; on no wiring table; no cabinet gland | 5 V | not stated | USB CDC; the firmware stops the list 250 ms after the last valid packet (doc) | - | list stops after 250 ms; the Pico keeps running on the board's 5 V | the same | `SC/design/spec.md:15, 36, 43-44`; `SC/enclosure/README.md:146, 219-222, 274`; `FW:control/xy2-100/PROTOCOL.md:31-33, 94, 314`; `FT/shop/rubber-duck-dec18.md:1685`; `INST/CABLES.md:33`; `INST/noise/NOISE.md:343-345` | doc |
 | J6 (not fitted) | W5500 Ethernet header | nothing | - | - | - | - | - | - | - | `SC/kicad/design.py:198-202`; `SC/design/spec.md:208-209`; `SC/enclosure/README.md:151` | doc |
 | J7 (not fitted) | `AUX1` (layer marker), `AUX2` (a copy of the final gate through 47 Ω), `GND`, `GND` | the PicoScope, bought "later" | - | 3.3 V logic | - | - | - | - | - | `SC/kicad/design.py:184-187`; `SC/design/spec.md:210`; `FT/budget-35k/decisions.csv:2` | doc |
 
@@ -106,7 +110,7 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
 
 | board pin | net | other end: part | its terminal or pin | voltage | current | timing | polarity | state when unplugged | state when the other end is unpowered | source | kind |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| the box's M5 stud | the box (chassis) | the cabinet's PE | the cabinet's "PE stud" in one file, its "PE bar" in another; 4 mm² green/yellow, 1 m on the box's parts list; in no wire list | PE | - | - | - | the box is earthed only through R37 and the 24 V return, and the cable shields | - | `SC/README.md:135-136, 155`; `SC/enclosure/README.md:148, 269`; `INST/CABLES.md:34` | doc |
+| the box's M5 stud | the box (chassis) | the cabinet's PE | the cabinet's "PE stud" in one file, its "PE bar" in another; 4 mm² green/yellow, 1 m on the box's parts list; in no wire list | PE | - | - | - | the box's other paths to earth are R37 with the 24 V return, and the cable shields (read from the rows below; no document states it) | - | `SC/README.md:135-136, 155`; `SC/enclosure/README.md:148, 269`; `INST/CABLES.md:34` | doc |
 | MH3 | `CHASSIS_E`; R37 0 Ω to `GND` | the box, through a metal standoff | - | - | 85 % of the board's return flows in the PE strap (est, model) | - | - | - | - | `SC/kicad/design.py:131, 449-452`; `INST/README.md:97-102` | doc; est |
 | MH2 and the DB-25 shell | `CHASSIS`; R23 1 MΩ and C32 4.7 nF to `GND_H` | the box; the XY2-100 cable's braid | - | - | - | - | - | - | - | `SC/kicad/design.py:254, 261-262, 449-452` | doc |
 | the hood's glands | the box | the shields of the laser lead and the status cable | wiring plan: every shield lands at the cabinet end only. Box design: both shields end all round in the glands | - | - | - | - | - | - | `W:wiring/README.md:240-241`; `SC/enclosure/README.md:12-14`; `INST/CABLES.md:14-16` | doc (two rules) |
@@ -128,7 +132,9 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
 - Nobody has this unit's manual or pin-outs. "The 2015 laser's connector, pins and interlock wiring are read
   from its own manual when it arrives." (`W:wiring/README.md:231-232`.) The questions for IPG ask for "the
   pin-outs of ANALOG CONTROL (DA-15), INTERLOCK and RESET (M12) and the RS-232 port (pins, baud)"
-  (`FT/shop/out/questions-dec19.md:87-89`). They are drafted, not sent: "Nobody has been contacted." (`:4`.)
+  (`FT/shop/out/questions-dec19.md:87-89`). They are drafted, not sent: "Nobody has been contacted." (`FT/shop/out/questions-dec19.md:4`.)
+  None of the seven IPG questions (`FT/shop/out/questions-dec19.md:69-91`) asks about the MODULATION INPUT (polarity, impedance, the open
+  input) or whether any common is tied to chassis (searched the file).
 - Every electrical figure below is from the guide for the 24-pin generation. Its connector is a 24-pin Harting,
   and "DB-25, DA-15 and BNC inputs: **not found in this guide.**" (`INST/sources/FACTS.md:440-443`.)
 - A model-specific IPG specification sheet is on a university server under a confidentiality notice. The other
@@ -143,8 +149,8 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
 |---|---|---|---|
 | Connector | BNC | `FT/parts.csv:2` | doc (photos) |
 | Level | "5 to 24 VDC" | `INST/sources/FACTS.md:444-446` | ds (sister) |
-| Current | "6 mA (sink)" | same | ds (sister) |
-| Response | "typical response time 20 µs" | same | ds (sister) |
+| Current | "6 mA (sink)" | `INST/sources/FACTS.md:444-446` | ds (sister) |
+| Response | "typical response time 20 µs" | `INST/sources/FACTS.md:444-446` | ds (sister) |
 | Highest rate, rise and fall, shortest pulse | "**not found in the guide.**" The control plan's table has "≤ 50 kHz" in its guide column | `INST/sources/FACTS.md:451-453`; `FT/control/README.md:496` | none for this unit |
 | Polarity | "The IPG's modulation input is active high" (board spec); "LASERON active high" (I/O list) | `SC/design/spec.md:130-131`; `FT/control/io-list.csv:5` | doc; no data-sheet line quoted |
 | Isolation | the pair is "differential" and "isolated" | `INST/sources/FACTS.md:447` | ds (sister) |
@@ -166,7 +172,7 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
 | Connector | DA-15, pins not mapped | `FT/parts.csv:2` | doc (photos) |
 | Does this unit have one | an arrival check: "whether this unit has an analog input at all, or takes its power only over RS-232" | `FT/control/README.md:497` | doc |
 | Range | "1 to 10 VDC = 10 to 100 % setpoint" | `INST/sources/FACTS.md:457-459` | ds (sister) |
-| Current | "1 mA (sink)" | same | ds (sister) |
+| Current | "1 mA (sink)" | `INST/sources/FACTS.md:457-459` | ds (sister) |
 | Impedance | about 10 kΩ, an inference: "The guide gives no impedance." | `INST/sources/FACTS.md:460` | est |
 | Response | "typical response 20 µs" (the guide, as INST read it); "100 us" (I/O list); "100 µs" (control plan) | `INST/sources/FACTS.md:458`; `FT/control/io-list.csv:6`; `FT/control/README.md:497` | ds (sister); doc |
 | Below 1 V | "**not stated.**" IPG "recommends the integrator sets the voltage on this pin to zero volts" when emission, the laser's supply or mains is off | `INST/sources/FACTS.md:461-463` | ds (sister) |
@@ -186,7 +192,7 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
   "not a safety function" (`INST/sources/FACTS.md:474-477`). *ds (sister).*
 - Emission also needs both interlock loops closed, the remote key (the key switch's third contact:
   `W:wiring/out/core-maps.csv:8-9, 24-25`) and LASER START (the station's START button to the laser's remote
-  START: `core-maps.csv:12-13, 26-27`). On this unit the START input may be the RESET connector: "24-pin: 10-11;
+  START: `W:wiring/out/core-maps.csv:12-13, 26-27`). On this unit the START input may be the RESET connector: "24-pin: 10-11;
   EOS: RESET connector?" (`FT/control/io-list.csv:10`). *doc.*
 - "Emission = laser supply active AND EMON (software, RS-232) AND LASERON (RTC5 gate)."
   (`FT/control/ftctl/interlock.py:10`.) After `EMON` the log line reads "emission enabled; the RTC5's LASERON
@@ -226,14 +232,15 @@ the connectors" (`FT/shop/out/jan4.csv:263`; `INST/CABLES.md:30`).
   |---|---|---|
   | Error/Ready | X4:17 | opto U10.4, Pi GPIO 19 `LASER_READY` |
   | Power supply active | X4:18 | opto U10.2, Pi GPIO 15 `LASER_PS_ACTIVE`; the stack light's amber |
-  | Emission ON | X4:19 | opto U10.3, Pi GPIO 16 `LASER_EMISSION`; the stack light's red; the station's EMISSION lamp. "three loads on one 100 mA output: about 25 mA in all (estimate)" |
-  | Common | X4:20 | the cabinet's 0 V, from X2:7 (`wire-list.csv:39`), which is bonded to PE at X2:8 (`wire-list.csv:31`) |
+  | Emission ON | X4:19 | opto U10.3, Pi GPIO 16 `LASER_EMISSION`; the stack light's red; the station's EMISSION lamp. "three loads on one 100 mA output: about 25 mA in all (estimate)" (`W:wiring/out/core-maps.csv:22`) |
+  | Common | X4:20 | the cabinet's 0 V, from X2:7 (`W:wiring/out/wire-list.csv:39`), which is bonded to PE at X2:8 (`W:wiring/out/wire-list.csv:31`) |
 
 - Those wires carry "the laser's own 24 V, live with the cabinet off" (`W:wiring/out/wire-list.csv:141`).
 - Whether this unit has these outputs, and on which connector, is not known. The arrival table says "which
   exist; their voltage" (`FT/control/README.md:499`). The cable's far end is "laser control socket (connector
-  and pins open until the 2015 laser arrives)" (`W:wiring/out/field-cables.csv:13`). The listing photos show no
-  24-pin connector (`FT/parts.csv:2`).
+  and pins open until the 2015 laser arrives)" (`W:wiring/out/field-cables.csv:13`). The panel shows "INTERLOCK,
+  MODULATION INPUT and RESET connectors, not the 24-pin and 8-pin connectors of the guide"
+  (`FT/control/ftctl/hw/ipg.py:9-10`).
 - Use in the supervisor, while armed: `LASER_PS_ACTIVE` low is LASER_FAULT; `LASER_READY` low forces a status
   read (`FT/control/ftctl/supervisor.py:315-316, 321-324`).
 
@@ -283,7 +290,8 @@ From `FT/control/README.md:493-502, 508-516`, `FT/parts.csv:2` and `FT/control/f
 
 **2.1 The chain, as drawn in the wiring plan**
 
-From `W:wiring/out/core-maps.csv:2-13, 33-41, 46-49, 58-63` and `W:wiring/out/wire-list.csv:32-34, 75-94, 183`:
+From `W:wiring/out/core-maps.csv:2-13, 33-41, 46-49, 58-63` and `W:wiring/out/wire-list.csv:32-34, 75-94, 183`.
+The words on X1 are the I/O list's (`FT/control/io-list.csv:34`):
 
 ```
 Omron G9SE-201 (A1): 24 VDC from X2:2 and X2:6; T33 strapped to +24 V = manual reset
@@ -316,7 +324,7 @@ beside the relay
 | Safety relay | Omron G9SE-201, 24 VDC, 3 W; PL e, Category 4 (ds); the sheet gives no PFHd | Jan 4 list, not bought | `FT/control/README.md:371`; `S:install/safety-pl.md:163-164`; `FT/shop/out/jan4.csv:247` |
 | E-stop | IDEC XW1E-BV403M-R, 3 NC | Jan 4 list | `FT/shop/out/jan4.csv:254` |
 | Lid switch | Omron D4NS-2CF with a D4DS-K1 key; 2 NC direct opening + 1 NO | Jan 4 list | `FT/shop/out/jan4.csv:248-249`; `FT/control/io-list.csv:36` |
-| Beam-tube switches | two, one on each half-shell, in series | Jan 4 list (two D4NS-2CF in all, with the lid's) | `W:wiring/out/core-maps.csv:58, 61`; `FT/shop/out/jan4.csv:249` |
+| Beam-tube switches | two, one on each half-shell, in series (three switches with the lid's) | Jan 4 list: two D4NS-2CF in all | `W:wiring/out/core-maps.csv:58, 61`; `FT/shop/out/jan4.csv:249` |
 | Key | three NO contacts in the I/O list; the Jan 4 part has 1 NO + 1 NC; the wiring plan's part has 3 NO | Jan 4 list | `FT/control/io-list.csv:38`; `FT/shop/out/jan4.csv:252`; `W:wiring/out/bom-rows.csv:17` |
 | Temperature switches | four Sensata-Airpax 67L075 bimetals, NC, 75 °C: two on the beam tube, two on the window ring | Jan 4 list | `FT/control/io-list.csv:39`; `FT/shop/out/jan4.csv:250` |
 | SAFETY RESET | IDEC HW1B-M1F10-S, blue, 1 NO | Jan 4 list | `FT/shop/out/jan4.csv:251` |
@@ -331,7 +339,7 @@ beside the relay
   9 mA at 24 V (ds; `FT/cad/ft_electrical.py:1034`). The Pi's opto input is about 4.9 mA (est;
   `W:control/io-list.csv:72`). The board's IN3 adds "about 5 mA, estimate" (`W:wiring/out/wire-list.csv:183`).
 - Reset: manual, by the SAFETY RESET button, "T32 OFF -> ON -> OFF, >= 250 ms" (ds; `FT/control/io-list.csv:31`).
-  The relay may start "2 s after power-up" or later (ds; `io-list.csv:28`). "A mismatch between the channels
+  The relay may start "2 s after power-up" or later (ds; `FT/control/io-list.csv:28`). "A mismatch between the channels
   latches until both open" (ds; `FT/control/README.md:379-380`).
 - Restart of emission takes a person: the key, SAFETY RESET and LASER START
   (`FT/control/custom-control/README.md:171-172`). After a mains cut "Nothing hazardous restarts by itself"
@@ -349,25 +357,25 @@ beside the relay
 | The safety path in all | "up to 515 ms"; "up to 1,015 ms" with one loop failed | `S:install/safety-pl.md:280-281` | doc |
 | X1 relative to the safety outputs | not given | - | none |
 | Firmware on IN3 | next 1 ms poll; analog at 0 within about 50 µs | `FW:control/xy2-100/PROTOCOL.md:303-305` | doc |
-| Numbers written for the Laser Safety Officer | "laser gate (12 µs) and wiring, 1 ms"; "safety relay into the laser's interlock loop, 20 ms"; "a slow path, 100 ms" | `FT/day0/lso-numbers.md:23-25` | est ("Estimates for the request", `:3`) |
+| Numbers written for the Laser Safety Officer | "laser gate (12 µs) and wiring, 1 ms"; "safety relay into the laser's interlock loop, 20 ms"; "a slow path, 100 ms" | `FT/day0/lso-numbers.md:23-25` | est ("Estimates for the request", `FT/day0/lso-numbers.md:3`) |
 
 **2.5 The performance-level calculation's assumptions (PR 500, not merged)**
 
 - Result: "**As drawn, the lid, beam-tube and E-stop functions reach PL c, not PL d. The key reaches PL b.**
   All four are under their PLr." (`S:install/safety-pl.md:19-20`.)
 - Why: the lid and the tube's two halves "are open together on every build", which gives diagnostic coverage
-  "none" for the series string (`:21-26`). The key "has no direct-opening contacts in the chain" (`:27-29`).
-- The fixes are not funded: "None of this is in the now list." (`:65`.)
-- Logic: the G9SE-201 at PL e, Category 4; no PFHd in its sheet (`:163-164`).
+  "none" for the series string (`S:install/safety-pl.md:21-26`). The key "has no direct-opening contacts in the chain" (`S:install/safety-pl.md:27-29`).
+- The fixes are not funded: "None of this is in the now list." (`S:install/safety-pl.md:65`.)
+- Logic: the G9SE-201 at PL e, Category 4; no PFHd in its sheet (`S:install/safety-pl.md:163-164`).
 - Output: the laser's loops at Category 3, PL d, from the generic guide; "whether the rating covers it stays the
-  open question CTL-OUT-IPG" (`:165-172`).
+  open question CTL-OUT-IPG" (`S:install/safety-pl.md:165-172`).
 - Common-cause score, one line: "the 24 V control supply is fused (Q3) and PELV; contacts run far below rating
-  (24 V, 5 mA)" (`:235`). Q3 is the breaker on the supply's mains side (`W:wiring/make_wiring.py:63`). The wire
+  (24 V, 5 mA)" (`S:install/safety-pl.md:235`). Q3 is the breaker on the supply's mains side (`W:wiring/make_wiring.py:63`). The wire
   list has no fuse on the 24 V control bus; its only DC fuse is on the heater bus
   (`W:wiring/out/wire-list.csv:100-101`).
-- The channels need separate cables to score: "required here" (`:313`).
+- The channels need separate cables to score: "required here" (`S:install/safety-pl.md:313`).
 - Open items, among others: the required level may be e; the lid's opening time against 515 ms is "not measured";
-  validation is "not done" (`:303-304, 314, 316`).
+  validation is "not done" (`S:install/safety-pl.md:303-304, 314, 316`).
 - The base branch's control plan still says "No Performance Level calculation" (`FT/control/README.md:656-657`).
 
 **2.6 Every place that leans on the board, its gate, its watchdogs, its permits or firmware to protect people**
@@ -386,7 +394,7 @@ beside the relay
 4. `FT/control/README.md:152`: the fault table's hardware column for INTERLOCK_OPEN: "the G9SE opens both laser
    loops; K3 pulls the RTC5's /STOP low".
 5. `FT/control/io-list.csv:40` (row S-13, group SAFETY): "chain open -> /STOP low -> list stopped without
-   software". Row S-16 (`:43`): "X1 also drops K3, so a dark sign and a stopped list go together."
+   software". Row S-16 (`FT/control/io-list.csv:43`): "X1 also drops K3, so a dark sign and a stopped list go together."
 6. `FT/control/custom-pcbs/README.md:541` lists "K3 (the scan controller's /STOP from the chain)" among the
    chain's parts.
 7. `FT/day0/lso-numbers.md:23-24`: the stop times prepared for the Laser Safety Officer are 1 ms through the gate
@@ -399,7 +407,7 @@ k3_stop cable serve instead and these stay unwired." (`W:wiring/make_wiring.py:2
 to the RTC4 (`W:wiring/out/wire-list.csv:89-90`), and no RTC4 was bought (`FT/budget-35k/decisions.csv:43`). What
 takes K3's place is IN3, which is "firmware only" (`SC/design/spec.md:203`): the firmware reads it "At the next
 1 ms poll" (`FW:control/xy2-100/PROTOCOL.md:304`). FW-10 says so: "On the RTC4 the same signal reaches /STOP
-through K3", "so the two paths match" (`firmware-requirements.md:51`). No document restates items 1 to 7 for the
+through K3", "so the two paths match" (`FT/control/custom-control/firmware-requirements.md:51`). No document restates items 1 to 7 for the
 firmware path. That last sentence is my reading of the documents side by side, not a quote.
 
 *Places where the gate is the only thing holding the beam off once emission is enabled:*
@@ -423,7 +431,7 @@ firmware path. That last sentence is my reading of the documents side by side, n
     the hardware permit (A7)".
 16. `FT/control/custom-control/README.md:243`: the top score is for an addition that "removes a path to fire or
     injury that today rests on software alone, or is the only protection on its path". The gate-permit section
-    (A12) scores "3 / 5" and the firmware's list checks (A13) "n/a / 5" (`:268-269`).
+    (A12) scores "3 / 5" and the firmware's list checks (A13) "n/a / 5" (`FT/control/custom-control/README.md:268-269`).
 17. `FT/control/custom-control/README.md:262` (A7): "until wired, the operator reads the analyzer before LASER
     START (written procedure)".
 18. `FT/control/custom-control/gate-permit-board.md:81-82`: "P1 is fire protection, so it belongs on the `now`
@@ -451,13 +459,13 @@ budget lines (searched).
   calculation."
 - `FT/control/custom-control/firmware-requirements.md:31-32`: "None of this is a personnel safety function.
   People are protected by the G9SE chain, which opens the laser's own interlock loops whatever the controller
-  does." FW-10 (`:51`): "It is redundant with the chain, not a substitute for it."
+  does." FW-10 (`FT/control/custom-control/firmware-requirements.md:51`): "It is redundant with the chain, not a substitute for it."
 - `FT/control/custom-control/README.md:171-174`: "**People's safety never runs through code.**" And: "no software
   output may close, bypass or reset the chain".
 - `FT/control/custom-pcbs/README.md:25`: "**Nothing in the safety chain goes on a custom board.**" Row 12
-  (`:71`): "**not the safety chain**"; "It protects the laser, the optics and the bed from software, not people".
+  (`FT/control/custom-pcbs/README.md:71`): "**not the safety chain**"; "It protects the laser, the optics and the bed from software, not people".
 - `FW:control/xy2-100/README.md:208-209`: "the controller only *reads* SAFETY_OK through an optocoupler and never
-  sits in the chain". And `:293-294`: "No software, PLC or Pico sits in it."
+  sits in the chain". And `FW:control/xy2-100/README.md:293-294`: "No software, PLC or Pico sits in it."
 - `S:install/safety-pl.md:289-290`: "the uncertified K3 path can't count toward the stopping time".
 - `FT/control/README.md:42-44` and `FT/day0/safety-equipment.md:50-52`: emission only through the hardware chain;
   "software can only request emission"; "`ftctl` has no service, bypass or override mode."
@@ -470,8 +478,8 @@ budget lines (searched).
 **3.1 IN1, O₂ OK**
 
 - **Device.** The Alpha Omega Series 3000 trace analyzer, used, due Dec 23 (`FT/budget-35k/bought.csv:5`). "it
-  samples the CB75's 1/8 NPT tap through 1/4 in. PTFE and G-04" (`FT/parts.csv:80`). It is fed 24 VDC on
-  terminals 29 and 30 from X3:36 (`W:wiring/out/core-maps.csv:98-99`).
+  samples the CB75's 1/8 NPT tap through 1/4 in. PTFE and G-04" (`FT/parts.csv:80`). Its supply is 18-32 VDC:
+  terminal 29 (+) from X3:36 and terminal 30 (−) to X3:41 (`W:wiring/out/core-maps.csv:98-99`).
 - **Terminal and contact.** Open. Core 5 puts +24 V on "alarm relay COM"; core 6 returns from "alarm relay
   contact, closed while O2 is OK", with the note "set the alarm (fail-safe, NO or NC) from the analyzer's manual
   on arrival: OPEN" (`W:wiring/out/core-maps.csv:102-103`). "The analyzer's alarm setting stays open until it
@@ -493,7 +501,7 @@ budget lines (searched).
 - **Route.** Analyzer terminals, `ao3000` cable cores 5 and 6, X3:36 and X4:27, `scan_status` core 1, J4-1. Both
   cables' shields land at the cabinet only (`W:wiring/out/core-maps.csv:106, 130`).
 - **Unplugged or unpowered.** See the table. The other reviewer's line: "**The analyzer's relay must be set
-  fail-safe**"; "Otherwise a dead analyzer reads "O₂ OK"" (`INST/CABLES.md:99-101`).
+  fail-safe**"; otherwise, it says, a dead analyzer reads as O₂ OK (`INST/CABLES.md:99-101`).
 - **Set point.** Nobody has set one, and no document says who will. The permit's design says the analyzer "reads
   under the 1,500 ppm trip" (`FT/control/custom-control/gate-permit-board.md:15`), and addition A7 says
   "(fail-safe, at the 1,500 ppm trip)" (`FT/control/custom-control/README.md:262`). The supervisor's values are
@@ -521,23 +529,24 @@ budget lines (searched).
 - **What switches it.** Pi GPIO 23, MOS module U4, relay KA4's coil, KA4:14, X3:22
   (`W:wiring/out/wire-list.csv:116-117, 131`). On the MOS modules: "The data sheet doesn't say what a floating
   input does, so fit pull-downs or check the outputs at the Pi's boot" (`FT/parts.csv:40`).
-- **Suppressor.** None is written for G-04 (`W:wiring/out/core-maps.csv:82-84`). The wiring plan's
-  flyback note (`W:wiring/tables.md:264`) is on valve G-01's plug only. `INST/CABLES.md:92-94` reads it as
-  applying to G-04; the core map does not show one.
+- **Suppressor.** None is written for G-04 (`W:wiring/out/core-maps.csv:82-84`). The wiring plan's one
+  flyback note, "a flyback diode or an LED-suppressor plug at the valve (estimate", is on valve G-01's plug
+  (`W:wiring/out/core-maps.csv:71`; `W:wiring/out/tables.md:264`). `INST/CABLES.md:92-94` reads it as applying to
+  G-04; the core map does not show one there.
 - **When the supervisor switches it** (`FT/control/ftctl/supervisor.py`):
-  - off at `connect()` (`:453-457`);
-  - on in the purge, when `o2_pct` is under `trace_open_below_pct`, 1.5 % (`:468-472`;
+  - off at `connect()` (`FT/control/ftctl/supervisor.py:453-457`);
+  - on in the purge, when `o2_pct` is under `trace_open_below_pct`, 1.5 % (`FT/control/ftctl/supervisor.py:468-472`;
     `FT/control/ftctl/config.py:37`);
-  - off at the vent (`:883-886`);
-  - `safe_stop()` does not switch it off (`:899-933`), and the Pi node's own watchdog does not either: it drops
+  - off at the vent (`FT/control/ftctl/supervisor.py:883-886`);
+  - `safe_stop()` does not switch it off (`FT/control/ftctl/supervisor.py:899-933`), and the Pi node's own watchdog does not either: it drops
     only `HEAT_EN`, `VIBRATOR`, `LEDS` and `BLOWER` (`FT/control/ftctl/hw/pinode.py:118-123`).
 - **The valve opens only on a sensor the budget has deferred.** `o2_pct` is the percent-range transmitter on the
-  exhaust, MCC 128 channel 1 (`FT/control/ftctl/hw/pinode.py:37`; `config.py:41`). The budget's decision:
+  exhaust, MCC 128 channel 1 (`FT/control/ftctl/hw/pinode.py:37`; `FT/control/ftctl/config.py:41`). The budget's decision:
   "Exhaust percent-O2 transmitter (G6)", "later", "no percent-range O2 reading on the exhaust; the lid opens
   after a timed air purge" (`FT/budget-35k/decisions.csv:16`). The wiring plan agrees: "The exhaust OX-6 (G-06)
   and its 4-core cable are `later`, with G6." (`W:wiring/README.md:256`.) With no transmitter the channel reads
-  "NaN below 3.6 mA (open loop or a failed transmitter)" (`pinode.py:48-51`), and the supervisor then raises
-  O2_HIGH, "signal lost" (`supervisor.py:288-294`). PR 510's supervisor does the same (`PR510:supervisor.py:349-354,
+  "NaN below 3.6 mA (open loop or a failed transmitter)" (`FT/control/ftctl/hw/pinode.py:48-51`), and the supervisor then raises
+  O2_HIGH, "signal lost" (`FT/control/ftctl/supervisor.py:288-294`). PR 510's supervisor does the same (`PR510:supervisor.py:349-354,
   728-731`). No other code path sets TRACE_SAMPLE on (searched both versions). So as coded and as budgeted, IN2
   never goes true. That is two facts side by side; no document states it.
 
@@ -586,7 +595,7 @@ budget lines (searched).
 - **Hold-up.** 20 ms at 115 VAC and full load (ds; `S:install/ups.md:131`). At the real load: not computed. The
   UPS "waits for a later budget", and "A power cut ends the build in progress." (`S:install/ups.md:12-18`.)
 - **What else is on the supply.** The control budget's row: the safety relay, two SOLO controllers, the CN708,
-  K1 to K4, the analyzer, two room and exhaust O₂ monitors, four valves, lamps, the fan, LEDs, the vibrator, and
+  K1 to K4, the trace analyzer, two OX-6 O₂ monitors, four valves, lamps, the fan, LEDs, the vibrator, and
   the opto and relay boards: 70 W typical, 140 W max (est; `FT/control/power-budget.csv:6`). The board is not in
   that row. A later note adds "the scan board's 0.1-0.15 A (estimate)" (`FT/shop/rubber-duck-dec18.md:1616`).
 - **What else is on the board's branch.** X2:3 feeds the field group by one 18 AWG wire (wire 200-5). X3:33-38
@@ -618,7 +627,7 @@ budget lines (searched).
   (`W:wiring/out/terminals.csv:22-27`; `W:wiring/out/wire-list.csv:173-176`). They sit on rail A in the cabinet
   (`FT/shop/rubber-duck-dec18.md:1614`). Each gives 15 V, 8.55 A at 115 VAC (ds; `INST/sources/FACTS.md:582`).
   The head wants "±(15 +1.5) V DC, max. 3 A (max. 6 A for hurrySCAN 20-30)" (ds, quoted at
-  `rubber-duck-dec18.md:1614`). Status: "pending", "no order email through Dec 22"
+  `FT/shop/rubber-duck-dec18.md:1614`). Status: "pending", "no order email through Dec 22"
   (`FT/budget-35k/bought.csv:15`).
 - **What switches them.** Q2 only, a C6 breaker for both (`W:wiring/make_wiring.py:62`), behind Q1. No DC
   switch, no contactor, no rail fuses in the wire list. The I/O list asks to "fuse each rail; switch both rails
@@ -634,27 +643,28 @@ budget lines (searched).
   first" (`FT/control/README.md:524-525`). The cable is 3 × 1.5 mm² shielded as drawn
   (`W:wiring/out/field-cables.csv:8`) and 12 × 20 AWG shielded on the Jan 4 list (`FT/shop/out/jan4.csv:25`).
 - **XY2-100 cable.** "Belden 8105 class", 5 pairs 24 AWG, foil and braid, 10 ft, vendor not chosen
-  (`FT/shop/out/jan4.csv:26`). DB-25 male solder cups at both ends, in metal hoods (`jan4.csv:27, 208`). A
-  molded, untwisted DB-25 cable is the bench stand-in (`jan4.csv:12`). It is on no wiring table
+  (`FT/shop/out/jan4.csv:26`). DB-25 male solder cups at both ends, in metal hoods (`FT/shop/out/jan4.csv:27, 208`). A
+  molded, untwisted DB-25 cable is the bench stand-in (`FT/shop/out/jan4.csv:12`). It is on no wiring table
   (`INST/CABLES.md:29`). "**The braid is required**" (`SC/README.md:125`). Where the braid lands at the head is
   not decided (`INST/CABLES.md:56-59`).
 - **Cooling water.** "Typical water requirements 5 l/min at Δp < 0.1 bar" and "p < 4 bar" (ds, quoted at
-  `FT/shop/rubber-duck-dec18.md:830`). "5 L/min is "typical", not a minimum." "Neither sheet gives a minimum
-  flow, a water temperature or a laser power above which water is needed." (`:833-839`.) "The head needs about
-  1 L/min, not 5." (est, model; `:840`.) The head has "two WATER and one AIR push-in fitting"
+  `FT/shop/rubber-duck-dec18.md:830`). The note calls 5 L/min "typical", "not a minimum". "Neither sheet gives a minimum
+  flow, a water temperature or a laser power above which water is needed." (`FT/shop/rubber-duck-dec18.md:833-839`.) "The head needs about
+  1 L/min, not 5." (est, model; `FT/shop/rubber-duck-dec18.md:840`.) The head has "two WATER and one AIR push-in fitting"
   (`FT/parts.csv:13`).
 - **Flow switch.** The I/O list adds one in the head's return, to Pi GPIO 2 `WATER_OK`, marked "addition
   (estimate)" (`FT/control/io-list.csv:26`). The supervisor raises COOLING_FAULT, "scan head cooling water flow
   lost", while armed (`FT/control/ftctl/supervisor.py:317-318`). The latest cooling layout takes it away: "Head's
   branch: 1/4 in. needle valve and a spinner flow indicator", and "L11's switch moves to the dump's tap line"
   (`FT/shop/rubber-duck-dec18.md:1014`; `FT/shop/out/jan4.csv:210`). The loop's one flow switch goes "in the
-  laser's line after the head's tee" (`rubber-duck-dec18.md:1008`). The chiller is not bought.
+  laser's line after the head's tee" (`FT/shop/rubber-duck-dec18.md:1008`). The chiller is not bought.
 - **Mirror air.** "clean dry air, 20 L/min at dp < 2 bar" (ds, brochure for the family;
   `FT/control/io-list.csv:27`).
 - **With no commands, or no power.** Not found. "Cable type, maximum length, shield termination, ±15 V current
   and ripple for the hurrySCAN 25, supply sequencing, the status word's bit layout, operating temperature and
   humidity: **not found.**" (`INST/sources/FACTS.md:511-513`.) Where the mirrors go, and whether the head
-  reports it, has no source.
+  reports it, has no source. The four drafted questions for SCANLAB ask about the pin-out, the current draw,
+  running dry and the mirror geometry, not about this (`FT/shop/out/questions-dec19.md:151-158`).
 - **What the board sees.** The status line reads high "with the head unplugged or unpowered"
   (`FW:control/xy2-100/PROTOCOL.md:97`). The host driver treats a mask of 0 as "head OK", and 0 is the default
   (`FW:control/ftctl/hw/xy2.py:732, 1258-1260`). This is the lead's S2. The supervisor asks for the head's
@@ -667,7 +677,7 @@ budget lines (searched).
 | Answer | Where | Lines |
 |---|---|---|
 | A Windows PC runs `ftctl`; the Pi 5 is an I/O node on an Ethernet link | the base supervisor, the I/O list, PR 500, PR 506, PR 510 | `FT/control/ftctl/hw/pinode.py:1-5`; `FT/control/io-list.csv:69`; `S:install/ups.md:84`; `W:wiring/out/field-cables.csv:9`; `PR510:hw/pinode.py:14` |
-| The Pi 5 runs `ftctl` and talks to the board over USB | the firmware branch, the budget's decision, the board spec | `FW:control/xy2-100/README.md:117, 210`; `FT/budget-35k/decisions.csv:30`; `SC/design/spec.md:43-44` |
+| The Pi 5 runs `ftctl` and talks to the board over USB | the firmware branch, the budget's decision, the board spec, the box's parts list ("Pi to the Pico 2") | `FW:control/xy2-100/README.md:117, 210`; `FT/budget-35k/decisions.csv:30`; `SC/design/spec.md:43-44`; `SC/enclosure/out/enclosure_bom.csv:17` |
 | A lab laptop, for the bench | the Dec 18 check, the bring-up program | `FT/shop/rubber-duck-dec18.md:1685`; issue 551, comment of 2026-12-25 06:29 |
 
 - The budget's decision: "none now; the scan controller board (issues 549, 551) drives the head from the Pi" and
@@ -722,8 +732,8 @@ budget lines (searched).
   (`SC/kicad/design.py:431-433`). The permit's design says "A front-panel button resets it"
   (`FT/control/custom-control/gate-permit-board.md:20`), and the board's README says the latch holds "until the
   panel RESET" (`SC/README.md:101`). The box's opening table has no hole for a button
-  (`SC/enclosure/README.md:140-151`), and no button is on the box's parts list, the Jan 4 list or `FT/parts.csv`
-  (searched). "The closed box has no RESET button, so the gate can never be enabled with the lid on."
+  (`SC/enclosure/README.md:140-151`), and no button is on the box's parts list
+  (`SC/enclosure/out/enclosure_bom.csv:2-18`), the Jan 4 list or `FT/parts.csv` (searched). "The closed box has no RESET button, so the gate can never be enabled with the lid on."
   (`INST/README.md:22-23`.) The header's pins are in the board's parts list (`SC/README.md:201`).
 - **Three different buttons.** The board's RESET (SW2 or J9) sets the permit latch. SAFETY RESET on the station
   resets the safety relay. LASER START starts the laser's supply. No document wires one to another.
@@ -752,12 +762,12 @@ budget lines (searched).
 | Date | What | Which answer it changes | Source |
 |---|---|---|---|
 | Dec 18 | The laser, the head, the analyzer and the heater supply were bought. "RTC4 (L5b): not bought. It stays the fallback only if the scan controller board misses its bench gate." No PC either | 6 (no PC on hand); 2 (K3's /STOP has nothing to stop); 5 ("Only A30 can drive the head: no RTC4 or PC was bought.") | PR 294, comment of 2026-12-19 00:19; `FT/budget-35k/decisions.csv:30, 43`; `FT/shop/rubber-duck-dec18.md:1695` |
-| Dec 19 | The cooling loop was redrawn (loop R): one flow switch on the laser's line, a spinner on the head's branch | 5 (no flow switch on the head's branch) | `FT/shop/rubber-duck-dec18.md:873-879, 1008, 1014` |
+| Dec 18-19 | The cooling loop was redrawn (loop R): one flow switch on the laser's line, a spinner on the head's branch | 5 (no flow switch on the head's branch) | `FT/shop/rubber-duck-dec18.md:873-879, 1008, 1014`; `FT/shop/out/jan4.csv:210` |
 | Dec 19 | The Dec 18 check ended with the second request waiting on the laser's labels; "Nobody was contacted" | 1 (pin-outs still unknown) | PR 294, comment of 2026-12-19 02:04 |
 | in the current decisions file | The exhaust percent-O₂ transmitter (G6) is "later" | 3 (the sample valve's only trigger is deferred) | `FT/budget-35k/decisions.csv:16` |
 | Dec 21 | The board's order was "cancelled and refunded Dec 21" for a fix. It is "re-order pending": "about 7-10 working days after the new order", against a bench gate of Jan 12 | all (no board on hand) | PR 294, comment of 2026-12-22 21:18; `FT/budget-35k/bought.csv:8` |
 | Dec 22 | The head's ±15 V supplies: "L6 is still pending." | 5 | PR 294, comment of 2026-12-22 21:19; `FT/budget-35k/bought.csv:15` |
-| Dec 22 | Laser Safety Officer: "nothing new since Dec 16, when he asked about an emission light and signs, written low-power alignment procedures with training, and lockout". Facilities: no work order number yet. EHS: "nothing yet" | 2 (no reply on the stop-time question) | PR 294, comment of 2026-12-22 21:18; `FT/shop/rubber-duck-dec18.md:1260` |
+| Dec 22 | Laser Safety Officer: "nothing new since Dec 16, when he asked about an emission light and signs, written low-power alignment procedures with training, and lockout". Facilities: no work order number yet. EHS: "nothing yet" | 2 (nothing from him since Dec 16; PR 500's stop-time question for him is a to-do, with no record that it was asked) | PR 294, comment of 2026-12-22 21:18; `FT/shop/rubber-duck-dec18.md:1260`; `S:install/safety-pl.md:287` |
 | Dec 23 | The machine-fit review: IN4 is 3.3 to 5 V only; R37 is a second 0 V to PE bond; measure the laser's BNC and DA-15 first | 3, 4, 7 | issue 551, comment of 2026-12-23 01:52; `SC/review/2026-12-23/machine-fit/REPORT.md:19-36` |
 | Dec 25 | A bring-up program run from a laptop, with a second Pico as the host beat (PR 649) | 3, 6 (bench only) | issue 551, comment of 2026-12-25 06:29 |
 | Dec 25 | This review was restarted; the lead posted S1 to S3 | - | issue 551, comments of 2026-12-25 09:13 |
@@ -791,7 +801,7 @@ point; the head's earth and the ±15 V midpoint's bond; which computer is the ho
 11. **K3.** "K3 (the scan controller's /STOP from the chain)" (`FT/control/custom-pcbs/README.md:541`) against a
     contact wired only to the RTC4 fallback (`W:wiring/make_wiring.py:242-243`).
 12. **Which RESET.** "the panel RESET" (`SC/README.md:101`), "A front-panel button"
-    (`gate-permit-board.md:20`), "RESET on the board" (`FW:control/xy2-100/PROTOCOL.md:308`); the box has none.
+    (`FT/control/custom-control/gate-permit-board.md:20`), "RESET on the board" (`FW:control/xy2-100/PROTOCOL.md:308`); the box has none.
 13. **Shields.** The cabinet end only (`W:wiring/README.md:240-241`) against all round at the box
     (`SC/enclosure/README.md:12-14`).
 14. **0 V to PE.** "at one point" (`W:wiring/out/wire-list.csv:31`) against R37's second bond
@@ -814,13 +824,14 @@ point; the head's earth and the ±15 V midpoint's bond; which computer is the ho
     (`FT/shop/rubber-duck-dec18.md:840`).
 21. **The sample valve's trigger.** The supervisor needs `o2_pct` (`FT/control/ftctl/supervisor.py:468-472`); the
     budget defers that sensor (`FT/budget-35k/decisions.csv:16`). The same decision says "the lid opens after a
-    timed air purge", while the code waits on `o2_pct` (`supervisor.py:891`).
+    timed air purge", while the code waits on `o2_pct` (`FT/control/ftctl/supervisor.py:891`).
 22. **The key switch.** 3 NO (`FT/control/io-list.csv:38`; `W:wiring/out/bom-rows.csv:17`), 1 NO + 1 NC
     (`FT/shop/out/jan4.csv:252`), and PR 500 wants two NC (`S:install/safety-pl.md:306`).
 23. **The station.** Five holes with a START button (`W:wiring/out/bom-rows.csv:9, 18`) against four holes and
     no START button (`FT/shop/out/jan4.csv:246`).
 24. **Beam-tube switches.** One (`FT/control/io-list.csv:37`) against two in series
-    (`W:wiring/out/core-maps.csv:58`).
+    (`W:wiring/out/core-maps.csv:58`). With the lid's that is three switches; the Jan 4 list has two
+    (`FT/shop/out/jan4.csv:249`).
 25. **The head's supplies.** "15 V 9.5 A" (`FT/budget-35k/bought.csv:15`) against 8.55 A at 115 VAC
     (`INST/sources/FACTS.md:582`); the power budget still lists "2 x Mean Well LRS-100-15 class"
     (`FT/control/power-budget.csv:4`).
@@ -841,7 +852,10 @@ point; the head's earth and the ±15 V midpoint's bond; which computer is the ho
 
 ## D. No source
 
-Nobody has a source for any of these. Each is either "confirm on arrival" or simply not written.
+Nobody has a source for any of these in the FT-1 documents I read. Each is either "confirm on arrival" or
+simply not written. The sibling file on the makers' public documents lists most of the laser and head items as
+unknown too, and gives a likely status-word layout for item 15
+(`SC/study-rev-a1/review/system/evidence/laser_head_public.md:823, 827-840`).
 
 **Laser**
 
@@ -854,7 +868,7 @@ Nobody has a source for any of these. Each is either "confirm on arrival" or sim
 7. Whether this unit has status outputs, and on which connector.
 8. What the RESET connector does.
 9. Whether this unit has a hardware emission-enable input.
-10. Whether the laser can be read back as "in modulation mode", and by which status bit.
+10. Whether the laser can be read back as being in modulation mode, and by which status bit.
 11. Whether it needs START after a power cycle.
 12. Whether the 2015 unit's loops carry the guide's Category 3, PL d rating; their PFHd.
 
@@ -889,13 +903,18 @@ Nobody has a source for any of these. Each is either "confirm on arrival" or sim
 
 31. The safety relay's PFHd.
 32. How fast the lid can be opened.
-33. The Laser Safety Officer's answer on the stop time, and any reply at all since Dec 16.
+33. The Laser Safety Officer's view of the stop time. PR 500's question for the officer is a to-do
+    (`S:install/safety-pl.md:287`). No document records that it was asked, and nothing new has come from the
+    officer since Dec 16 (PR 294, comment of 2026-12-22 21:18).
 
 ## E. What I did not read
 
 - PR 505's procedure drafts (alignment, lockout, the operating procedure). They are in no local checkout.
 - PR 649's bring-up files, including `pico/host_beat.py`.
 - PR 510 beyond `supervisor.py`, `config.py`, `hw/pinode.py` and `faults.py`.
+- The firmware's C source on PR 556. Of that branch I read the README, `PROTOCOL.md` and the host driver
+  `xy2.py`.
+- The sibling file `laser_head_public.md` beyond its closing lists.
 - The makers' own documents. I used the other reviewer's quotes in `INST/sources/FACTS.md`.
 - The confidential-marked IPG specification sheet named in `INST/sources/FACTS.md:453-456`. It was left alone on
   purpose.

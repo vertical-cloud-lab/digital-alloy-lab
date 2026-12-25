@@ -16,16 +16,16 @@ rest. Here "the board could fail" includes "the machine cannot work with the boa
 
 This file is being written as the review runs. Status: the three leads from the first run are settled (S1-S3),
 the machine model is in `model/`, two more findings came out of it (S4, S5), one from the makers' documents (S6),
-and two from following the wires and the purchase list off the board (S7, S8). Items 2 to 5 are written
-([sequences](2-sequences.md), [beam stopped](3-beam-stopped.md), [safety split](4-safety-split.md),
-[software](5-software.md)); the rest are in progress. The evidence is in two files that helper agents wrote and I
+and four from following the wires and the purchase list off the board (S7 to S10). Items 1 to 5 are written
+([interfaces](1-interfaces.md), [sequences](2-sequences.md), [beam stopped](3-beam-stopped.md),
+[safety split](4-safety-split.md), [software](5-software.md)); items 6 and 7 are in progress. The evidence is in two files that helper agents wrote and I
 spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
 
 ## Findings so far
 
-S1 to S3, S5, S7 and S8 need no change to the board. S4 and S6 can be closed without one, but each has a small
+S1 to S3, S5 and S7 to S10 need no change to the board. S4 and S6 can be closed without one, but each has a small
 board option that is the cleaner fix if the board is reordered. S1 to S4, S6 and S7 have to be closed before the
 laser is fired through the board. Findings B1 to B3 are in [item 3](3-beam-stopped.md), and nine smaller ones on
 the software are in [item 5](5-software.md) section 4.
@@ -93,14 +93,18 @@ the software are in [item 5](5-software.md) section 4.
   through the gate. Inside a list the power code is held across jumps and delays, so the laser would stay on
   through them. If analog control did not take effect either, and a set point is stored, the laser emits at `EMON`
   with the beam parked.
+- **A limit on that protection:** it assumes 0 V on the analog pin means no light. IPG's guide does not say what
+  the laser does below 1 V, and FT-1's I/O list says "below 1 V the laser holds its 10 % minimum" (no source). If
+  that is right, the clamp and the firmware's code 0 leave 40 W on with the gate ignored ([item 1](1-interfaces.md),
+  J3-3).
 - **How sure:** high that the check is missing (verified). How this laser answers is unknown until it is on the
   bench.
 - **Smallest fix:** after `configure()`, read the status word and require bit 12 (modulation enabled) and bit 4
   (analog power control enabled), as IPG's guides define them (`evidence/laser_head_public.md`, L4), before
   `EMON`; check the head before `EMON`, not after it ([item 5](5-software.md) section 4, point 1); after `EMON`
   with the gate low, require the laser's power reading to be off before the first list; repeat the mode check in
-  the periodic status read. Add one arrival step: emission on, gate low, analog at full scale, no light. Goes to
-  the supervisor and the laser's arrival checks.
+  the periodic status read. Add two arrival steps: emission on, gate low, analog at full scale: no light; and
+  gate high, analog at 0 V: read the power. Goes to the supervisor and the laser's arrival checks.
 
 ### S4. Nothing in the machine presses the board's RESET (must-fix; wiring and supervisor, with one board option)
 
@@ -220,3 +224,10 @@ table already has the 500 ms row. No change to the board. Goes to PR 294 (`day0/
 - **Smallest fix:** buy the transmitter with the first order (the control README prices it at about $600,
   document). The other way is a supervisor mode with a timed purge before the valve opens and a timed vent,
   which trusts a timer to keep the cell out of air. Goes to PR 294 (`budget-35k/decisions.csv`) and PR 556.
+
+### S9 and S10 (should-fix; a purchase and a decision)
+
+Written up in [item 1](1-interfaces.md) section 4. S9: the head's planned ±15 V supplies (not ordered yet) have a
+rated ripple of 120 mV peak to peak, against the 10 mV that SCANLAB's manual for a sibling head allows. S10: the
+supervisor's code runs on a Windows PC, the budget says there is no PC and the Pi is the host, and nothing moves
+it; the board's USB lead, the heartbeat adapter (S1) and the laser's serial adapter all wait on that.
