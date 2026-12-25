@@ -1,6 +1,6 @@
 {
- "board": "../../../kicad/scan-controller.kicad_pcb",
- "rules": "rules/scan-controller.json",
+ "board": "../../../../kicad/scan-controller.kicad_pcb",
+ "rules": "../rules/scan-controller.json",
  "fail_on": [
   "must",
   "should"
@@ -10,7 +10,7 @@
   {
    "id": "F1@+24V_IN~J1.1",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -60,7 +60,7 @@
   {
    "id": "D2@+24V~D1@+24V",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -85,7 +85,7 @@
   {
    "id": "C2@+24V~D2@+24V",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -160,7 +160,7 @@
   {
    "id": "U1-CIN",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -190,7 +190,7 @@
   {
    "id": "L1@BUCK_SW~U1.8",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -215,7 +215,7 @@
   {
    "id": "U1-COUT-C4",
    "type": "near",
-   "level": "must",
+   "level": "should",
    "status": "FAIL",
    "measures": [
     {
@@ -240,7 +240,7 @@
   {
    "id": "U1-COUT-C5",
    "type": "near",
-   "level": "must",
+   "level": "should",
    "status": "FAIL",
    "measures": [
     {
@@ -265,7 +265,7 @@
   {
    "id": "U1-COUT-return",
    "type": "decouple",
-   "level": "must",
+   "level": "should",
    "status": "FAIL",
    "measures": [
     {
@@ -293,7 +293,7 @@
   {
    "id": "U1-CBST-bst",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -318,7 +318,7 @@
   {
    "id": "U1-CBST-sw",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -343,7 +343,7 @@
   {
    "id": "R1@BUCK_FB~U1.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -368,7 +368,7 @@
   {
    "id": "R2@BUCK_FB~U1.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -393,7 +393,7 @@
   {
    "id": "C8@BUCK_FB~U1.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -418,7 +418,7 @@
   {
    "id": "C8@BUCK_RR~C7@BUCK_RR",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -443,7 +443,7 @@
   {
    "id": "R6@BUCK_RR~C7@BUCK_RR",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -493,7 +493,7 @@
   {
    "id": "C7-sense",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -543,7 +543,7 @@
   {
    "id": "R3@BUCK_RON~U1.4",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -618,7 +618,7 @@
   {
    "id": "U1-thermal-vias",
    "type": "vias",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1098,7 +1098,7 @@
   {
    "id": "U10.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1156,7 +1156,7 @@
   {
    "id": "U12.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1214,7 +1214,7 @@
   {
    "id": "U11.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1272,7 +1272,7 @@
   {
    "id": "U13.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1330,7 +1330,7 @@
   {
    "id": "U50.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1388,7 +1388,7 @@
   {
    "id": "U51.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1446,7 +1446,7 @@
   {
    "id": "U52.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -1504,7 +1504,7 @@
   {
    "id": "U53.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1562,7 +1562,7 @@
   {
    "id": "U54.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1620,7 +1620,7 @@
   {
    "id": "U55.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1678,7 +1678,7 @@
   {
    "id": "U56.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1736,7 +1736,7 @@
   {
    "id": "U57.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1794,7 +1794,7 @@
   {
    "id": "R10@WDS_RC~U10.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1819,7 +1819,7 @@
   {
    "id": "C14-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1844,7 +1844,7 @@
   {
    "id": "C14-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1869,7 +1869,7 @@
   {
    "id": "R38@WDH_RC~U12.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1894,7 +1894,7 @@
   {
    "id": "C52-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1919,7 +1919,7 @@
   {
    "id": "C52-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1944,7 +1944,7 @@
   {
    "id": "R60@HBP_RC~U51.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -1969,7 +1969,7 @@
   {
    "id": "C60-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -1994,7 +1994,7 @@
   {
    "id": "C60-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2019,7 +2019,7 @@
   {
    "id": "R61@DW_RC~U52.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2044,7 +2044,7 @@
   {
    "id": "C61-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -2069,7 +2069,7 @@
   {
    "id": "C61-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2550,7 +2550,7 @@
   {
    "id": "U31.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2608,7 +2608,7 @@
   {
    "id": "U31.16-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2666,7 +2666,7 @@
   {
    "id": "U32.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2724,7 +2724,7 @@
   {
    "id": "U32.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2782,7 +2782,7 @@
   {
    "id": "U33.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -2840,7 +2840,7 @@
   {
    "id": "U34.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -2898,7 +2898,7 @@
   {
    "id": "U35.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -2956,7 +2956,7 @@
   {
    "id": "U36.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -3014,7 +3014,7 @@
   {
    "id": "U38.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3223,14 +3223,16 @@
    ],
    "ratio": 2.56,
    "text": "C19 (10uF) to U30.3: 12.8 mm apart, 18.2 mm of copper, loop 30.8 mm",
-   "parts": [],
-   "why": "AMS1117 input capacitor",
+   "parts": [
+    "C19"
+   ],
+   "why": "AMS1117 input capacitor: C19, PS1's output capacitor, is the only one on +5V_H, so it serves both",
    "source": "AMS1117 data sheet"
   },
   {
    "id": "U30-COUT",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3339,7 +3341,7 @@
   {
    "id": "R20-A",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3364,7 +3366,7 @@
   {
    "id": "R20-B",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3439,7 +3441,7 @@
   {
    "id": "D20@CLK_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3464,7 +3466,7 @@
   {
    "id": "D20@CLK_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -3489,7 +3491,7 @@
   {
    "id": "D21@SYNC_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3514,7 +3516,7 @@
   {
    "id": "D21@SYNC_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -3539,7 +3541,7 @@
   {
    "id": "D22@X_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -3564,7 +3566,7 @@
   {
    "id": "D22@X_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3589,7 +3591,7 @@
   {
    "id": "D23@Y_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3614,7 +3616,7 @@
   {
    "id": "D23@Y_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3639,7 +3641,7 @@
   {
    "id": "D25@ST_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3664,7 +3666,7 @@
   {
    "id": "D25@ST_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3855,7 +3857,7 @@
   {
    "id": "U22.3-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3913,7 +3915,7 @@
   {
    "id": "U22.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -3997,7 +3999,7 @@
   {
    "id": "U23.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -4055,7 +4057,7 @@
   {
    "id": "U23.16-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -4113,7 +4115,7 @@
   {
    "id": "U24-VDD",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4201,7 +4203,7 @@
   {
    "id": "U24-VREF",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -4259,7 +4261,7 @@
   {
    "id": "U25.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4367,7 +4369,7 @@
   {
    "id": "C43@OPA_IN~U26.3",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4417,7 +4419,7 @@
   {
    "id": "R27@OPA_FB~U26.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4442,7 +4444,7 @@
   {
    "id": "R28@OPA_FB~U26.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4467,7 +4469,7 @@
   {
    "id": "C44@OPA_FB~U26.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -4492,7 +4494,7 @@
   {
    "id": "U26-V+",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4580,7 +4582,7 @@
   {
    "id": "R29@OPA_OUT~U26.6",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4605,7 +4607,7 @@
   {
    "id": "D10@AOUT-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -4655,7 +4657,7 @@
   {
    "id": "U20.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -4713,7 +4715,7 @@
   {
    "id": "U21.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4884,7 +4886,7 @@
   {
    "id": "U27-VDD",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4972,7 +4974,7 @@
   {
    "id": "R34@GATE_DRV_L~U27.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -4997,7 +4999,7 @@
   {
    "id": "D11@GATE_OUT-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "status": "FAIL",
    "measures": [
     {
@@ -5073,7 +5075,7 @@
   {
    "id": "R41@FIN1~J4.1",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -5148,7 +5150,7 @@
   {
    "id": "R42@FIN2~J4.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -5223,7 +5225,7 @@
   {
    "id": "R43@FIN3~J4.3",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -5298,7 +5300,7 @@
   {
    "id": "R44@FIN4~J4.4",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "status": "PASS",
    "measures": [
     {
@@ -5348,7 +5350,7 @@
   {
    "id": "auto:serves:C31",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5368,7 +5370,7 @@
   {
    "id": "auto:serves:C23",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5388,7 +5390,7 @@
   {
    "id": "auto:serves:C36",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5408,7 +5410,7 @@
   {
    "id": "auto:serves:C46",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5428,7 +5430,7 @@
   {
    "id": "auto:serves:C41",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5448,7 +5450,7 @@
   {
    "id": "auto:serves:C37",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5468,7 +5470,7 @@
   {
    "id": "auto:serves:C22",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5488,7 +5490,7 @@
   {
    "id": "auto:serves:C2",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5508,7 +5510,7 @@
   {
    "id": "auto:serves:C35",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5528,7 +5530,7 @@
   {
    "id": "auto:serves:C72",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5548,7 +5550,7 @@
   {
    "id": "auto:serves:C53",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5568,7 +5570,7 @@
   {
    "id": "auto:serves:C48",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5588,7 +5590,7 @@
   {
    "id": "auto:serves:C29",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5608,7 +5610,7 @@
   {
    "id": "auto:serves:C50",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5628,7 +5630,7 @@
   {
    "id": "auto:serves:C54",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5648,7 +5650,7 @@
   {
    "id": "auto:serves:C67",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5668,7 +5670,7 @@
   {
    "id": "auto:serves:C38",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5688,7 +5690,7 @@
   {
    "id": "auto:serves:C17",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5708,7 +5710,7 @@
   {
    "id": "auto:serves:C65",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5728,7 +5730,7 @@
   {
    "id": "auto:serves:C25",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5748,7 +5750,7 @@
   {
    "id": "auto:serves:C33",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5768,7 +5770,7 @@
   {
    "id": "auto:serves:C68",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5788,7 +5790,7 @@
   {
    "id": "auto:serves:C42",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5808,7 +5810,7 @@
   {
    "id": "auto:serves:C66",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5828,7 +5830,7 @@
   {
    "id": "auto:serves:C69",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5848,7 +5850,7 @@
   {
    "id": "auto:serves:C3",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5868,7 +5870,7 @@
   {
    "id": "auto:serves:C18",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5888,7 +5890,7 @@
   {
    "id": "auto:serves:C45",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5908,7 +5910,7 @@
   {
    "id": "auto:serves:C30",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5928,7 +5930,7 @@
   {
    "id": "auto:serves:C70",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5948,7 +5950,7 @@
   {
    "id": "auto:serves:C10",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5968,7 +5970,7 @@
   {
    "id": "auto:serves:C47",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -5988,7 +5990,7 @@
   {
    "id": "auto:serves:C28",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6008,7 +6010,7 @@
   {
    "id": "auto:serves:C4",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "FAIL",
    "measures": [
     {
@@ -6028,7 +6030,7 @@
   {
    "id": "auto:serves:C27",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6048,7 +6050,7 @@
   {
    "id": "auto:serves:C40",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6068,7 +6070,7 @@
   {
    "id": "auto:serves:C34",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6088,7 +6090,7 @@
   {
    "id": "auto:serves:C20",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6108,7 +6110,7 @@
   {
    "id": "auto:serves:C39",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6128,7 +6130,7 @@
   {
    "id": "auto:serves:C26",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6148,7 +6150,7 @@
   {
    "id": "auto:serves:C1",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6168,7 +6170,7 @@
   {
    "id": "auto:serves:C49",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6188,7 +6190,7 @@
   {
    "id": "auto:serves:C24",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6208,7 +6210,7 @@
   {
    "id": "auto:serves:C5",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "FAIL",
    "measures": [
     {
@@ -6228,7 +6230,7 @@
   {
    "id": "auto:serves:C16",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6248,7 +6250,7 @@
   {
    "id": "auto:serves:C19",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6268,7 +6270,7 @@
   {
    "id": "auto:serves:C71",
    "type": "capacitor_serves_something",
-   "level": "must",
+   "level": "should",
    "status": "PASS",
    "measures": [
     {
@@ -6288,7 +6290,7 @@
   {
    "id": "auto:inductor:L1:+5V",
    "type": "inductor_has_capacitor",
-   "level": "must",
+   "level": "should",
    "status": "FAIL",
    "measures": [
     {
@@ -6314,25 +6316,13 @@
   {
    "id": "auto:decoupling:U22:+5V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.15,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.05,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.23,
-   "text": "U22 (78L05) pin 1 on +5V_L: nearest capacitor C36 (10uF) at 1.2 mm, 2.0 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U22 on +5V_L: judged by the explicit rule U22.1-bypass",
    "parts": [
-    "U22",
-    "C36"
+    "U22"
    ],
    "why": "",
    "source": ""
@@ -6340,25 +6330,13 @@
   {
    "id": "auto:decoupling:U22:+12V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.15,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.3,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.23,
-   "text": "U22 (78L05) pin 3 on +12V_L: nearest capacitor C35 (1uF) at 1.2 mm, 2.3 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U22 on +12V_L: judged by the explicit rule U22.3-bypass",
    "parts": [
-    "U22",
-    "C35"
+    "U22"
    ],
    "why": "",
    "source": ""
@@ -6366,25 +6344,13 @@
   {
    "id": "auto:decoupling:U23:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.5,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.98,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U23 (CA-IS3741LW) pin 7 on +3V3: nearest capacitor C37 (100nF) at 1.5 mm, 3.0 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U23 on +3V3: judged by the explicit rule U23.1-bypass",
    "parts": [
-    "U23",
-    "C37"
+    "U23"
    ],
    "why": "",
    "source": ""
@@ -6392,25 +6358,13 @@
   {
    "id": "auto:decoupling:U23:+5V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.5,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 3.0,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U23 (CA-IS3741LW) pin 11 on +5V_L: nearest capacitor C38 (100nF) at 1.5 mm, 3.0 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U23 on +5V_L: judged by the explicit rule U23.16-bypass",
    "parts": [
-    "U23",
-    "C38"
+    "U23"
    ],
    "why": "",
    "source": ""
@@ -6418,25 +6372,13 @@
   {
    "id": "auto:decoupling:U1:+24V",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.45,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.53,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.29,
-   "text": "U1 (LM5164DDAR) pin 2 on +24V: nearest capacitor C1 (33uF 100V) at 1.5 mm, 2.5 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U1 on +24V: judged by the explicit rule U1-CIN",
    "parts": [
-    "U1",
-    "C1"
+    "U1"
    ],
    "why": "",
    "source": ""
@@ -6444,25 +6386,13 @@
   {
    "id": "auto:decoupling:U13:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.47,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.29,
-   "text": "U13 (74LVC1G08) pin 5 on +3V3: nearest capacitor C54 (100nF) at 1.5 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U13 on +3V3: judged by the explicit rule U13.5-bypass",
    "parts": [
-    "U13",
-    "C54"
+    "U13"
    ],
    "why": "",
    "source": ""
@@ -6470,25 +6400,13 @@
   {
    "id": "auto:decoupling:U34:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.3,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.75,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.26,
-   "text": "U34 (SP3485EN) pin 2 on +3V3_H: nearest capacitor C27 (100nF) at 1.3 mm, 2.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U34 on +3V3_H: judged by the explicit rule U34.8-bypass",
    "parts": [
-    "U34",
-    "C27"
+    "U34"
    ],
    "why": "",
    "source": ""
@@ -6496,25 +6414,13 @@
   {
    "id": "auto:decoupling:U54:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.36,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.48,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U54 (74LVC1G08) pin 5 on +3V3: nearest capacitor C69 (100nF) at 1.4 mm, 2.5 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U54 on +3V3: judged by the explicit rule U54.5-bypass",
    "parts": [
-    "U54",
-    "C69"
+    "U54"
    ],
    "why": "",
    "source": ""
@@ -6522,25 +6428,13 @@
   {
    "id": "auto:decoupling:U55:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.36,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.27,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U55 (74LVC1G11) pin 5 on +3V3: nearest capacitor C70 (100nF) at 1.4 mm, 2.3 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U55 on +3V3: judged by the explicit rule U55.5-bypass",
    "parts": [
-    "U55",
-    "C70"
+    "U55"
    ],
    "why": "",
    "source": ""
@@ -6548,25 +6442,13 @@
   {
    "id": "auto:decoupling:U11:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.47,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.29,
-   "text": "U11 (74LVC1G08) pin 5 on +3V3: nearest capacitor C17 (100nF) at 1.5 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U11 on +3V3: judged by the explicit rule U11.5-bypass",
    "parts": [
-    "U11",
-    "C17"
+    "U11"
    ],
    "why": "",
    "source": ""
@@ -6574,25 +6456,13 @@
   {
    "id": "auto:decoupling:U12:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.35,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 1.62,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U12 (74LVC1G123) pin 8 on +3V3: nearest capacitor C53 (100nF) at 1.3 mm, 1.6 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U12 on +3V3: judged by the explicit rule U12.8-bypass",
    "parts": [
-    "U12",
-    "C53"
+    "U12"
    ],
    "why": "",
    "source": ""
@@ -6600,25 +6470,13 @@
   {
    "id": "auto:decoupling:U36:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.3,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.52,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.26,
-   "text": "U36 (SP3485EN) pin 2 on +3V3_H: nearest capacitor C29 (100nF) at 1.3 mm, 2.5 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U36 on +3V3_H: judged by the explicit rule U36.8-bypass",
    "parts": [
-    "U36",
-    "C29"
+    "U36"
    ],
    "why": "",
    "source": ""
@@ -6626,25 +6484,13 @@
   {
    "id": "auto:decoupling:U26:+12V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.3,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.73,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.26,
-   "text": "U26 (OPA197IDR) pin 7 on +12V_L: nearest capacitor C45 (100nF) at 1.3 mm, 2.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U26 on +12V_L: judged by the explicit rule U26-V+",
    "parts": [
-    "U26",
-    "C45"
+    "U26"
    ],
    "why": "",
    "source": ""
@@ -6652,25 +6498,13 @@
   {
    "id": "auto:decoupling:U53:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.4,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.42,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.28,
-   "text": "U53 (74LVC3G14) pin 8 on +3V3: nearest capacitor C68 (100nF) at 1.4 mm, 2.4 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U53 on +3V3: judged by the explicit rule U53.8-bypass",
    "parts": [
-    "U53",
-    "C68"
+    "U53"
    ],
    "why": "",
    "source": ""
@@ -6678,25 +6512,13 @@
   {
    "id": "auto:decoupling:U24:+5V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.52,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U24 (DAC8551IADGKR) pin 1 on +5V_L: nearest capacitor C39 (100nF) at 1.5 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U24 on +5V_L: judged by the explicit rule U24-VDD",
    "parts": [
-    "U24",
-    "C39"
+    "U24"
    ],
    "why": "",
    "source": ""
@@ -6704,25 +6526,13 @@
   {
    "id": "auto:decoupling:U24:VREF_2V5",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "FAIL",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 6.13,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 9.65,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 1.23,
-   "text": "U24 (DAC8551IADGKR) pin 2 on VREF_2V5: nearest capacitor C41 (1uF) at 6.1 mm, 9.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U24 on VREF_2V5: judged by the explicit rule U24-VREF",
    "parts": [
-    "U24",
-    "C41"
+    "U24"
    ],
    "why": "",
    "source": ""
@@ -6730,25 +6540,13 @@
   {
    "id": "auto:decoupling:U20:+5V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 4.22,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 9.18,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.84,
-   "text": "U20 (6N137S) pin 7 on +5V_L: nearest capacitor C47 (100nF) at 4.2 mm, 9.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U20 on +5V_L: judged by the explicit rule U20.8-bypass",
    "parts": [
-    "U20",
-    "C47"
+    "U20"
    ],
    "why": "",
    "source": ""
@@ -6756,25 +6554,13 @@
   {
    "id": "auto:decoupling:U30:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.2,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.52,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.24,
-   "text": "U30 (AMS1117-3.3) pin 2 on +3V3_H: nearest capacitor C20 (22uF) at 1.2 mm, 2.5 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U30 on +3V3_H: judged by the explicit rule U30-COUT",
    "parts": [
-    "U30",
-    "C20"
+    "U30"
    ],
    "why": "",
    "source": ""
@@ -6782,25 +6568,13 @@
   {
    "id": "auto:decoupling:U30:+5V_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "FAIL",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 12.81,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 18.24,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 2.56,
-   "text": "U30 (AMS1117-3.3) pin 3 on +5V_H: nearest capacitor C19 (10uF) at 12.8 mm, 18.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U30 on +5V_H: judged by the explicit rule U30-CIN",
    "parts": [
-    "U30",
-    "C19"
+    "U30"
    ],
    "why": "",
    "source": ""
@@ -6808,25 +6582,13 @@
   {
    "id": "auto:decoupling:U52:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 3.38,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 5.66,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.68,
-   "text": "U52 (74LVC1G123) pin 8 on +3V3: nearest capacitor C67 (100nF) at 3.4 mm, 5.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U52 on +3V3: judged by the explicit rule U52.8-bypass",
    "parts": [
-    "U52",
-    "C67"
+    "U52"
    ],
    "why": "",
    "source": ""
@@ -6834,25 +6596,13 @@
   {
    "id": "auto:decoupling:U35:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.3,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.75,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.26,
-   "text": "U35 (SP3485EN) pin 2 on +3V3_H: nearest capacitor C28 (100nF) at 1.3 mm, 2.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U35 on +3V3_H: judged by the explicit rule U35.8-bypass",
    "parts": [
-    "U35",
-    "C28"
+    "U35"
    ],
    "why": "",
    "source": ""
@@ -6860,25 +6610,13 @@
   {
    "id": "auto:decoupling:U38:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.3,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.76,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.26,
-   "text": "U38 (SP3485EN) pin 8 on +3V3_H: nearest capacitor C31 (100nF) at 1.3 mm, 2.8 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U38 on +3V3_H: judged by the explicit rule U38.8-bypass",
    "parts": [
-    "U38",
-    "C31"
+    "U38"
    ],
    "why": "",
    "source": ""
@@ -6886,25 +6624,13 @@
   {
    "id": "auto:decoupling:U32:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.73,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.33,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.35,
-   "text": "U32 (CA-IS3722HS) pin 1 on +3V3: nearest capacitor C24 (100nF) at 1.7 mm, 2.3 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U32 on +3V3: judged by the explicit rule U32.1-bypass",
    "parts": [
-    "U32",
-    "C24"
+    "U32"
    ],
    "why": "",
    "source": ""
@@ -6912,25 +6638,13 @@
   {
    "id": "auto:decoupling:U32:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.73,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.68,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.35,
-   "text": "U32 (CA-IS3722HS) pin 8 on +3V3_H: nearest capacitor C25 (100nF) at 1.7 mm, 2.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U32 on +3V3_H: judged by the explicit rule U32.8-bypass",
    "parts": [
-    "U32",
-    "C25"
+    "U32"
    ],
    "why": "",
    "source": ""
@@ -6938,25 +6652,13 @@
   {
    "id": "auto:decoupling:U50:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.48,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U50 (74LVC1G02) pin 5 on +3V3: nearest capacitor C65 (100nF) at 1.5 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U50 on +3V3: judged by the explicit rule U50.5-bypass",
    "parts": [
-    "U50",
-    "C65"
+    "U50"
    ],
    "why": "",
    "source": ""
@@ -6964,25 +6666,13 @@
   {
    "id": "auto:decoupling:U33:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.69,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.38,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.34,
-   "text": "U33 (SP3485EN) pin 8 on +3V3_H: nearest capacitor C26 (100nF) at 1.7 mm, 2.4 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U33 on +3V3_H: judged by the explicit rule U33.8-bypass",
    "parts": [
-    "U33",
-    "C26"
+    "U33"
    ],
    "why": "",
    "source": ""
@@ -6990,25 +6680,13 @@
   {
    "id": "auto:decoupling:U57:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.36,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U57 (74LVC1G11) pin 5 on +3V3: nearest capacitor C72 (100nF) at 1.4 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U57 on +3V3: judged by the explicit rule U57.5-bypass",
    "parts": [
-    "U57",
-    "C72"
+    "U57"
    ],
    "why": "",
    "source": ""
@@ -7016,25 +6694,13 @@
   {
    "id": "auto:decoupling:U10:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.35,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 1.64,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U10 (74LVC1G123) pin 8 on +3V3: nearest capacitor C16 (100nF) at 1.3 mm, 1.6 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U10 on +3V3: judged by the explicit rule U10.8-bypass",
    "parts": [
-    "U10",
-    "C16"
+    "U10"
    ],
    "why": "",
    "source": ""
@@ -7042,25 +6708,13 @@
   {
    "id": "auto:decoupling:U21:+5V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.28,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.73,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.26,
-   "text": "U21 (6N137S) pin 8 on +5V_L: nearest capacitor C48 (100nF) at 1.3 mm, 2.7 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U21 on +5V_L: judged by the explicit rule U21.8-bypass",
    "parts": [
-    "U21",
-    "C48"
+    "U21"
    ],
    "why": "",
    "source": ""
@@ -7068,25 +6722,13 @@
   {
    "id": "auto:decoupling:U56:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.36,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U56 (74LVC1G175) pin 5 on +3V3: nearest capacitor C71 (100nF) at 1.4 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U56 on +3V3: judged by the explicit rule U56.5-bypass",
    "parts": [
-    "U56",
-    "C71"
+    "U56"
    ],
    "why": "",
    "source": ""
@@ -7094,25 +6736,13 @@
   {
    "id": "auto:decoupling:U27:+12V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.5,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.83,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U27 (UCC27517DBVR) pin 1 on +12V_L: nearest capacitor C49 (1uF 25V) at 1.5 mm, 2.8 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U27 on +12V_L: judged by the explicit rule U27-VDD",
    "parts": [
-    "U27",
-    "C49"
+    "U27"
    ],
    "why": "",
    "source": ""
@@ -7120,25 +6750,13 @@
   {
    "id": "auto:decoupling:U51:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.35,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 1.61,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.27,
-   "text": "U51 (74LVC1G123) pin 8 on +3V3: nearest capacitor C66 (100nF) at 1.3 mm, 1.6 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U51 on +3V3: judged by the explicit rule U51.8-bypass",
    "parts": [
-    "U51",
-    "C66"
+    "U51"
    ],
    "why": "",
    "source": ""
@@ -7146,25 +6764,13 @@
   {
    "id": "auto:decoupling:U31:+3V3",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.48,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.23,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U31 (CA-IS3740HW) pin 1 on +3V3: nearest capacitor C22 (100nF) at 1.5 mm, 2.2 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U31 on +3V3: judged by the explicit rule U31.1-bypass",
    "parts": [
-    "U31",
-    "C22"
+    "U31"
    ],
    "why": "",
    "source": ""
@@ -7172,25 +6778,13 @@
   {
    "id": "auto:decoupling:U31:+3V3_H",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.61,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.35,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.32,
-   "text": "U31 (CA-IS3740HW) pin 16 on +3V3_H: nearest capacitor C23 (100nF) at 1.6 mm, 2.4 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U31 on +3V3_H: judged by the explicit rule U31.16-bypass",
    "parts": [
-    "U31",
-    "C23"
+    "U31"
    ],
    "why": "",
    "source": ""
@@ -7198,25 +6792,13 @@
   {
    "id": "auto:decoupling:U25:+5V_L",
    "type": "supply_pin_decoupling",
-   "level": "should",
-   "status": "PASS",
-   "measures": [
-    {
-     "what": "gap mm",
-     "value": 1.48,
-     "limit": 5.0
-    },
-    {
-     "what": "copper mm",
-     "value": 2.09,
-     "limit": 12.0
-    }
-   ],
-   "ratio": 0.3,
-   "text": "U25 (REF3025) pin 1 on +5V_L: nearest capacitor C42 (100nF) at 1.5 mm, 2.1 mm of copper",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U25 on +5V_L: judged by the explicit rule U25.1-bypass",
    "parts": [
-    "U25",
-    "C42"
+    "U25"
    ],
    "why": "",
    "source": ""

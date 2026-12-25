@@ -77,7 +77,9 @@ GENERIC (each is off unless present; an empty object {} takes the defaults shown
         its pads on that net. With pin types in the board (boards updated from a schematic), every power-input pad is
         checked on its own. The path limit catches a capacitor that is near but joined by a long detour. Without pin
         types, a supply net is one named like a supply (+5V, VCC, VDD_IO ...), or with two or more capacitors to
-        ground, or with 0.5 uF or more to ground; an RC-filtered signal is left alone.
+        ground, or with 0.5 uF or more to ground; an RC-filtered signal is left alone. A pin that an explicit
+        decouple rule names as its "pin" is judged by that rule instead (its limits, its level) and listed here
+        as info.
     "crystal": {"max_gap_mm": 10, "max_path_mm": 20, "level": "should", "prefixes": ["Y", "X"]}
         Each crystal pin must reach an IC pad and, if its net has a capacitor to ground, that capacitor within reach.
         A part with reference X counts only if its value or footprint says crystal, MHz or kHz.
@@ -639,10 +641,25 @@ class Checker:
                          f"{part.ref}.{q.num} ({part.value}) on {net}: nearest capacitor to ground is {c.ref} ({c.value}) at "
                          f"{g:.1f} mm" + (f", {pl:.1f} mm of copper" if pl is not None else ", no copper path"), [part.ref, c.ref])
 
+    def explicit_decouple_pins(self):
+        """(ref, pad number) -> id of the explicit decouple rule that names that pad as its "pin"."""
+        out = {}
+        for r in self.rules.get("rules", []):
+            if r.get("type") != "decouple" or "pin" not in r:
+                continue
+            try:
+                part, ps = self.pads(r["pin"])
+            except (RuleError, KeyError):
+                continue
+            for q in ps:
+                out.setdefault((part.ref, q.num), r.get("id", "?"))
+        return out
+
     def generic_supply_pin_decoupling(self, o):
         lim, plim, level = o.get("max_gap_mm", 5.0), o.get("max_path_mm", 12.0), o.get("level", "should")
         prefixes = o.get("prefixes", ["U", "IC"])
         min_pads = o.get("min_pads", 3)
+        explicit = self.explicit_decouple_pins()
         for part in self.b.parts.values():
             if part.dnp or part.prefix not in prefixes or len(part.pads) < min_pads or self.skip_generic(part.ref, o):
                 continue
@@ -658,6 +675,11 @@ class Checker:
             for (net, num), pins in groups.items():
                 if self.is_switch_node(net):
                     continue                    # a switch pin typed as a supply input
+                rid = next((explicit[(part.ref, q.num)] for q in pins if (part.ref, q.num) in explicit), None)
+                if rid:                         # the rules file judges this pin itself, with its own limits and level
+                    self.add(f"auto:decoupling:{part.ref}:{net}{':' + num if num else ''}", "supply_pin_decoupling",
+                             "info", "INFO", [], f"{part.ref} on {net}: judged by the explicit rule {rid}", [part.ref])
+                    continue
                 caps = self.rail_caps(net) or self.rail_caps(net, any_return=True)
                 if not caps:
                     if typed:
@@ -796,15 +818,17 @@ def _natural(s):
 
 
 def report_md(results, board_path, rules_path, fail_on):
-    order = {"FAIL": 0, "ERROR": 0, "INFO": 2, "PASS": 2, "SKIP": 3}
-    rows = sorted(results, key=lambda r: (order[r["status"]], -r["ratio"]))
     n = {s: sum(1 for r in results if r["status"] == s) for s in ("PASS", "FAIL", "ERROR", "SKIP", "INFO")}
     gate = [r for r in results if r["status"] in ("FAIL", "ERROR") and (r["level"] in fail_on or r["status"] == "ERROR")]
+    ids = {id(r) for r in gate}
+    order = {"FAIL": 1, "ERROR": 1, "INFO": 2, "PASS": 2, "SKIP": 3}
+    rows = sorted(results, key=lambda r: (0 if id(r) in ids else order[r["status"]], -r["ratio"]))
     out = [f"# Placement check: {os.path.basename(board_path)}", "",
            f"Rules: `{os.path.basename(rules_path)}`. {len(results)} checks: {n['PASS']} pass, {n['FAIL']} fail, "
            f"{n['INFO']} listed for information, {n['SKIP']} skipped (part not fitted), {n['ERROR']} rule errors.", "",
            f"**Gate ({', '.join(fail_on)}): {'FAILED, ' + str(len(gate)) + ' findings' if gate else 'passed'}**", "",
-           "Sorted by how far each is over its limit (measured / limit).", "",
+           "The gate's findings come first, then the other misses (levels the gate does not fail on: a worklist), then "
+           "the rest; each group is sorted by how far it is over its limit (measured / limit).", "",
            "| Result | Level | Rule | Measured | Limit | x limit | Why |", "|---|---|---|---|---|---|---|"]
     for r in rows:
         lim = "; ".join(f"{m['what']} {m['limit']:g}" for m in r["measures"] if m["limit"] is not None) or ""

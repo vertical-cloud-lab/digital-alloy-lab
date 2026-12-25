@@ -23,7 +23,7 @@ Sorted by how far each is off: "x limit" is the measured copper path (or gap) ov
 | C10 | 10uF | C10 is the capacitor meant for this pin: reservoir on VSYS at the Pico's pin | C10 (10uF) to A1.39: 15.4 mm apart, 23.0 mm of copper, loop 44.9 mm | 3.1 | later | A1, step 1 |
 | C61 | 1uF 50V X7R | timing capacitor of U52, REXT/CEXT side | C61.2 to U52.7: 5.2 mm apart, 17.7 mm of copper | 3.0 | later | U52, step 1 |
 | D22 | SM712 | TVS on X+ between the DB-25 pin and the driver | D22@X_P: 7.7 mm of copper from J2.16, on a 7.7 mm stub off the 22.8 mm run to U35.6 | 2.6 | later | J2, step 1 |
-| C19 | 10uF | a capacitor at each IC supply pin (generic rule) | U30 (AMS1117-3.3) pin 3 on +5V_H: nearest capacitor C19 (10uF) at 12.8 mm, 20.6 mm of copper | 2.6 | later | PS1, step 1 |
+| C19 | 10uF | AMS1117 input capacitor: C19, PS1's output capacitor, is the only one on +5V_H, so it serves both | C19 (10uF) to U30.3: 12.8 mm apart, 20.6 mm of copper, loop 33.2 mm | 2.6 | later | PS1, step 1 |
 | R16 | 47R | series resistor at the driving pin | R16.1 to A1.20: 31.3 mm apart, 36.9 mm of copper | 2.5 | later | J7 (not fitted), step 1 |
 | R17 | 47R | keeps the AUX header's stub off GATE_FINAL | R17.1 to U57.4: 24.7 mm apart, 32.2 mm of copper | 2.1 | later | J7 (not fitted), step 1 |
 | C27 | 100nF | C27 is the capacitor meant for this pin: RS-422 transceiver U34 supply (VCC is pin 8) | C27 (100nF) to U34.8: 6.3 mm apart, 10.8 mm of copper, loop 20.1 mm | 2.1 | later | U34, step 2 |
@@ -103,7 +103,6 @@ Sorted by how far each is off: "x limit" is the measured copper path (or gap) ov
 | D2 | SMBJ58A | TVS clamps at the entry, before the 52 mm run to the buck | D2.1 to D1.1: 1.1 mm apart, 3.6 mm of copper | 0.4 | - | D1, step 0 |
 | C35 | 1uF | C35 is the capacitor meant for this pin: 78L05 input capacitor | C35 (1uF) to U22.3: 1.2 mm apart, 2.3 mm of copper, loop 8.7 mm | 0.3 | - | U22, step 2 |
 | C36 | 10uF | C36 is the capacitor meant for this pin: 78L05 output capacitor | C36 (10uF) to U22.1: 1.2 mm apart, 2.0 mm of copper, loop 8.5 mm | 0.3 | - | U22, step 2 |
-| C1 | 33uF 100V | a capacitor at each IC supply pin (generic rule) | U1 (LM5164DDAR) pin 2 on +24V: nearest capacitor C1 (33uF 100V) at 1.5 mm, 2.5 mm of copper | 0.3 | - | U1, step 2 |
 | D41 | LED green | input 1 LED, in series with the optocoupler | D41.1 to U41.1: 1.3 mm apart, 2.8 mm of copper | 0.3 | - | U41, step 1 |
 | F1 | 1A 63V fast | fuse first: everything after it is protected | F1.1 to J1.1: 1.7 mm apart, 4.1 mm of copper | 0.3 | - | J1, step 1 |
 | C30 | 100nF | a supply capacitor within reach of a fitted part on its rail (generic rule) | C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm | 0.3 | - | U37 (not fitted), step 2 |
@@ -111,6 +110,7 @@ Sorted by how far each is off: "x limit" is the measured copper path (or gap) ov
 | D51 | 1N4148W | reverse-protection diode across input 1's LEDs | D51.1 to D41.2: 1.2 mm apart, 1.9 mm of copper | 0.2 | - | D41, step 1 |
 | D52 | 1N4148W | reverse-protection diode across input 2's LEDs | D52.1 to D42.2: 1.2 mm apart, 1.8 mm of copper | 0.2 | - | D42, step 1 |
 | C32 | 4.7nF 1kV | GND_H to chassis capacitor at the DB-25 shell, where cable-shield current lands | C32.2 to J2.0: 2.6 mm apart, 5.2 mm of copper | 0.2 | - | J2, step 1 |
+| C1 | 33uF 100V | 33 uF bulk and damping for the buck's input | C1.1 to U1.2: 1.5 mm apart, 2.5 mm of copper | 0.1 | - | U1, step 2 |
 | D1 | SS210 | series Schottky against reverse polarity, after the fuse | D1.2 to F1.2: 1.1 mm apart, 3.0 mm of copper | - | - | F1, step 1 |
 | D4 | LED green | PWR LED resistor: shows that the buck runs | R7.1 to L1.2: 137.4 mm apart, 175.3 mm of copper | - | - | R7, step 1 |
 | D5 | LED red | GATE LED resistor | R15.1 to U57.4: 1.5 mm apart, 2.3 mm of copper | - | - | R15, step 1 |

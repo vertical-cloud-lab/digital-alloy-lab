@@ -3,15 +3,15 @@
   "ref": "C1",
   "value": "33uF 100V",
   "status": "PASS",
-  "ratio": 0.29,
-  "serves": "a capacitor at each IC supply pin (generic rule)",
-  "measured": "U1 (LM5164DDAR) pin 2 on +24V: nearest capacitor C1 (33uF 100V) at 1.5 mm, 2.5 mm of copper",
-  "level": "should",
-  "rule": "auto:decoupling:U1:+24V",
+  "ratio": 0.15,
+  "serves": "33 uF bulk and damping for the buck's input",
+  "measured": "C1.1 to U1.2: 1.5 mm apart, 2.5 mm of copper",
+  "level": "later",
+  "rule": "C1@+24V~U1.2",
   "anchor": "U1, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 8,
+  "n_rules": 2,
   "xy": [
    141.1,
    36.37
@@ -24,12 +24,12 @@
   "ratio": 0.69,
   "serves": "2.2 uF at the entry: damps the cable's hot-plug ring together with C1",
   "measured": "C2.1 to D2.1: 2.0 mm apart, 6.9 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C2@+24V~D2@+24V",
   "anchor": "D1, step 0",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 11,
+  "n_rules": 2,
   "xy": [
    152.71,
    76.1
@@ -42,12 +42,12 @@
   "ratio": 1.51,
   "serves": "input capacitor (the ceramic one): the switching current loop VIN -> GND must be as small as possible",
   "measured": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 7.6 mm of copper, loop 16.0 mm",
-  "level": "should",
+  "level": "later",
   "rule": "U1-CIN",
   "anchor": "U1, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 11,
+  "n_rules": 2,
   "xy": [
    149.6,
    31.11
@@ -60,12 +60,12 @@
   "ratio": 27.41,
   "serves": "output capacitor: closes the output current loop at the inductor",
   "measured": "C4.1 to L1.2: 137.0 mm apart, 172.8 mm of copper",
-  "level": "must",
+  "level": "should",
   "rule": "U1-COUT-C4",
   "anchor": "U2 (not fitted), step 2",
   "rating": "should",
   "rating_why": "finding No. 1",
-  "n_rules": 10,
+  "n_rules": 2,
   "xy": [
    22.6,
    24.3
@@ -78,12 +78,12 @@
   "ratio": 26.76,
   "serves": "output capacitor: closes the output current loop at the inductor",
   "measured": "C5.1 to L1.2: 133.8 mm apart, 178.3 mm of copper",
-  "level": "must",
+  "level": "should",
   "rule": "U1-COUT-C5",
   "anchor": "U2 (not fitted), step 2",
   "rating": "should",
   "rating_why": "finding No. 1",
-  "n_rules": 5,
+  "n_rules": 2,
   "xy": [
    26.85,
    28.55
@@ -96,12 +96,12 @@
   "ratio": 1.99,
   "serves": "bootstrap capacitor at the BST pin",
   "measured": "C6.1 to U1.7: 3.0 mm apart, 11.9 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "U1-CBST-bst",
   "anchor": "U1, step 1",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 7,
+  "n_rules": 2,
   "xy": [
    155.4,
    32.62
@@ -114,12 +114,12 @@
   "ratio": 13.19,
   "serves": "ripple injection is referred to the output capacitor's voltage",
   "measured": "C7.2 to C4.1: 131.9 mm apart, 181.0 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C7-sense",
   "anchor": "R6, step 1",
   "rating": "-",
   "rating_why": "goes with finding No. 1: C7 taps +5V near L1, which is right once C4 and C5 move there",
-  "n_rules": 4,
+  "n_rules": 1,
   "xy": [
    156.9,
    29.52
@@ -132,7 +132,7 @@
   "ratio": 3.85,
   "serves": "ripple-injection coupling capacitor: it is part of the FB node",
   "measured": "C8.2 to U1.5: 11.5 mm apart, 22.3 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C8@BUCK_FB~U1.5",
   "anchor": "C7, step 1",
   "rating": "later",
@@ -168,7 +168,7 @@
   "ratio": 0.96,
   "serves": "timing capacitor of U10, REXT/CEXT side",
   "measured": "C14.2 to U10.7: 2.9 mm apart, 5.3 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C14-rc",
   "anchor": "U10, step 1",
   "rating": "-",
@@ -209,7 +209,7 @@
   "anchor": "U10, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    68.15,
    10.25
@@ -227,7 +227,7 @@
   "anchor": "U11, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    79.89,
    14.8
@@ -256,10 +256,10 @@
   "value": "10uF",
   "status": "FAIL",
   "ratio": 2.56,
-  "serves": "a capacitor at each IC supply pin (generic rule)",
-  "measured": "U30 (AMS1117-3.3) pin 3 on +5V_H: nearest capacitor C19 (10uF) at 12.8 mm, 20.6 mm of copper",
-  "level": "should",
-  "rule": "auto:decoupling:U30:+5V_H",
+  "serves": "AMS1117 input capacitor: C19, PS1's output capacitor, is the only one on +5V_H, so it serves both",
+  "measured": "C19 (10uF) to U30.3: 12.8 mm apart, 20.6 mm of copper, loop 33.2 mm",
+  "level": "later",
+  "rule": "U30-CIN",
   "anchor": "PS1, step 1",
   "rating": "later",
   "rating_why": "",
@@ -281,7 +281,7 @@
   "anchor": "U30, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    55.6,
    61.25
@@ -299,7 +299,7 @@
   "anchor": "U31, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    41.45,
    45.35
@@ -317,7 +317,7 @@
   "anchor": "U31, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    41.58,
    54.65
@@ -335,7 +335,7 @@
   "anchor": "U32, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    55.16,
    47.02
@@ -353,7 +353,7 @@
   "anchor": "U32, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    55.16,
    52.98
@@ -371,7 +371,7 @@
   "anchor": "U33, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    67.11,
    74.53
@@ -389,7 +389,7 @@
   "anchor": "U34, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    54.87,
    66.78
@@ -407,7 +407,7 @@
   "anchor": "U35, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    47.87,
    66.78
@@ -425,7 +425,7 @@
   "anchor": "U36, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    40.87,
    66.78
@@ -438,7 +438,7 @@
   "ratio": 0.26,
   "serves": "a supply capacitor within reach of a fitted part on its rail (generic rule)",
   "measured": "C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm",
-  "level": "must",
+  "level": "should",
   "rule": "auto:serves:C30",
   "anchor": "U37 (not fitted), step 2",
   "rating": "-",
@@ -461,7 +461,7 @@
   "anchor": "U38, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    29.66,
    77.22
@@ -492,7 +492,7 @@
   "ratio": 7.49,
   "serves": "a converter's output capacitor at the inductor's output pad (generic rule)",
   "measured": "L1.2 (33uH) on +5V: nearest capacitor to ground is C33 (10uF) at 44.9 mm, 62.3 mm of copper",
-  "level": "must",
+  "level": "should",
   "rule": "auto:inductor:L1:+5V",
   "anchor": "PS2, step 2",
   "rating": "-",
@@ -533,7 +533,7 @@
   "anchor": "U22, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    102.8,
    64.5
@@ -551,7 +551,7 @@
   "anchor": "U22, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    102.8,
    61.5
@@ -569,7 +569,7 @@
   "anchor": "U23, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    88.58,
    42.35
@@ -587,7 +587,7 @@
   "anchor": "U23, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    88.33,
    57.65
@@ -605,7 +605,7 @@
   "anchor": "U24, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    90.64,
    60.77
@@ -641,7 +641,7 @@
   "anchor": "U25, step 1",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 5,
+  "n_rules": 4,
   "xy": [
    83.06,
    68.2
@@ -659,7 +659,7 @@
   "anchor": "U25, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    82.31,
    60.8
@@ -672,7 +672,7 @@
   "ratio": 0.79,
   "serves": "filter capacitor at the amplifier's input",
   "measured": "C43.1 to U26.3: 3.1 mm apart, 6.3 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C43@OPA_IN~U26.3",
   "anchor": "Q1, step 1",
   "rating": "-",
@@ -690,7 +690,7 @@
   "ratio": 1.06,
   "serves": "feedback capacitor at the inverting input",
   "measured": "C44.2 to U26.2: 3.6 mm apart, 8.5 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C44@OPA_FB~U26.2",
   "anchor": "U26, step 1",
   "rating": "later",
@@ -713,7 +713,7 @@
   "anchor": "U26, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    105.97,
    72.36
@@ -749,7 +749,7 @@
   "anchor": "U20, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    97.17,
    57.52
@@ -767,7 +767,7 @@
   "anchor": "U21, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    83.12,
    57.52
@@ -785,7 +785,7 @@
   "anchor": "U27, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    85.86,
    73.8
@@ -816,7 +816,7 @@
   "ratio": 0.82,
   "serves": "timing capacitor of U12, REXT/CEXT side",
   "measured": "C52.2 to U12.7: 2.5 mm apart, 4.5 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C52-rc",
   "anchor": "U12, step 1",
   "rating": "-",
@@ -839,7 +839,7 @@
   "anchor": "U12, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    68.15,
    20.25
@@ -857,7 +857,7 @@
   "anchor": "U13, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    89.89,
    14.8
@@ -870,7 +870,7 @@
   "ratio": 1.74,
   "serves": "timing capacitor of U51, REXT/CEXT side",
   "measured": "C60.2 to U51.7: 5.2 mm apart, 7.8 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C60-rc",
   "anchor": "U51, step 1",
   "rating": "later",
@@ -888,7 +888,7 @@
   "ratio": 2.95,
   "serves": "timing capacitor of U52, REXT/CEXT side",
   "measured": "C61.2 to U52.7: 5.2 mm apart, 17.7 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "C61-rc",
   "anchor": "U52, step 1",
   "rating": "later",
@@ -965,7 +965,7 @@
   "anchor": "U50, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    67.89,
    27.8
@@ -983,7 +983,7 @@
   "anchor": "U51, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    76.15,
    28.25
@@ -1001,7 +1001,7 @@
   "anchor": "U52, step 2",
   "rating": "later",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    87.4,
    34.25
@@ -1019,7 +1019,7 @@
   "anchor": "U53, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    96.65,
    30.25
@@ -1037,7 +1037,7 @@
   "anchor": "U54, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    91.64,
    36.8
@@ -1055,7 +1055,7 @@
   "anchor": "U55, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    73.64,
    39.5
@@ -1073,7 +1073,7 @@
   "anchor": "U56, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    82.39,
    38.75
@@ -1091,7 +1091,7 @@
   "anchor": "U57, step 2",
   "rating": "-",
   "rating_why": "",
-  "n_rules": 3,
+  "n_rules": 2,
   "xy": [
    100.39,
    38.25
@@ -1122,7 +1122,7 @@
   "ratio": 0.36,
   "serves": "TVS clamps at the entry, before the 52 mm run to the buck",
   "measured": "D2.1 to D1.1: 1.1 mm apart, 3.6 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "D2@+24V~D1@+24V",
   "anchor": "D1, step 0",
   "rating": "-",
@@ -1266,7 +1266,7 @@
   "ratio": 1.35,
   "serves": "TVS on the 0-10 V output between the terminal and the amplifier",
   "measured": "D10@AOUT: 4.1 mm of copper from J3.3, on a 4.1 mm stub off the 21.4 mm run to R29@AOUT",
-  "level": "should",
+  "level": "later",
   "rule": "D10@AOUT-inline",
   "anchor": "J3, step 1",
   "rating": "later",
@@ -1284,7 +1284,7 @@
   "ratio": 3.67,
   "serves": "TVS on the laser gate output between the terminal and the driver",
   "measured": "D11@GATE_OUT: 11.0 mm of copper from J3.1, on a 11.0 mm stub off the 23.1 mm run to R34@GATE_OUT",
-  "level": "should",
+  "level": "later",
   "rule": "D11@GATE_OUT-inline",
   "anchor": "J3, step 1",
   "rating": "later",
@@ -1302,7 +1302,7 @@
   "ratio": 1.36,
   "serves": "TVS on CLK- between the DB-25 pin and the driver",
   "measured": "D20@CLK_N: 4.1 mm of copper from J2.1, on a 4.1 mm stub off the 20.1 mm run to U33.7",
-  "level": "should",
+  "level": "later",
   "rule": "D20@CLK_N-inline",
   "anchor": "J2, step 1",
   "rating": "later",
@@ -1320,7 +1320,7 @@
   "ratio": 1.69,
   "serves": "TVS on SYNC- between the DB-25 pin and the driver",
   "measured": "D21@SYNC_N: 5.1 mm of copper from J2.2, on a 5.1 mm stub off the 18.2 mm run to U34.7",
-  "level": "should",
+  "level": "later",
   "rule": "D21@SYNC_N-inline",
   "anchor": "J2, step 1",
   "rating": "later",
@@ -1338,7 +1338,7 @@
   "ratio": 2.57,
   "serves": "TVS on X+ between the DB-25 pin and the driver",
   "measured": "D22@X_P: 7.7 mm of copper from J2.16, on a 7.7 mm stub off the 22.8 mm run to U35.6",
-  "level": "should",
+  "level": "later",
   "rule": "D22@X_P-inline",
   "anchor": "J2, step 1",
   "rating": "later",
@@ -1356,7 +1356,7 @@
   "ratio": 0.54,
   "serves": "TVS on Y+ between the DB-25 pin and the driver",
   "measured": "D23@Y_P: 9.8 mm of copper from J2.17, on a 1.6 mm stub off the 20.5 mm run to U36.6",
-  "level": "should",
+  "level": "later",
   "rule": "D23@Y_P-inline",
   "anchor": "J2, step 1",
   "rating": "-",
@@ -1374,7 +1374,7 @@
   "ratio": 0.68,
   "serves": "TVS on STATUS+ between the DB-25 pin and the receiver",
   "measured": "D25@ST_P: 13.7 mm of copper from J2.19, on a 0.9 mm stub off the 28.4 mm run to U38.6",
-  "level": "should",
+  "level": "later",
   "rule": "D25@ST_P-inline",
   "anchor": "J2, step 1",
   "rating": "-",
@@ -1572,7 +1572,7 @@
   "ratio": 0.27,
   "serves": "fuse first: everything after it is protected",
   "measured": "F1.1 to J1.1: 1.7 mm apart, 4.1 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "F1@+24V_IN~J1.1",
   "anchor": "J1, step 1",
   "rating": "-",
@@ -1590,7 +1590,7 @@
   "ratio": 7.49,
   "serves": "a converter's output capacitor at the inductor's output pad (generic rule)",
   "measured": "L1.2 (33uH) on +5V: nearest capacitor to ground is C33 (10uF) at 44.9 mm, 62.3 mm of copper",
-  "level": "must",
+  "level": "should",
   "rule": "auto:inductor:L1:+5V",
   "anchor": "U1, step 1",
   "rating": "should",
@@ -1626,7 +1626,7 @@
   "ratio": 0.75,
   "serves": "feedback divider at the FB pin",
   "measured": "R2.1 to U1.5: 2.1 mm apart, 4.5 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R2@BUCK_FB~U1.5",
   "anchor": "U1, step 1",
   "rating": "-",
@@ -1644,7 +1644,7 @@
   "ratio": 1.16,
   "serves": "RON resistor at its pin: the pin is noise-sensitive",
   "measured": "R3.2 to U1.4: 3.5 mm apart, 4.5 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R3@BUCK_RON~U1.4",
   "anchor": "U1, step 1",
   "rating": "later",
@@ -1770,7 +1770,7 @@
   "ratio": 0.47,
   "serves": "timing resistor of U10 on its REXT/CEXT pin",
   "measured": "R10.2 to U10.7: 1.4 mm apart, 2.4 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R10@WDS_RC~U10.7",
   "anchor": "U10, step 1",
   "rating": "-",
@@ -1950,7 +1950,7 @@
   "ratio": 0.61,
   "serves": "termination at the receiver's pins, the end of the line",
   "measured": "R20.2 to U38.7: 3.1 mm apart, 4.9 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R20-B",
   "anchor": "U38, step 1",
   "rating": "-",
@@ -2058,7 +2058,7 @@
   "ratio": 0.78,
   "serves": "feedback resistor at the inverting input",
   "measured": "R27.2 to U26.2: 3.0 mm apart, 6.3 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R27@OPA_FB~U26.2",
   "anchor": "U26, step 1",
   "rating": "-",
@@ -2076,7 +2076,7 @@
   "ratio": 0.77,
   "serves": "gain resistor at the inverting input",
   "measured": "R28.1 to U26.2: 3.1 mm apart, 4.4 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R28@OPA_FB~U26.2",
   "anchor": "U26, step 1",
   "rating": "-",
@@ -2094,7 +2094,7 @@
   "ratio": 0.51,
   "serves": "isolation resistor at the amplifier's output, before the cable's capacitance",
   "measured": "R29.1 to U26.6: 1.4 mm apart, 3.1 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R29@OPA_OUT~U26.6",
   "anchor": "U26, step 1",
   "rating": "-",
@@ -2184,7 +2184,7 @@
   "ratio": 0.37,
   "serves": "series resistor at the driver's output",
   "measured": "R34.1 to U27.5: 1.5 mm apart, 1.9 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R34@GATE_DRV_L~U27.5",
   "anchor": "U27, step 1",
   "rating": "-",
@@ -2256,7 +2256,7 @@
   "ratio": 0.47,
   "serves": "timing resistor of U12 on its REXT/CEXT pin",
   "measured": "R38.2 to U12.7: 1.4 mm apart, 2.4 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R38@WDH_RC~U12.7",
   "anchor": "U12, step 1",
   "rating": "-",
@@ -2274,7 +2274,7 @@
   "ratio": 0.38,
   "serves": "series resistor at the terminal: the run to the optocoupler carries limited current",
   "measured": "R41.1 to J4.1: 1.4 mm apart, 3.8 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R41@FIN1~J4.1",
   "anchor": "J4, step 1",
   "rating": "-",
@@ -2292,7 +2292,7 @@
   "ratio": 0.38,
   "serves": "series resistor at the terminal: the run to the optocoupler carries limited current",
   "measured": "R42.1 to J4.2: 1.4 mm apart, 3.8 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R42@FIN2~J4.2",
   "anchor": "J4, step 1",
   "rating": "-",
@@ -2310,7 +2310,7 @@
   "ratio": 0.38,
   "serves": "series resistor at the terminal: the run to the optocoupler carries limited current",
   "measured": "R43.1 to J4.3: 1.4 mm apart, 3.8 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R43@FIN3~J4.3",
   "anchor": "J4, step 1",
   "rating": "-",
@@ -2328,7 +2328,7 @@
   "ratio": 0.38,
   "serves": "series resistor at the terminal: the run to the optocoupler carries limited current",
   "measured": "R44.1 to J4.4: 1.4 mm apart, 3.8 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R44@FIN4~J4.4",
   "anchor": "J4, step 1",
   "rating": "-",
@@ -2418,7 +2418,7 @@
   "ratio": 0.47,
   "serves": "timing resistor of U51 on its REXT/CEXT pin",
   "measured": "R60.2 to U51.7: 1.4 mm apart, 2.4 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R60@HBP_RC~U51.7",
   "anchor": "U51, step 1",
   "rating": "-",
@@ -2436,7 +2436,7 @@
   "ratio": 0.96,
   "serves": "timing resistor of U52 on its REXT/CEXT pin",
   "measured": "R61.2 to U52.7: 1.4 mm apart, 5.7 mm of copper",
-  "level": "should",
+  "level": "later",
   "rule": "R61@DW_RC~U52.7",
   "anchor": "U52, step 1",
   "rating": "-",

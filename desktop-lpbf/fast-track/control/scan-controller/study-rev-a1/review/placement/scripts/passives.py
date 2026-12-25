@@ -52,7 +52,7 @@ def run(board_path):
     for part in sorted(b.parts.values(), key=lambda p: _natural(p.ref)):
         if part.dnp or part.prefix not in ("R", "C", "D", "L", "F"):
             continue
-        mine = [r for r in res if part.ref in r["parts"] or r["id"].startswith(f"auto:serves:{part.ref}")
+        mine = [r for r in res if part.ref in r["parts"] or r["id"] == f"auto:serves:{part.ref}"
                 or r["id"].startswith(f"auto:inductor:{part.ref}:")]
         judged = [r for r in mine if r["status"] in ("PASS", "FAIL")]
         worst = max(judged, key=lambda r: r["ratio"]) if judged else (mine[0] if mine else None)

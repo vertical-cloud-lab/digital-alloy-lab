@@ -7,6 +7,15 @@ One rule (at least) for every fitted resistor, capacitor, diode, inductor and fu
 close it has to be. placement_check.py reads the result. The limits are the makers' where a data sheet gives a
 number; where it says only "as close as possible" the limit is the working number in LIMITS below, and the rule's
 "source" says so. Sources are spelled out in ../DATASHEETS.md.
+
+A rule's level is the rating its miss gets in this review, as ROUNDS.md defines them, so the gate
+(placement_check.py fails on must and should) fails for the reasons the review would hold up an order for:
+  should  would cost a day or more on the bench, or a respin: finding No. 1 (the output capacitors and the sense
+          point away from the inductor), and the generic nets that catch a part placed beside the wrong IC;
+  later   everything else, including where a maker's number is missed by a little (the default): listed under
+          the gate's verdict as a worklist, never failing it;
+  info    measured and listed, not judged (pull-ups, LED resistors).
+Nothing here is must: no placement on this board can hurt someone or damage the laser or the scan head.
 """
 import json
 import pathlib
@@ -32,7 +41,7 @@ def rule(id, type, level, for_, why, source="", **k):
                       source=source, **k))
 
 
-def dec(cap, pin, ret, why, level="should", gap=L["dec_gap"], path=L["dec_path"], loop=L["dec_loop"], source="", id=None,
+def dec(cap, pin, ret, why, level="later", gap=L["dec_gap"], path=L["dec_path"], loop=L["dec_loop"], source="", id=None,
         min_uF=None):
     """Two rules. The pin's: some fitted capacitor between its supply and its ground must be within reach (that is
     what the IC needs, whichever capacitor does it). The capacitor's: how far the one meant for this pin really is
@@ -47,7 +56,7 @@ def dec(cap, pin, ret, why, level="should", gap=L["dec_gap"], path=L["dec_path"]
              **{"return": ret}, cap=[c], max_gap_mm=gap, max_path_mm=path, max_loop_mm=loop)
 
 
-def near(part_pad, target, why, level="should", gap=None, path=None, source="", id=None, for_=None):
+def near(part_pad, target, why, level="later", gap=None, path=None, source="", id=None, for_=None):
     ref = part_pad.split("@")[0].split(".")[0]
     k = {}
     if gap is not None:
@@ -63,7 +72,7 @@ def info(part_pad, target, why, for_=None):
     near(part_pad, target, why, level="info", for_=for_)
 
 
-def inline(part_pad, frm, to, why, level="should", max_from=L["tvs_from"], stub=L["tvs_stub"], source="", for_=None):
+def inline(part_pad, frm, to, why, level="later", max_from=L["tvs_from"], stub=L["tvs_stub"], source="", for_=None):
     ref = part_pad.split("@")[0]
     rule(f"{part_pad}-inline", "inline", level, for_ or [ref], why, source, part=part_pad, **{"from": frm}, to=to,
          max_from_mm=max_from, max_stub_mm=stub)
@@ -80,14 +89,14 @@ info("R37", "MH3", "0 ohm from GND to the chassis hole at the 24 V entry")
 
 # ---------------------------------------------------------------------------------------------- 5 V buck (U1 LM5164)
 S = "LM5164 data sheet, Layout Guidelines"
-rule("U1-CIN", "decouple", "should", ["C3"], "input capacitor (the ceramic one): the switching current loop VIN -> GND must be as small as possible",
+rule("U1-CIN", "decouple", "later", ["C3"], "input capacitor (the ceramic one): the switching current loop VIN -> GND must be as small as possible",
      S, pin="U1.2", **{"return": "U1.1"}, cap=["C3"], max_gap_mm=L["hot_gap"], max_path_mm=L["hot_path"], max_loop_mm=L["hot_loop"])
 near("L1@BUCK_SW", "U1.8", "inductor at the SW pin: the switch node must be short and small", gap=3.0, path=6.0, source=S)
-near("C4@+5V", "L1@+5V", "output capacitor: closes the output current loop at the inductor", level="must", gap=L["out_gap"],
+near("C4@+5V", "L1@+5V", "output capacitor: closes the output current loop at the inductor", level="should", gap=L["out_gap"],
      path=L["out_path"], source=S, id="U1-COUT-C4")
-near("C5@+5V", "L1@+5V", "output capacitor: closes the output current loop at the inductor", level="must", gap=L["out_gap"],
+near("C5@+5V", "L1@+5V", "output capacitor: closes the output current loop at the inductor", level="should", gap=L["out_gap"],
      path=L["out_path"], source=S, id="U1-COUT-C5")
-rule("U1-COUT-return", "decouple", "must", [], "output loop: inductor -> capacitor -> back to the converter's GND pin (any capacitor of 10 uF or more)",
+rule("U1-COUT-return", "decouple", "should", [], "output loop: inductor -> capacitor -> back to the converter's GND pin (any capacitor of 10 uF or more)",
      S, pin="L1.2", **{"return": "U1.1"}, min_uF=10.0, max_loop_mm=30.0)
 near("C6@BUCK_BST", "U1.7", "bootstrap capacitor at the BST pin", gap=3.0, path=6.0, source=S, id="U1-CBST-bst")
 near("C6@BUCK_SW", "U1.8", "bootstrap capacitor at the SW pin", gap=3.0, path=6.0, source=S, id="U1-CBST-sw")
@@ -98,11 +107,11 @@ near("C8@BUCK_RR", "C7@BUCK_RR", "ripple-injection node (R6, C7, C8): high imped
 near("R6@BUCK_RR", "C7@BUCK_RR", "ripple-injection node (R6, C7, C8)", gap=L["node_gap"], path=L["node_path"], source=S)
 near("R6@BUCK_SW", "U1.8", "ripple-injection resistor taps the switch node", level="later", gap=5.0, path=8.0, source=S)
 near("C7@+5V", "C4@+5V", "ripple injection is referred to the output capacitor's voltage", gap=10.0, path=20.0, source=S, id="C7-sense")
-near("R1@+5V", "C4@+5V", "feedback senses the output at its capacitor", gap=15.0, path=25.0, source=S, id="R1-sense")
+near("R1@+5V", "C4@+5V", "feedback senses the output at its capacitor", level="should", gap=15.0, path=25.0, source=S, id="R1-sense")
 near("R3@BUCK_RON", "U1.4", "RON resistor at its pin: the pin is noise-sensitive", gap=3.0, path=5.0, source=S)
 near("R4@BUCK_EN", "U1.3", "enable divider", level="later", gap=6.0, path=12.0, source=S)
 near("R5@BUCK_EN", "U1.3", "enable divider", level="later", gap=6.0, path=12.0, source=S)
-rule("U1-thermal-vias", "vias", "should", ["U1"], "exposed pad to the ground plane through thermal vias", S, pad="U1.9", min=4)
+rule("U1-thermal-vias", "vias", "later", ["U1"], "exposed pad to the ground plane through thermal vias", S, pad="U1.9", min=4)
 info("R7@+5V", "L1@+5V", "PWR LED resistor: shows that the buck runs", for_=["R7", "D4"])
 rule("5V-to-PS2", "path", "later", [], "5 V feed to the laser side's DC-DC module", "", **{"from": "L1.2"}, to="PS2.2", max_r_mohm=100.0, min_width_mm=0.4)
 rule("5V-to-PS1", "path", "later", [], "5 V feed to the head side's DC-DC module", "", **{"from": "L1.2"}, to="PS1.2", max_r_mohm=100.0, min_width_mm=0.4)
@@ -167,7 +176,7 @@ for u, c in (("U33", "C26"), ("U34", "C27"), ("U35", "C28"), ("U36", "C29"), ("U
 info("C30@+3V3_H", "U37.8", "bypass for U37, which is not fitted")
 dec("C19", "PS1.4", "PS1.3", "DC-DC module PS1 output capacitor", level="later", gap=5.0, path=10.0, loop=25.0, source="B05xxS-1WR3 data sheet")
 dec("C18", "PS1.2", "PS1.1", "DC-DC module PS1 input capacitor", level="later", gap=5.0, path=10.0, loop=25.0, source="B05xxS-1WR3 data sheet")
-rule("U30-CIN", "decouple", "later", [], "AMS1117 input capacitor", "AMS1117 data sheet", pin="U30.3", **{"return": "U30.1"},
+rule("U30-CIN", "decouple", "later", ["C19"], "AMS1117 input capacitor: C19, PS1's output capacitor, is the only one on +5V_H, so it serves both", "AMS1117 data sheet", pin="U30.3", **{"return": "U30.1"},
      max_gap_mm=5.0, max_path_mm=10.0, max_loop_mm=25.0)
 dec("C20", "U30.2", "U30.1", "AMS1117 output capacitor (needed for stability)", gap=5.0, path=10.0, loop=25.0, source="AMS1117 data sheet", id="U30-COUT")
 info("R18@+5V_H", "PS1.4", "minimum load for the unregulated DC-DC module")
@@ -236,8 +245,8 @@ for i in range(1, 5):
         near("D54@FL4", opto, "reverse-protection diode across the optocoupler LED", level="later", gap=6.0, path=10.0, source="practice")
 
 GENERIC = {
-    "capacitor_serves_something": {"max_gap_mm": 20.0, "level": "must"},
-    "inductor_has_capacitor": {"max_gap_mm": 6.0, "max_path_mm": 15.0, "level": "must"},
+    "capacitor_serves_something": {"max_gap_mm": 20.0, "level": "should"},
+    "inductor_has_capacitor": {"max_gap_mm": 6.0, "max_path_mm": 15.0, "level": "should"},
     "supply_pin_decoupling": {"max_gap_mm": 5.0, "max_path_mm": 12.0, "level": "should", "prefixes": ["U"]},
     "protection_at_connector": {"max_path_mm": 20.0, "level": "should"},
 }

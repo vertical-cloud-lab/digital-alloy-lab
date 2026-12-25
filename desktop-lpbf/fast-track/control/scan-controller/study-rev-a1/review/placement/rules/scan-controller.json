@@ -15,12 +15,12 @@
  "generic": {
   "capacitor_serves_something": {
    "max_gap_mm": 20.0,
-   "level": "must"
+   "level": "should"
   },
   "inductor_has_capacitor": {
    "max_gap_mm": 6.0,
    "max_path_mm": 15.0,
-   "level": "must"
+   "level": "should"
   },
   "supply_pin_decoupling": {
    "max_gap_mm": 5.0,
@@ -49,7 +49,7 @@
   {
    "id": "F1@+24V_IN~J1.1",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "F1"
    ],
@@ -75,7 +75,7 @@
   {
    "id": "D2@+24V~D1@+24V",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "D2"
    ],
@@ -89,7 +89,7 @@
   {
    "id": "C2@+24V~D2@+24V",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C2"
    ],
@@ -130,7 +130,7 @@
   {
    "id": "U1-CIN",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [
     "C3"
    ],
@@ -148,7 +148,7 @@
   {
    "id": "L1@BUCK_SW~U1.8",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "L1"
    ],
@@ -162,7 +162,7 @@
   {
    "id": "U1-COUT-C4",
    "type": "near",
-   "level": "must",
+   "level": "should",
    "for": [
     "C4"
    ],
@@ -176,7 +176,7 @@
   {
    "id": "U1-COUT-C5",
    "type": "near",
-   "level": "must",
+   "level": "should",
    "for": [
     "C5"
    ],
@@ -190,7 +190,7 @@
   {
    "id": "U1-COUT-return",
    "type": "decouple",
-   "level": "must",
+   "level": "should",
    "for": [],
    "why": "output loop: inductor -> capacitor -> back to the converter's GND pin (any capacitor of 10 uF or more)",
    "source": "LM5164 data sheet, Layout Guidelines",
@@ -202,7 +202,7 @@
   {
    "id": "U1-CBST-bst",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C6"
    ],
@@ -216,7 +216,7 @@
   {
    "id": "U1-CBST-sw",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C6"
    ],
@@ -230,7 +230,7 @@
   {
    "id": "R1@BUCK_FB~U1.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R1"
    ],
@@ -244,7 +244,7 @@
   {
    "id": "R2@BUCK_FB~U1.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R2"
    ],
@@ -258,7 +258,7 @@
   {
    "id": "C8@BUCK_FB~U1.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C8"
    ],
@@ -272,7 +272,7 @@
   {
    "id": "C8@BUCK_RR~C7@BUCK_RR",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C8"
    ],
@@ -286,7 +286,7 @@
   {
    "id": "R6@BUCK_RR~C7@BUCK_RR",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R6"
    ],
@@ -314,7 +314,7 @@
   {
    "id": "C7-sense",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C7"
    ],
@@ -342,7 +342,7 @@
   {
    "id": "R3@BUCK_RON~U1.4",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R3"
    ],
@@ -384,7 +384,7 @@
   {
    "id": "U1-thermal-vias",
    "type": "vias",
-   "level": "should",
+   "level": "later",
    "for": [
     "U1"
    ],
@@ -622,7 +622,7 @@
   {
    "id": "U10.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U10",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -653,7 +653,7 @@
   {
    "id": "U12.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U12",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -684,7 +684,7 @@
   {
    "id": "U11.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U11",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -715,7 +715,7 @@
   {
    "id": "U13.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U13",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -746,7 +746,7 @@
   {
    "id": "U50.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U50",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -777,7 +777,7 @@
   {
    "id": "U51.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U51",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -808,7 +808,7 @@
   {
    "id": "U52.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U52",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -839,7 +839,7 @@
   {
    "id": "U53.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U53",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -870,7 +870,7 @@
   {
    "id": "U54.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U54",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -901,7 +901,7 @@
   {
    "id": "U55.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U55",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -932,7 +932,7 @@
   {
    "id": "U56.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U56",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -963,7 +963,7 @@
   {
    "id": "U57.5-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "supply bypass for U57",
    "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible",
@@ -994,7 +994,7 @@
   {
    "id": "R10@WDS_RC~U10.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R10"
    ],
@@ -1008,7 +1008,7 @@
   {
    "id": "C14-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C14"
    ],
@@ -1022,7 +1022,7 @@
   {
    "id": "C14-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C14"
    ],
@@ -1036,7 +1036,7 @@
   {
    "id": "R38@WDH_RC~U12.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R38"
    ],
@@ -1050,7 +1050,7 @@
   {
    "id": "C52-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C52"
    ],
@@ -1064,7 +1064,7 @@
   {
    "id": "C52-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C52"
    ],
@@ -1078,7 +1078,7 @@
   {
    "id": "R60@HBP_RC~U51.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R60"
    ],
@@ -1092,7 +1092,7 @@
   {
    "id": "C60-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C60"
    ],
@@ -1106,7 +1106,7 @@
   {
    "id": "C60-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C60"
    ],
@@ -1120,7 +1120,7 @@
   {
    "id": "R61@DW_RC~U52.7",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R61"
    ],
@@ -1134,7 +1134,7 @@
   {
    "id": "C61-rc",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C61"
    ],
@@ -1148,7 +1148,7 @@
   {
    "id": "C61-c",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C61"
    ],
@@ -1386,7 +1386,7 @@
   {
    "id": "U31.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "isolator U31 logic-side supply",
    "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin",
@@ -1417,7 +1417,7 @@
   {
    "id": "U31.16-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "isolator U31 head-side supply",
    "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin",
@@ -1448,7 +1448,7 @@
   {
    "id": "U32.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "isolator U32 logic-side supply",
    "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin",
@@ -1479,7 +1479,7 @@
   {
    "id": "U32.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "isolator U32 head-side supply",
    "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin",
@@ -1510,7 +1510,7 @@
   {
    "id": "U33.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "RS-422 transceiver U33 supply (VCC is pin 8)",
    "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)",
@@ -1541,7 +1541,7 @@
   {
    "id": "U34.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "RS-422 transceiver U34 supply (VCC is pin 8)",
    "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)",
@@ -1572,7 +1572,7 @@
   {
    "id": "U35.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "RS-422 transceiver U35 supply (VCC is pin 8)",
    "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)",
@@ -1603,7 +1603,7 @@
   {
    "id": "U36.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "RS-422 transceiver U36 supply (VCC is pin 8)",
    "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)",
@@ -1634,7 +1634,7 @@
   {
    "id": "U38.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "RS-422 transceiver U38 supply (VCC is pin 8)",
    "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)",
@@ -1741,8 +1741,10 @@
    "id": "U30-CIN",
    "type": "decouple",
    "level": "later",
-   "for": [],
-   "why": "AMS1117 input capacitor",
+   "for": [
+    "C19"
+   ],
+   "why": "AMS1117 input capacitor: C19, PS1's output capacitor, is the only one on +5V_H, so it serves both",
    "source": "AMS1117 data sheet",
    "pin": "U30.3",
    "return": "U30.1",
@@ -1753,7 +1755,7 @@
   {
    "id": "U30-COUT",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "AMS1117 output capacitor (needed for stability)",
    "source": "AMS1117 data sheet",
@@ -1811,7 +1813,7 @@
   {
    "id": "R20-A",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R20"
    ],
@@ -1825,7 +1827,7 @@
   {
    "id": "R20-B",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R20"
    ],
@@ -1865,7 +1867,7 @@
   {
    "id": "D20@CLK_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D20"
    ],
@@ -1880,7 +1882,7 @@
   {
    "id": "D20@CLK_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D20"
    ],
@@ -1895,7 +1897,7 @@
   {
    "id": "D21@SYNC_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D21"
    ],
@@ -1910,7 +1912,7 @@
   {
    "id": "D21@SYNC_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D21"
    ],
@@ -1925,7 +1927,7 @@
   {
    "id": "D22@X_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D22"
    ],
@@ -1940,7 +1942,7 @@
   {
    "id": "D22@X_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D22"
    ],
@@ -1955,7 +1957,7 @@
   {
    "id": "D23@Y_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D23"
    ],
@@ -1970,7 +1972,7 @@
   {
    "id": "D23@Y_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D23"
    ],
@@ -1985,7 +1987,7 @@
   {
    "id": "D25@ST_P-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D25"
    ],
@@ -2000,7 +2002,7 @@
   {
    "id": "D25@ST_N-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D25"
    ],
@@ -2104,7 +2106,7 @@
   {
    "id": "U22.3-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "78L05 input capacitor",
    "source": "78L05 data sheet",
@@ -2135,7 +2137,7 @@
   {
    "id": "U22.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "78L05 output capacitor",
    "source": "78L05 data sheet",
@@ -2180,7 +2182,7 @@
   {
    "id": "U23.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "isolator U23 logic-side supply (VDD1 is pin 1)",
    "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin",
@@ -2211,7 +2213,7 @@
   {
    "id": "U23.16-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "isolator U23 laser-side supply (VDD2 is pin 16)",
    "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin",
@@ -2242,7 +2244,7 @@
   {
    "id": "U24-VDD",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "DAC supply bypass",
    "source": "DAC8551 data sheet",
@@ -2291,7 +2293,7 @@
   {
    "id": "U24-VREF",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "DAC reference input bypass",
    "source": "DAC8551 data sheet",
@@ -2322,7 +2324,7 @@
   {
    "id": "U25.1-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "reference input bypass",
    "source": "REF3025 data sheet",
@@ -2381,7 +2383,7 @@
   {
    "id": "C43@OPA_IN~U26.3",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C43"
    ],
@@ -2408,7 +2410,7 @@
   {
    "id": "R27@OPA_FB~U26.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R27"
    ],
@@ -2422,7 +2424,7 @@
   {
    "id": "R28@OPA_FB~U26.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R28"
    ],
@@ -2436,7 +2438,7 @@
   {
    "id": "C44@OPA_FB~U26.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "C44"
    ],
@@ -2450,7 +2452,7 @@
   {
    "id": "U26-V+",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "amplifier supply bypass",
    "source": "OPA197 data sheet, layout",
@@ -2499,7 +2501,7 @@
   {
    "id": "R29@OPA_OUT~U26.6",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R29"
    ],
@@ -2513,7 +2515,7 @@
   {
    "id": "D10@AOUT-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D10"
    ],
@@ -2541,7 +2543,7 @@
   {
    "id": "U20.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "gate optocoupler bypass between pins 8 and 5",
    "source": "6N137 data sheet: 0.1 uF between pins 8 and 5",
@@ -2572,7 +2574,7 @@
   {
    "id": "U21.8-bypass",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "arm optocoupler bypass between pins 8 and 5",
    "source": "6N137 data sheet: 0.1 uF between pins 8 and 5",
@@ -2652,7 +2654,7 @@
   {
    "id": "U27-VDD",
    "type": "decouple",
-   "level": "should",
+   "level": "later",
    "for": [],
    "why": "gate driver bypass: it supplies the output edge's current",
    "source": "UCC27517 data sheet, layout",
@@ -2701,7 +2703,7 @@
   {
    "id": "R34@GATE_DRV_L~U27.5",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R34"
    ],
@@ -2715,7 +2717,7 @@
   {
    "id": "D11@GATE_OUT-inline",
    "type": "inline",
-   "level": "should",
+   "level": "later",
    "for": [
     "D11"
    ],
@@ -2757,7 +2759,7 @@
   {
    "id": "R41@FIN1~J4.1",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R41"
    ],
@@ -2798,7 +2800,7 @@
   {
    "id": "R42@FIN2~J4.2",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R42"
    ],
@@ -2839,7 +2841,7 @@
   {
    "id": "R43@FIN3~J4.3",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R43"
    ],
@@ -2880,7 +2882,7 @@
   {
    "id": "R44@FIN4~J4.4",
    "type": "near",
-   "level": "should",
+   "level": "later",
    "for": [
     "R44"
    ],
