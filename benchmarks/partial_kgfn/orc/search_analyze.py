@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from benchmarks.partial_kgfn.orc import pkgfn_analyze as PA  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
+PLANNED_SEEDS = (0, 3, 6)  # the same states planned for PR 468's decision rule
 RANDOM = HERE / "results_random" / "random" / "q1"
 SEARCH = HERE / "results_search"
 GROUPS = PA.GROUPS
@@ -237,7 +238,8 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
           "| seed | step | compositions | chosen, 16 → full (in sample) | chosen, 16 → full (out of sample) | "
           "chosen ÷ atomization, 16 / full (out of sample) | chosen ÷ atomization, 16 / full (in sample) |",
           "|---|---|---|---|---|---|---|"]
-    both, near = 0, 0
+    both, near, x_both, x_near, n_extra = 0, 0, 0, 0, 0
+    n_planned = sum(r["seed"] in PLANNED_SEEDS for r in S)
     for r, row in zip(S, rows):
         c, fb = r["choice"], row["choice_fresh"]
         fr = r["fresh"]
@@ -263,21 +265,31 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
 
         ins = c["full"]["group"] != c["s16"]["group"]
         oos = fb["full"] != fb["s16"]
-        both += ins and oos
         v_full, s_full = pg("full")
-        near += v_full is not None and v_full <= 2
+        # the rule counts the 9 planned states (seeds 0, 3 and 6); later seeds' states are extra
+        if r["seed"] in PLANNED_SEEDS:
+            both += ins and oos
+            near += v_full is not None and v_full <= 2
+        else:
+            x_both += ins and oos
+            x_near += v_full is not None and v_full <= 2
+            n_extra += 1
         i16, ifull = pg_in("s16"), pg_in("full")
         row.update({"group_change_in_sample": ins, "group_change_out_of_sample": oos, "powder_ratio_full": v_full,
                     "powder_ratio_in_sample": {"s16": i16[0], "full": ifull[0]}})
         L.append(f"| {r['seed']} | {r['t']} | {r['n_records']['calphad']} | {c['s16']['group']} → {c['full']['group']}"
                  f"{' (changed)' if ins else ''} | {fb['s16']} → {fb['full']}{' (changed)' if oos else ''} | "
                  f"{pg('s16')[1]} / {s_full} | {i16[1]} / {ifull[1]} |")
-    L += ["", f"**Decision rule** (fixed before the middle and late states came in): the full search changed the chosen "
-          f"group both in sample and out of sample in **{both}** of {len(S)} states (material if at least 3), and "
-          f"brought atomization within 2 times of the chosen group out of sample in **{near}** (material if at least 2).", ""]
+    L += ["", f"**Decision rule** (fixed before the middle and late states came in, for the 9 planned states of seeds 0, "
+          f"3 and 6): the full search changed the chosen group both in sample and out of sample in **{both}** of "
+          f"{n_planned} states (material if at least 3), and brought atomization within 2 times of the chosen group out "
+          f"of sample in **{near}** (material if at least 2)."
+          + (f" The extra states of other seeds, outside the rule: {x_both} and {x_near} of {n_extra}." if n_extra else ""), ""]
     summary["same_state"]["fresh"] = {"ratios": ratios, "shrink": shrink, "group_changes": fch, "powder_gap": gap,
                                       "states": rows, "rule": {"group_both": both, "atomization_within_2": near,
-                                                               "n": len(S), "material": both >= 3 or near >= 2}}
+                                                               "n": n_planned, "material": both >= 3 or near >= 2,
+                                                               "extra": {"group_both": x_both, "atomization_within_2": x_near,
+                                                                         "n": n_extra}}}
     return L
 
 
