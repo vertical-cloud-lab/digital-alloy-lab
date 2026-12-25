@@ -95,7 +95,7 @@ two methods locate one noisy boundary, and of where they choose to stand next to
 ### 1. The LPBF problem cannot test staged screening: composition and powder are worth almost nothing on it (confirmed)
 
 **Where.** The problem itself: `lpbf_problem.py:135-146` (the node functions, taken from
-`bofn_expanded_demo.py`) and `:112-131` (the window objective). The claims:
+`bofn_expanded_demo.py`) and `:112-126` (the window objective). The claims:
 `MCMC_DIMENSION.md:109-111` and `:122-126` (recommendation 9: "but not through staged screening",
 "Screening compositions in stages would need a multi-step or budget-aware rule"), `:927-928`,
 `:949-950` and `:964-966` (the first open question); `orc/RESULTS.md:1059-1061` and `:1083-1087`
@@ -245,7 +245,7 @@ count on the melt-pool nodes.
 **Where.** `pkgfn_lpbf.py:444-456` (`lpbf_group_kg`: the mean over 8 fantasies of the inner
 maximum, minus the current maximum) and `:496-506` (the step taken is the largest value per unit
 cost over all groups and candidates). The reading it bears on: `orc/RESULTS.md:1061-1089` (the
-knowledge-gradient table, "positive" in 97% to 100% of steps for five groups, and "The knowledge
+knowledge-gradient table, positive in 97% to 100% of steps for four groups and 87% for a fifth, and "The knowledge
 gradient by group says why"), `MCMC_DIMENSION.md:122-129` and the PR 468 description ("because a
 $1 screen's one-step knowledge gradient per dollar seldom pays for a $300 atomization", "Keep the
 knowledge gradient's 8 fantasies and 257 inner points").
@@ -276,7 +276,7 @@ A simpler symptom, from all 48 runs
 ([`audit/kg_sign_by_candidates_output.md`](audit/kg_sign_by_candidates_output.md)): when the
 density or tensile group has a single candidate, its logged value is positive at 44% and 45% of
 steps (1,981 and 2,248 steps). A knowledge gradient cannot be negative; a coin flip is what a
-value made of noise gives. The table's "positive at 99%" for the groups with 16 candidates is the
+value made of noise gives. The table's 97% to 100% positive for the groups with 16 candidates is the
 largest of 16 such values, which is positive most of the time whether or not any of them is
 information.
 
@@ -389,7 +389,7 @@ oracle score there is no lead at any budget.
 
 **Smallest fix or check.** Wording, in recommendation 9 and the PR 468 description.
 
-### 6. "Still 1.5 times lower at 24" depends on which EIFN arm and on a few seeds (confirmed)
+### 6. "Still 1.5 times lower" at 24 depends on which EIFN arm and on a few seeds (confirmed)
 
 **Where.** `MCMC_DIMENSION.md:115-117`, the PR 468 description, narration `s4_lead24`;
 `orc/RESULTS.md:968-990`. The comparator is the `sample_around_best` EIFN arm, added for this
@@ -478,10 +478,11 @@ made and optimizes only the process inputs, charged 750 (about an hour a seed, l
 `sample_around_best` arm). Until then, say that the baseline atomizes a new powder at every
 evaluation.
 
-### 8. On Manu, PR 381's pKGFN ends 12 times behind EIFN at equal cost, and the text never puts them side by side (confirmed; the cause is unverified)
+### 8. On Manu, PR 381's pKGFN ends 12 times behind EIFN at equal cost, and no sentence compares them (confirmed; the cause is unverified)
 
 **Where.** `MCMC_DIMENSION.md:324` (EIFN on Manu, q = 1: 2.85e-05) and `:506-511` (pKGFN on Manu,
-q = 1: 3.57e-04), in separate tables and one figure, with no sentence comparing them. Manu's
+q = 1: 3.57e-04). One table has the two in adjacent columns (`MCMC_DIMENSION.md:554-556`,
+`orc/RESULTS.md:502-504`); no sentence compares them. Manu's
 pKGFN: `mcmc_batch.py:361-375` (`node_candidates`), `:465-466`, `:494-527` (`run_pkgfn`), with
 the defaults at `:820-821` (`--n-cand 16`, `--grid 64`).
 
@@ -523,8 +524,8 @@ with the LPBF version's inner set (local candidates and the recommendation) on t
 ### 9. EIFN's acquisition search often stops short of the acquisition's maximum on the LPBF network (confirmed at PENDING_SEARCH_N rebuilt states; what it costs in regret is unverified)
 
 **Where.** `mcmc_batch.py:187-192` (`_opt`) with the defaults of `orc/step3.py:373-375`: 4
-L-BFGS-B restarts picked from 128 raw samples, 100 iterations, for 13 inputs
-(`MCMC_DIMENSION.md:303-304`). BOFN's own code scales both with the dimension (10 restarts and
+L-BFGS-B restarts picked from 128 raw samples, 100 iterations (`MCMC_DIMENSION.md:303-304`,
+set for Manu's 4 inputs and carried to the LPBF network's 13 at `:611-612`). BOFN's own code scales both with the dimension (10 restarts and
 100 raw samples per input, plus the posterior-mean maximizer as a start). `mcmc_batch.py:50`
 silences all warnings, and BoTorch only logs at INFO when L-BFGS-B stops at its iteration limit,
 so a short search leaves no trace in the logs.
@@ -574,10 +575,11 @@ rest), and compare with the committed arm, paired.
 
 **Where.** `MCMC_DIMENSION.md:619-622`, `:53-55` and `:62`; PR 381 (recommendations 2 and 3, and
 "C" under Results); narration `s2_seeds` and `s2_result`. The score: `regret_best_observed`,
-`orc/lpbf.py:145-151`, the best *noiseless* objective among the evaluated points. `:619-621` does
-name the score ("for the best evaluated point") and prints the recommendation's d beside it; the
-summary lines `:53-55` and `:62` give the factors with no score, and nothing says that "best" is
-judged by the noiseless value.
+`orc/lpbf.py:145-151`, the best *noiseless* objective among the evaluated points.
+`MCMC_DIMENSION.md:619-621` does name the score ("for the best evaluated point") and prints the
+recommendation's d beside it, and `MCMC_DIMENSION.md:829-830` says what it is ("an oracle a lab
+does not have"). The summary lines, `MCMC_DIMENSION.md:53-55` and `:62`, give the factors with
+no score.
 
 **Evidence** ([`audit/recompute_343_output.md`](audit/recompute_343_output.md), "Third session C"
 and "LPBF network, q = 1: geometric-mean regret by scoring rule"; recomputed a second time with
@@ -592,8 +594,9 @@ independent code in [`audit/recheck_343_output.md`](audit/recheck_343_output.md)
 | the point with the best measured objective | 1.60x | | | 1.92x | |
 
 The noiseless value of an evaluated point is not something an experimenter has (in (a)'s runs
-the point with the best measured objective ends worse than it on 44 of 48 seeds), and PR 381's own
-recommendation 6 says to report the model's recommendation on a noisy network. The direction is
+the point with the best measured objective ends worse than it on 44 of 48 seeds), and the text's
+own item C says to report the model's recommendation on this network
+(`MCMC_DIMENSION.md:629-632`). The direction is
 the same on all three scores. On the oracle score the gap is steady over the last third of the
 run. By the recommendation it is not: the value at 24 (-0.25, p = 0.018, 29 of 48 seeds) is the
 largest of the last five steps, the interval of d excludes 0 at 8 of the 24 steps, and over the
@@ -618,9 +621,9 @@ the PR recommends, MAP is 3 to 4 times behind (a), and (d) is 1.2 to 1.8 times b
 on the step: "(a) ahead of (d) on the LPBF network" stands on the oracle score and is not
 established on the recommendation.
 
-**Smallest fix or check.** At `:53-55` and `:62`, name the score and say that "best" is judged by
-the noiseless value; give the recommendation's factor as an average over the last steps, not
-the end point.
+**Smallest fix or check.** At `MCMC_DIMENSION.md:53-55` and `:62`, name the score and say that it
+is the oracle one; give the recommendation's factor as an average over the last steps, not the
+end point.
 
 ### 11. Issue 343, item E at q = 2: the bold result rests on the 1e-6 regret floor and on two runs (confirmed, and said more narrowly than in the first draft)
 
@@ -634,8 +637,8 @@ the end point.
 with the regrets as recorded, -0.27 [-0.59, +0.03], p = 0.09; with a floor of 1e-7, already
 -0.29 [-0.59, +0.00], p = 0.07. Five final regrets are under the floor, four of them in the
 local-starts arm, so the floor removes part of that arm's best results. After Holm the published
-p was already 0.073 (0.19 without the floor), and the conclusion drawn ("nowhere worse, so it can
-replace the helper") does not need the q = 2 result.
+p was already 0.073 (0.19 without the floor), and the conclusion drawn ("it is nowhere worse, so it can
+replace `greedy_batch_local_starts`", `MCMC_DIMENSION.md:662`) does not need the q = 2 result.
 
 The second session's independent recomputation reproduces every number and narrows the reading:
 
@@ -739,15 +742,15 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
   `pending` runs, not the like-for-like `pending_logmax`. Like for like the differences are -1.00,
   -1.44 and -0.83 (published -1.09, -1.21, -0.65): 7x to 28x instead of 4.5x to 16x, the same
   conclusion.
-- **The knowledge-gradient fidelity probe** (`MCMC_DIMENSION.md:126-129`, `:945-950`;
-  `orc/RESULTS.md:1297-1299`) has 4 to 8 seeds and at most 2 full evaluations of budget, with
-  intervals of +/- 0.3 to 0.6 on d. "Did not change the regret or the groups chosen" is "could
-  not have shown a change under about 2x"; with 32 fantasies it chose CALPHAD 159 times against
-  110. "Keep 8 fantasies and 257 inner points" is a cost decision, not a finding that more would
-  not help.
-- **Compute ratios.** All 48 pKGFN (a) runs used 2 threads, pKGFN (d) and EIFN 1. "(d) at a
-  quarter of (a)'s compute" and "5 to 21 times EIFN's compute" (`MCMC_DIMENSION.md:118-120`,
-  narration `s4_d`, `s6_partial`) are wall-clock: in core-seconds (d) is about 0.12 of (a), and
+- **The knowledge-gradient fidelity probe** (`MCMC_DIMENSION.md:126-129`, `:936-950`;
+  `orc/RESULTS.md:1271-1272`) has 4 to 8 seeds and at most 2 full evaluations of budget, with
+  intervals of +/- 0.3 to 0.6 on d. "Changed which near-tied candidate won but not the regret or
+  the groups chosen" is "could not have shown a change under about 2x"; with 32 fantasies it
+  chose CALPHAD 159 times against 110. "Keep the knowledge gradient's 8 fantasies and 257 inner
+  points" is a cost decision, not a finding that more would not help.
+- **Compute ratios.** All 48 pKGFN (a) runs used 2 threads, pKGFN (d) and EIFN 1. "At a quarter
+  of the compute, 5 times EIFN's compute per unit of budget against (a)'s 21 times"
+  (`MCMC_DIMENSION.md:118-119`, narration `s4_d`, `s6_partial`) is wall-clock: in core-seconds (d) is about 0.12 of (a), and
   (a) about 43 times EIFN. PR 381's "1.9x the compute at q = 8" pairs runs from two sessions (2.1x
   within one).
 - **The atomization-20 arm** (`orc/RESULTS.md:1007-1009`) is compared with the base arm at equal
@@ -762,14 +765,16 @@ Each is confirmed from the raw files unless marked; none changes a recommendatio
 - **Pre-specification** (`recompute_343_output.md`, "Fixed in advance, or chosen after seeing
   data"). A's test was fixed in advance, as the text says. B to E's criteria were in the note a
   day before the session; C's said only "the same signs as on Manu", with no score named. Issue
-  464 fixed the arms' cost and seeds, not the EIFN arm, score or budget (finding 6). The window in
-  expectation inside pKGFN's inner maximum was chosen after seed 0's first steps, as
-  `orc/RESULTS.md:879-884` says; seed 0 is one of the 48.
+  464 fixed the arms' cost and seeds, and the request that started the ORC session named C's
+  EIFN runs as the baseline; the score and the budget were not fixed (finding 6). The window in
+  expectation inside pKGFN's inner maximum was chosen after the plug-in version was tried on
+  seed 0's initial fit, as `orc/RESULTS.md:879-884` and `pkgfn_lpbf.py:58-59` say; seed 0 is one
+  of the 48.
 - **The repo's "Manu" is not the function of Buathong et al.** (confirmed by reading;
   `manufacturing_problem.py:57-100` against the authors'
   `partial_kgfn/test_functions/manufacter_gp.py:28-57`). The network, bounds and costs (5, 10,
-  10, 45) are theirs. The node functions are not: each node here is a path of a GP conditioned on
-  5 random points with BoTorch's current defaults, where theirs is a prior draw from an empty
+  10, 45) are theirs. The node functions are not: each node here is a path of a current-BoTorch
+  `SingleTaskGP` conditioned on 5 random points (lengthscales set by hand), where theirs is a prior draw from an empty
   model with the 0.8.4 defaults and an outputscale of 10 on the last node; the optimum is 1.2417
   here and -0.984 there. The conventions differ too (8 starting points against 2d + 1 = 9; the
   budget here includes the starting design; the authors score every method at the posterior-mean

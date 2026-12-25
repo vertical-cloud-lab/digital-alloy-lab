@@ -271,6 +271,28 @@ def summary() -> None:
                  f"{int((np.abs(kg - dr) <= 1e-15).sum())} of {kg.size} | {'yes' if same else 'no'} |")
     L += ["", f"With the run's own fantasies, the step taken is also the pick by gain per cost at {n_same} of {len(rows)} "
           f"states, and its gain is exactly 0 at {n_zero}."]
+    names = ("calphad", "powder", "energy", "scan", "thermal", "density", "mech")
+    L += ["", "## Each group's best candidate per unit cost, pooled over the replicates", "",
+          "For each group: the largest pooled kg per cost over its candidates, then the largest pooled gain per cost",
+          "(x 1e-6; '-' when the group has no candidate). The last two columns give the group with the largest",
+          "value in the row under each rule.", "",
+          "| seed | state | " + " | ".join(f"{n}: kg, gain" for n in names) + " | largest kg per cost | largest gain per cost |",
+          "|---|---|" + "---|" * (len(names) + 2)]
+    for row in rows:
+        cells, best = [], {"kg": ("", -np.inf), "gain": ("", -np.inf)}
+        for n in names:
+            if n not in row["groups"]:
+                cells.append("-")
+                continue
+            g = row["groups"][n]
+            kg, dr = np.array(g["kg"]).mean(0), np.array(g["drift"]).mean(0)
+            vk, vg = kg.max() / g["cost"], (kg - dr).max() / g["cost"]
+            cells.append(f"{vk * 1e6:+.3f}, {vg * 1e6:.3f}")
+            if vk > best["kg"][1]:
+                best["kg"] = (n, vk)
+            if vg > best["gain"][1]:
+                best["gain"] = (n, vg)
+        L.append(f"| {row['seed']} | {row['state']} | " + " | ".join(cells) + f" | {best['kg'][0]} | {best['gain'][0]} |")
     if other:
         L += ["", "## The same data, other NUTS draws", "",
               "States rebuilt with 1-thread NUTS refits: the run's data and seeds, but not the run's draws, so replicate 0",

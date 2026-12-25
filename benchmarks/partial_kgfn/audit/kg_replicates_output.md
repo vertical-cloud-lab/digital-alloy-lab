@@ -71,6 +71,20 @@ whether it is also the pick by gain per cost in replicate 0.
 
 With the run's own fantasies, the step taken is also the pick by gain per cost at 2 of 5 states, and its gain is exactly 0 at 2.
 
+## Each group's best candidate per unit cost, pooled over the replicates
+
+For each group: the largest pooled kg per cost over its candidates, then the largest pooled gain per cost
+(x 1e-6; '-' when the group has no candidate). The last two columns give the group with the largest
+value in the row under each rule.
+
+| seed | state | calphad: kg, gain | powder: kg, gain | energy: kg, gain | scan: kg, gain | thermal: kg, gain | density: kg, gain | mech: kg, gain | largest kg per cost | largest gain per cost |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | step0 | +32.448, 23.652 | -0.026, 0.598 | +33.109, 56.824 | +0.225, 0.005 | +0.565, 0.000 | - | - | energy | energy |
+| 1 | step0 | +127.954, 153.334 | +0.128, 0.377 | +22.551, 73.012 | +1.167, 0.994 | +0.013, 0.027 | - | - | calphad | calphad |
+| 2 | step0 | +6.496, 0.000 | +0.012, 0.036 | +17.355, 6.978 | +0.530, 0.311 | +0.219, 0.000 | - | - | energy | energy |
+| 3 | step0 | +0.575, 0.000 | +0.158, 0.278 | +35.499, 37.707 | +0.591, 1.050 | +0.053, 0.000 | - | - | energy | energy |
+| 0 | step60 | +0.801, 0.466 | +0.022, 0.469 | +0.588, 1.285 | +0.982, 0.076 | +0.027, 0.000 | - | +0.043, 0.000 | scan | energy |
+
 ## The same data, other NUTS draws
 
 States rebuilt with 1-thread NUTS refits: the run's data and seeds, but not the run's draws, so replicate 0
