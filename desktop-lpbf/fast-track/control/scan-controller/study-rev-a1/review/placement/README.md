@@ -15,8 +15,9 @@ cost a day or more on the bench or a respin; **later** = everything else.
 - **No must-fix.**
 - **One should-fix, finding No. 1, already in `ROUNDS.md`.** On rev A the buck still regulates and is stable. Its
   ripple at L1 is about 50 mV instead of 3 mV, plus spikes at each switching edge, and 5-7 mV at the loads. Fix it
-  in the next layout with the four-part move below and a local reroute. The built rev A boards can be used. Scope
-  L1 pad 2 or D3's anode at bring-up, not TP2.
+  in the next layout with the four-part move below, which is already routed and checked on round 2b and round 2 (7
+  mV as routed). To carry it in this reorder instead, its order files have to be made and checked first (the last
+  bullet of this section). The built rev A boards can be used. Scope L1 pad 2 or D3's anode at bring-up, not TP2.
 - **Everything else this review found is later** (about 40 items, below). None of them can stop the board working.
   Most cost nothing to fix in the same re-placement.
 - **The corrected placement for No. 1 holds on round 2 and round 2b** (same parts, same places). C4 → (161.25, 42.50,
@@ -60,19 +61,20 @@ cost a day or more on the bench or a respin; **later** = everything else.
     the same. C10 can't simply go to the Pico's pin instead: `move_check.py propose` finds no free spot within 7 mm
     of it on the rerouted board.
   - **Not in this move: C3 and C8.** The layout review suggests they move in the same re-placement: C3 to U1's
-    pins on the top layer (its finding 6), and C8, beyond L1 and 22 mm of copper from FB (13 mm in a straight line). Both rate later here (`U1-CIN`,
-    `BUCK_FB`). C8 sits between the ripple node (R6, C7) and FB, so moving it alone only moves the long net from FB
-    to the ripple node. Doing it properly moves R6, C7 and C8 together, which is a redesign of the buck corner, not
-    a smallest fix. `reroute_moves.py` can check such a move the same way.
+    pins on the top layer (its finding 6), and C8, beyond L1 and 22 mm of copper from FB (13 mm in a straight
+    line). Both rate later here (`U1-CIN`, `BUCK_FB`). C8 sits between the ripple node (R6, C7) and FB, so moving
+    it alone only moves the long net from FB to the ripple node. Doing it properly moves R6, C7 and C8 together,
+    which is a redesign of the buck corner, not a smallest fix. `reroute_moves.py` can check such a move the same
+    way.
   - **The same command on round 2** gives the same nine routes, DRC equal to round 2's (100 items, 0 unconnected),
     and a passing gate against round 2's baseline ([`reroute_round2.json`](out/fix_no1/reroute_round2.json),
     [`drc_round2_no1.json`](out/fix_no1/drc_round2_no1.json)). So the fix needs nothing from round 2b.
   - **The layout review checked this board on its own** (its `REPORT.md` section 11 and
     `review/layout/out/candidate_round2b_no1/`, commit `cb0bac1e`) and found it passes as round 2b does. It also
-    notes the moved parts sit 0.68-0.70 mm pad to pad, tight for an iron. **It has no order files yet.** Before it could be ordered, the Gerbers
-    and placement file have to be exported (C4, C5, D3 and C10 get new rows, and C5 and D3 turn), the paste check run
-    on the new placement file, D3's polarity looked at in JLC's preview, the zip checks run, and JLCDFM consulted.
-    Those steps are the layout and order-file review's.
+    notes the moved parts sit 0.68-0.70 mm pad to pad, tight for an iron. **It has no order files yet.** Before it
+    could be ordered, the Gerbers and placement file have to be exported (C4, C5, D3 and C10 get new rows, and C5
+    and D3 turn), the paste check run on the new placement file, D3's polarity looked at in JLC's preview, the zip
+    checks run, and JLCDFM consulted. Those steps are the layout and order-file review's.
 
   ![C4, C5, D3 and C10 on round 2b, before and after the move and reroute](img/fix_no1_rerouted.png)
 
