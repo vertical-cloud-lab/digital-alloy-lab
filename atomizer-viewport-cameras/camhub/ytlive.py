@@ -25,6 +25,7 @@ livestream/device.py) can use it as is.
 
     python3 ytlive.py VIDEO_ID ...     # each broadcast's status, and why
 """
+import ctypes
 import gzip
 import http.client
 import json
@@ -46,6 +47,10 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36 (K
            "Accept-Language": "en-US,en;q=0.8", "Accept-Encoding": "gzip"}
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 PLAYER = re.compile(r"ytInitialPlayerResponse\s*=\s*(?=\{)")
+try:  # glibc keeps the few MB a page takes to parse; give them back after each check (a 1 GB Pi notices 25 MB)
+    _malloc_trim = ctypes.CDLL("libc.so.6").malloc_trim
+except (OSError, AttributeError):
+    _malloc_trim = None
 
 
 def fetch(url, timeout=20):
@@ -98,6 +103,14 @@ def check(video_id, timeout=20):
     """(status, detail) for one broadcast: LIVE, ENDED, WAITING or UNKNOWN. Never raises."""
     if not isinstance(video_id, str) or not VIDEO_ID.fullmatch(video_id):
         return UNKNOWN, "no video ID to check"
+    try:
+        return _check(video_id, timeout)
+    finally:
+        if _malloc_trim is not None:
+            _malloc_trim(0)
+
+
+def _check(video_id, timeout):
     try:
         code, html = fetch(WATCH_URL.format(video_id), timeout)
         if code != 200:
