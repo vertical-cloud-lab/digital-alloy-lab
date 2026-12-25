@@ -1,4 +1,4 @@
-# Cold findings: the round 4 circuit in the machine (version 1)
+# Cold findings: the round 4 circuit in the machine (versions 1 and 2)
 
 Fresh review 2 of 2 (issue 551, 2026-12-25). This list was written and pushed **before** I opened `ROUNDS.md`,
 `review/`, `round4/adversarial/`, `round4/checks/`, `round4/circuit-checks/`, `round4/part-checks/`, `round4/README.md`,
@@ -233,3 +233,189 @@ Against PR 649's `CHECKLIST.md`, with a bench supply, a meter and a scope:
 
 Simulations for C3 and C4, F1's hot-plug stress against its melting figure, the header drawings for the wrong-plug
 case (can J4's plug enter J3?), the parts-at-limits table, the supply-order table and the far-end table.
+
+---
+
+## Version 2: added on 2026-12-25 at 16:27 UTC, still before opening the earlier reviews
+
+Version 1 above is left as it was pushed (commit `6ffce9f9`, 15:54 UTC). This part adds what my own checks and the
+data sheets showed after it, and corrects three of its entries. `ROUNDS.md`, `review/`, `round4/adversarial/`,
+`round4/checks/`, `round4/circuit-checks/`, `round4/part-checks/` and `round4/README.md` were still unopened.
+
+**Not cold in one more way.** Two greps printed lines I had not meant to read: one fragment of `design/spec.md`
+section 7 ("mismatch, which drops ARM within about 40 µs (§3), and with it U21 and U27's IN+. This also catches a
+fault"), and about fifteen lines of the folder's `README.md` that name earlier results (the 104 mV clamp on an MCU
+reset, the 41-201 µs and 162-333 ms permit times, 75-134 ms and 324-574 ms for the dwell limit, and that a power-up
+bug in P2 was found and fixed). None of them changed a finding below.
+
+**New labels.** *simulated* now appears: [`checks/u27_race.py`](checks/u27_race.py) (a time-stepped behavioral
+model), [`checks/f1_hotplug.py`](checks/f1_hotplug.py) and [`checks/in2_coil_kick.py`](checks/in2_coil_kick.py)
+(ngspice). *measured on the files* means read from `design.py`, the netlist or the board file by my own scripts.
+
+### Corrections to version 1
+
+- **C3 goes from B to C, and its candidate fix was wrong.** *Simulated* (`u27_race.py`, agreeing with its closed form
+  within 0.2 µs): the pulse needs three things at once: U27's lockout releasing before IN− reads high, IN+'s threshold
+  more than 4.2 % below IN−'s, and U21 already pulling low. With typical values (lockout 4.2 V, U22 dropping 1.7 V)
+  there is no pulse. At the enabling corner (lockout 3.7 V, drop 1.9 V, 3 ms ramp) it is 4.8 µs at 5 % mismatch,
+  22 µs at 8 % and 89 µs at 20 %, about 4 V high; with `+5V_L` dropping alone it is 4 to 79 µs at 12 V. Of 4,320
+  data sheet corners, 297 give a pulse (a count, not a probability). **R33 at 100 kΩ removes the race but breaks the
+  armed level:** with Q2's leakage at its limit, IN+ cannot reach the 2.4 V it needs (47 kΩ gives 0.77 V). What does
+  work is about 22 kΩ from `ARM_L` to `GND_L` (2.60 V armed at the worst corner, no pulse in any corner), which needs
+  a footprint, so it belongs to a later board. For this order: the bench check stays, and the firmware can remove the
+  case by holding its heartbeat off until `LASER_PG` has been high for about 50 ms.
+- **C4's reason was partly wrong.** The Pico's regulator starts at 1.65 to 1.8 V and ramps 3.3 V in 0.65 ms (1 ms at
+  most; *data sheet*, Richtek RT6150B), so there is no slow ramp for the RC to track. `BTN`'s only rising edge at
+  power-up comes while the latch is still held clear. What remains is a narrow window of dip depth with unlucky
+  thresholds. Weight unchanged (C, a bench step).
+- **C1, one more reason:** F1's interrupting rating is 50 A (*data sheet*), and the prospective current at J1 is
+  about 70 to 120 A (*calculated*: a 10 A supply's output capacitors through 1.4 m of 20 AWG). A cabinet fuse settles
+  both.
+- **C14, U22:** recomputed at 0.23 W typical and 0.42 W with every part at its data sheet maximum (see C19).
+
+### C15. IN2 sits on a solenoid coil that has no flyback diode (B, off-board)
+
+- **Place:** J4 pin 2, R42 (4.7 kΩ, 1206), D52; PR 506's X3:22 and X4:28, relay KA4, valve G-04.
+- **What goes wrong:** PR 506 lands IN2 on the + terminal of G-04's 24 VDC coil ("TRACE_SAMPLE coil sense"), and
+  its cable core tables name a suppressor only for G-01's plug. When KA4 opens, the coil's current has to go
+  somewhere, and the board's input is one of the places: D52 conducts and R42 takes the voltage. *Simulated*
+  (`in2_coil_kick.py`, a 0.44 A coil, inductance swept 0.1 to 1 H): with a clean contact opening, 1.7 to 2.0 kV
+  across R42 and 10 to 97 mJ in it; with the contact arcing at 400 V, 376 V and 3 to 31 mJ, for 0.1 to 1 ms. A 1206
+  thick-film resistor is typically rated 200 V working and 400 V overload. With a diode across the coil: 2.9 V.
+  The likely end is R42 drifting or opening, which is fail-safe (no permit) but a dead input, plus fast transients on
+  a cable that also carries the O₂ permit and the heartbeat.
+- **How I know:** *files* (PR 506 `make_wiring.py` wire 524, `cores.py` valve tables); *simulated* and *calculated*
+  (closed form within 0.4 % on energy); the coil's current and inductance are *estimates* (a 10 W-class DC coil).
+- **Smallest fix:** a diode (1N4007 class) across G-04's coil leads in junction box J3, cathode to +, in PR 506. No
+  board change.
+
+### C16. The permit's RESET cannot be pressed once the box is closed (B, off-board)
+
+- **Place:** SW2 and J9 on the board; the enclosure; PR 506; PR 556's supervisor.
+- **What goes wrong:** the latch needs a RESET press after every permit loss: at each power-up, whenever the O₂
+  relay or the valve drops, and whenever the host's beat pauses for more than 0.17 to 0.32 s (*calculated*), which
+  includes every restart of the supervisor. PR 556's supervisor asks the operator for that press. SW2 is on the board
+  inside a die-cast box whose lid is on six screws, J9 is a bare 2-pin header "to a panel push button on the box",
+  and neither the enclosure model (cutouts for the D-sub, three terminals and USB only) nor PR 506 nor any parts
+  list has that button. People will run with the lid off (no shielding, 24 V parts exposed) or wire something of
+  their own to J9.
+- **How I know:** *files* (`design.py` J9 and SW2 notes; `enclosure/scan_enclosure.py` cutout list; PR 506
+  README 3.8 and `make_wiring.py`; PR 556 README row S4).
+- **Smallest fix:** a momentary push button on the box, wired to J9, added to the enclosure drawing and the parts
+  list. No board change. A shorted button or wire only makes RESET impossible (the latch clocks on the press edge).
+
+### C17. Five head lines rest on the Pico's pad pulls while it is in reset or in BOOTSEL (C)
+
+- **Place:** `XY_CLK`, `XY_SYNC`, `XY_X`, `XY_Y`, `XY_Z` between A1 and U31/U32; also U10 pin 2.
+- **What goes wrong:** *measured on the files* (`checks/pins.py`): these nets have no resistor. In reset each rests on
+  the RP2350 pad's pull-down (36 to 113 kΩ, *data sheet*) against the default-high isolator's input current (up to
+  20 µA, *data sheet*; no resistor value given). *Calculated:* 0.3 V typically, up to 1.3 to 2.3 V in the worst
+  corner, which is inside the isolator's undefined band (1.0 to 2.3 V). The head could then see chatter instead of a
+  quiet line while the Pico is being flashed. The gate stays off (R8, R9, and `ARM` needs the heartbeat).
+- **Smallest fix:** none for this order. Bench: with the Pico held in reset, a meter on TP10 to TP13 and a scope on
+  J2. A later board can add 10 kΩ pull-ups.
+
+### C18. STATUS is sampled close to its bit edge (C, firmware)
+
+- **Place:** PR 556 `xy2_100.pio` against U31, U33, the cable, the head, U38 and U32.
+- **What goes wrong:** the PIO reads STATUS about 87 ns after CLK rises (*files*; no input-synchronizer bypass is
+  set). The round trip is about 84 ns plus the head's delay with typical parts, and up to about 190 ns plus the head
+  plus 10 ns/m with data sheet maxima (*calculated*: SP3485 driver 17 to 60 ns, receiver 35 to 100 ns, isolators 5 to
+  16 ns each way). The sample can fall within tens of nanoseconds of the edge, where one board reads bit n and the
+  next reads bit n−1. `status_shift` corrects a fixed shift, not a marginal one.
+- **Smallest fix:** in the firmware, sample late in the bit cell; on the bench, scope CLK at TP10 against
+  `XY_STATUS` (U32 pin 2; it has no test point) once with the real head and cable.
+
+### C19. U22 (78L05, SOT-89) has little room on paper, and enough copper on the board (C, bench)
+
+- *Calculated* (`checks/limits_and_timing.py`): 0.23 W typical, 0.42 W with every load at its data sheet maximum,
+  against the maker's 0.40 W absolute maximum and a 120 °C junction limit (*data sheet*, UMW; no thermal resistance
+  given). *Measured on the files* (`checks/regulator_copper.py`): its tab pad is 5.4 mm² and joins a 13 cm² `GND_L`
+  pour on the top layer with a solid connection. With 60 to 100 K/W (*estimate* from ST's sibling figures) the
+  junction is 59 to 87 °C in 45 °C air. No change. Bench: its case temperature in the closed box, armed and gating.
+  If it did shut down hot, that is C3's falling case.
+
+### C20. The AMS1117's output capacitor is not the kind its data sheet names (C, bench)
+
+- U30's sheet says "22µF solid tantalum on the output will ensure stability" and gives no ESR range; C20 is a 22 µF
+  ceramic (*data sheet*, *files*). Bench: scope TP30 with the head plugged and unplugged, and through a load step.
+- Its input headroom is 1.14 V at the worst corner against a 1.3 V dropout quoted at 0.8 A (*calculated*); at
+  0.1 A the dropout is lower, and the drivers work down to 3.135 V.
+
+### C21. The two isolated modules are not the parts their names suggest (C)
+
+- PS1 is an "rlt" part and PS2 an "EVISUN" part (*data sheet* via the LCSC numbers), not Mornsun. rlt's sheet gives
+  1000 VDC isolation, where `design.py`'s note says 1.5 kVDC, and says both "no overload protection" and
+  self-recovering short-circuit protection. With the head unplugged PS1's load is 18 mA against its 20 mA minimum
+  (*calculated*): `+5V_H` then rises above its band, which only the AMS1117 (15 V) sees. No change; in FT-1 all four
+  grounds are bonded to PE anyway, so the isolation rating carries no safety function.
+
+### C22. Wrong plugs and neighbor shorts at J3 and J4 (C)
+
+- **Neighbors:** FIN1-FIN2 shorted makes each permit follow the other; FIN3-FIN4 (X4:29-X4:30) puts 24 V into IN4
+  (C6) and into the heartbeat adapter's output; `GATE_OUT`-`GND_L` is C5; `AOUT`-`GND_L` at full scale puts 0.21 W
+  into R29, an 0603 (*calculated*).
+- **Wrong plug:** J3 (4-pin) and J4 (5-pin) are the same 3.81 mm family, side by side. Whether J4's plug, with 24 V
+  on it, can be seated in J3 or one pin off depends on the header's end walls, which I could not get from the maker's
+  drawing (download refused). *Unresolved.* If it can: 24 V through R41-R43 is current-limited, but FIN pins would
+  land on `GATE_OUT` and `AOUT`, whose TVS diodes (15 V and 12 V stand-off) would clamp a 24 V contact with nothing
+  but the cabinet's 10 A behind it.
+- **Smallest fix:** label the plugs; check the J3 harness's polarity with a meter at the laser end before it meets
+  the laser.
+
+### C23. More on the heartbeat (adds to C13)
+
+- `tick()` runs from the main loop and toggles once per call (*files*), and `stdio_usb` "drops it after 2 ms if not
+  read". Two replies timing out back to back give a 4 ms gap between rising edges, over the window's worst-case
+  minimum of 3.6 ms (*calculated*): `ARM` blinks, the firmware latches fault HW, the job stops. Fail-safe, but a
+  nuisance trip tied to how fast the host reads.
+- GP28 (IN4) is never initialized by the firmware, so its pad pull-down stays on: IN4's high level is 2.58 to
+  3.03 V (*calculated*), which U51 still reads (1.9 V at most).
+
+### Tables
+
+- **Every part at its limits (item 1):** [`checks/out/limits.md`](checks/out/limits.md), 41 rows; 8 are outside
+  their limit and each says what follows: L1's saturation current against the buck's peak limit (only in a fault),
+  PS1's minimum load, U30's headroom, U22, R44 (C6), R34 (C5), R29 (C22) and R37 (C1).
+- **Every IC pin (item 2):** [`checks/out/pins.md`](checks/out/pins.md), 40 ICs and 294 pins: no input without a
+  driver or a pull, no two outputs on one net, 39 driver-to-receiver level pairs all inside their thresholds, one
+  chip with inputs on another rail (U27, whose IN+ and IN− hang on `+5V_L`: C3), nine isolator inputs that depend on
+  the Pico's pads in reset (C17; the three DAC lines agree with their isolator's default-low).
+- **The timing chain (item 4):** [`checks/out/timing.md`](checks/out/timing.md).
+
+| Timer | Minimum | Nominal | Maximum | Against |
+|---|---|---|---|---|
+| Frame watchdog (U10) | 26.9 µs | 31.9 µs | 37.4 µs | a frame every 10 µs: one missing frame passes, three do not |
+| Firmware heartbeat (U12) | 3.64 ms | 4.99 ms | 6.19 ms | an edge every 2 ms: C13, C23 |
+| Host heartbeat P2 (U51) | 169 ms | 247 ms | 324 ms | a beat at 20 Hz or faster: two lost beats pass on every board |
+| T_max, JP2 open (U52) | 70 ms | 99 ms | 126 ms | the firmware's `board_gate_max` is this board's measured value |
+| T_max, JP2 fitted | 300 ms | 426 ms | 543 ms | the same |
+| Power-on clear (R11, C15) | 0.45 ms | 0.65 ms | 0.98 ms | the Pico's 3.3 V ramp, 0.65 ms |
+| Frames stop to gate off | 26.9 µs | 31.9 µs | 37.7 µs | the bring-up step's 40 µs |
+
+All *calculated* from `design.py`'s values with 1 % resistors, C0G at 5 %, X7R over tolerance, temperature and
+aging, and the chip's constant at ± 7 to 10 % (*estimate*: the data sheet gives a typical curve and one maximum).
+
+### What the outputs do in each supply state (item 3)
+
+*Reasoned* from the netlist and the data sheets unless a check is named; PR 556's firmware behavior is *files*.
+
+| State | Gate at J3 | 0-10 V at J3 | Head lines at J2 | Notes |
+|---|---|---|---|---|
+| Nothing powered | 0 V through 10.1 kΩ | 0 V through 100 kΩ | undriven (12 kΩ or more) | |
+| USB only | 0 V (U27 unpowered, R35) | 0 V | undriven | the logic is alive: `ARM` true, and `PERMIT` can be set with the field inputs on. `LASER_PG` is low, so the firmware refuses to arm. |
+| 24 V arrives after USB | C3's race, then low | zero (the DAC resets to zero) | frames start | the one order in which the laser side powers up with `ARM` true |
+| 24 V only, no host | low: P2 is false, so `PERMIT` is false | zero (the firmware holds the DAC at zero; `ARM` is true, so the clamp is off) | frames | |
+| 24 V sagging to 11.6 V | falls with `+12V_L` in under 1 ms (*estimate*) | falls with its supply | stop | the logic outlives both isolated sides (the Pico's regulator runs down to 1.8 V) |
+| 24 V hovering at 11.6 to 12.45 V with USB in | C3's race at each restart | zero | stop and start | the firmware latches fault HW at the first drop |
+| PS2 (laser side) drops alone | falls with `+12V_L` | falls | unaffected | `LASER_PG` low: the firmware aborts within a loop pass and stays faulted. The hardware alone would gate again on return: nothing in it knows the laser side was away. |
+| `+5V_L` drops alone (U22) | C3's falling race at 12 V, then low | about zero (the DAC is dead; Q1's clamp is released) | unaffected | |
+| PS1 (head side) drops alone | **unchanged by hardware** (C8) | unchanged | undriven | STATUS reads all ones, so the firmware aborts within a frame and a loop pass |
+| 3.3 V missing (Pico out or disabled) | low (both optos dark) | clamped | static high (isolator default) | |
+| Pico in reset or BOOTSEL | low within 3.6 to 6.2 ms (`ARM` drops) | clamped | C17 | |
+| Field 24 V on, board off | 0 V | 0 V | undriven | the optos only sink into unpowered inputs |
+
+### Still open after version 2
+
+The public XY2-100 and laser interface documents (item 5, a helper is reading them), the header drawing for C22, and
+second confirmations for whatever ends up above "later".

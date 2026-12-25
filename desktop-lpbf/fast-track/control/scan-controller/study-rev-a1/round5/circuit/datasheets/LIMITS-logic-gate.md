@@ -1300,7 +1300,7 @@ steps (0.1 to 0.25 mA).
 | IF | IC at VCE = 0.2 V | 0.4 V | 1.0 V | 5 V |
 |---|---|---|---|---|
 | 0.5 mA | 0.2 mA | 0.2 mA | 0.3 mA | not plotted |
-| 1 mA | 0.74 mA | 0.85 mA | 0.85 mA | 0.9 to 1.1 mA |
+| 1 mA | 0.74 mA | 0.85 mA | 0.85 mA | 0.9 mA |
 | 2 mA | 2.0 mA | 2.65 mA | 2.65 mA | not plotted |
 | 5 mA | 5.0 mA | 8.0 mA | 10.4 mA | 11.1 mA |
 | 10 mA | 7.8 mA | 12.9 mA | 19.9 mA | 27.2 mA |
@@ -1344,5 +1344,278 @@ No switching curve is given for any IF other than 16 mA.
   The ratings table gives IF 50 mA.
 - Fig. 12 "Collector Power Dissipation vs Ambient Temperature": 150 mW flat to 25 °C, then a straight line to
   24 mW at 110 °C (83 mW at 70 °C). The ratings table says 150 mW with derating "above Ta = 70°C" at 3.7 mW/°C.
+
+---
+
+## 12. Single-gate logic (Texas Instruments): SN74LVC1G08, SN74LVC1G02, SN74LVC1G11, SN74LVC1G175, SN74LVC3G14
+
+JLCPCB's public part pages name **Texas Instruments** for all five LCSC numbers, so the TI data sheets are the
+source here. Two Nexperia sheets are quoted at the end of 12.4 and 12.5 for comparison only.
+
+| LCSC | Part name on the JLCPCB page | TI document | Revision line (verbatim) | Pages | URL |
+|---|---|---|---|---|---|
+| C7666 | SN74LVC1G08DBVR | SCES217AA | "APRIL 1999 – REVISED AUGUST 2026" | 50 | https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf |
+| C2859595 | SN74LVC1G02DBVT | SCES213Y | "APRIL 1999 – REVISED AUGUST 2026" | 49 | https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf |
+| C22046 | SN74LVC1G11DBVR | SCES487J | "SEPTEMBER 2003 – REVISED NOVEMBER 2026" | 40 | https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf |
+| C128412 | SN74LVC1G175DBVR | SCES560H | "MARCH 2004 – REVISED NOVEMBER 2026" | 41 | https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf |
+| C98856 | SN74LVC3G14DCUR | SCES367J | "AUGUST 2001 – REVISED NOVEMBER 2013" | 21 | https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf |
+
+Page numbers below are given in the order 1G08 / 1G02 / 1G11 / 1G175 / 3G14.
+
+### 12.1 Pinouts and function tables
+
+| Part and package | Pins | Function table (verbatim rows) | Page |
+|---|---|---|---|
+| SN74LVC1G08, DBV (SOT-23, 5) | 1 A, 2 B, 3 GND, 4 Y, 5 VCC | A B → Y: H H → H; L X → L; X L → L | 3, 11 |
+| SN74LVC1G02, DBV (SOT-23, 5) | 1 A, 2 B, 3 GND, 4 Y, 5 VCC | A B → Y: L L → H; H X → L; X H → L | 3, 11 |
+| SN74LVC1G11, DBV (SOT-23, 6) | 1 A, 2 GND, 3 B, 4 Y, 5 VCC, 6 C | A B C → Y: H H H → H; L X X → L; X L X → L; X X L → L | 3, 10 |
+| SN74LVC1G175, DBV (SOT-23, 6) | 1 CLK, 2 GND, 3 D, 4 Q, 5 VCC, 6 CLR (active low) | see 12.5 | 3, 11 |
+| SN74LVC3G14, DCU (VSSOP, 8) | 1 1A, 2 3Y, 3 2A, 4 GND, 5 2Y, 6 3A, 7 1Y, 8 VCC | A → Y: H → L; L → H | 1, 2 |
+
+### 12.2 Limits (the five sheets give the same number unless the row says otherwise)
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Absolute maximum VCC | −0.5 V | - | 6.5 V | | 4 / 4 / 4 / 4 / 2 |
+| Absolute maximum input voltage VI | −0.5 V | - | 6.5 V | not tied to VCC | 4 / 4 / 4 / 4 / 2 |
+| Absolute maximum VO, output "in the high or low state" | −0.5 V | - | VCC + 0.5 V | | 4 / 4 / 4 / 4 / 2 |
+| Absolute maximum VO, "high-impedance or power-off state" | −0.5 V | - | 6.5 V | | 4 / 4 / 4 / 4 / 2 |
+| Input clamp current IIK | - | - | −50 mA | "VI < 0" (no rating for VI above VCC) | 4 / 4 / 4 / 4 / 2 |
+| Output clamp current IOK | - | - | −50 mA | "VO < 0" | 4 / 4 / 4 / 4 / 2 |
+| **Continuous output current IO (absolute maximum)** | - | - | **±50 mA** | | 4 / 4 / 4 / 4 / 2 |
+| Continuous current through VCC or GND (absolute maximum) | - | - | ±100 mA | | 4 / 4 / 4 / 4 / 2 |
+| Junction temperature (absolute maximum) | - | - | 150 °C | row present in the 1G08 and 1G11 tables only | 4 / - / 4 / - / - |
+| Supply voltage, operating | 1.65 V | - | 5.5 V | "Data retention only": 1.5 V min | 5 / 4 / 4 / 4 / 3 |
+| **VIH** | **2 V** | - | - | **VCC = 3 V to 3.6 V** | 5 / 4 / 4 / 4 / none |
+| **VIL** | - | - | **0.8 V** | **VCC = 3 V to 3.6 V** | 5 / 4 / 4 / 4 / none |
+| VIH at other supplies | 0.65 × VCC; 1.7 V; 0.7 × VCC | - | - | 1.65 to 1.95 V; 2.3 to 2.7 V; 4.5 to 5.5 V | 5 / 4 / 4 / 4 / none |
+| VIL at other supplies | - | - | 0.35 × VCC; 0.7 V; 0.3 × VCC | 1.65 to 1.95 V; 2.3 to 2.7 V; 4.5 to 5.5 V | 5 / 4 / 4 / 4 / none |
+| Input voltage, recommended | 0 V | - | 5.5 V | any VCC | 5 / 4 / 4 / 4 / 3 |
+| Output voltage, recommended | 0 V | - | VCC | | 5 / 4 / 4 / 4 / 3 |
+| IOH, recommended | - | - | −16 mA and −24 mA (two rows) | VCC = 3 V | 5 / 4 / 4 / 4 / 3 |
+| IOL, recommended | - | - | 16 mA and 24 mA (two rows) | VCC = 3 V | 5 / 5 / 5 / 5 / 3 |
+| **Δt/Δv, "Input transition rise or fall rate"** | - | - | **10 ns/V** | **VCC = 3.3 V ± 0.3 V** | 5 / 5 / 5 / 5 / no row |
+| Δt/Δv at other supplies | - | - | 20 ns/V (1.8 V, 2.5 V); at 5 V: 5 ns/V (1G08, 1G02), 10 ns/V (1G11, 1G175) | | 5 / 5 / 5 / 5 / no row |
+| Operating free-air temperature | −40 °C | - | 125 °C | 1G11 "BGA package": 85 °C | 5 / 5 / 5 / 5 / 3 |
+| VOH | VCC − 0.1 V | - | - | IOH = −100 µA. 1G08 prints VCC − 0.15 V in its −40 to 125 °C column | 6 / 5 / 5 / 5 / 4 |
+| **VOH** | **2.4 V** | - | - | **IOH = −16 mA, VCC = 3 V** | 6 / 5 / 5 / 5 / 4 |
+| **VOH** | **2.3 V** | - | - | **IOH = −24 mA, VCC = 3 V** | 6 / 5 / 5 / 5 / 4 |
+| VOL | - | - | 0.1 V | IOL = 100 µA | 6 / 5 / 5 / 5 / 4 |
+| **VOL** | - | - | **0.4 V** | **IOL = 16 mA, VCC = 3 V** | 6 / 5 / 5 / 5 / 4 |
+| **VOL** | - | - | **0.55 V** | **IOL = 24 mA, VCC = 3 V**. SN74LVC3G14: 0.55 V in the −40 to 85 °C column, **0.75 V** in the −40 to 125 °C column | 6 / 5 / 5 / 5 / 4 |
+| Input leakage II | - | - | ±5 µA (1G08, 1G02, 1G11, 3G14); ±1 µA (1G175) | VI = 5.5 V or GND, VCC = 0 to 5.5 V | 6 / 5 / 5 / 5 / 4 |
+| Ioff | - | - | ±10 µA | VI or VO = 5.5 V, VCC = 0 | 6 / 5 / 5 / 5 / 4 |
+| ICC | - | - | 10 µA | VI = 5.5 V or GND, IO = 0 | 6 / 5 / 5 / 5 / 4 |
+| ΔICC | - | - | 500 µA | "One input at VCC – 0.6V, Other inputs at VCC or GND", VCC = 3 V to 5.5 V | 6 / 5 / 5 / 5 / 4 |
+| Input capacitance Ci | - | 4 pF (1G08, 1G02); 3.5 pF (1G11); 3 pF (1G175); 4.5 pF (3G14) | - | VCC = 3.3 V | 6 / 6 / 5 / 5 / 4 |
+| RθJA, DBV package | - | 357.1 °C/W (1G08, 1G02; 5 pins); 225.5 °C/W (1G11, 1G175; 6 pins) | - | values changed in the 2026 revisions | 5 / 5 / 5 / 5 / - |
+| θJA, DCU package (3G14) | - | 227 °C/W | - | JESD 51-7 | 2 |
+| ESD, HBM / CDM | - | - | 2000 V / 1000 V | | 4 / 4 / 4 / 4 / 1 |
+
+- VOH and VOL at 16 mA and 24 mA are given at **VCC = 3 V only**; there is no row at 3.3 V or 3.6 V, and no row
+  between 100 µA and 16 mA at 3 V.
+- Typical output curve: only the SN74LVC1G11 sheet has one (Fig. 5-1, "Output Current Drive vs HIGH-level Output
+  Voltage", "TA = 25°C, VCC = 3 V, VIH = 3 V, VIL = 0 V, All Outputs Switching", p.7, graph, vector data): IOH = 0 at
+  VOH = 3.0 V; −8.5 mA at 2.8 V; −16.4 mA at 2.6 V; −20 mA at 2.5 V; −23.6 mA at 2.4 V; −35 mA at 2.0 V; −44.5 mA
+  at 1.5 V; −49 mA at 1.0 V; −52 mA at 0 V. No low-side (VOL) curve in any of the five sheets.
+
+**Propagation delay at VCC = 3.3 V ± 0.3 V** (input tr/tf ≤ 2.5 ns, VM = 1.5 V; the "50 pF" rows use CL = 50 pF with
+RL = 500 Ω, the "15 pF" rows CL = 15 pF with RL = 1 MΩ):
+
+| Part, path | Min | Max, −40 to 85 °C | Max, −40 to 125 °C | Load | Page |
+|---|---|---|---|---|---|
+| 1G08, A or B → Y | 0.8 ns | 3.6 ns | - | 15 pF | 6 |
+| 1G08, A or B → Y | 1 ns | 4.5 ns | 6 ns | 50 pF | 7 |
+| 1G02, A or B → Y | 0.8 ns | 3.6 ns | - | 15 pF | 6 |
+| 1G02, A or B → Y | 1 ns | 4.5 ns | 5 ns | 50 pF | 6 |
+| 1G11, A, B or C → Y | 1.2 ns | 4.1 ns | - | 15 pF | 6 |
+| 1G11, A, B or C → Y | 1.3 ns | 4.9 ns | 6.2 ns | 50 pF | 6 |
+| 1G175, CLK → Q | 1.4 ns | 4.6 ns | - | 15 pF | 6 |
+| 1G175, CLK → Q | 1.6 ns | 5.7 ns | 6.7 ns | 50 pF | 6, 7 |
+| 1G175, CLR → Q | 1.2 ns | 4.3 ns | - | 15 pF | 6 |
+| 1G175, CLR → Q | 1.5 ns | 5.8 ns | 6.8 ns | 50 pF | 6, 7 |
+| 3G14, A → Y | 2.3 ns | 5.4 ns | 5.9 ns | 50 pF | 4, 5 |
+
+### 12.3 Overvoltage tolerance, clamp diodes, input and output rules (verbatim)
+
+- Front page of each: "Inputs accept voltages to 5.5V".
+- "The SN74LVC1G08 includes over-voltage tolerant inputs. The input pins support high-state input voltages larger
+  than the supply voltage by utilizing an input protection circuit that does not include a standard positive clamp
+  diode." (1G08 p.11; the same sentence with the part name changed: 1G02 p.11, 1G11 p.10, 1G175 p.11.)
+- "the inputs and outputs to this device have negative clamping diodes only." (1G08 p.10, 1G02 p.10, 1G11 p.9,
+  1G175 p.10.)
+- The SN74LVC3G14 sheet (2013 format) has no such section. It gives "Inputs Accept Voltages to 5.5 V" (p.1), VI
+  absolute maximum 6.5 V and recommended 0 to 5.5 V independent of VCC, and a clamp-current rating only for
+  VI < 0 (p.2-3).
+- Outputs are different: recommended VO is 0 to VCC and the absolute maximum for a driving output is VCC + 0.5 V;
+  6.5 V applies only in the "high-impedance or power-off state". The application sections of three sheets
+  nevertheless say "Inputs and outputs are overvoltage tolerant and can therefore go as high as 5.5V at any valid
+  VCC." (1G08 p.13, 1G11 p.12, 1G175 p.13).
+- Partial power down: "This device includes circuitry to disable all outputs when the supply pin is held at 0V.
+  When disabled, the outputs neither source nor sink current, regardless of the input voltages." (1G08 p.10 and
+  the same paragraph in 1G02, 1G11, 1G175.)
+- Slow or floating inputs: "Standard CMOS inputs require that input signals transition between valid logic states
+  quickly, as defined by the input transition time or rate in the Recommended Operating Conditions table. Failing
+  to meet this specification results in excessive power consumption and can cause oscillations." and "Do not leave
+  standard CMOS inputs floating at any time during operation. ... a 10kΩ resistor, however, is recommended and
+  typically meets all requirements." (1G08 p.10; same in 1G02, 1G11, 1G175.) SN74LVC3G14 p.3: "All unused inputs
+  of the device must be held at VCC or GND to ensure proper device operation."
+- Output current: "the outputs of this device are capable of driving larger currents than the device can sustain
+  without being damaged. Limit the output power of the device to avoid damage due to overcurrent." (1G08 p.10.)
+  The application sections say "Load currents not exceeding ±50mA" (1G08 p.13, 1G11 p.12, 1G175 p.14), while the
+  recommended-conditions tables stop at ±24 mA for VCC = 3 V.
+- Capacitive load: "can drive a load with a total capacitance less than or equal to 50pF while still meeting all
+  of the data sheet specifications. Larger capacitive loads can be applied; however, TI recommends adding a series
+  resistor between the output and capacitor to prevent excessive current." (1G08 p.12; the same statement is in
+  1G175 p.13.)
+- Negative input voltage, absolute-maximum footnote: "The input and output negative-voltage ratings may be
+  exceeded if the input and output current ratings are observed." (1G08 p.4, 1G02 p.4.) The 1G11, 1G175 and 3G14
+  sheets word it "The input negative-voltage and output voltage ratings can be exceeded if the input and output
+  current ratings are observed." (p.4, p.4, p.2; the 3G14 has "may be exceeded").
+
+### 12.4 SN74LVC3G14 Schmitt-trigger thresholds (SCES367J p.4)
+
+The −40 to 85 °C and −40 to 125 °C columns are identical for these rows. There are no typical values.
+
+| VCC | VT+ min | VT+ max | VT− min | VT− max | ΔVT (VT+ − VT−) min | ΔVT max |
+|---|---|---|---|---|---|---|
+| 1.65 V | 0.7 V | 1.4 V | 0.3 V | 0.7 V | 0.3 V | 0.8 V |
+| 2.3 V | 1 V | 1.7 V | 0.4 V | 1 V | 0.4 V | 0.9 V |
+| **3 V** | **1.3 V** | **2.2 V** | **0.6 V** | **1.3 V** | **0.4 V** | **1.1 V** |
+| 4.5 V | 1.9 V | 3.1 V | 1.1 V | 2 V | 0.6 V | 1.3 V |
+| 5.5 V | 2.2 V | 3.7 V | 1.4 V | 2.5 V | 0.7 V | 1.4 V |
+
+- No row at 3.3 V or 3.6 V; the nearest rows are 3 V and 4.5 V.
+- The sheet has no VIH/VIL rows and no Δt/Δv (input edge rate) limit. Delays are specified with input
+  tr/tf ≤ 2.5 ns.
+- For comparison only (different maker): Nexperia 74LVC3G14, "Rev. 18 — 1 May 2024"
+  (https://assets.nexperia.com/documents/data-sheet/74LVC3G14.pdf), VCC = 3.0 V, p.5-6: VT+ 1.30 / 1.76 typ / 2.20 V
+  (2.40 V max over −40 to +125 °C); VT− 0.60 / 1.04 typ / 1.50 V (1.70 V); VH 0.40 / 0.73 typ / 1.20 V (1.40 V).
+  Nexperia's VT− maximum is 0.2 V higher than TI's.
+
+### 12.5 SN74LVC1G175 flip-flop timing and power-up (SCES560H)
+
+Function table (p.11): CLR H, CLK ↑, D L → Q L; CLR H, CLK ↑, D H → Q H; CLR H, CLK "H or L", D X → Q0; CLR L, CLK X,
+D X → Q L. Description (p.1): "When CLR is LOW, the Q is forced into the LOW state, regardless of the clock edge
+or data on D."
+
+Timing requirements (p.6); all are minimums except fclock:
+
+| Parameter | VCC = 3.3 V ± 0.3 V, −40 to 85 °C | VCC = 3.3 V ± 0.3 V, −40 to 125 °C | VCC = 5 V ± 0.5 V (85 °C / 125 °C) | VCC = 2.5 V ± 0.2 V (85 °C / 125 °C) |
+|---|---|---|---|---|
+| fclock (maximum) | 150 MHz | 150 MHz | 175 MHz | 125 MHz |
+| **tw, CLR low** | **2.8 ns** | **2.8 ns** | 2.5 ns | 3 ns |
+| tw, CLK high or low | 2.8 ns | 2.8 ns | 2.5 ns | 3 ns |
+| **tsu, Data before CLK↑** | **2 ns** | **2 ns** | 1.5 ns | 2.5 ns |
+| **tsu, "CLR inactive" before CLK↑** (the recovery time) | **0.5 ns** | **0.7 ns** | 0.5 / 0.7 ns | 0 / 0.5 ns |
+| **th, "data after CLK↑"** | **0.5 ns** | **0.7 ns** | 0.5 / 0.7 ns | 0 / 0.5 ns |
+
+- There is no separate CLR removal (hold) time; "CLR inactive" setup before CLK↑ is the only CLR-to-clock number.
+- **Power-up state: not stated.** The function table has no power-up row and no sentence says what Q is after VCC
+  is applied. The only supply-related statements are the Ioff paragraph (12.3) and "Data retention only" VCC
+  1.5 V min (p.4).
+- For comparison only (different maker): Nexperia 74LVC1G175, "Rev. 11 — 15 August 2023"
+  (https://assets.nexperia.com/documents/data-sheet/74LVC1G175.pdf), VCC = 3.0 V to 3.6 V,
+  p.7-8, all minimums: tW CP 2.7 ns; tW MR LOW 2.7 ns; trec (MR to CP recovery) 1.2 ns; tsu D to CP 1.3 ns; th D to CP
+  **1.2 ns**; fmax 175 MHz. Nexperia's hold and recovery times are longer than TI's.
+
+---
+
+## 13. Indicator LEDs (LCSC C12624, C2286, C2287) and 1N4148W (C81598)
+
+Source for all four: the maker's sheet as hosted by JLCPCB, opened from the public part page (the file link
+itself is a temporary signed URL, so the part page is cited).
+
+### 13.1 Hubei KENTO 0603 LEDs
+
+| LCSC | JLCPCB page title | Part page | Sheet header | Revision |
+|---|---|---|---|---|
+| C12624 | "KT-0603G \| Hubei KENTO Elec" | https://jlcpcb.com/partdetail/C12624 | "0603-0.6 翠绿" (green), "Specification for approval" | "A.0", issue date 2018-12-06, 11 pages |
+| C2286 | "KT-0603R \| Hubei KENTO Elec" | https://jlcpcb.com/partdetail/C2286 | "(0603-0.6 红光)" (red) | "A.0", issue date 2018-12-06, 11 pages |
+| C2287 | "KT-0603Y \| Hubei KENTO Elec" | https://jlcpcb.com/partdetail/C2287 | "CITAYL(0603-0.6 黄光)" (yellow) | "A.0", issue date 2018-12-06, 11 pages |
+
+The sheets are headed with the color and package only; the names KT-0603G / R / Y appear on the JLCPCB pages, not
+in the sheets. All values "Ta=25℃".
+
+| Parameter | Green (C12624) | Red (C2286) | Yellow (C2287) | Page |
+|---|---|---|---|---|
+| **VF min / max and its test current** | **2.6 V / 3.1 V at IF = 5 mA** | **1.8 V / 2.4 V at IF = 20 mA** | **1.8 V / 2.4 V at IF = 10 mA** | 3 |
+| VF typ | not given | not given | not given | 3 |
+| VF bins | 2.6 to 3.1 V in 0.1 V steps (VM to VQ), "± 0.05V", at 5 mA | 1.8 to 2.4 V in 0.1 V steps (VE to VJ), "± 0.05V", at 20 mA | 1.8 to 2.4 V in 0.1 V steps (VE to VJ), "± 0.05V"; the bin table says "IF = 20mA" although the VF row on p.3 says "IF = 10mA" | 4 |
+| Absolute maximum DC forward current IF | 30 mA | 25 mA | 25 mA | 3 |
+| Absolute maximum peak current IFP | 60 mA (1/10 duty, 0.1 ms) | 60 mA | 60 mA | 3 |
+| Absolute maximum reverse voltage VR | 5 V | 5 V | 5 V | 3 |
+| Absolute maximum power dissipation Pd | 100 mW | 40 mW | 40 mW | 3 |
+| Reverse current IR max | 5 µA at VR = 5 V | 5 µA at VR = 5 V | 5 µA at VR = 5 V | 3 |
+| Luminous intensity min / max | 210 / 430 mcd at 5 mA | 145 / 300 mcd at 20 mA | 70 / 175 mcd at 20 mA | 3 |
+| Dominant wavelength min / max | 513 / 528 nm at 5 mA | 615 / 630 nm at 20 mA | 584 / 594 nm at 20 mA | 3 |
+| Operating temperature | −40 to +85 °C | −40 to +85 °C | −40 to +85 °C | 3 |
+| ESD rating | cell left blank | cell left blank | cell left blank | 3 |
+
+"Forward Current VS. Forward Voltag (Ta=25℃)" typical curve, p.5 (graph, read from the embedded image, about
+±0.02 V). The curves start at about 1 mA:
+
+| IF | Green | Red | Yellow |
+|---|---|---|---|
+| 1 mA | 2.38 V | 1.86 V | 1.87 V |
+| 2 mA | 2.44 V | 1.875 V | 1.88 V |
+| 5 mA | 2.64 V | 1.94 V | 1.93 V |
+| 10 mA | 2.85 V | 2.00 V | 1.965 V |
+| 20 mA | 3.06 V | 2.08 V | 2.01 V |
+| 30 mA | 3.17 V | 2.14 V | 2.02 V |
+
+- The green part's guaranteed VF window (2.6 to 3.1 V) is at 5 mA; there is no limit at 20 mA, only the typical
+  curve above.
+- "Maximum Forward Current VS. Ambient temperature", p.5 (graph): green 30 mA up to 25 °C falling to about 7 mA
+  at 85 °C; red 25 mA up to 25 °C falling to about 7 mA at 85 °C.
+- "Relative Intensity VS. Forward Current", p.5 (graph), relative to 20 mA = 1, at 1 / 2 / 5 / 10 mA: green
+  0.13 / 0.20 / 0.41 / 0.65; red 0.07 / 0.12 / 0.28 / 0.55; yellow 0.07 / 0.12 / 0.31 / 0.59.
+
+### 13.2 1N4148W (C81598)
+
+- **Maker on the sheet:** "SEMTECH ELECTRONICS LTD." (JLCPCB page title: "1N4148W | ST(Semtech)"; part page
+  https://jlcpcb.com/partdetail/C81598). The sheet is not from STMicroelectronics.
+- **Revision:** "Dated: 20/09/2016 Rev: 05", 3 pages. Package SOD-123, marking code "W1", pin 1 cathode, pin 2 anode.
+
+| Parameter | Min | Typ | Max | Conditions | Page |
+|---|---|---|---|---|---|
+| Peak reverse voltage VRM (absolute maximum) | - | - | 100 V | | 1 |
+| Reverse voltage VR (absolute maximum) | - | - | 75 V | | 1 |
+| Average rectified forward current IF(AV) (absolute maximum) | - | - | 150 mA | | 1 |
+| **Non-repetitive peak forward surge current IFSM** | - | - | 0.5 A / 1 A / 4 A | t = 1 s / 1 ms / 1 µs | 1 |
+| Power dissipation Ptot | - | - | 400 mW | flat to 25 °C, falling to 0 at 150 °C (graph, p.2) | 1, 2 |
+| Thermal resistance junction to ambient | - | 312 °C/W | - | | 1 |
+| Junction temperature | - | - | 150 °C | | 1 |
+| Reverse breakdown voltage V(BR)R | 75 V | - | - | IR = 1 µA | 1 |
+| **Forward voltage VF** | - | - | 0.715 V | IF = 1 mA | 1 |
+| **VF** | - | - | 0.855 V | IF = 10 mA | 1 |
+| VF | - | - | 1 V | IF = 50 mA | 1 |
+| VF | - | - | 1.25 V | IF = 150 mA | 1 |
+| **Peak reverse current IR** | - | - | 25 nA | VR = 20 V | 1 |
+| IR | - | - | 1 µA | VR = 75 V | 1 |
+| IR | - | - | 30 µA | VR = 25 V, TJ = 150 °C | 1 |
+| IR | - | - | 50 µA | VR = 75 V, TJ = 150 °C | 1 |
+| Total capacitance CT | - | - | 2 pF | VR = 0 V, f = 1 MHz | 1 |
+| Reverse recovery time trr | - | - | 4 ns | IF = 10 mA, Irr = 1 mA, VR = 6 V, RL = 100 Ω | 1 |
+
+- All limits are 25 °C values except the two 150 °C leakage rows. No typical VF is tabulated.
+- "Leakage current vs. junction temperature", "VR=20V", p.2 (graph, a straight line on a log axis, read from a
+  300 dpi render, about ±15 %): 7 nA at 25 °C, 30 nA at 50 °C, 0.23 µA at 85 °C, 0.56 µA at 100 °C, 2.4 µA at
+  125 °C, reaching the top of the plot (10 µA) near 148 °C.
+- "Forward characteristics", p.2 (graph, read from a 300 dpi render, about ±0.02 V). The y-axis decade labels are
+  printed "10^3, 10^2, 10, 1, 10^-2, 10^-1" from top to bottom; the reading assumes evenly spaced decades from
+  10^3 down to 10^-2 mA.
+
+  | IF | "Tj=25 °C" curve | "Tj=100 °C" curve |
+  |---|---|---|
+  | 0.1 mA | 0.56 V | 0.40 V |
+  | 1 mA | 0.71 V | 0.58 V |
+  | 5 mA | 0.82 V | 0.71 V |
+  | 10 mA | 0.87 V | 0.78 V |
+  | 50 mA | 1.03 V | 0.97 V |
+  | 100 mA | 1.13 V | 1.07 V |
+
+  The 25 °C curve sits on or slightly above the table maxima (0.715 V at 1 mA, 0.855 V at 10 mA, 1 V at 50 mA), so
+  it does not behave like a typical-device curve.
 
 <!-- END-OF-FILE-MARKER (more parts are appended above this line) -->
