@@ -67,6 +67,7 @@ hash in the build file, but compares none of them with anything.
 | Nothing (a new Pico) | pins float; R8 and R9 hold GATE_REQ and WD_HB low: no frames, ARM false. The host finds no serial port and stops at `connect()` | no |
 | The bring-up program | all outputs off until its laptop program says HELLO. The driver's packets are an error to it. No reply: the run stops at `connect()`, before the purge | no |
 | MicroPython alone, or someone's test script | to give light it would have to make 100 kHz frames, the heartbeat and a gate request, with the latch set by a person, **and** the laser would have to be enabled, which only the supervisor does, after a good ping | no, unless the laser was left enabled by a crashed run (item 2) and someone then drives the board by hand |
+| The two Picos' programs swapped (two Picos share the host since S1's fix; added 13:34 UTC) | the beat program on the board's Pico drives only its GP15, which on the board is `AUX1_RAW`, a spare header pin; every other pin floats, so the gate request stays low, and the driver gets no reply. The controller's firmware on the beat Pico does not answer as `ft-beat`, and nothing drives IN4. Either way the run stops at `connect()`. Read in `kicad/design.py` (the Pico's pin 20, to the AUX header through R16) and `host-beat/main.py`; not run | no |
 | PR 556's firmware, older protocol | refused at the ping | no |
 | PR 556's firmware, a debug or modified build with the same protocol number | accepted. Its limits block still has to be valid for ARM | yes, as far as that build allows |
 | PR 556's firmware, no limits block (a new board) | ARM refused (`NAK LIMITS`) until the block is written with JP1 fitted | no |
@@ -193,6 +194,8 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     word has the bit that tells: `FL_HOST_OK` (the board's read-back of P2). At `connect()`, before the program
     has sent a beat, it must be clear; P2's window is at most 333 ms (simulated), so after any restart of the
     program it has had time to drop. Read in `xy2_core.c` (status flags) and `ftctl/hw/xy2.py`; not run.
+    *State at 13:34 UTC: done on PR 556 (`6a848ab6`). The driver gives a beat left by an earlier run 1.5 s to
+    stop, then refuses; tried in `checks/host_beat_chain.py`, case 7.*
 20. **The run without the percent-O2 sensor exists on a third copy of `ftctl`** (added 12:09 UTC). PR 562 added
     `Gas.pct_fitted` and `--no-pct` (issue 544). Its copy has the RTC4 and RTC5 drivers and no `hw/xy2.py`.
     PR 556 has this board's driver, PR 510 has hold and resume, PR 508 has the commissioning lists, and PR 562
@@ -237,6 +240,11 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     | The loop hangs 0.3 s into a 5 s list | the list is cut 2.65 s later with the board's window at 162 ms, 2.85 s at 333 ms; the fault names the host beat |
     | The beat Pico is unplugged 0.3 s into a list | the list is cut 0.6 s later, same fault; a new run with it still unplugged ends at `connect()` as `INTERNAL_ERROR` "unexpected: OSError('device not there')" |
     | Another device on the beat's port | ends at `connect()` as `INTERNAL_ERROR` "unexpected: BeatError(...)"; the run goes straight to its safe stop, with no purge |
+
+    *At `213aabbe` (13:34 UTC), after PR 556's `6a848ab6`: the last two rows end as `RTC_ERROR` with a plain
+    message; a beat on IN4 that the program is not sending stops the run at `connect()` (new case 7, F17); and
+    the check-in gap with the controller armed is kept apart, 0.1 s in the first row's runs (F22). The
+    [README](README.md)'s note 11 has the rest.*
 
     What follows from it:
     - **No call from the layer loop may take more than about 2 s** (F21). Above about 2.4 s the latch clears and

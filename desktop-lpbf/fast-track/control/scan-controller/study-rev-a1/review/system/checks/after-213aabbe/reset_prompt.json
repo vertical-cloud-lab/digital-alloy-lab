@@ -1,0 +1,96 @@
+{
+ "case 1: the operator presses when asked, two builds in a row": [
+  {
+   "build": 1,
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "prompt scan_reset",
+    "laser EMON"
+   ],
+   "simulated_s": 4955.0,
+   "reset_prompts": 1,
+   "emission_switched_on": 1,
+   "controller_fault_after": "none"
+  },
+  {
+   "build": 2,
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "order": [
+    "prompt scan_reset",
+    "laser EMON"
+   ],
+   "simulated_s": 4894.6,
+   "reset_prompts": 1,
+   "emission_switched_on": 1,
+   "controller_fault_after": "none"
+  }
+ ],
+ "case 2: the operator never presses": [
+  {
+   "build": 1,
+   "result": "fault",
+   "fault": "RTC_ERROR",
+   "message": "arming: the scan board's PERMIT did not set (its inputs are true: RESET was not pressed); operator prompt 'scan_reset' not answered in 600 s",
+   "layers_done": 0,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "prompt scan_reset"
+   ],
+   "simulated_s": 1642.1,
+   "reset_prompts": 1,
+   "emission_switched_on": 0,
+   "controller_fault_after": "STOPPED"
+  }
+ ],
+ "case 3: pressed when asked; the host beat is lost for a moment as layer 0's list ends": [
+  {
+   "build": 1,
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "prompt scan_reset",
+    "laser EMON",
+    "host beat lost and back, as layer 0's list ends",
+    "prompt scan_reset"
+   ],
+   "simulated_s": 4955.0,
+   "reset_prompts": 2,
+   "emission_switched_on": 1,
+   "controller_fault_after": "none"
+  }
+ ],
+ "case 4: pressed when asked; the same loss in the pause after layer 0": [
+  {
+   "build": 1,
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "prompt scan_reset",
+    "laser EMON",
+    "host beat lost and back, in the pause after layer 0",
+    "prompt scan_reset"
+   ],
+   "simulated_s": 4955.0,
+   "reset_prompts": 2,
+   "emission_switched_on": 1,
+   "controller_fault_after": "none"
+  }
+ ]
+}

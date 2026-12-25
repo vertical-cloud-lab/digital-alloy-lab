@@ -72,6 +72,8 @@ box:
    because the real adapter is not bought yet (S1), it makes P2 true with no control program running, and nothing
    would show it: the HOST LED is lit either way. Label it "BENCH BEAT, never in the machine" (A9), and have the
    program refuse at `connect()` if the board already reports a beat before the program has sent one (F17).
+   *State at 13:34 UTC: the program now does (PR 556, `6a848ab6`; `checks/host_beat_chain.py`, case 7). The
+   label is still worth having: the refusal comes at the start of a run, after the board is back in the machine.*
 
 ## 3. Test
 

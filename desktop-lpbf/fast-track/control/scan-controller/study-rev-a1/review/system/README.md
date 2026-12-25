@@ -48,7 +48,7 @@ board.**
 
 | | Finding | Rating | Where the fix belongs | State at 13:16 UTC, Dec 25 |
 |---|---|---|---|---|
-| S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
+| S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`, and `6a848ab6` for a beat that is not the program's) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
 | S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix) |
 | S3 | Nothing confirms the laser is in modulation mode before emission | must-fix | PR 556 supervisor; first emission | the program's check is done (`25e8fee7`), re-run. **Open:** the two-minute test at first emission (A2) |
 | S4 | No station has the board's RESET, and the program never asks for the press | must-fix | PR 556 supervisor; PR 506; one board option | the prompt is done (`4c8bb18a`), tried here. **Open:** the station's button (W2), or round 4's item 6 |
@@ -89,7 +89,8 @@ says which part was whose.
 
 The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
 the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/`,
-`checks/after-2fd579e2/` and `checks/after-9ebcd61a/` hold the same scripts' results after PR 556's fixes.
+`checks/after-2fd579e2/`, `checks/after-9ebcd61a/` and `checks/after-213aabbe/` hold the same scripts' results
+after PR 556's fixes.
 
 | Script | What it checks | Finding |
 |---|---|---|
@@ -109,6 +110,7 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 | `sequences_on_the_rig.py` | five faults in the middle of a layer on PR 556's own rig after its fixes: what stops, what is left, what the next run needs | item 2 |
 | `one_bad_status_frame.py` | what one wrong status frame from the head does, for one 1 ms poll, in a list and between lists | S2, F23 |
 | `posack_ignored.py` | whether anything acts when the head's status says a mirror is not where it was told to be | B2 |
+| `analog_between_marks.py` | what the 0-10 V output holds while the gate is off, and where the beam rests | item 3, section 2a |
 | `no_startup_run.py` | what a run started without its start-up steps does | item 5 |
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
@@ -124,8 +126,10 @@ for two more: the host beat (S1) and the gate-on limits (B1). S13 followed at 13
 ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`), at 12:41 (`2fd579e2`) and at 13:02
 (`9ebcd61a`), and wrote four more for what the fixes add (`reset_prompt.py`, `bench_head_test.py`,
 `host_beat_chain.py`, `pr556_joined_run.py`). The first results stay in `checks/*.json` (PR 556 at `efac29e0`);
-the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/` and `checks/after-9ebcd61a/`.
-Simulated, as before: no hardware.
+the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/`, `checks/after-9ebcd61a/` and
+`checks/after-213aabbe/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
+below (`6a848ab6`) and wrote into its own README what the other documents need (`213aabbe`); note 11 has my
+re-run of those.
 
 | Finding | Their commit | My script | At `efac29e0` | After the fix |
 |---|---|---|---|---|
@@ -152,8 +156,9 @@ because the driver now reads the controller's position before it plans a list. `
 gave before because it is my own join: PR 510's supervisor with only PR 556's driver file dropped in, so it has
 none of PR 556's new calls. PR 556's join is the better test now, and `pr556_joined_run.py` runs it (note 10).
 
-**Read from the machine's side: ten notes, for that run, PR 505, PR 506 and PR 510.** The sixth is a small fault
-in the fixes. The ninth is a consequence of a fix that I asked for. The tenth is S13.
+**Read from the machine's side: eleven notes, for that run, PR 505, PR 506 and PR 510.** The sixth is a small
+fault in the fixes. The ninth is a consequence of a fix that I asked for. The tenth is S13. The eleventh says
+which of the first nine PR 556 has since taken up: notes 2 and 6, and three parts of note 7.
 
 1. **The press now comes before `EMON`, and PR 505's draft has it after.** `arm()` asks for the board's RESET with
    the laser still off, then sets and reads back the laser's mode, then sends `EMON`. PR 505's operating draft
@@ -277,6 +282,31 @@ in the fixes. The ninth is a consequence of a fix that I asked for. The tenth is
       own loop polls once a second against the feeder's 2 s (`hold.poll_s`; worst gap 1.0 s in PR 556's case with
       the real beat chain). A lapse during a hold is harmless, because the resume's `arm()` asks for RESET again.
       A lapse in every layer is F21.
+11. **Five of these notes were taken up on PR 556 at 13:25 UTC (`6a848ab6`), and I re-ran them (added 13:34 UTC).**
+    The 19 scripts that run PR 556's code ran again on its head `213aabbe`; the results are in
+    `checks/after-213aabbe/`.
+    - **Note 2 (F18), done.** The prompt now reads "press PERMIT RESET at the station (on the bench: SW2 on the
+      scan controller board)", gives the cause when the permit was lost between layers, and ends "Press it only
+      when you know why the permit is off", which is PR 505's rule. Read in the code.
+    - **Note 6 (F20), done.** `reset_prompt.py` case 3 now completes: both layers, a second RESET prompt for the
+      permit lost in the pause, no fault.
+    - **Note 7, the beat that is not the program's (F17), done.** With something else driving IN4 from before the
+      start, the run stops at `connect()` with the cause named, before the purge, with no feed sent and no list
+      run (`host_beat_chain.py`, new case 7). New case 8 shows what the check is for: with another source on IN4
+      and the loop hung 0.3 s into a 5.02 s list, the list runs to its end, 4.72 s with nothing watching it.
+    - **Note 7, the sizing figure and the fault's name (F22), done.** The longest check-in gap with the
+      controller armed is kept apart: 0.1 s in a plain run on the rig, and the length of the blocking call in
+      case 2. A missing or wrong beat Pico now ends as `RTC_ERROR` with a plain message. A broken wire to IN3
+      now ends with "look at the wire from the safety relay to the board's IN3, and at that input"
+      (`sequences_on_the_rig.py`).
+    - **Note 7, the 2 s rule (F21), written down.** It is now where the camera's `capture()` is declared and in
+      the beat's README. The real calls are still to be timed on the Pi.
+    - **Still open from these notes,** as that commit says: F23 (note 9), F19 (note 5), F16 and F10.
+    - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
+      list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
+      station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
+      leave the box on a wire: the button should reach it through an optocoupler inside the box (W2), or through
+      round 4's fifth input.
 
 ## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 

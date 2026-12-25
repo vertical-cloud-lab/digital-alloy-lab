@@ -56,15 +56,18 @@ The [gate review](../gate/README.md) covers the board's side of this. It found n
 gate on with no request, names the two that remain (the Pico's request pin held high, and U27's own output stuck
 high), and at 12:57 UTC added a third that depends on the individual U27. Those faults and the board-side figures
 are that review's. This section follows each one off the board; that part is mine, read from the firmware and the
-driver, with nothing simulated.
+driver. One script checks the two facts below on the firmware's C core; the rest is by reading.
 
 Two facts decide what a stray gate does:
 
 - **What the analog output holds.** Between lists the firmware sends idle frames with power 0, so `AOUT` is at 0 V
   (`idle_frame()` in `xy2_core.c`). Inside a list the driver sends a power only when it changes, and sends 0
-  after the last mark. So through every jump between two marks `AOUT` holds the layer's power, and through a
-  list's first and last jump it is at 0 V (`load_layer()`'s record builder in `xy2.py`).
-- **Where the beam is.** Between lists it rests at the middle of the active bed's box (`park()` in `xy2.py`). That
+  after the last mark (`load_layer()`'s record builder in `xy2.py`). Run on the firmware's C core at 13:34 UTC
+  ([`checks/analog_between_marks.py`](checks/analog_between_marks.py), three layers of the test program,
+  simulated): every gate-off frame between two marks carries the marking power, 26 to 34 ms a layer; the first
+  jump is at power 0 until 0.1 ms before the first mark; and every frame after the last mark is at 0.
+- **Where the beam is.** Between lists it rests at the middle of the active bed's box (`park()` in `xy2.py`; the
+  same script reads the controller's position after each list: the park point). That
   is on the part or on powder, not on a dump, and the recoater crosses it on every layer.
 
 | Case | On the board (gate review) | The rest of the machine | Light |

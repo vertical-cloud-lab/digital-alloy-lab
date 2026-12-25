@@ -54,6 +54,8 @@ def outcome(r, extra=None):
              permit_dropped_warnings=len(r.events("warning", "SCAN_PERMIT")),
              pico_leases_run_out=r.pico.beat.expired,
              worst_checkin_gap_s=round(r.beat.worst_checkin_gap_s, 2))
+    if hasattr(r.beat, "worst_checkin_gap_armed_s"):             # kept apart since PR 556's 6a848ab6 (F22)
+        d["worst_checkin_gap_armed_s"] = round(r.beat.worst_checkin_gap_armed_s, 2)
     d.update(extra or {})
     return d
 
@@ -148,6 +150,34 @@ def case6():
     return attempt(lambda: (r.run([0]), outcome(r))[1])
 
 
+def case7():
+    """Something else drives IN4 from before the program starts: the bring-up kit's bench beat left on J4, or a
+    shorted input. The rig has had a switch for that since PR 556's 6a848ab6 (the review's F17)."""
+    r = rig()
+    if not hasattr(r, "other_beat"):
+        return dict(not_run="this head's rig has no other source for IN4")
+    r.other_beat = True
+    r.step()
+    r.run([0, 1])
+    return outcome(r, dict(purge_started="PURGE" in [e["code"] for e in r.events("state")],
+                           feeds_sent=r.beat.fed, lists_run=len(r.dev.executed), prompts=list(r.prompts)))
+
+
+def case8():
+    """What that check is for: the other source appears after the program's start-up check (so the check cannot see
+    it), and the supervisor's loop then hangs 0.3 s into layer 1's list."""
+    r = rig()
+    if not hasattr(r, "other_beat"):
+        return dict(not_run="this head's rig has no other source for IN4")
+    r.in_layer(0, 0.3, lambda rg: setattr(rg, "other_beat", True))
+    r.hang_in_layer(1, 0.3, 8.0)
+    r.run([0, 1])
+    rep = r.scan.layer_report()
+    ran = rep["frames"] * xy2.TICK
+    return outcome(r, dict(list_end=rep["end"], list_planned_s=round(rep["planned"] * xy2.TICK, 2),
+                           list_ran_s=round(ran, 2), ran_on_after_the_hang_s=round(ran - 0.3, 2)))
+
+
 res = {
     "case 1: two runs in a row": attempt(case1),
     "case 2: a step that blocks the loop in each layer, RESET pressed whenever asked":
@@ -157,6 +187,8 @@ res = {
     "case 4: the loop hangs 0.3 s into a list": [attempt(lambda w=w: case4(w)) for w in (0.162, 0.333)],
     "case 5: the beat Pico unplugged": attempt(case5),
     "case 6: another device on the beat's port": attempt(case6),
+    "case 7: something else drives IN4 from before the start": attempt(case7),
+    "case 8: something else drives IN4 from layer 0 on, and the loop hangs 0.3 s into layer 1's list": attempt(case8),
 }
 text = json.dumps(res, indent=1, ensure_ascii=False)
 print(text)
