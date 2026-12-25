@@ -1,0 +1,117 @@
+# Item 7. The changes: on the board, and everywhere else
+
+**Answer: nothing from this review has to go on the board before a reorder. Every finding can be closed in the
+wiring, the firmware and host software, the safety documents, the purchases or the procedures, and each board
+option below has an off-board fix that the five rev A boards need anyway. I would add none of them to a board
+that has just been verified for ordering. If the board is respun later for other reasons, one is worth taking:
+the isolated RESET input.**
+
+I changed nothing outside this folder. For the second group, each row names the file or thread where the change
+belongs. Ratings are `ROUNDS.md`'s. "Mine" marks what this review found; where a row builds on another review, it
+says so.
+
+## 1. On the board
+
+Simplest first. None is must-fix.
+
+| # | Change | Why (finding) | Rating | Off-board fix that does the same |
+|---|---|---|---|---|
+| 1 | RESET as a fifth isolated 24 V input like IN1 to IN3, and J9 deleted | Every build needs one press, at the station, at a moment the program chooses (S4). Builds on the installed review's "Where is RESET pressed?" and the gate review's note on J9's bare node | should-fix if respun; not a reason to respin | an optocoupler and a resistor on J9 inside the box, fed over a spare core of the status cable |
+| 2 | IN4: no change | The machine-fit and installed reviews found the 24 V slip at X4:30, and the machine-fit review offers R44 = 4.7 kΩ if the beat turns out to be 24 V. From the machine's side it will not be: nothing at 24 V in the cabinet can toggle at 20 Hz for long, and the source will be a USB logic output (S1). So 470 Ω stays right, and the slip is closed in the wiring | none on the board | a spare terminal between X4:30 and X4:31, and a "5 V max" label (theirs) |
+| 3 | U27's supply by solder jumper (`+12V_L` or `+5V_L`), R34 in a 1206 footprint | The laser's gate input is not the one the 12 V was chosen for until someone measures it (S6) | later; decide values after the measurement | a divider in the BNC adapter |
+| 4 | C60's value (permit P2's window) | Only if a long dry run shows the host's beat gaps near 160 ms ([item 5](5-software.md) section 4, point 3) | later; a value, not a layout change | real-time priority for the beat thread |
+| 5 | A different footprint for J9 than for JP1 and JP2 | A shunt on the wrong header ([item 6](6-people.md)). Change 1 removes it | later | mark the headers on the board's sheet |
+
+**Considered and not proposed**, because each adds parts for something the machine already covers or that a
+procedure covers better:
+
+| Idea | Why not |
+|---|---|
+| SAFETY_OK (IN3) in the hardware permit | The firmware already drops the gate within its 1 ms poll, and a hung firmware loses the gate in 6 ms by the watchdog. It would save about 2 ms on a path nobody may count ([item 4](4-safety-split.md)), and every E-stop would then need a second RESET |
+| A "status line alive" detector on the head's STATUS pair | The firmware can do it for nothing once S2 is fixed (the word's fixed bits) |
+| Read-back of the line drivers, to catch a lost data pair (B3) | It sees a dead driver, not a broken wire, and adds parts on the isolated side. A guide-beam square before each build sees both |
+| JP2's state on a GPIO (B1) | The gate review notes that every GPIO is in use. Measuring the time at bring-up and writing it on the board's sheet does the job |
+| A settle delay in P1 after the sample valve opens ([item 1](1-interfaces.md), note 1) | A timer on the board to cover 90 s once per build. The RESET prompt coming after the purge test covers it |
+| Board-revision straps | Only if a later round changes what a pin means. The Pico's own serial number already tells boards apart |
+
+## 2. Wiring: PR 506
+
+| # | Change | File | Finding | Rating |
+|---|---|---|---|---|
+| W1 | A source for wire 851 (the host beat), once the adapter is chosen | `wiring/make_wiring.py` (wire 851), `wiring/out/bom-rows.csv` | S1 | must-fix |
+| W2 | The RESET press: a second contact block on SAFETY RESET (or a button), a spare core of `scan_status`, and the optocoupler on J9 | `wiring/make_wiring.py` (station, `scan_status` cores 6-11) | S4 | must-fix |
+| W3 | The analyzer's alarm: which relay and contact, fail-safe on (the installed review), and its instrument-fault relay in series on a spare core of `ao3000` | `wiring/out/core-maps.csv` rows `ao3000` 5-11 | [item 1](1-interfaces.md) | should-fix |
+| W4 | A diode across valve G-04's coil at its lever splice. The installed review asked for the suppressor "the wiring plan already suggests"; the plan suggests it for G-01's plug only | core map rows `valve_g04` | item 1 | should-fix |
+| W5 | Tags on the laser's gate lead and on the two DE-9 leads; the head's power lead routed clear of the laser's rear panel | `wiring/README.md` (labels) | [item 6](6-people.md) | should-fix |
+| W6 | A DC fuse or electronic breaker for the +24 V field group that feeds the board over 20 AWG, if the electrician's review asks for one | `wiring/make_wiring.py` (X3:33-38) | item 1 | later; not checked against the code |
+| W7 | Name the board's button something other than RESET on the panel | station drawing | item 6 | later |
+
+## 3. Firmware and host software: PR 556 (and PR 510 for the supervisor's newer copy)
+
+| # | Change | File | Finding | Rating |
+|---|---|---|---|---|
+| F1 | `head_ok()`: refuse all ones, all zeros and wrong fixed bits whatever the mask; then set the mask on the bench | `xy2-100/firmware/core/xy2_core.c`, `ftctl/hw/xy2.py` | S2 | must-fix |
+| F2 | After `configure()`: require the laser's status bits for modulation and analog control; check the head before `EMON`; after `EMON` with the gate low, require no power | `ftctl/hw/ipg.py`, `ylr_ac.py`, `ftctl/supervisor.py` `arm()` | S3 | must-fix |
+| F3 | The host beat: a small thread that toggles the adapter only while the supervisor's loop has checked in within about 2 s | `ftctl/hw/xy2.py` or a new `ftctl/hw/beat.py` | S1 | must-fix |
+| F4 | A step in `arm()` that asks for the board's RESET and waits for the PERMIT flag; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4 | must-fix |
+| F5 | DISARM before the vent and in `safe_stop()`; RESET_FAULT in `arm()`; a test of two builds in a row with the permit tied to the valve | `ftctl/supervisor.py`, `ftctl/hw/xy2.py`, tests | S5 | should-fix |
+| F6 | After each layer's wait, read the controller's fault and end-of-list report | `ftctl/supervisor.py` `build()` | [item 5](5-software.md), point 8 | should-fix |
+| F7 | A way to run without the percent-O2 sensor (a timed purge and vent), unless the sensor is bought | `ftctl/supervisor.py` `startup()`, `finish()`, `_check()` | S8 | should-fix |
+| F8 | Per-bed gate-on limits under the installed board's measured dwell time | `ftctl/hw/xy2.py` `default_limits()` | B1 | should-fix |
+| F9 | PosAck in the bench list, then in the mask | `xy2-100/PROTOCOL.md` section 6 | B2 | should-fix as a bench question |
+| F10 | Compare firmware version, limits hash and the Pico's serial number at `connect()`; refuse to arm with the SERVICE flag set; open the port by serial number | `ftctl/hw/xy2.py` | items 5 and 6 | later |
+| F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
+
+## 4. Bring-up: PR 649
+
+| # | Change | File | Finding | Rating |
+|---|---|---|---|---|
+| B-1 | A DB-25 loop-back step for J2's drivers and receiver | `bring-up/CHECKLIST.md`, `pico/main.py` | [item 6](6-people.md) | should-fix |
+| B-2 | A meter step for `AOUT` at 0, 5 and 10 V, and its clamp | the same | item 6 | should-fix |
+| B-3 | Step 8 with JP2 fitted as well as open | `bring-up/CHECKLIST.md` | B1 | should-fix |
+| B-4 | The spare-board list (six lines) | `bring-up/README.md` | item 6 | should-fix |
+| B-5 | "Unplug J3 before running this on an installed board" | `bring-up/README.md` | [item 5](5-software.md) | later |
+
+## 5. The safety circuit and its documents: PR 500, and `day0/` on PR 294
+
+The circuit itself needs nothing from this review: it does not use the board, and the board cannot defeat it.
+
+| # | Change | File | Finding | Rating |
+|---|---|---|---|---|
+| D1 | The stop times for the Laser Safety Officer: the safety function's 515 ms and 1,015 ms, the gate path marked "not counted", the hazard distances' √2 | `fast-track/day0/lso_numbers.py` (lines 70-72), `day0/lso-numbers.md` | S7 | must-fix, before the request is sent |
+| D2 | The request's "/STOP ... stops in hardware" sentence, and the same wording in the safety calculation and the control README | `day0/README.md` section 1.2; `install/safety-pl.md` lines 88-89 and 283-290 (PR 500); `control/README.md` lines 152 and 394-395; `control/io-list.csv` rows S-13 and S-16 | S7 | must-fix for the request; later for the rest |
+| D3 | The question for the LSO about the lid: put it as "a firmware stop of about 17 ms (estimate) on an output that is not a safety output", not "the K3 path's millisecond stop" | `install/safety-pl.md` section 7 | S7 | should-fix |
+| D4 | Record that "lasing needs chamber O2 below the set point" (GAS-06) rests on the supervisor and this board's permit, neither rated, and whether that is enough for the powder in use | PR 500's thread; `pareto/safety/README.md` GAS-06 | [item 4](4-safety-split.md) | should-fix, a decision |
+| D5 | State P1's limits where it is described: it reads "OK" from valve-open until the cell has caught up, and it is only as good as the analyzer's relay setting | `control/custom-control/gate-permit-board.md` | item 1 | later |
+
+## 6. Purchases and decisions: PR 294's thread
+
+| # | Change | File | Finding | Rating |
+|---|---|---|---|---|
+| P1 | The heartbeat adapter (a spare Pico would do) | `budget-35k/`, `shop/out/jan4.csv` | S1 | must-fix |
+| P2 | The percent-O2 transmitter back on the first order, or F7 | `budget-35k/decisions.csv` row G6 | S8 | should-fix |
+| P3 | The head's ±15 V supply: a low-ripple one, or filters and a measurement | `budget-35k/bought.csv` row L6 | S9 | should-fix |
+| P4 | Which computer runs `ftctl`, written in one place | `control/README.md`, `budget-35k/decisions.csv` row 30 | S10 | should-fix |
+| P5 | An optocoupler, a resistor, a diode for G-04 and a contact block for the station | `shop/out/jan4.csv` | S4, W4 | with W2 and W4 |
+
+## 7. Arrival checks and procedures: PR 294's arrival sheets and PR 505's drafts
+
+| # | Change | Where | Finding | Rating |
+|---|---|---|---|---|
+| A1 | One rule added to the arrival table's gate row, which already has the impedance and threshold measurement: J3 is not plugged into the laser until that row is filled in. First resistance, then current against voltage to 5 V at 10 mA, laser off | `control/README.md` section 5; `installed/CABLES.md` | S6 | must-fix |
+| A2 | Two tests at first light, closed box, low power: emission on, gate low, analog at full scale: no light. Gate high, analog at 0 V: read the power | first-light steps | S3 | must-fix |
+| A3 | The BNC's shell and the analog common to the laser's chassis; the laser's gate input left open with emission on (does it stay dark?) | arrival sheet, first light | [item 1](1-interfaces.md) | should-fix |
+| A4 | The head: protocol and status word before anything else; ripple at its power connector before it is plugged in | the head's arrival sheet | S2, S9 | should-fix |
+| A5 | The analyzer: its stored alarm configuration, fail-safe on, a power-off test of the contact | the analyzer's arrival sheet; `wiring/BENCH-TESTS.md` | item 1 | should-fix |
+| A6 | A dry build with J3 unplugged and a scope on the gate, through every sequence of item 2 | the commissioning plan | [item 6](6-people.md) | should-fix |
+| A7 | Operating rules: head supply last on and first off, and off before the Pico is flashed or J2 unplugged; nothing but the gate lead on the laser's BNC; a guide-beam square before each build; a board fault mid-build ends the build | PR 505's drafts | items 1, 3 and 6 | should-fix |
+
+## 8. For the reorder decision
+
+- **Nothing here stops a reorder of round 2,** and nothing here needs to be on it.
+- **Nothing here is a reason to wait for the laser either,** with one caution: the gate's level (S6) is the only
+  place where the laser's arrival could ask for a board change, and a divider or a lifted pin covers it on any
+  board.
+- **What does have to happen before the laser is fired through any of these boards** is the must-fix list off the
+  board: W1, W2, F1 to F4, D1, D2, P1, A1 and A2. Of these, only A1's measurement is already in a plan
+  (`control/README.md` section 5); the rest has not been started in the files I read.

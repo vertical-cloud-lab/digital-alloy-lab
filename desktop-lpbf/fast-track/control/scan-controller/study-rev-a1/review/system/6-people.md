@@ -26,10 +26,13 @@ box:
 
 1. **Anything with a BNC plug fits the laser's MODULATION INPUT (should-fix; procedure and a label).** The bench
    has a signal generator (the bring-up list offers one as the host beat) and will have photodiode and scope leads
-   (PR 506's off-cabinet cables). With emission enabled, the laser follows whatever is on that BNC, and none of the
+   (PR 506's off-cabinet cables). The control plan's own arrival test drives this BNC from a function generator,
+   with the beam in the dump (`control/README.md` section 5), so for that test the generator is there on purpose
+   and the board's protections are out of the path. With emission enabled, the laser follows whatever is on that BNC, and none of the
    board's protections is in the path. Smallest fix: the gate lead stays on the laser's BNC from the day J3 is
    wired, with a tag ("scan controller only"), and the operating steps say that nothing else is ever plugged
-   there with the key on. S6's measurement of that input is done with the laser off. Goes to the procedures (PR 505)
+   there with the key on, outside that one arrival test, and that the generator's lead comes off before the next
+   emission. S6's first measurement of that input is done with the laser off. Goes to the procedures (PR 505)
    and the laser's arrival sheet.
 2. **Two DE-9s near each other carry ±15 V and RS-232 (should-fix; a label, or a keyed lead).** The head's POWER IN
    is a DE-9 male, so its lead ends in a female plug carrying +15 V, 0 V and −15 V from supplies rated 8.55 A

@@ -16,9 +16,10 @@ rest. Here "the board could fail" includes "the machine cannot work with the boa
 
 This file is being written as the review runs. Status: the three leads from the first run are settled (S1-S3),
 the machine model is in `model/`, two more findings came out of it (S4, S5), one from the makers' documents (S6),
-and four from following the wires and the purchase list off the board (S7 to S10). Items 1 to 5 are written
-([interfaces](1-interfaces.md), [sequences](2-sequences.md), [beam stopped](3-beam-stopped.md),
-[safety split](4-safety-split.md), [software](5-software.md)); items 6 and 7 are in progress. The evidence is in two files that helper agents wrote and I
+and four from following the wires and the purchase list off the board (S7 to S10). All seven items are written:
+[interfaces](1-interfaces.md), [sequences](2-sequences.md), [beam stopped](3-beam-stopped.md),
+[safety split](4-safety-split.md), [software](5-software.md), [people](6-people.md) and
+[the changes, on the board and elsewhere](7-changes.md). Second checks of the findings are still running. The evidence is in two files that helper agents wrote and I
 spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
@@ -38,6 +39,9 @@ the software are in [item 5](5-software.md) section 4.
   host driver's "heartbeat" thread sends USB STATUS packets, which feed the firmware's own host timeout, not IN4.
   The Pi's header has no pin left ("GPIO 6, the last free pin"). With no beat, P2 stays false, the permit latch
   cannot set, and `GATE_FINAL` stays low for good. That is the safe direction, but the machine cannot mark.
+- **What was known:** the wiring plan marks the adapter "open" itself, and the Dec 23 machine-fit review noted
+  that "the heartbeat adapter isn't on any order". What I add: no program toggles a pin either, the Pi has no pin
+  for it, and the beat has to stop when the supervisor's loop does (the fix below).
 - **How I checked (verified):** PR 506's `wiring/make_wiring.py` line 459 and `wiring/out/wire-list.csv` row 851-1;
   a search for the adapter in `budget-35k/`, `bom-full/`, `parts.csv`, `control/xy2-100/bom.csv` and
   `wiring/out/bom-rows.csv` on the four branches (no hit); PR 556's `ftctl/hw/xy2.py` lines 932-946 (`_beat` calls
@@ -124,12 +128,20 @@ the software are in [item 5](5-software.md) section 4.
   `model/out/startup.md` reaches marking in no order without a press, and "board RESET before the first scan
   starts" and "purge done before board RESET" are the two order rules it adds.
 - **How sure:** high.
-- **Smallest fix (no board change):** a second contact block on the panel's RESET button, or a button of its own,
-  closing J9 through a small relay beside the board, so that no logic node leaves the box; and a step in `arm()`
-  that asks for the press and waits for the controller's PERMIT flag. Goes to PR 506 and PR 556.
-- **Board option for round 4 (should-fix):** make RESET a fifth isolated 24 V input like IN1 to IN3. Then the
-  panel's button drives it over ordinary cabinet wiring, and J9's bare logic node, which the gate review also
-  flagged for having no series resistor, never leaves the board.
+- **Smallest fix (no board change):** an optocoupler and one resistor on J9's header, inside the box (the same
+  circuit as IN1 to IN3: 24 V through 4.7 kΩ into the LED, the transistor across J9). Its 24 V side comes from a
+  second contact block on the station's SAFETY RESET button, or from a button of its own, over a spare core of the
+  status cable, which has six. No logic node leaves the box, and no new hole or gland is needed. Then a step in
+  `arm()` that asks for the press and waits for the controller's PERMIT flag. Goes to PR 506 and PR 556.
+- **This answers the installed review's question, "Where is RESET pressed?":** at the station. The press comes
+  once per build at a moment the program chooses, between two other station presses, so a button on the box wall
+  would have the operator walk to the box in the middle of the arming prompts.
+- **What the latch does with a stuck button (verified in `design/spec.md` section 3a):** U56 is clocked by RESET's
+  edge, so a welded contact or a held button gives one press and never another. It cannot re-arm the gate by
+  itself.
+- **Board option for round 4 (should-fix if the board is respun for other reasons; not a reason to respin):** put
+  those two parts on the board as a fifth input like IN1 to IN3, and drop J9. The gate review also flagged J9's
+  bare node for having no series resistor.
 
 ### S5. A fault left by the last run ends the next run at its first layer (should-fix; host driver and supervisor)
 
@@ -157,12 +169,18 @@ the software are in [item 5](5-software.md) section 4.
   operator's presses, and report a refusal there by name, before `EMON`. Add a test that runs two builds in a row
   with the permit tied to TRACE_SAMPLE. Goes to PR 556.
 
-### S6. The gate's 12 V level comes from a guide that does not describe this laser's connectors (must-fix as an arrival check; a board option for round 4)
+### S6. The gate's 12 V level comes from a guide that does not describe this laser's connectors, and nothing holds J3 back until the input is measured (must-fix as a rule for the arrival checks; a board option for round 4)
 
 - **Where:** J3 pins 1-2 (`GATE_OUT`, 12 V from U27 through R34, 100 Ω) to the laser's MODULATION INPUT, a BNC;
   J3 pins 3-4 (`AOUT`, 0-10 V) to its ANALOG CONTROL connector, a DA-15.
 - **What the machine-fit review found (Dec 23):** 12 V suits the "5 to 24 VDC, 6 mA" modulation input in IPG's
   guide P21-010106, and the BNC's impedance is an open item.
+- **Correction (10:29 UTC), what the control plan already has:** `control/README.md` section 5 says the guide
+  "gives the functions to look for, not the pins" for this unit, and its arrival table already lists the gate's
+  "input impedance" and "the threshold with a 0-5 V square wave from a function generator". My first write-up
+  read as if nobody had planned that measurement. What is missing is narrower: the board's spec and the
+  machine-fit review treat 12 V as settled; nothing says that J3 stays unplugged until that row of the table is
+  filled in; and nothing says which result would call for a change at the board.
 - **What I add:** that guide is not the EOS variant's. It is IPG's generic YLR-series guide (April 2015, Rev. B):
   its interface is a 24-pin Harting connector, and its text has no BNC, no 15-pin connector and no M12. Only the
   reseller's file name says "eos". The lab's laser has a BNC, a DA-15 and M12 interlock and reset connectors, and no
@@ -180,14 +198,20 @@ the software are in [item 5](5-software.md) section 4.
   B0512S (`design/spec.md` lines 155 and 168).
 - **How sure:** high that the source does not cover this unit. What the BNC really is: unknown until measured.
 - **Smallest fix (procedure, before J3 is ever plugged into the laser):** with the laser off, measure the BNC from
-  center to shell with a meter (resistance both ways, diode test), and the shell to chassis. Then drive it from a
-  current-limited bench supply, 0 to 5 V first, and find the level at which the laser reports modulation. Do the
-  same for the analog pin once the DA-15's pin-out is known. Record both in the laser's arrival sheet. Goes to
-  the arrival checks (PR 294's thread) and `installed/CABLES.md`.
-- **Board option for round 4 (should-fix):** a solder jumper that feeds U27 from `+5V_L` instead of `+12V_L`
-  (the UCC27517 runs from 4.5 V), and R34 in a 1206 or larger. That covers a 5 V input and a 50 Ω input with no
-  adapter in the cable. On the five rev A boards the same is a bodge: lift U27's supply pin, or put a divider in
-  the BNC adapter.
+  center to shell with a meter (resistance both ways, diode test), and the shell to chassis. Then, still with the
+  laser's emission off, feed it from a bench supply limited to 10 mA and read the current from 0 to 5 V. About
+  6 mA that stays flat from 5 V up is the guide's input, and 12 V is then inside its range. About 50 Ω, or a
+  current that keeps rising, is not, and the board must not drive it at 12 V. The level at which light follows the
+  gate belongs to first light, in the closed box at low power. Do the same for the analog pin once the DA-15's
+  pin-out is known. Record all of it in the laser's arrival sheet. Goes to the arrival checks (PR 294's thread)
+  and `installed/CABLES.md`.
+- **Correction (10:26 UTC):** this fix first said "find the level at which the laser reports modulation". The
+  laser reports its mode, not the pin, so that test needs light and cannot be an unpowered arrival check.
+- **Board option for round 4 (later; decide after the measurement):** a solder jumper that feeds U27 from `+5V_L`
+  instead of `+12V_L` (the UCC27517 runs from 4.5 V), and R34 in a 1206 footprint so that its value can follow
+  the input found. I would not choose values now: 5 V through today's 100 Ω gives 4.4 V into the guide's 6 mA
+  input, under its 5 V minimum (my arithmetic), so a blind "5 V option" could be wrong the other way. On the five
+  rev A boards the same is a bodge: lift U27's supply pin, or put a divider in the BNC adapter.
 
 ### S7. The stop times given to the Laser Safety Officer credit the gate and leave out the laser's own 500 ms (must-fix; documents)
 
