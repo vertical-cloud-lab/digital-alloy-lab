@@ -101,7 +101,8 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   pin 11), and a read-back of both channel outputs and of the real gate. GATE_OUT needs an optocoupler back to the
   logic side; D9, the red "GATE OUT" LED, does the same job for a person. A start-of-day test then asks for A alone,
   B alone and both, and the gate must come on only for both. Every GPIO is in use, so one signal has to give up its
-  pin. `fixes_a1.py` leaves this off until a pin is named.
+  pin. The system review ([`7-changes.md`](../system/7-changes.md)) notes that five are held for the Ethernet header
+  J6, which is not fitted. `fixes_a1.py` leaves this off until a pin is named.
 
 ### 3. The clamp network delays the first pulse
 
@@ -180,7 +181,10 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
 - **How I know:** simulated ([`supply.py`](supply.py), [`out/supply.json`](out/supply.json)): 8,280 ramps, dips,
   stalls and +5V_L dropouts over the data sheet ranges, mechanism checked by hand. U27 here is a threshold model built
   from its data sheet, not TI's own model, and the data sheet does not say how far apart the two input thresholds can
-  be. Supply ramps down and dips from 12 V never turned the gate on.
+  be. Supply ramps down and dips from 12 V never turned the gate on. Each run is checked as in finding 7, with a
+  comparator that switches within 5 mV of its threshold let through: of the 13,620 runs in the file, 3 needed finer
+  steps, none is left with a state change that has no cause, and every count is the same as before the check was
+  added.
 - **The exact condition** (simulated, [`q2_margin.py`](q2_margin.py), +5V_L collapsing with a 0.5 ms time constant):
   Q2's threshold has to be above U27's IN+ threshold, and U27's IN- threshold above its IN+ threshold.
 
