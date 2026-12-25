@@ -3,8 +3,8 @@
 **Answer: nothing from this review has to go on the board before a reorder. Every finding can be closed in the
 wiring, the firmware and host software, the safety documents, the purchases or the procedures, and each board
 option below has an off-board fix that the five rev A boards need anyway. I would add none of them to a board
-that has just been verified for ordering. If the board is respun later for other reasons, one is worth taking:
-the isolated RESET input.**
+that has just been verified for ordering. One looked worth taking in a later respin, the isolated RESET input.
+Round 4 built it and did not keep it (13:37 UTC; section 1 says why), so there is now none.**
 
 I changed nothing outside this folder. For the second group, each row names the file or thread where the change
 belongs. Ratings are `ROUNDS.md`'s. "Mine" marks what this review found; where a row builds on another review, it
@@ -19,13 +19,58 @@ Simplest first. None is must-fix.
 
 | # | Change | Why (finding) | Rating | Off-board fix that does the same |
 |---|---|---|---|---|
-| 1 | RESET as a fifth isolated 24 V input like IN1 to IN3, and J9 deleted | Every build needs one press, at the station, at a moment the program chooses (S4). Builds on the installed review's "Where is RESET pressed?" and the gate review's note on J9's bare node | should-fix if respun; not a reason to respin | an optocoupler and a resistor on J9 inside the box, fed over a spare core of the status cable |
+| 1 | RESET as a fifth isolated 24 V input like IN1 to IN3, and J9 deleted | Every build needs one press, at the station, at a moment the program chooses (S4). Builds on the installed review's "Where is RESET pressed?" and the gate review's note on J9's bare node | should-fix if respun; not a reason to respin. **Round 4 built it, checked it and did not keep it (13:37 UTC): see the result below** | an optocoupler and a resistor on J9 inside the box, fed over a spare core of the status cable. It has the same limit that round 4 found |
 | 2 | IN4: no change | The machine-fit and installed reviews found the 24 V slip at X4:30, and the machine-fit review offers R44 = 4.7 kΩ if the beat turns out to be 24 V. From the machine's side it will not be: nothing at 24 V in the cabinet can toggle at 20 Hz for long, and the source will be a USB logic output (S1). So 470 Ω stays right, and the slip is closed in the wiring | none on the board | a spare terminal between X4:30 and X4:31, and a "5 V max" label (theirs) |
 | 3 | U27's supply by solder jumper (`+12V_L` or `+5V_L`), R34 in a 1206 footprint | The laser's gate input is not the one the 12 V was chosen for until someone measures it (S6) | later; decide values after the measurement | a divider in the BNC adapter |
 | 4 | C60's value (permit P2's window) | Only if a long dry run shows the host's beat gaps near 160 ms ([item 5](5-software.md) section 4, point 3) | later; a value, not a layout change | real-time priority for the beat thread |
-| 5 | A different footprint for J9 than for JP1 and JP2 | A shunt on the wrong header ([item 6](6-people.md)). Change 1 removes it | later | mark the headers on the board's sheet |
+| 5 | A different footprint for J9 than for JP1 and JP2 | A shunt on the wrong header ([item 6](6-people.md)). Change 1 would have removed it; round 4 kept J9, so this stands | later | mark the headers on the board's sheet |
 
 ### For round 4's item 6: what the machine needs from the fifth input (added 12:00 UTC)
+
+**Result (added 13:53 UTC): round 4 built this input, checked it, and did not keep it** (`e9d840d3`, 13:37 UTC;
+`round4/circuit-checks/README.md`, "Item 6"). Round 4 stays the board with SW2, J9 and a 5-pin J4. The finding
+is that run's, simulated twice with independent decks. What follows it into the machine is mine.
+
+- **What it followed.** Points a to d, e (as C80), h and i: pin 6 beside `0V_F`, a 6-pin plug, the optocoupler's
+  collector on `BTN_RC` with SW2 kept, J9 removed. No barrier moved, and every board check passed.
+- **What it found.** With the station's button held or stuck closed, or its wire on 24 V, a dip of the field
+  24 V of 2 ms or more clears the latch and sets it again with nobody pressing. IN1 and IN2 come back first, so
+  the button's edge finds the permits true. The same happens when the field 24 V returns after a longer loss
+  with the other permits made. Without point e's capacitor it still sets. SW2 and a contact on J9 stay cleared
+  in the same case, because their node never releases.
+- **My point g was wrong.** Its second line, "held on through a permit drop, it does not set it again", carried
+  the welded-button property over from SW2 (`design/spec.md` section 3a) without asking what holds the node
+  down. It is true for a drop made by the oxygen relay, the valve or the beat. It is false for a drop made by
+  the 24 V that also feeds the button. Round 4's stage deck also replaces my figures in point e: with the
+  indicator LED that is fitted, a press takes 1.05 to 1.21 ms at 24 V (theirs), not 0.63 to 0.75 ms.
+- **It applies to the off-board route too.** An optocoupler or relay on J9, fed from 24 V through the station's
+  button (W2), behaves the same way, as that run notes. So W2 is rewritten below, and S4's line that a welded
+  contact "cannot re-arm the gate by itself" holds only for SW2 and a plain contact on J9.
+- **What it does to a build** ([`checks/reset_prompt.py`](checks/reset_prompt.py), new cases 5 and 6, on PR 556's
+  supervisor at `213aabbe`; simulated, with the latch's behavior taken from round 4's result). When the latch
+  clears and sets itself in the pause between two layers, the build goes on and completes with one RESET
+  prompt: the program logs that the permit dropped and that "the board's RESET is needed again", then finds
+  the permit set, clears the controller's fault and arms. Nobody is asked. The same during a list ends the
+  build with the list cut (`O2_HIGH`, "fault PERMIT"), so there a person still decides.
+- **How much it matters.** It takes a stuck contact and a supply dip together, and nobody's safety runs through
+  this latch ([item 4](4-safety-split.md)). What is lost in that case is the latch's whole purpose, a person
+  deciding that the gate may come back, and in the pause nothing notices. By `ROUNDS.md`'s definitions that is
+  "later" as the documents stand. It becomes must-fix if the Laser Safety Officer's answer to PR 505's
+  question LSO-L5 relies on this reset.
+- **What I would do, simplest first.** (1) Keep the station's button on 24 V through an optocoupler on J9, and
+  make a stuck contact visible: an illuminated button with its lamp on the switched side is lit for as long as
+  the contact is closed or its wire is on 24 V. (2) Have the program say so when a permit that dropped is set
+  again with no press asked for (F24). (3) Put a resistor across the optocoupler's LED: round 4's sweep found
+  that 33 µA registers a press on the most sensitive part, which is a leak of 0.58 MΩ to 24 V. (4) Write the
+  limit into the bring-up list in place of point g's second line (B-8). If the reset has to hold with a stuck
+  contact, the answer is a plain contact: a button on the box wall wired to J9 (`ROUNDS.md` No. 11), which
+  takes the press away from the station, or a contact pair from the station onto J9, which puts a logic node
+  on a cable. Round 4's two candidates for a later round (clock the latch on the button's release, or delay
+  the latch's D input) are changes to the permit logic that neither the gate review nor I have looked at.
+- **For the reorder, one thing gets simpler.** Every round now has the same 5-pin J4. Point h's warning about
+  spares that differ at J4 no longer applies, and point i and row P6 fall away.
+
+What follows is as it was written at 12:00, kept for the record.
 
 Sterling's 11:22 UTC request for round 4 (issue 551) takes change 1 as its last item, "RESET as a fifth isolated
 24 V input like IN1 to IN3", kept only if the isolation barriers need no change and every check passes. I have not
@@ -41,7 +86,7 @@ SPICE run or a measurement.
 | d | J9 not fitted, or deleted | With the station's button on J4, J9 has no use, and an empty footprint cannot take JP1's or JP2's shunt. A shunt left on J9 holds RESET pressed: nothing shows, and no later press works ([item 6](6-people.md)). It also takes the gate review's bare node off the list | `design.py` (J9, JP1 and JP2 share one footprint) |
 | e | One capacitor across the new input's two LEDs, after the 4.7 kΩ: the 1 µF 50 V 1206 that is already on the parts list as C61 | This is the only input on J4 where a false "on" does something: at IN1 to IN3 it lasts microseconds and the latch ignores it, and here it clocks the latch. As IN1 to IN3 are drawn, nothing filters in that direction. C64 (100 nF) slows the release, but on a press the optocoupler empties it in 0.04 to 0.14 ms. So 24 V on the wire for 0.03 to 0.13 ms, or 0.1 to 0.5 µC coupled onto it while the button is open, sets the latch whenever P1 and P2 are true. With 1 µF there, the shortest 24 V pulse that sets it is 0.63 to 0.75 ms, and coupled noise has to bring 2.9 to 3.5 µC. A 100 nF there instead gives only 0.09 to 0.19 ms and 0.4 to 0.8 µC | Hand estimates first: 100 nF × 2 V out of C64; a transfer ratio of 50 to 160 % (the spec gives 50 % as the least); about 4 mA at 24 V; 4.7 kΩ × 1 µF × ln(24/21) = 0.63 ms; 1 µF × 3 V. Then `checks/reset_input_filter.py` (12:32 UTC), a time-stepping model of my own, not SPICE: transfer ratio held at 50 or 160 %, one 20 µs lag in the optocoupler, Schmitt threshold 0.8 or 1.5 V. It gives the times and charges in this row and agrees with the hand figures (30 to 100 µs and 0.1 to 0.4 µC without the capacitor; 0.6 ms and 3 µC with it). For the charge, the wire is taken as open at the button, so the charge can leave only through the LEDs. The model leaves out the fall of transfer ratio at low current, so the real part needs a longer pulse than this, not a shorter one |
 | f | The terminal's label: "PERMIT RESET 24 V" | PR 505's drafts call the button PERMIT RESET (`06a` step 9, `06d` rule 14, `06e`). SW2 can keep "RESET", as round 4's item 4 has it | PR 505's files |
-| g | Three lines in the bring-up list | 24 V on pin 6 sets the latch once with P1 and P2 true; held on through a permit drop, it does not set it again (the welded-button case `design/spec.md` section 3a covers for SW2); and it does nothing with P1 or P2 false | for PR 649 |
+| g | Three lines in the bring-up list | 24 V on pin 6 sets the latch once with P1 and P2 true; held on through a permit drop, it does not set it again (the welded-button case `design/spec.md` section 3a covers for SW2) **[wrong for a drop made by the 24 V itself: see the result above]**; and it does nothing with P1 or P2 false | for PR 649 |
 | h | One pin count of status plug per machine (added 12:09 UTC) | Rev A and round 2 have a 5-pin J4; a round 4 board with this input has 6. A 5-pin plug goes into a 6-pin header in two places, as the installed review's `CABLES.md` shows for the 4-pin plug in today's J4. In the right place it works with no RESET. One pin over, SAFETY_OK's 24 V lands on IN4's 5 V input and the beat's pin on `0V_F`. So if round 2 is ordered now and round 4 later, the spares are not interchangeable at J4, and the swap list has to check the plug. If the first order is round 4, all five boards are alike and this does not arise | `../installed/CABLES.md` line 136; `budget-35k/adds.csv` row A30 (five boards) |
 | i | The Jan 4 list's plug for J4 becomes the 6-pin one (added 12:09 UTC) | `shop/jan4-changes/power.csv` lists "MC 1,5/5-ST-3,81", quantity 2, for J4 | PR 294's branch |
 
@@ -52,7 +97,7 @@ for: a person deciding that the gate may come back (PR 505, `06d-alignment.md` r
 should-fix, because pin order cannot be changed after the board is made, and point e later, because a capacitor
 can be added by hand across the new input's reverse diode.
 
-**Which way, from the machine's side.** Keep the input if it goes in beside U41 to U44 without moving the barrier.
+**Which way, from the machine's side** (written at 12:00; the result above replaces it). Keep the input if it goes in beside U41 to U44 without moving the barrier.
 The alternative is the optocoupler or small relay on J9 inside the box (W2). That works and needs no board change,
 but it is two hand-made joints on the node that sets the latch. Either way the wiring thread owes the same two
 things: the button at the station and one spare core of the status cable. `ROUNDS.md` No. 11 still gives the fix
@@ -96,7 +141,7 @@ is not a round 2 matter.
 | # | Change | File | Finding | Rating |
 |---|---|---|---|---|
 | W1 | A source for wire 851 (the host beat), once the adapter is chosen. Since 12:16 UTC PR 556 has chosen it: a spare Pico on USB, GP15 to J4 pin 4 and its ground to J4 pin 5. The plan draws 851 as one wire to X4:30 with no return; the ground needs a wire and a terminal of its own (X4:32 already holds a twin ferrule), run as a pair with 851. It joins two grounds that the scan board's USB cable already joins, so put both Picos on one hub ([item 5](5-software.md), point 22) | `wiring/make_wiring.py` (wire 851), `wiring/out/bom-rows.csv`, `core-maps.csv` rows 128 and 132 | S1 | must-fix |
-| W2 | The PERMIT RESET button that PR 505's finding 22 asks for: a button of its own on the station, a spare core of `scan_status`, and an optocoupler on J9 inside the box, so that no logic node leaves it | `wiring/make_wiring.py` (station, `scan_status` cores 6-11) | S4 (the button is PR 505's; the isolation is mine) | must-fix |
+| W2 | The PERMIT RESET button that PR 505's finding 22 asks for: a button of its own on the station, a spare core of `scan_status`, and an optocoupler on J9 inside the box, so that no logic node leaves it. **Since round 4's result of 13:37 UTC (section 1; added 13:53 UTC):** wired this way, a stuck contact and a dip of the field 24 V of 2 ms or more set the latch with no press. So use an illuminated button with its lamp on the switched side, which shows a stuck contact or a wire on 24 V; put a resistor across the optocoupler's LED so that a leak cannot press it; and write the limit down. If the Laser Safety Officer's answer to PR 505's question LSO-L5 relies on this reset, use a plain contact on J9 instead, since only that keeps SW2's stuck-button behavior | `wiring/make_wiring.py` (station, `scan_status` cores 6-11) | S4 (the button is PR 505's; the isolation is mine; the stuck-contact limit is round 4's) | must-fix for the button; the limit is later as the documents stand |
 | W3 | The analyzer's alarm: which relay and contact, fail-safe on (the installed review), and its instrument-fault relay in series on a spare core of `ao3000` | `wiring/out/core-maps.csv` rows `ao3000` 5-11 | [item 1](1-interfaces.md) | should-fix |
 | W4 | A diode across valve G-04's coil at its lever splice. The installed review asked for the suppressor "the wiring plan already suggests"; the plan suggests it for G-01's plug only | core map rows `valve_g04` | item 1 | should-fix |
 | W5 | Tags on the laser's gate lead and on the two DE-9 leads; the head's power lead routed clear of the laser's rear panel | `wiring/README.md` (labels) | [item 6](6-people.md) | should-fix |
@@ -129,6 +174,7 @@ is not a round 2 matter.
 | F21 | No call from the layer loop may keep the supervisor for more than about 2 s once the beat is tied to its loop: above about 2.4 s the board's latch clears and a person has to press RESET (4 presses for 3 layers with a 2.6 s call; 0 layers with nobody there). Say so where the camera's `capture()` is declared and in the beat's README; a slow call runs off the loop. A layer's load is the one such call today (up to 113 packets for a T3 layer, not timed): read the longest gap on the first dry run on the Pi (added 12:50 UTC). On PR 510's loop the same goes for the PicoScope recorder's `stop()`, which joins a thread for up to 5 s, and for the spread check on each photo (added 13:16 UTC) | `ftctl/hw/interfaces.py` (`Camera`), `xy2-100/host-beat/README.md` on PR 556 | S1; [item 5](5-software.md), point 22; `checks/host_beat_chain.py` | should-fix once a real camera is fitted; nothing to do for a build without one. **The rule is written on PR 556** (`6a848ab6`: at `Camera` and in the beat's README); timing the real calls on the Pi is still to do |
 | F22 | Cooldown and the vent poll every 2.0 s, so `worst_checkin_gap_s` reads 2.0 s on every complete run and cannot size the beat's 2 s limit: poll them at 0.5 s or keep the armed part's figure apart. A missing beat Pico at the start is reported as `INTERNAL_ERROR`: give it a code of its own. When the controller reports INTERLOCK while the supervisor's own SAFETY_OK input reads closed, say so: it is the wire to IN3 or the board's input ([item 2](2-sequences.md), section 5) (added 12:50 UTC) | `ftctl/supervisor.py` lines 890 and 902, `ftctl/hw/beat.py` on PR 556 | item 5, point 22 | later; **done on PR 556** (`6a848ab6`), re-run here: the armed gap reads 0.1 s on a plain run, a missing beat Pico is `RTC_ERROR` with a plain message, and the IN3 message names the wire (13:34 UTC) |
 | F23 | The head's status check, now always on (F1), acts on a single frame: one bad frame at one 1 ms poll ends the build, during a list or in the pause between lists. Count the frames that fail the check (every frame, in core 1's loop) and report the count; fault on three bad polls running. Mine, and a consequence of my own F1 (added 13:02 UTC). **Tried on a temporary copy of the C core (13:45 UTC, `checks/status_filter_trial.py`, simulated):** the filter has to count milliseconds, not polls (every poll bad for 2 ms), because each USB packet polls too and three packets inside one millisecond trip a count of polls. With it, one or two bad ticks no longer end the list, and a head that dies is cut after 300 frames (3 ms) instead of 100. The filter is in the core, which the runner can build and test; only the count needs `main.c`. The count cannot be left out: with the filter alone, a line that is bad at every other poll runs a whole list with nothing reporting it | `xy2-100/firmware/pico/main.c` lines 114 and 158, `firmware/core/xy2_core.c` `xy2_poll()` on PR 556 | [item 5](5-software.md), point 24; `checks/one_bad_status_frame.py` | should-fix as a bench question: the counter first, so that the head's first test can say whether the rest is needed |
+| F24 | When the controller has latched PERMIT in the pause and the permit reads set again before the program has asked for a press, say so in the log and on the screen: "the permit came back with no RESET press asked for; if nobody pressed PERMIT RESET, its button or wire is stuck on". Today the log says "the board's RESET is needed again" and no prompt follows. It is the only place where the machine can notice a station button stuck closed. Mine, from round 4's result (added 13:53 UTC) | `ftctl/scanctl.py`, `_make_ready()` on PR 556 | section 1, the result of round 4's item 6; `checks/reset_prompt.py`, case 5 | later |
 | F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
 
 ## 4. Bring-up: PR 649
@@ -142,6 +188,7 @@ is not a round 2 matter.
 | B-5 | "Unplug J3 before running this on an installed board" | `bring-up/README.md` | [item 5](5-software.md) | later |
 | B-6 | A train of gates like a build's: a minute of 40 ms on and 0.6 ms off with JP2 open, then 250 ms on and 1.3 ms off with JP2 fitted: no trip; then step 8's long gate must still trip in its band | `bring-up/CHECKLIST.md`, `pico/main.py` | B4 | should-fix; tell the gate review if it fails |
 | B-7 | Name where the bench gate's tools come from, before the boards land: the list asks for a 2-channel scope, a 24 V supply with a current limit and a second Pico. PR 345's survey of Dec 9 says the lab then owned no scope and no bench supply, the budget defers the PicoScope and borrows "a department scope" for one other test, and no purchase list I read has a loose Pico. Whether they are in hand now I could not tell from the repository (added 12:10 UTC) | `bring-up/CHECKLIST.md` ("You need"); `desktop-lpbf/fabrication-gaps.md` on PR 345's branch; `budget-35k/decisions.csv` row MON8 | [item 6](6-people.md) section 3 | should-fix; the bench gate has no float |
+| B-8 | For the station's button, once W2 is wired: a press sets the latch once with P1 and P2 true; held through a drop of IN1, it does not set it again; held through an interruption of the field 24 V, it does. The last is the limit that round 4 found, to be written down, not passed (added 13:53 UTC) | `bring-up/CHECKLIST.md` | section 1, the result of round 4's item 6 | later |
 
 ## 5. The safety circuit and its documents: PR 500, and `day0/` on PR 294
 
@@ -165,7 +212,7 @@ The circuit itself needs nothing from this review: it does not use the board, an
 | P3 | The head's ±15 V supply: a low-ripple one, or filters and a measurement | `budget-35k/bought.csv` row L6 | S9 | should-fix |
 | P4 | PR 510 puts `ftctl` on the Pi 5: carry that into the wiring plan and the defaults, and draw the Pi's USB tree (six serial devices, four ports) | PR 510's `control/recovery.md`, PR 506's `wiring/`, `ftctl/config.py` | S10 | should-fix |
 | P5 | An optocoupler, a resistor, a diode for G-04 and the PERMIT RESET button for the station (PR 505's finding 22 asks for the button "inside the cap or as a named cut") | `shop/out/jan4.csv` | S4, W4 | with W2 and W4 |
-| P6 | If round 4 keeps the fifth input: the 6-pin plug for J4 in place of the Jan 4 change list's 5-pin one (quantity 2). The same list already has the board's other plugs, the lead to the laser, the M12 mates and the USB to RS-232 set, from the Dec 19 shop review (added 12:09 UTC) | `shop/jan4-changes/power.csv` | section 1, point i | with the round 4 decision |
+| P6 | If round 4 keeps the fifth input: the 6-pin plug for J4 in place of the Jan 4 change list's 5-pin one (quantity 2). The same list already has the board's other plugs, the lead to the laser, the M12 mates and the USB to RS-232 set, from the Dec 19 shop review (added 12:09 UTC) | `shop/jan4-changes/power.csv` | section 1, point i | not needed: round 4 did not keep the input (13:37 UTC) |
 
 ## 7. Arrival checks and procedures: PR 294's arrival sheets and PR 505's drafts
 

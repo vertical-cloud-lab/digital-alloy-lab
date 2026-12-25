@@ -12,6 +12,11 @@ happens only when the supervisor asks for it with its "scan_reset" prompt, and o
 - case 3: the operator presses when asked, and the host beat is lost for a moment just as layer 0's list ends
   (after its last frame, before the supervisor has read the controller's report).
 - case 4: the same loss a moment later, once the supervisor has logged layer 0 as ended.
+- case 5: pressed when asked; in the pause after layer 0 the field 24 V dips, so IN1 and IN2 fall and the latch
+  clears, and the latch then sets again with no press. That is what round 4's item 6 found for a 24 V RESET
+  input whose button is held or stuck closed (`round4/circuit-checks/cc_reset_item6.py`); the latch's behavior
+  is taken from there, and this case asks only what the supervisor then does.
+- case 6: the same dip 20 status reads into layer 1's list.
 
 Each case records the order of the prompts and of the laser's emission command, which is what a procedure has to
 match. On PR 556 before its fix for finding S4 (`efac29e0`) there is no such prompt, and case 1 ends at ARM.
@@ -37,7 +42,8 @@ from ftctl.supervisor import Supervisor  # noqa: E402
 prog = synthetic(80)
 
 
-def run_case(press: bool, builds: int = 1, drop_after_layer0: bool = False, drop_in_pause: bool = False):
+def run_case(press: bool, builds: int = 1, drop_after_layer0: bool = False, drop_in_pause: bool = False,
+             self_set: str = ""):
     cfg = Config()
     clock = SimClock()
     m = make_sim_machine(cfg, clock, prog.timing(), seed=1)
@@ -90,7 +96,12 @@ def run_case(press: bool, builds: int = 1, drop_after_layer0: bool = False, drop
             return emission(on)
         m.laser.emission = emis
         busy, start = m.scan.busy, m.scan.start
-        seen = dict(starts=0, dropped=False)
+        seen = dict(starts=0, dropped=False, reads=0)
+
+        def dip(where, order=order):
+            dev.set_inputs(valve_open=False, o2_ok=False, permit=False)   # the field 24 V dips: the latch clears
+            dev.set_inputs(valve_open=True, o2_ok=True, permit=True)      # it returns, and the latch sets: no press
+            order.append(f"field 24 V dips and returns {where}; the latch clears and sets again with no press")
 
         def start2(start=start, seen=seen):
             seen["starts"] += 1
@@ -98,6 +109,11 @@ def run_case(press: bool, builds: int = 1, drop_after_layer0: bool = False, drop
 
         def busy2(busy=busy, seen=seen, order=order):
             r = busy()
+            if self_set == "list" and r and seen["starts"] == 2 and not seen["dropped"]:
+                seen["reads"] += 1
+                if seen["reads"] == 20:
+                    seen["dropped"] = True
+                    dip("during layer 1's list")
             if drop_after_layer0 and not r and seen["starts"] == 1 and not seen["dropped"]:
                 seen["dropped"] = True
                 dev.set_inputs(host_ok=False, permit=False)    # the beat stops: P2 false, the latch clears
@@ -109,6 +125,9 @@ def run_case(press: bool, builds: int = 1, drop_after_layer0: bool = False, drop
 
         def event2(kind, name, text="", *a, event=event, seen=seen, order=order, **kw):
             r = event(kind, name, text, *a, **kw)
+            if self_set == "pause" and kind == "list" and name == "END" and not seen["dropped"]:
+                seen["dropped"] = True
+                dip("in the pause after layer 0")
             if drop_in_pause and kind == "list" and name == "END" and not seen["dropped"]:
                 seen["dropped"] = True                         # layer 0 is logged as ended: the pause before layer 1
                 dev.set_inputs(host_ok=False, permit=False)
@@ -136,6 +155,9 @@ out = {
     "case 2: the operator never presses": run_case(False),
     "case 3: pressed when asked; the host beat is lost for a moment as layer 0's list ends": run_case(True, drop_after_layer0=True),
     "case 4: pressed when asked; the same loss in the pause after layer 0": run_case(True, drop_in_pause=True),
+    "case 5: pressed when asked; in the pause after layer 0 the latch clears and sets again with no press":
+        run_case(True, self_set="pause"),
+    "case 6: pressed when asked; the same during layer 1's list": run_case(True, self_set="list"),
 }
 text = json.dumps(out, indent=1, default=str)
 print(text)

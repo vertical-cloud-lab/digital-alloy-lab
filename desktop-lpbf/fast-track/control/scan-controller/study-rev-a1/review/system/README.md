@@ -41,17 +41,20 @@ board.**
   I re-ran each fix with the script that had found the problem ([the section on those fixes](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)).
   What is left is hardware, wiring, purchases and documents: the table below, and [item 7](7-changes.md) by file
   and thread.
-- **For the reorder.** Nothing here has to go on the board. One option makes the machine simpler, and it is now
-  round 4's item 6: RESET as a fifth isolated 24 V input. [Item 7](7-changes.md), section 1, has what the rest
-  of the machine needs from that input. Round 4's unfitted footprint at J3 would also take the divider that S6
-  may call for.
+- **For the reorder.** Nothing here has to go on the board. The one option I offered, RESET as a fifth isolated
+  24 V input, was built and checked by round 4 as its item 6 and **not kept** (13:37 UTC): with the station's
+  button stuck closed, a dip of the field 24 V sets the permit latch with nobody pressing. That finding is
+  round 4's, and it corrects a line of my guidance. It applies to the off-board route as well, so the wiring
+  row W2 now says how to wire the button with that in mind ([item 7](7-changes.md), section 1; updated
+  13:53 UTC). Every round keeps the same 5-pin J4, so spares stay alike. Round 4's unfitted footprint at J3
+  would take the divider that S6 may call for, if the laser's input turns out to be a high-impedance one.
 
 | | Finding | Rating | Where the fix belongs | State at 13:16 UTC, Dec 25 |
 |---|---|---|---|---|
 | S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`, and `6a848ab6` for a beat that is not the program's) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
 | S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix) |
 | S3 | Nothing confirms the laser is in modulation mode before emission | must-fix | PR 556 supervisor; first emission | the program's check is done (`25e8fee7`), re-run. **Open:** the two-minute test at first emission (A2) |
-| S4 | No station has the board's RESET, and the program never asks for the press | must-fix | PR 556 supervisor; PR 506; one board option | the prompt is done (`4c8bb18a`), tried here. **Open:** the station's button (W2), or round 4's item 6 |
+| S4 | No station has the board's RESET, and the program never asks for the press | must-fix | PR 556 supervisor; PR 506; one board option | the prompt is done (`4c8bb18a`), tried here. **Open:** the station's button (W2). Round 4 built the board option and did not keep it (13:37 UTC); W2 carries what it found |
 | S6 | The gate's 12 V level against a laser input nobody has measured | must-fix as an arrival rule | the laser's arrival sheet; a board option | **open** |
 | S7 | Stop times given to the Laser Safety Officer credit the gate | must-fix | PR 500's `safety-pl.md`; `day0/` | **open**; the larger half was PR 561's finding |
 | S5 | A fault left by the last run ends the next one | should-fix | PR 556 | done (`4c8bb18a`), re-run |
@@ -97,7 +100,7 @@ after PR 556's fixes.
 | `c_core.py` | the firmware's own C code, built for the host: no head, a head that dies mid-layer, no RESET press, a fault left behind, a cut layer | S2, S4, S5, S11 |
 | `laser_mode.py` | whether anything notices a laser that is not in modulation mode | S3 |
 | `second_build.py` | two builds in a row | S5 |
-| `reset_prompt.py` | the RESET press as the supervisor asks for it, with the board's latch modeled | S4 |
+| `reset_prompt.py` | the RESET press as the supervisor asks for it, with the board's latch modeled; cases 5 and 6: a latch that sets itself after a 24 V dip (round 4's finding) | S4, F24 |
 | `host_beat_chain.py` | PR 556's host beat from the machine's side: a busy loop, a hung loop, an unplugged or wrong Pico | S1 |
 | `layer_upload_size.py` | how much a layer's load sends to the controller between two polls | S1 |
 | `no_pct_sensor.py` | a build with no percent-O2 sensor fitted | S8 |
@@ -316,8 +319,9 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
     - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
       list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
       station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
-      leave the box on a wire: the button should reach it through an optocoupler inside the box (W2), or through
-      round 4's fifth input.
+      leave the box on a wire: the button should reach it through an optocoupler inside the box (W2). *Since
+      13:37 UTC round 4's fifth input is not kept, and W2 carries the limit that run found: a stuck contact and
+      a dip of the 24 V set the latch with no press ([item 7](7-changes.md), section 1; added 13:53 UTC).*
 
 ## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 
@@ -503,7 +507,7 @@ line in italics under its heading says where it stands now.
 
 ### S4. No station has the board's RESET button, and the program never asks for the press (must-fix; wiring and supervisor, with one board option)
 
-*State at 12:55 UTC: the prompt is on PR 556 (`4c8bb18a`) and tried here (`checks/reset_prompt.py`). The station's button is still open, and round 4's item 6 is building the board option.*
+*State at 13:53 UTC: the prompt is on PR 556 (`4c8bb18a`) and tried here (`checks/reset_prompt.py`). The station's button is still open. Round 4 built the board option as its item 6 and did not keep it (13:37 UTC): a 24 V button that is stuck closed sets the latch again after a dip of the 24 V. The same holds for the optocoupler on J9 below, and [item 7](7-changes.md), section 1, has what that changes.*
 
 - **Where:** the permit latch U56, its button SW2 and header J9 (`design/spec.md` section 3a); `connect()`,
   `startup()` and `arm()` in `ftctl/supervisor.py`; PR 506's wiring plan.
@@ -555,6 +559,10 @@ line in italics under its heading says where it stands now.
 - **What the latch does with a stuck button (verified in `design/spec.md` section 3a):** U56 is clocked by RESET's
   edge, so a welded contact or a held button gives one press and never another. It cannot re-arm the gate by
   itself.
+  **Corrected 13:53 UTC:** that holds for SW2 and for a plain contact on J9. It does not hold for a button that
+  reaches the node through an optocoupler fed from the field 24 V, on the board or off it: a dip of that 24 V
+  releases the node and presses it again, after the permits have come back. Round 4's run found this
+  (`round4/circuit-checks/README.md`, "Item 6"); I had carried the property over without checking it.
 - **Board option for round 4 (should-fix if the board is respun for other reasons; not a reason to respin):** put
   those two parts on the board as a fifth input like IN1 to IN3, and drop J9. The gate review also flagged J9's
   bare node for having no series resistor.
@@ -562,6 +570,11 @@ line in italics under its heading says where it stands now.
   item, kept only if the barriers need no change. What the machine needs from that input is in
   [item 7](7-changes.md), section 1: the new terminal as pin 6 beside `0V_F`, SW2 kept, J9 left empty, one
   capacitor so that noise on the station's wire cannot clock the latch, and the name PERMIT RESET.
+- **Round 4's result (added 13:53 UTC): built, checked, not kept.** The input passed every board check and moved
+  no barrier, and failed on the stuck-button case above. So the station's button goes the off-board way (W2),
+  wired so that a stuck contact shows, and the program should say when a permit comes back with no press
+  asked for (F24). In [`checks/reset_prompt.py`](checks/reset_prompt.py), case 5, a latch that sets itself in
+  the pause lets the build go on with nobody asked (simulated).
 
 ### S5. A fault left by the last run ends the next run at its first layer (should-fix; host driver and supervisor)
 

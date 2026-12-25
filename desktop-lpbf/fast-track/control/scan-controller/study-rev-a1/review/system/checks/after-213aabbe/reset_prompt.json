@@ -92,5 +92,45 @@
    "emission_switched_on": 1,
    "controller_fault_after": "none"
   }
+ ],
+ "case 5: pressed when asked; in the pause after layer 0 the latch clears and sets again with no press": [
+  {
+   "build": 1,
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "prompt scan_reset",
+    "laser EMON",
+    "field 24 V dips and returns in the pause after layer 0; the latch clears and sets again with no press"
+   ],
+   "simulated_s": 4955.0,
+   "reset_prompts": 1,
+   "emission_switched_on": 1,
+   "controller_fault_after": "none"
+  }
+ ],
+ "case 6: pressed when asked; the same during layer 1's list": [
+  {
+   "build": 1,
+   "result": "fault",
+   "fault": "O2_HIGH",
+   "message": "the scan controller stopped the list: fault PERMIT (the O2 analyzer's relay opened; the sample valve shut)",
+   "layers_done": 1,
+   "order": [
+    "prompt safety_reset",
+    "prompt laser_start",
+    "prompt scan_reset",
+    "laser EMON",
+    "field 24 V dips and returns during layer 1's list; the latch clears and sets again with no press"
+   ],
+   "simulated_s": 1052.9,
+   "reset_prompts": 1,
+   "emission_switched_on": 1,
+   "controller_fault_after": "PERMIT"
+  }
  ]
 }
