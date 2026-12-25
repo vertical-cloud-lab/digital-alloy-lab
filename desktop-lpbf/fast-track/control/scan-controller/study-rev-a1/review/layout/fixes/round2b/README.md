@@ -19,7 +19,8 @@ placement file fits as before. The title text is still "rev A1".
 
 Step 2 needs its own tool because the mover keeps a via `--gap` away from pads of its own net, but only the copper
 clearance (0.15 mm) from another net's pad; run at 0.32 mm it moved these vias to 0.18 mm from the other pad. That
-is worth a line in the skill (PR 650).
+is worth a line in the skill (PR 650). Before and after at the buck's dividers:
+[`../../img/round2b_r2_r5.png`](../../img/round2b_r2_r5.png).
 
 Not changed by this: C12's via (the part is not fitted); the vias whose ring is within 0.20 mm of another net's
 pad without being between a part's pads (31 here, 47 in round 2, 28 in rev A: the same distance as any track that
