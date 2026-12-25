@@ -13,8 +13,8 @@ through ``orc/step3.py run --nodes map``), with two changes:
 
 * the acquisition is maximized over the eight process inputs with the composition and
   atomization inputs fixed at one of the 16 design powders: 128 raw candidates (8 Sobol process
-  points for each powder), then L-BFGS-B from the best 4 with their powders held fixed
-  (the audited arm: 128 Sobol raw samples and 4 restarts over all 13 inputs);
+  points for each powder), then one L-BFGS-B run from the best 4, each with its powder held
+  fixed (the audited arm: 128 Sobol raw samples and 4 restarts over all 13 inputs);
 * an evaluation observes the six nodes downstream of the powder (melt-pool width and depth,
   layer quality, residual stress, part density, yield strength) with their usual noise. The
   powder's CALPHAD and powder measurements are not made again: the width and depth GPs take
@@ -48,6 +48,7 @@ RAW_PER_POWDER, RESTARTS, N_MC, MAXITER = 8, 4, 64, 100
 
 
 def run_seed(seed: int, kind: str, n_evals: int) -> dict:
+    from botorch.acquisition import AcquisitionFunction
     from botorch.optim import optimize_acqf
     from botorch.utils.sampling import draw_sobol_samples
 
@@ -72,6 +73,17 @@ def run_seed(seed: int, kind: str, n_evals: int) -> dict:
     grid = draw_sobol_samples(bounds=prob.bounds, n=1024, q=1, seed=4242).squeeze(-2)
     X, Y = X0.clone(), Y0.clone()  # complete evaluations and what was measured on each
     P = X0[:, :5]
+
+    class FixedPowder(AcquisitionFunction):
+        """The acquisition as a function of the eight process inputs, with start i on powder i."""
+
+        def __init__(self, acq, powders):
+            super().__init__(model=acq.model)
+            self.acq, self.powders = acq, powders
+
+        def forward(self, Xp):
+            assert Xp.shape[:-1] == (self.powders.shape[0], 1), Xp.shape
+            return self.acq(torch.cat([self.powders.unsqueeze(1), Xp], dim=-1))
 
     def record(b, cost, fit_s, acq_s, extra=None):
         Xr = torch.cat([grid, X])
@@ -98,14 +110,16 @@ def run_seed(seed: int, kind: str, n_evals: int) -> dict:
         with torch.no_grad():
             v = torch.cat([acq(cand[i:i + 64].unsqueeze(1)) for i in range(0, cand.shape[0], 64)])
         top = [int(i) for i in v.topk(RESTARTS).indices]
-        best_x, best_v, best_j = None, -float("inf"), -1
-        for j in sorted({i // U.shape[0] for i in top}):
-            ic = cand[[i for i in top if i // U.shape[0] == j]].unsqueeze(1)
-            x, val = optimize_acqf(acq, bounds=prob.bounds, q=1, num_restarts=ic.shape[0], raw_samples=None,
-                                   batch_initial_conditions=ic, options={"maxiter": MAXITER},
-                                   fixed_features={i: float(P[j, i]) for i in range(5)})
-            if float(val) > best_v:
-                best_x, best_v, best_j = x.detach()[0], float(val), j
+        pw = [i // U.shape[0] for i in top]
+        # one L-BFGS-B run over the four starts, as in the audited search; start i keeps powder pw[i]
+        xp, vals = optimize_acqf(FixedPowder(acq, P[pw]), bounds=prob.bounds[:, 5:], q=1, num_restarts=RESTARTS,
+                                 raw_samples=None, batch_initial_conditions=cand[top][:, 5:].unsqueeze(1),
+                                 options={"maxiter": MAXITER}, return_best_only=False)
+        i_best = int(vals.argmax())
+        best_j, best_v = pw[i_best], float(vals[i_best])
+        best_x = torch.cat([P[best_j], xp.detach()[i_best, 0]])
+        with torch.no_grad():  # the wrapped search must return the acquisition's own value at the full point
+            assert abs(float(acq(best_x.reshape(1, 1, -1))) - best_v) < 1e-6
         acq_s = time.perf_counter() - t0
         assert torch.equal(best_x[:5], P[best_j])
         y_new = prob.evaluate(best_x.unsqueeze(0))[0]

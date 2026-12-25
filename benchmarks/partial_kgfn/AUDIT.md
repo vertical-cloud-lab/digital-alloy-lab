@@ -950,7 +950,15 @@ python -m benchmarks.partial_kgfn.audit.<name>                         # every o
 | `reuse_counterfactual.py` (`_output.md`) | pKGFN at the spend of EIFN's evaluations at 750 each |
 | `rec_rule_check.py` (`.jsonl`, `_output.md`) | refits each run's final models and recommends by the expected objective |
 | `check_refine_chain.py` (`.jsonl`) | whether pKGFN's warm-started refinement helps it |
-| `map_prior_rerun.py`, `map_prior_analysis.py`, `map_rerun/`, `map_prior_output.md` | the MAP baseline with BoTorch 0.17.2's default prior, rerun on the runner |
+| `map_prior_rerun.py`, `map_prior_analysis.py`, `map_rerun_raw/`, `map_prior_output.md` | the MAP baseline with BoTorch 0.17.2's default prior, rerun on the runner: one file per seed as the audited code writes it, and the analysis that reads them |
+| `eifn_review_step1_priors.py` (`.jsonl`, `_summary.txt`) | one acquisition step from the shared 16 points under four priors, 24 seeds |
+| `kg_drift.py` (`.jsonl`, `_output.md`), `kg_replicates.py` (`.jsonl`, `_output.md`), `kg_sign_by_candidates.py` | the knowledge gradient split into gain and drift at rebuilt states; the same states with the 8 fantasies redrawn; signs of the logged values |
+| `search_miss.py` (`.jsonl`, `_output.md`), `eifn_review_search.py` | EIFN's acquisition search with the acquisition held fixed and the raw-sample seed changed |
+| `reuse_eifn_rerun.py`, `reuse_rerun_raw/`, `reuse_eifn_dimscaled_output.md` | a MAP EIFN arm that prints on the design powders at 750 an evaluation, against the same arm unrestricted |
+| `count_matched.py` (`_output.md`) | second session: the scatter around the keyholing limit against the number of melt-pool measurements, three ways |
+| `recheck_464.py` (`_output.md`), `s2_common.py` | second session: issue 464's comparisons recomputed again with new code |
+| `powder_value_de.py` (`_output.md`) | second session: the value of a fixed powder by a gradient-free global search |
+| `eifn_review_*.py`, `pkgfn_review_*.py` and their outputs | the two independent reviewers' checks of EIFN and pKGFN, rerun here |
 | `random_anchor.py`, `random_anchor_manu.py` (`_output.md`) | random search on the scores that need no model |
 | `manu_pkgfn_vs_eifn.py` (`_output.md`) | PR 381's pKGFN and EIFN runs on Manu side by side |
 | `edison/` | the Edison Analysis question, reply and artifacts |
