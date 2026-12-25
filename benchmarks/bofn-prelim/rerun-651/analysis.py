@@ -84,6 +84,58 @@ def speedup(Cm, Cb, n=2000, seed=0, level=None):
     return est, np.percentile(bs, 5), np.percentile(bs, 95), float(np.mean(bs >= 3))
 
 
+def aligned(kappa, a, b):
+    """Curves of two (search, kind) arms on their common seeds, in seed order."""
+    ra = {r["seed"]: r for r in load(a[0], kappa, kinds=[a[1]]).get(a[1], [])}
+    rb = {r["seed"]: r for r in load(b[0], kappa, kinds=[b[1]]).get(b[1], [])}
+    seeds = sorted(set(ra) & set(rb))
+    if not seeds:
+        return None, None, []
+    return curves([ra[s] for s in seeds], kappa), curves([rb[s] for s in seeds], kappa), seeds
+
+
+def speedup_paired(Cm, Cb, n=2000, seed=0, level=None):
+    """As `speedup`, but seeds are resampled jointly (same seed = same starting data and
+    screen), which is the right bootstrap when both arms ran the same seeds."""
+    rng = np.random.default_rng(seed)
+    assert len(Cm) == len(Cb)
+
+    def one(cm, cb):
+        tgt = np.nanmean(cb[:, -1]) if level is None else level
+        return first_cost(np.nanmean(cb, 0), tgt) / max(first_cost(np.nanmean(cm, 0), tgt), GRID[1])
+
+    est = one(Cm, Cb)
+    bs = []
+    for _ in range(n):
+        i = rng.integers(0, len(Cm), len(Cm))
+        bs.append(one(Cm[i], Cb[i]))
+    bs = np.array(bs)
+    return est, np.percentile(bs, 5), np.percentile(bs, 95), float(np.mean(bs >= 3))
+
+
+def headline_ratios(kappa, pairs):
+    """Speed-ups on matched seeds: README definition (baseline's own $100k mean level),
+    unpaired and paired 90% intervals, P(ratio >= 3), and the ratio at fixed levels."""
+    out = ["| Method vs baseline | seeds | level (baseline's $100k mean) | method reaches it at | baseline at | ratio | 90% CI, unpaired (README) | 90% CI, paired | P(ratio ≥ 3), paired | ratio at 55% / 60% / 65% of the optimum |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for a, b in pairs:
+        Cm, Cb, seeds = aligned(kappa, a, b)
+        if not seeds:
+            continue
+        m, bb, tgt = crossing(Cm, Cb)
+        e, lo, hi, _ = speedup(Cm, Cb)
+        e2, lo2, hi2, p3 = speedup_paired(Cm, Cb)
+        fixed = []
+        for lv in (0.55, 0.60, 0.65):
+            cm_, cb_ = first_cost(np.nanmean(Cm, 0), lv), first_cost(np.nanmean(Cb, 0), lv)
+            fixed.append("—" if not np.isfinite(cm_) else ("base never" if not np.isfinite(cb_) else f"{cb_ / max(cm_, GRID[1]):.1f}×"))
+        f = lambda v: "∞" if not np.isfinite(v) else f"{v:.2f}"
+        mm = f"${m / 1e3:.2f}k" if np.isfinite(m) else "never"
+        out.append(f"| {NAMES[a[1]]} ({a[0]}) vs {NAMES[b[1]]} ({b[0]}) | {len(seeds)} | {100 * tgt:.1f}% | {mm} | ${bb / 1e3:.2f}k | "
+                   f"{f(e)}× | {f(lo)}–{f(hi)}× | {f(lo2)}–{f(hi2)}× | {p3:.2f} | {' / '.join(fixed)} |")
+    return "\n".join(out)
+
+
 def crossing(Cm, Cb):
     """(spend method needs to reach the baseline's final mean, spend the baseline needs)."""
     tgt = np.nanmean(Cb[:, -1])
@@ -180,21 +232,23 @@ def acq_gain_table(kappa):
 
 
 def kg_inner_table(kappa):
-    """pKGFN new runs: KG with the continuous inner max over KG with the inner max on the
-    discrete warm-start set alone, at the same optimized candidate, per stage."""
-    out = ["| Planner | stage | decisions | KG = 0 on the discrete inner set | median continuous / discrete (where both > 0) |", "|---|---|---|---|---|"]
+    """pKGFN new runs: per step and stage, the best option's KG with the continuous inner max
+    against the same option's KG with the inner max restricted to the discrete warm-start
+    set (shared designs + the option's own design), which is what a discrete inner set gives."""
+    out = ["| Planner | stage | steps | discrete inner set gives < 1% of the continuous KG | median continuous / discrete, other steps |", "|---|---|---|---|---|"]
     for k in ("pkgfn", "pkgfn_free"):
         runs = load("new", kappa, kinds=[k]).get(k, [])
         by = {}
         for r in runs:
             for e in r["iters"]:
                 for fam, v in e.get("families", {}).items():
-                    by.setdefault(fam, []).append((v["kg"], v["kg_disc_inner"]))
+                    if v["kg"] > 0:
+                        by.setdefault(fam, []).append((v["kg"], max(v["kg_disc_inner"], 0.0)))
         for fam, v in sorted(by.items()):
             v = np.array(v)
-            both = (v[:, 0] > 0) & (v[:, 1] > 0)
-            med = np.median(v[both, 0] / v[both, 1]) if both.any() else float("nan")
-            out.append(f"| {NAMES[k]} | {fam} | {len(v)} | {np.mean(v[:, 1] <= 1e-12):.0%} | {med:.1f}× |")
+            tiny = v[:, 1] < 0.01 * v[:, 0]
+            med = np.median(v[~tiny, 0] / v[~tiny, 1]) if (~tiny).any() else float("nan")
+            out.append(f"| {NAMES[k]} | {fam} | {len(v)} | {np.mean(tiny):.0%} | {med:.2f}× |")
     return "\n".join(out)
 
 
@@ -213,9 +267,18 @@ def purchase_table(kappa):
     return "\n".join(out)
 
 
+HEAD_PAIRS = [(("old", "pkgfn"), ("old", "tiered")), (("new", "pkgfn"), ("new", "tiered")), (("new", "pkgfn"), ("old", "tiered")),
+              (("old", "eifn_reuse"), ("old", "tiered")), (("new", "eifn_reuse"), ("new", "tiered")),
+              (("old", "pkgfn"), ("old", "random")), (("new", "pkgfn"), ("new", "random")), (("new", "eifn_reuse"), ("new", "random")),
+              (("new", "eifn"), ("new", "random")), (("new", "ei"), ("new", "random")), (("new", "pkgfn_free"), ("new", "random")),
+              (("old", "random"), ("old", "tiered")), (("new", "random"), ("new", "tiered")),
+              (("new", "pkgfn"), ("new", "ei")), (("new", "pkgfn"), ("new", "eifn")), (("new", "pkgfn"), ("new", "tiered_nofloor")),
+              (("new", "pkgfn"), ("new", "ei_nofloor")), (("new", "pkgfn_free"), ("new", "tiered"))]
+
+
 def report(kappa):
     t, _ = table(kappa)
-    parts = [f"### kappa = {kappa:g} (optimum {A.optimum(kappa):.4f})", "", t, "", paired_table(kappa, [
+    parts = [f"### kappa = {kappa:g} (optimum {A.optimum(kappa):.4f})", "", t, "", headline_ratios(kappa, HEAD_PAIRS), "", paired_table(kappa, [
         (("new", "pkgfn"), ("new", "tiered")), (("new", "eifn_reuse"), ("new", "tiered")), (("new", "random"), ("new", "tiered")),
         (("new", "pkgfn"), ("new", "random")), (("new", "pkgfn"), ("new", "eifn")), (("new", "pkgfn"), ("old", "pkgfn")),
         (("new", "tiered"), ("old", "tiered")), (("new", "eifn_reuse"), ("old", "eifn_reuse")), (("new", "eifn"), ("old", "eifn")),
@@ -235,3 +298,43 @@ if __name__ == "__main__":
     for kap in [float(v) for v in sys.argv[1:]] or [1.0]:
         print(report(kap))
         print()
+
+
+def search_check_table(kappa=1.0, kind="pkgfn"):
+    """Old pKGFN states (check/search_<kind>_k1_*.json): old vs new search, same estimator."""
+    states = []
+    for p in sorted((HERE / "check").glob(f"search_{kind}_k{kappa:g}_*.json")):
+        states += json.loads(p.read_text())["states"]
+    if not states:
+        return ""
+    states.sort(key=lambda e: (e["seed"], e["it"]))
+    out = ["| Seed, step | Spent | Stored search picks | New search picks | Chosen KG per $1k, stored → new | Per stage, new best / stored best (C, A, L, T) | Brute-force grid / new | Nested inner / one-shot |",
+           "|---|---|---|---|---|---|---|---|"]
+    ratios, stage_r, grid_r, inner_r = [], [], [], []
+    for e in states:
+        c = e["chosen_kg_per_k"]
+        r = c["new"] / c["old"] if c["old"] else float("inf")
+        ratios.append(r)
+        sr = e["stage_ratio_new_over_old"]
+        stage_r += list(sr.values())
+        b = e.get("brute")
+        gb = ib = "—"
+        if b:
+            grid_r.append(b["kg_grid_max_same_estimator"] / b["kg_new"])
+            inner_r.append(b["kg_nested_inner_vs_pool_base"] / b["kg_new"])
+            gb, ib = f"{grid_r[-1]:.3f} ({b['grid_points']} points)", f"{inner_r[-1]:.3f}"
+        f = lambda v: f"{v:.2f}" if v < 100 else f"{v:.0f}"
+        out.append(f"| {e['seed']}, {e['it']} | ${e['spent'] / 1e3:.1f}k | {e['old_choice']} | {e['new_choice']} | "
+                   f"{c['old']:.4f} → {c['new']:.4f} ({r:.2f}×) | " + ", ".join(f(sr[g]) if g in sr else "—" for g in "CALT") + f" | {gb} | {ib} |")
+    ratios, stage_r = np.array(ratios), np.array(stage_r)
+    summ = (f"\n\n{len(states)} states. The new pick's KG per dollar is at least the stored pick's on {int((ratios >= 0.999).sum())} of "
+            f"{len(states)} (median {np.median(ratios):.2f}×, range {ratios.min():.2f}–{ratios.max():.1f}×). The two searches pick a different "
+            f"stage on {sum(e['old_choice'] != e['new_choice'] for e in states)} of {len(states)}. Per stage, the new search's best option beats "
+            f"the stored search's best on {int((stage_r > 1.001).sum())} of {len(stage_r)} comparisons and falls behind on "
+            f"{int((stage_r < 0.999).sum())} (lowest {stage_r.min():.2f}×).")
+    if grid_r:
+        g, i = np.array(grid_r), np.array(inner_r)
+        summ += (f" Brute force on {len(g)} states: the grid beats the new pick on {int((g > 1.001).sum())} (by up to "
+                 f"{100 * (g.max() - 1):.0f}%); the nested inner search agrees with the one-shot inner solution within 1% on "
+                 f"{int((np.abs(i - 1) < 0.01).sum())} and finds more on {int((i > 1.01).sum())} (up to {100 * (i.max() - 1):.0f}% more).")
+    return "\n".join(out) + summ
