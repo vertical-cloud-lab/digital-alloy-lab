@@ -1,0 +1,844 @@
+{
+ "first": {
+  "board": "study-rev-a1/round4/scan-controller.kicad_pcb (commit 805271fa)",
+  "nets_with_a_domain": 130,
+  "pairs": [
+   {
+    "pair": "FIELD | HEAD",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 45.25,
+    "nearest_pad_to_pad_mm": null,
+    "nearest_pads": null,
+    "nearest_pad_to_other_domain_copper_mm": 46.225,
+    "that_pad": "C19.1"
+   },
+   {
+    "pair": "FIELD | LASER",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+    "nearest_pad_to_pad_mm": 6.308,
+    "nearest_pads": [
+     "D41.1",
+     "PS2.4"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 4.755,
+    "that_pad": "D41.1"
+   },
+   {
+    "pair": "FIELD | LOGIC",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+    "nearest_pad_to_pad_mm": 4.3,
+    "nearest_pads": [
+     "U41.1",
+     "U41.4"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 3.9,
+    "that_pad": "U41.1"
+   },
+   {
+    "pair": "HEAD | LASER",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+    "nearest_pad_to_pad_mm": 5.125,
+    "nearest_pads": [
+     "C19.2",
+     "U21.5"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 4.15,
+    "that_pad": "U21.5"
+   },
+   {
+    "pair": "HEAD | LOGIC",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 2.827,
+    "nearest_pad_to_pad_mm": 0.94,
+    "nearest_pads": [
+     "PS1.3",
+     "PS1.2"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 1.54,
+    "that_pad": "PS1.3"
+   },
+   {
+    "pair": "LASER | LOGIC",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 2.827,
+    "nearest_pad_to_pad_mm": 0.94,
+    "nearest_pads": [
+     "PS2.3",
+     "PS2.2"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 1.54,
+    "that_pad": "PS2.3"
+   }
+  ],
+  "every_close_spot_under_3.49_mm_without_pads": [
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on F.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on B.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on In1.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on F.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on B.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on In1.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on In2.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on B.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.18,
+     51.75
+    ],
+    "other_at": [
+     52.18,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on B.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.66,
+     51.75
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on In1.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.18,
+     51.75
+    ],
+    "other_at": [
+     52.18,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on In1.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.66,
+     51.75
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.18,
+     51.75
+    ],
+    "other_at": [
+     52.18,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.369,
+    "one": "GND_H pour on F.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.4,
+     51.75
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.385,
+    "one": "GND_H pour on F.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.6,
+     51.75
+    ],
+    "other_at": [
+     52.22,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.393,
+    "one": "H_STATUS track on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.66,
+     51.78
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.393,
+    "one": "H_STATUS track on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     50.04,
+     51.78
+    ],
+    "other_at": [
+     50.04,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.421,
+    "one": "GND_H pour on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     46.99,
+     51.75
+    ],
+    "other_at": [
+     47.62,
+     48.39
+    ]
+   }
+  ],
+  "tracks_vias_pours_inside_a_barrier_band": [
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.678,
+    "of_it_outside_any_pad_mm2": 0.339,
+    "reaches_into_band_mm": 0.141,
+    "box": [
+     47.47,
+     48.25,
+     52.37,
+     48.39
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.04,
+    "of_it_outside_any_pad_mm2": 0.038,
+    "reaches_into_band_mm": 0.141,
+    "box": [
+     47.43,
+     48.25,
+     47.85,
+     48.39
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.04,
+    "of_it_outside_any_pad_mm2": 0.017,
+    "reaches_into_band_mm": 0.141,
+    "box": [
+     51.99,
+     48.25,
+     52.4,
+     48.39
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on F.Cu",
+    "area_in_band_mm2": 0.254,
+    "of_it_outside_any_pad_mm2": 0.0,
+    "reaches_into_band_mm": 0.68,
+    "box": [
+     110.5,
+     48.25,
+     110.9,
+     48.93
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on F.Cu",
+    "area_in_band_mm2": 0.334,
+    "of_it_outside_any_pad_mm2": 0.0,
+    "reaches_into_band_mm": 0.68,
+    "box": [
+     62.8,
+     48.25,
+     63.76,
+     48.93
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.334,
+    "of_it_outside_any_pad_mm2": 0.0,
+    "reaches_into_band_mm": 0.68,
+    "box": [
+     62.24,
+     48.25,
+     63.2,
+     48.93
+    ]
+   }
+  ]
+ },
+ "r4": {
+  "board": "study-rev-a1/round4/scan-controller.kicad_pcb (commit 3e457239)",
+  "nets_with_a_domain": 130,
+  "pairs": [
+   {
+    "pair": "FIELD | HEAD",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 45.25,
+    "nearest_pad_to_pad_mm": null,
+    "nearest_pads": null,
+    "nearest_pad_to_other_domain_copper_mm": 46.225,
+    "that_pad": "C19.1"
+   },
+   {
+    "pair": "FIELD | LASER",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+    "nearest_pad_to_pad_mm": 6.308,
+    "nearest_pads": [
+     "D41.1",
+     "PS2.4"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 4.755,
+    "that_pad": "D41.1"
+   },
+   {
+    "pair": "FIELD | LOGIC",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+    "nearest_pad_to_pad_mm": 4.3,
+    "nearest_pads": [
+     "U41.1",
+     "U41.4"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 3.9,
+    "that_pad": "U41.1"
+   },
+   {
+    "pair": "HEAD | LASER",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 3.5,
+    "nearest_pad_to_pad_mm": 5.125,
+    "nearest_pads": [
+     "C19.2",
+     "U21.5"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 4.15,
+    "that_pad": "U21.5"
+   },
+   {
+    "pair": "HEAD | LOGIC",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 2.827,
+    "nearest_pad_to_pad_mm": 0.94,
+    "nearest_pads": [
+     "PS1.3",
+     "PS1.2"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 1.54,
+    "that_pad": "PS1.3"
+   },
+   {
+    "pair": "LASER | LOGIC",
+    "tracks_vias_pours_overlap_seen_from_above_mm2": 0.0,
+    "tracks_vias_pours_gap_seen_from_above_mm": 2.827,
+    "nearest_pad_to_pad_mm": 0.94,
+    "nearest_pads": [
+     "PS2.3",
+     "PS2.2"
+    ],
+    "nearest_pad_to_other_domain_copper_mm": 1.54,
+    "that_pad": "PS2.3"
+   }
+  ],
+  "every_close_spot_under_3.49_mm_without_pads": [
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on F.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on B.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on In1.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_H pour on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     63.2,
+     51.75
+    ],
+    "other_at": [
+     63.0,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on F.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on B.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on In1.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "LASER | LOGIC",
+    "gap_mm": 2.827,
+    "one": "GND_L pour on In2.Cu",
+    "other": "+5V track on F.Cu",
+    "at": [
+     110.9,
+     51.75
+    ],
+    "other_at": [
+     110.7,
+     48.93
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on B.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.18,
+     51.75
+    ],
+    "other_at": [
+     52.18,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on B.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.66,
+     51.75
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on In1.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.18,
+     51.75
+    ],
+    "other_at": [
+     52.18,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on In1.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.66,
+     51.75
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.359,
+    "one": "GND_H pour on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.18,
+     51.75
+    ],
+    "other_at": [
+     52.18,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.369,
+    "one": "GND_H pour on F.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.4,
+     51.75
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.385,
+    "one": "GND_H pour on F.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     52.6,
+     51.75
+    ],
+    "other_at": [
+     52.22,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.393,
+    "one": "H_STATUS track on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     47.66,
+     51.78
+    ],
+    "other_at": [
+     47.66,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.393,
+    "one": "H_STATUS track on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     50.04,
+     51.78
+    ],
+    "other_at": [
+     50.04,
+     48.39
+    ]
+   },
+   {
+    "domains": "HEAD | LOGIC",
+    "gap_mm": 3.421,
+    "one": "GND_H pour on In2.Cu",
+    "other": "+5V track on In2.Cu",
+    "at": [
+     46.99,
+     51.75
+    ],
+    "other_at": [
+     47.62,
+     48.39
+    ]
+   }
+  ],
+  "tracks_vias_pours_inside_a_barrier_band": [
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.678,
+    "of_it_outside_any_pad_mm2": 0.339,
+    "reaches_into_band_mm": 0.141,
+    "box": [
+     47.47,
+     48.25,
+     52.37,
+     48.39
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.04,
+    "of_it_outside_any_pad_mm2": 0.038,
+    "reaches_into_band_mm": 0.141,
+    "box": [
+     47.43,
+     48.25,
+     47.85,
+     48.39
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.04,
+    "of_it_outside_any_pad_mm2": 0.017,
+    "reaches_into_band_mm": 0.141,
+    "box": [
+     51.99,
+     48.25,
+     52.4,
+     48.39
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on F.Cu",
+    "area_in_band_mm2": 0.254,
+    "of_it_outside_any_pad_mm2": 0.0,
+    "reaches_into_band_mm": 0.68,
+    "box": [
+     110.5,
+     48.25,
+     110.9,
+     48.93
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on F.Cu",
+    "area_in_band_mm2": 0.334,
+    "of_it_outside_any_pad_mm2": 0.0,
+    "reaches_into_band_mm": 0.68,
+    "box": [
+     62.8,
+     48.25,
+     63.76,
+     48.93
+    ]
+   },
+   {
+    "band": "LOGIC | HEAD, LASER, FIELD (y = 50.0)",
+    "net": "+5V",
+    "domain": "LOGIC",
+    "what": "track on In2.Cu",
+    "area_in_band_mm2": 0.334,
+    "of_it_outside_any_pad_mm2": 0.0,
+    "reaches_into_band_mm": 0.68,
+    "box": [
+     62.24,
+     48.25,
+     63.2,
+     48.93
+    ]
+   }
+  ]
+ }
+}

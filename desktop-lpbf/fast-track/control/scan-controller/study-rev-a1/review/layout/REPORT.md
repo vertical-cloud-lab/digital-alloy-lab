@@ -66,23 +66,24 @@ finding is a reason to hold round 2.
 11:22 UTC: round 4 is being built on issue 551 from the placement review's candidate (round 2b with the capacitors
 at L1). The candidate exists since 11:05 UTC, passes this review's board checks as round 2b does, and since
 11:28 UTC has order files that pass the repo's order gate. **Round 4's own board was pushed at 11:48 UTC** with
-the part changes made and the silkscreen still to do. I ran this review's check chain on it at 11:52 UTC: KiCad
+the part changes made, and again with its silkscreen at 12:03 UTC. I ran this review's check chain on both, at
+11:52 and 12:04 UTC, with the same result: KiCad
 DRC with parity against its own schematic 0 errors, the netlist rebuilt from its Gerbers 0 shorts and 0 opens,
 JLC's limits clean, the repo's signal models as the candidate's, and finding 11 (the mounting pads) fixed
-(section 11). It has no order files yet. A dry run of its own export in a scratch copy at 11:59 UTC shows what
-they need: its gate refuses until the footprint fit is run on its board and the override for the two bare test
+(section 11). The silkscreen answers finding 7. It has no order files yet. A dry run of its own export in a
+scratch copy (11:59 and 12:05 UTC) shows what they need: its gate refuses until the footprint fit is run on its board and the override for the two bare test
 pads is added, and then passes, with the four parts whose numbers changed left "unverified" for want of body
 records. Patch 04 in `fixes/` has the override and the records; with it the gate checks all 190 rows and passes.
-It needs the same checks again once the silkscreen is in: `scripts/check_board.sh` runs them on any board.
+What is left for it is JLCDFM and a person's look at the silkscreen.
 
-The boards that exist, side by side (12:05 UTC):
+The boards that exist, side by side (12:08 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
-| Round 4 ([`../../round4/`](../../round4/), pushed at 11:48 UTC from the candidate; silkscreen still to do) | None yet | The same, and finding 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13; 7 until the silkscreen is done | The silkscreen; for its order files, the footprint fit on its board and patch 04 (the override for the two bare test pads, body records for the three new part numbers; section 11); `scripts/check_board.sh` again; JLCDFM |
+| Round 4 ([`../../round4/`](../../round4/), from the candidate; board at 11:48 UTC, silkscreen at 12:03 UTC) | None yet | The same, and findings 7 (silkscreen) and 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13 | For its order files, the footprint fit on its board and patch 04 (the override for the two bare test pads, body records for the three new part numbers; section 11); JLCDFM |
 
 Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
@@ -114,7 +115,7 @@ candidates and the stock of all 84 BOM lines.
 | 4 | 11 small parts: R2, R5, R11, R13, R16, R52, R63 (0603) and C10, C12, C18, C41 (0805). Close-up: [`img/r2_fb_via.png`](img/r2_fb_via.png) | The mover put a via in the gap between the part's own two pads, 0.15 to 0.20 mm from the other pad and partly under the body. Rev A had none there (its vias were in the pads). The copper spacing rule is met and the via is under mask, so only a mask flaw or a solder ball could join the two. The one that matters is **R2**: its ground via is 0.16 mm from the feedback pad, and feedback shorted to ground sends the 5 V rail toward the input voltage | Verified from the board files (`scripts/vias_between_pads.py`, `out/vias_between_pads.json`: 0 in rev A, 25 in round 2, 11 of them closer than 0.3 mm to the other pad). Cause verified by reading the mover and by a run: its `--gap` holds for pads of the via's own net, and from another net's pad it keeps only the copper clearance (0.15 mm); told to use 0.32 mm on these vias alone, it put eight of them 0.18 mm from the other pad and left R2's and R5's. The consequence at R2 is from the LM5164's control law, not simulated | [`fixes/move_between_pad_vias.py`](fixes/move_between_pad_vias.py) moves the 10 on fitted parts to 0.30 mm or more from the other net's pad; R2's ground via ends 1.08 mm from the feedback pad. Done and checked in [`fixes/round2b/`](fixes/round2b/); before and after: [`img/round2b_r2_r5.png`](img/round2b_r2_r5.png). If only one is moved, move R2's. The mover (PR 650) should get the same rule. **If round 2 is ordered unchanged, a meter settles this on each built board before first power:** across R2 it should read 7.6 to 10 kΩ (its 10 kΩ, with R1's 31.6 kΩ and the unpowered 5 V rail beside it; no other part gives a path at DC), and a few ohms means the via has bridged; R5, R11, R13, R16, R52, R63, C10, C18 and C41 should likewise not read as a short |
 | 5 | Final gate AND, U57. Close-up: [`img/u57.png`](img/u57.png) | The reroute changes which copper sits next to which around the most important gate. New: a +3V3 via under the body, 0.17 mm from the PERMIT pad (pin 6); the GATE_DRV and DWELL_WIN vias side by side, rings 0.20 mm apart; a GATE_FINAL via 0.18 mm from a ground via. All under mask and within the rules. +3V3 to PERMIT is the same pair as pins 5 and 6, so it adds no new fault. GATE_DRV to DWELL_WIN is a new neighbor pair (they are not adjacent pins): bridged, the two gate outputs would fight and the dwell limit could be lost | Verified from the board files (`out/via_other_net.json`: vias within 0.20 mm of another net's pad 28 → 47; other-net via pairs within 0.30 mm 4 → 12). The cause is the mover's rule in finding 4. The effect of a bridge is reasoning, not simulation | For the gate review's fault list. In a re-layout, set the two vias 0.5 mm or more apart. Round 3 redoes this corner anyway |
 | 6 | Buck input: C3 (2.2 µF ceramic) to U1 pin 2. Close-up of both boards: [`img/buck.png`](img/buck.png) | The switching current's capacitor reaches the VIN pin through two vias and an inner-layer track: 5.4 mm in rev A, 7.6 mm in round 2, because the +24V via moved from C3's pad to between its pads. The electrolytic C1 is 3.2 mm away on the top layer, but it is the wrong part for fast edges. Expect a little more ringing on the switch node; at 24 V in and under 1 A this is far inside the part's ratings | Path verified (`scripts/rail_path.py`). Ringing suspected, not modeled | None for round 2. On a re-spin, put C3 at U1's pins 1 and 2 on the top layer |
-| 7 | Silkscreen | Round 2's silkscreen is rev A's with "rev A1" in the title. None of the rev A1 silkscreen changes now listed in `design/spec.md` are in it (the list was added on the PR's base branch on Dec 25, commit `cfead614`; this branch's copy of the spec is older): no test point carries its signal name (only "TPnn"), J3 and J4 have no pin numbers, the boxes of 48 reference texts overlap another's (28 of them with strokes that touch, 14 pairs), 91 lie more than a fifth inside another part's courtyard, and all 226 are 0.8 mm high with 0.12 mm lines (JLC's page asks 1.0 mm and 0.15 mm) | Verified by script on the board file (`scripts/test_repair.py`); sizes and collisions confirmed by KiCad's own tests and from the silkscreen Gerber (section 8) | Bundle the spec's list into the re-order if the layout is opened. Check legibility on the rev A boards when they arrive: they carry the same text |
+| 7 | Silkscreen | Round 2's silkscreen is rev A's with "rev A1" in the title. None of the rev A1 silkscreen changes now listed in `design/spec.md` are in it (the list was added on the PR's base branch on Dec 25, commit `cfead614`; this branch's copy of the spec is older): no test point carries its signal name (only "TPnn"), J3 and J4 have no pin numbers, the boxes of 48 reference texts overlap another's (28 of them with strokes that touch, 14 pairs), 91 lie more than a fifth inside another part's courtyard, and all 226 are 0.8 mm high with 0.12 mm lines (JLC's page asks 1.0 mm and 0.15 mm) | Verified by script on the board file (`scripts/test_repair.py`); sizes and collisions confirmed by KiCad's own tests and from the silkscreen Gerber (section 8) | Bundle the spec's list into the re-order if the layout is opened. Check legibility on the rev A boards when they arrive: they carry the same text. Round 4's board has it since 12:03 UTC (section 11) |
 | 8 | `kicad/assembly_checks.py`, the order gate | It fails round 2 on `paste`: A1's TP2 and TP3 have no paste. That is intended and right (the Pico 2 data sheet lets unused test points stay unconnected), but `export.py` will refuse to write order files | Verified by running the gate on Linux, where its DRC step also runs (and passes) | Patch 02 adds the override with the count pinned at 2. With patches 01 and 02 on a scratch copy, `export.py check` passes for round 2 ([`out/order_gate_round2_patched/`](out/order_gate_round2_patched/ORDER-CHECKS.md)) |
 | 9 | A1, Raspberry Pi Pico 2 (C41407547); L1 (C83451) | The Pico 2 was down to 34 at JLC at 07:57 and 09:13 UTC (395 on Dec 17) and **was restocked to 994 by 10:15 UTC** (LCSC 960), so it is no longer short. It needs JLC's Standard assembly, not Economic. L1's part fell 39 % in two days and went from 987 to 970 between 07:57 and 09:13; it was still 970 at 10:17 | Verified live: every BOM line read at about 07:30 and again at 10:15 UTC ([`stock/stock_reread.csv`](stock/stock_reread.csv)); these two parts read four and five times | None today. If L1's line shows short at order time, C354635 (CENKER CKCS6045-33uH/M, 29,406 in stock) has the same ratings and the same JLC footprint; the other alternatives are in the stock report |
 | 10 | D5, D9 (red), D6 (yellow) | JLC's library numbers these LEDs anode-first, so its pin-1 dot is at the opposite end from the other nine LEDs. The placement file is right: the cathode lands on the ground pad | Verified twice from JLC's library records | None. If JLC offers to turn them, decline |
@@ -397,9 +398,29 @@ clearances as well. What this review can say about these, all verified as stated
   | Mounting pads (finding 11) | **Fixed.** 1.0 mm to the pour on the outer layers and 0.5 mm on the inner ones at all four holes (0.30 mm before). Nothing of another net lies under a 7 mm washer at any hole; XY_SYNC did at MH4 |
   | Differences from the candidate | C79 added (not fitted) with four GATE_OUT track pieces, one GND_L piece and one GND_L via; XY_SYNC rerouted at MH4 (69 mm taken out and put back); the pours re-cut around the mounting pads; the values of Q2, R8, R9, U20 and U21; a part number field on 123 footprints. No pad moved |
 
-  Not run on it: the thermal model, JLCDFM. Still in it from this review's list: findings 5, 6, 12 and 13, and 7
-  until the silkscreen is done.
-- **Round 4's order files: a dry run of its own export, 11:59 UTC**
+  Not run on it: the thermal model, JLCDFM. Still in it from this review's list: findings 5, 6, 12 and 13.
+
+  **The silkscreen followed at 12:03 UTC (commit `3e457239`), and the chain was run again at 12:04 UTC**
+  ([`out/round4_3e457239/SUMMARY.txt`](out/round4_3e457239/SUMMARY.txt)). Every row of the table above comes out
+  the same: DRC with parity 0 errors, the Gerber netlist 164 nets and 685 pins with no short and no open, the same
+  vias but one (C79 moved beside J3's pin 1, and its ground via with it), JLC's limits clean, pours current,
+  courtyards, paste, isolation, joins and return paths as before, and the signal models again equal to the
+  candidate's. What changed is finding 7, measured with the scripts of section 6:
+
+  | Silkscreen | Round 2 | Round 4 at `3e457239` |
+  |---|---|---|
+  | Reference texts with 15 to 50 % of their box within 0.15 mm of a pad opening | 57 | 0 |
+  | Reference text boxes that overlap another's; of those, with strokes that touch (KiCad's own test) | 48; 28 | 27; 0 |
+  | Reference texts more than a fifth inside another part's courtyard | 91 | 5 |
+  | Texts under JLC's 1.0 mm height | all 226 | 29: 25 at 0.8 mm and J3's four pin digits at 0.7 mm |
+  | Other texts | 22 | 70: the net name of each of the 24 test points, pin numbers at J3, pin names at J1, J3, J4 and J9, "5 V max" at IN4, RESET |
+  | Silkscreen items within 0.15 mm of a pad opening or hole (the gate's count) | 127 | 39 |
+
+  Close-ups: [the gate's test points](out/round4_3e457239/silk_gate_test_points.png) and
+  [J3](out/round4_3e457239/silk_j3.png). Each test point there has its name beside its number. So finding 7 is
+  answered in round 4, with the 29 small texts as the remainder.
+- **Round 4's order files: a dry run of its own export, 11:59 UTC, and again on the board with the silkscreen at
+  12:05 UTC (the same result, the same BOM and placement file)**
   ([`out/round4_805271fa/order_dry_run/`](out/round4_805271fa/order_dry_run/README.md); a scratch copy, nothing in
   `round4/` changed). As pushed, its gate refuses: `cpl_landing` 46, because there is no footprint fit for this
   board yet, and `paste` 2, because its `order-overrides.json` is rev A's and has no entry for the Pico's two bare

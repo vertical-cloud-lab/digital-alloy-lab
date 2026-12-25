@@ -1,0 +1,59 @@
+Round 4's board with its silkscreen, as pushed at 12:03 UTC on 2026-12-25 (commit 3e457239,
+study-rev-a1/round4/scan-controller.kicad_pcb, sha256 1d4d7c1a5ceb6b38...), run through the layout review's check chain
+at 12:04 UTC. Nothing in round4/ was changed: the board, its project and rule files, its schematic and its netlist
+were copied to a scratch folder (with kicad/lib for the footprint library). The reference is the same board one
+commit earlier (805271fa, ../round4_805271fa/), which was run the same way at 11:52 UTC.
+
+DRC: errors 0 {} | unconnected 0 | parity 0 | warnings {'copper_sliver': 2, 'silk_over_copper': 8, 'silk_edge_clearance': 11, 'track_dangling': 1}
+Gerber netlist: 164 nets, 685 pins, 177 copper groups | shorts 0 | opens 0 | pins missing on the board 0 | board net disagrees with copper 0 | plated holes touching no copper 0
+vias: 354 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 0 | under 0.20: 0 | closest 0.232
+vias beside another net's pad (ring within 0.30 mm): 43 {'0.15-0.20': 30, '0.20-0.25': 9, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 12
+vias between a two-pad part's pads: 11 | within 0.3 mm of the other pad: 1 ['C12']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 284
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 15, 'text_height': 29}
+mounting holes: other-net tracks, pads or vias under hardware: none | smallest gap to other copper 0.5 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 13, 'F.Cu': 3, 'In2.Cu': 56} | segments on top of another: 14
+pours: a refill changes 0 of 16 | area before 52048.1406 after 52048.1406 mm2
+against the reference:
+    footprints only a/b: [] []
+    footprint diffs: 3 Counter({'pos': 1, 'rot': 1, 'graphics': 1})
+       {"ref": "C79", "what": "pos", "a": [97.1, 85.3], "b": [88.5, 89.9]}
+       {"ref": "C79", "what": "rot", "a": 0.0, "b": 180.0}
+       {"ref": "C79", "what": "graphics", "only_a": 5, "only_b": 5}
+    pad diffs: 4 Counter({('C79', 'pos'): 2, ('C79', 'rot'): 2})
+    vias: a 354 b 354 unchanged 353 moved 0 removed 1 added 1
+      via size changes: Counter()
+      added: [{'net': 'GND_L', 'at': [86.85, 89.9], 'dia': 0.6, 'drill': 0.3}]
+      removed: [{'net': 'GND_L', 'from': [97.85, 84.4], 'to': None, 'dia': [0.6, None], 'drill': [0.3, None]}]
+    tracks: a 1721 b 1718 unchanged 1716 removed 5 added 2; nets changed 2
+      added widths {0.2: 1, 0.3: 1} removed widths {0.2: 4, 0.3: 1}
+      added layers {'F.Cu': 2} removed layers {'F.Cu': 5}
+    zones: [{"net": "GND_L", "layer": "F.Cu", "what": "fill", "area_a": 1310.48, "area_b": 1312.81, "islands_a": 1, "islands_b": 1, "holes_a": 0, "holes_b": 0}]
+    drawings only a: [{'cls': 'PCB_TEXT', 'h': 0.8, 'layer': 'F.Silkscreen', 'pos': [152.96, 82.9], 'text': '+24V  GND', 'thick': 0.12}, {'cls': 'PCB_TEXT', 'h': 0.85, 'layer': 'F.Silkscreen', 'pos': [51.2, 31.6], 'text': 'logic only,
+    drawings only b: [{'cls': 'PCB_TEXT', 'h': 0.7, 'layer': 'F.Silkscreen', 'pos': [92.5354, 89.644], 'text': '1', 'thick': 0.15}, {'cls': 'PCB_TEXT', 'h': 0.7, 'layer': 'F.Silkscreen', 'pos': [97.1112, 89.644], 'text': '2', 'thick':
+    settings: {}
+
+further checks on the same board:
+courtyards: 227 footprints, each with a courtyard, 0 overlaps
+via holes under paste: 4 of 354, all U1's; none other within 0.10 mm of an aperture
+isolation through the board: every list equal to the earlier board's and the candidate's
+room for an iron: nearest-pad gap min 0.68 mm, none under 0.5, 26 parts under 1.0 mm (unchanged)
+return paths and pad-to-pour joins: as the earlier board (track off its reference 186.8 of 1565.5 mm on F.Cu; spokes on
+    every pad that meets a pour but the heat pads of U1 and U22)
+the repo's signal models against the candidate: the same 148 coupled pairs, none new, none gone, no figure changed;
+    worst ETH_RST -> IN4 at 46.7 % of its limit; largest pair skew 84.2 ps; worst overshoot 1.132 V; barrier values equal
+silkscreen (scripts/test_repair.py, scripts/silk_overlap_kicad.py), round 2 -> this board:
+    reference texts with 15 to 50 % of their box within 0.15 mm of a pad opening: 57 -> 0
+    reference text boxes overlapping another's: 48 -> 27; with strokes that touch, by KiCad's own test: 28 -> 0
+    reference texts more than a fifth inside another part's courtyard: 91 -> 5
+    other texts: 22 -> 70, among them the net name of each of the 24 test points (matched by text for all 24; seen
+    beside the pad in the two close-ups, silk_gate_test_points.png and silk_j3.png), pin numbers at J3, pin names
+    at J1, J3, J4 and J9, "5 V max" at IN4 and RESET
+    texts under JLC's 1.0 mm: 226 -> 29 (25 at 0.8 mm, J3's four pin digits at 0.7 mm), by KiCad's rule engine
+round 4's own export and order gate, dry run in a fresh scratch copy at 12:05 UTC (order_dry_run/):
+    as pushed: refused (cpl_landing 46: no footprint fit yet; paste 2: no override for the two bare test pads)
+    with the fit run on this board and fixes/04-round4-order-gate.patch applied: passed; 190 of 190 rows land, 190 of
+    190 bodies checked, no collision; silk_on_pads 39 (129 before the silkscreen work); the BOM and the placement
+    file byte for byte as on the earlier board (85 BOM rows; 5 changed and 1 added against the released BOM; 6
+    placement rows differ: C4, C5, C10, D3, Q2, U50)
+not run on it: the thermal model, JLCDFM.
