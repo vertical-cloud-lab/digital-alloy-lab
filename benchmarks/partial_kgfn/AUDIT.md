@@ -131,7 +131,15 @@ data cannot separate "the rule undervalues the chain" from "the chain has no val
 **Tried to disprove it.** A second solver (Edison's, analytic) agrees to the 9.4e-6 by which
 the stored optimum is low (smaller points). The decomposition of the runs' own recommendations gives the same 8% by a different
 route. Tests: `test_audit.py::test_composition_and_powder_are_worth_under_2e3` and
-`::test_one_design_powder_live`.
+`::test_one_design_powder_live`. SLSQP and the analytic reduction both treat the problem as
+smooth with one active constraint, so they could share a blind spot (another basin, or the
+balling or lack-of-fusion limit becoming active for some powder). The second session therefore
+solved the same 44 fixed-powder problems (the 32 design powders of seeds 0 and 1, and the powder
+of each arm's final recommendation on seeds 0-5) by differential evolution on the penalized
+objective itself, with no gradients and no constraint handling
+([`audit/powder_value_de.py`](audit/powder_value_de.py)): the largest difference from the
+first session's values is 4.9e-12, and 40 new random powders leave a median of 0.66e-3 and at
+most 1.58e-3. The finding survives.
 
 **Claims touched, and by how much.** No number changes. The explanation ("the one-step ratio
 rule's myopia") and the next experiment it motivates lose their support; "not through staged
@@ -177,9 +185,8 @@ replaces: `MCMC_DIMENSION.md:120-126`, `orc/RESULTS.md:1057-1061` and `:1077-108
    pKGFN buys a width and depth measurement for 100 on a powder it has, EIFN for 1051 with a new
    powder (finding 7). 86% of pKGFN's single tracks (a median of 156 a run) are its "local" candidates, half
    of them within 0.05 of the final recommendation's power, speed and spot size, on a median of
-   15 powders ([`audit/single_tracks_output.md`](audit/single_tracks_output.md)). Its precision is what that many more measurements of two noisy nodes
-   would give anyone: the scatter ratio is the square root of the count ratio at all three
-   budgets.
+   15 powders ([`audit/single_tracks_output.md`](audit/single_tracks_output.md)). The scatter ratio is close to the square root of the count
+   ratio at all three budgets (how much that shows is under "Tried to disprove it").
 3. *Both arms stand on the violating side.* The mean of g is positive at every budget for every
    arm (at 24: +0.0026 with a standard error of 0.0008 for pKGFN (a), +0.0051 (0.0008) for (d),
    +0.0029 (0.0016) for EIFN), where a unit of error costs 6.5 times what it costs on the safe
@@ -191,12 +198,37 @@ replaces: `MCMC_DIMENSION.md:120-126`, `orc/RESULTS.md:1057-1061` and `:1077-108
 
 PENDING_REC_RULE
 
-**Tried to disprove it.** If the lead came from something other than measurement count, the
-scatter ratio would not track the square root of the count ratio at three budgets; it does. If
-the violation were an artifact of the refinement, C's rule (no refinement) would show a
-different lead at 16 and 24; it shows the same. The polished plug-in maximizer is, if anything,
-the riskier rule: EIFN's refined regret is 12% to 23% above its C's-rule regret from 2 to 16
-(`recompute_464_output.md`, section 11).
+**Tried to disprove it.** If the violation were an artifact of the refinement, C's rule (no
+refinement) would show a different lead at 16 and 24; it shows the same. The polished plug-in
+maximizer is, if anything, the riskier rule: EIFN's refined regret is 12% to 23% above its
+C's-rule regret from 2 to 16 (`recompute_464_output.md`, section 11).
+
+The first draft's own test of the count reading ("the scatter ratio tracks the square root of the
+count ratio at three budgets") is weaker than it reads: a ratio of two standard deviations from
+48 seeds each has wide intervals (1.76 [1.15, 3.03], 2.57 [1.95, 3.33] and 2.14 [1.58, 3.05] at 8,
+16 and 24), so agreement to within a quarter is what chance allows. The second session tried
+three sharper ones ([`audit/count_matched_output.md`](audit/count_matched_output.md)):
+
+- *One curve.* If the scatter is set by the count, sd(g) x sqrt(n) is one number. For pKGFN it
+  is 0.068 to 0.072 at six of seven budgets from 2 to 24 (0.112 at 8), while n grows five-fold
+  (34 to 172). For EIFN it falls from 0.159 at 2 to 0.072 at 24, as its evaluations move from
+  exploring to the limit. So the count law holds within pKGFN, and the two arms are on the same
+  curve at the full budget and not before it. This supports the reading.
+- *Matched counts.* pKGFN at the state where it has made n single tracks, against EIFN after n
+  full evaluations. At n = 24 pKGFN has spent 2.5 full evaluations and its regret is 9.5e-3
+  against EIFN's 5.4e-3 (d = +0.24 [+0.11, +0.38], p = 0.001); at n = 4 to 16 they are level.
+  One of EIFN's full evaluations is worth more than one single track, as it should be at 10.5
+  times the price. The lead is therefore the count that equal cost buys, not a better use of
+  each measurement.
+- *Dose and response across seeds.* Among the 48 pKGFN runs at 24, the number of single tracks
+  (123 to 220) does not correlate with |g| (Spearman +0.04) or with the regret (+0.21, p = 0.16).
+  The counts differ by only a quarter either way, which predicts a 12% difference in scatter, so
+  this test could not have shown the effect; it is reported because it was run.
+
+At equal budgets the two arms' mean g is the same (+0.0026 against +0.0029 at 24, +0.0042 and
++0.0042 at 16, +0.0082 and +0.0069 at 8): the optimism of the plug-in rule is common to both, and
+what differs is the scatter. The finding survives, with "the square root of the count ratio" read
+as a law within pKGFN and a coincidence of the full budget between arms.
 
 **Claims touched, and by how much.** The explanation of the result. "The gain comes from single
 tracks and pads on the design powders" (recommendation 9) stands and can be said more simply: it
@@ -339,10 +371,20 @@ C's-rule regret at budgets 2 to 16 (finding 2 says why a polished plug-in maximi
 each arm on the rule that suits it early, the lead over budgets 1 to 6 is the table's third row:
 not distinguishable from none.
 
+**A caution on the best measured point** (second session). It is the one score that needs no
+model and no oracle, and the first draft counted it as support for the late lead. It is weak
+support. EIFN's regret on it does not fall with the budget (13.4e-3 at 2, 13.8e-3 at 24, while
+its recommendation improves from 13.2e-3 to 5.4e-3), and the point with the best measured
+objective truly violates the window on 40 of 48 seeds for EIFN and 34 of 48 for pKGFN at 24: the
+best of many noisy readings next to a limit is usually a point whose noise made it look
+feasible. EIFN picks among 40 complete evaluations and pKGFN among a median of 26, so part of
+pKGFN's 2.7x on this score is having fewer chances to be fooled, not knowing more.
+
 **Claims touched, and by how much.** "At every budget" becomes "from about 12 full evaluations on,
-under every score an experimenter could compute; before 8, only by the refined recommendation".
-The late lead is the robust part: it holds against either EIFN arm, on both recommendation scores
-and on the best measured point. On the oracle score there is no lead at any budget.
+by the model's recommendation under either rule; before 8, only by the refined recommendation".
+The late lead is the robust part: it holds against either EIFN arm on both recommendation scores
+(against C's own runs with an interval excluding 0 at 14 to 23 but not at 24, finding 6). On the
+oracle score there is no lead at any budget.
 
 **Smallest fix or check.** Wording, in recommendation 9 and the PR 468 description.
 
@@ -370,9 +412,18 @@ score the Wilcoxon p is 0.037 and the sign test's 0.059; without the two most fa
 -0.20, p = 0.005, without the three most favorable seeds). Over budgets 12 to 24 together it
 holds against every comparator (finding 5's table).
 
-Issue 464 fixed "pKGFN against EIFN at equal cost, 48 seeds" in advance, but not which EIFN arm,
-which score or which budget, so the choice among them is the reader's. `orc/RESULTS.md` and the
-narration (`s4_c`) give the 1.3x; recommendation 9 and the PR description give only the 1.5x.
+Issue 464 fixed "pKGFN against EIFN at equal cost, 48 seeds" in advance, and the request that
+started the ORC session also named the baseline: "Reuse C's EIFN runs as the baseline if their
+cost accounting matches" (it does: `orc/RESULTS.md:876-878`). The `sample_around_best` arm was
+added by that session, at the same time as the pKGFN arrays and so before any result, as the
+like-for-like arm for pKGFN's local candidates. Neither the score nor the budget was fixed. So
+the comparison the request asked for is the table's third row, 1.33x with p = 0.21, and the
+headline quotes the other arm. (The first draft of this audit said the EIFN arm had not been
+fixed in advance; that was wrong, in the direction that understated this finding.)
+`orc/RESULTS.md` and the narration (`s4_c`) give the 1.3x; recommendation 9 and the PR
+description give only the 1.5x. The second session recomputed every number of this finding and
+of finding 5 with code that shares nothing with the first session's
+([`audit/recheck_464.py`](audit/recheck_464.py)): the same values to the printed digits.
 
 **Claims touched, and by how much.** At 24: 1.3x to 1.5x, with an interval excluding 0 against one
 EIFN arm of two. The lead at 16 and over the last half of the budget stands.
@@ -446,6 +497,9 @@ evaluations, cost 2240, final regret:
 The problem is noiseless, so EIFN's best evaluated point is a score it could act on. pKGFN's
 best *evaluated* final-node value is far worse than its recommendation (5.5e-2; it completes a
 median of 15 final-node evaluations), so the refined recommendation is the score that favors it.
+Scoring EIFN by its own model's recommendation instead (second session, to rule out that the
+gap is the score) leaves it: EIFN ends at 3.19e-5, and pKGFN minus EIFN is +1.05 [+0.79, +1.29],
+11.2x, pKGFN better on 8 of 48. No regret in this comparison is under the 1e-6 floor.
 
 **Why the cause is unverified.** Manu's pKGFN has the known candidate-search gap in a cruder form
 than the LPBF version: 16 candidates per node, Sobol points for the two root nodes and observed
