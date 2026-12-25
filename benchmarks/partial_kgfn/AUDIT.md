@@ -512,8 +512,14 @@ The end-of-run factors hide three things.
   priors leave that count at 10 of 24, 7 of them the same seeds, and the rerun is level with
   SAAS until 16 evaluations (from 1.2x behind to 2.0x ahead, every interval including 0). So on
   this arm the prior is not shown to matter, and MAP against SAAS is a difference in how often a
-  run ends on a local optimum. The same arm with a wider acquisition search (16 restarts from 512 raw samples) is
-  running on the seeds that end stuck.<!--UPD_R16-->
+  run ends on a local optimum.
+- **20-input Manu, EIFN, with a wider acquisition search.** The published search is 4 restarts
+  from 128 raw samples, the setting chosen for Manu's 4 inputs. The rerun arm again with 16
+  restarts from 512 raw samples (same model, seeds and iteration limit): <!--R16_START-->on the 18 seeds done so
+  far its final regret is 6 times lower (-0.79 [-1.31, -0.31] at 17 seeds), and it is level with
+  the published SAAS arm, whose search is the short one.<!--R16_END--> So the factor between MAP and SAAS on
+  this problem depends on the search settings at least as much as on the prior; what a wider
+  search would do for the SAAS arms was not run (finding 9).
 
 **Why the old priors do badly** (first session; `audit/eifn_review_map_priors_hd.py` and
 `eifn_review_step1_priors.py`). On the 20-input Manu's root nodes (10 inputs, 2 of them active)
@@ -868,8 +874,10 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
    maximum near the points it already has, and can miss a higher one elsewhere.<!--SEARCH_TEXT_END-->
 
    The 16-restart search is no better, and at two states it is worse (by 0.15 and 0.16 in log EI).
-   `optimize_acqf` runs all restarts as one L-BFGS-B problem under the same 100-iteration limit
-   (`mcmc_batch.py:187-192`), so more restarts make the search wider and not deeper.
+   With the pinned scipy (1.18.1), BoTorch 0.17.2 does not use its per-restart L-BFGS-B and
+   optimizes all restarts as one problem under the one 100-iteration limit
+   (`mcmc_batch.py:187-192`; `test_audit.py::test_restarts_share_one_lbfgsb_problem_with_the_pinned_scipy`),
+   so more restarts make the search wider and not deeper.
 
 3. *The two EIFN arms against each other, in the committed runs*
    ([`audit/recheck_464_output.md`](audit/recheck_464_output.md), section 4). The arm with the
@@ -1065,8 +1073,10 @@ initial fit, and first chosen points that differ by 5e-8. The hash turns that in
 noise, and the runs differ from step 2 on (LPBF MAP arm, seed 0;
 `test_audit.py::test_noise_is_a_hash_of_the_input_bytes`). The 20-input Manu EIFN MAP arm, which
 has no noise, also differs from ORC from step 1 on (final regret 2.7e-5 against 3.2e-5 for seed
-0), while its pKGFN MAP arm reproduced ORC's committed run step for step, to nine digits, on
-the seeds rerun here (finding 4 has the count).<!--UPD_CAL--> On ORC itself every rerun and resume repeats exactly (72 of 72 cross-session reruns;
+0; rerun in the second session, with the same result), while its pKGFN MAP arm reproduced
+ORC's committed runs step for step, to nine digits, on 4 of 4 seeds rerun. The difference is
+the search: pKGFN picks among a fixed set of candidates, and EIFN's pick is the end point of an
+L-BFGS-B run, where rounding differences between machines survive. On ORC itself every rerun and resume repeats exactly (72 of 72 cross-session reruns;
 7,665 of 7,665 replayed steps).
 
 **Claims touched, and by how much.** None of the published numbers. It limits what "reproduces"

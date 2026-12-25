@@ -449,6 +449,17 @@ def test_eifn_search_is_4_restarts_from_128_raw_samples_for_13_inputs(runs464):
     assert PROB.bounds.shape[-1] == 13
 
 
+def test_restarts_share_one_lbfgsb_problem_with_the_pinned_scipy():
+    """Finding 9: with the pinned scipy (1.18.1) BoTorch 0.17.2 does not use its per-restart
+    L-BFGS-B, so all restarts of an acquisition search are one problem under one iteration limit
+    (more restarts make the search wider, not deeper)."""
+    from botorch.generation.gen import get_reasons_against_fast_path
+
+    why = get_reasons_against_fast_path(method="L-BFGS-B", with_grad=True, minimize_options={"maxiter": 100},
+                                        timeout_sec=None)
+    assert len(why) == 1 and "Scipy version" in why[0]
+
+
 def test_eifn_incumbent_overshoots_most_in_the_map_arm():
     """EI's incumbent (``best_f``, a plug-in value) minus the best true value evaluated so far,
     averaged over all steps of item C's 48 runs: about 0 for (a), larger for (d), largest for the
