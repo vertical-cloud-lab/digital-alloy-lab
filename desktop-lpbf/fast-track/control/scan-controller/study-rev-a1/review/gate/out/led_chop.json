@@ -1,0 +1,198 @@
+{
+ "about": "Hand model (review/gate/led_chop.py): average current in the gate isolator's LED for a chopped 0 / 3.2 V drive through 150 ohm. Diode parameters assumed. Thresholds for comparison (data sheets): Everlight 6N137 2.5 mA typical, Lite-On 6N137-L 1.35 mA typical, both 5 mA maximum; Lite-On's output is specified as off at 0.25 mA or less.",
+ "steady_drive_mA": 11.894,
+ "rows": [
+  {
+   "duty": 0.21,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 0,
+   "led_average_mA": 0.024,
+   "led_peak_V": 1.21
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 5,
+   "led_average_mA": 0.02,
+   "led_peak_V": 1.2
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 20,
+   "led_average_mA": 0.015,
+   "led_peak_V": 1.18
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 0,
+   "led_average_mA": 0.0,
+   "led_peak_V": 0.99
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 5,
+   "led_average_mA": 0.0,
+   "led_peak_V": 0.99
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 20,
+   "led_average_mA": 0.0,
+   "led_peak_V": 0.99
+  },
+  {
+   "duty": 0.3,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 0,
+   "led_average_mA": 0.747,
+   "led_peak_V": 1.4
+  },
+  {
+   "duty": 0.3,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 5,
+   "led_average_mA": 0.383,
+   "led_peak_V": 1.33
+  },
+  {
+   "duty": 0.3,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 20,
+   "led_average_mA": 0.2,
+   "led_peak_V": 1.28
+  },
+  {
+   "duty": 0.3,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 0,
+   "led_average_mA": 0.101,
+   "led_peak_V": 1.27
+  },
+  {
+   "duty": 0.3,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 5,
+   "led_average_mA": 0.083,
+   "led_peak_V": 1.25
+  },
+  {
+   "duty": 0.3,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 20,
+   "led_average_mA": 0.061,
+   "led_peak_V": 1.23
+  },
+  {
+   "duty": 0.5,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 0,
+   "led_average_mA": 3.472,
+   "led_peak_V": 1.41
+  },
+  {
+   "duty": 0.5,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 5,
+   "led_average_mA": 2.627,
+   "led_peak_V": 1.39
+  },
+  {
+   "duty": 0.5,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 20,
+   "led_average_mA": 2.074,
+   "led_peak_V": 1.36
+  },
+  {
+   "duty": 0.5,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 0,
+   "led_average_mA": 2.844,
+   "led_peak_V": 1.41
+  },
+  {
+   "duty": 0.5,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 5,
+   "led_average_mA": 2.362,
+   "led_peak_V": 1.39
+  },
+  {
+   "duty": 0.5,
+   "f_MHz": 53.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 20,
+   "led_average_mA": 2.057,
+   "led_peak_V": 1.36
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 25.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 0,
+   "led_average_mA": 1.002,
+   "led_peak_V": 1.41
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 25.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 5,
+   "led_average_mA": 0.548,
+   "led_peak_V": 1.37
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 25.0,
+   "led_capacitance_pF": 34,
+   "transit_time_ns": 20,
+   "led_average_mA": 0.266,
+   "led_peak_V": 1.32
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 25.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 0,
+   "led_average_mA": 0.123,
+   "led_peak_V": 1.32
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 25.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 5,
+   "led_average_mA": 0.084,
+   "led_peak_V": 1.29
+  },
+  {
+   "duty": 0.21,
+   "f_MHz": 25.0,
+   "led_capacitance_pF": 60,
+   "transit_time_ns": 20,
+   "led_average_mA": 0.053,
+   "led_peak_V": 1.25
+  }
+ ]
+}

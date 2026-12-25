@@ -32,7 +32,7 @@ new layout.
 |---|---|---|
 | Q2 | A FET with a threshold of 1.5 V or less, for example BSS138, on the same footprint | 6 |
 | R8, R9 | 4.7 kΩ in place of 100 kΩ, same footprints | 5 |
-| Bring-up, laser disconnected | Hold a request past T_max: the gate must drop and PERMIT must clear. Stop the frames, then the heartbeat, one at a time: the gate must drop each time | 7 |
+| Bring-up, laser disconnected | Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear. Stop the frames, then the heartbeat, one at a time: the gate must drop each time | 7 |
 | Bench, once | Ramp the 5 V input slowly up and down with a scope on GATE_OUT. This also settles what the 6N137 outputs do below 4.5 V | 6 |
 | Start of day | Measure T_max and the host timeout through PERMIT and P2_OK: a leak at a timing node makes a timer run long | question 6 |
 | The fault table | Regenerate `sim/spice/out/faults.json` with the state check: two of its verdicts are too kind | 7 |
@@ -315,16 +315,23 @@ board's fault table as well as to round 3's.
   T_max timer and U53 form a loop through the bridge. In the model it oscillates at about 50 MHz for about 1.3 µs,
   then one restart of the timer fails, and from there the fault path holds the gate off. The flag is that failed
   restart. It is a limit of the timer model, not of the time step: what a real 74LVC1G123 does in a 50 MHz loop is
-  not in the model. So the table's verdict (worst case fail-safe) is the model's and is not settled. By hand, the
-  isolator's LED would see about a fifth of its current and the fault filter about half of 3.3 V, so I expect the
-  gate to stay off. Suspected, not shown. A bench check settles it: bridge the two pins on a spare board, hold a
-  request and scope GATE_OUT. Round 3's run of all decks was made before the test for missed trigger edges was
-  added; rerun alone with it, round 3's U54 deck keeps the same flag and the same verdict.
+  not in the model. So the table's verdict (worst case fail-safe) is the model's and is not settled. If the loop
+  keeps running, GATE_FINAL is a pulse train (about 21 % high in the model) and T_max is restarted over and over,
+  so what matters is how much light the isolator's LED then gets. A hand model of the LED with its capacitance
+  ([`led_chop.py`](led_chop.py), [`out/led_chop.json`](out/led_chop.json), diode parameters assumed) gives under
+  0.03 mA on average at the model's 53 MHz and 21 %, far below the isolators' thresholds (2.5 mA typical for
+  Everlight's part, 1.35 mA for Lite-On's). The answer moves with the loop's real frequency and duty, which the
+  model cannot give: 0.05-1.0 mA at 25 MHz, and 2.1-3.5 mA at 50 % duty, which would turn the gate on with T_max
+  defeated. So I expect the gate to stay off. Suspected, not shown. A bench check settles it: bridge the two pins
+  on a spare board, hold a request and scope GATE_OUT. The first bring-up check below also covers it (reasoned):
+  with this bridge the gate either does not come on as it should or does not drop at T_max. Round 3's run of all
+  decks was made before the test for missed trigger edges was added; rerun alone with it, round 3's U54 deck keeps
+  the same flag and the same verdict.
 - **What to do on the board:** two bring-up checks catch both bridges on an assembled board, with the laser
-  disconnected. Hold a request past T_max: the gate must drop and PERMIT must clear (U53 pins 1-2). Stop the frames
-  with the heartbeat running, then the heartbeat with the frames running: the gate must drop each time (U11 pins
-  1-2). The ordered board's fault table should be regenerated with the check: one more dangerous row, one more
-  degraded.
+  disconnected. Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear (U53 pins 1-2).
+  Stop the frames with the heartbeat running, then the heartbeat with the frames running: the gate must drop each
+  time (U11 pins 1-2). The ordered board's fault table should be regenerated with the check: one more dangerous
+  row, one more degraded.
 - **Rows that differ for another reason:** ten rows of round 3's `faults.jsonl` do not match a rerun of the circuit
   as committed, with no numerical event involved. The study's README gives the reason: the table predates R81-R84.
   With those pull-ups an open R77-R80 is fail-safe (the table says latent), and an open R51 is still dangerous (b).
@@ -565,6 +572,7 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | [`fixes_a1.py`](fixes_a1.py), [`check_fixes.py`](check_fixes.py) | The fixes as part-list edits, and round 3's deck run on them (7 min) | [`out/check_fixes.json`](out/check_fixes.json) |
 | [`q2_margin.py`](q2_margin.py) | Finding 6's exact condition: Q2's threshold against U27's input thresholds (3 min) | [`out/q2_margin.json`](out/q2_margin.json) |
 | [`opto_window.py`](opto_window.py) | Round 4's Q2 and isolators over the same supply cases, and the what-if on the isolators' outputs below their specified supply (4 min) | [`out/opto_window.json`](out/opto_window.json) |
+| [`led_chop.py`](led_chop.py) | U54 pins 1-2: the light the gate isolator's LED gets from a chopped drive, by a hand model (seconds) | [`out/led_chop.json`](out/led_chop.json) |
 | [`numerics.py`](numerics.py) | The fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins. `python3 numerics.py` for round 3 (60 min), `python3 numerics.py rev-a` for the ordered board (50 min) | [`out/numerics.json`](out/numerics.json), [`out/numerics_rev_a.json`](out/numerics_rev_a.json) |
 | [`fine_steps.py`](fine_steps.py) | The two changed verdicts again, with only the largest time step changed (12 min) | [`out/fine_steps.json`](out/fine_steps.json) |
 | [`spice.py`](spice.py), [`scratch.py`](scratch.py) | ngspice helper; builds the scratch copy that round 3's scripts need | |
