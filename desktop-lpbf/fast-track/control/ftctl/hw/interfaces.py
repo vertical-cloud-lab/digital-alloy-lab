@@ -76,7 +76,9 @@ class ScanCard(ABC):
         permit (the board's gate-permit latch is set), waiting (which of "o2", "valve", "host" the latch's inputs
         lack now, so a RESET press would not take), safety_ok, armed, busy, fault (the controller's name for its
         latched fault, "" if none), cause (what was missing when the latch opened: "o2", "valve", "host", or "latch"
-        for the latch alone), and note (anything else worth a line in a fault's message)."""
+        for the latch alone), and note (anything else worth a line in a fault's message). A controller that counts
+        the head's status frames adds head_frames, head_bad_frames (both wrap at 2**32) and head_last_bad (the last
+        frame that failed its check, in words)."""
         return None
 
     def reset_fault(self) -> None:

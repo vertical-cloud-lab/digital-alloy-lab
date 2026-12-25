@@ -155,7 +155,7 @@ static void __not_in_flash_func(core1_main)(void) {
     uint8_t w = 0;
     for (;;) {
         while (blk_full[w]) { /* all blocks queued: keep the head's status fresh while the DMA works */
-            while (!pio_sm_is_rx_fifo_empty(pio, sm_xy)) ctl.head_raw = pio_sm_get(pio, sm_xy) & 0xFFFFFu;
+            while (!pio_sm_is_rx_fifo_empty(pio, sm_xy)) xy2_head_rx(&ctl, pio_sm_get(pio, sm_xy));
         }
         bool in_list = false;
         for (int i = 0; i < BLK_FRAMES; i++) {

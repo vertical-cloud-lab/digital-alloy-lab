@@ -760,3 +760,182 @@ def test_b1_the_build_stops_before_the_purge_and_not_at_the_boards_timer(xyrig, 
     assert "would refuse 2 of 2 layers" in f["message"] and "GATE_LONG at record" in f["message"]
     assert "67.8 ms" in f["message"] and "75.3 ms" in f["message"]
     assert "PURGE" not in [e["code"] for e in r.events("state")] and not r.dev.executed
+
+
+# ---------------------------------------------------------------------------------------------------- F23
+# The review's note on the S2 fix: with the fixed bits always required, one bad status frame at one 1 ms poll ends a
+# build, and nothing said how often a frame fails. From firmware 2.0.4 the controller counts the head's frames and
+# the ones that fail its check, and STATUS reports both, with the last frame that failed. The controller still stops
+# on the first bad frame its poll sees: whether it should wait for more is a bench question these counts answer.
+import types  # noqa: E402
+
+ONE_BIT_OFF = HEALTHY ^ 1 << 5    # a head's frame with one bit of the status word wrong: its two bytes differ
+PER_STATUS = 2001                 # frames between two STATUS replies here: 2000 a STATUS, and the one after a packet
+
+
+@BOTH
+def test_f23_status_counts_the_heads_frames_and_the_ones_that_fail(program, kind):
+    """STATUS carries the frames read, the frames that failed the check and the last one that failed. A frame that
+    is not a head's is counted whether or not the controller is armed, and both controllers count alike."""
+    card, dev, cfg = make(program, kind, status_mask=0)
+    a, b = card.status(), card.status()
+    assert a["head_bad_frames"] == b["head_bad_frames"] == 0 and b["head_bad_raw"] is None
+    assert b["head_frames"] - a["head_frames"] == PER_STATUS
+    dev.set_inputs(head_raw=ONE_BIT_OFF)                     # disarmed: nothing to stop, and nothing latched
+    c = card.status()
+    assert c["fault"] == 0 and c["head_bad_frames"] == PER_STATUS and c["head_bad_raw"] == ONE_BIT_OFF
+    assert c["head_frames"] - b["head_frames"] == PER_STATUS + 1
+    dev.set_inputs(head_raw=HEALTHY)
+    d = card.status()
+    assert d["head_bad_frames"] == PER_STATUS + 1 and d["head_bad_raw"] == ONE_BIT_OFF
+    e = card.status()
+    assert e["head_bad_frames"] == d["head_bad_frames"] and e["head_frames"] - d["head_frames"] == PER_STATUS
+
+
+@BOTH
+def test_f23_the_frame_that_stopped_a_list_is_named_afterwards(program, kind):
+    """One bit wrong for one poll while a list runs: the controller stops as it did before (it acts on the first
+    bad frame its poll sees). With the head healthy again, the driver's summary now says which frame failed and what
+    was wrong with it; before, the fault had no cause to show once the next frame was good."""
+    card, dev, cfg = make(program, kind, status_mask=0)
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    n0 = card.status()["head_bad_frames"]
+    assert card.busy() and n0 == 0
+    dev.set_inputs(head_raw=ONE_BIT_OFF)
+    dev.set_inputs(head_raw=HEALTHY)
+    c = card.controller()
+    assert c["fault"] == "HEAD_STATUS" and not c["busy"] and not c["armed"]
+    assert c["head_bad_frames"] == 1 and c["head_last_bad"] == f"STATUS frame 0x{ONE_BIT_OFF:05X}: the status " \
+                                                               "word's two bytes differ"
+    assert "reads healthy now; the last one that failed the check was " + c["head_last_bad"] in c["note"]
+    assert "the last one that failed" in scanctl.describe(c)
+    card.reset_fault()
+    assert "failed the check" not in card.controller()["note"]          # the note belongs to the fault
+
+
+def test_f23_frames_that_fail_between_two_polls_are_counted(program):
+    """What the 1 ms poll cannot see: it looks at one frame in about a hundred. Core 1 hands every frame it reads to
+    the core, so frames that fail between two polls are in the count while the list runs on with no fault."""
+    card, dev, cfg = make(program, "core", status_mask=0)
+    card.load_layer(program.layer(0), cfg.laser)
+    card.start()
+    a = card.status()
+    seq = [HEALTHY, ONE_BIT_OFF, HEALTHY, ALL_ONES, ALL_ONES, HEALTHY]
+    dev.head_rx(seq)
+    b = card.status()
+    assert b["fault"] == 0 and b["flags"] & xy2.FL_BUSY and b["flags"] & xy2.FL_HEAD_OK
+    assert b["head_bad_frames"] - a["head_bad_frames"] == 3 and b["head_bad_raw"] == ALL_ONES
+    assert b["head_frames"] - a["head_frames"] == PER_STATUS + len(seq)
+
+
+@BOTH
+def test_f23_the_count_uses_the_polls_own_check(program, kind):
+    """A head's frame with PowerOK low in both copies fails the check when a mask asks for PowerOK (the driver's
+    default), and passes when none does; the count follows, and the note names the bits."""
+    low = HEALTHY & ~(1 << 8) & ~(1 << 16)
+    card, dev, cfg = make(program, kind)
+    assert card.status_mask and xy2.head_frame_ok(low)
+    dev.set_inputs(head_raw=low)
+    st = card.status()
+    assert st["head_bad_frames"] == PER_STATUS and st["head_bad_raw"] == low
+    assert card.controller()["head_last_bad"] == (f"STATUS frame 0x{low:05X}: a head's frame with required bits 8, "
+                                                  "16 low (frame bits; the status word's bit 0 is frame bit 1)")
+    card, dev, cfg = make(program, kind, status_mask=0)
+    dev.set_inputs(head_raw=low)
+    st = card.status()
+    assert st["head_bad_frames"] == 0 and st["head_bad_raw"] is None and st["flags"] & xy2.FL_HEAD_OK
+
+
+def test_f23_c_and_python_count_the_same_frames(program):
+    """The core's count and the driver's own check agree frame by frame, wherever the limits block puts the word."""
+    import random
+    rng = random.Random(23)
+    for sh in (0, 1, 4):
+        card, dev, cfg = make(program, "core", status_mask=0)
+        new = xy2.Limits.unpack(card.limits.pack())
+        new.status_shift = sh
+        dev.service = True
+        card.write_limits(new)
+        dev.service = False
+        dev.set_inputs(head_raw=xy2.head_frame(shift=sh))    # the harness's own frames are healthy ones
+        frames = [0, ALL_ONES] + [xy2.head_frame(shift=sh) ^ 1 << b for b in range(20)]
+        frames += [rng.randrange(1 << 20) for _ in range(3000)]
+        frames += [xy2.head_frame(w << 8 | w, sh) for w in range(256)]
+        a = card.status()
+        dev.head_rx(frames)
+        b = card.status()
+        want = [f for f in frames if not xy2.head_frame_ok(f, sh)]
+        assert 0 < len(want) < len(frames)
+        assert b["head_bad_frames"] - a["head_bad_frames"] == len(want) and b["head_bad_raw"] == want[-1]
+
+
+@BOTH
+def test_f23_a_controller_without_the_counts_is_read_as_before(program, kind):
+    """Firmware before 2.0.4 answers STATUS with 36 bytes. The driver reads it as it did, the counts are None, and
+    the supervisor's look at them does nothing."""
+    card, dev, cfg = make(program, kind)
+    req = card._req
+    card._req = lambda t, *a, **k: req(t, *a, **k)[:xy2.STATUS_FMT.size] if t == xy2.STATUS else req(t, *a, **k)
+    st = card.status()
+    assert st["head_frames"] is None and st["head_bad_frames"] is None and st["head_bad_raw"] is None
+    assert st["flags"] & xy2.FL_HEAD_OK and card.head_status() == dict(pos_x=True, pos_y=True, temp=True, power=True)
+    c = card.controller()
+    assert c["head_bad_frames"] is None and c["head_last_bad"] == ""
+    sup = types.SimpleNamespace(log=types.SimpleNamespace(event=lambda *a, **k: pytest.fail("logged")))
+    scanctl.head_frames(sup, c, "layer 0")
+    scanctl.head_frames(sup, c, "layer 1")
+    assert not hasattr(sup, "_scan_head_seen")
+
+
+def test_f23_the_supervisors_look_takes_differences_and_the_counts_wrap():
+    got = []
+    sup = types.SimpleNamespace(log=types.SimpleNamespace(event=lambda *a, **k: got.append((a, k))))
+    look = lambda n, bad: scanctl.head_frames(sup, dict(head_frames=n, head_bad_frames=bad, head_last_bad="X"), "here")  # noqa: E731
+    look(0xFFFFFF00, 0xFFFFFFFE)                             # the first look sets the mark: frames failed while no
+    assert not got                                           # run was looking are not this run's news
+    look(0xFFFFFFF0, 0xFFFFFFFE)
+    assert not got
+    look(0x00000010, 0x00000001)                             # both counts wrapped since
+    (kind, code, text), data = got.pop()
+    assert (kind, code) == ("warning", "SCAN_HEAD_FRAMES") and data == dict(failed=3, frames=0x20)
+    assert text.startswith("here: 3 of the 32 status frames") and "(the last one: X)" in text
+    look(0x00000020, 0x00000001)
+    assert not got
+
+
+@BOTH
+def test_f23_failed_frames_in_a_build_that_runs_on_are_logged(xyrig, kind):
+    """Three frames fail during layer 0 and no poll sees them: both layers complete, and the log has one warning
+    with the count and the last frame that failed, at the look after layer 0."""
+    r = xyrig(kind)
+
+    def glitch(rig):
+        if kind == "core":
+            rig.dev.head_rx([ONE_BIT_OFF] * 3)
+        else:                                                # the fake has no frames of its own between polls
+            rig.dev.head_frames += 3
+            rig.dev.head_bad_frames += 3
+            rig.dev.head_bad_raw = ONE_BIT_OFF
+    r.in_layer(0, 0.2, glitch)
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    w = r.events("warning", "SCAN_HEAD_FRAMES")
+    assert len(w) == 1 and w[0]["text"].startswith("layer 0: 3 of the ") and w[0]["data"]["failed"] == 3
+    assert f"0x{ONE_BIT_OFF:05X}: the status word's two bytes differ" in w[0]["text"]
+    assert w[0]["data"]["frames"] > 3
+
+
+@BOTH
+def test_f23_a_head_that_dies_in_a_layer_leaves_its_count_in_the_log(xyrig, kind):
+    """The head dies in layer 1: the build ends as before, on the supervisor's own read of the head, and the look
+    at the stop logs how many frames had failed by then."""
+    r = xyrig(kind)
+    r.in_layer(1, 0.2, lambda rig: rig.dev.set_inputs(head_raw=ALL_ONES))
+    r.run([0, 1])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "SCANNER_FAULT", f
+    assert r.controller_fault() == "HEAD_STATUS"
+    w = r.events("warning", "SCAN_HEAD_FRAMES")
+    assert len(w) == 1 and w[0]["text"].startswith("at the end of the run: ") and "all ones" in w[0]["text"]
+    assert w[0]["data"]["failed"] >= 1

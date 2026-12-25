@@ -28,7 +28,8 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020003u /* 2.0.3: every bed's gate-on limit under the board's own (board_gate_max) */
+#define XY2_FW_VERSION 0x00020004u /* 2.0.4: STATUS counts the head's status frames and the ones that failed */
+#define XY2_HEAD_NONE 0xFFFFFFFFu  /* STATUS's head_bad_raw when no frame has failed (a frame has 20 bits) */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
 #define XY2_MAX_RECORDS 16384 /* per list: 192 KiB each, two lists */
@@ -257,6 +258,9 @@ typedef struct xy2 {
     volatile uint32_t frames, ticks, pos;
     volatile uint16_t underruns;
     volatile uint32_t head_raw;
+    volatile uint32_t head_frames;     /* STATUS frames read from the head (xy2_head_rx; wraps) */
+    volatile uint32_t head_bad_frames; /* ... and the ones that failed the head check (wraps) */
+    volatile uint32_t head_bad_raw;    /* the last frame that failed it (XY2_HEAD_NONE: none since the start) */
     uint16_t rx_errors;
     volatile uint8_t permit_drop;
     xy2_report_t rep;
@@ -288,6 +292,11 @@ void xy2_abort(xy2_t *c, uint16_t fault);
 /* ---- core 1 ---- */
 /* The next frame. Idle or stopped: hold position, gate 0, power 0. */
 void xy2_next_frame(xy2_t *c, xy2_frame_t *f);
+/* One STATUS frame from the head, as the platform read it (every frame, not only the one the 1 ms poll looks at):
+ * kept as the frame in hand, counted, and counted again if it fails the check the poll makes (the fixed bits and
+ * the masks). The poll sees one frame in about a hundred, so these counts are what says how often a frame fails.
+ * Core 1 only. */
+void xy2_head_rx(xy2_t *c, uint32_t raw);
 /* An underrun the platform saw: its frame stream ran dry and the PIO stalled. Ends a running list with fault
  * UNDERRUN; gap_in_list says the gap fell between two of a list's frames, which also faults a list the generator had
  * already finished (its report then says UNDERRUN, not END). Core 1 only. */

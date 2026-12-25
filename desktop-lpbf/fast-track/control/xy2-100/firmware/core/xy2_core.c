@@ -739,6 +739,7 @@ void xy2_init(xy2_t *c, const uint8_t *flash_block, const uint8_t *defaults, boo
     c->build_id = build_id;
     c->boot_ms = now_ms;
     c->in.safety_ok = c->in.permit = false;
+    c->head_bad_raw = XY2_HEAD_NONE;
     xy2_core1_fault = 0;
     selftest_ok = true;
     for (size_t i = 0; i < sizeof selftest / sizeof selftest[0]; i++)
@@ -750,14 +751,30 @@ void xy2_init(xy2_t *c, const uint8_t *flash_block, const uint8_t *defaults, boo
  * `shift`) must carry its fixed bits: bit 9 and its copy, bit 1, read 0; bit 8 and its copy, bit 0, read 1; and bits
  * 15-8 repeat bits 7-0 (SCANLAB RTC4 manual p. 82, RTC5 p. 266). With the head unplugged or unpowered the board's
  * STATUS line reads all ones, and a shorted line all zeros; neither has the fixed bits, so neither is "head OK". */
-bool xy2_head_frame_ok(uint32_t raw, uint8_t shift) {
+static XY2_HOT bool frame_ok(uint32_t raw, uint8_t shift) { /* in SRAM: core 1 calls it for every frame */
     uint32_t w = (raw >> shift) & 0xFFFFu;
     return raw != 0 && raw != 0xFFFFFu && (w & 0x0303u) == 0x0101u && (w >> 8) == (w & 0xFFu);
 }
 
+bool xy2_head_frame_ok(uint32_t raw, uint8_t shift) { return frame_ok(raw, shift); }
+
 static bool head_ok(const xy2_t *c) {
     uint32_t m = c->cfg.status_mask | c->lim.status_mask_min, raw = c->in.head_status & 0xFFFFFu;
-    return xy2_head_frame_ok(raw, c->lim.status_shift) && (raw & m) == m;
+    return frame_ok(raw, c->lim.status_shift) && (raw & m) == m;
+}
+
+/* Core 1: every STATUS frame the platform reads. The check is head_ok()'s, on this frame. The masks and the shift
+ * are core 0's and change only while disarmed (CONFIG, a limits write); a frame judged while one changes may be
+ * counted either way, which a count can bear. The counts wrap: take differences. */
+XY2_HOT void xy2_head_rx(xy2_t *c, uint32_t raw) {
+    raw &= 0xFFFFFu;
+    uint32_t m = c->cfg.status_mask | c->lim.status_mask_min;
+    c->head_raw = raw;
+    c->head_frames = c->head_frames + 1u;
+    if (!(frame_ok(raw, c->lim.status_shift) && (raw & m) == m)) {
+        c->head_bad_raw = raw;
+        c->head_bad_frames = c->head_bad_frames + 1u;
+    }
 }
 
 static uint32_t aborts; /* LIST_END validates a list only if no abort happened during its walk */
@@ -889,7 +906,10 @@ static size_t dispatch(xy2_t *c, uint8_t t, uint16_t seq, const uint8_t *p, size
         wr16(q + 29, c->underruns);
         wr32(q + 31, c->lim.crc);
         q[35] = c->permit_drop;
-        return reply(XY2_R_STATUS, seq, q, 36, out, cap);
+        wr32(q + 36, c->head_frames);
+        wr32(q + 40, c->head_bad_frames);
+        wr32(q + 44, c->head_bad_raw);
+        return reply(XY2_R_STATUS, seq, q, 48, out, cap);
     case XY2_REPORT: {
         const xy2_report_t *r = &c->rep;
         q[0] = r->list;

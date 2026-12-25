@@ -209,7 +209,7 @@ def _run_on_core(blob, lim=None, start=(0, 11058), corr=None, cfg=None):
     req(xy2.EXECUTE, b"\x01")
     for _ in range(10000):
         st = req(xy2.STATUS)
-        if not xy2.STATUS_FMT.unpack(st)[0] & xy2.FL_BUSY:
+        if not xy2.STATUS_FMT.unpack_from(st)[0] & xy2.FL_BUSY:
             break
     rep = dict(zip(("list", "list_crc", "bed", "end", "fault", "ticks", "gate_frames", "gate_cells", "gate_longest",
                     "power_max", "underruns", "permit_drop", "records", "limits_hash"),
@@ -340,7 +340,7 @@ def run_to_end(card, limit=100000):
 
 def test_driver_runs_a_layer_on_the_core(program):
     card, dev, cfg = make(program)
-    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020003
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020004
     assert dev.pos == card.park()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()

@@ -66,6 +66,8 @@ def build() -> C.CDLL:
     lib.t_limits_ok.argtypes = [C.c_char_p]
     lib.xy2_head_frame_ok.restype = C.c_bool
     lib.xy2_head_frame_ok.argtypes = [C.c_uint32, C.c_uint8]
+    lib.t_head_rx.restype = None
+    lib.t_head_rx.argtypes = [P, C.c_uint32, C.c_uint32]
     lib.xy2_crc32.restype = C.c_uint32
     lib.xy2_crc32.argtypes = [C.c_char_p, C.c_size_t]
     lib.xy2_cobs_encode.restype = C.c_size_t
@@ -180,14 +182,21 @@ class CoreDevice:
 
     # core 1
     def run(self, n: int) -> None:
-        """n frames of core 1, keeping the list's frames."""
+        """n frames of core 1, keeping the list's frames. The head answers each one with the frame in hand."""
         while n > 0:
             k = min(n, 100)
             got = self.L.t_run(self.c, k, self._buf.ctypes.data, len(self._buf))
             if got and self.executed:
                 self.executed[-1]["frames"].append(self._buf[:got].copy())
+            self.L.t_head_rx(self.c, self.inp.head_status, k)
             self.frames_run += k
             n -= k
+
+    def head_rx(self, frames) -> None:
+        """STATUS frames from the head that fall between two polls: core 1 reads each one, and no poll looks at
+        them (the poll's frame, head_raw here, stays what it was)."""
+        for raw in frames:
+            self.L.t_head_rx(self.c, int(raw), 1)
 
     def _catch_up(self) -> None:
         """Without ticks_per_status: run the frames the clock says have passed, polling every 1 ms of them."""

@@ -54,6 +54,9 @@ MAX_PAYLOAD = 1024
 REC = struct.Struct("<BBHii")     # op, flags, rsv, a, b: 12 bytes
 HDR = struct.Struct("<BHH")       # type, seq, len
 STATUS_FMT = struct.Struct("<IHBIIIhhIHHIB")
+STATUS_HEAD_FMT = struct.Struct("<III")                     # follows it from firmware 2.0.4: head_frames,
+#                                                             head_bad_frames, head_bad_raw
+HEAD_NONE = 0xFFFFFFFF                                      # head_bad_raw when no frame has failed
 PONG_FMT = struct.Struct("<HIIIIIB")
 CONFIG_FMT = struct.Struct("<BHBBBBIBB")                    # 13 bytes; v1's 11 or 12 get NAK BAD_ARG
 NAK_FMT = struct.Struct("<HHI")
@@ -978,11 +981,19 @@ class Xy2Scan(ScanCard):
                                           self.status_mask, int(self.parity_data_only), self.bed), "CONFIG")
 
     def status(self) -> dict:
+        """The controller's STATUS (PROTOCOL.md section 4). head_frames and head_bad_frames count the head's status
+        frames the controller has read and the ones that failed its check; they wrap at 2**32, so take differences.
+        head_bad_raw is the last frame that failed. All three are None from firmware before 2.0.4."""
         rp = self._req(STATUS, where="STATUS")
         f = STATUS_FMT.unpack_from(rp)
         keys = ("flags", "fault", "list", "pos", "ticks", "head_status", "x", "y", "frames", "rx_errors", "underruns",
                 "limits_hash", "permit_drop")
-        self.st = dict(zip(keys, f))
+        st = dict(zip(keys, f))
+        st.update(head_frames=None, head_bad_frames=None, head_bad_raw=None)
+        if len(rp) >= STATUS_FMT.size + STATUS_HEAD_FMT.size:
+            n, bad, raw = STATUS_HEAD_FMT.unpack_from(rp, STATUS_FMT.size)
+            st.update(head_frames=n, head_bad_frames=bad, head_bad_raw=None if raw == HEAD_NONE else raw)
+        self.st = st
         return self.st
 
     def report(self) -> dict:
@@ -1251,8 +1262,20 @@ class Xy2Scan(ScanCard):
         """The last STATUS frame read, and what is wrong with it if it isn't a head's (for a fault's message)."""
         if not self.st:
             return ""
-        raw = self.st["head_status"]
-        why = head_frame_fault(raw, self.status_shift())
+        return self.frame_note(self.st["head_status"])
+
+    def frame_note(self, raw: int) -> str:
+        """A STATUS frame and what the controller's check has against it: not a head's frame, or a head's frame
+        with a bit the masks require reading 0."""
+        sh = self.status_shift()
+        why = head_frame_fault(raw, sh)
+        if why is None:
+            m = self.status_mask | (self.limits.status_mask_min if self.limits is not None else 0)
+            low = [b for b in range(20) if m >> b & 1 and not raw >> b & 1]
+            if low:
+                why = "a head's frame with required bit" + ("s " if len(low) > 1 else " ") + \
+                      ", ".join(str(b) for b in low) + " low (frame bits; the status word's bit 0 is frame bit " \
+                      f"{sh})"
         return f"STATUS frame 0x{raw:05X}" + (f": {why}" if why else "")
 
     def last_error(self) -> int:
@@ -1271,16 +1294,20 @@ class Xy2Scan(ScanCard):
             note.append("LASER_PG low (the board's laser side has no power)")
         if not fl & FL_HW_ARM:
             note.append("HW_ARM low (the board's own watchdogs)")
+        fault = st["fault"]
         if not fl & FL_HEAD_OK:
             note.append("head not OK: " + self.head_note())
+        elif fault == F_HEAD_STATUS and st["head_bad_raw"] is not None:
+            note.append("the head's status frame reads healthy now; the last one that failed the check was "
+                        + self.frame_note(st["head_bad_raw"]))
         if fl & FL_SERVICE:
             note.append("the SERVICE jumper is fitted")
-        fault = st["fault"]
         return dict(permit=bool(fl & FL_PERMIT), waiting=waiting, safety_ok=bool(fl & FL_SAFETY_OK),
                     armed=bool(fl & FL_ARMED), busy=bool(fl & FL_BUSY),
                     fault=FAULT_NAMES.get(fault, str(fault)) if fault else "",
                     cause=[k for bit, k in PD_KEYS if st["permit_drop"] & bit] if fault == F_PERMIT else [],
-                    note="; ".join(note))
+                    note="; ".join(note), head_frames=st["head_frames"], head_bad_frames=st["head_bad_frames"],
+                    head_last_bad="" if st["head_bad_raw"] is None else self.frame_note(st["head_bad_raw"]))
 
     def layer_report(self) -> dict:
         """The end-of-list report for the list loaded last (PROTOCOL.md §4.1), with the frames that were planned."""
@@ -1396,6 +1423,11 @@ class FakeXy2Device:
         self.laser_pg = True
         self.hw_arm = True
         self.head_raw = head_frame()                               # a healthy head: 0xFDFD at the documented place
+        self.head_frames = 0                                       # the head's status frames read, and the ones that
+        self.head_bad_frames = 0                                   # failed the check; both wrap (firmware 2.0.4)
+        self.head_bad_raw: Optional[int] = None                    # the last frame that failed
+        self._head_seen = 0                                        # the device's frames already in the two counts
+        self._ticks_passed = 0                                     # with ticks_per_status: the frames STATUS has run
         self.permit_drop = 0
         self.pos = (0, 0)
         self.frames = 0
@@ -1457,12 +1489,29 @@ class FakeXy2Device:
     def set_inputs(self, **kw) -> None:
         """Change board inputs (safety_ok, permit, host_ok, o2_ok, valve_open, service, laser_pg, hw_arm,
         head_raw) and act on them as the firmware's 1 ms poll would."""
+        self._head_count()                                         # the frames so far, with the head as it was
         for k, v in kw.items():
             if not hasattr(self, k):
                 raise AttributeError(k)
             setattr(self, k, v)
         self._advance()
         self._poll()
+        self._head_count(1)
+
+    def _head_count(self, extra: int = 0) -> None:
+        """Count the head's status frames since the last look, each one the frame in hand: one for every 10 us of
+        the device's own time (the clock's, or the ticks STATUS has run), and `extra` for the frame the C core's test
+        device runs after each packet and each set_inputs(), so the two count alike."""
+        ticked = self.ticks_per_status is not None
+        now = self._ticks_passed if ticked else int(round((self.clock() - self.boot) / TICK))
+        d = max(0, now - self._head_seen) + extra
+        self._head_seen = max(now, self._head_seen) + (0 if ticked else extra)
+        if not d:
+            return
+        self.head_frames = (self.head_frames + d) & 0xFFFFFFFF
+        if not self._head_ok():
+            self.head_bad_frames = (self.head_bad_frames + d) & 0xFFFFFFFF
+            self.head_bad_raw = self.head_raw & 0xFFFFF
 
     def _poll(self) -> None:
         if self.run is None and not self.armed:
@@ -1566,10 +1615,10 @@ class FakeXy2Device:
             ptype, seq, p = parse_packet(frame)
         except ValueError:
             self.rx_errors += 1
-            return
+            return self._head_count(1)
         if ptype not in COMMANDS:
             self.rx_errors += 1
-            return
+            return self._head_count(1)
         now = self.clock()
         if (self.armed or self.run is not None) and self.last_rx is not None and \
                 (now - self.last_rx) * 1000.0 > self.cfg["host_timeout_ms"]:
@@ -1581,8 +1630,12 @@ class FakeXy2Device:
                 self._abort(F_HOST_TIMEOUT)
         self.last_rx = now
         self.log.append((ptype, seq))
+        if ptype == STATUS and self.ticks_per_status:
+            self._ticks_passed += self.ticks_per_status
+        self._head_count()
         self._advance(self.ticks_per_status if (ptype == STATUS and self.ticks_per_status) else None)
         self._handle(ptype, seq, p)
+        self._head_count(1)
 
     def _handle(self, t: int, seq: int, p: bytes) -> None:
         ack = lambda: self._reply(seq, R_ACK)                     # noqa: E731
@@ -1611,7 +1664,8 @@ class FakeXy2Device:
             self._reply(seq, R_STATUS, STATUS_FMT.pack(
                 self._flags(), self.fault, run["list"] if run else 0, 0, run["elapsed"] if run else self.done_ticks,
                 self.head_raw, x, y, self.frames & 0xFFFFFFFF, self.rx_errors & 0xFFFF, self.underruns,
-                self.lim.hash, self.permit_drop))
+                self.lim.hash, self.permit_drop) + STATUS_HEAD_FMT.pack(
+                self.head_frames, self.head_bad_frames, HEAD_NONE if self.head_bad_raw is None else self.head_bad_raw))
         elif t == REPORT:
             r = dict(self.rep)
             if self.run is not None:

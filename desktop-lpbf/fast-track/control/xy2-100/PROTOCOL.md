@@ -113,6 +113,14 @@ running list stops with HEAD_STATUS within the 1 ms poll, with no mask set at al
 slot are not checked: only Novanta's manual gives them. If the lab's head turns out to frame its word differently,
 ARM stays refused until `status_shift` says where the word is (§6).
 
+**The poll acts on one frame, and the frames are counted** (firmware 2.0.4). The 1 ms poll looks at the last frame
+received, about one in a hundred, and a single frame that fails the check stops the list and disarms the
+controller. How often a frame from this head fails is not known. So core 1 hands every frame it reads to
+`xy2_head_rx()`, which counts it and counts it again if it fails the check the poll makes (the fixed bits and the
+masks). STATUS reports both counts and the last frame that failed (§4). If the count rises on the bench with a
+healthy head, the poll should wait for more than one bad frame before it stops a list (the system review's F23
+proposes three polls running); that rule is not in the firmware yet, because it depends on this measurement.
+
 There is no gate-polarity field. GATE_OUT is active high by the board's parts (`spec.md` §3a), so "gate off" on
 the wire never depends on a setting.
 
@@ -290,6 +298,12 @@ A run with no gate-on time (`off_h ≤ on_h`) is never lit and has no run check.
 | `rx_errors`, `underruns` | u16 × 2 | dropped packets; producer underruns |
 | `limits_hash` | u32 | the limits block's CRC-32 in use |
 | `permit_drop` | u8 | at the last PERMIT fault, what was missing: bit 0 O₂ (IN1), bit 1 sample valve (IN2), bit 2 host (GP20), bit 3 the latch open with P1 and P2 both true (the dwell timer, or RESET not pressed) |
+| `head_frames` | u32 | STATUS frames read from the head since boot (wraps; firmware 2.0.4, as the two below). No more than `frames`: the PIO drops a frame when its receive FIFO is full |
+| `head_bad_frames` | u32 | the ones among them that failed the head check (§2.1: the fixed bits and the masks), armed or not (wraps). Take differences of both counts |
+| `head_bad_raw` | u32 | the last frame that failed it, raw; `0xFFFFFFFF` if none has since boot |
+
+The reply is 48 bytes from firmware 2.0.4 and was 36 before. A host reads the first 36 as before, and the driver
+reports the three new fields as `None` when they are absent.
 
 ### 4.1 REPORT reply (FW-12: what ran)
 
@@ -349,6 +363,12 @@ A latched fault needs RESET_FAULT, then ARM.
   be rewritten for it before the controller can arm. Unplug J2, then switch the head's ±15 V off: both must read
   all ones and NAK `HEAD`. The PIO samples STATUS 100 ns after each rising CLK edge; if the cable and transceivers'
   round trip puts the head's bit later, move the `in` into the low phase (`firmware/pico/xy2_100.pio`).
+- How often a status frame fails (§2.1): with the head powered, read `head_frames` and `head_bad_frames`, let the
+  controller run for ten minutes with the steppers and the valves working as in a build, and read them again. The
+  difference in `head_bad_frames` should be zero. If it is not, `head_bad_raw` shows the last frame that failed
+  (the driver's `controller()["head_last_bad"]` says what was wrong with it), and a build will stop each time the
+  1 ms poll meets such a frame: about one stop for every hundred failed frames if they come singly, more if they
+  come in runs. That is the number that decides whether the poll needs to wait for several bad frames in a row.
 - Which bits of the status word are PowerOK, TempOK and the two PosAcks (the driver's `status_bits`: 7, 6, 4 and 3,
   from the RTC manuals; Novanta's table swaps the two PosAcks): watch `head_status` while the head's ±15 V supply
   comes up from 0 and while the head moves. Then write PowerOK and TempOK into `status_mask_min` with the SERVICE

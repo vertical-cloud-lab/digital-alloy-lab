@@ -62,6 +62,11 @@ int t_limits_ok(const uint8_t *raw) {
 }
 
 /* Run n frames of core 1; copy the list's frames (in_list) into buf (up to cap). Returns how many list frames ran. */
+/* n STATUS frames from the head, all `raw`, as core 1's loop hands them over on the Pico. */
+void t_head_rx(xy2_t *c, uint32_t raw, uint32_t n) {
+    while (n--) xy2_head_rx(c, raw);
+}
+
 uint32_t t_run(xy2_t *c, uint32_t n, xy2_frame_t *buf, uint32_t cap) {
     uint32_t k = 0;
     for (uint32_t i = 0; i < n; i++) {

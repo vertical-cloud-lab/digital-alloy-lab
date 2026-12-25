@@ -12,6 +12,8 @@ ScanCard.controller() returns None), so the supervisor calls them whatever card 
     laser_mode(sup, sta)         arm(), after configure() and before emission is enabled; and while armed
     load_list(sup, k, layer)     in place of scan.load_layer(): before it, the RESET prompt again if the permit
                                  dropped in the pause, and any other latched fault by its name (before_list)
+    head_frames(sup, c, where)   at each of these looks and at stand_down(): a warning in the log when the
+                                 controller's count of the head's failed status frames has risen
     start_list(sup, k)           in place of scan.start(): a refusal is a fault under its own name
     after_list(sup, k, row)      after each layer's wait: the fault and the end-of-list report
     stand_down(sup)              finish(), before the vent shuts the sample valve; and safe_stop()
@@ -176,11 +178,31 @@ def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
                     sup.clock.now(), dict(waiting=list(c["waiting"]))) from None
 
 
+def head_frames(sup, c: Optional[dict], where: str) -> None:
+    """Log a rise in the controller's count of the head's status frames that failed its check (the review's F23;
+    firmware 2.0.4). The controller stops on the first such frame its 1 ms poll sees, and the poll sees about one
+    frame in a hundred, so a count that rises while lists still run to their end is the early sign of a STATUS line
+    that will end a build. A warning only: the controller's own fault is what stops a list."""
+    if not c or c.get("head_bad_frames") is None:
+        return
+    last = getattr(sup, "_scan_head_seen", None)
+    sup._scan_head_seen = (c["head_frames"], c["head_bad_frames"])
+    if last is None:
+        return
+    bad = (c["head_bad_frames"] - last[1]) & 0xFFFFFFFF
+    if bad:
+        n = (c["head_frames"] - last[0]) & 0xFFFFFFFF
+        sup.log.event("warning", "SCAN_HEAD_FRAMES", f"{where}: {bad} of the {n} status frames the scan controller "
+                      f"read from the head since its last look failed its check (the last one: {c['head_last_bad']})."
+                      " The controller stops on the first such frame its 1 ms poll sees", failed=bad, frames=n)
+
+
 def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
     scan = sup.m.scan
     c = scan.controller()
     if c is None:
         return
+    head_frames(sup, c, where)
     now = sup.clock.now
     if c["busy"]:
         raise Fault(Code.RTC_ERROR, f"{where}: the scan controller is still running a list", now())
@@ -266,6 +288,7 @@ def after_list(sup, k: int, row: Optional[dict] = None) -> Optional[dict]:
     sup.log.event("list", "REPORT", text, **{key: rep[key] for key in ("end", "fault", "cause", "frames", "planned",
                                                                        "gate_frames", "gate_longest_s", "underruns")})
     c = scan.controller()
+    head_frames(sup, c, f"layer {k}")
     if rep["end"] == "END" and rep["frames"] == rep["planned"] and not rep["fault"]:
         if c["fault"]:
             sup.log.event("warning", "SCAN_FAULT_AFTER_END", f"layer {k}: the list ran to its END, and the controller "
@@ -285,8 +308,10 @@ def stand_down(sup) -> None:
     paths that must finish."""
     scan = sup.m.scan
     try:
-        if scan.controller() is None:
+        c = scan.controller()
+        if c is None:
             return
+        head_frames(sup, c, "at the end of the run")
         scan.disarm()
     except Exception as e:               # noqa: BLE001  (safe_stop goes on whatever a dead link raises)
         sup.log.event("warning", "SCAN_DISARM", f"the scan controller was not disarmed: {e!r}")
