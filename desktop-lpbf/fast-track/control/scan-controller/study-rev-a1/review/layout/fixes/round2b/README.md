@@ -22,6 +22,18 @@ clearance (0.15 mm) from another net's pad; run at 0.32 mm it moved these vias t
 is worth a line in the skill (PR 650). Before and after at the buck's dividers:
 [`../../img/round2b_r2_r5.png`](../../img/round2b_r2_r5.png).
 
+Every moved via, round 2 above and round 2b below, for a check by eye:
+[`moved_vias-1.png`](moved_vias-1.png), [`moved_vias-2.png`](moved_vias-2.png)
+(drawn by [`../round2b_contact_sheet.py`](../round2b_contact_sheet.py)). I looked at all 28: each sits clear of
+the pads beside it and joins its pad by one short track.
+
+One thing a second look found: where an inner-layer track followed a moved via, the new piece meets the old track at
+a corner sharper than 90° in five places (R63, R52, R16, R13 and one of step 1's). Round 2 itself has 67 such
+corners from the first run of the mover (report, finding 12). They have no electrical effect. `--soft-corners` on
+`move_between_pad_vias.py` avoids them for step 2 (tried in a scratch copy: KiCad DRC 0 / 0 / 0, netlist 0 shorts
+and 0 opens); this board was built without it and is left as first committed, so anything started from it stays
+valid.
+
 Not changed by this: C12's via (the part is not fitted); the vias whose ring is within 0.20 mm of another net's
 pad without being between a part's pads (31 here, 47 in round 2, 28 in rev A: the same distance as any track that
 passes a pad); and findings 2, 5, 6 and 7 of the report.
@@ -48,6 +60,7 @@ simulations. The moved vias carry the same nets on the same layers, so neither s
 - `rev-a1-round2b-gerbers.zip`: 11 Gerbers, 2 drill files and the job file, plotted with `export.py`'s options.
 - `moves-1-mover-at-0.20.json`, `moves-2-between-pads.json`: every via moved, from where to where.
 - `checks/`: the results above as JSON.
+- `moved_vias-1.png`, `moved_vias-2.png`: the contact sheets.
 
 To order this instead of round 2: this zip, rev A's placement file, and the BOM with patch 01. Run it through JLCDFM
 first, as was done for round 2.

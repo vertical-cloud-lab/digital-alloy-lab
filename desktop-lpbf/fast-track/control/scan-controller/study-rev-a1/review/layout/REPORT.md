@@ -61,6 +61,7 @@ candidates and the stock of all 84 BOM lines.
 | All 190 fitted parts: footprint, pin 1, polarity, rotation | JLC's library footprint for each part number placed from its placement row; makers' pin tables against the schematic | 190 of 190 land on their pads. [`footprints/REPORT.md`](footprints/REPORT.md) |
 | The placement file and the Gerbers share one coordinate frame | From the order files alone (`scripts/cpl_vs_paste.py`): for each two-pad part, the placement point against the two nearest openings in the paste Gerber | 138 of 138 points lie at the middle of their two openings, within 0.001 mm. A shifted origin, a flipped axis or a mirrored board would fail every one |
 | J1, J3, J4 holes | KEFA's drawings, read twice | 1.60 mm and 1.40 mm are the maker's own "PCB hole" figures; the drill file has 1.6 × 2 and 1.4 × 9 |
+| The job file in the zip | Read | 4 layers, 1.6 mm, 166.1 × 100.1 mm. It lists KiCad's default stack (three 0.48 mm dielectrics), not the JLC04161H-7628 stack the spec names. JLC builds what the order form says, so the stack has to be picked there; nothing on this board depends on impedance |
 | KiCad DRC with schematic parity | `kicad-cli pcb drc --schematic-parity --all-track-errors` | 0 errors, 0 unconnected, 0 parity. 100 warnings: 85 silkscreen over copper, 12 silkscreen near the edge, 2 slivers on In2.Cu, 1 loose track end 0.1 mm long at (81.18, 30.10) |
 | Vias in pads | From the Gerbers | 294 holes in or touching a pad in rev A, 4 in round 2 (U1's thermal vias, intended) |
 | Isolation between the four domains | Smallest copper gap per domain pair on each layer, from the Gerbers | 3.5 mm across every barrier on every layer. Closer only at the two isolated converters, PS1 and PS2: 0.94 mm between each one's pins 2 and 3, 1.5 mm from pin 3 to the +5V track at pin 2, 2.2 mm from pour to pin. Identical to rev A, pad for pad. A second count from the board file lists every pair of copper items of two domains under 3.5 mm: all are at PS1 or PS2 |
@@ -69,7 +70,7 @@ candidates and the stock of all 84 BOM lines.
 | Thin copper and slivers | Copper narrower than 0.15 mm and longer than 0.3 mm, each layer | None on either board. KiCad's two "slivers" are wedge tips 0.2 × 0.04 mm |
 | Ground plane and return paths | Slots in the In1 plane; track length not over its reference plane | Longest slot that isn't a barrier: 3.7 mm (rev A 6.3). Track not over its reference: top 183 mm of 1532 (rev A 107 of 1184), bottom 304 of 1018 (rev A 255 of 948). More than rev A in step with the added track, no long new run |
 | Decoupling | Distance from every capacitor's ground pad to its ground via | Within 0.45 mm of the pad edge for all but C19 (1.8 mm) and C66 (1.3 mm). The moves added 0.4 to 1.4 mm per pad |
-| Thermal relief | Pad-to-pour connection of every pad | Spokes (0.4 mm, gap 0.3 mm) on every pad, through-hole pins included, except the three that should be solid: U1's and U22's heat pads and the mounting holes |
+| Thermal relief | The pours' settings in the board file, then measured on the Gerber copper: the share of a thin ring around each pad that is pour (`scripts/thermal_relief.py`) | Spokes (0.4 mm across a 0.3 mm gap) on every pad that meets a pour: 168 surface-mount pads and the 14 through-hole ground pins of J1, J3, J4, J6, J7, J9, JP1, PS1 and PS2 on all four layers. Solid only where it should be: U1's and U22's heat pads. Three ground pins in the middle of a pin row (U11.3, U53.4, U57.2) meet no pour and go to their via by a track. The mounting-hole pads meet no pour at all (finding 11) |
 | Neck-downs | Narrowest track per net, both boards | Unchanged except +24V, 0.6 → 0.3 mm on a 1.8 mm stub that feeds only R4 (100 kΩ) |
 | Vias per net | Count per net on both boards | No net has fewer vias than in rev A. Seven signal nets have one or two more (ARM, AUX1_RAW, DAC_CS, DAC_MOSI, DAC_SCLK, DWELL_WIN, LASER_PG), from the connections that were made again. Round 2b has round 2's counts |
 | RS-422 pairs to the scan head | Length of both lines of each pair | 22 to 35 mm, mismatch up to 11 mm (rev A up to 10 mm): nothing at 2 MHz |
@@ -193,6 +194,9 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 | The via fixes leave the circuit as it was (round 2b) | KiCad DRC with schematic parity | The netlist rebuilt from round 2b's order zip, two ways; the zip compared with round 2's picture by picture; the repo's order gate | Yes: 0 shorts, 0 opens, no spot away from a moved via |
 | A track 0.33 mm from MH4's pad (finding 11) | My measurement from the board file | KiCad's rule engine with a 0.5 mm rule between mounting pads and tracks or vias: one hit, XY_SYNC at MH4, 0.327 mm | Yes |
 | Parts land on their pads | JLC's library footprints placed from the placement rows onto the board file's pads: 190 of 190 | The placement points against the paste Gerber in the order zip, with no board file: 138 of 138 two-pad parts centered on their openings | Yes |
+| Thermal spokes, not solid joins | The pours' and pads' settings in the board file | The pour copper in the Gerbers around each pad: 210 pad faces show 5 to 39 % of the ring as copper (spokes), 2 show all of it (U1's and U22's heat pads) | Yes. My first run of the second way used the pads' bounding boxes and misread round pads; it is corrected, and it showed that the mounting-hole pads meet no pour, which the first version of this report had wrong |
+| C3 to U1's input pin: 5.4 mm in rev A, 7.6 mm in round 2 (finding 6) | Path search on the tracks | The same segments listed and summed by hand: 1.98 + 2.31 + 1.08 + 0.10 = 5.47 mm, and 1.10 + 1.10 more in round 2 = 7.67 mm | Yes |
+| Silkscreen lines are 0.12 mm wide (finding 7) | Text settings in the board file | The stroke widths in the silkscreen Gerber of the order zip: 8,897 of 10,884 strokes are under 0.15 mm, 8,212 of them 0.12 mm | Yes |
 | LED polarity | Helper's landing script | My own reading of JLC's pad positions and pin names | Yes |
 | J1, J3, J4 hole sizes | Helper's reading of KEFA's drawings | My own reading | Yes |
 | README's round 2 results | | KiCad 0/0/0: same. No via within 0.10 mm of a pad: same (closest 0.102 mm). `paste` fails for two pads: same. One 0.1 mm track end and two slivers: same | Yes. Crosstalk and temperature were not rerun |
@@ -214,8 +218,8 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
   `02-order-gate-bare-test-pads.patch` (`order-overrides.json`), `03-generator-buck-capacitors-at-l1.patch`
   (`design.py`; it only takes effect when the board is generated again, which places and routes everything anew, so
   it is for rev B and not for round 2).
-- [`fixes/round2b/`](fixes/round2b/): round 2 with the via fixes made, its order zip, the list of moved vias and
-  the check results. `fixes/make_round2b.sh` builds it from `round2/` (which it only reads),
+- [`fixes/round2b/`](fixes/round2b/): round 2 with the via fixes made, its order zip, the list of moved vias, a
+  picture of each one before and after, and the check results. `fixes/make_round2b.sh` builds it from `round2/` (which it only reads),
   `fixes/move_between_pad_vias.py` is the second step's tool, and `fixes/check_round2b.sh` reruns its checks.
 - [`stock/`](stock/), [`footprints/`](footprints/): items 4 and 3, each with its own report, tables and scripts.
 - [`buck/`](buck/): the 5 V rail model (`buck_rail.py`, needs ngspice), its figure and numbers.
@@ -223,6 +227,7 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
   `gerber_netlist.py`, `raster_netlist.py`, `negative_control.py`, `gerber_image_diff.py`, `copper_model.py`,
   `copper_checks.py`, `via_pad_distance.py`, `via_other_net.py`, `vias_between_pads.py`, `layout_review.py`,
   `rail_path.py`, `test_repair.py`, `rework_room.py`, `mounting_holes.py`, `sharp_corners.py`, `cpl_vs_paste.py`,
+  `thermal_relief.py`,
   `closeup.py`, and
   `check_board.sh` with `check_summary.py`, which run the DRC, the Gerber netlist, the via checks and the comparison
   on any candidate board. `round3_netlist.py`, `round3_pad_nets.py` and `check_round3.sh` are for section 7.
