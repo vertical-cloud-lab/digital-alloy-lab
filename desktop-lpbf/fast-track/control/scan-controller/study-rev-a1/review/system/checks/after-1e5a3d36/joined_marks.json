@@ -16,6 +16,7 @@
    "taken": true,
    "gate_runs": 6,
    "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": 0.3,
    "fault": "none",
    "longer_than_the_limit": false
   },
@@ -29,6 +30,7 @@
    "taken": true,
    "gate_runs": 6,
    "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": 3.62,
    "fault": "none",
    "longer_than_the_limit": false
   },
@@ -36,6 +38,7 @@
    "taken": true,
    "gate_runs": 1,
    "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": null,
    "fault": "none",
    "longer_than_the_limit": false
   },
@@ -55,6 +58,14 @@
    "taken": false,
    "refused_by": "the controller",
    "why": "NAK LIMIT rule GATE_LONG",
+   "longer_than_the_limit": false
+  },
+  "8. as 1, with the mark delay set to 0.26 ms": {
+   "taken": true,
+   "gate_runs": 6,
+   "longest_gate_on_ms": 61.26,
+   "shortest_gap_ms": 0.01,
+   "fault": "none",
    "longer_than_the_limit": false
   }
  },

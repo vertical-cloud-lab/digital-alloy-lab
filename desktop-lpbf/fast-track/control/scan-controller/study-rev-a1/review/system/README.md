@@ -123,7 +123,7 @@ the firmware).
 | `hold_resume.py` | PR 510's hold, resume and take-up on this board's driver | S13 |
 | `pr556_joined_run.py` | PR 556's own joined test of hold, resume and take-up, run from here and put in one table | S13 |
 | `gate_on_runs.py` | the longest gate-on time per bed against the board's own timer | B1 |
-| `joined_marks.py` | marks that join: whether the gate-on limit holds a stretch of marks or only each one (the hole PR 556's own review found in B1's fix) | B1 |
+| `joined_marks.py` | marks that join: whether the gate-on limit holds a stretch of marks or only each one (the hole PR 556's own review found in B1's fix); and the shortest gap between gates that the rule lets through | B1, B4 |
 | `commissioning_lists.py` | whether PR 508's commissioning lists pass this controller | B1, B4, C1, C2 |
 | `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
 | `sequences_on_the_rig.py` | five faults in the middle of a layer on PR 556's own rig after its fixes: what stops, what is left, what the next run needs | item 2 |

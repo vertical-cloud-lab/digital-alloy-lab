@@ -14,7 +14,9 @@ written in:
 4. one 61 ms mark, as the control;
 5. case 1 with the scan program's mark delay set to 0 (it is 0.55 ms in the committed programs);
 6. case 1 with the laser-off delay set to 1.0 ms (it is 0.5 ms), longer than the gap to the next mark;
-7. case 5 with the driver's own check switched off, so that the list reaches the controller and its firmware answers.
+7. case 5 with the driver's own check switched off, so that the list reaches the controller and its firmware answers;
+8. case 1 with the mark delay set to 0.26 ms: the shortest gap between two gates that the rule lets through, which is
+   the gap the board's dwell timer has to open a fresh window after (finding B4).
 
 Each mark is 18.3 mm at 300 mm/s, inside the 40 mm bed and above the controller's speed floor. Cases 1 to 4 use the
 committed program's timing. Cases 5 and 6 change one number in it, as a scan program with its own timing would.
@@ -55,12 +57,14 @@ CFG = Config().for_bed(BED)
 
 
 def longest_run(gate):
+    """The longest unbroken gate-on run, the number of runs and the shortest gap between two runs, in frames."""
     g = (np.asarray(gate) > 0).astype(np.int8)
     if not g.any():
-        return 0, 0
+        return 0, 0, None
     d = np.diff(np.concatenate(([0], g, [0])))
     on, off = np.flatnonzero(d == 1), np.flatnonzero(d == -1)
-    return int((off - on).max()), int(len(on))
+    gap = int((on[1:] - off[:-1]).min()) if len(on) > 1 else None
+    return int((off - on).max()), int(len(on)), gap
 
 
 def layer(n, powers, joined):
@@ -99,8 +103,9 @@ def run(lay, host_check=True, **change):
             break
     st = card.status()
     fr = dev.list_frames()
-    frames, runs = longest_run(fr["gate"])
+    frames, runs, gap = longest_run(fr["gate"])
     return dict(taken=True, gate_runs=runs, longest_gate_on_ms=round(frames * xy2.TICK * 1e3, 2),
+                shortest_gap_ms=None if gap is None else round(gap * xy2.TICK * 1e3, 3),
                 fault=xy2.FAULT_NAMES.get(st["fault"], st["fault"]))
 
 
@@ -126,6 +131,8 @@ out = dict(
             run(layer(6, [200, 205, 210, 215, 220, 225], True), laser_off_delay=0.001),
         "7. as 5, with the driver's own check switched off":
             run(layer(6, [200, 205, 210, 215, 220, 225], True), host_check=False, mark_delay=0.0),
+        "8. as 1, with the mark delay set to 0.26 ms":
+            run(layer(6, [200, 205, 210, 215, 220, 225], True), mark_delay=0.00026),
     })
 for name, r in out["cases"].items():
     r["longer_than_the_limit"] = bool(r.get("taken") and r["longest_gate_on_ms"] > gmax[BED])

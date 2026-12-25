@@ -220,6 +220,16 @@ millisecond apart (should-fix as a bench step; a question, not a known fault; ad
   then 250 ms on and 1.3 ms off with JP2 fitted: no trip. Then step 8's long gate straight after: it must still
   trip inside its band. PR 649. If either fails it is a matter for the gate review, and it applies to every
   round of the board alike.
+- **The shortest gap the controller lets through is 10 µs (added 14:54 UTC).** Firmware 2.0.5 (PR 556,
+  `1e5a3d36`) limits a stretch of gate-on time, and a stretch ends when the gate is off for one 0.5 µs cell or
+  more. Through the driver, six 61 ms marks end to end at six powers come out as six gates of 61.3 ms: 0.30 ms
+  apart with the committed timing, and 0.01 ms apart (one frame) with the scan program's mark delay set to
+  0.26 ms; at 0.25 ms they join and are refused ([`checks/joined_marks.py`](checks/joined_marks.py), cases 1, 8
+  and 5; simulated, d40 bed, the same on firmware 2.0.4). The controller counts those as six gates of 61 ms,
+  each under its 67.8 ms limit. Whether U52 opens a fresh window after a gap of 10 µs is the question above at
+  its sharpest: if it does not, the board sees one gate of 366 ms and its timer cuts the layer. So the bench
+  step should end with the shortest gap, 61 ms on and 10 µs off. If the timer needs longer than that, the
+  controller's rule can take a least gap for a new stretch (PR 556), set from what the bench finds.
 
 **B3. A lost data pair is seen by nothing (later; no fix proposed on the board).**
 
