@@ -383,7 +383,8 @@ pKGFN's 2.7x on this score is having fewer chances to be fooled, not knowing mor
 **Claims touched, and by how much.** "At every budget" becomes "from about 12 full evaluations on,
 by the model's recommendation under either rule; before 8, only by the refined recommendation".
 The late lead is the robust part: it holds against either EIFN arm on both recommendation scores
-(against C's own runs with an interval excluding 0 at 14 to 23 but not at 24, finding 6). On the
+(against C's own runs the interval excludes 0 at nine of the ten budgets from 14 to 23, and not
+at 21 or 24; finding 6). On the
 oracle score there is no lead at any budget.
 
 **Smallest fix or check.** Wording, in recommendation 9 and the PR 468 description.

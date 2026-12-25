@@ -19,7 +19,7 @@ kg and drift in every replicate. ``--summary`` then reports
 
 * how often two replicates pick the same group and the same candidate (the code's rule: largest
   kg per cost; and the same with the drift removed: largest gain per cost);
-* how often a replicate's pick is the pick of the other replicates pooled (8 (R - 1) fantasies);
+* how often a replicate's pick is the pick of all replicates pooled (8 R fantasies);
 * the spread of a candidate's kg and gain across replicates next to their means;
 * whether the pooled drift differs from 0 (a fixed offset) or averages out (noise).
 
@@ -133,7 +133,9 @@ def summary() -> None:
          "candidates and window draws as the run had them. The acquisition step is repeated R times with only",
          "the fantasy normals redrawn; replicate 0 uses the run's own and must give the run's logged step.",
          "kg is the value the code computes, gain = kg - drift, and the rule is the largest value per cost over",
-         "all groups and candidates. 'Pooled' is the mean over the other R - 1 replicates.", "",
+         "all groups and candidates. 'Pooled' is the mean over all R replicates (8 R fantasies). Leaving the",
+         "replicate itself out of the pool would be cleaner, but between two near-tied candidates it makes every",
+         "replicate disagree with its own complement, so the pool includes it.", "",
          "## Which step is taken", "",
          "| seed | state | the run's logged group | replicate 0 reproduces it | groups picked by kg per cost over R replicates | "
          "pairs of replicates with the same group / same candidate | a replicate's pick is the pooled pick: group / candidate | "
@@ -149,7 +151,7 @@ def summary() -> None:
             pairs = [(a, b) for a in range(R) for b in range(a + 1, R)]
             sg = sum(picks[a][0] == picks[b][0] for a, b in pairs)
             sc = sum(picks[a][:2] == picks[b][:2] for a, b in pairs)
-            pooled = [pick(row, None, rule, exclude=r) for r in range(R)]
+            pooled = [pick(row, None, rule)] * R  # all R replicates pooled (8 R fantasies)
             pg = sum(picks[r][0] == pooled[r][0] for r in range(R))
             pc = sum(picks[r][:2] == pooled[r][:2] for r in range(R))
             for k, v, n in ((f"{rule}_g", sg, len(pairs)), (f"{rule}_c", sc, len(pairs)),
