@@ -1189,7 +1189,14 @@ class Xy2Scan(ScanCard):
         self.upload(lst, blob)
         self.list_no = lst
         self.last_records = blob
-        self.last_run = run_records(blob, start=self.park(), corr=self.correction)
+        # The plan starts where the controller's position is. That is the park point after every list that ran to
+        # its END, and wherever the mirrors stopped after one that was cut short (a fault, a STOP, a hold): planned
+        # from the park point, the first jump of the list after a cut one came out a few frames wrong, and the
+        # end-of-list report then read a whole layer as cut short. A list loaded while the other one runs starts at
+        # that one's end, the park point.
+        st = self.status()
+        start = self.park() if st["flags"] & FL_BUSY else (st["x"], st["y"])
+        self.last_run = run_records(blob, start=start, corr=self.correction)
         lt = layer_time(layer, self.timing)
         lt.update(info)
         lt["t_list_xy2"] = self.last_run["ticks"] * TICK

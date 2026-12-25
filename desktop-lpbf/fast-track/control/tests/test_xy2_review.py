@@ -461,6 +461,33 @@ def test_s11_a_card_with_no_report_is_left_alone(rig):
     assert all(e["code"] != "scan_reset" for e in r.log.events)
 
 
+@BOTH
+def test_s11_the_list_after_a_cut_one_is_planned_from_where_the_mirrors_stopped(square, kind):
+    """Found by the joined test with PR 510's hold (S13, tests/test_xy2_pr510.py): after a list that was cut short
+    the mirrors are not at the park point, and the driver planned the next list's first jump from there. That list's
+    report then came out a few frames off its plan, which the check above reads as a cut layer, so the redo of a held
+    layer was held again. The plan now starts from the position the controller reports."""
+    card, dev, cfg = make(square, kind)
+    lay = square.layer(0)
+    card.load_layer(lay, cfg.laser)
+    card.start()
+    for _ in range(5):
+        card.status()                                        # 20 ms of the list for each STATUS
+    card.stop()
+    cut = card.layer_report()
+    assert cut["end"] == "STOP" and 0 < cut["frames"] < cut["planned"]
+    assert (card.status()["x"], card.st["y"]) != card.park()
+    card.reset_fault()
+    card.load_layer(lay, cfg.laser)
+    card.start()
+    for _ in range(1000):
+        if not card.busy():
+            break
+    rep = card.layer_report()
+    assert rep["end"] == "END" and rep["frames"] == rep["planned"], rep
+    assert (card.status()["x"], card.st["y"]) == card.park()   # and a list that ran to its END leaves the beam parked
+
+
 # ---------------------------------------------------------------------------------------------------- S12
 def tight_limits(gate_ticks=50):
     lim = xy2.default_limits()
