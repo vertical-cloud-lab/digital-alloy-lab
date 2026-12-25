@@ -9,24 +9,124 @@ A finding is a **must-fix** if the board could fail, hurt someone, damage the la
 | 1 | 291 vias moved off pads | terminal holes too small, paste on unused test pads |
 | 2 | those two fixed | **5 V buck's output capacitors C4 and C5 are 136-139 mm from L1** (two reviewers, re-measured from the board files; also true of rev A). Must-fix. U50's part has no stock |
 | 3 | second path to the laser gate | dropped: adds hidden faults no start-of-day test can find |
-| 4 | from the placement review's `round2b_no1`: the board items below | being built (issue 551, 11:22 UTC) |
+| 4 | from the placement review's `round2b_no1`: items 1 to 5 of issue 551 (below). Item 6, RESET as a fifth 24 V input, was built and not kept | adversarial pass 1: seven part references printed away from their parts (should-fix, fixed); with item 6, a held RESET button sets the latch again after a dip of the field 24 V (must-fix, so item 6 was dropped). Pass 2: running |
 
-## Open findings (09:15 UTC, Dec 25; reviews still running)
+## Round 4 (issue 551, Dec 25, from 11:23 UTC)
 
-Round 4 starts from the placement review's `round2b_no1` (round 2b with No. 1 fixed) and adds the items marked "board". Off-board findings: `review/system/7-changes.md`; the firmware and supervisor ones are being fixed on PR #556.
+Everything is in [`round4/`](round4/): the schematic source (`design.py`), the board, the order files in [`round4/order/`](round4/order/), the checks and their results. Every number below is simulated, a model, calculated, read from a data sheet, or measured on the board files, as marked. Nothing was measured on a board.
+
+### What changed
+
+Round 4 is `review/placement/out/fix_no1/round2b_no1/` plus these, in the schematic source and the board together:
+
+| # | Change | How it was checked |
+|---|---|---|
+| 1 | U50 is C2859595, the same TI chip on a smaller reel. The gate optocouplers U20 and U21 are Lite-On 6N137S-TA1-L (C92651) | JLCPCB's assembly library has both (read live, below). Pins, enable polarity and LED current against Lite-On's data sheet: same pinout; 7 to 14 mA through the LED against 5 to 15 mA recommended (calculated). JLCPCB's library footprint lands pin 1 on pad 1 within 0.22 mm (measured) |
+| 2 | Q2 is a Nexperia BSS138P (C75547), threshold 0.9 to 1.5 V (data sheet). R8 and R9 are 4.7 kΩ | Only the Pico drives the two nets: 0.70 mA each (calculated), and the Pico guarantees 2.62 V at 2 mA (data sheet). U13 and U12 are inputs on them and need 2.0 V and 1.90 V. With the Pico's pad left as an input (erratum RP2350-E9), 100 kΩ left `GATE_REQ` at 2.19 V, which reads high; 4.7 kΩ holds it under 0.56 V (model and calculated) |
+| 3 | C79, an unfitted 10 nF 0603 footprint from `GATE_OUT` to `GND_L`, 2.5 mm from J3 pin 1's pad (measured) | Not in the BOM or the placement file; marked not fitted on the board. If it is ever fitted, 10 nF behind R34's 100 Ω slows the gate edge to about 1 µs (calculated), so leave it empty unless a bench finding asks for it |
+| 4 | Silkscreen: each test point's signal name beside its pad; pin numbers and names at J1, J3, J4 and J9; "5 V max" at IN4; RESET at SW2; the two jumpers named | 24 of 24 test points have their own name as the nearest text; no text's strokes touch another's or cross an outline; 268 of 297 texts are 1.0 mm by 0.15 mm or larger, 25 are 0.8 mm and 4 (J3's pin numbers) 0.7 mm, each where 1.0 mm did not fit; every part's reference is within 1.0 mm of its own part |
+| 5 | XY_SYNC is 1.10 mm from MH4's pad (was 0.327 mm). The pours stand 1.0 mm (outer layers) and 0.5 mm (inner layers) from all four mounting pads | Measured on every layer: nothing is closer than 0.5 mm to a mounting pad; the nearest is XY_Y on In2 at 0.596 mm |
+
+**Item 6 went the "drop" way.** RESET as a fifth isolated 24 V input was built as a variant (J4 a 6-pin with the new terminal on pin 6, a fifth EL357N across barrier B3, SW2 kept, J9 removed). It needs no change to an isolation barrier, and it passes every board check. It is not kept because with the button held or stuck closed, a dip of the field 24 V of 2 ms or more clears the permit latch and sets it again with nobody pressing: IN1 and IN2 come back first, so the latch's clock edge finds the permits true (simulated twice with independent decks). SW2 and J9 stay cleared in that case. The switch that builds the variant stays in `design.py`, off (`RESET_INPUT`); the evidence is in [`round4/circuit-checks/README.md`](round4/circuit-checks/README.md#item-6-reset-as-a-fifth-isolated-24-v-input-built-checked-not-kept) and [`round4/adversarial/pass1.md`](round4/adversarial/pass1.md). See "Still open", No. 11.
+
+**Left out, as asked:** the chassis tie at J3 (No. 6: it goes from J3 pin 2 to the hood's stud, off the board) and everything rated "later" that needs rerouting a gate, supply or isolation net.
+
+### What each check found: rev A, round 2, round 4
+
+One script runs every board check on all three boards ([`round4/checks/`](round4/checks/); the full table, in 12 sections, is [`TABLE.md`](round4/checks/TABLE.md)). The circuit simulations are in [`round4/circuit-checks/`](round4/circuit-checks/). Round 2 has rev A's circuit, so its circuit rows are rev A's.
+
+| Check | Rev A | Round 2 | Round 4 |
+|---|---|---|---|
+| KiCad DRC with schematic parity: errors / unconnected / parity differences | 199 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+| DRC warnings | 93 | 100 | 22 |
+| Netlist rebuilt from the Gerbers, two ways: shorts / opens | 0 / 0 | 0 / 0 | 0 / 0 |
+| Order gate on the board's own files | passes with 291 vias in pads overridden | passes with the layout review's two patches and one override | passes on its own files with the same override (no paste on the Pico's two bare test pads, which is intended) |
+| `placement_check.py --baseline`: failing checks rated "should"; exit with round 2 as the baseline | 7; 1 | 7; 1 | 0; 0 |
+| Isolation: copper of one domain over another's | 0 mm² | 0 mm² | 0 mm² |
+| Isolation: smallest gap between two domains' tracks, vias and pours | 2.827 mm | 2.827 mm | 2.827 mm |
+| Isolation barrier rule areas | 10 | 10, as rev A | the same 10, identical point for point to the start board's |
+| 5 V buck: ripple at L1 (simulated, two models) | 52.2 / 32.8 mV | 49.2 / 32.3 mV | 7.4 / 4.3 mV |
+| Crosstalk, worst pair, share of its limit (model) | 46.7 % | 46.7 % | 46.7 % |
+| Ringing, largest overshoot (model) | 0.055 V | 0.056 V | 0.057 V |
+| Thermal: hottest point over all cases; smallest part margin (model) | 89.9 °C; -4.9 K | 90.0 °C; -5.0 K | 90.1 °C; -5.1 K |
+| Via holes in a pad / under 0.20 mm from a pad | 289 / 308 | 0 / 18 | 0 / 0 |
+| Mounting pads: tracks and pours closer than 0.5 mm | 17 (track 0.327 mm, pour 0.3 mm) | 17 | 0 (track 0.596 mm, pour 0.5 mm) |
+| Silkscreen texts under 1.0 mm high | 232 | 232 | 29 |
+| Texts whose strokes touch another text / cross an outline | 37 / 55 | 37 / 55 | 0 / 0 |
+| Test points with their own signal name beside them | 0 of 24 | 0 of 24 | 24 of 24 |
+| Part references printed more than 1.0 mm from their own part | 0 | 0 | 0 |
+| Sharp track corners / KiCad track-angle hits | 4 / 12 | 67 / 146 | 72 / 164 |
+| Gate: on with no request in power-up and supply drop-out runs (simulated) | 58 of 1,035 at the 2N7002's 2.5 V maximum | as rev A | 0 of 6,210 over the BSS138P's range |
+| Gate: turn-on / turn-off delay, slowest corner (simulated) | 142.0 / 144.0 ns | as rev A | 142.0 / 144.0 ns at 25 °C; 167.0 / 168.9 ns with the Lite-On part's limit over -40 to 85 °C |
+| Gate: level at J3, frames-stop and heartbeat-stop times, and the permit section's 21 numbers (simulated) | reference | as rev A | equal to rev A's |
+| Solder-fault list with the gate review's numerical fix: faults; dangerous / indeterminate / degraded / latent / no effect / fail-safe (simulated) | 423; 53 / 29 / 30 / 88 / 85 / 138 | as rev A (same circuit, same 157 pad pairs) | 426; 53 / 30 / 30 / 88 / 86 / 139 |
+
+**What got worse than round 2, and why.** Eight rows of the full table, and two circuit items:
+
+- **Ringing on XY_SYNC, 0.056 to 0.057 V (model).** The track is 0.7 mm longer (142.7 to 143.4 mm) because item 5 takes it around MH4's pad. No line recrosses a threshold.
+- **Thermal, four rows, at most +0.2 °C in any of the 30 cases (model; the cases are reported to 0.1 °C).** Same parts and power. Item 5 removes about 190 mm² of pour around the four mounting pads (top layer copper 83.47 to 82.95 %). The model's part margin was already negative on rev A (PS2, -4.9 K at the hottest case) and is 0.2 K lower.
+- **Sharp track corners 67 to 72, and KiCad's track-angle hits 146 to 164.** Both come with the start board `round2b_no1` (72 and 164), not from round 4's edits. Layout finding 12: no electrical effect.
+- **Texts whose box overlaps another text's box, 62 to 94.** KiCad's text boxes are taller than the drawn strokes, and names and references now stand in two lines at the test points. Strokes touching: 0.
+- **Gate delay over temperature, 25 ns more per edge (simulated).** Lite-On's limit is 100 ns over -40 to 85 °C where the old part's was 75 ns. Both edges move, so pulse width is unchanged. Quote 167 / 169 ns in the documents.
+- **One solder bridge, R13's two pads, goes from "no effect" to "indeterminate" in the typical case.** The Lite-On LED's lower forward voltage puts ARM at 1.87 V instead of 2.01 V. Its worst case is still "no effect". The three new faults are C79's and do nothing.
+
+### Order files
+
+[`round4/order/`](round4/order/), written by `round4/make_order.sh` through the order gate, with [`ORDER-FORM.md`](round4/order/ORDER-FORM.md) (the settings to tick) and `SHA256SUMS` for every file. The three to upload:
+
+| File | sha256 |
+|---|---|
+| `scan-controller-gerbers.zip` | `b23593fdf8dfc817828f8f173f9ccbd0ca59934d3348267146e02ef45fad7d24` |
+| `jlc/scan-controller-bom.csv` | `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a` |
+| `jlc/scan-controller-cpl.csv` | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` |
+
+Settings: 4 layers, 1.6 mm, ENIG, tented vias, Standard assembly on the top side, and the remark "The 4 vias in U1's thermal pad are intended (thermal vias). No other via is in a pad." Live stock for all 85 BOM lines is in [`order/stock.csv`](round4/order/stock.csv) (read from JLCPCB's and LCSC's public part pages, 13:43 to 13:49 UTC, with no sign-in): none is at zero and every line is enough for five boards. Four are under 1,000 at JLCPCB: J2 (C77838) 385, U50 (C2859595) 583, L1 (C83451) 915 and the Pico 2 (C41407547) 994. The new parts: C92651 98,145, C75547 281,471, and 4.7 kΩ C23162 over 21 million.
+
+### The adversarial passes
+
+A fresh helper that had not built the board tried to prove it wrong; what it found was fixed, and a fresh one looked again.
+
+| Pass | On | Found | Done |
+|---|---|---|---|
+| 1 ([report](round4/adversarial/pass1.md)) | the board of 13:03 UTC and the item 6 variant | Should-fix: seven part references printed 2.2 to 4.4 mm from their parts, beside another part. Must-fix if item 6 is kept: the held-button case above. Should-fix if kept: a 5-pin plug enters a 6-pin J4 one pin over, and the box cutout is 2 mm too narrow | References fixed (`86b8ba46`) and a check for them added to the harness. Item 6 dropped |
+| 2 | the final board (`dee7a5f9…`, commit `59c1d57d`) and its order files | running: started 14:03 UTC with two fresh helpers, one on the board and order files and one on the circuit. A first attempt at 13:38 was cut off, before either helper reported, when the run's allowance ran out | |
+
+### Still open after round 4
+
+On the board, for a later round (each needs a new part, a moved part or a rerouted net, or is a matter of judgment):
+
+- **No. 11, RESET with the lid on.** Not solved on the board. A 24 V button at the station, whether through item 6's input or through an optocoupler or relay on J9 inside the box (the whole-machine review's W2), sets the latch again by itself if it is held while the field 24 V dips. What would fix it: clock the latch on the button's release, or delay the latch's D input (not its clear) by more than the supply's return time. Either changes the permit logic, so the gate and whole-machine reviews should see it first. Until then: W2 as planned, the dip case added to the bring-up line "held on through a permit drop, it does not set it again", and the firmware's own PERMIT fault (which stays until the host clears it) is the second barrier.
+- **Common-mode rating of the gate optocouplers.** Lite-On gives 10 kV/µs with a 350 Ω load; R31 and R32 are 1 kΩ. Scaled by pull-up current, the output-high state has an estimated 3 to 4 kV/µs. 360 to 390 Ω at R31 would meet the rated condition for the gate channel; it changes the simulated gate edge, so it was not done.
+- **Q2's margin when hot.** At 70 °C its leakage leaves a factor of 4.7 in current but only 0.11 V of U21's output level (data sheet and calculated). If it leaks, the board disarms; it does not turn the gate on.
+- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more above its IN+ threshold turns the gate on in a laser-side supply event (simulated by that review). A fix needs a new part at `ARM_L`.
+- **Solder bridges to inspect for.** Pico pins 10 and 11 (still rated dangerous; a 1 kΩ in XY_STATUS would cure it, a what-if on no board). R12 or R13 bridged puts about 38 mA through the optocoupler's LED against a 20 mA absolute maximum (data sheet); ARM at TP15 reads 2.95 V normally and 1.87 V with R13 bridged (simulated). U54 pins 1 and 2 is unsettled in simulation.
+- **From the layout review, still in the board:** U57's via neighbors (5), C3's path to the buck's input pin (6), the sharp corners (12), J2's flange 2.2 mm short of the box wall (13; fixed off the board by a spacer frame or J2's own jack screws). And the Pico's RUN pin has no net or test point.
+
+On the bench, on the first round 4 board, with the laser disconnected:
+
+- The gate review's check in two parts (ramp the laser-side supplies up and down, and step +5V_L alone, with a scope on `GATE_OUT` and no request). Its optocouplers are a different part from the ordered board's, so the earlier result does not carry over. Repeat it armed, on every board that will drive a laser.
+- The gate review's two bring-up checks for the bridges the fault list scores too kindly, the start-of-day measurement of T_max and the host timeout, and the dwell timer under a build's train of gates (whole-machine review, B4).
+- Measure the laser's modulation input before J3 is plugged in (whole-machine review, S6). C79's footprint can take a divider resistor if it is a 5 V input.
+
+For the order: JLCDFM has not been run on the zip (it needs a sign-in), and a person should look at the silkscreen once, and at D3, C5 and C1 in JLCPCB's preview. If JLCPCB offers to turn D5, D6 or D9, decline (layout finding 10).
+
+## Open findings (updated 14:20 UTC, Dec 25)
+
+Off-board findings: `review/system/7-changes.md`; the firmware and supervisor ones are being fixed on PR #556.
 
 | No. | Finding | Level | From | State |
 |---|---|---|---|---|
-| 1 | C4 and C5 beside U2 instead of L1. Three models: 32-50 mV of ripple, still stable | should (was must) | three reviews | fixed and checked in `round2b_no1` |
-| 2 | U50 (C16360) out of stock | must | layout | C2859595, the same TI chip on a smaller reel |
-| 3 | Round 3's second gate channel: open R51 or R52 blinds both channels, and neither channel can be tested alone | must, for round 3 only | gate | drop round 3 as drawn; one-gate second channel only if it gets its own request pin and read-back |
+| 1 | C4 and C5 beside U2 instead of L1. Three models: 32-50 mV of ripple, still stable | should (was must) | three reviews | fixed in `round2b_no1`; in round 4: 7.4 mV (simulated) |
+| 2 | U50 (C16360) out of stock | must | layout | fixed in round 4: C2859595 |
+| 3 | Round 3's second gate channel: open R51 or R52 blinds both channels, and neither channel can be tested alone | must, for round 3 only | gate | round 3 dropped; one-gate second channel only if it gets its own request pin and read-back |
 | 4 | U27 pins 4 and 5 bridged | closed | gate | doesn't turn the gate on with no request |
-| 5 | Silkscreen: no test-point names, RESET, pin numbers or "5 V max" at IN4 | should | bring-up, layout, best practices | board |
+| 5 | Silkscreen: no test-point names, RESET, pin numbers or "5 V max" at IN4 | should | bring-up, layout, best practices | fixed in round 4 |
 | 6 | No GND_L tie to chassis at J3. Upset up to 2.3 us against about 5.4 us the laser needs (model) | should | installed | off the board: 4.7 nF 1 kV and 1 M from J3 pin 2 to the hood's stud. No chassis track can cross barrier B1 |
-| 7 | Plain 6N137 has no rated noise immunity | should | installed | board: 6N137S-TA1-L (C92651); check JLCPCB's assembly library |
-| 8 | Q2's threshold can let the gate on at power-up in the worst case | should | gate | board: BSS138-class part |
-| 9 | 28 vias too close to a neighboring pad, including R2 at the buck's feedback pin | should | layout | done in round 2b |
+| 7 | Plain 6N137 has no rated noise immunity | should | installed | round 4: 6N137S-TA1-L (C92651), in JLCPCB's assembly library. Its rating is given at 350 Ω and the board has 1 kΩ (above) |
+| 8 | Q2's threshold can let the gate on at power-up in the worst case | should | gate | fixed in round 4: BSS138P; 0 of 6,210 runs (simulated). The armed state is a separate open point (above) |
+| 9 | 28 vias too close to a neighboring pad, including R2 at the buck's feedback pin | should | layout | done in round 2b; round 4 has none under 0.20 mm |
 | 10 | HASL finish under 0.5 mm pitch parts | should | best practices | order form: ENIG |
-| 11 | RESET can't be pressed with the lid on | should | installed | button on the box wall, wired to J9 |
+| 11 | RESET can't be pressed with the lid on | should | installed, whole-machine (S4) | open. The button belongs at the operator station, not on the box wall. Round 4's isolated input for it was built and not kept (above) |
+| 12 | Mounting pads: XY_SYNC 0.33 mm and the pour 0.3 mm from the pads | later | layout (11) | fixed in round 4 |
 
 Edison (`edison/`): treat this gate chain as functional only. It can't be credited as a safety function under ISO 13849, so the separate E-stop, door and contactor circuit must be enough without it.
