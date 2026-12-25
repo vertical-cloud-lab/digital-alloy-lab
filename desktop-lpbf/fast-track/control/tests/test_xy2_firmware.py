@@ -247,9 +247,11 @@ def test_frames_match_render(program, layer, sky):
         assert rep[k] == want[k], k
 
 
-def test_frames_with_ramps_negative_on_delay_and_overlaps():
-    """MARK_RAMP, a negative laser-on delay (the gate opens before the run, which needs the lookahead), a laser-off
-    delay shorter than the polygon delays, overlapping windows, long moves past the ring, and a hold at each end."""
+def _ramp_cases(n=16, seed=5):
+    """Random lists for the frame comparison below, as (limits, where the list is run from, list). Three in four
+    fix the position with a JUMP_ABS before anything else, because a list whose first move is a mark is refused
+    (rule FIRST_MARK) and would not be run. One of those three jumps to the point the list is run from: no frames
+    for the executor, 222 for the walk, which starts at (0, 0). The fourth starts with whatever move comes first."""
     lim = xy2.default_limits()
     lim.on_delay_min = -600                                    # -300 us: 30 frames early
     lim.on_delay_max = 2000
@@ -257,12 +259,17 @@ def test_frames_with_ramps_negative_on_delay_and_overlaps():
     b = lim.beds[0]
     cx, cy = (b["x_min"] + b["x_max"]) // 2, (b["y_min"] + b["y_max"]) // 2
     R = xy2.rec
-    rng = random.Random(5)
-    for trial in range(12):
+    rng = random.Random(seed)
+    for trial in range(n):
         recs = [R(xy2.JUMP_SPEED, xy2.q16(50.0)), R(xy2.MARK_SPEED, xy2.q16(rng.choice([0.5, 3.7, 9.0]))),
                 R(xy2.SCANNER_DELAYS, rng.randrange(0, 20), rng.randrange(0, 50) | (rng.randrange(0, 50) << 16)),
                 R(xy2.LASER_DELAYS, rng.randrange(-600, 400), rng.randrange(-200, 600)), R(xy2.POWER, 3000),
                 R(xy2.DIGITAL_OUT, 1)]
+        lead = rng.randrange(4)
+        if lead == 0:
+            recs.append(R(xy2.JUMP_ABS, cx, cy))
+        elif lead < 3:
+            recs.append(R(xy2.JUMP_ABS, cx + rng.randrange(-6000, 6000), cy + rng.randrange(-6000, 6000)))
         for _ in range(rng.randrange(3, 30)):
             p = (cx + rng.randrange(-6000, 6000), cy + rng.randrange(-6000, 6000))
             k = rng.random()
@@ -279,13 +286,21 @@ def test_frames_with_ramps_negative_on_delay_and_overlaps():
             else:
                 recs.append(R(xy2.LASER_DELAYS, rng.randrange(-600, 400), rng.randrange(-200, 600)))
         recs += [R(xy2.POWER, 0), R(xy2.DIGITAL_OUT, 0), R(xy2.END)]
-        blob = b"".join(recs)
-        chk = xy2.check_list(blob, lim)
-        if chk is not None:
+        yield lim, (cx, cy), b"".join(recs)
+
+
+def test_frames_with_ramps_negative_on_delay_and_overlaps():
+    """MARK_RAMP, a negative laser-on delay (the gate opens before the run, which needs the lookahead), a laser-off
+    delay shorter than the polygon delays, overlapping windows, long moves past the ring, and a hold at each end."""
+    ran = 0
+    for lim, start, blob in _ramp_cases():
+        if xy2.check_list(blob, lim) is not None:
             continue
-        f, rep, _ = _run_on_core(blob, lim, start=(cx, cy))
-        fr = xy2.render(blob, start=(cx, cy))
+        ran += 1
+        f, rep, _ = _run_on_core(blob, lim, start=start)
+        fr = xy2.render(blob, start=start)
         _same_frames(fr, f)
+    assert ran >= 7, ran                                       # as many lists as ran before rule FIRST_MARK
 
 
 def test_wire_words_with_correction_and_mounting(L):
@@ -340,7 +355,7 @@ def run_to_end(card, limit=100000):
 
 def test_driver_runs_a_layer_on_the_core(program):
     card, dev, cfg = make(program)
-    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020005
+    assert card.pong["proto"] == 2 and card.pong["limits_state"] == 0 and card.pong["fw_version"] == 0x00020006
     assert dev.pos == card.park()
     card.load_layer(program.layer(0), cfg.laser)
     card.start()
@@ -663,11 +678,12 @@ def test_gate_long_refuses_a_window_that_reaches_back_past_the_last_stretch():
     assert rep["end"] == 1 and rep["gate_longest"] == _longest(alone, (x, y)) == 2000
 
 
-def _joined_list(rng, lim, start):
+def _joined_list(rng, lim, start, lead=xy2.JUMP_ABS):
     """A random list of the kind the review found: marks end to end, some as polylines and some a frame or two long,
     with POWER, NOP, WAIT, delay, speed and marker records and short jumps between them; laser-off delays from
     shorter than the laser-on delay (the gate drops) to the longest the limits allow, and laser-on delays over the
-    limits' whole range, negative ones too."""
+    limits' whole range, negative ones too. `lead` is the record that takes the list to `start` before its first
+    mark: a JUMP_ABS, a MOVE_ABS, or None for a list whose first move is its first mark."""
     R = xy2.rec
     cx, cy = start
 
@@ -683,8 +699,9 @@ def _joined_list(rng, lim, start):
 
     def speed():
         return R(xy2.MARK_SPEED, xy2.q16(rng.choice([4.0, 9.0, 20.0, 20.0])))
-    recs = [R(xy2.JUMP_SPEED, xy2.q16(40.0)), speed(), scanner(), laser(), R(xy2.POWER, 2000),
-            R(xy2.JUMP_ABS, cx, cy)]
+    recs = [R(xy2.JUMP_SPEED, xy2.q16(40.0)), speed(), scanner(), laser(), R(xy2.POWER, 2000)]
+    if lead is not None:
+        recs.append(R(lead, cx, cy))
     x, y = cx, cy
     for _ in range(rng.randrange(2, 30)):
         if rng.random() < 0.35:                                  # a frame or a few: windows out of list order
@@ -743,8 +760,9 @@ def test_no_accepted_list_holds_the_gate_past_the_beds_limit():
     """The property GATE_LONG is for: whatever list passes LIST_END, the longest gate-on stretch in its REPORT is at
     most the bed's gate_on_max, on the C core, on the Python fake and in render. Many of the lists that pass have
     runs joined into one stretch (a stretch longer than any one window), so the stretch is what is being held.
-    Every list here jumps to its first mark: the walk starts a list at (0, 0) and the executor where the mirrors
-    are, so a mark that is a list's first move is not covered by this property."""
+    Every list here jumps, before its first mark, to the point it is run from. Lists run from anywhere else in the
+    box, and lists whose first move is a mark (rule FIRST_MARK), are in
+    test_no_accepted_list_holds_the_gate_past_the_limit_from_any_start."""
     ran = joined = near = 0
     for trial, (lim, start, blob) in enumerate(_joined_cases(4000, 7)):
         if xy2.check_list(blob, lim) is not None:
@@ -871,3 +889,176 @@ def test_limits_board_gate_max_has_a_ceiling_in_c_and_python(L):
             dev.write(xy2.make_packet(xy2.LIMITS_WRITE, 5, lim.pack()))
             rt, _, rp = xy2.parse_packet(dev.read(4096)[:-1])
             assert (xy2.NAK_FMT.unpack(rp)[0] if rt == xy2.R_NAK else None) == code, (type(dev).__name__, ticks)
+
+
+# ---------------------------------------------------------------------------------------------------- first mark
+def _one_mark(lim, v, lead=()):
+    """Speeds, delays (none) and power, the records in `lead`, then one MARK_ABS to (x_max - 100, cy) on bed 0 at
+    v bits a tick. With no lead the mark is record 5 and the list's first move."""
+    b = lim.beds[0]
+    R = xy2.rec
+    head = [R(xy2.JUMP_SPEED, xy2.q16(50.0)), R(xy2.MARK_SPEED, xy2.q16(v)), R(xy2.SCANNER_DELAYS, 0, 0),
+            R(xy2.LASER_DELAYS, 0, 0), R(xy2.POWER, 1000)]
+    mark = R(xy2.MARK_ABS, b["x_max"] - 100, (b["y_min"] + b["y_max"]) // 2)
+    return b"".join(head + list(lead) + [mark, R(xy2.POWER, 0), R(xy2.END)])
+
+
+def _devices(lim):
+    return (xy2core.CoreDevice(ticks_per_status=5000, flash=lim.pack()),
+            xy2.FakeXy2Device(ticks_per_status=5000, flash=lim.pack()))
+
+
+def test_a_mark_before_the_lists_first_jump_is_refused():
+    """Both walks start every list at (0, 0); the executor starts it where the mirrors are. On the d40 bed with the
+    default limits, a list whose first move is a mark to (x_max - 100, cy) at 2.013 bits a tick is 13,633 bits long
+    from (0, 0): 67.73 ms of gate, inside the bed's 67.77 ms, so both walks passed it. After a GOTO to
+    (x_min + 100, cy) the same mark is 15,946 bits long, and the core held the gate on for 79.22 ms: past the bed's
+    limit and past the board's own 75.30 ms. Rule 19, FIRST_MARK, refuses a mark that comes before the list's first
+    JUMP_ABS or MOVE_ABS: both walks give (19, the mark's record), and the core and the fake NAK it at LIST_END."""
+    lim = xy2.default_limits()
+    b = lim.beds[0]
+    goto = (b["x_min"] + 100, (b["y_min"] + b["y_max"]) // 2)
+    limit = xy2.CELLS * b["gate_on_max"]
+    blob = _one_mark(lim, 2.013)
+    # the mark as the walk took it, and as the executor makes it from the GOTO point (render is its reference)
+    assert 0.99 * limit < _longest(blob, (0, 0)) <= limit
+    assert _longest(blob, goto) == 158440 > xy2.CELLS * lim.board_gate_max > limit         # 79.22 ms
+    assert xy2.check_list(blob, lim) == xy2core.check_list(blob, lim) == (19, 5)
+    assert xy2.R_FIRST_MARK == 19 and xy2.RULE_NAMES[19] == "FIRST_MARK"
+    for dev in _devices(lim):
+        with pytest.raises(xy2.Nak) as e:
+            _report_from(dev, blob, goto)
+        assert (e.value.code, e.value.rule, e.value.index) == (xy2.LIMIT, 19, 5), type(dev).__name__
+        assert str(e.value).startswith("0x12:") and dev.lists[1] is None                   # at LIST_END
+    # whatever its length from (0, 0), whatever records that do not move the mirrors come before it, and as a ramp
+    R = xy2.rec
+    for v, lead in ((2.6, ()), (20.0, ()), (2.013, [R(xy2.WAIT, 50)]), (2.013, [R(xy2.NOP), R(xy2.DIGITAL_OUT, 1)])):
+        blob = _one_mark(lim, v, lead)
+        assert xy2.check_list(blob, lim) == xy2core.check_list(blob, lim) == (19, 5 + len(lead)), (v, lead)
+    ramp = _one_mark(lim, 2.013, [xy2.rec_ramp(b["x_min"] + 100, goto[1], 500, 1500)])
+    assert xy2.check_list(ramp, lim) == xy2core.check_list(ramp, lim) == (19, 5)
+
+
+@pytest.mark.parametrize("lead", [xy2.JUMP_ABS, xy2.MOVE_ABS])
+def test_a_leading_jump_puts_the_first_mark_on_its_own_length(lead):
+    """The same list with a JUMP_ABS (or a MOVE_ABS) to (x_min + 100, cy) before the mark. The mark is then 15,946
+    bits long wherever the mirrors were, and that is the length both walks check: at 2.013 bits a tick it is 79.22 ms
+    of gate, refused as GATE_LONG at the mark by both walks and by the core and the fake at LIST_END; at 2.6 bits a
+    tick it is 61.34 ms, passes, and the core reports 61.34 ms from wherever it starts. Without the leading record
+    both lists are FIRST_MARK."""
+    lim = xy2.default_limits()
+    b = lim.beds[0]
+    cy = (b["y_min"] + b["y_max"]) // 2
+    first = [xy2.rec(lead, b["x_min"] + 100, cy)]
+    limit = xy2.CELLS * b["gate_on_max"]
+    slow, fast = _one_mark(lim, 2.013, first), _one_mark(lim, 2.6, first)
+    for v in (2.013, 2.6):
+        assert xy2.check_list(_one_mark(lim, v), lim) == xy2core.check_list(_one_mark(lim, v), lim) == (19, 5)
+    assert xy2.check_list(slow, lim) == xy2core.check_list(slow, lim) == (xy2.R_GATE_LONG, 6)
+    assert xy2.check_list(fast, lim) is None and xy2core.check_list(fast, lim) is None
+    for start in ((b["x_min"] + 100, cy), (0, cy), (b["x_max"], b["y_max"]), (b["x_min"], b["y_min"])):
+        assert _longest(slow, start) == 158440 > limit >= _longest(fast, start) == 122680
+        for dev in _devices(lim):
+            with pytest.raises(xy2.Nak) as e:
+                _report_from(dev, slow, start)
+            assert (e.value.code, e.value.rule, e.value.index) == (xy2.LIMIT, xy2.R_GATE_LONG, 6)
+            assert str(e.value).startswith("0x12:")
+        for dev in _devices(lim):
+            rep = _report_from(dev, fast, start)
+            assert rep["end"] == 1 and rep["fault"] == 0 and rep["gate_longest"] == 122680, (start, type(dev).__name__)
+
+
+def test_first_mark_comes_after_box_and_before_the_rules_that_use_the_length():
+    """Where FIRST_MARK sits among a record's checks, the same in C and in Python: after BOX (the point alone), and
+    before NO_SPEED, MARK_SHORT, POWER for a ramp's codes and the run's rules, so that none of them is decided on a
+    length taken from (0, 0)."""
+    lim = xy2.default_limits()
+    lim.beds[0]["y_min"] = -10                                   # a box with (0, 0) in it
+    b = lim.beds[0]
+    R = xy2.rec
+    head = [R(xy2.JUMP_SPEED, xy2.q16(50.0)), R(xy2.SCANNER_DELAYS, 0, 0), R(xy2.LASER_DELAYS, 0, 0)]
+    speed = R(xy2.MARK_SPEED, xy2.q16(20.0))
+    end = [R(xy2.END)]
+    for recs, want in (
+            (head + [speed, R(xy2.MARK_ABS, b["x_max"] + 1, 0)], (xy2.R_BOX, 4)),            # outside the box: BOX
+            (head + [R(xy2.MARK_ABS, 500, 500)], (19, 3)),                                   # no mark speed set
+            (head + [speed, R(xy2.MARK_ABS, 0, 0)], (19, 4)),                                # no length from (0, 0)
+            (head + [speed, xy2.rec_ramp(500, 500, 0, lim.power_max + 1)], (19, 4)),         # a ramp over power_max
+            (head + [speed, R(xy2.MARK_ABS, 500, 500), R(xy2.JUMP_ABS, 0, 0)], (19, 4)),     # a jump after it
+            (head + [speed, R(xy2.JUMP_ABS, 0, 0), R(xy2.MARK_ABS, 0, 0)], (xy2.R_MARK_SHORT, 5)),
+            (head + [speed, R(xy2.MOVE_ABS, 0, 0), xy2.rec_ramp(500, 500, 0, lim.power_max + 1)], (xy2.R_POWER, 5)),
+            (head + [speed, R(xy2.JUMP_ABS, 0, 0), R(xy2.MARK_ABS, 500, 500)], None)):
+        blob = b"".join(recs + end)
+        assert xy2.check_list(blob, lim) == xy2core.check_list(blob, lim) == want, want
+
+
+def _any_start_cases(n, seed):
+    """Random lists as _joined_cases', run from anywhere: the GOTO point is a random point of the bed's box, the
+    list's marks lie around another, and the list gets there by a JUMP_ABS (half of the lists), by a MOVE_ABS (one in
+    six) or not at all (one in three: its first move is its first mark). Yields limits, GOTO point, lead and list."""
+    rng = random.Random(seed)
+    for _ in range(n):
+        lim = xy2.default_limits()
+        lim.speed_floor = 1
+        lim.on_delay_min, lim.on_delay_max = rng.choice([(0, 1000), (-600, 1000), (-2500, 2500)])
+        lim.off_minus_on_max = rng.choice([1000, 1000, 2000])
+        lim.beds[0]["gate_on_max"] = rng.choice([150, 400, 900])
+        b = lim.beds[0]
+        goto = (rng.randrange(b["x_min"], b["x_max"] + 1), rng.randrange(b["y_min"], b["y_max"] + 1))
+        at = (rng.randrange(b["x_min"] + 3500, b["x_max"] - 3499), rng.randrange(b["y_min"] + 100, b["y_max"] - 99))
+        lead = rng.choice([xy2.JUMP_ABS, xy2.JUMP_ABS, xy2.JUMP_ABS, xy2.MOVE_ABS, None, None])
+        yield lim, goto, lead, _joined_list(rng, lim, at, lead)
+
+
+def test_no_accepted_list_holds_the_gate_past_the_limit_from_any_start():
+    """The property GATE_LONG is for, with the list started anywhere in the bed's box (after a GOTO; a list after a
+    STOP or a fault starts where the mirrors stopped): whatever list passes LIST_END, the longest gate-on stretch the
+    core reports is at most the bed's gate_on_max. C and Python agree on every list. One list in three here has a
+    mark as its first move: all of those are refused as FIRST_MARK at that mark. Before that rule the walks took
+    such a mark from (0, 0), and some of those lists passed and held the gate on past the limit when run."""
+    ran = 0
+    passed = {xy2.JUMP_ABS: 0, xy2.MOVE_ABS: 0, None: 0}
+    unplaced = refused = 0
+    for trial, (lim, goto, lead, blob) in enumerate(_any_start_cases(3000, 11)):
+        want = xy2.check_list(blob, lim)
+        assert xy2core.check_list(blob, lim) == want, trial
+        unplaced += lead is None
+        refused += want == (19, 5)                               # record 5: the first mark of a list with no lead
+        if want is not None:
+            continue
+        passed[lead] += 1
+        limit = xy2.CELLS * lim.beds[0]["gate_on_max"]
+        longest = _longest(blob, goto)
+        if ran < 300:
+            ran += 1
+            for dev in _devices(lim):
+                rep = _report_from(dev, blob, goto)
+                assert rep["end"] == 1 and rep["fault"] == 0, (trial, type(dev).__name__)
+                assert rep["gate_longest"] == longest, (trial, type(dev).__name__)
+        assert longest <= limit, (trial, lead, goto, longest, limit)
+    assert unplaced > 900 and refused == unplaced and passed[None] == 0, (unplaced, refused, passed)
+    assert ran == 300 and passed[xy2.JUMP_ABS] > 450 and passed[xy2.MOVE_ABS] > 150, (ran, passed)
+
+
+def test_the_lists_first_move_needs_its_speed_whatever_length_the_walk_gives_it():
+    """A list's first JUMP_ABS or MOVE_ABS is walked from (0, 0) and run from where the mirrors are. On a bed whose
+    box holds (0, 0), a first JUMP_ABS to (0, 0) with no JUMP_SPEED had no length for the walk and passed; run from
+    a GOTO point 9000 bits away it stepped the mirrors to the origin in no frames, with the next mark's gate on in
+    the list's first frame. NO_SPEED now refuses it, in C and in Python; with a speed, or as a later move of no
+    length, it is as before."""
+    lim = xy2.default_limits()
+    bed = [b["name"] for b in lim.beds].index("s2cal")
+    B = lim.beds[bed]
+    assert B["x_min"] <= 0 <= B["x_max"] and B["y_min"] <= 0 <= B["y_max"]
+    v = xy2.q16(2.0)
+    tail = [xy2.rec(xy2.MARK_SPEED, v), xy2.rec(xy2.MARK_ABS, 2000, 0), xy2.rec(xy2.END)]
+    for op in (xy2.JUMP_ABS, xy2.MOVE_ABS):
+        no_speed = b"".join([xy2.rec(op, 0, 0)] + tail)          # neither JUMP_SPEED nor MARK_SPEED before it
+        want = (xy2.R_NO_SPEED, 0)
+        assert xy2.check_list(no_speed, lim, bed) == want, op
+        assert xy2core.check_list(no_speed, lim, bed) == want, op
+    with_speed = b"".join([xy2.rec(xy2.JUMP_SPEED, v), xy2.rec(xy2.JUMP_ABS, 0, 0)] + tail)
+    assert xy2.check_list(with_speed, lim, bed) is None and xy2core.check_list(with_speed, lim, bed) is None
+    later = b"".join([xy2.rec(xy2.JUMP_SPEED, v), xy2.rec(xy2.JUMP_ABS, 500, 0), xy2.rec(xy2.JUMP_SPEED, v),
+                      xy2.rec(xy2.MOVE_ABS, 500, 0)] + tail)       # a later move of no length with mark speed unset
+    assert xy2.check_list(later, lim, bed) is None and xy2core.check_list(later, lim, bed) is None

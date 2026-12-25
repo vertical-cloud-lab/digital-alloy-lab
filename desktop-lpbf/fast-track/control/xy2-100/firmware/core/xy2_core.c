@@ -185,7 +185,10 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
     /* The gate-on stretch (rule GATE_LONG), in 0.5 us cells: the last one's first cell and the cell after its last,
      * and the cell after the last of the one before it. */
     int64_t g_on = 0, g_off = INT64_MIN, p_off = INT64_MIN;
+    /* The walk starts every list at (0, 0); the executor starts it where the mirrors are (start_list). `placed`: the
+     * list has had a JUMP_ABS or MOVE_ABS, so px, py are the mirrors' own from here on. */
     int32_t px = 0, py = 0;
+    bool placed = false;
     bool in_run = false;
     double travel = 0.0;
     uint32_t idle = 0;
@@ -210,11 +213,19 @@ int xy2_check_list(const xy2_rec_t *r, uint32_t n, const xy2_limits_t *l, uint8_
             uint16_t p0, p1;
             move_point(R, &x, &y, &p0, &p1);
             if (!(B->x_min <= x && x <= B->x_max && B->y_min <= y && y <= B->y_max)) FAIL(XY2_RULE_BOX, k);
+            bool mark = is_mark(op);
+            /* A mark before the list has fixed the position would be walked from (0, 0) and run from where the
+             * mirrors are: its length, and with it MARK_SHORT, RUN_SLOW and GATE_LONG, would be checked for a mark
+             * the list does not make. Refused here, before any rule that uses the length. */
+            if (mark && !placed) FAIL(XY2_RULE_FIRST_MARK, k);
+            bool first = !placed; /* the list's first JUMP_ABS or MOVE_ABS: its real length is not known here */
+            placed = true;
             int32_t v = (op == XY2_OP_JUMP_ABS) ? jump_v : mark_v;
             int64_t dx = (int64_t)x - px, dy = (int64_t)y - py;
             uint64_t L2 = (uint64_t)(dx * dx + dy * dy);
-            if (L2 > 0 && v <= 0) FAIL(XY2_RULE_NO_SPEED, k);
-            bool mark = is_mark(op);
+            /* The first move needs its speed whatever length the walk gives it: walked from (0, 0) to (0, 0) it has
+             * none, and run from where the mirrors are it would step them there in no frames at all. */
+            if ((L2 > 0 || first) && v <= 0) FAIL(XY2_RULE_NO_SPEED, k);
             if (mark && L2 < (uint64_t)l->mark_len_min * l->mark_len_min) FAIL(XY2_RULE_MARK_SHORT, k);
             if (op == XY2_OP_MARK_RAMP && (p0 > l->power_max || p1 > l->power_max)) FAIL(XY2_RULE_POWER, k);
             uint64_t nt = xy2_move_ticks(L2, v);

@@ -47,7 +47,7 @@ from .rtc5 import Rtc5Scan
 
 # ---------------------------------------------------------------------------------------------------- protocol v2
 PROTO = 2
-FW_VERSION = 0x00020005           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
+FW_VERSION = 0x00020006           # the firmware whose rules and replies this file's reference follows (xy2_core.h)
 FW_MIN = 0x00020003               # the oldest the driver works with: from it the limits block carries the board's own
 #                                   gate-on time, and a block without it is not one this file can read
 TICK = 10e-6                      # one XY2-100 frame
@@ -85,9 +85,9 @@ NAK_NAMES = {1: "BAD_ARG", 2: "LIST_CRC", 3: "LIST_INVALID", 4: "NOT_ARMED", 5: 
 RULE_NAMES = {1: "OP", 2: "NO_END", 3: "BOX", 4: "NO_SPEED", 5: "SPEED_FLOOR", 6: "MARK_SHORT", 7: "RUN_SLOW",
               8: "POWER", 9: "ON_DELAY", 10: "OFF_DELAY", 11: "POLY_DELAY", 12: "MARK_DELAY", 13: "GATE_LONG",
               14: "CORR", 15: "BED", 16: "ARG", 17: "STALL",
-              18: "GATE_BOARD"}
+              18: "GATE_BOARD", 19: "FIRST_MARK"}
 (R_OP, R_NO_END, R_BOX, R_NO_SPEED, R_SPEED_FLOOR, R_MARK_SHORT, R_RUN_SLOW, R_POWER, R_ON_DELAY, R_OFF_DELAY,
- R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG, R_STALL, R_GATE_BOARD) = range(1, 19)
+ R_POLY_DELAY, R_MARK_DELAY, R_GATE_LONG, R_CORR, R_BED, R_ARG, R_STALL, R_GATE_BOARD, R_FIRST_MARK) = range(1, 20)
 
 FAULT_NAMES = {0: "none", 1: "HOST_TIMEOUT", 2: "INTERLOCK", 3: "UNDERRUN", 4: "WATCHDOG_RESET", 5: "HEAD_STATUS",
                6: "LIST_ERROR", 7: "STOPPED", 8: "PERMIT", 9: "HW"}
@@ -575,6 +575,7 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
     on_d = off_d = 0
     t = 0
     px, py = int(start[0]), int(start[1])
+    placed = False                 # rule FIRST_MARK: the list has had a JUMP_ABS or MOVE_ABS, so px, py are its own
     segs = []                      # (t0, n, (x0, y0), (x1, y1), kind)
     wins = []                      # (on_h, off_h) in 0.5 us cells from EXECUTE
     pev = []                       # ("P", t, code) or ("R", t0, n, p0, p1)
@@ -615,14 +616,18 @@ def _walk(recs: List[Tuple[int, int, int, int]], start=(0, 0), lim: Optional[Lim
                 x, y = a, b
             if B is not None and not (B["x_min"] <= x <= B["x_max"] and B["y_min"] <= y <= B["y_max"]):
                 fail(R_BOX, k)
+            is_mark = op in MARKS
+            if lim is not None and is_mark and not placed:
+                fail(R_FIRST_MARK, k)  # before any rule that uses its length: the check does not know where it starts
+            first = lim is not None and not placed     # the list's first JUMP_ABS or MOVE_ABS: its real length is not
+            placed = True                              # known to the check, so it needs its speed whatever the walk's
             v = jump_v if op == JUMP_ABS else mark_v
             dx, dy = x - px, y - py
             L2 = dx * dx + dy * dy
-            if L2 > 0 and v <= 0:
+            if (L2 > 0 or first) and v <= 0:
                 if lim is not None:
                     fail(R_NO_SPEED, k)
                 raise Xy2Error(f"record {k}: {OP_NAMES[op]} with no speed set")
-            is_mark = op in MARKS
             if lim is not None and is_mark and L2 < lim.mark_len_min ** 2:
                 fail(R_MARK_SHORT, k)
             if lim is not None and op == MARK_RAMP and max(p0, p1) > lim.power_max:
@@ -726,11 +731,20 @@ def check_list(blob: bytes, lim: Limits, bed: int = 0) -> Optional[Tuple[int, in
     any other joins it, and the list is refused at the mark whose window takes the stretch past 20 x gate_on_max
     cells. A window that reaches back to the stretch before the last one (a laser-on delay stepped down between two
     runs by more than the time between their starts) is refused under the same rule, because that stretch's start is
-    no longer kept. So for a list that passes and whose first move is not a mark, REPORT's gate_longest is never
-    above the bed's limit (tests/test_xy2_firmware.py). The walk does not clip a window at the list's first and last
-    frames as the executor does, so it can count up to a laser delay more than the executor sends there. Not
-    covered, here or in the firmware: the walk starts every list at (0, 0) and the executor where the mirrors are,
-    so a mark that is a list's first move can be longer than the walk took it to be."""
+    no longer kept. So for a list that passes, REPORT's gate_longest is never above the bed's limit, wherever the
+    mirrors are when the list starts (tests/test_xy2_firmware.py). The walk does not clip a window at the list's
+    first and last frames as the executor does, so it can count up to a laser delay more than the executor sends
+    there.
+
+    FIRST_MARK (rule 19): the walk starts every list at (0, 0) and the executor where the mirrors are, so the walk
+    knows a mark's length only after the list has fixed the position with a JUMP_ABS or MOVE_ABS. A MARK_ABS or
+    MARK_RAMP before the list's first JUMP_ABS or MOVE_ABS is refused at that record, after BOX and before every
+    rule that uses its length (NO_SPEED, MARK_SHORT, ARG, RUN_SLOW, GATE_LONG). The first JUMP_ABS or MOVE_ABS is
+    itself still walked from (0, 0): its ARG check (a move longer than 2^31 ticks), whether it takes any frame (STALL)
+    and the list's total time are the walk's, not the executor's. It opens no gate window, and the frames it is out
+    by move every later window by the same amount, so MARK_SHORT, RUN_SLOW and GATE_LONG come out the same. Its
+    speed must be set whatever length the walk gives it (NO_SPEED): walked from (0, 0) to (0, 0) it has no length,
+    and run from where the mirrors are it would step them there in no frames."""
     if not 0 <= bed < len(lim.beds):
         return (R_BED, bed)
     if lim.beds[bed]["gate_on_max"] >= lim.board_gate_max:

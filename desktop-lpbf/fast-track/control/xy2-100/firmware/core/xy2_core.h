@@ -28,8 +28,8 @@ extern "C" {
 #endif
 
 #define XY2_PROTO 2
-#define XY2_FW_VERSION 0x00020005u /* 2.0.5: GATE_LONG holds the gate-on stretch, across runs whose windows join;
-                                    * a limits block's board_gate_max is at most 1 s */
+#define XY2_FW_VERSION 0x00020006u /* 2.0.6: FIRST_MARK refuses a mark that comes before the list's first JUMP_ABS or
+                                    * MOVE_ABS (its length depends on where the mirrors are when the list starts) */
 #define XY2_HEAD_NONE 0xFFFFFFFFu  /* STATUS's head_bad_raw when no frame has failed (a frame has 20 bits) */
 #define XY2_MAX_PAYLOAD 1024
 #define XY2_REC_SIZE 12
@@ -79,7 +79,7 @@ enum {
     XY2_RULE_OP = 1, XY2_RULE_NO_END, XY2_RULE_BOX, XY2_RULE_NO_SPEED, XY2_RULE_SPEED_FLOOR, XY2_RULE_MARK_SHORT,
     XY2_RULE_RUN_SLOW, XY2_RULE_POWER, XY2_RULE_ON_DELAY, XY2_RULE_OFF_DELAY, XY2_RULE_POLY_DELAY,
     XY2_RULE_MARK_DELAY, XY2_RULE_GATE_LONG, XY2_RULE_CORR, XY2_RULE_BED, XY2_RULE_ARG, XY2_RULE_STALL,
-    XY2_RULE_GATE_BOARD,
+    XY2_RULE_GATE_BOARD, XY2_RULE_FIRST_MARK,
 };
 /* faults */
 enum {
