@@ -311,6 +311,7 @@
    "status_source_ohm": 100,
    "pico_low_ohm": 125.0,
    "pico_high_ohm": 155.0,
+   "request_low_level_V": 1.83,
    "hazards": "ace",
    "us": {
     "a": 356.3,
@@ -325,6 +326,7 @@
    "status_source_ohm": 50,
    "pico_low_ohm": 125.0,
    "pico_high_ohm": 155.0,
+   "request_low_level_V": 2.36,
    "hazards": "ace",
    "us": {
     "a": 356.3,
@@ -339,6 +341,7 @@
    "status_source_ohm": 50,
    "pico_low_ohm": 30.0,
    "pico_high_ohm": 45.0,
+   "request_low_level_V": 1.24,
    "hazards": "",
    "us": {
     "a": 0.0,
@@ -353,6 +356,7 @@
    "status_source_ohm": 50,
    "pico_low_ohm": 42.0,
    "pico_high_ohm": 57.0,
+   "request_low_level_V": 1.51,
    "hazards": "a",
    "us": {
     "a": 166.5,
@@ -361,12 +365,14 @@
     "d": 0.0,
     "e": 0.0
    },
-   "on_fraction": 0.03
+   "on_fraction": 0.03,
+   "note": "The level sits on the deck's 1.5 V input threshold, so the simulated on-time depends on the solver's steps and is not reliable: with numerics.py's check on, the T_max timer model still loses state here with 1 ns steps, and the on-time comes out different. What stands is the level, which is not a valid low (0.8 V maximum)."
   },
   "status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)": {
    "status_source_ohm": 50,
    "pico_low_ohm": 16.0,
    "pico_high_ohm": 22.0,
+   "request_low_level_V": 0.8,
    "hazards": "",
    "us": {
     "a": 0.0,
@@ -381,6 +387,7 @@
    "status_source_ohm": 25,
    "pico_low_ohm": 16.0,
    "pico_high_ohm": 22.0,
+   "request_low_level_V": 1.29,
    "hazards": "",
    "us": {
     "a": 0.0,

@@ -8,7 +8,8 @@ layout yet.
 ## Short answer
 
 - **No new single fault turns the gate on with no request.** The two that remain are GATE_REQ itself held high and
-  U27's own output stuck high.
+  U27's own output stuck high. A third needs worst-case parts as well: +5V_L dropping out alone (finding 6), for
+  microseconds to about a millisecond. It is in rev A too.
 - **Round 3 as drawn should not be laid out yet.** Six things in the circuit need fixing first (table below). All
   six fixes are small. Four are simulated, one is checked in the logic model and in SPICE, and one is calculated.
 - **Round 3 is not worth it as drawn.** One added gate (U59 into U21) gives the same protection against "gate on with
@@ -21,6 +22,22 @@ layout yet.
   a numerical reason, which makes a fault look fail-safe. In the ordered board's own fault table, 10 of the 292
   simulated faults lost state this way and two verdicts are too kind: U53 pins 1-2 bridged defeats T_max, and U11
   pins 1-2 bridged defeats a watchdog. Round 3's table has the same two. Two bring-up checks catch both bridges.
+
+## What applies to the board being reordered
+
+Round 3 is a circuit only. These apply to rev A's circuit, so to round 2 and to any board built from it. None needs
+new layout.
+
+| What | Change or check | Finding |
+|---|---|---|
+| Q2 | A FET with a threshold of 1.5 V or less, for example BSS138, on the same footprint | 6 |
+| R8, R9 | 4.7 kΩ in place of 100 kΩ, same footprints | 5 |
+| Bring-up, laser disconnected | Hold a request past T_max: the gate must drop and PERMIT must clear. Stop the frames, then the heartbeat, one at a time: the gate must drop each time | 7 |
+| Bench, once | Ramp the 5 V input slowly up and down with a scope on GATE_OUT. This also settles what the 6N137 outputs do below 4.5 V | 6 |
+| Start of day | Measure T_max and the host timeout through PERMIT and P2_OK: a leak at a timing node makes a timer run long | question 6 |
+| The fault table | Regenerate `sim/spice/out/faults.json` with the state check: two of its verdicts are too kind | 7 |
+
+I found nothing else in the gate circuit that argues against ordering round 2. Its layout was not reviewed here.
 
 ## How to read "how I know"
 
@@ -273,7 +290,8 @@ board's fault table as well as to round 3's.
   not in the model. So the table's verdict (worst case fail-safe) is the model's and is not settled. By hand, the
   isolator's LED would see about a fifth of its current and the fault filter about half of 3.3 V, so I expect the
   gate to stay off. Suspected, not shown. A bench check settles it: bridge the two pins on a spare board, hold a
-  request and scope GATE_OUT.
+  request and scope GATE_OUT. Round 3's run of all decks was made before the test for missed trigger edges was
+  added; rerun alone with it, round 3's U54 deck keeps the same flag and the same verdict.
 - **What to do on the board:** two bring-up checks catch both bridges on an assembled board, with the laser
   disconnected. Hold a request past T_max: the gate must drop and PERMIT must clear (U53 pins 1-2). Stop the frames
   with the heartbeat running, then the heartbeat with the frames running: the gate must drop each time (U11 pins
@@ -285,7 +303,9 @@ board's fault table as well as to round 3's.
   Three rows of the ordered board's table differ because the study rates them from a second input sequence
   (`faults_supplement.json`), which this rerun does not include: U13 pins 1-2, U13 pin 1 open and Pico pins 10-11.
   All three are rated dangerous there already.
-- **Smallest fix:** keep the models and add this check to `faults.py` (`numerics.attach(faults)` does it).
+- **Smallest fix:** keep the models and add this check to `faults.py` (`numerics.attach(faults)` does it). A sturdier
+  one, which I did not build: hold each state as charge on a capacitor (set and reset currents into a clamped
+  node), which a long step cannot flip.
 
 ## The seven questions
 
@@ -332,11 +352,22 @@ Single faults that are dangerous alone: 26 in round 3, 42 in rev A (model). By w
 | RESET not needed | Nine faults around U53 and U54 | U53 makes BTN, NDWELL and NFAULT for both channels |
 
 - **The Pico, pins 10-11 bridged (XY_STATUS onto GATE_REQ).** Simulated in `pairs.py`. Round 3's run holds the status
-  line high, where the bridge looks harmless. With it toggling, as with a head connected, and the Pico pad at its data
-  sheet limit, the gate follows the status line with no request, and T_max never trips because the request is chopped.
-  At the proposed 12 mA setting and the pad's limit the level sits at about 1.5 V, which is still not a valid low.
-  With a typical pad the Pico wins and the bridge is hidden. A separate, non-adjacent request pin per channel covers
-  this and pins 11-12: one bridge then reaches one channel only.
+  line high, where the bridge looks harmless. With it toggling, as with a head connected, the Pico pad has to hold
+  the request low against the status driver. What matters is the level it reaches (calculated for a 50 Ω driver; a
+  valid low is 0.8 V or less):
+
+  | Pico pad | Request level when it should be low | In the deck, whose gates switch at 1.5 V |
+  |---|---:|---|
+  | 4 mA setting, data sheet limit (125 Ω) | 2.4 V | the gate follows the status line with no request, and T_max never trips because the request is chopped (a, c, e) |
+  | 4 mA setting, typical (30 Ω) | 1.2 V | hidden |
+  | 12 mA setting, data sheet limit (42 Ω) | 1.5 V | gate on with no request (a) |
+  | 12 mA setting, typical (16 Ω) | 0.8 V | hidden |
+
+  So the proposed 12 mA setting helps and does not cure it: only its typical case reaches a valid low, with no
+  margin (0.80 V), and against a 25 Ω driver it reaches 1.3 V. In the third row the level sits on the deck's
+  threshold. The simulated on-time there is not reliable: it changes with the solver's steps (0.03 of the requested
+  gate in one run, 0.24 in another), and the timer model still loses state with 1 ns steps. A separate,
+  non-adjacent request pin per channel covers this and pins 11-12: one bridge then reaches one channel only.
 - **T_max only limits a steady request.** The timer restarts on every rising edge, so a request that is chopped by a
   fault is never limited (seen in the pins 10-11 run).
 - **The RESET button.** One push-pull edge clocks both latches. A static leak on the RESET input did nothing unsafe
@@ -450,12 +481,23 @@ and knowing that they cover U50, U55 and U56 and nothing else.
   turned the gate on.
 - A request held high by a leak is caught by T_max the same way (`leaks.py`).
 - Loss of the laser-side supply with the gate on: clean turn-off.
-- The fixes themselves: round 3's deck on the fixed part list shows no hazard and no new one.
+- The fixes themselves: round 3's deck on the fixed part list shows no hazard and no new one. That deck leaves out
+  the analog side, so the clamp changes are checked in `clamp.py` and the Q2 change in `supply.py`.
+- My own SPICE results under finding 7's check. `clamp.py` (69 runs), `stop.py` (12), `u27_bridge.py` (18) and
+  `supply.py` (13,620) lose no state. The scripts that run round 3's deck were rerun with the check on
+  (`GATE_CHECK=1`): `leaks.py`, `one_gate.py`, `check_fixes.py` and `r51.py` had no flag and wrote the same output.
+  `pairs.py` had one, in the Pico pins 10-11 corner described under question 2. A known case run through the same
+  path, in a worker process, was caught and corrected, so a clean rerun means what it says.
 
 ## What this review did not do
 
 - No bench measurement. Every number is a simulation, a model or arithmetic.
-- No review of round 2's layout or of the ordered board's files.
+- No review of round 2's layout. Of the ordered board's files only the fault simulation was rerun (finding 7), from
+  a scratch copy; none was edited, and its fault table is as it was.
+- Round 3's recheck of all decks (`out/numerics.json`) was made before the test for missed trigger edges was added.
+  The ordered board's recheck has it.
+- Finding 7's check covers the fault simulation's part models. It does not make them right: U54 pins 1-2 and the
+  Pico pins 10-11 corner are cases where the timer model itself is the limit.
 - The Edison answers in `../../edison/` were not read.
 - The 3.3 V side under brownout is reasoned, not simulated: the deck's logic models have fixed thresholds.
 - The PNP stage and the 22 kΩ / 220 kΩ values are not simulated in the gate deck.

@@ -106,9 +106,17 @@ def status_job(args):
     f.RP_RLO, f.RP_RHI = rlo, rhi           # read by pico_lines when the deck is built
     sub = {"VSTAT nstat 0 3.3": "VSTAT nstat 0 PULSE(0 3.3 0 2n 2n 2u 4u)", "RSTAT nstat n_XY_STATUS 100": f"RSTAT nstat n_XY_STATUS {rstat:g}"}
     r = run(("short", "A1:10", "A1:11"), sub=sub)
+    low = 3.3 * rlo / (rlo + rstat)          # the Pico holding the request low against the status driver's high
+    note = {}
+    if abs(low - 1.5) < 0.1:                 # 1.5 V is where the deck's gates switch
+        note = dict(note="The level sits on the deck's 1.5 V input threshold, so the simulated on-time depends on the "
+                         "solver's steps and is not reliable: with numerics.py's check on, the T_max timer model "
+                         "still loses state here with 1 ns steps, and the on-time comes out different. What stands "
+                         "is the level, which is not a valid low (0.8 V maximum).")
     return name, dict(status_source_ohm=rstat, pico_low_ohm=rlo, pico_high_ohm=rhi,
+                      request_low_level_V=round(low, 2),
                       hazards="".join(k for k in "abcde" if r[k] > 1.0), us={k: round(r[k], 1) for k in "abcde"},
-                      on_fraction=round(r["on_fraction"], 3))
+                      on_fraction=round(r["on_fraction"], 3), **note)
 
 
 if __name__ == "__main__":
