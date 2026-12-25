@@ -34,6 +34,14 @@ procedure covers better:
 | A settle delay in P1 after the sample valve opens ([item 1](1-interfaces.md), note 1) | A timer on the board to cover 90 s once per build. The RESET prompt coming after the purge test covers it |
 | Board-revision straps | Only if a later round changes what a pin means. The Pico's own serial number already tells boards apart |
 
+**If a later round needs pins (added 11:25 UTC).** The gate review's fix for its finding 2 asks for a second request
+pin and three read-backs, and notes that every GPIO is in use. Five of those are held for the optional W5500
+Ethernet header, J6 (GP16 to GP19 and GP21; `design/spec.md` section 2). Nothing in the machine's plans uses it:
+J6 is not fitted, PR 556's `main.c` has no Ethernet code, and PR 510's recovery plan puts the board on the Pi's
+USB. The price is the Ethernet option itself, and the one argument for keeping it is USB beside a 400 W laser's
+supply (the firmware's own failure table lists a hub reset by EMI). That is for the board's owner to weigh, and it
+is not a round 2 matter.
+
 ## 2. Wiring: PR 506
 
 | # | Change | File | Finding | Rating |
