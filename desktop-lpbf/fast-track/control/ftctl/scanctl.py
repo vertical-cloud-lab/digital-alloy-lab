@@ -252,7 +252,20 @@ def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
     if c["busy"]:
         raise Fault(Code.RTC_ERROR, f"{where}: the scan controller is still running a list", now())
     if c["fault"] and not at_arm:
-        if c["fault"] == "PERMIT":
+        if c["fault"] == "PERMIT" and c["permit"]:
+            # The review's F24. As designed the latch sets only on a RESET press, and this program has asked for
+            # none since the permit dropped. It can't tell a press nobody asked for from a latch that set itself
+            # (the review's case: a button or wire stuck on, and a dip of the field supply), so it says so, in the
+            # log and to the operator, and goes on.
+            sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
+                          f"{describe(c)}. It reads set again, and this program asked for no RESET press",
+                          cause=list(c["cause"]), set_again=True)
+            sup.log.event("prompt", "scan_permit_no_press", f"{where}: the scan board's permit came back with no "
+                          "RESET press asked for; if nobody pressed PERMIT RESET, its button or wire is stuck on. "
+                          f"The permit was lost since the last layer: {cause_text(c['cause']) or 'no cause recorded'}."
+                          " The build goes on: the controller's fault is cleared and it is armed again")
+            sup.operator("scan_permit_no_press")
+        elif c["fault"] == "PERMIT":
             sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
                           f"{describe(c)}. The board's RESET is needed again", cause=list(c["cause"]))
         elif c["fault"] == "HOST_TIMEOUT":
@@ -297,9 +310,10 @@ def before_emission(sup, timeout: float = RESET_TIMEOUT_S) -> None:
 
 def before_list(sup, k: int, timeout: float = RESET_TIMEOUT_S) -> None:
     """Before a layer's list is loaded: if the board's permit dropped in the pause since the last layer (an O2 rise
-    the supervisor waited out, the valve, the host beat), ask for RESET again and re-arm; if only the controller's
-    host watchdog tripped (this program stalled with no list running), log it, clear it and re-arm; any other fault
-    the controller latched in the pause is raised by its name (S4, S5)."""
+    the supervisor waited out, the valve, the host beat), ask for RESET again and re-arm; if it dropped and reads
+    set again with no press asked for, say so and go on (the review's F24); if only the controller's host watchdog
+    tripped (this program stalled with no list running), log it, clear it and re-arm; any other fault the
+    controller latched in the pause is raised by its name (S4, S5)."""
     _make_ready(sup, f"layer {k}", False, timeout)
 
 

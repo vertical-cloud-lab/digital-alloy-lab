@@ -323,7 +323,7 @@ test is still to run (§5.3).
 | [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (69 tests) |
 | [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.6 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
-| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (180 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
+| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (182 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
 | [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (23 tests, simulated clock); not run on a Pico |
 
 How the Pico runs frames:
@@ -417,6 +417,7 @@ here has run on hardware.
 | B1: gate-on limits above the board's own timer | The limits block records the installed board's own time limit (`board_gate_max`), a bed whose limit isn't below it takes no list (`GATE_BOARD`), and the block `default_limits()` makes gives each bed at most 0.9 of it. Until the board is measured with JP2 fitted, the T3 bed's contours are refused |
 | S13: hold, resume and take-up with PR 510 | Tested on a joined copy made in a temporary folder (below). PR 510 is not merged here |
 | F23, the review's note on the S2 fix: one bad status frame ends a build, and nothing said how often a frame fails | Firmware 2.0.4 counts every status frame it reads from the head and every one that fails the check, and STATUS reports both counts with the last frame that failed (PROTOCOL §2.1, §4). The supervisor logs a rise in the count after each layer and at the end of a run (`SCAN_HEAD_FRAMES`), and a HEAD_STATUS fault's message names the frame that failed even when the next one is healthy. The controller still stops on the first bad frame its poll sees (see "Still open") |
+| F24, the review's note on the S4 fix: a permit that dropped in the pause and was set again before the program asked for a press went by with a log line saying "the board's RESET is needed again" and no prompt | At the next layer's start the program says so, in the log (`SCAN_PERMIT`) and to the operator (prompt `scan_permit_no_press`): "the scan board's permit came back with no RESET press asked for; if nobody pressed PERMIT RESET, its button or wire is stuck on", with what the permit was lost to. Then it clears the controller's fault, arms it and goes on, as before: it can't tell a press nobody asked for from a latch that set itself, so it doesn't stop the build on one |
 
 **What the fresh reviews of these fixes found.** After the nine fixes, two fresh reviewers read the changed code and
 probed it. Their first pass was not clean. What it found is fixed, each with a test that fails on the code before:
@@ -509,6 +510,11 @@ was held again. `load_layer()` now plans from the position the controller report
   confirmed, so the limit would be a guess. The review rates it "later": procedure A2 is the same test by a person.
 - At `connect()`, refuse to go on if the board reports the sample valve open (F16), and open the controller's
   port by its USB serial number, as the beat's already is (F10).
+- How long a gate-off has to be before the board's own gate-on timer starts again (the review's B-6). Rule 13 ends
+  a gate-on stretch at any gate-off of one 0.5 µs cell or more. If the board's timer needs a longer gap to reset,
+  the rule needs a least gap in the limits block, and its value is a bench measurement (bring-up step 8).
+- PosAck in the status mask (F9). It needs F23's second step first: the controller acts on a single frame, so with
+  PosAck in the mask a build would end at its first long jump (the review's `checks/posack_ignored.py`).
 
 ## 6. Field correction without correXion
 

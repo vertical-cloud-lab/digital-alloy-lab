@@ -368,6 +368,45 @@ def test_s4_permit_lost_in_the_pause_asks_for_reset_again(xyrig, kind):
     assert "The permit was lost since the last layer: the O2 analyzer's relay opened." in again
 
 
+@BOTH
+def test_f24_a_permit_that_comes_back_with_no_press_asked_for_is_said(xyrig, kind):
+    """The review's F24: the analyzer's relay opens for 1 s in the pause after layer 0, so the latch clears and the
+    controller latches PERMIT; then the latch sets again with nobody asked (a press nobody asked for, or the review's
+    stuck button and supply dip). At layer 1's start the supervisor finds the permit set. Before, it logged "the
+    board's RESET is needed again" and no prompt followed; now it says that the permit came back with no press asked
+    for, in the log and to the operator, and the build goes on."""
+    r = xyrig(kind)
+    r.supervisor()
+    dwell = r.sup.dwell
+
+    def dwell_and_drop(why):
+        if why == "after the scan" and r.sup.row["layer"] == 0:
+            r.open_relay(1.0)
+            r.sup.wait_until(lambda: False, 3.0)
+            assert not r.latch and r.controller_fault() == "PERMIT"   # the latch cleared; the controller's fault
+            r.latch = True                                       # set again, with no prompt
+            r.step()
+            r.sup.wait_until(lambda: False, 1.0)
+        return dwell(why)
+    r.sup.dwell = dwell_and_drop
+    r.summary = r.sup.run([0, 1, 2])
+    assert r.summary["result"] == "complete", r.fault()
+    assert r.prompts.count("scan_reset") == 1 and r.prompts.count("scan_permit_no_press") == 1
+    assert [p[1] for p in r.presses] == [True]
+    warn = r.events("warning", "SCAN_PERMIT")
+    assert len(warn) == 1 and "needed again" not in warn[0]["text"]
+    assert "layer 1" in warn[0]["text"] and "the O2 analyzer's relay opened" in warn[0]["text"]
+    assert "It reads set again, and this program asked for no RESET press" in warn[0]["text"]
+    said = r.events("prompt", "scan_permit_no_press")
+    assert len(said) == 1 and said[0]["text"].startswith(
+        "layer 1: the scan board's permit came back with no RESET press asked for; if nobody pressed PERMIT RESET, "
+        "its button or wire is stuck on.")
+    assert "The permit was lost since the last layer: the O2 analyzer's relay opened." in said[0]["text"]
+    ready = [e["text"] for e in r.events("scan", "CONTROLLER_READY")]
+    assert any(t.startswith("layer 1: scan controller cleared its fault PERMIT") and "armed" in t for t in ready)
+    assert [row["complete"] for row in r.log.layers] == [1.0, 1.0, 1.0]
+
+
 # ---------------------------------------------------------------------------------------------------- S5
 @BOTH
 def test_s5_two_builds_in_a_row(xyrig, kind):
