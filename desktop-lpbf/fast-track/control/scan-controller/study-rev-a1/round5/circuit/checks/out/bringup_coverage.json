@@ -30,27 +30,27 @@
    },
    {
     "doc": "ROUNDS",
-    "line": 115,
+    "line": 117,
     "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
    },
    {
     "doc": "ROUNDS",
-    "line": 118,
-    "text": "- **3. Armed with no request** (frames and heartbeat running, so ARM is high at TP15; `GATE_REQ` low at TP16; `NARM` is low, as it should be). Armed, "
+    "line": 120,
+    "text": "- **3. Armed with no request** (the firmware running its frames and heartbeat, so ARM is high at TP15: it is whenever they run, even in a fault state;"
    },
    {
     "doc": "ROUNDS",
-    "line": 119,
-    "text": "- **4. Normal power cycles, twice.** First remove the bench feeds on TP2 and TP40. With the firmware loaded, so that it runs and arms as it does in th"
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
    },
    {
     "doc": "ROUNDS",
-    "line": 122,
+    "line": 125,
     "text": "- **Optional, on a spare board:** lift U20 pin 8 and watch `NGATE` and `GATE_OUT` with ARM high and no request (pass 2, B2)."
    },
    {
     "doc": "ROUNDS",
-    "line": 132,
+    "line": 135,
     "text": "- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more "
    }
   ]
@@ -211,7 +211,7 @@
    },
    {
     "doc": "ROUNDS",
-    "line": 146,
+    "line": 151,
     "text": "- The gate review's two bring-up checks for the bridges the fault list scores too kindly, the start-of-day measurement of T_max and the host timeout, "
    }
   ]
@@ -222,7 +222,7 @@
   "hits": [
    {
     "doc": "ROUNDS",
-    "line": 146,
+    "line": 151,
     "text": "- The gate review's two bring-up checks for the bridges the fault list scores too kindly, the start-of-day measurement of T_max and the host timeout, "
    }
   ]
@@ -254,37 +254,37 @@
   "hits": [
    {
     "doc": "ROUNDS",
-    "line": 112,
+    "line": 114,
     "text": "- *Slow ramps and holds* (steps 1 to 3): the scope in roll mode with peak detect, showing +5V_L (TP41), `GATE_OUT` (TP44), and the drops across R31 an"
    },
    {
     "doc": "ROUNDS",
-    "line": 113,
+    "line": 115,
     "text": "- *Fast events* (step 2's shorts, step 4's power cycles): trigger on +5V_L crossing 4.5 V, falling and rising, at 1 to 2 ms per division, with ARM rec"
    },
    {
     "doc": "ROUNDS",
-    "line": 115,
+    "line": 117,
     "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
    },
    {
     "doc": "ROUNDS",
-    "line": 116,
+    "line": 118,
     "text": "- **1. The laser side ramped slowly, unarmed.** With the board's 24 V off and USB unplugged, feed +12V_L at TP40 through a Schottky diode (so PS2 neve"
    },
    {
     "doc": "ROUNDS",
-    "line": 117,
+    "line": 119,
     "text": "- **2. +5V_L lost alone, with +12V_L up** (bench supply limit about 300 mA). Hold +5V_L at about 4.0 V and then about 2.5 V for 1 to 2 s each, with an"
    },
    {
     "doc": "ROUNDS",
-    "line": 119,
-    "text": "- **4. Normal power cycles, twice.** First remove the bench feeds on TP2 and TP40. With the firmware loaded, so that it runs and arms as it does in th"
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
    },
    {
     "doc": "ROUNDS",
-    "line": 122,
+    "line": 125,
     "text": "- **Optional, on a spare board:** lift U20 pin 8 and watch `NGATE` and `GATE_OUT` with ARM high and no request (pass 2, B2)."
    }
   ]
@@ -316,28 +316,33 @@
    },
    {
     "doc": "ROUNDS",
-    "line": 115,
+    "line": 117,
     "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
    },
    {
     "doc": "ROUNDS",
-    "line": 121,
+    "line": 124,
     "text": "- **Again after rework** of U20, U21, U22, U27 or Q2."
    },
    {
     "doc": "ROUNDS",
-    "line": 131,
+    "line": 134,
     "text": "- **Q2's margin when hot.** At 70 \u00b0C its leakage leaves a factor of 4.7 in current but only 0.11 V of U21's output level (data sheet and calculated). "
    },
    {
     "doc": "ROUNDS",
-    "line": 132,
+    "line": 135,
     "text": "- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more "
    },
    {
     "doc": "ROUNDS",
-    "line": 133,
+    "line": 136,
     "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 146,
+    "text": "- **Round 5's two fresh reviews** (`round5/board/`, `round5/circuit/`; started 14:58 UTC and still running when round 4 closed). At their latest summa"
    }
   ]
  },
@@ -367,13 +372,18 @@
    },
    {
     "doc": "ROUNDS",
-    "line": 140,
+    "line": 143,
     "text": "- **Solder bridges to inspect for.** Pico pins 10 and 11 (still rated dangerous; a 1 k\u03a9 in XY_STATUS would cure it, a what-if on no board). R12 or R13"
    },
    {
     "doc": "ROUNDS",
-    "line": 141,
+    "line": 144,
     "text": "- **From the layout review, still in the board:** U57's via neighbors (5), C3's path to the buck's input pin (6), the sharp corners (12), J2's flange "
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 146,
+    "text": "- **Round 5's two fresh reviews** (`round5/board/`, `round5/circuit/`; started 14:58 UTC and still running when round 4 closed). At their latest summa"
    },
    {
     "doc": "BENCH",
@@ -403,13 +413,13 @@
   "hits": [
    {
     "doc": "ROUNDS",
-    "line": 107,
+    "line": 109,
     "text": "A hard gate, on every board that will drive a laser, with J3 unplugged. It settles pass 2's B1 board by board: what a Lite-On 6N137S's output does wit"
    },
    {
     "doc": "ROUNDS",
-    "line": 119,
-    "text": "- **4. Normal power cycles, twice.** First remove the bench feeds on TP2 and TP40. With the firmware loaded, so that it runs and arms as it does in th"
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
    }
   ]
  },
@@ -424,28 +434,33 @@
    },
    {
     "doc": "ROUNDS",
-    "line": 112,
+    "line": 114,
     "text": "- *Slow ramps and holds* (steps 1 to 3): the scope in roll mode with peak detect, showing +5V_L (TP41), `GATE_OUT` (TP44), and the drops across R31 an"
    },
    {
     "doc": "ROUNDS",
-    "line": 116,
+    "line": 118,
     "text": "- **1. The laser side ramped slowly, unarmed.** With the board's 24 V off and USB unplugged, feed +12V_L at TP40 through a Schottky diode (so PS2 neve"
    },
    {
     "doc": "ROUNDS",
-    "line": 117,
+    "line": 119,
     "text": "- **2. +5V_L lost alone, with +12V_L up** (bench supply limit about 300 mA). Hold +5V_L at about 4.0 V and then about 2.5 V for 1 to 2 s each, with an"
    },
    {
     "doc": "ROUNDS",
-    "line": 118,
-    "text": "- **3. Armed with no request** (frames and heartbeat running, so ARM is high at TP15; `GATE_REQ` low at TP16; `NARM` is low, as it should be). Armed, "
+    "line": 120,
+    "text": "- **3. Armed with no request** (the firmware running its frames and heartbeat, so ARM is high at TP15: it is whenever they run, even in a fault state;"
    },
    {
     "doc": "ROUNDS",
-    "line": 119,
-    "text": "- **4. Normal power cycles, twice.** First remove the bench feeds on TP2 and TP40. With the firmware loaded, so that it runs and arms as it does in th"
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 122,
+    "text": "- **5. Steady +5V_L.** Record the settled +5V_L at TP41 with the board on its 24 V and the firmware running (so armed; J3 unplugged): cold, and again "
    },
    {
     "doc": "BENCH",
@@ -460,7 +475,7 @@
   "hits": [
    {
     "doc": "ROUNDS",
-    "line": 133,
+    "line": 136,
     "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
    },
    {
@@ -491,23 +506,28 @@
    },
    {
     "doc": "ROUNDS",
-    "line": 115,
+    "line": 117,
     "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
    },
    {
     "doc": "ROUNDS",
-    "line": 131,
+    "line": 134,
     "text": "- **Q2's margin when hot.** At 70 \u00b0C its leakage leaves a factor of 4.7 in current but only 0.11 V of U21's output level (data sheet and calculated). "
    },
    {
     "doc": "ROUNDS",
-    "line": 132,
+    "line": 135,
     "text": "- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more "
    },
    {
     "doc": "ROUNDS",
-    "line": 133,
+    "line": 136,
     "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 146,
+    "text": "- **Round 5's two fresh reviews** (`round5/board/`, `round5/circuit/`; started 14:58 UTC and still running when round 4 closed). At their latest summa"
    },
    {
     "doc": "BENCH",
@@ -533,7 +553,7 @@
   "hits": [
    {
     "doc": "ROUNDS",
-    "line": 133,
+    "line": 136,
     "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
    },
    {
