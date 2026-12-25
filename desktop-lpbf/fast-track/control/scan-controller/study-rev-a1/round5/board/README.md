@@ -1,7 +1,7 @@
 # Round 5, review 1 of 2: the round 4 board and its order files
 
-**State (16:05 UTC, Dec 25): the cold list, part 1, is in [`COLD-FINDINGS.md`](COLD-FINDINGS.md). Nothing in it
-stops the order.** Part 2 (the second helper's parts) and the comparison with the earlier rounds follow.
+**State (16:17 UTC, Dec 25): the cold list, parts 1 and 2, is in [`COLD-FINDINGS.md`](COLD-FINDINGS.md). Nothing
+in it stops the order.** The comparison with the earlier rounds follows; none of them is opened yet.
 
 A fresh review of `../../round4/` (the board, the schematic source and `order/`), asked for in
 [issue 551](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/551#issuecomment-8069320254).
@@ -27,7 +27,9 @@ The reviewer had not worked on this board. The cold list is written and pushed b
 | `checks/layout_checks.py` | zones, track widths, vias and silkscreen text sizes (board file) |
 | `checks/heights_spacing.py` | part heights from the 3D models, courtyard gaps, parts at the board edge (board file) |
 | `checks/draw_board.py` | draws both sides from the order Gerbers, for the look at reading size |
+| `checks/extra_checks.py` | mask opening over every pad; mounting-hole surroundings; the placement file, BOM and drill files against the ones JLCPCB accepted for the Dec 23 order |
 | `footprints/A/` | the first helper's record: 18 part numbers against their makers' drawings (`REPORT.md`, `parts.json`, its scripts) |
+| `footprints/B/` | the second helper's record: 60 part numbers (every diode, LED, transistor, regulator, analog, RS-422 and logic part, and the capacitor and resistor lines) against data sheets and the BOM (`REPORT.md`, written by `make_report.py` from its `parts.json`; its scripts) |
 
 None of these use the repository's earlier check scripts or their saved results. No maker's data sheet is committed:
 each is named by its URL and page. JLCPCB's library footprints are read from EasyEDA's public API and are not

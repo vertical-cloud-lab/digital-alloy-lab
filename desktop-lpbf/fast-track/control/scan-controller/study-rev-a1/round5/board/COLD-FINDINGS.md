@@ -1,12 +1,14 @@
-# Round 5, board review: the cold list (part 1)
+# Round 5, board review: the cold list (parts 1 and 2)
 
-Written 16:05 UTC, Dec 25 2026, **before** opening `ROUNDS.md`, `review/`, `round4/adversarial/` or `round4/checks/`.
-It is my own list from the round 4 files and the makers' data sheets. Part 2 (the second helper's parts: diodes, LEDs,
-transistors, regulators, the analog and RS-422 parts, logic, and the passives' ratings) follows in its own commit,
-also before those folders are opened. The comparison with the earlier rounds comes after that, in `README.md`.
+Part 1 was written at 16:05 UTC and part 2 at 16:15 UTC, Dec 25 2026, both **before** opening `ROUNDS.md`,
+`review/`, `round4/adversarial/` or `round4/checks/`. It is my own list from the round 4 files and the makers' data
+sheets. Part 2 (at the end) adds the second helper's parts (diodes, LEDs, transistors, regulators, the analog and
+RS-422 parts, logic, and the passives' ratings), my own reading of eight pin tables, and five more checks. The
+comparison with the earlier rounds comes after this, in `README.md`.
 
-**So far: nothing that stops the order, and nothing that makes the board come back unusable.** One finding costs
-work at the enclosure (C-1). The rest are notes.
+**Cold result: nothing that stops the order, and nothing that makes the board come back unusable.** One finding
+costs work at the enclosure (C-1). One may cost a hand-fitted capacitor per board (C-9, U30's output capacitor).
+The rest are notes.
 
 The classes here are provisional, in plain words, because I have not read `ROUNDS.md`'s definitions yet:
 **stop** (the board would come back unusable, or the assembler would stop), **costs work** (the board works, but
@@ -222,10 +224,126 @@ at the top side region by region at reading size. Someone can wire it from the l
 named. The ICs I looked at each have a pin-1 triangle. What a person would miss: any label on the bottom (C-5), pin labels at J2 (pin 1
 is only the square pad), and the "J6" text stands closer to D4's pads than to J6.
 
-## Not checked yet, or not checkable from here
+## Not checked in part 1, or not checkable from here
 
-- The second helper's parts (part 2 of this list).
-- CHASSIS against HEAD clearance at J2's shell.
+- The second helper's parts: now in part 2, below.
+- CHASSIS against HEAD clearance at J2's shell: now in part 2, C-10.
 - JLCPCB's own DFM and its placement preview: only JLCPCB can run them, and I did not sign in.
 - Heights are from KiCad's 3D models, not the data sheets, except where a data sheet is named.
+- Nothing is built or measured on hardware.
+
+---
+
+# Part 2 (16:15 UTC, still before opening the earlier rounds)
+
+## More findings
+
+### C-9. U30's output capacitor is a ceramic, and the regulator's maker names a tantalum (costs work only if it rings; no change to the order files)
+
+- **Place:** U30 (AMS1117-3.3, C6186), the 3.3 V regulator of the isolated HEAD island. On its output `+3V3_H` the
+  schematic has C20 (22 uF, C12891, an X5R ceramic in 1206) and eight 100 nF ceramics, and nothing else (measured:
+  the schematic netlist).
+- **What could go wrong:** the AMS1117 sheet (p. 4, "Stability") says the output capacitor is part of the
+  regulator's frequency compensation and that "22uF solid tantalum on the output will ensure stability for all
+  operating conditions". It gives no ESR range. A ceramic has far less ESR than a tantalum, so the maker's condition
+  is not met, and the rail that feeds the five RS-422 transceivers could ring after load steps or oscillate
+  (suspected; nothing is simulated or measured, and there is no maker's model to simulate).
+- **How I know:** data sheet (the helper read it; I re-read the paragraph in the same PDF) and the netlist. Second,
+  independent source: TI's sheet for the same regulator type, LM1117 (section "Output Capacitor"), asks for an ESR
+  of 0.3 to 22 ohm. It is another maker's part, so it supports the concern without proving it for this one.
+- **Why it is not a stop:** many boards run this regulator with ceramic capacitors (general experience, not
+  evidence about this board), and the cure is one capacitor on pads a person can reach.
+- **Smallest fix:** no board change. At bring-up, look at `+3V3_H` on TP30 with a scope, with the cable plugged
+  and unplugged. If it rings or oscillates, replace C20 by hand with a 22 uF tantalum in case A (3216), 6.3 V or
+  more, positive end on pad 1 (`+3V3_H`). The other choice, a tantalum in the BOM now, puts a polarized part on
+  a footprint without a polarity mark; I would not do that for this order.
+
+### C-10. CHASSIS copper is 0.30 mm from HEAD copper, on all four layers (note)
+
+Measured on the Gerbers (`checks/barriers.py` with J2 as a barrier part): the smallest gap between the CHASSIS net
+(J2's shell pads, the lower left mounting pad) and the HEAD island is 0.300 mm on every layer, at about
+(6.8, 89.0), and 11.6 mm² of CHASSIS copper on the bottom layer lies over HEAD copper on In2. The two are joined
+on purpose by R23 (1 Mohm) and C32 (4.7 nF, 1 kV), so nothing stands across this gap in use; but the gap, not
+C32's 1 kV, is what limits a transient between the box and the head's 0 V. Not an isolation barrier of the board
+(those are 3.5 mm). Next revision: 1 mm or more.
+
+On the east side, CHASSIS_E (the lower right mounting pad) is 0.30 mm from LOGIC copper and bonded to it by R37
+(0 ohm): one net in practice.
+
+### C-11. The two upper mounting pads carry no net (note)
+
+MH1 (5, 5) and MH4 (106, 5) are plated pads with no net (measured: the rebuilt netlist and the board file). With
+metal standoffs they sit at the box's potential, 0.5 to 1.0 mm from the HEAD and LOGIC pours around them
+(measured). Nothing to change for the order.
+
+### C-12. The second helper's nine other notes (notes; none changes the order)
+
+All in `footprints/B/REPORT.md` with pages and arithmetic. In short:
+
+- **U22 (78L05 in SOT-89)** dissipates about 0.24 W typical and 0.43 W with every maximum, against the maker's
+  0.4 W package rating (calculated from three data sheets). Its tab is tied solidly to the GND_L pour. Measure its
+  case temperature at bring-up.
+- **R20 (120 ohm, 0603, 0.1 W)** across the STATUS pair reaches its rating at 3.46 V differential; **R34 (100 ohm,
+  0603)** in series with the gate output reaches its rating at 32 mA (calculated). Both depend on what is at the
+  other end of the cable.
+- **Stale notes on the schematic sheet at IN4** ("the four 24 V inputs", "R44 (4.7k) ... D44 lights"): the board
+  has R44 = 470 ohm and no D44, and its silkscreen rightly says "5 V max". 24 V on J4 pin 4 would put about 1.1 W
+  into R44 (calculated).
+- **The green LEDs on 3.3 V nets (D7, D60, D61, D62)** run at 0.4 to 0.8 mA through 1 kohm: dim (data sheet:
+  2.5 to 3.0 V forward).
+- **The placement file moves U22 by 0.72 mm and U30 by 0.18 mm** off KiCad's footprint origin, because JLCPCB's
+  library footprints for them have their origins elsewhere; with the shift every lead lands in its pad
+  (measured by the helper and by my own landing check). Look at both in JLCPCB's preview.
+- **The one-shots' periods** (5 ms, 249 ms, 100 or 430 ms) carry the X7R capacitors' tolerance, about +/-10 %
+  and up to 15 % more over temperature (data sheet and class limits); R60 and C61 + C62 lie beyond the curves
+  Nexperia plots.
+- **Five LCSC numbers sit on two BOM lines each;** in every pair the one part meets the stricter line.
+- **JLCPCB numbers the red and yellow LEDs anode-first;** the placement is right (also in part 1).
+
+## More that I checked and found right
+
+- **The second helper's parts** (`footprints/B/`): 25 semiconductor part numbers (every diode, LED and
+  transistor, the regulators, reference, DAC, op-amp, gate driver, RS-422 transceivers and logic) and 35 capacitor
+  and resistor lines. No pin map, polarity or land pattern is wrong; every BOM line is the part, value, voltage
+  rating and package the schematic means. For every IC the pin names in JLCPCB's own library symbol agree with
+  the data-sheet pin map, a second reading that does not depend on the helper's.
+- **My own reading of the pin tables, apart from the helpers** (data sheet text, extracted with my own script):
+  LM5164 (1 GND, 2 VIN, 3 EN/UVLO, 4 RON, 5 FB, 6 PGOOD, 7 BST, 8 SW), UCC27517 (1 VDD, 2 GND, 3 IN+, 4 IN-,
+  5 OUT), BSS138P (1 gate, 2 source, 3 drain), SN74LVC1G02 in DBV (1 A, 2 B, 3 GND, 4 Y, 5 VCC), AMS1117 (1 ground,
+  2 output and tab, 3 input), SP3485 (1 RO, 2 RE, 3 DE, 4 DI, 5 GND, 6 A, 7 B, 8 VCC), UMW 78L05 in SOT-89 (output,
+  ground, input) and Lite-On's 6N137-L diagram (2 anode, 3 cathode, 5 GND, 6 output, 7 enable, 8 VCC; output low
+  with the LED on). Each agrees with the net on the pad of that number.
+- **Each diode's direction in its circuit** (measured: the pad nets; pad 1 is the cathode): D1 in series, anode on
+  the fused input and cathode on +24V; D2 cathode on +24V; D3 from +5V to the Pico's VSYS; D10 and D11 cathodes on
+  AOUT and GATE_OUT, anodes on GND_L; D51-D54 across the field inputs' LEDs, cathode on the positive side; every
+  LED's cathode on its ground or low side; the SM712s with pins 1 and 2 on the pair and 3 on GND_H; C1's "+" on
+  +24V.
+- **Solder mask over every pad** (`checks/extra_checks.py`, pads from the board file, openings from the Gerbers):
+  782 pads, 837 pad faces, every one fully open, both sides. The mask webs between the 0.5 mm-pitch pins are
+  0.15 mm, and JLCPCB's page gives 0.10 mm as the smallest web with openings drawn 1:1, as here.
+- **The placement file against the one JLCPCB accepted for the Dec 23 order** (`kicad/out/jlc`, sha256
+  `7602cc4b...`; same script): for all 184 parts whose footprint and LCSC number are unchanged, the rotation
+  written minus the footprint's rotation, and the placement point in the part's own frame, are the same in both
+  files. The six that differ are the six parts round 4 changed (Q2, R8, R9, U20, U21, U50), and those I checked
+  against JLCPCB's library footprints in part 1.
+- **The BOM against the accepted one:** the same 190 designators; six changed lines, the same six parts.
+- **The drill files:** no unplated holes in either; round 4 has 350 holes of 0.3 mm, 4 of 0.4 mm (U1), 32 of
+  0.5 mm, 53 of 1.0 mm, 9 of 1.4 mm (J3, J4), 2 of 1.6 mm (J1) and 6 of 3.2 mm (the mounting pads and J2's board
+  locks). The zip holds the same 16 file names as the accepted one.
+- **Mounting holes:** the nearest courtyards are J1 at 3.9 mm from MH3's center and C32 at 4.3 mm from MH2's
+  (measured); a 7 mm washer clears both.
+- **Mating plugs** (the helper read Kefa's plug drawings): the plugs are no wider than the headers (16.04 mm for
+  J3), wires enter from the front, screws are on top. The 3.81 mm plug's body reaches about 3.5 mm below the
+  board's top surface in front of J3 and J4 (scaled from the drawings), so the board's edge, 0.10 mm proud of the
+  header face, is nominally where the plug stops: about 0.1 mm short of fully home. Negligible, but the box's
+  openings must reach below the board there.
+
+## Still not checked, or not checkable from here
+
+- JLCPCB's own DFM and its placement preview; I did not sign in.
+- How JLCPCB's line turns a placement row into a placement. Every landing check here assumes what JLCPCB
+  documents: the library footprint's origin at the row's point, turned counterclockwise.
+- Capacitance under DC bias was not read from any curve (C34 at 12 V; C4, C5, C20 at 5 and 3.3 V).
+- U22's and U30's junction temperatures: the makers give no thermal resistance.
+- Heights are from KiCad's 3D models, except where a data sheet is named.
 - Nothing is built or measured on hardware.

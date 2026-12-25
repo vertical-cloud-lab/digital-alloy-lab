@@ -9,7 +9,10 @@ other than a barrier part (isolators, optocouplers, isolated DC-DC modules, the 
 Reports, for every pair of domains: the smallest copper-to-copper gap on each layer, and the smallest
 plan-view gap between adjacent layers (where only the prepreg or the core is between them).
 
-usage: barriers.py <zipdir> <rebuild.json> <sch.xml> <board.json or -> <out.json>
+usage: barriers.py <zipdir> <rebuild.json> <sch.xml> <board.json or -> <out.json> [extra barrier refs, comma separated]
+
+Pass J2 as an extra barrier part to split CHASSIS from HEAD: J2's shell pads are on CHASSIS and its contacts on
+HEAD nets, so without it the two come out as one domain.
 """
 import collections, itertools, json, os, sys
 import xml.etree.ElementTree as ET
@@ -49,7 +52,8 @@ def domains(xml_path):
     # nets of barrier parts only (e.g. an unconnected pin of an isolator) or single-pin nets: take the domain of the part's side later
     return dom, net_parts
 
-def main(zipdir, rebuild_path, xml_path, board_path, out_path):
+def main(zipdir, rebuild_path, xml_path, board_path, out_path, extra=''):
+    BARRIER.update(r for r in extra.split(',') if r)
     isl, trees = load_copper(zipdir)
     uf = UF()
     hits, _ = gerber.read_excellon(os.path.join(zipdir, 'scan-controller-PTH.drl'))
@@ -148,4 +152,4 @@ def main(zipdir, rebuild_path, xml_path, board_path, out_path):
         print(f"   {key[0]:10s} {key[1]:10s} {r['plan_gap']:7.3f}  overlap {r['overlap_mm2']:8.3f} mm2  ({r['a']} on {r['la']} against {r['b']} on {r['lb']}) at KiCad ({r['at'][0]}, {r['at'][1]})")
 
 if __name__ == '__main__':
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])
