@@ -154,7 +154,49 @@ def panels(kappa, out):
     plt.close(fig)
 
 
+def nofloor(kappa, out):
+    """Standard BO and tiered screening: stored search, optimized search, and optimized search
+    with the GP's 0.25 output-scale floor removed; random in both panels."""
+    old_r, new_r = AN.load("old", kappa), AN.load("new", kappa)
+    pairs = [("ei", "ei_nofloor"), ("tiered", "tiered_nofloor")]
+    if not any(b in new_r for _, b in pairs):
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), dpi=170, sharey=True)
+    for ax, (a, b) in zip(axes, pairs):
+        style(ax)
+        seeds = sorted({r["seed"] for r in new_r.get(b, [])} & {r["seed"] for r in new_r.get(a, [])})
+        pick = lambda runs: AN.curves([r for r in runs if r["seed"] in seeds], kappa) if seeds else None
+        rnd = pick(new_r.get("random", old_r.get("random", [])))
+        if rnd is not None and len(rnd):
+            ax.plot(X, mean_se(rnd)[0], color=AQUA, lw=1.3)
+        co = pick(old_r.get(a, []))
+        if co is not None and len(co):
+            ax.plot(X, mean_se(co)[0], color=INK2, lw=1.5, ls=(0, (4, 3)))
+        for k, col in ((a, BLUE), (b, ORANGE)):
+            c = pick(new_r.get(k, []))
+            if c is not None and len(c):
+                m, se = mean_se(c)
+                ax.fill_between(X, m - se, m + se, color=col, alpha=0.14, lw=0)
+                ax.plot(X, m, color=col, lw=2.0)
+        ax.set_title(f"{AN.NAMES[a]}, {len(seeds)} matched seeds", fontsize=9.5, color=INK, loc="left")
+        ax.set_xlim(0, 100)
+        ax.set_xlabel("New spend ($k)", fontsize=9, color=INK)
+    axes[0].set_ylabel("Best alloy demonstrated (% of optimum)", fontsize=9, color=INK)
+    from matplotlib.lines import Line2D
+
+    handles = [Line2D([], [], color=BLUE, lw=2.0, label="optimized search, GP as stored (scale floor 0.25)"),
+               Line2D([], [], color=ORANGE, lw=2.0, label="optimized search, GP without the floor"),
+               Line2D([], [], color=INK2, lw=1.5, ls=(0, (4, 3)), label="stored list search"),
+               Line2D([], [], color=AQUA, lw=1.3, label="random search")]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=8.5)
+    fig.suptitle(f"The GP's output-scale floor and an optimized EI, κ = {kappa:g}", x=0.01, ha="left", fontsize=10.5, color=INK)
+    fig.tight_layout(rect=(0, 0.11, 1, 0.95))
+    fig.savefig(out, facecolor=SURF)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     for kap in [float(v) for v in sys.argv[1:]] or [1.0]:
         headline(kap, HERE / f"rerun651_best_vs_spend_k{kap:g}_headline.png")
         panels(kap, HERE / f"rerun651_best_vs_spend_k{kap:g}_all.png")
+        nofloor(kap, HERE / f"rerun651_nofloor_k{kap:g}.png")

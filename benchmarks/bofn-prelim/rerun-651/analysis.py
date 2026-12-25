@@ -286,6 +286,8 @@ def report(kappa):
         (("new", "tiered_nofloor"), ("new", "tiered")), (("new", "ei_nofloor"), ("new", "ei")),
         (("new", "tiered_naive_nofloor"), ("new", "tiered_naive")), (("new", "pkgfn"), ("new", "tiered_nofloor"))]),
         "", acq_gain_table(kappa), "", kg_inner_table(kappa), "", purchase_table(kappa)]
+    if kappa == 1.0:
+        parts += ["", search_check_table(kappa), "", gp_ei_brute_table(), "", ei_brute_table("eifn")]
     fb = fallback_counts(kappa)
     parts += ["", "| Planner | KG fallback, old (stored search) | KG fallback, new (optimized search) |", "|---|---|---|"]
     for k, v in fb.items():
@@ -293,11 +295,6 @@ def report(kappa):
         parts.append(f"| {NAMES[k]} | {fo}/{no} purchases ({so} seeds) | {fn}/{nn} purchases ({sn} seeds) |")
     return "\n".join(parts)
 
-
-if __name__ == "__main__":
-    for kap in [float(v) for v in sys.argv[1:]] or [1.0]:
-        print(report(kap))
-        print()
 
 
 def search_check_table(kappa=1.0, kind="pkgfn"):
@@ -338,3 +335,41 @@ def search_check_table(kappa=1.0, kind="pkgfn"):
                  f"{100 * (g.max() - 1):.0f}%); the nested inner search agrees with the one-shot inner solution within 1% on "
                  f"{int((np.abs(i - 1) < 0.01).sum())} and finds more on {int((i > 1.01).sum())} (up to {100 * (i.max() - 1):.0f}% more).")
     return "\n".join(out) + summ
+
+
+def gp_ei_brute_table():
+    """check/gp_ei_k1.json (check/check_gp_ei.py): brute-force log-EI max vs the run's own."""
+    p = HERE / "check" / "gp_ei_k1.json"
+    if not p.exists():
+        return ""
+    res = json.loads(p.read_text())
+    out = ["| Planner | states | brute force beats the run's search (log-EI) | largest gap | run's pick has ≥ 2 settings at a bound | brute-force argmax has ≥ 2 at a bound | GP output scale at the 0.25 floor |",
+           "|---|---|---|---|---|---|---|"]
+    for k, rows in res.items():
+        if not rows:
+            continue
+        gap = np.array([r["brute_minus_logged"] for r in rows])
+        out.append(f"| {NAMES.get(k, k)} | {len(rows)} | {int((gap > 1e-3).sum())} | {gap.max():+.4f} | "
+                   f"{sum(r['logged_pick_coords_at_bound'] >= 2 for r in rows)} | {sum(r['brute_pick_coords_at_bound'] >= 2 for r in rows)} | "
+                   f"{sum(abs(r['gp_output_scale'] - 0.25) < 1e-9 for r in rows)} |")
+    return "\n".join(out)
+
+
+def ei_brute_table(kind="eifn"):
+    """check/search_<kind>_k1.json (check_search.check_ei): stored list pick, new pick, best of 1e6 random."""
+    p = HERE / "check" / f"search_{kind}_k1.json"
+    if not p.exists():
+        return ""
+    st = json.loads(p.read_text())["states"]
+    out = ["| Seed, step | Spent | EI, stored list pick | EI, new pick | EI, best of 1,000,000 random designs | new / stored | new / random best | true objective, stored pick → new pick |",
+           "|---|---|---|---|---|---|---|---|"]
+    for e in st:
+        out.append(f"| {e['seed']}, {e['it']} | ${e['spent'] / 1e3:.1f}k | {e['acq_old_pick']:.3g} | {e['acq_new_pick']:.3g} | {e['acq_best_of_1e6_random']:.3g} | "
+                   f"{e['new_over_old']:.2f}× | {e['new_over_brute']:.2f}× | {e['true_obj_old_pick']:.3f} → {e['true_obj_new_pick']:.3f} |")
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    for kap in [float(v) for v in sys.argv[1:]] or [1.0]:
+        print(report(kap))
+        print()
