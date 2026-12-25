@@ -121,6 +121,8 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
    The layer is logged complete, the next layer is spread, and the fault surfaces at the next `start()` as
    `INTERNAL_ERROR`. In the last layer it does not surface at all, and the build is reported as done. After the
    wait, read the controller's end-of-list report and fault, and raise the real cause. Should-fix. PR 556.
+   **Run on the firmware's C core (`checks/c_core.py`): 7 of 8 aborts were logged as a finished layer, and 7 of 8
+   aborts in the last layer left the build reported complete.** Written up as S11 in the README.
 9. **The arming log line names the RTC5** (`supervisor.py` line 565). Wording.
 
 ## 5. What I did not check

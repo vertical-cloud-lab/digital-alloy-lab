@@ -71,8 +71,16 @@ the software are in [item 5](5-software.md) section 4.
 - **What still protects:** the supervisor reads the status itself and treats a stuck word as "nothing OK"
   (`xy2.py` line 1100), before arming and every 0.2 s while scanning (`supervisor.py` lines 328-332 and 561-563).
   So a head that fails during a layer is marked onto for up to about 0.2 s plus the host's reaction.
-- **How sure:** high for the code (verified). Where limp or saturated mirrors point, and what 0.2 s at power does
-  there, is unknown.
+- **Second check, on the firmware's own C code:** PR 556 builds its firmware core for the host. With that build
+  and the branch's driver (`checks/c_core.py`, result in `checks/c_core.json`): a status word of all ones from
+  the start and the mask at 0, ARM and EXECUTE are accepted, the "head OK" flag is set, and the layer runs to its
+  end, 83,971 of its 86,926 frames with the gate on. With the mask at 0xC0 the same ARM is refused (`NAK HEAD`).
+  A head that dies 20 ms into a layer: with the mask at 0 the firmware raises no fault and keeps the gate on for
+  the rest of the layer; with 0xC0 it stops within one poll. With the whole supervisor on top, the gate stayed on
+  for 0 to 150 ms after the head died in eight simulated cases 50 ms apart; the bound from the code's two periods
+  is the 0.2 s check plus the stop itself.
+- **How sure:** high for the code (verified, then run). Where limp or saturated mirrors point, and what 0.2 s at
+  power does there, is unknown.
 - **Smallest fix:** in `head_ok()`, return false for all ones and all zeros whatever the mask is. That needs no
   knowledge of the bit order, and it makes the code match `PROTOCOL.md`. Better, also require the word's fixed
   bits: SCANLAB's RTC manuals show one bit that is always 0, one that is always 1, and the status byte sent twice
@@ -127,6 +135,8 @@ the software are in [item 5](5-software.md) section 4.
   `wiring/make_wiring.py` lines 353-354 (PR 506; a search for J9 or a second RESET finds nothing). Model:
   `model/out/startup.md` reaches marking in no order without a press, and "board RESET before the first scan
   starts" and "purge done before board RESET" are the two order rules it adds.
+- **Second check, on the firmware's C code:** with the permit input false, as it is until someone presses RESET,
+  the first `start()` returns `ARM: NAK PERMIT` (`checks/c_core.py`).
 - **How sure:** high.
 - **Smallest fix (no board change):** an optocoupler and one resistor on J9's header, inside the box (the same
   circuit as IN1 to IN3: 24 V through 4.7 kΩ into the LED, the transistor across J9). Its 24 V side comes from a
@@ -163,6 +173,10 @@ the software are in [item 5](5-software.md) section 4.
   completes and leaves `PERMIT` latched; the second ends with `INTERNAL_ERROR: controller fault PERMIT:
   reset_fault() first` at layer 0. The model shows the same (`model/out/recovery.md`). PR 556's tests never run a
   whole build on the XY2 controller with the permit tied to anything, which is why they pass.
+- **Third check, on the firmware's C code** (`checks/c_core.py`): the same two builds with the C core in place of
+  the Python copy give the same result, and step by step at the driver: armed after the last layer; fault `PERMIT`
+  when the valve shuts; `RESET_FAULT` refused (`NAK PERMIT`) while it is shut; the next run's first layer refused
+  with "controller fault PERMIT: reset_fault() first".
 - **How sure:** high for the software. It needs the board's latch to behave as its spec says, which is simulated,
   not measured.
 - **Smallest fix:** DISARM before `finish()` vents and in `safe_stop()`; send RESET_FAULT in `arm()` after the
@@ -255,3 +269,23 @@ Written up in [item 1](1-interfaces.md) section 4. S9: the head's planned ±15 V
 rated ripple of 120 mV peak to peak, against the 10 mV that SCANLAB's manual for a sibling head allows. S10: the
 supervisor's code runs on a Windows PC, the budget says there is no PC and the Pi is the host, and nothing moves
 it; the board's USB lead, the heartbeat adapter (S1) and the laser's serial adapter all wait on that.
+
+### S11. A layer that the controller aborts is logged as finished, and if it is the last layer the build is reported complete (should-fix; supervisor)
+
+- **Where:** `build()` and `wait_until()` in `ftctl/supervisor.py` (lines 366-379 and 328-334, PR 556).
+- **What goes wrong:** when the board's latch clears mid-layer (O2, the host beat, the dwell limit), the firmware
+  aborts the list and is at once "not busy". The supervisor waits for "not busy", tested every 0.05 s, and reads
+  the controller's fault only every 0.2 s, so the wait usually ends first, as a normal end of the layer. The layer
+  is logged complete. The fault surfaces at the next layer's start as `INTERNAL_ERROR`, one layer late and under
+  the wrong name. If the aborted layer is the last one, nothing surfaces: the build is reported complete with a
+  layer that was cut short. For test bars that is a bad specimen with a clean record.
+- **How I checked, two ways:** first by reading ([item 5](5-software.md) section 4, point 8). Then by running PR 556's
+  supervisor and driver on the firmware's C core, dropping the permit at eight moments 50 ms apart in a layer
+  (`checks/c_core.py`): the aborted layer was logged complete in 7 of 8 cases; with the drop in the last layer,
+  the build was reported "complete" in 7 of 8. In the eighth the 0.2 s check came first and raised
+  `RTC_ERROR: RTC5 get_last_error = 8`. The controller's own report of that list says end code 3 after 1,981 of
+  86,926 frames, so the information is there to be read (simulated machine; no hardware).
+- **How sure:** high.
+- **Smallest fix:** after each layer's wait, read the controller's fault and its end-of-list report, and raise the
+  real cause; log the report's end code and frame count with the layer. Goes to PR 556 (F6 in
+  [item 7](7-changes.md)).
