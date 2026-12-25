@@ -1,0 +1,45 @@
+ref,pad,net,layer,round2_hole_mm,round2_pad_mm,round2_ring_mm,round2_gap_mm,round2_nearest,round2_nearest_net,revA_hole_mm,revA_pad_mm,revA_gap_mm,revA_nearest,revA_nearest_net
+J1,1,+24V_IN,F.Cu,1.6,2.4 x 3.6,0.4,0.6,zone LOGIC pour,GND,1.4,2.08 x 3.6,0.6,zone LOGIC pour,GND
+J1,1,+24V_IN,In1.Cu,1.6,2.4 x 3.6,0.4,0.6,zone LOGIC plane,GND,1.4,2.08 x 3.6,0.6,zone LOGIC plane,GND
+J1,1,+24V_IN,In2.Cu,1.6,2.4 x 3.6,0.4,0.6,zone LOGIC pour,GND,1.4,2.08 x 3.6,0.6,zone LOGIC pour,GND
+J1,1,+24V_IN,B.Cu,1.6,2.4 x 3.6,0.4,0.6,zone LOGIC pour,GND,1.4,2.08 x 3.6,0.6,zone LOGIC pour,GND
+J1,2,GND,F.Cu,1.6,2.4 x 3.6,0.4,2.68,pad J1:1,+24V_IN,1.4,2.08 x 3.6,3.0,pad J1:1,+24V_IN
+J1,2,GND,In1.Cu,1.6,2.4 x 3.6,0.4,2.68,pad J1:1,+24V_IN,1.4,2.08 x 3.6,3.0,pad J1:1,+24V_IN
+J1,2,GND,In2.Cu,1.6,2.4 x 3.6,0.4,2.68,pad J1:1,+24V_IN,1.4,2.08 x 3.6,3.0,pad J1:1,+24V_IN
+J1,2,GND,B.Cu,1.6,2.4 x 3.6,0.4,2.68,pad J1:1,+24V_IN,1.4,2.08 x 3.6,3.0,pad J1:1,+24V_IN
+J3,1,GATE_OUT,F.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER pour,GND_L,1.2,1.8 x 3.6,0.3,zone LASER pour,GND_L
+J3,1,GATE_OUT,In1.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER plane,GND_L,1.2,1.8 x 3.6,0.3,zone LASER plane,GND_L
+J3,1,GATE_OUT,In2.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER pour,GND_L,1.2,1.8 x 3.6,0.3,zone LASER pour,GND_L
+J3,1,GATE_OUT,B.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER pour,GND_L,1.2,1.8 x 3.6,0.3,zone LASER pour,GND_L
+J3,2,GND_L,F.Cu,1.4,2.1 x 3.6,0.35,1.701,pad TP43:1,AOUT,1.2,1.8 x 3.6,1.701,pad TP43:1,AOUT
+J3,2,GND_L,In1.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J3:1,GATE_OUT,1.2,1.8 x 3.6,2.01,pad J3:1,GATE_OUT
+J3,2,GND_L,In2.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J3:1,GATE_OUT,1.2,1.8 x 3.6,2.01,pad J3:1,GATE_OUT
+J3,2,GND_L,B.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J3:1,GATE_OUT,1.2,1.8 x 3.6,2.01,pad J3:1,GATE_OUT
+J3,3,AOUT,F.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER pour,GND_L,1.2,1.8 x 3.6,0.3,zone LASER pour,GND_L
+J3,3,AOUT,In1.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER plane,GND_L,1.2,1.8 x 3.6,0.3,zone LASER plane,GND_L
+J3,3,AOUT,In2.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER pour,GND_L,1.2,1.8 x 3.6,0.3,zone LASER pour,GND_L
+J3,3,AOUT,B.Cu,1.4,2.1 x 3.6,0.35,0.3,zone LASER pour,GND_L,1.2,1.8 x 3.6,0.3,zone LASER pour,GND_L
+J3,4,GND_L,F.Cu,1.4,2.1 x 3.6,0.35,1.51,pad R30:1,AOUT,1.2,1.8 x 3.6,1.512,pad R30:1,AOUT
+J3,4,GND_L,In1.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J3:3,AOUT,1.2,1.8 x 3.6,2.01,pad J3:3,AOUT
+J3,4,GND_L,In2.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J3:3,AOUT,1.2,1.8 x 3.6,2.01,pad J3:3,AOUT
+J3,4,GND_L,B.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J3:3,AOUT,1.2,1.8 x 3.6,2.01,pad J3:3,AOUT
+J4,1,FIN1,F.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,1,FIN1,In1.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD plane,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD plane,0V_F
+J4,1,FIN1,In2.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,1,FIN1,B.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,2,FIN2,F.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,2,FIN2,In1.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD plane,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD plane,0V_F
+J4,2,FIN2,In2.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,2,FIN2,B.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,3,FIN3,F.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,3,FIN3,In1.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD plane,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD plane,0V_F
+J4,3,FIN3,In2.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,3,FIN3,B.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,4,FIN4,F.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,4,FIN4,In1.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD plane,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD plane,0V_F
+J4,4,FIN4,In2.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,4,FIN4,B.Cu,1.4,2.1 x 3.6,0.35,0.3,zone FIELD pour,0V_F,1.2,1.8 x 3.6,0.3,zone FIELD pour,0V_F
+J4,5,0V_F,F.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J4:4,FIN4,1.2,1.8 x 3.6,2.01,pad J4:4,FIN4
+J4,5,0V_F,In1.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J4:4,FIN4,1.2,1.8 x 3.6,2.01,pad J4:4,FIN4
+J4,5,0V_F,In2.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J4:4,FIN4,1.2,1.8 x 3.6,2.01,pad J4:4,FIN4
+J4,5,0V_F,B.Cu,1.4,2.1 x 3.6,0.35,1.71,pad J4:4,FIN4,1.2,1.8 x 3.6,2.01,pad J4:4,FIN4
