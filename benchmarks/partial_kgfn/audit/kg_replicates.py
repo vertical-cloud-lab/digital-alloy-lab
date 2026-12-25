@@ -183,7 +183,9 @@ def summary() -> None:
           "sd above |mean kg| | median of mean gain | median sd of gain | candidates with gain 0 in every replicate | "
           "median of pooled drift | candidates with |t| > 2 for the drift | pooled drift as a share of pooled |kg|, median |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-    for label, sel in (("start", lambda r: r["state"] != "budget"), ("budget", lambda r: r["state"] == "budget")):
+    for label, sel in (("start", lambda r: r["step"] == 0),
+                       ("mid-run", lambda r: r["step"] > 0 and r["state"] != "budget"),
+                       ("budget", lambda r: r["state"] == "budget")):
         sub = [r for r in rows if sel(r)]
         if not sub:
             continue

@@ -1,7 +1,8 @@
 """Audit analysis: does the MAP baseline's deficit come from its prior? (issue 343, recommendation 3)
 
-Reads the reruns that ``map_prior_rerun.py`` made on the audit's runner (kept in
-``audit/map_rerun/`` as one compact JSON per problem, written by ``--pack``) and compares, by seed:
+Reads the reruns that ``map_prior_rerun.py`` made on the audit's runner (one file per seed
+under ``audit/map_rerun_raw/``, so an interrupted rerun resumes where it stopped) and compares,
+by seed:
 
 - ``old`` (the repo's ``fit_map_node``, BoTorch's priors from before 0.12) against the committed
   ORC runs of the same arm: the calibration. The two machines do not reproduce each other run for
@@ -9,7 +10,6 @@ Reads the reruns that ``map_prior_rerun.py`` made on the audit's runner (kept in
 - ``dimscaled`` (the same kernel with BoTorch 0.17.2's default priors) against ``old``, and
   against the committed SAAS (a) and median-model (d) arms.
 
-    python -m benchmarks.partial_kgfn.audit.map_prior_analysis --pack /tmp/audit/map_rerun /tmp/audit/map_rerun_hd8
     python -m benchmarks.partial_kgfn.audit.map_prior_analysis
 
 Writes ``map_prior_output.md`` next to this file.
@@ -25,7 +25,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ORC = HERE.parent / "orc"
-PACK = HERE / "map_rerun"
+RAW = HERE / "map_rerun_raw"
 FLOOR = 1e-6
 PROBLEMS = {
     "lpbf": {"title": "The LPBF network (item C, 48 seeds, 24 evaluations after 16)",
@@ -38,30 +38,28 @@ PROBLEMS = {
 KEEP = ("batch", "cost", "regret_best_observed", "regret_recommended", "regret_best_noisy", "fit_seconds", "acq_seconds")
 
 
-def pack(dirs: list[str]) -> None:
-    """Keep each rerun's per-step scores (not its inputs) in one JSON per problem."""
-    PACK.mkdir(exist_ok=True)
-    for d, name in zip(dirs, PROBLEMS):
-        out = {}
-        for f in sorted((Path(d) / "eifn" / "q1").glob("pending_map_*_seed*.json")):
-            run = json.loads(f.read_text())
-            kind = f.name.split("pending_map_")[1].split("_seed")[0]
-            out.setdefault(kind, {})[str(run["seed"])] = {
-                "total_seconds": run["total_seconds"], "settings": run["settings"],
-                "history": [{k: h[k] for k in KEEP if k in h} for h in run["history"]]}
-        (PACK / f"{name}.json").write_text(json.dumps(out, indent=0, sort_keys=True))
-        print(name, {k: len(v) for k, v in out.items()})
-    # the pKGFN MAP arm on the 20-input Manu, scored as published by orc/pkgfn_rec.py
+def load_eifn(name: str) -> dict:
+    """Each EIFN rerun's per-step scores, by kind and seed."""
     out = {}
-    for f in sorted((Path(dirs[1]) / "pkgfn_rec" / "q1").glob("pending_map_*_seed*.json")):
+    for f in sorted((RAW / name / "eifn" / "q1").glob("pending_map_*_seed*.json")):
+        run = json.loads(f.read_text())
+        kind = f.name.split("pending_map_")[1].split("_seed")[0]
+        out.setdefault(kind, {})[str(run["seed"])] = {
+            "total_seconds": run["total_seconds"], "settings": run["settings"],
+            "history": [{k: h[k] for k in KEEP if k in h} for h in run["history"]]}
+    return out
+
+
+def load_pkgfn() -> dict:
+    """The pKGFN MAP arm on the 20-input Manu, scored as published by orc/pkgfn_rec.py."""
+    out = {}
+    for f in sorted((RAW / "manu_hd8" / "pkgfn_rec" / "q1").glob("pending_map_*_seed*.json")):
         rec = json.loads(f.read_text())
         kind = f.name.split("pending_map_")[1].split("_seed")[0]
         out.setdefault(kind, {})[str(rec["seed"])] = {
             "grid_match": rec["grid_match"],
             "checkpoints": [{k: c[k] for k in ("cost_target", "batch", "cost", "regret", "regret_grid")} for c in rec["checkpoints"]]}
-    if out:
-        (PACK / "manu_hd8_pkgfn.json").write_text(json.dumps(out, indent=0, sort_keys=True))
-        print("manu_hd8_pkgfn", {k: len(v) for k, v in out.items()})
+    return out
 
 
 def lg(a):
@@ -79,11 +77,7 @@ def paired(d: np.ndarray, rng) -> str:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--pack", nargs=2, metavar=("LPBF_DIR", "HD8_DIR"))
-    a = ap.parse_args()
-    if a.pack:
-        pack(a.pack)
+    argparse.ArgumentParser(description=__doc__).parse_args()
     rng = np.random.default_rng(20261225)
     L = ["# The MAP baseline with BoTorch's current default prior", "",
          "Written by `audit/map_prior_analysis.py` from reruns on the audit's runner (`map_prior_rerun.py`).",
@@ -93,10 +87,9 @@ def main() -> None:
          "committed runs. d = log10 regret (first) - log10 regret (second) at the end of the run, paired by seed;",
          "mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the published analysis.", ""]
     for name, P in PROBLEMS.items():
-        f = PACK / f"{name}.json"
-        if not f.exists():
+        runs = load_eifn(name)
+        if not runs:
             continue
-        runs = json.loads(f.read_text())
         L += [f"## {P['title']}", ""]
 
         def committed(tag, seed, key):
@@ -131,9 +124,8 @@ def main() -> None:
         secs = {k: np.median([r["total_seconds"] for r in v.values()]) for k, v in runs.items()}
         L += ["Median wall-clock per run on the runner (loaded, so only a rough guide): "
               + ", ".join(f"{k} {v:.0f} s" for k, v in secs.items()) + ".", ""]
-    f = PACK / "manu_hd8_pkgfn.json"
-    if f.exists():
-        runs = json.loads(f.read_text())
+    runs = load_pkgfn()
+    if runs:
         root = ORC / "results" / "step3_hd8" / "pkgfn_rec" / "q1"
 
         def at_2240(rec):
