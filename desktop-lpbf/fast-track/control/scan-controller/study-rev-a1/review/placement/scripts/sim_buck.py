@@ -210,26 +210,82 @@ def run(case, ex, p=None, t_settle=2.5e-3, t_meas=1.0e-3, step_at=None, keep=Non
     return out
 
 
+def step_response(case, ex, p=None, di=0.15, t_settle=1.5e-3):
+    """A load step of `di` at PS1 (its isolated side picking up load): how far each point dips and how it recovers."""
+    p = dict(P, **(p or {}), i_step=di)
+    r = run(case, ex, p, t_settle=t_settle, t_meas=0.9e-3, step_at=t_settle + 0.3e-3, keep=0.9e-3)
+    w = r.pop("wave")
+    dt = w["dt"]
+    k = max(1, int(round(25e-9 / dt)))
+    n_step = int(round(0.3e-3 / dt))
+    out = dict(case=case, di_A=di, switching=r.get("switching"))
+    for name, v in zip(w["names"], w["v"]):
+        if name == "SW":
+            continue
+        v = np.convolve(np.array(v), np.ones(k) / k, mode="valid")
+        before = v[: n_step - k]
+        after = v[n_step:]
+        out[name] = dict(before=float(before.mean()), dip_mV=float((before.mean() - after.min()) * 1e3),
+                         over_mV=float((after.max() - before.mean()) * 1e3), settled=float(after[-int(100e-6 / dt):].mean()))
+    return out
+
+
+def row(tag, r):
+    s = r.get("switching", {})
+    return (f"| {tag} | {r['L1.2']['mean']:.3f} | {r['L1.2']['pp_20MHz_mV']:.0f} | {r['L1.2']['pp_mV']:.0f} | {r['PS2.2']['mean']:.3f} | "
+            f"{r['PS2.2']['pp_20MHz_mV']:.1f} | {r['PS1.2']['mean']:.3f} | {r['PS1.2']['pp_20MHz_mV']:.1f} | {r['VSYS']['mean']:.3f} | "
+            f"{r['VSYS']['pp_20MHz_mV']:.1f} | {r['FB']['pp_20MHz_mV']:.0f} | {r['FB']['pp_mV']:.0f} | {s.get('f_kHz', 0):.0f} | "
+            f"{s.get('jitter_pct', 0):.2f} | {s.get('short_periods', 0)} / {s.get('long_periods', 0)} |")
+
+
+HEAD = ("| Case | L1 pad, V | ripple, mV | with edges, mV | PS2 pin, V | ripple, mV | PS1 pin, V | ripple, mV | VSYS, V | ripple, mV | "
+        "FB ripple, mV | FB with edges, mV | f, kHz | period jitter, % | short / long periods |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+
+
 def main():
     board_path, out_path = sys.argv[1], sys.argv[2]
     quick = "--quick" in sys.argv
-    res = {}
-    for planes, tag in ((["In1.Cu"], "plane In1 only (upper bound on inductance)"), (None, "every poured layer a return plane (lower bound)")):
-        b = Board.load(board_path, planes=planes)
-        ex = extract(b, "+5V")
-        key = "hiL" if planes else "loL"
-        res[key] = dict(note=tag, cases={})
-        for case in ("ideal", "routed", "fixed", "rework"):
-            if case == "ideal" and key == "loL":
-                continue
-            r = run(case, ex, t_settle=1.0e-3 if quick else 2.5e-3, t_meas=0.5e-3 if quick else 1.0e-3)
-            res[key]["cases"][case] = r
-            s = r.get("switching", {})
-            print(f"{key} {case:7s} L1 pad {r['L1.2']['mean']:.3f} V, ripple {r['L1.2']['pp_20MHz_mV']:.0f} mV (raw {r['L1.2']['pp_mV']:.0f}); "
-                  f"PS2 {r['PS2.2']['mean']:.3f} V {r['PS2.2']['pp_20MHz_mV']:.0f} mV; PS1 {r['PS1.2']['mean']:.3f} V {r['PS1.2']['pp_20MHz_mV']:.0f} mV; "
-                  f"VSYS {r['VSYS']['mean']:.3f} V {r['VSYS']['pp_20MHz_mV']:.0f} mV; FB ripple {r['FB']['pp_20MHz_mV']:.0f} mV; "
-                  f"f {s.get('f_kHz', 0):.0f} kHz jitter {s.get('jitter_pct', 0):.1f} % short {s.get('short_periods')} long {s.get('long_periods')}",
-                  flush=True)
+    full = "--sweep" in sys.argv
+    ts, tm = (0.8e-3, 0.4e-3) if quick else (2.5e-3, 1.0e-3)
+    res = dict(board=os.path.basename(board_path), params={k: v for k, v in P.items()}, cases={}, steps={})
+    lines = [HEAD]
+    exs = {}
+    for planes, key in ((["In1.Cu"], "hiL"), (None, "loL")):
+        exs[key] = extract(Board.load(board_path, planes=planes), "+5V")
+    res["copper"] = {k: dict(total_len_mm=e["total_len_mm"], r_ohm=sum(b["r_ohm"] for b in e["branches"]),
+                             l_nH=sum(b["l_h"] for b in e["branches"]) * 1e9) for k, e in exs.items()}
+    todo = [("ideal: +5V as one node", "ideal", "hiL", {}),
+            ("as routed", "routed", "hiL", {}),
+            ("as routed, every pour a return plane", "routed", "loL", {}),
+            ("C4, C5 at L1's pad", "fixed", "hiL", {}),
+            ("as routed + 22 uF at D3's +5V pad", "rework", "hiL", {}),
+            ("as routed + 22 uF at L1's pad", "rework_L1", "hiL", {})]
+    if full:
+        todo += [("as routed, 0.5 ns step", "routed", "hiL", dict(dt=0.5e-9)),
+                 ("as routed, backward Euler", "routed", "hiL", dict(method="be")),
+                 ("as routed, fast comparator (2 ns, 5 ns)", "routed", "hiL", dict(cmp_tau=2e-9, cmp_delay=5e-9)),
+                 ("as routed, L1 with 15 pF across it", "routed", "hiL", dict(cp=15e-12)),
+                 ("as routed, 2 ns switch edge", "routed", "hiL", dict(t_edge=2e-9)),
+                 ("as routed, 0.3 pF from SW to FB", "routed", "hiL", dict(cx_sw_fb=0.3e-12)),
+                 ("as routed, fast comparator + 15 pF + 2 ns edge + 0.3 pF", "routed", "hiL",
+                  dict(cmp_tau=2e-9, cmp_delay=5e-9, cp=15e-12, t_edge=2e-9, cx_sw_fb=0.3e-12)),
+                 ("as routed, 20 V in", "routed", "hiL", dict(vin=20.0)),
+                 ("as routed, 28 V in", "routed", "hiL", dict(vin=28.0)),
+                 ("as routed, capacitors at 60 % (cold, aged)", "routed", "hiL", dict(c22=(8e-6, 0.004, 1.2e-9), c10=(3.6e-6, 0.005, 1.0e-9))),
+                 ("as routed, loads x 1.5", "routed", "hiL", dict(i_ps1=0.285, i_ps2=0.17, i_pico=0.12)),
+                 ("C4, C5 at L1's pad, fast comparator + 15 pF + 2 ns edge + 0.3 pF", "fixed", "hiL",
+                  dict(cmp_tau=2e-9, cmp_delay=5e-9, cp=15e-12, t_edge=2e-9, cx_sw_fb=0.3e-12))]
+    for tag, case, key, pp in todo:
+        r = run(case, exs[key], pp, t_settle=ts, t_meas=tm)
+        res["cases"][tag] = dict(r, planes=key, changed=pp)
+        lines.append(row(tag, r))
+        print(lines[-1], flush=True)
+    for tag, case in (("ideal", "ideal"), ("as routed", "routed"), ("C4, C5 at L1's pad", "fixed"), ("as routed + 22 uF at D3's +5V pad", "rework")):
+        r = step_response(case, exs["hiL"], t_settle=ts)
+        res["steps"][tag] = r
+        print("step", tag, {k: (round(v["dip_mV"], 1), round(v["over_mV"], 1), round(v["settled"], 3)) for k, v in r.items() if isinstance(v, dict) and "dip_mV" in v},
+              r["switching"], flush=True)
+    res["table_md"] = "\n".join(lines)
     json.dump(res, open(out_path, "w"), indent=1)
 
 

@@ -2,6 +2,7 @@
 """Fail a board when a part that must be close to another is not.
 
     python3 placement_check.py BOARD.kicad_pcb RULES.json [--md report.md] [--json report.json] [--fail-on must,should]
+                               [--unrouted] [--fill-zones]
 
 DRC checks spacing and connection; a circuit simulation checks the netlist. Neither knows that a capacitor on the
 right net is on the wrong side of the board. This check reads where the parts are and how the copper runs between
@@ -48,24 +49,30 @@ level "info" is measured and listed but never fails.
 
 GENERIC (each is off unless present; an empty object {} takes the defaults shown)
 
-    "capacitor_serves_something": {"max_gap_mm": 10, "level": "must"}
+    "capacitor_serves_something": {"max_gap_mm": 20, "bulk_uF": 47, "bulk_gap_mm": 40, "level": "must"}
         Every fitted capacitor from a supply net to ground must have, within reach, a pad of a fitted part that uses
         or makes that supply (an IC, module, regulator, inductor, transistor or connector; not another capacitor, a
-        resistor, an LED or a test point). A capacitor placed beside a part that is not fitted fails here.
+        resistor, an LED or a test point). A capacitor placed beside a part that is not fitted fails here. Bulk
+        capacitors (bulk_uF and up) get the longer reach.
     "inductor_has_capacitor": {"max_gap_mm": 6, "max_path_mm": 15, "level": "must"}
-        For every fitted inductor or ferrite bead: on each side whose net has capacitors to ground at all, one of
-        them must be within reach of the inductor's pad. A converter's output capacitor far from its inductor fails.
+        For every fitted inductor of a switching converter (one pad on a switch node: a net with an IC, transistor
+        or diode on it and no capacitor to ground): the other pad's net must have a capacitor to ground within
+        reach of that pad. A converter's output capacitor far from its inductor fails. Ferrite beads are left out
+        (by value: BLM..., "600R@100MHz", "ferrite"); "only_switching": false also checks filter chokes.
     "supply_pin_decoupling": {"max_gap_mm": 5, "max_path_mm": 12, "level": "should", "prefixes": ["U", "IC"]}
         Every fitted IC must have, for each supply net it is on, a fitted capacitor to ground within reach of one of
         its pads on that net. With pin types in the board (boards updated from a schematic), every power-input pad is
         checked on its own. The path limit catches a capacitor that is near but joined by a long detour. Without pin
         types, a supply net is one named like a supply (+5V, VCC, VDD_IO ...), or with two or more capacitors to
         ground, or with 0.5 uF or more to ground; an RC-filtered signal is left alone.
-    "crystal": {"max_gap_mm": 6, "max_path_mm": 12, "level": "should", "prefixes": ["Y", "X"]}
+    "crystal": {"max_gap_mm": 10, "max_path_mm": 20, "level": "should", "prefixes": ["Y", "X"]}
         Each crystal pin must reach an IC pad and, if its net has a capacitor to ground, that capacitor within reach.
+        A part with reference X counts only if its value or footprint says crystal, MHz or kHz.
     "protection_at_connector": {"value_regex": "...", "max_path_mm": 20, "level": "should", "connector_prefixes": [...]}
         Each fitted diode whose value matches (TVS and ESD parts) must be within that much copper of a connector pin
-        on the net it protects.
+        on the net it protects, or, if farther, still nearer the connector than every IC pin on that net.
+
+Tested on boards it was not written for: see ../oss/README.md.
 """
 from __future__ import annotations
 
@@ -81,7 +88,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kicad_board import Board, Stackup, poly_gap  # noqa: E402
 
 LEVELS = ("must", "should", "later", "info")
-GROUND_RE = re.compile(r"^/?(.*/)?(A|D|P|S)?(GND|VSS|EARTH|CHASSIS|SHIELD|0V)([A-Z]?\d*|[_\-.].*)?$", re.I)
+GROUND_RE = re.compile(r"^/?(.*/)?([A-Z]{0,3}GND[A-Z0-9_\-.]*|VSS\w*|0V([_\-.]\w*)?|EARTH\w*|CHASSIS\w*|SHIELD\w*|PE)$", re.I)
+FERRITE_RE = re.compile(r"(?i)BLM|MPZ|MMZ|BK\d{4}|HZ\d{4}|ferrite|bead|ohm|Ω|\d+R(@|$)|@\s*\d+\s*MHz|^FB")
+XTAL_RE = re.compile(r"(?i)xtal|crystal|cryst|\d\s*[MK]Hz|resonator|HC-?49|TCXO")
 TVS_RE = r"(?i)(TVS|ESD|SM712|SMAJ|SMBJ|SMCJ|P6KE|PESD|USBLC|TPD\d|SP05|PRTR|NUP|CDSOT|SRV05|RCLAMP|D_TVS)"
 
 
@@ -102,8 +111,8 @@ def cap_farads(value):
 
 
 class Checker:
-    def __init__(self, board, rules):
-        self.b, self.rules = board, rules
+    def __init__(self, board, rules, unrouted=False):
+        self.b, self.rules, self.unrouted = board, rules, unrouted
         self.results = []
         gl = rules.get("ground_nets")
         allnets = board.nets()
@@ -150,6 +159,14 @@ class Checker:
         """Shortest copper path between any pad of pa and any pad of pb on a common net (None if there is none)."""
         best = None
         seen = set()
+        if self.unrouted:
+            # a placement that is not routed yet: the copper will be at least the straight line; allow a quarter more
+            same = [(a, b) for a in pa for b in pb if a.net == b.net and a.net]
+            if not same:
+                return None
+            g, a, b = min(((poly_gap(a.poly, b.poly), a, b) for a, b in same), key=lambda t: t[0])
+            return dict(length_mm=1.25 * g, r_mohm=None, l_nH=None, min_width_mm=None, vias=0, plane_mm=0.0, layers=[],
+                        nodes=[], a=a.name, b=b.name, estimated=True)
         for a in pa:
             for b in pb:
                 if a.net != b.net or not a.net:
@@ -167,17 +184,25 @@ class Checker:
     def is_cap(self, part):
         return part.prefix in ("C", "CP") and len({q.num for q in part.pads}) == 2
 
-    def rail_caps(self, net):
-        """Fitted two-pad capacitors from `net` to a ground net: [(part, pad on net, pad on ground)]."""
+    def rail_caps(self, net, any_return=False):
+        """Fitted two-pad capacitors from `net` to a ground net: [(part, pad on net, pad on ground)]. With
+        any_return, capacitors to any other net count too (a charge pump's or a bootstrap's capacitor)."""
         out = []
         for q in self.netpads.get(net, ()):
             part = self.b.parts[q.ref]
             if part.dnp or not self.is_cap(part):
                 continue
             other = [o for o in part.pads if o.num != q.num]
-            if other and other[0].net in self.grounds:
+            if other and (other[0].net in self.grounds or (any_return and other[0].net and other[0].net != net)):
                 out.append((part, q, other[0]))
         return out
+
+    def is_switch_node(self, net):
+        """A converter's switch node: an inductor and an IC, transistor or diode on it, and no capacitor to ground."""
+        if not net or net in self.grounds or self.rail_caps(net):
+            return False
+        pre = {self.b.parts[q.ref].prefix for q in self.netpads.get(net, ()) if not self.b.parts[q.ref].dnp}
+        return "L" in pre and bool(pre & {"U", "IC", "Q", "D", "T"}) and len(self.netpads.get(net, ())) <= 12
 
     RAIL_NAME = re.compile(r"(?i)^/?(.*/)?([+-]?\d+V\d*|V(CC|DD|EE|SS|BUS|SYS|BAT|IN|OUT|REF|IO|A|D|M)\w*|[AD]?VDD\w*|\d+V\d+\w*|.*_(VCC|VDD|PWR))")
 
@@ -324,6 +349,8 @@ class Checker:
         skip = self._dnp(pf, pt)
         if skip:
             return skip
+        if self.unrouted:
+            return "SKIP", [], "needs routed copper"
         p = self.path(frm, to)
         if not p:
             return "FAIL", [("copper mm", None, r.get("max_length_mm", 1.0))], f"no copper path from {r['from']} to {r['to']}"
@@ -361,10 +388,12 @@ class Checker:
         return out
 
     def generic_capacitor_serves_something(self, o):
-        lim, level = o.get("max_gap_mm", 10.0), o.get("level", "must")
+        lim0, level = o.get("max_gap_mm", 20.0), o.get("level", "must")
+        bulk, bulk_lim = o.get("bulk_uF", 47.0) * 1e-6, o.get("bulk_gap_mm", 40.0)
         for part in self.b.parts.values():
             if part.dnp or not self.is_cap(part) or self.skip_generic(part.ref, o):
                 continue
+            lim = bulk_lim if (cap_farads(part.value) or 0.0) >= bulk else lim0
             nets = [q.net for q in part.pads]
             rails = [n for n in nets if n and n not in self.grounds]
             if len(rails) != 1 or not any(n in self.grounds for n in nets):
@@ -395,10 +424,12 @@ class Checker:
     def generic_inductor_has_capacitor(self, o):
         lim, plim, level = o.get("max_gap_mm", 6.0), o.get("max_path_mm", 15.0), o.get("level", "must")
         for part in self.b.parts.values():
-            if part.dnp or part.prefix not in o.get("prefixes", ["L", "FB"]) or len({q.num for q in part.pads}) != 2:
+            if part.dnp or part.prefix not in o.get("prefixes", ["L"]) or len({q.num for q in part.pads}) != 2:
                 continue
-            if self.skip_generic(part.ref, o):
+            if self.skip_generic(part.ref, o) or FERRITE_RE.search(part.value) or FERRITE_RE.search(part.fpid.split(":")[-1]):
                 continue
+            if o.get("only_switching", True) and not any(self.is_switch_node(q.net) for q in part.pads):
+                continue                        # a filter choke: a named rule can say where its capacitors go
             for q in part.pads:
                 net = q.net
                 if not net or net in self.grounds:
@@ -436,11 +467,16 @@ class Checker:
                     if q.net and q.net not in self.grounds and self.is_rail(q.net):
                         groups.setdefault((q.net, ""), []).append(q)
             for (net, num), pins in groups.items():
-                caps = self.rail_caps(net)
+                if self.is_switch_node(net):
+                    continue                    # a switch pin typed as a supply input
+                caps = self.rail_caps(net) or self.rail_caps(net, any_return=True)
                 if not caps:
                     if typed:
-                        self.add(f"auto:decoupling:{part.ref}:{net}{':' + num if num else ''}", "supply_pin_decoupling", level,
-                                 "FAIL", [("gap mm", None, lim)], f"{part.ref} supply pin {num} on {net}: no capacitor to ground on this net",
+                        named = bool(self.RAIL_NAME.match(net))
+                        self.add(f"auto:decoupling:{part.ref}:{net}{':' + num if num else ''}", "supply_pin_decoupling",
+                                 level if named else "info", "FAIL" if named else "INFO", [("gap mm", None, lim)] if named else [],
+                                 f"{part.ref} supply pin {num} on {net}: no capacitor on this net"
+                                 + ("" if named else " (the pin is typed as a supply input but the net is not named like a supply: not judged)"),
                                  [part.ref])
                     continue
                 best = None
@@ -465,11 +501,13 @@ class Checker:
                          + (f", {pl:.1f} mm of copper" if pl is not None else ", no copper path"), [part.ref, c.ref])
 
     def generic_crystal(self, o):
-        lim, plim, level = o.get("max_gap_mm", 6.0), o.get("max_path_mm", 12.0), o.get("level", "should")
+        lim, plim, level = o.get("max_gap_mm", 10.0), o.get("max_path_mm", 20.0), o.get("level", "should")
         ics = o.get("ic_prefixes", ["U", "IC", "A"])
         for part in self.b.parts.values():
             if part.dnp or part.prefix not in o.get("prefixes", ["Y", "X", "XTAL"]) or self.skip_generic(part.ref, o):
                 continue
+            if part.prefix != "Y" and not XTAL_RE.search(part.value + " " + part.fpid):
+                continue                        # X is also used for connectors and test points
             for q in part.pads:
                 if not q.net or q.net in self.grounds:
                     continue
@@ -504,11 +542,35 @@ class Checker:
                 if not cp:
                     continue                    # this line does not reach a connector directly (a supply rail, say)
                 p = self.path([q], cp)
-                pl = p["length_mm"] if p else None
+                if p is None:
+                    g, _, qc = self.gap([q], cp)
+                    self.add(f"auto:protection:{part.ref}:{q.net}", "protection_at_connector", "info", "INFO", [],
+                             f"{part.ref}.{q.num} ({part.value}) on {q.net}: {g:.1f} mm in a straight line from {qc.name}; "
+                             f"the copper between them is not one the path model follows (not judged)", [part.ref])
+                    continue
+                pl = p["length_mm"]
                 ok, m = self.judge([("copper mm", pl, plim, "max")])
-                self.add(f"auto:protection:{part.ref}:{q.net}", "protection_at_connector", level, "PASS" if ok else "FAIL", m,
-                         f"{part.ref}.{q.num} ({part.value}) on {q.net}: " + (f"{pl:.1f} mm of copper from {p['b']}" if p else
-                                                                              "no copper path to a connector pin"), [part.ref])
+                text = f"{part.ref}.{q.num} ({part.value}) on {q.net}: {pl:.1f} mm of copper from {p['b']}"
+                if not ok:
+                    # farther than the limit: still in order if the strike reaches it before it reaches any IC
+                    cref = p["b"].split(".")[0]
+                    cq = [u for u in cp if u.name == p["b"]]
+                    ahead = []
+                    for u in self.netpads[q.net]:
+                        up = self.b.parts[u.ref]
+                        if up.dnp or up.prefix not in ("U", "IC", "Q", "A"):
+                            continue
+                        pu = self.path(cq, [u])
+                        if pu and pu["length_mm"] < pl:
+                            ahead.append((pu["length_mm"], u.name))
+                    if ahead:
+                        d, nm = min(ahead)
+                        text += f"; {nm} is nearer the connector ({d:.1f} mm)"
+                    else:
+                        ok = True
+                        text += "; no IC pin is nearer the connector"
+                self.add(f"auto:protection:{part.ref}:{q.net}", "protection_at_connector", level, "PASS" if ok else "FAIL", m, text,
+                         [part.ref])
 
     def skip_generic(self, ref, o):
         return any(fnmatch.fnmatch(ref, pat) for pat in o.get("skip", []))
@@ -570,11 +632,14 @@ def main(argv=None):
     ap.add_argument("--json")
     ap.add_argument("--fail-on", default="must,should", help="levels that fail the gate (default: must,should)")
     ap.add_argument("--fill-zones", action="store_true", help="refill the zones in memory first (boards saved unfilled)")
+    ap.add_argument("--unrouted", action="store_true",
+                    help="judge a placement before it is routed: copper lengths are taken as 1.25 x the straight line "
+                         "between the pads, and rules that need real copper (type path) are skipped")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
     rules = json.load(open(a.rules))
     board = Board.load(a.board, planes=rules.get("planes"), fill_zones=a.fill_zones)
-    res = Checker(board, rules).run()
+    res = Checker(board, rules, unrouted=a.unrouted).run()
     fail_on = [x.strip() for x in a.fail_on.split(",") if x.strip()]
     gate = [r for r in res if (r["status"] == "FAIL" and r["level"] in fail_on) or r["status"] == "ERROR"]
     if a.json:

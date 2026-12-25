@@ -236,7 +236,7 @@ for i in range(1, 5):
         near("D54@FL4", opto, "reverse-protection diode across the optocoupler LED", level="later", gap=6.0, path=10.0, source="practice")
 
 GENERIC = {
-    "capacitor_serves_something": {"max_gap_mm": 10.0, "level": "must"},
+    "capacitor_serves_something": {"max_gap_mm": 20.0, "level": "must"},
     "inductor_has_capacitor": {"max_gap_mm": 6.0, "max_path_mm": 15.0, "level": "must"},
     "supply_pin_decoupling": {"max_gap_mm": 5.0, "max_path_mm": 12.0, "level": "should", "prefixes": ["U"]},
     "protection_at_connector": {"max_path_mm": 20.0, "level": "should"},

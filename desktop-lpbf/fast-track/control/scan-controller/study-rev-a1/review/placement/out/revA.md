@@ -15,9 +15,7 @@ Sorted by how far each is over its limit (measured / limit).
 | FAIL | must | `auto:inductor:L1:+5V` | L1.2 (33uH) on +5V: nearest capacitor to ground is C33 (10uF) at 44.9 mm, 62.4 mm of copper | gap mm 6; copper mm 15 | 7.5 |  |
 | FAIL | later | `R64@PERMIT~U56.4` | R64.1 to U56.4: 89.3 mm apart, 103.1 mm of copper | copper mm 15 | 6.9 | read-back isolation: the long run to the Pico should be on the Pico's side of the resistor (a resistor that isolates a node protects it only up to where it sits, so it goes at the protected end) |
 | FAIL | later | `R65@P2_OK~U51.5` | R65.1 to U51.5: 51.3 mm apart, 69.3 mm of copper | copper mm 15 | 4.6 | read-back isolation: the long run to the Pico should be on the Pico's side of the resistor (a resistor that isolates a node protects it only up to where it sits, so it goes at the protected end) |
-| FAIL | must | `auto:serves:C4` | C4 (22uF) on +5V: nearest fitted user is PS1.2 at 44.3 mm; it sits 1.2 mm from U2.3, which is not fitted | gap mm 10 | 4.4 |  |
 | FAIL | later | `C37-serves-U23.1` | C37 (100nF) to U23.1: 7.1 mm apart, 21.3 mm of copper, loop 28.5 mm | gap mm 2; copper mm 5; loop mm 15 | 4.3 | C37 is the capacitor meant for this pin: isolator U23 logic-side supply (VDD1 is pin 1) (CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin) |
-| FAIL | must | `auto:serves:C5` | C5 (22uF) on +5V: nearest fitted user is PS1.2 at 40.4 mm; it sits 1.4 mm from U2.3, which is not fitted | gap mm 10 | 4.0 |  |
 | FAIL | later | `C38-serves-U23.16` | C38 (100nF) to U23.16: 5.9 mm apart, 19.5 mm of copper, loop 28.3 mm | gap mm 2; copper mm 5; loop mm 15 | 3.9 | C38 is the capacitor meant for this pin: isolator U23 laser-side supply (VDD2 is pin 16) (CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin) |
 | FAIL | should | `C8@BUCK_FB~U1.5` | C8.2 to U1.5: 11.5 mm apart, 20.5 mm of copper | gap mm 3; copper mm 6 | 3.9 | ripple-injection coupling capacitor: it is part of the FB node (LM5164 data sheet, Layout Guidelines) |
 | FAIL | should | `D11@GATE_OUT-inline` | D11@GATE_OUT: 11.0 mm of copper from J3.1, on a 11.0 mm stub off the 21.5 mm run to R34@GATE_OUT | from mm 10; stub mm 3 | 3.7 | TVS on the laser gate output between the terminal and the driver (TVS layout notes: at the connector, in line, no stub) |
@@ -30,6 +28,7 @@ Sorted by how far each is over its limit (measured / limit).
 | FAIL | later | `U30-CIN` | C19 (10uF) to U30.3: 12.8 mm apart, 18.2 mm of copper, loop 30.8 mm | gap mm 5; copper mm 10; loop mm 25 | 2.6 | AMS1117 input capacitor (AMS1117 data sheet) |
 | FAIL | should | `auto:decoupling:U30:+5V_H` | U30 (AMS1117-3.3) pin 3 on +5V_H: nearest capacitor C19 (10uF) at 12.8 mm, 18.2 mm of copper | gap mm 5; copper mm 12 | 2.6 |  |
 | FAIL | later | `R16@AUX1_RAW~A1.20` | R16.1 to A1.20: 31.3 mm apart, 35.2 mm of copper | copper mm 15 | 2.3 | series resistor at the driving pin (source termination goes at the driver) |
+| FAIL | must | `auto:serves:C4` | C4 (22uF) on +5V: nearest fitted user is PS1.2 at 44.3 mm; it sits 1.2 mm from U2.3, which is not fitted | gap mm 20 | 2.2 |  |
 | FAIL | should | `C8@BUCK_RR~C7@BUCK_RR` | C8.1 to C7.1: 6.3 mm apart, 7.6 mm of copper | gap mm 3; copper mm 6 | 2.1 | ripple-injection node (R6, C7, C8): high impedance, keep it small (LM5164 data sheet, Layout Guidelines) |
 | FAIL | should | `U34.8-bypass` | C27 (100nF) to U34.8: 6.3 mm apart, 10.8 mm of copper, loop 20.1 mm | gap mm 3; copper mm 6; loop mm 15 | 2.1 | RS-422 transceiver U34 supply (VCC is pin 8) (SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)) |
 | FAIL | later | `C27-serves-U34.8` | C27 (100nF) to U34.8: 6.3 mm apart, 10.8 mm of copper, loop 20.1 mm | gap mm 3; copper mm 6; loop mm 15 | 2.1 | C27 is the capacitor meant for this pin: RS-422 transceiver U34 supply (VCC is pin 8) (SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)) |
@@ -38,6 +37,7 @@ Sorted by how far each is over its limit (measured / limit).
 | FAIL | should | `U36.8-bypass` | C29 (100nF) to U36.8: 6.3 mm apart, 9.7 mm of copper, loop 19.0 mm | gap mm 3; copper mm 6; loop mm 15 | 2.1 | RS-422 transceiver U36 supply (VCC is pin 8) (SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)) |
 | FAIL | later | `C29-serves-U36.8` | C29 (100nF) to U36.8: 6.3 mm apart, 9.7 mm of copper, loop 19.0 mm | gap mm 3; copper mm 6; loop mm 15 | 2.1 | C29 is the capacitor meant for this pin: RS-422 transceiver U36 supply (VCC is pin 8) (SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)) |
 | FAIL | later | `R17@GATE_FINAL~U57.4` | R17.1 to U57.4: 24.7 mm apart, 30.8 mm of copper | copper mm 15 | 2.0 | keeps the AUX header's stub off GATE_FINAL (a resistor that isolates a node protects it only up to where it sits, so it goes at the protected end) |
+| FAIL | must | `auto:serves:C5` | C5 (22uF) on +5V: nearest fitted user is PS1.2 at 40.4 mm; it sits 1.4 mm from U2.3, which is not fitted | gap mm 20 | 2.0 |  |
 | FAIL | should | `C60-rc` | C60.2 to U51.7: 5.2 mm apart, 7.8 mm of copper | gap mm 3; copper mm 6 | 1.7 | timing capacitor of U51, REXT/CEXT side (74LVC1G123 data sheet: timing capacitor and resistor at the pins) |
 | FAIL | later | `5V-to-PS1` | L1.2 to PS1.2: 113.4 mm of copper, 173 mohm, 39.4 nH, 4 layer changes, narrowest 0.40 mm | mohm 100; width mm 0.4 | 1.7 | 5 V feed to the head side's DC-DC module |
 | FAIL | later | `C62@DW_C~U52.6` | C62.1 to U52.6: 10.3 mm apart, 15.3 mm of copper | gap mm 6; copper mm 12 | 1.7 | second timing capacitor of U52 (in with JP2) (74LVC1G123 data sheet: timing capacitor and resistor at the pins) |
@@ -120,7 +120,6 @@ Sorted by how far each is over its limit (measured / limit).
 | PASS | should | `C52-c` | C52.1 to U12.6: 1.8 mm apart, 3.0 mm of copper | gap mm 3; copper mm 6 | 0.6 | timing capacitor of U12, CEXT side (74LVC1G123 data sheet: timing capacitor and resistor at the pins) |
 | PASS | later | `R26@OPA_IN~U26.3` | R26.2 to U26.3: 3.1 mm apart, 6.2 mm of copper | gap mm 5; copper mm 10 | 0.6 | output filter resistor into the amplifier's input (OPA197 data sheet, layout) |
 | PASS | should | `R20-B` | R20.2 to U38.7: 3.1 mm apart, 4.9 mm of copper | gap mm 5; copper mm 8 | 0.6 | termination at the receiver's pins, the end of the line (RS-485 layout notes) |
-| PASS | must | `auto:serves:C33` | C33 (10uF) on +5V: nearest fitted user is PS2.2 at 6.1 mm | gap mm 10 | 0.6 |  |
 | PASS | should | `U1-CBST-sw` | C6.2 to U1.8: 1.8 mm apart, 3.1 mm of copper | gap mm 3; copper mm 6 | 0.6 | bootstrap capacitor at the SW pin (LM5164 data sheet, Layout Guidelines) |
 | PASS | should | `U55.5-bypass` | C70 (100nF) to U55.5: 1.4 mm apart, 2.3 mm of copper, loop 8.9 mm | gap mm 3; copper mm 6; loop mm 15 | 0.6 | supply bypass for U55 (74LVC1G data sheets: 0.1 uF at VCC, as close as possible) |
 | PASS | later | `C70-serves-U55.5` | C70 (100nF) to U55.5: 1.4 mm apart, 2.3 mm of copper, loop 8.9 mm | gap mm 3; copper mm 6; loop mm 15 | 0.6 | C70 is the capacitor meant for this pin: supply bypass for U55 (74LVC1G data sheets: 0.1 uF at VCC, as close as possible) |
@@ -143,13 +142,10 @@ Sorted by how far each is over its limit (measured / limit).
 | PASS | should | `auto:protection:D11:GATE_OUT` | D11.1 (SMAJ15A) on GATE_OUT: 11.0 mm of copper from J3.1 | copper mm 20 | 0.6 |  |
 | PASS | later | `D42@FL2~U42.1` | D42.1 to U42.1: 3.1 mm apart, 5.3 mm of copper | gap mm 6; copper mm 10 | 0.5 | input 2 LED, in series with the optocoupler (practice) |
 | PASS | should | `D25@ST_N-inline` | D25@ST_N: 10.3 mm of copper from J2.6, on a 0.0 mm stub off the 21.0 mm run to U38.7 | from mm 20; stub mm 3 | 0.5 | TVS on STATUS- between the DB-25 pin and the receiver (TVS layout notes: at the connector, in line, no stub) |
-| PASS | must | `auto:serves:C18` | C18 (10uF) on +5V: nearest fitted user is PS1.2 at 5.2 mm | gap mm 10 | 0.5 |  |
-| PASS | must | `auto:serves:C30` | C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm | gap mm 10 | 0.5 |  |
 | PASS | should | `auto:protection:D25:ST_N` | D25.1 (SM712) on ST_N: 10.3 mm of copper from J2.6 | copper mm 20 | 0.5 |  |
 | PASS | should | `U24-VDD` | C39 (100nF) to U24.1: 1.5 mm apart, 2.2 mm of copper, loop 7.3 mm | gap mm 3; copper mm 6; loop mm 15 | 0.5 | DAC supply bypass (DAC8551 data sheet) |
 | PASS | later | `C39-serves-U24.1` | C39 (100nF) to U24.1: 1.5 mm apart, 2.2 mm of copper, loop 7.3 mm | gap mm 3; copper mm 6; loop mm 15 | 0.5 | C39 is the capacitor meant for this pin: DAC supply bypass (DAC8551 data sheet) |
 | PASS | should | `R29@OPA_OUT~U26.6` | R29.1 to U26.6: 1.4 mm apart, 3.1 mm of copper | gap mm 4; copper mm 6 | 0.5 | isolation resistor at the amplifier's output, before the cable's capacitance (OPA197 data sheet) |
-| PASS | must | `auto:serves:C19` | C19 (10uF) on +5V_H: nearest fitted user is PS1.4 at 5.1 mm | gap mm 10 | 0.5 |  |
 | PASS | should | `R10@WDS_RC~U10.7` | R10.2 to U10.7: 1.4 mm apart, 2.4 mm of copper | gap mm 3; copper mm 6 | 0.5 | timing resistor of U10 on its REXT/CEXT pin (74LVC1G123 data sheet: timing capacitor and resistor at the pins) |
 | PASS | should | `R38@WDH_RC~U12.7` | R38.2 to U12.7: 1.4 mm apart, 2.4 mm of copper | gap mm 3; copper mm 6 | 0.5 | timing resistor of U12 on its REXT/CEXT pin (74LVC1G123 data sheet: timing capacitor and resistor at the pins) |
 | PASS | should | `R60@HBP_RC~U51.7` | R60.2 to U51.7: 1.4 mm apart, 2.4 mm of copper | gap mm 3; copper mm 6 | 0.5 | timing resistor of U51 on its REXT/CEXT pin (74LVC1G123 data sheet: timing capacitor and resistor at the pins) |
@@ -186,7 +182,7 @@ Sorted by how far each is over its limit (measured / limit).
 | PASS | should | `auto:protection:D22:X_N` | D22.1 (SM712) on X_N: 6.6 mm of copper from J2.3 | copper mm 20 | 0.3 |  |
 | PASS | should | `auto:decoupling:U31:+3V3_H` | U31 (CA-IS3740HW) pin 16 on +3V3_H: nearest capacitor C23 (100nF) at 1.6 mm, 2.4 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | later | `C41-U25` | C41.1 to U25.2: 1.5 mm apart, 2.3 mm of copper | gap mm 5; copper mm 10 | 0.3 | reference output capacitor (REF3025 data sheet) |
-| PASS | must | `auto:serves:C67` | C67 (100nF) on +3V3: nearest fitted user is U54.5 at 3.0 mm | gap mm 10 | 0.3 |  |
+| PASS | must | `auto:serves:C33` | C33 (10uF) on +5V: nearest fitted user is PS2.2 at 6.1 mm | gap mm 20 | 0.3 |  |
 | PASS | should | `auto:decoupling:U23:+3V3` | U23 (CA-IS3741LW) pin 7 on +3V3: nearest capacitor C37 (100nF) at 1.5 mm, 3.0 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U23:+5V_L` | U23 (CA-IS3741LW) pin 11 on +5V_L: nearest capacitor C38 (100nF) at 1.5 mm, 3.0 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U24:+5V_L` | U24 (DAC8551IADGKR) pin 1 on +5V_L: nearest capacitor C39 (100nF) at 1.5 mm, 2.2 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
@@ -195,14 +191,12 @@ Sorted by how far each is over its limit (measured / limit).
 | PASS | should | `auto:decoupling:U31:+3V3` | U31 (CA-IS3740HW) pin 1 on +3V3: nearest capacitor C22 (100nF) at 1.5 mm, 2.2 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U25:+5V_L` | U25 (REF3025) pin 1 on +5V_L: nearest capacitor C42 (100nF) at 1.5 mm, 2.1 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U25:VREF_2V5` | U25 (REF3025) pin 2 on VREF_2V5: nearest capacitor C41 (1uF) at 1.5 mm, 2.3 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
-| PASS | must | `auto:serves:C3` | C3 (2.2uF 100V) on +24V: nearest fitted user is U1.2 at 2.9 mm | gap mm 10 | 0.3 |  |
 | PASS | should | `auto:decoupling:U1:+24V` | U1 (LM5164DDAR) pin 2 on +24V: nearest capacitor C1 (33uF 100V) at 1.5 mm, 2.5 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U13:+3V3` | U13 (74LVC1G08) pin 5 on +3V3: nearest capacitor C54 (100nF) at 1.5 mm, 2.2 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U11:+3V3` | U11 (74LVC1G08) pin 5 on +3V3: nearest capacitor C17 (100nF) at 1.5 mm, 2.2 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | later | `D41@FL1~U41.1` | D41.1 to U41.1: 1.3 mm apart, 2.8 mm of copper | gap mm 6; copper mm 10 | 0.3 | input 1 LED, in series with the optocoupler (practice) |
 | PASS | should | `auto:decoupling:U53:+3V3` | U53 (74LVC3G14) pin 8 on +3V3: nearest capacitor C68 (100nF) at 1.4 mm, 2.4 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `F1@+24V_IN~J1.1` | F1.1 to J1.1: 1.7 mm apart, 4.1 mm of copper | copper mm 15 | 0.3 | fuse first: everything after it is protected (practice) |
-| PASS | must | `auto:serves:C34` | C34 (10uF 25V) on +12V_L: nearest fitted user is PS2.4 at 2.7 mm | gap mm 10 | 0.3 |  |
 | PASS | should | `auto:decoupling:U54:+3V3` | U54 (74LVC1G08) pin 5 on +3V3: nearest capacitor C69 (100nF) at 1.4 mm, 2.5 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U55:+3V3` | U55 (74LVC1G11) pin 5 on +3V3: nearest capacitor C70 (100nF) at 1.4 mm, 2.3 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U12:+3V3` | U12 (74LVC1G123) pin 8 on +3V3: nearest capacitor C53 (100nF) at 1.3 mm, 1.6 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
@@ -210,61 +204,67 @@ Sorted by how far each is over its limit (measured / limit).
 | PASS | should | `auto:decoupling:U10:+3V3` | U10 (74LVC1G123) pin 8 on +3V3: nearest capacitor C16 (100nF) at 1.3 mm, 1.6 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U56:+3V3` | U56 (74LVC1G175) pin 5 on +3V3: nearest capacitor C71 (100nF) at 1.4 mm, 2.2 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U51:+3V3` | U51 (74LVC1G123) pin 8 on +3V3: nearest capacitor C66 (100nF) at 1.3 mm, 1.6 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
+| PASS | must | `auto:serves:C18` | C18 (10uF) on +5V: nearest fitted user is PS1.2 at 5.2 mm | gap mm 20 | 0.3 |  |
+| PASS | must | `auto:serves:C30` | C30 (100nF) on +3V3_H: nearest fitted user is U36.3 at 5.2 mm | gap mm 20 | 0.3 |  |
 | PASS | should | `auto:decoupling:U34:+3V3_H` | U34 (SP3485EN) pin 2 on +3V3_H: nearest capacitor C27 (100nF) at 1.3 mm, 2.7 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U36:+3V3_H` | U36 (SP3485EN) pin 2 on +3V3_H: nearest capacitor C29 (100nF) at 1.3 mm, 2.5 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U26:+12V_L` | U26 (OPA197IDR) pin 7 on +12V_L: nearest capacitor C45 (100nF) at 1.3 mm, 2.7 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U35:+3V3_H` | U35 (SP3485EN) pin 2 on +3V3_H: nearest capacitor C28 (100nF) at 1.3 mm, 2.7 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U38:+3V3_H` | U38 (SP3485EN) pin 8 on +3V3_H: nearest capacitor C31 (100nF) at 1.3 mm, 2.8 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
 | PASS | should | `auto:decoupling:U21:+5V_L` | U21 (6N137S) pin 8 on +5V_L: nearest capacitor C48 (100nF) at 1.3 mm, 2.7 mm of copper | gap mm 5; copper mm 12 | 0.3 |  |
+| PASS | must | `auto:serves:C19` | C19 (10uF) on +5V_H: nearest fitted user is PS1.4 at 5.1 mm | gap mm 20 | 0.2 |  |
 | PASS | should | `auto:protection:D21:SYNC_N` | D21.1 (SM712) on SYNC_N: 5.1 mm of copper from J2.2 | copper mm 20 | 0.2 |  |
-| PASS | must | `auto:serves:C47` | C47 (100nF) on +5V_L: nearest fitted user is U23.16 at 2.4 mm | gap mm 10 | 0.2 |  |
 | PASS | should | `auto:decoupling:U30:+3V3_H` | U30 (AMS1117-3.3) pin 2 on +3V3_H: nearest capacitor C20 (22uF) at 1.2 mm, 2.5 mm of copper | gap mm 5; copper mm 12 | 0.2 |  |
 | PASS | should | `auto:decoupling:U22:+5V_L` | U22 (78L05) pin 1 on +5V_L: nearest capacitor C36 (10uF) at 1.2 mm, 2.0 mm of copper | gap mm 5; copper mm 12 | 0.2 |  |
 | PASS | should | `auto:decoupling:U22:+12V_L` | U22 (78L05) pin 3 on +12V_L: nearest capacitor C35 (1uF) at 1.2 mm, 2.3 mm of copper | gap mm 5; copper mm 12 | 0.2 |  |
 | PASS | later | `D53@FA3~D43@FA3` | D53.1 to D43.2: 1.0 mm apart, 2.2 mm of copper | gap mm 6; copper mm 10 | 0.2 | reverse-protection diode across input 3's LEDs (practice) |
-| PASS | must | `auto:serves:C46` | C46 (1uF 25V) on +12V_L: nearest fitted user is U26.7 at 2.1 mm | gap mm 10 | 0.2 |  |
 | PASS | later | `D51@FA1~D41@FA1` | D51.1 to D41.2: 1.2 mm apart, 1.9 mm of copper | gap mm 6; copper mm 10 | 0.2 | reverse-protection diode across input 1's LEDs (practice) |
 | PASS | later | `D52@FA2~D42@FA2` | D52.1 to D42.2: 1.2 mm apart, 1.9 mm of copper | gap mm 6; copper mm 10 | 0.2 | reverse-protection diode across input 2's LEDs (practice) |
-| PASS | must | `auto:serves:C40` | C40 (1uF) on +5V_L: nearest fitted user is U24.1 at 2.0 mm | gap mm 10 | 0.2 |  |
 | PASS | should | `auto:protection:D20:CLK_N` | D20.1 (SM712) on CLK_N: 4.1 mm of copper from J2.1 | copper mm 20 | 0.2 |  |
 | PASS | should | `auto:protection:D10:AOUT` | D10.1 (SMAJ12A) on AOUT: 4.1 mm of copper from J3.3 | copper mm 20 | 0.2 |  |
-| PASS | must | `auto:serves:C2` | C2 (2.2uF 100V) on +24V: nearest fitted user is D1.1 at 1.8 mm | gap mm 10 | 0.2 |  |
 | PASS | later | `C32@CHASSIS~J2@CHASSIS` | C32.2 to J2.0: 2.6 mm apart, 5.2 mm of copper | gap mm 15 | 0.2 | GND_H to chassis capacitor at the DB-25 shell, where cable-shield current lands (practice) |
-| PASS | must | `auto:serves:C25` | C25 (100nF) on +3V3_H: nearest fitted user is U32.8 at 1.7 mm | gap mm 10 | 0.2 |  |
-| PASS | must | `auto:serves:C26` | C26 (100nF) on +3V3_H: nearest fitted user is U33.8 at 1.7 mm | gap mm 10 | 0.2 |  |
-| PASS | must | `auto:serves:C24` | C24 (100nF) on +3V3: nearest fitted user is U32.1 at 1.7 mm | gap mm 10 | 0.2 |  |
-| PASS | must | `auto:serves:C23` | C23 (100nF) on +3V3_H: nearest fitted user is U31.16 at 1.6 mm | gap mm 10 | 0.2 |  |
 | PASS | later | `C1@+24V~U1.2` | C1.1 to U1.2: 1.5 mm apart, 2.5 mm of copper | gap mm 10; copper mm 20 | 0.1 | 33 uF bulk and damping for the buck's input (LM5164 data sheet) |
-| PASS | must | `auto:serves:C41` | C41 (1uF) on VREF_2V5: nearest fitted user is U25.2 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C37` | C37 (100nF) on +3V3: nearest fitted user is U23.7 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C22` | C22 (100nF) on +3V3: nearest fitted user is U31.1 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C50` | C50 (100nF) on +12V_L: nearest fitted user is U27.1 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C54` | C54 (100nF) on +3V3: nearest fitted user is U13.5 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C38` | C38 (100nF) on +5V_L: nearest fitted user is U23.11 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C17` | C17 (100nF) on +3V3: nearest fitted user is U11.5 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C65` | C65 (100nF) on +3V3: nearest fitted user is U50.5 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C42` | C42 (100nF) on +5V_L: nearest fitted user is U25.1 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C39` | C39 (100nF) on +5V_L: nearest fitted user is U24.1 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C1` | C1 (33uF 100V) on +24V: nearest fitted user is U1.2 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C49` | C49 (1uF 25V) on +12V_L: nearest fitted user is U27.1 at 1.5 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C72` | C72 (100nF) on +3V3: nearest fitted user is U57.5 at 1.4 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C68` | C68 (100nF) on +3V3: nearest fitted user is U53.8 at 1.4 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C69` | C69 (100nF) on +3V3: nearest fitted user is U54.5 at 1.4 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C70` | C70 (100nF) on +3V3: nearest fitted user is U55.5 at 1.4 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C10` | C10 (10uF) on VSYS: nearest fitted user is D3.1 at 1.4 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C71` | C71 (100nF) on +3V3: nearest fitted user is U56.5 at 1.4 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C31` | C31 (100nF) on +3V3_H: nearest fitted user is U38.8 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C53` | C53 (100nF) on +3V3: nearest fitted user is U12.8 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C48` | C48 (100nF) on +5V_L: nearest fitted user is U21.8 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C29` | C29 (100nF) on +3V3_H: nearest fitted user is U36.2 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C66` | C66 (100nF) on +3V3: nearest fitted user is U51.8 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C45` | C45 (100nF) on +12V_L: nearest fitted user is U26.7 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C28` | C28 (100nF) on +3V3_H: nearest fitted user is U35.2 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C27` | C27 (100nF) on +3V3_H: nearest fitted user is U34.2 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C16` | C16 (100nF) on +3V3: nearest fitted user is U10.8 at 1.3 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C36` | C36 (10uF) on +5V_L: nearest fitted user is U22.1 at 1.2 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C35` | C35 (1uF) on +12V_L: nearest fitted user is U22.3 at 1.2 mm | gap mm 10 | 0.1 |  |
-| PASS | must | `auto:serves:C20` | C20 (22uF) on +3V3_H: nearest fitted user is U30.2 at 1.2 mm | gap mm 10 | 0.1 |  |
+| PASS | must | `auto:serves:C67` | C67 (100nF) on +3V3: nearest fitted user is U54.5 at 3.0 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C3` | C3 (2.2uF 100V) on +24V: nearest fitted user is U1.2 at 2.9 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C34` | C34 (10uF 25V) on +12V_L: nearest fitted user is PS2.4 at 2.7 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C47` | C47 (100nF) on +5V_L: nearest fitted user is U23.16 at 2.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C46` | C46 (1uF 25V) on +12V_L: nearest fitted user is U26.7 at 2.1 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C40` | C40 (1uF) on +5V_L: nearest fitted user is U24.1 at 2.0 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C2` | C2 (2.2uF 100V) on +24V: nearest fitted user is D1.1 at 1.8 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C25` | C25 (100nF) on +3V3_H: nearest fitted user is U32.8 at 1.7 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C24` | C24 (100nF) on +3V3: nearest fitted user is U32.1 at 1.7 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C23` | C23 (100nF) on +3V3_H: nearest fitted user is U31.16 at 1.6 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C39` | C39 (100nF) on +5V_L: nearest fitted user is U24.1 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C26` | C26 (100nF) on +3V3_H: nearest fitted user is U33.8 at 1.7 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C41` | C41 (1uF) on VREF_2V5: nearest fitted user is U25.2 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C37` | C37 (100nF) on +3V3: nearest fitted user is U23.7 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C22` | C22 (100nF) on +3V3: nearest fitted user is U31.1 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C72` | C72 (100nF) on +3V3: nearest fitted user is U57.5 at 1.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C53` | C53 (100nF) on +3V3: nearest fitted user is U12.8 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C50` | C50 (100nF) on +12V_L: nearest fitted user is U27.1 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C54` | C54 (100nF) on +3V3: nearest fitted user is U13.5 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C38` | C38 (100nF) on +5V_L: nearest fitted user is U23.11 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C17` | C17 (100nF) on +3V3: nearest fitted user is U11.5 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C65` | C65 (100nF) on +3V3: nearest fitted user is U50.5 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C68` | C68 (100nF) on +3V3: nearest fitted user is U53.8 at 1.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C42` | C42 (100nF) on +5V_L: nearest fitted user is U25.1 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C66` | C66 (100nF) on +3V3: nearest fitted user is U51.8 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C69` | C69 (100nF) on +3V3: nearest fitted user is U54.5 at 1.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C70` | C70 (100nF) on +3V3: nearest fitted user is U55.5 at 1.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C10` | C10 (10uF) on VSYS: nearest fitted user is D3.1 at 1.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C1` | C1 (33uF 100V) on +24V: nearest fitted user is U1.2 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C49` | C49 (1uF 25V) on +12V_L: nearest fitted user is U27.1 at 1.5 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C16` | C16 (100nF) on +3V3: nearest fitted user is U10.8 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C71` | C71 (100nF) on +3V3: nearest fitted user is U56.5 at 1.4 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C31` | C31 (100nF) on +3V3_H: nearest fitted user is U38.8 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C36` | C36 (10uF) on +5V_L: nearest fitted user is U22.1 at 1.2 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C35` | C35 (1uF) on +12V_L: nearest fitted user is U22.3 at 1.2 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C48` | C48 (100nF) on +5V_L: nearest fitted user is U21.8 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C29` | C29 (100nF) on +3V3_H: nearest fitted user is U36.2 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C45` | C45 (100nF) on +12V_L: nearest fitted user is U26.7 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C28` | C28 (100nF) on +3V3_H: nearest fitted user is U35.2 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C27` | C27 (100nF) on +3V3_H: nearest fitted user is U34.2 at 1.3 mm | gap mm 20 | 0.1 |  |
+| PASS | must | `auto:serves:C20` | C20 (22uF) on +3V3_H: nearest fitted user is U30.2 at 1.2 mm | gap mm 20 | 0.1 |  |
 | INFO | info | `D1@+24V_F~F1@+24V_F` | D1.2 to F1.2: 1.1 mm apart, 3.0 mm of copper |  | 0.0 | series Schottky against reverse polarity, after the fuse |
 | INFO | info | `R37~MH3` | R37.2 to MH3.1: 1.3 mm apart, 2.5 mm of copper |  | 0.0 | 0 ohm from GND to the chassis hole at the 24 V entry |
 | INFO | info | `R7@+5V~L1@+5V` | R7.1 to L1.2: 137.4 mm apart, 173.4 mm of copper |  | 0.0 | PWR LED resistor: shows that the buck runs |
