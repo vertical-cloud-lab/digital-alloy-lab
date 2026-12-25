@@ -54,8 +54,9 @@ mid-vector.
   - a repeated EXECUTE gets NAK `BUSY` while its list still runs, but once a short list has ended it runs the list
     again. So the host sends EXECUTE one try at a time. When no reply comes it asks before it sends another: STATUS
     (is its list running?), then REPORT (does the report name its list, by number and CRC?). Either one means the
-    first EXECUTE was taken. For that to hold, the host never loads a list under a number whose report already names
-    that list (the same layer run before): it loads it under the other number.
+    first EXECUTE was taken. For that to hold, the host does not load a list under a number whose report already
+    names that list (the same layer run before): with nothing running it loads it under the other number, and
+    while a list runs the report is that list's, which has the other number.
 - **Heartbeat:** any valid packet from the host resets the host watchdog (§5). The host sends STATUS at 20 Hz
   whenever the controller is armed, from a thread of its own. The board's own host permit (P2, IN4) is a separate
   wire, so it doesn't share this link's failure modes: a spare Pico on USB makes its edges at 50 Hz, on a lease

@@ -323,7 +323,7 @@ test is still to run (§5.3).
 | [`firmware/core/`](firmware/core/) | Everything with a rule in it, in C: packets, the LIST_END walk, the executor (integer DDA, the gate in 0.5 µs cells, MARK_RAMP), field correction, faults, the 1 ms poll | Built for the host; `tests/test_xy2_firmware.py` holds it to the Python reference rule by rule and frame by frame (81 tests) |
 | [`firmware/pico/`](firmware/pico/) | The Pico 2 on issue 551's pin map: two PIO programs, DMA, USB CDC, the limits sector in flash, the GP9 heartbeat, the RP2350 watchdog | Builds with the Pico SDK 2.3.1 (firmware 2.0.7 with arm-none-eabi-gcc 14.2.1, 2026-12-25: 49 KB of flash, about 459 KB of the 520 KB of RAM, no warnings). The PIO programs run in rp2040-pio-emulator: `tests/test_xy2_pio.py` (6 tests, simulated) |
 | [`../ftctl/hw/xy2.py`](../ftctl/hw/xy2.py) | The driver (same interface as `hw/rtc4.py`), the Python reference (`check_list`, `render`) and a fake controller | `tests/test_xy2.py` (60 tests) |
-| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (201 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
+| [`../ftctl/scanctl.py`](../ftctl/scanctl.py) | What the supervisor does with a controller that has permits and latched faults of its own: the board's RESET, old faults, the end-of-list report, the list rules before the purge (§5.4). Each step is one call in the supervisor, and does nothing for an RTC card | `tests/test_xy2_review.py` (208 tests, on the fake and the C core, with the board's permit latch as logic in `tests/xy2rig.py`) |
 | [`host-beat/`](host-beat/README.md), [`../ftctl/hw/beat.py`](../ftctl/hw/beat.py) | The beat for the board's IN4: a spare Pico's program, and the feeder that leases it only while the supervisor's loop checks in | `tests/test_host_beat.py` (27 tests, simulated clock); not run on a Pico |
 
 How the Pico runs frames:
@@ -455,8 +455,8 @@ the points below, which are fixed, each with a test that fails on the code befor
 | A list that never started was logged as run to its END. The controller's report names a list by number and CRC, and the same layer run before (a bench test repeated) has both | The driver never loads a list under a number whose report already names it; it uses the other number. A report that names the list then means this load ran |
 | A resent EXECUTE ran a list twice: with the ACK lost and a list shorter than the reply timeout, the resend found the list ended and started it again (older than these fixes) | EXECUTE goes out one try at a time. With no reply, the driver asks STATUS (is the list running?) and REPORT (did it run and end?) before it sends another (PROTOCOL §1) |
 | A fault from the last run that the driver cleared at `connect()` left no trace (HEAD_STATUS, UNDERRUN, WATCHDOG_RESET, HW) | Logged at `connect()` as `SCAN_OLD_FAULT`, cleared or not |
-| With a controller that had stopped answering, the stop sequence sent STOP with all of the driver's retries (1.0 s) before EMOFF and the stages | STOP is sent once there. If a list still runs when the controller is disarmed at the end, STOP is sent again first |
-| The arming prompt called the last run's permit loss a loss "since the last layer". A refusal ended "Nothing was purged, heated or marked" wherever the check ran | Each is said only where it is so |
+| With a controller that had stopped answering, the stop sequence sent STOP with all of the driver's retries (1.0 s) before EMOFF and the stages | STOP is sent once there. If that try is not answered, STOP is sent again with every retry after the other steps, before the cut layer's report is read and before the controller is disarmed (the second half is the third pass's correction, below) |
+| The arming prompt called the last run's permit loss a loss "since the last layer". A refusal ended "Nothing was purged, heated or marked" wherever the check ran | The first is said only between layers. The second now reads "This run purged, heated and marked nothing", and is left out once the run has started up |
 | With a limits block that allows a negative laser-on delay, the first mark's gate window could open during the list's first jump, which runs from wherever the mirrors are: from the power-on point (0, 0), outside the d40 bed's box, an accepted list sent 124 frames with the gate on outside the box (the default block allows no negative laser-on delay) | Rule 19, `FIRST_MARK`, also refuses a gate window that opens before the list's first JUMP_ABS or MOVE_ABS has ended its motion, in C and in Python (firmware 2.0.7; PROTOCOL §3.2) |
 | A limits block could allow a laser-off delay of up to 17.6 ms. With 3 ms or more, a list of runs a frame long passed LIST_END and was ended by the executor with fault `LIST_ERROR`: more gate edges were waiting beyond its frame ring than it holds | A block is well formed only if `on_delay_max + off_minus_on_max`, the latest laser-off delay a list can set, is at most 5000 (2.5 ms), in C and in Python (firmware 2.0.7; PROTOCOL §2.2). The default block has 2000 |
 | The Python model of the controller that the tests use answered malformed packets differently from the C core (a wrong-length payload raised an error where the core answers NAK `BAD_ARG`; three more cases) | The model answers as the core does, and a test sends the same packets to both |
@@ -492,8 +492,9 @@ All pass, and PR 510's own 301 tests pass on the joined copy (300 passed, 1 skip
 2. One change to its own code (`EXTRA`): its layer loop turns any exception from a device into `INTERNAL_ERROR`. A
    refusal by the scan card (`ScanCardError`) should keep its own name there, through `scanctl.refused`.
 3. Its hold prompt and its recovery notes should say that the resume's `arm()` asks for the board's PERMIT RESET
-   again when the latch has cleared, and whatever shows prompts to the operator has to show `scan_reset` and
-   `scan_permit_inputs`.
+   again when the latch has cleared, and whatever shows prompts to the operator has to show `scan_reset`,
+   `scan_permit_inputs` and `scan_permit_no_press` (the last one asks for nothing: it says the permit came back
+   with no press asked for).
 4. Its fault table and layer-table columns need the rows above.
 5. The hold's loop polls once a second, against the beat feeder's 2 s limit. If PR 510 lengthens that poll, the
    board's latch clears in every hold.
@@ -511,8 +512,8 @@ was held again. `load_layer()` now plans from the position the controller report
 |---|---|
 | The wiring plan (PR 506) | A source for wire 851 (the beat Pico's GP15) and its return to J4-5. A PERMIT RESET button at the station, wired to the board's J9, since the prompt now asks for it and the board's own SW2 is inside its box |
 | The purchase list (PR 294) | One more Pico and a USB lead for the beat; a USB hub (the beat is the sixth USB serial device on four ports); the station's RESET button and its contact block |
-| The board's bring-up list (PR 649) | Step 8 with JP2 fitted as well as open, and both times written on the board's sheet, since the limits block is now made from the measured time. "JP2 fitted? measured time?" on the spare-board list. A label on the kit's bench beat Pico |
-| The operating procedures (PR 505) | The RESET press now comes before EMON, with the laser off. The T3 changeover needs JP2 fitted, the board's time measured and the limits block written again |
+| The board's bring-up list (PR 649) | Step 8 with JP2 fitted as well as open, and both times written on the board's sheet, since the limits block is now made from the measured time. "JP2 fitted? measured time?" on the spare-board list. A label on the kit's bench beat Pico. A limits block written on the bench has to keep the latest laser-off delay (`on_delay_max + off_minus_on_max`) at or under 2.5 ms, or firmware 2.0.7 does not take it |
+| The operating procedures (PR 505) | The RESET press now comes before EMON, with the laser off. The T3 changeover needs JP2 fitted, the board's time measured and the limits block written again. A list written by hand (the gate-low test of the laser) has to set its jump speed before its first jump, and its first move has to be a jump or a move (firmware 2.0.6). What to do when the screen says the permit came back with no RESET press asked for |
 | The safety documents | Nothing from these changes. None of them is a safety function |
 
 **Still open from the review's later notes** (written while these fixes went in; not done here):
@@ -533,7 +534,25 @@ was held again. `load_layer()` now plans from the position the controller report
 - PosAck in the status mask (F9). It needs F23's second step first: the controller acts on a single frame, so with
   PosAck in the mask a build would end at its first long jump (the review's `checks/posack_ignored.py`).
 
-**Known, and not changed** (from the second pass; read or measured in simulation, none tried on hardware):
+**The third pass**, by two more new reviewers on that result, was not clean either: again nothing that must be
+fixed, and five points that should be. One was a fault in the second pass's own fix. What was done about each
+(the fixes each have a test that fails on the code before):
+
+| Found | What happens now |
+|---|---|
+| The one-try STOP of the second pass was never followed by another when it got no reply: the stop sequence asked STATUS first, and that raised. STOP went out once where it had gone out four times, and a controller that missed that one packet was left running its list, armed, at the end of the run (emission off) | An unanswered STOP is owed, and sent with every retry after the other steps |
+| With the driver's real 20 Hz STATUS thread, that one-try STOP still waited 0.3 to 1.2 s on a silent controller: the thread held the link's lock through its own four tries | The thread's STATUS is one try, so the STOP waits at most one reply timeout behind it (0.25 s), then its own |
+| `SCAN_OLD_FAULT` called this program's own STOP a fault from before the run: after every run that ended in the stop sequence, and for a controller found armed | The log gives the fault the controller held as it was found. STOPPED is not logged as one, and a controller found armed or running a list is logged as that (`SCAN_FOUND_ARMED`) |
+| A correction table loaded under the old limits block stayed in force after a LIMITS_WRITE whose `corr_max` forbids it (in the firmware since before these fixes) | Not fixed in firmware 2.0.7: the table stays loaded until the next CORR_WRITE |
+| Smaller: the row of a cut layer could record a list still running; a driver that was never opened raised an AttributeError; the prompt for a permit that came back said the fault "is cleared" before it was; a guard test used a report value the driver never gives | Fixed |
+
+**Known, and not changed** (from the second and third passes; read or measured in simulation, none tried on hardware):
+- A list that averages more than 24 records a frame over some hundreds of frames passes LIST_END and is ended by
+  the executor with fault UNDERRUN, gate off (the third pass's case: 60 NOPs and a one-frame WAIT, 250 times). Rule
+  17 bounds only such records in a row. No program the planner makes comes near it. It needs a rule of its own.
+- The Python model's STATUS gives the list's end position while a list runs, where the C core gives the position
+  as it moves. The first move's tick count is cut to 32 bits, which matters only at jump speeds of one or two
+  counts. If the laser's port does not open, the scan controller is left as it was found.
 - A reply lost while the controller is armed costs the driver its reply timeout, 0.25 s, and the controller's host
   watchdog trips after 250 ms without a packet. So one lost reply during a list cuts the list. It is reported as
   cut, with the watchdog's name, and never as complete.

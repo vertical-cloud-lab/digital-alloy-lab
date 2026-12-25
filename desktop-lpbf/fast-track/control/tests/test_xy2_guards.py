@@ -58,7 +58,7 @@ def test_after_list_takes_a_report_that_says_end_with_every_frame_and_no_fault()
 
 @pytest.mark.parametrize("rep, text", [
     (dict(frames=999), "END after 999 of 1000 frames"),               # END, with a frame short of the plan
-    (dict(end="STOPPED"), "STOPPED after 1000 of 1000 frames"),       # every frame, and not END
+    (dict(end="STOP"), "STOP after 1000 of 1000 frames"),             # every frame, and not END
     (dict(fault="PERMIT", cause=["o2"]), "END after 1000 of 1000 frames"),   # END, every frame, a fault of its own
 ])
 def test_after_list_refuses_a_report_that_fails_one_of_its_three_terms(rep, text):

@@ -228,6 +228,8 @@ def _same_frames(fr, f):
 def test_frames_match_render(program, layer, sky):
     """A layer run by the C executor gives exactly render()'s frames: position, gate (per 0.5 us cell), power and
     marker, frame by frame; and REPORT matches report_of."""
+    if layer >= program.n_layers:                             # the synthetic program, on a machine without the
+        pytest.skip(f"the scan program has {program.n_layers} layers")           # process worker's build file
     lim = xy2.default_limits()
     kw = dict(skywriting=dict(run_in_s=200e-6, run_out_s=200e-6, timelag_s=250e-6)) if sky else {}
     (_, blob, card), = blobs(program, [layer], **kw)

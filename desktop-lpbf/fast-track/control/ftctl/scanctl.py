@@ -123,8 +123,9 @@ HOST_BEAT_WAIT_S = 3.0                  # after connect(): the feeder's first fe
 
 def _untouched(sup) -> str:
     """The sentence a refusal before the purge ends on, and nothing where the run is past that point (build() called
-    on a machine that startup() has already purged and heated)."""
-    return ". Nothing was purged, heated or marked" if sup.sm.state == S.IDLE else ""
+    on a machine that startup() has already purged and heated). It speaks of this run: the machine may be hot and
+    under argon from the run before (run(startup=False))."""
+    return ". This run purged, heated and marked nothing" if sup.sm.state == S.IDLE else ""
 
 
 def check_controller(sup, wait_s: float = HOST_BEAT_WAIT_S) -> None:
@@ -273,7 +274,7 @@ def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
             sup.log.event("prompt", "scan_permit_no_press", f"{where}: the scan board's permit came back with no "
                           "RESET press asked for; if nobody pressed PERMIT RESET, its button or wire is stuck on. "
                           f"The permit was lost since the last layer: {cause_text(c['cause']) or 'no cause recorded'}."
-                          " The build goes on: the controller's fault is cleared and it is armed again")
+                          " This program goes on: it clears the controller's fault and arms it again next")
             sup.operator("scan_permit_no_press")
         elif c["fault"] == "PERMIT":
             sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
@@ -375,6 +376,7 @@ def cut_report(sup, row: dict) -> None:
     if "t_scan_start" not in row or "scan_end" in row:
         return
     try:
+        stop_again(sup)                  # first: the report of a list that still runs would say RUNNING
         _report(sup, int(row["layer"]), row)
     except Exception as e:               # noqa: BLE001  (a dead link: the row is logged without the report)
         sup.log.event("warning", "SCAN_REPORT", f"layer {row['layer']}: the scan controller's report of the list "
@@ -414,7 +416,14 @@ def at_connect(sup) -> None:
     UNDERRUN, WATCHDOG_RESET or HW fault of the last run then left no trace anywhere. One whose cause is still there
     (PERMIT before the purge, INTERLOCK) stays latched, and arming deals with it by name."""
     boot = getattr(sup.m.scan, "boot", None)
-    if not boot or not boot.get("fault"):
+    if not boot:
+        return
+    if boot.get("armed") or boot.get("busy"):
+        sup.log.event("warning", "SCAN_FOUND_ARMED", "the scan controller was found "
+                      + ("running a list" if boot.get("busy") else "armed") + " at connect, as a program that "
+                      "ended without its stop sequence leaves it: stopped and disarmed")
+    # STOPPED is the mark of a STOP command (every stop sequence sends one), not a fault of the controller's own
+    if not boot.get("fault") or boot["fault"] == "STOPPED":
         return
     then = ("Its cause is gone: cleared at connect" if boot.get("cleared") else
             "Its cause is still there, so it stays latched: arming clears it, or names it with the laser still off")
@@ -426,10 +435,27 @@ def at_connect(sup) -> None:
 def stop_list(sup) -> None:
     """safe_stop()'s first step: STOP to the scan card. To a controller with a driver that can, one try only: a
     controller that has stopped answering would otherwise hold EMOFF, the stages and the heaters back for all of the
-    driver's retries (1.0 s by default). stand_down() sends STOP again at the end if a list still runs."""
+    driver's retries (1.0 s by default). If that one try is not answered, STOP is owed: stop_again() sends it with
+    every retry once the other steps are done."""
     scan = sup.m.scan
     once = getattr(scan, "stop_once", None)
-    (once or scan.stop)()
+    if once is None:
+        scan.stop()
+        return
+    try:
+        once()
+    except Exception:
+        sup._scan_stop_owed = True
+        raise
+
+
+def stop_again(sup) -> None:
+    """The STOP that stop_list() owes, with the driver's retries: before the cut layer's report is read, and before
+    the controller is disarmed. Without it STOP went out once in the whole stop sequence, and a controller that
+    missed that one packet was left running its list, armed, at the end of the run."""
+    if getattr(sup, "_scan_stop_owed", False):
+        sup._scan_stop_owed = False
+        sup.m.scan.stop()
 
 
 def stand_down(sup) -> None:
@@ -438,11 +464,12 @@ def stand_down(sup) -> None:
     paths that must finish."""
     scan = sup.m.scan
     try:
+        stop_again(sup)                  # owed by safe_stop()'s one-try STOP, if no layer's report asked for it first
         c = scan.controller()
         if c is None:
             return
         head_frames(sup, c, "at the end of the run")
-        if c["busy"]:                    # safe_stop()'s one-try STOP was not answered, or not taken
+        if c["busy"]:                    # a list still runs all the same
             scan.stop()
         scan.disarm()
     except Exception as e:               # noqa: BLE001  (safe_stop goes on whatever a dead link raises)

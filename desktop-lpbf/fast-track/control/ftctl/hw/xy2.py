@@ -985,6 +985,8 @@ class Xy2Scan(ScanCard):
     def _send(self, ptype: int, payload: bytes = b"", tries: Optional[int] = None) -> Tuple[int, bytes]:
         """One request, one reply; resent on a timeout or a damaged reply. Every command is safe to repeat but
         EXECUTE, which start() sends one try at a time (tries=1) and asks about before it sends another."""
+        if self.link is None:
+            raise Xy2Error(f"the scan controller's port {self.port} was never opened")
         with self.lock:
             n = self.retries + 1 if tries is None else tries
             for _ in range(n):
@@ -1019,8 +1021,8 @@ class Xy2Scan(ScanCard):
                 return rtype, payload
         return None
 
-    def _req(self, ptype: int, payload: bytes = b"", where: str = "") -> bytes:
-        rtype, rp = self._send(ptype, payload)
+    def _req(self, ptype: int, payload: bytes = b"", where: str = "", tries: Optional[int] = None) -> bytes:
+        rtype, rp = self._send(ptype, payload, tries)
         if rtype == R_NAK:
             code, rule, index = NAK_FMT.unpack_from(rp + bytes(max(0, NAK_FMT.size - len(rp))))
             raise Nak(code, where or f"0x{ptype:02x}", rule, index)
@@ -1091,11 +1093,11 @@ class Xy2Scan(ScanCard):
         self._req(CONFIG, CONFIG_FMT.pack(PROTO, self.host_timeout_ms, int(self.offset_binary), 0, 0, 0,
                                           self.status_mask, int(self.parity_data_only), self.bed), "CONFIG")
 
-    def status(self) -> dict:
+    def status(self, tries: Optional[int] = None) -> dict:
         """The controller's STATUS (PROTOCOL.md section 4). head_frames and head_bad_frames count the head's status
         frames the controller has read and the ones that failed its check; they wrap at 2**32, so take differences.
         head_bad_raw is the last frame that failed. All three are None from firmware before 2.0.4."""
-        rp = self._req(STATUS, where="STATUS")
+        rp = self._req(STATUS, where="STATUS", tries=tries)
         f = STATUS_FMT.unpack_from(rp)
         keys = ("flags", "fault", "list", "pos", "ticks", "head_status", "x", "y", "frames", "rx_errors", "underruns",
                 "limits_hash", "permit_drop")
@@ -1190,9 +1192,9 @@ class Xy2Scan(ScanCard):
         period = 1.0 / self.heartbeat_hz
         while not self._hb_stop.wait(period):
             try:
-                self.status()
-            except Xy2Error:
-                pass                      # the next one retries; the controller's own watchdog covers a dead link
+                self.status(tries=1)      # one try: the next beat is the retry. With every retry it held the link's
+            except Xy2Error:              # lock for 1.0 s on a silent controller, and the stop sequence's STOP
+                pass                      # waited behind it. The controller's own watchdog covers a dead link
 
     def _stop_heartbeat(self) -> None:
         self._hb_stop.set()
@@ -1300,6 +1302,7 @@ class Xy2Scan(ScanCard):
                 raise Xy2Error(f"the controller's limits block has no bed {self.bed!r} (it has {names})")
             self.bed = names.index(self.bed)
         st = self.status()
+        held = st                                                  # as found, before this program's own STOP
         if st["flags"] & FL_ARMED or st["flags"] & FL_BUSY:
             self.stop()                                            # CONFIG is refused while armed or busy
         self.configure()
@@ -1313,10 +1316,12 @@ class Xy2Scan(ScanCard):
             except Nak:
                 pass          # its cause remains (the permit latch is clear until the purge is done and RESET is
                 #               pressed): the supervisor's arming step clears it then (scanctl.before_emission)
-        # For the supervisor's log (scanctl.at_connect): cleared here, the fault would otherwise leave no trace
-        self.boot = dict(fault=FAULT_NAMES.get(st["fault"], str(st["fault"])) if st["fault"] else "",
-                         cause=[k for bit, k in PD_KEYS if st["permit_drop"] & bit] if st["fault"] == F_PERMIT else [],
-                         cleared=cleared)
+        # For the supervisor's log (scanctl.at_connect): cleared here, the fault would otherwise leave no trace. It
+        # is the fault the controller held as it was found: the STOP above latches STOPPED, which is this program's
+        self.boot = dict(fault=FAULT_NAMES.get(held["fault"], str(held["fault"])) if held["fault"] else "",
+                         cause=([k for bit, k in PD_KEYS if held["permit_drop"] & bit]
+                                if held["fault"] == F_PERMIT else []),
+                         cleared=cleared, armed=bool(held["flags"] & FL_ARMED), busy=bool(held["flags"] & FL_BUSY))
         if self.correction is not None:
             self.load_correction(self.correction)
         # Park the beam (gate off) where every list starts and ends, so the first list's jump is the one predicted.

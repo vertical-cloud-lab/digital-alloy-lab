@@ -225,11 +225,13 @@ def test_list_crc_mismatch_refused(program):
     card, dev, cfg = make(program)
     blob, _ = card.build_records(program.layer(0))
     orig = dev._handle
+    flipped = []
 
-    def flip_a_bit(t, seq, p):                                # a bit flipped inside the controller's buffer
-        orig(t, seq, p)
-        if t == xy2.LIST_DATA and 1 in dev.building:
+    def flip_a_bit(t, seq, p):                                # a bit flipped inside the controller's buffer, once:
+        orig(t, seq, p)                                       # at every LIST_DATA, a list sent in an even number of
+        if t == xy2.LIST_DATA and 1 in dev.building and not flipped:      # packets got its bit back
             dev.building[1]["data"][20] ^= 0x04
+            flipped.append(1)
     dev._handle = flip_a_bit
     with pytest.raises(xy2.Nak) as e:
         card.upload(1, blob)

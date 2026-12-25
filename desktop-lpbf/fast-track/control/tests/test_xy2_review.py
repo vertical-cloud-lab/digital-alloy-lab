@@ -1186,7 +1186,7 @@ def test_a_layer_of_more_records_than_a_list_holds_is_refused_before_the_purge(x
     r.run([0, 1, 2])
     f = r.fault()
     assert f["code"] == "FIELD_LIMIT" and "would refuse 1 of 3 layers (TOO_LONG 1)" in f["message"], f
-    assert "layer 1: TOO_LONG" in f["message"] and "Nothing was purged" in f["message"]
+    assert "layer 1: TOO_LONG" in f["message"] and "This run purged, heated and marked nothing" in f["message"]
     assert r.clock.now() < 5.0 and not r.prompts and not r.m.io.out["ARGON"]
 
 
@@ -1479,7 +1479,7 @@ def test_no_host_beat_at_the_start_stops_the_build_before_the_purge(xyrig, kind)
     r.step()                                                 # the board's inputs as they are now
     r.run([0, 1])
     f = r.fault()
-    assert f["code"] == "RTC_ERROR" and "no host beat on IN4" in f["message"] and "Nothing was purged" in f["message"]
+    assert f["code"] == "RTC_ERROR" and "no host beat on IN4" in f["message"] and "This run purged, heated and marked nothing" in f["message"]
     assert r.clock.now() < 10.0 and not r.prompts and not r.m.io.out["ARGON"] and not r.dev.executed
     r2 = xyrig(kind)
     r2.host_beat = False
@@ -1496,7 +1496,7 @@ def test_no_limits_block_stops_the_build_before_the_purge(xyrig, kind):
     r = xyrig(kind, flash=None)
     r.run([0, 1])
     f = r.fault()
-    assert f["code"] == "RTC_ERROR" and "no valid limits block" in f["message"] and "Nothing was purged" in f["message"]
+    assert f["code"] == "RTC_ERROR" and "no valid limits block" in f["message"] and "This run purged, heated and marked nothing" in f["message"]
     assert r.clock.now() < 10.0 and not r.prompts and not r.m.io.out["ARGON"]
 
 
@@ -1711,7 +1711,7 @@ class SilentLink:
 def test_the_stop_sequence_sends_stop_once_before_emoff_to_a_silent_controller(xyrig):
     """The scan controller stops answering during a list. The stop sequence's first step sent STOP with all of the
     driver's retries (1.0 s at the default reply timeout) before EMOFF and the stages. It now sends STOP once, goes
-    on, and sends it again only at the end, where the controller is disarmed."""
+    on, and sends it again with every retry after the other steps."""
     r = xyrig("fake")
     r.supervisor()
     link = SilentLink(r.dev)
@@ -1728,21 +1728,22 @@ def test_the_stop_sequence_sends_stop_once_before_emoff_to_a_silent_controller(x
     r.summary = r.sup.run([0])
     assert r.fault()["code"] == "RTC_ERROR", r.fault()
     assert seen["stops before EMOFF"] == 1, (seen, link.sent)
+    assert link.sent.count(xy2.STOP) == 1 + (r.scan.retries + 1)      # and again afterwards, with every retry
     assert not r.w.emission
 
 
 def test_a_refusal_after_startup_does_not_say_nothing_was_purged(xyrig):
-    """check_program()'s refusals end "Nothing was purged, heated or marked", which is so where run() calls it, before
-    the purge. Called on a machine that startup() has purged and heated, the sentence is left out."""
+    """check_program()'s refusals end "This run purged, heated and marked nothing", which is so where run() calls it,
+    before the purge. Called on a machine that startup() has purged and heated, the sentence is left out."""
     r = xyrig("fake", flash=None)                              # a new board: no limits block
     r.supervisor()
     with pytest.raises(scanctl.Fault) as e:
         scanctl.check_program(r.sup, [0])
-    assert "Nothing was purged" in e.value.message
+    assert e.value.message.endswith("This run purged, heated and marked nothing")
     r.sup.sm.state = scanctl.S.READY                           # as after startup()
     with pytest.raises(scanctl.Fault) as e:
         scanctl.check_program(r.sup, [0])
-    assert "no valid limits block" in e.value.message and "Nothing was purged" not in e.value.message
+    assert "no valid limits block" in e.value.message and "purged" not in e.value.message
 
 
 @BOTH
@@ -1778,3 +1779,107 @@ def test_the_supervisors_own_check_names_a_list_the_controller_stopped(xyrig, ki
     f = r.fault()
     assert f["code"] == "O2_HIGH"
     assert f["message"].startswith("the scan controller stopped the list: fault PERMIT (the O2 analyzer's relay opened)")
+
+
+# ------------------------------------------------------------------- what the third fresh review of these fixes found
+class RepliesLost:
+    """A controller that still hears the host while its replies are lost, and misses the first STOP sent to it."""
+
+    def __init__(self, dev):
+        self.dev, self.deaf, self.stops, self.dropped = dev, False, 0, 0
+
+    def write(self, data):
+        if self.deaf and xy2.parse_packet(data[:-1])[0] == xy2.STOP:
+            self.stops += 1
+            if not self.dropped:
+                self.dropped = 1
+                return                                        # this one never arrives
+        self.dev.write(data)
+
+    def read(self, n):
+        if self.deaf:
+            while self.dev.read(4096):                        # the replies are lost
+                pass
+            return b""
+        return self.dev.read(n)
+
+    def close(self):
+        pass
+
+
+@BOTH
+def test_a_stop_that_was_not_answered_is_sent_again_before_the_run_ends(xyrig, kind):
+    """The second pass made the stop sequence's STOP one try. With no reply, the stop sequence then asked STATUS
+    before it would send STOP again, and that raised first: STOP went out once in the whole sequence, where it had
+    gone out four times. A controller that missed that one packet was left running its list, armed, at the end of
+    the run. An unanswered STOP is now owed, and sent again with every retry after the other steps."""
+    r = xyrig(kind)
+    r.supervisor()
+    link = RepliesLost(r.dev)
+    r.scan.link = link
+    r.in_layer(0, 0.2, lambda rig: setattr(link, "deaf", True))
+    r.summary = r.sup.run([0])
+    assert r.fault()["code"] == "RTC_ERROR", r.fault()
+    assert link.stops == 1 + (r.scan.retries + 1)
+    link.deaf = False                                         # look at the controller itself
+    c = r.scan.controller()
+    assert not c["busy"] and not c["armed"] and c["fault"] == "STOPPED", c
+    assert not r.w.emission
+
+
+@BOTH
+def test_a_stop_of_this_programs_own_is_not_logged_as_an_old_fault(xyrig, kind):
+    """A run ended by its operator leaves the controller with STOPPED latched, the mark of the stop sequence's own
+    STOP. The next run's log called that a fault the controller held from before. It is not logged as one."""
+    r = xyrig(kind)
+    r.in_layer(1, 0.2, lambda rig: rig.sup.request_stop(False))
+    r.run([0, 1])
+    assert r.fault()["code"] == "OPERATOR_STOP" and r.controller_fault() == "STOPPED"
+    r.run([0])
+    assert r.summary["result"] == "complete", r.fault()
+    assert not r.events("warning", "SCAN_OLD_FAULT") and not r.events("warning", "SCAN_FOUND_ARMED")
+
+
+@BOTH
+def test_a_controller_found_armed_at_connect_is_said_to_be_so(program, kind):
+    """open() stops a controller it finds armed, and its STOP latches STOPPED. The log then said the controller had
+    held a fault from before the run. It now says what was found: armed, with no fault."""
+    card, dev, cfg = make(program, kind)
+    dev.set_inputs(permit=True, valve_open=True, o2_ok=True, host_ok=True, safety_ok=True)
+    card.arm()
+    again = Xy2Scan(cfg, program.timing(), link=dev, heartbeat_hz=0, reply_timeout_s=0.02)
+    again.open()
+    assert again.boot == dict(fault="", cause=[], cleared=True, armed=True, busy=False)
+    events = []
+    sup = types.SimpleNamespace(m=types.SimpleNamespace(scan=again),
+                                log=types.SimpleNamespace(event=lambda *a, **kw: events.append(a)))
+    scanctl.at_connect(sup)
+    assert [e[1] for e in events] == ["SCAN_FOUND_ARMED"] and "found armed at connect" in events[0][2]
+
+
+def test_the_status_thread_sends_one_try_and_a_driver_never_opened_says_so(program):
+    """The 20 Hz STATUS thread sent each STATUS with every retry, holding the link's lock for 1.0 s on a silent
+    controller, and the stop sequence's STOP waited behind it. Its STATUS is now one try. And a driver whose port
+    was never opened (the laser's port failed first) says that, where it raised an AttributeError."""
+    card, dev, cfg = make(program, "fake")
+    seen = []
+
+    def status(tries=None):
+        seen.append(tries)
+        card._hb_stop.set()
+        return {}
+    plain, card.status, card.heartbeat_hz = card.status, status, 1000.0
+    card._hb_stop.clear()
+    card._beat()
+    assert seen == [1]
+    card.status = plain
+    silent = SilentLink(dev)
+    silent.silent = True
+    card.link = silent
+    with pytest.raises(xy2.NoReply):
+        card.status(tries=1)
+    assert silent.sent == [xy2.STATUS]
+    never = Xy2Scan(cfg, program.timing(), port="/dev/ttyACM9", heartbeat_hz=0)
+    with pytest.raises(xy2.Xy2Error) as e:
+        never.stop()
+    assert "/dev/ttyACM9 was never opened" in str(e.value)
