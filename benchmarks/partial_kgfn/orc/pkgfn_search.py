@@ -70,6 +70,7 @@ import time
 from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -538,9 +539,12 @@ def search_group(st: StepState, g: int, cands: list, maxiter: int, n_raw: int, n
 
 
 def full_step(models, lin, x_rec, costs, args, seed, maxiter=20, n_raw=4, n_raw_calphad=128, calphad_starts=8,
-              parts=("s16", "s16_grad", "all", "full"), choose="full", refine_top=0, s16_grad_top=0) -> dict:
+              parts=("s16", "s16_grad", "all", "full"), choose="full", refine_top=0, s16_grad_top=0,
+              groups=None) -> dict:
     """One pKGFN step: every group searched (``search_group``), the choice by ``choose``'s best
-    knowledge gradient per unit cost. Returns the choice (as ``pkgfn_step`` does) and the searches."""
+    knowledge gradient per unit cost. Returns the choice (as ``pkgfn_step`` does) and the searches.
+    ``groups`` (names) limits the searches past the 16 candidates to those groups, for a targeted
+    check; its choice is then not a full step's."""
     from benchmarks.partial_kgfn.pkgfn_lpbf import GROUP_NODES, GROUPS
 
     t0 = time.perf_counter()
@@ -551,8 +555,8 @@ def full_step(models, lin, x_rec, costs, args, seed, maxiter=20, n_raw=4, n_raw_
         if not eligible(lin, g):
             res[name] = {"s16": {"n": 0}, "all": {"n": 0}, "full": {"n": 0}, "s16_grad": {"n": 0}}
             continue
-        res[name] = search_group(st, g, c16[g], maxiter, n_raw, n_raw_calphad, calphad_starts, parts, refine_top,
-                                 s16_grad_top)
+        res[name] = search_group(st, g, c16[g], maxiter, n_raw, n_raw_calphad, calphad_starts,
+                                 parts if groups is None or name in groups else ("s16",), refine_top, s16_grad_top)
         sel = res[name].get(choose, {})
         if sel.get("n") and sel["kg_per_cost"] > best["value"]:
             gkg = GroupKG(st, g)
@@ -573,7 +577,35 @@ def full_step(models, lin, x_rec, costs, args, seed, maxiter=20, n_raw=4, n_raw_
 # ---------------------------------------------------------------------------
 
 
-def same_state(seed: int, t: int, opts: dict) -> dict:
+def fresh_values(models, lin, x_rec, costs, args, searches: dict, seeds: list[int]) -> dict:
+    """Out-of-sample knowledge gradient per unit cost of each search's best candidate in each
+    group: its value under fresh fantasy normals, window draws and inner set (a ``StepState`` per
+    seed in ``seeds``), averaged. The searches maximize over one set of 8 fantasies, so their
+    in-sample maxima are biased up, more so the more candidates are searched; these aren't."""
+    from benchmarks.partial_kgfn.pkgfn_lpbf import GROUPS
+
+    picks = {}
+    for g, name in enumerate(GROUPS):
+        for part, c in searches.get(name, {}).items():
+            if isinstance(c, dict) and c.get("n"):
+                picks[(g, part)] = (c["parent"], torch.tensor(c["own"], dtype=torch.double))
+    vals: dict = {k: [] for k in picks}
+    for sd in seeds:
+        st = StepState(models, lin, x_rec, costs, args, sd)
+        for g in sorted({g for g, _ in picks}):
+            keys = [k for k in picks if k[0] == g]
+            U = torch.stack([picks[k][1] for k in keys])
+            for k, v in zip(keys, GroupKG(st, g)([picks[k][0] for k in keys], U).tolist()):
+                vals[k].append(v)
+    out: dict = {}
+    for (g, part), v in vals.items():
+        a = np.array(v)
+        out.setdefault(GROUPS[g], {})[part] = {"mean": float(a.mean()), "se": float(a.std(ddof=1) / np.sqrt(len(a)))
+                                               if len(a) > 1 else None, "values": v}
+    return out
+
+
+def same_state(seed: int, t: int, opts: dict, fresh: int = 0) -> dict:
     """The four searches of every group at the state after step ``t`` of seed ``seed``'s
     stored run, with the 16-candidate search checked against the logged step ``t + 1``."""
     from benchmarks.partial_kgfn.pkgfn_lpbf import GROUPS
@@ -600,7 +632,12 @@ def same_state(seed: int, t: int, opts: dict) -> dict:
         choice[part] = {"group": best[0], "kg_per_cost": best[1].get("kg_per_cost"),
                         "parent": best[1].get("parent"), "own": best[1].get("own"), "kind": best[1].get("kind")}
     lin = state["lin"]
-    return {"seed": seed, "t": t, "cost": state["cost"], "x_full": state["cost"] / sum(state["costs"]) - 16,
+    t1 = time.perf_counter()
+    fr = fresh_values(state["models"], lin, state["x_rec"], state["costs"], args, res,
+                      [10**9 + 100 * (1000 * seed + t + 1) + r for r in range(fresh)]) if fresh else None
+    t_fresh = time.perf_counter() - t1
+    return {"fresh": fr, "fresh_seconds": t_fresh,
+            "seed": seed, "t": t, "cost": state["cost"], "x_full": state["cost"] / sum(state["costs"]) - 16,
             "n_records": {g: len(lin.records(i)) for i, g in enumerate(GROUPS)},
             "logged_next": {"group": logged.get("group"), "kg_per_cost": logged.get("kg_per_cost"),
                             "parent": logged.get("parent"), "own": logged.get("own")},
@@ -724,9 +761,15 @@ def main() -> None:
     for q in (s, r):
         q.add_argument("--parts", nargs="+", default=None,
                        help="searches to run (default: all four for same-state, s16 all full for run)")
+    s.add_argument("--fresh", type=int, default=8,
+                   help="fresh fantasy sets for the out-of-sample values of each search's best candidates")
+    s.add_argument("--groups", nargs="+", default=None,
+                   help="search past the 16 candidates only in these groups (a targeted check)")
     a = p.parse_args()
     setup()
     opts = {k: getattr(a, k) for k in DEFAULT_OPTS}
+    if getattr(a, "groups", None):
+        opts["groups"] = tuple(a.groups)
     opts["parts"] = tuple(a.parts) if a.parts else (("s16", "s16_grad", "all", "full") if a.stage == "same-state"
                                                     else ("s16", "all", "full"))
     if a.stage == "same-state":
@@ -735,7 +778,7 @@ def main() -> None:
             if path.exists():
                 print(f"skip {path.name}")
                 continue
-            res = same_state(a.seed, t, opts)
+            res = same_state(a.seed, t, opts, fresh=a.fresh)
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(res))
             c = res["choice"]

@@ -134,6 +134,24 @@ def test_full_search_is_never_below_the_sixteen_candidates():
     assert step["value"] == max(r["full"]["kg_per_cost"] for r in step["searches"].values() if r["full"].get("n"))
 
 
+def test_fresh_values_at_the_steps_own_seed_are_the_in_sample_values():
+    prob, models, lin, x_rec, args, st = _state()
+    step = ps.full_step(models, lin, x_rec, pl.group_costs(), args, seed=7, maxiter=3, n_raw=2, n_raw_calphad=8,
+                        calphad_starts=2)
+    same = ps.fresh_values(models, lin, x_rec, pl.group_costs(), args, step["searches"], [7])
+    other = ps.fresh_values(models, lin, x_rec, pl.group_costs(), args, step["searches"], [8, 9])
+    n = 0
+    for name, res in step["searches"].items():
+        for part, c in res.items():
+            if isinstance(c, dict) and c.get("n"):
+                assert same[name][part]["mean"] == pytest.approx(c["kg_per_cost"], rel=1e-9, abs=1e-15)
+                assert len(other[name][part]["values"]) == 2
+                n += 1
+    assert n >= 20
+    # fresh draws give other estimates: the in-sample maximum is not reproduced by chance
+    assert any(abs(other[nm][p]["mean"] - same[nm][p]["mean"]) > 1e-12 for nm in other for p in other[nm])
+
+
 def test_density_and_tensile_groups_score_every_eligible_record():
     prob, models, lin, x_rec, args, st = _state(n=10)
     # thermal records with no density child yet: more of them than the 6 candidates

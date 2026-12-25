@@ -163,7 +163,94 @@ def same_state_tables(summary: dict) -> list[str]:
     L += [f"Over the {n} states, the chosen **group** changed in {gc['s16_grad']} (16+grad), {gc['all']} (all parents) "
           f"and {gc['full']} (full); the chosen **parent or inputs** changed in {ic['s16_grad']}, {ic['all']} and "
           f"{ic['full']}.", ""]
+    L += fresh_tables(S, summary)
     return L
+
+
+def fresh_tables(S: list[dict], summary: dict) -> list[str]:
+    """The same comparisons with each search's best candidate re-scored out of sample (fresh
+    fantasies, window draws and inner set; ``pkgfn_search.fresh_values``)."""
+    S = [r for r in S if r.get("fresh")]
+    if not S:
+        return []
+    parts = ("s16", "s16_grad", "all", "full")
+    L = ["**Out of sample.** Each search maximizes the knowledge gradient under one set of 8 fantasies, so its "
+         "best value is biased up, more so the more candidates it searched. Re-scored under 8 fresh sets "
+         "(fresh fantasy normals, window draws and inner points; 64 fantasies in all), each search's best "
+         "candidate per group, per dollar ×1e-6, mean ± standard error:", "",
+         "| seed | step | group | 16: in sample / fresh | 16+grad | all parents | full |", "|---|---|---|---|---|---|---|"]
+    ratios = {g: {p: [] for p in parts[1:]} for g in GROUPS}
+    shrink = {p: [] for p in parts}
+    fch = {p: 0 for p in parts[1:]}
+    gap = {p: [] for p in parts}
+    rows = []
+    for r in S:
+        fr, se = r["fresh"], r["searches"]
+        best = {}
+        for p in parts:
+            cand = [(fr[g][p]["mean"], g) for g in fr if p in fr[g]]
+            best[p] = max(cand)[1] if cand else None
+        for p in parts[1:]:
+            fch[p] += best[p] != best["s16"]
+        for p in parts:
+            b, pw = best[p], fr.get("powder", {}).get(p)
+            if b and pw and pw["mean"] > 0:
+                gap[p].append(fr[b][p]["mean"] / pw["mean"])
+        for g in GROUPS:
+            if g not in fr or "s16" not in fr[g]:
+                continue
+            f16 = fr[g]["s16"]["mean"]
+            for p in parts:
+                if p in fr[g] and se[g].get(p, {}).get("kg_per_cost", 0) > 0:
+                    shrink[p].append(fr[g][p]["mean"] / se[g][p]["kg_per_cost"])
+            if f16 > 0:
+                for p in parts[1:]:
+                    if p in fr[g]:
+                        ratios[g][p].append(fr[g][p]["mean"] / f16)
+            def cell(p):
+                if p not in fr[g]:
+                    return "n/a"
+                v = fr[g][p]
+                ins = se[g][p]["kg_per_cost"] * 1e6
+                return (f"{ins:.3g} / " if p == "s16" else "") + f"{v['mean'] * 1e6:.3g} ± {(v['se'] or 0) * 1e6:.2g}"
+            L.append(f"| {r['seed']} | {r['t']} | {g} | " + " | ".join(cell(p) for p in parts) + " |")
+        rows.append({"seed": r["seed"], "t": r["t"], "choice_fresh": best})
+    f = lambda v: f"{np.median(v):.2f} ({min(v):.2f}–{max(v):.2f}, {len(v)})" if v else "n/a"  # noqa: E731
+    L += ["", "Per group, each search's best re-scored out of sample, divided by the 16 candidates' best re-scored "
+          "the same way (median, range, states):", "", "| group | 16+grad ÷ 16 | all parents ÷ 16 | full ÷ 16 |",
+          "|---|---|---|---|"]
+    for g in GROUPS:
+        if any(ratios[g].values()):
+            L.append(f"| {g} | " + " | ".join(f(ratios[g][p]) for p in parts[1:]) + " |")
+    L += ["", "Out-of-sample value ÷ in-sample value of each search's best (median, range, group-states): "
+          + "; ".join(f"{p} {f(shrink[p])}" for p in parts) + ".", "",
+          "Choosing each search's group by the out-of-sample values instead, the group differs from the 16-candidate "
+          f"search's in {fch['s16_grad']} (16+grad), {fch['all']} (all parents) and {fch['full']} (full) of {len(S)} states. "
+          "Chosen ÷ powder out of sample: " + "; ".join(f"{p} {f(gap[p])}" for p in parts) + ".", ""]
+    summary["same_state"]["fresh"] = {"ratios": ratios, "shrink": shrink, "group_changes": fch, "powder_gap": gap,
+                                      "states": rows}
+    return L
+
+
+def compositions(recs: list[dict], b_end: int) -> dict:
+    """CALPHAD records a run made up to step ``b_end`` (screened compositions), and how many of
+    them it atomized by then."""
+    kids: dict[int, list[int]] = {}
+    for i, rec in enumerate(recs):
+        if 0 < rec["batch"] <= b_end:
+            kids.setdefault(rec["parent"], []).append(i)
+    new = [i for i, rec in enumerate(recs) if rec["group"] == "calphad" and 0 < rec["batch"] <= b_end]
+    atom = [i for i in new if any(recs[j]["group"] == "powder" for j in kids.get(i, []))]
+    return {"screened": len(new), "atomized": len(atom), "stopped": len(new) - len(atom)}
+
+
+def stored_records(seed: int) -> list[dict] | None:
+    import gzip
+    for f in (HERE / "results_pkgfn" / "pk_lpbf" / "pkgfn" / "q1" / f"pending_long_seed{seed}.json.gz",
+              HERE / "results_pkgfn" / "resume" / "pk_lpbf" / "pkgfn" / "q1" / f"pending_long4_seed{seed}.json.gz"):
+        if f.exists():
+            return json.loads(gzip.decompress(f.read_bytes())).get("records")
+    return None
 
 
 def run_tables(A_: dict, summary: dict) -> list[str]:
@@ -191,6 +278,26 @@ def run_tables(A_: dict, summary: dict) -> list[str]:
                 if e["cost"] / st["full_cost"] - PA.N_INIT <= x_end + 1e-9:
                     n_st[GROUPS.index(e["group"])] += 1
         diff = sum(e["s16_choice"]["group"] != e["group"] for e in h[1:])
+        b_st = max((e["batch"] for e in (PA.steps_of(st) if st else [])
+                    if e["cost"] / st["full_cost"] - PA.N_INIT <= x_end + 1e-9), default=0)
+        recs_st = stored_records(s)
+        comp = {"full": compositions(r["records"], h[-1]["batch"]),
+                "stored": compositions(recs_st, b_st) if recs_st else None}
+        first = None
+        if st and len(h) > 1:
+            e1, s1 = h[1]["s16_choice"], st["history"][1]
+            first = {"group": [e1["group"], s1.get("group")], "kg_per_cost": [e1["kg_per_cost"], s1.get("kg_per_cost")]}
+        gain = {}
+        for g in GROUPS:
+            ra, rf = [], []
+            for e in h[1:]:
+                v = e["searches"].get(g, {})
+                v16 = v.get("s16", {}).get("kg_per_cost")
+                if v16 and v16 > 0 and v.get("all", {}).get("kg_per_cost") is not None:
+                    ra.append(v["all"]["kg_per_cost"] / v16)
+                    rf.append(v["full"]["kg_per_cost"] / v16)
+            if ra:
+                gain[g] = {"all": float(np.median(ra)), "full": float(np.median(rf)), "n": len(ra)}
         t_full = np.mean([e["acq_seconds"] for e in h[1:]]) if len(h) > 1 else float("nan")
         t16 = np.mean([sum(v["s16"].get("seconds", 0) for v in e["searches"].values()) for e in h[1:]]) if len(h) > 1 else float("nan")
         L.append(f"| {s} | {len(h) - 1} | {x_end:.2f} | {'/'.join(str(n) for n in r['n_eval'])} | "
@@ -199,9 +306,24 @@ def run_tables(A_: dict, summary: dict) -> list[str]:
         for key, _ in KEYS:
             for n in [b for b in PA.BUDGETS if b <= x_end + 1e-9]:
                 regs.setdefault(key, {})[n] = [PA.value_at(r, n, key), PA.value_at(st, n, key) if st else None]
-        out[s] = {"steps": len(h) - 1, "x_end": x_end, "n_eval": r["n_eval"], "stored_n_eval_same_budget": n_st,
+        out[s] = {"compositions": comp, "step1_s16_vs_stored": first, "gain_over_16": gain,
+                  "steps": len(h) - 1, "x_end": x_end, "n_eval": r["n_eval"], "stored_n_eval_same_budget": n_st,
                   "group_differs": diff, "acq_mean": t_full, "s16_mean": t16, "log10_regret": regs,
                   "truncated": r["truncated"], "total_seconds": r["total_seconds"]}
+    L += ["", "Compositions screened (CALPHAD steps), atomized, and stopped at CALPHAD, in the full-search run and in "
+          "the stored run up to the same budget; the 16-candidate search at step 1 (the same state in both) against "
+          "the stored run's logged step 1; and per group, the median over steps of the best knowledge gradient per "
+          "dollar from all parents (no gradient) and from the full search, each divided by the 16 candidates'.", ""]
+    for s_, o in out.items():
+        c = o["compositions"]
+        st_c = c["stored"] or {}
+        f1 = o["step1_s16_vs_stored"]
+        L.append(f"- seed {s_}: screened / atomized / stopped: full search {c['full']['screened']} / {c['full']['atomized']} / "
+                 f"{c['full']['stopped']}; stored run {st_c.get('screened')} / {st_c.get('atomized')} / {st_c.get('stopped')}. "
+                 + (f"Step 1, 16 candidates here vs logged: {f1['group'][0]} {f1['kg_per_cost'][0]:.6g} vs "
+                    f"{f1['group'][1]} {f1['kg_per_cost'][1]:.6g}. " if f1 else "")
+                 + "Gain over 16 (all parents, full): " + "; ".join(
+                     f"{g} {v['all']:.2f}, {v['full']:.2f} ({v['n']})" for g, v in o["gain_over_16"].items()))
     L += ["", "log10 regret, full search vs the stored run of the same seed, at the budgets reached:", ""]
     for s, o in out.items():
         for key, kname in KEYS:
