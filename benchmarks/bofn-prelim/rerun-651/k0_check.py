@@ -37,8 +37,8 @@ def main():
     S = sorted(r["seed"] for r in new_all.get("pkgfn", []))
     print(f"### kappa = 0 spot check: seeds {S} (the seeds where new pKGFN finished)\n")
     if not S:
-        print("No new pKGFN run finished at kappa = 0.")
-        return
+        print("No new pKGFN run finished at kappa = 0; the tables below use seeds 0-3, the spot-check seeds.\n")
+        S = [0, 1, 2, 3]
     ceil = ceiling_per_seed(K)
     if ceil:
         print(f"Tiered screening's ceiling on these seeds (best true objective on its own shortlist): "
@@ -46,7 +46,7 @@ def main():
               f"{np.mean(ceil):.1f}% over all 20 seeds.\n")
     print("| Planner | search | seeds | $25k | $50k | $100k |")
     print("|---|---|---|---|---|---|")
-    for k in AN.KINDS:
+    for k in AN.KINDS + AN.EXTRA:
         for w, data in (("old", old_all), ("new", new_all)):
             runs = [r for r in data.get(k, []) if r["seed"] in S]
             if runs:
@@ -56,7 +56,7 @@ def main():
     print("All seeds each arm has (stored arms ran 12 seeds, 8 for BOFN + reuse and any-alloy pKGFN):\n")
     print("| Planner | search | seeds | $25k | $50k | $100k |")
     print("|---|---|---|---|---|---|")
-    for k in AN.KINDS:
+    for k in AN.KINDS + AN.EXTRA:
         for w, data in (("old", old_all), ("new", new_all)):
             runs = data.get(k, [])
             if runs:
@@ -76,12 +76,19 @@ def main():
         print(AN.headline_ratios(K, [p for p in pairs if p[1][1] in ("tiered", "random")]))
         import plot_opt as PO
 
-        PO.headline(K, HERE / f"rerun651_best_vs_spend_k{K:g}_spotcheck.png", title_extra=f", seeds {S[0]}–{S[-1]} only (spot check)")
+        PO.headline(K, HERE / f"rerun651_best_vs_spend_k{K:g}_spotcheck.png", title_extra=f", seeds {S[0]}–{S[-1]} only (spot check)",
+                    extra_series=[("eifn", "#ee7fac", "BOFN, full pipeline")])
     finally:
         AN.load = orig
     print()
-    print("Random search against the stored tiered screen on every seed both have (12):\n")
-    print(AN.headline_ratios(K, [(("new", "random"), ("old", "tiered"))]))
+    print("Every seed both arms have (full-pipeline BOFN and both screens were also run on seeds beyond 0-3 here, toward the stored 12):\n")
+    wide = [(("new", "eifn"), ("old", "tiered")), (("new", "eifn"), ("new", "tiered")), (("new", "eifn"), ("new", "tiered_nofloor")),
+            (("old", "eifn"), ("old", "tiered")), (("new", "eifn"), ("old", "eifn")), (("new", "tiered_nofloor"), ("old", "tiered")),
+            (("new", "tiered"), ("old", "tiered")), (("new", "eifn_reuse"), ("old", "tiered")), (("new", "random"), ("old", "tiered")),
+            (("new", "random"), ("new", "tiered_nofloor"))]
+    print(AN.paired_table(K, wide))
+    print()
+    print(AN.headline_ratios(K, [p for p in wide if p[1][1] in ("tiered", "tiered_nofloor")]))
 
 
 if __name__ == "__main__":

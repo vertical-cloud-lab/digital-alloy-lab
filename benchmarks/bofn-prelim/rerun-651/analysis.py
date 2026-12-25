@@ -131,8 +131,9 @@ def headline_ratios(kappa, pairs):
             fixed.append("—" if not np.isfinite(cm_) else ("base never" if not np.isfinite(cb_) else f"{cb_ / max(cm_, GRID[1]):.1f}×"))
         f = lambda v: "∞" if not np.isfinite(v) else f"{v:.2f}"
         mm = f"${m / 1e3:.2f}k" if np.isfinite(m) else "never"
+        rt = f"{f(e)}×" if np.isfinite(m) else "never reaches it"
         out.append(f"| {NAMES[a[1]]} ({a[0]}) vs {NAMES[b[1]]} ({b[0]}) | {len(seeds)} | {100 * tgt:.1f}% | {mm} | ${bb / 1e3:.2f}k | "
-                   f"{f(e)}× | {f(lo)}–{f(hi)}× | {f(lo2)}–{f(hi2)}× | {p3:.2f} | {' / '.join(fixed)} |")
+                   f"{rt} | {f(lo)}–{f(hi)}× | {f(lo2)}–{f(hi2)}× | {p3:.2f} | {' / '.join(fixed)} |")
     return "\n".join(out)
 
 

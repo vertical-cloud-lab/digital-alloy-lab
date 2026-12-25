@@ -59,23 +59,27 @@ def matched(kappa):
 
 
 def tiered_ceiling(kappa):
-    """Mean ceiling from check/tiered_ceiling.txt (check/tiered_ceiling.py), or None."""
+    """Mean cap from check/tiered_cap.txt (the better of the shortlist ceiling and the shared
+    starting designs, per seed), else the shortlist ceiling from check/tiered_ceiling.txt, or None."""
     import re
 
-    f = HERE / "check" / "tiered_ceiling.txt"
-    if not f.exists():
-        return None
-    m = re.search(rf"kappa = {kappa:g}: ceiling ([0-9.]+)%", f.read_text())
-    return float(m.group(1)) if m else None
+    for name, pat in (("tiered_cap.txt", rf"kappa = {kappa:g}: cap ([0-9.]+)%"), ("tiered_ceiling.txt", rf"kappa = {kappa:g}: ceiling ([0-9.]+)%")):
+        f = HERE / "check" / name
+        if f.exists():
+            m = re.search(pat, f.read_text())
+            if m:
+                return float(m.group(1))
+    return None
 
 
-def headline(kappa, out, title_extra=""):
+def headline(kappa, out, title_extra="", extra_series=()):
     old, new = matched(kappa)
     fig, ax = plt.subplots(figsize=(7.2, 4.6), dpi=200)
     style(ax)
     series = [("pkgfn", BLUE, "pKGFN"), ("tiered", ORANGE, "Tiered screening")]
     if "tiered_nofloor" in new:  # the fairest baseline: optimized search and no GP scale floor (new only)
         series.append(("tiered_nofloor", YELLOW, "Tiered, no GP floor"))
+    series += list(extra_series)
     ends = []
     for k, col, lab in series:
         if k in old:
@@ -89,7 +93,9 @@ def headline(kappa, out, title_extra=""):
     ceil = tiered_ceiling(kappa)
     if ceil is not None:
         ax.axhline(ceil, color=INK2, lw=0.9, ls=(0, (1, 2)))
-        ax.text(40, ceil + 0.8, f"tiered screening's ceiling ({ceil:.1f}%)", fontsize=8, color=INK2, va="bottom")
+        hi = ceil > 75  # high cap (kappa = 0): label at the left, above the line; low cap: below it, mid-plot
+        ax.text(2 if hi else 40, ceil + (0.8 if hi else -0.8), f"most tiered screening can score ({ceil:.1f}%)", fontsize=8,
+                color=INK2, va="bottom" if hi else "top")
     rk = "random"
     cr = new.get(rk, old.get(rk))
     if cr is not None:
@@ -111,7 +117,7 @@ def headline(kappa, out, title_extra=""):
 
     ax.legend(handles=[Line2D([], [], color=INK2, lw=2.2, label="optimized acquisition search (new), ±1 SE"),
                        Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="stored list search (old), same seeds")],
-              loc="upper left", frameon=False, fontsize=8.5)
+              loc="lower right" if (ceil or 0) > 75 else "upper left", frameon=False, fontsize=8.5)
     ax.set_title(f"Best alloy demonstrated against new spend, κ = {kappa:g}{title_extra}", color=INK, fontsize=10, loc="left")
     fig.subplots_adjust(right=0.72)
     fig.savefig(out, facecolor=SURF)

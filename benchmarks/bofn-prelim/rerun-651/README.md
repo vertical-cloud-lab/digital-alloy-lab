@@ -11,46 +11,48 @@ planners and results are untouched in the parent folder. It also checks the numb
 
 **Does the 3.8× hold?** As a number, yes: about 4×. As evidence that partial evaluation beats screening, no:
 the baseline was built to fail, and random search beats it too. With every planner's acquisition function properly
-optimized and nothing else changed (20 seeds each at `kappa = 1`):
+optimized and nothing else changed (20 seeds each at `kappa = 1`, except any-alloy pKGFN (1 seed)):
 
 - **pKGFN barely changes.** It ends at 83.9% of the optimum at $100k, against 83.8% with the stored
-  search, and it still reaches the stored screen's $100k level (62.7%) at about $21.2k.
+  search, and it still reaches the stored screen's $100k level (62.7%) at about $21.25k.
 - **The baseline moves, and the ratio moves with it.** Against the stored screen the saving is
   4.7× (90% CI 2.5–6.3). The rerun as specified, with the screen's search optimized too, gives
-  5.4× (90% CI 3.5–11.7; resampling seeds jointly, 4.2–7.5). That optimized screen ends lower (57.6% against 62.7%), because its GP's 0.25
-  output-scale floor sends an exactly maximized EI into the corners of the box. With that one line removed
-  (shown separately, below), the screen ends at 63.2%, and pKGFN's saving is **4.1× (90% CI 2.4–6.1; resampling seeds jointly, 2.7–5.9)**.
+  5.4× (90% CI 3.5–11.7; resampling seeds jointly, 4.2–7.5). That optimized screen ends lower (57.6% against 62.7%; not significant on 20 seeds, p = 0.25),
+  most likely because its GP's 0.25 output-scale floor sends an exactly maximized EI into the corners of the box.
+  With that one line removed (shown separately, below), the screen ends at 63.2% (p = 0.08 against the
+  floored version), and pKGFN's saving is **4.1× (90% CI 2.4–6.1; resampling seeds jointly, 2.7–5.9)**.
 - **Against random search it is 2.5×** (1.5–4.4). Random search needs no acquisition
   function, and it beats the stored screen with 1.3× less spend.
 - **pKGFN is not the best planner at $100k.** BOFN with powder reuse ends at 89.1% and full-pipeline BOFN
   at 87.7%, against pKGFN's 83.9%. pKGFN's lead is early: 64.0% at $25k, against 58.8% and 55.0%.
 - **At `kappa = 1` the screen is capped by construction.** Its own shortlist can't get above 63.5% of the
-  optimum, however well it is searched, so every planner that can leave the shortlist eventually beats it.
+  optimum, however well it is searched; counting the starting designs every method shares, it can't score above
+  66.3% on average. Every planner that can leave the shortlist eventually beats it.
 
 The best single estimate is about **4.1×, with a 90% interval of 2.4–6.1×** (pKGFN against
 the best-run screen; 2.7–5.9× resampling seeds jointly). That interval includes 3.8×. It
 holds only for this deliberately broken screen.
 
+**At `kappa = 0`, where the screen's physics is right** (a spot check; the full set didn't fit): on seeds 0–3, pKGFN with the optimized search ends at 61.4% of the optimum at $100k, against 89.5% for the stored screen, 75.2% for the optimized screen and 85.1% for the screen without the GP floor. The stored pKGFN had 53.4% on the same seeds. Full-pipeline BOFN with the optimized search ends at 89.4% on seeds 0–11, against 85.1% for the stored screen (8 ahead, 4 behind; the stored BOFN had 79.2%), and the screen's own ceiling there is 87.3%. Random search, never run at `kappa = 0` before, ends at 37.0% over 20 seeds. So when the screen is right, pKGFN still falls behind it with the optimized search (behind the stored screen on 3 of 4 seeds, −28.1 points on average), while full-pipeline BOFN is level with it (+4.3 points, ahead on 8 of 12 seeds, Wilcoxon p = 0.38). The optimized screens do worse than the stored one here (63.9% with the GP floor and 75.7% without it, against 85.1% on the same seeds), so the stored screen is the baseline to beat. There is still no equivalence test: "tie" means no significant difference.
+
 **What to say if asked:** "That was a synthetic benchmark in which the CALPHAD screen was built to miss the
-crack criterion, which caps screening at about 63% of the optimum. With the acquisition functions properly
+crack criterion, which caps screening at about two-thirds of the optimum. With the acquisition functions properly
 optimized, partial evaluation still reached the screen's best with about 4× less spend (90% interval
 roughly 2.4–6×). But even random search beats that screen, so against random the saving is about
-2.5×."
-
-*(The `kappa = 0` spot check is still running at the time of this commit; its result will be added here.)*
+2.5×. When the screen's physics is right, screening is hard to beat: partial evaluation still fell behind it in a spot check with the optimized search, full-pipeline network BO roughly tied it, and random search was far behind."
 
 ## Claims, old and new
 
 | Claim (talk) | Source | Old number | New number | Verdict |
 |---|---|---|---|---|
-| pKGFN matches tiered screening with **3.8× less spend** (MS&T slide 66, MRS) | `bofn-prelim`, `kappa = 1`, 20 seeds | 3.8× (90% CI 2.1–5.7); pKGFN 84%, screen 63% at $100k | Search-only rerun: 5.4× (90% CI 3.5–11.7). Screen without the GP floor: 4.1× (90% CI 2.4–6.1). Against the stored screen: 4.7× (90% CI 2.5–6.3). pKGFN 84% at $100k | **Holds as a number** (about 4.1–5.4×, depending on the screen; wide intervals). **Misleading as stated:** the screen is capped at 63.5% by construction, and random search beats it |
+| pKGFN matches tiered screening with **3.8× less spend** (MS&T slide 66, MRS) | `bofn-prelim`, `kappa = 1`, 20 seeds | 3.8× (90% CI 2.0–5.7, as published); pKGFN 84%, screen 63% at $100k | Search-only rerun: 5.4× (90% CI 3.5–11.7). Screen without the GP floor: 4.1× (90% CI 2.4–6.1). Against the stored screen: 4.7× (90% CI 2.5–6.3). pKGFN 84% at $100k | **Holds as a number** (about 4.1–5.4×, depending on the screen; wide intervals). **Misleading as stated:** the screen is capped at about 66% by construction, and random search beats it |
 | (same slide's logic) BOFN + powder reuse also about 3.8× | `bofn-prelim`, `kappa = 1` | 3.8× (90% CI 2.2–5.9) | 4.0× (90% CI 2.3–7.8); against the screen without the floor 3.3× (90% CI 2.0–4.5) | **Holds**, with the same caveat |
 | Random search beats tiered screening at `kappa = 1` (issue's count: $76k against $99.5k, 1.3×) | stored runs | 1.3× (90% CI 1.0–3.4); random 68% vs screen 63% at $100k | Random is unchanged (no acquisition). Against the optimized screen 2.6× (90% CI 1.1–11.7); against the screen without the floor 1.1× (90% CI 1.0–3.2) | **Holds** (verified: $76.0k against $99.5k) |
 | Saving against random (not on the slides; asked for here) | `bofn-prelim`, `kappa = 1` | pKGFN 2.5× (90% CI 1.1–5.1) | pKGFN 2.5× (90% CI 1.5–4.4) | **About 2.5×**, the fairer headline |
-| "The two tie when the screen is right" (MRS) | `bofn-prelim`, `kappa = 0`, 12 seeds (8 for BOFN + reuse) | pKGFN 57% vs screen 85% at $100k (behind on 10 of 12, p = 0.003); BOFN + reuse 86.5% vs 86.3% on 8 seeds | not run | **Not yet known** (not rerun) |
+| "The two tie when the screen is right" (MRS) | `bofn-prelim`, `kappa = 0`, 12 seeds (8 for BOFN + reuse) | pKGFN 57% vs screen 85% at $100k (behind on 10 of 12, p = 0.003); BOFN + reuse 86.5% vs 86.3% on 8 seeds | Spot check: pKGFN 61% on seeds 0–3, against 90% for the stored screen and 85% for the screen without the floor (stored pKGFN 53%); full-pipeline BOFN 89% on seeds 0–11, against 85% (stored BOFN 79%); random 37% (20 seeds, never run before) | **Wrong for pKGFN** (still behind with the optimized search; 4 seeds). **Holds for full-pipeline BOFN** with the optimized search (level with the stored screen; no equivalence test). Not yet known at 20 seeds |
 | About **2.5× sooner**, while spending more, with a clock, noise and failed builds (backup: 2.5–2.9× sooner for 2.2–2.5× the money) | `bofn-clocked` E1, PR 297, 10 seeds | 2.48× sooner, 2.21× the money (`kappa = 0`, T1); 2.53×, 2.21× (T2); 2.94×, 2.47× (`kappa = 1`, T1). All reproduce exactly | Not rerun. A perfect search could move the days ratio only within about 2.4–3.5× | **Holds as a model result, but it measures the lab, not network BO:** at `kappa = 0` tiered screening on the same lab is as fast or faster. Rerun with the new search: **not yet known** |
-| Network BO reached the harder aluminum target most often in a simulated year | byu-vcl round 3, PRs 393 and 394, 12 seeds | BOFN 11 of 12, pKGFN 10 of 12, every other arm ≤ 2 | Not rerun (per the issue) | **In doubt against plain BO**, whose only arm carried about 160 stale pending designs (byu-vcl issue 591). Holds against the rule-based and random arms. **Not yet known** |
-| Plain screening wins on copper | byu-vcl round 3 | funnel 0.69 vs pKGFN 0.61, BOFN 0.58 | Not rerun | **In doubt**: every BO arm it beat ran the weak search; with 3× the money they draw level (4 seeds). **Not yet known** |
+| Network BO reached the harder aluminum target most often in a simulated year | byu-vcl round 3, PRs 393 and 394, 12 seeds | BOFN 11 of 12, pKGFN 10 of 12, BOFN per dollar 7 of 12, every other arm ≤ 2 | Not rerun (per the issue) | **In doubt against plain BO**, whose only arm carried about 160 stale pending designs (byu-vcl issue 591). Holds against the rule-based and random arms. **Not yet known** |
+| Plain screening wins on copper | byu-vcl round 3 | funnel 0.69 vs pKGFN 0.61, BOFN 0.58 | Not rerun | **In doubt**: every BO arm it beat ran the weak search; with 3× the money BOFN and pKGFN draw level (4 seeds). **Not yet known** |
 | Aluminum gain 1.8× | byu-vcl round 3b, PR 400 | 1.84× (Kaplan–Meier medians, day 183 vs 337; 95% CI 1.2–∞) | Not rerun. Same planner in both labs: 0.95× (BOFN), 1.05× (pKGFN), 4 seeds | **Fragile, and not the lab's gain**: it compares two planners across two labs. **Not yet known** |
 
 Ratios are the stored definition: the spend at which the baseline's mean curve first reaches its own $100k mean
@@ -64,11 +66,17 @@ unpaired as in the stored analysis (paired intervals are in the short answer and
 Mean best alloy demonstrated, as a percentage of the optimum, against new spend at `kappa = 1`. Solid lines are
 the optimized search (±1 standard error, 20 seeds), and dashed lines the stored list search on the same seeds.
 Random search (aqua) is the same in both. The yellow line is tiered screening with the optimized search and
-the GP's output-scale floor removed. The dotted line is tiered screening's ceiling (63.5%).
+the GP's output-scale floor removed. The dotted line is the most tiered screening can score (66.3% on average:
+the better of its own shortlist's best and the shared starting designs).
 
 ![All eight methods at kappa = 1, old and new, random in every panel](rerun651_best_vs_spend_k1_all.png)
 
 ![Standard BO and tiered screening with and without the GP's output-scale floor](rerun651_nofloor_k1.png)
+
+![kappa = 0 spot check, seeds 0–3](rerun651_best_vs_spend_k0_spotcheck.png)
+
+The `kappa = 0` spot check, on the seeds where new pKGFN finished (0–3): every curve uses only those
+seeds. Tables: [`RESULTS-k0-spotcheck.md`](RESULTS-k0-spotcheck.md).
 
 ## Is tiered screening a fair baseline at `kappa = 1`?
 
@@ -76,17 +84,21 @@ No. At `kappa = 1` the benchmark is built so that the screen is wrong, and it ca
 other planner ends up. The stored README says so ("the one place the benchmark is designed to make tiered
 screening wrong"). This rerun puts a number on it:
 
-- **Tiered screening can't get above 63.5% of the optimum at `kappa = 1`, whatever its search.** Rebuilding
-  each seed's 256-composition screen and maximizing the *true* objective over atomizer setting, power and speed
-  for the four shortlisted alloys gives a ceiling of 63.5% on average (57.0–68.5% by seed;
+- **Tiered screening can't score above about 66% of the optimum at `kappa = 1`, whatever its search.**
+  Rebuilding each seed's 256-composition screen and maximizing the *true* objective over atomizer setting, power
+  and speed for the four shortlisted alloys gives 63.5% on average (57.0–68.5% by seed;
   [`check/tiered_ceiling.py`](check/tiered_ceiling.py), output in
-  [`check/tiered_ceiling.txt`](check/tiered_ceiling.txt)). The stored runs end at 62.7%, already at that ceiling.
-  The same ceiling is 82.1% at `kappa = 0.5` and 87.3% at `kappa = 0`.
-- **So "spend to reach tiered screening's $100k level" means "spend to reach the screen's ceiling".** Any
-  planner that can leave the shortlist gets there eventually, including random designs: random search ends at
-  68.4% and reaches screening's level at $76.0k (below).
+  [`check/tiered_ceiling.txt`](check/tiered_ceiling.txt)). The score also counts the five starting designs every
+  method shares, and on 7 of 20 seeds the best of those already beats the shortlist (seed 11: 83.9% against
+  62.7%). Counting them, the most the screen can score averages **66.3%** (57.0–83.9% by seed;
+  [`check/tiered_cap.py`](check/tiered_cap.py)). The stored runs end at 62.7%, 3.6 points below that cap, and the
+  optimized screen without the GP floor at 63.2%. At `kappa = 0` the cap is the shortlist's 87.3%, since no
+  starting design beats it there; at `kappa = 0.5` the shortlist ceiling is 82.1%.
+- **So "spend to reach tiered screening's $100k level" is the spend needed to get within a few points of that
+  cap.** Any planner that can leave the shortlist gets there eventually, including random designs: random search
+  ends at 68.4% and reaches screening's level at $76.0k (below).
 - The screen is a fair stand-in for practice when its physics is right (`kappa = 0`, where its 85% at $100k is
-  within a few points of the best stored methods) and a deliberately broken one at `kappa = 1`. A ratio against it at `kappa = 1` shows what happens when
+  within a few points of the best stored methods; in this session's spot check, full-pipeline BOFN with the optimized search is level with it, and random search is far below it) and a deliberately broken one at `kappa = 1`. A ratio against it at `kappa = 1` shows what happens when
   a screen misses an effect. It is not an estimate of how much faster network BO is than screening in general.
 
 ## Part 2: random search, always shown
@@ -130,8 +142,8 @@ on the same model the new pick can never score below the old one.
 **Departures from the reference code, stated plainly.** The `partial_kgfn` reference optimizes each node with
 `optimize_acqf` at 10·d restarts and 100·d raw samples. Here a stage's candidates are many separate items (every
 lot, every simulated alloy), so the restarts are per item and smaller: 2 per alloy for atomizing and 3 per lot for
-printing, and 10 rather than 70 for CALPHAD. Even so, a pKGFN run takes 25–40 CPU-minutes here, against about 3 for
-the stored one. The brute-force checks below measure what the smaller restart counts cost. The inner maximization is one-shot (joint with the outer variables) rather than
+printing, and 10 rather than 70 for CALPHAD. Even so, a pKGFN run takes 55–70 minutes of wall time here with four runs sharing two cores (roughly 25–40
+CPU-minutes), against about 3 minutes for the stored one. The brute-force checks below measure what the smaller restart counts cost. The inner maximization is one-shot (joint with the outer variables) rather than
 nested; the check below compares it with an independent nested L-BFGS-B inner search.
 
 ## Proof that the search is better
@@ -168,11 +180,12 @@ best).
 
 15 states. The new pick's KG per dollar is at least the stored pick's on 15 of 15 (median 2.28×, range 1.00–46.2×). The two searches pick a different stage on 10 of 15. Per stage, the new search's best option beats the stored search's best on 49 of 60 comparisons and falls behind on 6 (lowest 0.30×). Brute force on 6 states: the grid beats the new pick on 1 (by up to 12%); the nested inner search agrees with the one-shot inner solution within 1% on 5 and finds more on 1 (up to 51% more).
 
-So the new search finds better purchases everywhere, but it is not exact: on one state the grid beats it by 12%
-and the nested inner search finds 51% more KG, and on a few stages it didn't pick, its best option scores below
-the stored search's. Fewer restarts per item than the reference code (above) are the likely cause.
+So the new search's purchase is at least as good on every state (better on 14 of 15, tied on one), but it is not
+exact. On one state the grid beats it by 12% and the nested inner search finds 51% more KG. On 6 of 60 stage
+comparisons its best option scores below the stored search's (by 0.5–70%), 5 of them on stages it didn't pick.
+Fewer restarts per item than the reference code (above) are the likely cause.
 
-**2. The continuous inner maximization matters most.** In the new pKGFN runs, each step also records each
+**2. The continuous inner maximization matters.** In the new pKGFN runs, each step also records each
 stage's best KG with the inner max restricted to the discrete warm-start set, which is what a discrete inner set
 (as in the stored code and the reference code) gives:
 
@@ -233,14 +246,14 @@ effect can be shown separately, it is.
    stale-pending-design flaw of byu-vcl issue 591 can't occur. Only the weak search applies.
 2. **The GP's output-scale floor makes an optimized EI seek the corners of the box.** `TinyGP` standardizes each
    output by `max(std(y), 0.25)` and fixes the kernel's output scale at 1 (`bofn_alloy.py`, line 122). The
-   objective's spread across evaluated designs is typically 0.16–0.17 (0.08–0.34 at the saved checkpoints), so
-   far from the data the GP's prior standard deviation is about 1.5 times, and up to 3 times, the spread it has
-   seen. Maximizing EI exactly then sends standard BO and tiered screening to extreme settings. In the new runs,
+   objective's spread across evaluated designs has a median of 0.16 at the saved checkpoints (0.075–0.34), so
+   far from the data the GP's prior standard deviation is typically about 1.6 times, and up to 3.3 times, the
+   spread it has seen. Maximizing EI exactly then sends standard BO and tiered screening to extreme settings. In the new runs,
    61% of tiered screening's chosen process settings sit on a bound (346 of 529 picks have at least two of the three there), and 36% of standard BO's coordinates do; with the floor removed, 45% and 27%. The network planners, whose objective GP is not a single floored GP, put 33% there. The stored candidate lists (scrambled Sobol points) contained almost no boundary points, which
    hid this. BoTorch's own `Standardize` uses the observed spread with no floor. The main rerun keeps the floor,
    because the issue asks to keep the GPs. The `*_nofloor` runs change only that line, for the single-GP planners,
    to show the effect on its own: without the floor, tiered screening ends at 63.2% instead of 57.6% (+5.6 points; ahead on 7 of 20 seeds, behind on 5; Wilcoxon p = 0.084), back to the stored search's 62.7%, and standard BO at 79.7% instead of 73.2% (+6.5 points; 9 ahead, 6 behind; p = 0.28; stored search 83.8%). The network planners' node GPs carry the same floor. It binds
-   for the three CALPHAD outputs (spread 0.16–0.18) but not for powder quality, density or strength, and those
+   for the three CALPHAD outputs (spread about 0.18–0.20 at step 10 of the saved runs) but not for powder quality, density or strength, and those
    planners weren't rerun without it.
 3. **Independent Monte Carlo draws per candidate in the stored network-EI search.** `policies.eps_for` draws
    fresh base samples for every candidate row, so with 64 samples each, the stored argmax over about 1,000
@@ -260,14 +273,16 @@ effect can be shown separately, it is.
    above much, because the shortlist's problem at `kappa = 1` is the crack criterion, not the penalty weight.
 7. **The stored intervals ignore pairing.** Every arm runs the same 20 seeds with the same starting data, but
    `analyze.speedup` resamples the arms independently. Resampling seeds jointly changes little here (stored
-   pKGFN against tiered: 2.25–5.61× paired, 2.14–5.66× unpaired). Both are reported below.
+   pKGFN against tiered: 2.25–5.61× paired, 2.14–5.66× unpaired). Both are reported in the short answer and in
+   [`RESULTS-k1.md`](RESULTS-k1.md).
 8. **The ratio moves with the target.** Stored pKGFN against tiered is 2.4× at a 55% target, 4.0× at 60%, and
    undefined at 65%, which tiered screening's mean never reaches. With the optimized search, pKGFN against the
    screen without the GP floor is 2.6×, 3.4× and again undefined.
-9. **The score counts only tensile-tested builds, and an optimized pKGFN stops testing.** Near the end of the
-   budget, a $10 CALPHAD run's KG per dollar beats a $200 tensile test's, so the optimized pKGFN spends its last
-   dollars on simulations and leaves its best printed builds untested. At $100k the new pKGFN's best tested design is 83.9% of the optimum, while the model's best printed build, tested or not, is 88.0% (stored search: 83.8% and 85.9%). Per run it buys 24 CALPHAD runs and 9.6 tensile tests, against 2 and 6.9 for the stored search. The rerun keeps the stored
-   score (best tested design), as the issue asks; a final "test the recommended build" step would be the fix.
+9. **The score counts only tensile-tested builds, and pKGFN's favorite build is often untested.** pKGFN values a
+   tensile test by how much it changes the model's recommendation, not by whether it demonstrates a design, so
+   nothing in the method makes it test the build its model likes best. At $100k the model's best printed build, tested or not, scores 88.0% of the optimum with the optimized search, against 83.9% for the best tested design; it beats every tested design by more than 5 points on 8 of 20 seeds (stored search: 85.9% against 83.8%, 4 seeds). The optimized pKGFN doesn't test less: it buys 9.6 tensile tests per run against 6.9, and keeps testing to the end of the budget. It also runs 24 CALPHAD simulations against 2, and its untested builds are simply better. The rerun keeps the stored
+   score (best tested design), as the issue asks. A final step that tests the recommended build would close most
+   of that gap.
 
 ## The MRS numbers
 
@@ -279,7 +294,7 @@ The full audit, with code locations, recomputed numbers and what each rerun woul
   (behind on 10 of 12 seeds, p = 0.003). BOFN + reuse ties on 8 seeds (86.5% against 86.3%) but trails by 8.9
   points (95% CI −23.9 to +4.8) on bofn-paper's 16 seeds; any-alloy pKGFN is ahead on 8 seeds (90.9% against
   86.3%, 6 ahead and 2 behind). No "tie" was ever tested for equivalence, and random wasn't run at `kappa = 0`.
-  This session's `kappa = 0` spot check is still running for pKGFN; random search, never run there before, ends at 37.0% over 20 seeds. **Wrong for pKGFN; overstated for BOFN.** The data say screening is as good or better when its physics is right.
+  This session's `kappa = 0` spot check, with the optimized search: pKGFN 61.4% at $100k on seeds 0–3, against 89.5% for the stored screen and 85.1% for the screen without the GP floor (pKGFN ahead on 1 of 4 seeds against the stored screen); full-pipeline BOFN 89.4% on seeds 0–11, against 85.1% for the stored screen (8 ahead, 4 behind); random search 37.0% over 20 seeds. **Still wrong for pKGFN, even with the optimized search (4 seeds is a spot check, not a result); for full-pipeline BOFN, the optimized search turns a small deficit into a tie.** Screening is hard to beat when its physics is right, and random search is far behind it there.
 - **`bofn-clocked` (2.5× sooner, 2.5–2.9× sooner for 2.2–2.5× the money):** every published number reproduces from
   the 140 stored E1 runs (`mrs-audit/clocked_check.py`): 2.48× sooner for 2.21× the money (`kappa = 0`, T1), 2.53×
   and 2.21× (`kappa = 0`, T2), 2.94× and 2.47× (`kappa = 1`, T1). It has the same weak search, but no stuck pending
@@ -294,7 +309,8 @@ The full audit, with code locations, recomputed numbers and what each rerun woul
   **Holds as a model result; misleading if credited to network BO.** Not rerun: it needs a torch port of its numpy
   GP first (no gradients today), and an estimated 8–40 CPU-hours.
 - **Twin, round 3 (byu-vcl PRs 393 and 394), "network BO reached the harder aluminum target most often":** BOFN
-  reached aluminum T2 in 11 of 12 simulated years and pKGFN in 10, against at most 2 for every other arm
+  reached aluminum T2 in 11 of 12 simulated years, pKGFN in 10 and BOFN per dollar in 7, against at most 2 for every
+  other arm
   (`mrs-audit/twin_check.py` reproduces this). That **holds against the rule-based and random arms. It's in doubt
   against plain BO**: the only GP-BO arm has both flaws of byu-vcl issue 591. In a median seed it carried about 160
   stale pending aluminum designs by day 365 against 28 real results, and it was also denied the atomize-yield fix
@@ -319,7 +335,7 @@ The full audit, with code locations, recomputed numbers and what each rerun woul
 **Finished in this session** (seeds of the optimized search):
 
 - `kappa = 1`: pKGFN (picks the stage) 20; pKGFN, any alloy 1 (0); BOFN + powder reuse 20; BOFN, full pipeline 20; Standard BO 20; Tiered screening 20; Tiered, no powder reuse 20; Random 20; Tiered screening, GP without the 0.25 scale floor 20; Standard BO, GP without the 0.25 scale floor 20; Tiered, no reuse, GP without the 0.25 scale floor 3 (0–2).
-- `kappa = 0`: BOFN + powder reuse 4 (0–3); BOFN, full pipeline 4 (0–3); Standard BO 4 (0–3); Tiered screening 5 (0–4); Tiered, no powder reuse 4 (0–3); Random 20; Tiered screening, GP without the 0.25 scale floor 4 (0–3); Standard BO, GP without the 0.25 scale floor 4 (0–3).
+- `kappa = 0`: pKGFN (picks the stage) 4 (0–3); BOFN + powder reuse 4 (0–3); BOFN, full pipeline 12 (0–11); Standard BO 4 (0–3); Tiered screening 12 (0–11); Tiered, no powder reuse 4 (0–3); Random 20; Tiered screening, GP without the 0.25 scale floor 12 (0–11); Standard BO, GP without the 0.25 scale floor 4 (0–3).
 - `kappa = 0.5`: nothing.
 
 **Not done:**
@@ -330,15 +346,16 @@ The full audit, with code locations, recomputed numbers and what each rerun woul
 - the twin, which the issue said not to rerun.
 
 Every runner skips cells whose result file exists, so the commands below resume where this session stopped.
-Times are for one run alone on one core of this runner (an Intel Xeon with 2 physical cores and 4 threads; one
-run per thread is about 1.7 times slower than alone).
+Wall time per run, with one run per thread on this runner (2 physical cores, 4 threads): pKGFN 55–70 minutes,
+any-alloy pKGFN about 80, BOFN + reuse about 4, full-pipeline BOFN about 2, tiered screening and standard BO
+about 1, random 20 seconds.
 
 ```bash
 cd benchmarks/bofn-prelim/rerun-651
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BOFN_NO_REC=1
 # 1. any-alloy pKGFN at kappa = 1, the seeds not finished here
 python run_opt.py --kappas 1.0 --seeds 0-19 --kinds pkgfn_free --workers 4
-# 2. kappa = 0 and 0.5, all eight methods, 20 seeds each (the issue's request; none run here)
+# 2. kappa = 0 and 0.5, all eight methods, 20 seeds each (the issue's request; only the kappa = 0 spot check ran here)
 python run_opt.py --kappas 0.0 0.5 --seeds 0-19 --kinds tiered random eifn_reuse eifn ei tiered_naive --workers 4
 python run_opt.py --kappas 0.0 0.5 --seeds 0-19 --kinds pkgfn pkgfn_free --workers 4
 # 3. tables and figures
@@ -363,7 +380,8 @@ python run_opt.py --kappas 1.0 --seeds 0-19 --kinds pkgfn_free --workers 4
 python analysis.py 1.0 > RESULTS-k1.md && python plot_opt.py 1.0
 ```
 
-`BOFN_NO_REC=1` skips the recommended-design metric (`rec_printed`), which isn't the scored metric. Runs are
+`BOFN_NO_REC=1` skips the paper-protocol recommender (`rec`), which is slow and isn't the scored metric; the
+model's best printed build (`rec_printed`) is still recorded. Runs are
 deterministic given the seed. Several runners can share one queue: `python run_queue.py --queue queue.txt --log
 logs/queue_cells.log` (claims in `ckpt/claims/`).
 
