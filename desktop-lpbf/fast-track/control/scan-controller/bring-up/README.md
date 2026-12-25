@@ -1,0 +1,163 @@
+# Scan controller rev A: bring-up program (issue 551)
+
+**The answer.** Two small programs run [`CHECKLIST.md`](CHECKLIST.md)'s powered steps on the five rev A boards, with
+no laser connected:
+
+- [`pico/main.py`](pico/main.py) runs on the board's own Pico 2 (A1). It makes the three signals section C needs:
+  XY2-100 frames (SYNC at 100 kHz), the firmware heartbeat WD_HB, and the laser request GATE_REQ (low, 1 kHz pulses
+  or held high). It starts and stops each one on command.
+- [`bringup.py`](bringup.py) runs on a laptop plugged into the Pico's USB. It walks the person through steps 1-11:
+  what to connect, what to press, what a pass looks like. The person judges each step; the program never marks one
+  passed by itself. It records pass or fail, the 24 V current and the step 8 time in `results/board-<N>.csv`.
+
+The host beat (20 Hz into J4-4) and the three permit switches stay separate from the board's Pico, since they test
+paths that must not depend on it. **The host beat needs a second Pico** running [`pico/host_beat.py`](pico/host_beat.py),
+or a signal generator.
+
+Both programs are Python: MicroPython on the Pico, ordinary Python on the laptop. The timing comes from the RP2350's
+PIO state machines, which are hardware, so the signals keep their timing however slow the Python is
+([Timing](#timing-why-micropython-is-enough)). None of this has run on a board yet: the boards haven't arrived. What
+was tested without one, and what still needs one, is [below](#tests-without-the-board).
+
+## Load the programs (once per Pico)
+
+On the laptop: Python 3.9 or later, then `pip install mpremote pyserial`.
+
+**The board's Pico (A1), with the 24 V off:**
+1. Hold the Pico's BOOTSEL button (the white button on the Pico) and plug its USB cable into the laptop. Let go. A
+   drive called `RP2350` appears. (A Pico 2 that has never been programmed shows the drive without the button.)
+2. Download MicroPython for the Pico 2, the `RPI_PICO2` build, v1.24 or later, from
+   <https://micropython.org/download/RPI_PICO2/>, and copy the `.uf2` file onto that drive. The Pico restarts.
+3. From this folder: `mpremote cp pico/main.py :main.py` and then `mpremote reset`.
+4. Check: `mpremote` (or Thonny's shell) shows `bringup 2026-12-25.1 ready: all outputs off; waiting for HELLO`.
+   Leave it with Ctrl-] (mpremote) or close Thonny before running `bringup.py`: only one program can hold the port.
+
+With only the USB connected, the Pico runs and powers the board's 3.3 V logic. The isolated HEAD and LASER sides
+stay off. That is expected and harmless.
+
+**The second Pico (host beat), any Pico or Pico 2:** the same steps with its own MicroPython build, then
+`mpremote cp pico/host_beat.py :main.py`. Wire its GP15 (pin 20) to J4-4 and its GND (pin 18) to J4-5, and power it
+from any USB port. Its BOOTSEL button steps through BEAT, HELD HIGH and HELD LOW (the LED blinks, is on, is off).
+
+## Run it
+
+```
+python bringup.py              # finds the Pico on USB (or: --port COM5, /dev/ttyACM0, /dev/cu.usbmodem...)
+python bringup.py --dry-run    # rehearse every step with no board
+```
+
+It asks for the board number (write 1-5 on each board first) and your initials, shows the setup, and asks you to
+confirm that no laser is connected. Step 1 runs with the Pico held in BOOTSEL and its USB unplugged; the program then
+tells you when to plug it in. At each step you answer `p` (pass), `f` (fail), `r` (run the step again), `s` (skip) or
+`q` (quit). Ctrl-C stops it at any time and turns everything off. Commit `results/board-<N>.csv` when you're done.
+
+## Pins
+
+From the schematic netlist ([`../kicad/out/scan-controller.net`](../kicad/out/scan-controller.net), re-exported from
+the schematic with kicad-cli 9.0.8 on 2026-12-25: identical, 164 nets) and [`../design/spec.md`](../design/spec.md)
+§2-3. "Off" is the level the program holds when the output is stopped, and at power-up.
+
+| GPIO (A1 pad) | Net | Test point | Goes to | What the program does | Off |
+|---|---|---|---|---|---|
+| GP2 (4) | XY_CLK | TP10 CLK | U31 → RS-422 | PIO0 SM0: 2 MHz clock, high 7 cycles and low 8 at 30 MHz | high (PR 556's idle) |
+| GP3 (5) | XY_SYNC | TP11 SYNC | U31; **U10 B** (frame watchdog, rising edge) | PIO0 SM0: high for cells 0-18, low for cell 19: one rising edge every 10 µs | low, no edges |
+| GP4 (6), GP5 (7) | XY_X, XY_Y | TP12, TP13 | U31 | PIO0 SM0: PR 556's frame for the field center (0x8000) on both axes | low |
+| GP6 (9) | XY_Z | none | U32 (Z driver U37 not fitted) | held low | low |
+| GP8 (11) | GATE_REQ | TP16 GREQ | **U13** (GATE_DRV = GATE_REQ AND ARM); R8 100 k to GND | PIO1 SM5: bounded jobs only; **active high**, fixed in hardware | low |
+| GP9 (12) | WD_HB | TP14 HB | **U12 B** (heartbeat watchdog, rising edge); R9 100 k to GND | PIO1 SM4: 1 ms high, 1 ms low, on leases the Python loop tops up | low, no edges |
+| GP10, GP11, GP13 (14, 15, 17) | DAC_SCLK, DAC_MOSI, DAC_CS | none | U23 → DAC8551 | held idle; the DAC is never written, so it stays at its power-on 0 V | low, low, high |
+| GP15 (20) | AUX1_RAW | J7-1 | J7 | held low | low |
+| GP0, GP1, GP7, GP12, GP14, GP20, GP22, GP26-28 | PERMIT_RB, SERVICE, XY_STATUS, LASER_PG, ARM, HOST_RB, IN1-IN4 | TP15 ARM | read-backs | read only, no pull, shown in `STATUS` for information; never driven (GP14 has no series resistor: spec.md §7) | input |
+| GP16-19, GP21 | ETH_* | none | J6 (W5500 header, not fitted) | not touched | input |
+
+The pads of GP2-GP6 are checked for the chip's reset drive, 4 mA and slow slew (spec.md §3a: at 12 mA fast they
+overshoot U31's input), and set to it if anything had changed them.
+
+## The commands (laptop → Pico, one line each)
+
+| Command | What happens |
+|---|---|
+| `HELLO` | opens a session: everything off, the keepalive watch starts, the RP2350's watchdog is armed (2 s) |
+| `K` | keepalive; no reply. `bringup.py` sends one every 0.1 s |
+| `FRAMES ON` / `FRAMES OFF` | XY2-100 frames |
+| `HB ON` / `HB OFF` | WD_HB |
+| `GATE LOW` | ends any gate job at once |
+| `GATE PULSE <s>` | GATE_REQ at 1 kHz, 500 µs high, for 1-120 s |
+| `GATE HIGH <ms>` | GATE_REQ high once, for 1-1000 ms |
+| `TEST STOPFRAMES` / `TEST STOPHB` | step 9: GATE_REQ high for 60 ms, and the frames (or WD_HB) stop 20 ms in, before the 75 ms T_max can end the gate |
+| `STATUS` | the outputs' states and the read-backs (allowed before HELLO) |
+| `STOP` | everything off |
+| `BYE` | everything off, session closed |
+
+## What stops the outputs
+
+| Event | What the Pico does | How fast | Tested |
+|---|---|---|---|
+| Power-up, reset | every output at its off level before anything else; GATE_REQ is the first pin set | first lines of the program | fake pins |
+| Any command before `HELLO` | refuses it, everything stays off | immediately | fake pins, emulator |
+| An unknown or malformed command, a value out of range, a non-printing byte, a line over 48 characters | `ERR ...: all outputs off` | immediately | fake pins (17 bad commands), emulator |
+| Lost USB: no line for 0.5 s (cable out, laptop asleep, `bringup.py` killed) | everything off, session closed; nothing restarts without a new `HELLO` | 0.5 s, plus up to one pass of the loop (about 2 ms, estimate) | fake pins, emulator |
+| A gate job runs out | the PIO leaves GATE_REQ low by itself; the loop then takes the pin back | at the job's end | PIO emulator, fake pins |
+| An exception in the program | everything off, `ERR crash`, then the Pico restarts | immediately | emulator (injected) |
+| The program hangs | WD_HB stops when its leases run out, so the board's heartbeat watchdog drops ARM; the PIO ends any gate job; the RP2350's watchdog resets the chip | ≤ 72 ms (WD_HB), then 3.3-6.1 ms (board); 2 s (reset) | PIO emulator, emulator (injected) |
+| Ctrl-C (Thonny's Stop, mpremote) | everything off, watchdog off, REPL | immediately | emulator |
+
+Every stop takes each pin back from its state machine to a plain GPIO at its off level, so a stopped output can't be
+moved by whatever its state machine was doing. GATE_REQ goes high only on a `GATE` or `TEST` command, and only as a
+counted PIO job: at most 1000 ms high, or 1 kHz pulses for at most 120 s. Nothing else in the program sets it.
+
+## Timing: why MicroPython is enough
+
+The Pico's signals come from three PIO programs. Each state machine runs from an integer divider of the Pico 2's
+150 MHz clock, so its timing doesn't depend on Python at all (calculated from MicroPython's own divider formula and
+simulated cycle by cycle in pioemu, [`tests/test_pio_timing.py`](tests/test_pio_timing.py)):
+
+| Signal | Simulated | Needs (CHECKLIST.md, spec.md) |
+|---|---|---|
+| SYNC | one rising edge every 300 cycles at 30 MHz = **10.000 µs (100.000 kHz)**; high 285 cycles, low 15 | 100 kHz; U10's window is ~30 µs |
+| CLK | high 7, low 8 cycles: **2.000 MHz** | 2 MHz |
+| X, Y | decode to PR 556's center frame on CLK's falling edge, steady from 6 cycles (200 ns) before each edge to 8 after | a valid frame |
+| WD_HB | **1.000 ms high, 1.000 ms low**; 2.067 ms between rising edges once every 8 ms, where one lease ends and the next starts | a rising edge every 2 ms; U12's window is 3.3-6.1 ms |
+| GATE_REQ, pulses | **500 µs high, 500 µs low (1.000 kHz)**, exactly N pulses, then low | 1 kHz |
+| GATE_REQ, held | **exactly the commanded time** (60 000 and 500 000 cycles checked), then low | step 8: 500 ms; step 9: 60 ms |
+
+Python only starts and stops the state machines and keeps WD_HB's FIFO full. The steps need that to happen within
+milliseconds, not microseconds: step 9's stop lands 20-22 ms after the command, and the scope measures from the last
+SYNC or HB edge, not from the command. The WD_HB FIFO holds 64 ms of heartbeat, so a pause in Python (a garbage
+collection, a slow USB write) shorter than that changes nothing on the board.
+
+## PR 556's frame code: what is reused
+
+PR 556's `xy2_100.pio` doesn't fit as it is, for two reasons:
+- **It needs a DMA feed of five words a frame** (500 000 words a second) from core 1, which MicroPython can't supply
+  from Python.
+- **It carries GATE_REQ in the frame and drops it when the stream stops.** Step 9 needs the opposite: GATE_REQ held
+  high while the frames stop, so that only the frame watchdog (U10) can end the gate. With PR 556's program, a
+  watchdog bypass (a U11 pins 4-5 or U10 pins 6-7 bridge, `../sim/spice/FAULTS.md`) would pass step 9.
+
+**What is reused:** its frame format (`xy2_frame`: 0, 0, 1, D15-D0, even parity over the first 19 bits; SYNC high for
+19 cells and low for the last), its cell timing (15 cycles a 0.5 µs cell at 30 MHz, CLK high for 7 from the data
+change, the head sampling on the falling edge), its offset-binary center (0x8000), its idle levels (CLK high, SYNC and
+data low) and its pins. The bring-up program holds one frame in the state machine's X and Y registers and repeats it,
+so it needs no feed, and GATE_REQ has its own state machine.
+
+## Tests without the board
+
+From this folder: `pip install pytest rp2040-pio-emulator pyserial`, then `python -m pytest -q tests/`.
+
+| Test | What it shows | Result |
+|---|---|---|
+| [`tests/test_pio_timing.py`](tests/test_pio_timing.py) | the three PIO programs, assembled by MicroPython's own assembler (v1.24.1, [`sim/mp_rp2_asm.py`](sim/mp_rp2_asm.py)), run cycle by cycle in pioemu 0.88.0 | 6 pass: the numbers in the table above (simulated) |
+| [`tests/test_pico_logic.py`](tests/test_pico_logic.py) | `main.py`'s own command handler and outputs on fake pins ([`sim/fakepico.py`](sim/fakepico.py)): every stop condition above, the bounds, the words each state machine gets | 32 pass |
+| [`tests/test_dry_run.py`](tests/test_dry_run.py) | `bringup.py --dry-run` driven through all of steps 1-11 by scripted answers; a fail, a quit and a walk-away; section C's step numbers match the program's | 5 pass |
+| `tests/emu/` | `main.py` on a real MicroPython build in an emulator | see below |
+
+## What still needs the real board
+
+- **The step results themselves.** Everything above checks the programs, not a board.
+- **USB enumeration and the port search** on the lab's laptops (Windows, macOS, Linux).
+- **The RP2350's own behavior**: MicroPython's `RPI_PICO2` build, the 150 MHz clock (the program reports it in
+  `HELLO`), the watchdog reset, and what the pads do across a reset.
+- **Real edges on the scope:** CLK, SYNC, WD_HB and GATE_REQ at TP10, TP11, TP14 and TP16, through the board's
+  RC loads.
+- **The second Pico's host beat into J4-4**: about 4 mA at 3.3 V into the 470 Ω input (estimate).
