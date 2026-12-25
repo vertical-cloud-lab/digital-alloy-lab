@@ -213,6 +213,55 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     - **`connect()` finds no beat before the program has sent a keep-alive** (F17, point 19).
     - **It is not the bring-up kit's `host_beat.py`,** which runs by itself by design. Keep the two apart by
       name and by label (A9).
+22. **The heartbeat as PR 556 wrote it (`a12107f5`, 12:16 UTC), tried from the machine's side** (added 12:50 UTC).
+    `xy2-100/host-beat/main.py` is a MicroPython program for a spare Pico: 50 Hz on GP15 from the Pico's own
+    timer, only while a lease lasts (at most 1 s; the pin is low otherwise, and from power-up). `ftctl/hw/beat.py`
+    renews the lease with `F400` every 0.1 s, only while `Supervisor.poll()` has checked in within 2 s. It opens
+    the Pico by USB serial number and refuses a device that does not answer as `ft-beat`. That is point 21, apart
+    from two things: the scan board's own port is still opened by name, and nothing checks that IN4 is silent
+    before the first feed (F10, F17).
+
+    | Case, in [`checks/host_beat_chain.py`](checks/host_beat_chain.py) | Result (simulated, PR 556 at `2fd579e2`; the rig steps 0.1 s) |
+    |---|---|
+    | Two program runs in a row, three layers each | both complete; one RESET prompt each; the beat is still running 1 s after the last poll and has stopped by 4 s |
+    | A call in the layer loop that takes 0.5, 1.0, 1.5 or 2.0 s (the camera's `capture()`, twice a layer) | no effect |
+    | The same at 2.3 s | the Pico's lease runs out once; the latch holds |
+    | The same at 2.6, 3.0 or 5.0 s, RESET pressed whenever asked | the latch clears at every call: 3 warnings, 4 RESET prompts for 3 layers, build complete |
+    | The same at 3.0 s with nobody there after the first press | 0 layers: "layer 0: the scan board's PERMIT did not set (its inputs are true: RESET was not pressed); operator prompt 'scan_reset' not answered in 600 s" |
+    | The loop hangs 0.3 s into a 5 s list | the list is cut 2.65 s later with the board's window at 162 ms, 2.85 s at 333 ms; the fault names the host beat |
+    | The beat Pico is unplugged 0.3 s into a list | the list is cut 0.6 s later, same fault; a new run with it still unplugged ends at `connect()` as `INTERNAL_ERROR` "unexpected: OSError('device not there')" |
+    | Another device on the beat's port | ends at `connect()` as `INTERNAL_ERROR` "unexpected: BeatError(...)"; the run goes straight to its safe stop, with no purge |
+
+    What follows from it:
+    - **No call from the layer loop may take more than about 2 s** (F21). Above about 2.4 s the latch clears and
+      a person has to press RESET. The supervisor's own waits poll at 0.5 s or faster while armed. A layer's
+      load is the one call with no poll in it, and the simulation gives it no time. It sends 84 records to a
+      1 kB packet, each acknowledged: up to 1,931 records in 23 packets for a coupon layer, and up to 9,462
+      records, 114 kB in 113 packets, for a T3 layer, which is 58 % of the controller's list limit
+      ([`checks/layer_upload_size.py`](checks/layer_upload_size.py); the host's own build and check took under
+      25 ms a layer on the runner). At 3 to 5 ms a packet over USB, my estimate, that is 0.3 to 0.6 s for the
+      largest T3 layer. Not timed: the first dry run on the Pi with the T3 program has to show the longest gap.
+      The camera (two captures a layer, no real driver yet), a slow write to the SD card and a closed-loop
+      planner are the other calls to watch. The 2 s is the figure my row F3 suggested.
+    - **`worst_checkin_gap_s` is 2.0 s in every complete run**, because cooldown and the vent poll every 2.0 s
+      (`supervisor.py` lines 890 and 902). It cannot be used to size the 2 s as `host-beat/README.md` suggests
+      until those waits poll faster or the figure is kept for the armed part alone (F22).
+    - **On the Pico, what the tests cannot run:** the timer, USB and the watchdog. By reading: the edges are made
+      in the timer's callback, which checks the lease itself, so a stuck main loop cannot keep the wave going past
+      1 s; any freeze leaves a level, and a level is no beat; the watchdog resets a stuck loop in 2 s and the
+      program starts silent. `host-beat/README.md` lists the scope checks for the first real Pico.
+    - **The wire:** the Pico's ground goes to J4 pin 5. That ground is already joined to the Pi's through the
+      scan board (J4 pin 5 and J1's 0 V share X4:32, and the board's logic ground reaches the Pi over USB), so
+      this adds a second path and not a new tie. PR 506's wire 851 has no return drawn (W1).
+23. **The gate-on limits as PR 556 fixed them (`2fd579e2`, 12:40 UTC)** (added 12:50 UTC). The limits block has a
+    new field, `board_gate_max`: the installed board's own time limit, 75.3 ms until someone measures it. Each bed
+    gets what its programs need and never more than 0.9 of that, and a bed that is not under it takes no list
+    (`GATE_BOARD`). Re-run: the round beds and the T3 bed are all at 67.8 ms with the default block; single marks
+    of 300 to 390 ms on the T3 bed, which were accepted, are refused when checked; all 366 T3 layers are refused
+    before the purge until the block is written for a board measured with JP2 fitted
+    (`checks/after-2fd579e2/gate_on_runs.json`, `refused_layers.json`, `commissioning_lists.json`). The block lives
+    in the Pico's flash and the Pico cannot read JP2, so the number has to be kept true by a list: after a board
+    swap or a JP2 change, time bring-up step 8 again and write the block again (B-4).
 
 ## 5. What I did not check
 

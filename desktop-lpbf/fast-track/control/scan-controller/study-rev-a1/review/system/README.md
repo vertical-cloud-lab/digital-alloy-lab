@@ -30,16 +30,20 @@ spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
 
-## Six findings fixed on PR 556 today, re-run from the review's side (added 12:24 UTC)
+## Findings fixed on PR 556 today, re-run from the review's side
 
-At 11:22 UTC Sterling asked a run on PR 556 to fix nine of these findings in the firmware and the supervisor. By
-12:09 it had reproduced all nine with this folder's `checks/` scripts and pushed fixes for six (its
+Written at 12:24 UTC for the first six, extended at 12:50 UTC for S1 and B1.
+
+At 11:22 UTC Sterling asked a run on PR 556 to fix nine of these findings in the firmware and the supervisor. It
+reproduced all nine with this folder's `checks/` scripts first. By 12:09 it had pushed fixes for six, and by 12:41
+for two more: the host beat (S1) and the gate-on limits (B1). S13 is still on its list (its
 [progress comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556#issuecomment-8064596605)). I
-then ran all ten scripts again on its new head, `58ea02d1`, without changing them, and wrote two more for what
-the fixes add (`reset_prompt.py`, `bench_head_test.py`). The first results stay in `checks/*.json` (PR 556 at
-`efac29e0`); the new ones are in `checks/after-58ea02d1/`. Simulated, as before: no hardware.
+ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`) and at 12:41 (`2fd579e2`), and wrote three more
+for what the fixes add (`reset_prompt.py`, `bench_head_test.py`, `host_beat_chain.py`). The first results stay in
+`checks/*.json` (PR 556 at `efac29e0`); the later ones are in `checks/after-58ea02d1/` and
+`checks/after-2fd579e2/`. Simulated, as before: no hardware.
 
-| Finding | Their commit | My script | At `efac29e0` | At `58ea02d1` |
+| Finding | Their commit | My script | At `efac29e0` | After the fix |
 |---|---|---|---|---|
 | S2, a dead head reads healthy | `c201c71d` | `c_core.py` | no head: ARM and the list accepted, 83,971 gate-on frames; head dies mid-layer: gate on for up to 150 ms more | no head: `NAK HEAD`; head dies mid-layer: `HEAD_STATUS` at once, 0 gate-on frames after |
 | S3, laser mode not confirmed | `25e8fee7` | `laser_mode.py` | emission switched on with the mode bits clear; 2 layers complete | `LASER_FAULT` before emission is enabled, in both cases |
@@ -47,12 +51,17 @@ the fixes add (`reset_prompt.py`, `bench_head_test.py`). The first results stay 
 | S5, a fault left by the last run | `4c8bb18a` | `second_build.py`, `c_core.py` | second build: 0 layers, `INTERNAL_ERROR` | second build: 2 layers, no fault left |
 | S11, a cut layer logged complete | `8ea3d223` | `c_core.py` | 7 of 8 layers logged complete; 7 of 8 builds reported complete | 0 of 8 and 0 of 8; the fault names the cause |
 | S12, refused after the purge | `58ea02d1` | `refused_layers.py` | stops after 0.29 h and 0.23 h of purge and heat (simulated time) | stops before the purge: "Nothing was purged, heated or marked" |
+| S1, no source for the host beat (the program's half) | `a12107f5` | `host_beat_chain.py` (new), on PR 556's own test rig | by reading: the driver's "heartbeat" is USB packets, and nothing toggles a pin | a spare Pico beats at 50 Hz on a 400 ms lease, which the driver renews only while the supervisor's loop has checked in within 2 s. Two program runs in a row complete, with one RESET press each. Loop hung 0.3 s into a list: the list is cut 2.65 to 2.85 s later. Beat Pico unplugged: cut 0.6 s later |
+| B1, a bed's gate-on limit above the board's own timer | `2fd579e2` | `gate_on_runs.py`, `refused_layers.py`, `commissioning_lists.py` | the round beds allow 100 ms and the T3 bed 400 ms, against a board timer of 75 to 134 ms (JP2 open) or 324 to 574 ms (JP2 fitted); single marks of 300 to 390 ms are accepted | every bed is held to 67.8 ms until this board's own time is measured and written into the limits block; a 300 ms mark and the T3 program's layer 0 are refused when checked, before the purge |
 
-Unchanged, because they are not fixed yet or not on that run's list: `gate_on_runs.py` (B1), `hold_resume.py`
-(S13), `no_pct_sensor.py` (S8), `no_startup_run.py`, `host_stops.py` and `commissioning_lists.py`. S12's fix means
-the committed scan programs now stop at the start: 298 of 500 and 242 of 366 layers are still refused (F13).
+Unchanged at `2fd579e2`: `hold_resume.py` (S13, still on that run's list), `no_pct_sensor.py` (S8),
+`no_startup_run.py` and `host_stops.py`; and `c_core.py`, `second_build.py`, `laser_mode.py`, `reset_prompt.py` and
+`bench_head_test.py` give what they gave at `58ea02d1`, so the last two fixes broke none of the first six. S12's
+fix means the committed scan programs now stop at the start: 298 of 500 coupon layers are refused (F13). With B1's
+fix all 366 T3 layers are (242 before), 215 of them by `GATE_LONG`, until the block is written for a board
+measured with JP2 fitted.
 
-**Read from the machine's side: six notes, for that run and for PR 505.** Only the sixth is a fault in the
+**Read from the machine's side: eight notes, for that run, PR 505 and PR 506.** Only the sixth is a fault in the
 fixes, and it is a small one.
 
 1. **The press now comes before `EMON`, and PR 505's draft has it after.** `arm()` asks for the board's RESET with
@@ -68,10 +77,8 @@ fixes, and it is a small one.
    station's PERMIT RESET (W2). Suggested wording: "Press PERMIT RESET at the station (on the bench: SW2 on the
    board)", with the cause in the prompt when it comes between layers, since PR 505's rule is to press "only when
    you know why the permit is off" (F18).
-3. **The heartbeat program is next on that run's list.** What the board and the machine need from it is in
-   [item 5](5-software.md), section 4, point 21: the adapter makes the 20 Hz itself and only while keep-alives
-   arrive, the keep-alives are tied to the supervisor's loop, both Picos are opened by USB serial number, and
-   `connect()` refuses if the board already sees a beat (F17).
+3. **The heartbeat program was next on that run's list when this was written; it is in now.** Note 7 has what
+   I found when I tried it.
 4. **S2's fix and the head's first test.** The controller now refuses to arm unless the status word has its fixed
    bits where SCANLAB's manuals put them. The head was built in 2003, and how it frames its status is
    unconfirmed ([item 1](1-interfaces.md)). `checks/bench_head_test.py` shows what still works if it differs:
@@ -89,6 +96,58 @@ fixes, and it is a small one.
    prompt and the build carries on (case 4). `after_list()` counts the controller's present fault against the
    layer; the layer's own report already has a fault field. It fails toward stopping, and the window is one poll
    of the supervisor per layer, so it is rare (F20).
+7. **The beat chain does what S1 needed (added 12:50 UTC).** P2 is now made by a chain that stops when the
+   supervisor's loop does, and the Pico's pin is low from power-up until the program feeds it. Against what
+   [item 5](5-software.md), section 4, point 21 asked for, two things are not in: the board's own port is still
+   opened by name (`/dev/ttyACM0`) with two Picos on the host (F10), and nothing checks that IN4 is silent before
+   the first feed (F17, which is now three lines: read the status between `beat.open()` and `beat.start()`).
+   [`checks/host_beat_chain.py`](checks/host_beat_chain.py) tries six cases that its tests do not have. What it
+   shows, none of it a fault in the chain:
+   - **A step that keeps the supervisor's loop for more than about 2.4 s clears the latch (should-fix, F21).**
+     While the laser can fire, every wait in the supervisor polls at 0.5 s or faster. The one call with no poll
+     in it is a layer's load, which the simulation gives no time at all. A coupon layer is up to 1,931 records in
+     23 acknowledged packets, and a T3 layer up to 9,462 records, 114 kB in 113 packets
+     ([`checks/layer_upload_size.py`](checks/layer_upload_size.py)). At 3 to 5 ms a packet over USB (my estimate,
+     not timed) that is about 0.1 s and 0.3 to 0.6 s, so a plain build should stay clear; the first dry run on the
+     Pi has to show it. The layer loop also calls the camera twice a layer, and only a simulated camera exists. With a capture that takes
+     2.0 s, nothing happens. At 2.3 s the Pico's lease runs out once and the latch holds. At 2.6 s or more the
+     latch clears at every capture, and each layer asks for RESET again: 4 presses for 3 layers. With nobody
+     there, the build stops at layer 0 after 600 s with "RESET was not pressed". The warning does name the host
+     beat. The 2 s came from this review's own row F3, so this is on me as much as on the fix. Smallest fix: one
+     line where the camera's `capture()` is declared and in `host-beat/README.md`'s table, "a call from the layer
+     loop returns within 1 s or runs off the loop".
+   - **The number meant for sizing reads 2.0 s on every complete run (later, F22).** Cooldown and the vent poll
+     every 2.0 s (`supervisor.py` lines 890 and 902), after the controller is disarmed. So `worst_checkin_gap_s`
+     says 2.0 s whatever the build did, and `host-beat/README.md` tells the reader to use it before shortening the
+     2 s. On a real clock those two waits will also let the lease run out now and then. That is harmless there
+     (the laser is off and the controller disarmed), but it will show as `expired` counts on the Pico and a
+     blinking D61. Smallest fix: poll those two waits at 0.5 s, or keep the worst gap while armed apart.
+   - **A missing or wrong beat Pico at the start is reported as `INTERNAL_ERROR`**, "unexpected: BeatError(...)"
+     or "unexpected: OSError(...)". It stops before the purge and the text says what is wrong; only the code is
+     the general one (later, with F22).
+   - **For PR 506 (W1): wire 851 has no return.** The plan draws it as one wire from the adapter to X4:30. The
+     Pico's ground has to reach `0V_F` too, or the LED's 4 mA comes back through the scan board's own USB cable.
+     `host-beat/README.md` says the ground "ties the Pi's USB ground to the cabinet's 24 V return ... which the
+     plan has to accept or isolate". That tie is already there: J4 pin 5 and J1's 0 V share terminal X4:32 in one
+     twin ferrule (`wiring/out/core-maps.csv` rows 128 and 132), and the scan board's logic ground goes to the Pi
+     over its USB cable. So the beat Pico adds a second path between the same two grounds, not a new tie. Run its
+     two wires as a pair, and put both Picos on the same hub. X4:32 already holds a twin ferrule, so the return
+     needs a terminal of its own.
+8. **B1's fix puts the board's measured time in the Pico's flash, and nothing reads JP2 (added 12:50 UTC).** The
+   limits block now carries `board_gate_max`, and a bed whose limit is not under it takes no list. That closes B1
+   as long as the number matches the board. Two cases where it would not, both for the lists people follow
+   (B-4, and the T3 changeover in PR 505's drafts):
+   - The Pico is moved to a spare board. Its block still has the first board's time. With JP2 in the same state
+     on both boards, no list the block allows is cut on a board inside the simulated range: the round beds'
+     67.8 ms is under the shortest time with JP2 open (75.3 ms), and the T3 bed's 300 ms is under the shortest
+     with JP2 fitted (324 ms), though by 8 % and not the 10 % the block's own rule asks for. The risk is a spare
+     that still has JP2 open in a machine set up for T3 bars, which is the next case. PR 556's `PROTOCOL.md`
+     section 6 already says to measure again "whenever JP2 changes or the Pico moves to another board"; the
+     spare-board list has to say it too.
+   - JP2 is taken off after the block was written with it fitted. The controller then accepts a 293 ms contour
+     and the board cuts it at 75 to 134 ms: B1 as it was, reachable only by that slip. A label on the lid with
+     the measured time, the date and JP2's state costs nothing.
+   The T3 bed also waits for that measurement before it can run at all, which is the right way round.
 
 ## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 
