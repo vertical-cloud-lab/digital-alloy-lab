@@ -53,6 +53,17 @@ it is ordered: `scripts/check_board.sh` runs them on any board, and section 11 h
 Its first step exists since 11:05 UTC: the placement review's round 2b with the capacitors moved to L1 and routed.
 That board passes this review's board checks as round 2b does (the table in section 11). It has no order files yet.
 
+The boards that exist, side by side (11:20 UTC):
+
+| Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
+|---|---|---|---|---|
+| Round 2 ([`../../round2/`](../../round2/)) | Its zip, with rev A's BOM and placement file | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | U50's BOM line. JLCDFM is done (the README's run) |
+| Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | U50's BOM line; JLCDFM on its zip |
+| The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | None yet | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | Gerbers and a placement file exported and checked (four placement rows change); JLCDFM; U50's BOM line |
+| Round 4 as the round log plans it | None: not laid out | Finding 7 (silkscreen) and the other reviews' board changes as well | Not known yet | The layout, then all of the above |
+
+Findings 8, 9 and 10 are about the order gate, stock and JLC's LED numbering, not about a board.
+
 Round 3 on top of round 2 (item 7) is done: it routes with 0 DRC errors and matches round 3's netlist with no
 short and no open (section 7). It is not a board to order: the gate review has since advised dropping round 3's
 circuit as drawn.
