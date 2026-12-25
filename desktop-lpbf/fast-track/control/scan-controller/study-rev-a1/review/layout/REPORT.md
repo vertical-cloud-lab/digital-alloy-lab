@@ -389,8 +389,10 @@ changes. What this review can say about those, all verified as stated:
   fixed, since it is built on round 2b). What it does not have yet is order files. Its Gerbers and its placement file have to be
   exported: C4, C5, C10 and D3 get new placement rows, and C5 and D3 are turned, so `scripts/cpl_vs_paste.py` has to
   be run on the new file and D3's polarity looked at in JLC's preview. Then the zip checks of
-  `fixes/check_round2b.sh`, and JLCDFM. Not done here: the placement review's ripple figure (7 mV at L1) run
-  through this review's own model, and the rest of round 4's list.
+  `fixes/check_round2b.sh`, and JLCDFM. The placement review's model gives 7 mV of ripple at L1 on this board against
+  49 mV on round 2. I did not rerun this review's model on the routed candidate, but it had already given 3.7 mV for
+  C4 and C5 at L1's pad against 32 mV as routed ([`buck/buck_rail.json`](buck/buck_rail.json)): two models, the same
+  factor of seven to nine. Not done here: the rest of round 4's list.
 - **Checking the result.** `scripts/check_board.sh <board> <work dir> <schematic dir> <netlist>` runs KiCad's DRC with
   parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, JLC's limits
   (measured, and as KiCad rules), the mounting-hole and corner checks and the pour refill, on any board.
