@@ -1,0 +1,22 @@
+[
+ {
+  "build": "first",
+  "controller_fault_before": "none",
+  "result": "complete",
+  "fault": null,
+  "message": null,
+  "layers_done": 2,
+  "controller_fault_after": "PERMIT",
+  "controller_armed_after": false
+ },
+ {
+  "build": "second, controller not restarted",
+  "controller_fault_before": "PERMIT",
+  "result": "fault",
+  "fault": "INTERNAL_ERROR",
+  "message": "unexpected: Xy2Error('controller fault PERMIT: reset_fault() first')",
+  "layers_done": 0,
+  "controller_fault_after": "PERMIT",
+  "controller_armed_after": false
+ }
+]

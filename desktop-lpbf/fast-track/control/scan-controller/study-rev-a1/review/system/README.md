@@ -14,12 +14,13 @@ Ratings are `ROUNDS.md`'s: **must-fix** if the board could fail, hurt someone, d
 refused by the assembler; **should-fix** if it would cost a day or more on the bench or a respin; **later** for the
 rest. Here "the board could fail" includes "the machine cannot work with the board in it".
 
-This file is being written as the review runs. Status: the three leads from the first run are settled (below);
-the seven items are in progress.
+This file is being written as the review runs. Status: the three leads from the first run are settled (S1-S3),
+the machine model is in `model/`, and two more findings came out of it (S4, S5); the seven items are in progress.
 
 ## Findings so far
 
-None of these three needs a change to the board. Each has to be closed before the laser is fired through it.
+S1 to S3 and S5 need no change to the board. S4 can be closed without one, but an isolated RESET input is the
+cleaner fix if the board is reordered. Each has to be closed before the laser is fired through the board.
 
 ### S1. The host heartbeat that the gate needs has no source (must-fix; wiring, parts and host software)
 
@@ -80,3 +81,54 @@ None of these three needs a change to the board. Each has to be closed before th
   control enabled" before `EMON`; after `EMON` with the gate low, require the laser's power reading to be off
   before the first list; repeat the mode check in the periodic status read. Add one arrival step: emission on,
   gate low, analog at full scale, no light. Goes to the supervisor and the laser's arrival checks.
+
+### S4. Nothing in the machine presses the board's RESET (must-fix; wiring and supervisor, with one board option)
+
+- **Where:** the permit latch U56, its button SW2 and header J9 (`design/spec.md` section 3a); `connect()`,
+  `startup()` and `arm()` in `ftctl/supervisor.py`; PR 506's wiring plan.
+- **What the installed review already found:** with the lid on, nobody can reach SW2, and the box has no button.
+  I build on that here.
+- **What goes wrong:** the latch sets only on a RESET press while every permit holds, and clears when any permit
+  drops. `connect()` shuts TRACE_SAMPLE at every program start, and `startup()` opens it again only once the box is
+  under 1.5 % O2. So permit P1 is false at the start of every run, and the latch needs a press in every build,
+  after the purge and before the first layer, not only "after power-up or a trip". The supervisor has no step for
+  it: `arm()` asks for SAFETY RESET and LASER START and nothing else. The wiring plan has one RESET button, the
+  safety relay's (wires 311 and 312); nothing goes to J9. As planned, the first layer's ARM is refused (`NAK
+  PERMIT`) after the purge, the heat-up and the homing, and the run ends with `INTERNAL_ERROR`.
+- **How I checked:** verified by reading `supervisor.py` lines 453-461, 471-478 and 541-566, and
+  `wiring/make_wiring.py` lines 353-354 (PR 506; a search for J9 or a second RESET finds nothing). Model:
+  `model/out/startup.md` reaches marking in no order without a press, and "board RESET before the first scan
+  starts" and "purge done before board RESET" are the two order rules it adds.
+- **How sure:** high.
+- **Smallest fix (no board change):** a second contact block on the panel's RESET button, or a button of its own,
+  closing J9 through a small relay beside the board, so that no logic node leaves the box; and a step in `arm()`
+  that asks for the press and waits for the controller's PERMIT flag. Goes to PR 506 and PR 556.
+- **Board option for round 4 (should-fix):** make RESET a fifth isolated 24 V input like IN1 to IN3. Then the
+  panel's button drives it over ordinary cabinet wiring, and J9's bare logic node, which the gate review also
+  flagged for having no series resistor, never leaves the board.
+
+### S5. A fault left by the last run ends the next run at its first layer (should-fix; host driver and supervisor)
+
+- **Where:** `open()` and `start()` in `ftctl/hw/xy2.py` (lines 1029-1092), `finish()` in `ftctl/supervisor.py`
+  (lines 863-899), `RESET_FAULT` in `xy2_core.c` (lines 987-990). All PR 556.
+- **What goes wrong:** the firmware stays armed between layers and after the last one (`end_list()` leaves
+  `armed` set, and the supervisor never sends DISARM). `finish()` then shuts TRACE_SAMPLE to vent the box, P1 drops,
+  the latch clears, and the firmware's 1 ms poll latches a PERMIT fault. The same happens after an O2 trip, a
+  host-beat drop-out or a dwell-limit trip, and an E-stop latches INTERLOCK. The driver clears faults in one
+  place only, `open()`, at the start of the next run, when the valve is shut and the safety relay may not be reset
+  yet. The firmware refuses to clear PERMIT while the permit is low and INTERLOCK while SAFETY_OK is low, and the
+  driver passes over that refusal ("its cause remains: ARM will say so"). Nothing sends RESET_FAULT again. After the
+  purge, the heat-up and the prompts, `start()` raises "controller fault PERMIT: reset_fault() first". So **every
+  build after a completed one fails at its first layer**, until the Pico loses both USB and 24 V. After an
+  E-stop the first new run is lost the same way, unless SAFETY RESET is pressed before the program is started.
+- **How I checked, two ways:** verified by reading the four functions. Then reproduced with PR 556's own
+  supervisor, driver and Python copy of the firmware on its simulated machine (`checks/second_build.py`, result in
+  `checks/second_build.json`): with the fake controller's permit tied to the sample valve, the first build
+  completes and leaves `PERMIT` latched; the second ends with `INTERNAL_ERROR: controller fault PERMIT:
+  reset_fault() first` at layer 0. The model shows the same (`model/out/recovery.md`). PR 556's tests never run a
+  whole build on the XY2 controller with the permit tied to anything, which is why they pass.
+- **How sure:** high for the software. It needs the board's latch to behave as its spec says, which is simulated,
+  not measured.
+- **Smallest fix:** DISARM before `finish()` vents and in `safe_stop()`; send RESET_FAULT in `arm()` after the
+  operator's presses, and report a refusal there by name, before `EMON`. Add a test that runs two builds in a row
+  with the permit tied to TRACE_SAMPLE. Goes to PR 556.
