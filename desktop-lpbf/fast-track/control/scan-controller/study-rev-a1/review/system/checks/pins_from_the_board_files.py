@@ -17,6 +17,10 @@ three board files instead (the ordered board's, round 2's and round 4's), which 
 7. Which parts sit on each status input's net, on the RESET node and on the two laser outputs. Item 4 rests on one
    of these: IN3, the safety relay's signal, reaches the Pico and nothing else, while IN1 and IN2 also reach the
    permit's gate (U50) and IN4 the host-beat timer (U51).
+8. The chip pins that four of the review's statements rest on: the STATUS pair's bias (S2), the two watchdogs'
+   inputs and the two AND gates (item 3), the latch's clock and clear (S4) and the host-beat timer's input (S1).
+   The pin functions are the parts' usual pinouts as I know them (74LVC1G123, 74LVC1G08, 74LVC1G02, 74LVC1G175,
+   74LVC3G14, SP3485); I did not open the data sheets for this check.
 
 It reads files and writes nothing into them. A net's name is the schematic's; apart from check 7, this does not follow a
 net to the parts on it.
@@ -64,6 +68,38 @@ ON_NET = {"IN1": dict(has=["A1", "U41", "U50"]), "IN2": dict(has=["A1", "U42", "
           "IN3": dict(only=["A1", "R53", "U43"]), "IN4": dict(has=["A1", "U44", "U51"]),
           "BTN_RC": dict(has=["SW2", "J9", "U53"])}
 SHOW = ("FIN1", "FIN2", "FIN3", "FIN4", "0V_F", "IN1", "IN2", "IN3", "IN4", "BTN_RC", "GATE_REQ", "ARM", "GATE_OUT", "AOUT")
+
+
+# check 8: (what the review says, part, pin, the pin's function, the net it should be on)
+RESTS_ON = [
+    ("S2: the STATUS pair idles at 1", "R21", "1", "bias resistor", "+3V3_H"),
+    ("S2: the STATUS pair idles at 1", "R21", "2", "bias resistor", "ST_P"),
+    ("S2: the STATUS pair idles at 1", "R22", "1", "bias resistor", "ST_N"),
+    ("S2: the STATUS pair idles at 1", "R22", "2", "bias resistor", "GND_H"),
+    ("S2: the STATUS pair idles at 1", "U38", "6", "A, the + input", "ST_P"),
+    ("S2: the STATUS pair idles at 1", "U38", "7", "B, the - input", "ST_N"),
+    ("S2: the receiver is always on and its driver always off", "U38", "2", "/RE", "GND_H"),
+    ("S2: the receiver is always on and its driver always off", "U38", "3", "DE", "GND_H"),
+    ("item 3: the frame watchdog watches SYNC", "U10", "2", "B, rising edge", "XY_SYNC"),
+    ("item 3: the frame watchdog watches SYNC", "U10", "5", "Q", "SYNC_OK"),
+    ("item 3: the firmware watchdog watches WD_HB", "U12", "2", "B, rising edge", "WD_HB"),
+    ("item 3: the firmware watchdog watches WD_HB", "U12", "5", "Q", "HB_OK"),
+    ("item 3: ARM is both watchdogs", "U11", "1", "A", "SYNC_OK"),
+    ("item 3: ARM is both watchdogs", "U11", "2", "B", "HB_OK"),
+    ("item 3: ARM is both watchdogs", "U11", "4", "Y", "ARM"),
+    ("item 3: the gate needs the request and ARM", "U13", "1", "A", "GATE_REQ"),
+    ("item 3: the gate needs the request and ARM", "U13", "2", "B", "ARM"),
+    ("item 3: the gate needs the request and ARM", "U13", "4", "Y", "GATE_DRV"),
+    ("S4: the latch is clocked by the RESET press", "U53", "3", "Schmitt input", "BTN_RC"),
+    ("S4: the latch is clocked by the RESET press", "U53", "5", "its output", "BTN"),
+    ("S4: the latch is clocked by the RESET press", "U56", "1", "CLK", "BTN"),
+    ("S4: the latch takes in the permits and is cleared when they drop", "U56", "3", "D", "PERMITS_OK"),
+    ("S4: the latch takes in the permits and is cleared when they drop", "U56", "6", "/CLR", "PERMITS_OK"),
+    ("S4: the latch takes in the permits and is cleared when they drop", "U56", "4", "Q", "PERMIT"),
+    ("S1: the host-beat timer is triggered by IN4", "U51", "1", "/A, falling edge", "IN4"),
+    ("S1: the host-beat timer is triggered by IN4", "U51", "5", "Q", "P2_OK"),
+    ("S1 and S4: the permit is IN1 and IN2", "U50", "4", "Y of the NOR", "P1_OK"),
+]
 
 
 def net_members(fps):
@@ -170,6 +206,15 @@ def main():
     res["nets"] = {k: len(v[0]) for k, v in members.items()}
     res["nets_whose_pads_differ"] = {"ordered to round 2": changed("ordered", "round 2"), "round 2 to round 4": changed("round 2", "round 4")}
 
+    # check 8: the chip pins the statements rest on
+    rows = []
+    for what, ref, pin, function, want in RESTS_ON:
+        got = {k: net_of(b[ref], pin) for k, b in boards.items()}
+        rows.append(dict(statement=what, part=f"{ref} ({boards['round 4'][ref]['value']})", pin=pin, pin_function=function,
+                         expected_net=want, found=got, ok=all(v == want for v in got.values())))
+    res["chip_pins_the_statements_rest_on"] = rows
+    res["chip_pins_all_as_described"] = all(r["ok"] for r in rows)
+
     text = json.dumps(res, indent=1, ensure_ascii=False)
     if out:
         out.write_text(text + "\n")
@@ -187,6 +232,8 @@ def main():
         print(ref, {k: (v["pads"], v["all_match"], v["differences"]) for k, v in per.items()})
     for n, v in res["parts_on_each_net_round_4"].items():
         print(f"  {n}: {', '.join(v)}")
+    bad = [r for r in res["chip_pins_the_statements_rest_on"] if not r["ok"]]
+    print(f"chip pins the statements rest on: {len(res['chip_pins_the_statements_rest_on'])} pins, {len(bad)} not as described", bad)
     print("net rules hold:", res["net_rules_all_hold"], "| IN3:", res["IN3_reaches_only_the_pico_its_pull_up_and_its_optocoupler"])
     print("nets:", res["nets"], "| nets whose pads differ:", {k: v for k, v in res["nets_whose_pads_differ"].items()})
 

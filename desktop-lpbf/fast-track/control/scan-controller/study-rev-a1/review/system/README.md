@@ -130,7 +130,29 @@ files, PR 556's firmware at `578a8650` and PR 649's bring-up program at `24ce205
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
 | `drop_in_board_files.py` | the ordered board's, round 2's and round 4's board files compared from the outside: outline, holes, connectors, pin nets; and round 4's printed pin names against their pads and the wiring plan's names | item 7, section 8 |
-| `pins_from_the_board_files.py` | the pin numbers in PR 556's firmware and PR 649's bring-up program, and item 1's connector pins, against the nets on the pads in the three board files; and which parts sit on each status input's net (IN3 reaches only the Pico) | items 1, 4 and 5 |
+| `pins_from_the_board_files.py` | the pin numbers in PR 556's firmware and PR 649's bring-up program, and item 1's connector pins, against the nets on the pads in the three board files; which parts sit on each status input's net (IN3 reaches only the Pico); and the 27 chip pins that S1, S2, S4 and item 3 rest on | items 1, 3, 4 and 5 |
+
+**What the last two scripts add (written 14:28 UTC).** Until 14:20 UTC everything this review said about the board
+itself came from the board's description (`design/spec.md`, the circuit source) or from the other reviews. These
+two scripts read the three board files that could be made (the ordered board's, round 2's and round 4's) and
+check the statements the findings rest on. All held, on all three:
+
+| Statement | Where it is used | In the board files |
+|---|---|---|
+| The connectors, holes, button, jumpers, Pico, test points and LEDs are in the same place with the same nets | item 7, section 8 (round 4 as a drop-in) | 51 parts; none differs between round 2 and round 4; the ordered board differs from round 2 in three connectors' drilled holes only |
+| Round 4's circuit is round 2's plus C79 and five values | the same | 130 nets on each board; two differ, each by one pad of C79 |
+| Each program drives and reads the pins the board gives it | item 5, section 1 | PR 556's firmware 22 of 22, PR 649's bring-up program 21 of 21; the Pico's footprint is numbered as the Pico |
+| The connector pins are as item 1's tables say | item 1 | J1, J2 (25 pins and the shell), J3, J4, J9: every pad |
+| Round 4's printed pin names stand at the right pins | item 6 | 14 of 14, and they match the wiring plan's names for the seven cores that land on the board |
+| Only the Pico reads IN3, the safety relay's signal | item 4, section 3; S7 | the net has the Pico's pad, a pull-up and its optocoupler, and nothing else |
+| The STATUS pair idles at 1 with the cable out | S2 | R21 from the head side's 3.3 V to the + line, R22 from the - line to its 0 V, the receiver always enabled |
+| The frame watchdog watches SYNC, the firmware watchdog WD_HB; the gate needs the request and both | item 3 | U10, U12, U11 and U13: 10 pins |
+| The latch is clocked by the RESET press and cleared when a permit drops | S4; item 7, section 1 | SW2 and J9 on one node; U53 and U56: 6 pins |
+| The host-beat timer is triggered from IN4; the permit's gate takes IN1 and IN2 | S1 | U51 and U50 |
+
+For the last four rows the pin functions are the parts' usual pinouts as I know them; I did not open the data
+sheets for this check. A net's name is the schematic's. Nothing here was built or measured, and none of it is a
+check of the layout, which is the layout review's.
 
 ## Findings fixed on PR 556 today, re-run from the review's side
 

@@ -935,5 +935,359 @@
     ]
    }
   }
- }
+ },
+ "chip_pins_the_statements_rest_on": [
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R21 (680R)",
+   "pin": "1",
+   "pin_function": "bias resistor",
+   "expected_net": "+3V3_H",
+   "found": {
+    "ordered": "+3V3_H",
+    "round 2": "+3V3_H",
+    "round 4": "+3V3_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R21 (680R)",
+   "pin": "2",
+   "pin_function": "bias resistor",
+   "expected_net": "ST_P",
+   "found": {
+    "ordered": "ST_P",
+    "round 2": "ST_P",
+    "round 4": "ST_P"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R22 (680R)",
+   "pin": "1",
+   "pin_function": "bias resistor",
+   "expected_net": "ST_N",
+   "found": {
+    "ordered": "ST_N",
+    "round 2": "ST_N",
+    "round 4": "ST_N"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R22 (680R)",
+   "pin": "2",
+   "pin_function": "bias resistor",
+   "expected_net": "GND_H",
+   "found": {
+    "ordered": "GND_H",
+    "round 2": "GND_H",
+    "round 4": "GND_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "U38 (SP3485EN)",
+   "pin": "6",
+   "pin_function": "A, the + input",
+   "expected_net": "ST_P",
+   "found": {
+    "ordered": "ST_P",
+    "round 2": "ST_P",
+    "round 4": "ST_P"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "U38 (SP3485EN)",
+   "pin": "7",
+   "pin_function": "B, the - input",
+   "expected_net": "ST_N",
+   "found": {
+    "ordered": "ST_N",
+    "round 2": "ST_N",
+    "round 4": "ST_N"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the receiver is always on and its driver always off",
+   "part": "U38 (SP3485EN)",
+   "pin": "2",
+   "pin_function": "/RE",
+   "expected_net": "GND_H",
+   "found": {
+    "ordered": "GND_H",
+    "round 2": "GND_H",
+    "round 4": "GND_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the receiver is always on and its driver always off",
+   "part": "U38 (SP3485EN)",
+   "pin": "3",
+   "pin_function": "DE",
+   "expected_net": "GND_H",
+   "found": {
+    "ordered": "GND_H",
+    "round 2": "GND_H",
+    "round 4": "GND_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the frame watchdog watches SYNC",
+   "part": "U10 (74LVC1G123)",
+   "pin": "2",
+   "pin_function": "B, rising edge",
+   "expected_net": "XY_SYNC",
+   "found": {
+    "ordered": "XY_SYNC",
+    "round 2": "XY_SYNC",
+    "round 4": "XY_SYNC"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the frame watchdog watches SYNC",
+   "part": "U10 (74LVC1G123)",
+   "pin": "5",
+   "pin_function": "Q",
+   "expected_net": "SYNC_OK",
+   "found": {
+    "ordered": "SYNC_OK",
+    "round 2": "SYNC_OK",
+    "round 4": "SYNC_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the firmware watchdog watches WD_HB",
+   "part": "U12 (74LVC1G123)",
+   "pin": "2",
+   "pin_function": "B, rising edge",
+   "expected_net": "WD_HB",
+   "found": {
+    "ordered": "WD_HB",
+    "round 2": "WD_HB",
+    "round 4": "WD_HB"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the firmware watchdog watches WD_HB",
+   "part": "U12 (74LVC1G123)",
+   "pin": "5",
+   "pin_function": "Q",
+   "expected_net": "HB_OK",
+   "found": {
+    "ordered": "HB_OK",
+    "round 2": "HB_OK",
+    "round 4": "HB_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: ARM is both watchdogs",
+   "part": "U11 (74LVC1G08)",
+   "pin": "1",
+   "pin_function": "A",
+   "expected_net": "SYNC_OK",
+   "found": {
+    "ordered": "SYNC_OK",
+    "round 2": "SYNC_OK",
+    "round 4": "SYNC_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: ARM is both watchdogs",
+   "part": "U11 (74LVC1G08)",
+   "pin": "2",
+   "pin_function": "B",
+   "expected_net": "HB_OK",
+   "found": {
+    "ordered": "HB_OK",
+    "round 2": "HB_OK",
+    "round 4": "HB_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: ARM is both watchdogs",
+   "part": "U11 (74LVC1G08)",
+   "pin": "4",
+   "pin_function": "Y",
+   "expected_net": "ARM",
+   "found": {
+    "ordered": "ARM",
+    "round 2": "ARM",
+    "round 4": "ARM"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the gate needs the request and ARM",
+   "part": "U13 (74LVC1G08)",
+   "pin": "1",
+   "pin_function": "A",
+   "expected_net": "GATE_REQ",
+   "found": {
+    "ordered": "GATE_REQ",
+    "round 2": "GATE_REQ",
+    "round 4": "GATE_REQ"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the gate needs the request and ARM",
+   "part": "U13 (74LVC1G08)",
+   "pin": "2",
+   "pin_function": "B",
+   "expected_net": "ARM",
+   "found": {
+    "ordered": "ARM",
+    "round 2": "ARM",
+    "round 4": "ARM"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the gate needs the request and ARM",
+   "part": "U13 (74LVC1G08)",
+   "pin": "4",
+   "pin_function": "Y",
+   "expected_net": "GATE_DRV",
+   "found": {
+    "ordered": "GATE_DRV",
+    "round 2": "GATE_DRV",
+    "round 4": "GATE_DRV"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch is clocked by the RESET press",
+   "part": "U53 (74LVC3G14)",
+   "pin": "3",
+   "pin_function": "Schmitt input",
+   "expected_net": "BTN_RC",
+   "found": {
+    "ordered": "BTN_RC",
+    "round 2": "BTN_RC",
+    "round 4": "BTN_RC"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch is clocked by the RESET press",
+   "part": "U53 (74LVC3G14)",
+   "pin": "5",
+   "pin_function": "its output",
+   "expected_net": "BTN",
+   "found": {
+    "ordered": "BTN",
+    "round 2": "BTN",
+    "round 4": "BTN"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch is clocked by the RESET press",
+   "part": "U56 (74LVC1G175)",
+   "pin": "1",
+   "pin_function": "CLK",
+   "expected_net": "BTN",
+   "found": {
+    "ordered": "BTN",
+    "round 2": "BTN",
+    "round 4": "BTN"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch takes in the permits and is cleared when they drop",
+   "part": "U56 (74LVC1G175)",
+   "pin": "3",
+   "pin_function": "D",
+   "expected_net": "PERMITS_OK",
+   "found": {
+    "ordered": "PERMITS_OK",
+    "round 2": "PERMITS_OK",
+    "round 4": "PERMITS_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch takes in the permits and is cleared when they drop",
+   "part": "U56 (74LVC1G175)",
+   "pin": "6",
+   "pin_function": "/CLR",
+   "expected_net": "PERMITS_OK",
+   "found": {
+    "ordered": "PERMITS_OK",
+    "round 2": "PERMITS_OK",
+    "round 4": "PERMITS_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch takes in the permits and is cleared when they drop",
+   "part": "U56 (74LVC1G175)",
+   "pin": "4",
+   "pin_function": "Q",
+   "expected_net": "PERMIT",
+   "found": {
+    "ordered": "PERMIT",
+    "round 2": "PERMIT",
+    "round 4": "PERMIT"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S1: the host-beat timer is triggered by IN4",
+   "part": "U51 (74LVC1G123)",
+   "pin": "1",
+   "pin_function": "/A, falling edge",
+   "expected_net": "IN4",
+   "found": {
+    "ordered": "IN4",
+    "round 2": "IN4",
+    "round 4": "IN4"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S1: the host-beat timer is triggered by IN4",
+   "part": "U51 (74LVC1G123)",
+   "pin": "5",
+   "pin_function": "Q",
+   "expected_net": "P2_OK",
+   "found": {
+    "ordered": "P2_OK",
+    "round 2": "P2_OK",
+    "round 4": "P2_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S1 and S4: the permit is IN1 and IN2",
+   "part": "U50 (74LVC1G02)",
+   "pin": "4",
+   "pin_function": "Y of the NOR",
+   "expected_net": "P1_OK",
+   "found": {
+    "ordered": "P1_OK",
+    "round 2": "P1_OK",
+    "round 4": "P1_OK"
+   },
+   "ok": true
+  }
+ ],
+ "chip_pins_all_as_described": true
 }
