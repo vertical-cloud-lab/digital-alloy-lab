@@ -42,7 +42,8 @@ def main():
             if not fp.GetBoundingBox().Contains(v.GetPosition()):
                 continue
             for p in fp.Pads():
-                if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.HitTest(v.GetPosition()):
+                # the via's ring, not only its center (adversarial pass 7, K-L5)
+                if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.HitTest(v.GetPosition(), v.GetWidth(pcbnew.F_Cu) // 2):
                     in_pads += 1
                     break
             else:
@@ -95,7 +96,9 @@ def main():
           + via_note(b, vias) + " |",
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
-          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling. No other via is in a surface-mount pad."
+          f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling."
+          + (" No other via is in a surface-mount pad." if in_pads == len(in_heat) else
+             f" **CHECK: {in_pads - len(in_heat)} other via(s) touch a surface-mount pad; this remark is not true as written.**")
           + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
           "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
@@ -148,7 +151,9 @@ def main():
             f"{r['designators'].split(',')[0]}{' and others' if ',' in r['designators'] else ''} ({r['lcsc']}, {float(r['stock_over_need']):.0f} times)" for r in thin) + ".",
             "Stock moves by the hour: read it again on the day, from `round4/`, with",
             "`python3 part-checks/stock_read.py order/jlc/scan-controller-bom.csv /tmp/stock.csv --pages`. That touches no upload file;",
-            "`make_order.sh` would export the zip again, with a new hash (adversarial pass 6)."]
+            "`make_order.sh` would export the zip again, with a new hash (adversarial pass 6). The reader exits with 0 when every line is in stock;",
+            "2 when a line is short, unread or cannot be bought; and 3 when the site answers HTTP 403 twice: start the lab's tunnel and add",
+            "`--proxy 127.0.0.1:1080`. Add `--boards N` for a quantity other than 5 (adversarial pass 7)."]
     else:
         L += ["No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section."]
     L += ["", "## Not on the form", "",
