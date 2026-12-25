@@ -1,0 +1,4087 @@
+{
+ "board": "round2.kicad_pcb",
+ "name": "round2",
+ "rows": [
+  {
+   "reqs": [
+    "U1-1",
+    "U1-4",
+    "U1-54"
+   ],
+   "limit": "3 mm gap, 5 mm copper, no via: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U1-CIN",
+     "status": "FAIL",
+     "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 7.6 mm of copper, loop 16.0 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C3.1 to U1.2: 2.9 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C3.2 to U1.1: 4.6 mm apart"
+    }
+   ],
+   "what": [
+    "Put the ceramic input capacitor right at the VIN and GND pins. TI gives no distance, only 'as close as possible'.",
+    "The ceramic input capacitor at the VIN and GND pins is what controls EMI.",
+    "The layout example places the ceramic input capacitor at VIN and GND."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 1; PDF page 23",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-2",
+    "U1-3"
+   ],
+   "limit": "loop (pin, capacitor, back to GND) 12 mm: working limit; the maker gives no number",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U1-CIN",
+     "status": "FAIL",
+     "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 7.6 mm of copper, loop 16.0 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Keep the loop input capacitor - VIN pin - GND pin as small as possible.",
+    "TI calls a small switching loop (input capacitor plus the two internal FETs) mandatory, because this loop carries the high di/dt current."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 2; PDF page 23",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction (Figure 7-18 shows the loop); PDF page 24"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-6",
+    "U1-7"
+   ],
+   "limit": "inductor within 3 mm; switch-node track 8 mm or less: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "L1@BUCK_SW~U1.8",
+     "status": "PASS",
+     "text": "L1.1 to U1.8: 1.4 mm apart, 4.2 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "net_copper",
+     "status": "FAIL",
+     "text": "BUCK_SW: 10.3 mm of track, 8.2 mm2, 0 vias, about 2.03 pF to the plane"
+    }
+   ],
+   "what": [
+    "Put the inductor next to the SW pin and keep the switch-node copper small.",
+    "The SW-to-inductor trace should be as short as possible and no wider than the load current needs."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 3; PDF page 23",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-8"
+   ],
+   "limit": "output capacitor within 5 mm of L1's output pad: working limit; the maker gives no number",
+   "verdict": "misses",
+   "rating": "should",
+   "results": [
+    {
+     "src": "U1-COUT-C4",
+     "status": "FAIL",
+     "text": "C4.1 to L1.2: 137.0 mm apart, 172.8 mm of copper",
+     "level": "must"
+    },
+    {
+     "src": "U1-COUT-C5",
+     "status": "FAIL",
+     "text": "C5.1 to L1.2: 133.8 mm apart, 178.3 mm of copper",
+     "level": "must"
+    },
+    {
+     "src": "auto:inductor:L1:+5V",
+     "status": "FAIL",
+     "text": "L1.2 (33uH) on +5V: nearest capacitor to ground is C33 (10uF) at 44.9 mm, 62.3 mm of copper",
+     "level": "must"
+    }
+   ],
+   "what": [
+    "Put the output capacitors at the output side of the inductor. (This is the rule the 136 mm capacitor placement breaks.) TI gives no distance, only 'close'."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-9"
+   ],
+   "limit": "inductor, capacitor, back to U1's GND: 30 mm loop: working limit; the maker gives no number",
+   "verdict": "misses",
+   "rating": "should",
+   "results": [
+    {
+     "src": "U1-COUT-return",
+     "status": "FAIL",
+     "text": "C33 (10uF) to L1.2: 44.9 mm apart, 62.3 mm of copper, loop 98.4 mm",
+     "level": "must"
+    }
+   ],
+   "what": [
+    "Return the output capacitors' ground terminal to the GND pin and the exposed pad of the LM5164 (short return path, same top-side ground as the input capacitor)."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.1 Compact PCB Layout for EMI Reduction; PDF page 24"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-14",
+    "U1-15",
+    "U1-16"
+   ],
+   "limit": "3 mm, 6 mm of copper: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "R2@BUCK_FB~U1.5",
+     "status": "PASS",
+     "text": "R2.1 to U1.5: 2.1 mm apart, 4.5 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "R1.2 to U1.5: 1.7 mm apart, 2.4 mm of copper"
+    },
+    {
+     "src": "C8@BUCK_FB~U1.5",
+     "status": "FAIL",
+     "text": "C8.2 to U1.5: 11.5 mm apart, 22.3 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "net_copper",
+     "status": "FAIL",
+     "text": "BUCK_FB: 26.1 mm of track, 5.2 mm2, 3 vias, about 1.61 pF to the plane"
+    }
+   ],
+   "what": [
+    "Keep the FB node tiny: both divider resistors go next to the FB pin.",
+    "The divider belongs at the FB pin, not at the load.",
+    "The layout example labels the divider 'very close' to the FB and GND pins."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 8; PDF page 23",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.2 Feedback Resistors; PDF page 24",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-17",
+    "U1-18"
+   ],
+   "limit": "optional in the data sheet; the sense point lands at the output capacitors once they sit at L1",
+   "verdict": "partly",
+   "rating": "should",
+   "results": [
+    {
+     "src": "R1-sense",
+     "status": "FAIL",
+     "text": "R1.1 to C4.1: 130.7 mm apart, 156.4 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "sense_point",
+     "status": "INFO",
+     "text": "R1's top end joins +5V 16.4 mm of copper from L1's output pad (at the inductor, the usual place)"
+    }
+   ],
+   "what": [
+    "Where output accuracy at the load matters, take the VOUT sense (top of the divider) from the load, that is from the output capacitors or the point of use, not from the inductor pad.",
+    "The VOUT sense trace to the divider may be long, because VOUT is a low-impedance node."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 8; PDF page 23",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.2 Feedback Resistors; PDF page 24"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-19",
+    "U1-20",
+    "U1-21"
+   ],
+   "limit": "feedback and ripple-injection tracks within 0.6 mm of SW or VIN for 2 mm or less: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "BUCK_FB/BUCK_RR runs 0.0 mm within 0.6 mm of BUCK_SW/+24V; closest on one layer 1.15 mm at (154.7, 28.8, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "Route the VOUT sense trace away from noisy nodes, preferably on the far side of a ground plane.",
+    "Keep the sense trace away from the SW node, the inductor and VIN, and on a different layer from them with ground between.",
+    "Route the feedback trace away from noisy areas (stated again in the feature description)."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 6.3.3 Regulation Comparator; PDF page 12",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 8; PDF page 23",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1.2 Feedback Resistors; PDF page 25"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-22",
+    "U1-53"
+   ],
+   "limit": "3 mm, 5 mm of copper: working limit; the maker gives no number",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "R3@BUCK_RON~U1.4",
+     "status": "FAIL",
+     "text": "R3.2 to U1.4: 3.5 mm apart, 4.5 mm of copper",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Put the RON resistor right at the device with the shortest possible traces; the RON pin is noise sensitive.",
+    "The layout example places the RON resistor at the RON pin."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 9; PDF page 24",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-24",
+    "U1-25",
+    "U1-26",
+    "U1-27",
+    "U1-30",
+    "U1-31",
+    "U1-32",
+    "U1-33"
+   ],
+   "limit": "5 to 9 vias, drill 0.33 mm or less (TI PowerPAD report)",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U1-thermal-vias",
+     "status": "PASS",
+     "text": "U1.9: 4 vias in the pad",
+     "level": "should"
+    },
+    {
+     "src": "thermal_vias",
+     "status": "FAIL",
+     "text": "U1.9: 4 vias, drill 0.3 mm, through 4 layers"
+    }
+   ],
+   "what": [
+    "Connect the exposed pad to the ground plane with an array of thermal vias.",
+    "On a multilayer board the thermal vias must also connect to the inner ground planes.",
+    "The exposed pad has no internal connection; tie it to GND and to a large copper area.",
+    "TI's example land pattern for the DDA0008B package: thermal land with a 2.71 x 3.4 mm solder-mask opening (solder-mask-defined pad), metal 2.95 x 4.9 mm, vias 0.2 mm diameter on a 1.3 mm pitch.",
+    "TI's PowerPAD report: thermal vias under the pad connect to the planes with solid copper, no thermal-relief spokes.",
+    "TI's PowerPAD report: a thermal via drill of 0.33 mm or smaller keeps solder from wicking away.",
+    "TI's PowerPAD report: five to nine thermal vias are enough for a small die.",
+    "TI's evaluation board: the pad must be soldered to copper, and thermal vias under it reach all four layers (2 oz outer, 1 oz inner copper)."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); Table 4-1 Pin Functions (EP); PDF page 3",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); mechanical data, DDA0008B example board layout, note 8 (drawing 4214849/B); PDF page 29",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 10; PDF page 24",
+    "TI LM5164-Q1 EVM User's Guide SNVU620A; section 6 PCB Layout; PDF page 11",
+    "TI application report SLMA002H (PowerPAD); section 2.4 Thermal Vias; PDF page 10",
+    "TI application report SLMA002H (PowerPAD); section 2.4 Thermal Vias; PDF page 8",
+    "TI application report SLMA002H (PowerPAD); section 2.4 Thermal Vias; PDF page 9"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-28"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "Not in the board file: a fab option. The layout review asks for tented vias in the order notes."
+    }
+   ],
+   "what": [
+    "Vias inside the paste area should be filled, plugged or tented."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); mechanical data, DDA0008B example board layout, note 10; PDF page 29"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-29"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "Thermal: the installed review's rerun gives 57 C for the hottest part in 25 C air."
+    }
+   ],
+   "what": [
+    "Keep the junction below 150 C; the top-side ground copper is a main heat path at full load. Thermal data: RthJA 43.4 C/W, RthJB 16.1 C/W, RthJC(bottom) 3.9 C/W."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 10 (thermal numbers from section 5.4); PDF page 24"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-34",
+    "U1-13"
+   ],
+   "limit": "as wide as possible (no number): measured; the +5V feeds use the 100 mohm working limit of the rules file",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "path",
+     "status": "INFO",
+     "text": "D1.1 to U1.2: 52.2 mm of copper, 78 mohm, 24.8 nH, 4 layer changes, narrowest 0.60 mm"
+    },
+    {
+     "src": "5V-to-PS1",
+     "status": "FAIL",
+     "text": "L1.2 to PS1.2: 113.4 mm of copper, 168 mohm, 38.7 nH, 4 layer changes, narrowest 0.40 mm",
+     "level": "later"
+    },
+    {
+     "src": "5V-to-PS2",
+     "status": "FAIL",
+     "text": "L1.2 to PS2.2: 64.6 mm of copper, 103 mohm, 23.8 nH, 4 layer changes, narrowest 0.40 mm",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "VIN pin: short, low-impedance connection to the input supply.",
+    "Make the VIN, VOUT and ground connections as wide as possible."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); Table 4-1 Pin Functions (VIN); PDF page 3",
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 7; PDF page 23"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-37"
+   ],
+   "limit": "3 mm, 6 mm of copper: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U1-CBST-bst",
+     "status": "FAIL",
+     "text": "C6.1 to U1.7: 3.0 mm apart, 11.9 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "U1-CBST-sw",
+     "status": "PASS",
+     "text": "C6.2 to U1.8: 1.8 mm apart, 3.1 mm of copper",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "The layout example places the bootstrap capacitor right at the BST and SW pins."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-39"
+   ],
+   "limit": "bulk capacitor needed when the source is more than 5 cm away: the 24 V comes over a cable",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "series_path",
+     "status": "INFO",
+     "text": "J1 to U1 through F1 and D1: 59.3 mm of copper (J1.1-F1.1 4.1; F1.2-D1.2 3.0; D1.1-U1.2 52.2), 4 layer changes"
+    },
+    {
+     "src": "C1@+24V~U1.2",
+     "status": "PASS",
+     "text": "C1.1 to U1.2: 1.5 mm apart, 2.5 mm of copper",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "Bulk capacitance is required when the converter is more than about 5 cm from the input source."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.2.2.5 Input Capacitor (CIN); PDF page 19"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-5"
+   ],
+   "limit": "capacitor grounds joined to U1's GND on the top layer, no via",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C3.2 to U1.1: 4.6 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C4.2 to U1.1: 127.2 mm apart"
+    }
+   ],
+   "what": [
+    "Ground the input and output capacitors on local top-layer copper that joins the GND pin and the exposed pad, not only through vias to an inner plane."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 1; PDF page 23"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-10"
+   ],
+   "limit": "GND pin to the exposed pad on the top layer",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "U1.1 to U1.9: 0.7 mm apart, 2.3 mm of copper, 0 layer changes"
+    }
+   ],
+   "what": [
+    "Tie the GND pin straight to the pad under the package and to a ground plane that spreads heat."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 4; PDF page 23"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-11"
+   ],
+   "limit": "solid ground plane on layer 2 under the power stage: 80 % of each outline (the rest is via clearance)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U1: 91 % of its outline over GND on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "L1: 98 % of its outline over GND on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "C3: 80 % of its outline over GND on In1.Cu"
+    }
+   ],
+   "what": [
+    "Use a solid ground plane on layer 2 under the power stage (shield and heat path)."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 5; PDF page 23"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-12"
+   ],
+   "limit": "quiet grounds go to the plane by their own via, away from the power loop",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "gnd_via",
+     "status": "INFO",
+     "text": "nearest ground via to each quiet ground pad: R2 0.9 mm, R5 0.9 mm"
+    }
+   ],
+   "what": [
+    "Connect the grounds of the feedback, RON and enable parts to the ground plane (quiet ground), with one connection point between power ground and the plane, so that switched or load current does not flow in their ground."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.1 Layout Guidelines, item 6; PDF page 23"
+   ]
+  },
+  {
+   "reqs": [
+    "U1-52"
+   ],
+   "limit": "",
+   "verdict": "n/a",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "N/A",
+     "text": "Optional RC snubber: none fitted, no room reserved. Optional in the data sheet."
+    }
+   ],
+   "what": [
+    "The layout example leaves room for an optional RC snubber from SW to ground."
+   ],
+   "part": [
+    "U1"
+   ],
+   "source": [
+    "LM5164 data sheet SNVSAU4D (Rev. D, revised Feb 2026); section 7.4.2 Layout Example, Figure 7-19 callout, page 25"
+   ]
+  },
+  {
+   "reqs": [
+    "L1-2",
+    "L1-3"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "Part temperature: the installed review's thermal rerun."
+    }
+   ],
+   "what": [
+    "The part (ambient plus self-heating) must stay at or below 125 C.",
+    "Sunlord says placement and copper affect the part temperature and asks for a check in the application; no copper area is given."
+   ],
+   "part": [
+    "L1"
+   ],
+   "source": [
+    "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 12 Electrical Characteristics, note under the table; PDF page 11"
+   ]
+  },
+  {
+   "reqs": [
+    "L1-6"
+   ],
+   "limit": "",
+   "verdict": "n/a",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "N/A",
+     "text": "Handling (magnets), not a board keep-out."
+    }
+   ],
+   "what": [
+    "Handling precaution: keep the parts away from magnets. This is in the handling section, not a board keep-out."
+   ],
+   "part": [
+    "L1"
+   ],
+   "source": [
+    "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 13.2 Handling; PDF page 12"
+   ]
+  },
+  {
+   "reqs": [
+    "L1-1"
+   ],
+   "limit": "Sunlord land pattern: pads 1.7 x 5.7 mm, 2.8 mm apart",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "pad_size",
+     "status": "PASS",
+     "text": "L1 pads 1.7 x 5.7 mm, 2.80 mm apart"
+    }
+   ],
+   "what": [
+    "Sunlord's recommended land pattern for the 6045 size: two pads 1.7 mm x 5.7 mm with a 2.8 mm gap (dimensions a, b, c in Table 5-1). The part is 6.0 x 6.0 mm, 4.5 mm high at most."
+   ],
+   "part": [
+    "L1"
+   ],
+   "source": [
+    "Sunlord spec SWPA07160000 (SWPA6045S series), copy on e2e.ti.com; section 5 Shape and Dimensions, Table 5-1; PDF page 4"
+   ]
+  },
+  {
+   "reqs": [
+    "L1-8"
+   ],
+   "limit": "no sensitive track under the inductor",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "under_body",
+     "status": "FAIL",
+     "text": "under L1: BUCK_FB (In2.Cu)"
+    }
+   ],
+   "what": [
+    "Not from Sunlord: Raspberry Pi's RP2350 design guide warns that a shielded inductor still leaks some field. Useful when judging what runs next to L1."
+   ],
+   "part": [
+    "L1"
+   ],
+   "source": [
+    "Hardware design with RP2350 (release 3, build date 20 Aug 2026); section 2.1 New on-chip voltage regulator; PDF page 7"
+   ]
+  },
+  {
+   "reqs": [
+    "U2-6",
+    "U2-7",
+    "U2-8",
+    "U2-9",
+    "U2-10",
+    "U2-11"
+   ],
+   "limit": "maker's table: 100 mm2 on top is 80 C/W, 225 mm2 is 65 C/W",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "copper_area",
+     "status": "INFO",
+     "text": "+3V3_H copper on F.Cu within 12 mm of U30: 31 mm2 (maker's table: about 80 C/W)"
+    },
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U30: 99 % of its outline over GND_H on In1.Cu"
+    }
+   ],
+   "what": [
+    "The SOT-223 tab is the output (3.3 V), not ground. Copper under the tab is on the 3.3 V net.",
+    "Thermal resistance depends on the copper the tab is soldered to: 46 C/W to more than 90 C/W.",
+    "Maker's table of thermal resistance against copper area (1.6 mm FR-4, 1 oz, tab on the top copper): top 2500 mm2 + back 2500 mm2: 55 C/W; 1000 + 2500: 55; 225 + 2500: 65; 100 + 2500: 80; 1000 + 1000 (1000 mm2 board): 60; 1000 + 0: 65.",
+    "The heat-spreading copper does not have to be connected to the tab; a ground plane under the pad area also works.",
+    "Junction limit 125 C; junction-to-tab 15 C/W.",
+    "Count other heat sources near the regulator."
+   ],
+   "part": [
+    "U2, U30"
+   ],
+   "source": [
+    "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Absolute Maximum Ratings / thermal resistance note, page 2",
+    "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Thermal Considerations, Table 1; PDF page 5",
+    "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Thermal Considerations; PDF page 5",
+    "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Pin Connections drawing, page 1"
+   ]
+  },
+  {
+   "reqs": [
+    "U2-13",
+    "U2-14"
+   ],
+   "limit": "trace resistance adds to load regulation (no number)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "rail_drop",
+     "status": "INFO",
+     "text": "+3V3_H: highest resistance from U30.2 to an IC pin is 164 mohm (U31.16, 66 mm); 25 mV at 0.15 A"
+    }
+   ],
+   "what": [
+    "Load regulation is specified at the output lead about 3 mm (1/8 inch) from the package, and a three-terminal regulator cannot sense remotely, so trace resistance to the load adds directly.",
+    "Trace resistance between regulator and load limits load regulation."
+   ],
+   "part": [
+    "U2, U30"
+   ],
+   "source": [
+    "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Application Hints, Load Regulation; PDF page 4",
+    "AMS1117 data sheet (Advanced Monolithic Systems, ds1117.pdf); Electrical Characteristics, Note 3; PDF page 3"
+   ]
+  },
+  {
+   "reqs": [
+    "U30-caps"
+   ],
+   "limit": "10 uF at input and output (AMS1117 data sheet)",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U30-CIN",
+     "status": "FAIL",
+     "text": "C19 (10uF) to U30.3: 12.8 mm apart, 20.6 mm of copper, loop 33.2 mm",
+     "level": "later"
+    },
+    {
+     "src": "U30-COUT",
+     "status": "PASS",
+     "text": "C20 (22uF) to U30.2: 1.2 mm apart, 2.5 mm of copper, loop 11.6 mm",
+     "level": "should"
+    },
+    {
+     "src": "auto:decoupling:U30:+5V_H",
+     "status": "FAIL",
+     "text": "U30 (AMS1117-3.3) pin 3 on +5V_H: nearest capacitor C19 (10uF) at 12.8 mm, 20.6 mm of copper",
+     "level": "should"
+    }
+   ],
+   "what": [],
+   "part": [],
+   "source": []
+  },
+  {
+   "reqs": [
+    "U22-1",
+    "U22-6"
+   ],
+   "limit": "5 mm, 10 mm of copper: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U22.3-bypass",
+     "status": "PASS",
+     "text": "C35 (1uF) to U22.3: 1.2 mm apart, 2.3 mm of copper, loop 8.7 mm",
+     "level": "should"
+    },
+    {
+     "src": "U22.1-bypass",
+     "status": "PASS",
+     "text": "C36 (10uF) to U22.1: 1.2 mm apart, 2.0 mm of copper, loop 8.5 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Fit bypass capacitors at input and output, as close to the regulator as possible.",
+    "Not from UMW: Mornsun's failure guide for unregulated modules lists missing or badly placed capacitors at a following 78L05 as a cause of low output, overheating and failure."
+   ],
+   "part": [
+    "U22"
+   ],
+   "source": [
+    "Mornsun 'Fixed Input Unregulated Output Series Product General Failure Analysis'; table row 'The output voltage is lower than rating', solution 5; PDF page 1",
+    "UMW 78Lxx data sheet (Jan. 2025); section 7 Typical Application, Note 2; PDF page 13"
+   ]
+  },
+  {
+   "reqs": [
+    "U22-3"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "400 mW in SOT-89: the installed review's thermal rerun."
+    }
+   ],
+   "what": [
+    "Usable current and input voltage depend on heat sinking. Limits: input 35 V, 400 mW in SOT-89, junction -20 to 120 C, dropout 1.7 V typical."
+   ],
+   "part": [
+    "U22"
+   ],
+   "source": [
+    "UMW 78Lxx data sheet (Jan. 2025); section 6 Electrical Characteristics, Note 1 below the last table; limits from section 5 Absolute Maximum Ratings; PDF page 12"
+   ]
+  },
+  {
+   "reqs": [
+    "U22-4",
+    "U22-5"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "Land pattern and pin order: the layout review's footprint check (190 of 190)."
+    }
+   ],
+   "what": [
+    "Maker's suggested SOT-89 pad layout (reference only): outline 4.25 mm long, tab pad 2.16 mm wide, lead pads 0.48 mm wide on 1.50 mm pitch.",
+    "Pin order in SOT-89: output, ground (center lead, which is also the tab in this package), input."
+   ],
+   "part": [
+    "U22"
+   ],
+   "source": [
+    "UMW 78Lxx data sheet (Jan. 2025); section 3 Pinning information, page 1 (drawing read by eye)",
+    "UMW 78Lxx data sheet (Jan. 2025); section 9.2 SOT-89-3L Suggested Pad Layout, note 3; PDF page 17"
+   ]
+  },
+  {
+   "reqs": [
+    "PS1-7",
+    "PS2-10"
+   ],
+   "limit": "no board keep-out in the data sheet; listed for the record (the layout review: 0.94 mm under each module)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "clear_under",
+     "status": "INFO",
+     "text": "PS1: between its pad rows (0.5 mm) the copper-free band is 0.5 mm wide"
+    },
+    {
+     "src": "clear_under",
+     "status": "INFO",
+     "text": "PS2: between its pad rows (0.5 mm) the copper-free band is 0.5 mm wide"
+    }
+   ],
+   "what": [
+    "Isolation rating: 1000 VDC for one minute between input and output. The data sheet gives no creepage, clearance or copper keep-out for the board under the module.",
+    "Isolation 1500 VDC for one minute (3000 VDC for one second); 20 pF typical across the barrier. No board keep-out is stated."
+   ],
+   "part": [
+    "PS1",
+    "PS2"
+   ],
+   "source": [
+    "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 3, general characteristics table",
+    "RLT B-S-1WR3 series data sheet (version A1, Chinese); page 2, general characteristics table"
+   ]
+  },
+  {
+   "reqs": [
+    "PS1-14"
+   ],
+   "limit": "converters apart from small-signal parts: 5 mm (working limit; no number given)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "min_gap",
+     "status": "PASS",
+     "text": "closest: PS1 to U51, 15.8 mm pad to pad"
+    }
+   ],
+   "what": [
+    "Second source, general layout advice: keep the converters apart from small-signal circuits."
+   ],
+   "part": [
+    "PS1"
+   ],
+   "source": [
+    "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 3.7 Electromagnetic Interference and Electromagnetic Compatibility, a) iv); PDF page 21"
+   ]
+  },
+  {
+   "reqs": [
+    "PS1-15",
+    "PS2-9"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "Temperature: the installed review."
+    }
+   ],
+   "what": [
+    "Second source: keep the module away from temperature-sensitive parts in a closed housing.",
+    "Derate above 85 C ambient; the case runs about 25 C above ambient."
+   ],
+   "part": [
+    "PS1",
+    "PS2"
+   ],
+   "source": [
+    "EVISUN B_S-1WR3 series data sheet (V1.0, Chinese); page 3, general characteristics table (\u5de5\u4f5c\u6e29\u5ea6)",
+    "Mornsun Fixed Input Voltage DC/DC Converters Application Guide 2021; section 2.2 Testing Converter's Performance, h) Temperature rise test, note; PDF page 14"
+   ]
+  },
+  {
+   "reqs": [
+    "PS-caps"
+   ],
+   "limit": "capacitors at the module's pins (maker's application circuit), 5 mm: working limit",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "PS1.2-bypass",
+     "status": "FAIL",
+     "text": "C18 (10uF) to PS1.2: 5.2 mm apart, 7.2 mm of copper, loop 17.3 mm",
+     "level": "later"
+    },
+    {
+     "src": "PS1.4-bypass",
+     "status": "FAIL",
+     "text": "C19 (10uF) to PS1.4: 5.1 mm apart, 6.9 mm of copper, loop 16.3 mm",
+     "level": "later"
+    },
+    {
+     "src": "PS2.2-bypass",
+     "status": "FAIL",
+     "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 10.2 mm of copper, loop 19.3 mm",
+     "level": "later"
+    },
+    {
+     "src": "PS2.4-bypass",
+     "status": "PASS",
+     "text": "C34 (10uF 25V) to PS2.4: 2.7 mm apart, 4.2 mm of copper, loop 13.2 mm",
+     "level": "later"
+    }
+   ],
+   "what": [],
+   "part": [],
+   "source": []
+  },
+  {
+   "reqs": [
+    "A1-6",
+    "A1-7"
+   ],
+   "limit": "TP4 and TP7 unused, no copper of another net under them",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "pico_tps",
+     "status": "INFO",
+     "text": "A1 test-point pads: D1:no net, D2:no net, D3:no net, TP1:no net, TP2:no net, TP3:no net, TP4:no net, TP5:no net, TP6:no net (the best-practices review's check_pico_tp.py covers paste and copper)"
+    }
+   ],
+   "what": [
+    "Under test points that are not used, the carrier copper may be removed (with clearance). The data sheet states no other keep-out under the module.",
+    "TP4 (GPIO23 / regulator power-save pin) and TP7 (1V1) must not be used; TP5 (LED) is not recommended."
+   ],
+   "part": [
+    "A1"
+   ],
+   "source": [
+    "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.1 Raspberry Pi Pico 2 pinout (test point list); PDF page 10",
+    "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.2 Surface-mount footprint; PDF page 11"
+   ]
+  },
+  {
+   "reqs": [
+    "A1-10"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "Temperature: the installed review."
+    }
+   ],
+   "what": [
+    "Temperature: 85 C maximum including self-heating, -20 C minimum; 70 C ambient recommended maximum."
+   ],
+   "part": [
+    "A1"
+   ],
+   "source": [
+    "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 3.3 Recommended operating conditions; PDF page 13"
+   ]
+  },
+  {
+   "reqs": [
+    "A1-16"
+   ],
+   "limit": "",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "MEETS",
+     "text": "Covered row by row for each logic IC below (U10-U57)."
+    }
+   ],
+   "what": [
+    "General rule from the RP2350 design guide (written for chip-level designs, not for the module): decoupling goes close to the power pins, normally 100 nF per pin. It applies to the logic ICs fed from the 3V3 pin."
+   ],
+   "part": [
+    "A1"
+   ],
+   "source": [
+    "Hardware design with RP2350 (release 3, build date 20 Aug 2026); section 2.2 Input supply; PDF page 9"
+   ]
+  },
+  {
+   "reqs": [
+    "A1-12"
+   ],
+   "limit": "Schottky into VSYS; capacitor at the pin (practice, 10 mm)",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "D3@VSYS~A1.39",
+     "status": "FAIL",
+     "text": "D3.1 to A1.39: 15.3 mm apart, 25.7 mm of copper",
+     "level": "later"
+    },
+    {
+     "src": "A1.39-bypass",
+     "status": "FAIL",
+     "text": "C10 (10uF) to A1.39: 15.4 mm apart, 23.0 mm of copper, loop 44.9 mm",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "With USB and an external supply both possible, feed the external supply into VSYS through a Schottky diode (what the board does with the B5819W)."
+   ],
+   "part": [
+    "A1"
+   ],
+   "source": [
+    "Raspberry Pi Pico 2 Datasheet (release 5, build date 3 July 2026); section 5.5 Powering Pico 2, Figure 8; PDF page 17"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-1",
+    "IN-9",
+    "IN-10",
+    "IN-14"
+   ],
+   "limit": "TVS as near the connector as the rules allow: 25 mm of copper, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "series_path",
+     "status": "PASS",
+     "text": "J1 to the TVS D2: 10.7 mm of copper (J1.1-F1.1 4.1; F1.2-D1.2 3.0; D1.1-D2.1 3.6), 0 layer changes"
+    },
+    {
+     "src": "D2@+24V~D1@+24V",
+     "status": "PASS",
+     "text": "D2.1 to D1.1: 1.1 mm apart, 3.6 mm of copper",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Place the TVS as near to the connector as the design rules allow.",
+    "TI's data sheet for a surge TVS gives the same placement.",
+    "ROHM: the TVS goes as close as possible to where the surge enters.",
+    "onsemi: protection diodes near the connector take the surge current away from the IC."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Guidelines for PCB layout', guideline 2 'Place the TVS diode close to the ESD entry source'; PDF page 5",
+    "TI TVS3300 data sheet SLVSDO2C; section 11.1 Layout Guidelines; PDF page 13",
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1 Optimizing Impedance for Dissipating ESD, Summary; PDF page 4",
+    "onsemi application note AND8230/D; section 'Back Drive Protection' (Figure 11); PDF page 6"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-2"
+   ],
+   "limit": "TVS-to-IC much longer than connector-to-TVS: 2x, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "ratio_paths",
+     "status": "PASS",
+     "text": "connector to TVS 10.7 mm, TVS to the IC 48.6 mm (4.5x)"
+    }
+   ],
+   "what": [
+    "The protected circuit should be much farther from the TVS than the TVS is from the connector, so the surge current prefers the TVS."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1, Summary; PDF page 4"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-3"
+   ],
+   "limit": "no stub: 3 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "inline",
+     "status": "PASS",
+     "text": "D2@+24V: 3.6 mm of copper from D1@+24V, on a 0.0 mm stub off the 52.2 mm run to U1.2"
+    }
+   ],
+   "what": [
+    "No stub to the TVS: the protected line runs from the connector straight through the TVS pad and then on."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1, Summary; PDF page 4"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-4",
+    "IN-5",
+    "IN-6",
+    "IN-11",
+    "IN-13"
+   ],
+   "limit": "two or more ground vias within 1 mm of the pad",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D2@GND: 1 vias of GND within 1 mm of the pad"
+    }
+   ],
+   "what": [
+    "Inductance in the TVS branch adds to the clamp voltage: remove the stub inductance (L2) and minimize the TVS-to-ground inductance (L3).",
+    "TVS ground: connect the ground pad to a ground plane on the same layer that is coupled to a ground plane on the next layer.",
+    "Stitch those planes with vias, one of them right at the TVS ground pad.",
+    "ROHM: lay out so that the ground plane is directly below the diode; a long anode-to-ground connection spoils the clamping.",
+    "ROHM: several vias in parallel lower the via inductance in the ground connection."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Example of breakdown and countermeasures', text on the anode-side wiring (Figure 11); PDF page 3",
+    "ROHM application note 66AN067E Rev.001, PCB Layout for TVS Diodes; section 'Guidelines for PCB layout', guideline 1 'Minimize the parasitic inductance due to the PCB wiring (trace)'; PDF page 4",
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.1 (Figure 2-1); PDF page 4",
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.4 Optimizing Ground Schemes for ESD; PDF page 7"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-7"
+   ],
+   "limit": "no other net's track in the strip from connector to TVS (3 mm wide)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "corridor",
+     "status": "PASS",
+     "text": "J1.1 to D2.1: no other net's track in the strip"
+    }
+   ],
+   "what": [
+    "Keep unprotected traces out of the area between the connector and the TVS."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.2 Limiting EMI from ESD, Summary; PDF page 6"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-8"
+   ],
+   "limit": "no via between connector and TVS",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "J1.1 to F1.1: 4.1 mm of copper, 3 mohm, 0.8 nH, 0 layer changes, narrowest 0.80 mm"
+    },
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "F1.2 to D1.2: 3.0 mm of copper, 2 mohm, 0.6 nH, 0 layer changes, narrowest 0.80 mm"
+    },
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "D1.1 to D2.1: 3.6 mm of copper, 2 mohm, 0.7 nH, 0 layer changes, narrowest 0.80 mm"
+    }
+   ],
+   "what": [
+    "Avoid vias in the path from the connector to the TVS."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "TI application note SLVA680A, ESD Protection Layout Guide; section 2.3 Routing with VIAs, Summary; PDF page 7"
+   ]
+  },
+  {
+   "reqs": [
+    "IN-24"
+   ],
+   "limit": "",
+   "verdict": "n/a",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "N/A",
+     "text": "Fuse derating with temperature: a value choice, not placement."
+    }
+   ],
+   "what": [
+    "The fuse's opening current falls with temperature; the data sheet tells the user to apply its temperature curve on top of the 25% derating. Operating range -55 to 90 C."
+   ],
+   "part": [
+    "J1, F1, D1, D2, C1, C2"
+   ],
+   "source": [
+    "Littelfuse 466 Series data sheet (revised 05/18/15), Farnell copy; Temperature Re-rating Curve, note 1; PDF page 2"
+   ]
+  },
+  {
+   "reqs": [
+    "U24-2"
+   ],
+   "limit": "3 mm, 6 mm of copper: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U24-VDD",
+     "status": "PASS",
+     "text": "C39 (100nF) to U24.1: 1.5 mm apart, 2.2 mm of copper, loop 6.7 mm",
+     "level": "should"
+    },
+    {
+     "src": "C39-serves-U24.1",
+     "status": "PASS",
+     "text": "C39 (100nF) to U24.1: 1.5 mm apart, 2.2 mm of copper, loop 6.7 mm",
+     "level": "later"
+    },
+    {
+     "src": "C40-serves-U24.1",
+     "status": "PASS",
+     "text": "C40 (1uF) to U24.1: 2.0 mm apart, 4.2 mm of copper, loop 14.2 mm",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "The maker gives no distance for the bypass capacitors. Its layout figure draws both capacitors directly beside pin 1 (VDD), with the analog traces (VREF, VFB, VOUT, pins 2 to 4) leaving on one side and the digital lines (pins 5 to 7) on the other, and pin 8 going to a ground via. Measure the copper path from each capacitor pad to pin 1 and from its ground pad to pin 8, and compare with the figure (capacitor adjacent to the pin)."
+   ],
+   "part": [
+    "U24"
+   ],
+   "source": [
+    "SLAS429E 10.1 Layout Guidelines and 10.2 Figure 59 Layout Diagram, p.24 (the figure's labels were read from the rendered page; they are not in the PDF text layer)"
+   ]
+  },
+  {
+   "reqs": [
+    "U24-3"
+   ],
+   "limit": "pin 8 straight into the plane: a via within 1 mm",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "vias_near",
+     "status": "PASS",
+     "text": "U24.8: 1 vias of GND_L within 1 mm of the pad"
+    }
+   ],
+   "what": [
+    "The DAC has a single ground pin, so all of its analog and digital return current leaves through pin 8. The maker wants pin 8 tied directly to an analog ground plane that stays separate from the digital ground until the power-entry point. On a board with one common ground plane, check that pin 8 reaches the plane directly (short via) and that no digital or switching return current crosses the DAC, reference and op-amp area."
+   ],
+   "part": [
+    "U24"
+   ],
+   "source": [
+    "SLAS429E 10.1 Layout Guidelines, p.24"
+   ]
+  },
+  {
+   "reqs": [
+    "U24-5"
+   ],
+   "limit": "VFB joined to VOUT with no long stub: 3 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "U24.3 to U24.4: 0.1 mm apart, 0.7 mm of copper"
+    },
+    {
+     "src": "near",
+     "status": "INFO",
+     "text": "U24.4 to R26.1: 13.3 mm apart, 19.3 mm of copper"
+    }
+   ],
+   "what": [
+    "VFB (pin 3) must be tied to VOUT (pin 4). The maker notes that best accuracy comes from joining them at the load, so the join should be where the load (here the 1.00 kohm filter resistor) connects, with no long stub between pin 3 and pin 4."
+   ],
+   "part": [
+    "U24"
+   ],
+   "source": [
+    "SLAS429E 7.3.1.2 Output Amplifier, p.17; Pin Functions, p.3: 'For voltage output operation, tie to VOUT externally.'"
+   ]
+  },
+  {
+   "reqs": [
+    "U24-9"
+   ],
+   "limit": "digital lines within 0.6 mm of the analog ones for 3 mm or less: working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "L_CS/L_SCLK/L_MOSI runs 0.0 mm within 0.6 mm of VREF_2V5/DAC_OUT/OPA_IN; closest on one layer 2.26 mm at (92.4, 63.7, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "SYNC, SCLK and DIN (pins 5 to 7) are Schmitt-trigger inputs, so series resistors on the SPI lines are tolerated. Keep these three digital traces on their own side of the part, away from VREF, VFB and VOUT, as the layout figure shows."
+   ],
+   "part": [
+    "U24"
+   ],
+   "source": [
+    "SLAS429E Pin Functions table (pins 5, 6, 7), p.3, and Figure 59, p.24 (figure read from the rendered page)"
+   ]
+  },
+  {
+   "reqs": [
+    "U25-4"
+   ],
+   "limit": "3-5 mm: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U25.1-bypass",
+     "status": "PASS",
+     "text": "C42 (100nF) to U25.1: 1.5 mm apart, 2.1 mm of copper, loop 8.3 mm",
+     "level": "should"
+    },
+    {
+     "src": "C41-U25",
+     "status": "PASS",
+     "text": "C41.1 to U25.2: 1.5 mm apart, 2.3 mm of copper",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "Input and output capacitors as close to the part as possible; the layout example draws C_IN beside the IN pin, C_OUT beside the OUT pin and the GND pin going straight to a via into the ground plane. No distance is given."
+   ],
+   "part": [
+    "U25"
+   ],
+   "source": [
+    "SBVS032K 8.4.1 Layout Guidelines and Figure 8-6 Layout Example, p.25 (figure read from the rendered page)"
+   ]
+  },
+  {
+   "reqs": [
+    "U25-7"
+   ],
+   "limit": "short VREF trace: 20 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "U25.2 to U24.2: 7.4 mm of copper, 20 mohm, 3.2 nH, 0 layer changes, narrowest 0.20 mm"
+    }
+   ],
+   "what": [
+    "Short trace from the reference output to the converter's reference pin (here U24 pin 2) to limit noise pickup. Measure the VREF trace length."
+   ],
+   "part": [
+    "U25"
+   ],
+   "source": [
+    "SBVS032K 8.4.1 Layout Guidelines, p.25"
+   ]
+  },
+  {
+   "reqs": [
+    "U25-8"
+   ],
+   "limit": "not parallel to digital traces: 3 mm within 0.6 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "VREF_2V5 runs 0.0 mm within 0.6 mm of L_CS/L_SCLK/L_MOSI/DAC_SCLK/DAC_MOSI/DAC_CS; closest on one layer 2.26 mm at (89.9, 63.7, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "Keep the reference and other sensitive analog traces from running parallel to digital traces; cross only at right angles and only where unavoidable."
+   ],
+   "part": [
+    "U25"
+   ],
+   "source": [
+    "SBVS032K 8.4.1 Layout Guidelines, p.25"
+   ]
+  },
+  {
+   "reqs": [
+    "U25-10"
+   ],
+   "limit": "",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "MEETS",
+     "text": "Derived: 75 uA through 0.1 ohm of trace is under 10 uV."
+    }
+   ],
+   "what": [
+    "The maker measures load regulation with force and sense contacts at the output pin, so resistance in the trace to the load adds its own error. Derived, not a maker statement: with the DAC's reference current of 75 uA maximum, 0.1 ohm of trace adds under 10 uV, which is negligible."
+   ],
+   "part": [
+    "U25"
+   ],
+   "source": [
+    "SBVS032K 7.3.6 Load Regulation, p.20"
+   ]
+  },
+  {
+   "reqs": [
+    "U25-6"
+   ],
+   "limit": "solid ground plane under the reference",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U25: 100 % of its outline over GND_L on In1.Cu"
+    }
+   ],
+   "what": [
+    "Solid ground plane under and around the reference."
+   ],
+   "part": [
+    "U25"
+   ],
+   "source": [
+    "SBVS032K 8.4.1 Layout Guidelines, p.25"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-1"
+   ],
+   "limit": "3 mm, 6 mm of copper: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U26-V+",
+     "status": "PASS",
+     "text": "C45 (100nF) to U26.7: 1.3 mm apart, 2.7 mm of copper, loop 13.8 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "A low-ESR 0.1 uF ceramic capacitor from V+ (pin 7) to ground, as close to the part as possible. On a single supply one capacitor from V+ to ground is enough (V-, pin 4, is ground here). The board has 100 nF + 1 uF. No distance is given."
+   ],
+   "part": [
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 10.1 Layout Guidelines, p.31; also section 9, p.30"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-2",
+    "OPA-8"
+   ],
+   "limit": "4 mm, 8 mm of copper: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "R27@OPA_FB~U26.2",
+     "status": "PASS",
+     "text": "R27.2 to U26.2: 3.0 mm apart, 6.3 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "R28@OPA_FB~U26.2",
+     "status": "PASS",
+     "text": "R28.1 to U26.2: 3.1 mm apart, 4.4 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C44@OPA_FB~U26.2",
+     "status": "FAIL",
+     "text": "C44.2 to U26.2: 3.6 mm apart, 8.5 mm of copper",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "The feedback and gain resistors (30.1 kohm, 10.0 kohm) and the 22 pF sit close to the inverting input (pin 2) so that node has little stray capacitance. No distance is given.",
+    "TI's verified design states its own layout practice: input traces kept to a minimum and decoupling capacitors close to the power pins."
+   ],
+   "part": [
+    "TOPIC-OPAMP-LAYOUT",
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 10.1 Layout Guidelines and Figure 57, p.31",
+    "TI TIDU032C 5.1 PCB Layout, p.10"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-3",
+    "OPA-3",
+    "OPA-10"
+   ],
+   "limit": "inputs within 0.6 mm of supply or output for 3 mm or less: working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "OPA_IN/OPA_FB runs 0.0 mm within 0.6 mm of +12V_L/OPA_OUT/AOUT/GATE_DRV_L/GATE_OUT; closest on one layer 0.87 mm at (95.5, 68.1, 'F.Cu')"
+    },
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "OPA_IN runs 0.0 mm within 0.6 mm of OPA_FB; closest on one layer 1.07 mm at (97.5, 73.6, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "Input traces (pins 2 and 3, including the trace from the DAC filter) run as far as possible from the supply and output traces. Where they must meet, cross at right angles instead of running in parallel.",
+    "Traces to the inverting and non-inverting inputs must not run side by side; in general keep a gap of at least three trace widths between signal traces.",
+    "Analog power is bypassed to analog ground only, and digital traces stay out of the analog area (and the reverse)."
+   ],
+   "part": [
+    "TOPIC-OPAMP-LAYOUT",
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 10.1 Layout Guidelines, p.31",
+    "TI SLOA089 17.4.4.3 Trace-to-Trace Capacitors and Inductors, PDF page 20; 17.8.4 Routing",
+    "TI SLOA089 17.8.5 Bypass and 17.8.4 Routing (summary lists)"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-4",
+    "OPA-1"
+   ],
+   "limit": "input traces short: 10 mm; inverting node 15 mm of track: working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "C43.1 to U26.3: 6.3 mm of copper, 17 mohm, 2.7 nH, 0 layer changes, narrowest 0.20 mm"
+    },
+    {
+     "src": "net_copper",
+     "status": "PASS",
+     "text": "OPA_FB: 8.9 mm of track, 1.8 mm2, 0 vias, about 0.73 pF to the plane (against 22 pF across the feedback resistor)"
+    }
+   ],
+   "what": [
+    "Input traces as short as possible. Measure the trace from the 1.00 kohm / 1 nF filter to pin 3 and the inverting-node copper at pin 2.",
+    "Keep capacitance at the inverting input low: narrow trace, parts as close as possible to the pin. TI's worked example: a 0.75 mm x 7.5 mm trace over a plane 0.188 mm away is 1.1 pF; shortened to 2.5 mm and narrowed to 0.188 mm it is 0.1 pF."
+   ],
+   "part": [
+    "TOPIC-OPAMP-LAYOUT",
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 10.1 Layout Guidelines, p.31",
+    "TI SLOA089 17.4.4.2 Trace-to-Plane Capacitors, PDF pages 18 to 19"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-5",
+    "OPA-12"
+   ],
+   "limit": "",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "MEETS",
+     "text": "Optional guard ring: none. With 10 kohm and 30.1 kohm leakage is negligible."
+    }
+   ],
+   "what": [
+    "The maker suggests (does not require) a driven, low-impedance guard ring around critical traces to cut leakage from nearby traces at other potentials. With 10 kohm and 30.1 kohm resistors here leakage matters little; record whether a guard exists.",
+    "Guard ring: the only maker statement found is the one in the OPA197 data sheet (a suggestion, see U26-5). SLOA089 contains no guard-ring guidance."
+   ],
+   "part": [
+    "TOPIC-OPAMP-LAYOUT",
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 10.1 Layout Guidelines, p.31",
+    "TI OPA197 SBOS737C 10.1 Layout Guidelines, p.31"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-6",
+    "OPA-2"
+   ],
+   "limit": "ground plane under the amplifier (a cut under pin 2 is optional with C44 there)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U26: 95 % of its outline over GND_L on In1.Cu"
+    }
+   ],
+   "what": [
+    "Analog and digital grounds physically separated, with attention to where the ground current flows; the layout example puts a ground plane on another layer under the amplifier.",
+    "A further option is to remove the ground plane under the inverting input and its traces. SLOA013A lists the same remedy first. Record whether the plane is cut away under U26 pin 2 (not required when a feedback capacitor compensates the node, see OPA-4)."
+   ],
+   "part": [
+    "TOPIC-OPAMP-LAYOUT",
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 10.1 Layout Guidelines and Figure 57, p.31",
+    "TI SLOA089 17.4.4.2, PDF page 19; TI SLOA013A 4.1.2 item 1, p.11"
+   ]
+  },
+  {
+   "reqs": [
+    "U26-10"
+   ],
+   "limit": "TVS on the terminal side of the 49.9 ohm, at the terminal, no stub: 3 mm",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "D10@AOUT-inline",
+     "status": "FAIL",
+     "text": "D10@AOUT: 4.1 mm of copper from J3.3, on a 4.1 mm stub off the 21.4 mm run to R29@AOUT",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "For transients arriving on the cable, the maker's protection approach is a TVS together with a current-limiting resistor, so the part's own ESD diodes carry only limited current. The board has that order (output, 49.9 ohm, TVS at the terminal). Check that the TVS sits on the terminal side of the resistor, close to the terminal block, with a short path to ground. Derived, not a maker statement: an SMAJ12A clamps above the 12 V rail (its 12 V rating is a standoff voltage: unverified, from memory, its data sheet was not read here), so during a surge the difference drops across the 49.9 ohm into the output's diode to V+."
+   ],
+   "part": [
+    "U26"
+   ],
+   "source": [
+    "SBOS737C 7.3.7 Electrical Overstress, p.25 to 26"
+   ]
+  },
+  {
+   "reqs": [
+    "OPA-11"
+   ],
+   "limit": "short output run to the terminal: 30 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "R29.2 to J3.3: 21.4 mm of copper, 132 mohm, 16.7 nH, 2 layer changes, narrowest 0.20 mm"
+    }
+   ],
+   "what": [
+    "Analog circuitry sits close to the board's I/O connections, so the output run from the amplifier (through its 49.9 ohm) to the terminal block should be short and away from digital circuitry."
+   ],
+   "part": [
+    "TOPIC-OPAMP-LAYOUT"
+   ],
+   "source": [
+    "TI SLOA089 17.3.2 Other Ground Rules, PDF page 10"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-1",
+    "U27-2"
+   ],
+   "limit": "3 mm, 5 mm of copper: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U27-VDD",
+     "status": "PASS",
+     "text": "C50 (100nF) to U27.1: 1.5 mm apart, 2.9 mm of copper, loop 8.9 mm",
+     "level": "should"
+    },
+    {
+     "src": "C49-serves-U27.1",
+     "status": "PASS",
+     "text": "C49 (1uF 25V) to U27.1: 1.5 mm apart, 2.8 mm of copper, loop 9.9 mm",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "A 0.1 uF ceramic capacitor as close as possible to the VDD and GND pins (pins 1 and 2 are adjacent on the SOT-23-5), plus a larger low-ESR capacitor in parallel close by: 'such as 1 uF' in 9.3.1, 'few microfarads' in section 11. The board has 100 nF + 1 uF. No distance is given.",
+    "Bypass capacitors connect between VDD and GND with minimal trace length; the layout example draws the capacitor directly across pins 1 and 2."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 12.1 Layout Guidelines, p.21, and Figure 29, p.23 (figure read from the rendered page)",
+    "SLUSAY4D 9.3.1 VDD and Undervoltage Lockout, p.14; section 11 Power Supply Recommendations, p.21"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-3"
+   ],
+   "limit": "output loop: driver, 100 ohm, terminal and back (no number given)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "gate_loop",
+     "status": "INFO",
+     "text": "U27 OUT to R34 1.9 mm, R34 to J3.1 23.1 mm, return J3.2 to U27 GND 17.9 mm through the plane; 19 nH out"
+    }
+   ],
+   "what": [
+    "Keep the output current loop small: bypass capacitor, VDD pin, OUT pin, load, and back to the capacitor's ground. On this board the load is the 100 ohm resistor and the cable, so the loop to measure is capacitor to pin 1, pin 5 to the 100 ohm resistor to the terminal, and the ground return from the terminal back to pin 2 and the capacitor."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 12.1 Layout Guidelines, p.21"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-4"
+   ],
+   "limit": "output track over its return plane all the way",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "over_plane",
+     "status": "FAIL",
+     "text": "GATE_DRV_L/GATE_OUT: 40.3 mm of track, 5.1 mm not over GND_L"
+    }
+   ],
+   "what": [
+    "Route the output trace and its ground return next to or over each other."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 12.1 Layout Guidelines, p.21"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-5"
+   ],
+   "limit": "2 mm within 0.6 mm: working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "GATE_DRV_L runs 0.0 mm within 0.6 mm of NGATE/ARM_L; closest on one layer 1.00 mm at (88.1, 77.0, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "Keep the OUT trace (12 V swing, fast edges) away from the IN+ and IN- traces."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 12.1 Layout Guidelines, p.21"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-6",
+    "U27-7"
+   ],
+   "limit": "",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "MEASURED",
+     "text": "The driver returns through the GND_L plane, as a 4-layer board normally does; the maker's single-trace star is not met literally. Recorded, not judged."
+    }
+   ],
+   "what": [
+    "The driver's GND pin connects to the rest of the circuit at one point, by a short and wide path.",
+    "The maker wants the ground plane used as a shield only, tied to the star point by a single trace, and not as the path of the driver's load current. A four-layer board with one solid ground plane normally does carry that return current, so this is not met literally: record what the board does and whether the gate line's return current passes under the analog section."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 12.1 Layout Guidelines, p.21"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-8"
+   ],
+   "limit": "1 nF at a slow input if the layout is not ideal (conditional)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "cap_at_inputs",
+     "status": "INFO",
+     "text": "U27.3 (ARM_L): no capacitor; U27.4 (NGATE): no capacitor. The UCC27517's inputs have hysteresis; no 1 nF fitted"
+    }
+   ],
+   "what": [
+    "If an input is driven by a slow signal and the layout is not ideal, a 1 nF capacitor from that input pin to ground, very close to the part, is called necessary."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 9.3.3 Input Stage, p.15"
+   ]
+  },
+  {
+   "reqs": [
+    "U27-15"
+   ],
+   "limit": "series resistor at OUT; short run to the terminal: 30 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "R34@GATE_DRV_L~U27.5",
+     "status": "PASS",
+     "text": "R34.1 to U27.5: 1.5 mm apart, 1.9 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "R34.2 to J3.1: 23.1 mm of copper, 142 mohm, 18.0 nH, 2 layer changes, narrowest 0.20 mm"
+    }
+   ],
+   "what": [
+    "The maker's first rule is to put the driver right at its load. For this line-driver use the nearest equivalent is the 100 ohm resistor directly at OUT (the layout example draws the series resistor beside the OUT pin) and a short run to the terminal block."
+   ],
+   "part": [
+    "U27"
+   ],
+   "source": [
+    "SLUSAY4D 12.1 Layout Guidelines, p.21, and Figure 29, p.23 (figure read from the rendered page)"
+   ]
+  },
+  {
+   "reqs": [
+    "U10-15",
+    "U10-16"
+   ],
+   "limit": "timing parts at the pins (3 mm, 6 mm of copper) and away from fast lines: working limits",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "C14-rc",
+     "status": "PASS",
+     "text": "C14.2 to U10.7: 2.9 mm apart, 5.3 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C14-c",
+     "status": "PASS",
+     "text": "C14.1 to U10.6: 1.9 mm apart, 3.3 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C52-rc",
+     "status": "PASS",
+     "text": "C52.2 to U12.7: 2.5 mm apart, 4.5 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C52-c",
+     "status": "PASS",
+     "text": "C52.1 to U12.6: 1.8 mm apart, 3.0 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C60-rc",
+     "status": "FAIL",
+     "text": "C60.2 to U51.7: 5.2 mm apart, 7.8 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C61-rc",
+     "status": "FAIL",
+     "text": "C61.2 to U52.7: 5.2 mm apart, 17.7 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "C62@DW_C~U52.6",
+     "status": "FAIL",
+     "text": "C62.1 to U52.6: 10.3 mm apart, 17.3 mm of copper",
+     "level": "later"
+    },
+    {
+     "src": "R38@WDH_RC~U12.7",
+     "status": "PASS",
+     "text": "R38.2 to U12.7: 1.4 mm apart, 2.4 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "R60@HBP_RC~U51.7",
+     "status": "PASS",
+     "text": "R60.2 to U51.7: 1.4 mm apart, 2.4 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "R61@DW_RC~U52.7",
+     "status": "PASS",
+     "text": "R61.2 to U52.7: 1.4 mm apart, 5.7 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "WDS_RC/WDH_RC/HBP_RC/DW_RC/WDS_C/WDH_C/HBP_C/DW_C/DW_JP runs 0.0 mm within 0.6 mm of BUCK_SW/+24V/GATE_DRV_L/GATE_OUT/H_CLK/XY_CLK/DAC_SCLK/L_SCLK/XY_X/XY_Y; closest on one layer 11.56 mm at (84.2, 36.7, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "Lead length and placement of the timing parts: the Nexperia 74LVC1G123 data sheet says nothing. TI's data sheets for its '123 parts say to keep the wiring between the timing parts and the Cext and Rext/Cext pins as short as possible and to fit a high-frequency capacitor between VCC and GND. The 3.3 uF reached through a jumper header lengthens the REXT/CEXT node: measure that stub and the pin 6 / pin 7 trace lengths.",
+    "TI's application report for its '123 parts: timing parts close to the package and away from conductors that carry fast voltage or current transients (here: the gate driver output, the buck converter, encoder or step lines)."
+   ],
+   "part": [
+    "U10, U12, U51, U52"
+   ],
+   "source": [
+    "TI SCLA014, Setup Guidelines (PDF page 12)",
+    "TI SN74AHC123A SCLS352I, 7.1.1 Caution in Use, p.11 (same caution in SN74LV123A SCLS393Q)"
+   ]
+  },
+  {
+   "reqs": [
+    "U10-17",
+    "RC-11"
+   ],
+   "limit": "Q away from CLR: 3 mm within 0.6 mm (C15 already loads WD_CLR)",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "apart",
+     "status": "PASS",
+     "text": "SYNC_OK/HB_OK/P2_OK runs 0.0 mm within 0.6 mm of WD_CLR; closest on one layer 0.63 mm at (67.5, 14.4, 'F.Cu')"
+    },
+    {
+     "src": "apart",
+     "status": "FAIL",
+     "text": "DWELL_WIN runs 3.8 mm within 0.6 mm of GATE_DRV; closest on one layer 0.15 mm at (94.0, 40.2, 'F.Cu')"
+    }
+   ],
+   "what": [
+    "Same report: keep the Q output trace away from the CLR trace, because the falling Q edge can couple into CLR and restart the cycle; if they cannot be separated, 50 pF from CLR to ground usually cures it.",
+    "On a monostable, keep the Q trace away from the CLR trace or add 50 pF from CLR to ground (see U10-17); this is the only specific reset-line layout rule found."
+   ],
+   "part": [
+    "TOPIC-RC-AND-LONG-WIRES",
+    "U10, U12, U51, U52"
+   ],
+   "source": [
+    "TI SCLA014, Setup Guidelines (PDF page 12)",
+    "TI SCLA014, Setup Guidelines, PDF page 12"
+   ]
+  },
+  {
+   "reqs": [
+    "U10-20"
+   ],
+   "limit": "3 mm, 6 mm of copper: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U10.8-bypass",
+     "status": "PASS",
+     "text": "C16 (100nF) to U10.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
+     "level": "should"
+    },
+    {
+     "src": "U12.8-bypass",
+     "status": "PASS",
+     "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+     "level": "should"
+    },
+    {
+     "src": "U51.8-bypass",
+     "status": "PASS",
+     "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.7 mm",
+     "level": "should"
+    },
+    {
+     "src": "U52.8-bypass",
+     "status": "FAIL",
+     "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.5 mm of copper, loop 14.0 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Bypass capacitor: the Nexperia sheet states none. TI's version of the part asks for 0.1 uF from VCC to ground as close as possible to the part (pin 8 to pin 4)."
+   ],
+   "part": [
+    "U10, U12, U51, U52"
+   ],
+   "source": [
+    "TI SN74LVC1G123 SCES586E, 8.2.2 Detailed Design Procedure, p.15; section 9 Power Supply Recommendations, p.16"
+   ]
+  },
+  {
+   "reqs": [
+    "U10-1"
+   ],
+   "limit": "the jumper-selected capacitor also lands between pins 6 and 7",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "C62@DW_C~U52.6",
+     "status": "FAIL",
+     "text": "C62.1 to U52.6: 10.3 mm apart, 17.3 mm of copper",
+     "level": "later"
+    }
+   ],
+   "what": [
+    "Timing capacitor between CEXT (pin 6) and REXT/CEXT (pin 7); timing resistor from REXT/CEXT (pin 7) to VCC (Fig. 10). The logic diagram (Fig. 2) draws CEXT tied to ground inside the part. The jumper-selected 3.3 uF must also land between pins 6 and 7."
+   ],
+   "part": [
+    "U10, U12, U51, U52"
+   ],
+   "source": [
+    "74LVC1G123 Rev. 8, Table 3 Pin description, p.4; Fig. 10 Timing component connections, p.13; Fig. 2 Logic diagram, p.3 (figures read from the rendered pages)"
+   ]
+  },
+  {
+   "reqs": [
+    "U10-11",
+    "U10-12"
+   ],
+   "limit": "",
+   "verdict": "n/a",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "N/A",
+     "text": "Damping diode for a large timing capacitor at power-down: a circuit question (C62 through JP2). Passed to the gate review's list."
+    }
+   ],
+   "what": [
+    "Protection diode at power-down: the 74LVC1G123 data sheet does not mention one. The same maker's 74LV123 data sheet (sibling part) says a large timing capacitor can damage the part when VCC collapses quickly, because it discharges through the input protection diodes, and tells the designer to add a damping diode (Schottky or germanium; its Fig. 12 draws it in parallel with the timing resistor, anode at REXT/CEXT and cathode at VCC). No capacitance value is given for 'large'.",
+    "The same warning in the same maker's 74HC123 data sheet (sibling part), again without a capacitance value."
+   ],
+   "part": [
+    "U10, U12, U51, U52"
+   ],
+   "source": [
+    "Nexperia 74HC123; 74HCT123 Rev. 13, 11.3 Power-down considerations, p.14",
+    "Nexperia 74LV123 Rev. 11, 11.2.2 Power-down and Fig. 12, p.13 (figure read from the rendered page)"
+   ]
+  },
+  {
+   "reqs": [
+    "U11-2",
+    "U11-3",
+    "U11-4",
+    "U11-11",
+    "U11-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U11.5-bypass",
+     "status": "PASS",
+     "text": "C17 (100nF) to U11.5: 1.5 mm apart, 2.2 mm of copper, loop 13.5 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C17.1 to U11.5: 1.5 mm apart"
+    }
+   ],
+   "what": [
+    "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine."
+   ],
+   "part": [
+    "U11, U13, U54"
+   ],
+   "source": [
+    "SN74LVC1G08 SCES217AA 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines",
+    "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'"
+   ]
+  },
+  {
+   "reqs": [
+    "U13-2",
+    "U13-3",
+    "U13-4",
+    "U13-11",
+    "U13-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U13.5-bypass",
+     "status": "PASS",
+     "text": "C54 (100nF) to U13.5: 1.5 mm apart, 2.2 mm of copper, loop 9.4 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C54.1 to U13.5: 1.5 mm apart"
+    }
+   ],
+   "what": [],
+   "part": [],
+   "source": []
+  },
+  {
+   "reqs": [
+    "U54-2",
+    "U54-3",
+    "U54-4",
+    "U54-11",
+    "U54-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U54.5-bypass",
+     "status": "PASS",
+     "text": "C69 (100nF) to U54.5: 1.4 mm apart, 2.5 mm of copper, loop 13.7 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C69.1 to U54.5: 1.4 mm apart"
+    }
+   ],
+   "what": [],
+   "part": [],
+   "source": []
+  },
+  {
+   "reqs": [
+    "U50-2",
+    "U50-3",
+    "U50-4",
+    "U50-11",
+    "U50-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U50.5-bypass",
+     "status": "PASS",
+     "text": "C65 (100nF) to U50.5: 1.5 mm apart, 2.2 mm of copper, loop 9.4 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C65.1 to U50.5: 1.5 mm apart"
+    }
+   ],
+   "what": [
+    "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "This data sheet words the bypass placement more strongly than the others: physically close to the part and electrically close to both supply pins.",
+    "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine."
+   ],
+   "part": [
+    "U50"
+   ],
+   "source": [
+    "SN74LVC1G02 SCES213Y 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "SN74LVC1G02 SCES213Y 8.2.2 Detailed Design Procedure, step 1",
+    "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines",
+    "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'"
+   ]
+  },
+  {
+   "reqs": [
+    "U55-2",
+    "U55-3",
+    "U55-4",
+    "U55-11",
+    "U55-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U55.5-bypass",
+     "status": "PASS",
+     "text": "C70 (100nF) to U55.5: 1.4 mm apart, 2.3 mm of copper, loop 8.9 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C70.1 to U55.5: 1.4 mm apart"
+    }
+   ],
+   "what": [
+    "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine."
+   ],
+   "part": [
+    "U55, U57"
+   ],
+   "source": [
+    "SN74LVC1G11 SCES487J 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines",
+    "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'"
+   ]
+  },
+  {
+   "reqs": [
+    "U57-2",
+    "U57-3",
+    "U57-4",
+    "U57-11",
+    "U57-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U57.5-bypass",
+     "status": "PASS",
+     "text": "C72 (100nF) to U57.5: 1.4 mm apart, 2.2 mm of copper, loop 11.3 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C72.1 to U57.5: 1.4 mm apart"
+    }
+   ],
+   "what": [],
+   "part": [],
+   "source": []
+  },
+  {
+   "reqs": [
+    "U56-2",
+    "U56-3",
+    "U56-4",
+    "U56-11",
+    "U56-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U56.5-bypass",
+     "status": "PASS",
+     "text": "C71 (100nF) to U56.5: 1.4 mm apart, 2.2 mm of copper, loop 10.1 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C71.1 to U56.5: 1.4 mm apart"
+    }
+   ],
+   "what": [
+    "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "CLR is an ordinary CMOS input, not a Schmitt trigger, so the 10 ns/V limit applies to it as well: an RC power-on reset must not feed CLR directly. CLR low forces Q low whatever the clock does. CLK edges must also be fast and clean, since a slow or noisy clock edge can clock the flip-flop twice.",
+    "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine."
+   ],
+   "part": [
+    "U56"
+   ],
+   "source": [
+    "SN74LVC1G175 SCES560H 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines",
+    "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'",
+    "SN74LVC1G175 SCES560H section 3 Description, p.1; 5.3 Recommended Operating Conditions"
+   ]
+  },
+  {
+   "reqs": [
+    "U53-2",
+    "U53-3",
+    "U53-4",
+    "U53-11",
+    "U53-5"
+   ],
+   "limit": "3 mm, 6 mm of copper, no via between capacitor and pin: working limit; the maker gives no number",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U53.8-bypass",
+     "status": "PASS",
+     "text": "C68 (100nF) to U53.8: 1.4 mm apart, 2.4 mm of copper, loop 13.0 mm",
+     "level": "should"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C68.1 to U53.8: 1.4 mm apart"
+    }
+   ],
+   "what": [
+    "This data sheet states no maximum input transition time, so slow RC edges are allowed on these inputs. An input sitting between the rails still draws extra supply current, up to 500 uA per input at VCC - 0.6 V.",
+    "Unused inverter inputs must be tied to VCC or GND.",
+    "Input leakage is up to 5 uA. Derived, not a maker statement: that is up to 0.5 V across a 100 kohm resistor (just inside the 0.6 V minimum falling threshold) and up to 5 V across 1 Mohm, so a 1 Mohm resistor in an RC network has no guaranteed logic level at the specified maximum leakage (typical leakage is far lower, but that is not specified).",
+    "This 2013 data sheet has no layout section and no bypass capacitor statement. The nearest maker statement is the one in TI's current single-gate LVC data sheets: 0.1 uF near the supply pin (pin 8), with a short return to ground (pin 4)."
+   ],
+   "part": [
+    "U53"
+   ],
+   "source": [
+    "SN74LVC3G14 SCES367J Electrical Characteristics, row II, p.4",
+    "SN74LVC3G14 SCES367J Electrical Characteristics, row \u0394ICC, p.4; Recommended Operating Conditions (no \u0394t/\u0394v row)",
+    "SN74LVC3G14 SCES367J Recommended Operating Conditions, note (1), p.3 (refers to TI SCBA004)",
+    "TI SN74LVC1G08 SCES217AA 8.3 and 8.4.1 (same maker and family, other part)"
+   ]
+  },
+  {
+   "reqs": [
+    "U11-10",
+    "U50-10",
+    "U55-10",
+    "U56-10"
+   ],
+   "limit": "logic traces shorter than 12 cm (TI)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "longest_paths",
+     "status": "PASS",
+     "text": "longest pad-to-pad runs: IN2 109 mm, PERMIT 105 mm, IN1 103 mm, WD_HB 91 mm"
+    }
+   ],
+   "what": [
+    "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches."
+   ],
+   "part": [
+    "U11, U13, U54",
+    "U50",
+    "U55, U57",
+    "U56"
+   ],
+   "source": [
+    "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines, Signal trace geometry",
+    "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines, Signal trace geometry",
+    "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines, Signal trace geometry",
+    "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines, Signal trace geometry"
+   ]
+  },
+  {
+   "reqs": [
+    "DEC-2",
+    "DEC-7",
+    "DEC-12",
+    "DEC-13",
+    "RS-10",
+    "ISO-4"
+   ],
+   "limit": "each small capacitor's ground pad: a via at the pad (1 minimum, 2-3 better)",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "bypass_vias",
+     "status": "FAIL",
+     "text": "35 capacitors of 1 uF or less from a supply to ground: 32 have a ground via within 0.6 mm of the pad, 1 have two or more; none: C67, C66, C30"
+    }
+   ],
+   "what": [
+    "The capacitor's ground pad goes straight to the ground plane through a via at the pad (two or three vias for a lower impedance); a direct trace to the IC's ground pin is acceptable only when that pin is very near.",
+    "Every decoupling capacitor connects to a large-area ground plane through a via or a short trace.",
+    "Capacitor mounting rules from the PDN note: vias as close as possible to the capacitor pads, power and ground vias close to each other, short and wide surface traces from pad to via.",
+    "IC ground pins go directly to the ground plane; the correct decoupling drawing takes the 0.1 uF capacitor's ground side to the plane by its own via instead of along a trace. At least 75 % of the ground layer should remain copper, with no isolated islands or narrow necks.",
+    "A 100 nF bypass capacitor as close as possible to every IC, each with at least two vias to the ground plane.",
+    "Each end of a bypass capacitor gets two vias to its plane."
+   ],
+   "part": [
+    "TOPIC-DECOUPLING",
+    "U31, U23, U32",
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "Altera/Intel AN 574, capacitor mounting design rules, p.13",
+    "Analog Devices MT-031, p.3 (ground pins, Figure 2) and p.4 ('at least 75% should remain')",
+    "Analog Devices MT-101, Figure 2 summary, p.2",
+    "TI SCAA082A 2.4 Decoupling Capacitors, p.13",
+    "TI SLLA284G, section 4.6 item 10, p. 15",
+    "TI SLLA292A, section 5, p. 8"
+   ]
+  },
+  {
+   "reqs": [
+    "DEC-4"
+   ],
+   "limit": "bypass-loop trace no longer than 3x its width (one maker; not adopted as a limit elsewhere)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "bypass_trace_ratio",
+     "status": "INFO",
+     "text": "1 of 35 small capacitors have every track leaving the supply pad no longer than 3x its width"
+    }
+   ],
+   "what": [
+    "A measurable rule for the traces in the bypass loop: no longer than three times their width."
+   ],
+   "part": [
+    "TOPIC-DECOUPLING"
+   ],
+   "source": [
+    "TI SZZA009 2.2.4 Bypassing and Ferrite Beads, PDF page 14"
+   ]
+  },
+  {
+   "reqs": [
+    "DEC-6"
+   ],
+   "limit": "a 10 uF or larger capacitor within 51 mm of each IC supply pin",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "bulk_near",
+     "status": "FAIL",
+     "text": "50 IC supply pins; farther than 51 mm from 10 uF: U10.8 (+3V3) none on the rail, U11.5 (+3V3) none on the rail, U12.8 (+3V3) none on the rail, U13.5 (+3V3) none on the rail, U23.1 (+3V3) none on the rail, U23.7 (+3V3) none on the rail, U31.1 (+3V3) none on the rail, U32.1 (+3V3) none on the rail, U50.5 (+3V3) none on the rail, U51.2 (+3V3) none on the rail"
+    }
+   ],
+   "what": [
+    "Analog Devices separates two distances: the bulk capacitor (10 uF to 100 uF) within 2 inches of the chip, and the small capacitor (0.01 uF to 0.1 uF) as physically close to the power pins as possible."
+   ],
+   "part": [
+    "TOPIC-DECOUPLING"
+   ],
+   "source": [
+    "Analog Devices MT-101, Figure 2 summary, p.2: also 'A smaller cap (typ. 0.01 \u00b5F \u2013 0.1 \u00b5F) as physically close to the power pins of the chip as is possible.'"
+   ]
+  },
+  {
+   "reqs": [
+    "DEC-1",
+    "DEC-5",
+    "DEC-3"
+   ],
+   "limit": "",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "MEETS",
+     "text": "Row by row for each IC above and below; side stubs are measured by the decouple rules' path."
+    }
+   ],
+   "what": [
+    "The smallest-value capacitor goes as close as possible to the supply pin, because the trace between them is inductance in series with the capacitor. No distance is given.",
+    "Bypass loops as small as possible in both area and length.",
+    "The supply current must pass the capacitor pad on its way to the pin: route supply, then capacitor, then pin, and do not hang the capacitor on a side stub."
+   ],
+   "part": [
+    "TOPIC-DECOUPLING"
+   ],
+   "source": [
+    "TI SCAA082A 2.4 Decoupling Capacitors, p.13",
+    "TI SZZA009 2.2.4 Bypassing and Ferrite Beads, PDF page 14"
+   ]
+  },
+  {
+   "reqs": [
+    "MIX-2",
+    "ISO-12"
+   ],
+   "limit": "no track crosses a gap in the plane under it",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "split_cross",
+     "status": "FAIL",
+     "text": "58 stretches of 1.2 mm or more over no plane (own vias and single clearance holes ignored): WD_HB 28.3 mm (at 101,15.8 B.Cu), ETH_MOSI 14.5 mm (at 82.5,20.1 B.Cu), ETH_RST 12.1 mm (at 74,27.2 B.Cu), ETH_SCK 11.0 mm (at 78.6,22.7 B.Cu), ETH_CS 10.7 mm (at 76,25.1 B.Cu), ETH_MISO 10.6 mm (at 74.8,26.3 B.Cu), NFAULT 8.4 mm (at 74.6,36.4 B.Cu), BTN_RC 5.4 mm (at 85.2,32.7 B.Cu), +3V3_H 4.9 mm (at 34.6,54 B.Cu), BUCK_FB 4.8 mm (at 160.8,30.8 B.Cu), ARM 4.5 mm (at 113.5,7.4 B.Cu), IN4 4.5 mm (at 86.6,28.4 B.Cu), Y_N 4.3 mm (at 43.5,86.1 B.Cu), DWELL_WIN 3.7 mm (at 90.6,37 B.Cu)"
+    }
+   ],
+   "what": [
+    "No trace may cross a slot or split in a ground or power plane.",
+    "A signal line stays over one reference plane for its whole length; it never crosses the gap between zones except through the isolator. Fast lines stay away from the board edge."
+   ],
+   "part": [
+    "TOPIC-DAC-REFERENCE-LAYOUT",
+    "U31, U23, U32"
+   ],
+   "source": [
+    "Analog Devices AN-1109 Rev. 0, Recommended Design Practices, p. 10",
+    "TI SLYT499 (Part 1), p.4: this routing 'causes both radiation and crosstalk issues, it is not recommended'"
+   ]
+  },
+  {
+   "reqs": [
+    "MIX-1",
+    "MIX-3",
+    "MIX-5"
+   ],
+   "limit": "each domain's tracks stay over its own plane",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "domain_tracks",
+     "status": "PASS",
+     "text": "tracks that run over another domain's plane: none"
+    }
+   ],
+   "what": [
+    "Use one ground plane, divide the board into an analog and a digital area, and route each kind of signal only inside its own area on every layer, so digital return currents stay under their own traces.",
+    "Analog signals must not be routed through the digital area, and digital signals not through the analog area.",
+    "References, amplifiers and low-current converters are grounded and decoupled to the analog (quiet) part of the ground."
+   ],
+   "part": [
+    "TOPIC-DAC-REFERENCE-LAYOUT"
+   ],
+   "source": [
+    "Analog Devices MT-031, p.7",
+    "TI SLYT512 (Part 2), p.2"
+   ]
+  },
+  {
+   "reqs": [
+    "MIX-6"
+   ],
+   "limit": "",
+   "verdict": "n/a",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "N/A",
+     "text": "Sources disagree; the board has one plane per isolated domain."
+    }
+   ],
+   "what": [
+    "Sources disagree on the plane itself. The DAC8551 data sheet asks for a separate analog ground plane joined to digital ground only at the power-entry point; TI's later articles (SLYT499, SLYT512) prefer one unbroken plane with the board partitioned by placement. On a four-layer board with one solid ground plane the second approach is the one that can be checked: no splits under traces, and analog parts grouped away from digital and switching return paths."
+   ],
+   "part": [
+    "TOPIC-DAC-REFERENCE-LAYOUT"
+   ],
+   "source": [
+    "TI DAC8551 SLAS429E 10.1 Layout Guidelines, p.24; contrast with TI SLYT512, p.2"
+   ]
+  },
+  {
+   "reqs": [
+    "RC-8"
+   ],
+   "limit": "input fed from off the board: series resistor at the IC, capacitor on its IC side",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "C64@BTN_RC~U53.3",
+     "status": "PASS",
+     "text": "C64.1 to U53.3: 27.0 mm apart, 31.3 mm of copper",
+     "level": "later"
+    },
+    {
+     "src": "C64-J9",
+     "status": "PASS",
+     "text": "C64.1 to J9.1: 7.6 mm apart, 5.9 mm of copper",
+     "level": "later"
+    },
+    {
+     "src": "series_r_at_pin",
+     "status": "FAIL",
+     "text": "BTN_RC goes straight from the panel wire (J9) to U53.3; resistors on it: R63 (to +3V3). No series resistor at the pin (the gate review found the same)"
+    }
+   ],
+   "what": [
+    "For an input-only pin fed from off the board, TI's EMI report puts a small series resistor at the IC and a capacitor to ground on the IC side of that resistor, close to the pin; up to 1000 pF where edges need not be faster than 100 ns. It warns that reset and interrupt inputs need care so the filter does not break their function."
+   ],
+   "part": [
+    "TOPIC-RC-AND-LONG-WIRES"
+   ],
+   "source": [
+    "TI SZZA009 2.2.5 Keeping Noise Close to the Chip, PDF page 15"
+   ]
+  },
+  {
+   "reqs": [
+    "RC-12"
+   ],
+   "limit": "each wire entering the box: a small capacitor at the entry (< 1 nF)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "cable_caps",
+     "status": "INFO",
+     "text": "capacitor or TVS on each wire at the entry: J2 [CLK_N: D20; CLK_P: D20; ST_N: D25; ST_P: D25; SYNC_N: D21; SYNC_P: D21; X_N: D22; X_P: D22; Y_N: D23; Y_P: D23; Z_N: D24; Z_P: D24] J3 [AOUT: D10; GATE_OUT: D11] J4 [FIN1: nothing; FIN2: nothing; FIN3: nothing; FIN4: nothing] J9 [BTN_RC: C64]"
+    }
+   ],
+   "what": [
+    "Each wire that enters or leaves the enclosure gets a small capacitor (under 1000 pF) at the point where the cable meets the board, returned by a wide, short path to a large ground area tied to the chassis, so that noise and ESD picked up on the cable are diverted there. Applies to the panel-button wires and the laser cables."
+   ],
+   "part": [
+    "TOPIC-RC-AND-LONG-WIRES"
+   ],
+   "source": [
+    "TI SZZA009 2.5.5 Keeping Noise and Electrostatic Discharge (ESD) Out and 2.5.4 I/O Recommendations for Off-PCB Signals, PDF page 19"
+   ]
+  },
+  {
+   "reqs": [
+    "U31-2",
+    "U31-3",
+    "ISO-13"
+   ],
+   "limit": "2 mm (maker's number)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U31.1-bypass",
+     "status": "PASS",
+     "text": "C22 (100nF) to U31.1: 1.5 mm apart, 2.2 mm of copper, loop 8.8 mm",
+     "level": "should"
+    },
+    {
+     "src": "U31.16-bypass",
+     "status": "PASS",
+     "text": "C23 (100nF) to U31.16: 1.6 mm apart, 2.4 mm of copper, loop 9.1 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Each bypass capacitor is no more than 2 mm from its supply pin. This is the only distance the maker gives. It is a label in the typical application figure (titled for the CA-IS3742, drawn with 1 uF capacitors), repeated for VDDB.",
+    "The text adds that the capacitors go as close to the supply pins as possible; the sentence itself gives no number.",
+    "Chipanalog's own layout notes, written for its isolators with a built-in DC/DC converter, repeat the 2 mm bypass limit and ask for the vias to sit outside the capacitor, not between capacitor and pin. Shown here as supporting evidence for the 2 mm figure on U31 and U23."
+   ],
+   "part": [
+    "U31",
+    "U31, U23, U32"
+   ],
+   "source": [
+    "CA-IS374x data sheet v1.08, Figure 10-1, p. 20 (the VDDB side carries the label '2mm maximum from VDDB')",
+    "CA-IS374x data sheet v1.08, Section 10, p. 20",
+    "Chipanalog AN005 Rev1.0, p. 1 (the same limit is in AN027 Rev 1.0, pp. 3 and 5)"
+   ]
+  },
+  {
+   "reqs": [
+    "U23-2",
+    "U23-3"
+   ],
+   "limit": "2 mm (maker's number)",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U23.1-bypass",
+     "status": "FAIL",
+     "text": "C72 (100nF) to U23.1: 6.7 mm apart, 13.9 mm of copper, loop 26.3 mm",
+     "level": "should"
+    },
+    {
+     "src": "U23.16-bypass",
+     "status": "FAIL",
+     "text": "C47 (100nF) to U23.16: 2.4 mm apart, 3.5 mm of copper, loop 8.7 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Each bypass capacitor is no more than 2 mm from its supply pin (label in the typical application figure, drawn with 1 uF capacitors; the same label is given for VDDA).",
+    "The text adds that the capacitors go as close to the supply pins as possible; the sentence itself gives no number."
+   ],
+   "part": [
+    "U23"
+   ],
+   "source": [
+    "CA-IS374x data sheet v1.08, Figure 10-1, p. 20",
+    "CA-IS374x data sheet v1.08, Section 10, p. 20"
+   ]
+  },
+  {
+   "reqs": [
+    "U32-2"
+   ],
+   "limit": "2 mm (sister data sheet's number)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "U32.1-bypass",
+     "status": "PASS",
+     "text": "C24 (100nF) to U32.1: 1.7 mm apart, 1.8 mm of copper, loop 11.2 mm",
+     "level": "should"
+    },
+    {
+     "src": "U32.8-bypass",
+     "status": "PASS",
+     "text": "C25 (100nF) to U32.8: 1.7 mm apart, 2.7 mm of copper, loop 12.1 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Bypass capacitors as close to the supply pins as possible. This data sheet gives no distance: its Figures 10-1 and 10-2 show 0.1uF capacitors with no dimension. (The sister CA-IS374x data sheet from the same maker labels 2 mm maximum.)"
+   ],
+   "part": [
+    "U32"
+   ],
+   "source": [
+    "CA-IS372x data sheet v1.08, Section 10, p. 19"
+   ]
+  },
+  {
+   "reqs": [
+    "ISO-3"
+   ],
+   "limit": "capacitor at the pin on the same layer",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C22.1 to U31.1: 1.5 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C23.1 to U31.16: 1.6 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C37.1 to U23.1: 7.1 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C38.1 to U23.16: 5.9 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C24.1 to U32.1: 1.7 mm apart"
+    },
+    {
+     "src": "near",
+     "status": "PASS",
+     "text": "C25.1 to U32.8: 1.7 mm apart"
+    }
+   ],
+   "what": [
+    "The bypass capacitor's supply end connects directly to the isolator's supply pin (trace on the same layer, capacitor at the pin), with vias to the planes on the far side of the capacitor."
+   ],
+   "part": [
+    "U31, U23, U32"
+   ],
+   "source": [
+    "TI SLLA284G, section 4.6 item 10, p. 15"
+   ]
+  },
+  {
+   "reqs": [
+    "U31-8",
+    "ISO-1",
+    "ISO-2"
+   ],
+   "limit": "nothing under the package on any layer: the whole 6.8 mm between the pad rows free",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U31: between its pad rows (6.8 mm) the copper-free band is 3.4 mm wide; under the package: track of +5V on In2.Cu; pours: GND on B.Cu, GND on F.Cu, GND_H on B.Cu, GND_H on F.Cu"
+    }
+   ],
+   "what": [
+    "The wide-body package is rated at 8 mm external clearance and 8 mm external creepage across the barrier. Outer-layer copper of the two sides must not come closer than that if the rating is to be kept. The data sheet states no board keep-out itself; see ISO-1 and ISO-2.",
+    "Nothing runs under an isolator on any of the four layers: no trace, via, pad or plane between the two pin rows.",
+    "The planes of the two sides stop at the pin rows; the gap between them stays free of planes as well as traces. TI gives no width; the pad-to-pad gap of the Chipanalog land patterns is 8.10 mm (wide body) and 4.10 mm (narrow body), derived."
+   ],
+   "part": [
+    "U31",
+    "U31, U23, U32"
+   ],
+   "source": [
+    "CA-IS374x data sheet v1.08, Section 7.6 Insulation Specifications, p. 8 (CLR and CPG rows, W column)",
+    "TI SLLA284G, Figure 4-1, p. 10",
+    "TI SLLA284G, section 4.3, p. 11"
+   ]
+  },
+  {
+   "reqs": [
+    "U23-7"
+   ],
+   "limit": "as U31",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U23: between its pad rows (6.8 mm) the copper-free band is 3.4 mm wide; under the package: track of +5V on F.Cu; track of DAC_MOSI on F.Cu; track of GND_L on F.Cu; via of GND_L on all; track of IN1 on In2.Cu; track of IN2 on In2.Cu; track of LASER_PG on F.Cu; track of L_CS on F.Cu; track of L_CS on In2.Cu; via of L_CS on all; track of L_MOSI on F.Cu; track of L_MOSI on In2.Cu; via of L_MOSI on all; track of L_SCLK on F.Cu; track of L_SCLK on In2.Cu; via of L_SCLK on all; track of P2_OK on In2.Cu; pours: GND on B.Cu, GND on F.Cu, GND_L on B.Cu, GND_L on F.Cu"
+    }
+   ],
+   "what": [
+    "The wide-body package is rated at 8 mm external clearance and 8 mm external creepage across the barrier (the logic zone against the laser zone here). Outer-layer copper of the two sides must not come closer than that. The data sheet states no board keep-out itself; see ISO-1 and ISO-2."
+   ],
+   "part": [
+    "U23"
+   ],
+   "source": [
+    "CA-IS374x data sheet v1.08, Section 7.6 Insulation Specifications, p. 8 (CLR and CPG rows, W column)"
+   ]
+  },
+  {
+   "reqs": [
+    "U32-3"
+   ],
+   "limit": "nothing under the package: the whole 2.6 mm between the pad rows free",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "clear_under",
+     "status": "PASS",
+     "text": "U32: between its pad rows (2.6 mm) the copper-free band is 2.5 mm wide"
+    }
+   ],
+   "what": [
+    "The narrow SOIC-8 (S package) is rated at only 4 mm external clearance and 4 mm external creepage, half that of the wide-body parts. Outer-layer copper of the two sides must not come closer than that. The data sheet states no board keep-out itself; see ISO-1 and ISO-2."
+   ],
+   "part": [
+    "U32"
+   ],
+   "source": [
+    "CA-IS372x data sheet v1.08, Section 7.6 Insulation Specifications, p. 8 (CLR and CPG rows, S column)"
+   ]
+  },
+  {
+   "reqs": [
+    "ISO-10",
+    "ISO-11",
+    "ISO-14"
+   ],
+   "limit": "different-domain copper facing across less than 0.4 mm of board: none; gap on a layer 8 mm recommended",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "zone_overlap",
+     "status": "PASS",
+     "text": "different-domain pours facing across the thin prepreg: none. Closest gap between different grounds on one layer: 0V_F/GND 3.5 mm, 0V_F/GND_L 3.5 mm, GND/GND_H 3.5 mm, GND/GND_L 3.5 mm, GND_H/GND_L 3.5 mm"
+    }
+   ],
+   "what": [
+    "If ground planes of two zones are ever overlapped on inner layers to form a stitching capacitance (Analog Devices' method for emissions), the top and bottom layers under the isolator must still stay clear, and the overlap must be on inner layers only. This contradicts ISO-1; for plain signal isolators without a built-in DC/DC, no overlap is the simpler rule.",
+    "Where copper of two zones faces each other inside the board (same inner layer, or layer to layer), reinforced insulation needs at least 0.4 mm of board material between them.",
+    "Chipanalog's rule for the copper gap between the two grounds: not less than the spacing between the primary and secondary sides of the part, more than 8 mm recommended. The same note asks for more than 0.4 mm of board between overlapping planes of the two grounds."
+   ],
+   "part": [
+    "U31, U23, U32"
+   ],
+   "source": [
+    "Analog Devices AN-1109 Rev. 0, p. 10",
+    "Analog Devices AN-1109 Rev. 0, p. 7",
+    "Chipanalog AN005 Rev1.0, p. 3"
+   ]
+  },
+  {
+   "reqs": [
+    "ISO-7",
+    "ISO-8"
+   ],
+   "limit": "short traces to and from the isolators (no number)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "isolator_runs",
+     "status": "INFO",
+     "text": "longest run on each isolator line (mm): XY_CLK 148, XY_SYNC 143, XY_X 145, XY_Y 145, XY_STATUS 123, H_CLK 33, H_SYNC 26, H_X 21, H_Y 22, H_STATUS 42, L_SCLK 14, L_MOSI 14, L_CS 15"
+    }
+   ],
+   "what": [
+    "Traces between an isolator and the parts it talks to are short.",
+    "Neighboring signal traces are spaced at least three times their height above the ground plane."
+   ],
+   "part": [
+    "U31, U23, U32"
+   ],
+   "source": [
+    "TI SLLA284G, section 4.6 item 1, p. 14",
+    "TI SLLA284G, section 4.6 item 8, p. 15"
+   ]
+  },
+  {
+   "reqs": [
+    "U31-4",
+    "U31-5",
+    "U23-4",
+    "U23-5",
+    "ISO-5"
+   ],
+   "limit": "enables tied to their supply, not open",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "pins_tied",
+     "status": "PASS",
+     "text": "tied: U31.10 to +3V3_H, U23.7 to +3V3, U23.10 to +5V_L"
+    }
+   ],
+   "what": [
+    "ENB (pin 10) has an internal pull-up and enables the outputs when high or open, but the maker recommends tying an unused enable to a logic level in a noisy environment. Connect pin 10 to VDDB; do not leave it open next to a laser driver.",
+    "The Chinese edition of the same data sheet adds: to keep noise coupling low, if an enable pin is left open, no trace may be attached to it (so either tie it to a level, or leave the bare pad).",
+    "This part has two enables: ENA (pin 7) for the one output on side A and ENB (pin 10) for the three outputs on side B. Both have internal pull-ups, but the maker recommends tying unused enables to a logic level in a noisy environment: pin 7 to VDDA and pin 10 to VDDB. A low level puts the outputs in high impedance.",
+    "The Chinese edition of the same data sheet adds: if an enable pin is left open, no trace may be attached to it.",
+    "Enable pins are tied to their level by a via straight to the plane (active-high enables to the supply plane), not left open and not on a long trace."
+   ],
+   "part": [
+    "U23",
+    "U31",
+    "U31, U23, U32"
+   ],
+   "source": [
+    "CA-IS374x data sheet v1.08, Table 6-1 note 2, p. 5 (repeated under Tables 9-1 and 9-2, p. 19)",
+    "CA-IS374x data sheet v1.08, Table 9-1 note 3, p. 19 (same advice in Table 6-1 note 2, p. 5)",
+    "CA-IS374x data sheet, Chinese V1.05 (LCSC copy), pin description note 2, p. 4",
+    "TI SLLA284G, section 4.6 item 3, p. 14"
+   ]
+  },
+  {
+   "reqs": [
+    "U20-2",
+    "OPT-1",
+    "OPT-2",
+    "OPT-3"
+   ],
+   "limit": "within 10 mm; both leads together 20 mm (Avago) or 10 mm (Broadcom)",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U20.8-bypass",
+     "status": "FAIL",
+     "text": "C47 (100nF) to U20.8: 6.6 mm apart, 11.7 mm of copper, loop 16.5 mm",
+     "level": "should"
+    },
+    {
+     "src": "U21.8-bypass",
+     "status": "PASS",
+     "text": "C48 (100nF) to U21.8: 1.3 mm apart, 2.7 mm of copper, loop 10.9 mm",
+     "level": "should"
+    },
+    {
+     "src": "opto_leads",
+     "status": "PASS",
+     "text": "U20: C47 11.7 + 3.2 = 15.0 mm; U21: C48 2.7 + 6.7 = 9.4 mm (Avago 20 mm passes; Broadcom's 10 mm would not)"
+    }
+   ],
+   "what": [
+    "The capacitor goes as close as possible to the VCC and GND pins of the package. Everlight gives no distance. Other makers of the same part type do: see OPT-1 to OPT-3 (10 mm maximum, total lead length 20 mm or 10 mm).",
+    "Avago's recommended board layout for the 6N137 shows the 0.1 uF capacitor within 10 mm of the coupler, with the VCC bus on one side of the board and the ground bus on the other.",
+    "Avago's note to that figure limits the copper between the capacitor and the pins: both connections added together may be at most 20 mm.",
+    "Broadcom's current data sheet for the faster parts of the same family and pinout halves that: 10 mm total."
+   ],
+   "part": [
+    "U20, U21"
+   ],
+   "source": [
+    "Avago 6N137 data sheet AV02-0940EN, Figure 17 Recommended printed circuit board layout, p. 18",
+    "Avago 6N137 data sheet AV02-0940EN, note 5, p. 13",
+    "Broadcom AV02-0391EN, note under Figure 20, p. 16 (also p. 2)",
+    "Everlight 6N137 data sheet DPC-0000120 Rev. 8, note *3, p. 8"
+   ]
+  },
+  {
+   "reqs": [
+    "U20-8",
+    "OPT-9"
+   ],
+   "limit": "nothing between the rows (7.41 mm between pads)",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U20: between its pad rows (7.1 mm) the copper-free band is 3.4 mm wide; under the package: track of +5V on F.Cu; track of DAC_SCLK on B.Cu; track of DAC_SCLK on In2.Cu; via of DAC_SCLK on all; track of IN1 on In2.Cu; track of IN2 on In2.Cu; track of P2_OK on In2.Cu; pours: GND on B.Cu, GND on F.Cu, GND_L on B.Cu, GND_L on F.Cu"
+    },
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U21: between its pad rows (7.1 mm) the copper-free band is 3.4 mm wide; under the package: track of +5V on F.Cu; track of GND_L on F.Cu; via of GND_L on all; track of IN1 on In2.Cu; track of IN2 on In2.Cu; track of P2_OK on In2.Cu; pours: GND on B.Cu, GND on F.Cu, GND_L on B.Cu, GND_L on F.Cu"
+    }
+   ],
+   "what": [
+    "Recommended pads for the surface-mount lead form: 1.83 mm x 1.71 mm on a 2.54 mm pitch, 11.07 mm over the outside of the two rows. That leaves 7.41 mm between the inner pad ends of the input and output rows (11.07 - 2 x 1.83, derived). The maker calls the pads a reference only and gives no creepage figure or keep-out rule.",
+    "Capacitance from the LED pins to the output-side ground lets a common-mode step steal or inject LED current. Keep LED-side traces and copper away from output-side copper. Broadcom's circuit also splits the LED resistor in two, one in the anode and one in the cathode; the board has a single 150 ohm resistor."
+   ],
+   "part": [
+    "U20, U21"
+   ],
+   "source": [
+    "Broadcom AV02-0391EN, Application Information, p. 17",
+    "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Recommended pad layout for surface mount leadform, p. 12 (dimensions read from the drawing)"
+   ]
+  },
+  {
+   "reqs": [
+    "OPT-10",
+    "OPT-11"
+   ],
+   "limit": "ground plane under the output side",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U20 pins 5678: 100 % of its outline over GND_L on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U21 pins 5678: 100 % of its outline over GND_L on In1.Cu"
+    }
+   ],
+   "what": [
+    "A continuous ground plane under the output side; where that is not possible, the VCC trace and its return are short and run on top of each other on opposite sides of the board.",
+    "Vishay's fallback when there is no plane."
+   ],
+   "part": [
+    "U20, U21"
+   ],
+   "source": [
+    "Vishay Application Note 71, Board Layout Considerations, p. 5"
+   ]
+  },
+  {
+   "reqs": [
+    "U20-3",
+    "U20-7",
+    "OPT-5",
+    "OPT-7"
+   ],
+   "limit": "enable tied to VCC",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "pins_tied",
+     "status": "PASS",
+     "text": "tied: U20.7 to +5V_L, U21.7 to +5V_L"
+    }
+   ],
+   "what": [
+    "The enable input (pin 7, VE) has an internal pull-up; Everlight needs no external pull-up and its truth table shows the output enabled with pin 7 not connected. Other makers advise tying pin 7 to VCC for common-mode immunity: see OPT-5 and OPT-6.",
+    "Pins 1 and 4 are not connected. Leave them open, or tie them to the LED-side ground as one maker suggests for common-mode immunity (OPT-7). They must not be tied to anything on the output side.",
+    "Tie an unused enable pin (pin 7) to VCC (pin 8): it improves common-mode rejection.",
+    "The two unconnected pins on the LED side (1 and 4) may be tied to the LED-side ground to shield the input."
+   ],
+   "part": [
+    "U20, U21"
+   ],
+   "source": [
+    "Avago 6N137 data sheet AV02-0940EN, note 19, p. 13",
+    "Broadcom AV02-0391EN, Figure 21, p. 16",
+    "Everlight 6N137 data sheet DPC-0000120 Rev. 8, Pin Configuration, p. 1",
+    "Everlight 6N137 data sheet DPC-0000120 Rev. 8, note *4, p. 8; truth table, p. 1"
+   ]
+  },
+  {
+   "reqs": [
+    "U41-4"
+   ],
+   "limit": "nothing between the rows (4.85 mm between pads)",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U41: between its pad rows (3.9 mm) the copper-free band is 3.4 mm wide; pours: 0V_F on F.Cu, GND on F.Cu"
+    },
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U42: between its pad rows (3.9 mm) the copper-free band is 3.4 mm wide; pours: 0V_F on F.Cu, GND on F.Cu"
+    },
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U43: between its pad rows (3.9 mm) the copper-free band is 3.4 mm wide; pours: 0V_F on F.Cu, GND on F.Cu"
+    },
+    {
+     "src": "clear_under",
+     "status": "FAIL",
+     "text": "U44: between its pad rows (3.9 mm) the copper-free band is 3.4 mm wide; pours: 0V_F on F.Cu, GND on F.Cu"
+    }
+   ],
+   "what": [
+    "Recommended pads: 1.5 mm x 0.6 mm on a 2.54 mm pitch, with 4.85 mm between the inner ends of the input and output pads and 7.85 mm over the outside. The 4.85 mm gap is the creepage the footprint offers between the 24 V field side and the 3.3 V logic side; copper or longer pads between the rows reduce it. The maker states no keep-out rule and no creepage figure."
+   ],
+   "part": [
+    "U41, U42, U43, U44"
+   ],
+   "source": [
+    "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, p. 7 (dimensions read from the drawing)"
+   ]
+  },
+  {
+   "reqs": [
+    "U41-1"
+   ],
+   "limit": "reverse diode across the LED (circuit: fitted); near it: 10 mm, working limit",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "min_gap",
+     "status": "INFO",
+     "text": "closest: D51 to U41, 1.5 mm pad to pad"
+    },
+    {
+     "src": "min_gap",
+     "status": "INFO",
+     "text": "closest: D54 to U44, 1.1 mm pad to pad"
+    }
+   ],
+   "what": [
+    "The input LED is not made to be reverse biased and its reverse rating is only 6 V, so a field input wired backward at 24 V would exceed it. A diode across the LED (D51-D54, cathode to pin 1, anode to pin 2) must hold the reverse voltage below 6 V, and the 4.7 k resistor must stay in series with the pair."
+   ],
+   "part": [
+    "U41, U42, U43, U44"
+   ],
+   "source": [
+    "Everlight EL357N-G data sheet DPC-0000014 Rev. 10, note under Electro-Optical Characteristics, p. 3; reverse voltage 6 V in Absolute Maximum Ratings, p. 2"
+   ]
+  },
+  {
+   "reqs": [
+    "U33-2"
+   ],
+   "limit": "3 mm, 6 mm of copper: working limit; the maker gives no number",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "U33.8-bypass",
+     "status": "PASS",
+     "text": "C26 (100nF) to U33.8: 1.7 mm apart, 2.4 mm of copper, loop 11.7 mm",
+     "level": "should"
+    },
+    {
+     "src": "U34.8-bypass",
+     "status": "FAIL",
+     "text": "C27 (100nF) to U34.8: 6.3 mm apart, 10.8 mm of copper, loop 20.1 mm",
+     "level": "should"
+    },
+    {
+     "src": "U35.8-bypass",
+     "status": "FAIL",
+     "text": "C28 (100nF) to U35.8: 6.3 mm apart, 10.0 mm of copper, loop 19.3 mm",
+     "level": "should"
+    },
+    {
+     "src": "U36.8-bypass",
+     "status": "FAIL",
+     "text": "C29 (100nF) to U36.8: 6.3 mm apart, 9.7 mm of copper, loop 19.0 mm",
+     "level": "should"
+    },
+    {
+     "src": "U38.8-bypass",
+     "status": "PASS",
+     "text": "C31 (100nF) to U38.8: 1.3 mm apart, 2.8 mm of copper, loop 10.3 mm",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Bypass capacitor as close to the supply pin as possible. The maker gives no distance."
+   ],
+   "part": [
+    "U33, U34, U35, U36, U38"
+   ],
+   "source": [
+    "MaxLinear AN-293, Tip #1, p. 1 (PDF p. 5)"
+   ]
+  },
+  {
+   "reqs": [
+    "U33-3",
+    "RS-4",
+    "RS-5",
+    "RS-6",
+    "D20-6"
+   ],
+   "limit": "10-20 ohm in each bus line between the TVS and the transceiver",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "series_r_bus",
+     "status": "FAIL",
+     "text": "bus lines run from the TVS straight to the transceiver pins; resistors on them are bias or terminator only: CLK_P: -, CLK_N: -, SYNC_P: -, SYNC_N: -, X_P: -, X_N: -, Y_P: -, Y_N: -, ST_P: R21/R20, ST_N: R20/R22"
+    }
+   ],
+   "what": [
+    "The bus pins A and B are rated only to +/-15 V (absolute maximum) and the part's ESD rating is 2 kV human body model, with no IEC 61000-4-2 rating. Everything that comes in on the DB-25 must be clamped and current limited before it reaches pins 6 and 7: see D20-6 and RS-4 to RS-7.",
+    "A transceiver with a low ESD rating, such as the SP3485 at 2 kV, gets a surge-rated resistor of 10 to 20 ohm in each bus line between the TVS and its bus pins.",
+    "A second maker gives the same value and position for the series resistors: between the TVS and the transceiver.",
+    "Chipanalog's reference circuits for an isolated RS-485/RS-422 port draw a 10 ohm resistor in each bus line with the TVS on the cable side of it.",
+    "The clamp is asymmetric and well above what the transceiver tolerates: with a line positive it is 19.0 V at 1 A and 30 V at 30 A; with a line negative 11.0 V at 1 A and 17 V at 34 A. The SP3485 bus pins are rated +/-15 V. Semtech allows a series resistor; other makers ask for 10 to 20 ohm between the TVS and the transceiver (RS-4 to RS-6). Check whether the board has them."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25",
+    "U33, U34, U35, U36, U38",
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "Analog Devices AN-960 Rev. 0, p. 9, Figures 15 and 16",
+    "Chipanalog AN006 Rev1.0, Fig. 1, p. 2 (figure labels only)",
+    "MaxLinear SP3485 data sheet Rev. 2.0.2, Absolute Maximum Ratings and ESD Rating, p. 2",
+    "Semtech SM712 data sheet Rev 6.0, Application Information, data sheet p. 5; clamping values from the ProTek PSM712 data sheet 05094.R8, p. 2",
+    "TI SLLA292A, section 5, p. 8"
+   ]
+  },
+  {
+   "reqs": [
+    "U33-4",
+    "U33-6",
+    "RS-11",
+    "RS-12",
+    "RS-16",
+    "RS-17"
+   ],
+   "limit": "terminator and bias at the receiver (values: circuit reviews)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "R20-A",
+     "status": "PASS",
+     "text": "R20.1 to U38.6: 1.3 mm apart, 2.7 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "R20-B",
+     "status": "PASS",
+     "text": "R20.2 to U38.7: 3.1 mm apart, 4.9 mm of copper",
+     "level": "should"
+    },
+    {
+     "src": "R21@ST_P~U38.6",
+     "status": "INFO",
+     "text": "R21.2 to U38.6: 2.1 mm apart, 4.8 mm of copper",
+     "level": "info"
+    },
+    {
+     "src": "R22@ST_N~U38.7",
+     "status": "INFO",
+     "text": "R22.1 to U38.7: 3.3 mm apart, 5.1 mm of copper",
+     "level": "info"
+    }
+   ],
+   "what": [
+    "The data sheet text promises a High receiver output only when the inputs are left unconnected. With the 120 ohm terminator fitted, an idle or unplugged STATUS pair sits near 0 V differential, so the bias resistors must hold A above B by more than the threshold. Note that the maker's documents disagree: Table 2 on the same page lists -50 mV and 'Open/Shorted' as output High, while the electrical table gives -0.2 V to +0.2 V and AN-291 lists the SP3485 as standard fail-safe. Design to the +0.2 V threshold.",
+    "MaxLinear lists the SP3485 as a standard fail-safe receiver, which handles open inputs only; with a terminator on the pair it needs a pull-up on A and a pull-down on B.",
+    "RS-422 has one driver per pair, so each pair is terminated once, at the receiver end. On this board that means 120 ohm across A-B at U38 for STATUS, and no terminator on the board for the driven pairs (their termination belongs at the scan head; SCANLAB's public sheets do not say what the head contains).",
+    "The terminator must match the cable within 20 %. The bias resistors appear in parallel with it: 120 ohm with 680 + 680 ohm is 110 ohm (derived), still inside the band for a 120 ohm cable.",
+    "Bias for an idle terminated pair: the differential voltage must exceed the 200 mV threshold by the expected noise. TI's own example aims at 250 mV. The board's 254 mV at minimum supply just meets that example and has no spare margin beyond it.",
+    "Analog Devices' check of the same thing: with a 120 ohm terminator the bias resistors must be at most 960 ohm each at 3 V (930 ohm at 3.3 V, derived) to reach 200 mV, and lower values give more margin. The pull-up and pull-down sit together at one place on the pair, here at U38."
+   ],
+   "part": [
+    "U33, U34, U35, U36, U38",
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "Analog Devices AN-960 Rev. 0, Open Fail-Safe, p. 6",
+    "Analog Devices AN-960 Rev. 0, p. 5",
+    "MaxLinear AN-291, section 1.0, p. 2 (PDF p. 7); Table 1, p. 7 (PDF p. 12) lists the SP3485 under Standard Fail-Safe",
+    "MaxLinear SP3485 data sheet Rev. 2.0.2, Receiver description and Table 2, p. 7",
+    "TI SLLA070D, section 4, p. 13",
+    "TI SLLA272D, section 7, p. 4"
+   ]
+  },
+  {
+   "reqs": [
+    "U33-11"
+   ],
+   "limit": "solid plane under the transceivers",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "plane_under",
+     "status": "FAIL",
+     "text": "U33: 94 % of its outline over GND_H on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "FAIL",
+     "text": "U34: 90 % of its outline over GND_H on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "FAIL",
+     "text": "U35: 94 % of its outline over GND_H on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "FAIL",
+     "text": "U36: 94 % of its outline over GND_H on In1.Cu"
+    },
+    {
+     "src": "plane_under",
+     "status": "PASS",
+     "text": "U38: 96 % of its outline over GND_H on In1.Cu"
+    }
+   ],
+   "what": [
+    "Solid ground and power planes under the transceivers, not routed ground and power traces."
+   ],
+   "part": [
+    "U33, U34, U35, U36, U38"
+   ],
+   "source": [
+    "MaxLinear AN-293, Tip #1, p. 1 (PDF p. 5)"
+   ]
+  },
+  {
+   "reqs": [
+    "U33-12",
+    "RS-9"
+   ],
+   "limit": "no via in a bus line",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.14 to U33.6: 23.0 mm of copper, 112 mohm, 16.7 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.1 to U33.7: 20.1 mm of copper, 98 mohm, 14.7 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.15 to U34.6: 21.3 mm of copper, 104 mohm, 15.5 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.2 to U34.7: 18.2 mm of copper, 88 mohm, 13.3 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.16 to U35.6: 22.8 mm of copper, 111 mohm, 16.6 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.3 to U35.7: 22.2 mm of copper, 88 mohm, 16.5 nH, 3 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.17 to U36.6: 20.5 mm of copper, 100 mohm, 15.0 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.4 to U36.7: 22.0 mm of copper, 49 mohm, 12.0 nH, 3 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.19 to U38.6: 28.4 mm of copper, 139 mohm, 20.6 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.6 to U38.7: 22.4 mm of copper, 81 mohm, 13.1 nH, 2 layer changes, narrowest 0.25 mm"
+    }
+   ],
+   "what": [
+    "No vias or pads in the path of the fast signals.",
+    "The A/B pairs run on the top layer from J2 through the TVS pads to the transceiver without changing layer."
+   ],
+   "part": [
+    "U33, U34, U35, U36, U38",
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "MaxLinear AN-293, Tip #3, p. 4 (PDF p. 8)",
+    "TI SLLA292A, section 5, p. 7"
+   ]
+  },
+  {
+   "reqs": [
+    "TVS-4"
+   ],
+   "limit": "no via between the connector pin and its TVS",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.14 to D20.2: 10.7 mm of copper, 53 mohm, 8.3 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "J2.1 to D20.1: 4.1 mm of copper, 9 mohm, 1.6 nH, 0 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.15 to D21.2: 8.6 mm of copper, 42 mohm, 6.7 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "J2.2 to D21.1: 5.1 mm of copper, 11 mohm, 2.0 nH, 0 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "PASS",
+     "text": "J2.16 to D22.2: 7.7 mm of copper, 17 mohm, 3.0 nH, 0 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.3 to D22.1: 8.0 mm of copper, 19 mohm, 6.7 nH, 3 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.17 to D23.2: 9.8 mm of copper, 48 mohm, 7.6 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.4 to D23.1: 7.8 mm of copper, 19 mohm, 6.5 nH, 3 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.19 to D25.2: 13.7 mm of copper, 67 mohm, 10.3 nH, 2 layer changes, narrowest 0.25 mm"
+    },
+    {
+     "src": "path",
+     "status": "FAIL",
+     "text": "J2.6 to D25.1: 11.7 mm of copper, 58 mohm, 9.0 nH, 2 layer changes, narrowest 0.25 mm"
+    }
+   ],
+   "what": [
+    "No via between the connector pin and the TVS. If the line must change layer, it does so after the TVS."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25, D10, D11, J2, J3"
+   ],
+   "source": [
+    "TI SLVA680A, section 2.3, p. 7"
+   ]
+  },
+  {
+   "reqs": [
+    "RS-1",
+    "TVS-12",
+    "TVS-13",
+    "D20-1",
+    "D20-2",
+    "TVS-1",
+    "TVS-2",
+    "TVS-3",
+    "TVS-9",
+    "TVS-10",
+    "TVS-14",
+    "RS-13"
+   ],
+   "limit": "TVS first after the connector (20 mm of copper), in line (stub 3 mm): working limits; stub under 75 mm for 5 ns edges",
+   "verdict": "partly",
+   "rating": "later",
+   "results": [
+    {
+     "src": "D20@CLK_P-inline",
+     "status": "PASS",
+     "text": "D20@CLK_P: 10.7 mm of copper from J2.14, on a 1.4 mm stub off the 23.0 mm run to U33.6",
+     "level": "should"
+    },
+    {
+     "src": "D20@CLK_N-inline",
+     "status": "FAIL",
+     "text": "D20@CLK_N: 4.1 mm of copper from J2.1, on a 4.1 mm stub off the 20.1 mm run to U33.7",
+     "level": "should"
+    },
+    {
+     "src": "D21@SYNC_P-inline",
+     "status": "PASS",
+     "text": "D21@SYNC_P: 8.6 mm of copper from J2.15, on a 1.4 mm stub off the 21.3 mm run to U34.6",
+     "level": "should"
+    },
+    {
+     "src": "D21@SYNC_N-inline",
+     "status": "FAIL",
+     "text": "D21@SYNC_N: 5.1 mm of copper from J2.2, on a 5.1 mm stub off the 18.2 mm run to U34.7",
+     "level": "should"
+    },
+    {
+     "src": "D22@X_P-inline",
+     "status": "FAIL",
+     "text": "D22@X_P: 7.7 mm of copper from J2.16, on a 7.7 mm stub off the 22.8 mm run to U35.6",
+     "level": "should"
+    },
+    {
+     "src": "D22@X_N-inline",
+     "status": "PASS",
+     "text": "D22@X_N: 8.0 mm of copper from J2.3, on a 0.7 mm stub off the 22.2 mm run to U35.7",
+     "level": "should"
+    },
+    {
+     "src": "D23@Y_P-inline",
+     "status": "PASS",
+     "text": "D23@Y_P: 9.8 mm of copper from J2.17, on a 1.6 mm stub off the 20.5 mm run to U36.6",
+     "level": "should"
+    },
+    {
+     "src": "D23@Y_N-inline",
+     "status": "PASS",
+     "text": "D23@Y_N: 7.8 mm of copper from J2.4, on a 0.0 mm stub off the 22.0 mm run to U36.7",
+     "level": "should"
+    },
+    {
+     "src": "D25@ST_P-inline",
+     "status": "PASS",
+     "text": "D25@ST_P: 13.7 mm of copper from J2.19, on a 0.9 mm stub off the 28.4 mm run to U38.6",
+     "level": "should"
+    },
+    {
+     "src": "D25@ST_N-inline",
+     "status": "PASS",
+     "text": "D25@ST_N: 11.7 mm of copper from J2.6, on a 0.0 mm stub off the 22.4 mm run to U38.7",
+     "level": "should"
+    }
+   ],
+   "what": [
+    "Order along each line from the DB-25 inward: connector pin, TVS, then (after some trace length) the series resistors, terminator and transceiver. The TVS is the first thing on the board.",
+    "Littelfuse: the suppressor is the first component a transient meets on the board, directly behind the connector. Series resistors, filters and terminators therefore come after it, on the IC side.",
+    "Nexperia: protection close to the entry point, connected without stubs, and extra inductance or resistance between the protection and the IC helps. This is the reason for putting series resistance after the TVS.",
+    "Each array sits next to the connector whose lines it protects, not next to the transceiver. The ProTek data sheet has no layout text; this and the next four items are from Semtech's data sheet for the original SM712. No distance is given.",
+    "The connection from each protected line to its TVS pin is as short as possible: the line should run through the pad, with no branch trace to the diode.",
+    "The TVS sits as near the connector (or terminal block) as the design rules allow.",
+    "The protected IC is much farther from the TVS than the TVS is from the connector.",
+    "No stub to the TVS: the trace from the connector runs into the TVS pad and leaves from the same pad toward the IC.",
+    "Semtech: TVS near the interface connector, shortest possible trace from the TVS to the line, ground straight into the plane with several vias. It also gives a number for the cost of trace inductance.",
+    "onsemi: TVS next to the I/O connector, with a shorter trace from the connector to the TVS than from the connector to the IC.",
+    "ROHM: TVS immediately next to the connector, and its ground side on a low-impedance path to the supply or chassis ground, not on the thin ground of the signal IC.",
+    "Anything hanging off a pair is a stub and must be electrically shorter than one tenth of the driver's rise time. For the SP3485's 5 ns typical edge and about half the speed of light on FR-4 that is roughly 75 mm (derived). It covers the trace that runs on from the terminator to U38's pins, any branch to a TVS pad, and test points."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25",
+    "D20, D21, D22, D23, D24, D25, D10, D11, J2, J3",
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "Littelfuse TVS Diode Array Product Catalog and Design Guide (rev. 02/23/17), Design Consideration, PDF p. 56",
+    "Nexperia ESD Application Handbook (2018), section 4.8, printed pp. 56-57 (PDF p. 29)",
+    "ROHM application note 66AN067E Rev.001, guideline 2, p. 5",
+    "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5",
+    "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5 (PDF p. 13 of the Farnell copy)",
+    "Semtech, Five Frequently Asked Questions about System Level Transient Voltage Protection, question 5, p. 5",
+    "TI SLLA272D, section 6, p. 3",
+    "TI SLLA292A, section 5, p. 8",
+    "TI SLVA680A, section 2.1 summary, p. 4",
+    "onsemi AND8232/D Rev. 1, Location, p. 1"
+   ]
+  },
+  {
+   "reqs": [
+    "RS-2",
+    "TVS-5",
+    "D20-3",
+    "D20-4"
+   ],
+   "limit": "two or more ground vias within 1 mm of each TVS ground pin",
+   "verdict": "misses",
+   "rating": "later",
+   "results": [
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D20.3: 1 vias of GND_H within 1 mm of the pad"
+    },
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D21.3: 1 vias of GND_H within 1 mm of the pad"
+    },
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D22.3: 1 vias of GND_H within 1 mm of the pad"
+    },
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D23.3: 1 vias of GND_H within 1 mm of the pad"
+    },
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D25.3: 1 vias of GND_H within 1 mm of the pad"
+    },
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D10.2: 1 vias of GND_L within 1 mm of the pad"
+    },
+    {
+     "src": "vias_near",
+     "status": "FAIL",
+     "text": "D11.2: 1 vias of GND_L within 1 mm of the pad"
+    }
+   ],
+   "what": [
+    "Each TVS ground pin has several vias to the ground plane, so that its path to ground has less inductance than the signal trace on to the transceiver.",
+    "The TVS ground pin connects to a ground plane on its own layer that is stitched to the plane on the next layer, with one via immediately next to the pin.",
+    "Pin 3 goes straight into a ground plane, not through a long single ground trace.",
+    "No long single-trace ground returns, ground planes wherever possible, and all loops kept small."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25",
+    "D20, D21, D22, D23, D24, D25, D10, D11, J2, J3",
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5",
+    "TI SLLA292A, section 5, p. 8",
+    "TI SLVA680A, section 2.4, p. 7"
+   ]
+  },
+  {
+   "reqs": [
+    "TVS-7"
+   ],
+   "limit": "no unprotected track between connector and TVS",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "corridor",
+     "status": "PASS",
+     "text": "J2.14 to D20.2: no other net's track in the strip"
+    },
+    {
+     "src": "corridor",
+     "status": "PASS",
+     "text": "J2.1 to D20.1: no other net's track in the strip"
+    },
+    {
+     "src": "corridor",
+     "status": "PASS",
+     "text": "J3.1 to D11.1: no other net's track in the strip"
+    },
+    {
+     "src": "corridor",
+     "status": "PASS",
+     "text": "J3.3 to D10.1: no other net's track in the strip"
+    }
+   ],
+   "what": [
+    "No unprotected trace runs through the area between the connector and the TVS, and the trace there is straight (corners 45 degrees at most)."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25, D10, D11, J2, J3"
+   ],
+   "source": [
+    "TI SLVA680A, section 2.2, p. 6 (same list in SLVAEX9B, p. 4)"
+   ]
+  },
+  {
+   "reqs": [
+    "RS-15"
+   ],
+   "limit": "pairs side by side and matched: 10 mm, working limit (5 ns edges)",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "pair",
+     "status": "PASS",
+     "text": "J2.14 to U33.6: 23.0 mm, 2 layer changes; J2.1 to U33.7: 20.1 mm, 2 layer changes"
+    },
+    {
+     "src": "pair",
+     "status": "PASS",
+     "text": "J2.15 to U34.6: 21.3 mm, 2 layer changes; J2.2 to U34.7: 18.2 mm, 2 layer changes"
+    },
+    {
+     "src": "pair",
+     "status": "PASS",
+     "text": "J2.16 to U35.6: 22.8 mm, 2 layer changes; J2.3 to U35.7: 22.2 mm, 3 layer changes"
+    },
+    {
+     "src": "pair",
+     "status": "PASS",
+     "text": "J2.17 to U36.6: 20.5 mm, 2 layer changes; J2.4 to U36.7: 22.0 mm, 3 layer changes"
+    },
+    {
+     "src": "pair",
+     "status": "PASS",
+     "text": "J2.19 to U38.6: 28.4 mm, 2 layer changes; J2.6 to U38.7: 22.4 mm, 2 layer changes"
+    }
+   ],
+   "what": [
+    "The two traces of a pair run side by side with constant spacing and equal length from connector to transceiver, and the two pins of a pair are neighbors on the connector."
+   ],
+   "part": [
+    "U33, U34, U35, U36, U38, D20, D21, D22, D23, D24, D25, J2"
+   ],
+   "source": [
+    "TI SLLA272D, section 5, p. 2"
+   ]
+  },
+  {
+   "reqs": [
+    "D20-5"
+   ],
+   "limit": "fast lines away from the board edge: 1 mm, working limit",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "edge_dist",
+     "status": "PASS",
+     "text": "closest to the board edge: AOUT at 7.9 mm"
+    }
+   ],
+   "what": [
+    "Keep critical signals away from the board edge."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25"
+   ],
+   "source": [
+    "Semtech SM712 data sheet Rev 6.0, Circuit Board Layout Recommendations, data sheet p. 5"
+   ]
+  },
+  {
+   "reqs": [
+    "TVS-8",
+    "TVS-11",
+    "TVS-15"
+   ],
+   "limit": "",
+   "verdict": "elsewhere",
+   "rating": "",
+   "results": [
+    {
+     "src": "note",
+     "status": "ELSEWHERE",
+     "text": "TVS returns: D20-D25 to GND_H, D10 and D11 to GND_L, not to chassis. The chassis tie at J2 and J3 is the installed review's subject."
+    }
+   ],
+   "what": [
+    "A chassis connection (screw hole to the enclosure) sits next to the TVS ground and the connector shield.",
+    "onsemi: the TVS returns to chassis or power ground where one exists, not to the transceiver's own signal ground trace, to avoid ground bounce at the IC.",
+    "ROHM on the ground side of the TVS."
+   ],
+   "part": [
+    "D20, D21, D22, D23, D24, D25, D10, D11, J2, J3"
+   ],
+   "source": [
+    "ROHM application note 66AN067E Rev.001, guideline 3, p. 5",
+    "TI SLVAEX9B, section 2.4, p. 5",
+    "onsemi AND8232/D Rev. 1, Ground Selection, p. 3"
+   ]
+  },
+  {
+   "reqs": [
+    "J2-5",
+    "J2-6"
+   ],
+   "limit": "no net and no other copper near the do-not-connect pins",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "dnc_pins",
+     "status": "PASS",
+     "text": "13 do-not-connect pins: no net on any; no track within 0.3 mm"
+    }
+   ],
+   "what": [
+    "Every other pin is marked DO NOT CONNECT: 7 to 13 and 20 to 25 (and 5 and 18 on heads without z-out). On J2 these pins must carry no net at all: not ground, not a pour, not tied together.",
+    "On heads with the common data-and-power connector the same pins carry the head's supply: +15 V on 9, 10 and 22, GND on 11, 23 and 24, -15 V on 12, 13 and 25. Board copper on any of these would meet +/-15 V from the cable if such a head or cable is ever plugged in."
+   ],
+   "part": [
+    "J2"
+   ],
+   "source": [
+    "SCANLAB pin-out sheet hurrySCAN, hurrySCAN II, SCANgine (7-14 mm), p. 1",
+    "SCANLAB pin-out sheet hurrySCAN, hurrySCAN II, SCANgine (7-14 mm), p. 1; SCANcube sheet shows the same arrangement"
+   ]
+  },
+  {
+   "reqs": [
+    "J2-3",
+    "J2-7"
+   ],
+   "limit": "shell to the enclosure: short and wide (no number)",
+   "verdict": "measured",
+   "rating": "",
+   "results": [
+    {
+     "src": "path",
+     "status": "INFO",
+     "text": "J2.0 to MH2.1: 9.7 mm of copper, 17 mohm, 3.5 nH, 0 layer changes, narrowest 0.30 mm"
+    }
+   ],
+   "what": [
+    "The shell is nickel-plated steel and this variant has copper-alloy board locks (3.70 mm) and screw locks. The drawing says nothing about grounding the shell; the board locks are the only electrical path from the shell into the board.",
+    "SCANLAB requires the data cable's braid to end all around on a fully shielded metal D-SUB housing, not on a wire. The cable shield therefore arrives on J2's shell, and the shell needs a short, wide path to the enclosure at the connector (my conclusion for the board; SCANLAB's text is about the cable)."
+   ],
+   "part": [
+    "J2"
+   ],
+   "source": [
+    "Connfly drawing C-DS1037-XXXXXXXX-XXX-H, note 3.2 and product number code",
+    "SCANLAB RTC 4 manual Rev. 1.3 e, section 6.5 Data Cable (ManualsLib viewer page 55 of 136); read through a web fetch, not from a downloaded file"
+   ]
+  },
+  {
+   "reqs": [
+    "SW2-3"
+   ],
+   "limit": "the two nets on different rows of the footprint",
+   "verdict": "meets",
+   "rating": "",
+   "results": [
+    {
+     "src": "switch_rows",
+     "status": "PASS",
+     "text": "SW2: pads '1' are 6.0 mm apart (one row is 6.0 mm, across the rows 3.75 mm), so each net takes one row"
+    }
+   ],
+   "what": [
+    "Internal connection: terminals A and B (one row, left and right) are joined, C and D (the other row) are joined, and the switch closes between the two rows. The two nets must therefore be on different rows of the footprint, not on the left and right pads of the same row."
+   ],
+   "part": [
+    "SW2"
+   ],
+   "source": [
+    "XKB drawing TS-1187A-X-X-X rev. A0 (read from the rendered drawing; the PDF has no text layer), circuit diagram at top center (graphic only: A joined to B, C joined to D, contact between the pairs)"
+   ]
+  }
+ ],
+ "layout_reqs": 207,
+ "not_covered": [
+  "IN-12",
+  "DEC-8",
+  "DEC-9",
+  "DEC-10",
+  "DEC-11",
+  "OPA-9",
+  "ISO-9",
+  "RS-3",
+  "RS-14"
+ ],
+ "total_reqs": 467
+}

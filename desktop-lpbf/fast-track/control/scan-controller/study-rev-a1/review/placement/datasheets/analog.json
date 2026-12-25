@@ -1,0 +1,2345 @@
+[
+ {
+  "refs": [
+   "U24"
+  ],
+  "mpn": "DAC8551IADGKR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "title": "TI DAC8551 16-Bit, Ultralow-Glitch, Voltage-Output Digital-to-Analog Converter, data sheet SLAS429E (April 2005, revised June 2017)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U24-1",
+    "what": "VDD (pin 1) needs a 0.1 uF bypass capacitor plus a 1 uF to 10 uF capacitor to GND (pin 8). The board's 100 nF + 1 uF meets the values.",
+    "quote": "TI recommends including a 1-µF to 10-µF capacitor and 0.1-µF bypass capacitor",
+    "where": "SLAS429E section 9 Power Supply Recommendations, p.24 (repeated in 10.1)",
+    "number": "0.1 uF + 1 uF to 10 uF",
+    "involves": "U24 pin 1 (VDD), pin 8 (GND), the 100 nF and 1 uF capacitors",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-2",
+    "what": "The maker gives no distance for the bypass capacitors. Its layout figure draws both capacitors directly beside pin 1 (VDD), with the analog traces (VREF, VFB, VOUT, pins 2 to 4) leaving on one side and the digital lines (pins 5 to 7) on the other, and pin 8 going to a ground via. Measure the copper path from each capacitor pad to pin 1 and from its ground pad to pin 8, and compare with the figure (capacitor adjacent to the pin).",
+    "quote": "A precision analog component requires careful layout, adequate bypassing, and clean, well-regulated power supplies.",
+    "where": "SLAS429E 10.1 Layout Guidelines and 10.2 Figure 59 Layout Diagram, p.24 (the figure's labels were read from the rendered page; they are not in the PDF text layer)",
+    "number": "no distance given (figure shows the capacitors adjacent to pin 1)",
+    "involves": "U24 pin 1, pin 8, the 100 nF and 1 uF capacitors",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-3",
+    "what": "The DAC has a single ground pin, so all of its analog and digital return current leaves through pin 8. The maker wants pin 8 tied directly to an analog ground plane that stays separate from the digital ground until the power-entry point. On a board with one common ground plane, check that pin 8 reaches the plane directly (short via) and that no digital or switching return current crosses the DAC, reference and op-amp area.",
+    "quote": "Ideally, GND would be connected directly to an analog ground plane.",
+    "where": "SLAS429E 10.1 Layout Guidelines, p.24",
+    "number": null,
+    "involves": "U24 pin 8 (GND), ground plane around U24, U25, U26",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-4",
+    "what": "VDD should come from a 5 V plane or trace that is kept separate from the digital logic supply until the power-entry point. The maker adds that some situations need more filtering (100 uF electrolytic or a pi filter).",
+    "quote": "VDD should be connected to a 5-V power-supply plane or trace that is separate from the connection for digital logic",
+    "where": "SLAS429E 10.1 Layout Guidelines, p.24",
+    "number": null,
+    "involves": "5 V feed to U24 pin 1 (and to U25)",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-5",
+    "what": "VFB (pin 3) must be tied to VOUT (pin 4). The maker notes that best accuracy comes from joining them at the load, so the join should be where the load (here the 1.00 kohm filter resistor) connects, with no long stub between pin 3 and pin 4.",
+    "quote": "tying the VFB point and the amplifier output together directly at the load",
+    "where": "SLAS429E 7.3.1.2 Output Amplifier, p.17; Pin Functions, p.3: 'For voltage output operation, tie to VOUT externally.'",
+    "number": null,
+    "involves": "U24 pins 3 (VFB) and 4 (VOUT), the 1.00 kohm filter resistor",
+    "kind": "sense-point",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-6",
+    "what": "Capacitance directly on VOUT must stay at or below 470 pF with no resistive load (1000 pF with a 2 kohm load). The board's 1 nF filter capacitor sits behind 1.00 kohm, so only pad and trace capacitance loads the pin. Check that nothing else capacitive (test pad with cable, second filter) hangs directly on the VOUT/VFB node.",
+    "quote": "RL = ∞ 470 pF ... RL = 2 kΩ 1000 pF",
+    "where": "SLAS429E 6.5 Electrical Characteristics, row 'Capacitive load stability', p.5",
+    "number": "<= 470 pF (RL = infinity); <= 1000 pF (RL = 2 kohm)",
+    "involves": "U24 pin 4 (VOUT) node up to the 1.00 kohm resistor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-7",
+    "what": "VREF (pin 2) may be anywhere from 0 V to VDD; the linearity figures assume at least 100 mV between reference and supply (2.5 V on a 5 V supply has ample margin). The reference input draws only tens of microamps (125 kohm input; 40 uA typical, 75 uA maximum at 5 V), so trace resistance is not critical but noise pickup on the VREF trace is. The data sheet states no decoupling value for the VREF pin.",
+    "quote": "100mV headroom between reference and supply",
+    "where": "SLAS429E 6.5 Electrical Characteristics, REFERENCE INPUT rows and note (1), p.5",
+    "number": ">= 100 mV below VDD; input impedance 125 kohm",
+    "involves": "U24 pin 2 (VREF), U25 output, the 1 uF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-8",
+    "what": "Not a layout item, but it matters for a laser power command: at power-up the output is 0 V and stays there until a valid write.",
+    "quote": "the DAC registers are filled with zeros and the output voltages are 0 V",
+    "where": "SLAS429E 7.3.2 Power-On Reset, p.17",
+    "number": "0 V until first valid write",
+    "involves": "U24 pin 4 (VOUT)",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U24-9",
+    "what": "SYNC, SCLK and DIN (pins 5 to 7) are Schmitt-trigger inputs, so series resistors on the SPI lines are tolerated. Keep these three digital traces on their own side of the part, away from VREF, VFB and VOUT, as the layout figure shows.",
+    "quote": "Schmitt-Trigger logic input.",
+    "where": "SLAS429E Pin Functions table (pins 5, 6, 7), p.3, and Figure 59, p.24 (figure read from the rendered page)",
+    "number": null,
+    "involves": "U24 pins 5, 6, 7 versus pins 2, 3, 4",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distance for the bypass capacitors and no decoupling value for the VREF pin are stated anywhere in the data sheet. Figure 59's labels (bypass capacitors, analog traces, digital IO) are only in the drawing, read from a rendered image."
+ },
+ {
+  "refs": [
+   "U25"
+  ],
+  "mpn": "REF3025AIDBZR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "title": "TI REF30E and REF30, Low Current Voltage Reference in SOT-23-3, data sheet SBVS032K (March 2002, revised December 2025)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "The symlink ref3025.pdf (and ref3012/3020/3030/3033/3040.pdf) returns 404; ref30.pdf is the family data sheet that covers REF3025."
+   },
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C11334",
+    "title": "TI REF30xx data sheet, older revision SBVS032F (revised August 2008): the copy LCSC links for C11334",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "Older revision of the same maker data sheet, as distributed by LCSC."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U25-1",
+    "what": "A low-ESR ceramic bypass capacitor at IN (pin 1). The layout section and section 8.1 of the current data sheet ask for 0.1 uF; the board's 100 nF matches these two statements.",
+    "quote": "Connect low-ESR, 0.1μF ceramic bypass capacitors at VIN of the REF30.",
+    "where": "SBVS032K 8.4.1 Layout Guidelines, p.25; 8.1: 'A supply bypass capacitor of 0.1μF is always recommended.'",
+    "number": "0.1 uF",
+    "involves": "U25 pin 1 (IN), pin 3 (GND), the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-2",
+    "what": "The same data sheet contradicts itself: its power-supply section asks for more than 0.47 uF at the input. The board's 100 nF does not meet this statement.",
+    "quote": "Use a supply bypass capacitor greater than 0.47µF.",
+    "where": "SBVS032K 8.3 Power Supply Recommendations, p.25",
+    "number": "> 0.47 uF (conflicts with 0.1 uF in 8.1 and 8.4.1)",
+    "involves": "U25 pin 1 (IN), the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-3",
+    "what": "The older revision that LCSC distributes for this LCSC number asks for 0.47 uF at the input (its Figure 2 draws 0.47 uF). The board's 100 nF does not meet it.",
+    "quote": "supply bypass capacitor of 0.47µF is always recommended.",
+    "where": "SBVS032F (2008) APPLICATION INFORMATION, p.8 of the LCSC copy",
+    "number": "0.47 uF",
+    "involves": "U25 pin 1 (IN), the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C11334",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-4",
+    "what": "Input and output capacitors as close to the part as possible; the layout example draws C_IN beside the IN pin, C_OUT beside the OUT pin and the GND pin going straight to a via into the ground plane. No distance is given.",
+    "quote": "Place the external components as close to the device as possible.",
+    "where": "SBVS032K 8.4.1 Layout Guidelines and Figure 8-6 Layout Example, p.25 (figure read from the rendered page)",
+    "number": "as close as possible (no distance given)",
+    "involves": "U25 pins 1, 2, 3, the 100 nF and 1 uF capacitors",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-5",
+    "what": "An output capacitor is optional. The maker warns about low-ESR, high-value capacitors without giving a limit for the 2.5 V part (10 uF or less is stated only for REF3012). Its turn-on settling time is specified with CL = 1 uF, so the board's 1 uF is a condition the maker tested. The table of stable capacitor values (0.1 uF to 22 uF, ESR 10 mohm to 500 mohm) applies to the REF30xxE parts only, not to REF3025AIDBZR.",
+    "quote": "the REF30 does not require a capacitor on the output",
+    "where": "SBVS032K 8.1 Application Information, p.23; 6.6 Electrical Characteristics REF30 row 'Turnon settling time, To 0.1% with CL = 1μF', p.9",
+    "number": "none required; 1 uF is the maker's turn-on test load",
+    "involves": "U25 pin 2 (OUT), the 1 uF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-6",
+    "what": "Solid ground plane under and around the reference.",
+    "quote": "Use a solid ground plane to help distribute heat and reduces electromagnetic interference (EMI) noise pickup.",
+    "where": "SBVS032K 8.4.1 Layout Guidelines, p.25",
+    "number": null,
+    "involves": "ground plane under U25",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-7",
+    "what": "Short trace from the reference output to the converter's reference pin (here U24 pin 2) to limit noise pickup. Measure the VREF trace length.",
+    "quote": "Minimize trace length between the reference and bias connections to the INA and ADC to reduce noise pickup.",
+    "where": "SBVS032K 8.4.1 Layout Guidelines, p.25",
+    "number": "minimize (no length given)",
+    "involves": "net from U25 pin 2 to U24 pin 2",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-8",
+    "what": "Keep the reference and other sensitive analog traces from running parallel to digital traces; cross only at right angles and only where unavoidable.",
+    "quote": "Do not run sensitive analog traces in parallel with digital traces.",
+    "where": "SBVS032K 8.4.1 Layout Guidelines, p.25",
+    "number": null,
+    "involves": "VREF trace versus SPI, gate and other digital traces",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-9",
+    "what": "Supply to IN must be between VOUT + 0.05 V (no load) and 5.5 V for the non-E part; absolute maximum is 7 V. A 5 V rail is inside this range.",
+    "quote": "Input voltage(2) VOUT + 0.05(1) 5.5 V",
+    "where": "SBVS032K 6.3 Recommended Operating Conditions (note 2: 'Specification for REF30xx') and 6.1 Absolute Maximum Ratings, p.4",
+    "number": "2.55 V to 5.5 V; absolute maximum 7 V",
+    "involves": "U25 pin 1 (IN)",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U25-10",
+    "what": "The maker measures load regulation with force and sense contacts at the output pin, so resistance in the trace to the load adds its own error. Derived, not a maker statement: with the DAC's reference current of 75 uA maximum, 0.1 ohm of trace adds under 10 uV, which is negligible.",
+    "quote": "force and sense lines tied to the contact area of the output pin reduce the impact of contact and trace resistance",
+    "where": "SBVS032K 7.3.6 Load Regulation, p.20",
+    "number": null,
+    "involves": "net from U25 pin 2 to U24 pin 2",
+    "kind": "sense-point",
+    "source": "https://www.ti.com/lit/ds/symlink/ref30.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "The maker's own documents disagree on the input capacitor (0.1 uF versus more than 0.47 uF versus 0.47 uF): which one governs could not be resolved from the documents. No numeric placement distance. No output-capacitor stability limits for the non-E REF3025.",
+  "notes": "Input bypass conflict: SBVS032K 8.1 and 8.4.1 say 0.1 uF; SBVS032K 8.3 says greater than 0.47 uF; SBVS032F (LCSC copy) says 0.47 uF. The board has 100 nF."
+ },
+ {
+  "refs": [
+   "U26"
+  ],
+  "mpn": "OPA197IDR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "title": "TI OPAx197 36-V, Precision, Rail-to-Rail Input/Output, Low Offset Voltage, Operational Amplifiers, data sheet SBOS737C (January 2016, revised March 2018)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U26-1",
+    "what": "A low-ESR 0.1 uF ceramic capacitor from V+ (pin 7) to ground, as close to the part as possible. On a single supply one capacitor from V+ to ground is enough (V-, pin 4, is ground here). The board has 100 nF + 1 uF. No distance is given.",
+    "quote": "Connect low-ESR, 0.1-µF ceramic bypass capacitors between each supply pin and ground, placed as close to the device as possible.",
+    "where": "SBOS737C 10.1 Layout Guidelines, p.31; also section 9, p.30",
+    "number": "0.1 uF; as close as possible (no distance given)",
+    "involves": "U26 pin 7 (V+), pin 4 (V-), the 100 nF and 1 uF capacitors",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-2",
+    "what": "The feedback and gain resistors (30.1 kohm, 10.0 kohm) and the 22 pF sit close to the inverting input (pin 2) so that node has little stray capacitance. No distance is given.",
+    "quote": "keeping RF and RG close to the inverting input minimizes parasitic capacitance",
+    "where": "SBOS737C 10.1 Layout Guidelines and Figure 57, p.31",
+    "number": "as close as possible (no distance given)",
+    "involves": "U26 pin 2 (-IN), 30.1 kohm, 10.0 kohm, 22 pF",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-3",
+    "what": "Input traces (pins 2 and 3, including the trace from the DAC filter) run as far as possible from the supply and output traces. Where they must meet, cross at right angles instead of running in parallel.",
+    "quote": "run the input traces as far away from the supply or output traces as possible",
+    "where": "SBOS737C 10.1 Layout Guidelines, p.31",
+    "number": "as far as possible (no distance given)",
+    "involves": "U26 pins 2, 3 versus pin 6 (OUT), pin 7 (V+) and the 12 V trace",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-4",
+    "what": "Input traces as short as possible. Measure the trace from the 1.00 kohm / 1 nF filter to pin 3 and the inverting-node copper at pin 2.",
+    "quote": "Keep the length of input traces as short as possible.",
+    "where": "SBOS737C 10.1 Layout Guidelines, p.31",
+    "number": "as short as possible (no length given)",
+    "involves": "U26 pins 2 and 3",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-5",
+    "what": "The maker suggests (does not require) a driven, low-impedance guard ring around critical traces to cut leakage from nearby traces at other potentials. With 10 kohm and 30.1 kohm resistors here leakage matters little; record whether a guard exists.",
+    "quote": "Consider a driven, low-impedance guard ring around the critical traces.",
+    "where": "SBOS737C 10.1 Layout Guidelines, p.31",
+    "number": null,
+    "involves": "U26 pins 2 and 3",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-6",
+    "what": "Analog and digital grounds physically separated, with attention to where the ground current flows; the layout example puts a ground plane on another layer under the amplifier.",
+    "quote": "Make sure to physically separate digital and analog grounds paying attention to the flow of the ground current.",
+    "where": "SBOS737C 10.1 Layout Guidelines and Figure 57, p.31",
+    "number": null,
+    "involves": "ground around U26, return path of the 0 to 10 V output",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-7",
+    "what": "A resistor in series with the output isolates capacitive loads such as a cable. The text names 10 to 20 ohm for unity gain. Table 3 gives measured values for 45 / 60 degrees of phase margin: 100 pF 47.0 / 360 ohm, 1000 pF 24.0 / 100 ohm, 0.01 uF 20.0 / 51.0 ohm, 0.1 uF 6.2 / 15.8 ohm, 1 uF 2.0 / 4.7 ohm. Table 3 was measured on a unity-gain buffer. The board's 49.9 ohm is above every 45 degree value from 100 pF upward, but below the 60 degree values for 100 pF, 1000 pF and 0.01 uF (360, 100 and 51.0 ohm). The data sheet does not say where to place the resistor.",
+    "quote": "improve capacitive load drive by inserting a small (10-Ω to 20-Ω) resistor, RISO, in series with the output",
+    "where": "SBOS737C 7.3.5 Capacitive Load and Stability and Table 3, p.22 to 23",
+    "number": "10 to 20 ohm (text); Table 3: 47.0 / 360 ohm at 100 pF, 24.0 / 100 ohm at 1000 pF (45 / 60 degrees)",
+    "involves": "U26 pin 6 (OUT), the 49.9 ohm resistor, terminal block, cable",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-8",
+    "what": "Without a series resistor the part drives up to 1 nF directly at unity gain. Derived, not a maker statement: 1 to 3 m of cable at the 20 to 30 pF per foot quoted in TI SLOA013A is roughly 65 to 300 pF, to which the TVS capacitance (not looked up) and the laser's input capacitance add.",
+    "quote": "directly drives up to 1 nF of pure capacitive load",
+    "where": "SBOS737C 7.3.5 Capacitive Load and Stability, p.22",
+    "number": "<= 1 nF direct, unity gain",
+    "involves": "U26 pin 6 (OUT) and the cable load",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-9",
+    "what": "A resistive load after the series resistor forms a divider with it; the gain error is RISO / RL. Derived for this board: 49.9 ohm against the on-board 100 kohm is 0.05 %; against a laser input of 10 kohm it would be 0.5 % (the laser's input resistance is not known here).",
+    "quote": "The error introduced is proportional to the ratio RISO / RL",
+    "where": "SBOS737C 7.3.5 Capacitive Load and Stability, p.22",
+    "number": "gain error = RISO / RL",
+    "involves": "49.9 ohm resistor, 100 kohm, laser analog input",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-10",
+    "what": "For transients arriving on the cable, the maker's protection approach is a TVS together with a current-limiting resistor, so the part's own ESD diodes carry only limited current. The board has that order (output, 49.9 ohm, TVS at the terminal). Check that the TVS sits on the terminal side of the resistor, close to the terminal block, with a short path to ground. Derived, not a maker statement: an SMAJ12A clamps above the 12 V rail (its 12 V rating is a standoff voltage: unverified, from memory, its data sheet was not read here), so during a surge the difference drops across the 49.9 ohm into the output's diode to V+.",
+    "quote": "Using the appropriate current limiting resistors and TVS diodes allows for the use of device ESD diodes to protect against EOS events.",
+    "where": "SBOS737C 7.3.7 Electrical Overstress, p.25 to 26",
+    "number": null,
+    "involves": "U26 pin 6, 49.9 ohm, SMAJ12A, terminal block",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-11",
+    "what": "Not a layout item: the output reaches within 5 mV typical / 25 mV maximum of either rail with no load, 95 / 125 mV with 10 kohm, 430 / 500 mV with 2 kohm. On a single 12 V supply the 10 V full scale has ample headroom, but a 0 V command cannot go below roughly 5 to 25 mV (derived: up to 0.25 % of the 10 V span).",
+    "quote": "RLOAD = 10 kΩ 95 125",
+    "where": "SBOS737C 6.7 Electrical Characteristics: VS = ±4 V to ±18 V, rows 'Voltage output swing from rail' (values in mV), p.8",
+    "number": "5 / 25 mV (no load), 95 / 125 mV (10 kohm), 430 / 500 mV (2 kohm), typical / maximum",
+    "involves": "U26 pin 6 (OUT)",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-12",
+    "what": "Clean the board after assembly; after any water-based cleaning, bake it (85 C for 30 minutes is given as enough).",
+    "quote": "Cleaning the PCB following board assembly is recommended for best performance.",
+    "where": "SBOS737C 10.1 Layout Guidelines, p.31",
+    "number": "bake 85 C, 30 minutes",
+    "involves": "U26 area",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U26-13",
+    "what": "Pins 1, 5 and 8 are not connected inside the SOIC-8 part and may be left open.",
+    "quote": "No internal connection (can be left floating)",
+    "where": "SBOS737C Pin Functions: OPA197, p.4",
+    "number": null,
+    "involves": "U26 pins 1, 5, 8",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distance for the bypass capacitor or the feedback parts. No statement on where to place the series output resistor or on cable length. The SMAJ12A capacitance and the laser input impedance were not looked up."
+ },
+ {
+  "refs": [
+   "U27"
+  ],
+  "mpn": "UCC27517DBVR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "title": "TI UCC2751x Single-Channel, High-Speed, Low-Side Gate Driver (UCC27516, UCC27517), data sheet SLUSAY4D (March 2012, revised December 2014)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U27-1",
+    "what": "A 0.1 uF ceramic capacitor as close as possible to the VDD and GND pins (pins 1 and 2 are adjacent on the SOT-23-5), plus a larger low-ESR capacitor in parallel close by: 'such as 1 uF' in 9.3.1, 'few microfarads' in section 11. The board has 100 nF + 1 uF. No distance is given.",
+    "quote": "A 0.1-μF ceramic capacitor should be located as close as possible to the VDD to GND pins of the gate driver.",
+    "where": "SLUSAY4D 9.3.1 VDD and Undervoltage Lockout, p.14; section 11 Power Supply Recommendations, p.21",
+    "number": "0.1 uF as close as possible (no distance given) + about 1 uF close by",
+    "involves": "U27 pin 1 (VDD), pin 2 (GND), the 100 nF and 1 uF capacitors",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-2",
+    "what": "Bypass capacitors connect between VDD and GND with minimal trace length; the layout example draws the capacitor directly across pins 1 and 2.",
+    "quote": "Locate the VDD bypass capacitors between VDD and GND as close as possible to the driver with minimal trace length",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21, and Figure 29, p.23 (figure read from the rendered page)",
+    "number": "as close as possible, minimal trace length (no number given)",
+    "involves": "U27 pins 1 and 2, the 100 nF and 1 uF capacitors",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-3",
+    "what": "Keep the output current loop small: bypass capacitor, VDD pin, OUT pin, load, and back to the capacitor's ground. On this board the load is the 100 ohm resistor and the cable, so the loop to measure is capacitor to pin 1, pin 5 to the 100 ohm resistor to the terminal, and the ground return from the terminal back to pin 2 and the capacitor.",
+    "quote": "The turnon and turnoff current-loop paths (driver device, power MOSFET and VDD bypass capacitor) should be minimized as much as possible",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21",
+    "number": "minimize (no number given)",
+    "involves": "U27 pins 1, 2, 5, 100 ohm resistor, terminal block, bypass capacitors",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-4",
+    "what": "Route the output trace and its ground return next to or over each other.",
+    "quote": "Wherever possible parallel the source and return traces, taking advantage of flux cancellation.",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21",
+    "number": null,
+    "involves": "gate line from U27 pin 5 to the terminal and its ground return",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-5",
+    "what": "Keep the OUT trace (12 V swing, fast edges) away from the IN+ and IN- traces.",
+    "quote": "Separate power traces and signal traces, such as output and input signals.",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21",
+    "number": null,
+    "involves": "U27 pin 5 versus pins 3 and 4",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-6",
+    "what": "The driver's GND pin connects to the rest of the circuit at one point, by a short and wide path.",
+    "quote": "The GND of the driver should be connected to the other circuit nodes ... at one, single point.",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21",
+    "number": "one point; as short and as wide as possible (no number given)",
+    "involves": "U27 pin 2 (GND)",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-7",
+    "what": "The maker wants the ground plane used as a shield only, tied to the star point by a single trace, and not as the path of the driver's load current. A four-layer board with one solid ground plane normally does carry that return current, so this is not met literally: record what the board does and whether the gate line's return current passes under the analog section.",
+    "quote": "The ground plane must not be a conduction path for any current loop.",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21",
+    "number": null,
+    "involves": "ground plane under U27 and the gate line",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-8",
+    "what": "If an input is driven by a slow signal and the layout is not ideal, a 1 nF capacitor from that input pin to ground, very close to the part, is called necessary.",
+    "quote": "adding a small capacitor (1 nF) between input pin and ground very close to the driver device is necessary",
+    "where": "SLUSAY4D 9.3.3 Input Stage, p.15",
+    "number": "1 nF, 'very close' (no distance given)",
+    "involves": "U27 pins 3 (IN+) and 4 (IN-)",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-9",
+    "what": "Drive the inputs with fast edges. The maker advises against slowing the input to shape the output edge; resistance belongs between OUT and the load (the 100 ohm does this here). An RC filter on IN+ or IN- would go against this.",
+    "quote": "The input stage of the driver should preferably be driven by a signal with a short rise or fall time.",
+    "where": "SLUSAY4D 9.3.3 Input Stage, p.15",
+    "number": null,
+    "involves": "U27 pins 3 and 4 and whatever drives them",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-10",
+    "what": "IN+ (pin 3) has an internal 230 kohm resistor to GND and IN- (pin 4) an internal 200 kohm resistor to VDD (values read from the Figure 20 block diagram). Derived, not a maker statement: any series resistance between the 3.3 V logic and these pins forms a divider with them. With VDD = 12 V, IN- is pulled toward 12 V, so holding IN- under the 1.0 V minimum low threshold needs a source resistance below about 200 k x 1.0 / (12 - 1.0) = 18 kohm; lifting IN+ over the 2.4 V maximum high threshold needs less than about 86 kohm from 3.3 V (57 kohm from 3.0 V). The tolerance of the internal resistors is not given, so keep a wide margin. The IN- pull-up also pushes about 44 uA into a 3.3 V output that holds it high, and up to 60 uA toward 12 V into that output when the 3.3 V rail is off: check that the driving part tolerates this (OUT stays low in that state).",
+    "quote": "VDD-pullup resistors on all the inverting inputs (IN- pin) or GND-pulldown resistors on all the noninverting input pins",
+    "where": "SLUSAY4D 9.3.3 Input Stage, p.14, and 9.2 Figure 20 UCC27517 Functional Block Diagram, p.13 (resistor values read from the rendered figure)",
+    "number": "IN+ 230 kohm to GND; IN- 200 kohm to VDD; derived series-resistance limits: IN- under 18 kohm, IN+ under 57 to 86 kohm",
+    "involves": "U27 pins 3 and 4, any series resistors, the 3.3 V parts that drive them",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-11",
+    "what": "Input thresholds do not depend on VDD: high threshold 2.2 V typical, 2.4 V maximum; low threshold 1.0 V minimum, 1.2 V typical; 1.0 V typical hysteresis. 3.3 V logic drives the inputs directly.",
+    "quote": "Input signal low threshold 1.0 1.2",
+    "where": "SLUSAY4D Electrical Characteristics, INPUTS (IN+, IN-) rows VIN_H, VIN_L, VIN_HYS, p.6",
+    "number": "VIN_H <= 2.4 V; VIN_L >= 1.0 V; hysteresis 1.0 V typical",
+    "involves": "U27 pins 3 and 4",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-12",
+    "what": "A floating input forces the output low (IN+ floats low, IN- floats high). The output is high only when IN+ is high and IN- is low. For a laser gate this is the safe default if a connector or trace opens.",
+    "quote": "whenever any of the input pins are in a floating condition, the output of the respective channel is held in the low state",
+    "where": "SLUSAY4D 9.3.3 Input Stage, p.14; 9.4 Table 3 Device Logic Table, p.16",
+    "number": null,
+    "involves": "U27 pins 3, 4, 5",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-13",
+    "what": "The output is held low until VDD passes the undervoltage lockout (about 4.2 V typical, 0.3 V hysteresis), whatever the inputs do.",
+    "quote": "The UVLO is typically 4.2 V with 300-mV typical hysteresis.",
+    "where": "SLUSAY4D 9.3.1 VDD and Undervoltage Lockout, p.13",
+    "number": "4.2 V typical turn-on, 0.3 V hysteresis",
+    "involves": "U27 pin 1 (VDD), 12 V rail",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-14",
+    "what": "The output may carry 0.3 A continuously. Derived, not a maker statement: with the 100 ohm series resistor, a short of the gate line to ground draws 12 V / 100 ohm = 120 mA, which the driver tolerates, but the resistor then dissipates about 1.4 W. Check the resistor's size and rating.",
+    "quote": "Output continuous current IOUT_DC (source/sink) 0.3 A",
+    "where": "SLUSAY4D Absolute Maximum Ratings, p.5",
+    "number": "0.3 A continuous; derived 120 mA and 1.4 W in the 100 ohm resistor during a short",
+    "involves": "U27 pin 5 (OUT), the 100 ohm resistor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-15",
+    "what": "The maker's first rule is to put the driver right at its load. For this line-driver use the nearest equivalent is the 100 ohm resistor directly at OUT (the layout example draws the series resistor beside the OUT pin) and a short run to the terminal block.",
+    "quote": "Locate the driver device as close as possible to the power device",
+    "where": "SLUSAY4D 12.1 Layout Guidelines, p.21, and Figure 29, p.23 (figure read from the rendered page)",
+    "number": "as close as possible (no distance given)",
+    "involves": "U27 pin 5, the 100 ohm resistor, terminal block",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U27-16",
+    "what": "The output stage tolerates 500 mA of reverse current without external clamp diodes. Derived, not a maker statement: the 100 ohm resistor limits what a transient on the cable can push back into OUT to (transient voltage minus rail) / 100 ohm.",
+    "quote": "The outputs of these drivers are designed to withstand 500-mA reverse current",
+    "where": "SLUSAY4D 9.3.5 Output Stage, p.16",
+    "number": "500 mA reverse current",
+    "involves": "U27 pin 5 (OUT), 100 ohm resistor, cable",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distances anywhere. The tolerance of the 230 kohm and 200 kohm internal resistors is not stated. The data sheet covers gate-drive use only: it has no guidance for driving a cable through 100 ohm."
+ },
+ {
+  "refs": [
+   "U10",
+   "U12",
+   "U51",
+   "U52"
+  ],
+  "mpn": "74LVC1G123DC,125",
+  "maker": "Nexperia",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "title": "Nexperia 74LVC1G123 Single retriggerable monostable multivibrator; Schmitt trigger inputs, product data sheet Rev. 8, 14 August 2023 (LCSC copy for C77273)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "The maker URL https://assets.nexperia.com/documents/data-sheet/74LVC1G123.pdf returned HTTP 403 to the runner, so the LCSC copy was used. Its sha256 (af0d5c70...5bdff0) equals that of the Internet Archive snapshot of the maker URL (https://web.archive.org/web/20260303070534id_/https://assets.nexperia.com/documents/data-sheet/74LVC1G123.pdf), so it is the maker's file."
+   },
+   {
+    "url": "https://web.archive.org/web/20251121id_/https://assets.nexperia.com/documents/data-sheet/74LV123.pdf",
+    "title": "Nexperia 74LV123 Dual retriggerable monostable multivibrator with reset, product data sheet Rev. 11, 15 January 2024 (same maker, sibling part, NOT the fitted part; Internet Archive copy, snapshot of 2025-11-21)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20261118183626id_/https://assets.nexperia.com/documents/data-sheet/74HC_HCT123.pdf",
+    "title": "Nexperia 74HC123; 74HCT123 Dual retriggerable monostable multivibrator with reset, product data sheet Rev. 13, 21 February 2024 (same maker, sibling part, NOT the fitted part; Internet Archive copy)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20260616id_/https://assets.nexperia.com/documents/data-sheet/74AHC_AHCT123A.pdf",
+    "title": "Nexperia 74AHC123A; 74AHCT123A product data sheet Rev. 7, 28 February 2024 (same maker, sibling part, NOT the fitted part; Internet Archive copy, snapshot of 2026-06-16)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf",
+    "title": "TI SN74LVC1G123 Single Retriggerable Monostable Multivibrator With Schmitt-Trigger Inputs, data sheet SCES586E (July 2004, revised March 2024) (another maker's version of the same function, NOT the fitted part)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lv123a.pdf",
+    "title": "TI SN74LV123A Dual Retriggerable Monostable Multivibrators, data sheet SCLS393Q (April 1998, revised August 2015) (other maker, other part)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ahc123a.pdf",
+    "title": "TI SN54AHC123A, SN74AHC123A Dual Retriggerable Monostable Multivibrators, data sheet SCLS352I (July 1997, revised January 2025) (other maker, other part)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.onsemi.com/pdf/datasheet/74vhc123a-d.pdf",
+    "title": "onsemi 74VHC123A Dual Retriggerable Monostable Multivibrator, data sheet (other maker, other part)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "title": "TI application report SCLA014, Designing With the SN74AHC123A and SN74AHCT123A (October 1999) (other maker, other part)",
+    "kind": "other",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U10-1",
+    "what": "Timing capacitor between CEXT (pin 6) and REXT/CEXT (pin 7); timing resistor from REXT/CEXT (pin 7) to VCC (Fig. 10). The logic diagram (Fig. 2) draws CEXT tied to ground inside the part. The jumper-selected 3.3 uF must also land between pins 6 and 7.",
+    "quote": "REXT/CEXT 7 external resistor and capacitor connection",
+    "where": "74LVC1G123 Rev. 8, Table 3 Pin description, p.4; Fig. 10 Timing component connections, p.13; Fig. 2 Logic diagram, p.3 (figures read from the rendered pages)",
+    "number": null,
+    "involves": "pins 6 (CEXT), 7 (REXT/CEXT), 8 (VCC); timing resistor and capacitor(s)",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-2",
+    "what": "Timing resistor at least 1 kohm at VCC of 3.0 V or more (5 kohm at 2.0 V). This data sheet gives no maximum. Its pulse-width curves (Figs. 11 to 13) cover 1 kohm to 200 kohm only, so the 249 kohm on this board is outside what the maker plots; 30.1 k, 49.9 k and 100 k are inside.",
+    "quote": "resistance VCC = 2.0 V 5 ... VCC ≥ 3.0 V 1",
+    "where": "74LVC1G123 Rev. 8, Table 9 Dynamic characteristics, row 'Rext external resistance' (minimum, kohm; maximum column empty), p.10; Figs. 11 to 13 legends 'REXT = 200 kΩ' down to '1 kΩ', p.13 to 14",
+    "number": ">= 1 kohm at 3.3 V; no maximum stated (curves stop at 200 kohm)",
+    "involves": "timing resistors 30.1 k, 49.9 k, 249 k, 100 k",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-3",
+    "what": "No limit is stated for the timing capacitor (the row has no minimum or maximum). The pulse-width curves run from 1 pF to 1 uF and the retrigger-time rows use 100 uF, so 1 uF and 1 uF + 3.3 uF are within what the maker contemplates, though 4.3 uF is beyond the plotted curves.",
+    "quote": "CEXT = 100 μF; REXT = 1 kΩ",
+    "where": "74LVC1G123 Rev. 8, Table 9, rows 'trtrig retrigger time' and 'Cext external capacitance', p.10; Figs. 11 to 13 (CEXT axis 1 pF to 10^6 pF)",
+    "number": "no limit stated",
+    "involves": "timing capacitors 1 nF, 100 nF, 1 uF, 3.3 uF",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-4",
+    "what": "Pulse width for capacitors above 10 nF: tW = K x REXT x CEXT with K = 1 typical. Derived for this board: 49.9 k x 100 nF = 5.0 ms; 249 k x 1 uF = 249 ms; 100 k x 1 uF = 100 ms; 100 k x 4.3 uF = 430 ms. The formula is not valid for the 30.1 k + 1 nF one-shot (below 10 nF): Fig. 16 shows K of roughly 1.05 to 1.1 at 1 nF and 3.3 V (curve read by eye), so expect about 32 to 33 us instead of 30 us. The specified tolerance at 10 kohm and 0.1 uF is 1.0 ms typical, 1.05 ms maximum.",
+    "quote": "If CEXT > 10 nF, the next formula is valid. tW = K x REXT x CEXT",
+    "where": "74LVC1G123 Rev. 8, Table 9 note [3], p.10; Fig. 16 Typical 'K' factor as function of CEXT, p.15",
+    "number": "tW = 1 x REXT x CEXT for CEXT > 10 nF",
+    "involves": "timing network of U10, U12, U51, U52",
+    "kind": "timing",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-5",
+    "what": "Inputs A, B and CLR are Schmitt-trigger inputs, yet the maker still limits the input edge to 1 ms/V. Derived, not a maker statement: an exponential RC edge has a slope of tau / (VCC - V) when rising and tau / V when falling, so an RC network on these inputs needs a time constant of about 1 ms or less (a falling edge crossing the 1.08 V minimum VT- needs tau <= 1.1 ms). A 100 kohm + 100 nF filter (10 ms) or a slow RC power-on reset on CLR is outside the limit.",
+    "quote": "Δt/ΔV input transition rise and fall rate VCC = 1.65 V to 5.5 V - 1 ms/V",
+    "where": "74LVC1G123 Rev. 8, Table 6 Operating conditions, p.5",
+    "number": "<= 1 ms/V",
+    "involves": "pins 1 (A), 2 (B), 3 (CLR) and any RC networks on them",
+    "kind": "timing",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-6",
+    "what": "Thresholds at 3.0 V to 3.6 V: VT+ 1.20 / 1.58 / 1.90 V, VT- 1.08 / 1.40 / 1.70 V (minimum / typical / maximum). Hysteresis is only 40 mV minimum (183 mV typical, 319 mV maximum), so noise larger than that on a slow edge can cause a second trigger: keep traces from RC networks to A, B and CLR short and away from switching traces.",
+    "quote": "VCC = 3.0 V to 3.6 V 40 183 319",
+    "where": "74LVC1G123 Rev. 8, Table 8 Transfer characteristics, rows VT+, VT-, VH (mV), p.7",
+    "number": "hysteresis >= 40 mV at 3.3 V",
+    "involves": "pins 1, 2, 3",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-7",
+    "what": "CLR low forces Q low and blocks triggering. A rising edge on CLR while A is low and B is high starts a pulse. So releasing a reset, or an RC power-on network on CLR, fires the one-shot whenever A is low and B is high at that moment. A pulse that was already running when A went high or B went low continues to its programmed end.",
+    "quote": "An internal connection from CLR to the input gates makes it possible to trigger the circuit by a HIGH-going signal at input CLR.",
+    "where": "74LVC1G123 Rev. 8, section 1 General description, p.1; Table 4 Function table and note [1], p.4; Figs. 8 and 9, p.12",
+    "number": null,
+    "involves": "pin 3 (CLR) with pins 1 (A) and 2 (B)",
+    "kind": "timing",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-8",
+    "what": "The maker lists a power-on reset of the output as a feature and says nothing more (no supply ramp condition, no statement about a pulse at power-up). The same maker's older 74HC123 and 74LV123 data sheets warn that those parts may give one pulse at power-up; that warning is not in this data sheet.",
+    "quote": "Power-on-reset on outputs",
+    "where": "74LVC1G123 Rev. 8, section 2 Features and benefits, p.1",
+    "number": null,
+    "involves": "pin 5 (Q) at power-up",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-9",
+    "what": "Input leakage is up to 2 uA (to 85 C) or 10 uA (to 125 C). Derived, not a maker statement: across a series or pull resistor this shifts the input by up to 0.2 V / 1 V with 100 kohm and 2 V / 10 V with 1 Mohm, so megohm-level resistors on A, B or CLR have no guaranteed logic level at the specified maximum leakage.",
+    "quote": "II input leakage VI = 5.5 V or GND; VCC = 0 V to 5.5 V - - ±2 μA",
+    "where": "74LVC1G123 Rev. 8, Table 7 Static characteristics, p.5 (85 C) and p.6 (125 C, ±10 μA)",
+    "number": "<= 2 uA (85 C), <= 10 uA (125 C)",
+    "involves": "pins 1, 2, 3 and resistors of 100 kohm to 1 Mohm on them",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/caeb75ee05f2aab34d56b6ad408f22ca.pdf?productCode=C77273",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-10",
+    "what": "Nearest maker statement of an upper limit for the timing resistor, from a sibling part (74LV123, not the fitted part): 2 kohm minimum and 1000 kohm maximum at 3.0 V to 3.6 V, and 'CEXT has no limits'. The 249 kohm on this board is inside that range.",
+    "quote": "VCC = 3.0 V to 3.6 V 2 - 1000",
+    "where": "Nexperia 74LV123 Rev. 11, Table 'Dynamic characteristics', External components rows REXT and CEXT and note [4], p.9",
+    "number": "sibling part: 2 kohm to 1000 kohm; CEXT no limits",
+    "involves": "timing resistors and capacitors",
+    "kind": "value",
+    "source": "https://web.archive.org/web/20251121id_/https://assets.nexperia.com/documents/data-sheet/74LV123.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-11",
+    "what": "Protection diode at power-down: the 74LVC1G123 data sheet does not mention one. The same maker's 74LV123 data sheet (sibling part) says a large timing capacitor can damage the part when VCC collapses quickly, because it discharges through the input protection diodes, and tells the designer to add a damping diode (Schottky or germanium; its Fig. 12 draws it in parallel with the timing resistor, anode at REXT/CEXT and cathode at VCC). No capacitance value is given for 'large'.",
+    "quote": "connect a damping diode DEXT (preferably a germanium or Schottky type diode) able to withstand large current surges",
+    "where": "Nexperia 74LV123 Rev. 11, 11.2.2 Power-down and Fig. 12, p.13 (figure read from the rendered page)",
+    "number": "no threshold given ('a large capacitor')",
+    "involves": "pin 7 (REXT/CEXT), VCC, the 1 uF and 3.3 uF timing capacitors",
+    "kind": "other",
+    "source": "https://web.archive.org/web/20251121id_/https://assets.nexperia.com/documents/data-sheet/74LV123.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-12",
+    "what": "The same warning in the same maker's 74HC123 data sheet (sibling part), again without a capacitance value.",
+    "quote": "A large capacitor CEXT may cause problems when powering-down the monostable due to the energy stored in this capacitor.",
+    "where": "Nexperia 74HC123; 74HCT123 Rev. 13, 11.3 Power-down considerations, p.14",
+    "number": "no threshold given",
+    "involves": "pin 7 (REXT/CEXT), VCC, large timing capacitors",
+    "kind": "other",
+    "source": "https://web.archive.org/web/20261118183626id_/https://assets.nexperia.com/documents/data-sheet/74HC_HCT123.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-13",
+    "what": "A number for the power-down problem, from another maker's part (TI SN74LV123A; SN74AHC123A has the same text): the protection-diode current must stay under 30 mA, so VCC must not fall faster than VCC x Cext / 30 mA; otherwise fit external clamping diodes. Derived for 3.3 V: 4.3 uF needs a fall time of at least 0.47 ms, 1 uF 0.11 ms, 100 nF 11 us, 1 nF 0.11 us. Compare with how fast the 3.3 V rail can collapse on this board (unplugging, crowbar, short).",
+    "quote": "the turn-off time of the VCC power supply must not be faster than t = VCC × Cext/30 mA",
+    "where": "TI SN74LV123A SCLS393Q, 10.2.1.1 Power-Down Considerations, p.15; TI SN74AHC123A SCLS352I, 7.1.3 Power-down Considerations, p.11 to 12",
+    "number": "t_fall >= VCC x Cext / 30 mA (derived: 0.47 ms for 4.3 uF at 3.3 V)",
+    "involves": "3.3 V rail, pin 7, timing capacitors",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lv123a.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-14",
+    "what": "A second maker's number for the same effect (onsemi 74VHC123A): parasitic-diode current at most 20 mA, so the supply fall time (to 0.4 VCC) must be at least (VCC - 0.7) x Cx / 20 mA, otherwise an external clamping diode is needed. Derived for 3.3 V: 0.56 ms for 4.3 uF, 0.13 ms for 1 uF.",
+    "quote": "tf ≥ (VCC –0.7) Cx / 20 mA",
+    "where": "onsemi 74VHC123A data sheet, Note B: External clamping diode, Dx, p.2",
+    "number": "t_fall >= (VCC - 0.7) x Cx / 20 mA (derived: 0.56 ms for 4.3 uF)",
+    "involves": "3.3 V rail, pin 7, timing capacitors",
+    "kind": "timing",
+    "source": "https://www.onsemi.com/pdf/datasheet/74vhc123a-d.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-15",
+    "what": "Lead length and placement of the timing parts: the Nexperia 74LVC1G123 data sheet says nothing. TI's data sheets for its '123 parts say to keep the wiring between the timing parts and the Cext and Rext/Cext pins as short as possible and to fit a high-frequency capacitor between VCC and GND. The 3.3 uF reached through a jumper header lengthens the REXT/CEXT node: measure that stub and the pin 6 / pin 7 trace lengths.",
+    "quote": "keep the wiring between the external components and Cext and Rext/Cext terminals as short as possible",
+    "where": "TI SN74AHC123A SCLS352I, 7.1.1 Caution in Use, p.11 (same caution in SN74LV123A SCLS393Q)",
+    "number": "as short as possible (no length given)",
+    "involves": "pins 6 and 7, timing parts, the jumper header",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74ahc123a.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-16",
+    "what": "TI's application report for its '123 parts: timing parts close to the package and away from conductors that carry fast voltage or current transients (here: the gate driver output, the buck converter, encoder or step lines).",
+    "quote": "Keep timing components (RT, CT) close to the package and away from high-transient-voltage or current-carrying conductors.",
+    "where": "TI SCLA014, Setup Guidelines (PDF page 12)",
+    "number": "close (no distance given)",
+    "involves": "pins 6 and 7, timing parts",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-17",
+    "what": "Same report: keep the Q output trace away from the CLR trace, because the falling Q edge can couple into CLR and restart the cycle; if they cannot be separated, 50 pF from CLR to ground usually cures it.",
+    "quote": "Keep the Q output trace away from the CLR lead",
+    "where": "TI SCLA014, Setup Guidelines (PDF page 12)",
+    "number": "50 pF from CLR to ground if the traces cannot be separated",
+    "involves": "pin 5 (Q) versus pin 3 (CLR)",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-18",
+    "what": "TI's version of the same part states two connection rules that the Nexperia sheet leaves unstated: the Rext/Cext pin must never be tied directly to VCC or GND, and the Cext pin connects only to the capacitor. With a polarized capacitor the positive terminal goes to Rext/Cext (pin 7).",
+    "quote": "Rext/Cext is an I/O and must not be connected directly to GND or VCC.",
+    "where": "TI SN74LVC1G123 SCES586E, 5.3 Recommended Operating Conditions note (2), p.5; Pin Functions, p.3 ('Connects only to the external capacitor'); Description, p.1 ('between Cext and Rext/Cext (positive)')",
+    "number": null,
+    "involves": "pins 6 and 7, polarity of the 1 uF and 3.3 uF capacitors if they are polarized",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-19",
+    "what": "Sources disagree on grounding the CEXT pin. Nexperia's 74HC123 (sibling part) recommends tying its CEXT pins to the GND pin externally for least noise; TI's SN74LVC1G123 says Cext connects only to the capacitor; TI SCLA014 says the capacitor can be grounded at the Cext terminal. The Nexperia 74LVC1G123 sheet says nothing (its logic diagram shows CEXT grounded inside). Record what the board does with pin 6.",
+    "quote": "For minimum noise generation it is recommended to ground pins 6 (2CEXT) and 14 (1CEXT) externally to pin 8 (GND).",
+    "where": "Nexperia 74HC123; 74HCT123 Rev. 13, Fig. 11 Timing component connections, note (1), p.13",
+    "number": null,
+    "involves": "pin 6 (CEXT)",
+    "kind": "other",
+    "source": "https://web.archive.org/web/20261118183626id_/https://assets.nexperia.com/documents/data-sheet/74HC_HCT123.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U10-20",
+    "what": "Bypass capacitor: the Nexperia sheet states none. TI's version of the part asks for 0.1 uF from VCC to ground as close as possible to the part (pin 8 to pin 4).",
+    "quote": "a 0.1-µF decoupling capacitor from VCC to ground should be placed as close as possible to the device",
+    "where": "TI SN74LVC1G123 SCES586E, 8.2.2 Detailed Design Procedure, p.15; section 9 Power Supply Recommendations, p.16",
+    "number": "0.1 uF; as close as possible (no distance given)",
+    "involves": "pin 8 (VCC), pin 4 (GND), the 100 nF capacitor of each part",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "The Nexperia 74LVC1G123 data sheet has no application section: nothing on lead length or placement of the timing parts, no maximum REXT or CEXT, no protection diode, no bypass capacitor, no detail on the power-on reset. Those items above come from sibling Nexperia parts or from TI and onsemi parts and are marked as such. No source gives a capacitance value above which the diode is required. A rule remembered as 'TI CD74HC123/CD74HC4538: diode needed when Cx >= 0.5 uF' could not be found in the TI text that was fetched: unverified, from memory.",
+  "notes": "nexperia.com and assets.nexperia.com returned HTTP 403 to the runner. The 74LVC1G123 file is the LCSC copy, shown by sha256 to equal the maker's file; the sibling Nexperia data sheets are Internet Archive snapshots of the maker URLs."
+ },
+ {
+  "refs": [
+   "U11",
+   "U13",
+   "U54"
+  ],
+  "mpn": "SN74LVC1G08DBVR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "title": "TI SN74LVC1G08 Single 2-Input Positive-AND Gate, data sheet SCES217AA (April 1999, revised August 2026)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U11-1",
+    "what": "One 0.1 uF bypass capacitor per part (the maker adds that 0.1 uF and 1 uF are often used in parallel). The board's single 100 nF meets the value.",
+    "quote": "a 0.1μF bypass capacitor is recommended",
+    "where": "SN74LVC1G08 SCES217AA 8.3 Power Supply Recommendations",
+    "number": "0.1 uF",
+    "involves": "VCC pin (5), GND pin, the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-2",
+    "what": "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "quote": "Place near the positive supply terminal of the device",
+    "where": "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'",
+    "number": "'near' (no distance given)",
+    "involves": "VCC pin and the 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-3",
+    "what": "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "quote": "Provide an electrically short ground return path",
+    "where": "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines",
+    "number": "short, wide (no number given)",
+    "involves": "capacitor ground pad to GND pin (or plane vias)",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-4",
+    "what": "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "quote": "Keep the device, capacitors, and traces on the same side of the board whenever possible",
+    "where": "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines",
+    "number": null,
+    "involves": "the part and its 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-5",
+    "what": "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine.",
+    "quote": "Input transition rise or fall rate VCC = 3.3V ± 0.3V 10 ns/V",
+    "where": "SN74LVC1G08 SCES217AA 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "number": "<= 10 ns/V at 3.3 V (derived: time constant under about 8 ns)",
+    "involves": "every input pin and the network that drives it",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-6",
+    "what": "Slow edges are a stated cause of oscillation, extra supply current and reduced reliability, not only a timing matter.",
+    "quote": "Failing to meet this specification results in excessive power consumption and can cause oscillations.",
+    "where": "SN74LVC1G08 SCES217AA 7.3.3 Standard CMOS Inputs",
+    "number": null,
+    "involves": "every input pin",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-7",
+    "what": "No input may float. Unused inputs go to VCC or GND; an input that is not always driven gets a pull-up or pull-down, for which the maker recommends 10 kohm.",
+    "quote": "Do not leave standard CMOS inputs floating at any time during operation. Terminate unused inputs at VCC or GND.",
+    "where": "SN74LVC1G08 SCES217AA 7.3.3 Standard CMOS Inputs",
+    "number": "10 kohm pull resistor recommended",
+    "involves": "unused and occasionally undriven inputs",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-8",
+    "what": "Input leakage is up to 5 uA. Derived, not a maker statement: across a pull or series resistor that is up to 0.5 V with 100 kohm (still inside VIL 0.8 V maximum and VIH 2.0 V minimum at 3.3 V) and up to 5 V with 1 Mohm, so a megohm-level resistor has no guaranteed logic level at the specified maximum leakage. The data sheet itself says leakage and the wanted edge rate limit the resistor size.",
+    "quote": "II VI = 5.5V or GND 0 to 5.5V ±5 ±5 μA",
+    "where": "SN74LVC1G08 SCES217AA 5.5 Electrical Characteristics, row II, p.6; 8.2.1.2 Input Considerations, p.13",
+    "number": "II <= 5 uA (derived: up to 0.5 V across 100 kohm, 5 V across 1 Mohm)",
+    "involves": "input pins with pull or series resistors of 100 kohm to 1 Mohm",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-9",
+    "what": "Output load of 50 pF or less for data sheet timing; a larger capacitor on an output needs a series resistor between output and capacitor (check any RC filter whose capacitor sits directly on an output).",
+    "quote": "can drive a load with a total capacitance less than or equal to 50pF",
+    "where": "SN74LVC1G08 SCES217AA 8.2.1.1 Power Considerations",
+    "number": "<= 50 pF, or add a series resistor",
+    "involves": "output pin (4) and what it drives",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U11-10",
+    "what": "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "quote": "Lengths less than 12cm to minimize transmission line effects",
+    "where": "SN74LVC1G08 SCES217AA 8.4.1 Layout Guidelines, Signal trace geometry",
+    "number": "width 8 to 12 mil; length < 12 cm; spacing >= 3 x dielectric thickness",
+    "involves": "signal traces to and from the part",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distance for the bypass capacitor ('near'). No guidance specific to RC-filtered inputs beyond the edge-rate limit."
+ },
+ {
+  "refs": [
+   "U50"
+  ],
+  "mpn": "SN74LVC1G02DBVR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "title": "TI SN74LVC1G02 Single 2-Input Positive-NOR Gate, data sheet SCES213Y (April 1999, revised August 2026)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U50-1",
+    "what": "One 0.1 uF bypass capacitor per part (the maker adds that 0.1 uF and 1 uF are often used in parallel). The board's single 100 nF meets the value.",
+    "quote": "a 0.1μF bypass capacitor is recommended",
+    "where": "SN74LVC1G02 SCES213Y 8.3 Power Supply Recommendations",
+    "number": "0.1 uF",
+    "involves": "VCC pin (5), GND pin, the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-2",
+    "what": "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "quote": "Place near the positive supply terminal of the device",
+    "where": "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'",
+    "number": "'near' (no distance given)",
+    "involves": "VCC pin and the 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-3",
+    "what": "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "quote": "Provide an electrically short ground return path",
+    "where": "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines",
+    "number": "short, wide (no number given)",
+    "involves": "capacitor ground pad to GND pin (or plane vias)",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-4",
+    "what": "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "quote": "Keep the device, capacitors, and traces on the same side of the board whenever possible",
+    "where": "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines",
+    "number": null,
+    "involves": "the part and its 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-5",
+    "what": "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine.",
+    "quote": "Input transition rise or fall rate VCC = 3.3V ± 0.3V 10 ns/V",
+    "where": "SN74LVC1G02 SCES213Y 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "number": "<= 10 ns/V at 3.3 V (derived: time constant under about 8 ns)",
+    "involves": "every input pin and the network that drives it",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-6",
+    "what": "Slow edges are a stated cause of oscillation, extra supply current and reduced reliability, not only a timing matter.",
+    "quote": "Failing to meet this specification results in excessive power consumption and can cause oscillations.",
+    "where": "SN74LVC1G02 SCES213Y 7.3.3 Standard CMOS Inputs",
+    "number": null,
+    "involves": "every input pin",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-7",
+    "what": "No input may float. Unused inputs go to VCC or GND; an input that is not always driven gets a pull-up or pull-down, for which the maker recommends 10 kohm.",
+    "quote": "Do not leave standard CMOS inputs floating at any time during operation. Terminate unused inputs at VCC or GND.",
+    "where": "SN74LVC1G02 SCES213Y 7.3.3 Standard CMOS Inputs",
+    "number": "10 kohm pull resistor recommended",
+    "involves": "unused and occasionally undriven inputs",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-8",
+    "what": "Input leakage is up to 5 uA. Derived, not a maker statement: across a pull or series resistor that is up to 0.5 V with 100 kohm (still inside VIL 0.8 V maximum and VIH 2.0 V minimum at 3.3 V) and up to 5 V with 1 Mohm, so a megohm-level resistor has no guaranteed logic level at the specified maximum leakage. The data sheet itself says leakage and the wanted edge rate limit the resistor size.",
+    "quote": "II VI = 5.5V or GND 0 to 5.5V ±5 ±5 μA",
+    "where": "SN74LVC1G02 SCES213Y 5.5 Electrical Characteristics, row II, p.5; 8.2.1.2 Input Considerations",
+    "number": "II <= 5 uA (derived: up to 0.5 V across 100 kohm, 5 V across 1 Mohm)",
+    "involves": "input pins with pull or series resistors of 100 kohm to 1 Mohm",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-9",
+    "what": "Output load of 50 pF or less for data sheet timing; a larger capacitor on an output needs a series resistor between output and capacitor (check any RC filter whose capacitor sits directly on an output).",
+    "quote": "can drive a load with a total capacitance less than or equal to 50pF",
+    "where": "SN74LVC1G02 SCES213Y 8.2.1.1 Power Considerations",
+    "number": "<= 50 pF, or add a series resistor",
+    "involves": "output pin (4) and what it drives",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-10",
+    "what": "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "quote": "Lengths less than 12cm to minimize transmission line effects",
+    "where": "SN74LVC1G02 SCES213Y 8.4.1 Layout Guidelines, Signal trace geometry",
+    "number": "width 8 to 12 mil; length < 12 cm; spacing >= 3 x dielectric thickness",
+    "involves": "signal traces to and from the part",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U50-11",
+    "what": "This data sheet words the bypass placement more strongly than the others: physically close to the part and electrically close to both supply pins.",
+    "quote": "The capacitor needs to be placed physically close to the device and electrically close to both the VCC and GND pins.",
+    "where": "SN74LVC1G02 SCES213Y 8.2.2 Detailed Design Procedure, step 1",
+    "number": "close (no distance given)",
+    "involves": "VCC pin, GND pin, the 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distance for the bypass capacitor ('near'). No guidance specific to RC-filtered inputs beyond the edge-rate limit."
+ },
+ {
+  "refs": [
+   "U55",
+   "U57"
+  ],
+  "mpn": "SN74LVC1G11DBVR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "title": "TI SN74LVC1G11 Single 3-Input Positive-AND Gate, data sheet SCES487J (September 2003, revised November 2026)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U55-1",
+    "what": "One 0.1 uF bypass capacitor per part (the maker adds that 0.1 uF and 1 uF are often used in parallel). The board's single 100 nF meets the value.",
+    "quote": "a 0.1μF bypass capacitor is recommended",
+    "where": "SN74LVC1G11 SCES487J 8.3 Power Supply Recommendations",
+    "number": "0.1 uF",
+    "involves": "VCC pin (5), GND pin, the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-2",
+    "what": "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "quote": "Place near the positive supply terminal of the device",
+    "where": "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'",
+    "number": "'near' (no distance given)",
+    "involves": "VCC pin and the 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-3",
+    "what": "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "quote": "Provide an electrically short ground return path",
+    "where": "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines",
+    "number": "short, wide (no number given)",
+    "involves": "capacitor ground pad to GND pin (or plane vias)",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-4",
+    "what": "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "quote": "Keep the device, capacitors, and traces on the same side of the board whenever possible",
+    "where": "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines",
+    "number": null,
+    "involves": "the part and its 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-5",
+    "what": "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine.",
+    "quote": "Input transition rise or fall rate VCC = 3.3V ± 0.3V 10 ns/V",
+    "where": "SN74LVC1G11 SCES487J 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "number": "<= 10 ns/V at 3.3 V (derived: time constant under about 8 ns)",
+    "involves": "every input pin and the network that drives it",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-6",
+    "what": "Slow edges are a stated cause of oscillation, extra supply current and reduced reliability, not only a timing matter.",
+    "quote": "Failing to meet this specification results in excessive power consumption and can cause oscillations.",
+    "where": "SN74LVC1G11 SCES487J 7.3.3 Standard CMOS Inputs",
+    "number": null,
+    "involves": "every input pin",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-7",
+    "what": "No input may float. Unused inputs go to VCC or GND; an input that is not always driven gets a pull-up or pull-down, for which the maker recommends 10 kohm.",
+    "quote": "Do not leave standard CMOS inputs floating at any time during operation. Terminate unused inputs at VCC or GND.",
+    "where": "SN74LVC1G11 SCES487J 7.3.3 Standard CMOS Inputs",
+    "number": "10 kohm pull resistor recommended",
+    "involves": "unused and occasionally undriven inputs",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-8",
+    "what": "Input leakage is up to 5 uA. Derived, not a maker statement: across a pull or series resistor that is up to 0.5 V with 100 kohm (still inside VIL 0.8 V maximum and VIH 2.0 V minimum at 3.3 V) and up to 5 V with 1 Mohm, so a megohm-level resistor has no guaranteed logic level at the specified maximum leakage. The data sheet itself says leakage and the wanted edge rate limit the resistor size.",
+    "quote": "II All inputs VI = 5.5V or GND 0 to 5.5V ±5 μA",
+    "where": "SN74LVC1G11 SCES487J 5.5 Electrical Characteristics, row II, p.5; 8.2.1.2 Input Considerations",
+    "number": "II <= 5 uA (derived: up to 0.5 V across 100 kohm, 5 V across 1 Mohm)",
+    "involves": "input pins with pull or series resistors of 100 kohm to 1 Mohm",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-9",
+    "what": "Output load of 50 pF or less for data sheet timing; a larger capacitor on an output needs a series resistor between output and capacitor (check any RC filter whose capacitor sits directly on an output).",
+    "quote": "can drive a load with a total capacitance less than or equal to 50pF",
+    "where": "SN74LVC1G11 SCES487J 8.2.1.1 Power Considerations",
+    "number": "<= 50 pF, or add a series resistor",
+    "involves": "output pin (4) and what it drives",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U55-10",
+    "what": "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "quote": "Lengths less than 12cm to minimize transmission line effects",
+    "where": "SN74LVC1G11 SCES487J 8.4.1 Layout Guidelines, Signal trace geometry",
+    "number": "width 8 to 12 mil; length < 12 cm; spacing >= 3 x dielectric thickness",
+    "involves": "signal traces to and from the part",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distance for the bypass capacitor ('near'). No guidance specific to RC-filtered inputs beyond the edge-rate limit."
+ },
+ {
+  "refs": [
+   "U56"
+  ],
+  "mpn": "SN74LVC1G175DBVR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "title": "TI SN74LVC1G175 Single D-Type Flip-Flop With Asynchronous Clear, data sheet SCES560H (March 2004, revised November 2026)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U56-1",
+    "what": "One 0.1 uF bypass capacitor per part (the maker adds that 0.1 uF and 1 uF are often used in parallel). The board's single 100 nF meets the value.",
+    "quote": "a 0.1μF bypass capacitor is recommended",
+    "where": "SN74LVC1G175 SCES560H 8.3 Power Supply Recommendations",
+    "number": "0.1 uF",
+    "involves": "VCC pin (5), GND pin, the 100 nF capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-2",
+    "what": "Bypass capacitor near the VCC pin; the layout example for SOT packages draws it right at the VCC and GND pins. No distance is given.",
+    "quote": "Place near the positive supply terminal of the device",
+    "where": "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines and the figure 'Example Bypass Capacitor Placement for SOT, SC70 and Similar Packages'",
+    "number": "'near' (no distance given)",
+    "involves": "VCC pin and the 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-3",
+    "what": "Short ground return from the capacitor to the part's GND pin, and wide traces for the supply connection.",
+    "quote": "Provide an electrically short ground return path",
+    "where": "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines",
+    "number": "short, wide (no number given)",
+    "involves": "capacitor ground pad to GND pin (or plane vias)",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-4",
+    "what": "Part, capacitor and the traces joining them on the same side of the board where possible (no via between capacitor and pin).",
+    "quote": "Keep the device, capacitors, and traces on the same side of the board whenever possible",
+    "where": "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines",
+    "number": null,
+    "involves": "the part and its 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-5",
+    "what": "Every input edge must be faster than 10 ns/V at 3.3 V. Derived, not a maker statement: an exponential edge of time constant tau has slope tau / (VCC - V) rising and tau / V falling, so inside the 0.8 V to 2.0 V threshold region tau must be under about 8 ns (falling) to 13 ns (rising). With about 6 pF of pin plus trace capacitance that allows roughly 1.3 kohm when a resistor alone sets the edge. An input fed through an RC filter, or pulled by a 100 kohm to 1 Mohm resistor when a switch or open-drain releases it, is 50 to more than 100000 times too slow and needs a Schmitt-trigger buffer (U53) in front. A pull resistor on a line that a push-pull output always drives is fine.",
+    "quote": "Input transition rise or fall rate VCC = 3.3V ± 0.3V 10 ns/V",
+    "where": "SN74LVC1G175 SCES560H 5.3 Recommended Operating Conditions; 7.3.3 Standard CMOS Inputs",
+    "number": "<= 10 ns/V at 3.3 V (derived: time constant under about 8 ns)",
+    "involves": "every input pin and the network that drives it",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-6",
+    "what": "Slow edges are a stated cause of oscillation, extra supply current and reduced reliability, not only a timing matter.",
+    "quote": "Failing to meet this specification results in excessive power consumption and can cause oscillations.",
+    "where": "SN74LVC1G175 SCES560H 7.3.3 Standard CMOS Inputs",
+    "number": null,
+    "involves": "every input pin",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-7",
+    "what": "No input may float. Unused inputs go to VCC or GND; an input that is not always driven gets a pull-up or pull-down, for which the maker recommends 10 kohm.",
+    "quote": "Do not leave standard CMOS inputs floating at any time during operation. Terminate unused inputs at VCC or GND.",
+    "where": "SN74LVC1G175 SCES560H 7.3.3 Standard CMOS Inputs",
+    "number": "10 kohm pull resistor recommended",
+    "involves": "unused and occasionally undriven inputs",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-8",
+    "what": "Input leakage is up to 1 uA for this part. Derived, not a maker statement: up to 0.1 V across 100 kohm and 1 V across 1 Mohm, so a 1 Mohm pull-up to 3.3 V (2.3 V worst case) still clears VIH 2.0 V only narrowly and a 1 Mohm pull-down (1 V) does not meet VIL 0.8 V.",
+    "quote": "II VI = 5.5V or GND 0 to 5.5V ±1 ±1 µA",
+    "where": "SN74LVC1G175 SCES560H 5.5 Electrical Characteristics, row II, p.5; 8.2.1.2 Input Considerations",
+    "number": "II <= 1 uA (derived: up to 0.1 V across 100 kohm, 1 V across 1 Mohm)",
+    "involves": "input pins with pull or series resistors of 100 kohm to 1 Mohm",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-9",
+    "what": "Output load of 50 pF or less for data sheet timing; a larger capacitor on an output needs a series resistor between output and capacitor (check any RC filter whose capacitor sits directly on an output).",
+    "quote": "can drive a load with a total capacitance less than or equal to 50pF",
+    "where": "SN74LVC1G175 SCES560H 8.2.1.1 Power Considerations",
+    "number": "<= 50 pF, or add a series resistor",
+    "involves": "output pin (4) and what it drives",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-10",
+    "what": "Signal traces: 8 mil to 12 mil wide, shorter than 12 cm, over an unbroken ground plane, no 90 degree corners, parallel traces at least three dielectric thicknesses apart. Longer than 12 cm: controlled impedance, a series resistor at the driving output, no branches.",
+    "quote": "Lengths less than 12cm to minimize transmission line effects",
+    "where": "SN74LVC1G175 SCES560H 8.4.1 Layout Guidelines, Signal trace geometry",
+    "number": "width 8 to 12 mil; length < 12 cm; spacing >= 3 x dielectric thickness",
+    "involves": "signal traces to and from the part",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-11",
+    "what": "CLR is an ordinary CMOS input, not a Schmitt trigger, so the 10 ns/V limit applies to it as well: an RC power-on reset must not feed CLR directly. CLR low forces Q low whatever the clock does. CLK edges must also be fast and clean, since a slow or noisy clock edge can clock the flip-flop twice.",
+    "quote": "When CLR is LOW, the Q is forced into the LOW state, regardless of the clock edge or data on D.",
+    "where": "SN74LVC1G175 SCES560H section 3 Description, p.1; 5.3 Recommended Operating Conditions",
+    "number": "<= 10 ns/V on CLR and CLK",
+    "involves": "pin 6 (CLR), pin 1 (CLK)",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U56-12",
+    "what": "Timing at 3.3 V: CLR low pulse at least 2.8 ns, CLK high or low at least 2.8 ns, data setup 2 ns, CLR released at least 0.5 ns before the clock edge (0.7 ns over -40 C to 125 C), hold 0.5 ns (0.7 ns).",
+    "quote": "CLR inactive 0.5 0.5 0.7 0.7",
+    "where": "SN74LVC1G175 SCES560H 5.7 Timing Requirements, -40 C to 125 C (5.6 for -40 C to 85 C)",
+    "number": "tw >= 2.8 ns; tsu >= 2 ns (data), 0.5 to 0.7 ns (CLR release); th >= 0.5 to 0.7 ns",
+    "involves": "pins CLK, D, CLR",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g175.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No numeric distance for the bypass capacitor ('near'). No guidance specific to RC-filtered inputs beyond the edge-rate limit."
+ },
+ {
+  "refs": [
+   "U53"
+  ],
+  "mpn": "SN74LVC3G14DCUR",
+  "maker": "Texas Instruments",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf",
+    "title": "TI SN74LVC3G14 Triple Schmitt-Trigger Inverter, data sheet SCES367J (August 2001, revised November 2013)",
+    "kind": "maker data sheet",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "title": "TI SN74LVC1G08 Single 2-Input Positive-AND Gate, data sheet SCES217AA (April 1999, revised August 2026)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "U53-1",
+    "what": "Schmitt-trigger thresholds at VCC = 3 V: rising 1.3 V to 2.2 V, falling 0.6 V to 1.3 V, hysteresis 0.4 V to 1.1 V. Derived, not a maker statement: an RC delay into this input therefore varies widely from part to part. Applying the 3 V thresholds to a 3.3 V supply (an approximation), a rising RC edge trips after 0.50 to 1.10 time constants and a falling one after 0.93 to 1.70 time constants.",
+    "quote": "Hysteresis 3V 0.4 1.1 0.4 1.1 V",
+    "where": "SN74LVC3G14 SCES367J Electrical Characteristics, rows VT+, VT-, ΔVT, p.4",
+    "number": "VT+ 1.3 to 2.2 V; VT- 0.6 to 1.3 V; hysteresis 0.4 to 1.1 V (VCC = 3 V)",
+    "involves": "inputs 1A (pin 1), 2A (pin 3), 3A (pin 6) and their RC networks",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U53-2",
+    "what": "This data sheet states no maximum input transition time, so slow RC edges are allowed on these inputs. An input sitting between the rails still draws extra supply current, up to 500 uA per input at VCC - 0.6 V.",
+    "quote": "ΔICC VCC – 0.6 Other inputs at VCC or GND 500 500 μA",
+    "where": "SN74LVC3G14 SCES367J Electrical Characteristics, row ΔICC, p.4; Recommended Operating Conditions (no Δt/Δv row)",
+    "number": "no edge-rate limit; up to 500 uA extra supply current per input held mid-rail",
+    "involves": "inputs with RC networks",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U53-3",
+    "what": "Unused inverter inputs must be tied to VCC or GND.",
+    "quote": "All unused inputs of the device must be held at VCC or GND to ensure proper device operation.",
+    "where": "SN74LVC3G14 SCES367J Recommended Operating Conditions, note (1), p.3 (refers to TI SCBA004)",
+    "number": null,
+    "involves": "any unused input of U53",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U53-4",
+    "what": "Input leakage is up to 5 uA. Derived, not a maker statement: that is up to 0.5 V across a 100 kohm resistor (just inside the 0.6 V minimum falling threshold) and up to 5 V across 1 Mohm, so a 1 Mohm resistor in an RC network has no guaranteed logic level at the specified maximum leakage (typical leakage is far lower, but that is not specified).",
+    "quote": "II A inputs VI = 5.5 V or GND 0 to 5.5 V ±5 ±5 μA",
+    "where": "SN74LVC3G14 SCES367J Electrical Characteristics, row II, p.4",
+    "number": "<= 5 uA",
+    "involves": "inputs with 100 kohm to 1 Mohm resistors",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc3g14.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "U53-5",
+    "what": "This 2013 data sheet has no layout section and no bypass capacitor statement. The nearest maker statement is the one in TI's current single-gate LVC data sheets: 0.1 uF near the supply pin (pin 8), with a short return to ground (pin 4).",
+    "quote": "Place near the positive supply terminal of the device",
+    "where": "TI SN74LVC1G08 SCES217AA 8.3 and 8.4.1 (same maker and family, other part)",
+    "number": "0.1 uF, 'near' (no distance given)",
+    "involves": "U53 pin 8 (VCC), pin 4 (GND), the 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "The SN74LVC3G14 data sheet contains no layout guidance, no bypass capacitor value and no input edge-rate limit."
+ },
+ {
+  "refs": [
+   "Q1",
+   "Q2"
+  ],
+  "mpn": "2N7002",
+  "maker": "JSCJ (Jiangsu Changjiang Electronics Technology Co., Ltd; maker found from LCSC C8545)",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+    "title": "Jiangsu Changjiang Electronics Technology Co., Ltd (JSCJ, www.cj-elec.com) 2N7002 SOT-23 N-channel MOSFET data sheet, rev. J, Sep 2016 (the file LCSC links for C8545)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "LCSC lists C8545 as brand JSCJ; the maker's own site was not tried, the LCSC-hosted maker file was used."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "Q1-1",
+    "what": "Gate threshold 1 V minimum, 1.6 V typical, 2.5 V maximum (at 250 uA).",
+    "quote": "Gate-Threshold Voltage Vth(GS) VDS=VGS, ID=250 µA 1 1.6 2.5",
+    "where": "JSCJ 2N7002 data sheet, Electrical Characteristics, p.1",
+    "number": "1 V to 2.5 V (1.6 V typical)",
+    "involves": "Q1, Q2 gate",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "Q1-2",
+    "what": "On-resistance is specified only at 10 V (5 ohm maximum at 500 mA) and 5 V (7 ohm maximum at 50 mA) gate drive; nothing is specified at 3.3 V. Derived, not a maker statement: with a 3.3 V gate and a threshold that can be 2.5 V there is only 0.8 V of overdrive, so the guaranteed drain current is small. That is fine for pulling a logic line or a pull-up resistor low, but any load of tens of milliamps needs checking.",
+    "quote": "VGS=5 V, ID=50mA 1.1 7",
+    "where": "JSCJ 2N7002 data sheet, Electrical Characteristics, row Drain-Source On-Resistance, p.1",
+    "number": "RDS(on) <= 7 ohm at VGS = 5 V; not specified at 3.3 V",
+    "involves": "Q1, Q2 gate drive level and drain load",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "Q1-3",
+    "what": "Pin order of the SOT-23: 1 gate, 2 source, 3 drain.",
+    "quote": "1. GATE ... 2. SOURCE ... 3. DRAIN",
+    "where": "JSCJ 2N7002 data sheet, p.1 package sketch",
+    "number": null,
+    "involves": "Q1, Q2 footprint pin numbers",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "Q1-4",
+    "what": "The data sheet has no layout text. Its suggested land pattern (read from the figure): three pads of 0.6 mm x 0.8 mm, 1.9 mm between the centers of the two pads on the gate/source side, 2.02 mm between that row and the drain pad. Figure notes: dimensions in millimeters, general tolerance 0.05 mm, 'The pad layout is for reference purposes only.'",
+    "quote": "SOT-23 Suggested Pad Layout",
+    "where": "JSCJ 2N7002 data sheet, p.4 (dimensions and notes read from the rendered figure; they are not in the PDF text layer)",
+    "number": "pads 0.6 x 0.8 mm; 1.9 mm pad pitch; 2.02 mm row spacing",
+    "involves": "Q1, Q2 footprint",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "Q1-5",
+    "what": "Limits that bear on the circuit around it: gate-source voltage 20 V maximum, drain-source 60 V, 115 mA continuous, 0.225 W, gate leakage 80 nA maximum (so a 100 kohm gate pull-down drops under 10 mV).",
+    "quote": "Gate-body Leakage lGSS VDS=0 V, VGS=±20 V ±80 nA",
+    "where": "JSCJ 2N7002 data sheet, Maximum Ratings and Electrical Characteristics, p.1",
+    "number": "VGS <= 20 V; ID <= 115 mA; IGSS <= 80 nA",
+    "involves": "Q1, Q2 gate resistors and load",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/a141b8bd86b14475955ac8c4d3eea0a8.pdf?productCode=C8545",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "The JSCJ data sheet has no layout guidance at all. The capacitance values are marked by the maker as not verifiable ('These parameters have no way to verify')."
+ },
+ {
+  "refs": [
+   "SW2"
+  ],
+  "mpn": "TS-1187A-B-A-B",
+  "maker": "XKB Connection (XKB Industrial Precision Co., Limited)",
+  "sources": [
+   {
+    "url": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+    "title": "XKB Industrial Precision Co., Limited, tact switch drawing TS-1187A-X-X-X, revision A0, 1 sheet (the file LCSC links for C318884)",
+    "kind": "maker data sheet",
+    "fetched": true,
+    "note": "The PDF is a drawing with no text layer; every value was read from rendered images of the sheet."
+   }
+  ],
+  "requirements": [
+   {
+    "id": "SW2-1",
+    "what": "Land pattern: four rectangular pads. Across the terminals the pads span 7.0 mm outside and 5.0 mm inside (so each pad is 1.0 mm long, centers at +/-3.0 mm); the two rows span 4.5 mm outside and 3.0 mm inside (so each pad is 0.75 mm wide, centers at +/-1.875 mm). The part's terminals are 6.5 +/-0.25 mm tip to tip and the rows are 3.7 +/-0.05 mm apart.",
+    "quote": "P.C.B LAYOUT TOP VIEW",
+    "where": "XKB drawing TS-1187A-X-X-X rev. A0 (read from the rendered drawing; the PDF has no text layer), view 'P.C.B LAYOUT TOP VIEW'",
+    "number": "pads 1.0 x 0.75 mm; 7.0 / 5.0 mm across the terminals; 4.5 / 3.0 mm across the rows",
+    "involves": "SW2 footprint pads",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+    "quote_check": "read from a rendered image of the drawing (no text layer to match against)"
+   },
+   {
+    "id": "SW2-2",
+    "what": "The drawing carries no other land-pattern notes (nothing on solder mask, paste, keep-out or locating holes). Unspecified tolerances are X.X +/-0.2 mm, X.XX +/-0.1 mm, X.XXX +/-0.05 mm.",
+    "quote": "UNSPECIFIED TOLERANCES",
+    "where": "XKB drawing TS-1187A-X-X-X rev. A0 (read from the rendered drawing; the PDF has no text layer), title block",
+    "number": "X.X +/-0.2 mm",
+    "involves": "SW2 footprint",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+    "quote_check": "read from a rendered image of the drawing (no text layer to match against)"
+   },
+   {
+    "id": "SW2-3",
+    "what": "Internal connection: terminals A and B (one row, left and right) are joined, C and D (the other row) are joined, and the switch closes between the two rows. The two nets must therefore be on different rows of the footprint, not on the left and right pads of the same row.",
+    "quote": "A B C D",
+    "where": "XKB drawing TS-1187A-X-X-X rev. A0 (read from the rendered drawing; the PDF has no text layer), circuit diagram at top center (graphic only: A joined to B, C joined to D, contact between the pairs)",
+    "number": null,
+    "involves": "SW2 pad-to-net assignment",
+    "kind": "other",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+    "quote_check": "read from a rendered image of the drawing (no text layer to match against)"
+   },
+   {
+    "id": "SW2-4",
+    "what": "Rating 50 mA at 12 V DC, contact resistance 100 mohm maximum. Part-number decode for TS-1187A-B-A-B: operating force B = 160 gf, height code A = 1.5 mm, keystake (plunger) B = brass. Body 5.1 x 5.1 mm, plunger 2.0 mm diameter, travel 0.25 mm.",
+    "quote": "50mA,12V DC",
+    "where": "XKB drawing TS-1187A-X-X-X rev. A0 (read from the rendered drawing; the PDF has no text layer), SPECIFICATION block and part-number table",
+    "number": "50 mA, 12 V DC; 160 gf; height 1.5 mm",
+    "involves": "SW2 and the current through it",
+    "kind": "value",
+    "source": "https://datasheet.lcsc.com/datasheet/pdf/56c8799ae5193945a16a1ffbe378246a.pdf?productCode=C318884",
+    "quote_check": "read from a rendered image of the drawing (no text layer to match against)"
+   }
+  ],
+  "not_found": "The drawing is the only maker document LCSC links; it has no soldering or land-pattern notes beyond the pad dimensions. The text could not be machine-checked because the PDF is an image."
+ },
+ {
+  "refs": [
+   "TOPIC-DECOUPLING"
+  ],
+  "mpn": null,
+  "maker": "application notes: Texas Instruments, Analog Devices, Xilinx (AMD), Altera (Intel)",
+  "topic": "Decoupling capacitor placement at a logic or analog IC and its connection to the planes",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf",
+    "title": "TI application report SCAA082A, High-Speed Layout Guidelines (November 2006, revised August 2017)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "title": "TI application report SZZA009, PCB Design Guidelines For Reduced EMI (November 1999)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/scla007",
+    "title": "TI application report SCLA007A, HCMOS Design Considerations (September 2002)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "title": "TI application report SCLA014, Designing With the SN74AHC123A and SN74AHCT123A (October 1999)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/sloa069",
+    "title": "TI application report SLOA069, How (Not) to Decouple High-Speed Operational Amplifiers (September 2001)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20261126113342id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf",
+    "title": "Analog Devices tutorial MT-101, Decoupling Techniques (Rev. 0, 03/09) (Internet Archive copy; analog.com timed out from the runner)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20261013213134id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf",
+    "title": "Analog Devices tutorial MT-031, Grounding Data Converters and Solving the Mystery of \"AGND\" and \"DGND\" (Rev. A, 10/08) (Internet Archive copy)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20200221103136id_/https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf",
+    "title": "Xilinx UG483 (v1.14, May 21, 2019), 7 Series FPGAs PCB Design Guide (Internet Archive copy; xilinx.com and docs.amd.com serve a script page to the runner)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20210506235338id_/https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/an/an574.pdf",
+    "title": "Altera/Intel AN 574, Printed Circuit Board (PCB) Power Delivery Network (PDN) Design Methodology (May 2009) (Internet Archive copy; intel.com returned HTTP 403)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.murata.com/~/media/webrenewal/support/library/catalog/products/emc/emifil/c39e.ashx",
+    "title": "Murata application manual C39E (decoupling with capacitors and EMIFIL): NOT obtained, the URL returned HTTP 404 and the Internet Archive was offline when tried. No Murata or Kemet note was read.",
+    "kind": "other",
+    "fetched": false
+   }
+  ],
+  "requirements": [
+   {
+    "id": "DEC-1",
+    "what": "The smallest-value capacitor goes as close as possible to the supply pin, because the trace between them is inductance in series with the capacitor. No distance is given.",
+    "quote": "Place the lowest valued capacitor as close as possible to the device to minimize the inductive influence of the trace.",
+    "where": "TI SCAA082A 2.4 Decoupling Capacitors, p.13",
+    "number": "as close as possible (no distance given)",
+    "involves": "every IC supply pin and its bypass capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-2",
+    "what": "The capacitor's ground pad goes straight to the ground plane through a via at the pad (two or three vias for a lower impedance); a direct trace to the IC's ground pin is acceptable only when that pin is very near.",
+    "quote": "Connect the pad of the capacitor directly with a via to the ground plane.",
+    "where": "TI SCAA082A 2.4 Decoupling Capacitors, p.13",
+    "number": "1 via minimum, 2 to 3 preferred",
+    "involves": "ground pad of each bypass capacitor",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-3",
+    "what": "The supply current must pass the capacitor pad on its way to the pin: route supply, then capacitor, then pin, and do not hang the capacitor on a side stub.",
+    "quote": "Make sure that the signal must flow along the capacitor.",
+    "where": "TI SCAA082A 2.4 Decoupling Capacitors, p.13",
+    "number": null,
+    "involves": "order of supply feed, capacitor pad and IC pin",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-4",
+    "what": "A measurable rule for the traces in the bypass loop: no longer than three times their width.",
+    "quote": "Apply the 3:1 length-to-width rule for traces in the bypassing loop",
+    "where": "TI SZZA009 2.2.4 Bypassing and Ferrite Beads, PDF page 14",
+    "number": "trace length <= 3 x trace width",
+    "involves": "traces between capacitor pads and IC supply and ground pins",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-5",
+    "what": "Bypass loops as small as possible in both area and length.",
+    "quote": "Make the bypassing loops as small as possible in area and length.",
+    "where": "TI SZZA009 2.2.4 Bypassing and Ferrite Beads, PDF page 14",
+    "number": "as small as possible (no number given)",
+    "involves": "loop: capacitor, supply pin, IC, ground pin, capacitor",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-6",
+    "what": "Analog Devices separates two distances: the bulk capacitor (10 uF to 100 uF) within 2 inches of the chip, and the small capacitor (0.01 uF to 0.1 uF) as physically close to the power pins as possible.",
+    "quote": "A large electrolytic capacitor (typically 10 µF – 100 µF) no more than 2 in. away from the chip.",
+    "where": "Analog Devices MT-101, Figure 2 summary, p.2: also 'A smaller cap (typ. 0.01 µF – 0.1 µF) as physically close to the power pins of the chip as is possible.'",
+    "number": "bulk <= 2 in (51 mm); small capacitor as close as possible",
+    "involves": "bulk and local capacitors of each rail",
+    "kind": "placement",
+    "source": "https://web.archive.org/web/20261126113342id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-7",
+    "what": "Every decoupling capacitor connects to a large-area ground plane through a via or a short trace.",
+    "quote": "All decoupling capacitors should connect to a large area low impedance ground plane through a via or short trace to minimize inductance.",
+    "where": "Analog Devices MT-101, Figure 2 summary, p.2",
+    "number": null,
+    "involves": "ground side of each capacitor",
+    "kind": "loop",
+    "source": "https://web.archive.org/web/20261126113342id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-8",
+    "what": "Numbers for what trace length costs: PCB traces have 6 nH to 12 nH per centimeter, a couple of millimeters of trace adds about 1.2 nH, and a 0.4 mm via through a 1.5 mm board adds 1.1 nH. So vias from the planes belong at the capacitor pad, not at the end of a trace.",
+    "quote": "Designers should place vias from the planes as close as possible to the pad of the capacitor.",
+    "where": "TI SLOA069, How to Lay Out Decoupling Capacitors on the PC Board: Trace Inductance, p.10; Via Inductance, p.11",
+    "number": "6 to 12 nH/cm of trace; about 1.2 nH per 2 mm; 1.1 nH per via",
+    "involves": "vias and traces at each bypass capacitor",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/pdf/sloa069",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-9",
+    "what": "An older TI report on monostables allows a much looser distance: 0.1 uF within 1 to 2 inches of the package.",
+    "quote": "Use good high-frequency 0.1-µF (ceramic disk) capacitors, located 1 to 2 inches from the monostable package, to bypass VCC to ground.",
+    "where": "TI SCLA014 (1999), Setup Guidelines, PDF page 12",
+    "number": "1 to 2 in (25 to 51 mm)",
+    "involves": "bypass capacitors of U10, U12, U51, U52",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-10",
+    "what": "TI's HCMOS report shows supply transients growing as a 0.01 uF capacitor is moved away from a gate in 1.5 inch steps, and concludes that decoupling capacitors go as close as possible to the package.",
+    "quote": "locating decoupling capacitors as close as possible to the integrated-circuit package to maximize noise margins",
+    "where": "TI SCLA007A, decoupling discussion with Figures 20 and 21, PDF pages 20 to 21",
+    "number": "as close as possible; test moved the capacitor in 1.5 in steps",
+    "involves": "every IC supply pin and its bypass capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/pdf/scla007",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-11",
+    "what": "Where the capacitor connects through power and ground planes, Xilinx accepts up to two electrical inches for 0805 and 0603 capacitors, treats bulk capacitor position as uncritical, and puts the weight on low-inductance mounting: vias butted against the pads, preferably at the pad sides.",
+    "quote": "Any placement within two electrical inches of the device’s point of load is acceptable.",
+    "where": "Xilinx UG483 v1.14, chapter 2, PCB Capacitor Placement and Mounting Techniques, p.24",
+    "number": "<= 2 in along the plane for mid-frequency capacitors; vias directly at the pads",
+    "involves": "capacitors that connect to planes (not through traces)",
+    "kind": "placement",
+    "source": "https://web.archive.org/web/20200221103136id_/https://www.xilinx.com/support/documentation/user_guides/ug483_7Series_PCB.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-12",
+    "what": "Capacitor mounting rules from the PDN note: vias as close as possible to the capacitor pads, power and ground vias close to each other, short and wide surface traces from pad to via.",
+    "quote": "Use short, wide surface traces to connect the capacitor pads to the vias.",
+    "where": "Altera/Intel AN 574, capacitor mounting design rules, p.13",
+    "number": "as close as possible (no number given)",
+    "involves": "pad-to-via traces of each capacitor",
+    "kind": "loop",
+    "source": "https://web.archive.org/web/20210506235338id_/https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/an/an574.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "DEC-13",
+    "what": "IC ground pins go directly to the ground plane; the correct decoupling drawing takes the 0.1 uF capacitor's ground side to the plane by its own via instead of along a trace. At least 75 % of the ground layer should remain copper, with no isolated islands or narrow necks.",
+    "quote": "All integrated circuit ground pins should be soldered directly to the low-impedance ground plane to minimize series inductance and resistance.",
+    "where": "Analog Devices MT-031, p.3 (ground pins, Figure 2) and p.4 ('at least 75% should remain')",
+    "number": ">= 75 % of the ground layer kept as copper",
+    "involves": "ground pins and ground layer",
+    "kind": "loop",
+    "source": "https://web.archive.org/web/20261013213134id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No source gives a millimeter figure for a small logic IC. Murata and Kemet notes were not obtained (one Murata URL returned 404 and the Internet Archive was offline at that moment); Intel and Xilinx notes were read from Internet Archive copies because the makers' sites blocked the runner.",
+  "notes": "Sources disagree on distance. 'As close as possible', with no number: TI SCAA082A, TI SCLA007A, TI SLOA069, ADI MT-101 (small capacitor) and all the fitted parts' data sheets. '1 to 2 inches': TI SCLA014 (1999, for a monostable). 'No more than 2 in': ADI MT-101, for the bulk capacitor only. 'Within two electrical inches is acceptable': Xilinx UG483, for 0805/0603 capacitors that connect through solid power and ground planes. The stricter reading applies when the capacitor reaches the pin through a trace, since every 2 mm of trace adds about 1.2 nH (SLOA069); the looser figures assume plane connections. The only length rule that can be measured directly is SZZA009's 3:1 length-to-width limit for traces in the bypass loop."
+ },
+ {
+  "refs": [
+   "TOPIC-OPAMP-LAYOUT"
+  ],
+  "mpn": null,
+  "maker": "application notes: Texas Instruments",
+  "topic": "Op-amp layout: bypass placement, stray capacitance at the inverting node, guard rings, driving a cable",
+  "sources": [
+   {
+    "url": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "title": "TI SLOA089, Circuit Board Layout Techniques (chapter 17 of Op Amps for Everyone, Bruce Carter) (Internet Archive copy; ti.com now returns 404 for SLOA089)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/sloa013",
+    "title": "TI application report SLOA013A, Effect of Parasitic Capacitance in Op Amp Circuits (revised September 2000)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/tidu032",
+    "title": "TI Precision Design TIDU032C, Capacitive Load Drive Solution using an Isolation Resistor (December 2013, revised November 2014)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/an/sboa092b/sboa092b.pdf",
+    "title": "TI application report SBOA092B, Handbook of Operational Amplifier Applications (October 2001, revised September 2016): fetched and searched; it has no layout guidance and points to SLOA069 for decoupling",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "title": "TI OPAx197 data sheet SBOS737C, section 10 Layout (see the U26 object)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "OPA-1",
+    "what": "Keep capacitance at the inverting input low: narrow trace, parts as close as possible to the pin. TI's worked example: a 0.75 mm x 7.5 mm trace over a plane 0.188 mm away is 1.1 pF; shortened to 2.5 mm and narrowed to 0.188 mm it is 0.1 pF.",
+    "quote": "It is important to minimize capacitance on this input by reducing trace width and placing components as close as possible to this input.",
+    "where": "TI SLOA089 17.4.4.2 Trace-to-Plane Capacitors, PDF pages 18 to 19",
+    "number": "example: 7.5 mm x 0.75 mm trace = 1.1 pF; 2.5 mm x 0.188 mm = 0.1 pF (plane 0.188 mm below)",
+    "involves": "U26 pin 2 node (30.1 kohm, 10.0 kohm, 22 pF)",
+    "kind": "placement",
+    "source": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-2",
+    "what": "A further option is to remove the ground plane under the inverting input and its traces. SLOA013A lists the same remedy first. Record whether the plane is cut away under U26 pin 2 (not required when a feedback capacitor compensates the node, see OPA-4).",
+    "quote": "Another fix is to remove the ground plane under the inverting input and the traces leading to it.",
+    "where": "TI SLOA089 17.4.4.2, PDF page 19; TI SLOA013A 4.1.2 item 1, p.11",
+    "number": null,
+    "involves": "plane layers under U26 pin 2",
+    "kind": "keep-out",
+    "source": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-3",
+    "what": "Traces to the inverting and non-inverting inputs must not run side by side; in general keep a gap of at least three trace widths between signal traces.",
+    "quote": "a gap of at least three times the signal trace width should be maintained",
+    "where": "TI SLOA089 17.4.4.3 Trace-to-Trace Capacitors and Inductors, PDF page 20; 17.8.4 Routing",
+    "number": "gap >= 3 x trace width",
+    "involves": "U26 pins 2 and 3 and neighboring traces",
+    "kind": "keep-out",
+    "source": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-4",
+    "what": "Stray capacitance Cn at the inverting node of a non-inverting amplifier is cancelled by a capacitor C2 = Cn x R1 / R2 across the feedback resistor R2 (R1 is the resistor to ground). Derived for this board: 22 pF across 30.1 kohm with 10.0 kohm to ground cancels up to about 66 pF, far more than the 15 to 20 pF TI calls conceivable at an op-amp pin, so the fitted 22 pF over-compensates and mainly sets a 240 kHz low-pass corner.",
+    "quote": "For noninverting amplifier, place a capacitor C2 ... in parallel with R2.",
+    "where": "TI SLOA013A 4.1.2 Compensating for the Effects of Cn, item 3, p.11 (the formula C2 = Cn R1/R2 is typeset as a fraction between the quoted words)",
+    "number": "C2 = Cn x R1 / R2 (derived: 22 pF covers Cn up to 66 pF)",
+    "involves": "U26 pin 2, 22 pF, 30.1 kohm, 10.0 kohm",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/pdf/sloa013",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-5",
+    "what": "Stray capacitance to expect: 1 to 3 pF per inch of trace over planes, and 20 to 30 pF per foot of low-capacitance cable (so 1 to 3 m of cable is roughly 65 to 300 pF on the output).",
+    "quote": "Low capacitance cables are about 20−30 pF/ft conductor to shield.",
+    "where": "TI SLOA013A section 1 Introduction, p.3",
+    "number": "1 to 3 pF/in of trace; 20 to 30 pF/ft of cable",
+    "involves": "U26 input traces; output cable",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/pdf/sloa013",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-6",
+    "what": "General guideline quoted by TI: isolate a capacitive load with 20 ohm to 100 ohm in series with the output (the board's 49.9 ohm is inside this range), and connect 20 pF to 100 pF from output to the inverting input (the board's 22 pF is inside this range).",
+    "quote": "isolating capacitive loads with a small, 20-Ω to 100-Ω resistor",
+    "where": "TI SLOA013A abstract, p.1",
+    "number": "20 to 100 ohm; 20 to 100 pF",
+    "involves": "49.9 ohm at U26 output; 22 pF feedback capacitor",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/pdf/sloa013",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-7",
+    "what": "The series output resistor costs DC accuracy when the load draws current, so TI recommends keeping it as small as stability allows.",
+    "quote": "it is recommended to minimize Riso to increase dc accuracy",
+    "where": "TI TIDU032C section 4 Simulation, p.7",
+    "number": "minimize",
+    "involves": "49.9 ohm at U26 output",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/pdf/tidu032",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-8",
+    "what": "TI's verified design states its own layout practice: input traces kept to a minimum and decoupling capacitors close to the power pins.",
+    "quote": "input signal trace lengths were kept to a minimum and decoupling capacitors were placed close to the power pins of the device",
+    "where": "TI TIDU032C 5.1 PCB Layout, p.10",
+    "number": "minimum / close (no number given)",
+    "involves": "U26 input traces and bypass capacitor",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/pdf/tidu032",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-9",
+    "what": "One decoupling capacitor per op-amp package, from the power pin to ground, on short traces.",
+    "quote": "It is important to keep the traces on this decoupling capacitor short.",
+    "where": "TI SLOA089 17.5.3 Decoupling at the IC Level, PDF page 23",
+    "number": "short (no number given)",
+    "involves": "U26 pin 7 and its 100 nF capacitor",
+    "kind": "placement",
+    "source": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-10",
+    "what": "Analog power is bypassed to analog ground only, and digital traces stay out of the analog area (and the reverse).",
+    "quote": "Bypass analog power only to analog return, never to digital return.",
+    "where": "TI SLOA089 17.8.5 Bypass and 17.8.4 Routing (summary lists)",
+    "number": null,
+    "involves": "ground side of the bypass capacitors of U24, U25, U26; routing around them",
+    "kind": "loop",
+    "source": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-11",
+    "what": "Analog circuitry sits close to the board's I/O connections, so the output run from the amplifier (through its 49.9 ohm) to the terminal block should be short and away from digital circuitry.",
+    "quote": "It is a good idea to locate analog circuitry as close as possible to the I/O connections of the board.",
+    "where": "TI SLOA089 17.3.2 Other Ground Rules, PDF page 10",
+    "number": "as close as possible (no distance given)",
+    "involves": "U26, 49.9 ohm, SMAJ12A, analog output terminal block",
+    "kind": "placement",
+    "source": "https://web.archive.org/web/20150218174023id_/http://www.ti.com/lit/ml/sloa089/sloa089.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "OPA-12",
+    "what": "Guard ring: the only maker statement found is the one in the OPA197 data sheet (a suggestion, see U26-5). SLOA089 contains no guard-ring guidance.",
+    "quote": "Consider a driven, low-impedance guard ring around the critical traces.",
+    "where": "TI OPA197 SBOS737C 10.1 Layout Guidelines, p.31",
+    "number": null,
+    "involves": "U26 pins 2 and 3",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/ds/symlink/opa197.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No source gives a distance in millimeters for bypass or feedback parts. No TI note read here covers a multi-meter unshielded cable specifically; cable capacitance per length comes from SLOA013A. SBOA092B was fetched but has no layout content. SLOA089 is no longer on ti.com and was read from an Internet Archive copy."
+ },
+ {
+  "refs": [
+   "TOPIC-DAC-REFERENCE-LAYOUT"
+  ],
+  "mpn": null,
+  "maker": "application notes: Texas Instruments, Analog Devices",
+  "topic": "Precision DAC and voltage reference layout and grounding",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/pdf/slyt499",
+    "title": "TI Analog Applications Journal SLYT499, Grounding in mixed-signal systems demystified, Part 1 (1Q 2013)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/slyt512",
+    "title": "TI Analog Applications Journal SLYT512, Grounding in mixed-signal systems demystified, Part 2 (2Q 2013)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://web.archive.org/web/20261013213134id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf",
+    "title": "Analog Devices tutorial MT-031, Grounding Data Converters and Solving the Mystery of \"AGND\" and \"DGND\" (Rev. A, 10/08) (Internet Archive copy)",
+    "kind": "other",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "title": "TI DAC8551 data sheet SLAS429E, section 10 Layout (see the U24 object)",
+    "kind": "maker data sheet",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "MIX-1",
+    "what": "Use one ground plane, divide the board into an analog and a digital area, and route each kind of signal only inside its own area on every layer, so digital return currents stay under their own traces.",
+    "quote": "use a single ground plane, partition it into analog and digital sections, and apply discipline in routing",
+    "where": "TI SLYT512 (Part 2), p.2",
+    "number": null,
+    "involves": "placement of U24, U25, U26 relative to the digital parts and the buck converter",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/pdf/slyt512",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "MIX-2",
+    "what": "No trace may cross a slot or split in a ground or power plane.",
+    "quote": "traces are routed across a slot or a split in a ground or power plane",
+    "where": "TI SLYT499 (Part 1), p.4: this routing 'causes both radiation and crosstalk issues, it is not recommended'",
+    "number": null,
+    "involves": "plane cutouts under signal traces",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/pdf/slyt499",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "MIX-3",
+    "what": "Analog signals must not be routed through the digital area, and digital signals not through the analog area.",
+    "quote": "Analog signals must be routed only in the board’s analog section, and digital signals must be routed only in the board’s digital section",
+    "where": "TI SLYT512 (Part 2), p.2",
+    "number": null,
+    "involves": "SPI lines to U24, the analog output trace, the reference trace",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/pdf/slyt512",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "MIX-4",
+    "what": "Power enters at the digital side, feeds the digital circuits directly, and is filtered or regulated before it feeds the analog circuits.",
+    "quote": "The power should enter the board in the digital partition and be fed directly to the digital circuitry",
+    "where": "TI SLYT512 (Part 2), p.3",
+    "number": null,
+    "involves": "5 V and 12 V feeds to U24, U25, U26",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/pdf/slyt512",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "MIX-5",
+    "what": "References, amplifiers and low-current converters are grounded and decoupled to the analog (quiet) part of the ground.",
+    "quote": "Sensitive analog components such as amplifiers and voltage references are always referenced and decoupled to the analog ground plane.",
+    "where": "Analog Devices MT-031, p.7",
+    "number": null,
+    "involves": "ground and bypass connections of U24, U25, U26",
+    "kind": "loop",
+    "source": "https://web.archive.org/web/20261013213134id_/https://www.analog.com/media/en/training-seminars/tutorials/MT-031.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "MIX-6",
+    "what": "Sources disagree on the plane itself. The DAC8551 data sheet asks for a separate analog ground plane joined to digital ground only at the power-entry point; TI's later articles (SLYT499, SLYT512) prefer one unbroken plane with the board partitioned by placement. On a four-layer board with one solid ground plane the second approach is the one that can be checked: no splits under traces, and analog parts grouped away from digital and switching return paths.",
+    "quote": "This plane would be separate from the ground connection for the digital components until they were connected at the power-entry point of the system.",
+    "where": "TI DAC8551 SLAS429E 10.1 Layout Guidelines, p.24; contrast with TI SLYT512, p.2",
+    "number": null,
+    "involves": "ground plane strategy around U24, U25, U26",
+    "kind": "loop",
+    "source": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No TI SBAA-series note specific to DAC8551 layout was found; SLYT499/SLYT512 and MT-031 were used instead. None of them gives distances.",
+  "notes": "Disagreement between sources on split versus single ground plane is recorded in MIX-6."
+ },
+ {
+  "refs": [
+   "TOPIC-RC-AND-LONG-WIRES"
+  ],
+  "mpn": null,
+  "maker": "application notes: Texas Instruments",
+  "topic": "RC reset and debounce networks into logic inputs, and long wires on high-impedance inputs (panel push-button cables)",
+  "sources": [
+   {
+    "url": "https://www.ti.com/lit/an/scba004e/scba004e.pdf",
+    "title": "TI application report SCBA004E, Implications of Slow or Floating CMOS Inputs (July 1994, revised July 2021)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/scea046",
+    "title": "TI application brief SCEA046B, Understanding Schmitt Triggers (September 2011, revised April 2025)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/scea094",
+    "title": "TI product overview SCEA094, Debounce a Switch (October 2020)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/pdf/sdya009",
+    "title": "TI application report SDYA009C, Designing With Logic (June 1997)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "title": "TI application report SZZA009, PCB Design Guidelines For Reduced EMI (November 1999)",
+    "kind": "maker application note",
+    "fetched": true
+   },
+   {
+    "url": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "title": "TI application report SCLA014, Designing With the SN74AHC123A and SN74AHCT123A (October 1999)",
+    "kind": "maker application note",
+    "fetched": true
+   }
+  ],
+  "requirements": [
+   {
+    "id": "RC-1",
+    "what": "For LVC logic the input edge limit is 10 ns/V. An input held in the threshold region (0.8 V to 2 V) draws supply current of several milliamps and can oscillate; TI says the limit should not be violated.",
+    "quote": "Therefore, the maximum input transition time of the device should not be violated",
+    "where": "TI SCBA004E section 2 Slow Input Edge Rate, p.3; Table 1-1 (LVT, LVC, ALVC, ALVT: 10 ns/V), p.3; section 1, p.2 (supply current)",
+    "number": "<= 10 ns/V for LVC",
+    "involves": "non-Schmitt inputs of U11, U13, U50, U54, U55, U56, U57",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/an/scba004e/scba004e.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-2",
+    "what": "A pull-up or pull-down that alone sets an input's edge is normally 1 kohm to 10 kohm, and it must still meet the edge limit: TI's sizing is R <= t / (0.4 x C), which gives 1.25 kohm in its own example (15 ns edge, 30 pF).",
+    "quote": "Usually, a 1-kΩ to 10-kΩ resistor is recommended.",
+    "where": "TI SCBA004E section 5 Pull-up or Pull-down Resistors, p.5 to 6",
+    "number": "1 to 10 kohm; R <= t / (0.4 x C)",
+    "involves": "pull resistors on non-Schmitt inputs",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/an/scba004e/scba004e.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-3",
+    "what": "A slow edge from an RC network, a power-up ramp or a push-button must go through a true Schmitt-trigger part (one with VT+ and VT- in its data sheet) before it reaches ordinary logic. On this board that is U53; the 74LVC1G123 inputs are Schmitt too, but with their own 1 ms/V limit.",
+    "quote": "A true Schmitt trigger does not have rise and fall time limitations.",
+    "where": "TI SCEA046B, p.1",
+    "number": null,
+    "involves": "every RC-filtered or resistor-driven signal and the first gate it reaches",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/pdf/scea046",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-4",
+    "what": "Parts that only have 'Schmitt-trigger action' (some hysteresis, no VT specification) keep an edge-rate limit.",
+    "quote": "still have an input rise and fall time-limit",
+    "where": "TI SCEA046B, p.1",
+    "number": null,
+    "involves": "inputs described as having hysteresis but no VT+ / VT- rows",
+    "kind": "timing",
+    "source": "https://www.ti.com/lit/pdf/scea046",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-5",
+    "what": "Even into a Schmitt trigger, a slow edge raises supply current while the input is between the rails.",
+    "quote": "the ICC current may still be higher due to the amount of time the input is not at the rail",
+    "where": "TI SCEA046B, p.2",
+    "number": null,
+    "involves": "U53 inputs with long RC time constants",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/pdf/scea046",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-6",
+    "what": "Debounce RC: time constant about half the wanted debounce time, commonly 10 ms. The resistor is limited by the voltage that input leakage drops across it (V = I x R). Derived: at the 5 uA maximum leakage of the LVC parts, 100 kohm drops 0.5 V and 1 Mohm drops 5 V.",
+    "quote": "Input voltage is determined by voltage drop across the resistor caused by leakage into the device input.",
+    "where": "TI SCEA094, Design Considerations, p.1",
+    "number": "time constant about half the debounce time (10 ms typical); V = I x R",
+    "involves": "debounce resistors of SW2 and panel buttons; 100 kohm to 1 Mohm resistors on logic inputs",
+    "kind": "value",
+    "source": "https://www.ti.com/lit/pdf/scea094",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-7",
+    "what": "Every unused logic input is tied high or low.",
+    "quote": "All unused inputs of digital logic devices must be connected to a high or low bias to prevent them from floating.",
+    "where": "TI SDYA009C section 3 Unused Inputs, PDF page 10",
+    "number": null,
+    "involves": "unused inputs of all logic parts",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/pdf/sdya009",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-8",
+    "what": "For an input-only pin fed from off the board, TI's EMI report puts a small series resistor at the IC and a capacitor to ground on the IC side of that resistor, close to the pin; up to 1000 pF where edges need not be faster than 100 ns. It warns that reset and interrupt inputs need care so the filter does not break their function.",
+    "quote": "On pins used for input only, place the capacitor inside, on the microcomputer side, of the resistor to reduce the loop area.",
+    "where": "TI SZZA009 2.2.5 Keeping Noise Close to the Chip, PDF page 15",
+    "number": "series resistor (35 to 50 ohm or more) + up to 1000 pF at the pin",
+    "involves": "inputs wired to terminal blocks, headers and panel buttons",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-9",
+    "what": "A cable longer than one foot needs at least one ground return wire for every four signal wires (best: one return per signal, twisted). A push-button cable should therefore carry its own ground next to the signal wire.",
+    "quote": "If the cable is over one foot long, it should have one ground return line for four signal lines.",
+    "where": "TI SZZA009 2.5.3 Number of Returns, PDF page 19",
+    "number": ">= 1 ground wire per 4 signals for cables over 1 ft (0.3 m)",
+    "involves": "panel push-button and laser cables, their connector pinouts",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-10",
+    "what": "A high-impedance input picks up ambient fields efficiently, which is TI's reason for the series resistor and capacitor at every such pin.",
+    "quote": "because it is high impedance, any ambient fields couple efficiently",
+    "where": "TI SZZA009 2.2.5 Keeping Noise Close to the Chip, PDF page 15",
+    "number": null,
+    "involves": "inputs with 100 kohm to 1 Mohm pull resistors and long wires",
+    "kind": "other",
+    "source": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-11",
+    "what": "On a monostable, keep the Q trace away from the CLR trace or add 50 pF from CLR to ground (see U10-17); this is the only specific reset-line layout rule found.",
+    "quote": "a 50-pF capacitor, bypassing the CLR lead to ground, usually eliminates the problem",
+    "where": "TI SCLA014, Setup Guidelines, PDF page 12",
+    "number": "50 pF",
+    "involves": "CLR pins of U10, U12, U51, U52",
+    "kind": "keep-out",
+    "source": "https://www.ti.com/lit/an/scla014/scla014.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   },
+   {
+    "id": "RC-12",
+    "what": "Each wire that enters or leaves the enclosure gets a small capacitor (under 1000 pF) at the point where the cable meets the board, returned by a wide, short path to a large ground area tied to the chassis, so that noise and ESD picked up on the cable are diverted there. Applies to the panel-button wires and the laser cables.",
+    "quote": "The bypass capacitor value should be less than 1000 pF",
+    "where": "TI SZZA009 2.5.5 Keeping Noise and Electrostatic Discharge (ESD) Out and 2.5.4 I/O Recommendations for Off-PCB Signals, PDF page 19",
+    "number": "< 1000 pF at the cable entry; ground path 3:1 length to width",
+    "involves": "terminal blocks and headers for off-board wires",
+    "kind": "placement",
+    "source": "https://www.ti.com/lit/an/szza009/szza009.pdf",
+    "quote_check": "matched against the extracted text of the source PDF"
+   }
+  ],
+  "not_found": "No maker note was found that covers an RC power-on reset feeding a Schmitt-trigger input in layout terms (placement of the R and C), nor one that gives a maximum cable length for a push-button on a 100 kohm to 1 Mohm input. For ESD and surge on panel cables only the general cable-entry filtering advice of SZZA009 (RC-12) was found.",
+  "notes": "Derived checks that follow from these notes and the data sheets are spelled out in the part objects (U11-5, U56-11, U10-5, U53-4)."
+ }
+]
