@@ -218,8 +218,11 @@ series resistor (gate circuit).
    - **Other people's boards** ([`oss/`](oss/)): on 17 public KiCad boards with only the generic rules, 9 pass. Of the
      first 48 findings, 12 were true, 8 marginal, 6 unclear and 22 false. The checker fixes remove 17 of the false
      ones and none of the true ones. Libre Solar's BMS C1 passes with its own rules file, written from its data
-     sheets. Faults planted in it (output capacitors moved 35 mm, a regulator marked not fitted) all fail, routed and
-     unrouted.
+     sheets. Faults planted in it (output capacitors moved 35 mm, a regulator marked not fitted) all fail on the rule
+     meant for them, routed and unrouted. One limit shows there: with `--unrouted` the unmodified board fails one
+     should check too (D12, a TVS on the battery rail, 24.9 mm of copper from the connector by the unrouted estimate,
+     where the routed board's copper is a pour). So an unrouted run flags candidates for a look, and the routed run
+     decides.
 6. **Corrected placement:** [`out/fix_no1/`](out/fix_no1/) for finding No. 1, the only should-fix. Checked on round 2 and
    round 2b: free space ([`move_check.md`](out/fix_no1/move_check.md),
    [`move_check_round2b.md`](out/fix_no1/move_check_round2b.md)), KiCad DRC
