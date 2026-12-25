@@ -37,6 +37,12 @@ import numpy as np
 from ..config import FIELDS, Config
 from ..scanprog import layer_time, polylines
 from .interfaces import ScanCard
+
+try:
+    from .interfaces import ScanCardError
+except ImportError:                       # this file dropped into a tree whose interfaces.py is older (the review's
+    class ScanCardError(RuntimeError):    # join of PR 510's ftctl with this driver): the same class, defined here
+        refusal = ""
 from .rtc5 import Rtc5Scan
 
 # ---------------------------------------------------------------------------------------------------- protocol v2
@@ -86,6 +92,8 @@ F_HOST_TIMEOUT, F_INTERLOCK, F_UNDERRUN, F_WATCHDOG_RESET, F_HEAD_STATUS, F_LIST
  FL_O2_OK, FL_VALVE_OPEN, FL_SERVICE, FL_LASER_PG, FL_HW_ARM, FL_LIMITS_VALID) = (1 << i for i in range(17))
 # permit_drop bits: what was missing when the permit latch opened
 PD_O2, PD_VALVE, PD_HOST, PD_LATCH = 1, 2, 4, 8
+PD_KEYS = ((PD_O2, "o2"), (PD_VALVE, "valve"), (PD_HOST, "host"), (PD_LATCH, "latch"))
+END_NAMES = {0: "RUNNING", 1: "END", 2: "STOP", 3: "FAULT"}
 
 # The head's 20-bit STATUS frame, as the PIO delivers it (first bit received in bit 19). The makers' documents give
 # three control bits, a 16-bit status word sent MSB first and a parity slot (SCANLAB hurrySCAN manual; Novanta's SMC
@@ -148,13 +156,14 @@ STALL_MAX = 256                   # records in a row that take no frames (the ex
 DAC_MAX = 65535                   # DAC8551, 16 bits
 
 
-class Xy2Error(RuntimeError):
+class Xy2Error(ScanCardError):
     pass
 
 
 class Nak(Xy2Error):
     def __init__(self, code: int, where: str, rule: int = 0, index: int = 0):
         self.code, self.rule, self.index = code, rule, index
+        self.refusal = NAK_NAMES.get(code, str(code))
         extra = f" ({RULE_NAMES.get(rule, rule)} at {index})" if code == LIMIT else ""
         super().__init__(f"{where}: NAK {NAK_NAMES.get(code, code)}{extra}")
 
@@ -1109,7 +1118,8 @@ class Xy2Scan(ScanCard):
             try:
                 self.reset_fault()
             except Nak:
-                pass                                               # its cause remains: ARM will say so
+                pass          # its cause remains (the permit latch is clear until the purge is done and RESET is
+                #               pressed): the supervisor's arming step clears it then (scanctl.before_emission)
         if self.correction is not None:
             self.load_correction(self.correction)
         # Park the beam (gate off) where every list starts and ends, so the first list's jump is the one predicted.
@@ -1128,8 +1138,7 @@ class Xy2Scan(ScanCard):
         blob, info = self.build_records(layer)
         bad = self.check(blob)
         if bad is not None:
-            raise Xy2Error(f"the layer breaks the controller's limits: {RULE_NAMES[bad[0]]} at record {bad[1]} "
-                           f"({OP_NAMES.get(REC.unpack_from(blob, REC.size * bad[1])[0], '?')})")
+            raise Xy2Error(f"the layer breaks the controller's limits: {self.refusal_text(blob, bad)}")
         lst = 2 if self.list_no == 1 else 1                        # the list not running: load while the other runs
         self.upload(lst, blob)
         self.list_no = lst
@@ -1179,6 +1188,53 @@ class Xy2Scan(ScanCard):
 
     def last_error(self) -> int:
         return int(self.st["fault"]) if self.st else 0
+
+    # ------------------------------------------------------------------ for the supervisor's steps (ftctl/scanctl.py)
+    def controller(self) -> dict:
+        """The controller's permits and latched fault, from a fresh STATUS (interfaces.ScanCard.controller)."""
+        st = self.status()
+        fl = st["flags"]
+        waiting = [k for bit, k in ((FL_O2_OK, "o2"), (FL_VALVE_OPEN, "valve"), (FL_HOST_OK, "host")) if not fl & bit]
+        note = []
+        if not fl & FL_LIMITS_VALID:
+            note.append("no valid limits block in its flash (a new board: write one on the bench)")
+        if not fl & FL_LASER_PG:
+            note.append("LASER_PG low (the board's laser side has no power)")
+        if not fl & FL_HW_ARM:
+            note.append("HW_ARM low (the board's own watchdogs)")
+        if not fl & FL_HEAD_OK:
+            note.append("head not OK: " + self.head_note())
+        if fl & FL_SERVICE:
+            note.append("the SERVICE jumper is fitted")
+        fault = st["fault"]
+        return dict(permit=bool(fl & FL_PERMIT), waiting=waiting, safety_ok=bool(fl & FL_SAFETY_OK),
+                    armed=bool(fl & FL_ARMED), busy=bool(fl & FL_BUSY),
+                    fault=FAULT_NAMES.get(fault, str(fault)) if fault else "",
+                    cause=[k for bit, k in PD_KEYS if st["permit_drop"] & bit] if fault == F_PERMIT else [],
+                    note="; ".join(note))
+
+    def layer_report(self) -> dict:
+        """The end-of-list report for the list loaded last (PROTOCOL.md §4.1), with the frames that were planned."""
+        rep = self.report()
+        planned = self.last_run["ticks"] if self.last_run else 0
+        mine = rep["list"] == self.list_no and rep["list_crc"] == zlib.crc32(self.last_records)
+        fault = rep["fault"]
+        return dict(end=END_NAMES.get(rep["end"], str(rep["end"])) if mine else "NONE",
+                    fault=FAULT_NAMES.get(fault, str(fault)) if fault else "",
+                    cause=[k for bit, k in PD_KEYS if rep["permit_drop"] & bit], frames=rep["ticks"], planned=planned,
+                    gate_frames=rep["gate_frames"], gate_longest_s=rep["gate_longest"] * TICK / CELLS,
+                    underruns=rep["underruns"])
+
+    def layer_check(self, layer) -> Optional[str]:
+        """The controller's LIST_END rules on this layer, against the limits it reported (None: it passes)."""
+        blob, _ = self.build_records(layer)
+        return self.refusal_text(blob, self.check(blob))
+
+    def refusal_text(self, blob: bytes, bad: Optional[Tuple[int, int]]) -> Optional[str]:
+        if bad is None:
+            return None
+        op = OP_NAMES.get(REC.unpack_from(blob, REC.size * bad[1])[0], "?") if bad[1] * REC.size < len(blob) else "?"
+        return f"{RULE_NAMES.get(bad[0], bad[0])} at record {bad[1]} ({op})"
 
     def list_time(self) -> Optional[float]:
         st = self.status()

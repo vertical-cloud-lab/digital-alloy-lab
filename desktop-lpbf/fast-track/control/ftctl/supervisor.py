@@ -28,9 +28,9 @@ from .clock import Clock
 from .config import Config, ppm_at_frost_point
 from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
 from .faults import Code, Fault
-from . import backref
+from . import backref, scanctl
 from .field import check_layer as field_check_layer, check_program as field_check_program
-from .hw.interfaces import Machine
+from .hw.interfaces import Machine, ScanCardError
 from .logger import BuildLog
 from .scanprog import ScanProgram
 from .states import S, StateMachine
@@ -321,13 +321,14 @@ class Supervisor:
             period = 0.2 if self.scanning else 1.0
             if not s["LASER_READY"] or t - self._t_sta >= period:
                 self._t_sta = t
-                self._check_sta(t, self.m.laser.status(), ready=s["LASER_READY"])
+                sta = self.m.laser.status()
+                self._check_sta(t, sta, ready=s["LASER_READY"])
         if self.scanning:
             if s["o2_ppm"] > g.o2_trip_ppm:
                 raise Fault(Code.O2_HIGH, f"O2 {s['o2_ppm']:.0f} ppm during the scan", t)
             if t - self._t_head >= 0.2:
                 self._t_head = t
-                self._require_head(t)
+                scanctl.require_head(self, t)
                 err = self.m.scan.last_error()
                 if err:
                     raise Fault(Code.RTC_ERROR, f"RTC5 get_last_error = {err}", t)
@@ -360,14 +361,6 @@ class Supervisor:
         for item in [o for o in self._oneshots if o[0] <= now + 1e-9]:
             self._oneshots.remove(item)
             item[1]()
-
-    def _require_head(self, t: float) -> None:
-        """The scan head reports PowerOK and TempOK, in a status frame that is a head's (a missing or unpowered head
-        reads nothing OK: hw/xy2.py head_status)."""
-        hs = self.m.scan.head_status()
-        if not (hs.get("power") and hs.get("temp")):
-            note = self.m.scan.head_note()
-            raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}" + (f" ({note})" if note else ""), t)
 
     def wait_until(self, cond: Callable[[], bool], timeout: float, poll: Optional[float] = None) -> bool:
         t_end = self.clock.now() + timeout
@@ -545,7 +538,10 @@ class Supervisor:
         self.times["startup_s"] = self.clock.now() - t0
 
     def arm(self) -> None:
-        """Operator closes the chain (SAFETY RESET) and starts the laser's supply (LASER START); then EMON."""
+        """Operator closes the chain (SAFETY RESET) and starts the laser's supply (LASER START). Then, with the laser
+        still off: the scan head, and a scan controller with permits of its own made ready (the board's RESET, its
+        PERMIT, a fault left from before: scanctl.before_emission). Then the laser's control mode is set and read
+        back, and only then EMON."""
         if not self.snap.get("SAFETY_OK"):
             self.ask("safety_reset", "Close the lid, turn the key on, press SAFETY RESET",
                      lambda: self.snap["SAFETY_OK"], 600.0)
@@ -554,6 +550,7 @@ class Supervisor:
                         self.clock.now())
         if not self.snap.get("LASER_PS_ACTIVE"):
             self.ask("laser_start", "Press LASER START", lambda: self.snap["LASER_PS_ACTIVE"], 600.0)
+        scanctl.before_emission(self)                        # the head, the board's RESET and PERMIT, old faults
         self.m.laser.configure()
         sta = self.m.laser.status()
         if sta & (1 << STA_BACK_REFLECTION):                 # issue 451: never arm on a standing back-reflection alarm
@@ -564,9 +561,9 @@ class Supervisor:
         if not self.wait_until(lambda: bool(self.m.laser.status() & (1 << STA_EMISSION)), 5.0, poll=0.2):
             raise Fault(Code.LASER_FAULT, f"EMON not acknowledged (STA {self.m.laser.status():#010x})",
                         self.clock.now())
-        self._require_head(self.clock.now())
+        scanctl.require_head(self)
         self.armed = True
-        self.log.event("armed", "EMON", "emission enabled; the RTC5's LASERON gates the beam")
+        self.log.event("armed", "EMON", "emission enabled; the scan card's gate (LASERON) switches the beam")
 
     # ------------------------------------------------------------------ the layer loop
     def preflight(self) -> float:
@@ -793,14 +790,14 @@ class Supervisor:
                 self.set_out("ARGON_LOW", False)
                 self.wait_until(lambda: False, self.cfg.layer_settle_s, poll=0.1)
             self.sm.go(S.SCAN)
-            planned = self.m.scan.load_layer(layer, self.cfg.laser)
+            planned = scanctl.load_list(self, k, layer)    # the controller ready (its permit, no fault), then the list
             row["planned_scan_s"] = planned["t_list"]
             row["energy_J"] = planned["energy_J"]
             row["plate_C_scan_start"] = self.snap["plate_C"]
             row["o2_ppm_scan_start"] = self.snap["o2_ppm"]
             self.scanning = True
             row["t_scan_start"] = self.clock.now()
-            self.m.scan.start()
+            scanctl.start_list(self, k)
             self.log.event("list", "START", f"layer {k}", planned_s=planned["t_list"])
             ok = self.wait_until(lambda: not self.m.scan.busy(), planned["t_list"] + 1.0)
             self.scanning = False
@@ -868,6 +865,7 @@ class Supervisor:
         g, th = self.cfg.gas, self.cfg.thermal
         self.m.laser.emission(False)
         self.armed = False
+        scanctl.stand_down(self)        # disarmed before the vent shuts the sample valve: no fault left for the next run
         self.log.event("armed", "EMOFF", "build done")
         if not self.cfg.vent_after_build:
             if g.loop:                  # #426: nobody watches the loop from here: the blower off, the box on the bleed
@@ -908,6 +906,7 @@ class Supervisor:
         self.log.event("fault", fault.code.value, fault.message, **fault.data)
         self.scanning = False
         steps = [("scan.stop", self.m.scan.stop), ("laser.emission(False)", lambda: self.m.laser.emission(False)),
+                 ("scan disarm", lambda: scanctl.stand_down(self)),
                  ("piston.stop", self.m.piston.stop), ("recoater.stop", self.m.recoater.stop),
                  ("vibrator off", lambda: self.set_out("VIBRATOR", False))]
         if self.cfg.gas.loop:
@@ -997,6 +996,7 @@ class Supervisor:
             else:
                 self.m.laser.emission(False)
                 self.armed = False
+                scanctl.stand_down(self)
                 if self.cfg.gas.loop:      # #426: nobody watches the loop from here: the blower off, the box on the bleed
                     self._loop_rest()
                 self.sm.go(S.STOPPED, "left hot and under argon")
@@ -1005,6 +1005,8 @@ class Supervisor:
             self.safe_stop(f)
         except KeyboardInterrupt:
             self.safe_stop(Fault(Code.OPERATOR_STOP, "Ctrl-C", self.clock.now()))
+        except ScanCardError as e:                               # a refusal or a dead link, under its own name
+            self.safe_stop(scanctl.refused(e, "scan card", None, self.clock.now()))
         except Exception as e:                                   # noqa: BLE001
             self.safe_stop(Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now()))
         except BaseException as e:                               # SystemExit, GeneratorExit: safe first, then go on

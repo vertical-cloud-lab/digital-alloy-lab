@@ -1,0 +1,185 @@
+"""The supervisor's steps for a scan controller that keeps permits and latched faults of its own and checks each list
+against rules: the Pico 2 XY2-100 board (issue 549), after the system review of its board (issue 551: findings S3,
+S4, S5, S11 and S12).
+
+Each function is one call in the supervisor, and does nothing for a card without such a controller (an RTC card:
+ScanCard.controller() returns None), so the supervisor calls them whatever card is fitted:
+
+    require_head(sup)            the head's PowerOK and TempOK, with the status frame's own reason in the fault
+    before_emission(sup)         arm(), after the operator's presses and before the laser is touched: the scan head,
+                                 the board's RESET and its PERMIT, a fault left from before, the controller's ARM
+    load_list(sup, k, layer)     in place of scan.load_layer(): before it, the RESET prompt again if the permit
+                                 dropped in the pause, and any other latched fault by its name (before_list)
+    start_list(sup, k)           in place of scan.start(): a refusal is a fault under its own name
+    stand_down(sup)              finish(), before the vent shuts the sample valve; and safe_stop()
+
+None of this is a safety function. The board's permits and the firmware's checks protect the laser, the optics and
+the build. People are protected by the interlock chain, which does not pass through the scan board or this code.
+"""
+from __future__ import annotations
+
+from typing import Iterable, Optional, Sequence
+
+from .faults import Code, Fault
+from .hw.interfaces import ScanCardError
+
+RESET_TIMEOUT_S = 600.0                 # as the other operator prompts
+INPUT_TEXT = {"o2": "the O2 analyzer's relay is open (IN1; LED D60)", "valve": "the sample valve is shut (IN2; LED D60)",
+              "host": "the host beat is missing (IN4; LED D61)"}
+CAUSE_TEXT = {"o2": "the O2 analyzer's relay opened", "valve": "the sample valve shut", "host": "the host beat stopped",
+              "latch": "the latch cleared with its inputs true: the board's gate-on time limit, or RESET was never "
+                       "pressed"}
+
+
+def code_for(fault: str, cause: Sequence[str] = ()) -> Code:
+    """The supervisor's code for a controller fault or refusal, so that its table's actions apply and the message
+    carries the controller's own name for it."""
+    if fault == "INTERLOCK":
+        return Code.INTERLOCK_OPEN
+    if fault in ("HEAD_STATUS", "HEAD"):
+        return Code.SCANNER_FAULT
+    if fault == "PERMIT" and "o2" in cause:
+        return Code.O2_HIGH
+    return Code.RTC_ERROR
+
+
+def cause_text(cause: Sequence[str]) -> str:
+    return "; ".join(CAUSE_TEXT.get(k, k) for k in cause)
+
+
+def describe(c: dict) -> str:
+    """A controller state (or a layer report) in words: its fault, why, and anything else it noted."""
+    parts = []
+    if c.get("fault"):
+        parts.append(f"fault {c['fault']}" + (f" ({cause_text(c['cause'])})" if c.get("cause") else ""))
+    if c.get("note"):
+        parts.append(c["note"])
+    return "; ".join(parts) or "no fault"
+
+
+def fault_from(c: dict, text: str, t: float) -> Fault:
+    return Fault(code_for(c.get("fault", ""), c.get("cause", ())), f"{text}: {describe(c)}", t,
+                 dict(controller_fault=c.get("fault", ""), cause=list(c.get("cause", ()))))
+
+
+def refused(e: ScanCardError, text: str, c: Optional[dict], t: float) -> Fault:
+    """A Fault for a command the controller refused, named by its refusal."""
+    more = f" ({describe(c)})" if c and (c.get("fault") or c.get("note")) else ""
+    return Fault(code_for(getattr(e, "refusal", ""), (c or {}).get("cause", ())), f"{text}: {e}{more}", t,
+                 dict(refusal=getattr(e, "refusal", "")))
+
+
+# ---------------------------------------------------------------------------------------------------- S3
+def require_head(sup, t: Optional[float] = None) -> None:
+    """The scan head reports PowerOK and TempOK, in a status frame that is a head's (a missing or unpowered head
+    reads nothing OK: hw/xy2.py head_status)."""
+    hs = sup.m.scan.head_status()
+    if not (hs.get("power") and hs.get("temp")):
+        note = sup.m.scan.head_note()
+        raise Fault(Code.SCANNER_FAULT, f"scan head status {hs}" + (f" ({note})" if note else ""),
+                    sup.clock.now() if t is None else t)
+
+
+# ---------------------------------------------------------------------------------------------------- S4, S5
+def _ask_reset(sup, c: dict, where: str, timeout: float) -> None:
+    """The board's permit latch sets only on a RESET press (SW2, or the button on J9) while its inputs hold. Wait
+    for the inputs, ask for the press, wait for the PERMIT flag."""
+    scan = sup.m.scan
+    if c["waiting"]:
+        lacking = "; ".join(INPUT_TEXT.get(k, k) for k in c["waiting"])
+        sup.log.event("prompt", "scan_permit_inputs", f"{where}: the scan board's permit can't be set yet: {lacking}")
+        if not sup.wait_until(lambda: not scan.controller()["waiting"], timeout, poll=0.5):
+            c = scan.controller()
+            lacking = "; ".join(INPUT_TEXT.get(k, k) for k in c["waiting"])
+            code = Code.O2_TIMEOUT if "o2" in c["waiting"] else Code.RTC_ERROR
+            raise Fault(code, f"{where}: the scan board's permit can't be set: {lacking}, for {timeout:.0f} s",
+                        sup.clock.now(), dict(waiting=list(c["waiting"])))
+    try:
+        sup.ask("scan_reset", "Press RESET on the scan controller board (its PERMIT LED, D62, is off)",
+                lambda: scan.controller()["permit"], timeout)
+    except Fault as f:
+        c = scan.controller()
+        lacking = "; ".join(INPUT_TEXT.get(k, k) for k in c["waiting"]) or "its inputs are true: RESET was not pressed"
+        raise Fault(Code.RTC_ERROR, f"{where}: the scan board's PERMIT did not set ({lacking}); {f.message}",
+                    sup.clock.now(), dict(waiting=list(c["waiting"]))) from None
+
+
+def _make_ready(sup, where: str, at_arm: bool, timeout: float) -> None:
+    scan = sup.m.scan
+    c = scan.controller()
+    if c is None:
+        return
+    now = sup.clock.now
+    if c["busy"]:
+        raise Fault(Code.RTC_ERROR, f"{where}: the scan controller is still running a list", now())
+    if c["fault"] and not at_arm:
+        if c["fault"] != "PERMIT":
+            raise fault_from(c, f"{where}: the scan controller latched a fault in the pause", now())
+        sup.log.event("warning", "SCAN_PERMIT", f"{where}: the scan board's permit dropped in the pause: "
+                      f"{describe(c)}. The board's RESET is needed again", cause=list(c["cause"]))
+    if not c["permit"]:
+        _ask_reset(sup, c, where, timeout)
+        c = scan.controller()
+    did = []
+    if c["fault"]:
+        try:
+            scan.reset_fault()
+        except ScanCardError as e:
+            raise refused(e, f"{where}: the scan controller will not clear its {c['fault']} fault, whose cause is "
+                          "still there", c, now()) from None
+        did.append(f"cleared its {describe(c)}")
+        c = scan.controller()
+    if not c["armed"]:
+        try:
+            scan.arm()
+        except ScanCardError as e:
+            raise refused(e, f"{where}: the scan controller refused to arm", scan.controller(), now()) from None
+        did.append("armed")
+    if did:
+        sup.log.event("scan", "CONTROLLER_READY", f"{where}: scan controller {', '.join(did)}; PERMIT set")
+
+
+def before_emission(sup, timeout: float = RESET_TIMEOUT_S) -> None:
+    """arm(), after the operator's SAFETY RESET and LASER START and before the laser is configured or emission
+    enabled: the scan head first (S3), then the board's RESET and PERMIT (S4), a fault left by the last run or the
+    last hold cleared, and the controller armed (S5). A refusal is reported here, by name, with the laser still off."""
+    _make_ready(sup, "arming", True, timeout)
+
+
+def before_list(sup, k: int, timeout: float = RESET_TIMEOUT_S) -> None:
+    """Before a layer's list is loaded: if the board's permit dropped in the pause since the last layer (an O2 rise
+    the supervisor waited out, the valve, the host beat), ask for RESET again and re-arm; any other fault the
+    controller latched in the pause is raised by its name (S4, S5)."""
+    _make_ready(sup, f"layer {k}", False, timeout)
+
+
+def load_list(sup, k: int, layer) -> dict:
+    """before_list(), then the layer's list loaded; a refusal by the card is a fault under its own name."""
+    before_list(sup, k)
+    try:
+        return sup.m.scan.load_layer(layer, sup.cfg.laser)
+    except ScanCardError as e:
+        raise refused(e, f"layer {k}: the scan card did not take the list", sup.m.scan.controller(),
+                      sup.clock.now()) from None
+
+
+def start_list(sup, k: int) -> None:
+    try:
+        sup.m.scan.start()
+    except ScanCardError as e:
+        raise refused(e, f"layer {k}: the scan card did not start the list", sup.m.scan.controller(),
+                      sup.clock.now()) from None
+
+
+# ---------------------------------------------------------------------------------------------------- S5
+def stand_down(sup) -> None:
+    """Disarm the controller: before finish() shuts the sample valve for the vent, and in safe_stop(). Disarmed, a
+    permit that drops latches no fault, so the next run does not start on one (S5). Never raises: it runs in the
+    paths that must finish."""
+    scan = sup.m.scan
+    try:
+        if scan.controller() is None:
+            return
+        scan.disarm()
+    except Exception as e:               # noqa: BLE001  (safe_stop goes on whatever a dead link raises)
+        sup.log.event("warning", "SCAN_DISARM", f"the scan controller was not disarmed: {e!r}")

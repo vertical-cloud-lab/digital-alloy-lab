@@ -171,3 +171,170 @@ def test_s2_c_and_python_agree_on_what_a_heads_frame_is():
     # one flipped bit anywhere in the status word is caught (the control code and the parity slot aren't checked:
     # only Novanta's manual gives them)
     assert [b for b in range(20) if xy2.head_frame_ok(HEALTHY ^ 1 << b)] == [0, 17, 18, 19]
+
+
+# ---------------------------------------------------------------------------------------------------- the supervisor
+# S3, S4, S5, S11 and S12 are the supervisor's. They run on tests/xy2rig.py: the simulated machine, this driver, the
+# controller (fake or C core) and the board's permit latch as logic between them.
+import xy2rig  # noqa: E402
+from ftctl import scanctl  # noqa: E402
+from ftctl.faults import Code  # noqa: E402
+from ftctl.scanprog import synthetic  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def square():
+    """A small program every layer of which passes the controller's rules (the committed ones don't: S12)."""
+    return synthetic(80)
+
+
+@pytest.fixture
+def xyrig(square, tmp_path):
+    def make(kind="fake", prog=None, **kw):
+        if kind == "core" and not xy2core.available():
+            pytest.skip("no C compiler")
+        return xy2rig.XyRig(prog or square, tmp_path, kind, **kw)
+    return make
+
+
+def spy_laser(r):
+    """Record the order of the laser's configure() and emission(True) and of the scan controller's ARM."""
+    calls = []
+    m = r.m
+    configure, emission = m.laser.configure, m.laser.emission
+
+    def conf():
+        calls.append("configure")
+        configure()
+
+    def emit(on):
+        if on:
+            calls.append("EMON")
+        emission(on)
+    m.laser.configure, m.laser.emission = conf, emit
+    return calls
+
+
+# ---------------------------------------------------------------------------------------------------- S4
+@BOTH
+def test_s4_arm_asks_for_the_boards_reset_and_waits_for_permit(xyrig, kind):
+    """S4: the board's latch starts every build cleared (connect() shuts the sample valve). arm() asks for the RESET
+    press after the purge and waits for the controller's PERMIT flag; only then is the laser configured and emission
+    enabled, and the build runs."""
+    r = xyrig(kind)
+    calls = spy_laser(r)
+    arm = r.dev.__class__.__name__
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    assert r.prompts == ["safety_reset", "laser_start", "scan_reset"] and arm
+    t_press, took = r.presses[0]
+    assert took and len(r.presses) == 1
+    t = {e["code"]: e["t"] for e in r.log.events if e["kind"] in ("prompt", "scan", "armed")}
+    assert t["scan_reset"] < t_press < t["CONTROLLER_READY"] <= t["EMON"]
+    assert calls[:2] == ["configure", "EMON"]
+    assert [row["complete"] for row in r.log.layers] == [1.0, 1.0]
+
+
+@BOTH
+def test_s4_a_press_that_never_comes_is_reported_by_name(xyrig, kind):
+    """S4: nobody presses RESET. The run ends before the laser is configured, and the fault says what was waited
+    for, instead of INTERNAL_ERROR from the first layer's ARM."""
+    r = xyrig(kind, press_reset=False)
+    calls = spy_laser(r)
+    r.run([0, 1])
+    f = r.fault()
+    assert r.summary["result"] == "fault" and f["code"] == "RTC_ERROR"
+    assert "PERMIT did not set" in f["message"] and "RESET was not pressed" in f["message"]
+    assert calls == [] and not r.dev.armed and not r.dev.executed
+
+
+@BOTH
+def test_s4_missing_board_inputs_are_named(xyrig, kind):
+    """S4: RESET can't take while one of the latch's inputs is false. With no host beat on IN4 (finding S1's state)
+    the prompt says so, and the fault names it."""
+    r = xyrig(kind)
+    r.host_beat = False
+    r.run([0])
+    f = r.fault()
+    assert f["code"] == "RTC_ERROR" and "the host beat is missing (IN4" in f["message"]
+    assert "scan_reset" not in r.prompts                     # no point asking for a press that can't take
+    assert any("host beat" in e["text"] for e in r.events("prompt", "scan_permit_inputs"))
+    r2 = xyrig(kind)
+    r2.relay_stuck_open = True                               # the analyzer's relay never closes
+    r2.run([0])
+    assert r2.fault()["code"] == "O2_TIMEOUT" and "O2 analyzer's relay is open (IN1" in r2.fault()["message"]
+
+
+@BOTH
+def test_s4_permit_lost_in_the_pause_asks_for_reset_again(xyrig, kind):
+    """S4 (F4): the analyzer's relay opens for 5 s in the pause after layer 0. The latch clears and the controller
+    latches PERMIT. At layer 1's start the supervisor says why, asks for RESET again, clears the fault, re-arms, and
+    the build goes on; before, layer 1 ended the build as INTERNAL_ERROR."""
+    r = xyrig(kind)
+    r.supervisor()
+    dwell = r.sup.dwell
+
+    def dwell_and_drop(why):
+        if why == "after the scan" and r.sup.row["layer"] == 0:
+            r.open_relay(5.0)
+            r.sup.wait_until(lambda: False, 8.0)
+        return dwell(why)
+    r.sup.dwell = dwell_and_drop
+    r.summary = r.sup.run([0, 1, 2])
+    assert r.summary["result"] == "complete", r.fault()
+    assert r.prompts.count("scan_reset") == 2 and [p[1] for p in r.presses] == [True, True]
+    warn = r.events("warning", "SCAN_PERMIT")
+    assert len(warn) == 1 and "layer 1" in warn[0]["text"] and "the O2 analyzer's relay opened" in warn[0]["text"]
+    assert [row["complete"] for row in r.log.layers] == [1.0, 1.0, 1.0]
+
+
+# ---------------------------------------------------------------------------------------------------- S5
+@BOTH
+def test_s5_two_builds_in_a_row(xyrig, kind):
+    """S5: two builds, one after the other, on a controller that is never restarted and a board whose permit follows
+    the sample valve. The first leaves no fault behind (the controller is disarmed before the vent shuts the valve),
+    and the second runs."""
+    r = xyrig(kind)
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    assert r.controller_fault() == "" and not r.dev.armed and not r.latch    # vented: valve shut, latch cleared
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    assert r.summary["layers_done"] == 2 and r.prompts.count("scan_reset") == 2
+    assert r.controller_fault() == "" and not r.dev.armed
+
+
+@BOTH
+def test_s5_a_fault_left_by_a_stopped_run_is_cleared_at_arm(xyrig, kind):
+    """S5: the first run ends in an E-stop mid-layer, which leaves the controller with INTERLOCK latched. The next
+    run's arm() clears it once the safety relay is reset, logs it, and builds."""
+    r = xyrig(kind)
+
+    def estop(rig):
+        rig.w.estop_ok = False
+    r.in_layer(1, 0.3, estop)
+    r.run([0, 1])
+    assert r.fault()["code"] == "INTERLOCK_OPEN" and r.controller_fault() == "INTERLOCK"
+    r.w.estop_ok = True
+    r.run([0, 1])
+    assert r.summary["result"] == "complete", r.fault()
+    ready = r.events("scan", "CONTROLLER_READY")
+    assert len(ready) == 1 and "cleared its fault INTERLOCK" in ready[0]["text"]
+
+
+@BOTH
+def test_s5_a_fault_whose_cause_remains_is_named_before_emission(xyrig, kind):
+    """S5: the controller's own SAFETY_OK input (IN3) stays low while the Pi's reads high (an open wire). The fault
+    it holds can't be cleared, and arm() says so by name before the laser is configured."""
+    r = xyrig(kind)
+    r.in_layer(0, 0.3, lambda rig: setattr(rig.w, "estop_ok", False))
+    r.run([0])
+    assert r.fault()["code"] == "INTERLOCK_OPEN" and r.controller_fault() == "INTERLOCK"
+    r.w.estop_ok = True                                      # the E-stop is released and the relay will reset,
+    r.in3_broken = True                                      # but the controller's own input stays low
+    r.supervisor()
+    calls = spy_laser(r)
+    r.summary = r.sup.run([0])
+    f = r.fault()
+    assert f["code"] == "INTERLOCK_OPEN" and "will not clear its INTERLOCK fault" in f["message"]
+    assert "NAK INTERLOCK" in f["message"] and calls == []

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Dict, Optional, Set
+from typing import Dict, List, Optional, Set
 
 # Names of the Pi I/O node's channels (see io-list.csv for the wiring)
 OUTPUTS = ("ARGON", "ARGON_LOW", "VENT", "TRACE_SAMPLE", "VIBRATOR", "HEAT_EN", "LEDS", "BEACON", "BLOWER")
@@ -15,8 +15,18 @@ ANALOG = ("o2_ppm", "o2_pct", "room_o2_pct", "h2o_fp_C")   # h2o_fp_C: the loop'
                                                            # without it
 
 
+class ScanCardError(RuntimeError):
+    """A scan card or controller failed or refused a command. `refusal` is the controller's own name for a refusal,
+    when it gives one (the XY2-100 controller's NAK names: INTERLOCK, PERMIT, HEAD, FAULT, HW, LIMITS ...)."""
+    refusal = ""
+
+
 class ScanCard(ABC):
-    """SCANLAB RTC5 (or its simulation): one list per layer."""
+    """SCANLAB RTC5 (or its simulation): one list per layer.
+
+    The last four methods are for a controller that keeps permits and latched faults of its own and checks each list
+    against rules (the Pico 2 XY2-100 board, hw/xy2.py). An RTC card has none of that: their defaults say so, and the
+    supervisor's steps built on them (ftctl/scanctl.py) then do nothing."""
 
     @abstractmethod
     def open(self) -> None: ...
@@ -57,6 +67,35 @@ class ScanCard(ABC):
     def close(self) -> None:
         pass
 
+    def controller(self) -> Optional[dict]:
+        """None for a card with no permits or latched faults of its own. Otherwise its state now:
+        permit (the board's gate-permit latch is set), waiting (which of "o2", "valve", "host" the latch's inputs
+        lack now, so a RESET press would not take), safety_ok, armed, busy, fault (the controller's name for its
+        latched fault, "" if none), cause (what was missing when the latch opened: "o2", "valve", "host", or "latch"
+        for the latch alone), and note (anything else worth a line in a fault's message)."""
+        return None
+
+    def reset_fault(self) -> None:
+        """Clear the controller's latched fault. ScanCardError if it refuses (the cause is still there)."""
+
+    def arm(self) -> None:
+        """Arm the controller. ScanCardError, with its refusal named, if it refuses."""
+
+    def disarm(self) -> None:
+        """Disarm the controller: with it disarmed, a permit that drops (the sample valve shut for the vent) latches
+        no fault."""
+
+    def layer_report(self) -> Optional[dict]:
+        """What the controller says the last list did, or None if the card keeps no such report: end ("END", "STOP",
+        "FAULT" or "RUNNING"), fault and cause (as controller()), frames (sent) and planned, gate_frames,
+        gate_longest_s."""
+        return None
+
+    def layer_check(self, layer) -> Optional[str]:
+        """The controller's own rules for a list, run on this layer before anything is sent: None if it passes (or
+        the card has no rules), otherwise the rule broken and the record."""
+        return None
+
 
 class Laser(ABC):
     """IPG YLR over RS-232 (or its simulation). Power and gate come from the RTC5, not from here."""
@@ -83,6 +122,12 @@ class Laser(ABC):
 
     def close(self) -> None:
         pass
+
+    def mode_faults(self, sta: int) -> List[str]:
+        """What this status word says is wrong with the control mode configure() asked for (an empty list: nothing).
+        The supervisor reads it after configure() and before it enables emission, and again while armed: a laser
+        that isn't in modulation mode emits without the gate."""
+        return []
 
 
 class Axis(ABC):
