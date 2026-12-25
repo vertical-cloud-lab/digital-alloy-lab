@@ -232,6 +232,91 @@ def fresh_tables(S: list[dict], summary: dict) -> list[str]:
     return L
 
 
+def stored_powder_gap(A_: dict, summary: dict) -> list[str]:
+    """How far atomization was from being chosen in the stored pKGFN (a) runs (16 candidates):
+    at each step where atomization's best knowledge gradient per dollar was positive and another
+    group was chosen, the chosen group's value divided by atomization's, by third of the budget.
+    Steps that a resumed run repeated from its log scored only the logged group, so they drop out."""
+    rows = {0: [], 1: [], 2: []}
+    n_steps = n_pow = 0
+    for r in A_["pkgfn_long"].values():
+        for e in PA.steps_of(r):
+            n_steps += 1
+            if e.get("group") == "powder":
+                n_pow += 1
+                continue
+            pw = (e.get("by_group") or {}).get("powder", {}).get("kg_per_cost")
+            if pw is None or pw <= 0 or not e.get("kg_per_cost"):
+                continue
+            x = e["cost"] / r["full_cost"] - PA.N_INIT
+            rows[0 if x <= 8 else 1 if x <= 16 else 2].append(e["kg_per_cost"] / pw)
+    allr = np.array(sum(rows.values(), []))
+    if not len(allr):
+        return []
+
+    def st(v):
+        v = np.array(v)
+        return {"n": len(v), "median": float(np.median(v)), "p10": float(np.percentile(v, 10)),
+                "p90": float(np.percentile(v, 90)), "within2": float((v <= 2).mean()), "within10": float((v <= 10).mean())}
+
+    out = {"all": st(allr), **{f"third{k + 1}": st(v) for k, v in rows.items()}, "steps": n_steps, "powder_chosen": n_pow}
+    summary["stored_powder_gap"] = out
+    L = ["## How far atomization was from being chosen in the stored runs", "",
+         f"pKGFN (a), 48 seeds, the 16-candidate search: at the {len(allr)} steps (of {n_steps}; atomization was chosen "
+         f"at {n_pow}) where atomization's best knowledge gradient per dollar was positive and another group was chosen, "
+         "the chosen group's value divided by atomization's. Steps a resumed run repeated from its log scored only the "
+         "logged group and drop out.", "",
+         "| budget | steps | median | 10th percentile | 90th percentile | within 2× | within 10× |", "|---|---|---|---|---|---|---|"]
+    for k, lab in (("all", "whole run"), ("third1", "0–8 full evaluations"), ("third2", "8–16"), ("third3", "16–24")):
+        o = out[k]
+        L.append(f"| {lab} | {o['n']} | {o['median']:.0f}× | {o['p10']:.1f}× | {o['p90']:.0f}× | "
+                 f"{100 * o['within2']:.1f}% | {100 * o['within10']:.0f}% |")
+    return L + [""]
+
+
+def checks_tables(summary: dict) -> list[str]:
+    """The cheaper settings against more thorough ones at the same states
+    (``results_search/checks/<name>/same_state/*.json`` against ``results_search/same_state``):
+    per group, the best knowledge gradient per dollar in sample and re-scored out of sample."""
+    root = SEARCH / "checks"
+    if not root.exists():
+        return []
+    base = {(r["seed"], r["t"]): r for r in (json.loads(f.read_text()) for f in (SEARCH / "same_state").glob("*.json"))}
+    L = ["## The cheaper settings against more thorough ones", "",
+         "Each row is a group at a state where both ran: the best knowledge gradient per dollar (×1e-6) of the full "
+         "search with the settings used above, and with the more thorough settings named in the first column; "
+         "in sample and re-scored under the same 8 fresh fantasy sets (mean). The chosen group under each.", "",
+         "| check | seed | step | group | used: in sample / fresh | thorough: in sample / fresh | thorough ÷ used, fresh | "
+         "search time, used / thorough |", "|---|---|---|---|---|---|---|---|"]
+    out = []
+    for d in sorted(p for p in root.iterdir() if p.is_dir()):
+        for f in sorted((d / "same_state").glob("*.json")):
+            c = json.loads(f.read_text())
+            b = base.get((c["seed"], c["t"]))
+            if not b:
+                continue
+            groups = c["opts"].get("groups") or list(c["searches"])
+            for g in groups:
+                sb, sc = b["searches"].get(g, {}).get("full", {}), c["searches"].get(g, {}).get("full", {})
+                if not sb.get("n") or not sc.get("n"):
+                    continue
+                fb = (b.get("fresh") or {}).get(g, {}).get("full", {}).get("mean")
+                fc = (c.get("fresh") or {}).get(g, {}).get("full", {}).get("mean")
+                ratio = fc / fb if fb and fc and fb > 0 else None
+                out.append({"check": d.name, "seed": c["seed"], "t": c["t"], "group": g,
+                            "used": [sb["kg_per_cost"], fb], "thorough": [sc["kg_per_cost"], fc], "fresh_ratio": ratio,
+                            "seconds": [b["seconds"]["search"], c["seconds"]["search"]], "opts": c["opts"]})
+                fmt = lambda v: "n/a" if v is None else f"{v * 1e6:.3g}"  # noqa: E731
+                L.append(f"| {d.name} | {c['seed']} | {c['t']} | {g} | {fmt(sb['kg_per_cost'])} / {fmt(fb)} | "
+                         f"{fmt(sc['kg_per_cost'])} / {fmt(fc)} | {'n/a' if ratio is None else f'{ratio:.2f}'} | "
+                         f"{b['seconds']['search'] / 60:.0f} / {c['seconds']['search'] / 60:.0f} min |")
+            if not c["opts"].get("groups"):
+                L.append(f"| {d.name} | {c['seed']} | {c['t']} | *chosen* | {b['choice']['full']['group']} | "
+                         f"{c['choice']['full']['group']} | | |")
+    summary["checks"] = out
+    return L + [""] if out else []
+
+
 def compositions(recs: list[dict], b_end: int) -> dict:
     """CALPHAD records a run made up to step ``b_end`` (screened compositions), and how many of
     them it atomized by then."""
@@ -344,6 +429,8 @@ def main() -> None:
     if R:
         L += random_tables(A_, R, summary)
     L += same_state_tables(summary)
+    L += checks_tables(summary)
+    L += stored_powder_gap(A_, summary)
     L += run_tables(A_, summary)
     SEARCH.mkdir(parents=True, exist_ok=True)
     (SEARCH / "tables.md").write_text("\n".join(L) + "\n")

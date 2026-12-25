@@ -49,8 +49,12 @@ only), and (4) the full search (both).
 step ``t`` (``records``, in order) and each node's NUTS fit redone with the seed the run used
 (``10^7 seed + 100 b + node``, ``b`` the last step that evaluated the node's group, on the data it
 had then, which is the data at ``t``). The recommendation is the run's ``x_refined`` at ``t``. The
-16-candidate search at the rebuilt state must give the logged step ``t + 1`` (it does to about
-12 significant digits on this runner, with ORC's package versions).
+16-candidate search at the rebuilt state must give the logged step ``t + 1``. It does, to about
+10 significant digits on a GitHub runner with ORC's package versions, **with 2 threads
+(``OMP_NUM_THREADS=2``), as the stored runs had on ORC**. With 1 thread the NUTS refits take
+another floating-point path and land on other draws: at seed 3's step 17 the rebuilt state's
+best CALPHAD value came out 13 times lower than logged (PR 468). A step-1 state needs no refit
+(C's initial fits are read from files), so it matches under any thread count.
 
 Run from the repo root::
 
