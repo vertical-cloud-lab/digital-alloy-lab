@@ -143,10 +143,10 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
    Pico 2, the isolators, PS1, PS2, U1, L1, C1, J2, the terminals, the optocouplers, the headers, SW2, F1), 60 by
    the second (`footprints/B/`: every diode, LED and transistor, the regulators, reference, DAC, op-amp, gate
    driver, RS-422 parts, logic, and the capacitor and resistor lines), and my own separate reading of the pin
-   tables and drawings of 28 of the part numbers that would ruin the board: the three isolators, PS1, PS2, J2,
+   tables and drawings of 29 of the part numbers that would ruin the board: the three isolators, PS1, PS2, J2,
    the three terminals, U1, U27, Q2, U50, U30, the RS-422 part, U22 and the gate optocoupler in the cold pass;
    then, after it, the one-shot, the two AND gates, the Schmitt inverter, the flip-flop, the DAC, the reference,
-   the op-amp, the field optocoupler, the TVS array and Q1, and the Pico 2's 40 pins by name. Pads, holes,
+   the op-amp, the field optocoupler, the TVS array, Q1 and the RESET button, and the Pico 2's 40 pins by name. Pads, holes,
    pin 1, numbering and polarity: nothing wrong. No enable or strap pin sits at a wrong level either: the
    isolators' and gate optocouplers' enables are high, the four RS-422 drivers are enabled with their receivers
    off, the one receiver is enabled with its driver off, and the DAC's feedback pin is tied to its output (the
@@ -167,6 +167,12 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
      and J3 and J4 1.4 mm for 0.8 mm pins (Kefa's own sizes; rev A's were 1.4 and 1.2 mm);
      J2 1.0 mm for its 25 contacts and 3.2 mm for its two board locks; PS1 and PS2 1.0 mm for 0.5 by 0.3 mm
      pins (the makers' size); the three 2-pin headers 1.0 mm for 0.64 mm square pins.
+   - **SW2, the RESET button** (XKB TS-1187A, C318884), whose four leads are joined in pairs inside the part.
+     XKB's drawing joins A to B (the two upper leads) and C to D (the two lower ones), and the switch closes
+     between the pairs. The footprint numbers both upper pads 1 and both lower pads 2, with `BTN_RC` on the
+     upper pair and GND on the lower, so the button reads open until it is pressed. The pads are XKB's own
+     layout (1.0 by 0.75 mm at 3.0 and 1.875 mm from the center). It is the 1.5 mm high version, and J9's
+     8.6 mm pins stand 6 mm from its center, so a pen tip is easier than a fingertip.
 2. **The order files on their own.** From only the zip, the BOM and the placement file, with JLCPCB's library
    footprint for each part number: 190 designators in the BOM = 190 placement rows = 190 fitted schematic parts;
    634 of 634 JLCPCB pads land on copper; the netlist rebuilt from copper and drill has no open and no short
