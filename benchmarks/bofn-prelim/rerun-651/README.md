@@ -7,7 +7,23 @@ network, GPs, costs, starting data, seeds, the $100k budget and the scoring are 
 planners and results are untouched in the parent folder. It also checks the numbers the MRS talk took from
 `bofn-prelim`, `bofn-clocked` and the byu-vcl twin ([`mrs-audit/`](mrs-audit/README.md)).
 
-⟨SHORT ANSWER — filled in when the `kappa = 1` runs finish⟩
+## Short answer (interim: 13 of 20 pKGFN seeds; final numbers replace these when the runs finish)
+
+**Does the 3.8× hold?** pKGFN's side of it does; the baseline's doesn't. With its acquisition properly optimized,
+pKGFN still reaches the stored tiered screen's $100k level (about 62.5% of the optimum) after about $28k, as before
+($26.5k). What moves the ratio is the baseline:
+
+- with tiered screening's search optimized too, but its GP left as stored, the screen gets *worse* (its GP's 0.25
+  output-scale floor sends an exactly maximized EI into the corners of the box), and the ratio grows to about 5×;
+- with that floor removed, the screen gets better, and the ratio falls to about 2.4× (5 seeds so far);
+- against random search, which needs no acquisition function, it is about 2.4×.
+
+At `kappa = 1` the screen is also capped by construction: its own shortlist can't get above 63.5% of the optimum.
+
+**What to say if asked:** "That was a synthetic benchmark built so that the CALPHAD screen misses an effect,
+which caps screening at about 63% of the optimum. Partial evaluation got there with less than half the money,
+about 2–4× less depending on how well the screen's own search is run, and random search also beats that screen.
+When the screen's physics is right, screening did as well or better."
 
 ## Claims, old and new
 
