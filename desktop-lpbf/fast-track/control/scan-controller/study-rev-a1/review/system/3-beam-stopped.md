@@ -50,6 +50,61 @@ hurrySCAN 25 manual is public). Quotes and links are in
 | A galvo jams, or its driver fails with PowerOK still 1 | PosAck for that axis reads 0 when set and real position differ by more than 0.5 % of the field | **nobody: no program reads PosAck.** The supervisor checks the power and temperature bits only; the firmware's mask is 0 | the rest of the layer |
 | Noise corrupts frames on the cable | unknown for SCANLAB; another maker discards them | nobody, unless it lasts | as long as the burst |
 
+## 2a. The gate is on and nothing asked for it (added 13:18 UTC, built on the gate review)
+
+The [gate review](../gate/README.md) covers the board's side of this. It found no new single fault that turns the
+gate on with no request, names the two that remain (the Pico's request pin held high, and U27's own output stuck
+high), and at 12:57 UTC added a third that depends on the individual U27. Those faults and the board-side figures
+are that review's. This section follows each one off the board; that part is mine, read from the firmware and the
+driver, with nothing simulated.
+
+Two facts decide what a stray gate does:
+
+- **What the analog output holds.** Between lists the firmware sends idle frames with power 0, so `AOUT` is at 0 V
+  (`idle_frame()` in `xy2_core.c`). Inside a list the driver sends a power only when it changes, and sends 0
+  after the last mark. So through every jump between two marks `AOUT` holds the layer's power, and through a
+  list's first and last jump it is at 0 V (`load_layer()`'s record builder in `xy2.py`).
+- **Where the beam is.** Between lists it rests at the middle of the active bed's box (`park()` in `xy2.py`). That
+  is on the part or on powder, not on a dump, and the recoater crosses it on every layer.
+
+| Case | On the board (gate review) | The rest of the machine | Light |
+|---|---|---|---|
+| The request pin held high (a firmware fault or a stuck pin), with the permits true and the latch set | the dwell limit clears the latch at T_max, and it stays clear until RESET is pressed | the firmware reads the latch and raises PERMIT, "the latch cleared with its inputs true"; the supervisor ends the layer, or asks for RESET at the next one (`checks/sequences_on_the_rig.py`, the gate-on timer's row). Each press given without finding the cause buys one more T_max | 75 to 134 ms, or 324 to 574 ms with JP2 fitted (simulated), at what `AOUT` holds |
+| U27's output stuck high, or `GATE_OUT` bridged to `+12V_L` | nothing on the board ends it: U27 and R34 are the last parts before J3 | nothing reads the gate line. Every GPIO is in use, and the supervisor sees only what the laser reports about itself. From `EMON` on, the laser gives whatever it gives at 0 V onto the middle of the bed between lists, and the layer's power through every jump | until emission is switched off. What could notice: the read of the laser's power after `EMON` (F19), if the power at 0 V is large enough to read; marks along the jumps in the layer photo; the person doing test A2 |
+| A U27 whose IN- threshold sits about 0.1 V or more above its IN+ threshold, and a laser-side supply event while armed with no request | (theirs, simulated) the gate on for 13 µs to 1.3 ms at the full 12 V when `+5V_L` drops out alone, and at up to 4.3 V on the way up in some ramps, dips and stalls | see the list below for which machine events could cause it | one pulse: 0.4 J at 300 W for 1.3 ms (arithmetic) along a jump, or the 0 V level between lists |
+
+**Which machine events reach the laser-side supplies.** `+12V_L` comes from PS2, an isolated converter fed from
+the board's 5 V, and `+5V_L` from a 78L05 after it. The board's 5 V comes from a buck converter whose enable
+divider switches it off when the 24 V at J1 falls under 11.6 V and on again above 12.4 V (`design/spec.md`: the
+LASER domain's row, U22, and R4/R5). By reading, not simulated:
+
+- A sag of the cabinet's 24 V that stays above 11.6 V does not reach the laser side.
+- A loss of 24 V long enough to reset the Pico takes both laser-side rails down together. That is the gate
+  review's ramp down, which turned the gate on in none of its runs. The return is a power-up with the board not
+  armed, which the Q2 change covers.
+- `+5V_L` falling alone, the gate review's worst case, takes a fault on the board itself: U22, or a short on its
+  rail. I found no wiring or sequence event that does it.
+- What is left is an interruption of a few milliseconds: long enough for the 5 V rail to dip, too short to reset
+  the Pico, so the rails dip and come back with the board still armed. A loose plug at J1, a header that was not
+  seated at assembly ([item 6](6-people.md), section 1) or a cabinet terminal that opens for a moment would do
+  that. It is the only machine event I can find that makes the gate review's "dips and stalls" while armed. J1's
+  header is the plain right-angle type (`KF2EDGR-5.08-2P` in `kicad/design.py`), which holds its plug by
+  friction.
+
+**What it changes.**
+
+- Nothing for people. The housing is closed whenever the laser's interlock loops are, whatever the gate does
+  ([item 4](4-safety-split.md)).
+- **The power the laser gives at 0 V with the gate high is the number that sizes the stuck-gate case**, and nobody
+  has it for this unit: IPG's generic guides give 1 V as 10 % of the maximum current and do not say what 0 V
+  gives ([`evidence/laser_head_public.md`](evidence/laser_head_public.md)). If it is zero, a gate stuck on does
+  nothing between layers, and inside a layer it marks along the jumps, which the layer photo shows. If 0 V gives
+  the 10 % floor, the laser stands on the middle of the bed through every recoat, and the blade passes under it.
+  Test A2's second step measures it. F19 then goes from later to should-fix if the answer is not zero, because
+  it is the only automatic check in the machine that sees a gate stuck on before the first list.
+- It supports the gate review's request to run its bench check armed, on every board that will drive a laser. No
+  other part of the machine would see a pulse of that length.
+
 ## 3. What a standing beam does, and what ends it if nothing else does
 
 - **The laser may end it itself.** The repo's back-reflection study estimates that a standing beam digs a
