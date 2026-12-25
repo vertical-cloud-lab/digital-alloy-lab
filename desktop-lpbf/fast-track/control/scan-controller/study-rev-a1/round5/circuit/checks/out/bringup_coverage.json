@@ -47,11 +47,6 @@
     "doc": "ROUNDS",
     "line": 125,
     "text": "- **Optional, on a spare board:** lift U20 pin 8 and watch `NGATE` and `GATE_OUT` with ARM high and no request (pass 2, B2)."
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 135,
-    "text": "- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more "
    }
   ]
  },
@@ -323,26 +318,6 @@
     "doc": "ROUNDS",
     "line": 124,
     "text": "- **Again after rework** of U20, U21, U22, U27 or Q2."
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 134,
-    "text": "- **Q2's margin when hot.** At 70 \u00b0C its leakage leaves a factor of 4.7 in current but only 0.11 V of U21's output level (data sheet and calculated). "
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 135,
-    "text": "- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more "
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 136,
-    "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 146,
-    "text": "- **Round 5's two fresh reviews** (`round5/board/`, `round5/circuit/`; started 14:58 UTC and still running when round 4 closed). At their latest summa"
    }
   ]
  },
@@ -369,21 +344,6 @@
     "doc": "CHECKLIST",
     "line": 20,
     "text": "| U20 5-6, U13 1-2, A1 10-11-12 | bridge | gate follows ARM, STATUS or WD_HB, not GATE_REQ (S) |"
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 143,
-    "text": "- **Solder bridges to inspect for.** Pico pins 10 and 11 (still rated dangerous; a 1 k\u03a9 in XY_STATUS would cure it, a what-if on no board). R12 or R13"
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 144,
-    "text": "- **From the layout review, still in the board:** U57's via neighbors (5), C3's path to the buck's input pin (6), the sharp corners (12), J2's flange "
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 146,
-    "text": "- **Round 5's two fresh reviews** (`round5/board/`, `round5/circuit/`; started 14:58 UTC and still running when round 4 closed). At their latest summa"
    },
    {
     "doc": "BENCH",
@@ -460,7 +420,7 @@
    {
     "doc": "ROUNDS",
     "line": 122,
-    "text": "- **5. Steady +5V_L.** Record the settled +5V_L at TP41 with the board on its 24 V and the firmware running (so armed; J3 unplugged): cold, and again "
+    "text": "- **5. Steady +5V_L.** Record the settled +5V_L at TP41, against TP45 (`GND_L`), with the board on its 24 V and the firmware running (so armed; J3 unp"
    },
    {
     "doc": "BENCH",
@@ -473,11 +433,6 @@
   "function": "Isolation between the four grounds",
   "pattern": "GND_L.{0,40}(MH|GND)|GND_H|0V_F|TP31|TP45.{0,30}MH|isolation",
   "hits": [
-   {
-    "doc": "ROUNDS",
-    "line": 136,
-    "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
-   },
    {
     "doc": "BENCH",
     "line": 11,
@@ -510,26 +465,6 @@
     "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
    },
    {
-    "doc": "ROUNDS",
-    "line": 134,
-    "text": "- **Q2's margin when hot.** At 70 \u00b0C its leakage leaves a factor of 4.7 in current but only 0.11 V of U21's output level (data sheet and calculated). "
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 135,
-    "text": "- **The armed state** (gate review, 12:57 UTC). Armed with no request, only U27's IN- holds the gate off. A chip whose IN- threshold is 0.1 V or more "
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 136,
-    "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
-   },
-   {
-    "doc": "ROUNDS",
-    "line": 146,
-    "text": "- **Round 5's two fresh reviews** (`round5/board/`, `round5/circuit/`; started 14:58 UTC and still running when round 4 closed). At their latest summa"
-   },
-   {
     "doc": "BENCH",
     "line": 21,
     "text": "| 9 | Pulse train. Same input: 200 ns pulses at 2 MHz, 12 V, for 1 ms; then at 1 MHz | Function generator; photodiode | Record whether light appears. "
@@ -551,11 +486,6 @@
   "function": "Temperatures in the closed box (PS2, U22, U20)",
   "pattern": "[Tt]emperature|thermocouple",
   "hits": [
-   {
-    "doc": "ROUNDS",
-    "line": 136,
-    "text": "- **A board fix for B1, not yet designed** (the gate review's idea of a +5V_L detector on `ARM_L`, examined in passes 3 and 4). A plain voltage superv"
-   },
    {
     "doc": "BENCH",
     "line": 13,

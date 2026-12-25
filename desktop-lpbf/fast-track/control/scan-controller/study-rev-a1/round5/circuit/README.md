@@ -305,7 +305,8 @@ the head.
 [`checks/bringup_coverage.py`](checks/bringup_coverage.py) searches PR 649's `CHECKLIST.md`, `ROUNDS.md`'s bench
 gate and the installed review's `BENCH.md` for a step that tests each of 24 protective functions
 ([`checks/out/bringup_coverage.md`](checks/out/bringup_coverage.md); line numbers are those of `ROUNDS.md` at
-`f945787e`). It agrees with my own reading of the checklist in the cold list (C7).
+`a015c239`, of which only the bench gate and the closing bench list are searched). It agrees with my own reading of
+the checklist in the cold list (C7).
 
 **Functions with no bench step anywhere (C7, later, bring-up text only).** The whole-machine review already asks
 for the first two and for the loop-back plug (its B-2 and B-1), and rates them should-fix; I rate the set later

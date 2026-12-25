@@ -30,9 +30,13 @@ DOCS = {
 def lines_of(name):
     text = open(DOCS[name], encoding="utf-8").read().splitlines()
     if name == "ROUNDS":                       # only the bench parts of ROUNDS.md
+        # the bench gate itself, and the bench list that closes "Still open after round 4". The bullets between
+        # the two are open findings and other reviews' summaries (one of them quotes this review), not bench steps.
         a = next(i for i, l in enumerate(text) if l.startswith("### Before a laser is connected"))
+        a2 = next(i for i, l in enumerate(text) if i > a and l.startswith("### "))
+        c = next(i for i, l in enumerate(text) if i > a2 and l.startswith("On the bench, on the first round 4 board"))
         b = next(i for i, l in enumerate(text) if l.startswith("## Open findings"))
-        return [(i + 1, l) for i, l in enumerate(text) if a <= i < b]
+        return [(i + 1, l) for i, l in enumerate(text) if a <= i < a2 or c <= i < b]
     return [(i + 1, l) for i, l in enumerate(text)]
 
 
