@@ -95,3 +95,7 @@
 13:31:17 start ('bofn_reuse_lib', 0.5, 5) cap 2.0 GB
 13:33:22 done ('bofn_reuse_lib', 0.0, 5) 865s
 13:33:22 start ('bofn_reuse_lib', 0.0, 6) cap 2.0 GB
+13:44:27 done ('bofn_reuse_lib', 0.0, 6) 665s
+13:44:27 start ('bofn_reuse_lib', 0.5, 6) cap 2.0 GB
+13:44:57 done ('bofn_reuse_lib', 0.5, 5) 820s
+13:44:57 start ('bofn_reuse_lib', 0.0, 7) cap 2.0 GB
