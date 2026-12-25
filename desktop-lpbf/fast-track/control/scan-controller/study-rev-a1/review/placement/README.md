@@ -47,6 +47,11 @@ cost a day or more on the bench or a respin; **later** = everything else.
     times their limits. 34 parts are beyond their limit, down from 38. One cost: C10 and D3 move away from the Pico's
     VSYS pin, 23.0 → 30.6 mm of copper for C10 and 25.7 → 29.3 mm for D3. Both stay later, and VSYS ripple drops all
     the same. Round 4 could put C10 at the Pico instead.
+  - **Not in this move: C3 and C8.** The layout review suggests they move in the same re-placement: C3 to U1's
+    pins on the top layer (its finding 6), and C8, beyond L1 and 22 mm of copper from FB (13 mm in a straight line). Both rate later here (`U1-CIN`,
+    `BUCK_FB`). C8 sits between the ripple node (R6, C7) and FB, so moving it alone only moves the long net from FB
+    to the ripple node. Doing it properly moves R6, C7 and C8 together, which is a redesign of the buck corner, not
+    a smallest fix. `reroute_moves.py` can check such a move the same way.
   - **The same command on round 2** gives the same nine routes, DRC equal to round 2's (100 items, 0 unconnected),
     and a passing gate against round 2's baseline ([`reroute_round2.json`](out/fix_no1/reroute_round2.json),
     [`drc_round2_no1.json`](out/fix_no1/drc_round2_no1.json)). So the fix needs nothing from round 2b.
@@ -66,6 +71,11 @@ copper and GND_H copper on the way". On round 2, round 2b and rev A that track h
   on the head side of B1, and CHASSIS_E (MH3, R37) is in the logic domain. Checked with
   [`scripts/reach_check.py`](scripts/reach_check.py), which splits the board along every all-layer keep-out:
   [`out/reach_J3_round2b.json`](out/reach_J3_round2b.json), [`out/reach_J3_round2.json`](out/reach_J3_round2.json).
+  **Checked a second way with KiCad's own DRC:** [`scripts/keepout_probe.py`](scripts/keepout_probe.py) draws a
+  CHASSIS track from J2's shell pad (60.55, 89.32) to (88, 89.32) on F.Cu, In2.Cu and B.Cu, and a via in B1, on a
+  copy of each board. On round 2b, round 2 and rev A, DRC refuses all four: "Items not allowed (keepout area
+  'Isolation barrier B1')" ([`out/keepout_probe_J3_round2b.json`](out/keepout_probe_J3_round2b.json) and the same
+  for `round2` and `scan-controller`).
 - **Crossing B1 means redrawing the barrier.** To keep the patch's 3.5 mm between CHASSIS and GND_H, the gap
   where the track crosses has to be 3.5 mm plus the track plus its spacing to `GND_L`. B1 is 3.5 mm wide, and a
   track inside it would also shorten the head-to-laser creepage it is there for.
@@ -250,6 +260,7 @@ skipped because a part it names is no longer fitted.
 | C37 at U23 | `passives.py` (24.3 mm of copper) | `sim/rails.py`: U23.1 is the worst supply pin (1.55 Ω at 30 MHz) |
 | The long lines at the default drive | `sim/xy_lines.py` | `sim/si/ringing.py` (an independent earlier model) agrees |
 | `sim/` outputs | the helper's run | `rails.py round2` rerun here: identical JSON |
+| `ROUNDS.md` No. 6 can't reach J3 | `reach_check.py` (regions between all-layer keep-outs) | `keepout_probe.py`: a CHASSIS track on three layers and a via drawn across B1. KiCad DRC refuses all four on round 2b, round 2 and rev A |
 | The first attempt's placement check | its output | rerun here: identical |
 
 ## What this review could not check
@@ -281,6 +292,7 @@ skipped because a part it names is no longer fitted.
 | [`scripts/placer_trace.py`](scripts/placer_trace.py), [`out/placer_trace.json`](out/placer_trace.json) | The placer replayed: each part's anchor and step |
 | [`scripts/test_ratchet.py`](scripts/test_ratchet.py), [`out/ratchet_test.md`](out/ratchet_test.md), [`out/round2_unrouted.json`](out/round2_unrouted.json) | The gate against a baseline: planted faults on round 2; round 2's unrouted report as the baseline for a new placement |
 | [`scripts/reach_check.py`](scripts/reach_check.py), [`out/reach_J3_*.json`](out/) | Which pads of a net share a pad's region once the board is split along every all-layer keep-out (any board) |
+| [`scripts/keepout_probe.py`](scripts/keepout_probe.py), [`out/keepout_probe_J3_*.json`](out/) | KiCad's DRC asked whether a net may cross somewhere: the crossing drawn on a copy, the rule-area errors read back (any board) |
 | [`out/`](out/) | Every report, as Markdown and JSON, for round 2 and rev A |
 | [`img/`](img/) | The 5 V rail on round 2; the buck corner with the corrected placement, placed and routed |
 
