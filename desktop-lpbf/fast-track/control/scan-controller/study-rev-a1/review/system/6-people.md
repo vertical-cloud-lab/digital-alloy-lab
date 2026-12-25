@@ -82,24 +82,34 @@ change):
 
 ## 5. A spare board
 
-### 5.1 Mid-build: not possible as the machine stands
+### 5.1 Mid-build: not as PR 556 stands; possible on PR 510's supervisor once two fixes are in
 
-1. **The swap is a shutdown.** The rules are: laser key off before J3 is unplugged (what the laser does with its
-   gate input open is not stated anywhere), head supply off before J2 (SCANLAB: power off before unplugging), 24 V
-   off before J1 (the installed review's rules). Then the hood, six lid screws, the plugs, the DB-25's jack
-   screws and the board's screws. My estimate is 30 to 60 minutes for someone who has done it before; nobody has.
-2. **The program cannot carry a build on.** `run()` has a `startup=False` switch, but a new program start with it
-   fails at once: `INTERNAL_ERROR: transition IDLE -> PLATE_STEP not allowed`. With `startup=True` the run purges
-   and heats again, homes both stages and goes to the build's start height, not to the layer it stopped at
-   (`supervisor.py` lines 528-535, read, not run).
-3. **How I checked:** `checks/no_startup_run.py` runs one layer on PR 556's simulated machine, stops "hot and under
-   argon", then starts the program again for two more layers with `startup=False`. Result in
-   `checks/no_startup_run.json`: the second run ends at layer 0 with the error above, the same with and without the
-   board's permit tied to the sample valve (simulated).
-4. **If a restart path is ever added** (PR 510 has hold and resume inside one run, not across a restart), it has to
-   keep the sample valve open across `connect()` or the board's permit P1 will refuse the first layer, and it has
-   to ask for the board's RESET again. Until then, a board fault mid-build ends the build, like any other fault
-   that needs the program restarted. That is an honest limit to state, not something to fix on the board.
+**Corrected 11:15 UTC.** This section first said a spare cannot go in mid-build because the program cannot carry a
+build on, and that PR 510 "has hold and resume inside one run, not across a restart". The second part was wrong:
+PR 510 also takes an ended build up from a state file in a new run (`python -m ftctl resume`,
+`Supervisor.run(layers, resume_layer=k)`; the state file is on by default).
+
+1. **The swap is still a shutdown of the board's side.** The rules are: laser key off before J3 is unplugged (what
+   the laser does with its gate input open is not stated anywhere), head supply off before J2 (SCANLAB: power off
+   before unplugging), 24 V off before J1 (the installed review's rules; its noise report says an accidental live
+   J1 does no harm). Then the hood, six lid screws, the plugs, the DB-25's jack screws and the board's screws. My
+   estimate is 30 to 60 minutes for someone who has done it before; nobody has. If "24 V off" is done at the
+   breaker, the valves and both O2 instruments go off with it, so the box has to be purged again in any case.
+2. **On PR 556's supervisor the program cannot carry a build on.** `run()` has a `startup=False` switch, but a new
+   program start with it fails at once: `INTERNAL_ERROR: transition IDLE -> PLATE_STEP not allowed`
+   (`checks/no_startup_run.py`, simulated). With `startup=True` the run goes to the build's start height, not to
+   the layer it stopped at.
+3. **On PR 510's supervisor it can, in software.** The build ends on the board's fault, the board is swapped, and
+   `python -m ftctl resume` takes it up: the key off and on, SAFETY RESET, purge, heat, both stages homed hot, the
+   piston to layer k's height, LASER START, and layer k redone from its spread. Joined to PR 556's driver and run
+   with a fresh controller in place of the first one ([`checks/hold_resume.py`](checks/hold_resume.py),
+   simulated), the take-up **fails as the code stands** (`ARM: NAK PERMIT`: the only RESET press came with the
+   sample valve shut) and **completes layers 1 to 3** once the board's RESET is asked for at the end of `arm()`
+   (fix F4). On the same board, not swapped, it also needs the controller's fault cleared there (fix F5).
+4. **What the simulation does not cover:** the spare has to be ready first (section 5.2: firmware, limits block,
+   status mask, JP2, its measured times), the field correction and the DAC's scale are the board's own, and layer
+   k is marked again over whatever part of it was already marked. PR 510's own note says to keep held builds out
+   of fatigue tests unless the mark is machined away.
 
 ### 5.2 Between builds: what makes a spare interchangeable
 

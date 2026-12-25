@@ -20,14 +20,15 @@ and four from following the wires and the purchase list off the board (S7 to S10
 [interfaces](1-interfaces.md), [sequences](2-sequences.md), [beam stopped](3-beam-stopped.md),
 [safety split](4-safety-split.md), [software](5-software.md), [people](6-people.md) and
 [the changes, on the board and elsewhere](7-changes.md). Second checks of S2 to S5, S8, S9 and B1 are done and
-are written into each finding; they confirmed all seven and turned up S11 and S12. The evidence is in two files that helper agents wrote and I
+are written into each finding; they confirmed all seven and turned up S11, S12 and S13. S13 also corrects what
+items 2 and 6 first said about pause and resume. The evidence is in two files that helper agents wrote and I
 spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
 
 ## Findings so far
 
-S1 to S3, S5 and S7 to S12 need no change to the board. S4 and S6 can be closed without one, but each has a small
+S1 to S3, S5 and S7 to S13 need no change to the board. S4 and S6 can be closed without one, but each has a small
 board option that is the cleaner fix if the board is reordered. S1 to S4, S6 and S7 have to be closed before the
 laser is fired through the board. Findings B1 to B3 are in [item 3](3-beam-stopped.md), and nine smaller ones on
 the software are in [item 5](5-software.md) section 4.
@@ -151,6 +152,13 @@ the software are in [item 5](5-software.md) section 4.
   second contact block on the station's SAFETY RESET button, or from a button of its own, over a spare core of the
   status cable, which has six. No logic node leaves the box, and no new hole or gland is needed. Then a step in
   `arm()` that asks for the press and waits for the controller's PERMIT flag. Goes to PR 506 and PR 556.
+- **The step in `arm()` is the part that cannot be left out (added 11:16 UTC).** `arm()` asks for SAFETY RESET only
+  when the safety relay is open, so a shared button is not pressed at all when the relay is already closed. And
+  when a build is taken up again, the SAFETY RESET press comes before the purge, with the sample valve shut, and
+  does nothing to the latch: in `checks/hold_resume.py` that case ends with `ARM: NAK PERMIT`, and with the press
+  asked for at the end of `arm()` it completes (S13, simulated). Whether a second press of SAFETY RESET with the
+  relay already closed is harmless to the relay I have not checked against its data sheet; a button of its own
+  avoids the question.
 - **This answers the installed review's question, "Where is RESET pressed?":** at the station. The press comes
   once per build at a moment the program chooses, between two other station presses, so a button on the box wall
   would have the operator walk to the box in the middle of the arming prompts.
@@ -185,6 +193,9 @@ the software are in [item 5](5-software.md) section 4.
   the Python copy give the same result, and step by step at the driver: armed after the last layer; fault `PERMIT`
   when the valve shuts; `RESET_FAULT` refused (`NAK PERMIT`) while it is shut; the next run's first layer refused
   with "controller fault PERMIT: reset_fault() first".
+- **The same mechanism stops every resume (added 11:16 UTC):** joined to PR 510's hold and take-up, every
+  resume and every take-up fails on the fault the controller still holds, even after a hold that a person asked
+  for (S13).
 - **How sure:** high for the software. It needs the board's latch to behave as its spec says, which is simulated,
   not measured.
 - **Smallest fix:** DISARM before `finish()` vents and in `safe_stop()`; send RESET_FAULT in `arm()` after the
@@ -276,7 +287,8 @@ table already has the 500 ms row. No change to the board. Goes to PR 294 (`day0/
 Written up in [item 1](1-interfaces.md) section 4. S9: the head's planned ±15 V supplies (not ordered yet) have a
 rated ripple of 120 mV peak to peak, against the 10 mV that SCANLAB's manual for a sibling head allows. S10: the
 supervisor's code runs on a Windows PC, the budget says there is no PC and the Pi is the host, and nothing moves
-it; the board's USB lead, the heartbeat adapter (S1) and the laser's serial adapter all wait on that.
+it (corrected 11:17 UTC: PR 510's README says once that `ftctl` runs on the Pi 5, so one document does name a
+computer that exists; the code's defaults, the wiring plan and the USB port count have not followed); the board's USB lead, the heartbeat adapter (S1) and the laser's serial adapter all wait on that.
 
 ### S11. A layer that the controller aborts is logged as finished, and if it is the last layer the build is reported complete (should-fix; supervisor)
 
@@ -293,6 +305,9 @@ it; the board's USB lead, the heartbeat adapter (S1) and the laser's serial adap
   the build was reported "complete" in 7 of 8. In the eighth the 0.2 s check came first and raised
   `RTC_ERROR: RTC5 get_last_error = 8`. The controller's own report of that list says end code 3 after 1,981 of
   86,926 frames, so the information is there to be read (simulated machine; no hardware).
+- **With PR 510's hold it reaches the part (added 11:16 UTC):** the cut layer is logged complete, the hold lands on
+  the next layer, that one is redone, and the build ends "complete". In `checks/hold_resume.py` the cut layer ran
+  29,963 of 108,749 frames and was never marked again (simulated).
 - **How sure:** high.
 - **Smallest fix:** after each layer's wait, read the controller's fault and its end-of-list report, and raise the
   real cause; log the report's end code and frame count with the layer. Goes to PR 556 (F6 in
@@ -331,3 +346,38 @@ Found 10:49 UTC, while checking B1 a second way.
   run it before the purge, and name the layer, rule and record as a recipe fault. Then fix the programs: the
   hatch generator's zero-length and 20 µm marks (issue 550 found them) and whatever the turning adds. F12 and F13
   in [item 7](7-changes.md).
+
+### S13. Hold, resume and the take-up of an ended build exist on PR 510, have never been joined to this board's driver, and joined as they stand none of them works (should-fix; supervisor and driver)
+
+Found 11:16 UTC. It also corrects two things I wrote: item 2 said there was no pause to walk, and item 6 said a
+build could not be carried on after a program restart. Both hold for PR 556's supervisor only.
+
+- **Where:** PR 510's `ftctl/supervisor.py` (`_hold()`, `_resume()`, `arm()`, `run(resume_layer=)`) and
+  `ftctl/__main__.py` (`resume`); PR 556's `ftctl/hw/xy2.py` (`start()`, `open()`, `stop()`). PR 510's tree has no
+  XY2-100 driver, and PR 556's supervisor has no hold.
+- **What goes wrong when the two are joined:**
+  1. **Every resume and every take-up fails at its first layer.** The firmware latches a fault whenever a permit
+     or the safety input drops while it is armed, and the hold's own `scan.stop()` latches one too. Nothing in the
+     supervisor clears it. `start()` then raises "controller fault INTERLOCK (or PERMIT, or STOPPED):
+     reset_fault() first". With the hold on, that is taken as a second hold on the same layer, the resume fails
+     again, and the build ends.
+  2. **The board's RESET is needed again after any hold in which the latch cleared, and nothing asks for it**
+     (S4). In a take-up the one SAFETY RESET press comes before the purge, when the sample valve is shut.
+  3. **An O2 rise in the pause between layers is waited out by the supervisor but latched by the board.** The
+     next layer then fails as `INTERNAL_ERROR`, and the log names the wrong cause.
+  4. **A layer the board cuts short is logged complete (S11), so the hold lands on the next layer.** That one is
+     redone, and the build ends "complete" with the cut layer never redone.
+- **How I checked:** [`checks/hold_resume.py`](checks/hold_resume.py), simulated, no hardware: PR 510's `ftctl`
+  with PR 556's driver dropped in, the firmware's C core as the controller, and the board's latch modeled as
+  logic (set by a RESET press while the valve is open and the analyzer's relay closed; cleared when either
+  drops). Seven cases, each with the board's RESET modeled three ways; the table is in
+  [item 2](2-sequences.md) section 4. With the board's RESET on the SAFETY RESET button and no software
+  change: 0 of 7 resume. With RESET asked for at the end of `arm()` (F4): only the take-up on a spare board. With `RESET_FAULT` there as well (F5): 7 of 7, one of them
+  with a layer that ran 29,963 of 108,749 frames and was logged complete (point 4).
+- **How sure:** medium to high. The join is mine, and a real merge may differ. The latch is my reading of
+  `design/spec.md` section 3a, and the relay's trip point is taken as the supervisor's 1,500 ppm.
+- **Does it fail safe?** Yes. Every failure is a refused layer.
+- **What it changes for a spare board:** on PR 510's supervisor a spare can go in mid-build, as a take-up, once F4
+  is in ([item 6](6-people.md) section 5.1).
+- **Smallest fix:** F4, F5 and F6 in [item 7](7-changes.md), which S4, S5 and S11 already ask for, and one test
+  where the two branches are merged: a hold, a resume and a take-up with the permit behind a latch (F14).

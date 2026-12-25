@@ -114,7 +114,8 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
    project's parts list has the analyzer) would show the longest gap. PR 556's bench list.
 7. **The driver opens `/dev/ttyACM0` by default.** With a second USB serial device on the host (the beat adapter
    may be one), the numbers can swap between boots. The ping makes that fail safe, but it will puzzle someone.
-   Open the port by the Pico's USB serial number, and log it. PR 556.
+   Open the port by the Pico's USB serial number, and log it. PR 556. PR 510's README section 15.3 already asks
+   for this (`/dev/serial/by-id/...`); it is theirs first.
 8. **A layer that the controller aborts is usually logged as finished.** `build()` waits for "not busy", tested
    every 0.05 s, and an abort makes the controller not busy at once. The controller's fault is read only every
    0.2 s, so about three aborts in four leave the wait as a normal end (`supervisor.py` lines 366-379 and 328-334).
@@ -132,6 +133,10 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     constructed only in tests, on the Ø40 bed and the S2 calibration field. `checks/gate_on_runs.py` is the first run of the T3 program
     through the driver that I know of; its layers 0 and 200 pass and run, with a longest gate of 292.72 ms
     (simulated). Later: add the T3 bed to PR 556's tests when F13 is done.
+
+12. **PR 510's hold, resume and take-up have never met this board's driver** (added 11:16 UTC). Joined as they
+    stand, no resume works: the controller's fault is never cleared and nothing asks for the board's RESET.
+    Should-fix. Written up as S13 in the README (`checks/hold_resume.py`).
 
 ## 5. What I did not check
 

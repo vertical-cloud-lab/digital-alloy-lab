@@ -100,9 +100,9 @@ earlier. Later; it belongs in `control/custom-control/gate-permit-board.md` as a
 | Pin | Board side | Other end | Unplugged | Verdict |
 |---|---|---|---|---|
 | J9 RESET | closes a 3.3 V logic node to logic 0 V; no series resistor | no button, no hole in the box, no part, no wire **[I]** | RESET only from SW2 inside the closed box | **nothing there**. **[M]: S4**, every build needs a press and the supervisor has no step for it |
-| Pico's micro-USB | USB serial; the firmware stops the list 250 ms after the last valid packet | The host. Three answers: a Windows PC (the supervisor, PR 500, PR 506, PR 510), the Pi (the budget: "no Windows PC on hand", the board's spec), a laptop (bench). The cable is on no wiring table and has no gland **[I]** | list stops after 250 ms; the Pico runs on | **mismatch [M, from the trace]: S10 below**, no document or code puts the supervisor on a computer that exists |
+| Pico's micro-USB | USB serial; the firmware stops the list 250 ms after the last valid packet | The host. Three answers: a Windows PC (the supervisor, PR 500, PR 506, PR 510), the Pi (the budget: "no Windows PC on hand", the board's spec), a laptop (bench). The cable is on no wiring table and has no gland **[I]** | list stops after 250 ms; the Pico runs on | **mismatch [M, from the trace]: S10 below**, the documents and the code disagree on which computer runs the supervisor |
 | Box stud, MH3, shields | chassis; logic 0 V to chassis through R37 | a 4 mm² strap to the cabinet's PE, in no wire list **[I]** | - | two shield rules: the wiring plan lands every shield at the cabinet only, the box ends them all round at its glands **[I]** |
-| J6, J7 | not fitted | - | - | **match** |
+| J6, J7 | not fitted | - | - | **match**. PR 510's README section 15.3 plans a PicoScope on J7's two pins later; the header then has to be fitted by hand |
 
 ### The safety relay, the door and the contactors
 
@@ -144,7 +144,15 @@ The room O2 monitor's relay is in series with the argon valves' coils and does n
   dual-output unit also settles the "balanced" point), or keep the HDRs and add an LC filter per rail and measure
   the ripple at the head's connector before the head is plugged in. Goes to PR 294's thread (row L6).
 
-### S10. No document or code puts the supervisor on a computer that exists (should-fix; a decision)
+### S10. The documents and the code disagree on which computer runs the supervisor, and nothing follows through on the one that exists (should-fix; a decision)
+
+**Corrected 11:17 UTC.** The title first read "No document or code puts the supervisor on a computer that exists".
+One document does: PR 510's `control/README.md` section 15.3 says "So under the cap `ftctl` runs on the Pi 5", and
+asks for the USB serial ports to be opened by serial number (`/dev/serial/by-id/...`), which is also point 7 of
+[item 5](5-software.md) section 4 and is theirs first. The same branch's code and comments still speak of "the
+PC" (the UPS note, the hold's shutdown messages, `config.py` line 533), and it adds one more USB device, the
+piston's Teensy. So the finding is narrower than its first title: the choice is written once, in an open PR, and
+the wiring plan, the code's defaults and the USB port count have not followed it.
 
 - **Where:** `ftctl/hw/pinode.py` and `ftctl/config.py` (the supervisor runs on a Windows PC, talks to the Pi over
   Ethernet, and opens the laser on `COM3`); `budget-35k/decisions.csv` row 30 ("the scan controller board drives
@@ -153,7 +161,8 @@ The room O2 monitor's relay is in series with the argon valves' coils and does n
   driver's port name all hang on which computer runs `ftctl`. If it is the Pi, the supervisor and the I/O node
   share one small computer, whose 5 V supply holds up for 12 ms against the 24 V supply's 20 ms (document: PR 500's
   `install/ups.md`), and whose four USB ports would carry five devices: the board, the laser's serial adapter, the
-  heater controllers' adapter, the stage and the beat adapter (my count from the trace's list). So a hub, which
+  heater controllers' adapter, the stage and the beat adapter (my count from the trace's list), and a sixth if
+  PR 510's piston Teensy is on USB too. So a hub, which
   nobody has chosen, and which the firmware's own failure table lists as a risk ("hub reset by EMI"). If it is a
   PC, one has to be found, and the USB lead to the board has to leave the cabinet area.
 - **How I checked:** the trace's section 6, and I read `pinode.py` lines 1-5 and the budget row myself. PR 556's

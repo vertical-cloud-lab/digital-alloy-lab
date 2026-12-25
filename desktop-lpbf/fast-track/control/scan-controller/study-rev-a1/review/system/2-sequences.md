@@ -86,17 +86,57 @@ layer. PR 556's README already says the first-coupon program has to be fixed bef
 
 ## 4. Pause and resume
 
-There is none to walk. The supervisor's only waiting state is HOLD (O2 between 1,000 and 1,500 ppm for up to
-600 s, or a closed-loop proposal waiting for a person), and it happens between layers with the laser enabled, the
-firmware armed and the gate low. Every fault and every stop request is terminal: `safe_stop()`, then STOPPED.
-During HOLD the same rules as "between layers" apply: a permit drop latches a fault that ends the build at the
-next layer.
+**Rewritten 11:15 UTC. The first version of this section said there was no pause to walk, and a correction at
+10:40 said a stopped build is a lost build. Both are true only of PR 556's supervisor, the branch that carries
+this board's driver. PR 510's supervisor has a hold, a resume and a take-up of an ended build, and I had missed
+them.** The two branches have never been joined: PR 510 has no XY2-100 driver, and PR 556 has no hold.
 
-**Correction (10:40 UTC):** this section first said that resuming means starting a new run on the remaining layers
-by hand. That does not work as the program stands. A new program start with `run(startup=False)` fails at once
-(`INTERNAL_ERROR: transition IDLE -> PLATE_STEP not allowed`; `checks/no_startup_run.py`, simulated), and with
-`startup=True` it purges, heats and homes again and goes to the build's start height. So a stopped build is a lost
-build ([item 6](6-people.md) section 5.1).
+What each branch has (verified by reading):
+
+- **PR 556's supervisor:** one waiting state between layers (HOLD: O2 between 1,000 and 1,500 ppm for up to 600 s,
+  or a closed-loop proposal waiting for a person), with the laser enabled, the firmware armed and the gate low.
+  Every fault and every stop request ends the build. A new program start cannot carry it on: `run(startup=False)`
+  fails at once (`INTERNAL_ERROR: transition IDLE -> PLATE_STEP not allowed`; `checks/no_startup_run.py`,
+  simulated), and `startup=True` goes back to the build's start height.
+- **PR 510's supervisor** (`Config.hold`, off by default; `ftctl/supervisor.py` `_hold()`, `_resume()`,
+  `run(resume_layer=)`): with the hold on, a fault from a list of fifteen codes holds the build instead of ending
+  it. The hold stops the list, switches emission off, stops the stages and the vibrator, puts the argon on the
+  idle flow and keeps the heaters on. A person clears the cause and asks for the resume; at the machine they turn
+  the key off and on and press SAFETY RESET; the supervisor then purges, heats, homes both stages hot, asks for
+  LASER START and redoes the layer from its spread. Separately, and on by default, a state file is written after
+  every layer, and `python -m ftctl resume` takes an ended build up from it in a new program run, after the same
+  key turn and SAFETY RESET.
+
+**The walk with the board in it** ([`checks/hold_resume.py`](checks/hold_resume.py), simulated: PR 510's `ftctl`
+with PR 556's driver dropped in, the firmware's C core as the controller, and the board's permit latch modeled as
+logic between them; the join is mine and a real merge may differ):
+
+| Step | Supervisor (PR 510) | Firmware | Board | What goes wrong as the code stands |
+|---|---|---|---|---|
+| The cause | raises its fault, or does not see it at all | latches its own fault if armed: INTERLOCK when the safety relay drops, PERMIT when the latch clears | the latch clears if O2 or the valve is the cause; not for a lid, an E-stop or a person's hold | an O2 rise in the pause between layers is waited out by the supervisor, but the board has latched |
+| The hold | `scan.stop()`, `EMOFF`, stages stopped | STOP ends the list and latches STOPPED | gate low | every hold leaves a fault in the controller, even one a person asked for |
+| The key turn and SAFETY RESET | waits for both | | **a RESET press here does nothing if the valve is shut or O2 is high** | in a take-up this press comes before the purge |
+| Purge, heat, home | as at start-up | idle, fault still latched | P1 true again once the valve is open and the analyzer's relay closed | |
+| `arm()` | asks for SAFETY RESET only if the relay is open, then LASER START, `EMON` | | **the latch needs a press now, and nothing asks for one (S4)** | |
+| The layer again | `start()` | **refuses: "controller fault ...: reset_fault() first"** | | the resume fails; with the hold on it is tried twice, then the build ends |
+
+Results, each run with the board's RESET modeled three ways (pressed with the SAFETY RESET button; asked for at
+the end of every `arm()`, the fix F4; that plus `RESET_FAULT` in `arm()`, the fix F5):
+
+| Case | RESET with SAFETY RESET | RESET asked for in `arm()` | That, and faults cleared in `arm()` |
+|---|---|---|---|
+| Hold on; lid opened in layer 1, shut after 60 s | fails: `controller fault INTERLOCK`, two holds, build ends | the same | **resumes: layer 1 redone, 4 of 4 layers** |
+| Hold on; O2 jumps to 5,000 ppm in layer 1 | fails: `controller fault PERMIT`; the hold lands on layer 2, as `INTERNAL_ERROR` | the same | resumes: 4 of 4 layers |
+| Hold on; the board's O2 relay opens for 5 s in layer 1, the supervisor's reading still under its limit | fails the same way | the same | "complete", 4 of 4, **but layer 1 ran 29,963 of 108,749 frames, was logged complete and was never redone: the hold landed on layer 2 (S11)** |
+| Hold on; a person asks for a hold | fails: `controller fault STOPPED` | the same | resumes: 4 of 4 layers |
+| Hold off; lid opened in layer 1; taken up from the state file, same board | fails: `controller fault INTERLOCK` | the same | **taken up: layers 1 to 3 done** |
+| The same, with a spare board fitted first | fails: `ARM: NAK PERMIT` (the press came with the valve shut) | **taken up: layers 1 to 3 done** | taken up: layers 1 to 3 done |
+| Hold off; O2 jump; taken up, same board | fails: `controller fault PERMIT` | the same | taken up: layers 2 and 3 done |
+
+So, with this board and the two branches as they stand, no pause can be resumed and no ended build taken up. With
+the two fixes already proposed for S4 and S5 (F4 and F5 in [item 7](7-changes.md)) every case resumes in the
+simulation, and one still needs S11's fix (F6). Every failure above is dark: the laser is never on in a refused
+layer. This is finding S13 in the [README](README.md).
 
 ## 5. Faults while a layer is being marked
 

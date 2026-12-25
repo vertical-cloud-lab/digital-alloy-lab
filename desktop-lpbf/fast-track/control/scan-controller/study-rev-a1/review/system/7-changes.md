@@ -53,8 +53,8 @@ procedure covers better:
 | F1 | `head_ok()`: refuse all ones, all zeros and wrong fixed bits whatever the mask; then set the mask on the bench | `xy2-100/firmware/core/xy2_core.c`, `ftctl/hw/xy2.py` | S2 | must-fix |
 | F2 | After `configure()`: require the laser's status bits for modulation and analog control; check the head before `EMON`; after `EMON` with the gate low, require no power | `ftctl/hw/ipg.py`, `ylr_ac.py`, `ftctl/supervisor.py` `arm()` | S3 | must-fix |
 | F3 | The host beat: a small thread that toggles the adapter only while the supervisor's loop has checked in within about 2 s | `ftctl/hw/xy2.py` or a new `ftctl/hw/beat.py` | S1 | must-fix |
-| F4 | A step in `arm()` that asks for the board's RESET and waits for the PERMIT flag; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4 | must-fix |
-| F5 | DISARM before the vent and in `safe_stop()`; RESET_FAULT in `arm()`; a test of two builds in a row with the permit tied to the valve | `ftctl/supervisor.py`, `ftctl/hw/xy2.py`, tests | S5 | should-fix |
+| F4 | A step in `arm()` that asks for the board's RESET and waits for the PERMIT flag, in every `arm()`: first start, resume and take-up; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4, S13 | must-fix |
+| F5 | DISARM before the vent and in `safe_stop()`; RESET_FAULT in `arm()`; a test of two builds in a row with the permit tied to the valve | `ftctl/supervisor.py`, `ftctl/hw/xy2.py`, tests | S5, S13 | should-fix |
 | F6 | After each layer's wait, read the controller's fault and end-of-list report, and log the report with the layer | `ftctl/supervisor.py` `build()` | S11 | should-fix |
 | F7 | A way to run without the percent-O2 sensor (a timed purge and vent), unless the sensor is bought | `ftctl/supervisor.py` `startup()`, `finish()`, `_check()` | S8 | should-fix |
 | F8 | Per-bed gate-on limits under the installed board's measured dwell time | `ftctl/hw/xy2.py` `default_limits()` | B1 | should-fix |
@@ -62,6 +62,7 @@ procedure covers better:
 | F10 | Compare firmware version, limits hash and the Pico's serial number at `connect()`; refuse to arm with the SERVICE flag set; open the port by serial number | `ftctl/hw/xy2.py` | items 5 and 6 | later |
 | F12 | In `check_recipe()`, run the controller's list rules over every layer before the purge (the driver's `check()`), and report the layer, rule and record as a recipe fault | `ftctl/supervisor.py`, `ftctl/hw/xy2.py` | S12 | should-fix |
 | F13 | Scan programs that pass the controller's rules: no zero-length or 20 µm marks from the hatch generator, and no short runs added when the hatch is turned toward the lens axis. PR 556's README already lists the first as open | `process/scan_program.py`, `ftctl/backref.py` `inward_program()`; issue 550's thread | S12 | should-fix |
+| F14 | Where PR 510 and PR 556 are merged: a test of a hold, a resume and a take-up on the XY2-100 controller with the permit behind a latch, and a line in PR 510's hold text that a resume needs the board's RESET | PR 510's `tests/test_hold.py`, `control/README.md` section 14 | S13 | should-fix |
 | F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
 
 ## 4. Bring-up: PR 649
