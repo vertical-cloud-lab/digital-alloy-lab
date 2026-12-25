@@ -390,6 +390,34 @@ def test_the_reruns_default_prior_model_is_the_fitted_gp():
     assert abs(float(default.lengthscale_prior.scale) - float(covar.lengthscale_prior.scale)) < 1e-12
 
 
+def test_manu_has_a_local_optimum_where_the_stuck_map_runs_end():
+    """Finding 4: the MAP EIFN runs on the 20-input Manu that stop improving sit at a regret of
+    0.129 (8 of the 10 published ones), which is a local optimum of the function: the optimum's
+    first two inputs with the other two at the opposite end of their ranges."""
+    import json
+
+    from scipy.optimize import minimize
+
+    from benchmarks.partial_kgfn import mcmc_batch as mb
+
+    prob = mb.problem()
+    f_star = float(mb.optimum(prob)["f"])
+
+    def neg(x):
+        return -float(mb.true_final(prob, torch.tensor(np.atleast_2d(x))).reshape(-1)[0])
+
+    r = minimize(neg, np.array([-0.5, 0.1, -0.9, 0.9]), method="L-BFGS-B", bounds=[(-1, 1)] * 4)
+    assert abs((f_star + r.fun) - 0.129) < 1e-3 and r.x[2] < -0.99 and r.x[3] > 0.999
+    res = PK / "orc" / "results" / "step3_hd8" / "eifn" / "q1"
+    final = [json.loads((res / f"pending_map_seed{s}.json").read_text())["history"][-1]["regret_best_observed"]
+             for s in range(24)]
+    stuck = [v for v in final if v > 0.01]
+    assert len(stuck) == 10 and sum(0.129 <= v <= 0.1305 for v in stuck) == 8
+    saas = [json.loads((res / f"pending_seed{s}.json").read_text())["history"][-1]["regret_best_observed"]
+            for s in range(24)]
+    assert sum(v > 0.01 for v in saas) == 3
+
+
 def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
     """On the noiseless network both arms' final recommendations sit on the violating side of the
     keyholing limit on average, and EIFN's scatter around it is about twice pKGFN's: the square

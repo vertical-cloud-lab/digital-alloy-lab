@@ -85,7 +85,7 @@ numbers to this file's and says what happened to each.
 | 9, EIFN re-buys a powder at every evaluation | finding 7 | REUSE_ROW |
 | 10, what the benchmark measures | the next section | Survives. |
 | 11, "on Manu pKGFN ends 12x behind EIFN" | finding 8 | **True at the end of the budget only.** pKGFN is 8 to 37 times ahead up to half of it, level at two thirds, and ahead throughout on the 20-input Manu. It is a mixed result the text does not report, not a counterexample. |
-| 12, EIFN's acquisition search stops short | finding 9 | SEARCH_ROW |
+| 12, EIFN's acquisition search stops short | finding 9 | **Narrowed.** It holds at the three states of item C's arms. On the arm pKGFN is compared with, the same test finds a steady search at every state checked, and that arm ends no lower than item C's (a) runs, so "the EIFN baseline is held back by its search" is withdrawn. More restarts under the same iteration limit do not help. |
 | 13, EIFN's plug-in incumbent | finding 12 | The inconsistency survives. **"It does not look like the cause of that gap" is changed to "untested"**: the split behind it could not have detected an effect of the size of the gap. |
 | 14, "most of what pKGFN logs as a knowledge gradient is not information" | finding 3 | **Narrowed.** True of every group but the single tracks, which carry 62% of the spend and whose values are mostly information. What survives is sharper: off the single tracks the drift picks the step. The late state quoted in the comment was not the run's own state (next row). |
 | 15, pKGFN's refined score is not reproducible across machines | smaller points | **Withdrawn as stated.** The audit's rebuilds used 1 thread and the runs 2, and NUTS draws depend on the thread count. With 2 threads the runner reproduces every group's logged knowledge gradient at every state rebuilt, and the refined point at all but one. What is left is narrower: the numbers depend on the thread count and no text says so, and the warm start is worth up to 0.2 in log10 at single late states. |
@@ -488,8 +488,10 @@ The end-of-run factors hide three things.
   published runs MAP over SAAS is 1.7x to 2.6x from 4 evaluations to 20, with intervals that
   include 0 from 8 on, and 8.0x at 24. What grows is the gap between runs that keep improving and
   runs that have stopped on a local optimum of the function: 10 of 24 published MAP runs end
-  above 0.01, 8 of them at one value (0.129 to 0.130, on different seeds), against 3 of 24 SAAS
-  runs (8 seeds for MAP only, 1 for SAAS only; exact paired p = 0.04). The default
+  above 0.01, 8 of them at a regret of 0.129 to 0.130, where the function has a local optimum
+  (the optimum's first two inputs, the other two at the opposite end of their ranges;
+  `test_audit.py::test_manu_has_a_local_optimum_where_the_stuck_map_runs_end`), against 3 of 24
+  SAAS runs (8 seeds for MAP only, 1 for SAAS only; exact paired p = 0.04). The default
   priors leave that count at 10 of 24, 7 of them the same seeds, and the rerun is level with
   SAAS until 16 evaluations (from 1.2x behind to 2.0x ahead, every interval including 0). So on
   this arm the prior is not shown to matter, and MAP against SAAS is a difference in how often a
@@ -767,7 +769,7 @@ better.
 cause of the plateau, run Manu's pKGFN with the LPBF version's inner set (local candidates and
 the recommendation) on the 48 seeds.
 
-### 9. EIFN's acquisition search often stops short of the acquisition's maximum on the LPBF network (confirmed at PENDING_SEARCH_N rebuilt states; what it costs in regret is unverified)
+### 9. EIFN's acquisition search stops short of the acquisition's maximum at three states of item C's arms on the LPBF network; on the arm pKGFN is compared with it is steady at 5 of 5 states<!--UPD_SEARCH--> (confirmed at those states; no sign in the committed runs that it costs regret)
 
 **Where.** `mcmc_batch.py:187-192` (`_opt`) with the defaults of `orc/step3.py:373-375`: 4
 L-BFGS-B restarts picked from 128 raw samples, 100 iterations (`MCMC_DIMENSION.md:303-304`,
@@ -793,11 +795,47 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
    At the MAP state the published pick is the worst of six, 13.5 times lower in EI than the best,
    and the six picks are 0.67 to 0.92 apart in the unit box. The (d) search that ended at -32.9
    stopped where no sample beats the incumbent.
-PENDING_SEARCH
 
-**Why unverified.** These are single steps. Whether a run with a search that finds the maximum
-ends at a lower regret was not run: one seed of EIFN (a) takes about an hour, and a comparison
-that could resolve 0.1 in log10 regret needs the 48.
+2. *The arm pKGFN is compared with* ([`audit/search_miss.py`](audit/search_miss.py),
+   [`audit/search_miss_output.md`](audit/search_miss_output.md)). Issue 464's baseline adds
+   `sample_around_best` starts: half of the raw samples are drawn around the best observed points.
+   The same test on states of those runs gives a different picture. (The rebuilt incumbent
+   equals the file's to 1e-15 at 4 of the 5 states and to 9e-5 at the fifth; the run's seed
+   returns the file's pick to 4e-5 at two, and at the others a point 0.04 to 0.11 away in one
+   input, which at the one checked has the file's acquisition value: a flat direction.)<!--UPD_SEARCH-->
+
+   | state | log EI reached with the run's seed | with three other seeds | 16 restarts from 512 raw samples |
+   |---|---|---|---|
+   | seed 0, before step 8 | -6.76 | -6.76, -6.82, -6.96 | -6.91 |
+   | seed 1, before step 12 | -6.95 | -6.95, -6.96, -6.97 | -6.95 |
+   | seed 2, before step 16 | -7.09 | -7.09, -7.10, -7.09 | -7.25 |
+   | seed 3, before step 20 | -7.69 | -7.69, -7.69, -7.69 | -7.70 |
+   | seed 4, before step 6 | -5.49 | -5.49, -5.49, -5.49 | -5.49 |
+
+   The published search is within 0.1 of the best of the five searches at 5 of 5 states and
+   never the worst. Agreement among searches that share their starting neighborhood shows a steady search,
+   not that the maximum is reached, so the later states are also searched the way item C's runs
+   search (Sobol raw samples only, four seeds) and once with 400 iterations instead of 100: at
+   the one state done so far the Sobol-only searches reach -5.52 to -5.49 and 400 iterations
+   change nothing.<!--UPD_SEARCH-->
+
+   The 16-restart search is no better, and at two states it is worse (by 0.15 and 0.16 in log EI).
+   `optimize_acqf` runs all restarts as one L-BFGS-B problem under the same 100-iteration limit
+   (`mcmc_batch.py:187-192`), so more restarts make the search wider and not deeper.
+
+3. *The two EIFN arms against each other, in the committed runs*
+   ([`audit/recheck_464_output.md`](audit/recheck_464_output.md), section 4). The arm with the
+   steadier search does not end lower: `sample_around_best` minus item C's (a) runs, by C's rule,
+   is +0.17 [+0.03, +0.31] at 8 evaluations and +0.16 [+0.02, +0.31] at 12 (behind), +0.07
+   [-0.12, +0.27] at 24, and +0.04 [-0.11, +0.18] averaged over evaluations 13 to 24 (+0.05
+   [-0.10, +0.18] on the oracle score).
+
+**What is and is not shown.** Single steps of item C's arms end well short of what another seed
+finds. That the shortfall costs regret is not shown, and the one comparison the committed runs
+allow (item 3) points the other way: the arm whose search is steady ends level with item C's
+(a) arm, whose search was unsteady at the one state of it tested. A run with a search that provably finds the maximum was not made: one seed
+of EIFN (a) takes about an hour, and a comparison that could resolve 0.1 in log10 regret needs
+the 48.
 
 **Tried to disprove it.** The spread is not a rebuild error (the run's seed reproduces the
 file's pick to 3e-3 or better). It is not MC noise in the 64-sample estimate: a 2048-sample
@@ -808,14 +846,17 @@ found the same thing on the 4-input Manu and says so (`orc/RESULTS.md:282`: "4x 
 raw samples recovers part of the gap"; `:590`: greedy's first step "from 4 restarts" missed the
 best point); the settings were then carried unchanged to 13 inputs.
 
-**Claims touched, and by how much.** Every EIFN number on the LPBF network carries this as extra
-noise, and the direction of the bias is against EIFN: item C's three arms and the EIFN baseline
-of issue 464. So "pKGFN leads EIFN" compares a pKGFN with a known weak candidate search against
-an EIFN whose search is also short; by how much each is held back is not known for either.
+**Claims touched, and by how much.** Item C's three arms ((a), (d) and MAP) carry this as extra
+noise at single steps; they share the search settings, so it is not a bias between them unless
+one arm's surfaces are harder to search, which three states cannot say. The first comment's
+wider statement, that issue 464's EIFN baseline is held back by a short search, does not
+survive: on that arm the search is steady at the states checked, and the arm ends no lower than
+item C's.
 
-**Smallest fix or check.** Rerun the `sample_around_best` EIFN arm on the 48 seeds with 16 or
-more restarts and 1024 raw samples (the acquisition is a quarter of a step's time; NUTS is the
-rest), and compare with the committed arm, paired.
+**Smallest fix or check.** Log the L-BFGS-B stopping status instead of silencing it, and scale the
+raw samples and the iteration limit with the dimension (more restarts alone do not help). To
+close the question, rerun one EIFN arm on the 48 seeds with a longer search and compare with the
+committed arm, paired.
 
 ### 10. Issue 343, item C: the 1.6x and 4.9x are on an oracle score; by the model's recommendation the (a) over (d) factor is the end of a noisy curve (confirmed; one sentence of the first draft withdrawn)
 
@@ -1102,11 +1143,12 @@ per root node, a 64-point inner set, no local candidates). There pKGFN is far ah
 the first half of the budget and then stays on a plateau one input short of the optimum, ending
 12 times behind at equal cost; whether the search is why was not run: finding 8.
 
-**EIFN's own search is short too, in a different way.** It optimizes its acquisition with
-BoTorch's multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, but from 4 restarts and
-128 raw samples in 13 dimensions, and it often stops short of the acquisition's maximum:
-finding 9. Both arms of issue 464's comparison are held back by their search, by amounts nobody has
-measured.
+**EIFN's own search was checked and is not a second gap of the same kind.** It optimizes its
+acquisition with BoTorch's multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, from 4
+restarts and 128 raw samples in 13 dimensions. At single steps of item C's arms it stops short of
+what another seed finds; on the `sample_around_best` arm that issue 464 compares pKGFN with it is
+steady at every state checked, and that arm ends no lower than item C's (finding 9). So the
+known search gap in issue 464's comparison is on pKGFN's side.
 
 **No random-search arm, issue 343.** On the score that needs no model, random search is far
 behind every model-based arm, so none of issue 343's EIFN comparisons is a comparison among

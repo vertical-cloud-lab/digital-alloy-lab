@@ -10,7 +10,21 @@ published run, rebuilt from its file; the acquisition function is the one the ru
 | 1 | 12 | +6.7e-16 | 8.7e-06 | -6.95 | -6.95, -6.96, -6.97 | -6.95 | -6.98 | -6.99, -6.98, -6.98 | -6.98 | 0.7180 | 0.7178, 0.7181, 0.7154 | 0.7173 |
 | 2 | 16 | -6.7e-16 | 3.7e-02 | -7.09 | -7.09, -7.10, -7.09 | -7.25 | -7.08 | -7.08, -7.08, -7.09 | -7.19 | 0.7043 | 0.7043, 0.7025, 0.7021 | 0.7070 |
 | 3 | 20 | -8.8e-05 | 5.6e-02 | -7.69 | -7.69, -7.69, -7.69 | -7.70 | -7.79 | -7.80, -7.80, -7.80 | -7.80 | 0.6865 | 0.6862, 0.6855, 0.6863 | 0.6853 |
+| 4 | 6 | -6.7e-16 | 3.9e-05 | -5.49 | -5.49, -5.49, -5.49 | -5.49 | -5.53 | -5.53, -5.52, -5.52 | -5.53 | 0.6529 | 0.6530, 0.6564, 0.6563 | 0.6528 |
 
-Over 4 states, the published search (the run's seed) ends below the best of the 5 searches by 0.00 in log EI on average (median 0.00, largest 0.00); on the reference, by 0.00 (median 0.00, largest 0.00). It is within 0.1 of the best at 4 of 4 states.
-The 16-restart search reaches -0.08 more than the published one on average (median -0.08; higher at 0 of 4 states, lower at 2); on the reference -0.07 (median -0.06).
-The published search is the worst of the five at 0 of 4 states.
+Over 5 states, the published search (the run's seed) ends below the best of the 5 searches by 0.00 in log EI on average (median 0.00, largest 0.00); on the reference, by 0.00 (median 0.00, largest 0.01). It is within 0.1 of the best at 5 of 5 states.
+The 16-restart search reaches -0.06 more than the published one on average (median -0.00; higher at 0 of 5 states, lower at 2); on the reference -0.05 (median -0.01).
+The published search is the worst of the five at 0 of 5 states.
+
+## The same acquisition searched from default raw samples, and with more iterations
+
+The five searches above take half of their raw samples around the best observed points, so their agreement
+shows that the search is steady, not that it reaches the maximum. For the states below the same acquisition
+is also searched the way C's runs search it (Sobol raw samples only, 4 seeds), and once with the
+published settings and 400 L-BFGS-B iterations instead of 100.
+
+| seed | step | `acq` reached: the published search | default raw samples, by seed | 400 iterations | `ref`: the published search | default raw samples | 400 iterations | true objective: published | default raw samples | 400 iterations |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4 | 6 | -5.49 | -5.52, -5.49, -5.49, -5.51 | -5.49 | -5.53 | -5.55, -5.52, -5.53, -5.54 | -5.53 | 0.6529 | 0.6701, 0.6568, 0.6528, 0.6560 | 0.6529 |
+
+At 0 of 1 states a search from default raw samples reaches more than 0.1 above the published pick. The default-start searches differ among themselves by 0.03 in log EI on average (largest 0.03). 400 iterations reach +0.00 more than 100 on average (largest gain +0.00).
