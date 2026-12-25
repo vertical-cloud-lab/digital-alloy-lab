@@ -191,6 +191,14 @@ Choosing each search's group by the out-of-sample values instead, the group diff
 
 **Decision rule** (fixed before the middle and late states came in, for the 9 planned states of seeds 0, 3 and 6): the full search changed the chosen group both in sample and out of sample in **2** of 9 states (material if at least 3), and brought atomization within 2 times of the chosen group out of sample in **0** (material if at least 2).
 
+## The cheaper settings against more thorough ones
+
+Each row is a group at a state where both ran: the best knowledge gradient per dollar (×1e-6) of the full search with the settings used above, and with the more thorough settings named in the first column; in sample and re-scored under the same 8 fresh fantasy sets (mean). The chosen group under each.
+
+| check | seed | step | group | used: in sample / fresh | thorough: in sample / fresh | thorough ÷ used, fresh | search time, used / thorough |
+|---|---|---|---|---|---|---|---|
+| powder_late | 3 | 308 | powder | 0.0477 / -0.0229 | 0.0484 / -0.0222 | n/a | 51 / 51 min |
+
 ## How far atomization was from being chosen in the stored runs
 
 pKGFN (a), 48 seeds, the 16-candidate search: at the 7961 steps (of 16883; atomization was chosen at 65) where atomization's best knowledge gradient per dollar was positive and another group was chosen, the chosen group's value divided by atomization's. Steps a resumed run repeated from its log scored only the logged group and drop out.

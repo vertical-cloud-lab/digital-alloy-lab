@@ -2783,6 +2783,44 @@
    }
   }
  },
+ "checks": [
+  {
+   "check": "powder_late",
+   "seed": 3,
+   "t": 308,
+   "group": "powder",
+   "used": [
+    4.7663601963436143e-08,
+    -2.289364945058196e-08
+   ],
+   "thorough": [
+    4.8378049989731645e-08,
+    -2.220507575751799e-08
+   ],
+   "fresh_ratio": null,
+   "seconds": [
+    3069.882247357001,
+    3036.083708301001
+   ],
+   "opts": {
+    "maxiter": 20,
+    "n_raw": 2,
+    "n_raw_calphad": 32,
+    "calphad_starts": 2,
+    "refine_top": 8,
+    "s16_grad_top": 4,
+    "groups": [
+     "powder"
+    ],
+    "parts": [
+     "s16",
+     "s16_grad",
+     "all",
+     "full"
+    ]
+   }
+  }
+ ],
  "stored_powder_gap": {
   "all": {
    "n": 7961,
