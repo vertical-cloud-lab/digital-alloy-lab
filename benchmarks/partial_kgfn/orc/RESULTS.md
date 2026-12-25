@@ -9,7 +9,8 @@
 > 2 times of the chosen group out of sample. So **the 99% of screened compositions that stop at
 > CALPHAD holds in substance** (97 to 99% by a rough extrapolation), and **pKGFN's lead over EIFN
 > stands as measured but can't be settled for a stronger search** without whole runs on many
-> seeds. By the rule fixed before the later states came in, the choices didn't change materially,
+> seeds. By the rule fixed before the later states came in, the choices didn't change materially
+> (the group criterion only narrowly: an extra late state also changed the group both ways),
 > so no 48-seed rerun is proposed ([PR 468's check](#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search)).
 > The check also found why late pKGFN steps took so much memory: GPyTorch's fast predictive
 > variance copied each node's cached factor to the whole batch of inputs.
@@ -1351,7 +1352,8 @@ finished its list). The node functions are the synthetic ones above, as in every
   nothing, like the stored runs over the same steps.
 - **By the rule fixed before the middle and late states came in, the choices are not materially
   changed** (2 of 9 states with the group changed both ways, 3 needed; 0 with atomization within
-  2 times, 2 needed). So no 48-seed rerun is proposed.
+  2 times, 2 needed). So no 48-seed rerun is proposed. The group criterion is close, though: one of
+  two extra late states, outside the rule, also changed the group both ways.
 
 **Random search, 48 seeds** ([`random_lpbf.py`](random_lpbf.py)). Two arms start from C's
 16-point design and initial NUTS fit for each seed, with the stored runs' costs and budget; their
@@ -1409,8 +1411,8 @@ search's best candidate per group was therefore re-scored under 8 fresh sets (ne
 window draws and inner points: 64 fantasies in all), and the choices are read both ways. The
 settings are cheaper than a thorough search: 10 L-BFGS-B iterations, 1 Sobol start per parent (32
 for CALPHAD), and the gradient step from the best 4 starts at 0:21, 3:17, 6:24 and 0:170, and from
-the best 2 at the other five, which also score one candidate at a time with the memory-light
-posterior (below).
+the best 2 at the other five (and the two extra states below), which also score one candidate at a
+time with the memory-light posterior (below).
 
 **What the full search changed** (per state; every group's values in
 [`results_search/tables.md`](results_search/tables.md)). The chosen group's best knowledge gradient
@@ -1429,6 +1431,7 @@ included.
 | 6:24 | 1 | 30 | single tracks → CALPHAD | single tracks (same) | 294 / 146 | ≤ 0 / 71 |
 | 6:193 | 12 | 94 | single tracks (same) | single tracks (same) | 189 / 205 | ≤ 0 / ≤ 0 |
 | 6:315 | 22 | 125 | single tracks (same) | single tracks (same) | 11 / 11 | 9 / 11 |
+| 7:292 (extra) | 22 | 111 | single tracks (same) | single tracks → pads | 4 / 5 | ≤ 0 / ≤ 0 |
 | 8:279 (extra) | 22 | 102 | tensile → CALPHAD | tensile → single tracks | 13 / 11 | 9 / 12 |
 
 - **The chosen group** changed in sample at 3 of the 9 states (single tracks to CALPHAD at 3:17
@@ -1465,14 +1468,16 @@ count. Result: the group changed both ways at
 **2** of the 9 states, and atomization came within 2 times at **0**. **Not met**, so the
 choices are not materially changed, and no 48-seed rerun is proposed.
 
-**An extra late state** (seed 8's, run after the 9 when time allowed; outside the rule, and marked
-"(extra)" in the table). At 8:279 the full search changed the group both ways: in sample from
-tensile to CALPHAD (0.135 to 0.160 ×1e-6 per dollar), though CALPHAD's candidate re-scored at −0.02
-± 0.14; and out of sample from tensile (0.056 ± 0.018) to single tracks (0.126 ± 0.058), a
-candidate that scored only 0.018 in sample, so a step would not have taken it. Atomization stayed 9
-to 13 times below the chosen group both ways. Had the rule counted this state, the group criterion
-would have stood at 3 of 10, the count it required of 9, so that criterion is close; the
-atomization criterion would still have stood at 0.
+**Two extra late states** (seeds 7 and 8, run after the 9 when time allowed; outside the rule, and
+marked "(extra)" in the table). At 8:279 the full search changed the group both ways: in sample
+from tensile to CALPHAD (0.135 to 0.160 ×1e-6 per dollar), though CALPHAD's candidate re-scored at
+−0.02 ± 0.14; and out of sample from tensile (0.056 ± 0.018) to single tracks (0.126 ± 0.058), a
+candidate that scored only 0.018 in sample, so a step would not have taken it. At 7:292 it changed
+the group out of sample only (single tracks to pads). Atomization stayed 9 to 13 times below the
+chosen group at 8:279 both ways. At 7:292 it came within 4 to 5 times in sample, the closest at any
+state here, but its value out of sample was below zero. Had the rule counted these two states, the
+group criterion would have stood at 3 of 11, the count it required of 9, so that criterion is
+close; the atomization criterion would still have stood at 0.
 
 **The cheaper settings.** Two checks of the settings above were started after the 9 states, and one
 finished. **Atomization alone at 3:308 with more effort** (2 Sobol starts per parent, 391 starts in

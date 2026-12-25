@@ -832,8 +832,9 @@ cheaper of the two).
   It never brought atomization within 2 times of the chosen group out of sample. So the 99% holds in
   substance, but whether the lead over EIFN depends on the search is untested; that would need
   whole runs with the full search on many seeds. By a rule fixed before the later states came in,
-  the choices didn't change enough to propose them. The same check ran the random-search arm that
-  was missing (recommendation 9).
+  the choices didn't change enough to propose them, though narrowly for the chosen group: one of two
+  extra late states, outside the rule, also changed it both ways. The same check ran the
+  random-search arm that was missing (recommendation 9).
 - **Two benchmarks, most results on one.** Manu has 4 nodes with one or two inputs each (20
   inputs in the SAASBO variant), noiseless node functions, and `M = 8` NUTS draws per node, kept
   small (128 to 256 warmup steps; D adds 32 and 64). The third session added the lab's LPBF
@@ -998,8 +999,9 @@ Still open:
 - **Would a full candidate search change pKGFN's lead over EIFN?** Its choices change (above),
   but nothing here measures the effect on regret: that needs whole runs with the full search
   ([`orc/pkgfn_search.py`](orc/pkgfn_search.py) `run`) on many seeds. PR 468 didn't propose them,
-  since by the rule it fixed beforehand the choices didn't change materially, and a step of the
-  full search costs about 9 times the 16 candidates' acquisition time early in a run.
+  since by the rule it fixed beforehand the choices didn't change materially (the group criterion
+  narrowly), and a step of the full search costs about 9 times the 16 candidates' acquisition time
+  early in a run.
 - **Staged screening with a less myopic rule, and real CALPHAD data.** Whether a multi-step or
   budget-aware knowledge gradient atomizes screened compositions and does better, and whether
   real CALPHAD results are worth as little per dollar as the demo file's synthetic ones.

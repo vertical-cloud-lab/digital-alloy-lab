@@ -11,7 +11,7 @@ Geometric-mean regret at each budget (full evaluations after the design), with t
 | arm | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
 |---|---|---|---|---|---|---|---|
 | Random, whole passes | 0.023 (48) | 0.019 (48) | 0.021 (48) | 0.02 (48) | 0.022 (48) | 0.019 (48) | 0.018 (48) |
-| Random, single steps | 0.022 (7) | 0.026 (7) | 0.017 (7) | 0.016 (7) | 0.024 (7) | 0.028 (7) | 0.037 (7) |
+| Random, single steps | 0.026 (8) | 0.031 (8) | 0.022 (8) | 0.022 (8) | 0.026 (8) | 0.031 (8) | 0.038 (8) |
 | pKGFN (a) | 0.0077 (48) | 0.0082 (48) | 0.0075 (48) | 0.0055 (48) | 0.0047 (48) | 0.0036 (48) | 0.0035 (48) |
 | pKGFN (d) | 0.014 (48) | 0.0091 (48) | 0.0069 (48) | 0.0058 (48) | 0.0054 (48) | 0.0055 (48) | 0.0046 (47) |
 | EIFN, sample_around_best | 0.013 (48) | 0.012 (48) | 0.0099 (48) | 0.0086 (48) | 0.0089 (48) | 0.0066 (48) | 0.0054 (48) |
@@ -22,7 +22,7 @@ Geometric-mean regret at each budget (full evaluations after the design), with t
 | arm | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
 |---|---|---|---|---|---|---|---|
 | Random, whole passes | 0.023 (48) | 0.023 (48) | 0.022 (48) | 0.022 (48) | 0.025 (48) | 0.023 (48) | 0.021 (48) |
-| Random, single steps | 0.024 (7) | 0.026 (7) | 0.025 (7) | 0.02 (7) | 0.021 (7) | 0.021 (7) | 0.021 (7) |
+| Random, single steps | 0.028 (8) | 0.029 (8) | 0.028 (8) | 0.024 (8) | 0.024 (8) | 0.021 (8) | 0.021 (8) |
 | pKGFN (a) | 0.015 (48) | 0.015 (48) | 0.0077 (48) | 0.0047 (48) | 0.0039 (48) | 0.0037 (48) | 0.0035 (48) |
 | pKGFN (d) | 0.018 (48) | 0.016 (48) | 0.011 (48) | 0.0062 (48) | 0.0043 (48) | 0.0045 (48) | 0.0037 (47) |
 | EIFN, sample_around_best | 0.011 (48) | 0.011 (48) | 0.0088 (48) | 0.0084 (48) | 0.0075 (48) | 0.0054 (48) | 0.0055 (48) |
@@ -38,7 +38,7 @@ Geometric-mean regret at each budget (full evaluations after the design), with t
 | pKGFN (d) | -0.22 [-0.38, -0.04], p 0.02, 30/48 | -0.33 [-0.51, -0.17], p < 0.001, 29/48 | -0.50 [-0.72, -0.29], p < 0.001, 37/48 | -0.55 [-0.74, -0.36], p < 0.001, 38/48 | -0.62 [-0.82, -0.41], p < 0.001, 37/48 | -0.54 [-0.74, -0.34], p < 0.001, 35/48 | -0.60 [-0.81, -0.39], p < 0.001, 38/47 |
 | EIFN, sample_around_best | -0.24 [-0.37, -0.10], p 0.002, 34/48 | -0.20 [-0.37, -0.02], p 0.03, 36/48 | -0.34 [-0.51, -0.17], p < 0.001, 33/48 | -0.37 [-0.56, -0.18], p < 0.001, 35/48 | -0.40 [-0.55, -0.25], p < 0.001, 38/48 | -0.47 [-0.62, -0.32], p < 0.001, 39/48 | -0.52 [-0.70, -0.34], p < 0.001, 37/48 |
 | EIFN, C's runs | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
-| Random, single steps | +0.28 [+0.13, +0.46], p 0.02, 0/7 | +0.21 [-0.09, +0.51], p 0.27, 2/7 | +0.08 [-0.39, +0.55], p 0.75, 3/7 | -0.04 [-0.49, +0.38], p 0.94, 3/7 | +0.22 [-0.23, +0.68], p 0.31, 2/7 | +0.24 [-0.18, +0.62], p 0.34, 2/7 | +0.58 [+0.16, +0.99], p 0.08, 1/7 |
+| Random, single steps | +0.25 [+0.10, +0.42], p 0.008, 0/8 | +0.18 [-0.10, +0.46], p 0.27, 3/8 | +0.11 [-0.30, +0.53], p 0.63, 3/8 | -0.00 [-0.41, +0.37], p 0.99, 3/8 | +0.16 [-0.25, +0.61], p 0.47, 3/8 | +0.21 [-0.16, +0.57], p 0.31, 2/8 | +0.47 [+0.04, +0.90], p 0.10, 2/8 |
 
 *C's rule*
 
@@ -48,7 +48,7 @@ Geometric-mean regret at each budget (full evaluations after the design), with t
 | pKGFN (d) | -0.10 [-0.19, -0.02], p 0.02, 28/48 | -0.15 [-0.23, -0.08], p < 0.001, 32/48 | -0.31 [-0.44, -0.19], p < 0.001, 32/48 | -0.56 [-0.69, -0.43], p < 0.001, 41/48 | -0.76 [-0.93, -0.60], p < 0.001, 41/48 | -0.70 [-0.85, -0.56], p < 0.001, 42/48 | -0.77 [-0.90, -0.63], p < 0.001, 42/47 |
 | EIFN, sample_around_best | -0.33 [-0.43, -0.22], p < 0.001, 38/48 | -0.32 [-0.43, -0.22], p < 0.001, 38/48 | -0.40 [-0.53, -0.28], p < 0.001, 39/48 | -0.43 [-0.56, -0.29], p < 0.001, 40/48 | -0.52 [-0.64, -0.40], p < 0.001, 44/48 | -0.62 [-0.77, -0.49], p < 0.001, 46/48 | -0.59 [-0.70, -0.46], p < 0.001, 43/48 |
 | EIFN, C's runs | -0.38 [-0.50, -0.27], p < 0.001, 36/48 | -0.42 [-0.57, -0.28], p < 0.001, 36/48 | -0.57 [-0.71, -0.43], p < 0.001, 42/48 | -0.59 [-0.70, -0.46], p < 0.001, 45/48 | -0.60 [-0.71, -0.50], p < 0.001, 46/48 | -0.53 [-0.68, -0.39], p < 0.001, 42/48 | -0.66 [-0.83, -0.51], p < 0.001, 43/48 |
-| Random, single steps | +0.13 [-0.07, +0.35], p 0.34, 3/7 | +0.04 [-0.08, +0.15], p 0.59, 2/7 | +0.11 [-0.02, +0.21], p 0.12, 1/7 | +0.01 [-0.16, +0.18], p 0.88, 2/7 | -0.05 [-0.29, +0.19], p 0.81, 3/7 | +0.10 [-0.17, +0.38], p 0.50, 2/7 | +0.05 [-0.16, +0.28], p 0.75, 2/7 |
+| Random, single steps | +0.11 [-0.05, +0.30], p 0.34, 3/8 | +0.03 [-0.08, +0.13], p 0.67, 3/8 | +0.10 [-0.02, +0.21], p 0.13, 1/8 | -0.00 [-0.15, +0.16], p 1.00, 3/8 | -0.00 [-0.22, +0.24], p 1.00, 3/8 | +0.08 [-0.15, +0.35], p 0.63, 3/8 | +0.04 [-0.13, +0.26], p 0.81, 3/8 |
 
 **Paired against random search (single steps):** mean log10 regret difference (arm minus random) [95% interval], sign-flip p, and seeds where the arm was lower / seeds compared. Negative favors the arm.
 
@@ -56,19 +56,19 @@ Geometric-mean regret at each budget (full evaluations after the design), with t
 
 | arm − random | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
 |---|---|---|---|---|---|---|---|
-| pKGFN (a) | -0.38 [-0.77, -0.06], p 0.08, 6/7 | -0.55 [-0.87, -0.31], p 0.02, 7/7 | -0.27 [-0.73, +0.24], p 0.34, 5/7 | -0.41 [-0.95, +0.09], p 0.20, 5/7 | -0.67 [-1.18, -0.18], p 0.08, 6/7 | -0.81 [-1.17, -0.47], p 0.03, 6/7 | -0.98 [-1.27, -0.64], p 0.02, 7/7 |
-| pKGFN (d) | -0.37 [-0.68, -0.09], p 0.06, 5/7 | -0.36 [-0.68, -0.08], p 0.05, 6/7 | -0.23 [-0.82, +0.44], p 0.52, 5/7 | -0.32 [-0.78, +0.11], p 0.27, 5/7 | -0.52 [-0.71, -0.32], p 0.02, 7/7 | -0.57 [-1.00, -0.19], p 0.03, 6/7 | -0.78 [-1.04, -0.47], p 0.03, 6/6 |
-| EIFN, sample_around_best | -0.19 [-0.46, +0.14], p 0.33, 5/7 | -0.36 [-0.72, +0.01], p 0.12, 5/7 | -0.33 [-0.70, +0.11], p 0.20, 6/7 | -0.25 [-0.89, +0.44], p 0.50, 5/7 | -0.31 [-0.64, +0.04], p 0.16, 5/7 | -0.50 [-0.79, -0.19], p 0.05, 6/7 | -0.73 [-1.02, -0.44], p 0.02, 7/7 |
+| pKGFN (a) | -0.47 [-0.82, -0.14], p 0.04, 7/8 | -0.60 [-0.87, -0.35], p 0.008, 8/8 | -0.38 [-0.84, +0.10], p 0.18, 6/8 | -0.58 [-1.13, -0.04], p 0.10, 6/8 | -0.72 [-1.19, -0.27], p 0.04, 7/8 | -0.93 [-1.33, -0.55], p 0.02, 7/8 | -1.06 [-1.36, -0.71], p 0.008, 8/8 |
+| pKGFN (d) | -0.47 [-0.78, -0.18], p 0.03, 6/8 | -0.42 [-0.71, -0.15], p 0.02, 7/8 | -0.37 [-0.92, +0.26], p 0.29, 6/8 | -0.52 [-1.07, -0.02], p 0.13, 6/8 | -0.60 [-0.81, -0.39], p 0.008, 8/8 | -0.61 [-0.99, -0.25], p 0.02, 7/8 | -0.77 [-1.00, -0.51], p 0.02, 7/7 |
+| EIFN, sample_around_best | -0.25 [-0.52, +0.06], p 0.17, 6/8 | -0.43 [-0.75, -0.06], p 0.06, 6/8 | -0.42 [-0.77, -0.01], p 0.10, 7/8 | -0.34 [-0.91, +0.29], p 0.33, 6/8 | -0.32 [-0.64, +0.00], p 0.11, 6/8 | -0.50 [-0.77, -0.21], p 0.02, 7/8 | -0.69 [-0.96, -0.42], p 0.008, 8/8 |
 | EIFN, C's runs | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 *C's rule*
 
 | arm − random | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
 |---|---|---|---|---|---|---|---|
-| pKGFN (a) | -0.25 [-0.42, -0.11], p 0.06, 5/7 | -0.27 [-0.51, -0.05], p 0.09, 5/7 | -0.50 [-0.79, -0.20], p 0.03, 6/7 | -0.57 [-0.82, -0.32], p 0.02, 7/7 | -0.68 [-0.85, -0.50], p 0.02, 7/7 | -0.76 [-0.99, -0.53], p 0.02, 7/7 | -0.84 [-1.04, -0.64], p 0.02, 7/7 |
-| pKGFN (d) | -0.15 [-0.24, -0.06], p 0.03, 6/7 | -0.12 [-0.26, +0.05], p 0.27, 6/7 | -0.18 [-0.49, +0.07], p 0.50, 2/7 | -0.42 [-0.77, -0.04], p 0.09, 5/7 | -0.50 [-0.77, -0.21], p 0.06, 5/7 | -0.55 [-0.80, -0.27], p 0.03, 6/7 | -0.61 [-0.80, -0.42], p 0.03, 6/6 |
-| EIFN, sample_around_best | -0.51 [-0.75, -0.31], p 0.02, 7/7 | -0.35 [-0.66, -0.05], p 0.11, 5/7 | -0.54 [-0.76, -0.24], p 0.03, 6/7 | -0.46 [-0.96, +0.08], p 0.17, 6/7 | -0.53 [-0.81, -0.28], p 0.02, 7/7 | -0.62 [-0.94, -0.30], p 0.02, 7/7 | -0.53 [-0.88, -0.17], p 0.02, 7/7 |
-| EIFN, C's runs | -0.46 [-0.68, -0.24], p 0.03, 6/7 | -0.54 [-0.80, -0.23], p 0.03, 6/7 | -0.37 [-0.68, -0.04], p 0.08, 5/7 | -0.34 [-0.62, -0.02], p 0.12, 6/7 | -0.34 [-0.61, -0.04], p 0.09, 6/7 | -0.35 [-0.59, -0.14], p 0.05, 6/7 | -0.67 [-1.18, -0.22], p 0.03, 6/7 |
+| pKGFN (a) | -0.29 [-0.45, -0.14], p 0.03, 6/8 | -0.28 [-0.50, -0.08], p 0.05, 6/8 | -0.58 [-0.87, -0.28], p 0.02, 7/8 | -0.67 [-0.96, -0.38], p 0.008, 8/8 | -0.75 [-0.98, -0.55], p 0.008, 8/8 | -0.78 [-1.00, -0.58], p 0.008, 8/8 | -0.84 [-1.02, -0.67], p 0.008, 8/8 |
+| pKGFN (d) | -0.21 [-0.37, -0.08], p 0.02, 7/8 | -0.15 [-0.29, +0.01], p 0.13, 7/8 | -0.24 [-0.52, +0.01], p 0.25, 3/8 | -0.50 [-0.83, -0.13], p 0.05, 6/8 | -0.62 [-0.96, -0.28], p 0.03, 6/8 | -0.61 [-0.86, -0.32], p 0.02, 7/8 | -0.67 [-0.88, -0.46], p 0.02, 7/7 |
+| EIFN, sample_around_best | -0.53 [-0.72, -0.34], p 0.008, 8/8 | -0.38 [-0.67, -0.07], p 0.05, 6/8 | -0.54 [-0.73, -0.28], p 0.02, 7/8 | -0.49 [-0.93, +0.00], p 0.10, 7/8 | -0.55 [-0.79, -0.32], p 0.008, 8/8 | -0.55 [-0.86, -0.26], p 0.008, 8/8 | -0.49 [-0.82, -0.16], p 0.008, 8/8 |
+| EIFN, C's runs | -0.53 [-0.76, -0.30], p 0.02, 7/8 | -0.58 [-0.81, -0.31], p 0.02, 7/8 | -0.47 [-0.79, -0.16], p 0.04, 6/8 | -0.44 [-0.78, -0.11], p 0.06, 7/8 | -0.45 [-0.77, -0.11], p 0.05, 7/8 | -0.41 [-0.63, -0.19], p 0.02, 7/8 | -0.68 [-1.10, -0.30], p 0.02, 7/8 |
 
 ## The same states under four searches
 
@@ -85,6 +85,7 @@ Each row is a saved state of a stored pKGFN (a) run (the state after step t, reb
 | 6 | 24 | 1.0 | 30 | energy 1.6 | energy 1.97 (same) | energy 1.6 (same) | calphad 2.47 | best 4 | yes | 16 min |
 | 6 | 193 | 11.9 | 94 | energy 0.57 | energy 1.38 (same) | energy 0.57 (same) | energy 1.38 (same) | best 2 | yes | 27 min |
 | 6 | 315 | 21.9 | 125 | energy 0.457 | energy 0.594 (same) | energy 0.457 (same) | energy 0.594 (same) | best 2 | yes | 60 min |
+| 7 (extra) | 292 | 21.9 | 111 | energy 0.159 | energy 0.163 (same) | energy 0.238 (same) | energy 0.292 (same) | best 2 | yes | 59 min |
 | 8 (extra) | 279 | 21.8 | 102 | mech 0.135 | calphad 0.16 | mech 0.135 (same) | calphad 0.16 | best 2 | yes | 51 min |
 
 **Per group, over the planned states** (seeds 0, 3 and 6; the extra states of other seeds are in the rows above but not in these medians): the best knowledge gradient per dollar under each search divided by the 16-candidate search's (median and range over the states where the group had candidates and a positive 16-candidate value), and for atomization (powder), how far it was from being chosen: the chosen group's value divided by powder's, under the 16-candidate and the full search (median, range).
@@ -101,7 +102,7 @@ Each row is a saved state of a stored pKGFN (a) run (the state after step t, reb
 
 Chosen ÷ powder: 16-candidate search median 97.9 (range 6.59–294, 7 states with a positive powder value); full search median 29.7 (range 7.36–205, 9 states).
 
-Over the 9 planned states, the chosen **group** changed in 2 (16+grad), 0 (all parents) and 3 (full); the chosen **parent or inputs** changed in 8, 3 and 8. In the 1 extra state: group 1, 0 and 1; parent or inputs 1, 0 and 1.
+Over the 9 planned states, the chosen **group** changed in 2 (16+grad), 0 (all parents) and 3 (full); the chosen **parent or inputs** changed in 8, 3 and 8. In the 2 extra states: group 1, 0 and 1; parent or inputs 2, 1 and 2.
 
 **Out of sample.** Each search maximizes the knowledge gradient under one set of 8 fantasies, so its best value is biased up, more so the more candidates it searched. Re-scored under 8 fresh sets (fresh fantasy normals, window draws and inner points; 64 fantasies in all), each search's best candidate per group, per dollar ×1e-6, mean ± standard error:
 
@@ -159,6 +160,12 @@ Over the 9 planned states, the chosen **group** changed in 2 (16+grad), 0 (all p
 | 6 | 315 | scan | 0.128 / 0.0609 ± 0.028 | 0.209 ± 0.071 | 0.0729 ± 0.03 | 0.209 ± 0.071 |
 | 6 | 315 | thermal | 0.044 / -0.0134 ± 0.012 | -0.01 ± 0.013 | -0.0436 ± 0.017 | -0.01 ± 0.013 |
 | 6 | 315 | mech | -0.0293 / -0.0284 ± 0.052 | -0.0284 ± 0.052 | -0.0284 ± 0.052 | -0.0284 ± 0.052 |
+| 7 (extra) | 292 | calphad | 0.0106 / -0.0194 ± 0.011 | 0.0373 ± 0.022 | -0.0194 ± 0.011 | 0.0373 ± 0.022 |
+| 7 (extra) | 292 | powder | 0.0396 / -0.0335 ± 0.017 | -0.0396 ± 0.018 | -0.0335 ± 0.017 | -0.0396 ± 0.018 |
+| 7 (extra) | 292 | energy | 0.159 / 0.0257 ± 0.042 | 0.0414 ± 0.052 | 0.0406 ± 0.021 | 0.0273 ± 0.027 |
+| 7 (extra) | 292 | scan | 0.0299 / -0.0076 ± 0.0081 | 0.00713 ± 0.0061 | 0.0533 ± 0.0064 | 0.0476 ± 0.0027 |
+| 7 (extra) | 292 | thermal | 0.0152 / 0.00838 ± 0.0019 | 0.0117 ± 0.0018 | 0.00912 ± 0.0039 | 0.00912 ± 0.0039 |
+| 7 (extra) | 292 | density | -0.0814 / -0.0789 ± 0.0064 | -0.0789 ± 0.0064 | -0.0789 ± 0.0064 | -0.0789 ± 0.0064 |
 | 8 (extra) | 279 | calphad | 0.0678 / 0.036 ± 0.34 | -0.0216 ± 0.14 | 0.036 ± 0.34 | -0.0216 ± 0.14 |
 | 8 (extra) | 279 | powder | 0.01 / 0.00621 ± 0.0068 | 0.00978 ± 0.0092 | 0.00621 ± 0.0068 | 0.0108 ± 0.0091 |
 | 8 (extra) | 279 | energy | -0.000734 / 0.0064 ± 0.0053 | -0.00142 ± 0.0025 | 0.131 ± 0.059 | 0.126 ± 0.058 |
@@ -196,9 +203,10 @@ Choosing each search's group by the out-of-sample values instead, the group diff
 | 6 | 24 | 30 | energy → calphad (changed) | energy → energy | ≤ 0 / 71.2 | 294 / 146 |
 | 6 | 193 | 94 | energy → energy | energy → energy | ≤ 0 / ≤ 0 | 189 / 205 |
 | 6 | 315 | 125 | energy → energy | energy → energy | 8.96 / 11.3 | 11.1 / 11 |
+| 7 (extra) | 292 | 111 | energy → energy | energy → scan (changed) | ≤ 0 / ≤ 0 | 4 / 4.67 |
 | 8 (extra) | 279 | 102 | mech → calphad (changed) | mech → energy (changed) | 8.93 / 11.7 | 13.4 / 11.5 |
 
-**Decision rule** (fixed before the middle and late states came in, for the 9 planned states of seeds 0, 3 and 6): the full search changed the chosen group both in sample and out of sample in **2** of 9 states (material if at least 3), and brought atomization within 2 times of the chosen group out of sample in **0** (material if at least 2). The extra state of other seeds, outside the rule: 1 and 0 of 1.
+**Decision rule** (fixed before the middle and late states came in, for the 9 planned states of seeds 0, 3 and 6): the full search changed the chosen group both in sample and out of sample in **2** of 9 states (material if at least 3), and brought atomization within 2 times of the chosen group out of sample in **0** (material if at least 2). The extra states of other seeds, outside the rule: 1 and 0 of 2.
 
 ## The cheaper settings against more thorough ones
 
