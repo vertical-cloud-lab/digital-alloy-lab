@@ -423,7 +423,7 @@ from the data sheets with my own tolerance stack, unless marked. Two methods tha
 | Data setup and hold at the head | 156 ns of margin after an 89 ns skew budget (*simulated* there) | 161 and 194 ns at J2 against 50 ns needed: 111 and 144 ns of margin | agree in substance |
 | Return current in normal use | 12 % in the 0 V core, 85 to 88 % in the strap, 3 % in the USB cable (their model) | not calculated for normal use. For the swapped plug my estimates put 32 % in the USB ground | **differ** on the USB path's resistance; C1 gives the range that covers both |
 | Threshold mismatch at U27 that gates | 0.1 V | 4.2 %, about 0.09 V | agree |
-| A reversed J1 | "Harmless" | 7 to 10 A through R37 in the machine | **disagree** (C1) |
+| A reversed J1 | "Harmless" | 7 to 15 A through R37 in the machine (7 to 10 A by my path estimates, up to 15 A by the installed review's) | **disagree** (C1) |
 | Voltage across R42 at G-04's switch-off | "The input survives it" | 0.4 to 2 kV against 200 V working | **disagree** (C15) |
 
 ### 3.3 Earlier conclusions I think are wrong
