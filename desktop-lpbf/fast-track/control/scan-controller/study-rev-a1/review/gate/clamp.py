@@ -11,10 +11,26 @@ the gate on is in stop.py). Every number printed is simulated with the stated mo
 """
 import json, pathlib, sys
 import numpy as np
-from spice import run, cross
+import spice
+from spice import cross
 
 HERE = pathlib.Path(__file__).resolve().parent
 US, MS = 1e-6, 1e-3
+U27 = [("hpm", "arml", 2.2, 1.2), ("hnm", "ngate", 2.2, 1.2), ("uvm", "v12", 4.2, 3.9)]    # state, input, thresholds
+CHECK = dict(runs=0, runs_with_a_state_change_with_no_cause=0, runs_with_a_change_ahead_of_its_cause=0, longest_lead_ns=0.0)
+
+
+def run(deck_text, tran, save, **kw):
+    """spice.run, with U27's three comparators checked: each change of state needs a cause at its input (numerics.py).
+    A change that comes up to 1 us ahead of its cause is counted apart, with the longest lead: it moves an edge by
+    that much and loses no state."""
+    d = spice.run(deck_text, tran, dict(save, **{e[0]: f"v({e[0]})" for e in U27}), **kw)
+    none, early, lead = spice.state_changes(d, U27)
+    CHECK["runs"] += 1
+    CHECK["runs_with_a_state_change_with_no_cause"] += bool(none)
+    CHECK["runs_with_a_change_ahead_of_its_cause"] += bool(early)
+    CHECK["longest_lead_ns"] = max(CHECK["longest_lead_ns"], round(lead * 1e9, 1))
+    return d
 
 
 def pwl(name, node, edges, t_end, v=1.0, tr=20e-9):
@@ -123,7 +139,8 @@ def power_loss(t_off=3 * MS, **kw):
 if __name__ == "__main__":
     out = dict(about="Simulated (ngspice, behavioral models; review/gate/clamp.py). gate_on_delay is from the optos' LEDs "
                      "turning on to GATE_OUT at 6 V; aout_90pct to AOUT at 9 V of 10 V; hold_after_off is how long the "
-                     "0-10 V output stays live after the gate goes off.", pause=[], corners=[], train=[], fixes=[], power=[])
+                     "0-10 V output stays live after the gate goes off. Loss of the supply with the gate on is in stop.py and "
+                     "out/stop.json.", pause=[], corners=[], train=[], fixes=[], power=[])
     for pause in (0.1 * MS, 1 * MS, 3 * MS, 5 * MS, 10 * MS, 30 * MS, 100 * MS):
         r = pulse_after_pause(pause, 500 * US); out["pause"].append(r); print(r, flush=True)
     # corners after a long pause: U21's sink limit (13 mA is the data sheet's guaranteed I_OL), Q thresholds, short pulses
@@ -134,6 +151,10 @@ if __name__ == "__main__":
     for width in (10 * US, 20 * US, 50 * US, 100 * US):
         for ilim in (13e-3, 25e-3):
             r = dict(ilim_mA=ilim * 1e3, **pulse_after_pause(100 * MS, width, ilim=ilim)); out["train"].append(r); print(r, flush=True)
+    for width in (10 * US, 20 * US):              # the same at U21's typical sink current (50 mA, data sheet Fig. 3)
+        for vth in (1.0, 1.8, 2.5):
+            r = dict(ilim_mA=50.0, vth_q1=vth, vth_q2=vth, **pulse_after_pause(100 * MS, width, ilim=50e-3, vth1=vth, vth2=vth))
+            out["train"].append(r); print(r, flush=True)
     # hot: D12's reverse leakage (model: saturation current) against R72's 50 uA
     for is12 in (1e-6, 2e-5, 1e-4):
         r = dict(d12_is_A=is12, **pulse_after_pause(100 * MS, 500 * US, is12=is12)); out["corners"].append(r); print(r, flush=True)
@@ -154,4 +175,5 @@ if __name__ == "__main__":
                 r = dict(case="power-up, no request", circuit=name, dac=lab, vth_q1=vth1, **power_up(vth1=vth1, dac=dac, **kw))
                 out["power"].append(r); print(r, flush=True)
     # loss of the supply with the gate on: see stop.py (power_loss() above lets the 12 V source sink, which is wrong)
+    out["state_check"] = CHECK; print(CHECK)
     (HERE / "out" / "clamp.json").write_text(json.dumps(out, indent=1) + "\n")

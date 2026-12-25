@@ -133,5 +133,11 @@
    "aout_highest_after_V": 9.95,
    "gate_back_on_later": false
   }
- ]
+ ],
+ "state_check": {
+  "runs": 12,
+  "runs_with_a_state_change_with_no_cause": 0,
+  "runs_with_a_change_ahead_of_its_cause": 9,
+  "longest_lead_ns": 4.8
+ }
 }

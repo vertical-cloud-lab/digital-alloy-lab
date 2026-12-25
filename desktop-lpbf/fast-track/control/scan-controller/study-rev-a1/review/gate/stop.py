@@ -14,7 +14,8 @@ import pathlib
 import numpy as np
 
 import clamp
-from spice import run, cross
+from clamp import run            # spice.run with U27's comparators checked
+from spice import cross
 
 HERE = pathlib.Path(__file__).resolve().parent
 MS = 1e-3
@@ -55,4 +56,6 @@ if __name__ == "__main__":
                 r = dict(circuit=name, **lost(fall, vth, **kw)); rows.append(r); print(r, flush=True)
     (HERE / "out" / "stop.json").write_text(json.dumps(dict(
         about="Simulated (review/gate/stop.py): the laser-side supply is lost with the gate on and the 0-10 V output at "
-              "full scale. Times are from the moment the DC/DC output starts to fall.", rows=rows), indent=1) + "\n")
+              "full scale. Times are from the moment the DC/DC output starts to fall.", rows=rows,
+        state_check=clamp.CHECK), indent=1) + "\n")
+    print(clamp.CHECK)

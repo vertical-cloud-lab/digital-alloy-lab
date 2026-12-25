@@ -1,5 +1,5 @@
 {
- "about": "Simulated (ngspice, behavioral models; review/gate/clamp.py). gate_on_delay is from the optos' LEDs turning on to GATE_OUT at 6 V; aout_90pct to AOUT at 9 V of 10 V; hold_after_off is how long the 0-10 V output stays live after the gate goes off. Loss of the supply with the gate on is in stop.py and out/stop.json (this file's first version of it let the 12 V source sink current, which was wrong, and those rows are removed).",
+ "about": "Simulated (ngspice, behavioral models; review/gate/clamp.py). gate_on_delay is from the optos' LEDs turning on to GATE_OUT at 6 V; aout_90pct to AOUT at 9 V of 10 V; hold_after_off is how long the 0-10 V output stays live after the gate goes off. Loss of the supply with the gate on is in stop.py and out/stop.json.",
  "pause": [
   {
    "pause_ms": 0.1,
@@ -989,5 +989,11 @@
    "gate_peak_V": 0.0,
    "clamp_open_with_dac_powered_ms": 0.0
   }
- ]
+ ],
+ "state_check": {
+  "runs": 69,
+  "runs_with_a_state_change_with_no_cause": 0,
+  "runs_with_a_change_ahead_of_its_cause": 51,
+  "longest_lead_ns": 247.4
+ }
 }

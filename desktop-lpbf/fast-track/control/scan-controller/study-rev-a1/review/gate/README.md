@@ -18,9 +18,9 @@ layout yet.
   (finding 6) and the 100 kΩ pull-downs on GATE_REQ and WD_HB against erratum RP2350-E9 (finding 5). Both fixes are
   value changes on the same footprints.
 - **The fault simulation itself can hide a hazard (finding 7).** Its latch and timer models can lose their state for
-  a numerical reason, which makes a fault look fail-safe. Of round 3's 369 single-fault runs, 12 lost state this way
-  and 2 verdicts were wrong: U53 pins 1-2 bridged defeats T_max, and U11 pins 1-2 bridged defeats a watchdog. Both
-  parts are on the ordered board too.
+  a numerical reason, which makes a fault look fail-safe. In the ordered board's own fault table, 10 of the 292
+  simulated faults lost state this way and two verdicts are too kind: U53 pins 1-2 bridged defeats T_max, and U11
+  pins 1-2 bridged defeats a watchdog. Round 3's table has the same two. Two bring-up checks catch both bridges.
 
 ## How to read "how I know"
 
@@ -119,7 +119,10 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   function problem, not a safety one, and rev A did not have it. In ordinary scanning it costs the first few µs of the
   first vector after each long pause.
 - **How I know:** simulated ([`clamp.py`](clamp.py), [`out/clamp.json`](out/clamp.json)). By hand: 0.5 µC at 20-45 mA
-  is 11-25 µs. The ranges come from Q1's and Q2's thresholds (1.0-2.5 V).
+  is 11-25 µs. The ranges come from Q1's and Q2's thresholds (1.0-2.5 V). The deck's U27 model is of the kind
+  finding 7 is about, so each run is checked the same way: no state change without a cause in any of the 69 runs.
+  In 51 of them a comparator switches ahead of its input, by 0.25 µs at most and by under 0.02 µs in the rows with
+  delays near 0.1 µs. A delay in the table can be short by that much.
 - **Smallest fix:** a FET in D12's place (gate ARM_L, drain CLAMP_G, source GND_L). Simulated with a 2N7002: gate
   delay 0.12-0.14 µs, AOUT at 90 % after 3.1-3.3 µs, and the hold after gate-off stays at 2.8-7.8 ms. It also removes
   D12's leakage, which shortens the hold when warm: 4.7 ms at 1 µA, 3.3 ms at 20 µA, 1.4 ms at 100 µA (simulated;
@@ -178,6 +181,20 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   stalls and +5V_L dropouts over the data sheet ranges, mechanism checked by hand. U27 here is a threshold model built
   from its data sheet, not TI's own model, and the data sheet does not say how far apart the two input thresholds can
   be. Supply ramps down and dips from 12 V never turned the gate on.
+- **The exact condition** (simulated, [`q2_margin.py`](q2_margin.py), +5V_L collapsing with a 0.5 ms time constant):
+  Q2's threshold has to be above U27's IN+ threshold, and U27's IN- threshold above its IN+ threshold.
+
+  | IN- threshold above IN+ by | R33 1 kΩ (round 3) | R33 10 kΩ (rev A) |
+  |---|---|---|
+  | 50 mV | no gate | no gate |
+  | 100 mV | gate on for 14-20 µs once Q2's threshold is above IN+'s | 1.5 µs, and only at the lowest IN+ threshold tried (2.0 V) |
+  | 200 mV | 48-66 µs | 36-47 µs once Q2's threshold is 0.1 V above IN+'s |
+
+  U27's own input pulls tilt it the safe way (230 kΩ down on IN+, 200 kΩ up to +12V_L on IN-, data sheet). By hand:
+  about 60 mV with R33 at 1 kΩ and 110 mV at 10 kΩ when +5V_L drops out, and about 20 mV and 100 mV at power-up,
+  when +12V_L is still low. Round 3's change of R33 from 10 kΩ to 1 kΩ gave up most of that margin. The part on the
+  BOM (Changjing 2N7002) has a threshold of 1.0 V minimum, 1.6 V typical and 2.5 V maximum (data sheet), against
+  2.2 V typical for U27's inputs: a typical pair has 0.6 V in hand, and the data sheet limits overlap.
 - **Smallest fix:** a FET with a guaranteed threshold of 1.5 V or less in Q2's place, for example BSS138 (0.8-1.5 V,
   same pins and footprint; onsemi data sheet): 0 of 2,070 worst-case runs. A PNP stage in Q2's place gives the same
   (0 of 2,070), and an open at Q2 or R32 then fails safe where today it leaves channel B stuck on. I have not
@@ -207,36 +224,63 @@ board's fault table as well as to round 3's.
   forced around that instant, with no model changed, until none is left. A change that comes up to 1 µs early (a
   Schmitt input switching inside its hysteresis band on a slow edge) is counted and let through, because it moves
   an edge and loses no state.
-- **Round 3's single-fault decks** ([`out/numerics.json`](out/numerics.json)):
+- **Results** ([`out/numerics_rev_a.json`](out/numerics_rev_a.json), [`out/numerics.json`](out/numerics.json)):
 
-  | | Decks |
-  |---|---:|
-  | Checked | 369 |
-  | With a state change that nothing at the part's pins explains | 12 |
-  | Still with one after 1 ns steps | 0 |
-  | Verdict changed | 2 |
+  | Single-fault decks | Ordered board (rev A) | Round 3 |
+  |---|---:|---:|
+  | Checked | 292 | 369 |
+  | With a state change that nothing at the part's pins explains | 10 | 12 |
+  | Verdict changed once the state was kept | 3 | 2 |
 
-  The no-fault deck passes. U27 pins 4-5 bridged is left out: it oscillates at tens of MHz and does not finish, in
+  Both no-fault decks pass. U27 pins 4-5 bridged is left out: it oscillates at tens of MHz and does not finish, in
   the study's run and in mine (question 3 covers it).
 
   | Fault | In the fault tables | With the state kept |
   |---|---|---|
   | U53 pins 1-2 bridged (DWELL_WIN to NFAULT, pads 0.15 mm apart) | indeterminate, worst case fail-safe | worst case dangerous: T_max not enforced and no RESET needed (c, e) |
   | U11 pins 1-2 bridged (SYNC_OK to HB_OK, 0.35 mm) | indeterminate, worst case latent | worst case degraded: gate on with frames stopped (d) |
+  | Pico pins 34-35 bridged (IN4 to ADC_VREF, 0.94 mm; ordered board only) | indeterminate, worst case latent | worst case fail-safe |
 
-  In both, two outputs fight and the node sits at 1.25 V. The worst case is the one where the inputs on that node
-  read 1.25 V as a high, which the data sheet allows (0.8 to 2.0 V). For U53 pins 1-2 both latches cleared at the
-  instant T_max ended, with PERMITS_OK still at 3.3 V, over one 131 ns step. With the latches kept, the gate stays
-  on past T_max until the request ends. With typical or high thresholds the same bridge blocks the permit, which is
-  fail-safe. For U11 pins 1-2 it was the T_max timer that ended with no cause, in the step where the frame
-  watchdog expired. The gate went off for that reason, which hid the watchdog that was defeated.
+  The first two are in both tables, and they are the ones that matter: a hazard scored as safe. In both, two outputs
+  fight and the node sits at 1.25 V. The worst case is the one where the inputs on that node read 1.25 V as a high,
+  which the data sheet allows (0.8 to 2.0 V). For U53 pins 1-2 both latches cleared at the instant T_max ended, with
+  PERMITS_OK still at 3.3 V, over one 131 ns step. With the latches kept, the gate stays on past T_max until the
+  request ends. With typical or high thresholds the same bridge blocks the permit, which is fail-safe. For U11 pins
+  1-2 it was the T_max timer that ended with no cause, in the step where the frame watchdog expired. The gate went
+  off for that reason, which hid the watchdog that was defeated. The third went the other way: the host timer was
+  restarted by an input that never crossed its threshold, which made a fault that stops the gate look hidden.
 
-  In the other ten decks the lost state was a timer or a Schmitt input in a run whose verdict came out the same
-  either way: the bridges U10, U12, U51 and U52 pins 5-6 and U54 pins 1-2, and the opens C60 pin 2, U10 pin 7, U13
-  pin 4, U51 pin 7 and U52 pin 7.
+  In the other decks the lost state was a timer or a Schmitt input in a run whose verdict came out the same either
+  way. On the ordered board: the bridges U10, U12, U51 and U52 pins 5-6 and U54 pins 1-2, and the opens C60 pin 2 and
+  U13 pin 4. Round 3 adds the opens U10 pin 7, U51 pin 7 and U52 pin 7.
+- **Checked a third way** ([`fine_steps.py`](fine_steps.py), [`out/fine_steps.json`](out/fine_steps.json)): the
+  ordered board's deck and the study's own scoring, with one change only, the largest time step, over the whole run.
+  No detector and no step windows are involved.
+
+  | Fault, low input thresholds | 200 ns (the study) | 20 ns | 5 ns |
+  |---|---|---|---|
+  | U53 pins 1-2 bridged | fail-safe | dangerous (c 80 µs, e 25.5 µs) | dangerous (the same) |
+  | U11 pins 1-2 bridged | fail-safe | degraded (d 111.7 µs) | degraded (the same) |
+
+- **One flag that finer steps do not clear:** U54 pins 1-2 bridged (GATE_DRV to NDWELL, 0.35 mm). With a request, the
+  T_max timer and U53 form a loop through the bridge. In the model it oscillates at about 50 MHz for about 1.3 µs,
+  then one restart of the timer fails, and from there the fault path holds the gate off. The flag is that failed
+  restart. It is a limit of the timer model, not of the time step: what a real 74LVC1G123 does in a 50 MHz loop is
+  not in the model. So the table's verdict (worst case fail-safe) is the model's and is not settled. By hand, the
+  isolator's LED would see about a fifth of its current and the fault filter about half of 3.3 V, so I expect the
+  gate to stay off. Suspected, not shown. A bench check settles it: bridge the two pins on a spare board, hold a
+  request and scope GATE_OUT.
+- **What to do on the board:** two bring-up checks catch both bridges on an assembled board, with the laser
+  disconnected. Hold a request past T_max: the gate must drop and PERMIT must clear (U53 pins 1-2). Stop the frames
+  with the heartbeat running, then the heartbeat with the frames running: the gate must drop each time (U11 pins
+  1-2). The ordered board's fault table should be regenerated with the check: one more dangerous row, one more
+  degraded.
 - **Rows that differ for another reason:** ten rows of round 3's `faults.jsonl` do not match a rerun of the circuit
   as committed, with no numerical event involved. The study's README gives the reason: the table predates R81-R84.
   With those pull-ups an open R77-R80 is fail-safe (the table says latent), and an open R51 is still dangerous (b).
+  Three rows of the ordered board's table differ because the study rates them from a second input sequence
+  (`faults_supplement.json`), which this rerun does not include: U13 pins 1-2, U13 pin 1 open and Pico pins 10-11.
+  All three are rated dangerous there already.
 - **Smallest fix:** keep the models and add this check to `faults.py` (`numerics.attach(faults)` does it).
 
 ## The seven questions
@@ -440,7 +484,9 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | [`supply.py`](supply.py) | Laser-side ramps, dips, stalls and +5V_L dropouts (8 min) | [`out/supply.json`](out/supply.json) |
 | [`u27_bridge.py`](u27_bridge.py) | U27 pins 4-5 bridged | [`out/u27_bridge.json`](out/u27_bridge.json) |
 | [`fixes_a1.py`](fixes_a1.py), [`check_fixes.py`](check_fixes.py) | The fixes as part-list edits, and round 3's deck run on them (7 min) | [`out/check_fixes.json`](out/check_fixes.json) |
-| [`numerics.py`](numerics.py) | Round 3's fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins | [`out/numerics.json`](out/numerics.json) |
+| [`q2_margin.py`](q2_margin.py) | Finding 6's exact condition: Q2's threshold against U27's input thresholds (3 min) | [`out/q2_margin.json`](out/q2_margin.json) |
+| [`numerics.py`](numerics.py) | The fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins. `python3 numerics.py` for round 3 (60 min), `python3 numerics.py rev-a` for the ordered board (50 min) | [`out/numerics.json`](out/numerics.json), [`out/numerics_rev_a.json`](out/numerics_rev_a.json) |
+| [`fine_steps.py`](fine_steps.py) | The two changed verdicts again, with only the largest time step changed (12 min) | [`out/fine_steps.json`](out/fine_steps.json) |
 | [`spice.py`](spice.py), [`scratch.py`](scratch.py) | ngspice helper; builds the scratch copy that round 3's scripts need | |
 
 To rerun: ngspice 45 and numpy, then `python3 <script>` in this folder. The scripts that use round 3's deck copy

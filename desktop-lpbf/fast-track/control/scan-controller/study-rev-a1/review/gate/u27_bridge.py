@@ -13,9 +13,22 @@ TTL thresholds 2.2 / 1.2 V, 150 pF of switched capacitance inside the driver (se
 """
 import json, pathlib
 import numpy as np
-from spice import run
+import spice
 
 HERE = pathlib.Path(__file__).resolve().parent
+U27 = [("hpm", "arml", 2.2, 1.2), ("hnm", "ngate", 2.2, 1.2), ("uvm", "v12", 4.2, 3.9)]    # state, input, thresholds
+CHECK = dict(runs=0, runs_with_a_state_change_with_no_cause=0, runs_with_a_change_up_to_100_ns_ahead_of_its_cause=0)
+
+
+def run(deck_text, tran, save, **kw):
+    """spice.run, with U27's three comparators checked: each change of state needs a cause at its input (numerics.py).
+    A change up to 100 ns ahead of its cause is counted apart: it moves an edge by nanoseconds and loses no state."""
+    d = spice.run(deck_text, tran, dict(save, **{e[0]: f"v({e[0]})" for e in U27}), **kw)
+    none, strict = spice.unexplained(d, U27, ahead=100e-9), spice.unexplained(d, U27)
+    CHECK["runs"] += 1
+    CHECK["runs_with_a_state_change_with_no_cause"] += bool(none)
+    CHECK["runs_with_a_change_up_to_100_ns_ahead_of_its_cause"] += bool(strict - none)
+    return d
 
 
 def deck(a_on, b_on, bridge=True, td=13e-9, ceq=150e-12, rsrc=20.0, ilim=25e-3):
@@ -84,4 +97,5 @@ if __name__ == "__main__":
                      ("50 pF switched", dict(ceq=50e-12)), ("400 pF switched", dict(ceq=400e-12))):
         for a_on in (0, 1):
             r = dict(variant=name, **case(a_on, 1, True, **kw)); out["cases"].append(r); print(r, flush=True)
+    out["state_check"] = CHECK; print(CHECK)
     (HERE / "out" / "u27_bridge.json").write_text(json.dumps(out, indent=1) + "\n")

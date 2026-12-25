@@ -323,7 +323,8 @@ if __name__ == "__main__":
                     id=m["id"], study=dict(cls=s["cls"], worst=s["worst"], props="".join(sorted(s["props"]))),
                     checked=dict(cls=r["cls"], worst=r["worst"], props="".join(sorted(r["props"])))))
     out = dict(
-        about="Round 3's single-fault decks rerun unchanged, with every latch, Schmitt and timer state change checked "
+        about=("The ordered board's" if REV_A else "Round 3's") + " single-fault decks rerun unchanged, with every "
+              "latch, Schmitt and timer state change checked "
               "against the part's own pins at each accepted time point, and 1 ns steps forced where the check failed "
               "(review/gate/numerics.py). A model result, not a measurement.",
         no_fault=nominal_log, decks=len(sims), decks_with_an_unexplained_state_change=len(affected),

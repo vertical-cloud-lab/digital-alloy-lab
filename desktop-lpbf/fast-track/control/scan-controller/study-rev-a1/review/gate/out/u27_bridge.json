@@ -353,5 +353,10 @@
    "u20_output_mean_mA": 14.7,
    "u20_output_mean_W": 0.112
   }
- ]
+ ],
+ "state_check": {
+  "runs": 18,
+  "runs_with_a_state_change_with_no_cause": 0,
+  "runs_with_a_change_up_to_100_ns_ahead_of_its_cause": 0
+ }
 }

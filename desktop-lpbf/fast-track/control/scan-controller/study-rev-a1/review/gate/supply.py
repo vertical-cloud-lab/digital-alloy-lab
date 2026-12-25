@@ -72,15 +72,27 @@ def deck(v12_pwl, vth2=1.6, von=4.2, voff=3.9, vihp=2.2, vilp=1.2, vihn=2.2, vil
 
 def run(v12_pwl, t_end, **kw):
     step = max(t_end / 40000, 2e-8)
-    d = spice.run(deck(v12_pwl, **kw), f"tran {step:g} {t_end:g} 0 {min(step * 5, t_end / 4000):g} uic",
-                  dict(gate="v(gate)", v12="v(v12)", v5="v(v5)", arml="v(arml)", ngate="v(ngate)", uv="v(uvm)"),
-                  timeout=120)
+    th = dict(von=4.2, voff=3.9, vihp=2.2, vilp=1.2, vihn=2.2, viln=1.2)
+    th.update({k: v for k, v in kw.items() if k in th})
+    finer = 0
+    # U27's three comparators must change state only with a cause at their inputs (numerics.py). A change within 5 mV
+    # of the threshold or up to 1 us ahead of the input is let through: it shifts a threshold or an edge by that much
+    # and loses no state. Anything else is rerun with the largest step cut by 10, then by 100.
+    for finer in range(3):
+        d = spice.run(deck(v12_pwl, **kw), f"tran {step:g} {t_end:g} 0 {min(step * 5, t_end / 4000) / 10 ** finer:g} uic",
+                      dict(gate="v(gate)", v12="v(v12)", v5="v(v5)", arml="v(arml)", ngate="v(ngate)", uv="v(uvm)",
+                           ipm="v(ipm)", inm="v(inm)"), timeout=600)
+        odd = spice.unexplained(d, [("uv", "v12", th["von"], th["voff"]), ("ipm", "arml", th["vihp"], th["vilp"]),
+                                    ("inm", "ngate", th["vihn"], th["viln"])], ahead=1e-6, tol=5e-3)
+        if not odd:
+            break
     t, g = d["time"], d["gate"]
     on = g > 2.0
     dt = np.diff(t, append=t[-1])
     i = int(np.argmax(g))
     return dict(gate_peak_V=round(float(g.max()), 2), gate_above_2V_us=round(float((dt * on).sum() * 1e6), 1),
-                v12_at_peak=round(float(d["v12"][i]), 2), v5_at_peak=round(float(d["v5"][i]), 2))
+                v12_at_peak=round(float(d["v12"][i]), 2), v5_at_peak=round(float(d["v5"][i]), 2),
+                finer_steps_tried=finer, state_changes_with_no_cause=odd)
 
 
 def _one(job):
@@ -128,7 +140,10 @@ def summarize(rows):
         by_r33[kw["r33"]] = by_r33.get(kw["r33"], 0) + 1
         by_wave[n] = by_wave.get(n, 0) + 1
     worst = sorted(bad, key=lambda x: -x[2]["gate_above_2V_us"])[:8]
-    return dict(runs=len(rows), runs_with_gate_above_2V=len(bad), failed_to_simulate=len(err), by_q2_threshold=by_vth,
+    return dict(runs=len(rows), runs_with_gate_above_2V=len(bad), failed_to_simulate=len(err),
+                runs_that_needed_finer_steps=sum(1 for _, _, r in rows if r.get("finer_steps_tried", 0) > 0),
+                runs_left_with_a_state_change_with_no_cause=sum(1 for _, _, r in rows if r.get("state_changes_with_no_cause", 0) > 0),
+                by_q2_threshold=by_vth,
                 by_r33=by_r33, by_input_thresholds=by_mis, by_waveform=by_wave,
                 longest_us=max([r["gate_above_2V_us"] for _, _, r in bad], default=0),
                 highest_V=max([r["gate_peak_V"] for _, _, r in bad], default=0),

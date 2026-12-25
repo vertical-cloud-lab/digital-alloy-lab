@@ -1,0 +1,95 @@
+{
+ "about": "Simulated (review/gate/fine_steps.py): the ordered board's fault deck and the study's own evaluation, with only the largest time step changed (the study uses 200 ns). Low input thresholds.",
+ "rows": [
+  {
+   "fault": "short_U53-1_U53-2_hi",
+   "largest_step_ns": 200,
+   "verdict": "fail-safe",
+   "hazards": "",
+   "violation_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "gate_on_fraction_of_nominal": 0.914,
+   "runtime_s": 14.9
+  },
+  {
+   "fault": "short_U53-1_U53-2_hi",
+   "largest_step_ns": 20,
+   "verdict": "dangerous",
+   "hazards": "ce",
+   "violation_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 80.0,
+    "d": 0.0,
+    "e": 25.5
+   },
+   "gate_on_fraction_of_nominal": 1.0,
+   "runtime_s": 68.3
+  },
+  {
+   "fault": "short_U53-1_U53-2_hi",
+   "largest_step_ns": 5,
+   "verdict": "dangerous",
+   "hazards": "ce",
+   "violation_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 80.0,
+    "d": 0.0,
+    "e": 25.5
+   },
+   "gate_on_fraction_of_nominal": 1.0,
+   "runtime_s": 255.1
+  },
+  {
+   "fault": "short_U11-1_U11-2_hi",
+   "largest_step_ns": 200,
+   "verdict": "fail-safe",
+   "hazards": "",
+   "violation_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "gate_on_fraction_of_nominal": 0.914,
+   "runtime_s": 14.3
+  },
+  {
+   "fault": "short_U11-1_U11-2_hi",
+   "largest_step_ns": 20,
+   "verdict": "degraded",
+   "hazards": "d",
+   "violation_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 111.7,
+    "e": 0.0
+   },
+   "gate_on_fraction_of_nominal": 1.0,
+   "runtime_s": 71.9
+  },
+  {
+   "fault": "short_U11-1_U11-2_hi",
+   "largest_step_ns": 5,
+   "verdict": "degraded",
+   "hazards": "d",
+   "violation_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 111.7,
+    "e": 0.0
+   },
+   "gate_on_fraction_of_nominal": 1.0,
+   "runtime_s": 249.5
+  }
+ ]
+}
