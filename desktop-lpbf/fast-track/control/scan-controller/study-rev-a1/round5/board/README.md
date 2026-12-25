@@ -31,9 +31,9 @@ the mask openings).*
 | `round4/order/scan-controller-gerbers.zip` | `8edd1ae9d3c51b8dddd41074b5ca49a4e4ee9933a5cbc050eb4fce42ac772c02` | once (commit `0f7f78c2`, which reached me at 15:31 UTC): the paste was taken off the seven unfitted parts' pads. I compared old and new with my own Gerber reader: copper, mask, outline, drill and silkscreen are identical. Everything here is on the new zip |
 | `round4/order/jlc/scan-controller-bom.csv` | `640b53920b6db98a2b4694da518009ff8d2085096a88a17dd1e7eab3e22b435a` | no |
 | `round4/order/jlc/scan-controller-cpl.csv` | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` | no |
-| `round4/order/ORDER-FORM.md` | `584bd3ea1b5ca110873e905a7e87d441606faa0bb865c8a28d13ed76c25088be` | five times, after round 4's adversarial passes 2 to 6 (commits of 15:14, 15:44, 16:04, 16:18 and 16:36 UTC). The fourth took in two points of my cold list (C-1's shell overhang and C-4). I re-read the whole form after the last one |
+| `round4/order/ORDER-FORM.md` | `198fcb9537b16730f424e74c4907b29f52227ec4017e87ba68113b2ccd69925c` | six times, after round 4's adversarial passes 2 to 7 (commits of 15:14, 15:44, 16:04, 16:18, 16:36 and 16:52 UTC). The fourth took in two points of my cold list (C-1's shell overhang and C-4). I read the whole form after the fifth, and the sixth's diff (a note on reading the stock) |
 
-`sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 16:46 UTC.
+`sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 16:55 UTC.
 
 ## Findings
 
@@ -183,7 +183,7 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
 
    ![The 24 test points](img/test_points.png)
 6. **`ORDER-FORM.md`.** Layers, size, thickness, finish, via covering, smallest hole and track, the 85 BOM rows,
-   the remark's claims and the rail sides are right against the files. With the 16:16 and 16:33 UTC changes I
+   the remark's claims and the rail sides are right against the files. With round 4's changes up to 16:52 UTC I
    find nothing missing, and nothing JLCPCB would stop to ask about that the remark does not answer already.
 
 ## What I could not check
