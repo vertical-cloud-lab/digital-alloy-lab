@@ -15,7 +15,9 @@
 #   3. assembly_checks.py --update-bodies: jlc_bodies.json (pads and body outline of each part) from the same cache,
 #      so the gate checks every part with its own record.
 #   4. export.py gerbers jlc --dest order: the Gerber zip, BOM and placement file, written only if the gate passes.
-#   5. order/SHA256SUMS, and with --stock order/stock.csv (part-checks/stock_read.py: live stock of every BOM line).
+#   5. order/SHA256SUMS.
+#   6. With --stock: order/stock.csv (part-checks/stock_read.py: live stock of every BOM line).
+#   7. order_form.py: order/ORDER-FORM.md, what to enter on JLCPCB's form, with the three upload files' hashes.
 set -euo pipefail
 cd "$(dirname "$0")"
 STOCK=0; CACHE=/tmp/dl/easyeda
@@ -81,4 +83,6 @@ if [ $STOCK = 1 ]; then
   echo "   stock_read.py returned $SRC_RC (0: every line in stock for 5 boards; 2: a line is short; 3: the site refused the runner)"
   [ $SRC_RC -eq 0 ] || exit $SRC_RC
 fi
+echo "7. order-form notes"
+/usr/bin/python3 order_form.py
 echo "order files: $HERE/order"

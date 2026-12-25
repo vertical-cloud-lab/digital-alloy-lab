@@ -111,5 +111,9 @@ board (vias, nets, texts) are never flagged. All `review/...` scripts below are 
   because the repo's `.gitignore` ignores every `lib/`.)
 - `tools/mh_distance.py`, `tools/silk_checks.py`: the two measurements written here (mounting pads, silkscreen).
 - `tools/buck_rail_routed.py`, `tools/order_gate_record.py`, `tools/cap_ratings_parts.py`: glue around the reviews' scripts.
+- `tools/cap_ratings_new_parts.py`: completes `cap_ratings.py`'s result for a capacitor a later round adds. The stock
+  table lists ratings by rev A's designators, so a new capacitor gets its rating from the table's line for the same
+  part number, and a FIELD-domain capacitor between two signal nets is held against the 24 V field supply instead of
+  5 V. Each row it touches says so (`completed`). With no such capacitor on the board it changes nothing.
 - `make_table.py`: `TABLE.md` from three `summary.json` files.
 - `revA/`, `round2/`, `round4/`, `standin_round2b_no1/`: results (`summary.json`, `raw/`, `timings.tsv`).
