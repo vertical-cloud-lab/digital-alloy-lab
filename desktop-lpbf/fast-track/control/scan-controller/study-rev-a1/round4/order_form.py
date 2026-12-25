@@ -96,13 +96,14 @@ def main():
           f"| PCB thickness | {mm(b.GetDesignSettings().GetBoardThickness()):g} mm | board file |",
           "| Surface finish | **ENIG** | round log No. 10: fine-pitch parts (0.5 mm) should not sit on HASL |",
           "| Copper weight | 1 oz outer, 0.5 oz inner | as rev A; nothing on the board is impedance-controlled, so no stackup has to be specified (the models assume JLC04161H-7628) |",
-          f"| Via covering | **Tented** (not plugged, not filled) | the vias are {min(drills):g} mm holes with tented mask; "
+          f"| Via covering | **Plugged**, with the via sentence in the remark below | the form turns \"Tented\" off for this board (\"upgraded to Via Plugged for free\"; same with ENIG and both HASL finishes, read live 17:09 UTC, Dec 25), and rev A was ordered and accepted as Plugged with vias closer to pads than these. JLCPCB's rule is that vias under 0.35 mm from a pad opening can't be ink-plugged, so the remark asks for mask only there. Copper-filled vias would add about $345. The vias are {min(drills):g} mm holes with tented mask; "
           + via_note(b, vias) + " |",
           f"| Smallest hole / track | {min(drills):g} mm / {min(widths):g} mm | measured from the board file ({len(vias)} vias: "
           + ", ".join(f"{n} of {d:g} mm" for d, n in sorted(drills.items())) + ") |",
           f"| Remark for the PCB | \"The {len(in_heat)} vias in U1's thermal pad are intended (thermal vias); leave them as drawn, no plugging or filling."
           + (" No other via is in a surface-mount pad." if other_pads == 0 else
              f" **CHECK: {other_pads} other via(s) touch a surface-mount pad; this remark is not true as written.**")
+          + " Vias closer than 0.35 mm to a pad opening: cover them with solder mask only, do not plug them, and keep ink off the pads."
           + (f" {rail_remark}" if rail_remark else "") + "\" | "
           f"counted from the board file: {len(in_heat)} vias in U1's heat pad, {in_pads} vias in a surface-mount pad in all. JLCPCB paused "
           "the first order to ask about vias in pads. The rail sentence is from the edge-rail row below (adversarial pass 3, finding C1); "
@@ -111,7 +112,7 @@ def main():
           f"| Assembly side | {' and '.join(sorted(layers))} | placement file: {len(cpl)} rows, " + ", ".join(f"{n} on {k}" for k, n in sorted(layers.items())) + " |",
           "| PCBA type | **Standard** | the Pico 2 (C41407547) is offered for Standard assembly only, with X-ray inspection: JLCPCB may add its fee for that |",
           f"| Edge rails / fiducials | **Added by JLCPCB, on the two {min(w, h):g} mm sides only**: say so in the remark (above) | "
-          + rail_note(past, w, h) + " The board has no fiducials of its own (adversarial passes 2 and 3, findings A4 and C1) |",
+          + rail_note(past, w, h) + " The form's own setting puts the rails on the wrong sides: it changes the size to 166 x 110 mm, which is 5 mm on each 166 mm side (read live, Dec 25), so check the rail sides in the production file. The board has no fiducials of its own (adversarial passes 2 and 3, findings A4 and C1) |",
           f"| BOM | tick all {len(bom)} rows | {shared_rows} rows share {shared_numbers} part numbers with another row "
           f"({len(numbers)} part numbers, {len(designators)} designators); the form may leave such rows unticked |",
           f"| Not fitted | nothing to enter | {', '.join(dnp)} are left off on purpose: "
@@ -120,7 +121,7 @@ def main():
           + ("; their pads have no paste opening, so the stencil leaves them bare" if not dnp_paste else
              f"; **{dnp_paste} of their pads have a paste opening** (solder bumps on empty pads)") + " |",
           "| Confirm Parts Placement / Confirm Production file | **Yes** / **Yes** | so that the placement (D3, C5, C1, below) and the "
-          "production files can be checked before the build (round 5's board review, C-4) |",
+          "production files can be checked before the build (round 5's board review, C-4); JLCPCB confirms by itself after 48 h (production file) and 72 h (placement) unless \"Do not confirm automatically\" is ticked |",
           "| Mark on PCB (JLCPCB's order number) | your choice: \"Remove Mark\" (a small fee), or JLCPCB's own place | the board has no "
           "`JLCJLCJLCJLC` text, so \"Specify position\" is not available (round 5's board review, C-4) |",
           "| Quantity | your choice | stock is read for 5 boards (below) |",
@@ -241,10 +242,10 @@ def via_note(b, vias):
         d = json.loads(s.read_text())
         if sha(HERE / "scan-controller.kicad_pcb").startswith(d["board_sha256"]):
             return (f"{d['jlc_vias_within_0_35_of_pad_opening']} of the {d['via_count']} are within 0.35 mm of a pad opening "
-                    "(`checks/TABLE.md`), which rules out \"Plugged\"")
+                    "(`checks/TABLE.md`)")
     except Exception:
         pass
-    return "most stand within 0.35 mm of a pad opening, which rules out \"Plugged\" (the count is in `checks/TABLE.md`)"
+    return "most stand within 0.35 mm of a pad opening (the count is in `checks/TABLE.md`)"
 
 
 if __name__ == "__main__":
