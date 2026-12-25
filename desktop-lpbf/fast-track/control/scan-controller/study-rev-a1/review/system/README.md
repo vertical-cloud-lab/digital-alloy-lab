@@ -18,7 +18,7 @@ rest. Here "the board could fail" includes "the machine cannot work with the boa
 
 ## The answer
 
-Written 12:55 UTC on 2026-12-25 and brought up to date at 13:16 and 14:09 UTC, after the seven items, a second check of every finding I could test, and a re-run
+Written 12:55 UTC on 2026-12-25 and brought up to date at 13:16, 14:09 and 14:41 UTC, after the seven items, a second check of every finding I could test, and a re-run
 of the fixes that PR 556 pushed while the review ran.
 
 **It fails safely. As the branches stood this morning it could not work, and nothing that stops it is on the
@@ -39,6 +39,7 @@ board.**
 - **Today.** Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's side of S1 to S5, S11, S12 and B1,
   and at 13:02 it tested hold, resume and take-up on a join of the two supervisors (S13). At 13:25 it took up
   four of my notes on its fixes, and at 13:54 it added a count of failed status frames (the first half of F23).
+  At 14:28 it pushed what its own fresh review of those fixes found, on the supervisor's side (`7ab2b11d`).
   I re-ran each fix with the script that had found the problem ([the section on those fixes](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)).
   What is left is hardware, wiring, purchases and documents: the table below, and [item 7](7-changes.md) by file
   and thread.
@@ -51,10 +52,11 @@ board.**
   would take the divider that S6 may call for, if the laser's input turns out to be a high-impedance one.
   Round 4's final board is a drop-in for round 2 from the machine's side: same connectors, pins and firmware
   (its circuit source compared with rev A's at 13:57 UTC, and the three board files compared at 14:20 UTC: all 51
-  outside parts in the same place with the same nets), and it closes the one power-up order in which the
+  outside parts in the same place with the same nets, and net by net only C79's two pads differ), and it
+  closes the one power-up order in which the
   gate could pulse in front of an enabled laser. I did not review its layout or order files.
 
-| | Finding | Rating | Where the fix belongs | State at 14:09 UTC, Dec 25 |
+| | Finding | Rating | Where the fix belongs | State at 14:09 UTC, Dec 25 (unchanged at 14:41) |
 |---|---|---|---|---|
 | S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`, and `6a848ab6` for a beat that is not the program's) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
 | S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix). The count is in since `578a8650` (13:54 UTC); the filter is open |
