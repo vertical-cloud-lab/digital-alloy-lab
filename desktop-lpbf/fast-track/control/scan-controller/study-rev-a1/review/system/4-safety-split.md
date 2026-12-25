@@ -84,11 +84,30 @@ PR 506 keeps K3 and its cable for the RTC4 fallback. With the scan board in, K3 
    (LSO-L4). P1 guards the part and the powder's atmosphere, not people, so that does not touch the split. It
    does touch point 1: with the plug in, the supervisor's own O2 reading is the only thing between a leak and
    marking in air. [Item 6](6-people.md) section 2, point 5 has a program check for a plug left in.
+8. **The every-step video's script words the gate as part of the hard-wired chain (should-fix; wording; added
+   11:49 UTC).** PR 620's storyboard, chapter 6, beat 6.0030: the chain feeds "a safety relay, whose outputs are the
+   laser's two interlock loops and the controller's gate". Chapter 8, beat 8.0044: "the hard-wired chain acts
+   first: the safety relay cuts the laser, the scan board drops its gate", with "Scan board's gate: 27-38 µs" on
+   the panel. The relay's third output is its auxiliary contact, which the safety calculation calls "not a safety
+   output"; it goes to IN3, which the Pico's firmware reads. And 27-38 µs is how fast the board drops the gate
+   when the frames stop, not when the chain opens (the relay's 15 ms, then about 2 ms of firmware: the estimate
+   in [item 2](2-sequences.md)). The same
+   script has the right line elsewhere: "People's safety never runs through code" (beat 4.0034), and 515 ms for
+   the laser (beat 4.0060). Found by my helper's survey, read by me. Goes to PR 620: say that the relay opens the
+   laser's two loops and tells the scan controller, which stops the list in firmware.
 
 ### S7. The stop times given to the Laser Safety Officer credit the gate and leave out the laser's own 500 ms (must-fix; documents)
 
 - **Where:** `fast-track/day0/lso-numbers.md` rows 23 to 25, written by `day0/lso_numbers.py` lines 70-72 (PR 294's
   branch); `day0/README.md` section 1.2, the request that sends the sheet.
+- **What was already found (corrected 11:49 UTC):** the assumptions audit (PR 561, Dec 18) has the 20 ms row: its
+  EHS-10 is marked `mismatch`, "400 W x 0.5 s = 200 J (400 J at 1 s), not 8 J", "The LSO table understates the
+  energy on the interlock path by 25x", and it says the /STOP path "is not counted as a safety function"
+  (`assumptions-audit/assumptions.csv` line 182). I had not read it and wrote this finding as mine. Its row
+  CTL-02 leaves a decision open: "what must carry the stop (K3 to the card, the gate)", and "if the beam must be
+  off in under 500 ms with one channel failed, the gate/K3 path must carry it alone". From the board's side the
+  answer is that it cannot: with this board K3's hardware stop is gone, IN3 is read by firmware, and the laser's
+  maker rules its gate input out for safety. What this review adds is that half, the 1 ms row, and the date.
 - **What it says:** "Energy on a stationary spot before the beam stops: laser gate (12 µs) and wiring, 1 ms:
   0.4 J", "safety relay into the laser's interlock loop, 20 ms: 8.0 J", "a slow path, 100 ms: 40.0 J".
 - **What goes wrong:** the 1 ms row is this board's gate output. Edison's answer, the board's own spec and the

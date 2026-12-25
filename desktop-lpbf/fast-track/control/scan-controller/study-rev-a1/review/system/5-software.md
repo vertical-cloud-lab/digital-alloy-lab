@@ -176,6 +176,11 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     1 s wait, and no mark, passes the controller's rules and runs with the gate low throughout and the analog
     output at the set value for the whole second (same script: 100,000 frames at the asked code, none with the
     gate on). That is S3's first test. No command builds such a list today.
+18. **A known gap that is not mine: requirement FW-2 against the board** (added 11:49 UTC). The firmware requirements
+    ask for the gate to drop within 30 µs of the frames stopping; the board's simulation gives 27 to 38 µs. PR 620's
+    storyboard already shows it as a gap (chapter 6, beat 6.0014: "The requirement and the board disagree"), and
+    beat 6.0018 notes that the bench gate has no numeric pass mark for the watchdog tests. Nothing in the machine
+    depends on those 8 µs: the requirement is the thing to change. For issue 550's requirements and PR 649's list.
 
 ## 5. What I did not check
 

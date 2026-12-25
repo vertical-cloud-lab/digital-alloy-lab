@@ -30,7 +30,7 @@ spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
 
-## What the procedures thread had already found (added 11:39 UTC)
+## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 
 I read PR 505's procedure drafts late, at 11:30 UTC, after all seven items were written. They were revised for
 this board on Dec 18, and they had found several of these gaps a week before I did. I had written S1's software
@@ -48,13 +48,22 @@ on Dec 17, PR 294 on Dec 23.
 | Item 6, the laser's BNC | "Never a function generator, a jumper or a wire on the laser's modulation input"; the control README's generator test is ruled out (`06d` rule 12; finding 26) | the control README still has the test | a tag on the lead; S6's measurement with the laser off |
 | S10, which computer | the board "drives the head from the Pi 5"; "the Pi 5 (C2), which runs `ftctl`" (`01-receiving.md`; `06e` section 2) | – | corrected earlier from PR 510 |
 
+Two more threads, read by my second helper and then checked by me at 11:49 UTC:
+
+| Here | Already found, and where | Still open? | What this review adds |
+|---|---|---|---|
+| S7, the LSO's stop times | **PR 561, the assumptions audit (Dec 18)**, row EHS-10, marked `mismatch`: "400 W x 0.5 s = 200 J (400 J at 1 s), not 8 J", "The LSO table understates the energy on the interlock path by 25x", and the /STOP path "is not counted as a safety function" (`assumptions-audit/assumptions.csv` line 182; `areas/EHS-notes.md` lines 20-22) | yes: the sheet on PR 294's branch (Dec 23) still has the 20 ms row | the sheet's 1 ms row credits this board's gate; with this board the request's "/STOP ... stops in hardware" no longer holds at all (IN3 is read by firmware); and an answer, from the board's side, to the audit's open decision CTL-02 ("what must carry the stop (K3 to the card, the gate)"): neither can |
+| S6, the gate's level | **PR 561**, rows CTL-03 (`inconsistent`) and CTL-04: the figures are from IPG's 24-pin guide, "the 2015 EOS unit's connector and a YLR-SM sheet not read"; "whether this unit has an analog input at all is unknown" | yes | the guide's text searched (no BNC, no 15-pin connector); what 12 V does to a TTL or a 50 Ω input; the rule that holds J3 back |
+| S1 and S4 | **PR 620, the every-step video's storyboard (Dec 22)** shows both as gaps on screen: the heartbeat's "USB GPIO adapter" is open, and "Not designed: a PERMIT RESET button on the interlock station" | yes | as above |
+
 Theirs, and new to this review: a **P1 BYPASS test plug** for closed-box commissioning before the gas system exists
 (`06d` rule 12, question LSO-L4; now in [item 4](4-safety-split.md) and [item 6](6-people.md)), and a **lockout
 row for any work on the board**, which changes what a board swap costs (`06f-lockout-tagout.md` section 4; item 6
 section 5.1).
 
 Not in PR 505 or PR 508, in the passages I read (the board's passages of P-01, P-06a to P-06f, the questions and
-README section 4; PR 508's README sections 5 and 6): S2's default mask, S3, S5, S6, S7, S9, S12 and S13.
+README section 4; PR 508's README sections 5 and 6), nor in the helper's survey of PR 561, PR 562, PR 564 and
+PR 620: S2's default mask, S3, S5, S9, S12, S13 and the gate half of S7.
 
 ## Findings so far
 
@@ -274,6 +283,9 @@ the software are in [item 5](5-software.md) section 4.
   read as if nobody had planned that measurement. What is missing is narrower: the board's spec and the
   machine-fit review treat 12 V as settled; nothing says that J3 stays unplugged until that row of the table is
   filled in; and nothing says which result would call for a change at the board.
+- **What the assumptions audit already says (added 11:49 UTC):** PR 561's rows CTL-03 and CTL-04 (Dec 18) mark the
+  gate figures as taken from the 24-pin guide with "the 2015 EOS unit's connector and a YLR-SM sheet not read",
+  and say "whether this unit has an analog input at all is unknown".
 - **What I add:** that guide is not the EOS variant's. It is IPG's generic YLR-series guide (April 2015, Rev. B):
   its interface is a 24-pin Harting connector, and its text has no BNC, no 15-pin connector and no M12. Only the
   reseller's file name says "eos". The lab's laser has a BNC, a DA-15 and M12 interlock and reset connectors, and no
@@ -317,6 +329,12 @@ against the sheet's 8 J). The request that sends the sheet also says the scan ca
 which was the RTC4's /STOP input; this board's IN3 is read by firmware only. The Pareto safety study's newer
 table already has the 500 ms row. No change to the board. Goes to PR 294 (`day0/lso_numbers.py`,
 `day0/README.md` section 1.2) and PR 500's thread.
+
+**Corrected 11:49 UTC: the second half of this was already found.** The assumptions audit (PR 561, Dec 18) marks its
+row EHS-10 as a mismatch: "400 W x 0.5 s = 200 J (400 J at 1 s), not 8 J", "The LSO table understates the energy
+on the interlock path by 25x". I had not read the audit and wrote the whole finding as mine. What this review adds
+is the gate half (the 1 ms row and the "/STOP" sentence, which this board changes) and the date: a week later the
+sheet is unchanged, and the request it goes with has not been sent.
 
 ### S8. The purchase plan defers the percent-O2 sensor, and the control program cannot run without it (should-fix; purchases and supervisor)
 

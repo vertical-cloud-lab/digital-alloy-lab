@@ -95,10 +95,11 @@ The circuit itself needs nothing from this review: it does not use the board, an
 
 | # | Change | File | Finding | Rating |
 |---|---|---|---|---|
-| D1 | The stop times for the Laser Safety Officer: the safety function's 515 ms and 1,015 ms, the gate path marked "not counted", the hazard distances' √2 | `fast-track/day0/lso_numbers.py` (lines 70-72), `day0/lso-numbers.md` | S7 | must-fix, before the request is sent |
+| D1 | The stop times for the Laser Safety Officer: the safety function's 515 ms and 1,015 ms (the assumptions audit, PR 561, already has this as EHS-10), the gate path marked "not counted", the hazard distances' √2 | `fast-track/day0/lso_numbers.py` (lines 70-72), `day0/lso-numbers.md` | S7 | must-fix, before the request is sent |
 | D2 | The request's "/STOP ... stops in hardware" sentence, and the same wording in the safety calculation and the control README | `day0/README.md` section 1.2; `install/safety-pl.md` lines 88-89 and 283-290 (PR 500); `control/README.md` lines 152 and 394-395; `control/io-list.csv` rows S-13 and S-16 | S7 | must-fix for the request; later for the rest |
 | D3 | The question for the LSO about the lid: put it as "a firmware stop of about 17 ms (estimate) on an output that is not a safety output", not "the K3 path's millisecond stop" | `install/safety-pl.md` section 7 | S7 | should-fix |
 | D4 | Record that "lasing needs chamber O2 below the set point" (GAS-06) rests on the supervisor and this board's permit, neither rated, and whether that is enough for the powder in use | PR 500's thread; `pareto/safety/README.md` GAS-06 | [item 4](4-safety-split.md) | should-fix, a decision |
+| D6 | The every-step video's script: the safety relay's outputs are the laser's two loops; it tells the scan controller, which stops the list in firmware. And 27-38 µs is the frame watchdog's time, not the answer to an open chain | PR 620, `video/every-step/ch6/STORYBOARD.md` beat 6.0030 and `ch8/STORYBOARD.md` beat 8.0044 | [item 4](4-safety-split.md) section 4, point 8 | should-fix; wording |
 | D5 | State P1's limits where it is described: it reads "OK" from valve-open until the cell has caught up, and it is only as good as the analyzer's relay setting | `control/custom-control/gate-permit-board.md` | item 1 | later |
 
 ## 6. Purchases and decisions: PR 294's thread
