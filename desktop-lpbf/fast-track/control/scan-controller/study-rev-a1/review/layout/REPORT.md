@@ -1,0 +1,173 @@
+# Round 2 layout and order files: review before a re-order
+
+Review asked for on PR 653, done on 2026-12-25 from the files in [`../../round2/`](../../round2/) (board
+`round2.kicad_pcb`, order zip `rev-a1-round2-gerbers.zip`) with rev A's released BOM and placement file
+(`kicad/out/jlc/`). KiCad 9.0.8 on Linux. Nothing in `round2/`, `round3/` or `kicad/` was edited; fixes are patches in
+[`fixes/`](fixes/).
+
+Each finding says where it is, what goes wrong, how sure I am and the smallest fix. **Verified** means measured or
+read in this review, with the method named. **Suspected** means a judgment that was not measured.
+
+## Answer
+
+**Order round 2 after one named fix: change U50's part number from C16360 to C2859595 in the BOM**
+([`fixes/01-u50-part-number.patch`](fixes/01-u50-part-number.patch)). C16360 has no stock, so the order cannot be
+placed as the files stand. The board itself needs no change to be ordered: its copper matches the schematic with no
+short and no open, every part lands on its pads the right way round, and nothing in it is worse than rev A.
+
+If the layout is opened again before the order, findings 2, 3 and 4 below are the ones worth an hour. None of them
+is a reason to hold the board.
+
+Round 3 on top of round 2 (item 7) is still being laid out as this is written; section 7 will say how far it got.
+
+## 1. What stops an order
+
+| # | Where | What goes wrong | How sure | Smallest fix |
+|---|---|---|---|---|
+| 1 | BOM line 82, U50 = C16360 (TI SN74LVC1G02DBVR) | JLCPCB and LCSC both show 0. JLC cannot quote the assembly with this line | Verified: read from JLC's parts library at 07:17, 07:52 and 07:57 UTC and from LCSC | BOM line to **C2859595** (TI SN74LVC1G02DBVT: the same chip on a 250-piece reel, 583 in stock, minimum 1). The placement row does not change. Patch 01 |
+
+C7394016 (UMW) is **not a true drop-in**, though it would work here: same pinout and package, but CMOS input
+thresholds (0.7 and 0.3 × VCC against TI's 2.0 V and 0.8 V), 85 °C against 125 °C, 7.6 ns against 4.5 ns, and no CDM
+rating. Both data sheets were read. [`stock/REPORT.md`](stock/REPORT.md) has the comparison, the ranking of four
+candidates and the stock of all 84 BOM lines.
+
+## 2. Findings that do not stop an order
+
+| # | Where | What goes wrong | How sure | Smallest fix |
+|---|---|---|---|---|
+| 2 | 5 V rail. C4 and C5 (22 µF each) are at (22.6, 24.3) and (26.9, 28.6), beside the unfitted U2. The buck (U1, L1) is at (152, 37) and (160, 38) | The buck has no output capacitor at its inductor. The rail is 0.4 mm track with no pour. Along the copper from L1's output pad, the first capacitor on the rail is C33 at 62 mm, then C18 at 106 mm, and C4 and C5 at 173 and 178 mm. Only C10 (10 µF) is near, behind diode D3. **Rev A is the same** (171 and 176 mm). A model gives steady switching at about 420 kHz with about 32 mV peak-to-peak at the inductor (21 to 48 mV over the assumptions tried), 10 mV at PS2, 8 mV at PS1 and 2 mV at TP2, against 4 mV everywhere with C4 and C5 at L1 | Distances: verified from the board's tracks on both boards (`scripts/rail_path.py`). Ripple: a model, not a measurement ([`buck/`](buck/)). Cause: verified by reading `gen_pcb.py`: its rule puts a capacitor with no local net beside the nearest IC on the same rail, U1 has no pin on +5V, and L1 counts as a passive part | Not needed for round 2 to work. On the rev A boards, scope the rail at D3 or L1; TP2 is at the quiet end and will look clean. For a re-spin: C4 and C5 next to L1's output pad. There is a free strip 2.4 mm wide right of L1 (x 163.3 to 165.7, y 34.5 to 41.5), enough for one 1206 turned 90°. For a regenerated board, patch 03 |
+| 3 | 18 vias, among them U41.4, U42.4, U43.4, U44.4 (hole 0.102 mm from the pad), U10.8 (0.109), U51.2 (0.122), U12.3 (0.129), and 11 more at 0.15 to 0.16 mm | The hole is closer to a soldered pad than 0.2 mm; for the first seven the via's ring still lies under the pad's end (they did not move from rev A). The vias are covered by solder mask, and JLC's smallest mask web is 0.10 mm, so there is no margin if the mask is off by its tolerance: a little solder can run into the hole. JLCDFM's assembly check no longer lists them (the README reports 4 results, all under U1) | Verified two ways: from the Gerbers (`scripts/via_pad_distance.py`) and by KiCad's DRC with the rule raised from 0.10 to 0.20 mm (18 hits, the same vias) | Rerun the via mover with 0.20 mm. Order **tented** vias; JLC's "plugged" option asks for 0.35 mm from mask openings, which most vias here don't have |
+| 4 | 11 small parts: R2, R5, R11, R13, R16, R52, R63 (0603) and C10, C12, C18, C41 (0805). Close-up: [`img/r2_fb_via.png`](img/r2_fb_via.png) | The mover put a via in the gap between the part's own two pads, 0.15 to 0.20 mm from the other pad and partly under the body. Rev A had none there (its vias were in the pads). The copper spacing rule is met and the via is under mask, so only a mask flaw or a solder ball could join the two. The one that matters is **R2**: its ground via is 0.16 mm from the feedback pad, and feedback shorted to ground sends the 5 V rail toward the input voltage | Verified from the board files (`out/vias_between_pads.json`: 0 in rev A, 25 in round 2, 11 of them closer than 0.3 mm to the other pad). The consequence at R2 is from the LM5164's control law, not simulated | Tell the mover to keep out of the gap between a two-pad part's pads, or move these 11 by hand (there is free copper beside each). If only one is moved, move R2's |
+| 5 | Final gate AND, U57. Close-up: [`img/u57.png`](img/u57.png) | The reroute changes which copper sits next to which around the most important gate. New: a +3V3 via under the body, 0.17 mm from the PERMIT pad (pin 6); the GATE_DRV and DWELL_WIN vias side by side, rings 0.20 mm apart; a GATE_FINAL via 0.18 mm from a ground via. All under mask and within the rules. +3V3 to PERMIT is the same pair as pins 5 and 6, so it adds no new fault. GATE_DRV to DWELL_WIN is a new neighbor pair (they are not adjacent pins): bridged, the two gate outputs would fight and the dwell limit could be lost | Verified from the board files (`out/via_other_net.json`: vias within 0.20 mm of another net's pad 28 → 47; other-net via pairs within 0.30 mm 4 → 12). The effect of a bridge is reasoning, not simulation | For the gate review's fault list. In a re-layout, set the two vias 0.5 mm or more apart. Round 3 redoes this corner anyway |
+| 6 | Buck input: C3 (2.2 µF ceramic) to U1 pin 2 | The switching current's capacitor reaches the VIN pin through two vias and an inner-layer track: 5.4 mm in rev A, 7.6 mm in round 2, because the +24V via moved from C3's pad to between its pads. The electrolytic C1 is 3.2 mm away on the top layer, but it is the wrong part for fast edges. Expect a little more ringing on the switch node; at 24 V in and under 1 A this is far inside the part's ratings | Path verified (`scripts/rail_path.py`). Ringing suspected, not modeled | None for round 2. On a re-spin, put C3 at U1's pins 1 and 2 on the top layer |
+| 7 | Silkscreen | Round 2's silkscreen is rev A's with "rev A1" in the title. None of the rev A1 silkscreen changes listed in `design/spec.md` are in it: no test point carries its signal name (only "TPnn"), J3 and J4 have no pin numbers, 48 reference texts overlap another, 91 lie partly under another part's outline, and all 226 are 0.8 mm high with 0.12 mm lines (JLC's page asks 1.0 mm and 0.15 mm) | Verified by script on the board file (`scripts/test_repair.py`) | Bundle the spec's list into the re-order if the layout is opened. Check legibility on the rev A boards when they arrive: they carry the same text |
+| 8 | `kicad/assembly_checks.py`, the order gate | It fails round 2 on `paste`: A1's TP2 and TP3 have no paste. That is intended and right (the Pico 2 data sheet lets unused test points stay unconnected), but `export.py` will refuse to write order files | Verified by running the gate on Linux, where its DRC step also runs (and passes) | Patch 02 adds the override with the count pinned at 2 |
+| 9 | A1, Raspberry Pi Pico 2 (C41407547); L1 (C83451) | 34 Pico 2 left at JLC (395 on Dec 17); L1's part fell 39 % in two days | Verified live | Order soon. Alternatives are in the stock report |
+| 10 | D5, D9 (red), D6 (yellow) | JLC's library numbers these LEDs anode-first, so its pin-1 dot is at the opposite end from the other nine LEDs. The placement file is right: the cathode lands on the ground pad | Verified twice from JLC's library records | None. If JLC offers to turn them, decline |
+
+## 3. Checked and found fine
+
+| What | How | Result |
+|---|---|---|
+| The order zip is what the board file plots | Re-plotted `round2.kicad_pcb` with `export.py`'s options and compared all 14 files | Identical apart from the date, the version text and line endings |
+| Netlist from the Gerbers and drill files alone | Two independent ways: my own Gerber reader (copper overlap per layer, joined by plated holes), and gerbv bitmaps at 20 µm per pixel with pixel connectivity. Pad positions come from the board file because the Gerbers carry no net or pin attributes; net names come from a fresh netlist of the schematic | 164 nets, 683 pins, **0 shorts, 0 opens** both ways. No copper group without a pad, no plated hole touching no copper. Two planted faults (one open on GATE_OUT, one bridge on U57 pins 4 and 5) were both caught |
+| Every difference from rev A | Board files object by object (`scripts/compare_boards.py`), then the two Gerber sets picture by picture (`scripts/gerber_image_diff.py`) | See section 4. Every differing spot in the Gerbers ties to a listed change |
+| All 190 fitted parts: footprint, pin 1, polarity, rotation | JLC's library footprint for each part number placed from its placement row; makers' pin tables against the schematic | 190 of 190 land on their pads. [`footprints/REPORT.md`](footprints/REPORT.md) |
+| J1, J3, J4 holes | KEFA's drawings, read twice | 1.60 mm and 1.40 mm are the maker's own "PCB hole" figures; the drill file has 1.6 × 2 and 1.4 × 9 |
+| KiCad DRC with schematic parity | `kicad-cli pcb drc --schematic-parity --all-track-errors` | 0 errors, 0 unconnected, 0 parity. 100 warnings: 85 silkscreen over copper, 12 silkscreen near the edge, 2 slivers on In2.Cu, 1 loose track end 0.1 mm long at (81.18, 30.10) |
+| Vias in pads | From the Gerbers | 294 holes in or touching a pad in rev A, 4 in round 2 (U1's thermal vias, intended) |
+| Isolation between the four domains | Smallest copper gap per domain pair on each layer, from the Gerbers | 3.5 mm across every barrier on every layer; 0.94 mm only at PS1 and PS2 (pins 2 and 3 of the isolated converters). Identical to rev A, pad for pad |
+| Spacing, rings, holes, edge, against JLC's published limits | From the Gerbers (`scripts/copper_checks.py`) | Different-net copper 0.15 mm at the closest (JLC 0.09). Via ring 0.15 mm. Hole wall to other-net copper 0.30 mm (JLC 0.2 to 0.3). Holes 0.265 mm apart at the closest, two ground vias (JLC 0.2). Copper 0.65 mm from the edge (JLC 0.2) |
+| Thin copper and slivers | Copper narrower than 0.15 mm and longer than 0.3 mm, each layer | None on either board. KiCad's two "slivers" are wedge tips 0.2 × 0.04 mm |
+| Ground plane and return paths | Slots in the In1 plane; track length not over its reference plane | Longest slot that isn't a barrier: 3.7 mm (rev A 6.3). Track not over its reference: top 183 mm of 1532 (rev A 107 of 1184), bottom 304 of 1018 (rev A 255 of 948). More than rev A in step with the added track, no long new run |
+| Decoupling | Distance from every capacitor's ground pad to its ground via | Within 0.45 mm of the pad edge for all but C19 (1.8 mm) and C66 (1.3 mm). The moves added 0.4 to 1.4 mm per pad |
+| Thermal relief | Pad-to-pour connection of every pad | Spokes (0.4 mm, gap 0.3 mm) on every pad, through-hole pins included, except the three that should be solid: U1's and U22's heat pads and the mounting holes |
+| Neck-downs | Narrowest track per net, both boards | Unchanged except +24V, 0.6 → 0.3 mm on a 1.8 mm stub that feeds only R4 (100 kΩ) |
+| RS-422 pairs to the scan head | Length of both lines of each pair | 22 to 35 mm, mismatch up to 11 mm (rev A up to 10 mm): nothing at 2 MHz |
+| Copper balance | Copper share per layer | Top 81.8 %, In1 89.4 %, In2 79.6 %, bottom 85.3 %; each within 1 % of rev A |
+| Solder mask and paste | Openings against pads, from the Gerbers | Mask openings are pads only (733 front, 102 back), so every via is tented on both sides. Paste apertures 610 → 608 (TP2, TP3) |
+| Test points | 24 pads of 1.5 mm | Nearest other pad 1.27 mm or more. See section 6 |
+| Rework room | Gap from each part's pads to the nearest other part's pads | Smallest 0.73 mm, median 1.3 mm, none under 0.5 mm |
+
+The board has no crystal and no USB traces: both are on the Pico module.
+
+## 4. Round 2 against rev A: every difference, explained
+
+Found by comparing the two board files object by object, and confirmed from the order Gerbers alone: 11 layers of
+each set rendered at 20 µm per pixel and compared. Edge cuts, back paste and back silkscreen are identical. On the
+other layers every differing spot lies at a change in this table, apart from 146 specks of under 0.006 mm² along
+pour outlines, which shrink to single pixels when re-rendered at 2 µm per pixel (the same outline rounded
+differently). Picture: [`img/gerber_diff_layers.png`](img/gerber_diff_layers.png).
+
+| Difference | Count | Why |
+|---|---|---|
+| Footprints | 0 of 226 changed in reference, value, footprint, position, rotation, side, fields or drawing | Round 2 keeps the placement, so rev A's placement file still fits |
+| Pads of J1 | 2 pads: hole 1.4 → 1.6 mm, pad 2.08 → 2.4 mm wide | The maker's hole size (KEFA KF2EDGR-5.08: Ø1.60 +0.10/−0). The pad grew to keep the ring: 0.34 → 0.40 mm. Pad-to-pad gap 3.00 → 2.68 mm |
+| Pads of J3, J4 | 9 pads: hole 1.2 → 1.4 mm, pad 1.8 → 2.1 mm wide | The maker's hole size (KF2EDGR-3.81: Ø1.40 +0.10/−0; the 0.8 mm square pin is 1.13 mm across its corners, so 1.2 mm left 0.07 mm). Ring 0.30 → 0.35 mm, gap 2.01 → 1.71 mm |
+| Pads TP2, TP3 of A1 | paste layer removed | The Pico's USB test pads, 0.5 mm apart: no paste, so they cannot bridge |
+| Vias | 343 → 351: 52 unchanged, 278 moved by 0.3 to 2.6 mm (median 0.9), 13 removed, 21 added; sizes unchanged | The via mover takes each via out of its pad. Where a via could not simply slide (the Pico's north row, U57, U23), it removed the via and made the connection again: 8 north-row nets now leave the pad northward to a via at y = 2.5 mm, cross under the pad row on the bottom layer, and come up at y = 9.2 mm under the module ([`img/pico_north_row.png`](img/pico_north_row.png)) |
+| Tracks | 1122 → 1662 segments: 1084 unchanged, 38 removed (326 mm), 578 added (838 mm: top 444, In2 302, bottom 92). Half of the added segments are under 0.9 mm long | Stubs from each pad to its moved via, in the net's own width, and the re-made connections above. Longest re-laid runs: XY_SYNC on top (one 85 mm segment replaced by the same run with a 0.1 mm jog past a moved via), DAC_SCLK on In2 (64 mm) |
+| Net lengths | 84 nets changed; their total 4529 → 5041 mm. Largest: GND +82, +3V3 +40, GND_L +30, GND_H +28 | Same cause |
+| Pours | Refilled. Ground pour area: top 7107 → 7009 mm², In2 7040 → 6937, bottom 7836 → 7729; the In1 plane 8553 → 8543 | Pours pull back from the new vias and stubs. Four strips between tracks lost their connection and were dropped as islands: In2 near (100, 9), (93, 14) and (142, 32), bottom near (105, 24); 110 mm² in all |
+| Front and back mask | 14 spots, 9.9 mm² each side | The larger J1, J3, J4 pads. No via opening on either board |
+| Front paste | 2 apertures fewer, 4.3 mm² | TP2, TP3 |
+| Front silkscreen | 17 spots, 32.6 mm² | The title, and the J1, J3, J4 outlines, which the plot clips to the larger pad openings |
+| Drill file | Tools 1.2 mm × 9 and 1.4 mm × 2 become 1.4 mm × 9 and 1.6 mm × 2; 343 → 351 via holes. Round 2's zip has no drill-map files (rev A's had two) | J1, J3, J4. The maps are drawings, not needed for fabrication |
+| Title text | "rev A" → "rev A1" | |
+| Not changed | Board outline, stackup, design rules, net classes, project file (identical), every net's membership | |
+
+## 5. Design-check tools run on both boards
+
+| Tool | Rev A | Round 2 |
+|---|---|---|
+| KiCad DRC, round 2's rule file, schematic parity on | 199 via-in-pad errors (KiCad's cap per type), 0 unconnected, 0 parity; 81 + 12 silkscreen warnings | 0 errors, 0 unconnected, 0 parity; 85 + 12 silkscreen warnings, 2 slivers, 1 loose track end |
+| KiCad DRC with the via rule at 0.20 mm | not run | 18 hits (finding 3) |
+| KiCad ERC on the schematic | 1 warning that is the design's: A1 pin 3 (GND) and pin 33 (AGND) are both power outputs on one net. 232 library messages come from the runner having no symbol table | same schematic |
+| `kicad/assembly_checks.py` with its DRC step | `via_in_smd_pad` FAIL 291, the rest pass or warn | `kicad_drc` pass, `via_in_smd_pad` pass (0 of 351), `bom_lcsc` pass, `solder_mask` pass, **`paste` FAIL 2** (finding 8); warnings: 19 through-hole to surface-mount pairs under 2.5 mm, no fiducials, 127 silkscreen items near pads |
+| The pcb-design skill's `order_files_check.py` (PR 650) | not run | all ok; one "look": U22's placement point is 1.2 mm from the center of its pads, which is JLC's origin for that package |
+| gerbv 2.10 | loads and renders all layers | same; used for the bitmap netlist and the picture comparison |
+| My Gerber checks (`scripts/`) | 0 shorts, 0 opens; 294 holes at pads | 0 shorts, 0 opens; 4 holes at pads |
+
+Not run: JLCDFM and other vendors' online checkers. The ground rules say not to contact JLCPCB or any vendor, and an
+upload is a contact. The README reports JLCDFM's result for round 2 (4 results, down from 268); my Gerber count of
+holes at pads (294 → 4) agrees with it.
+
+## 6. Test and repair
+
+- **Test points:** 24, each a bare 1.5 mm pad, 1.27 mm or more from any other pad. Nets covered: +12V_L, +24V, +3V3,
+  +3V3_H, +5V, +5V_L, AOUT, ARM, DAC_OUT, DWELL_WIN, GATE_DRV, GATE_FINAL, GATE_OUT, GATE_REQ, GND, GND_H, GND_L,
+  P2_OK, PERMIT, WD_HB, XY_CLK, XY_SYNC, XY_X, XY_Y.
+- **No test point:** 0V_F, +5V_H, P1_OK, NFAULT, IN1 to IN4, BUCK_SW, and the Pico's RUN pin (A1 pin 30 has no net).
+  The logic side has one ground point (TP3, at the right edge), far from the gate chain in the middle.
+- **Labels:** no test point's signal name is printed; see finding 7.
+- **Probe room:** TP1 (24 V) is 1.35 mm from C1's can, TP3 (GND) 1.5 mm from L1, TP43 to TP45 (AOUT, GATE, GND_L) 1.8
+  to 2.3 mm from J3's body. A probe tip from above reaches all of them; a hook clip will not hold on a flat pad.
+- **Iron room:** 0.73 mm between neighboring parts' pads at the tightest, 20 of 214 parts under 1.0 mm. Closest to a
+  tall part: C19 (0.8 mm from PS1), R68 and D7 (1.0 mm from PS1), C18 and C33 (1.2 mm from PS1 and PS2), R5 (1.2 mm
+  from C1). Each can still be reached from its other side.
+- **Through-hole pins** all have thermal spokes, so J1 to J4, PS1 and PS2 can be reworked with an ordinary iron.
+- **The moved vias** make rework a little easier than rev A: no via is inside a pad to pull solder away.
+
+## 7. Round 3 laid out on top of round 2
+
+In progress. The attempt and its result will be in [`round3-layout/`](round3-layout/).
+
+## 8. Checked a second way
+
+| Finding or result | First way | Second way | Agree? |
+|---|---|---|---|
+| 0 shorts, 0 opens | Vector Gerber netlist | gerbv bitmap netlist; and KiCad's own DRC connectivity | Yes |
+| The difference list | Board files | Gerber pictures | Yes: no unexplained spot |
+| U50 has no stock; C2859595 has | Script read of JLC and LCSC | My own request per part, 5 minutes later | Yes |
+| UMW's thresholds | Helper's reading of the data sheets | My own reading of the two PDFs | Yes |
+| C4, C5 far from L1 | Path search on round 2's tracks | The same on rev A's tracks; the cause found in `gen_pcb.py`; U2, C12, C13, J6 confirmed unfitted | Yes |
+| Ripple about 32 mV | ngspice model | Hand estimate: 0.3 A of ripple current into about 0.1 Ω of track and capacitor impedance at 420 kHz gives 30 mV | Yes, as an order of magnitude |
+| 18 vias with the hole under 0.20 mm from a pad | Gerbers | KiCad DRC with the rule raised | Yes, the same 18 |
+| LED polarity | Helper's landing script | My own reading of JLC's pad positions and pin names | Yes |
+| J1, J3, J4 hole sizes | Helper's reading of KEFA's drawings | My own reading | Yes |
+| README's round 2 results | | KiCad 0/0/0: same. No via within 0.10 mm of a pad: same (closest 0.102 mm). `paste` fails for two pads: same. One 0.1 mm track end and two slivers: same | Yes. Crosstalk and temperature were not rerun |
+
+## 9. Not checked, or could not confirm
+
+- JLCDFM and JLC's own placement preview (vendor tools; not run).
+- How JLC's feeders present each reel: JLC's library footprint is taken as its reference for rotation.
+- J2's pin-out against the scan head's manual. It matches `design/spec.md`.
+- Whether JLC holds parts from the first order for a re-order (needs the account).
+- The ripple and ringing numbers are models. The rev A boards can settle both with a scope.
+- The crosstalk and temperature simulations the README cites were not rerun.
+- Mask registration at JLC is not on its capabilities page; finding 3 assumes it can use up the 0.10 mm web.
+
+## 10. Files
+
+- [`fixes/`](fixes/): three patches, checked with `git apply --check` against the branch, not applied.
+  `01-u50-part-number.patch` (BOM and `jlc_parts.py`), `02-order-gate-bare-test-pads.patch`
+  (`order-overrides.json`), `03-generator-buck-capacitors-at-l1.patch` (`design.py`; it only takes effect when the
+  board is generated again, which places and routes everything anew, so it is for rev B and not for round 2).
+- [`stock/`](stock/), [`footprints/`](footprints/): items 4 and 3, each with its own report, tables and scripts.
+- [`buck/`](buck/): the 5 V rail model (`buck_rail.py`, needs ngspice), its figure and numbers.
+- [`scripts/`](scripts/): `dump_board.py` (board file to JSON), `compare_boards.py`, `gerber_lib.py`,
+  `gerber_netlist.py`, `raster_netlist.py`, `negative_control.py`, `gerber_image_diff.py`, `copper_model.py`,
+  `copper_checks.py`, `via_pad_distance.py`, `via_other_net.py`, `layout_review.py`, `rail_path.py`,
+  `test_repair.py`, `rework_room.py`, `closeup.py`.
+- [`out/`](out/): each script's result as JSON. [`img/`](img/): close-ups.
+- Raw vendor records and data sheet PDFs are not in the repository; the reports link them.

@@ -1,0 +1,22 @@
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/jlc_parts.py
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/jlc_parts.py
+@@ -90,7 +90,7 @@
+     ("1uF 50V X7R", "C_1206_3216Metric"): ("C1848", "basic, 50 V X7R"),
+     ("3.3uF 50V X7R", "C_1206_3216Metric"): ("C342695", "no basic; TDK C3216X7R1H335KT000E, 50 V X7R"),
+     # logic: TI originals (they're in the gate-permit chain), clones noted as fallbacks
+-    ("74LVC1G02", "SOT-23-5"): ("C16360", "TI SN74LVC1G02DBVR; fallback UMW C7394016 if TI stock runs out"),
++    ("74LVC1G02", "SOT-23-5"): ("C2859595", "TI SN74LVC1G02DBVT, the 250-piece reel of the DBVR (C16360, 0 in stock on 2026-12-25); UMW C7394016 only as a last resort: CMOS input thresholds, 85 C"),
+     ("74LVC3G14", "VSSOP-8_2.3x2mm_P0.5mm"): ("C98856", "TI SN74LVC3G14DCUR (DCU = VSSOP-8 2.3 x 2 mm, 0.5 mm)"),
+     ("74LVC1G11", "SOT-23-6"): ("C22046", "TI SN74LVC1G11DBVR"),
+     ("74LVC1G175", "SOT-23-6"): ("C128412", "TI SN74LVC1G175DBVR"),
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc/scan-controller-bom.csv
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc/scan-controller-bom.csv
+@@ -79,7 +79,7 @@
+ CA-IS3722HS,U32,SOIC-8_3.9x4.9mm_P1.27mm,C428879
+ SP3485EN,"U33,U34,U35,U36,U38",SOIC-8_3.9x4.9mm_P1.27mm,C8963
+ EL357N(A),"U41,U42,U43,U44",SO-4_4.4x3.6mm_P2.54mm,C359074
+-74LVC1G02,U50,SOT-23-5,C16360
++74LVC1G02,U50,SOT-23-5,C2859595
+ 74LVC3G14,U53,VSSOP-8_2.3x2mm_P0.5mm,C98856
+ 74LVC1G11,"U55,U57",SOT-23-6,C22046
+ 74LVC1G175,U56,SOT-23-6,C128412
