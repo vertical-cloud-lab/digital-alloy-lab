@@ -33,6 +33,12 @@ the thinnest line holds 57 times its order quantity. A minute later this review'
 that matter: C16360 0 at JLC and 0 at LCSC, C2859595 583 (LCSC 437), L1's C83451 965 (five fewer than at 11:48),
 its alternative C354635 29,406, the Pico 994 (LCSC 960), J2's C77838 460 (LCSC 92).
 
+**And once more at 12:25 UTC**, with the same script, for the thin lines and for round 4's changed numbers: C16360
+still 0 at JLC and 0 at LCSC; C2859595 583 (LCSC 437); the Pico 994 (LCSC 960); J2's C77838 460 (LCSC 92). **L1's
+C83451 was at 864**, about 100 fewer than 37 minutes earlier, which is its fastest fall today. That is still many
+times what five boards need, and C354635 stands behind it. Round 4's numbers: C75547 (Nexperia BSS138P,215) 281,459 at JLC and 281,440
+at LCSC; C92651 (Lite-On 6N137S-TA1-L) 98,145 and 98,185; C23162 (4.7 kΩ, basic) 21.3 million at JLC.
+
 ## What should stop an order
 
 | Line | Part | JLC stock | Needed for 5 boards | What to do |
