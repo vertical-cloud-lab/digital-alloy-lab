@@ -149,9 +149,10 @@ the board.
   public document describes any of them. So the 12 V level, the 6 mA load and the 1-10 V scaling all rest on a
   sibling product. If the BNC is a TTL input, 12 V can damage it. If it is terminated in 50 Ω, the gate reaches
   only 4 V, R34 (an 0603) dissipates 0.64 W, and the gate alone asks 80 mA of a laser-side supply rated 83 mA for
-  everything: the gate then fails dark, at a time nobody can predict. The safety chain has the same gap at the
-  laser end: the wiring plan lands the relay's two outputs on "pins 1-4 and 2-3" of the 24-pin connector this
-  laser does not have (PR 500 and PR 506's ground, noted here because the same document is the source).
+  everything: the gate then fails dark, at a time nobody can predict. The safety chain's laser end has the same
+  source: PR 506's wiring plan already leaves that end of the interlock cable open until the laser arrives, but
+  PR 500's calculation takes the two loops, the 500 ms and the laser's PL d from the generic guide (their ground,
+  noted here because the document is the same).
 - **How I checked:** the helper read the guide (`evidence/laser_head_public.md`, "Read this first" and L2, L3,
   L8). I then downloaded it myself and searched its text: "EOS" 0 hits, "BNC" 0, "15-pin" 0, "M12" 0, "Harting" 4;
   pin 15, "Modulation +", reads "5 to 24 VDC, 6 mA, 20 µs". The laser's panel connectors are in
