@@ -162,7 +162,8 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
 ### 4. The clamp is open at power-up
 
 - **Where:** C76 returns to GND_L, so Q1's gate starts at 0 V and rises with a 10 ms time constant.
-- **What goes wrong:** the clamp is open for 2.2-6.8 ms with the DAC already powered. Nothing follows from that while
+- **What goes wrong:** the clamp is open for 2.2-6.8 ms with the DAC already powered (by hand, 10 ms × ln(5 / (5 -
+  threshold)): 2.2-6.9 ms). Nothing follows from that while
   the DAC8551 powers up at zero scale: AOUT stays at 0.0 V and the gate at 0.0 V (simulated). It matters only if the
   DAC ever wakes at a non-zero code.
 - **Smallest fix:** return C76 to +5V_L. Simulated: open for 0.0 ms. If the DAC did wake at full scale, AOUT would
@@ -172,8 +173,10 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   once.
 - **If the laser side loses its supply with the gate on** ([`stop.py`](stop.py), simulated, logic side still asking):
   the gate stays on until +5V_L has fallen too far for the isolators, 3.3 ms with no hold-up at all and 10.4 ms when
-  the supply drains over 20 ms. AOUT follows 2.4-5.8 ms later. Neither overshoots or comes back. Cutting the board's
-  24 V is therefore not a fast way to stop the laser, which fits the E-stop being separate from this board.
+  the supply drains over 20 ms. By hand: about 20 mA out of the 12 µF on +12V_L is 1.7 V/ms, and the isolators'
+  supply reaches the model's 4 V limit 6 V down, so about 3.5 ms. AOUT follows 2.4-5.8 ms later. Neither overshoots
+  or comes back. Cutting the board's 24 V is therefore not a fast way to stop the laser, which fits the E-stop
+  being separate from this board.
 
 ### 5. Pico pads against 100 kΩ
 
