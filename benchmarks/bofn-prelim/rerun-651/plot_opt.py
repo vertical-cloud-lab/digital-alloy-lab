@@ -69,11 +69,13 @@ def tiered_ceiling(kappa):
     return float(m.group(1)) if m else None
 
 
-def headline(kappa, out):
+def headline(kappa, out, title_extra=""):
     old, new = matched(kappa)
     fig, ax = plt.subplots(figsize=(7.2, 4.6), dpi=200)
     style(ax)
     series = [("pkgfn", BLUE, "pKGFN"), ("tiered", ORANGE, "Tiered screening")]
+    if "tiered_nofloor" in new:  # the fairest baseline: optimized search and no GP scale floor (new only)
+        series.append(("tiered_nofloor", AQUA, "Tiered, GP without floor"))
     ends = []
     for k, col, lab in series:
         if k in old:
@@ -110,7 +112,7 @@ def headline(kappa, out):
     ax.legend(handles=[Line2D([], [], color=INK2, lw=2.2, label="optimized acquisition search (new), ±1 SE"),
                        Line2D([], [], color=INK2, lw=1.6, ls=(0, (4, 3)), label="stored list search (old), same seeds")],
               loc="upper left", frameon=False, fontsize=8.5)
-    ax.set_title(f"Best alloy demonstrated against new spend, κ = {kappa:g}", color=INK, fontsize=10, loc="left")
+    ax.set_title(f"Best alloy demonstrated against new spend, κ = {kappa:g}{title_extra}", color=INK, fontsize=10, loc="left")
     fig.subplots_adjust(right=0.74)
     fig.savefig(out, facecolor=SURF)
     plt.close(fig)
