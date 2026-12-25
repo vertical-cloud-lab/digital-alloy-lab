@@ -1,0 +1,199 @@
+{
+ "um_per_pixel": 20.0,
+ "window_mm": [
+  -1.0,
+  -1.0,
+  167.0,
+  101.0
+ ],
+ "reach_mm": {
+  "copper": 2.5,
+  "other": 1.0
+ },
+ "layers": {
+  "F.Cu": {
+   "pixels_set_a": 33960923,
+   "pixels_set_b": 33950367,
+   "differing_pixels": 31504,
+   "differing_mm2": 12.602,
+   "only_in_a_mm2": 8.412,
+   "only_in_b_mm2": 4.19,
+   "spots": 93,
+   "spots_explained": 74,
+   "outline_rounding_spots": 19,
+   "outline_rounding_mm2": 0.0136,
+   "outline_rounding_largest_mm2": 0.0012,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "In1.Cu": {
+   "pixels_set_a": 37105803,
+   "pixels_set_b": 37105729,
+   "differing_pixels": 43450,
+   "differing_mm2": 17.38,
+   "only_in_a_mm2": 8.705,
+   "only_in_b_mm2": 8.675,
+   "spots": 18,
+   "spots_explained": 17,
+   "outline_rounding_spots": 1,
+   "outline_rounding_mm2": 0.0004,
+   "outline_rounding_largest_mm2": 0.0004,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "In2.Cu": {
+   "pixels_set_a": 33044298,
+   "pixels_set_b": 33080017,
+   "differing_pixels": 98595,
+   "differing_mm2": 39.438,
+   "only_in_a_mm2": 12.575,
+   "only_in_b_mm2": 26.863,
+   "spots": 34,
+   "spots_explained": 25,
+   "outline_rounding_spots": 9,
+   "outline_rounding_mm2": 0.0056,
+   "outline_rounding_largest_mm2": 0.0024,
+   "unexplained": [],
+   "spots_reaching_far": [
+    {
+     "at": [
+      92.48,
+      13.75
+     ],
+     "mm2": 7.028,
+     "bbox": [
+      81.76,
+      13.38,
+      106.78,
+      15.62
+     ],
+     "nearest_change_mm": 0.02,
+     "farthest_pixel_from_a_change_mm": 23.74,
+     "explained": true
+    },
+    {
+     "at": [
+      141.63,
+      32.07
+     ],
+     "mm2": 24.1004,
+     "bbox": [
+      137.7,
+      24.92,
+      142.7,
+      40.06
+     ],
+     "nearest_change_mm": 0.29,
+     "farthest_pixel_from_a_change_mm": 6.97,
+     "explained": true
+    }
+   ]
+  },
+  "B.Cu": {
+   "pixels_set_a": 35401692,
+   "pixels_set_b": 35399774,
+   "differing_pixels": 41578,
+   "differing_mm2": 16.631,
+   "only_in_a_mm2": 8.699,
+   "only_in_b_mm2": 7.932,
+   "spots": 23,
+   "spots_explained": 17,
+   "outline_rounding_spots": 6,
+   "outline_rounding_mm2": 0.0056,
+   "outline_rounding_largest_mm2": 0.0024,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "F.Mask": {
+   "pixels_set_a": 3212166,
+   "pixels_set_b": 3212166,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "B.Mask": {
+   "pixels_set_a": 868923,
+   "pixels_set_b": 868923,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "F.Paste": {
+   "pixels_set_a": 2619176,
+   "pixels_set_b": 2619176,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "B.Paste": {
+   "pixels_set_a": 0,
+   "pixels_set_b": 0,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "F.Silkscreen": {
+   "pixels_set_a": 2837225,
+   "pixels_set_b": 2837225,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "B.Silkscreen": {
+   "pixels_set_a": 0,
+   "pixels_set_b": 0,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  },
+  "Edge.Cuts": {
+   "pixels_set_a": 134609,
+   "pixels_set_b": 134609,
+   "differing_pixels": 0,
+   "differing_mm2": 0.0,
+   "only_in_a_mm2": 0.0,
+   "only_in_b_mm2": 0.0,
+   "spots": 0,
+   "spots_explained": 0,
+   "outline_rounding_spots": 0,
+   "unexplained": [],
+   "spots_reaching_far": []
+  }
+ }
+}

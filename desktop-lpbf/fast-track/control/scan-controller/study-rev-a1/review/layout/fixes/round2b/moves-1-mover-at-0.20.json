@@ -1,0 +1,152 @@
+{
+ "in_pads": 18,
+ "moved": 18,
+ "stuck": 0,
+ "failed": [],
+ "moves": [
+  {
+   "pad": "U1.2",
+   "net": "+24V",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": true
+  },
+  {
+   "pad": "U41.4",
+   "net": "IN1",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.2,
+   "narrow": false
+  },
+  {
+   "pad": "U42.4",
+   "net": "IN2",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.2,
+   "narrow": false
+  },
+  {
+   "pad": "U10.8",
+   "net": "+3V3",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": true
+  },
+  {
+   "pad": "U51.2",
+   "net": "+3V3",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": true
+  },
+  {
+   "pad": "U43.4",
+   "net": "IN3",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.2,
+   "narrow": false
+  },
+  {
+   "pad": "U44.4",
+   "net": "IN4",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.2,
+   "narrow": false
+  },
+  {
+   "pad": "U12.3",
+   "net": "WD_CLR",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.2,
+   "narrow": false
+  },
+  {
+   "pad": "U44.2",
+   "net": "0V_F",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U43.2",
+   "net": "0V_F",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U41.2",
+   "net": "0V_F",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U43.3",
+   "net": "GND",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "SW2.2",
+   "net": "GND",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "SW2.2",
+   "net": "GND",
+   "moved_mm": 0.3,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U42.3",
+   "net": "GND",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U41.3",
+   "net": "GND",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U51.4",
+   "net": "GND",
+   "moved_mm": 1.79,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  },
+  {
+   "pad": "U44.3",
+   "net": "GND",
+   "moved_mm": 0.8,
+   "web_mm": 0.2,
+   "width_mm": 0.3,
+   "narrow": false
+  }
+ ]
+}
