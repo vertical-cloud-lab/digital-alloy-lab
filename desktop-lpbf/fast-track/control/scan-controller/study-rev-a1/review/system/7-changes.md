@@ -245,6 +245,18 @@ PR 505's finding 21 already asks for the first two. The numbers are from `checks
 ## 8. For the reorder decision
 
 - **Nothing here stops a reorder of round 2,** and nothing here needs to be on it.
+- **Round 4 is a drop-in for round 2 from the machine's side (added 13:57 UTC).** Round 4's final board (items 1
+  to 5, with order files at `59c1d57d`) has the same connectors, pins and Pico pin map as rev A and round 2.
+  I compared its circuit source with rev A's (`diff kicad/design.py round4/design.py`): with its RESET switch
+  off, the differences are two resistor values (R8 and R9), three part choices (the gate optocouplers, Q2 and
+  U50's reel), one unfitted footprint (C79) and comments. So the wiring plan, the firmware, the bring-up kit
+  and every row of this list apply to it unchanged. Two of its changes close things this review leans on. Q2
+  closes the one power-up order in which the gate could pulse in front of an enabled laser, the board's 24 V
+  lost and restored ([item 2](2-sequences.md), section 2; the finding and the figures are the gate review's and
+  round 4's: 58 of 1,035 simulated runs on rev A at the worst threshold, 0 of 6,210 on round 4). And its
+  silkscreen names J4's pins and prints "5 V max" at IN4, which is where [item 6](6-people.md)'s wrong-wire
+  cases are. I did not review its layout or order files; those belong to its own run and the layout review.
+  If they hold, I see no reason on the machine's side to order round 2 in its place.
 - **The board is on the critical path for accepting the scan head (added 12:09 UTC; the dates are the budget's and
   the shop review's, on PR 294's branch).** No board is on order: the Dec 18 order was cancelled and refunded on
   Dec 21, and the budget gives about 7 to 10 working days from a new order. An order placed on Mon Dec 28 would

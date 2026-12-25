@@ -48,6 +48,9 @@ board.**
   row W2 now says how to wire the button with that in mind ([item 7](7-changes.md), section 1; updated
   13:53 UTC). Every round keeps the same 5-pin J4, so spares stay alike. Round 4's unfitted footprint at J3
   would take the divider that S6 may call for, if the laser's input turns out to be a high-impedance one.
+  Round 4's final board is a drop-in for round 2 from the machine's side: same connectors, pins and firmware
+  (its circuit source compared with rev A's at 13:57 UTC), and it closes the one power-up order in which the
+  gate could pulse in front of an enabled laser. I did not review its layout or order files.
 
 | | Finding | Rating | Where the fix belongs | State at 13:16 UTC, Dec 25 |
 |---|---|---|---|---|
