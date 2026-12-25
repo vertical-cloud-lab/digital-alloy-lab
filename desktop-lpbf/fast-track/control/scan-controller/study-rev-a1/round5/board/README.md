@@ -1,6 +1,6 @@
 # Round 5, review 1 of 2: the round 4 board and its order files
 
-**Answer (16:57 UTC, Dec 25 2026).** I found no reason for the round 4 board to come back unusable, and no reason
+**Answer (17:03 UTC, Dec 25 2026).** I found no reason for the round 4 board to come back unusable, and no reason
 for the assembler to stop it. There is no must-fix and no should-fix finding on the board or in the order files.
 Every finding below is "later" by `ROUNDS.md`'s definitions, and all but three small ones were already known to an
 earlier review.
@@ -33,7 +33,7 @@ the mask openings).*
 | `round4/order/jlc/scan-controller-cpl.csv` | `bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989` | no |
 | `round4/order/ORDER-FORM.md` | `198fcb9537b16730f424e74c4907b29f52227ec4017e87ba68113b2ccd69925c` | six times, after round 4's adversarial passes 2 to 7 (commits of 15:14, 15:44, 16:04, 16:18, 16:36 and 16:52 UTC). The fourth took in two points of my cold list (C-1's shell overhang and C-4). I read the whole form after the fifth, and the sixth's diff (a note on reading the stock) |
 
-`sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 16:54 UTC.
+`sha256sum -c SHA256SUMS` in `round4/order/` passes (21 files), checked again at 17:03 UTC.
 
 ## Findings
 
@@ -150,6 +150,20 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
    netlist against the pin tables). For every IC the pin names in JLCPCB's own library symbol agree with the
    data-sheet pin map, a reading that does not depend on the helpers'. Heights are from the makers' drawings
    where the cold list names one (PS1, PS2, J2, the terminals) and from KiCad's 3D models for the rest.
+
+   Two more readings of my own, made last because each is a fault this board has had or nearly had
+   (`data/parts_table.md` has every pad's net and hole):
+   - **Each diode's direction in the circuit** (27 diodes and LEDs, from the board's nets). D1 passes +24V_F to
+     +24V. The three one-way TVS diodes have their cathodes on the protected line and their anodes on that
+     island's 0 V: D2 on +24V, D10 on AOUT, D11 on GATE_OUT. D3 passes +5V to the Pico's VSYS. Every LED points
+     toward its 0 V; D41 to D43 are in series with their optocoupler's LED, both pointing toward 0V_F. D51 to D54
+     lie reversed across the four field inputs. The five fitted SM712 arrays have pins 1 and 2 on one RS-422
+     pair and pin 3 on GND_H. The optocouplers' LEDs: anode on pin 1 (EL357N) and pin 2 (6N137S), as the data
+     sheets number them.
+   - **Each through-hole against its pin** (board file and makers' drawings): J1 1.6 mm for 1.0 mm square pins
+     and J3 and J4 1.4 mm for 0.8 mm pins (Kefa's own sizes; rev A's were 1.4 and 1.2 mm);
+     J2 1.0 mm for its 25 contacts and 3.2 mm for its two board locks; PS1 and PS2 1.0 mm for 0.5 by 0.3 mm
+     pins (the makers' size); the three 2-pin headers 1.0 mm for 0.64 mm square pins.
 2. **The order files on their own.** From only the zip, the BOM and the placement file, with JLCPCB's library
    footprint for each part number: 190 designators in the BOM = 190 placement rows = 190 fitted schematic parts;
    634 of 634 JLCPCB pads land on copper; the netlist rebuilt from copper and drill has no open and no short
@@ -162,6 +176,9 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
    TI's 20 mV typical and 12 mV minimum; C7 is at its 3.3 nF minimum), its loops, track and via current, what
    lies under every fast net, the nearest capacitor to each supply pin, isolation, copper per layer, thermal
    relief on every plane-connected through-hole pad, and JLCPCB's fabrication limits (nine distances, all inside).
+   I also drew the two inner layers and the bottom copper from the order Gerbers and looked at them: In1 is four
+   unbroken ground islands, In2 carries the supply tracks between pours, and no copper lies in any barrier strip
+   on any layer except at PS1's and PS2's own pins.
 4. **Assembly.** Paste on all 582 fitted surface-mount pads but the Pico's TP2 and TP3 (deliberate), none on a
    through-hole or unfitted pad. The Pico 2's 40 paste openings are 2.2 by 3.8 mm on 1.6 by 3.2 mm pads (measured
    on the paste Gerber): 163 % of the pad, which is what Raspberry Pi's Pico 2 data sheet asks for (section 3.2,
@@ -172,6 +189,11 @@ All with my own scripts in `checks/`, none of the repository's earlier check scr
    bodies at the placement rows (no overlap; smallest gap 0.83 mm); tall parts beside small ones; the mating
    plugs' widths and reach; the room between the connectors' courtyards along the edge (J2 to J3 25.9 mm, J3 to
    J4 9.8 mm, J4 to J1 4.6 mm; the plugs are no wider than their headers); washers at the mounting holes.
+   Under the Pico 2, which lies flat on the board with bare test points on its underside: no mask opening
+   inside the module's 51 by 21 mm body is over anything but the Pico footprint's own pads, no other part's pad
+   lies there, and the footprint's 13 pads beyond the 40 pins (four for the USB shell, three debug, six test
+   points) have no net, so a touch or a solder joint there connects nothing (`checks/under_pico.py`, measured
+   on the top mask and copper Gerbers).
 5. **A person's look.** Both sides rendered and drawn from the Gerbers, looked at region by region at reading
    size; then one close-up of each of the 74 polarized or keyed parts with pad 1 ringed
    (`checks/polarity_marks.py`), and one of each test point. Every polarized part has a printed mark at pad 1
@@ -229,6 +251,7 @@ changed, no pull request was opened, and nothing was sent to Slack, a vendor or 
 | `checks/draw_board.py` | draws both sides from the order Gerbers, for the look at reading size |
 | `checks/polarity_marks.py` | one close-up per polarized or keyed part, drawn from the order Gerbers with pad 1 ringed; with `tp`, one per test point |
 | `checks/label_checks.py` | the nearest printed text to each test point and to each pin of J1, J3, J4 and J9, with the pad's net; each part reference's distance from its own part and from the nearest other part |
+| `checks/under_pico.py` | bare metal under the Pico 2's body that is not one of its own pads; other parts' pads there; the footprint's pads beyond the 40 pins |
 | `checks/extra_checks.py` | mask opening over every pad; mounting-hole surroundings; the placement file, BOM and drill files against the ones JLCPCB accepted for the Dec 23 order |
 | `img/` | four pictures drawn from the order Gerbers: the top side, the connector edge (two) and the 24 test points |
 | `footprints/A/` | the first helper's record: 18 part numbers against their makers' drawings (`REPORT.md`, `parts.json`, its scripts) |
