@@ -5,6 +5,12 @@ the board, and a wrong or missing firmware cannot produce light, because the las
 has talked to the right firmware. What does not match is the sequence around the board's two latches and its two
 heartbeats: S1, S4 and S5, and the smaller items in section 4.**
 
+**State after PR 556's fixes of Dec 25 (added 12:56 UTC).** This item describes the branches as they stood on the
+morning of Dec 25, with PR 556 at `efac29e0`. Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's
+side of S1 to S5, S11, S12 and B1, and I re-ran each fix. The [README](README.md)'s first table has every
+finding's state now. For this item: section 4's points 1 to 18 are as found; points 21 to 23 say what the board needs
+from the fixes and what I found when I tried them.
+
 Read on the branches of PR 556 (`claude/xy2-100-linux-20261217`) and PR 649 (`claude/issue-551-20261225-0426`) as
 fetched 2026-12-25. Verified means I read it in the file named. Nothing was run on a Pico.
 

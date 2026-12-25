@@ -6,6 +6,15 @@ power for longer than the board's dwell limit. Three things stand out. As planne
 until the head mask is set (S2). And after any host failure the laser is left emission-enabled with only the gate
 holding it dark, until a person acts.**
 
+**State after PR 556's fixes of Dec 25 (added 12:56 UTC).** This item describes the branches as they stood on the
+morning of Dec 25, with PR 556 at `efac29e0`. Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's
+side of S1 to S5, S11, S12 and B1, and I re-ran each fix. The [README](README.md)'s first table has every
+finding's state now. For this item: "as planned today the machine never marks" holds until the beat's Pico and the
+station's button exist; the program now asks for the press and makes the beat. A head that dies during a layer
+is now stopped by the firmware and not by the supervisor up to 250 ms later (`checks/after-58ea02d1/c_core.json`:
+no gate-on frame after the head's death, at that check's resolution). The model in `model/`
+still has the rules as they were read at `efac29e0`.
+
 The walks are done by the model in [`model/`](model/): `machine.py` holds the rules, each with the file it was read
 from, and `run.py` tries every order and every fault. Full tables: [`model/out/startup.md`](model/out/startup.md),
 [`model/out/faults.md`](model/out/faults.md), [`model/out/recovery.md`](model/out/recovery.md).

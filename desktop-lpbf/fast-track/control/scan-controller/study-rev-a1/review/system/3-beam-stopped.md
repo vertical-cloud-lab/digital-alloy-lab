@@ -6,6 +6,14 @@ ships (S2), 2 ms once the firmware checks the head's status. One class is seen b
 board intact, one axis does not follow, and the head still reports itself healthy. The board cannot close that,
 and I would not try to make it. The head's position-acknowledge bits might, in firmware, after a bench test.**
 
+**State after PR 556's fixes of Dec 25 (added 12:56 UTC).** This item describes the branches as they stood on the
+morning of Dec 25, with PR 556 at `efac29e0`. Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's
+side of S1 to S5, S11, S12 and B1, and I re-ran each fix. The [README](README.md)'s first table has every
+finding's state now. For this item: the firmware now checks the head's status whatever the mask is, so the "about
+250 ms as PR 556 ships" case becomes the firmware's own stop, which this item puts at 2 ms. In `checks/c_core.py`
+after the fix no gate-on frame follows the head's death, at that check's resolution; the 2 ms itself is still an
+estimate from the code and not a measurement. B1 is fixed in the limits block. B2, B3 and B4 stand as written.
+
 The board sees the commands it sends, not where the mirrors are. So the cases split in two.
 
 ## 1. The command stops or stalls: the board and the firmware can see it

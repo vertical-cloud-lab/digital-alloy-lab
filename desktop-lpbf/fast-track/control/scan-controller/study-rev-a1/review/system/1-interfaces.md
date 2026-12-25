@@ -5,6 +5,12 @@ several are not bought. On paper, 6 signals match a document for the real part, 
 product's guide, 3 have nothing at the other end, and 5 mismatches need a change somewhere. None of the five needs
 a change to the board, but two have a board option (S4 and S6 in the [README](README.md)).**
 
+**State after PR 556's fixes of Dec 25 (added 12:56 UTC).** This item describes the branches as they stood on the
+morning of Dec 25, with PR 556 at `efac29e0`. Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's
+side of S1 to S5, S11, S12 and B1, and I re-ran each fix. The [README](README.md)'s first table has every
+finding's state now. For this item nothing changes at the far ends: the parts are no nearer, and the host beat's
+source is now chosen (a spare Pico on USB) but is on no parts list and has no return wire in the plan.
+
 The line-by-line evidence, with every file and line, is in [`evidence/other_ends.md`](evidence/other_ends.md) (a
 helper agent traced each pin through the wiring plan, the safety notes, the code and the purchase lists; I
 spot-checked the rows I lean on, named under "How I checked") and in

@@ -164,7 +164,7 @@ or a part's tolerance stays with it too. The host checks one thing today: the pr
 | Status mask (`status_mask_min`) | the limits block | 0, the default: the head check is off again (S2) | no |
 | JP2 (T_MAX) | a shunt on the board | missing on a T3 build: the first contour trips the dwell limit after the purge and heat-up (B1) | no; the Pico cannot read it |
 | JP1 (SERVICE) | a shunt | left on after the limits were written: the board stays in service mode | yes, a status flag (`FL_SERVICE`). Neither the firmware's ARM nor the host tests it (verified: a search of `xy2_core.c`, `xy2.py` and `supervisor.py`) |
-| Measured times (dwell limit, both watchdogs) | the board's bring-up sheet | a short-running board under a bed's gate-on limit (B1) | no |
+| Measured times (dwell limit, both watchdogs) | the board's bring-up sheet | a short-running board under a bed's gate-on limit (B1) | no. Since PR 556's `2fd579e2` (Dec 25) the dwell limit is also a number in the limits block (`board_gate_max`), and a bed whose limit is not under it takes no list. It is whatever was written: the Pico still cannot read JP2 or time its own board |
 | `AOUT` scale | the DAC, its reference and gain resistors | laser power shifts by the parts' tolerance between boards; not measured by any list (section 3) | no |
 | Which board it is | nowhere on the board | the build file cannot say which board made a part | the Pico SDK's USB serial port carries the chip's own serial number by default (not checked on a board); the driver does not read it |
 
@@ -172,10 +172,13 @@ or a part's tolerance stays with it too. The host checks one thing today: the pr
 
 1. Bring-up parts A to C passed, with the added J2 loop-back and `AOUT` steps, and the sheet filed.
 2. The real firmware flashed, and its version and build id written on the sheet.
-3. The limits block written for the bed in use, JP1 then removed.
-4. The status mask set to the value found on the bench for this head.
-5. JP2 as the bed needs, and the dwell time measured in that state.
-6. The board's number and the Pico's serial number on the sheet and on the box's label.
+3. JP2 as the bed needs, and the dwell time measured in that state (bring-up step 8).
+4. The limits block written for the bed in use **from that measured time**, JP1 then removed. Since PR 556's
+   `2fd579e2` the block carries the board's time, so this step comes after step 3 and is done again whenever JP2
+   is fitted or removed (reordered 12:56 UTC; these were steps 5 and 3).
+5. The status mask set to the value found on the bench for this head.
+6. The board's number, the Pico's serial number, the measured dwell time and JP2's state on the sheet and on the
+   box's label.
 
 **And two host-side checks that make the list hard to skip (later; PR 556):** compare the firmware version, the
 limits hash and the Pico's serial number with the machine's configuration at `connect()`, and refuse to arm with
