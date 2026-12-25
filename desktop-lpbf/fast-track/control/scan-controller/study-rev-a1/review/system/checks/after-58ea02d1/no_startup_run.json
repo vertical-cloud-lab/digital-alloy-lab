@@ -1,0 +1,30 @@
+[
+ {
+  "case": "A: permit not tied to the valve (as PR 556's tests run)",
+  "first_run": "complete",
+  "first_run_layers": 1,
+  "second_run": "fault",
+  "second_run_fault": "INTERNAL_ERROR",
+  "second_run_message": "unexpected: RuntimeError('transition IDLE -> PLATE_STEP not allowed')",
+  "second_run_layers": 0,
+  "sample_valve_open_in_second_run": false,
+  "argon_on_in_second_run": false,
+  "o2_ppm_as_the_supervisor_read_it": 155.84667978622178,
+  "box_o2_ppm_true_at_end": 156,
+  "laser_on_s_in_second_run": 0.0
+ },
+ {
+  "case": "B: permit tied to the sample valve, as on the board",
+  "first_run": "complete",
+  "first_run_layers": 1,
+  "second_run": "fault",
+  "second_run_fault": "INTERNAL_ERROR",
+  "second_run_message": "unexpected: RuntimeError('transition IDLE -> PLATE_STEP not allowed')",
+  "second_run_layers": 0,
+  "sample_valve_open_in_second_run": false,
+  "argon_on_in_second_run": false,
+  "o2_ppm_as_the_supervisor_read_it": 155.84667978622178,
+  "box_o2_ppm_true_at_end": 156,
+  "laser_on_s_in_second_run": 0.0
+ }
+]

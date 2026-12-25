@@ -30,6 +30,66 @@ spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
 
+## Six findings fixed on PR 556 today, re-run from the review's side (added 12:24 UTC)
+
+At 11:22 UTC Sterling asked a run on PR 556 to fix nine of these findings in the firmware and the supervisor. By
+12:09 it had reproduced all nine with this folder's `checks/` scripts and pushed fixes for six (its
+[progress comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556#issuecomment-8064596605)). I
+then ran all ten scripts again on its new head, `58ea02d1`, without changing them, and wrote two more for what
+the fixes add (`reset_prompt.py`, `bench_head_test.py`). The first results stay in `checks/*.json` (PR 556 at
+`efac29e0`); the new ones are in `checks/after-58ea02d1/`. Simulated, as before: no hardware.
+
+| Finding | Their commit | My script | At `efac29e0` | At `58ea02d1` |
+|---|---|---|---|---|
+| S2, a dead head reads healthy | `c201c71d` | `c_core.py` | no head: ARM and the list accepted, 83,971 gate-on frames; head dies mid-layer: gate on for up to 150 ms more | no head: `NAK HEAD`; head dies mid-layer: `HEAD_STATUS` at once, 0 gate-on frames after |
+| S3, laser mode not confirmed | `25e8fee7` | `laser_mode.py` | emission switched on with the mode bits clear; 2 layers complete | `LASER_FAULT` before emission is enabled, in both cases |
+| S4, no prompt for RESET | `4c8bb18a` | `reset_prompt.py` (new), with the latch modeled between the supervisor and the controller | every case ends at `ARM: NAK PERMIT`, with emission already switched on | asked once per build, and emission is switched on only after the press. Never pressed: a fault after 600 s that says so, emission never switched on. Permit lost in the pause between layers: asked again, and the build completes |
+| S5, a fault left by the last run | `4c8bb18a` | `second_build.py`, `c_core.py` | second build: 0 layers, `INTERNAL_ERROR` | second build: 2 layers, no fault left |
+| S11, a cut layer logged complete | `8ea3d223` | `c_core.py` | 7 of 8 layers logged complete; 7 of 8 builds reported complete | 0 of 8 and 0 of 8; the fault names the cause |
+| S12, refused after the purge | `58ea02d1` | `refused_layers.py` | stops after 0.29 h and 0.23 h of purge and heat (simulated time) | stops before the purge: "Nothing was purged, heated or marked" |
+
+Unchanged, because they are not fixed yet or not on that run's list: `gate_on_runs.py` (B1), `hold_resume.py`
+(S13), `no_pct_sensor.py` (S8), `no_startup_run.py`, `host_stops.py` and `commissioning_lists.py`. S12's fix means
+the committed scan programs now stop at the start: 298 of 500 and 242 of 366 layers are still refused (F13).
+
+**Read from the machine's side: six notes, for that run and for PR 505.** Only the sixth is a fault in the
+fixes, and it is a small one.
+
+1. **The press now comes before `EMON`, and PR 505's draft has it after.** `arm()` asks for the board's RESET with
+   the laser still off, then sets and reads back the laser's mode, then sends `EMON`. PR 505's operating draft
+   has "`ftctl` then sends EMON, and the red lamp lights. Then press PERMIT RESET" (`06a-operating-sop.md`, lines
+   129-130). For the board either order works: the latch sets on the press whenever P1 and P2 are true, and the
+   gate still needs a list. Before `EMON` is the better of the two, because a refusal then comes with the laser
+   off, and nothing waits for a person with emission enabled. The draft and the program have to say the same
+   thing, so this is a line for PR 505 (A11). My row F4 said "after `EMON`", following the draft; corrected.
+2. **The prompt names a button nobody may reach.** It reads "Press RESET on the scan controller board (its PERMIT
+   LED, D62, is off)". SW2 and D62 are inside the board's box, and PR 505's lockout draft makes opening that box
+   a job with the key out (`06f-lockout-tagout.md`, section 4). The button the operator will have is the
+   station's PERMIT RESET (W2). Suggested wording: "Press PERMIT RESET at the station (on the bench: SW2 on the
+   board)", with the cause in the prompt when it comes between layers, since PR 505's rule is to press "only when
+   you know why the permit is off" (F18).
+3. **The heartbeat program is next on that run's list.** What the board and the machine need from it is in
+   [item 5](5-software.md), section 4, point 21: the adapter makes the 20 Hz itself and only while keep-alives
+   arrive, the keep-alives are tied to the supervisor's loop, both Picos are opened by USB serial number, and
+   `connect()` refuses if the board already sees a beat (F17).
+4. **S2's fix and the head's first test.** The controller now refuses to arm unless the status word has its fixed
+   bits where SCANLAB's manuals put them. The head was built in 2003, and how it frames its status is
+   unconfirmed ([item 1](1-interfaces.md)). `checks/bench_head_test.py` shows what still works if it differs:
+   single `GOTO` steps, with nothing on J4 and no arming, on both versions of the firmware. So the head's
+   acceptance test should start with `GOTO` steps and a read of the raw status frame, and not depend on a list
+   (A8).
+5. **Still open from F2:** one read of the laser's output power (`ROP`) after `EMON` and before the first list.
+   With the gate low it must be zero. The mode bits are what the laser says about itself; this is the one check
+   of what it does (F19, later). A2 is the same test done by a person at first emission.
+6. **A permit lost just as a list ends is reported as a cut layer (added 12:26 UTC; later).** In
+   `reset_prompt.py` case 3 the host beat is lost for a moment after the list's last frame and before the
+   supervisor has read the controller's report. The build ends with "the scan controller cut the list short (END
+   after 111696 of 111696 frames); the layer is not complete: fault PERMIT (the host beat stopped)". The layer was
+   complete: the report says END with every frame. The same loss a moment later, in the pause, gets the RESET
+   prompt and the build carries on (case 4). `after_list()` counts the controller's present fault against the
+   layer; the layer's own report already has a fault field. It fails toward stopping, and the window is one poll
+   of the supervisor per layer, so it is rare (F20).
+
 ## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 
 I read PR 505's procedure drafts late, at 11:30 UTC, after all seven items were written. They were revised for

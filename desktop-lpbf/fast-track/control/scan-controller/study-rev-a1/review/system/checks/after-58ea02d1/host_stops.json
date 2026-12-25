@@ -1,0 +1,72 @@
+{
+ "host stops, at four moments in a layer": [
+  {
+   "host_timeout_ms": 250,
+   "host_talked_for_s": 0.1,
+   "frames_in_the_whole_list": null,
+   "list_frames_played_after_the_last_packet": 25099,
+   "of_them_with_the_gate_on": 24383,
+   "ms_of_list_after_the_last_packet": 250.99,
+   "ms_with_the_gate_on": 243.83,
+   "fault": "HOST_TIMEOUT",
+   "still_armed": false
+  },
+  {
+   "host_timeout_ms": 250,
+   "host_talked_for_s": 0.2,
+   "frames_in_the_whole_list": null,
+   "list_frames_played_after_the_last_packet": 25099,
+   "of_them_with_the_gate_on": 24383,
+   "ms_of_list_after_the_last_packet": 250.99,
+   "ms_with_the_gate_on": 243.83,
+   "fault": "HOST_TIMEOUT",
+   "still_armed": false
+  },
+  {
+   "host_timeout_ms": 250,
+   "host_talked_for_s": 0.35,
+   "frames_in_the_whole_list": null,
+   "list_frames_played_after_the_last_packet": 25099,
+   "of_them_with_the_gate_on": 24383,
+   "ms_of_list_after_the_last_packet": 250.99,
+   "ms_with_the_gate_on": 243.83,
+   "fault": "HOST_TIMEOUT",
+   "still_armed": false
+  },
+  {
+   "host_timeout_ms": 250,
+   "host_talked_for_s": 0.55,
+   "frames_in_the_whole_list": null,
+   "list_frames_played_after_the_last_packet": 24999,
+   "of_them_with_the_gate_on": 24283,
+   "ms_of_list_after_the_last_packet": 249.99,
+   "ms_with_the_gate_on": 242.83,
+   "fault": "HOST_TIMEOUT",
+   "still_armed": false
+  }
+ ],
+ "the same with the timeout at its shortest and longest settings": [
+  {
+   "host_timeout_ms": 50,
+   "host_talked_for_s": 0.2,
+   "frames_in_the_whole_list": null,
+   "list_frames_played_after_the_last_packet": 5099,
+   "of_them_with_the_gate_on": 4956,
+   "ms_of_list_after_the_last_packet": 50.99,
+   "ms_with_the_gate_on": 49.56,
+   "fault": "HOST_TIMEOUT",
+   "still_armed": false
+  },
+  {
+   "host_timeout_ms": 2000,
+   "host_talked_for_s": 0.2,
+   "frames_in_the_whole_list": null,
+   "list_frames_played_after_the_last_packet": 66970,
+   "of_them_with_the_gate_on": 64741,
+   "ms_of_list_after_the_last_packet": 669.7,
+   "ms_with_the_gate_on": 647.41,
+   "fault": "none",
+   "still_armed": true
+  }
+ ]
+}

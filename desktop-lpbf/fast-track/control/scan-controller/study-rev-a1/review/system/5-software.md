@@ -191,6 +191,28 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     `Gas.pct_fitted` and `--no-pct` (issue 544). Its copy has the RTC4 and RTC5 drivers and no `hw/xy2.py`.
     PR 556 has this board's driver, PR 510 has hold and resume, PR 508 has the commissioning lists, and PR 562
     has this. S13 showed what joining two of them takes; F7 is the same work for this one.
+21. **What the board and the machine need from the heartbeat program** (added 12:24 UTC, for the run on PR 556
+    that is writing it; should-fix as a set).
+    - **The signal.** 3.3 V push-pull into J4 pin 4, its ground on J4 pin 5: 470 Ω and the optocoupler's LED,
+      about 4 mA (the board's spec, section 6). Low at power-on and after a reset. A level stuck either way
+      drops P2, which is what the edge trigger is for.
+    - **The adapter makes the 20 Hz from its own timer.** P2's window is 162 to 333 ms (simulated), and the timer
+      is retriggered once per beat, every 50 ms at 20 Hz. The shortest window survives two missing beats (a
+      150 ms gap) and not three. Edges sent one at a time from Linux over USB would put the host's scheduling
+      jitter straight into that margin.
+    - **It beats only while keep-alives arrive, and stops by itself when they stop.** With a timeout of about
+      100 ms the gate is off 0.26 to 0.43 s after the last keep-alive (timeout plus window; arithmetic).
+    - **The keep-alives are tied to the supervisor's loop,** not sent by a thread that runs on while the loop is
+      hung. The driver's own 20 Hz thread already keeps the firmware's 250 ms host timeout fed for as long as the
+      process lives, so a beat tied to that thread would add nothing. A hung loop with a live process is the one
+      case that only P2 can catch. A test for it belongs with the program.
+    - **Two Picos on one host.** The board and the adapter both appear as `/dev/ttyACM*`, in an order that can
+      change, and the driver's default is `/dev/ttyACM0` (`hw/xy2.py` line 785). Open each by its USB serial
+      number. A swapped order does fail safe today, at `connect()`'s protocol check, but it would look like a
+      dead board. This moves F10's "open the port by serial number" from later to should-fix.
+    - **`connect()` finds no beat before the program has sent a keep-alive** (F17, point 19).
+    - **It is not the bring-up kit's `host_beat.py`,** which runs by itself by design. Keep the two apart by
+      name and by label (A9).
 
 ## 5. What I did not check
 
