@@ -200,8 +200,9 @@ holding the pin at 0 V whenever emission, the supply or mains is off.
 - "The signal is active when the emission is turned ON and remains active even if the laser output is set at
   “zero” and no actual laser emission is present." (Emission ON output) — IPG-2015, p. 2-22, Table 2-7.
 - Figure 2-13 (IPG-2015, p. 2-27; a drawing): pin 12 is fed by a "DAC 1VDC-10VDC".
-- "Analog Input 1-10 VDC: 1 V – 10 % of max. current; 10 V – max. current." — IPG-200AC-2009, pp. 17-18
-  ([link](https://www.manualslib.com/manual/2430464/Ipg-Ylr-200-Ac.html?page=17)).
+- "Analog Input 1-10 VDC: 1 V – 10 % of max. current; 10 V – max. current." — IPG-200AC-2009, p. 17
+  ([link](https://www.manualslib.com/manual/2430464/Ipg-Ylr-200-Ac.html?page=17)). The page text does not show
+  clearly which pin the row belongs to.
 - A different scaling on a different class of German-built IPG laser: "0V - 10 V corresponds to 0 % - 100% Pump
   Current" and "Response Time ≤ 50 µs" — IPG-6000-2005, p. 18; "The laser starts emission after the pump current
   exceeds approximately 7%." — IPG-6000-2005, p. 44
@@ -375,8 +376,8 @@ screen. Nothing is said about sending EMON while the modulation input is already
   screen) — IPG-2015, p. 2-39, Table 2-12.
 - Figure 2-12 (IPG-2015, p. 2-25; a drawing): Emission Enable 800 ms or more after Start is released; analog
   control and modulation 1 ms or more after Emission Enable.
-- ROP "“Off” if the emission is off, or “Low” if the power is below the reliable measurement threshold of the
-  laser." — IPG-2015, p. 3-5, Table 3-3.
+- ROP returns "“Off” if the emission is off, or “Low” if the power is below the reliable measurement threshold of
+  the laser." — IPG-2015, p. 3-6, Table 3-3.
 
 **Status.** The bit 15 text, the indicator text, the 120 ms and the figure's times: quoted. A 3 s delay in remote
 mode: not found. Behavior at EMON with the gate already high: not found. From the timing figure, the maker's
@@ -509,7 +510,8 @@ Novanta for the frame.
   next fragments say that `get_startstop_info` "can be used for distinguishing between" "everything OK" and "no
   scan system". — RTC5-2014, p. 266.
 - "after a reset or power-up of the scan system, it can take around 5 seconds for data to be returned" — RTC5-2014,
-  p. 266.
+  p. 266. In the page text this sits in a list about iDRIVE (digital-servo) heads, so it may not cover a
+  hurrySCAN.
 - "Scan systems without SL2-100 interface return a 16-bit status word." — RTC5-2014, p. 127
   ([link](https://www.manualslib.com/manual/2909604/Scanlab-Rtc-5-Pc-Interface-Board.html?page=127)).
 - "The STATUS channel receives XY2-100 standard compliant status signals returned by the scan system." — RTC4-2006,
@@ -538,10 +540,11 @@ hurrySCAN 25.
 to confirm on the bench"; the RTC5 table now supports it. `ftctl/hw/rtc5.py` (bits 3, 4, 6, 7) matches RTC5 p. 266.
 `review/best-practices/sources/D-galvo-laser.jsonl` carries Novanta's order (S12 = X, S11 = Y); SCANLAB's is
 bit 12 = Y, bit 11 = X, so only a bench test can settle which bit follows which axis. `xy2-100/PROTOCOL.md`'s
-rule that a frame of all ones or all zeros is never "head OK" fits the fixed 0 and 1 bits. One caution for that
-rule's twin on the SCANLAB side: with only the converter attached, SCANLAB's own board reports the six variable
-bits as OK (0xFD), so the fixed bits must be taken from the received frame, not assumed. Why the converter path
-reads OK is not stated; an idle-high STATUS input would do it (inferred from the quote).
+rule that a frame of all ones or all zeros is never "head OK" fits the fixed 0 and 1 bits. One caution: with only
+its converter attached and no head, SCANLAB's own board reports 0xFD, "everything OK". So the six status bits alone
+cannot tell a missing head from a healthy one, and the fixed bits have to be read from the received frame, not
+assumed. Why the converter path reads OK is not stated; an idle-high STATUS input would do it (inferred from the
+quote).
 
 ### H2. Mirror behavior on faults
 
@@ -618,9 +621,11 @@ that definition it reads 0 whenever the following error exceeds 0.5 %, which a l
   maximum adjustable image field size" — HS10-2008, p. 10
   ([link](https://www.manualslib.com/manual/2601211/Scanlab-Hurryscan-10.html?page=10)).
 - "The PosAck signal normally switches to 1 within a few seconds after power-up." — HS10-2008, p. 10.
-- Laser auto-suppression can watch "PowerOK, TempOK and/or PosAck status signals of heads A and/or B and axes X
-  and/or Y." The list "will only be continued if all selected status signals are simultaneously 1" — RTC5-2014,
-  p. 130 ([link](https://www.manualslib.com/manual/2909604/Scanlab-Rtc-5-Pc-Interface-Board.html?page=130)).
+- An RTC5 can be set to watch "PowerOK, TempOK and/or PosAck status signals of heads A and/or B and axes X and/or
+  Y." If one goes to 0, "output of the laser control signals" ... "will be automatically interrupted and will only
+  be continued if all selected status signals are simultaneously 1" — RTC5-2014, p. 130
+  ([link](https://www.manualslib.com/manual/2909604/Scanlab-Rtc-5-Pc-Interface-Board.html?page=130)). So SCANLAB's
+  own board lets the laser signal come back by itself once the bits return to 1.
 - For digital-servo (iDRIVE) heads only: "the scan system to set the threshold value to 0.28% of the full position
   range" — RTC5-2014, p. 160.
 - For intelliSCAN heads only, a stop event: "Position Acknowledge time out (set position not reached for long
@@ -698,8 +703,6 @@ at the controller end, and 10 m or less.
   with a ferrit ring" (sic) — RTC4-2006, p. 55, and HS10-2008, p. 24.
 - For cables over 10 m "the signal timing should be adjusted to ensure correct communication between the scan head
   and the RTC" (`set_piso_control`) — RTC4-2006, p. 55.
-- "you should wait at least 50 µs before reading." (after a control command, before `get_head_status`) —
-  RTC4-2006, p. 39.
 - Another maker: "Signaling is differential 3.3-5V TIA/EIA-422-B. Sync and data are sampled on the falling edge of
   the clock and must observe a 50ns setup and 50ns hold." — SMC-2022, p. 88.
 - Another maker: "The SMC latches the Status received from the Scan Head on the falling edge of the 2MHz CLK." —

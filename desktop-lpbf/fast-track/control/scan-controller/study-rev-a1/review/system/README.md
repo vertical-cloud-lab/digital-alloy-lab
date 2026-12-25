@@ -15,12 +15,16 @@ refused by the assembler; **should-fix** if it would cost a day or more on the b
 rest. Here "the board could fail" includes "the machine cannot work with the board in it".
 
 This file is being written as the review runs. Status: the three leads from the first run are settled (S1-S3),
-the machine model is in `model/`, and two more findings came out of it (S4, S5); the seven items are in progress.
+the machine model is in `model/`, two more findings came out of it (S4, S5), and one from the makers' documents
+(S6). Items 2, 4 and 5 are written ([sequences](2-sequences.md), [safety split](4-safety-split.md),
+[software](5-software.md)); the rest are in progress. What the makers' public documents say about the laser and the
+head is in [`evidence/laser_head_public.md`](evidence/laser_head_public.md).
 
 ## Findings so far
 
-S1 to S3 and S5 need no change to the board. S4 can be closed without one, but an isolated RESET input is the
-cleaner fix if the board is reordered. Each has to be closed before the laser is fired through the board.
+S1 to S3 and S5 need no change to the board. S4 and S6 can be closed without one, but each has a small board
+option that is the cleaner fix if the board is reordered. Each has to be closed before the laser is fired through
+the board.
 
 ### S1. The host heartbeat that the gate needs has no source (must-fix; wiring, parts and host software)
 
@@ -132,3 +136,34 @@ cleaner fix if the board is reordered. Each has to be closed before the laser is
 - **Smallest fix:** DISARM before `finish()` vents and in `safe_stop()`; send RESET_FAULT in `arm()` after the
   operator's presses, and report a refusal there by name, before `EMON`. Add a test that runs two builds in a row
   with the permit tied to TRACE_SAMPLE. Goes to PR 556.
+
+### S6. The gate's 12 V level comes from a guide that does not describe this laser's connectors (must-fix as an arrival check; a board option for round 4)
+
+- **Where:** J3 pins 1-2 (`GATE_OUT`, 12 V from U27 through R34, 100 Ω) to the laser's MODULATION INPUT, a BNC;
+  J3 pins 3-4 (`AOUT`, 0-10 V) to its ANALOG CONTROL connector, a DA-15.
+- **What the machine-fit review found (Dec 23):** 12 V suits the "5 to 24 VDC, 6 mA" modulation input in IPG's
+  guide P21-010106, and the BNC's impedance is an open item.
+- **What I add:** that guide is not the EOS variant's. It is IPG's generic YLR-series guide (April 2015, Rev. B):
+  its interface is a 24-pin Harting connector, and its text has no BNC, no 15-pin connector and no M12. Only the
+  reseller's file name says "eos". The lab's laser has a BNC, a DA-15 and M12 interlock and reset connectors, and no
+  public document describes any of them. So the 12 V level, the 6 mA load and the 1-10 V scaling all rest on a
+  sibling product. If the BNC is a TTL input, 12 V can damage it. If it is terminated in 50 Ω, the gate reaches
+  only 4 V, R34 (an 0603) dissipates 0.64 W, and the gate alone asks 80 mA of a laser-side supply rated 83 mA for
+  everything: the gate then fails dark, at a time nobody can predict. The safety chain has the same gap at the
+  laser end: the wiring plan lands the relay's two outputs on "pins 1-4 and 2-3" of the 24-pin connector this
+  laser does not have (PR 500 and PR 506's ground, noted here because the same document is the source).
+- **How I checked:** the helper read the guide (`evidence/laser_head_public.md`, "Read this first" and L2, L3,
+  L8). I then downloaded it myself and searched its text: "EOS" 0 hits, "BNC" 0, "15-pin" 0, "M12" 0, "Harting" 4;
+  pin 15, "Modulation +", reads "5 to 24 VDC, 6 mA, 20 µs". The laser's panel connectors are in
+  `fast-track/sourcing/2026-12-11-laser-and-used-parts.md` (row 3). U27 is a UCC27517 on `+12V_L`, and PS2 is a 1 W
+  B0512S (`design/spec.md` lines 155 and 168).
+- **How sure:** high that the source does not cover this unit. What the BNC really is: unknown until measured.
+- **Smallest fix (procedure, before J3 is ever plugged into the laser):** with the laser off, measure the BNC from
+  center to shell with a meter (resistance both ways, diode test), and the shell to chassis. Then drive it from a
+  current-limited bench supply, 0 to 5 V first, and find the level at which the laser reports modulation. Do the
+  same for the analog pin once the DA-15's pin-out is known. Record both in the laser's arrival sheet. Goes to
+  the arrival checks (PR 294's thread) and `installed/CABLES.md`.
+- **Board option for round 4 (should-fix):** a solder jumper that feeds U27 from `+5V_L` instead of `+12V_L`
+  (the UCC27517 runs from 4.5 V), and R34 in a 1206 or larger. That covers a 5 V input and a 50 Ω input with no
+  adapter in the cable. On the five rev A boards the same is a bodge: lift U27's supply pin, or put a divider in
+  the BNC adapter.
