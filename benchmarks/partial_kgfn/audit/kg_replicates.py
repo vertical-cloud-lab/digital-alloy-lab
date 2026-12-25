@@ -1,0 +1,235 @@
+"""Audit, second session: an attempt to disprove the knowledge-gradient finding (issue 464).
+
+The finding (``kg_drift.py``) says that much of the value pKGFN logs as a knowledge gradient is
+``drift`` (the change of the inner value at the current maximizer, which carries no information
+about what to measure) and that the step it takes is within the estimator's own error. Two
+things could make that wrong, and neither is tested by splitting one 8-fantasy estimate:
+
+1. Every candidate of a step shares the same 8 fantasy normals (common random numbers), so the
+   *ranking* of candidates can be stable even when each value's standard error is as large as
+   the value.
+2. The drift could be a fixed offset of the estimator (the equal-weight mixture with plug-in
+   means is not a martingale) and not noise; a fixed offset shared by the candidates of a group
+   would not change which one is picked within the group.
+
+So this script repeats the acquisition step of a published pKGFN (a) run ``R`` times, with the
+state, recommendation, inner set, candidates and window draws exactly as the run had them and
+only the fantasy normals redrawn (replicate 0 uses the run's own). It records every candidate's
+kg and drift in every replicate. ``--summary`` then reports
+
+* how often two replicates pick the same group and the same candidate (the code's rule: largest
+  kg per cost; and the same with the drift removed: largest gain per cost);
+* how often a replicate's pick is the pick of the other replicates pooled (8 (R - 1) fantasies);
+* the spread of a candidate's kg and gain across replicates next to their means;
+* whether the pooled drift differs from 0 (a fixed offset) or averages out (noise).
+
+Run from the repo root (R = 8: 8 to 20 minutes a state on one core):
+    OMP_NUM_THREADS=1 python -W ignore -m benchmarks.partial_kgfn.audit.kg_replicates 0 0 8
+    OMP_NUM_THREADS=1 python -W ignore -m benchmarks.partial_kgfn.audit.kg_replicates 0 budget 8
+    python -m benchmarks.partial_kgfn.audit.kg_replicates --summary
+Appends to ``kg_replicates.jsonl``; ``--summary`` writes ``kg_replicates_output.md``.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROWS = HERE / "kg_replicates.jsonl"
+OUT = HERE / "kg_replicates_output.md"
+
+
+def one_state(seed: int, which: str, R: int) -> dict:
+    import torch
+    from botorch.utils.sampling import draw_sobol_normal_samples
+
+    from benchmarks.partial_kgfn import mcmc_batch as mb
+    from benchmarks.partial_kgfn import pkgfn_lpbf as pk
+    from benchmarks.partial_kgfn.audit import pkgfn_review_common as c
+    from benchmarks.partial_kgfn.audit.pkgfn_review_kg_late import kg_and_drift
+    from benchmarks.partial_kgfn.audit.pkgfn_review_rebuild import rebuild
+    from benchmarks.partial_kgfn.mcmc_network import num_draws
+    from benchmarks.partial_kgfn.orc.lpbf import _plugin_objective
+
+    torch.set_num_threads(1)
+    run = c.long_runs()[seed]
+    h = run["history"]
+    if which == "budget":
+        step = max(i for i, e in enumerate(h) if e["cost"] <= run["budget"])
+    else:
+        step = int(which)
+    prob, lin, models, _ = rebuild(seed, step, run, max_seconds=0.0)
+    if models is None:
+        raise SystemExit("this state's NUTS draws are not cached: run pkgfn_review_rebuild for it first")
+    a = c.args()
+    x_rec = torch.tensor(h[step]["x_refined"], dtype=torch.double)
+    s = 1000 * seed + step + 1  # the run's seed for its next step
+    cf = torch.arange(a.fantasies) % num_draws(models[0])
+    xi = draw_sobol_normal_samples(d=2, n=a.window_draws, dtype=torch.double, seed=s + 41)
+    X_base = lin.completions(x_rec)
+    with torch.no_grad():
+        score = _plugin_objective(models, prob, X_base)
+    X_inner = pk.inner_set(models, prob, X_base, x_rec, a.grid, a.inner_local, a.sab_sigma, s + 17)
+    gen = torch.Generator().manual_seed(s)
+    costs = pk.group_costs()
+    nxt = h[step + 1] if step + 1 < len(h) else None
+    groups = {}
+    for g, name in enumerate(pk.GROUPS):
+        cands = pk.group_candidates(lin, g, x_rec, score, a.n_cand, a.sab_sigma, gen, sobol_seed=s + 1 + g)
+        if cands:
+            nodes = pk.GROUP_NODES[g]
+            groups[name] = {"g": g, "nodes": nodes, "kind": [k for _, _, k in cands],
+                            "inputs": {k: torch.stack([lin.node_input(k, r, u) for r, u, _ in cands]) for k in nodes}}
+    row = {"seed": seed, "step": step, "state": which if which == "budget" else f"step{step}",
+           "cost": h[step]["cost"], "logged_group": nxt["group"] if nxt else None,
+           "logged_kg_per_cost": nxt["kg_per_cost"] if nxt else None, "R": R, "fantasies": a.fantasies,
+           "groups": {n: {"cost": float(costs[v["g"]]), "kind": v["kind"], "kg": [], "drift": []}
+                      for n, v in groups.items()}}
+    t0 = time.perf_counter()
+    for r in range(R):
+        zseed = s + 31 if r == 0 else 900_000_000 + 7919 * r + s
+        z = mb.fantasy_normals(a.fantasies, 1, prob.n_nodes, seed=zseed)
+        for n, v in groups.items():
+            kg, drift, _ = kg_and_drift(models, prob, v["nodes"], v["inputs"], X_inner, z, cf, 2, xi)
+            row["groups"][n]["kg"].append(kg.tolist())
+            row["groups"][n]["drift"].append(drift.tolist())
+        p = pick(row, r, "kg")
+        print(f"seed {seed} step {step} replicate {r}: picks {p[0]} #{p[1]} (kg/cost {p[2]:+.3e})"
+              + (f"; the run logged {row['logged_group']} ({row['logged_kg_per_cost']:+.3e})" if r == 0 else "")
+              + f"; {time.perf_counter() - t0:.0f} s", flush=True)
+    row["seconds"] = time.perf_counter() - t0
+    return row
+
+
+def pick(row: dict, r, rule: str, exclude: int | None = None) -> tuple[str, int, float]:
+    """(group, candidate, value per cost) with the largest value per cost in replicate ``r``
+    (``r = None``: the replicates pooled, leaving out ``exclude``)."""
+    best = ("", -1, -np.inf)
+    for n, g in row["groups"].items():
+        kg, dr = np.array(g["kg"]), np.array(g["drift"])
+        v = kg if rule == "kg" else kg - dr
+        if r is None:
+            keep = [i for i in range(v.shape[0]) if i != exclude]
+            v = v[keep].mean(0)
+        else:
+            v = v[r]
+        i = int(v.argmax())
+        if v[i] / g["cost"] > best[2]:
+            best = (n, i, float(v[i] / g["cost"]))
+    return best
+
+
+def summary() -> None:
+    rows = sorted((json.loads(line) for line in ROWS.read_text().splitlines() if line.strip()),
+                  key=lambda r: (r["state"] == "budget", r["seed"], r["step"]))
+    L = ["# Does pKGFN's step survive redrawing its 8 fantasies? (written by `kg_replicates.py`)", "",
+         "Each row is one state of a published pKGFN (a) run, with its models, recommendation, inner set,",
+         "candidates and window draws as the run had them. The acquisition step is repeated R times with only",
+         "the fantasy normals redrawn; replicate 0 uses the run's own and must give the run's logged step.",
+         "kg is the value the code computes, gain = kg - drift, and the rule is the largest value per cost over",
+         "all groups and candidates. 'Pooled' is the mean over the other R - 1 replicates.", "",
+         "## Which step is taken", "",
+         "| seed | state | the run's logged group | replicate 0 reproduces it | groups picked by kg per cost over R replicates | "
+         "pairs of replicates with the same group / same candidate | a replicate's pick is the pooled pick: group / candidate | "
+         "groups picked by gain per cost | pairs with the same group / candidate | pick is the pooled pick: group / candidate |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    tot = {k: [0, 0] for k in ("kg_g", "kg_c", "kg_pg", "kg_pc", "gain_g", "gain_c", "gain_pg", "gain_pc")}
+    repro = 0
+    for row in rows:
+        R = row["R"]
+        cells = {}
+        for rule in ("kg", "gain"):
+            picks = [pick(row, r, rule) for r in range(R)]
+            pairs = [(a, b) for a in range(R) for b in range(a + 1, R)]
+            sg = sum(picks[a][0] == picks[b][0] for a, b in pairs)
+            sc = sum(picks[a][:2] == picks[b][:2] for a, b in pairs)
+            pooled = [pick(row, None, rule, exclude=r) for r in range(R)]
+            pg = sum(picks[r][0] == pooled[r][0] for r in range(R))
+            pc = sum(picks[r][:2] == pooled[r][:2] for r in range(R))
+            for k, v, n in ((f"{rule}_g", sg, len(pairs)), (f"{rule}_c", sc, len(pairs)),
+                            (f"{rule}_pg", pg, R), (f"{rule}_pc", pc, R)):
+                tot[k][0] += v
+                tot[k][1] += n
+            cnt = Counter(p[0] for p in picks)
+            cells[rule] = (", ".join(f"{k} {v}" for k, v in cnt.most_common()), f"{sg} / {sc} of {len(pairs)}",
+                           f"{pg} / {pc} of {R}")
+        p0 = pick(row, 0, "kg")
+        ok = p0[0] == row["logged_group"] and abs(p0[2] - row["logged_kg_per_cost"]) <= 1e-9 + 1e-6 * abs(p0[2])
+        repro += ok
+        L.append(f"| {row['seed']} | {row['state']} | {row['logged_group']} | {'yes' if ok else 'NO'} | {cells['kg'][0]} | "
+                 f"{cells['kg'][1]} | {cells['kg'][2]} | {cells['gain'][0]} | {cells['gain'][1]} | {cells['gain'][2]} |")
+
+    def pct(k):
+        return f"{100 * tot[k][0] / max(tot[k][1], 1):.0f}%"
+
+    L += ["", f"Replicate 0 gives the run's logged group and value at {repro} of {len(rows)} states.",
+          f"Over all states, by kg per cost (the code's rule): two redraws of the fantasies pick the same group "
+          f"{pct('kg_g')} of the time and the same candidate {pct('kg_c')}; a redraw picks the pooled choice's group "
+          f"{pct('kg_pg')} and its candidate {pct('kg_pc')} of the time.",
+          f"By gain per cost: the same group {pct('gain_g')}, the same candidate {pct('gain_c')}; the pooled choice's "
+          f"group {pct('gain_pg')}, its candidate {pct('gain_pc')}.", "",
+          "## How large the noise and the drift are, by group", "",
+          "For each candidate: the mean of kg over the R replicates, its standard deviation across replicates",
+          "(the spread of the 8-fantasy estimate the run uses), and the same for gain. 'Offset' asks whether the",
+          "pooled drift is a fixed offset: t = pooled drift / its standard error over replicates; with pure noise",
+          "about 5% of candidates would have |t| > 2.", "",
+          "| state | group | candidates | median of mean kg | median sd of kg across replicates | candidates with "
+          "sd above |mean kg| | median of mean gain | median sd of gain | candidates with gain 0 in every replicate | "
+          "median of pooled drift | candidates with |t| > 2 for the drift | pooled drift as a share of pooled |kg|, median |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for label, sel in (("start", lambda r: r["state"] != "budget"), ("budget", lambda r: r["state"] == "budget")):
+        sub = [r for r in rows if sel(r)]
+        if not sub:
+            continue
+        names = [n for n in ("calphad", "powder", "energy", "scan", "thermal", "density", "mech")
+                 if any(n in r["groups"] for r in sub)]
+        for n in names:
+            kg = np.concatenate([np.array(r["groups"][n]["kg"]) for r in sub if n in r["groups"]], axis=1)
+            dr = np.concatenate([np.array(r["groups"][n]["drift"]) for r in sub if n in r["groups"]], axis=1)
+            gain = kg - dr
+            R = kg.shape[0]
+            mk, sk = kg.mean(0), kg.std(0, ddof=1)
+            mg, sg = gain.mean(0), gain.std(0, ddof=1)
+            md, sd = dr.mean(0), dr.std(0, ddof=1) / np.sqrt(R)
+            t = np.where(sd > 0, md / np.where(sd > 0, sd, 1), 0.0)
+            share = np.abs(md) / np.maximum(np.abs(mk), 1e-300)
+            L.append(f"| {label} ({len(sub)} states) | {n} | {kg.shape[1]} | {np.median(mk):+.1e} | {np.median(sk):.1e} | "
+                     f"{int((sk > np.abs(mk)).sum())} ({100 * (sk > np.abs(mk)).mean():.0f}%) | {np.median(mg):.1e} | "
+                     f"{np.median(sg):.1e} | {int((np.abs(gain).max(0) <= 1e-15).sum())} | {np.median(md):+.1e} | "
+                     f"{int((np.abs(t) > 2).sum())} ({100 * (np.abs(t) > 2).mean():.0f}%) | {np.median(share):.2f} |")
+    L += ["", "## The picked candidate", "",
+          "For the candidate the run's own fantasies pick (replicate 0): its kg in that replicate, the mean and",
+          "standard deviation of its kg over all replicates, and the mean gain and mean drift.", "",
+          "| seed | state | group | cost | kg, the run's fantasies | mean kg over replicates | sd across replicates | mean gain | "
+          "mean drift | replicates in which its kg is negative |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for row in rows:
+        n, i, _ = pick(row, 0, "kg")
+        g = row["groups"][n]
+        kg, dr = np.array(g["kg"])[:, i], np.array(g["drift"])[:, i]
+        L.append(f"| {row['seed']} | {row['state']} | {n} | {g['cost']:.0f} | {kg[0]:+.2e} | {kg.mean():+.2e} | "
+                 f"{kg.std(ddof=1):.1e} | {(kg - dr).mean():.2e} | {dr.mean():+.2e} | {int((kg < 0).sum())} of {kg.size} |")
+    OUT.write_text("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    if "--summary" in sys.argv:
+        summary()
+    else:
+        seed, which, R = int(sys.argv[1]), sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 8
+        state = which if which == "budget" else f"step{int(which)}"
+        done = set()
+        if ROWS.exists():
+            done = {(r["seed"], r["state"]) for r in map(json.loads, filter(str.strip, ROWS.read_text().splitlines()))}
+        if (seed, state) in done:
+            print(f"skip seed {seed} {state} (done)")
+        else:
+            row = one_state(seed, which, R)
+            with ROWS.open("a") as f:
+                f.write(json.dumps(row) + "\n")
