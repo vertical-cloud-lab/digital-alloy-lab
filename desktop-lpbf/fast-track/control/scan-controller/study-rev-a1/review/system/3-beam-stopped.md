@@ -1,0 +1,111 @@
+# Item 3. The beam stopped while the laser is on
+
+**Answer: a stalled or missing scan command cannot leave the beam parked at power for longer than the board's dwell
+limit, and in most cases the gate is gone in microseconds. A scan-head failure can: for up to about 250 ms as PR 556
+ships (S2), 2 ms once the firmware checks the head's status. One class is seen by nothing: the frames leave the
+board intact, one axis does not follow, and the head still reports itself healthy. The board cannot close that,
+and I would not try to make it. The head's position-acknowledge bits might, in firmware, after a bench test.**
+
+The board sees the commands it sends, not where the mirrors are. So the cases split in two.
+
+## 1. The command stops or stalls: the board and the firmware can see it
+
+| Case | What ends the light | Worst case | Beam meanwhile | Source |
+|---|---|---|---|---|
+| Core 1 stops feeding frames (hang, DMA stall, generator behind) | the PIO runs dry with SYNC low; U10 drops ARM, the gate and the 0-10 V clamp. The firmware also drops its gate request on the stall | 38 µs after the last frame | still, at the last point sent | `main.c` lines 11 and 123-144; simulated time |
+| Core 0 hangs | core 1 runs the list on, so the beam keeps moving; the heartbeat stops and U12 drops ARM | 6.1 ms | moving | `main.c` `tick()`; simulated time |
+| The Pico resets, browns out or is reflashed | its pins float; R8 pulls the gate request low, and both watchdogs drop | under 38 µs | still | bring-up step 11 tests this |
+| The host stops sending | the list in the Pico finishes by itself; idle frames carry gate 0 and power 0 | none: the list ends as written | parked at the middle of the bed | `idle_frame()`, `xy2.py` `park()` |
+| A list commands the gate on with the beam still (a zero-speed mark, a long delay with the laser on) | refused before it runs, twice: the host's `check_list` and the firmware's own walk at LIST_END (speed floor 100 mm/s, shortest mark, delay ceilings, longest gate-on time per bed) | never runs | - | `xy2.py` `default_limits()`, `PROTOCOL.md` section 3.2 |
+| The same list runs anyway (a firmware fault, or a limits block written too wide) | the board's dwell limit: the gate held high for longer than T_max clears the latch | 134 ms; 574 ms with JP2 fitted (simulated) | still | `design/spec.md` section 3a |
+
+Two limits of that last row:
+
+- **The dwell limit times the gate, not the mirrors.** A list that held the beam on one spot and pulsed the gate
+  in bursts shorter than T_max would pass the board for as long as it ran. Only the firmware's rules stand against
+  that, and they do: a mark under the speed floor is refused.
+- **T_max and the firmware's own longest-gate rule do not agree for the T3 bed** (finding B1 below).
+
+## 2. The command is fine and the mirrors do not follow: the board cannot see it
+
+What the head does is from SCANLAB's manual for the hurrySCAN 10 and its RTC manuals (maker, a sibling product: no
+hurrySCAN 25 manual is public). Quotes and links are in
+[`evidence/laser_head_public.md`](evidence/laser_head_public.md), H1 to H3.
+
+| Case | What the head does (maker) | Who notices | Light on a beam that is not following |
+|---|---|---|---|
+| The head loses its ±15 V | PowerOK goes to 0; "the laser must be turned off immediately"; the beam may be deflected "in an unintended direction" | the status word: firmware only if a mask is set (S2); otherwise the supervisor's 0.2 s poll | **250 ms as shipped; 2 ms with the mask** |
+| The head overheats | TempOK goes to 0 first, with no need to stop at once. At a higher temperature PowerOK goes to 0, the output stage switches off and "the scanner's position is stationary". **It restarts by itself on cooling** | as above | as above. The firmware's fault is latched, so the laser does not come back with the head |
+| The head's cable is pulled, or the head side of the board dies (PS1, U31, U30) | no clock reaches the head, so no status comes back; the board's STATUS input idles high: all ones (verified: `kicad/design.py` R20-R22, U38) | as above. A head that is unpowered but still plugged in may read as noise, not all ones (unknown) | as above |
+| **One data pair is lost** (X or Y: a broken wire, one driver or isolator channel) | unknown for SCANLAB. Another maker's receiver discards the bad words for that axis and keeps the last good position | **nobody: the clock and the status word are still good** | **the rest of the layer.** The beam moves on one axis only. A vector that runs along the dead axis becomes a standing spot for as long as that vector lasts, tens of milliseconds, again and again |
+| A galvo jams, or its driver fails with PowerOK still 1 | PosAck for that axis reads 0 when set and real position differ by more than 0.5 % of the field | **nobody: no program reads PosAck.** The supervisor checks the power and temperature bits only; the firmware's mask is 0 | the rest of the layer |
+| Noise corrupts frames on the cable | unknown for SCANLAB; another maker discards them | nobody, unless it lasts | as long as the burst |
+
+## 3. What a standing beam does, and what ends it if nothing else does
+
+- **The laser may end it itself.** The repo's back-reflection study estimates that a standing beam digs a
+  symmetric keyhole that returns up to 150 W to the laser (estimate: `fast-track/README.md`, issue 451). IPG's
+  guides say a high back reflection switches emission off and latches a status bit until it is reset (maker,
+  generic guide). The threshold for this unit is "pre-installed" and unknown, and whether this used unit has the
+  protection at all is still owed in writing (`safety.md` section 4.2). So the standing beam is first a risk to the
+  laser. That is why the 250 ms in S2 is rated must-fix.
+- **The enclosure must hold it passively.** Rule LAS-13 and `safety.md` section 4.2 already require that, with no
+  credit for scanning (item 4). The dwell limit must not be counted there.
+- **The plate and the part take it.** 250 ms at the default 300 W ceiling is 75 J in one spot.
+
+## 4. Findings
+
+**B1. For the T3 bed the firmware allows a longer gate-on time than a short-running board will pass, and nothing
+checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a small board option).**
+
+- **Where:** `default_limits()` in `ftctl/hw/xy2.py` lines 400-427 (PR 556); JP2 and the dwell timer U52
+  (`design/spec.md` section 3a); `bring-up/CHECKLIST.md` step 8 (PR 649).
+- **What goes wrong:** the T3 bed's contours hold the gate for 293 ms, so that bed needs JP2 fitted: without it
+  the board cuts the gate at 75-134 ms. The firmware's limit for the bed is 400 ms, set against "the board's
+  dwell timer is 430 ms with JP2". But 430 ms is the nominal value: the simulated range is 324 to 574 ms. A board
+  at the short end passes the 293 ms contour with 10 % to spare and trips on any run between 324 and 400 ms that
+  the firmware has accepted. The Pico cannot read JP2, so a board with the jumper missing (a spare, for instance)
+  is accepted, purged and heated, and then stops at the first contour with a PERMIT fault. The bring-up list
+  records each board's time with JP2 open only. For the round beds the same mismatch is smaller: the firmware
+  allows 100 ms and a short board cuts at 75 ms, against programs that hold 50.2 ms at most.
+- **How I checked:** verified by reading the three files. The times are simulated (`sim/spice/README.md`) and the
+  293 ms and 50.2 ms are the firmware comment's own figures. Nothing was measured.
+- **How sure:** high that the numbers disagree. Whether any board is that short: unknown until step 8 is run.
+- **Smallest fix:** in bring-up step 8, measure each board's dwell time with JP2 fitted as well as open, and write
+  both on the board's sheet. Set each bed's `gate_on_max` under the installed board's measured time, not the
+  nominal one. Add "JP2 fitted? measured time?" to the spare-board swap list (item 6). PR 649 and PR 556's bench
+  list.
+- **Board option for round 4 (later):** bring JP2's state to a spare GPIO, so the firmware can refuse a bed whose
+  gate-on limit is longer than the board's.
+
+**B2. The firmware and the supervisor ignore the two status bits that say a mirror is not where it was told to be
+(should-fix as a bench question; firmware).**
+
+- **Where:** `status_bits` in `ftctl/hw/xy2.py` (PosAck X and Y are named, bits 3 and 4), `_check()` and `arm()`
+  in `supervisor.py` (only `power` and `temp` are tested), the firmware's status mask (0).
+- **What goes wrong:** a jammed or dead axis with the head's supply still good is seen by nothing (section 2).
+  PosAck is the head's own signal for exactly that.
+- **Why it is a bench question first:** PosAck drops whenever the error passes 0.5 % of the field, which a long
+  jump will do for a moment. It needs a filter (for example: PosAck low for more than a few milliseconds while the
+  gate is on), and the filter's length has to come from watching this head.
+- **How sure:** medium. The bit's meaning is from the hurrySCAN 10 manual, and SCANLAB's and another maker's
+  tables disagree on which bit is X and which is Y.
+- **Smallest fix:** add PosAck to `PROTOCOL.md` section 6's bench list: log the status word through a test
+  pattern with jumps and marks, then decide the filter and add both bits to the mask. PR 556.
+
+**B3. A lost data pair is seen by nothing (later; no fix proposed on the board).**
+
+- **What it would take to see it:** the mirrors' real position, which the board does not have, or a second look at
+  the process (the planned photodiode or camera). A read-back of the board's own line drivers would catch a dead
+  driver channel but not a broken wire, and it adds parts on the isolated side. I would not add it.
+- **What limits it today:** the list's own length (one layer), the next layer's photograph if someone looks, and
+  the fact that it takes a single-pair fault in a shielded, strain-relieved cable.
+- **Cheap help:** in the commissioning and daily checks, run a small square with the guide beam and look at it.
+  A dead axis draws a line.
+
+## 5. What I did not check
+
+Whether SCANLAB's head holds its last position, parks or runs to a stop when the clock stops or a frame is bad: no
+public SCANLAB text says, and its manuals warn only that a powered head without a live controller may deflect the
+beam "in an arbitrary direction". A bench test with the guide beam, pulling J2 and then each pair in turn, would
+answer it in ten minutes and should be on the head's arrival list.
