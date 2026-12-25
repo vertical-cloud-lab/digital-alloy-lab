@@ -153,6 +153,14 @@ the two fixes already proposed for S4 and S5 (F4 and F5 in [item 7](7-changes.md
 simulation, and one still needs S11's fix (F6). Every failure above is dark: the laser is never on in a refused
 layer. This is finding S13 in the [README](README.md).
 
+**State at 13:16 UTC.** PR 556 has since tested this on a proper join of the two branches (`9ebcd61a`, 13:02 UTC),
+with its fixes for S4, S5 and S11 in. I ran its join and its eleven cases from here
+([`checks/pr556_joined_run.py`](checks/pr556_joined_run.py), simulated): every case of the table above resumes
+or is taken up, on the fake controller and on the C core. In the third row's case the cut layer is now logged
+as held (29,961 of 108,749 frames on the C core) and redone. The board's RESET is asked for a second time only
+where the latch had cleared: after the O2 relay, after the gate-on limit and in every take-up; not after a lid
+or a hold that a person asked for. The merge itself is still to come: the README's note 10.
+
 ## 5. Faults while a layer is being marked
 
 "Light lasts" is from the fault to dark, as PR 556 ships plus a host beat and a RESET press (without those nothing

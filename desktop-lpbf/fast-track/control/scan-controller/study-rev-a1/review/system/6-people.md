@@ -135,6 +135,10 @@ PR 510 also takes an ended build up from a state file in a new run (`python -m f
    simulated), the take-up **fails as the code stands** (`ARM: NAK PERMIT`: the only RESET press came with the
    sample valve shut) and **completes layers 1 to 3** once the board's RESET is asked for at the end of `arm()`
    (fix F4). On the same board, not swapped, it also needs the controller's fault cleared there (fix F5).
+   *State at 13:16 UTC: PR 556's joined test has this case (`9ebcd61a`, "take-up, lid, spare board"). Run from
+   here with [`checks/pr556_joined_run.py`](checks/pr556_joined_run.py), it completes layers 1 to 3 on the
+   spare with one press of the board's RESET in the take-up, asked for after LASER START. Simulated; the join
+   exists only in that test until PR 510 and PR 556 are merged.*
 4. **What the simulation does not cover:** the spare has to be ready first (section 5.2: firmware, limits block,
    status mask, JP2, its measured times), the field correction and the DAC's scale are the board's own, and layer
    k is marked again over whatever part of it was already marked. PR 510's own note says to keep held builds out

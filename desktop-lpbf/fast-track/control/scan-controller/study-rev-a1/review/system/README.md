@@ -18,7 +18,7 @@ rest. Here "the board could fail" includes "the machine cannot work with the boa
 
 ## The answer
 
-Written NOW UTC on 2026-12-25, after the seven items, a second check of every finding I could test, and a re-run
+Written 12:55 UTC on 2026-12-25 and brought up to date at 13:16 UTC, after the seven items, a second check of every finding I could test, and a re-run
 of the fixes that PR 556 pushed while the review ran.
 
 **It fails safely. As the branches stood this morning it could not work, and nothing that stops it is on the
@@ -36,7 +36,8 @@ board.**
   RESET press, and no station has the button (S4). Past that, a second build would have ended at its first layer
   (S5), a layer the controller cut short would have been logged as finished (S11), the committed scan programs
   are refused after the purge (S12), and the program cannot purge without a sensor that was deferred (S8).
-- **Today.** Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's side of S1 to S5, S11, S12 and B1.
+- **Today.** Between 11:48 and 12:41 UTC a run on PR 556 fixed the program's side of S1 to S5, S11, S12 and B1,
+  and at 13:02 it tested hold, resume and take-up on a join of the two supervisors (S13).
   I re-ran each fix with the script that had found the problem ([the section on those fixes](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)).
   What is left is hardware, wiring, purchases and documents: the table below, and [item 7](7-changes.md) by file
   and thread.
@@ -45,7 +46,7 @@ board.**
   of the machine needs from that input. Round 4's unfitted footprint at J3 would also take the divider that S6
   may call for.
 
-| | Finding | Rating | Where the fix belongs | State at NOW UTC, Dec 25 |
+| | Finding | Rating | Where the fix belongs | State at 13:16 UTC, Dec 25 |
 |---|---|---|---|---|
 | S1 | The host beat that the gate needs has no source | must-fix | PR 556 (program), PR 506 (wire 851), purchases | program done on PR 556 (`a12107f5`) and tried here. **Open:** one more Pico and lead on a parts list, the wire and its return, a start-up command that uses it |
 | S2 | A dead or unplugged scan head reads as healthy | must-fix | PR 556 firmware | done (`c201c71d`), re-run. The status mask and the 2003 head's framing are bench work. **New with the fix:** one bad status frame now ends a build, and nothing counts bad frames (F23, should-fix) |
@@ -59,7 +60,7 @@ board.**
 | S10 | Six USB serial devices on a Pi with four ports; PR 510's choice of host not carried into the wiring | should-fix | PR 510, PR 506 | **open** |
 | S11 | A layer the controller cut short is logged as finished | should-fix | PR 556 | done (`8ea3d223`), re-run |
 | S12 | The committed scan programs are refused, and only after the purge | should-fix | PR 556; the scan programs | the early check is done (`58ea02d1`), re-run. **Open:** the programs still break the rules (F13) |
-| S13 | Hold, resume and take-up (PR 510) have never been joined to this board's driver | should-fix | PR 556 with PR 510 | on PR 556's list; unchanged at `2fd579e2` |
+| S13 | Hold, resume and take-up (PR 510) have never been joined to this board's driver | should-fix | PR 556 with PR 510 | tested on PR 556 (`9ebcd61a`) on a join of the two branches, and run here: 11 cases on two controllers, all resume or are taken up. **Open:** the merge itself, which is PR 510's |
 | B1 | A bed's gate-on limit above the board's own timer | should-fix | PR 556; bring-up | done (`2fd579e2`), re-run. **Open:** measure each board and write its time |
 | B2 | The status bits that say a mirror is not where it was told to be are ignored | should-fix as a bench question | PR 556's bench list | **open** |
 | B4 | The dwell timer has been tried with one long gate, not with a build's train of gates | should-fix as a bring-up step | PR 649 | **open** |
@@ -87,8 +88,8 @@ says which part was whose.
 | `evidence/` | two surveys that helper agents wrote and I spot-checked: [`other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and [`laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the laser and the head) |
 
 The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
-the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/` and
-`checks/after-2fd579e2/` hold the same scripts' results after PR 556's fixes.
+the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/`,
+`checks/after-2fd579e2/` and `checks/after-9ebcd61a/` hold the same scripts' results after PR 556's fixes.
 
 | Script | What it checks | Finding |
 |---|---|---|
@@ -101,6 +102,7 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 | `no_pct_sensor.py` | a build with no percent-O2 sensor fitted | S8 |
 | `refused_layers.py` | where in a build the controller's rules stop the committed programs | S12 |
 | `hold_resume.py` | PR 510's hold, resume and take-up on this board's driver | S13 |
+| `pr556_joined_run.py` | PR 556's own joined test of hold, resume and take-up, run from here and put in one table | S13 |
 | `gate_on_runs.py` | the longest gate-on time per bed against the board's own timer | B1 |
 | `commissioning_lists.py` | whether PR 508's commissioning lists pass this controller | B1, B4, C1, C2 |
 | `host_stops.py` | how long the firmware marks on after the host stops sending | item 2 |
@@ -112,16 +114,17 @@ the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea0
 
 ## Findings fixed on PR 556 today, re-run from the review's side
 
-Written at 12:24 UTC for the first six, extended at 12:50 UTC for S1 and B1.
+Written at 12:24 UTC for the first six, extended at 12:50 UTC for S1 and B1 and at 13:16 UTC for S13.
 
 At 11:22 UTC Sterling asked a run on PR 556 to fix nine of these findings in the firmware and the supervisor. It
 reproduced all nine with this folder's `checks/` scripts first. By 12:09 it had pushed fixes for six, and by 12:41
-for two more: the host beat (S1) and the gate-on limits (B1). S13 is still on its list (its
+for two more: the host beat (S1) and the gate-on limits (B1). S13 followed at 13:02 (its
 [progress comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/556#issuecomment-8064596605)). I
-ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`) and at 12:41 (`2fd579e2`), and wrote three more
-for what the fixes add (`reset_prompt.py`, `bench_head_test.py`, `host_beat_chain.py`). The first results stay in
-`checks/*.json` (PR 556 at `efac29e0`); the later ones are in `checks/after-58ea02d1/` and
-`checks/after-2fd579e2/`. Simulated, as before: no hardware.
+ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`), at 12:41 (`2fd579e2`) and at 13:02
+(`9ebcd61a`), and wrote four more for what the fixes add (`reset_prompt.py`, `bench_head_test.py`,
+`host_beat_chain.py`, `pr556_joined_run.py`). The first results stay in `checks/*.json` (PR 556 at `efac29e0`);
+the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/` and `checks/after-9ebcd61a/`.
+Simulated, as before: no hardware.
 
 | Finding | Their commit | My script | At `efac29e0` | After the fix |
 |---|---|---|---|---|
@@ -133,6 +136,7 @@ for what the fixes add (`reset_prompt.py`, `bench_head_test.py`, `host_beat_chai
 | S12, refused after the purge | `58ea02d1` | `refused_layers.py` | stops after 0.29 h and 0.23 h of purge and heat (simulated time) | stops before the purge: "Nothing was purged, heated or marked" |
 | S1, no source for the host beat (the program's half) | `a12107f5` | `host_beat_chain.py` (new), on PR 556's own test rig | by reading: the driver's "heartbeat" is USB packets, and nothing toggles a pin | a spare Pico beats at 50 Hz on a 400 ms lease, which the driver renews only while the supervisor's loop has checked in within 2 s. Two program runs in a row complete, with one RESET press each. Loop hung 0.3 s into a list: the list is cut 2.65 to 2.85 s later. Beat Pico unplugged: cut 0.6 s later |
 | B1, a bed's gate-on limit above the board's own timer | `2fd579e2` | `gate_on_runs.py`, `refused_layers.py`, `commissioning_lists.py` | the round beds allow 100 ms and the T3 bed 400 ms, against a board timer of 75 to 134 ms (JP2 open) or 324 to 574 ms (JP2 fitted); single marks of 300 to 390 ms are accepted | every bed is held to 67.8 ms until this board's own time is measured and written into the limits block; a 300 ms mark and the T3 program's layer 0 are refused when checked, before the purge |
+| S13, hold, resume and take-up never joined to this driver | `9ebcd61a` | `pr556_joined_run.py` (new), which runs PR 556's own join and its eleven cases | on my own join (`hold_resume.py`), with the board's RESET on the SAFETY RESET button and no software change: 0 of 7 cases resumed | on PR 556's join, on the fake controller and on the C core: 11 of 11 end complete with nothing left behind. A layer cut by the lid, the board's O2 relay, the gate-on limit or a lost reply is held once and redone; an ended build is taken up on the same board and on a spare one; no cut layer is logged complete |
 
 Unchanged at `2fd579e2`: `hold_resume.py` (S13, still on that run's list), `no_pct_sensor.py` (S8),
 `no_startup_run.py` and `host_stops.py`; and `c_core.py`, `second_build.py`, `laser_mode.py`, `reset_prompt.py` and
@@ -141,8 +145,14 @@ fix means the committed scan programs now stop at the start: 298 of 500 coupon l
 fix all 366 T3 layers are (242 before), 215 of them by `GATE_LONG`, until the block is written for a board
 measured with JP2 fitted.
 
-**Read from the machine's side: nine notes, for that run, PR 505 and PR 506.** The sixth is a small fault in the
-fixes. The ninth is a consequence of a fix that I asked for.
+**At `9ebcd61a` (S13's commit, re-run at 13:16 UTC):** all 16 scripts ran again and none changed its outcome. The
+only differences are frame counts that moved by one in `c_core.py`, `host_stops.py` and `hold_resume.py`,
+because the driver now reads the controller's position before it plans a list. `hold_resume.py` gives what it
+gave before because it is my own join: PR 510's supervisor with only PR 556's driver file dropped in, so it has
+none of PR 556's new calls. PR 556's join is the better test now, and `pr556_joined_run.py` runs it (note 10).
+
+**Read from the machine's side: ten notes, for that run, PR 505, PR 506 and PR 510.** The sixth is a small fault
+in the fixes. The ninth is a consequence of a fix that I asked for. The tenth is S13.
 
 1. **The press now comes before `EMON`, and PR 505's draft has it after.** `arm()` asks for the board's RESET with
    the laser still off, then sets and reads back the laser's mode, then sends `EMON`. PR 505's operating draft
@@ -239,6 +249,33 @@ fixes. The ninth is a consequence of a fix that I asked for.
    loop that already reads every frame, report the count, and fault on three bad polls running (3 ms, against
    the 150 ms this path had and the 75 ms the board's own timer allows). The head's first test then has a number
    to read ([item 5](5-software.md), section 4, point 24).
+10. **S13's fix is a test on a join, and the merge is still to come (added 13:16 UTC).** PR 556 did not merge
+    PR 510. Its `tests/pr510_join.py` makes the joined `ftctl/` in a temporary folder, from PR 510's pinned commit
+    (`bda5bdc4`) and its own tree, and `tests/pr510_scenarios.py` runs eleven cases on it. I ran both from here
+    ([`checks/pr556_joined_run.py`](checks/pr556_joined_run.py); result in `checks/after-9ebcd61a/`). On the fake
+    controller and on the firmware's C core, all eleven end complete, with no fault left, the controller disarmed
+    and emission off. A layer cut by the lid, by the board's O2 relay, by the gate-on limit or by a lost reply is
+    held once and redone. A permit lost in the pause needs no hold, only the RESET prompt. A build ended by a
+    fault is taken up from its state file, on the same board and on a spare one. No layer that the controller
+    cut short is logged complete, and the board's RESET is asked for again only where the latch had cleared (two
+    presses at most in one run). Those are the rows of [item 2](2-sequences.md), section 4, with the fixes in.
+    Three things for the threads that carry this on:
+    - **Until the branches meet, no program has both.** PR 556's supervisor has this board's driver and no hold.
+      PR 510's has the hold and no driver for this board. The join takes five conflicts settled in three files
+      and one change to PR 510's own loop; `pr510_join.py` lists them (`RESOLVE` and `EXTRA`) and fails if either
+      branch moves so that the lists no longer fit. Where PR 510's commit is not in the clone, its tests are
+      skipped, not failed, so look for "skipped" in the suite's last line. PR 562's `--no-pct` (S8) is on a third
+      copy and in neither.
+    - **The join found a fault that neither PR 556's suite nor my scripts had.** After a list that was cut short
+      the mirrors are wherever they stopped, and the driver planned the next list from the park point. That list
+      came out a few frames off its plan, and S11's new check read the redo of a held layer as cut short, so it
+      was held again. `load_layer()` now plans from the position the controller reports.
+    - **The joined layer loop has more calls that keep the loop (F21).** PR 510's loop adds the PicoScope
+      recorder, whose `stop()` joins its reader thread for up to 5 s (`hw/picoscope.py`), and the spread check on
+      each layer's photo, beside the camera's `capture()`. The simulation gives each of them no time. The hold's
+      own loop polls once a second against the feeder's 2 s (`hold.poll_s`; worst gap 1.0 s in PR 556's case with
+      the real beat chain). A lapse during a hold is harmless, because the resume's `arm()` asks for RESET again.
+      A lapse in every layer is F21.
 
 ## What other FT-1 threads had already found (added 11:39 UTC, extended 11:49 UTC)
 
@@ -707,7 +744,9 @@ Found 10:49 UTC, while checking B1 a second way.
 
 ### S13. Hold, resume and the take-up of an ended build exist on PR 510, have never been joined to this board's driver, and joined as they stand none of them works (should-fix; supervisor and driver)
 
-*State at 12:55 UTC: on PR 556's list, not fixed yet; `checks/hold_resume.py` gives the same result at `2fd579e2`.*
+*State at 13:16 UTC: tested on PR 556 (`9ebcd61a`) on a join of the two branches made in a temporary folder; I ran
+it here and all eleven cases resume or are taken up ([note 10](#findings-fixed-on-pr-556-today-re-run-from-the-reviews-side)). The merge itself is still PR 510's.
+`checks/hold_resume.py` is my own cruder join and gives what it gave before.*
 
 Found 11:16 UTC. It also corrects two things I wrote: item 2 said there was no pause to walk, and item 6 said a
 build could not be carried on after a program restart. Both hold for PR 556's supervisor only.
