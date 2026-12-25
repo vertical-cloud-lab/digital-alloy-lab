@@ -26,6 +26,34 @@ cost a day or more on the bench or a respin; **later** = everything else.
 
   ![The buck corner on round 2 with the four parts' new positions dashed in green](img/buck_corner_proposed.png)
 
+## A note on the round 4 plan: `ROUNDS.md` No. 6 can't be routed as written
+
+`ROUNDS.md` No. 6 (the installed review's, should-fix): add 4.7 nF 1 kV and 1 MΩ from `GND_L` to the chassis at J3.
+Its patch (`review/installed/fixes/installed_a1.py`, C78 and R85) says to place both "within 10 mm of J3 pin 2, on
+a CHASSIS track brought along the connector edge from J2's shell pad, keeping the usual 3.5 mm between CHASSIS
+copper and GND_H copper on the way". On round 2, round 2b and rev A that track has no way through:
+
+- **J3 sits in the laser domain's region, and no chassis net reaches it.** Barrier B1 (x 71.25-74.75 mm) forbids
+  tracks, vias and pours on all four layers from y 51.75 mm down to the board edge. So do the edge keep-out and the
+  notch keep-out between B1 and J3 (x 76.35-89.65, y 93.55-100). Every CHASSIS pad (MH2, J2's shell, C32, R23) is
+  on the head side of B1, and CHASSIS_E (MH3, R37) is in the logic domain. Checked with
+  [`scripts/reach_check.py`](scripts/reach_check.py), which splits the board along every all-layer keep-out:
+  [`out/reach_J3_round2b.json`](out/reach_J3_round2b.json), [`out/reach_J3_round2.json`](out/reach_J3_round2.json).
+- **Crossing B1 means redrawing the barrier.** To keep the patch's 3.5 mm between CHASSIS and GND_H, the gap
+  where the track crosses has to be 3.5 mm plus the track plus its spacing to `GND_L`. B1 is 3.5 mm wide, and a
+  track inside it would also shorten the head-to-laser creepage it is there for.
+- **Smallest fix:** keep the two parts off the board. The installed review already gives that for the boards ordered
+  (`review/installed/CABLES.md:68`: "fit the same two parts between J3 pin 2 and the hood's ground stud"). A board
+  that carries them needs a chassis point inside the laser domain near J3 (a plated hole or lug pad bonded to the
+  box), with C78 and R85 between it and J3 pin 2 or 4. That is a mechanical change too.
+- Not the same as the best-practices review's note (CHASSIS is 0.30 mm from GND_H at MH2), which `ROUNDS.md`
+  already lists.
+- Rating: nothing to fix on round 2, since No. 6 isn't on it. Decide how No. 6 is done before round 4's layout
+  starts.
+
+The other round 4 board items need no new placement: the 6N137S-TA1-L has the same outline (the installed review
+checked), a BSS138-class Q2 is SOT-23 like the 2N7002, and the via fixes are round 2b.
+
 ## Why every check missed it
 
 **The placer** (`kicad/gen_pcb.py`, `anchor_for()` at line 164, `place_near()` at line 240), replayed part by part in
@@ -211,6 +239,7 @@ review's ratings, so the gate fails only on what the review would fail.
 | [`oss/`](oss/) | Item 5 on 17 open-source boards |
 | [`out/fix_no1/`](out/fix_no1/), [`scripts/move_check.py`](scripts/move_check.py), [`placer_fix/`](placer_fix/) | Item 6 |
 | [`scripts/placer_trace.py`](scripts/placer_trace.py), [`out/placer_trace.json`](out/placer_trace.json) | The placer replayed: each part's anchor and step |
+| [`scripts/reach_check.py`](scripts/reach_check.py), [`out/reach_J3_*.json`](out/) | Which pads of a net share a pad's region once the board is split along every all-layer keep-out (any board) |
 | [`out/`](out/) | Every report, as Markdown and JSON, for round 2 and rev A |
 | [`img/`](img/) | The 5 V rail on round 2; the buck corner with the corrected placement |
 
