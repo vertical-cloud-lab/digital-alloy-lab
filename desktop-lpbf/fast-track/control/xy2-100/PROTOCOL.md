@@ -53,8 +53,11 @@ mid-vector.
   - a repeated EXECUTE gets NAK `BUSY`, and the host then checks STATUS for its list running;
   - a repeated LIMITS_WRITE carries a stale `writes` count and gets NAK `BAD_ARG`; the host then reads the block back.
 - **Heartbeat:** any valid packet from the host resets the host watchdog (§5). The host sends STATUS at 20 Hz
-  whenever the controller is armed. The board's own host permit (P2, IN4) is a separate wire from a USB GPIO adapter,
-  at 20 Hz or more, so it doesn't share this link's failure modes.
+  whenever the controller is armed, from a thread of its own. The board's own host permit (P2, IN4) is a separate
+  wire, so it doesn't share this link's failure modes: a spare Pico on USB makes its edges at 50 Hz, on a lease
+  that `ftctl/hw/beat.py` renews only while the supervisor's loop is checking in ([`host-beat/`](host-beat/README.md)).
+  The STATUS thread runs for as long as the host process does; the IN4 beat stops under 3 s after the supervisor's
+  loop does, which is the case P2 is for.
 
 ## 2. Commands (host → controller)
 

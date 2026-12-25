@@ -787,7 +787,7 @@ class Xy2Scan(ScanCard):
                  status_mask: Optional[int] = None, bed=0, dac_full_V: float = 10.0,
                  status_bits: Optional[Dict[str, int]] = None, skywriting: Optional[dict] = None,
                  correction: Optional[CorrectionTable] = None, heartbeat_hz: float = 20.0,
-                 reply_timeout_s: float = 0.25, retries: int = 3):
+                 reply_timeout_s: float = 0.25, retries: int = 3, beat=None):
         self.cfg = cfg
         self.timing = timing
         self.link = link
@@ -810,6 +810,10 @@ class Xy2Scan(ScanCard):
         self.sky = skywriting
         self.correction = correction
         self.heartbeat_hz = heartbeat_hz
+        # The board's host beat (IN4, permit P2): a hw.beat.HostBeat feeding the spare Pico that makes the edges. It
+        # is fed only while the supervisor's loop checks in (checkin()), unlike the STATUS thread below, which feeds
+        # the firmware's own host watchdog and runs for as long as this process does. None: something else drives IN4.
+        self.beat = beat
         self.reply_timeout_s = reply_timeout_s
         self.retries = retries
         self.list_no = 0                  # the list loaded last (1 or 2); 0 = none
@@ -917,7 +921,8 @@ class Xy2Scan(ScanCard):
         return dict(controller="xy2-100", proto=p.get("proto"), fw_version=p.get("fw_version"),
                     build_id=p.get("build_id"), limits_hash=lim.hash if lim else p.get("limits_hash"),
                     limits_writes=p.get("limits_writes"), limits_state=p.get("limits_state"), bed=self.bed,
-                    limits=lim.as_dict() if lim else None)
+                    limits=lim.as_dict() if lim else None,
+                    host_beat=self.beat.stats() if self.beat is not None else None)
 
     def status_shift(self) -> int:
         return self.limits.status_shift if self.limits is not None else STATUS_SHIFT
@@ -1101,6 +1106,9 @@ class Xy2Scan(ScanCard):
     def open(self) -> None:
         if self.link is None:
             self.link = SerialLink(self.port)
+        if self.beat is not None:
+            self.beat.open()                                       # the beat Pico answers by name, or the run stops here
+            self.beat.start()
         self.ping()
         self.read_limits()
         names = [b["name"] for b in self.limits.beds]
@@ -1244,8 +1252,14 @@ class Xy2Scan(ScanCard):
         tr = getattr(self.link, "last_trace", None)               # the fake device draws one; the Pico doesn't
         return tr() if callable(tr) else None
 
+    def checkin(self) -> None:
+        if self.beat is not None:
+            self.beat.checkin()
+
     def close(self) -> None:
         self._stop_heartbeat()
+        if self.beat is not None:
+            self.beat.stop()
         if self.link is not None:
             try:
                 self.disarm()

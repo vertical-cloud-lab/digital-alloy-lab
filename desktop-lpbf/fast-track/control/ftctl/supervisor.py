@@ -158,6 +158,7 @@ class Supervisor:
 
     def poll(self) -> dict:
         t = self.clock.now()
+        self.m.scan.checkin()           # this loop is alive: the scan board's host beat runs only while it says so
         try:
             s = dict(self.m.io.snapshot())
         except Exception as e:                                   # noqa: BLE001

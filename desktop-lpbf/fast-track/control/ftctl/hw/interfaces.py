@@ -24,7 +24,7 @@ class ScanCardError(RuntimeError):
 class ScanCard(ABC):
     """SCANLAB RTC5 (or its simulation): one list per layer.
 
-    The last four methods are for a controller that keeps permits and latched faults of its own and checks each list
+    The methods after close() are for a controller that keeps permits and latched faults of its own and checks each list
     against rules (the Pico 2 XY2-100 board, hw/xy2.py). An RTC card has none of that: their defaults say so, and the
     supervisor's steps built on them (ftctl/scanctl.py) then do nothing."""
 
@@ -66,6 +66,10 @@ class ScanCard(ABC):
 
     def close(self) -> None:
         pass
+
+    def checkin(self) -> None:
+        """The supervisor's loop is alive: called on every poll. A controller whose board wants a host beat that
+        stops when the control program does (the XY2-100 board's IN4) passes it on (hw/beat.py)."""
 
     def controller(self) -> Optional[dict]:
         """None for a card with no permits or latched faults of its own. Otherwise its state now:

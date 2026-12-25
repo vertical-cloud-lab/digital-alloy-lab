@@ -1,0 +1,185 @@
+"""The host beat for the scan controller board's IN4 (permit P2): a spare Pico on USB makes the edges
+(xy2-100/host-beat/main.py), and this module feeds it only while the supervisor's own loop is checking in
+(issue 549; the system review of issue 551's board, finding S1).
+
+Why a lease and not a pin toggled from here, or a free-running thread:
+- The supervisor's loop stops polling whenever it uploads a layer, so a pin toggled by the loop itself would stop
+  there and clear the board's latch in every layer.
+- A thread or a PWM that just runs keeps beating when the supervisor hangs, which is the case the permit is for.
+- Linux can stall a thread for longer than the board's window (162 to 333 ms after the last edge, simulated).
+
+So the Pico makes the edges from its own timer, on a lease. The supervisor's loop calls checkin() on every poll. A
+thread here sends the Pico "F<lease_ms>" every period_s, but only while the last check-in is younger than stale_s.
+After the loop stops, the last feed goes out at most stale_s later, the lease runs lease_ms more, and the board's
+window closes 162 to 333 ms after the last edge: with the defaults, 2.0 + 0.1 + 0.4 + 0.33 = under 3 s.
+
+This is not a safety function. It tells the board that the control program is alive.
+"""
+from __future__ import annotations
+
+import threading
+import time
+from typing import Callable, Optional
+
+IDENT = "ft-beat"
+
+
+class BeatError(RuntimeError):
+    pass
+
+
+def find_port(serial_number: str) -> str:
+    """The serial port of the USB device with this serial number (the Pico's unique ID): the scan controller is a
+    second USB serial device on the same host, and /dev/ttyACM numbers follow the order of plugging in."""
+    from serial.tools import list_ports                     # pyserial: only needed on the real machine
+
+    found = [p.device for p in list_ports.comports() if (p.serial_number or "").lower() == serial_number.lower()]
+    if len(found) != 1:
+        raise BeatError(f"{len(found)} USB serial devices have the serial number {serial_number!r}")
+    return found[0]
+
+
+class SerialLink:
+    def __init__(self, port: str, timeout_s: float = 0.2):
+        import serial
+
+        self.s = serial.Serial(port, baudrate=115200, timeout=timeout_s, write_timeout=0.2)
+        self.s.reset_input_buffer()
+
+    def write(self, data: bytes) -> None:
+        self.s.write(data)
+
+    def readline(self) -> bytes:
+        return self.s.readline()
+
+    def close(self) -> None:
+        self.s.close()
+
+
+class HostBeat:
+    """Feeds the beat Pico while the supervisor's loop checks in.
+
+    link: an object with write(bytes), readline() -> bytes and close() (a test's fake); otherwise the port is opened
+    by serial number (preferred) or by name. clock: seconds, monotonic. threaded=False: start() starts no thread,
+    and the caller runs step() itself every period_s (the tests, on a simulated clock)."""
+
+    def __init__(self, link=None, port: Optional[str] = None, serial_number: Optional[str] = None,
+                 stale_s: float = 2.0, period_s: float = 0.1, lease_ms: int = 400,
+                 clock: Callable[[], float] = time.monotonic, threaded: bool = True):
+        if not 0 < period_s * 1000.0 < lease_ms <= 1000:
+            raise ValueError("lease_ms must be longer than the feed period and at most 1000 (the Pico's own cap)")
+        self.link = link
+        self.port = port
+        self.serial_number = serial_number
+        self.stale_s = float(stale_s)
+        self.period_s = float(period_s)
+        self.lease_ms = int(lease_ms)
+        self.clock = clock
+        self.threaded = threaded
+        self.running = False            # between start() and stop()
+        self.identity = None
+        self._last = None               # when the supervisor's loop last checked in
+        self._last_feed = None
+        self.fed = 0                    # feeds sent
+        self.withheld = 0               # periods with no feed: no check-in yet, or the last one is stale
+        self.errors = 0                 # writes that failed (the Pico unplugged): the lease runs out by itself
+        self.worst_checkin_gap_s = 0.0  # the longest time between two check-ins, for sizing stale_s on a dry run
+        self.worst_feed_gap_s = 0.0     # the longest time between two feeds while feeding, against lease_ms
+        self._stop = threading.Event()
+        self._thread = None
+        self._lock = threading.Lock()
+
+    # ------------------------------------------------------------------ the link
+    def open(self) -> str:
+        """Open the port and check that the device there is the beat Pico (it answers "?" with its name), so the
+        feed never goes to another USB serial device."""
+        if self.link is None:
+            port = find_port(self.serial_number) if self.serial_number else self.port
+            if not port:
+                raise BeatError("the host beat needs a port or the Pico's USB serial number")
+            self.link = SerialLink(port)
+        self.identity = self.query()
+        return self.identity
+
+    def query(self) -> str:
+        with self._lock:
+            self.link.write(b"\n?\n")
+            for _ in range(4):
+                line = self.link.readline().decode("ascii", "replace").strip()
+                if line.startswith(IDENT + " "):
+                    return line
+        raise BeatError("the device on the host beat's port did not answer as the beat Pico")
+
+    def report(self) -> dict:
+        """The Pico's own counts: beating, lease_ms, edges, feeds, expired, bad."""
+        parts = self.query().split()[2:]
+        return {k: int(v) for k, v in (p.split("=", 1) for p in parts)}
+
+    # ------------------------------------------------------------------ the supervisor's side
+    def checkin(self) -> None:
+        """The supervisor's loop is alive: called on every poll."""
+        now = self.clock()
+        if self._last is not None:
+            self.worst_checkin_gap_s = max(self.worst_checkin_gap_s, now - self._last)
+        self._last = now
+
+    def alive(self, now: Optional[float] = None) -> bool:
+        now = self.clock() if now is None else now
+        return self._last is not None and now - self._last < self.stale_s
+
+    # ------------------------------------------------------------------ the feeder
+    def step(self, now: Optional[float] = None) -> bool:
+        """One period of the feeder: feed the Pico if the loop checked in within stale_s. Returns whether it fed."""
+        now = self.clock() if now is None else now
+        if not self.alive(now):
+            self.withheld += 1
+            self._last_feed = None
+            return False
+        try:
+            with self._lock:
+                self.link.write(b"F%d\n" % self.lease_ms)
+        except Exception:                                          # noqa: BLE001  (unplugged: the lease runs out)
+            self.errors += 1
+            return False
+        if self._last_feed is not None:
+            self.worst_feed_gap_s = max(self.worst_feed_gap_s, now - self._last_feed)
+        self._last_feed = now
+        self.fed += 1
+        return True
+
+    def start(self) -> None:
+        self.running = True
+        if not self.threaded or (self._thread is not None and self._thread.is_alive()):
+            return
+        self._stop.clear()
+        self._thread = threading.Thread(target=self._run, name="host-beat", daemon=True)
+        self._thread.start()
+
+    def _run(self) -> None:
+        while not self._stop.wait(self.period_s):
+            self.step()
+
+    def stop(self) -> None:
+        """Stop feeding and tell the Pico to stop at once (the end of a run)."""
+        self.running = False
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=1.0)
+        self._thread = None
+        self._last = None
+        if self.link is not None:
+            try:
+                with self._lock:
+                    self.link.write(b"S\n")
+            except Exception:                                      # noqa: BLE001
+                self.errors += 1
+
+    def close(self) -> None:
+        self.stop()
+        if self.link is not None:
+            self.link.close()
+
+    def stats(self) -> dict:
+        return dict(identity=self.identity, fed=self.fed, withheld=self.withheld, errors=self.errors,
+                    worst_checkin_gap_s=self.worst_checkin_gap_s, worst_feed_gap_s=self.worst_feed_gap_s,
+                    stale_s=self.stale_s, period_s=self.period_s, lease_ms=self.lease_ms)
