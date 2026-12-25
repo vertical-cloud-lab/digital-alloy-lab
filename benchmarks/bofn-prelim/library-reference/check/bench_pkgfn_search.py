@@ -60,6 +60,7 @@ def main():
     ap.add_argument("--items", type=int, default=3, help="node inputs (compositions, lots) to time per group")
     ap.add_argument("--settings", default="70:700:1,10:100:10,4:40:4,2:16:2", help="restarts:raw:batch_limit,...")
     ap.add_argument("--full-items", type=int, default=1, help="items timed at the authors' 70:700 setting")
+    ap.add_argument("--groups", default="C,A,L", help="node groups to time, e.g. L")
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
     torch.set_num_threads(1)
@@ -77,6 +78,8 @@ def main():
     rows = []
     bounds = problem.bounds.double()
     for group, name in (([0, 1, 2], "C"), ([3], "A"), ([4], "L")):
+        if name not in a.groups.split(","):
+            continue
         acq = acqf(model, problem, group, Xf, best_post_mean)
         k = group[0]
         act = problem.active_input_indices[k]
@@ -104,6 +107,8 @@ def main():
                        "best_kg": float(val), "x": [round(float(v), 5) for v in cand.reshape(-1)]}
                 rows.append(row)
                 print(json.dumps(row), flush=True)
+                if a.out:  # write as we go, so a killed run keeps its rows
+                    Path(a.out).write_text(json.dumps({"t_posterior_mean_s": t_pm, "t_discretization_s": t_ts, "rows": rows}, indent=1))
     if a.out:
         Path(a.out).write_text(json.dumps({"t_posterior_mean_s": t_pm, "t_discretization_s": t_ts, "rows": rows}, indent=1))
 

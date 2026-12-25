@@ -1,0 +1,9 @@
+10:02:08 start ('ax_ei', 0.0, 0) cap 1.5 GB
+10:02:53 done ('ax_ei', 0.0, 0) 45s
+10:02:53 start ('ax_ei', 0.0, 1) cap 1.5 GB
+10:03:38 done ('ax_ei', 0.0, 1) 45s
+10:03:38 start ('ax_ei', 0.0, 2) cap 1.5 GB
+10:04:23 done ('ax_ei', 0.0, 2) 45s
+10:04:23 start ('ax_ei', 0.0, 3) cap 1.5 GB
+10:05:03 done ('ax_ei', 0.0, 3) 40s
+10:05:03 start ('ax_ei', 0.0, 4) cap 1.5 GB

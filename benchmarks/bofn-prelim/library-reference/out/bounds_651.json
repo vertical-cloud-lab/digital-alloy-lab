@@ -1,0 +1,58 @@
+[
+ {
+  "kappa": "k1",
+  "planner": "ei",
+  "purchases": 220,
+  "share_with_a_bound": 0.9090909090909091,
+  "share_of_settings_on_a_bound": 0.4387186629526462
+ },
+ {
+  "kappa": "k1",
+  "planner": "eifn",
+  "purchases": 220,
+  "share_with_a_bound": 1.0,
+  "share_of_settings_on_a_bound": 0.3481675392670157
+ },
+ {
+  "kappa": "k1",
+  "planner": "eifn_reuse",
+  "purchases": 300,
+  "share_with_a_bound": 0.7,
+  "share_of_settings_on_a_bound": 0.3281365998515219
+ },
+ {
+  "kappa": "k1",
+  "planner": "pkgfn",
+  "purchases": 298,
+  "share_with_a_bound": 0.08389261744966443,
+  "share_of_settings_on_a_bound": 0.03819918144611187
+ },
+ {
+  "kappa": "k1",
+  "planner": "pkgfn_free",
+  "purchases": 19,
+  "share_with_a_bound": 0.0,
+  "share_of_settings_on_a_bound": 0.0
+ },
+ {
+  "kappa": "k1",
+  "planner": "tiered",
+  "purchases": 274,
+  "share_with_a_bound": 0.8175182481751825,
+  "share_of_settings_on_a_bound": 0.4594594594594595
+ },
+ {
+  "kappa": "k1",
+  "planner": "tiered_naive",
+  "purchases": 209,
+  "share_with_a_bound": 0.861244019138756,
+  "share_of_settings_on_a_bound": 0.5056890012642224
+ },
+ {
+  "kappa": "k1",
+  "planner": "tiered_nofloor",
+  "purchases": 115,
+  "share_with_a_bound": 0.4782608695652174,
+  "share_of_settings_on_a_bound": 0.205
+ }
+]

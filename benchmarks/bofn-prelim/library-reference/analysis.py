@@ -26,7 +26,8 @@ import analyze as A  # noqa: E402
 GRID = A.GRID
 SOURCES = {
     "stored": (HERE.parent / "results", {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
-    "651": (HERE.parent / "rerun-651" / "results-opt", {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
+    # R651 may point at a newer copy of 651's results (git archive of its branch); default: this branch's copy
+    "651": (Path(__import__("os").environ.get("R651", HERE.parent / "rerun-651" / "results-opt")), {"ei": "ei", "pkgfn": "pkgfn", "bofn_reuse": "eifn_reuse", "tiered": "tiered", "random": "random"}),
     "library": (HERE / "results", {"ei": "ax_ei", "pkgfn": "pkgfn_ref", "bofn_reuse": "bofn_reuse_lib", "tiered": "tiered_lib", "random": "random_stored"}),
 }
 PLANNERS = {
@@ -165,6 +166,14 @@ def bound_table(kappas):
                     free += nf
             if n:
                 out.append(f"| {PLANNERS[pl]} ({LABEL[('library', pl)]}) | {kappa:g} | {n} | {100 * hit / n:.0f}% | {100 * cnt / free:.0f}% |")
+        f651 = HERE / "out" / "bounds_651.json"  # check/bounds_651.py, from 651's saved states (first ~20 purchases per run)
+        if f651.exists():
+            names = {"ei": "Standard BO (651, `TinyGP` with its 0.25 floor)", "tiered": "Tiered screening (651, with the floor)",
+                     "tiered_nofloor": "Tiered screening (651, floor removed)", "eifn_reuse": "BOFN + powder reuse (651, with the floor)"}
+            for r in json.loads(f651.read_text()):
+                if r["kappa"] == f"k{kappa:g}" and r["planner"] in names:
+                    out.append(f"| {names[r['planner']]} | {kappa:g} | {r['purchases']} | {100 * r['share_with_a_bound']:.0f}% | "
+                               f"{100 * r['share_of_settings_on_a_bound']:.0f}% |")
     return "\n".join(out)
 
 
