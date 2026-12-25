@@ -82,6 +82,44 @@ Recommendations, reported next to the best tested alloy:
    | Print node, first lot | 352 s | not measured: the benchmark was killed by its memory cap |
    | 10 Thompson-sample maximizers plus local points | 221 s | – |
 
+**How it behaves here, and why.** From the same starting data, the two versions start
+differently:
+
+| Version | First steps (seed 0) | First steps (seed 1) |
+|---|---|---|
+| Authors' code | atomize ×4, then mostly CALPHAD | CALPHAD ×6, atomize, CALPHAD … |
+| Stored | print first; 1 test in the first 3 steps, 3 in the first 10 | print ×3, atomize, test … |
+| 651 | prints first on 12 of 13 seeds | |
+
+At that same starting state, the KG values the stored code computes
+(`policies.run_pkgfn(..., verbose=True)`) are:
+- seed 0: CALPHAD 6e-17, atomize 1.1e-4, print 8.0e-3;
+- seed 1: CALPHAD 3e-17, atomize 3e-7, print 1.1e-3.
+
+The authors' code at that state gives (KG, before dividing by cost):
+- seed 0: CALPHAD −1.4e-3, atomize +6.1e-3, print −3.3e-4;
+- seed 1: CALPHAD +1.4e-2, atomize +9.3e-3, print +6.9e-3.
+
+`check/pkgfn_kg_noise.py` rebuilds the authors' acquisition at that state and re-draws only its
+random numbers 20 times (`out/pkgfn_kg_noise_k1_s*.json`):
+- **The estimate is mostly a shared offset.** Almost all of it is the same for every candidate:
+  the maximum over the 21 discretization points of 64-sample posterior means, minus the current
+  value.
+  - That offset averages 0.0016 (seed 0) and 0.0073 (seed 1), with a spread of 0.0036 and 0.0065
+    from draw to draw.
+  - Across 16–17 compositions and every existing lot, the candidate-dependent part is at most
+    about 0.0004.
+- **Dividing by cost then decides the step.** A positive draw gives the $10 CALPHAD step about
+  250 times the per-dollar value of the same draw for a $2,500 print. So the step choice
+  follows that shared, mostly positive offset divided by cost, not the value of the candidate.
+- **Why the authors' test problems don't show this.** Their cost ratios (1 to 49 at most) are
+  much narrower than this network's 1 to 250.
+- **Why the stored code differs.** It uses quadrature fantasies, which give an exact zero for
+  CALPHAD. Its discretization is 48 anchor points plus every candidate design of the step
+  (`policies.py`, line 342). The design a print would test is therefore one of the points whose
+  value it can raise. In the authors' set (10 Thompson-sample maximizers, 10 points near the
+  posterior-mean maximizer, and the maximizer itself), it usually isn't.
+
 **What it costs.** ⟨PKGFN COST⟩
 
 **Reproducing one of the authors' examples (GPs-1).** The authors' `run_one_trial` with their
