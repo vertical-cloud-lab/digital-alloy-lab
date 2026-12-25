@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO policies built on this code do not optimize their acquisition function. They score random
+# candidate lists (about 500 to 2,000 points, plus small random moves) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Policies for the clocked lab. Each has `decide(lab, t) -> [action, ...]`, a ranked list the lab admits in order
 as capacity, the admission window and money allow. Policies read only what the lab has measured (lot quality
 readings, coupon density readings, bars, immersion readings), never the truth.

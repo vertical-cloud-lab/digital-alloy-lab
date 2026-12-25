@@ -1,3 +1,6 @@
+> [!WARNING]
+> **WARNING: weak acquisition search.** The BO policies built on this code do not optimize their acquisition function. They score random candidate lists (about 500 to 2,000 points, plus small random moves) and take the best. Treat results from these planners as provisional, and do not copy this search into new work. Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 # bofn-clocked: days and dollars to a discovered alloy, on a clocked synthetic lab
 
 Issue 283. This is bofn-prelim's alloy network with a clock on it. Stations have capacities, calendars, lead times
