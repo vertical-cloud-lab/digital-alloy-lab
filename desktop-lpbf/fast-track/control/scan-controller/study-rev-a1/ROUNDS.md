@@ -10,14 +10,22 @@ A finding is a **must-fix** if the board could fail, hurt someone, damage the la
 | 2 | those two fixed | **5 V buck's output capacitors C4 and C5 are 136-139 mm from L1** (two reviewers, re-measured from the board files; also true of rev A). Must-fix. U50's part has no stock |
 | 3 | second path to the laser gate (circuit only) | under review |
 
-## Open findings
+## Open findings (09:15 UTC, Dec 25; reviews still running)
+
+Plan for round 4: start from the layout review's round 2b, not from round 3, and add the items marked "board".
 
 | No. | Finding | Level | From | State |
 |---|---|---|---|---|
-| 1 | C4 and C5 beside U2 instead of L1; +5V is one 0.4 mm track | must | best-practices, layout | open |
-| 2 | U50 (C16360) out of stock | must | order check | substitute being checked |
-| 3 | Open R51 or R52 reads as "OK" part of the time | must | fault study | open |
-| 4 | U27 pins 4 and 5 bridged: not proven safe | must | fault study | open |
-| 5 | Silkscreen has no test-point names, RESET or pin numbers; TP43 and TP44 labels overlap | should | Pico bring-up run | open |
+| 1 | C4 and C5 beside U2 instead of L1. Three models: 32-50 mV of ripple, still stable | should (was must) | three reviews | board: move them |
+| 2 | U50 (C16360) out of stock | must | layout | C2859595, the same TI chip on a smaller reel |
+| 3 | Round 3's second gate channel: open R51 or R52 blinds both channels, and neither channel can be tested alone | must, for round 3 only | gate | drop round 3 as drawn; one-gate second channel only if it gets its own request pin and read-back |
+| 4 | U27 pins 4 and 5 bridged | closed | gate | doesn't turn the gate on with no request |
+| 5 | Silkscreen: no test-point names, RESET, pin numbers or "5 V max" at IN4 | should | bring-up, layout, best practices | board |
+| 6 | No GND_L tie to chassis at J3. Upset up to 2.3 us against about 5.4 us the laser needs (model) | should | installed | board: 4.7 nF 1 kV and 1 M; check the 0.30 mm CHASSIS to GND_H gap at MH2 first |
+| 7 | Plain 6N137 has no rated noise immunity | should | installed | board: 6N137S-TA1-L (C92651); check JLCPCB's assembly library |
+| 8 | Q2's threshold can let the gate on at power-up in the worst case | should | gate | board: BSS138-class part |
+| 9 | 28 vias too close to a neighboring pad, including R2 at the buck's feedback pin | should | layout | done in round 2b |
+| 10 | HASL finish under 0.5 mm pitch parts | should | best practices | order form: ENIG |
+| 11 | RESET can't be pressed with the lid on | should | installed | button on the box wall, wired to J9 |
 
 Edison (`edison/`): treat this gate chain as functional only. It can't be credited as a safety function under ISO 13849, so the separate E-stop, door and contactor circuit must be enough without it.
