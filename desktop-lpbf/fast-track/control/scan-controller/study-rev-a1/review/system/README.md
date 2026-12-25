@@ -305,6 +305,11 @@ computer that exists; the code's defaults, the wiring plan and the USB port coun
   the build was reported "complete" in 7 of 8. In the eighth the 0.2 s check came first and raised
   `RTC_ERROR: RTC5 get_last_error = 8`. The controller's own report of that list says end code 3 after 1,981 of
   86,926 frames, so the information is there to be read (simulated machine; no hardware).
+- **The cause is already on the wire (added 11:21 UTC):** the controller's status and end-of-list report carry
+  `permit_drop`, which says what was missing when the latch opened: O2, the sample valve, the host beat, or the
+  latch itself with both permits true (the dwell limit, or RESET not pressed). The driver decodes it and the
+  supervisor never reads it (0 uses in `supervisor.py`). The one abort in eight that it did catch was reported
+  as "RTC5 get_last_error = 8".
 - **With PR 510's hold it reaches the part (added 11:16 UTC):** the cut layer is logged complete, the hold lands on
   the next layer, that one is redone, and the build ends "complete". In `checks/hold_resume.py` the cut layer ran
   29,963 of 108,749 frames and was never marked again (simulated).

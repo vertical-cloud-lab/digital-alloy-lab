@@ -150,7 +150,7 @@ marks). The second figure, where given, is with the fixes in.
 | **Sample valve's coil loses power** | as above; the supervisor learns of it only from the controller's fault | 201 µs | moving | fault PERMIT | as above |
 | **Cabinet 24 V lost, USB stays** | Laser side of the board dies: gate and 0-10 V go to 0 V. Safety relay drops. Pico lives on USB and reports the fault | 0 (hold-up of the 24 V supply not modeled) | - | fault INTERLOCK; Pico still running | 24 V on, SAFETY RESET, LASER START, new run, RESET |
 | **Mains dip taking 24 V and the head's ±15 V** | as above, and the mirrors are no longer held | 0 | - | as above | as above, and the head's supply |
-| **Host loses power, or the supervisor is killed** | Firmware's host timeout (250 ms) aborts; the host beat stops, so P2 drops the latch at 333 ms | 252 ms | moving | **laser still emission-enabled, gate low. Nothing but the host sends emission-off** | a person turns the key or presses the E-stop; host on; new run |
+| **Host loses power, or the supervisor is killed** | Firmware's host timeout (250 ms) aborts; the host beat stops, so P2 drops the latch at 333 ms | 252 ms (251 ms on the firmware's C core, 244 ms of it with the gate on: `checks/host_stops.py`, simulated) | moving | **laser still emission-enabled, gate low. Nothing but the host sends emission-off** | a person turns the key or presses the E-stop; host on; new run |
 | **Supervisor loop hangs, process alive** | The driver's heartbeat thread keeps the firmware's host timeout fed. Only the board's host-beat permit sees it | 333 ms (**the rest of the layer if the beat comes from a free-running thread or PWM**) | moving | laser still enabled; fault PERMIT | as above |
 | **USB cable pulled** | Firmware's host timeout; supervisor gives up after four tries of 0.25 s and sends `EMOFF` | 252 ms | moving | fault HOST | plug in, new run |
 | **Pico core 0 hangs** | Core 1 keeps running the list. Heartbeat stops: board's firmware watchdog drops ARM, gate and 0-10 V. Chip watchdog resets the Pico at 100 ms | 6.1 ms | moving | fault WATCHDOG_RESET | new run |
@@ -163,6 +163,12 @@ marks). The second figure, where given, is with the fixes in.
 | **Laser cable J3 pulled** | Gate and 0-10 V inputs open. Nothing notices: `LASER_PG` is the board's own supply, not the cable | 0 if an open gate input reads low (unknown) | - | **layers go on unmarked** | found by eye |
 | **Field plug J4 pulled** | All four inputs read false: P1 drops the latch, firmware latches INTERLOCK | 201 µs | moving | | plug in, new run |
 | **A list holds the gate on with the mirrors still** | Refused before it runs by the host's and the firmware's limit checks (speed floor, shortest mark, longest gate). If it runs anyway: the board's dwell limit | 134 ms (574 ms with JP2 fitted) | still | fault PERMIT | new run |
+
+**Two notes on the table (added 11:21 UTC).** "New run" in the last column is PR 556's supervisor, which has
+nothing else; on PR 510's a resume or a take-up applies once S13's fixes are in (section 4). And the firmware's host
+timeout is a setting the host itself sends, from 50 to 2,000 ms: at 2,000 ms a layer of the test program ran to its
+end after the host went silent (`checks/host_stops.py`). The board's host-beat permit is the bound the host cannot
+loosen, which is one more reason S1 has to be closed with a beat that follows the supervisor's loop.
 
 **A mains dip, rail by rail.** The model drops everything at once. In a real dip the supplies let go in the order
 of their hold-up, and nobody has computed that at the real loads. At full load the makers give 12 ms for the Pi's

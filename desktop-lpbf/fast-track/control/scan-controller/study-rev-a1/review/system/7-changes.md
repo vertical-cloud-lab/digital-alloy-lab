@@ -55,7 +55,7 @@ procedure covers better:
 | F3 | The host beat: a small thread that toggles the adapter only while the supervisor's loop has checked in within about 2 s | `ftctl/hw/xy2.py` or a new `ftctl/hw/beat.py` | S1 | must-fix |
 | F4 | A step in `arm()` that asks for the board's RESET and waits for the PERMIT flag, in every `arm()`: first start, resume and take-up; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4, S13 | must-fix |
 | F5 | DISARM before the vent and in `safe_stop()`; RESET_FAULT in `arm()`; a test of two builds in a row with the permit tied to the valve | `ftctl/supervisor.py`, `ftctl/hw/xy2.py`, tests | S5, S13 | should-fix |
-| F6 | After each layer's wait, read the controller's fault and end-of-list report, and log the report with the layer | `ftctl/supervisor.py` `build()` | S11 | should-fix |
+| F6 | After each layer's wait, read the controller's fault and end-of-list report, raise the fault by its name with `permit_drop`'s cause, and log the report with the layer | `ftctl/supervisor.py` `build()` | S11 | should-fix |
 | F7 | A way to run without the percent-O2 sensor (a timed purge and vent), unless the sensor is bought | `ftctl/supervisor.py` `startup()`, `finish()`, `_check()` | S8 | should-fix |
 | F8 | Per-bed gate-on limits under the installed board's measured dwell time | `ftctl/hw/xy2.py` `default_limits()` | B1 | should-fix |
 | F9 | PosAck in the bench list, then in the mask | `xy2-100/PROTOCOL.md` section 6 | B2 | should-fix as a bench question |
