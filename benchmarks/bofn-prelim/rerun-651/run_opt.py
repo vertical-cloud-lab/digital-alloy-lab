@@ -60,8 +60,12 @@ def main():
     ap.add_argument("--workers", type=int, default=os.cpu_count())
     ap.add_argument("--out", default=str(HERE / "results-opt"))
     ap.add_argument("--ckpt", default=str(HERE / "ckpt"))
+    ap.add_argument("--kind-major", action="store_true", help="queue all seeds of the first kind before the next kind")
     a = ap.parse_args()
-    jobs = [(k, kap, s, a.budget, a.out, a.ckpt) for kap in a.kappas for s in parse_seeds(a.seeds) for k in a.kinds]
+    if a.kind_major:
+        jobs = [(k, kap, s, a.budget, a.out, a.ckpt) for kap in a.kappas for k in a.kinds for s in parse_seeds(a.seeds)]
+    else:
+        jobs = [(k, kap, s, a.budget, a.out, a.ckpt) for kap in a.kappas for s in parse_seeds(a.seeds) for k in a.kinds]
     with Pool(a.workers, maxtasksperchild=1) as pool:
         for path, wall in pool.imap_unordered(cell, jobs):
             print(f"{time.strftime('%H:%M:%S')} {path} {wall:.0f}s", flush=True)
