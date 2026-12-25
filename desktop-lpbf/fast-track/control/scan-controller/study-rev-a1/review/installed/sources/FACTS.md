@@ -90,6 +90,27 @@ D = onsemi data sheet HCPL2631/D, Rev. 4 (August 2024), covering 6N137, HCPL2601
   onsemi gives only a typical; Vishay and Avago guarantee 1 kV/µs, and only for a 10 V
   step; the 2601 and 2611 grades are the ones guaranteed at 5 to 15 kV/µs with larger steps.
 
+#### Added by the review's lead: a rated part with the same footprint
+
+Source: Lite-On "Photocoupler Product Data Sheet, 6N137-L series", Spec No. DS70-2008-0035, Revision D
+(effective 2017-10-17), as LCSC serves it for C92651,
+https://datasheet.lcsc.com/datasheet/pdf/f541986eeb246b02868979a29d3adc38.pdf (read with pdftotext,
+2026-12-25). Stock from LCSC's product record for C92651, read the same day.
+
+- Part: **6N137S-TA1-L** (surface-mount lead form, tape and reel), LCSC C92651, 98,200 in stock.
+- **|CM_H| and |CM_L|: 10 kV/µs minimum, 15 kV/µs typical**, at V_CM = 1000 V, R_L = 350 Ω, 25 °C, for
+  V_CC = 3.3 V and for 5 V; I_F = 0 mA for the high state and 10 mA for the low state. Data sheet,
+  switching table.
+- Supply 2.7 to 5.5 V (absolute maximum 7 V); −40 to +85 °C. Data sheet.
+- Input threshold current 5 mA maximum (1.35 to 1.5 mA typical); recommended I_FH 5 to 15 mA.
+- t_PLH 90 ns maximum, t_PHL 75 ns maximum over temperature (R_L = 350 Ω, C_L = 15 pF).
+- Same 8-pin pinout with enable and open-collector output; a 0.1 µF bypass between pins 8 and 5 is
+  required, as for the Everlight part.
+- Everlight EL2611S(TA)-V (C6612676) and EL2611S1(TA)-V (C6190234): **stock 0** at LCSC on
+  2026-12-25. Vishay VO2611-X007T (C559568): 40 in stock, 15 kV/µs.
+- *Not checked:* whether JLCPCB's assembly parts library lists C92651, and the part's behavior with a
+  1 kΩ pull-up (every sheet tests at 350 Ω).
+
 ### 2. Everlight EL357N (board part: EL357N(A)(TA)-VG, C359074)
 
 Sources:

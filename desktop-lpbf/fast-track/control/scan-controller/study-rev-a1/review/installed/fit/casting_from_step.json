@@ -1,0 +1,637 @@
+{
+ "model": "Hammond's 1590D solid model (1590D.stp in Hammond's STEP/IGES zip, Autodesk Inventor 2014 export, 2014-07-28), read from the Internet Archive's copy: https://web.archive.org/web/20261111080130id_/https://www.hammfg.com/files/parts/stp/1590D.zip?v=1697661992",
+ "solids": {
+  "n": 8,
+  "body_mm3": 127947,
+  "lid_mm3": 60315,
+  "body_g_at_2p74": 351,
+  "lid_g_at_2p74": 165
+ },
+ "body_bbox": {
+  "x": [
+   -93.875,
+   93.875
+  ],
+  "y": [
+   -59.75,
+   59.75
+  ],
+  "z": [
+   -0.0,
+   52.0
+  ]
+ },
+ "lid_bbox": {
+  "x": [
+   -93.75,
+   93.75
+  ],
+  "y": [
+   -59.75,
+   59.75
+  ],
+  "z": [
+   50.1,
+   56.0
+  ]
+ },
+ "lid_screws_xy": [
+  [
+   -89.0,
+   -55.0
+  ],
+  [
+   -89.0,
+   55.0
+  ],
+  [
+   0.0,
+   -55.0
+  ],
+  [
+   0.0,
+   55.0
+  ],
+  [
+   89.0,
+   -55.0
+  ],
+  [
+   89.0,
+   55.0
+  ]
+ ],
+ "probes": {
+  "floor_at_30_20": [
+   [
+    -0.0,
+    2.5
+   ]
+  ],
+  "floor_at_center": [
+   [
+    -0.0,
+    2.5
+   ]
+  ],
+  "floor_at_m60_m25": [
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  "floor_at_standoff_78_m48": [
+   [
+    0.0,
+    2.5
+   ]
+  ],
+  "lid_at_30_20": [
+   [
+    53.5,
+    56.0
+   ]
+  ],
+  "lid_at_center": [
+   [
+    53.5,
+    56.0
+   ]
+  ],
+  "lid_lip_at_0_m56p5": [
+   [
+    50.1,
+    56.0
+   ]
+  ],
+  "body_front_mid_boss_axis": [
+   [
+    0.0,
+    38.291
+   ]
+  ]
+ },
+ "sections": {
+  "z2.45": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    184.289,
+    116.039
+   ],
+   "inner_loops_bboxes": []
+  },
+  "z2.55": {
+   "faces": 13,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    184.296,
+    116.046
+   ],
+   "cavity_xy": [
+    178.486,
+    110.236
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.023,
+    "inside_y": -55.118,
+    "thickness": 2.905
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.148,
+    "inside_x": 89.243,
+    "thickness": 2.905
+   },
+   "between_mid_bosses": 98.736
+  },
+  "z3.5": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    184.363,
+    116.113
+   ],
+   "cavity_xy": [
+    179.863,
+    111.613
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.056,
+    "inside_y": -55.806,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.181,
+    "inside_x": 89.931,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 100.113
+  },
+  "z10.5": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    184.852,
+    116.602
+   ],
+   "cavity_xy": [
+    180.352,
+    112.102
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.301,
+    "inside_y": -56.051,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.426,
+    "inside_x": 90.176,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 100.602
+  },
+  "z12.1": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    184.963,
+    116.713
+   ],
+   "cavity_xy": [
+    180.463,
+    112.213
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.357,
+    "inside_y": -56.107,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.482,
+    "inside_x": 90.232,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 100.714
+  },
+  "z14.3": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    185.117,
+    116.867
+   ],
+   "cavity_xy": [
+    180.617,
+    112.367
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.433,
+    "inside_y": -56.183,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.558,
+    "inside_x": 90.308,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 100.867
+  },
+  "z18.35": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    185.4,
+    117.15
+   ],
+   "cavity_xy": [
+    180.9,
+    112.65
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.575,
+    "inside_y": -56.325,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.7,
+    "inside_x": 90.45,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 101.15
+  },
+  "z20": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    185.515,
+    117.265
+   ],
+   "cavity_xy": [
+    181.015,
+    112.765
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.633,
+    "inside_y": -56.383,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 92.758,
+    "inside_x": 90.508,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 101.266
+  },
+  "z30": {
+   "faces": 1,
+   "other_inner_loops": 0,
+   "outside_xy": [
+    186.213,
+    117.963
+   ],
+   "cavity_xy": [
+    181.713,
+    113.463
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -58.982,
+    "inside_y": -56.732,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 93.107,
+    "inside_x": 90.857,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 101.964
+  },
+  "z40": {
+   "faces": 1,
+   "other_inner_loops": 6,
+   "outside_xy": [
+    186.912,
+    118.662
+   ],
+   "cavity_xy": [
+    182.412,
+    114.162
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -59.331,
+    "inside_y": -57.081,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 93.456,
+    "inside_x": 91.206,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 102.662
+  },
+  "z41": {
+   "faces": 1,
+   "other_inner_loops": 6,
+   "outside_xy": [
+    186.982,
+    118.732
+   ],
+   "cavity_xy": [
+    182.482,
+    114.232
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -59.366,
+    "inside_y": -57.116,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 93.491,
+    "inside_x": 91.241,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 102.732
+  },
+  "z51.9": {
+   "faces": 1,
+   "other_inner_loops": 6,
+   "outside_xy": [
+    187.743,
+    119.493
+   ],
+   "cavity_xy": [
+    183.243,
+    114.993
+   ],
+   "front_wall_at_x_m46": {
+    "outside_y": -59.747,
+    "inside_y": -57.497,
+    "thickness": 2.25
+   },
+   "end_wall_at_y_29p4": {
+    "outside_x": 93.872,
+    "inside_x": 91.622,
+    "thickness": 2.25
+   },
+   "between_mid_bosses": 103.493
+  }
+ },
+ "substrate": {
+  "board_bottom_z10.5": {
+   "as_placed": {
+    "inside": true,
+    "notch_to_front_middle_boss": {
+     "mm": 0.901,
+     "at": [
+      -6.0,
+      -55.12
+     ]
+    },
+    "front_corners_to_corner_bosses": {
+     "mm": 0.9,
+     "at": [
+      83.0,
+      -55.12
+     ]
+    },
+    "front_edge_to_front_wall": {
+     "mm": 0.931,
+     "at": [
+      37.7,
+      -55.12
+     ]
+    },
+    "sides_to_end_walls": {
+     "mm": 7.176,
+     "at": [
+      -83.0,
+      4.18
+     ]
+    },
+    "back_corners_to_corner_bosses": {
+     "mm": 7.066,
+     "at": [
+      -83.0,
+      44.88
+     ]
+    },
+    "back_edge_to_back_middle_boss": {
+     "mm": 5.421,
+     "at": [
+      -0.05,
+      44.88
+     ]
+    }
+   },
+   "mirrored_in_y": {
+    "inside": true,
+    "notch_to_front_middle_boss": {
+     "mm": 0.903,
+     "at": [
+      -6.0,
+      -55.12
+     ]
+    },
+    "front_corners_to_corner_bosses": {
+     "mm": 0.9,
+     "at": [
+      -83.0,
+      -55.12
+     ]
+    },
+    "front_edge_to_front_wall": {
+     "mm": 0.931,
+     "at": [
+      31.95,
+      -55.12
+     ]
+    },
+    "sides_to_end_walls": {
+     "mm": 7.176,
+     "at": [
+      -83.0,
+      -39.97
+     ]
+    },
+    "back_corners_to_corner_bosses": {
+     "mm": 7.066,
+     "at": [
+      83.0,
+      44.88
+     ]
+    },
+    "back_edge_to_back_middle_boss": {
+     "mm": 5.421,
+     "at": [
+      0.05,
+      44.88
+     ]
+    }
+   },
+   "drawing_contour_vs_step_section": {
+    "hausdorff_mm": 0.129,
+    "area_drawing_mm2": 20004.9,
+    "area_step_mm2": 20006.8,
+    "mean_offset_mm": 0.003
+   }
+  },
+  "board_top_z12.1": {
+   "as_placed": {
+    "inside": true,
+    "notch_to_front_middle_boss": {
+     "mm": 0.97,
+     "at": [
+      -6.0,
+      -55.12
+     ]
+    },
+    "front_corners_to_corner_bosses": {
+     "mm": 0.968,
+     "at": [
+      83.0,
+      -55.12
+     ]
+    },
+    "front_edge_to_front_wall": {
+     "mm": 0.987,
+     "at": [
+      69.9,
+      -55.12
+     ]
+    },
+    "sides_to_end_walls": {
+     "mm": 7.232,
+     "at": [
+      83.0,
+      29.93
+     ]
+    },
+    "back_corners_to_corner_bosses": {
+     "mm": 7.122,
+     "at": [
+      83.0,
+      44.88
+     ]
+    },
+    "back_edge_to_back_middle_boss": {
+     "mm": 5.477,
+     "at": [
+      -0.05,
+      44.88
+     ]
+    }
+   },
+   "mirrored_in_y": {
+    "inside": true,
+    "notch_to_front_middle_boss": {
+     "mm": 0.971,
+     "at": [
+      -6.0,
+      -55.12
+     ]
+    },
+    "front_corners_to_corner_bosses": {
+     "mm": 0.968,
+     "at": [
+      -83.0,
+      -55.12
+     ]
+    },
+    "front_edge_to_front_wall": {
+     "mm": 0.987,
+     "at": [
+      69.95,
+      -55.12
+     ]
+    },
+    "sides_to_end_walls": {
+     "mm": 7.232,
+     "at": [
+      83.0,
+      29.98
+     ]
+    },
+    "back_corners_to_corner_bosses": {
+     "mm": 7.122,
+     "at": [
+      -83.0,
+      44.88
+     ]
+    },
+    "back_edge_to_back_middle_boss": {
+     "mm": 5.477,
+     "at": [
+      0.05,
+      44.88
+     ]
+    }
+   },
+   "drawing_contour_vs_step_section": {
+    "hausdorff_mm": 0.148,
+    "area_drawing_mm2": 20037.3,
+    "area_step_mm2": 20039.8,
+    "mean_offset_mm": 0.004
+   }
+  }
+ },
+ "slide_back_room_mm": {
+  "z10.5": 5.42,
+  "z12.1": 5.48,
+  "z20": 5.75,
+  "z30": 6.1
+ },
+ "front_wall_hardware": [
+  {
+   "what": "PE stud M5, 10 mm tooth washer inside",
+   "x": -78.0,
+   "z": 40.0,
+   "r": 5.0,
+   "flat_wall_margin_mm": 1.24
+  },
+  {
+   "what": "PE stud M5, flange nut 11.8 mm inside",
+   "x": -78.0,
+   "z": 40.0,
+   "r": 5.9,
+   "flat_wall_margin_mm": 0.34
+  },
+  {
+   "what": "hood screw 1, M3 tapped hole",
+   "x": 7.3,
+   "z": 41.0,
+   "r": 1.25,
+   "flat_wall_margin_mm": 1.4
+  },
+  {
+   "what": "hood screw 1, M3 nut inside",
+   "x": 7.3,
+   "z": 41.0,
+   "r": 3.2,
+   "flat_wall_margin_mm": -0.55
+  },
+  {
+   "what": "J3 cutout's edge nearest the front-middle boss",
+   "x": 6.7,
+   "z": 10.5,
+   "r": 0.0,
+   "flat_wall_margin_mm": 0.99
+  }
+ ],
+ "standoffs": [
+  {
+   "ref": "MH1",
+   "hex_corner_to_floor_fillet_mm": 8.07
+  },
+  {
+   "ref": "MH2",
+   "hex_corner_to_floor_fillet_mm": 3.82
+  },
+  {
+   "ref": "MH3",
+   "hex_corner_to_floor_fillet_mm": 3.82
+  },
+  {
+   "ref": "MH4",
+   "hex_corner_to_floor_fillet_mm": 12.06
+  }
+ ]
+}

@@ -33,9 +33,10 @@ What I did: load the stored map directly. That reproduces the three Dec 17 headl
 than 0.01 K (56.72, 74.89 and 89.49 °C), which the script asserts on every run. So:
 
 - the numbers below are for **rev A's copper as of Dec 17**, seven tracks short of the ordered board;
-- **round 2's copper has never been through the thermal model.** Its extra 540 tracks are mostly
-  re-routing, and copper only helps here, but that is a judgment, not a result. Rerun
-  `sim/thermal/copper_raster.py` on a machine with KiCad before quoting these numbers for round 2.
+- **round 2 could not be rerun here.** The study's README (Dec 25) reports the same temperatures for
+  round 2 as for rev A (57 °C and 75 °C, typical load), but the copper map behind that run is not in
+  the repository. Check in round 2's `copper_raster.npz`, and the installed cases below can be
+  rerun on it in a few minutes. Until then they are rev A's.
 
 ## 2. What the wider model adds
 

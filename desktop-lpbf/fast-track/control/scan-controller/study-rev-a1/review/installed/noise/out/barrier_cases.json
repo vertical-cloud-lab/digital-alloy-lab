@@ -542,5 +542,23 @@
   "Z_tie_Mohm": 0.49150395572567196,
   "V_GND_H_rms": 16.65282825789029,
   "I_leak_uA": 45.23893421169302
+ },
+ "r37_option_one_eft_pulse": {
+  "1 kV": {
+   "I_peak_A": 20.0,
+   "charge_uC": 1.420560288844515,
+   "V_on_C51": 142.0560288844515,
+   "rings_at_MHz": 1.1253953951963827,
+   "V_spike_with_0_ohm": 40.0,
+   "spike_lasts_ns": 5.0
+  },
+  "2 kV": {
+   "I_peak_A": 40.0,
+   "charge_uC": 2.84112057768903,
+   "V_on_C51": 284.112057768903,
+   "rings_at_MHz": 1.1253953951963827,
+   "V_spike_with_0_ohm": 80.0,
+   "spike_lasts_ns": 5.0
+  }
  }
 }

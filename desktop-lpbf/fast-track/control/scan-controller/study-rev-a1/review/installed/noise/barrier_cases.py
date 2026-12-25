@@ -212,6 +212,26 @@ def main():
     print(f"   source {z_src / 1e6:.2f} Mohm, R23 || C32 {z_par / 1e6:.2f} Mohm -> about {v:.0f} V rms "
           f"on GND_H, {i_leak * 1e6:.0f} uA available")
 
+    # ---- 7. R37 as 1 Mohm with C51 10 nF in place of 0 ohm: what one fast-transient pulse does
+    print("\n7. One IEC 61000-4-4 pulse into the 24 V port: GND against the box, by what joins them")
+    c51 = 10e-9              # F, C51 as drawn (10 nF, 100 V, 0805, not fitted on rev A)
+    l_wire = 2.0e-6          # H, the 2 m 0 V wire back to the cabinet's bond (estimate, 1 uH/m)
+    l_bond = 10e-9           # H, R37, its vias and the standoff (estimate)
+    t_rise, t_half = 5e-9, 50e-9
+    tau = (t_half - t_rise / 2) / math.log(2)            # decay constant of a 5/50 ns pulse
+    rows7 = {}
+    for kv in (1.0, 2.0):
+        i_pk = kv * 1e3 / 50.0                           # A, the generator's short-circuit current (50 ohm source)
+        q = i_pk * (tau + t_rise / 2)                    # C, charge in one pulse
+        v_c51 = q / c51                                  # V, if all of it lands on C51 before the 0 V wire can carry it
+        f_ring = 1 / (2 * math.pi * math.sqrt(l_wire * c51))
+        v_0ohm = l_bond * i_pk / t_rise                  # V, for the rise time only, across a solid bond
+        rows7[f"{kv:.0f} kV"] = dict(I_peak_A=i_pk, charge_uC=q * 1e6, V_on_C51=v_c51, rings_at_MHz=f_ring / 1e6,
+                                     V_spike_with_0_ohm=v_0ohm, spike_lasts_ns=t_rise * 1e9)
+        print(f"   {kv:.0f} kV: {i_pk:.0f} A peak, {q * 1e6:.1f} uC -> {v_c51:.0f} V on a 10 nF C51 (100 V part), "
+              f"ringing at {f_ring / 1e6:.1f} MHz with the 0 V wire; with 0 ohm: {v_0ohm:.0f} V for {t_rise * 1e9:.0f} ns")
+    out["r37_option_one_eft_pulse"] = rows7
+
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "barrier_cases.json").write_text(json.dumps(out, indent=1))
     print("\nwrote out/barrier_cases.json")

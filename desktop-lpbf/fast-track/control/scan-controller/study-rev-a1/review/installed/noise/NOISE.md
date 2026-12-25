@@ -17,10 +17,11 @@ Source documents are listed in [`../sources/FACTS.md`](../sources/FACTS.md).
   reached 4.7 V behind a 20 µs input, against the 5 V the laser needs (simulated; the train itself is
   an estimate). It needs the transient to cross the barrier, which three cheap things prevent.
 - **The three things:** a 4.7 nF 1 kV capacitor with 1 MΩ across it from `GND_L` to the chassis at J3;
-  EL2611 optocouplers in place of the plain 6N137; and the laser lead's shield bonded all round at the
-  box. With all three, a 2 kV, 5 ns step straight between the laser's chassis and the box puts about
-  4 kV/µs across a part rated for 10 kV/µs (model). With the tie alone it can be 15 to 25 kV/µs for a
-  few nanoseconds.
+  optocouplers with a guaranteed common-mode rating in place of the plain 6N137 (Lite-On 6N137S-TA1-L,
+  10 kV/µs minimum, same footprint, 98,200 in stock at LCSC on Dec 25); and the laser lead's shield
+  bonded all round at the box. With all three, a 2 kV, 5 ns step straight between the laser's chassis
+  and the box puts about 4 kV/µs across a part rated for 10 kV/µs (model). With the tie alone it can
+  be 15 to 25 kV/µs for a few nanoseconds.
 - **Round 3's second gate channel does not help here.** Both optocouplers sit on the same barrier and
   work with the same polarity, so one transient upsets both (simulated).
 - **A static discharge onto the laser lead's conductors can exceed what the barrier's 0.95 mm gap
@@ -49,12 +50,26 @@ main README lists it for rev A1, and the study's README lists it under "not in t
 What is new here is why it matters more than "an AC tie worth fitting":
 
 1. **IPG's guide lists the modulation pair and the analog pair as isolated** (YLR-series user guide,
-   Table 2-6 and page 2-26, for the YLR-200-SM-EOS; the lab's YLR-400-SM-EOS may differ). With such a
-   laser, nothing sets `GND_L`'s voltage: not at DC, and not for a fast edge.
+   Table 2-6 and page 2-26, for the YLR-200-SM-EOS with a 24-pin Harting connector). With such a
+   laser, nothing sets `GND_L`'s voltage: not at DC, and not for a fast edge. **The lab's
+   YLR-400-SM-EOS is reported to have a DA-15 and a BNC instead** (Dec 23 machine-fit review), and
+   nobody knows yet whether the BNC's shell and the DA-15's analog common are isolated from the
+   chassis. So both kinds of row in the table below apply until the laser is measured.
 2. **The plain 6N137 has no common-mode rating.** Everlight's sheet (DPC-0000120 Rev. 8, page 4) shows
    dashes in both rows for the 6N137, 5 kV/µs minimum for the EL2601 and 10 kV/µs (20 kV/µs with the
    recommended drive) for the EL2611. Vishay and Avago guarantee 1 kV/µs at a 10 V step for their
    6N137. The BOM review's "5 kV/µs CMTI" came from LCSC's listing. Verified by reading the PDF.
+   - **A drop-in with a rating exists and is in stock:** Lite-On 6N137S-TA1-L (LCSC C92651; 98,200 in
+     stock on Dec 25). Its sheet (6N137-L series, DS70-2008-0035 Rev. D) guarantees 10 kV/µs minimum,
+     15 typical, for both output states at a 1000 V step and 5 V supply, with the same pinout, the
+     same 5 mA maximum threshold and the same gull-wing outline (10.16 ± 0.3 mm lead span against
+     Everlight's 10.3 mm maximum; read from both package drawings). Everlight's EL2611S(TA)-V and
+     EL2611S1(TA)-V showed zero stock at LCSC the same day. Whether JLCPCB's assembly library
+     carries C92651 was not checked.
+   - **A caveat for any of these parts:** the rating is tested with a 350 Ω pull-up, and the board
+     uses 1 kΩ (R31, R32). No sheet says what that costs. Lowering them to 390 Ω would add about
+     16 mA to PS2, the part that sets the board's temperature limit, so I leave them and put the
+     test on the bench list.
 3. **Round 3 takes away the one filter rev A had** (section 2).
 
 ### How much of a step reaches the barrier (model, `barrier_cases.py`)
@@ -74,9 +89,24 @@ shield and 50 pF across the laser's own isolation (both estimates), 1 µH/m and 
 (estimates).
 
 So with no tie and a shield bonded only at the laser, **a 100 V step is already past every 6N137
-grade, the EL2611 included.** With the tie and the shield bonded at the box, a full 2 kV step gives
-4 kV/µs; with the tie but the shield open at the box, 15 to 25 kV/µs. A 2 kV step straight between
-the two chassis is the test level at a port, not what couples onto a 1.35 m lead in practice.
+grade, the 10 kV/µs parts included.** With the tie and the shield bonded at the box, a full 2 kV step
+gives 4 kV/µs; with the tie but the shield open at the box, 15 to 25 kV/µs. A 2 kV step straight
+between the two chassis is the test level at a port, not what couples onto a 1.35 m lead in practice.
+
+### The lead to a DA-15 and a BNC
+
+The rule that follows from the table, whatever the laser's connectors turn out to be:
+
+- One overall shield over all four conductors, bonded all round at the box's EMC gland and at the
+  laser's connector shell (the DA-15's metal hood). IPG's guide asks for the same at its end.
+- `GND_L` stays inside that shield and is never used as the shield at the box. If the gate goes
+  to the laser on coax, the coax's outer conductor is the gate's return (`GND_L`), not a shield: do
+  not clamp it in the gland. Use a coax or a twisted pair inside the overall shield, or a short
+  breakout at the laser.
+- If the BNC's shell turns out to be the laser's chassis, `GND_L` is tied to the laser's chassis by
+  the lead. That is allowed (nothing on the board needs `GND_L` to float), and it makes the tie on
+  the board and the both-ends shield necessary, not optional: they are what keep the two chassis
+  together for a fast edge.
 
 ## 2. What an upset does to the gate (simulated, `false_gate.py`)
 
@@ -110,7 +140,7 @@ An optocoupler's output is wrong while the slope across it is above its limit, p
 (75 ns at 25 °C, 100 ns over temperature, data sheets). For the standard fast-transient pulse (5 ns
 rise, 50 ns wide, IEC 61000-4-4) placed fully across the barrier:
 
-| Pulse | 1 kV/µs part (plain 6N137, other makers) | 10 kV/µs part (EL2611) | With the tie (0.5 % crosses) |
+| Pulse | 1 kV/µs part (plain 6N137, other makers) | 10 kV/µs part (Lite-On 6N137-L, EL2611) | With the tie (0.5 % crosses) |
 |---|---|---|---|
 | 2 kV (industrial level, power ports) | 0.33 µs | 0.18 µs | none for a 5 kV/µs or 10 kV/µs part |
 | 4 kV (severe level) | 0.37 µs | 0.22 µs | none for a 5 kV/µs or 10 kV/µs part |
@@ -182,8 +212,11 @@ Written out, with the loop each one closes.
    - Keep R37 at 0 Ω. It gives a discharge on the box, and the cables' shield currents, a path that
      does not cross the logic. The Dec 17 fields study reached the same choice.
    - Write the second bond into the wiring plan, and add the strap to the wire list.
-   - The option on the board (R37 1 MΩ with C51 10 nF) stays open if a loop ever shows up; with it,
-     20 % of the return current moves to the USB ground instead (model).
+   - The option on the board (R37 1 MΩ with C51 10 nF) is what the Dec 23 machine-fit review
+     offers. I would not take it. With it, 20 % of the return current moves to the USB ground, and
+     one fast-transient pulse into the 24 V port (1 to 2 kV, 20 to 40 A for 50 ns) leaves 140 to
+     280 V on C51, a 100 V part, ringing at about 1 MHz with the 0 V wire. Across a solid bond the
+     same pulse makes 40 to 80 V for the 5 ns of its rise (model, `barrier_cases.py`, case 7).
 2. **USB ground in parallel with the 24 V return.** The Pico's USB shell and ground are `GND`. If the
    host's ground is bonded to 0 V or PE (a Pi wired to the cabinet's 0 V, or a mains-earthed laptop),
    about 3 % of the return current flows in the USB cable (model), and any fast current in that loop
@@ -194,9 +227,9 @@ Written out, with the loop each one closes.
    - An isolating USB repeater breaks this loop and is the remedy if links drop when a contactor
      opens. Not needed in advance.
 3. **The heartbeat adapter** shares the cabinet's 0 V at X4:32 with the status inputs, and lands on a
-   24 V terminal (X4:30) while IN4 is built for 3.3 to 5 V (470 Ω). At 24 V that is 44 mA through the
-   optocoupler's LED, close to its 50 mA limit and above a small indicator LED's rating (model).
-   This is in the machine-fit review's list; it is repeated here because the wiring decides it.
+   24 V terminal (X4:30) while IN4 is built for 3.3 to 5 V (470 Ω). At 24 V that is about 48 mA
+   through the optocoupler's LED, at its 50 mA limit, and 1.1 W in R44, a 0.25 W part (the
+   machine-fit review's figures; I get the same). It is repeated here because the wiring decides it.
 4. **The laser is on a different building circuit** from the cabinet. The lead's shield, bonded at
    both ends, joins the two earths. That is wanted (it is what keeps the step off the barrier), and
    the shield is sized for it; do not open it at one end to "break the loop".
@@ -265,7 +298,9 @@ Written out, with the loop each one closes.
 
 - No bench work. Every upset width is a model; every train is an estimate.
 - The lab's laser is a YLR-400-SM-EOS. Its guide was not found; the facts above are from the 200 W
-  sister model's. IPG's own page for the specification sheet did not load from the runner.
+  sister model's, whose connector differs from the DA-15 and BNC reported for the lab's unit. IPG's
+  own page for the specification sheet did not load from the runner.
+- The optocoupler's common-mode rating with the board's 1 kΩ pull-up (the sheets test at 350 Ω).
 - The optocoupler's recovery after a kilovolt of overdrive is not in any data sheet.
 - Real coupling from the machine's contactors and valves to the laser lead: that is the fields
   rerun's subject ([`../fields/`](../fields/)), and it too is a model.

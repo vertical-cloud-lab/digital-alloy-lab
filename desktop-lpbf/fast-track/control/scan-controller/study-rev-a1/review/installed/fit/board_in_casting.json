@@ -1,0 +1,550 @@
+{
+ "casting": "Hammond 1590D dimensioned drawing, https://www.hammfg.com/files/parts/pdf/1590D.pdf (vector geometry scaled by its stated dimensions; Hammond's STEP was not reachable from the runner)",
+ "frame": "box frame: origin at the box's outside bottom center, front (connector) wall at -y; KiCad x - 83.0, -55.12 + (100 - y); board bottom at z = 10.5",
+ "draft_per_mm": 0.03476,
+ "earlier_model": {
+  "notch_to_front_middle_boss": 0.73,
+  "board_to_corner_bosses": 1.06,
+  "end_walls": 6.77,
+  "back_middle_boss": 5.18,
+  "under_lid_lip": 27.4,
+  "source": "enclosure/out/enclosure.json (cylindrical bosses r 4.945, straight outside)"
+ },
+ "method_cross_check": {
+  "notch_against_the_earlier_cylinder_mm": 0.735
+ },
+ "substrate": {
+  "board_bottom_z10.5": {
+   "inside": true,
+   "notch_to_front_middle_boss": {
+    "mm": 0.831,
+    "at": [
+     -6.0,
+     -55.12
+    ]
+   },
+   "front_corners_to_corner_bosses": {
+    "mm": 0.816,
+    "at": [
+     83.0,
+     -55.12
+    ]
+   },
+   "front_edge_to_front_wall": {
+    "mm": 0.944,
+    "at": [
+     69.95,
+     -55.12
+    ]
+   },
+   "front_edge_beside_notch_to_boss_flanks": {
+    "mm": 0.826,
+    "at": [
+     6.0,
+     -55.12
+    ]
+   },
+   "sides_to_end_walls": {
+    "mm": 7.141,
+    "at": [
+     83.0,
+     29.98
+    ]
+   },
+   "back_corners_to_corner_bosses": {
+    "mm": 7.071,
+    "at": [
+     -83.0,
+     44.88
+    ]
+   },
+   "back_edge_to_back_middle_boss": {
+    "mm": 5.444,
+    "at": [
+     -0.35,
+     44.88
+    ]
+   }
+  },
+  "board_top_z12.1": {
+   "inside": true,
+   "notch_to_front_middle_boss": {
+    "mm": 0.887,
+    "at": [
+     -6.0,
+     -55.12
+    ]
+   },
+   "front_corners_to_corner_bosses": {
+    "mm": 0.872,
+    "at": [
+     83.0,
+     -55.12
+    ]
+   },
+   "front_edge_to_front_wall": {
+    "mm": 1.0,
+    "at": [
+     69.95,
+     -55.12
+    ]
+   },
+   "front_edge_beside_notch_to_boss_flanks": {
+    "mm": 0.881,
+    "at": [
+     6.0,
+     -55.12
+    ]
+   },
+   "sides_to_end_walls": {
+    "mm": 7.197,
+    "at": [
+     83.0,
+     29.98
+    ]
+   },
+   "back_corners_to_corner_bosses": {
+    "mm": 7.126,
+    "at": [
+     -83.0,
+     44.88
+    ]
+   },
+   "back_edge_to_back_middle_boss": {
+    "mm": 5.5,
+    "at": [
+     -0.35,
+     44.88
+    ]
+   }
+  }
+ },
+ "front_wall_inside_at_board_top_y": -56.095,
+ "parts_closest_to_the_casting": [
+  {
+   "ref": "J1",
+   "model": "PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",
+   "box_xy": [
+    61.42,
+    -55.12,
+    73.58,
+    -43.12
+   ],
+   "z": [
+    8.09,
+    20.7
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 0.86,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "J3",
+   "model": "PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",
+   "box_xy": [
+    7.69,
+    -55.12,
+    24.31,
+    -45.92
+   ],
+   "z": [
+    8.69,
+    19.64
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 0.881,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "J4",
+   "model": "PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+   "box_xy": [
+    35.28,
+    -55.12,
+    55.72,
+    -45.92
+   ],
+   "z": [
+    8.69,
+    19.64
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 0.881,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "R35",
+   "model": "R_0603_1608Metric",
+   "box_xy": [
+    3.98,
+    -47.52,
+    5.58,
+    -46.72
+   ],
+   "z": [
+    12.1,
+    12.54
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 3.842,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "A1",
+   "model": "RaspberryPi_Pico_Module_KiCad",
+   "box_xy": [
+    30.7,
+    18.88,
+    83.0,
+    39.88
+   ],
+   "z": [
+    12.09,
+    15.8
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 7.196,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "R66",
+   "model": "R_0603_1608Metric",
+   "box_xy": [
+    81.14,
+    11.08,
+    81.94,
+    12.68
+   ],
+   "z": [
+    12.1,
+    12.54
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 8.256,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "C8",
+   "model": "C_0603_1608Metric",
+   "box_xy": [
+    80.75,
+    14.59,
+    81.55,
+    16.19
+   ],
+   "z": [
+    12.1,
+    12.89
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 8.646,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "C10",
+   "model": "C_0805_2012Metric",
+   "box_xy": [
+    79.91,
+    0.44,
+    81.16,
+    2.44
+   ],
+   "z": [
+    12.1,
+    13.34
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 9.031,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "R64",
+   "model": "R_0603_1608Metric",
+   "box_xy": [
+    78.78,
+    41.98,
+    80.38,
+    42.78
+   ],
+   "z": [
+    12.1,
+    12.54
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 9.816,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "D11",
+   "model": "D_SMA",
+   "box_xy": [
+    8.93,
+    -43.12,
+    11.64,
+    -38.12
+   ],
+   "z": [
+    12.09,
+    14.32
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 10.213,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "L1",
+   "model": "scan-controller 1.44.1",
+   "box_xy": [
+    73.9,
+    4.04,
+    79.9,
+    10.04
+   ],
+   "z": [
+    12.1,
+    16.59
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 10.296,
+   "outside_by_mm": null
+  },
+  {
+   "ref": "R37",
+   "model": "R_0805_2012Metric",
+   "box_xy": [
+    77.5,
+    -43.22,
+    78.7,
+    -41.22
+   ],
+   "z": [
+    12.1,
+    12.54
+   ],
+   "inside_cavity": true,
+   "clearance_mm": 11.03,
+   "outside_by_mm": null
+  }
+ ],
+ "parts_through_the_wall": [
+  {
+   "ref": "J2",
+   "model": "DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm",
+   "box_xy": [
+    -72.55,
+    -62.16,
+    -19.45,
+    -41.22
+   ],
+   "z": [
+    6.69,
+    24.59
+   ],
+   "inside_cavity": false,
+   "clearance_mm": null,
+   "outside_by_mm": 6.228
+  }
+ ],
+ "tallest": {
+  "ref": "J2",
+  "top_z": 24.59,
+  "under_lid_lip_mm": 25.51,
+  "under_lid_inside_face_mm": 28.91
+ },
+ "lowest": {
+  "ref": "J2",
+  "bottom_z": 6.69,
+  "above_floor_mm": 4.19
+ },
+ "standoffs": [
+  {
+   "ref": "MH1",
+   "box_xy": [
+    -78.0,
+    39.88
+   ],
+   "hex_corner_to_floor_fillet_mm": 7.75,
+   "on_flat_floor": true,
+   "parts_under_board_over_the_hex": [],
+   "parts_passing_over_the_hex_when_the_board_slides_6p5_back": []
+  },
+  {
+   "ref": "MH2",
+   "box_xy": [
+    -78.0,
+    -48.12
+   ],
+   "hex_corner_to_floor_fillet_mm": 3.55,
+   "on_flat_floor": true,
+   "parts_under_board_over_the_hex": [],
+   "parts_passing_over_the_hex_when_the_board_slides_6p5_back": []
+  },
+  {
+   "ref": "MH3",
+   "box_xy": [
+    78.0,
+    -48.12
+   ],
+   "hex_corner_to_floor_fillet_mm": 3.55,
+   "on_flat_floor": true,
+   "parts_under_board_over_the_hex": [],
+   "parts_passing_over_the_hex_when_the_board_slides_6p5_back": []
+  },
+  {
+   "ref": "MH4",
+   "box_xy": [
+    23.0,
+    39.88
+   ],
+   "hex_corner_to_floor_fillet_mm": 11.77,
+   "on_flat_floor": true,
+   "parts_under_board_over_the_hex": [],
+   "parts_passing_over_the_hex_when_the_board_slides_6p5_back": []
+  }
+ ],
+ "floor_screws": [
+  {
+   "box_xy": [
+    -60.0,
+    -25.0
+   ],
+   "head_top_z": 5.6,
+   "lowest_part_over_it": null,
+   "parts": [],
+   "gap_mm": 4.9,
+   "to_lettering_mm": 53.5
+  },
+  {
+   "box_xy": [
+    -60.0,
+    25.0
+   ],
+   "head_top_z": 5.6,
+   "lowest_part_over_it": null,
+   "parts": [],
+   "gap_mm": 4.9,
+   "to_lettering_mm": 53.4
+  },
+  {
+   "box_xy": [
+    60.0,
+    -25.0
+   ],
+   "head_top_z": 5.6,
+   "lowest_part_over_it": null,
+   "parts": [],
+   "gap_mm": 4.9,
+   "to_lettering_mm": 54.0
+  },
+  {
+   "box_xy": [
+    60.0,
+    25.0
+   ],
+   "head_top_z": 5.6,
+   "lowest_part_over_it": null,
+   "parts": [],
+   "gap_mm": 4.9,
+   "to_lettering_mm": 53.8
+  }
+ ],
+ "floor_lettering": {
+  "box_xy": [
+   -4.3,
+   -10.7,
+   3.8,
+   11.3
+  ],
+  "note": "cast 'HAMMOND 1590D' at the floor's center (drawing); raised or recessed is not shown"
+ },
+ "slide_back_room_mm": {
+  "z10.5": 5.44,
+  "z12.1": 5.5,
+  "z20": 5.77,
+  "z30": 6.12
+ },
+ "front_wall_hardware": [
+  {
+   "what": "PE stud M5, 10 mm tooth washer inside",
+   "x": -78.0,
+   "z": 40.0,
+   "r": 5.0,
+   "flat_wall_margin_mm": 0.29
+  },
+  {
+   "what": "PE stud M5, flange nut 11.8 mm inside",
+   "x": -78.0,
+   "z": 40.0,
+   "r": 5.9,
+   "flat_wall_margin_mm": -0.61
+  },
+  {
+   "what": "hood screw 1, M3 tapped hole",
+   "x": 7.3,
+   "z": 41.0,
+   "r": 1.25,
+   "flat_wall_margin_mm": 0.3
+  },
+  {
+   "what": "hood screw 1, M3 nut inside (6.35 across corners)",
+   "x": 7.3,
+   "z": 41.0,
+   "r": 3.2,
+   "flat_wall_margin_mm": -1.65
+  },
+  {
+   "what": "hood screw 2, M3 nut inside",
+   "x": 41.75,
+   "z": 41.0,
+   "r": 3.2,
+   "flat_wall_margin_mm": 32.8
+  },
+  {
+   "what": "hood screw 3, M3 nut inside",
+   "x": 76.2,
+   "z": 41.0,
+   "r": 3.2,
+   "flat_wall_margin_mm": 3.83
+  },
+  {
+   "what": "DB-25 jack-post hole, left, 3.2 mm",
+   "x": -69.52,
+   "z": 18.35,
+   "r": 1.6,
+   "flat_wall_margin_mm": 12.05
+  },
+  {
+   "what": "DB-25 jack-post hole, right, 3.2 mm",
+   "x": -22.48,
+   "z": 18.35,
+   "r": 1.6,
+   "flat_wall_margin_mm": 15.19
+  },
+  {
+   "what": "J3 cutout's edge nearest the front-middle boss",
+   "x": 6.7,
+   "z": 10.8,
+   "r": 0.0,
+   "flat_wall_margin_mm": 0.97
+  },
+  {
+   "what": "J1 cutout's edge nearest the corner boss",
+   "x": 74.6,
+   "z": 11.3,
+   "r": 0.0,
+   "flat_wall_margin_mm": 8.65
+  }
+ ],
+ "tolerance": {
+  "tightest": "front_corners_to_corner_bosses",
+  "nominal_mm": 0.816,
+  "left_after": {
+   "shift_0.2": 0.62,
+   "shift_0.3": 0.52,
+   "shift_0.4": 0.42,
+   "shift_0.5": 0.32,
+   "shift_0.75": 0.07
+  }
+ },
+ "n_parts": 187
+}
