@@ -1,0 +1,19 @@
+configurations 8, fantasies 8, configuration of each fantasy [0, 1, 2, 3, 4, 5, 6, 7]
+1. mixture_fantasy_condition against the closed form:
+  node 0: sd of the node's observations (fitted noise) 0.0517 (problem's 0.0300); latent sd at P 0.0620; max |mean - closed form| 2.1e-14, max |var - closed form| 1.0e-15, max |loglik - closed form| 8.9e-16; mean shift at P over fantasies, sd 0.0558
+  node 4: sd of the node's observations (fitted noise) 0.0253 (problem's 0.0227); latent sd at P 0.0234; max |mean - closed form| 1.5e-13, max |var - closed form| 1.3e-15, max |loglik - closed form| 1.8e-15; mean shift at P over fantasies, sd 0.0184
+  node 7: sd of the node's observations (fitted noise) 0.0029 (problem's 0.0070); latent sd at P 0.0048; max |mean - closed form| 3.2e-14, max |var - closed form| 2.3e-17, max |loglik - closed form| 1.8e-15; mean shift at P over fantasies, sd 0.0063
+  node 9: sd of the node's observations (fitted noise) 0.0084 (problem's 0.0051); latent sd at P 0.0036; max |mean - closed form| 4.7e-15, max |var - closed form| 3.0e-17, max |loglik - closed form| 8.9e-16; mean shift at P over fantasies, sd 0.0012
+2. propagate_mean_var against propagate_mean:
+  max |difference| of the configuration-averaged plug-in objective over 24 points: 3.4e-13
+3. lpbf_group_kg against explicit loops (12 inner points, 3 candidates a group):
+  calphad  plug-in window : kg ['-9.022e-06', '-2.671e-04', '-4.679e-06']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 0.0e+00
+  calphad  expected window: kg ['-2.146e-07', '+6.490e-06', '+5.591e-06']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  powder   plug-in window : kg ['-1.464e-04', '-9.660e-04', '-9.240e-04']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  powder   expected window: kg ['-6.606e-05', '-1.025e-03', '-1.005e-03']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  energy   plug-in window : kg ['-1.942e-03', '-2.434e-02', '-2.701e-02']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  energy   expected window: kg ['+3.221e-04', '-1.888e-03', '-7.304e-03']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  scan     plug-in window : kg ['-2.398e-05', '+7.511e-05', '+1.822e-04']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  scan     expected window: kg ['-2.297e-05', '+8.787e-05', '+1.773e-04']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 1.1e-16
+  thermal  plug-in window : kg ['+2.438e-06', '+6.250e-05', '+5.081e-05']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 2.2e-16
+  thermal  expected window: kg ['+2.073e-06', '+6.110e-05', '+4.947e-05']; max |chunk 2 - chunk 1| 0.0e+00; max |code - loops| 2.2e-16

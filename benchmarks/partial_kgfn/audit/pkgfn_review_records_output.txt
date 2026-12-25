@@ -1,0 +1,18 @@
+seeds: pkgfn True eifn True
+  setting 'quota_safe' differs across pKGFN runs: {'None': 25, 'True': 23}
+  setting 'replay_log' differs across pKGFN runs: {'None': 25, 'replay/pending_q1_saas_long_seed{seed}.log': 23}
+  setting 'tag' differs across pKGFN runs: {'_long': 25, '_long4': 23}
+  pKGFN settings (seed 0): {'atomization_cost': 200.0, 'batches': 1000, 'budget': 2240, 'chunk': 2, 'dummies': 0, 'evals': 24, 'family': 'pkgfn', 'fantasies': 8, 'fantasy_noise': '1e-06', 'force': False, 'grid': 128, 'inner_local': 128, 'kg_reweight': False, 'local_first': False, 'local_starts': False, 'max_batches': 1000, 'max_seconds': 172800.0, 'maxiter': 100, 'method': 'pending', 'n_cand': 16, 'n_init': 16, 'n_mc': 64, 'nodes': 'saas', 'pending_fantasies': 4, 'problem': 'lpbf', 'q': 1, 'quota_safe': None, 'raw': 128, 'rec_starts': 3, 'refine_rec': False, 'replay_log': None, 'restarts': 4, 'sab_sigma': 0.025, 'sample_around_best': False, 'samples': 64, 'stage': 'run', 'tag': '_long', 'tau_max': None, 'thinning': 8, 'warmup': 128, 'wilson': False, 'window': True, 'window_draws': 16}
+  EIFN sab settings that differ from pKGFN's: {'batches': (24, 1000), 'chunk': (8, 2), 'family': ('eifn', 'pkgfn'), 'grid': (64, 128), 'max_seconds': (12600.0, 172800.0), 'refine_rec': (True, False), 'sample_around_best': (True, False), 'tag': ('_sab_s025', '_long')}
+runs 48, steps 16883, records 22259
+violations: none
+overshoot past the budget at the last step: min 1 median 73 max 272; runs whose last entry is within the budget: 0
+smallest regret logged anywhere: 5.284e-06
+inner-set sizes over all steps: {257: 16883}
+max |true - recomputed from inputs| 2.22e-16; max change of a group's nodes under random later inputs 0.00e+00; max |noise - recomputed| (in sd) 1.09e-14
+standardized noise, design: n 7680, mean -0.010, sd 0.993, max |z| 4.72
+standardized noise, pKGFN's own records: n 30552, mean -0.006, sd 1.005, max |z| 4.88
+steps (not replayed) where the chosen group is not the largest logged kg/cost: 0
+share of a group's best kg/cost <= 0, by group: {'calphad': '10/12228', 'powder': '1222/9248', 'energy': '106/12653', 'scan': '95/9894', 'thermal': '235/9402', 'density': '1762/3321', 'mech': '2279/4638'}
+chosen candidates by group and kind: {'calphad/global': 2544, 'calphad/local': 3556, 'density/eligible': 507, 'energy/global': 1039, 'energy/local': 6465, 'mech/eligible': 468, 'powder/global': 33, 'powder/local': 32, 'scan/global': 506, 'scan/local': 1188, 'thermal/global': 105, 'thermal/local': 440}
+EIFN sab ledger violations: none
