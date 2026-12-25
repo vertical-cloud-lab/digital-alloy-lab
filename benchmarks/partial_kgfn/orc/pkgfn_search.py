@@ -24,7 +24,21 @@ Custom code, one line each on why: the starting set per parent (BoTorch's
 parent a start); ``GroupKGAcquisition`` (the knowledge gradient of a group evaluation on lineage
 records is this repo's, not BoTorch's or the authors'); ``_PerCandidateGrad`` (computes each chunk's
 gradient at once, so an L-BFGS-B batch over 100+ parents doesn't keep every chunk's graph in
-memory; valid because each candidate's value depends only on its own inputs).
+memory; valid because each candidate's value depends only on its own inputs);
+``fantasy_mean_var`` (GPyTorch's fantasy models don't pass the gradient from the fantasy values to
+the conditioned mean, so autograd through ``mixture_fantasy_condition`` disagreed with finite
+differences by up to 40 times; the rank-one update of the GP posterior gives the same values, to
+1e-15 here, and gradients that match finite differences). BoTorch's batched L-BFGS-B, which takes a
+different parent per candidate in one call, is switched off for SciPy 1.18 (ORC's pinned version),
+so ``gen_candidates_scipy`` runs one problem per candidate. The objective is divided by the
+largest starting value, since L-BFGS-B's tolerances are absolute and a knowledge gradient per dollar
+is 1e-8 to 1e-4 here.
+
+**Cheaper settings.** ``refine_top`` runs the gradient step only from the best starts of the
+best ``refine_top`` parents per group (every parent is still scored), and ``s16_grad_top`` refines
+only the best of the 16; ``n_raw`` and ``n_raw_calphad`` set the Sobol starts. The whole runs and
+the same states of PR 468 use ``maxiter 10, n_raw 1, n_raw_calphad 32``, with the gradient step from
+the best 3 or 4 starts per group (``run`` and ``same-state`` print their settings in their output).
 
 **Two causes, separated** (``same_state``): at a saved state, each group's best knowledge gradient
 per dollar under (1) the 16 candidates as logged, (2) those 16 refined with gradients (refined
