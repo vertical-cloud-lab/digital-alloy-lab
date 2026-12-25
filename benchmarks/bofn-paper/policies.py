@@ -1,3 +1,9 @@
+# WARNING: weak acquisition search
+# The BO policies built on this code do not optimize their acquisition function. They score random
+# candidate lists (about 500 to 2,000 points, plus small random moves) and take the best.
+# Treat results from these planners as provisional, and do not copy this search into new work.
+# Replacement: https://github.com/vertical-cloud-lab/byu-vcl/issues/591
+
 """Sampling policies compared on the synthetic alloy network, all on equal $ budgets.
 
 Every policy starts from the same data (CALPHAD on 32 compositions plus five
