@@ -277,6 +277,10 @@ PR 505's finding 21 already asks for the first two. The numbers are from `checks
     1 and 2, in `wiring/out/core-maps.csv` on PR 506 at `2837a3a2`) is printed at a pad with the matching net.
     The plan's `0V_F` is printed as "0V" and its J1 "0 V" as "2 GND". The ordered board and round 2 print
     none of these names, so on those a person counts pins from pin 1.
+  - Net by net (added 14:26 UTC; [`checks/pins_from_the_board_files.py`](checks/pins_from_the_board_files.py),
+    check 7): each board has 130 nets. No net has a pad more or a pad less on round 2 than on the ordered board.
+    Between round 2 and round 4, two nets differ, `GATE_OUT` and `GND_L`, each by one pad of C79. So round 4's
+    circuit is round 2's with C79 added and five values changed, as its circuit source says.
   - Not seen by this check: heights, copper, clearances and the order files.
 - **The board is on the critical path for accepting the scan head (added 12:09 UTC; the dates are the budget's and
   the shop review's, on PR 294's branch).** No board is on order: the Dec 18 order was cancelled and refunded on

@@ -53,6 +53,14 @@ ends in about 17 ms by firmware (model: 15 ms relay plus the poll), in about 65 
 and within 515 ms by the safety function itself. Only the last is credited, and that is as it should be. I would
 not add SAFETY_OK to the hardware permit: it would save 2 ms on a path nobody may count on, and it adds parts.
 
+**"Only the Pico reads IN3", checked in the board files (added 14:26 UTC).** The sentence above came from the
+board's description. In the three `.kicad_pcb` files (the ordered board's, round 2's and round 4's) the net `IN3`
+has three pads on it and no more: the Pico's pad 32 (GP27), the pull-up R53 and the optocoupler U43's output. `IN1`
+and `IN2` each have a fourth, an input of U50, the gate that makes the hardware permit; `IN4` has an input of U51,
+the host-beat timer ([`checks/pins_from_the_board_files.py`](checks/pins_from_the_board_files.py), check 7;
+reading only). So on every board that could be ordered, the safety relay's signal can stop the laser only through
+firmware.
+
 PR 506 keeps K3 and its cable for the RTC4 fallback. With the scan board in, K3 does nothing.
 
 ## 4. Where a plan leans on the board, or words it as if it did

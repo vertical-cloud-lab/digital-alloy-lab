@@ -130,7 +130,7 @@ files, PR 556's firmware at `578a8650` and PR 649's bring-up program at `24ce205
 | `bench_head_test.py` | what the board will do for the scan head's first test on the bench | A8 |
 | `reset_input_filter.py` | how short a pulse would set the latch through a fifth isolated input | item 7, section 1 |
 | `drop_in_board_files.py` | the ordered board's, round 2's and round 4's board files compared from the outside: outline, holes, connectors, pin nets; and round 4's printed pin names against their pads and the wiring plan's names | item 7, section 8 |
-| `pins_from_the_board_files.py` | the pin numbers in PR 556's firmware and PR 649's bring-up program, and item 1's connector pins, against the nets on the pads in the three board files | items 1 and 5 |
+| `pins_from_the_board_files.py` | the pin numbers in PR 556's firmware and PR 649's bring-up program, and item 1's connector pins, against the nets on the pads in the three board files; and which parts sit on each status input's net (IN3 reaches only the Pico) | items 1, 4 and 5 |
 
 ## Findings fixed on PR 556 today, re-run from the review's side
 

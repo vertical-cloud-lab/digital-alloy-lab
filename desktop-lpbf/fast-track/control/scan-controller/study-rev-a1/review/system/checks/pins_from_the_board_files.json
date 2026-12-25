@@ -567,5 +567,373 @@
    }
   }
  },
- "connectors_all_match": true
+ "connectors_all_match": true,
+ "parts_on_each_net_round_4": {
+  "FIN1": [
+   "J4.1 (Status in)",
+   "R41.1 (4.7k)"
+  ],
+  "FIN2": [
+   "J4.2 (Status in)",
+   "R42.1 (4.7k)"
+  ],
+  "FIN3": [
+   "J4.3 (Status in)",
+   "R43.1 (4.7k)"
+  ],
+  "FIN4": [
+   "J4.4 (Status in)",
+   "R44.1 (470R)"
+  ],
+  "0V_F": [
+   "D51.2 (1N4148W)",
+   "D52.2 (1N4148W)",
+   "D53.2 (1N4148W)",
+   "D54.2 (1N4148W)",
+   "J4.5 (Status in)",
+   "U41.2 (EL357N(A))",
+   "U42.2 (EL357N(A))",
+   "U43.2 (EL357N(A))",
+   "U44.2 (EL357N(A))"
+  ],
+  "IN1": [
+   "A1.29 (Raspberry Pi Pico 2)",
+   "R51.2 (10k)",
+   "U41.4 (EL357N(A))",
+   "U50.1 (74LVC1G02)"
+  ],
+  "IN2": [
+   "A1.31 (Raspberry Pi Pico 2)",
+   "R52.2 (10k)",
+   "U42.4 (EL357N(A))",
+   "U50.2 (74LVC1G02)"
+  ],
+  "IN3": [
+   "A1.32 (Raspberry Pi Pico 2)",
+   "R53.2 (10k)",
+   "U43.4 (EL357N(A))"
+  ],
+  "IN4": [
+   "A1.34 (Raspberry Pi Pico 2)",
+   "R54.2 (10k)",
+   "U44.4 (EL357N(A))",
+   "U51.1 (74LVC1G123)"
+  ],
+  "BTN_RC": [
+   "C64.1 (100nF)",
+   "J9.1 (RESET (panel))",
+   "R63.2 (10k)",
+   "SW2.1 (RESET)",
+   "U53.3 (74LVC3G14)"
+  ],
+  "GATE_REQ": [
+   "A1.11 (Raspberry Pi Pico 2)",
+   "R8.1 (4.7k)",
+   "TP16.1 (GREQ)",
+   "U13.1 (74LVC1G08)"
+  ],
+  "ARM": [
+   "A1.19 (Raspberry Pi Pico 2)",
+   "R13.1 (150R)",
+   "R14.1 (1k)",
+   "TP15.1 (ARM)",
+   "U11.4 (74LVC1G08)",
+   "U13.2 (74LVC1G08)"
+  ],
+  "GATE_OUT": [
+   "C79.1 (10nF 50V)",
+   "D11.1 (SMAJ15A)",
+   "J3.1 (Laser)",
+   "R34.2 (100R)",
+   "R35.1 (10k)",
+   "TP44.1 (GATE)"
+  ],
+  "AOUT": [
+   "D10.1 (SMAJ12A)",
+   "J3.3 (Laser)",
+   "R29.2 (49.9R)",
+   "R30.1 (100k)",
+   "TP43.1 (AOUT)"
+  ]
+ },
+ "net_rules": {
+  "IN1": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R51",
+     "U41",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U41",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R51",
+     "U41",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U41",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R51",
+     "U41",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U41",
+      "U50"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "IN2": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R52",
+     "U42",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U42",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R52",
+     "U42",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U42",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R52",
+     "U42",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U42",
+      "U50"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "IN3": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R53",
+     "U43"
+    ],
+    "rule": {
+     "only": [
+      "A1",
+      "R53",
+      "U43"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R53",
+     "U43"
+    ],
+    "rule": {
+     "only": [
+      "A1",
+      "R53",
+      "U43"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R53",
+     "U43"
+    ],
+    "rule": {
+     "only": [
+      "A1",
+      "R53",
+      "U43"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "IN4": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R54",
+     "U44",
+     "U51"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U44",
+      "U51"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R54",
+     "U44",
+     "U51"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U44",
+      "U51"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R54",
+     "U44",
+     "U51"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U44",
+      "U51"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "BTN_RC": {
+   "ordered": {
+    "parts": [
+     "C64",
+     "J9",
+     "R63",
+     "SW2",
+     "U53"
+    ],
+    "rule": {
+     "has": [
+      "SW2",
+      "J9",
+      "U53"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "C64",
+     "J9",
+     "R63",
+     "SW2",
+     "U53"
+    ],
+    "rule": {
+     "has": [
+      "SW2",
+      "J9",
+      "U53"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "C64",
+     "J9",
+     "R63",
+     "SW2",
+     "U53"
+    ],
+    "rule": {
+     "has": [
+      "SW2",
+      "J9",
+      "U53"
+     ]
+    },
+    "ok": true
+   }
+  }
+ },
+ "net_rules_all_hold": true,
+ "IN3_reaches_only_the_pico_its_pull_up_and_its_optocoupler": {
+  "ordered": true,
+  "round 2": true,
+  "round 4": true
+ },
+ "nets": {
+  "ordered": 130,
+  "round 2": 130,
+  "round 4": 130
+ },
+ "nets_whose_pads_differ": {
+  "ordered to round 2": {},
+  "round 2 to round 4": {
+   "GATE_OUT": {
+    "gone": [],
+    "new": [
+     "C79.1"
+    ]
+   },
+   "GND_L": {
+    "gone": [],
+    "new": [
+     "C79.2"
+    ]
+   }
+  }
+ }
 }

@@ -14,9 +14,12 @@ three board files instead (the ordered board's, round 2's and round 4's), which 
 4. PR 649's bring-up program: every pin constant and every entry of `INPUTS` in `bring-up/pico/main.py`, the same way.
 5. GPIOs that have a net on the board and that neither program names.
 6. J1, J2, J3, J4 and J9: each pad's net against item 1's tables.
+7. Which parts sit on each status input's net, on the RESET node and on the two laser outputs. Item 4 rests on one
+   of these: IN3, the safety relay's signal, reaches the Pico and nothing else, while IN1 and IN2 also reach the
+   permit's gate (U50) and IN4 the host-beat timer (U51).
 
-It reads files and writes nothing into them. A net's name is the schematic's; this check does not follow a net to the
-part at its far end.
+It reads files and writes nothing into them. A net's name is the schematic's; apart from check 7, this does not follow a
+net to the parts on it.
 """
 import json
 import pathlib
@@ -54,6 +57,25 @@ CONNECTORS = {
     "J4": {"1": "FIN1", "2": "FIN2", "3": "FIN3", "4": "FIN4", "5": "0V_F"},
     "J9": {"1": "BTN_RC", "2": "GND"},
 }
+
+
+# check 7: the parts that must be on a net, and for IN3 the only parts that may be
+ON_NET = {"IN1": dict(has=["A1", "U41", "U50"]), "IN2": dict(has=["A1", "U42", "U50"]),
+          "IN3": dict(only=["A1", "R53", "U43"]), "IN4": dict(has=["A1", "U44", "U51"]),
+          "BTN_RC": dict(has=["SW2", "J9", "U53"])}
+SHOW = ("FIN1", "FIN2", "FIN3", "FIN4", "0V_F", "IN1", "IN2", "IN3", "IN4", "BTN_RC", "GATE_REQ", "ARM", "GATE_OUT", "AOUT")
+
+
+def net_members(fps):
+    """net -> the pads on it, as 'part.pad', and each part's value."""
+    nets, values = {}, {}
+    for ref, f in fps.items():
+        values[ref] = f["value"]
+        for n, pads in f["pads"].items():
+            for pad in pads:
+                if pad[2] and not pad[2].startswith("unconnected-"):
+                    nets.setdefault(pad[2], set()).add(f"{ref}.{n}")
+    return {n: sorted(v) for n, v in nets.items()}, values
 
 
 def net_of(fp, pad):
@@ -128,6 +150,26 @@ def main():
     res["connectors_against_item_1"] = conn
     res["connectors_all_match"] = all(v["all_match"] for per in conn.values() for v in per.values())
 
+    # check 7: who is on each input's net
+    members = {k: net_members(b) for k, b in boards.items()}
+    nets4, values4 = members["round 4"]
+    res["parts_on_each_net_round_4"] = {n: [f"{m} ({values4[m.split('.')[0]]})" for m in nets4.get(n, [])] for n in SHOW}
+    rules = {}
+    for k, (nets, _) in members.items():
+        for n, rule in ON_NET.items():
+            parts = sorted({m.split(".")[0] for m in nets.get(n, [])})
+            ok = (parts == sorted(rule["only"])) if "only" in rule else all(p in parts for p in rule["has"])
+            rules.setdefault(n, {})[k] = dict(parts=parts, rule=rule, ok=ok)
+    res["net_rules"] = rules
+    res["net_rules_all_hold"] = all(v["ok"] for per in rules.values() for v in per.values())
+    res["IN3_reaches_only_the_pico_its_pull_up_and_its_optocoupler"] = {k: v["ok"] for k, v in rules["IN3"].items()}
+    def changed(a, b):
+        A, B = members[a][0], members[b][0]
+        return {n: dict(gone=sorted(set(A.get(n, [])) - set(B.get(n, []))), new=sorted(set(B.get(n, [])) - set(A.get(n, []))))
+                for n in sorted(set(A) | set(B)) if A.get(n) != B.get(n)}
+    res["nets"] = {k: len(v[0]) for k, v in members.items()}
+    res["nets_whose_pads_differ"] = {"ordered to round 2": changed("ordered", "round 2"), "round 2 to round 4": changed("round 2", "round 4")}
+
     text = json.dumps(res, indent=1, ensure_ascii=False)
     if out:
         out.write_text(text + "\n")
@@ -143,6 +185,10 @@ def main():
     print("GPIOs with no net:", res["gpios_with_no_net"])
     for ref, per in conn.items():
         print(ref, {k: (v["pads"], v["all_match"], v["differences"]) for k, v in per.items()})
+    for n, v in res["parts_on_each_net_round_4"].items():
+        print(f"  {n}: {', '.join(v)}")
+    print("net rules hold:", res["net_rules_all_hold"], "| IN3:", res["IN3_reaches_only_the_pico_its_pull_up_and_its_optocoupler"])
+    print("nets:", res["nets"], "| nets whose pads differ:", {k: v for k, v in res["nets_whose_pads_differ"].items()})
 
 
 if __name__ == "__main__":
