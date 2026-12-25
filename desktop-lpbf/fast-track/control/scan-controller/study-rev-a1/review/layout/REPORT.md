@@ -48,6 +48,8 @@ finding is a reason to hold round 2.
 **If the layout is opened for more than that**, as the round log now plans (a round 4 from round 2b with the
 capacitors at L1, the silkscreen, a chassis tie at J3 and two part changes), that board replaces both. It needs the same checks before
 it is ordered: `scripts/check_board.sh` runs them on any board, and section 11 has what this review found for it.
+Its first step exists since 11:05 UTC: the placement review's round 2b with the capacitors moved to L1 and routed.
+That board passes this review's board checks as round 2b does (the table in section 11). It has no order files yet.
 
 Round 3 on top of round 2 (item 7) is done: it routes with 0 DRC errors and matches round 3's netlist with no
 short and no open (section 7). It is not a board to order: the gate review has since advised dropping round 3's
@@ -355,6 +357,32 @@ changes. What this review can say about those, all verified as stated:
   U1's pins 1 and 2 on the top layer (finding 6), and C8 beside R1, so that the feedback net no longer runs 26 mm
   and under L1 (section 3, the buck converter's nodes). `scripts/buck_nodes.py` and `scripts/rail_path.py` measure
   the result.
+- **The first step of round 4 exists, and it passes this review's board checks.** At 11:05 UTC the placement review
+  committed round 2b with the capacitors moved and routed
+  ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/), commit `a47ff270`; board file
+  sha256 `8958a8df…`). I ran this review's checks on a scratch copy of that board at 11:08 UTC, and changed nothing in
+  that folder. Results are in [`out/candidate_round2b_no1/`](out/candidate_round2b_no1/):
+
+  | Check | The candidate | Round 2b |
+  |---|---|---|
+  | KiCad DRC with schematic parity | 0 errors, 0 unconnected, parity 0; warnings 2 slivers, 1 dangling 0.1 mm track end, 85 and 12 silkscreen | The same, item for item in kind and count |
+  | Netlist rebuilt from freshly plotted Gerbers, against the schematic | 164 nets, 683 pins, 0 shorts, 0 opens | The same |
+  | Via holes against pads | None in or touching a pad but U1's four; none under 0.20 mm; closest 0.232 mm | The same |
+  | Vias between a two-pad part's pads | 11 | 15 |
+  | JLCPCB's limits, measured and as KiCad rules | No row under a limit; 0 copper or drill hits | The same |
+  | Mounting holes, sharp corners, pours | As round 2b: 72 corners, a refill changes 0 of 16 pours | The same |
+  | What differs from round 2b | C4, C5, D3 and C10 (position; C5 and D3 also turned). 30 track pieces added and 11 removed, 5 vias added and 3 removed, all on +5V, GND and VSYS. The ground pours on the top layer and In2 around them. Nothing else | |
+  | Copper from L1's pad | C4 3.9 mm, C5 6.1 mm, D3 8.4 mm, all on the top layer with no via (`rail_path.py`; the placement review's 3.9 and 6.1 mm found again). PS2 65 mm, PS1 114 mm | C4 173 mm, C5 178 mm |
+  | Ground of the moved capacitors | C4, C5 and C10 each have a ground via 0.45 mm from the pad's edge, and the top pour reaches each pad | |
+  | Courtyards, paste, isolation, the buck's nodes | No courtyard overlaps another; only U1's four holes are under paste; the isolation list is round 2b's, item for item; switch node, feedback and bootstrap nets unchanged | The same |
+  | Room for an iron | The four moved parts sit 0.68 to 0.70 mm pad to pad, and C4's body is 0.86 mm from L1's (4.5 mm tall). No pad gap under 0.5 mm anywhere; 26 parts under 1.0 mm | 20 parts under 1.0 mm |
+
+  So the move costs nothing that these checks measure, and it removes finding 2's cause (and has findings 3 and 4
+  fixed, since it is built on round 2b). What it does not have yet is order files. Its Gerbers and its placement file have to be
+  exported: C4, C5, C10 and D3 get new placement rows, and C5 and D3 are turned, so `scripts/cpl_vs_paste.py` has to
+  be run on the new file and D3's polarity looked at in JLC's preview. Then the zip checks of
+  `fixes/check_round2b.sh`, and JLCDFM. Not done here: the placement review's ripple figure (7 mV at L1) run
+  through this review's own model, and the rest of round 4's list.
 - **Checking the result.** `scripts/check_board.sh <board> <work dir> <schematic dir> <netlist>` runs KiCad's DRC with
   parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, JLC's limits
   (measured, and as KiCad rules), the mounting-hole and corner checks and the pour refill, on any board.
