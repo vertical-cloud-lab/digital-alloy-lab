@@ -1,0 +1,44 @@
+{
+ "about": "With the resistor bridged the logic gate drives the LED directly, and the net sits at the LED's forward voltage. The fault study calls a logic net between 0.8 V and 2.0 V indeterminate, so the LED model's forward voltage decides the class of the R13 bridge. This prints the level itself, and the LED current that the deck's LED model gives at it. Simulated (ngspice 45.2, the fault deck's behavioral models); the LED current is calculated from the simulated level. ",
+ "design": "study-rev-a1/round4/design.py",
+ "led_model": {
+  "i_s": 4.02e-19,
+  "n": 1.7,
+  "rs_ohm": 4.0
+ },
+ "label": "simulated; the LED current is calculated from the simulated level",
+ "rows": {
+  "no fault": {
+   "ARM": {
+    "high_level_V": 2.946,
+    "share_of_the_run_between_0p8_and_2p0_V": 0.0
+   },
+   "GATE_FINAL": {
+    "high_level_V": 2.943,
+    "share_of_the_run_between_0p8_and_2p0_V": 0.0
+   }
+  },
+  "R13 bridged (ARM onto U21's LED)": {
+   "ARM": {
+    "high_level_V": 1.871,
+    "share_of_the_run_between_0p8_and_2p0_V": 0.838
+   },
+   "GATE_FINAL": {
+    "high_level_V": 2.942,
+    "share_of_the_run_between_0p8_and_2p0_V": 0.0
+   },
+   "led_current_at_that_level_mA_calculated": 38.1
+  },
+  "R12 bridged (GATE_FINAL onto U20's LED)": {
+   "ARM": {
+    "high_level_V": 2.946,
+    "share_of_the_run_between_0p8_and_2p0_V": 0.0
+   },
+   "GATE_FINAL": {
+    "high_level_V": 1.871,
+    "share_of_the_run_between_0p8_and_2p0_V": 0.241
+   },
+   "led_current_at_that_level_mA_calculated": 38.1
+  }
+ }
+}

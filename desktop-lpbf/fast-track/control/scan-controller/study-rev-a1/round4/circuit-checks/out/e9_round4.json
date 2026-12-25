@@ -1,0 +1,76 @@
+{
+ "about": "The scratch copy's fault deck (sim/spice/faults.py, no solder fault), with one change: between requests the pad does not drive GATE_REQ low. It is released, and while its voltage is between 0.8 V and 2.2 V it sources 120 uA (RP2350 data sheet, erratum E9: about 120 uA, the pad holds itself near 2.2 V, a pull of 8.2 kohm or less stops it; the current against voltage is not in the data sheet, so the shape here is a model). Firmware, frames, heartbeat and permits run as in the deck's timeline. R8 is tried at the design's value, at 100 k (rev A) and at 8.2 k. A model result: it shows whether R8 can pull the released pad through the undefined region, not what a real pad does. ",
+ "design": "study-rev-a1/round4/design.py",
+ "label": "simulated (ngspice 45.2, the fault deck's behavioral models); the pad's leak is a model built on the erratum's two numbers",
+ "r8": {
+  "4.7k (as designed)": {
+   "gate_req_just_before_the_next_request_V": {
+    "min": 0.0,
+    "max": 0.0
+   },
+   "reads_as": "low",
+   "verdict": "no effect",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 1.0,
+   "state_changes_with_no_cause": [
+    [
+     0
+    ]
+   ],
+   "run_time_s": 6.6
+  },
+  "100k": {
+   "gate_req_just_before_the_next_request_V": {
+    "min": 2.191,
+    "max": 2.191
+   },
+   "reads_as": "high (above the deck's 1.5 V threshold)",
+   "verdict": "dangerous",
+   "hazards": "a",
+   "us": {
+    "a": 71.4,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 0.0,
+   "state_changes_with_no_cause": [
+    [
+     0
+    ]
+   ],
+   "run_time_s": 5.4
+  },
+  "8.2k": {
+   "gate_req_just_before_the_next_request_V": {
+    "min": 0.984,
+    "max": 0.984
+   },
+   "reads_as": "not a valid low (above 0.8 V)",
+   "verdict": "no effect",
+   "hazards": "",
+   "us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "on_fraction": 1.0,
+   "state_changes_with_no_cause": [
+    [
+     0
+    ]
+   ],
+   "run_time_s": 4.8
+  }
+ }
+}
