@@ -48,6 +48,12 @@ cost a day or more on the bench or a respin; **later** = everything else.
     with the switching edges (543 mV). At PS1 and PS2 it is 0.8-1.0 mV (5-7 mV), and on VSYS 1.1 mV (5.4 mV). That is
     nearly all of what the ideal move gives, 5 mV with C4 and C5 on L1's pad
     ([`buck_round2b_no1.json`](out/fix_no1/buck_round2b_no1.json)).
+  - **A second model agrees.** The layout review's own ngspice model (`review/layout/buck/buck_rail.py`, imported,
+    not changed) reproduces its 32.3 mV for round 2. Given the rerouted copper (C4 3.9 mm, C5 6.1 mm and D3 8.4 mm
+    of top-layer track from L1), it gives 4.3 mV at L1, against 3.7 mV with C4 and C5 on L1's pad, and 1.9 mV at
+    PS1 and PS2 ([`scripts/buck_layout_model_fix.py`](scripts/buck_layout_model_fix.py),
+    [`buck_layout_model_round2b_no1.json`](out/fix_no1/buck_layout_model_round2b_no1.json)). The two models differ
+    in size, as they do on round 2 (49 and 32 mV), and agree that the routed move keeps nearly all of the gain.
   - **Per passive** (`passives.py`, against round 2b): C4, C5, L1 and R1 now pass, and C7 and C33 come within 1.2
     times their limits. 34 parts are beyond their limit, down from 38. One cost: C10 and D3 move away from the Pico's
     VSYS pin, 23.0 → 30.6 mm of copper for C10 and 25.7 → 29.3 mm for D3. Both stay later, and VSYS ripple drops all
@@ -61,6 +67,12 @@ cost a day or more on the bench or a respin; **later** = everything else.
   - **The same command on round 2** gives the same nine routes, DRC equal to round 2's (100 items, 0 unconnected),
     and a passing gate against round 2's baseline ([`reroute_round2.json`](out/fix_no1/reroute_round2.json),
     [`drc_round2_no1.json`](out/fix_no1/drc_round2_no1.json)). So the fix needs nothing from round 2b.
+  - **The layout review checked this board on its own** (its `REPORT.md` section 11 and
+    `review/layout/out/candidate_round2b_no1/`, commit `cb0bac1e`) and found it passes as round 2b does. It also
+    notes the moved parts sit 0.68-0.70 mm pad to pad, tight for an iron. **It has no order files yet.** Before it could be ordered, the Gerbers
+    and placement file have to be exported (C4, C5, D3 and C10 get new rows, and C5 and D3 turn), the paste check run
+    on the new placement file, D3's polarity looked at in JLC's preview, the zip checks run, and JLCDFM consulted.
+    Those steps are the layout and order-file review's.
 
   ![C4, C5, D3 and C10 on round 2b, before and after the move and reroute](img/fix_no1_rerouted.png)
 
@@ -259,6 +271,7 @@ skipped because a part it names is no longer fitted.
 | The corrected placement | `move_check.py` (shapely on KiCad's shapes) | KiCad DRC with the move applied, on round 2 and round 2b. A planted overlap (C4 at (161, 44)) is caught |
 | The corrected placement can be routed | `move_check.py` and DRC on the placement alone | `reroute_moves.py` routed it on round 2b. Then KiCad DRC with round 2b's rules (the same as round 2b's), the layout review's `check_board.sh` (schematic parity, netlist from Gerbers, JLC limits: as round 2b), the gate on the routed copper (passes), `sim_buck.py` on that copper (7 mV at L1) and `passives.py` (34 beyond their limits, down from 38) |
 | No. 1's ripple | `sim_buck.py` (time-domain switching model) | ngspice on the same copper; by hand |
+| No. 1's ripple with the routed fix | `sim_buck.py` on the rerouted copper: 7 mV at L1 (5 mV with C4 and C5 on L1's pad) | The layout review's `buck_rail.py` with the same copper: 4.3 mV (3.7 mV on L1's pad; 32.3 mV on round 2) |
 | The root cause | Reading `anchor_for()` | `placer_trace.py` replays every part's anchor; the patched placer, run, puts C4 and C5 at L1 |
 | BUCK_FB, the XY lines, `PERMIT`, `P2_OK` | `kicad_board.py`'s path model | pcbnew track lengths and via counts alone |
 | TVS ground vias | `vias_near` rule | pcbnew: vias of the ground net within 1 mm of each ground pad |
@@ -294,7 +307,7 @@ skipped because a part it names is no longer fitted.
 | [`CHECKS.md`](CHECKS.md) | Item 4 |
 | [`oss/`](oss/) | Item 5 on 17 open-source boards |
 | [`out/fix_no1/`](out/fix_no1/), [`scripts/move_check.py`](scripts/move_check.py), [`placer_fix/`](placer_fix/) | Item 6 |
-| [`scripts/reroute_moves.py`](scripts/reroute_moves.py), [`out/fix_no1/round2b_no1/`](out/fix_no1/round2b_no1/), [`out/fix_no1/reroute_round2b.json`](out/fix_no1/reroute_round2b.json) | Item 6 routed: a hand move applied and reconnected on a copy of a board with the layout review's router (any board), and round 2b with No. 1 fixed; the log lists every track and via removed or added, with the reason |
+| [`scripts/reroute_moves.py`](scripts/reroute_moves.py), [`out/fix_no1/round2b_no1/`](out/fix_no1/round2b_no1/), [`out/fix_no1/reroute_round2b.json`](out/fix_no1/reroute_round2b.json), [`out/fix_no1/check_board/`](out/fix_no1/check_board/), [`scripts/buck_layout_model_fix.py`](scripts/buck_layout_model_fix.py) | Item 6 routed: a hand move applied and reconnected on a copy of a board with the layout review's router (any board), and round 2b with No. 1 fixed; the log lists every track and via removed or added, with the reason |
 | [`scripts/placer_trace.py`](scripts/placer_trace.py), [`out/placer_trace.json`](out/placer_trace.json) | The placer replayed: each part's anchor and step |
 | [`scripts/test_ratchet.py`](scripts/test_ratchet.py), [`out/ratchet_test.md`](out/ratchet_test.md), [`out/round2_unrouted.json`](out/round2_unrouted.json) | The gate against a baseline: planted faults on round 2; round 2's unrouted report as the baseline for a new placement |
 | [`scripts/reach_check.py`](scripts/reach_check.py), [`out/reach_J3_*.json`](out/) | Which pads of a net share a pad's region once the board is split along every all-layer keep-out (any board) |
