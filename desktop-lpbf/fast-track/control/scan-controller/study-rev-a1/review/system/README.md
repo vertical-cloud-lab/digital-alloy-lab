@@ -4,7 +4,9 @@ A review asked for on [PR 653](https://github.com/vertical-cloud-lab/digital-all
 [issue 551](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/551), 2026-12-25. It follows every
 connection off the board to what is on the other end, using the current FT-1 wiring (PR 506), safety and power
 (PR 500), firmware (PR 556), bring-up program (PR 649), supervisor (`control/ftctl/`) and purchases (PR 294), not
-the board's own description of them. Nothing was built or measured. Nothing outside this folder was changed.
+the board's own description of them. From 11:30 UTC it also uses the supervisor's newer copy (PR 510), the
+procedure drafts (PR 505) and the commissioning checks (PR 508). Nothing was built or measured. Nothing outside
+this folder was changed.
 
 Labels. **Verified**: read by me in the file named. **Document**: a repo document says so; I did not check it
 against the maker. **Maker**: a maker's public document, linked. **Model**: the machine model in `model/`.
@@ -21,10 +23,38 @@ and four from following the wires and the purchase list off the board (S7 to S10
 [safety split](4-safety-split.md), [software](5-software.md), [people](6-people.md) and
 [the changes, on the board and elsewhere](7-changes.md). Second checks of S2 to S5, S8, S9 and B1 are done and
 are written into each finding; they confirmed all seven and turned up S11, S12 and S13. S13 also corrects what
-items 2 and 6 first said about pause and resume. The evidence is in two files that helper agents wrote and I
+items 2 and 6 first said about pause and resume. At 11:30 UTC I read the procedure drafts (PR 505) for the first
+time: they had found parts of S1, S4, S8, S11 and B1 on Dec 18, and the next section says what was theirs. The
+evidence is in two files that helper agents wrote and I
 spot-checked: [`evidence/other_ends.md`](evidence/other_ends.md) (what is on the other end of every pin) and
 [`evidence/laser_head_public.md`](evidence/laser_head_public.md) (what the makers' public documents say about the
 laser and the head).
+
+## What the procedures thread had already found (added 11:39 UTC)
+
+I read PR 505's procedure drafts late, at 11:30 UTC, after all seven items were written. They were revised for
+this board on Dec 18, and they had found several of these gaps a week before I did. I had written S1's software
+half, S4 and S8 as mine. The findings and items are corrected where they stand; this table is the record. "Still
+open" was read on Dec 25 at each owning branch's head: PR 506, PR 556 and PR 510 last changed on Dec 18, PR 508
+on Dec 17, PR 294 on Dec 23.
+
+| Here | Already in PR 505 on Dec 18 | Still open? | What this review adds |
+|---|---|---|---|
+| S1, the host beat | "neither `ftctl` nor PR 556 sends it yet"; PR 556's 20 Hz heartbeat "is a status request over USB" (`06d-alignment.md` rule 12; `questions-ehs-lso.md`, the list for other threads) | yes: wire 851 "open", no adapter on any list, no code | the Pi has no free pin; the beat has to follow the supervisor's loop, and why a loop toggle and a free-running one both fail (model) |
+| S4, the board's RESET | the J9 button, which it names PERMIT RESET, "is on no station" and no parts list; SW2 is inside a box opened only under lockout; "nothing fires until the button is wired" (README section 4 finding 22; `06d` rule 14; `06e` section 7 finding 3; question LSO-L5). Its operating draft has the press in every build, after `EMON` (`06a` section 4.2 step 9) | yes: PR 506 has no button; `arm()` has no prompt on either supervisor | the program neither asks nor waits, so a late press ends the run (`ARM: NAK PERMIT`, C core); every resume and take-up needs the press too (S13); J9 is a bare logic node that should not leave the box on a wire |
+| S8, the percent-O2 sensor | all of it: without G6 "no build can purge, and P1 is never made", read on both supervisors (README section 4 findings 10 and 20; question LSO-L4) | yes: the budget row still defers G6; neither supervisor runs without it | a run that shows it (`checks/no_pct_sensor.py`) |
+| S11, the cause of a permit drop | "`ftctl` doesn't show the board's permits yet", and the operator is to find "which permit" in the board's report before pressing PERMIT RESET (`06a` step 9; `06d` rules 12 and 14) | yes | the aborted layer is logged complete (7 of 8 simulated runs), and the cause is on the wire, unread |
+| B1, gate-on time against the dwell limit | PR 508's power ladder holds the gate for 5 s and its dump circle for about 1 s, against about 100 ms; every list is to be cut into gates of 50 ms or less; JP2 only for the T3 bed, both jumpers logged (finding 21; `06d` rule 13; `06f` section 4) | yes: PR 508 | the T3 bed's margin with JP2 fitted (292.7 ms against a 323.6 ms short corner, both simulated) |
+| Item 6, the laser's BNC | "Never a function generator, a jumper or a wire on the laser's modulation input"; the control README's generator test is ruled out (`06d` rule 12; finding 26) | the control README still has the test | a tag on the lead; S6's measurement with the laser off |
+| S10, which computer | the board "drives the head from the Pi 5"; "the Pi 5 (C2), which runs `ftctl`" (`01-receiving.md`; `06e` section 2) | – | corrected earlier from PR 510 |
+
+Theirs, and new to this review: a **P1 BYPASS test plug** for closed-box commissioning before the gas system exists
+(`06d` rule 12, question LSO-L4; now in [item 4](4-safety-split.md) and [item 6](6-people.md)), and a **lockout
+row for any work on the board**, which changes what a board swap costs (`06f-lockout-tagout.md` section 4; item 6
+section 5.1).
+
+Not in PR 505 or PR 508, in the passages I read (the board's passages of P-01, P-06a to P-06f, the questions and
+README section 4; PR 508's README sections 5 and 6): S2's default mask, S3, S5, S6, S7, S9, S12 and S13.
 
 ## Findings so far
 
@@ -41,9 +71,12 @@ the software are in [item 5](5-software.md) section 4.
   host driver's "heartbeat" thread sends USB STATUS packets, which feed the firmware's own host timeout, not IN4.
   The Pi's header has no pin left ("GPIO 6, the last free pin"). With no beat, P2 stays false, the permit latch
   cannot set, and `GATE_FINAL` stays low for good. That is the safe direction, but the machine cannot mark.
-- **What was known:** the wiring plan marks the adapter "open" itself, and the Dec 23 machine-fit review noted
-  that "the heartbeat adapter isn't on any order". What I add: no program toggles a pin either, the Pi has no pin
-  for it, and the beat has to stop when the supervisor's loop does (the fix below).
+- **What was known:** the wiring plan marks the adapter "open" itself, the Dec 23 machine-fit review noted that
+  "the heartbeat adapter isn't on any order", and the procedures thread said on Dec 18 that "neither `ftctl` nor
+  PR 556 sends it yet" (PR 505, `06d-alignment.md` rule 12). I read that last one at 11:30 UTC and had written
+  "no program toggles a pin either" as mine (corrected 11:39 UTC). What I add: a week later none of the three
+  branches has moved, the Pi has no pin for it, and the beat has to stop when the supervisor's loop does (the
+  fix below).
 - **How I checked (verified):** PR 506's `wiring/make_wiring.py` line 459 and `wiring/out/wire-list.csv` row 851-1;
   a search for the adapter in `budget-35k/`, `bom-full/`, `parts.csv`, `control/xy2-100/bom.csv` and
   `wiring/out/bom-rows.csv` on the four branches (no hit); PR 556's `ftctl/hw/xy2.py` lines 932-946 (`_beat` calls
@@ -90,6 +123,10 @@ the software are in [item 5](5-software.md) section 4.
   on the bench. Goes to PR 556.
 - **Maker's word on it:** when the head's PowerOK bit drops, "the laser must be turned off immediately"
   (hurrySCAN 10 manual, a sibling of the lab's head; same evidence file, H2).
+- **Where a person would catch it (added 11:39 UTC):** PR 505's alignment draft has the same rule as a pass mark
+  when the head arrives: "a word of all ones or all zeros is a stuck line, never 'head OK'" (`06d-alignment.md`
+  task A2). That covers the first plug-in. It does not cover a head that dies, or a cable that comes off, later
+  with the mask still at 0.
 
 ### S3. Nothing confirms the laser is in modulation mode before emission is switched on (must-fix; supervisor and arrival checks)
 
@@ -124,22 +161,39 @@ the software are in [item 5](5-software.md) section 4.
   (analog power control enabled), as IPG's guides define them (`evidence/laser_head_public.md`, L4), before
   `EMON`; check the head before `EMON`, not after it ([item 5](5-software.md) section 4, point 1); after `EMON`
   with the gate low, require the laser's power reading to be off before the first list; repeat the mode check in
-  the periodic status read. Add two arrival steps: emission on, gate low, analog at full scale: no light; and
-  gate high, analog at 0 V: read the power. Goes to the supervisor and the laser's arrival checks.
+  the periodic status read. Add two steps at the first emission into the dump (task A7 in PR 505's
+  `06d-alignment.md`), both at the 10 % floor first, so that a laser which ignores its gate puts 40 W into the
+  dump and not 400 W: emission on, gate low, analog at the floor: no light; and gate high, analog at 0 V: read
+  the power. Goes to the supervisor and to PR 505.
+- **Corrected 11:39 UTC:** the first test read "analog at full scale", as an arrival step. PR 505's drafts allow no
+  emission on arrival and take first light to 10, 25 and 50 % before full power, so the test belongs at A7 and
+  starts at the floor. PR 508's check 6 (the gate pulsed at 1 to 50 kHz, a photodiode in the dump's mouth) would
+  also show a laser that ignores its gate, but it comes after A7, and its photodiode is an option that is not
+  bought (`commissioning/README.md` section 6).
 
-### S4. Nothing in the machine presses the board's RESET (must-fix; wiring and supervisor, with one board option)
+### S4. No station has the board's RESET button, and the program never asks for the press (must-fix; wiring and supervisor, with one board option)
 
 - **Where:** the permit latch U56, its button SW2 and header J9 (`design/spec.md` section 3a); `connect()`,
   `startup()` and `arm()` in `ftctl/supervisor.py`; PR 506's wiring plan.
-- **What the installed review already found:** with the lid on, nobody can reach SW2, and the box has no button.
-  I build on that here.
+- **What was already found:** the installed review: with the lid on, nobody can reach SW2, and the box has no
+  button. The procedures thread, on Dec 18 (PR 505; I read it at 11:30 UTC, after writing this finding as mine,
+  and its title then read "Nothing in the machine presses the board's RESET"): the board's J9 button, which it
+  names PERMIT RESET, "is on no station" and on no parts list, SW2 is inside a box that its lockout draft opens
+  only with the board off, and "nothing fires until the button is wired or the LSO agrees another way" (its
+  README section 4 finding 22, `06d-alignment.md` rule 14, `06e` section 7 finding 3, question LSO-L5). Its
+  operating draft has the press as a step in every build, after `EMON` (`06a-operating-sop.md` section 4.2
+  step 9). A week later PR 506 still has no button.
+- **What this review adds:** the program side below (no prompt and no wait, so a late press ends the run), the
+  same gap in every resume and take-up (S13), and that J9 is a bare logic node that should not leave the box on
+  a wire.
 - **What goes wrong:** the latch sets only on a RESET press while every permit holds, and clears when any permit
   drops. `connect()` shuts TRACE_SAMPLE at every program start, and `startup()` opens it again only once the box is
   under 1.5 % O2. So permit P1 is false at the start of every run, and the latch needs a press in every build,
   after the purge and before the first layer, not only "after power-up or a trip". The supervisor has no step for
-  it: `arm()` asks for SAFETY RESET and LASER START and nothing else. The wiring plan has one RESET button, the
-  safety relay's (wires 311 and 312); nothing goes to J9. As planned, the first layer's ARM is refused (`NAK
-  PERMIT`) after the purge, the heat-up and the homing, and the run ends with `INTERNAL_ERROR`.
+  it: `arm()` asks for SAFETY RESET and LASER START and nothing else, and nothing waits for the board's PERMIT
+  flag before the first layer. The wiring plan has one RESET button, the safety relay's (wires 311 and 312);
+  nothing goes to J9. As planned, or with a button fitted and pressed a moment late, the first layer's ARM is
+  refused (`NAK PERMIT`) after the purge, the heat-up and the homing, and the run ends with `INTERNAL_ERROR`.
 - **How I checked:** verified by reading `supervisor.py` lines 453-461, 471-478 and 541-566, and
   `wiring/make_wiring.py` lines 353-354 (PR 506; a search for J9 or a second RESET finds nothing). Model:
   `model/out/startup.md` reaches marking in no order without a press, and "board RESET before the first scan
@@ -149,9 +203,13 @@ the software are in [item 5](5-software.md) section 4.
 - **How sure:** high.
 - **Smallest fix (no board change):** an optocoupler and one resistor on J9's header, inside the box (the same
   circuit as IN1 to IN3: 24 V through 4.7 kΩ into the LED, the transistor across J9). Its 24 V side comes from a
-  second contact block on the station's SAFETY RESET button, or from a button of its own, over a spare core of the
-  status cable, which has six. No logic node leaves the box, and no new hole or gland is needed. Then a step in
-  `arm()` that asks for the press and waits for the controller's PERMIT flag. Goes to PR 506 and PR 556.
+  PERMIT RESET button of its own on the station, as PR 505 asks, over a spare core of the status cable, which
+  has six. No logic node leaves the box, and no new hole or gland is needed. Then a step in `arm()`, after
+  `EMON` where PR 505's operating draft puts the press, that asks for it and waits for the controller's PERMIT
+  flag. Goes to PR 506 and PR 556.
+- **Corrected 11:39 UTC:** this fix first offered a second contact block on SAFETY RESET as an alternative. I
+  withdraw it. PR 505's rule is that PERMIT RESET is pressed "only when you know why the permit is off"
+  (`06d-alignment.md` rule 14), and a shared button would set the permit with every safety reset.
 - **The step in `arm()` is the part that cannot be left out (added 11:16 UTC).** `arm()` asks for SAFETY RESET only
   when the safety relay is open, so a shared button is not pressed at all when the relay is already closed. And
   when a build is taken up again, the SAFETY RESET press comes before the purge, with the sample valve shut, and
@@ -263,6 +321,11 @@ table already has the 500 ms row. No change to the board. Goes to PR 294 (`day0/
 - **Where:** `fast-track/budget-35k/decisions.csv`, row "Exhaust percent-O2 transmitter (G6)": "later", "defer",
   "after first coupons" (PR 294's branch, Dec 19); `ftctl/supervisor.py` `_check()` lines 288-293, `startup()`
   lines 471-475 and `finish()` line 894; `ftctl/hw/pinode.py` lines 37-51 (PR 556; PR 510's copy reads the same).
+- **What was known (added 11:39 UTC):** all of it. The procedures thread found this on Dec 18 and read it on both
+  supervisors: "no build can purge, and P1 is never made" (PR 505's README section 4, findings 10 and 20;
+  question LSO-L4). I read that at 11:30 UTC, after finding it again from the board's side and writing it up as
+  mine. What I add is the run below and the date: on Dec 25 the budget row still defers the sensor, and neither
+  supervisor has a way to run without it.
 - **Why it is this board's business:** IN2 senses the coil of the trace analyzer's sample valve, and permit P1
   needs it. The supervisor opens that valve only once the percent sensor reads under 1.5 % O2, so the cell never
   sits in air.
@@ -314,6 +377,9 @@ defaults have not followed, and nobody has counted six USB serial devices onto t
 - **With PR 510's hold it reaches the part (added 11:16 UTC):** the cut layer is logged complete, the hold lands on
   the next layer, that one is redone, and the build ends "complete". In `checks/hold_resume.py` the cut layer ran
   29,963 of 108,749 frames and was never marked again (simulated).
+- **What the procedures already lean on (added 11:39 UTC):** PR 505's drafts have the operator find "which permit"
+  in the board's report before pressing PERMIT RESET, and mark it as a gap that "`ftctl` doesn't show the
+  board's permits yet" (`06d-alignment.md` rules 12 and 14; `06a-operating-sop.md` step 9). F6 closes that gap.
 - **How sure:** high.
 - **Smallest fix:** after each layer's wait, read the controller's fault and its end-of-list report, and raise the
   real cause; log the report's end code and frame count with the layer. Goes to PR 556 (F6 in

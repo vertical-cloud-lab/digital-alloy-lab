@@ -145,6 +145,14 @@ Findings S1 to S5 are in the README. The rest, each later unless marked:
     emission-enabled from the run before, and it stays so through the next run's purge, heat-up and homing, with the
     gate low. On PR 510 a take-up asks for the key to be turned off first, which ends it by hand. Send `EMOFF` in
     `connect()` and read the status back. Later by `ROUNDS.md`'s scale, but it is two lines and belongs with F2.
+14. **Nothing in the program checks that the P1 test plug is out** (added 11:39 UTC). PR 505's drafts plan a plug
+    that makes P1 for commissioning and mark as a gap that `ftctl` does not show the board's permits. The status
+    flags carry both inputs. At `connect()`, with the sample valve just shut, "valve open" from the board is a
+    plug left in, a shorted input or a wiring slip ([item 6](6-people.md) section 2, point 5; F16).
+15. **The procedures thread's own list for this software** (added 11:39 UTC; PR 505, `questions-ehs-lso.md`, the list
+    for other threads, Dec 18) names five things that PR 556 and PR 510 do not have: the host beat on IN4, a
+    guide-laser command, a way to run without the percent-O2 sensor, a command that opens one argon valve by
+    hand, and a timed vent. The first and third are S1 and S8 here. None is on either branch a week later.
 
 ## 5. What I did not check
 

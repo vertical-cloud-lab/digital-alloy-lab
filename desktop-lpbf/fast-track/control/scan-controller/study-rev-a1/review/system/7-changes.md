@@ -10,6 +10,9 @@ I changed nothing outside this folder. For the second group, each row names the 
 belongs. Ratings are `ROUNDS.md`'s. "Mine" marks what this review found; where a row builds on another review, it
 says so.
 
+**Added 11:39 UTC.** Rows W1, W2, F3, F4, F7, P1 and P2 close gaps that the procedures thread (PR 505) had already
+listed on Dec 18, which I read only at 11:30 UTC. The README's table says which part of each is theirs.
+
 ## 1. On the board
 
 Simplest first. None is must-fix.
@@ -29,7 +32,7 @@ procedure covers better:
 |---|---|
 | SAFETY_OK (IN3) in the hardware permit | The firmware already drops the gate within its 1 ms poll, and a hung firmware loses the gate in 6 ms by the watchdog. It would save about 2 ms on a path nobody may count ([item 4](4-safety-split.md)), and every E-stop would then need a second RESET |
 | A "status line alive" detector on the head's STATUS pair | The firmware can do it for nothing once S2 is fixed (the word's fixed bits) |
-| Read-back of the line drivers, to catch a lost data pair (B3) | It sees a dead driver, not a broken wire, and adds parts on the isolated side. A guide-beam square before each build sees both |
+| Read-back of the line drivers, to catch a lost data pair (B3) | It sees a dead driver, not a broken wire, and adds parts on the isolated side. A guide-beam square after any work on the board, the head or the cable sees both, and PR 505's task A4 already asks for it |
 | JP2's state on a GPIO (B1) | The gate review notes that every GPIO is in use. Measuring the time at bring-up and writing it on the board's sheet does the job |
 | A settle delay in P1 after the sample valve opens ([item 1](1-interfaces.md), note 1) | A timer on the board to cover 90 s once per build. The RESET prompt coming after the purge test covers it |
 | Board-revision straps | Only if a later round changes what a pin means. The Pico's own serial number already tells boards apart |
@@ -47,12 +50,12 @@ is not a round 2 matter.
 | # | Change | File | Finding | Rating |
 |---|---|---|---|---|
 | W1 | A source for wire 851 (the host beat), once the adapter is chosen | `wiring/make_wiring.py` (wire 851), `wiring/out/bom-rows.csv` | S1 | must-fix |
-| W2 | The RESET press: a second contact block on SAFETY RESET (or a button), a spare core of `scan_status`, and the optocoupler on J9 | `wiring/make_wiring.py` (station, `scan_status` cores 6-11) | S4 | must-fix |
+| W2 | The PERMIT RESET button that PR 505's finding 22 asks for: a button of its own on the station, a spare core of `scan_status`, and an optocoupler on J9 inside the box, so that no logic node leaves it | `wiring/make_wiring.py` (station, `scan_status` cores 6-11) | S4 (the button is PR 505's; the isolation is mine) | must-fix |
 | W3 | The analyzer's alarm: which relay and contact, fail-safe on (the installed review), and its instrument-fault relay in series on a spare core of `ao3000` | `wiring/out/core-maps.csv` rows `ao3000` 5-11 | [item 1](1-interfaces.md) | should-fix |
 | W4 | A diode across valve G-04's coil at its lever splice. The installed review asked for the suppressor "the wiring plan already suggests"; the plan suggests it for G-01's plug only | core map rows `valve_g04` | item 1 | should-fix |
 | W5 | Tags on the laser's gate lead and on the two DE-9 leads; the head's power lead routed clear of the laser's rear panel | `wiring/README.md` (labels) | [item 6](6-people.md) | should-fix |
 | W6 | A DC fuse or electronic breaker for the +24 V field group that feeds the board over 20 AWG, if the electrician's review asks for one | `wiring/make_wiring.py` (X3:33-38) | item 1 | later; not checked against the code |
-| W7 | Name the board's button something other than RESET on the panel | station drawing | item 6 | later |
+| W7 | Use PR 505's name for the board's button, PERMIT RESET, on the panel and in the program's prompt | station drawing | item 6 | later |
 
 ## 3. Firmware and host software: PR 556 (and PR 510 for the supervisor's newer copy)
 
@@ -61,7 +64,7 @@ is not a round 2 matter.
 | F1 | `head_ok()`: refuse all ones, all zeros and wrong fixed bits whatever the mask; then set the mask on the bench | `xy2-100/firmware/core/xy2_core.c`, `ftctl/hw/xy2.py` | S2 | must-fix |
 | F2 | After `configure()`: require the laser's status bits for modulation and analog control; check the head before `EMON`; after `EMON` with the gate low, require no power | `ftctl/hw/ipg.py`, `ylr_ac.py`, `ftctl/supervisor.py` `arm()` | S3 | must-fix |
 | F3 | The host beat: a small thread that toggles the adapter only while the supervisor's loop has checked in within about 2 s | `ftctl/hw/xy2.py` or a new `ftctl/hw/beat.py` | S1 | must-fix |
-| F4 | A step in `arm()` that asks for the board's RESET and waits for the PERMIT flag, in every `arm()`: first start, resume and take-up; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4, S13 | must-fix |
+| F4 | A step in `arm()`, after `EMON` where PR 505's operating draft puts the press, that asks for PERMIT RESET and waits for the PERMIT flag, in every `arm()`: first start, resume and take-up; the same whenever PERMIT is false at a layer start | `ftctl/supervisor.py` | S4, S13 | must-fix |
 | F5 | DISARM before the vent and in `safe_stop()`; RESET_FAULT in `arm()`; a test of two builds in a row with the permit tied to the valve | `ftctl/supervisor.py`, `ftctl/hw/xy2.py`, tests | S5, S13 | should-fix |
 | F6 | After each layer's wait, read the controller's fault and end-of-list report, raise the fault by its name with `permit_drop`'s cause, and log the report with the layer | `ftctl/supervisor.py` `build()` | S11 | should-fix |
 | F7 | A way to run without the percent-O2 sensor (a timed purge and vent), unless the sensor is bought | `ftctl/supervisor.py` `startup()`, `finish()`, `_check()` | S8 | should-fix |
@@ -72,6 +75,7 @@ is not a round 2 matter.
 | F13 | Scan programs that pass the controller's rules: no zero-length or 20 µm marks from the hatch generator, and no short runs added when the hatch is turned toward the lens axis. PR 556's README already lists the first as open | `process/scan_program.py`, `ftctl/backref.py` `inward_program()`; issue 550's thread | S12 | should-fix |
 | F14 | Where PR 510 and PR 556 are merged: a test of a hold, a resume and a take-up on the XY2-100 controller with the permit behind a latch, and a line in PR 510's hold text that a resume needs the board's RESET | PR 510's `tests/test_hold.py`, `control/README.md` section 14 | S13 | should-fix |
 | F15 | `EMOFF` and a status read in `connect()`, so that a run started after a crash does not purge and heat with emission still enabled | `ftctl/supervisor.py`, `ftctl/hw/ipg.py` | item 5, point 13 | later; two lines, with F2 |
+| F16 | At `connect()`, with the sample valve just shut, refuse to go on if the board reports it open (`FL_VALVE_OPEN`), unless the run declares PR 505's P1 BYPASS test plug. That catches the plug left in, a shorted input and a miswired J4, and turns the plug's log check into a program check | `ftctl/supervisor.py`, `ftctl/hw/xy2.py` | [item 6](6-people.md) section 2, point 5 | should-fix; a few lines |
 | F11 | Watch the controller and the head in the pause between layers; the O2 relay's set point against the supervisor's; the arming log line; `README.md`'s "5 V CMOS inverter" | `ftctl/supervisor.py`, `xy2-100/README.md` | item 5 | later |
 
 ## 4. Bring-up: PR 649
@@ -104,19 +108,19 @@ The circuit itself needs nothing from this review: it does not use the board, an
 | P2 | The percent-O2 transmitter back on the first order, or F7 | `budget-35k/decisions.csv` row G6 | S8 | should-fix |
 | P3 | The head's ±15 V supply: a low-ripple one, or filters and a measurement | `budget-35k/bought.csv` row L6 | S9 | should-fix |
 | P4 | PR 510 puts `ftctl` on the Pi 5: carry that into the wiring plan and the defaults, and draw the Pi's USB tree (six serial devices, four ports) | PR 510's `control/recovery.md`, PR 506's `wiring/`, `ftctl/config.py` | S10 | should-fix |
-| P5 | An optocoupler, a resistor, a diode for G-04 and a contact block for the station | `shop/out/jan4.csv` | S4, W4 | with W2 and W4 |
+| P5 | An optocoupler, a resistor, a diode for G-04 and the PERMIT RESET button for the station (PR 505's finding 22 asks for the button "inside the cap or as a named cut") | `shop/out/jan4.csv` | S4, W4 | with W2 and W4 |
 
 ## 7. Arrival checks and procedures: PR 294's arrival sheets and PR 505's drafts
 
 | # | Change | Where | Finding | Rating |
 |---|---|---|---|---|
-| A1 | One rule added to the arrival table's gate row, which already has the impedance and threshold measurement: J3 is not plugged into the laser until that row is filled in. First resistance, then current against voltage to 5 V at 10 mA, laser off | `control/README.md` section 5; `installed/CABLES.md` | S6 | must-fix |
-| A2 | Two tests at first light, closed box, low power: emission on, gate low, analog at full scale: no light. Gate high, analog at 0 V: read the power | first-light steps | S3 | must-fix |
+| A1 | One rule added to the arrival table's gate row, which already has the impedance and threshold measurement: J3 is not plugged into the laser until that row is filled in. First resistance, then current against voltage to 5 V at 10 mA, laser off. The same section's other test, a function generator on that input with the beam on, is the one PR 505's finding 26 rules out | `control/README.md` section 5; `installed/CABLES.md` | S6 | must-fix |
+| A2 | Two tests at the first emission into the dump, both at the 10 % floor first: emission on, gate low, analog at the floor: no light. Gate high, analog at 0 V: read the power | PR 505's `06d-alignment.md`, task A7 | S3 | must-fix |
 | A3 | The BNC's shell and the analog common to the laser's chassis; the laser's gate input left open with emission on (does it stay dark?) | arrival sheet, first light | [item 1](1-interfaces.md) | should-fix |
 | A4 | The head: protocol and status word before anything else; ripple at its power connector before it is plugged in | the head's arrival sheet | S2, S9 | should-fix |
 | A5 | The analyzer: its stored alarm configuration, fail-safe on, a power-off test of the contact | the analyzer's arrival sheet; `wiring/BENCH-TESTS.md` | item 1 | should-fix |
 | A6 | A dry build with J3 unplugged and a scope on the gate, through every sequence of item 2 | the commissioning plan | [item 6](6-people.md) | should-fix |
-| A7 | Operating rules: head supply last on and first off, and off before the Pico is flashed or J2 unplugged; nothing but the gate lead on the laser's BNC; a guide-beam square before each build; a board fault mid-build ends the build | PR 505's drafts | items 1, 3 and 6 | should-fix |
+| A7 | Operating rules that I did not find in PR 505's drafts: head supply last on and first off, and off before the Pico is flashed or J2 unplugged; a tag on the laser's gate lead; what a board fault mid-build means for the build. Already theirs: nothing else on the laser's modulation input (rule 12), and the guide-beam field check after any work on the board (task A4) | PR 505's `06d-alignment.md` and `06f-lockout-tagout.md` section 4 | items 1, 3 and 6 | should-fix |
 
 ## 8. For the reorder decision
 
@@ -125,5 +129,9 @@ The circuit itself needs nothing from this review: it does not use the board, an
   place where the laser's arrival could ask for a board change, and a divider or a lifted pin covers it on any
   board.
 - **What does have to happen before the laser is fired through any of these boards** is the must-fix list off the
-  board: W1, W2, F1 to F4, D1, D2, P1, A1 and A2. Of these, only A1's measurement is already in a plan
-  (`control/README.md` section 5); the rest has not been started in the files I read.
+  board: W1, W2, F1 to F4, D1, D2, P1, A1 and A2.
+- **Corrected 11:39 UTC:** this list first ended "only A1's measurement is already in a plan; the rest has not been
+  started in the files I read". I had not read PR 505. Its drafts raised W1, W2, F3 and the press behind F4 on
+  Dec 18, hold every emission until the button is wired, and put three questions to the LSO that block the first
+  emission (LSO-L4, L5 and L7). What is true is narrower: the branches that own those changes (PR 506, PR 556,
+  PR 510) have not changed since Dec 18, and F1, F2, D1, D2 and A2 are in no plan I have read.

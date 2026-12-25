@@ -2,9 +2,15 @@
 
 **Answer: a person can assemble, plug, test and repair this board without a way to get hurt or to damage the laser
 that the installed review has not already listed, with three additions (a BNC, two DE-9s, and four things called
-RESET). A spare board cannot be swapped in mid-build: the swap itself is a shutdown of the laser and the head, and
-the control program cannot carry a build on after it is restarted. A spare is for between builds, and it is only
-interchangeable if six things are done to it beforehand (section 5).**
+RESET). A spare board cannot be swapped in with the build running on: PR 505's lockout draft makes any work on
+the board or its cables a lockout of the cabinet with the argon bled, so the Pi, the purge and the heat go with
+it. PR 510's take-up could carry such a build on afterwards, once two fixes are in and the LSO allows it
+(section 5.1). A spare is only interchangeable if six things are done to it beforehand (section 5.2).**
+
+**Corrected 11:39 UTC.** I wrote this item without PR 505's procedure drafts, and said so at its end. I have now
+read their passages on the board. They already had the rule for the laser's BNC (section 2, point 1) and a name
+for the board's button (point 3). They add a test plug that defeats P1 on purpose (point 5) and a lockout rule
+that changes section 5.1.
 
 The installed review covers the box, the cables, hot-plugging and every wrong-plug pairing of the board's own
 connectors (`../installed/CABLES.md` sections 5 to 7). I build on it and do not repeat it. Labels are the README's.
@@ -29,11 +35,11 @@ box:
    (PR 506's off-cabinet cables). The control plan's own arrival test drives this BNC from a function generator,
    with the beam in the dump (`control/README.md` section 5), so for that test the generator is there on purpose
    and the board's protections are out of the path. With emission enabled, the laser follows whatever is on that BNC, and none of the
-   board's protections is in the path. Smallest fix: the gate lead stays on the laser's BNC from the day J3 is
-   wired, with a tag ("scan controller only"), and the operating steps say that nothing else is ever plugged
-   there with the key on, outside that one arrival test, and that the generator's lead comes off before the next
-   emission. S6's first measurement of that input is done with the laser off. Goes to the procedures (PR 505)
-   and the laser's arrival sheet.
+   board's protections is in the path. **PR 505 already has the rule** (read 11:30 UTC): "Never a function
+   generator, a jumper or a wire on the laser's modulation input" (`06d-alignment.md` rule 12), and its finding
+   26 rules out the control plan's generator test. What is left of mine: the gate lead stays on the laser's BNC
+   from the day J3 is wired, with a tag ("scan controller only"), and S6's first measurement of that input is
+   done with the laser off. Goes to PR 506 (the tag) and the control README (the test).
 2. **Two DE-9s near each other carry ±15 V and RS-232 (should-fix; a label, or a keyed lead).** The head's POWER IN
    is a DE-9 male, so its lead ends in a female plug carrying +15 V, 0 V and −15 V from supplies rated 8.55 A
    (data sheet). The laser's RS-232 port and the USB serial adapter's plug are DE-9s too, and the laser port's
@@ -45,10 +51,21 @@ box:
 3. **Four things are called RESET** (later; labels and wording). The board's RESET (SW2 and J9) sets the gate
    permit. SAFETY RESET on the station resets the safety relay. The laser has a RESET connector whose function is
    unknown. The firmware has a `RESET_FAULT` command. S4's fix adds a prompt for the first, right after a prompt
-   for the second. Call the board's button something else on the panel and in the prompt, for example "GATE
-   PERMIT". Goes to PR 506 and PR 556.
+   for the second. PR 505's drafts already call the board's button PERMIT RESET: use that name on the panel and in
+   the prompt (corrected 11:39 UTC: I had proposed a new name). Goes to PR 506 and PR 556.
 4. **The bring-up program on an installed board** ([item 5](5-software.md) section 3): one line in its README,
    "unplug J3 first". PR 649.
+5. **A plug made to defeat P1 (should-fix; a program check; added 11:39 UTC).** PR 505's alignment draft plans a
+   test plug on IN1 and IN2, labeled "P1 BYPASS: commissioning only", for closed-box tasks before the gas system
+   exists. It goes in and comes out under lockout, and every row of the alignment log says whether it was in
+   (`06d-alignment.md` rule 12; question LSO-L4; the plug is not built). That plan is theirs, and it is sound:
+   P1 guards the part and the powder's atmosphere, not people. Its weak point is the one they mark themselves:
+   before a build someone has to see that the plug is out, and "`ftctl` doesn't show the board's permits yet".
+   With the plug left in, the board never drops the gate for O2 or the valve, and the supervisor's own O2
+   reading is all that is left. Smallest fix: the controller's status already carries both inputs (`FL_O2_OK`
+   and `FL_VALVE_OPEN`; verified in `ftctl/hw/xy2.py`, PR 556). At `connect()` the supervisor has just shut the
+   sample valve, so "valve open" from the board means the plug is in, an input is shorted or J4 is miswired:
+   refuse to go on, unless the run declares the plug. Goes to PR 556 (F16 in [item 7](7-changes.md)).
 
 ## 3. Test
 
@@ -66,7 +83,7 @@ change):
 | The dwell limit with JP2 fitted | the T3 bed needs it (B1) | step 8 again with the shunt on | PR 649 |
 | The real firmware with the real host driver | the bring-up program is a different program on the same Pico; S2, S5 and the layer-logged-as-finished fault are all in the real pair | on the bench, with the three switches on J4: arm, run a list, open each switch in turn; then two builds back to back (`checks/second_build.py` does this in simulation) | PR 556's bench list |
 | The whole machine before first light | items 2 and 3: each sequence has a time and a "who recovers" that so far are a model | a dry build with J3 unplugged from the laser and a scope on the gate: E-stop, lid, O2 relay, USB out, host killed, Pico restarted, head supply off. Write down what the gate did and what it took to start again | the commissioning plan (PR 500's arrival checks) |
-| Daily | a dead axis or a lost data pair (B3) | a small square with the guide beam before each build | the operating steps (PR 505) |
+| After any work on the board, the head or J2's cable | a dead axis or a lost data pair (B3) | PR 505's task A4 already does this: the guide-beam squares and grid, with the box open. I first proposed it before every build (corrected 11:39 UTC): that needs the lid open each time, and a guide-beam command, which no program has (the laser driver has `guide()`; nothing calls it) | PR 505's `06d-alignment.md` task A4; a guide-beam command for PR 556 |
 
 ## 4. Repair
 
@@ -82,19 +99,24 @@ change):
 
 ## 5. A spare board
 
-### 5.1 Mid-build: not as PR 556 stands; possible on PR 510's supervisor once two fixes are in
+### 5.1 Mid-build: the swap ends the run; PR 510's take-up could carry the build on afterwards
 
 **Corrected 11:15 UTC.** This section first said a spare cannot go in mid-build because the program cannot carry a
 build on, and that PR 510 "has hold and resume inside one run, not across a restart". The second part was wrong:
 PR 510 also takes an ended build up from a state file in a new run (`python -m ftctl resume`,
 `Supervisor.run(layers, resume_layer=k)`; the state file is on by default).
 
-1. **The swap is still a shutdown of the board's side.** The rules are: laser key off before J3 is unplugged (what
-   the laser does with its gate input open is not stated anywhere), head supply off before J2 (SCANLAB: power off
-   before unplugging), 24 V off before J1 (the installed review's rules; its noise report says an accidental live
-   J1 does no harm). Then the hood, six lid screws, the plugs, the DB-25's jack screws and the board's screws. My
-   estimate is 30 to 60 minutes for someone who has done it before; nobody has. If "24 V off" is done at the
-   breaker, the valves and both O2 instruments go off with it, so the box has to be purged again in any case.
+1. **The swap is a lockout, and it ends the run (corrected 11:39 UTC from PR 505's lockout draft).** Its row for
+   "the scan controller board: opening its box, the JP1 (SERVICE) and JP2 (longer dwell) jumpers, new firmware,
+   its cables, the P1 BYPASS test plug" asks for the key out, the laser's disconnect locked, the argon bled and
+   the cabinet locked out, with the LSO told before; afterwards the guide-beam field check (task A4) and the
+   chain's proof test (`06f-lockout-tagout.md` section 4). The cabinet takes the Pi, the valves, the heaters and
+   both O2 instruments with it, so the program stops and the box goes back to air. I had written this point from
+   the installed review's connector-by-connector rules (key off before J3, head supply off before J2, 24 V off
+   before J1). Those say what the board survives. The lockout draft says what the person does, and it is the
+   stricter of the two. The two documents should say the same thing: for PR 505 and the installed review's
+   `CABLES.md` section 6. The work itself is the hood, six lid screws, the plugs, the DB-25's jack screws and the
+   board's screws: my estimate is 30 to 60 minutes for someone who has done it before; nobody has.
 2. **On PR 556's supervisor the program cannot carry a build on.** `run()` has a `startup=False` switch, but a new
    program start with it fails at once: `INTERNAL_ERROR: transition IDLE -> PLATE_STEP not allowed`
    (`checks/no_startup_run.py`, simulated). With `startup=True` the run goes to the build's start height, not to
@@ -117,7 +139,11 @@ firmware from the Pi" (its estimate). That is a boxed spare, where only the plug
 for changing the board inside the box. Keeping one spare boxed is the simpler plan, and it is theirs. What its one
 line leaves out is section 5.2 below: the limits block, the status mask, JP2 and the board's measured times stay
 with the board, and "its firmware from the Pi" works without opening the box only for a blank Pico or one that
-still runs the MicroPython bring-up program.
+still runs the MicroPython bring-up program. Under PR 505's lockout row (point 1) the ten minutes sit inside a
+cabinet lockout, a new purge and task A4.
+
+**And the LSO has not allowed it yet (added 11:39 UTC).** PR 505's question LSO-O5 asks whether a build may be held
+after an interlock opens or must always end; PR 510's hold stays off by default until that is answered.
 
 ### 5.2 Between builds: what makes a spare interchangeable
 
@@ -150,6 +176,7 @@ the SERVICE flag set.
 
 ## 6. What I did not check
 
-The box's mechanics and the cable fits (the installed review has them), the assembler's process, and PR 505's
-procedure drafts, which are in no checkout I have. The 30 to 60 minutes is an estimate. The DE-9 case rests on pin
+The box's mechanics and the cable fits (the installed review has them), and the assembler's process. Of PR 505's
+procedure drafts I read, at 11:30 UTC, the passages that name the board, its permits and its jumpers (P-01,
+P-06a to P-06f, the questions and README section 4), not the drafts as a whole. The 30 to 60 minutes is an estimate. The DE-9 case rests on pin
 numbers from data sheets; the laser port's gender and the midpoint's earth are unknown.

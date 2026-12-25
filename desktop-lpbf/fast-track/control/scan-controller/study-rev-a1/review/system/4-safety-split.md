@@ -76,6 +76,14 @@ PR 506 keeps K3 and its cable for the RTC4 fallback. With the scan board in, K3 
    4.3) all take the passive route. Two searches: the fast-track documents for the gate permit, the dwell limit
    and a parked or stationary beam; then `fast-track/day0/`, `fast-track/README.md`, `safety.md`, `pareto/safety/`
    and PR 500's `install/` for "laser gate", "stops in hardware" and "/STOP".
+7. **Added 11:39 UTC, from the procedures thread (PR 505), which I had not read when I wrote point 6.** Its drafts
+   take the same line as this item: the board "isn't part of the interlock chain", and "the chain, not the board,
+   is what the procedures rely on for people" (question LSO-O8); the board's gate dropping on its watchdogs "is
+   control, not isolation" (`06f-lockout-tagout.md` section 1). They also plan one deliberate defeat of a permit:
+   a test plug that makes P1 for closed-box commissioning before the gas system exists, pending the LSO's answer
+   (LSO-L4). P1 guards the part and the powder's atmosphere, not people, so that does not touch the split. It
+   does touch point 1: with the plug in, the supervisor's own O2 reading is the only thing between a leak and
+   marking in air. [Item 6](6-people.md) section 2, point 5 has a program check for a plug left in.
 
 ### S7. The stop times given to the Laser Safety Officer credit the gate and leave out the laser's own 500 ms (must-fix; documents)
 

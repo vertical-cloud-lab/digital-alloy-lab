@@ -84,6 +84,13 @@ checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a 
   293 ms contours (1.10 times at the short corner) and proposes C62 = 3.9 µF, which would give about 369 ms
   there. That finding is theirs. What this one adds is the firmware's side: its 400 ms limit is above the short
   corner with either capacitor, and neither the firmware nor the bring-up list knows whether JP2 is fitted.
+- **What the procedures thread already says (added 11:39 UTC):** PR 505 found the other half of this on Dec 18. The
+  commissioning lists hold the gate far past the limit (PR 508's power ladder for 5 s, its dump circle for about
+  1 s), so its alignment draft cuts every list into gates of 50 ms or less, and its lockout draft fits JP2 only
+  for the T3 bed and logs both jumpers (README section 4 finding 21; `06d-alignment.md` rule 13;
+  `06f-lockout-tagout.md` section 4). PR 556's own rule (`GATE_LONG`, 100 ms on the Ø40 bed) should refuse those
+  lists when they are loaded, before the board's timer is reached; I did not run PR 508's lists through it. The
+  T3 bed's margin with JP2 fitted is what this finding adds.
 - **How sure:** high that the numbers disagree. Whether any board is that short: unknown until step 8 is run.
 - **Smallest fix:** in bring-up step 8, measure each board's dwell time with JP2 fitted as well as open, and write
   both on the board's sheet. Set each bed's `gate_on_max` under the installed board's measured time, not the
@@ -115,8 +122,10 @@ checks that JP2 is fitted (should-fix; firmware limits and the bring-up list; a 
   driver channel but not a broken wire, and it adds parts on the isolated side. I would not add it.
 - **What limits it today:** the list's own length (one layer), the next layer's photograph if someone looks, and
   the fact that it takes a single-pair fault in a shielded, strain-relieved cable.
-- **Cheap help:** in the commissioning and daily checks, run a small square with the guide beam and look at it.
-  A dead axis draws a line.
+- **Cheap help:** run a small square with the guide beam and look at it. A dead axis draws a line. PR 505's
+  alignment draft already does this when the head arrives and "again after work on the board" (task A4, box
+  open). I first wrote "daily" (corrected 11:39 UTC): that needs the lid open before every build, and a guide-beam
+  command that no program has yet.
 
 ## 5. What I did not check
 

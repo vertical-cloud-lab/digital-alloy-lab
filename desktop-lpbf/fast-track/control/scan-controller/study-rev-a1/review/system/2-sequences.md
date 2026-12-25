@@ -45,8 +45,11 @@ between.
 | States where the program has ended and the laser is still enabled | 0 | 0 | 0 |
 
 The order rules it finds are the expected ones (24 V before SAFETY RESET, SAFETY RESET before LASER START, laser
-and host on before the program, head on before arming) plus two that nobody has written down: **the board's RESET
-takes only after the purge has opened the sample valve, and it must come before the first layer**.
+and host on before the program, head on before arming) plus two more: **the board's RESET
+takes only after the purge has opened the sample valve, and it must come before the first layer**. (Corrected
+11:39 UTC: I first wrote that nobody had written these down. PR 505's operating draft has the press after `EMON`,
+which meets both, and says the permit "sets only while every permit holds" (`06a-operating-sop.md` section 4.2
+step 9). What is written nowhere is that the program has to ask for the press and wait for it.)
 
 Electrical notes the model does not carry (my reading of `design/spec.md`, not simulated here):
 
