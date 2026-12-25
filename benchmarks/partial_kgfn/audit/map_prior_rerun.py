@@ -19,15 +19,21 @@ This script reruns item C's q = 1 EIFN arm through the audited code path, unchan
 ``--problem manu_hd8`` reruns instead the first session's q = 1 EIFN MAP arm on the 20-input Manu
 (``orc/step3.py run --nodes map --dummies 8``, seeds 0-23), the "8x" of the same recommendation.
 
+``--family pkgfn`` (20-input Manu only) reruns that session's q = 1 pKGFN MAP arm, the "16x", and
+scores it as published, with ``orc/pkgfn_rec.py`` (the recommendation at cost 2240), one fresh
+process per seed.
+
 Run from the repo root:
     python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 47 --out /tmp/audit/map_rerun
     python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --out /tmp/audit/map_rerun_hd8
+    python -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --family pkgfn --out /tmp/audit/map_rerun_hd8
 """
 
 from __future__ import annotations
 
 import argparse
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -73,7 +79,17 @@ def main() -> None:
     p.add_argument("last", type=int)
     p.add_argument("--out", default="/tmp/audit/map_rerun")
     p.add_argument("--problem", choices=["lpbf", "manu_hd8"], default="lpbf")
+    p.add_argument("--family", choices=["eifn", "pkgfn"], default="eifn")
+    p.add_argument("--single", action="store_true", help="internal: one pKGFN seed in this process")
     a = p.parse_args()
+    if a.family == "pkgfn" and a.problem != "manu_hd8":
+        raise SystemExit("--family pkgfn is for --problem manu_hd8")
+    if a.family == "pkgfn" and not a.single:  # step3 and pkgfn_rec patch mcmc_batch module-wide
+        for seed in range(a.first, a.last + 1):
+            subprocess.run([sys.executable, "-W", "ignore", "-m", "benchmarks.partial_kgfn.audit.map_prior_rerun",
+                            a.kind, str(seed), str(seed), "--out", a.out, "--problem", a.problem,
+                            "--family", "pkgfn", "--single"], check=False)
+        return
     out = Path(a.out)
     src_out = C_OUT if a.problem == "lpbf" else HD8_OUT
     extra = ["--problem", "lpbf", "--n-init", "16", "--no-wilson"] if a.problem == "lpbf" else ["--dummies", "8"]
@@ -88,6 +104,16 @@ def main() -> None:
 
     if a.kind == "dimscaled":
         step3.fit_map_node = fit_map_node_dimscaled  # install_node_variant looks the name up at call time
+    if a.single:
+        seed = a.first
+        sys.argv = ["step3", "run", "--out", str(out), "--family", "pkgfn", "--method", "pending", "--q", "1",
+                    "--seed", str(seed), "--nodes", "map", *extra, "--tag", f"_{a.kind}"]
+        step3.main()
+        from benchmarks.partial_kgfn.orc import pkgfn_rec
+
+        print(pkgfn_rec.evaluate_run((out / "pkgfn" / "q1" / f"pending_map_{a.kind}_seed{seed}.json").resolve(),
+                                     out.resolve()), flush=True)
+        return
     for seed in range(a.first, a.last + 1):
         sys.argv = ["step3", "run", "--out", str(out), "--family", "eifn", "--method", "pending", "--q", "1",
                     "--seed", str(seed), "--nodes", "map", *extra, "--tag", f"_{a.kind}"]
