@@ -40,7 +40,8 @@ and item E's bold q = 2 result (decided by the 1e-6 floor). **Open, and able to 
 headline of issue 464 either way:** the EIFN baseline re-atomizes a powder at every evaluation
 that this problem does not need (a counterfactual from the committed runs puts the lead at 1.4
 times instead of 1.7), its acquisition search often stops short of the maximum, both arms
-recommend on the wrong side of the keyholing limit (PENDING_VERDICT_REC). On the repo's other
+recommend on the wrong side of the keyholing limit (a rule that takes the window in expectation
+lowers the regret of both by about 1.4 times and leaves pKGFN's lead where it was). On the repo's other
 problem, Manu, the text never compares the two: pKGFN is 8 to 37 times ahead for the first half
 of the budget and 12 times behind at its end, where its recommendation stays 0.045 short in one
 input (finding 8).
@@ -226,7 +227,30 @@ replaces: `MCMC_DIMENSION.md:120-126`, `orc/RESULTS.md:1057-1061` and `:1077-108
    (`pkgfn_lpbf.py:396-417`), chosen after the plug-in version gave negative knowledge gradients
    on seed 0 (`orc/RESULTS.md:879-884`). The recommendation kept the plug-in rule.
 
-PENDING_REC_RULE
+4. *A rule that takes the window in expectation removes most of the violations in both arms and
+   leaves the lead where it was* ([`audit/rec_rule_check.py`](audit/rec_rule_check.py),
+   [`audit/rec_rule_check_output.md`](audit/rec_rule_check_output.md); seeds 0 to 36 of both
+   arms, the 37 that fit on the runner). A run's final models are not stored, so its ten node
+   GPs are refit on its final data with the runs' NUTS settings, a replicate of the run's last
+   fit (its plug-in recommendation scores 3.07e-3 against the recorded 3.38e-3 for pKGFN and
+   5.02e-3 against 4.94e-3 for EIFN, geometric means). On those models the same search is run
+   twice: on the plug-in objective, as published, and on the objective in expectation over the
+   width and depth posterior, the value pKGFN's knowledge gradient already uses
+   (`pkgfn_lpbf.expected_objective`).
+
+   | arm | rule | geometric-mean regret (x 1e-3) | mean regret = violation + yield shortfall (x 1e-3) | recommendations outside the true window |
+   |---|---|---|---|---|
+   | pKGFN (a) | plug-in, refined (as published) | 3.07 | 4.56 = 2.69 + 1.87 | 21 of 37 |
+   | pKGFN (a) | expected objective, refined | 2.14 | 2.94 = 0.34 + 2.60 | 7 of 37 |
+   | EIFN, `sample_around_best` | plug-in, refined (as published) | 5.02 | 7.46 = 5.84 + 1.62 | 22 of 37 |
+   | EIFN, `sample_around_best` | expected objective, refined | 3.78 | 4.34 = 0.85 + 3.49 | 7 of 37 |
+
+   Expected objective minus plug-in, on the same models: -0.16 [-0.31, -0.02] for pKGFN
+   (p = 0.037, 1.44x), -0.12 [-0.26, +0.01] for EIFN (p = 0.08, 1.33x), and -0.14 [-0.23, -0.05]
+   with the two arms averaged per seed (p = 0.003, 1.38x, lower on 27 of 37 seeds). Nearly all of
+   the violation goes, and about a third of it comes back as yield given up by standing off the
+   limit. pKGFN minus EIFN is -0.21 [-0.40, -0.03] under the plug-in rule and
+   -0.25 [-0.39, -0.11] under the expected one (p = 0.001); by C's rule, -0.18 and -0.23.
 
 **Tried to disprove it.** If the violation were an artifact of the refinement, C's rule (no
 refinement) would show a different lead at 16 and 24; it shows the same. The polished plug-in
@@ -264,7 +288,10 @@ as a law within pKGFN and a coincidence of the full budget between arms.
 tracks and pads on the design powders" (recommendation 9) stands and can be said more simply: it
 is the gain from measuring the melt pool 4.3 times as often. Nothing in it needs staged
 decisions, lineages beyond "reuse a powder", or the composition side of the network.
-PENDING_REC_RULE_CLAIMS
+The recommendation rule is a second thing: both arms lose regret to it, about 1.4 times, which
+is as much as the difference between the two methods at 24 (1.3 to 1.5 times, finding 6), and
+the lead does not depend on it. The first comment's interim figures for this (1.5 and 1.7 times,
+on 22 and 17 runs) were larger than the final ones.
 
 **Smallest fix or check.** Recommend by the expected objective (or any rule with a margin on the
 window) in both arms and rescore the stored runs; say in the text that the lead is measurement

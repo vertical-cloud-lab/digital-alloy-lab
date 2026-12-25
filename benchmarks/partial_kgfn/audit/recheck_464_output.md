@@ -64,3 +64,20 @@ pKGFN's mean is lower at 24 of 24 budgets on the refined score, at 18 of 24 by C
 The best completed point of each pKGFN run equals the run's own `regret_best_completed` at every budget
 and seed (asserted). Regrets under 1e-6 are set to 1e-6 before the log, as in the published tables.
 
+## 4. The two EIFN arms against each other
+
+The `sample_around_best` arm and C's runs are the same method, seeds, design and initial fits and differ only in
+the raw samples of the acquisition search (AUDIT.md, finding 9: with the default raw samples the search often
+stops short of the acquisition's maximum; with `sample_around_best` it is steadier). d = log10 regret
+(`sample_around_best`) - log10 regret (C's runs); negative would mean the steadier search ends lower.
+
+| evaluations | C's rule (the model's recommendation) | best evaluated point, noiseless |
+|---|---|---|
+| 4 | +0.09 [-0.08, +0.27], p = 0.305, 22 of 48 lower, 1.24x | +0.05 [-0.06, +0.16], p = 0.433, 24 of 48 lower, 1.11x |
+| 8 | +0.17 [+0.03, +0.31], p = 0.027, 19 of 48 lower, 1.47x | +0.13 [+0.01, +0.24], p = 0.040, 18 of 48 lower, 1.33x |
+| 12 | +0.16 [+0.02, +0.31], p = 0.038, 20 of 48 lower, 1.46x | +0.09 [-0.02, +0.21], p = 0.130, 20 of 48 lower, 1.24x |
+| 16 | +0.09 [-0.10, +0.26], p = 0.355, 18 of 48 lower, 1.22x | +0.04 [-0.11, +0.17], p = 0.626, 23 of 48 lower, 1.09x |
+| 20 | -0.10 [-0.29, +0.11], p = 0.353, 26 of 48 lower, 1.25x | +0.01 [-0.16, +0.18], p = 0.897, 20 of 48 lower, 1.03x |
+| 24 | +0.07 [-0.12, +0.27], p = 0.477, 23 of 48 lower, 1.18x | +0.06 [-0.12, +0.23], p = 0.532, 19 of 48 lower, 1.14x |
+| each seed's mean over 13 to 24 | +0.04 [-0.11, +0.18], p = 0.628, 25 of 48 lower, 1.09x | +0.05 [-0.10, +0.18], p = 0.544, 20 of 48 lower, 1.11x |
+

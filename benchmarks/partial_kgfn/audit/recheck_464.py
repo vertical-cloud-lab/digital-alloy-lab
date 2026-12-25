@@ -103,6 +103,19 @@ def main() -> None:
                  f"{10 ** c.lg(fl(eo)).mean() * 1e3:.2f} | {c.fmt(c.paired(c.lg(fl(po)) - c.lg(fl(eo))), True)} | {np.median(nc):.0f} |")
     L += ["", "The best completed point of each pKGFN run equals the run's own `regret_best_completed` at every budget",
           "and seed (asserted). Regrets under 1e-6 are set to 1e-6 before the log, as in the published tables.", ""]
+    L += ["## 4. The two EIFN arms against each other", "",
+          "The `sample_around_best` arm and C's runs are the same method, seeds, design and initial fits and differ only in",
+          "the raw samples of the acquisition search (AUDIT.md, finding 9: with the default raw samples the search often",
+          "stops short of the acquisition's maximum; with `sample_around_best` it is steadier). d = log10 regret",
+          "(`sample_around_best`) - log10 regret (C's runs); negative would mean the steadier search ends lower.", "",
+          "| evaluations | C's rule (the model's recommendation) | best evaluated point, noiseless |", "|---|---|---|"]
+    for b in (4, 8, 12, 16, 20, 24):
+        L.append(f"| {b} | " + " | ".join(c.fmt(c.paired(c.lg(at(sab, b, k)) - c.lg(at(cr, b, k))), True)
+                                        for k in ("regret_recommended", "regret_best_observed")) + " |")
+    half = {k: np.mean([c.lg(at(sab, b, k)) - c.lg(at(cr, b, k)) for b in range(13, 25)], axis=0)
+            for k in ("regret_recommended", "regret_best_observed")}
+    L += [f"| each seed's mean over 13 to 24 | {c.fmt(c.paired(half['regret_recommended']), True)} | "
+          f"{c.fmt(c.paired(half['regret_best_observed']), True)} |", ""]
     out = "\n".join(L) + "\n"
     (c.HERE / "recheck_464_output.md").write_text(out)
     print(out)
