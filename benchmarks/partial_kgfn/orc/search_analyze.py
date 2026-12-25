@@ -304,7 +304,9 @@ def run_tables(A_: dict, summary: dict) -> list[str]:
                  f"{'/'.join(str(n) for n in n_st)} | {diff} of {len(h) - 1} | {t_full:.0f} s ({t_full / t16:.0f}×) |")
         regs = {}
         for key, _ in KEYS:
-            for n in [b for b in PA.BUDGETS if b <= x_end + 1e-9]:
+            # the runs stopped before 2 full evaluations, so fractions of one too
+            for n in sorted({b for b in PA.BUDGETS if b <= x_end + 1e-9}
+                            | {b for b in (0.25, 0.5, 0.75, 1.0, 1.25, 1.5) if b <= x_end + 1e-9}):
                 regs.setdefault(key, {})[n] = [PA.value_at(r, n, key), PA.value_at(st, n, key) if st else None]
         out[s] = {"compositions": comp, "step1_s16_vs_stored": first, "gain_over_16": gain,
                   "steps": len(h) - 1, "x_end": x_end, "n_eval": r["n_eval"], "stored_n_eval_same_budget": n_st,
