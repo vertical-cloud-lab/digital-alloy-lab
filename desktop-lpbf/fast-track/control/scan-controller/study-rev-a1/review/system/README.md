@@ -99,11 +99,13 @@ says which part was whose.
 
 The scripts in `checks/`. All are simulations or arithmetic; nothing was built or measured. `checks/*.json` holds
 the results on PR 556 at `efac29e0`, as the review found it; `checks/after-58ea02d1/`,
-`checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/` and `checks/after-578a8650/` hold
+`checks/after-2fd579e2/`, `checks/after-9ebcd61a/`, `checks/after-213aabbe/`, `checks/after-578a8650/` and
+`checks/after-7ab2b11d/` hold
 the same scripts' results after PR 556's fixes. `checks/drop_in_board_files.json` does not depend on PR 556: it
 reads this branch's three board files (the ordered board's at `b14bc1a3`, round 2's at `78173e59`, round 4's at
 `86b8ba46`) and PR 506's core map at `2837a3a2`. `checks/pins_from_the_board_files.json` reads the same three
-files, PR 556's firmware at `578a8650` and PR 649's bring-up program at `24ce2057`.
+files, PR 556's firmware at `578a8650` and PR 649's bring-up program at `24ce2057` (`7ab2b11d` did not change
+the firmware).
 
 | Script | What it checks | Finding |
 |---|---|---|
@@ -166,7 +168,7 @@ ran my scripts again, unchanged, on its head at 12:09 (`58ea02d1`), at 12:41 (`2
 (`9ebcd61a`), and wrote four more for what the fixes add (`reset_prompt.py`, `bench_head_test.py`,
 `host_beat_chain.py`, `pr556_joined_run.py`). The first results stay in `checks/*.json` (PR 556 at `efac29e0`);
 the later ones are in `checks/after-58ea02d1/`, `checks/after-2fd579e2/`, `checks/after-9ebcd61a/`,
-`checks/after-213aabbe/` and `checks/after-578a8650/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
+`checks/after-213aabbe/`, `checks/after-578a8650/` and `checks/after-7ab2b11d/`. Simulated, as before: no hardware. At 13:25 the same run took up five of the notes
 below (`6a848ab6`) and wrote into its own README what the other documents need (`213aabbe`); note 11 has my
 re-run of those.
 
@@ -363,6 +365,25 @@ which of the first nine PR 556 has since taken up: notes 2 and 6, and three part
       filter in the firmware and one wrong frame in hand at one of the supervisor's reads, the controller
       raises no fault, and the supervisor ends the build itself with `SCANNER_FAULT`. So the filter has two
       places to go: the firmware's poll and `scanctl.require_head`.
+    - **That run's own fresh review of its fixes, supervisor side, followed at 14:28 UTC (`7ab2b11d`; added
+      14:39 UTC).** Its helpers reviewed the fixes, and it fixed what they found. A fault raised while the
+      operator is asked for RESET keeps its own code and actions. A list loaded after one that was cut short
+      always starts with a jump, gate off, to its first vector. A layer of more than 16,384 records is refused
+      before the purge. A pulled USB cable is reported as the scan card's fault. The safe stop disarms the
+      controller last. The report of a list that a fault cut goes in the layer's row. Those findings are that
+      run's, not mine, and I only read them. All 21 scripts ran again on that head (`checks/after-7ab2b11d/`):
+      - 18 give the same results as at `578a8650`, value for value. `reset_prompt.py` is one of them, so F24 is
+        as it was: a latch that sets itself in the pause still gets no prompt.
+      - `pr556_joined_run.py` differs in 16 values of 1,345, all of them the new report of a cut layer. In the
+        two take-up cases where the lid cuts a layer, on both engines, that layer now has a report (FAULT at
+        29,961 of 108,749 frames on the C core) and its row says it did not end, where both were missing. The
+        summary is the same: 11 cases on
+        each engine, all ending complete and clean, and the same three files in conflict with PR 510.
+      - `hold_resume.py` differs in one value of 1,210: the list after a cut one is 7 frames shorter, the first
+        jump now being planned from where the mirrors stopped.
+      - `layer_upload_size.py` differs in three timings of the host's own code, by a millisecond.
+
+      No earlier fix's result changed.
     - **One line for PR 506.** PR 556's README now lists what the wiring plan, the purchase list, the bring-up
       list and the procedures need, and it agrees with [item 7](7-changes.md) except in one place: it has the
       station's button "wired to the board's J9". J9 is a bare logic node on the latch's clock. It should not
