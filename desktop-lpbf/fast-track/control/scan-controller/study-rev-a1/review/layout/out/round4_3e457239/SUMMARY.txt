@@ -56,4 +56,16 @@ round 4's own export and order gate, dry run in a fresh scratch copy at 12:05 UT
     190 bodies checked, no collision; silk_on_pads 39 (129 before the silkscreen work); the BOM and the placement
     file byte for byte as on the earlier board (85 BOM rows; 5 changed and 1 added against the released BOM; 6
     placement rows differ: C4, C5, C10, D3, Q2, U50)
-not run on it: the thermal model, JLCDFM.
+the repo's thermal model (sim/thermal/), run on this board at 12:08 UTC and again at 12:16 UTC the way
+    scripts/thermal_compare.py describes, with a rerun of rev A made beside it as the reference (thermal_compare.json):
+    30 cases; this board is 0.03 to 0.18 C warmer than rev A in every one (round 2: up to 0.06 C); hottest 90.1 C
+    against 89.9 C, in the same case (die-cast box on a shelf, full load, 44 C air); smallest part margin PS2 -5.1 K
+    against -4.9 K, in that case; typical load in that box 56.8 C in 25 C air and 75.0 C in 44 C air (rev A 56.7, 74.9)
+    the rev A rerun equals this review's earlier one (out/thermal_rerun.json) in all 30 cases, and is up to 0.564 C from
+    the committed result for the reason REPORT.md section 3 gives (which of two position files the model reads)
+    the model takes part positions from design/board_spec.json, which is rev A's; a second run with C4, C5, C10 and D3
+    at this board's positions (only D3 carries power in the model, 20 mW) differs by less than 0.001 C
+    copper share per layer, from the model's own raster: F.Cu 0.830, In1 0.898, In2 0.813, B.Cu 0.859
+    (rev A 0.839, 0.899, 0.820, 0.869)
+    the loads are rev A's: the power model was run with kicad/design.py, so R8 and R9 at 4.7 k are not in it
+not run on it: JLCDFM.

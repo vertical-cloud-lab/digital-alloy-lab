@@ -398,7 +398,8 @@ clearances as well. What this review can say about these, all verified as stated
   | Mounting pads (finding 11) | **Fixed.** 1.0 mm to the pour on the outer layers and 0.5 mm on the inner ones at all four holes (0.30 mm before). Nothing of another net lies under a 7 mm washer at any hole; XY_SYNC did at MH4 |
   | Differences from the candidate | C79 added (not fitted) with four GATE_OUT track pieces, one GND_L piece and one GND_L via; XY_SYNC rerouted at MH4 (69 mm taken out and put back); the pours re-cut around the mounting pads; the values of Q2, R8, R9, U20 and U21; a part number field on 123 footprints. No pad moved |
 
-  Not run on it: the thermal model, JLCDFM. Still in it from this review's list: findings 5, 6, 12 and 13.
+  Not run on it: JLCDFM (the thermal model was run on the next commit, below). Still in it from this review's
+  list: findings 5, 6, 12 and 13.
 
   **The silkscreen followed at 12:03 UTC (commit `3e457239`), and the chain was run again at 12:04 UTC**
   ([`out/round4_3e457239/SUMMARY.txt`](out/round4_3e457239/SUMMARY.txt)). Every row of the table above comes out
@@ -419,6 +420,19 @@ clearances as well. What this review can say about these, all verified as stated
   Close-ups: [the gate's test points](out/round4_3e457239/silk_gate_test_points.png) and
   [J3](out/round4_3e457239/silk_j3.png). Each test point there has its name beside its number. So finding 7 is
   answered in round 4, with the 29 small texts as the remainder.
+
+  **The repo's thermal model on this board** (12:08 to 12:20 UTC, run the way section 3's temperature row
+  describes, with a rerun of rev A beside it as the reference;
+  [`out/round4_3e457239/thermal_compare.json`](out/round4_3e457239/thermal_compare.json)): round 4 is 0.03 to
+  0.18 °C warmer than rev A in the 30 cases, where round 2 was within 0.06 °C. The hottest point is 90.1 °C against
+  89.9 °C, in the same worst case (the die-cast box on a shelf, full load, 44 °C air), and PS2's margin there is
+  -5.1 K against -4.9 K. That shortfall is the bounding case's own and is in `sim/thermal/README.md` (-4.4 K
+  there, from the committed run); it is not a layout matter. At typical load
+  in that box it is 56.8 °C in 25 °C air and 75.0 °C in 44 °C air. The likely cause, which I did not test on its
+  own, is a little less pour copper: 83.0 % of the top layer against 83.9 %, and 85.9 % of the bottom against
+  86.9 %, by the model's own raster. Nothing to act on. The model reads part positions from rev A's
+  `design/board_spec.json`; a second run with the four moved parts at round 4's positions differs by less than
+  0.001 °C (only D3 carries power, 20 mW). The loads are rev A's, so R8 and R9 at 4.7 kΩ are not in it.
 - **Round 4's order files: a dry run of its own export, 11:59 UTC, and again on the board with the silkscreen at
   12:05 UTC (the same result, the same BOM and placement file)**
   ([`out/round4_805271fa/order_dry_run/`](out/round4_805271fa/order_dry_run/README.md); a scratch copy, nothing in
