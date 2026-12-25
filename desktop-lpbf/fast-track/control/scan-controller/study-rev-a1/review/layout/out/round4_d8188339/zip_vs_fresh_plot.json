@@ -1,4 +1,5 @@
 {
+ "note": "differing_lines_total counts 1 for each file the fresh plot does not make: the two drill maps. The 14 files compared differ in 0 lines.",
  "board_sha256": "97bbe819e92fbbe0c77d2a17698658280d0d5327090fc52175a991d133558e17",
  "zip_sha256": "d4cb57a277ad3067b0dcba52fa99e1805c66c84a79d2dde557851534be8fd27b",
  "files_in_zip": 16,
