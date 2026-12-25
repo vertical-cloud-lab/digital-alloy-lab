@@ -46,6 +46,19 @@ level "info" is measured and listed but never fails.
     path      "from", "to": pads on one net. Limits: "max_length_mm", "max_r_mohm", "max_l_nh", "min_width_mm",
               "max_vias".
     vias      "pad": a pad; "min": the least number of vias of its net inside it (thermal pads).
+    vias_near "pad": a pad; "min": the least number of vias of its net inside it or within "within_mm" (default 1)
+              of its edge. For "two vias at each end of a bypass capacitor" and "a via right at the TVS ground pin".
+    clear_under "part": a part with two pad rows (an isolator, an optocoupler), or "between": two of its pads.
+              Measures the widest band between the rows that is free of copper (tracks, vias, pours, foreign
+              pads) on every layer, or on "layers", along the whole length of the part: "min_band_mm". Also lists
+              what lies under the package; "max" limits how many such pieces are allowed. "margin_mm" (default 0.2)
+              keeps the pads' own escape copper out of it.
+    apart     "a", "b": a net or a list of nets each. Measures how long a's tracks run within "gap_mm" (default
+              0.6) of b's, on the same layer or on layers with no plane between them, and the closest approach on
+              one layer. Limits: "max_parallel_mm", "min_gap_mm". For "keep the feedback trace away from the switch
+              node" and "keep the output away from the inputs".
+    pair      "p", "n": each a [from, to] pair of pads. Limits: "max_mismatch_mm", "max_vias", "max_length_mm".
+near also takes "max_vias": the most layer changes allowed along the copper between the two pads.
 
 GENERIC (each is off unless present; an empty object {} takes the defaults shown)
 
@@ -85,7 +98,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kicad_board import Board, Stackup, poly_gap  # noqa: E402
+from kicad_board import Board, Stackup, poly_gap, pt_in_poly, pt_poly_gap, pt_seg  # noqa: E402
 
 LEVELS = ("must", "should", "later", "info")
 GROUND_RE = re.compile(r"^/?(.*/)?([A-Z]{0,3}GND[A-Z0-9_\-.]*|VSS\w*|0V([_\-.]\w*)?|EARTH\w*|CHASSIS\w*|SHIELD\w*|PE)$", re.I)
@@ -273,6 +286,9 @@ class Checker:
             p = self.path(a, b)
             meas.append(("copper mm", p["length_mm"] if p else None, r.get("max_path_mm"), "max"))
             text += f", {p['length_mm']:.1f} mm of copper" if p else ", no copper path on one net"
+            if p and "max_vias" in r and not self.unrouted:
+                meas.append(("layer changes", float(p["vias"]), r["max_vias"], "max"))
+                text += f", {p['vias']} layer changes"
         ok, m = self.judge(meas)
         return ("PASS" if ok else "FAIL"), m, text
 
@@ -373,6 +389,179 @@ class Checker:
                     n += 1
         ok, m = self.judge([("vias", float(n), r.get("min"), "min")])
         return ("PASS" if ok else "FAIL"), m, f"{r['pad']}: {n} vias in the pad"
+
+    def rule_vias_near(self, r):
+        pp, pad = self.pads(r["pad"])
+        skip = self._dnp(pp)
+        if skip:
+            return skip
+        if self.unrouted:
+            return "SKIP", [], "needs routed copper"
+        within = r.get("within_mm", 1.0)
+        n = 0
+        for q in pad:
+            for v in self.b.vias:
+                if v["net"] == q.net and abs(v["x"] - q.x) < 10 and abs(v["y"] - q.y) < 10 \
+                        and pt_poly_gap((v["x"], v["y"]), q.poly) - v["dia"] / 2 <= within:
+                    n += 1
+        ok, m = self.judge([("vias", float(n), r.get("min"), "min")])
+        return ("PASS" if ok else "FAIL"), m, f"{r['pad']}: {n} vias of {pad[0].net} within {within:g} mm of the pad"
+
+    def _gap_region(self, r):
+        """The strip between a part's two pad rows (or between two named pads), as a rectangle."""
+        part = self._part(r["part"])
+        m = r.get("margin_mm", 0.2)
+        if r.get("between"):
+            a, b = self.pads(r["between"][0])[1][0], self.pads(r["between"][1])[1][0]
+            cb = part.bbox
+            if abs(a.x - b.x) >= abs(a.y - b.y):
+                lo, hi = (a, b) if a.x < b.x else (b, a)
+                return (lo.bbox[2] + m, cb[1], hi.bbox[0] - m, cb[3])
+            lo, hi = (a, b) if a.y < b.y else (b, a)
+            return (cb[0], lo.bbox[3] + m, cb[2], hi.bbox[1] - m)
+        pads = [q for q in part.pads if q.num]
+        xs = sorted({round(q.x, 1) for q in pads})
+        ys = sorted({round(q.y, 1) for q in pads})
+        x0, y0 = min(q.bbox[0] for q in pads), min(q.bbox[1] for q in pads)
+        x1, y1 = max(q.bbox[2] for q in pads), max(q.bbox[3] for q in pads)
+        if len(xs) == 2:
+            left = max(q.bbox[2] for q in pads if round(q.x, 1) == xs[0])
+            right = min(q.bbox[0] for q in pads if round(q.x, 1) == xs[1])
+            return (left + m, y0, right - m, y1)
+        if len(ys) == 2:
+            top = max(q.bbox[3] for q in pads if round(q.y, 1) == ys[0])
+            bot = min(q.bbox[1] for q in pads if round(q.y, 1) == ys[1])
+            return (x0, top + m, x1, bot - m)
+        raise RuleError(f"{part.ref}: pads are not in two rows; name two pads with \"between\"")
+
+    def rule_clear_under(self, r):
+        part = self._part(r["part"])
+        x0, y0, x1, y1 = self._gap_region(r)
+        if x1 <= x0 or y1 <= y0:
+            raise RuleError(f"{part.ref}: no gap between its pad rows")
+        rect = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        layers = r.get("layers") or self.b.layers
+        hits = {}
+        tr = [t for t in self.b.tracks if t["layer"] in layers and poly_gap(rect, [t["a"], t["b"]]) <= t["w"] / 2]
+        for t in tr:
+            hits.setdefault((t["net"], t["layer"], "track"), 0)
+        vs = [v for v in self.b.vias if x0 - v["dia"] / 2 <= v["x"] <= x1 + v["dia"] / 2 and y0 - v["dia"] / 2 <= v["y"] <= y1 + v["dia"] / 2]
+        for v in vs:
+            hits.setdefault((v["net"], "all", "via"), 0)
+        zs = [z for z in self.b.zones if z["layer"] in layers and not (z["bbox"][0] > x1 or z["bbox"][2] < x0 or z["bbox"][1] > y1 or z["bbox"][3] < y0)]
+        ps = [q for o in self.b.parts.values() if o.ref != part.ref for q in o.pads
+              if q.bbox[0] < x1 and q.bbox[2] > x0 and q.bbox[1] < y1 and q.bbox[3] > y0 and poly_gap(rect, q.poly) == 0.0]
+        for q in ps:
+            hits.setdefault((q.net or q.name, "pad", q.ref), 0)
+
+        def copper(pt):
+            for z in zs:
+                if pt_in_poly(pt, z["outer"]) and not any(pt_in_poly(pt, h) for h in z["holes"]):
+                    hits.setdefault((z["net"], z["layer"], "pour"), 0)
+                    return True
+            return any(pt_seg(pt, t["a"], t["b"]) <= t["w"] / 2 for t in tr) or \
+                any(math.hypot(pt[0] - v["x"], pt[1] - v["y"]) <= v["dia"] / 2 for v in vs) or \
+                any(pt_in_poly(pt, q.poly) for q in ps)
+        # the widest band, across the gap, that is free of copper along the whole length of the part
+        across_x = (x1 - x0) < (y1 - y0) if r.get("between") is None else None
+        pads = [q for q in part.pads if q.num]
+        if r.get("between"):
+            qa, qb = self.pads(r["between"][0])[1][0], self.pads(r["between"][1])[1][0]
+            across_x = abs(qa.x - qb.x) >= abs(qa.y - qb.y)
+        else:
+            across_x = len({round(q.x, 1) for q in pads}) == 2
+        ds, dl = 0.1, 0.25
+        n_across = max(1, int(((x1 - x0) if across_x else (y1 - y0)) / ds))
+        n_along = max(2, int(((y1 - y0) if across_x else (x1 - x0)) / dl) + 1)
+        best = run = 0
+        for i in range(n_across + 1):
+            c = (x0 if across_x else y0) + i * ds
+            free = True
+            for j in range(n_along):
+                a_ = (y0 if across_x else x0) + ((y1 - y0) if across_x else (x1 - x0)) * j / (n_along - 1)
+                if copper((c, a_) if across_x else (a_, c)):
+                    free = False
+                    break
+            run = run + 1 if free else 0
+            best = max(best, run)
+        band = max(0.0, (best - 1) * ds) if best else 0.0
+        meas = [("clear band mm", band, r.get("min_band_mm"), "min")]
+        if "max" in r:
+            meas.append(("copper items", float(len(hits)), r["max"], "max"))
+        ok, m = self.judge(meas)
+        what = "; ".join(f"{k[2]} of {k[0] or 'no net'} on {k[1]}" for k in sorted(hits) if k[2] != "pour")
+        pours = sorted({f"{k[0]} on {k[1]}" for k in hits if k[2] == "pour"})
+        text = (f"{part.ref}: between its pad rows ({(x1 - x0) if across_x else (y1 - y0):.1f} mm) the copper-free band is {band:.1f} mm wide"
+                + (f"; under the package: {what}" if what else "") + (f"; pours: {', '.join(pours)}" if pours else ""))
+        return ("PASS" if ok else "FAIL"), m, text
+
+    def rule_apart(self, r):
+        if self.unrouted:
+            return "SKIP", [], "needs routed copper"
+        A = [r["a"]] if isinstance(r["a"], str) else r["a"]
+        B = [r["b"]] if isinstance(r["b"], str) else r["b"]
+        reach = r.get("gap_mm", 0.6)
+        planes = set(self.b.stackup.planes)
+        order = self.b.layers
+
+        def coupled(la, lb):
+            if la == lb:
+                return True
+            if not r.get("through_layers", True):
+                return False
+            i, j = sorted((order.index(la), order.index(lb)))
+            return not any(order[k] in planes for k in range(i, j + 1) if order[k] not in (la, lb)) and \
+                la not in planes and lb not in planes
+        ta = [t for t in self.b.tracks if t["net"] in A]
+        tb = [t for t in self.b.tracks if t["net"] in B]
+        if not ta or not tb:
+            return "PASS", [], f"{'/'.join(A)} or {'/'.join(B)} has no track"
+        step, par, same_min, where = 0.2, 0.0, float("inf"), None
+        for t in ta:
+            n = max(1, int(t["len"] / step))
+            for k in range(n + 1):
+                f = k / n
+                pt = (t["a"][0] + f * (t["b"][0] - t["a"][0]), t["a"][1] + f * (t["b"][1] - t["a"][1]))
+                best = float("inf")
+                for u in tb:
+                    if not coupled(t["layer"], u["layer"]):
+                        continue
+                    d = pt_seg(pt, u["a"], u["b"])
+                    d = max(0.0, d - (t["w"] + u["w"]) / 2) if u["layer"] == t["layer"] else d
+                    if u["layer"] == t["layer"] and d < same_min:
+                        same_min, where = d, (round(pt[0], 1), round(pt[1], 1), t["layer"])
+                    best = min(best, d)
+                if best <= reach:
+                    par += t["len"] / (n + 1)
+        meas = [("side by side mm", par, r.get("max_parallel_mm"), "max")]
+        if same_min != float("inf"):
+            meas.append(("gap mm", same_min, r.get("min_gap_mm"), "min"))
+        ok, m = self.judge(meas)
+        text = (f"{'/'.join(A)} runs {par:.1f} mm within {reach:g} mm of {'/'.join(B)}"
+                + (f"; closest on one layer {same_min:.2f} mm at {where}" if where else "; never on the same layer"))
+        return ("PASS" if ok else "FAIL"), m, text
+
+    def rule_pair(self, r):
+        if self.unrouted:
+            return "SKIP", [], "needs routed copper"
+        out = []
+        for key in ("p", "n"):
+            pa, a = self.pads(r[key][0])
+            pb, b = self.pads(r[key][1])
+            skip = self._dnp(pa, pb)
+            if skip:
+                return skip
+            pth = self.path(a, b)
+            if not pth:
+                return "FAIL", [("copper mm", None, r.get("max_length_mm", 1.0))], f"no copper path from {r[key][0]} to {r[key][1]}"
+            out.append(pth)
+        lp, ln = out[0]["length_mm"], out[1]["length_mm"]
+        meas = [("mismatch mm", abs(lp - ln), r.get("max_mismatch_mm"), "max"),
+                ("layer changes", float(max(out[0]["vias"], out[1]["vias"])), r.get("max_vias"), "max"),
+                ("copper mm", max(lp, ln), r.get("max_length_mm"), "max")]
+        ok, m = self.judge(meas)
+        return ("PASS" if ok else "FAIL"), m, (f"{r['p'][0]} to {r['p'][1]}: {lp:.1f} mm, {out[0]['vias']} layer changes; "
+                                              f"{r['n'][0]} to {r['n'][1]}: {ln:.1f} mm, {out[1]['vias']} layer changes")
 
     # ------------------------------------------------------------------ generic rules
     def users_of(self, net, exclude=()):
