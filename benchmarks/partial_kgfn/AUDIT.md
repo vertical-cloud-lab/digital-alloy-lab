@@ -135,9 +135,10 @@ two methods locate one noisy boundary, and of where they choose to stand next to
 ## Findings
 
 The numbers are the first draft's and are kept because the tests and outputs cite them. In order
-of how much each could change a conclusion, after the second session's checks: 1, 7, 2, 4, 3, 5,
-6, 8, 10, 11, 9, 12, 13. Finding 7 moved up (its untested assumption now has a direct test) and
-finding 9 moved down (it does not reach the arm pKGFN is compared with).
+of how much each could change a conclusion, after the second session's checks: 1, 7, 2, 4, 9, 3,
+5, 6, 8, 10, 11, 12, 13. Finding 7 moved up (its untested assumption now has a direct test), and
+finding 9 sits next to finding 4 because whole-run reruns showed that the search settings move
+the same published factors as the prior does.
 
 ### 1. The LPBF problem cannot test staged screening: composition and powder are worth almost nothing on it (confirmed)
 
@@ -890,20 +891,26 @@ raw samples. A search that finds the maximum reaches the same value whatever tha
    | seed 4, before step 6 | -7e-16 | -5.49 | -5.49, -5.49, -5.49 | -5.49 | -5.52, -5.49, -5.49, -5.51 | -5.49 |
    | seed 5, before step 24 | -2e-15 | -7.97 | -7.97, -7.97, -7.98 | -8.00 | -7.21, -7.25, -7.21, -7.19 | -7.97 |
    | seed 6, before step 10 | -3e-16 | -6.72 | not run | not run | -6.75, -6.82, -7.04, -6.87 | not run |
+   | seed 7, before step 14 | -4e-16 | -7.09 | not run | not run | -7.10, -7.23, -7.16, -8.10 | not run |
+   | seed 8, before step 18 | +5e-05 | -6.84 | not run | not run | -8.95, -7.03, -7.05, -11.13 | not run |
+   | seed 9, before step 22 | -3e-05 | -6.83 | not run | not run | -7.15, -6.94, -9.75, -6.84 | not run |
+   | seed 10, before step 12 | -1e-15 | -6.19 | not run | not run | -8.08, -6.25, -6.24, -6.24 | not run |
 <!--SEARCH_TABLE_END-->
 
-   <!--SEARCH_TEXT_START-->The published search is steady: with other seeds for the same kind of starts it is within 0.1
-   of the best at 6 of 6 states, and 400 iterations change nothing. Steady is not always
-   maximal. At 1 of the 5 states where Sobol-only searches were also run, all four of them found
-   a point with 2.1 to 2.2 times the expected improvement of the published pick (0.73 to 0.78 in
-   log EI, 0.79 to 0.82 on a 2048-sample reference), far from the best observed points. At the
-   other 4 the published search is the best of the five, and at the two latest of those the
-   Sobol-only searches are 1.0 and 4.1 apart among themselves, which is item C's picture again.
-   So `sample_around_best` makes the search converge, to the best maximum near the points the
-   run already has; it is the better of the two searches at most states and can miss a higher
-   maximum elsewhere.<!--SEARCH_TEXT_END-->
+   The published search is steady: with other seeds for the same kind of starts it is within 0.1
+   of the best at 6 of 6 states, and 400 iterations change nothing at the 2 states tried. Steady
+   is not always maximal. At 1 of the 7 states where Sobol-only searches were also run (seed 5,
+   before step 24), all four of them found a point with 2.1 to 2.2 times the expected improvement
+   of the published pick (0.73 to 0.78 in log EI, 0.79 to 0.82 on a 2048-sample reference), far
+   from the best observed points. At the other 6 the published search reaches at least what the
+   best of the four does, and at 4 of those the Sobol-only searches are 1.0 to 4.1 apart among
+   themselves, which is item C's picture again. So `sample_around_best` makes the search
+   converge, to the best maximum near the points the run already has; it is the better of the two
+   searches at most states and can miss a higher maximum elsewhere. The rebuilt incumbent is the
+   file's to rounding at 8 of the 11 states and within 9e-5 at the other 3.
 
-   The 16-restart search is no better, and at two states it is worse (by 0.15 and 0.16 in log EI).
+   At these single steps a 16-restart search from 512 raw samples of the same kind is no better,
+   and at two states it is worse (by 0.15 and 0.16 in log EI).
    With the pinned scipy (1.18.1), BoTorch 0.17.2 does not use its per-restart L-BFGS-B and
    optimizes all restarts as one problem under the one 100-iteration limit
    (`mcmc_batch.py:187-192`; `test_audit.py::test_restarts_share_one_lbfgsb_problem_with_the_pinned_scipy`),
@@ -1251,12 +1258,14 @@ per root node, a 64-point inner set, no local candidates). There pKGFN is far ah
 the first half of the budget and then stays on a plateau one input short of the optimum, ending
 12 times behind at equal cost; whether the search is why was not run: finding 8.
 
-**EIFN's own search was checked and is not a second gap of the same kind.** It optimizes its
-acquisition with BoTorch's multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, from 4
-restarts and 128 raw samples in 13 dimensions. At single steps of item C's arms it stops short of
-what another seed finds; on the `sample_around_best` arm that issue 464 compares pKGFN with it is
-steady at every state checked, and that arm ends no lower than item C's (finding 9). So the
-known search gap in issue 464's comparison is on pKGFN's side.
+**EIFN's own search is a gap of another kind.** It optimizes its acquisition with BoTorch's
+multi-start L-BFGS-B, so it has the gradient step pKGFN lacks, but from 4 restarts and 128 raw
+samples whatever the dimension. On the 20-input Manu that costs the MAP arm a factor of 5 in
+final regret (finding 9). <!--GAPS_LPBF_START-->On the LPBF network single steps of item C's arms stop short of what
+another seed finds.<!--GAPS_LPBF_END--> On the `sample_around_best` arm that issue 464 compares pKGFN with, the
+search is steady at every state checked and that arm ends no lower than item C's, so no cost to
+issue 464's baseline is shown; none is excluded either, since no SAAS arm was rerun with a wider
+search.
 
 **No random-search arm, issue 343.** On the score that needs no model, random search is far
 behind every model-based arm, so none of issue 343's EIFN comparisons is a comparison among
@@ -1367,8 +1376,8 @@ the search can settle.
 - **No BO-loop rerun of any SAAS arm.** The reruns here are the MAP arms (deterministic fits, a
   few minutes a seed). Findings 3, 7, 8, 9 and 12 each name the run that would settle them, and
   each needs SAAS arms on ORC: pKGFN with the drift removed from its knowledge gradient, EIFN
-  (a) on the design powders, Manu's pKGFN with a working inner search, EIFN with a longer
-  acquisition search, and EIFN with a consistent incumbent.
+  (a) on the design powders, Manu's pKGFN with a working inner search, EIFN with a wider
+  acquisition search (only MAP arms were rerun with one), and EIFN with a consistent incumbent.
 - **pKGFN's states beyond the ones rebuilt.** A state of a published pKGFN (a) run takes about
   ten minutes of NUTS refits to rebuild, so the knowledge-gradient split (finding 3) rests on
   the starting states of 24 seeds and a handful of mid-run and late states of runs that were
@@ -1439,6 +1448,8 @@ python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23
 python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --family pkgfn --out $RAW/manu_hd8   # and pKGFN
 python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun old 0 23 --out $RAW/lpbf                                        # the repo's priors unchanged: the calibration (also with --problem manu_hd8, and --family pkgfn)
 python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --problem manu_hd8 --restarts 16 --raw 512 --out $RAW/manu_hd8   # a wider acquisition search
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun old 0 23 --problem manu_hd8 --restarts 16 --raw 512 --out $RAW/manu_hd8         # the published priors with only the search widened
+python -W ignore -m benchmarks.partial_kgfn.audit.map_prior_rerun dimscaled 0 23 --restarts 16 --raw 512 --out $RAW/lpbf                           # the wider search on the LPBF network
 python -m benchmarks.partial_kgfn.audit.map_prior_analysis                                                                        # writes map_prior_output.md
 python -W ignore -m benchmarks.partial_kgfn.audit.reuse_eifn_rerun 0 23 --evals 33 && python -m benchmarks.partial_kgfn.audit.reuse_eifn_rerun --summary
 python -W ignore -m benchmarks.partial_kgfn.audit.rec_rule_check pkgfn_a 0 47 && python -m benchmarks.partial_kgfn.audit.rec_rule_check --summary
@@ -1464,7 +1475,7 @@ python -W ignore -m benchmarks.partial_kgfn.audit.search_miss 1 12 && python -m 
 | `reuse_counterfactual.py` (`_output.md`) | pKGFN at the spend of EIFN's evaluations at 750 each |
 | `rec_rule_check.py` (`.jsonl`, `_output.md`) | refits each run's final models and recommends by the expected objective |
 | `check_refine_chain.py` (`.jsonl`) | whether pKGFN's warm-started refinement helps it |
-| `map_prior_rerun.py`, `map_prior_analysis.py`, `map_rerun_raw/`, `map_prior_output.md` | the MAP baseline with BoTorch 0.17.2's default prior, rerun on the runner: one file per seed as the audited code writes it, and the analysis that reads them |
+| `map_prior_rerun.py`, `map_prior_analysis.py`, `map_rerun_raw/`, `map_prior_output.md` | the MAP baseline rerun on the runner with BoTorch 0.17.2's default prior, unchanged (the calibration), and with a wider acquisition search: one file per seed as the audited code writes it, and the analysis that reads them |
 | `eifn_review_step1_priors.py` (`.jsonl`, `_summary.txt`) | one acquisition step from the shared 16 points under four priors, 24 seeds |
 | `kg_drift.py` (`.jsonl`, `_output.md`), `kg_replicates.py` (`.jsonl`, `_output.md`), `kg_sign_by_candidates.py` | the knowledge gradient split into gain and drift at rebuilt states; the same states with the 8 fantasies redrawn; signs of the logged values |
 | `search_miss.py` (`.jsonl`, `_output.md`), `eifn_review_search.py` | EIFN's acquisition search with the acquisition held fixed and the raw-sample seed changed |

@@ -96,7 +96,8 @@ def main() -> None:
          "Written by `audit/map_prior_analysis.py` from reruns on the audit's runner (`map_prior_rerun.py`).",
          "`old` is the repo's `fit_map_node` unchanged (Gamma(3, 6) lengthscale prior, as before BoTorch 0.12);",
          "`dimscaled` is the same Matern-5/2 ARD kernel with BoTorch 0.17.2's default priors; `dimscaled_r16` is",
-         "`dimscaled` with 16 restarts from 512 raw samples in the acquisition search instead of 4 from 128. ORC arms are the",
+         "`dimscaled` with 16 restarts from 512 raw samples in the acquisition search instead of 4 from 128, and `old_r16` is",
+         "`old` with that wider search (the published arm with only its search changed). ORC arms are the",
          "committed runs. d = log10 regret (first) - log10 regret (second) at the end of the run, paired by seed;",
          "mean [95% bootstrap interval], sign-flip p. Regrets floored at 1e-6 as in the published analysis.", ""]
     for name, P in PROBLEMS.items():
@@ -110,7 +111,7 @@ def main() -> None:
 
         for key in P["scores"]:
             cols = {}
-            for kind in ("old", "dimscaled", "dimscaled_r16"):
+            for kind in ("old", "dimscaled", "dimscaled_r16", "old_r16"):
                 if runs.get(kind):
                     cols[f"runner {kind}"] = {int(s): r["history"][-1][key] for s, r in runs[kind].items()}
             n_all = 48 if name == "lpbf" else 24
@@ -122,7 +123,9 @@ def main() -> None:
             for first, second in (("runner old", "ORC MAP"), ("runner dimscaled", "runner old"), ("runner dimscaled", "ORC MAP"),
                                   ("runner dimscaled", "ORC SAAS (a)"), ("runner dimscaled", "ORC median model (d)"),
                                   ("ORC MAP", "ORC SAAS (a)"), ("runner dimscaled_r16", "runner dimscaled"),
-                                  ("runner dimscaled_r16", "ORC SAAS (a)"), ("runner dimscaled_r16", "ORC MAP")):
+                                  ("runner dimscaled_r16", "ORC SAAS (a)"), ("runner dimscaled_r16", "ORC MAP"),
+                                  ("runner old_r16", "runner old"), ("runner old_r16", "ORC MAP"),
+                                  ("runner old_r16", "ORC SAAS (a)"), ("runner dimscaled_r16", "runner old_r16")):
                 if first not in cols or second not in cols:
                     continue
                 seeds = sorted(set(cols[first]) & set(cols[second]))

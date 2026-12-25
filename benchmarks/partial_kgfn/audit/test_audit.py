@@ -418,6 +418,44 @@ def test_manu_has_a_local_optimum_where_the_stuck_map_runs_end():
     assert sum(v > 0.01 for v in saas) == 3
 
 
+def _final(path: Path, key: str = "regret_best_observed") -> float:
+    return json.loads(path.read_text())["history"][-1][key]
+
+
+def test_default_priors_halve_the_map_arms_regret_on_the_lpbf_network():
+    """Finding 4: the audit's reruns of the LPBF MAP arm with BoTorch 0.17.2's default priors
+    (48 seeds, committed under audit/map_rerun_raw/) end 2.0x below ORC's MAP arm and 2.5x above
+    ORC's SAAS (a) arm, where the published factor between MAP and SAAS is 4.9x."""
+    rerun = HERE / "map_rerun_raw" / "lpbf" / "eifn" / "q1"
+    new = lg([_final(rerun / f"pending_map_dimscaled_seed{s}.json") for s in range(48)])
+    old = lg([_final(RES_C / "eifn" / "q1" / f"pending_map_seed{s}.json") for s in range(48)])
+    saas = lg([_final(RES_C / "eifn" / "q1" / f"pending_seed{s}.json") for s in range(48)])
+    m, lo, hi, p = paired(new - old)
+    assert -0.32 < m < -0.26 and hi < -0.15 and p < 0.001 and int((new < old).sum()) == 38
+    m, lo, hi, p = paired(new - saas)
+    assert 0.37 < m < 0.43 and lo > 0.2
+    assert 0.66 < float((old - saas).mean()) < 0.72  # the published 4.9x
+
+
+def test_a_wider_search_lowers_the_20_input_manu_map_arm_to_the_saas_arm():
+    """Finding 9: on the 20-input Manu the default-prior MAP arm rerun with 16 restarts from 512
+    raw samples (published: 4 from 128) ends 5.1x lower on the same 24 seeds, level with ORC's
+    SAAS (a) arm, whose search is the published one."""
+    rerun = HERE / "map_rerun_raw" / "manu_hd8" / "eifn" / "q1"
+    orc = PK / "orc" / "results" / "step3_hd8" / "eifn" / "q1"
+    narrow = lg([_final(rerun / f"pending_map_dimscaled_seed{s}.json") for s in range(24)])
+    wide = lg([_final(rerun / f"pending_map_dimscaled_r16_seed{s}.json") for s in range(24)])
+    saas = lg([_final(orc / f"pending_seed{s}.json") for s in range(24)])
+    settings = json.loads((rerun / "pending_map_dimscaled_r16_seed0.json").read_text())["settings"]
+    assert (settings["restarts"], settings["raw"]) == (16, 512)
+    m, lo, hi, p = paired(wide - narrow)
+    assert -0.75 < m < -0.67 and hi < -0.1 and p < 0.02 and int((wide < narrow).sum()) == 15
+    m, lo, hi, p = paired(wide - saas)
+    assert abs(m) < 0.15 and lo < 0 < hi
+    both = (narrow < -2) & (wide < -2)  # runs that end below 0.01 with either search
+    assert int(both.sum()) == 13 and float((wide - narrow)[both].mean()) < -0.6
+
+
 def test_pkgfn_lead_is_a_tighter_scatter_around_the_keyholing_limit(runs464):
     """On the noiseless network both arms' final recommendations sit on the violating side of the
     keyholing limit on average, and EIFN's scatter around it is about twice pKGFN's: the square
