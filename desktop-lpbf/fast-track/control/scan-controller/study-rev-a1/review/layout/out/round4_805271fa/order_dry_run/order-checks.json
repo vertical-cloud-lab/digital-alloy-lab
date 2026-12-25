@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T11:59:34Z",
+ "generated_utc": "2026-12-25T12:03:04Z",
  "board": "scan-controller.kicad_pcb",
  "board_sha256": "f20d16d084f1ff02dc1fd2b3882f4ffc447b5f3b35d50ee70945c7c9089a320f",
  "wrote_order_files": true,
@@ -44,7 +44,7 @@
    "status": "warn",
    "count": 0,
    "state": "warn",
-   "summary": "0 of 190 CPL rows would put JLC's part off our pads or turned (none); taken separately, 0 rows have the wrong position and 0 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 186 land; 5 need a person's look (C1 pin1_unverifiable, Q2 unverified, U20 unverified, U21 unverified, U50 unverified).",
+   "summary": "0 of 190 CPL rows would put JLC's part off our pads or turned (none); taken separately, 0 rows have the wrong position and 0 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 190 land; 1 need a person's look (C1 pin1_unverifiable).",
    "threshold": "JLC's pads, placed from the CPL row as JLC does, within 0.5 mm of where they land on ours with pin 1 on pad 1 (estimate: half a 0402 pad length); parts whose polarity JLC's pin names cannot confirm are warnings",
    "override": null
   },
@@ -53,7 +53,7 @@
    "status": "warn",
    "count": 0,
    "state": "warn",
-   "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 186 of 190 placed parts checked with JLC's body; 4 without JLC data (courtyard only); 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board).",
+   "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 190 of 190 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board).",
    "threshold": "JLC's library body (jlc_bodies.json, placed so its pads land on ours) must not overlap another JLC body (> 0.01 mm^2, JLC's own DFM test) or another part's pads, nor enter another part's courtyard deeper than 0.10 mm (IPC-7351 least-density courtyard excess, so it cannot reach that part's body)",
    "override": null
   },
@@ -131,7 +131,7 @@
   }
  ],
  "files": {
-  "scan-controller-gerbers.zip": "fc6e758fcdeefb1b318f9764875f6b2ddeb26c563cd7ab9922064b453219296d",
+  "scan-controller-gerbers.zip": "8245c6253b6d169aa12cc1bdb1d3855e340af0abda90a44e676360f21dbed0d1",
   "scan-controller-bom.csv": "39312a769712d4c731f12fdcb6be3c035f3b285ff1f59702f87722da85a73254",
   "scan-controller-cpl.csv": "bd2d94d8c24133cb5249a9cd236cf91fe86bbd90556a073c6b43a600550d3989"
  }

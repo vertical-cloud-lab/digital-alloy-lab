@@ -60,3 +60,6 @@ round 4's own export and order gate, dry run in a scratch copy at 11:59 UTC (ord
     with the fit run on its board and patch 02's override entry: passed; 85 BOM rows (5 changed, 1 added against the
     released BOM), 6 placement rows differ (C4, C5, C10, D3, Q2, U50); 186 of 190 rows land by the gate's own data,
     and Q2, U20, U21, U50 are "unverified" because round4/jlc_bodies.json has no record for the new numbers
+    with body records for C82045, C92651 and C2859595 as well (fixes/04-round4-order-gate.patch, tested from a fresh
+    copy at 12:02 UTC): passed with 190 of 190 rows landing and 190 of 190 bodies checked, the same BOM and
+    placement file

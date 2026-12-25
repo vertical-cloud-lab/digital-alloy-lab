@@ -72,17 +72,17 @@ JLC's limits clean, the repo's signal models as the candidate's, and finding 11 
 (section 11). It has no order files yet. A dry run of its own export in a scratch copy at 11:59 UTC shows what
 they need: its gate refuses until the footprint fit is run on its board and the override for the two bare test
 pads is added, and then passes, with the four parts whose numbers changed left "unverified" for want of body
-records. It needs the same checks again once the silkscreen is in: `scripts/check_board.sh` runs them on any
-board.
+records. Patch 04 in `fixes/` has the override and the records; with it the gate checks all 190 rows and passes.
+It needs the same checks again once the silkscreen is in: `scripts/check_board.sh` runs them on any board.
 
-The boards that exist, side by side (12:01 UTC):
+The boards that exist, side by side (12:05 UTC):
 
 | Board | Order files | What it fixes beyond rev A | Findings of this review still in it | Left to do before it is ordered |
 |---|---|---|---|---|
 | Round 2 ([`../../round2/`](../../round2/)) | Its zip, rev A's placement file, and the BOM in [`fixes/order-round2/`](fixes/order-round2/) (rev A's with U50's line changed) | 290 of the 294 vias in pads, three connectors' holes, two paste openings | 2 to 7 and 11 to 13 | Nothing on the files once that BOM is used. JLCDFM's assembly check has been run on it (the study README: "lead to hole distance", 4 results, all under U1) |
 | Round 2b ([`fixes/round2b/`](fixes/round2b/)) | Its own zip; the same BOM and placement file as round 2 | The same, and findings 3 and 4 (28 vias moved away from neighboring pads) | 2, 5 to 7 and 11 to 13 | JLCDFM on its zip |
 | The placement review's candidate ([`../placement/out/fix_no1/round2b_no1/`](../placement/out/fix_no1/round2b_no1/)) | Since 11:28 UTC: [`out/candidate_round2b_no1/order_files/`](out/candidate_round2b_no1/order_files/), written by the repo's export through its gate; U50's new number is in its BOM | The same, and finding 2 (C4 and C5 at L1) | 5 to 7 and 11 to 13 | JLCDFM on its zip; a look at D3 and C5 in JLC's preview (both are turned) |
-| Round 4 ([`../../round4/`](../../round4/), pushed at 11:48 UTC from the candidate; silkscreen still to do) | None yet | The same, and finding 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13; 7 until the silkscreen is done | The silkscreen; for its order files, the footprint fit on its board, the override for the two bare test pads and body records for the three new part numbers (section 11); `scripts/check_board.sh` again; JLCDFM |
+| Round 4 ([`../../round4/`](../../round4/), pushed at 11:48 UTC from the candidate; silkscreen still to do) | None yet | The same, and finding 11 (mounting pads); the other reviews' part changes (U20, U21, Q2, R8, R9) | 5, 6, 12 and 13; 7 until the silkscreen is done | The silkscreen; for its order files, the footprint fit on its board and patch 04 (the override for the two bare test pads, body records for the three new part numbers; section 11); `scripts/check_board.sh` again; JLCDFM |
 
 Findings 8, 9, 10 and 14 are about the order gate, stock, JLC's LED numbering and the export's stored tables, not about a board.
 
@@ -337,7 +337,7 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 
 ## 10. Files
 
-- [`fixes/`](fixes/): three patches, checked with `git apply --check` against the branch, not applied.
+- [`fixes/`](fixes/): four patches, checked with `git apply --check` against the branch, not applied.
   `01-u50-part-number.patch` (BOM, `jlc_parts.py`, the new number's record in `jlc_bodies.json`, and U50's entry in
   the stored table `out/jlc_parts.json`),
   `02-order-gate-bare-test-pads.patch` (`order-overrides.json`), `03-generator-buck-capacitors-at-l1.patch`
@@ -348,6 +348,9 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
 - [`fixes/round2b/`](fixes/round2b/): round 2 with the via fixes made, its order zip, the list of moved vias, a
   picture of each one before and after, and the check results. `fixes/make_round2b.sh` builds it from `round2/` (which it only reads),
   `fixes/move_between_pad_vias.py` is the second step's tool, and `fixes/check_round2b.sh` reruns its checks.
+- [`fixes/04-round4-order-gate.patch`](fixes/04-round4-order-gate.patch): for round 4, not for round 2. The
+  override for the two bare test pads and body records for round 4's three new part numbers, against `round4/`
+  as pushed at 11:48 UTC (section 11).
 - [`fixes/make_order_files.sh`](fixes/make_order_files.sh): order files for any candidate board, written by the
   repo's own export through its gate in a scratch copy, with patches 01 and 02 and, for a board with moved parts,
   the footprint fit run again. With `RESOLVE=1` it first runs the repo's resolver live, which reads every line's
@@ -413,8 +416,13 @@ clearances as well. What this review can say about these, all verified as stated
     "unverified" and checks their bodies by courtyard only, because `round4/jlc_bodies.json` is rev A's and has no
     record for C82045, C92651 or C2859595. The footprint fit, which reads JLC's library records, places all four:
     U50 cleanly, and Q2, U20 and U21 with a residual of 0.28, 0.22 and 0.22 mm, because JLC draws those land
-    patterns with another lead span than the board's footprints (the two bullets on those parts below). Adding
-    the three records, as patch 01 does for C2859595 in `kicad/`, lets the gate check them itself.
+    patterns with another lead span than the board's footprints (the two bullets on those parts below). With
+    the three records added, the gate checks them itself: 190 of 190 rows land and 190 of 190 bodies are checked,
+    with the same BOM and placement file.
+  - **[`fixes/04-round4-order-gate.patch`](fixes/04-round4-order-gate.patch)** holds the override entry and the
+    three body records as a patch against `round4/`. Tested at 12:02 UTC as a person would use it: a fresh copy of
+    `round4/`, `git apply`, the footprint fit, the export, which passed. Not applied here. The records come from
+    the repo's own `assembly_checks.py --update-bodies`.
   - Stock for the new numbers at 09:26 UTC is in the two bullets below; `round4/` has no stock check of its own.
 - **The 0.30 mm gap between CHASSIS and GND_H at MH2** (the log asks for it to be checked). It is the pours' own
   clearance: the same 0.30 mm on all four layers, and the same at MH1, MH3 and MH4 against logic ground

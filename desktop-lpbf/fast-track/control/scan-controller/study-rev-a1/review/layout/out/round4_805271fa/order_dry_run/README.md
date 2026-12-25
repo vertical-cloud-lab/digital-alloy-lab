@@ -8,10 +8,15 @@ and `design/board_spec.json` beside it), run at 11:59 UTC. Nothing in `round4/` 
 |---|---|---|
 | 1 | `round4/` as pushed | **Refused.** `cpl_landing` 46 (there is no footprint fit yet, so every row has KiCad's rotation and origin) and `paste` 2 |
 | 2 | and the footprint fit run on round 4's board (`jlc_footprint_check.py`, with JLC's library records for every number in its BOM) | **Refused.** `paste` 2 only: the Pico's two bare test pads, which are intended. Round 4's `order-overrides.json` is rev A's and has no entry for them |
-| 3 | and the entry of [`../../../fixes/02-order-gate-bare-test-pads.patch`](../../../fixes/02-order-gate-bare-test-pads.patch) in `order-overrides.json` | **Passed** ([`ORDER-CHECKS.md`](ORDER-CHECKS.md)) |
+| 3 | and the entry of [`../../../fixes/02-order-gate-bare-test-pads.patch`](../../../fixes/02-order-gate-bare-test-pads.patch) in `order-overrides.json` | **Passed**, with four rows it could not check (below) |
+| 4 | and body records for the three new part numbers in `jlc_bodies.json` | **Passed, every row checked**: 190 of 190 land, 190 of 190 bodies, no collision ([`ORDER-CHECKS.md`](ORDER-CHECKS.md)). The same BOM and placement file as pass 3 |
 
 So round 4 needs two things before its export writes order files: the footprint fit on its own board, and the
-override for the two bare test pads.
+override for the two bare test pads. A third lets its gate check the parts that changed: the three body records.
+[`../../../fixes/04-round4-order-gate.patch`](../../../fixes/04-round4-order-gate.patch) holds the override entry
+and the three records as a patch against `round4/`. It was tested the way a person would use it, at 12:02 UTC: a
+fresh copy of `round4/`, the patch applied with `git apply`, the fit run, then the export, which passed with the
+same two files. The patch is not applied here.
 
 What pass 3 shows:
 
@@ -30,7 +35,8 @@ What pass 3 shows:
   footprint fit, which does read JLC's library records, places all four: U50 with no flag, and Q2, U20 and U21 with
   a "residual" flag of 0.28, 0.22 and 0.22 mm, because JLC draws those land patterns with a different lead span
   than the board's footprints. That matches what this review read from the same records for round 2's rows
-  (section 11 of the report). Adding the three records to `round4/jlc_bodies.json`, as patch 01 does for
-  C2859595 in `kicad/`, lets the gate check them itself.
+  (section 11 of the report). With the three records added (pass 4, patch 04) the gate checks them itself and all
+  four land. The records were derived by the repo's own `assembly_checks.py --update-bodies` from JLC's library
+  records; the 77 records already in the file came out unchanged in everything but their retrieval time.
 
 To do again on the finished board: this run, then `scripts/check_board.sh`, then JLCDFM.
