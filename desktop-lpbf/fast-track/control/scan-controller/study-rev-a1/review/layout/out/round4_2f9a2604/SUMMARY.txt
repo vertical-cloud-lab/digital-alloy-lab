@@ -12,6 +12,12 @@ BOM and placement file against this review's dry run of round 4's export at 12:2
 the zip against order/gerbers/: its 16 members are those 16 files, byte for byte
 the zip against a fresh plot of the board, line by line (zip_vs_fresh_plot.json): 0 differing lines in each of the 14
     Gerber, drill and job files; two more files in the zip, the drill maps, which JLC does not need
+the zip against round 2's zip (zip_vs_round2_zip.json, 12:39 UTC): the outline Gerber and the unplated drill file are
+    identical apart from header lines; the job file gives the same four copper layers in the same order, the same
+    stackup, 166.1 x 100.1 mm and 1.6 mm; all 102 plated holes over 0.45 mm (component and mounting holes: 32 at 0.5,
+    53 at 1.0, 9 at 1.4, 2 at 1.6, 6 at 3.2 mm) are the same size in the same place. So round 2's checks of layer
+    order, outline and holes against the spec and the makers' drawings hold for this zip. Via-size holes: 354 (351
+    in round 2, 321 of them in the same place)
 the netlist rebuilt from the zip alone against round4/out/scan-controller.net, two ways:
     vectors (gerber_netlist_from_zip.json): 164 nets, 685 pins, 177 copper groups, shorts 0, opens 0, no plated hole
     without copper; bitmaps by gerbv at 20 um per pixel (raster_netlist_from_zip.json): 164 nets, 685 pins, shorts 0,

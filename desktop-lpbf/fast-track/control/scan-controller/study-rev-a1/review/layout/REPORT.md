@@ -514,6 +514,10 @@ clearances as well. What this review can say about these, all verified as stated
     Gerber, drill and job files has 0 differing lines; the other two are drill maps, which JLC does not need.
   - **The netlist rebuilt from the zip alone, two ways** (my vector reader, then gerbv bitmaps): 164 nets, 685
     pins, 0 shorts, 0 opens, against round 4's own netlist.
+  - Against round 2's zip ([`zip_vs_round2_zip.json`](out/round4_2f9a2604/zip_vs_round2_zip.json)): the outline
+    Gerber and the unplated drill file are identical apart from header lines; the job file gives the same four
+    copper layers in the same order; and all 102 plated holes over 0.45 mm, the component and mounting holes, are
+    the same size in the same place. So section 3's checks of layer order, outline and holes hold for this zip.
   - Placement points against the zip's paste Gerber: 138 of 138 two-pad parts at the middle of their two openings
     (largest offset 0.0005 mm).
   - BOM against placement file: 85 rows, 190 designators, none twice, the same 190 as the placement rows; 78 part
