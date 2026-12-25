@@ -26,6 +26,13 @@ restocked. The same script without patch 01, at 11:32 UTC, raises its error for 
 stock for this order". So C16360 was still at 0 then, and the repo's own check sees it; its stored result dates
 from Dec 17.
 
+**A last read at 11:48 UTC, inside the order-file chain.** `RESOLVE=1 bash ../fixes/make_order_files.sh` on round 2
+runs the same resolver live and then the export (the column `jlc_stock_repo_resolver_2026-12-25T11:48Z`). No stock
+flag again, the same four lines under 1,000 with the same figures, no line moved by more than 5 % since 11:24, and
+the thinnest line holds 57 times its order quantity. A minute later this review's own script read the six numbers
+that matter: C16360 0 at JLC and 0 at LCSC, C2859595 583 (LCSC 437), L1's C83451 965 (five fewer than at 11:48),
+its alternative C354635 29,406, the Pico 994 (LCSC 960), J2's C77838 460 (LCSC 92).
+
 ## What should stop an order
 
 | Line | Part | JLC stock | Needed for 5 boards | What to do |

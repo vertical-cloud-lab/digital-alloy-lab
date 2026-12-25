@@ -25,19 +25,23 @@ It is the released BOM (`kicad/out/jlc/scan-controller-bom.csv`) with one line c
 
 It has 84 rows and 77 part numbers, like the released one. It was written by the repo's own `export.py gerbers jlc`
 on `round2.kicad_pcb` with patches 01 and 02 applied in a scratch copy
-([`../make_order_files.sh`](../make_order_files.sh)), at 11:27 UTC on 2026-12-25. Applying patch 01 to the
-released BOM by hand gives the same file.
+([`../make_order_files.sh`](../make_order_files.sh)), at 11:27 UTC on 2026-12-25, and again at 11:48 UTC with the
+repo's resolver run live first (`RESOLVE=1`): the same file both times, byte for byte. Applying patch 01 to the
+released BOM by hand gives the same file too.
+
+The live run read every line's stock at 11:48 UTC and raised no stock flag. Its only notes are the Pico 2's:
+Standard assembly only, and X-ray inspection.
 
 ## What the export's gate said
 
-[`ORDER-CHECKS.md`](ORDER-CHECKS.md) and [`order-checks.json`](order-checks.json) are the gate's record from that
-run: passed, on the board with sha256 `5eb25e9adbae…` (round 2's board file). The one override is patch 02's: the
+[`ORDER-CHECKS.md`](ORDER-CHECKS.md) and [`order-checks.json`](order-checks.json) are the gate's record from the
+11:48 UTC run: passed, on the board with sha256 `5eb25e9adbae…` (round 2's board file). The one override is patch 02's: the
 two test pads under the Pico that round 2 leaves without paste on purpose. The placement file the export wrote is
 identical to the released one.
 
-The zip hash in that record (`56aa9e5c…`) is the export's own fresh zip, not round 2's. The two hold the same
+The zip hash in that record (`dad9b419…`) is the export's own fresh zip, not round 2's. The two hold the same
 plots ([`zip_vs_round2_zip.json`](zip_vs_round2_zip.json)): each Gerber differs in four header lines (the date, the
-KiCad build string twice, the project name), each drill file in three, and no other line differs. The export's zip
+KiCad build string twice, the project name), each drill file in three header lines, and no other line differs. The export's zip
 also has two drill maps (`-drl_map.gbr`), as the zip of the first order did. They are drawings for a person, and
 round 2's zip leaves them out; JLC needs neither.
 
