@@ -8,7 +8,7 @@ Round 4 keeps rev A's gate circuit (R33 10 kohm) and changes two parts on it:
 Neither data sheet says what the output does below the specified supply with the LED dark. supply.py's what-if
 takes the bad answer (both outputs conduct) below 4 V on round 3's circuit. This script asks the same on round 4's
 circuit, with the limit at 4.0 V (as before) and at 2.7 V (Lite-On's lower limit), over supply.py's ramps, dips and
-stalls and U27's threshold ranges. A what-if, not a prediction: it shows how much of the power-up window is left
+stalls and U27's threshold ranges, and again with +5V_L dropping out alone while +12V_L stays up. A what-if, not a prediction: it shows how much of the power-up window is left
 to the bench check, not what the parts do.
 
     python3 opto_window.py        -> out/opto_window.json (about 4 min)
@@ -55,6 +55,14 @@ def main():
                 s["by_78l05_dropout"][k] = s["by_78l05_dropout"].get(k, 0) + 1
             out[label] = s
             print(label, json.dumps({k: v for k, v in s.items() if k != "worst"}), flush=True)
+            # the same question when +5V_L drops out alone and +12V_L stays up (78L05 shuts down, or the rail is shorted)
+            jobs = [(f"+5V_L lost alone, tau {tau * 1e3:g} ms", [(0, 12.4), (1, 12.4)], 3 * supply.MS + 12 * tau,
+                     dict(kw, opto_low_below=below, v5_kill_at=2 * supply.MS, v5_kill_tau=tau))
+                    for tau in (0.05 * supply.MS, 0.5 * supply.MS, 5 * supply.MS) for kw in grid()]
+            rows = pool.map(supply._one, jobs, chunksize=8)
+            s = supply.summarize(rows)
+            out["+5V_L lost alone: " + label] = s
+            print("+5V_L lost alone:", label, json.dumps({k: v for k, v in s.items() if k != "worst"}), flush=True)
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(out, open(os.path.join(HERE, "out", "opto_window.json"), "w"), indent=1)
 

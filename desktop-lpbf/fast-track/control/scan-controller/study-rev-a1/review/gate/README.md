@@ -33,7 +33,7 @@ new layout.
 | Q2 | A FET with a threshold of 1.5 V or less, for example BSS138, on the same footprint | 6 |
 | R8, R9 | 4.7 kΩ in place of 100 kΩ, same footprints | 5 |
 | Bring-up, laser disconnected | Hold a request past T_max: the gate must come on, then drop, and PERMIT must clear. Stop the frames, then the heartbeat, one at a time: the gate must drop each time | 7 |
-| Bench, once | Ramp the laser-side supply slowly up and down with a scope on GATE_OUT: the 5 V that feeds the isolated DC/DC, or +12V_L from a bench supply. This also settles what the isolator outputs do below their specified supply | 6 |
+| Bench, once | Ramp the laser-side supply slowly up and down with a scope on GATE_OUT: the 5 V that feeds the isolated DC/DC, or +12V_L from a bench supply. Then, with +12V_L up and no request, pull +5V_L down alone. GATE_OUT must stay at 0 V throughout. This settles what the isolator outputs do below their specified supply | 6 |
 | Start of day | Measure T_max and the host timeout through PERMIT and P2_OK: a leak at a timing node makes a timer run long | question 6 |
 | The fault table | Regenerate `sim/spice/out/faults.json` with the state check: two of its verdicts are too kind | 7 |
 
@@ -248,8 +248,8 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   - Q2: round 4 first named onsemi's BSS138LT1G and now has Nexperia's BSS138P (0.9-1.5 V at 250 µA, from its part
     check; I did not re-read that sheet). The BSS138LT1G sheet, which I read, gives 0.85-1.5 V at 1 mA and pins
     1 gate, 2 source, 3 drain, which is what the footprint's nets need. Simulated at 0.85 and 1.5 V, which bracket
-    both parts, over the same ramps, dips and stalls: no gate in any of 1,800 runs
-    ([`opto_window.py`](opto_window.py), [`out/opto_window.json`](out/opto_window.json)). Round 4's part check
+    both parts, over the same ramps, dips and stalls and with +5V_L dropping out alone: no gate in any of 1,800
+    and 270 runs ([`opto_window.py`](opto_window.py), [`out/opto_window.json`](out/opto_window.json)). Round 4's part check
     reaches the same with its own rerun. It also covers the other limit: the minimum threshold has to stay above
     the 0.6 V that U21 guarantees when low, or Q2 never switches fully off (the safe direction, but the gate would
     not come on). That margin is thin when hot, and the part check names the bring-up measurement that settles it.
@@ -263,7 +263,10 @@ effect in any state of the Pico pad ([`out/check_fixes.json`](out/check_fixes.js
   from a bench supply). Round 4's Lite-On part moves the question down to 2.7 V and does not remove it. The same
   what-if on round 4's circuit: with both outputs conducting below 4 V the gate comes on in 1,590 of 1,800 runs
   (5.8 V at most); below 2.7 V, in 960 of 1,800 (4.65 V at most, for as long as the rail stalls there, and on the
-  way down as well as up). A what-if, not a prediction: with outputs that stay off, 0 of 1,800.
+  way down as well as up). The worse case is +5V_L dropping out alone with +12V_L still up: the gate then comes on
+  at 11.5 V in 270 of 270 runs, for up to 4.8 ms (6.7 ms with the limit at 4 V). A what-if, not a prediction: with
+  outputs that stay off, 0 of 1,800 and 0 of 270. So the bench check has a second part: with the board idle and
+  +12V_L up, pull +5V_L down alone and watch GATE_OUT.
 
 ### 7. The fault simulation can lose a latch's state
 
@@ -597,7 +600,7 @@ and knowing that they cover U50, U55 and U56 and nothing else.
 | [`u27_bridge.py`](u27_bridge.py) | U27 pins 4-5 bridged | [`out/u27_bridge.json`](out/u27_bridge.json) |
 | [`fixes_a1.py`](fixes_a1.py), [`check_fixes.py`](check_fixes.py) | The fixes as part-list edits, and round 3's deck run on them (7 min) | [`out/check_fixes.json`](out/check_fixes.json) |
 | [`q2_margin.py`](q2_margin.py) | Finding 6's exact condition: Q2's threshold against U27's input thresholds (3 min) | [`out/q2_margin.json`](out/q2_margin.json) |
-| [`opto_window.py`](opto_window.py) | Round 4's Q2 and isolators over the same supply cases, and the what-if on the isolators' outputs below their specified supply (4 min) | [`out/opto_window.json`](out/opto_window.json) |
+| [`opto_window.py`](opto_window.py) | Round 4's Q2 and isolators over the same supply cases and a +5V_L dropout, and the what-if on the isolators' outputs below their specified supply (5 min) | [`out/opto_window.json`](out/opto_window.json) |
 | [`led_chop.py`](led_chop.py) | U54 pins 1-2: the light the gate isolator's LED gets from a chopped drive, by a hand model (seconds) | [`out/led_chop.json`](out/led_chop.json) |
 | [`numerics.py`](numerics.py) | The fault decks rerun unchanged, with every latch, Schmitt and timer state change checked against the part's pins. `python3 numerics.py` for round 3 (60 min), `python3 numerics.py rev-a` for the ordered board (50 min) | [`out/numerics.json`](out/numerics.json), [`out/numerics_rev_a.json`](out/numerics_rev_a.json) |
 | [`fine_steps.py`](fine_steps.py) | The two changed verdicts again, with only the largest time step changed (12 min) | [`out/fine_steps.json`](out/fine_steps.json) |
