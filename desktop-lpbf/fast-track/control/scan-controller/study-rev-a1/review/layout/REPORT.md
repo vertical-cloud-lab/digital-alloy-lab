@@ -17,10 +17,31 @@ short and no open, and every part lands on its pads the right way round. Against
 pads. In four places the reroute left something slightly worse than rev A (findings 4, 5, 6 and 12); each is small,
 and none is a reason to hold the order.
 
-If the layout is opened again before the order, findings 3 and 4 are the ones worth doing, and both are done and
-checked in [`fixes/round2b/`](fixes/round2b/): round 2 with 28 vias moved and nothing else changed. It passes every
-check that round 2 passes. It is the better board by a small margin and can be ordered in round 2's place once it
-has been through JLCDFM, which I did not run. Neither finding is a reason to hold round 2.
+With the order (none of these changes a file in `round2/`):
+
+- **BOM:** U50's line reads C2859595 (patch 01). Patch 02 lets `export.py` write the order files. Read U50's and
+  L1's stock again on the day; L1's alternative is C354635.
+- **Via covering: "Tented"**, not "Plugged" (285 of the 351 vias are within 0.35 mm of a pad opening).
+- **Assembly type: Standard.** JLC places the Pico 2 on Standard only.
+- **Stackup: JLC04161H-7628**, picked on the form. The job file in the zip lists KiCad's default stack.
+- **JLCDFM lists four results under U1** (the README's run). They are its thermal vias in the heat pad, and intended.
+- **If JLC's placement preview offers to turn D5, D6 or D9, decline** (finding 10).
+- The surface finish is the round log's item 10, from the best-practices review; this review has nothing against it.
+
+On the built boards:
+
+- **Before first power, a meter across R2:** 8 to 10 kΩ, not a few ohms (finding 4; round 2 boards only).
+- **Scope the 5 V rail at D3 or L1**, not at TP2 (finding 2; rev A boards too).
+- **Lock washers of 6 mm at MH2 and MH3, and none at MH1 and MH4** (finding 11; rev A boards too).
+
+**Better, by a small margin: round 2b in round 2's place.** Findings 3 and 4 are fixed and checked in
+[`fixes/round2b/`](fixes/round2b/): round 2 with 28 vias moved and nothing else changed. It passes every check that
+round 2 passes. It has not been through JLCDFM, which I did not run, so run its zip through that first. Neither
+finding is a reason to hold round 2.
+
+**If the layout is opened for more than that**, as the round log now plans (a round 4 from round 2b with the
+capacitors at L1, the silkscreen, a chassis tie at J3 and two part changes), that board replaces both. It needs the same checks before
+it is ordered: `scripts/check_board.sh` runs them on any board, and section 11 has what this review found for it.
 
 Round 3 on top of round 2 (item 7) is done: it routes with 0 DRC errors and matches round 3's netlist with no
 short and no open (section 7). It is not a board to order: the gate review has since advised dropping round 3's
@@ -61,6 +82,7 @@ candidates and the stock of all 84 BOM lines.
 | Netlist from the Gerbers and drill files alone | Two independent ways: my own Gerber reader (copper overlap per layer, joined by plated holes), and gerbv bitmaps at 20 µm per pixel with pixel connectivity. Pad positions come from the board file because the Gerbers carry no net or pin attributes; net names come from a fresh netlist of the schematic | 164 nets, 683 pins, **0 shorts, 0 opens** both ways. No copper group without a pad, no plated hole touching no copper. Two planted faults (one open on GATE_OUT, one bridge on U57 pins 4 and 5) were both caught |
 | Every difference from rev A | Board files object by object (`scripts/compare_boards.py`), then the two Gerber sets picture by picture (`scripts/gerber_image_diff.py`) | See section 4. Every differing spot in the Gerbers ties to a listed change |
 | The BOM and the placement file list the fitted parts and no others | Designators in both files against round 2's board file | 190 in the BOM's 84 lines and 190 placement rows, the same 190 the board marks as fitted; none twice; every row on the top side. The board's other 36 footprints are 8 parts marked not fitted, 24 test pads and 4 mounting holes |
+| Each capacitor's rated voltage against the rail it sits on | The rating in JLC's record for the BOM line's part number against the nets of the part's pads in the board file (`scripts/cap_ratings.py`, [`out/cap_ratings.json`](out/cap_ratings.json)) | 61 fitted capacitors, a rating found for each, none rated under twice its voltage. On the 24 V input: 100 V parts (C1, C2, C3). On 12 V: 25 V and 50 V. On 5 V and 3.3 V: 25 V and 50 V. C32 across the chassis bleed: 1 kV |
 | All 190 fitted parts: footprint, pin 1, polarity, rotation | JLC's library footprint for each part number placed from its placement row; makers' pin tables against the schematic | 190 of 190 land on their pads. [`footprints/REPORT.md`](footprints/REPORT.md) |
 | The placement file and the Gerbers share one coordinate frame | From the order files alone (`scripts/cpl_vs_paste.py`): for each two-pad part, the placement point against the two nearest openings in the paste Gerber | 138 of 138 points lie at the middle of their two openings, within 0.001 mm. A shifted origin, a flipped axis or a mirrored board would fail every one |
 | J1, J3, J4 holes | KEFA's drawings, read twice | 1.60 mm and 1.40 mm are the maker's own "PCB hole" figures; the drill file has 1.6 × 2 and 1.4 × 9 |
@@ -80,7 +102,7 @@ candidates and the stock of all 84 BOM lines.
 | Vias per net | Count per net on both boards | No net has fewer vias than in rev A. Seven signal nets have one or two more (ARM, AUX1_RAW, DAC_CS, DAC_MOSI, DAC_SCLK, DWELL_WIN, LASER_PG), from the connections that were made again. Round 2b has round 2's counts |
 | RS-422 pairs to the scan head | Length of both lines of each pair; then the repo's own model (`sim/si/rs422_routed.py`) on the three boards ([`out/crosstalk_rerun.si.json`](out/crosstalk_rerun.si.json)) | 22 to 35 mm, mismatch up to 11 mm (rev A up to 10 mm): nothing at 2 MHz. The repo's model gives the same lengths, a largest skew of 84 ps on the STATUS pair (rev A 67 ps on X) against a 500 ns bit, and the same pair impedance (103 to 117 Ω). Round 2b equals round 2 |
 | Crosstalk | The repo's own model (`sim/si/`: field solver, coupled-line formulas, ngspice), run again in scratch copies on rev A, round 2 and round 2b (`scripts/crosstalk_rerun.sh`, [`out/crosstalk_rerun.json`](out/crosstalk_rerun.json)) | The rerun of rev A gives the committed result exactly (154 net pairs, no difference). Round 2: the worst pair is unchanged, ETH_RST onto IN4 at 46.7 % of its limit, which is the README's 47 %. The largest rises are GATE_REQ and DAC_CS on each other, 5.5 → 7.8 %, and P2_OK onto IN1, 39.7 → 40.8 %. Round 2b equals round 2 to within 0.05 % of the limit. One number in the model's output is not a real gap: it lists H_X beside H_Y at 0.071 mm, where the copper is 0.415 mm apart (measured on the tracks); the pair is at 2.6 % of its limit even so |
-| Ringing on the long logic lines, and the isolation barrier's capacitance | The repo's own models (`sim/si/ringing.py`, `barrier.py`) on the three boards, same scratch copies | The XY2-100 lines from the Pico to U31 are 3 to 7 mm longer (XY_CLK 141 → 148 mm). At the pin's strongest drive setting the modeled overshoot goes from 1.11 to 1.13 V; at the default setting it stays at 0.02 V; no line comes back across the input threshold on either board. GATE_REQ, DAC_SCLK and WD_HB: 0.44 → 0.51, 0.49 → 0.53 and 0.72 → 0.79 V at the strongest setting. The barrier model's 326 values are all identical on rev A, round 2 and round 2b: no copper in a barrier band but the bridging parts' pads |
+| Ringing on the long logic lines, and the isolation barrier's capacitance | The repo's own models (`sim/si/ringing.py`, `barrier.py`) on the three boards, same scratch copies | The XY2-100 lines from the Pico to U31 are 3 to 7 mm longer (XY_CLK 141 → 148 mm). At the pin's strongest drive setting the largest modeled overshoot goes from 1.12 to 1.13 V; at the default setting it stays under 0.06 V on every line (XY_SYNC 0.055 → 0.056 V, the clock and data lines about 0.015 V); no line comes back across the input threshold on either board. GATE_REQ, DAC_SCLK and WD_HB: 0.44 → 0.51, 0.49 → 0.53 and 0.72 → 0.79 V at the strongest setting. The barrier model's 326 values are all identical on rev A, round 2 and round 2b: no copper in a barrier band but the bridging parts' pads |
 | Temperatures | The repo's own thermal model (`sim/thermal/`), run again in scratch copies on the three boards (`scripts/thermal_compare.py` says how; [`out/thermal_rerun.json`](out/thermal_rerun.json)) | 30 cases of load, enclosure and air temperature. Round 2 is within 0.06 °C of rev A in every one, and so is round 2b. At typical load in the die-cast box on a shelf the hottest point is 56.8 °C in 25 °C air and 74.9 °C in 44 °C air: the README's 57 and 75 °C. My rerun of rev A is up to 0.6 °C from the committed result (89.9 against 89.5 °C in the hottest case, which `sim/thermal/README.md` already discusses). The cause: the model takes part positions from whichever of two files is newer, and a copy does not keep file times, so mine read `design/board_spec.json` and the committed run `kicad/out/placement.json`. The comparison between boards is made within my rerun |
 | Copper balance | Copper share per layer | Top 81.8 %, In1 89.4 %, In2 79.6 %, bottom 85.3 %; each within 1 % of rev A |
 | Solder mask and paste | Openings against pads, from the Gerbers | Mask openings are pads only (733 front, 102 back), so every via is tented on both sides. Paste apertures 610 → 608 (TP2, TP3) |
@@ -171,6 +193,7 @@ with this review's own scripts, which share no code with the build.
 | Netlist rebuilt from the board's Gerbers, by vectors and by gerbv bitmaps | 145 nets, 714 pins, 0 shorts, 0 opens, both ways |
 | What happened to round 2's copper | 1,611 of 1,662 tracks and 345 of 351 vias unchanged. Everything removed or re-netted is on a net that round 3 re-nets |
 | Isolation gaps and spacing, from the Gerbers | The same as round 2 for every pair of domains and every layer. No net in two domains |
+| JLC's limits, row by row from the board file and by KiCad's rule engine; pours refilled | No row under a limit; 0 hits on copper and drill; 15 of 16 pours identical after a refill and the other with the same area |
 | The build script run again in a scratch copy | The same board, object for object |
 
 What it cost, and where a real layout would differ:
@@ -246,10 +269,10 @@ board, `scripts/check_round3.sh` checks any board against a netlist written from
   `gerber_netlist.py`, `raster_netlist.py`, `negative_control.py`, `gerber_image_diff.py`, `copper_model.py`,
   `copper_checks.py`, `via_pad_distance.py`, `via_other_net.py`, `vias_between_pads.py`, `layout_review.py`,
   `rail_path.py`, `test_repair.py`, `rework_room.py`, `mounting_holes.py`, `sharp_corners.py`, `cpl_vs_paste.py`,
-  `thermal_relief.py`, `creepage.py`, `refill_check.py`, `crosstalk_rerun.sh` with `crosstalk_compare.py` and `si_compare.py`, `thermal_compare.py`, `rebuild_round2.sh`, `silk_overlap_kicad.py`, `jlc_table.py`, `jlc_drc.py` with its rule files (`jlc_limits.kicad_dru`,
+  `thermal_relief.py`, `creepage.py`, `refill_check.py`, `crosstalk_rerun.sh` with `crosstalk_compare.py` and `si_compare.py`, `thermal_compare.py`, `rebuild_round2.sh`, `silk_overlap_kicad.py`, `cap_ratings.py`, `jlc_table.py`, `jlc_drc.py` with its rule files (`jlc_limits.kicad_dru`,
   `jlc_limits_teeth.kicad_dru`, `track_angle.kicad_dru`), `closeup.py`, and
-  `check_board.sh` with `check_summary.py`, which run the DRC, the Gerber netlist, the via checks and the comparison
-  on any candidate board. `round3_netlist.py`, `round3_pad_nets.py` and `check_round3.sh` are for section 7.
+  `check_board.sh` with `check_summary.py`, which run the DRC, the Gerber netlist, the via checks, JLC's limits, the
+  mounting holes, the corners, the pour refill and the comparison on any candidate board. `round3_netlist.py`, `round3_pad_nets.py` and `check_round3.sh` are for section 7.
 - [`round3-layout/`](round3-layout/): item 7. The board, the scripts that build and check it, its report and
   pictures, and `verify/` with this review's independent check of it.
 - [`out/`](out/): each script's result as JSON. [`img/`](img/): close-ups.
@@ -286,5 +309,6 @@ changes. What this review can say about those, all verified as stated:
 - **Mounting.** Finding 11 costs nothing to fix on a board that is being changed anyway: 1 mm of clear space
   around each mounting pad.
 - **Checking the result.** `scripts/check_board.sh <board> <work dir> <schematic dir> <netlist>` runs KiCad's DRC with
-  parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, on any board.
+  parity, plots the order files, rebuilds the netlist from them and compares, and runs the via checks, JLC's limits
+  (measured, and as KiCad rules), the mounting-hole and corner checks and the pour refill, on any board.
   `scripts/check_round3.sh` shows how to give it a netlist written from `design.py` when the circuit has changed.
