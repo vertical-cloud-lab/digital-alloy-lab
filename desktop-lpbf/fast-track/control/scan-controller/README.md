@@ -6,8 +6,9 @@
 - gates the laser through an optocoupler, behind two hardware watchdogs and a gate-permit section;
 - sets the laser's power with an isolated 0-10 V output.
 
-The board is drawn, placed and routed. KiCad reports 0 DRC errors, 0 unconnected nets, 0 schematic-parity issues
-and 0 ERC messages. An independent pinout review against the data sheets found five faults that would have stopped
+The board is drawn, placed and routed. KiCad reports 0 unconnected nets, 0 schematic-parity issues and 0 ERC
+messages. Its only DRC errors are the 291 vias in or touching SMD pads, which a rule added on Dec 25 flags
+([below](#jlcpcbs-via-in-pad-hold-dec-24-checks-that-run-before-an-order-goes-out)); KiCad's default rules allow them. An independent pinout review against the data sheets found five faults that would have stopped
 the board working: three isolators with the wrong channel directions, three surge diodes the wrong way round, and the
 buck's on-time resistor tied to 24 V. All five are fixed on the board
 ([below](#found-by-the-pinout-review-fixed-on-this-board)).
@@ -273,6 +274,87 @@ every part on its pads there, but a Replace files upload may not offer it.
   offsets are what `export.py` uses, and their CPL coordinates are in the Dec 21 frame, with Mid Y 100 mm higher.
 
 ![The Dec 21 and new CPLs over the Gerbers](kicad/out/jlc_footprint_check/cpl_on_gerbers.png)
+
+## JLCPCB's via-in-pad hold (Dec 24): checks that run before an order goes out
+
+JLCPCB paused assembly on Dec 24 because vias sit open in SMD pads: 294 of the 343 vias, with no epoxy or copper
+fill and tented on the bottom. Sterling chose to have the five boards assembled as they are. KiCad's DRC had passed
+the board with 0 errors, because it allows a same-net via inside a pad by default. The Dec 23 review found the vias
+but listed them as "inspect later", and on Dec 21 JLCPCB, not our checks, found the PS1/PS2 collision. So the
+export now checks the order files the way an assembler would, and refuses to write them when a check fails.
+
+**The rule.** [`kicad/scan-controller.kicad_dru`](kicad/scan-controller.kicad_dru), which `gen_pcb.py` writes next
+to the board so that a rebuild keeps it. It is Sterling's rule (tested by him with kicad-cli 9.0.8 and again here),
+with the minimum raised from 0.01 to 0.10 mm:
+
+```
+(rule "no via in SMD pad"
+  (severity error)
+  (constraint physical_hole_clearance (min 0.1mm))
+  (condition "A.Type == 'Via' && B.Pad_Type == 'SMD' && !(A.Locked && B.memberOfFootprint('U1'))"))
+```
+
+- `kicad-cli pcb drc --severity-error --exit-code-violations` now exits 5 on the routed board, where it exited 0.
+  The unrouted board gives 0 hits.
+- The minimum has to be above zero, because a hole inside a pad reports 0 mm. It is 0.10 mm because that is JLC's
+  smallest solder-mask web (published): a hole closer to a pad than that has no mask between them that JLC can make,
+  so it is open to the pad's solder too. On this board that adds one via to the 0.01 mm rule's count: the GND via
+  whose hole is 0.036 mm from D5's pad 1 (measured), which JLCDFM reports as "via to pad, 0.03 mm".
+- The one exception is U1's four locked thermal vias, in the LM5164's exposed pad.
+- KiCad's report stops at 199 hits, so the full count comes from a script: **291 vias** (measured). That is the
+  Dec 23 review's 294, less U1's four, plus the D5 via. 283 sit under paste, on 290 pads of 160 parts.
+
+**The checks.** [`kicad/assembly_checks.py`](kicad/assembly_checks.py) runs eleven checks on the board and on the BOM
+and CPL that JLC receives, in about 25 s. Each threshold and its source is in
+[`kicad/out/assembly_checks/SUMMARY.md`](kicad/out/assembly_checks/SUMMARY.md).
+
+| Check | What it catches | This board |
+|---|---|---|
+| `kicad_drc` | Any DRC error, unconnected item or schematic-parity issue, with the custom rules. The via rule's hits belong to the next check | pass |
+| `via_in_smd_pad` | A via whose hole is in an SMD pad or within 0.10 mm of one | **fail: 291** (overridden for this order, below) |
+| `bom_lcsc` | A fitted part missing from the BOM or without an LCSC number; BOM and CPL that disagree | pass |
+| `cpl_landing` | JLC's own footprint, placed from each CPL row as JLC places it, landing off our pads or with pin 1 off pad 1 | pass for 190 of 190 rows; C1's polarity needs a person's look (JLC names its pins only 1 and 2) |
+| `jlc_body_collision` | The body of the part JLC will actually place (its library body for that LCSC number) overlapping another part's body, pads or courtyard | pass (J1's body overhangs the board edge, by design) |
+| `paste` | An SMD pad of a fitted part without paste, paste without a pad, a stencil area ratio under 0.66 | pass (A1's KiCad footprint overprints 43 pads; smallest area ratio 1.18) |
+| `solder_mask` | Copper of another net inside a pad's mask opening; a mask web under 0.10 mm between different-net pads | pass |
+| `tht_smd_spacing` | A through-hole pad closer than 2.5 mm to another part's SMD pad (JLC's wave-soldering guidance) | warn: 19 part pairs, closest 1.43 mm (J4 to R41), the same 19 and 1.43 mm as JLCDFM |
+| `board_edge` | Pads off the board; bodies within 2.5 mm of the edge | warn: 11 parts, the edge connectors (JLC adds process rails) |
+| `fiducials` | No fiducials | warn: none on the board; JLC adds them on its rails |
+| `silk_on_pads` | Silkscreen within 0.15 mm of a pad or hole, which JLC removes | warn: 120 items |
+
+**It catches the earlier boards** (measured, outputs in [`kicad/out/assembly_checks/`](kicad/out/assembly_checks/)):
+- **The board as ordered on Dec 21** fails `jlc_body_collision` with exactly JLC's three collisions: C18 × PS1,
+  C19 × PS1 and C33 × PS2 ([`before-dec21/`](kicad/out/assembly_checks/before-dec21/SUMMARY.md)). Its CPL fails
+  `cpl_landing` too: 46 parts turned 90° or 180°, and every row 100 mm off in Y.
+- **The Dec 21 fix (`f6f40ae`)** fails `cpl_landing` on all 190 rows, for the 100 mm Y offset that JLC's dry run
+  found on Dec 22 ([`cpl-f6f40ae/`](kicad/out/assembly_checks/cpl-f6f40ae/SUMMARY.md)).
+- **The released files** fail only `via_in_smd_pad`.
+
+![JLC's real bodies over our courtyards on the board as ordered Dec 21](kicad/out/assembly_checks/before-dec21/jlc_body_collision.png)
+
+**The gate.** `python3 kicad/export.py` writes the Gerbers, BOM and CPL to a temporary folder and runs the checks
+there. It copies them into `kicad/out/` only if every check passes, or if each failing check has an override that
+names the check and gives a reason. Otherwise it writes nothing and exits 2. Overrides live in
+[`kicad/order-overrides.json`](kicad/order-overrides.json), reviewed in git, or come from
+`--override CHECK="reason"`. An override can pin `max_count`, so a new instance of the same problem still fails.
+Every check and override is saved next to the order files, in
+[`kicad/out/jlc/ORDER-CHECKS.md`](kicad/out/jlc/ORDER-CHECKS.md) with each file's sha256. `export.py check` runs the
+gate on the files already in `out/` and writes only that record; that is how the record for the released files was
+made, without touching them.
+- **This order has one override:** `via_in_smd_pad`, with max_count 291. The boards are being assembled as they are,
+  and [`bring-up/CHECKLIST.md`](bring-up/CHECKLIST.md) covers the risk. Rev A1 moves the vias off the pads.
+- **Tested** (measured): with no override the export refuses and writes nothing. With max_count one below the
+  count it refuses too. With the override, the regenerated BOM and CPL are byte for byte the released ones, and the Gerbers
+  differ only in their creation-date lines.
+
+**Left out of the automatic checks, and why** (details in the summary):
+- **Silkscreen polarity and pin-1 marks.** Judging whether a mark sits at pin 1 needs per-footprint rules and would
+  be guesswork. `cpl_landing` checks pin 1 from JLC's own pin names instead, and `silk_on_pads` flags marks that
+  JLC would clip.
+- **Tall parts next to fine-pitch parts.** JLC publishes no rule, and the board carries no part heights.
+- **JLC's part-to-part spacing table.** Our courtyards and `jlc_body_collision` cover it, and the board has no QFN,
+  QFP or BGA.
+- **Vias near pads for ink-plugged vias.** Our vias are tented, not plugged.
 
 ## Found by the pinout review: fixed on this board
 

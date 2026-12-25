@@ -1,23 +1,23 @@
 {
  "meta": {
-  "generated_utc": "2026-12-25T05:07:24Z",
+  "generated_utc": "2026-12-25T05:23:33Z",
   "board": "desktop-lpbf/fast-track/control/scan-controller/kicad/scan-controller.kicad_pcb",
   "bom": "desktop-lpbf/fast-track/control/scan-controller/kicad/out/jlc/scan-controller-bom.csv",
   "cpl": "/tmp/ac/cpl-f6f40ae.csv",
   "jlc_bodies": "desktop-lpbf/fast-track/control/scan-controller/kicad/jlc_bodies.json (77 LCSC parts)",
-  "runtime_s": 26.7,
+  "runtime_s": 22.9,
   "timings_s": {
-   "kicad_drc": 18.08,
-   "load_board": 2.75,
-   "via_in_smd_pad": 0.38,
-   "fits": 1.13,
-   "cpl_landing+jlc_body_collision": 0.51,
-   "paste": 0.93,
-   "solder_mask": 1.64,
-   "tht_smd_spacing": 0.01,
-   "board_edge": 0.1,
+   "kicad_drc": 15.43,
+   "load_board": 2.08,
+   "via_in_smd_pad": 0.2,
+   "fits": 0.88,
+   "cpl_landing+jlc_body_collision": 0.49,
+   "paste": 1.18,
+   "solder_mask": 1.69,
+   "tht_smd_spacing": 0.0,
+   "board_edge": 0.05,
    "fiducials": 0.0,
-   "silk_on_pads": 1.07
+   "silk_on_pads": 0.8
   },
   "thresholds": {
    "overlap_mm2": 0.01,
@@ -38,7 +38,7 @@
     500
    ]
   },
-  "note": "Current board with the CPL of commit f6f40ae (2026-12-21), whose Mid Y was 100 mm off; fixed in cfd389c0."
+  "note": null
  },
  "results": [
   {
@@ -66,22 +66,22 @@
   {
    "check": "via_in_smd_pad",
    "status": "fail",
-   "count": 290,
-   "summary": "290 of 343 vias have their hole in or touching an SMD pad (283 under paste, 269 in pads of fitted parts) on 289 pads of 159 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
-   "threshold": "0 vias whose hole is within 0.01 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
+   "count": 291,
+   "summary": "291 of 343 vias have their hole in an SMD pad or within 0.10 mm of one (283 under paste, 270 in pads of fitted parts) on 290 pads of 160 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
+   "threshold": "0 vias whose hole is within 0.10 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
    "details": [
     {
      "kind": "counts",
      "vias": 343,
-     "vias_in_smd_pads": 290,
+     "vias_in_smd_pads": 291,
      "under_paste": 283,
-     "in_pads_of_fitted_parts": 269,
+     "in_pads_of_fitted_parts": 270,
      "hole_fully_inside_pad": 276,
      "center_inside_pad": 287,
-     "pads_with_via": 289,
-     "parts": 159,
+     "pads_with_via": 290,
+     "parts": 160,
      "excepted_U1_locked": 4,
-     "annulus_touches_pad_hole_clear": 9,
+     "annulus_touches_pad_hole_clear": 8,
      "by_part": {
       "A1": 32,
       "C1": 1,
@@ -143,6 +143,7 @@
       "D2": 2,
       "D3": 1,
       "D4": 1,
+      "D5": 1,
       "D6": 1,
       "D7": 1,
       "D8": 1,
@@ -247,7 +248,7 @@
     {
      "kind": "drc_crosscheck",
      "drc_via_rule_hits": 199,
-     "script_hits": 290,
+     "script_hits": 291,
      "drc_hits_not_in_script_list": 0,
      "expected_drc_hits_at_least": 199,
      "ok": true,
@@ -974,7 +975,7 @@
      "center_in_pad": true
     }
    ],
-   "details_truncated": 292
+   "details_truncated": 293
   },
   {
    "check": "bom_lcsc",

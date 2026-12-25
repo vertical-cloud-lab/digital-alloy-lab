@@ -53,7 +53,21 @@ BODIES_JSON = os.path.join(HERE, "jlc_bodies.json")
 DEFAULT_DRU = os.path.join(HERE, "scan-controller.kicad_dru")
 VIA_RULE = "no via in SMD pad"
 DRC_CAP = 199                # KiCad reports at most 199 violations of one type (DRC_ENGINE error limit)
-HOLE_TOUCH = 0.01            # mm, same as the DRU rule's physical_hole_clearance min
+HOLE_TOUCH = 0.10            # mm: the DRU rule's physical_hole_clearance min when no .kicad_dru gives one
+#                              (JLC's minimum solder-mask web, published); via_rule_min() reads the board's own
+
+
+def via_rule_min(board_path):
+    """The "no via in SMD pad" rule's minimum hole clearance (mm) from the .kicad_dru next to the board (or the
+    default one), so this check and the DRC use the same number."""
+    for f in (os.path.splitext(os.path.abspath(board_path))[0] + ".kicad_dru", DEFAULT_DRU):
+        if os.path.exists(f):
+            t = open(f).read()
+            i = t.find('(rule "%s"' % VIA_RULE)
+            m = re.search(r"physical_hole_clearance\s*\(min\s*([0-9.]+)\s*mm\)", t[i:]) if i >= 0 else None
+            if m:
+                return float(m.group(1))
+    return HOLE_TOUCH
 MAX_DETAILS = 50
 
 # Thresholds and their sources (read 2026-12-25; "published" = JLCPCB's own pages, "estimate" = our judgment)
@@ -434,8 +448,8 @@ def check_kicad_drc(board_path, tmp_root):
 
 
 # ----------------------------------------------------------------------------- 2. vias in SMD pads
-def check_via_in_smd_pad(B, fitted, drc=None):
-    """Every via whose hole is inside or within 0.01 mm of SMD pad copper (the DRU rule), U1's locked vias excepted."""
+def check_via_in_smd_pad(B, fitted, drc=None, hole_min=HOLE_TOUCH):
+    """Every via whose hole is inside or within hole_min of SMD pad copper (the DRU rule), U1's locked vias excepted."""
     from shapely import STRtree
     from shapely.geometry import Point
     from shapely.ops import unary_union
@@ -446,11 +460,11 @@ def check_via_in_smd_pad(B, fitted, drc=None):
     for v in B.vias:
         hole = Point(v["x"], v["y"]).buffer(v["drill"] / 2, 24)
         ring = Point(v["x"], v["y"]).buffer(v["width"] / 2, 24)
-        cand = tree.query(ring.buffer(HOLE_TOUCH))
+        cand = tree.query(ring.buffer(hole_min))
         inpads = []
         for j in cand:
             p = smd[j]
-            if hole.distance(p["cu"]) < HOLE_TOUCH:
+            if hole.distance(p["cu"]) < hole_min:
                 inpads.append(p)
             elif ring.intersects(p["cu"]):
                 annulus_only.append((v, p))
@@ -504,14 +518,14 @@ def check_via_in_smd_pad(B, fitted, drc=None):
         xnote = " (no DRC run to cross-check)"
     for h in sorted(hits, key=lambda h: (_natkey(h["pads"][0]), h["x"])):
         details.append(dict(kind="via", **h))
-    summ = ("%d of %d vias have their hole in or touching an SMD pad (%d under paste, %d in pads of fitted parts) "
+    summ = ("%d of %d vias have their hole in an SMD pad or within %.2f mm of one (%d under paste, %d in pads of fitted parts) "
             "on %d pads of %d parts; %d locked U1 thermal vias excepted.%s" % (
-                n, len(B.vias), n_paste, n_fit, len(by_pad), len(by_part), len(excepted), xnote))
+                n, len(B.vias), hole_min, n_paste, n_fit, len(by_pad), len(by_part), len(excepted), xnote))
     return result("via_in_smd_pad", status, n, summ,
                   "0 vias whose hole is within %.2f mm of SMD pad copper, U1's locked thermal vias excepted (our DRU "
                   "rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds "
                   "by default (%s), and resin-filled, capped vias (POFV) are standard only from 6 layers (%s, %s)"
-                  % (HOLE_TOUCH, JLC["faq2"], JLC["pcb"], JLC["pofv"]), details)
+                  % (hole_min, JLC["faq2"], JLC["pcb"], JLC["pofv"]), details)
 
 
 # ----------------------------------------------------------------------------- JLC library data (jlc_bodies.json)
@@ -1190,7 +1204,7 @@ def run_all(board_path, bom_csv=None, cpl_csv=None, *, out_dir=None, offline=Tru
     cpl, cpl_dups = read_cpl(cpl_csv) if cpl_csv else (None, [])
     fitted = fitted_refs(B, bom, cpl)
     t = time.time()
-    via = check_via_in_smd_pad(B, set(fitted), drc)
+    via = check_via_in_smd_pad(B, set(fitted), drc, via_rule_min(board_path))
     timings["via_in_smd_pad"] = time.time() - t
     res += [drc, via]
     if bom_csv:
@@ -1298,7 +1312,7 @@ NOTES = [
     "- **kicad_drc / via_in_smd_pad split.** kicad_drc fails on every DRC error, unconnected item and parity issue "
     "except hits of the DRU rule \"no via in SMD pad\"; KiCad reports at most 199 violations of one type, so the other "
     "violations come from a second DRC run with that rule removed. via_in_smd_pad counts the hits itself (same "
-    "semantics: via hole within 0.01 mm of SMD pad copper, U1's four locked thermal vias excepted) and checks that "
+    "semantics: via hole within the rule's minimum, 0.10 mm, of SMD pad copper, U1's four locked thermal vias excepted) and checks that "
     "every DRC hit is in its list and that DRC found at least min(199, its count).",
     "- **Via count reconciliation.** The 2026-12-23 review (`review/2026-12-23/netlist/via_in_pad.json`) found 294 "
     "vias in SMD pads from the Gerbers; that count includes U1's four locked thermal vias, so 294 - 4 = 290, which "

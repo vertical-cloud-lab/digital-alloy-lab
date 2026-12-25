@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25T05:13:07Z",
+ "generated_utc": "2026-12-25T05:24:13Z",
  "board": "scan-controller.kicad_pcb",
  "board_sha256": "b0b17a3a06551484bd569180103d74e950d53aecad7008f88abd0b953b89d019",
  "wrote_order_files": false,
@@ -17,16 +17,16 @@
   {
    "check": "via_in_smd_pad",
    "status": "fail",
-   "count": 290,
+   "count": 291,
    "state": "fail, overridden",
-   "summary": "290 of 343 vias have their hole in or touching an SMD pad (283 under paste, 269 in pads of fitted parts) on 289 pads of 159 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
-   "threshold": "0 vias whose hole is within 0.01 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
+   "summary": "291 of 343 vias have their hole in an SMD pad or within 0.10 mm of one (283 under paste, 270 in pads of fitted parts) on 290 pads of 160 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
+   "threshold": "0 vias whose hole is within 0.10 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
    "override": {
     "check": "via_in_smd_pad",
-    "reason": "JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.",
+    "reason": "JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. 291 = 290 vias with their hole in an SMD pad plus the GND via whose hole is 0.036 mm from D5's pad 1. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.",
     "by": "Sterling (issue 551)",
     "date": "2026-12-24",
-    "max_count": 290,
+    "max_count": 291,
     "source": "order-overrides.json"
    }
   },
@@ -115,12 +115,12 @@
  "overrides_used": [
   {
    "check": "via_in_smd_pad",
-   "reason": "JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.",
+   "reason": "JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. 291 = 290 vias with their hole in an SMD pad plus the GND via whose hole is 0.036 mm from D5's pad 1. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.",
    "by": "Sterling (issue 551)",
    "date": "2026-12-24",
-   "max_count": 290,
+   "max_count": 291,
    "source": "order-overrides.json",
-   "count_now": 290
+   "count_now": 291
   }
  ],
  "files": {

@@ -1,11 +1,11 @@
 # Order checks: scan-controller.kicad_pcb
 
-Written by `kicad/export.py` at 2026-12-25T05:13:07Z. Board sha256 `b0b17a3a0655…`. **Passed:** every check passed or has an override with a reason.
+Written by `kicad/export.py` at 2026-12-25T05:24:13Z. Board sha256 `b0b17a3a0655…`. **Passed:** every check passed or has an override with a reason.
 
 | Check | Result | Count | What it found |
 |---|---|---|---|
 | `kicad_drc` | pass | 0 | 0 DRC errors outside the via rule, 0 unconnected, 0 parity issues; the "no via in SMD pad" rule's 199 hits (KiCad's per-type report cap) are left to via_in_smd_pad. |
-| `via_in_smd_pad` | fail, overridden | 290 | 290 of 343 vias have their hole in or touching an SMD pad (283 under paste, 269 in pads of fitted parts) on 289 pads of 159 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list. |
+| `via_in_smd_pad` | fail, overridden | 291 | 291 of 343 vias have their hole in an SMD pad or within 0.10 mm of one (283 under paste, 270 in pads of fitted parts) on 290 pads of 160 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list. |
 | `bom_lcsc` | pass | 0 | 0 BOM/CPL problems in 190 fitted parts, 84 BOM rows, 190 CPL rows. |
 | `cpl_landing` | warn | 0 | 0 of 190 CPL rows would put JLC's part off our pads or turned (none); taken separately, 0 rows have the wrong position and 0 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 190 land; 1 need a person's look (C1 pin1_unverifiable). |
 | `jlc_body_collision` | warn | 0 | 0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 190 of 190 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board). |
@@ -18,7 +18,7 @@ Written by `kicad/export.py` at 2026-12-25T05:13:07Z. Board sha256 `b0b17a3a0655
 
 ## Overrides
 
-- **`via_in_smd_pad`** (count 290; by Sterling (issue 551), date 2026-12-24, max_count 290; from order-overrides.json): JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.
+- **`via_in_smd_pad`** (count 291; by Sterling (issue 551), date 2026-12-24, max_count 291; from order-overrides.json): JLCPCB paused assembly on 2026-12-24 because vias sit open in SMD pads (no epoxy or copper fill, tented on the bottom). Sterling chose to have the five rev A boards assembled as they are. 291 = 290 vias with their hole in an SMD pad plus the GND via whose hole is 0.036 mm from D5's pad 1. The risk is solder wicking into the vias (opens) and spatter or bridges; bring-up/CHECKLIST.md lists the joints to inspect and the bench tests that find a dangerous fault before any laser is connected. Rev A1 moves every via off the pads.
 
 ## Files
 

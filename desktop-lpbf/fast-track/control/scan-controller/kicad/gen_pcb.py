@@ -315,14 +315,18 @@ def add_zone(board, layer, net, pts, prio=0, name=""):
 
 # Custom DRC rules (KiCad reads <project>.kicad_dru next to the .kicad_pro). KiCad allows a same-net via inside a pad
 # by default, so the released board (294 of 343 vias in SMD pads) passed DRC with 0 errors and JLCPCB paused its
-# assembly on Dec 24 (issue 551). A hole inside a pad reports 0 mm, so the minimum has to be above zero. The one
-# exception is U1's four locked thermal vias (the LM5164's exposed pad, which its data sheet asks for).
+# assembly on Dec 24 (issue 551). A hole inside a pad reports 0 mm, so the minimum has to be above zero. It is 0.10 mm,
+# JLC's minimum solder-mask web (published, jlcpcb.com/capabilities/pcb-capabilities): a hole closer to a pad than
+# that has no mask between them that JLC can make, so it is open to the pad's solder too. Sterling's first draft used
+# 0.01 mm; the step to 0.10 mm adds one via on this board, the GND via whose hole is 0.036 mm from D5's pad 1 (JLCDFM's
+# "via to pad, 0.03 mm"). The one exception is U1's four locked thermal vias (the LM5164's exposed pad, which its
+# data sheet asks for).
 # `kicad-cli pcb drc --severity-error --exit-code-violations` turns it into a gate; the DRC report stops at 199 hits,
 # so assembly_checks.py gives the full count.
 DRU = """(version 1)
 (rule "no via in SMD pad"
   (severity error)
-  (constraint physical_hole_clearance (min 0.01mm))
+  (constraint physical_hole_clearance (min 0.1mm))
   (condition "A.Type == 'Via' && B.Pad_Type == 'SMD' && !(A.Locked && B.memberOfFootprint('U1'))"))
 """
 

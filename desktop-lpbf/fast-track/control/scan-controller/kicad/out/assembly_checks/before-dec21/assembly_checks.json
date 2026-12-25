@@ -1,23 +1,23 @@
 {
  "meta": {
-  "generated_utc": "2026-12-25T05:06:56Z",
+  "generated_utc": "2026-12-25T05:23:09Z",
   "board": "/tmp/ac/before-dec21/scan-controller.kicad_pcb",
   "bom": "/tmp/ac/before-dec21/out/jlc/scan-controller-bom.csv",
   "cpl": "/tmp/ac/before-dec21/out/jlc/scan-controller-cpl.csv",
   "jlc_bodies": "desktop-lpbf/fast-track/control/scan-controller/kicad/jlc_bodies.json (77 LCSC parts)",
-  "runtime_s": 27.7,
+  "runtime_s": 25.3,
   "timings_s": {
-   "kicad_drc": 17.39,
-   "load_board": 2.83,
-   "via_in_smd_pad": 0.42,
-   "fits": 0.81,
-   "cpl_landing+jlc_body_collision": 0.52,
-   "paste": 0.84,
-   "solder_mask": 1.8,
-   "tht_smd_spacing": 0.0,
-   "board_edge": 0.09,
+   "kicad_drc": 14.17,
+   "load_board": 2.65,
+   "via_in_smd_pad": 0.39,
+   "fits": 1.02,
+   "cpl_landing+jlc_body_collision": 0.63,
+   "paste": 1.01,
+   "solder_mask": 1.68,
+   "tht_smd_spacing": 0.01,
+   "board_edge": 0.11,
    "fiducials": 0.0,
-   "silk_on_pads": 1.09
+   "silk_on_pads": 1.14
   },
   "thresholds": {
    "overlap_mm2": 0.01,
@@ -38,7 +38,7 @@
     500
    ]
   },
-  "note": "The board, BOM and CPL as they were before the 2026-12-21 fix (git b14bc1a3^, extracted to /tmp with their schematics; this repo's current .kicad_dru applied). JLCPCB held this order for PS1 and PS2 colliding with nearby parts; jlc_body_collision finds exactly PS1 x C18, PS1 x C19 and PS2 x C33. Its CPL was also 100 mm off in Y and had 46 parts turned 90 or 180 degrees."
+  "note": null
  },
  "results": [
   {
@@ -58,7 +58,7 @@
      "via_rule_capped": true,
      "types_at_report_cap": [],
      "kicad_version": "9.0.8",
-     "dru": "no .kicad_dru next to the board: used scan-controller.kicad_dru"
+     "dru": "board's own .kicad_dru"
     }
    ],
    "via_rule_hits": 199
@@ -66,22 +66,22 @@
   {
    "check": "via_in_smd_pad",
    "status": "fail",
-   "count": 290,
-   "summary": "290 of 343 vias have their hole in or touching an SMD pad (283 under paste, 269 in pads of fitted parts) on 289 pads of 159 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
-   "threshold": "0 vias whose hole is within 0.01 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
+   "count": 291,
+   "summary": "291 of 343 vias have their hole in an SMD pad or within 0.10 mm of one (283 under paste, 270 in pads of fitted parts) on 290 pads of 160 parts; 4 locked U1 thermal vias excepted. DRC's 199 via-rule hits all appear in this list.",
+   "threshold": "0 vias whose hole is within 0.10 mm of SMD pad copper, U1's locked thermal vias excepted (our DRU rule). JLCPCB paused this order on 2026-12-24 for vias in pads; its FAQ says it otherwise proceeds by default (https://jlcpcb.com/help/article/pcb-assembly-faqs-part-2), and resin-filled, capped vias (POFV) are standard only from 6 layers (https://jlcpcb.com/capabilities/pcb-capabilities, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv)",
    "details": [
     {
      "kind": "counts",
      "vias": 343,
-     "vias_in_smd_pads": 290,
+     "vias_in_smd_pads": 291,
      "under_paste": 283,
-     "in_pads_of_fitted_parts": 269,
+     "in_pads_of_fitted_parts": 270,
      "hole_fully_inside_pad": 276,
      "center_inside_pad": 287,
-     "pads_with_via": 289,
-     "parts": 159,
+     "pads_with_via": 290,
+     "parts": 160,
      "excepted_U1_locked": 4,
-     "annulus_touches_pad_hole_clear": 9,
+     "annulus_touches_pad_hole_clear": 8,
      "by_part": {
       "A1": 32,
       "C1": 1,
@@ -143,6 +143,7 @@
       "D2": 2,
       "D3": 1,
       "D4": 1,
+      "D5": 1,
       "D6": 1,
       "D7": 1,
       "D8": 1,
@@ -247,7 +248,7 @@
     {
      "kind": "drc_crosscheck",
      "drc_via_rule_hits": 199,
-     "script_hits": 290,
+     "script_hits": 291,
      "drc_hits_not_in_script_list": 0,
      "expected_drc_hits_at_least": 199,
      "ok": true,
@@ -974,7 +975,7 @@
      "center_in_pad": true
     }
    ],
-   "details_truncated": 292
+   "details_truncated": 293
   },
   {
    "check": "bom_lcsc",
