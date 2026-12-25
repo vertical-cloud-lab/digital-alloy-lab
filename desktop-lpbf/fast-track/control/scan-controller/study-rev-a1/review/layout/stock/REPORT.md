@@ -17,6 +17,13 @@ changed for the better: **the Pico 2 (C41407547) was restocked, from 34 at 09:13
 L1's C83451 is at 970, where it was at 09:13. The largest fall is C1's C45162, 5,307 to 4,787, which is 800 times
 what five boards need. The tables below show the first read.
 
+**A third read at 11:24 UTC, by the repo's own resolver.** `kicad/jlc_parts.py`, run in a scratch copy with patch 01
+applied, read every line again from JLC (the last column of [`stock_reread.csv`](stock_reread.csv)). All 84 lines
+resolve, each with stock for five boards, and the script raises no stock flag. Its only flags are the Pico's two
+notes: Standard assembly only, and X-ray inspection. Under 1,000 at JLC: J2's C77838 460, U50's new number C2859595
+583, L1's C83451 970, the Pico 994. No line moved by more than 5 % since 10:15 except one resistor line that was
+restocked.
+
 ## What should stop an order
 
 | Line | Part | JLC stock | Needed for 5 boards | What to do |
