@@ -58,6 +58,17 @@ def matched(kappa):
     return old, new
 
 
+def tiered_ceiling(kappa):
+    """Mean ceiling from check/tiered_ceiling.txt (check/tiered_ceiling.py), or None."""
+    import re
+
+    f = HERE / "check" / "tiered_ceiling.txt"
+    if not f.exists():
+        return None
+    m = re.search(rf"kappa = {kappa:g}: ceiling ([0-9.]+)%", f.read_text())
+    return float(m.group(1)) if m else None
+
+
 def headline(kappa, out):
     old, new = matched(kappa)
     fig, ax = plt.subplots(figsize=(7.2, 4.6), dpi=200)
@@ -72,7 +83,11 @@ def headline(kappa, out):
             m, se = mean_se(new[k])
             ax.fill_between(X, m - se, m + se, color=col, alpha=0.14, lw=0)
             ax.plot(X, m, color=col, lw=2.2)
-            ends.append((m[-1], f"{lab}, {len(new[k])} seeds", col))
+            ends.append((m[-1], f"{lab}, {len(new[k])} seed{'s' if len(new[k]) != 1 else ''}", col))
+    ceil = tiered_ceiling(kappa)
+    if ceil is not None:
+        ax.axhline(ceil, color=INK2, lw=0.9, ls=(0, (1, 2)))
+        ax.text(40, ceil + 0.8, f"tiered screening's ceiling ({ceil:.1f}%)", fontsize=8, color=INK2, va="bottom")
     rk = "random"
     cr = new.get(rk, old.get(rk))
     if cr is not None:

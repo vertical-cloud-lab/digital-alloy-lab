@@ -171,7 +171,30 @@ The full audit, with code locations, recomputed numbers and what each rerun woul
 
 ## What's left, and how to run it
 
-⟨WHAT'S LEFT⟩
+⟨STATUS OF WHAT FINISHED⟩
+
+Every runner skips cells whose result file exists, so the commands below resume where this session stopped.
+Times are for one run alone on one core of this runner (an Intel Xeon with 2 physical cores and 4 threads; one
+run per thread is about 1.7 times slower than alone).
+
+```bash
+cd benchmarks/bofn-prelim/rerun-651
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BOFN_NO_REC=1
+# 1. any-alloy pKGFN at kappa = 1, the seeds not finished here
+python run_opt.py --kappas 1.0 --seeds 0-19 --kinds pkgfn_free --workers 4
+# 2. kappa = 0 and 0.5, all eight methods, 20 seeds each (the issue's request; none run here)
+python run_opt.py --kappas 0.0 0.5 --seeds 0-19 --kinds tiered random eifn_reuse eifn ei tiered_naive --workers 4
+python run_opt.py --kappas 0.0 0.5 --seeds 0-19 --kinds pkgfn pkgfn_free --workers 4
+# 3. tables and figures
+python analysis.py 1.0 0.5 0.0 > RESULTS.md && python plot_opt.py 1.0 0.5 0.0
+```
+
+- **`bofn-clocked` rerun:** not started. It needs its numpy GP ported to torch (or finite-difference gradients),
+  the search replaced in BOFN, pKGFN, GP-BO, tiered screening and the conventional lab's rounds, and E1 only
+  (seeds 0–9, `kappa` 0 and 1), with each change labeled under the preregistration's "Changes after
+  registration" ([`mrs-audit/README.md`](mrs-audit/README.md), §1.7). For the MRS claim itself it is unlikely to
+  matter (§1.5 there).
+- **Twin:** not rerun, per the issue; see "The MRS numbers" above for what a rerun needs.
 
 ## Reproducing
 
