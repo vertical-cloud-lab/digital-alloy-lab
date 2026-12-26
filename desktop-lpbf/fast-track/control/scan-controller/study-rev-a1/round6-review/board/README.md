@@ -32,8 +32,10 @@ files and makers' data sheets and pushed at 09:59 UTC (commit `f722dab1`), befor
 `round5/`, or round 6's `README.md`, `adversarial/`, `checks/`, `circuit-checks/` and `part-checks/`. Two helper
 reports arrived minutes later and are in its addendum. It is left as written; its corrections are in this file.
 
-Every number comes from code written for this review (`scripts/`, and the helpers' folders). None of the
-repository's own check scripts was run, and none of their saved results was read before the cold list was pushed.
+Every number comes from code written for this review (`scripts/`, and the helpers' folders). None of the rounds'
+own check scripts was run, and none of their saved results was read before the cold list was pushed. The one
+script not mine that I ran is the `pcb-design` skill's order-file check, at the end and only because the request
+named the skill; no number here rests on it.
 Three helpers worked cold on separate parts of the job, never more than two at once; two more then read the earlier
 reviews against my list.
 
@@ -128,10 +130,11 @@ The checks the verdict rests on, each by two methods that share no code:
 2. **After upload, check the form shows 166 x 100 mm** before rails are added (BR-12).
 3. **In the production file, check the rails are on the two 100 mm sides.** The form's own setting puts them on the
    166 mm sides, under J1 to J4 (the order form's note, read live on Dec 25). The remark asks for the short sides.
-4. **In the placement preview, look at five parts.** U20, C81, C82 and R39 are the only placement rows that are not
-   in round 4's file, and R12 is the only row that moved (0.25 mm). Round 4's file is the one JLCDFM matched on
-   Dec 25. The form names U20; the other four are small two-pad parts. Also C1's "+", D3 and C5, and decline any
-   offer to turn D5, D6 or D9, all as the form says.
+4. **In the placement preview, look at 13 parts.** Five differ from round 4's file, the one JLCDFM matched on
+   Dec 25: U20 (a new part on an unchanged row), C81, C82 and R39 (new rows) and R12 (moved 0.25 mm). The form names
+   U20; the other four are small two-pad parts. Eight more differ from the first order's file, which JLCPCB
+   accepted, and are round 5's list: C4, C5, C10 and D3 (moved), R8, R9, U21 and U50 (new part numbers). Also C1's
+   "+", and decline any offer to turn D5, D6 or D9, as the form says.
 5. **Expect a question about the vias.** The remark answers it, but JLCPCB paused the first order on Dec 24 to ask
    about vias in pads (layout review), and the order gate does not test JLCPCB's 0.35 rule for plugged vias. Watch
    for a message after ordering and answer as the remark says.
@@ -164,7 +167,7 @@ PS1's rating (C-6), the 0.94 at the converters (round 4's A3), the pads beside t
 (C-8), the small texts (C-5), U30's capacitor (C-9).
 
 **Earlier conclusions I think are wrong.** None that touches the order. Eleven statements are wrong or stale as
-written; the second helper's report lists where each was found:
+written; the two helpers' reports list where each was found:
 
 | Statement | Where | What I measure |
 |---|---|---|
@@ -292,7 +295,8 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
   differences and 22 warnings, the same 22 as round 4.
 - **The 22 warnings, one by one** (`out/drc_warnings.txt`): 11 are connector outlines drawn to the board edge (J1 5,
   J2 2, J3 2, J4 2), which will be cut off there (BR-13); 8 are silkscreen lines over bare copper (four at J3's and
-  J4's pads, four where a board-level frame crosses pads), which JLCPCB clips at mask openings; 2 are copper
+  J4's pads, four where the sides of a block frame, x 53.2 to 101.1 and y 26.1 to 42.4, pass over pad openings, one
+  of them the edge of D5's pad 2), which JLCPCB clips at mask openings; 2 are copper
   slivers that KiCad gives no position for; 1 is a loose track end 0.10 long on `+3V3` on In2 at (81.18, 30.10).
   Round 4 has the same 22 in the same places. None affects function or assembly.
 - **Each JLCPCB part number against LCSC's record** (`out/bom_identity.csv`): maker, part, value, tolerance, voltage
@@ -340,8 +344,8 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
   The bus passes with two neighbors as well.
 - **Decoupling**, by copper path, pad by pad (`out/decoupling_paths.txt`). Every chip's supply pin has a capacitor
   within 6.3 of copper, except U34 to U36's VCC (8.6 to 10.8) and U30's input (20.6), which are BR-10, and the two
-  converters, whose bulk capacitors are up to 10.2 from their pins (PS2's input; PS1's are 6.9 and 7.2). U20's new capacitors are 5.0 and 6.3 from its
-  two input-side supply pins and 3.2 from its output-side supply pin. Longer paths in the table belong to enable
+  converters, whose bulk capacitors are up to 10.2 from their pins (PS2's input; PS1's are 6.9 and 7.2). U20's new
+  capacitors are 5.0 and 6.3 from its two input-side supply pins and 3.2 from its output-side supply pin. Longer paths in the table belong to enable
   and logic pins tied to a rail (U31 pin 10, U33 pins 2 and 3, U51 pin 2) and to the Pico, which carries its own
   capacitors.
 - **Isolation.** See "Corrections", item 1.
@@ -388,7 +392,7 @@ the two sets of order files row by row:
   7 vias out and 8 in; one via kept in place on another net (`+5V_L` to `GND_L`, which is right: R33 now pulls
   down). The outline, all holes, all 70 board texts and 74 graphics, every zone outline and the other 220 parts are
   identical. The project, rule and library files are byte for byte the same.
-- **Pours.** 11 of the 16 filled pours are identical to the last square millimeter. The other five (LOGIC's on top,
+- **Pours.** 11 of the 16 filled pours are identical (0.000 mm2 of difference). The other five (LOGIC's on top,
   LASER's on all four layers) differ only inside x 80 to 110, y 40 to 85, around the gate parts
   (`out/pour_changes.txt`).
 - **Order files:** Q2's placement row out; C81, C82 and R39's in; R12's moved 0.25 mm; U20's row is unchanged (same
@@ -427,15 +431,15 @@ What JLCPCB could stop to ask about, and where the form already answers:
 | An X-ray fee for the Pico 2 | the form's PCBA row |
 
 I find nothing missing that an order needs. Two things the form could add when it is next written, neither needed:
-the four other rows to look at in the preview (item 4 of "To carry along"), and the size check after upload.
+the other rows to look at in the preview (item 4 of "To carry along"), and the size check after upload.
 
 ## What I could not check
 
 - **JLCDFM and JLCPCB's placement preview** on round 6's files: both need a sign-in. Every landing check here uses
   JLCPCB's library data and its documented rule (the library footprint's origin at the row's point, turned
   counterclockwise). A reel loaded differently from its library drawing would not show. Round 5 notes that 184 of
-  round 4's 190 rows equal rows of the order JLCPCB accepted on Dec 23; round 6's four new rows have no such
-  backing, which is why item 4 of "To carry along" names them.
+  round 4's 190 rows are character for character rows of the first order's file, which JLCPCB accepted; round 6's
+  four new rows have no such backing, which is why item 4 of "To carry along" names them.
 - **The live order form.** That "Tented" is no longer offered, what the form does with rail sides, that JLCPCB
   confirms by itself after 48 and 72 hours, the remark's length limit, and whether rails are V-cut or tabs, rest on
   the order form's notes of Dec 25 or are in no file.
@@ -446,7 +450,7 @@ the four other rows to look at in the preview (item 4 of "To carry along"), and 
 - **Stock on the day.** U20 had 130 at JLCPCB at 09:04 UTC (125 orderable).
 - **The enclosure CAD.** BR-1's fit rests on the installed review.
 - **The models.** The thermal model is the earlier reviews'. Of the crosstalk model I solved the XY bus again and
-  none of its other 140-odd pairs, among them its worst (`ETH_RST` onto `IN4`, 46.7 %), which belongs to the
+  none of its other pairs, among them its worst (`ETH_RST` onto `IN4`, 46.7 %), which belongs to the
   unfitted Ethernet option.
 - **Bias-dependent capacitance, and passives beyond value, rating and package.**
 - **Anything on a bench.** No board exists.
