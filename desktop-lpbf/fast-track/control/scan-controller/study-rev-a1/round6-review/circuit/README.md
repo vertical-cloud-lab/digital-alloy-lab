@@ -215,7 +215,7 @@ What each connector meets, from PR 506, PR 500 and PR 294 as read by a helper an
 | J3 | the laser's BNC and DA-15 | no cable row; the harness waits for the laser's unboxing (S1) |
 | J4 pin 1 | the trace O₂ analyzer's alarm relay | the contact's form and setting are open until the analyzer arrives |
 | J4 pin 2 | a tap on valve G-04's coil | the diode (S3) |
-| J4 pin 3 | the safety relay's auxiliary output | read by the firmware only |
+| J4 pin 3 | the safety relay's auxiliary transistor output, on one node with K3's coil, the Pi's optocoupler and, as an option, the door-sign relay | read by the firmware only. No diode is drawn across those coils either, but K3's 9 mA can put at most 42 V across R43, and 30 mA of coils 141 V, against 200 V (*calculated*, [`out/offboard.md`](out/offboard.md) part 2b). The valve on IN2 is six to ten times over (S3) |
 | J4 pin 4 | the host's heartbeat. PR 506 draws a USB GPIO adapter on the Pi, 20 Hz or more, and leaves its choice open; PR 556 uses a second Pico, 3.3 V at 50 Hz, on a lease from the host | which of the two it is; neither is on a purchase list |
 | J4 pin 5 | the cabinet's 0 V, the same terminal as J1's | so the FIELD barrier is bridged at the cabinet by design |
 | J9 | nothing | the button, its cable and its cutout (S4) |
@@ -419,9 +419,9 @@ whole-machine reviews' findings and change lists.
 ### New, known, missed
 
 - **New from me, all later:** the two gates on one grid under one set of rules (section 3), with the exact reach of
-  what round 6 gives up; the smaller fix for it and why it does not count; L7's short on-times; and the
+  what round 6 gives up; the smaller fix for it and why it does not count; L7's short on-times; the
   open-circuit reading at the laser's gate input, which asks before first light what the whole-machine review's
-  A3 asks at first light (item 3).
+  A3 asks at first light (item 3); and the sum for IN3's node, which comes out inside R43's rating (item 6).
 - **Known already:** every other finding of my cold list. The tables in section 1 give the earlier finding for
   each, with one exception: cold entry 6 (U52's B and CLR on one net is not a row of Nexperia's function table) has
   no row. The best-practices review settled it from Nexperia's logic symbol, and the kit's step 8 shows it. Cold

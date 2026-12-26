@@ -6,6 +6,7 @@ review reached by simulation, plus the wiring of the 24 V entry read from the pa
 
   1. J1 with its two wires swapped in the machine: which parts are in the loop.
   2. J4 pin 2 (IN2) on a valve coil with no diode: voltage on R42 and the energy it takes at switch-off.
+  2b. J4 pin 3 (IN3) on the node of a relay coil: the most that can appear across R43.
   3. J3 pin 1 (GATE_OUT) into the laser's unmeasured input: the three cases that matter.
   4. The firmware heartbeat's window against late ticks.
 
@@ -85,6 +86,24 @@ w("R42 is a 0.25 W part with a 200 V working voltage (LCSC's record). Every row 
   "switch-off of the valve. The likely end is R42 drifting high or opening, which reads as \"valve shut\": no permit. "
   "With a diode across the coil the pin stays within a volt of 0 V. The fix is the diode, at the coil; nothing on "
   "the board.\n")
+
+# 2b. IN3 on the node of K3's coil (added 11:35 UTC on the review day)
+w("## 2b. IN3 (J4 pin 3) on the safety relay's auxiliary output, which also feeds relay K3's coil\n")
+r43 = ohms("R43")
+assert P["D53"].pins == {"1": "FA3", "2": "0V_F"} and P["R43"].pins == {"1": "FIN3", "2": "FA3"}
+w("PR 506's wire list puts IN3 on the safety relay's auxiliary transistor output (wire 330-4), the node that also "
+  "feeds K3's coil, the Pi's optocoupler and, as an option, the door-sign relay K5 (wires 330-1 to 330-3). No "
+  "diode is drawn across those coils either. When the output switches off, the coil current that returns through "
+  f"D53 and R43 ({r43/1e3:.1f} k, 1206) is at most all of it. PR 506's io-list names K3 only as a \"24 VDC "
+  "signal relay\"; the installed review gives 9 mA a coil for it. The other rows are a range for such relays.\n")
+w("| Coil current on the node (assumed) | Coil power at 24 V | Most across R43 | Against 200 V |")
+w("|---|---|---|---|")
+for i in (0.009, 0.019, 0.030):
+    w(f"| {i * 1e3:.0f} mA | {24 * i:.2f} W | {i * r43:.0f} V | {'inside' if i * r43 < 200 else 'OVER'} |")
+w("")
+w(f"R43 stays inside its 200 V up to {200 / r43 * 1e3:.0f} mA of coil current on the node (about 1 W of coils at "
+  "24 V), and the other loads on the node take part of it. A signal relay or two are well under that, where the "
+  "valve on IN2 is six to ten times over. No fix is needed.\n")
 
 # 3. the laser's gate input
 w("## 3. GATE_OUT (J3 pin 1) into the laser's gate input, which nobody has measured\n")

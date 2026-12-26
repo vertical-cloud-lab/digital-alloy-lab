@@ -24,6 +24,18 @@ When the relay opens, the coil's current has one path left: up through D52 and b
 
 R42 is a 0.25 W part with a 200 V working voltage (LCSC's record). Every row is far above that, at every switch-off of the valve. The likely end is R42 drifting high or opening, which reads as "valve shut": no permit. With a diode across the coil the pin stays within a volt of 0 V. The fix is the diode, at the coil; nothing on the board.
 
+## 2b. IN3 (J4 pin 3) on the safety relay's auxiliary output, which also feeds relay K3's coil
+
+PR 506's wire list puts IN3 on the safety relay's auxiliary transistor output (wire 330-4), the node that also feeds K3's coil, the Pi's optocoupler and, as an option, the door-sign relay K5 (wires 330-1 to 330-3). No diode is drawn across those coils either. When the output switches off, the coil current that returns through D53 and R43 (4.7 k, 1206) is at most all of it. PR 506's io-list names K3 only as a "24 VDC signal relay"; the installed review gives 9 mA a coil for it. The other rows are a range for such relays.
+
+| Coil current on the node (assumed) | Coil power at 24 V | Most across R43 | Against 200 V |
+|---|---|---|---|
+| 9 mA | 0.22 W | 42 V | inside |
+| 19 mA | 0.46 W | 89 V | inside |
+| 30 mA | 0.72 W | 141 V | inside |
+
+R43 stays inside its 200 V up to 43 mA of coil current on the node (about 1 W of coils at 24 V), and the other loads on the node take part of it. A signal relay or two are well under that, where the valve on IN2 is six to ten times over. No fix is needed.
+
 ## 3. GATE_OUT (J3 pin 1) into the laser's gate input, which nobody has measured
 
 The board gives +12V_L (11.0 to 13.6 V) through R34 (100 ohm, 0603, 0.1 W), with R35 (10 k) to `GND_L`.
