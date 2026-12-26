@@ -14,6 +14,11 @@ so in the row ("completed"):
 
 Then the lists (no rating, under twice the voltage, lowest) are worked out again. Rows it does not touch stay as
 cap_ratings.py wrote them.
+
+Round 6's copy differs from round 4's in one thing: the stock table can have two lines for one part number (C14663 is
+there as "100nF" and, for C52, as "100nF X7R"), and round 4's copy kept only the last line it read, so a new 100 nF
+capacitor (C81, C82) found "100nF X7R", not its own value text, and stayed without a rating. This copy keeps every
+line and takes the one whose value text is the capacitor's.
 """
 import csv
 import json
@@ -30,7 +35,7 @@ for row in csv.DictReader(open(stock)):
     m = re.search(r"Voltage Rating=([0-9.]+)\s*(k?)V", row.get("jlc_attributes") or "")
     volts = float(m.group(1)) * (1000 if m and m.group(2) == "k" else 1) if m else None
     first = row["designators"].replace('"', "").split(",")[0].strip()
-    by_lcsc[row["lcsc"]] = {"rated_V": volts, "bom_text": row["comment"], "as": first}
+    by_lcsc.setdefault(row["lcsc"], {})[row["comment"]] = {"rated_V": volts, "bom_text": row["comment"], "as": first}
 parts = {p.ref: p for p in D.PARTS}
 res = json.load(open(ratings))
 done = []
@@ -39,9 +44,8 @@ for r in res["rows"]:
     if p is None:
         continue
     notes = []
-    if r["rated_V"] is None and p.lcsc in by_lcsc and by_lcsc[p.lcsc]["bom_text"] == p.value \
-            and by_lcsc[p.lcsc]["rated_V"]:
-        t = by_lcsc[p.lcsc]
+    if r["rated_V"] is None and p.value in by_lcsc.get(p.lcsc, {}) and by_lcsc[p.lcsc][p.value]["rated_V"]:
+        t = by_lcsc[p.lcsc][p.value]
         r.update(rated_V=t["rated_V"], lcsc=p.lcsc, bom_text=p.value)
         notes.append(f"rating taken from the stock table's line for the same part number ({p.lcsc}, there as {t['as']})")
     if getattr(p, "domain", None) == "FIELD" and r["how"].startswith("a logic signal") and (r["at_most_V"] or 0) < 24.0:

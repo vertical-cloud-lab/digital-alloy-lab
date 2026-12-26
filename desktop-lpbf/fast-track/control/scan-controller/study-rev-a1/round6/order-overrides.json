@@ -1,9 +1,9 @@
 {
-  "note": "Overrides for export.py's order gate, round 4 (issue 551). Each one names a check, says why it may fail for this order, and pins max_count, so a new instance of the same problem still stops the export. export.py saves every override it used next to the order files (ORDER-CHECKS.md and order-checks.json). Rev A's override for vias in pads is gone: round 4 has none.",
+  "note": "Overrides for export.py's order gate, round 6: the one override round 4 has (issue 551), unchanged but for this wording. Each one names a check, says why it may fail for this order, and pins max_count, so a new instance of the same problem still stops the export. export.py saves every override it used next to the order files (ORDER-CHECKS.md and order-checks.json). Rev A's override for vias in pads is gone: rounds 4 and 6 have none.",
   "overrides": [
     {
       "check": "paste",
-      "reason": "Round 4, like round 2, leaves the Pico's TP2 and TP3 pads (USB DM and DP, 0.5 mm apart, no net) without solder paste on purpose, so they cannot bridge. The Pico 2 data sheet (section 3.2) lets unused test points stay unconnected. Any other pad without paste still stops the export. This is the layout review's patch 02 (review/layout/fixes/02-order-gate-bare-test-pads.patch).",
+      "reason": "Round 6, like rounds 2 and 4, leaves the Pico's TP2 and TP3 pads (USB DM and DP, 0.5 mm apart, no net) without solder paste on purpose, so they cannot bridge. The Pico 2 data sheet (section 3.2) lets unused test points stay unconnected. Any other pad without paste still stops the export. This is the layout review's patch 02 (review/layout/fixes/02-order-gate-bare-test-pads.patch).",
       "by": "layout review, PR 653 (to be confirmed by Sterling)",
       "date": "2026-12-25",
       "max_count": 2

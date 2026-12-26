@@ -755,7 +755,14 @@ def round6_edits(board, tpl):
     LOG.setdefault("references_to_place", []).append("D5")
 
     # logic side: IN (pin 1), VCCI (pins 2 and 3), GND (pin 4)
-    add_track(board, "GATE_IN", F, [(103.17, 42.56), (103.17, 43.2), (103.805, 43.835), (103.805, 44.675)], 0.2)
+    # R12 stands 0.25 mm further north. Where round 4 has it, its pad 2 (GATE_IN) is 0.815 mm from the new pin 2's
+    # pad (+3V3), and a solder bridge between those two holds the request on (the gate would follow ARM alone). At
+    # 1.065 mm the pair is outside the 1.0 mm within which the fault list takes two parts' pads as a bridge candidate.
+    # Its two GATE_FINAL tracks end 0.25 mm south of pad 1's middle, inside the pad, and its reference text moves
+    # with it and keeps its place beside it
+    move_footprint(board, "R12", 103.17, 41.485, why="pad 2 (GATE_IN) 1.065 mm from U20 pin 2 (+3V3) instead of 0.815 mm")
+    LOG["references_to_place"].remove("R12")
+    add_track(board, "GATE_IN", F, [(103.17, 42.31), (103.17, 43.2), (103.805, 43.835), (103.805, 44.675)], 0.2)
     add_track(board, "GATE_IN", F, [(106.0, 42.625), (104.79, 43.835), (103.805, 43.835)], 0.2)
     add_track(board, "GND", F, [(106.0, 40.975), (106.0, 40.2), (106.2, 40.0)], 0.3)
     add_via(board, "GND", 106.2, 40.0, tpl)

@@ -23,6 +23,7 @@
 #   ORDER_PATCHES="a.patch b.patch"   patches applied to the scratch copy of the source folder before the order gate
 #                          (paths inside them as in the repo, under .../scan-controller/kicad/)
 #   PLACEMENT_RULES, PLACEMENT_BASELINE, STOCK_CSV   other files for the placement gate and the capacitor ratings
+#                          (the rule file defaults to <source dir>/placement-rules.json when that file is there)
 set -uo pipefail
 [ $# -eq 4 ] || { sed -n '2,5p' "$0"; exit 2; }
 LABEL=$1; PCB=$(realpath "$2"); SRC=$(realpath "$3"); RES=$(realpath -m "$4")
@@ -33,7 +34,11 @@ PY=/usr/bin/python3
 export PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
 W=${R6_SCRATCH:-/tmp/r6checks}/$LABEL
 JOBS=${JOBS:-4}; ONLY=${ONLY:-}; SKIP=${SKIP:-}
-RULES=$(realpath "${PLACEMENT_RULES:-$ST/review/placement/rules/scan-controller.json}")
+# the source folder's own rule file if it has one (round 6: layout/placement_rules.py writes it, because six of the
+# placement review's rules name round 4's gate nets), else the placement review's
+RULES_DEFAULT=$ST/review/placement/rules/scan-controller.json
+[ -f "$SRC/placement-rules.json" ] && RULES_DEFAULT=$SRC/placement-rules.json
+RULES=$(realpath "${PLACEMENT_RULES:-$RULES_DEFAULT}")
 BASELINE=$(realpath "${PLACEMENT_BASELINE:-$ST/review/placement/out/round2.json}")
 STOCK=$(realpath "${STOCK_CSV:-$ST/review/layout/stock/bom_stock.csv}")
 [ -f "$PCB" ] || { echo "no board at $PCB"; exit 2; }

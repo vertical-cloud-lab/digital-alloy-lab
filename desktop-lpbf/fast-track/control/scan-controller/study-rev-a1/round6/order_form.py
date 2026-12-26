@@ -84,6 +84,9 @@ def main():
           f"Written by `order_form.py` on {now} from the files in this folder. Nothing has been ordered, and nobody signed in to",
           "JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,",
           "the BOM and the placement file.", "",
+          "Round 6 is round 4's board with one chip changed at the laser gate (U20 is a UCC5304DWVR, C2878299), so this form is",
+          "round 4's with round 6's files and counts. Every setting is the same. Where a row cites \"adversarial pass N\" or",
+          "\"round 5\", those are round 4's passes and round 5's reviews in `../../ROUNDS.md`.", "",
           "## The three files to upload", "", "| File | sha256 |", "|---|---|"]
     for f in ("scan-controller-gerbers.zip", "jlc/scan-controller-bom.csv", "jlc/scan-controller-cpl.csv"):
         L.append(f"| [`{f}`]({f}) | `{sha(ORDER / f)}` |")
@@ -163,10 +166,11 @@ def main():
     else:
         L += ["No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section."]
     L += ["", "## Not on the form", "",
-          "- JLCDFM ran twice on round 4 (Dec 25; checks only, nothing ordered): its board check at 13:09 UTC on an export from before",
-          "  the last silkscreen change, and its assembly check at 15:05 UTC on the zip from before adversarial pass 2's paste change,",
-          "  which differs from this one only in the paste layer. Neither saw this zip: run the board check on it again on the day.",
-          "  In the assembly check all 85 BOM lines matched. The red results to expect:",
+          "- **JLCDFM has not seen round 6's files:** it needs a sign-in, and round 6 was built without one. Run its board check and its",
+          "  assembly check on this zip, BOM and placement file on the day, and look at U20 in the placement preview: it is the one",
+          "  footprint JLCDFM has not seen on this board (a wide SOIC-8; `out/jlc_footprint_check/` fits JLCPCB's own footprint to",
+          "  the pads, pin 1 on pad 1). JLCDFM ran twice on round 4 (Dec 25; checks only, nothing ordered), where all 85 BOM lines",
+          "  matched. The red results to expect, from those runs:",
           "  \"Lead to hole distance\" at U1's four thermal vias; connectors at the board edge; the Pico's edge pads; and J1's leads read",
           "  as 0.56 mm too short, a false alarm (JLCPCB's 3D model for J1 is of another part; the maker's drawing gives 4.10 mm pins",
           "  through a 1.6 mm board). See `../../ROUNDS.md`, \"Order files\".",
@@ -177,7 +181,8 @@ def main():
           "  edge pads, and check continuity from C8 pad 2 to R1 pad 2 (C8 reaches the feedback node through a via 0.95 mm from the",
           "  edge). JLCPCB also offers to remove the rails, for a fee (adversarial passes 4 and 5).",
           "- The silkscreen still wants a person's look before the order: `out/silkscreen_top.png` draws the top side as JLCPCB would",
-          "  print it, and `layout/build_log.json` lists every text and where it went.", ""]
+          "  print it. Round 6 keeps round 4's texts and prints five references again (U20, D5, C81, C82, R39);",
+          "  `layout/build_log.json` says where each went.", ""]
     (ORDER / "ORDER-FORM.md").write_text("\n".join(L))
     print(f"order/ORDER-FORM.md: {len(bom)} BOM rows, {len(cpl)} placement rows, {len(vias)} vias ({len(in_heat)} in U1's pad, {in_pads} in pads in all)")
 

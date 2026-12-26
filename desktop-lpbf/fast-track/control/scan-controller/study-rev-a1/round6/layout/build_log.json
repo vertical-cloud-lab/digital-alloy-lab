@@ -733,6 +733,21 @@
    }
   },
   {
+   "action": "moved",
+   "ref": "R12",
+   "from": [
+    103.17,
+    41.735,
+    -90.0
+   ],
+   "to": [
+    103.17,
+    41.485,
+    -90.0
+   ],
+   "why": "pad 2 (GATE_IN) 1.065 mm from U20 pin 2 (+3V3) instead of 0.815 mm"
+  },
+  {
    "action": "deleted",
    "kind": "track",
    "net": "NGATE",
@@ -883,14 +898,14 @@
   },
   {
    "net": "GATE_IN",
-   "from": "(103.17, 42.56)",
+   "from": "(103.17, 42.31)",
    "to": "(103.805, 44.675)",
    "by": "hand",
    "layers": [
     "F.Cu"
    ],
    "width": 0.2,
-   "length_mm": 2.38,
+   "length_mm": 2.63,
    "vias": 0
   },
   {
@@ -1207,7 +1222,7 @@
    "layer": "F.Cu",
    "start": [
     103.17,
-    42.56
+    42.31
    ],
    "end": [
     103.17,
@@ -1843,6 +1858,6 @@
   "OPTO_G_A",
   "ARM_L"
  ],
- "board_sha256": "a3cff3187e72c45e6c3a0d20549ac8cea006d183b43c290252d0d26cf99777e2",
+ "board_sha256": "462ec1710ce0d94e70b3869af835f2c6339ded7f620085fe596541dfd4fe7749",
  "same_bytes_as_round_4s_board": false
 }

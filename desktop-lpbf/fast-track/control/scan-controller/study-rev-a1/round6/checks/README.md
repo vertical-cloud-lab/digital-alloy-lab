@@ -88,6 +88,23 @@ board (vias, nets, texts) are never flagged. All `review/...` scripts below are 
 | 11. Silkscreen | Exact counts from the board file (KiCad's DRC list stops at 199): texts under 1.0 mm high and under 0.15 mm stroke; texts whose boxes overlap or whose drawn strokes touch another text; texts crossing an outline; texts and outline strokes that lie partly in a solder-mask opening, which the plot clips. "Texts and strokes clipped, together" is checked item by item against KiCad's own list (`silk_over_copper`, "silkscreen clipped by solder mask"), reference texts by name. Second ways beside it: KiCad's overlap test and text rules, the layout review's `test_repair.py`, and the order gate's `silk_on_pads`. Test points, two counts: `test_repair.py` takes any label in a 4 by 3 mm window around the test point, whatever it says; `tools/silk_checks.py` asks whether the label beside it is its own name (its net or value): a label with that name within 2 mm of the pad's copper, no other label nearer to the pad, and no other test point nearer to that label. The last row lists test points with another label within 2 mm that is nearer than their own name | `tools/silk_checks.py`; `review/layout/scripts/silk_overlap_kicad.py`, `jlc_drc.py` with `review/best-practices/fixes/silkscreen-text.kicad_dru`, `test_repair.py` |
 | 12. Courtyards, capacitors, placement file | Courtyard overlaps; fitted capacitors rated under twice their working voltage, from the layout review's stock table, with a row for capacitors whose value or part number in the source dir's `design.py` is not the one in that table; each two-pad part's placement point against the middle of its paste openings, for both placement files of row 3. The refill row compares pour areas before and after KiCad refills them; the count of pours with any vertex changed is shown but not compared, because KiCad's filler does not return the same vertices every time (round 2: one pour in most runs, two in some, areas equal to 0.0001 mm²) | `review/layout/scripts/courtyards.py`, `cap_ratings.py`, `tools/cap_ratings_parts.py`, `cpl_vs_paste.py` |
 
+## Round 6's three own points
+
+- **The placement gate reads `../placement-rules.json`,** written by `../layout/placement_rules.py`, not the placement
+  review's rule file. Six of that file's rules name round 4's gate nets or U20's old pins (`OPTO_G_A`, `NGATE`, `ARM_L`,
+  C47 at U20 pin 8), so the gate could not evaluate them, and it had no rule for C81, C82 and R39. The copy writes those
+  six again for round 6's nets with their kind, level and limits unchanged, and adds three. With the placement
+  review's own file the gate exits with 2 (4 rules not evaluated, 3 parts without a rule); with the copy it passes.
+  `run_checks.sh` takes `<source dir>/placement-rules.json` when that file is there.
+- **The crosstalk rows "largest rise" show 33.4 % for `GATE_L` onto `DAC_OUT`,** where round 4 had 8.3 % for `NGATE`
+  on the same copper. The model gives a net it has no entry for the drive of any laser-side logic output, 5 V in
+  2.5 ns; `NGATE` was in its table at 5 V in 10 ns. `GATE_L` is 3.9 V from 3.2 kΩ into about 10 pF, an edge of about
+  70 ns. `tools/si_gate_l.py` enters that in a scratch copy of the model and runs it again on the same geometry:
+  `GATE_L` onto `DAC_OUT` is then 0.9 % of its limit, and `GATE_OUT` onto `GATE_L`, with `GATE_L`'s 3.2 kΩ as the
+  victim's source, 4.6 % (`round6/raw/crosstalk_gate_l_drive.json`). The table keeps the model's own number.
+- **`tools/cap_ratings_new_parts.py` differs from round 4's copy** in how it reads the stock table when one part
+  number has two lines (its header says how). Without that, C81 and C82 showed as "no rating found".
+
 ## What these checks cannot see
 
 - The buck models (`sim_buck.py`, `buck_rail.py`), the thermal power figures, the signal-integrity drive data and the
@@ -116,6 +133,7 @@ board (vias, nets, texts) are never flagged. All `review/...` scripts below are 
   table lists ratings by rev A's designators, so a new capacitor gets its rating from the table's line for the same
   part number, and a FIELD-domain capacitor between two signal nets is held against the 24 V field supply instead of
   5 V. Each row it touches says so (`completed`). With no such capacitor on the board it changes nothing.
+- `tools/si_gate_l.py`: the crosstalk model once more with `GATE_L`'s own drive (see "Round 6's three own points").
 - `make_table.py`: `TABLE.md` from three `summary.json` files.
 - `round6/`: results (`summary.json`, `raw/`, `timings.tsv`). Rev A's, round 2's and round 4's are in
   `../../round4/checks/`, with round 4's item 6 variant (built, checked, not kept; described in its README).
