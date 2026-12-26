@@ -97,6 +97,25 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
   installed review's cable study is the place for the rest. 24 V on J4 pin 4 is in L9.
 - **A shorted output on each connector.** L9. J4 and J1 are inputs.
 
+**Limits I did not compute myself.** `limits.py` covers the rails, the new gate parts, the field inputs, the two
+outputs, the STATUS pair, the timers and the fuse. It is not a row for each of the 229 parts. For the rest I rely
+on the data-sheet notes a helper made at the start (maker's text against `design.py`, part by part). Its flags
+that are not in the tables of section 1 are these. All but the last are in an earlier review, none changes
+anything, and the first version of this report left them out:
+
+| Part | What the data sheet says against the board (the helper's reading; not recomputed by me) | Known from |
+|---|---|---|
+| U30, C20 | AMS's sheet names a 22 µF tantalum on the output for stability, and C20 is ceramic. With every tolerance at its bad end `+5V_H` leaves U30 less than its 1.3 V of dropout, so `+3V3_H` can sag by a few tens of mV | round 5 (C20 and its margin table), the best-practices review (PW6), the Dec 23 review (item 4) |
+| U50 | Plain 74LVC inputs on optocoupler collectors with 10 kΩ pull-ups: edges of about 85 µs where TI asks for 10 ns/V. Chatter there can only clear the permit latch | the best-practices review (LG4), the Dec 23 review, round 5 |
+| L1 | Saturates at 1.65 A against a peak current limit of up to 1.75 A in the buck. Only with the 5 V output overloaded | round 5's margin table |
+| C7, C8 | The buck's ripple network: C7 is 1 % under TI's equation for its least value, and C8 is X7R where TI uses C0G | the best-practices review (PW7), `design/spec.md` |
+| C34 and the other 10 µF parts | 25 V X5R parts: about 2 µF is left at 12 V, so C34 is a small bulk capacitor on `+12V_L` | round 5, the best-practices review (S8) |
+| The Pico | Erratum E9: on an A2 chip a pad with its input on sources about 120 µA | the best-practices review, round 5 (C2) |
+| C82 | 100 nF at U20's output-side supply pin. TI's tables are taken with 1 µF there, and its layout section suggests about 10 µF with 100 nF. The rail also has C34 and three 1 µF parts, and U20 drives only a 14.7 kΩ divider, so I see no consequence | not raised in the reviews I read; how near C34 sits is the board review's |
+
+Three earlier reviews asked for a scope on `+3V3_H` at bring-up (clean start, no oscillation, a load step). That
+check is in neither the kit nor the bench list today: no step reads TP30 (item 8).
+
 ### Item 2. Every IC pin
 
 [`checks/pins.py`](checks/pins.py), [`out/pins.md`](out/pins.md), *measured on the files* against pin tables read
@@ -504,11 +523,12 @@ writes `second/results.json`. None of the repo's own check scripts was run.
   repository.
 - **Order of reading.** Cold: `round6/design.py`, `design/spec.md`, the data sheets and notes on PR 556's firmware.
   Two things I could not avoid seeing first: the PR thread's earlier comments, and `design.py`'s own comments.
-- **Helpers.** Two at a time was the rule. My first two each started helpers of their own, so five ran for about
-  18 minutes; I stopped the three extras at 09:06 UTC. One read the data sheets; one read the five PRs for what
-  each connector meets, with the helpers it had started. Their red flags were checked against the earlier reviews:
-  all were known. Later, never more than two at once: one wrote the second sweep ([`second/`](second/)), and one
-  checked this report against its sources, line by line.
+- **Helpers.** Two at a time was the rule. My first two each started helpers of their own, so five ran for about 18
+  minutes; I stopped the three extras at 09:06 UTC. One read the data sheets; one read the five PRs for what each
+  connector meets, with the helpers it had started. Their red flags were checked against the earlier reviews: all
+  were known. The data-sheet helper listed 22; those that bear on a limit are in section 1's tables, in item 1's
+  last table, or under the item of section 2 they belong to. Later, never more than two at once: one wrote the
+  second sweep ([`second/`](second/)), and one checked this report against its sources, line by line.
 - **That fact-check** found 34 things to correct: 5 wrong, 7 not supported by the source named, 22 imprecise. None
   changes a finding, a level or the verdict, and all are corrected in this file. The ones that were numbers or
   labels: U22's typical dissipation is 160 mW, not 178 mW (I had taken 3.5 mA for its own current where UMW gives 2
