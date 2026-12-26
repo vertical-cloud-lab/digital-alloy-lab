@@ -130,7 +130,8 @@ def main():
           "| Quantity | your choice | stock is read for 5 boards (below) |",
           "| Everything else | the form's defaults | FR-4, green mask, white silkscreen, 1 design, single pieces, no impedance control, no castellated holes, no edge plating |",
           "| Placement preview | look at D3 and C5 (both are turned from rev A), and at C1's polarity (the order gate cannot verify "
-          "pin 1 of that can). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three "
+          "pin 1 of that can). Look at U20, the one footprint new in round 6: its pin 1 (IN) is at the top right of the part, "
+          "beside the printed triangle, with JLCPCB's footprint turned 180° (round 6's pass 1, L7). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three "
           "LEDs anode first, and the placement file already puts the cathode on the ground pad (layout review, finding 10) "
           "| layout review; `jlc/ORDER-CHECKS.md` |",
           ""]

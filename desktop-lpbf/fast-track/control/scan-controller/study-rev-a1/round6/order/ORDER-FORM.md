@@ -1,6 +1,6 @@
 # Round 6: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-26 06:59 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-26 07:29 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -46,7 +46,7 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 | Mark on PCB (JLCPCB's order number) | your choice: "Remove Mark" (a small fee), or JLCPCB's own place | the board has no `JLCJLCJLCJLC` text, so "Specify position" is not available (round 5's board review, C-4) |
 | Quantity | your choice | stock is read for 5 boards (below) |
 | Everything else | the form's defaults | FR-4, green mask, white silkscreen, 1 design, single pieces, no impedance control, no castellated holes, no edge plating |
-| Placement preview | look at D3 and C5 (both are turned from rev A), and at C1's polarity (the order gate cannot verify pin 1 of that can). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three LEDs anode first, and the placement file already puts the cathode on the ground pad (layout review, finding 10) | layout review; `jlc/ORDER-CHECKS.md` |
+| Placement preview | look at D3 and C5 (both are turned from rev A), and at C1's polarity (the order gate cannot verify pin 1 of that can). Look at U20, the one footprint new in round 6: its pin 1 (IN) is at the top right of the part, beside the printed triangle, with JLCPCB's footprint turned 180° (round 6's pass 1, L7). If the preview offers to turn D5, D6 or D9, decline: JLCPCB's library numbers those three LEDs anode first, and the placement file already puts the cathode on the ground pad (layout review, finding 10) | layout review; `jlc/ORDER-CHECKS.md` |
 
 ## Stock
 
