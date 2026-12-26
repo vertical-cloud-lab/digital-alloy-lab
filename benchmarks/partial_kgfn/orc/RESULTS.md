@@ -918,7 +918,10 @@ taking logs (`analyze.py`), and the floor's effect is one run: seed 15 of the lo
 from 2.6e-6 to 2.7e-8 at its last batch. With the regrets as recorded, q = 2 is -0.27 [-0.59,
 +0.04] (p = 0.09). A rank test (Wilcoxon) gives p = 0.03 with the floor and 0.05 without it, and
 without seed 45, where the local-starts run stayed at 0.17, the floored result is -0.22 [-0.44,
--0.01] (p = 0.050).
+-0.01] (p = 0.050). The default-start column pairs `sample_around_best` with the first session's
+`pending` runs, from before the qLogEI fix; against the default-start runs on the fixed code
+(`_logmax`), the like-for-like arm, it is -1.00, -1.44 and -0.83 at q = 2, 4 and 8 (10, 28 and 7
+times), the same conclusion.
 
 **Against the criterion** (intervals spanning 0 at every q would let it replace the helper): missed
 at q = 2 with the floor, where `sample_around_best` looks better, and met without it. No interval
@@ -1119,7 +1122,9 @@ How much of the lead at 16 is left at 24, on the same seeds (the per-seed change
    both scores, and 1.3 times ahead of C's runs with an interval reaching 0.
 3. **The shared atomization cost does not drive it.** At $20 instead of $200 a composition, pKGFN
    (a) atomizes more in its first 3 h 10 min (26 powders over the 48 runs instead of 1) and ends
-   level with the file's costs (+0.02 [-0.09, +0.12] at 2; -0.03 at 4).
+   level with the file's costs (+0.02 [-0.09, +0.12] at 2; -0.03 at 4). Those budgets count each
+   arm's own full passes (871 against 1051), so at 2 and 4 the atomization-20 arm had spent 17%
+   less; the conclusion doesn't depend on it.
 4. **Partial evaluations pay off most in the middle of the budget.** pKGFN's regret falls
    fastest early, while it spends on single tracks and pads, and flattens after about 20 full
    evaluations: (a)'s refined regret is 4.7, 3.6 and 3.5 ×10⁻³ at 16, 20 and 24, while EIFN keeps

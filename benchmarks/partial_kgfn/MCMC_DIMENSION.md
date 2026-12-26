@@ -192,18 +192,18 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    run bought changed the recommendation in none of its fantasies). Its 8 fantasies and 257 inner
    points are kept for cost: a probe with 32 fantasies or 1025 inner points took 3.5 times the
    acquisition time and changed the choices (32 fantasies chose 159 CALPHAD steps where the base
-   runs chose 110), and with 8 seeds over at most 2 full evaluations it could not have shown a
-   change in regret under about 2 times.
+   runs chose 110), and with 4 to 8 seeds over at most 2 full evaluations it could not have shown
+   a change in regret under about 2 times.
 
    **PR 468 checked the two gaps written down beforehand** (2026-12-25,
    [`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-check-2026-12-25-pkgfns-candidate-search-and-random-search);
    see the caveats). Random search barely improves on the design's recommendation, and both
    methods end 3 to 6 times below it at 24. Random single steps do no better than random whole
    passes, so what matters is which steps pKGFN buys: 86% of its single tracks are at or near
-   its current recommendation. A full candidate search for pKGFN (every eligible parent, gradient-refined
-   inputs) changes its choices but left atomization 11 to 71 times below the chosen group out of
-   sample, so most screened compositions would still stop at CALPHAD (an estimate of 97 to 99%),
-   as they should here. Its effect on the lead over EIFN is untested.
+   its current recommendation. A full candidate search for pKGFN (every eligible parent,
+   gradient-refined inputs) changes its choices but left atomization 11 to 71 times below the
+   chosen group out of sample, so most screened compositions would still stop at CALPHAD (an
+   estimate of 97 to 99%), as they should here. Its effect on the lead over EIFN is untested.
 
 ## Using it
 
@@ -775,7 +775,8 @@ local starts, which went from 2.6e-6 to 2.7e-8 at its last batch): with the regr
 it is -0.27 [-0.59, +0.04] (p = 0.09). A rank test (Wilcoxon) gives p = 0.03 with the floor and
 0.05 without, and without seed 45, where the local-starts run stayed at a regret of 0.17, the
 floored result is -0.22 [-0.44, -0.01] (p = 0.050). Against BoTorch's default starts it ends 4.5
-to 16 times lower at every q. Eight local-start runs per q, rerun at this session's commit,
+to 16 times lower at every q (7 to 28 times against the like-for-like default-start runs, those on
+the fixed qLogEI, tag `_logmax`). Eight local-start runs per q, rerun at this session's commit,
 reproduced the first session's regret histories exactly, so the pairing across sessions holds.
 The criterion as written (intervals spanning 0 at every q) is missed at q = 2 with the floor and
 met without it. Either way `sample_around_best` is nowhere worse, so it can replace
@@ -1103,8 +1104,9 @@ Answered by issue 464's ORC sessions (2026-12-16, 2026-12-17, 2026-12-20 and 202
   is the right choice on this problem: composition and powder barely affect the outcome (the best
   of a seed's design powders is within 0.4e-3 of the optimum, and the powder accounts for 8% of
   either arm's final regret), so it can't test staged screening. The lead comes from 4.3 times the
-  melt-pool measurements at equal cost (recommendation 9). A 10 times cheaper atomization ($20) gave more powders early (26 instead of 1) and the same regret,
-  so the shared cost does not drive it.
+  melt-pool measurements at equal cost (recommendation 9). A 10 times cheaper atomization ($20)
+  gave more powders early (26 instead of 1) and the same regret, so the shared cost does not
+  drive it.
 - **How far does a pKGFN step's peak memory grow?** With `--chunk 2` and the allocator settings,
   the 25 full-budget (a) runs that finished first peaked at 9.7 to 16.0 GiB (8.9 to 20.4 GiB by
   Slurm's count, with the died runs), and the 23 resumed runs at 11.7 to 24.1 GiB, so 32 GB was
