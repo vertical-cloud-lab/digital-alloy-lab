@@ -7,8 +7,8 @@ board layout and order files are the other review, in [`../board/`](../board/). 
 folder was edited, nothing was ordered, no vendor was contacted.
 
 **Verdict, from the circuit's side: order round 6 as it is.** Its gate cannot come on without a request at any
-combination of supply voltages I could construct, where round 4's could on paper at about four in ten of them; the
-one protection it gives up needs a second fault and shows on `LASER_PG`; and I found nothing on the board that
+combination of supply voltages I could construct, where round 4's can, on paper, over wide bands of them. The one
+protection it gives up needs a second fault and shows on `LASER_PG`. And I found nothing on the board that
 `ROUNDS.md`'s bench list does not already catch before a laser is connected.
 
 Everything here is calculated, read from a data sheet, or measured on the design files, and is marked as such.
@@ -40,8 +40,8 @@ result a second way ([`checks/offboard.py`](checks/offboard.py), [`out/offboard.
 | | Place | What goes wrong | How I know | Smallest fix | Found by |
 |---|---|---|---|---|---|
 | S1 | J3 pin 1, R34; the laser's BNC MODULATION INPUT | The board gives 11.0 to 13.6 V through 100 Ω. No file gives this laser's input level, threshold or resistance. If it is a 5 V logic input, its protection carries 53 to 79 mA for as long as the gate is high. If it is 50 Ω, R34 takes 0.54 to 0.82 W against 0.1 W and PS2 is overloaded. This is the one way I found for the board to damage the laser. | *Calculated*; *document*: IPG's guide gives "5 - 24 VDC" for the 24-pin interface, not for this unit's BNC | Keep the rule the whole-machine review wrote (A1): J3 is not plugged into the laser until the input is measured, resistance first. If the input needs less than 12 V, a divider in the BNC adapter | whole-machine review (S6, A1), round 5 (C11) |
-| S2 | J1, R37, the Pico's USB ground; PR 506 wires 200 and 201 | With J1's two wires swapped in the machine, the cabinet's +24 V lands on the board's `GND`, which R37 (0 Ω) ties to the box and the USB cable ties to the Pi. PR 506 bonds the cabinet's 0 V to earth, so that is a short of a 10 A supply through an 0805 jumper and a USB ground. F1 and D1 are in the other leg. A floating bench supply does not show it. | *Measured on the files* (`design.py`: J1 pin 2, R37, MH3, the Pico's ground pins); PR 506's bond and missing fuse read through a helper's notes | A 1 to 2 A fuse in the cabinet's feed to X4:31, and a meter check of polarity at the loose plug before J1 is first plugged in the machine | round 5 (C1). **I missed it cold** |
-| S3 | J4 pin 2 (IN2), R42, D52; valve G-04's coil | IN2 is wired onto the coil's + terminal and no diode is drawn across the coil. At each switch-off the coil's current returns through D52 and R42: 1.2 to 2.1 kV across a 200 V part for 20 to 200 µs, 3 to 97 mJ, unless the relay's contact arcs first. R42 drifts or opens, which reads as "valve shut". | *Calculated* (closed form; round 5 simulated it and got 1.7 to 2.0 kV). The coil's current and inductance are estimates | A diode across G-04's coil before the valve is first switched with J4 plugged | installed review, whole-machine review (W4), round 5 (C15). **I missed it cold** |
+| S2 | J1, R37, the Pico's USB ground; PR 506 wires 200 and 201 | With J1's two wires swapped in the machine, the cabinet's +24 V lands on the board's `GND`, which R37 (0 Ω) ties to the box and the USB cable ties to the Pi. PR 506 bonds the cabinet's 0 V to earth, so that is a short of a 10 A supply through an 0805 jumper and a USB ground. F1 and D1 are in the other leg. A floating bench supply does not show it. | *Measured on the files*: `design.py` (J1 pin 2, R37, MH3, the Pico's ground pins) and PR 506's `wire-list.csv` on its branch (rows 31, 181, 185 and 186: the 0 V bond to earth, the Pi's ground on 0 V, and the board's feed with no fuse) | A 1 to 2 A fuse in the cabinet's feed to X4:31, and a meter check of polarity at the loose plug before J1 is first plugged in the machine | round 5 (C1). **I missed it cold** |
+| S3 | J4 pin 2 (IN2), R42, D52; valve G-04's coil | IN2 is wired onto the coil's + terminal and no diode is drawn across the coil. At each switch-off the coil's current returns through D52 and R42: 1.2 to 2.1 kV across a 200 V part for 20 to 200 µs, 3 to 97 mJ, unless the relay's contact arcs first. R42 drifts or opens, which reads as "valve shut". | *Calculated* (closed form; round 5 simulated it and got 1.7 to 2.0 kV); *measured on the files*: PR 506's `wire-list.csv` rows 131 and 182, and no diode at G-04 in its tables. The coil's current and inductance are estimates | A diode across G-04's coil before the valve is first switched with J4 plugged | installed review, whole-machine review (W4), round 5 (C15). **I missed it cold** |
 | S4 | SW2, J9; the enclosure; PR 506 | The permit latch needs a RESET press after every permit loss, and the only button is inside a screwed-shut box. J9 has no cable, button or cutout in any drawing or parts list. | *Measured on the files* (`design.py`; PR 506 and PR 294 through helpers' notes: no row for J9) | The station button through an optocoupler onto J9, as `ROUNDS.md` No. 11 has it | installed and whole-machine reviews (S4, W2), round 5 (C16) |
 
 Three bring-up steps the whole-machine review asked for (should-fix there) are also still in no list: a loop-back
@@ -66,7 +66,7 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 | L9 [9-11, 18] | R34, R29, R44, R20, PS1 | Fault cases only: a shorted gate lead (R34 0.7 to 1.8 W), a shorted set-point lead (R29 0.21 W), 24 V on J4 pin 4 (R44 1.1 W, 48 mA in the optocoupler), a shorted DB-25 cable (PS1 overloaded), and R20 at 80 to 114 mW if the head's STATUS driver is a strong 5 V one. Each fails toward "off". | *Calculated* ([`checks/limits.py`](checks/limits.py)) | None for this order | Known (round 5: C5, C6, C22, C28) |
 | L10 [15] | J9 | A short on the RESET cable is a press, and an 8 kV discharge puts about 12 V on a 6.5 V pin. | *Calculated* | With S4: an optocoupler inside the box | Known (round 5, C27) |
 | L11 [17] | J2; the head's 0 V | The DB-25 carries no ground and PR 506 draws no bond for the head's 0 V, so `GND_H` meets it only through the STATUS bias resistors and the receivers. | *Calculated*: within 0.4 V at DC for a 26LS32-class receiver | Bench: TP31 against the head's 0 V with the head on, DC and on a scope | Known (installed review, noise section 5) |
-| L12 [21] | Pico pin 34 (GP28) | The firmware never sets it up, so its reset pull-down stays on IN4: the high level is about 2.75 V, still a high for U51. | *Measured on the files*, *calculated* | Firmware: set it up like the other inputs | Known (whole-machine review) |
+| L12 [21] | Pico pin 34 (GP28) | The firmware never sets it up, so its reset pull-down stays on IN4: the high level is about 2.6 to 3.0 V, still a high for U51. | *Measured on the files*, *calculated* | Firmware: set it up like the other inputs | Known (whole-machine review) |
 
 ## 2. The eight things to look at
 
@@ -366,8 +366,8 @@ None that matters to the order. Three small ones:
 - **The laser's inputs and the head's receivers.** Neither is documented for these units.
 - **The solder-fault list, the thermal model, the crosstalk model and the gate-delay simulation.** Not redone.
 - **The firmware.** Read, not run. The hold times in L6 are its authors' notes.
-- **PRs 506, 500, 649 and 294.** Read through two helpers' notes with file and line references, spot-checked
-  where a finding rests on them. I did not read those branches end to end myself.
+- **PRs 506, 500, 649 and 294.** Read through two helpers' notes with file and line references. I checked PR 506's
+  wire list myself for the rows S2 and S3 rest on; I did not read those branches end to end.
 - **Mechanical keying of the plugs.** Pitch and pin count only.
 - **Anything on hardware.**
 
