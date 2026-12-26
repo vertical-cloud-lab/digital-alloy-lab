@@ -1,0 +1,105 @@
+{
+ "coupons on the d40 bed": {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "layers": 500,
+  "layers_refused": 298,
+  "by_rule": {
+   "RUN_SLOW": 294,
+   "MARK_SHORT": 4
+  },
+  "first_refused_layer": 3,
+  "first_ten_refused": [
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   13,
+   14
+  ],
+  "the_c_core_on_the_first_three": {
+   "3": "NAK LIMIT, rule RUN_SLOW, record 8",
+   "4": "NAK LIMIT, rule RUN_SLOW, record 8",
+   "6": "NAK LIMIT, rule RUN_SLOW, record 429"
+  },
+  "as committed, hatch not turned": {
+   "layers_refused": 216,
+   "by_rule": {
+    "RUN_SLOW": 212,
+    "MARK_SHORT": 4
+   },
+   "first_refused_layer": 3
+  },
+  "the supervisor, layers 0 to the first refused": {
+   "program": "build_first_coupons_15mm.npz",
+   "bed": "d40",
+   "layers_asked": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "result": "fault",
+   "fault": "FIELD_LIMIT",
+   "message": "the scan controller would refuse 1 of 4 layers (RUN_SLOW 1); the first is layer 3: RUN_SLOW at record 8 (MARK_ABS). Nothing was purged, heated or marked",
+   "layers_done": 0,
+   "simulated_h_before_the_first_list": null,
+   "simulated_h_at_the_stop": 0.0
+  }
+ },
+ "t3 bars on the t3 bed": {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "layers": 366,
+  "layers_refused": 366,
+  "by_rule": {
+   "GATE_LONG": 215,
+   "RUN_SLOW": 133,
+   "MARK_SHORT": 18
+  },
+  "first_refused_layer": 0,
+  "first_ten_refused": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "the_c_core_on_the_first_three": {
+   "0": "NAK LIMIT, rule GATE_LONG, record 781",
+   "1": "NAK LIMIT, rule GATE_LONG, record 2602",
+   "2": "NAK LIMIT, rule RUN_SLOW, record 317"
+  },
+  "as committed, hatch not turned": {
+   "layers_refused": 366,
+   "by_rule": {
+    "GATE_LONG": 282,
+    "RUN_SLOW": 72,
+    "MARK_SHORT": 12
+   },
+   "first_refused_layer": 0
+  },
+  "the supervisor, layers 0 to the first refused": {
+   "program": "build_t3_three_bars_11mm.npz",
+   "bed": "t3",
+   "layers_asked": [
+    0
+   ],
+   "result": "fault",
+   "fault": "FIELD_LIMIT",
+   "message": "the scan controller would refuse 1 of 1 layers (GATE_LONG 1); the first is layer 0: GATE_LONG at record 781 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open). Nothing was purged, heated or marked",
+   "layers_done": 0,
+   "simulated_h_before_the_first_list": null,
+   "simulated_h_at_the_stop": 0.0
+  }
+ }
+}

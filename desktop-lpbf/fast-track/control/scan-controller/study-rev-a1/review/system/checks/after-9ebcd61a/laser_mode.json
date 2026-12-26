@@ -1,0 +1,80 @@
+{
+ "part 1: the supervisor, on the simulated machine": [
+  {
+   "modes_that_took": [
+    "ABF",
+    "DLE",
+    "EEC",
+    "EMOD"
+   ],
+   "result": "complete",
+   "fault": null,
+   "message": null,
+   "layers_done": 2,
+   "emission_was_switched_on": true,
+   "sta_bit_12_modulation_before_emon": true,
+   "sta_bit_4_analog_control_before_emon": true
+  },
+  {
+   "modes_that_took": [
+    "ABF",
+    "DLE",
+    "EEC"
+   ],
+   "result": "fault",
+   "fault": "LASER_FAULT",
+   "message": "laser STA 0x00200010 before emission is enabled: modulation is not enabled (STA bit 12): the laser would emit without the gate",
+   "layers_done": 0,
+   "emission_was_switched_on": false,
+   "sta_bit_12_modulation_before_emon": null,
+   "sta_bit_4_analog_control_before_emon": null
+  },
+  {
+   "modes_that_took": [
+    "ABF",
+    "DLE"
+   ],
+   "result": "fault",
+   "fault": "LASER_FAULT",
+   "message": "laser STA 0x00200000 before emission is enabled: modulation is not enabled (STA bit 12): the laser would emit without the gate; analog power control is not enabled (STA bit 4): the power would be the laser's stored set point",
+   "layers_done": 0,
+   "emission_was_switched_on": false,
+   "sta_bit_12_modulation_before_emon": null,
+   "sta_bit_4_analog_control_before_emon": null
+  }
+ ],
+ "part 2: the project's laser model, emission on, gate low": [
+  {
+   "modulation_mode": true,
+   "analog_control": true,
+   "analog_V": 10.0,
+   "stored_setpoint_pct": 0.0,
+   "gate": false,
+   "model_output_W": 0.0
+  },
+  {
+   "modulation_mode": false,
+   "analog_control": true,
+   "analog_V": 10.0,
+   "stored_setpoint_pct": 0.0,
+   "gate": false,
+   "model_output_W": 400.0
+  },
+  {
+   "modulation_mode": false,
+   "analog_control": true,
+   "analog_V": 0.0,
+   "stored_setpoint_pct": 0.0,
+   "gate": false,
+   "model_output_W": 0.0
+  },
+  {
+   "modulation_mode": false,
+   "analog_control": false,
+   "analog_V": 0.0,
+   "stored_setpoint_pct": 50.0,
+   "gate": false,
+   "model_output_W": 200.0
+  }
+ ]
+}

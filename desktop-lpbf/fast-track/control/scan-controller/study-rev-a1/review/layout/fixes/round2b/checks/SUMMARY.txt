@@ -1,0 +1,46 @@
+DRC: errors 0 {} | unconnected 0 | parity 0 | warnings {'copper_sliver': 2, 'silk_over_copper': 85, 'silk_edge_clearance': 12, 'track_dangling': 1}
+Gerber netlist: 164 nets, 683 pins, 177 copper groups | shorts 0 | opens 0 | pins missing on the board 0 | board net disagrees with copper 0 | plated holes touching no copper 0
+vias: 351 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 0 | under 0.20: 0 | closest 0.232
+vias beside another net's pad (ring within 0.30 mm): 43 {'0.15-0.20': 30, '0.20-0.25': 9, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 12
+vias between a two-pad part's pads: 15 | within 0.3 mm of the other pad: 1 ['C12']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 285
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 16, 'text_height': 199, 'text_thickness': 199}
+mounting holes: other-net tracks, pads or vias under hardware: {'MH4': {'standard washer, 7 mm': 1}} | smallest gap to other copper 0.3 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 13, 'F.Cu': 3, 'In2.Cu': 56} | segments on top of another: 17
+pours: a refill changes 0 of 16 | area before 52257.3786 after 52257.3786 mm2
+against the reference:
+    footprints only a/b: [] []
+    footprint diffs: 0 Counter()
+    pad diffs: 0 Counter()
+    vias: a 351 b 351 unchanged 323 moved 28 removed 0 added 0
+      move distance min/median/max: 0.269 0.8 1.789
+      via size changes: Counter({((0.6, 0.6), (0.3, 0.3)): 27, ((0.8, 0.8), (0.4, 0.4)): 1})
+      added: []
+      removed: []
+    tracks: a 1662 b 1693 unchanged 1643 removed 19 added 50; nets changed 12
+      added widths {0.3: 24, 0.8: 1, 0.4: 7, 0.2: 18} removed widths {0.4: 3, 0.2: 6, 0.3: 10}
+      added layers {'F.Cu': 37, 'In2.Cu': 12, 'B.Cu': 1} removed layers {'F.Cu': 19}
+    zones: [{"net": "GND", "layer": "B.Cu", "what": "fill", "area_a": 7728.54, "area_b": 7727.17, "islands_a": 7, "islands_b": 7, "holes_a": 0, "holes_b": 0}, {"net": "GND", "layer": "F.Cu", "what": "fill", "area_a": 7008.86, "area_b"
+    drawings only a: []
+    drawings only b: []
+    settings: {}
+order zip, vector netlist: 164 nets, 683 pins | shorts 0 | opens 0 | pins missing 0 | plated holes 453
+order zip, bitmap netlist at 20.0 um per pixel: shorts [] | opens [] | pins not found []
+order zip against round 2's order zip, pictures at 20 um per pixel:
+    F.Cu          differing    12.602 mm2 in   93 spots, explained   74, outline rounding  19, unexplained 0, reaching far 0
+    In1.Cu        differing    17.380 mm2 in   18 spots, explained   17, outline rounding   1, unexplained 0, reaching far 0
+    In2.Cu        differing    39.438 mm2 in   34 spots, explained   25, outline rounding   9, unexplained 0, reaching far 2
+    B.Cu          differing    16.631 mm2 in   23 spots, explained   17, outline rounding   6, unexplained 0, reaching far 0
+    F.Mask        differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+    B.Mask        differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+    F.Paste       differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+    B.Paste       differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+    F.Silkscreen  differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+    B.Silkscreen  differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+    Edge.Cuts     differing     0.000 mm2 in    0 spots, explained    0, outline rounding   0, unexplained 0, reaching far 0
+order zip, copper checks:
+    smallest copper gap between two isolated domains, any layer to any layer: 0.94 mm; same as round 2
+    different-net spacing, smallest per layer: {'F.Cu': 0.15, 'In1.Cu': 0.1759, 'In2.Cu': 0.1516, 'B.Cu': 0.1516} (round 2: {'F.Cu': 0.15, 'In1.Cu': 0.1759, 'In2.Cu': 0.1516, 'B.Cu': 0.1516} )
+    smallest ring: 0.1489 mm; same as round 2
+    holes: closest pair 0.2652 mm (round 2 0.2652 ); hole wall to other-net copper 0.3012 mm (round 2 0.3012 )
+    copper to board edge: {'F.Cu': 0.65, 'In1.Cu': 0.65, 'In2.Cu': 0.65, 'B.Cu': 0.65} ; same as round 2

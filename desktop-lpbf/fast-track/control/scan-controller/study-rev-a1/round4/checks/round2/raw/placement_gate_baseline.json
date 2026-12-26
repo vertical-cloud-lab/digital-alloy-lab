@@ -1,0 +1,177 @@
+{
+ "baseline": "review/placement/out/round2.json",
+ "ratchet": 2.0,
+ "gate": "failed",
+ "raised_by_the_baseline": [],
+ "failing_the_gate": [
+  {
+   "id": "U1-COUT-C4",
+   "type": "near",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 137.04,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 172.8,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 27.41,
+   "text": "C4.1 to L1.2: 137.0 mm apart, 172.8 mm of copper",
+   "parts": [
+    "C4"
+   ],
+   "why": "output capacitor: closes the output current loop at the inductor",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-COUT-C5",
+   "type": "near",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 133.78,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 178.25,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 26.76,
+   "text": "C5.1 to L1.2: 133.8 mm apart, 178.3 mm of copper",
+   "parts": [
+    "C5"
+   ],
+   "why": "output capacitor: closes the output current loop at the inductor",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-COUT-return",
+   "type": "decouple",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 44.93,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 62.32,
+     "limit": null
+    },
+    {
+     "what": "loop mm",
+     "value": 98.4,
+     "limit": 30.0
+    }
+   ],
+   "ratio": 3.28,
+   "text": "C33 (10uF) to L1.2: 44.9 mm apart, 62.3 mm of copper, loop 98.4 mm",
+   "parts": [],
+   "why": "output loop: inductor -> capacitor -> back to the converter's GND pin (any capacitor of 10 uF or more)",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R1-sense",
+   "type": "near",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 130.75,
+     "limit": 15.0
+    },
+    {
+     "what": "copper mm",
+     "value": 156.45,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 8.72,
+   "text": "R1.1 to C4.1: 130.7 mm apart, 156.4 mm of copper",
+   "parts": [
+    "R1"
+   ],
+   "why": "feedback senses the output at its capacitor",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "auto:serves:C4",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 44.29,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 2.21,
+   "text": "C4 (22uF) on +5V: nearest fitted user is PS1.2 at 44.3 mm; it sits 1.2 mm from U2.3, which is not fitted",
+   "parts": [
+    "C4"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C5",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 40.37,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 2.02,
+   "text": "C5 (22uF) on +5V: nearest fitted user is PS1.2 at 40.4 mm; it sits 1.4 mm from U2.3, which is not fitted",
+   "parts": [
+    "C5"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:inductor:L1:+5V",
+   "type": "inductor_has_capacitor",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 44.93,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 62.32,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 7.49,
+   "text": "L1.2 (33uH) on +5V: nearest capacitor to ground is C33 (10uF) at 44.9 mm, 62.3 mm of copper",
+   "parts": [
+    "L1",
+    "C33"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

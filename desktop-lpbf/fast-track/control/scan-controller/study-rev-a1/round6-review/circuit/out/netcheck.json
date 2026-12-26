@@ -1,0 +1,97 @@
+{
+ "parts": 229,
+ "pins_in_source": 688,
+ "diffs_source_vs_netlist": [],
+ "diffs_source_vs_board": [],
+ "only_in_source": [],
+ "only_on_board": [],
+ "refs_only_in_source": [],
+ "refs_only_on_board": [],
+ "dnp_mismatch": [],
+ "value_mismatch": [],
+ "round4_to_round6": [
+  [
+   "C81",
+   "new",
+   "100nF {'1': '+3V3', '2': 'GND'}"
+  ],
+  [
+   "C82",
+   "new",
+   "100nF {'1': '+12V_L', '2': 'GND_L'}"
+  ],
+  [
+   "Q2",
+   "removed",
+   "BSS138P {'1': 'NARM', '2': 'GND_L', '3': 'ARM_L'}"
+  ],
+  [
+   "R12",
+   "changed",
+   "value 150R -> 2.2k; pins 2: OPTO_G_A -> GATE_IN; lcsc C22808 -> C4190"
+  ],
+  [
+   "R31",
+   "changed",
+   "value 1k -> 10k; pins 1: +5V_L -> GATE_L, 2: NGATE -> GATE_ISO_OUT; lcsc C21190 -> C25804"
+  ],
+  [
+   "R33",
+   "changed",
+   "value 10k -> 4.7k; pins 1: +5V_L -> GND_L, 2: ARM_L -> GATE_L; lcsc C25804 -> C23162"
+  ],
+  [
+   "R39",
+   "new",
+   "10k {'1': 'GATE_IN', '2': 'GND'}"
+  ],
+  [
+   "U20",
+   "changed",
+   "value 6N137S-TA1-L -> UCC5304DWVR; pins 1:  -> GATE_IN, 2: OPTO_G_A -> +3V3, 3: GND -> +3V3, 4:  -> GND, 6: NGATE -> GND_L, 7: +5V_L -> GATE_ISO_OUT, 8: +5V_L -> +12V_L; lcsc C92651 -> C2878299; footprint Package_DIP:SMDIP-8_W9.53mm -> Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+  ],
+  [
+   "U27",
+   "changed",
+   "pins 3: ARM_L -> GATE_L, 4: NGATE -> NARM"
+  ]
+ ],
+ "changed_but_not_in_ROUND6_CHANGES": [],
+ "in_ROUND6_CHANGES_but_unchanged": [],
+ "single_pin_nets": {},
+ "unconnected_pins": [
+  "A1.30",
+  "A1.35",
+  "A1.37",
+  "A1.40",
+  "J2.10",
+  "J2.11",
+  "J2.12",
+  "J2.13",
+  "J2.20",
+  "J2.21",
+  "J2.22",
+  "J2.23",
+  "J2.24",
+  "J2.25",
+  "J2.7",
+  "J2.8",
+  "J2.9",
+  "J6.7",
+  "MH1.1",
+  "MH4.1",
+  "U1.6",
+  "U21.1",
+  "U21.4",
+  "U26.1",
+  "U26.5",
+  "U26.8",
+  "U31.7",
+  "U33.1",
+  "U34.1",
+  "U35.1",
+  "U36.1",
+  "U37.1"
+ ],
+ "net_count": 130
+}

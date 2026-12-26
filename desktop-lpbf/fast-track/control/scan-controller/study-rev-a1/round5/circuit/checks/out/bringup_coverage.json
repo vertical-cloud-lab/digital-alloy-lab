@@ -1,0 +1,501 @@
+[
+ {
+  "function": "Gate stays off with no request",
+  "pattern": "GATE_REQ low|no request",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 17,
+    "text": "| U57 4-5 (vias 0.35 mm apart), U57 5-6, U56 4-5-6, U55 4-5 | bridge | output to +3V3: gate on with no request, permit or T_max (U57 4-5), or latch an"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 41,
+    "text": "3. Start the script: frames at 100 kHz, WD_HB 1 ms, GATE_REQ low. Pass: D6 steady; TP44 0 V. Catches U20 5-6 and U27"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 44,
+    "text": "4. Press RESET, GATE_REQ low 10 s. Pass: D62 on, TP44 stays 0 V (scope: normal trigger at 1 V). Catches U57 4-5, A1"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 53,
+    "text": "until GATE_REQ low and RESET. Catches C61, C61-C71, U52 6-7, opens of U52 5/7 and R61, and C63, U54 2-3 (S)."
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 57,
+    "text": "10. Frames stopped (D6 off): press RESET, then start frames with GATE_REQ low. Pass: TP44 stays 0 V for 1 s. Catches"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 117,
+    "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 120,
+    "text": "- **3. Armed with no request** (the firmware running its frames and heartbeat, so ARM is high at TP15: it is whenever they run, even in a fault state;"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 125,
+    "text": "- **Optional, on a spare board:** lift U20 pin 8 and watch `NGATE` and `GATE_OUT` with ARM high and no request (pass 2, B2)."
+   }
+  ]
+ },
+ {
+  "function": "Frames stop: gate off (frame watchdog, U10)",
+  "pattern": "stop the frames|frames stopped|SYNC_OK",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 54,
+    "text": "9. RESET, GATE_REQ high, stop the frames. Pass: TP44 low within 40 \u00b5s (S: 27-38 \u00b5s). Then RESET, frames and gate on,"
+   }
+  ]
+ },
+ {
+  "function": "Firmware heartbeat stops: gate off (U12)",
+  "pattern": "WD_HB",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 10,
+    "text": "a Pico bring-up script (not written yet) for SYNC, WD_HB and GATE_REQ, or generators on TP11, TP14 and TP16 with the"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 20,
+    "text": "| U20 5-6, U13 1-2, A1 10-11-12 | bridge | gate follows ARM, STATUS or WD_HB, not GATE_REQ (S) |"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 41,
+    "text": "3. Start the script: frames at 100 kHz, WD_HB 1 ms, GATE_REQ low. Pass: D6 steady; TP44 0 V. Catches U20 5-6 and U27"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 45,
+    "text": "11-12 (gate pulses with WD_HB); D62 dark means U53, U55 or U56 unpowered, among others (E)."
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 55,
+    "text": "stop WD_HB: TP44 low within 7 ms of its last edge (S: 3.3-6.1 ms). Catches U11 4-5, U10 6-7, U12 6-7 (watchdog"
+   }
+  ]
+ },
+ {
+  "function": "O2 or valve permit drops: gate off, latched (P1)",
+  "pattern": "FIN1|FIN2|D60",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 37,
+    "text": "1. J4 unwired, hold BOOTSEL, power up. Pass: D5, D6, D9, D60, D61, D62 off; TP44 < 0.1 V; TP19 < 0.3 V; note the 24 V"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 39,
+    "text": "2. Close the 3 switches, start the host beat. Pass: D60 and D61 on (dim: under 1 mA), D62 off. A dark one can be an"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 47,
+    "text": "6. Open FIN1 (O\u2082), then FIN2 (valve, FIN3 closed), then both, while pulsing. Pass: TP44 low within 0.25 ms (S:"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 48,
+    "text": "41-201 \u00b5s), D60 and D62 off; closing the switch does not bring the gate back until RESET. Catches U50 1-2, 2-3, 4-5, A1"
+   }
+  ]
+ },
+ {
+  "function": "Host beat stops: gate off, latched (P2)",
+  "pattern": "host beat|D61",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 11,
+    "text": "Pico held in BOOTSEL; the host beat, a 0/3.3 V square at 20 Hz, into J4-4 (J4-5 is its return)."
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 19,
+    "text": "| U51 5-8, U52 5-8, U10 6-8, U12 6-8 (0.15 mm gaps); C60, C61, C61-C71 gap | bridge | host beat, T_max or a watchdog never times out (S) |"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 37,
+    "text": "1. J4 unwired, hold BOOTSEL, power up. Pass: D5, D6, D9, D60, D61, D62 off; TP44 < 0.1 V; TP19 < 0.3 V; note the 24 V"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 39,
+    "text": "2. Close the 3 switches, start the host beat. Pass: D60 and D61 on (dim: under 1 mA), D62 off. A dark one can be an"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 50,
+    "text": "7. Stop the host beat (held high, then held low). Pass: TP44 low 162-333 ms after the last edge (S), D61 off; gate"
+   }
+  ]
+ },
+ {
+  "function": "Latch needs RESET to come back",
+  "pattern": "until RESET|press RESET",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 48,
+    "text": "41-201 \u00b5s), D60 and D62 off; closing the switch does not bring the gate back until RESET. Catches U50 1-2, 2-3, 4-5, A1"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 51,
+    "text": "stays off when the beat returns until RESET. Catches U51 6-7, C60, opens of U55 3, U51 7, R60 (S)."
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 57,
+    "text": "10. Frames stopped (D6 off): press RESET, then start frames with GATE_REQ low. Pass: TP44 stays 0 V for 1 s. Catches"
+   }
+  ]
+ },
+ {
+  "function": "Maximum gate time (T_max, U52)",
+  "pattern": "T_max|75-134|JP2",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 17,
+    "text": "| U57 4-5 (vias 0.35 mm apart), U57 5-6, U56 4-5-6, U55 4-5 | bridge | output to +3V3: gate on with no request, permit or T_max (U57 4-5), or latch an"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 19,
+    "text": "| U51 5-8, U52 5-8, U10 6-8, U12 6-8 (0.15 mm gaps); C60, C61, C61-C71 gap | bridge | host beat, T_max or a watchdog never times out (S) |"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 21,
+    "text": "| U50 1, 2, 4; U55 1, 3, 4; U56 4, 6; U57 6; U51 5, 7; U52 5, 7; U13 1; R51, R52, R60, R61 | open (lifted lead, dull fillet) | a permit, host-beat or "
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 34,
+    "text": "**C. Powered, J3 loaded with 2.0 k\u03a9; scope on TP44 GATE vs TP45 GNDL and TP19 GOUT vs TP3. JP2: no shunt.** TP19's"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 52,
+    "text": "8. RESET, hold GATE_REQ high 0.5 s. Pass: TP44 drops at 75-134 ms (S; 324-574 ms means JP2 is shorted) and stays off"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 58,
+    "text": "U13 1-2, U13 1 open, A1 10-11 (gate follows ARM for up to T_max; only this step shows it, S)."
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 151,
+    "text": "- The gate review's two bring-up checks for the bridges the fault list scores too kindly, the start-of-day measurement of T_max and the host timeout, "
+   }
+  ]
+ },
+ {
+  "function": "T_max under a train of gate pulses",
+  "pattern": "train of gates|dwell timer under",
+  "hits": [
+   {
+    "doc": "ROUNDS",
+    "line": 151,
+    "text": "- The gate review's two bring-up checks for the bridges the fault list scores too kindly, the start-of-day measurement of T_max and the host timeout, "
+   }
+  ]
+ },
+ {
+  "function": "Pico in reset or BOOTSEL: gate off",
+  "pattern": "in reset|BOOTSEL",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 11,
+    "text": "Pico held in BOOTSEL; the host beat, a 0/3.3 V square at 20 Hz, into J4-4 (J4-5 is its return)."
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 37,
+    "text": "1. J4 unwired, hold BOOTSEL, power up. Pass: D5, D6, D9, D60, D61, D62 off; TP44 < 0.1 V; TP19 < 0.3 V; note the 24 V"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 59,
+    "text": "11. Hold the Pico in reset. Pass: TP44 0 V, D5 and D6 off within 6 ms (E)."
+   }
+  ]
+ },
+ {
+  "function": "Gate off while the laser side powers up or loses +5V_L",
+  "pattern": "\\+5V_L lost|ramped slowly|power cycles|NGATE",
+  "hits": [
+   {
+    "doc": "ROUNDS",
+    "line": 114,
+    "text": "- *Slow ramps and holds* (steps 1 to 3): the scope in roll mode with peak detect, showing +5V_L (TP41), `GATE_OUT` (TP44), and the drops across R31 an"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 115,
+    "text": "- *Fast events* (step 2's shorts, step 4's power cycles): trigger on +5V_L crossing 4.5 V, falling and rising, at 1 to 2 ms per division, with ARM rec"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 117,
+    "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 118,
+    "text": "- **1. The laser side ramped slowly, unarmed.** With the board's 24 V off and USB unplugged, feed +12V_L at TP40 through a Schottky diode (so PS2 neve"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 119,
+    "text": "- **2. +5V_L lost alone, with +12V_L up** (bench supply limit about 300 mA). Hold +5V_L at about 4.0 V and then about 2.5 V for 1 to 2 s each, with an"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 125,
+    "text": "- **Optional, on a spare board:** lift U20 pin 8 and watch `NGATE` and `GATE_OUT` with ARM high and no request (pass 2, B2)."
+   }
+  ]
+ },
+ {
+  "function": "PERMIT stays clear through power-up with the permits already true",
+  "pattern": "D62.{0,60}(power|cycle)|(power|cycle).{0,80}D62|permits? (true|closed).{0,60}(power|cycle)",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 37,
+    "text": "1. J4 unwired, hold BOOTSEL, power up. Pass: D5, D6, D9, D60, D61, D62 off; TP44 < 0.1 V; TP19 < 0.3 V; note the 24 V"
+   },
+   {
+    "doc": "CHECKLIST",
+    "line": 45,
+    "text": "11-12 (gate pulses with WD_HB); D62 dark means U53, U55 or U56 unpowered, among others (E)."
+   }
+  ]
+ },
+ {
+  "function": "The arm path into U27's IN+ alone (Q2, U21, R33)",
+  "pattern": "IN\\+|ARM_L|Q2",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 62,
+    "text": "redundant path while the gate still works, chiefly the ARM path into U27's IN+ (Q2, U21 pins 5-6, R33); opens of"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 117,
+    "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 124,
+    "text": "- **Again after rework** of U20, U21, U22, U27 or Q2."
+   }
+  ]
+ },
+ {
+  "function": "0-10 V output: zero and clamped when disarmed (Q1)",
+  "pattern": "TP43|AOUT|TP42|DAC",
+  "hits": []
+ },
+ {
+  "function": "0-10 V output: full scale and gain",
+  "pattern": "TP43|AOUT|10\\.0[0-9]? V|full scale",
+  "hits": []
+ },
+ {
+  "function": "LASER_PG: the firmware knows the laser side is unpowered",
+  "pattern": "LASER_PG|GP12",
+  "hits": []
+ },
+ {
+  "function": "Head link: drivers at J2, STATUS back, fail-safe when unplugged",
+  "pattern": "J2|STATUS|DB-25|XY2",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 20,
+    "text": "| U20 5-6, U13 1-2, A1 10-11-12 | bridge | gate follows ARM, STATUS or WD_HB, not GATE_REQ (S) |"
+   },
+   {
+    "doc": "BENCH",
+    "line": 15,
+    "text": "| 4 | Bonds: lid to body, DB-25 shell to wall, MH3 to wall, PE stud to the cabinet's PE bar | Multimeter, leads zeroed | Each under 0.1 \u03a9 |"
+   },
+   {
+    "doc": "BENCH",
+    "line": 18,
+    "text": "| 7 | DB-25 cable ring-out | Multimeter | Pins 1 to 6 and 14 to 19 one to one; no pin to shell; shell to shell under 1 \u03a9 |"
+   }
+  ]
+ },
+ {
+  "function": "24 V entry: reverse polarity (D1)",
+  "pattern": "revers|polarity|D1\\b",
+  "hits": []
+ },
+ {
+  "function": "24 V entry: fuse F1 and surge diode D2",
+  "pattern": "\\bF1\\b|\\bD2\\b|fuse|TVS|surge",
+  "hits": []
+ },
+ {
+  "function": "24 V entry: buck turn-on and turn-off thresholds",
+  "pattern": "12\\.4|11\\.6|UVLO|buck's start",
+  "hits": [
+   {
+    "doc": "ROUNDS",
+    "line": 109,
+    "text": "A hard gate, on every board that will drive a laser, with J3 unplugged. It settles pass 2's B1 board by board: what a Lite-On 6N137S's output does wit"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
+   }
+  ]
+ },
+ {
+  "function": "Rail voltages (+5V, +3V3, +3V3_H, +12V_L, +5V_L)",
+  "pattern": "TP2\\b|TP18|TP30|TP40|TP41|rail voltage",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 28,
+    "text": "| TP19 GOUT to TP18 3V3; TP20 PRMT to TP18; U56 pin 6 to TP18; R67 pin 1 to TP18 | beeper silent, > 1 k\u03a9 | U57 4-5; U56 4-5, U57 5-6; U55 4-5, U56 5-6"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 114,
+    "text": "- *Slow ramps and holds* (steps 1 to 3): the scope in roll mode with peak detect, showing +5V_L (TP41), `GATE_OUT` (TP44), and the drops across R31 an"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 118,
+    "text": "- **1. The laser side ramped slowly, unarmed.** With the board's 24 V off and USB unplugged, feed +12V_L at TP40 through a Schottky diode (so PS2 neve"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 119,
+    "text": "- **2. +5V_L lost alone, with +12V_L up** (bench supply limit about 300 mA). Hold +5V_L at about 4.0 V and then about 2.5 V for 1 to 2 s each, with an"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 120,
+    "text": "- **3. Armed with no request** (the firmware running its frames and heartbeat, so ARM is high at TP15: it is whenever they run, even in a fault state;"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 121,
+    "text": "- **4. Normal power cycles, twice.** First remove the bench feed on TP40. With the firmware loaded, so that it runs and arms as it does in the machine"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 122,
+    "text": "- **5. Steady +5V_L.** Record the settled +5V_L at TP41, against TP45 (`GND_L`), with the board on its 24 V and the firmware running (so armed; J3 unp"
+   },
+   {
+    "doc": "BENCH",
+    "line": 37,
+    "text": "**Not on this list because the board's own bring-up checklist has them:** rail voltages, the gate"
+   }
+  ]
+ },
+ {
+  "function": "Isolation between the four grounds",
+  "pattern": "GND_L.{0,40}(MH|GND)|GND_H|0V_F|TP31|TP45.{0,30}MH|isolation",
+  "hits": [
+   {
+    "doc": "BENCH",
+    "line": 11,
+    "text": "| 1 | Resistance and capacitance from `GND_L` (TP45) to MH2, MH3 and `GND` | Multimeter with a capacitance range | Rev A as ordered: open, above 20 M\u03a9"
+   },
+   {
+    "doc": "BENCH",
+    "line": 16,
+    "text": "| 5 | Common-mode step on the laser side. **Fit the tie first** (4.7 nF 1 kV and 1 M\u03a9 from J3 pin 2 to the hood's ground stud); without it the model s"
+   },
+   {
+    "doc": "BENCH",
+    "line": 23,
+    "text": "| 11 | Voltage from `GND_L` and from `GND_H` to the box, everything connected and on | Multimeter, AC and DC | Under 1 V. About 17 V AC on `GND_H` mea"
+   }
+  ]
+ },
+ {
+  "function": "Status inputs: threshold and off-state",
+  "pattern": "threshold|leak|IN3|FIN3",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 47,
+    "text": "6. Open FIN1 (O\u2082), then FIN2 (valve, FIN3 closed), then both, while pulsing. Pass: TP44 low within 0.25 ms (S:"
+   },
+   {
+    "doc": "ROUNDS",
+    "line": 117,
+    "text": "- **Pass, in every run:** no trigger on `GATE_OUT`; the drop across R31 under 0.5 V throughout, and under 0.2 V wherever +5V_L is below 2.5 V (U20's L"
+   },
+   {
+    "doc": "BENCH",
+    "line": 21,
+    "text": "| 9 | Pulse train. Same input: 200 ns pulses at 2 MHz, 12 V, for 1 ms; then at 1 MHz | Function generator; photodiode | Record whether light appears. "
+   }
+  ]
+ },
+ {
+  "function": "IN4 limited to 5 V",
+  "pattern": "5 V max|IN4|J4-4",
+  "hits": [
+   {
+    "doc": "CHECKLIST",
+    "line": 11,
+    "text": "Pico held in BOOTSEL; the host beat, a 0/3.3 V square at 20 Hz, into J4-4 (J4-5 is its return)."
+   }
+  ]
+ },
+ {
+  "function": "Temperatures in the closed box (PS2, U22, U20)",
+  "pattern": "[Tt]emperature|thermocouple",
+  "hits": [
+   {
+    "doc": "BENCH",
+    "line": 13,
+    "text": "| 3 | Temperature of PS2, U20, U22 and C1 after 2 h at typical load, in the closed box, with the air 50 mm from the box | Four fine type K thermocoupl"
+   },
+   {
+    "doc": "BENCH",
+    "line": 30,
+    "text": "| 17 | Air temperature beside the box over a full build, chiller running | A logging thermometer | 35 \u00b0C or less (30 \u00b0C with the W5500 fitted or the l"
+   }
+  ]
+ }
+]

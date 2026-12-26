@@ -1,0 +1,48 @@
+{
+ "cases": 30,
+ "boards": {
+  "board": {
+   "hottest_case": "1590D_shelf / max / 44C",
+   "hottest_board_C": 90.1,
+   "smallest_part_margin": {
+    "case": "1590D_shelf / max / 44C",
+    "part": "PS2",
+    "margin_K": -5.1
+   },
+   "largest_difference_from_board_C": 0.0,
+   "cases": {
+    "1590D_painted_shelf / max / 25C": 67.5,
+    "1590D_painted_shelf / max / 35C": 76.6,
+    "1590D_painted_shelf / max / 44C": 84.8,
+    "1590D_painted_shelf / typical / 25C": 53.6,
+    "1590D_painted_shelf / typical / 35C": 63.0,
+    "1590D_painted_shelf / typical / 44C": 71.5,
+    "1590D_panel / max / 25C": 66.0,
+    "1590D_panel / max / 35C": 75.5,
+    "1590D_panel / max / 44C": 84.0,
+    "1590D_panel / typical / 25C": 52.8,
+    "1590D_panel / typical / 35C": 62.4,
+    "1590D_panel / typical / 44C": 71.0,
+    "1590D_shelf / max / 25C": 72.3,
+    "1590D_shelf / max / 35C": 81.7,
+    "1590D_shelf / max / 44C": 90.1,
+    "1590D_shelf / typical / 25C": 56.9,
+    "1590D_shelf / typical / 35C": 66.4,
+    "1590D_shelf / typical / 44C": 75.0,
+    "open_panel / max / 25C": 49.0,
+    "open_panel / max / 35C": 58.3,
+    "open_panel / max / 44C": 66.6,
+    "open_panel / typical / 25C": 41.5,
+    "open_panel / typical / 35C": 51.0,
+    "open_panel / typical / 44C": 59.5,
+    "plastic_din / max / 25C": 56.2,
+    "plastic_din / max / 35C": 65.1,
+    "plastic_din / max / 44C": 73.1,
+    "plastic_din / typical / 25C": 45.9,
+    "plastic_din / typical / 35C": 55.2,
+    "plastic_din / typical / 44C": 63.5
+   }
+  }
+ },
+ "rerun_of_first_board_against_committed_max_difference_C": 0.663
+}

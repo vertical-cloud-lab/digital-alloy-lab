@@ -1,0 +1,4 @@
+F.Cu    LOGIC lowest edge y=48.052  LASER highest edge y=51.750  vertical gap 3.698  shortest gap 3.698
+In1.Cu  LOGIC lowest edge y=48.250  LASER highest edge y=51.750  vertical gap 3.500  shortest gap 3.500
+In2.Cu  LOGIC lowest edge y=47.821  LASER highest edge y=51.750  vertical gap 3.929  shortest gap 3.929
+B.Cu    LOGIC lowest edge y=48.250  LASER highest edge y=51.750  vertical gap 3.500  shortest gap 3.500

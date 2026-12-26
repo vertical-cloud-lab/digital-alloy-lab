@@ -1,0 +1,39 @@
+1. Openings inside each In1 ground plane (holes in the filled copper), longest first
+   GND: 1 piece(s), 144 openings
+   GND_H: 1 piece(s), 61 openings
+   GND_L: 1 piece(s), 21 openings
+   0V_F: 1 piece(s), 13 openings
+    7.40 x 7.40 in GND   at ( 106.0,   5.0): 0 vias and 9 through-hole pads inside
+    7.40 x 7.40 in GND   at ( 161.0,  93.0): 0 vias and 9 through-hole pads inside
+    7.40 x 7.40 in GND_H at (   5.0,  93.0): 0 vias and 9 through-hole pads inside
+    7.40 x 7.40 in GND   at (   5.0,   5.0): 0 vias and 9 through-hole pads inside
+    4.80 x 3.60 in GND   at ( 148.0,  90.0): 0 vias and 1 through-hole pads inside
+    4.60 x 4.60 in GND_H at (  13.4,  89.3): 0 vias and 1 through-hole pads inside
+    4.60 x 4.60 in GND_H at (  60.5,  89.3): 0 vias and 1 through-hole pads inside
+    4.20 x 2.70 in 0V_F  at ( 132.3,  92.0): 0 vias and 1 through-hole pads inside
+    4.20 x 2.70 in 0V_F  at ( 128.5,  92.0): 0 vias and 1 through-hole pads inside
+    4.20 x 2.70 in GND_L at ( 100.9,  92.0): 0 vias and 1 through-hole pads inside
+    4.20 x 2.70 in 0V_F  at ( 124.7,  92.0): 0 vias and 1 through-hole pads inside
+    4.20 x 2.70 in GND_L at (  93.3,  92.0): 0 vias and 1 through-hole pads inside
+   (239 openings in all; 19 longer than 3.0, each around a mounting hole or connector pin)
+   openings that hold two or more holes (clearances that have merged), mounting holes apart: 20
+    3.74 x 1.20 in GND_L at (  91.0,  53.4): 3 vias and 0 through-hole pads inside
+    3.74 x 1.20 in GND_H at (  35.7,  56.1): 3 vias and 0 through-hole pads inside
+    2.70 x 1.44 in GND_L at (  92.7,  64.4): 3 vias and 0 through-hole pads inside
+    2.53 x 1.21 in GND   at ( 157.7,  30.9): 2 vias and 0 through-hole pads inside
+    2.47 x 1.20 in GND_H at (  49.4,  53.7): 2 vias and 0 through-hole pads inside
+    2.47 x 1.20 in GND_H at (  54.5,  73.2): 2 vias and 0 through-hole pads inside
+    2.47 x 1.20 in GND_H at (  33.5,  73.2): 2 vias and 0 through-hole pads inside
+    2.47 x 1.20 in GND   at (  50.0,  46.1): 2 vias and 0 through-hole pads inside
+   longest opening with no through-hole pad in it: 3.74 x 1.20 at (91.0, 53.4), 3 vias inside
+
+2. The four 0.4 mm via holes
+   (147.90, 36.30) pad 0.8 hole 0.4 net +24V
+   (149.60, 31.49) pad 0.8 hole 0.4 net +24V
+   (146.26, 72.50) pad 0.8 hole 0.4 net +24V
+   (152.35, 43.91) pad 0.8 hole 0.4 net +24V
+   vias by pad/hole: {(0.6, 0.3): 351, (0.8, 0.4): 4}
+
+3. What stands at (83.4, 20.1), where XY_STATUS and ARM have their longest stretch without ground under them
+   J7 pad 1 thru_hole at (83.36, 18.95) 1.7 x 1.7 net AUX1
+   J7 pad 2 thru_hole at (83.36, 21.49) 1.7 x 1.7 net AUX2

@@ -1,0 +1,120 @@
+Laser gate, scan controller rev A1, rounds 4 and 6: independent worst-case supply sweep (second check)
+====================================================================================================
+Script: /tmp/r6c/second/gate_sweep.py   (python3 -B gate_sweep.py ; --quick ; --point ROUND CASE V3 V12 V5)
+Output of the full run: /tmp/r6c/second/run_output.txt, counts in results.json.
+Read: round4/design.py, round6/design.py, and the seven data-sheet texts named in the task. Nothing else.
+
+1. The two circuits as read from the design files (the script checks every pin on every gate net)
+-------------------------------------------------------------------------------------------------
+Common:  U13 (74LVC1G08) GATE_DRV = GATE_REQ AND ARM;  U57 (74LVC1G11) GATE_FINAL = GATE_DRV AND DWELL_WIN AND PERMIT;
+         ARM comes from U11 (another 74LVC1G08) and also reaches the Pico's pin 19;
+         R13 150R from ARM to U21's LED (6N137S-TA1-L), U21 output NARM with R32 1k to +5V_L;
+         U27 (UCC27517, VDD = +12V_L): OUT = IN+ AND NOT IN-; R34 100R to GATE_OUT, R35 10k GATE_OUT to GND_L;
+         U22 78L05 makes +5V_L from +12V_L.
+Round 4: R12 150R from GATE_FINAL to U20's LED (6N137S-TA1-L); U20 output NGATE with R31 1k to +5V_L -> U27 IN-;
+         NARM -> gate of Q2 (BSS138P), drain ARM_L with R33 10k to +5V_L -> U27 IN+.
+         Gate on = NGATE low (request) AND ARM_L high (armed).
+Round 6: R12 2.2k / R39 10k divide GATE_FINAL onto U20 IN (UCC5304: VCCI = +3V3, VDD = +12V_L);
+         U20 OUT -> R31 10k / R33 4.7k to GND_L -> GATE_L -> U27 IN+;  NARM -> U27 IN- directly; no Q2.
+         Gate on = GATE_L high (request) AND NARM low (armed).
+
+2. Model (every node is an interval; "could" takes the favorable end, "must" the unfavorable end)
+-------------------------------------------------------------------------------------------------
+74LVC output (GATE_FINAL, ARM), rail v3:
+   v3 < 1.65 V: unspecified -> anywhere from 0 to v3            [C22046:127, C7666:222 operating 1.65..5.5 V]
+   v3 >= 1.65 V, intended low: 0..0.1 V                         [C22046:186, C7666:294]
+   intended high: v3 - drop .. v3; drop from the VOH rows       [C22046:178-183, C7666:287-292]
+Optocoupler LED through 150R: 'off' if it cannot pass more than 250 uA, 'on' if it must pass 5 mA, else 'maybe'
+   [C92651:228 IFL max 250 uA, :230 IFH min 5 mA, :270/:331 ITH max 5 mA, :261 VF max 1.70 V at 10 mA]
+   could pass 250 uA when the drive exceeds 0.9 V + 37 mV (0.9 V is my floor: no minimum VF in the data sheet)
+   -> 'maybe' from +3V3 0.95 V when the 74LVC output is unspecified or high; 'on' from +3V3 2.90 V when high.
+6N137 output with 1k to +5V_L (v5):
+   v5 in 2.7..3.6 V or 4.5..5.5 V [C92651:224-226, liteon_6N137-L_series:202-204]:
+        LED off -> v5 - 0.1 V .. v5 (IOH max 100 uA, :293/:355); LED on -> 0..0.6 V (:297/:360); maybe -> 0..v5
+   any other v5: unspecified -> 0..v5 (the output transistor may be on or off, LED or no LED)
+Q2 (round 4): certainly on with 2.0 V on its gate, certainly off with 0.7 V or less (assumed; threshold 0.9..1.5 V
+   at 25 C as given in the task). Never decides a point: NARM is either >= 2.6 V or possibly 0 V.
+U27 (UCC27517):
+   can be running from 3.45 V (VOFF min, C99395:315), certainly running above 4.65 V (VON max, :313);
+   locked out -> output low [:751, :840-843]; between lockout and 4.5 V it works normally [:1287-1294];
+   IN+ / IN- read low at or below 1.0 V, high at or above 2.4 V [:320-323]; between: either;
+   OUT = IN+ AND NOT IN- [:1036-1041]; internal 230k / 200k pulls [:820-826], taken as 0.5x..2x.
+U20 in round 6 (UCC5304):
+   input lockout certain below 2.35 V, certainly released above 2.85 V [C2878299:393-394];
+   output lockout certain below 4.7 V, certainly released above 5.9 V [:397-398];
+   either lockout -> OUT low [:868-871, :901-903, tables :906-912 and :923-929];
+   unpowered or locked out, OUT is clamped below 2.1 V [:35-37, :420, :872-876];
+   IN reads low at or below 0.8 V, high at or above 2.0 V [:401-402]; IN low or open -> OUT low [:1004-1010];
+   between lockout release and the recommended minimum supply (VCCI 3.0 V, VDD 6.0 V, :218-219) I take the
+   lockout text at its word: the part then follows IN [:782-791, :901-903, :1179-1182].
+   Any "low" of U20 is bounded by 2.1 V (no VOL maximum is given, :418 is typical only).
+78L05: output 4.75..5.25 V from 7.5 V in [C347258:163]; dropout 1.7 V typical at 25 C, no maximum [:197].
+   "Working 78L05" = +5V_L between +12V_L - 2.75 V and +12V_L - 1.0 V, capped at 4.75..5.25 V, 0 V below that.
+   (2.75 V = 7.5 V - 4.75 V, the headroom at which regulation is guaranteed; 1.0 V is my floor.)
+   Second variant: exactly 1.7 V.
+
+3. Results (points where U27's output could be high; grid 545,748; 78L05 band 100,667; 78L05 typical 39,055)
+-------------------------------------------------------------------------------------------------
+round 4  A = B = D (one set)   252,260    34,217     8,003
+round 4  C  could              351,460    63,777    27,323     must  35,370   10,260   7,200
+round 6  A                           0         0         0
+round 6  B                           0         0         0
+round 6  C  could              165,048    22,256    12,688     must  36,900    6,075   6,075
+round 6  D  could              103,740     4,472       208     must  11,385        0       0
+
+Where:
+round 4 A/B/D: +12V_L >= 3.5 V and
+     +5V_L 1.1..2.6 V or 3.7..4.4 V, any +3V3            (217,540; both optocouplers outside their supply ranges)
+     +5V_L 2.7..3.6 V or 4.5..5.5 V, +3V3 0.95..1.60 V   (34,720; 74LVC outputs unspecified, both LEDs may light)
+   with a working 78L05: +5V_L 1.1..2.6 V at +12V_L 3.5..5.3 V; +5V_L 3.7..4.4 V at +12V_L 4.7..7.1 V (any +3V3);
+     and the +3V3 0.95..1.60 V window at any +12V_L >= 3.7 V.
+   with exactly 1.7 V dropout: +12V_L 3.5..4.3 V and 5.4..6.1 V at any +3V3, plus the +3V3 window from 4.4 V.
+round 4 C could: +12V_L >= 3.5 V, +5V_L >= 1.1 V, and +3V3 >= 0.95 V unless +5V_L is 1.1..2.6 or 3.7..4.4 V.
+round 4 C must:  +3V3 >= 2.90 V, +12V_L >= 4.7 V, +5V_L 2.7..3.6 or 4.5..5.5 V.
+round 6 C could: +3V3 >= 2.35 V, +12V_L >= 4.7 V, any +5V_L.
+round 6 C must:  +3V3 >= 2.90 V, +12V_L >= 8.0 V, +5V_L 2.7..3.6, 4.5..5.5, or 0..0.8 V (0.9 V below +12V_L 11 V).
+round 6 D could: +3V3 >= 2.35 V, +12V_L >= 4.7 V, +5V_L 0..2.6 V or 3.7..4.4 V.
+   32,604 of these have +5V_L below 1.1 V, where round 4's gate cannot open in any case.
+   with a working 78L05: +5V_L 2.0..2.6 V at +12V_L 4.7..5.3 V (needs a dropout of 2.1 V or more);
+     +5V_L 3.7..4.4 V at +12V_L 4.7..7.1 V. With exactly 1.7 V dropout: +12V_L 5.4..6.1 V only.
+round 6 D must:  +3V3 >= 2.90 V, +12V_L >= 8.0 V, +5V_L 0..0.8 V: with +5V_L down, a request alone opens the gate.
+
+Round 6, A and B, margins over the whole grid:
+   U27 IN+ (GATE_L) never above 0.676 V (2.1 V x 0.322); U27 reads low up to 1.0 V. At +-5 % resistors: 0.71 V.
+   U20 IN never above 0.082 V once +3V3 >= 2.35 V (74LVC in range, output <= 0.1 V); U20 reads low up to 0.8 V.
+   U20 IN can reach 1.31 V only with +3V3 <= 1.60 V, where U20's input lockout (2.35 V at least) is certain.
+
+4. Sensitivity (could-be-high points, all / 78L05 band)
+-------------------------------------------------------------------------------------------------
+values exactly on a threshold not counted:      round 6 C 157,500 / 20,950, D 98,875 / 4,100; nothing else moves
+optocoupler LED floor 1.1 V instead of 0.9 V:   round 4 A/B/D 242,340 / 31,261, C 341,540 / 60,821; round 6 unchanged
+UCC5304 treated as unspecified between lockout release and its recommended minimum
+   (VDD 4.7..5.9 V at any +3V3; VCCI 2.35..2.95 V with VDD >= 4.7 V):
+        round 6 A 82,488 / 10,296; B 119,541 / 22,698; C 193,069 / 30,784; D 128,443 / 11,180
+   I did not adopt this: the data sheet says the part works normally once out of lockout.
+   Example in that reading (B): +3V3 3.3 V, +12V_L 5.0 V, +5V_L 3.3 V -> U20 output up to 5.0 V -> GATE_L up to
+   1.61 V (inside U27's 1.0..2.4 V band) -> U27 may read high; NARM low; U27 running at 5.0 V.
+the same for the UCC27517 too (3.5..4.4 V):     round 4 A/B/D 266,131 / 36,779; round 6 A 112,053, B 149,106
+
+5. Not determined
+-------------------------------------------------------------------------------------------------
+- What the laser's gate input needs, and whether it pulls up: U27's "high" is only about 3.4 V at +12V_L 3.5 V,
+  and R35 (10k) is the only thing holding GATE_OUT low when U27 is unpowered.
+- What a 6N137S-L really does below 2.7 V and from 3.6 to 4.5 V. Every round 4 point outside the +3V3 window, and
+  every round 6 case D point, rests on "unspecified, so it may conduct"; the 3.7..4.4 V band exists only because
+  the data sheet lists two ranges and nothing between.
+- The 78L05's dropout at this board's load (typical value only; the dropout curves are not in the text).
+- UCC5304 thresholds between lockout release and 3.0 V / 6.0 V (given only at VCCI 3.3 or 5 V, VDD 12 V).
+  Line 1180 of that data sheet says the VDD range starts at 9.2 V, against 6.0 V in the table at 219.
+- Which of U27's 230k / 200k pulls sits on which input (the block diagram does not survive as text). It moves no
+  result: both are far larger than the external resistors.
+- Anything dynamic: fast supply edges, the 10 uF on +5V_L holding it above +12V_L - dropout, common-mode transients.
+- Whether the Pico ever drives its pin 19 (ARM). Taken as an input.
+- BSS138P over temperature (not needed: Q2's threshold decides no point).
+
+6. Housekeeping
+-------------------------------------------------------------------------------------------------
+- Nothing written inside the repository: the script sets sys.dont_write_bytecode before importing the design files.
+  The __pycache__ folders beside them date from 08:47 UTC, before this work (10:07 onward).
+- One slip against the brief: a single read-only `git status --short` to confirm the checkout was untouched
+  (it printed nothing). No other git command.

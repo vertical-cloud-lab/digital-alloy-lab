@@ -1,0 +1,1293 @@
+{
+ "what": "pin numbers in the two programs and item 1's connector pins against the nets in the board files; read only, nothing built or measured",
+ "pico_footprint": {
+  "ordered": {
+   "corner_pads": {
+    "1": [
+     -9.69,
+     -24.13
+    ],
+    "20": [
+     -9.69,
+     24.13
+    ],
+    "21": [
+     9.69,
+     24.13
+    ],
+    "40": [
+     9.69,
+     -24.13
+    ]
+   },
+   "side": "F.Cu",
+   "row_spacing_mm": 19.38,
+   "pads_1_to_20_down_the_left_and_21_to_40_up_the_right": true
+  },
+  "round 2": {
+   "corner_pads": {
+    "1": [
+     -9.69,
+     -24.13
+    ],
+    "20": [
+     -9.69,
+     24.13
+    ],
+    "21": [
+     9.69,
+     24.13
+    ],
+    "40": [
+     9.69,
+     -24.13
+    ]
+   },
+   "side": "F.Cu",
+   "row_spacing_mm": 19.38,
+   "pads_1_to_20_down_the_left_and_21_to_40_up_the_right": true
+  },
+  "round 4": {
+   "corner_pads": {
+    "1": [
+     -9.69,
+     -24.13
+    ],
+    "20": [
+     -9.69,
+     24.13
+    ],
+    "21": [
+     9.69,
+     24.13
+    ],
+    "40": [
+     9.69,
+     -24.13
+    ]
+   },
+   "side": "F.Cu",
+   "row_spacing_mm": 19.38,
+   "pads_1_to_20_down_the_left_and_21_to_40_up_the_right": true
+  }
+ },
+ "net_on_each_gpio_round_4": {
+  "GP0": "PERMIT_RB",
+  "GP1": "SERVICE",
+  "GP2": "XY_CLK",
+  "GP3": "XY_SYNC",
+  "GP4": "XY_X",
+  "GP5": "XY_Y",
+  "GP6": "XY_Z",
+  "GP7": "XY_STATUS",
+  "GP8": "GATE_REQ",
+  "GP9": "WD_HB",
+  "GP10": "DAC_SCLK",
+  "GP11": "DAC_MOSI",
+  "GP12": "LASER_PG",
+  "GP13": "DAC_CS",
+  "GP14": "ARM",
+  "GP15": "AUX1_RAW",
+  "GP16": "ETH_MISO",
+  "GP17": "ETH_CS",
+  "GP18": "ETH_SCK",
+  "GP19": "ETH_MOSI",
+  "GP20": "HOST_RB",
+  "GP21": "ETH_RST",
+  "GP22": "IN1",
+  "GP26": "IN2",
+  "GP27": "IN3",
+  "GP28": "IN4"
+ },
+ "same_on_all_three_boards": true,
+ "ground_pads_all_on_GND": {
+  "ordered": true,
+  "round 2": true,
+  "round 4": true
+ },
+ "other_pico_pads_round_4": {
+  "RUN": null,
+  "ADC_VREF": null,
+  "3V3": "+3V3",
+  "3V3_EN": null,
+  "VSYS": "VSYS",
+  "VBUS": null
+ },
+ "pr556_firmware": [
+  {
+   "name": "PIN_PERMIT",
+   "gpio": 0,
+   "net": "PERMIT_RB",
+   "expected": "PERMIT_RB",
+   "ok": true
+  },
+  {
+   "name": "PIN_SERVICE",
+   "gpio": 1,
+   "net": "SERVICE",
+   "expected": "SERVICE",
+   "ok": true
+  },
+  {
+   "name": "PIN_CLK",
+   "gpio": 2,
+   "net": "XY_CLK",
+   "expected": "XY_CLK",
+   "ok": true
+  },
+  {
+   "name": "PIN_SYNC",
+   "gpio": 3,
+   "net": "XY_SYNC",
+   "expected": "XY_SYNC",
+   "ok": true
+  },
+  {
+   "name": "PIN_STATUS",
+   "gpio": 7,
+   "net": "XY_STATUS",
+   "expected": "XY_STATUS",
+   "ok": true
+  },
+  {
+   "name": "PIN_GATE",
+   "gpio": 8,
+   "net": "GATE_REQ",
+   "expected": "GATE_REQ",
+   "ok": true
+  },
+  {
+   "name": "PIN_HB",
+   "gpio": 9,
+   "net": "WD_HB",
+   "expected": "WD_HB",
+   "ok": true
+  },
+  {
+   "name": "PIN_DAC_SCK",
+   "gpio": 10,
+   "net": "DAC_SCLK",
+   "expected": "DAC_SCLK",
+   "ok": true
+  },
+  {
+   "name": "PIN_DAC_DIN",
+   "gpio": 11,
+   "net": "DAC_MOSI",
+   "expected": "DAC_MOSI",
+   "ok": true
+  },
+  {
+   "name": "PIN_LASER_PG",
+   "gpio": 12,
+   "net": "LASER_PG",
+   "expected": "LASER_PG",
+   "ok": true
+  },
+  {
+   "name": "PIN_DAC_SYNC",
+   "gpio": 13,
+   "net": "DAC_CS",
+   "expected": "DAC_CS",
+   "ok": true
+  },
+  {
+   "name": "PIN_ARM",
+   "gpio": 14,
+   "net": "ARM",
+   "expected": "ARM",
+   "ok": true
+  },
+  {
+   "name": "PIN_AUX1",
+   "gpio": 15,
+   "net": "AUX1_RAW",
+   "expected": "AUX1_RAW",
+   "ok": true
+  },
+  {
+   "name": "PIN_HOST_OK",
+   "gpio": 20,
+   "net": "HOST_RB",
+   "expected": "HOST_RB",
+   "ok": true
+  },
+  {
+   "name": "PIN_IN1",
+   "gpio": 22,
+   "net": "IN1",
+   "expected": "IN1",
+   "ok": true
+  },
+  {
+   "name": "PIN_IN2",
+   "gpio": 26,
+   "net": "IN2",
+   "expected": "IN2",
+   "ok": true
+  },
+  {
+   "name": "PIN_IN3",
+   "gpio": 27,
+   "net": "IN3",
+   "expected": "IN3",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 1 (X)",
+   "gpio": 4,
+   "net": "XY_X",
+   "expected": "XY_X",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 2 (Y)",
+   "gpio": 5,
+   "net": "XY_Y",
+   "expected": "XY_Y",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 3 (Z)",
+   "gpio": 6,
+   "net": "XY_Z",
+   "expected": "XY_Z",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 4 (not driven: STATUS)",
+   "gpio": 7,
+   "net": "XY_STATUS",
+   "expected": "XY_STATUS",
+   "ok": true
+  },
+  {
+   "name": "SYNC + 5 (GATE)",
+   "gpio": 8,
+   "net": "GATE_REQ",
+   "expected": "GATE_REQ",
+   "ok": true
+  }
+ ],
+ "pr556_firmware_all_match": true,
+ "pr649_bring_up": [
+  {
+   "name": "CLK",
+   "gpio": 2,
+   "kind": "driven",
+   "net": "XY_CLK",
+   "expected": "XY_CLK",
+   "ok": true
+  },
+  {
+   "name": "SYNC",
+   "gpio": 3,
+   "kind": "driven",
+   "net": "XY_SYNC",
+   "expected": "XY_SYNC",
+   "ok": true
+  },
+  {
+   "name": "XDAT",
+   "gpio": 4,
+   "kind": "driven",
+   "net": "XY_X",
+   "expected": "XY_X",
+   "ok": true
+  },
+  {
+   "name": "YDAT",
+   "gpio": 5,
+   "kind": "driven",
+   "net": "XY_Y",
+   "expected": "XY_Y",
+   "ok": true
+  },
+  {
+   "name": "ZDAT",
+   "gpio": 6,
+   "kind": "driven",
+   "net": "XY_Z",
+   "expected": "XY_Z",
+   "ok": true
+  },
+  {
+   "name": "GATE_REQ",
+   "gpio": 8,
+   "kind": "driven",
+   "net": "GATE_REQ",
+   "expected": "GATE_REQ",
+   "ok": true
+  },
+  {
+   "name": "WD_HB",
+   "gpio": 9,
+   "kind": "driven",
+   "net": "WD_HB",
+   "expected": "WD_HB",
+   "ok": true
+  },
+  {
+   "name": "DAC_SCLK",
+   "gpio": 10,
+   "kind": "driven",
+   "net": "DAC_SCLK",
+   "expected": "DAC_SCLK",
+   "ok": true
+  },
+  {
+   "name": "DAC_MOSI",
+   "gpio": 11,
+   "kind": "driven",
+   "net": "DAC_MOSI",
+   "expected": "DAC_MOSI",
+   "ok": true
+  },
+  {
+   "name": "DAC_CS",
+   "gpio": 13,
+   "kind": "driven",
+   "net": "DAC_CS",
+   "expected": "DAC_CS",
+   "ok": true
+  },
+  {
+   "name": "AUX1",
+   "gpio": 15,
+   "kind": "driven",
+   "net": "AUX1_RAW",
+   "expected": "AUX1_RAW",
+   "ok": true
+  },
+  {
+   "name": "PERMIT",
+   "gpio": 0,
+   "kind": "read",
+   "net": "PERMIT_RB",
+   "expected": "PERMIT_RB",
+   "ok": true
+  },
+  {
+   "name": "SERVICE",
+   "gpio": 1,
+   "kind": "read",
+   "net": "SERVICE",
+   "expected": "SERVICE",
+   "ok": true
+  },
+  {
+   "name": "XY_STATUS",
+   "gpio": 7,
+   "kind": "read",
+   "net": "XY_STATUS",
+   "expected": "XY_STATUS",
+   "ok": true
+  },
+  {
+   "name": "LASER_PG",
+   "gpio": 12,
+   "kind": "read",
+   "net": "LASER_PG",
+   "expected": "LASER_PG",
+   "ok": true
+  },
+  {
+   "name": "ARM",
+   "gpio": 14,
+   "kind": "read",
+   "net": "ARM",
+   "expected": "ARM",
+   "ok": true
+  },
+  {
+   "name": "HOST_OK",
+   "gpio": 20,
+   "kind": "read",
+   "net": "HOST_RB",
+   "expected": "HOST_RB",
+   "ok": true
+  },
+  {
+   "name": "IN1",
+   "gpio": 22,
+   "kind": "read",
+   "net": "IN1",
+   "expected": "IN1",
+   "ok": true
+  },
+  {
+   "name": "IN2",
+   "gpio": 26,
+   "kind": "read",
+   "net": "IN2",
+   "expected": "IN2",
+   "ok": true
+  },
+  {
+   "name": "IN3",
+   "gpio": 27,
+   "kind": "read",
+   "net": "IN3",
+   "expected": "IN3",
+   "ok": true
+  },
+  {
+   "name": "IN4",
+   "gpio": 28,
+   "kind": "read",
+   "net": "IN4",
+   "expected": "IN4",
+   "ok": true
+  }
+ ],
+ "pr649_bring_up_all_match": true,
+ "gpios_with_a_net_that_a_program_does_not_name": [
+  {
+   "gpio": 16,
+   "net": "ETH_MISO",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 17,
+   "net": "ETH_CS",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 18,
+   "net": "ETH_SCK",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 19,
+   "net": "ETH_MOSI",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 21,
+   "net": "ETH_RST",
+   "pr556": false,
+   "pr649": false
+  },
+  {
+   "gpio": 28,
+   "net": "IN4",
+   "pr556": false,
+   "pr649": true
+  }
+ ],
+ "gpios_with_no_net": [],
+ "connectors_against_item_1": {
+  "J1": {
+   "ordered": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J2": {
+   "ordered": {
+    "pads": 26,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 26,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 26,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J3": {
+   "ordered": {
+    "pads": 4,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 4,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 4,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J4": {
+   "ordered": {
+    "pads": 5,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 5,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 5,
+    "all_match": true,
+    "differences": {}
+   }
+  },
+  "J9": {
+   "ordered": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 2": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   },
+   "round 4": {
+    "pads": 2,
+    "all_match": true,
+    "differences": {}
+   }
+  }
+ },
+ "connectors_all_match": true,
+ "parts_on_each_net_round_4": {
+  "FIN1": [
+   "J4.1 (Status in)",
+   "R41.1 (4.7k)"
+  ],
+  "FIN2": [
+   "J4.2 (Status in)",
+   "R42.1 (4.7k)"
+  ],
+  "FIN3": [
+   "J4.3 (Status in)",
+   "R43.1 (4.7k)"
+  ],
+  "FIN4": [
+   "J4.4 (Status in)",
+   "R44.1 (470R)"
+  ],
+  "0V_F": [
+   "D51.2 (1N4148W)",
+   "D52.2 (1N4148W)",
+   "D53.2 (1N4148W)",
+   "D54.2 (1N4148W)",
+   "J4.5 (Status in)",
+   "U41.2 (EL357N(A))",
+   "U42.2 (EL357N(A))",
+   "U43.2 (EL357N(A))",
+   "U44.2 (EL357N(A))"
+  ],
+  "IN1": [
+   "A1.29 (Raspberry Pi Pico 2)",
+   "R51.2 (10k)",
+   "U41.4 (EL357N(A))",
+   "U50.1 (74LVC1G02)"
+  ],
+  "IN2": [
+   "A1.31 (Raspberry Pi Pico 2)",
+   "R52.2 (10k)",
+   "U42.4 (EL357N(A))",
+   "U50.2 (74LVC1G02)"
+  ],
+  "IN3": [
+   "A1.32 (Raspberry Pi Pico 2)",
+   "R53.2 (10k)",
+   "U43.4 (EL357N(A))"
+  ],
+  "IN4": [
+   "A1.34 (Raspberry Pi Pico 2)",
+   "R54.2 (10k)",
+   "U44.4 (EL357N(A))",
+   "U51.1 (74LVC1G123)"
+  ],
+  "BTN_RC": [
+   "C64.1 (100nF)",
+   "J9.1 (RESET (panel))",
+   "R63.2 (10k)",
+   "SW2.1 (RESET)",
+   "U53.3 (74LVC3G14)"
+  ],
+  "GATE_REQ": [
+   "A1.11 (Raspberry Pi Pico 2)",
+   "R8.1 (4.7k)",
+   "TP16.1 (GREQ)",
+   "U13.1 (74LVC1G08)"
+  ],
+  "ARM": [
+   "A1.19 (Raspberry Pi Pico 2)",
+   "R13.1 (150R)",
+   "R14.1 (1k)",
+   "TP15.1 (ARM)",
+   "U11.4 (74LVC1G08)",
+   "U13.2 (74LVC1G08)"
+  ],
+  "GATE_OUT": [
+   "C79.1 (10nF 50V)",
+   "D11.1 (SMAJ15A)",
+   "J3.1 (Laser)",
+   "R34.2 (100R)",
+   "R35.1 (10k)",
+   "TP44.1 (GATE)"
+  ],
+  "AOUT": [
+   "D10.1 (SMAJ12A)",
+   "J3.3 (Laser)",
+   "R29.2 (49.9R)",
+   "R30.1 (100k)",
+   "TP43.1 (AOUT)"
+  ]
+ },
+ "net_rules": {
+  "IN1": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R51",
+     "U41",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U41",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R51",
+     "U41",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U41",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R51",
+     "U41",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U41",
+      "U50"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "IN2": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R52",
+     "U42",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U42",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R52",
+     "U42",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U42",
+      "U50"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R52",
+     "U42",
+     "U50"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U42",
+      "U50"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "IN3": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R53",
+     "U43"
+    ],
+    "rule": {
+     "only": [
+      "A1",
+      "R53",
+      "U43"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R53",
+     "U43"
+    ],
+    "rule": {
+     "only": [
+      "A1",
+      "R53",
+      "U43"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R53",
+     "U43"
+    ],
+    "rule": {
+     "only": [
+      "A1",
+      "R53",
+      "U43"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "IN4": {
+   "ordered": {
+    "parts": [
+     "A1",
+     "R54",
+     "U44",
+     "U51"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U44",
+      "U51"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "A1",
+     "R54",
+     "U44",
+     "U51"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U44",
+      "U51"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "A1",
+     "R54",
+     "U44",
+     "U51"
+    ],
+    "rule": {
+     "has": [
+      "A1",
+      "U44",
+      "U51"
+     ]
+    },
+    "ok": true
+   }
+  },
+  "BTN_RC": {
+   "ordered": {
+    "parts": [
+     "C64",
+     "J9",
+     "R63",
+     "SW2",
+     "U53"
+    ],
+    "rule": {
+     "has": [
+      "SW2",
+      "J9",
+      "U53"
+     ]
+    },
+    "ok": true
+   },
+   "round 2": {
+    "parts": [
+     "C64",
+     "J9",
+     "R63",
+     "SW2",
+     "U53"
+    ],
+    "rule": {
+     "has": [
+      "SW2",
+      "J9",
+      "U53"
+     ]
+    },
+    "ok": true
+   },
+   "round 4": {
+    "parts": [
+     "C64",
+     "J9",
+     "R63",
+     "SW2",
+     "U53"
+    ],
+    "rule": {
+     "has": [
+      "SW2",
+      "J9",
+      "U53"
+     ]
+    },
+    "ok": true
+   }
+  }
+ },
+ "net_rules_all_hold": true,
+ "IN3_reaches_only_the_pico_its_pull_up_and_its_optocoupler": {
+  "ordered": true,
+  "round 2": true,
+  "round 4": true
+ },
+ "nets": {
+  "ordered": 130,
+  "round 2": 130,
+  "round 4": 130
+ },
+ "nets_whose_pads_differ": {
+  "ordered to round 2": {},
+  "round 2 to round 4": {
+   "GATE_OUT": {
+    "gone": [],
+    "new": [
+     "C79.1"
+    ]
+   },
+   "GND_L": {
+    "gone": [],
+    "new": [
+     "C79.2"
+    ]
+   }
+  }
+ },
+ "chip_pins_the_statements_rest_on": [
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R21 (680R)",
+   "pin": "1",
+   "pin_function": "bias resistor",
+   "expected_net": "+3V3_H",
+   "found": {
+    "ordered": "+3V3_H",
+    "round 2": "+3V3_H",
+    "round 4": "+3V3_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R21 (680R)",
+   "pin": "2",
+   "pin_function": "bias resistor",
+   "expected_net": "ST_P",
+   "found": {
+    "ordered": "ST_P",
+    "round 2": "ST_P",
+    "round 4": "ST_P"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R22 (680R)",
+   "pin": "1",
+   "pin_function": "bias resistor",
+   "expected_net": "ST_N",
+   "found": {
+    "ordered": "ST_N",
+    "round 2": "ST_N",
+    "round 4": "ST_N"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "R22 (680R)",
+   "pin": "2",
+   "pin_function": "bias resistor",
+   "expected_net": "GND_H",
+   "found": {
+    "ordered": "GND_H",
+    "round 2": "GND_H",
+    "round 4": "GND_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "U38 (SP3485EN)",
+   "pin": "6",
+   "pin_function": "A, the + input",
+   "expected_net": "ST_P",
+   "found": {
+    "ordered": "ST_P",
+    "round 2": "ST_P",
+    "round 4": "ST_P"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the STATUS pair idles at 1",
+   "part": "U38 (SP3485EN)",
+   "pin": "7",
+   "pin_function": "B, the - input",
+   "expected_net": "ST_N",
+   "found": {
+    "ordered": "ST_N",
+    "round 2": "ST_N",
+    "round 4": "ST_N"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the receiver is always on and its driver always off",
+   "part": "U38 (SP3485EN)",
+   "pin": "2",
+   "pin_function": "/RE",
+   "expected_net": "GND_H",
+   "found": {
+    "ordered": "GND_H",
+    "round 2": "GND_H",
+    "round 4": "GND_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S2: the receiver is always on and its driver always off",
+   "part": "U38 (SP3485EN)",
+   "pin": "3",
+   "pin_function": "DE",
+   "expected_net": "GND_H",
+   "found": {
+    "ordered": "GND_H",
+    "round 2": "GND_H",
+    "round 4": "GND_H"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the frame watchdog watches SYNC",
+   "part": "U10 (74LVC1G123)",
+   "pin": "2",
+   "pin_function": "B, rising edge",
+   "expected_net": "XY_SYNC",
+   "found": {
+    "ordered": "XY_SYNC",
+    "round 2": "XY_SYNC",
+    "round 4": "XY_SYNC"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the frame watchdog watches SYNC",
+   "part": "U10 (74LVC1G123)",
+   "pin": "5",
+   "pin_function": "Q",
+   "expected_net": "SYNC_OK",
+   "found": {
+    "ordered": "SYNC_OK",
+    "round 2": "SYNC_OK",
+    "round 4": "SYNC_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the firmware watchdog watches WD_HB",
+   "part": "U12 (74LVC1G123)",
+   "pin": "2",
+   "pin_function": "B, rising edge",
+   "expected_net": "WD_HB",
+   "found": {
+    "ordered": "WD_HB",
+    "round 2": "WD_HB",
+    "round 4": "WD_HB"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the firmware watchdog watches WD_HB",
+   "part": "U12 (74LVC1G123)",
+   "pin": "5",
+   "pin_function": "Q",
+   "expected_net": "HB_OK",
+   "found": {
+    "ordered": "HB_OK",
+    "round 2": "HB_OK",
+    "round 4": "HB_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: ARM is both watchdogs",
+   "part": "U11 (74LVC1G08)",
+   "pin": "1",
+   "pin_function": "A",
+   "expected_net": "SYNC_OK",
+   "found": {
+    "ordered": "SYNC_OK",
+    "round 2": "SYNC_OK",
+    "round 4": "SYNC_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: ARM is both watchdogs",
+   "part": "U11 (74LVC1G08)",
+   "pin": "2",
+   "pin_function": "B",
+   "expected_net": "HB_OK",
+   "found": {
+    "ordered": "HB_OK",
+    "round 2": "HB_OK",
+    "round 4": "HB_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: ARM is both watchdogs",
+   "part": "U11 (74LVC1G08)",
+   "pin": "4",
+   "pin_function": "Y",
+   "expected_net": "ARM",
+   "found": {
+    "ordered": "ARM",
+    "round 2": "ARM",
+    "round 4": "ARM"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the gate needs the request and ARM",
+   "part": "U13 (74LVC1G08)",
+   "pin": "1",
+   "pin_function": "A",
+   "expected_net": "GATE_REQ",
+   "found": {
+    "ordered": "GATE_REQ",
+    "round 2": "GATE_REQ",
+    "round 4": "GATE_REQ"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the gate needs the request and ARM",
+   "part": "U13 (74LVC1G08)",
+   "pin": "2",
+   "pin_function": "B",
+   "expected_net": "ARM",
+   "found": {
+    "ordered": "ARM",
+    "round 2": "ARM",
+    "round 4": "ARM"
+   },
+   "ok": true
+  },
+  {
+   "statement": "item 3: the gate needs the request and ARM",
+   "part": "U13 (74LVC1G08)",
+   "pin": "4",
+   "pin_function": "Y",
+   "expected_net": "GATE_DRV",
+   "found": {
+    "ordered": "GATE_DRV",
+    "round 2": "GATE_DRV",
+    "round 4": "GATE_DRV"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch is clocked by the RESET press",
+   "part": "U53 (74LVC3G14)",
+   "pin": "3",
+   "pin_function": "Schmitt input",
+   "expected_net": "BTN_RC",
+   "found": {
+    "ordered": "BTN_RC",
+    "round 2": "BTN_RC",
+    "round 4": "BTN_RC"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch is clocked by the RESET press",
+   "part": "U53 (74LVC3G14)",
+   "pin": "5",
+   "pin_function": "its output",
+   "expected_net": "BTN",
+   "found": {
+    "ordered": "BTN",
+    "round 2": "BTN",
+    "round 4": "BTN"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch is clocked by the RESET press",
+   "part": "U56 (74LVC1G175)",
+   "pin": "1",
+   "pin_function": "CLK",
+   "expected_net": "BTN",
+   "found": {
+    "ordered": "BTN",
+    "round 2": "BTN",
+    "round 4": "BTN"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch takes in the permits and is cleared when they drop",
+   "part": "U56 (74LVC1G175)",
+   "pin": "3",
+   "pin_function": "D",
+   "expected_net": "PERMITS_OK",
+   "found": {
+    "ordered": "PERMITS_OK",
+    "round 2": "PERMITS_OK",
+    "round 4": "PERMITS_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch takes in the permits and is cleared when they drop",
+   "part": "U56 (74LVC1G175)",
+   "pin": "6",
+   "pin_function": "/CLR",
+   "expected_net": "PERMITS_OK",
+   "found": {
+    "ordered": "PERMITS_OK",
+    "round 2": "PERMITS_OK",
+    "round 4": "PERMITS_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S4: the latch takes in the permits and is cleared when they drop",
+   "part": "U56 (74LVC1G175)",
+   "pin": "4",
+   "pin_function": "Q",
+   "expected_net": "PERMIT",
+   "found": {
+    "ordered": "PERMIT",
+    "round 2": "PERMIT",
+    "round 4": "PERMIT"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S1: the host-beat timer is triggered by IN4",
+   "part": "U51 (74LVC1G123)",
+   "pin": "1",
+   "pin_function": "/A, falling edge",
+   "expected_net": "IN4",
+   "found": {
+    "ordered": "IN4",
+    "round 2": "IN4",
+    "round 4": "IN4"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S1: the host-beat timer is triggered by IN4",
+   "part": "U51 (74LVC1G123)",
+   "pin": "5",
+   "pin_function": "Q",
+   "expected_net": "P2_OK",
+   "found": {
+    "ordered": "P2_OK",
+    "round 2": "P2_OK",
+    "round 4": "P2_OK"
+   },
+   "ok": true
+  },
+  {
+   "statement": "S1 and S4: the permit is IN1 and IN2",
+   "part": "U50 (74LVC1G02)",
+   "pin": "4",
+   "pin_function": "Y of the NOR",
+   "expected_net": "P1_OK",
+   "found": {
+    "ordered": "P1_OK",
+    "round 2": "P1_OK",
+    "round 4": "P1_OK"
+   },
+   "ok": true
+  }
+ ],
+ "chip_pins_all_as_described": true
+}

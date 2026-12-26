@@ -1,0 +1,1476 @@
+{
+ "board": "/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/fast-track/control/scan-controller/study-rev-a1/round6/scan-controller.kicad_pcb",
+ "parts": {
+  "U20": {
+   "fpid": "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm",
+   "value": "UCC5304DWVR",
+   "pos": [
+    101.9,
+    50.0
+   ],
+   "rot": -90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "U20",
+    "Value": "UCC5304DWVR",
+    "LCSC": "C2878299",
+    "MPN": "UCC5304DWVR"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "GATE_IN",
+     "c": [
+      103.805,
+      44.675
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.2",
+      "+3V3"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "+3V3",
+     "c": [
+      102.535,
+      44.675
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.1",
+      "GATE_IN"
+     ]
+    },
+    {
+     "num": "3",
+     "net": "+3V3",
+     "c": [
+      101.265,
+      44.675
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.4",
+      "GND"
+     ]
+    },
+    {
+     "num": "4",
+     "net": "GND",
+     "c": [
+      99.995,
+      44.675
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.275,
+      "track (98.375,43.350)-(102.535,43.350) w0.30",
+      "+3V3"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.3",
+      "+3V3"
+     ]
+    },
+    {
+     "num": "5",
+     "net": "GND_L",
+     "c": [
+      99.995,
+      55.325
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.7046,
+      "track (100.985,56.585)-(100.130,57.440) w0.20",
+      "GATE_ISO_OUT"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.815,
+      "pad R31.2",
+      "GATE_ISO_OUT"
+     ]
+    },
+    {
+     "num": "6",
+     "net": "GND_L",
+     "c": [
+      101.265,
+      55.325
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.26,
+      "track (102.150,56.585)-(100.985,56.585) w0.20",
+      "GATE_ISO_OUT"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.7",
+      "GATE_ISO_OUT"
+     ]
+    },
+    {
+     "num": "7",
+     "net": "GATE_ISO_OUT",
+     "c": [
+      102.535,
+      55.325
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.6",
+      "GND_L"
+     ]
+    },
+    {
+     "num": "8",
+     "net": "+12V_L",
+     "c": [
+      103.805,
+      55.325
+     ],
+     "size": [
+      1.8,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.67,
+      "pad U20.7",
+      "GATE_ISO_OUT"
+     ]
+    }
+   ]
+  },
+  "C81": {
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "pos": [
+    97.8,
+    44.7
+   ],
+   "rot": -90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "C81",
+    "Value": "100nF",
+    "LCSC": "C14663"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "+3V3",
+     "c": [
+      97.8,
+      43.925
+     ],
+     "size": [
+      0.9,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.65,
+      "pad C81.2",
+      "GND"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GND",
+     "c": [
+      97.8,
+      45.475
+     ],
+     "size": [
+      0.9,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.6448,
+      "via (96.435,46.050)",
+      "DAC_MOSI"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.65,
+      "pad C81.1",
+      "+3V3"
+     ]
+    }
+   ]
+  },
+  "C82": {
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "pos": [
+    106.0,
+    54.585
+   ],
+   "rot": -90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "C82",
+    "Value": "100nF",
+    "LCSC": "C14663"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "+12V_L",
+     "c": [
+      106.0,
+      53.81
+     ],
+     "size": [
+      0.9,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.65,
+      "pad C82.2",
+      "GND_L"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GND_L",
+     "c": [
+      106.0,
+      55.36
+     ],
+     "size": [
+      0.9,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.65,
+      "pad C82.1",
+      "+12V_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.65,
+      "pad C82.1",
+      "+12V_L"
+     ]
+    }
+   ]
+  },
+  "R39": {
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "pos": [
+    106.0,
+    41.8
+   ],
+   "rot": 90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "R39",
+    "Value": "10k",
+    "LCSC": "C25804"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "GATE_IN",
+     "c": [
+      106.0,
+      42.625
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R39.2",
+      "GND"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GND",
+     "c": [
+      106.0,
+      40.975
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.85,
+      "pad R39.1",
+      "GATE_IN"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R39.1",
+      "GATE_IN"
+     ]
+    }
+   ]
+  },
+  "R12": {
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "value": "2.2k",
+   "pos": [
+    103.17,
+    41.485
+   ],
+   "rot": -90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "R12",
+    "Value": "2.2k",
+    "LCSC": "C4190"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "GATE_FINAL",
+     "c": [
+      103.17,
+      40.66
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R12.2",
+      "GATE_IN"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GATE_IN",
+     "c": [
+      103.17,
+      42.31
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND 'LOGIC pour'",
+      "GND"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R12.1",
+      "GATE_FINAL"
+     ]
+    }
+   ]
+  },
+  "R31": {
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "value": "10k",
+   "pos": [
+    100.13,
+    58.265
+   ],
+   "rot": 90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "R31",
+    "Value": "10k",
+    "LCSC": "C25804"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "GATE_L",
+     "c": [
+      100.13,
+      59.09
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.26,
+      "track (99.391,59.950)-(101.018,59.950) w0.40",
+      "+5V_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R31.2",
+      "GATE_ISO_OUT"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GATE_ISO_OUT",
+     "c": [
+      100.13,
+      57.44
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.815,
+      "pad U20.5",
+      "GND_L"
+     ]
+    }
+   ]
+  },
+  "R33": {
+   "fpid": "Resistor_SMD:R_0603_1608Metric",
+   "value": "4.7k",
+   "pos": [
+    83.3,
+    82.7
+   ],
+   "rot": 90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "R33",
+    "Value": "4.7k",
+    "LCSC": "C23162"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "GND_L",
+     "c": [
+      83.3,
+      83.525
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.85,
+      "pad R33.2",
+      "GATE_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R33.2",
+      "GATE_L"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GATE_L",
+     "c": [
+      83.3,
+      81.875
+     ],
+     "size": [
+      0.8,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.85,
+      "pad R33.1",
+      "GND_L"
+     ]
+    }
+   ]
+  },
+  "U27": {
+   "fpid": "Package_TO_SOT_SMD:SOT-23-5",
+   "value": "UCC27517DBVR",
+   "pos": [
+    87.0,
+    78.0
+   ],
+   "rot": 0.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "U27",
+    "Value": "UCC27517DBVR",
+    "LCSC": "C99395"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "+12V_L",
+     "c": [
+      85.8625,
+      77.05
+     ],
+     "size": [
+      1.325,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.35,
+      "pad U27.2",
+      "GND_L"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GND_L",
+     "c": [
+      85.8625,
+      78.0
+     ],
+     "size": [
+      1.325,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.35,
+      "pad U27.3",
+      "GATE_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.35,
+      "pad U27.3",
+      "GATE_L"
+     ]
+    },
+    {
+     "num": "3",
+     "net": "GATE_L",
+     "c": [
+      85.8625,
+      78.95
+     ],
+     "size": [
+      1.325,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.35,
+      "pad U27.2",
+      "GND_L"
+     ]
+    },
+    {
+     "num": "4",
+     "net": "NARM",
+     "c": [
+      88.1375,
+      78.95
+     ],
+     "size": [
+      1.325,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.95,
+      "pad U27.3",
+      "GATE_L"
+     ]
+    },
+    {
+     "num": "5",
+     "net": "GATE_DRV_L",
+     "c": [
+      88.1375,
+      77.05
+     ],
+     "size": [
+      1.325,
+      0.6
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.95,
+      "pad U27.1",
+      "+12V_L"
+     ]
+    }
+   ]
+  },
+  "C47": {
+   "fpid": "Capacitor_SMD:C_0603_1608Metric",
+   "value": "100nF",
+   "pos": [
+    97.17,
+    57.515
+   ],
+   "rot": 180.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "C47",
+    "Value": "100nF",
+    "LCSC": "C14663"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "+5V_L",
+     "c": [
+      97.945,
+      57.515
+     ],
+     "size": [
+      0.9,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3005,
+      "zone GND_L 'LASER pour'",
+      "GND_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.65,
+      "pad C47.2",
+      "GND_L"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "GND_L",
+     "c": [
+      96.395,
+      57.515
+     ],
+     "size": [
+      0.9,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.3351,
+      "track (95.445,55.015)-(97.945,57.515) w0.40",
+      "+5V_L"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.65,
+      "pad C47.1",
+      "+5V_L"
+     ]
+    }
+   ]
+  },
+  "D5": {
+   "fpid": "LED_SMD:LED_0603_1608Metric",
+   "value": "LED red",
+   "pos": [
+    100.7125,
+    40.95
+   ],
+   "rot": -90.0,
+   "side": "F",
+   "attrs": {
+    "smd": true,
+    "dnp": false,
+    "exclude_bom": false,
+    "exclude_pos": false
+   },
+   "fields": {
+    "Reference": "D5",
+    "Value": "LED red",
+    "LCSC": "C2286"
+   },
+   "pads": [
+    {
+     "num": "1",
+     "net": "GND",
+     "c": [
+      100.7125,
+      40.1625
+     ],
+     "size": [
+      0.875,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.21,
+      "track (103.170,40.910)-(97.137,40.910) w0.20",
+      "GATE_FINAL"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.7,
+      "pad D5.2",
+      "LED_GATE"
+     ]
+    },
+    {
+     "num": "2",
+     "net": "LED_GATE",
+     "c": [
+      100.7125,
+      41.7375
+     ],
+     "size": [
+      0.875,
+      0.95
+     ],
+     "shape": "4",
+     "mask_margin": null,
+     "paste": true,
+     "nearest_other_net_copper": [
+      0.29,
+      "track (103.170,40.910)-(97.137,40.910) w0.20",
+      "GATE_FINAL"
+     ],
+     "nearest_other_net_exposed_pad": [
+      0.7,
+      "pad D5.1",
+      "GND"
+     ]
+    }
+   ]
+  }
+ },
+ "u20_bbox": [
+  98.695,
+  43.495,
+  105.10499999999999,
+  56.504999999999995
+ ],
+ "near_u20": {
+  "F.Cu": {
+   "+12V_L": [
+    "pad PS2.4",
+    "pad C82.1",
+    "pad C34.1",
+    "pad U20.8",
+    "track (104.600,53.810)-(103.805,54.605) w0.40",
+    "track (106.000,53.810)-(104.600,53.810) w0.40",
+    "track (103.805,54.605)-(103.805,55.325) w0.40",
+    "track (110.700,53.810)-(106.000,53.810) w0.40",
+    "track (110.650,53.860)-(110.650,58.060) w0.40",
+    "track (110.700,53.810)-(110.650,53.860) w0.40"
+   ],
+   "+3V3": [
+    "pad U23.1",
+    "pad C81.1",
+    "pad C72.1",
+    "pad U57.5",
+    "pad U20.2",
+    "pad U20.3",
+    "track (100.875,36.988)-(99.612,38.250) w0.40",
+    "track (96.870,43.925)-(97.800,43.925) w0.30",
+    "track (98.375,43.350)-(102.535,43.350) w0.30",
+    "track (99.612,38.250)-(97.387,38.250) w0.40",
+    "track (97.137,38.500)-(96.637,38.500) w0.40",
+    "track (102.535,43.350)-(102.535,44.675) w0.30",
+    "... 8 more"
+   ],
+   "+5V": [
+    "pad PS2.2",
+    "track (110.700,48.730)-(110.700,47.852) w0.40",
+    "track (110.700,47.852)-(114.777,47.852) w0.40",
+    "track (110.700,47.852)-(69.350,47.852) w0.40"
+   ],
+   "+5V_L": [
+    "pad U22.1",
+    "pad U23.16",
+    "pad C36.1",
+    "pad C47.1",
+    "pad R24.1",
+    "track (91.629,59.009)-(97.945,59.009) w0.40",
+    "track (103.750,61.500)-(106.050,61.500) w0.40",
+    "track (98.450,59.009)-(99.391,59.950) w0.40",
+    "track (99.391,59.950)-(101.018,59.950) w0.40",
+    "track (97.945,59.009)-(98.450,59.009) w0.40",
+    "track (105.800,59.075)-(105.800,61.250) w0.40",
+    "track (101.893,59.075)-(105.800,59.075) w0.40",
+    "... 5 more"
+   ],
+   "DAC_MOSI": [
+    "track (92.435,46.650)-(95.835,46.650) w0.20",
+    "track (95.835,46.650)-(96.435,46.050) w0.20",
+    "via (96.435,46.050)"
+   ],
+   "DAC_SCLK": [
+    "pad U23.3",
+    "track (93.105,44.350)-(93.305,44.350) w0.20",
+    "track (93.305,44.350)-(93.505,44.150) w0.20",
+    "via (99.305,46.450)",
+    "via (93.505,44.150)"
+   ],
+   "DWELL_WIN": [
+    "pad U57.3",
+    "track (94.262,39.950)-(93.962,40.250) w0.20",
+    "track (93.962,40.250)-(93.962,40.650) w0.20",
+    "track (94.262,39.650)-(94.262,39.950) w0.20",
+    "via (92.763,39.050)",
+    "via (93.962,40.650)"
+   ],
+   "FAULT_F": [
+    "track (93.375,39.288)-(91.638,41.025) w0.20",
+    "track (93.375,33.750)-(93.375,39.288) w0.20"
+   ],
+   "GATE_DRV": [
+    "pad U57.1",
+    "track (93.562,40.150)-(93.562,40.250) w0.20",
+    "track (94.262,37.850)-(93.862,38.250) w0.20",
+    "track (93.862,39.850)-(93.562,40.150) w0.20",
+    "track (94.262,37.750)-(94.262,37.850) w0.20",
+    "track (93.562,40.250)-(93.162,40.650) w0.20",
+    "track (93.862,38.250)-(93.862,39.850) w0.20",
+    "via (93.162,40.650)"
+   ],
+   "GATE_FINAL": [
+    "pad R12.1",
+    "pad TP19.1",
+    "pad R15.1",
+    "pad U57.4",
+    "track (97.062,40.985)-(97.062,41.700) w0.20",
+    "track (97.137,39.450)-(97.137,40.150) w0.20",
+    "track (97.137,40.910)-(97.137,39.450) w0.20",
+    "track (103.170,40.910)-(97.137,40.910) w0.20",
+    "track (97.137,40.910)-(97.062,40.985) w0.20",
+    "track (103.170,39.167)-(103.170,40.910) w0.20",
+    "track (103.887,38.450)-(103.170,39.167) w0.20",
+    "via (97.137,40.150)",
+    "... 0 more"
+   ],
+   "GATE_IN": [
+    "pad R12.2",
+    "pad R39.1",
+    "pad U20.1",
+    "track (106.000,42.625)-(104.790,43.835) w0.20",
+    "track (103.170,42.310)-(103.170,43.200) w0.20",
+    "track (104.790,43.835)-(103.805,43.835) w0.20",
+    "track (103.805,43.835)-(103.805,44.675) w0.20",
+    "track (103.170,43.200)-(103.805,43.835) w0.20"
+   ],
+   "GATE_ISO_OUT": [
+    "pad R31.2",
+    "pad U20.7",
+    "track (102.535,55.325)-(102.535,56.200) w0.20",
+    "track (102.535,56.200)-(102.150,56.585) w0.20",
+    "track (100.985,56.585)-(100.130,57.440) w0.20",
+    "track (102.150,56.585)-(100.985,56.585) w0.20"
+   ],
+   "GATE_L": [
+    "pad R31.1",
+    "track (100.130,59.090)-(99.790,59.090) w0.20",
+    "track (99.790,59.090)-(98.950,58.250) w0.20",
+    "via (98.950,58.250)"
+   ],
+   "GND": [
+    "pad U23.2",
+    "pad C81.2",
+    "pad C72.2",
+    "pad R39.2",
+    "pad PS2.1",
+    "pad U57.2",
+    "pad D5.1",
+    "pad U20.4",
+    "track (101.162,39.424)-(101.162,38.250) w0.30",
+    "track (99.995,45.475)-(99.995,45.995) w0.30",
+    "track (100.712,40.163)-(101.037,39.249) w0.30",
+    "track (106.000,40.200)-(106.200,40.000) w0.30",
+    "... 16 more"
+   ],
+   "GND_L": [
+    "pad U22.2",
+    "pad U23.15",
+    "pad C36.2",
+    "pad D8.1",
+    "pad C47.2",
+    "pad PS2.3",
+    "pad C82.2",
+    "pad C34.2",
+    "pad U20.5",
+    "pad U20.6",
+    "track (95.888,53.241)-(95.121,53.241) w0.30",
+    "track (94.112,63.025)-(92.970,62.625) w0.30",
+    "... 21 more"
+   ],
+   "LED_GATE": [
+    "pad R15.2",
+    "pad D5.2",
+    "track (100.675,41.700)-(100.712,41.737) w0.20",
+    "track (98.712,41.700)-(100.675,41.700) w0.20"
+   ],
+   "LED_LASER": [
+    "pad D8.2",
+    "pad R24.2",
+    "track (105.800,57.425)-(103.837,57.425) w0.20"
+   ],
+   "L_SCLK": [
+    "pad U23.14",
+    "track (92.905,54.650)-(92.305,53.450) w0.20"
+   ],
+   "PERMIT": [
+    "pad U57.6",
+    "track (97.137,35.375)-(97.137,37.550) w0.20"
+   ]
+  },
+  "In1.Cu": {
+   "+12V_L": [
+    "pad PS2.4"
+   ],
+   "+3V3": [
+    "via (96.145,44.650)",
+    "via (96.037,37.900)"
+   ],
+   "+5V": [
+    "pad PS2.2"
+   ],
+   "DAC_MOSI": [
+    "via (96.435,46.050)"
+   ],
+   "DAC_SCLK": [
+    "via (99.305,46.450)",
+    "via (93.505,44.150)"
+   ],
+   "DWELL_WIN": [
+    "via (92.763,39.050)",
+    "via (93.962,40.650)"
+   ],
+   "GATE_DRV": [
+    "via (93.162,40.650)"
+   ],
+   "GATE_FINAL": [
+    "via (97.137,40.150)"
+   ],
+   "GATE_L": [
+    "via (98.950,58.250)"
+   ],
+   "GND": [
+    "pad PS2.1",
+    "via (94.175,43.650)",
+    "via (101.037,39.249)",
+    "via (100.200,46.200)",
+    "via (96.362,40.200)",
+    "via (106.200,40.000)",
+    "zone GND 'LOGIC plane'"
+   ],
+   "GND_L": [
+    "pad PS2.3",
+    "via (100.630,53.550)",
+    "via (102.262,58.325)",
+    "via (107.850,58.060)",
+    "via (95.495,57.515)",
+    "via (100.950,61.500)",
+    "via (92.970,62.625)",
+    "via (107.000,55.360)",
+    "via (95.888,53.241)",
+    "zone GND_L 'LASER plane'"
+   ]
+  },
+  "In2.Cu": {
+   "+12V_L": [
+    "pad PS2.4",
+    "track (110.700,64.140)-(110.700,53.810) w0.40"
+   ],
+   "+3V3": [
+    "via (96.145,44.650)",
+    "via (96.037,37.900)",
+    "track (97.137,38.500)-(95.445,40.192) w0.40",
+    "track (95.445,45.350)-(96.145,44.650) w0.40",
+    "track (97.137,38.500)-(96.037,37.900) w0.40",
+    "track (95.513,36.876)-(97.137,38.500) w0.40",
+    "track (95.445,40.192)-(95.445,45.350) w0.40"
+   ],
+   "+5V": [
+    "pad PS2.2"
+   ],
+   "DAC_MOSI": [
+    "via (96.435,46.050)",
+    "track (96.435,46.050)-(96.435,46.250) w0.20",
+    "track (96.314,46.281)-(97.327,46.281) w0.20",
+    "track (97.327,46.281)-(127.770,15.838) w0.20"
+   ],
+   "DAC_SCLK": [
+    "via (99.305,46.450)",
+    "via (93.505,44.150)",
+    "track (99.205,46.450)-(98.505,45.750) w0.20",
+    "track (99.305,46.450)-(99.205,46.450) w0.20",
+    "track (98.461,45.717)-(130.310,13.868) w0.20"
+   ],
+   "DWELL_WIN": [
+    "via (92.763,39.050)",
+    "via (93.962,40.650)",
+    "track (93.962,40.650)-(93.962,40.250) w0.20",
+    "track (93.962,40.250)-(92.763,39.050) w0.20"
+   ],
+   "GATE_DRV": [
+    "via (93.162,40.650)",
+    "track (93.162,40.250)-(92.162,39.250) w0.20",
+    "track (93.162,40.650)-(93.162,40.250) w0.20"
+   ],
+   "GATE_FINAL": [
+    "via (97.137,40.150)",
+    "track (97.711,38.876)-(97.711,32.719) w0.20",
+    "track (97.137,39.450)-(97.711,38.876) w0.20",
+    "track (97.137,39.450)-(97.137,40.150) w0.20"
+   ],
+   "GATE_L": [
+    "via (98.950,58.250)",
+    "track (98.950,58.250)-(98.950,59.971) w0.20",
+    "track (98.950,59.971)-(91.660,67.261) w0.20"
+   ],
+   "GND": [
+    "pad PS2.1",
+    "via (94.175,43.650)",
+    "via (101.037,39.249)",
+    "via (100.200,46.200)",
+    "via (96.362,40.200)",
+    "via (106.200,40.000)",
+    "zone GND 'LOGIC pour'"
+   ],
+   "GND_L": [
+    "pad PS2.3",
+    "via (100.630,53.550)",
+    "via (102.262,58.325)",
+    "via (107.850,58.060)",
+    "via (95.495,57.515)",
+    "via (100.950,61.500)",
+    "via (92.970,62.625)",
+    "via (107.000,55.360)",
+    "via (95.888,53.241)",
+    "zone GND_L 'LASER pour'"
+   ],
+   "IN1": [
+    "track (102.831,45.138)-(114.747,45.138) w0.20",
+    "track (100.601,47.369)-(102.831,45.138) w0.20",
+    "track (75.900,47.369)-(100.601,47.369) w0.20"
+   ],
+   "IN2": [
+    "track (101.094,47.372)-(121.956,47.372) w0.20",
+    "track (100.746,47.721)-(101.094,47.372) w0.20",
+    "track (75.754,47.721)-(100.746,47.721) w0.20"
+   ],
+   "LASER_PG": [
+    "track (125.230,16.381)-(95.682,45.929) w0.20",
+    "track (92.776,44.402)-(90.954,44.402) w0.20",
+    "track (93.971,45.929)-(93.540,45.498) w0.20",
+    "track (93.540,45.498)-(93.540,45.166) w0.20",
+    "track (95.682,45.929)-(93.971,45.929) w0.20",
+    "track (93.540,45.166)-(92.776,44.402) w0.20"
+   ],
+   "L_SCLK": [
+    "track (92.905,54.650)-(92.305,53.450) w0.20",
+    "track (93.775,55.520)-(93.775,63.354) w0.20",
+    "track (92.905,54.650)-(93.775,55.520) w0.20"
+   ],
+   "P2_OK": [
+    "track (84.551,47.017)-(100.278,47.017) w0.20",
+    "track (100.278,47.017)-(117.280,30.015) w0.20"
+   ]
+  },
+  "B.Cu": {
+   "+12V_L": [
+    "pad PS2.4"
+   ],
+   "+3V3": [
+    "via (96.145,44.650)",
+    "via (96.037,37.900)"
+   ],
+   "+5V": [
+    "pad PS2.2"
+   ],
+   "DAC_MOSI": [
+    "via (96.435,46.050)"
+   ],
+   "DAC_SCLK": [
+    "via (99.305,46.450)",
+    "via (93.505,44.150)",
+    "track (93.505,44.150)-(93.805,44.150) w0.20",
+    "track (95.805,45.150)-(95.905,45.150) w0.20",
+    "track (98.005,45.450)-(98.305,45.450) w0.20",
+    "track (97.805,45.250)-(98.005,45.450) w0.20",
+    "track (96.005,45.250)-(97.805,45.250) w0.20",
+    "track (94.905,44.250)-(95.805,45.150) w0.20",
+    "track (95.905,45.150)-(96.005,45.250) w0.20",
+    "track (93.805,44.150)-(93.905,44.250) w0.20",
+    "track (98.305,45.450)-(99.305,46.450) w0.20",
+    "track (93.905,44.250)-(94.905,44.250) w0.20",
+    "... 0 more"
+   ],
+   "DWELL_WIN": [
+    "via (92.763,39.050)",
+    "via (93.962,40.650)",
+    "track (93.637,38.224)-(92.411,36.998) w0.20",
+    "track (92.763,39.050)-(93.562,38.250) w0.20"
+   ],
+   "GATE_DRV": [
+    "via (93.162,40.650)"
+   ],
+   "GATE_FINAL": [
+    "via (97.137,40.150)"
+   ],
+   "GATE_L": [
+    "via (98.950,58.250)"
+   ],
+   "GND": [
+    "pad PS2.1",
+    "via (94.175,43.650)",
+    "via (101.037,39.249)",
+    "via (100.200,46.200)",
+    "via (96.362,40.200)",
+    "via (106.200,40.000)",
+    "zone GND 'LOGIC pour'"
+   ],
+   "GND_L": [
+    "pad PS2.3",
+    "via (100.630,53.550)",
+    "via (102.262,58.325)",
+    "via (107.850,58.060)",
+    "via (95.495,57.515)",
+    "via (100.950,61.500)",
+    "via (92.970,62.625)",
+    "via (107.000,55.360)",
+    "via (95.888,53.241)",
+    "zone GND_L 'LASER pour'"
+   ],
+   "PERMIT": [
+    "track (96.000,39.147)-(96.000,38.769) w0.20",
+    "track (96.000,38.769)-(99.219,35.550) w0.20",
+    "track (95.132,40.015)-(96.000,39.147) w0.20",
+    "track (79.703,40.015)-(95.132,40.015) w0.20"
+   ]
+  }
+ },
+ "band_under_u20": {
+  "F.Cu": [
+   [
+    "pad PS2.2",
+    "+5V",
+    1.3605,
+    [
+     109.904,
+     48.25,
+     111.105,
+     49.526
+    ]
+   ],
+   [
+    "pad PS2.3",
+    "GND_L",
+    1.3605,
+    [
+     109.904,
+     50.474,
+     111.105,
+     51.75
+    ]
+   ],
+   [
+    "track (110.700,48.730)-(110.700,47.852) w0.40",
+    "+5V",
+    0.2547,
+    [
+     110.5,
+     48.25,
+     110.9,
+     48.93
+    ]
+   ]
+  ],
+  "In1.Cu": [
+   [
+    "pad PS2.2",
+    "+5V",
+    1.3605,
+    [
+     109.904,
+     48.25,
+     111.105,
+     49.526
+    ]
+   ],
+   [
+    "pad PS2.3",
+    "GND_L",
+    1.3605,
+    [
+     109.904,
+     50.474,
+     111.105,
+     51.75
+    ]
+   ]
+  ],
+  "In2.Cu": [
+   [
+    "pad PS2.2",
+    "+5V",
+    1.3605,
+    [
+     109.904,
+     48.25,
+     111.105,
+     49.526
+    ]
+   ],
+   [
+    "pad PS2.3",
+    "GND_L",
+    1.3605,
+    [
+     109.904,
+     50.474,
+     111.105,
+     51.75
+    ]
+   ]
+  ],
+  "B.Cu": [
+   [
+    "pad PS2.2",
+    "+5V",
+    1.3605,
+    [
+     109.904,
+     48.25,
+     111.105,
+     49.526
+    ]
+   ],
+   [
+    "pad PS2.3",
+    "GND_L",
+    1.3605,
+    [
+     109.904,
+     50.474,
+     111.105,
+     51.75
+    ]
+   ]
+  ]
+ }
+}

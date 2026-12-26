@@ -1,0 +1,42 @@
+{
+ "rules": "track_angle.kicad_dru",
+ "kicad": "9.0.8",
+ "boards": {
+  "board": {
+   "violations": 264,
+   "unconnected": 0,
+   "by_rule": {
+    "copper_sliver | board setup or built-in check": {
+     "count": 2,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_edge_clearance | board setup or built-in check": {
+     "count": 12,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "silk_over_copper | board setup or built-in check": {
+     "count": 85,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    },
+    "track_angle | track corner sharper than 89 degrees": {
+     "count": 164,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "error"
+    },
+    "track_dangling | board setup or built-in check": {
+     "count": 1,
+     "smallest_actual_mm": null,
+     "example": null,
+     "severity": "warning"
+    }
+   }
+  }
+ }
+}

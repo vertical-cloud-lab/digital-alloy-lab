@@ -1,0 +1,7073 @@
+{
+ "board": "../../../round2/round2.kicad_pcb",
+ "rules": "../rules/scan-controller.json",
+ "fail_on": [
+  "must",
+  "should"
+ ],
+ "gate": "failed",
+ "results": [
+  {
+   "id": "F1@+24V_IN~J1.1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.68,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 4.1,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.27,
+   "text": "F1.1 to J1.1: 1.7 mm apart, 4.1 mm of copper",
+   "parts": [
+    "F1"
+   ],
+   "why": "fuse first: everything after it is protected",
+   "source": "practice"
+  },
+  {
+   "id": "D1@+24V_F~F1@+24V_F",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.12,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.0,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "D1.2 to F1.2: 1.1 mm apart, 3.0 mm of copper",
+   "parts": [
+    "D1"
+   ],
+   "why": "series Schottky against reverse polarity, after the fuse",
+   "source": ""
+  },
+  {
+   "id": "D2@+24V~D1@+24V",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.1,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.6,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.36,
+   "text": "D2.1 to D1.1: 1.1 mm apart, 3.6 mm of copper",
+   "parts": [
+    "D2"
+   ],
+   "why": "TVS clamps at the entry, before the 52 mm run to the buck",
+   "source": "TVS as close as possible to the entry point (see DATASHEETS.md, entry)"
+  },
+  {
+   "id": "C2@+24V~D2@+24V",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.05,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.88,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.69,
+   "text": "C2.1 to D2.1: 2.0 mm apart, 6.9 mm of copper",
+   "parts": [
+    "C2"
+   ],
+   "why": "2.2 uF at the entry: damps the cable's hot-plug ring together with C1",
+   "source": "practice"
+  },
+  {
+   "id": "C1@+24V~U1.2",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.45,
+     "limit": 10.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.45,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C1.1 to U1.2: 1.5 mm apart, 1.4 mm of copper",
+   "parts": [
+    "C1"
+   ],
+   "why": "33 uF bulk and damping for the buck's input",
+   "source": "LM5164 data sheet"
+  },
+  {
+   "id": "R37~MH3",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.49,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R37.2 to MH3.1: 1.3 mm apart, 2.5 mm of copper",
+   "parts": [
+    "R37"
+   ],
+   "why": "0 ohm from GND to the chassis hole at the 24 V entry",
+   "source": ""
+  },
+  {
+   "id": "U1-CIN",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.9,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.49,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 14.9,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.3,
+   "text": "C3 (2.2uF 100V) to U1.2: 2.9 mm apart, 6.5 mm of copper, loop 14.9 mm",
+   "parts": [
+    "C3"
+   ],
+   "why": "input capacitor (the ceramic one): the switching current loop VIN -> GND must be as small as possible",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "L1@BUCK_SW~U1.8",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.41,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.57,
+   "text": "L1.1 to U1.8: 1.4 mm apart, 3.4 mm of copper",
+   "parts": [
+    "L1"
+   ],
+   "why": "inductor at the SW pin: the switch node must be short and small",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-COUT-C4",
+   "type": "near",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 137.04,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 172.8,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 27.41,
+   "text": "C4.1 to L1.2: 137.0 mm apart, 172.8 mm of copper",
+   "parts": [
+    "C4"
+   ],
+   "why": "output capacitor: closes the output current loop at the inductor",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-COUT-C5",
+   "type": "near",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 133.78,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 178.25,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 26.76,
+   "text": "C5.1 to L1.2: 133.8 mm apart, 178.3 mm of copper",
+   "parts": [
+    "C5"
+   ],
+   "why": "output capacitor: closes the output current loop at the inductor",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-COUT-return",
+   "type": "decouple",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 44.93,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 62.32,
+     "limit": null
+    },
+    {
+     "what": "loop mm",
+     "value": 98.4,
+     "limit": 30.0
+    }
+   ],
+   "ratio": 3.28,
+   "text": "C33 (10uF) to L1.2: 44.9 mm apart, 62.3 mm of copper, loop 98.4 mm",
+   "parts": [],
+   "why": "output loop: inductor -> capacitor -> back to the converter's GND pin (any capacitor of 10 uF or more)",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-CBST-bst",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.97,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 11.93,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 1.99,
+   "text": "C6.1 to U1.7: 3.0 mm apart, 11.9 mm of copper",
+   "parts": [
+    "C6"
+   ],
+   "why": "bootstrap capacitor at the BST pin",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-CBST-sw",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.81,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.27,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.6,
+   "text": "C6.2 to U1.8: 1.8 mm apart, 2.3 mm of copper",
+   "parts": [
+    "C6"
+   ],
+   "why": "bootstrap capacitor at the SW pin",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R1@BUCK_FB~U1.5",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "R1.2 to U1.5: 1.7 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R1"
+   ],
+   "why": "feedback divider at the FB pin: FB is the converter's most sensitive node",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R2@BUCK_FB~U1.5",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.12,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.53,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.75,
+   "text": "R2.1 to U1.5: 2.1 mm apart, 4.5 mm of copper",
+   "parts": [
+    "R2"
+   ],
+   "why": "feedback divider at the FB pin",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "C8@BUCK_FB~U1.5",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 11.55,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 22.27,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 3.85,
+   "text": "C8.2 to U1.5: 11.5 mm apart, 22.3 mm of copper",
+   "parts": [
+    "C8"
+   ],
+   "why": "ripple-injection coupling capacitor: it is part of the FB node",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "C8@BUCK_RR~C7@BUCK_RR",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.3,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 11.17,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C8.1 to C7.1: 6.3 mm apart, 11.2 mm of copper",
+   "parts": [
+    "C8"
+   ],
+   "why": "ripple-injection node (R6, C7, C8): high impedance, keep it small",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R6@BUCK_RR~C7@BUCK_RR",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.22,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.43,
+   "text": "R6.2 to C7.1: 1.3 mm apart, 2.2 mm of copper",
+   "parts": [
+    "R6"
+   ],
+   "why": "ripple-injection node (R6, C7, C8)",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R6@BUCK_SW~U1.8",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.98,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.43,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.8,
+   "text": "R6.1 to U1.8: 4.0 mm apart, 4.4 mm of copper",
+   "parts": [
+    "R6"
+   ],
+   "why": "ripple-injection resistor taps the switch node",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "C7-sense",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 131.87,
+     "limit": 10.0
+    },
+    {
+     "what": "copper mm",
+     "value": 181.02,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 13.19,
+   "text": "C7.2 to C4.1: 131.9 mm apart, 181.0 mm of copper",
+   "parts": [
+    "C7"
+   ],
+   "why": "ripple injection is referred to the output capacitor's voltage",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R1-sense",
+   "type": "near",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 130.75,
+     "limit": 15.0
+    },
+    {
+     "what": "copper mm",
+     "value": 156.45,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 8.72,
+   "text": "R1.1 to C4.1: 130.7 mm apart, 156.4 mm of copper",
+   "parts": [
+    "R1"
+   ],
+   "why": "feedback senses the output at its capacitor",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R3@BUCK_RON~U1.4",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.48,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.49,
+     "limit": 5.0
+    }
+   ],
+   "ratio": 1.16,
+   "text": "R3.2 to U1.4: 3.5 mm apart, 4.5 mm of copper",
+   "parts": [
+    "R3"
+   ],
+   "why": "RON resistor at its pin: the pin is noise-sensitive",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R4@BUCK_EN~U1.3",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.26,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 10.56,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.88,
+   "text": "R4.2 to U1.3: 5.3 mm apart, 10.6 mm of copper",
+   "parts": [
+    "R4"
+   ],
+   "why": "enable divider",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R5@BUCK_EN~U1.3",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.13,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 13.0,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.08,
+   "text": "R5.1 to U1.3: 5.1 mm apart, 13.0 mm of copper",
+   "parts": [
+    "R5"
+   ],
+   "why": "enable divider",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "U1-thermal-vias",
+   "type": "vias",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "vias",
+     "value": 4.0,
+     "limit": 4
+    }
+   ],
+   "ratio": 1.0,
+   "text": "U1.9: 4 vias in the pad",
+   "parts": [
+    "U1"
+   ],
+   "why": "exposed pad to the ground plane through thermal vias",
+   "source": "LM5164 data sheet, Layout Guidelines"
+  },
+  {
+   "id": "R7@+5V~L1@+5V",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 137.36,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 175.3,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R7.1 to L1.2: 137.4 mm apart, 175.3 mm of copper",
+   "parts": [
+    "R7",
+    "D4"
+   ],
+   "why": "PWR LED resistor: shows that the buck runs",
+   "source": ""
+  },
+  {
+   "id": "5V-to-PS2",
+   "type": "path",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 63.73,
+     "limit": null
+    },
+    {
+     "what": "mohm",
+     "value": 101.38,
+     "limit": 100.0
+    },
+    {
+     "what": "nH",
+     "value": 23.51,
+     "limit": null
+    },
+    {
+     "what": "vias",
+     "value": 4.0,
+     "limit": null
+    },
+    {
+     "what": "width mm",
+     "value": 0.4,
+     "limit": 0.4
+    }
+   ],
+   "ratio": 1.01,
+   "text": "L1.2 to PS2.2: 63.7 mm of copper, 101 mohm, 23.5 nH, 4 layer changes, narrowest 0.40 mm",
+   "parts": [],
+   "why": "5 V feed to the laser side's DC-DC module",
+   "source": ""
+  },
+  {
+   "id": "5V-to-PS1",
+   "type": "path",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 113.38,
+     "limit": null
+    },
+    {
+     "what": "mohm",
+     "value": 168.48,
+     "limit": 100.0
+    },
+    {
+     "what": "nH",
+     "value": 38.74,
+     "limit": null
+    },
+    {
+     "what": "vias",
+     "value": 4.0,
+     "limit": null
+    },
+    {
+     "what": "width mm",
+     "value": 0.4,
+     "limit": 0.4
+    }
+   ],
+   "ratio": 1.68,
+   "text": "L1.2 to PS1.2: 113.4 mm of copper, 168 mohm, 38.7 nH, 4 layer changes, narrowest 0.40 mm",
+   "parts": [],
+   "why": "5 V feed to the head side's DC-DC module",
+   "source": ""
+  },
+  {
+   "id": "D3@VSYS~A1.39",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 15.3,
+     "limit": 10.0
+    },
+    {
+     "what": "copper mm",
+     "value": 25.74,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 1.72,
+   "text": "D3.1 to A1.39: 15.3 mm apart, 25.7 mm of copper",
+   "parts": [
+    "D3"
+   ],
+   "why": "diode-OR into VSYS at the Pico's pin",
+   "source": "Pico 2 data sheet, powering through VSYS"
+  },
+  {
+   "id": "A1.39-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 15.36,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 23.04,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 44.85,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 3.07,
+   "text": "C10 (10uF) to A1.39: 15.4 mm apart, 23.0 mm of copper, loop 44.9 mm",
+   "parts": [],
+   "why": "reservoir on VSYS at the Pico's pin",
+   "source": "practice"
+  },
+  {
+   "id": "C10-serves-A1.39",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 15.36,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 23.04,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 44.85,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 3.07,
+   "text": "C10 (10uF) to A1.39: 15.4 mm apart, 23.0 mm of copper, loop 44.9 mm",
+   "parts": [
+    "C10"
+   ],
+   "why": "C10 is the capacitor meant for this pin: reservoir on VSYS at the Pico's pin",
+   "source": "practice"
+  },
+  {
+   "id": "R8@GATE_REQ~A1.11",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.23,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.23,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R8.1 to A1.11: 1.2 mm apart, 3.2 mm of copper",
+   "parts": [
+    "R8"
+   ],
+   "why": "pull-down: holds the gate request low while the Pico's pin floats (reset, no firmware)",
+   "source": ""
+  },
+  {
+   "id": "R9@WD_HB~A1.12",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.23,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.23,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R9.1 to A1.12: 1.2 mm apart, 3.2 mm of copper",
+   "parts": [
+    "R9"
+   ],
+   "why": "pull-down: holds the heartbeat low while the Pico's pin floats",
+   "source": ""
+  },
+  {
+   "id": "R51@IN1~U41.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 23.74,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 35.29,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R51.2 to U41.4: 23.7 mm apart, 35.3 mm of copper",
+   "parts": [
+    "R51"
+   ],
+   "why": "pull-up for status input 1 (optocoupler collector)",
+   "source": ""
+  },
+  {
+   "id": "R52@IN2~U42.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 23.45,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 33.62,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R52.2 to U42.4: 23.4 mm apart, 33.6 mm of copper",
+   "parts": [
+    "R52"
+   ],
+   "why": "pull-up for status input 2 (optocoupler collector)",
+   "source": ""
+  },
+  {
+   "id": "R53@IN3~U43.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 28.32,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 43.28,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R53.2 to U43.4: 28.3 mm apart, 43.3 mm of copper",
+   "parts": [
+    "R53"
+   ],
+   "why": "pull-up for status input 3 (optocoupler collector)",
+   "source": ""
+  },
+  {
+   "id": "R54@IN4~U44.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 14.96,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 17.3,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R54.2 to U44.4: 15.0 mm apart, 17.3 mm of copper",
+   "parts": [
+    "R54"
+   ],
+   "why": "pull-up for status input 4 (optocoupler collector)",
+   "source": ""
+  },
+  {
+   "id": "R66@SERVICE~JP1.1",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.89,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 4.87,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R66.2 to JP1.1: 2.9 mm apart, 4.9 mm of copper",
+   "parts": [
+    "R66"
+   ],
+   "why": "pull-up for the SERVICE jumper",
+   "source": ""
+  },
+  {
+   "id": "R64@PERMIT~U56.4",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 89.33,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 105.5,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 7.03,
+   "text": "R64.1 to U56.4: 89.3 mm apart, 105.5 mm of copper",
+   "parts": [
+    "R64"
+   ],
+   "why": "read-back isolation: the long run to the Pico should be on the Pico's side of the resistor",
+   "source": "a resistor that isolates a node protects it only up to where it sits, so it goes at the protected end"
+  },
+  {
+   "id": "R65@P2_OK~U51.5",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 51.29,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 70.92,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 4.73,
+   "text": "R65.1 to U51.5: 51.3 mm apart, 70.9 mm of copper",
+   "parts": [
+    "R65"
+   ],
+   "why": "read-back isolation: the long run to the Pico should be on the Pico's side of the resistor",
+   "source": "a resistor that isolates a node protects it only up to where it sits, so it goes at the protected end"
+  },
+  {
+   "id": "R16@AUX1_RAW~A1.20",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 31.28,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 36.9,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.46,
+   "text": "R16.1 to A1.20: 31.3 mm apart, 36.9 mm of copper",
+   "parts": [
+    "R16"
+   ],
+   "why": "series resistor at the driving pin",
+   "source": "source termination goes at the driver"
+  },
+  {
+   "id": "R17@GATE_FINAL~U57.4",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 24.7,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 32.19,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.15,
+   "text": "R17.1 to U57.4: 24.7 mm apart, 32.2 mm of copper",
+   "parts": [
+    "R17"
+   ],
+   "why": "keeps the AUX header's stub off GATE_FINAL",
+   "source": "a resistor that isolates a node protects it only up to where it sits, so it goes at the protected end"
+  },
+  {
+   "id": "U10.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.64,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.76,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "C16 (100nF) to U10.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
+   "parts": [],
+   "why": "supply bypass for U10",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C16-serves-U10.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.64,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.76,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "C16 (100nF) to U10.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
+   "parts": [
+    "C16"
+   ],
+   "why": "C16 is the capacitor meant for this pin: supply bypass for U10",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U12.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.66,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.77,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.7 mm of copper, loop 8.8 mm",
+   "parts": [],
+   "why": "supply bypass for U12",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C53-serves-U12.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.66,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.77,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "C53 (100nF) to U12.8: 1.3 mm apart, 1.7 mm of copper, loop 8.8 mm",
+   "parts": [
+    "C53"
+   ],
+   "why": "C53 is the capacitor meant for this pin: supply bypass for U12",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U11.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.52,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.9,
+   "text": "C17 (100nF) to U11.5: 1.5 mm apart, 2.2 mm of copper, loop 13.5 mm",
+   "parts": [],
+   "why": "supply bypass for U11",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C17-serves-U11.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.52,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.9,
+   "text": "C17 (100nF) to U11.5: 1.5 mm apart, 2.2 mm of copper, loop 13.5 mm",
+   "parts": [
+    "C17"
+   ],
+   "why": "C17 is the capacitor meant for this pin: supply bypass for U11",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U13.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.4,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.63,
+   "text": "C54 (100nF) to U13.5: 1.5 mm apart, 2.2 mm of copper, loop 9.4 mm",
+   "parts": [],
+   "why": "supply bypass for U13",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C54-serves-U13.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.4,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.63,
+   "text": "C54 (100nF) to U13.5: 1.5 mm apart, 2.2 mm of copper, loop 9.4 mm",
+   "parts": [
+    "C54"
+   ],
+   "why": "C54 is the capacitor meant for this pin: supply bypass for U13",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U50.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.4,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.63,
+   "text": "C65 (100nF) to U50.5: 1.5 mm apart, 2.2 mm of copper, loop 9.4 mm",
+   "parts": [],
+   "why": "supply bypass for U50",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C65-serves-U50.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.4,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.63,
+   "text": "C65 (100nF) to U50.5: 1.5 mm apart, 2.2 mm of copper, loop 9.4 mm",
+   "parts": [
+    "C65"
+   ],
+   "why": "C65 is the capacitor meant for this pin: supply bypass for U50",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U51.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.64,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.76,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
+   "parts": [],
+   "why": "supply bypass for U51",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C66-serves-U51.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.64,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.76,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.58,
+   "text": "C66 (100nF) to U51.8: 1.3 mm apart, 1.6 mm of copper, loop 8.8 mm",
+   "parts": [
+    "C66"
+   ],
+   "why": "C66 is the capacitor meant for this pin: supply bypass for U51",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U52.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.38,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.24,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.2,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 1.13,
+   "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.2 mm of copper, loop 13.2 mm",
+   "parts": [],
+   "why": "supply bypass for U52",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C67-serves-U52.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.38,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.24,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.2,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 1.13,
+   "text": "C67 (100nF) to U52.8: 3.4 mm apart, 3.2 mm of copper, loop 13.2 mm",
+   "parts": [
+    "C67"
+   ],
+   "why": "C67 is the capacitor meant for this pin: supply bypass for U52",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U53.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 12.97,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.86,
+   "text": "C68 (100nF) to U53.8: 1.4 mm apart, 2.4 mm of copper, loop 13.0 mm",
+   "parts": [],
+   "why": "supply bypass for U53",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C68-serves-U53.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 12.97,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.86,
+   "text": "C68 (100nF) to U53.8: 1.4 mm apart, 2.4 mm of copper, loop 13.0 mm",
+   "parts": [
+    "C68"
+   ],
+   "why": "C68 is the capacitor meant for this pin: supply bypass for U53",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U54.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.48,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.72,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.91,
+   "text": "C69 (100nF) to U54.5: 1.4 mm apart, 2.5 mm of copper, loop 13.7 mm",
+   "parts": [],
+   "why": "supply bypass for U54",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C69-serves-U54.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.48,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.72,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.91,
+   "text": "C69 (100nF) to U54.5: 1.4 mm apart, 2.5 mm of copper, loop 13.7 mm",
+   "parts": [
+    "C69"
+   ],
+   "why": "C69 is the capacitor meant for this pin: supply bypass for U54",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U55.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.27,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.92,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "C70 (100nF) to U55.5: 1.4 mm apart, 2.3 mm of copper, loop 8.9 mm",
+   "parts": [],
+   "why": "supply bypass for U55",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C70-serves-U55.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.27,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.92,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "C70 (100nF) to U55.5: 1.4 mm apart, 2.3 mm of copper, loop 8.9 mm",
+   "parts": [
+    "C70"
+   ],
+   "why": "C70 is the capacitor meant for this pin: supply bypass for U55",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U56.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.08,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.67,
+   "text": "C71 (100nF) to U56.5: 1.4 mm apart, 2.2 mm of copper, loop 10.1 mm",
+   "parts": [],
+   "why": "supply bypass for U56",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C71-serves-U56.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.08,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.67,
+   "text": "C71 (100nF) to U56.5: 1.4 mm apart, 2.2 mm of copper, loop 10.1 mm",
+   "parts": [
+    "C71"
+   ],
+   "why": "C71 is the capacitor meant for this pin: supply bypass for U56",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "U57.5-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.32,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.75,
+   "text": "C72 (100nF) to U57.5: 1.4 mm apart, 2.2 mm of copper, loop 11.3 mm",
+   "parts": [],
+   "why": "supply bypass for U57",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "C72-serves-U57.5",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.32,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.75,
+   "text": "C72 (100nF) to U57.5: 1.4 mm apart, 2.2 mm of copper, loop 11.3 mm",
+   "parts": [
+    "C72"
+   ],
+   "why": "C72 is the capacitor meant for this pin: supply bypass for U57",
+   "source": "74LVC1G data sheets: 0.1 uF at VCC, as close as possible"
+  },
+  {
+   "id": "R10@WDS_RC~U10.7",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "R10.2 to U10.7: 1.4 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R10"
+   ],
+   "why": "timing resistor of U10 on its REXT/CEXT pin",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C14-rc",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.89,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.32,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.96,
+   "text": "C14.2 to U10.7: 2.9 mm apart, 5.3 mm of copper",
+   "parts": [
+    "C14"
+   ],
+   "why": "timing capacitor of U10, REXT/CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C14-c",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.86,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.64,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.62,
+   "text": "C14.1 to U10.6: 1.9 mm apart, 2.6 mm of copper",
+   "parts": [
+    "C14"
+   ],
+   "why": "timing capacitor of U10, CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "R38@WDH_RC~U12.7",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "R38.2 to U12.7: 1.4 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R38"
+   ],
+   "why": "timing resistor of U12 on its REXT/CEXT pin",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C52-rc",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.46,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.53,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.82,
+   "text": "C52.2 to U12.7: 2.5 mm apart, 4.5 mm of copper",
+   "parts": [
+    "C52"
+   ],
+   "why": "timing capacitor of U12, REXT/CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C52-c",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.85,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.01,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.62,
+   "text": "C52.1 to U12.6: 1.8 mm apart, 3.0 mm of copper",
+   "parts": [
+    "C52"
+   ],
+   "why": "timing capacitor of U12, CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "R60@HBP_RC~U51.7",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "R60.2 to U51.7: 1.4 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R60"
+   ],
+   "why": "timing resistor of U51 on its REXT/CEXT pin",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C60-rc",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.23,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.79,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 1.74,
+   "text": "C60.2 to U51.7: 5.2 mm apart, 7.8 mm of copper",
+   "parts": [
+    "C60"
+   ],
+   "why": "timing capacitor of U51, REXT/CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C60-c",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.78,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.79,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "C60.1 to U51.6: 1.8 mm apart, 2.8 mm of copper",
+   "parts": [
+    "C60"
+   ],
+   "why": "timing capacitor of U51, CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "R61@DW_RC~U52.7",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.1,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.85,
+   "text": "R61.2 to U52.7: 1.4 mm apart, 5.1 mm of copper",
+   "parts": [
+    "R61"
+   ],
+   "why": "timing resistor of U52 on its REXT/CEXT pin",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C61-rc",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.23,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 16.19,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 2.7,
+   "text": "C61.2 to U52.7: 5.2 mm apart, 16.2 mm of copper",
+   "parts": [
+    "C61"
+   ],
+   "why": "timing capacitor of U52, REXT/CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C61-c",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.78,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.6,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "C61.1 to U52.6: 1.8 mm apart, 2.6 mm of copper",
+   "parts": [
+    "C61"
+   ],
+   "why": "timing capacitor of U52, CEXT side",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "C62@DW_C~U52.6",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 10.29,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 17.25,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 1.71,
+   "text": "C62.1 to U52.6: 10.3 mm apart, 17.3 mm of copper",
+   "parts": [
+    "C62"
+   ],
+   "why": "second timing capacitor of U52 (in with JP2)",
+   "source": "74LVC1G123 data sheet: timing capacitor and resistor at the pins"
+  },
+  {
+   "id": "R11@WD_CLR~U10.3",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.29,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R11.2 to U10.3: 1.4 mm apart, 2.3 mm of copper",
+   "parts": [
+    "R11"
+   ],
+   "why": "power-on clear: pull-up",
+   "source": ""
+  },
+  {
+   "id": "C15-U10",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.85,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.36,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.37,
+   "text": "C15.1 to U10.3: 1.8 mm apart, 6.4 mm of copper",
+   "parts": [
+    "C15"
+   ],
+   "why": "power-on clear capacitor, shared by U10, U12 and U51",
+   "source": "practice"
+  },
+  {
+   "id": "WD_CLR-U12",
+   "type": "path",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 10.89,
+     "limit": null
+    },
+    {
+     "what": "mohm",
+     "value": 67.36,
+     "limit": null
+    },
+    {
+     "what": "nH",
+     "value": 9.68,
+     "limit": null
+    },
+    {
+     "what": "vias",
+     "value": 4.0,
+     "limit": null
+    },
+    {
+     "what": "width mm",
+     "value": 0.2,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "C15@WD_CLR to U12.3: 10.9 mm of copper, 67 mohm, 9.7 nH, 4 layer changes, narrowest 0.20 mm",
+   "parts": [],
+   "why": "power-on clear to U12",
+   "source": ""
+  },
+  {
+   "id": "WD_CLR-U51",
+   "type": "path",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 21.38,
+     "limit": null
+    },
+    {
+     "what": "mohm",
+     "value": 128.48,
+     "limit": null
+    },
+    {
+     "what": "nH",
+     "value": 17.18,
+     "limit": null
+    },
+    {
+     "what": "vias",
+     "value": 4.0,
+     "limit": null
+    },
+    {
+     "what": "width mm",
+     "value": 0.2,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "C15@WD_CLR to U51.3: 21.4 mm of copper, 128 mohm, 17.2 nH, 4 layer changes, narrowest 0.20 mm",
+   "parts": [],
+   "why": "power-on clear to U51",
+   "source": ""
+  },
+  {
+   "id": "R12@OPTO_G_A~U20.2",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.67,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R12.2 to U20.2: 1.3 mm apart, 2.7 mm of copper",
+   "parts": [
+    "R12"
+   ],
+   "why": "gate optocoupler LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R13@OPTO_A_A~U21.2",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R13.2 to U21.2: 1.3 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R13"
+   ],
+   "why": "arm optocoupler LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R14@ARM~U11.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 7.55,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 13.41,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R14.1 to U11.4: 7.6 mm apart, 13.4 mm of copper",
+   "parts": [
+    "R14",
+    "D6"
+   ],
+   "why": "ARMED LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R15@GATE_FINAL~U57.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.28,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R15.1 to U57.4: 1.5 mm apart, 2.3 mm of copper",
+   "parts": [
+    "R15",
+    "D5"
+   ],
+   "why": "GATE LED resistor",
+   "source": ""
+  },
+  {
+   "id": "C63@FAULT_F~U53.6",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.85,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.97,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.46,
+   "text": "C63.1 to U53.6: 1.8 mm apart, 3.0 mm of copper",
+   "parts": [
+    "C63"
+   ],
+   "why": "1 us filter capacitor at the Schmitt input it filters",
+   "source": "practice"
+  },
+  {
+   "id": "R62@FAULT_RAW~U54.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R62.1 to U54.4: 1.4 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R62"
+   ],
+   "why": "1 us filter resistor",
+   "source": ""
+  },
+  {
+   "id": "C64@BTN_RC~U53.3",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 27.0,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 31.26,
+     "limit": 40.0
+    }
+   ],
+   "ratio": 0.78,
+   "text": "C64.1 to U53.3: 27.0 mm apart, 31.3 mm of copper",
+   "parts": [
+    "C64"
+   ],
+   "why": "debounce capacitor: also what keeps noise on the panel-button wire off the latch clock",
+   "source": "practice"
+  },
+  {
+   "id": "C64-J9",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 7.6,
+     "limit": 10.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.95,
+     "limit": null
+    }
+   ],
+   "ratio": 0.76,
+   "text": "C64.1 to J9.1: 7.6 mm apart, 5.9 mm of copper",
+   "parts": [
+    "C64"
+   ],
+   "why": "debounce capacitor at the panel-button header, where the wire's noise comes in",
+   "source": "practice"
+  },
+  {
+   "id": "R63@BTN_RC~SW2.1",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.65,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R63.2 to SW2.1: 1.6 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R63"
+   ],
+   "why": "RESET pull-up",
+   "source": ""
+  },
+  {
+   "id": "R67@P1_OK~U50.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.72,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 4.03,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R67.1 to U50.4: 2.7 mm apart, 4.0 mm of copper",
+   "parts": [
+    "R67",
+    "D60"
+   ],
+   "why": "status LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R68@P2_OK~U51.5",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 10.88,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 17.33,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R68.1 to U51.5: 10.9 mm apart, 17.3 mm of copper",
+   "parts": [
+    "R68",
+    "D61"
+   ],
+   "why": "status LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R69@PERMIT~U56.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 17.27,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 25.81,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R69.1 to U56.4: 17.3 mm apart, 25.8 mm of copper",
+   "parts": [
+    "R69",
+    "D62"
+   ],
+   "why": "status LED resistor",
+   "source": ""
+  },
+  {
+   "id": "U31.1-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.82,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.74,
+   "text": "C22 (100nF) to U31.1: 1.5 mm apart, 2.2 mm of copper, loop 8.8 mm",
+   "parts": [],
+   "why": "isolator U31 logic-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "C22-serves-U31.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.82,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.74,
+   "text": "C22 (100nF) to U31.1: 1.5 mm apart, 2.2 mm of copper, loop 8.8 mm",
+   "parts": [
+    "C22"
+   ],
+   "why": "C22 is the capacitor meant for this pin: isolator U31 logic-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "U31.16-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.61,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.35,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.08,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.8,
+   "text": "C23 (100nF) to U31.16: 1.6 mm apart, 2.4 mm of copper, loop 9.1 mm",
+   "parts": [],
+   "why": "isolator U31 head-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "C23-serves-U31.16",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.61,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.35,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.08,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.8,
+   "text": "C23 (100nF) to U31.16: 1.6 mm apart, 2.4 mm of copper, loop 9.1 mm",
+   "parts": [
+    "C23"
+   ],
+   "why": "C23 is the capacitor meant for this pin: isolator U31 head-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "U32.1-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.78,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.18,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.86,
+   "text": "C24 (100nF) to U32.1: 1.7 mm apart, 1.8 mm of copper, loop 11.2 mm",
+   "parts": [],
+   "why": "isolator U32 logic-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "C24-serves-U32.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.78,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.18,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.86,
+   "text": "C24 (100nF) to U32.1: 1.7 mm apart, 1.8 mm of copper, loop 11.2 mm",
+   "parts": [
+    "C24"
+   ],
+   "why": "C24 is the capacitor meant for this pin: isolator U32 logic-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "U32.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.68,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 12.08,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.86,
+   "text": "C25 (100nF) to U32.8: 1.7 mm apart, 2.7 mm of copper, loop 12.1 mm",
+   "parts": [],
+   "why": "isolator U32 head-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "C25-serves-U32.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.68,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 12.08,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.86,
+   "text": "C25 (100nF) to U32.8: 1.7 mm apart, 2.7 mm of copper, loop 12.1 mm",
+   "parts": [
+    "C25"
+   ],
+   "why": "C25 is the capacitor meant for this pin: isolator U32 head-side supply",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "U33.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.69,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.38,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.73,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.78,
+   "text": "C26 (100nF) to U33.8: 1.7 mm apart, 2.4 mm of copper, loop 11.7 mm",
+   "parts": [],
+   "why": "RS-422 transceiver U33 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "C26-serves-U33.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.69,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.38,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.73,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.78,
+   "text": "C26 (100nF) to U33.8: 1.7 mm apart, 2.4 mm of copper, loop 11.7 mm",
+   "parts": [
+    "C26"
+   ],
+   "why": "C26 is the capacitor meant for this pin: RS-422 transceiver U33 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "U34.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 10.76,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 20.07,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C27 (100nF) to U34.8: 6.3 mm apart, 10.8 mm of copper, loop 20.1 mm",
+   "parts": [],
+   "why": "RS-422 transceiver U34 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "C27-serves-U34.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 10.76,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 20.07,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C27 (100nF) to U34.8: 6.3 mm apart, 10.8 mm of copper, loop 20.1 mm",
+   "parts": [
+    "C27"
+   ],
+   "why": "C27 is the capacitor meant for this pin: RS-422 transceiver U34 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "U35.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 10.02,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 19.33,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C28 (100nF) to U35.8: 6.3 mm apart, 10.0 mm of copper, loop 19.3 mm",
+   "parts": [],
+   "why": "RS-422 transceiver U35 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "C28-serves-U35.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 10.02,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 19.33,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C28 (100nF) to U35.8: 6.3 mm apart, 10.0 mm of copper, loop 19.3 mm",
+   "parts": [
+    "C28"
+   ],
+   "why": "C28 is the capacitor meant for this pin: RS-422 transceiver U35 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "U36.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 9.67,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 18.99,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C29 (100nF) to U36.8: 6.3 mm apart, 9.7 mm of copper, loop 19.0 mm",
+   "parts": [],
+   "why": "RS-422 transceiver U36 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "C29-serves-U36.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.31,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 9.67,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 18.99,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 2.1,
+   "text": "C29 (100nF) to U36.8: 6.3 mm apart, 9.7 mm of copper, loop 19.0 mm",
+   "parts": [
+    "C29"
+   ],
+   "why": "C29 is the capacitor meant for this pin: RS-422 transceiver U36 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "U38.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.76,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.31,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.69,
+   "text": "C31 (100nF) to U38.8: 1.3 mm apart, 2.8 mm of copper, loop 10.3 mm",
+   "parts": [],
+   "why": "RS-422 transceiver U38 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "C31-serves-U38.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.76,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.31,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.69,
+   "text": "C31 (100nF) to U38.8: 1.3 mm apart, 2.8 mm of copper, loop 10.3 mm",
+   "parts": [
+    "C31"
+   ],
+   "why": "C31 is the capacitor meant for this pin: RS-422 transceiver U38 supply (VCC is pin 8)",
+   "source": "SP3485 data sheet and RS-485 layout notes: 0.1 uF at VCC (pin 8)"
+  },
+  {
+   "id": "C30@+3V3_H~U37.8",
+   "type": "near",
+   "level": "info",
+   "status": "SKIP",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "not fitted: U37",
+   "parts": [
+    "C30"
+   ],
+   "why": "bypass for U37, which is not fitted",
+   "source": ""
+  },
+  {
+   "id": "PS1.4-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.07,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.94,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 16.27,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.01,
+   "text": "C19 (10uF) to PS1.4: 5.1 mm apart, 6.9 mm of copper, loop 16.3 mm",
+   "parts": [],
+   "why": "DC-DC module PS1 output capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "C19-serves-PS1.4",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.07,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.94,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 16.27,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.01,
+   "text": "C19 (10uF) to PS1.4: 5.1 mm apart, 6.9 mm of copper, loop 16.3 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "C19 is the capacitor meant for this pin: DC-DC module PS1 output capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "PS1.2-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.24,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.18,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 17.35,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.05,
+   "text": "C18 (10uF) to PS1.2: 5.2 mm apart, 7.2 mm of copper, loop 17.3 mm",
+   "parts": [],
+   "why": "DC-DC module PS1 input capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "C18-serves-PS1.2",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.24,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 7.18,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 17.35,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.05,
+   "text": "C18 (10uF) to PS1.2: 5.2 mm apart, 7.2 mm of copper, loop 17.3 mm",
+   "parts": [
+    "C18"
+   ],
+   "why": "C18 is the capacitor meant for this pin: DC-DC module PS1 input capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "U30-CIN",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 12.81,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 20.64,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 33.21,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 2.56,
+   "text": "C19 (10uF) to U30.3: 12.8 mm apart, 20.6 mm of copper, loop 33.2 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "AMS1117 input capacitor: C19, PS1's output capacitor, is the only one on +5V_H, so it serves both",
+   "source": "AMS1117 data sheet"
+  },
+  {
+   "id": "U30-COUT",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.2,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.52,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.56,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.46,
+   "text": "C20 (22uF) to U30.2: 1.2 mm apart, 2.5 mm of copper, loop 11.6 mm",
+   "parts": [],
+   "why": "AMS1117 output capacitor (needed for stability)",
+   "source": "AMS1117 data sheet"
+  },
+  {
+   "id": "C20-serves-U30.2",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.2,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.52,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 11.56,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.46,
+   "text": "C20 (22uF) to U30.2: 1.2 mm apart, 2.5 mm of copper, loop 11.6 mm",
+   "parts": [
+    "C20"
+   ],
+   "why": "C20 is the capacitor meant for this pin: AMS1117 output capacitor (needed for stability)",
+   "source": "AMS1117 data sheet"
+  },
+  {
+   "id": "R18@+5V_H~PS1.4",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 10.23,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 16.37,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R18.1 to PS1.4: 10.2 mm apart, 16.4 mm of copper",
+   "parts": [
+    "R18"
+   ],
+   "why": "minimum load for the unregulated DC-DC module",
+   "source": ""
+  },
+  {
+   "id": "R19@+3V3_H~U30.2",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.22,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.62,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R19.1 to U30.2: 1.2 mm apart, 2.6 mm of copper",
+   "parts": [
+    "R19",
+    "D7"
+   ],
+   "why": "HEAD LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R20-A",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.67,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.33,
+   "text": "R20.1 to U38.6: 1.3 mm apart, 2.7 mm of copper",
+   "parts": [
+    "R20"
+   ],
+   "why": "termination at the receiver's pins, the end of the line",
+   "source": "RS-485 layout notes"
+  },
+  {
+   "id": "R20-B",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.06,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.85,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.61,
+   "text": "R20.2 to U38.7: 3.1 mm apart, 4.9 mm of copper",
+   "parts": [
+    "R20"
+   ],
+   "why": "termination at the receiver's pins, the end of the line",
+   "source": "RS-485 layout notes"
+  },
+  {
+   "id": "R21@ST_P~U38.6",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.11,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 4.78,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R21.2 to U38.6: 2.1 mm apart, 4.8 mm of copper",
+   "parts": [
+    "R21"
+   ],
+   "why": "fail-safe bias",
+   "source": ""
+  },
+  {
+   "id": "R22@ST_N~U38.7",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.35,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 5.11,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R22.1 to U38.7: 3.3 mm apart, 5.1 mm of copper",
+   "parts": [
+    "R22"
+   ],
+   "why": "fail-safe bias",
+   "source": ""
+  },
+  {
+   "id": "D20@CLK_P-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 10.74,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 1.4,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.54,
+   "text": "D20@CLK_P: 10.7 mm of copper from J2.14, on a 1.4 mm stub off the 23.0 mm run to U33.6",
+   "parts": [
+    "D20"
+   ],
+   "why": "TVS on CLK+ between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D20@CLK_N-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 4.08,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 4.08,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 1.36,
+   "text": "D20@CLK_N: 4.1 mm of copper from J2.1, on a 4.1 mm stub off the 20.1 mm run to U33.7",
+   "parts": [
+    "D20"
+   ],
+   "why": "TVS on CLK- between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D21@SYNC_P-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 8.59,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 1.4,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.47,
+   "text": "D21@SYNC_P: 8.6 mm of copper from J2.15, on a 1.4 mm stub off the 21.3 mm run to U34.6",
+   "parts": [
+    "D21"
+   ],
+   "why": "TVS on SYNC+ between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D21@SYNC_N-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 5.07,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 5.07,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 1.69,
+   "text": "D21@SYNC_N: 5.1 mm of copper from J2.2, on a 5.1 mm stub off the 18.2 mm run to U34.7",
+   "parts": [
+    "D21"
+   ],
+   "why": "TVS on SYNC- between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D22@X_P-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 7.7,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 7.7,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 2.57,
+   "text": "D22@X_P: 7.7 mm of copper from J2.16, on a 7.7 mm stub off the 22.8 mm run to U35.6",
+   "parts": [
+    "D22"
+   ],
+   "why": "TVS on X+ between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D22@X_N-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 7.98,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.7,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.4,
+   "text": "D22@X_N: 8.0 mm of copper from J2.3, on a 0.7 mm stub off the 22.2 mm run to U35.7",
+   "parts": [
+    "D22"
+   ],
+   "why": "TVS on X- between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D23@Y_P-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 9.83,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 1.61,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.54,
+   "text": "D23@Y_P: 9.8 mm of copper from J2.17, on a 1.6 mm stub off the 20.5 mm run to U36.6",
+   "parts": [
+    "D23"
+   ],
+   "why": "TVS on Y+ between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D23@Y_N-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 7.83,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.39,
+   "text": "D23@Y_N: 7.8 mm of copper from J2.4, on a 0.0 mm stub off the 22.0 mm run to U36.7",
+   "parts": [
+    "D23"
+   ],
+   "why": "TVS on Y- between the DB-25 pin and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D25@ST_P-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 13.69,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.86,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.68,
+   "text": "D25@ST_P: 13.7 mm of copper from J2.19, on a 0.9 mm stub off the 28.4 mm run to U38.6",
+   "parts": [
+    "D25"
+   ],
+   "why": "TVS on STATUS+ between the DB-25 pin and the receiver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "D25@ST_N-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 11.73,
+     "limit": 20.0
+    },
+    {
+     "what": "stub mm",
+     "value": 0.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "D25@ST_N: 11.7 mm of copper from J2.6, on a 0.0 mm stub off the 22.4 mm run to U38.7",
+   "parts": [
+    "D25"
+   ],
+   "why": "TVS on STATUS- between the DB-25 pin and the receiver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "C32@CHASSIS~J2@CHASSIS",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.58,
+     "limit": 15.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.18,
+     "limit": null
+    }
+   ],
+   "ratio": 0.17,
+   "text": "C32.2 to J2.0: 2.6 mm apart, 5.2 mm of copper",
+   "parts": [
+    "C32"
+   ],
+   "why": "GND_H to chassis capacitor at the DB-25 shell, where cable-shield current lands",
+   "source": "practice"
+  },
+  {
+   "id": "R23@CHASSIS~J2@CHASSIS",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.48,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 4.99,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R23.2 to J2.0: 2.5 mm apart, 5.0 mm of copper",
+   "parts": [
+    "R23"
+   ],
+   "why": "GND_H bleed to chassis",
+   "source": ""
+  },
+  {
+   "id": "PS2.2-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.1,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 9.36,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 18.43,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.22,
+   "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 9.4 mm of copper, loop 18.4 mm",
+   "parts": [],
+   "why": "DC-DC module PS2 input capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "C33-serves-PS2.2",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.1,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 9.36,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 18.43,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.22,
+   "text": "C33 (10uF) to PS2.2: 6.1 mm apart, 9.4 mm of copper, loop 18.4 mm",
+   "parts": [
+    "C33"
+   ],
+   "why": "C33 is the capacitor meant for this pin: DC-DC module PS2 input capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "PS2.4-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.73,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.2,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.16,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "C34 (10uF 25V) to PS2.4: 2.7 mm apart, 4.2 mm of copper, loop 13.2 mm",
+   "parts": [],
+   "why": "DC-DC module PS2 output capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "C34-serves-PS2.4",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.73,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.2,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.16,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "C34 (10uF 25V) to PS2.4: 2.7 mm apart, 4.2 mm of copper, loop 13.2 mm",
+   "parts": [
+    "C34"
+   ],
+   "why": "C34 is the capacitor meant for this pin: DC-DC module PS2 output capacitor",
+   "source": "B05xxS-1WR3 data sheet"
+  },
+  {
+   "id": "U22.3-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.52,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 7.97,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.32,
+   "text": "C35 (1uF) to U22.3: 1.2 mm apart, 1.5 mm of copper, loop 8.0 mm",
+   "parts": [],
+   "why": "78L05 input capacitor",
+   "source": "78L05 data sheet"
+  },
+  {
+   "id": "C35-serves-U22.3",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.52,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 7.97,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.32,
+   "text": "C35 (1uF) to U22.3: 1.2 mm apart, 1.5 mm of copper, loop 8.0 mm",
+   "parts": [
+    "C35"
+   ],
+   "why": "C35 is the capacitor meant for this pin: 78L05 input capacitor",
+   "source": "78L05 data sheet"
+  },
+  {
+   "id": "U22.1-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.05,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.49,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.34,
+   "text": "C36 (10uF) to U22.1: 1.2 mm apart, 2.0 mm of copper, loop 8.5 mm",
+   "parts": [],
+   "why": "78L05 output capacitor",
+   "source": "78L05 data sheet"
+  },
+  {
+   "id": "C36-serves-U22.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.05,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.49,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 0.34,
+   "text": "C36 (10uF) to U22.1: 1.2 mm apart, 2.0 mm of copper, loop 8.5 mm",
+   "parts": [
+    "C36"
+   ],
+   "why": "C36 is the capacitor meant for this pin: 78L05 output capacitor",
+   "source": "78L05 data sheet"
+  },
+  {
+   "id": "R24@+5V_L~U22.1",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.57,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.17,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R24.1 to U22.1: 1.6 mm apart, 2.2 mm of copper",
+   "parts": [
+    "R24",
+    "D8"
+   ],
+   "why": "LASER LED resistor",
+   "source": ""
+  },
+  {
+   "id": "U23.1-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.71,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 13.86,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 26.26,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 3.35,
+   "text": "C72 (100nF) to U23.1: 6.7 mm apart, 13.9 mm of copper, loop 26.3 mm",
+   "parts": [],
+   "why": "isolator U23 logic-side supply (VDD1 is pin 1)",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "C37-serves-U23.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 7.14,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 24.25,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 31.48,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 4.85,
+   "text": "C37 (100nF) to U23.1: 7.1 mm apart, 24.3 mm of copper, loop 31.5 mm",
+   "parts": [
+    "C37"
+   ],
+   "why": "C37 is the capacitor meant for this pin: isolator U23 logic-side supply (VDD1 is pin 1)",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "U23.16-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.37,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.54,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.71,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 1.19,
+   "text": "C47 (100nF) to U23.16: 2.4 mm apart, 3.5 mm of copper, loop 8.7 mm",
+   "parts": [],
+   "why": "isolator U23 laser-side supply (VDD2 is pin 16)",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "C38-serves-U23.16",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.88,
+     "limit": 2.0
+    },
+    {
+     "what": "copper mm",
+     "value": 19.52,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 28.34,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 3.9,
+   "text": "C38 (100nF) to U23.16: 5.9 mm apart, 19.5 mm of copper, loop 28.3 mm",
+   "parts": [
+    "C38"
+   ],
+   "why": "C38 is the capacitor meant for this pin: isolator U23 laser-side supply (VDD2 is pin 16)",
+   "source": "CA-IS37xx data sheet: 0.1 uF within 2 mm of each supply pin"
+  },
+  {
+   "id": "U24-VDD",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.52,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 6.71,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.51,
+   "text": "C39 (100nF) to U24.1: 1.5 mm apart, 2.2 mm of copper, loop 6.7 mm",
+   "parts": [],
+   "why": "DAC supply bypass",
+   "source": "DAC8551 data sheet"
+  },
+  {
+   "id": "C39-serves-U24.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.52,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.23,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 6.71,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.51,
+   "text": "C39 (100nF) to U24.1: 1.5 mm apart, 2.2 mm of copper, loop 6.7 mm",
+   "parts": [
+    "C39"
+   ],
+   "why": "C39 is the capacitor meant for this pin: DAC supply bypass",
+   "source": "DAC8551 data sheet"
+  },
+  {
+   "id": "C40-serves-U24.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.97,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.25,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 14.24,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.95,
+   "text": "C40 (1uF) to U24.1: 2.0 mm apart, 4.2 mm of copper, loop 14.2 mm",
+   "parts": [
+    "C40"
+   ],
+   "why": "C40 is the capacitor meant for this pin: DAC supply bypass",
+   "source": "DAC8551 data sheet"
+  },
+  {
+   "id": "U24-VREF",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.13,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 9.65,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 23.55,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.23,
+   "text": "C41 (1uF) to U24.2: 6.1 mm apart, 9.7 mm of copper, loop 23.6 mm",
+   "parts": [],
+   "why": "DAC reference input bypass",
+   "source": "DAC8551 data sheet"
+  },
+  {
+   "id": "C41-serves-U24.2",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.13,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 9.65,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 23.55,
+     "limit": 25.0
+    }
+   ],
+   "ratio": 1.23,
+   "text": "C41 (1uF) to U24.2: 6.1 mm apart, 9.7 mm of copper, loop 23.6 mm",
+   "parts": [
+    "C41"
+   ],
+   "why": "C41 is the capacitor meant for this pin: DAC reference input bypass",
+   "source": "DAC8551 data sheet"
+  },
+  {
+   "id": "U25.1-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.09,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.31,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "C42 (100nF) to U25.1: 1.5 mm apart, 2.1 mm of copper, loop 8.3 mm",
+   "parts": [],
+   "why": "reference input bypass",
+   "source": "REF3025 data sheet"
+  },
+  {
+   "id": "C42-serves-U25.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.09,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.31,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "C42 (100nF) to U25.1: 1.5 mm apart, 2.1 mm of copper, loop 8.3 mm",
+   "parts": [
+    "C42"
+   ],
+   "why": "C42 is the capacitor meant for this pin: reference input bypass",
+   "source": "REF3025 data sheet"
+  },
+  {
+   "id": "C41-U25",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.3,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.3,
+   "text": "C41.1 to U25.2: 1.5 mm apart, 2.3 mm of copper",
+   "parts": [
+    "C41"
+   ],
+   "why": "reference output capacitor",
+   "source": "REF3025 data sheet"
+  },
+  {
+   "id": "R26@OPA_IN~U26.3",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.1,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.21,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.62,
+   "text": "R26.2 to U26.3: 3.1 mm apart, 6.2 mm of copper",
+   "parts": [
+    "R26"
+   ],
+   "why": "output filter resistor into the amplifier's input",
+   "source": "OPA197 data sheet, layout"
+  },
+  {
+   "id": "C43@OPA_IN~U26.3",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.11,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.29,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.79,
+   "text": "C43.1 to U26.3: 3.1 mm apart, 6.3 mm of copper",
+   "parts": [
+    "C43"
+   ],
+   "why": "filter capacitor at the amplifier's input",
+   "source": "OPA197 data sheet, layout"
+  },
+  {
+   "id": "Q1@OPA_IN~U26.3",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.04,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "Q1.3 to U26.3: 1.3 mm apart, 3.0 mm of copper",
+   "parts": [
+    "Q1"
+   ],
+   "why": "analog clamp",
+   "source": ""
+  },
+  {
+   "id": "R27@OPA_FB~U26.2",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.97,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 6.25,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.78,
+   "text": "R27.2 to U26.2: 3.0 mm apart, 6.3 mm of copper",
+   "parts": [
+    "R27"
+   ],
+   "why": "feedback resistor at the inverting input",
+   "source": "OPA197 data sheet, layout: feedback parts close to the inverting input"
+  },
+  {
+   "id": "R28@OPA_FB~U26.2",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.1,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 4.4,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 0.77,
+   "text": "R28.1 to U26.2: 3.1 mm apart, 4.4 mm of copper",
+   "parts": [
+    "R28"
+   ],
+   "why": "gain resistor at the inverting input",
+   "source": "OPA197 data sheet, layout: feedback parts close to the inverting input"
+  },
+  {
+   "id": "C44@OPA_FB~U26.2",
+   "type": "near",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.59,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 8.47,
+     "limit": 8.0
+    }
+   ],
+   "ratio": 1.06,
+   "text": "C44.2 to U26.2: 3.6 mm apart, 8.5 mm of copper",
+   "parts": [
+    "C44"
+   ],
+   "why": "feedback capacitor at the inverting input",
+   "source": "OPA197 data sheet, layout: feedback parts close to the inverting input"
+  },
+  {
+   "id": "U26-V+",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.73,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.84,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.92,
+   "text": "C45 (100nF) to U26.7: 1.3 mm apart, 2.7 mm of copper, loop 13.8 mm",
+   "parts": [],
+   "why": "amplifier supply bypass",
+   "source": "OPA197 data sheet, layout"
+  },
+  {
+   "id": "C45-serves-U26.7",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.73,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 13.84,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 0.92,
+   "text": "C45 (100nF) to U26.7: 1.3 mm apart, 2.7 mm of copper, loop 13.8 mm",
+   "parts": [
+    "C45"
+   ],
+   "why": "C45 is the capacitor meant for this pin: amplifier supply bypass",
+   "source": "OPA197 data sheet, layout"
+  },
+  {
+   "id": "C46-serves-U26.7",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.15,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.15,
+     "limit": 6.0
+    },
+    {
+     "what": "loop mm",
+     "value": 17.94,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 1.2,
+   "text": "C46 (1uF 25V) to U26.7: 2.1 mm apart, 5.2 mm of copper, loop 17.9 mm",
+   "parts": [
+    "C46"
+   ],
+   "why": "C46 is the capacitor meant for this pin: amplifier supply bypass",
+   "source": "OPA197 data sheet, layout"
+  },
+  {
+   "id": "R29@OPA_OUT~U26.6",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.09,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.51,
+   "text": "R29.1 to U26.6: 1.4 mm apart, 3.1 mm of copper",
+   "parts": [
+    "R29"
+   ],
+   "why": "isolation resistor at the amplifier's output, before the cable's capacitance",
+   "source": "OPA197 data sheet"
+  },
+  {
+   "id": "D10@AOUT-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 4.06,
+     "limit": 10.0
+    },
+    {
+     "what": "stub mm",
+     "value": 4.06,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 1.35,
+   "text": "D10@AOUT: 4.1 mm of copper from J3.3, on a 4.1 mm stub off the 21.4 mm run to R29@AOUT",
+   "parts": [
+    "D10"
+   ],
+   "why": "TVS on the 0-10 V output between the terminal and the amplifier",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "R30@AOUT~J3.3",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.79,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 6.49,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R30.1 to J3.3: 2.8 mm apart, 6.5 mm of copper",
+   "parts": [
+    "R30"
+   ],
+   "why": "100k to ground on the 0-10 V output",
+   "source": ""
+  },
+  {
+   "id": "U20.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.65,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 11.72,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 16.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 1.33,
+   "text": "C47 (100nF) to U20.8: 6.6 mm apart, 11.7 mm of copper, loop 16.5 mm",
+   "parts": [],
+   "why": "gate optocoupler bypass between pins 8 and 5",
+   "source": "6N137 data sheet: 0.1 uF between pins 8 and 5"
+  },
+  {
+   "id": "C47-serves-U20.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.65,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 11.72,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 16.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 1.33,
+   "text": "C47 (100nF) to U20.8: 6.6 mm apart, 11.7 mm of copper, loop 16.5 mm",
+   "parts": [
+    "C47"
+   ],
+   "why": "C47 is the capacitor meant for this pin: gate optocoupler bypass between pins 8 and 5",
+   "source": "6N137 data sheet: 0.1 uF between pins 8 and 5"
+  },
+  {
+   "id": "U21.8-bypass",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.73,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.94,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "C48 (100nF) to U21.8: 1.3 mm apart, 2.7 mm of copper, loop 10.9 mm",
+   "parts": [],
+   "why": "arm optocoupler bypass between pins 8 and 5",
+   "source": "6N137 data sheet: 0.1 uF between pins 8 and 5"
+  },
+  {
+   "id": "C48-serves-U21.8",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.73,
+     "limit": 10.0
+    },
+    {
+     "what": "loop mm",
+     "value": 10.94,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "C48 (100nF) to U21.8: 1.3 mm apart, 2.7 mm of copper, loop 10.9 mm",
+   "parts": [
+    "C48"
+   ],
+   "why": "C48 is the capacitor meant for this pin: arm optocoupler bypass between pins 8 and 5",
+   "source": "6N137 data sheet: 0.1 uF between pins 8 and 5"
+  },
+  {
+   "id": "R31@NGATE~U20.6",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.27,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.17,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R31.2 to U20.6: 1.3 mm apart, 2.2 mm of copper",
+   "parts": [
+    "R31"
+   ],
+   "why": "gate optocoupler pull-up",
+   "source": ""
+  },
+  {
+   "id": "NGATE-run",
+   "type": "path",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 31.24,
+     "limit": null
+    },
+    {
+     "what": "mohm",
+     "value": 189.91,
+     "limit": null
+    },
+    {
+     "what": "nH",
+     "value": 24.59,
+     "limit": null
+    },
+    {
+     "what": "vias",
+     "value": 4.0,
+     "limit": null
+    },
+    {
+     "what": "width mm",
+     "value": 0.2,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "U20.6 to U27.4: 31.2 mm of copper, 190 mohm, 24.6 nH, 4 layer changes, narrowest 0.20 mm",
+   "parts": [],
+   "why": "optocoupler output to the gate driver's IN-",
+   "source": ""
+  },
+  {
+   "id": "R32@NARM~U21.6",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.67,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R32.2 to U21.6: 1.3 mm apart, 2.7 mm of copper",
+   "parts": [
+    "R32"
+   ],
+   "why": "arm optocoupler pull-up",
+   "source": ""
+  },
+  {
+   "id": "R33@ARM_L~U27.3",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.78,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 5.49,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R33.2 to U27.3: 2.8 mm apart, 5.5 mm of copper",
+   "parts": [
+    "R33"
+   ],
+   "why": "ARM_L pull-up",
+   "source": ""
+  },
+  {
+   "id": "U27-VDD",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.46,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.89,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.91,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.74,
+   "text": "C50 (100nF) to U27.1: 1.5 mm apart, 2.9 mm of copper, loop 8.9 mm",
+   "parts": [],
+   "why": "gate driver bypass: it supplies the output edge's current",
+   "source": "UCC27517 data sheet, layout"
+  },
+  {
+   "id": "C50-serves-U27.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.46,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.89,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 8.91,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.74,
+   "text": "C50 (100nF) to U27.1: 1.5 mm apart, 2.9 mm of copper, loop 8.9 mm",
+   "parts": [
+    "C50"
+   ],
+   "why": "C50 is the capacitor meant for this pin: gate driver bypass: it supplies the output edge's current",
+   "source": "UCC27517 data sheet, layout"
+  },
+  {
+   "id": "C49-serves-U27.1",
+   "type": "decouple",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 3.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.83,
+     "limit": 5.0
+    },
+    {
+     "what": "loop mm",
+     "value": 9.88,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.82,
+   "text": "C49 (1uF 25V) to U27.1: 1.5 mm apart, 2.8 mm of copper, loop 9.9 mm",
+   "parts": [
+    "C49"
+   ],
+   "why": "C49 is the capacitor meant for this pin: gate driver bypass: it supplies the output edge's current",
+   "source": "UCC27517 data sheet, layout"
+  },
+  {
+   "id": "R34@GATE_DRV_L~U27.5",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 4.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.93,
+     "limit": 6.0
+    }
+   ],
+   "ratio": 0.37,
+   "text": "R34.1 to U27.5: 1.5 mm apart, 1.9 mm of copper",
+   "parts": [
+    "R34"
+   ],
+   "why": "series resistor at the driver's output",
+   "source": "source termination goes at the driver"
+  },
+  {
+   "id": "D11@GATE_OUT-inline",
+   "type": "inline",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "from mm",
+     "value": 11.0,
+     "limit": 10.0
+    },
+    {
+     "what": "stub mm",
+     "value": 11.0,
+     "limit": 3.0
+    }
+   ],
+   "ratio": 3.67,
+   "text": "D11@GATE_OUT: 11.0 mm of copper from J3.1, on a 11.0 mm stub off the 23.1 mm run to R34@GATE_OUT",
+   "parts": [
+    "D11"
+   ],
+   "why": "TVS on the laser gate output between the terminal and the driver",
+   "source": "TVS layout notes: at the connector, in line, no stub"
+  },
+  {
+   "id": "R35@GATE_OUT~J3.1",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.23,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 4.67,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R35.1 to J3.1: 3.2 mm apart, 4.7 mm of copper",
+   "parts": [
+    "R35"
+   ],
+   "why": "gate output pull-down",
+   "source": ""
+  },
+  {
+   "id": "R36@GATE_DRV_L~U27.5",
+   "type": "near",
+   "level": "info",
+   "status": "INFO",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 2.42,
+     "limit": null
+    }
+   ],
+   "ratio": 0.0,
+   "text": "R36.1 to U27.5: 1.4 mm apart, 2.4 mm of copper",
+   "parts": [
+    "R36",
+    "D9"
+   ],
+   "why": "GATE OUT LED resistor",
+   "source": ""
+  },
+  {
+   "id": "R41@FIN1~J4.1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.43,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.79,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "R41.1 to J4.1: 1.4 mm apart, 3.8 mm of copper",
+   "parts": [
+    "R41"
+   ],
+   "why": "series resistor at the terminal: the run to the optocoupler carries limited current",
+   "source": "practice"
+  },
+  {
+   "id": "D41@FL1~U41.1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.27,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.77,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.28,
+   "text": "D41.1 to U41.1: 1.3 mm apart, 2.8 mm of copper",
+   "parts": [
+    "D41"
+   ],
+   "why": "input 1 LED, in series with the optocoupler",
+   "source": "practice"
+  },
+  {
+   "id": "D51@FA1~D41@FA1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.21,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.85,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.2,
+   "text": "D51.1 to D41.2: 1.2 mm apart, 1.9 mm of copper",
+   "parts": [
+    "D51"
+   ],
+   "why": "reverse-protection diode across input 1's LEDs",
+   "source": "practice"
+  },
+  {
+   "id": "R42@FIN2~J4.2",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.43,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.79,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "R42.1 to J4.2: 1.4 mm apart, 3.8 mm of copper",
+   "parts": [
+    "R42"
+   ],
+   "why": "series resistor at the terminal: the run to the optocoupler carries limited current",
+   "source": "practice"
+  },
+  {
+   "id": "D42@FL2~U42.1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.07,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.33,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.53,
+   "text": "D42.1 to U42.1: 3.1 mm apart, 5.3 mm of copper",
+   "parts": [
+    "D42"
+   ],
+   "why": "input 2 LED, in series with the optocoupler",
+   "source": "practice"
+  },
+  {
+   "id": "D52@FA2~D42@FA2",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.21,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 1.85,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.2,
+   "text": "D52.1 to D42.2: 1.2 mm apart, 1.8 mm of copper",
+   "parts": [
+    "D52"
+   ],
+   "why": "reverse-protection diode across input 2's LEDs",
+   "source": "practice"
+  },
+  {
+   "id": "R43@FIN3~J4.3",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.43,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.79,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "R43.1 to J4.3: 1.4 mm apart, 3.8 mm of copper",
+   "parts": [
+    "R43"
+   ],
+   "why": "series resistor at the terminal: the run to the optocoupler carries limited current",
+   "source": "practice"
+  },
+  {
+   "id": "D43@FL3~U43.1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.52,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 5.7,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "D43.1 to U43.1: 3.5 mm apart, 5.7 mm of copper",
+   "parts": [
+    "D43"
+   ],
+   "why": "input 3 LED, in series with the optocoupler",
+   "source": "practice"
+  },
+  {
+   "id": "D53@FA3~D43@FA3",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 0.97,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.16,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.22,
+   "text": "D53.1 to D43.2: 1.0 mm apart, 2.2 mm of copper",
+   "parts": [
+    "D53"
+   ],
+   "why": "reverse-protection diode across input 3's LEDs",
+   "source": "practice"
+  },
+  {
+   "id": "R44@FIN4~J4.4",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.43,
+     "limit": null
+    },
+    {
+     "what": "copper mm",
+     "value": 3.79,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "R44.1 to J4.4: 1.4 mm apart, 3.8 mm of copper",
+   "parts": [
+    "R44"
+   ],
+   "why": "series resistor at the terminal: the run to the optocoupler carries limited current",
+   "source": "practice"
+  },
+  {
+   "id": "D54@FL4~U44.1",
+   "type": "near",
+   "level": "later",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.67,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 3.81,
+     "limit": 10.0
+    }
+   ],
+   "ratio": 0.38,
+   "text": "D54.1 to U44.1: 1.7 mm apart, 3.8 mm of copper",
+   "parts": [
+    "D54"
+   ],
+   "why": "reverse-protection diode across the optocoupler LED",
+   "source": "practice"
+  },
+  {
+   "id": "auto:serves:C31",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C31 (100nF) on +3V3_H: nearest fitted user is U38.8 at 1.3 mm",
+   "parts": [
+    "C31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C23",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.61,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.08,
+   "text": "C23 (100nF) on +3V3_H: nearest fitted user is U31.16 at 1.6 mm",
+   "parts": [
+    "C23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C36",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C36 (10uF) on +5V_L: nearest fitted user is U22.1 at 1.2 mm",
+   "parts": [
+    "C36"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C46",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.15,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.11,
+   "text": "C46 (1uF 25V) on +12V_L: nearest fitted user is U26.7 at 2.1 mm",
+   "parts": [
+    "C46"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C41",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C41 (1uF) on VREF_2V5: nearest fitted user is U25.2 at 1.5 mm",
+   "parts": [
+    "C41"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C37",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C37 (100nF) on +3V3: nearest fitted user is U23.7 at 1.5 mm",
+   "parts": [
+    "C37"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C22",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C22 (100nF) on +3V3: nearest fitted user is U31.1 at 1.5 mm",
+   "parts": [
+    "C22"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C2",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.8,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C2 (2.2uF 100V) on +24V: nearest fitted user is D1.1 at 1.8 mm",
+   "parts": [
+    "C2"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C35",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.15,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C35 (1uF) on +12V_L: nearest fitted user is U22.3 at 1.2 mm",
+   "parts": [
+    "C35"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C72",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C72 (100nF) on +3V3: nearest fitted user is U57.5 at 1.4 mm",
+   "parts": [
+    "C72"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C53",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C53 (100nF) on +3V3: nearest fitted user is U12.8 at 1.3 mm",
+   "parts": [
+    "C53"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C48",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.28,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C48 (100nF) on +5V_L: nearest fitted user is U21.8 at 1.3 mm",
+   "parts": [
+    "C48"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C29",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C29 (100nF) on +3V3_H: nearest fitted user is U36.2 at 1.3 mm",
+   "parts": [
+    "C29"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C50",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.46,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C50 (100nF) on +12V_L: nearest fitted user is U27.1 at 1.5 mm",
+   "parts": [
+    "C50"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C54",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C54 (100nF) on +3V3: nearest fitted user is U13.5 at 1.5 mm",
+   "parts": [
+    "C54"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C67",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 3.03,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.15,
+   "text": "C67 (100nF) on +3V3: nearest fitted user is U54.5 at 3.0 mm",
+   "parts": [
+    "C67"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C38",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C38 (100nF) on +5V_L: nearest fitted user is U23.11 at 1.5 mm",
+   "parts": [
+    "C38"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C17",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.47,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C17 (100nF) on +3V3: nearest fitted user is U11.5 at 1.5 mm",
+   "parts": [
+    "C17"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C65",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C65 (100nF) on +3V3: nearest fitted user is U50.5 at 1.5 mm",
+   "parts": [
+    "C65"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C25",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C25 (100nF) on +3V3_H: nearest fitted user is U32.8 at 1.7 mm",
+   "parts": [
+    "C25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C33",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 6.1,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.3,
+   "text": "C33 (10uF) on +5V: nearest fitted user is PS2.2 at 6.1 mm",
+   "parts": [
+    "C33"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C68",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.4,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C68 (100nF) on +3V3: nearest fitted user is U53.8 at 1.4 mm",
+   "parts": [
+    "C68"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C42",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.48,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C42 (100nF) on +5V_L: nearest fitted user is U25.1 at 1.5 mm",
+   "parts": [
+    "C42"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C66",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C66 (100nF) on +3V3: nearest fitted user is U51.8 at 1.3 mm",
+   "parts": [
+    "C66"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C69",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C69 (100nF) on +3V3: nearest fitted user is U54.5 at 1.4 mm",
+   "parts": [
+    "C69"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C3",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.9,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.14,
+   "text": "C3 (2.2uF 100V) on +24V: nearest fitted user is U1.2 at 2.9 mm",
+   "parts": [
+    "C3"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C18",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.24,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.26,
+   "text": "C18 (10uF) on +5V: nearest fitted user is PS1.2 at 5.2 mm",
+   "parts": [
+    "C18"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C45",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C45 (100nF) on +12V_L: nearest fitted user is U26.7 at 1.3 mm",
+   "parts": [
+    "C45"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C30",
+   "type": "capacitor_serves_something",
+   "level": "later",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "mm to the nearest fitted user",
+     "value": 5.23,
+     "limit": 5.0
+    }
+   ],
+   "ratio": 1.05,
+   "text": "C30 (100nF) on +3V3_H: placed 1.3 mm from U37.2, which is not fitted; the nearest fitted user is U36.3 at 5.2 mm",
+   "parts": [
+    "C30"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C70",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C70 (100nF) on +3V3: nearest fitted user is U55.5 at 1.4 mm",
+   "parts": [
+    "C70"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C10",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.43,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C10 (10uF) on VSYS: nearest fitted user is D3.1 at 1.4 mm",
+   "parts": [
+    "C10"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C47",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.37,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.12,
+   "text": "C47 (100nF) on +5V_L: nearest fitted user is U23.16 at 2.4 mm",
+   "parts": [
+    "C47"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C28",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C28 (100nF) on +3V3_H: nearest fitted user is U35.2 at 1.3 mm",
+   "parts": [
+    "C28"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C4",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 44.29,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 2.21,
+   "text": "C4 (22uF) on +5V: nearest fitted user is PS1.2 at 44.3 mm; it sits 1.2 mm from U2.3, which is not fitted",
+   "parts": [
+    "C4"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C27",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.3,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C27 (100nF) on +3V3_H: nearest fitted user is U34.2 at 1.3 mm",
+   "parts": [
+    "C27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C40",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.97,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.1,
+   "text": "C40 (1uF) on +5V_L: nearest fitted user is U24.1 at 2.0 mm",
+   "parts": [
+    "C40"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C34",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 2.73,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.14,
+   "text": "C34 (10uF 25V) on +12V_L: nearest fitted user is PS2.4 at 2.7 mm",
+   "parts": [
+    "C34"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C20",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.2,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.06,
+   "text": "C20 (22uF) on +3V3_H: nearest fitted user is U30.2 at 1.2 mm",
+   "parts": [
+    "C20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C39",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.52,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.08,
+   "text": "C39 (100nF) on +5V_L: nearest fitted user is U24.1 at 1.5 mm",
+   "parts": [
+    "C39"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C26",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.69,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.08,
+   "text": "C26 (100nF) on +3V3_H: nearest fitted user is U33.8 at 1.7 mm",
+   "parts": [
+    "C26"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C1",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.45,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C1 (33uF 100V) on +24V: nearest fitted user is U1.2 at 1.5 mm",
+   "parts": [
+    "C1"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C49",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C49 (1uF 25V) on +12V_L: nearest fitted user is U27.1 at 1.5 mm",
+   "parts": [
+    "C49"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C24",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.73,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.09,
+   "text": "C24 (100nF) on +3V3: nearest fitted user is U32.1 at 1.7 mm",
+   "parts": [
+    "C24"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C5",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 40.37,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 2.02,
+   "text": "C5 (22uF) on +5V: nearest fitted user is PS1.2 at 40.4 mm; it sits 1.4 mm from U2.3, which is not fitted",
+   "parts": [
+    "C5"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C16",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.35,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C16 (100nF) on +3V3: nearest fitted user is U10.8 at 1.3 mm",
+   "parts": [
+    "C16"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C19",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 5.07,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.25,
+   "text": "C19 (10uF) on +5V_H: nearest fitted user is PS1.4 at 5.1 mm",
+   "parts": [
+    "C19"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:serves:C71",
+   "type": "capacitor_serves_something",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.36,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.07,
+   "text": "C71 (100nF) on +3V3: nearest fitted user is U56.5 at 1.4 mm",
+   "parts": [
+    "C71"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:inductor:L1:+5V",
+   "type": "inductor_has_capacitor",
+   "level": "should",
+   "status": "FAIL",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 44.93,
+     "limit": 6.0
+    },
+    {
+     "what": "copper mm",
+     "value": 62.32,
+     "limit": 15.0
+    }
+   ],
+   "ratio": 7.49,
+   "text": "L1.2 (33uH) on +5V: nearest capacitor to ground is C33 (10uF) at 44.9 mm, 62.3 mm of copper",
+   "parts": [
+    "L1",
+    "C33"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U22:+5V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U22 on +5V_L: judged by the explicit rule U22.1-bypass",
+   "parts": [
+    "U22"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U22:+12V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U22 on +12V_L: judged by the explicit rule U22.3-bypass",
+   "parts": [
+    "U22"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U23:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U23 on +3V3: judged by the explicit rule U23.1-bypass",
+   "parts": [
+    "U23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U23:+5V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U23 on +5V_L: judged by the explicit rule U23.16-bypass",
+   "parts": [
+    "U23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U1:+24V",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U1 on +24V: judged by the explicit rule U1-CIN",
+   "parts": [
+    "U1"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U13:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U13 on +3V3: judged by the explicit rule U13.5-bypass",
+   "parts": [
+    "U13"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U34:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U34 on +3V3_H: judged by the explicit rule U34.8-bypass",
+   "parts": [
+    "U34"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U54:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U54 on +3V3: judged by the explicit rule U54.5-bypass",
+   "parts": [
+    "U54"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U55:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U55 on +3V3: judged by the explicit rule U55.5-bypass",
+   "parts": [
+    "U55"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U11:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U11 on +3V3: judged by the explicit rule U11.5-bypass",
+   "parts": [
+    "U11"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U12:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U12 on +3V3: judged by the explicit rule U12.8-bypass",
+   "parts": [
+    "U12"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U36:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U36 on +3V3_H: judged by the explicit rule U36.8-bypass",
+   "parts": [
+    "U36"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U26:+12V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U26 on +12V_L: judged by the explicit rule U26-V+",
+   "parts": [
+    "U26"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U53:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U53 on +3V3: judged by the explicit rule U53.8-bypass",
+   "parts": [
+    "U53"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U24:+5V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U24 on +5V_L: judged by the explicit rule U24-VDD",
+   "parts": [
+    "U24"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U24:VREF_2V5",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U24 on VREF_2V5: judged by the explicit rule U24-VREF",
+   "parts": [
+    "U24"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U20:+5V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U20 on +5V_L: judged by the explicit rule U20.8-bypass",
+   "parts": [
+    "U20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U30:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U30 on +3V3_H: judged by the explicit rule U30-COUT",
+   "parts": [
+    "U30"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U30:+5V_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U30 on +5V_H: judged by the explicit rule U30-CIN",
+   "parts": [
+    "U30"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U52:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U52 on +3V3: judged by the explicit rule U52.8-bypass",
+   "parts": [
+    "U52"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U35:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U35 on +3V3_H: judged by the explicit rule U35.8-bypass",
+   "parts": [
+    "U35"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U38:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U38 on +3V3_H: judged by the explicit rule U38.8-bypass",
+   "parts": [
+    "U38"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U32:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U32 on +3V3: judged by the explicit rule U32.1-bypass",
+   "parts": [
+    "U32"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U32:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U32 on +3V3_H: judged by the explicit rule U32.8-bypass",
+   "parts": [
+    "U32"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U50:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U50 on +3V3: judged by the explicit rule U50.5-bypass",
+   "parts": [
+    "U50"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U33:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U33 on +3V3_H: judged by the explicit rule U33.8-bypass",
+   "parts": [
+    "U33"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U57:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U57 on +3V3: judged by the explicit rule U57.5-bypass",
+   "parts": [
+    "U57"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U10:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U10 on +3V3: judged by the explicit rule U10.8-bypass",
+   "parts": [
+    "U10"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U21:+5V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U21 on +5V_L: judged by the explicit rule U21.8-bypass",
+   "parts": [
+    "U21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U56:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U56 on +3V3: judged by the explicit rule U56.5-bypass",
+   "parts": [
+    "U56"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U27:+12V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U27 on +12V_L: judged by the explicit rule U27-VDD",
+   "parts": [
+    "U27"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U51:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U51 on +3V3: judged by the explicit rule U51.8-bypass",
+   "parts": [
+    "U51"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U31:+3V3",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U31 on +3V3: judged by the explicit rule U31.1-bypass",
+   "parts": [
+    "U31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U31:+3V3_H",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U31 on +3V3_H: judged by the explicit rule U31.16-bypass",
+   "parts": [
+    "U31"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U25:+5V_L",
+   "type": "supply_pin_decoupling",
+   "level": "info",
+   "status": "INFO",
+   "measures": [],
+   "ratio": 0.0,
+   "text": "U25 on +5V_L: judged by the explicit rule U25.1-bypass",
+   "parts": [
+    "U25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:decoupling:U25:VREF_2V5",
+   "type": "supply_pin_decoupling",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "gap mm",
+     "value": 1.5,
+     "limit": 5.0
+    },
+    {
+     "what": "copper mm",
+     "value": 2.3,
+     "limit": 12.0
+    }
+   ],
+   "ratio": 0.3,
+   "text": "U25 (REF3025) pin 2 on VREF_2V5: nearest capacitor C41 (1uF) at 1.5 mm, 2.3 mm of copper",
+   "parts": [
+    "U25",
+    "C41"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D20:CLK_N",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 4.08,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.2,
+   "text": "D20.1 (SM712) on CLK_N: 4.1 mm of copper from J2.1",
+   "parts": [
+    "D20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D20:CLK_P",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 10.74,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.54,
+   "text": "D20.2 (SM712) on CLK_P: 10.7 mm of copper from J2.14",
+   "parts": [
+    "D20"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D21:SYNC_N",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 5.07,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.25,
+   "text": "D21.1 (SM712) on SYNC_N: 5.1 mm of copper from J2.2",
+   "parts": [
+    "D21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D21:SYNC_P",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 8.59,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.43,
+   "text": "D21.2 (SM712) on SYNC_P: 8.6 mm of copper from J2.15",
+   "parts": [
+    "D21"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D25:ST_N",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 11.73,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.59,
+   "text": "D25.1 (SM712) on ST_N: 11.7 mm of copper from J2.6",
+   "parts": [
+    "D25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D25:ST_P",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 13.69,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.68,
+   "text": "D25.2 (SM712) on ST_P: 13.7 mm of copper from J2.19",
+   "parts": [
+    "D25"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D23:Y_N",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 7.83,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.39,
+   "text": "D23.1 (SM712) on Y_N: 7.8 mm of copper from J2.4",
+   "parts": [
+    "D23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D23:Y_P",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 9.83,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.49,
+   "text": "D23.2 (SM712) on Y_P: 9.8 mm of copper from J2.17",
+   "parts": [
+    "D23"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D10:AOUT",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 4.06,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.2,
+   "text": "D10.1 (SMAJ12A) on AOUT: 4.1 mm of copper from J3.3",
+   "parts": [
+    "D10"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D11:GATE_OUT",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 11.0,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.55,
+   "text": "D11.1 (SMAJ15A) on GATE_OUT: 11.0 mm of copper from J3.1",
+   "parts": [
+    "D11"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D22:X_N",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 7.98,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.4,
+   "text": "D22.1 (SM712) on X_N: 8.0 mm of copper from J2.3",
+   "parts": [
+    "D22"
+   ],
+   "why": "",
+   "source": ""
+  },
+  {
+   "id": "auto:protection:D22:X_P",
+   "type": "protection_at_connector",
+   "level": "should",
+   "status": "PASS",
+   "measures": [
+    {
+     "what": "copper mm",
+     "value": 7.7,
+     "limit": 20.0
+    }
+   ],
+   "ratio": 0.39,
+   "text": "D22.2 (SM712) on X_P: 7.7 mm of copper from J2.16",
+   "parts": [
+    "D22"
+   ],
+   "why": "",
+   "source": ""
+  }
+ ]
+}

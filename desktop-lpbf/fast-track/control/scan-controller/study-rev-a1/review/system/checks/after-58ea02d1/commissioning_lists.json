@@ -1,0 +1,133 @@
+{
+ "board_dwell_ms_simulated": {
+  "JP2 open": [
+   75.3,
+   100.0,
+   133.6
+  ]
+ },
+ "firmware_gate_on_max_ms": {
+  "d40": 100.0,
+  "t3": 400.0,
+  "d25": 100.0,
+  "s2cal": 100.0
+ },
+ "lists": {
+  "dump circle, 1 s (PR 508's default; task A7 as written)": {
+   "vectors": 1152,
+   "refused_by": "the host's copy of the controller's rules",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 1159 (MARK_ABS)"
+  },
+  "dump circle, 5 s (the power ladder's list)": {
+   "vectors": 5724,
+   "refused_by": "the host's copy of the controller's rules",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 5731 (MARK_ABS)"
+  },
+  "dump circle, one loop": {
+   "vectors": 36,
+   "frames": 4382,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 40.68,
+   "gate_on_share": 0.928,
+   "fault": "none"
+  },
+  "dump circle, 32 loops, one loop a gate (rule 13)": {
+   "vectors": 1152,
+   "frames": 132970,
+   "gate_runs": 32,
+   "longest_gate_on_ms": 40.68,
+   "gate_on_share": 0.979,
+   "fault": "none",
+   "shortest_gate_on_ms": 40.68,
+   "shortest_gap_ms": 0.8,
+   "median_gap_ms": 0.8,
+   "gaps_under_1_ms": 31
+  },
+  "burned grid, 9 x 9 (check 7)": {
+   "vectors": 155,
+   "frames": 59472,
+   "gate_runs": 155,
+   "longest_gate_on_ms": 3.26,
+   "gate_on_share": 0.567,
+   "fault": "none",
+   "shortest_gate_on_ms": 1.26,
+   "shortest_gap_ms": 0.83,
+   "median_gap_ms": 0.93,
+   "gaps_under_1_ms": 80
+  },
+  "burned grid, 8 x 8 check grid": {
+   "vectors": 122,
+   "frames": 48181,
+   "gate_runs": 122,
+   "longest_gate_on_ms": 3.26,
+   "gate_on_share": 0.574,
+   "fault": "none",
+   "shortest_gate_on_ms": 2.25,
+   "shortest_gap_ms": 0.93,
+   "median_gap_ms": 1.28,
+   "gaps_under_1_ms": 60
+  },
+  "burned grid, 9 x 9, bed left at d40": {
+   "vectors": 155,
+   "refused_by": "the host's copy of the controller's rules",
+   "why": "the layer breaks the controller's limits: BOX at record 465 (JUMP_ABS)"
+  },
+  "rung 1 track (ladder_layer)": {
+   "vectors": 1,
+   "frames": 1497,
+   "gate_runs": 1,
+   "longest_gate_on_ms": 10.26,
+   "gate_on_share": 0.685,
+   "fault": "none"
+  },
+  "single-layer pads (check 15)": {
+   "vectors": 414,
+   "frames": 200941,
+   "gate_runs": 396,
+   "longest_gate_on_ms": 26.04,
+   "gate_on_share": 0.716,
+   "fault": "none",
+   "shortest_gate_on_ms": 2.21,
+   "shortest_gap_ms": 0.62,
+   "median_gap_ms": 1.16,
+   "gaps_under_1_ms": 2
+  }
+ },
+ "build_layers_for_comparison": {
+  "build_first_coupons_15mm.npz, layer 0": {
+   "vectors": 492,
+   "frames": 397333,
+   "gate_runs": 477,
+   "longest_gate_on_ms": 50.24,
+   "gate_on_share": 0.764,
+   "fault": "none",
+   "shortest_gate_on_ms": 4.03,
+   "shortest_gap_ms": 0.63,
+   "median_gap_ms": 1.69,
+   "gaps_under_1_ms": 2
+  },
+  "build_t3_three_bars_11mm.npz, layer 0": {
+   "vectors": 780,
+   "frames": 3941390,
+   "gate_runs": 771,
+   "longest_gate_on_ms": 292.72,
+   "gate_on_share": 0.836,
+   "fault": "none",
+   "shortest_gate_on_ms": 41.74,
+   "shortest_gap_ms": 1.33,
+   "median_gap_ms": 8.41,
+   "gaps_under_1_ms": 0
+  }
+ },
+ "power_set_with_no_mark": {
+  "power_code_asked": 6554,
+  "frames": 100000,
+  "gate_runs": 0,
+  "longest_gate_on_ms": 0.0,
+  "gate_on_share": 0.0,
+  "fault": "none",
+  "frames_with_gate_on": 0,
+  "frames_at_the_asked_power_code": 100000,
+  "seconds_at_the_asked_power_code": 1.0
+ }
+}

@@ -1,0 +1,693 @@
+{
+ "rules": "scan-controller.json",
+ "baselines": {
+  "routed": "round2.json",
+  "unrouted": "round2_unrouted.json"
+ },
+ "finding_no1": [
+  "R1-sense",
+  "U1-COUT-C4",
+  "U1-COUT-C5",
+  "U1-COUT-return",
+  "auto:inductor:L1:+5V",
+  "auto:serves:C4",
+  "auto:serves:C5"
+ ],
+ "rows": [
+  {
+   "case": "round 2",
+   "kind": "clean",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   }
+  },
+  {
+   "case": "round 2",
+   "kind": "clean",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   }
+  },
+  {
+   "case": "round 2b",
+   "kind": "clean",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   }
+  },
+  {
+   "case": "round 2 with the corrected placement for No. 1",
+   "kind": "clean",
+   "mode": "unrouted",
+   "without": {
+    "gate": "passed",
+    "findings": 0,
+    "raised": [],
+    "new": [],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "passed",
+    "findings": 0,
+    "raised": [],
+    "new": [],
+    "beyond_no1": []
+   }
+  },
+  {
+   "case": "C3 moved 35 mm",
+   "kind": "planted",
+   "what": "the buck's input capacitor, rule U1-CIN, rated later today",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 8,
+    "raised": [
+     "U1-CIN"
+    ],
+    "new": [
+     "R1-sense",
+     "U1-CIN",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "U1-CIN"
+    ]
+   }
+  },
+  {
+   "case": "C3 moved 35 mm",
+   "kind": "planted",
+   "what": "the buck's input capacitor, rule U1-CIN, rated later today",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 8,
+    "raised": [
+     "U1-CIN"
+    ],
+    "new": [
+     "R1-sense",
+     "U1-CIN",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "U1-CIN"
+    ]
+   }
+  },
+  {
+   "case": "C22 moved 35 mm",
+   "kind": "planted",
+   "what": "U31's logic-side bypass capacitor, a later rule",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 9,
+    "raised": [
+     "U31.1-bypass",
+     "C22-serves-U31.1"
+    ],
+    "new": [
+     "C22-serves-U31.1",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "U31.1-bypass",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C22-serves-U31.1",
+     "U31.1-bypass"
+    ]
+   }
+  },
+  {
+   "case": "C22 moved 35 mm",
+   "kind": "planted",
+   "what": "U31's logic-side bypass capacitor, a later rule",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 9,
+    "raised": [
+     "U31.1-bypass",
+     "C22-serves-U31.1"
+    ],
+    "new": [
+     "C22-serves-U31.1",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "U31.1-bypass",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C22-serves-U31.1",
+     "U31.1-bypass"
+    ]
+   }
+  },
+  {
+   "case": "D20 moved 35 mm",
+   "kind": "planted",
+   "what": "the TVS on CLK at the DB-25, later rules",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 9,
+    "raised": [
+     "D20@CLK_P-inline",
+     "D20@CLK_N-inline"
+    ],
+    "new": [
+     "D20@CLK_N-inline",
+     "D20@CLK_P-inline",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "D20@CLK_N-inline",
+     "D20@CLK_P-inline"
+    ]
+   }
+  },
+  {
+   "case": "D20 moved 35 mm",
+   "kind": "planted",
+   "what": "the TVS on CLK at the DB-25, later rules",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 9,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:protection:D20:CLK_N",
+     "auto:protection:D20:CLK_P",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "auto:protection:D20:CLK_N",
+     "auto:protection:D20:CLK_P"
+    ]
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 11,
+    "raised": [
+     "D20@CLK_P-inline",
+     "D20@CLK_N-inline"
+    ],
+    "new": [
+     "D20@CLK_N-inline",
+     "D20@CLK_P-inline",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:protection:D20:CLK_N",
+     "auto:protection:D20:CLK_P",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "D20@CLK_N-inline",
+     "D20@CLK_P-inline",
+     "auto:protection:D20:CLK_N",
+     "auto:protection:D20:CLK_P"
+    ]
+   }
+  },
+  {
+   "case": "C49 moved 35 mm",
+   "kind": "planted",
+   "what": "U27's bypass capacitor (the gate driver)",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 8,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C49",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "auto:serves:C49"
+    ]
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 9,
+    "raised": [
+     "C49-serves-U27.1"
+    ],
+    "new": [
+     "C49-serves-U27.1",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C49",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C49-serves-U27.1",
+     "auto:serves:C49"
+    ]
+   }
+  },
+  {
+   "case": "C49 moved 35 mm",
+   "kind": "planted",
+   "what": "U27's bypass capacitor (the gate driver)",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 8,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C49",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "auto:serves:C49"
+    ]
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 9,
+    "raised": [
+     "C49-serves-U27.1"
+    ],
+    "new": [
+     "C49-serves-U27.1",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C49",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C49-serves-U27.1",
+     "auto:serves:C49"
+    ]
+   }
+  },
+  {
+   "case": "C18 moved 35 mm",
+   "kind": "planted",
+   "what": "PS1's input capacitor",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 8,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C18",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "auto:serves:C18"
+    ]
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 10,
+    "raised": [
+     "PS1.2-bypass",
+     "C18-serves-PS1.2"
+    ],
+    "new": [
+     "C18-serves-PS1.2",
+     "PS1.2-bypass",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C18",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C18-serves-PS1.2",
+     "PS1.2-bypass",
+     "auto:serves:C18"
+    ]
+   }
+  },
+  {
+   "case": "C18 moved 35 mm",
+   "kind": "planted",
+   "what": "PS1's input capacitor",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 8,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C18",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "auto:serves:C18"
+    ]
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 10,
+    "raised": [
+     "PS1.2-bypass",
+     "C18-serves-PS1.2"
+    ],
+    "new": [
+     "C18-serves-PS1.2",
+     "PS1.2-bypass",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C18",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C18-serves-PS1.2",
+     "PS1.2-bypass",
+     "auto:serves:C18"
+    ]
+   }
+  },
+  {
+   "case": "U30 not fitted",
+   "kind": "planted",
+   "what": "the head side's 3.3 V regulator dropped from the BOM",
+   "mode": "routed",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 10,
+    "raised": [
+     "U30-CIN",
+     "U30-COUT",
+     "C20-serves-U30.2"
+    ],
+    "new": [
+     "C20-serves-U30.2",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "U30-CIN",
+     "U30-COUT",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C20-serves-U30.2",
+     "U30-CIN",
+     "U30-COUT"
+    ]
+   }
+  },
+  {
+   "case": "U30 not fitted",
+   "kind": "planted",
+   "what": "the head side's 3.3 V regulator dropped from the BOM",
+   "mode": "unrouted",
+   "without": {
+    "gate": "failed",
+    "findings": 7,
+    "raised": [],
+    "new": [
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": []
+   },
+   "with_": {
+    "gate": "failed",
+    "findings": 10,
+    "raised": [
+     "U30-CIN",
+     "U30-COUT",
+     "C20-serves-U30.2"
+    ],
+    "new": [
+     "C20-serves-U30.2",
+     "R1-sense",
+     "U1-COUT-C4",
+     "U1-COUT-C5",
+     "U1-COUT-return",
+     "U30-CIN",
+     "U30-COUT",
+     "auto:inductor:L1:+5V",
+     "auto:serves:C4",
+     "auto:serves:C5"
+    ],
+    "beyond_no1": [
+     "C20-serves-U30.2",
+     "U30-CIN",
+     "U30-COUT"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+GATE_IN/GATE_FINAL 0.8062 to 0.8226; GATE_L/U20 OUT 0.3093 to 0.3241
+  window 0.74-0.88: 2.29 V for a request from U57 at 3.135 V (needs > 2.0); 1.45 V from a 1.65 V rail (needs < 1.6)
+  window 0.27-0.36: 2.97 V at 11.0 V (needs > 2.4); 0.756 V from the 2.1 V clamp (needs < 1.0)
+step 7b GATE_IN at +3V3 = 3.135 V: 2.470 to 2.497 V (text: '2.5 V or more ... down to 3.135 V')
+step 7b GATE_IN at +3V3 = 3.3 V: 2.600 to 2.628 V (text: '2.5 V or more ... down to 3.135 V')
+step 4, U22 limit 100 mA: 30 ohm -> 2.4 V; 18 ohm -> 1.4 V; 10 ohm -> 0.8 V
+step 4, U22 limit 140 mA: 30 ohm -> 3.6 V; 18 ohm -> 2.2 V; 10 ohm -> 1.2 V
+step 4, U22 limit 200 mA: 30 ohm -> 5.0 V (U22 still regulating); 18 ohm -> 3.2 V; 10 ohm -> 1.8 V
+step 4, U22 limit 250 mA: 30 ohm -> 5.0 V (U22 still regulating); 18 ohm -> 4.1 V; 10 ohm -> 2.3 V
+step 2 lockout run, +12V_L: rule edge 4.7 V, data sheet edge 4.7 V, margin 0.00 V; scope error at 2.0 V/div up to +-0.48 V
+step 3b lockout run, +3V3: rule edge 2.35 V, data sheet edge 2.35 V, margin 0.00 V; scope error at 0.5 V/div up to +-0.12 V
+NARM rule band edge, +5V_L: rule edge 3.5 V, data sheet edge 3.6 V, margin 0.10 V; scope error at 1.0 V/div up to +-0.24 V
+NARM rule band edge, +5V_L: rule edge 4.6 V, data sheet edge 4.5 V, margin 0.10 V; scope error at 1.0 V/div up to +-0.24 V
+latent: 88 + 8 + 8 + 1 - 4 - 1 = 100 (text says 'Seven': 88+8+7+1-4-1 = 99)
+U20 VSS open, die current 0.3 mA: OUT about 4.4 V, GATE_L about 1.39 V (U27 reads high above 2.2 V typ, 2.4 V max; bench rule 0.8 V)
+U20 VSS open, die current 0.5 mA: OUT about 6.7 V, GATE_L about 2.11 V (U27 reads high above 2.2 V typ, 2.4 V max; bench rule 0.8 V)
+U20 VSS open, die current 0.8 mA: OUT about 6.7 V, GATE_L about 2.11 V (U27 reads high above 2.2 V typ, 2.4 V max; bench rule 0.8 V)

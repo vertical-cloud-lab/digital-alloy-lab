@@ -1,0 +1,165 @@
+{
+ "coil": {
+  "i_A": 0.4444444444444444,
+  "r_ohm": 54,
+  "note": "estimate: a 10 W-class 24 VDC coil; inductance swept"
+ },
+ "r42": {
+  "ohm": 4700.0,
+  "package": "1206",
+  "working_V": 200,
+  "overload_V": 400,
+  "note": "typical thick-film 1206 limits"
+ },
+ "results": [
+  {
+   "case": "A",
+   "L_H": 0.1,
+   "v_node_min_V": -1682.0,
+   "v_r42_peak_V": 1680.9,
+   "p_r42_peak_W": 601.19,
+   "e_r42_mJ": 9.73,
+   "time_over_400V_us": 35.5,
+   "time_over_200V_us": 47.9,
+   "closed_form": {
+    "v_peak": 2088.8888888888887,
+    "tau_us": 21.03491796381994,
+    "e_mJ": 9.764356980736169
+   }
+  },
+  {
+   "case": "B",
+   "L_H": 0.1,
+   "v_node_min_V": -377.2,
+   "v_r42_peak_V": 376.3,
+   "p_r42_peak_W": 30.13,
+   "e_r42_mJ": 3.15,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 107.9,
+   "closed_form": null
+  },
+  {
+   "case": "C",
+   "L_H": 0.1,
+   "v_node_min_V": -0.9,
+   "v_r42_peak_V": 2.9,
+   "p_r42_peak_W": 0.08,
+   "e_r42_mJ": 0.0,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 0.0,
+   "closed_form": null
+  },
+  {
+   "case": "A",
+   "L_H": 0.3,
+   "v_node_min_V": -1874.2,
+   "v_r42_peak_V": 1873.2,
+   "p_r42_peak_W": 746.53,
+   "e_r42_mJ": 29.2,
+   "time_over_400V_us": 104.7,
+   "time_over_200V_us": 146.5,
+   "closed_form": {
+    "v_peak": 2088.8888888888887,
+    "tau_us": 63.10475389145982,
+    "e_mJ": 29.293070942208505
+   }
+  },
+  {
+   "case": "B",
+   "L_H": 0.3,
+   "v_node_min_V": -377.2,
+   "v_r42_peak_V": 376.3,
+   "p_r42_peak_W": 30.13,
+   "e_r42_mJ": 9.38,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 320.3,
+   "closed_form": null
+  },
+  {
+   "case": "C",
+   "L_H": 0.3,
+   "v_node_min_V": -0.9,
+   "v_r42_peak_V": 2.9,
+   "p_r42_peak_W": 0.08,
+   "e_r42_mJ": 0.0,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 0.0,
+   "closed_form": null
+  },
+  {
+   "case": "A",
+   "L_H": 0.7,
+   "v_node_min_V": -1966.5,
+   "v_r42_peak_V": 1965.4,
+   "p_r42_peak_W": 821.89,
+   "e_r42_mJ": 68.15,
+   "time_over_400V_us": 243.5,
+   "time_over_200V_us": 343.5,
+   "closed_form": {
+    "v_peak": 2088.8888888888887,
+    "tau_us": 147.24442574673958,
+    "e_mJ": 68.35049886515318
+   }
+  },
+  {
+   "case": "B",
+   "L_H": 0.7,
+   "v_node_min_V": -377.2,
+   "v_r42_peak_V": 376.3,
+   "p_r42_peak_W": 30.13,
+   "e_r42_mJ": 21.84,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 745.9,
+   "closed_form": null
+  },
+  {
+   "case": "C",
+   "L_H": 0.7,
+   "v_node_min_V": -0.9,
+   "v_r42_peak_V": 2.9,
+   "p_r42_peak_W": 0.08,
+   "e_r42_mJ": 0.0,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 0.0,
+   "closed_form": null
+  },
+  {
+   "case": "A",
+   "L_H": 1.0,
+   "v_node_min_V": -1993.7,
+   "v_r42_peak_V": 1992.6,
+   "p_r42_peak_W": 844.79,
+   "e_r42_mJ": 97.37,
+   "time_over_400V_us": 347.5,
+   "time_over_200V_us": 491.1,
+   "closed_form": {
+    "v_peak": 2088.8888888888887,
+    "tau_us": 210.34917963819942,
+    "e_mJ": 97.6435698073617
+   }
+  },
+  {
+   "case": "B",
+   "L_H": 1.0,
+   "v_node_min_V": -377.2,
+   "v_r42_peak_V": 376.3,
+   "p_r42_peak_W": 30.13,
+   "e_r42_mJ": 31.19,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 1065.1,
+   "closed_form": null
+  },
+  {
+   "case": "C",
+   "L_H": 1.0,
+   "v_node_min_V": -0.9,
+   "v_r42_peak_V": 2.9,
+   "p_r42_peak_W": 0.08,
+   "e_r42_mJ": 0.0,
+   "time_over_400V_us": 0.0,
+   "time_over_200V_us": 0.0,
+   "closed_form": null
+  }
+ ],
+ "closed_form_agreement": 0.003518611702127492
+}

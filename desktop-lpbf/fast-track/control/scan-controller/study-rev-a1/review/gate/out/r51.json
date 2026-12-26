@@ -1,0 +1,729 @@
+{
+ "about": "Simulated (round 3's deck through review/gate/r51.py). b_us: simulated microseconds of GATE_OUT on while O2 or the valve is lost (the window is 85 us for O2 and 18 us for the valve; time is scaled as in faults.py).",
+ "rows": [
+  {
+   "fix": "as drawn",
+   "pico_pad": "none",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 3.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 7.1
+   }
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 7.9,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 25.3
+   }
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "none",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 7.8,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in2": 16.4
+   }
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "down",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 65.2,
+   "e_us": 30.2,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 84.0
+   }
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 65.2,
+   "e_us": 30.2,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "down",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 13.2,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "up",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 2.4
+   }
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "up",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in2": 2.4
+   }
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "low",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 65.2,
+   "e_us": 30.2,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 65.2,
+   "e_us": 30.2,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "as drawn",
+   "pico_pad": "low",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 13.2,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "none",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "none",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "down",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "down",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "up",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "up",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "low",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "second 10 k pull-up on IN1 and IN2",
+   "pico_pad": "low",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "none",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 2.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 5.8
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 5.9,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 20.9
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "none",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 6.2,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in2": 17.2
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "down",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 2.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 5.8
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 5.9,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 20.9
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "down",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 6.2,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in2": 17.2
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "up",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 2.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 5.8
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 5.9,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 20.9
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "up",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 6.2,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in2": 17.2
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "low",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "dangerous",
+   "b_us": 2.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 5.8
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 5.9,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in1": 20.9
+   }
+  },
+  {
+   "fix": "Pico reads P1_OK and P1_OK_B instead (R73, R74 off IN1, IN2)",
+   "pico_pad": "low",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "dangerous",
+   "b_us": 6.2,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {
+    "in2": 17.2
+   }
+  },
+  {
+   "fix": "both",
+   "pico_pad": "none",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "both",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "none",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "down",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "both",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "down",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "up",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "both",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "up",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "up",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "low",
+   "fault": "none",
+   "b_us": 0.0,
+   "on_fraction": 1.0
+  },
+  {
+   "fix": "both",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  },
+  {
+   "fix": "both",
+   "pico_pad": "low",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "cls": "no effect",
+   "b_us": 0.0,
+   "e_us": 0.0,
+   "on_fraction": 1.0,
+   "in1_min_high_V": null,
+   "indeterminate": {}
+  }
+ ]
+}

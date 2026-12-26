@@ -1,0 +1,86 @@
+refs,n,design value,design footprint,lcsc,maker,mpn,package,what it is,voltage,tolerance,tempco,highest voltage on its nets
+A1,1,Raspberry Pi Pico 2,RaspberryPi_Pico_SMD,C41407547,Raspberry Pi,Raspberry Pi Pico 2,-,Evaluation and Demonstration Boards and Kits ,,,,
+C1,1,33uF 100V,CP_Elec_10x10,C45162,Honor Elec,RVT2A330M1010,SMD,33uF ±20% 100V Aluminum Electrolytic Capacitors 2000hrs@105℃,100V,±20%,,28.8
+"C2,C3",2,2.2uF 100V,C_1210_3225Metric,C55151,Samsung Electro-Mechanics,CL32B225KCJSNNE,1210,2.2uF ±10% 100V Ceramic Capacitor X7R 1210,100V,±10%,X7R,28.8
+"C4,C5,C20",3,22uF,C_1206_3216Metric,C12891,Samsung Electro-Mechanics,CL31A226KAHNNNE,1206,22uF ±10% 25V Ceramic Capacitor X5R 1206,25V,±10%,X5R,5.25
+C6,1,2.2nF,C_0603_1608Metric,C1604,FH,0603B222K500NT,0603,2.2nF ±10% 50V Ceramic Capacitor X7R 0603,50V,±10%,X7R,28.8
+C7,1,3.3nF,C_0603_1608Metric,C1613,Samsung Electro-Mechanics,CL10B332KB8NNNC,0603,3.3nF ±10% 50V Ceramic Capacitor X7R 0603,50V,±10%,X7R,5.25
+"C8,C15,C16,C17,C22,C23,C24,C25,C26,C27,C28,C29,C30,C31,C37,C38,C39,C42,C45,C47,C48,C50,C53,C54,C64,C65,C66,C67,C68,C69,C70,C71,C72,C81,C82",35,100nF,C_0603_1608Metric,C14663,YAGEO,CC0603KRX7R9BB104,0603,100nF ±10% 50V Ceramic Capacitor X7R 0603,50V,±10%,X7R,15.0
+"C10,C18,C19,C33,C36",5,10uF,C_0805_2012Metric,C15850,Samsung Electro-Mechanics,CL21A106KAYNNNE,0805,10uF ±10% 25V Ceramic Capacitor X5R 0805,25V,±10%,X5R,6.0
+"C14,C43,C63",3,1nF C0G,C_0603_1608Metric,C106246,YAGEO,CC0603JRNPO9BN102,0603,1nF ±5% 50V Ceramic Capacitor NP0 0603,50V,±5%,NP0,5
+C32,1,4.7nF 1kV,C_1206_3216Metric,C9192,FH,1206B472K102NT,1206,4.7nF ±10% 1kV Ceramic Capacitor X7R 1206,1kV,±10%,X7R,999
+C34,1,10uF 25V,C_0805_2012Metric,C15850,Samsung Electro-Mechanics,CL21A106KAYNNNE,0805,10uF ±10% 25V Ceramic Capacitor X5R 0805,25V,±10%,X5R,15.0
+"C35,C40,C41",3,1uF,C_0805_2012Metric,C28323,Samsung Electro-Mechanics,CL21B105KBFNNNE,0805,1uF ±10% 50V Ceramic Capacitor X7R 0805,50V,±10%,X7R,15.0
+C44,1,22pF C0G,C_0603_1608Metric,C1653,Samsung Electro-Mechanics,CL10C220JB8NNNC,0603,22pF ±5% 50V Ceramic Capacitor C0G 0603,50V,±5%,C0G,15
+"C46,C49",2,1uF 25V,C_0805_2012Metric,C28323,Samsung Electro-Mechanics,CL21B105KBFNNNE,0805,1uF ±10% 50V Ceramic Capacitor X7R 0805,50V,±10%,X7R,15.0
+C52,1,100nF X7R,C_0603_1608Metric,C14663,YAGEO,CC0603KRX7R9BB104,0603,100nF ±10% 50V Ceramic Capacitor X7R 0603,50V,±10%,X7R,3.3
+"C60,C61",2,1uF 50V X7R,C_1206_3216Metric,C1848,Samsung Electro-Mechanics,CL31B105KBHNNNE,1206,1uF ±10% 50V Ceramic Capacitor X7R 1206,50V,±10%,X7R,3.3
+C62,1,3.3uF 50V X7R,C_1206_3216Metric,C342695,TDK,C3216X7R1H335KT000E,1206,3.3uF X7R ±10% 50V 1206 Ceramic Capacitors ,50V,±10%,X7R,3.3
+D1,1,SS210,D_SMA,C14996,MDD(Microdiode Semiconductor),SS210,SMA(DO-214AC),Diode 100V 2A Surface Mount SMA(DO-214AC),,,,
+D2,1,SMBJ58A,D_SMB,C135085,DIODES,SMBJ58A-13-F,SMB,93.6VC Clamp 6.4A Ipp TVS DIODE SMB,,,,
+D3,1,B5819W,D_SOD-123,C8598,JSCJ,B5819W SL,SOD-123,Diode 40V 1A Surface Mount SOD-123,,,,
+"D4,D7,D8,D41,D42,D43,D60,D61,D62",9,LED green,LED_0603_1608Metric,C12624,Hubei KENTO Elec,KT-0603G,0603,Emerald Green 525nm LED Indication - Discrete 3.1V 0603,,,,
+"D5,D9",2,LED red,LED_0603_1608Metric,C2286,Hubei KENTO Elec,KT-0603R,0603,Red 645nm LED Indication - Discrete 2.4V 0603,,,,
+D6,1,LED yellow,LED_0603_1608Metric,C2287,Hubei KENTO Elec,KT-0603Y,0603,Yellow 596nm LED Indication - Discrete 2.4V 0603,,,,
+D10,1,SMAJ12A,D_SMA,C113957,MDD(Microdiode Semiconductor),SMAJ12A,DO-214AC(SMA),19.9VC Clamp 20.1A@10/1000us Ipp TVS DIODE DO-214AC(SMA),,,,
+D11,1,SMAJ15A,D_SMA,C113958,MDD(Microdiode Semiconductor),SMAJ15A,DO-214AC(SMA),24.4VC Clamp 16.4A@10/1000us Ipp TVS DIODE DO-214AC(SMA),,,,
+"D20,D21,D22,D23,D25",5,SM712,SOT-23,C32677,PROTEK,PSM712-LF-T7,SOT-23,19VC Clamp 34A@8/20us 30A@8/20us Ipp TVS DIODE SOT-23,,,,
+"D51,D52,D53,D54",4,1N4148W,D_SOD-123,C81598,ST(Semtech),1N4148W,SOD-123,Diode Independent 75V 150mA Surface Mount SOD-123,,,,
+F1,1,1A 63V fast,Fuse_1206_3216Metric,C151135,Littelfuse,0466001.NRHF,1206,1A 63V Fuse Surface Mount 1206,,,,
+J1,1,24 V in,"PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",C441204,Cixi Kefa Elec,KF2EDGR-5.08-2P,"Through Hole,Right Angle,P=5.08mm",2 Position Board Side/Socket - Open 5.08mm Pitch Right-Angle Pin,300V,,,
+J2,1,DB-25 female (XY2-100),DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm,C77838,CONNFLY Elec,DS1037-25FNAKT74-0CC,"Through Hole,Right Angle","Connector Standard D-Sub, Female 25 Position 2 Row Through Hole, Right Angle",-,,,
+J3,1,Laser,"PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal",C441184,Cixi Kefa Elec,KF2EDGR-3.81-4P,"Through Hole,Right Angle,P=3.81mm",4 Position Board Side/Socket - Closed 3.81mm Pitch Right-Angle Pin,300V,,,
+J4,1,Status in,"PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",C441185,Cixi Kefa Elec,KF2EDGR-3.81-5P,"Through Hole,Right Angle,P=3.81mm",5 Position Board Side/Socket - Closed 3.81mm Pitch Right-Angle Pin,300V,,,
+J9,1,RESET (panel),PinHeader_1x02_P2.54mm_Vertical,C492401,XFCN,PZ254V-11-02P,"Through Hole,P=2.54mm","Through Hole 250V 1 2.54mm Square pin 3A 2.5mm 6.1mm 2P -40℃~+105℃ 3mm Gold Black 1x2P Through Hole,P=2.54mm Headers, Male Pins ",,,,
+JP1,1,SERVICE,PinHeader_1x02_P2.54mm_Vertical,C492401,XFCN,PZ254V-11-02P,"Through Hole,P=2.54mm","Through Hole 250V 1 2.54mm Square pin 3A 2.5mm 6.1mm 2P -40℃~+105℃ 3mm Gold Black 1x2P Through Hole,P=2.54mm Headers, Male Pins ",,,,
+JP2,1,T_MAX 430 ms,PinHeader_1x02_P2.54mm_Vertical,C492401,XFCN,PZ254V-11-02P,"Through Hole,P=2.54mm","Through Hole 250V 1 2.54mm Square pin 3A 2.5mm 6.1mm 2P -40℃~+105℃ 3mm Gold Black 1x2P Through Hole,P=2.54mm Headers, Male Pins ",,,,
+L1,1,33uH,L_Sunlord_SWPA6045S,C83451,,,,,,,,
+PS1,1,B0505S-1WR3,SIP-4_B05xxS-1WR3,C512048,RLT,B0505S-1WR3,"SIP,11.6x6mm",Isolated Module DC DC Converter 1 Output 5V 200mA 4.5V~5.5V Input,,,,
+PS2,1,B0512S-1WR3,SIP-4_B05xxS-1WR3,C7465188,EVISUN,B0512S-1WR3,"SIP,11.7x6mm",Isolated Module DC DC Converter 12V 84mA 4.5V~5.5V Input,,,,
+Q1,1,2N7002,SOT-23,C8545,JSCJ,2N7002,SOT-23,N-Channel 60V 115mA 0.225W Surface Mount SOT-23,,,,
+"R1,R3",2,31.6k 1%,R_0603_1608Metric,C25967,UNI-ROYAL,0603WAF3162T5E,0603,31.6kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R2,1,10k 1%,R_0603_1608Metric,C25804,UNI-ROYAL,0603WAF1002T5E,0603,10kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R4,R61",2,100k 1%,R_0603_1608Metric,C25803,UNI-ROYAL,0603WAF1003T5E,0603,100kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R5,1,13.7k 1%,R_0603_1608Metric,C2930064,FOJAN,FRC0603F1372TS,0603,13.7kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R6,R30",2,100k,R_0603_1608Metric,C25803,UNI-ROYAL,0603WAF1003T5E,0603,100kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R7,R12,R24",3,2.2k,R_0603_1608Metric,C4190,UNI-ROYAL,0603WAF2201T5E,0603,2.2kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R8,R9,R33,R36",4,4.7k,R_0603_1608Metric,C23162,UNI-ROYAL,0603WAF4701T5E,0603,4.7kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R10,1,30.1k 1%,R_0603_1608Metric,C137745,YAGEO,RC0603FR-0730K1L,0603,100mW 30.1kΩ 75V Thick Film Resistor ±100ppm/℃ ±1% 0603 Chip Resistor - Surface Mount RoHS,75V,±1%,±100ppm/℃,
+"R11,R31,R35,R39,R51,R52,R53,R54,R63,R66",10,10k,R_0603_1608Metric,C25804,UNI-ROYAL,0603WAF1002T5E,0603,10kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R13,1,150R,R_0603_1608Metric,C22808,UNI-ROYAL,0603WAF1500T5E,0603,150Ω ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R14,R15,R18,R19,R32,R62,R64,R65,R67,R68,R69",11,1k,R_0603_1608Metric,C21190,UNI-ROYAL,0603WAF1001T5E,0603,1kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R16,R17",2,47R,R_0603_1608Metric,C23182,UNI-ROYAL,0603WAF470JT5E,0603,47Ω ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R20,1,120R,R_0603_1608Metric,C22787,UNI-ROYAL,0603WAF1200T5E,0603,120Ω ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R21,R22",2,680R,R_0603_1608Metric,C23228,UNI-ROYAL,0603WAF6800T5E,0603,680Ω ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R23,1,1M,R_0805_2012Metric,C17514,UNI-ROYAL,0805W8F1004T5E,0805,1MΩ ±1% 125mW 0805 Thick Film Resistor,150V,±1%,±100ppm/℃,
+R26,1,1.00k 0.1%,R_0603_1608Metric,C110776,YAGEO,RT0603BRD071KL,0603,100mW 1kΩ 75V Thin Film Resistor ±25ppm/℃ ±0.1% 0603 Chip Resistor - Surface Mount RoHS,75V,±0.1%,±25ppm/℃,
+R27,1,30.1k 0.1%,R_0603_1608Metric,C705764,YAGEO,RT0603BRD0730K1L,0603,100mW 30.1kΩ 75V Thin Film Resistor ±25ppm/℃ ±0.1% 0603 Chip Resistor - Surface Mount RoHS,75V,±0.1%,±25ppm/℃,
+R28,1,10.0k 0.1%,R_0603_1608Metric,C95204,YAGEO,RT0603BRD0710KL,0603,100mW 10kΩ 75V Thin Film Resistor ±25ppm/℃ ±0.1% 0603 Chip Resistor - Surface Mount RoHS,75V,±0.1%,±25ppm/℃,
+R29,1,49.9R,R_0603_1608Metric,C23185,UNI-ROYAL,0603WAF499JT5E,0603,49.9Ω ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R34,1,100R,R_0603_1608Metric,C22775,UNI-ROYAL,0603WAF1000T5E,0603,100Ω ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+R37,1,0R,R_0805_2012Metric,C17477,UNI-ROYAL,0805W8F0000T5E,0805,0Ω ±1% 125mW 0805 Thick Film Resistor,150V,±1%,±800ppm/℃,
+R38,1,49.9k 1%,R_0603_1608Metric,C23184,UNI-ROYAL,0603WAF4992T5E,0603,49.9kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+"R41,R42,R43",3,4.7k,R_1206_3216Metric,C17936,UNI-ROYAL,1206W4F4701T5E,1206,4.7kΩ ±1% 250mW 1206 Thick Film Resistor,200V,±1%,±100ppm/℃,
+R44,1,470R,R_1206_3216Metric,C114945,YAGEO,RC1206FR-07470RL,1206,250mW 470Ω 200V Thick Film Resistor ±100ppm/℃ ±1% 1206 Chip Resistor - Surface Mount RoHS,200V,±1%,±100ppm/℃,
+R60,1,249k 1%,R_0603_1608Metric,C2933177,FOJAN,FRC0603F2493TS,0603,249kΩ ±1% 100mW 0603 Thick Film Resistor,75V,±1%,±100ppm/℃,
+SW2,1,RESET,SW_Push_1P1T_XKB_TS-1187A,C318884,XKB Connection,TS-1187A-B-A-B,"SMD-4P,5.1x5.1mm",Tactile Switch SPST 160gf 1.5mm 5.1mm x 5.1mm Surface Mount,12V,,,
+U1,1,LM5164DDAR,HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm,C477928,TI,LM5164DDAR,SO-8-EP,1MHz Step-down type Adjustable 1A SO-8-EP Voltage Regulators - DC DC Switching Regulators RoHS,,,,
+"U10,U12,U51,U52",4,74LVC1G123,VSSOP-8_2.3x2mm_P0.5mm,C77273,Nexperia,"74LVC1G123DC,125",VSSOP-8,Schmitt trigger VSSOP-8 Multivibrators RoHS,,,,
+"U11,U13,U54",3,74LVC1G08,SOT-23-5,C7666,TI,SN74LVC1G08DBVR,SOT-23-5,"1.65V~5.5V 4ns@5V,50pF 10uA SOT-23-5 Gates and Inverters RoHS",,,,
+U20,1,UCC5304DWVR,SOIC-8_7.5x5.85mm_P1.27mm,C2878299,TI,UCC5304DWVR,SOIC-8-300mil,4A 16ns 12ns 6A SOIC-8-300mil Isolators - Gate Drivers RoHS,,,,
+U21,1,6N137S-TA1-L,SMDIP-8_W9.53mm,C92651,LITEON,6N137S-TA1-L,SOP-8-2.54mm,50mA 5V 1.38V 2.7V~5.5V DC SOP-8-2.54mm Logic Output Optoisolators RoHS,,,,
+U22,1,78L05,SOT-89-3,C347258,UMW,78L05,SOT-89-3,Linear Voltage Regulator IC Positive Fixed 1 Output 100mA SOT-89-3,,,,
+U23,1,CA-IS3741LW,SOIC-16W_7.5x10.3mm_P1.27mm,C428891,Chipanalog,CA-IS3741LW,SOIC-16-300mil,Digital Isolator 5000Vrms Forward 3 Channel Reverse 1 Channel 150Mbps 150kV/us CMTI SOIC-16-300mil,,,,
+U24,1,DAC8551IADGKR,VSSOP-8_3x3mm_P0.65mm,C524800,TI,DAC8551IADGKR,VSSOP-8-0.65mm,10us 2.7V~5.5V 1LSB SPI VSSOP-8-0.65mm Digital to Analog Converters (DAC) RoHS,,,,
+U25,1,REF3025,SOT-23,C11334,TI,REF3025AIDBZR,SOT-23,2.5V ±0.2% 2.55V~5.5V 25mA Fixed SOT-23 Voltage Reference RoHS,,±0.2%,,
+U26,1,OPA197IDR,SOIC-8_3.9x4.9mm_P1.27mm,C79274,TI,OPA197IDR,SOIC-8,"65mA Single-channel 25uV 20V/us 120dB 5pA 1mA 10MHz Rail-to-Rail Input, Rail-to-Rail Output SOIC-8 Instrumentation, Op Amps, Buffer Amps RoHS",,,,
+U27,1,UCC27517DBVR,SOT-23-5,C99395,TI,UCC27517DBVR,SOT-23-5,Low Side Gate Driver IC MOSFET IGBT SOT-23-5,,,,
+U30,1,AMS1117-3.3,SOT-223-3_TabPin2,C6186,Advanced Monolithic Systems,AMS1117-3.3,SOT-223,"3.3V Positive Fixed SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators RoHS",,,,
+U31,1,CA-IS3740HW,SOIC-16W_7.5x10.3mm_P1.27mm,C528653,Chipanalog,CA-IS3740HW,SOIC-16-WB,Digital Isolator 5000Vrms Forward 4 Channel 150Mbps 150kV/us CMTI SOIC-16-300mil,,,,
+U32,1,CA-IS3722HS,SOIC-8_3.9x4.9mm_P1.27mm,C428879,Chipanalog,CA-IS3722HS,SOIC-8,Digital Isolator 3750Vrms Forward 1 Channel Reverse 1 Channel 150Mbps 100kV/us CMTI SOIC-8,,,,
+"U33,U34,U35,U36,U38",5,SP3485EN,SOIC-8_3.9x4.9mm_P1.27mm,C8963,MaxLinear,SP3485EN-L/TR,SOIC-8,"3.3V Transceiver 10Mbps 32 SOIC-8 Drivers, Receivers, Transceivers RoHS",,,,
+"U41,U42,U43,U44",4,EL357N(A),SO-4_4.4x3.6mm_P2.54mm,C359074,EVERLIGHT,EL357N(A)(TA)-VG,SOP-4-2.54mm,"50mA 100mV@20mA,1mA 80V 6V 1.2V DC SOP-4-2.54mm Transistor, Photovoltaic Output Optoisolators RoHS",,,,
+U50,1,74LVC1G02,SOT-23-5,C2859595,TI,SN74LVC1G02DBVT,SOT-23-5,"1.65V~5.5V 4.5ns@5V,50pF 10uA SOT-23-5 Gates and Inverters RoHS",,,,
+U53,1,74LVC3G14,VSSOP-8_2.3x2mm_P0.5mm,C98856,TI,SN74LVC3G14DCUR,VSSOP-8-0.5mm,"Schmitt trigger 1.65V~5.5V 4.3ns@5V,50pF 10uA 3 VSSOP-8-0.5mm Gates and Inverters RoHS",,,,
+"U55,U57",2,74LVC1G11,SOT-23-6,C22046,TI,SN74LVC1G11DBVR,SOT-23-6,"1.65V~5.5V 3.5ns@5V,50pF 10uA SOT-23-6 Gates and Inverters RoHS",,,,
+U56,1,74LVC1G175,SOT-23-6,C128412,TI,SN74LVC1G175DBVR,SOT-23-6,"1.65V~5.5V 1 1 5ns@5V,50pF SOT-23-6 Flip Flops RoHS",,,,

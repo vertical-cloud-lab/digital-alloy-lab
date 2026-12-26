@@ -1,0 +1,35 @@
+Round 4's own order files, as pushed at 12:34 UTC on 2026-12-25 (commit 2f9a2604, study-rev-a1/round4/order/), checked
+by the layout review at 12:35 UTC the way round 2's order files were. Nothing in round4/ was changed; the zip was
+unpacked in a scratch folder. The board file is the 12:16 commit's (sha256 97bbe819e92fbbe0...), unchanged.
+
+files: order/scan-controller-gerbers.zip sha256 2318e4bc6667c710...; order/jlc/scan-controller-bom.csv 640b53920b6db98a...;
+    order/jlc/scan-controller-cpl.csv bd2d94d8c24133cb... (as its own SHA256SUMS lists them)
+its gate record (order/jlc/ORDER-CHECKS.md, written 12:34:25 UTC): passed; 190 of 190 rows land; 190 of 190 bodies checked,
+    no collision; paste overridden for the Pico's two bare test pads (count 2)
+BOM and placement file against this review's dry run of round 4's export at 12:23 UTC (../round4_d8188339/): byte for
+    byte the same two files. So what was checked on the dry run's files holds for these: this review's own landing code
+    (the ten changed or moved rows land with pin 1 on pad 1; the other 180 as round 2), ../round4_d8188339/landing_own_check.json
+the zip against order/gerbers/: its 16 members are those 16 files, byte for byte
+the zip against a fresh plot of the board, line by line (zip_vs_fresh_plot.json): 0 differing lines in each of the 14
+    Gerber, drill and job files; two more files in the zip, the drill maps, which JLC does not need
+the zip against round 2's zip (zip_vs_round2_zip.json, 12:39 UTC): the outline Gerber and the unplated drill file are
+    identical apart from header lines; the job file gives the same four copper layers in the same order, the same
+    stackup, 166.1 x 100.1 mm and 1.6 mm; all 102 plated holes over 0.45 mm (component and mounting holes: 32 at 0.5,
+    53 at 1.0, 9 at 1.4, 2 at 1.6, 6 at 3.2 mm) are the same size in the same place. So round 2's checks of layer
+    order, outline and holes against the spec and the makers' drawings hold for this zip. Via-size holes: 354 (351
+    in round 2, 321 of them in the same place)
+the netlist rebuilt from the zip alone against round4/out/scan-controller.net, two ways:
+    vectors (gerber_netlist_from_zip.json): 164 nets, 685 pins, 177 copper groups, shorts 0, opens 0, no plated hole
+    without copper; bitmaps by gerbv at 20 um per pixel (raster_netlist_from_zip.json): 164 nets, 685 pins, shorts 0,
+    opens 0, no pin missing
+placement points against the zip's paste Gerber (cpl_vs_paste.json): 138 two-pad parts, none off by more than 0.02 mm
+    (largest 0.0005 mm); A1, PS1 and PS2 have no paste opening within 6 mm of their point, as expected (a module with
+    edge pads; two through-hole modules)
+BOM against placement file: 85 rows, 190 designators, none twice, the same 190 as the placement file's rows; 78 part
+    numbers, no row without one; 13 rows share six numbers (C14663, C15850, C28323, C492401 on three, C25804, C25803)
+round4/jlc_bodies.json now holds records for C75547, C92651 and C2859595 itself: 80 records, each equal to the ones
+    fixes/04-round4-order-gate.patch would have added (apart from the retrieval time). The patch is no longer needed and
+    no longer applies.
+stock: 75 of the 78 numbers are in round 2's BOM and were read with no flag at 11:48 UTC by the repo's resolver; the three
+    others at 12:25 UTC: C75547 281,459, C92651 98,145, C2859595 583 (JLC)
+not run: JLCDFM on the zip (the ground rules of this review say not to contact vendors).

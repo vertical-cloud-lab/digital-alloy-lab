@@ -1,0 +1,176 @@
+{
+ "model": "review/layout/buck/buck_rail.py (ngspice)",
+ "measured_from_L1.2": {
+  "C4.1": {
+   "path_mm": 3.9,
+   "outer_inner_mm": [
+    3.9,
+    0
+   ],
+   "layer_changes": 0
+  },
+  "C5.1": {
+   "path_mm": 6.1,
+   "outer_inner_mm": [
+    6.1,
+    0
+   ],
+   "layer_changes": 0
+  },
+  "D3.2": {
+   "path_mm": 8.4,
+   "outer_inner_mm": [
+    8.4,
+    0
+   ],
+   "layer_changes": 0
+  },
+  "C33.1": {
+   "path_mm": 62.4,
+   "outer_inner_mm": [
+    51.2,
+    11.2
+   ],
+   "layer_changes": 2
+  },
+  "C18.1": {
+   "path_mm": 106.3,
+   "outer_inner_mm": [
+    95.1,
+    11.2
+   ],
+   "layer_changes": 2
+  }
+ },
+ "track_widths_on_the_paths_mm": [
+  "0.4"
+ ],
+ "cases": {
+  "routed": {
+   "case": "routed_fix",
+   "track_scale": 1.0,
+   "t_on_ns": 526.7,
+   "f_sw_kHz": 415.7,
+   "period_ns_min_mean_max": [
+    2401.8,
+    2405.8,
+    2410.1
+   ],
+   "period_jitter_pct": 0.09,
+   "pulses": 249,
+   "il_pp_A": 0.3,
+   "vo1": {
+    "mean_V": 5.0412,
+    "ripple_pp_mV": 4.3
+   },
+   "n33": {
+    "mean_V": 5.0113,
+    "ripple_pp_mV": 1.9
+   },
+   "n18": {
+    "mean_V": 4.9989,
+    "ripple_pp_mV": 1.9
+   },
+   "n4": {
+    "mean_V": 4.9973,
+    "ripple_pp_mV": 1.9
+   },
+   "vsys": {
+    "mean_V": 4.7412,
+    "ripple_pp_mV": 1.5
+   },
+   "segments_mm_outer_inner": {
+    "L1_to_C4": [
+     3.9,
+     0
+    ],
+    "C4_to_C5": [
+     2.3,
+     0
+    ],
+    "C5_to_D3": [
+     2.3,
+     0
+    ],
+    "L1_to_C33": [
+     51.2,
+     11.2
+    ],
+    "C33_to_C18": [
+     43.9,
+     0.0
+    ],
+    "C18_to_C4C5": [
+     8.2,
+     58.4
+    ]
+   }
+  },
+  "with_the_reviews_typed_lengths": {
+   "case": "routed_fix",
+   "track_scale": 1.0,
+   "t_on_ns": 526.7,
+   "f_sw_kHz": 415.7,
+   "period_ns_min_mean_max": [
+    2401.7,
+    2405.8,
+    2411.2
+   ],
+   "period_jitter_pct": 0.09,
+   "pulses": 249,
+   "il_pp_A": 0.3,
+   "vo1": {
+    "mean_V": 5.0411,
+    "ripple_pp_mV": 4.3
+   },
+   "n33": {
+    "mean_V": 5.0129,
+    "ripple_pp_mV": 1.9
+   },
+   "n18": {
+    "mean_V": 5.0005,
+    "ripple_pp_mV": 1.9
+   },
+   "n4": {
+    "mean_V": 4.9989,
+    "ripple_pp_mV": 1.9
+   },
+   "vsys": {
+    "mean_V": 4.7412,
+    "ripple_pp_mV": 1.4
+   },
+   "segments_mm_outer_inner": {
+    "L1_to_C4": [
+     3.9,
+     0.0
+    ],
+    "C4_to_C5": [
+     2.2,
+     0.0
+    ],
+    "C5_to_D3": [
+     2.3,
+     0.0
+    ],
+    "L1_to_C33": [
+     55.2,
+     7.2
+    ],
+    "C33_to_C18": [
+     43.9,
+     0.0
+    ],
+    "C18_to_C4C5": [
+     8.2,
+     58.4
+    ]
+   },
+   "note": "the lengths typed in buck_layout_model_fix.py and buck_rail.py"
+  }
+ },
+ "topology": "C4 and C5 between L1 and C33: L1 - C4 - C5 - D3, then the ladder to C33 and C18",
+ "chain_holds": {
+  "C5": true,
+  "D3": true
+ }
+}

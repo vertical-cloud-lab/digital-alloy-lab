@@ -1,0 +1,3386 @@
+[
+ {
+  "ref": "J7",
+  "value": "AUX",
+  "block": "WD",
+  "dnp": true,
+  "step": "3 block",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "AUX1",
+   "AUX2",
+   "GND"
+  ],
+  "gap_mm": 2.0,
+  "other_block": false,
+  "xy": [
+   83.4,
+   18.9
+  ]
+ },
+ {
+  "ref": "Q1",
+  "value": "2N7002",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_IN"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   93.5,
+   73.6
+  ]
+ },
+ {
+  "ref": "Q2",
+  "value": "2N7002",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U27",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "ARM_L"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   82.4,
+   79.0
+  ]
+ },
+ {
+  "ref": "JP2",
+  "value": "T_MAX 430 ms",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U52",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "DW_RC"
+  ],
+  "gap_mm": 2.9,
+  "other_block": false,
+  "xy": [
+   90.2,
+   27.2
+  ]
+ },
+ {
+  "ref": "J9",
+  "value": "RESET (panel)",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "SW2",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "BTN_RC"
+  ],
+  "gap_mm": 1.9,
+  "other_block": false,
+  "xy": [
+   53.8,
+   33.1
+  ]
+ },
+ {
+  "ref": "JP1",
+  "value": "SERVICE",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "SERVICE"
+  ],
+  "gap_mm": 21.2,
+  "other_block": true,
+  "xy": [
+   160.8,
+   29.5
+  ]
+ },
+ {
+  "ref": "F1",
+  "value": "1A 63V fast",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J1",
+  "anchor_block": "ENTRY",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V_IN"
+  ],
+  "gap_mm": 1.7,
+  "other_block": false,
+  "xy": [
+   148.0,
+   84.5
+  ]
+ },
+ {
+  "ref": "D1",
+  "value": "SS210",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "F1",
+  "anchor_block": "ENTRY",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V_F"
+  ],
+  "gap_mm": 1.1,
+  "other_block": false,
+  "xy": [
+   148.0,
+   78.1
+  ]
+ },
+ {
+  "ref": "D2",
+  "value": "SMBJ58A",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "0 hint",
+  "anchor": "D1",
+  "anchor_block": "ENTRY",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V"
+  ],
+  "gap_mm": 1.1,
+  "other_block": false,
+  "xy": [
+   148.0,
+   70.3
+  ]
+ },
+ {
+  "ref": "C1",
+  "value": "33uF 100V",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V"
+  ],
+  "gap_mm": 1.5,
+  "other_block": true,
+  "xy": [
+   141.1,
+   36.4
+  ]
+ },
+ {
+  "ref": "C2",
+  "value": "2.2uF 100V",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "0 hint",
+  "anchor": "D1",
+  "anchor_block": "ENTRY",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   152.7,
+   76.1
+  ]
+ },
+ {
+  "ref": "C3",
+  "value": "2.2uF 100V",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V"
+  ],
+  "gap_mm": 2.9,
+  "other_block": false,
+  "xy": [
+   149.6,
+   31.1
+  ]
+ },
+ {
+  "ref": "L1",
+  "value": "33uH",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_SW"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   159.9,
+   37.8
+  ]
+ },
+ {
+  "ref": "C6",
+  "value": "2.2nF",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_BST"
+  ],
+  "gap_mm": 3.0,
+  "other_block": false,
+  "xy": [
+   155.4,
+   32.6
+  ]
+ },
+ {
+  "ref": "R1",
+  "value": "31.6k 1%",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_FB"
+  ],
+  "gap_mm": 1.7,
+  "other_block": false,
+  "xy": [
+   154.7,
+   42.2
+  ]
+ },
+ {
+  "ref": "R2",
+  "value": "10k 1%",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_FB"
+  ],
+  "gap_mm": 2.1,
+  "other_block": false,
+  "xy": [
+   151.7,
+   41.4
+  ]
+ },
+ {
+  "ref": "R3",
+  "value": "31.6k 1%",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_RON"
+  ],
+  "gap_mm": 3.5,
+  "other_block": false,
+  "xy": [
+   148.6,
+   43.9
+  ]
+ },
+ {
+  "ref": "R4",
+  "value": "100k 1%",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_EN"
+  ],
+  "gap_mm": 5.3,
+  "other_block": false,
+  "xy": [
+   150.8,
+   44.4
+  ]
+ },
+ {
+  "ref": "R5",
+  "value": "13.7k 1%",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_EN"
+  ],
+  "gap_mm": 5.1,
+  "other_block": false,
+  "xy": [
+   145.6,
+   43.1
+  ]
+ },
+ {
+  "ref": "R6",
+  "value": "100k",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_SW"
+  ],
+  "gap_mm": 4.0,
+  "other_block": false,
+  "xy": [
+   154.7,
+   29.6
+  ]
+ },
+ {
+  "ref": "C7",
+  "value": "3.3nF",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R6",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_RR"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   156.9,
+   29.5
+  ]
+ },
+ {
+  "ref": "C8",
+  "value": "100nF",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "C7",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "BUCK_RR"
+  ],
+  "gap_mm": 6.3,
+  "other_block": false,
+  "xy": [
+   164.2,
+   29.5
+  ]
+ },
+ {
+  "ref": "C4",
+  "value": "22uF",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U2",
+  "anchor_block": "ETH",
+  "anchor_dnp": true,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   22.6,
+   24.3
+  ]
+ },
+ {
+  "ref": "C5",
+  "value": "22uF",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U2",
+  "anchor_block": "ETH",
+  "anchor_dnp": true,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 1.4,
+  "other_block": true,
+  "xy": [
+   26.9,
+   28.6
+  ]
+ },
+ {
+  "ref": "R7",
+  "value": "2.2k",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U2",
+  "anchor_block": "ETH",
+  "anchor_dnp": true,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 2.0,
+  "other_block": true,
+  "xy": [
+   23.4,
+   21.8
+  ]
+ },
+ {
+  "ref": "D4",
+  "value": "LED green",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R7",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_PWR"
+  ],
+  "gap_mm": 1.1,
+  "other_block": false,
+  "xy": [
+   21.8,
+   19.8
+  ]
+ },
+ {
+  "ref": "R37",
+  "value": "0R",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "0 hint",
+  "anchor": "MH3",
+  "anchor_block": "MECH",
+  "anchor_dnp": false,
+  "shared": [
+   "CHASSIS_E"
+  ],
+  "gap_mm": 1.3,
+  "other_block": true,
+  "xy": [
+   161.1,
+   87.1
+  ]
+ },
+ {
+  "ref": "C51",
+  "value": "10nF 100V",
+  "block": "ENTRY",
+  "dnp": true,
+  "step": "0 hint",
+  "anchor": "MH3",
+  "anchor_block": "MECH",
+  "anchor_dnp": false,
+  "shared": [
+   "CHASSIS_E"
+  ],
+  "gap_mm": 1.4,
+  "other_block": true,
+  "xy": [
+   160.1,
+   98.3
+  ]
+ },
+ {
+  "ref": "TP1",
+  "value": "24V",
+  "block": "ENTRY",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "+24V"
+  ],
+  "gap_mm": 6.7,
+  "other_block": true,
+  "xy": [
+   146.1,
+   29.1
+  ]
+ },
+ {
+  "ref": "TP2",
+  "value": "5V",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U2",
+  "anchor_block": "ETH",
+  "anchor_dnp": true,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 2.6,
+  "other_block": true,
+  "xy": [
+   23.6,
+   27.3
+  ]
+ },
+ {
+  "ref": "TP3",
+  "value": "GND",
+  "block": "BUCK",
+  "dnp": false,
+  "step": "3 block",
+  "anchor": "U1",
+  "anchor_block": "BUCK",
+  "anchor_dnp": false,
+  "shared": [
+   "GND"
+  ],
+  "gap_mm": 5.4,
+  "other_block": false,
+  "xy": [
+   157.3,
+   43.1
+  ]
+ },
+ {
+  "ref": "D3",
+  "value": "B5819W",
+  "block": "MCU",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "VSYS"
+  ],
+  "gap_mm": 15.3,
+  "other_block": false,
+  "xy": [
+   160.8,
+   44.2
+  ]
+ },
+ {
+  "ref": "C10",
+  "value": "10uF",
+  "block": "MCU",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "VSYS"
+  ],
+  "gap_mm": 15.4,
+  "other_block": false,
+  "xy": [
+   163.5,
+   43.4
+  ]
+ },
+ {
+  "ref": "R8",
+  "value": "100k",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_REQ"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   138.7,
+   2.5
+  ]
+ },
+ {
+  "ref": "R9",
+  "value": "100k",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "WD_HB"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   134.6,
+   2.5
+  ]
+ },
+ {
+  "ref": "R11",
+  "value": "10k",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U10",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WD_CLR"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   61.3,
+   13.2
+  ]
+ },
+ {
+  "ref": "C15",
+  "value": "100nF",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U10",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WD_CLR"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   65.3,
+   15.8
+  ]
+ },
+ {
+  "ref": "R10",
+  "value": "30.1k 1%",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U10",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WDS_RC"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   70.7,
+   12.8
+  ]
+ },
+ {
+  "ref": "C14",
+  "value": "1nF C0G",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U10",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WDS_C"
+  ],
+  "gap_mm": 1.9,
+  "other_block": false,
+  "xy": [
+   69.2,
+   15.8
+  ]
+ },
+ {
+  "ref": "C16",
+  "value": "100nF",
+  "block": "WD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U10",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   68.2,
+   10.2
+  ]
+ },
+ {
+  "ref": "R38",
+  "value": "49.9k 1%",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U12",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WDH_RC"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   70.7,
+   22.8
+  ]
+ },
+ {
+  "ref": "C52",
+  "value": "100nF X7R",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U12",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WDH_C"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   68.2,
+   25.8
+  ]
+ },
+ {
+  "ref": "C53",
+  "value": "100nF",
+  "block": "WD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U12",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   68.2,
+   20.2
+  ]
+ },
+ {
+  "ref": "C17",
+  "value": "100nF",
+  "block": "WD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U11",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   79.9,
+   14.8
+  ]
+ },
+ {
+  "ref": "C54",
+  "value": "100nF",
+  "block": "WD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   89.9,
+   14.8
+  ]
+ },
+ {
+  "ref": "R12",
+  "value": "150R",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U20",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "OPTO_G_A"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   103.2,
+   41.7
+  ]
+ },
+ {
+  "ref": "R13",
+  "value": "150R",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U21",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "OPTO_A_A"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   81.6,
+   41.7
+  ]
+ },
+ {
+  "ref": "R14",
+  "value": "1k",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "ARM"
+  ],
+  "gap_mm": 2.5,
+  "other_block": false,
+  "xy": [
+   86.9,
+   14.0
+  ]
+ },
+ {
+  "ref": "D6",
+  "value": "LED yellow",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R14",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_ARM"
+  ],
+  "gap_mm": 1.1,
+  "other_block": false,
+  "xy": [
+   86.1,
+   11.2
+  ]
+ },
+ {
+  "ref": "R15",
+  "value": "1k",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U57",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_FINAL"
+  ],
+  "gap_mm": 1.5,
+  "other_block": true,
+  "xy": [
+   97.9,
+   41.7
+  ]
+ },
+ {
+  "ref": "D5",
+  "value": "LED red",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R15",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_GATE"
+  ],
+  "gap_mm": 1.1,
+  "other_block": false,
+  "xy": [
+   100.7,
+   41.0
+  ]
+ },
+ {
+  "ref": "R16",
+  "value": "47R",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J7",
+  "anchor_block": "WD",
+  "anchor_dnp": true,
+  "shared": [
+   "AUX1"
+  ],
+  "gap_mm": 1.9,
+  "other_block": false,
+  "xy": [
+   83.4,
+   14.9
+  ]
+ },
+ {
+  "ref": "R17",
+  "value": "47R",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J7",
+  "anchor_block": "WD",
+  "anchor_dnp": true,
+  "shared": [
+   "AUX2"
+  ],
+  "gap_mm": 1.9,
+  "other_block": false,
+  "xy": [
+   79.4,
+   21.5
+  ]
+ },
+ {
+  "ref": "TP10",
+  "value": "CLK",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U31",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "XY_CLK"
+  ],
+  "gap_mm": 1.7,
+  "other_block": true,
+  "xy": [
+   35.9,
+   41.9
+  ]
+ },
+ {
+  "ref": "TP11",
+  "value": "SYNC",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U10",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "XY_SYNC"
+  ],
+  "gap_mm": 2.1,
+  "other_block": false,
+  "xy": [
+   64.6,
+   9.8
+  ]
+ },
+ {
+  "ref": "TP12",
+  "value": "X",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U31",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "XY_X"
+  ],
+  "gap_mm": 1.8,
+  "other_block": true,
+  "xy": [
+   32.6,
+   41.9
+  ]
+ },
+ {
+  "ref": "TP13",
+  "value": "Y",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U31",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "XY_Y"
+  ],
+  "gap_mm": 2.8,
+  "other_block": true,
+  "xy": [
+   29.3,
+   41.9
+  ]
+ },
+ {
+  "ref": "TP14",
+  "value": "HB",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U12",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "WD_HB"
+  ],
+  "gap_mm": 2.1,
+  "other_block": false,
+  "xy": [
+   64.6,
+   19.8
+  ]
+ },
+ {
+  "ref": "TP15",
+  "value": "ARM",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "ARM"
+  ],
+  "gap_mm": 2.7,
+  "other_block": false,
+  "xy": [
+   87.1,
+   21.8
+  ]
+ },
+ {
+  "ref": "TP16",
+  "value": "GREQ",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_REQ"
+  ],
+  "gap_mm": 3.8,
+  "other_block": false,
+  "xy": [
+   92.1,
+   17.3
+  ]
+ },
+ {
+  "ref": "TP17",
+  "value": "GDRV",
+  "block": "WD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_DRV"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   90.4,
+   21.7
+  ]
+ },
+ {
+  "ref": "TP18",
+  "value": "3V3",
+  "block": "WD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U13",
+  "anchor_block": "WD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 3.7,
+  "other_block": false,
+  "xy": [
+   89.6,
+   12.3
+  ]
+ },
+ {
+  "ref": "C12",
+  "value": "10uF",
+  "block": "ETH",
+  "dnp": true,
+  "step": "2 rail, design order",
+  "anchor": "U2",
+  "anchor_block": "ETH",
+  "anchor_dnp": true,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 2.1,
+  "other_block": false,
+  "xy": [
+   30.4,
+   27.3
+  ]
+ },
+ {
+  "ref": "C13",
+  "value": "22uF",
+  "block": "ETH",
+  "dnp": true,
+  "step": "1 specific net",
+  "anchor": "J6",
+  "anchor_block": "ETH",
+  "anchor_dnp": true,
+  "shared": [
+   "+3V3_AUX"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   9.2,
+   15.0
+  ]
+ },
+ {
+  "ref": "R51",
+  "value": "10k",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "IN1"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   134.6,
+   28.4
+  ]
+ },
+ {
+  "ref": "R52",
+  "value": "10k",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "IN2"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   139.7,
+   28.4
+  ]
+ },
+ {
+  "ref": "R53",
+  "value": "10k",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "IN3"
+  ],
+  "gap_mm": 8.5,
+  "other_block": true,
+  "xy": [
+   152.5,
+   29.2
+  ]
+ },
+ {
+  "ref": "R54",
+  "value": "10k",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "IN4"
+  ],
+  "gap_mm": 14.1,
+  "other_block": true,
+  "xy": [
+   132.6,
+   30.4
+  ]
+ },
+ {
+  "ref": "C18",
+  "value": "10uF",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "PS1",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 5.2,
+  "other_block": false,
+  "xy": [
+   70.3,
+   46.7
+  ]
+ },
+ {
+  "ref": "C19",
+  "value": "10uF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "PS1",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_H"
+  ],
+  "gap_mm": 5.1,
+  "other_block": true,
+  "xy": [
+   69.5,
+   53.8
+  ]
+ },
+ {
+  "ref": "R18",
+  "value": "1k",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U30",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_H"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   56.4,
+   63.8
+  ]
+ },
+ {
+  "ref": "C20",
+  "value": "22uF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U30",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   55.6,
+   61.2
+  ]
+ },
+ {
+  "ref": "R19",
+  "value": "1k",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U30",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   68.8,
+   60.8
+  ]
+ },
+ {
+  "ref": "D7",
+  "value": "LED green",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R19",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_HEAD"
+  ],
+  "gap_mm": 0.7,
+  "other_block": false,
+  "xy": [
+   68.8,
+   57.6
+  ]
+ },
+ {
+  "ref": "C22",
+  "value": "100nF",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U31",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   41.4,
+   45.4
+  ]
+ },
+ {
+  "ref": "C23",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U31",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.6,
+  "other_block": true,
+  "xy": [
+   41.6,
+   54.6
+  ]
+ },
+ {
+  "ref": "C24",
+  "value": "100nF",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U32",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.7,
+  "other_block": false,
+  "xy": [
+   55.2,
+   47.0
+  ]
+ },
+ {
+  "ref": "C25",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U32",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.7,
+  "other_block": true,
+  "xy": [
+   55.2,
+   53.0
+  ]
+ },
+ {
+  "ref": "C26",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U33",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.7,
+  "other_block": false,
+  "xy": [
+   67.1,
+   74.5
+  ]
+ },
+ {
+  "ref": "C27",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U34",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   54.9,
+   66.8
+  ]
+ },
+ {
+  "ref": "C28",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U35",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   47.9,
+   66.8
+  ]
+ },
+ {
+  "ref": "C29",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U36",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   40.9,
+   66.8
+  ]
+ },
+ {
+  "ref": "C30",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U37",
+  "anchor_block": "HEAD",
+  "anchor_dnp": true,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   33.9,
+   66.8
+  ]
+ },
+ {
+  "ref": "C31",
+  "value": "100nF",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U38",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   29.7,
+   77.2
+  ]
+ },
+ {
+  "ref": "R20",
+  "value": "120R",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U38",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "ST_P"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   26.4,
+   78.0
+  ]
+ },
+ {
+  "ref": "R21",
+  "value": "680R",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U38",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "ST_P"
+  ],
+  "gap_mm": 2.1,
+  "other_block": false,
+  "xy": [
+   23.4,
+   77.2
+  ]
+ },
+ {
+  "ref": "R22",
+  "value": "680R",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U38",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "ST_N"
+  ],
+  "gap_mm": 3.3,
+  "other_block": false,
+  "xy": [
+   28.6,
+   80.0
+  ]
+ },
+ {
+  "ref": "D20",
+  "value": "SM712",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "CLK_P"
+  ],
+  "gap_mm": 7.7,
+  "other_block": false,
+  "xy": [
+   52.6,
+   82.9
+  ]
+ },
+ {
+  "ref": "D21",
+  "value": "SM712",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "SYNC_P"
+  ],
+  "gap_mm": 5.5,
+  "other_block": false,
+  "xy": [
+   48.2,
+   82.7
+  ]
+ },
+ {
+  "ref": "D22",
+  "value": "SM712",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "X_P"
+  ],
+  "gap_mm": 5.7,
+  "other_block": false,
+  "xy": [
+   44.2,
+   82.7
+  ]
+ },
+ {
+  "ref": "D23",
+  "value": "SM712",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "Y_P"
+  ],
+  "gap_mm": 6.1,
+  "other_block": false,
+  "xy": [
+   40.2,
+   82.7
+  ]
+ },
+ {
+  "ref": "D24",
+  "value": "SM712",
+  "block": "HEAD",
+  "dnp": true,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "Z_P"
+  ],
+  "gap_mm": 6.6,
+  "other_block": false,
+  "xy": [
+   36.2,
+   82.7
+  ]
+ },
+ {
+  "ref": "D25",
+  "value": "SM712",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "ST_N"
+  ],
+  "gap_mm": 8.2,
+  "other_block": false,
+  "xy": [
+   32.1,
+   82.7
+  ]
+ },
+ {
+  "ref": "R23",
+  "value": "1M",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "CHASSIS"
+  ],
+  "gap_mm": 2.5,
+  "other_block": false,
+  "xy": [
+   66.5,
+   89.3
+  ]
+ },
+ {
+  "ref": "C32",
+  "value": "4.7nF 1kV",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "CHASSIS"
+  ],
+  "gap_mm": 2.6,
+  "other_block": false,
+  "xy": [
+   6.9,
+   87.6
+  ]
+ },
+ {
+  "ref": "TP30",
+  "value": "3V3H",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U38",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3_H"
+  ],
+  "gap_mm": 3.9,
+  "other_block": false,
+  "xy": [
+   33.2,
+   77.7
+  ]
+ },
+ {
+  "ref": "TP31",
+  "value": "GNDH",
+  "block": "HEAD",
+  "dnp": false,
+  "step": "3 block",
+  "anchor": "J2",
+  "anchor_block": "HEAD",
+  "anchor_dnp": false,
+  "shared": [
+   "GND_H"
+  ],
+  "gap_mm": 3.4,
+  "other_block": false,
+  "xy": [
+   56.4,
+   83.4
+  ]
+ },
+ {
+  "ref": "C33",
+  "value": "10uF",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "PS2",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V"
+  ],
+  "gap_mm": 6.1,
+  "other_block": false,
+  "xy": [
+   115.7,
+   42.0
+  ]
+ },
+ {
+  "ref": "C34",
+  "value": "10uF 25V",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "PS2",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 2.7,
+  "other_block": true,
+  "xy": [
+   109.7,
+   58.1
+  ]
+ },
+ {
+  "ref": "C35",
+  "value": "1uF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U22",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   102.8,
+   64.5
+  ]
+ },
+ {
+  "ref": "C36",
+  "value": "10uF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U22",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   102.8,
+   61.5
+  ]
+ },
+ {
+  "ref": "R24",
+  "value": "2.2k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U22",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 1.6,
+  "other_block": false,
+  "xy": [
+   105.8,
+   58.2
+  ]
+ },
+ {
+  "ref": "D8",
+  "value": "LED green",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R24",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_LASER"
+  ],
+  "gap_mm": 1.0,
+  "other_block": false,
+  "xy": [
+   103.0,
+   57.4
+  ]
+ },
+ {
+  "ref": "C37",
+  "value": "100nF",
+  "block": "LOGIC_ISO",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U23",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   88.6,
+   42.4
+  ]
+ },
+ {
+  "ref": "C38",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U23",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 1.5,
+  "other_block": true,
+  "xy": [
+   88.3,
+   57.6
+  ]
+ },
+ {
+  "ref": "C39",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U24",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   90.6,
+   60.8
+  ]
+ },
+ {
+  "ref": "C40",
+  "value": "1uF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U24",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 2.0,
+  "other_block": false,
+  "xy": [
+   86.6,
+   60.5
+  ]
+ },
+ {
+  "ref": "C41",
+  "value": "1uF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U25",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "VREF_2V5"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   83.1,
+   68.2
+  ]
+ },
+ {
+  "ref": "C42",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U25",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   82.3,
+   60.8
+  ]
+ },
+ {
+  "ref": "R26",
+  "value": "1.00k 0.1%",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "Q1",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_IN"
+  ],
+  "gap_mm": 2.5,
+  "other_block": false,
+  "xy": [
+   94.5,
+   77.6
+  ]
+ },
+ {
+  "ref": "C43",
+  "value": "1nF C0G",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "Q1",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_IN"
+  ],
+  "gap_mm": 2.5,
+  "other_block": false,
+  "xy": [
+   93.7,
+   70.4
+  ]
+ },
+ {
+  "ref": "R27",
+  "value": "30.1k 0.1%",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_OUT"
+  ],
+  "gap_mm": 7.0,
+  "other_block": false,
+  "xy": [
+   97.5,
+   67.9
+  ]
+ },
+ {
+  "ref": "R28",
+  "value": "10.0k 0.1%",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_FB"
+  ],
+  "gap_mm": 3.1,
+  "other_block": false,
+  "xy": [
+   100.3,
+   68.6
+  ]
+ },
+ {
+  "ref": "C44",
+  "value": "22pF C0G",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_OUT"
+  ],
+  "gap_mm": 8.7,
+  "other_block": false,
+  "xy": [
+   94.8,
+   68.1
+  ]
+ },
+ {
+  "ref": "C45",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   106.0,
+   72.4
+  ]
+ },
+ {
+  "ref": "C46",
+  "value": "1uF 25V",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 2.1,
+  "other_block": false,
+  "xy": [
+   106.2,
+   69.9
+  ]
+ },
+ {
+  "ref": "R29",
+  "value": "49.9R",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U26",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "OPA_OUT"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   106.0,
+   74.6
+  ]
+ },
+ {
+  "ref": "D10",
+  "value": "SMAJ12A",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "AOUT"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   100.9,
+   85.5
+  ]
+ },
+ {
+  "ref": "R30",
+  "value": "100k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "AOUT"
+  ],
+  "gap_mm": 2.8,
+  "other_block": false,
+  "xy": [
+   104.9,
+   88.2
+  ]
+ },
+ {
+  "ref": "R31",
+  "value": "1k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U20",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "NGATE"
+  ],
+  "gap_mm": 1.3,
+  "other_block": true,
+  "xy": [
+   100.1,
+   58.3
+  ]
+ },
+ {
+  "ref": "C47",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U20",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 4.2,
+  "other_block": true,
+  "xy": [
+   97.2,
+   57.5
+  ]
+ },
+ {
+  "ref": "R32",
+  "value": "1k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U21",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "NARM"
+  ],
+  "gap_mm": 1.3,
+  "other_block": true,
+  "xy": [
+   78.8,
+   58.3
+  ]
+ },
+ {
+  "ref": "C48",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U21",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 1.3,
+  "other_block": true,
+  "xy": [
+   83.1,
+   57.5
+  ]
+ },
+ {
+  "ref": "R33",
+  "value": "10k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "Q2",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "ARM_L"
+  ],
+  "gap_mm": 2.2,
+  "other_block": false,
+  "xy": [
+   83.3,
+   82.7
+  ]
+ },
+ {
+  "ref": "C49",
+  "value": "1uF 25V",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U27",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   85.9,
+   73.8
+  ]
+ },
+ {
+  "ref": "C50",
+  "value": "100nF",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U27",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   82.6,
+   76.0
+  ]
+ },
+ {
+  "ref": "R34",
+  "value": "100R",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U27",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_DRV_L"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   88.4,
+   74.0
+  ]
+ },
+ {
+  "ref": "D11",
+  "value": "SMAJ15A",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_OUT"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   93.3,
+   85.5
+  ]
+ },
+ {
+  "ref": "R35",
+  "value": "10k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_OUT"
+  ],
+  "gap_mm": 3.2,
+  "other_block": false,
+  "xy": [
+   87.8,
+   92.0
+  ]
+ },
+ {
+  "ref": "R36",
+  "value": "4.7k",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U27",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_DRV_L"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   91.4,
+   77.0
+  ]
+ },
+ {
+  "ref": "D9",
+  "value": "LED red",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R36",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_GATE_L"
+  ],
+  "gap_mm": 1.0,
+  "other_block": false,
+  "xy": [
+   91.5,
+   79.0
+  ]
+ },
+ {
+  "ref": "TP40",
+  "value": "12VL",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U27",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "+12V_L"
+  ],
+  "gap_mm": 3.3,
+  "other_block": false,
+  "xy": [
+   82.9,
+   73.5
+  ]
+ },
+ {
+  "ref": "TP41",
+  "value": "5VL",
+  "block": "LASER",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U21",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "+5V_L"
+  ],
+  "gap_mm": 5.3,
+  "other_block": true,
+  "xy": [
+   78.9,
+   61.5
+  ]
+ },
+ {
+  "ref": "TP42",
+  "value": "DAC",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U24",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "DAC_OUT"
+  ],
+  "gap_mm": 1.9,
+  "other_block": false,
+  "xy": [
+   89.9,
+   67.8
+  ]
+ },
+ {
+  "ref": "TP43",
+  "value": "AOUT",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "AOUT"
+  ],
+  "gap_mm": 3.3,
+  "other_block": false,
+  "xy": [
+   97.2,
+   87.8
+  ]
+ },
+ {
+  "ref": "TP44",
+  "value": "GATE",
+  "block": "LASER",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_OUT"
+  ],
+  "gap_mm": 2.8,
+  "other_block": false,
+  "xy": [
+   89.8,
+   87.8
+  ]
+ },
+ {
+  "ref": "TP45",
+  "value": "GNDL",
+  "block": "LASER",
+  "dnp": false,
+  "step": "3 block",
+  "anchor": "J3",
+  "anchor_block": "LASER",
+  "anchor_dnp": false,
+  "shared": [
+   "GND_L"
+  ],
+  "gap_mm": 3.3,
+  "other_block": false,
+  "xy": [
+   109.8,
+   92.0
+  ]
+ },
+ {
+  "ref": "R41",
+  "value": "4.7k",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J4",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FIN1"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   120.9,
+   86.8
+  ]
+ },
+ {
+  "ref": "D41",
+  "value": "LED green",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U41",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "FL1"
+  ],
+  "gap_mm": 1.3,
+  "other_block": true,
+  "xy": [
+   119.0,
+   55.9
+  ]
+ },
+ {
+  "ref": "D51",
+  "value": "1N4148W",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "D41",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FA1"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   123.5,
+   56.1
+  ]
+ },
+ {
+  "ref": "R42",
+  "value": "4.7k",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J4",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FIN2"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   124.7,
+   86.8
+  ]
+ },
+ {
+  "ref": "D42",
+  "value": "LED green",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U42",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "FL2"
+  ],
+  "gap_mm": 3.1,
+  "other_block": true,
+  "xy": [
+   128.0,
+   55.9
+  ]
+ },
+ {
+  "ref": "D52",
+  "value": "1N4148W",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "D42",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FA2"
+  ],
+  "gap_mm": 1.2,
+  "other_block": false,
+  "xy": [
+   132.5,
+   56.1
+  ]
+ },
+ {
+  "ref": "R43",
+  "value": "4.7k",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J4",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FIN3"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   128.5,
+   86.8
+  ]
+ },
+ {
+  "ref": "D43",
+  "value": "LED green",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U43",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "FL3"
+  ],
+  "gap_mm": 3.5,
+  "other_block": true,
+  "xy": [
+   128.0,
+   58.1
+  ]
+ },
+ {
+  "ref": "D53",
+  "value": "1N4148W",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "D43",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FA3"
+  ],
+  "gap_mm": 1.0,
+  "other_block": false,
+  "xy": [
+   123.7,
+   58.9
+  ]
+ },
+ {
+  "ref": "R44",
+  "value": "470R",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "J4",
+  "anchor_block": "FIELD",
+  "anchor_dnp": false,
+  "shared": [
+   "FIN4"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   132.3,
+   86.8
+  ]
+ },
+ {
+  "ref": "D54",
+  "value": "1N4148W",
+  "block": "FIELD",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U44",
+  "anchor_block": "LOGIC_ISO",
+  "anchor_dnp": false,
+  "shared": [
+   "FL4"
+  ],
+  "gap_mm": 1.7,
+  "other_block": true,
+  "xy": [
+   136.7,
+   57.4
+  ]
+ },
+ {
+  "ref": "C65",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U50",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   67.9,
+   27.8
+  ]
+ },
+ {
+  "ref": "R60",
+  "value": "249k 1%",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U51",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "HBP_RC"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   78.7,
+   30.8
+  ]
+ },
+ {
+  "ref": "C60",
+  "value": "1uF 50V X7R",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U51",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "HBP_C"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   74.2,
+   35.2
+  ]
+ },
+ {
+  "ref": "C66",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U51",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   76.2,
+   28.2
+  ]
+ },
+ {
+  "ref": "R61",
+  "value": "100k 1%",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U52",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "DW_RC"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   87.9,
+   31.5
+  ]
+ },
+ {
+  "ref": "C61",
+  "value": "1uF 50V X7R",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U52",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "DW_C"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   84.2,
+   35.2
+  ]
+ },
+ {
+  "ref": "C62",
+  "value": "3.3uF 50V X7R",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "JP2",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "DW_JP"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   94.9,
+   27.2
+  ]
+ },
+ {
+  "ref": "C67",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U52",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 3.4,
+  "other_block": false,
+  "xy": [
+   87.4,
+   34.2
+  ]
+ },
+ {
+  "ref": "C68",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U53",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   96.7,
+   30.2
+  ]
+ },
+ {
+  "ref": "C69",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U54",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   91.6,
+   36.8
+  ]
+ },
+ {
+  "ref": "R62",
+  "value": "1k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U54",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "FAULT_RAW"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   91.6,
+   40.2
+  ]
+ },
+ {
+  "ref": "C63",
+  "value": "1nF C0G",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U53",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "FAULT_F"
+  ],
+  "gap_mm": 1.8,
+  "other_block": false,
+  "xy": [
+   94.2,
+   33.8
+  ]
+ },
+ {
+  "ref": "C70",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U55",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   73.6,
+   39.5
+  ]
+ },
+ {
+  "ref": "C71",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U56",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   82.4,
+   38.8
+  ]
+ },
+ {
+  "ref": "C72",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "2 rail, design order",
+  "anchor": "U57",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "+3V3"
+  ],
+  "gap_mm": 1.4,
+  "other_block": false,
+  "xy": [
+   100.4,
+   38.2
+  ]
+ },
+ {
+  "ref": "R63",
+  "value": "10k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "SW2",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "BTN_RC"
+  ],
+  "gap_mm": 1.6,
+  "other_block": false,
+  "xy": [
+   57.0,
+   29.9
+  ]
+ },
+ {
+  "ref": "C64",
+  "value": "100nF",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "SW2",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "BTN_RC"
+  ],
+  "gap_mm": 1.6,
+  "other_block": false,
+  "xy": [
+   61.8,
+   30.6
+  ]
+ },
+ {
+  "ref": "R64",
+  "value": "1k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "PERMIT_RB"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   162.6,
+   2.5
+  ]
+ },
+ {
+  "ref": "R65",
+  "value": "1k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "A1",
+  "anchor_block": "MCU",
+  "anchor_dnp": false,
+  "shared": [
+   "HOST_RB"
+  ],
+  "gap_mm": 1.2,
+  "other_block": true,
+  "xy": [
+   127.8,
+   29.2
+  ]
+ },
+ {
+  "ref": "R66",
+  "value": "10k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "JP1",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "SERVICE"
+  ],
+  "gap_mm": 2.9,
+  "other_block": false,
+  "xy": [
+   164.5,
+   33.0
+  ]
+ },
+ {
+  "ref": "R67",
+  "value": "1k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U55",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "P1_OK"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   69.6,
+   35.3
+  ]
+ },
+ {
+  "ref": "D60",
+  "value": "LED green",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R67",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_P1"
+  ],
+  "gap_mm": 1.1,
+  "other_block": false,
+  "xy": [
+   70.2,
+   32.5
+  ]
+ },
+ {
+  "ref": "R68",
+  "value": "1k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U55",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "P2_OK"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   68.9,
+   42.5
+  ]
+ },
+ {
+  "ref": "D61",
+  "value": "LED green",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R68",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_P2"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   71.9,
+   43.3
+  ]
+ },
+ {
+  "ref": "R69",
+  "value": "1k",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U57",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "PERMIT"
+  ],
+  "gap_mm": 1.5,
+  "other_block": false,
+  "xy": [
+   97.1,
+   34.5
+  ]
+ },
+ {
+  "ref": "D62",
+  "value": "LED green",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "R69",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "LED_PERMIT"
+  ],
+  "gap_mm": 1.3,
+  "other_block": false,
+  "xy": [
+   100.1,
+   33.7
+  ]
+ },
+ {
+  "ref": "TP19",
+  "value": "GOUT",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U57",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "GATE_FINAL"
+  ],
+  "gap_mm": 5.4,
+  "other_block": false,
+  "xy": [
+   103.9,
+   38.5
+  ]
+ },
+ {
+  "ref": "TP20",
+  "value": "PRMT",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U57",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "PERMIT"
+  ],
+  "gap_mm": 5.4,
+  "other_block": false,
+  "xy": [
+   103.6,
+   35.5
+  ]
+ },
+ {
+  "ref": "TP21",
+  "value": "DWL",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U57",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "DWELL_WIN"
+  ],
+  "gap_mm": 8.5,
+  "other_block": false,
+  "xy": [
+   100.1,
+   31.2
+  ]
+ },
+ {
+  "ref": "TP22",
+  "value": "HOST",
+  "block": "PERMIT",
+  "dnp": false,
+  "step": "1 specific net",
+  "anchor": "U55",
+  "anchor_block": "PERMIT",
+  "anchor_dnp": false,
+  "shared": [
+   "P2_OK"
+  ],
+  "gap_mm": 1.6,
+  "other_block": false,
+  "xy": [
+   65.9,
+   39.5
+  ]
+ }
+]

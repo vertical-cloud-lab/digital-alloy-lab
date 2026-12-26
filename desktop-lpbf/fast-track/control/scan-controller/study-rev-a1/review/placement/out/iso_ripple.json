@@ -1,0 +1,106 @@
+{
+ "label": "simulated: isosupply.py's module model fed the +5V that sim_buck.py finds at each module's pin (mean + triangle at the buck's frequency, 20 MHz p-p); loads: isosupply.py's heavy case",
+ "board": "round2.kicad_pcb",
+ "window_ms": [
+  4.4,
+  4.95
+ ],
+ "modules": {
+  "B0505S": {
+   "module": "PS1",
+   "rail": "+5V_H",
+   "regulator": "+3V3_H (U30 AMS1117)",
+   "cases": {
+    "no ripple": {
+     "input_mean_V": 5.0809,
+     "input_pp_mV": 0.0,
+     "f_kHz": 422.9,
+     "input_pp_at_pin_mV": 1.6,
+     "rail_mean_V": 5.337,
+     "rail_pp_mV": 1.63,
+     "rail_at_buck_f_pp_mV": 0.01,
+     "regulator_out_mean_V": 3.2981
+    },
+    "ideal wire": {
+     "input_mean_V": 5.0596,
+     "input_pp_mV": 2.68,
+     "f_kHz": 417.5,
+     "input_pp_at_pin_mV": 4.14,
+     "rail_mean_V": 5.3123,
+     "rail_pp_mV": 1.68,
+     "rail_at_buck_f_pp_mV": 0.03,
+     "regulator_out_mean_V": 3.2981
+    },
+    "as routed": {
+     "input_mean_V": 5.0809,
+     "input_pp_mV": 5.23,
+     "f_kHz": 422.9,
+     "input_pp_at_pin_mV": 6.54,
+     "rail_mean_V": 5.3371,
+     "rail_pp_mV": 1.73,
+     "rail_at_buck_f_pp_mV": 0.06,
+     "regulator_out_mean_V": 3.2981
+    },
+    "C4, C5 at L1": {
+     "input_mean_V": 5.028,
+     "input_pp_mV": 0.76,
+     "f_kHz": 418.7,
+     "input_pp_at_pin_mV": 2.31,
+     "rail_mean_V": 5.2756,
+     "rail_pp_mV": 1.65,
+     "rail_at_buck_f_pp_mV": 0.01,
+     "regulator_out_mean_V": 3.2981
+    }
+   },
+   "regulator_note": "ideal regulator model: shows no ripple. Bound: at most the rail's ripple at the buck's frequency, less by the regulator's rejection there (not in its data sheet)"
+  },
+  "B0512S": {
+   "module": "PS2",
+   "rail": "+12V_L",
+   "regulator": "+5V_L (U22 78L05)",
+   "cases": {
+    "no ripple": {
+     "input_mean_V": 5.0935,
+     "input_pp_mV": 0.0,
+     "f_kHz": 422.9,
+     "input_pp_at_pin_mV": 1.61,
+     "rail_mean_V": 12.5957,
+     "rail_pp_mV": 1.95,
+     "rail_at_buck_f_pp_mV": 0.01,
+     "regulator_out_mean_V": 4.9993
+    },
+    "ideal wire": {
+     "input_mean_V": 5.0596,
+     "input_pp_mV": 2.68,
+     "f_kHz": 417.5,
+     "input_pp_at_pin_mV": 4.14,
+     "rail_mean_V": 12.5068,
+     "rail_pp_mV": 2.05,
+     "rail_at_buck_f_pp_mV": 0.05,
+     "regulator_out_mean_V": 4.9993
+    },
+    "as routed": {
+     "input_mean_V": 5.0935,
+     "input_pp_mV": 7.28,
+     "f_kHz": 422.9,
+     "input_pp_at_pin_mV": 8.48,
+     "rail_mean_V": 12.5958,
+     "rail_pp_mV": 2.25,
+     "rail_at_buck_f_pp_mV": 0.14,
+     "regulator_out_mean_V": 4.9993
+    },
+    "C4, C5 at L1": {
+     "input_mean_V": 5.0406,
+     "input_pp_mV": 0.83,
+     "f_kHz": 418.7,
+     "input_pp_at_pin_mV": 2.39,
+     "rail_mean_V": 12.4569,
+     "rail_pp_mV": 1.97,
+     "rail_at_buck_f_pp_mV": 0.02,
+     "regulator_out_mean_V": 4.9993
+    }
+   },
+   "regulator_note": "ideal regulator model: shows no ripple. Bound: at most the rail's ripple at the buck's frequency, less by the regulator's rejection there (not in its data sheet)"
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "board_dwell_ms_simulated": {
+  "JP2 open": [
+   75.3,
+   100.0,
+   133.6
+  ],
+  "JP2 fitted": [
+   323.6,
+   430.0,
+   574.4
+  ]
+ },
+ "t3_program": {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "layers_in_program": 366,
+  "layers_run": [
+   0,
+   1,
+   2,
+   100,
+   200,
+   365
+  ],
+  "longest_gate_on_ms": 0.0,
+  "per_layer": {
+   "0": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: GATE_LONG at record 781 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)"
+   },
+   "1": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: GATE_LONG at record 2602 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)"
+   },
+   "2": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 317 (MARK_ABS)"
+   },
+   "100": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 1136 (MARK_ABS)"
+   },
+   "200": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: GATE_LONG at record 1531 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)"
+   },
+   "365": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 317 (MARK_ABS)"
+   }
+  }
+ },
+ "d40_program": {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "layers_in_program": 500,
+  "layers_run": [
+   0,
+   1,
+   2,
+   100,
+   250,
+   499
+  ],
+  "longest_gate_on_ms": 50.24,
+  "per_layer": {
+   "0": {
+    "frames": 397333,
+    "gate_runs": 477,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.97
+   },
+   "1": {
+    "frames": 396568,
+    "gate_runs": 530,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.97
+   },
+   "2": {
+    "frames": 398005,
+    "gate_runs": 535,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.98
+   },
+   "100": {
+    "frames": 395306,
+    "gate_runs": 512,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.95
+   },
+   "250": {
+    "refused_by": "the host's check",
+    "why": "the layer breaks the controller's limits: RUN_SLOW at record 8 (MARK_ABS)"
+   },
+   "499": {
+    "frames": 396707,
+    "gate_runs": 520,
+    "longest_gate_on_ms": 50.24,
+    "fault": "none",
+    "list_s": 3.97
+   }
+  }
+ },
+ "t3_layer_with_bed_d40": {
+  "refused_by": "the host's check",
+  "why": "the layer breaks the controller's limits: BOX at record 4 (JUMP_ABS)"
+ },
+ "one_100mm_mark_on_t3": {
+  "300 ms": {
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 8 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)",
+   "mark_speed_mm_s": 333.3
+  },
+  "330 ms": {
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 8 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)",
+   "mark_speed_mm_s": 303.0
+  },
+  "360 ms": {
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 8 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)",
+   "mark_speed_mm_s": 277.8
+  },
+  "390 ms": {
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 8 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)",
+   "mark_speed_mm_s": 256.4
+  },
+  "410 ms": {
+   "refused_by": "the host's check",
+   "why": "the layer breaks the controller's limits: GATE_LONG at record 8 (MARK_ABS): bed 't3' may hold the gate on for 67.8 ms, and the limits block gives the board's own time limit as 75.3 ms (measured with JP2 as fitted, or the shortest it could be with JP2 open)",
+   "mark_speed_mm_s": 243.9
+  }
+ },
+ "firmware_gate_on_max_ms": {
+  "d40": 67.77000000000001,
+  "t3": 67.77000000000001,
+  "d25": 67.77000000000001,
+  "s2cal": 67.77000000000001
+ },
+ "margins": {
+  "t3: shortest board time (JP2 fitted) over the longest run": null,
+  "t3: firmware limit over the shortest board time (JP2 fitted)": 0.209,
+  "t3: longest run over the longest board time with JP2 open": null,
+  "d40: shortest board time (JP2 open) over the longest run": 1.499,
+  "d40: firmware limit over the shortest board time (JP2 open)": 0.9
+ }
+}

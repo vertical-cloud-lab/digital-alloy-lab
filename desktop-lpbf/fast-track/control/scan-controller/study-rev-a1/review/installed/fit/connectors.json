@@ -1,0 +1,533 @@
+{
+ "what": "Installed-fit checks B, C and F for the FT-1 scan controller's enclosure (issue 551)",
+ "frame": "box frame of enclosure/scan_enclosure.py; u = distance outward from the board's connector edge",
+ "wall": {
+  "source": "casting.json (the A check's casting measurements)",
+  "inside_half_width_mm": [
+   [
+    3.482,
+    55.862
+   ],
+   [
+    52.004,
+    57.549
+   ]
+  ],
+  "outside_half_width_mm": [
+   [
+    1.541,
+    58.02
+   ],
+   [
+    52.004,
+    59.75
+   ]
+  ],
+  "thickness_at_z": {
+   "5": 2.22,
+   "12.1": 2.22,
+   "18.35": 2.22,
+   "20": 2.22,
+   "30": 2.21,
+   "41": 2.21,
+   "52": 2.2
+  },
+  "outside_inboard_of_model_at_z": {
+   "5": 1.61,
+   "12.1": 1.37,
+   "18.35": 1.15,
+   "20": 1.1,
+   "41": 0.38
+  }
+ },
+ "kicad_models": {
+  "dsub_female_shell": [
+   37.92,
+   7.9
+  ],
+  "dsub_female_shell_depth": 6.0,
+  "dsub_female_flange": [
+   53.1,
+   12.5
+  ],
+  "dsub_male_shell": [
+   38.6,
+   8.3
+  ],
+  "dsub_male_shell_depth": 5.9,
+  "dsub_male_flange": [
+   52.9,
+   12.3
+  ],
+  "hdr_mc_4": [
+   16.63,
+   7.55,
+   9.2
+  ],
+  "hdr_mc_5": [
+   20.44,
+   7.55,
+   9.2
+  ],
+  "hdr_mstba_2": [
+   12.16,
+   8.6,
+   12.0
+  ],
+  "remeasured": true,
+  "files": [
+   "Connector_Dsub.3dshapes/DSUB-25_Socket_Horizontal_P2.77x2.84mm_EdgePinOffset9.90mm_Housed_MountingHolesOffset11.32mm.step (the board's J2 model)",
+   "Connector_Dsub.3dshapes/DSUB-25_Pins_Vertical_P2.77x2.84mm.step (a male DB-25, for the plug's shell)",
+   "Connector_Phoenix_MC.3dshapes/PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal.step",
+   "Connector_Phoenix_MC.3dshapes/PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal.step",
+   "Connector_Phoenix_MSTB.3dshapes/PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal.step"
+  ]
+ },
+ "B_dsub": {
+  "cutout": {
+   "top_w": 41.0,
+   "h": 11.0,
+   "side_deg": 10.0,
+   "bottom_w": 37.12
+  },
+  "male_shell_through_cutout": {
+   "kicad": {
+    "shell": [
+     38.6,
+     8.3
+    ],
+    "side_clearance_mm": 0.96,
+    "top_bottom_clearance_mm": 1.35
+   },
+   "standard_max": {
+    "shell": [
+     38.96,
+     8.36
+    ],
+    "side_clearance_mm": 0.79,
+    "top_bottom_clearance_mm": 1.32
+   }
+  },
+  "male_shell_basis": "kicad (38.60 x 8.30) and unverified standard maximum",
+  "wall_at_dsub": {
+   "z": 18.35,
+   "real_thickness_mm": 2.22,
+   "model_thickness_mm": 3.37,
+   "real_outside_is_inboard_of_model_by_mm": 1.15,
+   "model_spot_face_depth_mm": 2.0,
+   "web_left_model_mm": 1.37,
+   "web_left_real_mm": 0.22,
+   "lean_over_18mm_spot_face_mm": 0.62
+  },
+  "full_mate_flange_to_flange_mm": 6.0,
+  "jack_post_hex_mm": 4.8,
+  "cases": {
+   "as_routed_real_part": {
+    "flange_face_u": -1.16,
+    "flange_to_wall_inside_mm": 2.42,
+    "shell_tip_beyond_real_wall_mm": 1.26,
+    "plug_flange_at_full_mate_beyond_real_wall_mm": 1.36,
+    "posts_on_real_wall_no_spot_face_short_of_full_mate_mm": 3.44,
+    "posts_in_spot_face_1mm_web_short_of_full_mate_mm": 2.22,
+    "posts_in_model_spot_face_short_of_full_mate_mm": 2.59,
+    "own_jack_screws_top_beyond_real_wall_mm": 0.16,
+    "own_jack_screws_short_of_full_mate_mm": 0.0
+   },
+   "flange_on_the_wall": {
+    "flange_face_u": 1.26,
+    "flange_to_wall_inside_mm": 0.0,
+    "shell_tip_beyond_real_wall_mm": 3.68,
+    "plug_flange_at_full_mate_beyond_real_wall_mm": 3.78,
+    "posts_on_real_wall_no_spot_face_short_of_full_mate_mm": 1.02,
+    "posts_in_spot_face_1mm_web_short_of_full_mate_mm": 0.0,
+    "posts_in_model_spot_face_short_of_full_mate_mm": 0.17,
+    "own_jack_screws_top_beyond_real_wall_mm": 2.58,
+    "own_jack_screws_short_of_full_mate_mm": 0.0
+   }
+  },
+  "backshell": {
+   "est_front_w_h": [
+    55.0,
+    17.0
+   ],
+   "spot_face": [
+    62.0,
+    18.0
+   ],
+   "side_margin_mm": 3.5,
+   "top_bottom_margin_mm": 0.5,
+   "basis": "model's estimate of a metal hood (55 x 17 x 60); unverified",
+   "note": "with no spot face the backshell never meets the wall"
+  },
+  "hole_to_cutout_web_if_opened_to_6p5_mm": 0.74
+ },
+ "B_terminals": {
+  "J3": {
+   "label": "LASER",
+   "header": "KF2EDGR-3.81-4P",
+   "plug": "KF2EDGK-3.81-4P",
+   "basis": "kefa",
+   "header_w_h_d": [
+    16.04,
+    7.0,
+    9.2
+   ],
+   "kicad_header_w_h_d": [
+    16.63,
+    7.55,
+    9.2
+   ],
+   "header_face_beyond_board_edge_mm": -0.1,
+   "plug_body_w_h_len": [
+    16.04,
+    11.1,
+    8.9
+   ],
+   "nose_len": 6.7,
+   "plug_body_z": [
+    8.79,
+    19.88
+   ],
+   "plug_underside_vs_board_top_mm": -3.32,
+   "cutout_w": 18.6,
+   "cutout_z": [
+    10.77,
+    21.77
+   ],
+   "side_clearance_mm": 1.28,
+   "plug_below_cutout_mm": 1.98,
+   "plug_above_cutout_mm": -1.89,
+   "body_length_inside_the_wall_zone_mm": 2.22,
+   "passes_width": true,
+   "passes_height": false,
+   "verdict": "FAIL",
+   "cutout_z_needed": [
+    8.2,
+    20.4
+   ],
+   "cutout_h_needed": 12.2,
+   "plug_rear_u": 8.8,
+   "plug_rear_beyond_real_wall_mm": 5.46,
+   "clamp_screw": "M2 slotted, on the face away from the board",
+   "screw_axis_u": 3.0,
+   "screw_head_z": 19.88,
+   "screw_axis_vs_real_wall_outside_mm": -0.53,
+   "screw_axis_vs_lid_edge_mm": -1.63,
+   "cutout_edge_above_screw_head_mm": 1.89,
+   "driver_tilt_needed_deg": 48.0,
+   "driver_reaches_with_plug_mated": false,
+   "wire": "28-16 AWG, strip 7-8 mm, entry on the rear face"
+  },
+  "J4": {
+   "label": "STATUS IN",
+   "header": "KF2EDGR-3.81-5P",
+   "plug": "KF2EDGK-3.81-5P",
+   "basis": "kefa",
+   "header_w_h_d": [
+    19.85,
+    7.0,
+    9.2
+   ],
+   "kicad_header_w_h_d": [
+    20.44,
+    7.55,
+    9.2
+   ],
+   "header_face_beyond_board_edge_mm": -0.1,
+   "plug_body_w_h_len": [
+    19.85,
+    11.1,
+    8.9
+   ],
+   "nose_len": 6.7,
+   "plug_body_z": [
+    8.79,
+    19.88
+   ],
+   "plug_underside_vs_board_top_mm": -3.32,
+   "cutout_w": 22.4,
+   "cutout_z": [
+    10.77,
+    21.77
+   ],
+   "side_clearance_mm": 1.27,
+   "plug_below_cutout_mm": 1.98,
+   "plug_above_cutout_mm": -1.89,
+   "body_length_inside_the_wall_zone_mm": 2.22,
+   "passes_width": true,
+   "passes_height": false,
+   "verdict": "FAIL",
+   "cutout_z_needed": [
+    8.2,
+    20.4
+   ],
+   "cutout_h_needed": 12.2,
+   "plug_rear_u": 8.8,
+   "plug_rear_beyond_real_wall_mm": 5.46,
+   "clamp_screw": "M2 slotted, on the face away from the board",
+   "screw_axis_u": 3.0,
+   "screw_head_z": 19.88,
+   "screw_axis_vs_real_wall_outside_mm": -0.53,
+   "screw_axis_vs_lid_edge_mm": -1.63,
+   "cutout_edge_above_screw_head_mm": 1.89,
+   "driver_tilt_needed_deg": 48.0,
+   "driver_reaches_with_plug_mated": false,
+   "wire": "28-16 AWG, strip 7-8 mm, entry on the rear face"
+  },
+  "J1": {
+   "label": "24 V",
+   "header": "KF2EDGR-5.08-2P",
+   "plug": "KF2EDGK-5.08-2P",
+   "basis": "kefa",
+   "header_w_h_d": [
+    10.16,
+    8.4,
+    12.2
+   ],
+   "kicad_header_w_h_d": [
+    12.16,
+    8.6,
+    12.0
+   ],
+   "header_face_beyond_board_edge_mm": 0.9,
+   "plug_body_w_h_len": [
+    10.16,
+    15.1,
+    8.7
+   ],
+   "nose_len": 9.5,
+   "plug_body_z": [
+    12.26,
+    27.36
+   ],
+   "plug_underside_vs_board_top_mm": 0.16,
+   "cutout_w": 14.2,
+   "cutout_z": [
+    11.3,
+    22.3
+   ],
+   "side_clearance_mm": 2.02,
+   "plug_below_cutout_mm": -0.96,
+   "plug_above_cutout_mm": 5.06,
+   "body_length_inside_the_wall_zone_mm": 2.22,
+   "passes_width": true,
+   "passes_height": false,
+   "verdict": "FAIL",
+   "cutout_z_needed": [
+    11.7,
+    27.9
+   ],
+   "cutout_h_needed": 16.2,
+   "plug_rear_u": 9.9,
+   "plug_rear_beyond_real_wall_mm": 6.37,
+   "clamp_screw": "M2.5 slotted, on the face away from the board",
+   "screw_axis_u": 4.9,
+   "screw_head_z": 27.36,
+   "screw_axis_vs_real_wall_outside_mm": 1.11,
+   "screw_axis_vs_lid_edge_mm": 0.27,
+   "cutout_edge_above_screw_head_mm": 0.54,
+   "driver_tilt_needed_deg": 36.8,
+   "driver_reaches_with_plug_mated": false,
+   "wire": "24-12 AWG, strip 7-8 mm, entry on the rear face"
+  }
+ },
+ "B_usb": {
+  "cutout": [
+   12.0,
+   9.0
+  ],
+  "overmold_spec_max": [
+   10.6,
+   8.5
+  ],
+  "basis_overmold": "unverified (USB micro-B plug boot limit)",
+  "side_clearance_mm": 0.7,
+  "top_bottom_clearance_mm": 0.25,
+  "center_offset_z_mm": 0.2,
+  "worst_top_bottom_clearance_mm": 0.05,
+  "receptacle_to_outside_face_model_mm": 10.88,
+  "receptacle_to_wall_inside_mm": 6.89,
+  "overmold_straight_length_needed_mm": 9.58,
+  "note": "the end wall is drafted like the long walls, so the real outside face is about 1.4 mm nearer (est.; the A check has the end wall's numbers)",
+  "verdict": "PASS for a boot within 10.6 x 8.5 mm; CAN'T TELL for the cable on the BOM (its boot was not measured)"
+ },
+ "C_hood": {
+  "hood_depth": 32.0,
+  "hood_inner_height_mm": 29.0,
+  "gland_z": 20.0,
+  "gland_inner_end_from_real_wall_mm": 25.0,
+  "hood_tab_wall_thickness_mm": 2.21,
+  "hood_tab_threads_m3": 4.4,
+  "wall_lean_over_hood_height_mm": 1.1,
+  "hood_front_drop_if_tab_flat_on_wall_mm": 1.1,
+  "plugs": {
+   "J3": {
+    "free_core_length_mm": 19.73,
+    "outer_terminal_offset_mm": 8.81,
+    "s_bend_radius_mm": 13.2,
+    "ok_for_20awg": true,
+    "hood_top_above_screw_head_mm": 14.62
+   },
+   "J4": {
+    "free_core_length_mm": 19.73,
+    "outer_terminal_offset_mm": 10.15,
+    "s_bend_radius_mm": 12.1,
+    "ok_for_20awg": true,
+    "hood_top_above_screw_head_mm": 14.62
+   },
+   "J1": {
+    "free_core_length_mm": 18.63,
+    "outer_terminal_offset_mm": 4.12,
+    "s_bend_radius_mm": 22.1,
+    "ok_for_20awg": true,
+    "hood_top_above_screw_head_mm": 7.14
+   }
+  },
+  "cables": {
+   "J4": {
+    "what": "STATUS IN: 12-core 20 AWG shielded",
+    "od_mm": [
+     11.4,
+     12.4
+    ],
+    "basis": "task",
+    "m16_range": [
+     4.5,
+     9.0
+    ],
+    "passes_m16": false,
+    "over_m16_max_by_mm": 3.4,
+    "smallest_gland_that_takes_it": "M20"
+   },
+   "J1": {
+    "what": "24 V: 5-core 20 AWG",
+    "od_mm": [
+     7.0,
+     8.0
+    ],
+    "basis": "task for the type; OD unverified",
+    "m16_range": [
+     4.0,
+     10.0
+    ],
+    "passes_m16": true,
+    "over_m16_max_by_mm": 0.0,
+    "smallest_gland_that_takes_it": "M16"
+   },
+   "J3": {
+    "what": "LASER: 2-pair shielded",
+    "od_mm": [
+     6.0,
+     8.0
+    ],
+    "basis": "task for the type; OD unverified",
+    "m16_range": [
+     4.5,
+     9.0
+    ],
+    "passes_m16": true,
+    "over_m16_max_by_mm": 0.0,
+    "smallest_gland_that_takes_it": "M16"
+   }
+  },
+  "spacing": {
+   "J3(M16)-J4(M16)": {
+    "center_distance_mm": 29.5,
+    "flat_to_flat_gap_mm": 9.5,
+    "corner_to_corner_gap_mm": 6.41,
+    "wrench_turns": true
+   },
+   "J3(M16)-J4(M20)": {
+    "center_distance_mm": 29.5,
+    "flat_to_flat_gap_mm": 7.5,
+    "corner_to_corner_gap_mm": 4.1,
+    "wrench_turns": true
+   },
+   "J3(M16)-J4(M25)": {
+    "center_distance_mm": 29.5,
+    "flat_to_flat_gap_mm": 4.5,
+    "corner_to_corner_gap_mm": 0.63,
+    "wrench_turns": true
+   },
+   "J4(M16)-J1(M16)": {
+    "center_distance_mm": 22.0,
+    "flat_to_flat_gap_mm": 2.0,
+    "corner_to_corner_gap_mm": -1.09,
+    "wrench_turns": false
+   },
+   "J4(M20)-J1(M16)": {
+    "center_distance_mm": 22.0,
+    "flat_to_flat_gap_mm": 0.0,
+    "corner_to_corner_gap_mm": -3.4,
+    "wrench_turns": false
+   },
+   "J4(M25)-J1(M16)": {
+    "center_distance_mm": 22.0,
+    "flat_to_flat_gap_mm": -3.0,
+    "corner_to_corner_gap_mm": -6.87,
+    "wrench_turns": false
+   }
+  },
+  "locknut_in_hood_height": {
+   "M16": {
+    "across_corners_mm": 21.94,
+    "fits": true
+   },
+   "M20": {
+    "across_corners_mm": 27.71,
+    "fits": true
+   },
+   "M25": {
+    "across_corners_mm": 34.64,
+    "fits": false
+   }
+  },
+  "j1_gland_to_hood_side_mm": 2.23,
+  "slide_back": {
+   "travel_to_unplug_mm": [
+    6.7,
+    9.5
+   ],
+   "travel_to_reach_plugs_mm": 40.0,
+   "note": "the EMC glands clamp the braid at one place on each cable, so the hood cannot slide on those two cables; the slack has to be a loop of cores inside the hood"
+  }
+ },
+ "F_strain_relief": [
+  {
+   "cable": "XY2-100 (DB-25)",
+   "held_by": "two 4-40 jackscrews; the backshell clamps the cable",
+   "gap": "as routed J2's flange is 2.2-2.4 mm behind the wall, so plug loads go into J2's solder joints and board locks unless a spacer clamps the flange to the wall",
+   "smallest_fix": "a 2.3 mm conductive spacer frame between flange and wall (also the shell's bond)"
+  },
+  {
+   "cable": "USB micro-B",
+   "held_by": "the receptacle's latch springs only",
+   "gap": "no strain relief; a pull or a knock goes into the Pico's receptacle",
+   "smallest_fix": "an adhesive or screwed tie mount on the end wall or bench within 100 mm of the plug"
+  },
+  {
+   "cable": "LASER, STATUS IN",
+   "held_by": "the EMC glands (jacket and braid), if the cable's OD is in range",
+   "gap": "the 12-core STATUS IN cable is too big for M16, so as specified it is not held at all",
+   "smallest_fix": "a 5- or 7-core shielded cable of 9 mm or less, or an M20 gland and a wider hood"
+  },
+  {
+   "cable": "24 V",
+   "held_by": "the polyamide gland",
+   "gap": "none if the cable is 4-10 mm",
+   "smallest_fix": "none"
+  },
+  {
+   "cable": "all three hood cables",
+   "held_by": "the hood's three M3 screws tapped in the casting",
+   "gap": "the wall is 2.2 mm there (about 4 threads), not 2.7 mm",
+   "smallest_fix": "M3 screws through clearance holes with nuts and tooth washers inside"
+  },
+  {
+   "cable": "PE bond",
+   "held_by": "ring lug on the M5 stud",
+   "gap": "none",
+   "smallest_fix": "none"
+  }
+ ]
+}

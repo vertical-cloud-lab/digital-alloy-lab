@@ -1,0 +1,564 @@
+{
+ "label": "model (hand formulas); inputs labeled in barrier_cases.py",
+ "inputs": {
+  "C_barrier_pF": 23.8,
+  "C_tie_nF": 4.7,
+  "C_cable_pF_per_m": 100.0,
+  "C_laser_iso_pF": 50.0,
+  "t_rise_ns": 5.0,
+  "tau_fall_ns": 64.92127684000336,
+  "t_recover_ns": 100.0,
+  "t_laser_us": 20.0,
+  "esd_C_pF": 150.0,
+  "gap_mm": 0.95,
+  "V_gap_V": 2405.4787759131295
+ },
+ "earthed_commons_lc_per_100V": [
+  {
+   "slope_kV_per_us": 17.641870800832105,
+   "f0_MHz": 28.07790943341004,
+   "Q": 119.0826279056167,
+   "ring_us": 1.3499999999999999,
+   "tie_fitted": false,
+   "lead_m": 1.35
+  },
+  {
+   "slope_kV_per_us": 11.834526708278771,
+   "f0_MHz": 18.835234247756233,
+   "Q": 177.51790062418158,
+   "ring_us": 3.0000000000000004,
+   "tie_fitted": false,
+   "lead_m": 3.0
+  },
+  {
+   "slope_kV_per_us": 1.252239402000261,
+   "f0_MHz": 1.9930009076278061,
+   "Q": 8.452615963501762,
+   "ring_us": 1.3499999999999999,
+   "tie_fitted": true,
+   "lead_m": 1.35
+  },
+  {
+   "slope_kV_per_us": 0.840027728092881,
+   "f0_MHz": 1.336945652602366,
+   "Q": 12.600415921393214,
+   "ring_us": 3.0,
+   "tie_fitted": true,
+   "lead_m": 3.0
+  }
+ ],
+ "barrier_fraction": [
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "box (and laser)",
+   "tie_fitted": false,
+   "lead_m": 1.35,
+   "fraction": 0.23946360153256702,
+   "slope_kV_per_us_per_100V": 4.7892720306513406
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "box (and laser)",
+   "tie_fitted": false,
+   "lead_m": 3.0,
+   "fraction": 0.1337613697164259,
+   "slope_kV_per_us_per_100V": 2.6752273943285183
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "box (and laser)",
+   "tie_fitted": true,
+   "lead_m": 1.35,
+   "fraction": 0.010185788787483704,
+   "slope_kV_per_us_per_100V": 0.2037157757496741
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "box (and laser)",
+   "tie_fitted": true,
+   "lead_m": 3.0,
+   "fraction": 0.009854546887934095,
+   "slope_kV_per_us_per_100V": 0.1970909377586819
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "laser end only, or no shield",
+   "tie_fitted": false,
+   "lead_m": 1.35,
+   "fraction": 0.886015325670498,
+   "slope_kV_per_us_per_100V": 17.720306513409962
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "laser end only, or no shield",
+   "tie_fitted": false,
+   "lead_m": 3.0,
+   "fraction": 0.9363295880149812,
+   "slope_kV_per_us_per_100V": 18.726591760299627
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "laser end only, or no shield",
+   "tie_fitted": true,
+   "lead_m": 1.35,
+   "fraction": 0.03768741851368971,
+   "slope_kV_per_us_per_100V": 0.7537483702737942
+  },
+  {
+   "laser_inputs": "isolated (IPG guide)",
+   "shield_bonded_at": "laser end only, or no shield",
+   "tie_fitted": true,
+   "lead_m": 3.0,
+   "fraction": 0.06898182821553865,
+   "slope_kV_per_us_per_100V": 1.3796365643107729
+  }
+ ],
+ "upset_per_pulse": [
+  {
+   "V_step": 500.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 237.53241669243818,
+   "times_shorter_than_laser": 84.1990338771167
+  },
+  {
+   "V_step": 500.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 133.04565242250686,
+   "times_shorter_than_laser": 150.32434082465872
+  },
+  {
+   "V_step": 500.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 105.0,
+   "times_shorter_than_laser": 190.47619047619048
+  },
+  {
+   "V_step": 500.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 231.40964696151687,
+   "times_shorter_than_laser": 86.42682041395611
+  },
+  {
+   "V_step": 500.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 126.92288269158557,
+   "times_shorter_than_laser": 157.57599871568246
+  },
+  {
+   "V_step": 500.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 105.0,
+   "times_shorter_than_laser": 190.47619047619048
+  },
+  {
+   "V_step": 500.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 500.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 500.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 1000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 282.5324166924381,
+   "times_shorter_than_laser": 70.78833726103647
+  },
+  {
+   "V_step": 1000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 178.04565242250686,
+   "times_shorter_than_laser": 112.3307406155557
+  },
+  {
+   "V_step": 1000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 133.04565242250686,
+   "times_shorter_than_laser": 150.32434082465872
+  },
+  {
+   "V_step": 1000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 276.4096469615169,
+   "times_shorter_than_laser": 72.35637474977312
+  },
+  {
+   "V_step": 1000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 171.92288269158558,
+   "times_shorter_than_laser": 116.33122762301647
+  },
+  {
+   "V_step": 1000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 126.92288269158557,
+   "times_shorter_than_laser": 157.57599871568246
+  },
+  {
+   "V_step": 1000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 1000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 1000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 2000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 327.5324166924382,
+   "times_shorter_than_laser": 61.06265816974246
+  },
+  {
+   "V_step": 2000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 223.04565242250683,
+   "times_shorter_than_laser": 89.6677419298663
+  },
+  {
+   "V_step": 2000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 178.04565242250686,
+   "times_shorter_than_laser": 112.3307406155557
+  },
+  {
+   "V_step": 2000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 321.4096469615169,
+   "times_shorter_than_laser": 62.225885840927
+  },
+  {
+   "V_step": 2000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 216.9228826915856,
+   "times_shorter_than_laser": 92.198664114359
+  },
+  {
+   "V_step": 2000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 171.92288269158558,
+   "times_shorter_than_laser": 116.33122762301647
+  },
+  {
+   "V_step": 2000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 105.0,
+   "times_shorter_than_laser": 190.47619047619048
+  },
+  {
+   "V_step": 2000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 2000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 4000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 372.5324166924382,
+   "times_shorter_than_laser": 53.68660310845365
+  },
+  {
+   "V_step": 4000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 268.04565242250686,
+   "times_shorter_than_laser": 74.6141555337559
+  },
+  {
+   "V_step": 4000.0,
+   "case": "no tie, worst wiring",
+   "fraction": 1.0,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 223.04565242250683,
+   "times_shorter_than_laser": 89.6677419298663
+  },
+  {
+   "V_step": 4000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 366.4096469615169,
+   "times_shorter_than_laser": 54.58371570140606
+  },
+  {
+   "V_step": 4000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 261.9228826915855,
+   "times_shorter_than_laser": 76.35835324686015
+  },
+  {
+   "V_step": 4000.0,
+   "case": "no tie (Dec 17 SI: 91 %)",
+   "fraction": 0.91,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 216.9228826915856,
+   "times_shorter_than_laser": 92.198664114359
+  },
+  {
+   "V_step": 4000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "1 kV/us (Vishay, Avago 6N137 minimum; Everlight gives none)",
+   "upset_ns": 105.0,
+   "times_shorter_than_laser": 190.47619047619048
+  },
+  {
+   "V_step": 4000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "5 kV/us (EL2601 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  },
+  {
+   "V_step": 4000.0,
+   "case": "tie fitted (Dec 17 SI: 0.5 %)",
+   "fraction": 0.005,
+   "cmti": "10 kV/us (EL2611 minimum)",
+   "upset_ns": 0.0,
+   "times_shorter_than_laser": null
+  }
+ ],
+ "train_duty": [
+  {
+   "case": "IEC burst at 5 kHz, 2 kV, 1 kV/us part",
+   "period_us": 200.0,
+   "upset_ns": 327.5324166924382,
+   "duty": 0.0016376620834621907,
+   "mean_gate_V": 0.01827630885143805
+  },
+  {
+   "case": "IEC burst at 100 kHz, 2 kV, 1 kV/us part",
+   "period_us": 10.0,
+   "upset_ns": 327.5324166924382,
+   "duty": 0.032753241669243816,
+   "mean_gate_V": 0.365526177028761
+  },
+  {
+   "case": "IEC burst at 100 kHz, 4 kV, 1 kV/us part",
+   "period_us": 10.0,
+   "upset_ns": 372.5324166924382,
+   "duty": 0.03725324166924381,
+   "mean_gate_V": 0.41574617702876093
+  },
+  {
+   "case": "showering arc, 1 MHz, 100 ns upsets",
+   "period_us": 1.0,
+   "upset_ns": 100.0,
+   "duty": 0.1,
+   "mean_gate_V": 1.1160000000000003
+  },
+  {
+   "case": "showering arc, 2 MHz, 200 ns upsets",
+   "period_us": 0.5,
+   "upset_ns": 200.0,
+   "duty": 0.4,
+   "mean_gate_V": 4.464000000000001
+  }
+ ],
+ "esd_islands": [
+  {
+   "island": "GND_L, lead unplugged, no tie",
+   "C_island_pF": 23.8,
+   "V_esd": 4000.0,
+   "V_island": 3452.243958573072,
+   "exceeds_gap": true
+  },
+  {
+   "island": "GND_L, lead unplugged, no tie",
+   "C_island_pF": 23.8,
+   "V_esd": 8000.0,
+   "V_island": 6904.487917146144,
+   "exceeds_gap": true
+  },
+  {
+   "island": "GND_L, lead on (1.35 m, shield at the box), no tie",
+   "C_island_pF": 158.80000000000004,
+   "V_esd": 4000.0,
+   "V_island": 1943.00518134715,
+   "exceeds_gap": false
+  },
+  {
+   "island": "GND_L, lead on (1.35 m, shield at the box), no tie",
+   "C_island_pF": 158.80000000000004,
+   "V_esd": 8000.0,
+   "V_island": 3886.0103626943,
+   "exceeds_gap": true
+  },
+  {
+   "island": "GND_L with the 4.7 nF tie",
+   "C_island_pF": 4723.8,
+   "V_esd": 4000.0,
+   "V_island": 123.10722639418935,
+   "exceeds_gap": false
+  },
+  {
+   "island": "GND_L with the 4.7 nF tie",
+   "C_island_pF": 4723.8,
+   "V_esd": 8000.0,
+   "V_island": 246.2144527883787,
+   "exceeds_gap": false
+  },
+  {
+   "island": "GND_H as built (C32 4.7 nF, R23 1 M)",
+   "C_island_pF": 4725.099999999999,
+   "V_esd": 4000.0,
+   "V_island": 123.07439847387747,
+   "exceeds_gap": false
+  },
+  {
+   "island": "GND_H as built (C32 4.7 nF, R23 1 M)",
+   "C_island_pF": 4725.099999999999,
+   "V_esd": 8000.0,
+   "V_island": 246.14879694775493,
+   "exceeds_gap": false
+  }
+ ],
+ "return_current_share": [
+  {
+   "case": "R37 = 0 ohm, USB host grounded",
+   "resistance_ohm": {
+    "0 V core of scan_24v": 0.0666,
+    "PE strap through R37 (0 ohm)": 0.0094,
+    "USB ground and shield, if the Pi's ground is bonded to 0 V": 0.26
+   },
+   "share": {
+    "0 V core of scan_24v": 0.11988596117735469,
+    "PE strap through R37 (0 ohm)": 0.8494047887672151,
+    "USB ground and shield, if the Pi's ground is bonded to 0 V": 0.030709250055430088
+   }
+  },
+  {
+   "case": "R37 = 0 ohm, USB host floating",
+   "resistance_ohm": {
+    "0 V core of scan_24v": 0.0666,
+    "PE strap through R37 (0 ohm)": 0.0094
+   },
+   "share": {
+    "0 V core of scan_24v": 0.12368421052631579,
+    "PE strap through R37 (0 ohm)": 0.8763157894736843
+   }
+  },
+  {
+   "case": "R37 = 1 Mohm, USB host grounded",
+   "resistance_ohm": {
+    "0 V core of scan_24v": 0.0666,
+    "USB ground and shield, if the Pi's ground is bonded to 0 V": 0.26
+   },
+   "share": {
+    "0 V core of scan_24v": 0.7960808328230251,
+    "USB ground and shield, if the Pi's ground is bonded to 0 V": 0.2039191671769749
+   }
+  }
+ ],
+ "floating_head_supply": {
+  "C_y_nF": 2.0,
+  "V_open_rms": 60.0,
+  "Z_source_Mohm": 1.3262911924324614,
+  "Z_tie_Mohm": 0.49150395572567196,
+  "V_GND_H_rms": 16.65282825789029,
+  "I_leak_uA": 45.23893421169302
+ },
+ "r37_option_one_eft_pulse": {
+  "1 kV": {
+   "I_peak_A": 20.0,
+   "charge_uC": 1.420560288844515,
+   "V_on_C51": 142.0560288844515,
+   "rings_at_MHz": 1.1253953951963827,
+   "V_spike_with_0_ohm": 40.0,
+   "spike_lasts_ns": 5.0
+  },
+  "2 kV": {
+   "I_peak_A": 40.0,
+   "charge_uC": 2.84112057768903,
+   "V_on_C51": 284.112057768903,
+   "rings_at_MHz": 1.1253953951963827,
+   "V_spike_with_0_ohm": 80.0,
+   "spike_lasts_ns": 5.0
+  }
+ }
+}

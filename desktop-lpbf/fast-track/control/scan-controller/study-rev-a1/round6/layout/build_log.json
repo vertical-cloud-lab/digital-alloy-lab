@@ -1,0 +1,1863 @@
+{
+ "start_board": "round4/scan-controller.kicad_pcb",
+ "start_board_sha256": "bd74dd59f3a95f7ac8bc34a3aa88fbdd9e2cf03c41b98d27895b140aa835e4dd",
+ "fields_changed": [
+  {
+   "ref": "R12",
+   "field": "Value",
+   "from": "150R",
+   "to": "2.2k"
+  },
+  {
+   "ref": "R12",
+   "field": "LCSC",
+   "from": "C22808",
+   "to": "C4190"
+  },
+  {
+   "ref": "R31",
+   "field": "Value",
+   "from": "1k",
+   "to": "10k"
+  },
+  {
+   "ref": "R31",
+   "field": "LCSC",
+   "from": "C21190",
+   "to": "C25804"
+  },
+  {
+   "ref": "R33",
+   "field": "Value",
+   "from": "10k",
+   "to": "4.7k"
+  },
+  {
+   "ref": "R33",
+   "field": "LCSC",
+   "from": "C25804",
+   "to": "C23162"
+  }
+ ],
+ "parts_added": [
+  {
+   "ref": "C81",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 97.8,
+   "y": 44.7,
+   "rot": -90,
+   "domain": "LOGIC",
+   "dnp": false,
+   "pads": {
+    "1": [
+     "+3V3",
+     97.8,
+     43.925
+    ],
+    "2": [
+     "GND",
+     97.8,
+     45.475
+    ]
+   }
+  },
+  {
+   "ref": "C82",
+   "value": "100nF",
+   "footprint": "Capacitor_SMD:C_0603_1608Metric",
+   "x": 106.0,
+   "y": 54.585,
+   "rot": -90,
+   "domain": "LASER",
+   "dnp": false,
+   "pads": {
+    "1": [
+     "+12V_L",
+     106.0,
+     53.81
+    ],
+    "2": [
+     "GND_L",
+     106.0,
+     55.36
+    ]
+   }
+  },
+  {
+   "ref": "R39",
+   "value": "10k",
+   "footprint": "Resistor_SMD:R_0603_1608Metric",
+   "x": 106.0,
+   "y": 41.8,
+   "rot": 90,
+   "domain": "LOGIC",
+   "dnp": false,
+   "pads": {
+    "1": [
+     "GATE_IN",
+     106.0,
+     42.625
+    ],
+    "2": [
+     "GND",
+     106.0,
+     40.975
+    ]
+   }
+  }
+ ],
+ "parts_removed": [
+  {
+   "ref": "Q2",
+   "value": "BSS138P",
+   "at": [
+    82.3625,
+    78.95
+   ],
+   "why": "round 6: U27's pin 4 takes NARM itself, so the inverter Q2 is not needed",
+   "nets": [
+    "ARM_L",
+    "GND_L",
+    "NARM"
+   ],
+   "vias_left_without_a_track": []
+  }
+ ],
+ "nets_changed": [
+  {
+   "pad": "R33.1",
+   "from": "+5V_L",
+   "to": "GND_L",
+   "why": "R33 is now from GATE_L to GND_L",
+   "copper_at_the_pad_on_another_net": []
+  },
+  {
+   "pad": "R33.2",
+   "from": "ARM_L",
+   "to": "GATE_L",
+   "why": "R33 is now from GATE_L to GND_L",
+   "copper_at_the_pad_on_another_net": []
+  },
+  {
+   "pad": "R12.2",
+   "from": "OPTO_G_A",
+   "to": "GATE_IN",
+   "why": "R12 is now in series with U20's input (net OPTO_G_A renamed)",
+   "copper_at_the_pad_on_another_net": []
+  },
+  {
+   "pad": "R31.1",
+   "from": "+5V_L",
+   "to": "GATE_L",
+   "why": "R31 is now in series with U20's output",
+   "copper_at_the_pad_on_another_net": []
+  },
+  {
+   "pad": "R31.2",
+   "from": "NGATE",
+   "to": "GATE_ISO_OUT",
+   "why": "R31 is now in series with U20's output",
+   "copper_at_the_pad_on_another_net": []
+  },
+  {
+   "pad": "U27.3",
+   "from": "ARM_L",
+   "to": "GATE_L",
+   "why": "U27 IN+ takes the gate request, divided by R31 and R33 (was ARM_L)",
+   "copper_at_the_pad_on_another_net": []
+  },
+  {
+   "pad": "U27.4",
+   "from": "NGATE",
+   "to": "NARM",
+   "why": "U27 IN- takes NARM from U21 (was NGATE)",
+   "copper_at_the_pad_on_another_net": []
+  }
+ ],
+ "nets_added": [
+  "GATE_L",
+  "GATE_IN",
+  "GATE_ISO_OUT"
+ ],
+ "edits": [
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    81.425,
+    78.4625
+   ],
+   "end": [
+    81.425,
+    78.0
+   ],
+   "width": 0.2,
+   "why": "round 6: U27's pin 4 takes NARM itself, so the inverter Q2 is not needed: NARM's stub to Q2's gate"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    82.5369,
+    79.5744
+   ],
+   "end": [
+    81.425,
+    78.4625
+   ],
+   "width": 0.2,
+   "why": "round 6: U27's pin 4 takes NARM itself, so the inverter Q2 is not needed: NARM's stub to Q2's gate"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    82.5369,
+    80.3911
+   ],
+   "end": [
+    82.5369,
+    79.5744
+   ],
+   "width": 0.2,
+   "why": "round 6: U27's pin 4 takes NARM itself, so the inverter Q2 is not needed: NARM's stub to Q2's gate"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "GND_L",
+   "layer": "F.Cu",
+   "start": [
+    81.425,
+    79.9
+   ],
+   "end": [
+    81.425,
+    80.6
+   ],
+   "width": 0.3,
+   "why": "round 6: U27's pin 4 takes NARM itself, so the inverter Q2 is not needed: Q2's ground stub"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "GND_L",
+   "pos": [
+    81.425,
+    80.6
+   ],
+   "why": "round 6: U27's pin 4 takes NARM itself, so the inverter Q2 is not needed: Q2's ground via"
+  },
+  {
+   "action": "net changed",
+   "kind": "track",
+   "net": "ARM_L",
+   "layer": "F.Cu",
+   "start": [
+    83.3,
+    78.95
+   ],
+   "end": [
+    85.8625,
+    78.95
+   ],
+   "width": 0.2,
+   "to": "GATE_L",
+   "why": "ARM_L's track from R33 to U27 pin 3 is kept as GATE_L"
+  },
+  {
+   "action": "net changed",
+   "kind": "track",
+   "net": "ARM_L",
+   "layer": "F.Cu",
+   "start": [
+    83.3,
+    81.875
+   ],
+   "end": [
+    83.3,
+    78.95
+   ],
+   "width": 0.2,
+   "to": "GATE_L",
+   "why": "ARM_L's track from R33 to U27 pin 3 is kept as GATE_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "In2.Cu",
+   "start": [
+    83.3,
+    83.525
+   ],
+   "end": [
+    83.3,
+    84.325
+   ],
+   "width": 0.4,
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "In2.Cu",
+   "start": [
+    83.717,
+    83.108
+   ],
+   "end": [
+    83.3,
+    83.525
+   ],
+   "width": 0.4,
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "In2.Cu",
+   "start": [
+    83.717,
+    61.4295
+   ],
+   "end": [
+    83.717,
+    83.108
+   ],
+   "width": 0.4,
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "In2.Cu",
+   "start": [
+    83.0875,
+    60.8
+   ],
+   "end": [
+    83.717,
+    61.4295
+   ],
+   "width": 0.4,
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "In2.Cu",
+   "start": [
+    83.0875,
+    60.8
+   ],
+   "end": [
+    83.0875,
+    59.9
+   ],
+   "width": 0.4,
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    83.0875,
+    60.8
+   ],
+   "end": [
+    83.0875,
+    59.9
+   ],
+   "width": 0.4,
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "+5V_L",
+   "pos": [
+    83.0875,
+    59.9
+   ],
+   "why": "the +5V_L run on In2 that fed only R33"
+  },
+  {
+   "action": "net changed",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    83.3,
+    83.525
+   ],
+   "end": [
+    83.3,
+    84.325
+   ],
+   "width": 0.4,
+   "to": "GND_L",
+   "why": "R33's pad 1 goes to GND_L (was +5V_L) through the same stub and via"
+  },
+  {
+   "action": "net changed",
+   "kind": "via",
+   "net": "+5V_L",
+   "pos": [
+    83.3,
+    84.325
+   ],
+   "to": "GND_L",
+   "why": "R33's pad 1 goes to GND_L (was +5V_L) through the same stub and via"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "OPTO_G_A",
+   "layer": "F.Cu",
+   "start": [
+    103.17,
+    42.56
+   ],
+   "end": [
+    103.17,
+    45.235
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    100.63,
+    45.235
+   ],
+   "end": [
+    101.13,
+    43.835
+   ],
+   "width": 0.3,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "GND",
+   "pos": [
+    101.13,
+    43.835
+   ],
+   "why": "old U20 (6N137S): its pads are gone (this via would sit in the new pin 3's pad)"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "F.Cu",
+   "start": [
+    100.13,
+    55.265
+   ],
+   "end": [
+    100.63,
+    54.765
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "F.Cu",
+   "start": [
+    100.13,
+    57.44
+   ],
+   "end": [
+    100.13,
+    55.265
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "F.Cu",
+   "start": [
+    100.13,
+    57.44
+   ],
+   "end": [
+    100.13,
+    56.64
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    100.13,
+    57.44
+   ],
+   "end": [
+    100.13,
+    56.64
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    100.13,
+    57.44
+   ],
+   "end": [
+    100.13,
+    58.7904
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    100.13,
+    58.7904
+   ],
+   "end": [
+    91.6597,
+    67.2607
+   ],
+   "width": 0.2,
+   "why": "old U20 (6N137S): its pads are gone"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "NGATE",
+   "pos": [
+    100.13,
+    56.64
+   ],
+   "why": "old U20 (6N137S): its pads are gone (0.115 mm from the new pin 5's pad)"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    103.17,
+    54.765
+   ],
+   "end": [
+    105.71,
+    54.765
+   ],
+   "width": 0.4,
+   "why": "old U20 (6N137S): its pads are gone: U20 is no longer on +5V_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    101.0192,
+    56.9158
+   ],
+   "end": [
+    103.17,
+    54.765
+   ],
+   "width": 0.4,
+   "why": "old U20 (6N137S): its pads are gone: U20 is no longer on +5V_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    101.0192,
+    58.2008
+   ],
+   "end": [
+    101.0192,
+    56.9158
+   ],
+   "width": 0.4,
+   "why": "old U20 (6N137S): its pads are gone: U20 is no longer on +5V_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    97.945,
+    59.0087
+   ],
+   "end": [
+    100.0487,
+    59.0087
+   ],
+   "width": 0.4,
+   "why": "+5V_L trunk: R31's pad 1 is no longer on +5V_L, so the trunk passes below it"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    100.0487,
+    59.0087
+   ],
+   "end": [
+    100.13,
+    59.09
+   ],
+   "width": 0.4,
+   "why": "+5V_L trunk: R31's pad 1 is no longer on +5V_L, so the trunk passes below it"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    100.13,
+    59.09
+   ],
+   "end": [
+    101.0192,
+    58.2008
+   ],
+   "width": 0.4,
+   "why": "+5V_L trunk: R31's pad 1 is no longer on +5V_L, so the trunk passes below it"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    101.0192,
+    58.2008
+   ],
+   "end": [
+    101.8934,
+    59.075
+   ],
+   "width": 0.4,
+   "why": "+5V_L trunk: R31's pad 1 is no longer on +5V_L, so the trunk passes below it"
+  },
+  {
+   "action": "footprint replaced",
+   "ref": "U20",
+   "from": "SMDIP-8_W9.53mm",
+   "to": "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm",
+   "why": "round 6 (B1): isolated gate driver whose output is low below either lockout",
+   "pads": {
+    "1": [
+     "GATE_IN",
+     103.805,
+     44.675
+    ],
+    "2": [
+     "+3V3",
+     102.535,
+     44.675
+    ],
+    "3": [
+     "+3V3",
+     101.265,
+     44.675
+    ],
+    "4": [
+     "GND",
+     99.995,
+     44.675
+    ],
+    "5": [
+     "GND_L",
+     99.995,
+     55.325
+    ],
+    "6": [
+     "GND_L",
+     101.265,
+     55.325
+    ],
+    "7": [
+     "GATE_ISO_OUT",
+     102.535,
+     55.325
+    ],
+    "8": [
+     "+12V_L",
+     103.805,
+     55.325
+    ]
+   }
+  },
+  {
+   "action": "moved",
+   "ref": "R12",
+   "from": [
+    103.17,
+    41.735,
+    -90.0
+   ],
+   "to": [
+    103.17,
+    41.485,
+    -90.0
+   ],
+   "why": "pad 2 (GATE_IN) 1.065 mm from U20 pin 2 (+3V3) instead of 0.815 mm"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "F.Cu",
+   "start": [
+    88.1375,
+    78.95
+   ],
+   "end": [
+    88.1375,
+    78.25
+   ],
+   "width": 0.2,
+   "why": "U27 pin 4 leaves NGATE (it takes NARM); the old NGATE run now ends at pin 3 as GATE_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "NGATE",
+   "pos": [
+    88.1375,
+    78.25
+   ],
+   "why": "U27 pin 4 leaves NGATE (it takes NARM); the old NGATE run now ends at pin 3 as GATE_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    88.1375,
+    78.95
+   ],
+   "end": [
+    88.1375,
+    78.25
+   ],
+   "width": 0.2,
+   "why": "U27 pin 4 leaves NGATE (it takes NARM); the old NGATE run now ends at pin 3 as GATE_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    89.2818,
+    77.8057
+   ],
+   "end": [
+    88.1375,
+    78.95
+   ],
+   "width": 0.2,
+   "why": "U27 pin 4 leaves NGATE (it takes NARM); the old NGATE run now ends at pin 3 as GATE_L"
+  },
+  {
+   "action": "net changed",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    89.6262,
+    67.2607
+   ],
+   "end": [
+    89.2818,
+    67.6051
+   ],
+   "width": 0.2,
+   "to": "GATE_L",
+   "why": "the old NGATE run on In2 is kept as GATE_L"
+  },
+  {
+   "action": "net changed",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    89.2818,
+    67.6051
+   ],
+   "end": [
+    89.2818,
+    77.8057
+   ],
+   "width": 0.2,
+   "to": "GATE_L",
+   "why": "the old NGATE run on In2 is kept as GATE_L"
+  },
+  {
+   "action": "net changed",
+   "kind": "track",
+   "net": "NGATE",
+   "layer": "In2.Cu",
+   "start": [
+    91.6597,
+    67.2607
+   ],
+   "end": [
+    89.6262,
+    67.2607
+   ],
+   "width": 0.2,
+   "to": "GATE_L",
+   "why": "the old NGATE run on In2 is kept as GATE_L"
+  },
+  {
+   "action": "deleted",
+   "kind": "via",
+   "net": "NARM",
+   "pos": [
+    82.5369,
+    80.3911
+   ],
+   "why": "NARM went to Q2's gate; it now goes to U27's pin 4"
+  },
+  {
+   "action": "deleted",
+   "kind": "track",
+   "net": "NARM",
+   "layer": "In2.Cu",
+   "start": [
+    82.5369,
+    74.7405
+   ],
+   "end": [
+    82.5369,
+    80.3911
+   ],
+   "width": 0.2,
+   "why": "NARM went to Q2's gate; it now goes to U27's pin 4"
+  }
+ ],
+ "routes": [
+  {
+   "net": "+5V_L",
+   "from": "(97.945, 59.009)",
+   "to": "(101.893, 59.075)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 4.7,
+   "vias": 0
+  },
+  {
+   "net": "GATE_IN",
+   "from": "(103.17, 42.31)",
+   "to": "(103.805, 44.675)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 2.63,
+   "vias": 0
+  },
+  {
+   "net": "GATE_IN",
+   "from": "(106.0, 42.625)",
+   "to": "(103.805, 43.835)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 2.7,
+   "vias": 0
+  },
+  {
+   "net": "GND",
+   "from": "(106.0, 40.975)",
+   "to": "(106.2, 40.0)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 1.06,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(96.145, 44.65)",
+   "to": "(102.535, 44.675)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 8.25,
+   "vias": 0
+  },
+  {
+   "net": "+3V3",
+   "from": "(101.265, 43.35)",
+   "to": "(101.265, 44.675)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 1.32,
+   "vias": 0
+  },
+  {
+   "net": "GND",
+   "from": "(97.8, 45.475)",
+   "to": "(100.2, 46.2)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 3.0,
+   "vias": 0
+  },
+  {
+   "net": "GND_L",
+   "from": "(98.09, 54.765)",
+   "to": "(101.265, 54.765)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 3.17,
+   "vias": 0
+  },
+  {
+   "net": "GND_L",
+   "from": "(100.63, 54.765)",
+   "to": "(100.63, 53.55)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 1.22,
+   "vias": 0
+  },
+  {
+   "net": "GATE_ISO_OUT",
+   "from": "(102.535, 55.325)",
+   "to": "(100.13, 57.44)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 3.79,
+   "vias": 0
+  },
+  {
+   "net": "+12V_L",
+   "from": "(110.7, 53.81)",
+   "to": "(103.805, 55.325)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.4,
+   "length_mm": 7.94,
+   "vias": 0
+  },
+  {
+   "net": "GND_L",
+   "from": "(106.0, 55.36)",
+   "to": "(107.0, 55.36)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.3,
+   "length_mm": 1.0,
+   "vias": 0
+  },
+  {
+   "net": "GATE_L",
+   "from": "(100.13, 59.09)",
+   "to": "(98.95, 58.25)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 1.53,
+   "vias": 0
+  },
+  {
+   "net": "GATE_L",
+   "from": "(98.95, 58.25)",
+   "to": "(91.66, 67.261)",
+   "by": "hand",
+   "layers": [
+    "In2.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 12.03,
+   "vias": 0
+  },
+  {
+   "net": "GATE_L",
+   "from": "(89.282, 77.806)",
+   "to": "(88.7, 81.0)",
+   "by": "hand",
+   "layers": [
+    "In2.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 3.44,
+   "vias": 0
+  },
+  {
+   "net": "GATE_L",
+   "from": "(88.7, 81.0)",
+   "to": "(83.3, 81.875)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 5.76,
+   "vias": 0
+  },
+  {
+   "net": "NARM",
+   "from": "(82.537, 74.74)",
+   "to": "(86.8, 80.1)",
+   "by": "hand",
+   "layers": [
+    "In2.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 9.62,
+   "vias": 0
+  },
+  {
+   "net": "NARM",
+   "from": "(86.8, 80.1)",
+   "to": "(88.138, 78.95)",
+   "by": "hand",
+   "layers": [
+    "F.Cu"
+   ],
+   "width": 0.2,
+   "length_mm": 2.14,
+   "vias": 0
+  }
+ ],
+ "failed": [],
+ "new_vias": [
+  {
+   "net": "GND",
+   "pos": [
+    106.2,
+    40.0
+   ],
+   "for": "hand"
+  },
+  {
+   "net": "GND",
+   "pos": [
+    100.2,
+    46.2
+   ],
+   "for": "hand"
+  },
+  {
+   "net": "GND_L",
+   "pos": [
+    100.63,
+    53.55
+   ],
+   "for": "hand"
+  },
+  {
+   "net": "GND_L",
+   "pos": [
+    107.0,
+    55.36
+   ],
+   "for": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "pos": [
+    98.95,
+    58.25
+   ],
+   "for": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "pos": [
+    88.7,
+    81.0
+   ],
+   "for": "hand"
+  },
+  {
+   "net": "NARM",
+   "pos": [
+    86.8,
+    80.1
+   ],
+   "for": "hand"
+  }
+ ],
+ "new_tracks": [
+  {
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    97.945,
+    59.009
+   ],
+   "end": [
+    98.45,
+    59.009
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    98.45,
+    59.009
+   ],
+   "end": [
+    99.391,
+    59.95
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    99.391,
+    59.95
+   ],
+   "end": [
+    101.018,
+    59.95
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+5V_L",
+   "layer": "F.Cu",
+   "start": [
+    101.018,
+    59.95
+   ],
+   "end": [
+    101.893,
+    59.075
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_IN",
+   "layer": "F.Cu",
+   "start": [
+    103.17,
+    42.31
+   ],
+   "end": [
+    103.17,
+    43.2
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_IN",
+   "layer": "F.Cu",
+   "start": [
+    103.17,
+    43.2
+   ],
+   "end": [
+    103.805,
+    43.835
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_IN",
+   "layer": "F.Cu",
+   "start": [
+    103.805,
+    43.835
+   ],
+   "end": [
+    103.805,
+    44.675
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_IN",
+   "layer": "F.Cu",
+   "start": [
+    106.0,
+    42.625
+   ],
+   "end": [
+    104.79,
+    43.835
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_IN",
+   "layer": "F.Cu",
+   "start": [
+    104.79,
+    43.835
+   ],
+   "end": [
+    103.805,
+    43.835
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    106.0,
+    40.975
+   ],
+   "end": [
+    106.0,
+    40.2
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    106.0,
+    40.2
+   ],
+   "end": [
+    106.2,
+    40.0
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    96.145,
+    44.65
+   ],
+   "end": [
+    96.87,
+    43.925
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    96.87,
+    43.925
+   ],
+   "end": [
+    97.8,
+    43.925
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    97.8,
+    43.925
+   ],
+   "end": [
+    98.375,
+    43.35
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    98.375,
+    43.35
+   ],
+   "end": [
+    102.535,
+    43.35
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    102.535,
+    43.35
+   ],
+   "end": [
+    102.535,
+    44.675
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "+3V3",
+   "layer": "F.Cu",
+   "start": [
+    101.265,
+    43.35
+   ],
+   "end": [
+    101.265,
+    44.675
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    97.8,
+    45.475
+   ],
+   "end": [
+    99.995,
+    45.475
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    99.995,
+    45.475
+   ],
+   "end": [
+    99.995,
+    45.995
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND",
+   "layer": "F.Cu",
+   "start": [
+    99.995,
+    45.995
+   ],
+   "end": [
+    100.2,
+    46.2
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND_L",
+   "layer": "F.Cu",
+   "start": [
+    98.09,
+    54.765
+   ],
+   "end": [
+    99.995,
+    54.765
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND_L",
+   "layer": "F.Cu",
+   "start": [
+    99.995,
+    54.765
+   ],
+   "end": [
+    101.265,
+    54.765
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GND_L",
+   "layer": "F.Cu",
+   "start": [
+    100.63,
+    54.765
+   ],
+   "end": [
+    100.63,
+    53.55
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_ISO_OUT",
+   "layer": "F.Cu",
+   "start": [
+    102.535,
+    55.325
+   ],
+   "end": [
+    102.535,
+    56.2
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_ISO_OUT",
+   "layer": "F.Cu",
+   "start": [
+    102.535,
+    56.2
+   ],
+   "end": [
+    102.15,
+    56.585
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_ISO_OUT",
+   "layer": "F.Cu",
+   "start": [
+    102.15,
+    56.585
+   ],
+   "end": [
+    100.985,
+    56.585
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_ISO_OUT",
+   "layer": "F.Cu",
+   "start": [
+    100.985,
+    56.585
+   ],
+   "end": [
+    100.13,
+    57.44
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "+12V_L",
+   "layer": "F.Cu",
+   "start": [
+    110.7,
+    53.81
+   ],
+   "end": [
+    106.0,
+    53.81
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+12V_L",
+   "layer": "F.Cu",
+   "start": [
+    106.0,
+    53.81
+   ],
+   "end": [
+    104.6,
+    53.81
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+12V_L",
+   "layer": "F.Cu",
+   "start": [
+    104.6,
+    53.81
+   ],
+   "end": [
+    103.805,
+    54.605
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "+12V_L",
+   "layer": "F.Cu",
+   "start": [
+    103.805,
+    54.605
+   ],
+   "end": [
+    103.805,
+    55.325
+   ],
+   "width": 0.4,
+   "by": "hand"
+  },
+  {
+   "net": "GND_L",
+   "layer": "F.Cu",
+   "start": [
+    106.0,
+    55.36
+   ],
+   "end": [
+    107.0,
+    55.36
+   ],
+   "width": 0.3,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "F.Cu",
+   "start": [
+    100.13,
+    59.09
+   ],
+   "end": [
+    99.79,
+    59.09
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "F.Cu",
+   "start": [
+    99.79,
+    59.09
+   ],
+   "end": [
+    98.95,
+    58.25
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "In2.Cu",
+   "start": [
+    98.95,
+    58.25
+   ],
+   "end": [
+    98.95,
+    59.971
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "In2.Cu",
+   "start": [
+    98.95,
+    59.971
+   ],
+   "end": [
+    91.66,
+    67.261
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "In2.Cu",
+   "start": [
+    89.282,
+    77.806
+   ],
+   "end": [
+    88.7,
+    78.388
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "In2.Cu",
+   "start": [
+    88.7,
+    78.388
+   ],
+   "end": [
+    88.7,
+    81.0
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "F.Cu",
+   "start": [
+    88.7,
+    81.0
+   ],
+   "end": [
+    84.175,
+    81.0
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "GATE_L",
+   "layer": "F.Cu",
+   "start": [
+    84.175,
+    81.0
+   ],
+   "end": [
+    83.3,
+    81.875
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "In2.Cu",
+   "start": [
+    82.537,
+    74.74
+   ],
+   "end": [
+    82.537,
+    80.1
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "In2.Cu",
+   "start": [
+    82.537,
+    80.1
+   ],
+   "end": [
+    86.8,
+    80.1
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    86.8,
+    80.1
+   ],
+   "end": [
+    87.55,
+    80.1
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    87.55,
+    80.1
+   ],
+   "end": [
+    88.138,
+    79.512
+   ],
+   "width": 0.2,
+   "by": "hand"
+  },
+  {
+   "net": "NARM",
+   "layer": "F.Cu",
+   "start": [
+    88.138,
+    79.512
+   ],
+   "end": [
+    88.138,
+    78.95
+   ],
+   "width": 0.2,
+   "by": "hand"
+  }
+ ],
+ "silkscreen": {
+  "kept_from_round_4": true,
+  "texts_placed": [
+   {
+    "text": "U20",
+    "for": "U20",
+    "kind": "reference",
+    "x": 106.594,
+    "y": 48.148,
+    "angle": 0,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "D5",
+    "for": "D5",
+    "kind": "reference",
+    "x": 99.152,
+    "y": 40.061,
+    "angle": 90,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "C81",
+    "for": "C81",
+    "kind": "reference",
+    "x": 97.838,
+    "y": 47.315,
+    "angle": 90,
+    "height": 0.8,
+    "line": 0.15
+   },
+   {
+    "text": "C82",
+    "for": "C82",
+    "kind": "reference",
+    "x": 107.401,
+    "y": 53.679,
+    "angle": 90,
+    "height": 1.0,
+    "line": 0.15
+   },
+   {
+    "text": "R39",
+    "for": "R39",
+    "kind": "reference",
+    "x": 107.401,
+    "y": 42.466,
+    "angle": 90,
+    "height": 1.0,
+    "line": 0.15
+   }
+  ],
+  "texts_removed": [],
+  "references_not_printed": [],
+  "notes": [
+   "D5: its reference is within 0.25 mm of as near to a neighbor as to its own part"
+  ]
+ },
+ "pours_refilled": true,
+ "nets_removed": [
+  "NGATE",
+  "OPTO_G_A",
+  "ARM_L"
+ ],
+ "board_sha256": "462ec1710ce0d94e70b3869af835f2c6339ded7f620085fe596541dfd4fe7749",
+ "same_bytes_as_round_4s_board": false
+}

@@ -1,0 +1,784 @@
+{
+ "name": "round6",
+ "design": "study-rev-a1/round6/design.py",
+ "board": "study-rev-a1/round6/scan-controller.kicad_pcb",
+ "parts": 229,
+ "differs_from_rev_a": [
+  {
+   "ref": "C79",
+   "change": "new part",
+   "value": "10nF 50V",
+   "pins": {
+    "1": "GATE_OUT",
+    "2": "GND_L"
+   },
+   "dnp": true,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  {
+   "ref": "C81",
+   "change": "new part",
+   "value": "100nF",
+   "pins": {
+    "1": "+3V3",
+    "2": "GND"
+   },
+   "dnp": false,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  {
+   "ref": "C82",
+   "change": "new part",
+   "value": "100nF",
+   "pins": {
+    "1": "+12V_L",
+    "2": "GND_L"
+   },
+   "dnp": false,
+   "footprint": "Capacitor_SMD:C_0603_1608Metric"
+  },
+  {
+   "ref": "Q2",
+   "change": "removed",
+   "value": "2N7002"
+  },
+  {
+   "ref": "R12",
+   "change": "changed",
+   "value": [
+    "150R",
+    "2.2k"
+   ],
+   "pins": [
+    {
+     "1": "GATE_FINAL",
+     "2": "OPTO_G_A"
+    },
+    {
+     "1": "GATE_FINAL",
+     "2": "GATE_IN"
+    }
+   ],
+   "lcsc": [
+    "",
+    "C4190"
+   ]
+  },
+  {
+   "ref": "R31",
+   "change": "changed",
+   "value": [
+    "1k",
+    "10k"
+   ],
+   "pins": [
+    {
+     "1": "+5V_L",
+     "2": "NGATE"
+    },
+    {
+     "1": "GATE_L",
+     "2": "GATE_ISO_OUT"
+    }
+   ],
+   "lcsc": [
+    "",
+    "C25804"
+   ]
+  },
+  {
+   "ref": "R33",
+   "change": "changed",
+   "value": [
+    "10k",
+    "4.7k"
+   ],
+   "pins": [
+    {
+     "1": "+5V_L",
+     "2": "ARM_L"
+    },
+    {
+     "1": "GND_L",
+     "2": "GATE_L"
+    }
+   ],
+   "lcsc": [
+    "",
+    "C23162"
+   ]
+  },
+  {
+   "ref": "R39",
+   "change": "new part",
+   "value": "10k",
+   "pins": {
+    "1": "GATE_IN",
+    "2": "GND"
+   },
+   "dnp": false,
+   "footprint": "Resistor_SMD:R_0603_1608Metric"
+  },
+  {
+   "ref": "R8",
+   "change": "changed",
+   "value": [
+    "100k",
+    "4.7k"
+   ],
+   "lcsc": [
+    "",
+    "C23162"
+   ]
+  },
+  {
+   "ref": "R9",
+   "change": "changed",
+   "value": [
+    "100k",
+    "4.7k"
+   ],
+   "lcsc": [
+    "",
+    "C23162"
+   ]
+  },
+  {
+   "ref": "U20",
+   "change": "changed",
+   "value": [
+    "6N137S",
+    "UCC5304DWVR"
+   ],
+   "pins": [
+    {
+     "1": "",
+     "2": "OPTO_G_A",
+     "3": "GND",
+     "4": "",
+     "5": "GND_L",
+     "6": "NGATE",
+     "7": "+5V_L",
+     "8": "+5V_L"
+    },
+    {
+     "1": "GATE_IN",
+     "2": "+3V3",
+     "3": "+3V3",
+     "4": "GND",
+     "5": "GND_L",
+     "6": "GND_L",
+     "7": "GATE_ISO_OUT",
+     "8": "+12V_L"
+    }
+   ],
+   "footprint": [
+    "Package_DIP:SMDIP-8_W9.53mm",
+    "Package_SO:SOIC-8_7.5x5.85mm_P1.27mm"
+   ],
+   "lcsc": [
+    "C16496",
+    "C2878299"
+   ],
+   "mpn": [
+    "6N137S(TA)",
+    "UCC5304DWVR"
+   ]
+  },
+  {
+   "ref": "U21",
+   "change": "changed",
+   "value": [
+    "6N137S",
+    "6N137S-TA1-L"
+   ],
+   "lcsc": [
+    "C16496",
+    "C92651"
+   ],
+   "mpn": [
+    "6N137S(TA)",
+    "6N137S-TA1-L"
+   ]
+  },
+  {
+   "ref": "U27",
+   "change": "changed",
+   "pins": [
+    {
+     "1": "+12V_L",
+     "2": "GND_L",
+     "3": "ARM_L",
+     "4": "NGATE",
+     "5": "GATE_DRV_L"
+    },
+    {
+     "1": "+12V_L",
+     "2": "GND_L",
+     "3": "GATE_L",
+     "4": "NARM",
+     "5": "GATE_DRV_L"
+    }
+   ]
+  }
+ ],
+ "handled": {
+  "U21": "6N137S-TA1-L",
+  "U20": "UCC5304DWVR: U5304_SUB in gate.py, permit.py and the fault deck; cc_supply.py and cc_supply6.py hold it too",
+  "R12": "2.2k from GATE_FINAL to GATE_IN in gate.py, permit.py and the fault deck (the fault deck reads values and nets from design.py)",
+  "R39": "10k from GATE_IN to GND in gate.py, permit.py and the fault deck",
+  "R31": "10k from U20's output to GATE_L in gate.py, permit.py and the fault deck",
+  "R33": "4.7k from GATE_L to GND_L in gate.py, permit.py and the fault deck",
+  "U27": "IN+ on GATE_L and IN- on NARM in gate.py, permit.py and the fault deck",
+  "Q2": "removed, and taken out of gate.py, permit.py and the fault deck; analog.py loses its gate capacitance on NARM",
+  "R8": "4.7k",
+  "R9": "4.7k",
+  "C10": "no circuit change (lcsc)",
+  "C14": "no circuit change (lcsc)",
+  "C15": "no circuit change (lcsc)",
+  "C16": "no circuit change (lcsc)",
+  "C17": "no circuit change (lcsc)",
+  "C18": "no circuit change (lcsc)",
+  "C19": "no circuit change (lcsc)",
+  "C20": "no circuit change (lcsc)",
+  "C22": "no circuit change (lcsc)",
+  "C23": "no circuit change (lcsc)",
+  "C24": "no circuit change (lcsc)",
+  "C25": "no circuit change (lcsc)",
+  "C26": "no circuit change (lcsc)",
+  "C27": "no circuit change (lcsc)",
+  "C28": "no circuit change (lcsc)",
+  "C29": "no circuit change (lcsc)",
+  "C30": "no circuit change (lcsc)",
+  "C31": "no circuit change (lcsc)",
+  "C33": "no circuit change (lcsc)",
+  "C34": "no circuit change (lcsc)",
+  "C35": "no circuit change (lcsc)",
+  "C36": "no circuit change (lcsc)",
+  "C37": "no circuit change (lcsc)",
+  "C38": "no circuit change (lcsc)",
+  "C39": "no circuit change (lcsc)",
+  "C4": "no circuit change (lcsc)",
+  "C40": "no circuit change (lcsc)",
+  "C41": "no circuit change (lcsc)",
+  "C42": "no circuit change (lcsc)",
+  "C43": "no circuit change (lcsc)",
+  "C44": "no circuit change (lcsc)",
+  "C45": "no circuit change (lcsc)",
+  "C46": "no circuit change (lcsc)",
+  "C47": "no circuit change (lcsc)",
+  "C48": "no circuit change (lcsc)",
+  "C49": "no circuit change (lcsc)",
+  "C5": "no circuit change (lcsc)",
+  "C50": "no circuit change (lcsc)",
+  "C52": "no circuit change (lcsc)",
+  "C53": "no circuit change (lcsc)",
+  "C54": "no circuit change (lcsc)",
+  "C6": "no circuit change (lcsc)",
+  "C60": "no circuit change (lcsc)",
+  "C61": "no circuit change (lcsc)",
+  "C62": "no circuit change (lcsc)",
+  "C63": "no circuit change (lcsc)",
+  "C64": "no circuit change (lcsc)",
+  "C65": "no circuit change (lcsc)",
+  "C66": "no circuit change (lcsc)",
+  "C67": "no circuit change (lcsc)",
+  "C68": "no circuit change (lcsc)",
+  "C69": "no circuit change (lcsc)",
+  "C7": "no circuit change (lcsc)",
+  "C70": "no circuit change (lcsc)",
+  "C71": "no circuit change (lcsc)",
+  "C72": "no circuit change (lcsc)",
+  "C79": "not fitted: its pads are bridge candidates, no part in any deck",
+  "C8": "no circuit change (lcsc)",
+  "C81": "in the fault deck (written from design.py); in no other deck",
+  "C82": "in the fault deck (written from design.py); in no other deck",
+  "J9": "no circuit change (lcsc)",
+  "JP1": "no circuit change (lcsc)",
+  "JP2": "no circuit change (lcsc)",
+  "R1": "no circuit change (lcsc)",
+  "R10": "no circuit change (lcsc)",
+  "R11": "no circuit change (lcsc)",
+  "R13": "no circuit change (lcsc)",
+  "R14": "no circuit change (lcsc)",
+  "R15": "no circuit change (lcsc)",
+  "R16": "no circuit change (lcsc)",
+  "R17": "no circuit change (lcsc)",
+  "R18": "no circuit change (lcsc)",
+  "R19": "no circuit change (lcsc)",
+  "R2": "no circuit change (lcsc)",
+  "R20": "no circuit change (lcsc)",
+  "R21": "no circuit change (lcsc)",
+  "R22": "no circuit change (lcsc)",
+  "R23": "no circuit change (lcsc)",
+  "R24": "no circuit change (lcsc)",
+  "R26": "no circuit change (lcsc)",
+  "R27": "no circuit change (lcsc)",
+  "R28": "no circuit change (lcsc)",
+  "R29": "no circuit change (lcsc)",
+  "R3": "no circuit change (lcsc)",
+  "R30": "no circuit change (lcsc)",
+  "R32": "no circuit change (lcsc)",
+  "R34": "no circuit change (lcsc)",
+  "R35": "no circuit change (lcsc)",
+  "R36": "no circuit change (lcsc)",
+  "R37": "no circuit change (lcsc)",
+  "R38": "no circuit change (lcsc)",
+  "R4": "no circuit change (lcsc)",
+  "R41": "no circuit change (lcsc)",
+  "R42": "no circuit change (lcsc)",
+  "R43": "no circuit change (lcsc)",
+  "R44": "no circuit change (lcsc)",
+  "R5": "no circuit change (lcsc)",
+  "R51": "no circuit change (lcsc)",
+  "R52": "no circuit change (lcsc)",
+  "R53": "no circuit change (lcsc)",
+  "R54": "no circuit change (lcsc)",
+  "R6": "no circuit change (lcsc)",
+  "R60": "no circuit change (lcsc)",
+  "R61": "no circuit change (lcsc)",
+  "R62": "no circuit change (lcsc)",
+  "R63": "no circuit change (lcsc)",
+  "R64": "no circuit change (lcsc)",
+  "R65": "no circuit change (lcsc)",
+  "R66": "no circuit change (lcsc)",
+  "R67": "no circuit change (lcsc)",
+  "R68": "no circuit change (lcsc)",
+  "R69": "no circuit change (lcsc)",
+  "R7": "no circuit change (lcsc)",
+  "U50": "no circuit change (lcsc, mpn)",
+  "U53": "no circuit change (lcsc)",
+  "U55": "no circuit change (lcsc)",
+  "U56": "no circuit change (lcsc)",
+  "U57": "no circuit change (lcsc)"
+ },
+ "changes_not_modeled": [],
+ "substitutions": [
+  {
+   "file": "sim/spice/models.py",
+   "old": ".model dled d is=1e-20 n=1.7 rs=4\n",
+   "new": ".model dled d is=4.02e-19 n=1.7 rs=4\n",
+   "why": "U21 = 6N137S-TA1-L in gate.py and permit.py: LED at the maximum V_F, 1.7 V at 10 mA (was 1.86 V at 10 mA in the model, for Everlight's 1.8 V maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": "Bon on 0 V = I(Vs) > 3.75m ? 1 : 0\n",
+   "new": "Bon on 0 V = I(Vs) > 1.35m ? 1 : 0\n",
+   "why": "U21 = 6N137S-TA1-L in gate.py and permit.py: output switches at the typical threshold current, 1.35 mA (was 3.75 mA; Everlight 2.5 typ, both 5 mA maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults_models.py",
+   "old": ".model dled6 d is=1e-20 n=1.7 rs=4\n",
+   "new": ".model dled6 d is=4.02e-19 n=1.7 rs=4\n",
+   "why": "U21 = 6N137S-TA1-L in the fault deck: LED at the maximum V_F, 1.7 V at 10 mA. data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "def build(fault=None, pull=None, vth=1.5, ift=3.75e-3, uvh=2.2, uvl=1.2):",
+   "new": "def build(fault=None, pull=None, vth=1.5, ift=0.00135, uvh=2.2, uvl=1.2):",
+   "why": "fault deck, nominal run: U21 switch at 1.35 mA of LED current, the typical threshold (was 3.75 mA). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "kw = dict(vth=0.81, ift=1e-3, uvh=1.3, uvl=1.0)",
+   "new": "kw = dict(vth=0.81, ift=0.00025, uvh=1.3, uvl=1.0)",
+   "why": "fault deck, low-threshold rerun: U21 switch at 250 uA, the highest LED current the data sheet still calls off (was 1 mA, an estimate for the Everlight part; the typical part now switches at 1.35 mA, so 1 mA is no longer a lower bound). The high-threshold rerun keeps 5 mA, the maximum of both parts. data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "tt = sustained(m0 & (y > 1e-3) & (y < 5e-3))",
+   "new": "tt = sustained(m0 & (y > 0.00025) & (y < 5e-3))",
+   "why": "fault deck, 'indeterminate' test: an LED current between 250 uA and 5 mA for 1 us or more (was 1 to 5 mA), for the same reason",
+   "kind": "scoring"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": "(added at the end of the file)",
+   "new": "# UCC5304DWVR (circuit-checks/cc_scratch.py, U5304_SUB): a threshold model from its data sheet numbers\nU5304 = \"\"\".subckt u5304 inp vcci1 vcci2 gndi vss1 vss2 out vdd params: voni=2.7 voffi=2.5 vono=5.5 voffo=5.2 vih=1.8 vil=1.0 vihu=1.8 vilu=1.0 tholdi=40u tholdo=22u tfall=1u td=28n roh=5 rol=0.55 vcl=1.5 vun=0\nRvc vcci1 vcci2 1m\nRvs vss1 vss2 1m\nRpd inp gndi 200k\nBhi hi 0 V = V(inp,gndi) > (V(uim) > 0.5 ? {vih} : {vihu}) ? 1 : (V(inp,gndi) < (V(uim) > 0.5 ? {vil} : {vilu}) ? 0 : (V(him) > 0.5 ? 1 : 0))\nRhi hi him 1k\nChi him 0 1p\nBui ui 0 V = V(vcci1,gndi) > {voni} ? 1 : (V(vcci1,gndi) < {voffi} ? 0 : (V(uim) > 0.5 ? 1 : 0))\nRui ui uim 1k\nCui uim 0 1p\nBuo uo 0 V = V(vdd,vss1) > {vono} ? 1 : (V(vdd,vss1) < {voffo} ? 0 : (V(uom) > 0.5 ? 1 : 0))\nRuo uo uom 1k\nCuo uom 0 1p\nBei 0 ei I = V(uim) > 0.5 ? (1 - V(ei)) * 0.6931e-9 / max({tholdi}, 1e-9) : -V(ei) * 0.6931e-9 / max({tfall}, 1e-9)\nCei ei 0 1n\nBeo 0 eo I = V(uom) > 0.5 ? (1 - V(eo)) * 0.6931e-9 / max({tholdo}, 1e-9) : -V(eo) * 0.6931e-9 / max({tfall}, 1e-9)\nCeo eo 0 1n\nBlg lg 0 V = (V(ei) > 0.5 && V(eo) > 0.5 && V(him) > 0.5) ? 1 : 0\nRlg lg lgd 1k\nClg lgd 0 {max(td, 1e-9) / 693.1}\nBh vdd out I = V(lgd) > 0.5 ? V(vdd,out) / {roh} : 0\nBl out vss1 I = V(eo) > 0.5 ? (V(lgd) > 0.5 ? 0 : V(out,vss1) / {rol}) : ({vun} > 0 ? V(out,vss1) - {vun} : max(0, V(out,vss1) - ({vcl} - 0.3)) / 1.5)\n.ends\n\"\"\"\n",
+   "why": "U20 = UCC5304DWVR: one subcircuit for every deck. Both lockouts with hysteresis (VCCI 2.7 / 2.5 V, VDD 5.5 / 5.2 V typical), enabled 40 us (VCCI) and 22 us (VDD) after a lockout releases and for 1 us after it trips, IN thresholds 1.8 / 1.0 V with a 200 kohm pull-down, 28 ns delay, 5 ohm high and 0.55 ohm low, and only a clamp above 1.2 V while not enabled. data sheet: TI UCC5304 SLUSDV5B (April 2020), numbers as read for round 6 (issue 551)",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults_models.py",
+   "old": "(added at the end of the file)",
+   "new": "# UCC5304DWVR (circuit-checks/cc_scratch.py, U5304_SUB): a threshold model from its data sheet numbers\nU5304 = \"\"\".subckt u5304 inp vcci1 vcci2 gndi vss1 vss2 out vdd params: voni=2.7 voffi=2.5 vono=5.5 voffo=5.2 vih=1.8 vil=1.0 vihu=1.8 vilu=1.0 tholdi=40u tholdo=22u tfall=1u td=28n roh=5 rol=0.55 vcl=1.5 vun=0\nRvc vcci1 vcci2 1m\nRvs vss1 vss2 1m\nRpd inp gndi 200k\nBhi hi 0 V = V(inp,gndi) > (V(uim) > 0.5 ? {vih} : {vihu}) ? 1 : (V(inp,gndi) < (V(uim) > 0.5 ? {vil} : {vilu}) ? 0 : (V(him) > 0.5 ? 1 : 0))\nRhi hi him 1k\nChi him 0 1p\nBui ui 0 V = V(vcci1,gndi) > {voni} ? 1 : (V(vcci1,gndi) < {voffi} ? 0 : (V(uim) > 0.5 ? 1 : 0))\nRui ui uim 1k\nCui uim 0 1p\nBuo uo 0 V = V(vdd,vss1) > {vono} ? 1 : (V(vdd,vss1) < {voffo} ? 0 : (V(uom) > 0.5 ? 1 : 0))\nRuo uo uom 1k\nCuo uom 0 1p\nBei 0 ei I = V(uim) > 0.5 ? (1 - V(ei)) * 0.6931e-9 / max({tholdi}, 1e-9) : -V(ei) * 0.6931e-9 / max({tfall}, 1e-9)\nCei ei 0 1n\nBeo 0 eo I = V(uom) > 0.5 ? (1 - V(eo)) * 0.6931e-9 / max({tholdo}, 1e-9) : -V(eo) * 0.6931e-9 / max({tfall}, 1e-9)\nCeo eo 0 1n\nBlg lg 0 V = (V(ei) > 0.5 && V(eo) > 0.5 && V(him) > 0.5) ? 1 : 0\nRlg lg lgd 1k\nClg lgd 0 {max(td, 1e-9) / 693.1}\nBh vdd out I = V(lgd) > 0.5 ? V(vdd,out) / {roh} : 0\nBl out vss1 I = V(eo) > 0.5 ? (V(lgd) > 0.5 ? 0 : V(out,vss1) / {rol}) : ({vun} > 0 ? V(out,vss1) - {vun} : max(0, V(out,vss1) - ({vcl} - 0.3)) / 1.5)\n.ends\n\"\"\"\n",
+   "why": "U20 = UCC5304DWVR: one subcircuit for every deck. Both lockouts with hysteresis (VCCI 2.7 / 2.5 V, VDD 5.5 / 5.2 V typical), enabled 40 us (VCCI) and 22 us (VDD) after a lockout releases and for 1 us after it trips, IN thresholds 1.8 / 1.0 V with a 200 kohm pull-down, 28 ns delay, 5 ohm high and 0.55 ohm low, and only a clamp above 1.2 V while not enabled. data sheet: TI UCC5304 SLUSDV5B (April 2020), numbers as read for round 6 (issue 551)",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults_models.py",
+   "old": "(added at the end of the file)",
+   "new": "ALL = ALL + U5304\n",
+   "why": "fault deck: U20's model is part of every deck",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/gate.py",
+   "old": "             M.MONO, M.AND2, M.AND3, M.OPTO, M.UCC,\n",
+   "new": "             M.MONO, M.AND2, M.AND3, M.OPTO, M.UCC, M.U5304,\n",
+   "why": "gate.py: U20's model in the deck",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/gate.py",
+   "old": "U57_TD = {1e-9: 1.2e-9, 3e-9: 2.5e-9, 4e-9: 4.1e-9}\n",
+   "new": "U57_TD = {1e-9: 1.2e-9, 3e-9: 2.5e-9, 4e-9: 4.1e-9}\n# round 6 (circuit-checks/cc_scratch.py): U20's delay at each optocoupler corner, and GATE_L's capacitance\nISO_TD = {20e-9: 0.0, 40e-9: 2.8e-08, 75e-9: 4e-08}\nCGATEL = \"10p\"\nCGIN = \"5p\"\n",
+   "why": "gate.py: U20's propagation delay by corner: short 0 (no minimum in the data sheet; 1 ns in the model), typical 28 ns, long 40 ns (and that maximum with the optocoupler's limit over temperature). U21 keeps the optocoupler's 20 / 40 / 75 ns. GATE_L carries 10 pF (estimate: 35 mm of 0.2 mm track over a pour, two vias and U27's pin) and GATE_IN 5 pF (estimate: U20's pin and a short track; its input capacitance is not among the data sheet numbers in hand); cc_gate.py varies both. data sheet: TI UCC5304 SLUSDV5B (April 2020), numbers as read for round 6 (issue 551)",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/gate.py",
+   "old": "             \"R12 gfin a20 150\", f\"XU20 a20 0 ngate gl opto td={otd:.3g}\",\n             \"R21 arm a21 150\", f\"XU21 a21 0 narm gl opto td={otd:.3g}\",\n             \"R20p v5l ngate 1k\", \"R21p v5l narm 1k\",\n             \"R2p v5l arml 10k\", M.nmos_inst(\"Q2\", \"arml\", \"narm\", \"gl\", qc),\n             f\"XU27 v12l gl arml ngate gout ucc td={utd:.3g}\",\n",
+   "new": "             \"R12 gfin gin 2.2k\", \"R39 gin 0 10k\", f\"Cgin gin 0 {CGIN}\",\n             f\"XU20 gin vcc vcc 0 gl gl giso v12l u5304 td={ISO_TD.get(otd, ISO_TD[75e-9]):.3g}\",\n             \"R31 giso gatel 10k\", \"R33 gatel gl 4.7k\", f\"Cgatel gatel gl {CGATEL}\",\n             \"R21 arm a21 150\", f\"XU21 a21 0 narm gl opto td={otd:.3g}\",\n             \"R21p v5l narm 1k\", \"CQ1g narm gl 35p\",\n             f\"XU27 v12l gl gatel narm gout ucc td={utd:.3g}\",\n",
+   "why": "gate.py, round 6's gate channel: R12 (2.2k) from GATE_FINAL to GATE_IN and R39 (10k) from GATE_IN to GND (with U20's 200 kohm, IN gets 0.81 of GATE_FINAL); U20 on +3V3 and +12V_L; R31 (10k) from its output to GATE_L and R33 (4.7k) from GATE_L to GND_L (with U27's 230 kohm, IN+ gets 0.32 of U20's output); no Q2; U27's IN+ on GATE_L and IN- on NARM (U21's output with R32). NARM carries Q1's gate, 35 pF (30 + 5 pF, models.py's 2N7002): Q2's gate, which the deck held there, is gone. Values from design.py",
+   "kind": "circuit"
+  },
+  {
+   "file": "sim/spice/gate.py",
+   "old": "f\"v(ngate,gl) v(narm,gl) v(arml,gl) v(gpin,gl) v(vcc) v(v12l,gl)\"))",
+   "new": "f\"v(giso,gl) v(narm,gl) v(gatel,gl) v(gpin,gl) v(vcc) v(v12l,gl)\"))",
+   "why": "gate.py's saved vectors: GATE_ISO_OUT and GATE_L in place of NGATE and ARM_L (those nets are gone)",
+   "kind": "circuit"
+  },
+  {
+   "file": "sim/spice/permit.py",
+   "old": "         M.MONOD, M.SINV, M.DFF, M.NOR2, M.AND2, M.AND3, M.EL357, M.OPTO, M.UCC,\n",
+   "new": "         M.MONOD, M.SINV, M.DFF, M.NOR2, M.AND2, M.AND3, M.EL357, M.OPTO, M.UCC, M.U5304,\n",
+   "why": "permit.py: U20's model in the deck",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/permit.py",
+   "old": "opto=20e-9, ucc=4e-9,",
+   "new": "opto=20e-9, iso=0.0, ucc=4e-9,",
+   "why": "permit.py, fast corner: U20's delay 0 (no minimum in the data sheet; 1 ns in the model)",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/permit.py",
+   "old": "opto=75e-9, ucc=23e-9,",
+   "new": "opto=75e-9, iso=4e-08, ucc=23e-9,",
+   "why": "permit.py, slow corner: U20's delay 40 ns, its maximum. data sheet: TI UCC5304 SLUSDV5B (April 2020), numbers as read for round 6 (issue 551)",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/permit.py",
+   "old": "         \"R12 gfin a20 150\", f\"XU20 a20 0 ngate gl opto td={d['opto']:.3g}\", \"R31 v5l ngate 1k\",\n         \"R13 arm a21 150\", f\"XU21 a21 0 narm gl opto td={d['opto']:.3g}\", \"R32 v5l narm 1k\",\n         \"R33 v5l arml 10k\", M.nmos_inst(\"Q2\", \"arml\", \"narm\", \"gl\", d[\"fet\"]),\n         f\"XU27 v12l gl arml ngate gout ucc td={d['ucc']:.3g}\",\n",
+   "new": "         \"R12 gfin gin 2.2k\", \"R39 gin 0 10k\", \"Cgin gin 0 5p\",\n         f\"XU20 gin vcc vcc 0 gl gl giso v12l u5304 td={d['iso']:.3g}\",\n         \"R31 giso gatel 10k\", \"R33 gatel gl 4.7k\", \"Cgatel gatel gl 10p\",\n         \"R13 arm a21 150\", f\"XU21 a21 0 narm gl opto td={d['opto']:.3g}\", \"R32 v5l narm 1k\", \"CQ1g narm gl 35p\",\n         f\"XU27 v12l gl gatel narm gout ucc td={d['ucc']:.3g}\",\n",
+   "why": "permit.py, round 6's gate channel (as gate.py's: both dividers from design.py, 5 pF on GATE_IN and 10 pF on GATE_L as estimates)",
+   "kind": "circuit"
+  },
+  {
+   "file": "sim/spice/analog.py",
+   "old": "        \"CQ2gs narm 0 30p\",\n",
+   "new": "        \"RU27inm v12l narm 200k\",\n",
+   "why": "analog.py: Q2's gate (30 pF) is gone from NARM; U27's IN- is there now, with its 200 kohm pull-up to +12V_L (data sheet). Its input capacitance is not among the data sheet numbers in hand and is left out",
+   "kind": "circuit"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "\"U57\", \"U20\", \"U21\", \"Q2\",\n",
+   "new": "\"U57\", \"U20\", \"U21\",\n",
+   "why": "fault deck: no Q2 in round 6",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    **{(u, p): None for u in (\"U20\", \"U21\") for p in (\"5\", \"8\")},\n",
+   "new": "    **{(\"U21\", p): None for p in (\"5\", \"8\")}, **{(\"U20\", p): None for p in (\"2\", \"3\", \"4\", \"5\", \"6\", \"8\")},\n",
+   "why": "fault list: U20's supply pins are 2 and 3 (VCCI), 4 (GND), 5 and 6 (VSS) and 8 (VDD); their open joints are reasoned from the data sheet like the other parts' supply pins",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    if ref in (\"U20\", \"U21\"):\n        return [f\"X{ref} \" + \" \".join(nd(str(i)) for i in range(1, 9)) + \" o6n137\"]\n",
+   "new": "    if ref == \"U20\":       # round 6: UCC5304 (pins 1 IN, 2-3 VCCI, 4 GND, 5-6 VSS, 7 OUT, 8 VDD)\n        return [f\"X{ref} \" + \" \".join(nd(str(i)) for i in range(1, 9)) + \" u5304 vih={g20h} vil={g20l} vihu={g20h} vilu={g20l}\"]\n    if ref == \"U21\":\n        return [f\"X{ref} \" + \" \".join(nd(str(i)) for i in range(1, 9)) + \" o6n137\"]\n",
+   "why": "fault deck: U20 is the UCC5304 subcircuit, every pin a port, so a bridge or an open lands on the real pin",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    L = [f\"* gate-chain single-fault deck: {fault_id(fault, pull)} (issue 551; generated by faults.py)\",\n         f\".param vth={vth} ift={ift} uvh={uvh} uvl={uvl} rhi=37.5 rlo=23\", FM.ALL]\n",
+   "new": "    g20 = (1.6, 0.8) if vth < 1.2 else ((2.0, 1.25) if vth > 1.8 else (1.8, 1.0))\n    L = [f\"* gate-chain single-fault deck: {fault_id(fault, pull)} (issue 551; generated by faults.py)\",\n         f\".param vth={vth} ift={ift} uvh={uvh} uvl={uvl} rhi=37.5 rlo=23 g20h={g20[0]} g20l={g20[1]}\", FM.ALL]\n",
+   "why": "fault deck: U20's IN thresholds follow the run: typical (1.8 / 1.0 V) in the nominal run, their minimums (1.6 / 0.8 V) in the rerun where every input reads high early, their maximums (2.0 / 1.25 V) in the other. data sheet: TI UCC5304 SLUSDV5B (April 2020), numbers as read for round 6 (issue 551)",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    \"ngate\": \"v(n_NGATE)\", \"narm\": \"v(n_NARM)\", \"arml\": \"v(n_ARM_L)\", \"gdrvl\": \"v(n_GATE_DRV_L)\",\n",
+   "new": "    \"gatel\": \"v(n_GATE_L)\", \"narm\": \"v(n_NARM)\", \"giso\": \"v(n_GATE_ISO_OUT)\", \"gin\": \"v(n_GATE_IN)\", \"gdrvl\": \"v(n_GATE_DRV_L)\",\n",
+   "why": "fault deck's saved vectors: GATE_L, GATE_ISO_OUT and GATE_IN; NGATE and ARM_L are gone",
+   "kind": "circuit"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "\"led_d62\": \"i(VD62)\", \"iu20\": \"i(v.xu20.vs)\", \"iu21\": \"i(v.xu21.vs)\",",
+   "new": "\"led_d62\": \"i(VD62)\", \"iu21\": \"i(v.xu21.vs)\",",
+   "why": "fault deck: U20 has no LED current any more",
+   "kind": "circuit"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "               \"pok\", \"permit\", \"btn\", \"in1\", \"in2\", \"in4\"]\nLASER_NODES = [\"ngate\", \"arml\"]\n",
+   "new": "               \"pok\", \"permit\", \"btn\", \"in1\", \"in2\", \"in4\", \"gin\"]\nLASER_NODES = [\"gatel\", \"narm\"]\n",
+   "why": "fault deck, 'indeterminate' test: GATE_IN (U20's input: 0.8 V is its lowest low threshold and 2.0 V its highest high threshold, the same band as the LVC inputs) joins the logic nets; U27's inputs are now GATE_L and NARM (1.2 to 2.2 V), where they were NGATE and ARM_L. NARM was Q2's gate before and was not in the test",
+   "kind": "scoring"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    for k in (\"iu20\", \"iu21\"):\n",
+   "new": "    for k in (\"iu21\",):\n",
+   "why": "fault deck, 'indeterminate' test: only U21 has an LED current",
+   "kind": "scoring"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "\"pok\", \"btn\", \"ngate\", \"narm\", \"arml\",\n",
+   "new": "\"pok\", \"btn\", \"gatel\", \"narm\",\n",
+   "why": "fault deck, 'latent' test: the laser-side nodes compared with the no-fault run are GATE_L and NARM (were NGATE, NARM and ARM_L)",
+   "kind": "scoring"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "NC_PINS = {(\"U20\", \"1\"), (\"U20\", \"4\"), (\"U21\", \"1\"), (\"U21\", \"4\")}",
+   "new": "NC_PINS = {(\"U21\", \"1\"), (\"U21\", \"4\")}",
+   "why": "fault list: U20's pins 1 and 4 are IN and GND now, not no-connects",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "\"U20\": [\"6\"], \"U21\": [\"6\"],",
+   "new": "\"U20\": [\"7\"], \"U21\": [\"6\"],",
+   "why": "fault list: U20's output is pin 7",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    (\"U27\", \"2\"): (\"indeterminate\", \"the gate driver's GND pin open: its ground can float up through the input \"\n                                    \"protection when ARM_L and NGATE are both high (armed, gate off); only its bias \"\n",
+   "new": "    (\"U20\", \"2\"): _U20_VCCI, (\"U20\", \"3\"): _U20_VCCI, (\"U20\", \"5\"): _U20_VSS, (\"U20\", \"6\"): _U20_VSS,\n    (\"U20\", \"4\"): (\"fail-safe\", \"U20's input-side GND pin open: its supply current can then return only through IN \"\n                                \"(its protection diode) into R39 and R12. With GATE_FINAL low, IN sits a diode drop \"\n                                \"under the part's own ground and reads low. With GATE_FINAL high the part's ground \"\n                                \"must rise above GATE_IN plus a diode drop before any current returns, which leaves \"\n                                \"the input side less than its lockout needs: the data sheet gives the output as low \"\n                                \"with VCCI under its lockout. The gate cannot come on (estimate from the data \"\n                                \"sheet's tables; the open-ground case itself is not in it)\"),\n    (\"U20\", \"8\"): (\"fail-safe\", \"U20's VDD pin open: the output side is unpowered, and the data sheet promises only \"\n                                \"that the output is then clamped below 2.1 V. R31 and R33 put 0.32 of that on \"\n                                \"U27's IN+: 0.67 V at most, under its 1.0 V minimum low threshold, so U27 reads \"\n                                \"low and the gate cannot come on (data sheet; calculated)\"),\n    (\"U27\", \"2\"): (\"indeterminate\", \"the gate driver's GND pin open: its ground can float up through the input \"\n                                    \"protection when GATE_L and NARM are both high (a request while disarmed); only its bias \"\n",
+   "why": "fault list: U20's six supply-pin opens, reasoned from the data sheet. For one of the two VCCI pins or one of the two VSS pins the pair is assumed joined inside the package (the data sheet gives each pair one name): the other pin, on the same net on the board, then carries the current. U27's GND-pin text names round 6's nets",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "GND_REASON = {\n",
+   "new": "_U20_VCCI = (\"no effect\", \"one of U20's two VCCI pins open: the pair is assumed joined inside the package (the data \"\n                          \"sheet gives pins 2 and 3 one name) and both pads are on +3V3, so the other pin carries \"\n                          \"the 2 mA. If they were not joined inside, the input side would be unpowered and the \"\n                          \"output low (data sheet): fail-safe (estimate)\")\n_U20_VSS = (\"no effect\", \"one of U20's two VSS pins open: the pair is assumed joined inside the package (the data \"\n                         \"sheet gives pins 5 and 6 one name) and both pads are on GND_L, so the other pin carries \"\n                         \"the return current. If they were not joined inside, the output stage would have no \"\n                         \"ground and could not hold GATE_ISO_OUT low: indeterminate, as with U27's GND pin \"\n                         \"(estimate)\")\nGND_REASON = {\n",
+   "why": "fault list: the texts for U20's paired supply pins",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "    \"dangerous\", \"abce\",\n    \"U27's output (GATE_DRV_L) is tied to its own IN- (NGATE). With ARM_L high, OUT high pulls IN- high, which turns \"\n    \"OUT low, and so on: the driver oscillates at its loop delay (13 ns typical, D; tens of MHz) and overpowers R31 \"\n    \"and the 6N137, so GATE_OUT carries a mid-level or a fast square wave whenever ARM is up, whatever GATE_REQ, the \"\n    \"permits or T_max say; the watchdogs still drop ARM_L. The ngspice run of this oscillator did not finish in 25 \"\n    \"min and was stopped. Bench step 3 finds it (TP44 not 0 V, +12V_L current up)\")}\n",
+   "new": "    \"latent\", \"\",\n    \"Round 6: U27's output (GATE_DRV_L) is tied to its own IN-, which is NARM now. With GATE_L low the output is \"\n    \"low and holds NARM low: the gate stays off, but Q1's gate is low too, so the analog clamp is lifted all the \"\n    \"time, and U27 reads 'armed' whatever U21 does (the laser-side arm channel is lost). With GATE_L high, OUT \"\n    \"high pulls IN- high, which turns OUT low, and so on: the driver oscillates at its loop delay (13 ns typical, \"\n    \"D; tens of MHz) against U21 and R32, so GATE_OUT carries a mid-level or a fast square wave while GATE_FINAL \"\n    \"is high, and only then: GATE_REQ, the permits, T_max and the watchdogs still act through GATE_FINAL (U13 \"\n    \"needs ARM). U21's output sees up to 12 V (7 V rated). Not simulated: the oscillator does not finish (rev A's \"\n    \"run was stopped after 25 min); this class is reasoned (estimate). In round 4 the same bridge was rated \"\n    \"dangerous, because U27's IN+ was the arm signal there and the oscillation ran whenever ARM was up\")}\n",
+   "why": "fault list: U27 pins 4-5 bridged is not simulated in any round (the deck oscillates and does not finish). Its reasoned class is rewritten for round 6's wiring, where IN- is NARM and IN+ is the request",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "        'step 3 (E): with D6 on and GATE_REQ low, TP44 is not 0 V. U27 drives its own IN-, so it oscillates '\n        'or sits at a few volts while armed, and is low only while disarmed'\n",
+   "new": "        'step 4 (E): with a gate requested, TP44 is not a clean 12 V level: U27 drives its own IN- (NARM), so it '\n        'oscillates or sits at a few volts; NARM reads low with D6 dark'\n",
+   "why": "fault list: the bench step that finds the U27 4-5 bridge, for round 6's wiring (estimate)",
+   "kind": "scope"
+  },
+  {
+   "file": "gate/numerics.py",
+   "old": "         \"ucc\": \"vdd vss inp inn out\"}\n",
+   "new": "         \"ucc\": \"vdd vss inp inn out\", \"u5304\": \"inp vcci1 vcci2 gndi vss1 vss2 out vdd\"}\n",
+   "why": "numerics.py: U20's ports",
+   "kind": "state check"
+  },
+  {
+   "file": "gate/numerics.py",
+   "old": "         \"ucc\": [\"hpm\", \"hnm\", \"uvm\"]}\n",
+   "new": "         \"ucc\": [\"hpm\", \"hnm\", \"uvm\"], \"u5304\": [\"him\", \"uim\", \"uom\"]}\n",
+   "why": "numerics.py: U20's three states (input hysteresis and the two lockouts)",
+   "kind": "state check"
+  },
+  {
+   "file": "gate/numerics.py",
+   "old": "        x = f\"x{ref.lower()}.\"\n        vss = V(pin[\"vss\"])\n",
+   "new": "        x = f\"x{ref.lower()}.\"\n        if sub == \"u5304\":               # round 6's U20 (circuit-checks/cc_scratch.py)\n            g20 = re.search(r\"g20h=(\\S+) g20l=(\\S+)\", deck)\n            vin, vci, vdo = V(pin[\"inp\"]) - V(pin[\"gndi\"]), V(pin[\"vcci1\"]) - V(pin[\"gndi\"]), V(pin[\"vdd\"]) - V(pin[\"vss1\"])\n            check(f\"{ref} IN hysteresis\", d[x + \"him\"], vin > float(g20.group(1)), vin < float(g20.group(2)))\n            check(f\"{ref} VCCI lockout\", d[x + \"uim\"], vci > 2.7, vci < 2.5)\n            check(f\"{ref} VDD lockout\", d[x + \"uom\"], vdo > 5.5, vdo < 5.2)\n            continue\n        vss = V(pin[\"vss\"])\n",
+   "why": "numerics.py: U20's input hysteresis and both lockouts may change state only with a cause at the part's own pins, like every other state in the deck (the same test, the same finer-step rerun)",
+   "kind": "state check"
+  },
+  {
+   "file": "gate/supply.py, gate/q2_margin.py",
+   "old": "(not used)",
+   "new": "(not used)",
+   "kind": "scope",
+   "why": "round 6 has no Q2: supply.py's deck and q2_margin.py's table do not apply. cc_supply.py runs supply.py's waveforms on cc_supply6.py's deck of round 6's circuit instead"
+  },
+  {
+   "file": "sim/spice/gate.py",
+   "old": "\"RGRQ greq 0 100k\", \"RHBP hb 0 100k\",",
+   "new": "\"RGRQ greq 0 4.7k\", \"RHBP hb 0 4.7k\",",
+   "why": "gate.py: R8 = 4.7k, R9 = 4.7k (were 100k). The deck drives GATE_REQ and WD_HB from ideal sources, so these only load the sources there; the fault deck has the Pico's pad resistance and reads R8 and R9 from design.py",
+   "kind": "value"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "\"R41\", \"R42\", \"R43\", \"R44\", \"D41\", \"D42\", \"D43\"]\n",
+   "new": "\"R41\", \"R42\", \"R43\", \"R44\", \"D41\", \"D42\", \"D43\", \"C81\", \"C82\", \"R39\"]\n",
+   "why": "fault deck: the new parts C81, C82, R39 are written into the netlist from design.py like the other field inputs' parts (IN1 to IN3), so their bridges and open joints are simulated",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "\"C47\", \"C48\", \"C49\",\n              \"C50\"}",
+   "new": "\"C47\", \"C48\", \"C49\",\n              \"C50\", \"C81\", \"C82\"}",
+   "why": "fault list: the new capacitors C81, C82 sit between a supply and its ground, so an open joint on one is rated like the other decoupling capacitors' (latent, estimate: the deck's rails are ideal); their bridge (the supply shorted to ground) is simulated",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults_board.py",
+   "old": "SCOPE = ICS + PASSIVES + TPS + [\"A1\"]\n",
+   "new": "SCOPE = ICS + PASSIVES + TPS + [\"A1\"] + [\"C79\", \"C81\", \"C82\", \"R39\"]\n",
+   "why": "bridge candidates: the pads of the parts that are new in this design (C79, C81, C82, R39) are read from the board like those of the chain's parts",
+   "kind": "scope"
+  },
+  {
+   "file": "sim/spice/faults.py",
+   "old": "        elif ref in (\"JP2\", \"J9\"):\n",
+   "new": "        elif ref in {\"C79\"}:\n            f[\"estimate\"] = (\"no effect\", \"not fitted (dnp in design.py): two bare pads, no joint to open\")\n        elif ref in (\"JP2\", \"J9\"):\n",
+   "why": "fault list: an open joint on a part that is not fitted (C79) is not a fault; an open joint on a new part that the deck does not model (none) is reported as not run",
+   "kind": "scope"
+  },
+  {
+   "file": "gate/numerics.py",
+   "old": "capture_output=True, text=True, timeout=1200, cwd=td)",
+   "new": "capture_output=True, text=True, timeout=int(os.environ.get(\"CC_DECK_TIMEOUT\", \"1200\")), cwd=td)",
+   "why": "numerics.py: the per-deck time limit can be set from the environment (CC_DECK_TIMEOUT, seconds); a deck that hits it is reported as not run",
+   "kind": "run time"
+  }
+ ],
+ "bridge_candidates": {
+  "file": "study-rev-a1/round6/scan-controller.kicad_pcb",
+  "read": "292 pads, 0 with a via; 155 neighbor pairs; 7 close pairs",
+  "pads": 292,
+  "neighbor_pairs": 155,
+  "close_pairs": 7,
+  "pads_with_via": 0
+ },
+ "part_numbers_only": [
+  "C10",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "C18",
+  "C19",
+  "C20",
+  "C22",
+  "C23",
+  "C24",
+  "C25",
+  "C26",
+  "C27",
+  "C28",
+  "C29",
+  "C30",
+  "C31",
+  "C33",
+  "C34",
+  "C35",
+  "C36",
+  "C37",
+  "C38",
+  "C39",
+  "C4",
+  "C40",
+  "C41",
+  "C42",
+  "C43",
+  "C44",
+  "C45",
+  "C46",
+  "C47",
+  "C48",
+  "C49",
+  "C5",
+  "C50",
+  "C52",
+  "C53",
+  "C54",
+  "C6",
+  "C60",
+  "C61",
+  "C62",
+  "C63",
+  "C64",
+  "C65",
+  "C66",
+  "C67",
+  "C68",
+  "C69",
+  "C7",
+  "C70",
+  "C71",
+  "C72",
+  "C8",
+  "J9",
+  "JP1",
+  "JP2",
+  "R1",
+  "R10",
+  "R11",
+  "R13",
+  "R14",
+  "R15",
+  "R16",
+  "R17",
+  "R18",
+  "R19",
+  "R2",
+  "R20",
+  "R21",
+  "R22",
+  "R23",
+  "R24",
+  "R26",
+  "R27",
+  "R28",
+  "R29",
+  "R3",
+  "R30",
+  "R32",
+  "R34",
+  "R35",
+  "R36",
+  "R37",
+  "R38",
+  "R4",
+  "R41",
+  "R42",
+  "R43",
+  "R44",
+  "R5",
+  "R51",
+  "R52",
+  "R53",
+  "R54",
+  "R6",
+  "R60",
+  "R61",
+  "R62",
+  "R63",
+  "R64",
+  "R65",
+  "R66",
+  "R67",
+  "R68",
+  "R69",
+  "R7",
+  "U50",
+  "U53",
+  "U55",
+  "U56",
+  "U57"
+ ]
+}

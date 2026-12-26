@@ -1,0 +1,16 @@
+--- a/desktop-lpbf/fast-track/control/scan-controller/kicad/order-overrides.json
++++ b/desktop-lpbf/fast-track/control/scan-controller/kicad/order-overrides.json
+@@ -7,6 +7,13 @@
+       "by": "Sterling (issue 551)",
+       "date": "2026-12-24",
+       "max_count": 291
++    },
++    {
++      "check": "paste",
++      "reason": "Rev A1 round 2 leaves the Pico's TP2 and TP3 pads (USB DM and DP, 0.5 mm apart, no net) without solder paste on purpose, so they cannot bridge. The Pico 2 data sheet (section 3.2) lets unused test points stay unconnected. Any other pad without paste still stops the export.",
++      "by": "layout review, PR 653 (to be confirmed by Sterling)",
++      "date": "2026-12-25",
++      "max_count": 2
+     }
+   ]
+ }

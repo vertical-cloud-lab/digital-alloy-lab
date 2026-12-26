@@ -1,0 +1,79 @@
+{
+ "a": "scan-controller.kicad_pcb",
+ "b": "scan-controller.kicad_pcb",
+ "footprints_only_a": [],
+ "footprints_only_b": [],
+ "footprint_diffs": [
+  {
+   "ref": "Q2",
+   "what": "value",
+   "a": "BSS138",
+   "b": "BSS138P"
+  },
+  {
+   "ref": "Q2",
+   "what": "fields",
+   "change": {
+    "Value": [
+     "BSS138",
+     "BSS138P"
+    ],
+    "MPN": [
+     "BSS138LT1G",
+     "BSS138P,215"
+    ],
+    "LCSC": [
+     "C82045",
+     "C75547"
+    ]
+   }
+  }
+ ],
+ "pad_diffs": [],
+ "vias": {
+  "a": 354,
+  "b": 354,
+  "unchanged": 354,
+  "moved": [],
+  "removed": [],
+  "added": []
+ },
+ "tracks": {
+  "a": 1718,
+  "b": 1718,
+  "unchanged": 1718,
+  "removed": 0,
+  "added": 0,
+  "nets_changed": {},
+  "added_widths": {},
+  "removed_widths": {},
+  "added_layers": {},
+  "removed_layers": {},
+  "added_list": [],
+  "removed_list": []
+ },
+ "zones": {
+  "a": 31,
+  "b": 31,
+  "diffs": []
+ },
+ "drawings": {
+  "only_a": [],
+  "only_b": []
+ },
+ "settings": {},
+ "edge_bbox": [
+  [
+   -0.05,
+   -0.05,
+   166.05,
+   100.05
+  ],
+  [
+   -0.05,
+   -0.05,
+   166.05,
+   100.05
+  ]
+ ]
+}

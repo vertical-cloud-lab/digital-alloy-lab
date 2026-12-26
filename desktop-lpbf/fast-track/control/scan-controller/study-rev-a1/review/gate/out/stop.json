@@ -1,0 +1,143 @@
+{
+ "about": "Simulated (review/gate/stop.py): the laser-side supply is lost with the gate on and the 0-10 V output at full scale. Times are from the moment the DC/DC output starts to fall.",
+ "rows": [
+  {
+   "circuit": "as drawn",
+   "supply_falls_in_ms": 0.2,
+   "q_threshold_V": 1.0,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 3.27,
+   "gate_below_1V_after_ms": 3.27,
+   "aout_below_1V_after_ms": 5.7,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "as drawn",
+   "supply_falls_in_ms": 0.2,
+   "q_threshold_V": 1.8,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 3.27,
+   "gate_below_1V_after_ms": 3.27,
+   "aout_below_1V_after_ms": 5.7,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "as drawn",
+   "supply_falls_in_ms": 0.2,
+   "q_threshold_V": 2.5,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 3.27,
+   "gate_below_1V_after_ms": 3.27,
+   "aout_below_1V_after_ms": 5.7,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "as drawn",
+   "supply_falls_in_ms": 20.0,
+   "q_threshold_V": 1.0,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 10.37,
+   "gate_below_1V_after_ms": 10.37,
+   "aout_below_1V_after_ms": 16.21,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "as drawn",
+   "supply_falls_in_ms": 20.0,
+   "q_threshold_V": 1.8,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 10.37,
+   "gate_below_1V_after_ms": 10.37,
+   "aout_below_1V_after_ms": 16.21,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "as drawn",
+   "supply_falls_in_ms": 20.0,
+   "q_threshold_V": 2.5,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 10.37,
+   "gate_below_1V_after_ms": 10.37,
+   "aout_below_1V_after_ms": 16.21,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "2N7002 in D12's place, C76 to +5V_L",
+   "supply_falls_in_ms": 0.2,
+   "q_threshold_V": 1.0,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 3.27,
+   "gate_below_1V_after_ms": 3.27,
+   "aout_below_1V_after_ms": 5.7,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "2N7002 in D12's place, C76 to +5V_L",
+   "supply_falls_in_ms": 0.2,
+   "q_threshold_V": 1.8,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 3.27,
+   "gate_below_1V_after_ms": 3.27,
+   "aout_below_1V_after_ms": 5.7,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "2N7002 in D12's place, C76 to +5V_L",
+   "supply_falls_in_ms": 0.2,
+   "q_threshold_V": 2.5,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 3.27,
+   "gate_below_1V_after_ms": 3.27,
+   "aout_below_1V_after_ms": 5.7,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "2N7002 in D12's place, C76 to +5V_L",
+   "supply_falls_in_ms": 20.0,
+   "q_threshold_V": 1.0,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 10.37,
+   "gate_below_1V_after_ms": 10.37,
+   "aout_below_1V_after_ms": 16.21,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "2N7002 in D12's place, C76 to +5V_L",
+   "supply_falls_in_ms": 20.0,
+   "q_threshold_V": 1.8,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 10.37,
+   "gate_below_1V_after_ms": 10.37,
+   "aout_below_1V_after_ms": 16.21,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  },
+  {
+   "circuit": "2N7002 in D12's place, C76 to +5V_L",
+   "supply_falls_in_ms": 20.0,
+   "q_threshold_V": 2.5,
+   "aout_before_V": 9.95,
+   "gate_below_5V_after_ms": 10.37,
+   "gate_below_1V_after_ms": 10.37,
+   "aout_below_1V_after_ms": 16.21,
+   "aout_highest_after_V": 9.95,
+   "gate_back_on_later": false
+  }
+ ],
+ "state_check": {
+  "runs": 12,
+  "runs_with_a_state_change_with_no_cause": 0,
+  "runs_with_a_change_ahead_of_its_cause": 9,
+  "longest_lead_ns": 4.8
+ }
+}

@@ -1,0 +1,379 @@
+{
+ "about": "Round 3 plus fixes_a1.py, through round 3's own deck (review/gate/check_fixes.py). Simulated. The clamp changes (Q3, C76) are checked in clamp.py and the Q2 change in supply.py, which model the analog side that this deck leaves out.",
+ "greq_b_pin": null,
+ "gate_readback_pin": null,
+ "rows": [
+  {
+   "pico_pad": "none",
+   "fault": "none",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R52:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R85:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R85:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R86:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "none",
+   "fault": "open R86:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "none",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R52:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R85:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R85:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R86:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "down",
+   "fault": "open R86:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "none",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R51:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R52:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R52:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R85:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R85:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R86:2",
+   "open_node_pulled": "up",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  },
+  {
+   "pico_pad": "low",
+   "fault": "open R86:2",
+   "open_node_pulled": "down",
+   "verdict": "no effect",
+   "hazards_us": {
+    "a": 0.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 0.0,
+    "e": 0.0
+   },
+   "requested_gate_delivered": 1.0
+  }
+ ]
+}

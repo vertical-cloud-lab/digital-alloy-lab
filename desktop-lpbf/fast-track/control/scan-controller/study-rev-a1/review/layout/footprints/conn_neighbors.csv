@@ -1,0 +1,7 @@
+ref,other_net_within_5mm,smallest_gap_mm,item,layer,to_pad
+J1,CHASSIS_E,3.914,pad MH3:1,F.Cu,2
+J1,+24V_F,4.475,pad F1:2,F.Cu,1
+J4,FA1,4.35,pad R41:2,F.Cu,1
+J4,FA2,4.35,pad R42:2,F.Cu,2
+J4,FA3,4.35,pad R43:2,F.Cu,3
+J4,FL4,4.35,pad R44:2,F.Cu,4

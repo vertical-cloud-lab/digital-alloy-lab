@@ -1,0 +1,1089 @@
+{
+ "a": "scan-controller.kicad_pcb",
+ "b": "scan-controller.kicad_pcb",
+ "footprints_only_a": [],
+ "footprints_only_b": [],
+ "footprint_diffs": [
+  {
+   "ref": "C79",
+   "what": "pos",
+   "a": [
+    97.1,
+    85.3
+   ],
+   "b": [
+    88.5,
+    89.9
+   ]
+  },
+  {
+   "ref": "C79",
+   "what": "rot",
+   "a": 0.0,
+   "b": 180.0
+  },
+  {
+   "ref": "C79",
+   "what": "graphics",
+   "only_a": 5,
+   "only_b": 5
+  }
+ ],
+ "pad_diffs": [
+  {
+   "ref": "C79",
+   "pad": "1",
+   "what": "pos",
+   "a": [
+    96.325,
+    85.3
+   ],
+   "b": [
+    89.275,
+    89.9
+   ],
+   "net": "GATE_OUT",
+   "at": [
+    96.325,
+    85.3
+   ]
+  },
+  {
+   "ref": "C79",
+   "pad": "1",
+   "what": "rot",
+   "a": 0.0,
+   "b": 180.0,
+   "net": "GATE_OUT",
+   "at": [
+    96.325,
+    85.3
+   ]
+  },
+  {
+   "ref": "C79",
+   "pad": "2",
+   "what": "pos",
+   "a": [
+    97.875,
+    85.3
+   ],
+   "b": [
+    87.725,
+    89.9
+   ],
+   "net": "GND_L",
+   "at": [
+    97.875,
+    85.3
+   ]
+  },
+  {
+   "ref": "C79",
+   "pad": "2",
+   "what": "rot",
+   "a": 0.0,
+   "b": 180.0,
+   "net": "GND_L",
+   "at": [
+    97.875,
+    85.3
+   ]
+  }
+ ],
+ "vias": {
+  "a": 354,
+  "b": 354,
+  "unchanged": 353,
+  "moved": [],
+  "removed": [
+   {
+    "net": "GND_L",
+    "from": [
+     97.85,
+     84.4
+    ],
+    "to": null,
+    "dia": [
+     0.6,
+     null
+    ],
+    "drill": [
+     0.3,
+     null
+    ]
+   }
+  ],
+  "added": [
+   {
+    "net": "GND_L",
+    "at": [
+     86.85,
+     89.9
+    ],
+    "dia": 0.6,
+    "drill": 0.3
+   }
+  ]
+ },
+ "tracks": {
+  "a": 1721,
+  "b": 1718,
+  "unchanged": 1716,
+  "removed": 5,
+  "added": 2,
+  "nets_changed": {
+   "GATE_OUT": {
+    "removed": 4,
+    "added": 1,
+    "removed_len": 3.955,
+    "added_len": 0.51,
+    "a_len": 39.562,
+    "b_len": 36.117,
+    "a_layers": [
+     "F.Cu",
+     "In2.Cu"
+    ],
+    "b_layers": [
+     "F.Cu",
+     "In2.Cu"
+    ],
+    "a_minw": 0.2,
+    "b_minw": 0.2
+   },
+   "GND_L": {
+    "removed": 1,
+    "added": 1,
+    "removed_len": 0.9,
+    "added_len": 0.875,
+    "a_len": 39.548,
+    "b_len": 39.522,
+    "a_layers": [
+     "F.Cu"
+    ],
+    "b_layers": [
+     "F.Cu"
+    ],
+    "a_minw": 0.3,
+    "b_minw": 0.3
+   }
+  },
+  "added_widths": {
+   "0.2": 1,
+   "0.3": 1
+  },
+  "removed_widths": {
+   "0.2": 4,
+   "0.3": 1
+  },
+  "added_layers": {
+   "F.Cu": 2
+  },
+  "removed_layers": {
+   "F.Cu": 5
+  },
+  "added_list": [
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     89.275,
+     89.9
+    ],
+    "e": [
+     89.785,
+     89.9
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GND_L",
+    "layer": "F.Cu",
+    "s": [
+     86.85,
+     89.9
+    ],
+    "e": [
+     87.725,
+     89.9
+    ],
+    "w": 0.3
+   }
+  ],
+  "removed_list": [
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     94.35,
+     87.3
+    ],
+    "e": [
+     96.325,
+     85.3
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     93.5,
+     87.3
+    ],
+    "e": [
+     94.35,
+     87.3
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     93.285,
+     87.5
+    ],
+    "e": [
+     93.35,
+     87.45
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GATE_OUT",
+    "layer": "F.Cu",
+    "s": [
+     93.35,
+     87.45
+    ],
+    "e": [
+     93.5,
+     87.3
+    ],
+    "w": 0.2
+   },
+   {
+    "net": "GND_L",
+    "layer": "F.Cu",
+    "s": [
+     97.85,
+     84.4
+    ],
+    "e": [
+     97.875,
+     85.3
+    ],
+    "w": 0.3
+   }
+  ]
+ },
+ "zones": {
+  "a": 31,
+  "b": 31,
+  "diffs": [
+   {
+    "net": "GND_L",
+    "layer": "F.Cu",
+    "what": "fill",
+    "area_a": 1310.48,
+    "area_b": 1312.81,
+    "islands_a": 1,
+    "islands_b": 1,
+    "holes_a": 0,
+    "holes_b": 0
+   }
+  ]
+ },
+ "drawings": {
+  "only_a": [
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     152.96,
+     82.9
+    ],
+    "text": "+24V  GND",
+    "thick": 0.12
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.85,
+    "layer": "F.Silkscreen",
+    "pos": [
+     51.2,
+     31.6
+    ],
+    "text": "logic only, no code",
+    "thick": 0.128
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.85,
+    "layer": "F.Silkscreen",
+    "pos": [
+     51.2,
+     33.3
+    ],
+    "text": "RP2350 reads it only",
+    "thick": 0.128
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.9,
+    "layer": "F.Silkscreen",
+    "pos": [
+     14.0,
+     50.0
+    ],
+    "text": "ISOLATION BARRIER  3.5 mm",
+    "thick": 0.135
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.9,
+    "layer": "F.Silkscreen",
+    "pos": [
+     84.0,
+     85.5
+    ],
+    "text": "GATE DRIVER",
+    "thick": 0.135
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.9,
+    "layer": "F.Silkscreen",
+    "pos": [
+     131.25,
+     61.0
+    ],
+    "text": "STATUS INPUTS",
+    "thick": 0.135
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     44.5,
+     77.5
+    ],
+    "text": "RS-422 DRIVERS",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     155.95,
+     49.9225
+    ],
+    "text": "24 V to 5 V buck",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     163.0,
+     31.0
+    ],
+    "text": "USB",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.1,
+    "layer": "F.Silkscreen",
+    "pos": [
+     128.5,
+     83.0
+    ],
+    "text": "FIELD (isolated)",
+    "thick": 0.22
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.3,
+    "layer": "F.Silkscreen",
+    "pos": [
+     51.2,
+     29.4
+    ],
+    "text": "GATE PERMIT",
+    "thick": 0.26
+   }
+  ],
+  "only_b": [
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.7,
+    "layer": "F.Silkscreen",
+    "pos": [
+     92.5354,
+     89.644
+    ],
+    "text": "1",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.7,
+    "layer": "F.Silkscreen",
+    "pos": [
+     97.1112,
+     89.644
+    ],
+    "text": "2",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.7,
+    "layer": "F.Silkscreen",
+    "pos": [
+     100.1712,
+     89.6431
+    ],
+    "text": "3",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.7,
+    "layer": "F.Silkscreen",
+    "pos": [
+     104.6988,
+     89.644
+    ],
+    "text": "4",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     80.6414,
+     63.3527
+    ],
+    "text": "5V_L",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     90.9592,
+     23.5688
+    ],
+    "text": "ARM",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     119.9804,
+     89.5977
+    ],
+    "text": "1",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     123.9586,
+     89.5977
+    ],
+    "text": "2",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     127.7686,
+     89.5968
+    ],
+    "text": "3",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     131.5414,
+     89.5977
+    ],
+    "text": "4",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 0.8,
+    "layer": "F.Silkscreen",
+    "pos": [
+     136.1201,
+     89.5968
+    ],
+    "text": "5",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     14.0,
+     50.0
+    ],
+    "text": "ISOLATION BARRIER  3.5 mm",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     21.4096,
+     27.3453
+    ],
+    "text": "5V",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     26.3446,
+     41.8482
+    ],
+    "text": "XY_Y",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     34.8524,
+     39.9199
+    ],
+    "text": "XY_X",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     41.154,
+     77.723
+    ],
+    "text": "3V3_H",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     42.9346,
+     29.9
+    ],
+    "text": "RP2350 reads it only",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     43.6727,
+     28.2
+    ],
+    "text": "logic only, no code",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     43.9824,
+     76.3409
+    ],
+    "text": "RS-422 DRIVERS",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     44.3088,
+     41.8482
+    ],
+    "text": "XY_CLK",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     48.8914,
+     33.0401
+    ],
+    "text": "RESET 1",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     49.6287,
+     35.5801
+    ],
+    "text": "GND 2",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     59.9286,
+     38.626
+    ],
+    "text": "RESET",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     60.1962,
+     9.7482
+    ],
+    "text": "XY_SYNC",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     60.9334,
+     19.7482
+    ],
+    "text": "WD_HB",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     64.4907,
+     41.376
+    ],
+    "text": "P2_OK",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     64.5119,
+     83.3982
+    ],
+    "text": "GND_H",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     81.6111,
+     71.5964
+    ],
+    "text": "12V_L",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     84.0,
+     85.5
+    ],
+    "text": "GATE DRIVER",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     84.9288,
+     87.748
+    ],
+    "text": "GATE_OUT",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     88.553,
+     71.1095
+    ],
+    "text": "DAC_OUT",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     90.6832,
+     24.8999
+    ],
+    "text": "T_MAX 430 ms",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     96.7318,
+     12.3452
+    ],
+    "text": "3V3",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     97.0282,
+     84.555
+    ],
+    "text": "AOUT",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     99.6723,
+     21.698
+    ],
+    "text": "GATE_DRV",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     101.4449,
+     17.2976
+    ],
+    "text": "GATE_REQ",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     109.6709,
+     88.7106
+    ],
+    "text": "GND_L",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     109.8735,
+     31.1982
+    ],
+    "text": "DWELL_WIN",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     110.4902,
+     94.0
+    ],
+    "text": "1 GATE",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     110.4902,
+     95.6
+    ],
+    "text": "2 GND",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     110.4902,
+     97.2
+    ],
+    "text": "3 AOUT",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     110.4902,
+     98.8
+    ],
+    "text": "4 GND",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     111.9937,
+     35.5949
+    ],
+    "text": "PERMIT",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     113.7675,
+     38.4482
+    ],
+    "text": "GATE_FINAL",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     120.88,
+     82.8875
+    ],
+    "text": "IN1",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     124.69,
+     82.8875
+    ],
+    "text": "IN2",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     128.5,
+     82.8875
+    ],
+    "text": "IN3",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     131.25,
+     61.0
+    ],
+    "text": "STATUS INPUTS",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     132.31,
+     80.3875
+    ],
+    "text": "5 V\nmax",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     132.31,
+     82.8875
+    ],
+    "text": "IN4",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     136.12,
+     82.8875
+    ],
+    "text": "0V",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     153.34,
+     87.0
+    ],
+    "text": "2 GND",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     156.35,
+     50.3382
+    ],
+    "text": "24 V to 5 V buck",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     156.8353,
+     45.0214
+    ],
+    "text": "GND",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     142.953,
+     29.3868
+    ],
+    "text": "24V",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     146.085,
+     84.75
+    ],
+    "text": "1 +24V",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.0,
+    "layer": "F.Silkscreen",
+    "pos": [
+     158.5338,
+     30.7696
+    ],
+    "text": "SERVICE",
+    "thick": 0.15
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.1,
+    "layer": "F.Silkscreen",
+    "pos": [
+     128.5,
+     70.0
+    ],
+    "text": "FIELD (isolated)",
+    "thick": 0.22
+   },
+   {
+    "cls": "PCB_TEXT",
+    "h": 1.3,
+    "layer": "F.Silkscreen",
+    "pos": [
+     44.8075,
+     26.0
+    ],
+    "text": "GATE PERMIT",
+    "thick": 0.26
+   }
+  ]
+ },
+ "settings": {},
+ "edge_bbox": [
+  [
+   -0.05,
+   -0.05,
+   166.05,
+   100.05
+  ],
+  [
+   -0.05,
+   -0.05,
+   166.05,
+   100.05
+  ]
+ ]
+}

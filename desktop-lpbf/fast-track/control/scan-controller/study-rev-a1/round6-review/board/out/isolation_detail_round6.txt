@@ -1,0 +1,40 @@
+bridging parts: ['C32', 'C51', 'PS1', 'PS2', 'R23', 'R37', 'U20', 'U21', 'U23', 'U31', 'U32', 'U41', 'U42', 'U43', 'U44']
+
+smallest distance between domains, pads of bridging parts left out:
+  F.Cu    LOGIC  HEAD    2.827 mm at (63.00, 48.93) - (63.20, 51.75)
+  F.Cu    LOGIC  LASER   2.827 mm at (110.70, 48.93) - (110.90, 51.75)
+  F.Cu    LOGIC  FIELD   3.500 mm at (144.00, 51.85) - (140.50, 51.85)
+  F.Cu    HEAD   LASER   3.500 mm at (71.25, 99.25) - (74.75, 99.25)
+  F.Cu    LASER  FIELD   3.500 mm at (113.00, 99.25) - (116.50, 99.25)
+  In1.Cu  LOGIC  HEAD    3.500 mm at (0.75, 48.25) - (0.75, 51.75)
+  In1.Cu  LOGIC  LASER   3.500 mm at (74.85, 48.25) - (74.85, 51.75)
+  In1.Cu  LOGIC  FIELD   3.500 mm at (140.40, 48.25) - (140.40, 51.75)
+  In1.Cu  HEAD   LASER   3.500 mm at (71.25, 99.25) - (74.75, 99.25)
+  In1.Cu  LASER  FIELD   3.500 mm at (113.00, 99.25) - (116.50, 99.25)
+  In2.Cu  LOGIC  HEAD    2.827 mm at (63.00, 48.93) - (63.20, 51.75)
+  In2.Cu  LOGIC  LASER   3.500 mm at (74.85, 48.25) - (74.85, 51.75)
+  In2.Cu  LOGIC  FIELD   3.500 mm at (140.40, 48.25) - (140.40, 51.75)
+  In2.Cu  HEAD   LASER   3.500 mm at (71.25, 99.25) - (74.75, 99.25)
+  In2.Cu  LASER  FIELD   3.500 mm at (113.00, 99.25) - (116.50, 99.25)
+  B.Cu    LOGIC  HEAD    3.500 mm at (0.75, 48.25) - (0.75, 51.75)
+  B.Cu    LOGIC  LASER   3.500 mm at (74.85, 48.25) - (74.85, 51.75)
+  B.Cu    LOGIC  FIELD   3.500 mm at (140.40, 48.25) - (140.40, 51.75)
+  B.Cu    HEAD   LASER   3.500 mm at (71.25, 99.25) - (74.75, 99.25)
+  B.Cu    LASER  FIELD   3.500 mm at (113.00, 99.25) - (116.50, 99.25)
+
+bridging parts: smallest gap between pads of different domains on the part, and from each pad to other-domain copper that is not its own part's:
+  C32: n/a
+  C51: n/a
+  PS1   pad to pad: 0.940 mm (pads 2 LOGIC / 3 HEAD); pad to other-domain copper: 1.540 mm (pad 3 HEAD to track  LOGIC on F.Cu)
+  PS2   pad to pad: 0.940 mm (pads 2 LOGIC / 3 LASER); pad to other-domain copper: 1.540 mm (pad 3 LASER to track  LOGIC on F.Cu)
+  R23: n/a
+  R37: n/a
+  U20   pad to pad: 8.850 mm (pads 1 LOGIC / 8 LASER); pad to other-domain copper: 6.175 mm (pad 1 LOGIC to zone LASER pour LASER on F.Cu)
+  U21   pad to pad: 7.530 mm (pads 2 LOGIC / 7 LASER); pad to other-domain copper: 4.150 mm (pad 5 LASER to zone HEAD pour HEAD on F.Cu)
+  U23   pad to pad: 7.250 mm (pads 1 LOGIC / 16 LASER); pad to other-domain copper: 5.375 mm (pad 1 LOGIC to zone LASER pour LASER on F.Cu)
+  U31   pad to pad: 7.250 mm (pads 1 LOGIC / 16 HEAD); pad to other-domain copper: 5.375 mm (pad 1 LOGIC to zone HEAD pour HEAD on F.Cu)
+  U32   pad to pad: 3.000 mm (pads 1 LOGIC / 8 HEAD); pad to other-domain copper: 3.294 mm (pad 5 HEAD to zone LOGIC pour LOGIC on F.Cu)
+  U41   pad to pad: 4.300 mm (pads 1 FIELD / 4 LOGIC); pad to other-domain copper: 3.900 mm (pad 1 FIELD to zone LOGIC pour LOGIC on F.Cu)
+  U42   pad to pad: 4.300 mm (pads 1 FIELD / 4 LOGIC); pad to other-domain copper: 3.900 mm (pad 1 FIELD to zone LOGIC pour LOGIC on F.Cu)
+  U43   pad to pad: 4.300 mm (pads 1 FIELD / 4 LOGIC); pad to other-domain copper: 3.900 mm (pad 1 FIELD to zone LOGIC pour LOGIC on F.Cu)
+  U44   pad to pad: 4.300 mm (pads 1 FIELD / 4 LOGIC); pad to other-domain copper: 3.900 mm (pad 1 FIELD to zone LOGIC pour LOGIC on F.Cu)

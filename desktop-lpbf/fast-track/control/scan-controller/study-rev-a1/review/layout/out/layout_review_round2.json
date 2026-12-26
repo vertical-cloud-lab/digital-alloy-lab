@@ -1,0 +1,1986 @@
+{
+ "capacitor_via_distance": [
+  {
+   "ref": "C1",
+   "value": "33uF 100V",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.098,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 1.548
+  },
+  {
+   "ref": "C2",
+   "value": "2.2uF 100V",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 4.942,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 5.367
+  },
+  {
+   "ref": "C3",
+   "value": "2.2uF 100V",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.525,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 0.95
+  },
+  {
+   "ref": "C4",
+   "value": "22uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.425,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 0.85
+  },
+  {
+   "ref": "C5",
+   "value": "22uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 3.62,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 4.045
+  },
+  {
+   "ref": "C10",
+   "value": "10uF",
+   "nets": [
+    "VSYS",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.4,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 0.8
+  },
+  {
+   "ref": "C12",
+   "value": "10uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 6.253,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 6.653
+  },
+  {
+   "ref": "C13",
+   "value": "22uF",
+   "nets": [
+    "+3V3_AUX",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 21.369,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 21.794
+  },
+  {
+   "ref": "C15",
+   "value": "100nF",
+   "nets": [
+    "WD_CLR",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.45,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 0.875
+  },
+  {
+   "ref": "C16",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.553,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 1.978
+  },
+  {
+   "ref": "C17",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.075,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 1.5
+  },
+  {
+   "ref": "C18",
+   "value": "10uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 50.66,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 51.06
+  },
+  {
+   "ref": "C19",
+   "value": "10uF",
+   "nets": [
+    "+5V_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 14.698,
+   "pad2_edge_to_via_center_mm": 1.761,
+   "sum_mm": 16.459
+  },
+  {
+   "ref": "C20",
+   "value": "22uF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 9.326,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 9.751
+  },
+  {
+   "ref": "C22",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 11.528,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 11.953
+  },
+  {
+   "ref": "C23",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 1.205,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 1.655
+  },
+  {
+   "ref": "C24",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.325,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 1.75
+  },
+  {
+   "ref": "C25",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 14.834,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 15.259
+  },
+  {
+   "ref": "C26",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 11.328,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 11.753
+  },
+  {
+   "ref": "C27",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 4.097,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 4.547
+  },
+  {
+   "ref": "C28",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 1.086,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 1.536
+  },
+  {
+   "ref": "C29",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 1.086,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 1.511
+  },
+  {
+   "ref": "C30",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 1.086,
+   "pad2_edge_to_via_center_mm": 1.359,
+   "sum_mm": 2.445
+  },
+  {
+   "ref": "C31",
+   "value": "100nF",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "pad1_edge_to_via_center_mm": 6.69,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 7.115
+  },
+  {
+   "ref": "C32",
+   "value": "4.7nF 1kV",
+   "nets": [
+    "GND_H",
+    "CHASSIS"
+   ],
+   "pad1_edge_to_via_center_mm": 0.425,
+   "pad2_edge_to_via_center_mm": null,
+   "sum_mm": 0.425
+  },
+  {
+   "ref": "C33",
+   "value": "10uF",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 43.123,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 43.523
+  },
+  {
+   "ref": "C34",
+   "value": "10uF 25V",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 14.505,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 14.905
+  },
+  {
+   "ref": "C35",
+   "value": "1uF",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 6.54,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 6.94
+  },
+  {
+   "ref": "C36",
+   "value": "10uF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 20.182,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 20.582
+  },
+  {
+   "ref": "C37",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 5.596,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 6.021
+  },
+  {
+   "ref": "C38",
+   "value": "100nF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 5.839,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 6.289
+  },
+  {
+   "ref": "C39",
+   "value": "100nF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 6.338,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 6.763
+  },
+  {
+   "ref": "C40",
+   "value": "1uF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 4.001,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 4.401
+  },
+  {
+   "ref": "C41",
+   "value": "1uF",
+   "nets": [
+    "VREF_2V5",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": null,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 0.4
+  },
+  {
+   "ref": "C42",
+   "value": "100nF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 0.425,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 0.875
+  },
+  {
+   "ref": "C43",
+   "value": "1nF C0G",
+   "nets": [
+    "OPA_IN",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": null,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 0.45
+  },
+  {
+   "ref": "C45",
+   "value": "100nF",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 1.082,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 1.482
+  },
+  {
+   "ref": "C46",
+   "value": "1uF 25V",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 1.61,
+   "pad2_edge_to_via_center_mm": 0.875,
+   "sum_mm": 2.485
+  },
+  {
+   "ref": "C47",
+   "value": "100nF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 14.534,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 14.984
+  },
+  {
+   "ref": "C48",
+   "value": "100nF",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 1.943,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 2.393
+  },
+  {
+   "ref": "C49",
+   "value": "1uF 25V",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 0.4,
+   "pad2_edge_to_via_center_mm": 0.4,
+   "sum_mm": 0.8
+  },
+  {
+   "ref": "C50",
+   "value": "100nF",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "pad1_edge_to_via_center_mm": 2.024,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 2.474
+  },
+  {
+   "ref": "C51",
+   "value": "10nF 100V",
+   "nets": [
+    "GND",
+    "CHASSIS_E"
+   ],
+   "pad1_edge_to_via_center_mm": 0.4,
+   "pad2_edge_to_via_center_mm": null,
+   "sum_mm": 0.4
+  },
+  {
+   "ref": "C53",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 7.563,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 7.988
+  },
+  {
+   "ref": "C54",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.45,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 0.9
+  },
+  {
+   "ref": "C63",
+   "value": "1nF C0G",
+   "nets": [
+    "FAULT_F",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": null,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 0.425
+  },
+  {
+   "ref": "C64",
+   "value": "100nF",
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 3.535,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 3.985
+  },
+  {
+   "ref": "C65",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.075,
+   "pad2_edge_to_via_center_mm": 0.45,
+   "sum_mm": 1.525
+  },
+  {
+   "ref": "C66",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.634,
+   "pad2_edge_to_via_center_mm": 1.256,
+   "sum_mm": 2.89
+  },
+  {
+   "ref": "C67",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 1.221,
+   "pad2_edge_to_via_center_mm": 1.326,
+   "sum_mm": 2.547
+  },
+  {
+   "ref": "C68",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 2.14,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 2.565
+  },
+  {
+   "ref": "C69",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 2.168,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 2.593
+  },
+  {
+   "ref": "C70",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 3.125,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 3.551
+  },
+  {
+   "ref": "C71",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 0.925,
+   "pad2_edge_to_via_center_mm": 0.425,
+   "sum_mm": 1.35
+  },
+  {
+   "ref": "C72",
+   "value": "100nF",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "pad1_edge_to_via_center_mm": 3.125,
+   "pad2_edge_to_via_center_mm": 0.524,
+   "sum_mm": 3.649
+  }
+ ],
+ "in1_voids": {
+  "count": 280,
+  "longer_than_3mm": [
+   {
+    "area_mm2": 1417.848,
+    "long_mm": 166.0,
+    "short_mm": 100.0,
+    "at": [
+     72.0,
+     50.0
+    ]
+   },
+   {
+    "area_mm2": 6.408,
+    "long_mm": 7.0,
+    "short_mm": 7.0,
+    "at": [
+     8.35,
+     92.91
+    ]
+   },
+   {
+    "area_mm2": 6.408,
+    "long_mm": 7.0,
+    "short_mm": 7.0,
+    "at": [
+     157.65,
+     92.91
+    ]
+   },
+   {
+    "area_mm2": 6.408,
+    "long_mm": 7.0,
+    "short_mm": 7.0,
+    "at": [
+     8.35,
+     4.91
+    ]
+   },
+   {
+    "area_mm2": 6.408,
+    "long_mm": 7.0,
+    "short_mm": 7.0,
+    "at": [
+     102.65,
+     4.91
+    ]
+   },
+   {
+    "area_mm2": 8.051,
+    "long_mm": 4.8,
+    "short_mm": 3.6,
+    "at": [
+     146.46,
+     90.4
+    ]
+   },
+   {
+    "area_mm2": 4.104,
+    "long_mm": 4.6,
+    "short_mm": 4.6,
+    "at": [
+     15.6,
+     89.24
+    ]
+   },
+   {
+    "area_mm2": 4.104,
+    "long_mm": 4.6,
+    "short_mm": 4.6,
+    "at": [
+     58.4,
+     89.24
+    ]
+   },
+   {
+    "area_mm2": 3.565,
+    "long_mm": 4.2,
+    "short_mm": 2.7,
+    "at": [
+     92.08,
+     92.33
+    ]
+   },
+   {
+    "area_mm2": 3.185,
+    "long_mm": 4.2,
+    "short_mm": 2.7,
+    "at": [
+     99.7,
+     92.0
+    ]
+   },
+   {
+    "area_mm2": 3.565,
+    "long_mm": 4.2,
+    "short_mm": 2.7,
+    "at": [
+     119.68,
+     92.33
+    ]
+   },
+   {
+    "area_mm2": 3.185,
+    "long_mm": 4.2,
+    "short_mm": 2.7,
+    "at": [
+     123.49,
+     92.0
+    ]
+   },
+   {
+    "area_mm2": 3.185,
+    "long_mm": 4.2,
+    "short_mm": 2.7,
+    "at": [
+     127.3,
+     92.0
+    ]
+   },
+   {
+    "area_mm2": 3.185,
+    "long_mm": 4.2,
+    "short_mm": 2.7,
+    "at": [
+     131.11,
+     92.0
+    ]
+   },
+   {
+    "area_mm2": 2.622,
+    "long_mm": 3.74,
+    "short_mm": 1.2,
+    "at": [
+     36.37,
+     56.16
+    ]
+   },
+   {
+    "area_mm2": 2.65,
+    "long_mm": 3.74,
+    "short_mm": 1.2,
+    "at": [
+     91.67,
+     53.44
+    ]
+   }
+  ],
+  "hist_long_mm": {
+   ">=3": 16,
+   "<3": 79,
+   "<2": 177,
+   "<1.2": 8
+  }
+ },
+ "track_len_and_len_off_reference": {
+  "+12V_L": {
+   "F.Cu": [
+    27.53,
+    2.49
+   ],
+   "In2.Cu": [
+    23.3,
+    2.55
+   ],
+   "B.Cu": [
+    20.28,
+    7.23
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "+24V": {
+   "F.Cu": [
+    23.2,
+    5.0
+   ],
+   "In2.Cu": [
+    55.56,
+    5.0
+   ]
+  },
+  "+24V_F": {
+   "F.Cu": [
+    3.0,
+    0.0
+   ]
+  },
+  "+24V_IN": {
+   "F.Cu": [
+    4.1,
+    2.4
+   ]
+  },
+  "+3V3": {
+   "F.Cu": [
+    186.33,
+    18.76
+   ],
+   "In2.Cu": [
+    128.56,
+    16.79
+   ],
+   "B.Cu": [
+    27.82,
+    13.43
+   ],
+   "B.Cu_over_nothing": 4.06
+  },
+  "+3V3_AUX": {
+   "F.Cu": [
+    10.98,
+    2.94
+   ],
+   "In2.Cu": [
+    23.67,
+    1.75
+   ]
+  },
+  "+3V3_H": {
+   "F.Cu": [
+    102.25,
+    7.41
+   ],
+   "In2.Cu": [
+    65.08,
+    5.68
+   ],
+   "B.Cu": [
+    10.22,
+    10.22
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "+5V": {
+   "F.Cu": [
+    127.34,
+    5.71
+   ],
+   "In2.Cu": [
+    91.2,
+    8.64
+   ]
+  },
+  "+5V_H": {
+   "F.Cu": [
+    10.82,
+    1.7
+   ],
+   "In2.Cu": [
+    12.49,
+    1.7
+   ]
+  },
+  "+5V_L": {
+   "F.Cu": [
+    70.7,
+    1.2
+   ],
+   "In2.Cu": [
+    24.86,
+    1.2
+   ]
+  },
+  "0V_F": {
+   "F.Cu": [
+    8.31,
+    0.0
+   ]
+  },
+  "AOUT": {
+   "F.Cu": [
+    12.2,
+    2.72
+   ],
+   "In2.Cu": [
+    20.61,
+    2.72
+   ]
+  },
+  "ARM": {
+   "F.Cu": [
+    22.96,
+    3.81
+   ],
+   "In2.Cu": [
+    55.24,
+    3.19
+   ],
+   "B.Cu": [
+    4.15,
+    4.15
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "ARM_L": {
+   "F.Cu": [
+    5.49,
+    0.0
+   ]
+  },
+  "AUX1": {
+   "F.Cu": [
+    3.17,
+    1.15
+   ]
+  },
+  "AUX1_RAW": {
+   "F.Cu": [
+    3.39,
+    1.2
+   ],
+   "In2.Cu": [
+    31.52,
+    1.42
+   ],
+   "B.Cu": [
+    2.34,
+    2.34
+   ],
+   "B.Cu_over_nothing": 1.24
+  },
+  "AUX2": {
+   "F.Cu": [
+    3.17,
+    1.15
+   ]
+  },
+  "BTN": {
+   "F.Cu": [
+    1.4,
+    1.24
+   ],
+   "B.Cu": [
+    19.94,
+    7.31
+   ],
+   "B.Cu_over_nothing": 2.63
+  },
+  "BTN_RC": {
+   "F.Cu": [
+    18.78,
+    2.61
+   ],
+   "B.Cu": [
+    24.15,
+    7.73
+   ],
+   "B.Cu_over_nothing": 1.69
+  },
+  "BUCK_BST": {
+   "F.Cu": [
+    4.23,
+    1.24
+   ],
+   "In2.Cu": [
+    7.87,
+    1.2
+   ]
+  },
+  "BUCK_EN": {
+   "F.Cu": [
+    2.95,
+    1.8
+   ],
+   "In2.Cu": [
+    13.09,
+    3.27
+   ]
+  },
+  "BUCK_FB": {
+   "F.Cu": [
+    6.33,
+    2.4
+   ],
+   "In2.Cu": [
+    11.75,
+    1.62
+   ],
+   "B.Cu": [
+    8.0,
+    6.58
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "BUCK_RON": {
+   "F.Cu": [
+    4.49,
+    0.0
+   ]
+  },
+  "BUCK_RR": {
+   "F.Cu": [
+    4.06,
+    2.4
+   ],
+   "B.Cu": [
+    9.37,
+    5.75
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "BUCK_SW": {
+   "F.Cu": [
+    10.3,
+    0.0
+   ]
+  },
+  "CHASSIS": {
+   "F.Cu": [
+    15.65,
+    5.97
+   ],
+   "B.Cu": [
+    47.1,
+    10.06
+   ],
+   "B.Cu_over_nothing": 4.6
+  },
+  "CHASSIS_E": {
+   "F.Cu": [
+    5.6,
+    2.26
+   ]
+  },
+  "CLK_N": {
+   "F.Cu": [
+    5.47,
+    1.7
+   ],
+   "In2.Cu": [
+    18.72,
+    2.37
+   ]
+  },
+  "CLK_P": {
+   "F.Cu": [
+    2.09,
+    1.2
+   ],
+   "In2.Cu": [
+    22.33,
+    2.3
+   ]
+  },
+  "DAC_CS": {
+   "F.Cu": [
+    3.57,
+    1.24
+   ],
+   "In2.Cu": [
+    63.86,
+    2.64
+   ],
+   "B.Cu": [
+    7.94,
+    7.94
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "DAC_MOSI": {
+   "F.Cu": [
+    6.77,
+    1.2
+   ],
+   "In2.Cu": [
+    51.19,
+    1.77
+   ],
+   "B.Cu": [
+    6.7,
+    3.84
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "DAC_OUT": {
+   "F.Cu": [
+    5.47,
+    1.2
+   ],
+   "In2.Cu": [
+    14.5,
+    1.36
+   ]
+  },
+  "DAC_SCLK": {
+   "F.Cu": [
+    2.28,
+    1.08
+   ],
+   "In2.Cu": [
+    51.07,
+    1.91
+   ],
+   "B.Cu": [
+    13.45,
+    8.85
+   ],
+   "B.Cu_over_nothing": 3.01
+  },
+  "DWELL_WIN": {
+   "F.Cu": [
+    5.71,
+    2.48
+   ],
+   "In2.Cu": [
+    10.04,
+    2.89
+   ],
+   "B.Cu": [
+    22.8,
+    9.31
+   ],
+   "B.Cu_over_nothing": 2.44
+  },
+  "DW_C": {
+   "F.Cu": [
+    4.4,
+    1.85
+   ],
+   "B.Cu": [
+    15.13,
+    6.11
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "DW_JP": {
+   "F.Cu": [
+    3.27,
+    1.15
+   ]
+  },
+  "DW_RC": {
+   "F.Cu": [
+    9.29,
+    1.83
+   ],
+   "In2.Cu": [
+    11.91,
+    2.95
+   ]
+  },
+  "ETH_CS": {
+   "F.Cu": [
+    4.39,
+    0.6
+   ],
+   "B.Cu": [
+    99.49,
+    16.76
+   ],
+   "B.Cu_over_nothing": 2.62
+  },
+  "ETH_MISO": {
+   "F.Cu": [
+    1.51,
+    0.61
+   ],
+   "B.Cu": [
+    106.78,
+    17.35
+   ],
+   "B.Cu_over_nothing": 3.2
+  },
+  "ETH_MOSI": {
+   "F.Cu": [
+    2.3,
+    0.6
+   ],
+   "B.Cu": [
+    114.16,
+    20.82
+   ],
+   "B.Cu_over_nothing": 4.5
+  },
+  "ETH_RST": {
+   "F.Cu": [
+    2.3,
+    0.6
+   ],
+   "B.Cu": [
+    119.5,
+    17.9
+   ],
+   "B.Cu_over_nothing": 2.24
+  },
+  "ETH_SCK": {
+   "F.Cu": [
+    2.38,
+    0.6
+   ],
+   "B.Cu": [
+    114.24,
+    18.89
+   ],
+   "B.Cu_over_nothing": 2.73
+  },
+  "FA1": {
+   "F.Cu": [
+    4.1,
+    1.2
+   ],
+   "In2.Cu": [
+    31.75,
+    2.4
+   ]
+  },
+  "FA2": {
+   "F.Cu": [
+    4.1,
+    2.4
+   ],
+   "In2.Cu": [
+    35.05,
+    3.6
+   ]
+  },
+  "FA3": {
+   "F.Cu": [
+    4.06,
+    1.2
+   ],
+   "In2.Cu": [
+    29.58,
+    2.4
+   ]
+  },
+  "FAULT_F": {
+   "F.Cu": [
+    11.57,
+    0.0
+   ]
+  },
+  "FAULT_RAW": {
+   "F.Cu": [
+    2.53,
+    0.0
+   ]
+  },
+  "FIN1": {
+   "F.Cu": [
+    3.79,
+    2.1
+   ]
+  },
+  "FIN2": {
+   "F.Cu": [
+    3.79,
+    2.1
+   ]
+  },
+  "FIN3": {
+   "F.Cu": [
+    3.79,
+    2.1
+   ]
+  },
+  "FIN4": {
+   "F.Cu": [
+    3.79,
+    2.1
+   ]
+  },
+  "FL1": {
+   "F.Cu": [
+    2.77,
+    0.0
+   ]
+  },
+  "FL2": {
+   "F.Cu": [
+    5.33,
+    0.0
+   ]
+  },
+  "FL3": {
+   "F.Cu": [
+    5.85,
+    0.0
+   ]
+  },
+  "FL4": {
+   "F.Cu": [
+    5.61,
+    1.2
+   ],
+   "In2.Cu": [
+    34.94,
+    1.2
+   ]
+  },
+  "GATE_DRV": {
+   "F.Cu": [
+    25.12,
+    2.34
+   ],
+   "In2.Cu": [
+    9.16,
+    1.83
+   ],
+   "B.Cu": [
+    7.25,
+    4.19
+   ],
+   "B.Cu_over_nothing": 1.89
+  },
+  "GATE_DRV_L": {
+   "F.Cu": [
+    4.7,
+    0.0
+   ]
+  },
+  "GATE_FINAL": {
+   "F.Cu": [
+    19.85,
+    2.95
+   ],
+   "In2.Cu": [
+    20.66,
+    1.43
+   ],
+   "B.Cu": [
+    2.75,
+    2.75
+   ],
+   "B.Cu_over_nothing": 1.24
+  },
+  "GATE_OUT": {
+   "F.Cu": [
+    13.33,
+    1.95
+   ],
+   "In2.Cu": [
+    22.28,
+    2.93
+   ]
+  },
+  "GATE_REQ": {
+   "F.Cu": [
+    10.91,
+    1.2
+   ],
+   "In2.Cu": [
+    54.69,
+    1.2
+   ]
+  },
+  "GND": {
+   "F.Cu": [
+    114.06,
+    0.0
+   ]
+  },
+  "GND_H": {
+   "F.Cu": [
+    35.14,
+    0.0
+   ]
+  },
+  "GND_L": {
+   "F.Cu": [
+    38.4,
+    0.0
+   ]
+  },
+  "HBP_C": {
+   "F.Cu": [
+    3.4,
+    0.0
+   ]
+  },
+  "HBP_RC": {
+   "F.Cu": [
+    9.3,
+    0.0
+   ]
+  },
+  "HB_OK": {
+   "F.Cu": [
+    1.8,
+    1.24
+   ],
+   "In2.Cu": [
+    13.36,
+    2.44
+   ]
+  },
+  "HOST_RB": {
+   "F.Cu": [
+    3.17,
+    0.0
+   ]
+  },
+  "H_CLK": {
+   "F.Cu": [
+    2.66,
+    1.2
+   ],
+   "In2.Cu": [
+    32.91,
+    1.89
+   ]
+  },
+  "H_STATUS": {
+   "F.Cu": [
+    2.04,
+    1.2
+   ],
+   "In2.Cu": [
+    40.14,
+    1.2
+   ]
+  },
+  "H_SYNC": {
+   "F.Cu": [
+    2.66,
+    1.2
+   ],
+   "In2.Cu": [
+    27.18,
+    3.0
+   ]
+  },
+  "H_X": {
+   "F.Cu": [
+    6.53,
+    1.2
+   ],
+   "In2.Cu": [
+    18.81,
+    2.31
+   ]
+  },
+  "H_Y": {
+   "F.Cu": [
+    2.04,
+    1.2
+   ],
+   "In2.Cu": [
+    19.82,
+    2.05
+   ]
+  },
+  "H_Z": {
+   "F.Cu": [
+    2.04,
+    1.2
+   ],
+   "In2.Cu": [
+    37.81,
+    3.21
+   ]
+  },
+  "IN1": {
+   "F.Cu": [
+    7.93,
+    1.8
+   ],
+   "In2.Cu": [
+    96.42,
+    4.44
+   ]
+  },
+  "IN2": {
+   "F.Cu": [
+    6.43,
+    1.8
+   ],
+   "In2.Cu": [
+    104.17,
+    3.59
+   ]
+  },
+  "IN3": {
+   "F.Cu": [
+    4.55,
+    1.8
+   ],
+   "In2.Cu": [
+    44.98,
+    3.0
+   ]
+  },
+  "IN4": {
+   "F.Cu": [
+    5.42,
+    2.42
+   ],
+   "In2.Cu": [
+    35.36,
+    2.22
+   ],
+   "B.Cu": [
+    64.73,
+    11.49
+   ],
+   "B.Cu_over_nothing": 2.55
+  },
+  "LASER_PG": {
+   "F.Cu": [
+    6.05,
+    1.2
+   ],
+   "In2.Cu": [
+    55.09,
+    2.04
+   ],
+   "B.Cu": [
+    6.7,
+    3.83
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "LED_ARM": {
+   "F.Cu": [
+    2.02,
+    0.0
+   ]
+  },
+  "LED_GATE": {
+   "F.Cu": [
+    2.02,
+    0.0
+   ]
+  },
+  "LED_GATE_L": {
+   "F.Cu": [
+    2.02,
+    0.0
+   ]
+  },
+  "LED_HEAD": {
+   "F.Cu": [
+    1.56,
+    0.0
+   ]
+  },
+  "LED_LASER": {
+   "F.Cu": [
+    1.96,
+    0.0
+   ]
+  },
+  "LED_P1": {
+   "F.Cu": [
+    2.07,
+    0.0
+   ]
+  },
+  "LED_P2": {
+   "F.Cu": [
+    2.21,
+    0.0
+   ]
+  },
+  "LED_PERMIT": {
+   "F.Cu": [
+    2.21,
+    0.0
+   ]
+  },
+  "LED_PWR": {
+   "F.Cu": [
+    2.02,
+    0.0
+   ]
+  },
+  "L_CS": {
+   "F.Cu": [
+    3.54,
+    1.5
+   ],
+   "In2.Cu": [
+    13.43,
+    1.91
+   ]
+  },
+  "L_MOSI": {
+   "F.Cu": [
+    3.1,
+    1.22
+   ],
+   "In2.Cu": [
+    10.66,
+    1.2
+   ]
+  },
+  "L_SCLK": {
+   "F.Cu": [
+    2.64,
+    1.21
+   ],
+   "In2.Cu": [
+    11.74,
+    1.2
+   ]
+  },
+  "NARM": {
+   "F.Cu": [
+    7.03,
+    3.0
+   ],
+   "In2.Cu": [
+    25.44,
+    2.42
+   ],
+   "B.Cu": [
+    11.44,
+    5.85
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "NDWELL": {
+   "F.Cu": [
+    11.03,
+    0.37
+   ]
+  },
+  "NFAULT": {
+   "F.Cu": [
+    1.71,
+    1.2
+   ],
+   "B.Cu": [
+    22.82,
+    12.93
+   ],
+   "B.Cu_over_nothing": 1.55
+  },
+  "NGATE": {
+   "F.Cu": [
+    4.38,
+    2.4
+   ],
+   "In2.Cu": [
+    29.17,
+    1.89
+   ]
+  },
+  "OPA_FB": {
+   "F.Cu": [
+    8.92,
+    0.0
+   ]
+  },
+  "OPA_IN": {
+   "F.Cu": [
+    9.49,
+    0.0
+   ]
+  },
+  "OPA_OUT": {
+   "F.Cu": [
+    9.2,
+    1.2
+   ],
+   "In2.Cu": [
+    10.79,
+    2.05
+   ]
+  },
+  "OPTO_A_A": {
+   "F.Cu": [
+    2.78,
+    0.0
+   ]
+  },
+  "OPTO_G_A": {
+   "F.Cu": [
+    2.67,
+    0.0
+   ]
+  },
+  "P1_OK": {
+   "F.Cu": [
+    6.31,
+    0.0
+   ]
+  },
+  "P2_OK": {
+   "F.Cu": [
+    9.65,
+    1.97
+   ],
+   "In2.Cu": [
+    75.48,
+    2.21
+   ]
+  },
+  "PERMIT": {
+   "F.Cu": [
+    10.25,
+    2.4
+   ],
+   "In2.Cu": [
+    82.89,
+    3.03
+   ],
+   "B.Cu": [
+    23.2,
+    9.71
+   ],
+   "B.Cu_over_nothing": 2.16
+  },
+  "PERMITS_OK": {
+   "F.Cu": [
+    8.9,
+    0.0
+   ]
+  },
+  "PERMIT_RB": {
+   "F.Cu": [
+    3.34,
+    0.0
+   ]
+  },
+  "SERVICE": {
+   "F.Cu": [
+    7.17,
+    1.8
+   ],
+   "In2.Cu": [
+    26.46,
+    2.13
+   ]
+  },
+  "ST_N": {
+   "F.Cu": [
+    13.09,
+    0.6
+   ],
+   "In2.Cu": [
+    11.03,
+    2.39
+   ]
+  },
+  "ST_P": {
+   "F.Cu": [
+    7.13,
+    1.88
+   ],
+   "In2.Cu": [
+    28.13,
+    4.2
+   ]
+  },
+  "SYNC_N": {
+   "F.Cu": [
+    7.1,
+    1.7
+   ],
+   "In2.Cu": [
+    16.8,
+    1.7
+   ]
+  },
+  "SYNC_OK": {
+   "F.Cu": [
+    1.39,
+    1.24
+   ],
+   "In2.Cu": [
+    11.84,
+    2.12
+   ]
+  },
+  "SYNC_P": {
+   "F.Cu": [
+    2.09,
+    1.2
+   ],
+   "In2.Cu": [
+    20.64,
+    2.3
+   ]
+  },
+  "VREF_2V5": {
+   "F.Cu": [
+    9.65,
+    0.0
+   ]
+  },
+  "VSYS": {
+   "F.Cu": [
+    5.97,
+    1.2
+   ],
+   "In2.Cu": [
+    21.64,
+    2.4
+   ]
+  },
+  "WDH_C": {
+   "F.Cu": [
+    3.63,
+    0.0
+   ]
+  },
+  "WDH_RC": {
+   "F.Cu": [
+    5.42,
+    0.0
+   ]
+  },
+  "WDS_C": {
+   "F.Cu": [
+    3.28,
+    0.0
+   ]
+  },
+  "WDS_RC": {
+   "F.Cu": [
+    5.47,
+    0.0
+   ]
+  },
+  "WD_CLR": {
+   "F.Cu": [
+    12.46,
+    2.25
+   ],
+   "In2.Cu": [
+    20.68,
+    1.84
+   ]
+  },
+  "WD_HB": {
+   "F.Cu": [
+    22.04,
+    1.2
+   ],
+   "B.Cu": [
+    69.42,
+    38.36
+   ],
+   "B.Cu_over_nothing": 1.2
+  },
+  "XY_CLK": {
+   "F.Cu": [
+    6.97,
+    1.36
+   ],
+   "In2.Cu": [
+    140.59,
+    1.2
+   ]
+  },
+  "XY_STATUS": {
+   "F.Cu": [
+    1.69,
+    1.1
+   ],
+   "In2.Cu": [
+    121.22,
+    3.85
+   ]
+  },
+  "XY_SYNC": {
+   "F.Cu": [
+    96.84,
+    3.14
+   ],
+   "In2.Cu": [
+    45.89,
+    1.36
+   ]
+  },
+  "XY_X": {
+   "F.Cu": [
+    6.18,
+    2.62
+   ],
+   "In2.Cu": [
+    139.99,
+    1.99
+   ]
+  },
+  "XY_Y": {
+   "F.Cu": [
+    8.02,
+    1.2
+   ],
+   "In2.Cu": [
+    138.23,
+    1.74
+   ]
+  },
+  "XY_Z": {
+   "F.Cu": [
+    1.3,
+    1.1
+   ],
+   "In2.Cu": [
+    125.4,
+    2.96
+   ]
+  },
+  "X_N": {
+   "F.Cu": [
+    2.09,
+    1.2
+   ],
+   "In2.Cu": [
+    13.53,
+    1.87
+   ],
+   "B.Cu": [
+    7.28,
+    3.86
+   ],
+   "B.Cu_over_nothing": 1.7
+  },
+  "X_P": {
+   "F.Cu": [
+    9.1,
+    1.7
+   ],
+   "In2.Cu": [
+    21.41,
+    1.7
+   ]
+  },
+  "Y_N": {
+   "F.Cu": [
+    15.66,
+    0.6
+   ],
+   "B.Cu": [
+    8.82,
+    8.57
+   ],
+   "B.Cu_over_nothing": 2.9
+  },
+  "Y_P": {
+   "F.Cu": [
+    2.2,
+    1.2
+   ],
+   "In2.Cu": [
+    19.94,
+    2.3
+   ]
+  },
+  "Z_N": {
+   "F.Cu": [
+    2.09,
+    1.2
+   ],
+   "In2.Cu": [
+    22.23,
+    2.99
+   ]
+  },
+  "Z_P": {
+   "F.Cu": [
+    2.09,
+    1.2
+   ],
+   "In2.Cu": [
+    24.46,
+    3.61
+   ]
+  }
+ },
+ "totals": {
+  "F.Cu": [
+   1531.7,
+   183.0
+  ],
+  "In2.Cu": [
+   2802.3,
+   183.9
+  ],
+  "B.Cu": [
+   1018.0,
+   304.1
+  ]
+ }
+}

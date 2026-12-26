@@ -1,0 +1,27 @@
+{
+ "name": "round2",
+ "design": "kicad/design.py",
+ "board": "study-rev-a1/round2/round2.kicad_pcb",
+ "parts": 226,
+ "differs_from_rev_a": [],
+ "handled": {},
+ "changes_not_modeled": [],
+ "substitutions": [
+  {
+   "file": "gate/numerics.py",
+   "old": "capture_output=True, text=True, timeout=1200, cwd=td)",
+   "new": "capture_output=True, text=True, timeout=int(os.environ.get(\"CC_DECK_TIMEOUT\", \"1200\")), cwd=td)",
+   "why": "numerics.py: the per-deck time limit can be set from the environment (CC_DECK_TIMEOUT, seconds); a deck that hits it is reported as not run",
+   "kind": "run time"
+  }
+ ],
+ "bridge_candidates": {
+  "file": "study-rev-a1/round2/round2.kicad_pcb",
+  "read": "287 pads, 0 with a via; 153 neighbor pairs; 4 close pairs",
+  "pads": 287,
+  "neighbor_pairs": 153,
+  "close_pairs": 4,
+  "pads_with_via": 0
+ },
+ "part_numbers_only": []
+}

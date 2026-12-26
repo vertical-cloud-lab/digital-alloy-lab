@@ -1,0 +1,285 @@
+{
+ "command": "kicad-cli pcb drc --schematic-parity --severity-all --format json (KiCad 9.0.8)",
+ "round4": {
+  "violations": 22,
+  "unconnected": 0,
+  "parity": 0
+ },
+ "round6": {
+  "violations": 22,
+  "unconnected": 0,
+  "parity": 0,
+  "by_type": {
+   "warning copper_sliver": 2,
+   "warning silk_over_copper": 8,
+   "warning silk_edge_clearance": 11,
+   "warning track_dangling": 1
+  }
+ },
+ "identical_violation_lists": true,
+ "round6_violations": [
+  [
+   "copper_sliver",
+   []
+  ],
+  [
+   "copper_sliver",
+   []
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment on F.Silkscreen",
+     53.2,
+     26.05
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment on F.Silkscreen",
+     53.2,
+     42.45
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment on F.Silkscreen",
+     101.09,
+     26.05
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment on F.Silkscreen",
+     101.09,
+     42.45
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment of J3 on F.Silkscreen",
+     90.58,
+     90.69
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment of J3 on F.Silkscreen",
+     94.33,
+     90.69
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment of J4 on F.Silkscreen",
+     118.17,
+     90.69
+    ]
+   ]
+  ],
+  [
+   "silk_over_copper",
+   [
+    [
+     "Segment of J4 on F.Silkscreen",
+     121.93,
+     90.69
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J3 on F.Silkscreen",
+     90.58,
+     90.69
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J3 on F.Silkscreen",
+     107.42,
+     100.11
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     77.0,
+     100.0
+    ],
+    [
+     "Segment of J2 on F.Silkscreen",
+     10.39,
+     100.58
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     77.0,
+     100.0
+    ],
+    [
+     "Segment of J2 on F.Silkscreen",
+     63.61,
+     86.04
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J1 on F.Silkscreen",
+     147.21,
+     98.61
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J1 on F.Silkscreen",
+     148.96,
+     100.11
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J1 on F.Silkscreen",
+     152.29,
+     98.61
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J1 on F.Silkscreen",
+     154.04,
+     100.11
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Rectangle of J1 on F.Silkscreen",
+     144.31,
+     87.89
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J4 on F.Silkscreen",
+     118.17,
+     90.69
+    ]
+   ]
+  ],
+  [
+   "silk_edge_clearance",
+   [
+    [
+     "Segment on Edge.Cuts",
+     166.0,
+     100.0
+    ],
+    [
+     "Segment of J4 on F.Silkscreen",
+     138.83,
+     100.11
+    ]
+   ]
+  ],
+  [
+   "track_dangling",
+   [
+    [
+     "Track [+3V3] on In2.Cu, length 0.1003 mm",
+     81.18,
+     30.1
+    ]
+   ]
+  ]
+ ]
+}

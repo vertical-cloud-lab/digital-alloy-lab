@@ -1,0 +1,815 @@
+{
+ "board": "<board>",
+ "fitted_capacitors": 61,
+ "no_rating_found": [],
+ "no_voltage_across": [
+  "C32"
+ ],
+ "under_2x": [],
+ "lowest": {
+  "ref": "C6",
+  "nets": [
+   "BUCK_BST",
+   "BUCK_SW"
+  ],
+  "rated_V": 50.0,
+  "at_most_V": 24.0,
+  "rated_over_voltage": 2.08
+ },
+ "rows": [
+  {
+   "ref": "C1",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "bom_text": "33uF 100V",
+   "lcsc": "C45162",
+   "rated_V": 100.0,
+   "at_most_V": 24.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C2",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "bom_text": "2.2uF 100V",
+   "lcsc": "C55151",
+   "rated_V": 100.0,
+   "at_most_V": 24.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C3",
+   "nets": [
+    "+24V",
+    "GND"
+   ],
+   "bom_text": "2.2uF 100V",
+   "lcsc": "C55151",
+   "rated_V": 100.0,
+   "at_most_V": 24.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C4",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "bom_text": "22uF",
+   "lcsc": "C12891",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C5",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "bom_text": "22uF",
+   "lcsc": "C12891",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C6",
+   "nets": [
+    "BUCK_BST",
+    "BUCK_SW"
+   ],
+   "bom_text": "2.2nF",
+   "lcsc": "C1604",
+   "rated_V": 50.0,
+   "at_most_V": 24.0,
+   "how": "a buck converter node: at most the 24 V input",
+   "rated_over_voltage": 2.08
+  },
+  {
+   "ref": "C7",
+   "nets": [
+    "+5V",
+    "BUCK_RR"
+   ],
+   "bom_text": "3.3nF",
+   "lcsc": "C1613",
+   "rated_V": 50.0,
+   "at_most_V": 24.0,
+   "how": "a buck converter node: at most the 24 V input",
+   "rated_over_voltage": 2.08
+  },
+  {
+   "ref": "C8",
+   "nets": [
+    "BUCK_FB",
+    "BUCK_RR"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 24.0,
+   "how": "a buck converter node: at most the 24 V input",
+   "rated_over_voltage": 2.08
+  },
+  {
+   "ref": "C10",
+   "nets": [
+    "GND",
+    "VSYS"
+   ],
+   "bom_text": "10uF",
+   "lcsc": "C15850",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C14",
+   "nets": [
+    "WDS_C",
+    "WDS_RC"
+   ],
+   "bom_text": "1nF C0G",
+   "lcsc": "C106246",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C15",
+   "nets": [
+    "GND",
+    "WD_CLR"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C16",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C17",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C18",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "bom_text": "10uF",
+   "lcsc": "C15850",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C19",
+   "nets": [
+    "+5V_H",
+    "GND_H"
+   ],
+   "bom_text": "10uF",
+   "lcsc": "C15850",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C20",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "22uF",
+   "lcsc": "C12891",
+   "rated_V": 25.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 7.58
+  },
+  {
+   "ref": "C22",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C23",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C24",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C25",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C26",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C27",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C28",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C29",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C30",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C31",
+   "nets": [
+    "+3V3_H",
+    "GND_H"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C32",
+   "nets": [
+    "CHASSIS",
+    "GND_H"
+   ],
+   "bom_text": "4.7nF 1kV",
+   "lcsc": "C9192",
+   "rated_V": 1000.0,
+   "at_most_V": 0.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": null
+  },
+  {
+   "ref": "C33",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "bom_text": "10uF",
+   "lcsc": "C15850",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C34",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "bom_text": "10uF 25V",
+   "lcsc": "C15850",
+   "rated_V": 25.0,
+   "at_most_V": 12.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 2.08
+  },
+  {
+   "ref": "C35",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "bom_text": "1uF",
+   "lcsc": "C28323",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C36",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "10uF",
+   "lcsc": "C15850",
+   "rated_V": 25.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 5.0
+  },
+  {
+   "ref": "C37",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C38",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C39",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C40",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "1uF",
+   "lcsc": "C28323",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C41",
+   "nets": [
+    "GND_L",
+    "VREF_2V5"
+   ],
+   "bom_text": "1uF",
+   "lcsc": "C28323",
+   "rated_V": 50.0,
+   "at_most_V": 2.5,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 20.0
+  },
+  {
+   "ref": "C42",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C43",
+   "nets": [
+    "GND_L",
+    "OPA_IN"
+   ],
+   "bom_text": "1nF C0G",
+   "lcsc": "C106246",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "a LASER-domain signal: at most the 12 V rail",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C44",
+   "nets": [
+    "OPA_FB",
+    "OPA_OUT"
+   ],
+   "bom_text": "22pF C0G",
+   "lcsc": "C1653",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "a LASER-domain signal: at most the 12 V rail",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C45",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C46",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "bom_text": "1uF 25V",
+   "lcsc": "C28323",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C47",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C48",
+   "nets": [
+    "+5V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C49",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "bom_text": "1uF 25V",
+   "lcsc": "C28323",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C50",
+   "nets": [
+    "+12V_L",
+    "GND_L"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 12.0,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 4.17
+  },
+  {
+   "ref": "C52",
+   "nets": [
+    "WDH_C",
+    "WDH_RC"
+   ],
+   "bom_text": "100nF X7R",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C53",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C54",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C60",
+   "nets": [
+    "HBP_C",
+    "HBP_RC"
+   ],
+   "bom_text": "1uF 50V X7R",
+   "lcsc": "C1848",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C61",
+   "nets": [
+    "DW_C",
+    "DW_RC"
+   ],
+   "bom_text": "1uF 50V X7R",
+   "lcsc": "C1848",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C62",
+   "nets": [
+    "DW_C",
+    "DW_JP"
+   ],
+   "bom_text": "3.3uF 50V X7R",
+   "lcsc": "C342695",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C63",
+   "nets": [
+    "FAULT_F",
+    "GND"
+   ],
+   "bom_text": "1nF C0G",
+   "lcsc": "C106246",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C64",
+   "nets": [
+    "BTN_RC",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 5.0,
+   "how": "a logic signal: at most the 5 V rail",
+   "rated_over_voltage": 10.0
+  },
+  {
+   "ref": "C65",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C66",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C67",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C68",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C69",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C70",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C71",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  },
+  {
+   "ref": "C72",
+   "nets": [
+    "+3V3",
+    "GND"
+   ],
+   "bom_text": "100nF",
+   "lcsc": "C14663",
+   "rated_V": 50.0,
+   "at_most_V": 3.3,
+   "how": "rail to rail or ground, from the net names",
+   "rated_over_voltage": 15.15
+  }
+ ],
+ "completed_by_cap_ratings_new_parts": []
+}

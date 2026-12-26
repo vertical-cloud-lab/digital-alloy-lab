@@ -1,0 +1,353 @@
+{
+ "rows": [
+  {
+   "conn": "J1",
+   "pin": "1 +24V_IN",
+   "fault": "open",
+   "effect": "board off; with USB in, the Pico and the logic stay up (USB-only state): gate and 0-10 V at 0 V, LASER_PG low",
+   "outcome": "safe",
+   "basis": "files",
+   "known": ""
+  },
+  {
+   "conn": "J1",
+   "pin": "2 GND",
+   "fault": "open",
+   "effect": "the board keeps running: its 0.1 to 0.2 A returns through R37, the box and PE, and through the USB shield",
+   "outcome": "unnoticed",
+   "basis": "files",
+   "known": "C9"
+  },
+  {
+   "conn": "J1",
+   "pin": "1-2",
+   "fault": "shorted in the cable or plug",
+   "effect": "not through the board: the cabinet supply's 10 A (15 A for 2 to 3 s at a time) through 20 AWG cores, and no DC fuse in the feed",
+   "outcome": "damage (cable, off-board)",
+   "basis": "files",
+   "known": "C1"
+  },
+  {
+   "conn": "J1",
+   "pin": "1-2",
+   "fault": "swapped",
+   "effect": "+24 V on board GND: 7 to 10 A through R37 (0805 jumper), 4 to 5 A through the USB ground; F1 and D1 are not in the loop",
+   "outcome": "damage (R37, USB cable, the Pi's ground)",
+   "basis": "j1_reversed.py",
+   "known": "C1"
+  },
+  {
+   "conn": "J1",
+   "pin": "1",
+   "fault": "plugged live",
+   "effect": "13 to 53 % of F1's melting figure per plug",
+   "outcome": "safe",
+   "basis": "f1_hotplug.py (simulated)",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "1-3 FIN1-FIN3",
+   "fault": "normal, on",
+   "effect": "3.2 / 4.2 / 5.2 mA, 0.13 W at most in a 0.25 W resistor",
+   "outcome": "safe",
+   "basis": "calculated",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "1-3",
+   "fault": "reversed against 0V_F",
+   "effect": "6.0 mA through the 1N4148W, 0.17 W in the resistor; the LEDs see 0.7 V",
+   "outcome": "safe",
+   "basis": "calculated",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "1-3",
+   "fault": "open, or shorted to 0V_F or the shield",
+   "effect": "input off: no permit (IN1, IN2) or SAFETY_OK false (IN3). A short to 0 V also shorts the 24 V source behind it, which has no fuse",
+   "outcome": "safe for the board",
+   "basis": "files",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "1-2 FIN1-FIN2",
+   "fault": "shorted together",
+   "effect": "each input follows the other, so P1 becomes O2_OK OR valve-open instead of AND: with the valve open and the oxygen high, P1 reads true",
+   "outcome": "unsafe",
+   "basis": "files",
+   "known": "in the gate review's fault list as 'the two bridged'"
+  },
+  {
+   "conn": "J4",
+   "pin": "1-3",
+   "fault": "shorted to a +24 V core",
+   "effect": "the input reads on whatever its source does",
+   "outcome": "unsafe",
+   "basis": "files",
+   "known": "same class as the row above"
+  },
+  {
+   "conn": "J4",
+   "pin": "2 FIN2",
+   "fault": "valve G-04 switched off with no diode across its coil",
+   "effect": "0.4 to 2 kV across R42, 3 to 97 mJ in it, for 0.05 to 1 ms each time",
+   "outcome": "damage (R42, in time)",
+   "basis": "in2_coil_kick.py (simulated)",
+   "known": "C15"
+  },
+  {
+   "conn": "J4",
+   "pin": "4 FIN4",
+   "fault": "normal, 3.0 / 3.3 / 5.0 V high level",
+   "effect": "3.8 / 4.5 / 8.1 mA; the opto has to sink 0.33 mA",
+   "outcome": "safe",
+   "basis": "calculated",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "3-4 FIN3-FIN4, or 4 to +24 V",
+   "fault": "shorted",
+   "effect": "49 mA (LED limit 50 mA) and 1.1 W in a 0.25 W resistor (up to 1.6 W at 28.8 V); 24 V also reaches the heartbeat source's output pin",
+   "outcome": "damage (R44, U44, the heartbeat source)",
+   "basis": "calculated",
+   "known": "C6"
+  },
+  {
+   "conn": "J4",
+   "pin": "4 FIN4",
+   "fault": "open, shorted to 0V_F, or stuck high",
+   "effect": "no falling edges: P2 drops within 169 to 324 ms",
+   "outcome": "safe",
+   "basis": "limits_and_timing.py",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "5 0V_F",
+   "fault": "open",
+   "effect": "all four inputs dark",
+   "outcome": "safe",
+   "basis": "files",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "plug",
+   "fault": "the laser's 4-pin plug put in J4 (two positions fit)",
+   "effect": "the laser's inputs meet resistors and LEDs; J4 drives nothing",
+   "outcome": "safe",
+   "basis": "files; header type from LCSC's part record",
+   "known": ""
+  },
+  {
+   "conn": "J4",
+   "pin": "plug",
+   "fault": "J4's 5-pin plug offered to J3",
+   "effect": "does not enter: the header is the closed type, 4 positions",
+   "outcome": "safe",
+   "basis": "LCSC's part record and photo for C441184",
+   "known": ""
+  },
+  {
+   "conn": "J3",
+   "pin": "1 GATE_OUT",
+   "fault": "shorted to GND_L (pin 2) while the gate is high",
+   "effect": "1.21 / 1.49 / 1.82 W in R34, a 0.1 W part; it burns open and the gate is dead",
+   "outcome": "damage (R34), then safe",
+   "basis": "calculated",
+   "known": "C5"
+  },
+  {
+   "conn": "J3",
+   "pin": "1 GATE_OUT",
+   "fault": "a laser input of 50 ohm",
+   "effect": "4.1 V at the laser, 664 mW in R34",
+   "outcome": "damage (R34)",
+   "basis": "calculated",
+   "known": "a 50 ohm input would be C5 again"
+  },
+  {
+   "conn": "J3",
+   "pin": "1 GATE_OUT",
+   "fault": "a laser input of 2000 ohm",
+   "effect": "11.6 V at the laser, 3 mW in R34",
+   "outcome": "safe",
+   "basis": "calculated",
+   "known": "IPG's guide: 6 mA sink, 5 to 24 V"
+  },
+  {
+   "conn": "J3",
+   "pin": "1 GATE_OUT",
+   "fault": "a laser input of 4000 ohm",
+   "effect": "11.9 V at the laser, 1 mW in R34",
+   "outcome": "safe",
+   "basis": "calculated",
+   "known": "IPG's guide: 6 mA sink, 5 to 24 V"
+  },
+  {
+   "conn": "J3",
+   "pin": "1 GATE_OUT",
+   "fault": "open",
+   "effect": "the laser's modulation input is left to itself",
+   "outcome": "unknown",
+   "basis": "document",
+   "known": "C11: measure the open input on arrival"
+  },
+  {
+   "conn": "J3",
+   "pin": "3 AOUT",
+   "fault": "shorted to GND_L (pin 2 or 4) at a high set point",
+   "effect": "the amplifier limits at about 65 mA: 0.21 W in R29, a 0.1 W part, and PS2 at about 103 to 119 mA against its 83 mA rating",
+   "outcome": "damage (R29 in time; PS2 overloaded)",
+   "basis": "calculated",
+   "known": "C22"
+  },
+  {
+   "conn": "J3",
+   "pin": "3 AOUT",
+   "fault": "open",
+   "effect": "the laser's analog input is left to itself",
+   "outcome": "unknown",
+   "basis": "document",
+   "known": "C11"
+  },
+  {
+   "conn": "J3",
+   "pin": "2, 4 GND_L",
+   "fault": "one open",
+   "effect": "the other carries both returns",
+   "outcome": "unnoticed",
+   "basis": "files",
+   "known": ""
+  },
+  {
+   "conn": "J3",
+   "pin": "1, 3",
+   "fault": "24 V put on the pin by a wiring error at the laser end",
+   "effect": "D11 (15 V) or D10 (12 V) conducts with the laser side's supply behind it, if GND_L finds that supply's return",
+   "outcome": "damage (D10 or D11)",
+   "basis": "suspected",
+   "known": "meter the harness at the laser end before it meets the laser"
+  },
+  {
+   "conn": "J3",
+   "pin": "plug",
+   "fault": "plugged or pulled live",
+   "effect": "gate low and output at its set point through 100 and 49.9 ohm: no stress on the board. What the laser does when its inputs open with emission on is not public",
+   "outcome": "unknown",
+   "basis": "document",
+   "known": "C11"
+  },
+  {
+   "conn": "J2",
+   "pin": "CLK, SYNC, X or Y pair",
+   "fault": "one wire or the pair open",
+   "effect": "the head gets no valid frame or one dead channel; whether its status word shows that is not public. Nothing in hardware ties the gate to it",
+   "outcome": "unknown",
+   "basis": "document",
+   "known": "C8: pull each pair once at bring-up and watch STATUS and the firmware"
+  },
+  {
+   "conn": "J2",
+   "pin": "CLK, SYNC, X or Y pair",
+   "fault": "the two wires shorted together",
+   "effect": "the driver's limit is up to 250 mA: 0.82 W in a 0.6 W package with no thermal shutdown in its data sheet, and PS1 (200 mA) overloaded, so the head side sags; STATUS then reads all ones and the firmware stops",
+   "outcome": "damage (driver, PS1, in time)",
+   "basis": "data sheet, calculated",
+   "known": "C22"
+  },
+  {
+   "conn": "J2",
+   "pin": "ST pair",
+   "fault": "open or head off",
+   "effect": "fail-safe bias 268 mV: STATUS reads all ones, the firmware refuses to arm",
+   "outcome": "safe",
+   "basis": "link_and_analog.py",
+   "known": ""
+  },
+  {
+   "conn": "J2",
+   "pin": "ST pair",
+   "fault": "head on, board off",
+   "effect": "the head's driver feeds +3V3_H backwards through R21 and R22 (680 ohm each): 2 mA at most, so the rail floats to about 1 V and the drivers, whose enables are tied to that rail, are starved rather than driving",
+   "outcome": "safe",
+   "basis": "estimate",
+   "known": "bench: +3V3_H at TP30 with only the head powered"
+  },
+  {
+   "conn": "J2",
+   "pin": "any line",
+   "fault": "shorted to the shell or the cable's shield",
+   "effect": "GND_H is tied to the box only through 1 Mohm and 4.7 nF, so no current flows",
+   "outcome": "unnoticed",
+   "basis": "files",
+   "known": ""
+  },
+  {
+   "conn": "J2",
+   "pin": "5, 18 (Z)",
+   "fault": "as built",
+   "effect": "not driven (U37 and D24 not fitted); SCANLAB marks them do-not-connect without the z option",
+   "outcome": "safe",
+   "basis": "files, document",
+   "known": ""
+  },
+  {
+   "conn": "J2",
+   "pin": "plug",
+   "fault": "plugged live",
+   "effect": "the shell meets first and both chassis are at PE; the lines are RS-485 pins (15 V absolute) behind SM712 diodes",
+   "outcome": "safe",
+   "basis": "data sheet",
+   "known": ""
+  },
+  {
+   "conn": "J9",
+   "pin": "1-2",
+   "fault": "shorted, or the button stuck",
+   "effect": "the latch clocks only on the press's edge: no RESET is possible after the next permit loss",
+   "outcome": "safe",
+   "basis": "files",
+   "known": ""
+  },
+  {
+   "conn": "J9",
+   "pin": "1 BTN_RC",
+   "fault": "a wire leaving the box",
+   "effect": "a logic input with 10 kohm and 100 nF and no series resistor or clamp: an 8 kV contact discharge (150 pF) lifts it by about 12 V against a 6.5 V absolute maximum",
+   "outcome": "damage (U53) if the wire leaves the box",
+   "basis": "calculated",
+   "known": "keep the button and its wires on the box itself"
+  },
+  {
+   "conn": "USB",
+   "pin": "shield and ground",
+   "fault": "as wired",
+   "effect": "ties board GND to the Pi's ground, which PR 506 ties to the cabinet's 0 V: a third return path, and the fault path of a swapped J1",
+   "outcome": "unnoticed",
+   "basis": "files",
+   "known": "C1, C9"
+  },
+  {
+   "conn": "USB",
+   "pin": "plug",
+   "fault": "plugged or pulled live",
+   "effect": "D3 keeps the board's +5 V and the USB supply apart; the Pico's VBUS pin is not connected on the board",
+   "outcome": "safe",
+   "basis": "files",
+   "known": ""
+  }
+ ],
+ "counts": {
+  "safe": 18,
+  "unnoticed": 4,
+  "damage": 10,
+  "unsafe": 2,
+  "unknown": 4
+ }
+}

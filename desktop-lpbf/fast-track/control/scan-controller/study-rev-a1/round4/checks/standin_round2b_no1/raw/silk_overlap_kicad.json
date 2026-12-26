@@ -1,0 +1,64 @@
+{
+ "silk_overlap_hits": 119,
+ "by_kind": {
+  "outline or other shape against reference text": 74,
+  "outline or other shape against outline or other shape": 27,
+  "reference text against reference text": 13,
+  "other text against reference text": 5
+ },
+ "reference_texts_touching_another_reference_text": 26,
+ "pairs": [
+  [
+   "C14",
+   "R10"
+  ],
+  [
+   "C18",
+   "D61"
+  ],
+  [
+   "C34",
+   "U22"
+  ],
+  [
+   "C42",
+   "U25"
+  ],
+  [
+   "C43",
+   "Q1"
+  ],
+  [
+   "C47",
+   "R31"
+  ],
+  [
+   "C62",
+   "C68"
+  ],
+  [
+   "C64",
+   "SW2"
+  ],
+  [
+   "C67",
+   "R61"
+  ],
+  [
+   "D10",
+   "TP43"
+  ],
+  [
+   "D11",
+   "TP44"
+  ],
+  [
+   "R14",
+   "R16"
+  ],
+  [
+   "R27",
+   "R28"
+  ]
+ ]
+}

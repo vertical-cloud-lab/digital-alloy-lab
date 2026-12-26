@@ -1,0 +1,52 @@
+{
+ "board": "round2.kicad_pcb",
+ "pad": "J3.2",
+ "pad_xy": [
+  97.09,
+  92.0
+ ],
+ "walls": [
+  "Edge",
+  "Isolation barrier",
+  "Isolation barrier B1",
+  "Isolation barrier B2",
+  "Isolation barrier B3",
+  "Isolation barrier under PS1",
+  "Isolation barrier under PS2",
+  "Isolation barrier under U32",
+  "Notch"
+ ],
+ "regions": 4,
+ "pad_region": 2,
+ "pad_region_bbox": [
+  74.75,
+  50.27,
+  113.0,
+  99.35
+ ],
+ "nets": {
+  "CHASSIS": {
+   "pads": 13,
+   "in_pad_region": [],
+   "regions": {
+    "0": [
+     "C32.2",
+     "J2.0",
+     "MH2.1",
+     "R23.2"
+    ]
+   }
+  },
+  "CHASSIS_E": {
+   "pads": 11,
+   "in_pad_region": [],
+   "regions": {
+    "1": [
+     "C51.2",
+     "MH3.1",
+     "R37.2"
+    ]
+   }
+  }
+ }
+}

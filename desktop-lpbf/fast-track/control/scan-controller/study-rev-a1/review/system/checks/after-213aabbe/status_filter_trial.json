@@ -1,0 +1,274 @@
+{
+ "as PR 556 is: a fault at the first poll that finds the frame bad": {
+  "the frame wrong at 1, 2 and 3 ticks running, 20 ms into a list": [
+   {
+    "fault": "HEAD_STATUS",
+    "armed_after": false,
+    "list_end": "FAULT",
+    "frames_run": 2071,
+    "frames_planned": 86926,
+    "frames_after": 100,
+    "gate_on_frames_after": 100,
+    "bad_ticks_running": 1,
+    "fault_right_after": "HEAD_STATUS"
+   },
+   {
+    "fault": "HEAD_STATUS",
+    "armed_after": false,
+    "list_end": "FAULT",
+    "frames_run": 2071,
+    "frames_planned": 86926,
+    "frames_after": 100,
+    "gate_on_frames_after": 100,
+    "bad_ticks_running": 2,
+    "fault_right_after": "HEAD_STATUS"
+   },
+   {
+    "fault": "HEAD_STATUS",
+    "armed_after": false,
+    "list_end": "FAULT",
+    "frames_run": 2071,
+    "frames_planned": 86926,
+    "frames_after": 100,
+    "gate_on_frames_after": 100,
+    "bad_ticks_running": 3,
+    "fault_right_after": "HEAD_STATUS"
+   }
+  ],
+  "the head dies and stays dead, 20 ms into a list": {
+   "fault": "HEAD_STATUS",
+   "armed_after": false,
+   "list_end": "FAULT",
+   "frames_run": 2071,
+   "frames_planned": 86926,
+   "frames_after": 100,
+   "gate_on_frames_after": 100,
+   "ms_until_the_list_stopped": 2
+  },
+  "the frame wrong while three packets arrive inside one millisecond": {
+   "fault": "HEAD_STATUS",
+   "armed_after": false,
+   "list_end": "FAULT",
+   "frames_run": 1971,
+   "frames_planned": 86926,
+   "frames_after": 0,
+   "gate_on_frames_after": 0,
+   "fault_right_after": "HEAD_STATUS"
+  },
+  "the frame wrong at every other tick for the whole list": {
+   "fault": "HEAD_STATUS",
+   "armed_after": false,
+   "list_end": "FAULT",
+   "frames_run": 2071,
+   "frames_planned": 86926,
+   "frames_after": 100,
+   "gate_on_frames_after": 100,
+   "ticks": 2,
+   "ticks_with_a_bad_frame": 1
+  },
+  "the frame wrong at one tick in the pause between two lists, armed": {
+   "armed_before": true,
+   "fault_after_the_bad_tick": "HEAD_STATUS",
+   "armed_after": false,
+   "next_list": "refused: controller fault HEAD_STATUS: reset_fault() first"
+  },
+  "the frame wrong at the moment ARM is asked for": {
+   "arm_with_the_frame_bad": "refused: ARM: NAK HEAD",
+   "asked_again_with_the_frame_good": "accepted",
+   "fault": "none"
+  }
+ },
+ "trial 1: a fault when three polls running find the frame bad": {
+  "the frame wrong at 1, 2 and 3 ticks running, 20 ms into a list": [
+   {
+    "fault": "none",
+    "armed_after": true,
+    "list_end": "END",
+    "frames_run": 86926,
+    "frames_planned": 86926,
+    "frames_after": 84955,
+    "gate_on_frames_after": 82225,
+    "bad_ticks_running": 1,
+    "fault_right_after": "none"
+   },
+   {
+    "fault": "none",
+    "armed_after": true,
+    "list_end": "END",
+    "frames_run": 86926,
+    "frames_planned": 86926,
+    "frames_after": 84955,
+    "gate_on_frames_after": 82225,
+    "bad_ticks_running": 2,
+    "fault_right_after": "none"
+   },
+   {
+    "fault": "HEAD_STATUS",
+    "armed_after": false,
+    "list_end": "FAULT",
+    "frames_run": 2271,
+    "frames_planned": 86926,
+    "frames_after": 300,
+    "gate_on_frames_after": 300,
+    "bad_ticks_running": 3,
+    "fault_right_after": "HEAD_STATUS"
+   }
+  ],
+  "the head dies and stays dead, 20 ms into a list": {
+   "fault": "HEAD_STATUS",
+   "armed_after": false,
+   "list_end": "FAULT",
+   "frames_run": 2271,
+   "frames_planned": 86926,
+   "frames_after": 300,
+   "gate_on_frames_after": 300,
+   "ms_until_the_list_stopped": 4
+  },
+  "the frame wrong while three packets arrive inside one millisecond": {
+   "fault": "HEAD_STATUS",
+   "armed_after": false,
+   "list_end": "FAULT",
+   "frames_run": 1973,
+   "frames_planned": 86926,
+   "frames_after": 2,
+   "gate_on_frames_after": 2,
+   "fault_right_after": "HEAD_STATUS"
+  },
+  "the frame wrong at every other tick for the whole list": {
+   "fault": "none",
+   "armed_after": true,
+   "list_end": "END",
+   "frames_run": 86926,
+   "frames_planned": 86926,
+   "frames_after": 84955,
+   "gate_on_frames_after": 82225,
+   "ticks": 850,
+   "ticks_with_a_bad_frame": 425
+  },
+  "the frame wrong at one tick in the pause between two lists, armed": {
+   "armed_before": true,
+   "fault_after_the_bad_tick": "none",
+   "armed_after": true,
+   "next_list": "accepted"
+  },
+  "the frame wrong at the moment ARM is asked for": {
+   "arm_with_the_frame_bad": "refused: ARM: NAK HEAD",
+   "asked_again_with_the_frame_good": "accepted",
+   "fault": "none"
+  }
+ },
+ "trial 2: a fault when every poll for 2 ms has found the frame bad (three 1 ms ticks)": {
+  "the frame wrong at 1, 2 and 3 ticks running, 20 ms into a list": [
+   {
+    "fault": "none",
+    "armed_after": true,
+    "list_end": "END",
+    "frames_run": 86926,
+    "frames_planned": 86926,
+    "frames_after": 84955,
+    "gate_on_frames_after": 82225,
+    "bad_ticks_running": 1,
+    "fault_right_after": "none"
+   },
+   {
+    "fault": "none",
+    "armed_after": true,
+    "list_end": "END",
+    "frames_run": 86926,
+    "frames_planned": 86926,
+    "frames_after": 84955,
+    "gate_on_frames_after": 82225,
+    "bad_ticks_running": 2,
+    "fault_right_after": "none"
+   },
+   {
+    "fault": "HEAD_STATUS",
+    "armed_after": false,
+    "list_end": "FAULT",
+    "frames_run": 2271,
+    "frames_planned": 86926,
+    "frames_after": 300,
+    "gate_on_frames_after": 300,
+    "bad_ticks_running": 3,
+    "fault_right_after": "HEAD_STATUS"
+   }
+  ],
+  "the head dies and stays dead, 20 ms into a list": {
+   "fault": "HEAD_STATUS",
+   "armed_after": false,
+   "list_end": "FAULT",
+   "frames_run": 2271,
+   "frames_planned": 86926,
+   "frames_after": 300,
+   "gate_on_frames_after": 300,
+   "ms_until_the_list_stopped": 4
+  },
+  "the frame wrong while three packets arrive inside one millisecond": {
+   "fault": "none",
+   "armed_after": true,
+   "list_end": "END",
+   "frames_run": 86926,
+   "frames_planned": 86926,
+   "frames_after": 84955,
+   "gate_on_frames_after": 82225,
+   "fault_right_after": "none"
+  },
+  "the frame wrong at every other tick for the whole list": {
+   "fault": "none",
+   "armed_after": true,
+   "list_end": "END",
+   "frames_run": 86926,
+   "frames_planned": 86926,
+   "frames_after": 84955,
+   "gate_on_frames_after": 82225,
+   "ticks": 850,
+   "ticks_with_a_bad_frame": 425
+  },
+  "the frame wrong at one tick in the pause between two lists, armed": {
+   "armed_before": true,
+   "fault_after_the_bad_tick": "none",
+   "armed_after": true,
+   "next_list": "accepted"
+  },
+  "the frame wrong at the moment ARM is asked for": {
+   "arm_with_the_frame_bad": "refused: ARM: NAK HEAD",
+   "asked_again_with_the_frame_good": "accepted",
+   "fault": "none"
+  }
+ },
+ "summary": {
+  "as PR 556 is: a fault at the first poll that finds the frame bad": {
+   "one bad tick": "HEAD_STATUS",
+   "two running": "HEAD_STATUS",
+   "three running": "HEAD_STATUS",
+   "head dies: gate-on frames after": 100,
+   "head dies: ms until the list stopped": 2,
+   "three packets inside one ms": "HEAD_STATUS",
+   "every other tick bad, whole list": "HEAD_STATUS",
+   "one bad tick in the pause: next list": "refused: controller fault HEAD_STATUS: reset_fault() first",
+   "ARM with the frame bad": "refused: ARM: NAK HEAD"
+  },
+  "trial 1: a fault when three polls running find the frame bad": {
+   "one bad tick": "none",
+   "two running": "none",
+   "three running": "HEAD_STATUS",
+   "head dies: gate-on frames after": 300,
+   "head dies: ms until the list stopped": 4,
+   "three packets inside one ms": "HEAD_STATUS",
+   "every other tick bad, whole list": "none",
+   "one bad tick in the pause: next list": "accepted",
+   "ARM with the frame bad": "refused: ARM: NAK HEAD"
+  },
+  "trial 2: a fault when every poll for 2 ms has found the frame bad (three 1 ms ticks)": {
+   "one bad tick": "none",
+   "two running": "none",
+   "three running": "HEAD_STATUS",
+   "head dies: gate-on frames after": 300,
+   "head dies: ms until the list stopped": 4,
+   "three packets inside one ms": "none",
+   "every other tick bad, whole list": "none",
+   "one bad tick in the pause: next list": "accepted",
+   "ARM with the frame bad": "refused: ARM: NAK HEAD"
+  }
+ }
+}

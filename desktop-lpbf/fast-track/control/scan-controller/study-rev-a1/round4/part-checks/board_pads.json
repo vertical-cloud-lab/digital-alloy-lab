@@ -1,0 +1,439 @@
+{
+ "Q2": {
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "x": 82.3625,
+  "y": 78.95,
+  "rot": 0.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -0.9375,
+    "y": -0.95,
+    "rot": 0.0,
+    "w": 1.475,
+    "h": 0.6,
+    "net": "NARM"
+   },
+   {
+    "num": "2",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -0.9375,
+    "y": 0.95,
+    "rot": 0.0,
+    "w": 1.475,
+    "h": 0.6,
+    "net": "GND_L"
+   },
+   {
+    "num": "3",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 0.9375,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 1.475,
+    "h": 0.6,
+    "net": "ARM_L"
+   }
+  ]
+ },
+ "U20": {
+  "footprint": "Package_DIP:SMDIP-8_W9.53mm",
+  "x": 101.9,
+  "y": 50.0,
+  "rot": -90.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": -3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "unconnected-(U20-NC-Pad1)"
+   },
+   {
+    "num": "2",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": -1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "OPTO_G_A"
+   },
+   {
+    "num": "3",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": 1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "GND"
+   },
+   {
+    "num": "4",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": 3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "unconnected-(U20-NC-Pad4)"
+   },
+   {
+    "num": "5",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": 3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "GND_L"
+   },
+   {
+    "num": "6",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": 1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "NGATE"
+   },
+   {
+    "num": "7",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": -1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "+5V_L"
+   },
+   {
+    "num": "8",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": -3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "+5V_L"
+   }
+  ]
+ },
+ "U50": {
+  "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+  "x": 66.0,
+  "y": 31.0,
+  "rot": 0.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -1.1375,
+    "y": -0.95,
+    "rot": 0.0,
+    "w": 1.325,
+    "h": 0.6,
+    "net": "IN1"
+   },
+   {
+    "num": "2",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -1.1375,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 1.325,
+    "h": 0.6,
+    "net": "IN2"
+   },
+   {
+    "num": "3",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -1.1375,
+    "y": 0.95,
+    "rot": 0.0,
+    "w": 1.325,
+    "h": 0.6,
+    "net": "GND"
+   },
+   {
+    "num": "4",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 1.1375,
+    "y": 0.95,
+    "rot": 0.0,
+    "w": 1.325,
+    "h": 0.6,
+    "net": "P1_OK"
+   },
+   {
+    "num": "5",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 1.1375,
+    "y": -0.95,
+    "rot": 0.0,
+    "w": 1.325,
+    "h": 0.6,
+    "net": "+3V3"
+   }
+  ]
+ },
+ "Q1": {
+  "footprint": "Package_TO_SOT_SMD:SOT-23",
+  "x": 93.525,
+  "y": 73.635,
+  "rot": 0.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -0.9375,
+    "y": -0.95,
+    "rot": 0.0,
+    "w": 1.475,
+    "h": 0.6,
+    "net": "NARM"
+   },
+   {
+    "num": "2",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -0.9375,
+    "y": 0.95,
+    "rot": 0.0,
+    "w": 1.475,
+    "h": 0.6,
+    "net": "GND_L"
+   },
+   {
+    "num": "3",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 0.9375,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 1.475,
+    "h": 0.6,
+    "net": "OPA_IN"
+   }
+  ]
+ },
+ "U21": {
+  "footprint": "Package_DIP:SMDIP-8_W9.53mm",
+  "x": 80.1,
+  "y": 50.0,
+  "rot": -90.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": -3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "unconnected-(U21-NC-Pad1)"
+   },
+   {
+    "num": "2",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": -1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "OPTO_A_A"
+   },
+   {
+    "num": "3",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": 1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "GND"
+   },
+   {
+    "num": "4",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -4.765,
+    "y": 3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "unconnected-(U21-NC-Pad4)"
+   },
+   {
+    "num": "5",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": 3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "GND_L"
+   },
+   {
+    "num": "6",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": 1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "NARM"
+   },
+   {
+    "num": "7",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": -1.27,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "+5V_L"
+   },
+   {
+    "num": "8",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 4.765,
+    "y": -3.81,
+    "rot": 270.0,
+    "w": 2.0,
+    "h": 1.78,
+    "net": "+5V_L"
+   }
+  ]
+ },
+ "J4": {
+  "footprint": "Connector_Phoenix_MC:PhoenixContact_MC_1,5_5-G-3.81_1x05_P3.81mm_Horizontal",
+  "x": 120.88,
+  "y": 92.0,
+  "rot": 0.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "thru_hole",
+    "shape": "roundrect",
+    "x": 0.0,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 2.1,
+    "h": 3.6,
+    "net": "FIN1"
+   },
+   {
+    "num": "2",
+    "type": "thru_hole",
+    "shape": "oval",
+    "x": 3.81,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 2.1,
+    "h": 3.6,
+    "net": "FIN2"
+   },
+   {
+    "num": "3",
+    "type": "thru_hole",
+    "shape": "oval",
+    "x": 7.62,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 2.1,
+    "h": 3.6,
+    "net": "FIN3"
+   },
+   {
+    "num": "4",
+    "type": "thru_hole",
+    "shape": "oval",
+    "x": 11.43,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 2.1,
+    "h": 3.6,
+    "net": "FIN4"
+   },
+   {
+    "num": "5",
+    "type": "thru_hole",
+    "shape": "oval",
+    "x": 15.24,
+    "y": 0.0,
+    "rot": 0.0,
+    "w": 2.1,
+    "h": 3.6,
+    "net": "0V_F"
+   }
+  ]
+ },
+ "C79": {
+  "footprint": "Capacitor_SMD:C_0603_1608Metric",
+  "x": 88.5,
+  "y": 89.9,
+  "rot": 180.0,
+  "layer": "F.Cu",
+  "pads": [
+   {
+    "num": "1",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": -0.775,
+    "y": 0.0,
+    "rot": 180.0,
+    "w": 0.9,
+    "h": 0.95,
+    "net": "GATE_OUT"
+   },
+   {
+    "num": "2",
+    "type": "smd",
+    "shape": "roundrect",
+    "x": 0.775,
+    "y": 0.0,
+    "rot": 180.0,
+    "w": 0.9,
+    "h": 0.95,
+    "net": "GND_L"
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+1. Field solution, three 0.2 tracks with 0.152 gaps on In2
+   with the bottom pour 0.21 under them: middle track C 143.2 pF/m, L 384 nH/m, Z0 51.8 ohm, to a neighbor: C 29.2 pF/m (20.4 %), L 85 nH/m (22.0 %), backward coupling (kc + kl)/4 = 10.6 %; outer to outer C 2.84 pF/m
+   without it (In1 only, 1.065 over them): middle track C 111.1 pF/m, L 683 nH/m, Z0 78.4 ohm, to a neighbor: C 45.2 pF/m (40.7 %), L 343 nH/m (50.2 %), backward coupling (kc + kl)/4 = 22.7 %; outer to outer C 6.68 pF/m
+
+2. Time domain (ngspice): largest disturbance at the victim's receiver while the victim is held low.
+   Lines 140 long; aggressors are 3.3 V steps through 30 ohm into 3 pF (their far ends overshoot, as unterminated lines do)
+   victim, and what runs beside it (measured lengths)                           edge     peak  of 0.8 V  aggressor far end
+   XY_X with XY_Y alone, 119 (the round model's length for this pair)          1.0 ns  0.536 V      67 %             4.41 V
+   XY_X with XY_Y alone, 119 (the round model's length for this pair)          2.5 ns  0.348 V      43 %             4.12 V
+   XY_X with XY_Y alone, 84 (my length)                                        1.0 ns  0.399 V      50 %             4.43 V
+   XY_X with XY_Y alone, 84 (my length)                                        2.5 ns  0.264 V      33 %             4.10 V
+   XY_X between XY_Y (84) and XY_CLK (48), both rising                         1.0 ns  0.579 V      72 %             4.47 V
+   XY_X between XY_Y (84) and XY_CLK (48), both rising                         2.5 ns  0.372 V      47 %             4.10 V
+   XY_CLK between XY_X (48) and XY_Z (25), both rising                         1.0 ns  0.425 V      53 %             4.40 V
+   XY_CLK between XY_X (48) and XY_Z (25), both rising                         2.5 ns  0.230 V      29 %             4.09 V
+   XY_STATUS, received at the Pico, beside XY_Z (87) driven from the Pico      1.0 ns  0.579 V      72 %             4.37 V
+   XY_STATUS, received at the Pico, beside XY_Z (87) driven from the Pico      2.5 ns  0.309 V      39 %             4.06 V
+
+   largest: 0.372 V (47 % of the round model's 0.8 V limit) with 2.5 ns edges, 0.579 V (72 %) with 1 ns edges
+
+3. The clock's own edge with both neighbors switching the other way at the same moment (XY_CLK falls, XY_X and
+   XY_Z rise): how often the clock at the isolator's input crosses each level. Once each means a clean edge.
+   1.0 ns edges: crossings of 0.8 / 1.0 / 1.65 / 2.0 / 2.3 V: 1 / 1 / 1 / 1 / 1   (clock alone: 1 / 1 / 1 / 1 / 1); lowest after the edge -0.72 V, highest ring-back after reaching low 0.26 V
+   2.5 ns edges: crossings of 0.8 / 1.0 / 1.65 / 2.0 / 2.3 V: 1 / 1 / 1 / 1 / 1   (clock alone: 1 / 1 / 1 / 1 / 1); lowest after the edge -0.59 V, highest ring-back after reaching low 0.30 V

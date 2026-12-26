@@ -1,0 +1,2 @@
+only round 4 42 items; 0 outside the two areas: []
+only round 6 59 items; 0 outside the two areas: []

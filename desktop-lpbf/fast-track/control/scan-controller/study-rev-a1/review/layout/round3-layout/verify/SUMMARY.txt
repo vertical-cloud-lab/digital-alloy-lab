@@ -1,0 +1,71 @@
+== 1. reference netlist (design.py + circuit_a1.py)
+design.py: 226 parts, 649 pins on 130 nets
+against the schematic's netlist: 649 connected pins there, 649 here; only in the schematic 0 [], only in design.py 0 []; same grouping: True; pins whose net name differs: 0 []
+round 3: 251 parts, 714 pins on 145 nets
+  added parts 25: C73 C74 C75 C76 C77 D12 R70 R71 R72 R73 R74 R75 R76 R77 R78 R79 R80 R81 R82 R83 R84 U58 U59 U60 U61
+  pins moved to another net 9: {'A1.29': ['IN1', 'IN1_RB'], 'A1.31': ['IN2', 'IN2_RB'], 'A1.32': ['IN3', 'IN3_RB'], 'A1.34': ['IN4', 'IN4_RB'], 'U13.1': ['GATE_REQ', 'GREQ_A'], 'R13.1': ['ARM', 'GATE_B'], 'Q1.1': ['NARM', 'CLAMP_G'], 'U50.1': ['IN1', 'IN1_A'], 'U50.2': ['IN2', 'IN2_A']}
+  values changed: {'R33': ['10k', '1k']}
+  new nets 15: CLAMP_G GATE_B GREQ_A GREQ_B IN1_A IN1_B IN1_RB IN2_A IN2_B IN2_RB IN3_RB IN4_RB P1_OK_B PERMITS_B PERMIT_B; nets gone: []
+== 2. KiCad DRC (parity against rev A's schematic), Gerber netlist against the reference, via checks, differences from round 2
+DRC: errors 0 {} | unconnected 0 | parity 35 | warnings {'copper_sliver': 2, 'silk_over_copper': 87, 'silk_edge_clearance': 12, 'track_dangling': 1}
+    parity: Pad net (IN1_RB) doesn't match net given by schematic (IN1). ['Pad 29 [IN1_RB] of A1 on F.Cu']
+    parity: Pad net (IN2_RB) doesn't match net given by schematic (IN2). ['Pad 31 [IN2_RB] of A1 on F.Cu']
+    parity: Pad net (IN3_RB) doesn't match net given by schematic (IN3). ['Pad 32 [IN3_RB] of A1 on F.Cu']
+    parity: Pad net (IN4_RB) doesn't match net given by schematic (IN4). ['Pad 34 [IN4_RB] of A1 on F.Cu']
+    parity: Pad net (GREQ_A) doesn't match net given by schematic (GATE_REQ). ['Pad 1 [GREQ_A] of U13 on F.Cu']
+    parity: Pad net (CLAMP_G) doesn't match net given by schematic (NARM). ['Pad 1 [CLAMP_G] of Q1 on F.Cu']
+    parity: Pad net (GATE_B) doesn't match net given by schematic (ARM). ['Pad 1 [GATE_B] of R13 on F.Cu']
+    parity: Value (R33) doesn't match symbol value (1k). ['Footprint R33']
+    parity: Pad net (IN1_A) doesn't match net given by schematic (IN1). ['Pad 1 [IN1_A] of U50 on F.Cu']
+    parity: Pad net (IN2_A) doesn't match net given by schematic (IN2). ['Pad 2 [IN2_A] of U50 on F.Cu']
+    parity: Extra footprint ['Footprint R83']
+    parity: Extra footprint ['Footprint C75']
+    parity: Extra footprint ['Footprint U60']
+    parity: Extra footprint ['Footprint U59']
+    parity: Extra footprint ['Footprint R84']
+    parity: Extra footprint ['Footprint R82']
+    parity: Extra footprint ['Footprint R70']
+    parity: Extra footprint ['Footprint R74']
+    parity: Extra footprint ['Footprint C77']
+    parity: Extra footprint ['Footprint R78']
+Gerber netlist: 145 nets, 714 pins, 192 copper groups | shorts 0 | opens 0 | pins missing on the board 0 | board net disagrees with copper 0 | plated holes touching no copper 0
+vias: 376 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 7 | under 0.20: 18 | closest 0.102
+vias beside another net's pad (ring within 0.30 mm): 58 {'0.15-0.20': 43, '0.20-0.25': 11, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 13
+vias between a two-pad part's pads: 25 | within 0.3 mm of the other pad: 11 ['R11', 'R13', 'R16', 'R2', 'R5', 'R52', 'R63', 'C10', 'C12', 'C18', 'C41']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 298
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 16, 'text_height': 199, 'text_thickness': 199}
+mounting holes: other-net tracks, pads or vias under hardware: {'MH4': {'standard washer, 7 mm': 1}} | smallest gap to other copper 0.3 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 12, 'F.Cu': 5, 'In2.Cu': 55} | segments on top of another: 16
+pours: a refill changes 1 of 16 | area before 51981.1696 after 51981.1696 mm2
+against the reference:
+    footprints only a/b: [] ['C73', 'C74', 'C75', 'C76', 'C77', 'D12', 'R70', 'R71', 'R72', 'R73', 'R74', 'R75', 'R76', 'R77', 'R78', 'R79', 'R80', 'R81', 'R82', 'R83', 'R84', 'U58', 'U59', 'U60', 'U61']
+    footprint diffs: 2 Counter({'value': 1, 'fields': 1})
+       {"ref": "R33", "what": "value", "a": "10k", "b": "1k"}
+       {"ref": "R33", "what": "fields", "change": {"Value": ["10k", "1k"]}}
+    pad diffs: 9 Counter({('A1', 'net'): 4, ('U50', 'net'): 2, ('Q1', 'net'): 1, ('R13', 'net'): 1, ('U13', 'net'): 1})
+    vias: a 351 b 376 unchanged 345 moved 1 removed 5 added 30
+      move distance min/median/max: 1.148 1.148 1.148
+      via size changes: Counter({((0.6, 0.6), (0.3, 0.3)): 1})
+      added: [{'net': 'ARM', 'at': [95.0, 22.0], 'dia': 0.6, 'drill': 0.3}, {'net': 'ARM', 'at': [86.5, 20.7], 'dia': 0.6, 'drill': 0.3}, {'net': 'GND', 'at': [101.95, 30.4], 'dia': 0.6, 'drill': 0.3}, {'net': 'GND', 'at': [95.55, 21.
+      removed: [{'net': 'ARM', 'from': [81.22, 41.71], 'to': None, 'dia': [0.6, None], 'drill': [0.3, None]}, {'net': 'IN1', 'from': [135.39, 22.89], 'to': None, 'dia': [0.6, None], 'drill': [0.3, None]}, {'net': 'IN1', 'from': [63.76
+    tracks: a 1662 b 1842 unchanged 1611 removed 51 added 231; nets changed 28
+      added widths {0.4: 23, 0.2: 195, 0.3: 13} removed widths {0.2: 51}
+      added layers {'F.Cu': 163, 'B.Cu': 11, 'In2.Cu': 57} removed layers {'F.Cu': 15, 'In2.Cu': 34, 'B.Cu': 2}
+    zones: [{"net": "GND", "layer": "B.Cu", "what": "fill", "area_a": 7728.54, "area_b": 7736.09, "islands_a": 7, "islands_b": 8, "holes_a": 0, "holes_b": 0}, {"net": "GND", "layer": "F.Cu", "what": "fill", "area_a": 7008.86, "area_b"
+    drawings only a: []
+    drawings only b: []
+    settings: {}
+== 3. pads against the reference; the parity list; what happened to round 2's copper
+{'parts_in_reference': 251, 'parts_on_board': 251, 'missing_on_board': 0, 'extra_on_board': 0, 'footprint_differs': 0, 'value_differs': 0, 'fitted_mark_differs': 0, 'pad_net_differs': 0, 'pin_without_pad': 0, 'pads_without_pin': 0, 'pins_checked': 785}
+planted error (R70 pin 2 moved to GREQ_B in the reference): reported 1 [['R70', '2', 'GREQ_B', 'GREQ_A']]
+parity against rev A's schematic: 35 issues | extra footprints 25 = the 25 new parts: True | pad nets 9 = the 9 moved pins: True | other: ["Value (R33) doesn't match symbol value (1k)."]
+round 2's copper: tracks 1662 of which unchanged 1611 removed 51 {'ARM': 7, 'GATE_REQ': 4, 'IN1': 16, 'IN2': 15, 'IN3': 1, 'IN4': 5, 'NARM': 3} | vias 351 unchanged 345 removed {'ARM': 1, 'IN1': 2, 'IN2': 1, 'IN4': 1} moved {'NARM': 1}
+   nets that lost or moved copper but are not re-netted by round 3: none
+   footprints of round 2 moved, turned or changed: none | value changes: [('R33', '10k', '1k')]
+   added: tracks 231 {'F.Cu': 163, 'B.Cu': 11, 'In2.Cu': 57} | vias 30
+== 4. second way: netlist from gerbv bitmaps
+bitmap netlist at 20.0 um per pixel: 145 nets, 714 pins | shorts 0 | opens 0 | pins not found 0
+== 5. isolation and spacing from the Gerbers, against round 2
+domain gaps differing from round 2: none | smallest between isolated domains: 0.94 mm
+nets with copper in two domains: none
+different-net spacing, smallest per layer: {'F.Cu': 0.15, 'In1.Cu': 0.1759, 'In2.Cu': 0.1516, 'B.Cu': 0.1516} | ring 0.1489 | holes 0.2652 | hole to other-net copper 0.3012 | edge 0.65

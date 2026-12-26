@@ -1,0 +1,301 @@
+{
+ "order_files_in_the_source_folders_out_jlc": true,
+ "patches_applied_to_the_scratch_copy": [
+  "01-u50-part-number.patch",
+  "02-order-gate-bare-test-pads.patch"
+ ],
+ "overrides_in_the_source_folder": [
+  "via_in_smd_pad"
+ ],
+ "own_order_files": "export",
+ "board_sha256": "8958a8df72b724b25c1f7d39ced2e644d29bb3b538ab4ced0e8db944b1891fe2",
+ "order_zip_present": true,
+ "filed": {
+  "ran": true,
+  "exit": 2,
+  "passed": false,
+  "written_utc": "2026-12-25T12:30:15Z",
+  "board_sha256": "8958a8df72b724b25c1f7d39ced2e644d29bb3b538ab4ced0e8db944b1891fe2",
+  "pass": [
+   "kicad_drc",
+   "via_in_smd_pad",
+   "bom_lcsc",
+   "solder_mask"
+  ],
+  "warn": [
+   "jlc_body_collision (0)",
+   "tht_smd_spacing (19)",
+   "board_edge (0)",
+   "fiducials (1)",
+   "silk_on_pads (127)"
+  ],
+  "fail": [
+   "cpl_landing (4)",
+   "paste (2)"
+  ],
+  "fail_not_overridden": [
+   "cpl_landing (4)"
+  ],
+  "fail_summaries": {
+   "cpl_landing": "4 of 190 CPL rows would put JLC's part off our pads or turned (position 2, position_and_rotation 2); taken separately, 4 rows have the wrong position and 2 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 186 land; 1 need a person's look (C1 pin1_unverifiable).",
+   "paste": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (587 apertures of placed parts)."
+  },
+  "overrides_used": [
+   {
+    "check": "paste",
+    "count_now": 2,
+    "max_count": 2,
+    "by": "layout review, PR 653 (to be confirmed by Sterling)",
+    "date": "2026-12-25",
+    "from": "order-overrides.json"
+   }
+  ],
+  "refused_with_the_source_folders_own_overrides": [
+   "cpl_landing",
+   "paste"
+  ],
+  "placement_rows_that_do_not_land": [
+   {
+    "part": "C4",
+    "kind": "position",
+    "cpl_rotation": 180.0,
+    "jlc_rotation_needed": 180,
+    "position_error_mm": 139.839
+   },
+   {
+    "part": "C5",
+    "kind": "position_and_rotation",
+    "cpl_rotation": 270.0,
+    "jlc_rotation_needed": 180,
+    "position_error_mm": 135.155
+   },
+   {
+    "part": "C10",
+    "kind": "position",
+    "cpl_rotation": 270.0,
+    "jlc_rotation_needed": 270,
+    "position_error_mm": 7.175
+   },
+   {
+    "part": "D3",
+    "kind": "position_and_rotation",
+    "cpl_rotation": 270.0,
+    "jlc_rotation_needed": 0,
+    "position_error_mm": 3.385
+   }
+  ],
+  "checks": {
+   "kicad_drc": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 DRC errors outside the via rule, 0 unconnected, 0 parity issues; the \"no via in SMD pad\" rule's 0 hits are left to via_in_smd_pad."
+   },
+   "via_in_smd_pad": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass (override not needed)",
+    "summary": "0 of 353 vias have their hole in an SMD pad or within 0.20 mm of one (0 under paste, 0 in pads of fitted parts) on 0 pads of 0 parts; 4 locked U1 thermal vias excepted. DRC's 0 via-rule hits all appear in this list."
+   },
+   "bom_lcsc": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 BOM/CPL problems in 190 fitted parts, 84 BOM rows, 190 CPL rows."
+   },
+   "cpl_landing": {
+    "status": "fail",
+    "count": 4,
+    "state": "FAIL",
+    "summary": "4 of 190 CPL rows would put JLC's part off our pads or turned (position 2, position_and_rotation 2); taken separately, 4 rows have the wrong position and 2 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 186 land; 1 need a person's look (C1 pin1_unverifiable)."
+   },
+   "jlc_body_collision": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 190 of 190 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board)."
+   },
+   "paste": {
+    "status": "fail",
+    "count": 2,
+    "state": "fail, overridden",
+    "summary": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (587 apertures of placed parts)."
+   },
+   "solder_mask": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 pad openings expose copper of another net; 0 parts or part pairs have a mask web under 0.10 mm between different-net pads (none; JLC may remove such webs, so solder can bridge)."
+   },
+   "tht_smd_spacing": {
+    "status": "warn",
+    "count": 19,
+    "state": "warn",
+    "summary": "19 THT/SMD part pairs (27 pad pairs) closer than 2.5 mm (closest 1.425 mm, J4:1 to R41:1)."
+   },
+   "board_edge": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 parts have pads off the board; 11 parts have a body or pad closer than 2.5 mm to the edge (closest J1 0.00 mm); bodies past the edge: J1, J2. Board 166.0 x 100.0 mm."
+   },
+   "fiducials": {
+    "status": "warn",
+    "count": 1,
+    "state": "warn",
+    "summary": "No fiducial marks on the board: JLC adds them on the 5 mm process rails it adds by default (the rails stay on the delivered boards)."
+   },
+   "silk_on_pads": {
+    "status": "warn",
+    "count": 127,
+    "state": "warn",
+    "summary": "127 silkscreen items (on 109 parts or the board) come within 0.15 mm of a pad opening or hole; JLC removes that silkscreen, so check that refdes and pin-1 marks stay readable."
+   }
+  }
+ },
+ "fresh": {
+  "ran": true,
+  "exit": 2,
+  "passed": false,
+  "written_utc": "2026-12-25T12:30:41Z",
+  "board_sha256": "8958a8df72b724b25c1f7d39ced2e644d29bb3b538ab4ced0e8db944b1891fe2",
+  "pass": [
+   "kicad_drc",
+   "via_in_smd_pad",
+   "bom_lcsc",
+   "solder_mask"
+  ],
+  "warn": [
+   "jlc_body_collision (0)",
+   "tht_smd_spacing (19)",
+   "board_edge (0)",
+   "fiducials (1)",
+   "silk_on_pads (127)"
+  ],
+  "fail": [
+   "cpl_landing (2)",
+   "paste (2)"
+  ],
+  "fail_not_overridden": [
+   "cpl_landing (2)"
+  ],
+  "fail_summaries": {
+   "cpl_landing": "2 of 190 CPL rows would put JLC's part off our pads or turned (rotation 2); taken separately, 0 rows have the wrong position and 2 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 188 land; 1 need a person's look (C1 pin1_unverifiable).",
+   "paste": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (587 apertures of placed parts)."
+  },
+  "overrides_used": [
+   {
+    "check": "paste",
+    "count_now": 2,
+    "max_count": 2,
+    "by": "layout review, PR 653 (to be confirmed by Sterling)",
+    "date": "2026-12-25",
+    "from": "order-overrides.json"
+   }
+  ],
+  "refused_with_the_source_folders_own_overrides": [
+   "cpl_landing",
+   "paste"
+  ],
+  "placement_rows_that_do_not_land": [
+   {
+    "part": "C5",
+    "kind": "rotation",
+    "cpl_rotation": 270.0,
+    "jlc_rotation_needed": 180,
+    "position_error_mm": 0.0
+   },
+   {
+    "part": "D3",
+    "kind": "rotation",
+    "cpl_rotation": 270.0,
+    "jlc_rotation_needed": 0,
+    "position_error_mm": 0.0
+   }
+  ],
+  "checks": {
+   "kicad_drc": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 DRC errors outside the via rule, 0 unconnected, 0 parity issues; the \"no via in SMD pad\" rule's 0 hits are left to via_in_smd_pad."
+   },
+   "via_in_smd_pad": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass (override not needed)",
+    "summary": "0 of 353 vias have their hole in an SMD pad or within 0.20 mm of one (0 under paste, 0 in pads of fitted parts) on 0 pads of 0 parts; 4 locked U1 thermal vias excepted. DRC's 0 via-rule hits all appear in this list."
+   },
+   "bom_lcsc": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 BOM/CPL problems in 190 fitted parts, 84 BOM rows, 190 CPL rows."
+   },
+   "cpl_landing": {
+    "status": "fail",
+    "count": 2,
+    "state": "FAIL",
+    "summary": "2 of 190 CPL rows would put JLC's part off our pads or turned (rotation 2); taken separately, 0 rows have the wrong position and 2 the wrong rotation (pin 1 off pad 1, or pads off pads for symmetric parts); 188 land; 1 need a person's look (C1 pin1_unverifiable)."
+   },
+   "jlc_body_collision": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 part pairs collide (JLC body on another part's JLC body, courtyard or pads); 190 of 190 placed parts checked with JLC's body; 1 JLC bodies reach past their own courtyard by > 0.10 mm without touching another part (J1 5.8 mm^2, 5.8 of it off the board)."
+   },
+   "paste": {
+    "status": "fail",
+    "count": 2,
+    "state": "fail, overridden",
+    "summary": "2 fitted SMD pads without paste or paste apertures without a pad; 43 warnings (paste_overprint 43 on A1); smallest stencil area ratio 1.18 at 0.12 mm (587 apertures of placed parts)."
+   },
+   "solder_mask": {
+    "status": "pass",
+    "count": 0,
+    "state": "pass",
+    "summary": "0 pad openings expose copper of another net; 0 parts or part pairs have a mask web under 0.10 mm between different-net pads (none; JLC may remove such webs, so solder can bridge)."
+   },
+   "tht_smd_spacing": {
+    "status": "warn",
+    "count": 19,
+    "state": "warn",
+    "summary": "19 THT/SMD part pairs (27 pad pairs) closer than 2.5 mm (closest 1.425 mm, J4:1 to R41:1)."
+   },
+   "board_edge": {
+    "status": "warn",
+    "count": 0,
+    "state": "warn",
+    "summary": "0 parts have pads off the board; 11 parts have a body or pad closer than 2.5 mm to the edge (closest J1 0.00 mm); bodies past the edge: J1, J2. Board 166.0 x 100.0 mm."
+   },
+   "fiducials": {
+    "status": "warn",
+    "count": 1,
+    "state": "warn",
+    "summary": "No fiducial marks on the board: JLC adds them on the 5 mm process rails it adds by default (the rails stay on the delivered boards)."
+   },
+   "silk_on_pads": {
+    "status": "warn",
+    "count": 127,
+    "state": "warn",
+    "summary": "127 silkscreen items (on 109 parts or the board) come within 0.15 mm of a pad opening or hole; JLC removes that silkscreen, so check that refdes and pin-1 marks stay readable."
+   }
+  },
+  "from": "exported in scratch by this run (export.py gerbers jlc --dest)"
+ },
+ "fresh_against_filed": {
+  "placement_rows_filed": 190,
+  "placement_rows_fresh": 190,
+  "placement_rows_that_differ": [
+   "C10",
+   "C4",
+   "C5",
+   "D3"
+  ],
+  "placement_rows_only_filed": [],
+  "placement_rows_only_fresh": [],
+  "bom_parts_that_differ": {},
+  "bom_parts_only_filed": [],
+  "bom_parts_only_fresh": []
+ }
+}

@@ -1,0 +1,19 @@
+* Step 2, "pull +5V_L down slowly with an adjustable load until U22 limits": CC load ramped 0 -> 0.2 A in 10 s
+.param ilim=0.14
+Bu 0 v5 I = min(ilim, max(0, (5.0 - V(v5))*20))
+C5 v5 0 11.5u IC=5
+Rbase v5 0 250
+* CC load that stops sinking below 0.3 V (e-load minimum voltage)
+Bl v5 0 I = 0.02*time * min(1, max(0, (V(v5)-0.0)/0.3))
+.tran 10u 8 UIC
+.control
+run
+meas tran t45 WHEN v(v5)=4.5 FALL=1
+meas tran t36 WHEN v(v5)=3.6 FALL=1
+meas tran t27 WHEN v(v5)=2.7 FALL=1
+meas tran t23 WHEN v(v5)=2.3 FALL=1
+let gap = t36 - t45
+let low = t23 - t27
+print gap low
+.endc
+.end

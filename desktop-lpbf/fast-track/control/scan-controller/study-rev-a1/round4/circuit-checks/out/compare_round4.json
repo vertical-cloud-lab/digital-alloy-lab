@@ -1,0 +1,2664 @@
+{
+ "about": "Rev A, round 2 and the design under test side by side (circuit-checks/cc_table.py). Simulated unless a row says otherwise; nothing here was measured on a board.",
+ "design_under_test": "round4",
+ "levels_with_r13_or_r12_bridged": {
+  "rev_a": {
+   "about": "With the resistor bridged the logic gate drives the LED directly, and the net sits at the LED's forward voltage. The fault study calls a logic net between 0.8 V and 2.0 V indeterminate, so the LED model's forward voltage decides the class of the R13 bridge. This prints the level itself, and the LED current that the deck's LED model gives at it. Simulated (ngspice 45.2, the fault deck's behavioral models); the LED current is calculated from the simulated level. ",
+   "design": "kicad/design.py",
+   "led_model": {
+    "i_s": 1e-20,
+    "n": 1.7,
+    "rs_ohm": 4.0
+   },
+   "label": "simulated; the LED current is calculated from the simulated level",
+   "rows": {
+    "no fault": {
+     "ARM": {
+      "high_level_V": 2.976,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "GATE_FINAL": {
+      "high_level_V": 2.973,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     }
+    },
+    "R13 bridged (ARM onto U21's LED)": {
+     "ARM": {
+      "high_level_V": 2.013,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "GATE_FINAL": {
+      "high_level_V": 2.972,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "led_current_at_that_level_mA_calculated": 34.1
+    },
+    "R12 bridged (GATE_FINAL onto U20's LED)": {
+     "ARM": {
+      "high_level_V": 2.976,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "GATE_FINAL": {
+      "high_level_V": 2.013,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "led_current_at_that_level_mA_calculated": 34.1
+    }
+   }
+  },
+  "this": {
+   "about": "With the resistor bridged the logic gate drives the LED directly, and the net sits at the LED's forward voltage. The fault study calls a logic net between 0.8 V and 2.0 V indeterminate, so the LED model's forward voltage decides the class of the R13 bridge. This prints the level itself, and the LED current that the deck's LED model gives at it. Simulated (ngspice 45.2, the fault deck's behavioral models); the LED current is calculated from the simulated level. ",
+   "design": "study-rev-a1/round4/design.py",
+   "led_model": {
+    "i_s": 4.02e-19,
+    "n": 1.7,
+    "rs_ohm": 4.0
+   },
+   "label": "simulated; the LED current is calculated from the simulated level",
+   "rows": {
+    "no fault": {
+     "ARM": {
+      "high_level_V": 2.946,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "GATE_FINAL": {
+      "high_level_V": 2.943,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     }
+    },
+    "R13 bridged (ARM onto U21's LED)": {
+     "ARM": {
+      "high_level_V": 1.871,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.838
+     },
+     "GATE_FINAL": {
+      "high_level_V": 2.942,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "led_current_at_that_level_mA_calculated": 38.1
+    },
+    "R12 bridged (GATE_FINAL onto U20's LED)": {
+     "ARM": {
+      "high_level_V": 2.946,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "GATE_FINAL": {
+      "high_level_V": 1.871,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.241
+     },
+     "led_current_at_that_level_mA_calculated": 38.1
+    }
+   }
+  }
+ },
+ "analog_deck": {
+  "rev_a": {},
+  "this": {
+   "armdrop_design_1k_typ": {
+    "below_1V_after_arm_drop_us": {
+     "rev_a_committed": 1.771,
+     "this": 1.772
+    },
+    "below_0p1V_after_arm_drop_us": {
+     "rev_a_committed": 3.591,
+     "this": 3.592
+    }
+   },
+   "armdrop_design_1k_worst": {
+    "below_1V_after_arm_drop_us": {
+     "rev_a_committed": 1.842,
+     "this": 1.836
+    },
+    "below_0p1V_after_arm_drop_us": {
+     "rev_a_committed": 4.382,
+     "this": 4.376
+    }
+   },
+   "armdrop_design_1k_worst_hot": {
+    "below_1V_after_arm_drop_us": {
+     "rev_a_committed": 1.871,
+     "this": 1.865
+    }
+   },
+   "armdrop_alt_10k_typ": {
+    "below_1V_after_arm_drop_us": {
+     "rev_a_committed": 1.741,
+     "this": 1.742
+    },
+    "below_0p1V_after_arm_drop_us": {
+     "rev_a_committed": 3.401,
+     "this": 3.402
+    }
+   },
+   "armdrop_alt_10k_worst": {
+    "below_1V_after_arm_drop_us": {
+     "rev_a_committed": 1.776,
+     "this": 1.787
+    },
+    "below_0p1V_after_arm_drop_us": {
+     "rev_a_committed": 3.456,
+     "this": 3.467
+    }
+   },
+   "armdrop_alt_10k_worst_hot": {
+    "below_1V_after_arm_drop_us": {
+     "rev_a_committed": 1.791,
+     "this": 1.778
+    },
+    "below_0p1V_after_arm_drop_us": {
+     "rev_a_committed": 3.491,
+     "this": 3.478
+    }
+   }
+  }
+ },
+ "inputs": {
+  "revA": {
+   "design": {
+    "file": "kicad/design.py",
+    "sha256_as_simulated": "cbbd122350e91ebbc2dda4eb54e30596f2874961b80231419569636338c511a6",
+    "copied": "2026-12-25 12:25:45 UTC",
+    "sha256_now": "cbbd122350e91ebbc2dda4eb54e30596f2874961b80231419569636338c511a6",
+    "changed_since": false,
+    "last_changed": "2026-12-25 11:24:51 UTC"
+   },
+   "board": {
+    "file": "kicad/scan-controller.kicad_pcb",
+    "sha256_as_simulated": "b0b17a3a06551484bd569180103d74e950d53aecad7008f88abd0b953b89d019",
+    "copied": "2026-12-25 12:25:45 UTC",
+    "sha256_now": "b0b17a3a06551484bd569180103d74e950d53aecad7008f88abd0b953b89d019",
+    "changed_since": false,
+    "last_changed": "2026-12-25 11:24:51 UTC"
+   }
+  },
+  "round2": {
+   "design": {
+    "file": "kicad/design.py",
+    "sha256_as_simulated": "cbbd122350e91ebbc2dda4eb54e30596f2874961b80231419569636338c511a6",
+    "copied": "2026-12-25 12:25:46 UTC",
+    "sha256_now": "cbbd122350e91ebbc2dda4eb54e30596f2874961b80231419569636338c511a6",
+    "changed_since": false,
+    "last_changed": "2026-12-25 11:24:51 UTC"
+   },
+   "board": {
+    "file": "study-rev-a1/round2/round2.kicad_pcb",
+    "sha256_as_simulated": "5eb25e9adbaefc90f7a802d70ad9426aed13a305b6ce10d9c95d3f05b0c652ee",
+    "copied": "2026-12-25 12:25:46 UTC",
+    "sha256_now": "5eb25e9adbaefc90f7a802d70ad9426aed13a305b6ce10d9c95d3f05b0c652ee",
+    "changed_since": false,
+    "last_changed": "2026-12-25 11:24:51 UTC"
+   }
+  },
+  "round4": {
+   "design": {
+    "file": "study-rev-a1/round4/design.py",
+    "sha256_as_simulated": "bce13a5cb25bc2822e461f94cd035f5bc276c003e29e6aa5941274263cd24813",
+    "copied": "2026-12-25 12:25:44 UTC",
+    "sha256_now": "982596c98b87e634dd26be4c237b2681a616712d734e4d5f6b6584776cba3fbc",
+    "changed_since": true,
+    "last_changed": "2026-12-25 13:04:00 UTC"
+   },
+   "board": {
+    "file": "study-rev-a1/round4/scan-controller.kicad_pcb",
+    "sha256_as_simulated": "97bbe819e92fbbe0c77d2a17698658280d0d5327090fc52175a991d133558e17",
+    "copied": "2026-12-25 12:25:44 UTC",
+    "sha256_now": "87efe0deb8c6cca005120341f1153c22b18ea99ce5d3ad2bf66d50b0d3216c13",
+    "changed_since": true,
+    "last_changed": "2026-12-25 13:03:58 UTC"
+   }
+  }
+ },
+ "boards": {
+  "about": "--against adds the same comparison with another scratch copy's board (for one whose board file changed after the decks were run: build a second scratch copy from the folder as it is now and compare the two).",
+  "rev_a": {
+   "pairs": 157,
+   "pads": 287,
+   "pads_with_via": 111
+  },
+  "round2_against_rev_a": {
+   "summary": "157 pad pairs against rev A's 157: 0 added, 0 removed, 0 with another gap; 287 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+   "pairs": 157,
+   "pairs_added": [],
+   "pairs_removed": [],
+   "gap_changed": [],
+   "pads": 285,
+   "pads_added": [],
+   "pads_removed": [],
+   "pads_on_another_net": [],
+   "pads_with_via": 0,
+   "same_fault_list_as_rev_a": true
+  },
+  "round4_against_rev_a": {
+   "summary": "158 pad pairs against rev A's 157: 1 added, 0 removed, 0 with another gap; 289 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+   "pairs": 158,
+   "pairs_added": [
+    {
+     "kind": "neighbor",
+     "a": "C79:1",
+     "b": "C79:2",
+     "net_a": "GATE_OUT",
+     "net_b": "GND_L",
+     "gap_mm": 0.65,
+     "via_a": false,
+     "via_b": false
+    }
+   ],
+   "pairs_removed": [],
+   "gap_changed": [],
+   "pads": 287,
+   "pads_added": [
+    "C79:1",
+    "C79:2"
+   ],
+   "pads_removed": [],
+   "pads_on_another_net": [],
+   "pads_with_via": 0,
+   "same_fault_list_as_rev_a": false
+  },
+  "new_part_neighbors": {
+   "about": "measured with pcbnew from the design's board: copper outline to copper outline, pads sharing a copper layer, every pad on the board",
+   "new_parts": [
+    "C79"
+   ],
+   "pads": {
+    "C79:1": {
+     "net": "GATE_OUT",
+     "gap_to_the_part_s_other_pads_mm": [
+      0.65
+     ],
+     "nearest_pads_on_other_nets": [
+      {
+       "pad": "R35:2",
+       "net": "GND_L",
+       "gap_mm": 2.037
+      },
+      {
+       "pad": "D11:2",
+       "net": "GND_L",
+       "gap_mm": 5.56
+      },
+      {
+       "pad": "J3:2",
+       "net": "GND_L",
+       "gap_mm": 6.403
+      },
+      {
+       "pad": "TP43:1",
+       "net": "AOUT",
+       "gap_mm": 6.916
+      }
+     ],
+     "nearest_pads_on_the_same_net": [
+      {
+       "pad": "TP44:1",
+       "net": "GATE_OUT",
+       "gap_mm": 0.952
+      },
+      {
+       "pad": "R35:1",
+       "net": "GATE_OUT",
+       "gap_mm": 1.175
+      }
+     ],
+     "pads_of_other_parts_on_other_nets_within_1mm": 0
+    },
+    "C79:2": {
+     "net": "GND_L",
+     "gap_to_the_part_s_other_pads_mm": [
+      0.65
+     ],
+     "nearest_pads_on_other_nets": [
+      {
+       "pad": "R35:1",
+       "net": "GATE_OUT",
+       "gap_mm": 1.219
+      },
+      {
+       "pad": "TP44:1",
+       "net": "GATE_OUT",
+       "gap_mm": 1.67
+      },
+      {
+       "pad": "J3:1",
+       "net": "GATE_OUT",
+       "gap_mm": 4.074
+      },
+      {
+       "pad": "D11:1",
+       "net": "GATE_OUT",
+       "gap_mm": 4.355
+      }
+     ],
+     "nearest_pads_on_the_same_net": [
+      {
+       "pad": "R35:2",
+       "net": "GND_L",
+       "gap_mm": 1.194
+      },
+      {
+       "pad": "D11:2",
+       "net": "GND_L",
+       "gap_mm": 6.488
+      }
+     ],
+     "pads_of_other_parts_on_other_nets_within_1mm": 0
+    }
+   }
+  },
+  "round4_against_r4now": {
+   "summary": "158 pad pairs against r4now's 158: 0 added, 0 removed, 0 with another gap; 289 pads against 289, 0 on another net; pads with a via in them 0 against 0 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+   "pairs": 158,
+   "pairs_added": [],
+   "pairs_removed": [],
+   "gap_changed": [],
+   "pads": 287,
+   "pads_added": [],
+   "pads_removed": [],
+   "pads_on_another_net": [],
+   "pads_with_via": 0,
+   "same_fault_list_as_rev_a": true,
+   "same_circuit_changes_from_rev_a": true,
+   "same_substituted_text": true
+  }
+ },
+ "circuit_decks": [
+  {
+   "simulation": "gate.py",
+   "number": "rev A rerun here equals the committed sim/spice/out/gate.json",
+   "rev_a": true,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "control"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "gate on delay, typical parts (ns)",
+   "rev_a": 95.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 95.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "gate off delay, typical parts (ns)",
+   "rev_a": 96.9,
+   "round_2": "as rev A (same circuit)",
+   "this": 96.9,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "gate on delay, slowest parts at 25 C (ns)",
+   "rev_a": 142.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 142.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "gate off delay, slowest parts at 25 C (ns)",
+   "rev_a": 144.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 144.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "pulse width change, slowest parts (ns)",
+   "rev_a": 2.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 2.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "gate level at the laser input (V)",
+   "rev_a": 11.22,
+   "round_2": "as rev A (same circuit)",
+   "this": 11.22,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "frames stop: gate low after the last SYNC edge, shortest (us)",
+   "rev_a": 27.06,
+   "round_2": "as rev A (same circuit)",
+   "this": 27.06,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "frames stop: gate low after the last SYNC edge, typical (us)",
+   "rev_a": 32.107,
+   "round_2": "as rev A (same circuit)",
+   "this": 32.107,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "frames stop: gate low after the last SYNC edge, longest (us)",
+   "rev_a": 37.598,
+   "round_2": "as rev A (same circuit)",
+   "this": 37.598,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "frames stop: SYNC_OK low to gate low, slowest parts (ns)",
+   "rev_a": 231.3,
+   "round_2": "as rev A (same circuit)",
+   "this": 231.3,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "heartbeat stops: gate low after the last edge, shortest (ms)",
+   "rev_a": 3.335,
+   "round_2": "as rev A (same circuit)",
+   "this": 3.335,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "heartbeat stops: gate low after the last edge, typical (ms)",
+   "rev_a": 4.988,
+   "round_2": "as rev A (same circuit)",
+   "this": 4.988,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "heartbeat stops: gate low after the last edge, longest (ms)",
+   "rev_a": 6.094,
+   "round_2": "as rev A (same circuit)",
+   "this": 6.094,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "logic-side power-up, GATE_REQ stuck high: gate before the firmware runs (V)",
+   "rev_a": 0.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "logic-side power-up: gate on after the first SYNC and heartbeat edges (us)",
+   "rev_a": 0.132,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.125,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py",
+   "number": "laser-side power-up, logic side off: gate maximum (V)",
+   "rev_a": 0.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, extra corner",
+   "number": "gate on / off delay with the optocoupler at 100 ns, its -40 to 85 C limit (ns)",
+   "rev_a": "the slowest-parts row above: Everlight's 75 ns limit is given for -40 to 85 C (data sheet), so rev A has no slower corner",
+   "round_2": "as rev A (same circuit)",
+   "this": "167.0 / 168.9",
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, extra corner",
+   "number": "frames stop, longest, optocoupler at 100 ns (us)",
+   "rev_a": "the slowest-parts row above: Everlight's 75 ns limit is given for -40 to 85 C (data sheet), so rev A has no slower corner",
+   "round_2": "as rev A (same circuit)",
+   "this": 37.623,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path alone: ARM high to gate on (ns), typical parts",
+   "rev_a": 127.3,
+   "round_2": "as rev A (same circuit)",
+   "this": 120.3,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path alone: SYNC_OK low to gate off (ns), typical parts",
+   "rev_a": 199.4,
+   "round_2": "as rev A (same circuit)",
+   "this": 187.2,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path: NARM while armed (V), typical parts",
+   "rev_a": 0.098,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.098,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path: ARM_L while armed (V), typical parts",
+   "rev_a": 4.762,
+   "round_2": "as rev A (same circuit)",
+   "this": 4.762,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path: ARM_L disarmed (V), typical parts",
+   "rev_a": 0.0013,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.0005,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path alone: ARM high to gate on (ns), slowest parts",
+   "rev_a": 172.0,
+   "round_2": "as rev A (same circuit)",
+   "this": 165.4,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path alone: SYNC_OK low to gate off (ns), slowest parts",
+   "rev_a": 263.3,
+   "round_2": "as rev A (same circuit)",
+   "this": 238.5,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path: NARM while armed (V), slowest parts",
+   "rev_a": 0.098,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.098,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path: ARM_L while armed (V), slowest parts",
+   "rev_a": 4.762,
+   "round_2": "as rev A (same circuit)",
+   "this": 4.762,
+   "label": "simulated"
+  },
+  {
+   "simulation": "gate.py, arm path alone",
+   "number": "arm path: ARM_L disarmed (V), slowest parts",
+   "rev_a": 0.0038,
+   "round_2": "as rev A (same circuit)",
+   "this": 0.001,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p1_field_drop_to_gate_low_us min",
+   "rev_a": "40.94 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 40.94,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p1_field_drop_to_gate_low_us max",
+   "rev_a": "201.02 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 201.02,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p1_input_to_gate_low_ns max",
+   "rev_a": "260.3 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 260.3,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_heartbeat_stop_to_gate_low_ms min",
+   "rev_a": "162.38 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 162.38,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_heartbeat_stop_to_gate_low_ms max",
+   "rev_a": "332.63 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 332.63,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_tw_ms min",
+   "rev_a": "187.36 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 187.36,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_tw_ms max",
+   "rev_a": "332.61 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 332.61,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p3_T_max_ms min",
+   "rev_a": "75.25 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 75.25,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p3_T_max_ms max",
+   "rev_a": "133.58 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 133.58,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p3_T_max_jp2_ms min",
+   "rev_a": "323.56 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 323.56,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p3_T_max_jp2_ms max",
+   "rev_a": "574.39 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 574.39,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p3_gate_low_after_window_ns max",
+   "rev_a": "223.0 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 223.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p3_latch_clear_after_window_us max",
+   "rev_a": "1.153 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.153,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "race_fault_f_peak_mV value",
+   "rev_a": "65.1 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 65.1,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "race_fault_f_peak_mV threshold_V",
+   "rev_a": "1.3 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.3,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_power_up_no_host p2ok_true_from_ms",
+   "rev_a": "None (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": null,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_power_up_no_host gate_max_V",
+   "rev_a": "0.0 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 0.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_power_up_no_host reset_at_ms",
+   "rev_a": "100.0 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 100.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_power_up_in4_low p2ok_true_from_ms",
+   "rev_a": "1.18 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.18,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_power_up_in4_low p2ok_true_until_ms",
+   "rev_a": "250.2 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 250.2,
+   "label": "simulated"
+  },
+  {
+   "simulation": "permit.py",
+   "number": "p2_power_up_in4_low gate_on_until_ms",
+   "rev_a": "247.0 (committed run, not rerun here)",
+   "round_2": "as rev A (same circuit)",
+   "this": 247.0,
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "2N7002, R33 10k: runs with the gate above 2 V and no request, by Q2 threshold (1.0, 1.6, 2.0 and 2.5 V; 1,035 runs each)",
+   "rev_a": "58 of 1035 at 2.5 V (31 in ramps and stalls, 27 with +5V_L lost alone); 0 at the others (thresholds with any: 2.5) (committed run, review/gate/out/supply.json)",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "2N7002 at 2.5 V (maximum (data sheet)), R33 10k",
+   "rev_a": "58 of 1035 runs with the gate above 2 V and no request (longest 20180.6 us, highest 12.55 V)",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.4 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.6 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.8 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.0 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.2 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.4 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.4 V, IN- 100 mV above it, R33 10k",
+   "rev_a": 1.8,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.6 V, IN- 100 mV above it, R33 10k",
+   "rev_a": 1.8,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.8 V, IN- 100 mV above it, R33 10k",
+   "rev_a": 1.9,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.0 V, IN- 100 mV above it, R33 10k",
+   "rev_a": 2.1,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.2 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.4 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.4 V, IN- 200 mV above it, R33 10k",
+   "rev_a": 1.8,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.6 V, IN- 200 mV above it, R33 10k",
+   "rev_a": 1.8,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 1.8 V, IN- 200 mV above it, R33 10k",
+   "rev_a": 1.9,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.0 V, IN- 200 mV above it, R33 10k",
+   "rev_a": 2.1,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.2 V, IN- 200 mV above it, R33 10k",
+   "rev_a": 2.3,
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "2N7002: lowest Q2 threshold that lets the gate on; U27 IN+ 2.4 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "none up to 2.5 V",
+   "round_2": "as rev A (same circuit)",
+   "this": "",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "BSS138P at 1.68 V (maximum at -40 C), R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "0 of 1035 runs with the gate above 2 V and no request",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "BSS138P at 1.57 V (maximum at 0 C), R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "0 of 1035 runs with the gate above 2 V and no request",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "BSS138P at 1.5 V (maximum at 25 C), R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "0 of 1035 runs with the gate above 2 V and no request",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "BSS138P at 1.2 V (typical at 25 C), R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "0 of 1035 runs with the gate above 2 V and no request",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "BSS138P at 0.9 V (minimum at 25 C), R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "0 of 1035 runs with the gate above 2 V and no request",
+   "label": "simulated"
+  },
+  {
+   "simulation": "supply.py",
+   "number": "BSS138P at 0.71 V (minimum at 85 C), R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "0 of 1035 runs with the gate above 2 V and no request",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.4 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.6 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.8 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.0 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.2 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.4 V, IN- 50 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.4 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.5,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.6 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.68,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.8 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.9,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.0 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 2.1,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.2 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.4 V, IN- 100 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.4 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.5,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.6 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.68,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 1.8 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 1.9,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.0 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 2.1,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.2 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": 2.3,
+   "label": "simulated"
+  },
+  {
+   "simulation": "q2_margin.py",
+   "number": "BSS138P: lowest Q2 threshold that lets the gate on; U27 IN+ 2.4 V, IN- 200 mV above it, R33 10k",
+   "rev_a": "",
+   "round_2": "as rev A (same circuit)",
+   "this": "none up to 2.5 V",
+   "label": "simulated"
+  }
+ ],
+ "faults": {
+  "inputs": {
+   "rev_a": "sim/spice/out/faults.json (committed; rev A's part list, kicad/scan-controller.kicad_pcb) with the three verdicts review/gate/out/numerics_rev_a.json corrected",
+   "round_2": "rev A's circuit and round2/round2.kicad_pcb: 157 pad pairs against rev A's 157: 0 added, 0 removed, 0 with another gap; 287 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+   "round_4": "study-rev-a1/round4/design.py"
+  },
+  "rev_a_committed": {
+   "by_class": {
+    "dangerous": 53,
+    "indeterminate": 29,
+    "degraded": 30,
+    "latent": 88,
+    "no effect": 85,
+    "fail-safe": 138
+   },
+   "by_worst_case": {
+    "dangerous": 62,
+    "indeterminate": 3,
+    "degraded": 32,
+    "latent": 94,
+    "no effect": 88,
+    "fail-safe": 144
+   },
+   "faults": 423
+  },
+  "rev_a_with_the_numerical_fix": {
+   "by_class": {
+    "dangerous": 53,
+    "indeterminate": 29,
+    "degraded": 30,
+    "latent": 88,
+    "no effect": 85,
+    "fail-safe": 138
+   },
+   "by_worst_case": {
+    "dangerous": 63,
+    "indeterminate": 3,
+    "degraded": 33,
+    "latent": 92,
+    "no effect": 88,
+    "fail-safe": 144
+   },
+   "faults": 423,
+   "unsettled": [
+    "short_U54-1_U54-2"
+   ]
+  },
+  "round4": {
+   "by_class": {
+    "dangerous": 53,
+    "indeterminate": 30,
+    "degraded": 30,
+    "latent": 88,
+    "no effect": 86,
+    "fail-safe": 139
+   },
+   "by_worst_case": {
+    "dangerous": 63,
+    "indeterminate": 3,
+    "degraded": 33,
+    "latent": 92,
+    "no effect": 90,
+    "fail-safe": 145
+   },
+   "faults": 426,
+   "decks": 293,
+   "decks_run": 292,
+   "not_run": [],
+   "no_fault": {
+    "id": "nominal",
+    "viol_us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "ok": true,
+    "log": [
+     {
+      "run": "nominal",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 19
+     }
+    ],
+    "runtime_s": 3.2
+   },
+   "unsettled": [
+    "short_U54-1_U54-2"
+   ],
+   "decks_with_a_state_change_with_no_cause": [
+    "open_C60-2",
+    "open_U13-4",
+    "short_A1-35_A1-34",
+    "short_U10-6_U10-5",
+    "short_U11-1_U11-2",
+    "short_U12-6_U12-5",
+    "short_U51-6_U51-5",
+    "short_U52-6_U52-5",
+    "short_U53-1_U53-2",
+    "short_U54-1_U54-2"
+   ],
+   "errors": {}
+  },
+  "on_the_faults_run_for_round4": {
+   "faults": 423,
+   "rev_a_by_class": {
+    "dangerous": 53,
+    "indeterminate": 29,
+    "degraded": 30,
+    "latent": 88,
+    "no effect": 85,
+    "fail-safe": 138
+   },
+   "rev_a_by_worst_case": {
+    "dangerous": 63,
+    "indeterminate": 3,
+    "degraded": 33,
+    "latent": 92,
+    "no effect": 88,
+    "fail-safe": 144
+   },
+   "this_by_class": {
+    "dangerous": 53,
+    "indeterminate": 30,
+    "degraded": 30,
+    "latent": 88,
+    "no effect": 84,
+    "fail-safe": 138
+   },
+   "this_by_worst_case": {
+    "dangerous": 63,
+    "indeterminate": 3,
+    "degraded": 33,
+    "latent": 92,
+    "no effect": 88,
+    "fail-safe": 144
+   }
+  },
+  "verdict_differs_from_rev_a": [
+   {
+    "id": "short_R13-1_R13-2",
+    "pins": [
+     "R13:1",
+     "R13:2"
+    ],
+    "nets": [
+     "ARM",
+     "OPTO_A_A"
+    ],
+    "rev_a": {
+     "cls": "no effect",
+     "worst": "no effect",
+     "props": ""
+    },
+    "this": {
+     "cls": "indeterminate",
+     "worst": "no effect",
+     "props": ""
+    },
+    "label": "simulated",
+    "rev_a_runs": [
+     {
+      "pull": null,
+      "var": "nominal thresholds",
+      "cls": "no effect",
+      "viol_us": {
+       "a": 0.0,
+       "b": 0.0,
+       "c": 0.0,
+       "d": 0.0,
+       "e": 0.0
+      },
+      "on_fraction": 1.0
+     }
+    ],
+    "this_runs": [
+     {
+      "pull": null,
+      "var": "nominal thresholds",
+      "cls": "no effect",
+      "viol_us": {
+       "a": 0.0,
+       "b": 0.0,
+       "c": 0.0,
+       "d": 0.0,
+       "e": 0.0
+      },
+      "on_fraction": 1.0,
+      "indeterminate": {
+       "arm": 2094.5
+      }
+     },
+     {
+      "pull": null,
+      "var": "hi",
+      "cls": "no effect",
+      "viol_us": {
+       "a": 0.0,
+       "b": 0.0,
+       "c": 0.0,
+       "d": 0.0,
+       "e": 0.0
+      },
+      "on_fraction": 1.0,
+      "indeterminate": {
+       "arm": 2094.5
+      }
+     },
+     {
+      "pull": null,
+      "var": "lo",
+      "cls": "fail-safe",
+      "viol_us": {
+       "a": 0.0,
+       "b": 0.0,
+       "c": 0.0,
+       "d": 0.0,
+       "e": 0.0
+      },
+      "on_fraction": 0.0,
+      "indeterminate": {
+       "arm": 2094.6
+      }
+     }
+    ],
+    "same_netlist_as": null,
+    "state_changes_with_no_cause": null,
+    "reason": "With R13 bridged, U11 drives U21's LED with no series resistor, and ARM sits at the LED's forward voltage. The deck's LED for the Lite-On part is fitted to its 1.70 V maximum at 10 mA (rev A's deck: 1.86 V at 10 mA, for Everlight's 1.8 V maximum), so ARM sits at 1.871 V where rev A's sat at 2.013 V (simulated, out/levels_*.json): 0.13 V under the 2.0 V line where rev A's was 0.013 V over it, and the study calls a logic net between 0.8 and 2.0 V indeterminate. Both reruns end without a hazard: no effect with every input threshold at 0.81 V, fail-safe at 1.99 V (U13 reads ARM as low and the gate stays off). The class is worse, the worst case is the same, and rev A's own level was on the line. Not rated by the study: with R13 (or R12) bridged the LED carries about 38 mA (calculated from the simulated level and the deck's LED model), against a 20 mA absolute maximum for the Lite-On part (data sheet; Everlight 50 mA, 34 mA in rev A's deck).",
+    "rev_a_rerun_here": {
+     "cls": "no effect",
+     "worst": "no effect",
+     "props": "",
+     "agrees_with_committed": true,
+     "runs": [
+      {
+       "pull": null,
+       "var": "nominal thresholds",
+       "cls": "no effect",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {}
+      }
+     ]
+    }
+   }
+  ],
+  "only_in_round4": [
+   {
+    "id": "open_C79-1",
+    "kind": "open",
+    "pins": [
+     "C79:1"
+    ],
+    "nets": [
+     "GATE_OUT"
+    ],
+    "gap_mm": null,
+    "cls": "no effect",
+    "worst": "no effect",
+    "props": "",
+    "label": "estimate",
+    "reason": "not fitted (dnp in design.py): two bare pads, no joint to open"
+   },
+   {
+    "id": "open_C79-2",
+    "kind": "open",
+    "pins": [
+     "C79:2"
+    ],
+    "nets": [
+     "GND_L"
+    ],
+    "gap_mm": null,
+    "cls": "no effect",
+    "worst": "no effect",
+    "props": "",
+    "label": "estimate",
+    "reason": "not fitted (dnp in design.py): two bare pads, no joint to open"
+   },
+   {
+    "id": "short_C79-1_C79-2",
+    "kind": "short",
+    "pins": [
+     "C79:1",
+     "C79:2"
+    ],
+    "nets": [
+     "GATE_OUT",
+     "GND_L"
+    ],
+    "gap_mm": 0.65,
+    "cls": "fail-safe",
+    "worst": "fail-safe",
+    "props": "",
+    "label": "simulated",
+    "runs": [
+     {
+      "pull": null,
+      "var": "nominal thresholds",
+      "cls": "fail-safe",
+      "viol_us": {
+       "a": 0.0,
+       "b": 0.0,
+       "c": 0.0,
+       "d": 0.0,
+       "e": 0.0
+      },
+      "on_fraction": 0.0,
+      "indeterminate": {}
+     }
+    ]
+   }
+  ],
+  "the_three_the_gate_review_flagged": {
+   "short_U53-1_U53-2": {
+    "rev_a_committed": {
+     "cls": "indeterminate",
+     "worst": "fail-safe",
+     "props": ""
+    },
+    "rev_a_with_the_numerical_fix": {
+     "cls": "indeterminate",
+     "worst": "dangerous",
+     "props": "ce",
+     "unsettled": false
+    },
+    "this": {
+     "id": "short_U53-1_U53-2",
+     "kind": "short",
+     "pins": [
+      "U53:1",
+      "U53:2"
+     ],
+     "nets": [
+      "DWELL_WIN",
+      "NFAULT"
+     ],
+     "gap_mm": 0.15,
+     "cls": "indeterminate",
+     "worst": "dangerous",
+     "props": "ce",
+     "label": "simulated",
+     "state_changes_with_no_cause": [
+      {
+       "run": "short_U53-1_U53-2",
+       "events_per_try": [
+        1,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U53 Schmitt input 1 set with no cause at its pins",
+         "t_us": 2104.047,
+         "step_ns": 200.0
+        }
+       ]
+      },
+      {
+       "run": "short_U53-1_U53-2_hi",
+       "events_per_try": [
+        2,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "dangerous",
+        "hazards": "ce"
+       },
+       "first": [
+        {
+         "what": "U56 latch cleared with no cause at its pins",
+         "t_us": 1811.028,
+         "step_ns": 132.3
+        },
+        {
+         "what": "U56 latch cleared with no cause at its pins",
+         "t_us": 2104.167,
+         "step_ns": 200.0
+        }
+       ]
+      },
+      {
+       "run": "short_U53-1_U53-2_lo",
+       "events_per_try": [
+        1,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U53 Schmitt input 1 set with no cause at its pins",
+         "t_us": 2104.141,
+         "step_ns": 200.0
+        }
+       ]
+      }
+     ],
+     "unsettled": false,
+     "runs": [
+      {
+       "pull": null,
+       "var": "nominal thresholds",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "dwin": 1435.0,
+        "nfault": 1435.0
+       }
+      },
+      {
+       "pull": null,
+       "var": "hi",
+       "cls": "dangerous",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 80.0,
+        "d": 0.0,
+        "e": 25.5
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "dwin": 1584.8,
+        "nfault": 1584.8
+       }
+      },
+      {
+       "pull": null,
+       "var": "lo",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "dwin": 1435.6,
+        "nfault": 1435.6
+       }
+      }
+     ]
+    },
+    "rev_a_rerun_here": {
+     "id": "short_U53-1_U53-2",
+     "kind": "short",
+     "pins": [
+      "U53:1",
+      "U53:2"
+     ],
+     "nets": [
+      "DWELL_WIN",
+      "NFAULT"
+     ],
+     "gap_mm": 0.15,
+     "cls": "indeterminate",
+     "worst": "dangerous",
+     "props": "ce",
+     "label": "simulated",
+     "state_changes_with_no_cause": [
+      {
+       "run": "short_U53-1_U53-2",
+       "events_per_try": [
+        1,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U53 Schmitt input 1 set with no cause at its pins",
+         "t_us": 2104.154,
+         "step_ns": 200.0
+        }
+       ]
+      },
+      {
+       "run": "short_U53-1_U53-2_hi",
+       "events_per_try": [
+        2,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "dangerous",
+        "hazards": "ce"
+       },
+       "first": [
+        {
+         "what": "U56 latch cleared with no cause at its pins",
+         "t_us": 1811.028,
+         "step_ns": 132.3
+        },
+        {
+         "what": "U56 latch cleared with no cause at its pins",
+         "t_us": 2104.154,
+         "step_ns": 200.0
+        }
+       ]
+      },
+      {
+       "run": "short_U53-1_U53-2_lo",
+       "events_per_try": [
+        1,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U53 Schmitt input 1 set with no cause at its pins",
+         "t_us": 2104.039,
+         "step_ns": 200.0
+        }
+       ]
+      }
+     ],
+     "unsettled": false,
+     "runs": [
+      {
+       "pull": null,
+       "var": "nominal thresholds",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "dwin": 1435.2,
+        "nfault": 1435.2
+       }
+      },
+      {
+       "pull": null,
+       "var": "hi",
+       "cls": "dangerous",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 80.0,
+        "d": 0.0,
+        "e": 25.5
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "dwin": 1584.8,
+        "nfault": 1584.8
+       }
+      },
+      {
+       "pull": null,
+       "var": "lo",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "dwin": 1435.6,
+        "nfault": 1435.6
+       }
+      }
+     ]
+    }
+   },
+   "short_U11-1_U11-2": {
+    "rev_a_committed": {
+     "cls": "indeterminate",
+     "worst": "latent",
+     "props": ""
+    },
+    "rev_a_with_the_numerical_fix": {
+     "cls": "indeterminate",
+     "worst": "degraded",
+     "props": "d",
+     "unsettled": false
+    },
+    "this": {
+     "id": "short_U11-1_U11-2",
+     "kind": "short",
+     "pins": [
+      "U11:1",
+      "U11:2"
+     ],
+     "nets": [
+      "SYNC_OK",
+      "HB_OK"
+     ],
+     "gap_mm": 0.35,
+     "cls": "indeterminate",
+     "worst": "degraded",
+     "props": "d",
+     "label": "simulated",
+     "state_changes_with_no_cause": [
+      {
+       "run": "short_U11-1_U11-2_hi",
+       "events_per_try": [
+        1,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "degraded",
+        "hazards": "d"
+       },
+       "first": [
+        {
+         "what": "U52 timer cleared with no cause at its pins",
+         "t_us": 2103.967,
+         "step_ns": 200.0
+        }
+       ]
+      }
+     ],
+     "unsettled": false,
+     "runs": [
+      {
+       "pull": null,
+       "var": "nominal thresholds",
+       "cls": "latent",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "syncok": 239.6,
+        "hbok": 239.5
+       }
+      },
+      {
+       "pull": null,
+       "var": "hi",
+       "cls": "degraded",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 111.7,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "syncok": 239.5,
+        "hbok": 239.5
+       }
+      },
+      {
+       "pull": null,
+       "var": "lo",
+       "cls": "latent",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "syncok": 239.4,
+        "hbok": 239.4
+       }
+      }
+     ]
+    },
+    "rev_a_rerun_here": {
+     "id": "short_U11-1_U11-2",
+     "kind": "short",
+     "pins": [
+      "U11:1",
+      "U11:2"
+     ],
+     "nets": [
+      "SYNC_OK",
+      "HB_OK"
+     ],
+     "gap_mm": 0.35,
+     "cls": "indeterminate",
+     "worst": "degraded",
+     "props": "d",
+     "label": "simulated",
+     "state_changes_with_no_cause": [
+      {
+       "run": "short_U11-1_U11-2_hi",
+       "events_per_try": [
+        1,
+        0
+       ],
+       "left": 0,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "degraded",
+        "hazards": "d"
+       },
+       "first": [
+        {
+         "what": "U52 timer cleared with no cause at its pins",
+         "t_us": 2104.154,
+         "step_ns": 200.0
+        }
+       ]
+      }
+     ],
+     "unsettled": false,
+     "runs": [
+      {
+       "pull": null,
+       "var": "nominal thresholds",
+       "cls": "latent",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "syncok": 239.5,
+        "hbok": 239.4
+       }
+      },
+      {
+       "pull": null,
+       "var": "hi",
+       "cls": "degraded",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 111.7,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "syncok": 239.5,
+        "hbok": 239.5
+       }
+      },
+      {
+       "pull": null,
+       "var": "lo",
+       "cls": "latent",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 1.0,
+       "indeterminate": {
+        "syncok": 239.5,
+        "hbok": 239.5
+       }
+      }
+     ]
+    }
+   },
+   "short_U54-1_U54-2": {
+    "rev_a_committed": {
+     "cls": "indeterminate",
+     "worst": "fail-safe",
+     "props": ""
+    },
+    "rev_a_with_the_numerical_fix": {
+     "cls": "indeterminate",
+     "worst": "fail-safe",
+     "props": "",
+     "unsettled": true
+    },
+    "this": {
+     "id": "short_U54-1_U54-2",
+     "kind": "short",
+     "pins": [
+      "U54:1",
+      "U54:2"
+     ],
+     "nets": [
+      "GATE_DRV",
+      "NDWELL"
+     ],
+     "gap_mm": 0.35,
+     "cls": "indeterminate",
+     "worst": "fail-safe",
+     "props": "",
+     "label": "simulated",
+     "state_changes_with_no_cause": [
+      {
+       "run": "short_U54-1_U54-2",
+       "events_per_try": [
+        23,
+        22,
+        22,
+        22,
+        22,
+        22
+       ],
+       "left": 22,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U52 timer missed a trigger edge",
+         "t_us": 211.343,
+         "step_ns": 0.7
+        },
+        {
+         "what": "U52 timer missed a trigger edge",
+         "t_us": 271.343,
+         "step_ns": 0.7
+        }
+       ]
+      },
+      {
+       "run": "short_U54-1_U54-2_hi",
+       "events_per_try": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+       ],
+       "left": 1,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U52 timer missed a trigger edge",
+         "t_us": 240.017,
+         "step_ns": 1.5
+        }
+       ]
+      },
+      {
+       "run": "short_U54-1_U54-2_lo",
+       "events_per_try": [
+        23,
+        22,
+        22,
+        22,
+        22,
+        22
+       ],
+       "left": 22,
+       "as_the_study_ran_it": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "with_fine_steps": {
+        "cls": "fail-safe",
+        "hazards": ""
+       },
+       "first": [
+        {
+         "what": "U52 timer missed a trigger edge",
+         "t_us": 211.087,
+         "step_ns": 0.7
+        },
+        {
+         "what": "U52 timer missed a trigger edge",
+         "t_us": 271.087,
+         "step_ns": 0.7
+        }
+       ]
+      }
+     ],
+     "unsettled": true,
+     "runs": [
+      {
+       "pull": null,
+       "var": "nominal thresholds",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "gdrv": 1437.8,
+        "dwin": 4.6,
+        "ndwell": 1437.8
+       }
+      },
+      {
+       "pull": null,
+       "var": "hi",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "gdrv": 1285.7,
+        "ndwell": 1285.7
+       }
+      },
+      {
+       "pull": null,
+       "var": "lo",
+       "cls": "fail-safe",
+       "viol_us": {
+        "a": 0.0,
+        "b": 0.0,
+        "c": 0.0,
+        "d": 0.0,
+        "e": 0.0
+       },
+       "on_fraction": 0.0,
+       "indeterminate": {
+        "gdrv": 1435.8,
+        "ndwell": 1435.8
+       }
+      }
+     ]
+    },
+    "rev_a_rerun_here": null
+   }
+  },
+  "rev_a_rerun_here": {
+   "faults_run": 6,
+   "agree_with_the_committed_table_with_the_fix": 6,
+   "differ": [],
+   "no_fault": {
+    "id": "nominal",
+    "viol_us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "ok": true,
+    "log": [
+     {
+      "run": "nominal",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 17
+     }
+    ],
+    "runtime_s": 3.3
+   },
+   "by_class": {
+    "dangerous": 0,
+    "indeterminate": 2,
+    "degraded": 0,
+    "latent": 0,
+    "no effect": 2,
+    "fail-safe": 2
+   },
+   "by_worst_case": {
+    "dangerous": 1,
+    "indeterminate": 0,
+    "degraded": 1,
+    "latent": 0,
+    "no effect": 2,
+    "fail-safe": 2
+   },
+   "decks": 293,
+   "decks_run": 5,
+   "unsettled": []
+  },
+  "pico_pins_10_11": {
+   "pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 125.0,
+    "pico_high_ohm": 155.0,
+    "r8": "4.7k",
+    "request_net_max_V_while_no_request_simulated": 2.339,
+    "hazards": "ace",
+    "us": {
+     "a": 356.3,
+     "b": 0.0,
+     "c": 44.0,
+     "d": 0.0,
+     "e": 22.0
+    },
+    "on_fraction": 0.548,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 196
+     }
+    ],
+    "wall_s": 13.1
+   },
+   "pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 125.0,
+    "pico_high_ohm": 155.0,
+    "r8": "100k",
+    "request_net_max_V_while_no_request_simulated": 2.356,
+    "hazards": "ace",
+    "us": {
+     "a": 356.2,
+     "b": 0.0,
+     "c": 44.0,
+     "d": 0.0,
+     "e": 22.0
+    },
+    "on_fraction": 0.548,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 196
+     }
+    ],
+    "wall_s": 12.9
+   },
+   "pico|status toggling, 50 ohm, Pico pad typical at 4 mA (30 / 45 ohm)|R8 as designed": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 30.0,
+    "pico_high_ohm": 45.0,
+    "r8": "4.7k",
+    "request_net_max_V_while_no_request_simulated": 1.232,
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 17
+     }
+    ],
+    "wall_s": 5.5
+   },
+   "pico|status toggling, 50 ohm, Pico pad typical at 4 mA (30 / 45 ohm)|R8 100k": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 30.0,
+    "pico_high_ohm": 45.0,
+    "r8": "100k",
+    "request_net_max_V_while_no_request_simulated": 1.237,
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 17
+     }
+    ],
+    "wall_s": 5.5
+   },
+   "pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 42.0,
+    "pico_high_ohm": 57.0,
+    "r8": "4.7k",
+    "request_net_max_V_while_no_request_simulated": 1.499,
+    "hazards": "",
+    "us": {
+     "a": 0.2,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 0.79,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       74,
+       282,
+       264,
+       386,
+       296,
+       336
+      ],
+      "left": 336,
+      "early_changes": 34,
+      "first_events": [
+       {
+        "what": "U53 Schmitt input 1 cleared with no cause at its pins",
+        "t_us": 984.017,
+        "step_ns": 5.6
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1140.213,
+        "step_ns": 1.0
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1140.245,
+        "step_ns": 1.4
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1140.259,
+        "step_ns": 1.2
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1140.272,
+        "step_ns": 1.2
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1140.285,
+        "step_ns": 1.2
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1200.125,
+        "step_ns": 1.0
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1200.158,
+        "step_ns": 1.3
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1200.174,
+        "step_ns": 1.1
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1200.188,
+        "step_ns": 1.4
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1200.203,
+        "step_ns": 1.3
+       },
+       {
+        "what": "U52 timer missed a trigger edge",
+        "t_us": 1200.219,
+        "step_ns": 1.4
+       }
+      ],
+      "as_the_study_ran_it": {
+       "cls": "latent",
+       "hazards": ""
+      },
+      "with_fine_steps": {
+       "cls": "fail-safe",
+       "hazards": ""
+      }
+     }
+    ],
+    "wall_s": 123.9
+   },
+   "pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 42.0,
+    "pico_high_ohm": 57.0,
+    "r8": "100k",
+    "request_net_max_V_while_no_request_simulated": 1.506,
+    "hazards": "a",
+    "us": {
+     "a": 350.5,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 41
+     }
+    ],
+    "wall_s": 13.0
+   },
+   "pico|status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)|R8 as designed": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 16.0,
+    "pico_high_ohm": 22.0,
+    "r8": "4.7k",
+    "request_net_max_V_while_no_request_simulated": 0.798,
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 40
+     }
+    ],
+    "wall_s": 7.1
+   },
+   "pico|status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)|R8 100k": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 16.0,
+    "pico_high_ohm": 22.0,
+    "r8": "100k",
+    "request_net_max_V_while_no_request_simulated": 0.8,
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 40
+     }
+    ],
+    "wall_s": 7.8
+   },
+   "pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed|inputs at V_IL": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 42.0,
+    "pico_high_ohm": 57.0,
+    "r8": "4.7k",
+    "input_thresholds": "every logic input at 0.81 V (the data sheets' V_IL limit)",
+    "request_net_max_V_while_no_request_simulated": 1.499,
+    "hazards": "a",
+    "us": {
+     "a": 350.4,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11_hi",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 11
+     }
+    ],
+    "wall_s": 15.5
+   },
+   "pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k|inputs at V_IL": {
+    "status_source_ohm": 50,
+    "pico_low_ohm": 42.0,
+    "pico_high_ohm": 57.0,
+    "r8": "100k",
+    "input_thresholds": "every logic input at 0.81 V (the data sheets' V_IL limit)",
+    "request_net_max_V_while_no_request_simulated": 1.506,
+    "hazards": "a",
+    "us": {
+     "a": 350.4,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11_hi",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 10
+     }
+    ],
+    "wall_s": 18.6
+   },
+   "pico|what-if: 1 kohm in series with the status line, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed": {
+    "status_source_ohm": 1050,
+    "pico_low_ohm": 125.0,
+    "pico_high_ohm": 155.0,
+    "r8": "4.7k",
+    "input_thresholds": "1.5 V (the deck's nominal)",
+    "request_net_max_V_while_no_request_simulated": 0.343,
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 31
+     }
+    ],
+    "wall_s": 10.0
+   },
+   "pico|what-if: 1 kohm in series with the status line, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k": {
+    "status_source_ohm": 1050,
+    "pico_low_ohm": 125.0,
+    "pico_high_ohm": 155.0,
+    "r8": "100k",
+    "input_thresholds": "1.5 V (the deck's nominal)",
+    "request_net_max_V_while_no_request_simulated": 0.351,
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "log": [
+     {
+      "run": "short_A1-10_A1-11",
+      "events_per_try": [
+       0
+      ],
+      "left": 0,
+      "early_changes": 23
+     }
+    ],
+    "wall_s": 7.3
+   }
+  }
+ },
+ "pico_pad_left_as_an_input": {
+  "about": "The scratch copy's fault deck (sim/spice/faults.py, no solder fault), with one change: between requests the pad does not drive GATE_REQ low. It is released, and while its voltage is between 0.8 V and 2.2 V it sources 120 uA (RP2350 data sheet, erratum E9: about 120 uA, the pad holds itself near 2.2 V, a pull of 8.2 kohm or less stops it; the current against voltage is not in the data sheet, so the shape here is a model). Firmware, frames, heartbeat and permits run as in the deck's timeline. R8 is tried at the design's value, at 100 k (rev A) and at 8.2 k. A model result: it shows whether R8 can pull the released pad through the undefined region, not what a real pad does. ",
+  "design": "study-rev-a1/round4/design.py",
+  "label": "simulated (ngspice 45.2, the fault deck's behavioral models); the pad's leak is a model built on the erratum's two numbers",
+  "r8": {
+   "4.7k (as designed)": {
+    "gate_req_just_before_the_next_request_V": {
+     "min": 0.0,
+     "max": 0.0
+    },
+    "reads_as": "low",
+    "verdict": "no effect",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "state_changes_with_no_cause": [
+     [
+      0
+     ]
+    ],
+    "run_time_s": 6.6
+   },
+   "100k": {
+    "gate_req_just_before_the_next_request_V": {
+     "min": 2.191,
+     "max": 2.191
+    },
+    "reads_as": "high (above the deck's 1.5 V threshold)",
+    "verdict": "dangerous",
+    "hazards": "a",
+    "us": {
+     "a": 71.4,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 0.0,
+    "state_changes_with_no_cause": [
+     [
+      0
+     ]
+    ],
+    "run_time_s": 5.4
+   },
+   "8.2k": {
+    "gate_req_just_before_the_next_request_V": {
+     "min": 0.984,
+     "max": 0.984
+    },
+    "reads_as": "not a valid low (above 0.8 V)",
+    "verdict": "no effect",
+    "hazards": "",
+    "us": {
+     "a": 0.0,
+     "b": 0.0,
+     "c": 0.0,
+     "d": 0.0,
+     "e": 0.0
+    },
+    "on_fraction": 1.0,
+    "state_changes_with_no_cause": [
+     [
+      0
+     ]
+    ],
+    "run_time_s": 4.8
+   }
+  }
+ }
+}

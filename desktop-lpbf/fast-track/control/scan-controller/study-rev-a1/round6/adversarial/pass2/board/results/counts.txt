@@ -1,0 +1,17 @@
+stock.csv: 85 lines, 78 part numbers, 192 designators; read 2026-12-26T06:53:13Z to 2026-12-26T06:57:55Z
+  same lines as the BOM: True
+  short for 5 boards: []
+  under 1,000 at JLCPCB: [('A1', 'C41407547', 994), ('J2', 'C77838', 404), ('L1', 'C83451', 904), ('U20', 'C2878299', 130), ('U50', 'C2859595', 481)]
+  flags: [('L1', 'no LCSC record'), ('U20', 'under 200 pieces')]
+  rows sharing a part number: 13 rows, 6 part numbers
+  extended part numbers: round 4 46, round 6 46; gone ['C75547'], new ['C2878299']
+price change per board (U20 swap, -Q2, +R39, +C81, +C82; R12/R31/R33 value swaps not priced): +2.7833 USD; x5 = 13.92
+supply study: 22188 runs; no-request states in groups R, S, L, A, C, B, E, D, F: 10218, all with the gate under 0.5 V
+faults: round 4 426 {'dangerous': 53, 'indeterminate': 30, 'degraded': 30, 'latent': 88, 'no effect': 86, 'fail-safe': 139}
+        round 6 435 {'dangerous': 52, 'fail-safe': 143, 'indeterminate': 28, 'degraded': 30, 'latent': 100, 'no effect': 82}
+latent rows new in round 6: 17; of them on the new parts (incl. the two D8 bridges): 8 ['open_C81-1', 'open_C81-2', 'open_C82-1', 'open_C82-2', 'open_R39-1', 'open_R39-2', 'short_D8-2_U20-8', 'short_U20-7_D8-2']
+  where a margin rests on a resistor or +5V_L: 8 ['open_R32-1', 'open_R32-2', 'open_R33-1', 'open_R33-2', 'short_C47-1_C47-2', 'short_C48-1_C48-2', 'short_R12-1_R12-2', 'short_R31-1_R31-2']
+  others: ['short_U27-5_U27-4']
+latent rows gone: 5 [('open_Q2-1', None), ('open_Q2-2', None), ('open_Q2-3', None), ('short_Q2-1_Q2-2', None), ('short_R33-1_R33-2', 'fail-safe')]
+check: 88 + 17 - 5 = 100 (round 6 has 100)
+dangerous: new ['short_U20-1_U20-2'], gone [('short_U20-6_U20-5', None), ('short_U27-5_U27-4', 'latent')]

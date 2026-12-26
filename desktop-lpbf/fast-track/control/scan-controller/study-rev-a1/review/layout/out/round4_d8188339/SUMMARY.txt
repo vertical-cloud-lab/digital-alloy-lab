@@ -1,0 +1,69 @@
+Round 4's board with Q2's part chosen, as pushed at 12:16 UTC on 2026-12-25 (commit d8188339,
+study-rev-a1/round4/scan-controller.kicad_pcb, sha256 97bbe819e92fbbe0...), run through the layout review's check chain
+at 12:21 UTC. Nothing in round4/ was changed: the board, its project and rule files, its schematic, its library folder
+and its netlist were copied to a scratch folder. The reference is the same board one commit earlier (3e457239,
+../round4_3e457239/), which was run the same way at 12:04 UTC.
+
+DRC: errors 0 {} | unconnected 0 | parity 0 | warnings {'copper_sliver': 2, 'silk_over_copper': 8, 'silk_edge_clearance': 11, 'track_dangling': 1}
+Gerber netlist: 164 nets, 685 pins, 177 copper groups | shorts 0 | opens 0 | pins missing on the board 0 | board net disagrees with copper 0 | plated holes touching no copper 0
+vias: 354 | hole in or touching a pad (U1's locked ones apart): 0 | hole under 0.10 mm from a pad: 0 | under 0.15: 0 | under 0.20: 0 | closest 0.232
+vias beside another net's pad (ring within 0.30 mm): 43 {'0.15-0.20': 30, '0.20-0.25': 9, '0.25-0.30': 4} | other-net via pairs within 0.30 mm: 12
+vias between a two-pad part's pads: 11 | within 0.3 mm of the other pad: 1 ['C12']
+JLC's table, measured: rows under the limit: none | under a recommended value: ['pth_annular_ring'] | vias within 0.35 mm of a pad opening (rules out 'Plugged'): 284
+JLC's limits by KiCad's rule engine: copper and drill hits 0  | silkscreen hits (199 = 199 or more) {'silk_edge_clearance': 15, 'text_height': 29}
+mounting holes: other-net tracks, pads or vias under hardware: none | smallest gap to other copper 0.5 mm
+sharp track corners not covered by a via or pad: 72 {'B.Cu': 13, 'F.Cu': 3, 'In2.Cu': 56} | segments on top of another: 14
+pours: a refill changes 0 of 16 | area before 52048.1406 after 52048.1406 mm2
+against the reference:
+    footprints only a/b: [] []
+    footprint diffs: 2 Counter({'value': 1, 'fields': 1})
+       {"ref": "Q2", "what": "value", "a": "BSS138", "b": "BSS138P"}
+    pad diffs: 0 Counter()
+    vias: a 354 b 354 unchanged 354 moved 0 removed 0 added 0
+      via size changes: Counter()
+      added: []
+      removed: []
+    tracks: a 1718 b 1718 unchanged 1718 removed 0 added 0; nets changed 0
+      added widths {} removed widths {}
+      added layers {} removed layers {}
+    zones: []
+    drawings only a: []
+    drawings only b: []
+    settings: {}
+
+the netlist a second way, on this commit's Gerbers at 12:30 UTC (raster_netlist.json): gerbv bitmaps at 20 um per pixel,
+    connectivity traced through the pixels and the plated holes: 164 nets, 685 pins, 177 copper groups, shorts 0, opens 0,
+    no pin missing, no pad without copper. Control (scripts/negative_control.py on a copy of the Gerbers): one draw of
+    GATE_OUT removed -> opens 1 (GATE_OUT); U57.4 (GATE_FINAL) bridged to U57.5 (+3V3) -> shorts 1. Both caught.
+
+what the comparison shows: against the 12:03 board the only differences are Q2's value (BSS138 -> BSS138P) and its part
+number field (C82045 -> C75547). No footprint moved; no pad, via, track, pour or drawing changed. So the checks that
+depend on copper and silkscreen alone were not run again on this commit and stand as recorded for 3e457239
+(../round4_3e457239/SUMMARY.txt): courtyards, paste, isolation, room for an iron, return paths, pad-to-pour joins, the
+repo's signal models, the silkscreen measurements and the thermal model.
+
+round 4's own export and order gate, dry run in fresh scratch copies at 12:22 to 12:24 UTC (order_dry_run/):
+    as pushed: refused (cpl_landing 46: no footprint fit for this board yet). The paste override for the Pico's two
+    bare test pads is now in round 4's own order-overrides.json, so that check no longer stops it.
+    with the fit run on this board: passed; 186 rows land, and Q2, U20, U21 and U50 are "unverified" (186 of 190 bodies
+    checked), because round4/jlc_bodies.json has no record for C75547, C92651 or C2859595
+    with fixes/04-round4-order-gate.patch as well (now the three body records only; applied with git apply in a fresh
+    copy, then the fit, then the export): passed; 190 of 190 rows land, 190 of 190 bodies checked, no collision;
+    tht_smd_spacing 19, silk_on_pads 39
+    the BOM differs from the 12:05 run's in Q2's row only (BSS138P,Q2,SOT-23,C75547); the placement file is byte for
+    byte the 12:05 run's. sha256: BOM 640b53920b6db98a..., placement file bd2d94d8c24133cb...
+    the footprint fit's flags for the four changed parts: Q2 residual 0.280 mm, U20 and U21 0.220 mm, U50 none
+    the first version of patch 04 (for 805271fa and 3e457239) no longer applies: it also carried the override entry,
+    which round 4 has taken in, and a record for C82045, which Q2 no longer uses
+the dry run's order zip against a fresh plot of the board, line by line (zip_vs_fresh_plot.json, scripts/zip_vs_fresh_plot.sh,
+    12:34 UTC): 0 differing lines in each of the 14 Gerber, drill and job files; the zip has two more files, the drill
+    maps, which the export adds and JLC does not need (the first order's zip had them too)
+the landing of every placement row, a second way (landing_own_check.json): this review's own footprints/scripts/landing.py,
+    which shares no code with the repo's check_cpl_landing, on the dry run's BOM and placement file at 12:31 UTC. The ten
+    changed or moved rows (Q2, U20, U21, U50, R8, R9, C4, C5, C10, D3) land with JLC's pin 1 on pad 1 (Q2: G, S, D on pads
+    1, 2, 3). The other 180 rows have round 2's part number and round 2's cover figure; the seven among them whose raw
+    verdict is not a plain "lands" (A1, D5, D6, D9, J2, SW2, U30) are the ones the report resolves for round 2.
+stock for round 4's changed numbers, read from JLC's parts library and LCSC at 12:25 UTC (raw records kept outside
+the repository): C75547 (Nexperia BSS138P,215) 281,459 at JLC and 281,440 at LCSC; C92651 (Lite-On 6N137S-TA1-L)
+    98,145 and 98,185; C2859595 (TI SN74LVC1G02DBVT) 583 and 437; C23162 (4.7 k, basic) 21.3 million.
+not run on it: JLCDFM.

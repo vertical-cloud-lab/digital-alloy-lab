@@ -1,0 +1,3573 @@
+{
+ "about": "Compares out/<kind>_<name>.json with <other out folder>/<kind>_<other name>.json for setup, boards, gate, permit, analog, supply, faults, e9 and levels, and the rev A control files (<kind>_revA.json, setup_round2.json) where both folders have them. Run times (run_time_s, runtime_s, wall_s) are counted and not listed. The two names are read as one word, so \"round6\" in a path or a key is no difference from \"round4\". For the fault list the verdicts that differ are also listed by fault: class, worst case and hazards on each side. Prints one line per file and its differing leaves (the first 30), and writes out/against_<other name>_<name>.json with all of them. Runs no simulation; a file that is missing on either side is named, not skipped silently. New in round 6 (round 4 has no such script): cc_table.py puts a design beside rev A, this puts it beside round 4. ",
+ "name": "round6",
+ "other": "round4",
+ "other_folder": "study-rev-a1/round4/circuit-checks/out",
+ "files": {
+  "setup_round6.json": {
+   "compared": true,
+   "against": "setup_round4.json",
+   "leaves_that_differ": 17,
+   "run_times_not_compared": 0,
+   "differences": [
+    {
+     "path": "/bridge_candidates/close_pairs",
+     "here": 7,
+     "there": 4
+    },
+    {
+     "path": "/bridge_candidates/neighbor_pairs",
+     "here": 155,
+     "there": 154
+    },
+    {
+     "path": "/bridge_candidates/pads",
+     "here": 292,
+     "there": 289
+    },
+    {
+     "path": "/bridge_candidates/read",
+     "here": "292 pads, 0 with a via; 155 neighbor pairs; 7 close pairs",
+     "there": "289 pads, 0 with a via; 154 neighbor pairs; 4 close pairs"
+    },
+    {
+     "path": "/differs_from_rev_a (length of the list)",
+     "here": 13,
+     "there": 6
+    },
+    {
+     "path": "/handled/C81",
+     "here": "in the fault deck (written from design.py); in no other deck",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/handled/C82",
+     "here": "in the fault deck (written from design.py); in no other deck",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/handled/Q2",
+     "here": "removed, and taken out of gate.py, permit.py and the fault deck; analog.py loses its gate capacitance on NARM",
+     "there": "BSS138P"
+    },
+    {
+     "path": "/handled/R12",
+     "here": "2.2k from GATE_FINAL to GATE_IN in gate.py, permit.py and the fault deck (the fault deck reads values and nets from design.py)",
+     "there": "no circuit change (lcsc)"
+    },
+    {
+     "path": "/handled/R31",
+     "here": "10k from U20's output to GATE_L in gate.py, permit.py and the fault deck",
+     "there": "no circuit change (lcsc)"
+    },
+    {
+     "path": "/handled/R33",
+     "here": "4.7k from GATE_L to GND_L in gate.py, permit.py and the fault deck",
+     "there": "no circuit change (lcsc)"
+    },
+    {
+     "path": "/handled/R39",
+     "here": "10k from GATE_IN to GND in gate.py, permit.py and the fault deck",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/handled/U20",
+     "here": "UCC5304DWVR: U5304_SUB in gate.py, permit.py and the fault deck; cc_supply.py and cc_supply6.py hold it too",
+     "there": "6N137S-TA1-L"
+    },
+    {
+     "path": "/handled/U27",
+     "here": "IN+ on GATE_L and IN- on NARM in gate.py, permit.py and the fault deck",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/part_numbers_only (length of the list)",
+     "here": 115,
+     "there": 118
+    },
+    {
+     "path": "/parts",
+     "here": 229,
+     "there": 227
+    },
+    {
+     "path": "/substitutions (length of the list)",
+     "here": 43,
+     "there": 14
+    }
+   ]
+  },
+  "boards_round6.json": {
+   "compared": true,
+   "against": "boards_round4.json",
+   "leaves_that_differ": 36,
+   "run_times_not_compared": 0,
+   "differences": [
+    {
+     "path": "/<design>_against_r4now",
+     "here": "<no such key>",
+     "there": {
+      "summary": "158 pad pairs against r4now's 158: 0 added, 0 removed, 0 with another gap; 289 pads against 289, 0 on another net; pads with a via in them 0 against 0 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+      "pairs": 158,
+      "pairs_added": [],
+      "pairs_removed": [],
+      "gap_changed": [],
+      "pads": 287,
+      "pads_added": [],
+      "pads_removed": [],
+      "pads_on_another_net": [],
+      "pads_with_via": 0,
+      "same_fault_list_as_rev_a": true,
+      "same_circuit_changes_from_rev_a": true,
+      "same_substituted_text": true
+     }
+    },
+    {
+     "path": "/<design>_against_rev_a/gap_changed (length of the list)",
+     "here": 3,
+     "there": 0
+    },
+    {
+     "path": "/<design>_against_rev_a/pads",
+     "here": 290,
+     "there": 287
+    },
+    {
+     "path": "/<design>_against_rev_a/pads_added (length of the list)",
+     "here": 8,
+     "there": 2
+    },
+    {
+     "path": "/<design>_against_rev_a/pads_on_another_net (length of the list)",
+     "here": 14,
+     "there": 0
+    },
+    {
+     "path": "/<design>_against_rev_a/pads_removed (length of the list)",
+     "here": 3,
+     "there": 0
+    },
+    {
+     "path": "/<design>_against_rev_a/pairs",
+     "here": 162,
+     "there": 158
+    },
+    {
+     "path": "/<design>_against_rev_a/pairs_added (length of the list)",
+     "here": 8,
+     "there": 1
+    },
+    {
+     "path": "/<design>_against_rev_a/pairs_removed (length of the list)",
+     "here": 3,
+     "there": 0
+    },
+    {
+     "path": "/<design>_against_rev_a/summary",
+     "here": "162 pad pairs against rev A's 157: 8 added, 3 removed, 3 with another gap; 292 pads against 287, 14 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+     "there": "158 pad pairs against rev A's 157: 1 added, 0 removed, 0 with another gap; 289 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)"
+    },
+    {
+     "path": "/new_part_neighbors/new_parts (length of the list)",
+     "here": 9,
+     "there": 1
+    },
+    {
+     "path": "/new_part_neighbors/pads/C81:1",
+     "here": {
+      "net": "+3V3",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.65
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R15:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 1.331
+       },
+       {
+        "pad": "R15:2",
+        "net": "LED_GATE",
+        "gap_mm": 1.366
+       },
+       {
+        "pad": "U20:4",
+        "net": "GND",
+        "gap_mm": 1.42
+       },
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 2.534
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U23:1",
+        "net": "+3V3",
+        "gap_mm": 1.613
+       },
+       {
+        "pad": "U20:3",
+        "net": "+3V3",
+        "gap_mm": 2.69
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/C81:2",
+     "here": {
+      "net": "GND",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.65
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "U23:1",
+        "net": "+3V3",
+        "gap_mm": 1.58
+       },
+       {
+        "pad": "U20:3",
+        "net": "+3V3",
+        "gap_mm": 2.69
+       },
+       {
+        "pad": "R15:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 2.864
+       },
+       {
+        "pad": "R15:2",
+        "net": "LED_GATE",
+        "gap_mm": 2.887
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U20:4",
+        "net": "GND",
+        "gap_mm": 1.42
+       },
+       {
+        "pad": "U23:2",
+        "net": "GND",
+        "gap_mm": 2.85
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/C82:1",
+     "here": {
+      "net": "+12V_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.65
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "U20:7",
+        "net": "GATE_ISO_OUT",
+        "gap_mm": 2.744
+       },
+       {
+        "pad": "R24:2",
+        "net": "LED_LASER",
+        "gap_mm": 2.765
+       },
+       {
+        "pad": "D8:2",
+        "net": "LED_LASER",
+        "gap_mm": 3.121
+       },
+       {
+        "pad": "C34:2",
+        "net": "GND_L",
+        "gap_mm": 3.736
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U20:8",
+        "net": "+12V_L",
+        "gap_mm": 1.502
+       },
+       {
+        "pad": "PS2:4",
+        "net": "+12V_L",
+        "gap_mm": 3.429
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/C82:2",
+     "here": {
+      "net": "GND_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.65
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R24:2",
+        "net": "LED_LASER",
+        "gap_mm": 1.215
+       },
+       {
+        "pad": "U20:8",
+        "net": "+12V_L",
+        "gap_mm": 1.42
+       },
+       {
+        "pad": "D8:2",
+        "net": "LED_LASER",
+        "gap_mm": 1.875
+       },
+       {
+        "pad": "U20:7",
+        "net": "GATE_ISO_OUT",
+        "gap_mm": 2.69
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C34:2",
+        "net": "GND_L",
+        "gap_mm": 2.536
+       },
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 3.189
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R12:1",
+     "here": {
+      "net": "GATE_FINAL",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "D5:1",
+        "net": "GND",
+        "gap_mm": 1.51
+       },
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 1.618
+       },
+       {
+        "pad": "R39:2",
+        "net": "GND",
+        "gap_mm": 1.88
+       },
+       {
+        "pad": "C72:2",
+        "net": "GND",
+        "gap_mm": 2.052
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "TP19:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 1.115
+       },
+       {
+        "pad": "U57:4",
+        "net": "GATE_FINAL",
+        "gap_mm": 4.97
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R12:2",
+     "here": {
+      "net": "GATE_IN",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "U20:2",
+        "net": "+3V3",
+        "gap_mm": 1.086
+       },
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 1.515
+       },
+       {
+        "pad": "U20:3",
+        "net": "+3V3",
+        "gap_mm": 1.698
+       },
+       {
+        "pad": "R39:2",
+        "net": "GND",
+        "gap_mm": 2.064
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U20:1",
+        "net": "GATE_IN",
+        "gap_mm": 1.086
+       },
+       {
+        "pad": "R39:1",
+        "net": "GATE_IN",
+        "gap_mm": 1.88
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R31:1",
+     "here": {
+      "net": "GATE_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "C47:1",
+        "net": "+5V_L",
+        "gap_mm": 1.609
+       },
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 1.623
+       },
+       {
+        "pad": "C36:2",
+        "net": "GND_L",
+        "gap_mm": 1.665
+       },
+       {
+        "pad": "U20:5",
+        "net": "GND_L",
+        "gap_mm": 2.465
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U27:3",
+        "net": "GATE_L",
+        "gap_mm": 23.37
+       },
+       {
+        "pad": "R33:2",
+        "net": "GATE_L",
+        "gap_mm": 27.284
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R31:2",
+     "here": {
+      "net": "GATE_ISO_OUT",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "U20:5",
+        "net": "GND_L",
+        "gap_mm": 0.815
+       },
+       {
+        "pad": "U20:6",
+        "net": "GND_L",
+        "gap_mm": 1.02
+       },
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 1.22
+       },
+       {
+        "pad": "C47:1",
+        "net": "+5V_L",
+        "gap_mm": 1.26
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U20:7",
+        "net": "GATE_ISO_OUT",
+        "gap_mm": 1.951
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 1
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R33:1",
+     "here": {
+      "net": "GND_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "U27:3",
+        "net": "GATE_L",
+        "gap_mm": 4.233
+       },
+       {
+        "pad": "U27:4",
+        "net": "NARM",
+        "gap_mm": 5.503
+       },
+       {
+        "pad": "U27:1",
+        "net": "+12V_L",
+        "gap_mm": 6.029
+       },
+       {
+        "pad": "TP44:1",
+        "net": "GATE_OUT",
+        "gap_mm": 6.457
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U27:2",
+        "net": "GND_L",
+        "gap_mm": 5.122
+       },
+       {
+        "pad": "C50:2",
+        "net": "GND_L",
+        "gap_mm": 6.67
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R33:2",
+     "here": {
+      "net": "GATE_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "U27:2",
+        "net": "GND_L",
+        "gap_mm": 3.598
+       },
+       {
+        "pad": "U27:4",
+        "net": "NARM",
+        "gap_mm": 4.455
+       },
+       {
+        "pad": "U27:1",
+        "net": "+12V_L",
+        "gap_mm": 4.464
+       },
+       {
+        "pad": "C50:1",
+        "net": "+12V_L",
+        "gap_mm": 4.95
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U27:3",
+        "net": "GATE_L",
+        "gap_mm": 2.784
+       },
+       {
+        "pad": "R31:1",
+        "net": "GATE_L",
+        "gap_mm": 27.284
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R39:1",
+     "here": {
+      "net": "GATE_IN",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R12:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 2.373
+       },
+       {
+        "pad": "U20:2",
+        "net": "+3V3",
+        "gap_mm": 2.883
+       },
+       {
+        "pad": "TP19:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 3.431
+       },
+       {
+        "pad": "U20:3",
+        "net": "+3V3",
+        "gap_mm": 4.102
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "U20:1",
+        "net": "GATE_IN",
+        "gap_mm": 1.74
+       },
+       {
+        "pad": "R12:2",
+        "net": "GATE_IN",
+        "gap_mm": 1.88
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/R39:2",
+     "here": {
+      "net": "GND",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R12:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 1.88
+       },
+       {
+        "pad": "TP19:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 2.015
+       },
+       {
+        "pad": "R12:2",
+        "net": "GATE_IN",
+        "gap_mm": 2.064
+       },
+       {
+        "pad": "U20:1",
+        "net": "GATE_IN",
+        "gap_mm": 2.927
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "D5:1",
+        "net": "GND",
+        "gap_mm": 4.355
+       },
+       {
+        "pad": "C72:2",
+        "net": "GND",
+        "gap_mm": 4.475
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:1",
+     "here": {
+      "net": "GATE_IN",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.67,
+       1.94,
+       3.21,
+       9.5,
+       9.124,
+       8.903,
+       8.85
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R12:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 2.723
+       },
+       {
+        "pad": "R39:2",
+        "net": "GND",
+        "gap_mm": 2.927
+       },
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 2.967
+       },
+       {
+        "pad": "D5:1",
+        "net": "GND",
+        "gap_mm": 4.082
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "R12:2",
+        "net": "GATE_IN",
+        "gap_mm": 1.086
+       },
+       {
+        "pad": "R39:1",
+        "net": "GATE_IN",
+        "gap_mm": 1.74
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:2",
+     "here": {
+      "net": "+3V3",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.67,
+       0.67,
+       1.94,
+       9.124,
+       8.903,
+       8.85,
+       8.903
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R12:2",
+        "net": "GATE_IN",
+        "gap_mm": 1.086
+       },
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 2.062
+       },
+       {
+        "pad": "R12:1",
+        "net": "GATE_FINAL",
+        "gap_mm": 2.723
+       },
+       {
+        "pad": "R39:1",
+        "net": "GATE_IN",
+        "gap_mm": 2.883
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C81:1",
+        "net": "+3V3",
+        "gap_mm": 3.96
+       },
+       {
+        "pad": "C72:1",
+        "net": "+3V3",
+        "gap_mm": 5.619
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:3",
+     "here": {
+      "net": "+3V3",
+      "gap_to_the_part_s_other_pads_mm": [
+       1.94,
+       0.67,
+       0.67,
+       8.903,
+       8.85,
+       8.903,
+       9.124
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 1.607
+       },
+       {
+        "pad": "R12:2",
+        "net": "GATE_IN",
+        "gap_mm": 1.698
+       },
+       {
+        "pad": "R15:2",
+        "net": "LED_GATE",
+        "gap_mm": 2.592
+       },
+       {
+        "pad": "C81:2",
+        "net": "GND",
+        "gap_mm": 2.69
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C81:1",
+        "net": "+3V3",
+        "gap_mm": 2.69
+       },
+       {
+        "pad": "C72:1",
+        "net": "+3V3",
+        "gap_mm": 5.204
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:4",
+     "here": {
+      "net": "GND",
+      "gap_to_the_part_s_other_pads_mm": [
+       3.21,
+       1.94,
+       0.67,
+       8.85,
+       8.903,
+       9.124,
+       9.5
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "C81:1",
+        "net": "+3V3",
+        "gap_mm": 1.42
+       },
+       {
+        "pad": "D5:2",
+        "net": "LED_GATE",
+        "gap_mm": 1.63
+       },
+       {
+        "pad": "R15:2",
+        "net": "LED_GATE",
+        "gap_mm": 1.812
+       },
+       {
+        "pad": "R12:2",
+        "net": "GATE_IN",
+        "gap_mm": 2.744
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C81:2",
+        "net": "GND",
+        "gap_mm": 1.42
+       },
+       {
+        "pad": "D5:1",
+        "net": "GND",
+        "gap_mm": 3.19
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:5",
+     "here": {
+      "net": "GND_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       9.5,
+       9.124,
+       8.903,
+       8.85,
+       0.67,
+       1.94,
+       3.21
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R31:2",
+        "net": "GATE_ISO_OUT",
+        "gap_mm": 0.815
+       },
+       {
+        "pad": "C47:1",
+        "net": "+5V_L",
+        "gap_mm": 1.686
+       },
+       {
+        "pad": "R31:1",
+        "net": "GATE_L",
+        "gap_mm": 2.465
+       },
+       {
+        "pad": "D8:2",
+        "net": "LED_LASER",
+        "gap_mm": 3.275
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 1.826
+       },
+       {
+        "pad": "C47:2",
+        "net": "GND_L",
+        "gap_mm": 3.063
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 1
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:6",
+     "here": {
+      "net": "GND_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       9.124,
+       8.903,
+       8.85,
+       8.903,
+       0.67,
+       0.67,
+       1.94
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R31:2",
+        "net": "GATE_ISO_OUT",
+        "gap_mm": 1.02
+       },
+       {
+        "pad": "D8:2",
+        "net": "LED_LASER",
+        "gap_mm": 2.092
+       },
+       {
+        "pad": "R31:1",
+        "net": "GATE_L",
+        "gap_mm": 2.557
+       },
+       {
+        "pad": "C47:1",
+        "net": "+5V_L",
+        "gap_mm": 2.801
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 0.897
+       },
+       {
+        "pad": "C82:2",
+        "net": "GND_L",
+        "gap_mm": 3.96
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:7",
+     "here": {
+      "net": "GATE_ISO_OUT",
+      "gap_to_the_part_s_other_pads_mm": [
+       8.903,
+       8.85,
+       8.903,
+       9.124,
+       1.94,
+       0.67,
+       0.67
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 0.725
+       },
+       {
+        "pad": "D8:2",
+        "net": "LED_LASER",
+        "gap_mm": 1.071
+       },
+       {
+        "pad": "C82:2",
+        "net": "GND_L",
+        "gap_mm": 2.69
+       },
+       {
+        "pad": "R24:2",
+        "net": "LED_LASER",
+        "gap_mm": 2.714
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "R31:2",
+        "net": "GATE_ISO_OUT",
+        "gap_mm": 1.951
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 1
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U20:8",
+     "here": {
+      "net": "+12V_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       8.85,
+       8.903,
+       9.124,
+       9.5,
+       3.21,
+       1.94,
+       0.67
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "D8:2",
+        "net": "LED_LASER",
+        "gap_mm": 0.725
+       },
+       {
+        "pad": "D8:1",
+        "net": "GND_L",
+        "gap_mm": 1.236
+       },
+       {
+        "pad": "C82:2",
+        "net": "GND_L",
+        "gap_mm": 1.42
+       },
+       {
+        "pad": "R24:2",
+        "net": "LED_LASER",
+        "gap_mm": 1.601
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C82:1",
+        "net": "+12V_L",
+        "gap_mm": 1.502
+       },
+       {
+        "pad": "PS2:4",
+        "net": "+12V_L",
+        "gap_mm": 5.839
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 1
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U27:1",
+     "here": {
+      "net": "+12V_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.35,
+       1.3,
+       1.733,
+       0.95
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "R34:1",
+        "net": "GATE_DRV_L",
+        "gap_mm": 2.17
+       },
+       {
+        "pad": "C50:2",
+        "net": "GND_L",
+        "gap_mm": 2.974
+       },
+       {
+        "pad": "C49:2",
+        "net": "GND_L",
+        "gap_mm": 3.4
+       },
+       {
+        "pad": "R34:2",
+        "net": "GATE_OUT",
+        "gap_mm": 3.536
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C50:1",
+        "net": "+12V_L",
+        "gap_mm": 1.464
+       },
+       {
+        "pad": "C49:1",
+        "net": "+12V_L",
+        "gap_mm": 1.5
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U27:2",
+     "here": {
+      "net": "GND_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.35,
+       0.35,
+       1.11,
+       1.11
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "C50:1",
+        "net": "+12V_L",
+        "gap_mm": 1.954
+       },
+       {
+        "pad": "C49:1",
+        "net": "+12V_L",
+        "gap_mm": 2.45
+       },
+       {
+        "pad": "R34:1",
+        "net": "GATE_DRV_L",
+        "gap_mm": 2.929
+       },
+       {
+        "pad": "R33:2",
+        "net": "GATE_L",
+        "gap_mm": 3.598
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "C50:2",
+        "net": "GND_L",
+        "gap_mm": 3.26
+       },
+       {
+        "pad": "D9:1",
+        "net": "GND_L",
+        "gap_mm": 3.768
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U27:3",
+     "here": {
+      "net": "GATE_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       1.3,
+       0.35,
+       0.95,
+       1.733
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "C50:1",
+        "net": "+12V_L",
+        "gap_mm": 2.676
+       },
+       {
+        "pad": "C49:1",
+        "net": "+12V_L",
+        "gap_mm": 3.4
+       },
+       {
+        "pad": "D9:1",
+        "net": "GND_L",
+        "gap_mm": 3.712
+       },
+       {
+        "pad": "C50:2",
+        "net": "GND_L",
+        "gap_mm": 3.759
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "R33:2",
+        "net": "GATE_L",
+        "gap_mm": 2.784
+       },
+       {
+        "pad": "R31:1",
+        "net": "GATE_L",
+        "gap_mm": 23.37
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U27:4",
+     "here": {
+      "net": "NARM",
+      "gap_to_the_part_s_other_pads_mm": [
+       1.733,
+       1.11,
+       0.95,
+       1.3
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "D9:1",
+        "net": "GND_L",
+        "gap_mm": 1.438
+       },
+       {
+        "pad": "R36:1",
+        "net": "GATE_DRV_L",
+        "gap_mm": 1.911
+       },
+       {
+        "pad": "D9:2",
+        "net": "LED_GATE_L",
+        "gap_mm": 3.013
+       },
+       {
+        "pad": "R36:2",
+        "net": "LED_GATE_L",
+        "gap_mm": 3.322
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "Q1:1",
+        "net": "NARM",
+        "gap_mm": 6.544
+       },
+       {
+        "pad": "R32:2",
+        "net": "NARM",
+        "gap_mm": 22.461
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/new_part_neighbors/pads/U27:5",
+     "here": {
+      "net": "GATE_DRV_L",
+      "gap_to_the_part_s_other_pads_mm": [
+       0.95,
+       1.11,
+       1.733,
+       1.3
+      ],
+      "nearest_pads_on_other_nets": [
+       {
+        "pad": "C49:1",
+        "net": "+12V_L",
+        "gap_mm": 1.903
+       },
+       {
+        "pad": "D9:1",
+        "net": "GND_L",
+        "gap_mm": 2.041
+       },
+       {
+        "pad": "R36:2",
+        "net": "LED_GATE_L",
+        "gap_mm": 3.013
+       },
+       {
+        "pad": "R34:2",
+        "net": "GATE_OUT",
+        "gap_mm": 3.125
+       }
+      ],
+      "nearest_pads_on_the_same_net": [
+       {
+        "pad": "R36:1",
+        "net": "GATE_DRV_L",
+        "gap_mm": 1.362
+       },
+       {
+        "pad": "R34:1",
+        "net": "GATE_DRV_L",
+        "gap_mm": 1.475
+       }
+      ],
+      "pads_of_other_parts_on_other_nets_within_1mm": 0
+     },
+     "there": "<no such key>"
+    }
+   ]
+  },
+  "gate_round6.json": {
+   "compared": true,
+   "against": "gate_round4.json",
+   "leaves_that_differ": 41,
+   "run_times_not_compared": 3,
+   "differences": [
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/arm_high_to_gate_above_6V_ns",
+     "here": 134.4,
+     "there": 165.4
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/arml_disarmed_V",
+     "here": "<no such key>",
+     "there": 0.001
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/arml_while_armed_V",
+     "here": "<no such key>",
+     "there": 4.762
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/gate_l_with_u20_high_V",
+     "here": 3.775,
+     "there": "<no such key>"
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/narm_disarmed_V",
+     "here": 5.035,
+     "there": "<no such key>"
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/narm_while_armed_V",
+     "here": 0.099,
+     "there": 0.098
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_long/syncok_low_to_gate_below_1V_ns",
+     "here": 241.0,
+     "there": 238.5
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/arm_high_to_gate_above_6V_ns",
+     "here": 89.3,
+     "there": 120.3
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/arml_disarmed_V",
+     "here": "<no such key>",
+     "there": 0.0005
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/arml_while_armed_V",
+     "here": "<no such key>",
+     "there": 4.762
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/gate_l_with_u20_high_V",
+     "here": 3.775,
+     "there": "<no such key>"
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/narm_disarmed_V",
+     "here": 5.035,
+     "there": "<no such key>"
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/narm_while_armed_V",
+     "here": 0.099,
+     "there": 0.098
+    },
+    {
+     "path": "/arm_path_alone/results/gate_arm_path_typ/syncok_low_to_gate_below_1V_ns",
+     "here": 195.4,
+     "there": 187.2
+    },
+    {
+     "path": "/arm_path_alone/what",
+     "here": "gate.py's frames-stop deck with U20's input divider fed from +3V3, so U20's output stays high and only NARM (U27's IN-) switches the gate: ARM high to gate on, and SYNC_OK low to gate off, through U21 alone (round 6 has no Q2 and no ARM_L; narm_disarmed_V and gate_l_with_u20_high_V are new read-outs in place of the ARM_L levels)",
+     "there": "gate.py's frames-stop deck with U20's LED fed from +3V3, so only ARM_L switches the gate: ARM high to gate on, and SYNC_OK low to gate off, through U21 and Q2"
+    },
+    {
+     "path": "/gate_edges_by_capacitance",
+     "here": {
+      "what": "gate.py's edge deck (GATE_REQ at 1.65 V to the gate at the laser input at 6 V, mean of three pulses) for its short, typical and long delay corners, with the capacitance on GATE_L at 5, 10 and 20 pF and on GATE_IN at 2, 5 and 10 pF. Both are estimates: 10 pF on GATE_L (35 mm of 0.2 mm track over a pour, two vias, U27's pin) and 5 pF on GATE_IN (U20's pin and a short track; its input capacitance is not among the data sheet numbers in hand). U20's delay: 0 (1 ns in the model) / 28 ns / 40 ns; its pulse-width distortion (5.5 ns maximum) is not in the deck",
+      "results": {
+       "GATE_L 10pF, GATE_IN 5pF, short corner": {
+        "on_delay_ns": 80.3,
+        "off_delay_ns": 82.0,
+        "pulse_width_change_ns": 1.7,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 5.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 5pF, typ corner": {
+        "on_delay_ns": 119.4,
+        "off_delay_ns": 120.6,
+        "pulse_width_change_ns": 1.2,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 5.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 5pF, long corner": {
+        "on_delay_ns": 144.9,
+        "off_delay_ns": 146.2,
+        "pulse_width_change_ns": 1.3,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 5.0,
+        "corner": "long",
+        "label": "simulated"
+       },
+       "GATE_L 5pF, GATE_IN 5pF, short corner": {
+        "on_delay_ns": 66.7,
+        "off_delay_ns": 63.9,
+        "pulse_width_change_ns": -2.7,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 5.0,
+        "gate_in_pF": 5.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 5pF, GATE_IN 5pF, typ corner": {
+        "on_delay_ns": 105.5,
+        "off_delay_ns": 103.2,
+        "pulse_width_change_ns": -2.3,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 5.0,
+        "gate_in_pF": 5.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 5pF, GATE_IN 5pF, long corner": {
+        "on_delay_ns": 131.0,
+        "off_delay_ns": 128.7,
+        "pulse_width_change_ns": -2.4,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 5.0,
+        "gate_in_pF": 5.0,
+        "corner": "long",
+        "label": "simulated"
+       },
+       "GATE_L 20pF, GATE_IN 5pF, short corner": {
+        "on_delay_ns": 108.0,
+        "off_delay_ns": 118.0,
+        "pulse_width_change_ns": 10.0,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 20.0,
+        "gate_in_pF": 5.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 20pF, GATE_IN 5pF, typ corner": {
+        "on_delay_ns": 147.0,
+        "off_delay_ns": 157.0,
+        "pulse_width_change_ns": 10.0,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 20.0,
+        "gate_in_pF": 5.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 20pF, GATE_IN 5pF, long corner": {
+        "on_delay_ns": 172.1,
+        "off_delay_ns": 182.5,
+        "pulse_width_change_ns": 10.4,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 20.0,
+        "gate_in_pF": 5.0,
+        "corner": "long",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 2pF, short corner": {
+        "on_delay_ns": 74.3,
+        "off_delay_ns": 76.4,
+        "pulse_width_change_ns": 2.1,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 2.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 2pF, typ corner": {
+        "on_delay_ns": 113.4,
+        "off_delay_ns": 116.2,
+        "pulse_width_change_ns": 2.8,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 2.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 2pF, long corner": {
+        "on_delay_ns": 138.8,
+        "off_delay_ns": 141.5,
+        "pulse_width_change_ns": 2.7,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 2.0,
+        "corner": "long",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 10pF, short corner": {
+        "on_delay_ns": 90.5,
+        "off_delay_ns": 91.1,
+        "pulse_width_change_ns": 0.6,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 10.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 10pF, typ corner": {
+        "on_delay_ns": 129.7,
+        "off_delay_ns": 130.9,
+        "pulse_width_change_ns": 1.2,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 10.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 10pF, GATE_IN 10pF, long corner": {
+        "on_delay_ns": 155.1,
+        "off_delay_ns": 154.8,
+        "pulse_width_change_ns": -0.3,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 10.0,
+        "gate_in_pF": 10.0,
+        "corner": "long",
+        "label": "simulated"
+       },
+       "GATE_L 5pF, GATE_IN 2pF, short corner": {
+        "on_delay_ns": 60.6,
+        "off_delay_ns": 58.4,
+        "pulse_width_change_ns": -2.2,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 5.0,
+        "gate_in_pF": 2.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 5pF, GATE_IN 2pF, typ corner": {
+        "on_delay_ns": 99.7,
+        "off_delay_ns": 97.6,
+        "pulse_width_change_ns": -2.1,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 5.0,
+        "gate_in_pF": 2.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 5pF, GATE_IN 2pF, long corner": {
+        "on_delay_ns": 125.2,
+        "off_delay_ns": 122.7,
+        "pulse_width_change_ns": -2.5,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 5.0,
+        "gate_in_pF": 2.0,
+        "corner": "long",
+        "label": "simulated"
+       },
+       "GATE_L 20pF, GATE_IN 10pF, short corner": {
+        "on_delay_ns": 118.0,
+        "off_delay_ns": 127.1,
+        "pulse_width_change_ns": 9.1,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 20.0,
+        "gate_in_pF": 10.0,
+        "corner": "short",
+        "label": "simulated"
+       },
+       "GATE_L 20pF, GATE_IN 10pF, typ corner": {
+        "on_delay_ns": 157.2,
+        "off_delay_ns": 167.2,
+        "pulse_width_change_ns": 10.0,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 20.0,
+        "gate_in_pF": 10.0,
+        "corner": "typ",
+        "label": "simulated"
+       },
+       "GATE_L 20pF, GATE_IN 10pF, long corner": {
+        "on_delay_ns": 182.6,
+        "off_delay_ns": 191.1,
+        "pulse_width_change_ns": 8.5,
+        "gate_high_at_laser_V": 11.22,
+        "gate_l_high_V": 3.775,
+        "gate_l_pF": 20.0,
+        "gate_in_pF": 10.0,
+        "corner": "long",
+        "label": "simulated"
+       }
+      },
+      "run_time_s": 80.5
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/results/gate_edges_long/off_delay_ns",
+     "here": 146.2,
+     "there": 144.0
+    },
+    {
+     "path": "/results/gate_edges_long/on_delay_ns",
+     "here": 144.9,
+     "there": 142.0
+    },
+    {
+     "path": "/results/gate_edges_long/pulse_width_change_ns",
+     "here": 1.3,
+     "there": 2.0
+    },
+    {
+     "path": "/results/gate_edges_typ/off_delay_ns",
+     "here": 120.6,
+     "there": 96.9
+    },
+    {
+     "path": "/results/gate_edges_typ/on_delay_ns",
+     "here": 119.4,
+     "there": 95.0
+    },
+    {
+     "path": "/results/gate_edges_typ/pulse_width_change_ns",
+     "here": 1.2,
+     "there": 1.9
+    },
+    {
+     "path": "/results/gate_power_up_logic/gate_on_after_first_edges_us",
+     "here": 0.124,
+     "there": 0.125
+    },
+    {
+     "path": "/results/gate_sync_stop_high_long/gate_below_1V_after_last_sync_edge_us",
+     "here": 37.6,
+     "there": 37.598
+    },
+    {
+     "path": "/results/gate_sync_stop_high_long/opto_and_driver_delay_ns",
+     "here": 233.0,
+     "there": 231.3
+    },
+    {
+     "path": "/results/gate_sync_stop_high_short/gate_below_1V_after_last_sync_edge_us",
+     "here": 27.077,
+     "there": 27.06
+    },
+    {
+     "path": "/results/gate_sync_stop_high_short/opto_and_driver_delay_ns",
+     "here": 164.5,
+     "there": 147.4
+    },
+    {
+     "path": "/results/gate_sync_stop_high_typ/gate_below_1V_after_last_sync_edge_us",
+     "here": 32.121,
+     "there": 32.107
+    },
+    {
+     "path": "/results/gate_sync_stop_high_typ/opto_and_driver_delay_ns",
+     "here": 195.4,
+     "there": 182.2
+    },
+    {
+     "path": "/results/gate_sync_stop_low_long/gate_below_1V_after_last_sync_edge_us",
+     "here": 37.6,
+     "there": 37.598
+    },
+    {
+     "path": "/results/gate_sync_stop_low_long/opto_and_driver_delay_ns",
+     "here": 232.7,
+     "there": 231.3
+    },
+    {
+     "path": "/results/gate_sync_stop_low_short/gate_below_1V_after_last_sync_edge_us",
+     "here": 27.077,
+     "there": 27.06
+    },
+    {
+     "path": "/results/gate_sync_stop_low_short/opto_and_driver_delay_ns",
+     "here": 164.6,
+     "there": 147.4
+    },
+    {
+     "path": "/results/gate_sync_stop_low_typ/gate_below_1V_after_last_sync_edge_us",
+     "here": 32.121,
+     "there": 32.107
+    },
+    {
+     "path": "/results/gate_sync_stop_low_typ/opto_and_driver_delay_ns",
+     "here": 195.6,
+     "there": 181.8
+    },
+    {
+     "path": "/slowest_corner_with_the_optocoupler_delay_over_temperature/results/gate_edges_longT/off_delay_ns",
+     "here": 146.2,
+     "there": 168.9
+    },
+    {
+     "path": "/slowest_corner_with_the_optocoupler_delay_over_temperature/results/gate_edges_longT/on_delay_ns",
+     "here": 144.9,
+     "there": 167.0
+    },
+    {
+     "path": "/slowest_corner_with_the_optocoupler_delay_over_temperature/results/gate_edges_longT/pulse_width_change_ns",
+     "here": 1.3,
+     "there": 1.9
+    },
+    {
+     "path": "/slowest_corner_with_the_optocoupler_delay_over_temperature/results/gate_sync_stop_low_longT/gate_below_1V_after_last_sync_edge_us",
+     "here": 37.6,
+     "there": 37.623
+    },
+    {
+     "path": "/slowest_corner_with_the_optocoupler_delay_over_temperature/results/gate_sync_stop_low_longT/opto_and_driver_delay_ns",
+     "here": 232.7,
+     "there": 256.3
+    },
+    {
+     "path": "/substitutions (length of the list)",
+     "here": 8,
+     "there": 5
+    }
+   ]
+  },
+  "permit_round6.json": {
+   "compared": true,
+   "against": "permit_round4.json",
+   "leaves_that_differ": 32,
+   "run_times_not_compared": 1,
+   "differences": [
+    {
+     "path": "/results/permit_p1_in1_fast/field_drop_to_gate_low_us",
+     "here": 40.96,
+     "there": 40.94
+    },
+    {
+     "path": "/results/permit_p1_in1_fast/input_high_to_gate_low_ns",
+     "here": 198.8,
+     "there": 179.3
+    },
+    {
+     "path": "/results/permit_p1_in1_slow/input_high_to_gate_low_ns",
+     "here": 262.1,
+     "there": 260.3
+    },
+    {
+     "path": "/results/permit_p1_in2_fast/field_drop_to_gate_low_us",
+     "here": 40.96,
+     "there": 40.94
+    },
+    {
+     "path": "/results/permit_p1_in2_fast/input_high_to_gate_low_ns",
+     "here": 198.8,
+     "there": 179.3
+    },
+    {
+     "path": "/results/permit_p1_in2_slow/input_high_to_gate_low_ns",
+     "here": 262.1,
+     "there": 260.3
+    },
+    {
+     "path": "/results/permit_p2_low_long/last_in4_falling_edge_ms",
+     "here": 226.021,
+     "there": 226.02
+    },
+    {
+     "path": "/results/permit_p2_low_short/last_in4_falling_edge_ms",
+     "here": 226.021,
+     "there": 226.02
+    },
+    {
+     "path": "/results/permit_p2_low_typ/last_in4_falling_edge_ms",
+     "here": 226.021,
+     "there": 226.02
+    },
+    {
+     "path": "/results/permit_p3_jp2_long/gate_low_after_window_closes_ns",
+     "here": 224.9,
+     "there": 222.9
+    },
+    {
+     "path": "/results/permit_p3_jp2_short/fault_filter_passes_in_us",
+     "here": 1.137,
+     "there": 1.136
+    },
+    {
+     "path": "/results/permit_p3_jp2_short/gate_low_after_window_closes_ns",
+     "here": 225.4,
+     "there": 222.4
+    },
+    {
+     "path": "/results/permit_p3_jp2_short/latch_clear_after_window_closes_us",
+     "here": 1.152,
+     "there": 1.151
+    },
+    {
+     "path": "/results/permit_p3_jp2_typ/gate_low_after_window_closes_ns",
+     "here": 225.3,
+     "there": 222.8
+    },
+    {
+     "path": "/results/permit_p3_jp2_typ/latch_clear_after_window_closes_us",
+     "here": 1.152,
+     "there": 1.153
+    },
+    {
+     "path": "/results/permit_p3_long/gate_low_after_window_closes_ns",
+     "here": 224.8,
+     "there": 222.7
+    },
+    {
+     "path": "/results/permit_p3_short/gate_low_after_window_closes_ns",
+     "here": 224.8,
+     "there": 222.2
+    },
+    {
+     "path": "/results/permit_p3_typ/fault_filter_passes_in_us",
+     "here": 1.136,
+     "there": 1.137
+    },
+    {
+     "path": "/results/permit_p3_typ/gate_low_after_window_closes_ns",
+     "here": 225.2,
+     "there": 223.0
+    },
+    {
+     "path": "/results/permit_p3_typ/latch_clear_after_window_closes_us",
+     "here": 1.152,
+     "there": 1.153
+    },
+    {
+     "path": "/results/permit_power_up_lit/gate_max_V",
+     "here": 11.2319,
+     "there": 11.2318
+    },
+    {
+     "path": "/results/permit_power_up_running/gate_max_V",
+     "here": 11.2319,
+     "there": 11.2318
+    },
+    {
+     "path": "/results/permit_race/fault_f_peak_mV",
+     "here": 65.3,
+     "there": 65.1
+    },
+    {
+     "path": "/results/permit_race/fault_raw_glitch_ns_max",
+     "here": 20.52,
+     "there": 20.45
+    },
+    {
+     "path": "/results/permit_race/gate_on_delay_ns",
+     "here": 153.5,
+     "there": 150.7
+    },
+    {
+     "path": "/results/permit_race/rejection_margin_x",
+     "here": 19.9,
+     "there": 20.0
+    },
+    {
+     "path": "/substitutions (length of the list)",
+     "here": 3,
+     "there": 4
+    },
+    {
+     "path": "/summary/p1_field_drop_to_gate_low_us/min",
+     "here": 40.96,
+     "there": 40.94
+    },
+    {
+     "path": "/summary/p1_input_to_gate_low_ns/max",
+     "here": 262.1,
+     "there": 260.3
+    },
+    {
+     "path": "/summary/p3_gate_low_after_window_ns/max",
+     "here": 225.4,
+     "there": 223.0
+    },
+    {
+     "path": "/summary/p3_latch_clear_after_window_us/max",
+     "here": 1.152,
+     "there": 1.153
+    },
+    {
+     "path": "/summary/race_fault_f_peak_mV/value",
+     "here": 65.3,
+     "there": 65.1
+    }
+   ]
+  },
+  "analog_round6.json": {
+   "compared": true,
+   "against": "analog_round4.json",
+   "leaves_that_differ": 65,
+   "run_times_not_compared": 1,
+   "differences": [
+    {
+     "path": "/about",
+     "here": "sim/spice/analog.py run from the scratch copy (circuit-checks/cc_gate.py). Simulated (ngspice 45.2). U21 comes from models.py, so the substituted LED and switching threshold are in it. The deck's own typed-in parts are left as they are: Q1 (2N7002, the same part in every design so far) and 30 pF for Q2's gate on /ARM (a BSS138P has 34 pF: 4 pF more on a 1 kohm node, 4 ns, calculated). In a design without Q2 (round 6) cc_scratch.py takes that 30 pF out and puts U27's IN- pull-up there.",
+     "there": "sim/spice/analog.py run from the scratch copy (circuit-checks/cc_gate.py). Simulated (ngspice 45.2). U21 comes from models.py, so the substituted LED and switching threshold are in it. The deck's own typed-in parts are left as they are: Q1 (2N7002, the same part in every design so far) and 30 pF for Q2's gate on /ARM (a BSS138P has 34 pF: 4 pF more on a 1 kohm node, 4 ns, calculated)."
+    },
+    {
+     "path": "/cases_that_differ_from_the_committed_rev_a_run",
+     "here": 7,
+     "there": 6
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_typ/below_0p1V_after_arm_drop_us/this",
+     "here": 3.381,
+     "there": 3.402
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_typ/below_1V_after_arm_drop_us",
+     "here": "<no such key>",
+     "there": {
+      "rev_a_committed": 1.741,
+      "this": 1.742
+     }
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_typ/op_amp_input_mV",
+     "here": {
+      "rev_a_committed": 0.6498,
+      "this": 0.6428
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst/below_0p1V_after_arm_drop_us/this",
+     "here": 3.425,
+     "there": 3.467
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst/below_1V_after_arm_drop_us/this",
+     "here": 1.745,
+     "there": 1.787
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst/held_level_mV",
+     "here": {
+      "rev_a_committed": 7.474,
+      "this": 7.372
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst/op_amp_input_mV",
+     "here": {
+      "rev_a_committed": 1.8742,
+      "this": 1.8484
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst_hot/below_0p1V_after_arm_drop_us/this",
+     "here": 3.465,
+     "there": 3.478
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst_hot/below_1V_after_arm_drop_us/this",
+     "here": 1.765,
+     "there": 1.778
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst_hot/held_level_mV",
+     "here": {
+      "rev_a_committed": 10.461,
+      "this": 10.317
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_alt_10k_worst_hot/op_amp_input_mV",
+     "here": {
+      "rev_a_committed": 2.623,
+      "this": 2.5869
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_typ/below_0p1V_after_arm_drop_us/this",
+     "here": 3.568,
+     "there": 3.592
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_typ/below_1V_after_arm_drop_us/this",
+     "here": 1.748,
+     "there": 1.772
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_typ/held_level_mV",
+     "here": {
+      "rev_a_committed": 25.856,
+      "this": 25.578
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_typ/op_amp_input_mV",
+     "here": {
+      "rev_a_committed": 6.4832,
+      "this": 6.4135
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst/below_0p1V_after_arm_drop_us/this",
+     "here": 4.318,
+     "there": 4.376
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst/below_1V_after_arm_drop_us/this",
+     "here": 1.798,
+     "there": 1.836
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst/held_level_mV",
+     "here": {
+      "rev_a_committed": 74.425,
+      "this": 73.403
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst/op_amp_input_mV",
+     "here": {
+      "rev_a_committed": 18.6619,
+      "this": 18.4055
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst_hot/below_1V_after_arm_drop_us/this",
+     "here": 1.825,
+     "there": 1.865
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst_hot/held_level_mV",
+     "here": {
+      "rev_a_committed": 104.02,
+      "this": 102.591
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/armdrop_design_1k_worst_hot/op_amp_input_mV",
+     "here": {
+      "rev_a_committed": 26.0825,
+      "this": 25.7242
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/differs_from_the_committed_rev_a_run/steps_alt_10k",
+     "here": {
+      "steps": {
+       "rev_a_committed": [
+        {
+         "step": "0 to 10 V",
+         "final_V": 9.97008,
+         "rise_10_90_us": 3.6,
+         "max_slew_V_per_us": 3.121,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.344,
+         "settle_0p1pct_FS_us": 9.844,
+         "settle_1LSB_us": 14.264
+        },
+        {
+         "step": "10 V to 1 V",
+         "final_V": 0.99702,
+         "rise_10_90_us": 3.6,
+         "max_slew_V_per_us": 2.835,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.278,
+         "settle_0p1pct_FS_us": 9.658,
+         "settle_1LSB_us": 14.098
+        },
+        {
+         "step": "1 V to 10 V (10 % to 100 %)",
+         "final_V": 9.97008,
+         "rise_10_90_us": 3.6,
+         "max_slew_V_per_us": 2.835,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.283,
+         "settle_0p1pct_FS_us": 9.663,
+         "settle_1LSB_us": 14.103
+        },
+        {
+         "step": "10 V to 5 V",
+         "final_V": 4.98511,
+         "rise_10_90_us": 3.52,
+         "max_slew_V_per_us": 1.634,
+         "overshoot_mV": -0.0,
+         "settle_1pct_us": 7.081,
+         "settle_0p1pct_FS_us": 8.841,
+         "settle_1LSB_us": 13.281
+        },
+        {
+         "step": "5.0 V to 5.1 V (1 % step)",
+         "final_V": 5.08482,
+         "rise_10_90_us": 3.48,
+         "max_slew_V_per_us": 0.033,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.001,
+         "settle_0p1pct_FS_us": 4.341,
+         "settle_1LSB_us": 9.041
+        }
+       ],
+       "this": [
+        {
+         "step": "0 to 10 V",
+         "final_V": 9.97008,
+         "rise_10_90_us": 3.62,
+         "max_slew_V_per_us": 3.121,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.334,
+         "settle_0p1pct_FS_us": 9.834,
+         "settle_1LSB_us": 14.274
+        },
+        {
+         "step": "10 V to 1 V",
+         "final_V": 0.99702,
+         "rise_10_90_us": 3.6,
+         "max_slew_V_per_us": 2.835,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.278,
+         "settle_0p1pct_FS_us": 9.658,
+         "settle_1LSB_us": 14.098
+        },
+        {
+         "step": "1 V to 10 V (10 % to 100 %)",
+         "final_V": 9.97008,
+         "rise_10_90_us": 3.6,
+         "max_slew_V_per_us": 2.835,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.283,
+         "settle_0p1pct_FS_us": 9.663,
+         "settle_1LSB_us": 14.103
+        },
+        {
+         "step": "10 V to 5 V",
+         "final_V": 4.98511,
+         "rise_10_90_us": 3.52,
+         "max_slew_V_per_us": 1.634,
+         "overshoot_mV": -0.0,
+         "settle_1pct_us": 7.081,
+         "settle_0p1pct_FS_us": 8.841,
+         "settle_1LSB_us": 13.281
+        },
+        {
+         "step": "5.0 V to 5.1 V (1 % step)",
+         "final_V": 5.08482,
+         "rise_10_90_us": 3.48,
+         "max_slew_V_per_us": 0.033,
+         "overshoot_mV": 0.0,
+         "settle_1pct_us": 7.001,
+         "settle_0p1pct_FS_us": 4.341,
+         "settle_1LSB_us": 9.041
+        }
+       ]
+      }
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/results/armdrop_alt_10k_typ/below_0p1V_after_arm_drop_us",
+     "here": 3.381,
+     "there": 3.402
+    },
+    {
+     "path": "/results/armdrop_alt_10k_typ/below_1V_after_arm_drop_us",
+     "here": 1.741,
+     "there": 1.742
+    },
+    {
+     "path": "/results/armdrop_alt_10k_typ/op_amp_input_mV",
+     "here": 0.6428,
+     "there": 0.6498
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst/below_0p1V_after_arm_drop_us",
+     "here": 3.425,
+     "there": 3.467
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst/below_1V_after_arm_drop_us",
+     "here": 1.745,
+     "there": 1.787
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst/held_level_mV",
+     "here": 7.372,
+     "there": 7.474
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst/op_amp_input_mV",
+     "here": 1.8484,
+     "there": 1.8742
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst_hot/below_0p1V_after_arm_drop_us",
+     "here": 3.465,
+     "there": 3.478
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst_hot/below_1V_after_arm_drop_us",
+     "here": 1.765,
+     "there": 1.778
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst_hot/held_level_mV",
+     "here": 10.317,
+     "there": 10.461
+    },
+    {
+     "path": "/results/armdrop_alt_10k_worst_hot/op_amp_input_mV",
+     "here": 2.5869,
+     "there": 2.623
+    },
+    {
+     "path": "/results/armdrop_design_1k_typ/below_0p1V_after_arm_drop_us",
+     "here": 3.568,
+     "there": 3.592
+    },
+    {
+     "path": "/results/armdrop_design_1k_typ/below_1V_after_arm_drop_us",
+     "here": 1.748,
+     "there": 1.772
+    },
+    {
+     "path": "/results/armdrop_design_1k_typ/held_level_mV",
+     "here": 25.578,
+     "there": 25.856
+    },
+    {
+     "path": "/results/armdrop_design_1k_typ/op_amp_input_mV",
+     "here": 6.4135,
+     "there": 6.4832
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst/below_0p1V_after_arm_drop_us",
+     "here": 4.318,
+     "there": 4.376
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst/below_1V_after_arm_drop_us",
+     "here": 1.798,
+     "there": 1.836
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst/held_level_mV",
+     "here": 73.403,
+     "there": 74.425
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst/op_amp_input_mV",
+     "here": 18.4055,
+     "there": 18.6619
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst_hot/below_1V_after_arm_drop_us",
+     "here": 1.825,
+     "there": 1.865
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst_hot/held_level_mV",
+     "here": 102.591,
+     "there": 104.02
+    },
+    {
+     "path": "/results/armdrop_design_1k_worst_hot/op_amp_input_mV",
+     "here": 25.7242,
+     "there": 26.0825
+    },
+    {
+     "path": "/results/steps_alt_10k/steps[0]/rise_10_90_us",
+     "here": 3.62,
+     "there": 3.6
+    },
+    {
+     "path": "/results/steps_alt_10k/steps[0]/settle_0p1pct_FS_us",
+     "here": 9.834,
+     "there": 9.844
+    },
+    {
+     "path": "/results/steps_alt_10k/steps[0]/settle_1LSB_us",
+     "here": 14.274,
+     "there": 14.264
+    },
+    {
+     "path": "/results/steps_alt_10k/steps[0]/settle_1pct_us",
+     "here": 7.334,
+     "there": 7.344
+    },
+    {
+     "path": "/substitutions[0]/new",
+     "here": ".model dled d is=4.02e-19 n=1.7 rs=4\n",
+     "there": "    p = nmos_params(corner)\n    if name == \"Q2\":      # BSS138P (circuit-checks/cc_scratch.py)\n        p = dict(vto=1.1562, kp=0.2602) if corner == \"typ\" else dict(vto=1.4403, kp=0.1405)\n"
+    },
+    {
+     "path": "/substitutions[0]/old",
+     "here": ".model dled d is=1e-20 n=1.7 rs=4\n",
+     "there": "    p = nmos_params(corner)\n"
+    },
+    {
+     "path": "/substitutions[0]/why",
+     "here": "U21 = 6N137S-TA1-L in gate.py and permit.py: LED at the maximum V_F, 1.7 V at 10 mA (was 1.86 V at 10 mA in the model, for Everlight's 1.8 V maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+     "there": "Q2 = BSS138P in gate.py, permit.py and faults.py: level-1 model fitted to 250 uA at the threshold and to R_DSon at V_GS 5 V. 'typ' = 1.2 V, 1 ohm (was 2N7002: vto 1.8 V, 2.6 ohm); 'worst' = 1.5 V, 2 ohm (was vto 2.5 V, 7.5 ohm). Q1 keeps the 2N7002. data sheet: Nexperia BSS138P (Table 7, Fig. 12, Fig. 13), read in part-checks/REPORT.md section 3"
+    },
+    {
+     "path": "/substitutions[1]/new",
+     "here": "Bon on 0 V = I(Vs) > 1.35m ? 1 : 0\n",
+     "there": "            f\"C{name}gs {g} {s} \" + (\"34p\" if name == \"Q2\" else \"30p\") + f\"\\nC{name}gd {g} {d} \" + (\"4p\" if name == \"Q2\" else \"5p\") + \"\\n\""
+    },
+    {
+     "path": "/substitutions[1]/old",
+     "here": "Bon on 0 V = I(Vs) > 3.75m ? 1 : 0\n",
+     "there": "            f\"C{name}gs {g} {s} 30p\\nC{name}gd {g} {d} 5p\\n\""
+    },
+    {
+     "path": "/substitutions[1]/why",
+     "here": "U21 = 6N137S-TA1-L in gate.py and permit.py: output switches at the typical threshold current, 1.35 mA (was 3.75 mA; Everlight 2.5 typ, both 5 mA maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+     "there": "Q2's capacitances: C_gs 34pF, C_gd 4pF (C_iss 38 pF, C_rss 4 pF typical; was 30 pF and 5 pF). data sheet: Nexperia BSS138P (Table 7, Fig. 12, Fig. 13), read in part-checks/REPORT.md section 3"
+    },
+    {
+     "path": "/substitutions[2]/new",
+     "here": "# UCC5304DWVR (circuit-checks/cc_scratch.py, U5304_SUB): a threshold model from its data sheet numbers\nU5304 = \"\"\".subckt u5304 inp vcci1 vcci2 gndi vss1 vss2 out vdd params: voni=2.7 voffi=2.5 vono=5.5 voffo=5.2 vih=1.8 vil=1.0 vihu=1.8 vilu=1.0 tholdi=40u tholdo=22u tfall=1u td=28n roh=5 rol=0.55 vcl=1.5 vun=0\nRvc vcci1 vcci2 1m\nRvs vss1 vss2 1m\nRpd inp gndi 200k\nBhi hi 0 V = V(inp,gndi) > (V(uim) > 0.5 ? {vih} : {vihu}) ? 1 : (V(inp,gndi) < (V(uim) > 0.5 ? {vil} : {vilu}) ? 0 : (V(him) > 0.5 ? 1 : 0))\nRhi hi him 1k\nChi him 0 1p\nBui ui 0 V = V(vcci1,gndi) > {voni} ? 1 : (V(vcci1,gndi) < {voffi} ? 0 : (V(uim) > 0.5 ? 1 : 0))\nRui ui uim 1k\nCui uim 0 1p\nBuo uo 0 V = V(vdd,vss1) > {vono} ? 1 : (V(vdd,vss1) < {voffo} ? 0 : (V(uom) > 0.5 ? 1 : 0))\nRuo uo uom 1k\nCuo uom 0 1p\nBei 0 ei I = V(uim) > 0.5 ? (1 - V(ei)) * 0.6931e-9 / max({tholdi}, 1e-9) : -V(ei) * 0.6931e-9 / max({tfall}, 1e-9)\nCei ei 0 1n\nBeo 0 eo I = V(uom) > 0.5 ? (1 - V(eo)) * 0.6931e-9 / max({tholdo}, 1e-9) : -V(eo) * 0.6931e-9 / max({tfall}, 1e-9)\nCeo eo 0 1n\nBlg lg 0 V = (V(ei) > 0.5 && V(eo) > 0.5 && V(him) > 0.5) ? 1 : 0\nRlg lg lgd 1k\nClg lgd 0 {max(td, 1e-9) / 693.1}\nBh vdd out I = V(lgd) > 0.5 ? V(vdd,out) / {roh} : 0\nBl out vss1 I = V(eo) > 0.5 ? (V(lgd) > 0.5 ? 0 : V(out,vss1) / {rol}) : ({vun} > 0 ? V(out,vss1) - {vun} : max(0, V(out,vss1) - ({vcl} - 0.3)) / 1.5)\n.ends\n\"\"\"\n",
+     "there": ".model dled d is=4.02e-19 n=1.7 rs=4\n"
+    },
+    {
+     "path": "/substitutions[2]/old",
+     "here": "(added at the end of the file)",
+     "there": ".model dled d is=1e-20 n=1.7 rs=4\n"
+    },
+    {
+     "path": "/substitutions[2]/why",
+     "here": "U20 = UCC5304DWVR: one subcircuit for every deck. Both lockouts with hysteresis (VCCI 2.7 / 2.5 V, VDD 5.5 / 5.2 V typical), enabled 40 us (VCCI) and 22 us (VDD) after a lockout releases and for 1 us after it trips, IN thresholds 1.8 / 1.0 V with a 200 kohm pull-down, 28 ns delay, 5 ohm high and 0.55 ohm low, and only a clamp above 1.2 V while not enabled. data sheet: TI UCC5304 SLUSDV5B (April 2020), numbers as read for round 6 (issue 551)",
+     "there": "U20/U21 = 6N137S-TA1-L in gate.py and permit.py: LED at the maximum V_F, 1.7 V at 10 mA (was 1.86 V at 10 mA in the model, for Everlight's 1.8 V maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2"
+    },
+    {
+     "path": "/substitutions[3]/file",
+     "here": "sim/spice/analog.py",
+     "there": "sim/spice/models.py"
+    },
+    {
+     "path": "/substitutions[3]/kind",
+     "here": "circuit",
+     "there": "model"
+    },
+    {
+     "path": "/substitutions[3]/new",
+     "here": "        \"RU27inm v12l narm 200k\",\n",
+     "there": "Bon on 0 V = I(Vs) > 1.35m ? 1 : 0\n"
+    },
+    {
+     "path": "/substitutions[3]/old",
+     "here": "        \"CQ2gs narm 0 30p\",\n",
+     "there": "Bon on 0 V = I(Vs) > 3.75m ? 1 : 0\n"
+    },
+    {
+     "path": "/substitutions[3]/why",
+     "here": "analog.py: Q2's gate (30 pF) is gone from NARM; U27's IN- is there now, with its 200 kohm pull-up to +12V_L (data sheet). Its input capacitance is not among the data sheet numbers in hand and is left out",
+     "there": "U20/U21 = 6N137S-TA1-L in gate.py and permit.py: output switches at the typical threshold current, 1.35 mA (was 3.75 mA; Everlight 2.5 typ, both 5 mA maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2"
+    }
+   ]
+  },
+  "supply_round6.json": {
+   "compared": true,
+   "against": "supply_round4.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 8,
+   "differences": []
+  },
+  "faults_round6.json": {
+   "compared": true,
+   "against": "faults_round4.json",
+   "leaves_that_differ": 78,
+   "run_times_not_compared": 14,
+   "differences": [
+    {
+     "path": "/counts_by_class/dangerous",
+     "here": 52,
+     "there": 53
+    },
+    {
+     "path": "/counts_by_class/fail-safe",
+     "here": 145,
+     "there": 139
+    },
+    {
+     "path": "/counts_by_class/indeterminate",
+     "here": 28,
+     "there": 30
+    },
+    {
+     "path": "/counts_by_class/latent",
+     "here": 96,
+     "there": 88
+    },
+    {
+     "path": "/counts_by_class/no effect",
+     "here": 84,
+     "there": 86
+    },
+    {
+     "path": "/counts_by_class_from_the_fault_deck_alone",
+     "here": {
+      "dangerous": 53,
+      "indeterminate": 28,
+      "degraded": 30,
+      "latent": 96,
+      "no effect": 84,
+      "fail-safe": 142,
+      "not run": 2
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/counts_by_worst_case/dangerous",
+     "here": 62,
+     "there": 63
+    },
+    {
+     "path": "/counts_by_worst_case/fail-safe",
+     "here": 151,
+     "there": 145
+    },
+    {
+     "path": "/counts_by_worst_case/latent",
+     "here": 98,
+     "there": 92
+    },
+    {
+     "path": "/counts_by_worst_case/no effect",
+     "here": 88,
+     "there": 90
+    },
+    {
+     "path": "/decks_run",
+     "here": 290,
+     "there": 292
+    },
+    {
+     "path": "/errors/short_D8-2_U20-8",
+     "here": "net n_LED_LASER is not in the fault deck (a part of this design that faults.py does not model)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/errors/short_U20-7_D8-2",
+     "here": "net n_LED_LASER is not in the fault deck (a part of this design that faults.py does not model)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/faults",
+     "here": 435,
+     "there": 426
+    },
+    {
+     "path": "/no_fault/log[0]/early_changes",
+     "here": 13,
+     "there": 19
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k/log[0]/early_changes",
+     "here": 37,
+     "there": 41
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k/us/a",
+     "here": 334.5,
+     "there": 350.5
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k|inputs at V_IL/log[0]/early_changes",
+     "here": 16,
+     "there": 10
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 100k|inputs at V_IL/us/a",
+     "here": 334.5,
+     "there": 350.4
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/early_changes",
+     "here": 29,
+     "there": 34
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/events_per_try[0]",
+     "here": 95,
+     "there": 74
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/events_per_try[1]",
+     "here": 244,
+     "there": 282
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/events_per_try[2]",
+     "here": 241,
+     "there": 264
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/events_per_try[3]",
+     "here": 321,
+     "there": 386
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/events_per_try[4]",
+     "here": 188,
+     "there": 296
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/events_per_try[5]",
+     "here": 227,
+     "there": 336
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[1]/t_us",
+     "here": 1140.018,
+     "there": 1140.213
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[2]/step_ns",
+     "here": 1.2,
+     "there": 1.4
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[2]/t_us",
+     "here": 1140.076,
+     "there": 1140.245
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[3]/step_ns",
+     "here": 0.9,
+     "there": 1.2
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[3]/t_us",
+     "here": 1200.035,
+     "there": 1140.259
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[4]/step_ns",
+     "here": 1.3,
+     "there": 1.2
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[4]/t_us",
+     "here": 1200.081,
+     "there": 1140.272
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[5]/t_us",
+     "here": 1200.109,
+     "there": 1140.285
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[6]/step_ns",
+     "here": 1.4,
+     "there": 1.0
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[6]/t_us",
+     "here": 1200.124,
+     "there": 1200.125
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[7]/step_ns",
+     "here": 1.1,
+     "there": 1.3
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[7]/t_us",
+     "here": 1200.138,
+     "there": 1200.158
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[8]/step_ns",
+     "here": 1.4,
+     "there": 1.1
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[8]/t_us",
+     "here": 1200.153,
+     "there": 1200.174
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[9]/step_ns",
+     "here": 1.2,
+     "there": 1.4
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[9]/t_us",
+     "here": 1200.167,
+     "there": 1200.188
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[10]/step_ns",
+     "here": 1.4,
+     "there": 1.3
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[10]/t_us",
+     "here": 1200.182,
+     "there": 1200.203
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[11]/step_ns",
+     "here": 1.2,
+     "there": 1.4
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/first_events[11]/t_us",
+     "here": 1200.208,
+     "there": 1200.219
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/log[0]/left",
+     "here": 227,
+     "there": 336
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/on_fraction",
+     "here": 0.693,
+     "there": 0.79
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed/us/a",
+     "here": 0.0,
+     "there": 0.2
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed|inputs at V_IL/log[0]/early_changes",
+     "here": 16,
+     "there": 11
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 12 mA limits (42 / 57 ohm)|R8 as designed|inputs at V_IL/us/a",
+     "here": 334.5,
+     "there": 350.4
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/log[0]/early_changes",
+     "here": 36,
+     "there": 196
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/on_fraction",
+     "here": 0.522,
+     "there": 0.548
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/us/a",
+     "here": 339.9,
+     "there": 356.2
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/us/c",
+     "here": 42.0,
+     "there": 44.0
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/us/e",
+     "here": 21.0,
+     "there": 22.0
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/log[0]/early_changes",
+     "here": 36,
+     "there": 196
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/on_fraction",
+     "here": 0.522,
+     "there": 0.548
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/us/a",
+     "here": 339.9,
+     "there": 356.3
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/us/c",
+     "here": 42.0,
+     "there": 44.0
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/us/e",
+     "here": 21.0,
+     "there": 22.0
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)|R8 100k/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)|R8 100k/log[0]/early_changes",
+     "here": 37,
+     "there": 40
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)|R8 as designed/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad typical at 12 mA (16 / 22 ohm)|R8 as designed/log[0]/early_changes",
+     "here": 38,
+     "there": 40
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad typical at 4 mA (30 / 45 ohm)|R8 100k/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|status toggling, 50 ohm, Pico pad typical at 4 mA (30 / 45 ohm)|R8 as designed/input_thresholds",
+     "here": "1.5 V (the deck's nominal)",
+     "there": "<no such key>"
+    },
+    {
+     "path": "/pico_pins_10_11/pico|what-if: 1 kohm in series with the status line, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 100k/log[0]/early_changes",
+     "here": 17,
+     "there": 23
+    },
+    {
+     "path": "/pico_pins_10_11/pico|what-if: 1 kohm in series with the status line, Pico pad at its 4 mA limits (125 / 155 ohm)|R8 as designed/log[0]/early_changes",
+     "here": 25,
+     "there": 31
+    },
+    {
+     "path": "/rows (length of the list)",
+     "here": 435,
+     "there": 426
+    },
+    {
+     "path": "/substitutions",
+     "here": 43,
+     "there": 14
+    },
+    {
+     "path": "/supplement/log[0]/early_changes",
+     "here": 13,
+     "there": 19
+    },
+    {
+     "path": "/supplement/log[2]/early_changes",
+     "here": 2,
+     "there": 1
+    },
+    {
+     "path": "/verdicts_taken_from_the_supply_model",
+     "here": [
+      {
+       "id": "short_U20-8_U20-7",
+       "nets": [
+        "+12V_L",
+        "GATE_ISO_OUT"
+       ],
+       "fault_deck": "dangerous abce",
+       "with_the_supply_model": "fail-safe"
+      },
+      {
+       "id": "short_D8-2_U20-8",
+       "nets": [
+        "LED_LASER",
+        "+12V_L"
+       ],
+       "fault_deck": "not run",
+       "with_the_supply_model": "fail-safe"
+      },
+      {
+       "id": "short_U20-7_D8-2",
+       "nets": [
+        "GATE_ISO_OUT",
+        "LED_LASER"
+       ],
+       "fault_deck": "not run",
+       "with_the_supply_model": "fail-safe"
+      }
+     ],
+     "there": "<no such key>"
+    }
+   ]
+  },
+  "e9_round6.json": {
+   "compared": true,
+   "against": "e9_round4.json",
+   "leaves_that_differ": 1,
+   "run_times_not_compared": 3,
+   "differences": [
+    {
+     "path": "/r8/100k/us/a",
+     "here": 71.2,
+     "there": 71.4
+    }
+   ]
+  },
+  "levels_round6.json": {
+   "compared": true,
+   "against": "levels_round4.json",
+   "leaves_that_differ": 7,
+   "run_times_not_compared": 0,
+   "differences": [
+    {
+     "path": "/about",
+     "here": "With the resistor bridged the logic gate drives the LED directly, and the net sits at the LED's forward voltage. The fault study calls a logic net between 0.8 V and 2.0 V indeterminate, so the LED model's forward voltage decides the class of the R13 bridge. This prints the level itself, and the LED current that the deck's LED model gives at it. Simulated (ngspice 45.2, the fault deck's behavioral models); the LED current is calculated from the simulated level.",
+     "there": "With the resistor bridged the logic gate drives the LED directly, and the net sits at the LED's forward voltage. The fault study calls a logic net between 0.8 V and 2.0 V indeterminate, so the LED model's forward voltage decides the class of the R13 bridge. This prints the level itself, and the LED current that the deck's LED model gives at it. Simulated (ngspice 45.2, the fault deck's behavioral models); the LED current is calculated from the simulated level. "
+    },
+    {
+     "path": "/rows/R12 bridged (GATE_FINAL onto GATE_IN)",
+     "here": {
+      "GATE_IN": {
+       "gate_in_high_level_V": 3.234,
+       "share_of_the_run_between_0p8_and_2p0_V": 0.0
+      },
+      "ARM": {
+       "high_level_V": 2.946,
+       "share_of_the_run_between_0p8_and_2p0_V": 0.0
+      },
+      "GATE_FINAL": {
+       "high_level_V": 3.234,
+       "share_of_the_run_between_0p8_and_2p0_V": 0.0
+      }
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/rows/R12 bridged (GATE_FINAL onto U20's LED)",
+     "here": "<no such key>",
+     "there": {
+      "ARM": {
+       "high_level_V": 2.946,
+       "share_of_the_run_between_0p8_and_2p0_V": 0.0
+      },
+      "GATE_FINAL": {
+       "high_level_V": 1.871,
+       "share_of_the_run_between_0p8_and_2p0_V": 0.241
+      },
+      "led_current_at_that_level_mA_calculated": 38.1
+     }
+    },
+    {
+     "path": "/rows/R13 bridged (ARM onto U21's LED)/GATE_FINAL/high_level_V",
+     "here": 3.235,
+     "there": 2.942
+    },
+    {
+     "path": "/rows/R13 bridged (ARM onto U21's LED)/GATE_IN",
+     "here": {
+      "gate_in_high_level_V": 2.628,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "there": "<no such key>"
+    },
+    {
+     "path": "/rows/no fault/GATE_FINAL/high_level_V",
+     "here": 3.237,
+     "there": 2.943
+    },
+    {
+     "path": "/rows/no fault/GATE_IN",
+     "here": {
+      "gate_in_high_level_V": 2.629,
+      "share_of_the_run_between_0p8_and_2p0_V": 0.0
+     },
+     "there": "<no such key>"
+    }
+   ]
+  },
+  "setup_revA.json": {
+   "compared": true,
+   "against": "setup_revA.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 0,
+   "differences": []
+  },
+  "setup_round2.json": {
+   "compared": true,
+   "against": "setup_round2.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 0,
+   "differences": []
+  },
+  "gate_revA.json": {
+   "compared": true,
+   "against": "gate_revA.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 2,
+   "differences": []
+  },
+  "analog_revA.json": {
+   "compared": true,
+   "against": "analog_revA.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 1,
+   "differences": []
+  },
+  "supply_revA.json": {
+   "compared": true,
+   "against": "supply_revA.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 3,
+   "differences": []
+  },
+  "faults_revA.json": {
+   "compared": false,
+   "why": "not here: out/faults_revA.json"
+  },
+  "levels_revA.json": {
+   "compared": true,
+   "against": "levels_revA.json",
+   "leaves_that_differ": 0,
+   "run_times_not_compared": 0,
+   "differences": []
+  }
+ },
+ "fault_verdicts": {
+  "faults_here": 435,
+  "faults_there": 426,
+  "verdicts_that_differ": [
+   {
+    "id": "open_C14-1",
+    "pins": [
+     "C14:1"
+    ],
+    "nets": [
+     "WDS_C"
+    ],
+    "here": [
+     "dangerous",
+     "dangerous",
+     "c"
+    ],
+    "there": [
+     "dangerous",
+     "dangerous",
+     "ce"
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_C14-2",
+    "pins": [
+     "C14:2"
+    ],
+    "nets": [
+     "WDS_RC"
+    ],
+    "here": [
+     "dangerous",
+     "dangerous",
+     "c"
+    ],
+    "there": [
+     "dangerous",
+     "dangerous",
+     "ce"
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_R31-1",
+    "pins": [
+     "R31:1"
+    ],
+    "nets": [
+     "GATE_L"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_R31-2",
+    "pins": [
+     "R31:2"
+    ],
+    "nets": [
+     "GATE_ISO_OUT"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_R32-1",
+    "pins": [
+     "R32:1"
+    ],
+    "nets": [
+     "+5V_L"
+    ],
+    "here": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "there": [
+     "indeterminate",
+     "latent",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_R32-2",
+    "pins": [
+     "R32:2"
+    ],
+    "nets": [
+     "NARM"
+    ],
+    "here": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "there": [
+     "indeterminate",
+     "latent",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_R33-1",
+    "pins": [
+     "R33:1"
+    ],
+    "nets": [
+     "GND_L"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "simulated; the lost margin is calculated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_R33-2",
+    "pins": [
+     "R33:2"
+    ],
+    "nets": [
+     "GATE_L"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "simulated; the lost margin is calculated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_U10-6",
+    "pins": [
+     "U10:6"
+    ],
+    "nets": [
+     "WDS_C"
+    ],
+    "here": [
+     "dangerous",
+     "dangerous",
+     "c"
+    ],
+    "there": [
+     "dangerous",
+     "dangerous",
+     "ce"
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_U20-1",
+    "pins": [
+     "U20:1"
+    ],
+    "nets": [
+     "GATE_IN"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "estimate"
+   },
+   {
+    "id": "open_U20-2",
+    "pins": [
+     "U20:2"
+    ],
+    "nets": [
+     "+3V3"
+    ],
+    "here": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "estimate",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_U20-3",
+    "pins": [
+     "U20:3"
+    ],
+    "nets": [
+     "+3V3"
+    ],
+    "here": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "estimate",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_U20-4",
+    "pins": [
+     "U20:4"
+    ],
+    "nets": [
+     "GND"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "estimate",
+    "label_there": "estimate"
+   },
+   {
+    "id": "open_U20-5",
+    "pins": [
+     "U20:5"
+    ],
+    "nets": [
+     "GND_L"
+    ],
+    "here": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "estimate",
+    "label_there": "estimate"
+   },
+   {
+    "id": "open_U20-6",
+    "pins": [
+     "U20:6"
+    ],
+    "nets": [
+     "GND_L"
+    ],
+    "here": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "estimate",
+    "label_there": "simulated"
+   },
+   {
+    "id": "open_U20-7",
+    "pins": [
+     "U20:7"
+    ],
+    "nets": [
+     "GATE_ISO_OUT"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "short_C47-1_C47-2",
+    "pins": [
+     "C47:1",
+     "C47:2"
+    ],
+    "nets": [
+     "+5V_L",
+     "GND_L"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "short_C48-1_C48-2",
+    "pins": [
+     "C48:1",
+     "C48:2"
+    ],
+    "nets": [
+     "+5V_L",
+     "GND_L"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "short_R12-1_R12-2",
+    "pins": [
+     "R12:1",
+     "R12:2"
+    ],
+    "nets": [
+     "GATE_FINAL",
+     "GATE_IN"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated; the lost margin is calculated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "short_R31-1_R31-2",
+    "pins": [
+     "R31:1",
+     "R31:2"
+    ],
+    "nets": [
+     "GATE_L",
+     "GATE_ISO_OUT"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "label_here": "simulated; the lost margin is calculated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "short_R33-1_R33-2",
+    "pins": [
+     "R33:1",
+     "R33:2"
+    ],
+    "nets": [
+     "GND_L",
+     "GATE_L"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "simulated"
+   },
+   {
+    "id": "short_U20-1_U20-2",
+    "pins": [
+     "U20:1",
+     "U20:2"
+    ],
+    "nets": [
+     "GATE_IN",
+     "+3V3"
+    ],
+    "here": [
+     "dangerous",
+     "dangerous",
+     "abce"
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "estimate"
+   },
+   {
+    "id": "short_U20-3_U20-4",
+    "pins": [
+     "U20:3",
+     "U20:4"
+    ],
+    "nets": [
+     "+3V3",
+     "GND"
+    ],
+    "here": [
+     "fail-safe",
+     "fail-safe",
+     ""
+    ],
+    "there": [
+     "no effect",
+     "no effect",
+     ""
+    ],
+    "label_here": "simulated",
+    "label_there": "estimate"
+   },
+   {
+    "id": "short_U27-5_U27-4",
+    "pins": [
+     "U27:5",
+     "U27:4"
+    ],
+    "nets": [
+     "GATE_DRV_L",
+     "NARM"
+    ],
+    "here": [
+     "latent",
+     "latent",
+     ""
+    ],
+    "there": [
+     "dangerous",
+     "dangerous",
+     "abce"
+    ],
+    "label_here": "estimate",
+    "label_there": "estimate"
+   }
+  ],
+  "only_here": [
+   "open_C81-1",
+   "open_C81-2",
+   "open_C82-1",
+   "open_C82-2",
+   "open_R39-1",
+   "open_R39-2",
+   "short_C81-1_C81-2",
+   "short_C82-1_C82-2",
+   "short_D8-1_U20-7",
+   "short_D8-2_U20-8",
+   "short_R31-2_U20-5",
+   "short_R31-2_U20-6",
+   "short_R39-1_R39-2",
+   "short_U20-7_D8-2",
+   "short_U20-8_U20-7"
+  ],
+  "only_there": [
+   "open_Q2-1",
+   "open_Q2-2",
+   "open_Q2-3",
+   "short_Q2-1_Q2-2",
+   "short_U20-2_U20-3",
+   "short_U20-6_U20-5"
+  ]
+ },
+ "leaves_that_differ_in_all": 277
+}

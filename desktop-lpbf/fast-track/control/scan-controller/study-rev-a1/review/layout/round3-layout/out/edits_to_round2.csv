@@ -1,0 +1,73 @@
+n,change,item,layer,start_or_position,end,width_mm,net_in_round2,now,why
+1,deleted,track,F.Cu,135.465 28.44,135.465 25.265,0.2,IN1,removed,A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad
+2,deleted,track,F.Cu,135.465 25.265,135.39 25.19,0.2,IN1,removed,A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad
+3,deleted,track,F.Cu,135.39 25.19,135.39 22.89,0.2,IN1,removed,A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad
+4,deleted,track,In2.Cu,135.39 25.19,135.39 22.89,0.2,IN1,removed,A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad (the stub to the via north of the pad)
+5,deleted,via,,135.39 22.89,,,IN1,removed,"A1.29 is IN1_RB in round 3: this IN1 copper ended on the pad (0.40 mm from the pad, and no longer used)"
+6,deleted,track,F.Cu,140.545 28.44,140.545 25.265,0.2,IN2,removed,A1.31 is IN2_RB in round 3: this IN2 track ran from R52.2 onto the pad
+7,deleted,track,F.Cu,140.545 25.265,140.47 25.19,0.2,IN2,removed,A1.31 is IN2_RB in round 3: this IN2 track ran from R52.2 onto the pad
+8,deleted,track,F.Cu,143.01 25.19,143.01 27.69,0.2,IN3,removed,A1.32 is IN3_RB in round 3: this IN3 stub joined the pad to the IN3 via
+9,shortened,track,In2.Cu,134.73 31.755,141.8707 24.6143,0.2,IN4,"ends at (135.9, 30.585); the end at (141.8707, 24.6143) stays",A1.34 is IN4_RB in round 3: the run to the pad is cut from the IN4 junction and reused for IN4_RB
+10,re-netted,track,F.Cu,148.09 25.19,148.09 22.89,0.2,IN4,"net IN4_RB, copper unmoved","copper between the cut and A1.34, reused for IN4_RB"
+11,re-netted,via,,148.09 22.89,,,IN4,"net IN4_RB, copper unmoved","copper between the cut and A1.34, reused for IN4_RB"
+12,re-netted,track,In2.Cu,135.9 30.585,141.8707 24.6143,0.2,IN4,"net IN4_RB, copper unmoved","copper between the cut and A1.34, reused for IN4_RB"
+13,re-netted,track,In2.Cu,147.5143 24.6143,148.09 25.19,0.2,IN4,"net IN4_RB, copper unmoved","copper between the cut and A1.34, reused for IN4_RB"
+14,re-netted,track,In2.Cu,141.8707 24.6143,147.5143 24.6143,0.2,IN4,"net IN4_RB, copper unmoved","copper between the cut and A1.34, reused for IN4_RB"
+15,re-netted,track,In2.Cu,148.09 25.19,148.09 22.89,0.2,IN4,"net IN4_RB, copper unmoved","copper between the cut and A1.34, reused for IN4_RB"
+16,shortened,track,In2.Cu,102.8312 45.1382,114.7466 45.1382,0.2,IN1,"ends at (107.3, 45.1382); the end at (102.8312, 45.1382) stays",U50.1 is IN1_A in round 3: the IN1 run to U50 is split here for R77 (west part becomes IN1_A)
+17,split,track,In2.Cu,108.9 45.1382,114.7466 45.1382,0.2,IN1,new piece of the split track,east part of the split IN1 run (stays IN1)
+18,re-netted,track,F.Cu,64.8625 30.05,63.7625 30.05,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+19,re-netted,via,,63.7625 30.05,,,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+20,re-netted,track,In2.Cu,68.4944 39.0378,68.2905 39.2417,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+21,re-netted,track,In2.Cu,102.8312 45.1382,107.3 45.1382,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+22,re-netted,track,In2.Cu,66.6017 31.7892,66.6017 34.6142,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+23,re-netted,track,In2.Cu,64.8625 30.05,63.7625 30.05,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+24,re-netted,track,In2.Cu,68.4944 36.5069,68.4944 39.0378,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+25,re-netted,track,In2.Cu,100.6006 47.3688,102.8312 45.1382,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+26,re-netted,track,In2.Cu,64.8625 30.05,66.6017 31.7892,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+27,re-netted,track,In2.Cu,66.6017 34.6142,68.4944 36.5069,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+28,re-netted,track,In2.Cu,68.2905 39.7593,75.9 47.3688,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+29,re-netted,track,In2.Cu,68.2905 39.2417,68.2905 39.7593,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+30,re-netted,track,In2.Cu,75.9 47.3688,100.6006 47.3688,0.2,IN1,"net IN1_A, copper unmoved","the run from the split to U50.1, with its via and stub, reused for IN1_A"
+31,deleted,track,In2.Cu,121.9561 47.3722,123.73 45.5983,0.2,IN2,removed,U50.2 is IN2_A in round 3: this piece joined the IN2 via at U42.4 to the run to U50; R78 goes in its place
+32,re-netted,track,F.Cu,64.8625 31.0,63.7625 31.0,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+33,re-netted,via,,63.7625 31.0,,,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+34,re-netted,track,In2.Cu,68.1427 36.8701,68.1427 38.8922,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+35,re-netted,track,In2.Cu,66.25 34.9774,68.1427 36.8701,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+36,re-netted,track,In2.Cu,68.1427 38.8922,67.9388 39.0961,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+37,re-netted,track,In2.Cu,64.8625 31.0,63.7625 31.0,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+38,re-netted,track,In2.Cu,67.9388 39.0961,67.9388 39.9049,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+39,re-netted,track,In2.Cu,64.8625 31.0,66.25 32.3875,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+40,re-netted,track,In2.Cu,67.9388 39.9049,75.7544 47.7205,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+41,re-netted,track,In2.Cu,101.0945 47.3722,121.9561 47.3722,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+42,re-netted,track,In2.Cu,100.7462 47.7205,101.0945 47.3722,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+43,re-netted,track,In2.Cu,66.25 32.3875,66.25 34.9774,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+44,re-netted,track,In2.Cu,75.7544 47.7205,100.7462 47.7205,0.2,IN2,"net IN2_A, copper unmoved","the run to U50.2, with its via and stub, reused for IN2_A"
+45,deleted,track,F.Cu,92.1125 17.3,91.8108 17.6017,0.2,GATE_REQ,removed,U13.1 is GREQ_A in round 3: this GATE_REQ track ran from TP16 to U13.1; R70 goes in between
+46,shortened,track,F.Cu,91.8108 17.6017,88.4585 17.6017,0.2,GATE_REQ,"ends at (90.7, 17.6017); the end at (88.4585, 17.6017) stays",U13.1 is GREQ_A in round 3: this GATE_REQ track ran from TP16 to U13.1; R70 goes in between
+47,re-netted,track,F.Cu,88.4585 17.6017,87.9068 17.05,0.2,GATE_REQ,"net GREQ_A, copper unmoved","track from U13.1 toward TP16, reused for GREQ_A"
+48,re-netted,track,F.Cu,90.7 17.6017,88.4585 17.6017,0.2,GATE_REQ,"net GREQ_A, copper unmoved","track from U13.1 toward TP16, reused for GREQ_A"
+49,re-netted,track,F.Cu,87.9068 17.05,86.8625 17.05,0.2,GATE_REQ,"net GREQ_A, copper unmoved","track from U13.1 toward TP16, reused for GREQ_A"
+50,deleted,track,In2.Cu,86.633 23.6961,86.633 23.2513,0.2,ARM,removed,R13.1 is GATE_B in round 3: the ARM branch to R13 is cut from the ARM via
+51,deleted,track,In2.Cu,85.6444 24.6847,86.633 23.6961,0.2,ARM,removed,R13.1 is GATE_B in round 3: the ARM branch to R13 is cut from the ARM via
+52,shortened,track,In2.Cu,85.6444 32.0574,85.6444 24.6847,0.2,ARM,"ends at (85.6444, 25.2); the end at (85.6444, 32.0574) stays","the old ARM branch ended 0.34 mm from GATE_FINAL's via on In2; as GATE_B that would put channel B's output beside channel A's, so its end is pulled back 0.52 mm"
+53,re-netted,track,F.Cu,81.62 40.91,81.22 41.71,0.2,ARM,"net GATE_B, copper unmoved","the rest of the old ARM branch to R13.1, reused for GATE_B"
+54,re-netted,via,,81.22 41.71,,,ARM,"net GATE_B, copper unmoved","the rest of the old ARM branch to R13.1, reused for GATE_B"
+55,re-netted,track,In2.Cu,85.6444 32.0574,85.6444 25.2,0.2,ARM,"net GATE_B, copper unmoved","the rest of the old ARM branch to R13.1, reused for GATE_B"
+56,re-netted,track,In2.Cu,81.62 36.0818,85.6444 32.0574,0.2,ARM,"net GATE_B, copper unmoved","the rest of the old ARM branch to R13.1, reused for GATE_B"
+57,re-netted,track,In2.Cu,81.62 40.91,81.62 36.0818,0.2,ARM,"net GATE_B, copper unmoved","the rest of the old ARM branch to R13.1, reused for GATE_B"
+58,re-netted,track,In2.Cu,81.62 40.91,81.22 41.71,0.2,ARM,"net GATE_B, copper unmoved","the rest of the old ARM branch to R13.1, reused for GATE_B"
+59,deleted,track,F.Cu,92.5875 72.685,92.5875 71.985,0.2,NARM,removed,Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)
+60,deleted,track,B.Cu,92.5875 72.685,92.5875 71.985,0.2,NARM,removed,Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)
+61,deleted,track,B.Cu,91.2393 74.0332,92.5875 72.685,0.2,NARM,removed,Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)
+62,deleted,via,,92.5875 71.985,,,NARM,removed,Q1.1 is CLAMP_G in round 3: NARM ended on this pad (the via would be 0.105 mm from it)
+63,pad net,pad A1.29,,,,,IN1,net IN1_RB,round 3's part list (circuit_a1.py)
+64,pad net,pad A1.31,,,,,IN2,net IN2_RB,round 3's part list (circuit_a1.py)
+65,pad net,pad A1.32,,,,,IN3,net IN3_RB,round 3's part list (circuit_a1.py)
+66,pad net,pad A1.34,,,,,IN4,net IN4_RB,round 3's part list (circuit_a1.py)
+67,pad net,pad Q1.1,,,,,NARM,net CLAMP_G,round 3's part list (circuit_a1.py)
+68,pad net,pad R13.1,,,,,ARM,net GATE_B,round 3's part list (circuit_a1.py)
+69,pad net,pad U13.1,,,,,GATE_REQ,net GREQ_A,round 3's part list (circuit_a1.py)
+70,pad net,pad U50.1,,,,,IN1,net IN1_A,round 3's part list (circuit_a1.py)
+71,pad net,pad U50.2,,,,,IN2,net IN2_A,round 3's part list (circuit_a1.py)
+72,value,R33,,,,,,10k -> 1k,round 3's part list (circuit_a1.py)

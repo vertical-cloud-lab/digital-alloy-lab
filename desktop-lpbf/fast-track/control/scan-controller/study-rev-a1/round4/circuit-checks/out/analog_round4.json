@@ -1,0 +1,347 @@
+{
+ "about": "sim/spice/analog.py run from the scratch copy (circuit-checks/cc_gate.py). Simulated (ngspice 45.2). U21 comes from models.py, so the substituted LED and switching threshold are in it. The deck's own typed-in parts are left as they are: Q1 (2N7002, the same part in every design so far) and 30 pF for Q2's gate on /ARM (a BSS138P has 34 pF: 4 pF more on a 1 kohm node, 4 ns, calculated).",
+ "design": "study-rev-a1/round4/design.py",
+ "substitutions": [
+  {
+   "file": "sim/spice/models.py",
+   "old": "    p = nmos_params(corner)\n",
+   "new": "    p = nmos_params(corner)\n    if name == \"Q2\":      # BSS138P (circuit-checks/cc_scratch.py)\n        p = dict(vto=1.1562, kp=0.2602) if corner == \"typ\" else dict(vto=1.4403, kp=0.1405)\n",
+   "why": "Q2 = BSS138P in gate.py, permit.py and faults.py: level-1 model fitted to 250 uA at the threshold and to R_DSon at V_GS 5 V. 'typ' = 1.2 V, 1 ohm (was 2N7002: vto 1.8 V, 2.6 ohm); 'worst' = 1.5 V, 2 ohm (was vto 2.5 V, 7.5 ohm). Q1 keeps the 2N7002. data sheet: Nexperia BSS138P (Table 7, Fig. 12, Fig. 13), read in part-checks/REPORT.md section 3",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": "            f\"C{name}gs {g} {s} 30p\\nC{name}gd {g} {d} 5p\\n\"",
+   "new": "            f\"C{name}gs {g} {s} \" + (\"34p\" if name == \"Q2\" else \"30p\") + f\"\\nC{name}gd {g} {d} \" + (\"4p\" if name == \"Q2\" else \"5p\") + \"\\n\"",
+   "why": "Q2's capacitances: C_gs 34pF, C_gd 4pF (C_iss 38 pF, C_rss 4 pF typical; was 30 pF and 5 pF). data sheet: Nexperia BSS138P (Table 7, Fig. 12, Fig. 13), read in part-checks/REPORT.md section 3",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": ".model dled d is=1e-20 n=1.7 rs=4\n",
+   "new": ".model dled d is=4.02e-19 n=1.7 rs=4\n",
+   "why": "U20/U21 = 6N137S-TA1-L in gate.py and permit.py: LED at the maximum V_F, 1.7 V at 10 mA (was 1.86 V at 10 mA in the model, for Everlight's 1.8 V maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  },
+  {
+   "file": "sim/spice/models.py",
+   "old": "Bon on 0 V = I(Vs) > 3.75m ? 1 : 0\n",
+   "new": "Bon on 0 V = I(Vs) > 1.35m ? 1 : 0\n",
+   "why": "U20/U21 = 6N137S-TA1-L in gate.py and permit.py: output switches at the typical threshold current, 1.35 mA (was 3.75 mA; Everlight 2.5 typ, both 5 mA maximum). data sheet: Lite-On 6N137-L series DS70-2008-0035 Rev. D, read in part-checks/REPORT.md section 2",
+   "kind": "model"
+  }
+ ],
+ "cases": 20,
+ "cases_that_differ_from_the_committed_rev_a_run": 6,
+ "differs_from_the_committed_rev_a_run": {
+  "armdrop_design_1k_typ": {
+   "below_1V_after_arm_drop_us": {
+    "rev_a_committed": 1.771,
+    "this": 1.772
+   },
+   "below_0p1V_after_arm_drop_us": {
+    "rev_a_committed": 3.591,
+    "this": 3.592
+   }
+  },
+  "armdrop_design_1k_worst": {
+   "below_1V_after_arm_drop_us": {
+    "rev_a_committed": 1.842,
+    "this": 1.836
+   },
+   "below_0p1V_after_arm_drop_us": {
+    "rev_a_committed": 4.382,
+    "this": 4.376
+   }
+  },
+  "armdrop_design_1k_worst_hot": {
+   "below_1V_after_arm_drop_us": {
+    "rev_a_committed": 1.871,
+    "this": 1.865
+   }
+  },
+  "armdrop_alt_10k_typ": {
+   "below_1V_after_arm_drop_us": {
+    "rev_a_committed": 1.741,
+    "this": 1.742
+   },
+   "below_0p1V_after_arm_drop_us": {
+    "rev_a_committed": 3.401,
+    "this": 3.402
+   }
+  },
+  "armdrop_alt_10k_worst": {
+   "below_1V_after_arm_drop_us": {
+    "rev_a_committed": 1.776,
+    "this": 1.787
+   },
+   "below_0p1V_after_arm_drop_us": {
+    "rev_a_committed": 3.456,
+    "this": 3.467
+   }
+  },
+  "armdrop_alt_10k_worst_hot": {
+   "below_1V_after_arm_drop_us": {
+    "rev_a_committed": 1.791,
+    "this": 1.778
+   },
+   "below_0p1V_after_arm_drop_us": {
+    "rev_a_committed": 3.491,
+    "this": 3.478
+   }
+  }
+ },
+ "results": {
+  "steps_design_1k": {
+   "steps": [
+    {
+     "step": "0 to 10 V",
+     "final_V": 9.97008,
+     "rise_10_90_us": 3.54,
+     "max_slew_V_per_us": 3.172,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.188,
+     "settle_0p1pct_FS_us": 9.608,
+     "settle_1LSB_us": 13.868
+    },
+    {
+     "step": "10 V to 1 V",
+     "final_V": 0.99702,
+     "rise_10_90_us": 3.54,
+     "max_slew_V_per_us": 2.882,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.118,
+     "settle_0p1pct_FS_us": 9.438,
+     "settle_1LSB_us": 13.698
+    },
+    {
+     "step": "1 V to 10 V (10 % to 100 %)",
+     "final_V": 9.97008,
+     "rise_10_90_us": 3.54,
+     "max_slew_V_per_us": 2.882,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.122,
+     "settle_0p1pct_FS_us": 9.422,
+     "settle_1LSB_us": 13.702
+    },
+    {
+     "step": "10 V to 5 V",
+     "final_V": 4.98511,
+     "rise_10_90_us": 3.44,
+     "max_slew_V_per_us": 1.663,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 6.921,
+     "settle_0p1pct_FS_us": 8.621,
+     "settle_1LSB_us": 12.901
+    },
+    {
+     "step": "5.0 V to 5.1 V (1 % step)",
+     "final_V": 5.08482,
+     "rise_10_90_us": 3.42,
+     "max_slew_V_per_us": 0.034,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 6.841,
+     "settle_0p1pct_FS_us": 4.261,
+     "settle_1LSB_us": 8.801
+    }
+   ],
+   "dc_gain_vs_ideal": 0.99454,
+   "label": "simulated"
+  },
+  "armdrop_design_1k_typ": {
+   "before_V": 9.97,
+   "below_1V_after_arm_drop_us": 1.772,
+   "below_0p1V_after_arm_drop_us": 3.592,
+   "held_level_mV": 25.856,
+   "op_amp_input_mV": 6.4832,
+   "label": "simulated",
+   "fet": "2N7002 typ"
+  },
+  "armdrop_design_1k_worst": {
+   "before_V": 9.97,
+   "below_1V_after_arm_drop_us": 1.836,
+   "below_0p1V_after_arm_drop_us": 4.376,
+   "held_level_mV": 74.425,
+   "op_amp_input_mV": 18.6619,
+   "label": "simulated",
+   "fet": "2N7002 worst"
+  },
+  "armdrop_design_1k_worst_hot": {
+   "before_V": 9.97,
+   "below_1V_after_arm_drop_us": 1.865,
+   "below_0p1V_after_arm_drop_us": null,
+   "held_level_mV": 104.02,
+   "op_amp_input_mV": 26.0825,
+   "label": "simulated",
+   "fet": "2N7002 worst hot (x1.4, estimate)"
+  },
+  "power_up_unarmed_design_1k": {
+   "aout_max_mV": 4.959,
+   "label": "simulated"
+  },
+  "power_up_armed_design_1k": {
+   "aout_max_mV": 4.959,
+   "label": "simulated"
+  },
+  "power_down_armed_design_1k": {
+   "aout_start_V": 9.97,
+   "aout_max_V": 9.97,
+   "aout_monotonic_fall": true,
+   "label": "simulated"
+  },
+  "ac_design_1k_1nF": {
+   "dc_gain": 3.9881,
+   "peak_gain": 3.9881,
+   "peaking_dB": 0.0,
+   "f_3dB_kHz": 125.9,
+   "amp_stage_peaking_dB": 0.0,
+   "amp_stage_f_3dB_kHz": 251.2,
+   "label": "simulated (small-signal, Ro 375 ohm)"
+  },
+  "ac_design_1k_2nF": {
+   "dc_gain": 3.9881,
+   "peak_gain": 3.9881,
+   "peaking_dB": 0.0,
+   "f_3dB_kHz": 125.9,
+   "amp_stage_peaking_dB": 0.0,
+   "amp_stage_f_3dB_kHz": 266.1,
+   "label": "simulated (small-signal, Ro 375 ohm)"
+  },
+  "noise_design_1k": {
+   "REF3025 (estimate, from 80 uVrms)": 931.77,
+   "DAC8551 (estimate)": 291.18,
+   "OPA197 voltage noise": 6.85,
+   "resistors": 14.54,
+   "total_uVrms": 976.3,
+   "total_LSB_rms": 6.4,
+   "vs_laser_1pct_0p1V": "0.98 % of 1 %",
+   "label": "estimate (data-sheet densities through the simulated transfer function), 10 Hz-100 kHz, full-scale code"
+  },
+  "steps_alt_10k": {
+   "steps": [
+    {
+     "step": "0 to 10 V",
+     "final_V": 9.97008,
+     "rise_10_90_us": 3.6,
+     "max_slew_V_per_us": 3.121,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.344,
+     "settle_0p1pct_FS_us": 9.844,
+     "settle_1LSB_us": 14.264
+    },
+    {
+     "step": "10 V to 1 V",
+     "final_V": 0.99702,
+     "rise_10_90_us": 3.6,
+     "max_slew_V_per_us": 2.835,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.278,
+     "settle_0p1pct_FS_us": 9.658,
+     "settle_1LSB_us": 14.098
+    },
+    {
+     "step": "1 V to 10 V (10 % to 100 %)",
+     "final_V": 9.97008,
+     "rise_10_90_us": 3.6,
+     "max_slew_V_per_us": 2.835,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.283,
+     "settle_0p1pct_FS_us": 9.663,
+     "settle_1LSB_us": 14.103
+    },
+    {
+     "step": "10 V to 5 V",
+     "final_V": 4.98511,
+     "rise_10_90_us": 3.52,
+     "max_slew_V_per_us": 1.634,
+     "overshoot_mV": -0.0,
+     "settle_1pct_us": 7.081,
+     "settle_0p1pct_FS_us": 8.841,
+     "settle_1LSB_us": 13.281
+    },
+    {
+     "step": "5.0 V to 5.1 V (1 % step)",
+     "final_V": 5.08482,
+     "rise_10_90_us": 3.48,
+     "max_slew_V_per_us": 0.033,
+     "overshoot_mV": 0.0,
+     "settle_1pct_us": 7.001,
+     "settle_0p1pct_FS_us": 4.341,
+     "settle_1LSB_us": 9.041
+    }
+   ],
+   "dc_gain_vs_ideal": 0.99454,
+   "label": "simulated"
+  },
+  "armdrop_alt_10k_typ": {
+   "before_V": 9.97,
+   "below_1V_after_arm_drop_us": 1.742,
+   "below_0p1V_after_arm_drop_us": 3.402,
+   "held_level_mV": 4.959,
+   "op_amp_input_mV": 0.6498,
+   "label": "simulated",
+   "fet": "2N7002 typ"
+  },
+  "armdrop_alt_10k_worst": {
+   "before_V": 9.97,
+   "below_1V_after_arm_drop_us": 1.787,
+   "below_0p1V_after_arm_drop_us": 3.467,
+   "held_level_mV": 7.474,
+   "op_amp_input_mV": 1.8742,
+   "label": "simulated",
+   "fet": "2N7002 worst"
+  },
+  "armdrop_alt_10k_worst_hot": {
+   "before_V": 9.97,
+   "below_1V_after_arm_drop_us": 1.778,
+   "below_0p1V_after_arm_drop_us": 3.478,
+   "held_level_mV": 10.461,
+   "op_amp_input_mV": 2.623,
+   "label": "simulated",
+   "fet": "2N7002 worst hot (x1.4, estimate)"
+  },
+  "power_up_unarmed_alt_10k": {
+   "aout_max_mV": 4.959,
+   "label": "simulated"
+  },
+  "power_up_armed_alt_10k": {
+   "aout_max_mV": 4.959,
+   "label": "simulated"
+  },
+  "power_down_armed_alt_10k": {
+   "aout_start_V": 9.97,
+   "aout_max_V": 9.97,
+   "aout_monotonic_fall": true,
+   "label": "simulated"
+  },
+  "ac_alt_10k_1nF": {
+   "dc_gain": 3.9881,
+   "peak_gain": 3.9881,
+   "peaking_dB": 0.0,
+   "f_3dB_kHz": 118.9,
+   "amp_stage_peaking_dB": 0.0,
+   "amp_stage_f_3dB_kHz": 251.2,
+   "label": "simulated (small-signal, Ro 375 ohm)"
+  },
+  "ac_alt_10k_2nF": {
+   "dc_gain": 3.9881,
+   "peak_gain": 3.9881,
+   "peaking_dB": 0.0,
+   "f_3dB_kHz": 125.9,
+   "amp_stage_peaking_dB": 0.0,
+   "amp_stage_f_3dB_kHz": 266.1,
+   "label": "simulated (small-signal, Ro 375 ohm)"
+  },
+  "noise_alt_10k": {
+   "REF3025 (estimate, from 80 uVrms)": 927.8,
+   "DAC8551 (estimate)": 289.94,
+   "OPA197 voltage noise": 6.85,
+   "resistors": 20.29,
+   "total_uVrms": 972.3,
+   "total_LSB_rms": 6.37,
+   "vs_laser_1pct_0p1V": "0.97 % of 1 %",
+   "label": "estimate (data-sheet densities through the simulated transfer function), 10 Hz-100 kHz, full-scale code"
+  }
+ },
+ "run_time_s": 9.0
+}

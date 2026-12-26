@@ -1,0 +1,46 @@
+{
+ "um_per_pixel": 20.0,
+ "layers": {
+  "F.Cu": {
+   "pixels": [
+    5000,
+    8300
+   ],
+   "copper_pct": 81.8,
+   "pieces": 321
+  },
+  "In1.Cu": {
+   "pixels": [
+    5000,
+    8300
+   ],
+   "copper_pct": 89.4,
+   "pieces": 260
+  },
+  "In2.Cu": {
+   "pixels": [
+    5000,
+    8300
+   ],
+   "copper_pct": 79.6,
+   "pieces": 173
+  },
+  "B.Cu": {
+   "pixels": [
+    5000,
+    8300
+   ],
+   "copper_pct": 85.3,
+   "pieces": 230
+  }
+ },
+ "plated_holes": 453,
+ "pads_found": 693,
+ "pads_with_no_copper_pixel": [],
+ "schematic_nets": 164,
+ "schematic_pins": 683,
+ "copper_groups_with_pads": 177,
+ "shorts": [],
+ "opens": [],
+ "schematic_pins_not_found": []
+}

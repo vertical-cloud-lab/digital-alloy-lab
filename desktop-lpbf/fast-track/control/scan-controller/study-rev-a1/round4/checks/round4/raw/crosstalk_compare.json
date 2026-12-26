@@ -1,0 +1,58 @@
+{
+ "committed_result": "sim/si/out/crosstalk.json",
+ "boards": {
+  "board": {
+   "tracks_read": 1718,
+   "vias_read": 354,
+   "pairs": 148,
+   "worst_pairs": [
+    {
+     "aggressor": "ETH_RST",
+     "victim": "IN4",
+     "share_of_limit": 0.467,
+     "coupled_mm": 43.1,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_X",
+     "victim": "XY_Y",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Y",
+     "victim": "XY_X",
+     "share_of_limit": 0.426,
+     "coupled_mm": 119.43,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "P2_OK",
+     "victim": "IN1",
+     "share_of_limit": 0.408,
+     "coupled_mm": 19.78,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_STATUS",
+     "victim": "XY_Z",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    },
+    {
+     "aggressor": "XY_Z",
+     "victim": "XY_STATUS",
+     "share_of_limit": 0.376,
+     "coupled_mm": 83.76,
+     "limit_V": 0.8
+    }
+   ]
+  }
+ },
+ "rerun_of_first_board_against_committed": {
+  "same_pairs": false,
+  "largest_difference_in_share_of_limit": 0.03015009028278337
+ }
+}

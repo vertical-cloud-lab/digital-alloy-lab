@@ -1,0 +1,11 @@
+{
+ "source": "scan-controller.kicad_pcb",
+ "kicad_version": "9.0.8",
+ "counts": {
+  "error:hole_clearance": 199,
+  "warning:silk_over_copper": 81,
+  "warning:silk_edge_clearance": 12
+ },
+ "unconnected": 0,
+ "schematic_parity": 0
+}
