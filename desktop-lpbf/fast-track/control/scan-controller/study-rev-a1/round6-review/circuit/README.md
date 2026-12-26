@@ -12,8 +12,8 @@ sweep, written by a helper who saw neither my code nor my results, reached the s
 round 6 gives up needs a second fault and shows on `LASER_PG`. And I found nothing on the board that `ROUNDS.md`'s
 bench list does not already catch before a laser is connected.
 
-Everything here is calculated, read from a data sheet, or measured on the design files, and is marked as such.
-Nothing was measured on a board.
+Everything here is calculated, simulated, read from a data sheet, or measured on the design files, and is marked
+as such. Nothing was measured on a board.
 
 ## Contents
 
@@ -61,7 +61,7 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 |---|---|---|---|---|---|
 | L1 [2] | U21, R32, U27 pin 4, Q1 | With `+5V_L` missing or low and `+12V_L` up, `NARM` is low, which U27 reads as armed, and Q1's clamp on the set point lets go. Round 4 forced the gate off in that state. The gate still needs U20's output, which carries the whole logic including ARM, so this is the second channel only. | *Calculated* ([`checks/gate_supply.py`](checks/gate_supply.py) part 3, [`checks/gate_compare.py`](checks/gate_compare.py) case C) | Section 3 | Known (No. 25) |
 | L2 [3, 4] | R31, R33, R12, R39, R32 | Five resistors carry the paper margins. R31 shorted or R33 open puts U20's locked-out level (2.1 V at most) on U27 undivided; R12 shorted or R39 open takes away the second line at U20's input; R32 open lets U27's own pull-up lift `NARM` to as much as 13.6 V on a 7 V output. None shows in normal use. | *Calculated* (`gate_supply.py` part 4) | The bench list's steps 7b and 8 read the two ratios and `NARM` | Known (round 6's fault list) |
-| L3 [5] | U20, U27 | Between U20's lockout and about 7.8 V of `+12V_L`, a real request may not reach J3. A request can be cut short in a brownout, never added. | *Calculated* | None | Known |
+| L3 [5] | U20, U27 | Between U20's lockout and about 7.9 V of `+12V_L`, a real request may not reach J3. A request can be cut short in a brownout, never added. | *Calculated* | None | Known |
 | L4 [12] | U23 pin 11, `LASER_PG` | It reads 1 from about 2 V of `+5V_L` and says nothing about `+12V_L`. A sagging `+12V_L` clips the set point below what was asked with `LASER_PG` still high. Less power, not more. | *Data sheet*, *calculated* | A line in the firmware's notes | Known in part (round 5, C-L8) |
 | L5 [8] | U22 | 178 mW typical, 307 mW at the worst corner, against UMW's 400 mW at 25 °C and 120 °C junction limit: no margin in a 50 °C box. If it shuts down, that is L1's state plus an abort. Round 6 is cooler here than round 4. | *Calculated*, *data sheet* | Measure its case temperature in the closed box, armed, gate on | Known (round 5, C19) |
 | L6 [14] | U12, R38, C52; PR 556 `tick()` | The heartbeat window is 3.6 to 6.7 ms. One tick held 2 ms on an unread USB reply puts edges 4.0 ms apart, past a shortest-corner board; that and a 1.3 ms hold in the same period, 5.3 ms, past a nominal one. A build would stop with a hardware fault and no visible cause. | *Calculated* (`offboard.py` part 4); the hold times are the firmware's own notes, not measured | Firmware: toggle `WD_HB` from a timer that does not wait on USB | Known (round 5, C13 and C23) |
@@ -112,7 +112,7 @@ nothing else.
 
 ### Item 3. Startup, brownout and shutdown
 
-*Reasoned from the data sheets*, with the gate's part swept in item 7. The table is the cold list's, unchanged.
+*Reasoned from the data sheets*, with the gate's part swept in item 7. The table is the cold list's.
 
 | Condition | Gate at J3 | 0-10 V at J3 | Scan-head lines | What the firmware sees |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ nothing else.
 | `+5V_L` lost alone | follows `GATE_FINAL`; second channel gone (L1) | near 0 V: the DAC and its reference are off | frames | `LASER_PG` 0: abort within 1 ms |
 | PS1 dead, or `+3V3_H` lost | follows the logic: the board cannot see that the head gets no frames | follows the DAC | none | status all ones: stops at the next 1 ms poll |
 | `+3V3` lost with `+5V` up | off: U20 locked out | the clamp pulls it to 0 V | static, no clock | nothing: the MCU is off |
-| 24 V dip | may be missing below 7.8 V of `+12V_L`; off below 4.7 V | clipped, then 0 V | stop when `+3V3_H` falls | `LASER_PG` 0, status all ones |
+| 24 V dip | may be missing below 7.9 V of `+12V_L`; off below 4.7 V | clipped, then 0 V | stop when `+3V3_H` falls | `LASER_PG` 0, status all ones |
 | `+3V3` dip to 0.8 to 1.65 V | off: U20 locked out | as above | unknown | the permit latch's state afterward is not on its data sheet; the firmware reboots disarmed |
 
 The row to underline is PS1: the frame watchdog watches the Pico's SYNC pin, not the cable, so only the
@@ -133,9 +133,9 @@ by whatever U27's unpowered output does through R34. TI says U27 holds its outpu
 level and without saying how far down that goes, so with no supply at all I count R35 alone. That is enough for a
 laser input that needs current to read high (the sibling unit's 6 mA). Against an input that pulls itself up to
 5 V, R35 holds a TTL low (0.8 V) only if the pull-up is above about 52 kΩ (*calculated*). So the whole-machine
-review's "An unpowered board holds the gate line low" rests on the laser's input too. Its arrival check A3 (input open, emission on: does it stay dark?) asks this at
-first light. One meter reading asks it before any light, and I have added it to S1: the BNC's open-circuit
-voltage with the laser's control power on and emission off.
+review's "An unpowered board holds the gate line low" rests on the laser's input too. Its arrival check A3 (input
+open, emission on: does it stay dark?) asks this at first light. One meter reading asks it before any light, and
+I have added it to S1: the BNC's open-circuit voltage with the laser's control power on and emission off.
 
 ### Item 4. The timing chain
 
@@ -169,13 +169,14 @@ one-shot's constant at 0.95 to 1.05.
 - **Termination and cable.** R20 terminates STATUS (L9). The outgoing pairs rely on the head's own termination,
   which is not public for a 2003 head. PR 506 has no cable row for J2; PR 294 names a cable class and no part.
 - **0-10 V.** Gain 4.010, full scale 10.025 V, 1.00 V of headroom at the lowest `+12V_L`. R29 outside the loop costs
-  0.5 % into 10 kΩ. With the clamp on and the DAC at full scale the output is 70 mV. Settling is microseconds
-  against the guide's 100 µs. IPG's guide gives 1 to 10 V for 10 to 100 % on the generic interface; this unit's
+  0.5 % into 10 kΩ. With the clamp on and the DAC at full scale the output is 70 mV. Settling is about 10 µs (the
+  DAC's own; R26 and C43 after it are 1 µs) against the guide's 100 µs. IPG's guide gives 1 to 10 V for 10 to 100 % on the generic interface; this unit's
   DA-15 is not documented in the repo.
 
 ### Item 6. Off-board loads
 
-What each connector meets, from PR 506, PR 500 and PR 294 as read by a helper (references in section 6):
+What each connector meets, from PR 506, PR 500 and PR 294 as read by a helper. The rows for J1, J4 and J9 I read
+again myself on PR 506's wire list, cable list and tables:
 
 | Connector | Far end as drawn | Not drawn or not bought |
 |---|---|---|
@@ -293,9 +294,8 @@ and is corrected here.)
    row: round 6 could pass the gate and round 4 could not at 1,140 points (`+12V_L` 4.7 V and up, `+5V_L` 0 to
    0.9 V); round 4 could and round 6 could not at 256 (`+12V_L` 3.5 to 4.6 V). From 1.0 to 2.6 V and from 3.7 to
    4.4 V of `+5V_L` neither board promises to block it; from 2.7 to 3.6 V and from 4.5 V up both do. It takes two
-   things at once: `+5V_L` down, and a fault that raises the request
-   without ARM (U57 or U20 failed high, or U20's pins 1 and 2 bridged). `LASER_PG` reads 0 below about 2 V of
-   `+5V_L`, D8 goes dark, and the firmware aborts.
+   things at once: `+5V_L` down, and a fault that raises the request without ARM (U57 or U20 failed high, or U20's
+   pins 1 and 2 bridged). `LASER_PG` reads 0 below about 2 V of `+5V_L`, D8 goes dark, and the firmware aborts.
 2. The set-point clamp is lifted in the same state, as it already was in round 4.
 3. `NARM` now sits on U27's pin 4, which has its own pull-up to `+12V_L`: with R32 open that puts up to 13.6 V
    on U21's 7 V output. It reads "not armed".
@@ -386,9 +386,11 @@ whole-machine reviews' findings and change lists.
   the permit inputs), C17 (the XY lines' levels with the Pico in reset), C18 (the STATUS sample point), C25 (the
   firmware arms while the laser side ramps) and C26 (the head feeding `+3V3_H` backward). I also made no
   solder-fault list, so round 6's new bridge at U20's pins 1 and 2 is theirs.
-- **One row of mine was wrong.** My first sweep listed "U20's pins 7 and 8 bridged: gate on whenever armed". It is
-  not a level question: U20's own output stage then loads PS2, and `ROUNDS.md` rates it fail-safe for the gate. The
-  row is gone from `gate_supply.py` and the reason is in its output.
+- **Two things of mine were wrong.** My first sweep listed "U20's pins 7 and 8 bridged: gate on whenever armed".
+  It is not a level question: U20's own output stage then loads PS2, and `ROUNDS.md` rates it fail-safe for the
+  gate. The row is gone from `gate_supply.py` and the reason is in its output. And my not-armed count for round 4
+  was 226,738: with `+3V3` under 1.65 V, ARM cannot be promised low, and the count is 256,498 (section 3). The
+  second sweep showed it.
 
 ### Numbers side by side
 
@@ -410,13 +412,18 @@ The timer corners differ by the one-shot constant each of us assumed; the data s
 
 ### Earlier conclusions I think are wrong
 
-None that matters to the order. Three small ones:
+None that matters to the order. Three small ones, then two that say more than their sources do:
 
 - `design.py`'s notes on PS1 and PS2 still say "1.5 kVDC". For the part JLCPCB fits as PS1 it is 1000 VDC (L8).
 - The firmware's default `board_gate_max`, 75.3 ms, is described as the shortest a board could be. Mine is 71.9 ms
   and round 5's 70 ms. The per-board measurement makes it moot.
 - The bring-up kit's 40 µs limit in step 9a is inside my longest corner for U10 (41.6 µs). A board that reads 40
   to 42 µs there is slow, not broken.
+- The whole-machine review's "An unpowered board holds the gate line low" holds for a laser input that needs
+  current, not for one that pulls up (item 3). Nobody knows yet which this laser has.
+- The bench list's "U20's output is specified at every supply" is right for the logic. TI's tables of levels start
+  at 3.0 V and 6.0 V (section 3, the stricter reading). The bench list's own stops cover the gap at room
+  temperature.
 
 ### Earlier conclusions I checked my own way and agree with
 
