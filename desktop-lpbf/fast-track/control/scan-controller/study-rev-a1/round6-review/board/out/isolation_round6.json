@@ -1,0 +1,1390 @@
+{
+ "same_layer": [
+  {
+   "a": "LOGIC",
+   "b": "HEAD",
+   "layer": "F.Cu",
+   "mm": 0.94,
+   "at": [
+    63.0,
+    49.53,
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "HEAD",
+   "layer": "In1.Cu",
+   "mm": 0.94,
+   "at": [
+    63.0,
+    49.53,
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "HEAD",
+   "layer": "In2.Cu",
+   "mm": 0.94,
+   "at": [
+    63.0,
+    49.53,
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "HEAD",
+   "layer": "B.Cu",
+   "mm": 0.94,
+   "at": [
+    63.0,
+    49.53,
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "LASER",
+   "layer": "F.Cu",
+   "mm": 0.94,
+   "at": [
+    110.7,
+    49.53,
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "LASER",
+   "layer": "In1.Cu",
+   "mm": 0.94,
+   "at": [
+    110.7,
+    49.53,
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "LASER",
+   "layer": "In2.Cu",
+   "mm": 0.94,
+   "at": [
+    110.7,
+    49.53,
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "LASER",
+   "layer": "B.Cu",
+   "mm": 0.94,
+   "at": [
+    110.7,
+    49.53,
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "FIELD",
+   "layer": "F.Cu",
+   "mm": 3.5,
+   "at": [
+    144.0,
+    51.849,
+    140.5,
+    51.849
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "FIELD",
+   "layer": "In1.Cu",
+   "mm": 3.5,
+   "at": [
+    140.401,
+    48.25,
+    140.401,
+    51.75
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "FIELD",
+   "layer": "In2.Cu",
+   "mm": 3.5,
+   "at": [
+    140.401,
+    48.25,
+    140.401,
+    51.75
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "FIELD",
+   "layer": "B.Cu",
+   "mm": 3.5,
+   "at": [
+    140.401,
+    48.25,
+    140.401,
+    51.75
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS",
+   "layer": "F.Cu",
+   "mm": 37.8641,
+   "at": [
+    62.961,
+    49.529,
+    60.648,
+    87.322
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS",
+   "layer": "In1.Cu",
+   "mm": 37.8641,
+   "at": [
+    62.961,
+    49.529,
+    60.648,
+    87.322
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS",
+   "layer": "In2.Cu",
+   "mm": 37.8641,
+   "at": [
+    62.961,
+    49.529,
+    60.648,
+    87.322
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS",
+   "layer": "B.Cu",
+   "mm": 37.8641,
+   "at": [
+    62.961,
+    49.529,
+    60.648,
+    87.322
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS_E",
+   "layer": "F.Cu",
+   "mm": 0.3005,
+   "at": [
+    160.25,
+    97.875,
+    160.55,
+    97.875
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS_E",
+   "layer": "In1.Cu",
+   "mm": 0.5005,
+   "at": [
+    162.744,
+    96.264,
+    162.508,
+    95.822
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS_E",
+   "layer": "In2.Cu",
+   "mm": 0.5005,
+   "at": [
+    162.744,
+    96.264,
+    162.508,
+    95.822
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "b": "CHASSIS_E",
+   "layer": "B.Cu",
+   "mm": 1.0,
+   "at": [
+    160.588,
+    97.18,
+    160.686,
+    96.185
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "LASER",
+   "layer": "F.Cu",
+   "mm": 3.5,
+   "at": [
+    71.25,
+    99.251,
+    74.75,
+    99.251
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "LASER",
+   "layer": "In1.Cu",
+   "mm": 3.5,
+   "at": [
+    71.25,
+    99.251,
+    74.75,
+    99.251
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "LASER",
+   "layer": "In2.Cu",
+   "mm": 3.5,
+   "at": [
+    71.25,
+    99.251,
+    74.75,
+    99.251
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "LASER",
+   "layer": "B.Cu",
+   "mm": 3.5,
+   "at": [
+    71.25,
+    99.251,
+    74.75,
+    99.251
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "FIELD",
+   "layer": "F.Cu",
+   "mm": 45.25,
+   "at": [
+    71.25,
+    51.849,
+    116.5,
+    51.849
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "FIELD",
+   "layer": "In1.Cu",
+   "mm": 45.25,
+   "at": [
+    71.25,
+    90.453,
+    116.5,
+    90.453
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "FIELD",
+   "layer": "In2.Cu",
+   "mm": 45.25,
+   "at": [
+    71.25,
+    51.849,
+    116.5,
+    51.849
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "FIELD",
+   "layer": "B.Cu",
+   "mm": 45.25,
+   "at": [
+    71.25,
+    90.453,
+    116.5,
+    90.453
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS",
+   "layer": "F.Cu",
+   "mm": 0.3005,
+   "at": [
+    7.599,
+    88.638,
+    7.386,
+    88.426
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS",
+   "layer": "In1.Cu",
+   "mm": 0.3005,
+   "at": [
+    11.149,
+    89.32,
+    11.45,
+    89.32
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS",
+   "layer": "In2.Cu",
+   "mm": 0.3005,
+   "at": [
+    11.149,
+    89.32,
+    11.45,
+    89.32
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS",
+   "layer": "B.Cu",
+   "mm": 0.3005,
+   "at": [
+    15.787,
+    88.87,
+    15.787,
+    89.17
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS_E",
+   "layer": "F.Cu",
+   "mm": 86.55,
+   "at": [
+    71.25,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS_E",
+   "layer": "In1.Cu",
+   "mm": 86.55,
+   "at": [
+    71.25,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS_E",
+   "layer": "In2.Cu",
+   "mm": 86.55,
+   "at": [
+    71.25,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "HEAD",
+   "b": "CHASSIS_E",
+   "layer": "B.Cu",
+   "mm": 86.55,
+   "at": [
+    71.25,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "FIELD",
+   "layer": "F.Cu",
+   "mm": 3.5,
+   "at": [
+    113.0,
+    99.251,
+    116.5,
+    99.251
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "FIELD",
+   "layer": "In1.Cu",
+   "mm": 3.5,
+   "at": [
+    113.0,
+    99.251,
+    116.5,
+    99.251
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "FIELD",
+   "layer": "In2.Cu",
+   "mm": 3.5,
+   "at": [
+    113.0,
+    99.251,
+    116.5,
+    99.251
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "FIELD",
+   "layer": "B.Cu",
+   "mm": 3.5,
+   "at": [
+    113.0,
+    99.251,
+    116.5,
+    99.251
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS",
+   "layer": "F.Cu",
+   "mm": 8.7,
+   "at": [
+    74.75,
+    88.87,
+    66.05,
+    88.87
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS",
+   "layer": "In1.Cu",
+   "mm": 12.2,
+   "at": [
+    74.75,
+    89.32,
+    62.55,
+    89.32
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS",
+   "layer": "In2.Cu",
+   "mm": 12.2,
+   "at": [
+    74.75,
+    89.32,
+    62.55,
+    89.32
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS",
+   "layer": "B.Cu",
+   "mm": 12.2,
+   "at": [
+    74.75,
+    89.32,
+    62.55,
+    89.32
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS_E",
+   "layer": "F.Cu",
+   "mm": 44.8,
+   "at": [
+    113.0,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS_E",
+   "layer": "In1.Cu",
+   "mm": 44.8,
+   "at": [
+    113.0,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS_E",
+   "layer": "In2.Cu",
+   "mm": 44.8,
+   "at": [
+    113.0,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "LASER",
+   "b": "CHASSIS_E",
+   "layer": "B.Cu",
+   "mm": 44.8,
+   "at": [
+    113.0,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS",
+   "layer": "F.Cu",
+   "mm": 50.45,
+   "at": [
+    116.5,
+    89.77,
+    66.05,
+    89.77
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS",
+   "layer": "In1.Cu",
+   "mm": 53.95,
+   "at": [
+    116.5,
+    89.32,
+    62.55,
+    89.32
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS",
+   "layer": "In2.Cu",
+   "mm": 53.95,
+   "at": [
+    116.5,
+    89.32,
+    62.55,
+    89.32
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS",
+   "layer": "B.Cu",
+   "mm": 53.95,
+   "at": [
+    116.5,
+    89.32,
+    62.55,
+    89.32
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS_E",
+   "layer": "F.Cu",
+   "mm": 17.3,
+   "at": [
+    140.5,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS_E",
+   "layer": "In1.Cu",
+   "mm": 17.3,
+   "at": [
+    140.5,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS_E",
+   "layer": "In2.Cu",
+   "mm": 17.3,
+   "at": [
+    140.5,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "FIELD",
+   "b": "CHASSIS_E",
+   "layer": "B.Cu",
+   "mm": 17.3,
+   "at": [
+    140.5,
+    93.0,
+    157.8,
+    93.0
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "b": "CHASSIS_E",
+   "layer": "F.Cu",
+   "mm": 91.8053,
+   "at": [
+    66.05,
+    89.77,
+    157.804,
+    92.843
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "b": "CHASSIS_E",
+   "layer": "In1.Cu",
+   "mm": 95.3178,
+   "at": [
+    62.548,
+    89.418,
+    157.804,
+    92.843
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "b": "CHASSIS_E",
+   "layer": "In2.Cu",
+   "mm": 95.3178,
+   "at": [
+    62.548,
+    89.418,
+    157.804,
+    92.843
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "b": "CHASSIS_E",
+   "layer": "B.Cu",
+   "mm": 95.3178,
+   "at": [
+    62.548,
+    89.418,
+    157.804,
+    92.843
+   ]
+  }
+ ],
+ "between_layers": [
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "HEAD",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "LASER",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "FIELD",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 3.5,
+   "at": [
+    116.599,
+    48.25
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "CHASSIS_E",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 1.0,
+   "at": [
+    164.704,
+    91.02
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "F.Cu",
+   "b": "CHASSIS",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.3005,
+   "at": [
+    13.45,
+    91.621
+   ]
+  },
+  {
+   "a": "LASER",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "layer_a": "F.Cu",
+   "b": "HEAD",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 5.5428,
+   "offset_mm": 0.0,
+   "at": [
+    7.522,
+    87.866
+   ]
+  },
+  {
+   "a": "CHASSIS_E",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "In1.Cu",
+   "overlap_mm2": 3.2851,
+   "offset_mm": 0.0,
+   "at": [
+    161.25,
+    89.306
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "HEAD",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "LASER",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "FIELD",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 3.5,
+   "at": [
+    116.599,
+    48.25
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "CHASSIS_E",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 1.0,
+   "at": [
+    164.704,
+    91.02
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "F.Cu",
+   "b": "CHASSIS",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.3005,
+   "at": [
+    13.45,
+    91.621
+   ]
+  },
+  {
+   "a": "LASER",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "layer_a": "F.Cu",
+   "b": "HEAD",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 5.5428,
+   "offset_mm": 0.0,
+   "at": [
+    7.522,
+    87.866
+   ]
+  },
+  {
+   "a": "CHASSIS_E",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 3.2851,
+   "offset_mm": 0.0,
+   "at": [
+    161.25,
+    89.306
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "HEAD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "LASER",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "FIELD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 3.5,
+   "at": [
+    116.599,
+    48.25
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "F.Cu",
+   "b": "CHASSIS_E",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 1.0,
+   "at": [
+    164.704,
+    91.02
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "F.Cu",
+   "b": "CHASSIS",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 12.5694,
+   "offset_mm": 0.0,
+   "at": [
+    15.751,
+    89.17
+   ]
+  },
+  {
+   "a": "LASER",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "layer_a": "F.Cu",
+   "b": "HEAD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 5.3769,
+   "offset_mm": 0.0,
+   "at": [
+    7.522,
+    87.866
+   ]
+  },
+  {
+   "a": "CHASSIS_E",
+   "layer_a": "F.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 2.9857,
+   "offset_mm": 0.0,
+   "at": [
+    161.25,
+    88.806
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In1.Cu",
+   "b": "HEAD",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In1.Cu",
+   "b": "LASER",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In1.Cu",
+   "b": "CHASSIS_E",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.5005,
+   "at": [
+    162.744,
+    96.264
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "In1.Cu",
+   "b": "LOGIC",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "In1.Cu",
+   "b": "CHASSIS",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.3005,
+   "at": [
+    11.149,
+    89.32
+   ]
+  },
+  {
+   "a": "LASER",
+   "layer_a": "In1.Cu",
+   "b": "LOGIC",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "layer_a": "In1.Cu",
+   "b": "HEAD",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.3005,
+   "at": [
+    11.45,
+    89.32
+   ]
+  },
+  {
+   "a": "CHASSIS_E",
+   "layer_a": "In1.Cu",
+   "b": "LOGIC",
+   "layer_b": "In2.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.5005,
+   "at": [
+    162.508,
+    95.822
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In1.Cu",
+   "b": "HEAD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In1.Cu",
+   "b": "LASER",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In1.Cu",
+   "b": "CHASSIS_E",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.5005,
+   "at": [
+    162.744,
+    96.264
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "In1.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "In1.Cu",
+   "b": "CHASSIS",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 12.7497,
+   "offset_mm": 0.0,
+   "at": [
+    15.751,
+    89.17
+   ]
+  },
+  {
+   "a": "LASER",
+   "layer_a": "In1.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "layer_a": "In1.Cu",
+   "b": "HEAD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.3005,
+   "at": [
+    11.45,
+    89.32
+   ]
+  },
+  {
+   "a": "CHASSIS_E",
+   "layer_a": "In1.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 1.0,
+   "at": [
+    160.686,
+    96.185
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In2.Cu",
+   "b": "HEAD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In2.Cu",
+   "b": "LASER",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    49.53
+   ]
+  },
+  {
+   "a": "LOGIC",
+   "layer_a": "In2.Cu",
+   "b": "CHASSIS_E",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.5005,
+   "at": [
+    162.744,
+    96.264
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "In2.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    63.0,
+    50.47
+   ]
+  },
+  {
+   "a": "HEAD",
+   "layer_a": "In2.Cu",
+   "b": "CHASSIS",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 11.5929,
+   "offset_mm": 0.0,
+   "at": [
+    52.66,
+    89.17
+   ]
+  },
+  {
+   "a": "LASER",
+   "layer_a": "In2.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.94,
+   "at": [
+    110.7,
+    50.47
+   ]
+  },
+  {
+   "a": "CHASSIS",
+   "layer_a": "In2.Cu",
+   "b": "HEAD",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 0.3005,
+   "at": [
+    11.45,
+    89.32
+   ]
+  },
+  {
+   "a": "CHASSIS_E",
+   "layer_a": "In2.Cu",
+   "b": "LOGIC",
+   "layer_b": "B.Cu",
+   "overlap_mm2": 0.0,
+   "offset_mm": 1.0,
+   "at": [
+    160.686,
+    96.185
+   ]
+  }
+ ],
+ "no_domain_nets": [
+  "NONE:no-net",
+  "NONE:unconnected-(A1-3V3_EN-Pad37)",
+  "NONE:unconnected-(A1-ADC_VREF-Pad35)",
+  "NONE:unconnected-(A1-RUN-Pad30)",
+  "NONE:unconnected-(A1-VBUS-Pad40)",
+  "NONE:unconnected-(J2-P20-Pad20)",
+  "NONE:unconnected-(J2-P21-Pad21)",
+  "NONE:unconnected-(J2-P22-Pad22)",
+  "NONE:unconnected-(J2-P23-Pad23)",
+  "NONE:unconnected-(J2-P24-Pad24)",
+  "NONE:unconnected-(J2-P25-Pad25)",
+  "NONE:unconnected-(J2-Pad10)",
+  "NONE:unconnected-(J2-Pad11)",
+  "NONE:unconnected-(J2-Pad12)",
+  "NONE:unconnected-(J2-Pad13)",
+  "NONE:unconnected-(J2-Pad7)",
+  "NONE:unconnected-(J2-Pad8)",
+  "NONE:unconnected-(J2-Pad9)",
+  "NONE:unconnected-(J6-Pin_7-Pad7)",
+  "NONE:unconnected-(MH1-Pad1)",
+  "NONE:unconnected-(MH4-Pad1)",
+  "NONE:unconnected-(U1-PGOOD-Pad6)",
+  "NONE:unconnected-(U21-NC-Pad1)",
+  "NONE:unconnected-(U21-NC-Pad4)",
+  "NONE:unconnected-(U26-NC-Pad1)",
+  "NONE:unconnected-(U26-NC-Pad5)",
+  "NONE:unconnected-(U26-NC-Pad8)",
+  "NONE:unconnected-(U31-NC-Pad7)",
+  "NONE:unconnected-(U33-RO-Pad1)",
+  "NONE:unconnected-(U34-RO-Pad1)",
+  "NONE:unconnected-(U35-RO-Pad1)",
+  "NONE:unconnected-(U36-RO-Pad1)",
+  "NONE:unconnected-(U37-RO-Pad1)"
+ ],
+ "bridging_parts": [
+  "R37",
+  "C51",
+  "PS1",
+  "U31",
+  "U32",
+  "R23",
+  "C32",
+  "PS2",
+  "U23",
+  "U20",
+  "U21",
+  "U41",
+  "U42",
+  "U43",
+  "U44"
+ ]
+}

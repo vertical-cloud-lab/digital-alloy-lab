@@ -1,0 +1,19 @@
+setup: {'pad_to_mask_clearance': '0', 'allow_soldermask_bridges_in_footprints': 'no'} thickness 1.6
+copper layers: [['0', 'F.Cu', 'signal'], ['4', 'In1.Cu', 'power'], ['6', 'In2.Cu', 'signal'], ['2', 'B.Cu', 'signal']]
+outline bounding box: x 0.0..166.0, y 0.0..100.0 -> 166.0 x 100.0 mm; Counter({'gr_line': 5, 'gr_arc': 1})
+vias: 355 {0.3: 351, 0.4: 4} tenting fields: Counter({'null': 355})
+smallest track: 0.2  smallest drill: 0.3
+F mask openings from pads: 738; SMD copper pads: 636
+B mask openings from pads: 102; SMD copper pads: 0
+vias whose hole is within 0.35 mm of a mask opening: 250 of 355; within 0.2: 4; within 0.1: 4; smallest 0.000
+via holes touching an SMD pad: 4 Counter({('U1', '9'): 4})
+BOM: 85 rows, 78 part numbers, 192 designators (192 distinct); 13 rows share 6 part numbers: {'C14663': 2, 'C15850': 2, 'C28323': 2, 'C492401': 3, 'C25804': 2, 'C25803': 2}
+placement file: 192 rows, layers Counter({'Top': 192}), designators distinct 192; same set as BOM: True
+schematic source: fitted parts 192 | same set as BOM: True | only in source: [] | only in BOM: []
+do-not-populate in the source: ['C12', 'C13', 'C51', 'C79', 'D24', 'J6', 'J7', 'U2', 'U37']
+board footprints flagged dnp: ['C12', 'C13', 'C51', 'C79', 'D24', 'J6', 'J7', 'U2', 'U37'] | attrs of TP/MH: Counter({('exclude_from_pos_files', 'exclude_from_bom'): 28})
+paste on do-not-populate parts' pads: {'C12': 0, 'C13': 0, 'C51': 0, 'C79': 0, 'D24': 0, 'J6': 0, 'J7': 0, 'U2': 0, 'U37': 0}
+fitted SMD pads with copper but no paste (by part): {'U1': 1, 'A1': 45}
+BOM lines that differ from the schematic source (value, LCSC number or footprint): []
+board footprints that differ from the schematic source: [] | on board but not in source: []
+pad nets on the board that differ from the schematic source: []
