@@ -43,7 +43,7 @@ list and cable tables read on its branch.
 
 | | Place | What goes wrong | How I know | Smallest fix | Found by |
 |---|---|---|---|---|---|
-| S1 | J3 pin 1, R34; the laser's BNC MODULATION INPUT | The board gives 11.0 to 13.6 V through 100 Ω. No file gives this laser's input level, threshold or resistance. If it is a 5 V logic input, its protection carries 53 to 79 mA for as long as the gate is high. If it is 50 Ω, R34 takes 0.54 to 0.82 W against 0.1 W and PS2 is overloaded. This is the one way I found for the board to damage the laser. | *Calculated* and *simulated* (the simulation, with U27's own output resistance in, gives 49 to 77 mA and 0.49 to 0.82 W); *document*: IPG's guide gives "5 - 24 VDC" for the 24-pin interface, not for this unit's BNC | Keep the rule the whole-machine review wrote (A1): J3 is not plugged into the laser until the input is measured, resistance first. If the input needs less than 12 V, a divider in the BNC adapter | whole-machine review (S6, A1), round 5 (C11) |
+| S1 | J3 pin 1, R34; the laser's BNC MODULATION INPUT | The board gives 11.0 to 13.6 V through 100 Ω. No file gives this laser's input level, threshold or resistance. If it is a 5 V logic input, its protection carries 53 to 79 mA for as long as the gate is high. If it is 50 Ω, R34 takes 0.54 to 0.82 W against 0.1 W and PS2 is overloaded. This is the one way I found for the board to damage the laser. | *Calculated* and *simulated* (the simulation, with U27's own output resistance in, gives 49 to 77 mA and 0.49 to 0.82 W); *document*: IPG's guide gives "5 - 24 VDC" for the 24-pin interface, not for this unit's BNC | Keep the rule the whole-machine review wrote (A1): J3 is not plugged into the laser until the input is measured, resistance first. Add one reading: the input's open-circuit voltage with the laser's control power on and emission off. If it is not near 0 V the input pulls up, and a board that is off holds it low only through 10 kΩ (item 3). If the input needs less than 12 V, a divider in the BNC adapter | whole-machine review (S6, A1), round 5 (C11) |
 | S2 | J1, R37, the Pico's USB ground; PR 506 wires 200 and 201 | With J1's two wires swapped in the machine, the cabinet's +24 V lands on the board's `GND`, which R37 (0 Ω) ties to the box and the USB cable ties to the Pi. PR 506 bonds the cabinet's 0 V to earth, so that is a short of a 10 A supply through an 0805 jumper and a USB ground. F1 and D1 are in the other leg. A floating bench supply does not show it. | *Measured on the files*: `design.py` (J1 pin 2, R37, MH3, the Pico's ground pins) and PR 506's `wire-list.csv` on its branch (rows 31, 181, 185 and 186: the 0 V bond to earth, the Pi's ground on 0 V, and the board's feed with no fuse) | A 1 to 2 A fuse in the cabinet's feed to X4:31, and a meter check of polarity at the loose plug before J1 is first plugged in the machine | round 5 (C1). **I missed it cold** |
 | S3 | J4 pin 2 (IN2), R42, D52; valve G-04's coil | IN2 is wired onto the coil's + terminal and no diode is drawn across the coil. At each switch-off the coil's current returns through D52 and R42: 1.2 to 2.1 kV across a 200 V part for 20 to 200 µs, 3 to 97 mJ, unless the relay's contact arcs first. R42 drifts or opens, which reads as "valve shut". | *Calculated* (closed form) and *simulated* (mine: 0.7 to 2.0 kV with 0.3 to 3 nF of cable on the node, the same energy; round 5's: 1.7 to 2.0 kV); *measured on the files*: PR 506's `wire-list.csv` rows 131 and 182, and no diode at G-04 in its tables. The coil's current and inductance are estimates | A diode across G-04's coil before the valve is first switched with J4 plugged | installed review, whole-machine review (W4), round 5 (C15). **I missed it cold** |
 | S4 | SW2, J9; the enclosure; PR 506 | The permit latch needs a RESET press after every permit loss, and the only button is inside a screwed-shut box. J9 has no cable, button or cutout in any drawing or parts list. | *Measured on the files*: `design.py` (`RESET_INPUT = False`; SW2 and J9 on `BTN_RC`); PR 506's cable tables give the status cable five cores (IN1 to IN4 and 0 V) and the supply cable two, and none of its wiring files names J9; the enclosure's hole list has a D cutout, three terminal cutouts and a USB slot, and no button | The station button through an optocoupler onto J9, as `ROUNDS.md` No. 11 has it | installed and whole-machine reviews (S4, W2), round 5 (C16) |
@@ -127,6 +127,15 @@ nothing else.
 
 The row to underline is PS1: the frame watchdog watches the Pico's SYNC pin, not the cable, so only the
 firmware's status check ties the gate to the head's link (round 5's C8).
+
+**The board off, with the laser on.** With no supply on the laser side, `GATE_OUT` is held low by R35 (10 kΩ) and
+by whatever U27's unpowered output does through R34. TI says U27 holds its output low below its lockout, with no
+level and without saying how far down that goes, so with no supply at all I count R35 alone. That is enough for a
+laser input that needs current to read high (the sibling unit's 6 mA). Against an input that pulls itself up to
+5 V, R35 holds a TTL low (0.8 V) only if the pull-up is above about 52 kΩ (*calculated*). So the whole-machine
+review's "An unpowered board holds the gate line low" rests on the laser's input too. Its arrival check A3 (input open, emission on: does it stay dark?) asks this at
+first light. One meter reading asks it before any light, and I have added it to S1: the BNC's open-circuit
+voltage with the laser's control power on and emission off.
 
 ### Item 4. The timing chain
 
@@ -369,7 +378,9 @@ whole-machine reviews' findings and change lists.
 ### New, known, missed
 
 - **New from me, all later:** the two gates on one grid under one set of rules (section 3), with the exact reach of
-  what round 6 gives up; the smaller fix for it and why it does not count; L7's short on-times.
+  what round 6 gives up; the smaller fix for it and why it does not count; L7's short on-times; and the
+  open-circuit reading at the laser's gate input, which asks before first light what the whole-machine review's
+  A3 asks at first light (item 3).
 - **Known already:** every other entry of my cold list. The table in section 1 gives the earlier finding for each.
 - **Missed by me cold, found by earlier reviews:** S2 (swapped J1), S3 (the coil), round 5's C2 (the Pico's pins on
   the permit inputs), C17 (the XY lines' levels with the Pico in reset), C18 (the STATUS sample point), C25 (the
