@@ -37,6 +37,19 @@ repository's own check scripts was run, and none of their saved results was read
 Three helpers worked cold on separate parts of the job, never more than two at once; two more then read the earlier
 reviews against my list.
 
+### The checks the request named
+
+The request's footer quotes Sterling's prompt: run the final design through "the same gamut of checks, including
+fable runs, simulations, jlcpcb assembly tool, warning checker, PCB skill, etc." For the board and order files:
+
+| Named | In this review |
+|---|---|
+| Fable runs | this review and its five helpers: three worked cold on parts of the job, two read the earlier reviews after the cold list was pushed |
+| Simulations | the XY bus's crosstalk solved again, fields and time domain, with two neighbors switching (`scripts/xy_bus_crosstalk.py`); supply paths as resistor networks. Circuit simulations are the other review's |
+| JLCPCB assembly tool | **not run**: JLCDFM and the placement preview need a sign-in, which this review was told not to make. In its place, JLCPCB's own library footprint for every placement row was laid on the pads (item 1) |
+| Warning checker | KiCad's rule check with schematic parity on a scratch copy: 0 errors, and each of the 22 warnings read (item 2). JLCDFM's warnings: not run, as above |
+| PCB skill | the `pcb-design` skill is on its own branch (PR 650), not installed here. I read its pre-order list after my own checks were done and ran its `order_files_check.py` on scratch copies: no failure (`out/pcb_design_skill_order_files_check.txt`). Its six pre-order steps are all covered above except the board house's own checker |
+
 ## The files reviewed
 
 | File | sha256 | Changed while I worked? |
@@ -107,6 +120,7 @@ The checks the verdict rests on, each by two methods that share no code:
 | Only the gate isolator changed from round 4 | the two board files, object by object (mine) | the two sets of order files, row by row; and the decoupling paths, plane openings and return paths of both boards, which differ only at the gate parts (mine) |
 | Isolation distances | every pair of copper objects of two domains (`scripts/isolation_spots.py`) | the makers' pin spacing for PS1 and PS2 (helper); the round log's and round 5's numbers for the same copper, found after mine |
 | U1's vias under paste | the board file (mine) | the Gerbers alone (helper) |
+| Crosstalk on the XY bus | the round's model, pair by pair (earlier) | my field solution and ngspice run, which reproduces its longest pair to within one point of the limit and adds two neighbors at once |
 
 ## To carry along with the order (no file changes)
 
@@ -190,7 +204,7 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
 | CHASSIS copper 0.30 from HEAD copper on all four layers | round 5, C-10 | 0.30 (`out/isolation_round6.json`) |
 | Longest opening in a ground plane that is not a barrier: 3.7 (round 2) | layout review | 3.74 by 1.20, twice, in rounds 4 and 6 alike (`out/plane_openings.txt`) |
 | `WD_HB` runs 69 on the bottom, 37 of it with no copper beside it on In2 | round 5's cold list | 69.4, of which 38.3 |
-| The crosstalk model's geometry for the long side-by-side pairs | `round6/checks/round6/raw/crosstalk_pairs.json` | same gaps (0.152, 0.203); lengths within 4 for three pairs; for `XY_X` with `XY_Y` the model has 119 and I count 84 closer than 0.5, so the model is the more cautious |
+| The crosstalk model: `XY_X` beside `XY_Y`, 119 at a 0.152 gap, 42.6 % of its 0.8 V limit | `round6/checks/round6/raw/crosstalk_pairs.json` | same gaps (0.152, 0.203); lengths within 4 for three pairs, and 84 closer than 0.5 where the model has 119, so the model is the more cautious; solved again at the model's length: 43 % (`out/xy_bus_crosstalk.txt`) |
 
 ## Corrections to my own cold list
 
@@ -276,6 +290,11 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
 - **The zip is this board:** a fresh plot of the board file with the same options matches all 16 files line for
   line (mine); KiCad's rule check with schematic parity on a scratch copy gives 0 errors, 0 unconnected, 0 parity
   differences and 22 warnings, the same 22 as round 4.
+- **The 22 warnings, one by one** (`out/drc_warnings.txt`): 11 are connector outlines drawn to the board edge (J1 5,
+  J2 2, J3 2, J4 2), which will be cut off there (BR-13); 8 are silkscreen lines over bare copper (four at J3's and
+  J4's pads, four where a board-level frame crosses pads), which JLCPCB clips at mask openings; 2 are copper
+  slivers that KiCad gives no position for; 1 is a loose track end 0.10 long on `+3V3` on In2 at (81.18, 30.10).
+  Round 4 has the same 22 in the same places. None affects function or assembly.
 - **Each JLCPCB part number against LCSC's record** (`out/bom_identity.csv`): maker, part, value, tolerance, voltage
   rating and package agree on all 85 lines. Every capacitor is rated at least 1.6 times the highest voltage its nets
   can carry. L1 has no LCSC record; its identity rests on JLCPCB's page and Sunlord's sheet.
@@ -296,7 +315,9 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
   via, all of it over ground; the feedback divider is 3.3 from FB. Not tight, adequate for 24 V and under 1 A.
 - **Current.** Supply paths solved as resistor networks with 35 um outer and 17.5 um inner copper
   (`out/under_parts_and_drops.txt`): the largest drop to a real load is 47 mV (5 V to PS1 at 0.3 A); 24 V input
-  to U1 63 mohm. The 24 V path is 0.8 and 0.6 track; 5 V, 3.3 V and the isolated rails are 0.4.
+  to U1 63 mohm. The 24 V path is 0.8 and 0.6 track; 5 V, 3.3 V and the isolated rails are 0.4. The largest
+  copper loss on a real load is 16 mW (24 V into U1 at 0.5 A; 5 V into PS1 at 0.3 A is 14 mW; calculated from the
+  solved resistances), so track heating is not a question.
 - **Return paths** (`scripts/return_paths.py`, `out/return_paths.txt`). All four layers carry each domain's ground
   pour, and each domain's plane on In1 is one piece. For 39 fast nets (XY2-100 on both sides of the barrier, the
   RS-422 pairs, both SPI buses, the gate chain, the heartbeat, the switch node; 1,966 of track): top-layer tracks
@@ -305,12 +326,18 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
   ground on neither neighbor is 2.05, between the pins of the unfitted header J7; the usual one is the 0.6 at a
   via's own clearance hole. No fast track crosses a gap between two planes: the barriers are crossed only inside
   the isolators. Openings in the planes: "Corrections", item 6.
-- **Side by side.** The logic-side XY2-100 lines run as a bus on In2 with 0.152 gaps: `XY_STATUS` beside `XY_Z`
-  for 87, `XY_X` beside `XY_Y` for 84, `XY_CLK` beside `XY_X` for 48; the DAC's clock and data run 43 at 0.203.
-  The round's crosstalk model has the same pairs, at 16 to 43 % of its 0.8 V limit each. A line with a neighbor on
-  each side (`XY_X`) adds up to 64 %, still inside. I compared the model's geometry with mine and did not solve the
-  fields again; a hand estimate (2.5 ns edges, coupling 0.1 to 0.2, assumed) gives 0.2 to 0.4 V per neighbor, the
-  same range.
+- **Side by side, and crosstalk solved a second way.** The logic-side XY2-100 lines run as a bus on In2 with 0.152
+  gaps: `XY_STATUS` beside `XY_Z` for 87, `XY_X` beside `XY_Y` for 84, `XY_CLK` beside `XY_X` for 48 and beside
+  `XY_Z` for 25; the DAC's clock and data run 43 at 0.203. The round's crosstalk model has the same pairs, one pair
+  at a time, at 16 to 43 % of its 0.8 V limit. My own field solution and ngspice run
+  (`scripts/xy_bus_crosstalk.py`, `out/xy_bus_crosstalk.txt`) first reproduces the model's figure for its longest
+  pair: `XY_X` beside `XY_Y` over the model's 119 with 2.5 ns edges gives 0.35 V, 43 % of the limit, against the
+  model's 42.6 %. Then the case the model does not have, both neighbors switching together over their measured
+  lengths: at most 0.37 V (47 %) with 2.5 ns edges and 0.58 V (72 %) with 1 ns edges, at `XY_X` and at the
+  Pico's `XY_STATUS` input. The clock's own edge, with both its neighbors switching against it, still crosses each
+  level once. Assumed: 3.3 V drivers of 30 ohm, which is stiff (it makes the lines overshoot by about 1 V where the
+  round's ringing model has 0.06 V), 3 pF receivers, and the edge times, which the Pico's data sheet does not give.
+  The bus passes with two neighbors as well.
 - **Decoupling**, by copper path, pad by pad (`out/decoupling_paths.txt`). Every chip's supply pin has a capacitor
   within 6.3 of copper, except U34 to U36's VCC (8.6 to 10.8) and U30's input (20.6), which are BR-10, and the two
   converters, whose bulk capacitors are up to 10.2 from their pins (PS2's input; PS1's are 6.9 and 7.2). U20's new capacitors are 5.0 and 6.3 from its
@@ -334,6 +361,9 @@ is 4.62 past the edge on the form by JLCPCB's body shape, 4.70 by the library's 
 - **Connectors with plugs in.** Along the edge J2 spans x 10.5 to 63.5, J3 90.9 to 107.1, J4 118.4 to 138.6, J1
   145.4 to 155.6, so 27, 11 and 7 between neighbors. J1, J3 and J4 take their plugs from the edge. J2 is BR-1. The
   USB socket's front is level with the right edge, so the right rail must come off before USB is used (on the form).
+- **Inspection and rework.** Every joint can be seen from above or the side except U1's heat pad (BR-4) and the
+  four pasted lands under the Pico, which carry no net. Standard assembly X-rays the Pico (the form's PCBA row).
+  Rework is cramped only beside PS1 and PS2 (BR-5).
 - **Hand soldering.** None after delivery: the 9 unfitted parts are options. JLCPCB solders the through-hole parts;
   with nothing on the bottom and every via covered there, a wave reaches only the pins.
 
@@ -415,8 +445,9 @@ the four other rows to look at in the preview (item 4 of "To carry along"), and 
   I looked at the tiles and did not count them.
 - **Stock on the day.** U20 had 130 at JLCPCB at 09:04 UTC (125 orderable).
 - **The enclosure CAD.** BR-1's fit rests on the installed review.
-- **The models.** The thermal model and the field solution inside the crosstalk model are the earlier reviews'; I
-  compared the crosstalk model's geometry with mine and nothing more.
+- **The models.** The thermal model is the earlier reviews'. Of the crosstalk model I solved the XY bus again and
+  none of its other 140-odd pairs, among them its worst (`ETH_RST` onto `IN4`, 46.7 %), which belongs to the
+  unfitted Ethernet option.
 - **Bias-dependent capacitance, and passives beyond value, rating and package.**
 - **Anything on a bench.** No board exists.
 
@@ -444,6 +475,9 @@ sign-in was involved anywhere.
 | `scripts/assembly_geometry.py`, `paste_mask_edge.py`, `mask_over_vias.py`, `drill_check.py` | courtyards, spacing, paste, mask, vias and holes |
 | `scripts/order_form_check.py`, `zip_extras.py` | the order form's counts recounted; the zip's job file and drill maps, rounds 6 and 4 |
 | `scripts/pour_changes.py`, `same_net_gaps.py` | where round 6's pours differ from round 4's; narrow gaps inside one net's copper |
+| `scripts/xy_bus_crosstalk.py`, `out/xy_bus_crosstalk.txt` | the XY bus's cross-section solved for capacitance and inductance, then ngspice with two neighbors switching |
+| `scripts/drc_warnings.py`, `out/drc_warnings.txt` | KiCad's 22 warnings, each with its place, rounds 6 and 4 |
+| `out/pcb_design_skill_order_files_check.txt` | the `pcb-design` skill's own order-file check, run on scratch copies |
 | `scripts/earlier_claims.py`, `out/earlier_claims.txt` | numbers the round log states, measured again |
 | `scripts/crop.sh`, `img/` | pictures drawn from the order Gerbers with gerbv |
 

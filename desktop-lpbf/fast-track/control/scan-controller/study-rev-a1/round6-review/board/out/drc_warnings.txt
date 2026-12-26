@@ -1,0 +1,28 @@
+round 6: 22 warnings or errors, 0 unconnected, 0 schematic differences
+round 4: 22 warnings or errors, 0 unconnected, 0 schematic differences
+same type at the same place in both rounds: 12 of 22
+only in round 6: []
+only in round 4: []
+
+warning  copper_sliver        (   0.00,   0.00)  
+warning  copper_sliver        (   0.00,   0.00)  
+warning  silk_edge_clearance  (  77.00, 100.00)  Segment on Edge.Cuts | Segment of J2 on F.Silkscreen
+warning  silk_edge_clearance  (  77.00, 100.00)  Segment on Edge.Cuts | Segment of J2 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Rectangle of J1 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J1 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J1 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J1 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J1 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J3 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J3 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J4 on F.Silkscreen
+warning  silk_edge_clearance  ( 166.00, 100.00)  Segment on Edge.Cuts | Segment of J4 on F.Silkscreen
+warning  silk_over_copper     (  53.20,  26.05)  Segment on F.Silkscreen
+warning  silk_over_copper     (  53.20,  42.45)  Segment on F.Silkscreen
+warning  silk_over_copper     (  90.58,  90.69)  Segment of J3 on F.Silkscreen
+warning  silk_over_copper     (  94.33,  90.69)  Segment of J3 on F.Silkscreen
+warning  silk_over_copper     ( 101.09,  26.05)  Segment on F.Silkscreen
+warning  silk_over_copper     ( 101.09,  42.45)  Segment on F.Silkscreen
+warning  silk_over_copper     ( 118.17,  90.69)  Segment of J4 on F.Silkscreen
+warning  silk_over_copper     ( 121.93,  90.69)  Segment of J4 on F.Silkscreen
+warning  track_dangling       (  81.18,  30.10)  Track [+3V3] on In2.Cu, length 0.1003 mm
