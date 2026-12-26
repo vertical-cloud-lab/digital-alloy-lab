@@ -1,0 +1,24 @@
+1. ROUNDS.md: 'Via holes in or touching a pad / under 0.20 mm from a pad (U1's 4 thermal vias apart): 0 / 0'
+   via holes in or touching a surface-mount pad: 4: [(151.4, 37.85, ('U1', '9')), (152.6, 36.15, ('U1', '9')), (151.4, 36.15, ('U1', '9')), (152.6, 37.85, ('U1', '9'))]
+   via holes under 0.20 mm from a surface-mount pad (hole edge to pad copper): 0 []
+   smallest hole-edge-to-pad distances that are not zero: [(0.232, 'U53', '2'), (0.25, 'R22', '2'), (0.25, 'C45', '2'), (0.25, 'D10', '2'), (0.25, 'D11', '2')]
+
+2. ROUNDS.md: 'Mounting pads: tracks and pours closer than 0.5 mm: 0 (track 0.596 mm, pour 0.5 mm)'
+   MH1 pad 6.4 mm, nets ['unconnected-(MH1-Pad1)']: nearest track, via or pad of another net 6.216 mm (GND, F.Cu); nearest copper of any kind incl. pours 0.500 mm (GND, In1.Cu)
+   MH2 pad 6.4 mm, nets ['CHASSIS']: nearest track, via or pad of another net 1.333 mm (GND_H, F.Cu); nearest copper of any kind incl. pours 0.500 mm (GND_H, In1.Cu)
+   MH3 pad 6.4 mm, nets ['CHASSIS_E']: nearest track, via or pad of another net 1.682 mm (GND, F.Cu); nearest copper of any kind incl. pours 0.500 mm (GND, In1.Cu)
+   MH4 pad 6.4 mm, nets ['unconnected-(MH4-Pad1)']: nearest track, via or pad of another net 0.596 mm (XY_Y, In2.Cu); nearest copper of any kind incl. pours 0.500 mm (GND, In1.Cu)
+
+3. Round 6 pass 1, L6: 'A NARM via is 0.15 mm from TP40'
+   TP40 (+12V_L) at (82.86, 73.55): nearest vias of other nets, pad edge to via ring: [(0.152, 'NARM', 82.695, 74.74), (2.106, 'GND_L', 80.938, 76.05), (2.35, 'GND_L', 85.862, 71.95)]
+
+4. Round 6 pass 1, L2: 'GATE_L passes 0.26 mm from a +5V_L track under mask'
+   smallest GATE_L to +5V_L copper distance (tracks, vias, pads): 0.260 mm on F.Cu
+
+5. Round 6 pass 1, L1: 'U20's pins 1-2 and 7-8 are 0.67 mm apart'; ROUNDS.md: 'U20's own pad gap across the barrier 8.85 mm'
+   pads 1-2 0.670 mm, 7-8 0.670 mm; across the body, pad 1 to pad 8 8.850 mm, 4 to 5 8.850 mm
+
+6. ROUNDS.md, round 4 item 4: 'every part's reference is within 1.0 mm of its own part'; round 6 pass 1, L4: 'D5's reference sits nearer R15 than D5'
+   printed references: 229
+   reference text boxes more than 1.0 mm from their own part's courtyard (18): [('TP43', 1.6), ('TP12', 1.69), ('TP31', 1.04), ('TP11', 1.7), ('TP19', 2.91), ('TP10', 1.45), ('TP44', 2.4), ('TP20', 1.32), ('TP41', 1.83), ('TP3', 1.72), ('TP45', 1.69), ('TP22', 2.26), ('TP17', 2.19), ('TP16', 2.21), ('TP15', 1.68), ('TP21', 2.44), ('TP40', 1.84), ('TP14', 2.06)]
+   reference text boxes nearer another part's courtyard than their own (28): (reference, own distance, the other part, its distance) [('R14', 0.2, 'R16', 0.09), ('TP43', 1.6, 'D11', 0.4), ('U37', 0.33, 'U36', 0.27), ('U13', 0.09, 'J7', 0.0), ('D20', 0.32, 'J2', 0.0), ('TP19', 2.91, 'R39', 1.19), ('R61', 0.08, 'JP2', 0.0), ('C43', 0.2, 'U26', 0.11), ('D21', 0.17, 'J2', 0.0), ('U52', 0.26, 'J7', 0.15), ('C8', 0.34, 'JP1', 0.0), ('C7', 0.14, 'R6', 0.01), ('TP44', 2.4, 'C79', 0.73), ('TP41', 1.83, 'U25', 1.64), ('D23', 0.17, 'J2', 0.0), ('TP3', 1.72, 'C10', 0.07), ('TP45', 1.69, 'J3', 1.04), ('R6', 0.06, 'C6', 0.0), ('D5', 0.33, 'R15', 0.09), ('TP22', 2.26, 'PS1', 0.12), ('TP1', 0.36, 'A1', 0.19), ('R36', 0.11, 'Q1', 0.04), ('TP15', 1.68, 'JP2', 0.0), ('D22', 0.17, 'J2', 0.0), ('D42', 0.36, 'U42', 0.05), ('D24', 0.2, 'J2', 0.0), ('TP40', 1.84, 'C41', 0.16), ('TP14', 2.06, 'C15', 0.78)]

@@ -93,8 +93,9 @@ GND_H reaches CHASSIS through R23 and C32); and U30 (AMS1117) has a ceramic outp
 
 ## Addendum: helper reports that arrived after the push
 
-Both helpers finished between 10:00 and 10:04 UTC, before I had opened any of the files listed at the top (the first
-of them, `ROUNDS.md`, I opened at 10:05 UTC, for its headings only). Neither helper had opened them either.
+Both helpers returned at about 10:00 and 10:02 UTC. Neither had opened any of the files listed at the top. By then I
+had listed the section headings of `ROUNDS.md` (at 09:59, after the push) and read none of its text; I read it, and
+the earlier reviews, only after this addendum was written.
 
 **The order files rebuilt on their own** (`order-files/REPORT.md`). The netlist rebuilt from only the zip's copper and
 drill files has 0 opens and 0 shorts against the schematic (162 nets, 688 pins), by two methods that share no code

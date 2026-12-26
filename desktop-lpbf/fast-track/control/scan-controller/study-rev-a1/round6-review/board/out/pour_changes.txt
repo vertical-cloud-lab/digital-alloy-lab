@@ -1,0 +1,20 @@
+layer   net      round 4   round 6  differs  pieces over 0.02 mm2, and the box that holds them
+F.Cu    GND      6931.29   6933.00   25.563   13  x 96.1 to 106.9, y 39.9 to 46.7
+F.Cu    GND_H    2754.27   2754.27    0.000    0  -
+F.Cu    GND_L    1312.81   1318.12   42.290   17  x 80.4 to 109.8, y 53.1 to 84.9
+F.Cu    0V_F      999.99    999.99    0.000    0  -
+In1.Cu  GND      8529.09   8529.09    0.000    0  -
+In1.Cu  GND_H    3137.95   3137.95    0.000    0  -
+In1.Cu  GND_L    1677.45   1679.73    9.115    8  x 81.9 to 100.7, y 56.0 to 84.9
+In1.Cu  0V_F     1084.71   1084.71    0.000    0  -
+In2.Cu  GND      6930.01   6930.01    0.000    0  -
+In2.Cu  GND_H    2710.89   2710.89    0.000    0  -
+In2.Cu  GND_L    1516.08   1539.41   37.516    6  x 81.9 to 100.7, y 56.0 to 84.9
+In2.Cu  0V_F      987.66    987.66    0.000    0  -
+B.Cu    GND      7670.83   7670.83    0.000    0  -
+B.Cu    GND_H    3069.70   3069.70    0.000    0  -
+B.Cu    GND_L    1650.70   1652.98    9.115    8  x 81.9 to 100.7, y 56.0 to 84.9
+B.Cu    0V_F     1084.71   1084.71    0.000    0  -
+
+all pieces over 0.02 mm2 lie within x 80.4 to 109.8, y 39.9 to 84.9
+pieces whose center is outside the gate area (x 76 to 112, y 36 to 86): 0

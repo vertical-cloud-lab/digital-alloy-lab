@@ -1,0 +1,23 @@
+1. The job file in the zip
+   zip {'Size': {'X': 166.1, 'Y': 100.1}, 'LayerNumber': 4, 'BoardThickness': 1.6, 'Finish': 'None'}
+       Copper F.Cu 0.035 
+       Dielectric F.Cu/In1.Cu 0.48 FR4
+       Copper In1.Cu 0.035 
+       Dielectric In1.Cu/In2.Cu 0.48 FR4
+       Copper In2.Cu 0.035 
+       Dielectric In2.Cu/B.Cu 0.48 FR4
+       Copper B.Cu 0.035 
+   zip4 {'Size': {'X': 166.1, 'Y': 100.1}, 'LayerNumber': 4, 'BoardThickness': 1.6, 'Finish': 'None'}
+       Copper F.Cu 0.035 
+       Dielectric F.Cu/In1.Cu 0.48 FR4
+       Copper In1.Cu 0.035 
+       Dielectric In1.Cu/In2.Cu 0.48 FR4
+       Copper In2.Cu 0.035 
+       Dielectric In2.Cu/B.Cu 0.48 FR4
+       Copper B.Cu 0.035 
+
+2. The two drill-map files: extent of what they draw, round 6's zip and round 4's
+   zip    scan-controller-NPTH-drl_map.gbr           mm x     0.00 to   166.00, y  -103.83 to     0.00; 3888 bytes
+   zip    scan-controller-PTH-drl_map.gbr            mm x    -2.05 to   166.00, y  -124.13 to     0.00; 135476 bytes
+   zip4   scan-controller-NPTH-drl_map.gbr           mm x     0.00 to   166.00, y  -103.83 to     0.00; 3888 bytes
+   zip4   scan-controller-PTH-drl_map.gbr            mm x    -2.05 to   166.00, y  -124.13 to     0.00; 136068 bytes
