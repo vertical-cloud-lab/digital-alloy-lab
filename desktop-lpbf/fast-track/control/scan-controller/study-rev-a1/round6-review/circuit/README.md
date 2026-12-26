@@ -154,6 +154,7 @@ nothing else.
 | `+3V3` lost with `+5V` up | off: U20 locked out | the clamp pulls it to 0 V | static, no clock | nothing: the MCU is off |
 | 24 V dip | may be missing below 7.9 V of `+12V_L`; off below 4.7 V | clipped, then 0 V | stop when `+3V3_H` falls | `LASER_PG` 0, status all ones |
 | `+3V3` dip to 0.8 to 1.65 V | off: U20 locked out | as above | unknown | the permit latch's state afterward is not on its data sheet; the firmware reboots disarmed |
+| J4's field 24 V only (J1 and USB out; added by the retry) | off: nothing on the laser side is powered | 0 V | not driven | nothing: only the field side is live. Its four inputs light their own LEDs and the input optocouplers' LEDs; the transistors sit on an unpowered `+3V3` and feed nothing back |
 
 The row to underline is PS1: the frame watchdog watches the Pico's SYNC pin, not the cable, so only the
 firmware's status check ties the gate to the head's link (round 5's C8).
@@ -560,6 +561,17 @@ writes `second/results.json`. None of the repo's own check scripts was run.
   was in two commit messages, not one; and this section said every helper flag was known, where C82 was not. The
   rest: the five data-sheet flags not carried over (item 1), the sources for C7, C8 and C34, K3's part in PR 506,
   Nexperia's K, and smaller wording. Counts in `out/` are unchanged on rerun.
+- **The retry's own check of what the verdict rests on**, by hand from `round6/design.py` and TI's text, without the
+  scripts above. U20's pins against TI's DWV table (1 IN, 2 and 3 VCCI, 4 GND, 5 and 6 VSS, 7 OUT, 8 VDD) and
+  U27's against its DBV table (1 VDD, 2 GND, 3 IN+, 4 IN−, 5 OUT): both as drawn. TI's rows: U20's VINH 1.6 to 2.0 V,
+  VINL 0.8 to 1.25 V, VOAPD 2.1 V at most, input-side lockout 2.35 to 2.85 V; U27's VIN_H 2.4 V at most, VIN_L
+  1.0 V at least, "OUT held LOW if IN- is unbiased or floating". With 1 % resistors: U20's input from a 74LVC
+  output at 1.65 V is 1.36 V at most (needs 1.6 V; U20 is locked out there anyway); `GATE_L` from a locked-out U20
+  is 0.68 V at most (needs 1.0 V); a real request at 3.135 V of `+3V3` gives at least 2.42 V at U20's input,
+  allowing 0.15 V of drop in U57 and the pull-down inside U20 at TI's typical 200 kΩ (2.35 V at a quarter of
+  that; needs 2.0 V); and 11.0 V of `+12V_L` gives at least 3.47 V on `GATE_L` from the resistors alone, about
+  3.4 V with U27's own input current (needs 2.4 V). These agree with section 2 within 0.06 V, and nothing in
+  the check changes the verdict.
 
 **Order round 6 as it is.** From the circuit's side nothing needs to change first; the laser's input must be
 measured before J3 is plugged into it, and the bench list in `ROUNDS.md` run on every board before that.
