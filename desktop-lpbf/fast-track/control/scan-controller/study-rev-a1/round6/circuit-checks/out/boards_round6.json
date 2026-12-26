@@ -1,0 +1,1857 @@
+{
+ "about": "--against adds the same comparison with another scratch copy's board (for one whose board file changed after the decks were run: build a second scratch copy from the folder as it is now and compare the two).",
+ "rev_a": {
+  "pairs": 157,
+  "pads": 287,
+  "pads_with_via": 111
+ },
+ "round2_against_rev_a": {
+  "summary": "157 pad pairs against rev A's 157: 0 added, 0 removed, 0 with another gap; 287 pads against 287, 0 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 157,
+  "pairs_added": [],
+  "pairs_removed": [],
+  "gap_changed": [],
+  "pads": 285,
+  "pads_added": [],
+  "pads_removed": [],
+  "pads_on_another_net": [],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": true
+ },
+ "round6_against_rev_a": {
+  "summary": "162 pad pairs against rev A's 157: 8 added, 3 removed, 3 with another gap; 292 pads against 287, 14 on another net; pads with a via in them 0 against 111 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 162,
+  "pairs_added": [
+   {
+    "kind": "neighbor",
+    "a": "C79:1",
+    "b": "C79:2",
+    "net_a": "GATE_OUT",
+    "net_b": "GND_L",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "C81:1",
+    "b": "C81:2",
+    "net_a": "+3V3",
+    "net_b": "GND",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "C82:1",
+    "b": "C82:2",
+    "net_a": "+12V_L",
+    "net_b": "GND_L",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "close",
+    "a": "D8:1",
+    "b": "U20:7",
+    "net_a": "GND_L",
+    "net_b": "GATE_ISO_OUT",
+    "gap_mm": 0.725,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "close",
+    "a": "D8:2",
+    "b": "U20:8",
+    "net_a": "LED_LASER",
+    "net_b": "+12V_L",
+    "gap_mm": 0.725,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "close",
+    "a": "R31:2",
+    "b": "U20:5",
+    "net_a": "GATE_ISO_OUT",
+    "net_b": "GND_L",
+    "gap_mm": 0.815,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "R39:1",
+    "b": "R39:2",
+    "net_a": "GATE_IN",
+    "net_b": "GND",
+    "gap_mm": 0.85,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U20:8",
+    "b": "U20:7",
+    "net_a": "+12V_L",
+    "net_b": "GATE_ISO_OUT",
+    "gap_mm": 0.67,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "pairs_removed": [
+   {
+    "kind": "neighbor",
+    "a": "Q2:1",
+    "b": "Q2:2",
+    "net_a": "NARM",
+    "net_b": "GND_L",
+    "gap_mm": 1.3,
+    "via_a": false,
+    "via_b": true
+   },
+   {
+    "kind": "neighbor",
+    "a": "U20:2",
+    "b": "U20:3",
+    "net_a": "OPTO_G_A",
+    "net_b": "GND",
+    "gap_mm": 0.76,
+    "via_a": false,
+    "via_b": true
+   },
+   {
+    "kind": "neighbor",
+    "a": "U20:6",
+    "b": "U20:5",
+    "net_a": "NGATE",
+    "net_b": "GND_L",
+    "gap_mm": 0.76,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "gap_changed": [
+   {
+    "pair": [
+     "U20:1",
+     "U20:2"
+    ],
+    "rev_a_mm": 0.76,
+    "this_mm": 0.67
+   },
+   {
+    "pair": [
+     "U20:3",
+     "U20:4"
+    ],
+    "rev_a_mm": 0.76,
+    "this_mm": 0.67
+   },
+   {
+    "pair": [
+     "U20:6",
+     "U20:7"
+    ],
+    "rev_a_mm": 0.76,
+    "this_mm": 0.67
+   }
+  ],
+  "pads": 290,
+  "pads_added": [
+   "C79:1",
+   "C79:2",
+   "C81:1",
+   "C81:2",
+   "C82:1",
+   "C82:2",
+   "R39:1",
+   "R39:2"
+  ],
+  "pads_removed": [
+   "Q2:1",
+   "Q2:2",
+   "Q2:3"
+  ],
+  "pads_on_another_net": [
+   "R12:2",
+   "R31:1",
+   "R31:2",
+   "R33:1",
+   "R33:2",
+   "U20:1",
+   "U20:2",
+   "U20:3",
+   "U20:4",
+   "U20:6",
+   "U20:7",
+   "U20:8",
+   "U27:3",
+   "U27:4"
+  ],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": false
+ },
+ "new_part_neighbors": {
+  "about": "measured with pcbnew from the design's board: copper outline to copper outline, pads sharing a copper layer, every pad on the board",
+  "new_parts": [
+   "C79",
+   "C81",
+   "C82",
+   "R12",
+   "R31",
+   "R33",
+   "R39",
+   "U20",
+   "U27"
+  ],
+  "pads": {
+   "C81:1": {
+    "net": "+3V3",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R15:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 1.331
+     },
+     {
+      "pad": "R15:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.366
+     },
+     {
+      "pad": "U20:4",
+      "net": "GND",
+      "gap_mm": 1.42
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 2.534
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U23:1",
+      "net": "+3V3",
+      "gap_mm": 1.613
+     },
+     {
+      "pad": "U20:3",
+      "net": "+3V3",
+      "gap_mm": 2.69
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C81:2": {
+    "net": "GND",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U23:1",
+      "net": "+3V3",
+      "gap_mm": 1.58
+     },
+     {
+      "pad": "U20:3",
+      "net": "+3V3",
+      "gap_mm": 2.69
+     },
+     {
+      "pad": "R15:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 2.864
+     },
+     {
+      "pad": "R15:2",
+      "net": "LED_GATE",
+      "gap_mm": 2.887
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U20:4",
+      "net": "GND",
+      "gap_mm": 1.42
+     },
+     {
+      "pad": "U23:2",
+      "net": "GND",
+      "gap_mm": 2.85
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R31:1": {
+    "net": "GATE_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C47:1",
+      "net": "+5V_L",
+      "gap_mm": 1.609
+     },
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 1.623
+     },
+     {
+      "pad": "C36:2",
+      "net": "GND_L",
+      "gap_mm": 1.665
+     },
+     {
+      "pad": "U20:5",
+      "net": "GND_L",
+      "gap_mm": 2.465
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U27:3",
+      "net": "GATE_L",
+      "gap_mm": 23.37
+     },
+     {
+      "pad": "R33:2",
+      "net": "GATE_L",
+      "gap_mm": 27.284
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R31:2": {
+    "net": "GATE_ISO_OUT",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U20:5",
+      "net": "GND_L",
+      "gap_mm": 0.815
+     },
+     {
+      "pad": "U20:6",
+      "net": "GND_L",
+      "gap_mm": 1.02
+     },
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 1.22
+     },
+     {
+      "pad": "C47:1",
+      "net": "+5V_L",
+      "gap_mm": 1.26
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U20:7",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 1.951
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 1
+   },
+   "R12:1": {
+    "net": "GATE_FINAL",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D5:1",
+      "net": "GND",
+      "gap_mm": 1.51
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.618
+     },
+     {
+      "pad": "R39:2",
+      "net": "GND",
+      "gap_mm": 1.88
+     },
+     {
+      "pad": "C72:2",
+      "net": "GND",
+      "gap_mm": 2.052
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "TP19:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 1.115
+     },
+     {
+      "pad": "U57:4",
+      "net": "GATE_FINAL",
+      "gap_mm": 4.97
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R12:2": {
+    "net": "GATE_IN",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U20:2",
+      "net": "+3V3",
+      "gap_mm": 1.086
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.515
+     },
+     {
+      "pad": "U20:3",
+      "net": "+3V3",
+      "gap_mm": 1.698
+     },
+     {
+      "pad": "R39:2",
+      "net": "GND",
+      "gap_mm": 2.064
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U20:1",
+      "net": "GATE_IN",
+      "gap_mm": 1.086
+     },
+     {
+      "pad": "R39:1",
+      "net": "GATE_IN",
+      "gap_mm": 1.88
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R39:1": {
+    "net": "GATE_IN",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R12:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 2.373
+     },
+     {
+      "pad": "U20:2",
+      "net": "+3V3",
+      "gap_mm": 2.883
+     },
+     {
+      "pad": "TP19:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 3.431
+     },
+     {
+      "pad": "U20:3",
+      "net": "+3V3",
+      "gap_mm": 4.102
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U20:1",
+      "net": "GATE_IN",
+      "gap_mm": 1.74
+     },
+     {
+      "pad": "R12:2",
+      "net": "GATE_IN",
+      "gap_mm": 1.88
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R39:2": {
+    "net": "GND",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R12:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 1.88
+     },
+     {
+      "pad": "TP19:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 2.015
+     },
+     {
+      "pad": "R12:2",
+      "net": "GATE_IN",
+      "gap_mm": 2.064
+     },
+     {
+      "pad": "U20:1",
+      "net": "GATE_IN",
+      "gap_mm": 2.927
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D5:1",
+      "net": "GND",
+      "gap_mm": 4.355
+     },
+     {
+      "pad": "C72:2",
+      "net": "GND",
+      "gap_mm": 4.475
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C79:1": {
+    "net": "GATE_OUT",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R35:2",
+      "net": "GND_L",
+      "gap_mm": 2.037
+     },
+     {
+      "pad": "D11:2",
+      "net": "GND_L",
+      "gap_mm": 5.56
+     },
+     {
+      "pad": "J3:2",
+      "net": "GND_L",
+      "gap_mm": 6.403
+     },
+     {
+      "pad": "TP43:1",
+      "net": "AOUT",
+      "gap_mm": 6.916
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 0.952
+     },
+     {
+      "pad": "R35:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.175
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C79:2": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R35:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.219
+     },
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 1.67
+     },
+     {
+      "pad": "J3:1",
+      "net": "GATE_OUT",
+      "gap_mm": 4.074
+     },
+     {
+      "pad": "D11:1",
+      "net": "GATE_OUT",
+      "gap_mm": 4.355
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R35:2",
+      "net": "GND_L",
+      "gap_mm": 1.194
+     },
+     {
+      "pad": "D11:2",
+      "net": "GND_L",
+      "gap_mm": 6.488
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C82:1": {
+    "net": "+12V_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U20:7",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 2.744
+     },
+     {
+      "pad": "R24:2",
+      "net": "LED_LASER",
+      "gap_mm": 2.765
+     },
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 3.121
+     },
+     {
+      "pad": "C34:2",
+      "net": "GND_L",
+      "gap_mm": 3.736
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U20:8",
+      "net": "+12V_L",
+      "gap_mm": 1.502
+     },
+     {
+      "pad": "PS2:4",
+      "net": "+12V_L",
+      "gap_mm": 3.429
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "C82:2": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.65
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R24:2",
+      "net": "LED_LASER",
+      "gap_mm": 1.215
+     },
+     {
+      "pad": "U20:8",
+      "net": "+12V_L",
+      "gap_mm": 1.42
+     },
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 1.875
+     },
+     {
+      "pad": "U20:7",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 2.69
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C34:2",
+      "net": "GND_L",
+      "gap_mm": 2.536
+     },
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 3.189
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U27:1": {
+    "net": "+12V_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.35,
+     1.3,
+     1.733,
+     0.95
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R34:1",
+      "net": "GATE_DRV_L",
+      "gap_mm": 2.17
+     },
+     {
+      "pad": "C50:2",
+      "net": "GND_L",
+      "gap_mm": 2.974
+     },
+     {
+      "pad": "C49:2",
+      "net": "GND_L",
+      "gap_mm": 3.4
+     },
+     {
+      "pad": "R34:2",
+      "net": "GATE_OUT",
+      "gap_mm": 3.536
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C50:1",
+      "net": "+12V_L",
+      "gap_mm": 1.464
+     },
+     {
+      "pad": "C49:1",
+      "net": "+12V_L",
+      "gap_mm": 1.5
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U27:2": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.35,
+     0.35,
+     1.11,
+     1.11
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C50:1",
+      "net": "+12V_L",
+      "gap_mm": 1.954
+     },
+     {
+      "pad": "C49:1",
+      "net": "+12V_L",
+      "gap_mm": 2.45
+     },
+     {
+      "pad": "R34:1",
+      "net": "GATE_DRV_L",
+      "gap_mm": 2.929
+     },
+     {
+      "pad": "R33:2",
+      "net": "GATE_L",
+      "gap_mm": 3.598
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C50:2",
+      "net": "GND_L",
+      "gap_mm": 3.26
+     },
+     {
+      "pad": "D9:1",
+      "net": "GND_L",
+      "gap_mm": 3.768
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U27:3": {
+    "net": "GATE_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.3,
+     0.35,
+     0.95,
+     1.733
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C50:1",
+      "net": "+12V_L",
+      "gap_mm": 2.676
+     },
+     {
+      "pad": "C49:1",
+      "net": "+12V_L",
+      "gap_mm": 3.4
+     },
+     {
+      "pad": "D9:1",
+      "net": "GND_L",
+      "gap_mm": 3.712
+     },
+     {
+      "pad": "C50:2",
+      "net": "GND_L",
+      "gap_mm": 3.759
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R33:2",
+      "net": "GATE_L",
+      "gap_mm": 2.784
+     },
+     {
+      "pad": "R31:1",
+      "net": "GATE_L",
+      "gap_mm": 23.37
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U27:4": {
+    "net": "NARM",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.733,
+     1.11,
+     0.95,
+     1.3
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D9:1",
+      "net": "GND_L",
+      "gap_mm": 1.438
+     },
+     {
+      "pad": "R36:1",
+      "net": "GATE_DRV_L",
+      "gap_mm": 1.911
+     },
+     {
+      "pad": "D9:2",
+      "net": "LED_GATE_L",
+      "gap_mm": 3.013
+     },
+     {
+      "pad": "R36:2",
+      "net": "LED_GATE_L",
+      "gap_mm": 3.322
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "Q1:1",
+      "net": "NARM",
+      "gap_mm": 6.544
+     },
+     {
+      "pad": "R32:2",
+      "net": "NARM",
+      "gap_mm": 22.461
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U27:5": {
+    "net": "GATE_DRV_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.95,
+     1.11,
+     1.733,
+     1.3
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C49:1",
+      "net": "+12V_L",
+      "gap_mm": 1.903
+     },
+     {
+      "pad": "D9:1",
+      "net": "GND_L",
+      "gap_mm": 2.041
+     },
+     {
+      "pad": "R36:2",
+      "net": "LED_GATE_L",
+      "gap_mm": 3.013
+     },
+     {
+      "pad": "R34:2",
+      "net": "GATE_OUT",
+      "gap_mm": 3.125
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R36:1",
+      "net": "GATE_DRV_L",
+      "gap_mm": 1.362
+     },
+     {
+      "pad": "R34:1",
+      "net": "GATE_DRV_L",
+      "gap_mm": 1.475
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U20:1": {
+    "net": "GATE_IN",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.67,
+     1.94,
+     3.21,
+     9.5,
+     9.124,
+     8.903,
+     8.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R12:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 2.723
+     },
+     {
+      "pad": "R39:2",
+      "net": "GND",
+      "gap_mm": 2.927
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 2.967
+     },
+     {
+      "pad": "D5:1",
+      "net": "GND",
+      "gap_mm": 4.082
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R12:2",
+      "net": "GATE_IN",
+      "gap_mm": 1.086
+     },
+     {
+      "pad": "R39:1",
+      "net": "GATE_IN",
+      "gap_mm": 1.74
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U20:2": {
+    "net": "+3V3",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.67,
+     0.67,
+     1.94,
+     9.124,
+     8.903,
+     8.85,
+     8.903
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R12:2",
+      "net": "GATE_IN",
+      "gap_mm": 1.086
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 2.062
+     },
+     {
+      "pad": "R12:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 2.723
+     },
+     {
+      "pad": "R39:1",
+      "net": "GATE_IN",
+      "gap_mm": 2.883
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C81:1",
+      "net": "+3V3",
+      "gap_mm": 3.96
+     },
+     {
+      "pad": "C72:1",
+      "net": "+3V3",
+      "gap_mm": 5.619
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U20:3": {
+    "net": "+3V3",
+    "gap_to_the_part_s_other_pads_mm": [
+     1.94,
+     0.67,
+     0.67,
+     8.903,
+     8.85,
+     8.903,
+     9.124
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.607
+     },
+     {
+      "pad": "R12:2",
+      "net": "GATE_IN",
+      "gap_mm": 1.698
+     },
+     {
+      "pad": "R15:2",
+      "net": "LED_GATE",
+      "gap_mm": 2.592
+     },
+     {
+      "pad": "C81:2",
+      "net": "GND",
+      "gap_mm": 2.69
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C81:1",
+      "net": "+3V3",
+      "gap_mm": 2.69
+     },
+     {
+      "pad": "C72:1",
+      "net": "+3V3",
+      "gap_mm": 5.204
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U20:4": {
+    "net": "GND",
+    "gap_to_the_part_s_other_pads_mm": [
+     3.21,
+     1.94,
+     0.67,
+     8.85,
+     8.903,
+     9.124,
+     9.5
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "C81:1",
+      "net": "+3V3",
+      "gap_mm": 1.42
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.63
+     },
+     {
+      "pad": "R15:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.812
+     },
+     {
+      "pad": "R12:2",
+      "net": "GATE_IN",
+      "gap_mm": 2.744
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C81:2",
+      "net": "GND",
+      "gap_mm": 1.42
+     },
+     {
+      "pad": "D5:1",
+      "net": "GND",
+      "gap_mm": 3.19
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U20:5": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     9.5,
+     9.124,
+     8.903,
+     8.85,
+     0.67,
+     1.94,
+     3.21
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R31:2",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 0.815
+     },
+     {
+      "pad": "C47:1",
+      "net": "+5V_L",
+      "gap_mm": 1.686
+     },
+     {
+      "pad": "R31:1",
+      "net": "GATE_L",
+      "gap_mm": 2.465
+     },
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 3.275
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 1.826
+     },
+     {
+      "pad": "C47:2",
+      "net": "GND_L",
+      "gap_mm": 3.063
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 1
+   },
+   "U20:6": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     9.124,
+     8.903,
+     8.85,
+     8.903,
+     0.67,
+     0.67,
+     1.94
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "R31:2",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 1.02
+     },
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 2.092
+     },
+     {
+      "pad": "R31:1",
+      "net": "GATE_L",
+      "gap_mm": 2.557
+     },
+     {
+      "pad": "C47:1",
+      "net": "+5V_L",
+      "gap_mm": 2.801
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 0.897
+     },
+     {
+      "pad": "C82:2",
+      "net": "GND_L",
+      "gap_mm": 3.96
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "U20:7": {
+    "net": "GATE_ISO_OUT",
+    "gap_to_the_part_s_other_pads_mm": [
+     8.903,
+     8.85,
+     8.903,
+     9.124,
+     1.94,
+     0.67,
+     0.67
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 0.725
+     },
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 1.071
+     },
+     {
+      "pad": "C82:2",
+      "net": "GND_L",
+      "gap_mm": 2.69
+     },
+     {
+      "pad": "R24:2",
+      "net": "LED_LASER",
+      "gap_mm": 2.714
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "R31:2",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 1.951
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 1
+   },
+   "U20:8": {
+    "net": "+12V_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     8.85,
+     8.903,
+     9.124,
+     9.5,
+     3.21,
+     1.94,
+     0.67
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 0.725
+     },
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 1.236
+     },
+     {
+      "pad": "C82:2",
+      "net": "GND_L",
+      "gap_mm": 1.42
+     },
+     {
+      "pad": "R24:2",
+      "net": "LED_LASER",
+      "gap_mm": 1.601
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "C82:1",
+      "net": "+12V_L",
+      "gap_mm": 1.502
+     },
+     {
+      "pad": "PS2:4",
+      "net": "+12V_L",
+      "gap_mm": 5.839
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 1
+   },
+   "R33:1": {
+    "net": "GND_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U27:3",
+      "net": "GATE_L",
+      "gap_mm": 4.233
+     },
+     {
+      "pad": "U27:4",
+      "net": "NARM",
+      "gap_mm": 5.503
+     },
+     {
+      "pad": "U27:1",
+      "net": "+12V_L",
+      "gap_mm": 6.029
+     },
+     {
+      "pad": "TP44:1",
+      "net": "GATE_OUT",
+      "gap_mm": 6.457
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U27:2",
+      "net": "GND_L",
+      "gap_mm": 5.122
+     },
+     {
+      "pad": "C50:2",
+      "net": "GND_L",
+      "gap_mm": 6.67
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   },
+   "R33:2": {
+    "net": "GATE_L",
+    "gap_to_the_part_s_other_pads_mm": [
+     0.85
+    ],
+    "nearest_pads_on_other_nets": [
+     {
+      "pad": "U27:2",
+      "net": "GND_L",
+      "gap_mm": 3.598
+     },
+     {
+      "pad": "U27:4",
+      "net": "NARM",
+      "gap_mm": 4.455
+     },
+     {
+      "pad": "U27:1",
+      "net": "+12V_L",
+      "gap_mm": 4.464
+     },
+     {
+      "pad": "C50:1",
+      "net": "+12V_L",
+      "gap_mm": 4.95
+     }
+    ],
+    "nearest_pads_on_the_same_net": [
+     {
+      "pad": "U27:3",
+      "net": "GATE_L",
+      "gap_mm": 2.784
+     },
+     {
+      "pad": "R31:1",
+      "net": "GATE_L",
+      "gap_mm": 27.284
+     }
+    ],
+    "pads_of_other_parts_on_other_nets_within_1mm": 0
+   }
+  }
+ },
+ "round6_against_round4": {
+  "summary": "162 pad pairs against round4's 158: 7 added, 3 removed, 3 with another gap; 292 pads against 289, 14 on another net; pads with a via in them 0 against 0 (the via flag orders the runs and is printed in the list; it is not in any netlist)",
+  "pairs": 162,
+  "pairs_added": [
+   {
+    "kind": "neighbor",
+    "a": "C81:1",
+    "b": "C81:2",
+    "net_a": "+3V3",
+    "net_b": "GND",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "C82:1",
+    "b": "C82:2",
+    "net_a": "+12V_L",
+    "net_b": "GND_L",
+    "gap_mm": 0.65,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "close",
+    "a": "D8:1",
+    "b": "U20:7",
+    "net_a": "GND_L",
+    "net_b": "GATE_ISO_OUT",
+    "gap_mm": 0.725,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "close",
+    "a": "D8:2",
+    "b": "U20:8",
+    "net_a": "LED_LASER",
+    "net_b": "+12V_L",
+    "gap_mm": 0.725,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "close",
+    "a": "R31:2",
+    "b": "U20:5",
+    "net_a": "GATE_ISO_OUT",
+    "net_b": "GND_L",
+    "gap_mm": 0.815,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "R39:1",
+    "b": "R39:2",
+    "net_a": "GATE_IN",
+    "net_b": "GND",
+    "gap_mm": 0.85,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U20:8",
+    "b": "U20:7",
+    "net_a": "+12V_L",
+    "net_b": "GATE_ISO_OUT",
+    "gap_mm": 0.67,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "pairs_removed": [
+   {
+    "kind": "neighbor",
+    "a": "Q2:1",
+    "b": "Q2:2",
+    "net_a": "NARM",
+    "net_b": "GND_L",
+    "gap_mm": 1.3,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U20:2",
+    "b": "U20:3",
+    "net_a": "OPTO_G_A",
+    "net_b": "GND",
+    "gap_mm": 0.76,
+    "via_a": false,
+    "via_b": false
+   },
+   {
+    "kind": "neighbor",
+    "a": "U20:6",
+    "b": "U20:5",
+    "net_a": "NGATE",
+    "net_b": "GND_L",
+    "gap_mm": 0.76,
+    "via_a": false,
+    "via_b": false
+   }
+  ],
+  "gap_changed": [
+   {
+    "pair": [
+     "U20:1",
+     "U20:2"
+    ],
+    "rev_a_mm": 0.76,
+    "this_mm": 0.67
+   },
+   {
+    "pair": [
+     "U20:3",
+     "U20:4"
+    ],
+    "rev_a_mm": 0.76,
+    "this_mm": 0.67
+   },
+   {
+    "pair": [
+     "U20:6",
+     "U20:7"
+    ],
+    "rev_a_mm": 0.76,
+    "this_mm": 0.67
+   }
+  ],
+  "pads": 290,
+  "pads_added": [
+   "C81:1",
+   "C81:2",
+   "C82:1",
+   "C82:2",
+   "R39:1",
+   "R39:2"
+  ],
+  "pads_removed": [
+   "Q2:1",
+   "Q2:2",
+   "Q2:3"
+  ],
+  "pads_on_another_net": [
+   "R12:2",
+   "R31:1",
+   "R31:2",
+   "R33:1",
+   "R33:2",
+   "U20:1",
+   "U20:2",
+   "U20:3",
+   "U20:4",
+   "U20:6",
+   "U20:7",
+   "U20:8",
+   "U27:3",
+   "U27:4"
+  ],
+  "pads_with_via": 0,
+  "same_fault_list_as_rev_a": false,
+  "same_circuit_changes_from_rev_a": false,
+  "same_substituted_text": false
+ },
+ "net_copper_neighbors": {
+  "about": "measured with pcbnew and shapely from the boards: copper of the named nets (tracks and vias, as drawn; zones are not included) to pads and to tracks and vias of other nets on the same copper layer. A track is under solder mask, so a pad near a track is not a bridge candidate of the fault list (that list is pad to pad); the gaps are given so the new routing can be judged",
+  "nets": [
+   "GATE_L",
+   "GATE_ISO_OUT",
+   "GATE_IN"
+  ],
+  "this_board": {
+   "GATE_L": {
+    "segments": 13,
+    "vias": 2,
+    "layers": [
+     "F.Cu",
+     "B.Cu"
+    ],
+    "outline_half_length_mm": 45.0,
+    "pads_of_other_nets_within_1mm": [
+     {
+      "pad": "C47:1",
+      "net": "+5V_L",
+      "gap_mm": 0.397
+     },
+     {
+      "pad": "U27:2",
+      "net": "GND_L",
+      "gap_mm": 0.55
+     },
+     {
+      "pad": "R31:2",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 0.595
+     }
+    ],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "C47:1",
+      "net": "+5V_L",
+      "gap_mm": 0.397
+     },
+     {
+      "pad": "U27:2",
+      "net": "GND_L",
+      "gap_mm": 0.55
+     },
+     {
+      "pad": "R31:2",
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 0.595
+     },
+     {
+      "pad": "R33:1",
+      "net": "GND_L",
+      "gap_mm": 1.15
+     },
+     {
+      "pad": "U27:4",
+      "net": "NARM",
+      "gap_mm": 1.451
+     },
+     {
+      "pad": "U27:1",
+      "net": "+12V_L",
+      "gap_mm": 1.5
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "+5V_L",
+      "gap_mm": 0.409
+     },
+     {
+      "net": "NARM",
+      "gap_mm": 0.5
+     },
+     {
+      "net": "GND_L",
+      "gap_mm": 0.55
+     },
+     {
+      "net": "GATE_ISO_OUT",
+      "gap_mm": 1.031
+     },
+     {
+      "net": "+12V_L",
+      "gap_mm": 1.6
+     },
+     {
+      "net": "GATE_DRV_L",
+      "gap_mm": 2.764
+     }
+    ]
+   },
+   "GATE_ISO_OUT": {
+    "segments": 4,
+    "vias": 0,
+    "layers": [
+     "F.Cu"
+    ],
+    "outline_half_length_mm": 5.1,
+    "pads_of_other_nets_within_1mm": [
+     {
+      "pad": "U20:6",
+      "net": "GND_L",
+      "gap_mm": 0.26
+     },
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 0.265
+     },
+     {
+      "pad": "U20:5",
+      "net": "GND_L",
+      "gap_mm": 0.705
+     },
+     {
+      "pad": "U20:8",
+      "net": "+12V_L",
+      "gap_mm": 0.87
+     }
+    ],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "U20:6",
+      "net": "GND_L",
+      "gap_mm": 0.26
+     },
+     {
+      "pad": "D8:1",
+      "net": "GND_L",
+      "gap_mm": 0.265
+     },
+     {
+      "pad": "U20:5",
+      "net": "GND_L",
+      "gap_mm": 0.705
+     },
+     {
+      "pad": "U20:8",
+      "net": "+12V_L",
+      "gap_mm": 0.87
+     },
+     {
+      "pad": "D8:2",
+      "net": "LED_LASER",
+      "gap_mm": 1.135
+     },
+     {
+      "pad": "R31:1",
+      "net": "GATE_L",
+      "gap_mm": 1.15
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "GND_L",
+      "gap_mm": 0.598
+     },
+     {
+      "net": "+12V_L",
+      "gap_mm": 0.97
+     },
+     {
+      "net": "GATE_L",
+      "gap_mm": 1.031
+     },
+     {
+      "net": "LED_LASER",
+      "gap_mm": 1.588
+     },
+     {
+      "net": "+5V_L",
+      "gap_mm": 1.886
+     },
+     {
+      "net": "+5V",
+      "gap_mm": 7.173
+     }
+    ]
+   },
+   "GATE_IN": {
+    "segments": 5,
+    "vias": 0,
+    "layers": [
+     "F.Cu"
+    ],
+    "outline_half_length_mm": 6.9,
+    "pads_of_other_nets_within_1mm": [
+     {
+      "pad": "U20:2",
+      "net": "+3V3",
+      "gap_mm": 0.606
+     }
+    ],
+    "nearest_pads_of_other_nets": [
+     {
+      "pad": "U20:2",
+      "net": "+3V3",
+      "gap_mm": 0.606
+     },
+     {
+      "pad": "R12:1",
+      "net": "GATE_FINAL",
+      "gap_mm": 1.15
+     },
+     {
+      "pad": "R39:2",
+      "net": "GND",
+      "gap_mm": 1.15
+     },
+     {
+      "pad": "U20:3",
+      "net": "+3V3",
+      "gap_mm": 1.649
+     },
+     {
+      "pad": "D5:2",
+      "net": "LED_GATE",
+      "gap_mm": 1.914
+     },
+     {
+      "pad": "D5:1",
+      "net": "GND",
+      "gap_mm": 2.608
+     }
+    ],
+    "nearest_tracks_and_vias_of_other_nets": [
+     {
+      "net": "+3V3",
+      "gap_mm": 0.403
+     },
+     {
+      "net": "GATE_FINAL",
+      "gap_mm": 1.2
+     },
+     {
+      "net": "GND",
+      "gap_mm": 1.4
+     },
+     {
+      "net": "LED_GATE",
+      "gap_mm": 2.323
+     },
+     {
+      "net": "+5V",
+      "gap_mm": 2.877
+     },
+     {
+      "net": "DAC_SCLK",
+      "gap_mm": 4.437
+     }
+    ]
+   }
+  },
+  "round4_board": {
+   "GATE_L": {
+    "no_copper": true
+   },
+   "GATE_ISO_OUT": {
+    "no_copper": true
+   },
+   "GATE_IN": {
+    "no_copper": true
+   }
+  },
+  "within_1mm_here_and_not_on_round4": {
+   "GATE_L": [
+    {
+     "pad": "C47:1",
+     "net": "+5V_L",
+     "gap_mm": 0.397
+    },
+    {
+     "pad": "U27:2",
+     "net": "GND_L",
+     "gap_mm": 0.55
+    },
+    {
+     "pad": "R31:2",
+     "net": "GATE_ISO_OUT",
+     "gap_mm": 0.595
+    }
+   ],
+   "GATE_ISO_OUT": [
+    {
+     "pad": "U20:6",
+     "net": "GND_L",
+     "gap_mm": 0.26
+    },
+    {
+     "pad": "D8:1",
+     "net": "GND_L",
+     "gap_mm": 0.265
+    },
+    {
+     "pad": "U20:5",
+     "net": "GND_L",
+     "gap_mm": 0.705
+    },
+    {
+     "pad": "U20:8",
+     "net": "+12V_L",
+     "gap_mm": 0.87
+    }
+   ],
+   "GATE_IN": [
+    {
+     "pad": "U20:2",
+     "net": "+3V3",
+     "gap_mm": 0.606
+    }
+   ]
+  }
+ }
+}

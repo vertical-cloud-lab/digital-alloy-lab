@@ -1,0 +1,714 @@
+{
+ "about": "Round 4's circuit as round4/design.py has it: GATE_FINAL through R12 (150 ohm) into U20's LED, ARM through R13 into U21's (both 6N137S-TA1-L); NGATE with R31 (1 kohm) and NARM with R32 (1 kohm) to +5V_L; Q2 (BSS138P: gate NARM, drain ARM_L, R33 10 kohm to +5V_L); U27 (UCC27517) with IN+ = ARM_L and IN- = NGATE; R34, R35 and gate.py's load. The models, waveforms, states and scores are cc_supply6.py's (the same U21 model is used for U20; U27 is the same subcircuit). Q2 is a switch at its threshold (2 ohm on). The assumptions are the supply study's:   - logic outputs (GATE_FINAL, ARM) with +3V3 below 1.65 V: at the +3V3 rail;   - an optocoupler's output with +5V_L outside 2.7-3.6 V and 4.5-5.5 V: it conducts (\"on\"), and, as the opposite     case, it is open there (\"off\");   - optocoupler delay zero; U27's rising input threshold as low as 1.0 V in the corners named \"lowest\". Groups (thinned: a comparison line, not round 4's own study):   a  +3V3 moves, +12V_L and +5V_L up: the straight falls of cc_supply6.py's group R, ramps both ways at 1 V/s to      100 V/ms, and a 5 ms dip to every 0.1 V; no request, armed and unarmed; LED threshold 250 uA, 1.35 mA, 5 mA.   b  +12V_L moves and +5V_L follows through U22 (group B's waveforms); no request, armed and unarmed; optocouplers      conducting or open where unspecified x Q2's threshold (0.71, 1.68 V) x U27's inputs (typical, lowest).   c  +5V_L alone, +12V_L up (group C's waveforms, with +5V_L held at 0 V among them); the four states; the same      corners as b. Simulated (ngspice 45.2); threshold models from data sheet numbers. Not round 4's own supply study (that is review/gate/supply.py, whose optocouplers are dark and open): this one asks what round 6's assumptions do to round 4. ",
+ "label": "simulated (ngspice 45.2); thresholds are data sheet numbers; Q2 is a switch at its threshold",
+ "groups": {
+  "a": {
+   "runs": 378,
+   "failed_to_simulate": 0,
+   "runs_that_needed_finer_steps": 0,
+   "runs_left_with_a_state_change_with_no_cause": 0,
+   "runs_whose_start_state_is_not_the_expected_one": 0,
+   "runs_with_no_request": 378,
+   "runs_with_no_request_and_gate_above_0p5V": 171,
+   "runs_with_no_request_and_gate_above_2V": 170,
+   "longest_us": 428158.329,
+   "highest_V": 11.39,
+   "runs_with_gate_above_2V_with_a_request_and_arm_false": 0,
+   "runs_with_the_clamp_lifted_with_arm_false": 187,
+   "by_corner": {
+    "LED threshold 250 uA; optocouplers conduct where unspecified (+5V_L is at 5 V: it does not act)": {
+     "runs_with_no_request": 126,
+     "gate_above_0p5V": 88,
+     "longest_us": 428158.329,
+     "highest_V": 11.39,
+     "request_and_arm_false_above_2V": 0
+    },
+    "LED threshold 1.35 mA (typical); optocouplers conduct where unspecified (+5V_L is at 5 V: it does not act)": {
+     "runs_with_no_request": 126,
+     "gate_above_0p5V": 83,
+     "longest_us": 157008.329,
+     "highest_V": 11.39,
+     "request_and_arm_false_above_2V": 0
+    },
+    "LED threshold 5 mA (maximum); optocouplers conduct where unspecified (+5V_L is at 5 V: it does not act)": {
+     "runs_with_no_request": 126,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    }
+   },
+   "longest_case": {
+    "waveform": "+3V3 down at 1 V/s",
+    "state": "no request, armed; logic outputs below 1.65 V at the rail",
+    "corner": "LED threshold 250 uA; optocouplers conduct where unspecified (+5V_L is at 5 V: it does not act)",
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0,
+    "start_gate_V": 0.0,
+    "start_gate_expected_V": 0.0,
+    "no_request_above_0p5V_us": 428158.329,
+    "no_request_above_2V_us": 428158.3206,
+    "no_request_longest_above_0p5V_us": 428158.329,
+    "no_request_peak_V": 11.39,
+    "request_arm_false_above_2V_us": 0.0,
+    "clamp_narm_below_2p5V_us": 428158.3526,
+    "end": {
+     "gate": 0.0,
+     "narm": 4.994,
+     "ngate": 5.029,
+     "arml": 0.001,
+     "v5": 4.994
+    },
+    "at_peak": {
+     "v3": 1.65,
+     "v12": 12.2,
+     "v5": 4.99
+    }
+   },
+   "longest_us_by_waveform": {
+    "+3V3 down at 1 V/s": 428158.329,
+    "+3V3 up at 1 V/s": 427725.5094,
+    "+3V3 down at 10 V/s": 42800.7718,
+    "+3V3 up at 10 V/s": 42753.1104,
+    "+3V3 dips to 1.3 V for 5 ms": 5350.1457,
+    "+3V3 dips to 1.4 V for 5 ms": 5263.3051,
+    "+3V3 dips to 1.5 V for 5 ms": 5166.8139,
+    "+3V3 dips to 1.6 V for 5 ms": 5058.9692,
+    "+3V3 up at 100 V/s": 4282.8101,
+    "+3V3 down at 100 V/s": 4277.4695,
+    "+3V3 down at 1 V/ms": 428.6675,
+    "+3V3 up at 1 V/ms": 427.4779,
+    "+3V3 dips to 1.2 V for 5 ms": 206.0317,
+    "+3V3 dips to 1.1 V for 5 ms": 196.6674,
+    "+3V3 dips to 1 V for 5 ms": 188.0216,
+    "+3V3 dips to 0.9 V for 5 ms": 180.6452,
+    "+3V3 dips to 0.8 V for 5 ms": 173.3628,
+    "+3V3 dips to 0.7 V for 5 ms": 167.1766,
+    "+3V3 dips to 0.6 V for 5 ms": 161.3598,
+    "+3V3 dips to 0.5 V for 5 ms": 155.3583,
+    "+3V3 dips to 0.4 V for 5 ms": 150.6558,
+    "+3V3 dips to 0.3 V for 5 ms": 145.0884,
+    "+3V3 dips to 0.2 V for 5 ms": 139.3543,
+    "+3V3 dips to 0.1 V for 5 ms": 136.6524,
+    "+3V3 dips to 0 V for 5 ms": 131.3523,
+    "+3V3 down at 10 V/ms": 42.9001,
+    "+3V3 up at 10 V/ms": 42.7959,
+    "+3V3 falls from 3.3 V to 0 at 0.1 V/us": 4.4223,
+    "+3V3 down at 100 V/ms": 4.4214,
+    "+3V3 up at 100 V/ms": 4.3254,
+    "+3V3 falls from 3.3 V to 0 at 0.3 V/us": 1.5703,
+    "+3V3 falls from 3.3 V to 0 at 0.5 V/us": 1.0003,
+    "+3V3 falls from 3.3 V to 0 at 0.6 V/us": 0.8583,
+    "+3V3 falls from 3.3 V to 0 at 0.7 V/us": 0.7563,
+    "+3V3 falls from 3.3 V to 0 at 0.75 V/us": 0.7153,
+    "+3V3 falls from 3.3 V to 0 at 0.8 V/us": 0.6793,
+    "+3V3 falls from 3.3 V to 0 at 0.9 V/us": 0.6193,
+    "+3V3 falls from 3.3 V to 0 at 1 V/us": 0.5733,
+    "+3V3 falls from 3.3 V to 0 at 1.2 V/us": 0.5013,
+    "+3V3 falls from 3.3 V to 0 at 1.5 V/us": 0.4303
+   },
+   "what": "+3V3 moves, +12V_L and +5V_L up; no request, armed and unarmed; logic outputs at the rail below 1.65 V",
+   "run_time_s": 28.0,
+   "workers": 3
+  },
+  "b": {
+   "runs": 512,
+   "failed_to_simulate": 0,
+   "runs_that_needed_finer_steps": 16,
+   "runs_left_with_a_state_change_with_no_cause": 0,
+   "runs_whose_start_state_is_not_the_expected_one": 0,
+   "runs_with_no_request": 512,
+   "runs_with_no_request_and_gate_above_0p5V": 232,
+   "runs_with_no_request_and_gate_above_2V": 232,
+   "longest_us": 952681.1519,
+   "highest_V": 5.834,
+   "runs_with_gate_above_2V_with_a_request_and_arm_false": 0,
+   "runs_with_the_clamp_lifted_with_arm_false": 116,
+   "by_corner": {
+    "optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 58,
+     "longest_us": 952681.1519,
+     "highest_V": 5.834,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 58,
+     "longest_us": 952681.1519,
+     "highest_V": 5.834,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 58,
+     "longest_us": 952681.1519,
+     "highest_V": 5.834,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 58,
+     "longest_us": 952681.1519,
+     "highest_V": 5.834,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "runs_with_no_request": 64,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    }
+   },
+   "longest_case": {
+    "waveform": "+12V_L (and +5V_L through U22) down at 1 V/s",
+    "state": "no request, armed; logic outputs below 1.65 V at the rail",
+    "corner": "optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ",
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0,
+    "start_gate_V": 0.0,
+    "start_gate_expected_V": 0.0,
+    "no_request_above_0p5V_us": 1852981.3246,
+    "no_request_above_2V_us": 1852981.282,
+    "no_request_longest_above_0p5V_us": 952681.1519,
+    "no_request_peak_V": 5.834,
+    "request_arm_false_above_2V_us": 0.0,
+    "clamp_narm_below_2p5V_us": 0.0,
+    "end": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.0,
+     "arml": 0.0,
+     "v5": 0.0
+    },
+    "at_peak": {
+     "v3": 3.3,
+     "v12": 6.2,
+     "v5": 4.49
+    }
+   },
+   "longest_us_by_waveform": {
+    "+12V_L (and +5V_L through U22) down at 1 V/s": 952681.1519,
+    "+12V_L (and +5V_L through U22) up at 1 V/s": 903063.3019,
+    "+12V_L (and +5V_L through U22) down at 10 V/s": 95264.6656,
+    "+12V_L (and +5V_L through U22) up at 10 V/s": 90288.8939,
+    "+12V_L (and +5V_L through U22) drops to 5.2 V, time constant 5 ms": 12000.1132,
+    "+12V_L staircase: every 0.1 V up and then down, 1 ms on each": 10906.121,
+    "+12V_L (and +5V_L through U22) down at 100 V/s": 9519.7875,
+    "+12V_L (and +5V_L through U22) up at 100 V/s": 9028.586,
+    "+12V_L (and +5V_L through U22) drops to 3 V, time constant 5 ms": 5679.7703,
+    "+12V_L (and +5V_L through U22) drops to 4.5 V, time constant 5 ms": 3772.7555,
+    "+12V_L (and +5V_L through U22) dips to 5 V and back, time constant 1 ms": 1421.0358,
+    "+12V_L (and +5V_L through U22) drops to 0 V, time constant 5 ms": 1242.5851,
+    "+12V_L (and +5V_L through U22) down at 1 V/ms": 950.0769,
+    "+12V_L (and +5V_L through U22) up at 1 V/ms": 901.9678,
+    "+12V_L (and +5V_L through U22) dips to 0 V and back, time constant 1 ms": 245.8426,
+    "+12V_L (and +5V_L through U22) drops to 5.2 V, time constant 100 us": 240.2825,
+    "+12V_L (and +5V_L through U22) drops to 3 V, time constant 100 us": 113.5486,
+    "+12V_L (and +5V_L through U22) down at 10 V/ms": 95.0796,
+    "+12V_L (and +5V_L through U22) up at 10 V/ms": 90.5246,
+    "+12V_L (and +5V_L through U22) drops to 4.5 V, time constant 100 us": 75.7303,
+    "+12V_L (and +5V_L through U22) drops to 0 V, time constant 100 us": 24.6565,
+    "+12V_L (and +5V_L through U22) dips to 5 V and back, time constant 10 us": 14.2098,
+    "+12V_L (and +5V_L through U22) down at 100 V/ms": 9.5827,
+    "+12V_L (and +5V_L through U22) up at 100 V/ms": 9.1482,
+    "+12V_L (and +5V_L through U22) dips to 0 V and back, time constant 10 us": 2.5361,
+    "+12V_L (and +5V_L through U22) drops to 5.2 V, time constant 1 us": 2.5112,
+    "+12V_L (and +5V_L through U22) drops to 3 V, time constant 1 us": 1.2147,
+    "+12V_L (and +5V_L through U22) drops to 4.5 V, time constant 1 us": 0.8576,
+    "+12V_L (and +5V_L through U22) drops to 0 V, time constant 1 us": 0.3267
+   },
+   "what": "+12V_L moves and +5V_L follows through U22 (dropout 1.7 V); +3V3 up; no request, armed and unarmed",
+   "run_time_s": 42.5,
+   "workers": 3
+  },
+  "c": {
+   "runs": 1504,
+   "failed_to_simulate": 0,
+   "runs_that_needed_finer_steps": 0,
+   "runs_left_with_a_state_change_with_no_cause": 0,
+   "runs_whose_start_state_is_not_the_expected_one": 0,
+   "runs_with_no_request": 752,
+   "runs_with_no_request_and_gate_above_0p5V": 320,
+   "runs_with_no_request_and_gate_above_2V": 320,
+   "longest_us": 1657584.3355,
+   "highest_V": 12.18,
+   "runs_with_gate_above_2V_with_a_request_and_arm_false": 160,
+   "runs_with_the_clamp_lifted_with_arm_false": 304,
+   "by_corner": {
+    "optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 78,
+     "longest_us": 1448972.5233,
+     "highest_V": 12.18,
+     "request_and_arm_false_above_2V": 39
+    },
+    "optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 82,
+     "longest_us": 1657584.3355,
+     "highest_V": 12.18,
+     "request_and_arm_false_above_2V": 41
+    },
+    "optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 78,
+     "longest_us": 1449105.4992,
+     "highest_V": 12.18,
+     "request_and_arm_false_above_2V": 39
+    },
+    "optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 82,
+     "longest_us": 1657584.3355,
+     "highest_V": 12.18,
+     "request_and_arm_false_above_2V": 41
+    },
+    "optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    },
+    "optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "runs_with_no_request": 94,
+     "gate_above_0p5V": 0,
+     "longest_us": 0.0,
+     "highest_V": 0.0,
+     "request_and_arm_false_above_2V": 0
+    }
+   },
+   "longest_case": {
+    "waveform": "+5V_L alone down at 1 V/s",
+    "state": "no request, armed; logic outputs below 1.65 V at the rail",
+    "corner": "optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest",
+    "finer_steps_tried": 0,
+    "state_changes_with_no_cause": 0,
+    "start_gate_V": 0.0,
+    "start_gate_expected_V": 0.0,
+    "no_request_above_0p5V_us": 2558118.4356,
+    "no_request_above_2V_us": 2558118.4199,
+    "no_request_longest_above_0p5V_us": 1657584.3355,
+    "no_request_peak_V": 11.391,
+    "request_arm_false_above_2V_us": 0.0,
+    "clamp_narm_below_2p5V_us": 0.0,
+    "end": {
+     "gate": 0.0,
+     "narm": -0.0,
+     "ngate": 0.001,
+     "arml": -0.0,
+     "v5": 0.0
+    },
+    "at_peak": {
+     "v3": 3.3,
+     "v12": 12.2,
+     "v5": 2.7
+    }
+   },
+   "longest_us_by_waveform": {
+    "+5V_L alone down at 1 V/s": 1657584.3355,
+    "+5V_L alone up at 1 V/s": 1657567.6528,
+    "+5V_L alone down at 10 V/s": 165766.1474,
+    "+5V_L alone up at 10 V/s": 165659.4278,
+    "+5V_L alone drops to 4 V, time constant 5 ms": 69032.6306,
+    "+5V_L alone drops to 2 V, time constant 5 ms": 65203.2658,
+    "+5V_L alone drops to 2.3 V, time constant 5 ms": 62927.5463,
+    "+5V_L staircase: every 0.1 V up and then down, 1 ms on each": 19334.9836,
+    "+5V_L alone drops to 1 V, time constant 5 ms": 18932.7629,
+    "+5V_L alone down at 100 V/s": 16577.4311,
+    "+5V_L alone up at 100 V/s": 16564.3679,
+    "+5V_L alone dips to 4 V and back, time constant 1 ms": 4998.9541,
+    "+5V_L alone drops to 0 V, time constant 5 ms": 4776.5782,
+    "+5V_L alone drops to 3 V, time constant 5 ms": 4582.7815,
+    "+5V_L alone dips to 2 V and back, time constant 1 ms": 3800.9678,
+    "+5V_L held at 1.5 V throughout": 1997.8785,
+    "+5V_L held at 2 V throughout": 1997.8785,
+    "+5V_L held at 2.5 V throughout": 1997.8785,
+    "+5V_L held at 4 V throughout": 1997.8785,
+    "+5V_L alone down at 1 V/ms": 1658.6606,
+    "+5V_L alone up at 1 V/ms": 1655.4023,
+    "+5V_L alone dips to 0 V and back, time constant 1 ms": 1025.7639,
+    "+5V_L alone drops to 4 V, time constant 50 us": 690.3083,
+    "+5V_L alone drops to 2 V, time constant 50 us": 652.0145,
+    "+5V_L alone drops to 2.3 V, time constant 50 us": 629.258,
+    "+5V_L alone drops to 1 V, time constant 50 us": 189.7099,
+    "+5V_L alone down at 10 V/ms": 165.9715,
+    "+5V_L alone up at 10 V/ms": 165.6419,
+    "+5V_L alone dips to 4 V and back, time constant 10 us": 50.082,
+    "+5V_L alone drops to 0 V, time constant 50 us": 47.9019,
+    "+5V_L alone drops to 3 V, time constant 50 us": 45.9592,
+    "+5V_L alone dips to 2 V and back, time constant 10 us": 38.1707,
+    "+5V_L alone down at 100 V/ms": 16.8654,
+    "+5V_L alone up at 100 V/ms": 16.5702,
+    "+5V_L alone drops to 4 V, time constant 1 us": 14.7882,
+    "+5V_L alone drops to 2 V, time constant 1 us": 14.0232,
+    "+5V_L alone drops to 2.3 V, time constant 1 us": 13.5691,
+    "+5V_L alone dips to 0 V and back, time constant 10 us": 10.4053,
+    "+5V_L alone drops to 1 V, time constant 1 us": 4.0688,
+    "+5V_L alone drops to 0 V, time constant 1 us": 1.2496
+   },
+   "what": "+5V_L alone, +12V_L at 12.2 V and +3V3 up; the four states",
+   "run_time_s": 114.2,
+   "workers": 3,
+   "plus_5V_L_at_0V_with_12V_L_up": {
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers conduct where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.001,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 0.71 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs typ": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "no request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, unarmed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    },
+    "request, armed; logic outputs below 1.65 V at the rail | optocouplers open where unspecified, Q2 threshold 1.68 V, U27 inputs lowest": {
+     "gate": 0.0,
+     "narm": 0.0,
+     "ngate": 0.061,
+     "arml": 0.0,
+     "v5": 0.0,
+     "gate_at_the_start_V": 0.0,
+     "gate_above_2V_request_arm_false_us": 0.0,
+     "gate_above_0p5V_no_request_us": 0.0
+    }
+   }
+  }
+ }
+}

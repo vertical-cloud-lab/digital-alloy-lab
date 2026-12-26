@@ -1,0 +1,91 @@
+{
+ "what": "sim/si/crosstalk.py on round 6's board, as the model has it and with GATE_L's own drive entered",
+ "gate_l_as_entered": {
+  "swing_V": 3.9,
+  "edge_10_90_s": 7e-08,
+  "source_ohm_as_victim": 3200.0,
+  "from": "R31 10 k and R33 4.7 k at U20's output: 0.32 x 12.2 V, 3.2 k into about 10 pF (estimated)"
+ },
+ "model_default_for_an_unknown_laser_side_net": {
+  "swing_V": 5.0,
+  "edge_10_90_s": 2.5e-09,
+  "source_ohm_as_victim": 33.0
+ },
+ "worst_pair_unpatched": {
+  "aggressor": "ETH_RST",
+  "victim": "IN4",
+  "ratio": 0.46692289375
+ },
+ "worst_pair_with_gate_l": {
+  "aggressor": "ETH_RST",
+  "victim": "IN4",
+  "ratio": 0.46692289375
+ },
+ "pairs_with_gate_l": [
+  {
+   "aggressor": "DAC_OUT",
+   "victim": "GATE_L",
+   "unpatched": {
+    "ratio": 3.261211383698666e-05,
+    "limit_V": 0.8,
+    "coupled_mm": 6.06,
+    "min_gap_mm": 0.406
+   },
+   "with_gate_l_drive": {
+    "ratio": 0.0015091909625,
+    "limit_V": 0.8,
+    "coupled_mm": 6.06,
+    "min_gap_mm": 0.406
+   }
+  },
+  {
+   "aggressor": "GATE_L",
+   "victim": "DAC_OUT",
+   "unpatched": {
+    "ratio": 0.33394804569074327,
+    "limit_V": 0.025,
+    "coupled_mm": 6.06,
+    "min_gap_mm": 0.406
+   },
+   "with_gate_l_drive": {
+    "ratio": 0.009302838415670705,
+    "limit_V": 0.025,
+    "coupled_mm": 6.06,
+    "min_gap_mm": 0.406
+   }
+  },
+  {
+   "aggressor": "GATE_L",
+   "victim": "GATE_OUT",
+   "unpatched": {
+    "ratio": 0.0021374320375,
+    "limit_V": 0.8,
+    "coupled_mm": 3.41,
+    "min_gap_mm": 0.694
+   },
+   "with_gate_l_drive": {
+    "ratio": 5.8889713249999994e-05,
+    "limit_V": 0.8,
+    "coupled_mm": 3.41,
+    "min_gap_mm": 0.694
+   }
+  },
+  {
+   "aggressor": "GATE_OUT",
+   "victim": "GATE_L",
+   "unpatched": {
+    "ratio": 0.0025367098875,
+    "limit_V": 0.8,
+    "coupled_mm": 3.41,
+    "min_gap_mm": 0.694
+   },
+   "with_gate_l_drive": {
+    "ratio": 0.046309663625,
+    "limit_V": 0.8,
+    "coupled_mm": 3.41,
+    "min_gap_mm": 0.694
+   }
+  }
+ ],
+ "other_pairs_changed": 0
+}

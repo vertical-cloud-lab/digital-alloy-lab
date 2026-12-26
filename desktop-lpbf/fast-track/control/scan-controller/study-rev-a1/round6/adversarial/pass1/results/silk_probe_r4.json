@@ -1,0 +1,792 @@
+{
+ "refs": [
+  {
+   "ref": "C34",
+   "printed": true,
+   "text_box": [
+    108.47,
+    59.09,
+    111.19,
+    60.29
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.306,
+   "nearest_other_parts": [
+    [
+     0.412,
+     "U22"
+    ],
+    [
+     2.222,
+     "R24"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "C36",
+   "printed": true,
+   "text_box": [
+    98.37,
+    60.0,
+    101.04,
+    61.15
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.322,
+   "nearest_other_parts": [
+    [
+     0.509,
+     "R31"
+    ],
+    [
+     2.088,
+     "C47"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "C47",
+   "printed": true,
+   "text_box": [
+    92.92,
+    57.87,
+    95.64,
+    59.07
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.35,
+   "nearest_other_parts": [
+    [
+     1.909,
+     "C39"
+    ],
+    [
+     2.198,
+     "U23"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "C50",
+   "printed": true,
+   "text_box": [
+    78.41,
+    74.54,
+    81.08,
+    75.69
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.455,
+   "nearest_other_parts": [
+    [
+     1.446,
+     "TP40"
+    ],
+    [
+     2.014,
+     "Q2"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "C72",
+   "printed": true,
+   "text_box": [
+    98.14,
+    36.32,
+    100.82,
+    37.47
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.307,
+   "nearest_other_parts": [
+    [
+     0.44,
+     "U57"
+    ],
+    [
+     1.043,
+     "R69"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "D5",
+   "printed": true,
+   "text_box": [
+    101.34,
+    42.48,
+    102.29,
+    43.85
+   ],
+   "height_mm": 0.8,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.488,
+   "nearest_other_parts": [
+    [
+     0.401,
+     "R12"
+    ],
+    [
+     0.401,
+     "U20"
+    ]
+   ],
+   "nearer_to_another_part": true,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "D8",
+   "printed": true,
+   "text_box": [
+    102.6,
+    58.46,
+    104.28,
+    59.61
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.556,
+   "nearest_other_parts": [
+    [
+     1.047,
+     "R24"
+    ],
+    [
+     1.169,
+     "C36"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "D9",
+   "printed": true,
+   "text_box": [
+    90.49,
+    80.08,
+    92.17,
+    81.23
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.556,
+   "nearest_other_parts": [
+    [
+     1.249,
+     "D11"
+    ],
+    [
+     1.967,
+     "U27"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "Q2",
+   "printed": true,
+   "text_box": [
+    80.31,
+    80.86,
+    82.08,
+    82.1
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.406,
+   "nearest_other_parts": [
+    [
+     0.743,
+     "R33"
+    ],
+    [
+     3.674,
+     "U27"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R12",
+   "printed": true,
+   "text_box": [
+    103.95,
+    40.29,
+    105.1,
+    42.92
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.306,
+   "nearest_other_parts": [
+    [
+     1.123,
+     "TP19"
+    ],
+    [
+     1.315,
+     "U20"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R15",
+   "printed": true,
+   "text_box": [
+    94.38,
+    42.73,
+    96.51,
+    43.68
+   ],
+   "height_mm": 0.8,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.68,
+   "nearest_other_parts": [
+    [
+     0.644,
+     "U23"
+    ],
+    [
+     1.1,
+     "U20"
+    ]
+   ],
+   "nearer_to_another_part": true,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R24",
+   "printed": true,
+   "text_box": [
+    106.58,
+    56.79,
+    107.78,
+    59.46
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.306,
+   "nearest_other_parts": [
+    [
+     0.472,
+     "C34"
+    ],
+    [
+     1.243,
+     "U22"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R31",
+   "printed": true,
+   "text_box": [
+    96.72,
+    58.34,
+    99.35,
+    59.49
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.319,
+   "nearest_other_parts": [
+    [
+     0.352,
+     "C47"
+    ],
+    [
+     2.502,
+     "C36"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R33",
+   "printed": true,
+   "text_box": [
+    84.08,
+    81.52,
+    85.23,
+    84.14
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.306,
+   "nearest_other_parts": [
+    [
+     1.527,
+     "Q2"
+    ],
+    [
+     2.297,
+     "U27"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R34",
+   "printed": true,
+   "text_box": [
+    89.17,
+    72.59,
+    90.37,
+    75.26
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.306,
+   "nearest_other_parts": [
+    [
+     1.319,
+     "R36"
+    ],
+    [
+     1.484,
+     "Q1"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "R36",
+   "printed": true,
+   "text_box": [
+    90.65,
+    74.14,
+    91.6,
+    76.27
+   ],
+   "height_mm": 0.8,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.305,
+   "nearest_other_parts": [
+    [
+     0.253,
+     "Q1"
+    ],
+    [
+     1.785,
+     "R34"
+    ]
+   ],
+   "nearer_to_another_part": true,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "TP19",
+   "printed": true,
+   "text_box": [
+    107.75,
+    39.33,
+    111.28,
+    40.48
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 3.23,
+   "nearest_other_parts": [
+    [
+     3.665,
+     "PS2"
+    ],
+    [
+     3.776,
+     "C33"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "U20",
+   "printed": true,
+   "text_box": [
+    107.44,
+    45.91,
+    108.59,
+    48.58
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.407,
+   "nearest_other_parts": [
+    [
+     1.164,
+     "PS2"
+    ],
+    [
+     5.043,
+     "R12"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "U27",
+   "printed": true,
+   "text_box": [
+    85.64,
+    79.91,
+    88.36,
+    81.06
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.406,
+   "nearest_other_parts": [
+    [
+     1.806,
+     "Q2"
+    ],
+    [
+     1.98,
+     "D9"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  },
+  {
+   "ref": "U57",
+   "printed": true,
+   "text_box": [
+    93.36,
+    40.41,
+    96.08,
+    41.56
+   ],
+   "height_mm": 1.0,
+   "stroke_mm": 0.15,
+   "gap_to_own_part_mm": 0.406,
+   "nearest_other_parts": [
+    [
+     0.881,
+     "R15"
+    ],
+    [
+     1.252,
+     "R62"
+    ]
+   ],
+   "nearer_to_another_part": false,
+   "under_a_fitted_body": [],
+   "within_0.1mm_of_pads_of": []
+  }
+ ],
+ "u20": {
+  "pad1_at": [
+   105.71,
+   45.235
+  ],
+  "orientation_deg": -90.0,
+  "fab_body_box": [
+   96.77,
+   46.775,
+   107.03,
+   53.225
+  ],
+  "silk_items": [
+   {
+    "box": [
+     96.7,
+     46.706,
+     96.82,
+     53.294
+    ],
+    "area_mm2": 0.787,
+    "gap_to_pad1_mm": 9.01,
+    "inside_u20_body_outline": false,
+    "touches_fitted_parts": []
+   },
+   {
+    "box": [
+     96.701,
+     53.175,
+     107.099,
+     53.295
+    ],
+    "area_mm2": 1.245,
+    "gap_to_pad1_mm": 7.93,
+    "inside_u20_body_outline": false,
+    "touches_fitted_parts": []
+   },
+   {
+    "box": [
+     96.701,
+     46.705,
+     107.099,
+     46.825
+    ],
+    "area_mm2": 1.245,
+    "gap_to_pad1_mm": 1.46,
+    "inside_u20_body_outline": false,
+    "touches_fitted_parts": []
+   },
+   {
+    "box": [
+     106.98,
+     46.706,
+     107.1,
+     49.059
+    ],
+    "area_mm2": 0.279,
+    "gap_to_pad1_mm": 1.958,
+    "inside_u20_body_outline": false,
+    "touches_fitted_parts": []
+   },
+   {
+    "box": [
+     106.98,
+     50.941,
+     107.1,
+     53.294
+    ],
+    "area_mm2": 0.279,
+    "gap_to_pad1_mm": 5.846,
+    "inside_u20_body_outline": false,
+    "touches_fitted_parts": []
+   },
+   {
+    "box": [
+     105.982,
+     48.94,
+     107.098,
+     51.06
+    ],
+    "area_mm2": 0.382,
+    "gap_to_pad1_mm": 3.878,
+    "inside_u20_body_outline": false,
+    "touches_fitted_parts": []
+   }
+  ]
+ },
+ "nodes": {
+  "GATE_FINAL": {
+   "test_points": [
+    "TP19.1 (103.89,38.45) GOUT"
+   ],
+   "pads": [
+    "R12.1 (103.17,40.91) 150R",
+    "R15.1 (97.06,41.70) 1k",
+    "R17.1 (78.54,21.49) 47R",
+    "U57.4 (97.14,39.45) 74LVC1G11"
+   ]
+  },
+  "GATE_IN": {
+   "test_points": [],
+   "pads": []
+  },
+  "GATE_ISO_OUT": {
+   "test_points": [],
+   "pads": []
+  },
+  "GATE_L": {
+   "test_points": [],
+   "pads": []
+  },
+  "NARM": {
+   "test_points": [],
+   "pads": [
+    "Q1.1 (92.59,72.69) 2N7002",
+    "Q2.1 (81.42,78.00) BSS138P",
+    "R32.2 (78.83,57.44) 1k",
+    "U21.6 (78.83,54.77) 6N137S-TA1-L"
+   ]
+  },
+  "GATE_DRV_L": {
+   "test_points": [],
+   "pads": [
+    "R34.1 (88.39,74.88) 100R",
+    "R36.1 (90.56,77.05) 4.7k",
+    "U27.5 (88.14,77.05) UCC27517DBVR"
+   ]
+  },
+  "GATE_OUT": {
+   "test_points": [
+    "TP44.1 (89.78,87.75) GATE"
+   ],
+   "pads": [
+    "C79.1 (89.27,89.90) 10nF 50V",
+    "D11.1 (93.28,87.50) SMAJ15A",
+    "J3.1 (93.28,92.00) Laser",
+    "R34.2 (88.39,73.22) 100R",
+    "R35.1 (88.61,92.00) 10k"
+   ]
+  },
+  "+12V_L": {
+   "test_points": [
+    "TP40.1 (82.86,73.55) 12VL"
+   ],
+   "pads": [
+    "C34.1 (110.65,58.06) 10uF 25V",
+    "C35.1 (103.75,64.50) 1uF",
+    "C45.1 (105.20,72.36) 100nF",
+    "C46.1 (105.27,69.86) 1uF 25V",
+    "C49.1 (85.86,74.75) 1uF 25V",
+    "C50.1 (83.39,76.05) 100nF",
+    "PS2.4 (110.70,53.81) B0512S-1WR3",
+    "U22.3 (106.05,64.50) 78L05",
+    "U26.7 (102.47,72.36) OPA197IDR",
+    "U27.1 (85.86,77.05) UCC27517DBVR"
+   ]
+  },
+  "+5V_L": {
+   "test_points": [
+    "TP41.1 (78.87,61.52) 5VL"
+   ],
+   "pads": [
+    "C36.1 (103.75,61.50) 10uF",
+    "C38.1 (89.10,57.65) 100nF",
+    "C39.1 (89.86,60.77) 100nF",
+    "C40.1 (87.59,60.52) 1uF",
+    "C42.1 (83.09,60.80) 100nF",
+    "C47.1 (97.94,57.52) 100nF",
+    "C48.1 (83.89,57.52) 100nF",
+    "R24.1 (105.80,59.07) 2.2k",
+    "R31.1 (100.13,59.09) 1k",
+    "R32.1 (78.83,59.09) 1k",
+    "R33.1 (83.30,83.52) 10k",
+    "U20.7 (103.17,54.77) 6N137S-TA1-L",
+    "U20.8 (105.71,54.77) 6N137S-TA1-L",
+    "U21.7 (81.37,54.77) 6N137S-TA1-L",
+    "... 21 pads"
+   ]
+  },
+  "+3V3": {
+   "test_points": [
+    "TP18.1 (89.64,12.30) 3V3"
+   ],
+   "pads": [
+    "A1.36 (153.17,25.19) Raspberry Pi Pico 2",
+    "C16.1 (67.38,10.25) 100nF",
+    "C17.1 (79.11,14.80) 100nF",
+    "C22.1 (40.67,45.35) 100nF",
+    "C24.1 (54.38,47.02) 100nF",
+    "C37.1 (87.80,42.35) 100nF",
+    "C53.1 (67.38,20.25) 100nF",
+    "C54.1 (89.11,14.80) 100nF",
+    "C65.1 (67.11,27.80) 100nF",
+    "C66.1 (75.38,28.25) 100nF",
+    "C67.1 (86.62,34.25) 100nF",
+    "C68.1 (95.88,30.25) 100nF",
+    "C69.1 (91.64,37.57) 100nF",
+    "C70.1 (73.64,38.73) 100nF",
+    "... 44 pads"
+   ]
+  },
+  "GND_L": {
+   "test_points": [
+    "TP45.1 (109.84,92.00) GNDL"
+   ],
+   "pads": [
+    "C34.2 (108.75,58.06) 10uF 25V",
+    "C35.2 (101.85,64.50) 1uF",
+    "C36.2 (101.85,61.50) 10uF",
+    "C38.2 (87.55,57.65) 100nF",
+    "C39.2 (91.41,60.77) 100nF",
+    "C40.2 (85.69,60.52) 1uF",
+    "C41.2 (83.06,69.15) 1uF",
+    "C42.2 (81.54,60.80) 100nF",
+    "C43.2 (92.94,70.38) 1nF C0G",
+    "C45.2 (106.75,72.36) 100nF",
+    "C46.2 (107.17,69.86) 1uF 25V",
+    "C47.2 (96.39,57.52) 100nF",
+    "C48.2 (82.34,57.52) 100nF",
+    "C49.2 (85.86,72.85) 1uF 25V",
+    "... 37 pads"
+   ]
+  },
+  "GND": {
+   "test_points": [
+    "TP3.1 (157.35,43.09) GND"
+   ],
+   "pads": [
+    "A1.13 (132.85,5.81) Raspberry Pi Pico 2",
+    "A1.18 (120.15,5.81) Raspberry Pi Pico 2",
+    "A1.23 (120.15,25.19) Raspberry Pi Pico 2",
+    "A1.28 (132.85,25.19) Raspberry Pi Pico 2",
+    "A1.3 (158.25,5.81) Raspberry Pi Pico 2",
+    "A1.33 (145.55,25.19) Raspberry Pi Pico 2",
+    "A1.38 (158.25,25.19) Raspberry Pi Pico 2",
+    "A1.8 (145.55,5.81) Raspberry Pi Pico 2",
+    "C1.2 (137.10,36.36) 33uF 100V",
+    "C10.2 (158.00,48.95) 10uF",
+    "C12.2 (31.30,27.30) 10uF",
+    "C13.2 (7.77,15.00) 22uF",
+    "C15.2 (66.12,15.75) 100nF",
+    "C16.2 (68.92,10.25) 100nF",
+    "... 90 pads"
+   ]
+  },
+  "ARM": {
+   "test_points": [
+    "TP15.1 (87.11,21.75) ARM"
+   ],
+   "pads": [
+    "A1.19 (117.61,5.81) Raspberry Pi Pico 2",
+    "R13.1 (81.62,40.91) 150R",
+    "R14.1 (86.86,14.82) 1k",
+    "U11.4 (79.14,18.95) 74LVC1G08",
+    "U13.2 (86.86,18.00) 74LVC1G08"
+   ]
+  },
+  "GATE_REQ": {
+   "test_points": [
+    "TP16.1 (92.11,17.30) GREQ"
+   ],
+   "pads": [
+    "A1.11 (137.93,5.81) Raspberry Pi Pico 2",
+    "R8.1 (137.85,2.50) 4.7k",
+    "U13.1 (86.86,17.05) 74LVC1G08"
+   ]
+  }
+ }
+}
