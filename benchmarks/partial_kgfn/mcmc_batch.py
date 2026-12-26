@@ -397,40 +397,64 @@ def _by_node(pending):
 
 def kg_values(models, prob, pending, k, cands, X_grid, z, zp, cf, cfp, method, chunk):
     """Knowledge gradient (value minus baseline) of evaluating node ``k`` at each
-    candidate, given the pending evaluations of this batch."""
-    dag, aii = prob.dag, prob.active_input_indices
+    candidate, given the pending evaluations of this batch: ``group_kg_values`` for a
+    group of one node, Manu's case."""
+    return group_kg_values(models, prob.dag, prob.active_input_indices, pending, [k], {k: cands},
+                           X_grid, z, zp, cf, cfp, method, chunk)
+
+
+def group_kg_values(models, dag, aii, pending, nodes, cand_inputs, X_grid, z, zp, cf, cfp, method,
+                    chunk, objective=None):
+    """Knowledge gradient (value minus baseline) of one evaluation of a group of nodes at
+    each of ``B`` candidates, given the pending evaluations of this batch.
+
+    An evaluation group is one experiment that observes several nodes at once (the LPBF
+    network's CALPHAD run gives phase fraction and solidification range; one single track
+    gives melt-pool width and depth; ``pkgfn_lpbf.py``). ``cand_inputs[k]`` (``B x d_k``) is
+    the GP input of node ``k`` of the group for each candidate. Every node of the group is
+    conditioned on its own fantasy, with the same configuration ``cf[f]`` for fantasy ``f``
+    at every node (one draw of the network's hyperparameters) and its own normals ``z[k]``
+    (one Sobol sequence across nodes, ``fantasy_normals``), so fantasy ``f`` is a joint draw
+    of the group's outputs. ``pending`` is a list of ``(node, input)`` pairs, one per node
+    of each pending evaluation. ``objective(m, X_grid)`` is the inner maximum's objective
+    (``grid_value``; ``None``: the final node). For a group of one node this is Manu's
+    knowledge gradient, operation for operation.
+    """
     by_node = _by_node(pending)
+    B = cand_inputs[nodes[0]].shape[0]
     with torch.no_grad():
         if method == "pending":
             base = list(models)
             for j, Pj in by_node.items():
                 base[j] = mixture_fantasy_condition(models[j], Pj, z[j][:, :Pj.shape[0]], cf)
             nd = 2 if by_node else 1
-            baseline = grid_value(base, dag, aii, X_grid, batch_ndim=nd).mean()
+            baseline = grid_value(base, dag, aii, X_grid, batch_ndim=nd, objective=objective).mean()
             vals = []
-            for i in range(0, cands.shape[0], chunk):
-                cc = cands[i:i + chunk]
+            for i in range(0, B, chunk):
                 mods = list(base)
-                pk = by_node.get(k)
-                Pk = cc.unsqueeze(-2) if pk is None else torch.cat(
-                    [pk.expand(cc.shape[0], *pk.shape), cc.unsqueeze(-2)], dim=-2)
-                mods[k] = mixture_fantasy_condition(models[k], Pk, z[k][:, :Pk.shape[-2]], cf)
-                vals.append(grid_value(mods, dag, aii, X_grid, batch_ndim=3).mean(-1))
+                for k in nodes:
+                    cc = cand_inputs[k][i:i + chunk]
+                    pk = by_node.get(k)
+                    Pk = cc.unsqueeze(-2) if pk is None else torch.cat(
+                        [pk.expand(cc.shape[0], *pk.shape), cc.unsqueeze(-2)], dim=-2)
+                    mods[k] = mixture_fantasy_condition(models[k], Pk, z[k][:, :Pk.shape[-2]], cf)
+                vals.append(grid_value(mods, dag, aii, X_grid, batch_ndim=3, objective=objective).mean(-1))
             return torch.cat(vals) - baseline
         # fantasy models for the pending evaluations, then the candidate's KG on each
         pm = list(models)
         for j, Pj in by_node.items():
             pm[j] = mixture_fantasy_condition(models[j], Pj, zp[j][:, :Pj.shape[0]], cfp)
         nd = 2 if by_node else 1
-        baseline = grid_value(pm, dag, aii, X_grid, batch_ndim=nd).mean()
-        extra = 1 if (by_node and k not in by_node) else 0
+        baseline = grid_value(pm, dag, aii, X_grid, batch_ndim=nd, objective=objective).mean()
         vals = []
-        for i in range(0, cands.shape[0], chunk):
-            cc = cands[i:i + chunk]
+        for i in range(0, B, chunk):
             mods = list(pm)
-            mods[k] = mixture_fantasy_condition(pm[k], cc.unsqueeze(-2), z[k][:, :1], cf,
-                                                extra_dims=extra)
-            v = grid_value(mods, dag, aii, X_grid, batch_ndim=nd + 2)
+            for k in nodes:
+                cc = cand_inputs[k][i:i + chunk]
+                extra = 1 if (by_node and k not in by_node) else 0
+                mods[k] = mixture_fantasy_condition(pm[k], cc.unsqueeze(-2), z[k][:, :1], cf,
+                                                    extra_dims=extra)
+            v = grid_value(mods, dag, aii, X_grid, batch_ndim=nd + 2, objective=objective)
             vals.append(v.flatten(1).mean(-1))
         return torch.cat(vals) - baseline
 

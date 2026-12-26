@@ -1,0 +1,678 @@
+{
+ "what": "The 23 tasks of ORC array 16444610 (pKGFN (a), the file's costs, chunk 2, 32 GB, 48 h cap) that failed when ORC's home reached its 2,000,000-file quota on 2026-12-17. Every write then failed (Disk quota exceeded), so each task's log stops at its last completed step, and its Slurm output, /usr/bin/time report and provenance record were never written. For 11 of these seeds, pk_lpbf/provenance/step3_pkgfn_a_long_seed{S}.json is the record of an earlier try (16440246, killed for memory), whose log the later tries overwrote.",
+ "written_by": "issue 464's follow-up ORC session (PR 468, run 50122072171) on the runner, 2026-12-17, from sacct (times in UTC) and the fetched logs; not a file on ORC",
+ "cause_evidence": "all 23 ended between 04:48 and 04:59 UTC with exit code 1, their logs last wrote between 04:37 and 04:44 UTC, and at 22:28 UTC ORC's home still had 0 of 2,000,000 files free and refused rewriting an existing file (Disk quota exceeded)",
+ "rerun": "16494002 (seeds as listed, the same snapshot and settings, tag _long2, 64 GB, 58 h cap), under /nobackup",
+ "commit": "dca04b537bda2ab18a2e69cbd4cad8cce2594fdc",
+ "code_snapshot": "code/dca04b537bda",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "python": "3.12.2",
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "fbebd3789388b65a9695043d4a2acb2ec8bc665b06fafd63ce5ce1e51e2549dd",
+   "bytes": 91
+  },
+  "pip_freeze.txt": {
+   "sha256": "cd9eabe7b40751a9da2c324ab86be75b81b246b55e51b7f1b484dcc6c9008fee",
+   "bytes": 501
+  }
+ },
+ "inputs_per_seed": {
+  "init": "out/pk_lpbf/init/seed{S}.json (a copy of orc/results_followup/c_lpbf/init/seed{S}.json)",
+  "optimum": {
+   "path": "out/pk_lpbf/optimum.json",
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ },
+ "tasks": [
+  {
+   "seed": 1,
+   "slurm": {
+    "SLURM_JOB_ID": "16444612",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "1",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:51:25Z",
+   "elapsed": "19:55:43",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "20876M",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed1.log",
+    "bytes": 48194,
+    "sha256": "f5f6415338acd7eeb9994837183d8d19c757f43cec2a5c0b751b3c3ae586ec13",
+    "steps": 381,
+    "last_cost": 36971,
+    "full_evaluations_reached": 19.18,
+    "last_write_utc_minute": "2026-12-17T04:39Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 1 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 2,
+   "slurm": {
+    "SLURM_JOB_ID": "16444613",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "2",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:59:33Z",
+   "elapsed": "20:03:51",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "12627788K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed2.log",
+    "bytes": 36050,
+    "sha256": "05242b30c542158da93706af1763dd434675f95f3a2367a22ab4304682178ca3",
+    "steps": 285,
+    "last_cost": 34135,
+    "full_evaluations_reached": 16.48,
+    "last_write_utc_minute": "2026-12-17T04:44Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 2 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 4,
+   "slurm": {
+    "SLURM_JOB_ID": "16444615",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "4",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:51:50Z",
+   "elapsed": "19:56:08",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "13230680K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed4.log",
+    "bytes": 42342,
+    "sha256": "99a5b2d38e34768b1f5be9fc6c5b9d2e1b3f0fa0228cb51ba9d93239c14a6a11",
+    "steps": 335,
+    "last_cost": 37564,
+    "full_evaluations_reached": 19.74,
+    "last_write_utc_minute": "2026-12-17T04:38Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 4 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 5,
+   "slurm": {
+    "SLURM_JOB_ID": "16444616",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "5",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:55:43Z",
+   "elapsed": "20:00:01",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "9353720K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed5.log",
+    "bytes": 35398,
+    "sha256": "017b8fdadbb904a417eb658fd7d88fa7d40a5fac2d2f92e250a47d854fa38d53",
+    "steps": 280,
+    "last_cost": 38220,
+    "full_evaluations_reached": 20.37,
+    "last_write_utc_minute": "2026-12-17T04:43Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 5 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 11,
+   "slurm": {
+    "SLURM_JOB_ID": "16444622",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "11",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:53:49Z",
+   "elapsed": "19:58:07",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "12084372K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed11.log",
+    "bytes": 40968,
+    "sha256": "a9f8e1a7617fcca33cbb40db49c0855ca82d4998d51125b9732606ff1d27d333",
+    "steps": 322,
+    "last_cost": 40183,
+    "full_evaluations_reached": 22.23,
+    "last_write_utc_minute": "2026-12-17T04:42Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 11 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 12,
+   "slurm": {
+    "SLURM_JOB_ID": "16444623",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "12",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:50:51Z",
+   "elapsed": "19:55:09",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "11788.50M",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed12.log",
+    "bytes": 41703,
+    "sha256": "800ddac39737dbbb00ff915bdd14bf9ab92ed150ebd209550fac19660aafed3e",
+    "steps": 328,
+    "last_cost": 41132,
+    "full_evaluations_reached": 23.14,
+    "last_write_utc_minute": "2026-12-17T04:39Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 12 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 14,
+   "slurm": {
+    "SLURM_JOB_ID": "16444625",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "14",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:55:16Z",
+   "elapsed": "19:59:34",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "13260352K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed14.log",
+    "bytes": 42670,
+    "sha256": "1a07b5a277e1942241c2c83e5e1bdeea1c929ac403673981515f183767d0e861",
+    "steps": 335,
+    "last_cost": 38266,
+    "full_evaluations_reached": 20.41,
+    "last_write_utc_minute": "2026-12-17T04:43Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 14 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 15,
+   "slurm": {
+    "SLURM_JOB_ID": "16444626",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "15",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:51:07Z",
+   "elapsed": "19:55:25",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "14805312K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed15.log",
+    "bytes": 39595,
+    "sha256": "3342a97fc7adeb8e777c45968133c696353be173bb5cc0013d071c13f72573cb",
+    "steps": 311,
+    "last_cost": 38627,
+    "full_evaluations_reached": 20.75,
+    "last_write_utc_minute": "2026-12-17T04:39Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 15 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 16,
+   "slurm": {
+    "SLURM_JOB_ID": "16444627",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "16",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:55:26Z",
+   "elapsed": "19:59:44",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "14600052K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed16.log",
+    "bytes": 41626,
+    "sha256": "4db07e6c2ef347af86bac03acf4f76cca365becfd7ea3db995b8698b0e73923e",
+    "steps": 327,
+    "last_cost": 39587,
+    "full_evaluations_reached": 21.67,
+    "last_write_utc_minute": "2026-12-17T04:44Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 16 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 17,
+   "slurm": {
+    "SLURM_JOB_ID": "16444628",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "17",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:56:30Z",
+   "elapsed": "20:00:48",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "15526160K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed17.log",
+    "bytes": 39715,
+    "sha256": "a2137527f91fd7a5512aaa3e8e9adce28c8052c27f058a4755cb22928c93a1dc",
+    "steps": 312,
+    "last_cost": 37673,
+    "full_evaluations_reached": 19.84,
+    "last_write_utc_minute": "2026-12-17T04:43Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 17 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 21,
+   "slurm": {
+    "SLURM_JOB_ID": "16444632",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "21",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:56:25Z",
+   "elapsed": "20:00:43",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "12633604K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed21.log",
+    "bytes": 41090,
+    "sha256": "38a7d9155a787319360dadbe006222ff584cc16819b3857f8da28fae5ddf050c",
+    "steps": 323,
+    "last_cost": 39385,
+    "full_evaluations_reached": 21.47,
+    "last_write_utc_minute": "2026-12-17T04:41Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 21 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 25,
+   "slurm": {
+    "SLURM_JOB_ID": "16444636",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "25",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:48:34Z",
+   "elapsed": "19:52:52",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "13942288K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed25.log",
+    "bytes": 45807,
+    "sha256": "354b669e5700f744609387949c4a4dec06c8ff0a0940ea81a0e48595c7f91eb4",
+    "steps": 360,
+    "last_cost": 42012,
+    "full_evaluations_reached": 23.97,
+    "last_write_utc_minute": "2026-12-17T04:44Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 25 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 28,
+   "slurm": {
+    "SLURM_JOB_ID": "16444639",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "28",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:56:12Z",
+   "elapsed": "20:00:30",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "19021084K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed28.log",
+    "bytes": 45326,
+    "sha256": "6853da86ae0c493ec15efbd70ed3c2e107c54f2b0f6ef0b63eb8b3bfd6b3c351",
+    "steps": 356,
+    "last_cost": 39897,
+    "full_evaluations_reached": 21.96,
+    "last_write_utc_minute": "2026-12-17T04:38Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 28 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 33,
+   "slurm": {
+    "SLURM_JOB_ID": "16444644",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "33",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:56:05Z",
+   "elapsed": "20:00:23",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "13789384K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed33.log",
+    "bytes": 44239,
+    "sha256": "b55fa85d47d042ecddebc341679046f4ef9fadc1d0f24a83cce65f25e11b15c6",
+    "steps": 348,
+    "last_cost": 40208,
+    "full_evaluations_reached": 22.26,
+    "last_write_utc_minute": "2026-12-17T04:44Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 33 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 35,
+   "slurm": {
+    "SLURM_JOB_ID": "16444646",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "35",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:55:55Z",
+   "elapsed": "20:00:13",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "12626708K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed35.log",
+    "bytes": 42249,
+    "sha256": "e9ac7e262462be0d54cf894a1fcb97fd8e8a8293aad11b0bc33dabc738678848",
+    "steps": 332,
+    "last_cost": 39002,
+    "full_evaluations_reached": 21.11,
+    "last_write_utc_minute": "2026-12-17T04:42Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 35 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 36,
+   "slurm": {
+    "SLURM_JOB_ID": "16444647",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "36",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:57:19Z",
+   "elapsed": "20:01:37",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "10895140K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed36.log",
+    "bytes": 33195,
+    "sha256": "10b4bb854203b12ff29632731533df47b25b1bf57458cf95b6813e8309bd3348",
+    "steps": 261,
+    "last_cost": 36001,
+    "full_evaluations_reached": 18.25,
+    "last_write_utc_minute": "2026-12-17T04:41Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 36 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 37,
+   "slurm": {
+    "SLURM_JOB_ID": "16444648",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "37",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:57:19Z",
+   "elapsed": "20:01:37",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "15638212K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed37.log",
+    "bytes": 43154,
+    "sha256": "990415999cc066ded874a778d982587685057098c0e181c2000e6b71af3ea80e",
+    "steps": 339,
+    "last_cost": 38505,
+    "full_evaluations_reached": 20.64,
+    "last_write_utc_minute": "2026-12-17T04:43Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 37 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 38,
+   "slurm": {
+    "SLURM_JOB_ID": "16444649",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "38",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:53:40Z",
+   "elapsed": "19:57:58",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "14334656K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed38.log",
+    "bytes": 42591,
+    "sha256": "c1e736d5248a194f99fdfbc6c46e7492a4d1606089b5afed3db5804ccf102a9e",
+    "steps": 335,
+    "last_cost": 41928,
+    "full_evaluations_reached": 23.89,
+    "last_write_utc_minute": "2026-12-17T04:39Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 38 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 39,
+   "slurm": {
+    "SLURM_JOB_ID": "16444650",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "39",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:54:22Z",
+   "elapsed": "19:58:40",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "16039868K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed39.log",
+    "bytes": 40451,
+    "sha256": "b4409c8ec0ea145b1ff8e5008ba667df49847a22d13ce2bb6f20ab10580250ae",
+    "steps": 318,
+    "last_cost": 38874,
+    "full_evaluations_reached": 20.99,
+    "last_write_utc_minute": "2026-12-17T04:39Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 39 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 40,
+   "slurm": {
+    "SLURM_JOB_ID": "16444651",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "40",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:52:44Z",
+   "elapsed": "19:57:02",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "17494312K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed40.log",
+    "bytes": 48381,
+    "sha256": "e76b876d78f19e8529070d1e9aeee401e9a0a110a69fc0c8738fadf473c7e2c6",
+    "steps": 380,
+    "last_cost": 40480,
+    "full_evaluations_reached": 22.52,
+    "last_write_utc_minute": "2026-12-17T04:41Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 40 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 42,
+   "slurm": {
+    "SLURM_JOB_ID": "16444653",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "42",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:53:11Z",
+   "elapsed": "19:57:29",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "17002876K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed42.log",
+    "bytes": 46232,
+    "sha256": "7f5a472c2738f6531e3393a5b2d3a574b2a664a1e81a7c1c26d3663f2cdf2044",
+    "steps": 363,
+    "last_cost": 40511,
+    "full_evaluations_reached": 22.55,
+    "last_write_utc_minute": "2026-12-17T04:41Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 42 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 44,
+   "slurm": {
+    "SLURM_JOB_ID": "16444655",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "44",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:53:42Z",
+   "elapsed": "19:58:00",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "19133448K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed44.log",
+    "bytes": 46073,
+    "sha256": "f8d548229d02233f7a9262c809bb076bc8cab3181858d9374bad584ee4549ab7",
+    "steps": 362,
+    "last_cost": 40153,
+    "full_evaluations_reached": 22.2,
+    "last_write_utc_minute": "2026-12-17T04:41Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 44 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  },
+  {
+   "seed": 45,
+   "slurm": {
+    "SLURM_JOB_ID": "16444656",
+    "SLURM_ARRAY_JOB_ID": "16444610",
+    "SLURM_ARRAY_TASK_ID": "45",
+    "partition": "m12",
+    "req_mem": "32G",
+    "cpus": "2",
+    "time_limit": "2-01:00:00"
+   },
+   "utc_start": "2026-12-16T08:55:42Z",
+   "utc_end": "2026-12-17T04:56:08Z",
+   "elapsed": "20:00:26",
+   "state": "FAILED",
+   "exit_code": "1:0",
+   "max_rss": "17220356K",
+   "log": {
+    "path": "pk_lpbf/logs/pkgfn/pending_q1_saas_long_seed45.log",
+    "bytes": 47393,
+    "sha256": "d8e5f5bb4a0b824bdbc8c1065862f7ca96ae2bf3226b3d37d0acd1145dda433e",
+    "steps": 372,
+    "last_cost": 41464,
+    "full_evaluations_reached": 23.45,
+    "last_write_utc_minute": "2026-12-17T04:44Z"
+   },
+   "command": "python -m benchmarks.partial_kgfn.orc.step3 run --out out/pk_lpbf --family pkgfn --method pending --q 1 --nodes saas --seed 45 --tag _long --problem lpbf --n-init 16 --no-wilson --grid 128 --inner-local 128 --sab-sigma 0.025 --n-cand 16 --window-draws 16 --chunk 2 --max-seconds 172800"
+  }
+ ]
+}

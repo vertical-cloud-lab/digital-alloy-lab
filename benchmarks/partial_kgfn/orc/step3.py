@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import errno
 import json
 import math
 import os
@@ -55,6 +56,81 @@ from benchmarks.partial_kgfn.mcmc_compare import saas_from_draws  # noqa: E402
 from benchmarks.partial_kgfn.mcmc_network import get_mcmc_samples, point_estimate_model  # noqa: E402
 
 FULL_COST = mb.FULL_COST
+
+
+# ---------------------------------------------------------------------------
+# ORC's file quotas (issue 464, ``--quota-safe``)
+# ---------------------------------------------------------------------------
+# A VAST folder at its 2,000,000-file quota refuses every write, appends to an open log included.
+# Home reached it on 2026-12-17 and /nobackup on 12-18, and each time every running task died at
+# its next log line, with no traceback (that write failed too). With --quota-safe a run's output
+# keeps what the quota refused and writes it at a later line, and the result file is tried again
+# every 10 minutes. Neither changes anything the run computes.
+
+QUOTA_ERRNOS = (errno.EDQUOT, errno.ENOSPC)
+
+
+class QuotaSafeStream:
+    """Unbuffered text output on file descriptor ``fd`` that waits out a full quota: bytes a
+    write refuses with EDQUOT or ENOSPC are kept and go out ahead of the next write or flush.
+    Any other error is raised as before."""
+
+    encoding, errors, closed = "utf-8", "replace", False
+
+    def __init__(self, fd: int, write=os.write):
+        self.fd, self.pending, self.refused, self._write = fd, b"", 0, write
+
+    def write(self, text: str) -> int:
+        self.pending += text.encode(self.encoding, self.errors)
+        self.flush()
+        return len(text)
+
+    def flush(self) -> None:
+        while self.pending:
+            try:
+                n = self._write(self.fd, self.pending)
+            except OSError as e:
+                if e.errno not in QUOTA_ERRNOS:
+                    raise
+                self.refused += 1
+                return
+            self.pending = self.pending[n:]
+
+    def fileno(self) -> int:
+        return self.fd
+
+    def isatty(self) -> bool:
+        return False
+
+    def writable(self) -> bool:
+        return True
+
+
+def install_quota_safe_output() -> None:
+    """Route ``print`` and tracebacks through :class:`QuotaSafeStream` (fds 1 and 2)."""
+    for name, fd in (("stdout", 1), ("stderr", 2)):
+        getattr(sys, name).flush()
+        setattr(sys, name, QuotaSafeStream(fd))
+
+
+def write_when_possible(path: Path, text: str, wait: float = 600.0, give_up: float = 72 * 3600,
+                        sleep=time.sleep) -> int:
+    """Write ``text`` to ``path`` through a ``.tmp`` file; while a quota refuses it, try again
+    every ``wait`` seconds (up to ``give_up``). Returns how many tries were refused."""
+    refused, t0 = 0, time.monotonic()
+    while True:
+        tmp = path.with_suffix(".tmp")
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp.write_text(text)
+            tmp.replace(path)
+            return refused
+        except OSError as e:
+            if e.errno not in QUOTA_ERRNOS or time.monotonic() - t0 > give_up:
+                raise
+            refused += 1
+            print(f"  {path.name}: {e.strerror}, try {refused}; trying again in {wait:.0f} s", flush=True)
+            sleep(wait)
 
 
 # ---------------------------------------------------------------------------
@@ -201,6 +277,8 @@ def install_problem(args: argparse.Namespace) -> None:
 
 
 def stage_run(args: argparse.Namespace) -> None:
+    if args.quota_safe:
+        install_quota_safe_output()
     out = Path(args.out)
     mb.OUT = out  # initial fits (init/seedN.json) and optimum.json are read from here
     install_problem(args)
@@ -232,16 +310,19 @@ def stage_run(args: argparse.Namespace) -> None:
     run = mb.run_eifn if args.family == "eifn" else mb.run_pkgfn
     res = run(args.seed, args.method, args, opt)
     res.update({"family": args.family, "method": args.method, "q": args.q, "nodes": args.nodes,
-                "truncated": cap["truncated"],
+                "truncated": cap["truncated"] or bool(res.get("truncated", False)),
                 "seed": args.seed, "f_star": opt["f"],
                 "settings": {k: v for k, v in vars(args).items() if k != "out"},
                 "total_seconds": time.perf_counter() - t0,
                 "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
                 "threads": torch.get_num_threads()})
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(res))
-    tmp.replace(path)
+    if args.quota_safe:
+        write_when_possible(path, json.dumps(res))
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(res))
+        tmp.replace(path)
     print(f"wrote {path.relative_to(out)} in {res['total_seconds']:.0f} s "
           f"(peak RSS {res['peak_rss_mb']:.0f} MB)", flush=True)
 
@@ -311,7 +392,29 @@ def main() -> None:
     r.add_argument("--fantasy-noise", default=str(mb.FANTASY_NOISE),
                    help="EIFN fantasy models: noise of the fantasies (standardized units), or 'fitted' "
                         "for the fitted noise (every fantasy run recorded before the fix)")
+    r.add_argument("--atomization-cost", type=float, default=200.0,
+                   help="lpbf: the cost of atomizing one powder (the file's 200; 20 for the one-tenth variant). "
+                        "pKGFN charges it in the powder group; a full evaluation's cost follows")
+    r.add_argument("--inner-local", type=int, default=128,
+                   help="lpbf pKGFN: sample_around_best points (sd --sab-sigma) in the inner maximum's set, "
+                        "besides --grid Sobol points and the recommendation")
+    r.add_argument("--window-draws", type=int, default=16,
+                   help="lpbf pKGFN: normal draws of the melt-pool width and depth that put the window into the "
+                        "inner value in expectation (0: the plug-in window)")
+    r.add_argument("--kg-reweight", action=argparse.BooleanOptionalAction, default=False,
+                   help="lpbf pKGFN: weight the configurations by each fantasy's likelihood (off: with aligned "
+                        "draws a fantasy at one node reweights every node's draws, which adds spread)")
+    r.add_argument("--rec-starts", type=int, default=3,
+                   help="lpbf: L-BFGS-B starts for the refined recommendation")
+    r.add_argument("--refine-rec", action="store_true",
+                   help="lpbf EIFN: also record the regret of the recommendation refined with L-BFGS-B "
+                        "(pKGFN always does)")
+    r.add_argument("--replay-log", default=None,
+                   help="lpbf pKGFN: repeat the steps of this log ({seed} is replaced by the seed), checking "
+                        "each against it, then carry on (issue 464: tasks that died at ORC's file quota)")
     r.add_argument("--tag", default="", help="suffix for the result file name, for control runs")
+    r.add_argument("--quota-safe", action="store_true",
+                   help="wait out a full file quota instead of dying at the next log line (issue 464)")
     r.add_argument("--force", action="store_true")
     i = sub.add_parser("init", parents=[common])
     i.add_argument("--seeds", type=int, nargs="+", required=True)
