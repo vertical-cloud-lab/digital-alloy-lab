@@ -12,7 +12,7 @@
 
 | What | Value | Limit or need | Result | Source | Note |
 |---|---|---|---|---|---|
-| U22 78L05 (SOT-89) dissipation, typ / max | 178 / 307 mW | Tj 125 C: under about 390 mW at 55 C inside the box if 180 C/W | ok | UMW 78L05; 180 C/W is my assumption for a SOT-89 on little copper | round 4 carried a second 6N137 and R31's 5 mA on this rail: round 6 is cooler here |
+| U22 78L05 (SOT-89) dissipation, typ / max | 178 / 307 mW | UMW: 400 mW at 25 C, junction to 120 C: about 295 mW in a 50 C box (straight-line derating) | ok at typical values; no margin at the worst corner | UMW 78L05, absolute maximum table | round 4 carried a second 6N137 and R31's 5 mA on this rail: round 6 is cooler here |
 
 #### gate
 

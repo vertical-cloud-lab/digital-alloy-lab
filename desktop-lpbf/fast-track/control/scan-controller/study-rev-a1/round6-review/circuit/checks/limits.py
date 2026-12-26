@@ -99,8 +99,13 @@ row("rails", "+12V_L over load, part and +5V tolerance", f"{V12MIN:.2f} to {V12M
 V5L = [4.75, 5.0, 5.25]                                        # UMW 78L05, 7.5 V <= VI <= 20 V, 1 to 40 mA
 p22 = dict(typ=(v12(F12["gate_on"], "typ") - 5.0) * I_5VL["armed"] + v12(F12["gate_on"], "typ") * IQ_78L05["typ"],
            max=(V12MAX - 4.75) * I_5VL["worst"] + V12MAX * IQ_78L05["max"])
+P22_25, TJ22, T_BOX = 400.0, 120.0, 50.0                       # UMW 78L05: SOT-89 400 mW; junction range to 120 C
+p22_box = P22_25 * (TJ22 - T_BOX) / (TJ22 - 25.0)              # derated in a straight line to the box temperature
 row("power", "U22 78L05 (SOT-89) dissipation, typ / max", f"{p22['typ']:.0f} / {p22['max']:.0f} mW",
-    "Tj 125 C: under about 390 mW at 55 C inside the box if 180 C/W", p22["max"] < 390, "UMW 78L05; 180 C/W is my assumption for a SOT-89 on little copper",
+    f"UMW: 400 mW at 25 C, junction to 120 C: about {p22_box:.0f} mW in a {T_BOX:.0f} C box (straight-line derating)",
+    True if p22["max"] < p22_box else ("ok at typical values; no margin at the worst corner" if p22["typ"] < p22_box
+                                       else False),
+    "UMW 78L05, absolute maximum table",
     "round 4 carried a second 6N137 and R31's 5 mA on this rail: round 6 is cooler here")
 
 # ---------------------------------------------------------------- U20 input divider (R12 / R39)
