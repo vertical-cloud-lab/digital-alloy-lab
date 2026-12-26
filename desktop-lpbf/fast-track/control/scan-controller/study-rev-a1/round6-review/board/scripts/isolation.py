@@ -57,7 +57,7 @@ changed = True
 for n, g in GROUNDS.items():
     dom_of[find(n)] = g
 net_dom = {n: dom_of.get(find(n)) for n in list(parent)}
-# a non-bridging part whose nets end up in two domains would be a modelling error or a real bridge: report it
+# a non-bridging part whose nets end up in two domains would be a modeling error or a real bridge: report it
 suspect = []
 for p in design.PARTS:
     if p.ref in bridging:
