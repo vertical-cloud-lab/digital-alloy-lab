@@ -7,3 +7,4 @@ renders/
 out/*.svg
 # the board's own symbol and footprint library: the repository's .gitignore leaves out every lib/ folder
 !lib/
+out/*.lock

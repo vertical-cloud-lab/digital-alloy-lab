@@ -1,6 +1,6 @@
 # Round 6: what to enter on JLCPCB's order form
 
-Written by `order_form.py` on 2026-12-26 06:01 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
+Written by `order_form.py` on 2026-12-26 06:59 UTC from the files in this folder. Nothing has been ordered, and nobody signed in to
 JLCPCB to write this: the settings come from the round log and the layout review, the numbers from the board file,
 the BOM and the placement file.
 
@@ -50,7 +50,26 @@ because KiCad writes the time into each Gerber's header; the BOM and the placeme
 
 ## Stock
 
-No live read in this folder yet: `bash make_order.sh --stock` writes `stock.csv` and this section.
+[`stock.csv`](stock.csv) (sha256 `e2d9b7e6b5d85cbc94833330c6b1294e9815211fd70a84c4b7774a78b96bd14f`): JLCPCB's and LCSC's stock of every BOM line, read live from their public
+part pages between 2026-12-26T06:53:13Z and 2026-12-26T06:57:55Z by `part-checks/stock_read.py`. 85 lines, 78 part numbers; need is for 5 boards, with JLCPCB's minimum and attrition per line.
+
+**2 line(s) flagged:** L1 (C83451): no LCSC record; U20 (C2878299): under 200 pieces
+
+| Under 1,000 at JLCPCB | Part number | JLCPCB stock | Needed | Stock over need |
+|---|---|---|---|---|
+| U20 (UCC5304DWVR) | C2878299 | 130 | 5 | 26 times |
+| J2 (DB-25 female (XY2-100)) | C77838 | 404 | 5 | 81 times |
+| U50 (74LVC1G02) | C2859595 | 481 | 5 | 96 times |
+| L1 (33uH) | C83451 | 904 | 6 | 151 times |
+| A1 (Raspberry Pi Pico 2) | C41407547 | 994 | 5 | 199 times |
+
+The thinnest lines by stock over need: U20 (C2878299, 26 times); U10 and others (C77273, 58 times); J2 (C77838, 81 times).
+Stock moves by the hour: read it again on the day, from `round6/`, with
+`python3 part-checks/stock_read.py order/jlc/scan-controller-bom.csv /tmp/stock.csv --pages`. That touches no upload file;
+`make_order.sh` would export the zip again, with a new hash (adversarial pass 6). The reader exits with 0 when every line is in stock;
+2 when a line is short, unread or cannot be bought; and 3 when the site answers HTTP 403 twice: start the lab's tunnel and add
+`--proxy 127.0.0.1:1080`. Add `--boards N` for a quantity other than 5, and read its last line ("N lines flagged, M of them
+stop an order"), since a bad argument also exits with 2 (adversarial passes 7 and 8).
 
 ## Not on the form
 
