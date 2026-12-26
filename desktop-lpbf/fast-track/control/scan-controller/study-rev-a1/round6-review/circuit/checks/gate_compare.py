@@ -179,6 +179,26 @@ w(f"- Points where round 6 could pass the gate and round 4 could not: {len(only6
   f"gives up: with +5V_L under about 1 V, round 4's ARM_L cannot reach U27's threshold, so round 4 holds the gate off; "
   f"round 6's NARM is then low, which U27 reads as armed.")
 w(f"- Points where round 4 could pass the gate and round 6 could not: {len(only4)}{box(only4)}.")
+
+
+def bands(vals):
+    """Runs of neighboring grid values, as text: the boxes above are bounding boxes, not the exact sets."""
+    runs = []
+    for v in sorted(vals):
+        if runs and round(v - runs[-1][1], 4) <= 0.1001:
+            runs[-1][1] = v
+        else:
+            runs.append([v, v])
+    return ", ".join(f"{a:.1f} to {b:.1f}" if a != b else f"{a:.1f}" for a, b in runs) or "none"
+
+
+V12_FULL = 12.0
+p4 = sorted(h[2] for h in c4 if h[1] == V12_FULL)
+p6 = sorted(h[2] for h in c6 if h[1] == V12_FULL)
+blocked = [v for v in V5LS if v <= V12_FULL and v not in p4 and v not in p6]
+w(f"- The exact +5V_L values, at +12V_L = {V12_FULL:.1f} V: round 4 could pass it at {bands(p4)} V, round 6 at "
+  f"{bands(p6)} V. Both block it at {bands(blocked)} V, where the arm optocoupler is inside one of the two supply "
+  f"ranges its data sheet covers.")
 w("")
 w("In case C the gate is at +12V_L's level, so points with +12V_L under the laser input's threshold do not matter "
   "to the laser; the table counts them anyway.\n")

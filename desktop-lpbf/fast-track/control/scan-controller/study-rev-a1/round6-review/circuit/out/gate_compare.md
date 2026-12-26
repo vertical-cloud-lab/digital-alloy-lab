@@ -13,6 +13,7 @@ Supply points where GATE_OUT **could** be high. "Every combination" treats the t
 
 - Points where round 6 could pass the gate and round 4 could not: 1140 (+3V3 3.3-3.3 V, +12V_L 4.7-16.0 V, +5V_L 0.0-0.9 V). This is what round 6 gives up: with +5V_L under about 1 V, round 4's ARM_L cannot reach U27's threshold, so round 4 holds the gate off; round 6's NARM is then low, which U27 reads as armed.
 - Points where round 4 could pass the gate and round 6 could not: 256 (+3V3 3.3-3.3 V, +12V_L 3.5-4.6 V, +5V_L 1.0-4.4 V).
+- The exact +5V_L values, at +12V_L = 12.0 V: round 4 could pass it at 1.0 to 2.6, 3.7 to 4.4 V, round 6 at 0.0 to 2.6, 3.7 to 4.4 V. Both block it at 2.7 to 3.6, 4.5 to 5.5 V, where the arm optocoupler is inside one of the two supply ranges its data sheet covers.
 
 In case C the gate is at +12V_L's level, so points with +12V_L under the laser input's threshold do not matter to the laser; the table counts them anyway.
 

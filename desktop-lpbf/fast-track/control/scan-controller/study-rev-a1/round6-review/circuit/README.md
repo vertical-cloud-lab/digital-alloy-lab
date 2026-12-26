@@ -211,8 +211,11 @@ Fast edges are in section 5.
 ### Item 8. Bring-up
 
 Could a person with a bench supply, a meter and a scope prove every protective function on each board before a
-laser is connected? **Nearly: with PR 649's kit and `ROUNDS.md`'s bench list, all but four, and two of those four
-need only a line in a list.** The bench list already has the tests my cold list called missing.
+laser is connected? **Nearly. With PR 649's kit and `ROUNDS.md`'s bench list, every protective function has a test
+except five. Two cannot be tested with those tools at all: the isolation barriers' withstand, and the fuse and
+surge parts beyond their presence. Three can be, but are in no list: J2's link (B-1), the 0-10 V output and its
+clamp (B-2, which also needs one test command in the firmware), and the maximum gate time with JP2 fitted (B-3).**
+The bench list already has the tests my cold list called missing.
 
 | Protective function | Proved by | Left over |
 |---|---|---|
@@ -271,8 +274,9 @@ only the `+5V_L` values a working 78L05 can hold for that `+12V_L`.
 1. **The gate forced off when `+5V_L` is down.** In round 4, U27's pin 3 is pulled up to `+5V_L`, so with `+5V_L`
    under about 1 V nothing can turn the gate on. In round 6 a low `NARM` reads as armed. Point by point in the last
    row: round 6 could pass the gate and round 4 could not at 1,140 points (`+12V_L` 4.7 V and up, `+5V_L` 0 to
-   0.9 V); round 4 could and round 6 could not at 256 (`+12V_L` 3.5 to 4.6 V). From 1.0 to 4.4 V of `+5V_L` neither
-   board promises to block it. It takes two things at once: `+5V_L` down, and a fault that raises the request
+   0.9 V); round 4 could and round 6 could not at 256 (`+12V_L` 3.5 to 4.6 V). From 1.0 to 2.6 V and from 3.7 to
+   4.4 V of `+5V_L` neither board promises to block it; from 2.7 to 3.6 V and from 4.5 V up both do. It takes two
+   things at once: `+5V_L` down, and a fault that raises the request
    without ARM (U57 or U20 failed high, or U20's pins 1 and 2 bridged). `LASER_PG` reads 0 below about 2 V of
    `+5V_L`, D8 goes dark, and the firmware aborts.
 2. The set-point clamp is lifted in the same state, as it already was in round 4.
