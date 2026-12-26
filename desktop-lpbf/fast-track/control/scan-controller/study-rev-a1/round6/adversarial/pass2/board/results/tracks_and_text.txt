@@ -1,0 +1,26 @@
+round 4: 1718 track segments; widths (mm: count) {0.2: 913, 0.25: 122, 0.3: 234, 0.4: 413, 0.6: 4, 0.8: 32}
+  segments under 0.2 mm: 0 []
+  NARM: 43.9 mm of track, 4 vias, by layer {'F.Cu': 7.02, 'B.Cu': 11.45, 'In2.Cu': 25.44}
+  GATE_FINAL: 43.3 mm of track, 3 vias, by layer {'F.Cu': 19.85, 'B.Cu': 2.75, 'In2.Cu': 20.659999999999997}
+  OPTO_G_A: 2.7 mm of track, 0 vias, by layer {'F.Cu': 2.67}
+  NGATE: 33.6 mm of track, 2 vias, by layer {'F.Cu': 4.38, 'In2.Cu': 29.169999999999998}
+  ARM_L: 5.5 mm of track, 0 vias, by layer {'F.Cu': 5.48}
+round 6: 1734 track segments; widths (mm: count) {0.2: 921, 0.25: 122, 0.3: 247, 0.4: 408, 0.6: 4, 0.8: 32}
+  segments under 0.2 mm: 0 []
+  GATE_IN: 5.3 mm of track, 0 vias, by layer {'F.Cu': 5.32}
+  GATE_ISO_OUT: 3.8 mm of track, 0 vias, by layer {'F.Cu': 3.8}
+  GATE_L: 41.0 mm of track, 2 vias, by layer {'F.Cu': 12.78, 'In2.Cu': 28.18}
+  NARM: 47.2 mm of track, 4 vias, by layer {'F.Cu': 6.31, 'B.Cu': 11.45, 'In2.Cu': 29.410000000000004}
+  GATE_FINAL: 43.3 mm of track, 3 vias, by layer {'F.Cu': 19.85, 'B.Cu': 2.75, 'In2.Cu': 20.659999999999997}
+
+U20 F.SilkS items (class, shape, centre x, y, w, h):
+   ('PCB_SHAPE', 'Rect', 101.9, 50.0, 6.19, 7.84)
+   ('PCB_SHAPE', 'Polygon', 104.61, 44.67, 0.59, 0.8)
+
+reference texts on F.SilkS: round 4 227, round 6 229
+reference texts moved or turned: {'R12': ((104.572, 41.631, 90.0), (104.572, 41.381, 90.0), 1.0, 1.0), 'D5': ((101.856, 43.184, 90.0), (99.152, 40.061, 90.0), 0.8, 1.0), 'U20': ((108.056, 47.271, 90.0), (106.594, 48.148, 0.0), 1.0, 1.0)}
+reference texts new: {'C81': (0.8, 97.838, 47.315, 90.0), 'R39': (1.0, 107.401, 42.466, 90.0), 'C82': (1.0, 107.401, 53.679, 90.0)}
+reference texts gone: ['Q2']
+texts with an overlapping box: round 4 107, round 6 109
+  new overlapping pairs in round 6: [('ref:PS2', 'ref:C82')]
+  pairs gone: []

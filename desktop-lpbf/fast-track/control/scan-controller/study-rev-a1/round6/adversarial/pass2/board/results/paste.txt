@@ -1,0 +1,13 @@
+== round6
+fitted parts with SMD pads lacking their own paste: (ref, pads without, paste-only openings) [('A1', 45, 43), ('U1', 1, 4)]
+parts not in the placement file with any paste: []
+  A1 Module:RaspberryPi_Pico_SMD: copper pads without paste 45, paste-only openings 43
+  U1 Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm: copper pads without paste 1, paste-only openings 4
+  U20: all pads pasted = True
+  C81: all pads pasted = True
+  C82: all pads pasted = True
+  R39: all pads pasted = True
+  R12: all pads pasted = True
+== round4
+  A1 Module:RaspberryPi_Pico_SMD: copper pads without paste 45, paste-only openings 43
+  U1 Package_SO:HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm: copper pads without paste 1, paste-only openings 4

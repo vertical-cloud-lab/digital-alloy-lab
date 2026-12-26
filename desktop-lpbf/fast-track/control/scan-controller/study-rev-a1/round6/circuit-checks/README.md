@@ -135,8 +135,8 @@ Each is on the unsafe side for "gate on" or "clamp lifted" unless it says otherw
   (10 uF) and a 400 ohm load. It also pulls +5V_L down when its input collapses, which a real 78L05 may not do.
 - **D8** (group L): the fault deck's green LED (is 4.5e-29, n 2.0, no series resistance), and a second case with
   10 ohm in series. The 10 ohm is an assumed number; the rail stops higher with it.
-- **Capacitances**: GATE_L 10 pF (estimate for the track, two vias and U27's pin; the board's GATE_L copper is
-  about 45 mm long by `cc_boards.py --tracks`), swept 5 to 20 pF in the gate timing; GATE_IN 5 pF (estimate),
+- **Capacitances**: GATE_L 10 pF (estimate for the track, two vias and U27's pin; the board has about 41 mm of GATE_L
+  track and two vias, measured in pass 2; `cc_boards.py --tracks` gave about 45 mm), swept 5 to 20 pF in the gate timing; GATE_IN 5 pF (estimate),
   swept 2 to 10 pF; NARM 15 pF for U21 and 35 pF for Q1's gate and the track (the decks' numbers).
 - **Sources and loads**: 25 ohm for U57 and U11; at the laser input 470 pF of cable and an LED with 1.5 kohm
   (`gate.py`'s estimates).
