@@ -213,6 +213,6 @@ on push-pull outputs; the firmware keeps all three as inputs.
 - **2026-12-26, 11:15 UTC, finding 8 and the supply figures.** I took 3.5 mA for U22's own current, where UMW's
   sheet gives 2 mA typical and 5.5 mA at most. With 2 mA, U22's typical dissipation is 160 mW, not 178 mW, and
   PS2's least load is 16 mA, not 17 mA. The worst corner (307 mW) and the finding do not change. UMW's 400 mW has
-  no ambient temperature beside it; 25 °C is my assumption. `checks/limits.py` now has 40 rows, not "about 55".
+  no ambient temperature beside it; 25 °C is my assumption. `checks/limits.py` had 40 rows at this point, not "about 55".
 - **The comparison** with the earlier reviews, and the other things in this list that turned out wrong or already
   known, are in [`README.md`](README.md), section 4.

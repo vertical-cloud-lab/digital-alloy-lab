@@ -68,7 +68,7 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 | L5 [8] | U22 | 160 mW typical, 307 mW at the worst corner, against UMW's 400 mW (its sheet names no ambient temperature for that; I took 25 °C) and 120 °C junction limit: about 295 mW allowed in a 50 °C box, so no margin at the worst corner. If it shuts down, that is L1's state plus an abort. Round 6 is cooler here than round 4. | *Calculated*, *data sheet* | Measure its case temperature in the closed box, armed, gate on | Known (round 5, C19) |
 | L6 [14] | U12, R38, C52; PR 556 `tick()` | The heartbeat window is 3.6 to 6.7 ms. One tick held 2 ms on an unread USB reply puts edges 4.0 ms apart, past a shortest-corner board; that and a 1.3 ms hold in the same period, 5.3 ms, past a nominal one. A build would stop with a hardware fault and no visible cause. | *Calculated* (`offboard.py` part 4); the hold times are the firmware's own notes, not measured | Firmware: toggle `WD_HB` from a timer that does not wait on USB | Known (round 5, C13 and C23) |
 | L7 [14] | U52, C61, C62 | The one-shot's retrigger time is 10 ms typical at 100 µF (Nexperia's table), which scales to about 0.1 ms at 1 µF and 0.4 ms with JP2 fitted. Gates that start closer together than that are outside what the data sheet describes, and a missed window would clear the permit latch. | *Data sheet*; the scaling and the consequence are *suspected* | One more train in the bench step the whole-machine review asked for (B-6): 100 µs on and 100 µs off for a minute, JP2 open and fitted: no trip | The retrigger question is known (the best-practices review's LG6; the whole-machine review's B4, whose bench step is B-6); short on-times are new, and minor |
-| L8 [7] | PS1, PS2; `design.py` lines 234 and 292 | The parts JLCPCB would fit are RLT's and EVISUN's, not Mornsun's. RLT gives 1000 VDC for PS1's barrier where the note says 1.5 kVDC, asks for 10 % minimum load (20 mA; I estimate 20 to 27 mA with the head unplugged), and says in a note that its output has no overload protection, while the same sheet lists continuous, self-recovering short-circuit protection. | *Data sheet* | Correct the note; keep any isolation test at or under 1000 VDC | Known (round 5, C21) |
+| L8 [7] | PS1, PS2; `design.py` lines 234 and 292 | The parts JLCPCB would fit are RLT's and EVISUN's, not Mornsun's. RLT gives 1000 VDC for PS1's barrier where the note says 1.5 kVDC, asks for 10 % minimum load (20 mA; I estimate 20 to 27 mA with the head unplugged), and says in a note that its output has no overload protection, while the same sheet lists continuous, self-recovering short-circuit protection. Its table gives 10 µF for the output capacitor and says a larger one can make the module over-current at start or start badly, with no maximum. The board has 10 µF on PS1's pin and 22.8 µF more behind U30, which PS1 charges through the regulator at start. (PS2 charges 24.8 µF against EVISUN's 560 µF.) | *Data sheet*, *measured on the files* | Correct the note; keep any isolation test at or under 1000 VDC; scope `+5V_H` and TP30 at each board's first power-up | Known (round 5, C21; the output capacitance is the Dec 23 review's item 4, which I missed until a last pass) |
 | L9 [9-11, 18] | R34, R29, R44, R20, PS1 | Four fault cases: a shorted gate lead (R34 0.7 to 1.8 W), a shorted set-point lead (R29 0.21 W), 24 V on J4 pin 4 (R44 1.1 W, 48 mA in the optocoupler) and a shorted DB-25 cable (PS1 overloaded). Each fails toward "off". And one that is steady operation, not a fault: R20 takes 80 mW from a typical 5 V STATUS driver in the head and 114 mW from a strong one, against 100 mW. The head's driver is not documented. | *Calculated* ([`checks/limits.py`](checks/limits.py)) | None for this order. On the bench: the voltage across R20 with the head on (round 5's C28) | Known (round 5: C5, C6, C22, C28) |
 | L10 [15] | J9 | A short on the RESET cable is a press, and an 8 kV discharge puts about 12 V on a 6.5 V pin. | *Calculated* | With S4: an optocoupler inside the box | Known (round 5, C27) |
 | L11 [17] | J2; the head's 0 V | The DB-25 carries no ground and PR 506 draws no bond for the head's 0 V, so `GND_H` meets it only through the STATUS bias resistors and the receivers. | *Suspected*: a hand estimate in the cold list (within about 0.4 V at DC) that assumes a 26LS32-class receiver in the head; no document gives the receiver | Bench: TP31 against the head's 0 V with the head on, DC and on a scope | Known (installed review, noise section 5) |
@@ -78,7 +78,7 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 
 ### Item 1. Every part at its limits
 
-[`checks/limits.py`](checks/limits.py), [`out/limits.md`](out/limits.md): 40 rows, *calculated* from
+[`checks/limits.py`](checks/limits.py), [`out/limits.md`](out/limits.md): 42 rows, *calculated* from
 `design.py`'s values against the makers' sheets, over supply tolerance, part tolerance and a 50 °C box.
 
 - **Rails.** `+5V` 4.84 to 5.15 V. `+12V_L` 11.03 to 13.57 V at 16 to 48 mA of PS2's 84 mA, inside U20's 6 to 18 V,
@@ -89,7 +89,9 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
   and 4.40 V at the highest. R31 and R33 take 13 mW.
 - **Power.** U22 is L5. Two more sit near a limit in normal use: R20, if the head's STATUS driver is a strong 5 V
   one (L9), and U21's LED, 14.9 mA at the worst corner against the 15 mA Lite-On recommends (20 mA absolute).
-- **Inrush.** Plugging J1 live at 24 V puts 18 to 46 % of F1's melting I²t through it.
+- **Inrush.** Plugging J1 live at 24 V puts 18 to 46 % of F1's melting I²t through it. At start PS2 charges 24.8 µF
+  against EVISUN's 560 µF at most. PS1 charges 32.8 µF, where RLT's sheet recommends 10 µF and names no maximum
+  (L8).
 - **Reverse polarity.** D1 blocks it for the board's circuits. The machine case is S2.
 - **A wrong plug.** J1 is 5.08 mm, J3 and J4 are 3.81 mm with 4 and 5 pins. I checked pitch and pin count only; the
   installed review's cable study is the place for the rest. 24 V on J4 pin 4 is in L9.
@@ -236,8 +238,8 @@ test, with these exceptions:
 
 - **Cannot be tested with those tools:** the isolation barriers' withstand, and the fuse and surge parts beyond
   their presence.
-- **Can be, but no list has the step:** J2's link (B-1), the maximum gate time with JP2 fitted (B-3), reverse
-  polarity at J1, and a meter across the head's and the field's barriers.
+- **Can be, but no list has the step:** J2's link and the head-side supply behind it (B-1), the maximum gate time
+  with JP2 fitted (B-3), reverse polarity at J1, and a meter across the head's and the field's barriers.
 - **In the bench list, but neither firmware can run it:** the set-point clamp against a full-scale DAC, and with it
   any reading of the 0-10 V output above 0 V (B-2). It needs one test command in the firmware.
 
@@ -254,7 +256,7 @@ The bench list already has the tests my cold list called missing.
 | The two dividers | bench steps 7b and 8, as ratios | a good U20 reads about 0 V when locked out, so TI's 2.1 V itself can't be provoked |
 | `LASER_PG` | bench step 4 | |
 | The set-point clamp, and the 0-10 V output at all | the bench list's rule for every run (AOUT under 0.15 V whenever ARM is low and `+5V_L` is 4.6 V or more), and step 7b, "if the firmware can set the DAC while disarmed" | with the DAC at 0 the rule passes whether the clamp holds or not (it does find a bridge that puts `NARM` on the op-amp's input). **Neither firmware can set the DAC while disarmed: the kit never writes it and PR 556's sends 0 outside a list. Needs one test command (B-2)** |
-| J2's drivers and receiver | none | **a scope on each pair, and a plug that loops CLK back to STATUS (B-1)** |
+| J2's drivers and receiver, and the head-side supply | none: no step reads TP30 or looks at D7, so a PS1 that did not start (L8) would first show at the machine | **a meter on TP30 at first power-up, a scope on each pair, and a plug that loops CLK back to STATUS (B-1)** |
 | Reverse polarity at J1 | none | a bench supply reversed at 0.05 A, board out of its box |
 | The isolation barriers | bench step 0, as "open on a meter", for the laser barrier only (TP3 to TP45) | the head's and the field's barriers have no step; **withstand can't be tested with these tools;** PS1 is rated 1000 VDC |
 | Fuse and surge parts | by eye | **presence only** |
@@ -406,7 +408,9 @@ whole-machine reviews' findings and change lists.
 - **Missed by me cold, found by earlier reviews:** S2 (swapped J1), S3 (the coil), round 5's C2 (the Pico's pins on
   the permit inputs), C17 (the XY lines' levels with the Pico in reset), C18 (the STATUS sample point), C25 (the
   firmware arms while the laser side ramps) and C26 (the head feeding `+3V3_H` backward). I also made no
-  solder-fault list, so round 6's new bridge at U20's pins 1 and 2 is theirs.
+  solder-fault list, so round 6's new bridge at U20's pins 1 and 2 is theirs. And my limits check left out what
+  each isolated module must charge at start until a last pass at 11:20 UTC: the Dec 23 review already had PS1's
+  (L8).
 - **Two things of mine were wrong.** My first sweep listed "U20's pins 7 and 8 bridged: gate on whenever armed".
   It is not a level question: U20's own output stage then loads PS2, and `ROUNDS.md` rates it fail-safe for the
   gate. The row is gone from `gate_supply.py` and the reason is in its output. And my not-armed count for round 4
@@ -507,13 +511,14 @@ writes `second/results.json`. None of the repo's own check scripts was run.
   checked this report against its sources, line by line.
 - **That fact-check** found 34 things to correct: 5 wrong, 7 not supported by the source named, 22 imprecise. None
   changes a finding, a level or the verdict, and all are corrected in this file. The ones that were numbers or
-  labels: U22's typical dissipation is 160 mW, not 178 mW (I had taken 3.5 mA for its own current where UMW gives
-  2 mA typical), which also moves PS2's least load from 17 to 16 mA and the top of `+12V_L` from 13.55 to 13.57 V;
-  [`out/limits.md`](out/limits.md) has 40 rows, not "about 55"; L4's earlier finding is in round 6's adversarial
-  pass 1, not round 5; L7's is the best-practices review's LG6 and the whole-machine review's B4; L11 was marked
-  calculated and is suspected; R20 was listed as a fault case and is steady operation; the bring-up answer said
-  "except five" and miscounted; and one cell of [`out/gate_supply.md`](out/gate_supply.md) said an open R32 shows
-  at once, where it is latent. The cold list is left as pushed, with a dated note for the first of these.
+  labels: U22's typical dissipation is 160 mW, not 178 mW (I had taken 3.5 mA for its own current where UMW gives 2
+  mA typical), which also moves PS2's least load from 17 to 16 mA and the top of `+12V_L` from 13.55 to 13.57 V;
+  [`out/limits.md`](out/limits.md) had 40 rows, not "about 55" (42 since the last pass); L4's earlier finding is in
+  round 6's adversarial pass 1, not round 5; L7's is the best-practices review's LG6 and the whole-machine review's
+  B4; L11 was marked calculated and is suspected; R20 was listed as a fault case and is steady operation; the
+  bring-up answer said "except five" and miscounted; and one cell of [`out/gate_supply.md`](out/gate_supply.md) said
+  an open R32 shows at once, where it is latent. The cold list is left as pushed, with a dated note for the first of
+  these.
 
 **Order round 6 as it is.** From the circuit's side nothing needs to change first; the laser's input must be
 measured before J3 is plugged into it, and the bench list in `ROUNDS.md` run on every board before that.

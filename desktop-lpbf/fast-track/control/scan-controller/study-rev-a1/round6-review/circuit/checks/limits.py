@@ -96,6 +96,28 @@ row("rails", "load on PS2 (+12V_L): idle / gate on / worst", " / ".join(f"{I_12[
 row("rails", "+12V_L over load, part and +5V tolerance", f"{V12MIN:.2f} to {V12MAX:.2f} V (typ {v12(F12['gate_on'], 'typ'):.2f} V)",
     "U20 6 to 18 V (20 V abs), U27 4.5 to 18 V (20 V abs), U26 4.5 to 36 V, U22 7.5 to 20 V in",
     6.0 < V12MIN and V12MAX < 18.0, "EVISUN envelope Fig. 1; SLUSDV5B 6.1/6.3; SLUSAY4D 8.1/8.3; UMW 78L05")
+
+
+def ctot(net):
+    """fitted capacitance on a rail in uF, read from design.py (every capacitor with a pin on the net)"""
+    return 1e6 * sum(val(q.ref) for q in D.PARTS if q.ref.startswith("C") and not q.dnp and net in q.pins.values())
+
+
+# what each isolated module must charge at start: the capacitors on its own pin, and those behind the linear
+# regulator that hangs on it (a regulator in dropout passes the charging current straight through)
+assert P["PS1"].pins["4"] == "+5V_H" and P["U30"].pins["3"] == "+5V_H" and P["U30"].pins["2"] == "+3V3_H"
+assert P["PS2"].pins["4"] == "+12V_L" and P["U22"].pins["3"] == "+12V_L" and P["U22"].pins["1"] == "+5V_L"
+c_ps1, c_ps1_all = ctot("+5V_H"), ctot("+5V_H") + ctot("+3V3_H")
+c_ps2, c_ps2_all = ctot("+12V_L"), ctot("+12V_L") + ctot("+5V_L")
+row("rails", "capacitance PS1 must charge: on +5V_H / with +3V3_H behind U30", f"{c_ps1:.1f} / {c_ps1_all:.1f} uF",
+    "RLT: 10 uF in its table of output capacitors, 'must not be too large' (note 3); no maximum given",
+    "at the table's value on the pin; 3.3 times it with U30's capacitors; no stated limit",
+    "RLT B0505S-1WR3, capacitor table and note 3",
+    "for comparison EVISUN's sheet gives 2400 uF for its own B0505S-1WR3; known (the Dec 23 review, item 4); "
+    "added on a last pass at 11:20 UTC")
+row("rails", "capacitance PS2 must charge: on +12V_L / with +5V_L behind U22", f"{c_ps2:.1f} / {c_ps2_all:.1f} uF",
+    "EVISUN: 560 uF at most (2.2 uF recommended)", c_ps2_all < 560.0, "EVISUN B0512S-1WR3, selection table and table 1",
+    "added on a last pass at 11:20 UTC")
 V5L = [4.75, 5.0, 5.25]                                        # UMW 78L05, 7.5 V <= VI <= 20 V, 1 to 40 mA
 p22 = dict(typ=(v12(F12["gate_on"], "typ") - 5.0) * I_5VL["armed"] + v12(F12["gate_on"], "typ") * IQ_78L05["typ"],
            max=(V12MAX - 4.75) * I_5VL["worst"] + V12MAX * IQ_78L05["max"])

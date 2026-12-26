@@ -7,6 +7,8 @@
 | +5V (buck), min / typ / max | 4.839 / 4.992 / 5.145 V | PS1, PS2 input 4.5 to 5.5 V | ok | LM5164 VREF 1.181-1.218 V; RLT and EVISUN B05xxS-1WR3 input range | the type 3 ripple injection adds about +0.06 V at 24 V in |
 | load on PS2 (+12V_L): idle / gate on / worst | 16 mA (19 %) / 35 mA (41 %) / 48 mA (57 %) | 10 to 100 % of 84 mA | ok | EVISUN B0512S-1WR3: 8.4 mA minimum load | sum of data-sheet supply currents; estimate |
 | +12V_L over load, part and +5V tolerance | 11.03 to 13.57 V (typ 12.27 V) | U20 6 to 18 V (20 V abs), U27 4.5 to 18 V (20 V abs), U26 4.5 to 36 V, U22 7.5 to 20 V in | ok | EVISUN envelope Fig. 1; SLUSDV5B 6.1/6.3; SLUSAY4D 8.1/8.3; UMW 78L05 |  |
+| capacitance PS1 must charge: on +5V_H / with +3V3_H behind U30 | 10.0 / 32.8 uF | RLT: 10 uF in its table of output capacitors, 'must not be too large' (note 3); no maximum given | at the table's value on the pin; 3.3 times it with U30's capacitors; no stated limit | RLT B0505S-1WR3, capacitor table and note 3 | for comparison EVISUN's sheet gives 2400 uF for its own B0505S-1WR3; known (the Dec 23 review, item 4); added on a last pass at 11:20 UTC |
+| capacitance PS2 must charge: on +12V_L / with +5V_L behind U22 | 13.3 / 24.8 uF | EVISUN: 560 uF at most (2.2 uF recommended) | ok | EVISUN B0512S-1WR3, selection table and table 1 | added on a last pass at 11:20 UTC |
 
 #### power
 
