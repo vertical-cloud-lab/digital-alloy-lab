@@ -1,0 +1,2960 @@
+{
+ "candidates": [
+  {
+   "key": "front",
+   "name": "Floor pedestal in front of the cone (where the cart's base was)",
+   "mount": "floor",
+   "base_mm": [
+    0.0,
+    -900.0,
+    162.0
+   ],
+   "h_mm": 400.0,
+   "stand_full": [
+    750.0,
+    -815.0,
+    224.0
+   ],
+   "stand_clean": [
+    750.0,
+    -985.0,
+    224.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 17.3,
+    "min_clear_mm": -45.0,
+    "tightest": "forearm to lid station fork (drop)",
+    "torque_pct": [
+     0,
+     39,
+     56,
+     40,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     128.0,
+     83.3,
+     21.5,
+     0.0,
+     0.0
+    ],
+    "reach_m": 0.654,
+    "reach_pct": 55,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 134.3
+    },
+    "links": {
+     "base": {
+      "mm": 305.0,
+      "to": "floor",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 170.6,
+      "to": "the pot it carries",
+      "at": "carry to stand"
+     },
+     "upper arm": {
+      "mm": -16.0,
+      "to": "lid in the station, with its valve",
+      "at": "down to the lane"
+     },
+     "elbow": {
+      "mm": -21.0,
+      "to": "lid in the station, with its valve",
+      "at": "down to the lane"
+     },
+     "forearm": {
+      "mm": -45.0,
+      "to": "lid station fork",
+      "at": "drop"
+     },
+     "wrist 1": {
+      "mm": -45.0,
+      "to": "pedestal",
+      "at": "down to the lane"
+     },
+     "wrist 2": {
+      "mm": -5.6,
+      "to": "pedestal",
+      "at": "carry to stand"
+     },
+     "wrist 3": {
+      "mm": -5.6,
+      "to": "pedestal",
+      "at": "carry to stand"
+     }
+    },
+    "h": 400.0,
+    "n_tasks": 12
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": -45.0,
+     "tightest": "forearm to lid station fork (drop)",
+     "torque_pct": [
+      0,
+      39,
+      56,
+      40,
+      0,
+      0
+     ],
+     "reach_pct": 55,
+     "n_tasks": 12
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": -45.0,
+     "tightest": "forearm to lid station fork (drop)",
+     "torque_pct": [
+      0,
+      40,
+      56,
+      40,
+      0,
+      0
+     ],
+     "reach_pct": 66,
+     "n_tasks": null
+    },
+    "800.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": -45.0,
+     "tightest": "forearm to lid station fork (drop)",
+     "torque_pct": [
+      0,
+      39,
+      56,
+      40,
+      0,
+      0
+     ],
+     "reach_pct": 78,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 132.4,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.949
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": true,
+     "clear_mm": 114.5,
+     "tightest": "forearm to furnace and lid",
+     "reach_m": 1.139
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 38.6,
+     "tightest": "wrist 3 to chamber (estimated)",
+     "reach_m": 1.101
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 126.3,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.695
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 126.3,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.625
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": true,
+     "clear_mm": 123.8,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.802
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": true,
+     "clear_mm": 29.3,
+     "tightest": "wrist 3 to door and stack",
+     "reach_m": 1.063
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": true,
+     "clear_mm": 121.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.049
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": true,
+     "clear_mm": 52.6,
+     "tightest": "wrist 3 to touchscreen",
+     "reach_m": 1.052
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 125.8,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.073
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": true,
+     "clear_mm": 121.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.127
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 121.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.149
+    }
+   ],
+   "blocks": {
+    "cup_by_hand": 0.24,
+    "lid_and_window": 0.08
+   },
+   "edges": {
+    "touchscreen": 0.02
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      -300.0,
+      -1200.0,
+      300.0,
+      -600.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      540.0,
+      -1110.0,
+      960.0,
+      -690.0
+     ]
+    ]
+   ],
+   "verdict": "fails",
+   "why": "the cup cycle doesn't solve, or a link hits something"
+  },
+  {
+   "key": "front_left",
+   "name": "Floor pedestal to the front left",
+   "mount": "floor",
+   "base_mm": [
+    -650.0,
+    -900.0,
+    362.0
+   ],
+   "h_mm": 600.0,
+   "stand_full": [
+    -1400.0,
+    -984.9999999999999,
+    424.0
+   ],
+   "stand_clean": [
+    -1400.0,
+    -814.9999999999999,
+    424.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 12.9,
+    "min_clear_mm": 55.8,
+    "tightest": "wrist 3 to lid station post (rise)",
+    "torque_pct": [
+     0,
+     50,
+     31,
+     36,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     164.3,
+     45.8,
+     19.3,
+     0.0,
+     0.0
+    ],
+    "reach_m": 1.091,
+    "reach_pct": 92,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 176.0
+    },
+    "links": {
+     "base": {
+      "mm": 465.4,
+      "to": "pot stand",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 416.9,
+      "to": "pot stand",
+      "at": "carry to the cone"
+     },
+     "upper arm": {
+      "mm": 121.9,
+      "to": "pedestal",
+      "at": "carry to stand"
+     },
+     "elbow": {
+      "mm": 220.9,
+      "to": "chamber (estimated)",
+      "at": "drop"
+     },
+     "forearm": {
+      "mm": 68.3,
+      "to": "pedestal",
+      "at": "tool in"
+     },
+     "wrist 1": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "rise"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "rise"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "rise"
+     }
+    },
+    "h": 600.0,
+    "n_tasks": 8
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 0.8,
+     "tightest": "wrist 3 to lid station fork (carry to stand)",
+     "torque_pct": [
+      0,
+      50,
+      31,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 85,
+     "n_tasks": null
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 55.8,
+     "tightest": "wrist 3 to lid station post (rise)",
+     "torque_pct": [
+      0,
+      50,
+      31,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 92,
+     "n_tasks": 8
+    },
+    "800.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 123.6,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.085
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": true,
+     "clear_mm": 116.5,
+     "tightest": "wrist 3 to furnace and lid",
+     "reach_m": 0.964
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": true,
+     "clear_mm": 129.0,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.879
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 38.0,
+     "tightest": "wrist 3 to chamber (estimated)",
+     "reach_m": 1.179
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 121.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.489
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 39.2,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.503
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": true,
+     "clear_mm": 131.1,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.5
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": true,
+     "clear_mm": 131.6,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.086
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    }
+   ],
+   "blocks": {
+    "door_and_stack": 0.082
+   },
+   "edges": {
+    "cup_by_hand": 0.04,
+    "lid_and_window": 0.04
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      -950.0,
+      -1200.0,
+      -350.0,
+      -600.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      -1610.0,
+      -1110.0,
+      -1190.0,
+      -689.9999999999999
+     ]
+    ]
+   ],
+   "verdict": "fair",
+   "why": "stands in the door and the stack; can't reach all of touchscreen"
+  },
+  {
+   "key": "front_right",
+   "name": "Floor pedestal to the front right",
+   "mount": "floor",
+   "base_mm": [
+    650.0,
+    -900.0,
+    362.0
+   ],
+   "h_mm": 600.0,
+   "stand_full": [
+    1400.0,
+    -815.0,
+    424.0
+   ],
+   "stand_clean": [
+    1400.0,
+    -985.0,
+    424.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 12.9,
+    "min_clear_mm": 55.8,
+    "tightest": "wrist 3 to lid station post (drop)",
+    "torque_pct": [
+     0,
+     50,
+     31,
+     36,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     164.2,
+     46.2,
+     19.3,
+     0.0,
+     0.0
+    ],
+    "reach_m": 1.098,
+    "reach_pct": 93,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 175.9
+    },
+    "links": {
+     "base": {
+      "mm": 465.4,
+      "to": "pot stand",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 416.9,
+      "to": "pot stand",
+      "at": "carry to stand"
+     },
+     "upper arm": {
+      "mm": 121.9,
+      "to": "pedestal",
+      "at": "carry to the cone"
+     },
+     "elbow": {
+      "mm": 255.3,
+      "to": "lid in the station, with its valve",
+      "at": "drop"
+     },
+     "forearm": {
+      "mm": 68.1,
+      "to": "lid station fork",
+      "at": "lock"
+     },
+     "wrist 1": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "drop"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "drop"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "drop"
+     }
+    },
+    "h": 600.0,
+    "n_tasks": 9
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 38.6,
+     "tightest": "wrist 3 to lid station fork (carry to the cone)",
+     "torque_pct": [
+      0,
+      50,
+      31,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 86,
+     "n_tasks": 7
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 55.8,
+     "tightest": "wrist 3 to lid station post (drop)",
+     "torque_pct": [
+      0,
+      50,
+      31,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 93,
+     "n_tasks": 9
+    },
+    "800.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": 55.5,
+     "tightest": "wrist 3 to lid station post (drop)",
+     "torque_pct": [
+      0,
+      47,
+      41,
+      36,
+      12,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 89.8,
+     "tightest": "forearm to furnace and lid",
+     "reach_m": 1.125
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 38.0,
+     "tightest": "wrist 3 to chamber (estimated)",
+     "reach_m": 1.068
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 125.2,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.176
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 125.2,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.17
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": true,
+     "clear_mm": 131.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.045
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": true,
+     "clear_mm": 52.6,
+     "tightest": "wrist 3 to touchscreen",
+     "reach_m": 0.988
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 132.1,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.79
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": true,
+     "clear_mm": 131.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.948
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 131.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.817
+    }
+   ],
+   "blocks": {
+    "touchscreen": 0.06
+   },
+   "edges": {
+    "cup_by_hand": 0.04
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      350.0,
+      -1200.0,
+      950.0,
+      -600.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      1190.0,
+      -1110.0,
+      1610.0,
+      -690.0
+     ]
+    ]
+   ],
+   "verdict": "fair",
+   "why": "stands in the touchscreen; can't reach all of furnace lid, chamber door"
+  },
+  {
+   "key": "far_front",
+   "name": "Floor pedestal further out in front",
+   "mount": "floor",
+   "base_mm": [
+    0.0,
+    -1250.0,
+    362.0
+   ],
+   "h_mm": 600.0,
+   "stand_full": [
+    750.0,
+    -1165.0,
+    424.0
+   ],
+   "stand_clean": [
+    750.0,
+    -1335.0,
+    424.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 12.9,
+    "min_clear_mm": 14.8,
+    "tightest": "forearm to lid station fork (unlock)",
+    "torque_pct": [
+     0,
+     53,
+     38,
+     40,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     176.5,
+     57.7,
+     21.5,
+     0.0,
+     0.0
+    ],
+    "reach_m": 1.06,
+    "reach_pct": 90,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 181.7
+    },
+    "links": {
+     "base": {
+      "mm": 465.4,
+      "to": "pot stand",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 457.8,
+      "to": "pot stand",
+      "at": "tool in"
+     },
+     "upper arm": {
+      "mm": 121.0,
+      "to": "pedestal",
+      "at": "tool in"
+     },
+     "elbow": {
+      "mm": 354.6,
+      "to": "lid in the station, with its valve",
+      "at": "tool out"
+     },
+     "forearm": {
+      "mm": 14.8,
+      "to": "lid station fork",
+      "at": "unlock"
+     },
+     "wrist 1": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "rise"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "rise"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "rise"
+     }
+    },
+    "h": 600.0,
+    "n_tasks": 6
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 18.4,
+     "tightest": "forearm to lid station fork (unlock)",
+     "torque_pct": [
+      0,
+      53,
+      40,
+      40,
+      0,
+      0
+     ],
+     "reach_pct": 82,
+     "n_tasks": 3
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 14.8,
+     "tightest": "forearm to lid station fork (unlock)",
+     "torque_pct": [
+      0,
+      53,
+      38,
+      40,
+      0,
+      0
+     ],
+     "reach_pct": 90,
+     "n_tasks": 6
+    },
+    "800.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 32.1,
+     "tightest": "forearm to lid station fork (rise)",
+     "torque_pct": [
+      0,
+      52,
+      46,
+      40,
+      0,
+      0
+     ],
+     "reach_pct": 99,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 132.4,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.075
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 1.5,
+     "tightest": "wrist 1 to chamber (estimated)",
+     "reach_m": 1.132
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 129.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.911
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 129.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.903
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": true,
+     "clear_mm": 127.6,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.036
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 125.6,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.147
+    }
+   ],
+   "blocks": {},
+   "edges": {
+    "cup_by_hand": 0.03
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      -300.0,
+      -1550.0,
+      300.0,
+      -950.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      540.0,
+      -1460.0,
+      960.0,
+      -1040.0
+     ]
+    ]
+   ],
+   "verdict": "fair",
+   "why": "can't reach all of furnace lid, chamber door, touchscreen"
+  },
+  {
+   "key": "far_front_right",
+   "name": "Floor pedestal further out, right of center",
+   "mount": "floor",
+   "base_mm": [
+    350.0,
+    -1200.0,
+    162.0
+   ],
+   "h_mm": 400.0,
+   "stand_full": [
+    1100.0,
+    -1115.0,
+    224.0
+   ],
+   "stand_clean": [
+    1100.0,
+    -1285.0,
+    224.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 12.9,
+    "min_clear_mm": 50.6,
+    "tightest": "wrist 1 to lid station post (slide in)",
+    "torque_pct": [
+     0,
+     53,
+     39,
+     39,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     175.7,
+     58.1,
+     21.0,
+     0.0,
+     0.0
+    ],
+    "reach_m": 1.038,
+    "reach_pct": 88,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 185.9
+    },
+    "links": {
+     "base": {
+      "mm": 305.0,
+      "to": "floor",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 416.8,
+      "to": "pot stand",
+      "at": "carry to the cone"
+     },
+     "upper arm": {
+      "mm": 121.9,
+      "to": "pedestal",
+      "at": "lock lid"
+     },
+     "elbow": {
+      "mm": 314.7,
+      "to": "lid in the station, with its valve",
+      "at": "slide in"
+     },
+     "forearm": {
+      "mm": 51.1,
+      "to": "lid station fork",
+      "at": "lock"
+     },
+     "wrist 1": {
+      "mm": 50.6,
+      "to": "lid station post",
+      "at": "slide in"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "slide in"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "slide in"
+     }
+    },
+    "h": 400.0,
+    "n_tasks": 5
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 50.6,
+     "tightest": "wrist 1 to lid station post (slide in)",
+     "torque_pct": [
+      0,
+      53,
+      39,
+      39,
+      0,
+      0
+     ],
+     "reach_pct": 88,
+     "n_tasks": 5
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 46.6,
+     "tightest": "forearm to lid station fork (lock)",
+     "torque_pct": [
+      0,
+      53,
+      39,
+      39,
+      0,
+      0
+     ],
+     "reach_pct": 95,
+     "n_tasks": 9
+    },
+    "800.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": 56.3,
+     "tightest": "forearm to lid station fork (lock)",
+     "torque_pct": [
+      0,
+      51,
+      47,
+      39,
+      6,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 1.5,
+     "tightest": "wrist 1 to chamber (estimated)",
+     "reach_m": 1.181
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 123.2,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.13
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 123.2,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.088
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 128.1,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.158
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 131.0,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.138
+    }
+   ],
+   "blocks": {},
+   "edges": {
+    "cup_by_hand": 0.04
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      50.0,
+      -1500.0,
+      650.0,
+      -900.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      890.0,
+      -1410.0,
+      1310.0,
+      -990.0
+     ]
+    ]
+   ],
+   "verdict": "fair",
+   "why": "can't reach all of furnace lid, chamber door, touchscreen"
+  },
+  {
+   "key": "front_left_out",
+   "name": "Floor pedestal to the front left, further out",
+   "mount": "floor",
+   "base_mm": [
+    -450.0,
+    -1050.0,
+    162.0
+   ],
+   "h_mm": 400.0,
+   "stand_full": [
+    -1200.0,
+    -1135.0,
+    224.0
+   ],
+   "stand_clean": [
+    -1200.0,
+    -965.0,
+    224.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 12.9,
+    "min_clear_mm": 53.4,
+    "tightest": "forearm to lid station fork (unlock)",
+    "torque_pct": [
+     0,
+     49,
+     31,
+     36,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     162.5,
+     47.1,
+     19.3,
+     0.0,
+     0.0
+    ],
+    "reach_m": 0.968,
+    "reach_pct": 82,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 174.0
+    },
+    "links": {
+     "base": {
+      "mm": 305.0,
+      "to": "floor",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 416.8,
+      "to": "pot stand",
+      "at": "carry to the cone"
+     },
+     "upper arm": {
+      "mm": 121.9,
+      "to": "pedestal",
+      "at": "slide in"
+     },
+     "elbow": {
+      "mm": 294.3,
+      "to": "chamber (estimated)",
+      "at": "slide in"
+     },
+     "forearm": {
+      "mm": 53.4,
+      "to": "lid station fork",
+      "at": "unlock"
+     },
+     "wrist 1": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "rise"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "rise"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "rise"
+     }
+    },
+    "h": 400.0,
+    "n_tasks": 8
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 53.4,
+     "tightest": "forearm to lid station fork (unlock)",
+     "torque_pct": [
+      0,
+      49,
+      31,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 82,
+     "n_tasks": 8
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 47.6,
+     "tightest": "forearm to lid station fork (unlock)",
+     "torque_pct": [
+      0,
+      50,
+      30,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 89,
+     "n_tasks": 8
+    },
+    "800.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 52.0,
+     "tightest": "forearm to lid station fork (unlock)",
+     "torque_pct": [
+      0,
+      48,
+      36,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 98,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 123.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.073
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": true,
+     "clear_mm": 116.5,
+     "tightest": "wrist 3 to furnace and lid",
+     "reach_m": 1.174
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": true,
+     "clear_mm": 132.4,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.147
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 1.5,
+     "tightest": "wrist 2 to chamber (estimated)",
+     "reach_m": 1.156
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 129.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.669
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 30.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.596
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": true,
+     "clear_mm": 132.3,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.822
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": true,
+     "clear_mm": 53.6,
+     "tightest": "wrist 1 to door and stack",
+     "reach_m": 1.048
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    }
+   ],
+   "blocks": {
+    "cup_by_hand": 0.075
+   },
+   "edges": {
+    "lid_and_window": 0.02
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      -750.0,
+      -1350.0,
+      -150.0,
+      -750.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      -1410.0,
+      -1260.0,
+      -990.0,
+      -840.0
+     ]
+    ]
+   ],
+   "verdict": "fair",
+   "why": "stands in the cup by hand; can't reach all of touchscreen"
+  },
+  {
+   "key": "front_right_out",
+   "name": "Floor pedestal to the front right, further out",
+   "mount": "floor",
+   "base_mm": [
+    450.0,
+    -1050.0,
+    362.0
+   ],
+   "h_mm": 600.0,
+   "stand_full": [
+    1200.0,
+    -965.0,
+    424.0
+   ],
+   "stand_clean": [
+    1200.0,
+    -1135.0,
+    424.0
+   ],
+   "cup": {
+    "ok": true,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 12.9,
+    "min_clear_mm": 46.2,
+    "tightest": "forearm to lid station fork (lock)",
+    "torque_pct": [
+     0,
+     50,
+     30,
+     36,
+     0,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     163.6,
+     44.9,
+     19.3,
+     0.0,
+     0.0
+    ],
+    "reach_m": 1.06,
+    "reach_pct": 89,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 175.1
+    },
+    "links": {
+     "base": {
+      "mm": 465.4,
+      "to": "pot stand",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 416.8,
+      "to": "pot stand",
+      "at": "carry to stand"
+     },
+     "upper arm": {
+      "mm": 121.9,
+      "to": "pedestal",
+      "at": "unlock"
+     },
+     "elbow": {
+      "mm": 286.6,
+      "to": "lid in the station, with its valve",
+      "at": "slide in"
+     },
+     "forearm": {
+      "mm": 46.2,
+      "to": "lid station fork",
+      "at": "lock"
+     },
+     "wrist 1": {
+      "mm": 55.5,
+      "to": "lid station post",
+      "at": "slide in"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "slide in"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "slide in"
+     }
+    },
+    "h": 600.0,
+    "n_tasks": 9
+   },
+   "heights": {
+    "400.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 52.2,
+     "tightest": "forearm to lid station fork (lock)",
+     "torque_pct": [
+      0,
+      49,
+      31,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 82,
+     "n_tasks": 8
+    },
+    "600.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 46.2,
+     "tightest": "forearm to lid station fork (lock)",
+     "torque_pct": [
+      0,
+      50,
+      30,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 89,
+     "n_tasks": 9
+    },
+    "800.0": {
+     "ok": true,
+     "smooth": true,
+     "min_clear_mm": 50.2,
+     "tightest": "forearm to lid station fork (lock)",
+     "torque_pct": [
+      0,
+      48,
+      38,
+      36,
+      0,
+      0
+     ],
+     "reach_pct": 99,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 122.4,
+     "tightest": "wrist 1 to furnace and lid",
+     "reach_m": 1.084
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 37.6,
+     "tightest": "forearm to blue cabinet",
+     "reach_m": 1.181
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 121.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.071
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 121.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.064
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": true,
+     "clear_mm": 131.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.96
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": true,
+     "clear_mm": 52.6,
+     "tightest": "wrist 3 to touchscreen",
+     "reach_m": 1.042
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 129.0,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.065
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": true,
+     "clear_mm": 131.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.024
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 131.9,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.904
+    }
+   ],
+   "blocks": {
+    "cup_by_hand": 0.075
+   },
+   "edges": {},
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      150.0,
+      -1350.0,
+      750.0,
+      -750.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      990.0,
+      -1260.0,
+      1410.0,
+      -840.0
+     ]
+    ]
+   ],
+   "verdict": "fair",
+   "why": "stands in the cup by hand; can't reach all of furnace lid, chamber door"
+  },
+  {
+   "key": "left",
+   "name": "Floor pedestal on the left, past the door",
+   "mount": "floor",
+   "base_mm": [
+    -1150.0,
+    -350.0,
+    162.0
+   ],
+   "h_mm": 400.0,
+   "stand_full": [
+    -1620.2260094890541,
+    -940.4341622907672,
+    224.0
+   ],
+   "stand_clean": [
+    -1740.434162290767,
+    -820.226009489054,
+    224.0
+   ],
+   "cup": {
+    "ok": false,
+    "reason": "no IK solution at the first pose",
+    "h": 400.0,
+    "n_tasks": 7
+   },
+   "heights": {
+    "400.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": 7
+    },
+    "600.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": null
+    },
+    "800.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 58.8,
+     "tightest": "wrist 1 to furnace and lid",
+     "reach_m": 1.073
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": true,
+     "clear_mm": 112.5,
+     "tightest": "wrist 3 to furnace and lid",
+     "reach_m": 1.094
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": true,
+     "clear_mm": 71.9,
+     "tightest": "elbow to door and stack",
+     "reach_m": 1.019
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 130.7,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.901
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 132.0,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.791
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": true,
+     "clear_mm": 128.8,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.726
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": true,
+     "clear_mm": 122.3,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 0.664
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    }
+   ],
+   "blocks": {
+    "door_and_stack": 0.09
+   },
+   "edges": {},
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      -1450.0,
+      -650.0,
+      -850.0,
+      -50.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      -1890.3300858899106,
+      -1090.3300858899106,
+      -1470.3300858899106,
+      -670.3300858899106
+     ]
+    ]
+   ],
+   "verdict": "fails",
+   "why": "the cup cycle doesn't solve, or a link hits something"
+  },
+  {
+   "key": "right",
+   "name": "Floor pedestal on the right, past the touchscreen",
+   "mount": "floor",
+   "base_mm": [
+    950.0,
+    -300.0,
+    162.0
+   ],
+   "h_mm": 400.0,
+   "stand_full": [
+    1540.434162290767,
+    -770.226009489054,
+    224.0
+   ],
+   "stand_clean": [
+    1420.2260094890541,
+    -890.4341622907672,
+    224.0
+   ],
+   "cup": {
+    "ok": false,
+    "smooth": true,
+    "frames": 195,
+    "max_step_deg": 26.3,
+    "min_clear_mm": -97.3,
+    "tightest": "forearm to the pot it carries (carry to stand)",
+    "torque_pct": [
+     0,
+     55,
+     39,
+     40,
+     3,
+     0
+    ],
+    "torque_Nm": [
+     0.0,
+     179.9,
+     57.8,
+     21.5,
+     1.5,
+     0.0
+    ],
+    "reach_m": 1.184,
+    "reach_pct": 100,
+    "wrench_static": {
+     "Fz_N": 392,
+     "Fxy_N": 0,
+     "Mz_Nm": 0.0,
+     "Mxy_Nm": 186.9
+    },
+    "links": {
+     "base": {
+      "mm": 305.0,
+      "to": "floor",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": 195.9,
+      "to": "heat exchanger (schematic)",
+      "at": "unlock"
+     },
+     "upper arm": {
+      "mm": 103.3,
+      "to": "pedestal",
+      "at": "slide in"
+     },
+     "elbow": {
+      "mm": 129.3,
+      "to": "the pot it carries",
+      "at": "carry to stand"
+     },
+     "forearm": {
+      "mm": -97.3,
+      "to": "the pot it carries",
+      "at": "carry to stand"
+     },
+     "wrist 1": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "drop"
+     },
+     "wrist 2": {
+      "mm": 56.7,
+      "to": "lid station post",
+      "at": "drop"
+     },
+     "wrist 3": {
+      "mm": 55.8,
+      "to": "lid station post",
+      "at": "drop"
+     }
+    },
+    "h": 400.0,
+    "n_tasks": 6
+   },
+   "heights": {
+    "400.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": -97.3,
+     "tightest": "forearm to the pot it carries (carry to stand)",
+     "torque_pct": [
+      0,
+      55,
+      39,
+      40,
+      3,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": 6
+    },
+    "600.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": -97.3,
+     "tightest": "forearm to the pot it carries (carry to stand)",
+     "torque_pct": [
+      0,
+      55,
+      39,
+      40,
+      10,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": null
+    },
+    "800.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": -97.3,
+     "tightest": "forearm to the pot it carries (carry to stand)",
+     "torque_pct": [
+      0,
+      55,
+      39,
+      40,
+      20,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 38.6,
+     "tightest": "wrist 3 to chamber (estimated)",
+     "reach_m": 0.975
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": true,
+     "clear_mm": 87.4,
+     "tightest": "forearm to touchscreen",
+     "reach_m": 1.13
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": true,
+     "clear_mm": 52.6,
+     "tightest": "wrist 3 to touchscreen",
+     "reach_m": 1.035
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 128.3,
+     "tightest": "upper arm to pedestal",
+     "reach_m": 1.06
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": true,
+     "clear_mm": 87.4,
+     "tightest": "forearm to touchscreen",
+     "reach_m": 1.015
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 87.4,
+     "tightest": "forearm to touchscreen",
+     "reach_m": 1.04
+    }
+   ],
+   "blocks": {},
+   "edges": {
+    "touchscreen": 0.045
+   },
+   "footprints": [
+    [
+     "pedestal and the arm parked over it",
+     [
+      650.0,
+      -600.0,
+      1250.0,
+      0.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      1270.3300858899106,
+      -1040.3300858899106,
+      1690.3300858899106,
+      -620.3300858899106
+     ]
+    ]
+   ],
+   "verdict": "fails",
+   "why": "the cup cycle doesn't solve, or a link hits something"
+  },
+  {
+   "key": "wall_right",
+   "name": "Wall or column mount on the right, the arm horizontal",
+   "mount": "wall",
+   "base_mm": [
+    1150.0,
+    -300.0,
+    462.0
+   ],
+   "h_mm": 700.0,
+   "stand_full": [
+    963.6121593216774,
+    -792.8332099679081,
+    674.0
+   ],
+   "stand_clean": [
+    816.3878406783228,
+    -707.8332099679081,
+    674.0
+   ],
+   "cup": {
+    "ok": false,
+    "smooth": false,
+    "frames": 195,
+    "max_step_deg": 44.7,
+    "min_clear_mm": -65.0,
+    "tightest": "elbow to pot stand (carry to stand)",
+    "torque_pct": [
+     33,
+     47,
+     57,
+     28,
+     40,
+     0
+    ],
+    "torque_Nm": [
+     107.7,
+     153.5,
+     85.4,
+     15.2,
+     21.5,
+     0.0
+    ],
+    "reach_m": 1.184,
+    "reach_pct": 100,
+    "wrench_static": {
+     "Fz_N": 0,
+     "Fxy_N": 392,
+     "Mz_Nm": 107.7,
+     "Mxy_Nm": 230.1
+    },
+    "links": {
+     "base": {
+      "mm": 145.3,
+      "to": "pot stand",
+      "at": "tool in"
+     },
+     "shoulder": {
+      "mm": -10.5,
+      "to": "pot stand",
+      "at": "carry to the cone"
+     },
+     "upper arm": {
+      "mm": -60.0,
+      "to": "pot stand",
+      "at": "carry to stand"
+     },
+     "elbow": {
+      "mm": -65.0,
+      "to": "pot stand",
+      "at": "carry to stand"
+     },
+     "forearm": {
+      "mm": -45.0,
+      "to": "pot stand",
+      "at": "carry to stand"
+     },
+     "wrist 1": {
+      "mm": -45.0,
+      "to": "wall",
+      "at": "tool in"
+     },
+     "wrist 2": {
+      "mm": -45.0,
+      "to": "wall",
+      "at": "tool out"
+     },
+     "wrist 3": {
+      "mm": -12.0,
+      "to": "wall",
+      "at": "tool out"
+     }
+    },
+    "h": 700.0,
+    "n_tasks": 6
+   },
+   "heights": {
+    "700.0": {
+     "ok": false,
+     "smooth": false,
+     "min_clear_mm": -65.0,
+     "tightest": "elbow to pot stand (carry to stand)",
+     "torque_pct": [
+      33,
+      47,
+      57,
+      28,
+      40,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": 6
+    },
+    "900.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": -65.0,
+     "tightest": "elbow to pot stand (carry to stand)",
+     "torque_pct": [
+      32,
+      47,
+      56,
+      26,
+      40,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": null
+    },
+    "1100.0": {
+     "ok": false,
+     "smooth": true,
+     "min_clear_mm": -65.0,
+     "tightest": "elbow to pot stand (carry to stand)",
+     "torque_pct": [
+      31,
+      45,
+      50,
+      25,
+      40,
+      0
+     ],
+     "reach_pct": 100,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 38.6,
+     "tightest": "wrist 3 to chamber (estimated)",
+     "reach_m": 0.921
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": false,
+     "clear_mm": null,
+     "tightest": "",
+     "reach_m": null
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": true,
+     "clear_mm": 135.7,
+     "tightest": "upper arm to wall",
+     "reach_m": 0.883
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": true,
+     "clear_mm": 52.6,
+     "tightest": "wrist 3 to touchscreen",
+     "reach_m": 1.125
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 135.7,
+     "tightest": "upper arm to wall",
+     "reach_m": 0.798
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": true,
+     "clear_mm": 135.7,
+     "tightest": "upper arm to wall",
+     "reach_m": 1.104
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 135.7,
+     "tightest": "upper arm to wall",
+     "reach_m": 0.817
+    }
+   ],
+   "blocks": {},
+   "edges": {
+    "touchscreen": 0.037
+   },
+   "footprints": [
+    [
+     "the arm parked against the wall, 0.4-1.6 m up",
+     [
+      700.0,
+      -600.0,
+      1150.0,
+      0.0
+     ]
+    ],
+    [
+     "pot stand (a wall shelf)",
+     [
+      680.0000000000001,
+      -960.3332099679081,
+      1100.0,
+      -540.3332099679081
+     ]
+    ]
+   ],
+   "verdict": "fails",
+   "why": "the cup cycle doesn't solve, or a link hits something"
+  },
+  {
+   "key": "overhead",
+   "name": "Overhead, hanging from a frame over the front",
+   "mount": "ceiling",
+   "base_mm": [
+    0.0,
+    -650.0,
+    1462.0
+   ],
+   "h_mm": 1700.0,
+   "stand_full": [
+    700.0,
+    -565.0,
+    674.0
+   ],
+   "stand_clean": [
+    700.0,
+    -735.0,
+    674.0
+   ],
+   "cup": {
+    "ok": false,
+    "reason": "no IK solution at the first pose",
+    "h": 1700.0,
+    "n_tasks": 13
+   },
+   "heights": {
+    "1700.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": 13
+    },
+    "1900.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": null
+    },
+    "2100.0": {
+     "ok": false,
+     "smooth": null,
+     "min_clear_mm": null,
+     "tightest": null,
+     "torque_pct": null,
+     "reach_pct": null,
+     "n_tasks": null
+    }
+   },
+   "tasks": [
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, closed",
+     "reachable": true,
+     "clear_mm": 106.8,
+     "tightest": "forearm to overhead beam",
+     "reach_m": 0.317
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 50\u00b0 open",
+     "reachable": true,
+     "clear_mm": 37.0,
+     "tightest": "forearm to overhead beam",
+     "reach_m": 0.501
+    },
+    {
+     "task": "lid",
+     "name": "furnace lid: knob, lid 105\u00b0 open",
+     "reachable": true,
+     "clear_mm": 31.5,
+     "tightest": "forearm to overhead beam",
+     "reach_m": 0.711
+    },
+    {
+     "task": "latch",
+     "name": "latch lever, on the furnace's right face",
+     "reachable": true,
+     "clear_mm": 30.8,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.749
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 1",
+     "reachable": true,
+     "clear_mm": 132.2,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.582
+    },
+    {
+     "task": "door",
+     "name": "door: swing bolt's knob 2",
+     "reachable": true,
+     "clear_mm": 132.2,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.72
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 45\u00b0 open",
+     "reachable": true,
+     "clear_mm": 131.6,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.768
+    },
+    {
+     "task": "door",
+     "name": "door: front edge, 90\u00b0 open",
+     "reachable": true,
+     "clear_mm": 114.2,
+     "tightest": "wrist 3 to door and stack",
+     "reach_m": 1.122
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: center",
+     "reachable": true,
+     "clear_mm": 126.2,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.527
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: left edge",
+     "reachable": true,
+     "clear_mm": 52.6,
+     "tightest": "wrist 3 to touchscreen",
+     "reach_m": 0.498
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: right edge",
+     "reachable": true,
+     "clear_mm": 120.8,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.603
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: top",
+     "reachable": true,
+     "clear_mm": 126.2,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.547
+    },
+    {
+     "task": "touchscreen",
+     "name": "touchscreen: bottom",
+     "reachable": true,
+     "clear_mm": 126.2,
+     "tightest": "upper arm to overhead beam",
+     "reach_m": 0.527
+    }
+   ],
+   "blocks": {
+    "cup_by_hand": 0.36,
+    "lid_and_window": 0.18,
+    "touchscreen": 0.101
+   },
+   "edges": {},
+   "footprints": [
+    [
+     "the arm parked under its frame, down to head height",
+     [
+      -300.0,
+      -950.0,
+      300.0,
+      -350.0
+     ]
+    ],
+    [
+     "the frame's two posts",
+     [
+      -1550.0,
+      -750.0,
+      -1350.0,
+      -550.0
+     ]
+    ],
+    [
+     "",
+     [
+      1350.0,
+      -750.0,
+      1550.0,
+      -550.0
+     ]
+    ],
+    [
+     "pot stand",
+     [
+      490.0,
+      -860.0,
+      910.0,
+      -440.0
+     ]
+    ]
+   ],
+   "verdict": "fails",
+   "why": "the cup cycle doesn't solve, or a link hits something"
+  }
+ ],
+ "tasks": [
+  "furnace lid: knob, closed",
+  "furnace lid: knob, lid 50\u00b0 open",
+  "furnace lid: knob, lid 105\u00b0 open",
+  "latch lever, on the furnace's right face",
+  "door: swing bolt's knob 1",
+  "door: swing bolt's knob 2",
+  "door: front edge, 45\u00b0 open",
+  "door: front edge, 90\u00b0 open",
+  "touchscreen: center",
+  "touchscreen: left edge",
+  "touchscreen: right edge",
+  "touchscreen: top",
+  "touchscreen: bottom"
+ ],
+ "zones": {
+  "cup_by_hand": [
+   -450.0,
+   -1000.0,
+   450.0,
+   -250.0
+  ],
+  "lid_and_window": [
+   -550.0,
+   -800.0,
+   100.0,
+   -250.0
+  ],
+  "touchscreen": [
+   250.0,
+   -750.0,
+   750.0,
+   -150.0
+  ],
+  "door_and_stack": [
+   -1000.0,
+   -750.0,
+   -403.0,
+   450.0
+  ]
+ },
+ "ur_rule": {
+  "Mz_Nm": 3300,
+  "Fz_N": 1633
+ },
+ "recommended": "front_left_out"
+}

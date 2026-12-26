@@ -1,0 +1,69 @@
+{
+ "weight_of_loaded_pot_N": 47.0,
+ "vacuum_force_up_on_pot_N": {
+  "radial d80": 498.0,
+  "face d84": 549.0
+ },
+ "1_actuated_triclamp": {
+  "separating_N": {
+   "run": 97.0,
+   "relief": 519.0,
+   "design": 779.0
+  },
+  "hand_clamp_axial_N": {
+   "1 N m on the wing nut": 3033.0,
+   "2 N m": 6067.0
+  },
+  "band_tension_for_2Nm_N": 1050.0,
+  "note": "A PTFE tri-clamp gasket seals by being crushed; an actuator has to give the band about 0.5-1 kN of tension, like a hand on the wing nut. A spring-closed, air-opened clamp holds when air is lost, but the cell has no compressed air (byu-vcl notes/atomizer_automation.md)."
+ },
+ "2_twist_collar_radial_oring": {
+  "separating_N": {
+   "run": 75.0,
+   "relief": 402.0,
+   "design": 603.0
+  },
+  "hold_N": 734.2,
+  "pin_d_mm": 6.0,
+  "n_pins": 3,
+  "pin_shear_MPa": 8.655,
+  "helix_deg": 10.7,
+  "twist_deg": 45.0,
+  "lift_mm": 7.0,
+  "insertion_N": [
+   110.1,
+   198.8
+  ],
+  "lock_torque_Nm": [
+   2.517,
+   6.591
+  ],
+  "unlock_torque_vented_Nm": [
+   3.654,
+   8.853
+  ],
+  "cannot_open_above_bar_g": 0.32,
+  "note": "The helix draws the spigot 7 mm through the O-ring while the collar turns 45 deg, so the arm pushes only the pot's weight and turns 2.5-6.6 N m, inside the UR10e flange sensor's 10 N m range. The pins hold pressure and weight; at the end they drop 1 mm into a notch, so the collar can't be turned back with a 9 N m limit while the chamber is above about +0.3 bar (handcalcs_r.py)."
+ },
+ "3_lift_yoke_face_oring": {
+  "separating_N": {
+   "run": 83.0,
+   "relief": 443.0,
+   "design": 665.0
+  },
+  "oring_squeeze_N": 475.0,
+  "needed_N": 1187.0,
+  "spring_set_N": 1781.0,
+  "note": "Springs (disc-spring stacks on two guide rods) hold the yoke up; a cam lever or an electric actuator pulls it down against them to release. The springs keep it shut when power is lost."
+ },
+ "4_latches_face_oring": {
+  "separating_N": {
+   "run": 83.0,
+   "relief": 443.0,
+   "design": 665.0
+  },
+  "needed_N": 1187.0,
+  "per_latch_N": 396.0,
+  "note": "Each latch's preload is set by its hook; over-center latches stay shut without power. One arm can't hold the pot up and flip the first latch, so the robot version needs a second arm or a pre-catch."
+ }
+}
