@@ -113,8 +113,10 @@ anything, and the first version of this report left them out:
 | The Pico | Erratum E9: on an A2 chip a pad with its input on sources about 120 µA | the best-practices review, round 5 (C2) |
 | C82 | 100 nF at U20's output-side supply pin. TI's tables are taken with 1 µF there, and its layout section suggests about 10 µF with 100 nF. The rail also has C34 and three 1 µF parts, and U20 drives only a 14.7 kΩ divider, so I see no consequence | not raised in the reviews I read; how near C34 sits is the board review's |
 
-Three earlier reviews asked for a scope on `+3V3_H` at bring-up (clean start, no oscillation, a load step). That
-check is in neither the kit nor the bench list today: no step reads TP30 (item 8).
+Three earlier reviews asked for a scope on `+3V3_H` at bring-up (clean start, no oscillation, a load step). The
+kit's step 1 reads TP30 on a meter (3.3 V) and looks at D7, which shows a PS1 that did not start. No step in the
+kit or the bench list puts a scope on it, and J2 is unplugged throughout, so an oscillation, a slow start or a sag
+under the drivers' load would pass (item 8).
 
 ### Item 2. Every IC pin
 
@@ -257,7 +259,7 @@ test, with these exceptions:
 
 - **Cannot be tested with those tools:** the isolation barriers' withstand, and the fuse and surge parts beyond
   their presence.
-- **Can be, but no list has the step:** J2's link and the head-side supply behind it (B-1), the maximum gate time
+- **Can be, but no list has the step:** J2's link (B-1), a scope on the head-side supply, the maximum gate time
   with JP2 fitted (B-3), reverse polarity at J1, and a meter across the head's and the field's barriers.
 - **In the bench list, but neither firmware can run it:** the set-point clamp against a full-scale DAC, and with it
   any reading of the 0-10 V output above 0 V (B-2). It needs one test command in the firmware.
@@ -275,7 +277,7 @@ The bench list already has the tests my cold list called missing.
 | The two dividers | bench steps 7b and 8, as ratios | a good U20 reads about 0 V when locked out, so TI's 2.1 V itself can't be provoked |
 | `LASER_PG` | bench step 4 | |
 | The set-point clamp, and the 0-10 V output at all | the bench list's rule for every run (AOUT under 0.15 V whenever ARM is low and `+5V_L` is 4.6 V or more), and step 7b, "if the firmware can set the DAC while disarmed" | with the DAC at 0 the rule passes whether the clamp holds or not (it does find a bridge that puts `NARM` on the op-amp's input). **Neither firmware can set the DAC while disarmed: the kit never writes it and PR 556's sends 0 outside a list. Needs one test command (B-2)** |
-| J2's drivers and receiver, and the head-side supply | none: no step reads TP30 or looks at D7, so a PS1 that did not start (L8) would first show at the machine | **a meter on TP30 at first power-up, a scope on each pair, and a plug that loops CLK back to STATUS (B-1)** |
+| J2's drivers and receiver, and the head-side supply | the supply only, as a DC value: the kit's step 1 reads TP30 on a meter and looks at D7, so a PS1 that did not start (L8) shows there. The pairs carry frames with J2 unplugged; nothing loads or scopes them | **a scope on each pair and on TP30, and a plug that loops CLK back to STATUS (B-1)** |
 | Reverse polarity at J1 | none | a bench supply reversed at 0.05 A, board out of its box |
 | The isolation barriers | bench step 0, as "open on a meter", for the laser barrier only (TP3 to TP45) | the head's and the field's barriers have no step; **withstand can't be tested with these tools;** PS1 is rated 1000 VDC |
 | Fuse and surge parts | by eye | **presence only** |
@@ -539,6 +541,10 @@ writes `second/results.json`. None of the repo's own check scripts was run.
   bring-up answer said "except five" and miscounted; and one cell of [`out/gate_supply.md`](out/gate_supply.md) said
   an open R32 shows at once, where it is latent. The cold list is left as pushed, with a dated note for the first of
   these.
+- **One error after that fact-check, mine, caught within ten minutes.** At 11:21 and 11:26 UTC I pushed text (and
+  one commit message) saying that no bench step reads the head-side supply at TP30. The kit's step 1 does, on a
+  meter. I had searched an older copy of the checklist. What stands is narrower: nothing scopes or loads that
+  supply. Corrected at 11:29 UTC.
 
 **Order round 6 as it is.** From the circuit's side nothing needs to change first; the laser's input must be
 measured before J3 is plugged into it, and the bench list in `ROUNDS.md` run on every board before that.
