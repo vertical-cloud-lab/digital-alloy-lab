@@ -8,6 +8,8 @@ Dividers from `design.py`: R12/R39 = 2.2k/10k, R31/R33 = 10k/4.7k. Grid: +3V3 0 
 - Highest GATE_IN while the logic is unknown or low: 1.32 V; U20 needs at least 1.6 V to turn on, and is locked out below 2.35 V of +3V3 in any case.
 - Highest GATE_L with U20 locked out or unpowered (TI's 2.1 V bound): 0.68 V; U27 may read 1.0 V or more as high. Margin 0.32 V.
 
+- The same sweep with U20's input judged against its falling threshold (0.8 V, a gate that was on a moment before): **0** of 1091496.
+
 ## 2. A real request, armed: where the gate is promised, and where it may or may not come
 
 - With +5V_L in regulation (+12V_L at 7 V or more): promised for +3V3 2.85 to 3.60 V, +12V_L 7.90 to 16.00 V, +5V_L 5.00 to 5.00 V.
@@ -32,7 +34,8 @@ Dividers from `design.py`: R12/R39 = 2.2k/10k, R31/R33 = 10k/4.7k. Grid: +3V3 0 
 | R33 short | no | nowhere | yes (no gate at all) |
 | R32 open | no | nowhere | yes (never armed at U27: no gate at all) |
 | U21 output stuck low | no | nowhere | no (U27 always sees armed; only U20 holds the gate off) |
-| U20 pins 7-8 bridged | **yes** | +3V3 0.00 to 3.60 V, +12V_L 3.50 to 16.00 V, +5V_L 0.00 to 5.50 V | yes (gate on whenever armed: seen at first arm with the laser off) |
+
+U20's pins 7 and 8 bridged (output to +12V_L) is not a row here. It is not a level question: U20's own output stage then loads PS2, and what +12V_L settles at depends on PS2's short-circuit current and on U20's pull-down above TI's one test point (2.1 V at 200 mA). Neither is in a data sheet. If +12V_L stays under 3.45 V, U27 is locked out and the gate is off; a meter from U20 pin 7 to TP40 finds the bridge before power.
 
 Rows that say yes for R31 short and R33 open rest on TI's 2.1 V figure, which is measured with 200 mA pushed into the output. Nothing on this board pushes current into U20's output, so the real level is near 0 V; the divider is what makes that true on paper, and those two faults take the paper margin away without changing what a meter would read.
 

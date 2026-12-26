@@ -99,9 +99,7 @@ def gate(v33, v12, v5l, request, armed, was_on=False, fault=None):
     vdd_can, vdd_must = v12 >= U20_VDD_OFF_MIN, v12 >= U20_VDD_ON_MAX
     in_can = gin[1] >= (U20_VINL_MIN if was_on else U20_VINH_MIN)
     in_must = gin[0] >= U20_VINH_MAX
-    if fault == "U20 pins 7-8 bridged":
-        out = (v12, v12)
-    elif vcci_can and vdd_can and in_can:
+    if vcci_can and vdd_can and in_can:
         out = ((v12 - 0.05) if (vcci_must and vdd_must and in_must) else 0.0, v12)
     elif vcci_must and vdd_must:
         out = (0.0, 0.05)                                 # enabled and driven low
@@ -171,6 +169,9 @@ def box(hits):
     return f"+3V3 {f(0)}, +12V_L {f(1)}, +5V_L {f(2)}"
 
 
+if __name__ != "__main__":
+    raise ImportError("report part skipped on import")          # gate_compare.py catches this and keeps the model
+
 out = []
 w = out.append
 w("# The laser gate at every supply voltage (round 6)\n")
@@ -187,6 +188,11 @@ w(f"- Highest GATE_IN while the logic is unknown or low: {worst['GATE_IN']:.2f} 
   f"{U20_VINH_MIN} V to turn on, and is locked out below {U20_VCCI_OFF_MIN} V of +3V3 in any case.")
 w(f"- Highest GATE_L with U20 locked out or unpowered (TI's 2.1 V bound): {worst['GATE_L']:.2f} V; U27 may read "
   f"{U27_VIL_MIN} V or more as high. Margin {U27_VIL_MIN - worst['GATE_L']:.2f} V.\n")
+
+hits_was, n_was, _ = sweep(request=False, was_on=True)
+fail |= bool(hits_was)
+w(f"- The same sweep with U20's input judged against its falling threshold (0.8 V, a gate that was on a moment "
+  f"before): **{len(hits_was)}** of {n_was}.\n")
 
 w("## 2. A real request, armed: where the gate is promised, and where it may or may not come\n")
 must_pts, maybe_pts = [], []
@@ -223,12 +229,15 @@ SHOWS = {
     "R33 short": "yes (no gate at all)",
     "R32 open": "yes (never armed at U27: no gate at all)",
     "U21 output stuck low": "no (U27 always sees armed; only U20 holds the gate off)",
-    "U20 pins 7-8 bridged": "yes (gate on whenever armed: seen at first arm with the laser off)",
 }
 for f in SHOWS:
     h, _, _ = sweep(request=False, fault=f)
     w(f"| {f} | {'**yes**' if h else 'no'} | {box(h)} | {SHOWS[f]} |")
 w("")
+w("U20's pins 7 and 8 bridged (output to +12V_L) is not a row here. It is not a level question: U20's own output "
+  "stage then loads PS2, and what +12V_L settles at depends on PS2's short-circuit current and on U20's pull-down "
+  "above TI's one test point (2.1 V at 200 mA). Neither is in a data sheet. If +12V_L stays under 3.45 V, U27 is "
+  "locked out and the gate is off; a meter from U20 pin 7 to TP40 finds the bridge before power.\n")
 w("Rows that say yes for R31 short and R33 open rest on TI's 2.1 V figure, which is measured with 200 mA pushed "
   "into the output. Nothing on this board pushes current into U20's output, so the real level is near 0 V; the "
   "divider is what makes that true on paper, and those two faults take the paper margin away without changing "
