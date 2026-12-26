@@ -1,0 +1,4479 @@
+{
+ "A1": {
+  "lcsc": "C41407547",
+  "lib": "COMM-SMD_L51.0-W21.0-P2.54_SC0916",
+  "lib_pads": 49,
+  "board_pads": 49,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 46,
+   "lands_on_other_net": 3,
+   "worst_offset": 1.027
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   -0.0
+  ],
+  "pins": {
+   "TP6": "TP6",
+   "TP5": "TP5",
+   "TP4": "TP4",
+   "TP3": "TP3",
+   "TP2": "TP2",
+   "TP1": "TP1",
+   "40": "VBUS",
+   "39": "VSYS",
+   "38": "GND",
+   "37": "3V3_EN",
+   "36": "3V3(OUT)",
+   "35": "ADC_VREF",
+   "34": "GP28_ADC2",
+   "33": "GND_AGND",
+   "32": "GP27_ADC1_I2C1SCL",
+   "31": "GP26_ADC0_I2C1SDA",
+   "30": "RUN",
+   "29": "GP22",
+   "28": "GND",
+   "27": "GP21_I2C0SCL",
+   "26": "GP20_I2C0SDA",
+   "25": "GP19_SPI0TX_I2C1SCL",
+   "24": "GP18_SPI0SCK_I2C1SDA",
+   "23": "GND",
+   "22": "GP17_SPI0CSn_UART0TX",
+   "21": "GP16_SPI0RX_UART0RX",
+   "20": "GP15_SPI1TX_I2C1SCL",
+   "19": "GP14_SPI1SCK_I2C1SDA",
+   "18": "GND",
+   "17": "GP13_SPI1CSn_I2C0SCL_UART0RX",
+   "16": "GP12_SPI1RX_I2C0SDA_UART0TX",
+   "15": "GP11_SPI1TX_I2C1SCL",
+   "14": "GP10_SPI1SCK_I2C1SDA",
+   "13": "GND",
+   "12": "GP9_SPI1CSn_I2C0SCL_UART1RX",
+   "11": "GP8_SPI1RX_I2C0SDA_UART1TX",
+   "10": "GP7_SPI0TX_I2C1SCL",
+   "9": "GP6_SPI0SCK_I2C1SDA",
+   "8": "GND",
+   "7": "GP5_SPI0CSn_I2C0SCL_UART1RX",
+   "6": "GP4_SPI0RX_I2C0SDA_UART1TX",
+   "5": "GP3_SPI0TX_I2C1SCL",
+   "4": "GP2_SPI0SCK_I2C1SDA",
+   "3": "GND",
+   "2": "GP1_SPI0CSn_I2C0SCL_UART0RX",
+   "1": "GP0_SPI0RX_I2C0SDA_UART0TX",
+   "41": "SWDIO",
+   "42": "GND",
+   "43": "SWCLK"
+  },
+  "ok": false
+ },
+ "C1": {
+  "lcsc": "C45162",
+  "lib": "CAP-SMD_BD10.0-L10.3-W10.3-LS11.3-FD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.5
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C2": {
+  "lcsc": "C55151",
+  "lib": "C1210",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.042
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C3": {
+  "lcsc": "C55151",
+  "lib": "C1210",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.042
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C4": {
+  "lcsc": "C12891",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C5": {
+  "lcsc": "C12891",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C6": {
+  "lcsc": "C1604",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C7": {
+  "lcsc": "C1613",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C8": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C10": {
+  "lcsc": "C15850",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C14": {
+  "lcsc": "C106246",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C15": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C16": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C17": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C18": {
+  "lcsc": "C15850",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C19": {
+  "lcsc": "C15850",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C20": {
+  "lcsc": "C12891",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C22": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C23": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C24": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C25": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C26": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C27": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C28": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C29": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C30": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C31": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C32": {
+  "lcsc": "C9192",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C33": {
+  "lcsc": "C15850",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C34": {
+  "lcsc": "C15850",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C35": {
+  "lcsc": "C28323",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C36": {
+  "lcsc": "C15850",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C37": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C38": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C39": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C40": {
+  "lcsc": "C28323",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C41": {
+  "lcsc": "C28323",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C42": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C43": {
+  "lcsc": "C106246",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C44": {
+  "lcsc": "C1653",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C45": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C46": {
+  "lcsc": "C28323",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C47": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C48": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C49": {
+  "lcsc": "C28323",
+  "lib": "C0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C50": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C52": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C53": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C54": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C60": {
+  "lcsc": "C1848",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C61": {
+  "lcsc": "C1848",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C62": {
+  "lcsc": "C342695",
+  "lib": "C1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.118
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "C63": {
+  "lcsc": "C106246",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C64": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C65": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C66": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C67": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C68": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C69": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C70": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C71": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C72": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C81": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "C82": {
+  "lcsc": "C14663",
+  "lib": "C0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.075
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "D1": {
+  "lcsc": "C14996",
+  "lib": "SMA_L4.3-W2.6-LS5.2-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.2
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D2": {
+  "lcsc": "C135085",
+  "lib": "SMB_L4.6-W3.6-LS5.3-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.211
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D3": {
+  "lcsc": "C8598",
+  "lib": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.05
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "-",
+   "2": "+"
+  },
+  "ok": true
+ },
+ "D4": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D5": {
+  "lcsc": "C2286",
+  "lib": "LED-SMD_L1.6-W0.8-R-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 0,
+   "lands_on_other_net": 2,
+   "worst_offset": 0.037
+  },
+  "best_extra_turn": 180,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "K",
+   "1": "A"
+  },
+  "ok": false
+ },
+ "D6": {
+  "lcsc": "C2287",
+  "lib": "LED0603-R-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 0,
+   "lands_on_other_net": 2,
+   "worst_offset": 0.037
+  },
+  "best_extra_turn": 180,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "K",
+   "1": "A"
+  },
+  "ok": false
+ },
+ "D7": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D8": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D9": {
+  "lcsc": "C2286",
+  "lib": "LED-SMD_L1.6-W0.8-R-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 0,
+   "lands_on_other_net": 2,
+   "worst_offset": 0.038
+  },
+  "best_extra_turn": 180,
+  "origin_minus_pad_center": [
+   -0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "K",
+   "1": "A"
+  },
+  "ok": false
+ },
+ "D10": {
+  "lcsc": "C113957",
+  "lib": "SMA_L4.4-W2.6-LS5.0-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.193
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "C"
+  },
+  "ok": true
+ },
+ "D11": {
+  "lcsc": "C113958",
+  "lib": "SMA_L4.4-W2.6-LS5.0-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.193
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "D20": {
+  "lcsc": "C32677",
+  "lib": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.219
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "A1",
+   "3": "K",
+   "2": "A1"
+  },
+  "ok": true
+ },
+ "D21": {
+  "lcsc": "C32677",
+  "lib": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.219
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "A1",
+   "3": "K",
+   "2": "A1"
+  },
+  "ok": true
+ },
+ "D22": {
+  "lcsc": "C32677",
+  "lib": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.219
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "A1",
+   "3": "K",
+   "2": "A1"
+  },
+  "ok": true
+ },
+ "D23": {
+  "lcsc": "C32677",
+  "lib": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.219
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "A1",
+   "3": "K",
+   "2": "A1"
+  },
+  "ok": true
+ },
+ "D25": {
+  "lcsc": "C32677",
+  "lib": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.219
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "A1",
+   "3": "K",
+   "2": "A1"
+  },
+  "ok": true
+ },
+ "D41": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D42": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D43": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D51": {
+  "lcsc": "C81598",
+  "lib": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.085
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D52": {
+  "lcsc": "C81598",
+  "lib": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.085
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D53": {
+  "lcsc": "C81598",
+  "lib": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.085
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D54": {
+  "lcsc": "C81598",
+  "lib": "SOD-123F_L2.7-W1.6-LS3.8-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.085
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D60": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D61": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "D62": {
+  "lcsc": "C12624",
+  "lib": "LED0603-RD",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.039
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "A",
+   "1": "K"
+  },
+  "ok": true
+ },
+ "F1": {
+  "lcsc": "C151135",
+  "lib": "F1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.045
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "J1": {
+  "lcsc": "C441204",
+  "lib": "CONN-TH_2P-P5.08_KF2EDGR-5.08-2P",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "J2": {
+  "lcsc": "C77838",
+  "lib": "DSUB-TH_DS1037-25FNAKT74-0CC",
+  "lib_pads": 27,
+  "board_pads": 27,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 25,
+   "lands_on_other_net": 2,
+   "worst_offset": 0.03
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4",
+   "5": "5",
+   "6": "6",
+   "7": "7",
+   "8": "8",
+   "9": "9",
+   "10": "10",
+   "11": "11",
+   "12": "12",
+   "13": "13",
+   "14": "14",
+   "15": "15",
+   "16": "16",
+   "17": "17",
+   "18": "18",
+   "19": "19",
+   "20": "20",
+   "21": "21",
+   "22": "22",
+   "23": "23",
+   "24": "24",
+   "25": "25",
+   "26": "26",
+   "27": "27"
+  },
+  "ok": false
+ },
+ "J3": {
+  "lcsc": "C441184",
+  "lib": "CONN-TH_4P-P3.81_KF2EDGR-3.81-4P",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4"
+  },
+  "ok": true
+ },
+ "J4": {
+  "lcsc": "C441185",
+  "lib": "CONN-TH_5P-P3.81_KF2EDGR-3.81-5P",
+  "lib_pads": 5,
+  "board_pads": 5,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 5,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2",
+   "3": "3",
+   "4": "4",
+   "5": "5"
+  },
+  "ok": true
+ },
+ "J9": {
+  "lcsc": "C492401",
+  "lib": "HDR-TH_2P-P2.54-V-M",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "JP1": {
+  "lcsc": "C492401",
+  "lib": "HDR-TH_2P-P2.54-V-M",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "JP2": {
+  "lcsc": "C492401",
+  "lib": "HDR-TH_2P-P2.54-V-M",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "ok": true
+ },
+ "L1": {
+  "lcsc": "C83451",
+  "lib": "IND-SMD_L6.0-W6.0",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.25
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "PS1": {
+  "lcsc": "C512048",
+  "lib": "PWRM-TH_BXXXXS-1WR3",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "-Vin",
+   "2": "+Vin",
+   "3": "0V",
+   "4": "+Vo"
+  },
+  "ok": true
+ },
+ "PS2": {
+  "lcsc": "C7465188",
+  "lib": "PWRM-TH_B0512S-1WR3_C3019592",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "-Vin",
+   "2": "+Vin",
+   "3": "-Vout",
+   "4": "+Vout"
+  },
+  "ok": true
+ },
+ "Q1": {
+  "lcsc": "C8545",
+  "lib": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.083
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "3": "D",
+   "1": "G",
+   "2": "S"
+  },
+  "ok": true
+ },
+ "R1": {
+  "lcsc": "C25967",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R2": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R3": {
+  "lcsc": "C25967",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R4": {
+  "lcsc": "C25803",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R5": {
+  "lcsc": "C2930064",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R6": {
+  "lcsc": "C25803",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R7": {
+  "lcsc": "C4190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R8": {
+  "lcsc": "C23162",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R9": {
+  "lcsc": "C23162",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R10": {
+  "lcsc": "C137745",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R11": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R12": {
+  "lcsc": "C4190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R13": {
+  "lcsc": "C22808",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R14": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R15": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R16": {
+  "lcsc": "C23182",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R17": {
+  "lcsc": "C23182",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R18": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R19": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R20": {
+  "lcsc": "C22787",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R21": {
+  "lcsc": "C23228",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R22": {
+  "lcsc": "C23228",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R23": {
+  "lcsc": "C17514",
+  "lib": "R0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.087
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R24": {
+  "lcsc": "C4190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R26": {
+  "lcsc": "C110776",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R27": {
+  "lcsc": "C705764",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R28": {
+  "lcsc": "C95204",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R29": {
+  "lcsc": "C23185",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R30": {
+  "lcsc": "C25803",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R31": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R32": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R33": {
+  "lcsc": "C23162",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R34": {
+  "lcsc": "C22775",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R35": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R36": {
+  "lcsc": "C23162",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R37": {
+  "lcsc": "C17477",
+  "lib": "R0805",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.087
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R38": {
+  "lcsc": "C23184",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R39": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R41": {
+  "lcsc": "C17936",
+  "lib": "R1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.016
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R42": {
+  "lcsc": "C17936",
+  "lib": "R1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.016
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R43": {
+  "lcsc": "C17936",
+  "lib": "R1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.016
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R44": {
+  "lcsc": "C114945",
+  "lib": "R1206",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.016
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R51": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R52": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R53": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R54": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R60": {
+  "lcsc": "C2933177",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R61": {
+  "lcsc": "C25803",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R62": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R63": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R64": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R65": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R66": {
+  "lcsc": "C25804",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R67": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R68": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "R69": {
+  "lcsc": "C21190",
+  "lib": "R0603",
+  "lib_pads": 2,
+  "board_pads": 2,
+  "cpl_rotation": 90.0,
+  "as_placed": {
+   "same_number": 2,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.072
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "2",
+   "1": "1"
+  },
+  "ok": true
+ },
+ "SW2": {
+  "lcsc": "C318884",
+  "lib": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 1,
+   "lands_on_other_net": 3,
+   "worst_offset": 0.025
+  },
+  "best_extra_turn": 270,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "2": "B",
+   "1": "A",
+   "4": "D",
+   "3": "C"
+  },
+  "ok": false
+ },
+ "U1": {
+  "lcsc": "C477928",
+  "lib": "SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+  "lib_pads": 9,
+  "board_pads": 9,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 9,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.35
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VIN",
+   "3": "EN/UVLO",
+   "4": "RON",
+   "5": "FB",
+   "6": "PGOOD",
+   "7": "BST",
+   "8": "SW",
+   "9": "EP"
+  },
+  "ok": true
+ },
+ "U10": {
+  "lcsc": "C77273",
+  "lib": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.15
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A#",
+   "2": "B",
+   "3": "CLR#",
+   "4": "GND",
+   "5": "Q",
+   "6": "CEXT",
+   "7": "REXT/CEXT",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U11": {
+  "lcsc": "C7666",
+  "lib": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "lib_pads": 5,
+  "board_pads": 5,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 5,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.196
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A",
+   "2": "B",
+   "3": "GND",
+   "4": "Y",
+   "5": "VCC"
+  },
+  "ok": true
+ },
+ "U12": {
+  "lcsc": "C77273",
+  "lib": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.15
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A#",
+   "2": "B",
+   "3": "CLR#",
+   "4": "GND",
+   "5": "Q",
+   "6": "CEXT",
+   "7": "REXT/CEXT",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U13": {
+  "lcsc": "C7666",
+  "lib": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "lib_pads": 5,
+  "board_pads": 5,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 5,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.196
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A",
+   "2": "B",
+   "3": "GND",
+   "4": "Y",
+   "5": "VCC"
+  },
+  "ok": true
+ },
+ "U20": {
+  "lcsc": "C2878299",
+  "lib": "SOIC-8_L7.5-W5.9-P1.27-LS11.5-BL-1",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.125
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "VCCI",
+   "3": "VCCI",
+   "4": "GND",
+   "5": "VSS",
+   "6": "VSS",
+   "7": "OUT",
+   "8": "VDD"
+  },
+  "ok": true
+ },
+ "U21": {
+  "lcsc": "C92651",
+  "lib": "SOP-8_L9.8-W6.6-P2.54-LS10.3-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.22
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "3": "3",
+   "2": "2",
+   "5": "5",
+   "6": "6",
+   "1": "1",
+   "4": "4",
+   "7": "7",
+   "8": "8"
+  },
+  "ok": true
+ },
+ "U22": {
+  "lcsc": "C347258",
+  "lib": "SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 2.496
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "3": "IN",
+   "2": "GND",
+   "1": "OUT"
+  },
+  "ok": false
+ },
+ "U23": {
+  "lcsc": "C428891",
+  "lib": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+  "lib_pads": 16,
+  "board_pads": 16,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 16,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.1
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "VDDA",
+   "2": "GNDA",
+   "3": "A1",
+   "4": "A2",
+   "5": "A3",
+   "6": "A4",
+   "7": "ENA",
+   "8": "GNDA",
+   "9": "GNDB",
+   "10": "ENB",
+   "11": "B4",
+   "12": "B3",
+   "13": "B2",
+   "14": "B1",
+   "15": "GNDB",
+   "16": "VDDB"
+  },
+  "ok": true
+ },
+ "U24": {
+  "lcsc": "C524800",
+  "lib": "VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.019
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "VREF",
+   "3": "VFB",
+   "4": "VOUT",
+   "5": "SYNC#",
+   "6": "SCLK",
+   "7": "DIN",
+   "8": "GND"
+  },
+  "ok": true
+ },
+ "U25": {
+  "lcsc": "C11334",
+  "lib": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+  "lib_pads": 3,
+  "board_pads": 3,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.397
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "OUT",
+   "3": "GND"
+  },
+  "ok": true
+ },
+ "U26": {
+  "lcsc": "C79274",
+  "lib": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 270.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.125
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   0.0
+  ],
+  "pins": {
+   "8": "NC",
+   "7": "V+",
+   "6": "OUT",
+   "5": "NC",
+   "4": "V-",
+   "3": "IN+",
+   "2": "IN-",
+   "1": "NC"
+  },
+  "ok": true
+ },
+ "U27": {
+  "lcsc": "C99395",
+  "lib": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "lib_pads": 5,
+  "board_pads": 5,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 5,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.196
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "GND",
+   "3": "IN+",
+   "4": "IN-",
+   "5": "OUT"
+  },
+  "ok": true
+ },
+ "U30": {
+  "lcsc": "C6186",
+  "lib": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 3,
+   "lands_on_other_net": 1,
+   "worst_offset": 0.36
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VOUT",
+   "3": "VIN",
+   "4": "VOUT"
+  },
+  "ok": false
+ },
+ "U31": {
+  "lcsc": "C528653",
+  "lib": "SOIC-16_L10.3-W7.5-P1.27-LS10.3-BL",
+  "lib_pads": 16,
+  "board_pads": 16,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 16,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.1
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "VDDA",
+   "2": "GNDA",
+   "3": "VI1",
+   "4": "VI2",
+   "5": "VI3",
+   "6": "VI4",
+   "7": "NC",
+   "8": "GNDA",
+   "9": "GNDB",
+   "10": "ENB",
+   "11": "VO4",
+   "12": "VO3",
+   "13": "VO2",
+   "14": "VO1",
+   "15": "GNDB",
+   "16": "VDDB"
+  },
+  "ok": true
+ },
+ "U32": {
+  "lcsc": "C428879",
+  "lib": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.125
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "VDDA",
+   "2": "VO1",
+   "3": "VI2",
+   "4": "GNDA",
+   "5": "GNDB",
+   "6": "VO2",
+   "7": "VI1",
+   "8": "VDDB"
+  },
+  "ok": true
+ },
+ "U33": {
+  "lcsc": "C8963",
+  "lib": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.23
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "RO",
+   "2": "RE#",
+   "3": "DE",
+   "4": "DI",
+   "5": "GND",
+   "6": "A",
+   "7": "B",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U34": {
+  "lcsc": "C8963",
+  "lib": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.23
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "RO",
+   "2": "RE#",
+   "3": "DE",
+   "4": "DI",
+   "5": "GND",
+   "6": "A",
+   "7": "B",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U35": {
+  "lcsc": "C8963",
+  "lib": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.23
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "RO",
+   "2": "RE#",
+   "3": "DE",
+   "4": "DI",
+   "5": "GND",
+   "6": "A",
+   "7": "B",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U36": {
+  "lcsc": "C8963",
+  "lib": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.23
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "RO",
+   "2": "RE#",
+   "3": "DE",
+   "4": "DI",
+   "5": "GND",
+   "6": "A",
+   "7": "B",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U38": {
+  "lcsc": "C8963",
+  "lib": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.23
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "RO",
+   "2": "RE#",
+   "3": "DE",
+   "4": "DI",
+   "5": "GND",
+   "6": "A",
+   "7": "B",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U41": {
+  "lcsc": "C359074",
+  "lib": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "AN",
+   "2": "CA",
+   "3": "EM",
+   "4": "COL"
+  },
+  "ok": true
+ },
+ "U42": {
+  "lcsc": "C359074",
+  "lib": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "AN",
+   "2": "CA",
+   "3": "EM",
+   "4": "COL"
+  },
+  "ok": true
+ },
+ "U43": {
+  "lcsc": "C359074",
+  "lib": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "AN",
+   "2": "CA",
+   "3": "EM",
+   "4": "COL"
+  },
+  "ok": true
+ },
+ "U44": {
+  "lcsc": "C359074",
+  "lib": "OPTO-SMD-4_L4.4-W4.1-P2.54-LS7.0-BL",
+  "lib_pads": 4,
+  "board_pads": 4,
+  "cpl_rotation": 0.0,
+  "as_placed": {
+   "same_number": 4,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.0
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   0.0
+  ],
+  "pins": {
+   "1": "AN",
+   "2": "CA",
+   "3": "EM",
+   "4": "COL"
+  },
+  "ok": true
+ },
+ "U50": {
+  "lcsc": "C2859595",
+  "lib": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+  "lib_pads": 5,
+  "board_pads": 5,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 5,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.044
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   -0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A",
+   "2": "B",
+   "3": "GND",
+   "5": "VCC",
+   "4": "Y"
+  },
+  "ok": true
+ },
+ "U51": {
+  "lcsc": "C77273",
+  "lib": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.15
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A#",
+   "2": "B",
+   "3": "CLR#",
+   "4": "GND",
+   "5": "Q",
+   "6": "CEXT",
+   "7": "REXT/CEXT",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U52": {
+  "lcsc": "C77273",
+  "lib": "VSSOP-8_L2.4-W2.1-P0.50-LS3.2-BR",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.15
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A#",
+   "2": "B",
+   "3": "CLR#",
+   "4": "GND",
+   "5": "Q",
+   "6": "CEXT",
+   "7": "REXT/CEXT",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U53": {
+  "lcsc": "C98856",
+  "lib": "VSSOP-8_L2.3-W2.0-P0.50-LS3.1-BR",
+  "lib_pads": 8,
+  "board_pads": 8,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 8,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.003
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "1A",
+   "2": "3Y",
+   "3": "2A",
+   "4": "GND",
+   "5": "2Y",
+   "6": "3A",
+   "7": "1Y",
+   "8": "VCC"
+  },
+  "ok": true
+ },
+ "U54": {
+  "lcsc": "C7666",
+  "lib": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+  "lib_pads": 5,
+  "board_pads": 5,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 5,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.196
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A",
+   "2": "B",
+   "3": "GND",
+   "4": "Y",
+   "5": "VCC"
+  },
+  "ok": true
+ },
+ "U55": {
+  "lcsc": "C22046",
+  "lib": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "lib_pads": 6,
+  "board_pads": 6,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 6,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.213
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A",
+   "2": "GND",
+   "3": "B",
+   "4": "Y",
+   "5": "VCC",
+   "6": "C"
+  },
+  "ok": true
+ },
+ "U56": {
+  "lcsc": "C128412",
+  "lib": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "lib_pads": 6,
+  "board_pads": 6,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 6,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.213
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "CLK",
+   "2": "GND",
+   "3": "D",
+   "4": "Q",
+   "5": "VCC",
+   "6": "CLR#"
+  },
+  "ok": true
+ },
+ "U57": {
+  "lcsc": "C22046",
+  "lib": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+  "lib_pads": 6,
+  "board_pads": 6,
+  "cpl_rotation": 180.0,
+  "as_placed": {
+   "same_number": 6,
+   "lands_on_other_net": 0,
+   "worst_offset": 0.213
+  },
+  "best_extra_turn": 0,
+  "origin_minus_pad_center": [
+   0.0,
+   -0.0
+  ],
+  "pins": {
+   "1": "A",
+   "2": "GND",
+   "3": "B",
+   "4": "Y",
+   "5": "VCC",
+   "6": "C"
+  },
+  "ok": true
+ }
+}
