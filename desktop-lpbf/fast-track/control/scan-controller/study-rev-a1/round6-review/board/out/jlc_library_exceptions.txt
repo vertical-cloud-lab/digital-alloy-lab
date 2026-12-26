@@ -1,0 +1,82 @@
+192 placement rows; 8 do not pass the strict same-number test: A1, D5, D6, D9, J2, SW2, U22, U30
+
+A1  C41407547  COMM-SMD_L51.0-W21.0-P2.54_SC0916  rotation 180
+    library pad    21 (GP16_SPI0RX_UART0RX) 1.60 x 3.20 -> lands 0.40 mm from board pad 21 (), net ETH_MISO, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    20 (GP15_SPI1TX_I2C1SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 20 (), net AUX1_RAW, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    22 (GP17_SPI0CSn_UART0TX) 1.60 x 3.20 -> lands 0.40 mm from board pad 22 (), net ETH_CS, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    19 (GP14_SPI1SCK_I2C1SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 19 (), net ARM, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    23 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 23 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    18 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 18 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    24 (GP18_SPI0SCK_I2C1SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 24 (), net ETH_SCK, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    17 (GP13_SPI1CSn_I2C0SCL_UART0RX) 1.60 x 3.20 -> lands 0.40 mm from board pad 17 (), net DAC_CS, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    25 (GP19_SPI0TX_I2C1SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 25 (), net ETH_MOSI, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    16 (GP12_SPI1RX_I2C0SDA_UART0TX) 1.60 x 3.20 -> lands 0.40 mm from board pad 16 (), net LASER_PG, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    26 (GP20_I2C0SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 26 (), net HOST_RB, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    15 (GP11_SPI1TX_I2C1SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 15 (), net DAC_MOSI, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    27 (GP21_I2C0SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 27 (), net ETH_RST, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    14 (GP10_SPI1SCK_I2C1SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 14 (), net DAC_SCLK, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    28 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 28 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    13 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 13 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    29 (GP22) 1.60 x 3.20 -> lands 0.40 mm from board pad 29 (), net IN1, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    12 (GP9_SPI1CSn_I2C0SCL_UART1RX) 1.60 x 3.20 -> lands 0.40 mm from board pad 12 (), net WD_HB, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    30 (RUN) 1.60 x 3.20 -> lands 0.40 mm from board pad 30 (), net unconnected-(A1-RUN-Pad30), board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    11 (GP8_SPI1RX_I2C0SDA_UART1TX) 1.60 x 3.20 -> lands 0.40 mm from board pad 11 (), net GATE_REQ, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    31 (GP26_ADC0_I2C1SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 31 (), net IN2, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    10 (GP7_SPI0TX_I2C1SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 10 (), net XY_STATUS, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    32 (GP27_ADC1_I2C1SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 32 (), net IN3, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     9 (GP6_SPI0SCK_I2C1SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 9 (), net XY_Z, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    33 (GND_AGND) 1.60 x 3.20 -> lands 0.40 mm from board pad 33 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad     8 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 8 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    34 (GP28_ADC2) 1.60 x 3.20 -> lands 0.40 mm from board pad 34 (), net IN4, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     7 (GP5_SPI0CSn_I2C0SCL_UART1RX) 1.60 x 3.20 -> lands 0.40 mm from board pad 7 (), net XY_Y, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    35 (ADC_VREF) 1.60 x 3.20 -> lands 0.40 mm from board pad 35 (), net unconnected-(A1-ADC_VREF-Pad35), board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     6 (GP4_SPI0RX_I2C0SDA_UART1TX) 1.60 x 3.20 -> lands 0.40 mm from board pad 6 (), net XY_X, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    36 (3V3(OUT)) 1.60 x 3.20 -> lands 0.40 mm from board pad 36 (), net +3V3, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     5 (GP3_SPI0TX_I2C1SCL) 1.60 x 3.20 -> lands 0.40 mm from board pad 5 (), net XY_SYNC, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    37 (3V3_EN) 1.60 x 3.20 -> lands 0.40 mm from board pad 37 (), net unconnected-(A1-3V3_EN-Pad37), board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     4 (GP2_SPI0SCK_I2C1SDA) 1.60 x 3.20 -> lands 0.40 mm from board pad 4 (), net XY_CLK, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    38 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 38 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad     3 (GND) 1.60 x 3.20 -> lands 0.40 mm from board pad 3 (), net GND, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    39 (VSYS) 1.60 x 3.20 -> lands 0.40 mm from board pad 39 (), net VSYS, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     2 (GP1_SPI0CSn_I2C0SCL_UART0RX) 1.60 x 3.20 -> lands 0.40 mm from board pad 2 (), net SERVICE, board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad    40 (VBUS) 1.60 x 3.20 -> lands 0.40 mm from board pad 40 (), net unconnected-(A1-VBUS-Pad40), board pad 3.20 x 1.60, layers F.Cu,F.Mask
+    library pad     1 (GP0_SPI0RX_I2C0SDA_UART0TX) 1.60 x 3.20 -> lands 0.40 mm from board pad 1 (), net PERMIT_RB, board pad 1.60 x 0.80, layers F.Cu,F.Mask
+    library pad    41 (SWDIO) 1.60 x 3.20 -> lands 1.03 mm from board pad (none) (), net (no net), board pad 2.20 x 3.80, layers F.Paste
+    library pad    42 (GND) 1.60 x 3.20 -> lands 1.03 mm from board pad (none) (), net (no net), board pad 2.20 x 3.80, layers F.Paste
+    library pad    43 (SWCLK) 1.60 x 3.20 -> lands 1.03 mm from board pad (none) (), net (no net), board pad 2.20 x 3.80, layers F.Paste
+    43 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+D5  C2286  LED-SMD_L1.6-W0.8-R-RD  rotation 270
+    library pad     2 (K) 0.80 x 0.80 -> lands 0.04 mm from board pad 1 (), net GND, board pad 0.88 x 0.95, layers F.Cu,F.Mask,F.Paste
+    library pad     1 (A) 0.80 x 0.80 -> lands 0.04 mm from board pad 2 (), net LED_GATE, board pad 0.88 x 0.95, layers F.Cu,F.Mask,F.Paste
+    2 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+D6  C2287  LED0603-R-RD  rotation 0
+    library pad     1 (A) 0.80 x 0.80 -> lands 0.04 mm from board pad 2 (), net LED_ARM, board pad 0.88 x 0.95, layers F.Cu,F.Mask,F.Paste
+    library pad     2 (K) 0.80 x 0.80 -> lands 0.04 mm from board pad 1 (), net GND, board pad 0.88 x 0.95, layers F.Cu,F.Mask,F.Paste
+    2 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+D9  C2286  LED-SMD_L1.6-W0.8-R-RD  rotation 0
+    library pad     2 (K) 0.80 x 0.80 -> lands 0.04 mm from board pad 1 (), net GND_L, board pad 0.88 x 0.95, layers F.Cu,F.Mask,F.Paste
+    library pad     1 (A) 0.80 x 0.80 -> lands 0.04 mm from board pad 2 (), net LED_GATE_L, board pad 0.88 x 0.95, layers F.Cu,F.Mask,F.Paste
+    2 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+J2  C77838  DSUB-TH_DS1037-25FNAKT74-0CC  rotation 0
+    library pad    26 (26) 5.00 x 5.00 -> lands 0.03 mm from board pad 0 (), net CHASSIS, board pad 4.00 x 4.00, layers *.Cu,*.Mask
+    library pad    27 (27) 5.00 x 5.00 -> lands 0.03 mm from board pad 0 (), net CHASSIS, board pad 4.00 x 4.00, layers *.Cu,*.Mask
+    2 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+SW2  C318884  SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5  rotation 0
+    library pad     2 (B) 1.00 x 0.75 -> lands 0.03 mm from board pad 1 (), net BTN_RC, board pad 1.00 x 0.75, layers F.Cu,F.Mask,F.Paste
+    library pad     3 (C) 1.00 x 0.75 -> lands 0.03 mm from board pad 2 (), net GND, board pad 1.00 x 0.75, layers F.Cu,F.Mask,F.Paste
+    library pad     4 (D) 1.00 x 0.75 -> lands 0.03 mm from board pad 2 (), net GND, board pad 1.00 x 0.75, layers F.Cu,F.Mask,F.Paste
+    3 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+U22  C347258  SOT-89-3_L4.5-W2.5-P1.50-LS4.2-BR  rotation 180
+    library pad     2 (GND) 1.90 x 5.38 -> lands 2.50 mm from board pad 2 (), net GND_L, board pad 1.48 x 0.90, layers F.Cu,F.Mask,F.Paste
+    1 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+
+U30  C6186  SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR  rotation 180
+    library pad     4 (VOUT) 2.34 x 3.60 -> lands 0.36 mm from board pad 2 (), net +3V3_H, board pad 2.00 x 3.80, layers F.Cu,F.Mask,F.Paste
+    1 library pad(s) differ in number or sit more than 0.3 mm from the board pad's center
+

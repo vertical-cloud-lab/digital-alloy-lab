@@ -14,7 +14,7 @@ was run.
 Weights here are in plain words, because the `ROUNDS.md` definitions were still unread: **stops the order or the
 board**, **worth changing before the order**, **can wait**. `README.md` restates them with the `ROUNDS.md` terms.
 
-Pushed at 10:00 UTC. Three helpers worked under the same rule (none opened the files listed above). One had reported
+Pushed at 09:59 UTC (commit `f722dab1`). Three helpers worked under the same rule (none opened the files listed above). One had reported
 (`footprints-critical/REPORT.md`). Two were still running: the netlist rebuilt from the zip alone (`order-files/`,
 interim numbers below) and the remaining diodes, LEDs, transistors and logic chips against makers' sheets
 (`footprints-rest/`). Their reports are added under "Addendum" at the end when they arrive, marked as arriving after
@@ -93,4 +93,30 @@ GND_H reaches CHASSIS through R23 and C32); and U30 (AMS1117) has a ceramic outp
 
 ## Addendum: helper reports that arrived after the push
 
-(none yet)
+Both helpers finished between 10:00 and 10:04 UTC, before I had opened any of the files listed at the top (the first
+of them, `ROUNDS.md`, I opened at 10:05 UTC, for its headings only). Neither helper had opened them either.
+
+**The order files rebuilt on their own** (`order-files/REPORT.md`). The netlist rebuilt from only the zip's copper and
+drill files has 0 opens and 0 shorts against the schematic (162 nets, 688 pins), by two methods that share no code
+(polygons, and a 20 um raster from gerbv), and all 11 planted faults were reported. BOM, placement file, schematic and
+`design.py` name the same 192 parts. Its own library check agrees with mine on all 192 rows. Every fabrication number
+is at or inside JLCPCB's published limit. What it adds to the list above:
+
+| No. | Place | What goes wrong | How known | Smallest fix | Weight |
+|---|---|---|---|---|---|
+| BR-4, again | U1's heat pad | The helper measured the same four open vias under the paste windows, from the Gerbers alone, and would move the paste or the vias before ordering. I keep my weight: the joint may be thin, nothing electrical rests on it, and the bottom of each via is covered | Measured twice, by two people's code | As BR-4 | Can wait |
+| BR-12 | The two drill-map files in the zip | They draw legends outside the board (to x = -2.15, y = -124.2). An importer that sized the board from them would read about 168 x 124 instead of 166 x 100. JLCPCB's naming page recommends including drill drawings | Measured; the effect is suspected | None. After upload, check the form shows 166 x 100 | Can wait |
+| BR-13 | Silkscreen line widths | 886 footprint outline strokes are 0.12 wide, under the 0.15 JLCPCB states for legible characters; 17 strokes cross the board edge at the connectors and will be cut | Measured | None; cosmetic | Can wait |
+| BR-14 | BOM | Six part numbers sit on more than one line (C14663, C15850, C28323, C25804, C25803, C492401). `ORDER-FORM.md` already says to tick all 85 rows | Measured | None | Can wait |
+
+**The remaining semiconductors** (`footprints-rest/REPORT.md`). None of the 50 fitted diodes, LEDs, transistors,
+regulators, analog and logic chips (24 part numbers) would be fitted backwards, has a pinout that differs from the
+board, or misses its pads. Passed to the circuit review, not judged here: U30's sheet asks for a tantalum output
+capacitor; the green LEDs on 3.3 V through 1 k are dim (about 0.4 to 0.9 mA); D11 (15 V standoff) sits on a line
+driven from the unregulated 12 V rail.
+
+**Eight rows of my own library check** fail its strict same-number test, and I had resolved each by hand before the
+push; `out/jlc_library_exceptions.txt` now prints them pad by pad: A1 (the library draws its lands 0.40 further out,
+and has three debug pads where the board has unconnected lands), D5, D6, D9 (numbered anode-first, cathodes on the
+ground pads), J2 (shell pads numbered 26 and 27 against 0), SW2 (four numbers against two), U22 and U30 (tab pads
+drawn and numbered differently). All eight are electrically right.
