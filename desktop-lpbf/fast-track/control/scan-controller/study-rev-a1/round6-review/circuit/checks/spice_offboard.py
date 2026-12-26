@@ -166,7 +166,7 @@ def main():
              ("5 V logic with a clamp diode to its 5.0 V rail", "DCL gout v5 DCLAMP\nV5 v5 0 DC 5.0\nRL gout 0 10k")]
     over = 0
     for name, load in loads:
-        for v12 in (11.03, 13.55):
+        for v12 in (11.03, 13.57):                 # limits.py's +12V_L range
             for roh in (0.0, 7.5):
                 got, raw = run(gate_deck(v12, roh, r34, r35, load))
                 if "p34" not in got:

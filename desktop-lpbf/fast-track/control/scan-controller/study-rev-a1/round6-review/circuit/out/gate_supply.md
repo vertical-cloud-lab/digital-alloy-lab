@@ -32,7 +32,7 @@ Dividers from `design.py`: R12/R39 = 2.2k/10k, R31/R33 = 10k/4.7k. Grid: +3V3 0 
 | R33 open | **yes** | +3V3 0.00 to 3.60 V, +12V_L 3.50 to 16.00 V, +5V_L 0.00 to 5.50 V | no (the gate still works) |
 | R31 open | no | nowhere | yes (no gate at all) |
 | R33 short | no | nowhere | yes (no gate at all) |
-| R32 open | no | nowhere | yes (never armed at U27: no gate at all) |
+| R32 open | no | nowhere | no (armed, U21 still pulls NARM low; not armed, U27's own pull-up lifts it) |
 | U21 output stuck low | no | nowhere | no (U27 always sees armed; only U20 holds the gate off) |
 
 U20's pins 7 and 8 bridged (output to +12V_L) is not a row here. It is not a level question: U20's own output stage then loads PS2, and what +12V_L settles at depends on PS2's short-circuit current and on U20's pull-down above TI's one test point (2.1 V at 200 mA). Neither is in a data sheet. If +12V_L stays under 3.45 V, U27 is locked out and the gate is off; a meter from U20 pin 7 to TP40 finds the bridge before power.

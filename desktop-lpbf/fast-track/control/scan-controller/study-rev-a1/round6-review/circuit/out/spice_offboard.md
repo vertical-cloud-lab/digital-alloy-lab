@@ -35,16 +35,16 @@ limit (84 mA rated) is not modeled, so the 50 ohm rows are an upper bound. R34 i
 |---|---|---|---|---|---|
 | 10 kohm to ground | 11.03 V | 0.0 ohm | 10.81 V | 2.2 mA | 0.000 W |
 | 10 kohm to ground | 11.03 V | 7.5 ohm | 10.80 V | 2.2 mA | 0.000 W |
-| 10 kohm to ground | 13.55 V | 0.0 ohm | 13.28 V | 2.7 mA | 0.001 W |
-| 10 kohm to ground | 13.55 V | 7.5 ohm | 13.26 V | 2.7 mA | 0.001 W |
+| 10 kohm to ground | 13.57 V | 0.0 ohm | 13.30 V | 2.7 mA | 0.001 W |
+| 10 kohm to ground | 13.57 V | 7.5 ohm | 13.28 V | 2.7 mA | 0.001 W |
 | 50 ohm to ground | 11.03 V | 0.0 ohm | 3.66 V | 73.7 mA | 0.543 W **over** |
 | 50 ohm to ground | 11.03 V | 7.5 ohm | 3.49 V | 70.1 mA | 0.492 W **over** |
-| 50 ohm to ground | 13.55 V | 0.0 ohm | 4.50 V | 90.5 mA | 0.819 W **over** |
-| 50 ohm to ground | 13.55 V | 7.5 ohm | 4.29 V | 86.2 mA | 0.742 W **over** |
+| 50 ohm to ground | 13.57 V | 0.0 ohm | 4.51 V | 90.6 mA | 0.821 W **over** |
+| 50 ohm to ground | 13.57 V | 7.5 ohm | 4.29 V | 86.3 mA | 0.745 W **over** |
 | 5 V logic with a clamp diode to its 5.0 V rail | 11.03 V | 0.0 ohm | 5.81 V | 52.2 mA | 0.273 W **over** |
 | 5 V logic with a clamp diode to its 5.0 V rail | 11.03 V | 7.5 ohm | 5.80 V | 48.6 mA | 0.236 W **over** |
-| 5 V logic with a clamp diode to its 5.0 V rail | 13.55 V | 0.0 ohm | 5.84 V | 77.1 mA | 0.594 W **over** |
-| 5 V logic with a clamp diode to its 5.0 V rail | 13.55 V | 7.5 ohm | 5.84 V | 71.8 mA | 0.515 W **over** |
+| 5 V logic with a clamp diode to its 5.0 V rail | 13.57 V | 0.0 ohm | 5.84 V | 77.3 mA | 0.597 W **over** |
+| 5 V logic with a clamp diode to its 5.0 V rail | 13.57 V | 7.5 ohm | 5.84 V | 71.9 mA | 0.518 W **over** |
 
 Into 10 kohm nothing is near a limit. Into 50 ohm or into a clamped 5 V input, R34 is over its rating and the laser's input carries tens of milliamps: the same result as `offboard.py`.
 

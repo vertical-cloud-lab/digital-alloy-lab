@@ -5,14 +5,14 @@
 | What | Value | Limit or need | Result | Source | Note |
 |---|---|---|---|---|---|
 | +5V (buck), min / typ / max | 4.839 / 4.992 / 5.145 V | PS1, PS2 input 4.5 to 5.5 V | ok | LM5164 VREF 1.181-1.218 V; RLT and EVISUN B05xxS-1WR3 input range | the type 3 ripple injection adds about +0.06 V at 24 V in |
-| load on PS2 (+12V_L): idle / gate on / worst | 17 mA (20 %) / 36 mA (43 %) / 48 mA (57 %) | 10 to 100 % of 84 mA | ok | EVISUN B0512S-1WR3: 8.4 mA minimum load | sum of data-sheet supply currents; estimate |
-| +12V_L over load, part and +5V tolerance | 11.03 to 13.55 V (typ 12.25 V) | U20 6 to 18 V (20 V abs), U27 4.5 to 18 V (20 V abs), U26 4.5 to 36 V, U22 7.5 to 20 V in | ok | EVISUN envelope Fig. 1; SLUSDV5B 6.1/6.3; SLUSAY4D 8.1/8.3; UMW 78L05 |  |
+| load on PS2 (+12V_L): idle / gate on / worst | 16 mA (19 %) / 35 mA (41 %) / 48 mA (57 %) | 10 to 100 % of 84 mA | ok | EVISUN B0512S-1WR3: 8.4 mA minimum load | sum of data-sheet supply currents; estimate |
+| +12V_L over load, part and +5V tolerance | 11.03 to 13.57 V (typ 12.27 V) | U20 6 to 18 V (20 V abs), U27 4.5 to 18 V (20 V abs), U26 4.5 to 36 V, U22 7.5 to 20 V in | ok | EVISUN envelope Fig. 1; SLUSDV5B 6.1/6.3; SLUSAY4D 8.1/8.3; UMW 78L05 |  |
 
 #### power
 
 | What | Value | Limit or need | Result | Source | Note |
 |---|---|---|---|---|---|
-| U22 78L05 (SOT-89) dissipation, typ / max | 178 / 307 mW | UMW: 400 mW at 25 C, junction to 120 C: about 295 mW in a 50 C box (straight-line derating) | ok at typical values; no margin at the worst corner | UMW 78L05, absolute maximum table | round 4 carried a second 6N137 and R31's 5 mA on this rail: round 6 is cooler here |
+| U22 78L05 (SOT-89) dissipation, typ / max | 160 / 307 mW | UMW: 400 mW (no ambient temperature beside it; 25 C assumed), junction to 120 C: about 295 mW in a 50 C box (straight-line derating) | ok at typical values; no margin at the worst corner | UMW 78L05, absolute maximum table | round 4 carried a second 6N137 and R31's 5 mA on this rail: round 6 is cooler here |
 
 #### gate
 
@@ -24,9 +24,9 @@
 | U20 IN never above VCCI | 0.823 x VCCI | VCCI + 0.5 V abs; "must not exceed VCCI" (8.3.2) | ok | SLUSDV5B 6.1, 8.3.2 |  |
 | GATE_L with U20 locked out or unpowered (TI: OUT below 2.1 V at 200 mA) | 0.681 V | U27 VIN_L 1.0 V min | ok | SLUSDV5B VOAPD 2.1 V max; SLUSAY4D 8.5 | nothing here feeds current into OUT, so the real level is near 0 V |
 | GATE_L with U20 on, +12V_L at its minimum | 3.41 V | U27 VIN_H 2.4 V max | ok | SLUSAY4D 8.5 | ratio 0.309 to 0.324 |
-| GATE_L with U20 on, +12V_L at its maximum | 4.39 V | IN+ 20 V abs | ok | SLUSAY4D 8.1 |  |
-| +12V_L below which U27 may stop reading a real request (GATE_L < 2.4 V) | 7.8 V | inside U20's own lockout band 4.7 to 5.9 V? no: above it | note | calculated | between U20's lockout (5.9 V at most) and this level a real request may or may not reach J3; a missing gate, never an extra one |
-| power in R31 + R33 with the gate on | 12 mW | 100 mW each | ok | calculated |  |
+| GATE_L with U20 on, +12V_L at its maximum | 4.40 V | IN+ 20 V abs | ok | SLUSAY4D 8.1 |  |
+| +12V_L below which U27 may stop reading a real request (GATE_L < 2.4 V) | 7.8 V | inside U20's own lockout band 4.7 to 5.9 V? no: above it | note | calculated | between U20's lockout (5.9 V at most) and this level a real request may or may not reach J3; a missing gate, never an extra one. gate_supply.py gives 7.9 V: it takes U27's own pull-down down to half its typical value (0.7 here) and 0.05 V off U20's high level |
+| power in R31 + R33 with the gate on | 13 mW | 100 mW each | ok | calculated |  |
 | NARM low (armed): U21 sinks | 5.4 mA | VOL 0.6 V max at 13 mA; U27 VIN_L 1.0 V min; Q1 Vth 1.0 V min | ok | Lite-On 6N137S; SLUSAY4D; JSCJ 2N7002 |  |
 | NARM high (not armed) | 4.65 V | U27 VIN_H 2.4 V max; U21 VO 7 V abs | ok | Lite-On IOH 100 uA max into R32 |  |
 | NARM with R32 open: U27's own IN- pull-up (about 200 k to +12V_L) | up to 13.6 V at about 60 uA | U21 VO 7 V abs max | note | SLUSAY4D block diagram; Lite-On abs max | single fault only; reads 'not armed', the safe way; new in round 6 because NARM now meets U27 directly |
@@ -72,9 +72,9 @@
 
 | What | Value | Limit or need | Result | Source | Note |
 |---|---|---|---|---|---|
-| frame: window min / nominal / max | 28.2 / 33.1 / 41.6 us | one SYNC edge every 10 us (2 MHz, 20-bit frames) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
+| frame: window min / nominal / max | 28.2 / 33.1 / 41.6 us | one SYNC edge every 10 us (2 MHz, 20-bit frames) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C; C14 is a 5 % C0G of 1 nF, 0.3 % over temperature | K taken as 1.0 / 1.1 / 1.3 at 1 nF, read off Nexperia's curve (Fig. 16), which rises below 10 nF; my reading |
 | heartbeat: window min / nominal / max | 3.6 / 5.0 / 6.7 ms | a WD_HB rising edge every 2 ms | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
-| host: window min / nominal / max | 179.2 / 249.0 / 334.0 ms | an IN4 falling edge every 50 ms (20 Hz) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
+| host: window min / nominal / max | 179.2 / 249.0 / 334.0 ms | an IN4 falling edge every 50 ms (20 Hz, the spec's least; PR 556's source: 20 ms) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
 | tmax: window min / nominal / max | 71.9 / 100.0 / 134.2 ms | longest gate a good program makes: 50.2 ms (spec) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
 | tmax_jp2: window min / nominal / max | 309.4 / 430.0 / 576.9 ms | T3 contours 293 ms (spec) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
 

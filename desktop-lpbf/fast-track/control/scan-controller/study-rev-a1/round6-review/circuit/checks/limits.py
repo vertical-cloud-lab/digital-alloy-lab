@@ -81,7 +81,7 @@ I_R32 = 5.0 / val("R32") * 1e3                                 # armed: U21 pull
 I_U23B = dict(typ=4.0, max=6.5)                                # CA-IS3741 side 2 at 5 V, about 1 Mbps (data sheet table; estimate)
 I_5VL = dict(idle=6.1 + I_U23B["typ"] + 0.35 + 1.0, armed=8.3 + I_R32 + I_U23B["typ"] + 0.35 + 1.0,
              worst=13.0 + 5.25 / val("R32") * 1e3 + I_U23B["max"] + 0.45 + 1.2)
-IQ_78L05 = dict(typ=3.5, max=5.5)                              # UMW 78L05: 2 typ?, 5.5 max
+IQ_78L05 = dict(typ=2.0, max=5.5)                              # UMW 78L05: Iq 2 typ, 5.5 max at TJ = 25 C
 I_U20_VDD = dict(typ=1.0, max=1.8)                             # UCC5304 IVDD quiescent (SLUSDV5B 6.9)
 I_12 = dict(
     idle=I_5VL["idle"] + IQ_78L05["typ"] + 1.0 + 0.1 + I_U20_VDD["typ"],                    # + OPA197 1 mA, U27 0.1 mA
@@ -102,7 +102,8 @@ p22 = dict(typ=(v12(F12["gate_on"], "typ") - 5.0) * I_5VL["armed"] + v12(F12["ga
 P22_25, TJ22, T_BOX = 400.0, 120.0, 50.0                       # UMW 78L05: SOT-89 400 mW; junction range to 120 C
 p22_box = P22_25 * (TJ22 - T_BOX) / (TJ22 - 25.0)              # derated in a straight line to the box temperature
 row("power", "U22 78L05 (SOT-89) dissipation, typ / max", f"{p22['typ']:.0f} / {p22['max']:.0f} mW",
-    f"UMW: 400 mW at 25 C, junction to 120 C: about {p22_box:.0f} mW in a {T_BOX:.0f} C box (straight-line derating)",
+    f"UMW: 400 mW (no ambient temperature beside it; 25 C assumed), junction to 120 C: about {p22_box:.0f} mW in a "
+    f"{T_BOX:.0f} C box (straight-line derating)",
     True if p22["max"] < p22_box else ("ok at typical values; no margin at the worst corner" if p22["typ"] < p22_box
                                        else False),
     "UMW 78L05, absolute maximum table",
@@ -134,7 +135,9 @@ row("gate", "GATE_L with U20 on, +12V_L at its minimum", f"{V12MIN * k_o_min:.2f
 row("gate", "GATE_L with U20 on, +12V_L at its maximum", f"{V12MAX * k_o_max:.2f} V", "IN+ 20 V abs", True, "SLUSAY4D 8.1")
 row("gate", "+12V_L below which U27 may stop reading a real request (GATE_L < 2.4 V)", f"{2.4 / k_o_min:.1f} V",
     "inside U20's own lockout band 4.7 to 5.9 V? no: above it", "note", "calculated",
-    "between U20's lockout (5.9 V at most) and this level a real request may or may not reach J3; a missing gate, never an extra one")
+    "between U20's lockout (5.9 V at most) and this level a real request may or may not reach J3; a missing gate, never an "
+    "extra one. gate_supply.py gives 7.9 V: it takes U27's own pull-down down to half its typical value (0.7 here) and "
+    "0.05 V off U20's high level")
 row("gate", "power in R31 + R33 with the gate on", f"{V12MAX ** 2 / (r31 + r33) * 1e3:.0f} mW", "100 mW each", True, "calculated")
 # NARM into U27 IN- and Q1
 i_narm = V5L[2] / (val("R32") * 0.99) * 1e3 + 0.06
@@ -197,13 +200,19 @@ TW = dict(frame=window("R10", ["C14"], 0.05, 0.003, k=(1.0, 1.1, 1.3)),         
           tmax=window("R61", ["C61"], 0.10, 0.15), tmax_jp2=window("R61", ["C61", "C62"], 0.10, 0.15))
 for name, need, unit, sc in (("frame", "one SYNC edge every 10 us (2 MHz, 20-bit frames)", "us", 1e6),
                              ("heartbeat", "a WD_HB rising edge every 2 ms", "ms", 1e3),
-                             ("host", "an IN4 falling edge every 50 ms (20 Hz)", "ms", 1e3),
+                             ("host", "an IN4 falling edge every 50 ms (20 Hz, the spec's least; PR 556's source: 20 ms)",
+                              "ms", 1e3),
                              ("tmax", "longest gate a good program makes: 50.2 ms (spec)", "ms", 1e3),
                              ("tmax_jp2", "T3 contours 293 ms (spec)", "ms", 1e3)):
     lo, ty, hi = TW[name]
+    if name == "frame":
+        src = "Nexperia 74LVC1G123 rev. 8: tW = K x R x C; C14 is a 5 % C0G of 1 nF, 0.3 % over temperature"
+        note = "K taken as 1.0 / 1.1 / 1.3 at 1 nF, read off Nexperia's curve (Fig. 16), which rises below 10 nF; my reading"
+    else:
+        src = "Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 %"
+        note = "the lower end of K is not in the data sheet; 0.95 assumed"
     row("timers", f"{name}: window min / nominal / max", f"{lo * sc:.1f} / {ty * sc:.1f} / {hi * sc:.1f} {unit}", need, True,
-        "Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 %",
-        "the lower end of K is not in the data sheet; 0.95 assumed")
+        src, note)
 
 # ---------------------------------------------------------------- fuse at hot plug
 c_cer = 2 * 2.2e-6 * 0.85                                      # X7R 100 V at 24 V, about -15 % (estimate)

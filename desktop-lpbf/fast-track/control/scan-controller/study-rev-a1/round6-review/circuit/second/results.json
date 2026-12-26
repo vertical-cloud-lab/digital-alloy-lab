@@ -1,0 +1,286 @@
+{
+ "grid_points": 545748,
+ "grid_points_78L05_band": 100667,
+ "grid_points_78L05_typ": 39055,
+ "cases": {
+  "round4/A": {
+   "round": "round4",
+   "case": "A",
+   "could": 252260,
+   "could_band": 34217,
+   "could_typ": 8003,
+   "must": 0,
+   "must_band": 0,
+   "must_typ": 0
+  },
+  "round4/B": {
+   "round": "round4",
+   "case": "B",
+   "could": 252260,
+   "could_band": 34217,
+   "could_typ": 8003,
+   "must": 0,
+   "must_band": 0,
+   "must_typ": 0
+  },
+  "round4/C": {
+   "round": "round4",
+   "case": "C",
+   "could": 351460,
+   "could_band": 63777,
+   "could_typ": 27323,
+   "must": 35370,
+   "must_band": 10260,
+   "must_typ": 7200
+  },
+  "round4/D": {
+   "round": "round4",
+   "case": "D",
+   "could": 252260,
+   "could_band": 34217,
+   "could_typ": 8003,
+   "must": 0,
+   "must_band": 0,
+   "must_typ": 0
+  },
+  "round6/A": {
+   "round": "round6",
+   "case": "A",
+   "could": 0,
+   "could_band": 0,
+   "could_typ": 0,
+   "must": 0,
+   "must_band": 0,
+   "must_typ": 0
+  },
+  "round6/B": {
+   "round": "round6",
+   "case": "B",
+   "could": 0,
+   "could_band": 0,
+   "could_typ": 0,
+   "must": 0,
+   "must_band": 0,
+   "must_typ": 0
+  },
+  "round6/C": {
+   "round": "round6",
+   "case": "C",
+   "could": 165048,
+   "could_band": 22256,
+   "could_typ": 12688,
+   "must": 36900,
+   "must_band": 6075,
+   "must_typ": 6075
+  },
+  "round6/D": {
+   "round": "round6",
+   "case": "D",
+   "could": 103740,
+   "could_band": 4472,
+   "could_typ": 208,
+   "must": 11385,
+   "must_band": 0,
+   "must_typ": 0
+  }
+ },
+ "round6_AB_margins": {
+  "gate_l": 0.6758823893817532,
+  "gin_all": 1.310306268278965,
+  "gin_unlocked": 0.08189414176743531
+ },
+ "sensitivity": {
+  "values exactly on a threshold do not count | round4/A": [
+   252260,
+   34217,
+   0,
+   0
+  ],
+  "values exactly on a threshold do not count | round4/B": [
+   252260,
+   34217,
+   0,
+   0
+  ],
+  "values exactly on a threshold do not count | round4/C": [
+   351460,
+   63777,
+   35370,
+   10260
+  ],
+  "values exactly on a threshold do not count | round4/D": [
+   252260,
+   34217,
+   0,
+   0
+  ],
+  "values exactly on a threshold do not count | round6/A": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "values exactly on a threshold do not count | round6/B": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "values exactly on a threshold do not count | round6/C": [
+   157500,
+   20950,
+   36900,
+   6075
+  ],
+  "values exactly on a threshold do not count | round6/D": [
+   98875,
+   4100,
+   11385,
+   0
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round4/A": [
+   242340,
+   31261,
+   0,
+   0
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round4/B": [
+   242340,
+   31261,
+   0,
+   0
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round4/C": [
+   341540,
+   60821,
+   35370,
+   10260
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round4/D": [
+   242340,
+   31261,
+   0,
+   0
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round6/A": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round6/B": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round6/C": [
+   165048,
+   22256,
+   36900,
+   6075
+  ],
+  "optocoupler LED needs 1.1 V, not 0.9 V, to pass 250 uA | round6/D": [
+   103740,
+   4472,
+   11385,
+   0
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round4/A": [
+   252260,
+   34217,
+   0,
+   0
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round4/B": [
+   252260,
+   34217,
+   0,
+   0
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round4/C": [
+   351460,
+   63777,
+   35370,
+   10260
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round4/D": [
+   252260,
+   34217,
+   0,
+   0
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round6/A": [
+   82488,
+   10296,
+   0,
+   0
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round6/B": [
+   119541,
+   22698,
+   0,
+   0
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round6/C": [
+   193069,
+   30784,
+   31980,
+   5265
+  ],
+  "UCC5304 unspecified between lockout release and its recommended minimum supply | round6/D": [
+   128443,
+   11180,
+   9867,
+   0
+  ],
+  "the same for the UCC27517 as well | round4/A": [
+   266131,
+   36779,
+   0,
+   0
+  ],
+  "the same for the UCC27517 as well | round4/B": [
+   266131,
+   36779,
+   0,
+   0
+  ],
+  "the same for the UCC27517 as well | round4/C": [
+   361371,
+   64899,
+   35370,
+   10260
+  ],
+  "the same for the UCC27517 as well | round4/D": [
+   266131,
+   36779,
+   0,
+   0
+  ],
+  "the same for the UCC27517 as well | round6/A": [
+   112053,
+   23436,
+   0,
+   0
+  ],
+  "the same for the UCC27517 as well | round6/B": [
+   149106,
+   35838,
+   0,
+   0
+  ],
+  "the same for the UCC27517 as well | round6/C": [
+   222634,
+   43924,
+   31980,
+   5265
+  ],
+  "the same for the UCC27517 as well | round6/D": [
+   158008,
+   24320,
+   9867,
+   0
+  ]
+ }
+}

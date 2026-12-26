@@ -248,7 +248,7 @@ SHOWS = {
     "R33 open": "no (the gate still works)",
     "R31 open": "yes (no gate at all)",
     "R33 short": "yes (no gate at all)",
-    "R32 open": "yes (never armed at U27: no gate at all)",
+    "R32 open": "no (armed, U21 still pulls NARM low; not armed, U27's own pull-up lifts it)",
     "U21 output stuck low": "no (U27 always sees armed; only U20 holds the gate off)",
 }
 for f in SHOWS:
