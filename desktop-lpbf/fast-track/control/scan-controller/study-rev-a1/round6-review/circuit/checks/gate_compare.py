@@ -60,6 +60,7 @@ assert P4["Q2"].pins == {"1": "NARM", "2": "GND_L", "3": "ARM_L"}
 assert set(P4["R31"].pins.values()) == {"+5V_L", "NGATE"} and set(P4["R33"].pins.values()) == {"+5V_L", "ARM_L"}
 assert P4["U20"].pins["6"] == "NGATE" and P4["U21"].pins["6"] == "NARM"
 R12_4, R33_4 = val4("R12"), val4("R33")
+assert set(P4["R13"].pins.values()) == {"ARM", "OPTO_A_A"} and val4("R13") == G6.val("R13")   # same arm LED drive
 
 LED_OFF_V = 1.0 + 250e-6 * R12_4          # GATE_FINAL below this cannot push 250 uA through R12 and the LED
 LED_ON_V = 1.7 + 5e-3 * R12_4             # GATE_FINAL above this surely pushes 5 mA
@@ -68,7 +69,7 @@ OPTO_BANDS, OPTO_VOL, OPTO_IOH = G6.OPTO_BANDS, G6.OPTO_VOL, G6.OPTO_IOH
 U27_OFF_MIN, U27_ON_MAX, U27_VIL_MIN, U27_VIH_MAX = G6.U27_OFF_MIN, G6.U27_ON_MAX, G6.U27_VIL_MIN, G6.U27_VIH_MAX
 
 
-def gate_r4(v33, v12, v5l, request, armed, fault=None):
+def gate_r4(v33, v12, v5l, request, armed, fault=None, strict=frozenset()):
     in_band = any(a <= v5l <= b for a, b in OPTO_BANDS)
     if v33 >= G6.LVC_MIN:
         gf = (max(0.0, v33 - 0.3), v33) if request else (0.0, 0.1)
@@ -89,6 +90,8 @@ def gate_r4(v33, v12, v5l, request, armed, fault=None):
         narm = (0.0, v5l)
     elif armed:
         narm = (0.0, OPTO_VOL)
+    elif G6.ARM_LED_OFF_V < v33 < G6.LVC_MIN:
+        narm = (0.0, v5l)                                # ARM's own gate is unspecified: the LED may be lit
     else:
         narm = (v5l - OPTO_IOH * 1e3, v5l)
     if narm[0] >= Q2_VTH[1] + 0.2:                       # Q2 surely on
@@ -100,11 +103,13 @@ def gate_r4(v33, v12, v5l, request, armed, fault=None):
     en_can, en_must = v12 >= U27_OFF_MIN, v12 >= U27_ON_MAX
     can = en_can and arml[1] >= U27_VIL_MIN and ngate[0] < U27_VIH_MAX
     must = en_must and arml[0] >= U27_VIH_MAX and ngate[1] < U27_VIL_MIN
+    if "U27" in strict and en_can and v12 < G6.U27_REC_MIN:
+        can, must = True, False                          # stricter reading: under its recommended minimum
     return can, must, {"NGATE": ngate, "NARM": narm, "ARM_L": arml}
 
 
-def gate_r6(v33, v12, v5l, request, armed, fault=None):
-    return G6.gate(v33, v12, v5l, request, armed, False, fault)
+def gate_r6(v33, v12, v5l, request, armed, fault=None, strict=frozenset()):
+    return G6.gate(v33, v12, v5l, request, armed, False, fault, strict)
 
 
 def u22_can_hold(v12, v5l):
@@ -117,7 +122,7 @@ def u22_can_hold(v12, v5l):
 V33S, V12S, V5LS = G6.V33S, G6.V12S, G6.V5LS
 
 
-def count(model, request, armed, fault=None, v33s=V33S):
+def count(model, request, armed, fault=None, v33s=V33S, strict=frozenset()):
     every, held = [], []
     n_every = n_held = 0
     for v33 in v33s:
@@ -128,7 +133,7 @@ def count(model, request, armed, fault=None, v33s=V33S):
                 hold = u22_can_hold(v12, v5l)
                 n_every += 1
                 n_held += hold
-                if model(v33, v12, v5l, request, armed, fault)[0]:
+                if model(v33, v12, v5l, request, armed, fault, strict)[0]:
                     every.append((v33, v12, v5l))
                     if hold:
                         held.append((v33, v12, v5l))
@@ -202,6 +207,40 @@ w(f"- The exact +5V_L values, at +12V_L = {V12_FULL:.1f} V: round 4 could pass i
 w("")
 w("In case C the gate is at +12V_L's level, so points with +12V_L under the laser input's threshold do not matter "
   "to the laser; the table counts them anyway.\n")
+
+# ---------------------------------------------------------------------------------------------------------------
+# sensitivity: the stricter reading of TI's two data sheets (raised by the second, independent sweep)
+w("## Sensitivity: a stricter reading of TI's data sheets\n")
+w("The table above takes a UCC5304 or UCC27517 that is out of lockout as working, which is what TI's logic tables "
+  "say. TI's levels and thresholds are tabled only from the recommended minimum supplies up (UCC5304: 3.0 V and "
+  "6.0 V; UCC27517: 4.5 V). Here a chip between its lowest lockout threshold and that minimum is treated as "
+  "unspecified, output anywhere. No request, every part good, every combination of the three supplies:\n")
+w("| Reading | Round 4, not armed | Round 4, armed | Round 6, not armed | Round 6, armed |")
+w("|---|---|---|---|---|")
+sens = {}
+for label, strict in (("As in the table above", frozenset()),
+                      ("U20 (UCC5304, round 6 only) unspecified from 2.35 to 3.0 V and from 4.7 to 6.0 V",
+                       frozenset({"U20"})),
+                      ("and U27 (UCC27517, both rounds) unspecified from 3.45 to 4.5 V", frozenset({"U20", "U27"}))):
+    cells = []
+    for model in (gate_r4, gate_r6):
+        for armed in (False, True):
+            every, n_every, held, n_held = count(model, request=False, armed=armed, strict=strict)
+            sens[(label, model.__name__, armed)] = every
+            cells.append(f"{len(every)} of {n_every}")
+    w(f"| {label} | " + " | ".join(cells) + " |")
+w("")
+s6 = sens[("U20 (UCC5304, round 6 only) unspecified from 2.35 to 3.0 V and from 4.7 to 6.0 V", "gate_r6", True)]
+low12 = [h for h in s6 if h[1] < G6.U20_VDD_REC_MIN]
+rest = [h for h in s6 if h[1] >= G6.U20_VDD_REC_MIN]
+assert all(G6.U20_VCCI_OFF_MIN <= h[0] < G6.U20_VCCI_REC_MIN for h in rest)
+w(f"- Where round 6's points are under the stricter reading of U20, armed: {len(low12)} have +12V_L from "
+  f"{min(h[1] for h in low12):.1f} to {max(h[1] for h in low12):.1f} V (any +3V3), and the other {len(rest)} have "
+  f"+3V3 from {min(h[0] for h in rest):.2f} to {max(h[0] for h in rest):.2f} V with +12V_L at "
+  f"{G6.U20_VDD_REC_MIN:.1f} V or more. Nowhere else.")
+w("- The bench list in `ROUNDS.md` stops inside both bands on every board (steps 1 and 2: 5.0, 5.5 and 6.0 V of "
+  "+12V_L; step 3b: 3.0, 2.8, 2.6 and 2.4 V of +3V3), at room temperature.")
+w("")
 
 text = "\n".join(out)
 print(text)

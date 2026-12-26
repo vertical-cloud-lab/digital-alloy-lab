@@ -7,9 +7,10 @@ board layout and order files are the other review, in [`../board/`](../board/). 
 folder was edited, nothing was ordered, no vendor was contacted.
 
 **Verdict, from the circuit's side: order round 6 as it is.** Its gate cannot come on without a request at any
-combination of supply voltages I could construct, where round 4's can, on paper, over wide bands of them. The one
-protection it gives up needs a second fault and shows on `LASER_PG`. And I found nothing on the board that
-`ROUNDS.md`'s bench list does not already catch before a laser is connected.
+combination of supply voltages I could construct, where round 4's can, on paper, over wide bands of them. A second
+sweep, written by a helper who saw neither my code nor my results, reached the same counts. The one protection
+round 6 gives up needs a second fault and shows on `LASER_PG`. And I found nothing on the board that `ROUNDS.md`'s
+bench list does not already catch before a laser is connected.
 
 Everything here is calculated, read from a data sheet, or measured on the design files, and is marked as such.
 Nothing was measured on a board.
@@ -206,7 +207,9 @@ physically make. The wiring is asserted from `design.py` first.
 What it rests on, none of which I could test: TI's 2.1 V is a DC figure; U27's 1.0 V and 2.4 V are tabled at 12 V
 and described as independent of its supply; U27's output is "held low" below its lockout with no level given; U20's
 input levels are tabled from 3.0 V and I use them down to 2.35 V; 74LVC logic does what its table says from 1.65 V.
-Fast edges are in section 5.
+And one reading: a U20 or U27 anywhere inside its lockout band is taken as locked out or working, whichever is
+worse, which is what TI's logic tables say. Section 3 gives the counts under a stricter reading. Fast edges are in
+section 5.
 
 ### Item 8. Bring-up
 
@@ -245,23 +248,28 @@ only the `+5V_L` values a working 78L05 can hold for that `+12V_L`.
 
 | Case | Round 4 | Round 4, U22 working | Round 6 | Round 6, U22 working |
 |---|---|---|---|---|
-| No request, every part good, not armed | 226,738 of 545,748 | 12,045 of 75,409 | 0 | 0 |
-| No request, every part good, armed | 256,498 of 545,748 | 19,701 of 75,409 | 0 | 0 |
+| No request, every part good, armed or not | 256,498 of 545,748 | 19,701 of 75,409 | 0 | 0 |
 | No request, the arm optocoupler's output stuck low | 256,498 of 545,748 | 19,701 of 75,409 | 0 | 0 |
 | Request path high with ARM low (a logic-side fault), `+3V3` at 3.3 V | 3,106 of 7,476 | 165 of 1,033 | 3,990 of 7,476 | 88 of 1,033 |
+
+"Armed or not" is one row because round 4's count is the same either way: with `+3V3` under 1.65 V the gate that
+makes ARM is itself unspecified, so "not armed" cannot be promised there. (Until the second sweep showed it, my
+not-armed row took the firmware's intent at its word and read 226,738. That number was posted on the pull request
+and is corrected here.)
 
 ### What round 6 adds
 
 1. **An off state that is on a data sheet at every supply.** Round 4's two optocouplers are specified at 2.7 to
    3.6 V and 4.5 to 5.5 V of `+5V_L` only, while U27 can be awake from 3.45 V of `+12V_L` up. Round 6's U20 holds
-   its output low below either lockout and with either side unpowered. That is the first two rows.
+   its output low below either lockout and with either side unpowered. That is the first row.
 2. **The request and arm paths no longer share a supply.** In round 4 both optocouplers hang on `+5V_L`, so one
    regulator (U22, the part with the least thermal margin) can upset both at once. In round 6 the request path is
-   on `+3V3` and `+12V_L` and only the arm path is on `+5V_L`. That is the third row: with the arm path stuck
+   on `+3V3` and `+12V_L` and only the arm path is on `+5V_L`. That is the second row: with the arm path stuck
    "armed", round 6 still has no point.
 3. **A lockout on the logic side.** Below 2.35 V of `+3V3` U20 ignores its input, so the band where the 74LVC logic
    is unspecified cannot reach the laser side, and the divider at its input is a second line. Round 4's optocoupler
-   LED takes whatever U57 puts out: its armed count includes `+3V3` from 1.05 to 1.6 V with the laser side fully up.
+   LED takes whatever U57 puts out: its count includes `+3V3` from 1.05 to 1.6 V with the laser side fully up,
+   where both LEDs may light.
 4. **Armed with no request, U27's pin 3 is held low by a driven output.** In round 4 its two inputs track the same
    `+5V_L` and the result depends on their thresholds matching (round 5's C3).
 5. A cooler U22: one optocoupler and 5 mA fewer on `+5V_L`. (*Calculated*: 178 mW typical; round 5 gave 0.23 W
@@ -282,13 +290,56 @@ only the `+5V_L` values a working 78L05 can hold for that `+12V_L`.
 2. The set-point clamp is lifted in the same state, as it already was in round 4.
 3. `NARM` now sits on U27's pin 4, which has its own pull-up to `+12V_L`: with R32 open that puts up to 13.6 V
    on U21's 7 V output. It reads "not armed".
-4. From `ROUNDS.md`, not checked by me: one new dangerous solder bridge (U20's pins 1 and 2) for two that go, about
+4. A real request is promised only from about 7.9 V of `+12V_L`, where round 4 promised it from 4.7 V (L3). This
+   is not a protection, and the rail is 11.0 V or more in use.
+5. From `ROUNDS.md`, not checked by me: one new dangerous solder bridge (U20's pins 1 and 2) for two that go, about
    25 ns more gate delay, and a part with 130 in stock and no second source for its footprint.
 
 ### A second, independent way
 
-A helper is working the same comparison out from the two `design.py` files and the data sheets, without this
-code or its results. Its result will be added here.
+A helper worked the same comparison out from the two `design.py` files and the makers' data-sheet text alone. It
+did not see this folder, my code or my results, and it wrote its own model and sweep on the same grid.
+
+| Quantity | My sweep | The second sweep |
+|---|---|---|
+| Round 6, no request, every part good | 0 of 545,748 | 0 of 545,748 |
+| Round 4, the same | 256,498 | 252,260 |
+| Round 4, the same, with U22 at exactly 1.7 V of dropout | not run | 8,003 of 39,055 |
+| Most `GATE_L` can reach with U20 locked out (U27 reads low up to 1.0 V) | 0.68 V | 0.68 V |
+| Most U20's input can reach with `+3V3` under 1.65 V (U20 is then locked out) | 1.36 V | 1.31 V at 1.60 V, its last grid point |
+| A stuck request with ARM low, per value of `+3V3`: round 6 | 3,990 | 3,990 |
+| The same: round 4 | 3,106 | 2,980 |
+| Of those, where round 4 would block and round 6 would not (`+5V_L` under about 1 V) | 1,140 | 1,254 |
+| A real request promised from, round 6 | 7.9 V of `+12V_L` | 8.0 V |
+
+The differences are conventions: whether a value exactly on a threshold counts, and 0.9 V or 1.0 V for the least an
+optocoupler's LED needs. The second sweep's two lists, what each round has that the other lacks, are the same as
+mine above.
+
+**A stricter reading, which neither of us adopted, and what it would change.** TI tables U20's levels and
+thresholds from 3.0 V of `+3V3` and 6.0 V of `+12V_L` up, and U27's from 4.5 V. Each lockout can release lower:
+2.35 V, 4.7 V and 3.45 V at the least. Between those, TI gives the logic (held low while locked out; following its
+input once released), and that is what both sweeps use. If a chip in that band were instead treated as
+unspecified, output anywhere, round 6 would have points too:
+
+| No request, every part good | Round 4 | Round 6, not armed | Round 6, armed |
+|---|---|---|---|
+| As above | 256,498 | 0 | 0 |
+| U20 unspecified from 2.35 to 3.0 V and from 4.7 to 6.0 V: mine | 256,498 | 82,014 | 124,044 |
+| The same: the second sweep | 252,260 | 82,488 | 119,541 |
+| And U27 unspecified from 3.45 to 4.5 V: mine | 269,837 | 111,579 | 153,609 |
+| The same: the second sweep | 266,131 | 112,053 | 149,106 |
+
+- Round 6's points are then in two bands and nowhere else: `+12V_L` from 4.7 to 5.9 V, or `+3V3` from 2.35 to
+  2.95 V with `+12V_L` at 6.0 V or more. Round 4 still has 1.8 to 3.1 times as many.
+- I did not adopt it because TI's recommended minimums sit at the top of the lockout bands (6.0 V against 5.9 V,
+  3.0 V against 2.85 V). Inside a band a part is either still locked out or already released, and TI's text says
+  what it does in each state. TI describes the lockout's fast response as "designed to ensure safe operation
+  during VCCI or VDD brownouts". Lite-On says nothing at all about a 6N137S between 3.6 and 4.5 V.
+- The bench list already stops inside both bands on every board (steps 1 and 2 at 5.0, 5.5 and 6.0 V of `+12V_L`;
+  step 3b at 3.0, 2.8, 2.6 and 2.4 V of `+3V3`), at room temperature. It drops round 4's warm run on the ground
+  that U20 is specified at every supply. Anyone who prefers the stricter reading should repeat those stops once
+  warm, on one board. I rate that later.
 
 ### Which board leaves the machine safer
 

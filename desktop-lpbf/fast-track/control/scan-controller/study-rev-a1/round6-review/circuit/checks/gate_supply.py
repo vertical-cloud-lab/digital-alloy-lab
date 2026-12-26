@@ -5,10 +5,19 @@ are all covered point by point), can J3's GATE_OUT be high when the logic has no
 
 Method: every node is an interval [lowest, highest] it could sit at, and every chip answers two questions,
 "could its output be high?" and "must its output be high?". Inside a data sheet's guaranteed range the chip does
-what the sheet says, at the worst corner of each threshold. Outside it (a 74LVC gate under 1.65 V, a 6N137S between
-its two specified supply bands, a UCC5304 between its lockout thresholds) the worst is assumed: the output may be
-anywhere between its rails. The three supplies are swept as independent numbers, which also covers +5V_L lost with
-+12V_L present and every stall on the way up or down.
+what the sheet says, at the worst corner of each threshold. Outside it (a 74LVC gate under 1.65 V, a 6N137S outside
+its two specified supply bands) the worst is assumed: the output may be anywhere between its rails. A UCC5304 or a
+UCC27517 between its lowest and highest lockout threshold is taken as locked out or working, whichever is worse:
+TI's logic tables say it is one or the other. The three supplies are swept as independent numbers, which also
+covers +5V_L lost with +12V_L present and every stall on the way up or down.
+
+A stricter reading is the `strict` argument, reported as a sensitivity (the second, independent sweep raised it):
+from its lowest lockout threshold up to its recommended minimum supply (3.0 V and 6.0 V for the UCC5304, 4.5 V for
+the UCC27517) a chip is treated as unspecified, output anywhere. TI's tables give levels and thresholds only from
+those minimums; its text gives the logic from the lockout up.
+
+With +3V3 under 1.65 V the gate that makes ARM is unspecified too, so the arm optocoupler's LED may be lit whatever
+the firmware intends: "not armed" cannot be promised there.
 
 Resistor values are read from round6/design.py at run time. The thresholds are typed in from the makers' sheets:
   UCC5304   TI SLUSDV5B: VCCI lockout 2.35 V (lowest falling) to 2.85 V (highest rising); VDD lockout 4.7 to 5.9 V;
@@ -68,6 +77,9 @@ U27_VIL_MIN, U27_VIH_MAX = 1.0, 2.4
 U27_INP_PD, U27_INM_PU = 230e3, 200e3
 OPTO_BANDS = ((2.7, 3.6), (4.5, 5.5))
 OPTO_VOL, OPTO_IOH = 0.6, 100e-6
+U20_VCCI_REC_MIN, U20_VDD_REC_MIN, U27_REC_MIN = 3.0, 6.0, 4.5     # recommended minimum supplies (TI's tables)
+assert set(P["R13"].pins.values()) == {"ARM", "OPTO_A_A"} and P["U21"].pins["2"] == "OPTO_A_A"
+ARM_LED_OFF_V = 1.0 + 250e-6 * val("R13")     # ARM below this cannot push 250 uA through R13 and U21's LED
 
 
 def divider(top, bottom, extra_pd, fault=None):
@@ -84,8 +96,10 @@ def divider(top, bottom, extra_pd, fault=None):
     return b_lo / (top * (1 + TOL) + b_lo), b_hi / (top * (1 - TOL) + b_hi)
 
 
-def gate(v33, v12, v5l, request, armed, was_on=False, fault=None):
-    """returns (could GATE_OUT be high, must it be high, the node intervals)"""
+def gate(v33, v12, v5l, request, armed, was_on=False, fault=None, strict=frozenset()):
+    """returns (could GATE_OUT be high, must it be high, the node intervals)
+
+    strict: a set that may hold "U20" and "U27"; see the docstring's stricter reading."""
     # U57, GATE_FINAL
     if v33 >= LVC_MIN:
         gf = (max(0.0, v33 - 0.15), v33) if request else (0.0, 0.1)
@@ -105,6 +119,9 @@ def gate(v33, v12, v5l, request, armed, was_on=False, fault=None):
         out = (0.0, 0.05)                                 # enabled and driven low
     else:
         out = (0.0, min(v12, U20_OUT_LOCKED_MAX))         # locked out or unpowered: TI's "below 2.1 V"
+    if "U20" in strict and vdd_can and (v12 < U20_VDD_REC_MIN or (vcci_can and v33 < U20_VCCI_REC_MIN)):
+        out = (0.0, v12)                                  # stricter reading: a side that may be out of lockout
+                                                          # and is under its recommended minimum does anything
     lo, hi = divider(R31, R33, U27_INP_PD, {"R31 short": "top short", "R33 open": "bottom open",
                                             "R31 open": "top open", "R33 short": "bottom short"}.get(fault))
     gl = (out[0] * lo, out[1] * hi)
@@ -119,6 +136,8 @@ def gate(v33, v12, v5l, request, armed, was_on=False, fault=None):
         narm = (0.0, top)                                 # between the specified bands: anything
     elif armed:
         narm = (0.0, OPTO_VOL)
+    elif ARM_LED_OFF_V < v33 < LVC_MIN:
+        narm = (0.0, top)                                 # ARM's own gate is unspecified: the LED may be lit
     else:
         narm = (v5l - OPTO_IOH * R32, top)
     # U27
@@ -127,6 +146,8 @@ def gate(v33, v12, v5l, request, armed, was_on=False, fault=None):
     inm_can_low, inm_must_low = narm[0] < U27_VIH_MAX, narm[1] < U27_VIL_MIN
     can = en_can and inp_can and inm_can_low
     must = en_must and inp_must and inm_must_low
+    if "U27" in strict and en_can and v12 < U27_REC_MIN:
+        can, must = True, False                           # stricter reading: under its recommended minimum
     return can, must, {"GATE_FINAL": gf, "GATE_IN": gin, "U20 out": out, "GATE_L": gl, "NARM": narm}
 
 
