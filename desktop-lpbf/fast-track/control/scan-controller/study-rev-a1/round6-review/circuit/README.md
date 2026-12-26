@@ -34,15 +34,18 @@ refused by the assembler; should-fix if it would cost a day or more on the bench
 
 ### Should-fix off the board: four, all found before me, all still open in the files I read
 
-None changes the order. Each is listed because the board is the part that suffers, and because I reached the same
-result a second way ([`checks/offboard.py`](checks/offboard.py), [`out/offboard.md`](out/offboard.md)).
+None changes the order. Each is listed because the board is the part that suffers. Each is confirmed a second way:
+S1 and S3 by closed form ([`checks/offboard.py`](checks/offboard.py), [`out/offboard.md`](out/offboard.md)) and
+by my own ngspice run ([`checks/spice_offboard.py`](checks/spice_offboard.py),
+[`out/spice_offboard.md`](out/spice_offboard.md)); S2 and S4 on `design.py` and, separately, on PR 506's own wire
+list and cable tables read on its branch.
 
 | | Place | What goes wrong | How I know | Smallest fix | Found by |
 |---|---|---|---|---|---|
-| S1 | J3 pin 1, R34; the laser's BNC MODULATION INPUT | The board gives 11.0 to 13.6 V through 100 Ω. No file gives this laser's input level, threshold or resistance. If it is a 5 V logic input, its protection carries 53 to 79 mA for as long as the gate is high. If it is 50 Ω, R34 takes 0.54 to 0.82 W against 0.1 W and PS2 is overloaded. This is the one way I found for the board to damage the laser. | *Calculated*; *document*: IPG's guide gives "5 - 24 VDC" for the 24-pin interface, not for this unit's BNC | Keep the rule the whole-machine review wrote (A1): J3 is not plugged into the laser until the input is measured, resistance first. If the input needs less than 12 V, a divider in the BNC adapter | whole-machine review (S6, A1), round 5 (C11) |
+| S1 | J3 pin 1, R34; the laser's BNC MODULATION INPUT | The board gives 11.0 to 13.6 V through 100 Ω. No file gives this laser's input level, threshold or resistance. If it is a 5 V logic input, its protection carries 53 to 79 mA for as long as the gate is high. If it is 50 Ω, R34 takes 0.54 to 0.82 W against 0.1 W and PS2 is overloaded. This is the one way I found for the board to damage the laser. | *Calculated* and *simulated* (the simulation, with U27's own output resistance in, gives 49 to 77 mA and 0.49 to 0.82 W); *document*: IPG's guide gives "5 - 24 VDC" for the 24-pin interface, not for this unit's BNC | Keep the rule the whole-machine review wrote (A1): J3 is not plugged into the laser until the input is measured, resistance first. If the input needs less than 12 V, a divider in the BNC adapter | whole-machine review (S6, A1), round 5 (C11) |
 | S2 | J1, R37, the Pico's USB ground; PR 506 wires 200 and 201 | With J1's two wires swapped in the machine, the cabinet's +24 V lands on the board's `GND`, which R37 (0 Ω) ties to the box and the USB cable ties to the Pi. PR 506 bonds the cabinet's 0 V to earth, so that is a short of a 10 A supply through an 0805 jumper and a USB ground. F1 and D1 are in the other leg. A floating bench supply does not show it. | *Measured on the files*: `design.py` (J1 pin 2, R37, MH3, the Pico's ground pins) and PR 506's `wire-list.csv` on its branch (rows 31, 181, 185 and 186: the 0 V bond to earth, the Pi's ground on 0 V, and the board's feed with no fuse) | A 1 to 2 A fuse in the cabinet's feed to X4:31, and a meter check of polarity at the loose plug before J1 is first plugged in the machine | round 5 (C1). **I missed it cold** |
-| S3 | J4 pin 2 (IN2), R42, D52; valve G-04's coil | IN2 is wired onto the coil's + terminal and no diode is drawn across the coil. At each switch-off the coil's current returns through D52 and R42: 1.2 to 2.1 kV across a 200 V part for 20 to 200 µs, 3 to 97 mJ, unless the relay's contact arcs first. R42 drifts or opens, which reads as "valve shut". | *Calculated* (closed form; round 5 simulated it and got 1.7 to 2.0 kV); *measured on the files*: PR 506's `wire-list.csv` rows 131 and 182, and no diode at G-04 in its tables. The coil's current and inductance are estimates | A diode across G-04's coil before the valve is first switched with J4 plugged | installed review, whole-machine review (W4), round 5 (C15). **I missed it cold** |
-| S4 | SW2, J9; the enclosure; PR 506 | The permit latch needs a RESET press after every permit loss, and the only button is inside a screwed-shut box. J9 has no cable, button or cutout in any drawing or parts list. | *Measured on the files* (`design.py`; PR 506 and PR 294 through helpers' notes: no row for J9) | The station button through an optocoupler onto J9, as `ROUNDS.md` No. 11 has it | installed and whole-machine reviews (S4, W2), round 5 (C16) |
+| S3 | J4 pin 2 (IN2), R42, D52; valve G-04's coil | IN2 is wired onto the coil's + terminal and no diode is drawn across the coil. At each switch-off the coil's current returns through D52 and R42: 1.2 to 2.1 kV across a 200 V part for 20 to 200 µs, 3 to 97 mJ, unless the relay's contact arcs first. R42 drifts or opens, which reads as "valve shut". | *Calculated* (closed form) and *simulated* (mine: 0.7 to 2.0 kV with 0.3 to 3 nF of cable on the node, the same energy; round 5's: 1.7 to 2.0 kV); *measured on the files*: PR 506's `wire-list.csv` rows 131 and 182, and no diode at G-04 in its tables. The coil's current and inductance are estimates | A diode across G-04's coil before the valve is first switched with J4 plugged | installed review, whole-machine review (W4), round 5 (C15). **I missed it cold** |
+| S4 | SW2, J9; the enclosure; PR 506 | The permit latch needs a RESET press after every permit loss, and the only button is inside a screwed-shut box. J9 has no cable, button or cutout in any drawing or parts list. | *Measured on the files*: `design.py` (`RESET_INPUT = False`; SW2 and J9 on `BTN_RC`); PR 506's cable tables give the status cable five cores (IN1 to IN4 and 0 V) and the supply cable two, and none of its wiring files names J9; the enclosure's hole list has a D cutout, three terminal cutouts and a USB slot, and no button | The station button through an optocoupler onto J9, as `ROUNDS.md` No. 11 has it | installed and whole-machine reviews (S4, W2), round 5 (C16) |
 
 Three bring-up steps the whole-machine review asked for (should-fix there) are also still in no list: a loop-back
 step for J2 (B-1), a meter step for the 0-10 V output and its clamp (B-2), and the maximum gate time with JP2
@@ -335,7 +338,7 @@ whole-machine reviews' findings and change lists.
 | Heartbeat watchdog | 3.6 to 6.7 ms | 3.64 to 6.19 ms |
 | Host heartbeat | 179 to 334 ms | 169 to 324 ms |
 | Maximum gate time, JP2 open; fitted | 71.9 to 134 ms; 309 to 577 ms | 70 to 126 ms; 300 to 543 ms |
-| Coil kick on R42 | 1.2 to 2.1 kV, 3 to 97 mJ | 1.7 to 2.0 kV, 3 to 97 mJ (round 5, simulated) |
+| Coil kick on R42 | 1.2 to 2.1 kV closed form, 0.7 to 2.0 kV simulated with the cable's capacitance; 3 to 97 mJ | 1.7 to 2.0 kV, 3 to 97 mJ (round 5, simulated) |
 
 The timer corners differ by the one-shot constant each of us assumed; the data sheet gives one typical curve.
 
@@ -367,7 +370,7 @@ None that matters to the order. Three small ones:
 - **The solder-fault list, the thermal model, the crosstalk model and the gate-delay simulation.** Not redone.
 - **The firmware.** Read, not run. The hold times in L6 are its authors' notes.
 - **PRs 506, 500, 649 and 294.** Read through two helpers' notes with file and line references. I checked PR 506's
-  wire list myself for the rows S2 and S3 rest on; I did not read those branches end to end.
+  wire list and cable tables myself for what S2, S3 and S4 rest on; I did not read those branches end to end.
 - **Mechanical keying of the plugs.** Pitch and pin count only.
 - **Anything on hardware.**
 
@@ -382,6 +385,7 @@ None that matters to the order. Three small ones:
 | [`checks/gate_supply.py`](checks/gate_supply.py) | Round 6's gate at every supply voltage |
 | [`checks/gate_compare.py`](checks/gate_compare.py) | Round 4's gate beside round 6's |
 | [`checks/offboard.py`](checks/offboard.py) | The swapped J1, the coil, the laser's input, the heartbeat |
+| [`checks/spice_offboard.py`](checks/spice_offboard.py) | The coil and the laser's input again, in ngspice 45.2 |
 | [`out/`](out/) | Each script's output |
 
 Run any of them with `python3 checks/<name>.py` from this folder; they read `round4/` and `round6/` and write
