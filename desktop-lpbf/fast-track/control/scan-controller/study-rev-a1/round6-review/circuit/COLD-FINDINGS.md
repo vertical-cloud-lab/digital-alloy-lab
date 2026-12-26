@@ -1,7 +1,9 @@
 # Round 6 circuit, cold list (written before opening any earlier review)
 
-Pushed 2026-12-26, about 09:30 UTC. At this point I had read `round6/design.py`, `design/spec.md`, the makers'
-data sheets, and the firmware, wiring and bring-up files of PRs 506, 500, 556, 649 and 294. I had **not** opened
+Pushed 2026-12-26 at 09:21 UTC. At this point I had read `round6/design.py`, `design/spec.md`, the makers' data
+sheets, and notes on PR 556's firmware and host files. I had not yet read the wiring (PR 506), safety (PR 500),
+bring-up (PR 649) or purchase (PR 294) files, so items 6 and 8 of the request are only started here. (Corrected at
+09:24: the first push of this file said I had read all five PRs.) I had **not** opened
 `ROUNDS.md`, `review/`, `round5/`, or round 6's `adversarial/`, `checks/`, `circuit-checks/`, `part-checks/` or
 `README.md`. Two things I could not avoid seeing: the PR thread's earlier comments, and the comments inside
 `design.py` (which name finding B1 and the reason the isolated RESET input was dropped).
