@@ -1,0 +1,9 @@
+__pycache__/
+*.kicad_prl
+*-backups/
+fp-info-cache
+# bulky renders of the schematic (out/schematic.pdf has every sheet)
+renders/
+out/*.svg
+# the board's own symbol and footprint library: the repository's .gitignore leaves out every lib/ folder
+!lib/
