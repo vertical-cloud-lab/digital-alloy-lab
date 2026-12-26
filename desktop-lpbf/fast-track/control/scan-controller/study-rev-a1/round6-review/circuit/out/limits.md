@@ -7,8 +7,8 @@
 | +5V (buck), min / typ / max | 4.839 / 4.992 / 5.145 V | PS1, PS2 input 4.5 to 5.5 V | ok | LM5164 VREF 1.181-1.218 V; RLT and EVISUN B05xxS-1WR3 input range | the type 3 ripple injection adds about +0.06 V at 24 V in |
 | load on PS2 (+12V_L): idle / gate on / worst | 16 mA (19 %) / 35 mA (41 %) / 48 mA (57 %) | 10 to 100 % of 84 mA | ok | EVISUN B0512S-1WR3: 8.4 mA minimum load | sum of data-sheet supply currents; estimate |
 | +12V_L over load, part and +5V tolerance | 11.03 to 13.57 V (typ 12.27 V) | U20 6 to 18 V (20 V abs), U27 4.5 to 18 V (20 V abs), U26 4.5 to 36 V, U22 7.5 to 20 V in | ok | EVISUN envelope Fig. 1; SLUSDV5B 6.1/6.3; SLUSAY4D 8.1/8.3; UMW 78L05 |  |
-| capacitance PS1 must charge: on +5V_H / with +3V3_H behind U30 | 10.0 / 32.8 uF | RLT: 10 uF in its table of output capacitors, 'must not be too large' (note 3); no maximum given | at the table's value on the pin; 3.3 times it with U30's capacitors; no stated limit | RLT B0505S-1WR3, capacitor table and note 3 | for comparison EVISUN's sheet gives 2400 uF for its own B0505S-1WR3; known (the Dec 23 review, item 4); added on a last pass at 11:20 UTC |
-| capacitance PS2 must charge: on +12V_L / with +5V_L behind U22 | 13.3 / 24.8 uF | EVISUN: 560 uF at most (2.2 uF recommended) | ok | EVISUN B0512S-1WR3, selection table and table 1 | added on a last pass at 11:20 UTC |
+| capacitance PS1 must charge, nominal values: on +5V_H / with +3V3_H behind U30 | 10.0 / 32.8 uF | RLT: 10 uF in its table of output capacitors, 'must not be too large' (note 3); no maximum given | at the table's value on the pin; 3.3 times it with U30's capacitors; no stated limit | RLT B0505S-1WR3, capacitor table and note 3 | for comparison EVISUN's sheet gives 2400 uF for its own B0505S-1WR3; known (the Dec 23 review, item 4); added on a last pass at 11:20 UTC |
+| capacitance PS2 must charge, nominal values: on +12V_L / with +5V_L behind U22 | 13.3 / 24.8 uF | EVISUN: 560 uF at most (2.2 uF recommended) | ok | EVISUN B0512S-1WR3, selection table and table 1 | added on a last pass at 11:20 UTC |
 
 #### power
 
@@ -75,10 +75,10 @@
 | What | Value | Limit or need | Result | Source | Note |
 |---|---|---|---|---|---|
 | frame: window min / nominal / max | 28.2 / 33.1 / 41.6 us | one SYNC edge every 10 us (2 MHz, 20-bit frames) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C; C14 is a 5 % C0G of 1 nF, 0.3 % over temperature | K taken as 1.0 / 1.1 / 1.3 at 1 nF, read off Nexperia's curve (Fig. 16), which rises below 10 nF; my reading |
-| heartbeat: window min / nominal / max | 3.6 / 5.0 / 6.7 ms | a WD_HB rising edge every 2 ms | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
-| host: window min / nominal / max | 179.2 / 249.0 / 334.0 ms | an IN4 falling edge every 50 ms (20 Hz, the spec's least; PR 556's source: 20 ms) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
-| tmax: window min / nominal / max | 71.9 / 100.0 / 134.2 ms | longest gate a good program makes: 50.2 ms (spec) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
-| tmax_jp2: window min / nominal / max | 309.4 / 430.0 / 576.9 ms | T3 contours 293 ms (spec) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
+| heartbeat: window min / nominal / max | 3.6 / 5.0 / 6.7 ms | a WD_HB rising edge every 2 ms | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C with K = 1 above 10 nF; its table gives 1.05 x typ at most at 100 nF and 1.10 x at 10 nF (10 kOhm), no minimum; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
+| host: window min / nominal / max | 179.2 / 249.0 / 334.0 ms | an IN4 falling edge every 50 ms (20 Hz, the spec's least; PR 556's source: 20 ms) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C with K = 1 above 10 nF; its table gives 1.05 x typ at most at 100 nF and 1.10 x at 10 nF (10 kOhm), no minimum; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
+| tmax: window min / nominal / max | 71.9 / 100.0 / 134.2 ms | longest gate a good program makes: 50.2 ms (spec) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C with K = 1 above 10 nF; its table gives 1.05 x typ at most at 100 nF and 1.10 x at 10 nF (10 kOhm), no minimum; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
+| tmax_jp2: window min / nominal / max | 309.4 / 430.0 / 576.9 ms | T3 contours 293 ms (spec) | ok | Nexperia 74LVC1G123 rev. 8: tW = K x R x C with K = 1 above 10 nF; its table gives 1.05 x typ at most at 100 nF and 1.10 x at 10 nF (10 kOhm), no minimum; X7R 10 % and +/-15 % | the lower end of K is not in the data sheet; 0.95 assumed |
 
 #### entry
 

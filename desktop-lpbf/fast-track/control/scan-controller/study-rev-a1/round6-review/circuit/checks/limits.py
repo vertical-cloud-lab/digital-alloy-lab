@@ -4,7 +4,7 @@ All part values come from round6/design.py (read at run time, so a changed value
 All limits are the makers' data-sheet values, typed in below with the document they came from. Nothing here
 calls the repo's own checks or simulations.
 
-    python3 limits.py            prints the table (Markdown) and exits 1 if a row fails
+    python3 limits.py            prints the table (Markdown) and exits 0; a failing row reads FAIL in it
     python3 limits.py --md FILE  also writes it to FILE
 """
 from __future__ import annotations
@@ -109,13 +109,13 @@ assert P["PS1"].pins["4"] == "+5V_H" and P["U30"].pins["3"] == "+5V_H" and P["U3
 assert P["PS2"].pins["4"] == "+12V_L" and P["U22"].pins["3"] == "+12V_L" and P["U22"].pins["1"] == "+5V_L"
 c_ps1, c_ps1_all = ctot("+5V_H"), ctot("+5V_H") + ctot("+3V3_H")
 c_ps2, c_ps2_all = ctot("+12V_L"), ctot("+12V_L") + ctot("+5V_L")
-row("rails", "capacitance PS1 must charge: on +5V_H / with +3V3_H behind U30", f"{c_ps1:.1f} / {c_ps1_all:.1f} uF",
+row("rails", "capacitance PS1 must charge, nominal values: on +5V_H / with +3V3_H behind U30", f"{c_ps1:.1f} / {c_ps1_all:.1f} uF",
     "RLT: 10 uF in its table of output capacitors, 'must not be too large' (note 3); no maximum given",
     "at the table's value on the pin; 3.3 times it with U30's capacitors; no stated limit",
     "RLT B0505S-1WR3, capacitor table and note 3",
     "for comparison EVISUN's sheet gives 2400 uF for its own B0505S-1WR3; known (the Dec 23 review, item 4); "
     "added on a last pass at 11:20 UTC")
-row("rails", "capacitance PS2 must charge: on +12V_L / with +5V_L behind U22", f"{c_ps2:.1f} / {c_ps2_all:.1f} uF",
+row("rails", "capacitance PS2 must charge, nominal values: on +12V_L / with +5V_L behind U22", f"{c_ps2:.1f} / {c_ps2_all:.1f} uF",
     "EVISUN: 560 uF at most (2.2 uF recommended)", c_ps2_all < 560.0, "EVISUN B0512S-1WR3, selection table and table 1",
     "added on a last pass at 11:20 UTC")
 V5L = [4.75, 5.0, 5.25]                                        # UMW 78L05, 7.5 V <= VI <= 20 V, 1 to 40 mA
@@ -231,7 +231,7 @@ for name, need, unit, sc in (("frame", "one SYNC edge every 10 us (2 MHz, 20-bit
         src = "Nexperia 74LVC1G123 rev. 8: tW = K x R x C; C14 is a 5 % C0G of 1 nF, 0.3 % over temperature"
         note = "K taken as 1.0 / 1.1 / 1.3 at 1 nF, read off Nexperia's curve (Fig. 16), which rises below 10 nF; my reading"
     else:
-        src = "Nexperia 74LVC1G123 rev. 8: tW = K x R x C, K = 1 typ, 1.05 max above 10 nF; X7R 10 % and +/-15 %"
+        src = "Nexperia 74LVC1G123 rev. 8: tW = K x R x C with K = 1 above 10 nF; its table gives 1.05 x typ at most at 100 nF and 1.10 x at 10 nF (10 kOhm), no minimum; X7R 10 % and +/-15 %"
         note = "the lower end of K is not in the data sheet; 0.95 assumed"
     row("timers", f"{name}: window min / nominal / max", f"{lo * sc:.1f} / {ty * sc:.1f} / {hi * sc:.1f} {unit}", need, True,
         src, note)

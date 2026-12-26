@@ -4,7 +4,8 @@ The request asked for each finding that matters to be confirmed a second, indepe
 round 4's gate with round 6's is what the verdict rests on, so it was worked out twice.
 
 **Who and how.** A helper (a separate session of the same model) was given the two design files
-(`round4/design.py`, `round6/design.py`), the makers' data sheets as text, the grid to use and the rule from the
+(`round4/design.py`, `round6/design.py`), the makers' data sheets as text, the parts in each gate chain, each
+supply's role, the four cases to count, one threshold whose sheet was not in the folder (Q2, 0.9 to 1.5 V), the grid to use and the rule from the
 request ("where a data sheet is silent, assume the worst"). It was told not to open anything else in the
 repository. It did not see my scripts in [`../checks/`](../checks/), my results in [`../out/`](../out/), my cold
 list or any earlier review. It wrote its own model, in which every node is an interval of voltages, and its own
@@ -34,7 +35,7 @@ writes `results.json` beside itself.
 |---|---|---|
 | Round 6, gate possible with no request, every part good | 0 of 545,748 | 0 of 545,748 |
 | Round 4, the same | 256,498 | 252,260 |
-| A stuck request with ARM low, per value of `+3V3`: round 6 / round 4 | 3,990 / 3,106 | 3,990 / 2,980 |
+| A stuck request with ARM low, at 3.3 V of `+3V3`: round 6 / round 4 | 3,990 / 3,106 | 3,990 / 2,980 |
 
 The two differ by under 2 % on round 4's count and by 4 % on round 4's stuck-request count. The differences are
 conventions: whether a value exactly on a threshold counts, and 0.9 V or 1.0 V for the least an optocoupler's LED

@@ -19,7 +19,7 @@ In case C the gate is at +12V_L's level, so points with +12V_L under the laser i
 
 ## Sensitivity: a stricter reading of TI's data sheets
 
-The table above takes a UCC5304 or UCC27517 that is out of lockout as working, which is what TI's logic tables say. TI's levels and thresholds are tabled only from the recommended minimum supplies up (UCC5304: 3.0 V and 6.0 V; UCC27517: 4.5 V). Here a chip between its lowest lockout threshold and that minimum is treated as unspecified, output anywhere. No request, every part good, every combination of the three supplies:
+The table above takes a UCC5304 or UCC27517 that is out of lockout as working, which is what TI's logic tables say. TI's levels and thresholds are tabled at 3.3 V or 5 V and 12 V (UCC5304) and at 12 V (UCC27517); its recommended minimum supplies are 3.0 V and 6.0 V (UCC5304) and 4.5 V (UCC27517). Here a chip between its lowest lockout threshold and that minimum is treated as unspecified, output anywhere. No request, every part good, every combination of the three supplies:
 
 | Reading | Round 4, not armed | Round 4, armed | Round 6, not armed | Round 6, armed |
 |---|---|---|---|---|
@@ -28,5 +28,5 @@ The table above takes a UCC5304 or UCC27517 that is out of lockout as working, w
 | and U27 (UCC27517, both rounds) unspecified from 3.45 to 4.5 V | 269837 of 545748 | 269837 of 545748 | 111579 of 545748 | 153609 of 545748 |
 
 - Where round 6's points are under the stricter reading of U20, armed: 50516 have +12V_L from 4.7 to 5.9 V (any +3V3), and the other 73528 have +3V3 from 2.35 to 2.95 V with +12V_L at 6.0 V or more. Nowhere else.
-- The bench list in `ROUNDS.md` stops inside both bands on every board (steps 1 and 2: 5.0, 5.5 and 6.0 V of +12V_L; step 3b: 3.0, 2.8, 2.6 and 2.4 V of +3V3), at room temperature.
+- The bench list in `ROUNDS.md` stops inside both bands on every board (steps 1 and 2: 5.0 and 5.5 V of +12V_L; step 3b: 2.8, 2.6 and 2.4 V of +3V3), at room temperature.
 

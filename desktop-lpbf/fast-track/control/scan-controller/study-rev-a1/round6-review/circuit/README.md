@@ -68,7 +68,7 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 | L5 [8] | U22 | 160 mW typical, 307 mW at the worst corner, against UMW's 400 mW (its sheet names no ambient temperature for that; I took 25 °C) and 120 °C junction limit: about 295 mW allowed in a 50 °C box, so no margin at the worst corner. If it shuts down, that is L1's state plus an abort. Round 6 is cooler here than round 4. | *Calculated*, *data sheet* | Measure its case temperature in the closed box, armed, gate on | Known (round 5, C19) |
 | L6 [14] | U12, R38, C52; PR 556 `tick()` | The heartbeat window is 3.6 to 6.7 ms. One tick held 2 ms on an unread USB reply puts edges 4.0 ms apart, past a shortest-corner board; that and a 1.3 ms hold in the same period, 5.3 ms, past a nominal one. A build would stop with a hardware fault and no visible cause. | *Calculated* (`offboard.py` part 4); the hold times are the firmware's own notes, not measured | Firmware: toggle `WD_HB` from a timer that does not wait on USB | Known (round 5, C13 and C23) |
 | L7 [14] | U52, C61, C62 | The one-shot's retrigger time is 10 ms typical at 100 µF (Nexperia's table), which scales to about 0.1 ms at 1 µF and 0.4 ms with JP2 fitted. Gates that start closer together than that are outside what the data sheet describes, and a missed window would clear the permit latch. | *Data sheet*; the scaling and the consequence are *suspected* | One more train in the bench step the whole-machine review asked for (B-6): 100 µs on and 100 µs off for a minute, JP2 open and fitted: no trip | The retrigger question is known (the best-practices review's LG6; the whole-machine review's B4, whose bench step is B-6); short on-times are new, and minor |
-| L8 [7] | PS1, PS2; `design.py` lines 234 and 292 | The parts JLCPCB would fit are RLT's and EVISUN's, not Mornsun's. RLT gives 1000 VDC for PS1's barrier where the note says 1.5 kVDC, asks for 10 % minimum load (20 mA; I estimate 20 to 27 mA with the head unplugged), and says in a note that its output has no overload protection, while the same sheet lists continuous, self-recovering short-circuit protection. Its table gives 10 µF for the output capacitor and says a larger one can make the module over-current at start or start badly, with no maximum. The board has 10 µF on PS1's pin and 22.8 µF more behind U30, which PS1 charges through the regulator at start. (PS2 charges 24.8 µF against EVISUN's 560 µF.) | *Data sheet*, *measured on the files* | Correct the note; keep any isolation test at or under 1000 VDC; scope `+5V_H` and TP30 at each board's first power-up | Known (round 5, C21; the output capacitance is the Dec 23 review's item 4, which I missed until a last pass) |
+| L8 [7] | PS1, PS2; `design.py` lines 234 and 292 | The parts JLCPCB would fit are RLT's and EVISUN's, not Mornsun's. RLT gives 1000 VDC for PS1's barrier where the note says 1.5 kVDC, asks for 10 % minimum load (20 mA; I estimate 20 to 27 mA with the head unplugged), and says in a note that its output has no overload protection, while the same sheet lists continuous, self-recovering short-circuit protection. Its table gives 10 µF for the output capacitor and says a larger one can make the module over-current at start or start badly, with no maximum. The board has 10 µF on PS1's pin and 22.8 µF more behind U30, which PS1 charges through the regulator at start (nominal values). (PS2 charges 24.8 µF nominal against EVISUN's 560 µF.) | *Data sheet*, *measured on the files* | Correct the note; keep any isolation test at or under 1000 VDC; scope `+5V_H` and TP30 at each board's first power-up | Known (round 5, C21; the output capacitance is the Dec 23 review's item 4, which I missed until a last pass) |
 | L9 [9-11, 18] | R34, R29, R44, R20, PS1 | Four fault cases: a shorted gate lead (R34 0.7 to 1.8 W), a shorted set-point lead (R29 0.21 W), 24 V on J4 pin 4 (R44 1.1 W, 48 mA in the optocoupler) and a shorted DB-25 cable (PS1 overloaded). Each fails toward "off". And one that is steady operation, not a fault: R20 takes 80 mW from a typical 5 V STATUS driver in the head and 114 mW from a strong one, against 100 mW. The head's driver is not documented. | *Calculated* ([`checks/limits.py`](checks/limits.py)) | None for this order. On the bench: the voltage across R20 with the head on (round 5's C28) | Known (round 5: C5, C6, C22, C28) |
 | L10 [15] | J9 | A short on the RESET cable is a press, and an 8 kV discharge puts about 12 V on a 6.5 V pin. | *Calculated* | With S4: an optocoupler inside the box | Known (round 5, C27) |
 | L11 [17] | J2; the head's 0 V | The DB-25 carries no ground and PR 506 draws no bond for the head's 0 V, so `GND_H` meets it only through the STATUS bias resistors and the receivers. | *Suspected*: a hand estimate in the cold list (within about 0.4 V at DC) that assumes a 26LS32-class receiver in the head; no document gives the receiver | Bench: TP31 against the head's 0 V with the head on, DC and on a scope | Known (installed review, noise section 5) |
@@ -90,8 +90,8 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 - **Power.** U22 is L5. Two more sit near a limit in normal use: R20, if the head's STATUS driver is a strong 5 V
   one (L9), and U21's LED, 14.9 mA at the worst corner against the 15 mA Lite-On recommends (20 mA absolute).
 - **Inrush.** Plugging J1 live at 24 V puts 18 to 46 % of F1's melting I²t through it. At start PS2 charges 24.8 µF
-  against EVISUN's 560 µF at most. PS1 charges 32.8 µF, where RLT's sheet recommends 10 µF and names no maximum
-  (L8).
+  (nominal) against EVISUN's 560 µF at most. PS1 charges 32.8 µF (nominal), where RLT's sheet recommends 10 µF and
+  names no maximum (L8).
 - **Reverse polarity.** D1 blocks it for the board's circuits. The machine case is S2.
 - **A wrong plug.** J1 is 5.08 mm, J3 and J4 are 3.81 mm with 4 and 5 pins. I checked pitch and pin count only; the
   installed review's cable study is the place for the rest. 24 V on J4 pin 4 is in L9.
@@ -99,19 +99,22 @@ after comparing. "L" numbers are this file's; the cold list's own numbers are in
 
 **Limits I did not compute myself.** `limits.py` covers the rails, the new gate parts, the field inputs, the two
 outputs, the STATUS pair, the timers and the fuse. It is not a row for each of the 229 parts. For the rest I rely
-on the data-sheet notes a helper made at the start (maker's text against `design.py`, part by part). Its flags
-that are not in the tables of section 1 are these. All but the last are in an earlier review, none changes
-anything, and the first version of this report left them out:
+on the data-sheet notes a helper and the three it started made at the start (maker's text against `design.py`,
+part by part). Its flags that are not in the tables of section 1 are the seven in the table below and five more.
+The five are not carried over, and I did not check them: the one-shots' timing parts beyond Nexperia's curves and
+`WD_CLR`'s slow edge (the best-practices review's LG6), U56's power-up state, that nothing watches `+3V3`, U32's
+creepage (the board review's), and the DAC's missing power-on threshold. Of the seven, all but the last, and C8's
+dielectric, are in an earlier review, none changes anything, and the first version of this report left them out:
 
 | Part | What the data sheet says against the board (the helper's reading; not recomputed by me) | Known from |
 |---|---|---|
 | U30, C20 | AMS's sheet names a 22 µF tantalum on the output for stability, and C20 is ceramic. With every tolerance at its bad end `+5V_H` leaves U30 less than its 1.3 V of dropout, so `+3V3_H` can sag by a few tens of mV | round 5 (C20 and its margin table), the best-practices review (PW6), the Dec 23 review (item 4) |
 | U50 | Plain 74LVC inputs on optocoupler collectors with 10 kΩ pull-ups: edges of about 85 µs where TI asks for 10 ns/V. Chatter there can only clear the permit latch | the best-practices review (LG4), the Dec 23 review, round 5 |
 | L1 | Saturates at 1.65 A against a peak current limit of up to 1.75 A in the buck. Only with the 5 V output overloaded | round 5's margin table |
-| C7, C8 | The buck's ripple network: C7 is 1 % under TI's equation for its least value, and C8 is X7R where TI uses C0G | the best-practices review (PW7), `design/spec.md` |
-| C34 and the other 10 µF parts | 25 V X5R parts: about 2 µF is left at 12 V, so C34 is a small bulk capacitor on `+12V_L` | round 5, the best-practices review (S8) |
+| C7, C8 | The buck's ripple network: C7 is 1 % under TI's equation for its least value, and C8 is X7R where TI uses C0G | round 5 (C14) for C7; the best-practices review (PW7) for C8's value (100 nF where TI's example has 56 pF); C8's dielectric is in no review I read |
+| C34 and the other 10 µF parts | 25 V X5R parts: about 2 µF is left at 12 V, so C34 is a small bulk capacitor on `+12V_L` | the Dec 23 review (BOM report, item 5); round 5 (as an estimate); the best-practices review (S8, at 5 V) |
 | The Pico | Erratum E9: on an A2 chip a pad with its input on sources about 120 µA | the best-practices review, round 5 (C2) |
-| C82 | 100 nF at U20's output-side supply pin. TI's tables are taken with 1 µF there, and its layout section suggests about 10 µF with 100 nF. The rail also has C34 and three 1 µF parts, and U20 drives only a 14.7 kΩ divider, so I see no consequence | not raised in the reviews I read; how near C34 sits is the board review's |
+| C82 | 100 nF at U20's output-side supply pin. TI's tables are taken with 1 µF there, and its power-supply section suggests about 10 µF with 100 nF or less. The rail also has C34 and three 1 µF parts, and U20 drives only a 14.7 kΩ divider, so I see no consequence | not raised in the reviews I read; how near C34 sits is the board review's |
 
 Three earlier reviews asked for a scope on `+3V3_H` at bring-up (clean start, no oscillation, a load step). The
 kit's step 1 reads TP30 on a meter (3.3 V) and looks at D7, which shows a PS1 that did not start. No step in the
@@ -216,7 +219,7 @@ What each connector meets, from PR 506, PR 500 and PR 294 as read by a helper an
 | J4 pin 1 | the trace O₂ analyzer's alarm relay | the contact's form and setting are open until the analyzer arrives |
 | J4 pin 2 | a tap on valve G-04's coil | the diode (S3) |
 | J4 pin 3 | the safety relay's auxiliary transistor output, on one node with K3's coil, the Pi's optocoupler and, as an option, the door-sign relay | read by the firmware only. No diode is drawn across those coils either, but K3's 9 mA can put at most 42 V across R43, and 30 mA of coils 141 V, against 200 V (*calculated*, [`out/offboard.md`](out/offboard.md) part 2b). The valve on IN2 is six to ten times over (S3) |
-| J4 pin 4 | the host's heartbeat. PR 506 draws a USB GPIO adapter on the Pi, 20 Hz or more, and leaves its choice open; PR 556 uses a second Pico, 3.3 V at 50 Hz, on a lease from the host | which of the two it is; neither is on a purchase list |
+| J4 pin 4 | the host's heartbeat. PR 506 draws a USB GPIO adapter on the Pi, 20 Hz or more, and leaves its choice open; PR 556 uses a second Pico, 3.3 V at 50 Hz, on a lease from the host | which of the two it is. Neither has a row of its own on a parts list: PR 556's host-beat README says the purchase list needs one more Pico and a USB lead (and a hub), and PR 556's `parts.csv` row L5p buys three bare Pico 2 boards for the bench kit |
 | J4 pin 5 | the cabinet's 0 V, the same terminal as J1's | so the FIELD barrier is bridged at the cabinet by design |
 | J9 | nothing | the button, its cable and its cutout (S4) |
 | USB | the Pi 5 | not in PR 506's cable list |
@@ -276,7 +279,7 @@ The bench list already has the tests my cold list called missing.
 | The arm path alone | bench step 7b | needs a 470 Ω resistor soldered on, and off again |
 | The two dividers | bench steps 7b and 8, as ratios | a good U20 reads about 0 V when locked out, so TI's 2.1 V itself can't be provoked |
 | `LASER_PG` | bench step 4 | |
-| The set-point clamp, and the 0-10 V output at all | the bench list's rule for every run (AOUT under 0.15 V whenever ARM is low and `+5V_L` is 4.6 V or more), and step 7b, "if the firmware can set the DAC while disarmed" | with the DAC at 0 the rule passes whether the clamp holds or not (it does find a bridge that puts `NARM` on the op-amp's input). **Neither firmware can set the DAC while disarmed: the kit never writes it and PR 556's sends 0 outside a list. Needs one test command (B-2)** |
+| The set-point clamp, and the 0-10 V output at all | the bench list's rule for every run with no request (AOUT under 0.15 V whenever ARM is low and `+5V_L` is 4.6 V or more), and step 7b, "if the firmware can set the DAC while disarmed" | with the DAC at 0 the rule passes whether the clamp holds or not (it does find a bridge that puts `NARM` on the op-amp's input). **Neither firmware can set the DAC while disarmed: the kit never writes it and PR 556's sends 0 outside a list. Needs one test command (B-2)** |
 | J2's drivers and receiver, and the head-side supply | the supply only, as a DC value: the kit's step 1 reads TP30 on a meter and looks at D7, so a PS1 that did not start (L8) shows there. The pairs carry frames with J2 unplugged; nothing loads or scopes them | **a scope on each pair and on TP30, and a plug that loops CLK back to STATUS (B-1)** |
 | Reverse polarity at J1 | none | a bench supply reversed at 0.05 A, board out of its box |
 | The isolation barriers | bench step 0, as "open on a meter", for the laser barrier only (TP3 to TP45) | the head's and the field's barriers have no step; **withstand can't be tested with these tools;** PS1 is rated 1000 VDC |
@@ -355,14 +358,14 @@ output, notes and report are in [`second/`](second/); the copy of its script the
 | Round 4, the same, with U22 at exactly 1.7 V of dropout | not run | 8,003 of 39,055 |
 | Most `GATE_L` can reach with U20 locked out (U27 reads low up to 1.0 V) | 0.68 V | 0.68 V |
 | Most U20's input can reach with `+3V3` under 1.65 V (U20 is then locked out) | 1.36 V | 1.31 V at 1.60 V, its last grid point |
-| A stuck request with ARM low, per value of `+3V3`: round 6 | 3,990 | 3,990 |
+| A stuck request with ARM low, at 3.3 V of `+3V3`: round 6 | 3,990 | 3,990 |
 | The same: round 4 | 3,106 | 2,980 |
 | Of those, where round 4 would block and round 6 would not (`+5V_L` under about 1 V) | 1,140 | 1,254 |
 | A real request promised from, round 6 | 7.9 V of `+12V_L` | 8.0 V |
 
 The differences are conventions: whether a value exactly on a threshold counts, and 0.9 V or 1.0 V for the least an
-optocoupler's LED needs. The second sweep's two lists, what each round has that the other lacks, are the same as
-mine above.
+optocoupler's LED needs. The second sweep's two lists, what each round has that the other lacks, name three things and
+one, and all four are in mine above (items 1 to 3 of what round 6 adds, item 1 of what it gives up).
 
 **A stricter reading, which neither of us adopted, and what it would change.** TI tables U20's levels at 3.3 V or
 5 V of `+3V3` and 12 V of `+12V_L`, and recommends 3.0 V and 6.0 V as the least; for U27 it recommends 4.5 V. Each
@@ -458,8 +461,8 @@ The timer corners differ by what each of us took for the capacitor and for the o
 capacitor: mine 0.765 to 1.265 (10 % tolerance times the full ±15 % over temperature); round 5's 0.795 to 1.144
 (10 %, about 5 % from 15 to 70 °C, and 7 % of aging on the low side). K: mine 0.95 to 1.05; round 5's 1.00 ± 7 % for
 the heartbeat and 0.99 ± 10 % for the other two. For the frame watchdog's 1 nF, mine is 1.0 to 1.3 and round 5's
-1.06 ± 10 %, both read off Nexperia's curve. Nexperia gives K as 1 typical and 1.05 at most above 10 nF, and no
-minimum.
+1.06 ± 10 %, both read off Nexperia's curve. Nexperia's table gives 1.05 times the typical at most at 100 nF and
+1.10 at 10 nF (10 kΩ), its formula has K = 1 above 10 nF, and it gives no minimum.
 
 ### Earlier conclusions I think are wrong
 
@@ -514,7 +517,7 @@ None that matters to the order. Three small ones, then two that say more than th
 | [`out/`](out/) | Each script's output |
 | [`second/`](second/) | The gate comparison a second way: a helper's own model and sweep, with its output, notes and report |
 
-Run any of them with `python3 checks/<name>.py` from this folder. They read `round4/` and `round6/` and only print;
+Run any of them with `python3 -B checks/<name>.py` from this folder. They read `round4/` and `round6/` and only print;
 `--md FILE` (`--json FILE` for `netcheck.py`) also writes the output, which is how the files in `out/` were made.
 `spice_offboard.py` needs ngspice and writes its decks to a temporary folder. `python3 -B second/gate_sweep.py`
 writes `second/results.json`. None of the repo's own check scripts was run.
@@ -525,12 +528,15 @@ writes `second/results.json`. None of the repo's own check scripts was run.
   repository.
 - **Order of reading.** Cold: `round6/design.py`, `design/spec.md`, the data sheets and notes on PR 556's firmware.
   Two things I could not avoid seeing first: the PR thread's earlier comments, and `design.py`'s own comments.
-- **Helpers.** Two at a time was the rule. My first two each started helpers of their own, so five ran for about 18
-  minutes; I stopped the three extras at 09:06 UTC. One read the data sheets; one read the five PRs for what each
-  connector meets, with the helpers it had started. Their red flags were checked against the earlier reviews: all
-  were known. The data-sheet helper listed 22; those that bear on a limit are in section 1's tables, in item 1's
-  last table, or under the item of section 2 they belong to. Later, never more than two at once: one wrote the
-  second sweep ([`second/`](second/)), and one checked this report against its sources, line by line.
+- **Helpers.** Two at a time was the rule. My first two started five helpers of their own (three and two), so seven
+  ran at once for about 18 minutes against the cap of two. Two of the five finished at 09:05 UTC and I stopped the
+  other three at 09:06 UTC. One read the data sheets and one read the five PRs for what each connector meets, each
+  with the helpers it had started. The red flags carried into this report were checked against the earlier
+  reviews: all but two were known (C82 and C8's dielectric, item 1). The data-sheet helper listed 22; those that
+  bear on a limit are in section 1's tables, in item 1's last table, or under the item of section 2 they belong
+  to, except the five named in item 1 as not carried over. Later, never more than two at once: one wrote the
+  second sweep ([`second/`](second/)), one checked this report against its sources, line by line, and one checked
+  the changes made after that (below).
 - **That fact-check** found 34 things to correct: 5 wrong, 7 not supported by the source named, 22 imprecise. None
   changes a finding, a level or the verdict, and all are corrected in this file. The ones that were numbers or
   labels: U22's typical dissipation is 160 mW, not 178 mW (I had taken 3.5 mA for its own current where UMW gives 2
@@ -541,10 +547,19 @@ writes `second/results.json`. None of the repo's own check scripts was run.
   bring-up answer said "except five" and miscounted; and one cell of [`out/gate_supply.md`](out/gate_supply.md) said
   an open R32 shows at once, where it is latent. The cold list is left as pushed, with a dated note for the first of
   these.
-- **One error after that fact-check, mine, caught within ten minutes.** At 11:21 and 11:26 UTC I pushed text (and
-  one commit message) saying that no bench step reads the head-side supply at TP30. The kit's step 1 does, on a
+- **One error after that fact-check, mine, caught within ten minutes.** At 11:21 and 11:26 UTC I pushed text and
+  two commit messages (`2661642c`, `ea97af68`) saying that no bench step reads the head-side supply at TP30. The kit's step 1 does, on a
   meter. I had searched an older copy of the checklist. What stands is narrower: nothing scopes or loads that
-  supply. Corrected at 11:29 UTC.
+  supply. Corrected at 11:28 UTC.
+- **The check of the changes made after the fact-check** (`5eebb576` to `1ae3dd17`) found 19 more: 4 wrong, 2 not
+  supported, 13 imprecise. None changes a finding, a level or the verdict. The session that wrote this report ran
+  out of allowance at 12:25 UTC, three minutes after that check finished; a retry read each point against its
+  source and applied all 19. The wrong ones: [`out/gate_compare.md`](out/gate_compare.md) still listed two bench
+  stops that fall outside the bands they were said to test (6.0 V and 3.0 V), and still said TI tables its levels
+  only from the recommended minimums up; the helper count above (seven ran at once, not five); the error just above
+  was in two commit messages, not one; and this section said every helper flag was known, where C82 was not. The
+  rest: the five data-sheet flags not carried over (item 1), the sources for C7, C8 and C34, K3's part in PR 506,
+  Nexperia's K, and smaller wording. Counts in `out/` are unchanged on rerun.
 
 **Order round 6 as it is.** From the circuit's side nothing needs to change first; the laser's input must be
 measured before J3 is plugged into it, and the bench list in `ROUNDS.md` run on every board before that.
