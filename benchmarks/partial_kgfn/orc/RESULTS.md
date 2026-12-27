@@ -1,5 +1,17 @@
 # ORC results for issue 343: batches, scaling and the Wilson check at full scale
 
+> **Update (2026-12-27, PR 468's reuse arms).** Every EIFN evaluation here makes a new
+> composition and powder, which this problem doesn't reward, so PR 468 ran EIFN that prints on
+> powders it already has, on the 48 seeds and at equal spend. **About half of pKGFN's lead is
+> left.** Over 12 to 24 full evaluations, pKGFN (a)'s regret is 1.35 times lower than that of an
+> EIFN that prints only on the seed's 16 design powders (refined, -0.13 [-0.26, -0.01], p = 0.04),
+> against 1.73 times lower than the stored EIFN's. That is 55% of the lead in log regret (42% by
+> C's rule, where the interval reaches 0). All of it is at the end of the budget: reuse-only EIFN
+> is level with pKGFN (a) at 12 and 16, then stops improving, and is 1.7 and 1.55 times behind at
+> 20 and 24. So partial evaluations still pay off beyond reusing powder, but narrowly.
+> The unmodified stored arm repeats its stored seeds bit for bit on ORC
+> ([PR 468's reuse arms](#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)).
+
 > **Update (2026-12-26, corrected from the
 > [audit at `645d0ad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/645d0ad/benchmarks/partial_kgfn/AUDIT.md)).** The audit
 > found no number miscomputed but several readings that don't hold, and those sentences are fixed
@@ -977,7 +989,9 @@ with the four pieces issue 464 listed:
    and in the `sample_around_best` arm, makes a new composition and powder ($301 of the 1051),
    while pKGFN prints most of its single tracks on powders it already has. On this problem a new
    powder buys almost nothing (below, "What the lead is made of"), so part of pKGFN's lead may be
-   not remaking the powder. An EIFN arm that reuses powder is being set up.
+   not remaking the powder. Against an EIFN that prints only on the design powders, about half of
+   the lead is left, all of it at the end of the budget
+   ([PR 468's reuse arms](#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)).
 4. **The window inside the inner maximum.** The inner value is the configuration-averaged window
    objective, with the violation in expectation over the width and depth posterior (16 fixed
    normal draws). With the plug-in window, every single track's knowledge gradient came out
@@ -1201,9 +1215,11 @@ EIFN that printed only on the design powders, charged $750, was level per evalua
 atomized every time, and at equal spend ended 1.4 times lower on the model's recommendation (-0.15
 [-0.41, +0.12]) and 1.6 times on the best evaluated point (-0.20 [-0.36, -0.04], p = 0.03).
 Printing on a powder already made is itself a partial evaluation, so "partial evaluations beat full
-ones" still stands; what is open is whether the lead needs pKGFN's knowledge gradient and lineages
-or only that shortcut, which EIFN can take too. An EIFN arm that reuses powder, on the same 48
-seeds, is being set up. Both methods also recommend on the violating side of the keyholing limit:
+ones" still stands. PR 468 then tested whether the lead needs pKGFN's knowledge gradient and
+lineages or only that shortcut, which EIFN can take too. Against an EIFN that prints only on the
+design powders, on the same 48 seeds, about half of the lead is left over 12 to 24 full
+evaluations (1.35 times, p = 0.04), all of it at 20 and 24
+([PR 468's reuse arms](#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)). Both methods also recommend on the violating side of the keyholing limit:
 the refined recommendation maximizes a plug-in objective, which picks the place where the modeled
 limit is most optimistic. Taking the window in expectation over the width and depth posterior, as
 pKGFN's knowledge gradient already does, lowered both arms' regret about 1.4 times on 37 refit
@@ -1732,7 +1748,104 @@ session of Dec 27 ran two EIFN arms that print on powders already made, on the s
 to see how much of pKGFN's lead is left (arrays 16761247 and 16761248). Tables:
 [`results_reuse/tables.md`](results_reuse/tables.md) (`summary.json` has every number).
 
-*(Results to follow when the arrays finish.)*
+**In short.**
+
+- **About half of pKGFN's lead is left, and all of it is at the end of the budget.** Over 12 to
+  24 full evaluations (the band fixed beforehand), pKGFN (a)'s refined regret is 1.35 times lower
+  than that of an EIFN that prints only on the seed's 16 design powders. Against the stored EIFN,
+  which makes a new powder at every evaluation, it was 1.73 times lower. In log10 regret that is
+  -0.13 [-0.26, -0.01] (p = 0.04, lower on 28 of 48 seeds) against -0.24, so 55% of the lead is
+  left. By C's rule it is 1.25 times (-0.10 [-0.22, +0.03], p = 0.13), 42% of the lead on that
+  score. The lead that is left sits at the end of the budget. At 12 and 16 full evaluations,
+  reuse-only EIFN is level with pKGFN (a) (1.05 and 1.2 times, intervals spanning 0). At 20 and 24,
+  pKGFN (a) is 1.7 and 1.55 times lower (p = 0.01 and 0.02), as much as against the stored arm.
+- **So partial evaluations still pay off beyond reusing powder, but narrowly.** By the reading
+  fixed beforehand (interval below 0), pKGFN's lead survives powder reuse. The interval only just
+  excludes 0 on the main score and reaches 0 by C's rule, and the last third of the budget
+  carries it. pKGFN (d) is level with reuse-only EIFN throughout (1.10 times over 12 to 24,
+  interval spanning 0).
+- **Reusing powder helps EIFN in the middle of the budget, not at the end.** Against the stored
+  arm, reuse only is 1.28 times lower over 12 to 24 (-0.11 [-0.21, -0.02], p = 0.03; 1.36 times by
+  C's rule, p = 0.005). It is 1.5 times lower at 12 and 16 and level at 20 and 24. Its
+  geometric-mean regret barely moves after 12 full evaluations (5.8e-3 to 5.5e-3), while pKGFN
+  (a)'s keeps falling (5.5e-3 to 3.5e-3) and the stored arm catches up (8.6e-3 to 5.4e-3). That
+  matches the audit's MAP rerun (1.4 to 1.6 times at equal spend) in the middle of the budget, but
+  not at its end.
+- **Reuse or new** (choosing by expected improvement per dollar): 34 of 48 seeds finished at
+  this writing; its numbers follow when the array ends.
+- Reuse-only EIFN is far below random search: 3.6 times lower over 12 to 24 (4.8 times by C's
+  rule, lower on all 48 seeds). A seed took 1.8 hours on one core, twice the stored arm's time.
+  Most of that was the search over 16 powders, and memory peaked at 3.3 GB.
+
+![pKGFN against EIFN that reuses powder, at equal spend](figures/reuse_eifn_regret.png)
+
+*Log10 regret, mean over seeds, against the spend after the design in full evaluations of
+$1,051. A reuse evaluation costs $750, so 24 full evaluations buy 33 of them. Shaded: 95%
+bootstrap intervals for pKGFN (a), EIFN reuse only and EIFN with `sample_around_best`.*
+
+**Each seed's mean over 12 to 24 full evaluations** (log10 regret, first minus second; negative
+favors the first; 48 seeds unless noted):
+
+| first - second | refined | C's rule |
+|---|---|---|
+| **pKGFN (a) - EIFN reuse only** (the main comparison) | **-0.13 [-0.26, -0.01], p 0.04, 28/20 (1.35x)** | -0.10 [-0.22, +0.03], p 0.13, 29/19 (1.25x) |
+| pKGFN (a) - EIFN `sample_around_best` (stored, new powder every time) | -0.24 [-0.37, -0.11], p < 0.001, 31/17 (1.73x) | -0.23 [-0.37, -0.10], p 0.001, 32/16 (1.70x) |
+| pKGFN (d) - EIFN reuse only | -0.04 [-0.15, +0.07], p 0.50, 24/24 (1.10x) | -0.03 [-0.14, +0.09], p 0.66, 26/22 (1.06x) |
+| EIFN reuse only - EIFN `sample_around_best` | -0.11 [-0.21, -0.02], p 0.03, 28/20 (1.28x) | -0.13 [-0.23, -0.05], p 0.005, 30/18 (1.36x) |
+| EIFN reuse only - EIFN, C's runs |  | -0.09 [-0.19, +0.02], p 0.11, 29/19 (1.22x) |
+| EIFN reuse only - random, whole passes | -0.55 [-0.67, -0.42], p < 0.001, 42/6 (3.6x) | -0.68 [-0.76, -0.60], p < 0.001, 48/0 (4.8x) |
+
+**At each budget** (the same differences; [`results_reuse/tables.md`](results_reuse/tables.md)
+has every pair):
+
+| refined | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|
+| pKGFN (a) - EIFN reuse only | -0.20 [-0.39, -0.03] | -0.11 [-0.25, +0.03] | -0.02 [-0.18, +0.13] | -0.02 [-0.15, +0.10] | -0.09 [-0.26, +0.05] | -0.24 [-0.43, -0.07] | -0.19 [-0.36, -0.03] |
+| pKGFN (a) - EIFN `sample_around_best` | -0.23 [-0.41, -0.08] | -0.18 [-0.35, -0.02] | -0.12 [-0.29, +0.05] | -0.19 [-0.32, -0.07] | -0.28 [-0.43, -0.13] | -0.26 [-0.45, -0.08] | -0.19 [-0.34, -0.05] |
+| EIFN reuse only - EIFN `sample_around_best` | -0.04 [-0.18, +0.11] | -0.07 [-0.20, +0.07] | -0.10 [-0.24, +0.05] | -0.17 [-0.30, -0.05] | -0.19 [-0.31, -0.07] | -0.02 [-0.17, +0.14] | +0.00 [-0.13, +0.13] |
+| **C's rule** | | | | | | | |
+| pKGFN (a) - EIFN reuse only | +0.20 [+0.10, +0.30] | +0.25 [+0.15, +0.34] | +0.09 [-0.05, +0.23] | -0.10 [-0.26, +0.06] | -0.08 [-0.24, +0.07] | -0.13 [-0.28, +0.02] | -0.13 [-0.26, +0.01] |
+| pKGFN (a) - EIFN `sample_around_best` | +0.15 [+0.04, +0.26] | +0.15 [+0.04, +0.25] | -0.06 [-0.21, +0.09] | -0.25 [-0.42, -0.08] | -0.28 [-0.44, -0.12] | -0.17 [-0.33, -0.01] | -0.20 [-0.34, -0.06] |
+| EIFN reuse only - EIFN `sample_around_best` | -0.05 [-0.17, +0.08] | -0.10 [-0.23, +0.02] | -0.15 [-0.27, -0.03] | -0.15 [-0.28, -0.03] | -0.20 [-0.31, -0.08] | -0.04 [-0.18, +0.10] | -0.07 [-0.20, +0.06] |
+
+Early on, the picture is as for the stored arm. pKGFN (a) leads at 2 full evaluations on the
+refined recommendation, and by C's rule EIFN leads over the first 4, a rule whose grid can't
+credit pKGFN that early.
+
+**Geometric-mean regret** (x 1e-3):
+
+*Refined recommendation*
+
+| arm | 0 | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| pKGFN (a) | 23.8 | 7.7 | 8.2 | 7.5 | 5.5 | 4.7 | 3.6 | 3.5 |
+| pKGFN (d) | 33.3 | 13.9 | 9.1 | 6.9 | 5.8 | 5.4 | 5.5 | 4.6 (47) |
+| EIFN, sample_around_best | 23.8 | 13.2 | 12.3 | 9.9 | 8.6 | 8.9 | 6.6 | 5.4 |
+| Random, whole passes | 23.9 | 22.9 | 19.5 | 21.5 | 20.3 | 22.3 | 19.2 | 17.8 |
+| EIFN, reuse only | 23.8 | 12.2 | 10.5 | 7.8 | 5.8 | 5.7 | 6.3 | 5.5 |
+
+*C's rule*
+
+| arm | 0 | 2 | 4 | 8 | 12 | 16 | 20 | 24 |
+|---|---|---|---|---|---|---|---|---|
+| pKGFN (a) | 24.8 | 15.3 | 15.2 | 7.7 | 4.7 | 3.9 | 3.7 | 3.5 |
+| pKGFN (d) | 33.2 | 17.9 | 15.9 | 11.0 | 6.2 | 4.3 | 4.5 | 3.7 (47) |
+| EIFN, sample_around_best | 24.8 | 10.8 | 10.8 | 8.8 | 8.4 | 7.5 | 5.4 | 5.5 |
+| EIFN, C's runs | 24.8 | 9.5 | 8.7 | 6.0 | 5.8 | 6.2 | 6.8 | 4.7 |
+| Random, whole passes | 24.8 | 22.8 | 22.7 | 22.3 | 22.3 | 24.8 | 22.7 | 21.3 |
+| EIFN, reuse only | 24.8 | 9.6 | 8.5 | 6.3 | 5.9 | 4.8 | 4.9 | 4.7 |
+
+**How reuse only uses the powders.** A run printed on a median of 6 of its 16 design powders
+(2 to 13), and its most used powder took a median 59% of its evaluations (24% to 94%), so
+reuse-only EIFN settles on a few powders. pKGFN spread its single tracks over a median of 15
+powders a run, though 86% of the tracks were at or near its current recommendation. By 24 full
+evaluations reuse-only EIFN has 49 melt-pool measurements (16 from the design and 33 of its own),
+against 40 for the stored arm and 172 for pKGFN (a).
+
+**Compute.** A reuse-only seed took a median 1.8 hours (6416 s, at most 2.0 h) on one core,
+against the stored arm's 1.0 h: 121 s of acquisition per evaluation (median, up to 509 s late in a
+run, when the search over 16 powders has the most data) and 50 s of refits (six nodes), against
+37 s and 77 s (ten nodes). Peak memory was 3.2 GB (at most 3.3 GB), against 2.6 GB.
 
 **The arms** ([`reuse_eifn.py`](reuse_eifn.py), 7 tests in
 [`../test_reuse_eifn.py`](../test_reuse_eifn.py)). Both start from the SAAS arm pKGFN is compared
@@ -1842,9 +1955,10 @@ fixed beforehand the choices didn't change enough to propose them, though narrow
 until PR 468's check): 24 random full evaluations barely improve the design's recommendation, and
 every arm here ends 3 to 6 times below random search at 24, under both scores. (8) **EIFN pays
 for a new composition and powder at every evaluation**, $301 of each 1051, which buys almost
-nothing on this problem, while pKGFN prints on powders it has; part of pKGFN's lead may be that
-("What the lead is made of", above). An EIFN arm that reuses powder, on the same 48 seeds, is being
-set up. EIFN's own acquisition search (4 restarts whatever the dimension) was steady at every
+nothing on this problem, while pKGFN prints on powders it has; part of pKGFN's lead was that
+("What the lead is made of", above). Against an EIFN that prints only on the design powders (PR
+468, 48 seeds), about half of the lead is left over 12 to 24 full evaluations, all of it at 20
+and 24 ([PR 468's reuse arms](#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)). EIFN's own acquisition search (4 restarts whatever the dimension) was steady at every
 state the audit checked on the `sample_around_best` arm, which ends no lower than C's runs; no
 SAAS arm was rerun with a wider one. (9) **Both methods recommend on the violating side of the
 keyholing limit** with the plug-in rule. Taking the window in expectation lowered both arms'

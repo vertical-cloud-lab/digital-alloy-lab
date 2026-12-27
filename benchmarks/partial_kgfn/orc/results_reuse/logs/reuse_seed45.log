@@ -13,3 +13,48 @@
   lpbf eifn-reuse seed 45 eval 10: reuse powder 13, cost 24316, regret 0.0037 (rec 0.0055, refined 0.0045), acq 70.1 s, fit 46.6 s
   lpbf eifn-reuse seed 45 eval 11: reuse powder 13, cost 25066, regret 0.0037 (rec 0.0048, refined 0.0180), acq 86.8 s, fit 44.3 s
   lpbf eifn-reuse seed 45 eval 12: reuse powder 13, cost 25816, regret 0.0037 (rec 0.0048, refined 0.0359), acq 98.9 s, fit 48.0 s
+  lpbf eifn-reuse seed 45 eval 13: reuse powder 15, cost 26566, regret 0.0037 (rec 0.0048, refined 0.0574), acq 93.6 s, fit 53.0 s
+  lpbf eifn-reuse seed 45 eval 14: reuse powder 13, cost 27316, regret 0.0037 (rec 0.0055, refined 0.0500), acq 100.0 s, fit 53.6 s
+  lpbf eifn-reuse seed 45 eval 15: reuse powder 13, cost 28066, regret 0.0037 (rec 0.0048, refined 0.0165), acq 98.5 s, fit 57.5 s
+  lpbf eifn-reuse seed 45 eval 16: reuse powder 13, cost 28816, regret 0.0037 (rec 0.0217, refined 0.0386), acq 107.9 s, fit 54.8 s
+  lpbf eifn-reuse seed 45 eval 17: reuse powder 13, cost 29566, regret 0.0037 (rec 0.0048, refined 0.0481), acq 105.3 s, fit 54.7 s
+  lpbf eifn-reuse seed 45 eval 18: reuse powder 13, cost 30316, regret 0.0037 (rec 0.0048, refined 0.0115), acq 123.7 s, fit 49.5 s
+  lpbf eifn-reuse seed 45 eval 19: reuse powder 13, cost 31066, regret 0.0037 (rec 0.0055, refined 0.0138), acq 133.6 s, fit 45.8 s
+  lpbf eifn-reuse seed 45 eval 20: reuse powder 15, cost 31816, regret 0.0037 (rec 0.0048, refined 0.0217), acq 151.1 s, fit 50.0 s
+  lpbf eifn-reuse seed 45 eval 21: reuse powder 15, cost 32566, regret 0.0037 (rec 0.0048, refined 0.0346), acq 149.0 s, fit 60.5 s
+  lpbf eifn-reuse seed 45 eval 22: reuse powder 15, cost 33316, regret 0.0037 (rec 0.0048, refined 0.0252), acq 146.0 s, fit 70.4 s
+  lpbf eifn-reuse seed 45 eval 23: reuse powder 15, cost 34066, regret 0.0037 (rec 0.0048, refined 0.0464), acq 124.9 s, fit 69.2 s
+  lpbf eifn-reuse seed 45 eval 24: reuse powder 15, cost 34816, regret 0.0037 (rec 0.0048, refined 0.0374), acq 127.0 s, fit 72.5 s
+  lpbf eifn-reuse seed 45 eval 25: reuse powder 15, cost 35566, regret 0.0037 (rec 0.0048, refined 0.0321), acq 148.4 s, fit 71.1 s
+  lpbf eifn-reuse seed 45 eval 26: reuse powder 15, cost 36316, regret 0.0037 (rec 0.0048, refined 0.0317), acq 170.7 s, fit 62.7 s
+  lpbf eifn-reuse seed 45 eval 27: reuse powder 15, cost 37066, regret 0.0037 (rec 0.0048, refined 0.0314), acq 180.6 s, fit 59.3 s
+  lpbf eifn-reuse seed 45 eval 28: reuse powder 15, cost 37816, regret 0.0037 (rec 0.0048, refined 0.0236), acq 196.0 s, fit 65.3 s
+  lpbf eifn-reuse seed 45 eval 29: reuse powder 15, cost 38566, regret 0.0037 (rec 0.0048, refined 0.0402), acq 181.3 s, fit 73.4 s
+  lpbf eifn-reuse seed 45 eval 30: reuse powder 15, cost 39316, regret 0.0037 (rec 0.0055, refined 0.0294), acq 209.3 s, fit 73.3 s
+  lpbf eifn-reuse seed 45 eval 31: reuse powder 13, cost 40066, regret 0.0037 (rec 0.0055, refined 0.0038), acq 197.9 s, fit 77.1 s
+  lpbf eifn-reuse seed 45 eval 32: reuse powder 15, cost 40816, regret 0.0037 (rec 0.0055, refined 0.0292), acq 191.7 s, fit 68.9 s
+  lpbf eifn-reuse seed 45 eval 33: reuse powder 15, cost 41566, regret 0.0037 (rec 0.0055, refined 0.0041), acq 191.7 s, fit 54.9 s
+wrote reuse_seed45.json in 6424 s (peak RSS 3105 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 45 --out out/reuse"
+	User time (seconds): 4604.87
+	System time (seconds): 1765.22
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:47:23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3179252
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 695409134
+	Voluntary context switches: 7711
+	Involuntary context switches: 22744
+	Swaps: 0
+	File system inputs: 19936
+	File system outputs: 2104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

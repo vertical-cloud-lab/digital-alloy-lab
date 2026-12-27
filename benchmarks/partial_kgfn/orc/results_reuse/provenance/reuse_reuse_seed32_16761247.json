@@ -1,0 +1,70 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761282",
+  "SLURM_ARRAY_JOB_ID": "16761247",
+  "SLURM_ARRAY_TASK_ID": "32",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-reuse"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:40:19Z",
+ "utc_end": "2026-12-27T05:22:21Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 32 --out out/reuse  "
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/init/seed32.json",
+   "bytes": 11286,
+   "sha256": "b1ea540c60fc7cfe725946176f995b9e0e2a326d23c1eae18615c58edd43d6bf"
+  },
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/reuse/reuse/q1/reuse_seed32.json",
+   "bytes": 79780,
+   "sha256": "84f325b8be1a0f9b2ccc36830319aa36a2a9f8d80ae3c5e00143bd1e38bc59a1"
+  },
+  {
+   "path": "out/reuse/reuse/q1/reuse_seed32.steps.jsonl",
+   "bytes": 726290,
+   "sha256": "517a2495b26d447771eed5749786e1f6cf96d2f887a98bf0cdda46d45498e6ce"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/reuse/logs/reuse_seed32.log",
+   "bytes": 5547,
+   "sha256": "386829f345a374272deb38b13c3f14afecab09cda2000e892173ba93885a42ef"
+  }
+ ]
+}

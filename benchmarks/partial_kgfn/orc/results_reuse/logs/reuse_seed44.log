@@ -13,3 +13,48 @@
   lpbf eifn-reuse seed 44 eval 10: reuse powder 15, cost 24316, regret 0.0136 (rec 0.0224, refined 0.0067), acq 74.4 s, fit 49.9 s
   lpbf eifn-reuse seed 44 eval 11: reuse powder 15, cost 25066, regret 0.0136 (rec 0.0176, refined 0.0112), acq 84.8 s, fit 49.4 s
   lpbf eifn-reuse seed 44 eval 12: reuse powder 15, cost 25816, regret 0.0125 (rec 0.0125, refined 0.0172), acq 106.0 s, fit 49.4 s
+  lpbf eifn-reuse seed 44 eval 13: reuse powder 15, cost 26566, regret 0.0124 (rec 0.0125, refined 0.0114), acq 91.4 s, fit 53.4 s
+  lpbf eifn-reuse seed 44 eval 14: reuse powder 15, cost 27316, regret 0.0124 (rec 0.0124, refined 0.0185), acq 89.5 s, fit 56.7 s
+  lpbf eifn-reuse seed 44 eval 15: reuse powder 15, cost 28066, regret 0.0124 (rec 0.0125, refined 0.0087), acq 82.2 s, fit 65.3 s
+  lpbf eifn-reuse seed 44 eval 16: reuse powder 15, cost 28816, regret 0.0124 (rec 0.0125, refined 0.0076), acq 90.3 s, fit 61.6 s
+  lpbf eifn-reuse seed 44 eval 17: reuse powder 15, cost 29566, regret 0.0057 (rec 0.0124, refined 0.0118), acq 109.2 s, fit 56.0 s
+  lpbf eifn-reuse seed 44 eval 18: reuse powder 4, cost 30316, regret 0.0057 (rec 0.0124, refined 0.0136), acq 130.8 s, fit 55.0 s
+  lpbf eifn-reuse seed 44 eval 19: reuse powder 15, cost 31066, regret 0.0057 (rec 0.0057, refined 0.0068), acq 125.7 s, fit 66.8 s
+  lpbf eifn-reuse seed 44 eval 20: reuse powder 15, cost 31816, regret 0.0057 (rec 0.0057, refined 0.0060), acq 129.8 s, fit 74.7 s
+  lpbf eifn-reuse seed 44 eval 21: reuse powder 15, cost 32566, regret 0.0057 (rec 0.0057, refined 0.0023), acq 117.6 s, fit 66.3 s
+  lpbf eifn-reuse seed 44 eval 22: reuse powder 15, cost 33316, regret 0.0057 (rec 0.0057, refined 0.0015), acq 111.6 s, fit 73.3 s
+  lpbf eifn-reuse seed 44 eval 23: reuse powder 15, cost 34066, regret 0.0057 (rec 0.0067, refined 0.0089), acq 131.5 s, fit 59.4 s
+  lpbf eifn-reuse seed 44 eval 24: reuse powder 15, cost 34816, regret 0.0057 (rec 0.0104, refined 0.0108), acq 137.9 s, fit 57.6 s
+  lpbf eifn-reuse seed 44 eval 25: reuse powder 15, cost 35566, regret 0.0057 (rec 0.0104, refined 0.0098), acq 146.1 s, fit 73.2 s
+  lpbf eifn-reuse seed 44 eval 26: reuse powder 15, cost 36316, regret 0.0057 (rec 0.0057, refined 0.0078), acq 151.0 s, fit 77.0 s
+  lpbf eifn-reuse seed 44 eval 27: reuse powder 15, cost 37066, regret 0.0057 (rec 0.0057, refined 0.0069), acq 140.6 s, fit 82.1 s
+  lpbf eifn-reuse seed 44 eval 28: reuse powder 14, cost 37816, regret 0.0057 (rec 0.0057, refined 0.0054), acq 154.8 s, fit 73.0 s
+  lpbf eifn-reuse seed 44 eval 29: reuse powder 15, cost 38566, regret 0.0057 (rec 0.0067, refined 0.0053), acq 179.2 s, fit 63.1 s
+  lpbf eifn-reuse seed 44 eval 30: reuse powder 8, cost 39316, regret 0.0057 (rec 0.0067, refined 0.0108), acq 189.3 s, fit 60.8 s
+  lpbf eifn-reuse seed 44 eval 31: reuse powder 15, cost 40066, regret 0.0057 (rec 0.0057, refined 0.0039), acq 208.1 s, fit 60.8 s
+  lpbf eifn-reuse seed 44 eval 32: reuse powder 2, cost 40816, regret 0.0011 (rec 0.0011, refined 0.0047), acq 197.3 s, fit 67.9 s
+  lpbf eifn-reuse seed 44 eval 33: reuse powder 2, cost 41566, regret 0.0011 (rec 0.0093, refined 0.0125), acq 201.8 s, fit 74.8 s
+wrote reuse_seed44.json in 6190 s (peak RSS 3195 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 44 --out out/reuse"
+	User time (seconds): 4506.23
+	System time (seconds): 1630.48
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:43:30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3271416
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 654058404
+	Voluntary context switches: 7417
+	Involuntary context switches: 23977
+	Swaps: 0
+	File system inputs: 8520
+	File system outputs: 2112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

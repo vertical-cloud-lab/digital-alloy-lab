@@ -1,0 +1,70 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761279",
+  "SLURM_ARRAY_JOB_ID": "16761247",
+  "SLURM_ARRAY_TASK_ID": "29",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-reuse"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:40:18Z",
+ "utc_end": "2026-12-27T05:22:45Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 29 --out out/reuse  "
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/init/seed29.json",
+   "bytes": 11287,
+   "sha256": "2652b0f59574998e678438441944643c707879e1c2f11f61bccaf80bcabbee0e"
+  },
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/reuse/reuse/q1/reuse_seed29.json",
+   "bytes": 78687,
+   "sha256": "52b73b0ec219031b1c7befff2b09a57832314e867e5c0db40d4372a456bd69ee"
+  },
+  {
+   "path": "out/reuse/reuse/q1/reuse_seed29.steps.jsonl",
+   "bytes": 721598,
+   "sha256": "78b6986578299f8f3c7fae99f4e5179f9b6a59c3866d0714d9d0fe996867d9f6"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/reuse/logs/reuse_seed29.log",
+   "bytes": 5523,
+   "sha256": "957b8fb8a1e91fe90d1f5003e4f85f9fc7b85bb56fcc46d19552fbce0ced461b"
+  }
+ ]
+}

@@ -15,3 +15,46 @@
   lpbf eifn-choice seed 16 eval 12: reuse powder 8, cost 25816, regret 0.0037 (rec 0.0220, refined 0.0248), acq 83.5 s, fit 44.5 s
   lpbf eifn-choice seed 16 eval 13: reuse powder 7, cost 26566, regret 0.0037 (rec 0.0220, refined 0.0258), acq 80.2 s, fit 43.9 s
   lpbf eifn-choice seed 16 eval 14: reuse powder 0, cost 27316, regret 0.0037 (rec 0.0239, refined 0.0282), acq 85.0 s, fit 43.0 s
+  lpbf eifn-choice seed 16 eval 15: reuse powder 8, cost 28066, regret 0.0037 (rec 0.0220, refined 0.0231), acq 77.3 s, fit 47.8 s
+  lpbf eifn-choice seed 16 eval 16: reuse powder 1, cost 28816, regret 0.0037 (rec 0.0220, refined 0.0200), acq 96.7 s, fit 46.9 s
+  lpbf eifn-choice seed 16 eval 17: reuse powder 8, cost 29566, regret 0.0037 (rec 0.0220, refined 0.0220), acq 104.5 s, fit 46.9 s
+  lpbf eifn-choice seed 16 eval 18: reuse powder 5, cost 30316, regret 0.0037 (rec 0.0220, refined 0.0203), acq 115.8 s, fit 46.0 s
+  lpbf eifn-choice seed 16 eval 19: reuse powder 9, cost 31066, regret 0.0037 (rec 0.0220, refined 0.0195), acq 112.4 s, fit 46.8 s
+  lpbf eifn-choice seed 16 eval 20: reuse powder 9, cost 31816, regret 0.0037 (rec 0.0198, refined 0.0205), acq 114.1 s, fit 45.7 s
+  lpbf eifn-choice seed 16 eval 21: new powder 16, cost 32867, regret 0.0037 (rec 0.0128, refined 0.0135), acq 121.7 s, fit 77.6 s
+  lpbf eifn-choice seed 16 eval 22: reuse powder 11, cost 33617, regret 0.0037 (rec 0.0117, refined 0.0113), acq 134.6 s, fit 45.9 s
+  lpbf eifn-choice seed 16 eval 23: reuse powder 9, cost 34367, regret 0.0037 (rec 0.0103, refined 0.0134), acq 131.2 s, fit 47.7 s
+  lpbf eifn-choice seed 16 eval 24: reuse powder 9, cost 35117, regret 0.0037 (rec 0.0117, refined 0.0123), acq 133.9 s, fit 49.6 s
+  lpbf eifn-choice seed 16 eval 25: reuse powder 9, cost 35867, regret 0.0037 (rec 0.0103, refined 0.0106), acq 147.6 s, fit 48.1 s
+  lpbf eifn-choice seed 16 eval 26: reuse powder 9, cost 36617, regret 0.0037 (rec 0.0189, refined 0.0201), acq 155.3 s, fit 48.5 s
+  lpbf eifn-choice seed 16 eval 27: reuse powder 9, cost 37367, regret 0.0037 (rec 0.0189, refined 0.0200), acq 164.5 s, fit 52.3 s
+  lpbf eifn-choice seed 16 eval 28: reuse powder 9, cost 38117, regret 0.0037 (rec 0.0189, refined 0.0176), acq 167.8 s, fit 49.0 s
+  lpbf eifn-choice seed 16 eval 29: reuse powder 9, cost 38867, regret 0.0037 (rec 0.0159, refined 0.0174), acq 169.6 s, fit 47.6 s
+  lpbf eifn-choice seed 16 eval 30: reuse powder 11, cost 39617, regret 0.0037 (rec 0.0159, refined 0.0218), acq 176.1 s, fit 49.2 s
+  lpbf eifn-choice seed 16 eval 31: reuse powder 9, cost 40367, regret 0.0037 (rec 0.0189, refined 0.0183), acq 202.5 s, fit 49.0 s
+  lpbf eifn-choice seed 16 eval 32: reuse powder 9, cost 41117, regret 0.0037 (rec 0.0117, refined 0.0118), acq 204.9 s, fit 51.6 s
+  lpbf eifn-choice seed 16 eval 33: reuse powder 9, cost 41867, regret 0.0037 (rec 0.0189, refined 0.0184), acq 143.8 s, fit 48.6 s
+wrote choice_seed16.json in 5497 s (peak RSS 3121 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 16 --out out/reuse"
+	User time (seconds): 3739.21
+	System time (seconds): 1709.83
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:32:03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3195976
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 325
+	Minor (reclaiming a frame) page faults: 882179880
+	Voluntary context switches: 9346
+	Involuntary context switches: 19202
+	Swaps: 0
+	File system inputs: 58280
+	File system outputs: 2136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

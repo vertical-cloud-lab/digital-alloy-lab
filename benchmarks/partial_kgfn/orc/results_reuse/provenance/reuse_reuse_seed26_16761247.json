@@ -1,0 +1,70 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761276",
+  "SLURM_ARRAY_JOB_ID": "16761247",
+  "SLURM_ARRAY_TASK_ID": "26",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-reuse"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:40:20Z",
+ "utc_end": "2026-12-27T05:29:14Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 26 --out out/reuse  "
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/init/seed26.json",
+   "bytes": 11291,
+   "sha256": "fdf94b98205d6fb7030bcfa944c42920a93c6f6a67ff31f59e3838991b78828e"
+  },
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/reuse/reuse/q1/reuse_seed26.json",
+   "bytes": 78348,
+   "sha256": "c1908ec117c142420830f6b06e61b4e1916e1478973ac58511ecbcc9f3fbddfc"
+  },
+  {
+   "path": "out/reuse/reuse/q1/reuse_seed26.steps.jsonl",
+   "bytes": 721147,
+   "sha256": "f735307796ff99b45903c7d1a2200386974d86ebdbe01938aa043d57d54a2575"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/reuse/logs/reuse_seed26.log",
+   "bytes": 5527,
+   "sha256": "2892db98e5f432409b46db9a6644a41f0d358a1f8648438cc3286768b03a4164"
+  }
+ ]
+}

@@ -12,3 +12,49 @@
   lpbf eifn-choice seed 1 eval 9: reuse powder 14, cost 23566, regret 0.0026 (rec 0.0026, refined 0.0029), acq 86.3 s, fit 46.7 s
   lpbf eifn-choice seed 1 eval 10: reuse powder 14, cost 24316, regret 0.0026 (rec 0.0026, refined 0.0010), acq 92.6 s, fit 42.7 s
   lpbf eifn-choice seed 1 eval 11: reuse powder 14, cost 25066, regret 0.0009 (rec 0.0026, refined 0.0015), acq 115.6 s, fit 49.1 s
+  lpbf eifn-choice seed 1 eval 12: reuse powder 14, cost 25816, regret 0.0009 (rec 0.0026, refined 0.0012), acq 110.1 s, fit 53.4 s
+  lpbf eifn-choice seed 1 eval 13: reuse powder 14, cost 26566, regret 0.0007 (rec 0.0055, refined 0.0037), acq 95.5 s, fit 61.1 s
+  lpbf eifn-choice seed 1 eval 14: reuse powder 14, cost 27316, regret 0.0007 (rec 0.0055, refined 0.0044), acq 102.7 s, fit 67.7 s
+  lpbf eifn-choice seed 1 eval 15: reuse powder 10, cost 28066, regret 0.0007 (rec 0.0018, refined 0.0012), acq 107.9 s, fit 80.4 s
+  lpbf eifn-choice seed 1 eval 16: reuse powder 10, cost 28816, regret 0.0006 (rec 0.0018, refined 0.0017), acq 133.0 s, fit 73.5 s
+  lpbf eifn-choice seed 1 eval 17: reuse powder 10, cost 29566, regret 0.0005 (rec 0.0018, refined 0.0005), acq 156.5 s, fit 65.1 s
+  lpbf eifn-choice seed 1 eval 18: reuse powder 10, cost 30316, regret 0.0005 (rec 0.0006, refined 0.0007), acq 173.7 s, fit 53.3 s
+  lpbf eifn-choice seed 1 eval 19: reuse powder 10, cost 31066, regret 0.0004 (rec 0.0004, refined 0.0049), acq 184.7 s, fit 57.7 s
+  lpbf eifn-choice seed 1 eval 20: reuse powder 10, cost 31816, regret 0.0004 (rec 0.0053, refined 0.0085), acq 178.2 s, fit 65.7 s
+  lpbf eifn-choice seed 1 eval 21: reuse powder 0, cost 32566, regret 0.0004 (rec 0.0053, refined 0.0092), acq 172.8 s, fit 66.4 s
+  lpbf eifn-choice seed 1 eval 22: reuse powder 10, cost 33316, regret 0.0004 (rec 0.0053, refined 0.0106), acq 189.3 s, fit 67.5 s
+  lpbf eifn-choice seed 1 eval 23: reuse powder 0, cost 34066, regret 0.0004 (rec 0.0116, refined 0.0099), acq 201.5 s, fit 62.4 s
+  lpbf eifn-choice seed 1 eval 24: reuse powder 0, cost 34816, regret 0.0004 (rec 0.0053, refined 0.0081), acq 269.9 s, fit 60.3 s
+  lpbf eifn-choice seed 1 eval 25: reuse powder 10, cost 35566, regret 0.0004 (rec 0.0053, refined 0.0102), acq 245.0 s, fit 58.7 s
+  lpbf eifn-choice seed 1 eval 26: reuse powder 10, cost 36316, regret 0.0004 (rec 0.0053, refined 0.0086), acq 226.4 s, fit 58.8 s
+  lpbf eifn-choice seed 1 eval 27: reuse powder 10, cost 37066, regret 0.0004 (rec 0.0100, refined 0.0095), acq 233.5 s, fit 62.4 s
+  lpbf eifn-choice seed 1 eval 28: reuse powder 10, cost 37816, regret 0.0004 (rec 0.0053, refined 0.0089), acq 231.3 s, fit 59.9 s
+  lpbf eifn-choice seed 1 eval 29: reuse powder 10, cost 38566, regret 0.0004 (rec 0.0053, refined 0.0051), acq 241.0 s, fit 57.8 s
+  lpbf eifn-choice seed 1 eval 30: reuse powder 10, cost 39316, regret 0.0004 (rec 0.0004, refined 0.0017), acq 192.6 s, fit 48.8 s
+  lpbf eifn-choice seed 1 eval 31: reuse powder 10, cost 40066, regret 0.0003 (rec 0.0004, refined 0.0029), acq 157.6 s, fit 57.3 s
+  lpbf eifn-choice seed 1 eval 32: reuse powder 10, cost 40816, regret 0.0003 (rec 0.0053, refined 0.0066), acq 185.6 s, fit 53.6 s
+  lpbf eifn-choice seed 1 eval 33: reuse powder 10, cost 41566, regret 0.0003 (rec 0.0056, refined 0.0058), acq 187.9 s, fit 57.9 s
+wrote choice_seed1.json in 7235 s (peak RSS 3220 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 1 --out out/reuse"
+	User time (seconds): 5267.25
+	System time (seconds): 1906.28
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:00:54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3297020
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 778456499
+	Voluntary context switches: 7589
+	Involuntary context switches: 36457
+	Swaps: 0
+	File system inputs: 5728
+	File system outputs: 2112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

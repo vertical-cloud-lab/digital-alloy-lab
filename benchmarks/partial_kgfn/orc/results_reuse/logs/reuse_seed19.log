@@ -13,3 +13,48 @@
   lpbf eifn-reuse seed 19 eval 10: reuse powder 0, cost 24316, regret 0.0021 (rec 0.0044, refined 0.0038), acq 71.1 s, fit 43.6 s
   lpbf eifn-reuse seed 19 eval 11: reuse powder 0, cost 25066, regret 0.0021 (rec 0.0030, refined 0.0027), acq 93.0 s, fit 42.3 s
   lpbf eifn-reuse seed 19 eval 12: reuse powder 0, cost 25816, regret 0.0021 (rec 0.0023, refined 0.0019), acq 90.1 s, fit 47.5 s
+  lpbf eifn-reuse seed 19 eval 13: reuse powder 0, cost 26566, regret 0.0020 (rec 0.0030, refined 0.0028), acq 101.4 s, fit 42.0 s
+  lpbf eifn-reuse seed 19 eval 14: reuse powder 0, cost 27316, regret 0.0020 (rec 0.0020, refined 0.0020), acq 107.5 s, fit 41.7 s
+  lpbf eifn-reuse seed 19 eval 15: reuse powder 10, cost 28066, regret 0.0020 (rec 0.0093, refined 0.0101), acq 110.1 s, fit 45.5 s
+  lpbf eifn-reuse seed 19 eval 16: reuse powder 15, cost 28816, regret 0.0020 (rec 0.0020, refined 0.0025), acq 112.2 s, fit 47.9 s
+  lpbf eifn-reuse seed 19 eval 17: reuse powder 10, cost 29566, regret 0.0020 (rec 0.0020, refined 0.0091), acq 125.0 s, fit 46.5 s
+  lpbf eifn-reuse seed 19 eval 18: reuse powder 10, cost 30316, regret 0.0020 (rec 0.0020, refined 0.0022), acq 140.1 s, fit 47.7 s
+  lpbf eifn-reuse seed 19 eval 19: reuse powder 10, cost 31066, regret 0.0020 (rec 0.0023, refined 0.0026), acq 153.3 s, fit 49.3 s
+  lpbf eifn-reuse seed 19 eval 20: reuse powder 10, cost 31816, regret 0.0020 (rec 0.0044, refined 0.0035), acq 147.8 s, fit 49.5 s
+  lpbf eifn-reuse seed 19 eval 21: reuse powder 10, cost 32566, regret 0.0020 (rec 0.0044, refined 0.0036), acq 153.5 s, fit 46.0 s
+  lpbf eifn-reuse seed 19 eval 22: reuse powder 0, cost 33316, regret 0.0020 (rec 0.0044, refined 0.0043), acq 209.9 s, fit 50.8 s
+  lpbf eifn-reuse seed 19 eval 23: reuse powder 0, cost 34066, regret 0.0020 (rec 0.0040, refined 0.0038), acq 163.2 s, fit 47.7 s
+  lpbf eifn-reuse seed 19 eval 24: reuse powder 10, cost 34816, regret 0.0020 (rec 0.0050, refined 0.0041), acq 176.1 s, fit 49.6 s
+  lpbf eifn-reuse seed 19 eval 25: reuse powder 0, cost 35566, regret 0.0020 (rec 0.0050, refined 0.0072), acq 200.5 s, fit 49.8 s
+  lpbf eifn-reuse seed 19 eval 26: reuse powder 10, cost 36316, regret 0.0020 (rec 0.0044, refined 0.0061), acq 197.5 s, fit 52.5 s
+  lpbf eifn-reuse seed 19 eval 27: reuse powder 10, cost 37066, regret 0.0020 (rec 0.0039, refined 0.0039), acq 266.1 s, fit 54.4 s
+  lpbf eifn-reuse seed 19 eval 28: reuse powder 7, cost 37816, regret 0.0020 (rec 0.0039, refined 0.0035), acq 215.4 s, fit 50.0 s
+  lpbf eifn-reuse seed 19 eval 29: reuse powder 7, cost 38566, regret 0.0020 (rec 0.0040, refined 0.0024), acq 229.3 s, fit 57.6 s
+  lpbf eifn-reuse seed 19 eval 30: reuse powder 10, cost 39316, regret 0.0020 (rec 0.0032, refined 0.0026), acq 302.5 s, fit 52.8 s
+  lpbf eifn-reuse seed 19 eval 31: reuse powder 10, cost 40066, regret 0.0020 (rec 0.0040, refined 0.0036), acq 483.8 s, fit 57.5 s
+  lpbf eifn-reuse seed 19 eval 32: reuse powder 10, cost 40816, regret 0.0020 (rec 0.0032, refined 0.0031), acq 387.6 s, fit 66.9 s
+  lpbf eifn-reuse seed 19 eval 33: reuse powder 7, cost 41566, regret 0.0020 (rec 0.0032, refined 0.0031), acq 345.6 s, fit 49.9 s
+wrote reuse_seed19.json in 7355 s (peak RSS 3225 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 19 --out out/reuse"
+	User time (seconds): 5131.99
+	System time (seconds): 2147.07
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:02:56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3302652
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 711849127
+	Voluntary context switches: 7474
+	Involuntary context switches: 25905
+	Swaps: 0
+	File system inputs: 3408
+	File system outputs: 2120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

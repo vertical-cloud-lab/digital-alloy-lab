@@ -13,3 +13,48 @@
   lpbf eifn-choice seed 29 eval 10: reuse powder 9, cost 24617, regret 0.0028 (rec 0.0136, refined 0.0165), acq 63.0 s, fit 46.1 s
   lpbf eifn-choice seed 29 eval 11: reuse powder 10, cost 25367, regret 0.0028 (rec 0.0136, refined 0.0129), acq 48.3 s, fit 50.9 s
   lpbf eifn-choice seed 29 eval 12: reuse powder 9, cost 26117, regret 0.0028 (rec 0.0136, refined 0.0163), acq 88.2 s, fit 50.1 s
+  lpbf eifn-choice seed 29 eval 13: reuse powder 9, cost 26867, regret 0.0028 (rec 0.0136, refined 0.0167), acq 91.2 s, fit 51.9 s
+  lpbf eifn-choice seed 29 eval 14: reuse powder 9, cost 27617, regret 0.0028 (rec 0.0136, refined 0.0183), acq 95.7 s, fit 55.9 s
+  lpbf eifn-choice seed 29 eval 15: reuse powder 2, cost 28367, regret 0.0028 (rec 0.0136, refined 0.0046), acq 104.1 s, fit 49.3 s
+  lpbf eifn-choice seed 29 eval 16: reuse powder 1, cost 29117, regret 0.0028 (rec 0.0049, refined 0.0018), acq 100.3 s, fit 46.2 s
+  lpbf eifn-choice seed 29 eval 17: reuse powder 1, cost 29867, regret 0.0017 (rec 0.0017, refined 0.0022), acq 120.8 s, fit 49.1 s
+  lpbf eifn-choice seed 29 eval 18: reuse powder 3, cost 30617, regret 0.0015 (rec 0.0017, refined 0.0023), acq 143.8 s, fit 47.4 s
+  lpbf eifn-choice seed 29 eval 19: reuse powder 1, cost 31367, regret 0.0015 (rec 0.0019, refined 0.0025), acq 148.3 s, fit 53.4 s
+  lpbf eifn-choice seed 29 eval 20: reuse powder 9, cost 32117, regret 0.0015 (rec 0.0019, refined 0.0013), acq 159.3 s, fit 52.6 s
+  lpbf eifn-choice seed 29 eval 21: reuse powder 9, cost 32867, regret 0.0015 (rec 0.0049, refined 0.0024), acq 148.0 s, fit 62.2 s
+  lpbf eifn-choice seed 29 eval 22: reuse powder 2, cost 33617, regret 0.0015 (rec 0.0025, refined 0.0030), acq 160.2 s, fit 63.6 s
+  lpbf eifn-choice seed 29 eval 23: reuse powder 2, cost 34367, regret 0.0015 (rec 0.0049, refined 0.0036), acq 154.7 s, fit 61.2 s
+  lpbf eifn-choice seed 29 eval 24: reuse powder 5, cost 35117, regret 0.0015 (rec 0.0025, refined 0.0024), acq 171.7 s, fit 62.6 s
+  lpbf eifn-choice seed 29 eval 25: reuse powder 5, cost 35867, regret 0.0015 (rec 0.0025, refined 0.0028), acq 174.1 s, fit 64.1 s
+  lpbf eifn-choice seed 29 eval 26: reuse powder 2, cost 36617, regret 0.0015 (rec 0.0027, refined 0.0027), acq 190.7 s, fit 57.6 s
+  lpbf eifn-choice seed 29 eval 27: reuse powder 10, cost 37367, regret 0.0009 (rec 0.0027, refined 0.0027), acq 197.6 s, fit 61.8 s
+  lpbf eifn-choice seed 29 eval 28: reuse powder 10, cost 38117, regret 0.0009 (rec 0.0019, refined 0.0018), acq 219.3 s, fit 61.9 s
+  lpbf eifn-choice seed 29 eval 29: reuse powder 10, cost 38867, regret 0.0006 (rec 0.0027, refined 0.0025), acq 210.7 s, fit 56.8 s
+  lpbf eifn-choice seed 29 eval 30: reuse powder 10, cost 39617, regret 0.0006 (rec 0.0025, refined 0.0025), acq 221.6 s, fit 59.4 s
+  lpbf eifn-choice seed 29 eval 31: reuse powder 2, cost 40367, regret 0.0006 (rec 0.0023, refined 0.0024), acq 243.8 s, fit 60.5 s
+  lpbf eifn-choice seed 29 eval 32: reuse powder 5, cost 41117, regret 0.0006 (rec 0.0024, refined 0.0022), acq 229.8 s, fit 55.0 s
+  lpbf eifn-choice seed 29 eval 33: reuse powder 5, cost 41867, regret 0.0006 (rec 0.0027, refined 0.0027), acq 146.5 s, fit 52.9 s
+wrote choice_seed29.json in 6403 s (peak RSS 3215 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 29 --out out/reuse"
+	User time (seconds): 4633.90
+	System time (seconds): 1720.32
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:47:12
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3292068
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 68
+	Minor (reclaiming a frame) page faults: 773257240
+	Voluntary context switches: 7410
+	Involuntary context switches: 22476
+	Swaps: 0
+	File system inputs: 8304
+	File system outputs: 2144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

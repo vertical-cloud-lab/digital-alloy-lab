@@ -12,3 +12,49 @@
   lpbf eifn-reuse seed 0 eval 9: reuse powder 13, cost 23566, regret 0.0029 (rec 0.0032, refined 0.0064), acq 79.5 s, fit 41.9 s
   lpbf eifn-reuse seed 0 eval 10: reuse powder 0, cost 24316, regret 0.0029 (rec 0.0032, refined 0.0033), acq 79.9 s, fit 42.6 s
   lpbf eifn-reuse seed 0 eval 11: reuse powder 0, cost 25066, regret 0.0029 (rec 0.0044, refined 0.0029), acq 113.5 s, fit 44.7 s
+  lpbf eifn-reuse seed 0 eval 12: reuse powder 5, cost 25816, regret 0.0029 (rec 0.0032, refined 0.0063), acq 123.2 s, fit 45.0 s
+  lpbf eifn-reuse seed 0 eval 13: reuse powder 0, cost 26566, regret 0.0029 (rec 0.0042, refined 0.0030), acq 129.2 s, fit 47.3 s
+  lpbf eifn-reuse seed 0 eval 14: reuse powder 2, cost 27316, regret 0.0029 (rec 0.0044, refined 0.0026), acq 127.6 s, fit 43.8 s
+  lpbf eifn-reuse seed 0 eval 15: reuse powder 0, cost 28066, regret 0.0024 (rec 0.0042, refined 0.0095), acq 137.5 s, fit 43.8 s
+  lpbf eifn-reuse seed 0 eval 16: reuse powder 0, cost 28816, regret 0.0024 (rec 0.0062, refined 0.0047), acq 180.6 s, fit 48.1 s
+  lpbf eifn-reuse seed 0 eval 17: reuse powder 0, cost 29566, regret 0.0024 (rec 0.0042, refined 0.0044), acq 177.6 s, fit 46.4 s
+  lpbf eifn-reuse seed 0 eval 18: reuse powder 4, cost 30316, regret 0.0024 (rec 0.0042, refined 0.0034), acq 170.3 s, fit 48.2 s
+  lpbf eifn-reuse seed 0 eval 19: reuse powder 0, cost 31066, regret 0.0024 (rec 0.0024, refined 0.0051), acq 171.5 s, fit 48.6 s
+  lpbf eifn-reuse seed 0 eval 20: reuse powder 0, cost 31816, regret 0.0024 (rec 0.0024, refined 0.0024), acq 198.8 s, fit 51.6 s
+  lpbf eifn-reuse seed 0 eval 21: reuse powder 6, cost 32566, regret 0.0024 (rec 0.0024, refined 0.0024), acq 190.7 s, fit 53.1 s
+  lpbf eifn-reuse seed 0 eval 22: reuse powder 0, cost 33316, regret 0.0024 (rec 0.0027, refined 0.0026), acq 201.6 s, fit 52.2 s
+  lpbf eifn-reuse seed 0 eval 23: reuse powder 0, cost 34066, regret 0.0024 (rec 0.0027, refined 0.0097), acq 230.1 s, fit 53.7 s
+  lpbf eifn-reuse seed 0 eval 24: reuse powder 0, cost 34816, regret 0.0024 (rec 0.0024, refined 0.0024), acq 213.0 s, fit 60.7 s
+  lpbf eifn-reuse seed 0 eval 25: reuse powder 0, cost 35566, regret 0.0024 (rec 0.0029, refined 0.0024), acq 231.5 s, fit 60.5 s
+  lpbf eifn-reuse seed 0 eval 26: reuse powder 15, cost 36316, regret 0.0024 (rec 0.0027, refined 0.0024), acq 244.3 s, fit 58.5 s
+  lpbf eifn-reuse seed 0 eval 27: reuse powder 0, cost 37066, regret 0.0024 (rec 0.0027, refined 0.0036), acq 172.9 s, fit 54.7 s
+  lpbf eifn-reuse seed 0 eval 28: reuse powder 2, cost 37816, regret 0.0024 (rec 0.0024, refined 0.0024), acq 176.5 s, fit 58.9 s
+  lpbf eifn-reuse seed 0 eval 29: reuse powder 0, cost 38566, regret 0.0024 (rec 0.0024, refined 0.0024), acq 193.7 s, fit 62.4 s
+  lpbf eifn-reuse seed 0 eval 30: reuse powder 0, cost 39316, regret 0.0024 (rec 0.0027, refined 0.0026), acq 210.0 s, fit 62.5 s
+  lpbf eifn-reuse seed 0 eval 31: reuse powder 0, cost 40066, regret 0.0024 (rec 0.0024, refined 0.0024), acq 233.9 s, fit 59.1 s
+  lpbf eifn-reuse seed 0 eval 32: reuse powder 0, cost 40816, regret 0.0024 (rec 0.0049, refined 0.0072), acq 242.2 s, fit 59.0 s
+  lpbf eifn-reuse seed 0 eval 33: reuse powder 2, cost 41566, regret 0.0024 (rec 0.0052, refined 0.0079), acq 221.9 s, fit 52.1 s
+wrote reuse_seed0.json in 7344 s (peak RSS 3173 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 0 --out out/reuse"
+	User time (seconds): 4997.35
+	System time (seconds): 2277.85
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:02:39
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3248808
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 687444206
+	Voluntary context switches: 7563
+	Involuntary context switches: 26091
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 2120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

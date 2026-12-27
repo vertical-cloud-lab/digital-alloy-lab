@@ -1,5 +1,11 @@
 # Carrying SAASBO's MCMC dimension through a BOFN network (issue 343)
 
+> **Updated 2026-12-27 (PR 468's reuse arms).** An EIFN that prints only on the seed's 16 design
+> powders, at $750 an evaluation instead of $1,051, ran on the 48 seeds. About half of pKGFN's
+> lead over EIFN is left: over 12 to 24 full evaluations pKGFN (a)'s regret is 1.35 times lower
+> than that arm's on the refined recommendation (p = 0.04), against 1.7 times lower than the
+> stored EIFN's. All of what is left is at 20 and 24 full evaluations (recommendation 9).
+
 > **Corrected 2026-12-26 from the
 > [audit at `645d0ad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/645d0ad/benchmarks/partial_kgfn/AUDIT.md).**
 > It found no number miscomputed but several readings that don't hold, and those sentences are
@@ -143,7 +149,8 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    optimizer miss, which better starts address, not a limit of greedy selection.
 9. **On the lab's network, partial evaluations beat full ones at equal cost from about 12 full
    evaluations on, most at about two thirds of the budget, by measuring the melt pool more
-   often** (issue 464, 48 seeds,
+   often. Against an EIFN that prints on powders it already has, about half of that lead is left,
+   all of it at the end of the budget** (issue 464 and PR 468, 48 seeds,
    [`orc/RESULTS.md`](orc/RESULTS.md#issue-464-2026-12-16-pkgfn-on-the-labs-lpbf-network)).
    pKGFN ([`pkgfn_lpbf.py`](pkgfn_lpbf.py)) led EIFN from about 12 full evaluations to the end,
    against either EIFN arm and by either recommendation score. Before that it led only on the
@@ -170,14 +177,17 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    new composition and powder. At 24, (a) had 172 melt-pool measurements to EIFN's 40, and its
    recommendations scattered about half as widely around the keyholing limit, where the optimum
    sits. Measurement for measurement it was no better (level at 4 to 16 measurements each), so
-   the lead is the count that equal cost buys. Part of it may be the powder: $301 of each EIFN
+   the lead is the count that equal cost buys. About half of it was the powder: $301 of each EIFN
    evaluation pays for a new composition and powder, which buys almost nothing on this problem.
-   Priced as prints on a powder already made ($750), the committed runs put the lead over spends
-   of 9 to 17 full evaluations at 1.4 times instead of 1.7, and in a rerun on a MAP model (21
-   seeds) an EIFN that printed only on the design powders ended 1.4 to 1.6 times lower at equal
-   spend than one that atomized every time (the interval excludes 0 on the best evaluated point,
-   not on the model's recommendation). An EIFN arm that reuses powder is being set up to test
-   this on the 48 seeds.
+   PR 468 ran EIFN that prints only on the seed's 16 design powders, at $750 an evaluation, on
+   the 48 seeds ([`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)). Over 12 to 24 full evaluations,
+   pKGFN (a)'s regret is 1.35 times lower than that arm's (refined, p = 0.04, better on 28 of 48
+   seeds; 1.25 times by C's rule, interval reaching 0), against 1.7 times lower than the EIFN
+   that makes a new powder at every evaluation, so 55% of the lead in log regret is left. All of
+   it is at the end of the budget. Reuse-only EIFN is level with pKGFN (a) at 12 and 16 full
+   evaluations (1.5 times lower than the stored EIFN there), then stops improving, and at 20 and 24
+   pKGFN (a) is 1.7 and 1.55 times lower. So partial evaluations still pay off beyond reusing
+   powder, but narrowly, and (d) only matches reuse-only EIFN.
 
    99% of the compositions pKGFN screens stop at CALPHAD (6044 of 6100 for (a); it atomized 56,
    mostly after 8 full evaluations, and 3 reached a tensile test), and on this problem that is
@@ -1161,12 +1171,10 @@ Still open:
   since by the rule it fixed beforehand the choices didn't change materially (the group criterion
   narrowly), and a step of the full search costs about 9 times the 16 candidates' acquisition time
   early in a run.
-- **Does pKGFN's lead survive an EIFN that reuses powder?** EIFN pays for a new composition and
-  powder at every evaluation ($301 of each $1,051), which buys almost nothing on this problem.
-  Priced as prints on a powder already made ($750), the committed runs put the lead over spends of
-  9 to 17 full evaluations at 1.4 times instead of 1.7, and on a MAP model an EIFN restricted to
-  the design powders ended 1.4 to 1.6 times lower at equal spend than one that atomized every time
-  (21 seeds). An EIFN arm that reuses powder, on the same 48 seeds, is being set up.
+- **Does pKGFN's lead survive an EIFN that reuses powder?** Answered by PR 468 on the 48 seeds
+  (recommendation 9, [`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)): about half of it does, all of it in
+  the last third of the budget, where EIFN that prints only on the design powders stops improving
+  while pKGFN keeps going. Why that arm stalls there is open.
 - **Staged screening on a problem where composition matters, and real CALPHAD data.** On this
   network the best design powder is already within 0.4e-3 of the optimum, so screening has nothing
   to win. Testing it needs a network on which the regret left with the best starting powder is

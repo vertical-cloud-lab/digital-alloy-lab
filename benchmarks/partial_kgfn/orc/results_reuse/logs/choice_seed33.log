@@ -9,3 +9,19 @@
   lpbf eifn-choice seed 33 eval 6: new powder 16, cost 21617, regret 0.0071 (rec 0.0071, refined 0.0052), acq 104.1 s, fit 107.0 s
   lpbf eifn-choice seed 33 eval 7: reuse powder 10, cost 22367, regret 0.0014 (rec 0.0071, refined 0.0028), acq 94.9 s, fit 66.5 s
   lpbf eifn-choice seed 33 eval 8: reuse powder 10, cost 23117, regret 0.0014 (rec 0.0071, refined 0.0042), acq 108.0 s, fit 69.3 s
+  lpbf eifn-choice seed 33 eval 9: reuse powder 7, cost 23867, regret 0.0014 (rec 0.0030, refined 0.0032), acq 112.1 s, fit 65.1 s
+  lpbf eifn-choice seed 33 eval 10: reuse powder 7, cost 24617, regret 0.0014 (rec 0.0072, refined 0.0164), acq 119.5 s, fit 57.7 s
+  lpbf eifn-choice seed 33 eval 11: reuse powder 7, cost 25367, regret 0.0014 (rec 0.0122, refined 0.0061), acq 177.5 s, fit 58.2 s
+  lpbf eifn-choice seed 33 eval 12: reuse powder 7, cost 26117, regret 0.0014 (rec 0.0148, refined 0.0127), acq 195.5 s, fit 61.3 s
+  lpbf eifn-choice seed 33 eval 13: reuse powder 7, cost 26867, regret 0.0014 (rec 0.0122, refined 0.0114), acq 214.0 s, fit 70.9 s
+  lpbf eifn-choice seed 33 eval 14: reuse powder 7, cost 27617, regret 0.0014 (rec 0.0122, refined 0.0091), acq 239.9 s, fit 68.6 s
+  lpbf eifn-choice seed 33 eval 15: reuse powder 7, cost 28367, regret 0.0014 (rec 0.0152, refined 0.0167), acq 241.0 s, fit 59.2 s
+  lpbf eifn-choice seed 33 eval 16: reuse powder 7, cost 29117, regret 0.0014 (rec 0.0122, refined 0.0104), acq 260.1 s, fit 59.5 s
+  lpbf eifn-choice seed 33 eval 17: reuse powder 7, cost 29867, regret 0.0014 (rec 0.0030, refined 0.0045), acq 269.3 s, fit 62.3 s
+  lpbf eifn-choice seed 33 eval 18: reuse powder 7, cost 30617, regret 0.0014 (rec 0.0030, refined 0.0018), acq 254.8 s, fit 65.9 s
+  lpbf eifn-choice seed 33 eval 19: reuse powder 7, cost 31367, regret 0.0014 (rec 0.0030, refined 0.0018), acq 313.7 s, fit 73.2 s
+  lpbf eifn-choice seed 33 eval 20: reuse powder 10, cost 32117, regret 0.0012 (rec 0.0072, refined 0.0078), acq 320.2 s, fit 71.5 s
+  lpbf eifn-choice seed 33 eval 21: new powder 17, cost 33168, regret 0.0012 (rec 0.0026, refined 0.0012), acq 338.9 s, fit 104.9 s
+  lpbf eifn-choice seed 33 eval 22: reuse powder 10, cost 33918, regret 0.0012 (rec 0.0030, refined 0.0015), acq 353.5 s, fit 59.8 s
+  lpbf eifn-choice seed 33 eval 23: reuse powder 10, cost 34668, regret 0.0012 (rec 0.0026, refined 0.0013), acq 391.9 s, fit 64.3 s
+  lpbf eifn-choice seed 33 eval 24: reuse powder 17, cost 35418, regret 0.0012 (rec 0.0026, refined 0.0012), acq 407.1 s, fit 62.5 s

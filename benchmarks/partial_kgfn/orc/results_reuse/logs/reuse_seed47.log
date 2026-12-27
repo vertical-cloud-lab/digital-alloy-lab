@@ -13,3 +13,48 @@
   lpbf eifn-reuse seed 47 eval 10: reuse powder 12, cost 24316, regret 0.0093 (rec 0.0093, refined 0.0049), acq 75.7 s, fit 43.3 s
   lpbf eifn-reuse seed 47 eval 11: reuse powder 12, cost 25066, regret 0.0093 (rec 0.0094, refined 0.0250), acq 85.1 s, fit 44.5 s
   lpbf eifn-reuse seed 47 eval 12: reuse powder 12, cost 25816, regret 0.0093 (rec 0.0094, refined 0.0107), acq 100.2 s, fit 45.2 s
+  lpbf eifn-reuse seed 47 eval 13: reuse powder 12, cost 26566, regret 0.0093 (rec 0.0094, refined 0.0010), acq 97.6 s, fit 49.0 s
+  lpbf eifn-reuse seed 47 eval 14: reuse powder 12, cost 27316, regret 0.0010 (rec 0.0010, refined 0.0018), acq 79.6 s, fit 54.5 s
+  lpbf eifn-reuse seed 47 eval 15: reuse powder 12, cost 28066, regret 0.0010 (rec 0.0010, refined 0.0007), acq 97.9 s, fit 55.8 s
+  lpbf eifn-reuse seed 47 eval 16: reuse powder 12, cost 28816, regret 0.0006 (rec 0.0010, refined 0.0009), acq 94.7 s, fit 59.3 s
+  lpbf eifn-reuse seed 47 eval 17: reuse powder 12, cost 29566, regret 0.0006 (rec 0.0010, refined 0.0007), acq 109.9 s, fit 55.2 s
+  lpbf eifn-reuse seed 47 eval 18: reuse powder 12, cost 30316, regret 0.0006 (rec 0.0010, refined 0.0011), acq 135.7 s, fit 48.2 s
+  lpbf eifn-reuse seed 47 eval 19: reuse powder 12, cost 31066, regret 0.0005 (rec 0.0010, refined 0.0013), acq 137.5 s, fit 48.8 s
+  lpbf eifn-reuse seed 47 eval 20: reuse powder 12, cost 31816, regret 0.0004 (rec 0.0010, refined 0.0004), acq 144.1 s, fit 58.7 s
+  lpbf eifn-reuse seed 47 eval 21: reuse powder 12, cost 32566, regret 0.0004 (rec 0.0010, refined 0.0003), acq 130.0 s, fit 72.3 s
+  lpbf eifn-reuse seed 47 eval 22: reuse powder 12, cost 33316, regret 0.0004 (rec 0.0010, refined 0.0111), acq 132.2 s, fit 67.3 s
+  lpbf eifn-reuse seed 47 eval 23: reuse powder 12, cost 34066, regret 0.0004 (rec 0.0010, refined 0.0012), acq 130.4 s, fit 70.4 s
+  lpbf eifn-reuse seed 47 eval 24: reuse powder 12, cost 34816, regret 0.0004 (rec 0.0005, refined 0.0002), acq 144.1 s, fit 63.3 s
+  lpbf eifn-reuse seed 47 eval 25: reuse powder 1, cost 35566, regret 0.0004 (rec 0.0010, refined 0.0063), acq 160.3 s, fit 61.6 s
+  lpbf eifn-reuse seed 47 eval 26: reuse powder 12, cost 36316, regret 0.0003 (rec 0.0021, refined 0.0064), acq 163.6 s, fit 63.1 s
+  lpbf eifn-reuse seed 47 eval 27: reuse powder 12, cost 37066, regret 0.0003 (rec 0.0005, refined 0.0043), acq 157.9 s, fit 67.6 s
+  lpbf eifn-reuse seed 47 eval 28: reuse powder 12, cost 37816, regret 0.0003 (rec 0.0004, refined 0.0047), acq 166.0 s, fit 79.3 s
+  lpbf eifn-reuse seed 47 eval 29: reuse powder 12, cost 38566, regret 0.0003 (rec 0.0010, refined 0.0033), acq 177.7 s, fit 79.4 s
+  lpbf eifn-reuse seed 47 eval 30: reuse powder 12, cost 39316, regret 0.0003 (rec 0.0010, refined 0.0003), acq 165.8 s, fit 82.0 s
+  lpbf eifn-reuse seed 47 eval 31: reuse powder 12, cost 40066, regret 0.0002 (rec 0.0005, refined 0.0022), acq 182.7 s, fit 72.7 s
+  lpbf eifn-reuse seed 47 eval 32: reuse powder 12, cost 40816, regret 0.0002 (rec 0.0005, refined 0.0039), acq 197.2 s, fit 87.9 s
+  lpbf eifn-reuse seed 47 eval 33: reuse powder 12, cost 41566, regret 0.0002 (rec 0.0005, refined 0.0045), acq 180.9 s, fit 75.5 s
+wrote reuse_seed47.json in 6343 s (peak RSS 3120 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 47 --out out/reuse"
+	User time (seconds): 4501.70
+	System time (seconds): 1787.94
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:46:04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3195220
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3
+	Minor (reclaiming a frame) page faults: 700890344
+	Voluntary context switches: 7703
+	Involuntary context switches: 22339
+	Swaps: 0
+	File system inputs: 11848
+	File system outputs: 2112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
