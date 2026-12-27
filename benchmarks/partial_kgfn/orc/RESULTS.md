@@ -2142,6 +2142,37 @@ python -m benchmarks.partial_kgfn.orc.search_analyze
 python -m pytest benchmarks/partial_kgfn/test_pkgfn_search.py
 ```
 
+PR 468's reuse arms (2026-12-27), on ORC (`~/dal_hpc/runs/468-51898553838`), from the code
+snapshot at `32633244` and the venv of issue 464's session (the same pins, plus `py-spy`;
+[`results_reuse/env/`](results_reuse/env/)):
+
+| file | what it does |
+|---|---|
+| [`reuse_eifn.py`](reuse_eifn.py), [`../test_reuse_eifn.py`](../test_reuse_eifn.py) | the reuse arms (`reuse`, `choice`) and the stored arm through the same loop (`new`), resumable from their steps files, and their 7 tests |
+| [`reuse_eifn.sbatch`](reuse_eifn.sbatch), [`reuse_eifn.sh`](reuse_eifn.sh) | one seed per array task (1 core, 16 GB, `zen3`); the pilot and the 48-seed arrays |
+| [`reuse_analyze.py`](reuse_analyze.py) | the analysis, fixed before the arrays ran: [`results_reuse/tables.md`](results_reuse/tables.md), `summary.json` and [`figures/reuse_eifn_regret.png`](figures/reuse_eifn_regret.png) |
+| [`reuse_repro_check.py`](reuse_repro_check.py) | why `--arm new` repeats the stored arm only up to rounding: every node's third refit with the node data strided and contiguous, and the loop with the stored layout, record by record |
+| [`fetch_reuse.sh`](fetch_reuse.sh) | brings the session's files from ORC over the open connection, checks every sha256, scrubs, and writes `results_reuse/MANIFEST.csv` |
+
+| job | what it ran |
+|---|---|
+| 16761195 | pilot: the stored arm through `reuse_eifn.py` (`--arm new`), seeds 0 and 1, 3 evaluations |
+| 16761196, 16761197 | pilot: reuse only and reuse or new, seeds 0 and 1, 4 evaluations |
+| 16761247 | reuse only, seeds 0 to 47, 1 core, 16 GB, 8 h cap |
+| 16761248 | reuse or new, seeds 0 to 47, the same |
+| 16761818 | the unmodified stored arm (`step3.py`), seeds 0 and 1, 6 evaluations, 8 GB |
+
+```bash
+# on ORC, in the session's folder, with the snapshot unpacked by orc.sh code
+RUN=~/dal_hpc/runs/<thread>-<run id> bash code/<sha12>/benchmarks/partial_kgfn/orc/reuse_eifn.sh pilot <sha>
+RUN=~/dal_hpc/runs/<thread>-<run id> bash code/<sha12>/benchmarks/partial_kgfn/orc/reuse_eifn.sh submit <sha> reuse   # and choice
+# on a runner, from the repo root
+RUN_REMOTE=dal_hpc/runs/468-51898553838 bash benchmarks/partial_kgfn/orc/fetch_reuse.sh
+python -m benchmarks.partial_kgfn.orc.reuse_analyze
+OMP_NUM_THREADS=1 python -m benchmarks.partial_kgfn.orc.reuse_repro_check --seed 1 --evals 6 --out <file>
+python -m pytest benchmarks/partial_kgfn/test_reuse_eifn.py
+```
+
 ## Data
 
 Every file this run wrote under `out/` and `env/` in its ORC folder has a copy with a matching
@@ -2368,17 +2399,43 @@ branch:
 - [`results_search/tables.md`](results_search/tables.md), `summary.json`: written by
   `search_analyze.py` from the above and the stored runs.
 
+### PR 468's reuse arms (2026-12-27)
+
+Every file the session wrote in its ORC folder under `out/reuse`, `out/repro_stored`, `out/slurm`
+(its own Slurm output), `out/jobs.txt` and `env/` has a copy with a matching sha256 on this branch,
+under [`results_reuse/`](results_reuse/), listed with ORC's sha256 in
+[`results_reuse/MANIFEST.csv`](results_reuse/MANIFEST.csv) (FILES_COUNT files). The results and
+steps files are gzipped (`gzip -n`), and the manifest gives the decompressed file's sha256. Left out:
+`out/repro_stored`'s copies of C's initial fits and `optimum.json`, which are
+`results_followup/c_lpbf/`'s files.
+
+- `reuse/q1/{reuse,choice}_seed<s>.json.gz`: each seed's result, with the history in the stored
+  arm's format (both recommendation scores after every evaluation), the evaluations, the powders
+  and their readings, time and peak memory. `.steps.jsonl.gz`: every evaluation with the refitted
+  nodes' NUTS draws and raw parameters, the checkpoints a resumed run reads.
+  `{new,reuse,choice}_pilot_seed{0,1}`: the pilot.
+- `logs/`: a log per seed (with `/usr/bin/time -v`); `provenance/`: a record per task (the
+  commit, inputs and outputs with sha256, the command and exit code); `slurm/`: the Slurm output,
+  `jobs.txt` and `sacct.txt` (state, elapsed and CPU time, peak memory per task; times in ORC's
+  local time, UTC-7; no node names).
+- `repro_stored/`: the unmodified stored arm's rerun (16761818), in `step3.py`'s layout.
+- `repro_check/`: the runner check of the node data's layout (`reuse_repro_check.py`).
+- `env/`: the environment lock. `tables.md`, `summary.json`: written by `reuse_analyze.py`.
+
+Nothing of the session is only on ORC.
+
 ### Zenodo
 
 [`zenodo/`](zenodo/) is the input of `.github/workflows/orc-data.yml` (`path:
-benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists five tars, each one
+benchmarks/partial_kgfn/orc/zenodo`, `mode: publish`). `BUNDLES` lists eight tars, each one
 folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6998 files),
 `results_fixed_fantasy/` (the second session, 518 files), the hosted runs'
 `../results/mcmc_batch/` (419 files, with the hosted `sample_around_best` check since
-2026-12-15), `results_followup/` (the third session, 4898 files, added 2026-12-15) and
+2026-12-15), `results_followup/` (the third session, 4898 files, added 2026-12-15),
 `results_pkgfn/` (issue 464's session and its follow-ups, added 2026-12-16 as
-`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1476 on 2026-12-20 and 1522 on 2026-12-23; the
-first four are unchanged, same bytes).
+`issue464-orc-pkgfn-lpbf.tar` with 896 files, 1476 on 2026-12-20 and 1522 on 2026-12-23), and,
+added 2026-12-27, `results_random/` (64 files) and `results_search/` (16 files) from PR 468's
+check and `results_reuse/` (PR 468's reuse arms, REUSE_TAR_COUNT files).
 `MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
 tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
 `transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
@@ -2411,9 +2468,21 @@ version; cite that one. The redaction gate passed in both runs that published it
   23 resumed (a) runs (16576486) as they were at 11:45 UTC on Dec 20, while those runs were still
   going. The other four bundles are unchanged (same bytes). The record's `MANIFEST.csv` and
   issue 464's tar have the same checksums as a rebuild at `ac8fd715` (checked 2026-12-23).
-- **Version 4** (prepared 2026-12-23, for `orc-data.yml` to publish): `issue464-orc-pkgfn-lpbf.tar`
-  rebuilt with 1522 files. It adds the 23 resumed (a) runs to the full budget, with their results,
+- **Version 4**, [10.5281/zenodo.25556696](https://doi.org/10.5281/zenodo.25556696), published
+  2026-12-23 by `orc-data.yml`
+  [run 51275386356](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/51275386356)
+  at `1cfce491`: `issue464-orc-pkgfn-lpbf.tar` rebuilt with 1522 files. It adds the 23 resumed (a) runs to the full budget, with their results,
   provenance records, final logs and Slurm output (`results_pkgfn/resume/`), and the 48-seed
   analysis (`tables.md`, `summary.json`). The other four bundles are unchanged (same bytes). The
   lab's redaction gate (byu-vcl's patterns and gitleaks 8.30.1) passed on these exact tars in a
   local run.
+- **Version 5** (prepared 2026-12-27, for `orc-data.yml` to publish): adds three bundles,
+  `pr468-random-search.tar` (`results_random/`, 64 files: random search, whole passes on 48 seeds
+  and single steps on 16), `pr468-pkgfn-search-check.tar` (`results_search/`, 16 files: pKGFN's
+  full candidate search at the rebuilt states, the two whole runs and the tables), both from PR
+  468's check of Dec 25, and `pr468-reuse-eifn.tar` (`results_reuse/`, REUSE_TAR_COUNT files: the
+  reuse arms on 48 seeds with every steps file, the pilot, the stored arm's rerun on ORC, the
+  layout check, the logs, provenance and Slurm records and the tables). The other five bundles
+  are unchanged (rebuilt at this commit with the same sha256 as version 4's). The new three are
+  the same bytes from a clean worktree and from a working tree, and the lab's redaction gate
+  (byu-vcl's patterns and gitleaks 8.30.1) passed on all eight tars in a local run.
