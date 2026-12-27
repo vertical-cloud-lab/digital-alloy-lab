@@ -1,0 +1,70 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761198",
+  "SLURM_ARRAY_JOB_ID": "16761195",
+  "SLURM_ARRAY_TASK_ID": "0",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-reuse"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:36:22Z",
+ "utc_end": "2026-12-27T03:42:00Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm new --seed 0 --out out/reuse --tag _pilot --max-evals 3"
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/init/seed0.json",
+   "bytes": 11306,
+   "sha256": "18187d35ab16e916d88af1c85357d0db849f16708d4630c9a21f1f0527d46971"
+  },
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/reuse/reuse/q1/new_pilot_seed0.json",
+   "bytes": 9144,
+   "sha256": "0e1425fdd91d111979641b502cd0338741049b2a93550b1277188a8ea7461c95"
+  },
+  {
+   "path": "out/reuse/reuse/q1/new_pilot_seed0.steps.jsonl",
+   "bytes": 100482,
+   "sha256": "9cfee6a458dc8066b752dabd2855304e82c65ac8125c5935c67a413e97794cb0"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/reuse/logs/new_pilot_seed0.log",
+   "bytes": 1638,
+   "sha256": "81884e9438bab7757f52285ea577e979f947a34d8b857a482683a8560003a636"
+  }
+ ]
+}

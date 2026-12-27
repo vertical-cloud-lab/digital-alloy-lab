@@ -1,0 +1,4 @@
+== 2026-12-27T03:40:23Z task 16761248_33: python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 33 --out out/reuse  
+~/dal_hpc/runs/464-49681651292/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  lpbf eifn-choice seed 33 eval 1: reuse powder 5, cost 17566, regret 0.0194 (rec 0.0194, refined 0.0162), acq 92.2 s, fit 45.8 s

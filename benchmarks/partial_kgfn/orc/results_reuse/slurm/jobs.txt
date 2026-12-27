@@ -1,0 +1,5 @@
+2026-12-27T03:36:13Z 16761195 pilot: the stored EIFN arm (new powder every time) through reuse_eifn.py, seeds 0-1, 3 evaluations
+2026-12-27T03:36:13Z 16761196 pilot: EIFN reuse, seeds 0-1, 4 evaluations
+2026-12-27T03:36:13Z 16761197 pilot: EIFN choice, seeds 0-1, 4 evaluations
+2026-12-27T03:40:05Z 16761247 EIFN reuse, LPBF network, seeds 0-47, 16G, 08:00:00 cap, at 32633244
+2026-12-27T03:40:05Z 16761248 EIFN choice, LPBF network, seeds 0-47, 16G, 08:00:00 cap, at 32633244

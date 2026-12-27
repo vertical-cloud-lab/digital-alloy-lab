@@ -1,0 +1,5 @@
+== 2026-12-27T03:40:19Z task 16761247_32: python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm reuse --seed 32 --out out/reuse  
+~/dal_hpc/runs/464-49681651292/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  lpbf eifn-reuse seed 32 eval 1: reuse powder 9, cost 17566, regret 0.0076 (rec 0.0076, refined 0.0226), acq 42.4 s, fit 38.8 s
+  lpbf eifn-reuse seed 32 eval 2: reuse powder 9, cost 18316, regret 0.0076 (rec 0.0076, refined 0.0023), acq 40.9 s, fit 42.8 s
