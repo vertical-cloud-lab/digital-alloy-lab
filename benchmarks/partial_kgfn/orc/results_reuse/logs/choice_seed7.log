@@ -3,3 +3,11 @@
   warnings.warn(
   lpbf eifn-choice seed 7 eval 1: reuse powder 14, cost 17566, regret 0.0101 (rec 0.0101, refined 0.0729), acq 60.8 s, fit 40.5 s
   lpbf eifn-choice seed 7 eval 2: reuse powder 6, cost 18316, regret 0.0101 (rec 0.0101, refined 0.0254), acq 69.9 s, fit 40.0 s
+  lpbf eifn-choice seed 7 eval 3: reuse powder 6, cost 19066, regret 0.0101 (rec 0.0101, refined 0.0537), acq 71.6 s, fit 42.4 s
+  lpbf eifn-choice seed 7 eval 4: reuse powder 14, cost 19816, regret 0.0101 (rec 0.0101, refined 0.0034), acq 72.9 s, fit 40.5 s
+  lpbf eifn-choice seed 7 eval 5: reuse powder 14, cost 20566, regret 0.0068 (rec 0.0068, refined 0.0255), acq 76.9 s, fit 40.5 s
+  lpbf eifn-choice seed 7 eval 6: new powder 16, cost 21617, regret 0.0068 (rec 0.0068, refined 0.0274), acq 87.2 s, fit 81.8 s
+  lpbf eifn-choice seed 7 eval 7: reuse powder 16, cost 22367, regret 0.0068 (rec 0.0068, refined 0.0048), acq 69.2 s, fit 49.9 s
+  lpbf eifn-choice seed 7 eval 8: reuse powder 16, cost 23117, regret 0.0038 (rec 0.0038, refined 0.0033), acq 83.7 s, fit 49.9 s
+  lpbf eifn-choice seed 7 eval 9: reuse powder 12, cost 23867, regret 0.0038 (rec 0.0038, refined 0.0044), acq 83.5 s, fit 46.7 s
+  lpbf eifn-choice seed 7 eval 10: reuse powder 14, cost 24617, regret 0.0037 (rec 0.0038, refined 0.0025), acq 88.9 s, fit 47.9 s

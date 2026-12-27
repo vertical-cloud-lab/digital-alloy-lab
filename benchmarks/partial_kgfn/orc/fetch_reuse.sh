@@ -1,7 +1,9 @@
 #!/bin/bash
 # ON THE RUNNER, from the repo root: bring PR 468's powder-reuse EIFN runs (reuse_eifn.sh, ORC
 # session of 2026-12-27) into benchmarks/partial_kgfn/orc/results_reuse/ over the open `ssh orc`
-# connection, as fetch_pkgfn.sh does: one tar stream of out/reuse, out/slurm, out/jobs.txt and env/,
+# connection, as fetch_pkgfn.sh does: one tar stream of out/reuse, out/repro_stored (the stored EIFN
+# arm rerun through step3.py, job 16761818; without its copies of C's committed initial fits and
+# optimum.json), out/slurm, out/jobs.txt and env/,
 # every member hashed on ORC as it is in the stream and checked after unpacking, nothing written on
 # ORC; a scrub gate for the ORC user, user id, home path and compute-node names; the results and
 # steps files gzipped (-n, so every fetch makes the same bytes); and MANIFEST.csv with every file,
@@ -25,7 +27,7 @@ with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as tf:
 sys.stdout.buffer.write(gzip.compress(data, 6, mtime=0))
 PYF
 )"
-ssh orc "cd $RCD && tar -cf - --exclude='*.tmp' --exclude='*.cut' out/reuse out/slurm out/jobs.txt env 2>/dev/null | venv/bin/python -c \"\$(echo $FILTER | base64 -d)\"" \
+ssh orc "cd $RCD && tar -cf - --exclude='*.tmp' --exclude='*.cut' --exclude='out/repro_stored/init' --exclude='out/repro_stored/optimum.json' out/reuse \$(test -d out/repro_stored && echo out/repro_stored) out/slurm out/jobs.txt env 2>/dev/null | venv/bin/python -c \"\$(echo $FILTER | base64 -d)\"" \
     > "$TMP/pack.tgz" 2> "$TMP/filter_err.txt" || true
 sed -n 's/^SUM //p' "$TMP/filter_err.txt" | sort -k2 > "$TMP/sums.txt"
 [ -s "$TMP/sums.txt" ] || { echo "no member hashes from ORC:" >&2; grep -v '^SUM ' "$TMP/filter_err.txt" | tail -5 >&2; exit 1; }
@@ -39,11 +41,12 @@ echo "transfer: $n_orc files hashed on ORC (from the tar stream), $n_tar unpacke
 
 mkdir -p "$DEST"
 rsync -a --no-links "$TMP/x/out/reuse/" "$DEST/"
+[ -d "$TMP/x/out/repro_stored" ] && rsync -a --no-links "$TMP/x/out/repro_stored/" "$DEST/repro_stored/"
 rsync -a --no-links "$TMP/x/out/slurm/" "$DEST/slurm/"
 cp "$TMP/x/out/jobs.txt" "$DEST/slurm/jobs.txt"
 rsync -a "$TMP/x/env/" "$DEST/env/"
 # the session's folder also holds other sessions' Slurm outputs only if they wrote there; keep this one's
-find "$DEST/slurm" -type f ! -name 'dal343-reuse-*' ! -name 'jobs.txt' -delete
+find "$DEST/slurm" -type f ! -name 'dal343-reuse-*' ! -name 'dal343-eifn-16761818_*' ! -name 'jobs.txt' -delete
 
 # scrub gate: no ORC username, user id, home path or compute-node name in what is committed
 U="$(ssh orc 'id -un' 2>/dev/null | tail -1)"
@@ -67,6 +70,7 @@ echo "logs with a number taken for the user id: $marks"
 
 # results and steps files: gzipped in the repo, MANIFEST.csv gives the decompressed sha256 (ORC's)
 find "$DEST/reuse" -type f \( -name '*.json' -o -name '*.steps.jsonl' \) -exec gzip -n -9 -f {} +
+[ -d "$DEST/repro_stored/eifn" ] && find "$DEST/repro_stored/eifn" -type f -name '*.json' -exec gzip -n -9 -f {} +
 
 ign=$(git ls-files --others --ignored --exclude-standard -- "$DEST" | wc -l)
 echo "ignore check: $ign files under $DEST are ignored by .gitignore"
@@ -84,6 +88,10 @@ dest, remote = Path(sys.argv[2]), sys.argv[3]
 def repo_path(p: str) -> Path:
     if p.startswith("out/reuse/reuse/"):
         return dest / (p[len("out/reuse/"):] + ".gz")
+    if p.startswith("out/repro_stored/eifn/"):
+        return dest / (p[len("out/"):] + ".gz")
+    if p.startswith("out/repro_stored/"):
+        return dest / p[len("out/"):]
     if p.startswith("out/reuse/"):
         return dest / p[len("out/reuse/"):]
     if p == "out/jobs.txt":

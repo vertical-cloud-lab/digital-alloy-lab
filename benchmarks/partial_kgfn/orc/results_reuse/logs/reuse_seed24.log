@@ -4,3 +4,13 @@
   lpbf eifn-reuse seed 24 eval 1: reuse powder 1, cost 17566, regret 0.0023 (rec 0.0023, refined 0.0049), acq 38.1 s, fit 41.6 s
   lpbf eifn-reuse seed 24 eval 2: reuse powder 1, cost 18316, regret 0.0023 (rec 0.0023, refined 0.0022), acq 29.9 s, fit 53.2 s
   lpbf eifn-reuse seed 24 eval 3: reuse powder 1, cost 19066, regret 0.0023 (rec 0.0030, refined 0.0035), acq 43.6 s, fit 42.5 s
+  lpbf eifn-reuse seed 24 eval 4: reuse powder 1, cost 19816, regret 0.0023 (rec 0.0035, refined 0.0030), acq 44.5 s, fit 47.1 s
+  lpbf eifn-reuse seed 24 eval 5: reuse powder 4, cost 20566, regret 0.0023 (rec 0.0035, refined 0.0045), acq 47.8 s, fit 45.0 s
+  lpbf eifn-reuse seed 24 eval 6: reuse powder 1, cost 21316, regret 0.0023 (rec 0.0029, refined 0.0032), acq 49.0 s, fit 46.9 s
+  lpbf eifn-reuse seed 24 eval 7: reuse powder 1, cost 22066, regret 0.0023 (rec 0.0034, refined 0.0030), acq 54.4 s, fit 44.5 s
+  lpbf eifn-reuse seed 24 eval 8: reuse powder 1, cost 22816, regret 0.0023 (rec 0.0034, refined 0.0022), acq 59.0 s, fit 40.0 s
+  lpbf eifn-reuse seed 24 eval 9: reuse powder 10, cost 23566, regret 0.0023 (rec 0.0029, refined 0.0021), acq 60.1 s, fit 49.0 s
+  lpbf eifn-reuse seed 24 eval 10: reuse powder 4, cost 24316, regret 0.0023 (rec 0.0258, refined 0.0211), acq 67.1 s, fit 49.3 s
+  lpbf eifn-reuse seed 24 eval 11: reuse powder 4, cost 25066, regret 0.0023 (rec 0.0258, refined 0.0278), acq 76.8 s, fit 57.0 s
+  lpbf eifn-reuse seed 24 eval 12: reuse powder 4, cost 25816, regret 0.0023 (rec 0.0029, refined 0.0083), acq 85.4 s, fit 56.2 s
+  lpbf eifn-reuse seed 24 eval 13: reuse powder 4, cost 26566, regret 0.0023 (rec 0.0029, refined 0.0023), acq 95.5 s, fit 50.4 s

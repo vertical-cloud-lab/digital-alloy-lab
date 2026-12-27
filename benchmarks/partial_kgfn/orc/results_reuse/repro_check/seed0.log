@@ -1,0 +1,15 @@
+seed 0 layout: {'tY_stride': [10, 1], 'tY_contiguous_stride': [1, 1], 'values_equal': True, 'max_draw_difference': 0.0}
+  lpbf eifn-new seed 0 eval 1: new powder 16, cost 17867, regret 0.0433 (rec 0.0202, refined 0.0042), acq 6.5 s, fit 102.9 s
+  lpbf eifn-new seed 0 eval 2: new powder 17, cost 18918, regret 0.0077 (rec 0.0077, refined 0.0051), acq 18.8 s, fit 118.0 s
+  lpbf eifn-new seed 0 eval 3: new powder 18, cost 19969, regret 0.0027 (rec 0.0027, refined 0.0018), acq 10.3 s, fit 68.6 s
+  lpbf eifn-new seed 0 eval 4: new powder 19, cost 21020, regret 0.0027 (rec 0.0027, refined 0.0028), acq 14.3 s, fit 65.9 s
+  lpbf eifn-new seed 0 eval 5: new powder 20, cost 22071, regret 0.0027 (rec 0.0030, refined 0.0029), acq 12.6 s, fit 66.7 s
+  lpbf eifn-new seed 0 eval 6: new powder 21, cost 23122, regret 0.0027 (rec 0.0039, refined 0.0032), acq 15.3 s, fit 66.0 s
+seed 0 record 0: identical
+seed 0 record 1: identical
+seed 0 record 2: identical
+seed 0 record 3: identical
+seed 0 record 4: identical
+seed 0 record 5: identical
+seed 0 record 6: identical
+seed 0: all records identical (677 s)

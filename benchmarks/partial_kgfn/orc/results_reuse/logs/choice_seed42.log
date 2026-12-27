@@ -2,3 +2,12 @@
 ~/dal_hpc/runs/464-49681651292/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
   lpbf eifn-choice seed 42 eval 1: reuse powder 6, cost 17566, regret 0.0244 (rec 0.0241, refined 0.0506), acq 78.8 s, fit 37.8 s
+  lpbf eifn-choice seed 42 eval 2: reuse powder 2, cost 18316, regret 0.0244 (rec 0.0241, refined 0.0138), acq 84.6 s, fit 37.0 s
+  lpbf eifn-choice seed 42 eval 3: reuse powder 6, cost 19066, regret 0.0043 (rec 0.0043, refined 0.0094), acq 67.9 s, fit 43.7 s
+  lpbf eifn-choice seed 42 eval 4: reuse powder 2, cost 19816, regret 0.0043 (rec 0.0043, refined 0.0038), acq 56.0 s, fit 53.6 s
+  lpbf eifn-choice seed 42 eval 5: reuse powder 4, cost 20566, regret 0.0043 (rec 0.0043, refined 0.0086), acq 76.1 s, fit 52.7 s
+  lpbf eifn-choice seed 42 eval 6: reuse powder 11, cost 21316, regret 0.0043 (rec 0.0043, refined 0.0040), acq 94.5 s, fit 50.2 s
+  lpbf eifn-choice seed 42 eval 7: reuse powder 7, cost 22066, regret 0.0043 (rec 0.0043, refined 0.0045), acq 87.8 s, fit 59.6 s
+  lpbf eifn-choice seed 42 eval 8: reuse powder 6, cost 22816, regret 0.0043 (rec 0.0043, refined 0.0032), acq 82.1 s, fit 61.2 s
+  lpbf eifn-choice seed 42 eval 9: reuse powder 2, cost 23566, regret 0.0043 (rec 0.0043, refined 0.0054), acq 100.6 s, fit 61.6 s
+  lpbf eifn-choice seed 42 eval 10: reuse powder 10, cost 24316, regret 0.0043 (rec 0.0051, refined 0.0038), acq 99.8 s, fit 54.0 s

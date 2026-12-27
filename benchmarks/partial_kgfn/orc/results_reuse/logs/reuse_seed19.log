@@ -3,3 +3,13 @@
   warnings.warn(
   lpbf eifn-reuse seed 19 eval 1: reuse powder 8, cost 17566, regret 0.0054 (rec 0.0054, refined 0.0192), acq 41.4 s, fit 38.1 s
   lpbf eifn-reuse seed 19 eval 2: reuse powder 15, cost 18316, regret 0.0054 (rec 0.0054, refined 0.0068), acq 44.5 s, fit 42.0 s
+  lpbf eifn-reuse seed 19 eval 3: reuse powder 15, cost 19066, regret 0.0054 (rec 0.0054, refined 0.0090), acq 43.4 s, fit 43.2 s
+  lpbf eifn-reuse seed 19 eval 4: reuse powder 0, cost 19816, regret 0.0054 (rec 0.0054, refined 0.0064), acq 47.5 s, fit 43.8 s
+  lpbf eifn-reuse seed 19 eval 5: reuse powder 3, cost 20566, regret 0.0054 (rec 0.0054, refined 0.0081), acq 48.9 s, fit 47.5 s
+  lpbf eifn-reuse seed 19 eval 6: reuse powder 0, cost 21316, regret 0.0044 (rec 0.0044, refined 0.0073), acq 54.2 s, fit 44.7 s
+  lpbf eifn-reuse seed 19 eval 7: reuse powder 2, cost 22066, regret 0.0044 (rec 0.0044, refined 0.0080), acq 55.6 s, fit 45.8 s
+  lpbf eifn-reuse seed 19 eval 8: reuse powder 0, cost 22816, regret 0.0030 (rec 0.0030, refined 0.0034), acq 63.1 s, fit 40.0 s
+  lpbf eifn-reuse seed 19 eval 9: reuse powder 0, cost 23566, regret 0.0030 (rec 0.0044, refined 0.0031), acq 63.9 s, fit 41.5 s
+  lpbf eifn-reuse seed 19 eval 10: reuse powder 0, cost 24316, regret 0.0021 (rec 0.0044, refined 0.0038), acq 71.1 s, fit 43.6 s
+  lpbf eifn-reuse seed 19 eval 11: reuse powder 0, cost 25066, regret 0.0021 (rec 0.0030, refined 0.0027), acq 93.0 s, fit 42.3 s
+  lpbf eifn-reuse seed 19 eval 12: reuse powder 0, cost 25816, regret 0.0021 (rec 0.0023, refined 0.0019), acq 90.1 s, fit 47.5 s

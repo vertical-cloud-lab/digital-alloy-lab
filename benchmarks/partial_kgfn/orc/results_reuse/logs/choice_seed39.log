@@ -2,3 +2,10 @@
 ~/dal_hpc/runs/464-49681651292/venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
   warnings.warn(
   lpbf eifn-choice seed 39 eval 1: reuse powder 14, cost 17566, regret 0.0220 (rec 0.0220, refined 0.0480), acq 83.1 s, fit 48.3 s
+  lpbf eifn-choice seed 39 eval 2: new powder 16, cost 18617, regret 0.0220 (rec 0.0220, refined 0.0368), acq 82.8 s, fit 77.7 s
+  lpbf eifn-choice seed 39 eval 3: reuse powder 16, cost 19367, regret 0.0220 (rec 0.0220, refined 0.0395), acq 70.2 s, fit 46.1 s
+  lpbf eifn-choice seed 39 eval 4: reuse powder 1, cost 20117, regret 0.0220 (rec 0.0220, refined 0.0334), acq 93.3 s, fit 44.8 s
+  lpbf eifn-choice seed 39 eval 5: reuse powder 11, cost 20867, regret 0.0220 (rec 0.0220, refined 0.0304), acq 103.3 s, fit 51.6 s
+  lpbf eifn-choice seed 39 eval 6: reuse powder 13, cost 21617, regret 0.0220 (rec 0.0220, refined 0.0256), acq 105.3 s, fit 55.6 s
+  lpbf eifn-choice seed 39 eval 7: reuse powder 16, cost 22367, regret 0.0220 (rec 0.0220, refined 0.0135), acq 100.1 s, fit 64.3 s
+  lpbf eifn-choice seed 39 eval 8: reuse powder 12, cost 23117, regret 0.0220 (rec 0.0220, refined 0.0150), acq 124.0 s, fit 62.4 s

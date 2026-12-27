@@ -1,0 +1,76 @@
+{
+ "seed": 1,
+ "machine": "GitHub Actions runner (4 cores), ORC's package versions, 1 thread",
+ "layout": {
+  "tY_stride": [
+   10,
+   1
+  ],
+  "tY_contiguous_stride": [
+   1,
+   1
+  ],
+  "values_equal": true,
+  "max_draw_difference": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 0.0,
+   "7": 0.0,
+   "8": 0.0,
+   "9": 42.2238720800273
+  }
+ },
+ "repeat_evals": 6,
+ "repeat": [
+  {
+   "record": 0,
+   "differs": [],
+   "regret_refined": 0.06134675084014429,
+   "stored": 0.06134675084014429
+  },
+  {
+   "record": 1,
+   "differs": [],
+   "regret_refined": 0.0619509252693331,
+   "stored": 0.0619509252693331
+  },
+  {
+   "record": 2,
+   "differs": [],
+   "regret_refined": 0.05167669558291599,
+   "stored": 0.05167669558291599
+  },
+  {
+   "record": 3,
+   "differs": [],
+   "regret_refined": 0.009724153885227071,
+   "stored": 0.009724153885227071
+  },
+  {
+   "record": 4,
+   "differs": [],
+   "regret_refined": 0.044752889685798936,
+   "stored": 0.044752889685798936
+  },
+  {
+   "record": 5,
+   "differs": [],
+   "regret_refined": 0.018373027093810612,
+   "stored": 0.018373027093810612
+  },
+  {
+   "record": 6,
+   "differs": [],
+   "regret_refined": 0.03675696229734804,
+   "stored": 0.03675696229734804
+  }
+ ],
+ "identical": true,
+ "threads": 1,
+ "repeat_seconds": 646.1405533420002,
+ "note": "layout: `reuse_repro_check.py --layout-only` (every node's third refit, strided and contiguous outputs). repeat: `reuse_repro_check.py --evals 6`, from a first version of the script whose layout step checked node 9 only (largest draw difference 42.2238720800273, as in the layout field)."
+}
