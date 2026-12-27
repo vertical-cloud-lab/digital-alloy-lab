@@ -4,7 +4,10 @@
 > powders, at $750 an evaluation instead of $1,051, ran on the 48 seeds. About half of pKGFN's
 > lead over EIFN is left: over 12 to 24 full evaluations pKGFN (a)'s regret is 1.35 times lower
 > than that arm's on the refined recommendation (p = 0.04), against 1.7 times lower than the
-> stored EIFN's. All of what is left is at 20 and 24 full evaluations (recommendation 9).
+> stored EIFN's. All of what is left is at 20 and 24 full evaluations (recommendation 9). An
+> EIFN that may also make a new powder, when that has the higher expected improvement per
+> dollar, made one in 71 of its 1,565 evaluations and did no better: pKGFN (a) is 1.36 times
+> lower than it (p = 0.06).
 
 > **Corrected 2026-12-26 from the
 > [audit at `645d0ad`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/645d0ad/benchmarks/partial_kgfn/AUDIT.md).**
@@ -187,7 +190,10 @@ atomization cost; issue 464), and [`orc/`](orc/) (the ORC jobs and their analysi
    it is at the end of the budget. Reuse-only EIFN is level with pKGFN (a) at 12 and 16 full
    evaluations (1.5 times lower than the stored EIFN there), then stops improving, and at 20 and 24
    pKGFN (a) is 1.7 and 1.55 times lower. So partial evaluations still pay off beyond reusing
-   powder, but narrowly, and (d) only matches reuse-only EIFN.
+   powder, but narrowly, and (d) only matches reuse-only EIFN. An EIFN that may also make a new
+   powder, when that has the higher expected improvement per dollar, made one in 71 of its 1,565
+   evaluations, came out level with reuse only, and is 1.36 times behind pKGFN (a) over 12 to 24
+   (refined, p = 0.06; 1.35 times by C's rule, p = 0.06).
 
    99% of the compositions pKGFN screens stop at CALPHAD (6044 of 6100 for (a); it atomized 56,
    mostly after 8 full evaluations, and 3 reached a tensile test), and on this problem that is
@@ -1174,7 +1180,8 @@ Still open:
 - **Does pKGFN's lead survive an EIFN that reuses powder?** Answered by PR 468 on the 48 seeds
   (recommendation 9, [`orc/RESULTS.md`](orc/RESULTS.md#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)): about half of it does, all of it in
   the last third of the budget, where EIFN that prints only on the design powders stops improving
-  while pKGFN keeps going. Why that arm stalls there is open.
+  while pKGFN keeps going. An EIFN that may also make new powders rarely does, and does no better.
+  Why the reuse arms stall there is open.
 - **Staged screening on a problem where composition matters, and real CALPHAD data.** On this
   network the best design powder is already within 0.4e-3 of the optimum, so screening has nothing
   to win. Testing it needs a network on which the regret left with the best starting powder is

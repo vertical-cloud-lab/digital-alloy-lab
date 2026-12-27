@@ -9,6 +9,9 @@
 > C's rule, where the interval reaches 0). All of it is at the end of the budget: reuse-only EIFN
 > is level with pKGFN (a) at 12 and 16, then stops improving, and is 1.7 and 1.55 times behind at
 > 20 and 24. So partial evaluations still pay off beyond reusing powder, but narrowly.
+> An EIFN that chooses between reusing a powder and making a new one, by expected improvement
+> per dollar, made a new powder in 71 of its 1,565 evaluations and came out level with reuse
+> only; pKGFN (a) is 1.36 times lower than it (-0.13 [-0.27, -0.003], p = 0.06).
 > The unmodified stored arm repeats its stored seeds bit for bit on ORC
 > ([PR 468's reuse arms](#pr-468s-reuse-arms-2026-12-27-eifn-that-prints-on-powders-it-already-has)).
 
@@ -1774,11 +1777,19 @@ to see how much of pKGFN's lead is left (arrays 16761247 and 16761248). Tables:
   from 12 and 16: at 24 the two EIFN arms are level. The lead left over pKGFN (a), 1.35 times, is
   about what the audit's repricing of the committed runs predicted (1.40 times, over spends of 9
   to 17 full evaluations).
-- **Reuse or new** (choosing by expected improvement per dollar): 34 of 48 seeds finished at
-  this writing; its numbers follow when the array ends.
+- **Letting EIFN choose between reuse and a new powder comes out the same as reuse only.** The
+  choice arm, which makes a new powder only when that has the higher expected improvement per
+  dollar, made one in 71 of its 1,565 evaluations (a median of 1 a run, 0 to 4). Over 12 to 24
+  it is level with reuse only (-0.00 [-0.08, +0.07]), and on the 7 seeds where it made no new
+  powder it repeated reuse only exactly. pKGFN (a)'s refined regret is 1.36 times lower than the
+  choice arm's (-0.13 [-0.27, -0.003], lower on 25 of 48 seeds), so 56% of the lead is left
+  against it, but the sign-flip test gives p = 0.06; by C's rule it is 1.35 times (p = 0.06).
+  Here too the lead is at the end: 1.55 times at 20 (p = 0.04) and 1.4 times at 24 (interval
+  spanning 0). pKGFN (d) is level with it (1.10 times).
 - Reuse-only EIFN is far below random search: 3.6 times lower over 12 to 24 (4.8 times by C's
-  rule, lower on all 48 seeds). A seed took 1.8 hours on one core, twice the stored arm's time.
-  Most of that was the search over 16 powders, and memory peaked at 3.3 GB.
+  rule, lower on all 48 seeds). A reuse-only seed took 1.8 hours on one core, twice the stored
+  arm's time, and a choice seed 2.1 hours (at most 3.1). Most of that was the search over the
+  powders already made, and memory peaked at 3.4 GB.
 
 ![pKGFN against EIFN that reuses powder, at equal spend](figures/reuse_eifn_regret.png)
 
@@ -1797,6 +1808,11 @@ favors the first; 48 seeds unless noted):
 | EIFN reuse only - EIFN `sample_around_best` | -0.11 [-0.21, -0.02], p 0.03, 28/20 (1.28x) | -0.13 [-0.23, -0.05], p 0.005, 30/18 (1.36x) |
 | EIFN reuse only - EIFN, C's runs |  | -0.09 [-0.19, +0.02], p 0.11, 29/19 (1.22x) |
 | EIFN reuse only - random, whole passes | -0.55 [-0.67, -0.42], p < 0.001, 42/6 (3.6x) | -0.68 [-0.76, -0.60], p < 0.001, 48/0 (4.8x) |
+| pKGFN (a) - EIFN reuse or new | -0.13 [-0.27, -0.00], p 0.06, 25/23 (1.36x) | -0.13 [-0.26, +0.00], p 0.06, 25/23 (1.35x) |
+| pKGFN (d) - EIFN reuse or new | -0.04 [-0.17, +0.08], p 0.52, 23/25 (1.10x) | -0.06 [-0.19, +0.07], p 0.38, 28/20 (1.14x) |
+| EIFN reuse or new - EIFN `sample_around_best` | -0.11 [-0.22, +0.01], p 0.08, 29/19 (1.28x) | -0.10 [-0.21, +0.00], p 0.06, 30/18 (1.26x) |
+| EIFN reuse only - EIFN reuse or new | -0.00 [-0.08, +0.07], p 0.95, 19/22, 7 tied (1.01x) | -0.03 [-0.10, +0.03], p 0.32, 21/20, 7 tied (1.08x) |
+| EIFN reuse or new - EIFN, C's runs |  | -0.06 [-0.15, +0.05], p 0.28, 27/21 (1.14x) |
 
 **At each budget** (the same differences; [`results_reuse/tables.md`](results_reuse/tables.md)
 has every pair):
@@ -1806,10 +1822,12 @@ has every pair):
 | pKGFN (a) - EIFN reuse only | -0.20 [-0.39, -0.03] | -0.11 [-0.25, +0.03] | -0.02 [-0.18, +0.13] | -0.02 [-0.15, +0.10] | -0.09 [-0.26, +0.05] | -0.24 [-0.43, -0.07] | -0.19 [-0.36, -0.03] |
 | pKGFN (a) - EIFN `sample_around_best` | -0.23 [-0.41, -0.08] | -0.18 [-0.35, -0.02] | -0.12 [-0.29, +0.05] | -0.19 [-0.32, -0.07] | -0.28 [-0.43, -0.13] | -0.26 [-0.45, -0.08] | -0.19 [-0.34, -0.05] |
 | EIFN reuse only - EIFN `sample_around_best` | -0.04 [-0.18, +0.11] | -0.07 [-0.20, +0.07] | -0.10 [-0.24, +0.05] | -0.17 [-0.30, -0.05] | -0.19 [-0.31, -0.07] | -0.02 [-0.17, +0.14] | +0.00 [-0.13, +0.13] |
+| pKGFN (a) - EIFN reuse or new | -0.20 [-0.39, -0.03] | -0.07 [-0.22, +0.08] | -0.05 [-0.23, +0.13] | -0.06 [-0.22, +0.11] | -0.12 [-0.27, +0.03] | -0.19 [-0.38, -0.02] | -0.15 [-0.31, +0.03] |
 | **C's rule** | | | | | | | |
 | pKGFN (a) - EIFN reuse only | +0.20 [+0.10, +0.30] | +0.25 [+0.15, +0.34] | +0.09 [-0.05, +0.23] | -0.10 [-0.26, +0.06] | -0.08 [-0.24, +0.07] | -0.13 [-0.28, +0.02] | -0.13 [-0.26, +0.01] |
 | pKGFN (a) - EIFN `sample_around_best` | +0.15 [+0.04, +0.26] | +0.15 [+0.04, +0.25] | -0.06 [-0.21, +0.09] | -0.25 [-0.42, -0.08] | -0.28 [-0.44, -0.12] | -0.17 [-0.33, -0.01] | -0.20 [-0.34, -0.06] |
 | EIFN reuse only - EIFN `sample_around_best` | -0.05 [-0.17, +0.08] | -0.10 [-0.23, +0.02] | -0.15 [-0.27, -0.03] | -0.15 [-0.28, -0.03] | -0.20 [-0.31, -0.08] | -0.04 [-0.18, +0.10] | -0.07 [-0.20, +0.06] |
+| pKGFN (a) - EIFN reuse or new | +0.20 [+0.10, +0.30] | +0.31 [+0.21, +0.40] | +0.03 [-0.11, +0.15] | -0.15 [-0.34, +0.04] | -0.12 [-0.27, +0.03] | -0.11 [-0.27, +0.05] | -0.14 [-0.28, -0.00] |
 
 Early on, the picture is as for the stored arm. pKGFN (a) leads at 2 full evaluations on the
 refined recommendation, and by C's rule EIFN leads over the first 4, a rule whose grid can't
@@ -1826,6 +1844,7 @@ credit pKGFN that early.
 | EIFN, sample_around_best | 23.8 | 13.2 | 12.3 | 9.9 | 8.6 | 8.9 | 6.6 | 5.4 |
 | Random, whole passes | 23.9 | 22.9 | 19.5 | 21.5 | 20.3 | 22.3 | 19.2 | 17.8 |
 | EIFN, reuse only | 23.8 | 12.2 | 10.5 | 7.8 | 5.8 | 5.7 | 6.3 | 5.5 |
+| EIFN, reuse or new | 23.8 | 12.2 | 9.7 | 8.5 | 6.3 | 6.1 | 5.6 | 4.9 |
 
 *C's rule*
 
@@ -1837,6 +1856,7 @@ credit pKGFN that early.
 | EIFN, C's runs | 24.8 | 9.5 | 8.7 | 6.0 | 5.8 | 6.2 | 6.8 | 4.7 |
 | Random, whole passes | 24.8 | 22.8 | 22.7 | 22.3 | 22.3 | 24.8 | 22.7 | 21.3 |
 | EIFN, reuse only | 24.8 | 9.6 | 8.5 | 6.3 | 5.9 | 4.8 | 4.9 | 4.7 |
+| EIFN, reuse or new | 24.8 | 9.6 | 7.5 | 7.3 | 6.7 | 5.2 | 4.7 | 4.9 |
 
 **How reuse only uses the powders.** A run printed on a median of 6 of its 16 design powders
 (2 to 13), and its most used powder took a median 59% of its evaluations (24% to 94%), so
@@ -1845,10 +1865,21 @@ powders a run, though 86% of the tracks were at or near its current recommendati
 evaluations reuse-only EIFN has 49 melt-pool measurements (16 from the design and 33 of its own),
 against 40 for the stored arm and 172 for pKGFN (a).
 
+**How reuse or new uses them.** A new powder costs $301 more than a reuse, so it is made only
+when its best candidate's expected improvement is more than 1.4 times (1,051 / 750) that of the
+best candidate on a powder already made. That happened in 71 of 1,565 evaluations (4.5%): a
+median of 1 a run (0 to 4), and fewer as the budget went on (6%, 4% and 3% of the evaluations in
+its three thirds). Seven runs made none, 22 made one, and the 19 that made two or more had money
+for 32 evaluations, not 33. A run printed on a median of 7 powders (2 to 14), and its most used
+powder took a median 46% of its evaluations (21% to 91%).
+
 **Compute.** A reuse-only seed took a median 1.8 hours (6416 s, at most 2.0 h) on one core,
 against the stored arm's 1.0 h: 121 s of acquisition per evaluation (median, up to 509 s late in a
 run, when the search over 16 powders has the most data) and 50 s of refits (six nodes), against
-37 s and 77 s (ten nodes). Peak memory was 3.2 GB (at most 3.3 GB), against 2.6 GB.
+37 s and 77 s (ten nodes). Peak memory was 3.2 GB (at most 3.3 GB), against 2.6 GB. A
+reuse-or-new seed took a median 2.1 hours (7430 s, at most 3.1 h): 143 s of acquisition per
+evaluation (up to 625 s), since it searches for a new powder as well as over the powders already
+made, and 51 s of refits. Its memory peaked at 3.2 GB (at most 3.4 GB).
 
 **The arms** ([`reuse_eifn.py`](reuse_eifn.py), 7 tests in
 [`../test_reuse_eifn.py`](../test_reuse_eifn.py)). Both start from the SAAS arm pKGFN is compared
@@ -1910,8 +1941,10 @@ ways), and a new powder 7 to 14 s and 63 to 76 s (ten nodes). So both arrays wen
 and 16 GB a task with an 8 h cap, with nothing held back for a second round. The pilot's few
 evaluations underestimated a seed's time: the search over reused powders slows as the data grow
 (about 45 s at the first evaluation, about 2 minutes by the 15th, up to 8.5 minutes late in a
-run), so a reuse-only seed took 1.8 hours, not the hour the pilot suggested, and choice seeds
-longer. Every task finished well inside its cap, and none needed resuming.
+run), so a reuse-only seed took 1.8 hours, not the hour the pilot suggested, and a choice seed
+2.1 hours (at most 3.1). Every task finished well inside its 8 h cap, and none needed resuming:
+Slurm's accounting has all 104 tasks completed with exit code 0
+([`results_reuse/slurm/sacct.txt`](results_reuse/slurm/sacct.txt)).
 
 **Caveats.** (1) The node functions are synthetic, as in every run here. On this problem the
 powder barely matters, so printing only on the design powders costs EIFN nothing; where
@@ -2538,7 +2571,7 @@ branch:
 Every file the session wrote in its ORC folder under `out/reuse`, `out/repro_stored`, `out/slurm`
 (its own Slurm output), `out/jobs.txt` and `env/` has a copy with a matching sha256 on this branch,
 under [`results_reuse/`](results_reuse/), listed with ORC's sha256 in
-[`results_reuse/MANIFEST.csv`](results_reuse/MANIFEST.csv) (FILES_COUNT files). The results and
+[`results_reuse/MANIFEST.csv`](results_reuse/MANIFEST.csv) (521 files). The results and
 steps files are gzipped (`gzip -n`), and the manifest gives the decompressed file's sha256. Left out:
 `out/repro_stored`'s copies of C's initial fits and `optimum.json`, which are
 `results_followup/c_lpbf/`'s files.
@@ -2550,8 +2583,9 @@ steps files are gzipped (`gzip -n`), and the manifest gives the decompressed fil
   `{new,reuse,choice}_pilot_seed{0,1}`: the pilot.
 - `logs/`: a log per seed (with `/usr/bin/time -v`); `provenance/`: a record per task (the
   commit, inputs and outputs with sha256, the command and exit code); `slurm/`: the Slurm output,
-  `jobs.txt` and `sacct.txt` (state, elapsed and CPU time, peak memory per task; times in ORC's
-  local time, UTC-7; no node names).
+  `jobs.txt` and `sacct.txt` (state, elapsed and CPU time, peak memory per task, written on the
+  runner from Slurm's accounting over the open connection; times in ORC's local time, UTC-7; no
+  node names).
 - `repro_stored/`: the unmodified stored arm's rerun (16761818), in `step3.py`'s layout.
 - `repro_check/`: the runner check of the node data's layout (`reuse_repro_check.py`).
 - `env/`: the environment lock. `tables.md`, `summary.json`: written by `reuse_analyze.py`.
