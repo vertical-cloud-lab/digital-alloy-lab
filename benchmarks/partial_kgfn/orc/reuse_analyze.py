@@ -273,8 +273,9 @@ def figure(A_: dict) -> None:
     import matplotlib.pyplot as plt
 
     order = ["pkgfn_long", "pkgfn_d_long", "eifn_sab", "eifn_c", "reuse", "choice", "random"]
+    shaded = {"pkgfn_long", "reuse", "eifn_sab"}  # the main comparison and its reference; the rest as lines
     grid = np.linspace(0, PA.EVALS, 97)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.9), sharey=True)
     for ax, key, title in ((axes[0], "regret_refined", "Refined recommendation"),
                            (axes[1], "regret_recommended", "Recommendation by C's rule")):
         for arm in order:
@@ -286,15 +287,19 @@ def figure(A_: dict) -> None:
             few = (~np.isnan(M)).sum(axis=0) < 0.9 * M.shape[0]
             m, lo, hi = (np.where(few, np.nan, v) for v in (m, lo, hi))
             ax.plot(grid, m, color=COLORS[arm], lw=2, ls=DASH[arm], label=f"{LABELS[arm]} ({len(runs)})")
-            ax.fill_between(grid, lo, hi, color=COLORS[arm], alpha=0.12, lw=0)
+            if arm in shaded:
+                ax.fill_between(grid, lo, hi, color=COLORS[arm], alpha=0.12, lw=0)
         A.style(ax)
         ax.set_title(title, fontsize=10, color="#333333")
         ax.set_xlabel("spend after the initial design (full evaluations of 1051; a reuse costs 750)", fontsize=8)
-    axes[0].set_ylabel("log10 regret (mean over seeds, 95% interval)")
-    axes[1].legend(fontsize=7.5, frameon=False, loc="upper right")
+    axes[0].set_ylabel("log10 regret (mean over seeds)")
+    handles, labels = axes[1].get_legend_handles_labels()  # the right panel has every arm (C's runs too)
+    fig.legend(handles, labels, fontsize=8, frameon=False, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.04))
+    fig.text(0.5, 0.01, "Shaded: 95% bootstrap intervals over seeds for pKGFN (a), EIFN reuse only and EIFN "
+             "sample_around_best", ha="center", fontsize=7.5, color="#555555")
     fig.suptitle("LPBF network: pKGFN against EIFN that reuses powder, at equal spend (PR 468)", fontsize=11,
                  color="#333333")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / "reuse_eifn_regret.png", dpi=150)
     plt.close(fig)
