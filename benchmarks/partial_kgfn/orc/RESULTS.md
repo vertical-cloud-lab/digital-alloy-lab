@@ -1768,9 +1768,12 @@ to see how much of pKGFN's lead is left (arrays 16761247 and 16761248). Tables:
   arm, reuse only is 1.28 times lower over 12 to 24 (-0.11 [-0.21, -0.02], p = 0.03; 1.36 times by
   C's rule, p = 0.005). It is 1.5 times lower at 12 and 16 and level at 20 and 24. Its
   geometric-mean regret barely moves after 12 full evaluations (5.8e-3 to 5.5e-3), while pKGFN
-  (a)'s keeps falling (5.5e-3 to 3.5e-3) and the stored arm catches up (8.6e-3 to 5.4e-3). That
-  matches the audit's MAP rerun (1.4 to 1.6 times at equal spend) in the middle of the budget, but
-  not at its end.
+  (a)'s keeps falling (5.5e-3 to 3.5e-3) and the stored arm catches up (8.6e-3 to 5.4e-3). On a
+  MAP model the audit found 1.4 to 1.6 times at equal spend, both over the second half of the
+  budget and at its end (21 seeds). Here the mean over the band is about that size, but it comes
+  from 12 and 16: at 24 the two EIFN arms are level. The lead left over pKGFN (a), 1.35 times, is
+  about what the audit's repricing of the committed runs predicted (1.40 times, over spends of 9
+  to 17 full evaluations).
 - **Reuse or new** (choosing by expected improvement per dollar): 34 of 48 seeds finished at
   this writing; its numbers follow when the array ends.
 - Reuse-only EIFN is far below random search: 3.6 times lower over 12 to 24 (4.8 times by C's
@@ -1904,7 +1907,24 @@ stored arm by rounding, as another MCMC seed would, and not in what they do.
 minutes a task on one core, at most 1.2 GB. A reuse evaluation took 24 to 29 s of acquisition and
 43 to 52 s of refitting (six nodes), a choice evaluation 34 to 49 s and 38 to 43 s (it searches both
 ways), and a new powder 7 to 14 s and 63 to 76 s (ten nodes). So both arrays went in at once, 1 core
-and 16 GB a task with an 8 h cap, with nothing held back for a second round.
+and 16 GB a task with an 8 h cap, with nothing held back for a second round. The pilot's few
+evaluations underestimated a seed's time: the search over reused powders slows as the data grow
+(about 45 s at the first evaluation, about 2 minutes by the 15th, up to 8.5 minutes late in a
+run), so a reuse-only seed took 1.8 hours, not the hour the pilot suggested, and choice seeds
+longer. Every task finished well inside its cap, and none needed resuming.
+
+**Caveats.** (1) The node functions are synthetic, as in every run here. On this problem the
+powder barely matters, so printing only on the design powders costs EIFN nothing; where
+composition matters, reuse only couldn't find a better powder, and the choice between reuse and a
+new powder would carry the test. (2) The search over powders already made is new code, and in two
+ways it is not the stored arm's search. It values a candidate through the six downstream nodes
+with the powder's measured readings (a new powder has none, so the stored arm's 13-input network
+draws them from their GPs). And it starts L-BFGS-B from 20 points over 8 inputs (16 powders,
+plus the 4 best overall), where the stored arm makes 4 restarts over 13. So part of reuse only's
+gain over the stored arm at 12 and 16 may be the search rather than the price. (3) These runs don't show why
+reuse-only EIFN stops improving after about 12 full evaluations. (4) The arms differ from the
+stored arm by rounding in the node data's layout, as another MCMC seed would (above). (5) One run
+per seed and arm, 48 seeds, and the main comparison's interval only just excludes 0.
 
 ### Issue 464 caveats
 
