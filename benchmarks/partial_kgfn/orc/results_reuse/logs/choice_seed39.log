@@ -25,3 +25,35 @@
   lpbf eifn-choice seed 39 eval 22: reuse powder 12, cost 33617, regret 0.0150 (rec 0.0150, refined 0.0132), acq 338.6 s, fit 63.7 s
   lpbf eifn-choice seed 39 eval 23: reuse powder 12, cost 34367, regret 0.0109 (rec 0.0150, refined 0.0135), acq 322.9 s, fit 62.8 s
   lpbf eifn-choice seed 39 eval 24: reuse powder 12, cost 35117, regret 0.0109 (rec 0.0109, refined 0.0107), acq 357.5 s, fit 62.2 s
+  lpbf eifn-choice seed 39 eval 25: new powder 17, cost 36168, regret 0.0109 (rec 0.0150, refined 0.0133), acq 394.8 s, fit 95.3 s
+  lpbf eifn-choice seed 39 eval 26: reuse powder 16, cost 36918, regret 0.0109 (rec 0.0109, refined 0.0050), acq 431.6 s, fit 61.6 s
+  lpbf eifn-choice seed 39 eval 27: reuse powder 12, cost 37668, regret 0.0109 (rec 0.0133, refined 0.0111), acq 448.1 s, fit 62.0 s
+  lpbf eifn-choice seed 39 eval 28: reuse powder 12, cost 38418, regret 0.0109 (rec 0.0109, refined 0.0109), acq 459.2 s, fit 62.1 s
+  lpbf eifn-choice seed 39 eval 29: reuse powder 12, cost 39168, regret 0.0109 (rec 0.0110, refined 0.0159), acq 435.7 s, fit 66.5 s
+  lpbf eifn-choice seed 39 eval 30: reuse powder 12, cost 39918, regret 0.0109 (rec 0.0110, refined 0.0120), acq 379.6 s, fit 73.8 s
+  lpbf eifn-choice seed 39 eval 31: reuse powder 12, cost 40668, regret 0.0043 (rec 0.0043, refined 0.0131), acq 266.9 s, fit 64.9 s
+  lpbf eifn-choice seed 39 eval 32: reuse powder 12, cost 41418, regret 0.0043 (rec 0.0043, refined 0.0112), acq 261.9 s, fit 61.3 s
+wrote choice_seed39.json in 10833 s (peak RSS 3192 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 39 --out out/reuse"
+	User time (seconds): 8001.19
+	System time (seconds): 2725.49
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:00:47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3268692
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 810597514
+	Voluntary context switches: 7671
+	Involuntary context switches: 77034
+	Swaps: 0
+	File system inputs: 24
+	File system outputs: 2096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

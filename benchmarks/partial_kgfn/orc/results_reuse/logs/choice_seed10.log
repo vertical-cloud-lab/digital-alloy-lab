@@ -31,3 +31,29 @@
   lpbf eifn-choice seed 10 eval 28: reuse powder 17, cost 38418, regret 0.0015 (rec 0.0017, refined 0.0015), acq 228.8 s, fit 71.4 s
   lpbf eifn-choice seed 10 eval 29: reuse powder 17, cost 39168, regret 0.0014 (rec 0.0014, refined 0.0013), acq 245.9 s, fit 74.2 s
   lpbf eifn-choice seed 10 eval 30: reuse powder 17, cost 39918, regret 0.0014 (rec 0.0024, refined 0.0022), acq 284.1 s, fit 71.7 s
+  lpbf eifn-choice seed 10 eval 31: reuse powder 17, cost 40668, regret 0.0014 (rec 0.0024, refined 0.0024), acq 314.8 s, fit 67.5 s
+  lpbf eifn-choice seed 10 eval 32: reuse powder 17, cost 41418, regret 0.0014 (rec 0.0030, refined 0.0030), acq 303.6 s, fit 63.4 s
+wrote choice_seed10.json in 7882 s (peak RSS 3179 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 10 --out out/reuse"
+	User time (seconds): 5761.79
+	System time (seconds): 2039.62
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:11:47
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3254992
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 67
+	Minor (reclaiming a frame) page faults: 806633755
+	Voluntary context switches: 8488
+	Involuntary context switches: 28020
+	Swaps: 0
+	File system inputs: 12024
+	File system outputs: 2096
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

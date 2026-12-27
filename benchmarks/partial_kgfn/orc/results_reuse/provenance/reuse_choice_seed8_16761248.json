@@ -1,0 +1,70 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761304",
+  "SLURM_ARRAY_JOB_ID": "16761248",
+  "SLURM_ARRAY_TASK_ID": "8",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-reuse"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:40:24Z",
+ "utc_end": "2026-12-27T05:53:50Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 8 --out out/reuse  "
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/init/seed8.json",
+   "bytes": 11291,
+   "sha256": "947e2ffe2d5412a08b55cd323de00485f5eab2ea15283db4513cc6e5b353593e"
+  },
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/reuse/reuse/q1/choice_seed8.json",
+   "bytes": 77170,
+   "sha256": "4f34bec75405d7f999da807a2f7e1967e1dafe89cba5f5d0d081a4918079eb3e"
+  },
+  {
+   "path": "out/reuse/reuse/q1/choice_seed8.steps.jsonl",
+   "bytes": 735090,
+   "sha256": "542b6ccac98e07ee63bb23f55379190e6858a9d0b116a18d6c29800086c14730"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/reuse/logs/choice_seed8.log",
+   "bytes": 5553,
+   "sha256": "dc8888ead7cf3b5499774431bfbcfce9e3112b40f911b21183a98fc290471552"
+  }
+ ]
+}

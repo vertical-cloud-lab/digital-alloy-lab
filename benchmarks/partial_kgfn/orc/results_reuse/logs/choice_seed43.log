@@ -27,3 +27,33 @@
   lpbf eifn-choice seed 43 eval 24: reuse powder 8, cost 35719, regret 0.0023 (rec 0.0030, refined 0.0030), acq 299.8 s, fit 58.5 s
   lpbf eifn-choice seed 43 eval 25: new powder 19, cost 36770, regret 0.0023 (rec 0.0053, refined 0.0042), acq 351.8 s, fit 92.7 s
   lpbf eifn-choice seed 43 eval 26: reuse powder 8, cost 37520, regret 0.0023 (rec 0.0036, refined 0.0042), acq 382.0 s, fit 60.5 s
+  lpbf eifn-choice seed 43 eval 27: reuse powder 8, cost 38270, regret 0.0023 (rec 0.0036, refined 0.0035), acq 377.1 s, fit 55.1 s
+  lpbf eifn-choice seed 43 eval 28: reuse powder 8, cost 39020, regret 0.0023 (rec 0.0058, refined 0.0045), acq 393.0 s, fit 56.5 s
+  lpbf eifn-choice seed 43 eval 29: reuse powder 8, cost 39770, regret 0.0023 (rec 0.0039, refined 0.0041), acq 435.4 s, fit 56.9 s
+  lpbf eifn-choice seed 43 eval 30: reuse powder 8, cost 40520, regret 0.0023 (rec 0.0036, refined 0.0033), acq 444.6 s, fit 57.2 s
+  lpbf eifn-choice seed 43 eval 31: reuse powder 8, cost 41270, regret 0.0023 (rec 0.0036, refined 0.0035), acq 457.3 s, fit 57.8 s
+  lpbf eifn-choice seed 43 eval 32: reuse powder 8, cost 42020, regret 0.0023 (rec 0.0038, refined 0.0037), acq 304.4 s, fit 48.5 s
+wrote choice_seed43.json in 9989 s (peak RSS 3256 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 43 --out out/reuse"
+	User time (seconds): 7249.36
+	System time (seconds): 2652.42
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:46:48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3334008
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 840008654
+	Voluntary context switches: 8436
+	Involuntary context switches: 34605
+	Swaps: 0
+	File system inputs: 9216
+	File system outputs: 2168
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

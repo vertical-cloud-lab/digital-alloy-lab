@@ -25,3 +25,36 @@
   lpbf eifn-choice seed 38 eval 22: reuse powder 9, cost 33617, regret 0.0055 (rec 0.0158, refined 0.0113), acq 337.3 s, fit 68.0 s
   lpbf eifn-choice seed 38 eval 23: reuse powder 9, cost 34367, regret 0.0055 (rec 0.0100, refined 0.0116), acq 363.1 s, fit 65.4 s
   lpbf eifn-choice seed 38 eval 24: reuse powder 9, cost 35117, regret 0.0055 (rec 0.0100, refined 0.0106), acq 371.8 s, fit 65.2 s
+  lpbf eifn-choice seed 38 eval 25: reuse powder 11, cost 35867, regret 0.0055 (rec 0.0100, refined 0.0130), acq 396.0 s, fit 59.6 s
+  lpbf eifn-choice seed 38 eval 26: reuse powder 11, cost 36617, regret 0.0055 (rec 0.0100, refined 0.0062), acq 412.2 s, fit 58.5 s
+  lpbf eifn-choice seed 38 eval 27: reuse powder 9, cost 37367, regret 0.0055 (rec 0.0100, refined 0.0139), acq 439.5 s, fit 64.9 s
+  lpbf eifn-choice seed 38 eval 28: reuse powder 9, cost 38117, regret 0.0055 (rec 0.0100, refined 0.0107), acq 452.7 s, fit 65.9 s
+  lpbf eifn-choice seed 38 eval 29: reuse powder 9, cost 38867, regret 0.0055 (rec 0.0100, refined 0.0097), acq 457.7 s, fit 61.9 s
+  lpbf eifn-choice seed 38 eval 30: reuse powder 9, cost 39617, regret 0.0055 (rec 0.0100, refined 0.0105), acq 358.8 s, fit 70.3 s
+  lpbf eifn-choice seed 38 eval 31: reuse powder 9, cost 40367, regret 0.0055 (rec 0.0081, refined 0.0084), acq 222.0 s, fit 63.8 s
+  lpbf eifn-choice seed 38 eval 32: reuse powder 9, cost 41117, regret 0.0055 (rec 0.0081, refined 0.0109), acq 254.9 s, fit 66.6 s
+  lpbf eifn-choice seed 38 eval 33: reuse powder 9, cost 41867, regret 0.0055 (rec 0.0070, refined 0.0026), acq 169.3 s, fit 49.2 s
+wrote choice_seed38.json in 11070 s (peak RSS 3208 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 38 --out out/reuse"
+	User time (seconds): 8216.38
+	System time (seconds): 2746.07
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:04:48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3284984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 835287461
+	Voluntary context switches: 7563
+	Involuntary context switches: 130524
+	Swaps: 0
+	File system inputs: 192
+	File system outputs: 2152
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

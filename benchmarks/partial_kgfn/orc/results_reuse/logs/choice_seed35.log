@@ -27,3 +27,33 @@
   lpbf eifn-choice seed 35 eval 24: reuse powder 17, cost 35418, regret 0.0009 (rec 0.0009, refined 0.0037), acq 325.2 s, fit 68.5 s
   lpbf eifn-choice seed 35 eval 25: reuse powder 17, cost 36168, regret 0.0003 (rec 0.0009, refined 0.0055), acq 388.2 s, fit 69.4 s
   lpbf eifn-choice seed 35 eval 26: reuse powder 17, cost 36918, regret 0.0003 (rec 0.0009, refined 0.0008), acq 383.2 s, fit 73.7 s
+  lpbf eifn-choice seed 35 eval 27: reuse powder 17, cost 37668, regret 0.0003 (rec 0.0009, refined 0.0013), acq 429.4 s, fit 58.1 s
+  lpbf eifn-choice seed 35 eval 28: reuse powder 16, cost 38418, regret 0.0003 (rec 0.0117, refined 0.0175), acq 467.3 s, fit 61.3 s
+  lpbf eifn-choice seed 35 eval 29: new powder 18, cost 39469, regret 0.0003 (rec 0.0117, refined 0.0128), acq 509.2 s, fit 110.6 s
+  lpbf eifn-choice seed 35 eval 30: reuse powder 16, cost 40219, regret 0.0003 (rec 0.0034, refined 0.0077), acq 468.9 s, fit 68.9 s
+  lpbf eifn-choice seed 35 eval 31: reuse powder 16, cost 40969, regret 0.0003 (rec 0.0117, refined 0.0159), acq 498.9 s, fit 76.9 s
+  lpbf eifn-choice seed 35 eval 32: reuse powder 18, cost 41719, regret 0.0003 (rec 0.0186, refined 0.0211), acq 271.8 s, fit 72.9 s
+wrote choice_seed35.json in 10263 s (peak RSS 3253 MB)
+	Command being timed: "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 35 --out out/reuse"
+	User time (seconds): 7569.55
+	System time (seconds): 2590.67
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:51:20
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3330628
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 747421421
+	Voluntary context switches: 7798
+	Involuntary context switches: 68530
+	Swaps: 0
+	File system inputs: 800
+	File system outputs: 2112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,70 @@
+{
+ "slurm": {
+  "SLURM_JOB_ID": "16761335",
+  "SLURM_ARRAY_JOB_ID": "16761248",
+  "SLURM_ARRAY_TASK_ID": "39",
+  "SLURM_JOB_PARTITION": "m12",
+  "SLURM_CPUS_PER_TASK": "1",
+  "SLURM_MEM_PER_NODE": "16384",
+  "SLURM_JOB_QOS": "normal",
+  "SLURM_JOB_NAME": "dal343-reuse"
+ },
+ "node_type": {
+  "partition": "m12",
+  "cpu_model": "AMD EPYC 7763 64-Core Processor",
+  "cpus_on_node": 128
+ },
+ "utc_start": "2026-12-27T03:40:28Z",
+ "utc_end": "2026-12-27T06:41:15Z",
+ "commit": "326332440217fa02668938f36cb11d66996edb75",
+ "code_snapshot": "code/326332440217",
+ "repository": "https://github.com/vertical-cloud-lab/digital-alloy-lab",
+ "commands": [
+  "python -m benchmarks.partial_kgfn.orc.reuse_eifn --arm choice --seed 39 --out out/reuse  "
+ ],
+ "exit_codes": [
+  0
+ ],
+ "environment_lock": {
+  "module_list.txt": {
+   "sha256": "ffe446be9ab55f81bd1b51d31d1cf85d73a4f466afc9c5cca2f3115533dafae7",
+   "bytes": 74
+  },
+  "pip_freeze.txt": {
+   "sha256": "8b60078d44bdcf663040564cab3a8849e5a1608769ac9826a2e67b9049274f65",
+   "bytes": 515
+  }
+ },
+ "python": "3.12.2",
+ "inputs": [
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/init/seed39.json",
+   "bytes": 11307,
+   "sha256": "9cbd3938b0eea70318d116707deb611556a12a346146281dbc0166d71406b582"
+  },
+  {
+   "path": "code/326332440217/benchmarks/partial_kgfn/orc/results_followup/c_lpbf/optimum.json",
+   "bytes": 945,
+   "sha256": "352391c1c030d7975795c625b37f8689826d89ab0fb226eabcb4cfa2b56bb08a"
+  }
+ ],
+ "outputs": [
+  {
+   "path": "out/reuse/reuse/q1/choice_seed39.json",
+   "bytes": 76796,
+   "sha256": "5f8dd08035aa488a2c1f39f3d2bc8aff30ff53ae0d9773fcf531cf9d2daeac8b"
+  },
+  {
+   "path": "out/reuse/reuse/q1/choice_seed39.steps.jsonl",
+   "bytes": 722686,
+   "sha256": "c2dfe597f648b2663add8bbbd70cac7f992f42011fb4b3f8df203ee0253fb7ba"
+  }
+ ],
+ "logs": [
+  {
+   "path": "out/reuse/logs/choice_seed39.log",
+   "bytes": 5461,
+   "sha256": "437ed6c61ab6d43b8b067058280d2abe1ba77c6aa291a5893d47736755332817"
+  }
+ ]
+}
