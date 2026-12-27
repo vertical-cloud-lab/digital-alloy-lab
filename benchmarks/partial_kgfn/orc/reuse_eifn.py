@@ -22,7 +22,11 @@ Arms (``--arm``):
   run made) for 750, or makes a new composition and powder for 1051, whichever has the higher
   expected improvement per dollar (log EI minus log cost). When less than 1051 is left, only reuse.
 - ``new``: a new powder every time, for 1051: the stored arm itself, through this file's loop
-  (the check that nothing else changed: on ORC it must repeat the stored runs).
+  (the check that nothing else changed). It repeats the stored runs up to rounding: this loop
+  appends rows to the nodes that got data, so a node's outputs are a contiguous copy where the
+  stored loop's are a strided view of the full table, and the fit can round the two differently
+  (seeds 0 and 1 matched for 3 evaluations on ORC). With the stored layout it repeats them bit for
+  bit (``reuse_repro_check.py``).
 
 **A new powder** is searched exactly as the stored arm searches: ``mcmc_batch.eifn_batch``
 (``optimize_acqf`` over all 13 inputs, 128 Sobol raw samples plus 128 ``sample_around_best``

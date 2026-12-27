@@ -1723,6 +1723,76 @@ a full search would raise the atomized share from about 1% to 1 to 3%) and `s6_o
 candidate search is a third open question). Random search would make a useful reference line in
 `s4_watch`: it stays near the design's regret, 3 to 6 times above both methods at 24.
 
+### PR 468's reuse arms (2026-12-27): EIFN that prints on powders it already has
+
+Every EIFN evaluation in this comparison makes a new composition and powder, $301 of its
+$1,051, while pKGFN prints most of its single tracks on powders it already has, and on this
+problem a new powder buys almost nothing (caveat 8 below; the audit's finding 7). PR 468's ORC
+session of Dec 27 ran two EIFN arms that print on powders already made, on the same 48 seeds,
+to see how much of pKGFN's lead is left (arrays 16761247 and 16761248). Tables:
+[`results_reuse/tables.md`](results_reuse/tables.md) (`summary.json` has every number).
+
+*(Results to follow when the arrays finish.)*
+
+**The arms** ([`reuse_eifn.py`](reuse_eifn.py), 7 tests in
+[`../test_reuse_eifn.py`](../test_reuse_eifn.py)). Both start from the SAAS arm pKGFN is compared
+with, EIFN with `sample_around_best` (16439780), and keep everything of it but which powder an
+evaluation prints on and what it is charged: seeds 0 to 47, C's 16-point design and initial NUTS
+fits, the noise, the incumbent, network qLogEI with 64 MC samples, the NUTS settings and seeds
+(10^5 seed + 100 b + node after evaluation b), both recommendation scores recorded after every
+evaluation, and the budget of 24 full evaluations ($25,224) after the design.
+
+- **Reuse only** (the main arm) prints every evaluation on one of the seed's 16 design powders and
+  pays $750: the full pass without CALPHAD ($1) and the powder group ($300: atomization, size
+  distribution, flowability, density). The budget buys 33 evaluations ($24,750).
+- **Reuse or new** (`choice`) either prints on any powder made so far, the design's or its own,
+  for $750, or makes a new composition and powder for $1,051, whichever has the higher expected
+  improvement per dollar (log EI minus log cost). With less than $1,051 left it can only reuse.
+
+A new powder is searched as the stored arm searches (`mcmc_batch.eifn_batch`, `optimize_acqf` over
+all 13 inputs). A powder already made is searched over every eligible powder: the candidate is the
+powder plus the 8 process inputs, valued by the qLogEI of the six nodes downstream of the powder,
+whose melt-pool GPs take the powder's *measured* D50 and apparent density as inputs, as pKGFN's
+lineages do. Each powder gets 32 Sobol and 16 `sample_points_around_best` raw points, and one
+batched L-BFGS-B run of `optimize_acqf` starts from the best raw point of every powder and the 4
+best overall, each start with its powder held fixed. An evaluation on a powder already made
+observes the six downstream nodes with the problem's noise. The powder's CALPHAD and powder
+readings are not drawn or charged again: its record keeps the readings from when it was made, and
+only the six downstream nodes get a training row and are refitted (tested, with the costs, the
+budget and resuming). Every evaluation appends a line with the refitted nodes' NUTS draws and raw
+parameters to a steps file, so a seed that stops resumes exactly (tested); none needed to.
+
+The analysis was fixed and committed before the arrays were submitted (`64536410`,
+[`reuse_analyze.py`](reuse_analyze.py)). The main comparison is pKGFN (a) minus reuse only on the
+refined recommendation, each seed's mean difference in log10 regret over budgets 12, 13, ..., 24,
+then the mean over seeds. It is read against the same mean for pKGFN (a) minus EIFN with
+`sample_around_best`, -0.24 [-0.37, -0.11]: the share of that lead left against reuse only.
+Budgets are full-evaluation equivalents of $1,051 past the design, so a reuse evaluation is 0.71
+of one, and every comparison is at equal spend.
+
+**The stored arm, repeated.** On ORC the unmodified stored arm (`step3.py` from this session's
+code snapshot, job 16761818) repeated stored seeds 0 and 1 bit for bit over 6 evaluations, in
+every recorded field except timings. Through the new loop (`reuse_eifn.py --arm new`, pilot
+16761195) it repeated them for 3 evaluations, on ORC and on a runner alike. Then the refined
+recommendation recorded after the third evaluation differed (seed 0: regret 0.0069 against
+0.0018; seed 1: 0.0128 against 0.0097), with everything else in that record the same. The cause
+is the memory layout of the node data, not the method. After each evaluation the stored loop
+rebuilds every node's data from the full tables, so a node's outputs are a strided view of the
+10-column table. The new loop appends rows, so they are a contiguous copy (the reuse arms need
+this, since a reuse adds rows to six nodes only). The values are equal to the bit, but the fit
+rounds the two layouts differently, and NUTS turns a last-bit change into different draws. At
+the third refit this changed nodes 4 and 5 (melt-pool width and depth) for seed 0, node 9 (yield
+strength) for seed 1, and no other node. With the stored layout the new loop repeats both seeds
+bit for bit over 6 evaluations ([`reuse_repro_check.py`](reuse_repro_check.py), on a runner;
+[`results_reuse/repro_check/`](results_reuse/repro_check/)). So the reuse arms differ from the
+stored arm by rounding, as another MCMC seed would, and not in what they do.
+
+**Pilot.** Two seeds of each arm for 3 or 4 evaluations (16761195 to 16761197) took 5 to 7.5
+minutes a task on one core, at most 1.2 GB. A reuse evaluation took 24 to 29 s of acquisition and
+43 to 52 s of refitting (six nodes), a choice evaluation 34 to 49 s and 38 to 43 s (it searches both
+ways), and a new powder 7 to 14 s and 63 to 76 s (ten nodes). So both arrays went in at once, 1 core
+and 16 GB a task with an 8 h cap, with nothing held back for a second round.
+
 ### Issue 464 caveats
 
 **Caveats.** (1) 23 of the 48 (a) runs at the full budget are runs resumed from the logs of
