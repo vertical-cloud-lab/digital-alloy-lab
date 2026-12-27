@@ -2603,7 +2603,7 @@ folder of this branch packed by `scripts/orc_bundle.sh`: `results/` (this run, 6
 `results_pkgfn/` (issue 464's session and its follow-ups, added 2026-12-16 as
 `issue464-orc-pkgfn-lpbf.tar` with 896 files, 1476 on 2026-12-20 and 1522 on 2026-12-23), and,
 added 2026-12-27, `results_random/` (64 files) and `results_search/` (16 files) from PR 468's
-check and `results_reuse/` (PR 468's reuse arms, REUSE_TAR_COUNT files).
+check and `results_reuse/` (PR 468's reuse arms, 531 files).
 `MANIFEST.csv` gives each tar's sha256 (built twice, from a clean worktree and from a working
 tree, with identical bytes); `REVIEW.json` is the check against byu-vcl
 `transcripts-archive/REVIEW.md`, tied to that `MANIFEST.csv`; `.zenodo.json` gives the
@@ -2614,7 +2614,7 @@ not committed: the workflow rebuilds them at the commit it is given and checks t
 
 Published in the lab's Zenodo community at the concept DOI
 [10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), which resolves to the latest
-version; cite that one. The redaction gate passed in both runs that published it.
+version; cite that one. The redaction gate passed in every run that published it.
 
 - **Version 1**, [10.5281/zenodo.25142879](https://doi.org/10.5281/zenodo.25142879), published
   2026-12-13 by `orc-data.yml`
@@ -2644,13 +2644,16 @@ version; cite that one. The redaction gate passed in both runs that published it
   analysis (`tables.md`, `summary.json`). The other four bundles are unchanged (same bytes). The
   lab's redaction gate (byu-vcl's patterns and gitleaks 8.30.1) passed on these exact tars in a
   local run.
-- **Version 5** (prepared 2026-12-27, for `orc-data.yml` to publish): adds three bundles,
+- **Version 5** (prepared 2026-12-27 for `orc-data.yml` to publish, at the commit named in PR
+  468's description): adds three bundles,
   `pr468-random-search.tar` (`results_random/`, 64 files: random search, whole passes on 48 seeds
   and single steps on 16), `pr468-pkgfn-search-check.tar` (`results_search/`, 16 files: pKGFN's
   full candidate search at the rebuilt states, the two whole runs and the tables), both from PR
-  468's check of Dec 25, and `pr468-reuse-eifn.tar` (`results_reuse/`, REUSE_TAR_COUNT files: the
+  468's check of Dec 25, and `pr468-reuse-eifn.tar` (`results_reuse/`, 531 files: the
   reuse arms on 48 seeds with every steps file, the pilot, the stored arm's rerun on ORC, the
   layout check, the logs, provenance and Slurm records and the tables). The other five bundles
-  are unchanged (rebuilt at this commit with the same sha256 as version 4's). The new three are
-  the same bytes from a clean worktree and from a working tree, and the lab's redaction gate
-  (byu-vcl's patterns and gitleaks 8.30.1) passed on all eight tars in a local run.
+  are unchanged: rebuilt on 2026-12-27, they have version 4's sha256s. The new three are the same
+  bytes from a clean worktree and from a working tree, and the lab's redaction gate (byu-vcl's
+  patterns and gitleaks 8.30.1) passed on all eight tars in a local run (14,966 files). A scan
+  of the new three's 611 files, gzipped ones decompressed, found no ORC username, group, user ID,
+  home path or login host, no e-mail or IP addresses and no compute-node names.
