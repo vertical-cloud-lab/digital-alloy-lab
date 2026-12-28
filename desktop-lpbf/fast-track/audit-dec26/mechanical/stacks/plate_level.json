@@ -1,0 +1,142 @@
+{
+ "inputs": {
+  "rod end square": {
+   "limit_mm": 0.05,
+   "across_mm": 12.7,
+   "source": "MK-06a/c tol: 'ends square within 0.05'"
+  },
+  "socket floor": {
+   "limit_mm": 0.02,
+   "across_mm": 12.95,
+   "source": "not on the drawing; a helix-milled flat floor, assumed 0.02"
+  },
+  "heater plate top to its underside": {
+   "limit_mm": 0.03,
+   "across_mm": null,
+   "source": "MK-04/MK-25 tol: 'parallel to the bottom within 0.03' (over the plate)"
+  },
+  "substrate thickness": {
+   "limit_mm": 0.06,
+   "across_mm": null,
+   "source": "MK-05/MK-26 tol: thickness 6.00 +-0.03 (wedge up to 0.06 over the plate)"
+  }
+ },
+ "rod_to_bore_mrad": 1.0,
+ "worst_case_mrad": {
+  "d40": 8.74,
+  "t3": 7.28
+ },
+ "rod_end_alone_mrad": 3.94,
+ "bore_caps_tilt_at_mrad": {
+  "d40": 6.67,
+  "t3": 5.67
+ },
+ "d40_uniform": {
+  "tilt_mrad_p50": 2.26,
+  "tilt_mrad_p90": 4.11,
+  "tilt_mrad_p99": 5.46,
+  "across the O30 build area": {
+   "range_mm_p50": 0.068,
+   "range_mm_p90": 0.123,
+   "pass_fraction": 0.229,
+   "tilt_allowed_mrad": 1.33,
+   "rod_end_runout_allowed_mm": 0.0169
+  },
+  "across the O40 disc": {
+   "range_mm_p50": 0.09,
+   "range_mm_p90": 0.164,
+   "pass_fraction": 0.14,
+   "tilt_allowed_mrad": 1.01,
+   "rod_end_runout_allowed_mm": 0.0128
+  }
+ },
+ "d40_normal": {
+  "tilt_mrad_p50": 1.24,
+  "tilt_mrad_p90": 2.53,
+  "tilt_mrad_p99": 3.84,
+  "across the O30 build area": {
+   "range_mm_p50": 0.037,
+   "range_mm_p90": 0.076,
+   "pass_fraction": 0.546,
+   "tilt_allowed_mrad": 1.33,
+   "rod_end_runout_allowed_mm": 0.0169
+  },
+  "across the O40 disc": {
+   "range_mm_p50": 0.049,
+   "range_mm_p90": 0.101,
+   "pass_fraction": 0.377,
+   "tilt_allowed_mrad": 1.01,
+   "rod_end_runout_allowed_mm": 0.0128
+  }
+ },
+ "t3_uniform": {
+  "tilt_mrad_p50": 2.14,
+  "tilt_mrad_p90": 3.89,
+  "tilt_mrad_p99": 5.02,
+  "along the 112 mm plate": {
+   "range_mm_p50": 0.133,
+   "range_mm_p90": 0.339,
+   "pass_fraction": 0.167,
+   "tilt_allowed_mrad": 0.36,
+   "rod_end_runout_allowed_mm": 0.0045
+  },
+  "across its 51 mm width": {
+   "range_mm_p50": 0.061,
+   "range_mm_p90": 0.154,
+   "pass_fraction": 0.349,
+   "tilt_allowed_mrad": 0.78,
+   "rod_end_runout_allowed_mm": 0.01
+  }
+ },
+ "t3_normal": {
+  "tilt_mrad_p50": 1.15,
+  "tilt_mrad_p90": 2.43,
+  "tilt_mrad_p99": 3.69,
+  "along the 112 mm plate": {
+   "range_mm_p50": 0.073,
+   "range_mm_p90": 0.201,
+   "pass_fraction": 0.293,
+   "tilt_allowed_mrad": 0.36,
+   "rod_end_runout_allowed_mm": 0.0045
+  },
+  "across its 51 mm width": {
+   "range_mm_p50": 0.033,
+   "range_mm_p90": 0.091,
+   "pass_fraction": 0.576,
+   "tilt_allowed_mrad": 0.78,
+   "rod_end_runout_allowed_mm": 0.01
+  }
+ },
+ "rod_sections": {
+  "full tube I mm4": 578.5,
+  "MK-06a": {
+   "notch_span_deg": 66.9,
+   "web_deg_each": 53.1,
+   "I_mm4": 254.5,
+   "fraction_of_full": 0.44,
+   "yield_moment_Nmm": 8218.0,
+   "tilt_per_Nmm_mrad": 0.00013
+  },
+  "MK-06c": {
+   "window_deg": 258.1,
+   "web_deg": 101.9,
+   "web_area_mm2": 9.34,
+   "web_centroid_from_axis_mm": 5.16,
+   "I_weak_mm4": 4.04,
+   "I_strong_mm4": 73.2,
+   "weak_fraction_of_full": 0.007,
+   "strong_fraction_of_full": 0.127,
+   "tilt_per_Nmm_weak_mrad": 0.0083,
+   "tilt_per_Nmm_strong_mrad": 0.00046,
+   "plate_weight_N": 4.54,
+   "sag_from_own_weight_mrad": 0.195,
+   "sag_from_own_weight_across_51_mm": 0.01,
+   "force_at_the_plate_long_edge_25.5mm_per_0.02mm_there_N": 3.69,
+   "force_at_the_plate_end_56mm_per_0.02mm_there_N": 13.87,
+   "yield_moment_weak_Nmm": 576.0,
+   "yield_moment_strong_Nmm": 3045.0,
+   "force_to_yield_at_the_long_edge_25.5mm_N": 22.6,
+   "force_to_yield_at_the_plate_end_56mm_N": 54.4
+  }
+ }
+}

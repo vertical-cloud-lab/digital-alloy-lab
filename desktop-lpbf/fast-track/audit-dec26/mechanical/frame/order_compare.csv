@@ -1,0 +1,28 @@
+item,part_number,needed_by_frame_model,how_counted,jan4_qty,jan4_row,verdict
+"30-3030 base rails, along x",30-3030,2 x 580.0 mm,"ft1/007.brep solids (frame_solids.csv)","inside 12,520 mm / 30 cuts",C6 (B0376) + B0377,"length matches bom-full's basis; no per-piece cut list on the order"
+"30-3030 support rails, along x",30-3030,2 x 580.0 mm,007,same row,,"as above"
+"30-3030 base cross members, along y",30-3030,2 x 236.7 mm,007,same row,,"as above; sets the rail spacing 266.7 = the box's hold-down pattern"
+"30-3030 support posts",30-3030,4 x 148.0 mm,007,same row,,"DEPENDS ON THE BOX: 144.8 with the Wiegmann's 3.18 mm pads if the powder plane stays"
+"30-3030 cross-beams",30-3030,2 x 475.0 mm,009 010,same row,,ok
+"30-3030 side diagonal, left",30-3030,1 x 389.5 mm (M8 tap both ends),011,same row,,"ok (bom-full says 389.6); end taps dropped from the order: tap in the shop"
+"30-3030 side diagonal, right",30-3030,1 x 439.8 mm (M8 tap both ends),011,same row,,ok
+"30-3030 back knee braces",30-3030,2 x 61.1 mm (M8 tap both ends),011,same row,,"ok; two 31.75 mm taps meet in a 61 mm piece: tap through"
+"30-3030 total for the frame",30-3030,"16 pieces, 5,286.9 mm",sum,"12,520 mm incl. cabinet stand 4, table 6, fiber mast 4",C6 (B0376),"ok: 5,286.9 + 2,933 + 1,855.0 + 2,444.5 = 12,519.4"
+"45-4545 front posts",45-4545,2 x 753.2 mm (M12 tap bottom end),008,"2,629 mm / 4 cuts",E4 (B0023) + B0026,"ok; top margin over the beam's upper bracket is 10.1 mm"
+"45-4545 back posts",45-4545,2 x 561.0 mm,008,same row,,"ok; depends on the box's underside height (stands on the support rail)"
+"45 degree supports",30-2565,10 (8 base B10 + 2 front knee),026 015,10,B10 (B0002),"ok, no spare"
+"pivot joints",14014,8,012,8,E4 (B0022),"ok, no spare"
+"inside corner brackets",30-4302,30 (26 frame + 4 foot plates),029 021,58 (with mast 9 + stand 7 + ties 4 + table 8 est.),C6 (B0003),"ok, no spare"
+"M6 drop-in T-nut, 30 series",13117,52 (42 brackets + 6 hold-down + 4 box),031 025 104,138 (125 + 13 spare),C6 (B0017),ok
+"M6 drop-in T-nut, 45 series",13129,20 (10 brackets + 6 pivots + 4 foot brackets),031 014 023,22,B2 (B0041),ok
+"M8 slide-in T-nut, 45 series",13049,2,017,4,E4 (B0040),ok
+"M8 slide-in T-nut, 30 series",13025,18 (16 B10 + 2 front beam),028 017,"20, in the 30-2565 kits",(kit),ok
+"M8 x 16 SHCS + 8.51 washers",(kit),20,027 016,"20, in the kits",(kit),ok
+"M6 x 18 SHCS, pivots on 45 posts",11-6518,6,013,8,E4 (B0032),ok
+"M8 x 25 SHCS, pivots into end taps",11-8525,8,013,10,E4 (B0033),ok
+"M6 x 16 SHCS + T-nut, pivots on the back beam",75-3595,2,013 014,4,E4 (B0034),ok
+"M6 x 12 button heads (brackets on 30 series; foot plate taps; box)",Bolt Depot 6644,50 (42 + 4 + 4),030 022 104,2 packs,S1 (B0015),"ok if a pack is 100"
+"M6 x 16 button heads (brackets on 45 posts)",Bolt Depot 6645,14 (10 + 4),030 022,22,B2 (B0038),ok
+"end tap M8 x 1.25, 30 series",30-7059,8 in the frame (13 with stand and mast),013,13 (dropped: tap in the shop),B5 (B0025),"ok; option SKU confirmed on the 30-3030 page"
+"end tap M12 x 1.75, 45 series",45-7053,2,022,2 (dropped; no part number on the row),B2 (B0024),"the option SKU is 45-7053 (45-4545 page)"
+"portal diagonals of the FEA's g4b",30-3030,0 (not in the drawn g3),-,0,-,"the repo's 'as drawn' stiffness numbers assume two of them"

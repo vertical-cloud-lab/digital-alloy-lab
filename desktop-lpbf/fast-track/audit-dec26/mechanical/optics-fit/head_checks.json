@@ -1,0 +1,158 @@
+{
+ "scanlab_M6_world_yz": [
+  [
+   -2.73,
+   416.22
+  ],
+  [
+   -97.98,
+   416.22
+  ],
+  [
+   -97.98,
+   501.22
+  ]
+ ],
+ "scanlab_6H7_world_yz": [
+  [
+   -2.73,
+   381.29
+  ],
+  [
+   -97.98,
+   381.29
+  ]
+ ],
+ "scanlab_M4_world_yz": [
+  [
+   -84.88,
+   368.29
+  ],
+  [
+   -34.88,
+   368.29
+  ],
+  [
+   -84.88,
+   394.29
+  ],
+  [
+   -34.88,
+   394.29
+  ]
+ ],
+ "mk09a_holes_A_world_yz": [
+  [
+   -95.85,
+   366.29
+  ],
+  [
+   -23.85,
+   366.29
+  ],
+  [
+   -85.85,
+   426.29
+  ],
+  [
+   -35.85,
+   426.29
+  ]
+ ],
+ "mk09a_plate_z": [
+  356.29,
+  456.29
+ ],
+ "mirror_lens": [
+  {
+   "half_length": 20.0,
+   "mirror_angle": 45.0,
+   "tip_above_A": 20.5,
+   "tip_radius": 14.1,
+   "glass_above_A": 17.0,
+   "clearance": 3.5,
+   "clearance_with_LINOS_m2": 7.9
+  },
+  {
+   "half_length": 20.0,
+   "mirror_angle": 56.46,
+   "tip_above_A": 17.9,
+   "tip_radius": 11.1,
+   "glass_above_A": 16.6,
+   "clearance": 1.3,
+   "clearance_with_LINOS_m2": 5.7
+  },
+  {
+   "half_length": 20.0,
+   "mirror_angle": 65.0,
+   "tip_above_A": 16.5,
+   "tip_radius": 8.5,
+   "glass_above_A": 16.4,
+   "clearance": 0.1,
+   "clearance_with_LINOS_m2": 4.5
+  },
+  {
+   "half_length": 23.0,
+   "mirror_angle": 45.0,
+   "tip_above_A": 18.3,
+   "tip_radius": 16.3,
+   "glass_above_A": 17.3,
+   "clearance": 1.0,
+   "clearance_with_LINOS_m2": 5.4
+  },
+  {
+   "half_length": 23.0,
+   "mirror_angle": 56.46,
+   "tip_above_A": 15.4,
+   "tip_radius": 12.7,
+   "glass_above_A": 16.8,
+   "clearance": -1.4,
+   "clearance_with_LINOS_m2": 3.0
+  },
+  {
+   "half_length": 23.0,
+   "mirror_angle": 65.0,
+   "tip_above_A": 13.8,
+   "tip_radius": 9.7,
+   "glass_above_A": 16.5,
+   "clearance": -2.7,
+   "clearance_with_LINOS_m2": 1.7
+  },
+  {
+   "half_length": 25.0,
+   "mirror_angle": 45.0,
+   "tip_above_A": 16.9,
+   "tip_radius": 17.7,
+   "glass_above_A": 17.6,
+   "clearance": -0.6,
+   "clearance_with_LINOS_m2": 3.8
+  },
+  {
+   "half_length": 25.0,
+   "mirror_angle": 56.46,
+   "tip_above_A": 13.8,
+   "tip_radius": 13.8,
+   "glass_above_A": 17.0,
+   "clearance": -3.2,
+   "clearance_with_LINOS_m2": 1.2
+  },
+  {
+   "half_length": 25.0,
+   "mirror_angle": 65.0,
+   "tip_above_A": 11.9,
+   "tip_radius": 10.6,
+   "glass_above_A": 16.6,
+   "clearance": -4.6,
+   "clearance_with_LINOS_m2": -0.2
+  }
+ ],
+ "field": {
+  "semi_x": 66.144,
+  "semi_y": 101.76,
+  "corner": [
+   52.0,
+   61.0
+  ],
+  "ellipse_sum": 0.9773930088307423
+ }
+}

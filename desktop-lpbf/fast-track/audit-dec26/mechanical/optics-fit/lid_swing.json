@@ -1,0 +1,62 @@
+{
+ "with_collar": {
+  "layer camera and wedge (bbox)": [
+   23.5,
+   "input mirror block"
+  ],
+  "window ring and flange \u00d8120 (MK-02a/b)": [
+   25.25,
+   "collar's tube spigot (\u00d887)"
+  ],
+  "lid pan": [
+   25.75,
+   "collar's tube spigot (\u00d887)"
+  ],
+  "flange spigot \u00d891 (MK-02b)": [
+   26.0,
+   "collar's tube spigot (\u00d887)"
+  ],
+  "camera post (bbox)": [
+   28.0,
+   "input mirror block"
+  ],
+  "layer camera lens (bbox)": [
+   34.25,
+   "gussets MK-09e/g (bbox)"
+  ],
+  "camera port ring (MK-19)": [
+   42.0,
+   "gussets MK-09e/g (bbox)"
+  ]
+ },
+ "collar_off": {
+  "layer camera and wedge (bbox)": [
+   23.5,
+   "input mirror block"
+  ],
+  "camera post (bbox)": [
+   28.0,
+   "input mirror block"
+  ],
+  "window ring and flange \u00d8120 (MK-02a/b)": [
+   28.75,
+   "f-theta lens (\u00d8119.8)"
+  ],
+  "lid pan": [
+   29.0,
+   "f-theta lens (\u00d8119.8)"
+  ],
+  "flange spigot \u00d891 (MK-02b)": [
+   29.5,
+   "f-theta lens (\u00d8119.8)"
+  ],
+  "layer camera lens (bbox)": [
+   34.25,
+   "gussets MK-09e/g (bbox)"
+  ],
+  "camera port ring (MK-19)": [
+   42.0,
+   "gussets MK-09e/g (bbox)"
+  ]
+ }
+}
