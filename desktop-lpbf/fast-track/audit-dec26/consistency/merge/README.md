@@ -104,8 +104,8 @@ What a careful person does with each kind:
 - **Smallest fix:** the later-merged PR renumbers its rows to free ids (A71 and up; the trial's mapping is in
   `out/smart-merge-log.csv`) and changes every citation in its own text.
 - **Who and when:** whoever merges 562, 506 and 517; at merge.
-- Also in `adds.csv`: **A30** (the scan controller board). PR 294 says 5 assembled ($552.69), bought Dec 18
-  and since refunded; PR 500 `7fdcf98` changed the same row to 2 assembled and 3 bare ($406.92) to fit its
+- Also in `adds.csv`: **A30** (the scan controller board). PR 294 says 5 assembled (about $550), bought Dec 18
+  and since refunded; PR 500 `7fdcf98` changed the same row to 2 assembled and 3 bare (about $400) to fit its
   own additions under the cap. Neither is current: see the ledger report, L02.
 
 ### M3. Two decisions are written twice (later)

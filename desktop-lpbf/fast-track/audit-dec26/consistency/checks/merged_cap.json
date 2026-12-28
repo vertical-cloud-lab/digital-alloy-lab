@@ -1,0 +1,88 @@
+{
+ "adds_by_pr": {
+  "500": 309,
+  "505": 20,
+  "506": 1108,
+  "517": 1010,
+  "556": 57,
+  "562": 539
+ },
+ "cuts_by_pr": {
+  "500": -336,
+  "506": -1118,
+  "517": -1003,
+  "556": -60,
+  "562": -1808
+ },
+ "sum_adds": 3044,
+ "sum_cuts": -4325,
+ "cut_by_two_prs": [
+  {
+   "line": "Argon cylinder, size 300 (about 336 cu ft), UHP, CGA 580 valve: rental",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 200.0
+  },
+  {
+   "line": "Pipe coupling, 1/2 NPT female both ends, brass, rated for cylinder pre",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 15.0
+  },
+  {
+   "line": "Station valve, 1/2 NPT male x CGA 580, the 25GX's nut on its outlet (H",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 60.0
+  },
+  {
+   "line": "Union bushing, 1.00-11.5 NPS RH x 1/2 NPT male, brass, 3000 psig (Harr",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 25.0
+  },
+  {
+   "line": "Header wall bracket for the 9103310, with its U-bolt (Harris 9103308),",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 40.0
+  },
+  {
+   "line": "Two-cylinder header, left-hand (outlet at the left end), 1/2 in. brass",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 200.0
+  },
+  {
+   "line": "Pigtail, 24 in., stainless-braided PTFE, CGA 580 nut with check valve ",
+   "prs": [
+    "562",
+    "517"
+   ],
+   "usd": 140.0
+  }
+ ],
+ "cut_by_two_prs_usd": 680,
+ "net_change": -601,
+ "margin_pr294_alone": 758.0,
+ "margin_merged_estimate": 1359,
+ "cases": {
+  "merged as the PRs wrote it (CW-5200-priced chiller, bench not bought, 2 assembled boards)": 1359,
+  "with 5 assembled boards (PR 500's saving undone)": 1209,
+  "and the CW-6000 with freight": 411,
+  "and the bench bought as on the Jan 4 list": -358
+ },
+ "note": "An estimate from each PR's own deltas. Prices are the repo's reads; the Wiegmann box and the round 6 board are not priced in any file."
+}

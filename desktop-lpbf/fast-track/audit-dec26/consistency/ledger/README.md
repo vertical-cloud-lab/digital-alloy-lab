@@ -55,10 +55,10 @@ ledger topic is in [`dor.csv`](dor.csv).
 ### L02. The ledger still orders the rev A board
 
 - **Place:** `budget-35k/adds.csv` A30 (part number "scan-controller rev A (control/scan-controller/kicad/out/)",
-  5 assembled, $552.69) and `bought.csv` A30 ("re-order pending", rev A), PR 294 `499a3a4`. PR 500 `7fdcf98`
-  changes the same row to 2 assembled and 3 bare, $406.92.
+  5 assembled, about $550) and `bought.csv` A30 ("re-order pending", rev A), PR 294 `499a3a4`. PR 500 `7fdcf98`
+  changes the same row to 2 assembled and 3 bare, about $400.
 - **What goes wrong:** rerunning `shop/jan4_list.py` on PR 294's head adds the line "A30, JLCPCB, scan-controller
-  rev A (control/scan-controller/kicad/out/), $552.69", because `bought.csv` says the order is to be placed again.
+  rev A (control/scan-controller/kicad/out/), about $550", because `bought.csv` says the order is to be placed again.
   Someone ordering from the list would send rev A's files. The version to order is round 6 on PR 653 `43c39a4`,
   in `control/scan-controller/study-rev-a1/round6/order/`; it has no ledger row and no price.
 - **How I know:** measured (the rerun, in a scratch copy). Second: the round 6 order folder read directly.

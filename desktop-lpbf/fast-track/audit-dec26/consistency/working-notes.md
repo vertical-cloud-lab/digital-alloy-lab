@@ -145,8 +145,8 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
 ## C-09 Laser eyewear: quantity and band differ between files (not bought yet)
 - PR 294 README.md and parts.csv: Thorlabs LG1 x 3, "OD 7+ and EN 207 D LB6 at >950-1080 nm"; "At 300 W the beam
   needs OD >= 5.2 ... its EN 207 rating (D LB6) holds the collimated beam only up to 98 W".
-- PR 504 shop/execution-plan.md: "Laser safety glasses (2)", "950 - 1070 nm OD7+ ... the LSO should confirm the
-  EN 207 rating for 400 W".
+- PR 294 execution-plan.md line 232 (the same on PR 504): "Laser safety glasses (2)", "950 - 1070 nm OD7+ ... the
+  LSO should confirm the EN 207 rating for 400 W".
 - The repo gives the laser as 1070 nm (parts.csv); both bands cover it. Open: 2 or 3 pairs, and whether D LB6 is enough for
   the enclosed machine's worst case. Passed to the safety audit; maker's page not readable from the runner yet.
 
@@ -297,6 +297,28 @@ A mention is not always an error (PR 505 names the RTC4 as the fallback on purpo
   (F_LENS_MM = 254.4, focal_mm 254.0). The f = 160 mm lens survives only in the parent desktop-lpbf/ docs of the
   older design.
 - IPG water limits: 1.5-3.5 bar at the inlet and at least 3.5 L/min, on every head.
+
+## Added after the two slices came back (still cold)
+- Control tests: the merge slice saw 7 of 178 fail on PR 294's head in a text-only checkout. With the four
+  process/out/*.npz build programs put back, 178 of 178 pass (130 s). tests/conftest.py falls back to a synthetic
+  program when no build file is found, and custom-control/program_limits.py needs the committed ones. So the seven
+  are an artifact of the checkout, not a fault.
+- The board's permit P3 (PR 653 design/spec.md, 5fa5b235) is a timer on the gate itself: "a window that opens on each
+  rising edge and closes when the gate falls ... the gate has been high for less than T_max without a break". A break
+  in the gate restarts it, so a parked beam gated in bursts under 75 ms is allowed.
+- Mean Well HDR-150 spec sheet, read directly (sha256 5566a58945eb3c5d8fc1f464db34fd4def43a430c39469b48d25d7a2add75c94):
+  15 V model 9.5 A (8.55 A on 115 V input), adjustment 13.5-18 V, over-voltage protection 18.8-22.5 V. So the
+  supply's own protection does not act between the head's 16.5 V limit and the trimmer's 18 V (E-04).
+- The screw piston's cited basis, ../pareto/byu-built/checks.md (5420a486), checks thrust and resolution only. A
+  search of every head finds the screw drive in no file under fab/, cad/ or shop/programs/; only in
+  build-modules/cad/tall_module.py (PR 562), budget-35k/, and the control code of PRs 510 and 562.
+- Merged cap, my estimate (checks/merged_cap.py): each PR's own adds and cuts summed, the $680 of cylinder parts that
+  PRs 517 and 562 both cut counted once: about $1,350 to spare; $1,200 with five assembled boards; $400 with the
+  CW-6000 and its freight; $350 over if the bench is also bought.
+- E-06 (the helper's should-fix) lowered to later: PR 510's I/O rows M-20 to M-28 show the as-bought piston takes
+  its 48 V from the stage's supply and its data over USB, so what the cabinet owes it is a 24 V feed for two switches.
+- A search for the bought input board's data sheet (eletechsup 24DIA16) found nothing; E-05 stays open until the
+  board is read.
 
 ## Disclosure (cold rule)
 One search helper of mine put its exclusion globs in the wrong order, so one aggregate count query listed

@@ -46,7 +46,7 @@ pr,what,order_id,vendor,part_number,qty,cost_now_base,cost_now_branch,delta,part
 500,cost_now changed,,AutomationDirect,FAZ-C6-1-NA-SP,2,80.00,0.00,-80.00,yes,yes,"Eaton FAZ-C6-1-NA-SP miniature circuit breaker, 1-pole 6 A, C curve (Q2 +-15 V supplies, Q3 24 V control)"
 500,cost_now changed,,AutomationDirect,H11131403-1,4.0,27.00,0.00,-27.00,yes,yes,"Portable cord SJOOW 14/3 (14 AWG, 3 conductors, 600 V, oil-resistant), by the foot"
 500,cost_now changed,,PexUniverse,Wright Valves BV034T-LF,10,0.00,8.75,8.75,no,yes,"Ball valves, 3/4 in. NPT, full port, lead-free brass (cooling loop W17)"
-500,cost_now changed,,JLCPCB,scan-controller rev A (control/scan-controller/kicad/out/),1,552.69,406.92,-145.77,no,yes,"FT-1 scan controller board (issue 551): 5 boards made, 2 assembled by JLCPCB and 3 left bare as spares, 4 layers, 166 x 100 mm, Standard PCBA (the Pic"
+500,cost_now changed,,JLCPCB,scan-controller rev A (control/scan-controller/kicad/out/),1,550,400,-150,no,yes,"FT-1 scan controller board (issue 551): 5 boards made, 2 assembled by JLCPCB and 3 left bare as spares, 4 layers, 166 x 100 mm, Standard PCBA (the Pic"
 500,new row,,AutomationDirect,FAZ-C15-2-NA-L,1,0.00,59.00,59.00,no,no,"Q1 main breaker, Eaton FAZ-C15-2-NA-L (240 VAC): 2-pole 15 A, C curve, UL 489, in place of the FAZ-C20-2-NA"
 500,new row,,AutomationDirect,FAZ-C6-1-NA-L-SP,2,0.00,58.00,58.00,no,no,"Q2 and Q3 breakers, Eaton FAZ-C6-1-NA-L-SP (240 VAC): 1-pole 6 A, C curve, UL 489, two, in place of the FAZ-C6-1-NA-SP"
 500,new row,,AutomationDirect,FAZ-B20-1-NA-L-SP,1,0.00,29.00,29.00,no,no,"F1 heater-bus breaker, Eaton FAZ-B20-1-NA-L-SP: 1-pole 20 A, B curve, UL 489, 240 VAC / 48 VDC, between the HRP-600-24 and the zone contactors K1 and "

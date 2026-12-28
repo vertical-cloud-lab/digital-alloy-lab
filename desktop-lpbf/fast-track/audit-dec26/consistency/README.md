@@ -1,0 +1,522 @@
+# FT-1 audit, Dec 26 (1 of 8): does the design agree with itself?
+
+Issue 660. Audited 2026-12-28 on PR 294 (`499a3a4`) and thirteen open branches, by merging them in a scratch
+worktree under `/tmp` (nothing merged or pushed) and comparing every part, dimension, connector, wire, setpoint and
+price that two places state differently. Nothing here was measured on hardware. No design file, order or other PR
+was edited.
+
+**Is this part of FT-1 ready for the Jan 4 orders and machining? Ready after named changes** (listed under "What
+to do, by date"). No finding stops the orders outright. Four lines on the Jan 4 list should wait for two decisions
+(the box's measurements and the piston's layout), the list itself has to be regenerated from a corrected ledger,
+and no hole should be cut in the box or the deck plate from today's programs.
+
+## The five findings that matter most
+
+1. **The box that is coming is not the box the machine is drawn around.** A Wiegmann SSN4161208 arrives about
+   Dec 30. Every branch still describes the Saginaw box. The Wiegmann closes with clamps instead of latches, stands
+   on outside feet instead of bolting through its back, and its panel studs are wider apart than the deck plate.
+   The frame order, the deck plate, six shop programs (41 holes), the beam tube's length and the pressure-relief
+   window all take their numbers from the Saginaw. Measure the box before ordering the frame's box rails or cutting
+   anything (C-01).
+2. **The piston that was chosen has no drawings and does not fit under the box.** The plan is a ball-screw piston
+   built at BYU. The CAD and shop files still carry the Zaber stage that was not bought, the only fit check says
+   the drive is too long for the space under the box (by 85 to 157 mm, depending on the screw), and nothing that
+   seals the rod where it leaves the box is on order. The bench, frame, screw and rail lines of the Jan 4 list all
+   depend on how this is solved (C-13, C-04, C-06).
+3. **The first full-power check is written three ways that cannot all be true.** The commissioning PR scans a
+   10 mm circle into the dump for minutes. The dump that was bought needs the beam parked on a 6 mm lens, and the
+   circle would put 73 to 100 % of the power on that lens's rim and holder. The scan controller board ends any
+   laser-on longer than about 0.1 s, which neither version allows for. One version (beam parked, laser gated in
+   bursts) has to be written before the laser first runs at power, about Jan 13. Nothing to order (C-08).
+4. **The Jan 4 order list is stale.** As it stands, or regenerated today, it orders the old revision of the scan
+   controller board, a second box and a latch for the wrong box, interlock parts the wiring PR replaced (one read
+   at 27 weeks), and a chiller the budget does not carry; and it lacks about 50 lines (about $3,000) the open PRs
+   need. With everything merged, the $35,000 cap has room for the larger chiller or for a bought bench, not both
+   (L01 to L08, M1 to M4).
+5. **Two fixes that protect people and the used scan head cost nothing.** The Laser Safety Officer sheet gives a
+   20 ms stop time where the design's own safety path takes up to 515 ms, and 1,015 ms with one loop failed (known,
+   on hold; E-01). And no step sets or meters the head's ±15 V supplies before the head is plugged in: they trim
+   up to 18 V, the head's limit is 16.5 V, and the supply's own over-voltage trip starts at 18.8 V (E-04).
+
+## What to do, by date
+
+| When | What | Who | Findings |
+|---|---|---|---|
+| Now | Answer the machining vendor's question on the MK-05 discs with the Dec 19 STEP (it has the countersinks); the order has been on hold since Dec 20 and the parts are needed Jan 6-7 | Sterling | C-15 |
+| Dec 28-29, at the laser's unboxing | Read the laser's power inlet and photograph its rear connectors (interlock, reset, DA-15); they decide the cord, the breaker request and the mating plugs | Sterling | E-02, E-12, L04 |
+| About Dec 30, when the box lands | Measure it (list under C-01) before the frame is ordered or any hole is cut | Sterling or a student | C-01 |
+| By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
+| By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-03, E-14 |
+| Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made | Sterling | |
+| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs and MK-01's hole pattern from the measured box; do not re-make the parts the vendor made | PR 504's next pass | C-01, C-12 |
+| Before the cabinet is wired (Jan 5-7) | Say which board carries the ten inputs; add the booster pump and its relay to the electrical lists | Sterling, PR 506's next pass | E-05, E-14 |
+| Before the head's first power-up (about Jan 8-12) | Add the ±15 V set-and-meter step to the bring-up list | PR 649's next pass | E-04 |
+| Before the first power check (about Jan 13) | Write the parked, gated power check for the Kentek dump; retire PR 508's circle for it; set the S2 scan field to a point | PR 508's next pass | C-08 |
+| Before the sheet goes to the LSO | Replace 20 ms with 515 ms and 1,015 ms | owner of `day0/` | E-01 |
+| At merge | Renumber colliding ids, re-key the BOM row numbers, hand-merge ten scripts, rerun the cap check | whoever merges | M1, M2, M4 |
+
+## What was audited
+
+| PR | Topic | Head given | Head found | Moved? |
+|---|---|---|---|---|
+| 294 | the design, `claude/desktop-lpbf-fast-track` | `499a3a4` | `499a3a4` | no |
+| 506 | wiring and gas | `2837a3a` | `2837a3a` | no |
+| 500 | power and safety | `7fdcf98` | `7fdcf98` | no |
+| 556 | firmware and supervisor | `6b4855a` | `6b4855a` | no |
+| 510 | supervisor features | `bda5bdc` | `bda5bdc` | no |
+| 505 | procedures | `59cf1d8` | `59cf1d8` | no |
+| 504 | shop programs | `cf54bf0` | `cf54bf0` | no |
+| 562 | build modules | `85ab455` | `85ab455` | no |
+| 517 | gas monitoring and powder | `4395741` | `4395741` | no |
+| 498 | fasteners | `fe653cc` | `fe653cc` | no |
+| 508 | commissioning marks | `c7437d4` | `c7437d4` | no |
+| 511 | hopper | `cc3a034` | `cc3a034` | no |
+| 649 | bring-up | `24ce205` | `24ce205` | no |
+| 653 | scan controller, `study/scan-controller-rev-a1` | `43c39a4` | `43c39a4` | no |
+
+PR 294's own base is `claude/issue-260-20261113-2332` (`1b0a4b0`), not `main`. Paths below are under
+`desktop-lpbf/fast-track/` unless they start with `../`. A commit in brackets after a file is the last commit that
+changed that file on that branch.
+
+**How.** Text-only checkouts of all fourteen heads; a merged view for searching; trial merges with
+`git merge-tree` and `git commit-tree` (loose objects only). Three slices: mechanical, optical, gas, procedures
+and schedule (this file, findings C-); the ledger and the merge ([`ledger/`](ledger/README.md), L-;
+[`merge/`](merge/README.md), M-); the electrical side ([`electrical/`](electrical/README.md), E-). The last two
+were done by helper agents working cold to the same rules; I spot-checked their main findings on the files.
+Checks were written for this audit ([`checks/`](checks/), and the scripts in each slice); the repo's own scripts
+were rerun only to see whether their committed output is current. Makers' documents were read directly where the
+runner or the lab's browser rig could reach them (list at the end).
+
+**Ratings.** Must-fix: could hurt someone, damage the laser or head, or the machine cannot work. Should-fix:
+would cost a week or about $500. The rest is later. Each must-fix and should-fix has a second, independent check,
+named in its entry.
+
+## Must-fix
+
+### C-08. The power check at S2 is written three ways; one scans the beam onto the rim of the dump's lens
+
+- **Rating:** must-fix before the first power check (about Jan 13). It holds no order.
+- **Places:**
+  - PR 508 (`c7437d4`) `commissioning/README.md` section 5 (`898f1489`): "Scan a closed Ø10 mm circle at the
+    dump's center, continuously, at 1000 mm/s for the whole hold", 10 to 100 % power, holds of 120 s or more. Its
+    code does the same: `control/ftctl/commission.py` `dump_circle_layer(d_mm=10.0, v_mm_s=1000.0)` (`b87f49fd`),
+    called by `power_ladder()`. Both were written for the EKSMA 990-0820 dump (Ø66.3 mm mouth).
+  - PR 294 (`499a3a4`) `README.md` section 3.2 item 4 (`57e3c952`) and `budget-35k/bought.csv` row L9: the dump
+    that was bought is a Kentek ABD-2CNP, rated under 150 W/cm² on its target, so a Ø6 mm diverging lens (Edmund
+    21-027, clear aperture 5.4 mm; on the Jan 4 list) sits about 120 mm above the focal plane and "S2 fires no
+    vectors into the dump": the beam is parked on the lens.
+  - PR 653 (`43c39a4`) `control/scan-controller/design/spec.md` permit P3 (`5fa5b235`): the board ends any single
+    gate-on after about 100 ms (75 to 134 ms; about 430 ms with jumper JP2) and latches the gate off until RESET.
+  - `control/ftctl/config.py` `FIELDS[("S2", None)]` on PRs 294, 508, 510, 556, 562 and 649: Ø62.1 mm, "the dump's
+    aperture, Ø66.3 (EKSMA 990-0820)". PR 294's README says it "still has to be redone for the Kentek".
+- **What goes wrong:** run as PR 508 writes it, the circle is 3.0 to 5.0 mm in radius at the lens's plane, where
+  the beam is 2.4 mm across and the lens is clear to 2.7 mm. Between 73 and 100 % of the power lands on the lens's
+  rim and its holder, at up to 18 kW/cm² at 400 W, for minutes. A flat face there sends the converging beam back
+  to a focus 56 mm under the f-theta lens and on up the beam path toward the head and the laser. What it damages
+  depends on a holder nobody has drawn. In fact the check cannot run at all as written: PR 508's gates are 1 s
+  long and a parked beam held on is one long gate, so the board cuts the first one and latches off. PR 510's
+  monthly check ("100, 200 and 350 W into the calorimetric dump, 30 s each", `control/README.md`, `bda5bdc4`) has
+  the same long gate. The version the hardware allows (beam parked on the lens's center, gate on under 75 ms, a
+  short break, the duty folded into the power reading) is written nowhere.
+- **How I know:** calculated ([`checks/dump_circle.py`](checks/dump_circle.py), lens data from the maker's sheet),
+  and measured on the files.
+- **Second check:** Kentek's own page and manual (read through the lab's browser rig): "Maximum power density
+  rating 150 W/cm²", "Position the laser beam centerline within the TRAP-IT target center", "expand the beam size
+  with a negative lens". My calculation also reproduces the README's own rim figures for a parked beam (0.01 W on
+  the rim at 400 W, 0.1 W at 0.5 mm off center). For the gate: PR 505 (`59cf1d8`) `procedures/README.md` item 21
+  says the same about PR 508, and PR 508 has not changed.
+- **Smallest fix:** rewrite PR 508's section 5 and `power_ladder()` for a parked beam gated in bursts; set the S2
+  field to a point at the lens's center; note in PR 510's monthly check that the gate is chopped. Also regenerate
+  PR 508's calorimeter table at the flow that is measured on the day (it assumes 2 L/min; the Kentek is fed
+  2.84 L/min of tap water, where 400 W is a 2.0 K rise, not 2.9 K).
+- **Who, when:** PR 508's next pass, with PR 510's; before the laser first runs above a few watts.
+
+### E-01. The Laser Safety Officer sheet gives 20 ms where the safety path takes up to 515 ms
+
+- **Rating:** must-fix on the document, before it goes to the LSO. Known to Sterling (the sheet is on hold).
+- **Place:** `day0/lso_numbers.py` line 70 and `day0/lso-numbers.md` (PR 294, `4de8afe2`), byte for byte the same
+  on all fourteen heads: "safety relay into the laser's interlock loop, 20 ms", 8 J. PR 500 (`7fdcf98`)
+  `install/safety-pl.md` section 7 (`2bdea5a4`): "up to 515 ms: 15 ms for the relay and 500 ms for the laser to
+  remove diode power. With one loop failed it can take up to 1,015 ms."
+- **What goes wrong:** at 400 W that is 206 J and 406 J on a stationary spot, not 8 J, in the number the LSO
+  uses to judge the enclosure.
+- **How I know:** measured on the files (helper and my own read of all three). **Second check:** Omron's G9SE
+  sheet gives the relay's 15 ms; the 500 ms is the repo's reading of IPG's guide, which I could not re-read.
+- **Smallest fix:** in `lso_numbers.py`, 515 ms (206 J) and a row for 1,015 ms (406 J); label the board's 1 ms
+  gate row "not a safety function". **Who:** the owner of `day0/` on PR 294. Detail:
+  [`electrical/README.md`](electrical/README.md), E-01.
+
+## Should-fix
+
+### C-01. The box on order is not the box the design is drawn around
+
+- **Place:** no head names SSN4161208. PR 294 names the Saginaw SCE-16EL1208SSLP in 137 files; its CAD is measured
+  from Saginaw's STEP (`cad/vendor/enclosure-frame/ef_saginaw.py`, `85ef3962`). `budget-35k/bought.csv` row E1
+  (`154942fd`) still says the Saginaw is backordered.
+- **What differs (maker's spec sheet and catalog pages E34-E35):** the Wiegmann's door is held by clamps and a
+  hasp, on a continuous hinge, with a rolled lip around the opening; it mounts on external feet; its collar studs
+  are drawn 0.88 in. from the walls. The Saginaw has two quarter-turn latches, concealed hinges, a formed collar,
+  four mounting holes through its back and studs at 184.15 x 285.75 mm. Neither Wiegmann document gives the wall
+  thickness.
+- **What goes wrong, file by file:**
+
+  | What | File, branch, commit | Taken from the Saginaw | On the Wiegmann |
+  |---|---|---|---|
+  | Six box programs, 41 holes, two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, PR 504 (`6c14cf4a`) | datums on the door's return; 20.12 mm square cutouts for moved latches; lid switch on the latch-side wall | no latches; clamps and a hasp on that wall |
+  | Deck plate MK-01 | `fab/parts.py`, PR 294 (`fbc41e0a`) | 306 x 245 mm plate on the four studs | studs about 256 x 358 mm apart: wider than the plate both ways (calculated from the catalog; to measure) |
+  | Frame rails under the box | `cad/ft_model.py` `rail_dy` (`755ca3e0`); `cad/README.md` line 337 (`c266f224`); Jan 4 list rows B0023, B0376, B0042 | rails 10.50 in. apart under the back's four holes; M6 sealing washers for those screws | feet holes 9.50 in. apart and 17.26 in. along; no back holes |
+  | Beam tubes MK-10a/b | PR 504 lathe and rotary programs | length set by the door's height (door pan 27.1 mm proud) | door of another shape |
+  | Relief window | `wiring/GAS.md` section 3, PR 506 (`beb60dba`) | "the door's corners lift at +22" mbar: FEA of the Saginaw door on two latches | unknown |
+  | Fasteners | `fasteners/schedule.csv`, PR 498 (`38c5f36b`) | joints HINGE, LATCH, STUD | none |
+  | Ledger | `parts.csv` E1, `bom-full.csv` B0093, Jan 4 list "E1", "E1 alt", second latch | a conditional re-order of the Saginaw, an alternative box at about $700, a latch | would order a second box and a latch for the wrong one (L05) |
+- **How I know:** measured on the files; the maker's two documents. **Second check:** the two documents agree
+  with each other and with a distributor's listing (clamps, 24 lb); the stud and feet arithmetic is in
+  [`working-notes.md`](working-notes.md).
+- **To measure when the box arrives, before anything is cut or the frame is ordered:**
+  1. wall and door thickness;
+  2. the opening: clear width and length inside the rolled lip, and the lip's height;
+  3. the door's inner face above the inside floor, closed on its gasket;
+  4. the clamps: how many, where, and the hasp;
+  5. the hinge side and its pin line;
+  6. the collar studs: thread, pattern and height;
+  7. the feet: hole pattern and thickness;
+  8. whether the floor and walls are flat where the holes go.
+- **Smallest fix:** those eight measurements into `cad/vendor/enclosure-frame/`, then regenerate MK-01's holes,
+  the six programs, the rail positions and the beam tube's length. Until then mark the six programs "do not run".
+- **Who, when:** Sterling or a student measures (about Dec 30); a follow-up run on PR 294 and PR 504 redraws;
+  before the frame's box rails are ordered (Jan 4) and before any box hole is cut.
+
+### C-13, with C-04 and C-06. The piston drive is not drawn, does not fit, and nothing seals its rod
+
+- **Place:**
+  - PR 294 `budget-35k/README.md` "Motion" (`154942fd`): the Zaber X-VSR20A is replaced by a BYU-built SFU1204
+    ball-screw piston; "The pieces (base plate, nut-to-platen carrier, motor bracket, rail base) are made at BYU
+    in January". The basis it cites, `../pareto/byu-built/checks.md` (`5420a486`), checks thrust and resolution,
+    not fit. The Jan 4 list buys the parts (rows A07 to A16: a 200 mm screw, 150 mm rails, bar stock).
+  - PR 294 `cad/ft_model.py` (`755ca3e0`) still carries the X-VSR20A (`bench_z = -272.6`, "leaves a 10 mm riser
+    under the X-VSR20A") and `fab/parts.py` its bracket MK-15. No file under `fab/`, `cad/` or PR 504's
+    `shop/programs/` draws any piece of the screw drive (searched on all fourteen heads).
+  - PR 562 (`85ab455`) `build-modules/cad/README.md` (`02ce8ab0`), the only CAD of the drive: "The module and the
+    port fit FT-1. The drive does not fit as planned." The motor hangs 157 mm under the bench top; it needs a
+    141 x 117 mm opening in the bench top, 162 mm risers, or a belt fold. Its "Not done yet" list: the tower,
+    hanger and carriage-arm plates are not drawn, and the bar stock on the list does not make them.
+  - Rod seal: PR 504's floor program cuts for the gland MK-07; PR 562 replaces MK-07 with a Ø57 port and a "port
+    plate S"; `bought.csv` row "L8 + bed" says MK-07 was left out of the machining order for that reason. Port
+    plate S is not drawn. So no part that seals the rod hole is on order or drawn, except MK-07's lathe program
+    in PR 504.
+  - Bench: the Jan 4 list buys one (row B1) and PR 500's `install/bench-assembly.md` (`11a2923c`) is written for
+    it; PR 562's `budget-35k/decisions.csv` (`f1e5007f`) uses the bench already in CB 154 and counts the saving.
+- **What goes wrong:** machining starts Jan 4-6 with no drawing for four pieces of the piston, and the frame,
+  bench, screw and rails are ordered Jan 4 for a layout that has not been chosen. The screw kit has the longest
+  lead of the piston's parts (8 to 12 working days), so a wrong length costs two weeks (L20).
+- **How I know:** measured on the files. **Second check:** my own stack-up from catalog sizes
+  ([`checks/piston_stack.py`](checks/piston_stack.py)): 208 mm between the box's underside and the bench top; the
+  drive is about 293 mm long with the 200 mm screw and 343 mm with the 250 mm one, so it ends 85 or 135 mm under
+  the bench top. Different method, same conclusion as PR 562's CAD. For the rod seal, PR 504's own hole table:
+  its five floor holes fall inside PR 562's Ø57 port, so cutting them first does no harm (this corrects my first
+  summary, which called it a wrong hole in the only box).
+- **Smallest fix:** choose the layout; then draw the four pieces and either make MK-07 from PR 504's program or
+  draw port plate S; then set the screw (200 or 250 mm), rails (150 or 200 mm), bench and frame lines to match.
+- **Who, when:** Sterling decides by Jan 3; PR 562's next pass draws.
+
+### C-02, L01, E-14. Three chillers, and the electrical files size the circuit for the one that was ruled out
+
+- **Current:** PR 294's Dec 19 plan (`shop/jan4-changes/cooling.csv`, `af4cc85c`; header note of
+  `cooling/series.md`, `57e3c952`): a Boss CW-6000 only as a 110 V DH or DI, else a CW-5200; a Procon booster
+  pump; relief at 35 psi; the laser alone on the chiller line and the dump on tap water.
+- **Stale:** the budget's CW-5300DH and 45 psi relief (`budget-35k/adds.csv` A06, A39, `decisions.csv` L10w, the
+  body of `series.md`, `shop/order-now.md`); the CW-6000DN in the power budget, PR 500's `install/`, PR 506's
+  wiring and PR 510's config; `README.md` section 3.2 "Water", which still puts the dump in the series loop.
+- **What goes wrong:** the list orders a chiller about $800 dearer than the budget carries, which fails the cap
+  by $40 on PR 294 alone (rerun of `budget.py`). TEYU's page gives 0.4 to 10.1 A for the DH and DI and 7.5 to
+  17.4 A for the DN: with the booster's 5.0 A, a DH or DI is 15.1 A on the 20 A circuit and a DN is 22.4 A. The
+  booster and its dry-run relay are on no electrical list. At 45 psi a blocked laser line reaches about 3.4 to
+  3.7 bar, at or over IPG's 3.5 bar limit.
+- **How I know:** measured on the files; TEYU's page (helper's read); calculated. **Second check:** two slices
+  reached it independently from different files.
+- **Smallest fix:** write "DH or DI, not DN" on the order row; set A06, A21, A39 and L10w to the choice; one row
+  for the booster on circuit C. **Who, when:** Sterling, Jan 4. Detail: [`ledger/`](ledger/README.md) L01,
+  [`electrical/`](electrical/README.md) E-14.
+
+### L02 to L08, M7. The Jan 4 list has to be regenerated from a corrected ledger
+
+Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I confirmed L02 and L08 on the files.
+
+| Id | What the list or ledger says | What is current | What goes wrong |
+|---|---|---|---|
+| L02 | `adds.csv` and `bought.csv` A30: rev A board, "re-order pending" | round 6, `control/scan-controller/study-rev-a1/round6/order/` on PR 653 (`7cfebea4`); no ledger row or price | regenerating the list today adds a rev A line. Ordered Jan 4 at the ledger's own lead time, the board arrives about Jan 13-18, after its Jan 12 need-by |
+| L03 | 15 V supplies "pending"; a conditional line | not bought (Sterling) | a conditional line is easy to skip; the head's incoming test needs them inside its return window |
+| L04, E-02 | three laser cords on three branches (molded C13 cord; loose plug on 12/3 cord; a second loose plug) | decided by the laser's inlet, readable Dec 28 | PR 500's cord cannot plug into a C14 inlet; the molded 15 A cord sits behind a 20 A breaker |
+| L05 | Saginaw everywhere; a conditional re-order, an alternative box, a second latch | Wiegmann, ordered | a second box (about $700) and a latch for the wrong box |
+| L06, M7 | list written Dec 19 (`a308c8c4`), ledger Dec 22 (`154942fd`) | neither has Dec 23-26 | rerunning the list's own script changes it (414 to 413 lines) |
+| L07 | 50 of the 55 lines the open PRs add to "buy now" (about $3,000) are not on the list; 39 of 47 they removed still are | each PR's `adds.csv` | parts for wiring day, gas monitoring and the modules are not ordered |
+| L08 | interlock station: 4-hole box, IDEC HW1K-2PB11 key switch, 2 x D4NS-2CF | PR 506 (`2837a3a`): 5-hole box with START, Schneider XB5AG21, 3 x D4NS-4CF | no hole for START, a key switch read at 27 weeks, two switches for three positions, G1/2 entries where the glands are M20 |
+| E-03 | head and laser cables on the order rows are for the RTC4 card | `shop/jan4-changes/power.csv` (`eb680683`) | wrong cables; POWER IN's mate must be a DE-9 female (SCANLAB's pin-out sheet) |
+
+**Who, when:** whoever keeps the ledger, by Jan 3; Sterling picks the board quantity and the chiller.
+
+### C-07. On the big bed the box runs above the relief's set point, with the exhaust parts the list buys
+
+- **Place:** PR 506 `wiring/GAS.md` section 3 (`beb60dba`) and PR 517 `gas-monitoring/README.md` section 3.3
+  (`82b4d09a`) set the relief at 18.5 mbar (window 18.5 to 20) on the strength of "bigger bores": 14.9 mbar while
+  lasing, 16.5 with a loaded filter. PR 294's Jan 4 list (`a308c8c4`) buys the smaller parts: a 3/4 x 0.065 in.
+  main (B0298), a HEPA housing with 1/2 NPSC ports (B0288) and a reducer into it (B0273), and no 1 in. line.
+  `parts.csv` G3b's own note says the larger parts were dropped on Dec 10.
+- **What goes wrong:** at the T3 bed's 86 L/min the box sits at 18.7 mbar with a new filter and 20.2 loaded, so
+  the relief is open during every layer, argon goes to the room instead of the exhaust, and the pressure is at
+  the Saginaw door's lift point (unknown for the Wiegmann). The Ø40 bed at 27 L/min is not affected (8.5 to
+  8.8 mbar), so first coupons can run.
+- **How I know:** calculated: [`checks/exhaust_pressure.py`](checks/exhaust_pressure.py) runs the repo's own
+  `exhaust_budget()` with the bores as ordered. **Second check:** an independent estimate of the same line
+  (friction and fitting losses from first principles) gives 22.8 and 24.4 mbar. Both are over 18.5.
+- **Smallest fix:** put the larger-bore exhaust parts back on the list, or re-derive the relief for the line as
+  ordered. **Who, when:** PR 506's next pass and Sterling; before the T3 bed runs. The parts are cheap, so Jan 4
+  is the cheap moment.
+
+### C-15. The machining order is on hold over a question the repo can answer
+
+- **Place:** PR 294 `budget-35k/bought.csv` row "L8 + bed" (`154942fd`): window ring, flange, well block, heater
+  plate and ten MK-05 discs, "on hold since Dec 20 over a DFM question on MK-05 (countersinks in the drawing,
+  plain holes in the STEP)". Needed Jan 6 (window stack) and Jan 7 (bed).
+- **What I found:** `fab/out/xometry/step/current/MK-05.step` (added `0605bf17`, Dec 19) has three 45° cones on
+  three Ø2.4 holes, and `fab/parts.py` line 1022 (`fbc41e0a`) draws the same: "M2 x 4 flat head ISO 10642; heads
+  0.1-0.2 below the top". The discs' top is the powder plane, so the countersinks are needed. The vendor holds an
+  older STEP. The repo does not say whether the vendor was answered.
+- **How I know:** I parsed the STEP. **Second check:** the drawing's source agrees with it.
+- **Smallest fix:** send the Dec 19 STEP. **Who, when:** Sterling, now.
+
+### C-16. Two schedules, and the return windows on the used laser and head
+
+- **Place:** PR 294 `budget-35k/bought.csv` row L1 (`154942fd`, Dec 22): "laser on the bench Jan 8; full power at
+  S2 about Jan 13". `shop/out/late-dates.json` (`bab8a046`, Dec 19), the Jan 4 list's own dates: full power Jan 25
+  (middle case) to Jan 27. The laser's 30-day guarantee and the head's 30-day returns run from delivery (Dec 28),
+  so both close about Jan 27.
+- **What goes wrong:** by the list's dates the first full-power run falls in the last two days of the guarantee,
+  before the box change and the board re-order are counted. **Second check:** PR 505 (`59cf1d8`)
+  `procedures/01-receiving.md` (`7a0f8973`) already lists "Whether the laser's 30-day guarantee can cover a
+  full-power test" as open.
+- **Smallest fix:** one schedule; plan the laser's and head's acceptance tests on the bench, inside their windows,
+  apart from the machine's build. **Who, when:** the schedule audit and Sterling; Jan 4.
+
+### E-04. Nothing sets or checks the head's ±15 V before it is plugged in
+
+- **Place:** `parts.csv` L6 (PR 294, `154942fd`): "adjustable 13.5-18 V, so 16.5 V is in range". No step in
+  PR 506's bench tests, PR 649's bring-up, PR 505's procedures, PR 508's marks or `control/README.md` sets or
+  meters the rails with the head's plug out (two searches by the helper).
+- **What goes wrong:** the head's limit is 16.5 V a rail. A trimmer at the top of its range gives 18 V a rail.
+  The head is used and has no spare. The supplies ship at 15 V, so this needs someone to turn the trimmer; hence
+  should-fix, not must-fix.
+- **Second check (mine):** Mean Well's HDR-150 spec sheet, read directly: 15 V model adjusts 13.5 to 18 V, and its
+  over-voltage protection acts at 18.8 to 22.5 V, so nothing in the supply stops a rail between 16.5 and 18 V.
+  It also rates the 15 V model at 8.55 A on 115 V input (9.5 A is the 230 V figure), still over the head's 6 A.
+- **Smallest fix:** one line in the head's power-up list: plug out, set each supply to 15.0 to 15.5 V, meter the
+  DE-9 (+15 V on 4, 0 V on 3, −15 V on 1), then plug in. **Who, when:** PR 649's next pass; before the head's
+  first power-up.
+
+### E-02, E-12. The laser's cord, breaker and control connectors wait on reading the laser itself
+
+Four statements of the laser's supply (15 A or 20 A, terminal block or C14 inlet) and a cabinet cable map for a
+24-pin connector this unit does not have ([`electrical/`](electrical/README.md) E-02, E-12; known open in PR
+506). **Fix:** read the inlet and photograph the rear panel at the unboxing; then one cord line and the mating
+plugs on Jan 4. **Who:** Sterling.
+
+### E-05. Three input boards for the cabinet's ten inputs
+
+Bought Dec 18: an eletechsup 16-channel board (`bought.csv` C3). PR 506 calls that board "the error" and
+specifies a BYU-built 12-input opto board; PR 510's I/O list moves two inputs to a Waveshare module nobody has,
+while its as-bought setting puts them back on the Pi's pins. **What goes wrong:** on wiring day (Jan 5-7) it is
+not settled which board the interlock inputs land on, and if it is the BYU-built one its parts are among PR 506's
+lines that are not on the list (L07). **Fix:** read the bought board when it lands and write its job into
+`bought.csv`. **Who, when:** Sterling and PR 506's next pass; Jan 5. I could not find the bought board's data
+sheet (the vendor's page refused the runner and a search found none).
+
+### M1, M2, M4. What the merge breaks without a git conflict
+
+- **M1:** the BOM's row numbers shift when the PRs' lines are merged (578 to 617 rows), and 362 of the 381 row
+  numbers that `bought.csv`, `decisions.csv`, `adds.csv` and the Jan 4 list cite then point at another row (the
+  laser's purchase would be marked against the scan head's row). Nothing fails.
+- **M2:** 18 added-line ids are used twice (A32, A33 on PR 517; A40 to A53 on both PR 506 and PR 562).
+- **M4:** the ten scripts two PRs edited do not run after a mechanical merge, so nobody has computed the merged
+  plan against the $35,000 cap.
+- **Second check on M4 (mine):** [`checks/merged_cap.py`](checks/merged_cap.py) sums each PR's own additions and
+  cuts and counts a line two PRs both cut once (PRs 517 and 562 both cut the same $680 of cylinder parts). By
+  that estimate the merged plan has about $1,350 to spare; with five assembled boards about $1,200; with the
+  CW-6000 and its freight about $400; and if the bench is bought as the Jan 4 list says, it is about $350
+  **over**. The Wiegmann box and the round 6 board are priced in no file.
+- **Fix, who, when:** in [`merge/README.md`](merge/README.md); whoever merges; the cap result before Jan 4.
+
+## Later
+
+| Id | What | Current | Fix |
+|---|---|---|---|
+| C-03 | Recoater speeds default to 40 and 104 mm/s; the stage that was bought tops out at 26 mm/s (Zaber's page). PR 510's as-bought setting clamps the spread, not the return | 26 mm/s | clamp `return_speed` too; rerun the layer-time figures |
+| C-05, L20 | Screw 200 mm and rails 150 mm on the list; PR 562 needs 250 and 200 for the tall module | PR 562's, if the tall module stays | decide with C-13 (should-fix there) |
+| C-09 | Eyewear: 3 pairs and ">950-1080 nm" (`parts.csv` S2) against 2 pairs and "950 - 1070 nm" (`execution-plan.md` line 232). The laser is 1070 ± 10 nm | 3 pairs; the band is for the safety audit | read Thorlabs' sheet before buying |
+| C-10 | Hopper MK-08: the list cuts PR 294's 35 mm walls; PR 511 (`cc3a034`) made them 60 mm with a dose factor of 2.0; PR 562 still says 30 cm³ and 1.8 | PR 511 | merge PR 511 before the list is regenerated |
+| C-11 | Leak test: PR 506 passes at 83 s from +5.0 to +3.0 in. w.c.; PR 510's monthly mark (5 mbar in 10 min) is 6 times tighter, so a box that just passes one fails the other ([`checks/decay_marks.py`](checks/decay_marks.py)) | PR 506 for commissioning | say the monthly mark is a trend check, or align them |
+| C-12 | PR 562's port, dowel holes and port plate S are in no file under `fab/` or `cad/`; PR 504 has lathe programs for parts the vendor made; PR 517 changes stock after PR 504 posted its programs | | draw the port in `fab/parts.py` before MK-01 is cut |
+| C-14 | Idle argon flow: 5 L/min in `config.py` on every control branch, 2 L/min in PR 506 (set by a needle valve) | PR 506 | set `idle_flow_Lpm = 2.0` |
+| C-17 | The as-bought machine is the `--now` flag on PR 510 only. PR 510's `Stages.piston` and PR 562's `Motion.drive` are two switches for one choice (20 mm of travel in one, 150 mm in the other); defaults everywhere are the Zaber stages that were not bought | PR 510's as-bought set | one switch, defaulting to what was bought |
+| C-18 | PR 498's fastener schedule: 25 of 126 joints are on replaced or box-specific parts (the Zaber piston, the Saginaw's hinges, latches and studs, the EKSMA dump, MK-07); none for their replacements | PR 294 | re-cut after C-01, C-04 and C-13 settle |
+| E-06 | The as-bought piston's two 24 V switches have no feed in PR 506's wire list, which has one spare terminal (the helper rated this should-fix; I lowered it: the consequence is suspected and is a day's work at most) | | two terminals in PR 506's wire list |
+| E-07 to E-13 | one analog channel claimed twice after merge; RTC rows in the I/O list; heater bus sized two ways; heartbeat 10 or 20 Hz; a 5 V input between 24 V terminals; stale power-budget rows and no USB hub; three ground schemes for the head's link | see [`electrical/`](electrical/README.md) | |
+| L09 to L19, M3, M6 | breakers, balance, cylinder deferral worded twice, fallback card price, lockouts, frame hardware | see [`ledger/`](ledger/README.md) | |
+
+**The pattern behind most of these:** nearly every branch forked before the Dec 17-19 changes (used laser and
+head, used recoater stage, screw piston, scan controller board in place of the RTC card, Kentek dump, chiller)
+and still describes the parts that were dropped. Only PR 510 encodes the as-bought set, and only as an option.
+Counts of such mentions in the lines each branch added are in [`working-notes.md`](working-notes.md).
+
+## Design of record
+
+One table, 68 topics, in [`design-of-record.md`](design-of-record.md) (and `.csv`): topic, file, branch, commit,
+and a note where the record is itself out of date. In short:
+
+| Topic | Record |
+|---|---|
+| What was bought | `budget-35k/bought.csv`, PR 294 (`154942fd`), behind on four rows: box, board, 15 V supplies, arrival dates |
+| What to buy Jan 4 | `shop/out/jan4.csv` with `shop/jan4-changes/*.csv`, PR 294 (`a308c8c4`), to regenerate |
+| Process box | not in the repo: Wiegmann SSN4161208 |
+| Geometry | `cad/ft_model.py`, PR 294 (`755ca3e0`), except the box, piston and dump |
+| Made parts | `fab/parts.py`, PR 294 (`fbc41e0a`); hopper on PR 511; shop programs on PR 504 |
+| Piston drive | the choice: `budget-35k/README.md`, PR 294. The drawing: none |
+| Beam dump and power check | `README.md` section 3.2 item 4, PR 294 (`57e3c952`) |
+| Scan controller board | round 6, PR 653 (`43c39a4`); its firmware on PR 556 (`6b4855a`) |
+| Cabinet wiring | `wiring/`, PR 506 (`2837a3a`), with PR 500's breaker and heater-bus sizes |
+| Power and safety function | `install/power.md`, `install/safety-pl.md`, PR 500 (`7fdcf98`) |
+| Gas: relief, flows, leak test | `wiring/GAS.md`, PR 506 (`beb60dba`) |
+| Cooling | `shop/jan4-changes/cooling.csv` and the header of `cooling/series.md`, PR 294 (Dec 19) |
+| As-bought control configuration | `control/ftctl/config.py` `Config.now_set()`, PR 510 (`25cc70dd`) |
+| Commissioning marks, procedures | PR 508 (`c7437d4`) except its dump step; PR 505 (`59cf1d8`) |
+
+## Contradictions
+
+68 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 4 must-fix rows (C-08's three
+and E-01), 34 should-fix, 30 later. Each row gives both places, both values, which is current and why.
+
+## A safe merge order, and what each step raises
+
+**649 → 653 → 504 → 508 → 511 → 498 → 505 → 510 → 556 → 562 → 506 → 500 → 517.** Do not merge on this
+report's say-so alone: the order is chosen by dependency, and seven orders tried give the same hand work (47
+files, 129 to 133 hunks). Git's conflicts are all in ledgers, generated files and ten scripts. Detail, the file
+lists and how to resolve each kind are in [`merge/README.md`](merge/README.md).
+
+| Step | PR | Git: conflicted files (regenerate / by hand) | Also to settle at this step (git does not flag it) |
+|---|---|---|---|
+| 0 | PR 294 itself | | write the Dec 23-26 facts into its ledger first (box, board, 15 V supplies, chiller), or every later hand-merge of `budget-35k/README.md` carries the old ones |
+| 1 | 649 bring-up | 0 | written for rev A; add the ±15 V step (E-04) |
+| 2 | 653 scan controller | 0 | point ledger row A30 at `round6/order/` (L02); its note says heartbeat "10 Hz or more", the rest say 20 (E-10) |
+| 3 | 504 shop programs | 0 | six box programs are for the Saginaw (C-01); lathe programs for vendor-made parts (C-12); MK-07's program is the only rod seal (C-04) |
+| 4 | 508 commissioning | 0 | the dump step and `dump_circle_layer()` (C-08); calorimeter flow; balance P4 added again by 517 (M6) |
+| 5 | 511 hopper | 1 (0 / 1: `parts.csv`) | regenerate the list's MK-08 rows (C-10) |
+| 6 | 498 fasteners | 12 (11 / 1) | 25 joints on replaced parts (C-18) |
+| 7 | 505 procedures | 16 (15 / 1: `budget-35k/README.md`) | names the CW-6000DN; its item 21 against PR 508 (C-08) |
+| 8 | 510 supervisor features | 0 | make the as-bought set the default (C-17); return speed (C-03); monthly leak mark (C-11) and 30 s gates (C-08); I/O rows for a module nobody has (E-05) |
+| 9 | 556 firmware | 14 (7 / 7) | RTC rows in the I/O list (E-08); the 0 V sentence (E-13) |
+| 10 | 562 build modules | 18 (6 / 12) | second piston switch (C-17); ids A40-A53 collide with 506 (M2); bench (C-06); screw length (L20); analog channel 6 (E-07) |
+| 11 | 506 wiring and gas | 13 (7 / 6) | relief window against the exhaust as ordered (C-07); interlock parts (L08); input board (E-05); laser cable map (E-12); idle flow (C-14) |
+| 12 | 500 power and safety | 21 (12 / 9) | board row A30 (L02); laser cord (E-02); circuit C and the booster (E-14); heater bus and breaker sizes for 506's wire list (E-09); the 515 ms against the LSO sheet (E-01) |
+| 13 | 517 gas monitoring, powder | 27 (17 / 10) | ids A32, A33 (M2); channel 6 (E-07); stock changed after PR 504's programs (C-12); cylinder decision twice (M3) |
+| after | | 75 generated files | rerun the generators once; re-key the BOM row numbers (M1); hand-merge the ten scripts, run the control tests and the cap check (M4) |
+
+Totals: 122 conflicted file instances; 75 are generated files to rerun, 47 need a person. My own chained merge
+without resolving in between gives 138, with the same four clean PRs. PR 294 into its base conflicts in one file
+(`../README.md`); PR 294 into `main` is clean.
+
+## Checked and found consistent
+
+- **Oxygen thresholds** on every head: layer start below 1000 ppm, abort above 1500 ppm, boost on 100 and off
+  70 ppm, heat below 10,000 ppm.
+- **The f-theta lens:** `process/optics.py` matches the maker's data sheet figure for figure (EFL 254.4, working
+  distance 296.2, field 157 x 157 mm); f = 254 mm everywhere under `fast-track/`.
+- **Process settings:** 255 W, 1.25 m/s, 0.10 mm hatch, 30 µm layers on every head.
+- **Temperatures:** heater limit 240 °C and lid-open 60 °C on every head.
+- **The laser's water limits** (1.5 to 3.5 bar, 3.5 L/min or more) on every head.
+- **T3 bed:** plate 112.0 x 51.0, bore 112.2 x 51.2 in CAD, fab and control.
+- **The board and what plugs into it:** 18 of 18 firmware pins (PR 556) match the round 6 netlist; all 59
+  connector pins are the same on rev A, round 4 and round 6; J2 and POWER IN match SCANLAB's pin-out sheet and
+  PR 506's terminals; the mating plugs on the Jan 4 list fit round 6.
+- **The recoater stage's supply and data** (Zaber's page) match PR 510's I/O rows.
+- **The decision to defer the sample pump and the exhaust oxygen transmitter** reads the same in the ledger and in
+  PR 517.
+- **The control tests:** 178 of 178 pass on PR 294's head with the build program files in place. The seven
+  failures the merge slice saw come from its text-only checkout: without `process/out/build_*.npz` the tests fall
+  back to a synthetic program (I reran them both ways).
+- **Kentek's figures** in PR 294's README (150 W/cm², 3/4 gpm above 200 W, 50 psi) match Kentek's page and manual.
+
+## Could not check
+
+- Anything on hardware. The laser, head, analyzer and stage arrive today; the box about Dec 30.
+- The Wiegmann's real dimensions beyond its catalog drawing, and its wall thickness.
+- The laser's inlet and connectors (listing photos only).
+- Vendor pages that refused the runner: Boss Laser (chiller stock and suffix), the input board's seller, IPG's
+  interface guide, Thorlabs' spec sheet for the eyewear.
+- A careful hand merge of the ten scripts, so the merged cap total is my estimate, not a `budget.py` result.
+- Drawings and diagrams held as PDF, PNG or SVG; KiCad files (the board itself was out of scope).
+- PRs outside the list that also target PR 294: 484, 507, 535, 539, 540, 545, 548, 561, 563, 564, 620. PR 484
+  (a custom recoater) decides whether the used Zaber stage goes back.
+
+## For the other audits
+
+- **Safety:** E-01; eyewear band against a 1070 ± 10 nm laser, and 2 or 3 pairs (C-09); a back-reflection focus
+  56 mm under the f-theta if anything flat sits in the converging beam (C-08); the board's gate is not a safety
+  function and the sheet should say so.
+- **Power and cooling:** chiller suffix and circuit C (E-14); the booster's relay on no list; relief at 35 psi;
+  the dump on tap water at 3/4 gpm, 50 psi at most (Kentek's manual); heater bus sizes (E-09).
+- **Wiring:** the laser's connectors (E-12); the input board (E-05); the piston's switch feed (E-06); the 5 V
+  heartbeat input between 24 V terminals (E-10).
+- **Optics and bring-up:** the ±15 V step (E-04); PR 508's field-correction step is written around SCANLAB's own
+  tool, and the as-bought machine drives the head from the board; Kentek's STEP model is on its product page,
+  while the repo still waits for a drawing.
+- **Gas:** C-07, C-11, C-14; the door-lift pressure is unknown for the Wiegmann.
+- **Shop and machining:** C-01, C-04, C-12, C-13, C-15.
+- **Schedule:** C-16; the board's lead time from a Jan 4 order (L02).
+- **Supervisor:** C-03, C-17; the tests pass on a full checkout.
+
+## Against the earlier reviews
+
+Written after everything above was pushed. See [`earlier-reviews.md`](earlier-reviews.md).
+
+## Cold rule
+
+Everything above this line's section was found and pushed before the earlier reviews were opened
+(`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`).
+What leaked, in full:
+
+- One of my search wrappers had its exclusions in the wrong order, so one count query listed
+  `shop/rubber-duck-dec18.md` by name with its counts of chiller model numbers. No text was shown.
+- The electrical helper's first search showed three lines from excluded files, one of which says the 515 ms stop
+  time is already an item in two earlier reviews. It had traced both numbers before that (its report, "Cold
+  rule"). E-01 is known to Sterling in any case.
+- Design files inside the scope cite the Dec 18 review for conclusions they adopted: `README.md` section 3.2
+  item 4 (the dump), the header of `cooling/series.md`, `shop/order-now.md`, `budget-35k/README.md` (the chiller)
+  and several commit subjects. Those lines were read as part of the design.
+
+## Makers' documents read
+
+None is committed; each is cited by address, with a sha256 where a file was downloaded.
+
+| Document | Read how | Used for |
+|---|---|---|
+| Wiegmann SSN4161208 spec sheet (`hubbellcdn.com/specsheet/SSN4161208.pdf`, sha256 `7a443444…864d1555`) and catalog section E, pages E34-E35 (sha256 `f575f873…45192601`) | downloaded | C-01 |
+| Qioptiq LINOS F-Theta-Ronar 4401-288-000-20 data sheet, V4 (sha256 `cb4dcfc3…5e7fbad1`) | downloaded | optics, C-08 |
+| Kentek ABD-2CNP product page and TRAP-IT manual (sha256 `916693b5…ca8655da`) | lab's browser rig (the site refuses the runner) | C-08, C-02 |
+| Mean Well HDR-150 spec sheet (`meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF`, sha256 `5566a589…add75c94`) | downloaded | E-04 |
+| Zaber X-LSM150A product page | fetched | C-03 |
+| SCANLAB hurrySCAN 20-30 pin-out sheet | fetched (helper) | E-03 |
+| TEYU CW-6000 product page | fetched (helper) | E-14 |
+| Omron G9SE and D4NS, Thorlabs LG1 | search results only | E-01, L08, C-09 |
+
+## Files
+
+| File | What |
+|---|---|
+| [`design-of-record.md`](design-of-record.md), `.csv` | the design-of-record table |
+| [`contradictions.md`](contradictions.md), `.csv` | every contradiction, with which value is current and why |
+| [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
+| [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
+| [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
+| [`checks/`](checks/) | my calculations: exhaust pressure, the dump circle, leak-test marks, the piston's stack-up, the merged cap |
+| [`working-notes.md`](working-notes.md) | the cold notes as written, C-01 to C-18 |
+| [`earlier-reviews.md`](earlier-reviews.md) | each finding against the earlier reviews |
+| [`tables.py`](tables.py) | builds the two tables from the three slices |
