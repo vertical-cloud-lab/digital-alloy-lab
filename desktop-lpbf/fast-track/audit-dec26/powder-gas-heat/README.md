@@ -49,7 +49,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-1 | must-fix | The exhaust ends in the room; no duct is drawn or bought | gas thread, Facilities, EHS | before the first run at build flow (about Jan 12) | new; they assumed a duct (differs) |
 | G-2 | must-fix | End of build: the vent has no air source; the filter is open to the room and has no shut-off valves | gas thread | Jan 4 order; before the first aluminum build | new |
 | O-1 | must-fix | No supervisor branch can run a purge or a vent on the machine as bought | supervisor thread | before the first purge | known, open |
-| O-2 | should-fix | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
+| O-2 | should-fix | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, and a cell opened above its range at every start | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
 | G-3 | should-fix | Argon per build against one cylinder; nothing detects the cylinder running out; the Jan 4 list orders a second cylinder and a header | Sterling with EHS; supervisor thread | before the Jan 4 order is approved; before any T3 build | known, open; my count is higher |
 | G-4 | should-fix | T3 exhaust as listed: 20-22 mbar at 86 L/min against an 18.5 mbar relief | gas thread | Jan 4 order | known, open |
 | G-5 | should-fix | Two hand valves nothing checks; the operating procedure has no step for them | procedures and gas threads | before the first build | new |
@@ -78,7 +78,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   needing to be run to each machine").
 - **What goes wrong:** every liter of argon ends up in the powder enclosure. At the T3's 86 L/min, with no fresh air,
   the enclosure reaches 19.5 % O₂ in 29 min and 18 % in 63 min; the Ø40's 27 L/min takes 93 min. It takes 43 CFM of
-  outside air to hold 19.5 % at 86 L/min. The files don't say whether the dehumidifier's air is outside air. The
+  outside air to hold 19.5 % at 86 L/min. The files don't say whether the dehumidifier's air is outside air (a
+  dehumidifier normally returns the room's own air). The atomizer vents its argon into the same room, 15 L/min on
+  average and up to 100 L/min while purging, "with no exhaust hookup" (`day0/cb154-facility.md`, "Argon"), so the
+  two together need about 50 CFM on average and 90 CFM during an atomizer purge. The
   room O₂ monitor (G-07, through K4) shuts both argon valves, so the likely result is a build that stops, but it is
   the only barrier. The questions drafted for EHS ask about one cylinder released at once (PR 505
   `procedures/questions-ehs-lso.md`, EHS-O6: "about 17 %"); a T3 build with no duct puts two and a half cylinders'
@@ -186,14 +189,28 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      alarm 1) is also closed with the analyzer unplugged. With the switch on, wire the permit through 27-26:
      closed only when the analyzer is powered and under its set point. Switch 6 of the same block chooses
      whether an alarm clears by itself or waits for a button.
-- **How I know:** maker's manual (rev 4.0619, §1.2, §2.2.3, §3.3.1, §5.1.2, §5.2.6, §5.2.7, §5.2.9, §7.1, read
-  today), the files quoted, and calculated ([`checks/gas_checks.py`](checks/gas_checks.py) §3, §4, §7).
+  7. **The cell is opened above its range at every start (new; found in the second pass).** The maker: exposure to
+     "excessive levels … concentrations beyond the highest range of the analyzer" "must be avoided to help
+     preserve the longevity of the sensor", and its own protection option shuts the cell at 20 % of the top range,
+     2,000 ppm on a 10,000 ppm unit (manual, Addendum 1). PR 562 85ab455 opens the cell on a timer, 103 s into
+     the purge (`control/ftctl/config.py:92-101`), so that it reads high and then falls; on the design's own
+     three mixing cases the box is then at 1.0 %, 4.9 % or 12.9 %, and the cell sits above its top range for 0,
+     1.9 or 9.0 min. With a percent sensor PR 510 bda5bdc opens it at 1.5 % (`config.py:37`), still 1.5 times the
+     top range. The manual gives no recovery time after such an exposure, only that the time to a true reading
+     grows with it (§7.1), so on the as-bought machine the purge's end waits on a cell that has just been
+     over-ranged, with 20 L/min running.
+- **How I know:** maker's manual (rev 4.0619, §1.2, §2.2.3, §3.3.1, §5.1.2, §5.2.6, §5.2.7, §5.2.9, §7.1 and
+  Addendum 1, read today), the files quoted, and calculated ([`checks/gas_checks.py`](checks/gas_checks.py) §3, §4,
+  §7; point 7's times are from PR 562's own `Gas` settings, worked by hand: time constants 0.56, 1.18 and
+  3.5 min).
 - **Smallest fix:** on arrival read the model code, ranges, cell date, options and the SW6 switches, with the two
   valves left shut. Borrow a low-pressure argon source (a 0-1 L/min rotameter and a needle valve off any argon
   regulator) and do PR 505's argon check inside the return window. Lock the range by hand on the top
   range (A1 + A3 keys) and set `analyzer_range_ppm` to it. Give the analyzer its own port high on the box or on the
   vent line ahead of the ball valve, with an in-line filter, and a small pump with a 0.1-1 L/min rotameter on its
-  outlet. Set SW6-1 on and wire the permit through 27-26. Span it at Provo's pressure.
+  outlet. Set SW6-1 on and wire the permit through 27-26. Span it at Provo's pressure. Open the cell no earlier
+  than the slow-mixing time to its top range (11 min at 20 L/min), and let the rotameter on its outlet, not a high
+  first reading, prove that it is sampling; or buy the percent sensor (G6) and open at 1 % or less.
 - **Who, when:** whoever unpacks it, today; the gas thread for the parts on Jan 4; the supervisor thread for the
   scale; the wiring thread for the relay contact.
 
@@ -577,6 +594,10 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **Blocked exhaust.** 52-53 mbar/s rise; the pallet relief's weight and lift reproduce.
 - **Ø40 powder budget (PR 511)** reproduces, and both Ø40 parks are over the block.
 - **Ø40 at 27 L/min:** the box near 8.5 mbar, 8 mbar of room for the filter, and a build is a quarter of a cylinder.
+- **Rod seals on the two short modules.** The design's FE has the gland O-rings at 41-51 °C with the fan and
+  54-64 °C in still air (`analysis/out/fea/thermal_t3.md:233`). The rod carries about 3 W (the FE's own
+  0.015-0.018 W/K over 175 K) into a gland that sits in the floor, so I have no reason to doubt it. The tall
+  module is the exception (M-1).
 - **Oxygen thresholds** agree across config, control README, procedure and gas monitoring (start 1,000 ppm, trip
   1,500 ppm, heaters under 1 %, lid at 19.5 %).
 
@@ -733,7 +754,13 @@ Each was checked against today's branch heads.
   wired in series, the permit reads "OK" from the moment the valve opens, and the oxygen limit rests on unrated
   parts, which SYS passes to the LSO and EHS as a decision. Open. O-2 point 6 adds the contact.
 - **The recoater stage in still air: 64-67 °C against its 50 °C rating; its thermocouple is logged and never
-  compared** (ABL `README.md:85-87`). Open; ABL's fix is a trip at 50 °C. T-1's box temperature is the same concern.
+  compared** (ABL `README.md:85-87`). Open; ABL's fix is a trip at 50 °C. T-1's box temperature is the same concern:
+  my own lumped box gives 52-82 °C in still air and 33-42 °C with the fan ([`checks/heat_checks.py`](checks/heat_checks.py)
+  §3), which brackets ABL's figure, and the design's README has 39 °C and 71 °C (`README.md:445`). The fan is on
+  the Jan 4 list, and a stopped fan is caught by the box-air limit (hold at 45 °C, fault at 50 °C). A trip on the
+  stage itself needs no thermocouple: the stage reports its own driver temperature (`driver.temperature`,
+  read-only, with the warning flag WT; maker's protocol manual, read today; its rating of 0 to 50 °C is on the
+  maker's page). Later.
 - **Stage firmware** (RD `:1425-1441`): under 7.25 the stage rejects every move the supervisor sends, under 7.07
   there is no drift check. Unknown until the stage is powered. Passed to the supervisor audit.
 - **Spreading at 26 mm/s is untested** (RD `:1397-1398`; the studies used 40 mm/s). Open; AA's recompute puts
@@ -770,7 +797,8 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
   results and the system review's analyzer items myself, and re-read every line that is quoted.
 - **Makers' sheets read today:** Alpha Omega Series 3000 manual (rev 4.0619) and datasheet; Wiegmann SSN4 series
   spec page and the SSN4161208 cut sheet; Zaber's X-LSM150A page; the Harris 25GX catalog sheet (Lincoln Electric)
-  and distributors' listings; the vibration motor's spec.
+  and distributors' listings; the vibration motor's spec; Zaber's ASCII protocol manual (the temperature settings
+  and warning flags).
 
 | Check | What it settles |
 |---|---|
