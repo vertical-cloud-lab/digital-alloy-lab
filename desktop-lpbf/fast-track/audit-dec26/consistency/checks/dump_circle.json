@@ -1,0 +1,38 @@
+{
+ "beam_at_lens_mm": 2.36,
+ "rows": [
+  {
+   "pupil_above_focus_mm": 299.1,
+   "circle_radius_at_lens_mm": 2.99,
+   "share_through_clear_aperture": 0.273,
+   "share_on_glass_at_all": 0.464
+  },
+  {
+   "pupil_above_focus_mm": 400.0,
+   "circle_radius_at_lens_mm": 3.5,
+   "share_through_clear_aperture": 0.073,
+   "share_on_glass_at_all": 0.174
+  },
+  {
+   "pupil_above_focus_mm": 600.0,
+   "circle_radius_at_lens_mm": 4.0,
+   "share_through_clear_aperture": 0.011,
+   "share_on_glass_at_all": 0.037
+  },
+  {
+   "pupil_above_focus_mm": "telecentric",
+   "circle_radius_at_lens_mm": 5.0,
+   "share_through_clear_aperture": 0.0,
+   "share_on_glass_at_all": 0.0
+  }
+ ],
+ "parked_centered_share": 0.99997,
+ "parked_0p5mm_off_share": 0.99976,
+ "peak_kW_cm2_at_lens": {
+  "40": 1.8,
+  "100": 4.6,
+  "400": 18.3
+ },
+ "specular_refocus_above_focal_plane_mm": 240.0,
+ "refocus_below_lens_bottom_mm": 56.2
+}

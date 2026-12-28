@@ -88,12 +88,29 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   procedures 08b; budget-35k/decisions.csv G8 row) is true for the D40 bed only. On T3 the model says 15-20.
 - The door-lift limit (+22 mbar) is the Saginaw door's FEA; it is unknown for the Wiegmann door (C-01).
 
-## C-08 Commissioning marks (PR 508) were worked out for the dump and controller that were not bought
-- PR 508 commissioning/out/marks.md: the calorimeter table (power from the dump's water temperature rise) is at
-  2 L/min: 139.15 W/K, 400 W gives 2.875 K. commissioning/README.md lines 172 and 248 name the EKSMA 990-0820.
-- Bought (PR 294 budget-35k/bought.csv): Kentek TRAP-IT ABD-2CNP, on tap water at 2.84 L/min
-  (shop/jan4-changes/cooling.csv: "wants 2.84 L/min or more above 200 W"). At 2.84 L/min, 400 W gives 2.0 K, so a
-  reading taken against the 2 L/min table reads the laser about 30% low unless the flow is set and measured.
+## C-08 The power check at S2: PR 508 scans a circle into the dump; the dump that was bought needs a parked beam
+- PR 508 (c7437d4) commissioning/README.md section 5: "Scan a closed D10 mm circle at the dump's center, continuously,
+  at 1000 mm/s for the whole hold", 10 % to 100 % power, each hold at least 120 s. Its code does the same:
+  control/ftctl/commission.py dump_circle_layer(d_mm=10.0, v_mm_s=1000.0) "the beam never parks", called by
+  power_ladder(). Both are written for the EKSMA 990-0820 (D66.3 mouth, absorbing cone). Only PR 508 has this code.
+- PR 294 (499a3a4) bought the Kentek TRAP-IT ABD-2CNP instead (budget-35k/bought.csv row L9). README.md section 3.2
+  item 4: under 150 W/cm2 on its target, so a D6.0 mm diverging lens (Edmund 21-027, clear aperture 5.4 mm; row A35 of
+  shop/jan4-changes/optics.csv, on the Jan 4 list) sits about 120 mm above the focal plane and "S2 fires no vectors
+  into the dump"; the beam is parked on the lens to +/-0.5 mm.
+- Every control branch (PRs 294, 508, 510, 556, 562, 649) still has config.py FIELDS[("S2", None)] = D62.1 mm,
+  "the dump's aperture, D66.3 (EKSMA 990-0820)". README.md says it "still has to be redone for the Kentek".
+  PR 508's scan-field check (commissioning/README.md line 342) relies on that D62.1 field.
+- checks/dump_circle.py (my calculation, lens data from the maker's sheet): the beam is 2.36 mm across (1/e2) at the
+  lens plane; PR 508's circle is 3.0 to 5.0 mm in radius there, against the lens's 2.7 mm clear radius. Between 73 %
+  and 100 % of the power lands on the lens's rim and holder, at up to 18 kW/cm2 peak at 400 W, for minutes.
+  A flat face there sends the converging beam back to a focus 56 mm under the f-theta and on up the beam path.
+  Parked and centered, 99.997 % passes (0.01 W on the rim at 400 W; the README's own figure, reproduced).
+- Kentek's listing (read through a search, not the page itself: the site returns 403 to the runner): 0.25 gpm for
+  1-200 W, 0.75 gpm (2.84 L/min) for 201-500 W, 50 psi at most, damage threshold under 150 W/cm2.
+- Also in PR 508: the calorimeter table (commissioning/out/marks.md) is at 2 L/min (139.15 W/K; 400 W = 2.875 K). The
+  Kentek runs on tap water at 2.84 L/min (shop/jan4-changes/cooling.csv), where 400 W = 2.0 K. PR 294's README.md
+  section 3.2 item 4 "Water" still says the dump is last in the series loop at 4.5 L/min; cooling.csv (Dec 19) moved
+  it to tap water. power_ladder() takes the flow as an argument, so the code is right if the flow is measured.
 - PR 508 also writes the field-correction step around SCANLAB's correXion (10 mentions), SCANLAB's tool for RTC
   correction files; the now set drives the head from the scan controller board. To be checked: does the board's
   software take the same correction table.
@@ -105,6 +122,43 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   EN 207 rating for 400 W".
 - The repo gives the laser as 1070 nm (parts.csv); both bands cover it. Open: 2 or 3 pairs, and whether D LB6 is enough for
   the enclosed machine's worst case. Passed to the safety audit; maker's page not readable from the runner yet.
+
+## C-10 Hopper MK-08: the Jan 4 list orders the 35 mm walls; PR 511 made them 60 mm
+- PR 294 cad/ft_model.py hopper=(20, 46, 35), "~30 cm3"; shop/out/jan4.csv rows B0216/B0217 (MK-08a/b, SendCutSend,
+  priority 4) are cut from PR 294's fab/parts.py.
+- PR 511 (cc3a034, Dec 17): hopper_rim=60.0, 46.4 cm3 inside, one fill (about 59 g) doses a 15 mm build (500 strokes
+  of 0.100 g); six rivets instead of four; dose factor 2.0, "the control's dose ... was 1.8x, budgets.py's factor,
+  which no control code doses" (fast_track.py).
+- PR 562 (85ab455) still says MK-08 is 30 cm3 (40 g), dose factor 1.8, "15 mm on the D40: about 50 g. That is over
+  MK-08's 40 g, so it needs one refill, or MK-41".
+- Current: PR 511 for MK-08 and the dose factor (it is the hopper study and it matches the control code). The Jan 4
+  list would cut the short walls unless PR 511 is merged first. Cheap (a few dollars), 4-7 working days.
+- Row names are stale too: MK-08d "Hopper arm, D40 (X-LSM150B, 68 long)", MK-08e "foot on the X-LSM100B carriage".
+  The stage in hand is an X-LSM150A; Zaber's X-LSM stages share one carriage, so this is naming only (to confirm on
+  the stage when it arrives).
+
+## C-11 Leak (pressure-decay) test: three pass marks
+- PR 506 (2837a3a) wiring/GAS.md section 7: plug the exhaust, raise to +5.0 in. w.c. (12.4 mbar); pass = at least 83 s
+  to fall to +3.0 in. w.c. (7.5 mbar), a leak of 0.1 L/min at +10 mbar. "The final pass mark belongs to the
+  commissioning run."
+- PR 510 (bda5bdc) control/README.md monthly checks: "+10 mbar, closed, 10 min, read every 10 s", pass = "decay <= 5
+  mbar, and <= 1.5 x the first month's".
+- PR 505 (59cf1d8) procedures 06b and 08a: "hold the closed box at +10 mbar, log the decay" (no number).
+- My calculation (23.5 L, 860 mbar, leak flow proportional to the square root of the pressure): PR 506's 83 s is
+  reproduced (82 s). A box that just passes PR 506 loses 5 mbar from +10 in 96 s and is at zero in 5.5 min, so it
+  fails PR 510's monthly mark by a factor of about 6 in leak rate (PR 510's mark is about 0.016 L/min at +10 mbar).
+- The gauge on PR 506 (Magnehelic 2010) reads in. w.c.: +10 mbar is 4.0 in. w.c.
+
+## C-12 What PR 562's port needs is drawn nowhere a machinist looks
+- PR 562 changes no file under fab/ or cad/ (checked: git diff of both folders against its merge base is empty). Its
+  D57 port, four tapped holes and two dowel holes in the deck MK-01 and the box floor, and port plate S, live only in
+  build-modules/.
+- fab/parts.py (the same on PRs 294 and 504: fab/ is unchanged from 169c14b to 499a3a4) still draws MK-01 on the
+  Saginaw's studs and MK-07 as the rod gland; PR 504 posts programs for both.
+- PR 504's lathe programs also cover MK-02a/b, MK-04, MK-05 and MK-07, which Xometry made (budget-35k/bought.csv) or
+  which PR 562 replaced (MK-07).
+- PR 517 (4395741) changes fab/parts.py stock (beam tube from 4 x 1/4 in. wall tube turned to 95.25; the 1-3/4 in.
+  square bar) after PR 504 posted its programs from the older stock.
 
 ## Cross-cutting: most branches were written before the now set (Dec 17-19) and still describe the old parts
 Lines each branch ADDED that name a superseded part (count of mentions):
