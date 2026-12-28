@@ -1,0 +1,329 @@
+# FT-1 audit, Dec 26 round, 6 of 8: electrical and cooling
+
+Written 2026-12-28 for issue 665. Report only: no design file, order list or other branch was changed.
+
+**The one-line answer: ready after named changes.** The Jan 4 order can go once the list is merged with the
+install and wiring branches and about a dozen small lines are added (section 3). Two hole tables need a look
+before anything is drilled (the cabinet's back panel and the scan controller's box). The wire list has to be
+regenerated before the cabinet is wired from it.
+
+## 1. The five findings that matter most
+
+1. **The booster pump can put far more water pressure on the laser than its 3.5 bar rating (C1, must-fix).** One
+   small valve, set by hand, is all that holds the pressure down. The pump's own safety valve is set to 17 bar,
+   and the motor holds 6 bar all day. If the valve is stuck or turned the wrong way, the laser's inlet sees 3 to
+   8 bar. Set the valve on a dummy loop before the laser is ever connected, and add a second valve as a backup
+   (about $50, on the Jan 4 order).
+2. **A shorted heater would overheat two thin wires in the cabinet, and no breaker would stop it (E1, must-fix,
+   with E4 and E11).** The heater supply pushes 28 to 36 A into a short for as long as it lasts. The path back runs
+   through two 18 AWG wires that pass 160 °C in under a minute; the 20 A breaker may take minutes or never open.
+   The fix costs nothing: one thick wire from the heater supply's minus to earth. The wire list also draws an
+   older heater bus than the power design, has no fuse on any heater, and the breaker itself has no place on the
+   panel where it fits (E11).
+3. **The oxygen readings may not work as wired (E2 and S1).** Two signals sit on pins that the analog board
+   keeps for its own reset and interrupt, so the board may be held in reset whenever the laser is not emitting,
+   which is the whole purge. Separately, a wire is missing: the three oxygen instruments' supply current gets
+   home only through a USB cable's ground. Both fixes are free, and both must be made before the cabinet is
+   wired.
+4. **The used laser's 30 days are running, and three cheap steps decide whether it is tested safely in time
+   (E6, C3, S5).** It landed Dec 28; the seller's window ends about Jan 27. Order both possible cords on Jan 4
+   instead of holding the cord. Test its water circuit with 2 bar of air before any water goes in. Measure its
+   modulation input before the scan controller's 12 V gate is ever plugged into it.
+5. **The Jan 4 order list and the cooling loop are not what will be built (E9 and C4).** The list is made from
+   the base branch and lacks 29 of the 39 parts that the install and wiring branches mark "now", among them the
+   heater breaker, the terminal blocks for the laser's and scan controller's signals, the Pi's input board and
+   the 18-core station cable. The cooling loop to be ordered exists only as notes in a spreadsheet; the wiring,
+   the supervisor and the procedures each describe an older loop. One run before Jan 4 should merge the lists
+   and draw the loop.
+
+## 2. How the audit was done
+
+- **Scope.** The wire list, supplies, fuses, grounding, plugs, inrush, the 208 V circuit and the laser's cord,
+  the ripple at the scan head, the cabinet's heat and layout; the chiller, booster, relief, flow switch and
+  hoses, and what happens when the water stops; and what connects to the scan controller (not the board).
+- **Branches read.** PR 294 `499a3a4` (the base, and this branch's parent), PR 500 `7fdcf98`, PR 505 `59cf1d8`,
+  PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 517 `4395741`, PR 556 `6b4855a`, PR 649 `24ce205`, PR 653 `43c39a4`.
+  Every head matched the commit named in the task; the task named no commit for PR 653.
+- **Cold first.** The three topic files were written and pushed before any earlier review was opened:
+  [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 was added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
+  [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
+  done by a helper; I then checked their top five items myself (the "second look" at the end of each file).
+- **My own checks.** Thirteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
+  tables and from makers' sheets, with nothing imported from the repo. Makers' sheets were read first-hand:
+  Mean Well, SCANLAB, MCC, Eaton, Omron, WEG, Weidmüller, Procon, Aquatrol, Gems, TEYU, IPG (a sibling laser),
+  Waveshare, Alpha Omega. None is committed here; each file lists its links.
+- **A second, independent way for each must-fix and should-fix.** For the electrical items, a second reader
+  was given six questions and the design files, not my findings; it read the sheets and did its own sums, and
+  agreed on all six (E1, E2, E3, E4, E6, S1). The others have a second calculation, a second search or a named
+  bench test in the table below.
+- **Then the earlier reviews.** The Dec 18 shop review (`shop/rubber-duck-dec18.md`), the assumptions audit
+  (PR 561), the ablation study (PR 564) and the scan controller's reviews (PR 653) were opened only after the
+  cold files were pushed. Every finding is labeled in section 4 and compared in section 5.
+- **Ratings** follow the task. Must-fix: it could hurt someone, damage the laser or head, or the machine can't
+  work. Should-fix: a week or about $500. Everything else is later.
+
+## 3. What to do, by date
+
+**This week, with the laser, head, analyzer and stage in hand:**
+
+| Step | Why |
+|---|---|
+| Read the laser's power inlet (a C14?), the rating of the fuse or breaker beside it, and whether both lines are fused. Photograph every connector on its rear panel and note each one's gender | E6, S5, L9 |
+| Let the crate stand a day at room temperature, then hold 2 bar of dry air or nitrogen on the laser's water circuit for 15 minutes with a gauge. A falling gauge is a leak: tell the seller inside the window | C3 |
+| Ask IPG for the interface description and the water limits for this serial number (Sterling) | S5, C5 |
+| Plug nothing from the scan controller's J3 into the laser until the BNC input's current has been read against voltage, 0 to 5 V, from a bench supply limited to 10 mA | S5 |
+
+**On the Jan 4 order:**
+
+| Line | Why |
+|---|---|
+| Merge the "now" rows of PR 500 `install/bom-rows.csv` and PR 506 `wiring/out/bom-rows.csv` into the list, and drop the base rows they replace (the 20 A main breaker, the 12-core station cable, the 4-hole station box, the Modbus input board) | E9 |
+| The heater breaker F1 (FAZ-B20-1-NA-L-SP) and 10 AWG wire in red, black and green/yellow | E9, E1, E4 |
+| Nine fuse terminals with 5 x 20 mm fuses (Phoenix UT 4-HESI (5X20), 3046032, or the like): eight at 5 A for the heaters, one at 1 to 2 A for the scan controller's 24 V lead | E4, E5 |
+| Both molded laser cords, L6-20P to C13 and L6-15P to C13, once the inlet is confirmed | E6 |
+| The two HDR-150-15 from stock, with their two reverse diodes | E3 |
+| Four valve plugs with a built-in suppressor (or four 1N4007), and two clip-on suppressors for the contactors K1 and K2 | S2, E12 |
+| Two Raspberry Pi Picos, two USB leads and a powered USB hub (or move PR 556's row X01 onto the list) | S3 |
+| The scan controller's reset button, with its optocoupler and cable if it goes at the station | S4 |
+| A second relief valve (set to about 42 psi), a spare ball valve, a push button, a 3/8 in. spring check valve and a compound gauge for the booster's suction: about $120 | C1, C2, C9 |
+| Optional hedges: two FAZ-D6 breakers ($58) in case the head's supplies trip their C6 on inrush; the parts for a filter on each 15 V rail | inrush, E3 |
+
+**Before the cabinet is wired from PR 506's list (Jan 5 to 7 in the break plan):** regenerate the list with
+
+- PR 500's heater bus: 10 AWG to F1, one contactor pole a zone, a fuse a heater (E4);
+- the heater supply's minus bonded straight to PE in 10 AWG, wire `406-3` dropped, wire `201-2` in 14 AWG, and
+  10 AWG bonds from the PE stud to the frame, the box and the laser's earth stud, plus the scan box's strap (E1,
+  E8);
+- one wire from X3:39 to X2:7 (S1) and one from X2:12 to PE (E3);
+- LASER_EMISSION and LIMIT_OK moved off GPIO 16 and 20, with `io-list.csv`, `pinode.py` and its tests (E2);
+- a fuse in the scan controller's 24 V lead (E5), bare wire in the breakers' terminals (E10), the two reverse
+  diodes, and the water string's three missing runs (C4).
+
+**Before drilling or machining:**
+
+- The cabinet's back panel: F1 does not fit on rail C, and the heater supply sits too close under K1 and K2
+  (E11).
+- The scan controller's box: the hole for the reset button or its cable (S4), and a status cable that fits its
+  gland (L1).
+
+**At commissioning:** set each HDR-150-15 to 15.90 V and the Pi's supply to 5.15 to 5.20 V with a meter (E3,
+E7); set the relief on a dummy loop and read the dead-head pressure before the laser is connected (C1); test
+the booster's start in both power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at
+10 % power into the dump, stop the booster and log which trip acts first (C5); scope both rails at the head's
+plug (E3).
+
+## 4. Every finding, with its label against the earlier reviews
+
+Each finding's full text (the place, what goes wrong, how I know, the smallest fix, who and when) is in its
+topic file. "Label" is one of: **new**; **known, open** (an earlier review has it and the design files don't
+yet); **known, fixed**; **differs** (an earlier conclusion that I think is wrong). No finding is known and
+fixed as a whole; three have a fixed part (S3's program, S4's prompt, L7's silkscreen).
+
+### Must-fix
+
+| ID | What goes wrong | Place (commit) | How I know, and the second way | Smallest fix | Who, by when | Label |
+|---|---|---|---|---|---|---|
+| C1 | One hand-set relief valve is all that keeps the booster's pressure under the laser's 3.5 bar. Stuck or set wrong, the laser's inlet sees 3.0 to 8.0 bar; the pump's own relief is set to 250 psi and the motor holds 6 bar without tripping | `shop/jan4-changes/cooling.csv` rows A36, A37, A39; `cooling/layouts.py` (499a3a4) | Procon's model matrix and catalog, Aquatrol's catalog (data sheets); my own hydraulic model (`cooling_hydraulics.py`). Second: I decoded the pump's code separately, worked the motor's power by hand, and scaled the line's drop by hand | Set the relief on a dummy loop, read the dead-head pressure, then connect the laser; a second relief at about 42 psi | Sterling: Jan 4 order. The commissioner: before the laser's first water (about Jan 12) | **new**. The Dec 18 review sets its single relief "with the laser's line on the gauges" |
+| E1 | A heater shorted to its sheath returns 28 to 36 A through two 18 AWG wires (`201-2`, `406-3`). They pass 160 °C in 30 to 60 s; F1 may take minutes to an hour. The drawn earth to the frame is a 20 AWG core | PR 506 `wiring/out/wire-list.csv`, `core-maps.csv` (2837a3a) | Measured on the wire list; Mean Well's sheet; a thermal transient and the adiabatic rule (`elec_heater_fault.py`). Second: the blind reader's own model gives 29 to 86 s to 160 °C | Bond the heater supply's minus to PE in 10 AWG; drop `406-3`; `201-2` in 14 AWG; 10 AWG bonds to the frame and box | PR 506's owner, before the cabinet is wired (Jan 5 to 7) | **new**. The missing frame bond alone is known, open |
+| S5 | The laser's real interface is undocumented. The scan controller's gate is a fixed 12 to 14 V; if this laser's BNC input is a clamped 5 V input, the first connection pushes tens of mA into it | Round 6 `design.py` J3, PR 653 (43c39a4); PR 649 `bring-up/CHECKLIST.md` (24ce205) | IPG's guide for the other generation (data sheet); suspected for this unit. Second: PR 649's checklist confirms the level and has no step that measures the laser first; the whole-machine review reached the same rule | Measure the BNC input from a supply limited to 10 mA before J3 is plugged in; ask IPG for this unit's interface | Sterling, this week; whoever first connects J3 | **known, open** |
+
+Rating notes. C1 and S5 are must-fix because the part at risk is the laser and each fix is one written step;
+by likelihood alone either could be called should-fix. I rated E1 should-fix in the cold pass and raised it
+here: an unprotected conductor that passes 160 °C inside a duct with mains wiring is a fire risk, and the task's
+rule is "could hurt someone". I rated S5 should-fix in the cold pass too; the whole-machine review rates it
+must-fix as an arrival rule, and I agree.
+
+### Should-fix
+
+| ID | What goes wrong | Place (commit) | How I know, and the second way | Smallest fix | Who, by when | Label |
+|---|---|---|---|---|---|---|
+| E2 | LASER_EMISSION and LIMIT_OK are on GPIO 16 and 20, which MCC reserves for the MCC 128's reset and interrupt. The pull-up on GPIO 16 may hold the analog board in reset whenever the laser is not emitting | PR 506 wire list rows `623-1`, `625-1` (2837a3a); `ftctl/hw/pinode.py` on PR 510 (bda5bdc) and PR 556 (6b4855a) | MCC's specification (Table 8) and the library's source (data sheet); the effect is suspected. Second: the blind reader found the same two pins from the same table | Move the two signals to GPIO 5 and 6, or read them on two analog channels. A five-minute bench test shows the effect | PR 506 and PR 556, before the input board is built (Jan 5 to 7) | **new** |
+| E3 | The head's ±15 V. Set to 15.3 V, the head sees about 14.5 V at its 6 A peaks, under SCANLAB's 15.0 V floor. The supplies' midpoint is bonded to nothing | `cad/out/electrical.md` (499a3a4); PR 506 wire list node 901 (2837a3a) | SCANLAB's and Mean Well's sheets; calculated (`elec_head_supply.py`). Second: the blind reader's own resistances give 14.7 to 14.85 V and a set-point window of 15.8 to 16.2 V | Set each supply to 15.90 V with a meter; one wire, X2:12 to PE; scope the rails at the head | Jan 4 order as planned; the rest at wiring and at S1 | set point: **differs** (the Dec 18 review keeps 15.3 V). Bond: **known, open** |
+| E4 | The wire list draws the older heater bus: 12 AWG ahead of F1, both zones through one contactor pole (16.7 A of its 20 A), and no fuse on any heater | PR 500 `install/power.md` §1 (7fdcf98) against PR 506 wire list rows `400-1`, `401-1`, `402-1` (2837a3a) | Measured on the two files. Second: the blind reader lists the same five differences | Regenerate the list from PR 500; a 5 A fuse a heater | PR 506 with PR 500, before wiring; fuse terminals on Jan 4 | **new**. Leg protection alone is known, open |
+| E6 | The laser's cord is on hold, and it gates the laser's test inside the seller's 30 days | `shop/jan4-changes/power.csv` row "L1 (new)" (499a3a4); PR 500 §2a (7fdcf98) | Measured on the files; the cord's short-circuit and overload sums (`elec_laser_circuit.py`). Second: the blind reader's sums match (57,200 A²s; 68 °C at 20 A) | Read the inlet now; order both molded cords on Jan 4 | Sterling; Facilities for the breaker and receptacle | **known, open**. The Dec 18 review holds the cord until Facilities answers; I would order both now, for $32 more |
+| E9 | The Jan 4 list lacks 29 of the 39 "now" parts of PR 500 and PR 506 (about $1,200), and buys a 20 A main breaker where PR 500 changed it to 15 A | `shop/out/jan4.csv` (499a3a4) against PR 500 `install/bom-rows.csv` (7fdcf98) and PR 506 `wiring/out/bom-rows.csv` (2837a3a) | Measured: `elec_orders_vs_design.py`. Second: `git merge-base` shows neither branch is in PR 294, and a text search of the lists for the parts' names finds none | One run that merges the rows and drops the replaced ones | The Jan 4 list's owner, before Jan 4 | **new** |
+| S1 | The three oxygen instruments' 0 V and the Pi's ground have no wire to the control 0 V. About 0.5 to 0.7 A returns through the USB-RS485 adapter's ground; pull that plug and the instruments go off | PR 506 wire list nodes 201, 206, 709, 219; `terminals.csv` X2:16, X3:39-41 (2837a3a) | Measured: a graph of the wire list and bridges (`scanio_ground_graph.py`). Second: I traced the same nodes by hand first, and the blind reader found the same gap | One 18 AWG wire, X3:39 to X2:7 | PR 506's owner, before wiring | **new**, and **differs**: three reviews took the tie as drawn (wire 206's note says so; no row does it) |
+| S2 | The valve coils have no diodes. The scan controller's IN2 hangs on one coil's switched side and sees about -276 V for 0.4 to 1.5 ms at each switch-off, across a 200 V resistor | PR 506 wire `524-2` (2837a3a); round 6 `design.py` R42 (43c39a4) | Calculated (`scanio_coil_kick.py`); the valve's cut sheet. Second: my own hand sum gives the same figures, and rounds 5 and 6 of the board's review give 1.2 to 2.1 kV for the unclamped case | A suppressor plug or a diode on all four valves | PR 506's owner; Jan 4 list | **known, open**. One earlier line, "The input survives it", I think is wrong; the reviews ask for the diode at one valve |
+| S3 | Nothing on an order list makes the host beat, so the scan controller's permit can never set | PR 556 `control/xy2-100/host-beat/README.md` (6b4855a); `shop/out/jan4.csv` (499a3a4) | Measured: no list names a Pico or a hub. Second: PR 556's own row X01 is marked "not on the order list" | Two Picos, two leads, a powered hub on Jan 4 | The Jan 4 list's owner | **known, open** (the program part is fixed on PR 556) |
+| S4 | The scan controller's PERMIT RESET is inside a box under six screws; no button, hole or cable exists for it | PR 653 `enclosure/README.md`, round 6 `design.py` J9 (43c39a4); PR 556 `ftctl/scanctl.py` line 228 (6b4855a) | Measured on the files. Second: `ROUNDS.md` item 11 lists it as open | Decide the place (the board's review chose the station, through an optocoupler in the box), then add the hole, button and cable | The enclosure's owner, before the box is machined | **known, open** (the prompt is fixed). My cold fix, a button in the box's wall, was the option the review had turned down |
+| C2 | The booster may never start: its power relay is fed through the chiller's alarm contact, and a stopped pump of this type blocks the chiller's flow | `shop/jan4-changes/cooling.csv`, the power relay row (499a3a4); PR 505 `procedures/06f-lockout-tagout.md` (59cf1d8) | Procon's and TEYU's documents; the outcome is suspected. Second: the logic re-read by me; a ten-minute bench test settles it | The bench test on arrival; a push button and a check valve on Jan 4 (about $20) | Sterling: Jan 4. The commissioner: on arrival | **new** |
+| C3 | The used laser's water circuit gets no pressure test after December freight | PR 505 `procedures/01-receiving.md` line 115 (59cf1d8) | Measured on the file; whether it froze is suspected | 2 bar of air for 15 minutes before any water | Whoever unboxes the laser, Dec 29 to Jan 5 | **new**. The freeze risk itself is known, open |
+| C4 | Loop R has no drawing, wiring or commissioning steps; four branches describe four older loops. The wiring puts the flow switch in the head's return | `cooling/layouts.py`, `cooling/series.md` (499a3a4); PR 500 `install/chilled-water.md` (7fdcf98); PR 506 `field-cables.csv` (2837a3a); PR 510 `supervisor.py` (bda5bdc) | Measured on the files. Second: a search of five branches for "booster", "Aquatrol" and "FS-380" finds them only on PR 294 | One page before Jan 4: the loop in order, the fittings by part number, the three missing wire runs, the start-up order | A run on the cooling thread; Sterling approves | **known, open** |
+| C5 | The flow switch proves 1.2 to 2.3 L/min, 35 to 65 % of the laser's minimum, and acts only through software, only while armed | `shop/jan4-changes/cooling.csv` row A40 (499a3a4); PR 510 `ftctl/supervisor.py` lines 395-403, `faults.py` line 71 (bda5bdc) | Gems' sheet; calculated. Second: the code re-read by me | Put the switch and meter in the laser's return; at 10 % power, stop the booster and see which trip acts | The person bringing up the laser, at S2 | **known, open**. That it acts only in software while armed is new |
+
+Three of these (S3, S4 and E9's missing parts) are of the kind "the machine can't arm or be built until it is
+done". I rated them by what a late fix costs, an ordering cycle, because nothing is damaged. The whole-machine
+review rates the host beat and the reset must-fix.
+
+### Later
+
+| ID | What | Smallest fix | Label |
+|---|---|---|---|
+| E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head | Scope the rails at the head; have filter parts on hand | **known, open** (rated should-fix by the whole-machine review) |
+| E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it | A 1 to 2 A fuse in that lead now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
+| E7 | The Pi 5 on a plain 5 V supply limits its USB ports and may throttle; its boot settings (`dtoverlay=spi0-1cs` and three more) are in no file | Set the supply to 5.15 to 5.20 V; one checked-in config file | **new** |
+| E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables | A 10 AWG bond between their earth studs | **differs**: the installed review accepts the lead's shield as the join |
+| E10 | The wire list puts ferrules on the breakers, which Eaton advises against | Bare stranded wire, to the leaflet's torque | **new** |
+| E11 | F1 does not fit on rail C (2.6 mm into the heater supply, 1.8 mm into the duct); K1's and K2's lower terminals are 11.6 mm above the heater supply; the G9SE fills its bay | Check each device's height in PR 506's next pass, before the panel is drilled | **differs**: the Dec 18 review's "The cabinet's layout holds them" was a check along the rails |
+| E12 | K1's and K2's 24 VDC coils (5.8 W each, WEG's catalog) are switched off by small relay contacts with no suppressor: contact wear and noise beside the controllers' wiring | Two of WEG's plug-in suppressors on the Jan 4 order | **known, open** (the installed review asks for one on every coil) |
+| L1 to L10 | The status cable is too thick for its gland; the laser harness is undrawn; a second 0 V to PE bond at the board; one head plug's gender open; the analyzer's alarm relay is not fail-safe as shipped; a 5 V input on a 24 V strip; the USB lead's route; two DE-9 plugs that can be swapped; no I/O list rows for the board's edge | see `scan-io-cold.md` | L10 **new**; the others **known, open** (L7's silkscreen is fixed; on L3 the installed review would keep the 0 Ω link and write the second bond down, which is as good) |
+| C6 | With default settings the chiller's own alarm comes 7 to 11 minutes after it stops chilling; the water passes 25 °C in 2 to 3.4 | Constant-temperature mode; alarm at 3 K over | **new** |
+| C7 | The CW-6000 at the chosen seller may be a 220 V unit or sold out | Order only on the seller's word for voltage, current and pump | **known, open** |
+| C8 | The dump's flow switch has no input to land on; its tap-water hoses bring an unlimited supply into the box | Attend the test; braided hose; a tray | **known, open**; the flooding point is new |
+| C9 | The booster draws 9 L/min through the chiller's pump; the CW-5200's smallest pump leaves the suction at Procon's limit | A compound gauge on the suction; ask which pump | **new** |
+| C10 | Water chemistry is undecided, and the pump's carbon fines go to the flow switch and laser | Read both manuals before the first fill; a filter after the pump | **known, open**. The Dec 18 review's strainer "which also guards the laser" is on the suction side, ahead of the pump: **differs** |
+| C11 | Small data corrections (the power relay's input is 3.3 to 48 V by its maker, not 3 to 60 V) | Correct the rows | **differs**, trivially |
+
+## 5. Compared with the earlier reviews
+
+A helper matched every finding against the four reviews and checked each quote word for word; I then read the
+passages behind the labels that matter.
+
+- **Count.** Of 39 items (E3 in three parts; L5 folded into E3), 13 are new, 22 are known and still open, and 4
+  turn on an earlier conclusion that I think is wrong (E3's set point, E8, E11, C11), with S1, S2 and C10 each
+  holding one such point besides. None is known and fixed.
+- **Almost nothing the earlier reviews asked for has reached the design files.** PRs 500, 505, 506 and 510
+  last changed on Dec 18. Apart from program changes on PR 556 and the board's silkscreen, the reviews' items
+  are still open: no beat Pico, hub, coil diode, reset button or fused scan controller lead is on a list or a
+  drawing.
+- **Earlier conclusions I think are wrong.**
+  - *The head's set point.* "Set each HDR-150-15 to about 15.3 V" (Dec 18 review). Two separate calculations
+    give about 14.5 to 14.85 V at the head at its peaks from that setting. 15.9 V is the middle of the window.
+  - *The Pi's ground.* Round 5, round 6 and the whole-machine review each say the Pi's ground is tied to the
+    control 0 V, citing wire 206. Wire `206-5` joins X2:16 to the analog board's ground and its note claims the
+    tie, but X2:16 is not bridged to X2:5-8 and no other row makes it. The installed review's bench test
+    ("USB under 20 mA") would have shown it: I expect about 0.5 to 0.7 A there.
+  - *The coil kick.* "The input survives it" (installed review). Rounds 5 and 6 and my sums say the resistor
+    is over its voltage rating at every switch-off.
+  - *The cabinet's layout.* "The cabinet's layout holds them (model)" (Dec 18 review). Along the rails, yes; up
+    and down, F1 does not fit and three devices have no room for their wires.
+  - *The strainer.* It is on the booster's suction, so it does not guard the laser from the pump's own fines.
+- **Where an earlier review was right and my cold pass was not.**
+  - E1: I first wrote that no wire joins the cabinet's PE to the machine's metal. The field cables' green and
+    yellow cores do (20 AWG to the gantry). The finding now says no conductor sized for the fault exists.
+  - E2: my first evidence about the library's start-up routine was wrong; MCC's specification is the evidence.
+  - E6: I wrote that a no-emission check of the laser needs no water. Nobody knows that; the Dec 19 questions
+    ask IPG.
+  - S4: my fix (a button in the box's wall) is the one the board's review had already turned down.
+- **In the earlier reviews, in my topic, and not found by my cold pass.** I checked each against the files:
+
+  | Item | Where it stands |
+  |---|---|
+  | A reversed plug on the scan controller's 24 V lead shorts the cabinet's 24 V through the board's ground and PE | Open: no fuse in PR 506 or PR 649. Now in E5 and on the Jan 4 lines above |
+  | The laser's label reads 1/N/PE; on a 208 V two-pole circuit both of its terminals are live | PR 500 §2a has the rule (switch off at the two-pole disconnect). Reading whether both lines are fused is now in E6 |
+  | A suppressor on every coil | Open. S2 covers the valves; E12 the contactors. The interface relays' coils are covered: the output modules that drive them have a free-wheeling diode (Weidmüller's sheet) |
+  | The scan box's PE strap is in no wire list, and 0.5 m can't reach | Open; listed with E1's bonds |
+  | The two reverse diodes for the ±15 V pair | On the Jan 4 list; not in the wire list |
+  | Circuit B's margin | Not re-derived in a script. My rough sum is about 8 A for the cabinet at warm-up with the head at peak, and about 14 A with the PC and the stage supply on the same circuit, against PR 500's 15.2 A |
+  | GFCI and earth leakage on the laser's circuit | Open; PR 500 §4 asks for the measurement on day 1 |
+  | Whether water must flow whenever the laser is powered | Open with IPG; E6's third step now says so |
+  | The head's bench test inside its own return window needs the two 15 V supplies | They are not bought. Mouser had 38 in stock on Dec 28; order on Jan 4 |
+
+## 6. Checked and found fine
+
+Electrical (details in `electrical-cold.md`):
+
+- PR 500's inrush data match Mean Well's sheets, and its plan (close the breakers one at a time, a D-curve if
+  one trips) is right. My own margins are 3.4, 8, 19 and 4; the head supplies' breaker is the tight one.
+- Circuit A's voltage (203 to 207 V at the laser; 193 V on a low service) and its breaker arithmetic hold.
+- The cabinet's heat: about 140 W, 28 K over the room at warm-up with the back against the frame, 16 K held.
+  Fine for every supply; the Pi 5 is the first part to watch.
+- F1 carries the heaters' 16.7 A in a warm cabinet: Eaton gives a 20 A FAZ 19.2 A at 50 °C.
+- Every Pi header pin in the wire list is the GPIO its row names, and all 18 signals match `ftctl`'s pin map.
+  No output that opens a valve or enables heat is on a pin the Pi pulls up at boot.
+- The head's POWER IN pins match SCANLAB's sheet. The HDR-150-15 gives 8.55 A at 115 VAC, enough for 6 A peaks.
+- The thermocouples: the plate's, the limit's and the block's each go straight to their own instrument, and the
+  two on the MCC 134 are separate probes. None is shared.
+- The analog inputs: each 250 Ω shunt sits at the analog board between its channel and AGND, so S1's stray
+  return current does not shift the readings. An open shunt puts at most the instruments' 24 V on an input
+  rated ±30 V powered and ±20 V unpowered.
+- The output modules (Weidmüller 8937920000) are optocouplers (the maker's sheet), so they do not tie the Pi's
+  ground to the control 0 V.
+- The thinnest field cable, the vibrator's 0.14 mm² pair into the process box, is fed from the 12 V converter,
+  which limits at 2.75 to 3.75 A (Mean Well). It runs about 30 to 40 K warm at that (estimate).
+- The door is bonded, and the door's controllers clear what is behind them by 53 mm or more.
+- The cabinet's cord, plug and gland fit each other; the gland is at the top of its range.
+
+Cooling (details in `cooling-cold.md`):
+
+- With the relief working at 35 psi the laser gets 3.6 to 5.9 L/min at 1.7 to 2.6 bar, inside IPG's window in
+  every case swept; a blocked laser line reads 2.6 to 3.5 bar. The change from 45 to 35 psi was right.
+- The relief valve's size and kind, the flow switch's part and rating, the chiller's alarm contact (it opens on
+  power loss, by TEYU's table), and circuit C's load (15.1 A with a 110 V CW-6000 and the booster).
+- The hose: Parker's 801 Push-Lok in 3/8 in. is rated 350 psi, ten times the working pressure and above the
+  17 bar worst case (the maker's published rating, read through a search summary).
+- Condensation: a 22 °C set point is far above any winter dew point in the room.
+- The head: its branch never sees more than the relief's pressure, and losing its flow costs drift, not damage.
+
+Scan controller connections (details in `scan-io-cold.md`):
+
+- J2 agrees with SCANLAB's sheet on all 25 pins; the XY2-100 cable on the change list is right.
+- Round 6 has the same connectors and pins as rev A at the board's edge, so PRs 506, 556 and 649 still fit it.
+- A cut wire or a dead supply reads as "not OK" on each of IN1 to IN3, and a dead head faults either way.
+
+## 7. What I could not check
+
+- **The laser itself:** its manual, its interface, its input fuse, its water limits and pressure drop, its
+  earth leakage and inrush. No document for the 2015 EOS unit is public. C1's 3.5 bar is a sibling model's
+  figure and the repo's reading of the label.
+- **The hurrySCAN 25's own manual.** The supply limits are from the 10 mm head's manual; the blind reader
+  could not get either, so the ripple limit and the "ground to PE" rule rest on my reading alone.
+- **The MCC 128's own pull-down on GPIO 16 and its interrupt pin's idle level** (not published): E2's effect
+  needs the bench test.
+- **TEYU's flow-alarm delay and how much leaks past a stopped Procon:** C2's outcome needs the bench test.
+- **The chiller seller's pages** (the runner was refused twice), the flowmeter's pressure rating, SCANLAB's
+  water data for the head, and the dump's sheet.
+- **Facilities' answer on circuit A**, and whether IPG or the sellers have answered since Dec 19: nothing is
+  recorded in the files.
+- **The safety chain's wiring** (the G9SE, the door and lid switches, the laser's interlock): left to the
+  safety audit.
+- Nothing here was measured on hardware. Every "calculated" figure is a model with stated inputs.
+
+## 8. For the other audits
+
+- **Safety.** The Jan 4 list's station box, door switches and station cable are older than PR 506's (E9). The
+  block heater's zone has no hardware limit of its own: the CN708 reads the plate's thermocouple only (PR 510
+  `control/io-list.csv` T-05, T-06). COOLING_FAULT has no hardware action and is raised only while armed (C5).
+  If the EOS laser has no "emission on" output, the emission lamps have no source (S5). From the earlier
+  reviews, not checked by me: 0 V on the laser's analog line may be 10 % power, and the hardware
+  emission-enable input is not wired.
+- **Powder safety and the process box.** Until each heater has its fuse, the heater leads inside the box are
+  behind a 20 A breaker and a 36 A source (E4). The dump's tap-water hoses run into the box (C8).
+- **Gas and oxygen.** The trace analyzer's alarm relay is not fail-safe as shipped, and its instrument-fault
+  relay is not wired (L6). The three valves on the Jan 4 list take DIN plugs where PR 506 draws conduit (S2).
+- **Firmware.** E2's pin moves need `pinode.py` and its tests. The fault text and `now_set()` describe the old
+  cooling loop. The Pi's boot settings are in no file (E7). The head's STATUS is sampled 100 ns after the
+  clock's edge, and the round trip sums to 126 to 290 ns from data sheets (suspected; see `scan-io-cold.md`).
+- **Procedures.** `06f-lockout-tagout.md` powers the chiller before the cabinet, the order that may lock the
+  booster out (C2). `06a-operating-sop.md` says a chiller leak stops the laser on its flow switch; on a pumped
+  loop a leak after the switch does not, until the tank is empty (about 80 s).
+- **Orders and schedule.** The break plan wires the cabinet on Jan 5; the Jan 4 list's own notes put the
+  cabinet's parts in hand about Jan 7 and the Pi about Jan 12 to 13. `io-list.csv` T-01 names one cartridge
+  heater and `parts.csv` H1 buys another: check the lead gauge of the one bought before choosing the fuses.
+  The cooling fittings (row A41) have no part numbers.
+
+## 9. Files in this folder
+
+| File | What it is |
+|---|---|
+| `electrical-cold.md` | E1 to E12 in full, with the blind reader's check |
+| `cooling-cold.md` | C1 to C11 in full, with my second look at C1 to C5 |
+| `scan-io-cold.md` | S1 to S5 and L1 to L10 in full, with my second look at S1 to S5 |
+| `checks/elec_wirelist_check.py` | the wire list against the Pi's header, the HATs' pins and each source's current |
+| `checks/elec_heater_fault.py` | the heater fault: wire temperature against time, two ways |
+| `checks/elec_head_supply.py` | the head's voltage window, the cable's drop and the ripple |
+| `checks/elec_laser_circuit.py` | circuit A's voltage, the cord's protection, inrush margins, the cabinet's heat |
+| `checks/elec_node_pieces.py` | the wire list's nodes and the Pi's signals against `ftctl` |
+| `checks/elec_orders_vs_design.py` | the "now" parts of PR 500 and PR 506 against the Jan 4 list |
+| `checks/elec_cabinet_layout.py` | room above and below each device on the back panel |
+| `checks/scanio_pinmap.py`, `scanio_ground_graph.py`, `scanio_coil_kick.py` | the head's connector, the 0 V graph, the coil's kick |
+| `checks/cooling_hydraulics.py`, `cooling_thermal_circuit.py`, `cooling_second_look.py` | the loop's pressures and flows; warm-up times and circuit C; the hand checks of C1 |
+| `checks/out/` | each script's saved output |
+
+The scripts that read design files take the paths as arguments (CSV and JSON tables, and round 6's netlist);
+the others hold their inputs, with each source named beside the number. Each one's header says how to run it.
+
+**Where the pass was not fully cold.** The design files themselves cite the Dec 19 review in places (the change
+lists' notes, the header of `cooling/series.md`), and the helpers read those files. The scan controller pass
+met three pointers to earlier reviews, listed in its file. One of my own text searches showed a single table
+row of the Dec 18 review before the comparison began. None of these supplied a finding.

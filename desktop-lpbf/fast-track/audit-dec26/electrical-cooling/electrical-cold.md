@@ -11,6 +11,7 @@ PR 653 `43c39a4`. Every listed head matched the commit in the task.
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
 `elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`. Makers' sheets read for this pass are listed at the end.
+E12 and five lines under "Checked and found right" were added after the comparison with the earlier reviews.
 
 **Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
 cabinet's parts in hand about Jan 7 and the wiring step's late date at Jan 19, so the wire list's changes have a
@@ -143,9 +144,11 @@ findings; its report is summarized at the end.
 - **Where:** PR 500 `install/power.md` §1 (7fdcf98): F1 a 20 A breaker, 10 AWG from the supply to F1, each zone
   through its own pole of K1 and K2. PR 506 wire list (2837a3a): `400-1` is 12 AWG, both zones go through pole 1 of
   K1 and K2 (`401-1`, `402-1`, twin ferrule at K2:2), and its README calls F1 "the heater fuse".
-- **What goes wrong:** the cabinet gets wired from the list. One contactor pole then carries 16.7 A of its 18 A DC-1
-  rating and breaks it at every E-stop, and the 12 AWG lead ahead of F1 carries the supply's 36.5 A limit until F1
-  opens (172 °C after an hour in the same model as E1).
+- **What goes wrong:** the cabinet gets wired from the list. One contactor pole then carries 16.7 A and breaks it
+  at every E-stop, and the 12 AWG lead ahead of F1 carries the supply's 36.5 A limit until F1 opens (172 °C after
+  an hour in the same model as E1). The pole's rating: PR 500 gives 18 A in DC-1, which I first repeated. WEG's
+  catalog (page 36) gives the CWB12 20 A a pole in DC-1 at 24 V; 18 A is its DC-3 figure. So one pole for both
+  zones is at 84 % of its rating, not 93 %, and a pole a zone at 42 %.
 - **The heater legs stay open in both.** PR 500 says "the heater legs need a look" and passes it to the wiring run;
   the wire list bridges X3:1–4 and 9–12 with no protection a leg. Each leg is one cartridge at 2.1 A on 18 AWG
   extensions and the cartridge's own thin leads, behind 20 A and a 36.5 A source, inside the powder box.
@@ -319,6 +322,27 @@ findings; its report is summarized at the end.
 - **Checked and fine in the same run:** the door's controllers clear what is behind them by 53 mm or more with
   the door shut.
 
+### E12. The contactors' coils have no suppressors (later)
+
+Added after the comparison with the earlier reviews: the installed review of the scan controller asks for "a
+suppressor on every coil", and S2 covers only the valves.
+
+- **Where:** PR 506 wire list (2837a3a): `320-1` (the HEAT_EN relay's contact KA6:14 to K1's coil) and `212-1` (the
+  CN708's relay contact to K2's coil). No suppressor, diode or snubber is in the wire list, the README or
+  `wiring/out/bom-rows.csv`.
+- **What goes wrong:** each WEG CWBS12 coil is 5.8 W at 24 VDC (about 0.24 A) and is switched off by a small relay
+  contact. With nothing across the coil the contact arcs at every switch-off, and the edge runs in the duct beside
+  the controllers' and the Pi's wiring. The usual results are a shorter life for the CN708's and the interface
+  relay's contacts and an occasional reset of a controller. Nothing is damaged at once.
+- **How I know:** measured on the wire list; WEG's CWB catalog (page 7 for the coil's power, page 21 for the
+  plug-in suppressors: varistor VRBE49 for 12 to 60 V, diode DIBC33, diode with Zener DIZBC26). WEG notes that
+  the plain diode makes the contactor six times slower to open and the Zener type four times; for heaters either
+  is acceptable, and the varistor costs the least time.
+- **What is already covered:** the eight output modules (Weidmüller 8937920000) have a free-wheeling diode on
+  their load side (the maker's sheet), so the interface relays' own coils are suppressed.
+- **Smallest fix:** two plug-in suppressors on the Jan 4 order, clipped onto K1 and K2.
+- **Who and when:** the Jan 4 list's owner; fitted at wiring.
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -335,6 +359,19 @@ findings; its report is summarized at the end.
   software takes them. ARGON, ARGON_LOW, VENT, TRACE_SAMPLE, VIBRATOR, HEAT_EN and BEACON are on GPIO 17, 27, 22,
   23, 24, 25 and 18, all pulled down: no valve opens and the heaters stay off. Only LEDS (GPIO 4) may light.
 - **The door is bonded** (`PE-4`), and so are the cabinet's body and the shield bar.
+- **F1 carries the heaters in a warm cabinet.** Eaton's table gives a 20 A FAZ-NA 19.2 A at 50 °C and 18.8 A at
+  55 °C; the eight heaters draw 16.7 A, and only at warm-up.
+- **The thermocouples are not shared.** The plate's goes to its SOLO, the limit's to the CN708 and the block's to
+  its SOLO, each its own ungrounded type K probe; the MCC 134's channels 2 and 3 take two more probes (PR 506 wire
+  list and `control/io-list.csv` T-01 to T-08).
+- **The analog inputs' shunts sit at the analog board** (wires `701-1` to `703-1`, each "250 ohm ... shunt
+  (CH0-AGND)"), so the stray return current of S1 does not shift the oxygen readings. MCC gives the inputs
+  ±30 V powered and ±20 V unpowered; an open shunt would put at most the instruments' 24 V on one.
+- **The output modules do not tie the Pi's ground to the control 0 V.** Weidmüller's sheet for 8937920000 gives
+  them an optocoupler, with more than 3 mm between control and load sides.
+- **The thinnest field cable** is the vibrator's 0.14 mm² pair, which runs into the process box. It is fed from the
+  12 V converter (a DDR-30G-12), which limits at 110 to 150 % of 2.5 A (Mean Well's sheet): at 3.75 A that pair
+  runs about 30 to 40 K over its surroundings (estimate).
 
 - **Circuit A's numbers in PR 500 §2a** hold in my own arithmetic: 203 to 207 V at the laser on a nominal 208 V
   service (100 ft of 12 AWG and a 6 ft cord, 10.5 A), 193 V if the service is at the bottom of ANSI C84.1's Range
@@ -416,3 +453,6 @@ pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere
 | Eaton FAZ-NA catalog (AutomationDirect's copy) | https://cdn.automationdirect.com/static/specs/eatonfazna.pdf | trip points, ambient derating, wire sizes, the note on ferrules |
 | AutomationDirect's drawings for FAZ-B20-1-NA-L-SP and CWBS12-33-30C03; Omron's G9SE data sheet (the dimension drawing) | https://cdn.automationdirect.com/static/drawings/2d/FAZ-B20-1-NA-L-SP.pdf, https://cdn.automationdirect.com/static/drawings/2d/CWBS12-33-30C03.pdf, https://www.farnell.com/datasheets/2548570.pdf | heights, widths and depths for E11 |
 | Phoenix UT 4-HESI (5X20), 3046032 | Mouser's API (stock, price); distributors' listings (pitch 6.2 mm, 6.3 A, to 6 mm²) | a fuse terminal for the heater legs |
+| WEG CWB contactors catalog (50041278), pages 7, 21 and 36 | https://static.weg.net/medias/downloadcenter/h10/h7f/WEG-CWB-contactors-50041278-en.pdf | the DC coil's power, the plug-in suppressors, DC-1 and DC-3 currents a pole |
+| Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) data sheet, a distributor's copy | https://asset.conrad.com/media10/add/160267/c1/-/en/000505475DS02/datasheet-505475-weidmueller-ssr-8937920000-01-a-switching-voltage-max-24-v-dc-1-pcs.pdf | optocoupler, control to load side spacing, the load side's free-wheeling diode |
+| Mean Well DDR-30 spec | https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF | overload: 110 to 150 %, constant current |
