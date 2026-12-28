@@ -27,7 +27,9 @@ chamber window with no ship date; it leaves out the powder and 39 lines from ope
 | Does it fit under $35,000? | the list added up again from the CSV, plus what it leaves out, less every cut an open PR has decided, counted once at the level of list lines (`checks/budget_check.py`, `checks/merge_estimate.py`); nothing taken from `budget-35k`'s scripts | `out/budget.md`, `out/merge-estimate.md`, section 5 |
 | What sets first tracks and first tensile bars? | an activity network written for this audit (`checks/schedule_model.py`); it imports none of the repo's schedule scripts and takes only the design's inputs (which step needs which part, hours a step, each row's lead) | `out/schedule.md`, `out/schedule.json`, section 6 |
 | Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
+| Can the office place each line as it is written? | every line to buy put under the first thing that would stop an order: a hold, no vendor, a file to upload, a vendor that does not sell that way, no part number, no stock, the wrong part (`checks/orderable.py`) | `out/orderable.md`, section 3.8 |
 | Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
+| Do the shop's pieces and the assembly fit in the same people's hours? | each shop piece's hours (the design's own, `out/shop-hours.json`) and the eleven assembly steps leveled day by day against one pool of person-hours and the machines' hours (`checks/people_check.py`) | `out/people-check.md`, B20, section 6 |
 | How much do the dates lean on what is not known, and what is each action worth? | the same network run 2,000 times with leads, hours and the offices' answer times sampled, each action switched on and off on the same draws (`checks/schedule_mc.py`) | `out/schedule-mc.md`, section 6 |
 
 Line numbers below are lines of `shop/out/jan4.csv` at `499a3a4` (the header is line 1).
@@ -53,7 +55,7 @@ What could not be checked:
 ## 2. Findings
 
 No finding here is rated must-fix: nothing in the buying or the schedule can by itself hurt someone or damage
-the laser or the head. Sixteen are should-fix (each costs a week or about $500 if left), and three are later.
+the laser or the head. Seventeen are should-fix (each costs a week or about $500 if left), and three are later.
 Each should-fix was confirmed a second, independent way; the second way is named in its entry.
 
 | id | rating | finding | against the earlier reviews | fix by |
@@ -74,6 +76,7 @@ Each should-fix was confirmed a second, independent way; the second way is named
 | B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14 | known and still open | this week |
 | B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 |
 | B19 | should-fix | The two thermocouples of the laser's power check are made to order in four weeks, and its flow sensor takes 20 days; the list gives both 3 to 10 working days | new | Jan 3 |
+| B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's hours are confirmed; with the shop and the assembly on one pool of people, first tracks is 2 working days later with four people and 10 with two | known and still open; the leveled dates are new | Jan 4 |
 | B12 | later | Wrong parts, pack sizes and changed prices on smaller lines (section 3.3) | new | with the order |
 | B13 | later | The office would place about 67 vendor orders on one day | new | with the order |
 | B15 | later | `scripts/vendor_api.py digikey` fails: the stored Digi-Key id and secret each carry one stray leading character | new | any time |
@@ -480,6 +483,37 @@ model: every day the stock is late, first tracks are a day late.
 - **Who:** the list's maintainer, with Sterling's OK. **By:** Jan 3; sooner if the Digi-Key parts of B8 go on a
   card this week, since these can ride that order.
 
+### B20. The dates assume four students at 4 hours every class day (should-fix; added in the fourth pass)
+
+- **Place:** `shop/break_plan.py` (`PEOPLE` and `TERM_DAYS`: "Winter semester from Jan 6: everyone has classes, so
+  the plan assumes a class day (4 h) each, to confirm"); `shop/break-plan.md` ("From Jan 6 the plan gives each
+  person 4 h a day around classes", with the question "Which days and hours can you be in?" still open);
+  `shop/out/jan4-v2.md`'s dates rest on it. My own model in section 6 is more generous still: it gives every step
+  16 person-hours a day whatever else is under way, and has the shop's pieces done in a fixed four days.
+- **What goes wrong:** the work to first tracks is 163 person-hours at the design's expected hours: 62 in the
+  shop (S1's, S2's and FT-0's pieces, with Xometry's five and the flat pieces bought) and 101 of assembly and
+  checks. About 140 of them cannot start before the stock and the frame land on Jan 12 to 14, and four people at
+  4 h give 144 person-hours in the nine working days from Jan 12 to Jan 25. Leveled against one pool of people,
+  first tracks is **Wed Jan 27**, two working days after the model's Jan 25, and every working day from Jan 12
+  on is full. With three people it is Jan 29 (+4). With two it is **Mon Feb 8 (+10)**, and the first bars
+  **Thu Mar 4 (+16)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
+  four people and move the bars nine. Nothing in the repo records an answer from any of the four on their
+  hours in the term.
+- **How I know:** simulated. `checks/people_check.py` levels each shop piece's CAM, machine and bench hours
+  (`fab/out/hours.csv` as the Jan 4 plan routes them, dumped to `out/shop-hours.json`) and the eleven assembly
+  steps against one pool of person-hours and the machines' 7 h a day, day by day, with this audit's arrival
+  dates; `out/people-check.md`. With no limit on people it gives Jan 22, so four people cost three working
+  days against unlimited hands, one of them already inside the model's fixed shop days.
+- **Second way:** by hand: 163 h at 16 h a day is 10.2 full working days for four people and 20.4 for two; 20.4
+  working days from Jan 4 end on Feb 2 with no waiting for anything. And the repo's other planner
+  (`fab/out/plan.md`, with older routes) has FT-0's pieces done on working day 5.9 with three people, 8.7 with
+  two and 17.3 with one.
+- **Smallest fix:** ask each of the four for the hours they can give each week from Jan 6 to Feb 12, and put the
+  answers in the plan in place of 4 h a day. If they come to less than about 12 person-hours a day, decide
+  before the list goes in which pieces to buy rather than make: T3's pieces are 73 of the shop's 151 hours and
+  set the first bars, and a bought piece has to be on the Jan 4 list (and under the cap, B9).
+- **Who:** Sterling asks; the four answer. **By:** Jan 4, because it changes what is ordered.
+
 ### B12, B13 and B15 (later)
 
 - **B12. Smaller lines:** section 3.3 lists them. The ones that would stop an order: Fastenal 33163 (line 92)
@@ -645,6 +679,28 @@ working days (a stock item elsewhere; B12). The safety contactors land exactly o
 seven are inside their slack. A page with no lead text is not in this count: for 80/20, McMaster, Bolt Depot and
 Speedy Metals the list's lead is the vendor's general statement, not a line's.
 
+### 3.8 Can the office place each line as written? (fourth pass)
+
+From `out/orderable.md` (`checks/orderable.py`): each of the 384 lines to buy, counted once under the first thing
+that would stop the office from placing it from the list alone.
+
+| | lines | list value |
+|---|---:|---:|
+| can be placed as written | 233 | $13,419 (52 %) |
+| held, to be decided or dropped by a note or decision in the repo (B5, B6, B14, B16) | 17 | $4,385 |
+| the vendor named does not sell that way: a maker, an unnamed distributor, an account or a quote (Brennan 7 lines, Swagelok 7, IDEC 4, Digilent 2, the gas supplier, nine more lines) | 30 | $3,165 |
+| a cut or made piece: a file to upload and a quote to accept first (SendCutSend 22, OSH Cut 9) | 31 | $1,322 |
+| no vendor on the line (B10) | 38 | $1,093 |
+| not in stock, backordered or made to order on Dec 28 (B1, B2, B19) | 14 | $888 |
+| another change this audit asks for (a PR's replacement, a wrong number, a new seller) | 14 | $1,062 |
+| no part number, the wrong part, or a pack many times the need (B12) | 7 | $237 |
+| **needs something first** | **151** | **$12,152 (48 %)** |
+
+Half the list by value can go to the office as it stands. The other half is 151 lines that each need a person
+to do something first, and most of that is small work nobody has been given: choose a seller for 38 lines, name
+the distributor for 30, prepare 31 cut-piece carts. If the list goes in unchanged, those lines come back from
+the office one at a time during the first week of the term (B13), which is when the path has no float.
+
 ## 4. What is missing from the list
 
 | missing | why it is needed | about | source |
@@ -664,6 +720,7 @@ Speedy Metals the list's lead is the vendor's general statement, not a line's.
 | tall Ø40 module's seals, plugs, hopper, guard | FT-1's module | about $265 | PR 562 |
 | an anemometer, borrowed | the T3 bed's 86 L/min checks ("none is in the BOM") | none | `budget-35k/t3.md` |
 | a two-channel oscilloscope and a current-limited bench supply, if the lab still has neither | the board's bench list | not priced | PR 653's review (B-7) |
+| black anodizing of the camera and light port blocks (MK-19b, MK-21a), by an outside finisher | stray light at the monitoring ports; the plan counts the blocks done without it and asks "Is it OK to anodize MK-19b and MK-21a after first tracks?" | not priced, no finisher named (`shop/README.md`: "not on the list") | `shop/break-plan.md` |
 | a line for shipping, tax and tariffs | the cap | $850 to $1,700 | section 5 |
 | dates and answers from people | the path | none | section 6 |
 
@@ -835,8 +892,8 @@ inspected and its focal length checked with any collimated visible beam, without
 | the same, with the first order on a card Dec 29 | +11 | +9 |
 | Facilities' receptacle on Feb 8 | +14 | +12 |
 | the chamber window ordered with no ship date, landing Feb 8 | +11 | +9 |
+| two people at 4 h a class day in place of four, the shop and the assembly on one pool (B20) | +10 | +16 |
 | the power check's thermocouples at the maker's 4 weeks, full power waiting for them | +9 | +7 |
-| 8 person-hours a day and high leads | +9 | +12 |
 | AutomationDirect's backordered cabinet lines hold the cabinet | +9 | +7 |
 | the third-cylinder OK on Feb 1 | +8 | +6 |
 | the Laser Safety Officer (and EHS) answer on Feb 1 | +7 | +5 |
@@ -844,8 +901,9 @@ inspected and its focal length checked with any collimated visible beam, without
 | safety contactors wait for Jan 29 | +5 | +3 |
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
 | high leads and hours | +5 | +12 |
+| three people in place of four (B20) | +4 | +3 |
 | round 6 ordered a week late; or Facilities on Jan 25; or the Laser Safety Officer or EHS 10 working days late; or the power check waiting for the flow sensor (Jan 28) | +4 | +2 |
-| 8 person-hours a day, middle leads | +3 | +1 |
+| four people as planned, but the shop and the assembly sharing them (B20) | +2 | 0 |
 | first ordering day Jan 5 | +1 | +1 |
 | JLCPCB's two extra days apply to round 6 | +1 | 0 |
 | stock, flat pieces, frame and round 6 on a card Dec 29 | -2 | -2 |
@@ -913,8 +971,31 @@ on average, because an approval or Facilities usually sets the date instead, and
 tax. What does matter for the stock is that its lines can be ordered at all on Jan 4 (B11) and that the office
 places them first (B13).
 
-After these, the largest single sensitivity is people: at 8 person-hours a day instead of 16, first tracks move
-3 days with middle leads and 9 with high ones.
+After these, the largest single sensitivity is people (B20, below).
+
+### The same path when the shop and the assembly share people (fourth pass)
+
+Every date above is the date the parts and the approvals allow. The model gives each step 16 person-hours a day
+and has the shop's pieces done a fixed number of days after the stock, as if the two never competed.
+`checks/people_check.py` levels both against one pool of people (`out/people-check.md`):
+
+| people, at 4 h a class day | first tracks | against Jan 25 | first bars | against Feb 10 |
+|---|---|---:|---|---:|
+| four (the plan's assumption, not confirmed) | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
+| three | Fri Jan 29 | +4 | Mon Feb 15 | +3 |
+| two | Mon Feb 8 | +10 | Thu Mar 4 | +16 |
+| four, shop hours at each piece's high estimate | Thu Jan 28 | +3 | Thu Feb 11 | +1 |
+| four, shop hours at twice the estimate | Fri Jan 29 | +4 | Tue Feb 23 | +9 |
+| four, high assembly hours and high shop hours | Mon Feb 1 | +5 | Thu Feb 18 | +6 |
+| four, each machine free only half the day | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
+| no limit on people | Fri Jan 22 | -1 | Fri Feb 5 | -3 |
+
+So read the base as **first tracks Jan 27 with four people who each give 4 h on every class day**, and add
+about two working days to the dates of the what-ifs and the sampled cases. The machines are not the limit (half
+days cost nothing); the people are. With the stock, the flat pieces and round 6 on a card this week the model
+alone says Jan 22, but with four people it is still Jan 27: buying early does not help once the people are the
+limit, which is one more reason the card orders are not among the five actions. After first tracks the check
+gives FT-1's upgrade half the pool (assumed) and the shop the rest.
 
 ## 7. Second confirmations, in one place
 
@@ -936,6 +1017,7 @@ After these, the largest single sensitivity is people: at 8 person-hours a day i
 | B17 | `day0/README.md` | Sterling's note; the Dec 19 review; schedule model |
 | B18 | the decisions row and a search of the list | two earlier reviews' runs of the program (not repeated) |
 | B19 | the makers' pages through the rig | Digi-Key's API: the same 4-week maker's lead, and its own stock of the part |
+| B20 | day-by-day leveling of the shop's and the assembly's hours against one pool of people | by hand: 163 h against 16 or 8 person-hours a day; the repo's other planner (`fab/out/plan.md`) by number of people |
 
 ## 8. For the other audits
 
@@ -951,6 +1033,9 @@ After these, the largest single sensitivity is people: at 8 person-hours a day i
   purchase this week (B16). The ablation study's 2° wedge window and tilt shim are not on the list. The f-theta
   lens's return window (about Jan 22) closes before its planned test in most sampled cases: is there a bench
   check of the lens that needs no frame and no laser?
+- **Optics and laser safety:** the plan fits the camera and light port blocks (MK-19b, MK-21a) bare for first
+  tracks and anodizes them black afterwards "for stray light"; the question is still open in
+  `shop/break-plan.md`, and no finisher, price or lead is on any list (section 4).
 - **Laser and acceptance tests:** the power check has no thermocouples in time as listed (B19). If the type K
   twin or a timed bucket is used instead, the check's error budget in `fast-track/README.md` (0.05 K on a 1.3 to
   2.0 K rise) should be redone for them. The laser's guarantee ends about Jan 27 and the power is measured inside
@@ -1009,6 +1094,7 @@ controller (PR 653, `study-rev-a1/review/system/`).
 | B17 | known and still open | the Dec 19 review ("nothing in day0/ has been sent"; send by Dec 21); the assumptions audit (CST-20) | still unsent on Dec 28 by the repo's record; the float |
 | B18 | known and still open | the system review (S8); the procedures thread | it is on no list; stock; the cap |
 | B19 | new | the plan's own files mark both lines "estimate: not read" (Omega's site refused the earlier readers too) | the leads, the prices, what they do to the power check and the guarantee, and the stocked source |
+| B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +2 working days with four people, +10 with two; no answer on anyone's hours in the repo |
 
 **Known and fixed since the earlier reviews:** the 80/20 order is cut-only (the Dec 19 review's first change);
 the board's three plugs, the laser's cord and the two diodes are on the list now (lines 23, 261, 262, 22, 24),
@@ -1037,6 +1123,8 @@ is marked to drop.
    days of slack. The makers give 20 days and 4 weeks (B19).
 8. **My own first full report's "if nothing changes" dates** (Feb 9 and Feb 23). With B19 they are Feb 15 and
    Mar 1.
+9. **My own base date of Jan 25 for first tracks.** The model behind it never made the shop and the assembly
+   compete for people. On one pool of four people at 4 h it is Jan 27 (B20).
 
 ## 10. The five findings that matter most
 
@@ -1048,10 +1136,12 @@ is marked to drop.
 2. **The list is missing the powder and 39 other lines.** Four open PRs added parts the machine needs, and none
    of them reached the list; the oxygen sensor the control program needs is on no list either. Merge them, or add
    those lines by hand.
-3. **Four dates depend on people who have not been asked.** Facilities' 208 V outlet has no date; the requests to
+3. **The dates depend on people who have not been asked.** Facilities' 208 V outlet has no date; the requests to
    the Laser Safety Officer and EHS have not been sent; the industrial hygienist has to allow FT-1's argon
-   cylinder; EHS has to say where the powder may be kept. The plan assumes all of them by mid-January. Once the
-   buying is fixed, these people set the date of first tracks, not any vendor.
+   cylinder; EHS has to say where the powder may be kept. The plan assumes all of them by mid-January. It also
+   counts on four students giving 4 hours on every class day from Jan 6, which none of them has confirmed; with
+   two, first tracks is two weeks later. Once the buying is fixed, these people set the date of first tracks,
+   not any vendor.
 4. **The board that drives the scan head is not ordered, and neither is the head's power supply.** Order both
    this week on a card. Waiting for Jan 4 leaves as little as one day before the head's return window closes, and
    a failed board would then run into the factory's new-year holiday.
@@ -1065,8 +1155,10 @@ first power-up. On these dates the laser's power is first measured within days o
 **Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2,
 B16 and B19, (b) the powder, the open PRs' lines and a decision on the oxygen sensor, (c) its held lines marked so
 the office skips them, and (d) the cuts of section 5. Round 6 and the head's supply should not wait for Jan 4 at
-all, and the requests of finding 3 should go out this week. `out/jan4-changes-audit8.csv` has the line changes in
-the list's own columns, for whoever rebuilds it.
+all, and the requests of finding 3 should go out this week, the question to the four students among them. As it
+stands, about half the list by value (233 of 384 lines) can be placed as written; the other 151 lines each need
+something first (section 3.8). `out/jan4-changes-audit8.csv` has the line changes in the list's own columns, for
+whoever rebuilds it.
 
 ## 11. Files
 
@@ -1082,6 +1174,8 @@ the list's own columns, for whoever rebuilds it.
 | `checks/path_lines.py` | the line check along the path; `out/path-lines.md` |
 | `checks/list_vs_bom.py` | the list against the BOM, the ledger and itself; `out/list-vs-bom.md` |
 | `checks/lead_check.py` | each line's assumed lead against the lead its vendor's page showed; `out/lead-check.md` |
+| `checks/orderable.py` | each line under the first thing that would stop the office placing it; `out/orderable.md` |
+| `checks/people_check.py`, `out/shop-hours.json` | the shop's pieces and the assembly leveled against one pool of people; `out/people-check.md`. The JSON is the design's own hours for each piece, dumped from the repo's piece table |
 | `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 |
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
