@@ -58,7 +58,7 @@ for case in ("rigid", "spring", "pinned"):
         h = u[6 * hn:6 * hn + 6]
         spot, bed = F.body_at(u, m, hn, F.FOCUS), F.body_at(u, m, bn, F.FOCUS)
         rel = spot - bed
-        sf = F.spring_forces(u)
+        sf = [r for r in m.spring_forces(u) if r[0] != "ground"]
         worst = sorted(sf, key=lambda r: -np.linalg.norm(r[2]))[:4]
         worstf = sorted(sf, key=lambda r: -np.linalg.norm(r[1]))[:4]
         stat[f"{case} | {tag}"] = dict(head_mm=h[:3].tolist(), head_urad=(h[3:] * 1e6).tolist(), spot_rel_um=(rel * 1e3).tolist(),

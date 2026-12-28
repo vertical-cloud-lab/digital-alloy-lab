@@ -1,0 +1,81 @@
+first modes in Hz (spot-against-bed share)
+rigid joints, as drawn (g3), fixed at bolts                 42.9(0.96)   51.9(0.43)   67.3(1.69)  109.6(1.44)  145.6(1.13)  165.6(0.82)
+rigid, back posts fixed at the rail, 7.14 kg (repo round 3)  59.4(1.00)   88.6(1.00)   96.8(1.00)  170.6(1.00)  186.4(1.00)  193.0(1.00)
+rigid, g4b diagonals                                        51.8(0.45)   61.8(0.94)   68.3(1.89)  112.1(1.23)  159.4(1.35)  169.8(0.40)
+spring kb=1 kN m/rad per bracket                            27.3(0.96)   28.3(0.40)   44.9(1.66)   61.5(1.43)   71.0(1.24)   74.3(1.32)
+spring kb=3 kN m/rad per bracket                            27.9(0.96)   30.4(0.49)   47.5(1.57)   64.8(1.46)   77.3(1.36)   77.5(1.34)
+spring kb=10 kN m/rad per bracket                           29.1(0.96)   31.9(0.54)   50.1(1.51)   68.0(1.08)   83.6(1.39)   88.1(1.41)
+spring kb=30 kN m/rad per bracket                           30.5(0.95)   33.0(0.57)   52.0(1.47)   70.4(1.03)   90.1(1.46)   97.7(1.36)
+spring 3, kt_b 10 kN/mm, pivots 5 kN/mm (soft)              24.7(0.96)   26.0(0.57)   43.2(1.48)   54.2(1.93)   65.4(1.29)   73.2(1.22)
+spring 3, kt_b 50 kN/mm, pivots 40 kN/mm (stiff)            30.7(0.97)   34.3(0.47)   50.4(1.62)   73.7(1.20)   80.4(1.45)   91.2(1.39)
+spring 3, foot 30 kN m/rad                                  25.1(0.96)   29.8(0.50)   47.4(1.56)   63.1(1.01)   77.2(1.56)   77.4(1.36)
+spring 3, J = 0.05 I                                        27.9(0.97)   29.4(0.45)   43.7(1.60)   62.7(1.95)   76.9(1.33)   77.3(1.34)
+spring 3, J = 0.5 I                                         27.9(0.96)   31.4(0.48)   50.1(1.57)   67.0(1.09)   77.6(1.59)   77.7(1.36)
+spring 3, base rails and cross members fully held           28.0(0.97)   31.5(0.52)   48.2(1.53)   66.7(0.86)   78.2(1.37)   83.9(1.35)
+spring 3, head 7.14 kg only                                 31.0(0.96)   33.1(0.37)   49.6(1.87)   69.0(1.39)   77.4(1.33)   77.8(1.31)
+spring 3, g4b diagonals (the repo's FEA variant)            30.2(0.50)   39.7(0.94)   47.8(1.63)   68.1(1.22)   77.3(1.47)   78.1(1.31)
+spring 3, g4b, 7.14 kg                                      32.9(0.37)   43.6(0.94)   49.8(1.88)   73.1(1.36)   77.5(1.43)   78.6(1.26)
+spring 3, no side diagonals                                 14.6(0.97)   28.1(0.97)   39.6(1.08)   41.6(1.15)   75.8(1.21)   77.6(1.33)
+spring 3, no B10 knee supports                              17.8(0.05)   25.7(0.78)   38.6(1.70)   42.5(1.41)   44.0(1.82)   76.5(1.24)
+spring 3, box 15 kg                                         27.9(0.97)   31.3(0.58)   55.1(1.33)   65.7(1.27)   91.5(1.86)   92.4(1.38)
+spring 3, box 30 kg                                         27.9(0.96)   29.1(0.35)   42.7(1.95)   63.1(1.43)   66.9(1.50)   68.0(1.35)
+spring 3, box not tying the rails (mass only)               27.6(0.96)   28.5(0.82)   46.2(0.77)   54.9(1.16)   60.7(1.31)   74.4(1.16)
+spring 3, box on pads +3.18 mm                              27.9(0.96)   30.2(0.46)   46.6(1.60)   64.7(1.55)   77.4(1.34)   78.4(1.32)
+spring 3, front posts tied to the front support rail        29.1(0.92)   31.8(0.63)   56.1(1.49)   66.7(1.42)   83.9(0.75)   86.5(1.62)
+pinned                                                       2.4(0.27)    5.6(1.97)   10.0(0.94)   10.3(0.91)   18.0(1.00)   26.6(1.03)
+spring 3, on ground springs kz=1 kN/mm kr=20 kN m/rad       17.9(0.26)   20.7(0.85)   34.9(1.01)   49.9(1.38)   51.5(1.75)   58.9(1.92)
+   the same + front posts tied to the support rail          18.0(0.30)   21.9(0.76)   50.6(1.13)   53.2(1.83)   57.7(1.67)   66.0(1.59)
+spring 3, on ground springs kz=3 kN/mm kr=50 kN m/rad       23.2(0.39)   24.1(0.92)   41.9(1.32)   58.4(1.68)   64.5(1.57)   65.4(1.68)
+   the same + front posts tied to the support rail          23.6(0.44)   25.6(0.85)   54.6(1.70)   61.5(1.28)   66.4(1.07)   74.7(1.82)
+spring 3, on ground springs kz=10 kN/mm kr=100 kN m/rad     25.9(0.95)   27.2(0.44)   45.5(1.50)   61.8(1.55)   71.3(1.48)   72.5(1.34)
+   the same + front posts tied to the support rail          27.4(0.89)   28.1(0.55)   55.3(1.60)   64.0(1.19)   76.9(1.01)   80.9(1.86)
+
+statics (head = rigid body; spot = its focus point carried rigidly; bed = the box's)
+[static base] rigid                                         42.9(0.96)   51.9(0.43)   67.3(1.69)  109.6(1.44)  145.6(1.13)  165.6(0.82)
+rigid   gravity                head u (um) [ 5.   1.6 -9.4]  rot (urad) [  5.  -31.2  -0.8]  spot-bed (um) [17.9  4.2 -0.2]
+rigid   50 N +x at the head    head u (um) [39.3 -1.7 -2. ]  rot (urad) [  0.4 -26.6  20.6]  spot-bed (um) [48.1 -1.  -1.8]
+rigid   50 N +y at the head    head u (um) [-1.7 24.6  0.4]  rot (urad) [ -3.8   0.4 -32.5]  spot-bed (um) [-1.8 18.3  0.4]
+rigid   1 g in x               head u (um) [150.8  -2.3  -6.4]  rot (urad) [  0.  -89.   44.5]  spot-bed (um) [169.5  -0.6  -5.9]
+rigid   1 g in y               head u (um) [ -5.4 103.3   1.3]  rot (urad) [-23.1   3.5 -98.1]  spot-bed (um) [-6.7 12.7 -3.1]
+[static base] spring                                        27.9(0.96)   30.4(0.49)   47.5(1.57)   64.8(1.46)   77.3(1.36)   77.5(1.34)
+spring  gravity                head u (um) [  6.   19.8 -22.6]  rot (urad) [-20.9 -44.3  -9.1]  spot-bed (um) [24.4 10.3 23.1]
+         moment    1.95 N m, force    48.0 N  at MK-09 fl plate on the front beam
+         moment    1.77 N m, force    71.0 N  at front post 1 foot (M12 + 2 brackets)
+         moment    1.64 N m, force    60.5 N  at front post 0 foot (M12 + 2 brackets)
+         force     96.8 N, moment    1.00 N m at support post 01 top (1 bracket)
+         force     95.4 N, moment    0.12 N m at support post 01 base (2 brackets)
+         force     93.7 N, moment    0.99 N m at support post 11 top (1 bracket)
+spring  50 N +x at the head    head u (um) [94.2 -1.  -2.3]  rot (urad) [ -2.5 -44.4  31.4]  spot-bed (um) [108.8  -1.2  -1.6]
+         moment    5.73 N m, force    22.3 N  at front post 1 foot (M12 + 2 brackets)
+         moment    5.58 N m, force    21.7 N  at front post 0 foot (M12 + 2 brackets)
+         moment    0.48 N m, force    20.3 N  at back post 1 base on the support rail (1 bracket)
+         force     52.7 N, moment    0.19 N m at front knee support 1, post end
+         force     52.7 N, moment    0.33 N m at front knee support 1, beam end
+         force     48.0 N, moment    0.17 N m at front knee support 0, post end
+spring  50 N +y at the head    head u (um) [-1.  70.2 -0.8]  rot (urad) [-21.3  -4.  -54.2]  spot-bed (um) [ 0.9 44.6  0.1]
+         moment    2.88 N m, force    29.0 N  at MK-09 fl plate on the front beam
+         moment    2.46 N m, force    38.2 N  at front post 1 foot (M12 + 2 brackets)
+         moment    1.64 N m, force    28.6 N  at front post 0 foot (M12 + 2 brackets)
+         force     51.8 N, moment    0.19 N m at support post 11 base (2 brackets)
+         force     43.9 N, moment    0.30 N m at back post 1 base on the support rail (1 bracket)
+         force     43.7 N, moment    0.03 N m at side diagonal 1 pivot on the back post
+spring  1 g in x               head u (um) [354.4   2.7  -7.5]  rot (urad) [ -11.1 -142.3   44.1]  spot-bed (um) [ 3.577e+02 -1.000e-01 -4.600e+00]
+         moment   21.86 N m, force    98.6 N  at front post 1 foot (M12 + 2 brackets)
+         moment   21.49 N m, force    97.2 N  at front post 0 foot (M12 + 2 brackets)
+         moment    1.63 N m, force    62.0 N  at back post 1 base on the support rail (1 bracket)
+         force    187.6 N, moment    0.69 N m at front knee support 1, post end
+         force    186.8 N, moment    1.13 N m at front knee support 1, beam end
+         force    175.0 N, moment    0.63 N m at front knee support 0, post end
+spring  1 g in y               head u (um) [ -3.7 318.6  -5.5]  rot (urad) [-102.4  -10.4 -187.1]  spot-bed (um) [  1.4  77.  -21.1]
+         moment   12.73 N m, force   138.5 N  at front post 1 foot (M12 + 2 brackets)
+         moment   10.16 N m, force   100.5 N  at front post 0 foot (M12 + 2 brackets)
+         moment    9.38 N m, force    90.2 N  at MK-09 fl plate on the front beam
+         force    293.3 N, moment    1.41 N m at support post 11 base (2 brackets)
+         force    254.4 N, moment    1.38 N m at support post 01 base (2 brackets)
+         force    203.6 N, moment    1.63 N m at support post 11 top (1 bracket)
+[static base] pinned                                         2.4(0.27)    5.6(1.97)   10.0(0.94)   10.3(0.91)   18.0(1.00)   26.6(1.03)
+pinned  gravity                head u (um) [  8.3  -4.5 -18.1]  rot (urad) [12.1 -9.8 11.3]  spot-bed (um) [ 12.2 -22.1   4.4]
+pinned  50 N +x at the head    head u (um) [167.1  -0.2  -3.3]  rot (urad) [  5.7 -76.6 494.3]  spot-bed (um) [191.2  18.   -2. ]
+pinned  50 N +y at the head    head u (um) [-2.0000e-01  7.8669e+03  4.6000e+00]  rot (urad) [-27.3 -36.3 -38.3]  spot-bed (um) [  15.2 3473.1    5.1]
+pinned  1 g in x               head u (um) [606.4  54.8 -12.2]  rot (urad) [  21.4 -255.8 1672. ]  spot-bed (um) [670.8  84.6  -7.4]
+pinned  1 g in y               head u (um) [-3.86000e+01  4.72454e+04  1.55000e+01]  rot (urad) [-112.7 -126.2 -406.7]  spot-bed (um) [1.76000e+01 1.04175e+04 8.00000e+00]

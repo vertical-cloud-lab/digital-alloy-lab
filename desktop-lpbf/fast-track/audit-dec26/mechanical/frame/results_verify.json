@@ -1,0 +1,44 @@
+{
+ "cantilever": {
+  "f1_model": 103.43,
+  "f1_euler": 103.98,
+  "tip_model_mm": 0.22354,
+  "tip_euler_plus_shear_mm": 0.22354
+ },
+ "torsion": {
+  "twist_model_rad": 0.00472429657127445,
+  "twist_formula_rad": 0.004724296571274479
+ },
+ "offset": {
+  "tip_mm": 0.22354,
+  "twist_rad": 0.00472429657127445,
+  "twist_formula": 0.004724296571274479,
+  "slave_mm": 0.69597
+ },
+ "frame_h45": {
+  "nodes": 361,
+  "f": [
+   27.88,
+   30.37,
+   47.45,
+   64.83,
+   77.26,
+   77.47
+  ]
+ },
+ "frame_h15": {
+  "nodes": 774,
+  "f": [
+   27.88,
+   30.37,
+   47.45,
+   64.83,
+   77.26,
+   77.47
+  ]
+ },
+ "mass_kg": {
+  "total": 48.77,
+  "frame_head_plates_without_box": 26.77
+ }
+}

@@ -126,13 +126,17 @@ sheet or drawing, S = suspected.
   the made pieces, and they are sized for the Saginaw's 12.7 mm collar: on the Wiegmann the collar seat is 25.4 mm
   up, 15.4 mm above the 10 mm deck, so the modeled 5.7 mm cups and nuts clash with the stud (90 mm³ each) and the
   cups must be about 18.4 mm tall. The back two studs still have to be cut off (they clash with the deck, 542 mm³
-  each, and the recoater stage's end).
+  each, and the recoater stage's end). The Wiegmann's stud, as its maker's STEP draws it, is a Ø8.4 neck from the
+  floor up to a thin Ø15.9 collar at 23.2 to 25.4 mm, with the thread above (`box/stud_shape.py`): a clearance
+  hole that passes the collar then sits round the neck with about 4.8 mm of play, so the stud holes don't locate
+  the deck. The stud centers are 10.1 mm from the deck's ends, so an Ø18 hole leaves a 1.1 mm web.
 - **How known.** M (drawing and `pieces.json` read directly; clash in `box/wieg_swap.json`), D (maker's drawing:
   3/8-16 x 5/8 collar studs, 1.00 in. inside).
-- **Smallest fix.** Before MK-01's DXF goes to OSH Cut on Jan 4: change holes F to clearance for the collar (Ø17 to
-  18, or slots open to the edge where the web would be under 2 mm), drop the counterbores, and add the two cups
-  (about 18.4 mm tall for the Wiegmann, Ø10 bore) to the made-pieces list. Decide in the same step whether the
-  deck is held by all four studs (then no stud is cut, and the stage's end must clear the back ones).
+- **Smallest fix.** Before MK-01's DXF goes to OSH Cut on Jan 4: change holes F to slots about 18 mm wide, open to
+  the deck's ends, and drop the counterbores. Add two loose cups to the made pieces (about 18.4 mm tall, bored
+  about Ø20 over the collar, a Ø10.5 hole in the top for the thread). Let the port plate's screws and dowels
+  through the floor locate the deck, as PR 562 has them, and the studs only clamp it. Cut the back two studs
+  about 8 mm above the floor, under the deck's top, with slots there too, and nothing has to be ground flush.
 - **Who, by when.** The fab pack's author (Claude run on PR 294) with Sterling's decision, before the Jan 4 order.
 
 ### M-04 The lid interlock switch lands on a lid clamp, and its key bracket has to change (should-fix)
