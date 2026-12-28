@@ -1,0 +1,90 @@
+[
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "layers": 500,
+  "marks": 252486,
+  "refused_layers": 216,
+  "layers_by_rule": {
+   "POWER": 0,
+   "MARK_SHORT": 8,
+   "RUN_SLOW": 208,
+   "GATE_LONG": 0
+  },
+  "marks_by_rule": {
+   "POWER": 0,
+   "MARK_SHORT": 32,
+   "RUN_SLOW": 766
+  },
+  "longest_gate_ms": 49.45,
+  "peak_power_W": 255.0,
+  "shortest_slow_um": 4.47213595499869,
+  "longest_slow_um": 26.90724809414789,
+  "first_refused_layer": 3
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "layers": 366,
+  "marks": 666456,
+  "refused_layers": 366,
+  "layers_by_rule": {
+   "POWER": 0,
+   "MARK_SHORT": 18,
+   "RUN_SLOW": 60,
+   "GATE_LONG": 366
+  },
+  "marks_by_rule": {
+   "POWER": 0,
+   "MARK_SHORT": 108,
+   "RUN_SLOW": 360
+  },
+  "longest_gate_ms": 291.95,
+  "peak_power_W": 255.0,
+  "shortest_slow_um": 9.848857801795516,
+  "longest_slow_um": 26.832815729998494,
+  "first_refused_layer": 0
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "layers": 1,
+  "marks": 18,
+  "refused_layers": 1,
+  "layers_by_rule": {
+   "POWER": 1,
+   "MARK_SHORT": 0,
+   "RUN_SLOW": 0,
+   "GATE_LONG": 0
+  },
+  "marks_by_rule": {
+   "POWER": 4,
+   "MARK_SHORT": 0,
+   "RUN_SLOW": 0
+  },
+  "longest_gate_ms": 40.25,
+  "peak_power_W": 400.0,
+  "shortest_slow_um": null,
+  "longest_slow_um": null,
+  "first_refused_layer": 0
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "layers": 1,
+  "marks": 25,
+  "refused_layers": 1,
+  "layers_by_rule": {
+   "POWER": 1,
+   "MARK_SHORT": 0,
+   "RUN_SLOW": 0,
+   "GATE_LONG": 0
+  },
+  "marks_by_rule": {
+   "POWER": 10,
+   "MARK_SHORT": 0,
+   "RUN_SLOW": 0
+  },
+  "longest_gate_ms": 14.77,
+  "peak_power_W": 355.0,
+  "shortest_slow_um": null,
+  "longest_slow_um": null,
+  "first_refused_layer": 0
+ }
+]

@@ -1,6 +1,6 @@
 # FT-1 audit Dec 26, 7 of 8: controls and software. Cold findings
 
-Issue 666. Written 2026-12-28, 23:30 UTC, **before** opening the earlier reviews (`shop/rubber-duck-dec18.md`,
+Issue 666. Written 2026-12-28, 23:30 UTC, and added to until 23:45 UTC, **before** opening the earlier reviews (`shop/rubber-duck-dec18.md`,
 `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`). Nothing here has been compared with them yet; the
 comparison and the final ratings go in `README.md` beside this file. Where a design document on a listed branch
 already says the same thing, the finding says so.
@@ -39,8 +39,8 @@ fast and slow timer corners; 14 crash, hold and restart cases (`harness/out/rest
 
 Two helpers worked beside the rig, each alone and without opening the earlier reviews. One traced every signal
 the software reads or drives to a parts list and to a port on the Pi (`parts-ports/`, its own `FINDINGS.md` with
-items F1 to F17). The other read the makers' data sheets against what the files say about them (`datasheets/`,
-still running). Where a finding below rests on their work it says so, and says what I checked myself.
+items F1 to F17). The other read the makers' data sheets against what the files say about them (`datasheets/`:
+98 claims, 63 agree, 20 disagree, 15 could not be found). Where a finding below rests on their work it says so, and says what I checked myself.
 
 ## Findings
 
@@ -103,7 +103,11 @@ over.**
   2) and the first build cannot run on this controller as committed. The RTC4 card that would have run them is
   deferred.
 - How I know: measured two ways that agree on every layer: the driver's Python rules and the firmware's own C walk
-  (`harness/scan_programs.py`, `harness/out/scan-programs.md`). A full build on the rig stops at the same check
+  (`harness/scan_programs.py`, `harness/out/scan-programs.md`). A third count uses neither: it reads the programs'
+  own arrays and applies the rules as `PROTOCOL.md` states them, with plain geometry
+  (`harness/scan_programs_by_hand.py`). For the hatch as committed it gives the same 216 of 500 and 366 of 366,
+  766 coupon marks between 4.5 and 26.9 µm long under the 100 mm/s floor, and 4 rung-1 and 10 rung-2 lines above
+  300 W. A full build on the rig stops at the same check
   (`harness/out/full-coupons-pr556.json`). PR 556's `xy2-100/README.md` §5.3 states the coupon and T3 counts; I did
   not find the two rungs' power refusal written anywhere.
 - Smallest fix: regenerate the programs for this controller: drop or merge hatch vectors under the speed floor's
@@ -171,7 +175,14 @@ over.**
   The percent sensor read 2.1 % throughout and nothing acted on it. The data sheet helper adds that a trace cell with
   no output looks like pure argon to the analyzer's alarm relay (`datasheets/CLAIMS.md` §1.1, to be confirmed).
 - How I know: simulated (`harness/out/faults-pr556.json`, cases `analyzer_frozen_leak_*`,
-  `trace_valve_stuck_mid_leak`, against `leak_only` and `leak_big_only`).
+  `trace_valve_stuck_mid_leak`, against `leak_only` and `leak_big_only`), and measured on the files: in
+  `supervisor.py` (PR 556) `o2_pct` is read at the purge (line 482), at the vent (909 to 912) and for a lost
+  signal (291); while scanning only `o2_ppm` is compared with a limit (330, 585 to 597).
+- Why it matters more here: the first powder is AlSi10Mg, and the trace cell is a used one. The maker's manual says
+  "When there is no oxygen present, the output from the sensor is zero" and describes no alarm for an open or
+  spent cell, so a cell that dies reads as pure argon to the alarm relay (IN1) and as 0 ppm to `ftctl`
+  (`datasheets/CLAIMS.md` §1.1; I read the same pages). `ftctl` does catch a cell that reads too low when its
+  sample valve first opens (simulated, `trace_valve_stuck_start_cell_low`), but that check also leans on `o2_pct`.
 - Smallest fix: in the supervisor's poll while scanning, fault when `o2_pct` is above a floor its resolution allows
   (0.5 %, say), and when the trace reading has not changed at all for some minutes. Needs G6 (C-01).
 - Who: the control software thread. By: before the first build with powder.
@@ -185,18 +196,38 @@ over.**
 - Smallest fix: the merge in C-04. Who: the control software thread. By: before the first build.
 
 **C-15. Nothing on the Jan 4 list lets the Pi read its ten 24 V inputs** (from the parts helper,
-`parts-ports/FINDINGS.md` F3; my own confirmation is still to do). The 16-input board that was bought (B0369) is an
+`parts-ports/FINDINGS.md` F3; confirmed by me on the files: `control/io-list.csv` row P-04 is "part to choose",
+PR 506's `wiring/README.md` §2.2 says "The board was the error" and designs the opto board W28, and
+`shop/out/jan4.csv` has only the Modbus board as a conditional reorder). The 16-input board that was bought (B0369) is an
 RS-485 Modbus board that no code reads; `pinode.py` reads the inputs as Pi pins; the opto board PR 506 designed to
 replace it is on that branch's list only. With every input reading "off" the supervisor stops at its first poll.
 Smallest fix: PR 506's opto-board parts on the Jan 4 list (a few tens of dollars). Who: Sterling, the wiring thread.
 By: Jan 4.
 
-**C-16. The parts helper's other should-fix items** (`parts-ports/FINDINGS.md`), each still to be confirmed by me:
-the scan controller's status cable is 11.4 mm against a gland that clamps 4.5 to 9 mm (F5); 24 of PR 506's 31 "now"
-wiring rows are not on the Jan 4 list, and two row ids name different parts on the two branches (F6); the laser's
-status pins and the J3 lead cannot be settled until the laser is unboxed, and the board's 12 V gate must not be
-plugged in before the laser's modulation input is measured (F8); the beam dump's flow switch has no input in the
-software (F9).
+**C-16. The parts helper's other should-fix items** (`parts-ports/FINDINGS.md`), each confirmed by me on the
+files named there:
+- The scan controller's status cable is 11.4 mm (PR 506 `wiring/out/field-cables.csv:27`, with an M20 gland)
+  against the enclosure's M16 EMC gland that clamps 4.5 to 9 mm in a 16.3 mm hole
+  (`scan-controller/enclosure/out/enclosure_bom.csv`, the same on PR 653). Settle it before the hood is cut (F5).
+- PR 506's wiring purchases have not reached the Jan 4 list: by part number, 23 of its 31 "now" rows are not in
+  `shop/out/jan4.csv` (my count; the helper's is 24, and some have an equivalent under another number). They
+  include the Pi's input board, the X4 terminal blocks the scan controller's wires land on, and the control cable
+  (F6).
+- The laser's status pins and the J3 lead wait on the unboxing, and the board's 12 V gate must not be plugged in
+  before the laser's modulation input is measured. The files already say so (F8).
+- The beam dump's flow switch is to be "wired to a spare input of C3's 16-input board" (`shop/out/jan4.csv`
+  line 210), a board no code reads, and `ftctl` has no input name for it. Smallest fix: put the switch in series
+  with the WATER_OK string (F9).
+
+**C-19. The ±15 V supplies picked for the scan head are rated at 12 times the ripple SCANLAB asks for.** They are
+not bought yet. `parts.csv` row L6 picks two Mean Well HDR-150-15: 120 mV peak to peak at most (Mean Well's
+specification). SCANLAB's manual for the same head family: "The residual ripple of the power source should not
+exceed 10 mV pp" and "Only use a power supply with soft start" (hurrySCAN 10 manual, Rev. 2.6 e, p. 23; the 2003
+hurrySCAN 25's own manual was not found). What goes wrong: position noise in the tracks; nothing is damaged. I
+read both documents after the data-sheet helper did (`datasheets/CLAIMS.md` §4.1). Smallest fix: decide before
+Jan 4 between a low-ripple (linear) pair and the HDR pair with an LC filter on each rail, and scope the rails at
+the head's connector before the head is plugged in. Also set each supply with the head unplugged: the trimmer
+reaches 18 V and the head's limit is 16.5 V. Who: Sterling; this belongs with the power audit. By: Jan 4.
 
 ### Later
 
@@ -221,6 +252,21 @@ software (F9).
   with hold enabled: a pulled-and-replaced cable, or a watchdog restart of the board, went to HELD, the resume
   failed twice on the dead port, and the build ended with `RTC_ERROR`. Starting the program again resumed from the
   state file at the interrupted layer and finished, so the cost is a restart, a purge and a heat-up.
+- **C-20. The trace analyzer's settings that the software and the board assume are not written down as bench
+  steps.** From the maker's manual, read by the helper and by me (`datasheets/CLAIMS.md` §1.2, §1.3): a
+  three-range analyzer changes range by itself and its 4-20 mA is full scale on whichever range is in use
+  ("the interface device cannot distinguish which range is in use"), while `pinode.py:37` reads one fixed 0 to
+  10,000 ppm scale; and the relays' fail-safe switches (SW6, 1 to 4) are OFF from the factory, so an unpowered
+  analyzer can look like "O2 OK" to IN1 unless the switch is set and the right contact is wired. `ftctl` itself
+  catches a dead analyzer by its 4-20 mA (simulated). Fix: on arrival read the range code, lock the range or set
+  the scale to match, set SW6, and write the terminal numbers on PR 506's wiring page.
+- **C-21. The default field scale uses 0.35 rad for a head whose data sheet gives 0.26 and 0.40 rad**
+  (`ftctl/config.py:254`; SCANLAB's hurrySCAN data sheet, type table, 25 mm column, read by me). Until K is
+  measured with the guide beam, lengths and the firmware's bed limits may be about 20 % off. PR 556's bench
+  steps already measure it before any powered beam.
+- **C-22. The laser fault mask includes status bit 6**, "module disconnected" in the 2012 guide and "reserved"
+  in the April 2015 guide (`datasheets/CLAIMS.md` §3.1, not re-read by me). If the 2015 unit sets it, every poll
+  raises `LASER_FAULT`; read `STA` on arrival and adjust the mask.
 - **C-18. Smaller items from the parts helper** (`parts-ports/FINDINGS.md` F10 to F17): the Pi's boot settings are
   written nowhere as a list; the 250 ohm shunts for the 4-20 mA inputs, the Pi's power pigtail and a clock battery
   are on no list; GPIO 4 and 6 are pulled up at reset; the IN4 terminal sits between 24 V terminals and needs a
@@ -249,8 +295,16 @@ software (F9).
 
   These are the board's times only. They leave out the safety relay's own response before IN3 falls, the DMA queue
   (0.64 ms) and the opto delays. None of them is the safety function: the interlock chain to the laser does not pass
-  through the board. For the Laser Safety Officer's numbers sheet, the 20 ms figure can only be the board's path;
-  the path that is rated is the safety relay plus the laser's own interlock response.
+  through the board. For the Laser Safety Officer's numbers sheet (`day0/lso-numbers.md:23-25`: 1 ms, 20 ms and
+  100 ms rows), the short figures can only describe the gate path, which is not rated. The rated path is the
+  safety relay plus the laser's own interlock response, up to 515 ms (PR 500 `install/safety-pl.md:280`), which
+  at 400 W is 206 J on a stationary spot, not 8 J.
+- The 44 fault cases end the same way on PR 510 joined with PR 556 (hold off, its default) as on PR 556 alone
+  (`harness/out/faults-joined.md`).
+- The laser's control mode is checked before emission and while armed (`scanctl.py:193`, `ipg.py`
+  `ylr_mode_faults`): modulation enabled, and power taken from the analog input, so a laser left on its stored
+  set point is refused. It rests on the status bits of IPG's general guide, since no document for the EOS unit
+  was found.
 - A lid opened with the board's IN3 shorted closed: the gate ran on for 272 ms until the supervisor's own SAFETY_OK
   input stopped the list. The laser's interlock loops had already opened in that case.
 - The analyzer losing power, the scan head losing its supplies, the board losing its laser-side supply, the percent
@@ -258,8 +312,8 @@ software (F9).
 
 ## Not checked yet
 
-My own confirmation of the parts helper's should-fix items (C-15, C-16), the makers' data sheets (`datasheets/`, in
-progress: the trace analyzer's alarm relay and ranges, the safety relay's output, the laser's status word, the scan
-head's supplies), PR 649's bring-up kit against round 6, the commissioning lists of PR 508 against the board's
-gate-on limit (PR 505's README item 21 says they are too long), the same fault cases on the joined copy, the second
-independent check of each must-fix and should-fix, and the comparison with the earlier reviews.
+PR 649's bring-up kit against round 6, and the commissioning lists of PR 508 against the board's gate-on limit
+(PR 505's README item 21 says they are too long): two helpers are on these, working cold. The comparison with the
+earlier reviews. For the other audits: the safety relay and the room monitor ask for a Class 2 supply and a
+protective device and sit unfused on the 10 A rail (`datasheets/CLAIMS.md` §2.1, §8.2); the head supply's 0 V is
+not bonded to PE in PR 506's wiring (§4.3); argon keeps flowing after the program dies (C-08).
