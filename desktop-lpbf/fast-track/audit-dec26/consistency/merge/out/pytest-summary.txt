@@ -1,0 +1,70 @@
+== 294
+E   AssertionError: assert 'complete' == 'fault'
+E   AssertionError: assert (0 == 1)
+E   AssertionError: assert (0 >= 1)
+E   assert 0 >= 1
+FAILED tests/test_build_sim.py::test_argon_low_flow_in_dwells_and_block_offset - assert ([])
+FAILED tests/test_custom_control.py::test_program_limits_table_is_current - AssertionError: Traceback (most recent call last):
+FAILED tests/test_faults.py::test_o2_hold_between_layers_then_resume - assert 0.0 > 30.0
+FAILED tests/test_faults.py::test_dwell_timeout - AssertionError: assert 'complete' == 'fault'
+FAILED tests/test_loop.py::test_loop_build_runs_on_the_bleed - AssertionError: assert (0 == 1)
+FAILED tests/test_loop.py::test_boost_cycles_in_a_leakier_box - AssertionError: assert (0 >= 1)
+FAILED tests/test_loop.py::test_a_hold_on_low_flow_recovers_on_the_full_flow - assert 0 >= 1
+7 failed, 169 passed, 2 skipped in 40.24s
+== 510
+E   AssertionError: assert 'complete' == 'fault'
+E   AssertionError: assert (0 == 1)
+E   AssertionError: assert (0 >= 1)
+E   assert 0 >= 1
+FAILED tests/test_build_sim.py::test_argon_low_flow_in_dwells_and_block_offset - assert ([])
+FAILED tests/test_custom_control.py::test_program_limits_table_is_current - AssertionError: Traceback (most recent call last):
+FAILED tests/test_faults.py::test_o2_hold_between_layers_then_resume - assert 0.0 > 30.0
+FAILED tests/test_faults.py::test_dwell_timeout - AssertionError: assert 'complete' == 'fault'
+FAILED tests/test_loop.py::test_loop_build_runs_on_the_bleed - AssertionError: assert (0 == 1)
+FAILED tests/test_loop.py::test_boost_cycles_in_a_leakier_box - AssertionError: assert (0 >= 1)
+FAILED tests/test_loop.py::test_a_hold_on_low_flow_recovers_on_the_full_flow - assert 0 >= 1
+7 failed, 291 passed, 3 skipped in 103.36s (0:01:43)
+== 556
+E   AssertionError: assert 'complete' == 'fault'
+E   AssertionError: assert (0 == 1)
+E   AssertionError: assert (0 >= 1)
+E   assert 0 >= 1
+FAILED tests/test_build_sim.py::test_argon_low_flow_in_dwells_and_block_offset - assert ([])
+FAILED tests/test_custom_control.py::test_program_limits_table_is_current - AssertionError: Traceback (most recent call last):
+FAILED tests/test_faults.py::test_o2_hold_between_layers_then_resume - assert 0.0 > 30.0
+FAILED tests/test_faults.py::test_dwell_timeout - AssertionError: assert 'complete' == 'fault'
+FAILED tests/test_loop.py::test_loop_build_runs_on_the_bleed - AssertionError: assert (0 == 1)
+FAILED tests/test_loop.py::test_boost_cycles_in_a_leakier_box - AssertionError: assert (0 >= 1)
+FAILED tests/test_loop.py::test_a_hold_on_low_flow_recovers_on_the_full_flow - assert 0 >= 1
+7 failed, 574 passed, 30 skipped in 406.19s (0:06:46)
+== 562
+E   AssertionError: assert 'complete' == 'fault'
+E   AssertionError: assert (0 == 1)
+E   AssertionError: assert (0 >= 1)
+E   assert 0 >= 1
+FAILED tests/test_build_sim.py::test_argon_low_flow_in_dwells_and_block_offset - assert ([])
+FAILED tests/test_custom_control.py::test_program_limits_table_is_current - AssertionError: Traceback (most recent call last):
+FAILED tests/test_faults.py::test_o2_hold_between_layers_then_resume - assert 0.0 > 30.0
+FAILED tests/test_faults.py::test_dwell_timeout - AssertionError: assert 'complete' == 'fault'
+FAILED tests/test_loop.py::test_loop_build_runs_on_the_bleed - AssertionError: assert (0 == 1)
+FAILED tests/test_loop.py::test_boost_cycles_in_a_leakier_box - AssertionError: assert (0 >= 1)
+FAILED tests/test_loop.py::test_a_hold_on_low_flow_recovers_on_the_full_flow - assert 0 >= 1
+7 failed, 188 passed, 2 skipped in 27.14s
+== 508
+E   assert 0.0 > 30.0
+E   AssertionError: assert 'complete' == 'fault'
+E   AssertionError: assert (0 == 1)
+E   AssertionError: assert (0 >= 1)
+E   assert 0 >= 1
+FAILED tests/test_build_sim.py::test_argon_low_flow_in_dwells_and_block_offset - assert ([])
+FAILED tests/test_faults.py::test_o2_hold_between_layers_then_resume - assert 0.0 > 30.0
+FAILED tests/test_faults.py::test_dwell_timeout - AssertionError: assert 'complete' == 'fault'
+FAILED tests/test_loop.py::test_loop_build_runs_on_the_bleed - AssertionError: assert (0 == 1)
+FAILED tests/test_loop.py::test_boost_cycles_in_a_leakier_box - AssertionError: assert (0 >= 1)
+FAILED tests/test_loop.py::test_a_hold_on_low_flow_recovers_on_the_full_flow - assert 0 >= 1
+6 failed, 186 passed, 2 skipped in 27.18s
+== merged
+E     File "<scratch>/merged/desktop-lpbf/fast-track/control/ftctl/hw/sim.py", line 417
+E       thrust_N: float = 100.0, load_N: float = 0.0, home_pos: float = 0.0):
+E                                                                          ^
+E   SyntaxError: unmatched ')'

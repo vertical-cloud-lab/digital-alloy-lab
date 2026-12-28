@@ -1,0 +1,19 @@
+source,name,gp,board_net_round6,expected_net,ok
+PR 556 firmware main.c,PIN_PERMIT,0,PERMIT_RB,PERMIT_RB,yes
+PR 556 firmware main.c,PIN_SERVICE,1,SERVICE,SERVICE,yes
+PR 556 firmware main.c,PIN_CLK,2,XY_CLK,XY_CLK,yes
+PR 556 firmware main.c,PIN_SYNC,3,XY_SYNC,XY_SYNC,yes
+PR 556 firmware main.c,PIN_STATUS,7,XY_STATUS,XY_STATUS,yes
+PR 556 firmware main.c,PIN_GATE,8,GATE_REQ,GATE_REQ,yes
+PR 556 firmware main.c,PIN_HB,9,WD_HB,WD_HB,yes
+PR 556 firmware main.c,PIN_DAC_SCK,10,DAC_SCLK,DAC_SCLK,yes
+PR 556 firmware main.c,PIN_DAC_DIN,11,DAC_MOSI,DAC_MOSI,yes
+PR 556 firmware main.c,PIN_LASER_PG,12,LASER_PG,LASER_PG,yes
+PR 556 firmware main.c,PIN_DAC_SYNC,13,DAC_CS,DAC_CS,yes
+PR 556 firmware main.c,PIN_ARM,14,ARM,ARM,yes
+PR 556 firmware main.c,PIN_AUX1,15,AUX1_RAW,AUX1_RAW,yes
+PR 556 firmware main.c,PIN_HOST_OK,20,HOST_RB,HOST_RB,yes
+PR 556 firmware main.c,PIN_IN1,22,IN1,IN1,yes
+PR 556 firmware main.c,PIN_IN2,26,IN2,IN2,yes
+PR 556 firmware main.c,PIN_IN3,27,IN3,IN3,yes
+"PR 556 xy2_100.pio (base_out = SYNC, next five)",GP3..GP8,3-8,XY_SYNC XY_X XY_Y XY_Z XY_STATUS GATE_REQ,XY_SYNC XY_X XY_Y XY_Z XY_STATUS GATE_REQ,yes

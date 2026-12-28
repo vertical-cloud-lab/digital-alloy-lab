@@ -1,0 +1,1760 @@
+{
+ "base": "499a3a404085bf0d3cb539993836958cab500517",
+ "order": [
+  "504",
+  "508",
+  "649",
+  "653",
+  "510",
+  "511",
+  "498",
+  "505",
+  "506",
+  "556",
+  "517",
+  "500",
+  "562"
+ ],
+ "steps": [
+  {
+   "conflicted": [],
+   "messages": [],
+   "pr": "504",
+   "head": "cf54bf0",
+   "result_commit": "908620aa11792cc5565268bf89c4e15256450332"
+  },
+  {
+   "conflicted": [],
+   "messages": [],
+   "pr": "508",
+   "head": "c7437d4",
+   "result_commit": "71c128378bf7c71ede2e8d2f46c3099c30bd4921"
+  },
+  {
+   "conflicted": [],
+   "messages": [],
+   "pr": "649",
+   "head": "24ce205",
+   "result_commit": "2ce8143ed8a030dc27c8b519691f5a2b6bdb7a49"
+  },
+  {
+   "conflicted": [],
+   "messages": [],
+   "pr": "653",
+   "head": "43c39a4",
+   "result_commit": "3a50c13f3a001418b3e9e5aeb700dcfa75d25f3c"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv"
+   ],
+   "pr": "510",
+   "head": "bda5bdc",
+   "result_commit": "8bef8a4eca63458d1fb0bab5521e11e31dc5e4ea"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/parts.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/parts.csv"
+   ],
+   "pr": "511",
+   "head": "cc3a034",
+   "result_commit": "b644ed3f4ed9ce210f30650960e25e1df83ca96c"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/README.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 5,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/bom-full.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/by-subassembly.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/by-subassembly.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/cart-by-vendor.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/cart-by-vendor.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/lines/monitoring-safety.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/order-rows.csv",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/order-rows.md",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 4,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/line-values.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 4,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/summary.json",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 4,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/bom-full.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/by-subassembly.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/by-subassembly.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/cart-by-vendor.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/cart-by-vendor.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/lines/monitoring-safety.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/order-rows.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/order-rows.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/line-values.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/summary.json"
+   ],
+   "pr": "498",
+   "head": "fe653cc",
+   "result_commit": "b89ceea28bfcd766c2dcd4902fc3c9f35271a853"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/README.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 5,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/bom-full.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/by-subassembly.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/by-subassembly.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/cart-by-vendor.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/cart-by-vendor.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/order-rows.csv",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/order-rows.md",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 4,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/line-values.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 4,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/summary.json",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 7,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/README.md",
+     "class": "hand+generated",
+     "generator": "hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",
+     "hunks": 4,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/summary.json",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/shop/order-now.md",
+     "class": "generated",
+     "generator": "shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/bom-full.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/by-subassembly.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/by-subassembly.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/cart-by-vendor.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/cart-by-vendor.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/order-rows.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/order-rows.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/line-values.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/shop/order-now.md"
+   ],
+   "pr": "505",
+   "head": "59cf1d8",
+   "result_commit": "9bc85d7c1d5354f61d691d99588d71c993b80d00"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/bom-full.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/README.md",
+     "class": "hand+generated",
+     "generator": "hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",
+     "hunks": 8,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/adds.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/decisions.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/later.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/summary.json",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/io-list.csv",
+     "class": "generated",
+     "generator": "control/make_tables.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/make_tables.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/parts.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/shop/order-now.md",
+     "class": "generated",
+     "generator": "shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/bom-full.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/adds.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/decisions.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/later.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/io-list.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/make_tables.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/parts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/shop/order-now.md"
+   ],
+   "pr": "506",
+   "head": "2837a3a",
+   "result_commit": "3105d01bfd386ff2e55e1b7e3629fb9956c7442c"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/README.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/lines.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/order-rows.md",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/summary.json",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 7,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/README.md",
+     "class": "hand+generated",
+     "generator": "hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",
+     "hunks": 8,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/later.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/summary.json",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/reads-2026-12-17.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/hw/sim.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/logger.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/supervisor.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/parts.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 2,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/shop/order-now.md",
+     "class": "generated",
+     "generator": "shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/lines.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/order-rows.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/later.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/reads-2026-12-17.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/hw/sim.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/logger.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/supervisor.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/parts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/shop/order-now.md"
+   ],
+   "pr": "556",
+   "head": "6b4855a",
+   "result_commit": "79f4f6b3b469cd3a9171c628336d0ce981c169d5"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/README.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/README.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 6,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/bom-full.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/by-subassembly.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/cart-by-vendor.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/lines.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/lines/electrical.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/lines/monitoring-safety.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/order-rows.md",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/line-audit.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/line-values.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+     "class": "generated",
+     "generator": "bom-full/orders.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/out/summary.json",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 7,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/README.md",
+     "class": "hand+generated",
+     "generator": "hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",
+     "hunks": 12,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/adds.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/budget.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/decisions.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/later.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 5,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/summary.json",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/make_tables.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/fab/drawings/MK-15c.pdf",
+     "class": "generated",
+     "generator": "fab/drawings.py",
+     "hunks": 0,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/fab/out/pieces.json",
+     "class": "generated",
+     "generator": "fab/ scripts (parts.py, cam.py, setup_sheets.py, tables.py)",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/fab/out/setup-sheets.md",
+     "class": "generated",
+     "generator": "fab/ scripts (parts.py, cam.py, setup_sheets.py, tables.py)",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/parts.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 2,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/shop/order-now.md",
+     "class": "generated",
+     "generator": "shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/bom-full.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/by-subassembly.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/cart-by-vendor.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/lines.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/lines/electrical.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/lines/monitoring-safety.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/order-rows.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/line-audit.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/line-values.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/orders-summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/adds.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/budget.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/decisions.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/later.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/make_tables.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/fab/drawings/MK-15c.pdf",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/fab/out/pieces.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/fab/out/setup-sheets.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/parts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/shop/order-now.md"
+   ],
+   "pr": "517",
+   "head": "4395741",
+   "result_commit": "74a7fdd106e311ae0159b9176063f0f78ff153b8"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/README.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/README.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/README.md",
+     "class": "hand+generated",
+     "generator": "hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",
+     "hunks": 11,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/adds.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/decisions.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 4,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/later.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/summary.json",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 6,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/README.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/diagrams/draw.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 4,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/diagrams/power-single-line.png",
+     "class": "generated",
+     "generator": "control/diagrams/draw.py",
+     "hunks": 0,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/diagrams/power-single-line.svg",
+     "class": "generated",
+     "generator": "control/diagrams/draw.py",
+     "hunks": 59,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/io-list.csv",
+     "class": "generated",
+     "generator": "control/make_tables.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/make_tables.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 4,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/power-budget.csv",
+     "class": "generated",
+     "generator": "control/make_tables.py",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/day0/cb154-facility.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/parts.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/shop/order-now.md",
+     "class": "generated",
+     "generator": "shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/adds.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/decisions.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/later.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/diagrams/draw.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/diagrams/power-single-line.png",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/diagrams/power-single-line.svg",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/io-list.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/make_tables.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/power-budget.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/day0/cb154-facility.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/parts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/shop/order-now.md"
+   ],
+   "pr": "500",
+   "head": "7fdcf98",
+   "result_commit": "603ecc1106b46fe71e8dd8c3c8812eea168dbba6"
+  },
+  {
+   "conflicted": [
+    {
+     "path": "desktop-lpbf/fast-track/README.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/README.md",
+     "class": "generated",
+     "generator": "bom-full/report.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/bom-full/bom-full.csv",
+     "class": "generated",
+     "generator": "bom-full/bom_full.py",
+     "hunks": 3,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/README.md",
+     "class": "hand+generated",
+     "generator": "hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",
+     "hunks": 15,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/adds.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 2,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/budget.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 5,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/decisions.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/later.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 1,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/budget-35k/out/summary.json",
+     "class": "generated",
+     "generator": "budget-35k/budget.py",
+     "hunks": 6,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/README.md",
+     "class": "hand",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/faults.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 2,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/hw/interfaces.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 1,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/hw/pinode.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 2,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/hw/sim.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 3,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/control/ftctl/supervisor.py",
+     "class": "code",
+     "generator": "",
+     "hunks": 5,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/parts.csv",
+     "class": "hand",
+     "generator": "",
+     "hunks": 2,
+     "resolved": "union (both sides' lines)",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "path": "desktop-lpbf/fast-track/shop/order-now.md",
+     "class": "generated",
+     "generator": "shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",
+     "hunks": 2,
+     "resolved": "took the PR's side; rerun the generator",
+     "stages": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "messages": [
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/bom-full/bom-full.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/adds.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/budget.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/decisions.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/cuts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/later.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/budget-35k/out/summary.json",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/README.md",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/faults.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/hw/interfaces.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/hw/pinode.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/hw/sim.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/control/ftctl/supervisor.py",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/parts.csv",
+    "CONFLICT (content): Merge conflict in desktop-lpbf/fast-track/shop/order-now.md"
+   ],
+   "pr": "562",
+   "head": "85ab455",
+   "result_commit": "7accdc4563549400625fd51ba55903e671de4a3b"
+  }
+ ],
+ "final_commit": "7accdc4563549400625fd51ba55903e671de4a3b",
+ "totals": {
+  "generated": [
+   77,
+   229
+  ],
+  "hand": [
+   25,
+   37
+  ],
+  "hand+generated": [
+   6,
+   58
+  ],
+  "code": [
+   16,
+   38
+  ]
+ }
+}

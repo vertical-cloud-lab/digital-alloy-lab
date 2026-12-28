@@ -1,0 +1,123 @@
+step,pr,head,path,class,generator,hunks,trial_resolution
+5,511,cc3a034,desktop-lpbf/fast-track/parts.csv,hand,,1,union (both sides' lines)
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/README.md,generated,bom-full/report.py,5,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/bom-full.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/by-subassembly.csv,generated,bom-full/bom_full.py,2,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/by-subassembly.md,generated,bom-full/report.py,2,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/cart-by-vendor.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/cart-by-vendor.md,generated,bom-full/report.py,2,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/lines/monitoring-safety.csv,hand,,1,union (both sides' lines)
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/order-rows.csv,generated,bom-full/orders.py,1,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/order-rows.md,generated,bom-full/orders.py,3,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/out/line-values.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/out/orders-summary.json,generated,bom-full/orders.py,4,took the PR's side; rerun the generator
+6,498,fe653cc,desktop-lpbf/fast-track/bom-full/out/summary.json,generated,bom-full/bom_full.py,4,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/README.md,generated,bom-full/report.py,5,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/bom-full.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/by-subassembly.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/by-subassembly.md,generated,bom-full/report.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/cart-by-vendor.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/cart-by-vendor.md,generated,bom-full/report.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/order-rows.csv,generated,bom-full/orders.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/order-rows.md,generated,bom-full/orders.py,4,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/out/line-values.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/out/orders-summary.json,generated,bom-full/orders.py,4,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/bom-full/out/summary.json,generated,bom-full/bom_full.py,7,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/budget-35k/README.md,hand+generated,"hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",4,union (both sides' lines)
+7,505,59cf1d8,desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/budget-35k/out/summary.json,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+7,505,59cf1d8,desktop-lpbf/fast-track/shop/order-now.md,generated,"shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",2,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/README.md,hand,,1,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/bom-full/lines.py,code,,1,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/bom-full/order-rows.md,generated,bom-full/orders.py,2,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/bom-full/out/orders-summary.json,generated,bom-full/orders.py,3,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/bom-full/out/summary.json,generated,bom-full/bom_full.py,7,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/budget-35k/README.md,hand+generated,"hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",7,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/budget-35k/out/cuts.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/budget-35k/out/later.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/budget-35k/out/summary.json,generated,budget-35k/budget.py,2,took the PR's side; rerun the generator
+9,556,6b4855a,desktop-lpbf/fast-track/control/ftctl/hw/sim.py,code,,1,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/control/ftctl/logger.py,code,,1,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/control/ftctl/supervisor.py,code,,3,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/parts.csv,hand,,2,union (both sides' lines)
+9,556,6b4855a,desktop-lpbf/fast-track/shop/order-now.md,generated,"shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",2,took the PR's side; rerun the generator
+10,562,85ab455,desktop-lpbf/fast-track/README.md,hand,,1,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/bom-full/README.md,generated,bom-full/report.py,1,took the PR's side; rerun the generator
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/README.md,hand+generated,"hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",14,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/adds.csv,hand,,2,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/budget.py,code,,4,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/decisions.csv,hand,,1,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/out/cuts.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/out/later.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+10,562,85ab455,desktop-lpbf/fast-track/budget-35k/out/summary.json,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+10,562,85ab455,desktop-lpbf/fast-track/control/README.md,hand,,3,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/control/ftctl/faults.py,code,,2,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/control/ftctl/hw/interfaces.py,code,,1,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/control/ftctl/hw/pinode.py,code,,2,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/control/ftctl/hw/sim.py,code,,3,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/control/ftctl/supervisor.py,code,,5,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/control/io-list.csv,generated,control/make_tables.py,1,took the PR's side; rerun the generator
+10,562,85ab455,desktop-lpbf/fast-track/parts.csv,hand,,1,union (both sides' lines)
+10,562,85ab455,desktop-lpbf/fast-track/shop/order-now.md,generated,"shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",2,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/bom-full/bom-full.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/README.md,hand+generated,"hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",10,union (both sides' lines)
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/adds.csv,hand,,1,union (both sides' lines)
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/decisions.csv,hand,,1,union (both sides' lines)
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/out/cuts.csv,generated,budget-35k/budget.py,2,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/out/later.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv,generated,budget-35k/budget.py,2,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv,generated,budget-35k/budget.py,3,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/out/summary.json,generated,budget-35k/budget.py,5,took the PR's side; rerun the generator
+11,506,2837a3a,desktop-lpbf/fast-track/budget-35k/reads-2026-12-17.csv,hand,,1,union (both sides' lines)
+11,506,2837a3a,desktop-lpbf/fast-track/control/make_tables.py,code,,1,union (both sides' lines)
+11,506,2837a3a,desktop-lpbf/fast-track/parts.csv,hand,,1,union (both sides' lines)
+11,506,2837a3a,desktop-lpbf/fast-track/shop/order-now.md,generated,"shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",2,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/README.md,hand,,1,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/bom-full/README.md,generated,bom-full/report.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/bom-full/bom-full.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/README.md,hand+generated,"hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",10,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/adds.csv,hand,,1,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/decisions.csv,hand,,1,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/out/cuts.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/out/later.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/budget-35k/out/summary.json,generated,budget-35k/budget.py,6,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/control/README.md,hand,,3,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/control/diagrams/draw.py,code,,4,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/control/diagrams/power-single-line.png,generated,control/diagrams/draw.py,0,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/control/diagrams/power-single-line.svg,generated,control/diagrams/draw.py,59,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/control/io-list.csv,generated,control/make_tables.py,1,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/control/make_tables.py,code,,4,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/control/power-budget.csv,generated,control/make_tables.py,2,took the PR's side; rerun the generator
+12,500,7fdcf98,desktop-lpbf/fast-track/day0/cb154-facility.md,hand,,1,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/parts.csv,hand,,3,union (both sides' lines)
+12,500,7fdcf98,desktop-lpbf/fast-track/shop/order-now.md,generated,"shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",3,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/README.md,hand,,3,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/bom-full/README.md,generated,bom-full/report.py,1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/by-subassembly.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/cart-by-vendor.md,generated,bom-full/report.py,1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/lines.py,code,,1,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/bom-full/lines/electrical.csv,hand,,1,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/bom-full/lines/monitoring-safety.csv,hand,,1,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/bom-full/order-rows.md,generated,bom-full/orders.py,2,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/out/line-audit.csv,generated,bom-full/bom_full.py,2,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/out/line-values.csv,generated,bom-full/bom_full.py,1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/out/orders-summary.json,generated,bom-full/orders.py,3,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/bom-full/out/summary.json,generated,bom-full/bom_full.py,7,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/README.md,hand+generated,"hand text, with tables between BEGIN/END markers rewritten by budget-35k/budget.py",14,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/adds.csv,hand,,1,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/budget.py,code,,4,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/decisions.csv,hand,,1,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/out/cuts.csv,generated,budget-35k/budget.py,4,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/out/later.csv,generated,budget-35k/budget.py,3,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/out/order-now-cap.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/out/plan-rows.csv,generated,budget-35k/budget.py,1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/budget-35k/out/summary.json,generated,budget-35k/budget.py,6,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/control/make_tables.py,code,,1,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/fab/drawings/MK-15c.pdf,generated,fab/drawings.py,0,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/fab/out/pieces.json,generated,"fab/ scripts (parts.py, cam.py, setup_sheets.py, tables.py)",1,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/fab/out/setup-sheets.md,generated,"fab/ scripts (parts.py, cam.py, setup_sheets.py, tables.py)",2,took the PR's side; rerun the generator
+13,517,4395741,desktop-lpbf/fast-track/parts.csv,hand,,2,union (both sides' lines)
+13,517,4395741,desktop-lpbf/fast-track/shop/order-now.md,generated,"shop/order_list.py, then budget-35k/budget.py (rewrites its cap section)",2,took the PR's side; rerun the generator

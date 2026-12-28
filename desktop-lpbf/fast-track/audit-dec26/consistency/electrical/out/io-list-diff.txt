@@ -1,0 +1,124 @@
+base 294 rows 76 cols ['id', 'device', 'signal', 'type', 'level', 'connector / pin', 'from', 'to', 'owner', 'status', 'source', 'notes']
+
+=== PR 506: +0 rows, -0 rows, 8 changed cells; new cols []
+  CHG L-01.from:
+      was: room circuit A: 208/240 V 2-pole 15 A breaker + lockable disconnect
+      now: room circuit A: Facilities' new 208 V single-phase circuit (Dec 17 walkthrough, issue 455): 20 A 2-pole breaker, lockable disconnect, twist-lock receptacle (NEMA L6-20R suggested; Facilities picks) and a matching plug on the laser's cord
+  CHG S-14.device:
+      was: Push buttons
+      now: Push buttons: IDEC HW1B-M1F10-S (blue) and HW1B-M1F10-W (white)
+  CHG S-14.from:
+      was: operator panel
+      now: operator panel (the FB3W-512Z's 5 holes)
+  CHG S-14.status:
+      was: part to choose
+      now: chosen (#352; START, issue 488)
+  CHG P-04.device:
+      was: Opto input board (16-ch, 24 V -> 3.3 V, PC817 class)
+      now: Opto input board, BYU-built: 12 channels, 24 V -> 3.3 V, 3 x Lite-On LTV-847 (PC817 class)
+  CHG P-04.level:
+      was: 24 V in; pulls the GPIO low when on
+      now: 24 V in through 4.7 kohm 0.5 W (about 4.9 mA), 1N4148 across the LED; pulls the GPIO low when on (the Pi's pull-up)
+  CHG P-04.status:
+      was: part to choose
+      now: chosen (issue 488): wiring/out/bom-rows.csv W28, wiring/BENCH-TESTS.md section 3; the eletechsup RS-485 Modbus board drawn earlier put the inputs on a bus, not on Pi pins
+  CHG P-04.notes:
+      was: needs 10 channels (SIGN_LIT added, #412): one 16-ch board
+      now: 10 channels used, 2 spare (SIGN_LIT added, #412); GPIO 2 and 3 carry the Pi's 1.8 kohm pull-ups (1.8 mA to sink): check on the bench; later: issue 552's Pi I/O HAT or 10 Phoenix 2966728 modules
+
+=== PR 500: +0 rows, -0 rows, 2 changed cells; new cols []
+  CHG L-01.from:
+      was: room circuit A: 208/240 V 2-pole 15 A breaker + lockable disconnect
+      now: room circuit A: 208 V 1-phase, 20 A 2-pole breaker + lockable disconnect (requested from Facilities 2026-12-17); 12/3 SJOOW cord with an L6-20P to Facilities' receptacle (L6-20R suggested)
+  CHG L-01.source:
+      was: LABEL, IPG24 p. 42
+      now: LABEL, IPG24 p. 42, FAC
+
+=== PR 510: +19 rows, -0 rows, 9 changed cells; new cols []
+  ADD W-01 | device=K6: Omron G7SA-3A1B force-guided relay, 24 VDC (3 NO + 1 NC), in its socket | signal=Cooling string | type=relay | level=coil 24 VDC; contacts 24 V signal level | connector / pin=NO1 in G9SE channel 1, NO2 in channel 2; NO3 -> input module in 5 WATER_OK; NC -> input module in 6 K6_RELEASED | from=coil string: flow switch 1 (laser branch), flow switch 2 (head, H-03), the tank's low-level switch, the loop SOLO's alarms 1 (low 20.5 C) and 2 (high 25.5 C, both fail-safe), the leak detector's first contact | to=G9SE chains; Pi WATER_OK, K6_RELEASED | owner=SAFETY | status=addition (../cooling/parts-loop.csv W28; estimate) | source=COOL, EST | notes=K5 is the door sign's relay (S-16), so th
+  ADD W-02 | device=K7: pump contactor, 24 VDC coil, 2 aux NO (the K1/K2 class) | signal=Loop pump run | type=contactor | level=main NO in the pump motor's 115 V, 5.0 A (parts-loop.csv W3); coil 24 VDC | connector / pin=seal-in: START (NO) across aux NO1, in series with STOP (NC) and the leak detector's second contact; aux NO2 -> input module in 7 PUMP_ON | from=24 V CTRL through START/STOP and the leak detector | to=pump motor W3; Pi PUMP_ON | owner=SAFETY | status=addition; part to choose | source=COOL, EST | notes=sealed in, so after a leak or a power cut the pump stays off until a person presses START (ftctl asks for it when arming); the second leak contact also drops the building-side solenoid W13
+  ADD W-03 | device=Sensirion SHT45 on the Adafruit 5665 breakout | signal=Room temperature and humidity | type=I2C | level=3.3 V; address 0x44 | connector / pin=STEMMA QT lead to the header: pin 1 3.3 V, pin 3 GPIO 2 SDA, pin 5 GPIO 3 SCL, pin 6 GND | from=sensor on the cabinet's outside, at bench height, away from the heater supply and the exhaust | to=Pi (ftctl.hw.sht45) | owner=PI | status=addition (parts-loop.csv W29) | source=SHT4X, COOL | notes=ftctl refuses to arm with the dew point within 2 K of the loop's supply (DEW_POINT); NaN after two failed reads (a lost sensor never reads as dry)
+  ADD W-04 | device=Loop SOLO (parts-loop.csv W9), RS-485 | signal=Loop supply temperature | type=Modbus RTU | level=PV at 0x1000 in 0.1 C | connector / pin=the SOLOs' RS-485 bus, address 4 | from=loop SOLO | to=Pi (loop_supply_C) | owner=PI | status=addition | source=SOLO, COOL | notes=logged with the build and used for the dew-point margin; with no answer the check takes the low trip, 20.5 C
+  ADD S-18 | device=E-stop (S-08): a fourth contact block, NC | signal=E-stop monitor | type=NC | level=24 V | connector / pin=NC4 | from=operator panel | to=input module in 1 ESTOP_OK | owner=PI | status=addition (estimate: a clip-on block) | source=EST | notes=the device's own contact, never a tap on the chain: a tap wire shorted to 24 V would bridge every contact upstream of it
+  ADD S-19 | device=Lid switch (S-09): its NO | signal=Lid monitor | type=NO | level=24 V | connector / pin=NO (the D4NS-2CF's third contact) | from=box side | to=input module in 2 LID_CLOSED | owner=PI | status=existing contact, moved | source=G9SE, EST | notes=was GPIO 3
+  ADD S-20 | device=Beam-tube switch (S-10): its NO, the Omron D4NS-2CF's third contact (2 NC + 1 NO, the lid's part) | signal=Beam-tube monitor | type=NO | level=24 V | connector / pin=NO | from=tube flange | to=input module in 3 TUBE_CLOSED | owner=PI | status=existing contact (../parts.csv S5 buys two D4NS-2CF: the lid's and the beam tube's) | source=EST | notes=S-10's 2 NC stay in the chain
+  ADD S-21 | device=Key switch (S-11): a fourth block, NO | signal=Key monitor | type=NO | level=24 V | connector / pin=NO4 | from=operator panel | to=input module in 4 KEY_ON | owner=PI | status=addition (estimate) | source=EST | notes=-
+  ADD P-10 | device=Waveshare Modbus RTU IO 8CH: 8 opto-isolated inputs on RS-485 (its 8 outputs unused) | signal=Monitor inputs | type=Modbus RTU | level=inputs 5-36 V (24 V CTRL), NPN or PNP; supply 7-36 V from 24 V CTRL | connector / pin=the SOLOs' RS-485 bus, address 3 (set over 0x4000 with it alone on the bus first: it ships as 1, the plate SOLO's); inputs 1-8 | from=S-18 to S-21, W-01, W-02, U-01 | to=Pi (ftctl.hw.pinode.DiModule, function 02, all eight in one request, 10 Hz) | owner=PI | status=addition | source=WS | notes=in 1 ESTOP_OK, 2 LID_CLOSED, 3 TUBE_CLOSED, 4 KEY_ON, 5 WATER_OK, 6 K6_RELEASED, 7 PUMP_ON, 8 ON_BATTERY (only with the UPS's relay card; spare with its USB, U-01). Not answerin
+  ADD U-01 | device=The UPS's USB port into the Pi, read by NUT (usbhid-ups); or Eaton's Industrial Relay Card-MS (INDRELAY-MS) in its slot | signal=On battery, low battery | type=USB HID (NUT); or dry contact | level=USB; or 24 V CTRL through the card's contact (check its rating on the card) | connector / pin=a USB-A port on the Pi; or the card's K2 (active on battery; confirm the 5PX's mapping in its manual) | from=UPS (Eaton 5PX1500RTG2 class: PC, Pi, 24 V CTRL, Zaber supply) | to=Pi: upsd -> ON_BATTERY, LOW_BATTERY, UPS_OK (ftctl.hw.nut, pinode --ups-nut); or input module in 8 ON_BATTERY | owner=PI | status=option (with the UPS); USB free, the card about $760-1,200 (US retailers, search 2026-12-17) |
+  ADD M-20 | device=StepperOnline CL42T V4.1 closed-loop driver (screw piston) | signal=Supply | type=DC power | level=24-48 VDC | connector / pin=its power terminals | from=the 48 V stage supply (M-01's PS14S-48V37, 3.75 A) | to=CL42T | owner=POWER | status=addition (issue 544) | source=S435, EST | notes=the motor draws up to its rated phase current at a stall (estimate: under 2.5 A at the supply); with the X-LSM150A's 0.35 A, inside 3.75 A
+  ADD M-21 | device=Teensy 4.1 (the screw piston's step/direction controller) | signal=Data | type=USB serial (ASCII) | level=115,200 baud; 5 V from the USB | connector / pin=micro-USB to a USB port of ftctl's computer (the Pi 5 under the cap; name it by /dev/serial/by-id) | from=PC | to=Teensy (firmware/steppiston/steppiston.ino) | owner=PC | status=addition (issue 544) | source=S435 | notes=protocol in ftctl/hw/stepdir.py; the firmware stops its pulses on ALM, the over-travel switch, or 2 s of silence in a move
+  ADD M-22 | device=Teensy 4.1 -> CL42T | signal=STEP, DIR, ENA | type=digital out | level=3.3 V -> 5 V through a 74AHCT125 buffer. The CL42T's inputs take 7-16 mA (10 typical) and pulses of 2.5 us or more (StepperOnline's page, 2026-12-17); set its input-level switch to 5 V (S3, 24 V by default, as PR 554 reads its manual) | connector / pin=Teensy pins 2, 3, 4 -> CL42T PUL+, DIR+, ENA+ (PUL-, DIR-, ENA- to the buffer's 0 V) | from=Teensy | to=CL42T | owner=PC | status=addition (issue 544) | source=S435, EST | notes=1 um a pulse (4000 pulses a turn on the 4 mm lead, its DIP switches); DIR set 10 us ahead of the first pulse; ENA energized frees the motor on most StepperOnline drivers (check)
+  ADD M-23 | device=CL42T alarm output | signal=ALM | type=opto output | level=open collector | connector / pin=ALM+ to Teensy pin 5 (pull-up), ALM- to 0 V | from=CL42T | to=Teensy | owner=PC | status=addition (issue 544) | source=S435, EST | notes=a position error the driver's loop can't correct (a jam, a stall): the firmware stops at once and latches it; ftctl: STAGE_FAULT (flag FA)
+  ADD M-24 | device=Contrinex DW-AS-623-M8-001 inductive switch, bottom (home) | signal=HOME | type=PNP NO | level=10-30 VDC (24 V CTRL); 0.10 mm repeat | connector / pin=M8 3-pin (CD08-0A-020-A1 cable) -> 22k / 3.3k divider -> Teensy pin 6 | from=switch | to=Teensy | owner=PC | status=addition (issue 544) | source=S435, EST | notes=the two-pass home: down at 2 mm/s, back 1 mm, down at 0.2 mm/s
+  ADD M-25 | device=Contrinex DW-AS-623-M8-001 inductive switch, top (over-travel) | signal=OT | type=PNP NO | level=10-30 VDC (24 V CTRL) | connector / pin=M8 3-pin -> 22k / 3.3k divider -> Teensy pin 7 | from=switch | to=Teensy | owner=PC | status=addition (issue 544) | source=S435, EST | notes=stops upward pulses at once (latched: flag FE, STAGE_FAULT); downward moves stay allowed
+  ADD M-26 | device=ams AS5311 adapter board on a 1 mm pole magnetic strip (the platen's scale) | signal=Position | type=SSI | level=3.3 V from the Teensy | connector / pin=CSn, CLK, DO -> Teensy pins 10, 13, 12 | from=AS5311 | to=Teensy | owner=PC | status=addition (issue 544) | source=S435 | notes=12 bits a 2 mm pole pair (0.488 um), unwrapped at 2 kHz; status bits (OCF, COF, LIN, magnet range, parity) -> scale_ok (flag FQ); pulses less scale is the stroke check (Config.screw.warn_um, stop_um)
+  ADD M-27 | device=Closed-loop NEMA 17 (52 N cm, 1000-line encoder; the 1-CL42T-S05-V41 kit) | signal=Motor and encoder | type=stepper + encoder | level=the kit's own leads | connector / pin=A+, A-, B+, B- and the encoder plug to the CL42T | from=CL42T | to=motor | owner=PC | status=addition (issue 544) | source=S435 | notes=keep the motor energized: the loaded 4 mm-lead screw may back-drive (stage_notes.md)
+  ADD M-28 | device=Zaber X-LSM150A (used; the recoater under the cap, alone on the chain) | signal=Data and supply | type=RS-232 (ASCII) and DC | level=as M-01 to M-03 | connector / pin=M8 4-pin to a USB-RS232 adapter on ftctl's computer (the Pi 5 under the cap); 48 V on pin 1 | from=PC | to=X-LSM150A | owner=PC | status=addition (issue 544) | source=ZLSMA | notes=no encoder: no following error, no stall flag. ftctl caps its run current (Config.rehome.run_current) and speed (26 mm/s), and every 5 layers and before a resume's home runs tools gotolimit home neg 1 0 and reads the drift (STROKE_LOAD over 50 um); firmware 7.07 or later for that (check with get version)
+  CHG H-03.level:
+      was: 24 V via the Pi's opto input
+      now: 24 V in K6's coil string (W-01)
+  CHG H-03.to:
+      was: Pi GPIO 2 WATER_OK
+      now: K6 coil string (flow switch 2 of ../cooling/README.md §2.5); K6's third NO is WATER_OK on the input module (P-10)
+  CHG H-03.owner:
+      was: PI
+      now: SAFETY
+  CHG H-03.source:
+      was: HS (water 5 L/min, dp < 0.1 bar, p < 4 bar)
+      now: HS (water 5 L/min, dp < 0.1 bar, p < 4 bar), COOL
+  CHG H-03.notes:
+      was: the entrance aperture is water-cooled; fault COOLING_FAULT
+      now: the entrance aperture is water-cooled; fault COOLING_FAULT. Issue 490: it opens K6, so the chain, in hardware; it was GPIO 2, now the SHT45's I2C
+  CHG S-09.to:
+      was: G9SE chains + Pi GPIO 3 LID_CLOSED
+      now: G9SE chains + LID_CLOSED on the input module (P-10 input 2; was GPIO 3, issue 490)
+  CHG P-04.connector / pin:
+      was: GPIO 14, 15, 16, 19, 20, 21, 2, 3, 7, 5 (7 needs dtoverlay=spi0-1cs)
+      now: GPIO 14, 15, 16, 19, 20, 21, 7, 5 (7 needs dtoverlay=spi0-1cs)
+  CHG P-04.from:
+      was: SAFETY_OK, LASER_PS_ACTIVE, LASER_EMISSION, LASER_READY, LIMIT_OK, ROOM_O2_OK, WATER_OK, LID_CLOSED, K1_ON, SIGN_LIT
+      now: SAFETY_OK, LASER_PS_ACTIVE, LASER_EMISSION, LASER_READY, LIMIT_OK, ROOM_O2_OK, K1_ON, SIGN_LIT
+  CHG P-04.notes:
+      was: needs 10 channels (SIGN_LIT added, #412): one 16-ch board
+      now: 8 channels used (SIGN_LIT added, #412). Issue 490: WATER_OK and LID_CLOSED moved to the RS-485 input module (P-10), so GPIO 2 and 3 carry I2C1 for the SHT45 (W-03)
+
+=== PR 562: +0 rows, -0 rows, 11 changed cells; new cols []
+  CHG M-01.device:
+      was: Zaber X-VSR20A-E01 (piston)
+      now: Build-module ID (issue 544): a 1 % resistor across two pins of each module's plug on the piston drive's carriage (d40 1.0 k, d25 2.2 k, t3 4.7 k, v40 10 k)
+  CHG M-01.signal:
+      was: Supply
+      now: Module ID
+  CHG M-01.type:
+      was: DC power
+      now: analog
+  CHG M-01.level:
+      was: 24-48 VDC, 0.95 A max
+      now: Pi 3.3 V through 10 kOhm to the ID pin, the module's resistor to ground: 0.30-1.65 V; open (no module) 3.3 V
+  CHG M-01.connector / pin:
+      was: 2-pin screw terminal on the first stage
+      now: MCC 128 ch 6 (spare)
+  CHG M-01.from:
+      was: 48 V Zaber PS14S-48V37 (3.75 A)
+      now: module plug
+  CHG M-01.to:
+      was: chain
+      now: Pi module_ohm
+  CHG M-01.owner:
+      was: POWER
+      now: PI
+  CHG M-01.status:
+      was: datasheet
+      now: addition (build-modules/README.md)
+  CHG M-01.source:
+      was: ZAB
+      now: EST
+  CHG M-01.notes:
+      was: power passes along the chain (M8 pin 1, 4 A max)
+      now: ftctl/modules.py reads it before the purge and stops the run (MODULE_MISMATCH) if the module isn't the recipe's bed; no GPIO is used (none is free)
+
+=== PR 517: +4 rows, -0 rows, 0 changed cells; new cols []
+  ADD G-14 | device=Cylinder A pressure transducer (#495): AutomationDirect ProSense SPTD25-20-3000H in a 1/4 NPT street tee at the changeover's left inlet (one cylinder: the 25GX's inlet gauge port) | signal=Cylinder A pressure, psig | type=4-20 mA | level=4-20 mA = 0-3,000 psig, 2-wire; 8.5-36 VDC (24 V loop); M12 4-pin (CD12L-0B-020-A0 cable) | connector / pin=250 ohm shunt -> MCC 118 (C3b) ch 0 | from=transducer | to=Pi | owner=PI | status=addition (parts.csv G2d; later, budget-35k) | source=SPTD25 | notes=logged every second; preflight HOLD if the argon on the line is short of the build's planned use, warning under 500 psig (gas-monitoring/README.md 2.6); a loop under 3.6 mA = fault
+  ADD G-15 | device=Cylinder B pressure transducer (#495): as G-14, at the changeover's right inlet (with G2c) | signal=Cylinder B pressure, psig | type=4-20 mA | level=4-20 mA = 0-3,000 psig, 2-wire; 8.5-36 VDC (24 V loop); M12 4-pin (CD12L-0B-020-A0 cable) | connector / pin=250 ohm shunt -> MCC 118 (C3b) ch 1 | from=transducer | to=Pi | owner=PI | status=addition (parts.csv G2d; with G2c; later, budget-35k) | source=SPTD25 | notes=the reserve side's pressure starting to fall = switched over: log it, and remind the operator to reset the lever and swap the empty cylinder
+  ADD G-16 | device=Box pressure transmitter (#495): Dwyer MSX-W24-IN-LCD; high port teed into the box pressure gauge's line, low port to the room | signal=Box pressure, mbar (gauge) | type=4-20 mA | level=4-20 mA = -15 to +15 in. w.c. (-37.4 to +37.4 mbar), 2-wire; 10-36 VDC; LCD | connector / pin=250 ohm shunt -> MCC 128 ch 6 | from=transmitter | to=Pi | owner=PI | status=addition (parts.csv G6b; later, budget-35k) | source=MSX | notes=a reading, not an interlock (the passive relief E6 protects the door): warns over the relief's set point - 2 mbar while lasing and under 0 mbar while armed; purge HOLD if it doesn't rise within 10 s of ARGON opening (gas-monitoring/README.md 2.6)
+  ADD G-17 | device=HEPA pressure-drop transmitter (#495): Dwyer MSX-W12-IN-LCD; 1/8 NPT taps either side of the 5169K72 housing | signal=HEPA housing drop, mbar | type=4-20 mA | level=4-20 mA = 0-5 in. w.c. (0-12.5 mbar) as set (1, 2, 3 or 5 in. selectable), 2-wire; 10-36 VDC; LCD | connector / pin=250 ohm shunt -> MCC 118 (C3b) ch 2 (MCC 128 ch 7 is the gate-permit board's PERMIT_OK) | from=transmitter | to=Pi | owner=PI | status=addition (parts.csv G4b; later, budget-35k) | source=MSX | notes=FT-1V, with no MCC 118, reads it on its LCD. The rise over the new element's reading at the build's flow: warning at 3/4 of the change point, HOLD before the next build at it (gas-monitoring/README.md 3.3: +7.5 m

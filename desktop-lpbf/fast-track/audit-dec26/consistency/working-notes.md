@@ -66,12 +66,18 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   maximum". PR 510 adds Rehome.vmax 26.0 and Config.now_set(), which clamps spread_speed to 26 but not return_speed.
 - Only PR 510 knows the as-bought set (screw piston, X-LSM150A, chiller, no camera, no UPS).
 
-## C-04 Box floor: two different cut-outs
-- PR 504 shop/programs/box O51002 (floor): rod hole D20 + 4 x M5 (D5.5) for MK-07's gland.
-- PR 562 build-modules/README.md interface item 2: a D57 port through the deck MK-01 and the box floor, four tapped
-  holes and two dowel holes, "BYU's shop cuts the port in January"; MK-07 redrawn as port plate S (D100 flange).
-- PR 294 budget-35k/bought.csv (row L8 + bed): "MK-07 ... was left out: PR 562 plans a redrawn port plate S".
-  So PR 294 already acts on PR 562, and PR 504's floor program is stale. git sees no conflict (different files).
+## C-04 Box floor and the rod seal: PR 504 cuts for the gland MK-07, PR 562 plans a port, and neither seal is on order
+- PR 504 (cf54bf0) shop/programs/box O51002 (floor): rod hole D20 at (175.20, 107.40) and 4 x D5.5 at +-12.5 mm from
+  it, for MK-07's gland. PR 504 also has the lathe program for MK-07.
+- PR 562 (85ab455) build-modules/README.md interface item 2: a D57 port through the deck MK-01 and the box floor, four
+  tapped holes and two dowel holes, "BYU's shop cuts the port in January"; MK-07 redrawn as port plate S (D100 flange).
+- PR 294 (499a3a4) budget-35k/bought.csv row "L8 + bed": "MK-07 ... was left out: PR 562 plans a redrawn port plate S".
+- Second check (my arithmetic on PR 504's own hole table): the four M5 holes are 17.7 mm from the rod's axis, so all
+  five holes fall inside a D57 port on the same axis. Cutting PR 504's floor first does no harm if PR 562's port
+  follows. So this is NOT a wrong hole in the only box, as my first summary said; that rating was too high.
+- What is left: MK-07 was dropped from the machining order because of PR 562, port plate S is not drawn (PR 562's own
+  "Not done yet" list: "port plate S's boss"), and so no part that seals the rod hole is on order or drawn for the
+  shop except MK-07's program in PR 504. The box cannot hold argon without one of them.
 
 ## C-05 Screw piston length: Jan 4 list buys 200 mm screw and 150 mm rails; PR 562 needs 250 and 200
 - PR 294 shop/out/jan4.csv rows A07 (SFU1204 kit, 200 mm) and A08 (2 x MGN12, 150 mm); same on PRs 500/506/510/517/556.
@@ -219,6 +225,57 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
 - Current: the drawing and the Dec 19 STEP. The repo does not say whether the vendor was answered.
 - Zaber's own page for the X-LSM150A (zaber.com, read 2026-12-28): travel 152.4 mm, maximum speed 26 mm/s, peak
   thrust 55 N, 24-48 V, 350 mA. This is the second source for C-03.
+
+## C-16 Two schedules, and the used laser's and head's return windows
+- PR 294 budget-35k/bought.csv (154942fd, Dec 22) row L1: "laser on the bench Jan 8; full power at S2 about Jan 13".
+- PR 294 shop/out/late-dates.json (a308c8c4, Dec 19), the Jan 4 list's own dates: S2a (box and interlocks) Jan 22
+  middle, Jan 26 high; S2b (full power) Jan 25 middle, Jan 27 high.
+- The laser's 30-day guarantee and the scan head's 30-day returns run from delivery (bought.csv "returns" column;
+  PR 505 procedures/01-receiving.md lines 90-124). Delivered Dec 28, both close about Jan 27.
+- So by the list's own dates the first full-power run falls in the last two days of the laser's guarantee, before the
+  Dec 23-26 changes (a new box to measure and re-program, a board not yet re-ordered) are counted.
+- PR 505 01-receiving.md line 241 already lists as open: "Whether the laser's 30-day guarantee can cover a full-power
+  test". Passed to the schedule and safety audits.
+
+## C-17 The as-bought machine is an option flag, and two branches each add their own switch for the piston
+- PR 510 (bda5bdc) control/ftctl/config.py: Stages.piston = "X-VSR20A" by default, "screw" only through
+  Config.now_set(), reached by the --now flag (__main__.py lines 102, 327). ScrewPiston.travel_mm = 20.0.
+- PR 562 (85ab455) control/ftctl/config.py Motion.drive = "x-vsr20a" by default; modules.py DRIVES =
+  {"x-vsr20a": 20.0, "byu-screw": 150.0}.
+- After both merge there are two switches for one choice, with 20 mm of travel in one and 150 mm in the other, and
+  the default on every branch is the Zaber piston and recoater that were not bought. git flags neither.
+- Not dangerous: started without --now, ftctl looks for stages that are not there and stops.
+
+## C-18 Fasteners (PR 498) are scheduled for parts that were replaced, and not for their replacements
+- PR 498 (fe653cc, forked 115 commits behind PR 294's head) fasteners/schedule.csv, 126 joints: VSR-BASE, VSR-BLOC,
+  MK15A, MK15-RIS (the Zaber piston and its bracket), HINGE, LATCH, STUD (Saginaw's hinges, latches and #10 studs),
+  BANJO and MK31 (the EKSMA dump's banjos and stand), GLAND and MK17B (MK-07), CAMPORT and CAMPOST (the camera,
+  deferred), LSM-DECK ("the X-LSM150B's base").
+- No joint for the screw piston's drive, port plate S, the Kentek's stand and lens holder, or the Wiegmann's clamps.
+
+## Makers' documents read for this audit (none committed; URL and sha256 instead)
+- Wiegmann SSN4161208 spec sheet, https://hubbellcdn.com/specsheet/SSN4161208.pdf
+  sha256 7a4434441860a6d26a83c3a299ef0a656aff966f799b9dd9d11dddeb864d1555
+- Wiegmann catalog section E (pages E34-E35), https://hubbellcdn.com/ohwassets/HCI/Wiegmann/catalog-pages/SectionE_Rev1.pdf
+  sha256 f575f873981a69363d5b7844de2e9b24d297ff5aef91b0788810a6cc45192601
+- Qioptiq LINOS F-Theta-Ronar 4401-288-000-20 data sheet (O-LM_DS-4401-288-000-20_2021.12-V4), Digi-Key's copy,
+  sha256 cb4dcfc3a5b5a5785426e70224cead7c5d3d2e3fedaf7e917c4a5ef15e7fbad1: 1064 nm, EFL 254.4, BFL 299.1, WD 296.2,
+  FFL 344.8, beam 20 mm, m1 25.6, m2 23.0, +-17.7 deg, 157 x 157 mm, back-reflex foci 14.2; 19.6; 52.6; 71.3; 72.4;
+  142.8; 457.8 mm. Every figure matches process/optics.py's LINOS dict on PR 294.
+- Zaber X-LSM150A, zaber.com product page (read 2026-12-28): 152.4 mm, 26 mm/s, 55 N peak, 24-48 V, 350 mA.
+- Kentek ABD-2CNP, kenteklaserstore.com product page (read 2026-12-28 through the lab's browser rig; the site refuses
+  the runner): 1,000 W average, "Maximum power density rating 150 W/cm2", target 2.00 in., and a STEP model on the
+  page ("3D CAD: ABD-2CNP TRAP-IT Beam Dump STEP"). Its operation manual (TRAP-IT Classic Series, 7 pages, sha256
+  916693b5e9ae6a90a2b9b9eaad82bf3ad083a29c843ffdb51bc79bdaca8655da): 10 mm OD poly tubing; 50 psi (3.5 bar) at most;
+  water 1/4 gpm for 1-200 W, 3/4 gpm (2.83 L/min) for 201-500 W, 1-1/2 gpm for 501-1,000 W; "we recommend users
+  expand the beam size with a negative lens to lower the power density level"; "Position the laser beam centerline
+  within the TRAP-IT target center". These match PR 294's README. The repo says the CAD still draws the EKSMA
+  "until Kentek's drawing is in hand" and asks Kentek for a drawing (shop/out/questions-dec19.md): the STEP is on
+  the product page.
+- Thorlabs LG1: the product page lists it but its spec sheet did not load in the rig. A search read of Thorlabs'
+  spec sheet (Rev K) gives ">950-1080 nm D LB6", OD 7+; a Thorlabs selection guide gives "950-1070 nm OD7+". The
+  repo carries both wordings (C-09). The laser is 1070 +- 10 nm (process/README.md line 415), so the band's upper
+  edge matters. For the safety audit.
 
 ## Cross-cutting: most branches were written before the now set (Dec 17-19) and still describe the old parts
 Lines each branch ADDED that name a superseded part (count of mentions):

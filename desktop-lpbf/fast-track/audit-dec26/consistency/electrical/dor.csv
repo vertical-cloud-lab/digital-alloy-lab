@@ -1,0 +1,23 @@
+topic,file,branch,pr,commit,note
+"Scan controller board: off-board connectors, pins, levels",control/scan-controller/study-rev-a1/round6/design.py and out/scan-controller.net,study/scan-controller-rev-a1,653,097e9b64,"round 6, to be ordered; pins of J1-J4, J9 unchanged since rev A"
+Scan controller: what the firmware and bring-up kit need for round 6,control/scan-controller/study-rev-a1/ROUNDS.md,study/scan-controller-rev-a1,653,cbddcb3a,firmware: nothing; bring-up kit: four lines
+Scan controller firmware pin map,control/xy2-100/firmware/pico/main.c and xy2_100.pio,claude/xy2-100-linux-20261217,556,578a8650 / 82f8c3c1,18 of 18 pins match the round 6 netlist
+Host heartbeat (source and rate),control/xy2-100/host-beat/main.py,claude/xy2-100-linux-20261217,556,99015eb3,"spare Pico, 50 Hz, 3.3 V; 20 Hz or more required"
+XY2-100 and POWER IN pin tables,control/xy2-100/README.md,claude/xy2-100-linux-20261217,556,6b4855a3,agrees with SCANLAB sheet; its line 72 on the 0 V tie is not what the board does (E-13)
+Scan controller bring-up,control/scan-controller/bring-up/,claude/issue-551-20261225-0426,649,24ce2057,written for rev A
+"Cabinet wire list, terminals, cables, glands",wiring/make_wiring.py and wiring/out/*.csv,claude/ft1-wiring-gas-20261217,506,4fd23d68,"with three overrides: heater bus and breakers from PR 500 (E-09), head cable from jan4-changes (E-03), motion feeds missing (E-06)"
+"Scan controller cabinet side (X4:27-32, two cables)",wiring/README.md section 3.8,claude/ft1-wiring-gas-20261217,506,2837a3a2,matches J1 and J4
+"Protective devices (F1, Q1-Q4), cords, fault currents",install/power.md,claude/ft1-install-power-gaps-20261217,500,2bbe3844,the laser cord rows A494-7/8 are superseded (E-02)
+"Safety function: chain, performance level, stop time",install/safety-pl.md,claude/ft1-install-power-gaps-20261217,500,2bdea5a4,"515 ms and 1,015 ms"
+"Facility circuits (laser 208 V, chiller 120 V)",day0/cb154-facility.md,claude/ft1-install-power-gaps-20261217,500,08e9ab18,PR 506 states the same facts (b06f4c6a)
+"Cables and connectors to buy for the laser, head and controller",shop/jan4-changes/power.csv,claude/desktop-lpbf-fast-track,294,eb680683,current over bom-full/order-rows.csv B0043-B0049
+Laser: connectors on the unit,parts.csv L1; control/README.md section 5,claude/desktop-lpbf-fast-track,294,154942fd / 5288dbd9,from listing photos; to confirm at unboxing
+Head +-15 V supplies,parts.csv L6,claude/desktop-lpbf-fast-track,294,154942fd,2 x HDR-150-15; power-budget.csv is stale; not bought
+What is bought,budget-35k/bought.csv,claude/desktop-lpbf-fast-track,294,154942fd,"behind on three rows: L6 (not bought), A30 (round 6, not rev A), C3 use (E-05)"
+As-bought configuration,control/ftctl/config.py Config.now_set(),claude/ft1-ftctl-features-20261217,510,25cc70dd,"screw piston, used X-LSM150A, chiller, no input module, no UPS, no recorder"
+Supervisor pin and channel map,control/ftctl/hw/pinode.py,claude/ft1-ftctl-features-20261217,510,7518021e,LEGACY_IN_PINS for the as-bought set; PR 562 adds ID_CHANNEL = 6 (7400c247)
+I/O list,control/make_tables.py -> control/io-list.csv,no single branch,294 + 506 + 500 + 510 + 517 + 562,3c346487 base,generated file edited on five branches; RTC rows are fallback (E-08); PR 510 module rows are later (E-05)
+Power budget,control/make_tables.py -> control/power-budget.csv,claude/ft1-install-power-gaps-20261217,500,75755e12,circuits A and C current; head supply and PC rows stale on every branch (E-11)
+Laser Safety Officer numbers,day0/lso_numbers.py -> day0/lso-numbers.md,claude/desktop-lpbf-fast-track,294,4de8afe2,on hold: stop-time rows wrong (E-01)
+Stage and piston electronics (as bought),control/io-list.csv rows M-20 to M-28,claude/ft1-ftctl-features-20261217,510,12c76891,"M-28 agrees with Zaber's page for the X-LSM150A (24-48 VDC, 350 mA, RS-232, no encoder); no rows in PR 506's wire list (E-06)"
+"Chiller and booster pump (model, current, circuit)",budget-35k/README.md lines 60-69; shop/jan4-changes/cooling.csv,claude/desktop-lpbf-fast-track,294,154942fd / af4cc85c,"CW-6000 DH or DI (0.4-10.1 A), else CW-5200, with a 5.0 A booster: 15.1 A on circuit C; power-budget circuit C, install/power.md and wiring 3.9 still say CW-6000DN alone (E-14)"

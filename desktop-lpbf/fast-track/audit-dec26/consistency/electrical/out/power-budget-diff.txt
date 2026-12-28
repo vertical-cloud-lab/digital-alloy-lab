@@ -1,0 +1,31 @@
+base 294 rows 14 cols ['circuit', 'load', 'supply', 'V', 'typical_W', 'max_W', 'max_A_at_supply', 'basis', 'source', 'notes']
+
+=== PR 506: +0 rows, -0 rows, 4 changed cells; new cols []
+  CHG IPG YLR-400-SM-EOS.circuit:
+      was: A: 208/240 V 1-phase, 15 A 2-pole
+      now: A: 208 V 1-phase, 20 A 2-pole, lockable disconnect (Facilities' new circuit, Dec 17)
+  CHG IPG YLR-400-SM-EOS.notes:
+      was: idle ~150 W (PR 266 estimate); IPG wants a breaker <= 20 A and a disconnect within reach
+      now: idle ~150 W (PR 266 estimate); IPG wants a breaker <= 20 A and a disconnect within reach. Facilities' walkthrough (Dec 17, issue 455): a new 208 V single-phase circuit for the laser, inside the enclosure, through an existing conduit (about 30 A of capacity, about $1,000 and a day of Facilities' work, outside the hardware cap); 220/240 V would need a transformer, so FT-1 is designed to 208 V. Receptacle: NEMA L6-20R suggested, Facilities picks; the laser's cord takes the matching plug (wiring/out
+  CHG Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, at 0; cooling/README.md section 3.2).circuit:
+      was: C: 120 V, 20 A dedicated (only if Facilities refuses the building-water loop)
+      now: C: 120 V, 20 A dedicated (the chiller; on Facilities' work order with circuit A, Dec 17)
+  CHG Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, at 0; cooling/README.md section 3.2).notes:
+      was: a dedicated 20 A circuit, or larger by its nameplate (cooling.py). #493: this row was a CW-5200 class chiller (0.57-0.79 kW, 6.7 A), which cools 1.43 kW, under the 1.8 kW L1 needs with the scan head
+      now: a dedicated 20 A circuit, or larger by its nameplate (cooling.py); in the now build, with the building-water loop later (budget-35k), and Sterling asked Facilities for it on the same work order as circuit A (Dec 17). #493: this row was a CW-5200 class chiller (0.57-0.79 kW, 6.7 A), which cools 1.43 kW, under the 1.8 kW L1 needs with the scan head
+
+=== PR 500: +1 rows, -1 rows, 4 changed cells; new cols []
+  ADD Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, now; cooling/README.md section 3.2) | circuit=C: 120 V, 20 A dedicated (the chiller; requested from Facilities 2026-12-17) | supply=direct | V=110 | typical_W=825 | max_W=1914 | max_A_at_supply=17.4 | basis=TEYU: 7.5-17.4 A at 110 V (cooling/cooling.py); typical: the low end, 7.5 A (estimate); max: 17.4 A x 110 V | source=TEYU, EST, FAC | notes=a dedicated 20 A circuit, or larger by its nameplate's MCA and MOP: 17.4 A is 87 % of 20 A (../install/power.md section 2a). #493: this row was a CW-5200 class chiller (0.57-0.79 kW, 6.7 A), which cools 1.43 kW, under the 1.8 kW L1 needs with the scan head
+  DEL Recirculating chiller TEYU CW-6000DN, 3.14 kW cooling (parts.csv L10, at 0; cooling/README.md section 3.2)
+  CHG IPG YLR-400-SM-EOS.circuit:
+      was: A: 208/240 V 1-phase, 15 A 2-pole
+      now: A: 208 V 1-phase, 20 A 2-pole + lockable disconnect (Facilities)
+  CHG IPG YLR-400-SM-EOS.source:
+      was: LABEL, EST
+      now: LABEL, EST, FAC
+  CHG IPG YLR-400-SM-EOS.notes:
+      was: idle ~150 W (PR 266 estimate); IPG wants a breaker <= 20 A and a disconnect within reach
+      now: idle ~150 W (PR 266 estimate); IPG wants a breaker <= 20 A and a disconnect within reach. Facilities (2026-12-17): a new 208 V circuit inside the enclosure is feasible; 220/240 V would need a transformer. Requested: a 20 A 2-pole breaker and a lockable disconnect near the machine; Facilities picks the receptacle (L6-20R suggested). 208 V is 4 % over the label's 200 V minimum: measure it under load (../install/power.md section 2a)
+  CHG Loop pump: Procon 803 1/4 hp 115 V motor (cooling/parts-loop.csv W3).circuit:
+      was: F: 120 V receptacle with 5 A to spare, not B (the building-water loop L10w)
+      now: F: 120 V receptacle with 5 A to spare, not B (the building-water loop L10w, later)

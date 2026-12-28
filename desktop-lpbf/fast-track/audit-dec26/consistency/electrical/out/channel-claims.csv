@@ -1,0 +1,33 @@
+resource,294,506,500,510,517,562,merged_claimants,flag
+MCC118 ch 0,,,,,"G-14 Cylinder A pressure, psig",,G-14,
+MCC118 ch 1,,,,,"G-15 Cylinder B pressure, psig",,G-15,
+MCC118 ch 2,,,,,"G-17 HEPA housing drop, mbar",,G-17,
+MCC128 ch 0,"G-05 Box O2, ppm","G-05 Box O2, ppm","G-05 Box O2, ppm","G-05 Box O2, ppm","G-05 Box O2, ppm","G-05 Box O2, ppm",G-05,
+MCC128 ch 1,"G-06 Box O2, %","G-06 Box O2, %","G-06 Box O2, %","G-06 Box O2, %","G-06 Box O2, %","G-06 Box O2, %",G-06,
+MCC128 ch 2,G-07 Room O2,G-07 Room O2,G-07 Room O2,G-07 Room O2,G-07 Room O2,G-07 Room O2,G-07,
+MCC128 ch 3,G-11 Loop flow OK,G-11 Loop flow OK,G-11 Loop flow OK,G-11 Loop flow OK,G-11 Loop flow OK,G-11 Loop flow OK,G-11,
+MCC128 ch 4,G-12 Box above +2 mbar,G-12 Box above +2 mbar,G-12 Box above +2 mbar,G-12 Box above +2 mbar,G-12 Box above +2 mbar,G-12 Box above +2 mbar,G-12,
+MCC128 ch 5,G-13 Box frost point,G-13 Box frost point,G-13 Box frost point,G-13 Box frost point,G-13 Box frost point,G-13 Box frost point,G-13,
+MCC128 ch 6,,,,,"G-16 Box pressure, mbar (gauge)",M-01 Module ID,G-16 + M-01,differs between branches
+MCC128 ch 7,,,,,"G-17 HEPA housing drop, mbar",,G-17,
+Pi GPIO 2,H-03 Cooling water flow switch + P-04 WATER_OK,H-03 Cooling water flow switch + P-04 WATER_OK,H-03 Cooling water flow switch + P-04 WATER_OK,W-03 Room temperature and humidity,H-03 Cooling water flow switch + P-04 WATER_OK,H-03 Cooling water flow switch + P-04 WATER_OK,H-03 + P-04 + W-03,differs between branches; two rows on one branch
+Pi GPIO 3,P-04 LID_CLOSED + S-09 Lid closed,P-04 LID_CLOSED + S-09 Lid closed,P-04 LID_CLOSED + S-09 Lid closed,S-09 Lid closed + W-03 Room temperature and humidity,P-04 LID_CLOSED + S-09 Lid closed,P-04 LID_CLOSED + S-09 Lid closed,P-04 + S-09 + W-03,differs between branches; two rows on one branch
+Pi GPIO 4,P-03 ? + P-06 LEDs,P-03 ? + P-06 LEDs,P-03 ? + P-06 LEDs,P-03 ? + P-06 LEDs,P-03 ? + P-06 LEDs,P-03 ? + P-06 LEDs,P-03 + P-06,two rows on one branch
+Pi GPIO 5,"P-04 SIGN_LIT + S-17 Laser in use, outside the strip doors","P-04 SIGN_LIT + S-17 Laser in use, outside the strip doors","P-04 SIGN_LIT + S-17 Laser in use, outside the strip doors","P-04 SIGN_LIT + S-17 Laser in use, outside the strip doors","P-04 SIGN_LIT + S-17 Laser in use, outside the strip doors","P-04 SIGN_LIT + S-17 Laser in use, outside the strip doors",P-04 + S-17,two rows on one branch
+Pi GPIO 6,G-10 Blower run,G-10 Blower run,G-10 Blower run,G-10 Blower run,G-10 Blower run,G-10 Blower run,G-10,
+Pi GPIO 7,P-04 K1_ON + T-07 Heater bus enable,P-04 K1_ON + T-07 Heater bus enable,P-04 K1_ON + T-07 Heater bus enable,P-04 K1_ON + T-07 Heater bus enable,P-04 K1_ON + T-07 Heater bus enable,P-04 K1_ON + T-07 Heater bus enable,P-04 + T-07,two rows on one branch
+Pi GPIO 14,P-04 Inputs + P-04 SAFETY_OK + S-07 Status (aux) output,P-04 Inputs + P-04 SAFETY_OK + S-07 Status (aux) output,P-04 Inputs + P-04 SAFETY_OK + S-07 Status (aux) output,P-04 Inputs + P-04 SAFETY_OK + S-07 Status (aux) output,P-04 Inputs + P-04 SAFETY_OK + S-07 Status (aux) output,P-04 Inputs + P-04 SAFETY_OK + S-07 Status (aux) output,P-04 + S-07,two rows on one branch
+Pi GPIO 15,L-11 Power supply active + P-04 LASER_PS_ACTIVE,L-11 Power supply active + P-04 LASER_PS_ACTIVE,L-11 Power supply active + P-04 LASER_PS_ACTIVE,L-11 Power supply active + P-04 LASER_PS_ACTIVE,L-11 Power supply active + P-04 LASER_PS_ACTIVE,L-11 Power supply active + P-04 LASER_PS_ACTIVE,L-11 + P-04,two rows on one branch
+Pi GPIO 16,L-12 Emission ON + P-04 LASER_EMISSION,L-12 Emission ON + P-04 LASER_EMISSION,L-12 Emission ON + P-04 LASER_EMISSION,L-12 Emission ON + P-04 LASER_EMISSION,L-12 Emission ON + P-04 LASER_EMISSION,L-12 Emission ON + P-04 LASER_EMISSION,L-12 + P-04,two rows on one branch
+Pi GPIO 17,G-01 Argon on + P-03 Outputs + P-03 Pi,G-01 Argon on + P-03 Outputs + P-03 Pi,G-01 Argon on + P-03 Outputs + P-03 Pi,G-01 Argon on + P-03 Outputs + P-03 Pi,G-01 Argon on + P-03 Outputs + P-03 Pi,G-01 Argon on + P-03 Outputs + P-03 Pi,G-01 + P-03,two rows on one branch
+Pi GPIO 18,P-03 ?,P-03 ?,P-03 ?,P-03 ?,P-03 ?,P-03 ?,P-03,
+Pi GPIO 19,L-10 Error/Ready + P-04 LASER_READY,L-10 Error/Ready + P-04 LASER_READY,L-10 Error/Ready + P-04 LASER_READY,L-10 Error/Ready + P-04 LASER_READY,L-10 Error/Ready + P-04 LASER_READY,L-10 Error/Ready + P-04 LASER_READY,L-10 + P-04,two rows on one branch
+Pi GPIO 20,P-04 LIMIT_OK + T-08 Heater limit,P-04 LIMIT_OK + T-08 Heater limit,P-04 LIMIT_OK + T-08 Heater limit,P-04 LIMIT_OK + T-08 Heater limit,P-04 LIMIT_OK + T-08 Heater limit,P-04 LIMIT_OK + T-08 Heater limit,P-04 + T-08,two rows on one branch
+Pi GPIO 21,G-08 Argon permitted + P-04 ROOM_O2_OK,G-08 Argon permitted + P-04 ROOM_O2_OK,G-08 Argon permitted + P-04 ROOM_O2_OK,G-08 Argon permitted + P-04 ROOM_O2_OK,G-08 Argon permitted + P-04 ROOM_O2_OK,G-08 Argon permitted + P-04 ROOM_O2_OK,G-08 + P-04,two rows on one branch
+Pi GPIO 22,G-03 Air in after a build + P-03 ?,G-03 Air in after a build + P-03 ?,G-03 Air in after a build + P-03 ?,G-03 Air in after a build + P-03 ?,G-03 Air in after a build + P-03 ?,G-03 Air in after a build + P-03 ?,G-03 + P-03,two rows on one branch
+Pi GPIO 23,G-04 Trace O2 sample on + P-03 ?,G-04 Trace O2 sample on + P-03 ?,G-04 Trace O2 sample on + P-03 ?,G-04 Trace O2 sample on + P-03 ?,G-04 Trace O2 sample on + P-03 ?,G-04 Trace O2 sample on + P-03 ?,G-04 + P-03,two rows on one branch
+Pi GPIO 24,G-09 Vibrator + P-03 ?,G-09 Vibrator + P-03 ?,G-09 Vibrator + P-03 ?,G-09 Vibrator + P-03 ?,G-09 Vibrator + P-03 ?,G-09 Vibrator + P-03 ?,G-09 + P-03,two rows on one branch
+Pi GPIO 25,P-03 ?,P-03 ?,P-03 ?,P-03 ?,P-03 ?,P-03 ?,P-03,
+Pi GPIO 27,G-02 Argon hold + P-03 ?,G-02 Argon hold + P-03 ?,G-02 Argon hold + P-03 ?,G-02 Argon hold + P-03 ?,G-02 Argon hold + P-03 ?,G-02 Argon hold + P-03 ?,G-02 + P-03,two rows on one branch
+RS485 addr 3,,,,P-10 Monitor inputs,,,P-10,
+RS485 addr 4,,,,W-04 Loop supply temperature,,,W-04,

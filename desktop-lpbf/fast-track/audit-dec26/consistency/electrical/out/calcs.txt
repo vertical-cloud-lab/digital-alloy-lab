@@ -1,0 +1,18 @@
+stop time 20 ms (the LSO sheet's row): 8 J at 400 W
+stop time 515 ms (relay 15 ms + laser 500 ms: install/safety-pl.md, PR 500): 206 J at 400 W
+stop time 1015 ms (one loop failed: 15 ms + 1,000 ms: io-list L-02): 406 J at 400 W
++-15 V cable, 3 x 20 AWG a rail, 2.53 m: 28 mohm a rail one way; at 6 A out and back 0.34 V drop; 2.0 A a core
+HDR-150-15 headroom over the head's 6 A peak: 37 % at 9.5 A, 30 % at 8.55 A (115 VAC)
+HDR-150-15 at the top of its 13.5-18 V trim: 1.5 V over the head's 16.5 V a rail (36 V rail to rail against 33 V)
+heartbeat 10 Hz: an edge every 100 ms; missed edges in a row the 162 ms window survives: 0
+heartbeat 20 Hz: an edge every 50 ms; missed edges in a row the 162 ms window survives: 2
+heartbeat 50 Hz: an edge every 20 ms; missed edges in a row the 162 ms window survives: 7
+J4 IN4 with 24 V on it: 49 mA and 1.11 W in a 1206 resistor (0.25 W class); at 3.3 V 4.5 mA; at 5 V 8.1 mA
+laser branch: 125 % of the label's 10 A = 12.5 A, so a 15 A two-pole breaker carries it
+T3 bed: 8 x 50 W at 24 V = 16.7 A; one zone 8.3 A; HRP-600-24 limit 105-135 % of 27 A = 28.4-36.5 A
+48 V supply (3.75 A): CL42T under 2.5 A + X-LSM150A 0.35 A = 2.85 A, 76 % of the supply
+circuit C with the booster: CW-6000DH or DI, 10.1 A (TEYU's page, read 2026-12-28) + 5.0 A = 15.1 A; under 16 A continuous, under the 20 A breaker
+circuit C with the booster: CW-5300DH, 10.2 A (cooling/series.md) + 5.0 A = 15.2 A; under 16 A continuous, under the 20 A breaker
+circuit C with the booster: CW-6000DN, 16.3 A (budget-35k/README.md) + 5.0 A = 21.3 A; over 16 A continuous, over the 20 A breaker
+circuit C with the booster: CW-6000DN, 17.4 A (TEYU's page; control/power-budget.csv) + 5.0 A = 22.4 A; over 16 A continuous, over the 20 A breaker
+circuit B without the PC row: 15.2 - 3.3 = 11.9 A of 16 A; spare 4.1 A
