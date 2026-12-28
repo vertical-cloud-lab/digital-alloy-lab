@@ -1,0 +1,93 @@
+{
+ "result": "fault",
+ "fault": {
+  "code": "RTC_ERROR",
+  "message": "the scan controller has no valid limits block in its flash, so it will refuse to arm (NAK LIMITS): write one on the bench, with the board's SERVICE jumper fitted (xy2-100/README.md). This run purged, heated and marked nothing",
+  "t": 0.26150000000000007
+ },
+ "layers_requested": 3,
+ "layers_done": 0,
+ "states": [
+  "IDLE",
+  "SAFE_STOP",
+  "STOPPED"
+ ],
+ "times_s": {
+  "total_s": 0.26650000000000007
+ },
+ "warnings": [],
+ "sim": {
+  "argon_used_L": 0.0,
+  "laser_on_s": 0.0,
+  "trace_cell_in_air_s": 0.0,
+  "final_o2_ppm": 209460.0,
+  "plate_max_C": null
+ },
+ "sim_time_s": 0.267,
+ "prompts": [],
+ "presses": [],
+ "board": {
+  "gate_requested_s": 0.0,
+  "gate_out_s": 0.0,
+  "gate_blocked_s": 0.0,
+  "longest_gate_s": 0.0,
+  "latch_clears": 0,
+  "resets": 0,
+  "gate_edges": 0,
+  "aout_with_gate_off_s": 0.0,
+  "flash_writes": 0,
+  "peak_dac_gated": 0,
+  "frames": 21650
+ },
+ "board_events": [
+  [
+   0.0,
+   "boot",
+   0
+  ],
+  [
+   0.262,
+   "fw_fault",
+   7
+  ]
+ ],
+ "board_events_lost": 0,
+ "packets": 15,
+ "beat": {
+  "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+  "fed": 0,
+  "withheld": 1,
+  "errors": 0,
+  "reopen_tries": 0,
+  "reopened": 0,
+  "worst_checkin_gap_s": 0.0,
+  "worst_checkin_gap_armed_s": 0.0,
+  "worst_feed_gap_s": 0.0,
+  "stale_s": 2.0,
+  "period_s": 0.1,
+  "lease_ms": 400
+ },
+ "pico": {
+  "boots": 1,
+  "falling_edges": 0
+ },
+ "timers": {
+  "tw_sync_us": 30.0,
+  "tw_hb_ms": 5.0,
+  "tw_p2_ms": 250.0,
+  "t_dwell_ms": 100.0,
+  "t_boot_ms": 50.0
+ },
+ "driver_retries": 1,
+ "program": "build_first_coupons_15mm.npz",
+ "control": "/tmp/wt/pr556/desktop-lpbf/fast-track/control",
+ "wall_s": 1.7,
+ "args": {
+  "layers": 3,
+  "timers": "nom",
+  "jp2": false,
+  "flash": "new",
+  "bed": null,
+  "latency_ms": 1.0
+ }
+}

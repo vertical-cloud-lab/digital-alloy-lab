@@ -1,0 +1,938 @@
+[
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 500,
+  "refused_python": 298,
+  "refused_c": 298,
+  "rules_python": {
+   "R_RUN_SLOW": 294,
+   "R_MARK_SHORT": 4
+  },
+  "rules_c": {
+   "R_RUN_SLOW": 294,
+   "R_MARK_SHORT": 4
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 3,
+  "first_passing": [
+   0,
+   1,
+   2,
+   5,
+   10,
+   15,
+   17,
+   21,
+   23,
+   24,
+   27,
+   28
+  ],
+  "max_records": 1931,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 50.24,
+  "longest_list_s_sampled": 4.05,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 500,
+  "refused_python": 8,
+  "refused_c": 8,
+  "rules_python": {
+   "R_MARK_SHORT": 8
+  },
+  "rules_c": {
+   "R_MARK_SHORT": 8
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 19,
+  "first_passing": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "max_records": 3189,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 49.99,
+  "longest_list_s_sampled": 4.0,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 500,
+  "refused_python": 298,
+  "refused_c": 298,
+  "rules_python": {
+   "R_RUN_SLOW": 294,
+   "R_MARK_SHORT": 4
+  },
+  "rules_c": {
+   "R_RUN_SLOW": 294,
+   "R_MARK_SHORT": 4
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 3,
+  "first_passing": [
+   0,
+   1,
+   2,
+   5,
+   10,
+   15,
+   17,
+   21,
+   23,
+   24,
+   27,
+   28
+  ],
+  "max_records": 1931,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 50.24,
+  "longest_list_s_sampled": 4.05,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 500,
+  "refused_python": 8,
+  "refused_c": 8,
+  "rules_python": {
+   "R_MARK_SHORT": 8
+  },
+  "rules_c": {
+   "R_MARK_SHORT": 8
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 19,
+  "first_passing": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "max_records": 3189,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 49.99,
+  "longest_list_s_sampled": 4.0,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 500,
+  "refused_python": 216,
+  "refused_c": 216,
+  "rules_python": {
+   "R_RUN_SLOW": 212,
+   "R_MARK_SHORT": 4
+  },
+  "rules_c": {
+   "R_RUN_SLOW": 212,
+   "R_MARK_SHORT": 4
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 3,
+  "first_passing": [
+   0,
+   1,
+   2,
+   5,
+   7,
+   10,
+   13,
+   15,
+   17,
+   21,
+   22,
+   23
+  ],
+  "max_records": 1634,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 50.24,
+  "longest_list_s_sampled": 3.39,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 500,
+  "refused_python": 8,
+  "refused_c": 8,
+  "rules_python": {
+   "R_MARK_SHORT": 8
+  },
+  "rules_c": {
+   "R_MARK_SHORT": 8
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 19,
+  "first_passing": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "max_records": 2694,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 49.99,
+  "longest_list_s_sampled": 3.31,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 500,
+  "refused_python": 216,
+  "refused_c": 216,
+  "rules_python": {
+   "R_RUN_SLOW": 212,
+   "R_MARK_SHORT": 4
+  },
+  "rules_c": {
+   "R_RUN_SLOW": 212,
+   "R_MARK_SHORT": 4
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 3,
+  "first_passing": [
+   0,
+   1,
+   2,
+   5,
+   7,
+   10,
+   13,
+   15,
+   17,
+   21,
+   22,
+   23
+  ],
+  "max_records": 1634,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 50.24,
+  "longest_list_s_sampled": 3.39,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_first_coupons_15mm.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 500,
+  "refused_python": 8,
+  "refused_c": 8,
+  "rules_python": {
+   "R_MARK_SHORT": 8
+  },
+  "rules_c": {
+   "R_MARK_SHORT": 8
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 19,
+  "first_passing": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "max_records": 2694,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 49.99,
+  "longest_list_s_sampled": 3.31,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 215,
+   "R_RUN_SLOW": 133,
+   "R_MARK_SHORT": 18
+  },
+  "rules_c": {
+   "R_GATE_LONG": 215,
+   "R_RUN_SLOW": 133,
+   "R_MARK_SHORT": 18
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 9462,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.72,
+  "longest_list_s_sampled": 42.08,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 342,
+   "R_MARK_SHORT": 24
+  },
+  "rules_c": {
+   "R_GATE_LONG": 342,
+   "R_MARK_SHORT": 24
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 15750,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.47,
+  "longest_list_s_sampled": 41.82,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 215,
+   "R_RUN_SLOW": 133,
+   "R_MARK_SHORT": 18
+  },
+  "rules_c": {
+   "R_GATE_LONG": 215,
+   "R_RUN_SLOW": 133,
+   "R_MARK_SHORT": 18
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 9462,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.72,
+  "longest_list_s_sampled": 42.08,
+  "gate_on_max_ms": 291.24,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 342,
+   "R_MARK_SHORT": 24
+  },
+  "rules_c": {
+   "R_GATE_LONG": 342,
+   "R_MARK_SHORT": 24
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 15750,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.47,
+  "longest_list_s_sampled": 41.82,
+  "gate_on_max_ms": 291.24,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 282,
+   "R_RUN_SLOW": 72,
+   "R_MARK_SHORT": 12
+  },
+  "rules_c": {
+   "R_GATE_LONG": 282,
+   "R_RUN_SLOW": 72,
+   "R_MARK_SHORT": 12
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 8697,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.72,
+  "longest_list_s_sampled": 35.07,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 348,
+   "R_MARK_SHORT": 18
+  },
+  "rules_c": {
+   "R_GATE_LONG": 348,
+   "R_MARK_SHORT": 18
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 14475,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.47,
+  "longest_list_s_sampled": 34.65,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 282,
+   "R_RUN_SLOW": 72,
+   "R_MARK_SHORT": 12
+  },
+  "rules_c": {
+   "R_GATE_LONG": 282,
+   "R_RUN_SLOW": 72,
+   "R_MARK_SHORT": 12
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 8697,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.72,
+  "longest_list_s_sampled": 35.07,
+  "gate_on_max_ms": 291.24,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "build_t3_three_bars_11mm.npz",
+  "bed": "t3",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 366,
+  "refused_python": 366,
+  "refused_c": 366,
+  "rules_python": {
+   "R_GATE_LONG": 348,
+   "R_MARK_SHORT": 18
+  },
+  "rules_c": {
+   "R_GATE_LONG": 348,
+   "R_MARK_SHORT": 18
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 14475,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 292.47,
+  "longest_list_s_sampled": 34.65,
+  "gate_on_max_ms": 291.24,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 139,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 20.26,
+  "longest_list_s_sampled": 0.42,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 211,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 20.01,
+  "longest_list_s_sampled": 0.41,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 139,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 20.26,
+  "longest_list_s_sampled": 0.42,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 211,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 20.01,
+  "longest_list_s_sampled": 0.41,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 85,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 40.26,
+  "longest_list_s_sampled": 0.4,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 121,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 40.01,
+  "longest_list_s_sampled": 0.39,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 85,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 40.26,
+  "longest_list_s_sampled": 0.4,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung1_bare_plate.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 121,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 40.01,
+  "longest_list_s_sampled": 0.39,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 189,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 7.51,
+  "longest_list_s_sampled": 0.3,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 289,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 7.26,
+  "longest_list_s_sampled": 0.3,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 189,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 7.51,
+  "longest_list_s_sampled": 0.3,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": true,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 289,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 7.26,
+  "longest_list_s_sampled": 0.3,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 114,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 14.77,
+  "longest_list_s_sampled": 0.27,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 open, board at its shortest (75.3 ms): the default block",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 164,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 14.52,
+  "longest_list_s_sampled": 0.27,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 75.3
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": false,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 114,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 14.77,
+  "longest_list_s_sampled": 0.27,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ },
+ {
+  "program": "rung2_single_tracks.npz",
+  "bed": "d40",
+  "hatch_turned_inward": false,
+  "limits": "JP2 fitted, board at its shortest (323.6 ms)",
+  "skywriting": true,
+  "layers": 1,
+  "refused_python": 1,
+  "refused_c": 1,
+  "rules_python": {
+   "R_POWER": 1
+  },
+  "rules_c": {
+   "R_POWER": 1
+  },
+  "python_and_c_disagree": 0,
+  "first_refused": 0,
+  "first_passing": [],
+  "max_records": 164,
+  "over_max_records": 0,
+  "longest_gate_ms_sampled": 14.52,
+  "longest_list_s_sampled": 0.27,
+  "gate_on_max_ms": 67.77,
+  "board_gate_max_ms": 323.6
+ }
+]
