@@ -292,6 +292,37 @@ T-slot, M3 x 35 into 8 mm holes, M6 x 30 through a 3 mm flange). Its ratings are
 | Deck in and out | path found at any lid angle from 12°, about 1 mm under the cover-slide holder | fine with the head in place; take the cover-slide holder off first |
 | Rod side stiffness (1/2 in. x 0.035 in. 304 tube) | 0.1 mm of offset between the drive's clamp and the bore costs 55 N at 85 mm free length, 13 N at 137 mm | the drive's travel must be parallel to the bore within 5 mrad for the shallow bed (20 mm stroke) and 0.8 mrad for PR 562's 120 mm stroke: give the drive's hanger slots and an alignment step |
 
+## Assembly order
+
+No file gives a mechanical assembly sequence: `procedures/` (PR 505, 59cf1d8) covers receiving, operating, service
+and alignment, and the README's states (S1 frame and optics, S2 box and interlocks, FT-0 fixed bed, FT-1 moving
+bed) give only the order of the big pieces. That order puts the head on the gantry (S1) before the box exists
+(S2), so the box is fitted under a head that is already aligned. Worked through on the model with the Wiegmann:
+
+| Step | What | Catch |
+|---|---|---|
+| 1 | Bench: cut the piston drive's opening before the frame is anchored | PR 562's layout needs 141 x 117 mm; nothing in PR 294 cuts it (M-07) |
+| 2 | Frame: base, support rails, posts, cross-beams, braces | 26 of 52 corner-bracket screws have under 60 mm of tool room once the knee braces are on (fasteners F-10): torque them first |
+| 3 | Box, in the shop: every hole on all six faces, the two back studs cut, the feet's tabs sawn off, deburred and cleaned | locate the floor's holes from the two front studs and the lid's holes from the lid as it sits closed, not from wall or lid edges: the studs, the hinge and the lid's offsets are the maker's reference dimensions (M-02) |
+| 4 | Box, on a bench with the lid wide open: deck over the studs, cups and nuts, recoater stage, the window stack and camera port on the lid | the last time the lid opens past 25°; everything later goes through a 96 to 100 mm slot |
+| 5 | Slide the box in from the front, between the front posts and under the lens | with the feet's tabs on, the box is 469.9 mm long between posts 475 mm apart (2.55 mm a side), and the back tabs stop on the corner brackets (M-01); with the tabs off, 34 mm a side. The window flange's top passes 99 mm under the lens collar |
+| 6 | Hold the box down: 4 x M6 x 16 from inside, at the corners | outside the deck's footprint, so reachable with the deck in; reach is 290 mm to the back pair, through the slot |
+| 7 | From below: port plate S, the rod and plate from above (bottom end first: programs P-17), the drive on its hanger | the drive's travel has to be set parallel to the bore (stacks table); the floor must be bolted to the deck at the port, or the bed moves with the box's pressure (below) |
+| 8 | Lid interlock switch and key, set with the lid closing on its gasket | M-04 |
+| 9 | Split beam tube, lens collar, thermocouples | optics helper's findings to come |
+
+The two corner brackets at the base of the back posts end up behind the box's back corners. Torque and mark them
+before step 5.
+
+**The bed against the piston when the box's pressure changes.** The piston hangs from the frame and the well
+stands on the deck, on the floor. A bare 1.88 mm floor moves 14 to 47 µm per mbar at its center
+(`stacks/stacks.json`: 0.14 to 0.47 mm at +10 mbar), more than a 30 µm layer for each mbar. The design ties the
+floor to the 10 mm deck at the port (the gland's or port plate's screws go up through the floor into the deck),
+and the deck spans to within 28 to 48 mm of the walls, which brings this down to about 1 to 2 µm per mbar
+(deck bending 0.9 µm per mbar, the floor's edge strip about 0.4 to 1). Rated later, with one rule and one check:
+never run with the port plate unbolted from the deck, and at commissioning put a dial indicator between the plate
+and the well top and change the box's pressure by 5 mbar.
+
 ## Not checked yet
 
 Frame stiffness and the 80/20 list (helper running), the optics hardware's fits, the head tilt and the dump
