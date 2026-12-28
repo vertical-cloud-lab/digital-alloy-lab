@@ -1,0 +1,175 @@
+{
+ "heat_W": {
+  "laser": {
+   "WPE 25 %": 1200,
+   "WPE 30 %": 933,
+   "WPE 35 %": 743
+  },
+  "loop_low": 853,
+  "loop_high": 1390
+ },
+ "flow_stopped": [
+  {
+   "plate_kg": 3.0,
+   "heat_W": 743,
+   "K_per_min": 11.3,
+   "s_to_trip_low": 43,
+   "s_to_trip_high": 106
+  },
+  {
+   "plate_kg": 3.0,
+   "heat_W": 1200,
+   "K_per_min": 18.2,
+   "s_to_trip_low": 26,
+   "s_to_trip_high": 66
+  },
+  {
+   "plate_kg": 10.0,
+   "heat_W": 743,
+   "K_per_min": 4.3,
+   "s_to_trip_low": 110,
+   "s_to_trip_high": 276
+  },
+  {
+   "plate_kg": 10.0,
+   "heat_W": 1200,
+   "K_per_min": 7.0,
+   "s_to_trip_low": 68,
+   "s_to_trip_high": 171
+  }
+ ],
+ "switch_lpm": {
+  "closes_rising": [
+   1.51,
+   2.27
+  ],
+  "opens_falling": [
+   1.21,
+   2.27
+  ],
+  "opens_as_share_of_ipg_min": [
+   0.35,
+   0.65
+  ]
+ },
+ "outlet_rise_at_400W": [
+  {
+   "lpm": 1.21,
+   "rise_K_low": 8.8,
+   "rise_K_high": 14.2
+  },
+  {
+   "lpm": 2.27,
+   "rise_K_low": 4.7,
+   "rise_K_high": 7.6
+  },
+  {
+   "lpm": 3.5,
+   "rise_K_low": 3.1,
+   "rise_K_high": 4.9
+  },
+  {
+   "lpm": 4.5,
+   "rise_K_low": 2.4,
+   "rise_K_high": 3.8
+  }
+ ],
+ "chilling_lost": [
+  {
+   "chiller": "CW-6000",
+   "heat_W": 853,
+   "K_per_min": 0.88,
+   "min_to_25C": 3.4,
+   "min_to_default_alarm": 11.4
+  },
+  {
+   "chiller": "CW-6000",
+   "heat_W": 1390,
+   "K_per_min": 1.43,
+   "min_to_25C": 2.1,
+   "min_to_default_alarm": 7.0
+  },
+  {
+   "chiller": "CW-5200",
+   "heat_W": 853,
+   "K_per_min": 1.53,
+   "min_to_25C": 2.0,
+   "min_to_default_alarm": 6.5
+  },
+  {
+   "chiller": "CW-5200",
+   "heat_W": 1390,
+   "K_per_min": 2.5,
+   "min_to_25C": 1.2,
+   "min_to_default_alarm": 4.0
+  }
+ ],
+ "capacity_margin": {
+  "CW-6000": {
+   "load_low_W": 853,
+   "load_high_W": 1390,
+   "nominal_W": 3140,
+   "share_of_nominal_high": 0.44
+  },
+  "CW-5200": {
+   "load_low_W": 853,
+   "load_high_W": 1390,
+   "nominal_W": 1430,
+   "share_of_nominal_high": 0.97
+  }
+ },
+ "circuit_C": [
+  {
+   "chiller": "CW-6000DH",
+   "chiller_A": 10.1,
+   "with_booster_A": 15.1,
+   "share_of_breaker": 0.76,
+   "under_16A": true,
+   "largest_x1_25_plus_other_A": 17.6,
+   "under_20A": true,
+   "start_both_A": [
+    60,
+    90
+   ]
+  },
+  {
+   "chiller": "CW-6000DI",
+   "chiller_A": 10.1,
+   "with_booster_A": 15.1,
+   "share_of_breaker": 0.76,
+   "under_16A": true,
+   "largest_x1_25_plus_other_A": 17.6,
+   "under_20A": true,
+   "start_both_A": [
+    60,
+    90
+   ]
+  },
+  {
+   "chiller": "CW-6000DN",
+   "chiller_A": 17.4,
+   "with_booster_A": 22.4,
+   "share_of_breaker": 1.12,
+   "under_16A": false,
+   "largest_x1_25_plus_other_A": 26.8,
+   "under_20A": false,
+   "start_both_A": [
+    60,
+    90
+   ]
+  },
+  {
+   "chiller": "CW-5200 110 V",
+   "chiller_A": 6.7,
+   "with_booster_A": 11.7,
+   "share_of_breaker": 0.58,
+   "under_16A": true,
+   "largest_x1_25_plus_other_A": 13.4,
+   "under_20A": true,
+   "start_both_A": [
+    60,
+    90
+   ]
+  }
+ ]
+}

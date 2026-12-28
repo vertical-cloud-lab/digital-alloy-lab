@@ -1,0 +1,563 @@
+{
+ "inputs": {
+  "q_pump_lpm": 8.83,
+  "p_crack_bar": 2.41,
+  "p_internal_relief_bar": 17.2,
+  "spring_a_min_bar": 10.4,
+  "aquatrol_adj_max_bar": 6.9
+ },
+ "I_relief_from_the_makers_capacity_table": {
+  "set to 35 psi": {
+   "rise_pct_at_whole_flow": 9.6,
+   "laser_lpm": [
+    3.64,
+    5.71
+   ],
+   "laser_inlet_bar": [
+    1.73,
+    2.22
+   ],
+   "relief_lpm": [
+    2.11,
+    4.17
+   ],
+   "line_blocked_bar": 2.62,
+   "over_ipg_max": false
+  },
+  "as delivered, 50 psi": {
+   "rise_pct_at_whole_flow": 8.0,
+   "laser_lpm": [
+    4.32,
+    6.78
+   ],
+   "laser_inlet_bar": [
+    2.44,
+    3.13
+   ],
+   "relief_lpm": [
+    0.85,
+    3.3
+   ],
+   "line_blocked_bar": 3.68,
+   "over_ipg_max": true
+  },
+  "a second valve at 42 psi, the first stuck shut": {
+   "rise_pct_at_whole_flow": 8.8,
+   "laser_lpm": [
+    3.97,
+    6.23
+   ],
+   "laser_inlet_bar": [
+    2.06,
+    2.64
+   ],
+   "relief_lpm": [
+    1.49,
+    3.75
+   ],
+   "line_blocked_bar": 3.12,
+   "over_ipg_max": false
+  }
+ },
+ "H2_relief_as_delivered_laser_inlet_bar": [
+  3.31,
+  3.68
+ ],
+ "A_normal": [
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.1,
+   "node_bar": 2.47,
+   "laser_lpm": 5.71,
+   "head_lpm": 1.01,
+   "relief_lpm": 2.11,
+   "laser_inlet_bar": 1.73,
+   "ok": true
+  },
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.25,
+   "node_bar": 2.55,
+   "laser_lpm": 5.8,
+   "head_lpm": 1.03,
+   "relief_lpm": 2.0,
+   "laser_inlet_bar": 1.79,
+   "ok": true
+  },
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.5,
+   "node_bar": 2.67,
+   "laser_lpm": 5.94,
+   "head_lpm": 1.05,
+   "relief_lpm": 1.85,
+   "laser_inlet_bar": 1.87,
+   "ok": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.1,
+   "node_bar": 2.5,
+   "laser_lpm": 4.48,
+   "head_lpm": 1.02,
+   "relief_lpm": 3.34,
+   "laser_inlet_bar": 2.05,
+   "ok": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.25,
+   "node_bar": 2.63,
+   "laser_lpm": 4.59,
+   "head_lpm": 1.04,
+   "relief_lpm": 3.2,
+   "laser_inlet_bar": 2.15,
+   "ok": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.5,
+   "node_bar": 2.82,
+   "laser_lpm": 4.75,
+   "head_lpm": 1.08,
+   "relief_lpm": 3.0,
+   "laser_inlet_bar": 2.31,
+   "ok": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.1,
+   "node_bar": 2.53,
+   "laser_lpm": 3.64,
+   "head_lpm": 1.02,
+   "relief_lpm": 4.17,
+   "laser_inlet_bar": 2.22,
+   "ok": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.25,
+   "node_bar": 2.69,
+   "laser_lpm": 3.76,
+   "head_lpm": 1.06,
+   "relief_lpm": 4.02,
+   "laser_inlet_bar": 2.37,
+   "ok": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.5,
+   "node_bar": 2.93,
+   "laser_lpm": 3.92,
+   "head_lpm": 1.1,
+   "relief_lpm": 3.81,
+   "laser_inlet_bar": 2.58,
+   "ok": true
+  }
+ ],
+ "A2_relief_as_delivered_50psi": [
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.1,
+   "laser_lpm": 6.79,
+   "laser_inlet_bar": 2.44,
+   "blocked_bar": 3.74,
+   "over_ipg_max": true
+  },
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.25,
+   "laser_lpm": 6.83,
+   "laser_inlet_bar": 2.47,
+   "blocked_bar": 4.18,
+   "over_ipg_max": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.1,
+   "laser_lpm": 5.32,
+   "laser_inlet_bar": 2.9,
+   "blocked_bar": 3.74,
+   "over_ipg_max": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.25,
+   "laser_lpm": 5.42,
+   "laser_inlet_bar": 3.0,
+   "blocked_bar": 4.18,
+   "over_ipg_max": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.1,
+   "laser_lpm": 4.33,
+   "laser_inlet_bar": 3.15,
+   "blocked_bar": 3.74,
+   "over_ipg_max": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.25,
+   "laser_lpm": 4.44,
+   "laser_inlet_bar": 3.31,
+   "blocked_bar": 4.18,
+   "over_ipg_max": true
+  }
+ ],
+ "B_line_blocked": [
+  {
+   "rise": 0.1,
+   "node_bar": 2.63,
+   "relief_lpm": 7.79,
+   "over_ipg_max": false
+  },
+  {
+   "rise": 0.25,
+   "node_bar": 2.94,
+   "relief_lpm": 7.73,
+   "over_ipg_max": false
+  },
+  {
+   "rise": 0.5,
+   "node_bar": 3.46,
+   "relief_lpm": 7.64,
+   "over_ipg_max": false
+  }
+ ],
+ "C_relief_not_opening": [
+  {
+   "laser_dp35": 0.6,
+   "relief_shut_node_bar": 4.2,
+   "relief_shut_laser_inlet_bar": 3.0,
+   "relief_shut_laser_lpm": 7.5,
+   "relief_at_100psi_laser_inlet_bar": 3.0,
+   "times_ipg_max": 0.9
+  },
+  {
+   "laser_dp35": 1.2,
+   "relief_shut_node_bar": 6.4,
+   "relief_shut_laser_inlet_bar": 5.3,
+   "relief_shut_laser_lpm": 7.2,
+   "relief_at_100psi_laser_inlet_bar": 5.3,
+   "times_ipg_max": 1.5
+  },
+  {
+   "laser_dp35": 2.0,
+   "relief_shut_node_bar": 9.0,
+   "relief_shut_laser_inlet_bar": 8.0,
+   "relief_shut_laser_lpm": 6.9,
+   "relief_at_100psi_laser_inlet_bar": 6.2,
+   "times_ipg_max": 2.3
+  }
+ ],
+ "D_motor": {
+  "eta 0.55": {
+   "continuous_bar": 5.8,
+   "stall_bar_low": 9.3,
+   "stall_bar_high": 14.2
+  },
+  "eta 0.75": {
+   "continuous_bar": 8.0,
+   "stall_bar_low": 12.7,
+   "stall_bar_high": 19.3
+  }
+ },
+ "E_maker_table": {
+  "bhp_at_35psi": 0.137,
+  "W_into_water_at_35psi": 102,
+  "psi_at_rated_quarter_hp": 86,
+  "bar_at_rated_quarter_hp": 6.0,
+  "psi_at_stall": [
+   139,
+   213
+  ],
+  "bar_at_stall": [
+   9.6,
+   14.7
+  ],
+  "bhp_at_250psi": 0.63,
+  "times_motor_rating_at_250psi": 2.5,
+  "lpm_at_50psi": 9.02
+ },
+ "F_booster_suction": [
+  {
+   "pump": "CW-6000, small pump (older S&A manual)",
+   "head_m": 12.0,
+   "max_lpm": 13.0,
+   "suction_bar_worst": 0.06,
+   "suction_bar_best": 0.44,
+   "under_atmospheric": false,
+   "past_procon_6ft_lift": false
+  },
+  {
+   "pump": "CW-6000, next pump up (older S&A manual)",
+   "head_m": 25.0,
+   "max_lpm": 16.0,
+   "suction_bar_worst": 0.77,
+   "suction_bar_best": 1.5,
+   "under_atmospheric": false,
+   "past_procon_6ft_lift": false
+  },
+  {
+   "pump": "CW-5200, 30 W pump (seller's manual)",
+   "head_m": 10.0,
+   "max_lpm": 10.0,
+   "suction_bar_worst": -0.21,
+   "suction_bar_best": 0.01,
+   "under_atmospheric": true,
+   "past_procon_6ft_lift": true
+  },
+  {
+   "pump": "CW-5200, 55 W pump (seller's manual)",
+   "head_m": 15.0,
+   "max_lpm": 16.0,
+   "suction_bar_worst": 0.34,
+   "suction_bar_best": 0.83,
+   "under_atmospheric": false,
+   "past_procon_6ft_lift": false
+  },
+  {
+   "pump": "CW-5200, 88 W pump (seller's manual)",
+   "head_m": 25.0,
+   "max_lpm": 20.0,
+   "suction_bar_worst": 1.04,
+   "suction_bar_best": 1.78,
+   "under_atmospheric": false,
+   "past_procon_6ft_lift": false
+  }
+ ],
+ "G_booster_stopped_with_check_valve_bypass": [
+  {
+   "pump": "CW-6000, small pump (older S&A manual)",
+   "laser_dp35": 0.6,
+   "laser_lpm_low": 3.12,
+   "laser_lpm_high": 3.55,
+   "pct_of_ipg_min": [
+    89,
+    101
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-6000, small pump (older S&A manual)",
+   "laser_dp35": 1.2,
+   "laser_lpm_low": 2.54,
+   "laser_lpm_high": 2.84,
+   "pct_of_ipg_min": [
+    73,
+    81
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-6000, small pump (older S&A manual)",
+   "laser_dp35": 2.0,
+   "laser_lpm_low": 2.12,
+   "laser_lpm_high": 2.34,
+   "pct_of_ipg_min": [
+    61,
+    67
+   ],
+   "flow_switch": "either"
+  },
+  {
+   "pump": "CW-6000, next pump up (older S&A manual)",
+   "laser_dp35": 0.6,
+   "laser_lpm_low": 4.42,
+   "laser_lpm_high": 5.08,
+   "pct_of_ipg_min": [
+    126,
+    145
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-6000, next pump up (older S&A manual)",
+   "laser_dp35": 1.2,
+   "laser_lpm_low": 3.62,
+   "laser_lpm_high": 4.09,
+   "pct_of_ipg_min": [
+    103,
+    117
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-6000, next pump up (older S&A manual)",
+   "laser_dp35": 2.0,
+   "laser_lpm_low": 3.03,
+   "laser_lpm_high": 3.38,
+   "pct_of_ipg_min": [
+    86,
+    96
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 30 W pump (seller's manual)",
+   "laser_dp35": 0.6,
+   "laser_lpm_low": 2.75,
+   "laser_lpm_high": 3.16,
+   "pct_of_ipg_min": [
+    78,
+    90
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 30 W pump (seller's manual)",
+   "laser_dp35": 1.2,
+   "laser_lpm_low": 2.25,
+   "laser_lpm_high": 2.55,
+   "pct_of_ipg_min": [
+    64,
+    73
+   ],
+   "flow_switch": "either"
+  },
+  {
+   "pump": "CW-5200, 30 W pump (seller's manual)",
+   "laser_dp35": 2.0,
+   "laser_lpm_low": 1.89,
+   "laser_lpm_high": 2.11,
+   "pct_of_ipg_min": [
+    54,
+    60
+   ],
+   "flow_switch": "either"
+  },
+  {
+   "pump": "CW-5200, 55 W pump (seller's manual)",
+   "laser_dp35": 0.6,
+   "laser_lpm_low": 3.56,
+   "laser_lpm_high": 4.02,
+   "pct_of_ipg_min": [
+    102,
+    115
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 55 W pump (seller's manual)",
+   "laser_dp35": 1.2,
+   "laser_lpm_low": 2.89,
+   "laser_lpm_high": 3.21,
+   "pct_of_ipg_min": [
+    83,
+    92
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 55 W pump (seller's manual)",
+   "laser_dp35": 2.0,
+   "laser_lpm_low": 2.4,
+   "laser_lpm_high": 2.64,
+   "pct_of_ipg_min": [
+    69,
+    75
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 88 W pump (seller's manual)",
+   "laser_dp35": 0.6,
+   "laser_lpm_low": 4.6,
+   "laser_lpm_high": 5.21,
+   "pct_of_ipg_min": [
+    131,
+    149
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 88 W pump (seller's manual)",
+   "laser_dp35": 1.2,
+   "laser_lpm_low": 3.74,
+   "laser_lpm_high": 4.16,
+   "pct_of_ipg_min": [
+    107,
+    119
+   ],
+   "flow_switch": "closed for sure"
+  },
+  {
+   "pump": "CW-5200, 88 W pump (seller's manual)",
+   "laser_dp35": 2.0,
+   "laser_lpm_low": 3.11,
+   "laser_lpm_high": 3.42,
+   "pct_of_ipg_min": [
+    89,
+    98
+   ],
+   "flow_switch": "closed for sure"
+  }
+ ],
+ "H_switch_and_meter_in_the_return": [
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.1,
+   "laser_lpm": 5.71,
+   "laser_inlet_bar": 2.35,
+   "ok": true
+  },
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.25,
+   "laser_lpm": 5.8,
+   "laser_inlet_bar": 2.42,
+   "ok": true
+  },
+  {
+   "laser_dp35": 0.6,
+   "rise": 0.5,
+   "laser_lpm": 5.94,
+   "laser_inlet_bar": 2.53,
+   "ok": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.1,
+   "laser_lpm": 4.48,
+   "laser_inlet_bar": 2.43,
+   "ok": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.25,
+   "laser_lpm": 4.59,
+   "laser_inlet_bar": 2.55,
+   "ok": true
+  },
+  {
+   "laser_dp35": 1.2,
+   "rise": 0.5,
+   "laser_lpm": 4.75,
+   "laser_inlet_bar": 2.74,
+   "ok": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.1,
+   "laser_lpm": 3.64,
+   "laser_inlet_bar": 2.47,
+   "ok": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.25,
+   "laser_lpm": 3.76,
+   "laser_inlet_bar": 2.63,
+   "ok": true
+  },
+  {
+   "laser_dp35": 2.0,
+   "rise": 0.5,
+   "laser_lpm": 3.92,
+   "laser_inlet_bar": 2.87,
+   "ok": true
+  }
+ ],
+ "D_note": "relief shut and the line blocked: the pressure climbs until the pump's own relief opens at 17.2 bar or the motor stalls; the fitted spring cannot be set under 10.4 bar"
+}
