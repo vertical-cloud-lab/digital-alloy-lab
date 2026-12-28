@@ -1,0 +1,302 @@
+"""Render the catalog cup's video: the fixed UR10e changing the pot, from storyboard_v.py's frames.
+
+    xvfb-run -a python robot/catalog/video/render_v.py frames [a:b]   # PNG frames into /tmp/catalog_video_frames
+    python robot/catalog/video/render_v.py encode                      # out/catalog_cup_ur10e.mp4 (+ a GIF preview)
+    python robot/catalog/video/render_v.py contact                     # out/contact_sheet.png from sampled frames
+
+Each frame has two 3-D views side by side, rendered off screen with PyVista: the whole cell (left) and a close-up
+that follows the clamp and the pot (right). Under them, a caption band says what is happening and why. The machine,
+the adapter and (in the close-up) the arm are ghosted so the clamp and the pot are never hidden. Steps the arm's
+path doesn't cover are drawn with a badge: "BY HAND" (a person does it) or "NOT WORKED OUT YET".
+"""
+
+import json
+import math
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import scene_v as S  # noqa: E402
+
+OUT = HERE / "out"
+FRAMES = Path("/tmp/catalog_video_frames")
+W, H = 1920, 1080
+BAND = 196                      # the caption band under the views
+HEAD = 72                       # the header over them: the simulation tag, the view titles, the step's badge
+VH = H - BAND - HEAD
+VW_L = 1100                     # the whole-cell view
+VW_R = W - VW_L                 # the close-up
+FPS = 30
+FONT_DIR = None
+
+
+def font(size, bold=False):
+    from PIL import ImageFont
+    global FONT_DIR
+    if FONT_DIR is None:
+        import matplotlib
+        FONT_DIR = Path(matplotlib.__file__).parent / "mpl-data" / "fonts" / "ttf"
+    return ImageFont.truetype(str(FONT_DIR / ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")), size)
+
+
+# ------------------------------------------------------------------------------------------------ views
+class View:
+    """One off-screen PyVista renderer with the static cell and handles on everything that moves."""
+
+    def __init__(self, size, close=False):
+        import pyvista as pv
+        self.close = close
+        self.pl = pv.Plotter(off_screen=True, window_size=size)
+        self.pl.set_background("white")
+        self.pl.enable_anti_aliasing("ssaa") if hasattr(self.pl, "enable_anti_aliasing") else None
+        M = S.meshes()
+        c = S.cell()
+        self.cell = c
+        pl = self.pl
+        for n, m, col in M["world"]:
+            op = 0.10 if n.startswith(("chamber", "blue cabinet")) else (0.25 if n.startswith("base rail") else 0.30)
+            if n.startswith(("cone outlet", "joint")):
+                op = 0.55
+            pl.add_mesh(m, color=col, opacity=op, smooth_shading=True)
+        for n, m, col in M["adapter"]:
+            pl.add_mesh(m, color=col, opacity=0.55 if close else 0.7, smooth_shading=True, specular=0.3)
+        for n, m, col in M["support"]:
+            pl.add_mesh(m, color=col, opacity=0.85, smooth_shading=True)
+        for m in S.pedestal_meshes(c):
+            pl.add_mesh(m, color=S.GRAY, opacity=0.9)
+        for m in S.stand_meshes(c):
+            pl.add_mesh(m, color=S.GRAY, opacity=0.9)
+        pl.add_mesh(pv.Plane(center=(-450, -700, S.ZF - 0.6), direction=(0, 0, 1), i_size=3800, j_size=2800),
+                    color=(0.91, 0.91, 0.89))
+        # moving groups: two pots (the full one starts on the machine, the clean one in the stand), the upper clamp
+        # (one actor per open angle, one shown at a time), the cap, the gripper and the arm
+        self.groups = {"pot": [], "clean": [], "cap": []}
+        for key in ("pot", "clean"):
+            for n, m, col in M["upper_gasket"] + M["pot"]:
+                self.groups[key].append(pl.add_mesh(m, color=col, smooth_shading=True, specular=0.35))
+        self.clamps = {}
+        for g in M:
+            if g.startswith("upper_clamp_"):
+                deg = int(g.rsplit("_", 1)[1])
+                n, m, col = M[g][0]
+                self.clamps[deg] = pl.add_mesh(m, color=S.HIGHLIGHT, smooth_shading=True, specular=0.4)
+        for n, m, col in M.get("cap", []):
+            self.groups["cap"].append(pl.add_mesh(m, color=col, smooth_shading=True, specular=0.35))
+        self.arm_op = 0.35 if close else 0.95
+
+    def set_T(self, key, T):
+        for a in self.groups.get(key, []):
+            if T is None:
+                a.SetVisibility(False)
+            else:
+                a.SetVisibility(True)
+                a.user_matrix = T
+
+    def update(self, st):
+        pl = self.pl
+        self.set_T("pot", st["pot"])
+        self.set_T("clean", st["clean"])
+        self.set_T("cap", st.get("cap"))
+        cl = st["clamp"]
+        degs = sorted(self.clamps)
+        pick = min(degs, key=lambda d: abs(d - cl["open"]))
+        for d, a in self.clamps.items():
+            a.SetVisibility(d == pick and cl.get("T") is not None)
+            if d == pick and cl.get("T") is not None:
+                a.user_matrix = cl["T"]
+        links, joints = S.arm_mesh(np.asarray(st["q"]))
+        pl.add_mesh(links, color=S.UR_LINK, smooth_shading=True, opacity=self.arm_op, name="links")
+        pl.add_mesh(joints, color=S.UR_JOINT, smooth_shading=True, opacity=self.arm_op, name="joints")
+        body, fingers = S.gripper_mesh(S.flange_T(np.asarray(st["q"])), st["gap"])
+        pl.add_mesh(body, color=S.GRIP_C, opacity=0.35 if self.close else 0.8, name="grip")
+        pl.add_mesh(fingers, color=S.ALU, opacity=0.6 if self.close else 0.9, name="fingers")
+        if st.get("hand") is not None:
+            pl.add_mesh(hand_mesh(st["hand"]), color=(0.93, 0.72, 0.58), opacity=0.55, name="hand")
+        else:
+            pl.remove_actor("hand")
+        cam = st["cam_close" if self.close else "cam_wide"]
+        pl.camera_position = [tuple(cam[0]), tuple(cam[1]), (0, 0, 1)]
+        pl.camera.view_angle = cam[2]
+
+    def shot(self):
+        return self.pl.screenshot(None, return_img=True)
+
+
+def hand_mesh(T):
+    """A person's hand, drawn as a ghost glove (palm and four fingers and a thumb) in the frame T (mm): the palm faces
+    +y of T, the fingers point along -z of T."""
+    import pyvista as pv
+    parts = [pv.Box((-42, 42, -14, 14, 0, 95))]
+    for i, x in enumerate((-30, -10, 10, 30)):
+        L = (70, 82, 78, 62)[i]
+        parts.append(pv.Cylinder(center=(x, 0, -L / 2), direction=(0, 0, 1), radius=8.5, height=L, resolution=16))
+    parts.append(pv.Cylinder(center=(52, 14, 40), direction=(0.5, 0.6, -0.6), radius=10, height=60, resolution=16))
+    return pv.merge(parts).transform(T, inplace=False)
+
+
+# ------------------------------------------------------------------------------------------- composing
+BADGES = {"person": ("BY HAND (a person)", (40, 110, 200)),
+          "unsolved": ("NOT WORKED OUT YET", (214, 110, 20)),
+          "arm": ("ARM PATH SOLVED", (40, 140, 70))}
+
+
+def compose(img_l, img_r, st):
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (W, H), "white")
+    im.paste(Image.fromarray(img_l), (0, HEAD))
+    im.paste(Image.fromarray(img_r), (VW_L, HEAD))
+    d = ImageDraw.Draw(im)
+    d.line([(VW_L, HEAD), (VW_L, HEAD + VH)], fill=(200, 200, 200), width=3)
+    d.line([(0, HEAD - 1), (W, HEAD - 1)], fill=(215, 215, 215), width=2)
+    # the simulation tag, top left, always
+    f = font(30, True)
+    tag = "SIMULATION"
+    tw = d.textlength(tag, font=f)
+    d.rounded_rectangle([18, 12, 18 + tw + 28, 12 + 48], radius=10, fill=(190, 30, 45))
+    d.text((32, 18), tag, font=f, fill="white")
+    sub = st.get("sub_wide", "Fixed UR10e in CB 154, catalog cup")
+    d.text((18 + tw + 46, 21), sub, font=font(28), fill=(60, 60, 60))
+    # the close-up's title and the step's badge
+    d.text((VW_L + 20, 21), st.get("close_title", "Close-up"), font=font(28, True), fill=(60, 60, 60))
+    # the caption band
+    y0 = HEAD + VH
+    d.rectangle([0, y0, W, H], fill=(28, 30, 34))
+    step = st.get("step")
+    x = 36
+    if step:
+        fs = font(34, True)
+        lab = f"{step[0]}/{step[1]}"
+        d.rounded_rectangle([x, y0 + 30, x + 104, y0 + 84], radius=12, fill=(70, 74, 82))
+        d.text((x + 52 - d.textlength(lab, font=fs) / 2, y0 + 37), lab, font=fs, fill="white")
+        x += 130
+    # the step's badge, right of the caption: who does it, and whether the arm's path for it is solved
+    right = W - 36
+    b = st.get("badge")
+    if b in BADGES:
+        txt, col = BADGES[b]
+        fb = font(34, True)
+        bw = d.textlength(txt, font=fb)
+        x0 = right - bw - 36
+        d.rounded_rectangle([x0, y0 + 28, right, y0 + 86], radius=12, fill=col)
+        d.text((x0 + 18, y0 + 36), txt, font=fb, fill="white")
+        right = x0 - 24
+    size = 52
+    while size > 36 and d.textlength(st.get("caption", ""), font=font(size, True)) > right - x:
+        size -= 2
+    d.text((x, y0 + 26 + (52 - size) // 2), st.get("caption", ""), font=font(size, True), fill="white")
+    size = 36
+    while size > 26 and d.textlength(st.get("why", ""), font=font(size)) > W - 36 - x:
+        size -= 2
+    d.text((x, y0 + 104), st.get("why", ""), font=font(size), fill=(205, 208, 214))
+    # 3-D callouts (already projected to the wide view's pixels)
+    for (px, py), txt in st.get("callouts_px", []):
+        fl = font(26, True)
+        tw = d.textlength(txt, font=fl)
+        py += HEAD
+        d.rounded_rectangle([px - 6, py - 4, px + tw + 8, py + 34], radius=8, fill=(255, 255, 255))
+        d.text((px, py), txt, font=fl, fill=(30, 30, 30))
+    return im
+
+
+def project(pl, pts):
+    """Pixel positions (x, y from the top left) of 3-D points in a plotter's current camera."""
+    import vtk
+    ren = pl.renderer
+    out = []
+    for p in pts:
+        c = vtk.vtkCoordinate()
+        c.SetCoordinateSystemToWorld()
+        c.SetValue(*p)
+        x, y = c.GetComputedDisplayValue(ren)
+        out.append((x, pl.window_size[1] - y))
+    return out
+
+
+# --------------------------------------------------------------------------------------------- frames
+def render_frames(rng=None):
+    import storyboard_v as SB
+    seq = SB.build()
+    FRAMES.mkdir(parents=True, exist_ok=True)
+    a, b = (0, len(seq)) if rng is None else rng
+    b = min(b, len(seq))
+    vl = View((VW_L, VH), close=False)
+    vr = View((VW_R, VH), close=True)
+    t0 = time.time()
+    for i in range(a, b):
+        st = seq[i]
+        vl.update(st)
+        il = vl.shot()
+        if st.get("callouts"):
+            px = project(vl.pl, [p for p, _ in st["callouts"]])
+            st["callouts_px"] = [((x + 14, y - 16), t) for (x, y), (_, t) in zip(px, st["callouts"])]
+        vr.update(st)
+        ir = vr.shot()
+        compose(il, ir, st).save(FRAMES / f"f{i:05d}.png")
+        if (i - a) % 60 == 0:
+            print(f"frame {i} of {a}-{b} ({time.time() - t0:.0f} s)", flush=True)
+    vl.pl.close()
+    vr.pl.close()
+    (OUT / "frames.json").parent.mkdir(parents=True, exist_ok=True)
+    print(f"rendered {b - a} frames in {time.time() - t0:.0f} s", flush=True)
+
+
+def encode(name="catalog_cup_ur10e"):
+    import imageio_ffmpeg
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    OUT.mkdir(parents=True, exist_ok=True)
+    mp4 = OUT / f"{name}.mp4"
+    subprocess.run([ff, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(FRAMES / "f%05d.png"),
+                    "-c:v", "libx264", "-preset", "slow", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart",
+                    str(mp4)], check=True)
+    print("wrote", mp4, mp4.stat().st_size // 1024, "kB")
+    return mp4
+
+
+def contact(mp4=None, n=24, name="contact_sheet"):
+    """A sheet of n frames sampled evenly from the encoded file (what was checked before uploading)."""
+    import imageio_ffmpeg
+    from PIL import Image, ImageDraw
+    ff = imageio_ffmpeg.get_ffmpeg_exe()
+    mp4 = mp4 or OUT / "catalog_cup_ur10e.mp4"
+    tmp = Path("/tmp/catalog_video_sample")
+    tmp.mkdir(exist_ok=True)
+    for f_ in tmp.glob("*.png"):
+        f_.unlink()
+    dur = float(subprocess.run([ff, "-i", str(mp4)], capture_output=True, text=True).stderr.split("Duration: ")[1]
+                .split(",")[0].split(":")[-1]) + 60 * float(subprocess.run(
+                    [ff, "-i", str(mp4)], capture_output=True, text=True).stderr.split("Duration: ")[1].split(":")[1])
+    ts = [dur * (k + 0.5) / n for k in range(n)]
+    for k, t in enumerate(ts):
+        subprocess.run([ff, "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", str(mp4), "-frames:v", "1",
+                        str(tmp / f"s{k:03d}.png")], check=True)
+    cols, w = 4, 480
+    h = int(w * H / W)
+    rows = math.ceil(n / cols)
+    sheet = Image.new("RGB", (cols * w, rows * (h + 28)), "white")
+    d = ImageDraw.Draw(sheet)
+    for k in range(n):
+        im = Image.open(tmp / f"s{k:03d}.png").resize((w, h))
+        x, y = (k % cols) * w, (k // cols) * (h + 28)
+        sheet.paste(im, (x, y + 28))
+        d.text((x + 6, y + 4), f"{int(ts[k] // 60)}:{ts[k] % 60:04.1f}", font=font(18, True), fill="black")
+    sheet.save(OUT / f"{name}.png")
+    print("wrote", OUT / f"{name}.png", f"({dur:.1f} s)")
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "frames"
+    if what == "frames":
+        rng = None
+        if len(sys.argv) > 2:
+            a_, b_ = sys.argv[2].split(":")
+            rng = (int(a_), int(b_))
+        render_frames(rng)
+    elif what == "encode":
+        encode()
+    elif what == "contact":
+        contact()
