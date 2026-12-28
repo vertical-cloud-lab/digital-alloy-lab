@@ -1,0 +1,57 @@
+1. (sinha2022areviewon pages 14-17): Ayush Sinha, Biswajit Swain, Asit Behera, Priyabrata Mallick, Saswat Kumar Samal, H. M. Vishwanatha, and Ajit Behera. A review on the processing of aero-turbine blade using 3d print techniques. Journal of Manufacturing and Materials Processing, 6:16, Jan 2022. URL: https://doi.org/10.3390/jmmp6010016, doi:10.3390/jmmp6010016. This article has 142 citations.
+
+2. (marcano2019additivemanufacturingfor pages 15-19): CLF Marcano. Additive manufacturing for aerospace applications. Unknown journal, 2019.
+
+3. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+4. (gradl2019additivemanufacturingand pages 15-17): Paul R. Gradl, Christopher S. Protz, and Tal Wammen. Additive manufacturing and hot-fire testing of liquid rocket channel wall nozzles using blown powder directed energy deposition inconel 625 and jbk-75 alloys. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4362, doi:10.2514/6.2019-4362. This article has 103 citations.
+
+5. (gradl2019additivemanufacturingand pages 3-5): Paul R. Gradl, Christopher S. Protz, and Tal Wammen. Additive manufacturing and hot-fire testing of liquid rocket channel wall nozzles using blown powder directed energy deposition inconel 625 and jbk-75 alloys. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4362, doi:10.2514/6.2019-4362. This article has 103 citations.
+
+6. (gradl2020largescaleand pages 9-20): P Gradl, C Protz, J Fikes, and D Ellis. Large scale and multi-alloy rocket engine component development using various metal additive manufacturing techniques. Unknown journal, 2020.
+
+7. (gradl2020lightweightthrustchamber pages 22-24): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+8. (gradl2020lightweightthrustchamber pages 16-19): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+9. (gradl2020lightweightthrustchamber pages 1-3): Paul R. Gradl, Chris Protz, John Fikes, David Ellis, Laura Evans, Allison Clark, Sandi Miller, and Tyler Hudson. Lightweight thrust chamber assemblies using multi-alloy additive manufacturing and composite overwrap. AIAA Propulsion and Energy 2020 Forum, Aug 2020. URL: https://doi.org/10.2514/6.2020-3787, doi:10.2514/6.2020-3787. This article has 80 citations.
+
+10. (park2022nasasapproachto pages 106-111): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+11. (park2022nasasapproachto pages 101-106): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+12. (gradl2018additivemanufacturingof pages 1-3): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+13. (gradl2018additivemanufacturingof pages 25-28): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+14. (zhang2019metaladditivemanufacturing pages 1-4): Xi Zhang and Enquan Liang. Metal additive manufacturing in aircraft: current application, opportunities and challenges. IOP Conference Series: Materials Science and Engineering, 493:012032, Mar 2019. URL: https://doi.org/10.1088/1757-899x/493/1/012032, doi:10.1088/1757-899x/493/1/012032. This article has 64 citations.
+
+15. (mouzakis2018advancedtechnologiesin pages 15-19): Dionysios E. Mouzakis. Advanced technologies in manufacturing 3d-layered structures for defense and aerospace. ArXiv, Mar 2018. URL: https://doi.org/10.5772/intechopen.74331, doi:10.5772/intechopen.74331. This article has 61 citations.
+
+16. (osipovich2023wirefeedelectronbeam pages 2-4): Ksenia Osipovich, Kirill Kalashnikov, Andrey Chumaevskii, Denis Gurianov, Tatiana Kalashnikova, Andrey Vorontsov, Anna Zykova, Veronika Utyaganova, Aleksandr Panfilov, Aleksandra Nikolaeva, Artem Dobrovolskii, Valery Rubtsov, and Engeny Kolubaev. Wire-feed electron beam additive manufacturing: a review. Metals, 13:279, Jan 2023. URL: https://doi.org/10.3390/met13020279, doi:10.3390/met13020279. This article has 115 citations.
+
+17. (ahn2021directedenergydeposition pages 16-18): Dong-Gyu Ahn. Directed energy deposition (ded) process: state of the art. International Journal of Precision Engineering and Manufacturing-Green Technology, 8:703-742, Feb 2021. URL: https://doi.org/10.1007/s40684-020-00302-7, doi:10.1007/s40684-020-00302-7. This article has 1309 citations.
+
+18. (kuntanapreeda2021openingaccessto pages 1-3): Suwat Kuntanapreeda and Drew Hess. Opening access to space by maximizing utilization of 3d printing in launch vehicle design and production. ArXiv, Dec 2020. URL: https://doi.org/10.14416/j.asep.2020.12.002, doi:10.14416/j.asep.2020.12.002. This article has 24 citations.
+
+19. (srinivasan2022recentadvancesin pages 3-4): Dheepa Srinivasan and Kiruthika Ananth. Recent advances in alloy development for metal additive manufacturing in gas turbine/aerospace applications: a review. Journal of the Indian Institute of Science, 102:311-349, Jan 2022. URL: https://doi.org/10.1007/s41745-022-00290-4, doi:10.1007/s41745-022-00290-4. This article has 99 citations.
+
+20. (tan2020reviewofmanufacturing pages 2-3): Kun Tan, Sergii Markovych, Wenjie Hu, Oleksandr Shorinov, and Yurong Wang. Review of manufacturing and repair of aircraft and engine parts based on cold spraying technology and additive manufacturing technology. ArXiv, pages 53-70, Jun 2020. URL: https://doi.org/10.32620/aktt.2020.3.06, doi:10.32620/aktt.2020.3.06. This article has 28 citations.
+
+21. (park2022nasasapproachto pages 1-12): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+22. (terner2014innovativematerialsfor pages 130-133): Mathieu Terner. Innovative materials for high temperature structural applications: 3rd generation γ-tial fabricated by electron beam melting. ArXiv, Jan 2014. URL: https://doi.org/10.6092/polito/porto/2527509, doi:10.6092/polito/porto/2527509. This article has 3 citations.
+
+23. (marcano2019additivemanufacturingfora pages 15-19): CLF Marcano. Additive manufacturing for aerospace applications. Unknown journal, 2019.
+
+24. (gradl2019additivemanufacturingand pages 1-3): Paul R. Gradl, Christopher S. Protz, and Tal Wammen. Additive manufacturing and hot-fire testing of liquid rocket channel wall nozzles using blown powder directed energy deposition inconel 625 and jbk-75 alloys. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4362, doi:10.2514/6.2019-4362. This article has 103 citations.
+
+25. (glendening2020nasasplansfor pages 11-19): A Glendening and R Russell. Nasa's plans for development of standards for additive manufactured components. Unknown journal, 2020.
+
+26. (james2026partnershipstoadvance pages 6-9): M James, C Protz, B Kimbrel, and J Jones. Partnerships to advance next generation manufacturing capabilities in support of nasa's exploration goals. Unknown journal, 2026.
+
+27. (russell2022nasascertificationand pages 1-11): R Russell, A Park, D Wells, and B West. Nasa's certification and qualification strategies for additively manufactured hardware: reuse and challenges. Unknown journal, 2022.
+
+28. (burke2024nasasofficesafety pages 1-6): E Burke, P Juarez, J Mavo, and R Subedi. Nasa's office safety mission assurance efforts to improve non-destructive evaluation methods for additive manufacturing and in-space inspection. Unknown journal, 2024.
+
+29. (burke2023nasasagencywide pages 1-15): E Burke, JS Jones, E Lanigan, and CAC Leckey. Nasa's agency wide efforts to improve non-destructive evaluation methods for additive manufacturing and in-space inspection. Unknown journal, 2023.

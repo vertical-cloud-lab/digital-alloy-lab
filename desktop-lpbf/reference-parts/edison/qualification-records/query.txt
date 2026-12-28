@@ -1,0 +1,24 @@
+Context. A university lab is building a small desktop laser powder bed fusion (LPBF) machine: a 400 W single-mode
+1070 nm fiber laser with a galvo scanner (76 um spot), argon, 30 um layers, a 112 x 51 mm build plate (11 mm tall
+builds) and a 40 mm diameter plate (15 mm builds); AlSi10Mg first, then 316L and others. To pick realistic test
+pieces, it is cataloging REAL aerospace parts that have been made by additive manufacturing, LPBF first but also
+EBM, DED (powder and wire, including EBAM, WAAM and plasma-wire RPD), binder jetting and others, and will make CAD
+reconstructions of each from public geometry (papers, NASA reports, patents, OEM case studies, photos).
+
+For EVERY specific, named part you can find (not generic test coupons or hypothetical designs), give:
+1. the part, the OEM / program / supplier, and the vehicle or engine it flies on;
+2. its role in the larger system: subsystem, function, and what it connects to;
+3. process, machine model, material, and heat treatment / HIP / finishing;
+4. size, mass, build orientation, with numbers where published;
+5. how many parts it replaced and the savings in mass, cost, lead time;
+6. performance requirements: temperatures, pressures, loads, fatigue life, vibration, fluids carried;
+7. qualification and certification: FAA/EASA certification, standards used (e.g. NASA-STD-6030, MSFC-SPEC-3717,
+   SAE AMS7003/AMS7004 etc.), hot-fire or engine-test time, flights and counts, published allowables, CT/NDE
+   findings, fatigue and tensile data measured on the part or its witness coupons;
+8. status (development, tested, flown, in serial production) with dates;
+9. sources with DOI or URL, and which figure or table in each source shows the part's geometry or dimensions.
+Prefer primary sources (NASA NTRS reports, AIAA/JPC papers, journal papers, patents, OEM statements). Say clearly
+when a number is not published. Skip anything marked export-controlled or proprietary. Be exhaustive: list as many
+distinct real parts as you can find, as a table first and then a short paragraph per part.
+
+Scope: the QUALIFICATION and CERTIFICATION record of specific additively manufactured flight parts. For each named part: the certifying authority and date (FAA, EASA, NASA, DoD / NAVAIR airworthiness), the standards and specifications used (NASA-STD-6030 and MSFC-SPEC-3717, SAE AMS7003, AMS7004, AMS7005, AMS7032, ASTM F3055 / F3184 / F3301 / F3302, MMPDS and CMH-17 allowables), test campaigns (hot-fire seconds and starts, engine test hours, flight hours and counts, fleet size), witness coupon and part data (tensile, fatigue, fracture, CT porosity, surface roughness), and failures or redesigns. Include NASA and DoD qualification case studies with numbers.

@@ -1,0 +1,146 @@
+slug: optomec-acme-blade-tip-repair
+part: Titanium compressor blade with a LENS DED tip repair (Optomec CS-250 / Acme automated cell, 2022)
+catalog_id: optomec-acme-blade-tip-repair
+generated_utc: '2026-12-13T07:11:34Z'
+fidelity:
+  grade: D
+  reason: no blade or deposit geometry is published (S1 names only the cell, titanium compressor blades and the
+    capacity); the blade, its dovetail and the as-clad tip deposit are representative estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-powder (LENS) repair
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Two companies unveil automated work cell for additive repair of turbine parts
+    org: Digital Engineering 24/7
+    date: '2022-09-16'
+    url: https://www.digitalengineering247.com/article/two-companies-unveil-automated-work-cell-for-additive-repair-of-turbine-parts/Additive-Manufacturing
+    license: copyrighted, cited only
+    used_for: Optomec CS-250 5-axis LENS DED cladding machine plus Acme blade-tip grinding and post-clad finishing
+      stations, pallet and robot handling; argon atmosphere; tool paths adapt to each blade's wear and distortion;
+      capacity 85,000 titanium compressor blades a year; process certified by civil aviation authorities
+dimensions:
+  span:
+    value: 50.0
+    unit: mm
+    source: 'est.: representative mid-stage titanium compressor blade; no published value'
+    uncertainty: +-50 %
+  chord:
+    value: 30.0
+    unit: mm
+    source: 'est.: representative mid-stage titanium compressor blade; no published value'
+    uncertainty: +-50 %
+  tc_root:
+    value: 0.08
+    unit: '-'
+    source: 'est.: representative mid-stage titanium compressor blade; no published value; thickness/chord at the
+      root'
+    uncertainty: +-0.02
+  tc_tip:
+    value: 0.04
+    unit: '-'
+    source: 'est.: representative mid-stage titanium compressor blade; no published value; thickness/chord at the
+      tip'
+    uncertainty: +-0.015
+  camber:
+    value: 0.05
+    unit: '-'
+    source: 'est.: representative mid-stage titanium compressor blade; no published value; NACA-style camber'
+    uncertainty: +-0.02
+  twist:
+    value: 22.0
+    unit: deg
+    source: 'est.: representative mid-stage titanium compressor blade; no published value; stagger change root to
+      tip'
+    uncertainty: +-10
+  ground:
+    value: 1.5
+    unit: mm
+    source: 'est.: worn tip ground back before cladding (S1: a tip-grinding station precedes cladding)'
+    uncertainty: +-1
+  clad_h:
+    value: 2.3
+    unit: mm
+    source: 'est.: deposit height, the ground-off 1.5 mm plus about 0.8 mm overbuild for finishing'
+    uncertainty: +-1
+  clad_over:
+    value: 0.25
+    unit: mm
+    source: 'est.: as-clad bead stands proud of each airfoil face before post-clad finishing'
+    uncertainty: +-0.15
+  root_w:
+    value: 34.0
+    unit: mm
+    source: 'est.: representative mid-stage titanium compressor blade; no published value; dovetail root length'
+    uncertainty: +-40 %
+  root_h:
+    value: 10.0
+    unit: mm
+    source: 'est.: representative mid-stage titanium compressor blade; no published value'
+    uncertainty: +-40 %
+  platform_t:
+    value: 2.5
+    unit: mm
+    source: 'est.: representative mid-stage titanium compressor blade; no published value'
+    uncertainty: +-1
+plausible_features:
+- 'the blade: 50 mm span, 30 mm chord, NACA-style cambered sections thinning from 8 % to 4 %, 22 deg twist, platform
+  and axial dovetail'
+- 'the repair: the worn tip ground back 1.5 mm, then 2.3 mm of deposit standing 0.25 mm proud of each face before
+  finishing'
+- 'Ti-6Al-4V: S1 says titanium only'
+pins_down:
+- 'the repair sequence: tip grinding, 5-axis LENS cladding in argon with tool paths adapted to each blade, then
+  post-clad finishing (S1)'
+- titanium compressor blades, 85,000 a year (S1)
+still_guessed:
+- which engine, stage and blade
+- deposit height and overbuild
+- alloy grade
+model:
+  bbox_mm:
+  - 34.0
+  - 16.0
+  - 63.25
+  volume_mm3: 6986.1
+  valid_solid: true
+  mass_g_in_original_material: 30.9
+  mass_g_in_AlSi10Mg: 18.7
+  stl_triangles: 1152
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.6875
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 34.0
+      - 63.25
+      height_mm: 16.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5073
+      up_axis: y
+      footprint_dia_mm: 70.57
+      height_mm: 16.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.322
+      up_axis: x
+      footprint_dia_mm: 64.59
+      height_mm: 34.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.6875
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.688x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: optomec-acme-blade-tip-repair.step
+  stl: optomec-acme-blade-tip-repair.stl
+  render: render.png
+section_suggestion: the blade's top 11 mm with the deposit (about 32 x 8 x 11 mm) on the T3 or D40 plate, as a thin-airfoil
+  tip coupon

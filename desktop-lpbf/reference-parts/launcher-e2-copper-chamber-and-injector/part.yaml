@@ -1,0 +1,223 @@
+slug: launcher-e2-copper-chamber-and-injector
+part: Launcher E-2 one-piece CuCrZr thrust chamber (1 m, AMCM M4K) with its coaxial swirl injector
+catalog_id: launcher-e2-copper-chamber-and-injector
+generated_utc: '2026-12-13T08:29:32Z'
+fidelity:
+  grade: D
+  reason: the stated numbers (1 m height, 10 t thrust at 100 bar, MR 2.62, 1/25 in copper wall, LOX cooling, integral
+    channels and manifolds) fix the topology and the throat (from At = F / (Cf Pc), about +-5 %), but no dimensioned
+    figure or scaled photo was reachable (the article's photos refuse the runner), so the contour, channels, manifolds
+    and the injector are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: CuCrZr
+sources:
+  S1:
+    title: 'Metal Additive Manufacturing and the new Space Race: The inside track with Launcher and AMCM'
+    org: Metal AM magazine (Vol. 6 No. 4)
+    date: '2020-12-15'
+    url: https://www.metal-am.com/articles/metal-additive-manufacturing-and-the-new-space-race-the-inside-track-with-launcher-and-amcm/
+    license: copyrighted, cited only (read through the lab network 2026-12-13)
+    used_for: one-meter-tall single-piece CuCrZr chamber; AMCM M4K (450 x 450 x 1000 mm); 22,000 lbf LOX/kerosene
+      ORSC; 326 s vacuum Isp target; LOX cooling; 1/25 in copper wall; integral channels and manifolds; October
+      2020 Stennis tests
+  S2:
+    title: Launcher's 3D printed E-2 liquid rocket engine achieves full thrust
+    org: VoxelMatters
+    date: 2022-04
+    url: https://www.voxelmatters.com/launchers-3d-printed-e-2-liquid-rocket-engine-achieves-full-thrust/
+    license: copyrighted, cited only
+    used_for: 10 t (22,046 lbf) thrust at 100 bar, mixture ratio 2.62, C* efficiency 90 %, 40 s total, co-axial
+      injector on a Velo3D Sapphire, chamber on an AMCM M4K
+dimensions:
+  thrust:
+    value: 98.07
+    unit: kN
+    source: 'S2: 10 metric tons (22,046 lbf), full thrust at NASA Stennis, April 2022 (stated)'
+    uncertainty: +-2 %
+  pc:
+    value: 100.0
+    unit: bar
+    source: 'S2: 100 bar (1,450 psi) combustion pressure (stated)'
+    uncertainty: +-2 %
+  mixture_ratio:
+    value: 2.62
+    unit: '-'
+    source: S2 (stated)
+    uncertainty: ''
+  chamber_height:
+    value: 1000.0
+    unit: mm
+    source: 'S1: ''a one metre tall single-piece copper alloy ... combustion chamber'' (stated); the M4K builds
+      1000 mm tall'
+    uncertainty: +-50 mm
+  hot_wall:
+    value: 1.016
+    unit: mm
+    source: 'S1: Nikishchenko''s ''1/25 inch thick copper wall'' between the gas and the coolant (stated, read as
+      the E-2''s hot wall)'
+    uncertainty: +-0.3 mm
+  gamma:
+    value: 1.2
+    unit: '-'
+    source: 'est.: frozen ratio of specific heats for LOX/kerosene at MR 2.6'
+    uncertainty: +-0.03
+  eps:
+    value: 18.0
+    unit: '-'
+    source: 'est.: sea-level-capable booster bell; the exit and its manifold must fit the M4K''s 450 mm plate (S1);
+      ideal vacuum Isp then 317 s against the 326 s target of S1'
+    uncertainty: +-5
+  cf_eff:
+    value: 0.98
+    unit: '-'
+    source: 'est.: nozzle efficiency'
+    uncertainty: +-0.01
+  contraction:
+    value: 3.0
+    unit: '-'
+    source: 'est.: typical for 100 bar kerosene chambers'
+    uncertainty: +-0.5
+  conv_angle:
+    value: 30.0
+    unit: deg
+    source: 'est.: convergent half-angle'
+    uncertainty: +-5 deg
+  theta_n:
+    value: 30.0
+    unit: deg
+    source: 'est.: Rao 80 % bell initial angle for eps 18'
+    uncertainty: +-3 deg
+  theta_e:
+    value: 9.5
+    unit: deg
+    source: 'est.: Rao 80 % bell exit angle for eps 18'
+    uncertainty: +-2 deg
+  chan_h:
+    value: 2.5
+    unit: mm
+    source: 'est.: plausible channel height (LOX coolant), not published'
+    uncertainty: unknown
+  closeout:
+    value: 2.0
+    unit: mm
+    source: 'est.: plausible closeout wall, not published'
+    uncertainty: unknown
+  chan_n:
+    value: 120
+    unit: count
+    source: 'est.: plausible channel count, not published'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.55
+    unit: '-'
+    source: 'est.: channel share of the pitch (channel 1.3 mm, rib 1.1 mm at the throat)'
+    uncertainty: unknown
+  flange_w:
+    value: 40.0
+    unit: mm
+    source: 'est.: injector flange radial width'
+    uncertainty: +-10 mm
+  flange_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: injector flange thickness'
+    uncertainty: +-5 mm
+  bolts:
+    value: 24
+    unit: count
+    source: 'est.: injector flange bolt count (M10)'
+    uncertainty: +-8
+  manifold_r:
+    value: 15.0
+    unit: mm
+    source: 'est.: coolant manifold tube radius'
+    uncertainty: +-5 mm
+  inj_elements:
+    value: 61
+    unit: count
+    source: 'est.: coax swirl elements on a hexagonal-ring layout (1+6+12+18+24); not published'
+    uncertainty: unknown
+  inj_element_d:
+    value: 7.0
+    unit: mm
+    source: 'est.: element exit diameter'
+    uncertainty: unknown
+  inj_plate_t:
+    value: 22.0
+    unit: mm
+    source: 'est.: injector face-plate and fuel-manifold thickness'
+    uncertainty: +-8 mm
+  inj_dome_h:
+    value: 70.0
+    unit: mm
+    source: 'est.: LOX dome height'
+    uncertainty: +-20 mm
+plausible_features:
+- 120 coolant channels, 2.5 mm tall, under the 1/25 in hot wall, running between two torus manifolds (S1 says only
+  'shaped internal channels and manifolds')
+- the manifold stations (LOX in about 30 mm above the exit, out 34 mm below the face) and two ports each
+- 'the contour: contraction ratio 3, 30 deg convergence, 80 % Rao bell to eps 18'
+- 'the injector flange (24 x M10) and the injector: a face plate with 61 elements, a fuel manifold inside the plate,
+  a LOX dome with a top inlet and a side fuel inlet'
+pins_down:
+- overall chamber height 1 m (S1) and the M4K's 450 x 450 mm plate, which bounds the exit and its manifold (the
+  model's widest point is about 0.45 m)
+- throat diameter 88.5 mm from At = F / (Cf Pc) with F = 98.07 kN, Pc = 100 bar and Cf = 1.595 (sea level, eps 18,
+  gamma 1.20, 0.98 nozzle efficiency)
+- 'the 1 m height then leaves a 486 mm cylinder and L* = 1.62 m, longer than the usual 1.0-1.3 m for LOX/kerosene:
+  the real chamber likely has a lower contraction ratio (about 2.5) or a longer nozzle than drawn'
+- hot wall 1/25 in (1.0 mm), copper alloy C18150 (CuCrZr), LOX as coolant (S1, S2)
+still_guessed:
+- expansion ratio, contraction ratio and contour
+- channel count, size and layout; manifold positions
+- flange and injector geometry, element count
+- the restricted-flow channels of the October 2020 test (S1) are not represented
+model:
+  bbox_mm:
+  - 426.662
+  - 486.819
+  - 1146.0
+  volume_mm3: 4518734.1
+  valid_solid: true
+  mass_g_in_original_material: 40171.5
+  mass_g_in_AlSi10Mg: 12065.0
+  stl_triangles: 103168
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0258
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 486.82
+      - 1146.0
+      height_mm: 426.66
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0304
+      up_axis: x
+      footprint_dia_mm: 1177.94
+      height_mm: 426.66
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0177
+      up_axis: x
+      footprint_dia_mm: 1177.94
+      height_mm: 426.66
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0304
+  fine_features:
+  - 'smallest wall 0.0309 mm at 0.0304 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.0407 mm at 0.0304 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0304x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: launcher-e2-copper-chamber-and-injector.step
+  stl: launcher-e2-copper-chamber-and-injector.stl
+  render: render.png
+section_suggestion: a 10 mm-tall, 100 mm-long arc of the throat wall (hot wall 1.0 mm, 1.3 mm channels) on the T3
+  plate

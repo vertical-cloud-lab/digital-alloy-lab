@@ -1,0 +1,204 @@
+slug: lockheed-lm2100-titanium-tank-dome
+part: 'Lockheed Martin LM 2100 titanium propellant tank: one 46 in EBAM dome with weld land and polar boss'
+catalog_id: lockheed-lm2100-titanium-tank-dome
+generated_utc: '2026-12-13T06:23:14Z'
+fidelity:
+  grade: C
+  reason: the diameter and the tank height are stated (S1, S8) and the dome volume is stated (S9); the dome depth
+    follows from that volume and agrees with the photos (S10, S11) to about 2 in; the wall, land and boss are estimates
+    or scaled from a stylized infographic.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-wire-EB (EBAM)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 'Giant Satellite Fuel Tank Sets New Record for 3-D Printed Space Parts (press release, with its multimedia:
+      two infographics and two photos)'
+    org: Lockheed Martin
+    date: '2018-07-11'
+    url: https://news.lockheedmartin.com/2018-07-11-Giant-Satellite-Fuel-Tank-Sets-New-Record-for-3-D-Printed-Space-Parts
+    license: copyrighted, cited only
+    used_for: 46 in (1.16 m) diameter; three welded parts (two printed domes, a variable-length machined cylinder);
+      the conventional route used 4 ft diameter, 4 in thick forgings
+  S2:
+    title: Sciaky's titanium satellite parts for Lockheed Martin save time, money and material
+    org: Metal AM magazine
+    date: '2016-07-13'
+    url: https://www.metal-am.com/sciakys-titanium-satellite-parts-lockheed-martin-save-time-money-material/
+    license: copyrighted, cited only
+    used_for: 'alloy: Ti-6Al-4V (development started September 2012)'
+  S8:
+    title: Ti Tank infographic - height ('Big Tank, Big Value')
+    org: Lockheed Martin (S1 multimedia)
+    date: '2018-07-11'
+    url: https://news.lockheedmartin.com/image/Ti+Tank+infographic+-+height.png
+    license: copyrighted, cited only
+    used_for: tank 46.0 in diameter and 94.8 in tall; printed domes outlined; polar boss proportions (stylized)
+  S9:
+    title: Ti Tank infographic - volume ('How Big Is It?')
+    org: Lockheed Martin (S1 multimedia)
+    date: '2018-07-11'
+    url: https://news.lockheedmartin.com/file.php/178400/Ti+Tank+infographic+-+volume.png?thumbnail=modal
+    license: copyrighted, cited only
+    used_for: one dome holds 74.4 gal (1191 8 oz cups); 46 in diameter
+  S10:
+    title: Completed 46-inch dome exiting printer (photo)
+    org: Lockheed Martin via PR Newswire (S1 multimedia)
+    date: '2018-07-11'
+    url: https://mma.prnewswire.com/media/717338/Lockheed_Martin_Tank_Dome.jpg?p=original
+    license: copyrighted, cited only
+    used_for: 'as-deposited dome on the EBAM positioner, side view: skirt and depth'
+  S11:
+    title: Lockheed Martin Titanium Tank in Test (photo)
+    org: Lockheed Martin via PR Newswire (S1 multimedia)
+    date: '2018-07-11'
+    url: https://mma.prnewswire.com/media/717336/Lockheed_Martin_Titanium_Tank_in_Test.jpg?p=original
+    license: copyrighted, cited only
+    used_for: 'machined dome welded to a cylinder on a bolted test fixture: dome depth to the weld'
+dimensions:
+  dome_od:
+    value: 1168.3999999999999
+    unit: mm
+    source: S1 text 'the 46-inch (1.16-meter) diameter' and S8 dimension line '46.0"' (stated)
+    uncertainty: +-0.05 in
+  tank_height:
+    value: 2407.9199999999996
+    unit: mm
+    source: S8 dimension line '94.8"' (stated), whole tank with two domes and a cylinder
+    uncertainty: +-0.05 in
+    note: not modeled; used only to check the boss height
+  dome_volume:
+    value: 74.4
+    unit: gal
+    source: S9 '1191 8oz cups of coffee (74.4 gallons)' (stated), read as the volume of one dome
+    uncertainty: +-0.1 gal
+  head_depth:
+    value: 413.09178156918097
+    unit: mm
+    source: 'derived: an ellipsoidal head of a/b = sqrt 2 (the usual minimum-mass propellant-tank dome) of 46 in
+      OD holds 74 gal inside a 1.5 mm wall, matching S9; S11 photo gives about 18 in from the pole to the weld,
+      which is this depth plus the land'
+    uncertainty: +-1.5 in
+    note: S8 draws a near-hemisphere (21.7 in to the weld); the infographic is stylized
+  land_length:
+    value: 50.8
+    unit: mm
+    source: 'S11 photo: weld line about 2 in below the end of the dome''s curvature; S10 photo shows a short vertical
+      skirt at the rim'
+    uncertainty: +-1 in
+  land_wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: weld land about twice the membrane, typical of welded Ti tanks'
+    uncertainty: +-1.5
+  land_taper:
+    value: 25.0
+    unit: mm
+    source: 'est.: taper from land to membrane, length'
+    uncertainty: +-15
+  membrane:
+    value: 1.5
+    unit: mm
+    source: 'est.: p a^2/(2 b t) at the pole with MDP 450 psi (assumed MEOP 300 psi x 1.5) and 130 ksi Ti-6Al-4V
+      gives 1.4 mm; tank pressure is not published (''high-pressure'', S1)'
+    uncertainty: +-0.7
+  boss_od:
+    value: 119.38
+    unit: mm
+    source: S8 infographic, scaled from the 46.0 in diameter (stylized drawing)
+    uncertainty: +-30 %
+  boss_height:
+    value: 63.5
+    unit: mm
+    source: S8 infographic, scaled from the 46.0 in diameter (stylized drawing)
+    uncertainty: +-30 %
+  boss_inner_proud:
+    value: 4.0
+    unit: mm
+    source: 'est.: boss stands a little proud inside the dome for a PMD or diffuser joint'
+    uncertainty: +-4
+  port_bore:
+    value: 25.4
+    unit: mm
+    source: 'est.: propellant or pressurant port bore'
+    uncertainty: +-0.5 in
+  boss_bolts:
+    value: 8
+    unit: count
+    source: 'plausible: bolt pattern for a port fitting, not published'
+    uncertainty: unknown
+  boss_bolt_circle:
+    value: 85.0
+    unit: mm
+    source: plausible, not published
+    uncertainty: unknown
+  boss_bolt_hole:
+    value: 5.0
+    unit: mm
+    source: 'plausible: M6 tap drill, 15 mm deep'
+    uncertainty: unknown
+plausible_features:
+- 8 tapped holes on the boss face for a port fitting
+- the boss standing 4 mm proud inside the dome
+- the 25 mm land-to-membrane taper
+pins_down:
+- outer diameter 46.0 in (1168 mm) at the weld land (S1, S8)
+- 'head depth 16.26 in (sqrt 2 ellipse): inside volume of the head 77.3 gal against 74.4 gal stated (S9); including
+  the 2 in land it would be 91.6 gal'
+- dome height pole-boss top to weld face 20.8 in; S11 shows about 18 in from the pole to the weld, S10 about 21
+  in for the as-deposited bowl (with machining stock and skirt)
+- 'three-part tank: two printed domes welded to a variable-length machined cylinder (S1)'
+still_guessed:
+- membrane, weld-land thickness and taper (tank pressure not published)
+- boss diameter and height (S8 is a stylized drawing), the port size and fitting interface
+- whether the printed dome includes a longer cylindrical skirt (S10 shows about 5 in of near-vertical wall as deposited;
+  S11 about 2 in after machining and welding)
+- any internal propellant management device (not shown in any source)
+model:
+  bbox_mm:
+  - 1168.4
+  - 1168.4
+  - 527.392
+  volume_mm3: 3786504.8
+  valid_solid: true
+  mass_g_in_original_material: 16774.2
+  mass_g_in_AlSi10Mg: 10110.0
+  stl_triangles: 12184
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0209
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 1168.4
+      - 1168.17
+      height_mm: 527.39
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0284
+      up_axis: z
+      footprint_dia_mm: 1168.4
+      height_mm: 527.39
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0178
+      up_axis: z
+      footprint_dia_mm: 1168.4
+      height_mm: 527.39
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0284
+  fine_features:
+  - 'smallest wall 0.0426 mm at 0.0284 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.142 mm at 0.0284 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0284x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lockheed-lm2100-titanium-tank-dome.step
+  stl: lockheed-lm2100-titanium-tank-dome.stl
+  render: render.png
+section_suggestion: a 100 mm arc of the equatorial weld land and taper (R 584 mm, 3 mm land to 1.5 mm membrane),
+  11 mm tall, standing on its weld face on the T3 plate

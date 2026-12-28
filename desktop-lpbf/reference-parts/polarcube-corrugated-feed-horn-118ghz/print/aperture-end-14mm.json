@@ -1,0 +1,28 @@
+{
+ "slug": "polarcube-corrugated-feed-horn-118ghz",
+ "piece": "aperture-end-14mm",
+ "scale": 1.0,
+ "tests": "the plain collar and the last 16 corrugations: 0.28 mm teeth, 0.56 mm slots, built aperture-up as the real horn was",
+ "extent_mm": [
+  17.1,
+  17.1,
+  14.0
+ ],
+ "volume_mm3": 1422.8,
+ "watertight": true,
+ "ft1_verdict": "fits full size on D40 (39.8 mm, 15 mm tall), D25 (24.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "D40 (39.8 mm, 15 mm tall)",
+  "D25 (24.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "smallest wall 0.282 mm full size: near FT-1's resolution (< 0.4 mm, est.)"
+ ],
+ "cut": {
+  "kind": "cyl",
+  "r": 12.0,
+  "z0": 12.97,
+  "z1": 27.1
+ }
+}

@@ -1,0 +1,193 @@
+slug: nasa-grx-810-lox-lh2-injector-sn01
+part: NASA GRX-810 LOX/liquid-hydrogen pentad injector SN01 (RAMFIRE series, 9 starts)
+catalog_id: nasa-grx-810-lox-lh2-injector-sn01
+generated_utc: '2026-12-13T05:25:30Z'
+fidelity:
+  grade: D
+  reason: no dimension is published; topology from NASA photos (S1 Fig. 15 face, Fig. 7C/8 body), size from the
+    5,400 lbf thrust class of the RAMFIRE hardware it fired with (S3) and the chamber render (+-20 %).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRX-810
+sources:
+  S1:
+    title: Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for Liquid
+      Rocket Engines (AIAA 2024-0997)
+    org: NASA Marshall Space Flight Center and Glenn Research Center
+    date: 2024-01
+    url: https://ntrs.nasa.gov/citations/20230017675
+    license: US government work, NTRS determination GOV_PUBLIC_USE_PERMITTED
+    used_for: 'Table 1 (SN01-SN03 hot-fire record); text p. 10-13 (four injectors printed on an EOS M280, HIP, pentad
+      elements, center torch igniter, ORCA and RAMFIRE series at MSFC TS115); Fig. 7C (injector body); Fig. 8 (build
+      steps: post-HIP manifold rings, face polish); Fig. 10 (thrust chamber render); Figs. 14-15 (faces)'
+  S4:
+    title: Extreme Temperature Additively Manufactured GRX-810 Alloy Development and Hot-fire Testing for Liquid
+      Rocket Engines (presentation)
+    org: NASA Marshall Space Flight Center
+    date: 2024-01
+    url: https://ntrs.nasa.gov/citations/20240000067
+    license: US government work (NTRS)
+    used_for: test conditions (Pc about 750 psig, MR ranges); injector A/B/C start counts
+  S3:
+    title: Reactive Additive Manufacturing for Fourth Industrial Revolution Exploration Systems (RAMFIRE) Aluminum
+      6061-RAM2 Nozzle Testing
+    org: NASA Marshall Space Flight Center
+    date: '2023'
+    url: https://ntrs.nasa.gov/citations/20230009166
+    license: NTRS (may include copyrighted material; cited only)
+    used_for: 'thrust class of the shared TS115 test hardware: 5,400 lbf, LOX/LH2 9 tests and 313 s (PL154)'
+dimensions:
+  thrust_class:
+    value: 5400
+    unit: lbf
+    source: S3 (stated 5.4k lbf lander-scale hardware at TS115; its 9 LOX/LH2 tests match SN01's 9 starts in S1
+      Table 1)
+    uncertainty: +-10 %
+  face_dia:
+    value: 110.48999999999998
+    unit: mm
+    source: 'est.: throat from F = Cf Pc At with 5,400 lbf, 750 psia, Cf 1.5 (2.47 in), and the barrel/neck ratio
+      of S1 Fig. 10 (215/135 px outside, 0.35 in wall)'
+    uncertainty: +-20 %
+  body_d:
+    value: 137.16
+    unit: mm
+    source: S1 Fig. 10 and Fig. 7C, main body about 1.25 x the face (est.)
+    uncertainty: +-20 %
+  top_d:
+    value: 105.41
+    unit: mm
+    source: S1 Fig. 7C, top cylinder 0.63 of the lug span
+    uncertainty: +-20 %
+  lug_span:
+    value: 167.64
+    unit: mm
+    source: S1 Fig. 10, injector flange 283-320 px at 42.6 px/in (est.)
+    uncertainty: +-20 %
+  lugs:
+    value: 12
+    unit: count
+    source: S1 Fig. 7C and Fig. 8 post-HIP (scalloped flange, counted)
+    uncertainty: +-1
+  lug_w:
+    value: 18.0
+    unit: mm
+    source: S1 Fig. 7C (est.)
+    uncertainty: +-5
+  lug_hole:
+    value: 8.4
+    unit: mm
+    source: 'est.: 5/16 in bolt clearance'
+    uncertainty: +-1.5
+  height:
+    value: 86.0
+    unit: mm
+    source: S1 Fig. 10, injector about 3.4 in long between the igniter assembly and the chamber flange
+    uncertainty: +-20 %
+  torch_hole:
+    value: 14.0
+    unit: mm
+    source: S1 Figs. 14-15, center torch-tube hole about 0.13 of the face
+    uncertainty: +-3
+  impinge_dist:
+    value: 8.0
+    unit: mm
+    source: 'est.: pentad satellites aimed 8 mm off the face'
+    uncertainty: +-4
+  elements:
+    value: 128
+    unit: count
+    source: S1 Fig. 15(a), about 128 pentads in six rings (counted from about 640 orifices, +-15 %)
+    uncertainty: +-15 %
+  ring_counts:
+    value: 8, 12, 18, 24, 30, 36
+    unit: count
+    source: S1 Fig. 15, estimated
+    uncertainty: +-3 per ring
+  ring_r:
+    value: 13.0 to 50.0 mm at a 7.4 mm pitch
+    unit: mm
+    source: S1 Fig. 15 (a), outer ring at about 0.9 R
+    uncertainty: +-1.5
+  center_orifice:
+    value: 1.0
+    unit: mm
+    source: 'est.: center (LOX) orifice; LH2 face holes are smaller than the CH4 unit''s (S1 Fig. 15 vs 14)'
+    uncertainty: +-0.3
+  sat_orifice:
+    value: 0.8
+    unit: mm
+    source: 'est.: four satellite (hydrogen) orifices per element'
+    uncertainty: +-0.3
+  sat_offset:
+    value: 3.2
+    unit: mm
+    source: S1 Fig. 15, satellites spread wider than on the CH4 unit
+    uncertainty: +-0.8
+plausible_features:
+- absolute scale
+- element count and ring layout (about 640 face orifices read as 128 pentads)
+- internal plenums (S1 Fig. 8 shows concentric ring manifolds)
+- orifice sizes and the impingement distance
+- body shared with the methane units (S1 says all test assemblies used one igniter assembly; the body is assumed
+  common)
+pins_down:
+- pentad elements round a center torch hole on a polished face (S1 Fig. 15)
+- 'hot-fire record SN01: 9 starts, 302.8 s, 49.5-57.2 bar, MR 5.33-7.02 (S1 Table 1), matching the 9 LOX/LH2 tests
+  of the 5,400 lbf RAMFIRE nozzle program PL154 (S3)'
+still_guessed:
+- every absolute size
+- element count (+-15 %)
+- internal manifolding
+model:
+  bbox_mm:
+  - 167.64
+  - 167.64
+  - 86.282
+  volume_mm3: 815922.0
+  valid_solid: true
+  mass_g_in_original_material: 6853.7
+  mass_g_in_AlSi10Mg: 2178.5
+  stl_triangles: 61748
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1279
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 167.64
+      - 167.64
+      height_mm: 86.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1744
+      up_axis: z
+      footprint_dia_mm: 168.6
+      height_mm: 86.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1234
+      up_axis: z
+      footprint_dia_mm: 168.6
+      height_mm: 86.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1744
+  fine_features:
+  - 'smallest wall 0.262 mm at 0.174 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.14 mm at 0.174 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.174x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-grx-810-lox-lh2-injector-sn01.step
+  stl: nasa-grx-810-lox-lh2-injector-sn01.stl
+  render: render.png
+section_suggestion: a 35 mm-wide, 15 mm-tall face segment with 8 pentads and the plenum, on the D40 plate
+committed_images:
+- file: ref-ntrs-20230017675-fig15-face.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS)
+  shows: 'S1 Fig. 15: LOX/LH2 GRX-810 injector face before test and after 3, 6 and 9 cycles'

@@ -1,0 +1,30 @@
+{
+ "slug": "perseverance-moxie-heat-exchanger",
+ "piece": "channel-field-56x46",
+ "scale": 1.0,
+ "tests": "about 46 closed horizontal channels 0.56 mm wide and 1.5 mm tall under a 3.25 mm roof, opened at both cut ends so the powder can be cleared",
+ "extent_mm": [
+  56.0,
+  46.0,
+  8.0
+ ],
+ "volume_mm3": 18362.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "smallest channel/hole 0.56 mm full size: near FT-1's resolution (< 0.8 mm, est.)"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": 34,
+  "x1": 90,
+  "y0": 10,
+  "y1": 56,
+  "z0": -1,
+  "z1": 9
+ }
+}

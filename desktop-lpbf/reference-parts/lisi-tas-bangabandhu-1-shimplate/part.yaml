@@ -1,0 +1,156 @@
+slug: lisi-tas-bangabandhu-1-shimplate
+part: 'Bangabandhu-1 shimplate (Thales Alenia Space / LISI Aerospace AM, LPBF AlSi7Mg0.6, 2017): truss shape from
+  one photo, scale from the foot holes'
+catalog_id: lisi-tas-bangabandhu-1-shimplate
+generated_utc: '2026-12-13T06:31:41Z'
+fidelity:
+  grade: D
+  reason: only one small photo (S1 Fig. 1) is public; the truss layout follows it, but the scale rests on reading
+    the foot holes as M5 clearance (+-30 %) and the depth and top interface are guesses.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (LISI Aerospace Additive Manufacturing)
+material: F357
+sources:
+  S1:
+    title: Additive manufacturing of Scalmalloy satellite parts (EUCASS 2019, DOI 10.13009/EUCASS2019-677)
+    org: CNES, Thales Alenia Space France, LISI Aerospace Additive Manufacturing
+    date: '2019'
+    url: https://www.eucass.eu/doi/EUCASS2019-0677.pdf
+    license: copyrighted (authors), cited only (photo kept in the private cache)
+    used_for: 'Fig. 1 (right): photo of the Bangabandhu shimplate, in orbit since 2017, among Thales Alenia Space
+      aluminum LBM flight models (AlSi7Mg0.6)'
+dimensions:
+  px:
+    value: 0.8
+    unit: mm/px
+    source: 'S1 Fig. 1 photo: the foot holes (about 7 px) read as M5 clearance, 5.5 mm (est.)'
+    uncertainty: +-30 %
+  post_x:
+    value: 96.0
+    unit: mm
+    source: 'S1 photo: about 120 px between the outer posts, x 0.8 mm/px'
+    uncertainty: +-30 %
+  post_y:
+    value: 64.0
+    unit: mm
+    source: 'est.: depth, about 2/3 of the length as foreshortened in the photo'
+    uncertainty: +-40 %
+  mid_z:
+    value: 45.0
+    unit: mm
+    source: 'S1 photo: middle frame about 55 px above the feet (est.)'
+    uncertainty: +-30 %
+  top_z:
+    value: 80.0
+    unit: mm
+    source: 'S1 photo: top frame about 100 px above the feet (est.)'
+    uncertainty: +-30 %
+  top_len:
+    value: 68.0
+    unit: mm
+    source: 'S1 photo: top chord about 2/3 of the middle chord; the far end slopes down (est.)'
+    uncertainty: +-30 %
+  post_r:
+    value: 2.5
+    unit: mm
+    source: 'S1 photo: posts about 6 px wide (est.)'
+    uncertainty: +-1 mm
+  strut_r:
+    value: 1.8
+    unit: mm
+    source: 'S1 photo: struts about 4-5 px wide (est.)'
+    uncertainty: +-0.8 mm
+  foot_r:
+    value: 6.0
+    unit: mm
+    source: 'S1 photo: round end of the teardrop feet about 15 px wide (est.)'
+    uncertainty: +-2 mm
+  foot_t:
+    value: 3.0
+    unit: mm
+    source: est.
+    uncertainty: +-1 mm
+  foot_off:
+    value: 10.0
+    unit: mm
+    source: 'S1 photo: hole set out from the post root on a tapering tongue (est.)'
+    uncertainty: +-4 mm
+  hole:
+    value: 5.5
+    unit: mm
+    source: 'est.: M5 clearance (this sets the scale)'
+    uncertainty: +-1 mm
+  boss_r:
+    value: 5.5
+    unit: mm
+    source: 'est.: round interface bosses at the top corners (the photo shows round nodes there)'
+    uncertainty: +-2 mm
+  boss_h:
+    value: 6.0
+    unit: mm
+    source: est.
+    uncertainty: +-2 mm
+  tap:
+    value: 3.3
+    unit: mm
+    source: 'est.: M4 tap drill in each top boss, 5 mm deep'
+    uncertainty: +-0.5 mm
+plausible_features:
+- overall size (scale from the foot holes)
+- depth (foreshortened in the photo)
+- 'top interface: four bosses with M4 holes'
+- a fourth foot and the hidden far-side struts
+pins_down:
+- 'a strut-truss table: top frame sloping down at one end, middle frame, vertical posts and diagonals to teardrop
+  feet with one hole each (S1 Fig. 1)'
+- AlSi7Mg0.6, LISI AM for TAS, in orbit on Bangabandhu-1 since 2017 (S1)
+still_guessed:
+- all dimensions (one scale reading)
+- what the top frame carries and how it is attached
+model:
+  bbox_mm:
+  - 124.658
+  - 87.098
+  - 83.03
+  volume_mm3: 25127.2
+  valid_solid: true
+  mass_g_in_original_material: 67.3
+  mass_g_in_AlSi10Mg: 67.1
+  stl_triangles: 18402
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1325
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 124.63
+      - 87.07
+      height_mm: 83.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1807
+      up_axis: z
+      footprint_dia_mm: 147.36
+      height_mm: 83.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1452
+      up_axis: y
+      footprint_dia_mm: 143.28
+      height_mm: 87.07
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1807
+  fine_features:
+  - 'smallest channel/hole 0.596 mm at 0.181 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.181x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: lisi-tas-bangabandhu-1-shimplate.step
+  stl: lisi-tas-bangabandhu-1-shimplate.stl
+  render: render.png
+section_suggestion: the whole part scaled to fit, or one foot with its post and diagonals full size (about 30 x
+  25 x 11 mm on the T3 plate)

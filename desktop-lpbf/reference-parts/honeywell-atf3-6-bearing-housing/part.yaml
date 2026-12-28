@@ -1,0 +1,128 @@
+slug: honeywell-atf3-6-bearing-housing
+part: Honeywell ATF3-6 bearing housing (envelope reconstruction)
+catalog_id: honeywell-atf3-6-bearing-housing
+generated_utc: '2026-12-13T03:48:48Z'
+fidelity:
+  grade: D
+  reason: the only public facts are the engine, the part type and the lead-time claim; size and shape are a plausible
+    ring, hub and strut housing.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: not named (a nickel or steel alloy is likely)
+sources:
+  S1:
+    title: Honeywell receives FAA certification for its first 3D printed flight-critical engine component
+    org: 3D Printing Industry
+    date: '2020-08-27'
+    url: https://3dprintingindustry.com/news/honeywell-receives-faa-certification-for-its-first-3d-printed-flight-critical-engine-component-174980/
+    license: copyrighted, cited only
+    used_for: the part and engine; lead time cut from about two years to two weeks; no dimensions
+dimensions:
+  ring_od:
+    value: 300.0
+    unit: mm
+    source: 'est.: ATF3 is a small turbofan for the Falcon 20, about 0.8 m casing; bearing housing taken as 0.3
+      m'
+    uncertainty: +-80 mm
+  ring_wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-1 mm
+  ring_len:
+    value: 70.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-25 mm
+  hub_od:
+    value: 140.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-40 mm
+  hub_wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-2 mm
+  hub_len:
+    value: 110.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-30 mm
+  strut_n:
+    value: 8
+    unit: count
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-4
+  strut_chord:
+    value: 40.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  strut_thk:
+    value: 7.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  oil_hole:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+plausible_features:
+- 300 mm ring, 140 mm hub, 8 lens-section struts and every size
+- oil feed holes
+pins_down:
+- a bearing housing for the ATF3-6 engine, FAA-certified AM in 2020
+still_guessed:
+- all dimensions
+- alloy
+- strut count and shape
+- oil passages
+model:
+  bbox_mm:
+  - 300.839
+  - 300.0
+  - 110.799
+  volume_mm3: 522465.4
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 1395.0
+  stl_triangles: 3806
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 300.0
+      - 299.16
+      height_mm: 110.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1193
+      up_axis: z
+      footprint_dia_mm: 300.0
+      height_mm: 110.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0693
+      up_axis: z
+      footprint_dia_mm: 300.0
+      height_mm: 110.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1193
+  fine_features:
+  - 'smallest wall 0.358 mm at 0.119 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  - 'smallest channel/hole 0.358 mm at 0.119 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.119x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: honeywell-atf3-6-bearing-housing.step
+  stl: honeywell-atf3-6-bearing-housing.stl
+  render: render.png
+section_suggestion: a 60 x 40 mm arc of the ring with one strut root at full size on the T3 plate

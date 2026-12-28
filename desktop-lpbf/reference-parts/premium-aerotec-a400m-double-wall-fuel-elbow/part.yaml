@@ -1,0 +1,126 @@
+slug: premium-aerotec-a400m-double-wall-fuel-elbow
+part: Premium Aerotec A400M double-walled titanium fuel pipe elbow (LPBF, serial production from 2016)
+catalog_id: premium-aerotec-a400m-double-wall-fuel-elbow
+generated_utc: '2026-12-13T07:30:56Z'
+fidelity:
+  grade: D
+  reason: the sources name the part, the material family and the process line but give no dimension; the elbow is
+    sized as a 2 in double-walled fuel line.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Premium Aerotec starts series production of 3D-printed metal components (Varel)
+    org: optics.org
+    date: '2016-03-30'
+    url: https://optics.org/news/7/3/45
+    license: copyrighted, cited only
+    used_for: double-walled pipe elbow for the A400M fuel system, previously welded cast parts, Concept Laser, January
+      2016
+  S2:
+    title: Premium Aerotec to additively produce first flight-critical metal parts for the Airbus A350
+    org: VoxelMatters
+    date: '2018'
+    url: https://www.voxelmatters.com/premium-aerotec-additively-produce-first-flight-critical-metal-parts-airbus-a350/
+    license: copyrighted, cited only
+    used_for: titanium A400M parts; 2016 qualifications
+dimensions:
+  inner_od:
+    value: 50.8
+    unit: mm
+    source: 'est.: 2 in fuel line'
+    uncertainty: +-15 mm
+  inner_wall:
+    value: 1.2
+    unit: mm
+    source: est.
+    uncertainty: +-0.4 mm
+  outer_od:
+    value: 70.0
+    unit: mm
+    source: 'est.: jacket leaving a 8 mm annulus'
+    uncertainty: +-15 mm
+  outer_wall:
+    value: 1.2
+    unit: mm
+    source: est.
+    uncertainty: +-0.4 mm
+  bend_r:
+    value: 105.0
+    unit: mm
+    source: 'est.: 1.5 x jacket diameter'
+    uncertainty: +-30 mm
+  stub:
+    value: 25.0
+    unit: mm
+    source: 'est.: inner tube stub beyond each jacket end'
+    uncertainty: +-10 mm
+  end_t:
+    value: 3.0
+    unit: mm
+    source: 'est.: annular end closure joining the walls'
+    uncertainty: +-1 mm
+  port_dia:
+    value: 4.0
+    unit: mm
+    source: 'est.: leak-detection drain port bore in the jacket'
+    uncertainty: +-1.5 mm
+plausible_features:
+- every dimension (2 in line, 90 deg, 1.5D bend)
+- sealed annulus with end closures and a drain port
+- inner-tube stubs with beads for hose or coupling joints
+- 'Ti-6Al-4V: sources say titanium'
+pins_down:
+- a double-walled elbow in the A400M fuel system, printed in titanium as one part instead of welded castings (S1,
+  S2)
+still_guessed:
+- size, bend angle and end fittings
+- internal spacers between the walls
+model:
+  bbox_mm:
+  - 165.0
+  - 70.0
+  - 165.0
+  volume_mm3: 94391.8
+  valid_solid: true
+  mass_g_in_original_material: 418.2
+  mass_g_in_AlSi10Mg: 252.0
+  stl_triangles: 11606
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1571
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 165.0
+      - 165.0
+      height_mm: 70.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1629
+      up_axis: y
+      footprint_dia_mm: 219.74
+      height_mm: 70.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0947
+      up_axis: y
+      footprint_dia_mm: 219.74
+      height_mm: 70.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1629
+  fine_features:
+  - 'smallest wall 0.195 mm at 0.163 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.652 mm at 0.163 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.163x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: premium-aerotec-a400m-double-wall-fuel-elbow.step
+  stl: premium-aerotec-a400m-double-wall-fuel-elbow.stl
+  render: render.png
+section_suggestion: a full-size 11 mm ring slice of the double wall (70 mm OD) on the T3 plate

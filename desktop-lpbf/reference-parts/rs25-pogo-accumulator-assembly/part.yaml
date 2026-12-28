@@ -1,0 +1,212 @@
+slug: rs25-pogo-accumulator-assembly
+part: 'RS-25 pogo accumulator assembly: printed pogo Z-baffle (LPBF Alloy 718)'
+catalog_id: rs25-pogo-accumulator-assembly
+generated_utc: '2026-12-13T09:40:20Z'
+fidelity:
+  grade: C
+  reason: 'scaled from a NASA photo (S15, public domain) of the printed slotted, flanged part held by an MSFC engineer:
+    the thumb on the flange (about 23 mm) sets 0.87 mm/px, giving a flange about 265 mm across (+-15 %); S14 (NASA,
+    2021) names this part as the hot-fired RS-25 pogo Z-baffle and shows its shape, and its optical breadboard (25
+    mm hole pitch assumed) gives about 250 mm as a cross-check; S13''s CT gives the flange-hole count (about 32)
+    and the height-to-diameter ratio (about 0.56). Stated: nothing in mm. Scaled: flange OD, bore, flange band,
+    hood rise, slot count, width and pitch. Estimated: wall, body diameter and the web''s exact path.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF, then HIP and machining
+material: IN718
+sources:
+  S1:
+    title: NASA Tests 3-D Printed Rocket Part to Reduce Future SLS Engine Costs
+    org: NASA
+    date: '2017-12-21'
+    url: https://www.nasa.gov/humans-in-space/nasa-tests-3-d-printed-rocket-part-to-reduce-future-sls-engine-costs/
+    license: US-gov public domain (text); the photo of the part on Engine 0528 is credited to Aerojet Rocketdyne
+      (copyrighted, cited only)
+    used_for: '''beachball-sized''; the assembly is the pogo accumulator and the pogo Z-baffle; more than 100 welds
+      eliminated; hot-fired on development engine E0528'
+  S12:
+    title: 'Analysis of pogo on the space shuttle: accumulator design guidelines and planar multiengine model development
+      (NASA CR, Aerospace Corp.)'
+    org: NASA / The Aerospace Corporation
+    date: '1977'
+    url: https://ntrs.nasa.gov/citations/19770006184
+    license: NASA contractor report (cited only)
+    used_for: 'baseline shuttle accumulator: 0.017 m3 (0.6 ft3) helium-charged, two line diameters ahead of the
+      HPOTP inlet flange (context only; no longer used for the size)'
+  S11:
+    title: Design Analysis of the Ares I Pogo Accumulator
+    org: NASA
+    date: '2009'
+    url: https://ntrs.nasa.gov/citations/20090034946
+    license: US government work (cited only)
+    used_for: the Shuttle accumulator sits between the low- and high-pressure oxidizer turbopumps, is precharged
+      with helium then fed GO2, and holds its liquid level with a multi-holed overflow pipe (context only)
+  S13:
+    title: Nondestructive Evaluation of Additive Manufacturing State-of-the-Discipline Report
+    org: NASA
+    date: 2014-11
+    url: https://ntrs.nasa.gov/citations/20140016447
+    license: US-gov public domain
+    used_for: 'Fig. 16: CT plan view and section of the DMLS Pogo-Z baffle, no scale: a flanged cartridge with about
+      32 flange holes; height about 0.56 x the cartridge diameter'
+  S14:
+    title: Additive Manufacturing for SLS and Beyond (MIT APETS presentation)
+    org: NASA MSFC
+    date: 2021-12
+    url: https://ntrs.nasa.gov/citations/20210025775
+    license: US-gov work, NTRS 'public use permitted'
+    used_for: 'p. 4: ''RS-25 Pogo Z-Baffle - used existing design with AM to reduce complexity from 127 welds to
+      4 welds'', next to the RS-25 hot-fire; photo of the printed baffle under a structured-light scanner (slotted
+      hood, bolted flange ring, short body); committed as ref-ntrs-20210025775-p4-zbaffle-scan.jpg'
+  S15:
+    title: 3-D printed engine part held by an MSFC propulsion engineer (NASA image MSFC-1500693)
+    org: NASA MSFC
+    date: '2015-06-22'
+    url: https://images.nasa.gov/details/MSFC-1500693
+    license: US-gov public domain
+    used_for: an MSFC propulsion engineer holds the printed slotted, flanged RS-25 part in the MSFC additive manufacturing
+      lab; his thumb on the flange gives the scale; committed as ref-nasa-msfc-1500693-zbaffle-held.jpg
+dimensions:
+  flange_od:
+    value: 265.0
+    unit: mm
+    source: 'S15 photo, about 300 px across the flange at 0.87 mm/px (thumb scale); cross-check: S14 scan photo,
+      about 480 px across the flange against breadboard holes about 48 px apart (25 mm pitch assumed), about 250
+      mm'
+    uncertainty: +-40 mm
+    note: 300 px x 0.88 mm/px = 265 mm
+  bore:
+    value: 205.0
+    unit: mm
+    source: S15 photo, flange ring band about 34 px wide at the flange's left side (30 mm); 265 - 2 x 30
+    uncertainty: +-35 mm
+  flange_thk:
+    value: 14.0
+    unit: mm
+    source: S15 photo, flange edge band about 15 px at the lower left (scaled)
+    uncertainty: +-5 mm
+  flange_bolts:
+    value: 32
+    unit: count
+    source: S13 Fig. 16 CT plan view (about 32 holes); S15 shows 10 holes over about 120 deg of the flange (consistent)
+    uncertainty: +-4
+  bolt_hole:
+    value: 8.0
+    unit: mm
+    source: S15 photo, holes about 9 px across (scaled)
+    uncertainty: +-2 mm
+  body_od:
+    value: 219.0
+    unit: mm
+    source: 'est.: S14/S15 show a short body behind the flange a little inside the bolt circle'
+    uncertainty: +-20 mm
+  body_len:
+    value: 80.0
+    unit: mm
+    source: 'S13 Fig. 16: overall height about 0.56 x the diameter (148 mm at 265 mm), less the hood and flange'
+    uncertainty: +-30 mm
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: plausible shell and hood wall for an Alloy 718 LOX part; not published'
+    uncertainty: unknown
+  hood_rise:
+    value: 54.0
+    unit: mm
+    source: 'S14 and S15 photos: the slotted hood bulges forward of the flange face by about 0.2 x the flange diameter
+      (scaled)'
+    uncertainty: +-20 mm
+  hood_lip:
+    value: -45.0
+    unit: mm
+    source: 'S14/S15 photos: the hood covers the upper ~70 % of the opening; its lower lip about 0.22 x the bore
+      below the axis (scaled)'
+    uncertainty: +-20 mm
+  slots:
+    value: 13
+    unit: count
+    source: S15 photo, 13 slots counted across the hood (S14 shows 13-14)
+    uncertainty: +-1
+  slot_w:
+    value: 6.5
+    unit: mm
+    source: S15 photo, slots about 7 px wide (scaled)
+    uncertainty: +-2 mm
+  slot_pitch:
+    value: 15.0
+    unit: mm
+    source: S15 photo, slot pitch about 17-20 px across the foreshortened hood (scaled)
+    uncertainty: +-3 mm
+plausible_features:
+- the hood drawn as a spherical cap (the real hood has a pointed-arch outline at the top, S14)
+- the web below the hood drawn as a flat inclined plate to the body floor
+- the body behind the flange (diameter and length from S13's height ratio only)
+- the 4 mm wall
+- the internal plates and vanes S13's CT shows inside the cartridge (not drawn)
+pins_down:
+- 'what the printed part is: the slotted, flanged pogo Z-baffle of the RS-25 accumulator assembly (S1, S14), hot-fired
+  on E0528 (S1)'
+- 'overall size: a flange about 265 mm across (S15 thumb scale), hood bulging about 54 mm forward of the flange
+  face'
+- 13 slots across the hood, about 6.5 mm wide at about 15 mm pitch (S15)
+- about 32 flange holes (S13)
+still_guessed:
+- every dimension to +-15 % at best (a thumb is the only scale)
+- the hood's exact outline and curvature
+- the internal plates, vanes and U-channels S13's CT shows
+- the mating accumulator shell, which is not drawn
+model:
+  bbox_mm:
+  - 265.0
+  - 147.956
+  - 264.259
+  volume_mm3: 809665.9
+  valid_solid: true
+  mass_g_in_original_material: 6631.2
+  mass_g_in_AlSi10Mg: 2161.8
+  stl_triangles: 7572
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0743
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 265.0
+      - 264.26
+      height_mm: 147.96
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1014
+      up_axis: y
+      footprint_dia_mm: 265.0
+      height_mm: 147.96
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0785
+      up_axis: y
+      footprint_dia_mm: 265.0
+      height_mm: 147.96
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1014
+  fine_features:
+  - 'smallest channel/hole 0.659 mm at 0.101 scale: near FT-1''s resolution (< 0.8 mm, est.)'
+  verdict: does not fit full size; best is 0.101x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: rs25-pogo-accumulator-assembly.step
+  stl: rs25-pogo-accumulator-assembly.stl
+  render: render.png
+section_suggestion: a full-size 11 mm-tall slice of the slotted hood (13 slots, 6.5 mm wide at 15 mm pitch, about
+  100 x 50 mm) on the T3 plate
+committed_images:
+- file: ref-nasa-msfc-1500693-zbaffle-held.jpg
+  source: S15
+  license: US-gov public domain (NASA photo)
+  shows: the printed Z-baffle held by an MSFC engineer; his thumb on the flange gives the scale
+- file: ref-ntrs-20210025775-p4-zbaffle-scan.jpg
+  source: S14
+  license: US-gov public domain (NASA presentation photo)
+  shows: 'the printed Z-baffle on a fixture under a structured-light scanner: slotted hood, flange ring, body'

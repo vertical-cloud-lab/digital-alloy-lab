@@ -1,0 +1,61 @@
+1. (park2022nasasapproachto pages 106-111): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+2. (ely2023additivemanufacturingin pages 4-8): L Ely, J Barnes, P Gradl, and A Park. Additive manufacturing in space: failing upward. Unknown journal, 2023.
+
+3. (yusuf2019reviewtheimpact pages 8-10): Shahir Mohd Yusuf, Samuel Cutler, and Nong Gao. Review: the impact of metal additive manufacturing on the aerospace industry. Metals, 9:1286, Nov 2019. URL: https://doi.org/10.3390/met9121286, doi:10.3390/met9121286. This article has 450 citations.
+
+4. (park2022nasasapproachto pages 101-106): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+5. (tepylo2019laser‐basedadditivemanufacturing pages 31-35): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+6. (tepylo2019laser‐basedadditivemanufacturing pages 27-31): Nick Tepylo, Xiao Huang, and Prakash C. Patnaik. Laser‐based additive manufacturing technologies for aerospace applications. Advanced Engineering Materials, Sep 2019. URL: https://doi.org/10.1002/adem.201900617, doi:10.1002/adem.201900617. This article has 255 citations and is from a peer-reviewed journal.
+
+7. (bihlman2020amethodologyto pages 42-47): William Bihlman. A methodology to predict the impact of additive manufacturing on the aerospace supply chain. ArXiv, Apr 2020. URL: https://doi.org/10.25394/pgs.12168255.v1, doi:10.25394/pgs.12168255.v1. This article has 3 citations.
+
+8. (boretti2026metaladditivemanufacturing pages 10-11): Alberto Boretti. Metal additive manufacturing for unmanned aerial vehicle propulsion: a narrative review of recent advances in gas turbine systems. Frontiers in Materials, Aug 2026. URL: https://doi.org/10.3389/fmats.2026.1910551, doi:10.3389/fmats.2026.1910551. This article has 1 citations.
+
+9. (terner2014innovativematerialsfor pages 41-43): Mathieu Terner. Innovative materials for high temperature structural applications: 3rd generation γ-tial fabricated by electron beam melting. ArXiv, Jan 2014. URL: https://doi.org/10.6092/polito/porto/2527509, doi:10.6092/polito/porto/2527509. This article has 3 citations.
+
+10. (blakeymilner2021metaladditivemanufacturing pages 9-10): Byron Blakey-Milner, Paul Gradl, Glen Snedden, Michael Brooks, Jean Pitot, Elena Lopez, Martin Leary, Filippo Berto, and Anton du Plessis. Metal additive manufacturing in aerospace: a review. Materials & Design, 209:110008, Nov 2021. URL: https://doi.org/10.1016/j.matdes.2021.110008, doi:10.1016/j.matdes.2021.110008. This article has 2094 citations and is from a highest quality peer-reviewed journal.
+
+11. (samal20223dprintedsatellitebrackets pages 16-18): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+12. (samal20223dprintedsatellitebrackets pages 6-7): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+13. (zhang2019metaladditivemanufacturing pages 1-4): Xi Zhang and Enquan Liang. Metal additive manufacturing in aircraft: current application, opportunities and challenges. IOP Conference Series: Materials Science and Engineering, 493:012032, Mar 2019. URL: https://doi.org/10.1088/1757-899x/493/1/012032, doi:10.1088/1757-899x/493/1/012032. This article has 64 citations.
+
+14. (navrotsky2018industrializationandcurrent pages 4-5): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+15. (fu2018streamlinedframeworksfor pages 7-9): Wentao Fu, Christoph Haberland, Eva Verena Klapdor, David Rule, and Sebastian Piegert. Streamlined frameworks for advancing metal based additive manufacturing technologies. ArXiv, 2:317-328, Jan 2018. URL: https://doi.org/10.22261/jgpps.qjls4l, doi:10.22261/jgpps.qjls4l. This article has 27 citations.
+
+16. (navrotsky2018industrializationandcurrent pages 1-2): V Navrotsky, S Piegert, and O Andersson. Industrialization and current field experience of additively manufactured gas turbine components. Unknown journal, 2018.
+
+17. (navrotsky2025gasturbinesperformance pages 4-5): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+18. (navrotsky2025gasturbinesperformance pages 7-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+19. (navrotsky2025gasturbinesperformance pages 1-2): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+20. (navrotsky2025gasturbinesperformance pages 9-9): Vladimir Navrotsky, Sebastian Piegert, Ilya Fedorov, and Oleg Naryzhnyy. Gas turbines performance improvement enabled by additive manufacturing. E3S Web of Conferences, 663:01011, Jan 2025. URL: https://doi.org/10.1051/e3sconf/202566301011, doi:10.1051/e3sconf/202566301011. This article has 0 citations and is from a peer-reviewed journal.
+
+21. (samal20223dprintedsatellitebrackets pages 4-6): Saswat Kumar Samal, H. M. Vishwanatha, Kuldeep K. Saxena, Asit Behera, Tuan Anh Nguyen, Ajit Behera, Chander Prakash, Saurav Dixit, and Kahtan A. Mohammed. 3d-printed satellite brackets: materials, manufacturing and applications. Crystals, 12:1148, Aug 2022. URL: https://doi.org/10.3390/cryst12081148, doi:10.3390/cryst12081148. This article has 118 citations.
+
+22. (gradl2019grcop42developmentand pages 16-19): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 223 citations.
+
+23. (gradl2019progressinadditively pages 10-12): PR Gradl, CS Protz, and DL Ellis. Progress in additively manufactured copper-alloy grcop-84, grcop-42, and bimetallic combustion chambers for liquid rocket engines. Unknown journal, 2019.
+
+24. (gradl2018channelwallnozzle pages 10-13): Paul R. Gradl, William Brandsmeier, and Sandy E. Greene. Channel wall nozzle manufacturing and hot-fire testing using a laser wire direct closeout technique for liquid rocket engines. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4860, doi:10.2514/6.2018-4860. This article has 34 citations.
+
+25. (gradl2018additivemanufacturingof pages 22-25): Paul R. Gradl, Sandy E. Greene, Christopher Protz, Brad Bullard, James Buzzell, Chance Garcia, Jessica Wood, Robin Osborne, James Hulka, and Kenneth G. Cooper. Additive manufacturing of liquid rocket engine combustion devices: a summary of process developments and hot-fire testing results. 2018 Joint Propulsion Conference, Jul 2018. URL: https://doi.org/10.2514/6.2018-4625, doi:10.2514/6.2018-4625. This article has 211 citations.
+
+26. (glendening2020nasasplansfor pages 11-19): A Glendening and R Russell. Nasa's plans for development of standards for additive manufactured components. Unknown journal, 2020.
+
+27. (wells2018qualification&certificationa pages 29-39): DN Wells. Qualification & certification of additively manufactured parts for nasa applications. Unknown journal, 2018.
+
+28. (wells2018qualification&certification pages 29-39): DN Wells. Qualification & certification of additively manufactured parts for nasa applications. Unknown journal, 2018.
+
+29. (park2022nasasapproachtoa pages 106-111): A Park, M James, RW Russell, and BM West. Nasa's approach to additive manufacturing certification: methodologies for qualification of additively manufactured aerospace hardware. Unknown journal, 2022.
+
+30. (teasley2021extremeenvironmenthot pages 5-8): Thomas W. Teasley, Paul R. Gradl, Marissa B. Garcia, Benjamin B. Williams, and Christopher S. Protz. Extreme environment hot fire durability of post processed additively manufactured grcop-alloy combustion chambers. AIAA Propulsion and Energy 2021 Forum, Aug 2021. URL: https://doi.org/10.2514/6.2021-3233, doi:10.2514/6.2021-3233. This article has 26 citations.
+
+31. (tinker2024developmentoflargescale pages 3-6): Darren C. Tinker, Tessa Fedotowsky, Rachel A. Bardsley, and Paul R. Gradl. Development of large-scale thrust chambers using laser powder directed energy deposition. AIAA SCITECH 2024 Forum, Jan 2024. URL: https://doi.org/10.2514/6.2024-0995, doi:10.2514/6.2024-0995. This article has 11 citations.

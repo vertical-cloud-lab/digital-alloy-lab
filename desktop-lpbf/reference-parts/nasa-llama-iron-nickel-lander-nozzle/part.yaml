@@ -1,0 +1,189 @@
+slug: nasa-llama-iron-nickel-lander-nozzle
+part: NASA MSFC LLAMA 7K lbf LOX/methane channel-cooled nozzle (laser-powder DED NASA HR-1)
+catalog_id: nasa-llama-iron-nickel-lander-nozzle
+generated_utc: '2026-12-13T05:21:58Z'
+fidelity:
+  grade: D
+  reason: thrust and chamber pressure are stated (S5) and give the throat; the attach and exit area ratios, length,
+    channel count and manifold sizes are plausible; the layout (straight axial channels, constant land and hot wall,
+    welded manifolds at both ends, bolted to the chamber) follows S5.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-powder
+material: NASA HR-1
+sources:
+  S5:
+    title: Process Development and Hot-fire Testing of Additively Manufactured NASA HR-1 for Liquid Rocket Engine
+      Applications (AIAA 2021, NTRS copy)
+    org: NASA MSFC
+    date: '2021'
+    url: https://ntrs.nasa.gov/citations/20210018424
+    license: US-gov public domain
+    used_for: 'LLAMA section: 7K lbf, 750 psig target, MR 3.0, straight axial variable-width channels with constant
+      land and hot wall, deposited bell-end up in about 11 days, 304L forged manifolds (EB-welded forward, TIG-welded
+      aft), CM/CMP hot wall; LP-DED minimum wall 0.040 in; Figs. 15-18'
+  S2:
+    title: Extreme environment hot-fire of LLAMA GRCop-42 liner (AIAA 2021-3233)
+    org: AIAA (NASA MSFC authors)
+    date: '2021'
+    url: https://doi.org/10.2514/6.2021-3233
+    license: copyrighted, cited only
+    used_for: LLAMA TCA context
+dimensions:
+  thrust:
+    value: 7000
+    unit: lbf
+    source: 'S5: 7K-lbf lander-class (stated)'
+    uncertainty: nominal
+  pc:
+    value: 764.7
+    unit: psia
+    source: 'S5: target chamber pressure 750 psig (stated) = 764.7 psia'
+    uncertainty: ''
+  cf:
+    value: 1.55
+    unit: '-'
+    source: 'est.: sea-level test with this nozzle'
+    uncertainty: +-0.08
+  Dt:
+    value: 69.65
+    unit: mm
+    source: 'derived: At = F / (Cf Pc)'
+    uncertainty: +-3 %
+  eps_attach:
+    value: 4.0
+    unit: '-'
+    source: 'est.: bolted joint to the GRCop-42 chamber aft of the throat (S5 Fig. 18)'
+    uncertainty: +-1.5
+  eps_exit:
+    value: 9.0
+    unit: '-'
+    source: 'est.: sea-level test at 750 psig'
+    uncertainty: +-3
+  inlet_angle:
+    value: 24.0
+    unit: deg
+    source: est.
+    uncertainty: +-5 deg
+  exit_angle:
+    value: 10.0
+    unit: deg
+    source: est.
+    uncertainty: +-4 deg
+  length:
+    value: 200.0
+    unit: mm
+    source: 'est.: plausible bell length'
+    uncertainty: +-50
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: 'S5: LP-DED minimum wall 0.040 in (1 mm), constant hot wall (stated as typical)'
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  outer_wall:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: +-0.5
+  chan_w_inlet:
+    value: 1.5
+    unit: mm
+    source: 'est.: S5 says variable width with constant land'
+    uncertainty: unknown
+  chan_count:
+    value: 120
+    unit: count
+    source: plausible, not published
+    uncertainty: unknown
+  manifold_w:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  manifold_h:
+    value: 12.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  flange_od:
+    value: 203.2
+    unit: mm
+    source: 'est.: bolted to the chamber (S5)'
+    uncertainty: +-1 in
+  flange_t:
+    value: 16.0
+    unit: mm
+    source: est.
+    uncertainty: +-5
+  bolts:
+    value: 16
+    unit: count
+    source: est.
+    uncertainty: +-4
+  bolt_hole:
+    value: 10.413999999999998
+    unit: mm
+    source: 'est.: 3/8 in bolts'
+    uncertainty: ''
+plausible_features:
+- attach area ratio 4 and exit area ratio 9; a 200 mm bell
+- 120 straight axial channels (1.5 mm wide at the inlet, growing with radius; 2.5 mm deep)
+- manifolds drawn integral (304L forgings EB- and TIG-welded on the real part)
+- flange and bolt pattern
+pins_down:
+- throat 2.74 in from 7,000 lbf at 750 psig with Cf 1.55
+- straight axial channels, variable width, constant land and hot wall; smooth hot wall finished by CM/CMP (S5)
+- deposited bell-end up in about 11 days on a trunnion table, no supports (S5)
+still_guessed:
+- all nozzle dimensions beyond the throat
+model:
+  bbox_mm:
+  - 238.678
+  - 238.791
+  - 200.93
+  volume_mm3: 724878.4
+  valid_solid: true
+  mass_g_in_original_material: 5726.5
+  mass_g_in_AlSi10Mg: 1935.4
+  stl_triangles: 27002
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.055
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 238.17
+      - 238.29
+      height_mm: 200.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.075
+      up_axis: z
+      footprint_dia_mm: 238.4
+      height_mm: 200.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.075
+      up_axis: z
+      footprint_dia_mm: 238.4
+      height_mm: 200.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.075
+  fine_features:
+  - 'smallest wall 0.075 mm at 0.075 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.112 mm at 0.075 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.075x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-llama-iron-nickel-lander-nozzle.step
+  stl: nasa-llama-iron-nickel-lander-nozzle.stl
+  render: render.png
+section_suggestion: a 10 mm-tall ring sector of the inlet (about 100 mm of arc) on the T3 plate

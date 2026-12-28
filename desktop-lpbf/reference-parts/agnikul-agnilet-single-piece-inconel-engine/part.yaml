@@ -1,0 +1,205 @@
+slug: agnikul-agnilet-single-piece-inconel-engine
+part: Agnikul Agnilet single-piece printed semi-cryogenic engine (6.2 kN, Inconel, LPBF)
+catalog_id: agnikul-agnilet-single-piece-inconel-engine
+generated_utc: '2026-12-13T06:06:12Z'
+fidelity:
+  grade: D
+  reason: the outline and features (injector plate with element ring, side inlet block, mounting lug, throat, base
+    manifold with a side port) are read from the patent's overall view (S2 FIG. 5, perspective, no dimensions);
+    the scale comes from a throat sized for 6.2 kN at an estimated 35 bar; the patent's 5-6 kg engine mass suggests
+    the real engine is up to 1.3x larger.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: Agnikul wins US patent for its new single-piece 3D printed Inconel engine
+    org: 3D Printing Industry
+    date: '2025'
+    url: https://3dprintingindustry.com/news/agnikul-wins-us-patent-for-its-new-single-piece-3d-printed-inconel-engine-243417/
+    license: copyrighted, cited only
+    used_for: single-piece Inconel engine, no welds, joints or fasteners; ~1 m Inconel engine
+  S2:
+    title: Manufacturing of a single piece rocket engine (US 12,313,024 B2)
+    org: Agnikul Cosmos Pvt Ltd
+    date: '2025-05-27'
+    url: https://patents.google.com/patent/US12313024B2/en
+    license: US patent (public domain drawings)
+    used_for: 'claims: injector plate, chamber, igniter, nozzle and regenerative channels in one LPBF part; Inconel
+      718 or CuCrZr; about 5-6 kg against 20-25 kg conventional; under 96 h to make; FIG. 5 overall engine (proportions
+      read here); FIG. 6 depowdering orientations'
+  S3:
+    title: 3D printed rocket (Agnikul's Agnibaan SOrTeD)
+    org: IEEE Spectrum
+    date: '2024'
+    url: https://spectrum.ieee.org/3d-printed-rocket
+    license: copyrighted, cited only
+    used_for: EOS metal printer, about three days per engine, Inconel; 6.2 kN per engine (via search summary)
+dimensions:
+  thrust:
+    value: 6.2
+    unit: kN
+    source: 'S3 and Agnikul''s vehicle page: 6.2 kN per engine (stated), taken as sea level'
+    uncertainty: +-5 %
+  pc:
+    value: 35.0
+    unit: bar
+    source: 'est.: chamber pressure not published'
+    uncertainty: +-30 %
+  gamma:
+    value: 1.22
+    unit: '-'
+    source: 'est.: LOX / kerosene-type fuel'
+    uncertainty: +-0.03
+  eps:
+    value: 5.0
+    unit: '-'
+    source: 'S2 FIG. 5: exit inside about 2.25 x the throat (read), close to sea-level optimum at 35 bar'
+    uncertainty: +-1.5
+  cf_eff:
+    value: 0.97
+    unit: '-'
+    source: est.
+    uncertainty: +-0.02
+  contraction:
+    value: 4.5
+    unit: '-'
+    source: 'S2 FIG. 5: chamber about 2 x the throat outside diameter'
+    uncertainty: +-1
+  cyl_ratio:
+    value: 0.93
+    unit: '-'
+    source: 'S2 FIG. 5: cylinder about 0.93 x the chamber outside diameter long'
+    uncertainty: +-0.15
+  nozzle_ratio:
+    value: 0.79
+    unit: '-'
+    source: 'S2 FIG. 5: nozzle about 0.79 x the chamber outside diameter long'
+    uncertainty: +-0.15
+  conv_angle:
+    value: 35.0
+    unit: deg
+    source: S2 FIG. 5
+    uncertainty: +-8 deg
+  plate_ratio:
+    value: 1.14
+    unit: '-'
+    source: 'S2 FIG. 5: injector plate about 1.14 x the chamber outside diameter'
+    uncertainty: +-0.08
+  hot_wall:
+    value: 0.8
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_h:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  closeout:
+    value: 1.5
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  chan_n:
+    value: 40
+    unit: count
+    source: 'est.: S2 FIG. 5 detail 508 shows a ring of channels in the wall, count not legible'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.5
+    unit: '-'
+    source: est.
+    uncertainty: unknown
+  plate_t:
+    value: 16.0
+    unit: mm
+    source: 'est.: injector plate with its fuel manifold'
+    uncertainty: +-5 mm
+  elements_outer:
+    value: 8
+    unit: count
+    source: 'S2 FIG. 5: eight marks on the outer ring of the injector plate'
+    uncertainty: +-2
+  elements_inner:
+    value: 8
+    unit: count
+    source: 'S2 FIG. 5 detail 502: a ring of about eight orifices round the central element'
+    uncertainty: +-2
+  orifice_d:
+    value: 1.2
+    unit: mm
+    source: 'est.: element orifice'
+    uncertainty: unknown
+  mass_check:
+    value: 5.5
+    unit: kg
+    source: 'S2: engine about 5-6 kg (stated); the model''s IN718 mass is compared against it'
+    uncertainty: +-0.5
+plausible_features:
+- chamber pressure (35 bar), hence the absolute size
+- 40 channels of 1.5 mm under a 0.8 mm wall
+- element orifices, plate manifold, igniter bore, inlet block and lug sizes
+pins_down:
+- one printed piece containing injector plate, igniter, chamber, nozzle and regenerative channels (S2 claim 6)
+- outline ratios against the chamber diameter (S2 FIG. 5)
+- throat 39 mm from At = F / (Cf Pc), Cf = 1.45
+- 'mass check: the model weighs about 2.3 kg in IN718, under half the patent''s 5-6 kg, so the real engine is likely
+  larger (a chamber pressure nearer 20 bar would scale it about 1.3x) or much thicker-walled than drawn'
+still_guessed:
+- chamber pressure and every absolute dimension
+- channel count and the injector element design (S2 claims pintle, coaxial or showerhead)
+- the ~1 m single-piece engine (Agnite) named in S1 is not drawn
+model:
+  bbox_mm:
+  - 131.702
+  - 130.097
+  - 220.271
+  volume_mm3: 286656.6
+  valid_solid: true
+  mass_g_in_original_material: 2347.7
+  mass_g_in_AlSi10Mg: 765.4
+  stl_triangles: 34188
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0846
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 131.46
+      - 219.0
+      height_mm: 130.08
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1153
+      up_axis: y
+      footprint_dia_mm: 249.62
+      height_mm: 130.08
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0842
+      up_axis: x
+      footprint_dia_mm: 247.08
+      height_mm: 131.46
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1153
+  fine_features:
+  - 'smallest wall 0.0922 mm at 0.115 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.138 mm at 0.115 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.115x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: agnikul-agnilet-single-piece-inconel-engine.step
+  stl: agnikul-agnilet-single-piece-inconel-engine.stl
+  render: render.png
+section_suggestion: the whole engine at about 0.11x on the D40 plate, or a full-size 36 mm core of the injector
+  plate
+committed_images:
+- file: ref-us12313024-fig5.png
+  source: S2
+  license: US patent drawing (public domain)
+  shows: US 12,313,024 B2 drawing sheet with FIG. 5, the overall single-piece engine (downsized)

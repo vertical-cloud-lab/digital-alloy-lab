@@ -1,0 +1,25 @@
+{
+ "slug": "trident-ii-d5-connector-backshell",
+ "piece": "whole-part",
+ "scale": 1.0,
+ "tests": "the whole flown backshell at full size: 1 mm hood walls, the cable spout and 1.7 mm holes in the two mounting ears; built base-down, the hood's 6 mm roof span is the overhang to watch (print it as drawn to see how FT-1 bridges it, or add supports inside)",
+ "extent_mm": [
+  25.4,
+  7.9,
+  12.2
+ ],
+ "volume_mm3": 624.2,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall), D40 (39.8 mm, 15 mm tall)",
+ "ft1_best_bed": "D40 (39.8 mm, 15 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)",
+  "D40 (39.8 mm, 15 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "whole"
+ }
+}

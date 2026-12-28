@@ -1,0 +1,107 @@
+slug: fa18-gearbox-cold-spray-repair
+part: F/A-18 gearbox housing, cold-spray repair region (coupon envelope)
+catalog_id: fa18-gearbox-cold-spray-repair
+generated_utc: '2026-12-13T03:54:27Z'
+fidelity:
+  grade: D
+  reason: no geometry is published (S1 returned HTTP 403); the coupon is an envelope for a patched housing wall.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: Cold spray (repair, not printed); the coupon could be LPBF-printed as a test substrate
+material: Housing alloy not stated (aluminum or magnesium cast alloy); aluminum stand-in
+sources:
+  S1:
+    title: NAVAIR cold spray fact sheet (FRC Southwest)
+    org: US Navy FRCSW
+    date: unknown
+    url: https://frcsw.navair.navy.mil/Portals/34/Documents/PAO%20Document%20Resources/COLD%20SPRAY.pdf
+    license: US-gov public domain
+    used_for: cold-spray repair program; not read (403), facts from search summary
+dimensions:
+  housing_radius:
+    value: 110.0
+    unit: mm
+    source: 'est.: curved gearbox housing wall region'
+    uncertainty: +-100 %
+  arc_len:
+    value: 50.0
+    unit: mm
+    source: 'est.: width of the coupon along the arc'
+    uncertainty: +-50 %
+  height:
+    value: 80.0
+    unit: mm
+    source: 'est.: axial height of the coupon'
+    uncertainty: +-50 %
+  wall:
+    value: 5.0
+    unit: mm
+    source: 'est.: housing wall thickness'
+    uncertainty: +-50 %
+  pocket_dia:
+    value: 22.0
+    unit: mm
+    source: 'est.: the corroded or worn area blended out before spraying'
+    uncertainty: +-60 %
+  pocket_depth:
+    value: 1.2
+    unit: mm
+    source: 'est.: depth of blended-out damage (cold spray repairs are typically about 1-2 mm deep)'
+    uncertainty: +-60 %
+  clear:
+    value: 0.2
+    unit: mm
+    source: 'est.: gap drawn between substrate and deposit so they print as separate solids'
+    uncertainty: n/a
+plausible_features:
+- curved wall coupon with one circular repair pocket and its deposit (drawn as a separate solid)
+- all dimensions
+pins_down:
+- it is a cold-spray repair of a gearbox housing, not a new part
+still_guessed:
+- housing geometry, damage shape and depth, deposit material
+model:
+  bbox_mm:
+  - 8.256
+  - 52.325
+  - 80.501
+  volume_mm3: 20524.8
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 54.8
+  stl_triangles: 592
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.9069
+      up_axis: x
+      turn_deg: 90.0
+      footprint_mm:
+      - 80.0
+      - 51.82
+      height_mm: 8.13
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.3756
+      up_axis: x
+      footprint_dia_mm: 95.32
+      height_mm: 8.13
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.2588
+      up_axis: y
+      footprint_dia_mm: 80.37
+      height_mm: 51.82
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.9069
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.907x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: fa18-gearbox-cold-spray-repair.step
+  stl: fa18-gearbox-cold-spray-repair.stl
+  render: render.png
+section_suggestion: a 50 mm tall slice of the coupon through the repair patch at full size on the T3 plate

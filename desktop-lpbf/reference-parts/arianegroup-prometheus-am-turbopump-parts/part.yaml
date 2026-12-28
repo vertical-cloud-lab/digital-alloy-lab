@@ -1,0 +1,149 @@
+slug: arianegroup-prometheus-am-turbopump-parts
+part: 'Prometheus turbopump: printed pump main casing (IN718, EOS M400, biggest one-run M400 part)'
+catalog_id: arianegroup-prometheus-am-turbopump-parts
+generated_utc: '2026-12-13T05:52:19Z'
+fidelity:
+  grade: C
+  reason: outline scaled from ESA's photo of the casing on its EOS M400 plate (400 mm, S2), but the image is 216
+    px wide and in perspective (+-15-20 %); the volute, bores and ribs are plausible.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: 'Prometheus: Precursor of New Low-Cost Rocket Engine Family (as cited in the Edison answer)'
+    org: ArianeGroup / CNES / ESA
+    date: '2019'
+    url: ''
+    license: copyrighted, cited only
+    used_for: printed impellers, turbine disks, housings and casings; cavitation tests (catalog row)
+  S2:
+    title: Prometheus casing prototype (image and caption)
+    org: ESA
+    date: 2017-12
+    url: https://www.esa.int/ESA_Multimedia/Images/2017/12/Prometheus_casing_prototype
+    license: ESA Standard Licence (copyrighted, cited only; copy in the private vendor cache)
+    used_for: the pump main casing on its build plate; 'the biggest part produced with an M400 ALM machine at one
+      time', Inconel powder, built in one run; proportions read from the 216 px image
+  S3:
+    title: Prometheus (rocket engine)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/Prometheus_(rocket_engine)
+    license: copyrighted, cited only
+    used_for: LOX/CH4 gas-generator cycle, about 980 kN sea-level thrust, 100 bar
+dimensions:
+  plate:
+    value: 400.0
+    unit: mm
+    source: EOS M 400 build plate 400 x 400 mm (machine spec); about 150 px wide in S2
+    uncertainty: +-0
+  casing_od:
+    value: 293.3333333333333
+    unit: mm
+    source: S2, top ring about 110 px across, scaled from the plate
+    uncertainty: +-15 %
+  casing_h:
+    value: 253.33333333333331
+    unit: mm
+    source: S2, casing about 95 px tall above the support zone (the diamond-shaped members below are read as build
+      supports, not part)
+    uncertainty: +-20 %
+  flange_t:
+    value: 18.0
+    unit: mm
+    source: 'est.: top flange'
+    uncertainty: +-6 mm
+  wall:
+    value: 6.0
+    unit: mm
+    source: 'est.: casing wall'
+    uncertainty: +-2 mm
+  volute_r0:
+    value: 14.0
+    unit: mm
+    source: 'est.: volute section radius at the tongue'
+    uncertainty: +-5 mm
+  volute_r1:
+    value: 38.0
+    unit: mm
+    source: 'est.: volute section radius at the discharge'
+    uncertainty: +-10 mm
+  eye_d:
+    value: 120.0
+    unit: mm
+    source: 'est.: pump inlet (eye) diameter'
+    uncertainty: +-25 mm
+  outlet_d:
+    value: 70.0
+    unit: mm
+    source: 'est.: discharge bore'
+    uncertainty: +-15 mm
+  ribs:
+    value: 8
+    unit: count
+    source: 'S2: diamond-shaped members around the lower casing (read as supports; drawn as 8 ribs)'
+    uncertainty: +-4
+  bolts:
+    value: 24
+    unit: count
+    source: 'est.: top flange bolts'
+    uncertainty: +-6
+plausible_features:
+- 'the volute: a spiral passage growing from 14 to 38 mm section radius with a tangential discharge, fed through
+  a 12 mm diffuser slot all round the bore'
+- inlet cone, eye and bore sizes; top flange bolting; eight ribs standing in for the diamond-shaped members seen
+  in S2 (which may be build supports)
+pins_down:
+- the part is the pump main casing, printed in IN718 in one M400 run, the biggest part made on the M400 at one time
+  (S2)
+- outside diameter about 293 mm and height about 253 mm (S2, scaled from the 400 mm plate)
+still_guessed:
+- 'internal hydraulics (which pump: LOX or methane), wall thickness, interfaces'
+- the other printed turbopump parts (impellers, turbine disks, housings) are not drawn
+model:
+  bbox_mm:
+  - 364.045
+  - 422.32
+  - 254.974
+  volume_mm3: 2897841.1
+  valid_solid: true
+  mass_g_in_original_material: 23733.3
+  mass_g_in_AlSi10Mg: 7737.2
+  stl_triangles: 18356
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0434
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 363.56
+      - 421.91
+      height_mm: 253.33
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0592
+      up_axis: z
+      footprint_dia_mm: 453.85
+      height_mm: 253.33
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0458
+      up_axis: z
+      footprint_dia_mm: 453.85
+      height_mm: 253.33
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0592
+  fine_features:
+  - 'smallest wall 0.355 mm at 0.0592 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0592x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: arianegroup-prometheus-am-turbopump-parts.step
+  stl: arianegroup-prometheus-am-turbopump-parts.stl
+  render: render.png
+section_suggestion: a 100 mm-long, 10 mm-tall slice of the volute wall and tongue on the T3 plate

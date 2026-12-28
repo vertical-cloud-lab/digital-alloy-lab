@@ -1,0 +1,194 @@
+slug: aecc-3d-printed-turbojet-drone
+part: AECC minimalist lightweight micro turbojet, 160 kgf class, mostly printed (static structure)
+catalog_id: aecc-3d-printed-turbojet-drone
+generated_utc: '2026-12-13T07:14:42Z'
+fidelity:
+  grade: D
+  reason: only the thrust class (160 kgf), the printed share (all rotating parts and over 3/4 of the weight) and
+    flight data are published (S2, S3); the engine is drawn as a generic single-spool turbojet of that class, sized
+    from a commercial engine of the same thrust (S4).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: metal AM (process not disclosed; LPBF assumed)
+material: IN718
+sources:
+  S1:
+    title: Chinese 3D printed turbojet engine offers new power option for military drones
+    org: South China Morning Post
+    date: '2025'
+    url: https://scmp.com/news/china/science/article/3332792/chinese-3d-printed-turbojet-engine-offers-new-power-option-military-drones
+    license: copyrighted, cited only
+    used_for: 'the catalog row: flight on a target drone, 30 min to 6,000 m at Mach 0.75'
+  S2:
+    title: China's 3D-printed micro turbojet engine completes flight test (Xinhua)
+    org: China Daily
+    date: '2025-11-14'
+    url: https://www.chinadaily.com.cn/a/202511/14/WS69168e89a310d6866eb297a0.html
+    license: copyrighted, cited only
+    used_for: 160 kg thrust class; all rotating parts and components making up over three quarters of the engine's
+      weight are 3D printed; 30 min flight to 6,000 m at Mach 0.75 (search summary)
+  S3:
+    title: A 3D printed micro turbojet takes to the skies in China
+    org: 3Dnatives
+    date: 2025-07
+    url: https://www.3dnatives.com/en/a-3d-printed-micro-turbojet-takes-to-the-skies-in-china-100720254/
+    license: copyrighted, cited only
+    used_for: '''Minimalist Lightweight Micro Turbojet'', maiden flight in Inner Mongolia to 4,000 m, maximum thrust
+      160 kg, topology optimization used; process and material not disclosed'
+  S4:
+    title: PBS TJ150 jet engine (reference engine of the same thrust class)
+    org: PBS Aerospace
+    date: c. 2024
+    url: https://www.pbs.cz/en/Aerospace/Aircraft-Engines/Jet-Engine-PBS-TJ150
+    license: copyrighted, cited only
+    used_for: 'class reference only: 1,500 N, 272 mm outer diameter, 520 to 636 mm long and 17.1 to 19.6 kg depending
+      on variant (PBS pages and data sheet, via search summary)'
+dimensions:
+  thrust:
+    value: 1569
+    unit: N
+    source: 'S2, S3 (stated): 160 kgf thrust class'
+    uncertainty: ''
+  printed_share:
+    value: 0.75
+    unit: '-'
+    source: 'S2 (stated): over three quarters of the weight printed, incl. all rotating parts'
+    uncertainty: ''
+  case_od:
+    value: 270.0
+    unit: mm
+    source: 'est.: same class as the PBS TJ150 (S4, 272 mm)'
+    uncertainty: +-20 %
+  length:
+    value: 620.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value; the PBS TJ150 (S4) is 520 to 636 mm long'
+    uncertainty: +-25 %
+  wall:
+    value: 1.5
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value; printed nickel-alloy casing wall'
+    uncertainty: +-0.5
+  inlet_hub_d:
+    value: 70.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value; front bearing housing'
+    uncertainty: +-25 %
+  n_inlet_struts:
+    value: 4
+    unit: '-'
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value'
+    uncertainty: ''
+  diff_r_in:
+    value: 92.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value; diffuser vane ring inner radius (compressor tip about 85 mm)'
+    uncertainty: +-20 %
+  n_diff_vanes:
+    value: 23
+    unit: '-'
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value'
+    uncertainty: ''
+  vane_t:
+    value: 1.6
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value'
+    uncertainty: +-0.5
+  tunnel_d:
+    value: 64.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value; shaft tunnel'
+    uncertainty: +-25 %
+  ngv_r_in:
+    value: 62.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value; nozzle guide vanes, turbine tip about 100 mm radius'
+    uncertainty: +-20 %
+  ngv_r_out:
+    value: 102.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value'
+    uncertainty: +-20 %
+  n_ngv:
+    value: 17
+    unit: '-'
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value'
+    uncertainty: ''
+  nozzle_exit_d:
+    value: 190.0
+    unit: mm
+    source: 'est.: sized for a 160 kgf (1.57 kN) single-spool turbojet with a centrifugal compressor; no published
+      value'
+    uncertainty: +-20 %
+plausible_features:
+- 'the whole layout: bellmouth casing, four intake struts and front bearing hub, 23-vane diffuser ring, shaft tunnel,
+  17-vane nozzle-guide-vane ring, exhaust cone on four struts'
+- 'IN718 and LPBF: AECC has not disclosed the process or the alloy (S3)'
+- the rotating parts (compressor wheel, turbine wheel, shaft), which S2 says are printed, are not drawn
+pins_down:
+- 160 kgf thrust class (S2, S3)
+- over 3/4 of the engine's weight printed, including every rotating part (S2)
+- topology optimization used (S3)
+still_guessed:
+- every dimension (about 270 mm x 620 mm, from the PBS TJ150's class)
+- the compressor type and stage counts
+- alloys
+- 'wall and ring thicknesses: the drawn static structure is 1.89 L, 15.5 kg in IN718, against 17 to 20 kg for a
+  whole 1.5 kN engine (S4), so the real printed walls are likely thinner or partly lighter alloys'
+model:
+  bbox_mm:
+  - 620.0
+  - 281.733
+  - 281.866
+  volume_mm3: 1893117.1
+  valid_solid: true
+  mass_g_in_original_material: 15504.6
+  mass_g_in_AlSi10Mg: 5054.6
+  stl_triangles: 8130
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.039
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 620.0
+      - 281.87
+      height_mm: 281.73
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0532
+      up_axis: y
+      footprint_dia_mm: 665.18
+      height_mm: 281.73
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0313
+      up_axis: z
+      footprint_dia_mm: 665.15
+      height_mm: 281.87
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0532
+  fine_features:
+  - 'smallest wall 0.0798 mm at 0.0532 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0532x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: aecc-3d-printed-turbojet-drone.step
+  stl: aecc-3d-printed-turbojet-drone.stl
+  render: render.png
+section_suggestion: one sector of the diffuser vane ring (about 40 mm axial, 3 vanes) or an 11 mm ring slice through
+  the NGVs, both full size on the T3 plate

@@ -1,0 +1,226 @@
+slug: nasa-amde-35k-swirl-coax-injector
+part: NASA MSFC 35K lbf AMDE LOX/GH2 swirl-coaxial injector, 62 elements (PF057, PG040, PF086)
+catalog_id: nasa-amde-35k-swirl-coax-injector
+generated_utc: '2026-12-13T05:22:35Z'
+fidelity:
+  grade: C
+  reason: chamber diameter (7.5 in), element count (62) and element type are stated in S1 Table 1; the face, element
+    rings, acoustic-cavity ring and flange are scaled from the S1 Fig. 7 photo using Dc; the internal plenums, posts,
+    manifold and dome are plausible (D).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN625
+sources:
+  S1:
+    title: 'Additive Manufacturing of Liquid Rocket Engine Combustion Devices: A Summary of Process Developments
+      and Hot-Fire Testing Results (AIAA-2018-4625)'
+    org: NASA Marshall Space Flight Center
+    date: '2018'
+    url: https://ntrs.nasa.gov/citations/20180006344
+    license: US government work, NTRS determination PUBLIC_USE_PERMITTED
+    used_for: Table 1 (62 swirl-coax elements, Dc 7.5 in, Pc 1,400 psia, Inco 625); text on p. 10 (AM core with
+      elements, inter-propellant plate, fuel annulus inner wall and acoustic cavities; AM LOX dome; GHe-cooled transducer
+      housings; forged fuel manifold ring; LOX swirl inlets routed in the inter-propellant plate); Fig. 7 photo
+      of the face (scaled from Dc); Fig. 9 water flow of the LOX circuit
+  S2:
+    title: Additive Manufacturing of Liquid Rocket Engine Combustion Devices (AIAA 2018-4625, published version)
+    org: AIAA Propulsion and Energy Forum
+    date: '2018'
+    url: https://doi.org/10.2514/6.2018-4625
+    license: copyrighted, cited only
+    used_for: same paper; not used beyond S1
+dimensions:
+  chamber_dia:
+    value: 190.5
+    unit: mm
+    source: S1 Table 1, Dc (stated 7.5 in)
+    uncertainty: +-0.05 in
+  elements:
+    value: 62
+    unit: count
+    source: S1 Table 1 (stated)
+    uncertainty: exact
+  face_dia:
+    value: 170.18
+    unit: mm
+    source: S1 Fig. 7, element face 0.89 x the cavity ring (690 vs 775 px), scaled from Dc
+    uncertainty: +-0.2 in
+  flange_od:
+    value: 304.79999999999995
+    unit: mm
+    source: S1 Fig. 7, flange 413 px across vs 258 px for Dc
+    uncertainty: +-0.6 in
+  flange_thk:
+    value: 25.4
+    unit: mm
+    source: S1 Fig. 7, side band of the flange (est. from the foreshortened rim)
+    uncertainty: +-0.3 in
+  ring_od:
+    value: 254.0
+    unit: mm
+    source: S1 Fig. 7, fuel manifold ring under the flange (est.)
+    uncertainty: +-1 in
+  ring_top:
+    value: 73.66
+    unit: mm
+    source: S1 Fig. 7, side band 75 px / cos 42 deg, scaled from the flange
+    uncertainty: +-0.5 in
+  bolts:
+    value: 36
+    unit: count
+    source: S1 Fig. 7, about 18 holes on the visible half of the flange
+    uncertainty: +-4
+  bolt_hole:
+    value: 13.462
+    unit: mm
+    source: S1 Fig. 7, about 9 px holes (fits a 1/2 in bolt clearance)
+    uncertainty: +-0.1 in
+  bolt_circle:
+    value: 284.47999999999996
+    unit: mm
+    source: S1 Fig. 7, holes about 0.4 in in from the rim
+    uncertainty: +-0.4 in
+  ring_counts:
+    value: 6, 12, 18, 26
+    unit: count
+    source: S1 Fig. 7, counted rings round a center port (sum 62 matches Table 1)
+    uncertainty: outer ring +-2
+  ring_pitch:
+    value: 19.049999999999997
+    unit: mm
+    source: S1 Fig. 7, four rings across the 3.35 in face radius
+    uncertainty: +-0.08 in
+  elem_hole:
+    value: 10.16
+    unit: mm
+    source: S1 Fig. 7, element rings about 50 of 690 px across the face
+    uncertainty: +-0.08 in
+  cavity_ribs:
+    value: 18
+    unit: count
+    source: S1 Fig. 7, radial partitions in the acoustic-cavity ring (about 9 visible on the near half)
+    uncertainty: +-4
+  post_od:
+    value: 7.874
+    unit: mm
+    source: 'est.: plausible LOX post OD inside the 0.40 in face hole'
+    uncertainty: +-0.05 in
+  lox_bore:
+    value: 5.334
+    unit: mm
+    source: 'est.: plausible swirl-coax LOX post bore'
+    uncertainty: +-0.05 in
+  recess:
+    value: 2.54
+    unit: mm
+    source: 'est.: typical swirl-coax post recess'
+    uncertainty: +-0.05 in
+  faceplate_t:
+    value: 6.35
+    unit: mm
+    source: 'est.: plausible faceplate'
+    uncertainty: +-0.1 in
+  fuel_cavity_h:
+    value: 12.7
+    unit: mm
+    source: 'est.: plausible fuel plenum behind the faceplate'
+    uncertainty: +-0.2 in
+  ipp_t:
+    value: 19.049999999999997
+    unit: mm
+    source: 'est.: inter-propellant plate thick enough to carry the LOX swirl inlets (S1 text)'
+    uncertainty: +-0.25 in
+  dome_h:
+    value: 63.5
+    unit: mm
+    source: 'est.: LOX dome cavity height'
+    uncertainty: +-0.7 in
+  cavity_depth:
+    value: 25.4
+    unit: mm
+    source: 'est.: acoustic cavity depth (quarter-wave cavities are typically 1-2 in)'
+    uncertainty: +-0.5 in
+  lox_inlet:
+    value: 25.4
+    unit: mm
+    source: 'est.: LOX inlet bore on the dome crown (off-center; the torch tube takes the axis)'
+    uncertainty: +-0.25 in
+  fuel_inlet:
+    value: 25.4
+    unit: mm
+    source: 'est.: GH2 inlet bore into the manifold ring; the inlet flange is the round boss at the top left of
+      S1 Fig. 7'
+    uncertainty: +-0.25 in
+  igniter_port:
+    value: 7.619999999999999
+    unit: mm
+    source: S1 Fig. 7, dark hole at the face center (est. size)
+    uncertainty: +-0.1 in
+plausible_features:
+- 'internal layout: faceplate, fuel plenum, inter-propellant plate and LOX dome stack (S1 names the parts but shows
+  no section); LOX swirl inlets in the inter-propellant plate are not drawn'
+- fuel manifold annulus, its 24 radial feeds and the GH2 inlet bore; the LOX inlet on the dome crown
+- LOX post OD, bore and recess; acoustic cavity depth
+- two GHe-cooled transducer housings on the ring (S1 names them; positions guessed)
+pins_down:
+- Dc 7.5 in and 62 swirl-coax elements (S1 Table 1)
+- the element face is a disc inside a ring of partitioned acoustic cavities that ends at Dc (S1 Fig. 7)
+- a wide bolted flange about 1.6 x Dc across with about 36 bolts (S1 Fig. 7)
+- 'the build split: AM core and dome, forged fuel manifold ring welded on (S1 text)'
+still_guessed:
+- ring radii and the outer ring count (26 +-2)
+- flange thickness and ring height (photo is an oblique view)
+- everything behind the face
+model:
+  bbox_mm:
+  - 305.682
+  - 305.31
+  - 135.154
+  volume_mm3: 2864811.3
+  valid_solid: true
+  mass_g_in_original_material: 24179.0
+  mass_g_in_AlSi10Mg: 7649.0
+  stl_triangles: 54456
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0817
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 304.8
+      - 304.43
+      height_mm: 134.62
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.108
+      up_axis: z
+      footprint_dia_mm: 331.49
+      height_mm: 134.62
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0627
+      up_axis: z
+      footprint_dia_mm: 331.49
+      height_mm: 134.62
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.108
+  fine_features:
+  - 'smallest wall 0.137 mm at 0.108 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.123 mm at 0.108 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.108x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: nasa-amde-35k-swirl-coax-injector.step
+  stl: nasa-amde-35k-swirl-coax-injector.stl
+  render: render.png
+section_suggestion: a 15 mm-tall, 35 mm-wide segment of the face holding 3-4 full elements with their posts and
+  fuel plenum, on the D40 plate
+committed_images:
+- file: ref-ntrs-20180006344-fig7-amde.jpg
+  source: S1
+  license: US government work, public use permitted (NTRS)
+  shows: S1 Fig. 7, the 35K AMDE injector with its welded manifolds (face up)

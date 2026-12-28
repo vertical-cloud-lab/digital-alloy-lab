@@ -1,0 +1,138 @@
+slug: esa-printed-platinum-rhodium-10n-chamber
+part: ESA / Airbus printed Pt-Rh 10 N thruster chamber and nozzle (plausible axisymmetric reconstruction)
+catalog_id: esa-printed-platinum-rhodium-10n-chamber
+generated_utc: '2026-12-13T03:57:49Z'
+fidelity:
+  grade: D
+  reason: S1 and S2 give thrust class, material and test record but no dimensions; sizes are derived from 10 N,
+    an assumed 8 bar and a conical nozzle.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: platinum-rhodium
+sources:
+  S1:
+    title: 3D printed platinum thruster chamber and nozzle
+    org: ESA
+    date: 2015-06
+    url: https://esa.int/ESA_Multimedia/Images/2015/06/3D-printed_platinum_thruster_chamber_and_nozzle
+    license: copyrighted, cited only (photo not used; page returned 404 at fetch, content from search summaries)
+    used_for: first 3D-printed platinum-rhodium chamber and nozzle for a 10 N hydrazine thruster; laser powder-bed
+      fusion
+  S2:
+    title: Hot fire tests completed on world's first 3D-printed spacecraft thruster (trade press)
+    org: Aerospace Technology / Phys.org
+    date: 2015-06
+    url: https://phys.org/news/2015-06-hot-world-3d-printed-platinum-thruster.html
+    license: copyrighted, cited only
+    used_for: 'Airbus Lampoldshausen test: 618 ignitions, over an hour of firing, throat to 1253 C; powder by Heraeus,
+      process oversight by Fraunhofer institutes'
+dimensions:
+  thrust:
+    value: 10.0
+    unit: N
+    source: S1 (10 N class)
+    uncertainty: exact
+  p_c:
+    value: 8.0
+    unit: bar
+    source: plausible chamber pressure for a hydrazine 10 N thruster
+    uncertainty: +-3
+  cf:
+    value: 1.6
+    unit: '-'
+    source: plausible vacuum-ish thrust coefficient for a conical nozzle
+    uncertainty: +-0.2
+  chamber_id:
+    value: 12.0
+    unit: mm
+    source: plausible catalyst-bed diameter
+    uncertainty: +-3
+  chamber_len:
+    value: 26.0
+    unit: mm
+    source: plausible catalyst-bed length
+    uncertainty: +-8
+  contraction:
+    value: 45.0
+    unit: deg
+    source: plausible half-angle of the convergent
+    uncertainty: +-10
+  div_half:
+    value: 15.0
+    unit: deg
+    source: plausible half-angle of the conical nozzle
+    uncertainty: +-3
+  eps:
+    value: 40.0
+    unit: '-'
+    source: plausible expansion ratio for a 10 N thruster
+    uncertainty: +-15
+  wall:
+    value: 0.6
+    unit: mm
+    source: plausible thin Pt-Rh wall (an expensive metal, thin by design)
+    uncertainty: +-0.3
+  flange_od:
+    value: 24.0
+    unit: mm
+    source: plausible injector flange
+    uncertainty: +-5
+  flange_thk:
+    value: 2.5
+    unit: mm
+    source: plausible
+    uncertainty: +-1
+plausible_features:
+- throat radius 1.58 mm from F = CF Pc At (assumed Pc 8 bar, CF 1.6); chamber 12 x 26 mm; 45 deg convergent, 15
+  deg conical nozzle, expansion ratio 40, 0.6 mm wall, injector flange, throat ring
+pins_down:
+- 10 N class hydrazine thruster chamber and nozzle printed in platinum-rhodium (S1)
+- 'hot-fire record: 618 ignitions, throat up to 1253 C (S2)'
+still_guessed:
+- all dimensions, wall thickness, catalyst-bed retention, injector interface
+model:
+  bbox_mm:
+  - 24.015
+  - 24.022
+  - 64.345
+  volume_mm3: 2291.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 6.1
+  stl_triangles: 3624
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4586
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 23.99
+      - 64.26
+      height_mm: 23.99
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.5255
+      up_axis: y
+      footprint_dia_mm: 68.12
+      height_mm: 23.99
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.3053
+      up_axis: y
+      footprint_dia_mm: 68.12
+      height_mm: 23.99
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.5255
+  fine_features:
+  - 'smallest wall 0.315 mm at 0.525 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.525x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: esa-printed-platinum-rhodium-10n-chamber.step
+  stl: esa-printed-platinum-rhodium-10n-chamber.stl
+  render: render.png
+section_suggestion: the injector flange and first 15 mm of the chamber (24 mm across), full size on the D40 plate

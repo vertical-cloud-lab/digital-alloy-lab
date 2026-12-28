@@ -1,0 +1,171 @@
+slug: thales-spacebus-neo-reaction-wheel-bracket
+part: Spacebus Neo reaction wheel bracket (Thales Alenia Space, LPBF aluminum, Eutelsat Konnect, 2019)
+catalog_id: thales-spacebus-neo-reaction-wheel-bracket
+generated_utc: '2026-12-13T06:03:18Z'
+fidelity:
+  grade: C
+  reason: envelope stated (466 x 367 x 403 mm, S1; S3 gives 267 for the middle figure); topology (truss pyramid,
+    four two-hole pads in a tilted plane, splayed legs) read off Thales's photo of the four Konnect brackets (S2)
+    and fitted to that envelope; member sizes and the tilt are photo estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Concept Laser Xline 2000R, in-house)
+material: AlSi10Mg
+sources:
+  S1:
+    title: Thales Alenia Space takes 3D printing into series production (press release)
+    org: Thales Alenia Space / Thales Group
+    date: '2019-03-21'
+    url: https://www.thalesgroup.com/en/news-centre/press-releases/thales-alenia-space-takes-3d-printing-series-production
+    license: copyrighted, cited only (read through the lab network 2026-12-13; also on thalesaleniaspace.com)
+    used_for: 466 x 367 x 403 mm, aluminum, four per Spacebus Neo as two sets of symmetrical parts, connector and
+      cable fittings integrated, about 10 % cheaper, 1-2 months shorter, 30 % lighter; Xline 2000R (800 x 400 x
+      500 mm chamber); first four integrated on Eutelsat Konnect
+  S2:
+    title: Thales Alenia Space takes 3D printing into series production for satellites (with Thales photos)
+    org: 3D Printing Industry
+    date: 2019-03
+    url: https://3dprintingindustry.com/news/thales-alenia-space-takes-3d-printing-into-series-production-for-satellites-151775/
+    license: copyrighted, cited only (photos kept in the private cache)
+    used_for: photo 'the four 3D printed bracket for the Eutelsat KONNECT satellite' (four truss pyramids, each
+      with four two-hole pads in a tilted diamond and splayed legs) and a photo of a wheel installed on a printed
+      bracket
+  S3:
+    title: Thales Alenia Space series production (news)
+    org: VoxelMatters
+    date: 2019-03
+    url: https://www.voxelmatters.com/thales-alenia-space-series-production/
+    license: copyrighted, cited only
+    used_for: gives 466 x 267 x 403 mm (middle figure differs from S1)
+dimensions:
+  env_x:
+    value: 367.0
+    unit: mm
+    source: S1 (stated 466 x 367 x 403 mm; S3 gives 267 for this figure)
+    uncertainty: '+-1 mm (S3: -100 mm)'
+    note: read as the width across the wheel interface
+  env_y:
+    value: 466.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1 mm
+    note: read as the depth along the tilt, feet to feet
+  env_z:
+    value: 403.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1 mm
+    note: read as the height above the panel
+  pad_r:
+    value: 158.0
+    unit: mm
+    source: 'S2 photo: pads at the corners of a diamond nearly as wide as the bracket; set so the width matches
+      env_x'
+    uncertainty: +-15 mm
+  tilt:
+    value: 45.0
+    unit: deg
+    source: 'S2 photos: the wheel interface (and the installed wheel''s axis) about 45 deg from the panel'
+    uncertainty: +-10 deg
+  pad_l:
+    value: 52.0
+    unit: mm
+    source: 'S2 photo: machined pads about 0.14 x the bracket width'
+    uncertainty: +-10 mm
+  pad_w:
+    value: 30.0
+    unit: mm
+    source: S2 photo
+    uncertainty: +-8 mm
+  pad_t:
+    value: 10.0
+    unit: mm
+    source: 'est.: pad thickness'
+    uncertainty: +-4 mm
+  pad_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance, two per pad (S2 photo shows two holes per pad)'
+    uncertainty: +-1 mm
+  foot:
+    value: 30.0
+    unit: mm
+    source: 'est.: foot pad size'
+    uncertainty: +-8 mm
+  foot_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: foot pad thickness'
+    uncertainty: +-3 mm
+  foot_hole:
+    value: 6.6
+    unit: mm
+    source: 'est.: M6 clearance, one per foot'
+    uncertainty: +-1 mm
+  leg_r:
+    value: 6.0
+    unit: mm
+    source: 'S2 photo: legs about 0.03 x the bracket width (12 mm)'
+    uncertainty: +-2 mm
+  web_r:
+    value: 5.0
+    unit: mm
+    source: 'S2 photo: cross and diamond struts slightly thinner than the legs'
+    uncertainty: +-2 mm
+plausible_features:
+- the alloy grade (S1 says aluminum; AlSi10Mg or AlSi7Mg are the usual LPBF grades, not stated)
+- which stated length is which axis
+- the integrated connector and cable fittings (S1) are not drawn
+- member paths drawn straight; the real members are freeform with oval slots near the pads (S2 photo)
+pins_down:
+- 'envelope (S1) and the count: four per satellite, two mirror-image pairs (S1)'
+- 'topology: four machined two-hole pads forming the wheel interface on a tilted plane, cross and diamond struts
+  between them, legs splayed to the panel (S2 photo)'
+still_guessed:
+- tilt (45 deg), pad and foot sizes, fasteners
+- leg count and foot positions (eight legs to four feet drawn; the photo suggests five or six legs per part)
+model:
+  bbox_mm:
+  - 367.0
+  - 466.0
+  - 403.016
+  volume_mm3: 498311.4
+  valid_solid: true
+  mass_g_in_original_material: 1330.5
+  mass_g_in_AlSi10Mg: 1330.5
+  stl_triangles: 5824
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.03
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 466.0
+      - 403.0
+      height_mm: 367.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0409
+      up_axis: x
+      footprint_dia_mm: 557.17
+      height_mm: 367.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0373
+      up_axis: x
+      footprint_dia_mm: 557.17
+      height_mm: 367.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0409
+  fine_features:
+  - 'smallest channel/hole 0.27 mm at 0.0409 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0409x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: thales-spacebus-neo-reaction-wheel-bracket.step
+  stl: thales-spacebus-neo-reaction-wheel-bracket.stl
+  render: render.png
+section_suggestion: one two-hole wheel-interface pad with its strut roots (about 60 x 40 x 11 mm) on the T3 plate

@@ -1,0 +1,156 @@
+slug: rocket-lab-archimedes-printed-hardware
+part: Rocket Lab Archimedes main combustion chamber and injector head (printed hardware of a 733 kN LOX/methane
+  ORSC engine)
+catalog_id: rocket-lab-archimedes-printed-hardware
+generated_utc: '2026-12-13T07:14:32Z'
+fidelity:
+  grade: D
+  reason: the source lists the printed parts and the thrust but no dimension; the chamber is sized from 733 kN with
+    an assumed 10 MPa chamber pressure, and the head and manifold are plausible shapes.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (est.; source says 3D printed)
+material: IN718
+sources:
+  S1:
+    title: Rocket Lab Completes Archimedes Engine Build, Initiates Engine Test Campaign
+    org: SatNews (Rocket Lab release)
+    date: '2024-05-07'
+    url: https://satnews.com/2024/05/07/rocket-lab-completes-archimedes-engine-build-initiates-engine-test-campaign/
+    license: copyrighted, cited only
+    used_for: printed parts list; ORSC LOX/methane; 733 kN sea level, 900 kN vacuum; nine per first stage
+  S2:
+    title: Rocket Lab Completes Successful First Hot Fire of Archimedes Engine
+    org: Rocket Lab (investor release)
+    date: 2024-08
+    url: https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-completes-successful-first-hot-fire-archimedes-engine
+    license: copyrighted, cited only
+    used_for: first hot fire at Stennis, 102 % power (page refused the runner)
+dimensions:
+  thrust:
+    value: 733.0
+    unit: kN
+    source: S1 (stated, 165,000 lbf at full power)
+    uncertainty: +-1 %
+  pc:
+    value: 10.0
+    unit: MPa
+    source: 'est.: an ORSC booster engine of this class'
+    uncertainty: +-25 %
+  cf:
+    value: 1.62
+    unit: '-'
+    source: 'est.: sea-level thrust coefficient for the full nozzle'
+    uncertainty: +-5 %
+  throat_dia:
+    value: 240
+    unit: mm
+    source: 'derived: At = F / (Cf x Pc)'
+    uncertainty: +-15 %
+  chamber_dia:
+    value: 372
+    unit: mm
+    source: 'est.: contraction ratio about 2.4'
+    uncertainty: +-15 %
+  chamber_len:
+    value: 300.0
+    unit: mm
+    source: est.
+    uncertainty: +-80 mm
+  conv_len:
+    value: 160.0
+    unit: mm
+    source: est.
+    uncertainty: +-50 mm
+  exit_dia:
+    value: 537
+    unit: mm
+    source: 'est.: printed/regenerative section ends at area ratio 5, where a nozzle extension would join'
+    uncertainty: +-20 %
+  nozzle_len:
+    value: 320.0
+    unit: mm
+    source: est.
+    uncertainty: +-80 mm
+  liner:
+    value: 2.0
+    unit: mm
+    source: 'est.: hot wall'
+    uncertainty: +-0.7 mm
+  gap:
+    value: 4.0
+    unit: mm
+    source: 'est.: coolant passage (drawn as a continuous annulus)'
+    uncertainty: +-1.5 mm
+  jacket:
+    value: 8.0
+    unit: mm
+    source: 'est.: structural jacket'
+    uncertainty: +-3 mm
+  head_od:
+    value: 620.0
+    unit: mm
+    source: 'est.: injector head and flange'
+    uncertainty: +-80 mm
+  head_h:
+    value: 160.0
+    unit: mm
+    source: 'est.: injector head with the hot-gas (oxidizer-rich) inlet dome'
+    uncertainty: +-50 mm
+plausible_features:
+- every dimension (10 MPa, contraction 2.4, regenerative section to area ratio 5 assumed)
+- a one-piece chamber with the injector head; the real split between printed parts is unknown
+- coolant passages drawn as a continuous annulus
+- 'IN718: alloys are not public (copper liners are likely)'
+pins_down:
+- thrust 733 kN, LOX/methane oxidizer-rich staged combustion (S1)
+- printed parts include turbopump housings, preburner and main-chamber components, valve housings (S1)
+still_guessed:
+- all geometry
+- which chamber pieces are printed and in what alloy
+- turbopump and valve housings (not drawn)
+model:
+  bbox_mm:
+  - 655.0
+  - 653.168
+  - 1030.0
+  volume_mm3: 40126855.2
+  valid_solid: true
+  mass_g_in_original_material: 328638.9
+  mass_g_in_AlSi10Mg: 107138.7
+  stl_triangles: 15530
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0168
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 655.0
+      - 1030.0
+      height_mm: 653.17
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.023
+      up_axis: y
+      footprint_dia_mm: 1149.72
+      height_mm: 653.17
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0181
+      up_axis: x
+      footprint_dia_mm: 1149.07
+      height_mm: 655.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.023
+  fine_features:
+  - 'smallest wall 0.046 mm at 0.023 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.023x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: rocket-lab-archimedes-printed-hardware.step
+  stl: rocket-lab-archimedes-printed-hardware.stl
+  render: render.png
+section_suggestion: a full-size 11 mm segment of the chamber wall (liner, coolant passage, jacket) on the T3 plate

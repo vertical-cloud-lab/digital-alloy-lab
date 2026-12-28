@@ -1,0 +1,212 @@
+slug: comac-c919-ti-central-wing-spar-flange
+part: COMAC C919 central wing spar flange (3.07 m titanium spar cap, laser additive manufacturing, NPU/BLT, 2012)
+catalog_id: comac-c919-ti-central-wing-spar-flange
+generated_utc: '2026-12-13T08:16:14Z'
+fidelity:
+  grade: C
+  reason: the cross-section (a plate crossed by four legs at two junctions) is measured from one layer's scan path
+    in NPU's own paper on the C919 center-wing chords (S4 Fig. 2) and scaled from the 430 mm overall width stated
+    there; the stepped base is scaled from S4's photo of the printed chord (Fig. 6); the length (3,070 mm) and mass
+    (196 kg) are stated in S1. Leg and plate thicknesses are read from the figure (+-25 %), and the model's mass
+    (145 kg) misses S1's 196 kg by about a quarter, so S1's part may carry thicker legs than the S4 chord drawn
+    here (S4's 2.9 m blank was ~100 kg).
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: DED-powder (laser solid forming)
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: 3D printing a 3.07 m C919 central wing spar flange (in Chinese)
+    org: Huanqiu (Global Times Chinese edition)
+    date: '2019-01-21'
+    url: https://m.huanqiu.com/article/9CaKrnKhf7P
+    license: copyrighted, cited only
+    used_for: length 3.07 m, mass 196 kg, titanium alloy, printed 22 January 2012, COMAC tests 2012, verification
+      aircraft 2013; its photo shows the part standing upright in BLT's showroom beside a person
+  S2:
+    title: Going large on 3D printed aerospace parts
+    org: 3D Printing Industry
+    date: '2013-01-24'
+    url: https://3dprintingindustry.com/news/going-large-on-3d-printed-aerospace-parts-4791/
+    license: copyrighted, cited only
+    used_for: about 3 m titanium central wing spar from NPU's in-house laser additive manufacturing systems
+  S3:
+    title: Printed Airplane Parts
+    org: AVweb
+    date: '2013'
+    url: https://avweb.com/news/printed-airplane-parts/
+    license: copyrighted, cited only
+    used_for: reports 5 m (conflicts with S1 and S2; not used)
+  S4:
+    title: 'Scanning path optimization of laser solid forming based on style (in Chinese), Laser & Optoelectronics
+      Progress 50(3): 031405, doi:10.3788/LOP50.031405'
+    org: Northwestern Polytechnical University, State Key Laboratory of Solidification Processing
+    date: '2013-02-27'
+    url: http://www.researching.cn/ArticlePdf/m00002/2013/50/3/031405.pdf
+    license: copyrighted, cited only
+    used_for: 'the C919 center-wing upper and lower chords: Fig. 1 part model (a long plate with ribs, curved along
+      its height), Fig. 2 one layer''s scan path (the cross-section drawn here), Fig. 6 the printed chord standing
+      upright (stepped wider base); text: built upright on NPU''s LSF-V machine (1500 x 1500 x 3000 mm, Rofin 8000
+      CO2 laser, Fagor 8070 CNC), 1 mm layers (~3000), part size 430 x 250 x 2900 mm, blank ~100 kg'
+  S5:
+    title: 'BLT: from making aircraft parts to 3D printing (in Chinese; from China Industry & Commerce Times)'
+    org: Sina Finance
+    date: '2022-09-21'
+    url: https://finance.sina.cn/2022-09-21/detail-imqqsmrn9872452.d.html
+    license: copyrighted, cited only
+    used_for: a cross-shaped central wing flange about 3 m tall stands in BLT's showroom (the section is a cross)
+dimensions:
+  length:
+    value: 3070.0
+    unit: mm
+    source: S1 (stated, 3.07 m)
+    uncertainty: +-5 mm (rounded to 10 mm in S1)
+    note: S4's sibling chord is 2900 mm; S2 rounds to 3 m
+  mass:
+    value: 196.0
+    unit: kg
+    source: S1 (stated)
+    uncertainty: +-0.5 kg
+  width:
+    value: 430.0
+    unit: mm
+    source: S4 text (stated part size 430 x 250 x 2900 mm); the plate in S4 Fig. 2 (1832 px)
+    uncertainty: +-10 mm
+    note: sets the figure scale, 0.235 mm/px, uniform in both directions
+  plate_t:
+    value: 10.6
+    unit: mm
+    source: S4 Fig. 2, 45 px (outer scan contour)
+    uncertainty: +-25 %
+    note: 'the horizontal plate of the section: skin or fitting flange (est. role)'
+  leg_w:
+    value: 18.8
+    unit: mm
+    source: S4 Fig. 2, 80 px across each leg
+    uncertainty: +-25 %
+  r_junction:
+    value: 37.1
+    unit: mm
+    source: S4 Fig. 2, right junction 158 px right of the plate center
+    uncertainty: +-5 mm
+  l_junction:
+    value: -45.7
+    unit: mm
+    source: S4 Fig. 2, left junction 195 px left of the plate center
+    uncertainty: +-5 mm
+  r_down:
+    value: 163.8
+    unit: mm
+    source: S4 Fig. 2, right perpendicular leg 698 px below the plate center
+    uncertainty: +-10 %
+    note: the long leg (spar web attachment, est. role)
+  r_up:
+    value: 133.3
+    unit: mm
+    source: S4 Fig. 2, right inclined leg 568 px above the plate center
+    uncertainty: +-10 %
+  l_down:
+    value: 64.3
+    unit: mm
+    source: S4 Fig. 2, left perpendicular leg 274 px below the plate center
+    uncertainty: +-10 %
+  l_up:
+    value: 61.0
+    unit: mm
+    source: S4 Fig. 2, left inclined leg 260 px above the plate center
+    uncertainty: +-10 %
+  lean:
+    value: 0.21
+    unit: mm/mm
+    source: S4 Fig. 2, both inclined legs lean 0.21 px sideways per px up (about 12 deg)
+    uncertainty: +-0.02
+  w_mid:
+    value: 380.0
+    unit: mm
+    source: S4 Fig. 6, the silhouette narrows from 408 to 361 px at the lower step, scaled to the 430 mm base
+    uncertainty: +-30 mm
+  w_top:
+    value: 242.0
+    unit: mm
+    source: S4 Fig. 6, 230 px above the upper step, scaled to the 430 mm base
+    uncertainty: +-30 mm
+  z_step1:
+    value: 233
+    unit: mm
+    source: S4 Fig. 6, lower step 220 of 2890 px up from the base (0.076 L)
+    uncertainty: +-50 mm
+  z_step2:
+    value: 1013
+    unit: mm
+    source: S4 Fig. 6, upper step 950 of 2890 px up from the base (0.33 L)
+    uncertainty: +-80 mm
+  model_mass:
+    value: 144.8
+    unit: kg
+    source: model volume x 4.43 g/cm3 (Ti-6Al-4V)
+    uncertainty: +-35 % (leg thickness)
+    note: -26 % vs S1's 196 kg; S4's 2.9 m sibling blank is ~100 kg
+plausible_features:
+- 'constant section above and below the steps: S4 says the chord''s curvature changes along its height (a spatially
+  bent plate) and the legs'' lengths vary; the model is straight'
+- the end cuts (S4 Fig. 1 shows a V-shaped top end; drawn square)
+- 'Ti-6Al-4V: S1 and S4 say titanium alloy only (NPU''s LSF work of the period is TC4)'
+pins_down:
+- 'the section topology: a 430 mm plate crossed at two junctions by a perpendicular leg on one face and a leg leaning
+  about 12 deg on the other (S4 Fig. 2; S5 calls it cross-shaped)'
+- relative leg lengths and positions (S4 Fig. 2, +-10 %)
+- 'a stepped base: the plate widens near the bottom end in two steps (S4 Fig. 6)'
+- 'build orientation: upright along the length, chosen by NPU for least distortion and thermal stress (S4), on a
+  dedicated LSF machine with a 3,000 mm build height'
+still_guessed:
+- leg and plate thicknesses (the figure's scan contours, +-25 %) and so the mass
+- whether S1's 3.07 m, 196 kg part has the same section as S4's 2.9 m chord (it is from the same program, team and
+  year; S4's text says 250 mm across the legs where its Fig. 2 layer spans 297 mm at the 430 mm scale)
+- the curvature along the length and the end shapes
+- 'machining stock: the drawn section is the as-deposited blank'
+model:
+  bbox_mm:
+  - 3070.0
+  - 297.1
+  - 430.0
+  volume_mm3: 32693221.2
+  valid_solid: true
+  mass_g_in_original_material: 144831.0
+  mass_g_in_AlSi10Mg: 87290.9
+  stl_triangles: 108
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0357
+      up_axis: y
+      turn_deg: 18.0
+      footprint_mm:
+      - 3023.57
+      - 1268.24
+      height_mm: 297.1
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0116
+      up_axis: z
+      footprint_dia_mm: 3084.34
+      height_mm: 430.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0067
+      up_axis: z
+      footprint_dia_mm: 3084.34
+      height_mm: 430.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0357
+  fine_features:
+  - 'smallest wall 0.378 mm at 0.0357 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0357x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: comac-c919-ti-central-wing-spar-flange.step
+  stl: comac-c919-ti-central-wing-spar-flange.stl
+  render: render.png
+section_suggestion: a 0.25x slice of the cross section (108 x 74 mm footprint at 0.25x, 11 mm thick) on the T3 plate,
+  or a full-size 40 x 11 mm piece of one leg-to-plate junction

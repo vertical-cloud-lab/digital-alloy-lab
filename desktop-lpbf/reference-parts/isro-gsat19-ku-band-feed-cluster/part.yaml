@@ -1,0 +1,200 @@
+slug: isro-gsat19-ku-band-feed-cluster
+part: ISRO GSAT-19 'North West Feed Cluster' (four Ku-band horns with lattice, flanges and lugs; one-piece LPBF
+  aluminum, Wipro 3D / EOS, 2017)
+catalog_id: isro-gsat19-ku-band-feed-cluster
+generated_utc: '2026-12-13T07:46:31Z'
+fidelity:
+  grade: C
+  reason: 'stated: the height (320 mm) and the 2 mm wall (S1), and the band (Ku, in the SAC caption, S2). Scaled:
+    the horn profile (mouth about 107 mm, neck 40 mm), the flared flange heads, the pitch (mouths touching), the
+    mid-height lugs and the X-braced lattice, read off SAC''s photo of the printed cluster with the stated height
+    as the scale (+-12-15 %; small, perspective image). Estimated: the internal throat, flange details, lug width
+    and the bore near the neck.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: All you need to know about the country's first 3D printed functional component
+    org: Business Today (India)
+    date: '2017-09-07'
+    url: https://businesstoday.in/technology/news/all-you-need-to-know-about-the-country-first-3d-printed-functional-component-wipro-isro-gsat-19/story/259887.html
+    license: copyrighted, cited only
+    used_for: '''Feed Cluster'', aluminum, 320 mm tall, 2 mm wall, EOS printer, flying on GSAT-19'
+  S2:
+    title: 3D printed components rocket with Indian satellite launch
+    org: 3D Printing Industry
+    date: '2017-09-04'
+    url: https://3dprintingindustry.com/news/isro-uses-3d-printed-antenna-feed-on-gsat-19-satellite-120833/
+    license: copyrighted, cited only (SAC image via sac.gov.in; cached privately, not reused)
+    used_for: '''North West Feed Cluster'', aluminum, Wipro with EOS, GSAT-19 launched 5 June 2017. Its SAC image,
+      captioned ''3D Printed Ku-band NW Feed cluster and final feed cluster assembly of GSAT-19 and IOT Performance
+      Comparison'', shows the printed cluster standing on its apertures (left) and the flight assembly (right)'
+dimensions:
+  height:
+    value: 320.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-1 mm
+  wall:
+    value: 2.0
+    unit: mm
+    source: S1 (stated)
+    uncertainty: +-0.2 mm
+  aperture_od:
+    value: 106.66666666666666
+    unit: mm
+    source: 'S2 photo: nearest horn 80 px across at its mouth, scaled to the stated height'
+    uncertainty: +-12 %
+  od_z47:
+    value: 104.0
+    unit: mm
+    source: 'S2 photo: 78 px across 47 mm above the mouth'
+    uncertainty: +-12 %
+  od_z87:
+    value: 100.0
+    unit: mm
+    source: 'S2 photo: 75 px across 87 mm above the mouth'
+    uncertainty: +-12 %
+  od_z127:
+    value: 93.33333333333333
+    unit: mm
+    source: 'S2 photo: 70 px across 127 mm above the mouth'
+    uncertainty: +-12 %
+  od_z213:
+    value: 69.33333333333333
+    unit: mm
+    source: 'S2 photo: 52 px across 213 mm above the mouth'
+    uncertainty: +-15 %
+  neck_od:
+    value: 40.0
+    unit: mm
+    source: 'S2 photo: narrowest, 30 px, 260 mm above the mouth'
+    uncertainty: +-15 %
+  neck_z:
+    value: 260.0
+    unit: mm
+    source: 'S2 photo: neck 195 px above the mouth'
+    uncertainty: +-8 mm
+  flange_od:
+    value: 62.666666666666664
+    unit: mm
+    source: 'S2 photo: flared flange head 47 px across at the top'
+    uncertainty: +-15 %
+  flange_t:
+    value: 5.0
+    unit: mm
+    source: 'est.: flange plate on top of the flared head'
+    uncertainty: +-2 mm
+  throat_id:
+    value: 18.0
+    unit: mm
+    source: 'est.: circular waveguide just above cutoff for Ku band (WC75 class) at the flange; the photo shows
+      only the outside'
+    uncertainty: +-3 mm
+  pitch:
+    value: 104.66666666666666
+    unit: mm
+    source: 'S2 photo: the four mouths touch and merge into one wavy base; pitch = mouth OD less one wall so the
+      bores keep a 2 mm web'
+    uncertainty: +-12 %
+  lug_z0:
+    value: 140.0
+    unit: mm
+    source: 'S2 photo: boxy mounting lug with a triangular pocket on each horn''s outer side, y = 160'
+    uncertainty: +-10 mm
+  lug_h:
+    value: 60.0
+    unit: mm
+    source: 'S2 photo: lug about 45 px tall'
+    uncertainty: +-15 %
+  lug_w:
+    value: 40.0
+    unit: mm
+    source: 'est.: lug width (seen edge-on)'
+    uncertainty: +-10 mm
+  lug_out:
+    value: 30.0
+    unit: mm
+    source: 'S2 photo: lug stands about 22 px proud of the horn wall'
+    uncertainty: +-25 %
+  pocket_d:
+    value: 12.0
+    unit: mm
+    source: 'S2 photo: four dark pockets in each flared head, about 8-10 px'
+    uncertainty: +-4 mm
+  strut_d:
+    value: 5.0
+    unit: mm
+    source: 'S2 photo: lattice struts about 3-4 px wide'
+    uncertainty: +-1.5 mm
+  x_levels:
+    value: 3
+    unit: count
+    source: 'S2 photo: three X-braces stacked between adjacent horns from about 40 to 270 mm up'
+    uncertainty: +-1
+plausible_features:
+- the internal throat (18 mm circular waveguide) and how the bore narrows above the neck
+- the flared heads drawn hollow round a 2 mm throat tube, opened by four round pockets
+- flange plates with four M3 holes
+- lug pockets drawn as triangles through a solid box
+- three X-braces per side panel on all four sides (one panel is fully visible)
+- AlSi10Mg (S1 says aluminum)
+pins_down:
+- overall height 320 mm and the 2 mm wall (S1)
+- Ku band, four horns in one aluminum piece (S1, S2)
+- the horns stand on their mouths, which touch and merge into one wavy base; each narrows to a neck under a flared
+  flange head; boxy lugs with triangular pockets sit on the outer sides at mid-height; an X-braced lattice of thin
+  struts ties adjacent horns (S2 photo)
+- mouth about 107 mm across (4.1 wavelengths at 12 GHz), pitch about 105 mm (S2 photo scaled to S1)
+still_guessed:
+- the internal horn profile (smooth or corrugated; drawn smooth, following the outside)
+- throat and flange interface
+- exact lug and lattice geometry
+model:
+  bbox_mm:
+  - 232.889
+  - 232.889
+  - 320.0
+  volume_mm3: 1010889.5
+  valid_solid: true
+  mass_g_in_original_material: 2699.1
+  mass_g_in_AlSi10Mg: 2699.1
+  stl_triangles: 44780
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0472
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 232.89
+      - 320.0
+      height_mm: 232.89
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0644
+      up_axis: x
+      footprint_dia_mm: 372.69
+      height_mm: 232.89
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0558
+      up_axis: x
+      footprint_dia_mm: 372.69
+      height_mm: 232.89
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0644
+  fine_features:
+  - 'smallest wall 0.129 mm at 0.0644 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  verdict: does not fit full size; best is 0.0644x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: isro-gsat19-ku-band-feed-cluster.step
+  stl: isro-gsat19-ku-band-feed-cluster.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice through one horn's mouth (107 mm OD ring, 2 mm wall) on the T3 plate,
+  or the neck and flange head (63 mm OD, 60 mm tall) at 0.25x on the D40 plate

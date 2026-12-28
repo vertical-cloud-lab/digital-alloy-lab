@@ -1,0 +1,168 @@
+slug: swissto12-konnect-waveguide-interconnects
+part: SWISSto12 KONNECT VHTS waveguide interconnect module (plausible four-run WR-42 module with common flanges
+  and bracket)
+catalog_id: swissto12-konnect-waveguide-interconnects
+generated_utc: '2026-12-13T07:28:37Z'
+fidelity:
+  grade: D
+  reason: 'stated (S1, S3): multi-run monolithic modules that combine waveguides with their flanges, mechanical
+    brackets and thermal features, electroless plated, for a Ka-band satellite. No dimension, band, run count or
+    photo with a known size is public, so the guide (WR-42), four runs, routing, flanges and bracket are plausible.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (assumed; S1 says proprietary 3D printing) + electroless plating
+material: AlSi10Mg
+sources:
+  S1:
+    title: SWISSto12 delivers 3D printed waveguide signal interconnects for Eutelsat Konnect VHTS program
+    org: 3D Printing Industry
+    date: '2020-10-20'
+    url: https://3dprintingindustry.com/news/swissto12-delivers-3d-printed-waveguide-signal-interconnects-for-eutelsat-konnect-vhts-program-177577/
+    license: copyrighted, cited only (no images used)
+    used_for: 'a ''large batch'' of printed, electroless-plated waveguide signal interconnects delivered to Thales
+      Alenia Space: ''highly dense and integrated'' modules that combine multiple waveguides ''along with their
+      flanges, mechanical brackets, and thermal features'' in single monolithic units, replacing tens or hundreds
+      of parts'
+  S2:
+    title: WR-42 rectangular waveguide, standard inner size 10.668 x 4.318 mm
+    org: industry standard
+    date: n/a
+    url: https://en.wikipedia.org/wiki/Waveguide_(radio_frequency)
+    license: standard dimensions (cited only)
+    used_for: inner cross-section assumed (the satellite is Ka-band; the guide size is not stated)
+  S3:
+    title: 3D printed RF signal interconnects from SWISSto12 delivered to Thales Alenia Space
+    org: Satnews
+    date: '2020-10-01'
+    url: https://satnews.com/2020/10/01/3d-printed-rf-signal-interconnects-from-swissto12-delivered-to-thales-alenia-space/
+    license: copyrighted, cited only
+    used_for: first large-scale use with TAS; 'several complex waveguide runs' integrated into 'monolithically 3D
+      printed equipment modules' that improve the waveguide routing
+dimensions:
+  wr_a:
+    value: 10.668
+    unit: mm
+    source: WR-42 inner width (standard, S2); the guide size of the real part is not stated
+    uncertainty: assumed
+  wr_b:
+    value: 4.318
+    unit: mm
+    source: WR-42 inner height (standard, S2)
+    uncertainty: assumed
+  wall:
+    value: 1.0
+    unit: mm
+    source: plausible printed wall
+    uncertainty: +-0.4
+  n_runs:
+    value: 4
+    unit: count
+    source: 'plausible: S1 and S3 say ''multiple'' or ''several'' runs per module; four drawn'
+    uncertainty: unknown
+  span_x:
+    value: 100.0
+    unit: mm
+    source: 'plausible: flange-to-flange length of the module'
+    uncertainty: +-40
+  pitch_in:
+    value: 20.0
+    unit: mm
+    source: 'plausible: port pitch at the entry flange (dense packing)'
+    uncertainty: +-5
+  pitch_out:
+    value: 30.0
+    unit: mm
+    source: 'plausible: port pitch at the exit flange (the runs fan out)'
+    uncertainty: +-10
+  offset_out:
+    value: 20.0
+    unit: mm
+    source: 'plausible: sideways offset of the exit port group'
+    uncertainty: +-15
+  flange_t:
+    value: 3.0
+    unit: mm
+    source: 'plausible: thickness of the common multi-port end flange'
+    uncertainty: +-1
+  flange_rim:
+    value: 6.0
+    unit: mm
+    source: 'plausible: flange margin around the outermost guide walls (room for screws)'
+    uncertainty: +-2
+  screw_d:
+    value: 2.2
+    unit: mm
+    source: 'plausible: flange screw holes (M2 clearance)'
+    uncertainty: +-0.5
+  bracket_t:
+    value: 2.0
+    unit: mm
+    source: 'plausible: mounting bracket web under the runs'
+    uncertainty: +-1
+  lug_hole:
+    value: 3.4
+    unit: mm
+    source: 'plausible: M3 clearance holes in the bracket feet'
+    uncertainty: +-0.5
+plausible_features:
+- guide size (WR-42)
+- four runs per module
+- run routing (parallel entry, fanned exit)
+- common multi-port end flanges with M2 screws
+- bracket web with two M3 feet
+- 1 mm walls
+- no thermal feature drawn (S1 says some modules carry them)
+- alloy (AlSi10Mg assumed; S1 gives none)
+pins_down:
+- the part is a monolithic printed and electroless-plated waveguide interconnect module for the Eutelsat KONNECT
+  VHTS payload built by Thales Alenia Space (S1, S3)
+- each module merges several waveguide runs with their flanges, mechanical brackets and thermal features, replacing
+  tens or hundreds of conventional parts (S1)
+still_guessed:
+- band and guide size, number and routing of runs, flange type, bracket, module size, material, mass
+model:
+  bbox_mm:
+  - 106.0
+  - 135.668
+  - 18.318
+  volume_mm3: 33514.8
+  valid_solid: true
+  mass_g_in_original_material: 89.5
+  mass_g_in_AlSi10Mg: 89.5
+  stl_triangles: 5328
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.4434
+      up_axis: z
+      turn_deg: 90.0
+      footprint_mm:
+      - 135.67
+      - 106.0
+      height_mm: 18.32
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.2239
+      up_axis: z
+      footprint_dia_mm: 159.86
+      height_mm: 18.32
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1415
+      up_axis: x
+      footprint_dia_mm: 135.68
+      height_mm: 106.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.4434
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.443x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: swissto12-konnect-waveguide-interconnects.step
+  stl: swissto12-konnect-waveguide-interconnects.stl
+  render: render.png
+section_suggestion: the innermost run's double bend without flanges (about 100 x 18 x 8.3 mm with a strip of web)
+  flat on the T3 plate at full size

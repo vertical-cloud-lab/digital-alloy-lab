@@ -1,0 +1,243 @@
+slug: avio-m10-lox-methane-tca
+part: Avio M10 full-scale printed thrust chamber (two halves welded at the middle, methane-cooled)
+catalog_id: avio-m10-lox-methane-tca
+generated_utc: '2026-12-13T08:54:10Z'
+fidelity:
+  grade: C
+  reason: 'the scale comes from Avio''s layout figure of the whole engine (S2 Fig. 2), scaled from ESA''s stated
+    2.4 m engine height (S4): the printed exit is about 480 mm, the joint ring 570 mm; the outline ratios come from
+    the photo of the full-scale models (S2 Fig. 5). Fig. 2 is a perspective rendering of the 2019 layout and the
+    ratios are read by eye, so sizes are +-15-20 %; the wall, channels and manifolds are estimates.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: IN718
+sources:
+  S1:
+    title: 3D-printed thrust chamber passes first tests for Vega evolutions
+    org: ESA
+    date: '2020-03-03'
+    url: https://esa.int/Enabling_Support/Space_Transportation/3D-printed_thrust_chamber_passes_first_tests_for_Vega_evolutions
+    license: copyrighted, cited only
+    used_for: TCA printed in two parts and welded; 19 hot firings, 450 s, NASA MSFC; 10 t class LOX/methane expander;
+      cooling channels inspected
+  S2:
+    title: Development of the liquid oxygen and methane M10 rocket engine for the Vega-E upper stage (EUCASS2019-315)
+    org: Avio
+    date: '2019'
+    url: https://www.eucass.eu/doi/EUCASS2019-0315.pdf
+    license: copyrighted, cited only
+    used_for: 'Sec. 4: chamber in two parts each with an integrated manifold, welded at the middle on the liner
+      and on the outer shell; sub-scale TCA one part and one material, 20 firings and 370 s (2018); methane-cooled
+      expander closed cycle; Fig. 2 M10 engine layout (rendering of the whole engine with its nozzle extension,
+      scaled here from S4''s height); Fig. 5 photo of the full-scale TCA models (proportions read here); Fig. 4
+      sub-scale'
+  S3:
+    title: 'VEGA Family: M10'
+    org: Avio
+    date: '2026'
+    url: https://web.archive.org/web/20260117171344/https://www.avio.com/m-10
+    license: copyrighted, cited only
+    used_for: 98 kN thrust, mixture ratio 3.4, minimum Isp 362 s (via search summary)
+  S4:
+    title: ESA propulsion projects (infographic)
+    org: ESA
+    date: '2021-11-29'
+    url: https://www.esa.int/ESA_Multimedia/Images/2021/11/ESA_propulsion_projects
+    license: 'ESA Standard Licence: copyrighted, cited only'
+    used_for: 'table row M10: expander cycle, 100 kN (vacuum), mass 250 kg, height 2.4 m, LOx-methane, Vega evolutions'
+  S5:
+    title: M10 (rocket engine)
+    org: Wikipedia
+    date: '2026'
+    url: https://en.wikipedia.org/wiki/M10_(rocket_engine)
+    license: CC BY-SA 4.0 (facts only used)
+    used_for: 'infobox: nozzle ratio 40, length 2.4 m, diameter 1.2 m, dry mass 250 kg, gimbal +-10 deg, 7 restarts
+      (cites Avio, EUCASS and S4); used only as a cross-check'
+dimensions:
+  thrust:
+    value: 98.0
+    unit: kN
+    source: S3 (stated), vacuum
+    uncertainty: +-2 %
+  isp:
+    value: 362.0
+    unit: s
+    source: S3, minimum vacuum Isp (stated)
+    uncertainty: +0/-0
+  engine_height:
+    value: 2400.0
+    unit: mm
+    source: 'S4 (stated: height 2.4 m)'
+    uncertainty: +-50 mm
+    note: scale for S2 Fig. 2
+  exit_printed:
+    value: 484
+    unit: mm
+    source: 'S2 Fig. 2, scaled from S4: the printed nozzle is 89-92 px across just above the joint ring (rows 212-214),
+      less twice the 7 mm wall (est.)'
+    uncertainty: +-15 %
+    note: gas side at the printed exit, where the nozzle extension takes over
+  joint_ring:
+    value: 570
+    unit: mm
+    source: 'S2 Fig. 2, scaled: the joint ring between the printed chamber and the extension is 101-103 px across'
+    uncertainty: +-15 %
+    note: drawn as the exit manifold's outside
+  exit_ext:
+    value: 1058
+    unit: mm
+    source: 'S2 Fig. 2, scaled: nozzle-extension exit 191 px (not part of the print; S5 gives 1.2 m)'
+    uncertainty: +-15 %
+  cstar:
+    value: 1810.0
+    unit: m/s
+    source: 'est.: LOX/CH4 at MR 3.4 (S3), 98 % of theoretical'
+    uncertainty: +-3 %
+  contraction:
+    value: 4.0
+    unit: '-'
+    source: 'S2 Fig. 5: chamber about 2.1 x the throat outside diameter (read as a contraction ratio near 4, between
+      the photo''s 5 and the usual 3)'
+    uncertainty: +-1
+  eps_printed:
+    value: 7.8
+    unit: '-'
+    source: 'S2 Fig. 5: exit about 2.8 x the throat (the flight nozzle extension continues past it)'
+    uncertainty: +-2
+  cyl_len_ratio:
+    value: 2.4
+    unit: '-'
+    source: 'S2 Fig. 5: cylinder about 2.4 x the throat outside diameter'
+    uncertainty: +-0.3
+  nozzle_len_ratio:
+    value: 2.0
+    unit: '-'
+    source: 'S2 Fig. 5: nozzle about 2.0 x the throat outside diameter'
+    uncertainty: +-0.3
+  conv_angle:
+    value: 30.0
+    unit: deg
+    source: S2 Fig. 5 (about 30 deg convergence)
+    uncertainty: +-8 deg
+  hot_wall:
+    value: 1.0
+    unit: mm
+    source: 'est.: liner thickness'
+    uncertainty: unknown
+  chan_h:
+    value: 3.0
+    unit: mm
+    source: 'est.: methane channel height'
+    uncertainty: unknown
+  closeout:
+    value: 3.0
+    unit: mm
+    source: 'est.: outer shell'
+    uncertainty: unknown
+  chan_n:
+    value: 72
+    unit: count
+    source: 'est.: channel count'
+    uncertainty: unknown
+  chan_frac:
+    value: 0.5
+    unit: '-'
+    source: 'est.: channel share of the pitch'
+    uncertainty: unknown
+  manifold_r:
+    value: 18.0
+    unit: mm
+    source: 'S2 Fig. 2, scaled: the exit manifold drawn to the joint ring''s outside diameter (S2: each half has
+      an integrated manifold)'
+    uncertainty: +-5 mm
+  flange_w:
+    value: 54.0
+    unit: mm
+    source: 'S2 Fig. 5: top flange about 1.3 x the chamber outside diameter (0.15 x the chamber OD wide)'
+    uncertainty: +-10 mm
+  flange_t:
+    value: 18.0
+    unit: mm
+    source: est.
+    uncertainty: +-6 mm
+  bolts:
+    value: 24
+    unit: count
+    source: est.
+    uncertainty: +-6
+  throat_dia:
+    value: 173
+    unit: mm
+    source: 'derived: printed exit (S2 Fig. 2 scaled) / sqrt(area ratio 7.8, S2 Fig. 5)'
+    uncertainty: +-18 %
+  pc:
+    value: 21.2
+    unit: bar
+    source: 'derived check: Pc = mdot c* / At with S3''s thrust and Isp; lower than the 60 bar assumed in the first
+      pass'
+    uncertainty: +-35 %
+  eps_total:
+    value: 37.0
+    unit: '-'
+    source: 'derived check: extension exit over the throat; S5 gives a nozzle ratio of 40'
+    uncertainty: +-35 %
+plausible_features:
+- 'IN718: S2 says the sub-scale chamber is ''one part and one material'' chosen against copper-liner designs, without
+  naming the alloy'
+- 72 channels of 3.0 mm, 1 mm liner, 3 mm shell
+- manifold stations and two ports each; flange bolting; the weld land drawn as a ring at the end of the cylinder
+pins_down:
+- two printed halves, each with an integrated manifold, welded at the middle on liner and shell (S2)
+- printed exit about 484 mm and joint ring 570 mm (S2 Fig. 2 scaled from S4's 2.4 m), so a throat of about 173 mm
+- outline ratios (chamber, exit, cylinder and nozzle lengths against the throat) from S2 Fig. 5
+still_guessed:
+- the exact scale (+-15-20 %; the scaled throat implies only about 21 bar, a check worth confirming)
+- channel design, manifold positions, flange
+- the injector head (S2 Fig. 5 shows two printed heads beside the chambers) is not drawn
+model:
+  bbox_mm:
+  - 543.542
+  - 593.791
+  - 1027.602
+  volume_mm3: 7926786.3
+  valid_solid: true
+  mass_g_in_original_material: 64920.4
+  mass_g_in_AlSi10Mg: 21164.5
+  stl_triangles: 62198
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0202
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 593.79
+      - 1027.6
+      height_mm: 543.54
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0276
+      up_axis: x
+      footprint_dia_mm: 1148.73
+      height_mm: 543.54
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0183
+      up_axis: y
+      footprint_dia_mm: 1136.22
+      height_mm: 593.79
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0276
+  fine_features:
+  - 'smallest wall 0.0276 mm at 0.0276 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.107 mm at 0.0276 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0276x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: avio-m10-lox-methane-tca.step
+  stl: avio-m10-lox-methane-tca.stl
+  render: render.png
+section_suggestion: a 10 mm-tall, 100 mm-long arc of the throat wall with its channels on the T3 plate

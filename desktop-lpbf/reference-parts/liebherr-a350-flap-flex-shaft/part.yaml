@@ -1,0 +1,119 @@
+slug: liebherr-a350-flap-flex-shaft
+part: A350 flap flex shaft (slotted-tube flexible coupling envelope)
+catalog_id: liebherr-a350-flap-flex-shaft
+generated_utc: '2026-12-13T03:49:51Z'
+fidelity:
+  grade: D
+  reason: photos only (S1); the length and diameter are not published. A slotted hollow shaft with end drives, sized
+    for a sensor drive, is a plausible stand-in.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Airbus approves serialized 3D printing of complex A350 flex shaft from Liebherr
+    org: 3DPrint.com
+    date: '2024-06-17'
+    url: https://3dprint.com/310529/airbus-approves-serialized-3d-printing-of-complex-a350-flex-shaft-from-liebherr/
+    license: copyrighted, cited only
+    used_for: context and stated facts only; no image committed
+dimensions:
+  length:
+    value: 180
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  end_dia:
+    value: 14
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  end_len:
+    value: 25
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  shaft_dia:
+    value: 9
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  bore:
+    value: 5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-40 %
+  slot_pitch:
+    value: 4
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  slot_w:
+    value: 1.2
+    unit: mm
+    source: 'est.: plausible, no published value; slot width of the flexible section'
+    uncertainty: +-40 %
+  slot_depth:
+    value: 6.5
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+  key_w:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible, no published value'
+    uncertainty: +-30 %
+plausible_features:
+- slotted-tube flexible section and its slot pattern (the Liebherr design is a printed flexible coupling; its true
+  geometry is not public)
+pins_down:
+- 'Liebherr: the flex shaft transmits rotary motion to a position sensor and compensates angle and axis misalignment
+  between the active differential gearbox and the sensor (S1)'
+still_guessed:
+- length, diameters, slot or helix pattern, end-drive form
+model:
+  bbox_mm:
+  - 180.039
+  - 14.039
+  - 14.0
+  volume_mm3: 10849.5
+  valid_solid: true
+  mass_g_in_original_material: 48.1
+  mass_g_in_AlSi10Mg: 29.0
+  stl_triangles: 10752
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.621
+      up_axis: y
+      turn_deg: 160.0
+      footprint_mm:
+      - 173.92
+      - 74.68
+      height_mm: 14.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1983
+      up_axis: y
+      footprint_dia_mm: 180.54
+      height_mm: 14.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.1152
+      up_axis: y
+      footprint_dia_mm: 180.54
+      height_mm: 14.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.621
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.621x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: liebherr-a350-flap-flex-shaft.step
+  stl: liebherr-a350-flap-flex-shaft.stl
+  render: render.png
+section_suggestion: a 100 mm flexible section on T3 (lying flat) at full size, to test the slot clearance and bending

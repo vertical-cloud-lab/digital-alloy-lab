@@ -1,0 +1,192 @@
+slug: bae-typhoon-waam-rear-frame
+part: Eurofighter Typhoon rear (engine) frame, WAAM Ti-6Al-4V (BAE Systems / Cranfield WAAMMat, 2019)
+catalog_id: bae-typhoon-waam-rear-frame
+generated_utc: '2026-12-13T08:31:59Z'
+fidelity:
+  grade: C
+  reason: the layout (two ladder-section arches meeting a central keel, a straight top chord, two posts, attachment
+    tabs) is read from the BAE Systems slide photo of the deposited frame (S2) and fitted to the stated 2.5 x 1.5
+    m planar area; the photo's height is stretched 1.26x to fit 1.5 m, so the vertical positions are +-20 %. Wall
+    height (200 layers at about 1 mm), wall and web thicknesses are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: WAAM
+material: Ti-6Al-4V
+sources:
+  S1:
+    title: Laser-based additive manufacturing technologies for aerospace applications
+    org: Advanced Engineering Materials
+    date: '2019'
+    url: https://doi.org/10.1002/adem.201900617
+    license: copyrighted, cited only
+    used_for: the catalog row (WAAM titanium Typhoon rear frame, 2019)
+  S2:
+    title: Cranfield unveils highest profile WAAM parts to date for BAE Systems and Thales Alenia Space
+    org: 3D Printing Industry
+    date: '2019-03-04'
+    url: https://3dprintingindustry.com/news/cranfield-unveils-highest-profile-waam-parts-to-date-for-bae-systems-and-thales-alenia-space-150215/
+    license: copyrighted, cited only
+    used_for: Ti-6Al-4V; 2.5 m x 1.5 m planar area; 200 layers of 7,000 tool-path points each; supports the two
+      EJ200 engines; photo of a BAE Systems slide showing the deposited frame on its substrate plate (1600 x 1200
+      px), from which the layout is read
+  S3:
+    title: How do you produce aircraft parts more efficiently? (story)
+    org: BAE Systems
+    date: c. 2023
+    url: https://www.baesystems.com/en-uk/story/ai-tactics0
+    license: copyrighted, cited only
+    used_for: WAAM development program with Cranfield 'culminating in a Typhoon Rear Frame on display in Samlesbury'
+      (search summary)
+dimensions:
+  plan_w:
+    value: 2500.0
+    unit: mm
+    source: 'S2 (stated): 2.5 m x 1.5 m planar area; the frame spans 1085 px in S2''s photo'
+    uncertainty: +-5 %
+  plan_h:
+    value: 1500.0
+    unit: mm
+    source: S2 (stated); 515 px in S2's photo, so the photo's vertical is stretched 1.26x to fit
+    uncertainty: +-20 %
+    note: at the width's scale the photo reads 1.19 m tall (it is a slide photographed from below, est.)
+  layers:
+    value: 200
+    unit: '-'
+    source: 'S2 (stated): 200 layers'
+    uncertainty: ''
+  wall_h:
+    value: 200.0
+    unit: mm
+    source: 'est.: 200 layers at about 1 mm (Ti-6Al-4V plasma/TIG WAAM layers are about 1-2 mm)'
+    uncertainty: +-50 %
+    note: height of the deposited walls off the web
+  arch_end_x:
+    value: -1151
+    unit: mm
+    source: S2 photo, outer end of each arch (px 120), moved 75 mm in so the outer wall and tabs stay inside the
+      stated 2.5 m
+    uncertainty: +-60 mm
+  arch_end_z:
+    value: 845
+    unit: mm
+    source: S2 photo, outer end of each arch (px 400)
+    uncertainty: +-80 mm
+  arch_peak_x:
+    value: -650
+    unit: mm
+    source: S2 photo, top of each arch (px 370)
+    uncertainty: +-60 mm
+  arch_peak_z:
+    value: 1392
+    unit: mm
+    source: S2 photo, top of each arch (px 212)
+    uncertainty: +-80 mm
+  junction_z:
+    value: 917
+    unit: mm
+    source: S2 photo, where the arches meet the keel (px 375)
+    uncertainty: +-80 mm
+  chord_z:
+    value: 1346
+    unit: mm
+    source: S2 photo, straight top chord (px 228 at the center)
+    uncertainty: +-80 mm
+  chord_half:
+    value: 926
+    unit: mm
+    source: S2 photo, top chord ends (px 250 and 1100)
+    uncertainty: +-80 mm
+  ladder_w:
+    value: 70.0
+    unit: mm
+    source: S2 photo, the two walls of each arch about 28 px apart (est. across the curve)
+    uncertainty: +-25 mm
+  wall_t:
+    value: 20.0
+    unit: mm
+    source: S2 photo, walls about 9 px wide (as deposited)
+    uncertainty: +-50 %
+  keel_w:
+    value: 70.0
+    unit: mm
+    source: S2 photo, keel walls about 30 px apart
+    uncertainty: +-25 mm
+  web_t:
+    value: 12.0
+    unit: mm
+    source: 'est.: plausible, no published value (web left from the substrate plate after machining)'
+    uncertainty: +-50 %
+  n_ribs:
+    value: 8
+    unit: count
+    source: S2 photo, cross ribs in each arch (about 8)
+    uncertainty: +-2
+  n_tabs:
+    value: 6
+    unit: count
+    source: S2 photo, attachment tabs on the outside of each arch (about 6)
+    uncertainty: +-1
+  tab:
+    value: 60.0
+    unit: mm
+    source: S2 photo, tabs about 25 x 25 px
+    uncertainty: +-20 mm
+plausible_features:
+- wall height 200 mm (200 layers at about 1 mm, est.)
+- a 12 mm web under every wall, standing for what is left of the substrate plate after machining
+- circular arches through three points read from the photo; constant-width ladders and tabs
+pins_down:
+- Ti-6Al-4V WAAM, 2.5 m x 1.5 m planar area, 200 layers (S2)
+- 'the layout: two arches over the two EJ200 engines meeting a keel that runs down between them, a straight top
+  chord across the arch tops, two posts above it, ladder sections with cross ribs and tabs (S2 photo)'
+still_guessed:
+- the true vertical scale (the photo reads 1.19 m at the width's scale)
+- wall height and thicknesses
+- the machined final shape (the photo shows the frame as deposited on its substrate)
+- whether the displayed part is a full frame or the upper half of one
+model:
+  bbox_mm:
+  - 2462.333
+  - 212.0
+  - 1500.0
+  volume_mm3: 64378174.6
+  valid_solid: true
+  mass_g_in_original_material: 285195.3
+  mass_g_in_AlSi10Mg: 171889.7
+  stl_triangles: 2964
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0313
+      up_axis: y
+      turn_deg: 0.0
+      footprint_mm:
+      - 2462.33
+      - 1500.0
+      height_mm: 212.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0145
+      up_axis: y
+      footprint_dia_mm: 2462.33
+      height_mm: 212.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0084
+      up_axis: y
+      footprint_dia_mm: 2462.33
+      height_mm: 212.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.0313
+  fine_features:
+  - 'smallest wall 0.376 mm at 0.0313 scale: near FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0313x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: bae-typhoon-waam-rear-frame.step
+  stl: bae-typhoon-waam-rear-frame.stl
+  render: render.png
+section_suggestion: a full-size 11 mm-tall slice across one arch ladder (two 20 mm walls, 70 mm apart, with a rib
+  and the web, about 110 x 40 mm) on the T3 plate

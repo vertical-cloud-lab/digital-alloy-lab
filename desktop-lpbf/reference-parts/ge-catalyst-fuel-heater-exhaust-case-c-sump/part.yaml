@@ -1,0 +1,163 @@
+slug: ge-catalyst-fuel-heater-exhaust-case-c-sump
+part: GE Catalyst fuel heater, exhaust case and C-sump (three envelopes)
+catalog_id: ge-catalyst-fuel-heater-exhaust-case-c-sump
+generated_utc: '2026-12-13T03:55:18Z'
+fidelity:
+  grade: D
+  reason: 'the press names the three parts and nothing about their size or shape; each is a plausible type-shape:
+    a strutted exhaust case, a cup sump with a flange and a block heater with parallel fuel passages.'
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: not named (titanium and steel in the engine's printed set)
+sources:
+  S1:
+    title: 'A flying start: GE Aerospace''s additive manufacturing journey'
+    org: TCT Magazine
+    date: '2023'
+    url: https://www.tctmagazine.com/ge-aerospace-additive-manufacturing-journey/
+    license: copyrighted, cited only
+    used_for: the Catalyst's printed parts include a fuel heater, an exhaust case and a C-sump; no dimensions
+  S2:
+    title: Catalyst engine certification testing about to begin
+    org: GE Aerospace
+    date: '2018-05-28'
+    url: https://www.geaerospace.com/press-release/business-general-aviation/catalysttm-engine-certification-testing-about-begin
+    license: copyrighted, cited only
+    used_for: 12 additive parts replace 855 conventionally made parts; 850 shp class turboprop
+dimensions:
+  case_od:
+    value: 300.0
+    unit: mm
+    source: 'est.: Catalyst (about 850 shp) turbine exhaust, a few hundred mm across'
+    uncertainty: +-80 mm
+  case_wall:
+    value: 2.5
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-1 mm
+  case_len:
+    value: 90.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-30 mm
+  hub_od:
+    value: 120.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-40 mm
+  hub_wall:
+    value: 3.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-1 mm
+  strut_n:
+    value: 6
+    unit: count
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-2
+  strut_chord:
+    value: 40.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  strut_thk:
+    value: 10.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  sump_od:
+    value: 100.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-30 mm
+  sump_len:
+    value: 70.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-25 mm
+  sump_wall:
+    value: 2.5
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  heater_l:
+    value: 110.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-40 mm
+  heater_w:
+    value: 60.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-20 mm
+  heater_h:
+    value: 40.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: +-15 mm
+  heater_ch:
+    value: 2.0
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+  heater_wall:
+    value: 0.8
+    unit: mm
+    source: 'est.: plausible for this part type, not published'
+    uncertainty: unknown
+plausible_features:
+- 300 mm strutted exhaust case with six struts
+- 100 mm cup sump
+- 110 x 60 x 40 mm heater block with parallel passages
+- every dimension; the three are placed side by side only for display
+pins_down:
+- the engine uses a printed fuel heater, an exhaust case and a C-sump
+still_guessed:
+- every dimension, alloy, strut count, passage layout
+model:
+  bbox_mm:
+  - 436.576
+  - 390.0
+  - 93.059
+  volume_mm3: 700135.6
+  valid_solid: true
+  mass_g_in_original_material: null
+  mass_g_in_AlSi10Mg: 1869.4
+  stl_triangles: 2772
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.1189
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 436.0
+      - 389.58
+      height_mm: 92.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0784
+      up_axis: z
+      footprint_dia_mm: 456.38
+      height_mm: 92.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0456
+      up_axis: z
+      footprint_dia_mm: 456.38
+      height_mm: 92.5
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: T3 (112 x 51 mm, 11 mm tall)
+  best_scale: 0.1189
+  fine_features:
+  - 'smallest wall 0.0951 mm at 0.119 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.238 mm at 0.119 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.119x on T3 (112 x 51 mm, 11 mm tall) (or print a full-size section)
+files:
+  step: ge-catalyst-fuel-heater-exhaust-case-c-sump.step
+  stl: ge-catalyst-fuel-heater-exhaust-case-c-sump.stl
+  render: render.png
+section_suggestion: a 40 x 40 x 10 mm slice of the heater block (2 mm passages, 0.8 mm walls) at full size on T3

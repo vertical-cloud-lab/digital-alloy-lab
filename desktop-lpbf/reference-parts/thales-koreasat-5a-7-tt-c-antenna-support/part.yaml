@@ -1,0 +1,189 @@
+slug: thales-koreasat-5a-7-tt-c-antenna-support
+part: Koreasat 5A / 7 TT&C antenna support (Thales Alenia Space / Poly-Shape, LPBF AlSi7Mg, 2015)
+catalog_id: thales-koreasat-5a-7-tt-c-antenna-support
+generated_utc: '2026-12-13T05:56:55Z'
+fidelity:
+  grade: C
+  reason: overall envelope (447 x 204.5 x 391 mm) and mass (1.13 kg) are stated (S3, S4); the topology (four feet,
+    lattice tower, two square interface frames at different heights and tilts) is read off the one public photo
+    (S3) and scaled to that envelope; members and frame positions are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF (Concept Laser X line 1000R at Poly-Shape)
+material: F357
+sources:
+  S1:
+    title: Koreasat 5A and 7 telecom satellites to include the largest 3D printed parts ever made in Europe (press
+      release)
+    org: Thales Alenia Space / Thales Group
+    date: '2015-10-12'
+    url: https://www.thalesgroup.com/en/news-centre/press-releases/koreasat-5a-and-7-telecom-satellites-include-largest-3d-printed-parts
+    license: copyrighted, cited only (read through the lab network 2026-12-13)
+    used_for: '''some 45cm by 40cm by 21cm'', aluminum, two identical parts from one batch on the X line 1000R at
+      Poly-Shape, bio-design, vibration acceptance passed, 22 % lighter, 30 % cheaper, 1-2 months shorter; a similar
+      support in orbit on TurkmenAlem since April 2015'
+  S3:
+    title: Thales Alenia Space and Poly-Shape produce Europe's largest qualified 3D printed part (Concept Laser
+      release)
+    org: TCT Magazine
+    date: '2016'
+    url: https://www.tctmagazine.com/thales-alenia-space-poly-shape-largest-3d-print/
+    license: copyrighted, cited only (photo kept in the private cache)
+    used_for: '447 x 204.5 x 391 mm, 1.13 kg, AlSi7Mg; photo of the two supports standing on a granite table (topology:
+      four feet, lattice tower, two square interface frames)'
+  S4:
+    title: Europe's largest qualified 3D metal printed part for satellites
+    org: optics.org
+    date: '2016'
+    url: https://optics.org/news/europes-largest-qualified-3d-metal-printed-part-for-satellites
+    license: copyrighted, cited only
+    used_for: 450 x 205 x 390 mm, 1.13 kg, AlSi7Mg, low porosity in validation
+dimensions:
+  env_x:
+    value: 204.5
+    unit: mm
+    source: S3 (stated 447 x 204.5 x 391 mm; S4 rounds to 205)
+    uncertainty: +-1 mm
+    note: narrow horizontal width
+  env_y:
+    value: 447.0
+    unit: mm
+    source: S3 (stated); S1 gives about 45 cm
+    uncertainty: +-1 mm
+    note: long horizontal length (est. axis)
+  env_z:
+    value: 391.0
+    unit: mm
+    source: S3 (stated; read as the build height, x-y-z order)
+    uncertainty: +-1 mm
+    note: the photo shows the part standing on its feet; which stated length is the height is our reading
+  mass:
+    value: 1130.0
+    unit: g
+    source: S3, S4 (stated 1.13 kg)
+    uncertainty: +-1 %
+    note: model volume x 2.67 g/cm3 is checked against this
+  frame_side:
+    value: 76.0
+    unit: mm
+    source: 'S3 photo: frames about 0.19 x the 391 mm height across their flats'
+    uncertainty: +-15 mm
+  frame_bar:
+    value: 10.0
+    unit: mm
+    source: 'est.: S3 photo, machined frame rim'
+    uncertainty: +-3 mm
+  frame_depth:
+    value: 14.0
+    unit: mm
+    source: 'est.: S3 photo, box-like frame walls'
+    uncertainty: +-5 mm
+  frame_hole:
+    value: 4.5
+    unit: mm
+    source: 'est.: M4 clearance, four per frame (S3 photo shows four corner holes)'
+    uncertainty: +-1 mm
+  upper_frame_z:
+    value: 360.0
+    unit: mm
+    source: 'S3 photo: top frame at the top of the tower'
+    uncertainty: +-15 mm
+  mid_frame_z:
+    value: 235.0
+    unit: mm
+    source: 'S3 photo: second frame about 0.6 x the height up'
+    uncertainty: +-25 mm
+  upper_tilt:
+    value: 30.0
+    unit: deg
+    source: 'S3 photo: top frame face tilted outward'
+    uncertainty: +-15 deg
+  mid_tilt:
+    value: 50.0
+    unit: deg
+    source: 'S3 photo: second frame face tilted further outward'
+    uncertainty: +-15 deg
+  foot_pad:
+    value: 26.0
+    unit: mm
+    source: 'est.: square foot pads'
+    uncertainty: +-6 mm
+  foot_t:
+    value: 8.0
+    unit: mm
+    source: 'est.: foot pad thickness'
+    uncertainty: +-3 mm
+  foot_hole:
+    value: 5.5
+    unit: mm
+    source: 'est.: one M5 clearance per foot'
+    uncertainty: +-1 mm
+  leg_r:
+    value: 5.8
+    unit: mm
+    source: 'est.: main leg radius, sized with the others to the stated 1.13 kg'
+    uncertainty: +-2 mm
+  brace_r:
+    value: 3.8
+    unit: mm
+    source: 'est.: lattice member radius (S3 photo: about 2/3 of the legs)'
+    uncertainty: +-1.5 mm
+plausible_features:
+- 'every member''s path and section: the real part is a freeform ''bio-design'' lattice; this model keeps its load
+  paths and is sized to the stated mass'
+- which stated length is the height (391 mm, read as the build height) and which way the frames face
+- frame bolt pattern (four M4 per frame) and one M5 per foot
+pins_down:
+- envelope 447 x 204.5 x 391 mm and mass 1.13 kg (S3, S4); AlSi7Mg (S3)
+- two square, machined antenna interface frames on one part, one at the top and one lower and further out, on a
+  four-legged lattice (S3 photo)
+still_guessed:
+- frame size (76 mm), depth and tilts
+- foot positions and fasteners
+- member count and sizes
+model:
+  bbox_mm:
+  - 204.5
+  - 447.151
+  - 391.135
+  volume_mm3: 434240.9
+  valid_solid: true
+  mass_g_in_original_material: 1163.8
+  mass_g_in_AlSi10Mg: 1159.4
+  stl_triangles: 11064
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0538
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 447.15
+      - 391.12
+      height_mm: 204.5
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.0645
+      up_axis: x
+      footprint_dia_mm: 554.8
+      height_mm: 204.5
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0384
+      up_axis: z
+      footprint_dia_mm: 473.44
+      height_mm: 391.12
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.0645
+  fine_features:
+  - 'smallest channel/hole 0.29 mm at 0.0645 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.0645x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: thales-koreasat-5a-7-tt-c-antenna-support.step
+  stl: thales-koreasat-5a-7-tt-c-antenna-support.stl
+  render: render.png
+section_suggestion: one square interface frame with its strut roots (about 80 x 80 x 11 mm slice; the 76 mm frame
+  fits the T3 plate's 108 x 47 mm area only at 0.6x, or full size as a quarter-frame corner with its bolt boss)

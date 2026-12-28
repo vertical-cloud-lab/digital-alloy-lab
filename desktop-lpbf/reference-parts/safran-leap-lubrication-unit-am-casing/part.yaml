@@ -1,0 +1,131 @@
+slug: safran-leap-lubrication-unit-am-casing
+part: Safran Aero Boosters LEAP lubrication unit casing (one-piece LPBF aluminum; EASA/FAA certified 2019)
+catalog_id: safran-leap-lubrication-unit-am-casing
+generated_utc: '2026-12-13T07:32:01Z'
+fidelity:
+  grade: D
+  reason: the sources give the part, process, alloy family and certification but no dimension or drawing; the casing
+    layout and size are estimates.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: AlSi10Mg
+sources:
+  S1:
+    title: Safran obtains certification for LEAP engine lubrication unit made using additive manufacturing
+    org: Safran
+    date: '2019-06-17'
+    url: https://www.safran-group.com/pressroom/safran-obtains-certification-leapr-engine-lubrication-unit-made-using-additive-manufacturing-2019-06-17
+    license: copyrighted, cited only
+    used_for: printed aluminum casing, same alloy and interfaces as the casting, AGS Fusion, 14 test parts (page
+      refused the runner; via search summary)
+  S2:
+    title: 'AMAA 2026: Safran scales additive manufacturing across flight-critical engine parts'
+    org: 3D Printing Industry
+    date: '2026-07-07'
+    url: https://3dprintingindustry.com/news/amaa-2026-safran-scales-additive-manufacturing-across-flight-critical-engine-parts-252495/
+    license: copyrighted, cited only
+    used_for: aluminum L-PBF class B part
+dimensions:
+  length:
+    value: 260.0
+    unit: mm
+    source: 'est.: casing length holding several pump stages in line'
+    uncertainty: +-80 mm
+  width:
+    value: 110.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 mm
+  height:
+    value: 120.0
+    unit: mm
+    source: est.
+    uncertainty: +-40 mm
+  bore:
+    value: 56.0
+    unit: mm
+    source: 'est.: pump-stage bores (three, through)'
+    uncertainty: +-15 mm
+  gallery:
+    value: 9.0
+    unit: mm
+    source: 'est.: integral oil galleries'
+    uncertainty: +-3 mm
+  port:
+    value: 16.0
+    unit: mm
+    source: 'est.: oil port bores on bosses'
+    uncertainty: +-5 mm
+  filter_dia:
+    value: 70.0
+    unit: mm
+    source: 'est.: filter housing boss'
+    uncertainty: +-20 mm
+  wall:
+    value: 4.0
+    unit: mm
+    source: 'est.: minimum casing wall around bores and galleries'
+    uncertainty: +-1.5 mm
+  pad_bolt:
+    value: 8.5
+    unit: mm
+    source: 'est.: M8 clearance holes in the gearbox mounting pad'
+    uncertainty: +-1 mm
+plausible_features:
+- 'the whole layout: three pump-stage bores, an oil gallery joining them, three top ports, a filter boss and a gearbox
+  mounting pad'
+- every dimension
+- 'AlSi10Mg: S1 says the same aluminum alloy as the casting it replaced'
+pins_down:
+- a one-piece printed aluminum casing for the LEAP lubrication unit, certified by EASA and FAA in 2019 (S1)
+- class B criticality, alternative to casting (S2)
+still_guessed:
+- all geometry
+- the internal gallery routing
+model:
+  bbox_mm:
+  - 300.0
+  - 158.0
+  - 147.0
+  volume_mm3: 3022379.6
+  valid_solid: true
+  mass_g_in_original_material: 8069.8
+  mass_g_in_AlSi10Mg: 8069.8
+  stl_triangles: 6402
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0748
+      up_axis: z
+      turn_deg: 0.0
+      footprint_mm:
+      - 300.0
+      - 158.0
+      height_mm: 147.0
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.102
+      up_axis: z
+      footprint_dia_mm: 326.96
+      height_mm: 147.0
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0665
+      up_axis: y
+      footprint_dia_mm: 312.71
+      height_mm: 158.0
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.102
+  fine_features:
+  - none flagged
+  verdict: does not fit full size; best is 0.102x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: safran-leap-lubrication-unit-am-casing.step
+  stl: safran-leap-lubrication-unit-am-casing.stl
+  render: render.png
+section_suggestion: a full-size 11 mm slice through the gallery and two pump bores (about 108 x 47 mm cut from the
+  casing) on the T3 plate

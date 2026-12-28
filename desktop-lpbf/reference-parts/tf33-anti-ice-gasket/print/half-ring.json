@@ -1,0 +1,30 @@
+{
+ "slug": "tf33-anti-ice-gasket",
+ "piece": "half-ring",
+ "scale": 1.0,
+ "tests": "half of the ring at full size",
+ "extent_mm": [
+  85.5,
+  42.8,
+  7.4
+ ],
+ "volume_mm3": 4759.5,
+ "watertight": true,
+ "ft1_verdict": "fits full size on T3 (112 x 51 mm, 11 mm tall)",
+ "ft1_best_bed": "T3 (112 x 51 mm, 11 mm tall)",
+ "fits_full_size_on": [
+  "T3 (112 x 51 mm, 11 mm tall)"
+ ],
+ "fine_features": [
+  "none flagged"
+ ],
+ "cut": {
+  "kind": "box",
+  "x0": -44,
+  "x1": 44,
+  "y0": 0,
+  "y1": 44,
+  "z0": -1,
+  "z1": 9
+ }
+}

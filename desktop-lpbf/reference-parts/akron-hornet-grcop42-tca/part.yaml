@@ -1,0 +1,233 @@
+slug: akron-hornet-grcop42-tca
+part: University of Akron HORNET 800 lbf N2O/ethanol regeneratively cooled thrust chamber (LPBF GRCop-42)
+catalog_id: akron-hornet-grcop42-tca
+generated_utc: '2026-12-13T08:36:48Z'
+fidelity:
+  grade: D
+  reason: thrust, chamber pressure, mixture ratio and L* are stated in S1 and give the throat and chamber volume;
+    the contraction ratio, nozzle truncation, channels and manifolds are estimates within S1's stated ranges; S1's
+    Fig. 2 render has no scale.
+  scale: A maker's CAD; B dimensioned drawing, table or stated dimensions; C photos or figures scaled from a known
+    dimension; D envelope or plausible shape
+process: LPBF
+material: GRCop-42
+sources:
+  S1:
+    title: Design of a GRCop-42 Regeneratively Cooled Thrust Chamber Assembly and Feed System (AIAA R3 paper)
+    org: University of Akron / NASA
+    date: '2023'
+    url: https://ntrs.nasa.gov/citations/20230002374
+    license: NTRS public release (student paper with NASA support; cited, no figure committed)
+    used_for: 'design text: 800 lbf at sea level, Pc 400 psia, MR 3.2, L* about 30 in, subsonic area ratio 2-5,
+      truncated ideal contour nozzle, rectangular channels of varying width and height; Fig. 2 render; Fig. 4 CT
+      slice of the printed chamber (52 coolant channels counted, evenly spaced)'
+dimensions:
+  thrust:
+    value: 800
+    unit: lbf
+    source: S1 (stated, sea level)
+    uncertainty: nominal
+  pc:
+    value: 400
+    unit: psia
+    source: S1 (stated)
+    uncertainty: nominal
+  cf:
+    value: 1.45
+    unit: '-'
+    source: 'est.: near-ideal expansion at sea level for 400 psia N2O/ethanol (S1 used CEA''s Cf)'
+    uncertainty: +-0.05
+  Dt:
+    value: 33.66
+    unit: mm
+    source: 'derived: S1 Eq. 6, At = F / (Pc Cf)'
+    uncertainty: +-2 %
+  CR:
+    value: 3.0
+    unit: '-'
+    source: 'est.: S1 says the subsonic area ratio fell within the recommended 2-5'
+    uncertainty: 2-5
+  Dc:
+    value: 58.3
+    unit: mm
+    source: derived from Dt and CR
+    uncertainty: ''
+  Lstar:
+    value: 762.0
+    unit: mm
+    source: 'S1: ''characteristic length ... kept close to 30 in'' (stated)'
+    uncertainty: +-2 in
+  eps:
+    value: 3.6
+    unit: '-'
+    source: 'est.: truncated ideal contour, a little under the ideal 4.0 for 400 psia at sea level (S1 says truncated
+      twice)'
+    uncertainty: +-0.5
+  bell_theta_n:
+    value: 25.0
+    unit: deg
+    source: est.
+    uncertainty: ''
+  bell_theta_e:
+    value: 10.0
+    unit: deg
+    source: est.
+    uncertainty: ''
+  bell_len_frac:
+    value: 0.75
+    unit: '-'
+    source: 'est.: truncated'
+    uncertainty: ''
+  conv_half_angle:
+    value: 30.0
+    unit: deg
+    source: 'est.: typical; the NASA photos show a short, steep convergence'
+    uncertainty: +-5 deg
+  R1_over_Rt:
+    value: 1.0
+    unit: '-'
+    source: 'est.: barrel-to-cone blend radius over throat radius'
+    uncertainty: 0.5-1.5
+  R2_over_Rt:
+    value: 1.5
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  Rd_over_Rt:
+    value: 0.382
+    unit: '-'
+    source: 'est.: Rao convention'
+    uncertainty: ''
+  hot_wall:
+    value: 0.9
+    unit: mm
+    source: est.
+    uncertainty: +-0.3
+  chan_h:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: unknown
+  outer_wall:
+    value: 2.0
+    unit: mm
+    source: est.
+    uncertainty: +-1
+  chan_w_barrel:
+    value: 1.3
+    unit: mm
+    source: 'S1 Fig. 4 CT slice: channels about 0.046 of the bore radius across (scaled from the derived chamber
+      radius); narrows toward the throat (S1: width and height varied)'
+    uncertainty: +-0.4
+  chan_count:
+    value: 52
+    unit: count
+    source: 'S1 Fig. 4 CT slice of the printed chamber: 52 channels counted, evenly spaced (6.9 deg)'
+    uncertainty: exact (count)
+  manifold_w:
+    value: 10.0
+    unit: mm
+    source: est.
+    uncertainty: +-4
+  manifold_h:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  fwd_flange_od:
+    value: 114.3
+    unit: mm
+    source: 'est.: injector flange'
+    uncertainty: +-0.75 in
+  fwd_flange_t:
+    value: 12.7
+    unit: mm
+    source: est.
+    uncertainty: +-0.2 in
+  aft_flange_od:
+    value: 103.9
+    unit: mm
+    source: 'est.: inlet-manifold ring at the nozzle exit, exit OD + 20 mm'
+    uncertainty: +-8
+  aft_flange_t:
+    value: 8.0
+    unit: mm
+    source: est.
+    uncertainty: +-3
+  bolts:
+    value: 8
+    unit: count
+    source: est.
+    uncertainty: +-2
+  bolt_hole:
+    value: 6.858
+    unit: mm
+    source: 'est.: 1/4 in bolts'
+    uncertainty: ''
+  L_cyl:
+    value: 233.6
+    unit: mm
+    source: derived from the L* above on this contour
+    uncertainty: follows L*
+plausible_features:
+- the channels' rectangular section and 2 mm height (the count, 52, is from S1 Fig. 4; the 1.3 mm width is scaled
+  from the CT slice)
+- contraction ratio 3.0
+- flange and manifold sizes
+- the one-piece injector is not drawn
+pins_down:
+- throat 1.33 in (33.7 mm) from 800 lbf, 400 psia and Cf 1.45 (S1 Eq. 6)
+- barrel 234 mm for the stated L* of 30 in at a contraction ratio of 3.0
+- truncated ideal contour nozzle, regen channels of varying width and height (S1)
+- 52 evenly spaced coolant channels, counted in S1 Fig. 4's CT slice of the printed chamber
+still_guessed:
+- 'contraction ratio (S1: between 2 and 5)'
+- nozzle exit area ratio
+- channel height and the width profile along the chamber
+model:
+  bbox_mm:
+  - 114.192
+  - 114.246
+  - 308.482
+  volume_mm3: 383239.5
+  valid_solid: true
+  mass_g_in_original_material: 3372.5
+  mass_g_in_AlSi10Mg: 1023.2
+  stl_triangles: 24170
+ft1:
+  beds:
+    T3 (112 x 51 mm, 11 mm tall):
+      scale: 0.0963
+      up_axis: x
+      turn_deg: 0.0
+      footprint_mm:
+      - 114.25
+      - 308.48
+      height_mm: 114.19
+      fits_full_size: false
+    D40 (39.8 mm, 15 mm tall):
+      scale: 0.1094
+      up_axis: y
+      footprint_dia_mm: 327.22
+      height_mm: 114.25
+      fits_full_size: false
+    D25 (24.8 mm, 15 mm tall):
+      scale: 0.0636
+      up_axis: y
+      footprint_dia_mm: 327.22
+      height_mm: 114.25
+      fits_full_size: false
+  margin_mm: 2.0
+  fits_full_size_on: []
+  best_bed: D40 (39.8 mm, 15 mm tall)
+  best_scale: 0.1094
+  fine_features:
+  - 'smallest wall 0.0985 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.2 mm, est.)'
+  - 'smallest channel/hole 0.78 mm full size: near FT-1''s resolution (< 0.8 mm, est.)'
+  - 'smallest channel/hole 0.0853 mm at 0.109 scale: BELOW FT-1''s resolution (< 0.4 mm, est.)'
+  verdict: does not fit full size; best is 0.109x on D40 (39.8 mm, 15 mm tall) (or print a full-size section)
+files:
+  step: akron-hornet-grcop42-tca.step
+  stl: akron-hornet-grcop42-tca.stl
+  render: render.png
+section_suggestion: a 10 mm-tall slice of the throat wall (half the circumference) on the T3 plate
