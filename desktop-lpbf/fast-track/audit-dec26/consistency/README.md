@@ -14,9 +14,10 @@ and no hole should be cut in the box or the deck plate from today's programs.
 
 1. **The box that is coming is not the box the machine is drawn around.** A Wiegmann SSN4161208 arrives about
    Dec 30. Every branch still describes the Saginaw box. The Wiegmann closes with clamps instead of latches, stands
-   on outside feet instead of bolting through its back, and its panel studs are wider apart than the deck plate.
-   The frame order, the deck plate, six shop programs (41 holes), the beam tube's length and the pressure-relief
-   window all take their numbers from the Saginaw. The hole list needs reconciling too: 15 of the 41 programmed
+   on outside feet instead of bolting through its back, and has a rolled lip and a door of another shape; its wall
+   thickness and its panel studs' thread are not published. The frame order, six shop programs (41 holes), the
+   beam tube's length and the pressure-relief window all take their numbers from the Saginaw, and the deck
+   plate's stud holes are drawn two ways. The hole list needs reconciling too: 15 of the 41 programmed
    holes are for the camera and lights that were deferred, and the four gas ports the gas design needs are in no
    program. Measure the box before ordering the frame's box rails or cutting anything (C-01, C-20).
 2. **The piston that was chosen has no drawings and does not fit under the box.** The plan is a ball-screw piston
@@ -169,24 +170,31 @@ named in its entry.
   from Saginaw's STEP (`cad/vendor/enclosure-frame/ef_saginaw.py`, `85ef3962`). `budget-35k/bought.csv` row E1
   (`154942fd`) still says the Saginaw is backordered.
 - **What differs (maker's spec sheet and catalog pages E34-E35):** the Wiegmann's door is held by clamps and a
-  hasp, on a continuous hinge, with a rolled lip around the opening; it mounts on external feet; its collar studs
-  are drawn 0.88 in. from the walls. The Saginaw has two quarter-turn latches, concealed hinges, a formed collar,
-  four mounting holes through its back and studs at 184.15 x 285.75 mm. Neither Wiegmann document gives the wall
-  thickness.
+  hasp, on a continuous hinge, with a rolled lip around the opening; it mounts on external feet. Its collar studs
+  are drawn 0.88 in. inside the edges of its 13 x 9 in. panel, which is 11.24 x 7.24 in. (285.5 x 183.9 mm): the
+  Saginaw's pattern (285.75 x 184.15 mm) to 0.3 mm. The Saginaw has two quarter-turn latches, concealed hinges, a
+  formed collar and four mounting holes through its back. Neither Wiegmann document gives the wall thickness or
+  the studs' thread and collar.
 - **What goes wrong, file by file:**
 
   | What | File, branch, commit | Taken from the Saginaw | On the Wiegmann |
   |---|---|---|---|
   | Six box programs, 41 holes, two latch cutouts | `shop/programs/box_holes.py`, `box/O51001`-`O51006`, PR 504 (`6c14cf4a`) | datums on the door's return; 20.12 mm square cutouts for moved latches; lid switch on the latch-side wall | no latches; clamps and a hasp on that wall |
-  | Deck plate MK-01 | `fab/parts.py`, PR 294 (`fbc41e0a`) | 306 x 245 mm plate on the four studs | studs about 256 x 358 mm apart: wider than the plate both ways (calculated from the catalog; to measure) |
+  | Deck plate MK-01 | `fab/parts.py`, PR 294 (`fbc41e0a`), and the posted programs `O10101`, `O10102`, PR 504 (`74ff6706`) | four Ø5.5 holes with counterbores for "#10 panel studs". The model and the ledger disagree with that for the Saginaw itself: 3/8-16 collar studs, the front two cleared Ø18 under clamp cups, the back two cut off (`cad/ft_model.py` lines 1326-1330, `755ca3e0`; `parts.csv` E1). No clamp cup is in `fab/parts.py` | the same stud pattern by the catalog; thread, collar and height unknown, so neither version of the holes is known to fit (C-01b, corrected: see the note under this table) |
   | Frame rails under the box | `cad/ft_model.py` `rail_dy` (`755ca3e0`); `cad/README.md` line 337 (`c266f224`); Jan 4 list rows B0023, B0376, B0042 | rails 10.50 in. apart under the back's four holes; M6 sealing washers for those screws | feet holes 9.50 in. apart and 17.26 in. along; no back holes |
   | Beam tubes MK-10a/b | PR 504 lathe and rotary programs | length set by the door's height (door pan 27.1 mm proud) | door of another shape |
   | Relief window | `wiring/GAS.md` section 3, PR 506 (`beb60dba`) | "the door's corners lift at +22" mbar: FEA of the Saginaw door on two latches | unknown |
   | Fasteners | `fasteners/schedule.csv`, PR 498 (`38c5f36b`) | joints HINGE, LATCH, STUD | none |
   | Ledger | `parts.csv` E1, `bom-full.csv` B0093, Jan 4 list "E1", "E1 alt", second latch | a conditional re-order of the Saginaw, an alternative box at about $700, a latch | would order a second box and a latch for the wrong one (L05) |
+- **Correction (Dec 29, 00:10 UTC).** This report first said (commit `4faf3e47`) that the Wiegmann's studs are
+  about 256 x 358 mm apart, wider than the deck plate. That was my misreading of the catalog's drawing: its two
+  "0.88 TYP" dimensions run from the optional panel's edge to the stud's center line, not from the box's wall. The
+  pattern is the Saginaw's. What stands is smaller: the deck plate's stud holes are drawn two ways in PR 294, and
+  the Wiegmann's stud thread is unknown. C-01b is now rated later.
 - **How I know:** measured on the files; the maker's two documents. **Second check:** the two documents agree
-  with each other and with a distributor's listing (clamps, 24 lb); the stud and feet arithmetic is in
-  [`working-notes.md`](working-notes.md).
+  with each other and with a distributor's listing (clamps, 24 lb); the stud pattern was re-read on an enlarged
+  render of the catalog's Section Y-Y, and the Saginaw's own 11.25 x 7.25 in. is a 13 x 9 in. panel less 0.875 in.
+  an edge, which is the same construction.
 - **To measure when the box arrives, before anything is cut or the frame is ordered:**
   1. wall and door thickness;
   2. the opening: clear width and length inside the rolled lip, and the lip's height;
@@ -436,7 +444,7 @@ and a note where the record is itself out of date. In short:
 ## Contradictions
 
 71 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
-C-08, and E-01), 35 should-fix, 30 later. Each row gives both places, both values, which is current and why.
+C-08, and E-01), 34 should-fix, 31 later. Each row gives both places, both values, which is current and why.
 
 ## A safe merge order, and what each step raises
 

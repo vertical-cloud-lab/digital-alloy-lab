@@ -18,7 +18,7 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   Door Wall-Mount Clamp 16X12X8 304 Stainless Steel", latches type: clamps, 24 lb) and catalog section E, pages E34-E35
   https://hubbellcdn.com/ohwassets/HCI/Wiegmann/catalog-pages/SectionE_Rev1.pdf : rolled lip around three sides of the
   door and all sides of the opening; door clamps; hasp and staple; poured-in-place gasket; collar studs for a 13 x 9 in.
-  panel (NP1612) drawn 0.88 in. from the walls; EXTERNAL mounting feet, 0.44 in. holes, 0.63 in. beyond each end,
+  panel (NP1612) drawn 0.88 in. from the walls [corrected below: from the panel's edges]; EXTERNAL mounting feet, 0.44 in. holes, 0.63 in. beyond each end,
   F = 1-1/4 in. from each side when W is 12 in. or less; continuous hinge. No gauge in either document; a distributor
   page (mrosupply) says 14 ga.
 - Consequences found on the files:
@@ -28,6 +28,15 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
      switch D4NS-2CF on the front (latch-side) wall at model x 132.0, where the Wiegmann has clamps and a hasp.
   2. fab/parts.py MK-01 deck plate (306 x 245) sits on "the box's four #10 panel studs" at Saginaw's 184.15 x 285.75.
      Wiegmann studs are 0.88 in. from the walls: about 10.1 x 14.1 in. (256 x 358 mm): wider than the deck.
+     CORRECTED Dec 29, 00:10 UTC: wrong. On an enlarged render of the catalog's Section Y-Y the two "0.88 TYP"
+     dimensions run from the optional panel's edge to the stud's center line. With the 13 x 9 in. panel (NP1612)
+     the studs are 11.24 x 7.24 in. apart (285.5 x 183.9 mm), the Saginaw's pattern to 0.3 mm. What I found while
+     re-checking: fab/parts.py (fbc41e0a) drills four 5.5 mm holes for "#10 panel studs" (the estimate in
+     cad/ft_vendor.py: stud=(4.8, 12.7)), and PR 504 has posted programs from it (O10101, O10102, 74ff6706); the
+     model (cad/ft_model.py lines 1326-1330 and 1441-1454, 755ca3e0) and parts.csv E1 follow Saginaw's STEP
+     (ef_saginaw.py, 85ef3962): 3/8-16 collar studs, collar 15.87 mm, 12.7 mm tall, front two cleared 18 mm under
+     two turned clamp cups, back two cut off flush. fab/parts.py has no clamp cup. The Wiegmann's thread and
+     collar are not in its catalog.
   3. cad/ft_model.py rail_dy = 5.25 in.: frame rails under the box's back mounting holes 10.50 in. apart. The Wiegmann
      has no back holes; feet holes are 9.50 in. apart across and 17.26 in. along. The 80/20 frame is not bought.
   4. wiring/GAS.md (PR 506) sets the box relief window 18.5-20 mbar from "the door's corners lift at +22" which is the
