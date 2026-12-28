@@ -90,7 +90,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   ([`checks/gas_checks.py`](checks/gas_checks.py) §1; the gas helper's separate count gave 30 min and 42 CFM).
   A search of all thirteen branches for a duct found none: the only "exhaust hose" parts run from the collector to
   the filter, and the design's own gap list has the row "Where the exhaust goes | Open with Facilities: the exhaust
-  into building exhaust" (PR 294 499a3a4 `video/every-step/GAPS.md:160`).
+  into building exhaust" (PR 294 499a3a4 `video/every-step/GAPS.md:160`). The design's own pressure budget ends
+  the same way: its last row is "HEPA outlet into the room" (`cad/vendor/gas-vacuum/FLOW.md:67`), so no duct's
+  drop is in the numbers the relief was set on.
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
   pressure budget (G-4). Until then, no build flow with a person in the enclosure unless EHS confirms the fresh-air
   rate in writing.
@@ -248,7 +250,15 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   20.7-21.2 std m³ for main flow throughout before heat-up is added. Read after the cold set: the supervisor's own
   simulator gave 26.6 m³ in the box, about 22.4 std m³ (PR 564 1edb6501
   `ablation/results/recoat_control/README.md:26`), and the assumptions audit's recompute expected 23.7 std m³
-  (PR 561 7df1093a `recompute/COMPARISON.md:36`).
+  (PR 561 7df1093a `recompute/COMPARISON.md:36`). The supervisor's own simulated heat-up is shorter than the
+  15-30 min I allowed (9.5 min on the T3, 13.6 min on the Ø40), which puts the total at the low end of my range.
+  That nothing notices an empty cylinder was then run: in PR 510's own simulator, with every argon flow set to
+  zero from one layer on and the supervisor not told, the build goes on scanning in still gas for 5 min (T3) to
+  15 min (Ø40) until the simulated oxygen passes the 1,000 ppm start gate, holds for 10 min and ends in
+  `O2_TIMEOUT` ([`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py)). The oxygen reading is the only
+  thing that reacts, and on the machine that reading needs the box's pressure to push its sample (O-2), so the
+  real delay is longer. The gas-flow and box-pressure checks exist only for the recirculating loop
+  (`control/ftctl/supervisor.py:233-306`).
 - **Smallest fix:** take the second cylinder and the header off the Jan 4 list until EHS answers, and ask EHS now
   for what a T3 build really takes (three cylinders' worth with swaps, or a changeover and a spare). Put a pressure
   switch on the regulator's outlet, wired to a hold (about $50). Bench-test the low-flow-between-scans switch. Leave
@@ -271,7 +281,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   helper's rebuild gave 15.3-18.3 mbar, still without room). At 27 L/min the Ø40 sits near 8.5 mbar.
 - **Smallest fix:** a low-crack check valve (2 mbar or less; then the analyzer needs its pump, O-2) or a housing
   with 3/4 in. ports; measure the clean element at 86 L/min on the bench; and re-set the relief after the Wiegmann
-  door's proof test (G-8). Add the duct's drop (G-1).
+  door's proof test (G-8). Add the duct's drop (G-1). Measure the listed check valve's cracking pressure on the
+  bench when it arrives: the 6.9 mbar (0.1 psi) is a reseller's listing (`FLOW.md:63`; I read the same figure on
+  that listing today), the maker's catalog table gives none, and it is a third of the T3's budget and most of the
+  Ø40's. It is a compressor check valve with a spring, so a higher figure would not be a surprise, and its flow
+  coefficient is assumed.
 - **Who, when:** the gas thread; the housing and check valve are on the Jan 4 list, so decide before then.
 
 ### G-5. Two hand valves that nothing checks (should-fix)
@@ -472,9 +486,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   4. **The vacuum.** It may only be used after its nameplate shows Class II Division 1 Group E and its maker accepts
      AlSi10Mg in writing; neither has been done, it is a dry collector, and it has cleaned up after the atomizer.
      Plan January as brush only.
-  5. **Drying.** The README's own rule is to dry the powder in a vacuum oven and load it dry; no oven is in the plan
-     and the sieve is `later`, so first builds run on powder straight from the sealed container and recovered
-     powder is not re-used.
+  5. **Drying.** The README's own rule is to dry the powder in a vacuum oven and load it dry. No oven is bought,
+     whether a general-purpose one may dry aluminum powder at all is an open question to EHS (EHS-P7;
+     `07a-hopper-fill.md:23-31`), and the sieve is `later`, so first builds run on powder straight from the sealed
+     container and recovered powder is not re-used.
 - **How I know:** read on the procedures (quoted lines checked by me). The scoop's size is on the parts list's own
   row (PR 517 4395741 `parts.csv` S18, "scoop 3 x 8 in."); the dustpan's is from sellers' listings for the listed
   model (S19), found by the depowdering helper and again by my own search. The vacuum's rating is the helper's
@@ -540,7 +555,9 @@ thermocouple to come back within +5 K with the block at the plate's set point (P
 `control/ftctl/config.py:103-105`); my two-mass model gives **5.9 / 8.3 / 10.4 h of layers at absorptivity 0.30 /
 0.45 / 0.60**, and 6-13 h if the plate loses less heat in the dwells, when the cross-flow drops to 5 L/min
 ([`checks/dwell_time.py`](checks/dwell_time.py)). With purge, heat-up, cool-down and vent that is a 10-12 hour
-day with two cylinder swaps in it. Running the block 20 K under the plate brings the layers back to 4.7-6.1 h, as the
+day with two cylinder swaps in it. The fixed part of any build, from the supervisor's own simulated run, is about
+1.3 h: 14-17 min to ready, 43-46 min of cooling to 60 °C at the idle flow, and a 19 min vent if the vent had air
+(G-2); my own estimate of the cooling, 50-80 min with the box at 35-50 °C, is a little longer. Running the block 20 K under the plate brings the layers back to 4.7-6.1 h, as the
 FE and the assumptions audit both say; nobody has set it (`block_offset_K = 0.0`). The assumptions audit's
 "18.5 h" is too long, for a reason given in the comparison below.
 
@@ -604,8 +621,10 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 ## Could not check
 
 - The delivered analyzer: its range code, options and cell age.
-- The Harris 25GX's supply-pressure effect (its catalog sheet gives no number) and the CB75's sheet (which side its
-  tap is on).
+- The Harris 25GX's supply-pressure effect (its catalog sheet gives no number).
+- The exhaust check valve's cracking pressure and flow coefficient on its maker's own sheet (a reseller gives
+  0.1 psi), and which side its 1/8 in. port is on. As a compressor's unloader port it should be on the inlet side,
+  which is the box side here; not confirmed on a drawing.
 - McMaster's pages for the HEPA housing and element (login), so the element's material is PR 517's reading.
 - Whether the enclosure's 337-391 CFM is outside air.
 - The Wiegmann's clear opening and stud pattern (the drawing's dimensions aren't labeled as such).
@@ -785,9 +804,10 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
   arithmetic, and pushed (commit `26fa3fc7`) before any earlier review was opened. What the comparison added is
   marked "added after the comparison" where it sits, and is collected in "Compared with the earlier reviews".
 - **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with two exceptions. Each prints
-  its inputs and where they were read. The exceptions, `supervisor_as_bought.py` and `hopper_stall_sim.py`, run a
-  branch's own supervisor in its own simulator, because O-1, G-2 and P-1 are claims about what that code does; the
-  inputs changed (no percent sensor, the air the breather can pass, a stalled carriage) are mine.
+  its inputs and where they were read. The exceptions, `supervisor_as_bought.py`, `hopper_stall_sim.py` and
+  `cylinder_empty_sim.py`, run a branch's own supervisor in its own simulator, because O-1, G-2, P-1 and part of
+  G-3 are claims about what that code does; the inputs changed (no percent sensor, the air the breather can pass,
+  a stalled carriage, an empty cylinder) are mine.
 - **A second way.** Two helper agents audited the powder side and the gas side separately and cold. Where their
   result and mine agree it is named as the second confirmation; where only one of us found something I re-read the
   files or the maker's sheet myself before listing it. Their ratings were not taken over: several "must-fix"
@@ -811,3 +831,4 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 | [`checks/powder_balance.py`](checks/powder_balance.py) | one hopper fill against a T3 and a Ø40 build |
 | [`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) | runs the supervisors of PR 510, 556 and 562 with no percent sensor, and their vents with the air the breather can pass |
 | [`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py) | runs PR 510's supervisor with the bought stage stalled in a spreading stroke: how many scans fire before it notices |
+| [`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py) | runs PR 510's supervisor with the argon gone mid-build: what notices, and when |
