@@ -89,6 +89,11 @@ head-height range are the two items that touch machining.
     | bar 3 | 288 | 106 (29 %) | 6,036 | 0 |
 
     As planned, every hatch end lies in the 3.5 mm of stock that machining removes.
+
+    ![Vector-end pairs per mm² on the three flat bars with the hatch turned inward, summed over 366 layers](img/inward-seam-t3.png)
+
+    Each layer's seam is a straight line through the lens axis, so over the build the ends fill a fan. Bar 1, nearest
+    the axis, takes the most (`seam_figure.py`).
   - For three upright blanks on the Ø40 (PR 562's first tensile build, my own placement) the seam crosses each 6 × 6 mm
     gauge cross-section on 11 to 12 % of layers, about 120 of the 1,067 layers in the reduced section.
   - This scan path has RTC-style delays and no sky writing (PR 653's `firmware-requirements.md` FW-14: 250 µs on,

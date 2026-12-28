@@ -1,0 +1,192 @@
+{
+ "published": [
+  {
+   "source": "Van der Rest 2025, doi:10.1016/j.msea.2025.148885 (ProX 200)",
+   "P_W": 232.5,
+   "v_mm_s": 1200,
+   "hatch_um": 100,
+   "layer_um": 30,
+   "spot_um": 75,
+   "result": "CT porosity 0.002-0.035 %",
+   "line_J_m": 193.75,
+   "per_dia_W_mm": 3100.0,
+   "ved_J_mm3": 64.58333333333333
+  },
+  {
+   "source": "Patel, arXiv:2105.07920 (AM 400, time-averaged power)",
+   "P_W": 129,
+   "v_mm_s": 786,
+   "hatch_um": 100,
+   "layer_um": 30,
+   "spot_um": 70,
+   "result": "99.54 %",
+   "line_J_m": 164.12213740458014,
+   "per_dia_W_mm": 1842.8571428571427,
+   "ved_J_mm3": 54.70737913486005
+  },
+  {
+   "source": "same",
+   "P_W": 158,
+   "v_mm_s": 688,
+   "hatch_um": 100,
+   "layer_um": 30,
+   "spot_um": 70,
+   "result": "99.98 %",
+   "line_J_m": 229.6511627906977,
+   "per_dia_W_mm": 2257.142857142857,
+   "ved_J_mm3": 76.55038759689923
+  },
+  {
+   "source": "same",
+   "P_W": 180,
+   "v_mm_s": 550,
+   "hatch_um": 100,
+   "layer_um": 30,
+   "spot_um": 70,
+   "result": "99.86 %",
+   "line_J_m": 327.27272727272725,
+   "per_dia_W_mm": 2571.428571428571,
+   "ved_J_mm3": 109.0909090909091
+  },
+  {
+   "source": "same",
+   "P_W": 218,
+   "v_mm_s": 500,
+   "hatch_um": 100,
+   "layer_um": 30,
+   "spot_um": 70,
+   "result": "97.51 % (keyhole)",
+   "line_J_m": 436.0,
+   "per_dia_W_mm": 3114.2857142857138,
+   "ved_J_mm3": 145.33333333333334
+  },
+  {
+   "source": "Englert 2022, doi:10.1016/j.jmatprotec.2021.117331 (no sky writing)",
+   "P_W": 225,
+   "v_mm_s": 1000,
+   "hatch_um": 130,
+   "layer_um": 30,
+   "spot_um": 40,
+   "result": "0.08 % (CT)",
+   "line_J_m": 225.0,
+   "per_dia_W_mm": 5625.0,
+   "ved_J_mm3": 57.69230769230769
+  },
+  {
+   "source": "Kempen 2011 (Concept M1)",
+   "P_W": 200,
+   "v_mm_s": 1400,
+   "hatch_um": 105,
+   "layer_um": 30,
+   "spot_um": 150,
+   "result": "99.4 %",
+   "line_J_m": 142.85714285714286,
+   "per_dia_W_mm": 1333.3333333333335,
+   "ved_J_mm3": 45.35147392290249
+  },
+  {
+   "source": "EOS M280 standard, from Tang's thesis",
+   "P_W": 370,
+   "v_mm_s": 1300,
+   "hatch_um": 190,
+   "layer_um": 30,
+   "spot_um": 100,
+   "result": "the maker's set",
+   "line_J_m": 284.6153846153846,
+   "per_dia_W_mm": 3700.0,
+   "ved_J_mm3": 49.932523616734144
+  }
+ ],
+ "plan": [
+  {
+   "case": "hatch, 255 W on the powder (as the model assumes)",
+   "P_W": 255.0,
+   "v_mm_s": 1250,
+   "line_J_m": 204.0,
+   "per_dia_W_mm_by_defocus_zR": {
+    "0.0": 3346.4566929133857,
+    "0.5": 2993.1618596453873,
+    "1.0": 2366.3022205061625,
+    "1.5": 1856.2801842182864,
+    "2.0": 1496.5809298226936
+   },
+   "defocus_zR_at_leis_floor": 1.34152640651841
+  },
+  {
+   "case": "hatch, 229 W (255 W commanded, best uncoated stack)",
+   "P_W": 229.0,
+   "v_mm_s": 1250,
+   "line_J_m": 183.2,
+   "per_dia_W_mm_by_defocus_zR": {
+    "0.0": 3005.2493438320207,
+    "0.5": 2687.9767288580147,
+    "1.0": 2125.032190180044,
+    "1.5": 1667.012400729363,
+    "2.0": 1343.9883644290073
+   },
+   "defocus_zR_at_leis_floor": 1.1215528987304602
+  },
+  {
+   "case": "hatch, 221 W (255 W commanded, worst uncoated stack)",
+   "P_W": 221.0,
+   "v_mm_s": 1250,
+   "line_J_m": 176.8,
+   "per_dia_W_mm_by_defocus_zR": {
+    "0.0": 2900.262467191601,
+    "0.5": 2594.073611692669,
+    "1.0": 2050.7952577720075,
+    "1.5": 1608.7761596558482,
+    "2.0": 1297.0368058463346
+   },
+   "defocus_zR_at_leis_floor": 1.050181219909249
+  },
+  {
+   "case": "contour, 150 W on the powder",
+   "P_W": 150.0,
+   "v_mm_s": 800,
+   "line_J_m": 187.5,
+   "per_dia_W_mm_by_defocus_zR": {
+    "0.0": 1968.503937007874,
+    "0.5": 1760.683446850228,
+    "1.0": 1391.9424826506838,
+    "1.5": 1091.9295201284037,
+    "2.0": 880.341723425114
+   },
+   "defocus_zR_at_leis_floor": 0.0
+  },
+  {
+   "case": "contour, 130 W (150 W commanded)",
+   "P_W": 130.0,
+   "v_mm_s": 800,
+   "line_J_m": 162.5,
+   "per_dia_W_mm_by_defocus_zR": {
+    "0.0": 1706.0367454068241,
+    "0.5": 1525.9256539368641,
+    "1.0": 1206.3501516305928,
+    "1.5": 946.3389174446166,
+    "2.0": 762.9628269684321
+   },
+   "defocus_zR_at_leis_floor": 0.0
+  },
+  {
+   "case": "contour, 200 W on the powder (suggested coupon)",
+   "P_W": 200.0,
+   "v_mm_s": 800,
+   "line_J_m": 250.0,
+   "per_dia_W_mm_by_defocus_zR": {
+    "0.0": 2624.6719160104985,
+    "0.5": 2347.577929133637,
+    "1.0": 1855.9233102009118,
+    "1.5": 1455.9060268378717,
+    "2.0": 1173.7889645668185
+   },
+   "defocus_zR_at_leis_floor": 0.8498386121338305
+  }
+ ],
+ "tang_with_measured_pool": {
+  "width_um": 158.0,
+  "depth_um": 83.0,
+  "tang_sum": 0.531219884780404,
+  "worst_within_scatter": 0.6380183899418277
+ }
+}
