@@ -22,8 +22,8 @@ C_PVC = 1.4e3 * 1.05e3                     # kg/m3 * J/kgK = 1.47e6 J/m3K
 K_PVC = 0.17                               # W/mK
 
 def wire(awg):
-    d = {18: 1.024e-3, 14: 1.628e-3, 12: 2.053e-3, 10: 2.588e-3}[awg]     # bare diameter, m
-    wall = 0.79e-3                                                         # UL 1015 / MTW 30 mil wall
+    d = {20: 0.812e-3, 18: 1.024e-3, 14: 1.628e-3, 12: 2.053e-3, 10: 2.588e-3}[awg]     # bare diameter, m
+    wall = 0.4e-3 if awg == 20 else 0.79e-3     # UL 1015 / MTW 30 mil wall; a control cable's core is about 0.4 mm
     return d, d + 2 * wall
 
 def transient(awg, amps, t_amb, h, t_end=3600.0):
@@ -78,7 +78,22 @@ for name, amps in cases.items():
 # the 24 V control supply's own fault through 201-2 alone: 11 A continuous, 15 A for 3 s at a time
 res["control_fault_201-2"] = {"11 A, 18 AWG in a duct": transient(18, 11.0, 45.0, 8.0),
                               "15 A, 18 AWG in a duct": transient(18, 15.0, 45.0, 8.0)}
+# The earth leg outside the cabinet. The only drawn earth conductor from the frame to the cabinet's PE is the green/
+# yellow core of the 18-core 20 AWG trunk (core-maps.csv: j1_trunk G/Y, "J1's PE terminal -> the gantry's frame").
+# Its share of the fault current is not known (the static-bonding wires and the building's earth are in parallel), so
+# three shares are run. The core is treated as alone in still air (h 10), which is kinder than inside a jacket.
+res["earth_core_20AWG"] = {}
+for share in (1.0, 0.7, 0.4):
+    for amps in (28.4, 36.5):
+        res["earth_core_20AWG"]["%.0f %% of %.1f A" % (share * 100, amps)] = dict(
+            transient=transient(20, amps * share, 25.0, 10.0), adiabatic=adiabatic(20, amps * share))
 json.dump(res, open(OUT, "w"), indent=1)
+print("20 AWG green/yellow core of the trunk cable (the frame's only drawn earth), by its share of the fault current")
+for k, v in res["earth_core_20AWG"].items():
+    t = v["transient"]
+    print("   %-18s 105 C after %s s, 160 C after %s s, after 1 h: %s C%s; adiabatic 160 C after %s s" % (
+        k, t["t_to_105C_s"], t["t_to_160C_s"], t["conductor_C_at_end"],
+        (", copper melts at %s s" % t["copper_melts_s"]) if t["copper_melts_s"] else "", v["adiabatic"]["t_to_160C_s"]))
 for name, c in res["cases"].items():
     print(name)
     for k, v in c.items():

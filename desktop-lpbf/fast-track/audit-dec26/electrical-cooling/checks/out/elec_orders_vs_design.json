@@ -1,0 +1,508 @@
+{
+ "missing": [
+  {
+   "src": "PR 506 W01",
+   "phase": "now",
+   "pn": "L602018-1",
+   "vendor": "AutomationDirect",
+   "qty": "24",
+   "usd": "126.24",
+   "what": "18-core control cable, 20 AWG, unshielded, oil-resistant (Lapp OLFLEX 190 18C): the interlock station, the J1 gantry trunk and the lid switch, cut from one 24 ft length",
+   "replaces": "B0425",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0425"
+   ]
+  },
+  {
+   "src": "PR 506 W03",
+   "phase": "now",
+   "pn": "H11131603-1",
+   "vendor": "AutomationDirect",
+   "qty": "40",
+   "usd": "36.40",
+   "what": "SJOOW 16/3 cord for the four valve cables G-01 to G-04 (DIN plugs), 40 ft",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W04",
+   "phase": "now",
+   "pn": "BMSPX-23-W",
+   "vendor": "AutomationDirect",
+   "qty": "2",
+   "usd": "23.00",
+   "what": "M20 x 1.5 cable glands, 10-14 mm, locknut included (Bimed), 5/pk",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W06",
+   "phase": "now",
+   "pn": "3044636",
+   "vendor": "Digi-Key",
+   "qty": "17",
+   "usd": "48.96",
+   "what": "Double-level feed-through terminal block, 2.5 mm2 (Phoenix UTTB 2,5): X4, 32 positions on 16 blocks + 1 spare",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W07",
+   "phase": "now",
+   "pn": "3047455",
+   "vendor": "Digi-Key",
+   "qty": "2",
+   "usd": "2.26",
+   "what": "End plate for X4 (Phoenix D-UTTB 2,5, blue; the gray 3074376 is out of stock)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W08",
+   "phase": "now",
+   "pn": "HW1B-M1F10-W",
+   "vendor": "RS",
+   "qty": "1",
+   "usd": "6.86",
+   "what": "START push button, white, flush, 1 NO (IDEC HW1B-M1F10-W), the station's fifth hole",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W09",
+   "phase": "now",
+   "pn": "US232R-100-BULK",
+   "vendor": "Digi-Key",
+   "qty": "1",
+   "usd": "34.80",
+   "what": "USB to RS-232 cable for the laser's serial port (FTDI US232R-100, 1 m, DB9 male) and a 6 ft DB9 M-F extension",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W10",
+   "phase": "now",
+   "pn": "ASEL620P",
+   "vendor": "Digi-Key",
+   "qty": "1",
+   "usd": "22.63",
+   "what": "NEMA L6-20P plug, 20 A 250 V, for the laser's cord (Facilities' new 208 V circuit; L6-20R suggested, Facilities picks)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W11",
+   "phase": "now",
+   "pn": "E-81-SS (inferred)",
+   "vendor": "O'Keefe Controls",
+   "qty": "1",
+   "usd": "30.00",
+   "what": "Flow cap: O'Keefe No. 81 metal orifice, E type (1/4 NPT male hex nipple), 303 SS, right after the regulator",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W12",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(class part, not chosen)",
+   "qty": "1",
+   "usd": "40.00",
+   "what": "40 psig line relief after the regulator: brass 1/4 NPT ASME pop-safety valve, preset, for inert gas",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W13",
+   "phase": "now",
+   "pn": "2010",
+   "vendor": "Global Test Supply",
+   "qty": "1",
+   "usd": "79.00",
+   "what": "Box pressure gauge: Dwyer Magnehelic 2010, 0-10 in. w.c., on the gas panel",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W14",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(not chosen)",
+   "qty": "1",
+   "usd": "15.00",
+   "what": "Box tap and gauge line: 1/8 NPT brass bulkhead with a 3/16 in. barb on the back wall, 5 ft of 3/16 in. ID tubing (the Magnehelic ships with its 1/8 NPT tubing adapters)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W15",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(not chosen)",
+   "qty": "1",
+   "usd": "30.00",
+   "what": "Purge branch to the diffuser: a 3/8 in. brass compression union tee and a 3/8 in. brass ball valve (the GAS.md 3-way valve's job, split in two)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 506 W16",
+   "phase": "now",
+   "pn": "XB5AG21 + 2 x ZBE101",
+   "vendor": "Digi-Key",
+   "qty": "1",
+   "usd": "114.51",
+   "what": "Key switch, 2 positions, maintained, key out in both (Schneider XB5AG21) + 2 x ZBE101 NO blocks: 3 NO",
+   "replaces": "B0435",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0435"
+   ]
+  },
+  {
+   "src": "PR 506 W17",
+   "phase": "now",
+   "pn": "FB3W-512Z",
+   "vendor": "RS",
+   "qty": "1",
+   "usd": "57.59",
+   "what": "Station box, 5 holes for 22 mm operators (IDEC FB3W-512Z): E-stop, key, RESET, START, EMISSION",
+   "replaces": "B0426",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0426"
+   ]
+  },
+  {
+   "src": "PR 506 W21",
+   "phase": "now",
+   "pn": "D4NS-4CF",
+   "vendor": "Sager",
+   "qty": "3",
+   "usd": "209.34",
+   "what": "Safety door switch Omron D4NS-4CF (2NC/1NO, M20 entry) x 3: the lid and the beam tube's two half-shells",
+   "replaces": "B0433",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0433"
+   ]
+  },
+  {
+   "src": "PR 506 W24",
+   "phase": "now",
+   "pn": "3022218",
+   "vendor": "Digi-Key",
+   "qty": "10",
+   "usd": "12.30",
+   "what": "DIN rail end bracket Phoenix CLIPFIX 35 x 10",
+   "replaces": "B0370",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0370"
+   ]
+  },
+  {
+   "src": "PR 506 W25",
+   "phase": "now",
+   "pn": "0801733",
+   "vendor": "Digi-Key",
+   "qty": "1",
+   "usd": "13.94",
+   "what": "DIN rail 35 x 7.5, perforated, 2 m (Phoenix NS 35/7.5): rails B, C, D (1.171 m)",
+   "replaces": "B0372",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0372"
+   ]
+  },
+  {
+   "src": "PR 506 W26",
+   "phase": "now",
+   "pn": "1201730",
+   "vendor": "RS",
+   "qty": "1",
+   "usd": "8.49",
+   "what": "DIN rail 35 x 15, perforated, 1.5 mm, 2 m (Phoenix NS 35/15): rail A (480 mm), as #408 asks",
+   "replaces": "B0371",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0371"
+   ]
+  },
+  {
+   "src": "PR 506 W28",
+   "phase": "now",
+   "pn": "LTV-847 + passives",
+   "vendor": "Digi-Key (parts); BYU (build)",
+   "qty": "1",
+   "usd": "35.00",
+   "what": "BYU-built Pi input board: 12 opto inputs (3 x Lite-On LTV-847, 4.7 kohm 0.5 W, 1N4148, LEDs), a 2 x 20 header and ribbon to the Pi, screw terminals for the 12 inputs and the Pi's 8 outputs (X5), on perfboard and a printed DIN carrier",
+   "replaces": "B0369",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0369"
+   ]
+  },
+  {
+   "src": "PR 506 W29",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(stock; BYU shop)",
+   "qty": "1",
+   "usd": "30.00",
+   "what": "BYU-built dead-weight pallet relief on the door's top: stock for the body, cap and pallet (drawings/relief-*)",
+   "replaces": "B0101",
+   "on": [],
+   "old_rows_still_listed": [
+    "B0101"
+   ]
+  },
+  {
+   "src": "PR 506 W39",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(not chosen)",
+   "qty": "1",
+   "usd": "4.00",
+   "what": "Hex nipple joining G-01's outlet to the main needle valve: brass, 1/4 NPT male x male",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 H2b",
+   "phase": "now",
+   "pn": "FAZ-B20-1-NA-L-SP",
+   "vendor": "AutomationDirect",
+   "qty": "1",
+   "usd": "29.00",
+   "what": "Eaton FAZ-B20-1-NA-L-SP miniature circuit breaker, 1-pole 20 A, B curve, UL 489, 240 VAC, 48 VDC (F1: the HRP-600-24's +V, ahead of the heater bus)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 C6",
+   "phase": "now",
+   "pn": "FAZ-C15-2-NA-L",
+   "vendor": "AutomationDirect",
+   "qty": "1",
+   "usd": "59.00",
+   "what": "Eaton FAZ-C15-2-NA-L miniature circuit breaker, 2-pole 15 A, C curve, UL 489, 240 VAC (Q1 main)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 C6",
+   "phase": "now",
+   "pn": "FAZ-C6-1-NA-L-SP",
+   "vendor": "AutomationDirect",
+   "qty": "2",
+   "usd": "29.00",
+   "what": "Eaton FAZ-C6-1-NA-L-SP miniature circuit breaker, 1-pole 6 A, C curve, UL 489, 240 VAC (Q2 +-15 V supplies, Q3 24 V control)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 H2b",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(various)",
+   "qty": "1",
+   "usd": "15.00",
+   "what": "10 AWG lead, HRP-600-24 to F1: UL 1015 or MTW, 105 C, stranded, red and black, about 1 m each",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 L10",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(various)",
+   "qty": "1",
+   "usd": "65.00",
+   "what": "Fittings for the chiller's hookup: two Rp1/2 (BSPP) x 1/2 in. NPT adapters, two tees and nipples, two 3/4 x 1/2 in. reducing bushings for the 3/4 in. bypass ball valve (B0345), 1/2 in. NPT x 3/8 in. barbs, branch tees, hose clamps and PTFE tape",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 L10",
+   "phase": "now",
+   "pn": "",
+   "vendor": "(any)",
+   "qty": "1",
+   "usd": "10.00",
+   "what": "Distilled water, 5 gal: the chiller's first fill (its 12 L tank and the lines, about 14 L)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  },
+  {
+   "src": "PR 500 C6",
+   "phase": "now",
+   "pn": "H11131203-1",
+   "vendor": "AutomationDirect",
+   "qty": "20",
+   "usd": "2.04",
+   "what": "Portable cord SJOOW 12/3 (Helukabel, 300 V), 20 ft (the minimum cut): the laser's 208 V cord (about 3 m) and the cabinet's 1 m mains cord, in place of 20 ft of 14/3 (B0357)",
+   "replaces": "",
+   "on": [],
+   "old_rows_still_listed": []
+  }
+ ],
+ "found": [
+  {
+   "src": "PR 506 W02",
+   "phase": "now",
+   "pn": "A3092012-1",
+   "vendor": "AutomationDirect",
+   "qty": "30",
+   "usd": "115.20",
+   "what": "12-core shielded control cable, 20 AWG (LUTZE Silflex): laser status, room O2 monitor, AO3000 (with its alarm relay) and the scan controller's STATUS IN, 30 ft",
+   "replaces": "",
+   "on": [
+    "jan4.csv",
+    "jan4-changes"
+   ]
+  },
+  {
+   "src": "PR 506 W05",
+   "phase": "now",
+   "pn": "BMSPX-21-W",
+   "vendor": "AutomationDirect",
+   "qty": "1",
+   "usd": "6.25",
+   "what": "M16 x 1.5 cable glands, 5-10 mm, locknut included (Bimed), 5/pk: one more pack with B0384's two",
+   "replaces": "",
+   "on": [
+    "jan4.csv"
+   ]
+  },
+  {
+   "src": "PR 506 W18",
+   "phase": "now",
+   "pn": "G9SE-201 (Newark 44AC2478)",
+   "vendor": "Newark",
+   "qty": "1",
+   "usd": "202.56",
+   "what": "Safety relay Omron G9SE-201 (the same part)",
+   "replaces": "B0430",
+   "on": [
+    "jan4.csv",
+    "jan4-changes"
+   ]
+  },
+  {
+   "src": "PR 506 W19",
+   "phase": "now",
+   "pn": "HW1P-1FQD-R-24V",
+   "vendor": "Newark",
+   "qty": "1",
+   "usd": "26.93",
+   "what": "EMISSION pilot light IDEC HW1P-1FQD-R-24V (the same part)",
+   "replaces": "B0436",
+   "on": [
+    "jan4.csv"
+   ]
+  },
+  {
+   "src": "PR 506 W20",
+   "phase": "now",
+   "pn": "HW1B-M1F10-S",
+   "vendor": "RS",
+   "qty": "1",
+   "usd": "15.03",
+   "what": "RESET push button IDEC HW1B-M1F10-S (the same part)",
+   "replaces": "B0434",
+   "on": [
+    "jan4.csv"
+   ]
+  },
+  {
+   "src": "PR 506 W22",
+   "phase": "now",
+   "pn": "D4DS-K1",
+   "vendor": "RS",
+   "qty": "2",
+   "usd": "25.18",
+   "what": "Operation key Omron D4DS-K1 x 2 (the same part)",
+   "replaces": "B0432",
+   "on": [
+    "jan4.csv",
+    "jan4-changes"
+   ]
+  },
+  {
+   "src": "PR 506 W23",
+   "phase": "now",
+   "pn": "D4DS-K1",
+   "vendor": "RS",
+   "qty": "1",
+   "usd": "12.59",
+   "what": "Operation key Omron D4DS-K1, the third (the beam tube's second half-shell)",
+   "replaces": "",
+   "on": [
+    "jan4.csv",
+    "jan4-changes"
+   ]
+  },
+  {
+   "src": "PR 506 W27",
+   "phase": "now",
+   "pn": "DN-24J2Y",
+   "vendor": "AutomationDirect",
+   "qty": "1",
+   "usd": "33.00",
+   "what": "Terminal block jumpers DN-24J2Y, one pack of 5 (the 5 the strips need, no spares)",
+   "replaces": "B0405",
+   "on": [
+    "jan4.csv"
+   ]
+  },
+  {
+   "src": "PR 506 W38",
+   "phase": "now",
+   "pn": "7833K76",
+   "vendor": "McMaster-Carr",
+   "qty": "1",
+   "usd": "41.68",
+   "what": "Main needle valve on the T3's branch, between G-01 and tee B (GAS.md section 1): the same valve as the low-flow branch's B0263, Cv 0.42, held by its bonnet nut through the panel's hole P3",
+   "replaces": "",
+   "on": [
+    "jan4.csv"
+   ]
+  },
+  {
+   "src": "PR 500 C6",
+   "phase": "now",
+   "pn": "0701327",
+   "vendor": "Fastenal",
+   "qty": "1",
+   "usd": "23.76",
+   "what": "Laser supply plug, NEMA L6-20P locking, 20 A 250 V, 2-pole 3-wire (Bryant), on the laser's 12/3 cord for Facilities' 208 V circuit A receptacle (L6-20R suggested)",
+   "replaces": "",
+   "on": [
+    "jan4.csv",
+    "jan4-changes"
+   ]
+  }
+ ],
+ "skipped": 38
+}

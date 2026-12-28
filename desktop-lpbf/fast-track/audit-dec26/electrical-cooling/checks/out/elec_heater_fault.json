@@ -217,5 +217,127 @@
    "t_to_250C_s": null,
    "copper_melts_s": null
   }
+ },
+ "earth_core_20AWG": {
+  "100 % of 28.4 A": {
+   "transient": {
+    "awg": 20,
+    "amps": 28.4,
+    "ambient_C": 25.0,
+    "h_W_m2K": 10.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 10.3,
+    "t_to_160C_s": 16.7,
+    "t_to_250C_s": 26.2,
+    "copper_melts_s": 80.3
+   },
+   "adiabatic": {
+    "awg": 20,
+    "amps": 28.4,
+    "S_mm2": 0.518,
+    "k": 115.0,
+    "t_to_160C_s": 4.4
+   }
+  },
+  "100 % of 36.5 A": {
+   "transient": {
+    "awg": 20,
+    "amps": 36.5,
+    "ambient_C": 25.0,
+    "h_W_m2K": 10.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 5.9,
+    "t_to_160C_s": 9.5,
+    "t_to_250C_s": 14.7,
+    "copper_melts_s": 42.3
+   },
+   "adiabatic": {
+    "awg": 20,
+    "amps": 36.5,
+    "S_mm2": 0.518,
+    "k": 115.0,
+    "t_to_160C_s": 2.7
+   }
+  },
+  "70 % of 28.4 A": {
+   "transient": {
+    "awg": 20,
+    "amps": 19.88,
+    "ambient_C": 25.0,
+    "h_W_m2K": 10.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 23.0,
+    "t_to_160C_s": 38.9,
+    "t_to_250C_s": 64.5,
+    "copper_melts_s": 282.7
+   },
+   "adiabatic": {
+    "awg": 20,
+    "amps": 19.88,
+    "S_mm2": 0.518,
+    "k": 115.0,
+    "t_to_160C_s": 9.0
+   }
+  },
+  "70 % of 36.5 A": {
+   "transient": {
+    "awg": 20,
+    "amps": 25.549999999999997,
+    "ambient_C": 25.0,
+    "h_W_m2K": 10.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 13.0,
+    "t_to_160C_s": 21.3,
+    "t_to_250C_s": 33.7,
+    "copper_melts_s": 108.7
+   },
+   "adiabatic": {
+    "awg": 20,
+    "amps": 25.549999999999997,
+    "S_mm2": 0.518,
+    "k": 115.0,
+    "t_to_160C_s": 5.4
+   }
+  },
+  "40 % of 28.4 A": {
+   "transient": {
+    "awg": 20,
+    "amps": 11.36,
+    "ambient_C": 25.0,
+    "h_W_m2K": 10.0,
+    "conductor_C_at_end": 161.0,
+    "t_to_105C_s": 108.8,
+    "t_to_160C_s": 583.2,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "adiabatic": {
+    "awg": 20,
+    "amps": 11.36,
+    "S_mm2": 0.518,
+    "k": 115.0,
+    "t_to_160C_s": 27.5
+   }
+  },
+  "40 % of 36.5 A": {
+   "transient": {
+    "awg": 20,
+    "amps": 14.600000000000001,
+    "ambient_C": 25.0,
+    "h_W_m2K": 10.0,
+    "conductor_C_at_end": 367.0,
+    "t_to_105C_s": 49.5,
+    "t_to_160C_s": 93.7,
+    "t_to_250C_s": 200.6,
+    "copper_melts_s": null
+   },
+   "adiabatic": {
+    "awg": 20,
+    "amps": 14.600000000000001,
+    "S_mm2": 0.518,
+    "k": 115.0,
+    "t_to_160C_s": 16.6
+   }
+  }
  }
 }

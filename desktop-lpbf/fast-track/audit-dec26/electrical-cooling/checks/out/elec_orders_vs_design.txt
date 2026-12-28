@@ -1,0 +1,51 @@
+'now' rows: 39; on PR 294's lists by part number: 10; not found: 29; rows of another phase skipped: 38
+
+NOT on jan4.csv, the change files or bought.csv (by part number):
+  PR 506 W01     AutomationDirect   L602018-1                  qty 24    $126.24   [list still has B0425] 18-core control cable, 20 AWG, unshielded, oil-resistant (Lapp OLFLEX 190 18C): the interlock s
+  PR 506 W03     AutomationDirect   H11131603-1                qty 40    $36.40    SJOOW 16/3 cord for the four valve cables G-01 to G-04 (DIN plugs), 40 ft
+  PR 506 W04     AutomationDirect   BMSPX-23-W                 qty 2     $23.00    M20 x 1.5 cable glands, 10-14 mm, locknut included (Bimed), 5/pk
+  PR 506 W06     Digi-Key           3044636                    qty 17    $48.96    Double-level feed-through terminal block, 2.5 mm2 (Phoenix UTTB 2,5): X4, 32 positions on 16 bl
+  PR 506 W07     Digi-Key           3047455                    qty 2     $2.26     End plate for X4 (Phoenix D-UTTB 2,5, blue; the gray 3074376 is out of stock)
+  PR 506 W08     RS                 HW1B-M1F10-W               qty 1     $6.86     START push button, white, flush, 1 NO (IDEC HW1B-M1F10-W), the station's fifth hole
+  PR 506 W09     Digi-Key           US232R-100-BULK            qty 1     $34.80    USB to RS-232 cable for the laser's serial port (FTDI US232R-100, 1 m, DB9 male) and a 6 ft DB9
+  PR 506 W10     Digi-Key           ASEL620P                   qty 1     $22.63    NEMA L6-20P plug, 20 A 250 V, for the laser's cord (Facilities' new 208 V circuit; L6-20R sugge
+  PR 506 W11     O'Keefe Controls   E-81-SS (inferred)         qty 1     $30.00    Flow cap: O'Keefe No. 81 metal orifice, E type (1/4 NPT male hex nipple), 303 SS, right after t
+  PR 506 W12     (class part, not c                            qty 1     $40.00    40 psig line relief after the regulator: brass 1/4 NPT ASME pop-safety valve, preset, for inert
+  PR 506 W13     Global Test Supply 2010                       qty 1     $79.00    Box pressure gauge: Dwyer Magnehelic 2010, 0-10 in. w.c., on the gas panel
+  PR 506 W14     (not chosen)                                  qty 1     $15.00    Box tap and gauge line: 1/8 NPT brass bulkhead with a 3/16 in. barb on the back wall, 5 ft of 3
+  PR 506 W15     (not chosen)                                  qty 1     $30.00    Purge branch to the diffuser: a 3/8 in. brass compression union tee and a 3/8 in. brass ball va
+  PR 506 W16     Digi-Key           XB5AG21 + 2 x ZBE101       qty 1     $114.51   [list still has B0435] Key switch, 2 positions, maintained, key out in both (Schneider XB5AG21) + 2 x ZBE101 NO blocks
+  PR 506 W17     RS                 FB3W-512Z                  qty 1     $57.59    [list still has B0426] Station box, 5 holes for 22 mm operators (IDEC FB3W-512Z): E-stop, key, RESET, START, EMISSION
+  PR 506 W21     Sager              D4NS-4CF                   qty 3     $209.34   [list still has B0433] Safety door switch Omron D4NS-4CF (2NC/1NO, M20 entry) x 3: the lid and the beam tube's two hal
+  PR 506 W24     Digi-Key           3022218                    qty 10    $12.30    [list still has B0370] DIN rail end bracket Phoenix CLIPFIX 35 x 10
+  PR 506 W25     Digi-Key           0801733                    qty 1     $13.94    [list still has B0372] DIN rail 35 x 7.5, perforated, 2 m (Phoenix NS 35/7.5): rails B, C, D (1.171 m)
+  PR 506 W26     RS                 1201730                    qty 1     $8.49     [list still has B0371] DIN rail 35 x 15, perforated, 1.5 mm, 2 m (Phoenix NS 35/15): rail A (480 mm), as #408 asks
+  PR 506 W28     Digi-Key (parts);  LTV-847 + passives         qty 1     $35.00    [list still has B0369] BYU-built Pi input board: 12 opto inputs (3 x Lite-On LTV-847, 4.7 kohm 0.5 W, 1N4148, LEDs), a
+  PR 506 W29     (stock; BYU shop)                             qty 1     $30.00    [list still has B0101] BYU-built dead-weight pallet relief on the door's top: stock for the body, cap and pallet (draw
+  PR 506 W39     (not chosen)                                  qty 1     $4.00     Hex nipple joining G-01's outlet to the main needle valve: brass, 1/4 NPT male x male
+  PR 500 H2b     AutomationDirect   FAZ-B20-1-NA-L-SP          qty 1     $29.00    Eaton FAZ-B20-1-NA-L-SP miniature circuit breaker, 1-pole 20 A, B curve, UL 489, 240 VAC, 48 VD
+  PR 500 C6      AutomationDirect   FAZ-C15-2-NA-L             qty 1     $59.00    Eaton FAZ-C15-2-NA-L miniature circuit breaker, 2-pole 15 A, C curve, UL 489, 240 VAC (Q1 main)
+  PR 500 C6      AutomationDirect   FAZ-C6-1-NA-L-SP           qty 2     $29.00    Eaton FAZ-C6-1-NA-L-SP miniature circuit breaker, 1-pole 6 A, C curve, UL 489, 240 VAC (Q2 +-15
+  PR 500 H2b     (various)                                     qty 1     $15.00    10 AWG lead, HRP-600-24 to F1: UL 1015 or MTW, 105 C, stranded, red and black, about 1 m each
+  PR 500 L10     (various)                                     qty 1     $65.00    Fittings for the chiller's hookup: two Rp1/2 (BSPP) x 1/2 in. NPT adapters, two tees and nipple
+  PR 500 L10     (any)                                         qty 1     $10.00    Distilled water, 5 gal: the chiller's first fill (its 12 L tank and the lines, about 14 L)
+  PR 500 C6      AutomationDirect   H11131203-1                qty 20    $2.04     Portable cord SJOOW 12/3 (Helukabel, 300 V), 20 ft (the minimum cut): the laser's 208 V cord (a
+
+  sum of the priced missing rows: about $1,189
+
+Found:
+  PR 506 W02     A3092012-1                 on jan4.csv, jan4-changes
+  PR 506 W05     BMSPX-21-W                 on jan4.csv
+  PR 506 W18     G9SE-201 (Newark 44AC2478) on jan4.csv, jan4-changes
+  PR 506 W19     HW1P-1FQD-R-24V            on jan4.csv
+  PR 506 W20     HW1B-M1F10-S               on jan4.csv
+  PR 506 W22     D4DS-K1                    on jan4.csv, jan4-changes
+  PR 506 W23     D4DS-K1                    on jan4.csv, jan4-changes
+  PR 506 W27     DN-24J2Y                   on jan4.csv
+  PR 506 W38     7833K76                    on jan4.csv
+  PR 500 C6      0701327                    on jan4.csv, jan4-changes
+
+Q1, the main breaker:
+  PR 294 jan4.csv                  FAZ-C20-2: yes  FAZ-C15-2: no   FAZ-B20 (F1): no
+  PR 500 install/bom-rows.csv      FAZ-C20-2: yes  FAZ-C15-2: yes  FAZ-B20 (F1): yes
+  PR 506 wiring/out/bom-rows.csv   FAZ-C20-2: no   FAZ-C15-2: no   FAZ-B20 (F1): no

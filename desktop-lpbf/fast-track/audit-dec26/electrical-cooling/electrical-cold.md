@@ -9,8 +9,16 @@ Branches read: PR 294 `499a3a4`, PR 500 `7fdcf98`, PR 506 `2837a3a`, PR 510 `bda
 PR 653 `43c39a4`. Every listed head matched the commit in the task.
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
-`elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`. Makers' sheets read for this pass are
-listed at the end.
+`elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
+`elec_node_pieces.py`, `elec_orders_vs_design.py`. Makers' sheets read for this pass are listed at the end.
+
+**Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
+cabinet's parts in hand about Jan 7 and the wiring step's late date at Jan 19, so the wire list's changes have a
+little longer than the break plan suggests; the order's changes do not.
+
+E9 and E10, and the paragraphs marked "blind check", were added later the same evening, still before I opened the
+earlier reviews. The blind check is a second reader who was given six questions and the design files, not my
+findings; its report is summarized at the end.
 
 ## Findings
 
@@ -32,12 +40,21 @@ listed at the end.
   make `201-2` 14 AWG (the size of G1's own leads; README §1.2 already cuts it from 14 AWG stock for its color). In
   the same model 10 AWG stays under 105 °C at 36.5 A for an hour.
 - **Two more things on the same path** (measured on the wire list):
-  - No wire joins the cabinet's PE to the frame or the box (`PE-1` to `PE-6` stay inside the cabinet). The fault
-    current gets back through the box's static-grounding wire (S17) and the building's earth, which were not chosen
-    to carry 30 A. Add a 10 AWG green/yellow bond from the panel's PE stud to the frame and to the box.
+  - No earth conductor sized for this fault joins the cabinet's PE to the frame or the box (`PE-1` to `PE-6` stay
+    inside the cabinet). What is drawn (`wiring/out/core-maps.csv`) is the green/yellow core of each field cable:
+    20 AWG to the gantry's frame in the 18-core trunk ("the gantry is bonded anyway; this is a second path"),
+    16 AWG to the valve bodies and the gas panel's plate, and the instruments' own. None goes to the box. The fault
+    current divides between those cores and the static-grounding wires (S17) with the building's earth. If the
+    20 AWG core takes most of it, it passes 160 °C in 10 to 40 s (calculated, `elec_heater_fault.py`), inside the
+    jacket that carries both of the G9SE's input channels. Add a 10 AWG green/yellow bond from the panel's PE stud
+    to the frame and to the box.
   - If `201-2` burns open, the only paths left from PE to the control 0 V are USB grounds: the PC to the scan
     controller, and the Pi to the USB-RS485 adapter (see S1 in [`scan-io-cold.md`](scan-io-cold.md)).
 - **Who and when:** whoever regenerates the wire list (PR 506), before the cabinet is wired (Jan 5–7).
+- **Blind check:** agrees. It traced the same loop, got 28.35 to 36.45 A from Mean Well's sheet, and with its own
+  thermal model put the 18 AWG wires past 105 °C in 13 to 25 s and past 160 °C in 29 to 86 s, alone in free air.
+  From Eaton's catalog it read the FAZ-B20's trip points: at the supply's lower limit the breaker is "not
+  guaranteed to trip at all" in a 25 °C cabinet. It also found the 20 AWG earth core above, which I had missed.
 
 ### E2. Two Pi inputs sit on the analog HAT's reset and interrupt pins (should-fix)
 
@@ -53,8 +70,9 @@ listed at the end.
     the state all through the purge, the line sits high or half-way, depending on the HAT's own pull-down, which
     MCC doesn't publish. If the HAT reads that as high, it is held in reset and none of the three oxygen
     instruments can be read until the laser emits.
-  - *GPIO 20.* The HAT's output and the LIMIT_OK opto drive the same line. LIMIT_OK may then read "not OK" with the
-    limit healthy, which blocks heating.
+  - *GPIO 20.* The HAT's output and the LIMIT_OK opto drive the same line. If the HAT holds it high, LIMIT_OK
+    reads "not OK" with the limit healthy, which blocks heating. If it holds it low, LIMIT_OK reads "OK" with K2
+    dropped: K2 still cuts the heaters in hardware, but the supervisor's view is wrong.
 
   The reservation is the maker's; what exactly happens is suspected, not shown, because it depends on the HAT's
   circuit. In normal use the library leaves both pins alone: it drives them only in
@@ -76,6 +94,10 @@ listed at the end.
 
   Change the wire list, `io-list.csv`, `pinode.py` and its tests together.
 - **Who and when:** PR 506's and PR 556's owners, before the opto board is built and the cabinet wired (Jan 5–7).
+- **Blind check:** agrees: same two pins, from the same table of MCC's specification and the same lines of the
+  library, found without my notes. It also could not find the HAT's own pull-down or the IRQ pin's idle level, so
+  the effect stays "suspected". A five-minute bench test settles it before the opto board is built: with the
+  MCC 128 on a Pi, pull GPIO 16 to 3.3 V through 10 kΩ and see whether the board still answers.
 - **Also on these pins (later):** GPIO 2 and 3 carry the Pi's fixed 1.8 kΩ pull-ups, so those two optos must sink
   1.4 to 1.8 mA where the LTV-847's guaranteed 2.4 mA is at 5 V across it, not saturated. If WATER_OK or LID_CLOSED
   reads "not OK" with the input on, halve that channel's 4.7 kΩ input resistor. The error is in the safe direction.
@@ -105,6 +127,10 @@ listed at the end.
   the minimum must stay at or above 15.0 V and PWROK at 1. Only if the first marks show dither, fit two linear 15 V
   supplies (about $400, a week).
 - **Who and when:** the order goes as planned on Jan 4; the set point and bond at cabinet wiring; the scope check at S1.
+- **Blind check:** agrees on the set point and the floating midpoint. With its own resistances (76.9 mΩ a loop,
+  plus 10 mΩ a leg for contacts) the head sees 14.4 to 14.5 V from 15.00 V and 14.7 to 14.85 V from 15.31 V at
+  6 A; it puts the window for the set point at 15.8 to 16.2 V. It could not get a SCANLAB manual, so the ripple
+  limit and the "GND to PE" rule rest on my reading alone (the hurrySCAN 10 manual, fetched twice).
 
 ### E4. PR 500 and PR 506 draw two different heater buses, and the wire list is the older one (should-fix)
 
@@ -120,7 +146,16 @@ listed at the end.
 - **Smallest fix:** regenerate the wire list from PR 500's bus; put a 5 A fuse terminal on each heater pair in place
   of X3:1–4 and 9–12 (eight positions; rail C has 14.2 mm free, so check the width), or eight in-line fuses at the
   box.
+  Phoenix UT 4-HESI (5X20), part 3046032, is one that fits: 6.2 mm pitch against the DN-T12-A's 6 mm, so eight
+  add about 2 mm to rail C; 6.3 A, up to 6 mm² wire; 6,394 in stock at Mouser on Dec 28 at about $7 each (Mouser's
+  API; width and rating from distributors' listings, Phoenix's own page refused the runner). A leg fuse also ends
+  E1's fault in well under a second for any fault beyond it, because a 5 A fuse sees 28 to 36 A.
 - **Who and when:** PR 506's owner with PR 500's, before wiring (Jan 5–7); the fuse terminals on the Jan 4 order.
+- **Blind check:** agrees, and lists five differences: F1 as a fuse with no part against a booked breaker; 12 against
+  10 AWG ahead of F1; one contactor pole against one a zone; no leg protection in either; and the 18 AWG bond that
+  only PR 506 has. Its words: a builder "would wire PR 506's list around PR 500's breaker: the less protective
+  choice on every point". It adds that in a lead-to-lead short the zone's SSR (20 A) carries 28 to 36 A for as long
+  as F1 takes.
 
 ### E5. The 24 V and 5 V distribution has no branch protection (later)
 
@@ -160,6 +195,10 @@ listed at the end.
      beam), which needs no water. It is not for emission.
 - **Who and when:** Sterling, at the unboxing and on the Jan 4 order; Facilities' electrician for the breaker and
   receptacle.
+- **Blind check:** agrees: "buy the listed molded cord, after reading the inlet off the laser". Its k²S² figure
+  for 14 AWG is the same 57,200 A²s; it puts the cord at about 68 °C at 20 A. It adds the case where the breaker
+  would not protect the cord against a short: a stiff panel within about 25 ft (over about 2 kA at the cord).
+  PR 500 gives 100 ft, so this is far off, but the branch's length is Facilities' number to confirm.
 
 ### E7. The Pi 5 on a plain 5 V supply (later)
 
@@ -171,6 +210,10 @@ listed at the end.
   No file on PRs 506, 510 or 556 sets either.
 - **Smallest fix:** set G4 to 5.15 to 5.20 V at its terminals (its range is 4.5 to 5.5 V); put
   `usb_max_current_enable=1` in the Pi's `config.txt`; use the powered hub that S3 asks for.
+- **The same file needs three more lines, and no branch has the file yet.** `dtoverlay=spi0-1cs`, or GPIO 7
+  (K1_ON) is taken by the SPI driver as a chip select (the I/O list and `pinode.py` say so in a comment); I²C off,
+  because WATER_OK and LID_CLOSED are on GPIO 2 and 3; and the serial port off on the header, because SAFETY_OK
+  and LASER_PS_ACTIVE are on GPIO 14 and 15. Write the four settings into one checked-in file.
 - **Who and when:** the Pi's image (PR 510 or PR 556), at cabinet wiring.
 
 ### E8. The laser and the cabinet are earthed through two different circuits (later)
@@ -185,6 +228,50 @@ listed at the end.
   frame.
 - **Who and when:** at installation of the laser (S1).
 
+### E9. The Jan 4 list is built on the base branch, and it lacks the parts the install and wiring branches call for (should-fix)
+
+- **Where:** `shop/out/jan4.csv` on PR 294 (499a3a4), built by `shop/jan4_list.py` from that branch's
+  `budget-35k/out/plan-rows.csv` and the three change files in `shop/jan4-changes/`. PR 500's rows are in its own
+  `install/bom-rows.csv` (7fdcf98) and PR 506's in its own `wiring/out/bom-rows.csv` (2837a3a). Neither branch is
+  merged into PR 294: `git merge-base --is-ancestor` says no for both, and for PR 505, PR 510 and PR 556.
+- **What goes wrong:** the cabinet is wired from PR 506's list, on PR 500's power design, with the parts that the
+  Jan 4 list buys. Of the 39 rows those two branches mark "now", 29 are not on the Jan 4 list by part number
+  (about $1,200). Some are superseded or belong to other audits (the gas panel's parts, the loose L6-20P). The
+  ones that stop the electrical build:
+  - **F1**, the heater bus's breaker (FAZ-B20-1-NA-L-SP), and its 10 AWG lead. On no list. PSC stock has 12 to
+    18 AWG only.
+  - **Q1.** The list buys the 20 A FAZ-C20-2-NA. PR 500 changed it to the 15 A FAZ-C15-2-NA-L because 20 A does not
+    protect the cabinet's 14 AWG wiring.
+  - **X4**, the 16 double-level blocks (Phoenix UTTB 2,5) for the laser's, station's and scan controller's signals.
+    The list has single-level DN-T12-A blocks, and rail B has 8 mm free.
+  - **The Pi's input board** (W28: three LTV-847 and passives). The list's board is the Modbus one that PR 506
+    replaced because safety inputs should not ride a polled bus. Without it the Pi reads no input.
+  - **The station's cable.** The list buys the 12-core L602012-1; PR 506 needs 17 cores and buys the 18-core
+    L602018-1.
+  - **The safety parts** differ too (a 4-hole station box against a 5-hole, two D4NS-2CF against three D4NS-4CF, a
+    key switch, a START button): for the safety audit.
+
+  Each one missed on Jan 4 waits for Jan 11.
+- **How I know:** measured on the files, two ways. `elec_orders_vs_design.py` looks every "now" part number of
+  the two branches up in `jan4.csv`, the change files and `bought.csv` (output in
+  `checks/out/elec_orders_vs_design.txt`). Separately, a search of `jan4.csv`, `plan-rows.csv` and `adds.csv` on
+  PR 294 for the parts' names ("UTTB", "LTV-847", "FAZ-C15", "FAZ-B20", "18-core") finds none, and PR 294's
+  `adds.csv` has no A494 row.
+- **Smallest fix:** one run, before Jan 4, that merges the "now" rows of PR 500 and PR 506 into the Jan 4 list and
+  drops the base rows they replace (the C20, the 12-core cable, the 4-hole box), with this audit's additions:
+  eight fuse terminals (E4), 10 AWG wire in red, black and green/yellow (E1), two FAZ-D6 if wanted.
+- **Who and when:** whoever owns the Jan 4 list (Sterling approves), before Jan 4.
+
+### E10. The breakers' terminals are drawn with ferrules, which Eaton advises against (later)
+
+- **Where:** PR 506 wire list: every wire on Q1 to Q4 and F1 has a ferrule (2.5 or 4 mm²), and Q2:1 and Q3:1 each
+  take two wires (`102-1` with `102-2`, `102-2` with `102-3`).
+- **What the maker says:** Eaton's FAZ-NA catalog: one wire 18 to 6 AWG, two wires 18 to 10 AWG, and "Eaton does
+  not recommend the use of wire ferrules or crimping terminals".
+- **Smallest fix:** land bare stranded wire in the breakers' terminals, to the torque in the leaflet that comes
+  with each breaker. Two 14 AWG wires in one terminal are allowed. PR 500's 10 AWG lead fits F1.
+- **Who and when:** at wiring.
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -197,6 +284,10 @@ listed at the end.
 - **Every Pi header pin in the wire list** is the GPIO its row says it is, and all 18 signals are on the pins
   that `ftctl/hw/pinode.py` (PR 556) gives them.
 - **The SSRs** sit on 2.0 °C/W heat sinks (B0388), so 8.3 A a zone is not a heat problem.
+- **What the outputs do while the Pi boots.** A Pi holds GPIO 0 to 8 pulled up and the rest pulled down until
+  software takes them. ARGON, ARGON_LOW, VENT, TRACE_SAMPLE, VIBRATOR, HEAT_EN and BEACON are on GPIO 17, 27, 22,
+  23, 24, 25 and 18, all pulled down: no valve opens and the heaters stay off. Only LEDS (GPIO 4) may light.
+- **The door is bonded** (`PE-4`), and so are the cabinet's body and the shield bar.
 
 - **Circuit A's numbers in PR 500 §2a** hold in my own arithmetic: 203 to 207 V at the laser on a nominal 208 V
   service (100 ft of 12 AWG and a 6 ft cord, 10.5 A), 193 V if the service is at the bottom of ANSI C84.1's Range
@@ -228,6 +319,10 @@ listed at the end.
 
 ## For the other audits
 
+- **Schedule:** `shop/break-plan.md` wires the cabinet on Tue Jan 5. The cabinet itself, its breakers, the 24 V
+  supply, the contactors, the Pi and its HATs are on the Jan 4 list, whose own notes put them in hand about Jan 7
+  (Jan 12 to 13 for the Pi). The list's need-by for the wiring step is Jan 19.
+- **Safety:** the Jan 4 list's station box, door switches and station cable are the older ones (E9).
 - **Build modules or safety:** the block's heater zone has no hardware limit of its own. The CN708 reads the
   plate's thermocouple only (PR 510 `control/io-list.csv` rows T-05 and T-06), so a shorted SSR2 is stopped by the
   plate's limit once the plate reaches 240 °C, or by software.
@@ -236,6 +331,26 @@ listed at the end.
 - **Orders:** `control/io-list.csv` T-01 names McMaster 3714N36 for the plate heaters; `parts.csv` H1 buys
   LulzBot KT-CP0013. Check the lead gauge of the part that is bought before choosing the leg fuses.
 - **Firmware:** E2's pin moves need the same change in `ftctl`'s pin map and its tests.
+
+## The blind check
+
+A second reader got six questions (heater faults, the Pi's pins, the ±15 V, the two heater buses, the 0 V returns,
+the laser's cord), the design files and nothing of mine. It read the makers' sheets itself and wrote its own
+calculations. Its six answers agree with E1, E2, E3, E4, S1 and E6; the differences are noted under each finding.
+What it added that I did not have:
+
+- the 20 AWG earth core to the gantry (now in E1);
+- Eaton's advice against ferrules (E10);
+- the SSR's overload in a lead-to-lead short (now in E4);
+- GPIO 7's overlay and the two other boot settings (now in E7);
+- the HDR-150-15 goes into hiccup when its output falls under half (Mean Well's sheet), where `parts.csv` L6 says
+  it "limits current ... instead of hiccuping". In a series pair one rail can then be up with the other down. The
+  two reverse diodes on the Jan 4 change list (15SQ045, "ADD") cover that: make sure they are ordered and fitted;
+- `control/power-budget.csv` still names the head's supply as an LRS-100-15.
+
+What it could not check: SCANLAB's ripple limit and grounding rule (no manual reached it), the MCC 128's own
+pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere), and Eaton's plotted trip curve
+(it interpolated between the catalog's points).
 
 ## Makers' sheets read for this pass
 
@@ -251,3 +366,5 @@ listed at the end.
 | SCANLAB installation tips | https://scanlab.de/en/service/installation-tips | supply types and currents |
 | MCC DAQ HAT library source | https://github.com/mccdaq/daqhats (`lib/mcc128.c`, `lib/util.c`) | the GPIO pins the MCC 128 drives |
 | MCC 128 and MCC 134 electrical specifications | https://mccdaq.github.io/daqhats/_static/esmcc128.pdf, https://mccdaq.github.io/daqhats/_static/esmcc134.pdf | "Raspberry Pi GPIO pins used" (Tables 8 and 5) |
+| Eaton FAZ-NA catalog (AutomationDirect's copy) | https://cdn.automationdirect.com/static/specs/eatonfazna.pdf | trip points, ambient derating, wire sizes, the note on ferrules |
+| Phoenix UT 4-HESI (5X20), 3046032 | Mouser's API (stock, price); distributors' listings (pitch 6.2 mm, 6.3 A, to 6 mm²) | a fuse terminal for the heater legs |
