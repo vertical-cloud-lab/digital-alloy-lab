@@ -1,0 +1,265 @@
+{
+ "supply_model": {
+  "Ls_uH": 30.75,
+  "Rp_mohm": 88.6,
+  "dip_on_4p75A_step_mV": 250.0
+ },
+ "cases": [
+  {
+   "case": "as drawn, nothing inside the head",
+   "one 1 ms pulse": {
+    "lowest_mV": -621.0,
+    "highest_mV": 272.0,
+    "at_rest_mV": -27.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -621.0,
+    "highest_mV": 187.0,
+    "at_rest_mV": -27.0
+   },
+   "spread_V": 0.893,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 15.12,
+     "max_V": 16.33,
+     "ok": true
+    },
+    "16.0": {
+     "min_V": 15.22,
+     "max_V": 16.43,
+     "ok": true
+    },
+    "16.1": {
+     "min_V": 15.32,
+     "max_V": 16.53,
+     "ok": false
+    }
+   },
+   "window_left_V": 0.287
+  },
+  {
+   "case": "as drawn, 470 uF inside the head",
+   "one 1 ms pulse": {
+    "lowest_mV": -595.0,
+    "highest_mV": 262.0,
+    "at_rest_mV": -27.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -595.0,
+    "highest_mV": 172.0,
+    "at_rest_mV": -27.0
+   },
+   "spread_V": 0.857,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 15.15,
+     "max_V": 16.32,
+     "ok": true
+    },
+    "16.0": {
+     "min_V": 15.24,
+     "max_V": 16.42,
+     "ok": true
+    },
+    "16.1": {
+     "min_V": 15.34,
+     "max_V": 16.52,
+     "ok": false
+    }
+   },
+   "window_left_V": 0.323
+  },
+  {
+   "case": "filter at the cabinet: 4.7 uH + 4700 uF",
+   "one 1 ms pulse": {
+    "lowest_mV": -631.0,
+    "highest_mV": 201.0,
+    "at_rest_mV": -27.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -631.0,
+    "highest_mV": 153.0,
+    "at_rest_mV": -27.0
+   },
+   "spread_V": 0.832,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 15.11,
+     "max_V": 16.26,
+     "ok": true
+    },
+    "16.0": {
+     "min_V": 15.21,
+     "max_V": 16.36,
+     "ok": true
+    },
+    "16.1": {
+     "min_V": 15.31,
+     "max_V": 16.46,
+     "ok": true
+    }
+   },
+   "window_left_V": 0.348
+  },
+  {
+   "case": "filter at the cabinet: 4.7 uH + 4700 uF, 470 uF in the head",
+   "one 1 ms pulse": {
+    "lowest_mV": -577.0,
+    "highest_mV": 195.0,
+    "at_rest_mV": -26.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -563.0,
+    "highest_mV": 98.0,
+    "at_rest_mV": -26.0
+   },
+   "spread_V": 0.772,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 15.16,
+     "max_V": 16.25,
+     "ok": true
+    },
+    "16.0": {
+     "min_V": 15.26,
+     "max_V": 16.36,
+     "ok": true
+    },
+    "16.1": {
+     "min_V": 15.36,
+     "max_V": 16.46,
+     "ok": true
+    }
+   },
+   "window_left_V": 0.408
+  },
+  {
+   "case": "filter at the cabinet: 22 uH + 2200 uF",
+   "one 1 ms pulse": {
+    "lowest_mV": -849.0,
+    "highest_mV": 466.0,
+    "at_rest_mV": -33.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -849.0,
+    "highest_mV": 287.0,
+    "at_rest_mV": -33.0
+   },
+   "spread_V": 1.315,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 14.89,
+     "max_V": 16.53,
+     "ok": false
+    },
+    "16.0": {
+     "min_V": 14.99,
+     "max_V": 16.63,
+     "ok": false
+    },
+    "16.1": {
+     "min_V": 15.09,
+     "max_V": 16.73,
+     "ok": false
+    }
+   },
+   "window_left_V": -0.135
+  },
+  {
+   "case": "filter at the cabinet: 100 uH + 1000 uF (a catalog 'DC filter' size)",
+   "one 1 ms pulse": {
+    "lowest_mV": -2005.0,
+    "highest_mV": 2157.0,
+    "at_rest_mV": -67.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -2005.0,
+    "highest_mV": 1049.0,
+    "at_rest_mV": -67.0
+   },
+   "spread_V": 4.162,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 13.74,
+     "max_V": 18.22,
+     "ok": false
+    },
+    "16.0": {
+     "min_V": 13.84,
+     "max_V": 18.32,
+     "ok": false
+    },
+    "16.1": {
+     "min_V": 13.93,
+     "max_V": 18.42,
+     "ok": false
+    }
+   },
+   "window_left_V": -2.982
+  },
+  {
+   "case": "no inductor: 2200 uF at the head's end of the cable",
+   "one 1 ms pulse": {
+    "lowest_mV": -514.0,
+    "highest_mV": 164.0,
+    "at_rest_mV": -26.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -498.0,
+    "highest_mV": 90.0,
+    "at_rest_mV": -26.0
+   },
+   "spread_V": 0.678,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 15.23,
+     "max_V": 16.22,
+     "ok": true
+    },
+    "16.0": {
+     "min_V": 15.33,
+     "max_V": 16.32,
+     "ok": true
+    },
+    "16.1": {
+     "min_V": 15.43,
+     "max_V": 16.43,
+     "ok": true
+    }
+   },
+   "window_left_V": 0.502
+  },
+  {
+   "case": "no inductor: 4700 uF at the head's end of the cable",
+   "one 1 ms pulse": {
+    "lowest_mV": -447.0,
+    "highest_mV": 79.0,
+    "at_rest_mV": -25.0
+   },
+   "ten pulses at 1 kHz": {
+    "lowest_mV": -379.0,
+    "highest_mV": 45.0,
+    "at_rest_mV": -25.0
+   },
+   "spread_V": 0.526,
+   "at_set_point": {
+    "15.9": {
+     "min_V": 15.29,
+     "max_V": 16.14,
+     "ok": true
+    },
+    "16.0": {
+     "min_V": 15.39,
+     "max_V": 16.24,
+     "ok": true
+    },
+    "16.1": {
+     "min_V": 15.49,
+     "max_V": 16.34,
+     "ok": true
+    }
+   },
+   "window_left_V": 0.654
+  }
+ ]
+}

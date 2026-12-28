@@ -48,7 +48,7 @@ regenerated before the cabinet is wired from it.
   [`electrical-cold.md`](electrical-cold.md) (E1 to E11; E12 was added afterwards), [`cooling-cold.md`](cooling-cold.md) (C1 to C11) and
   [`scan-io-cold.md`](scan-io-cold.md) (S1 to S5, L1 to L10). The cooling and scan controller passes were each
   done by a helper; I then checked their top five items myself (the "second look" at the end of each file).
-- **My own checks.** Thirteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
+- **My own checks.** Fourteen scripts in [`checks/`](checks/) (section 9), each working from the branches' own
   tables and from makers' sheets, with nothing imported from the repo. Makers' sheets were read first-hand:
   Mean Well, SCANLAB, MCC, Eaton, Omron, WEG, Weidmüller, Procon, Aquatrol, Gems, TEYU, IPG (a sibling laser),
   Waveshare, Alpha Omega. None is committed here; each file lists its links.
@@ -86,7 +86,7 @@ regenerated before the cabinet is wired from it.
 | Two Raspberry Pi Picos, two USB leads and a powered USB hub (or move PR 556's row X01 onto the list) | S3 |
 | The scan controller's reset button, with its optocoupler and cable if it goes at the station | S4 |
 | A second relief valve (set to about 42 psi), a spare ball valve, a push button, a 3/8 in. spring check valve and a compound gauge for the booster's suction: about $120 | C1, C2, C9 |
-| Optional hedges: two FAZ-D6 breakers ($58) in case the head's supplies trip their C6 on inrush; the parts for a filter on each 15 V rail | inrush, E3 |
+| Optional hedges: two FAZ-D6 breakers ($58) in case the head's supplies trip their C6 on inrush; four low-ESR capacitors, 2,200 to 4,700 µF at 25 V or more, for the head's end of the ±15 V cable (about $10). Not a catalog LC filter: see E3 | inrush, E3 |
 
 **Before the cabinet is wired from PR 506's list (Jan 5 to 7 in the break plan):** regenerate the list with
 
@@ -138,7 +138,7 @@ must-fix as an arrival rule, and I agree.
 | ID | What goes wrong | Place (commit) | How I know, and the second way | Smallest fix | Who, by when | Label |
 |---|---|---|---|---|---|---|
 | E2 | LASER_EMISSION and LIMIT_OK are on GPIO 16 and 20, which MCC reserves for the MCC 128's reset and interrupt. The pull-up on GPIO 16 may hold the analog board in reset whenever the laser is not emitting | PR 506 wire list rows `623-1`, `625-1` (2837a3a); `ftctl/hw/pinode.py` on PR 510 (bda5bdc) and PR 556 (6b4855a) | MCC's specification (Table 8) and the library's source (data sheet); the effect is suspected. Second: the blind reader found the same two pins from the same table | Move the two signals to GPIO 5 and 6, or read them on two analog channels. A five-minute bench test shows the effect | PR 506 and PR 556, before the input board is built (Jan 5 to 7) | **new** |
-| E3 | The head's ±15 V. Set to 15.3 V, the head sees about 14.5 V at its 6 A peaks, under SCANLAB's 15.0 V floor. The supplies' midpoint is bonded to nothing | `cad/out/electrical.md` (499a3a4); PR 506 wire list node 901 (2837a3a) | SCANLAB's and Mean Well's sheets; calculated (`elec_head_supply.py`). Second: the blind reader's own resistances give 14.7 to 14.85 V and a set-point window of 15.8 to 16.2 V | Set each supply to 15.90 V with a meter; one wire, X2:12 to PE; scope the rails at the head | Jan 4 order as planned; the rest at wiring and at S1 | set point: **differs** (the Dec 18 review keeps 15.3 V). Bond: **known, open** |
+| E3 | The head's ±15 V. Set to 15.3 V, the head sees about 14.5 V at its 6 A peaks, under SCANLAB's 15.0 V floor. The supplies' midpoint is bonded to nothing | `cad/out/electrical.md` (499a3a4); PR 506 wire list node 901 (2837a3a) | SCANLAB's and Mean Well's sheets; calculated (`elec_head_supply.py`). Second: the blind reader's own resistances give 14.7 to 14.85 V and a set-point window of 15.8 to 16.2 V; a time-domain simulation gives 14.54 V from 15.31 V, and 15.12 to 16.33 V from 15.90 V | Set each supply to 15.90 V with a meter; one wire, X2:12 to PE; scope the rails at the head | Jan 4 order as planned; the rest at wiring and at S1 | set point: **differs** (the Dec 18 review keeps 15.3 V). Bond: **known, open** |
 | E4 | The wire list draws the older heater bus: 12 AWG ahead of F1, both zones through one contactor pole (16.7 A of its 20 A), and no fuse on any heater | PR 500 `install/power.md` §1 (7fdcf98) against PR 506 wire list rows `400-1`, `401-1`, `402-1` (2837a3a) | Measured on the two files. Second: the blind reader lists the same five differences | Regenerate the list from PR 500; a 5 A fuse a heater | PR 506 with PR 500, before wiring; fuse terminals on Jan 4 | **new**. Leg protection alone is known, open |
 | E6 | The laser's cord is on hold, and it gates the laser's test inside the seller's 30 days | `shop/jan4-changes/power.csv` row "L1 (new)" (499a3a4); PR 500 §2a (7fdcf98) | Measured on the files; the cord's short-circuit and overload sums (`elec_laser_circuit.py`). Second: the blind reader's sums match (57,200 A²s; 68 °C at 20 A) | Read the inlet now; order both molded cords on Jan 4 | Sterling; Facilities for the breaker and receptacle | **known, open**. The Dec 18 review holds the cord until Facilities answers; I would order both now, for $32 more |
 | E9 | The Jan 4 list lacks 29 of the 39 "now" parts of PR 500 and PR 506 (about $1,200), and buys a 20 A main breaker where PR 500 changed it to 15 A | `shop/out/jan4.csv` (499a3a4) against PR 500 `install/bom-rows.csv` (7fdcf98) and PR 506 `wiring/out/bom-rows.csv` (2837a3a) | Measured: `elec_orders_vs_design.py`. Second: `git merge-base` shows neither branch is in PR 294, and a text search of the lists for the parts' names finds none | One run that merges the rows and drops the replaced ones | The Jan 4 list's owner, before Jan 4 | **new** |
@@ -159,7 +159,7 @@ review rates the host beat and the reset must-fix.
 
 | ID | What | Smallest fix | Label |
 |---|---|---|---|
-| E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head | Scope the rails at the head; have filter parts on hand | **known, open** (rated should-fix by the whole-machine review) |
+| E3 (ripple) | The HDR-150-15's ripple is 84 to 120 mVp-p against SCANLAB's 10 mVp-p: position noise, not a risk to the head. The LC filter that the earlier review asks for can push the head out of its voltage window: with 22 µH or more a rail, a 6 A pulse swings the head's supply by 1.3 V or more (simulated, `elec_head_filter_sim.py`) | Scope the rails at the head. If they are over 10 mVp-p, fit a 2,200 to 4,700 µF capacitor a rail at the head's end of the cable, with no inductor | **known, open** (rated should-fix by the whole-machine review). On the cure I **differ**: no inductor |
 | E5 | No branch fuses on the 24 V and 5 V buses. A reversed plug on the scan controller's 24 V lead is a dead short with nothing to open it | A 1 to 2 A fuse in that lead now; four fused groups later | scan controller's lead: **known, open**. The rest: **new** |
 | E7 | The Pi 5 on a plain 5 V supply limits its USB ports and may throttle; its boot settings (`dtoverlay=spi0-1cs` and three more) are in no file | Set the supply to 5.15 to 5.20 V; one checked-in config file | **new** |
 | E8 | The laser and the cabinet are earthed through two circuits, joined only by signal cables | A 10 AWG bond between their earth studs | **differs**: the installed review accepts the lead's shield as the join |
@@ -312,6 +312,7 @@ Scan controller connections (details in `scan-io-cold.md`):
 | `checks/elec_wirelist_check.py` | the wire list against the Pi's header, the HATs' pins and each source's current |
 | `checks/elec_heater_fault.py` | the heater fault: wire temperature against time, two ways |
 | `checks/elec_head_supply.py` | the head's voltage window, the cable's drop and the ripple |
+| `checks/elec_head_filter_sim.py` | one 15 V rail stepped in time on 6 A pulses, with and without a filter (needs numpy) |
 | `checks/elec_laser_circuit.py` | circuit A's voltage, the cord's protection, inrush margins, the cabinet's heat |
 | `checks/elec_node_pieces.py` | the wire list's nodes and the Pi's signals against `ftctl` |
 | `checks/elec_orders_vs_design.py` | the "now" parts of PR 500 and PR 506 against the Jan 4 list |

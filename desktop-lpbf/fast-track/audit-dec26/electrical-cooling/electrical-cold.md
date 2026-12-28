@@ -10,7 +10,7 @@ PR 653 `43c39a4`. Every listed head matched the commit in the task.
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
-`elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`. Makers' sheets read for this pass are listed at the end.
+`elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`, `elec_head_filter_sim.py`. Makers' sheets read for this pass are listed at the end.
 E12 and five lines under "Checked and found right" were added after the comparison with the earlier reviews.
 
 **Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
@@ -128,9 +128,29 @@ findings; its report is summarized at the end.
   the minimum must stay at or above 15.0 V and PWROK at 1. Only if the first marks show dither, fit two linear 15 V
   supplies (about $400, a week). The whole-machine review of the scan controller rated the ripple should-fix and
   asked for an LC filter a rail, measured at the head's plug before it is plugged in. I keep it at "later",
-  because the ripple costs position noise and not the head, but its hedge is cheap: put the filter's parts (two
-  chokes of 10 A or more, four low-ESR capacitors, about $30) on the Jan 4 order so that a bad scope reading does
-  not cost a week.
+  because the ripple costs position noise and not the head.
+- **A filter can do more harm than the ripple (simulated, after the comparison).** The head's window is 1.5 V wide
+  and its current comes in 6 A pulses, and a filter rings on each pulse. `elec_head_filter_sim.py` steps one rail
+  in time, with the supply tuned to Mean Well's measured response (250 mV on a 4.75 A step). Voltage at the head,
+  from a 15.90 V set point with the supply's ±1 %:
+
+  | Between the supply and the head | Lowest to highest at the head | In SCANLAB's 15.0 to 16.5 V? |
+  |---|---|---|
+  | as drawn (cable only) | 15.12 to 16.33 V | yes |
+  | 4.7 µH and 4,700 µF at the cabinet | 15.11 to 16.26 V | yes |
+  | 22 µH and 2,200 µF at the cabinet | 14.89 to 16.53 V | no, both ends |
+  | 100 µH and 1,000 µF at the cabinet (the size of a catalog DC filter) | 13.74 to 18.22 V | no, by 1.3 and 1.7 V |
+  | no inductor, 2,200 µF at the head's end of the cable | 15.23 to 16.22 V | yes |
+  | no inductor, 4,700 µF at the head's end of the cable | 15.29 to 16.14 V | yes |
+
+  So the hedge is not "an LC filter": it is a low-ESR capacitor of 2,200 to 4,700 µF (25 V or more) from each
+  rail to GND at the head's end of the cable, where the cable's own 53 mΩ and 1.7 µH do the filtering and damp it.
+  That takes the supply's switching ripple to about 4 to 5 mVp-p at the head (the same model in the frequency
+  domain, `elec_head_supply.py`) and narrows the swing on a pulse. Four capacitors on the Jan 4 order cost about
+  $10. Fit them only if the scope shows more than 10 mVp-p at the head's plug with the head connected: the head's
+  own input capacitors may already do this (470 µF inside it gives about 9 mV in the same model). The same run
+  is a second, separate confirmation of the set point: from 15.31 V the head's lowest is 14.54 V; from 16.1 V
+  its highest is 16.53 V.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
   on Jan 4; a backorder would end S1.
 - **Who and when:** the order goes as planned on Jan 4; the set point and bond at cabinet wiring; the scope check at S1.

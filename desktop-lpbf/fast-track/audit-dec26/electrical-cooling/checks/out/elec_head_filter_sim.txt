@@ -1,0 +1,42 @@
+supply model: Ls 30.75 uH || Rp 88.6 mohm, Cout 2000 uF: a 4.75 A step dips 250 mV at the terminals
+cable: 53.3 mohm, 1.68 uH out and back
+
+as drawn, nothing inside the head
+   one 1 ms pulse       lowest  -621 mV, highest  +272 mV (rest -27 mV)
+   ten pulses at 1 kHz  lowest  -621 mV, highest  +187 mV (rest -27 mV)
+   spread 0.89 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.12 to 16.33 V fits; set 16.0 V -> 15.22 to 16.43 V fits; set 16.1 V -> 15.32 to 16.53 V OUT
+
+as drawn, 470 uF inside the head
+   one 1 ms pulse       lowest  -595 mV, highest  +262 mV (rest -27 mV)
+   ten pulses at 1 kHz  lowest  -595 mV, highest  +172 mV (rest -27 mV)
+   spread 0.86 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.15 to 16.32 V fits; set 16.0 V -> 15.24 to 16.42 V fits; set 16.1 V -> 15.34 to 16.52 V OUT
+
+filter at the cabinet: 4.7 uH + 4700 uF
+   one 1 ms pulse       lowest  -631 mV, highest  +201 mV (rest -27 mV)
+   ten pulses at 1 kHz  lowest  -631 mV, highest  +153 mV (rest -27 mV)
+   spread 0.83 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.11 to 16.26 V fits; set 16.0 V -> 15.21 to 16.36 V fits; set 16.1 V -> 15.31 to 16.46 V fits
+
+filter at the cabinet: 4.7 uH + 4700 uF, 470 uF in the head
+   one 1 ms pulse       lowest  -577 mV, highest  +195 mV (rest -26 mV)
+   ten pulses at 1 kHz  lowest  -563 mV, highest   +98 mV (rest -26 mV)
+   spread 0.77 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.16 to 16.25 V fits; set 16.0 V -> 15.26 to 16.36 V fits; set 16.1 V -> 15.36 to 16.46 V fits
+
+filter at the cabinet: 22 uH + 2200 uF
+   one 1 ms pulse       lowest  -849 mV, highest  +466 mV (rest -33 mV)
+   ten pulses at 1 kHz  lowest  -849 mV, highest  +287 mV (rest -33 mV)
+   spread 1.31 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 14.89 to 16.53 V OUT; set 16.0 V -> 14.99 to 16.63 V OUT; set 16.1 V -> 15.09 to 16.73 V OUT
+
+filter at the cabinet: 100 uH + 1000 uF (a catalog 'DC filter' size)
+   one 1 ms pulse       lowest -2005 mV, highest +2157 mV (rest -67 mV)
+   ten pulses at 1 kHz  lowest -2005 mV, highest +1049 mV (rest -67 mV)
+   spread 4.16 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 13.74 to 18.22 V OUT; set 16.0 V -> 13.84 to 18.32 V OUT; set 16.1 V -> 13.93 to 18.42 V OUT
+
+no inductor: 2200 uF at the head's end of the cable
+   one 1 ms pulse       lowest  -514 mV, highest  +164 mV (rest -26 mV)
+   ten pulses at 1 kHz  lowest  -498 mV, highest   +90 mV (rest -26 mV)
+   spread 0.68 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.23 to 16.22 V fits; set 16.0 V -> 15.33 to 16.32 V fits; set 16.1 V -> 15.43 to 16.43 V fits
+
+no inductor: 4700 uF at the head's end of the cable
+   one 1 ms pulse       lowest  -447 mV, highest   +79 mV (rest -25 mV)
+   ten pulses at 1 kHz  lowest  -379 mV, highest   +45 mV (rest -25 mV)
+   spread 0.53 V of the 1.5 V window; with the supply's +-1 %: set 15.9 V -> 15.29 to 16.14 V fits; set 16.0 V -> 15.39 to 16.24 V fits; set 16.1 V -> 15.49 to 16.34 V fits
