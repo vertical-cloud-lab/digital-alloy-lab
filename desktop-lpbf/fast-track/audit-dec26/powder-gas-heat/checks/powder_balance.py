@@ -68,3 +68,13 @@ for rim, src in ((35.0, "PR 294 and the Jan 4 list"), (60.0, "PR 511")):
         layers = usable * rho / dose
         print(f"  rim {rim:.0f} mm ({src}): {usable:.0f} cm3 usable, {usable * rho:.0f} g at {rho:.2f}; "
               f"at 2.0 x bare ({dose:.3f} g, {dose / need:.2f} x need) it feeds {layers:.0f} layers = {layers * LAYER:.1f} mm")
+
+print("\n== Tall Ø40 module (PR 562 85ab455): three vertical bars, 107 mm, 3,567 layers ==")
+bore_t = math.pi * 20.0 ** 2
+part_t = 3 * 13.0 * 8.0                      # the bars' grip sections, the larger of their cross-sections
+rho = 2.67 * 0.5                             # the bed at 0.5 packing, as PR 511 and PR 562 count it
+need = need_per_layer(bore_t, part_t, rho)
+bare = bare_per_layer(bore_t, rho)
+for label, dose in (("1.8 x bare", 1.8 * bare), ("2.0 x bare (ftctl)", 2.0 * bare)):
+    print(f"  {label}: bed keeps {3567 * need:.0f} g, dosed {3567 * dose:.0f} g, overflow {3567 * (dose - need):.0f} g "
+          f"= {3567 * (dose - need) / 1.40:.0f} cm3 (PR 562 plans a 370 g hopper and a cup, neither drawn)")

@@ -54,6 +54,7 @@ already say it; the comparison with the four earlier reviews is in its own secti
 | P-4 | should-fix | Blade and lips are set cold and run 0.17 mm closer hot; the clamp has no adjustment | fab thread; commissioning | Jan 4 (slots); first hot spread |
 | P-5 | should-fix | The Jan 4 list orders the Ø40 hopper with 35 mm walls; PR 511's 60 mm are not on it | fab thread | Jan 4 |
 | H-1 | should-fix | The heater plates have one thermocouple hole for two thermocouples | fab thread | before MK-25 is machined; MK-04 by hand |
+| M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop |
 | T-1 | later | T3 build time: 4.7 h without dwell on the bought stage, 5.5-11 h with the +10 K rule | - | - |
 | L-1 to L-9 | later | See "Later" | - | - |
 
@@ -114,8 +115,9 @@ already say it; the comparison with the four earlier reviews is in its own secti
   left the same commit 59, 39 and 17 commits ago and have not been merged. PR 562's timed cell opening also admits
   the cell first sees 5-13 % O₂ ("the cell saturates for a few minutes"), and its timed vent assumes the air flow
   G-2 shows isn't there.
-- **How I know:** read on the three branches' code; and PR 505's own procedure records the gap
-  (`06a-operating-sop.md:124-126`, "README §4 finding 20").
+- **How I know:** read on the three branches' code; PR 562's own text says "FT-1 as bought could not have started
+  a build" (`build-modules/README.md:505-508`); and PR 505's procedure records the gap
+  (`06a-operating-sop.md:124-126`, "README §4 finding 20"). The modules helper found the same independently.
 - **Smallest fix:** one branch with `now_set()`, `pct_fitted = False` and the scan driver together, run end to end
   on the simulator with the bought set; or buy the percent sensor (G6) on Jan 4.
 - **Who, when:** the supervisor thread; before the first purge. Passed to the firmware and supervisor audits too.
@@ -165,9 +167,13 @@ already say it; the comparison with the four earlier reviews is in its own secti
   not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
   analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop.
-- **How I know:** calculated ([`checks/argon_per_build.py`](checks/argon_per_build.py)); the gas helper's separate
-  count gave 19.9-22.3 std m³ and 2.3-2.5 cylinders for the same cases; PR 562's own table gives 20.7-21.2 std m³
-  for main flow throughout before heat-up is added.
+  Two smaller things in the same budget: the Jan 4 list orders two cylinders (`shop/out/jan4.csv:243`) while
+  `budget-35k/t3.md` says to ask EHS before a second one is bought, and its fallback is one swap "at about 60 % of
+  the build" where the count gives two; and each glove-bag purge for a hopper fill or a filter change takes up to
+  0.84 std m³ from the same cylinder (PR 505 `procedures/07a-hopper-fill.md:45`).
+- **How I know:** calculated ([`checks/argon_per_build.py`](checks/argon_per_build.py)); two helpers' separate
+  counts gave 19.9-22.3 and 21.2 std m³ (2.3-2.5 cylinders) for the same case; PR 562's own table gives 20.7-21.2
+  std m³ for main flow throughout before heat-up is added.
 - **Smallest fix:** ask EHS now for what a T3 build really takes (three cylinders' worth with swaps, or a
   changeover and a spare). Put a pressure switch on the regulator's outlet, wired to a hold (about $50). Bench-test
   the low-flow-between-scans switch. Leave the needle valve at the purge setting through the heat-up.
@@ -349,6 +355,34 @@ already say it; the comparison with the four earlier reviews is in its own secti
   hand. A two-element probe in the one hole is the fallback, and weaker.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
 
+### M-1. The tall Ø40 module is not ready to buy or machine against (should-fix)
+
+- **Place:** PR 562 85ab455 `build-modules/README.md:776-790` ("Not done yet": MK-40's own overflow slot and cup,
+  the tube's guard A53, port plate T's relieved bore; "The MK-41 hopper isn't drawn"), `:403-410`, `:495-498`, `:612`,
+  `budget-35k/adds.csv` A07 ("the 200 mm read here is too short for the tall build module's 120 mm stroke");
+  PR 294 499a3a4 `shop/out/jan4.csv:374-375` (the 200 mm screw and 150 mm rails).
+- **What goes wrong:**
+  1. **Powder.** 3,567 layers keep about 224 g in the bed and take about 357 g at the supervisor's dose. The hopper
+     that is to hold "370 g" isn't drawn, and 99-133 g of overflow has no cup drawn and about 34 cm³ of room.
+     Refilling or emptying during a build is not allowed (P-2).
+  2. **A hot tube in reach.** The tube under the box runs at 168-195 °C; its guard is a cost line, not a drawing.
+  3. **The ring can grip the tube.** As the CAD draws port plate T (Ø52.1 over its whole length), the lands close on
+     the tube at about 120 °C and are 0.08 mm tight at temperature. PR 562 relieves the bore only between the
+     O-ring grooves.
+  4. **Seals at their limit.** The FKM seals run at 167-197 °C against a 204 °C rating, while the limit controller
+     stays at 240 °C and the software limit at 225 °C.
+  5. **The Jan 4 list** still has the 200 mm screw and 150 mm rails that PR 562 replaces, and none of its tall
+     lines.
+- **How I know:** read on PR 562's own files (it lists items 1-3 as not done); calculated twice, by the modules
+  helper and by me ([`checks/powder_balance.py`](checks/powder_balance.py): 224 g kept, 357 g dosed, 133 g over);
+  for the fit, 52 mm of 6061 grows 0.18 mm over 144 K against 0.1 mm of clearance. The seal temperatures are PR
+  562's own and the helper's fin estimate; the 204 °C is Parker's handbook figure for FKM, read by the helper.
+- **Smallest fix:** decide before Jan 4 whether the piston is built for the tall module (the 250 mm screw and
+  200 mm rails cost about $10 more); draw MK-41, the cup, the guard and the relieved lands before anything for the
+  tall module goes to the shop; set the limit controller near 210 °C when it is fitted.
+- **Who, when:** CAD and fab threads; the screw decision by Jan 4, the rest before the tall module is released.
+  The guard is a must before that module is first heated.
+
 ### T-1. Time per build (later)
 
 A three-bar T3 build is 4.7 h without dwell on the bought 26 mm/s stage (4.1 h in the repo, for the faster stage),
@@ -410,7 +444,11 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 ## For the other audits
 
 - **Firmware and supervisor:** O-1 (no branch runs the bought machine); the analyzer's scale (O-2); a hold for a
-  cylinder swap exists only on PR 510; the stage's firmware has to be 7.07 or later for the drift check.
+  cylinder swap exists only on PR 510 and is off by default; the stage's firmware has to be 7.07 or later for the
+  drift check; `now_set()` clips the spread speed to 26 mm/s but not the return speed (PR 510 bda5bdc
+  `config.py:601`): check the driver clamps it.
+- **Orders:** the Jan 4 list against PR 562's substitutions (the 250 mm screw, 200 mm rails, the tall module's own
+  lines, 15 cartridges against 20 for three modules), and two argon cylinders against EHS's rule (G-3).
 - **Optics:** P-1's reflection off a stalled hopper toward the window and lens; silicone cord and RTV at 200 °C in a
   sealed box as a source of film on the cover slide.
 - **Mechanical and shop:** the Wiegmann's collar studs and clear opening against the 306 × 245 mm deck; its
