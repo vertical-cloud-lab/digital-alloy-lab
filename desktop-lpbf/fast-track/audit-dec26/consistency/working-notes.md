@@ -32,6 +32,18 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
      has no back holes; feet holes are 9.50 in. apart across and 17.26 in. along. The 80/20 frame is not bought.
   4. wiring/GAS.md (PR 506) sets the box relief window 18.5-20 mbar from "the door's corners lift at +22" which is the
      FEA of the Saginaw door on two quarter-turn latches (analysis/out/fea/struct.md).
+  5. The 80/20 frame is on the Jan 4 list at priority 1 with one working day of slack (rows B0023, B0376 and their
+     cut charges), cut to length by 80/20. cad/README.md line 337: "the box is screwed to its support rails through
+     its back's four mounting holes"; row B0042 buys M6 bonded sealing washers for those screws. The Wiegmann's feet
+     put its holes 9.50 in. apart (12.7 mm inside each rail's center line) and 17.26 in. along.
+  6. The beam tubes MK-10a/b are turned to a length set by the door's height (PR 504 st25y/ and rotary/ programs).
+     Saginaw's door pan stands 27.1 mm proud of the flange; the Wiegmann's door is a different shape.
+  7. PR 498's fastener schedule has joints HINGE, LATCH and STUD for Saginaw's hinges, latches and #10 studs.
+  8. budget-35k/bought.csv row E1 still says the Saginaw is backordered with a Hammond substitute "decision pending".
+- To measure when the box arrives (about Dec 30), before anything is cut: wall and door thickness; the opening (clear
+  width and length inside the rolled lip, and the lip's height); the door's inner face above the inside floor, closed
+  on its gasket; clamp count and positions, and the hasp; the hinge side and its pin line; the collar studs' thread,
+  pattern and height; the feet's hole pattern and thickness; whether the floor and walls are flat where the 41 holes go.
 
 ## C-02 Chiller: three generations, one current
 - Current: PR 294, Dec 19: cooling/series.md header note, shop/jan4-changes/cooling.csv rows A06/A06 alt/A21/A36-A41,
@@ -159,6 +171,25 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   which PR 562 replaced (MK-07).
 - PR 517 (4395741) changes fab/parts.py stock (beam tube from 4 x 1/4 in. wall tube turned to 95.25; the 1-3/4 in.
   square bar) after PR 504 posted its programs from the older stock.
+
+## C-13 The piston drive that was chosen is not drawn in the design of record, and it does not fit under the box
+- PR 294 (499a3a4) budget-35k/README.md "Motion": the Zaber X-VSR20A is replaced by a BYU-built SFU1204 screw piston;
+  "The pieces (base plate, nut-to-platen carrier, motor bracket, rail base) are made at BYU in January". The Jan 4
+  list buys its parts (rows A07-A16: 200 mm screw, 150 mm rails, 1/2 x 6 in. bar).
+- PR 294's CAD still carries the X-VSR20A: cad/ft_model.py bench_z = -272.6 "leaves a 10 mm riser under the
+  X-VSR20A", MK-15 "piston-stage bracket plate, riser and rod-end block". fab/parts.py has no piece of the screw drive,
+  and PR 504 has no program for one. PR 498's fastener schedule has the X-VSR20A's joints (VSR-BASE, VSR-BLOC,
+  MK15A, MK15-RIS) and none for the screw drive.
+- The only CAD of the screw drive is PR 562 (85ab455) build-modules/cad/tall_module.py, a fit check, and its README
+  opens: "The module and the port fit FT-1. The drive does not fit as planned." The motor hangs 157 mm under the
+  bench top; it needs a 141 x 117 mm opening in the bench top, or 162 mm risers, or a belt fold. Its own "Not done
+  yet" list: the tower, hanger and carriage-arm plates are not drawn, and "A15's 1/2 x 6 in. bar doesn't make the
+  CAD's 31 mm rail bases, so re-cut the drive's stock list (A15, A43) from the drawings before ordering".
+- checks/piston_stack.py (my arithmetic from catalog sizes): 208 mm between the box's underside and the bench top;
+  the drive is about 293 mm long with the 200 mm screw and 343 mm with the 250 mm one, so it ends 85 or 135 mm under
+  the bench top. It does not fit with either screw.
+- What depends on it and is ordered Jan 4: the bench (row B1, priority 2: buy, or use CB 154's; C-06), the frame
+  (80/20, priority 1, one working day of slack), the screw and rails (C-05), the drive's stock (A15).
 
 ## Cross-cutting: most branches were written before the now set (Dec 17-19) and still describe the old parts
 Lines each branch ADDED that name a superseded part (count of mentions):

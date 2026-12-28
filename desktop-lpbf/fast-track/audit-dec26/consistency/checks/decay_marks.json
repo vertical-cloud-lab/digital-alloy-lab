@@ -1,0 +1,7 @@
+{
+ "PR506_mark_s_at_0.1_Lpm": 82.4,
+ "box_at_PR506_limit_10_to_5_mbar_s": 96.0,
+ "box_at_PR506_limit_10_to_0_mbar_s": 327.9,
+ "PR510_mark_as_leak_Lpm_at_10mbar": 0.016,
+ "ratio_PR506_to_PR510_leak": 6.2
+}

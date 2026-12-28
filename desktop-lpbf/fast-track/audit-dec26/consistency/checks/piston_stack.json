@@ -1,0 +1,16 @@
+{
+ "room_box_underside_to_bench_top_mm": 208.0,
+ "cases": [
+  {
+   "screw_mm": 200.0,
+   "drive_length_mm": 293.4,
+   "below_bench_top_mm": 85.4
+  },
+  {
+   "screw_mm": 250.0,
+   "drive_length_mm": 343.4,
+   "below_bench_top_mm": 135.4
+  }
+ ],
+ "stroke_from_200mm_screw_mm": "about 85 (200 less two supports, the nut and its housing)"
+}
