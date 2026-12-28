@@ -16,8 +16,9 @@ and no hole should be cut in the box or the deck plate from today's programs.
    Dec 30. Every branch still describes the Saginaw box. The Wiegmann closes with clamps instead of latches, stands
    on outside feet instead of bolting through its back, and its panel studs are wider apart than the deck plate.
    The frame order, the deck plate, six shop programs (41 holes), the beam tube's length and the pressure-relief
-   window all take their numbers from the Saginaw. Measure the box before ordering the frame's box rails or cutting
-   anything (C-01).
+   window all take their numbers from the Saginaw. The hole list needs reconciling too: 15 of the 41 programmed
+   holes are for the camera and lights that were deferred, and the four gas ports the gas design needs are in no
+   program. Measure the box before ordering the frame's box rails or cutting anything (C-01, C-20).
 2. **The piston that was chosen has no drawings and does not fit under the box.** The plan is a ball-screw piston
    built at BYU. The CAD and shop files still carry the Zaber stage that was not bought, the only fit check says
    the drive is too long for the space under the box (by 85 to 157 mm, depending on the screw), and nothing that
@@ -50,7 +51,7 @@ and no hole should be cut in the box or the deck plate from today's programs.
 | By Jan 3 | Choose the piston's layout (opening through the bench top, risers or a belt fold), and with it the bench (buy or use CB 154's), the screw and rail lengths, and what seals the rod | Sterling | C-13, C-06, C-04, L20 |
 | By Jan 3 | Correct the ledger (box, board round 6, 15 V supplies, chiller with its suffix, interlock parts, cord), then regenerate the Jan 4 list | whoever keeps the ledger | L01-L08, E-03, E-14 |
 | Jan 4 | Order. Hold the frame's box rails, the bench and the screw and rails if their decision is not made | Sterling | |
-| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs and MK-01's hole pattern from the measured box; do not re-make the parts the vendor made | PR 504's next pass | C-01, C-12 |
+| Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs and MK-01's hole pattern from the measured box, from one reconciled hole list: leave the deferred camera and light ports uncut, add PR 506's four gas ports; do not re-make the parts the vendor made | PR 504's next pass, with PR 506's | C-01, C-20, C-12 |
 | Before the cabinet is wired (Jan 5-7) | Say which board carries the ten inputs; add the booster pump and its relay to the electrical lists | Sterling, PR 506's next pass | E-05, E-14 |
 | Before the head's first power-up (about Jan 8-12) | Add the ±15 V set-and-meter step to the bring-up list | PR 649's next pass | E-04 |
 | Before the first power check (about Jan 13) | Write the one power check the Kentek dump, the board and its firmware all allow (a 0.5 mm circle, gates of about 60 ms, the 300 W ceiling lifted for the top steps); retire the 10 mm circle and the parked beam | PR 508's next pass, with PR 505's and PR 556's | C-08 |
@@ -199,6 +200,32 @@ named in its entry.
   the six programs, the rail positions and the beam tube's length. Until then mark the six programs "do not run".
 - **Who, when:** Sterling or a student measures (about Dec 30); a follow-up run on PR 294 and PR 504 redraws;
   before the frame's box rails are ordered (Jan 4) and before any box hole is cut.
+
+### C-20. The box's hole list: three branches, three lists
+
+- **Place:** PR 504 (`cf54bf0`) `shop/programs/out/box.md` (`6c14cf4a`): 41 holes in six programs, taken from PR
+  294's CAD cuts. PR 294 `budget-35k/decisions.csv` (`b3a2edb6`) and `lean/README.md` line 238 (`4882863c`): the
+  layer camera, the raking lights and their port windows and seals are deferred, "the port places stay clear".
+  PR 506 (`2837a3a`) `wiring/GAS.md` sections 3 to 6 (`beb60dba`): four gas ports in the box. PR 562 (`85ab455`)
+  `build-modules/README.md`: the floor port.
+- **What disagrees:**
+
+  | Holes | In PR 504's programs | Wanted |
+  |---|---|---|
+  | Window bore and its 8 screws; 2 lid-switch holes; back wall's exhaust union, 2 M16 glands and thermocouple union; left wall's feed union; right wall's exhaust union and 2 M25 glands | 19 | yes, once re-located on the Wiegmann |
+  | Camera port and 4 screws (door); two light ports and 8 screws (front and left walls) | 15 | no: deferred, with no window or seal bought to close them |
+  | Two latch cutouts | 2 | no: the Saginaw's latches (C-01) |
+  | Rod hole and 4 gland screws (floor) | 5 | superseded by PR 562's Ø57 port, with four tapped and two dowel holes, which is in no program (C-04) |
+  | Relief body (Ø36.5) and vent union (14.6 mm) through the door's top; purge diffuser's union low on the left wall; gauge tap high on the back wall | 0 | yes: PR 506's gas design needs all four |
+- **What goes wrong:** run as posted, the programs put three open Ø28 holes in an argon box with nothing to close
+  them, and leave out the relief, the purge vent, the purge diffuser and the gauge tap, which then have to be
+  drilled by hand in an assembled stainless box.
+- **How I know:** measured on the files of four branches; my own count of PR 504's table (16 + 5 + 7 + 4 + 6 + 3).
+  **Second check:** the deferral is stated twice on PR 294 (the decision row and the lean plan), and the Jan 4
+  list has no row for the port blocks MK-19b or MK-21a.
+- **Smallest fix:** one reconciled hole list (the table above) before the programs are regenerated for the
+  Wiegmann; leave the camera and light ports uncut. **Who, when:** PR 504's next pass with PR 506's; before any
+  box hole is cut.
 
 ### C-13, with C-04 and C-06. The piston drive is not drawn, does not fit, and nothing seals its rod
 
@@ -408,8 +435,8 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-70 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
-C-08, and E-01), 34 should-fix, 30 later. Each row gives both places, both values, which is current and why.
+71 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
+C-08, and E-01), 35 should-fix, 30 later. Each row gives both places, both values, which is current and why.
 
 ## A safe merge order, and what each step raises
 
