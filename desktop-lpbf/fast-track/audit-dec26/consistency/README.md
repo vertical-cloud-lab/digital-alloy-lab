@@ -186,7 +186,7 @@ named in its entry.
   | Relief window | `wiring/GAS.md` section 3, PR 506 (`beb60dba`) | "the door's corners lift at +22" mbar: FEA of the Saginaw door on two latches | unknown |
   | Fasteners | `fasteners/schedule.csv`, PR 498 (`38c5f36b`) | joints HINGE, LATCH, STUD | none |
   | Ledger | `parts.csv` E1, `bom-full.csv` B0093, Jan 4 list "E1", "E1 alt", second latch | a conditional re-order of the Saginaw, an alternative box at about $700, a latch | would order a second box and a latch for the wrong one (L05) |
-- **Correction (Dec 29, 00:10 UTC).** This report first said (commit `4faf3e47`) that the Wiegmann's studs are
+- **Correction (Dec 28, 23:54 UTC).** This report first said (commit `4faf3e47`) that the Wiegmann's studs are
   about 256 x 358 mm apart, wider than the deck plate. That was my misreading of the catalog's drawing: its two
   "0.88 TYP" dimensions run from the optional panel's edge to the stud's center line, not from the box's wall. The
   pattern is the Saginaw's. What stands is smaller: the deck plate's stud holes are drawn two ways in PR 294, and

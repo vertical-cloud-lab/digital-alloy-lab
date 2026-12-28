@@ -28,7 +28,7 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
      switch D4NS-2CF on the front (latch-side) wall at model x 132.0, where the Wiegmann has clamps and a hasp.
   2. fab/parts.py MK-01 deck plate (306 x 245) sits on "the box's four #10 panel studs" at Saginaw's 184.15 x 285.75.
      Wiegmann studs are 0.88 in. from the walls: about 10.1 x 14.1 in. (256 x 358 mm): wider than the deck.
-     CORRECTED Dec 29, 00:10 UTC: wrong. On an enlarged render of the catalog's Section Y-Y the two "0.88 TYP"
+     CORRECTED Dec 28, 23:54 UTC: wrong. On an enlarged render of the catalog's Section Y-Y the two "0.88 TYP"
      dimensions run from the optional panel's edge to the stud's center line. With the 13 x 9 in. panel (NP1612)
      the studs are 11.24 x 7.24 in. apart (285.5 x 183.9 mm), the Saginaw's pattern to 0.3 mm. What I found while
      re-checking: fab/parts.py (fbc41e0a) drills four 5.5 mm holes for "#10 panel studs" (the estimate in
