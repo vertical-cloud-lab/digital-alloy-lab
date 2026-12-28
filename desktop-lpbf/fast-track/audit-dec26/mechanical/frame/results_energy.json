@@ -1,0 +1,564 @@
+{
+ "spring": {
+  "mode1": {
+   "f": 27.9,
+   "members": 0.537,
+   "joints": [
+    [
+     "front post foot (M + brackets) [rotation]",
+     0.137
+    ],
+    [
+     "back knee brace pivot on the post [translation]",
+     0.051
+    ],
+    [
+     "front knee support, post end [translation]",
+     0.051
+    ],
+    [
+     "back knee brace pivot on the beam [translation]",
+     0.05
+    ],
+    [
+     "front knee support, beam end [translation]",
+     0.05
+    ],
+    [
+     "back post base on the support rail ( bracket) [rotation]",
+     0.033
+    ],
+    [
+     "support post top ( bracket) [translation]",
+     0.009
+    ],
+    [
+     "back post base on the support rail ( bracket) [translation]",
+     0.008
+    ],
+    [
+     "front knee support, beam end [rotation]",
+     0.008
+    ]
+   ]
+  },
+  "mode2": {
+   "f": 30.4,
+   "members": 0.475,
+   "joints": [
+    [
+     "support post top ( bracket) [translation]",
+     0.045
+    ],
+    [
+     "B y support at post, base end [translation]",
+     0.045
+    ],
+    [
+     "B y support at post, post end [translation]",
+     0.045
+    ],
+    [
+     "support post base ( brackets) [translation]",
+     0.045
+    ],
+    [
+     "support post top ( bracket) [rotation]",
+     0.043
+    ],
+    [
+     "side diagonal pivot on the back post [translation]",
+     0.04
+    ],
+    [
+     "side diagonal pivot on the front post [translation]",
+     0.039
+    ],
+    [
+     "MK- fl plate on the front beam [rotation]",
+     0.031
+    ],
+    [
+     "back post base on the support rail ( bracket) [translation]",
+     0.031
+    ]
+   ]
+  },
+  "mode3": {
+   "f": 47.5,
+   "members": 0.616,
+   "joints": [
+    [
+     "box hold-down M [translation]",
+     0.074
+    ],
+    [
+     "support post top ( bracket) [rotation]",
+     0.054
+    ],
+    [
+     "side diagonal pivot on the front post [translation]",
+     0.028
+    ],
+    [
+     "side diagonal pivot on the back post [translation]",
+     0.028
+    ],
+    [
+     "MK- fl plate on the front beam [rotation]",
+     0.023
+    ],
+    [
+     "back post base on the support rail ( bracket) [rotation]",
+     0.022
+    ],
+    [
+     "B y support at post, base end [translation]",
+     0.022
+    ],
+    [
+     "B y support at post, post end [translation]",
+     0.021
+    ],
+    [
+     "back post base on the support rail ( bracket) [translation]",
+     0.021
+    ]
+   ]
+  },
+  "1 g in x": {
+   "cross member front end": [
+    9.3,
+    0.13
+   ],
+   "cross member back end": [
+    10.9,
+    0.14
+   ],
+   "support post base ( brackets)": [
+    156.4,
+    1.26
+   ],
+   "support post top ( bracket)": [
+    114.9,
+    0.73
+   ],
+   "B x support at post, post end": [
+    131.0,
+    0.66
+   ],
+   "B x support at post, base end": [
+    131.8,
+    0.55
+   ],
+   "B y support at post, post end": [
+    19.0,
+    0.2
+   ],
+   "B y support at post, base end": [
+    19.0,
+    0.21
+   ],
+   "front post foot (M + brackets)": [
+    98.6,
+    21.86
+   ],
+   "back post base on the support rail ( bracket)": [
+    62.0,
+    1.63
+   ],
+   "cross-beam B left end ( brackets)": [
+    80.8,
+    0.73
+   ],
+   "cross-beam B right end ( brackets)": [
+    99.5,
+    0.88
+   ],
+   "cross-beam F left end ( brackets)": [
+    94.8,
+    1.18
+   ],
+   "cross-beam F right end ( brackets)": [
+    105.2,
+    1.34
+   ],
+   "side diagonal pivot on the front post": [
+    3.6,
+    0.1
+   ],
+   "side diagonal pivot on the back post": [
+    3.7,
+    0.08
+   ],
+   "back knee brace pivot on the post": [
+    152.8,
+    0.01
+   ],
+   "back knee brace pivot on the beam": [
+    152.1,
+    0.03
+   ],
+   "front knee support, post end": [
+    187.6,
+    0.69
+   ],
+   "front knee support, beam end": [
+    186.8,
+    1.13
+   ],
+   "MK- fl plate on the front beam": [
+    24.4,
+    1.62
+   ],
+   "MK- fl plate on the back beam": [
+    45.9,
+    0.58
+   ],
+   "MK- far plate on the front beam": [
+    69.1,
+    0.69
+   ],
+   "MK- far plate on the back beam": [
+    24.5,
+    0.71
+   ],
+   "box hold-down M": [
+    70.9,
+    0.0
+   ]
+  },
+  "1 g in y": {
+   "cross member front end": [
+    123.8,
+    0.27
+   ],
+   "cross member back end": [
+    125.7,
+    0.37
+   ],
+   "support post base ( brackets)": [
+    293.3,
+    1.41
+   ],
+   "support post top ( bracket)": [
+    203.6,
+    2.46
+   ],
+   "B x support at post, post end": [
+    30.1,
+    0.28
+   ],
+   "B x support at post, base end": [
+    30.2,
+    0.72
+   ],
+   "B y support at post, post end": [
+    201.0,
+    1.32
+   ],
+   "B y support at post, base end": [
+    201.7,
+    1.08
+   ],
+   "front post foot (M + brackets)": [
+    138.5,
+    12.73
+   ],
+   "back post base on the support rail ( bracket)": [
+    157.1,
+    2.47
+   ],
+   "cross-beam B left end ( brackets)": [
+    13.5,
+    0.3
+   ],
+   "cross-beam B right end ( brackets)": [
+    14.6,
+    0.12
+   ],
+   "cross-beam F left end ( brackets)": [
+    67.3,
+    0.68
+   ],
+   "cross-beam F right end ( brackets)": [
+    85.2,
+    1.28
+   ],
+   "side diagonal pivot on the front post": [
+    150.1,
+    0.49
+   ],
+   "side diagonal pivot on the back post": [
+    152.1,
+    0.31
+   ],
+   "back knee brace pivot on the post": [
+    18.0,
+    0.09
+   ],
+   "back knee brace pivot on the beam": [
+    18.0,
+    0.11
+   ],
+   "front knee support, post end": [
+    21.0,
+    0.21
+   ],
+   "front knee support, beam end": [
+    20.6,
+    1.13
+   ],
+   "MK- fl plate on the front beam": [
+    90.2,
+    9.38
+   ],
+   "MK- fl plate on the back beam": [
+    16.2,
+    0.96
+   ],
+   "MK- far plate on the front beam": [
+    115.5,
+    1.23
+   ],
+   "MK- far plate on the back beam": [
+    11.1,
+    0.36
+   ],
+   "box hold-down M": [
+    87.2,
+    0.0
+   ]
+  },
+  "gravity": {
+   "cross member front end": [
+    4.1,
+    0.02
+   ],
+   "cross member back end": [
+    4.6,
+    0.03
+   ],
+   "support post base ( brackets)": [
+    95.4,
+    0.14
+   ],
+   "support post top ( bracket)": [
+    96.8,
+    1.13
+   ],
+   "B x support at post, post end": [
+    9.3,
+    0.05
+   ],
+   "B x support at post, base end": [
+    8.6,
+    0.16
+   ],
+   "B y support at post, post end": [
+    4.1,
+    0.03
+   ],
+   "B y support at post, base end": [
+    5.0,
+    0.07
+   ],
+   "front post foot (M + brackets)": [
+    71.0,
+    1.77
+   ],
+   "back post base on the support rail ( bracket)": [
+    41.4,
+    1.08
+   ],
+   "cross-beam B left end ( brackets)": [
+    14.5,
+    0.22
+   ],
+   "cross-beam B right end ( brackets)": [
+    11.7,
+    0.2
+   ],
+   "cross-beam F left end ( brackets)": [
+    22.3,
+    0.3
+   ],
+   "cross-beam F right end ( brackets)": [
+    29.6,
+    0.3
+   ],
+   "side diagonal pivot on the front post": [
+    4.6,
+    0.05
+   ],
+   "side diagonal pivot on the back post": [
+    1.7,
+    0.02
+   ],
+   "back knee brace pivot on the post": [
+    27.7,
+    0.01
+   ],
+   "back knee brace pivot on the beam": [
+    27.0,
+    0.02
+   ],
+   "front knee support, post end": [
+    40.7,
+    0.19
+   ],
+   "front knee support, beam end": [
+    39.9,
+    0.13
+   ],
+   "MK- fl plate on the front beam": [
+    48.0,
+    1.95
+   ],
+   "MK- fl plate on the back beam": [
+    39.6,
+    0.92
+   ],
+   "MK- far plate on the front beam": [
+    39.7,
+    0.35
+   ],
+   "MK- far plate on the back beam": [
+    9.2,
+    0.07
+   ],
+   "box hold-down M": [
+    70.0,
+    0.0
+   ]
+  }
+ },
+ "spring_g4b": {
+  "mode1": {
+   "f": 30.2,
+   "members": 0.473,
+   "joints": [
+    [
+     "support post top ( bracket) [translation]",
+     0.046
+    ],
+    [
+     "B y support at post, base end [translation]",
+     0.045
+    ],
+    [
+     "support post base ( brackets) [translation]",
+     0.045
+    ],
+    [
+     "B y support at post, post end [translation]",
+     0.045
+    ],
+    [
+     "support post top ( bracket) [rotation]",
+     0.043
+    ],
+    [
+     "side diagonal pivot on the back post [translation]",
+     0.04
+    ],
+    [
+     "side diagonal pivot on the front post [translation]",
+     0.039
+    ],
+    [
+     "back post base on the support rail ( bracket) [translation]",
+     0.031
+    ],
+    [
+     "MK- fl plate on the front beam [rotation]",
+     0.03
+    ]
+   ]
+  },
+  "mode2": {
+   "f": 39.7,
+   "members": 0.545,
+   "joints": [
+    [
+     "front knee support, post end [translation]",
+     0.045
+    ],
+    [
+     "front knee support, beam end [translation]",
+     0.044
+    ],
+    [
+     "front post foot (M + brackets) [rotation]",
+     0.038
+    ],
+    [
+     "back knee brace pivot on the post [translation]",
+     0.033
+    ],
+    [
+     "back knee brace pivot on the beam [translation]",
+     0.033
+    ],
+    [
+     "front post foot (M + brackets) [translation]",
+     0.028
+    ],
+    [
+     "portal diagonal FP left end [translation]",
+     0.026
+    ],
+    [
+     "portal diagonal FP right end [translation]",
+     0.026
+    ],
+    [
+     "back post base on the support rail ( bracket) [rotation]",
+     0.024
+    ]
+   ]
+  },
+  "mode3": {
+   "f": 47.8,
+   "members": 0.607,
+   "joints": [
+    [
+     "box hold-down M [translation]",
+     0.074
+    ],
+    [
+     "support post top ( bracket) [rotation]",
+     0.053
+    ],
+    [
+     "side diagonal pivot on the front post [translation]",
+     0.03
+    ],
+    [
+     "side diagonal pivot on the back post [translation]",
+     0.03
+    ],
+    [
+     "back post base on the support rail ( bracket) [translation]",
+     0.023
+    ],
+    [
+     "back post base on the support rail ( bracket) [rotation]",
+     0.023
+    ],
+    [
+     "B y support at post, base end [translation]",
+     0.02
+    ],
+    [
+     "B y support at post, post end [translation]",
+     0.02
+    ],
+    [
+     "MK- fl plate on the front beam [rotation]",
+     0.02
+    ]
+   ]
+  }
+ }
+}

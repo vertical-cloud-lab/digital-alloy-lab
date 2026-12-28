@@ -87,8 +87,10 @@ sheet or drawing, S = suspected.
   on 9.50 x 17.25 in.).
 - **Smallest fix.** Keep the frame as drawn. Saw the two back feet's tabs off flush with the end walls (or all
   four); drill four Ø6.6 holes through pad and floor at the designed positions (184.15 mm and 133.35 mm from the
-  box's center, which is on the pads, 4.2 mm clear of each foot's second hole); use M6 x 16 instead of M6 x 12 on
-  the same sealing washers and T-nuts. Then carry +3.18 mm through everything that is fixed to the frame but meets
+  box's center, which is on the pads, 4.2 mm clear of each foot's second hole); use M6 x 14 instead of M6 x 12 on
+  the same sealing washers and T-nuts, or M6 x 16 over one more flat washer. (Washer 1.5, floor 1.88 and pad
+  3.18 mm make 6.56 mm under the head; the rail's slot is 9.17 mm deep as modeled, `box/slot30.py`, so a bare
+  M6 x 16 reaches 9.44 mm and bottoms before it clamps.) Then carry +3.18 mm through everything that is fixed to the frame but meets
   the box: the head's height (the cross-beams slide on the posts, so it is set at assembly), the beam tube's length
   between the lens and the lid, and PR 562's drive hanger on the support rails against the port plate in the floor.
   If the feet turn out to be bolted rather than welded, take them off and nothing changes.
@@ -212,7 +214,7 @@ sheet or drawing, S = suspected.
 | E1 (B0088) | second quarter-turn latch for the Saginaw's door | drop: the Wiegmann has four clamps |
 | E6 (B0087) | two toggle clamps at the door's front corners | drop: see "found fine" below; confirm at the first leak test |
 | S5 (B0428) | lid interlock key L-bracket (SendCutSend) | redraw before ordering (M-04) |
-| E4 (B0042) and the four M6 x 12 box screws | sealing washers and screws through the Saginaw's back holes | keep the washers; M6 x 16 through new holes (M-01) |
+| E4 (B0042) and the four M6 x 12 box screws | sealing washers and screws through the Saginaw's back holes | keep the washers; M6 x 14 (or x 16 on an extra washer) through new holes (M-01) |
 | F1 (B0177) | four 3/8-16 nuts for the deck's clamp cups | keep; the cups themselves are on no list (M-03) |
 | outside pieces (B0150) MK-01 | deck plate | change holes F first (M-03); its row already asks for PR 562's Ø57 port |
 | G9 (B0299) | vent valve through the top of the door | its hole is in no program; place it on the smaller lid |
@@ -259,7 +261,7 @@ T-slot, M3 x 35 into 8 mm holes, M6 x 30 through a 3 mm flange). Its ratings are
 | Head-tilt shim (1° in the README, 1.5° per the Dec 19 item) and the 6 mm move of the head | window back-reflection | not drawn; MK-02d and MK-02e depend on it |
 | Lid interlock key bracket | S5 | not drawn; changes with the Wiegmann (M-04) |
 | Deck clamp cups, 2 | hold MK-01 on the studs | in the model only; too short for the Wiegmann (M-03) |
-| Box hold-down: holes, M6 x 16, and the feet's trim | M-01 | not drawn |
+| Box hold-down: holes, M6 x 14, and the feet's trim | M-01 | not drawn |
 | Fan bracket's feet, G9 vent | named as not drawn in PR 504's README | not drawn |
 | Beam-tube interlock switch mount | holes on MK-10c/d don't match the switch (fasteners F-05) | not drawn |
 
@@ -306,7 +308,7 @@ bed) give only the order of the big pieces. That order puts the head on the gant
 | 3 | Box, in the shop: every hole on all six faces, the two back studs cut, the feet's tabs sawn off, deburred and cleaned | locate the floor's holes from the two front studs and the lid's holes from the lid as it sits closed, not from wall or lid edges: the studs, the hinge and the lid's offsets are the maker's reference dimensions (M-02) |
 | 4 | Box, on a bench with the lid wide open: deck over the studs, cups and nuts, recoater stage, the window stack and camera port on the lid | the last time the lid opens past 25°; everything later goes through a 96 to 100 mm slot |
 | 5 | Slide the box in from the front, between the front posts and under the lens | with the feet's tabs on, the box is 469.9 mm long between posts 475 mm apart (2.55 mm a side), and the back tabs stop on the corner brackets (M-01); with the tabs off, 34 mm a side. The window flange's top passes 99 mm under the lens collar |
-| 6 | Hold the box down: 4 x M6 x 16 from inside, at the corners | outside the deck's footprint, so reachable with the deck in; reach is 290 mm to the back pair, through the slot |
+| 6 | Hold the box down: 4 x M6 x 14 from inside, at the corners | outside the deck's footprint, so reachable with the deck in; reach is 290 mm to the back pair, through the slot |
 | 7 | From below: port plate S, the rod and plate from above (bottom end first: programs P-17), the drive on its hanger | the drive's travel has to be set parallel to the bore (stacks table); the floor must be bolted to the deck at the port, or the bed moves with the box's pressure (below) |
 | 8 | Lid interlock switch and key, set with the lid closing on its gasket | M-04 |
 | 9 | Split beam tube, lens collar, thermocouples | optics helper's findings to come |
