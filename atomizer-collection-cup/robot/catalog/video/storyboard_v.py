@@ -44,7 +44,7 @@ def parked_q():
 
 
 # --------------------------------------------------------------------------------------------- cameras
-WIDE = dict(pos=np.array([1500.0, -3300.0, 1650.0]), focal=np.array([-560.0, -560.0, 60.0]), angle=30.0)
+WIDE = dict(pos=np.array([1450.0, -3350.0, 1650.0]), focal=np.array([-540.0, -540.0, 40.0]), angle=30.0)
 DIR_CONE = np.array([0.62, -0.70, 0.36])      # at the cone: from the operator's right, clear of the arm
 DIR_STAND = np.array([-0.45, -0.80, 0.40])    # at the stand: from its front left, clear of the pedestal
 

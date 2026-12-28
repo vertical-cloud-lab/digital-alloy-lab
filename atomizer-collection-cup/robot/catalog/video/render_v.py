@@ -59,10 +59,14 @@ class View:
         self.cell = c
         pl = self.pl
         for n, m, col in M["world"]:
-            op = 0.10 if n.startswith(("chamber", "blue cabinet")) else (0.25 if n.startswith("base rail") else 0.30)
+            if n.startswith(("chamber", "blue cabinet")):
+                continue                       # drawn from params_r.ROOM below, with the rest of the atomizer
+            op = 0.25 if n.startswith("base rail") else 0.30
             if n.startswith(("cone outlet", "joint")):
                 op = 0.55
             pl.add_mesh(m, color=col, opacity=op, smooth_shading=True)
+        for n, m, col, op in S.room_meshes():
+            pl.add_mesh(m, color=col, opacity=op * (0.6 if close else 1.0), smooth_shading=True)
         for n, m, col in M["adapter"]:
             pl.add_mesh(m, color=col, opacity=0.55 if close else 0.7, smooth_shading=True, specular=0.3)
         for n, m, col in M["support"]:

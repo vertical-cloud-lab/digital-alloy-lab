@@ -179,6 +179,38 @@ def stand_meshes(c):
     return out
 
 
+def room_meshes():
+    """The rest of the atomizer round the cone, ghosted for orientation: params_r.ROOM's estimates (from DAL PR 189's and
+    byu-vcl PR 318's whole-machine models), the chamber, the furnace and its lid, the door's ultrasonic stack, the
+    touchscreen, the cabinet, and the schematic heat exchanger and vacuum pump. [(name, PolyData, color, opacity)]"""
+    import pyvista as pv
+    rm = R.ROOM
+    out = []
+    (x0, y0, z0), (x1, y1, z1) = rm["chamber"]
+    out.append(("chamber (estimated)", pv.Box((x0, x1 - 120, y0, y1, z0, z1)), (0.70, 0.72, 0.76), 0.16))
+    out.append(("chamber's round end", pv.Cylinder(center=(x1 - 120, 0, (z0 + z1) / 2), direction=(0, 0, 1),
+                                                   radius=(y1 - y0) / 2, height=z1 - z0, resolution=48),
+                (0.70, 0.72, 0.76), 0.16))
+    fu = rm["furnace"]
+    out.append(("furnace", pv.Cylinder(center=(fu["c"][0], fu["c"][1], sum(fu["z"]) / 2), direction=(0, 0, 1),
+                                       radius=fu["r"], height=fu["z"][1] - fu["z"][0], resolution=48),
+                (0.80, 0.78, 0.72), 0.18))
+    out.append(("furnace lid", pv.Cylinder(center=(fu["c"][0], fu["c"][1], (fu["z"][1] + fu["lid_top"]) / 2),
+                                           direction=(0, 0, 1), radius=fu["r"] * 0.9,
+                                           height=fu["lid_top"] - fu["z"][1], resolution=48), (0.80, 0.78, 0.72), 0.18))
+    (x0, y0, z0), (x1, y1, z1) = rm["stack"]
+    out.append(("door and ultrasonic stack", pv.Box((x0, x1, y0, y1, z0, z1)), (0.62, 0.55, 0.75), 0.18))
+    (x0, y0, z0), (x1, y1, z1) = rm["cabinet"]
+    out.append(("blue cabinet", pv.Box((x0, x1, y0, y1, z0, z1)), (0.45, 0.60, 0.82), 0.10))
+    h = rm["hmi"]
+    hmi = pv.Box((-h["w"] / 2, h["w"] / 2, -15, 15, -h["h"] / 2, h["h"] / 2)).rotate_z(h["turn_deg"], inplace=False)
+    out.append(("touchscreen", hmi.translate(h["c"], inplace=False), (0.20, 0.35, 0.55), 0.35))
+    for k in ("heat_exchanger", "vacuum_pump"):
+        (x0, y0, z0), (x1, y1, z1) = rm[k]
+        out.append((k.replace("_", " ") + " (schematic)", pv.Box((x0, x1, y0, y1, z0, z1)), (0.82, 0.82, 0.82), 0.10))
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ the arm
 def arm_mesh(q):
     """(links, joints) PolyData for joint angles q (rad), on ur_reach_r's link capsules (mm)."""
