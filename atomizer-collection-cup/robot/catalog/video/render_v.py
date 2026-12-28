@@ -53,7 +53,7 @@ class View:
         self.close = close
         self.pl = pv.Plotter(off_screen=True, window_size=size)
         self.pl.set_background("white")
-        self.pl.enable_anti_aliasing("ssaa") if hasattr(self.pl, "enable_anti_aliasing") else None
+        self.pl.enable_anti_aliasing("fxaa")          # SSAA looks a little better but takes twice as long
         M = S.meshes()
         c = S.cell()
         self.cell = c
@@ -87,7 +87,7 @@ class View:
                 self.clamps[deg] = pl.add_mesh(m, color=S.HIGHLIGHT, smooth_shading=True, specular=0.4)
         for n, m, col in M.get("cap", []):
             self.groups["cap"].append(pl.add_mesh(m, color=col, smooth_shading=True, specular=0.35))
-        self.arm_op = 0.35 if close else 0.95
+        self.arm_op = 0.35 if close else 1.0
 
     def set_T(self, key, T):
         for a in self.groups.get(key, []):
@@ -116,7 +116,8 @@ class View:
         pl.add_mesh(body, color=S.GRIP_C, opacity=0.35 if self.close else 0.8, name="grip")
         pl.add_mesh(fingers, color=S.ALU, opacity=0.6 if self.close else 0.9, name="fingers")
         if st.get("hand") is not None:
-            pl.add_mesh(hand_mesh(st["hand"]), color=(0.93, 0.72, 0.58), opacity=0.55, name="hand")
+            pl.add_mesh(hand_mesh(st["hand"]), color=(0.92, 0.70, 0.56), opacity=0.6, name="hand",
+                        smooth_shading=True)
         else:
             pl.remove_actor("hand")
         cam = st["cam_close" if self.close else "cam_wide"]
@@ -127,15 +128,18 @@ class View:
         return self.pl.screenshot(None, return_img=True)
 
 
-def hand_mesh(T):
-    """A person's hand, drawn as a ghost glove (palm and four fingers and a thumb) in the frame T (mm): the palm faces
-    +y of T, the fingers point along -z of T."""
+def hand_mesh(T, r=46.0, z=-160.0):
+    """A person's two hands round a pot (ghost mittens), in the pot's frame T (mm): one each side (x = -/+), palms
+    in, at height z, r from the axis."""
     import pyvista as pv
-    parts = [pv.Box((-42, 42, -14, 14, 0, 95))]
-    for i, x in enumerate((-30, -10, 10, 30)):
-        L = (70, 82, 78, 62)[i]
-        parts.append(pv.Cylinder(center=(x, 0, -L / 2), direction=(0, 0, 1), radius=8.5, height=L, resolution=16))
-    parts.append(pv.Cylinder(center=(52, 14, 40), direction=(0.5, 0.6, -0.6), radius=10, height=60, resolution=16))
+    parts = []
+    for sx in (-1, 1):
+        palm = pv.ParametricEllipsoid(14, 42, 52).translate((sx * (r + 14), -8, z), inplace=False)
+        thumb = pv.Cylinder(center=(sx * (r + 6), -50, z + 18), direction=(0, 1, 0.5), radius=9, height=46,
+                            resolution=16)
+        wrist = pv.Cylinder(center=(sx * (r + 22), -40, z - 70), direction=(0.1 * sx, -0.4, -1), radius=24,
+                            height=90, resolution=20)
+        parts += [palm, thumb, wrist]
     return pv.merge(parts).transform(T, inplace=False)
 
 
@@ -200,6 +204,23 @@ def compose(img_l, img_r, st):
         py += HEAD
         d.rounded_rectangle([px - 6, py - 4, px + tw + 8, py + 34], radius=8, fill=(255, 255, 255))
         d.text((px, py), txt, font=fl, fill=(30, 30, 30))
+    # a panel over both views (the opening and closing cards): a title and a few lines, fading in with st["panel_a"]
+    pan = st.get("panel")
+    if pan:
+        a = float(st.get("panel_a", 1.0))
+        title, lines = pan
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        do = ImageDraw.Draw(ov)
+        ft, fl = font(46, True), font(36)
+        wmax = max([do.textlength(title, font=ft)] + [do.textlength(ln, font=fl) for ln in lines]) + 120
+        hh = 100 + 58 * len(lines) + 30
+        x0, y_0 = (W - wmax) / 2, HEAD + (VH - hh) / 2
+        do.rounded_rectangle([x0, y_0, x0 + wmax, y_0 + hh], radius=22, fill=(255, 255, 255, int(236 * a)),
+                             outline=(150, 150, 150, int(255 * a)), width=2)
+        do.text((x0 + 60, y_0 + 30), title, font=ft, fill=(20, 20, 20, int(255 * a)))
+        for k, ln in enumerate(lines):
+            do.text((x0 + 60, y_0 + 104 + 58 * k), ln, font=fl, fill=(45, 45, 45, int(255 * a)))
+        im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     return im
 
 
@@ -236,7 +257,7 @@ def render_frames(rng=None):
             st["callouts_px"] = [((x + 14, y - 16), t) for (x, y), (_, t) in zip(px, st["callouts"])]
         vr.update(st)
         ir = vr.shot()
-        compose(il, ir, st).save(FRAMES / f"f{i:05d}.png")
+        compose(il, ir, st).save(FRAMES / f"f{i:05d}.png", compress_level=1)
         if (i - a) % 60 == 0:
             print(f"frame {i} of {a}-{b} ({time.time() - t0:.0f} s)", flush=True)
     vl.pl.close()

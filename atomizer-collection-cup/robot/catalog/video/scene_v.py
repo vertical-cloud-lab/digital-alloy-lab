@@ -92,11 +92,15 @@ def _shapes():
     upper_gasket = [(n, s, c) for n, s, c, _ in cup if n.startswith("upper gasket")]
     pot = [(n, s, c) for n, s, c, _ in CK.pot_parts()]
     support = [(n, s, c) for n, s, c, _ in CK.support()]
+    import parts as PT
+    flip = [(r, 2 * K.Z_FA - z) for r, z in CK.cap_profile(K.Z_FA)]
+    cap = [("cap for the full pot: a second end cap 4322K224 (face down)", PT.revolve(flip), STEEL),
+           ("its clamp (3 in)", CK.clamp3(K.Z_UPPER_JOINT, 180.0), CLAMP_C)]
     clamps = {}
     for deg in OPEN_STEPS:
         clamps[f"upper_clamp_{deg:03d}"] = [("upper clamp (3 in)", CK.clamp3(K.Z_UPPER_JOINT, 180.0, open_deg=deg),
                                              CLAMP_C)]
-    return dict(world=world, adapter=adapter, upper_gasket=upper_gasket, pot=pot, support=support, **clamps)
+    return dict(world=world, adapter=adapter, upper_gasket=upper_gasket, pot=pot, support=support, cap=cap, **clamps)
 
 
 OPEN_STEPS = (0, 15, 30, 45, 60, 75, 90, 105, 120)
@@ -104,8 +108,9 @@ OPEN_STEPS = (0, 15, 30, 45, 60, 75, 90, 105, 120)
 
 def meshes():
     """{group: [(name, PolyData, color)]}: world (machine frame), adapter, upper_gasket, pot (the spool, the lower
-    gasket and clamp and the end cap, seated), support, upper_clamp_<deg> (the upper clamp seated, its second half
-    swung open by <deg>). Cached."""
+    gasket and clamp and the end cap, seated), support, cap (a cap for the full pot, drawn where it sits on the seated
+    pot: provisional, until the cap is designed), upper_clamp_<deg> (the upper clamp seated, its second half swung open
+    by <deg>). Cached."""
     import pyvista as pv
     idx = CACHE / "index.json"
     if idx.exists():
@@ -166,8 +171,9 @@ def stand_meshes(c):
     plate = plate.translate((cx, cy, 0.0))
     out = [plate]
     for key, (x, y, _z) in stand_nests(c).items():
-        ring = pv.Cylinder(center=(x, y, zt + 7.0), direction=(0, 0, 1), radius=66.0, height=14.0, resolution=64)
-        hole = pv.Cylinder(center=(x, y, zt + 7.0), direction=(0, 0, 1), radius=59.0, height=14.5, resolution=64)
+        # a low locating ring round the lower clamp's band (Ø112): 3 mm tall, under the clamp's lug and hinge
+        ring = pv.Cylinder(center=(x, y, zt + 1.5), direction=(0, 0, 1), radius=66.0, height=3.0, resolution=64)
+        hole = pv.Cylinder(center=(x, y, zt + 1.5), direction=(0, 0, 1), radius=58.5, height=3.5, resolution=64)
         try:
             out.append(ring.triangulate().boolean_difference(hole.triangulate()))
         except Exception:   # noqa: BLE001

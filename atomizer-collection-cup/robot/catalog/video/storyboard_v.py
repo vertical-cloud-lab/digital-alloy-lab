@@ -45,13 +45,21 @@ def parked_q():
 
 # --------------------------------------------------------------------------------------------- cameras
 WIDE = dict(pos=np.array([1500.0, -3300.0, 1650.0]), focal=np.array([-560.0, -560.0, 60.0]), angle=30.0)
-CLOSE_DIR = np.array([0.62, -0.70, 0.36])
-CLOSE_DIR = CLOSE_DIR / np.linalg.norm(CLOSE_DIR)
+DIR_CONE = np.array([0.62, -0.70, 0.36])      # at the cone: from the operator's right, clear of the arm
+DIR_STAND = np.array([-0.45, -0.80, 0.40])    # at the stand: from its front left, clear of the pedestal
+
+
+def close_dir(focus):
+    """The close-up's view direction, turning from the cone's to the stand's as the focus moves left."""
+    t = min(max(float(focus[0]) / -1200.0, 0.0), 1.0)
+    t = t * t * (3 - 2 * t)
+    v = DIR_CONE * (1 - t) + DIR_STAND * t
+    return v / np.linalg.norm(v)
 
 
 def close_cam(focus, dist=700.0, angle=30.0):
     f = np.asarray(focus, float)
-    return (f + dist * CLOSE_DIR, f, angle)
+    return (f + dist * close_dir(f), f, angle)
 
 
 # ---------------------------------------------------------------------------------------------- builder
