@@ -149,6 +149,31 @@ def c_leak_only(r):
     r.when(in_list(3, 0.0), f)
 
 
+def c_leak_big_only(r):
+    def f(r):
+        mark(r, "a 3 L/min air leak starts at the start of the 3rd list (every sensor working): the reference case")
+        _leak(r, 3.0)
+    r.when(in_list(3, 0.0), f)
+
+
+def c_pct_frozen_leak(r):
+    def f(r):
+        mark(r, "the percent O2 sensor freezes at its reading and a 0.25 L/min air leak starts, at the start of the "
+                "3rd list")
+        r.pct_frozen = float(r.w.o2_pct_reading)
+        _leak(r, 0.25)
+    r.when(in_list(3, 0.0), f)
+
+
+def c_analyzer_power_lost_mid(r):
+    def f(r):
+        mark(r, "the trace O2 analyzer loses power (its fail-safe relay opens; its 4-20 mA loop goes dead), at the "
+                "start of the 3rd list")
+        r.analyzer_power = False
+        r.w.loops_broken.add("o2_ppm")
+    r.when(in_list(3, 0.0), f)
+
+
 def c_trace_valve_stuck_mid_leak(r):
     def f(r):
         mark(r, "the trace cell's sample valve sticks shut with its coil still powered, and a 0.25 L/min air leak "
@@ -167,6 +192,27 @@ def c_trace_valve_stuck_start_cell_low(r):
 def c_trace_valve_stuck_start_cell_high(r):
     mark(r, "the sample valve is stuck shut from the start, and the cell reads full scale")
     r.w.trace_valve_stuck = True
+
+
+def c_no_pct_sensor(r):
+    mark(r, "the percent O2 transmitter on the exhaust (G6, on the 'later' list) is not fitted: its 4-20 mA input "
+            "reads nothing")
+    r.w.loops_broken.add("o2_pct")
+
+
+def c_no_monitor_tcs(r):
+    mark(r, "the four monitoring thermocouples on the MCC 134 (window, beam tube and box air are MON6 on the "
+            "'later' list; 'stage' has no part on any list) are not fitted, with the percent O2 transmitter present")
+    r.w.tc_open |= {"window", "beam_tube", "box_air", "stage"}
+
+
+def c_no_beat_pico(r):
+    mark(r, "the beat Pico is not there (it is on no parts list): the program is set up for it and finds no device")
+    r.usb_beat = False
+
+
+def c_no_beat_at_all(r):
+    mark(r, "nothing drives the board's IN4, and the driver is built without a beat")
 
 
 def c_argon_stuck_shut_mid(r):
@@ -347,17 +393,45 @@ def c_plate_tc_frozen_ssr_stuck(r):
 
 
 CASES = {k[2:]: v for k, v in list(globals().items()) if k.startswith("c_")}
-RIG_KW = {}
+RIG_KW = {"no_beat_at_all": dict(beat=False)}
+RIG_ALL = {}                             # for every case of a run: --timers fast|slow (the board's timer corners)
+# the gas cases need a build long enough for the box to change: the first 80 layers the controller accepts
+LONG = {"analyzer_frozen_leak_small", "analyzer_frozen_leak_big", "leak_only", "trace_valve_stuck_mid_leak",
+        "argon_stuck_shut_mid", "o2_relay_stuck_closed_leak", "plate_tc_frozen_ssr_stuck", "pct_frozen_leak",
+        "analyzer_power_lost_mid", "leak_big_only"}
+
+
+def passing_layers(control, n):
+    """The first n layers of the coupon program that the controller's rules accept, as the supervisor hands them
+    over (hatch turned toward the lens axis)."""
+    rig.use_control(control)
+    from ftctl import backref
+    from ftctl.config import Config
+    from ftctl.hw import xy2
+    cfg = Config()
+    prog, _ = backref.inward_program(rig.load_program(PROGRAM), backref.axis_xy(cfg.scan), cfg.backref.min_angle_deg)
+    lim = xy2.default_limits(cfg)
+    scan = xy2.Xy2Scan(cfg, prog.timing(), link=None, heartbeat_hz=0)
+    scan.limits = lim
+    out = []
+    for k in range(prog.n_layers):
+        if xy2.check_list(scan.build_records(prog.layer(k))[0], lim, 0) is None:
+            out.append(k)
+            if len(out) >= n:
+                break
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ running one
 def run_case(args):
-    name, control, tag, restart = args
+    name, control, tag, restart, layers6, layers80, timers = args
+    RIG_ALL["timers"] = timers
+    layers = layers80 if name in LONG else layers6
     t_wall = time.time()
     try:
         rig.use_control(control)
         prog = rig.load_program(PROGRAM)
-        r = rig.Rig(prog, f"/tmp/rigout/faults-{tag}/{name}", **RIG_KW.get(name, {}))
+        r = rig.Rig(prog, f"/tmp/rigout/faults-{tag}/{name}", **dict(RIG_ALL, **RIG_KW.get(name, {})))
         r.inj = None
         r.after = None
         r.hang = None
@@ -387,10 +461,13 @@ def run_case(args):
                 r.scan.load_layer = load_or_hang
                 return sup
             r.supervisor = make
-        s = r.run(LAYERS)
-        row = result(r, s, name)
+        s = r.run(layers)
+        r.idle(5.0)                                            # the board's own timeouts play out before it is read
         if r.after is not None:
             r.after(r)
+        row = result(r, s, name)
+        row["layers_asked"] = len(layers)
+        if r.after is not None:
             row["after_idle"] = dict(t=round(r.clock.now(), 1), state=r.state(), board=r.board.measures(),
                                      zones={k: dict(sv=z.sv, running=z.running, pv=round(r.w.tc[k], 1))
                                             for k, z in r.w.zones.items()},
@@ -409,7 +486,7 @@ def run_case(args):
             pos0 = {k: round(a.pos, 3) for k, a in r.w.axes.items()}
             lists0 = r.lists_started
             t0 = r.clock.now()
-            s2 = r.run(LAYERS)
+            s2 = r.run(layers)
             row["restart"] = dict(t0=round(t0, 1), result=s2.get("result"), fault=s2.get("fault"),
                                   layers_done=s2.get("layers_done"), states=s2.get("states"),
                                   lists_started=r.lists_started - lists0, axes_before=pos0,
@@ -454,6 +531,8 @@ def result(r, s, name):
                       argon_used_L=round(r.w.argon_used_L, 1), piston_mm=round(r.w.axes["piston"].pos, 3),
                       recoater_mm=round(r.w.axes["recoater"].pos, 3))
     row["board"] = b.measures()
+    row["o2_events"] = [(round(e["t"], 1), e.get("code"), str(e.get("text", ""))[:140]) for e in r.log.events
+                        if "O2" in str(e.get("code", "")) or "o2" in str(e.get("text", "")).lower()][:12]
     row["beat"] = r.beat.stats() if r.beat else None
     row["timeline"] = r.timeline[-40:]
     return row
@@ -467,11 +546,14 @@ def main():
     ap.add_argument("--tag", default="pr556")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--restart", action="store_true")
+    ap.add_argument("--timers", default="nom", help="the board's timers: nom, fast or slow (spec.md's simulated ranges)")
     ap.add_argument("--out", default=str(HERE / "out"))
     a = ap.parse_args()
     names = a.cases or list(CASES)
+    long = passing_layers(a.control, 80)
     with multiprocessing.Pool(a.jobs) as pool:
-        rows = pool.map(run_case, [(n, a.control, a.tag, a.restart) for n in names], chunksize=1)
+        rows = pool.map(run_case, [(n, a.control, a.tag, a.restart, long[:6], long, a.timers) for n in names],
+                        chunksize=1)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     name = f"faults-{a.tag}" + ("-restart" if a.restart else "")

@@ -194,6 +194,7 @@ class FakePort:
         self.due = []                     # (t_ready, bytes)
         self.txbuf = bytearray()
         self.opened_resets = rig.board.get("resets")
+        self.opened_plugs = rig.scan_unplugs
         self.closed = False
         self.packets = 0
 
@@ -201,7 +202,11 @@ class FakePort:
         if self.closed:
             raise OSError("port is closed")
         if not self.rig.usb_scan:
+            self.rig.scan_unplugs = max(self.rig.scan_unplugs, self.opened_plugs + 1)
             raise OSError("[Errno 5] Input/output error (the scan board's cable is out)")
+        if self.rig.scan_unplugs != self.opened_plugs:
+            # put back, the board is a new USB device: a port opened before it was pulled stays dead
+            raise OSError("[Errno 5] Input/output error (the device was unplugged and is a new device now)")
         if self.rig.board.get("resets") != self.opened_resets:
             raise OSError("[Errno 5] Input/output error (the device restarted and re-enumerated)")
         if not self.rig.process_alive:
@@ -376,6 +381,7 @@ class Rig:
         self.jp2 = jp2
         self.latency_s = latency_s
         self.usb_scan = True
+        self.scan_unplugs = 0             # times the scan board's USB went away (each makes it a new device)
         self.usb_beat = True
         self.process_alive = True
         self.loop_hung_until = -1.0
@@ -405,9 +411,13 @@ class Rig:
         self.timeline = []                # (t, text)
         self.verbose = verbose
         self._hooks = []                  # (predicate, fn, once)
+        self.list_log = []                # (t, layer index, piston mm) of every list started
         self.lists_started = 0            # lists the supervisor has started, over every program run on this machine
         self.t_list_start = None
         self.o2_max_scanning = 0.0        # the box's true O2 at its highest while a list was running
+        self.p_scan = None                # the piston's position when the last list started: that surface is solid
+        self.proud = []                   # (t, mm): the recoater moved with that surface above the blade's plane
+        self._rec_prev = None
         self._sub = 0.005
         self.head(True)                   # the head's two 15 V supplies are on and it reports PowerOK, TempOK, PosAck
         plain = self.clock.sleep
@@ -482,8 +492,10 @@ class Rig:
             return
         if self.status_thread and t - self.t_status >= 0.05 - 1e-9:
             self.t_status = t
+            if not self.usb_scan and self.port is not None:
+                self.scan_unplugs = max(self.scan_unplugs, self.port.opened_plugs + 1)
             if self.usb_scan and self.port is not None and not self.port.closed and \
-                    self.board.get("resets") == self.port.opened_resets:
+                    self.board.get("resets") == self.port.opened_resets and self.scan_unplugs == self.port.opened_plugs:
                 self.scan.seq = (self.scan.seq + 1) & 0xFFFF
                 rep = self.board.packet(self.xy2.cobs_encode_packet(self.scan.seq)) if hasattr(self.xy2, "cobs_encode_packet") \
                     else self.board.packet(self.xy2.make_packet(self.xy2.STATUS, self.scan.seq)[:-1])
@@ -522,6 +534,13 @@ class Rig:
             t = tn
         if self.board.get("busy") and self.w.o2 > self.o2_max_scanning:
             self.o2_max_scanning = self.w.o2
+        ax = self.w.axes
+        rec, pis = ax["recoater"].pos, ax["piston"].pos
+        if self.p_scan is not None and self._rec_prev is not None and abs(rec - self._rec_prev) > 1e-9 and \
+                pis > self.p_scan + 0.005:
+            if not self.proud or t1 - self.proud[-1][0] > 1.0:
+                self.proud.append((round(t1, 2), round(pis - self.p_scan, 3)))
+        self._rec_prev = rec
         for h in list(self._hooks):
             pred, fn, once = h
             if pred(self):
@@ -551,8 +570,8 @@ class Rig:
         if kind == "scan_reset":
             if self.press_reset:
                 self.w.at(self.clock.now() + self.w.operator_delay_s, lambda w: self.press())
-        elif kind in ("safety_reset", "laser_start"):
-            self.w.operator(kind)
+        elif not kind.startswith("scan_"):
+            self.w.operator(kind)                              # the plant's own operator: SAFETY RESET, LASER START, ...
 
     # ------------------------------------------------------------------ a program run
     def supervisor(self, **kw):
@@ -589,6 +608,9 @@ class Rig:
             start()
             self.lists_started += 1
             self.t_list_start = self.clock.now()
+            self.p_scan = self.w.axes["piston"].pos
+            self.list_log.append((round(self.clock.now(), 2), (self.sup.row or {}).get("layer"),
+                                  round(self.p_scan, 3)))
         self.scan.start = started
         close = self.scan.close
 
@@ -645,6 +667,15 @@ class Rig:
         if self.outputs_on_death == "drop":
             for k in self.m.io.out:
                 self.m.io.out[k] = False
+        elif self.outputs_on_death == "watchdog":
+            # ftctl/hw/pinode.py's server on the Pi, still running: 5 s after the last request it drops these four and
+            # leaves the argon and the valves as they are
+            def trip(w):
+                for k in ("HEAT_EN", "VIBRATOR", "LEDS", "BLOWER"):
+                    if k in self.m.io.out:
+                        self.m.io.out[k] = False
+                self.note("the Pi I/O node's watchdog drops HEAT_EN, VIBRATOR, LEDS and BLOWER")
+            self.w.at(self.t_killed + 5.0, trip)
         w.emission, w.laser_cfg = s["emission"], s["laser_cfg"]
         for k, (sv, running, integ) in s["zones"].items():
             w.zones[k].sv, w.zones[k].running, w.zones[k].integ = sv, running, integ

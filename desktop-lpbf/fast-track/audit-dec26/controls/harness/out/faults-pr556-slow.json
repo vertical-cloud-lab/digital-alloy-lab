@@ -1,0 +1,1502 @@
+[
+ {
+  "case": "lid_open_mid",
+  "injected": "the lid is opened, 1.0 s into the 3rd list",
+  "t_injected": 1068.062,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "INTERLOCK_OPEN",
+   "message": "layer 2: the scan controller cut the list short (FAULT after 100670 of 398005 frames); the layer is not complete: fault INTERLOCK",
+   "t": 1068.2855000000538
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.224,
+  "board_events_after": [
+   [
+    0.5,
+    "disarmed",
+    2
+   ],
+   [
+    0.5,
+    "fw_fault",
+    2
+   ],
+   [
+    2461.5,
+    "latch_clear",
+    4
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "INTERLOCK",
+   "resets": 0,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1073.3,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": false,
+   "g9se": false,
+   "heaters_running": [],
+   "plate_C": 200.4,
+   "o2_true_ppm": 155.0,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 460.8,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 107324050
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10697,
+   "withheld": 34,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the lid is opened, 1.0 s into the 3rd list"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.2
+ },
+ {
+  "case": "usb_scan_mid",
+  "injected": "the scan board's USB cable is pulled, 1.0 s into the 3rd list",
+  "t_injected": 1068.062,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "RTC_ERROR",
+   "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the scan board's cable is out)",
+   "t": 1068.0620000000513
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 218.659,
+  "gate_out_after_ms": 163.34,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 163.34,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.001,
+  "board_events_after": [
+   [
+    219.5,
+    "disarmed",
+    1
+   ],
+   [
+    219.5,
+    "fw_fault",
+    1
+   ],
+   [
+    2481.5,
+    "latch_clear",
+    4
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "HOST_TIMEOUT",
+   "resets": 0,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1073.1,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.4,
+   "o2_true_ppm": 155.0,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 460.7,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.98259,
+   "gate_out_s": 6.98259,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1158,
+   "aout_with_gate_off_s": 2.1693,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 107301200
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10697,
+   "withheld": 32,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the scan board's USB cable is pulled, 1.0 s into the 3rd list"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.2
+ },
+ {
+  "case": "usb_beat_mid",
+  "injected": "the beat Pico's USB cable is pulled, 1.0 s into the 3rd list",
+  "t_injected": 1068.062,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "RTC_ERROR",
+   "message": "layer 2: the scan controller cut the list short (FAULT after 132870 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopped)",
+   "t": 1068.3885000000544
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 321.499,
+  "gate_out_after_ms": 241.99,
+  "gate_blocked_after_ms": 1.0,
+  "gate_requested_after_ms": 242.99,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.327,
+  "board_events_after": [
+   [
+    321.5,
+    "latch_clear",
+    4
+   ],
+   [
+    322.5,
+    "disarmed",
+    8
+   ],
+   [
+    322.5,
+    "fw_fault",
+    8
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "PERMIT",
+   "resets": 0,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1073.4,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.4,
+   "o2_true_ppm": 155.0,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 460.8,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 7.06224,
+   "gate_out_s": 7.06124,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1168,
+   "aout_with_gate_off_s": 2.19365,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 107334350
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10678,
+   "withheld": 31,
+   "errors": 23,
+   "reopen_tries": 3,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the beat Pico's USB cable is pulled, 1.0 s into the 3rd list"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.1
+ },
+ {
+  "case": "hang_mid",
+  "injected": "the supervisor's loop hangs for 30 s (one call that does not return), 1.0 s into the 3rd list",
+  "t_injected": 1068.335,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "RTC_ERROR",
+   "message": "layer 2: the scan controller cut the list short (FAULT after 376870 of 398005 frames); the layer is not complete: fault PERMIT (the host beat stopped)",
+   "t": 1098.3375000000542
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 2488.499,
+  "gate_out_after_ms": 1890.25,
+  "gate_blocked_after_ms": 1.0,
+  "gate_requested_after_ms": 1891.25,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 30.003,
+  "board_events_after": [
+   [
+    2488.5,
+    "latch_clear",
+    4
+   ],
+   [
+    2489.5,
+    "disarmed",
+    8
+   ],
+   [
+    2489.5,
+    "fw_fault",
+    8
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "PERMIT",
+   "resets": 0,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1103.3,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.3,
+   "o2_true_ppm": 154.5,
+   "o2_reading_ppm": 154.7,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 474.3,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 8.91395,
+   "gate_out_s": 8.91295,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1514,
+   "aout_with_gate_off_s": 2.78194,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 110329250
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10700,
+   "withheld": 331,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.3345,
+    "INJECT: the supervisor's loop hangs for 30 s (one call that does not return), 1.0 s into the 3rd list"
+   ],
+   [
+    1068.3345,
+    "the supervisor's loop hangs for 30 s"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.2
+ },
+ {
+  "case": "kill_mid_hold",
+  "injected": "the control program is killed (kill -9), 1.0 s into the 3rd list; the Pi's outputs keep their levels",
+  "t_injected": 1068.062,
+  "result": "killed",
+  "layers_done": 0,
+  "lists_started": 3,
+  "fault": null,
+  "states": null,
+  "warnings": null,
+  "gate_last_on_after_ms": 218.659,
+  "gate_out_after_ms": 163.34,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 163.34,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": null,
+  "board_events_after": [
+   [
+    219.5,
+    "disarmed",
+    1
+   ],
+   [
+    219.5,
+    "fw_fault",
+    1
+   ],
+   [
+    721.5,
+    "latch_clear",
+    4
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "HOST_TIMEOUT",
+   "resets": 0,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1973.1,
+   "outputs_on": [
+    "ARGON",
+    "HEAT_EN",
+    "TRACE_SAMPLE"
+   ],
+   "emission": true,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [
+    "block",
+    "plate"
+   ],
+   "plate_C": 200.0,
+   "o2_true_ppm": 152.0,
+   "o2_reading_ppm": 152.0,
+   "o2_pct_reading": 0.015,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 865.7,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.98259,
+   "gate_out_s": 6.98259,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1158,
+   "aout_with_gate_off_s": 2.1693,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 197301200
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10678,
+   "withheld": 1,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the control program is killed (kill -9), 1.0 s into the 3rd list; the Pi's outputs keep their levels"
+   ],
+   [
+    1068.0615,
+    "the control program is killed"
+   ],
+   [
+    1068.062,
+    "the control program is dead"
+   ]
+  ],
+  "layers_asked": 6,
+  "after_idle": {
+   "t": 1973.1,
+   "state": {
+    "t": 1973.062,
+    "latch": 0,
+    "armed": 0,
+    "fault": 1,
+    "busy": 0,
+    "hw_arm": 1,
+    "p2": 0,
+    "gate": 0,
+    "outputs": {
+     "ARGON": true,
+     "TRACE_SAMPLE": true,
+     "HEAT_EN": true
+    },
+    "g9se": true,
+    "emission": true,
+    "o2": 152.0,
+    "o2_reading": 152.0,
+    "Tp": 200.0
+   },
+   "board": {
+    "gate_requested_s": 6.98259,
+    "gate_out_s": 6.98259,
+    "gate_blocked_s": 0.0,
+    "longest_gate_s": 0.05024,
+    "latch_clears": 1,
+    "resets": 0,
+    "gate_edges": 1158,
+    "aout_with_gate_off_s": 2.1693,
+    "flash_writes": 0,
+    "peak_dac_gated": 41779,
+    "frames": 197301200
+   },
+   "zones": {
+    "plate": {
+     "sv": 200.0,
+     "running": true,
+     "pv": 200.0
+    },
+    "block": {
+     "sv": 200.0,
+     "running": true,
+     "pv": 199.7
+    }
+   },
+   "argon_used_L": 865.7
+  },
+  "wall_s": 7.6
+ },
+ {
+  "case": "core0_hang_mid",
+  "injected": "the scan board's processor core 0 hangs (USB, the 1 ms checks), 1.0 s into the 3rd list",
+  "t_injected": 1068.062,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "RTC_ERROR",
+   "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)",
+   "t": 1068.166500000052
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 5.599,
+  "gate_out_after_ms": 3.61,
+  "gate_blocked_after_ms": 74.1,
+  "gate_requested_after_ms": 77.71,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.105,
+  "board_events_after": [
+   [
+    99.51,
+    "wd_reset",
+    1
+   ],
+   [
+    249.52,
+    "wd_reset",
+    2
+   ],
+   [
+    399.53,
+    "wd_reset",
+    3
+   ],
+   [
+    549.54,
+    "wd_reset",
+    4
+   ],
+   [
+    699.55,
+    "wd_reset",
+    5
+   ],
+   [
+    849.56,
+    "wd_reset",
+    6
+   ],
+   [
+    999.57,
+    "wd_reset",
+    7
+   ],
+   [
+    1149.58,
+    "wd_reset",
+    8
+   ],
+   [
+    1299.59,
+    "wd_reset",
+    9
+   ],
+   [
+    1449.6,
+    "wd_reset",
+    10
+   ],
+   [
+    1599.61,
+    "wd_reset",
+    11
+   ],
+   [
+    1749.62,
+    "wd_reset",
+    12
+   ],
+   [
+    1899.63,
+    "wd_reset",
+    13
+   ],
+   [
+    2049.64,
+    "wd_reset",
+    14
+   ],
+   [
+    2199.65,
+    "wd_reset",
+    15
+   ],
+   [
+    2349.66,
+    "wd_reset",
+    16
+   ],
+   [
+    2499.67,
+    "wd_reset",
+    17
+   ],
+   [
+    2581.5,
+    "latch_clear",
+    4
+   ],
+   [
+    2649.68,
+    "wd_reset",
+    18
+   ],
+   [
+    2799.69,
+    "wd_reset",
+    19
+   ],
+   [
+    2949.7,
+    "wd_reset",
+    20
+   ],
+   [
+    3099.71,
+    "wd_reset",
+    21
+   ],
+   [
+    3249.72,
+    "wd_reset",
+    22
+   ],
+   [
+    3399.73,
+    "wd_reset",
+    23
+   ],
+   [
+    3549.74,
+    "wd_reset",
+    24
+   ],
+   [
+    3699.75,
+    "wd_reset",
+    25
+   ],
+   [
+    3849.76,
+    "wd_reset",
+    26
+   ],
+   [
+    3999.77,
+    "wd_reset",
+    27
+   ],
+   [
+    4149.78,
+    "wd_reset",
+    28
+   ],
+   [
+    4299.79,
+    "wd_reset",
+    29
+   ],
+   [
+    4449.8,
+    "wd_reset",
+    30
+   ],
+   [
+    4599.81,
+    "wd_reset",
+    31
+   ],
+   [
+    4749.82,
+    "wd_reset",
+    32
+   ],
+   [
+    4899.83,
+    "wd_reset",
+    33
+   ],
+   [
+    5049.84,
+    "wd_reset",
+    34
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "WATCHDOG_RESET",
+   "resets": 34,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1073.2,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.4,
+   "o2_true_ppm": 155.0,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 460.7,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.89696,
+   "gate_out_s": 6.8228599999999995,
+   "gate_blocked_s": 0.0741,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 34,
+   "gate_edges": 1121,
+   "aout_with_gate_off_s": 2.1151299999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 516
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10697,
+   "withheld": 33,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the scan board's processor core 0 hangs (USB, the 1 ms checks), 1.0 s into the 3rd list"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.1
+ },
+ {
+  "case": "core1_hang_mid",
+  "injected": "the scan board's processor core 1 hangs (the frame generator), 1.0 s into the 3rd list",
+  "t_injected": 1068.062,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "RTC_ERROR",
+   "message": "scan card: the scan controller's port /dev/ttyACM0 failed on a read: [Errno 5] Input/output error (the device restarted and re-enumerated)",
+   "t": 1068.166500000052
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 0.0,
+  "gate_requested_after_ms": 0.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.105,
+  "board_events_after": [
+   [
+    1.5,
+    "disarmed",
+    9
+   ],
+   [
+    1.5,
+    "fw_fault",
+    9
+   ],
+   [
+    100.51,
+    "wd_reset",
+    1
+   ],
+   [
+    250.52,
+    "wd_reset",
+    2
+   ],
+   [
+    400.53,
+    "wd_reset",
+    3
+   ],
+   [
+    550.54,
+    "wd_reset",
+    4
+   ],
+   [
+    700.55,
+    "wd_reset",
+    5
+   ],
+   [
+    850.56,
+    "wd_reset",
+    6
+   ],
+   [
+    1000.57,
+    "wd_reset",
+    7
+   ],
+   [
+    1150.58,
+    "wd_reset",
+    8
+   ],
+   [
+    1300.59,
+    "wd_reset",
+    9
+   ],
+   [
+    1450.6,
+    "wd_reset",
+    10
+   ],
+   [
+    1600.61,
+    "wd_reset",
+    11
+   ],
+   [
+    1750.62,
+    "wd_reset",
+    12
+   ],
+   [
+    1900.63,
+    "wd_reset",
+    13
+   ],
+   [
+    2050.64,
+    "wd_reset",
+    14
+   ],
+   [
+    2200.65,
+    "wd_reset",
+    15
+   ],
+   [
+    2350.66,
+    "wd_reset",
+    16
+   ],
+   [
+    2500.67,
+    "wd_reset",
+    17
+   ],
+   [
+    2581.5,
+    "latch_clear",
+    4
+   ],
+   [
+    2650.68,
+    "wd_reset",
+    18
+   ],
+   [
+    2800.69,
+    "wd_reset",
+    19
+   ],
+   [
+    2950.7,
+    "wd_reset",
+    20
+   ],
+   [
+    3100.71,
+    "wd_reset",
+    21
+   ],
+   [
+    3250.72,
+    "wd_reset",
+    22
+   ],
+   [
+    3400.73,
+    "wd_reset",
+    23
+   ],
+   [
+    3550.74,
+    "wd_reset",
+    24
+   ],
+   [
+    3700.75,
+    "wd_reset",
+    25
+   ],
+   [
+    3850.76,
+    "wd_reset",
+    26
+   ],
+   [
+    4000.77,
+    "wd_reset",
+    27
+   ],
+   [
+    4150.78,
+    "wd_reset",
+    28
+   ],
+   [
+    4300.79,
+    "wd_reset",
+    29
+   ],
+   [
+    4450.8,
+    "wd_reset",
+    30
+   ],
+   [
+    4600.81,
+    "wd_reset",
+    31
+   ],
+   [
+    4750.82,
+    "wd_reset",
+    32
+   ],
+   [
+    4900.83,
+    "wd_reset",
+    33
+   ],
+   [
+    5050.84,
+    "wd_reset",
+    34
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "WATCHDOG_RESET",
+   "resets": 34,
+   "last_cause": [
+    "P2 host beat"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1073.2,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.4,
+   "o2_true_ppm": 155.0,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 460.7,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.819249999999999,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.0,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 34,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.1136399999999997,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 0
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10697,
+   "withheld": 33,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the scan board's processor core 1 hangs (the frame generator), 1.0 s into the 3rd list"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.1
+ },
+ {
+  "case": "o2_relay_glitch_mid",
+  "injected": "the analyzer's relay opens for 50 ms (a chattering contact), 1.0 s into the 3rd list",
+  "t_injected": 1068.062,
+  "result": "fault",
+  "layers_done": 2,
+  "lists_started": 3,
+  "fault": {
+   "code": "O2_HIGH",
+   "message": "layer 2: the scan controller cut the list short (FAULT after 100770 of 398005 frames); the layer is not complete: fault PERMIT (the O2 analyzer's relay opened)",
+   "t": 1068.2855000000538
+  },
+  "states": [
+   "IDLE",
+   "PURGE",
+   "HEAT",
+   "HOME",
+   "READY",
+   "PLATE_STEP",
+   "SPREAD",
+   "SCAN",
+   "LOG",
+   "RECOAT_RETURN",
+   "SAFE_STOP",
+   "STOPPED"
+  ],
+  "warnings": [],
+  "gate_last_on_after_ms": 0.499,
+  "gate_out_after_ms": 0.0,
+  "gate_blocked_after_ms": 1.0,
+  "gate_requested_after_ms": 1.0,
+  "lists_started_after": 0,
+  "supervisor_fault_after_s": 0.224,
+  "board_events_after": [
+   [
+    0.5,
+    "latch_clear",
+    1
+   ],
+   [
+    1.5,
+    "disarmed",
+    8
+   ],
+   [
+    1.5,
+    "fw_fault",
+    8
+   ]
+  ],
+  "prompts_after": [],
+  "board_end": {
+   "latch": 0,
+   "armed": 0,
+   "fault": "PERMIT",
+   "resets": 0,
+   "last_cause": [
+    "IN1 O2 relay"
+   ],
+   "latch_clears": 1
+  },
+  "end": {
+   "t": 1073.3,
+   "outputs_on": [
+    "ARGON",
+    "TRACE_SAMPLE"
+   ],
+   "emission": false,
+   "laser_ps": true,
+   "g9se": true,
+   "heaters_running": [],
+   "plate_C": 200.4,
+   "o2_true_ppm": 155.0,
+   "o2_reading_ppm": 155.2,
+   "o2_pct_reading": 0.016,
+   "o2_max_while_scanning_ppm": 155.5,
+   "argon_used_L": 460.8,
+   "piston_mm": 15.41,
+   "recoater_mm": 146.45
+  },
+  "board": {
+   "gate_requested_s": 6.82025,
+   "gate_out_s": 6.819249999999999,
+   "gate_blocked_s": 0.001,
+   "longest_gate_s": 0.05024,
+   "latch_clears": 1,
+   "resets": 0,
+   "gate_edges": 1120,
+   "aout_with_gate_off_s": 2.11464,
+   "flash_writes": 0,
+   "peak_dac_gated": 41779,
+   "frames": 107324050
+  },
+  "o2_events": [
+   [
+    97.5,
+    "TRACE_SAMPLE",
+    "trace O2 cell sampling at 1.49 %"
+   ],
+   [
+    1068.3,
+    "O2_HIGH",
+    "layer 2: the scan controller cut the list short (FAULT after 100770 of 398005 frames); the layer is not complete: fault PERMIT (the O2 analy"
+   ],
+   [
+    1068.3,
+    "SAFE_STOP",
+    "O2_HIGH"
+   ]
+  ],
+  "beat": {
+   "identity": "ft-beat 1 beating=0 lease_ms=0 edges=0 feeds=0 expired=0 bad=0",
+   "fed": 10697,
+   "withheld": 34,
+   "errors": 0,
+   "reopen_tries": 0,
+   "reopened": 0,
+   "worst_checkin_gap_s": 0.5010000000002037,
+   "worst_checkin_gap_armed_s": 0.30500000000279215,
+   "worst_feed_gap_s": 0.10000000000013642,
+   "stale_s": 2.0,
+   "period_s": 0.1,
+   "lease_ms": 400
+  },
+  "timeline": [
+   [
+    1035.0645,
+    "prompt: safety_reset"
+   ],
+   [
+    1038.0645,
+    "prompt: laser_start"
+   ],
+   [
+    1041.0665,
+    "prompt: scan_reset"
+   ],
+   [
+    1043.8225,
+    "operator presses the board's RESET"
+   ],
+   [
+    1068.0615,
+    "INJECT: the analyzer's relay opens for 50 ms (a chattering contact), 1.0 s into the 3rd list"
+   ]
+  ],
+  "layers_asked": 6,
+  "wall_s": 5.0
+ }
+]

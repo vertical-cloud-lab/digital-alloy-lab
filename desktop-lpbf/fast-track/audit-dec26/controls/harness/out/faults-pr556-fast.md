@@ -1,0 +1,10 @@
+| Case | What was injected | Gate output last on after | Light commanded after | Marks blocked after | Supervisor | Its fault, after | Layers done | Board at the end | Outputs still on at the end |
+|---|---|---|---|---|---|---|---|---|---|
+| lid_open_mid | the lid is opened, 1.0 s into the 3rd list | 0.5 ms | 0.0 ms | 0.0 ms | fault | INTERLOCK_OPEN at +0.22 s | 2 | latch 0, armed 0, fault INTERLOCK, resets 0 | ARGON, TRACE_SAMPLE |
+| usb_scan_mid | the scan board's USB cable is pulled, 1.0 s into the 3rd list | 218.7 ms | 163.3 ms | 0.0 ms | fault | RTC_ERROR at +0.00 s | 2 | latch 0, armed 0, fault HOST_TIMEOUT, resets 0 | ARGON, TRACE_SAMPLE |
+| usb_beat_mid | the beat Pico's USB cable is pulled, 1.0 s into the 3rd list | 150.5 ms | 111.3 ms | 1.0 ms | fault | RTC_ERROR at +0.22 s | 2 | latch 0, armed 0, fault PERMIT, resets 0 | ARGON, TRACE_SAMPLE |
+| hang_mid | the supervisor's loop hangs for 30 s (one call that does not return), 1.0 s into the 3rd list | 2317.5 ms | 1753.0 ms | 0.2 ms | fault | RTC_ERROR at +30.00 s | 2 | latch 0, armed 0, fault PERMIT, resets 0 | ARGON, TRACE_SAMPLE |
+| kill_mid_hold | the control program is killed (kill -9), 1.0 s into the 3rd list; the Pi's outputs keep their levels | 218.7 ms | 163.3 ms | 0.0 ms | killed |  | 0 | latch 0, armed 0, fault HOST_TIMEOUT, resets 0 | ARGON, HEAT_EN, TRACE_SAMPLE; laser emission ON |
+| core0_hang_mid | the scan board's processor core 0 hangs (USB, the 1 ms checks), 1.0 s into the 3rd list | 2.8 ms | 2.3 ms | 75.4 ms | fault | RTC_ERROR at +0.10 s | 2 | latch 0, armed 0, fault WATCHDOG_RESET, resets 34 | ARGON, TRACE_SAMPLE |
+| core1_hang_mid | the scan board's processor core 1 hangs (the frame generator), 1.0 s into the 3rd list | 0.5 ms | 0.0 ms | 0.0 ms | fault | RTC_ERROR at +0.10 s | 2 | latch 0, armed 0, fault WATCHDOG_RESET, resets 34 | ARGON, TRACE_SAMPLE |
+| o2_relay_glitch_mid | the analyzer's relay opens for 50 ms (a chattering contact), 1.0 s into the 3rd list | 0.5 ms | 0.0 ms | 1.0 ms | fault | O2_HIGH at +0.22 s | 2 | latch 0, armed 0, fault PERMIT, resets 0 | ARGON, TRACE_SAMPLE |
