@@ -123,6 +123,15 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   Kentek runs on tap water at 2.84 L/min (shop/jan4-changes/cooling.csv), where 400 W = 2.0 K. PR 294's README.md
   section 3.2 item 4 "Water" still says the dump is last in the series loop at 4.5 L/min; cooling.csv (Dec 19) moved
   it to tap water. power_ladder() takes the flow as an argument, so the code is right if the flow is measured.
+- A third party to the same step: the scan controller board (PR 653, 43c39a4,
+  control/scan-controller/design/spec.md permit P3; README.md line 99; bring-up/CHECKLIST.md step 8) ends any single
+  gate-on after about 100 ms (75-134 ms; 324-574 ms with JP2) and latches the permit off until RESET. A parked beam
+  held on while the probes are read (PR 294's README) is one long gate. PR 508's lists are 1 s gates (about 32 loops
+  of the circle in one gate). PR 505 (59cf1d8) procedures/README.md item 21 says so about PR 508 and asks for one
+  31 ms loop a gate; PR 508 has not changed. Nobody has written the parked, chopped version the Kentek needs
+  (gate on under 75 ms, a short break, the duty folded into the power).
+- PR 510 (bda5bdc) control/README.md monthly check: "100, 200 and 350 W into the calorimetric dump, 30 s each": the
+  same long gate.
 - PR 508 also writes the field-correction step around SCANLAB's correXion (10 mentions), SCANLAB's tool for RTC
   correction files; the now set drives the head from the scan controller board. To be checked: does the board's
   software take the same correction table.
@@ -190,6 +199,14 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
   the bench top. It does not fit with either screw.
 - What depends on it and is ordered Jan 4: the bench (row B1, priority 2: buy, or use CB 154's; C-06), the frame
   (80/20, priority 1, one working day of slack), the screw and rails (C-05), the drive's stock (A15).
+
+## C-14 Idle (dwell) argon flow: 5 L/min in the control's config, 2 L/min in the gas design
+- PRs 294, 556, 562, 508, 510 control/ftctl/config.py: idle_flow_Lpm = 5.0, "keeps the box at +5-10 mbar while
+  cooling (estimate)".
+- PR 506 (2837a3a) wiring/GAS.md: the dwell is 2 L/min, fixed by the low-flow needle valve and G-02; "the box must
+  hold its +2 to +7 mbar dwell pressure on 2 L/min"; the leak pass mark is 5 % of that 2 L/min.
+- Current: PR 506 (the flow is set by hardware; the config number feeds the argon-use model and the log). Argon use
+  while cooling is 2.5 times lower than the config says.
 
 ## Cross-cutting: most branches were written before the now set (Dec 17-19) and still describe the old parts
 Lines each branch ADDED that name a superseded part (count of mentions):
