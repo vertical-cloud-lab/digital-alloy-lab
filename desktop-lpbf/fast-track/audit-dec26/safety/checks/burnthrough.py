@@ -44,6 +44,7 @@ L_V = 6.1e6           # J/kg, latent heat of vaporization (iron: 340 kJ/mol)
 RHO = 7900.0          # kg/m3 (taken constant so the grid stays fixed; liquid 304 is about 12 % less dense)
 EPS = 0.5             # emissivity, hot oxidized stainless (0.3-0.8)
 H_CONV = 10.0         # W/m2K, natural convection, each face
+ALPHA_MAX = 33.0 / (RHO * 480.0)      # m2/s, an upper bound on k/(rho cp) for the time step (validate_burnthrough.py overrides it)
 
 
 def cp(T):
@@ -69,13 +70,15 @@ def T_of_H(H):
     return np.interp(H, _H, _T)
 
 
-def run(power_w: float, w_mm: float, thick_mm: float, absorb: float, t_max: float = 30.0, nz: int = 10) -> dict:
-    """Stationary Gaussian beam (1/e2 radius w) on a sheet. Returns the times in seconds (None if not reached by t_max)."""
+def run(power_w: float, w_mm: float, thick_mm: float, absorb: float, t_max: float = 30.0, nz: int = 10,
+        profile: str = "gauss", dr0_mm: float | None = None) -> dict:
+    """Stationary beam on a sheet: Gaussian with 1/e2 radius w, or (profile="tophat") uniform out to radius w.
+    Returns the times in seconds (None if not reached by t_max)."""
     w = w_mm * 1e-3
     th = thick_mm * 1e-3
     dz = th / nz
     # radial grid: fine under the beam, then stretched out to 80 mm
-    dr0 = min(w / 6.0, 0.25e-3)
+    dr0 = min(w / 6.0, 0.25e-3) if dr0_mm is None else dr0_mm * 1e-3
     edges = [0.0]
     dr = dr0
     while edges[-1] < 0.08:
@@ -91,13 +94,16 @@ def run(power_w: float, w_mm: float, thick_mm: float, absorb: float, t_max: floa
     area_r = 2.0 * math.pi * re[1:-1] * dz                      # between ring i and i+1
     dist_r = rc[1:] - rc[:-1]
     # beam power into each ring, exactly integrated: P (exp(-2 r1^2/w^2) - exp(-2 r2^2/w^2))
-    q_ring = absorb * power_w * (np.exp(-2 * re[:-1] ** 2 / w ** 2) - np.exp(-2 * re[1:] ** 2 / w ** 2))
+    if profile == "tophat":
+        q_ring = absorb * power_w * (np.minimum(re[1:], w) ** 2 - np.minimum(re[:-1], w) ** 2) / w ** 2
+    else:
+        q_ring = absorb * power_w * (np.exp(-2 * re[:-1] ** 2 / w ** 2) - np.exp(-2 * re[1:] ** 2 / w ** 2))
     H = np.zeros((nr, nz))                                      # J/kg above T0
     T = np.full((nr, nz), T0)
     solid = np.ones((nr, nz), dtype=bool)                       # False once a cell has boiled away
     surf = np.zeros(nr, dtype=int)                              # index of the first cell still there, per ring
     rings = np.arange(nr)
-    alpha_max = 33.0 / (RHO * 480.0)
+    alpha_max = ALPHA_MAX
     dt = 0.42 / (alpha_max * (1.0 / dr0 ** 2 + 1.0 / dz ** 2))  # the 2-D explicit limit is 0.5
     t = 0.0
     out = dict(power_w=power_w, w_mm=w_mm, d_1e2_mm=2 * w_mm, thick_mm=thick_mm, absorb=absorb,

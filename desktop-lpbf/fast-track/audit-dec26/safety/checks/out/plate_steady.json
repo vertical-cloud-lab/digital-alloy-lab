@@ -1,0 +1,50 @@
+[
+ {
+  "sheet": "18 ga",
+  "t_mm": 1.21,
+  "melt_radius_mm_A0.35": 2.7997094576114083,
+  "melt_radius_mm_A0.6": 6.510579424871026,
+  "absorbed_W_for_hole_of_beam_radius": 74.17844552052746,
+  "absorptance_needed_at_400W": 0.18544611380131865,
+  "absorptance_needed_range": [
+   0.14463548740605459,
+   0.22976799648331248
+  ]
+ },
+ {
+  "sheet": "16 ga",
+  "t_mm": 1.52,
+  "melt_radius_mm_A0.35": 1.9175912497565883,
+  "melt_radius_mm_A0.6": 5.336117782206732,
+  "absorbed_W_for_hole_of_beam_radius": 90.27685597234931,
+  "absorptance_needed_at_400W": 0.22569213993087328,
+  "absorptance_needed_range": [
+   0.17616092531972488,
+   0.27935355096698794
+  ]
+ },
+ {
+  "sheet": "14 ga",
+  "t_mm": 1.9,
+  "melt_radius_mm_A0.35": 1.1829754597063815,
+  "melt_radius_mm_A0.6": 4.134803799168633,
+  "absorbed_W_for_hole_of_beam_radius": 109.5039730266936,
+  "absorptance_needed_at_400W": 0.273759932566734,
+  "absorptance_needed_range": [
+   0.21383218442401702,
+   0.3385382098963114
+  ]
+ },
+ {
+  "sheet": "3 mm",
+  "t_mm": 3.0,
+  "melt_radius_mm_A0.35": 0.2697937658811166,
+  "melt_radius_mm_A0.6": 1.8783879137919655,
+  "absorbed_W_for_hole_of_beam_radius": 163.01456761796908,
+  "absorptance_needed_at_400W": 0.4075364190449227,
+  "absorptance_needed_range": [
+   0.31875171804027436,
+   0.5030992435982415
+  ]
+ }
+]

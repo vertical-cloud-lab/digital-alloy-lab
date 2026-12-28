@@ -1,0 +1,69 @@
+{
+ "rows": [
+  {
+   "path": "the sheet's row: relay only",
+   "t_s": 0.02,
+   "energy_J": 8.0,
+   "hand_travel_mm_at_2000": 40.0,
+   "hand_travel_mm_at_1600": 32.0,
+   "eye_mpe_mJ_cm2": 0.4786466307250489,
+   "skin_mpe_J_cm2": 2.0683317011975166,
+   "diffuse_rho1.0_r0.3_x_eye_mpe": 5.911294531075265,
+   "diffuse_rho1.0_r0.5_x_eye_mpe": 2.1280660311870956,
+   "diffuse_rho1.0_r1.0_x_eye_mpe": 0.5320165077967739,
+   "diffuse_rho0.5_r0.3_x_eye_mpe": 2.9556472655376327,
+   "diffuse_rho0.5_r0.5_x_eye_mpe": 1.0640330155935478,
+   "diffuse_rho0.5_r1.0_x_eye_mpe": 0.26600825389838695,
+   "diffuse_rho0.3_r0.3_x_eye_mpe": 1.7733883593225794,
+   "diffuse_rho0.3_r0.5_x_eye_mpe": 0.6384198093561287,
+   "diffuse_rho0.3_r1.0_x_eye_mpe": 0.15960495233903219,
+   "direct_3.0mm_x_skin_mpe": 54.71890623509592,
+   "direct_5.0mm_x_skin_mpe": 19.698806244634532
+  },
+  {
+   "path": "relay + laser, makers' figures",
+   "t_s": 0.515,
+   "energy_J": 206.0,
+   "hand_travel_mm_at_2000": 1030.0,
+   "hand_travel_mm_at_1600": 824.0,
+   "eye_mpe_mJ_cm2": 5.4713932614929135,
+   "skin_mpe_J_cm2": 4.659233723778093,
+   "diffuse_rho1.0_r0.3_x_eye_mpe": 13.316095679636222,
+   "diffuse_rho1.0_r0.5_x_eye_mpe": 4.79379444466904,
+   "diffuse_rho1.0_r1.0_x_eye_mpe": 1.19844861116726,
+   "diffuse_rho0.5_r0.3_x_eye_mpe": 6.658047839818111,
+   "diffuse_rho0.5_r0.5_x_eye_mpe": 2.39689722233452,
+   "diffuse_rho0.5_r1.0_x_eye_mpe": 0.59922430558363,
+   "diffuse_rho0.3_r0.3_x_eye_mpe": 3.9948287038908665,
+   "diffuse_rho0.3_r0.5_x_eye_mpe": 1.4381383334007123,
+   "diffuse_rho0.3_r1.0_x_eye_mpe": 0.35953458335017807,
+   "direct_3.0mm_x_skin_mpe": 625.4899452597331,
+   "direct_5.0mm_x_skin_mpe": 225.17638029350388
+  },
+  {
+   "path": "relay + laser with one loop failed",
+   "t_s": 1.015,
+   "energy_J": 405.99999999999994,
+   "hand_travel_mm_at_2000": 2029.9999999999998,
+   "hand_travel_mm_at_1600": 1623.9999999999998,
+   "eye_mpe_mJ_cm2": 9.101061332858729,
+   "skin_mpe_J_cm2": 5.520509989159511,
+   "diffuse_rho1.0_r0.3_x_eye_mpe": 15.77762429922194,
+   "diffuse_rho1.0_r0.5_x_eye_mpe": 5.679944747719898,
+   "diffuse_rho1.0_r1.0_x_eye_mpe": 1.4199861869299746,
+   "diffuse_rho0.5_r0.3_x_eye_mpe": 7.88881214961097,
+   "diffuse_rho0.5_r0.5_x_eye_mpe": 2.839972373859949,
+   "diffuse_rho0.5_r1.0_x_eye_mpe": 0.7099930934649873,
+   "diffuse_rho0.3_r0.3_x_eye_mpe": 4.733287289766582,
+   "diffuse_rho0.3_r0.5_x_eye_mpe": 1.70398342431597,
+   "diffuse_rho0.3_r1.0_x_eye_mpe": 0.4259958560789925,
+   "direct_3.0mm_x_skin_mpe": 1040.4337767053505,
+   "direct_5.0mm_x_skin_mpe": 374.5561596139262
+  }
+ ],
+ "diffuse_hazard_distance_m": {
+  "rho1.0": 1.5957691216057308,
+  "rho0.5": 1.1283791670955126,
+  "rho0.3": 0.8740387444736633
+ }
+}

@@ -1,0 +1,4 @@
+16 ga (0.0625 in. US Standard): sheet 17.3 lb, with hardware 18.8-20.3 lb  (catalog: 24 lb)
+14 ga (0.0781 in. US Standard): sheet 21.6 lb, with hardware 23.1-24.6 lb  (catalog: 24 lb)
+12 ga (0.1094 in.): sheet 30.2 lb, with hardware 31.7-33.2 lb  (catalog: 24 lb)
+sheet area counted: 956 in2
