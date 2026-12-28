@@ -9,7 +9,7 @@ Branches read: PR 294 `499a3a4`, PR 500 `7fdcf98`, PR 506 `2837a3a`, PR 510 `bda
 PR 653 `43c39a4`. Every listed head matched the commit in the task.
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
-`elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`. Makers' sheets read for this pass are
+`elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`. Makers' sheets read for this pass are
 listed at the end.
 
 ## Findings
@@ -108,6 +108,34 @@ listed at the end.
   the door's controllers, the scan controller) with 2 to 4 A fuse terminals or an electronic 4-channel breaker.
 - **Who and when:** later, with the electrician's review that PR 500 §6 already asks for.
 
+### E6. The laser's cord is still on hold, and it gates the laser's test inside the seller's 30 days (should-fix)
+
+- **Where:** `shop/jan4-changes/power.csv` on PR 294 (499a3a4), row "L1 (new)": a molded 14 AWG cord, L6-20P to
+  IEC C13, "HOLD until Facilities answers". PR 500 `install/power.md` §2a (7fdcf98) still books 12/3 SJOOW with a
+  loose L6-20P (A494-7, A494-8), which can't end in a C13.
+- **What goes wrong:** the laser landed Dec 28, and the seller's 30 days end about Jan 27. Powering it needs the
+  208 V circuit and this cord. The cord is the cheapest part on that path and isn't bought. If it misses the Jan 4
+  order, the next ordering day is Jan 11 and the cord lands in the last week of the window.
+- **How I know:** measured on the two files; calculated in `elec_laser_circuit.py`:
+  - *Short circuit:* a 14 AWG cord withstands 57,000 A²s (IEC 60364-5-54, k = 115). A 20 A breaker lets through
+    about 2,300 A²s at the 375 A that PR 500 gives as the least fault current at the laser, and no more than
+    33,000 A²s at 2 kA. The breaker protects the cord.
+  - *Overload:* the cord is rated 18 A with two loaded conductors (NEC Table 400.5(A)(1)). At 22.6 A, the most a
+    20 A breaker may carry for an hour, it reaches about 77 °C in a 30 °C room. Nothing downstream can draw that
+    without first opening the laser's own input fuse or breaker, whose rating is not yet read off the unit.
+  - This is how every C13 cord on a 20 A circuit is used; NEC 240.5(B) treats a listed cord set as protected by the
+    branch breaker. Whether that holds for a used laser with no listing mark is the electrician's call, not mine.
+- **Smallest fix:**
+  1. This week, with the laser in hand: confirm the inlet is a C14, and read the rating of the fuse or breaker
+     beside it.
+  2. On Jan 4, order both molded cords, L6-20P to C13 and L6-15P to C13 (about $32 each). Either answer from
+     Facilities is then covered, for $32 more.
+  3. If circuit A will not be live by about Jan 11: a 120 to 240 V step-up transformer of 500 VA or more (about
+     $100) powers the laser's electronics for the no-emission check (status, hours, alarms over RS-232, the guide
+     beam), which needs no water. It is not for emission.
+- **Who and when:** Sterling, at the unboxing and on the Jan 4 order; Facilities' electrician for the breaker and
+  receptacle.
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -120,11 +148,31 @@ listed at the end.
 - **Every Pi header pin in the wire list** is the GPIO its row says it is.
 - **The SSRs** sit on 2.0 °C/W heat sinks (B0388), so 8.3 A a zone is not a heat problem.
 
+- **Circuit A's numbers in PR 500 §2a** hold in my own arithmetic: 203 to 207 V at the laser on a nominal 208 V
+  service (100 ft of 12 AWG and a 6 ft cord, 10.5 A), 193 V if the service is at the bottom of ANSI C84.1's Range
+  A. PR 500's three steps for a low reading (measure, ask IPG, buck-boost) are the right ones. A 15 A or a 20 A
+  two-pole breaker both carry 125 % of the label's 10 A.
+- **Inrush.** With each supply's bulk capacitor estimated from its hold-up time (Mean Well's sheets), the cold-start
+  pulse's I²t against a half-cycle at the breaker's lowest instantaneous release gives margins of 3.4 (Q2), 8 (Q3),
+  19 (Q4) and 4 (Q1, everything at once). PR 500 has 3, 4, 34 and 3 from a fixed 1 ms pulse: the same conclusion, and
+  Q2 is the tight one. Its plan (close the breakers one at a time; a D6 if Q2 or Q3 trips) is right. One addition:
+  after a short interruption the supplies' thermistors are still hot and the pulse is several times larger, so
+  wait a minute before closing a breaker again. Two FAZ-D6 breakers on the Jan 4 order ($58) would save a week if
+  Q2 does trip.
+- **The cabinet's heat.** My own count of the losses comes to about 140 W with every heater on, against the
+  design's 139 W. The design spreads it over all six faces (1.24 m²). With the back against the frame, IEC 60890's
+  effective area is 0.92 m², so the rise is about 28 K, not 20 K, with every heater on, and 16 K with the heaters
+  held. In a 25 °C room that is 41 °C held, and 53 °C only if the warm-up load lasted for hours. Mean Well's curves
+  allow full output to about 50 °C, and no supply here is above 70 % of its rating. The Pi 5 is rated to 50 °C
+  ambient, so it is the first part to watch: log its CPU temperature in the first heated run.
+- **The cabinet's cord and plug.** The 5-15P (Fastenal 0701958) and the M20 gland (6 to 12 mm) take 12/3 SJOOW
+  (about 11 mm); the gland is at the top of its range, so try it before the panel is punched.
+
 ## Not checked yet (continuing)
 
-The 208 V circuit and the laser's cord, inrush with my own model, the cabinet's heat and layout, plug and
-connector mating, the UPS, the field cables' core maps, and the cooling loop's electrical side. The cooling pass is
-in [`cooling-cold.md`](cooling-cold.md) and the scan controller's connections in [`scan-io-cold.md`](scan-io-cold.md).
+Plug and connector mating beyond the cords, the field cables' core maps, coil suppression, the UPS and the
+power-loss sequence, and the electrical side of the cooling loop. The cooling pass is in
+[`cooling-cold.md`](cooling-cold.md) and the scan controller's connections in [`scan-io-cold.md`](scan-io-cold.md).
 
 ## Makers' sheets read for this pass
 

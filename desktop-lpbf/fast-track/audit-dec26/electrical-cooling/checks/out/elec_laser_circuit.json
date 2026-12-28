@@ -1,0 +1,369 @@
+{
+ "voltage_at_laser": [
+  {
+   "service_v": 208.0,
+   "service": "nominal",
+   "branch_ft": 25,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.1367,
+   "v_at_laser_typ": 207.0,
+   "v_at_laser_max": 206.6
+  },
+  {
+   "service_v": 208.0,
+   "service": "nominal",
+   "branch_ft": 25,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.1386,
+   "v_at_laser_typ": 207.0,
+   "v_at_laser_max": 206.5
+  },
+  {
+   "service_v": 208.0,
+   "service": "nominal",
+   "branch_ft": 50,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.2357,
+   "v_at_laser_typ": 206.3,
+   "v_at_laser_max": 205.5
+  },
+  {
+   "service_v": 208.0,
+   "service": "nominal",
+   "branch_ft": 50,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.2376,
+   "v_at_laser_typ": 206.3,
+   "v_at_laser_max": 205.5
+  },
+  {
+   "service_v": 208.0,
+   "service": "nominal",
+   "branch_ft": 100,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.4337,
+   "v_at_laser_typ": 204.9,
+   "v_at_laser_max": 203.4
+  },
+  {
+   "service_v": 208.0,
+   "service": "nominal",
+   "branch_ft": 100,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.4356,
+   "v_at_laser_typ": 204.9,
+   "v_at_laser_max": 203.4
+  },
+  {
+   "service_v": 197.6,
+   "service": "ANSI C84.1 Range A service minimum (-5 %)",
+   "branch_ft": 25,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.1367,
+   "v_at_laser_typ": 196.6,
+   "v_at_laser_max": 196.2
+  },
+  {
+   "service_v": 197.6,
+   "service": "ANSI C84.1 Range A service minimum (-5 %)",
+   "branch_ft": 25,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.1386,
+   "v_at_laser_typ": 196.6,
+   "v_at_laser_max": 196.1
+  },
+  {
+   "service_v": 197.6,
+   "service": "ANSI C84.1 Range A service minimum (-5 %)",
+   "branch_ft": 50,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.2357,
+   "v_at_laser_typ": 195.9,
+   "v_at_laser_max": 195.1
+  },
+  {
+   "service_v": 197.6,
+   "service": "ANSI C84.1 Range A service minimum (-5 %)",
+   "branch_ft": 50,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.2376,
+   "v_at_laser_typ": 195.9,
+   "v_at_laser_max": 195.1
+  },
+  {
+   "service_v": 197.6,
+   "service": "ANSI C84.1 Range A service minimum (-5 %)",
+   "branch_ft": 100,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.4337,
+   "v_at_laser_typ": 194.5,
+   "v_at_laser_max": 193.0
+  },
+  {
+   "service_v": 197.6,
+   "service": "ANSI C84.1 Range A service minimum (-5 %)",
+   "branch_ft": 100,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.4356,
+   "v_at_laser_typ": 194.5,
+   "v_at_laser_max": 193.0
+  },
+  {
+   "service_v": 191.4,
+   "service": "Range B service minimum (-8 %)",
+   "branch_ft": 25,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.1367,
+   "v_at_laser_typ": 190.4,
+   "v_at_laser_max": 190.0
+  },
+  {
+   "service_v": 191.4,
+   "service": "Range B service minimum (-8 %)",
+   "branch_ft": 25,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.1386,
+   "v_at_laser_typ": 190.4,
+   "v_at_laser_max": 189.9
+  },
+  {
+   "service_v": 191.4,
+   "service": "Range B service minimum (-8 %)",
+   "branch_ft": 50,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.2357,
+   "v_at_laser_typ": 189.7,
+   "v_at_laser_max": 188.9
+  },
+  {
+   "service_v": 191.4,
+   "service": "Range B service minimum (-8 %)",
+   "branch_ft": 50,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.2376,
+   "v_at_laser_typ": 189.7,
+   "v_at_laser_max": 188.9
+  },
+  {
+   "service_v": 191.4,
+   "service": "Range B service minimum (-8 %)",
+   "branch_ft": 100,
+   "cord": "6 ft of 14 AWG",
+   "loop_ohm": 0.4337,
+   "v_at_laser_typ": 188.3,
+   "v_at_laser_max": 186.8
+  },
+  {
+   "service_v": 191.4,
+   "service": "Range B service minimum (-8 %)",
+   "branch_ft": 100,
+   "cord": "10 ft of 12 AWG",
+   "loop_ohm": 0.4356,
+   "v_at_laser_typ": 188.3,
+   "v_at_laser_max": 186.8
+  }
+ ],
+ "cord_short_circuit_withstand": {
+  "18 AWG": {
+   "k2s2_A2s": 8958,
+   "limits": [
+    {
+     "fault_a": 60,
+     "seconds_to_160C": 2.488
+    },
+    {
+     "fault_a": 100,
+     "seconds_to_160C": 0.896
+    },
+    {
+     "fault_a": 200,
+     "seconds_to_160C": 0.224
+    },
+    {
+     "fault_a": 375,
+     "seconds_to_160C": 0.064
+    },
+    {
+     "fault_a": 1000,
+     "seconds_to_160C": 0.009
+    },
+    {
+     "fault_a": 2000,
+     "seconds_to_160C": 0.002
+    }
+   ]
+  },
+  "14 AWG": {
+   "k2s2_A2s": 57217,
+   "limits": [
+    {
+     "fault_a": 60,
+     "seconds_to_160C": 15.894
+    },
+    {
+     "fault_a": 100,
+     "seconds_to_160C": 5.722
+    },
+    {
+     "fault_a": 200,
+     "seconds_to_160C": 1.43
+    },
+    {
+     "fault_a": 375,
+     "seconds_to_160C": 0.407
+    },
+    {
+     "fault_a": 1000,
+     "seconds_to_160C": 0.057
+    },
+    {
+     "fault_a": 2000,
+     "seconds_to_160C": 0.014
+    }
+   ]
+  },
+  "12 AWG": {
+   "k2s2_A2s": 144894,
+   "limits": [
+    {
+     "fault_a": 60,
+     "seconds_to_160C": 40.248
+    },
+    {
+     "fault_a": 100,
+     "seconds_to_160C": 14.489
+    },
+    {
+     "fault_a": 200,
+     "seconds_to_160C": 3.622
+    },
+    {
+     "fault_a": 375,
+     "seconds_to_160C": 1.03
+    },
+    {
+     "fault_a": 1000,
+     "seconds_to_160C": 0.145
+    },
+    {
+     "fault_a": 2000,
+     "seconds_to_160C": 0.036
+    }
+   ]
+  }
+ },
+ "breaker_20A": {
+  "instantaneous_above_a": 200,
+  "clearing_s_above": 0.0167,
+  "i2t_at_375A_one_cycle": 2348,
+  "i2t_at_2000A_half_cycle": 33200,
+  "thermal_at_100A_s": "1.5 to 8 (makers' curves; not a guaranteed figure)",
+  "note": "14 AWG allows 5.7 s at 100 A and 1.4 s at 200 A; the short at the laser's inlet is 375 A or more (PR 500)"
+ },
+ "cord_temperature_C_at_30C_room": {
+  "14 AWG": {
+   "10.5 A": 40.2,
+   "15 A": 50.8,
+   "20 A": 67.0,
+   "22.6 A": 77.3
+  },
+  "12 AWG": {
+   "10.5 A": 35.3,
+   "15 A": 40.8,
+   "20 A": 49.2,
+   "22.6 A": 54.5
+  }
+ },
+ "cord_note": "22.6 A is the most a 20 A breaker may carry for an hour or more (1.13 x). The laser's own input fuse or breaker (to read off the unit) is what limits an overload of its cord.",
+ "breaker_choice": {
+  "continuous_load_a": 10.0,
+  "at_125_pct": 12.5,
+  "ok_15A": true,
+  "ok_20A": true,
+  "c13_c14": "IEC 60320 C13/C14: 10 A (IEC), 15 A (UL/CSA); the label's 10 A fits"
+ },
+ "inrush_per_supply": {
+  "HDR-150-15": {
+   "bulk_uF_est": 192,
+   "tau_ms": 0.89,
+   "i2t_A2s": 0.55
+  },
+  "SDR-240-24": {
+   "bulk_uF_est": 164,
+   "tau_ms": 0.81,
+   "i2t_A2s": 0.44
+  },
+  "HDR-60-5": {
+   "bulk_uF_est": 45,
+   "tau_ms": 0.25,
+   "i2t_A2s": 0.11
+  },
+  "HRP-600-24": {
+   "bulk_uF_est": 377,
+   "tau_ms": 1.76,
+   "i2t_A2s": 1.08
+  }
+ },
+ "inrush_by_breaker": {
+  "Q2 (C6)": {
+   "peak_a": 70,
+   "lowest_release_rms_a": 30,
+   "lowest_release_peak_a": 42.4,
+   "inrush_i2t": 2.18,
+   "release_i2t": 7.5,
+   "margin": 3.4
+  },
+  "Q3 (C6)": {
+   "peak_a": 63,
+   "lowest_release_rms_a": 30,
+   "lowest_release_peak_a": 42.4,
+   "inrush_i2t": 0.93,
+   "release_i2t": 7.5,
+   "margin": 8.0
+  },
+  "Q4 (C10)": {
+   "peak_a": 35,
+   "lowest_release_rms_a": 50,
+   "lowest_release_peak_a": 70.7,
+   "inrush_i2t": 1.08,
+   "release_i2t": 20.8,
+   "margin": 19.2
+  },
+  "Q1 (C15)": {
+   "peak_a": 168,
+   "lowest_release_rms_a": 75,
+   "lowest_release_peak_a": 106.1,
+   "inrush_i2t": 11.61,
+   "release_i2t": 46.7,
+   "margin": 4.0
+  },
+  "Q2 as D6": {
+   "peak_a": 70,
+   "lowest_release_rms_a": 60,
+   "lowest_release_peak_a": 84.9,
+   "inrush_i2t": 2.18,
+   "release_i2t": 29.9,
+   "margin": 13.7
+  }
+ },
+ "inrush_note": "Cold start only. After a short interruption the supplies' thermistors are still hot and the peak is several times higher: wait a minute before closing a breaker again.",
+ "cabinet_heat": {
+  "area_six_faces_m2": 1.239,
+  "area_free_m2": 1.065,
+  "area_wall_m2": 0.917,
+  "cases": {
+   "every heater on": {
+    "watts": 139.0,
+    "rise_six_faces_K": 20.4,
+    "rise_free_standing_K": 23.7,
+    "rise_back_to_a_panel_K": 27.6
+   },
+   "heaters held": {
+    "watts": 79.0,
+    "rise_six_faces_K": 11.6,
+    "rise_free_standing_K": 13.5,
+    "rise_back_to_a_panel_K": 15.7
+   }
+  }
+ }
+}
