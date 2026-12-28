@@ -1,0 +1,87 @@
+{
+ "inputs": {
+  "lam_nm": 1070.0,
+  "power_w": 400.0,
+  "m2": 1.1,
+  "d_in_mm": 5.0,
+  "f_mm": 254.4
+ },
+ "w0_um": 38.12,
+ "rayleigh_mm": 3.88,
+ "half_angle_mrad": 9.827,
+ "peak_at_focus_w_cm2": 17500000.0,
+ "rows": [
+  {
+   "where": "focus (powder plane)",
+   "z_mm": 0.0,
+   "power_w": 400.0,
+   "d_1e2_mm": 0.076,
+   "peak_kw_cm2": 17519.94,
+   "mean_over_1e2_kw_cm2": 8759.97
+  },
+  {
+   "where": "deck or floor, 52.7 mm past the focus",
+   "z_mm": 52.7,
+   "power_w": 400.0,
+   "d_1e2_mm": 1.039,
+   "peak_kw_cm2": 94.43,
+   "mean_over_1e2_kw_cm2": 47.22
+  },
+  {
+   "where": "window, 152 mm before the focus",
+   "z_mm": 152.0,
+   "power_w": 400.0,
+   "d_1e2_mm": 2.988,
+   "peak_kw_cm2": 11.41,
+   "mean_over_1e2_kw_cm2": 5.7
+  },
+  {
+   "where": "lid underside via a flat reflector at the powder plane (0.9 x 400 W), 150 mm up",
+   "z_mm": 150.0,
+   "power_w": 360.0,
+   "d_1e2_mm": 2.949,
+   "peak_kw_cm2": 10.54,
+   "mean_over_1e2_kw_cm2": 5.27
+  },
+  {
+   "where": "lid underside via the deck (52.7 + 200 mm of path), 0.9 x 400 W",
+   "z_mm": 252.7,
+   "power_w": 360.0,
+   "d_1e2_mm": 4.967,
+   "peak_kw_cm2": 3.72,
+   "mean_over_1e2_kw_cm2": 1.86
+  },
+  {
+   "where": "front wall via a catch strip (46 + 60 mm of path), 0.9 x 400 W",
+   "z_mm": 106.0,
+   "power_w": 360.0,
+   "d_1e2_mm": 2.085,
+   "peak_kw_cm2": 21.09,
+   "mean_over_1e2_kw_cm2": 10.55
+  },
+  {
+   "where": "0.3 m past the focus",
+   "z_mm": 300.0,
+   "power_w": 400.0,
+   "d_1e2_mm": 5.897,
+   "peak_kw_cm2": 2.93,
+   "mean_over_1e2_kw_cm2": 1.46
+  },
+  {
+   "where": "0.6 m past the focus",
+   "z_mm": 600.0,
+   "power_w": 400.0,
+   "d_1e2_mm": 11.793,
+   "peak_kw_cm2": 0.73,
+   "mean_over_1e2_kw_cm2": 0.37
+  },
+  {
+   "where": "1.0 m past the focus",
+   "z_mm": 1000.0,
+   "power_w": 400.0,
+   "d_1e2_mm": 19.654,
+   "peak_kw_cm2": 0.26,
+   "mean_over_1e2_kw_cm2": 0.13
+  }
+ ]
+}
