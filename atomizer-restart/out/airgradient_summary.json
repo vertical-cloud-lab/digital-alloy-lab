@@ -1,0 +1,193 @@
+{
+ "archive": "vertical-cloud-lab/byu-vcl@8b5e4f6e0b62feb09cf7bd4571009b616a0a0691, data/airgradient/CB-154",
+ "window_start_utc": "2026-11-17T07:00:00+00:00",
+ "five_minute": {
+  "from_utc": "2026-11-17T07:00:00+00:00",
+  "to_utc": "2026-12-28T09:20:00+00:00",
+  "n": 11834,
+  "rh_pct": {
+   "min": 13.0,
+   "p5": 15.0,
+   "median": 21.0,
+   "p95": 24.0,
+   "max": 34.0
+  },
+  "temp_c": {
+   "min": 24.2,
+   "p5": 24.7,
+   "median": 25.1,
+   "p95": 27.1,
+   "max": 27.6
+  },
+  "dew_point_c": {
+   "min": -5.7,
+   "p5": -3.4,
+   "median": 1.2,
+   "p95": 4.7,
+   "max": 7.8
+  },
+  "peak": {
+   "utc": "2026-11-19T22:55:00+00:00",
+   "T": 24.7,
+   "RH": 34.0,
+   "dew_point_c": 7.8
+  },
+  "hours_rh_ge_30": 3.5,
+  "gaps_over_3_steps": 0,
+  "longest_gap_min": 0.0,
+  "pm25_median_ug_m3": 0.1
+ },
+ "one_minute_raw": {
+  "from_utc": "2026-11-18T04:43:29+00:00",
+  "to_utc": "2026-12-28T09:27:10+00:00",
+  "n": 57818,
+  "rh_pct": {
+   "min": 13.0,
+   "p5": 15.0,
+   "median": 21.0,
+   "p95": 24.0,
+   "max": 35.0
+  },
+  "temp_c": {
+   "min": 24.0,
+   "p5": 24.7,
+   "median": 25.1,
+   "p95": 27.0,
+   "max": 27.7
+  },
+  "dew_point_c": {
+   "min": -5.7,
+   "p5": -3.4,
+   "median": 1.2,
+   "p95": 4.5,
+   "max": 8.0
+  },
+  "peak": {
+   "utc": "2026-11-19T22:58:02+00:00",
+   "T": 24.5,
+   "RH": 35.0,
+   "dew_point_c": 8.0
+  },
+  "hours_rh_ge_30": 3.5,
+  "gaps_over_3_steps": 6,
+  "longest_gap_min": 13.1,
+  "pm25_median_ug_m3": 0.1
+ },
+ "wifi_jumps": [
+  {
+   "utc": "2026-11-21T12:06:27+00:00",
+   "mst": "Sat Nov 21 05:06",
+   "from_dbm": -54.0,
+   "to_dbm": -80.0,
+   "T": 25.5,
+   "RH": 22.0,
+   "co2": 428.0
+  },
+  {
+   "utc": "2026-11-23T21:19:22+00:00",
+   "mst": "Mon Nov 23 14:19",
+   "from_dbm": -85.0,
+   "to_dbm": -55.0,
+   "T": 25.4,
+   "RH": 20.0,
+   "co2": 523.0
+  },
+  {
+   "utc": "2026-12-11T06:07:40+00:00",
+   "mst": "Thu Dec 10 23:07",
+   "from_dbm": -54.0,
+   "to_dbm": -81.0,
+   "T": 25.4,
+   "RH": 22.0,
+   "co2": 507.0
+  },
+  {
+   "utc": "2026-12-11T22:34:20+00:00",
+   "mst": "Fri Dec 11 15:34",
+   "from_dbm": -83.0,
+   "to_dbm": -54.0,
+   "T": 25.2,
+   "RH": 20.0,
+   "co2": 507.0
+  },
+  {
+   "utc": "2026-12-23T08:55:20+00:00",
+   "mst": "Wed Dec 23 01:55",
+   "from_dbm": -60.0,
+   "to_dbm": -77.0,
+   "T": 25.0,
+   "RH": 16.0,
+   "co2": 413.0
+  },
+  {
+   "utc": "2026-12-23T09:00:48+00:00",
+   "mst": "Wed Dec 23 02:00",
+   "from_dbm": -77.0,
+   "to_dbm": -62.0,
+   "T": 24.6,
+   "RH": 16.0,
+   "co2": 413.0
+  }
+ ],
+ "daily_temp_swing_median_c": {
+  "oct1_to_nov13": 1.2,
+  "nov21_on": 0.7
+ },
+ "monthly_daily_means": {
+  "2026-02": {
+   "days": 24,
+   "rh_median": 25,
+   "dew_point_median": 0.4
+  },
+  "2026-03": {
+   "days": 31,
+   "rh_median": 26,
+   "dew_point_median": 1.1
+  },
+  "2026-04": {
+   "days": 30,
+   "rh_median": 26,
+   "dew_point_median": 1.2
+  },
+  "2026-05": {
+   "days": 31,
+   "rh_median": 26,
+   "dew_point_median": 1.8
+  },
+  "2026-06": {
+   "days": 30,
+   "rh_median": 31,
+   "dew_point_median": 4.5
+  },
+  "2026-07": {
+   "days": 31,
+   "rh_median": 48,
+   "dew_point_median": 10.9
+  },
+  "2026-08": {
+   "days": 11,
+   "rh_median": 37,
+   "dew_point_median": 7.2
+  },
+  "2026-09": {
+   "days": 16,
+   "rh_median": 42,
+   "dew_point_median": 9.0
+  },
+  "2026-10": {
+   "days": 31,
+   "rh_median": 25,
+   "dew_point_median": 5.6
+  },
+  "2026-11": {
+   "days": 30,
+   "rh_median": 23,
+   "dew_point_median": 3.6
+  },
+  "2026-12": {
+   "days": 27,
+   "rh_median": 19,
+   "dew_point_median": -0.2
+  }
+ }
+}
