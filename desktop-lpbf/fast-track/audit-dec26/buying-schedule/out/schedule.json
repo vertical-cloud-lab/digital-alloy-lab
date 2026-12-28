@@ -1,0 +1,826 @@
+{
+ "today": "2026-12-28",
+ "base": {
+  "S1a": {
+   "start": "2027-01-14",
+   "done": "2027-01-14",
+   "setby": [
+    [
+     "2027-01-14",
+     "80/20 frame (B2, B9, B10, E4, L12, C6 uprights): placed Jan 4, lead 8 wd"
+    ],
+    [
+     "2027-01-14",
+     "Unistrut B5 and the boom's hardware: placed Jan 4, lead 8 wd"
+    ],
+    [
+     "2027-01-13",
+     "workbench B1 (freight to the dock): placed Jan 4, lead 5 wd + 2 at the dock"
+    ]
+   ]
+  },
+  "S1r": {
+   "start": "2027-01-06",
+   "done": "2027-01-06",
+   "setby": [
+    [
+     "2027-01-06",
+     "AutomationDirect: DIN rails, terminals (C6 rails): placed Jan 4, lead 2 wd"
+    ],
+    [
+     "2026-12-28",
+     "today"
+    ]
+   ]
+  },
+  "S1w": {
+   "start": "2027-01-14",
+   "done": "2027-01-14",
+   "setby": [
+    [
+     "2027-01-14",
+     "C6b cabinet feet hardware on the 80/20 order: placed Jan 4, lead 8 wd"
+    ],
+    [
+     "2027-01-11",
+     "Pi node: Pi 5, DIN plate, HDR-60-5, SD card (C2): placed Jan 4, lead 5 wd"
+    ],
+    [
+     "2027-01-07",
+     "after S1r"
+    ]
+   ]
+  },
+  "F0g": {
+   "start": "2027-01-19",
+   "done": "2027-01-19",
+   "setby": [
+    [
+     "2027-01-19",
+     "S1's shop pieces (stock in Jan 12)"
+    ],
+    [
+     "2027-01-15",
+     "86 L/min regulator and RMC-104 (G1b): placed Jan 4, lead 9 wd"
+    ],
+    [
+     "2027-01-13",
+     "gas panel fittings and valves (G3, G7, G10, G10c): placed Jan 4, lead 7 wd"
+    ]
+   ]
+  },
+  "S1b": {
+   "start": "2027-01-19",
+   "done": "2027-01-19",
+   "setby": [
+    [
+     "2027-01-19",
+     "S1's shop pieces (stock in Jan 12)"
+    ],
+    [
+     "2027-01-15",
+     "after S1a"
+    ],
+    [
+     "2027-01-15",
+     "after S1w"
+    ]
+   ]
+  },
+  "S1c": {
+   "start": "2027-01-20",
+   "done": "2027-01-20",
+   "setby": [
+    [
+     "2027-01-20",
+     "after S1b"
+    ],
+    [
+     "2027-01-20",
+     "GATE-board: round 6 ordered Jan 4, in hand Jan 15, bench list done"
+    ],
+    [
+     "2027-01-19",
+     "S1's shop pieces (stock in Jan 12)"
+    ]
+   ]
+  },
+  "S2a": {
+   "start": "2027-01-20",
+   "done": "2027-01-20",
+   "setby": [
+    [
+     "2027-01-20",
+     "after S1b"
+    ],
+    [
+     "2027-01-19",
+     "S2's shop pieces (stock in Jan 12)"
+    ],
+    [
+     "2027-01-14",
+     "C6b cabinet feet hardware on the 80/20 order: placed Jan 4, lead 8 wd"
+    ]
+   ]
+  },
+  "S2b": {
+   "start": "2027-01-21",
+   "done": "2027-01-21",
+   "setby": [
+    [
+     "2027-01-21",
+     "after S1c"
+    ],
+    [
+     "2027-01-21",
+     "after S2a"
+    ],
+    [
+     "2027-01-19",
+     "S2's shop pieces (stock in Jan 12)"
+    ]
+   ]
+  },
+  "F0a": {
+   "start": "2027-01-21",
+   "done": "2027-01-21",
+   "setby": [
+    [
+     "2027-01-21",
+     "after S2a"
+    ],
+    [
+     "2027-01-19",
+     "FT-0's shop pieces (stock in Jan 12)"
+    ],
+    [
+     "2027-01-13",
+     "Xometry's five (window ring and flange, \u00d840 bed): released Jan 4"
+    ]
+   ]
+  },
+  "F0b": {
+   "start": "2027-01-22",
+   "done": "2027-01-22",
+   "setby": [
+    [
+     "2027-01-22",
+     "after F0a"
+    ],
+    [
+     "2027-01-20",
+     "after F0g"
+    ],
+    [
+     "2027-01-19",
+     "FT-0's shop pieces (stock in Jan 12)"
+    ]
+   ]
+  },
+  "F0c": {
+   "start": "2027-01-25",
+   "done": "2027-01-25",
+   "setby": [
+    [
+     "2027-01-25",
+     "after F0b"
+    ],
+    [
+     "2027-01-22",
+     "after S2b"
+    ],
+    [
+     "2027-01-19",
+     "FT-0's shop pieces (stock in Jan 12)"
+    ]
+   ]
+  },
+  "tracks": "2027-01-25",
+  "coupons": "2027-02-03",
+  "bars": "2027-02-10",
+  "board_in": "2027-01-15",
+  "gate_board": "2027-01-20"
+ },
+ "whatifs": [
+  {
+   "change": "base: everything placed Mon Jan 4, middle leads, 16 person-hours a day, approvals on the repo's dates",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "low leads and hours",
+   "tracks": "2027-01-20",
+   "coupons": "2027-01-27",
+   "bars": "2027-01-29",
+   "d_tracks": -3,
+   "d_coupons": -5,
+   "d_bars": -8
+  },
+  {
+   "change": "high leads and hours",
+   "tracks": "2027-02-01",
+   "coupons": "2027-02-15",
+   "bars": "2027-02-26",
+   "d_tracks": 5,
+   "d_coupons": 8,
+   "d_bars": 12
+  },
+  {
+   "change": "office places 25 vendor orders a day, in the list's order (72 vendors)",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "office places 12 vendor orders a day",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-05",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 2,
+   "d_bars": 0
+  },
+  {
+   "change": "office places 12 a day, high leads",
+   "tracks": "2027-02-01",
+   "coupons": "2027-02-15",
+   "bars": "2027-02-26",
+   "d_tracks": 5,
+   "d_coupons": 8,
+   "d_bars": 12
+  },
+  {
+   "change": "first ordering day slips to Tue Jan 5",
+   "tracks": "2027-01-26",
+   "coupons": "2027-02-04",
+   "bars": "2027-02-11",
+   "d_tracks": 1,
+   "d_coupons": 1,
+   "d_bars": 1
+  },
+  {
+   "change": "8 person-hours a day on assembly (two people at 4 h)",
+   "tracks": "2027-01-28",
+   "coupons": "2027-02-08",
+   "bars": "2027-02-11",
+   "d_tracks": 3,
+   "d_coupons": 3,
+   "d_bars": 1
+  },
+  {
+   "change": "8 person-hours a day, high leads and hours",
+   "tracks": "2027-02-05",
+   "coupons": "2027-02-19",
+   "bars": "2027-02-26",
+   "d_tracks": 9,
+   "d_coupons": 12,
+   "d_bars": 12
+  },
+  {
+   "change": "round 6 board ordered on a card Tue Dec 29",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "round 6 board ordered Mon Jan 11 (a week late)",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "round 6 board ordered Jan 4, high lead and bench time",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "round 6 fails its bench gate once: re-spin ordered Jan 22, after JLCPCB's new-year shutdown (assumed +25 wd)",
+   "tracks": "2027-03-03",
+   "coupons": "2027-03-12",
+   "bars": "2027-03-17",
+   "d_tracks": 27,
+   "d_coupons": 27,
+   "d_bars": 25
+  },
+  {
+   "change": "80/20 and Unistrut on a card Tue Dec 29",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "80/20, bench, cabinet (AutomationDirect, C2-C5) on a card Tue Dec 29",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "those, plus round 6, on a card Tue Dec 29",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "safety chain ordered as the list has it (IDEC key switch and E-stop: 27 weeks = 135 wd)",
+   "tracks": "2027-07-16",
+   "coupons": "2027-07-27",
+   "bars": "2027-07-30",
+   "d_tracks": 124,
+   "d_coupons": 124,
+   "d_bars": 122
+  },
+  {
+   "change": "LSO's two gates each 5 working days later than assumed",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "LSO's two gates each 10 working days later",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "EHS's powder review 10 working days later (Jan 29)",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "Facilities' 208 V receptacle Mon Jan 25",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "Facilities' 208 V receptacle Mon Feb 8",
+   "tracks": "2027-02-12",
+   "coupons": "2027-02-23",
+   "bars": "2027-02-26",
+   "d_tracks": 14,
+   "d_coupons": 14,
+   "d_bars": 12
+  },
+  {
+   "change": "Xometry's five still on hold until Mon Jan 11",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "Xometry's five still on hold until Mon Jan 18 (released Tue Jan 19)",
+   "tracks": "2027-02-01",
+   "coupons": "2027-02-10",
+   "bars": "2027-02-15",
+   "d_tracks": 5,
+   "d_coupons": 5,
+   "d_bars": 3
+  },
+  {
+   "change": "Xometry's five released Tue Dec 29",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "build powder never added to the list (found at the readiness check)",
+   "tracks": "2027-02-02",
+   "coupons": "2027-02-11",
+   "bars": "2027-02-16",
+   "d_tracks": 6,
+   "d_coupons": 6,
+   "d_bars": 4
+  },
+  {
+   "change": "shop stock and flat pieces on a card Tue Dec 29",
+   "tracks": "2027-01-22",
+   "coupons": "2027-02-02",
+   "bars": "2027-02-08",
+   "d_tracks": -1,
+   "d_coupons": -1,
+   "d_bars": -2
+  },
+  {
+   "change": "stock, flat pieces, 80/20, Unistrut and round 6 on a card Tue Dec 29",
+   "tracks": "2027-01-21",
+   "coupons": "2027-02-02",
+   "bars": "2027-02-08",
+   "d_tracks": -2,
+   "d_coupons": -1,
+   "d_bars": -2
+  },
+  {
+   "change": "the whole Dec 29 card basket: stock, flat pieces, frame, cabinet, +-15 V supplies, cables, round 6",
+   "tracks": "2027-01-21",
+   "coupons": "2027-02-02",
+   "bars": "2027-02-08",
+   "d_tracks": -2,
+   "d_coupons": -1,
+   "d_bars": -2
+  },
+  {
+   "change": "that basket, and Facilities' 208 V receptacle not until Mon Jan 25",
+   "tracks": "2027-01-29",
+   "coupons": "2027-02-09",
+   "bars": "2027-02-12",
+   "d_tracks": 4,
+   "d_coupons": 4,
+   "d_bars": 2
+  },
+  {
+   "change": "the safety contactors K1 and K2 wait for AutomationDirect's backorder (read Dec 28: earliest Jan 29)",
+   "tracks": "2027-02-01",
+   "coupons": "2027-02-10",
+   "bars": "2027-02-15",
+   "d_tracks": 5,
+   "d_coupons": 5,
+   "d_bars": 3
+  },
+  {
+   "change": "AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet",
+   "tracks": "2027-02-05",
+   "coupons": "2027-02-16",
+   "bars": "2027-02-19",
+   "d_tracks": 9,
+   "d_coupons": 9,
+   "d_bars": 7
+  },
+  {
+   "change": "T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-16",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 4
+  },
+  {
+   "change": "T3 bars wait for the header: the hygienist answers Mon Jan 11",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  }
+ ],
+ "floats": [
+  {
+   "input": "GATE-LSO-guide",
+   "assumed": "2027-01-11",
+   "float_wd": 7
+  },
+  {
+   "input": "GATE-LSO-power",
+   "assumed": "2027-01-13",
+   "float_wd": 6
+  },
+  {
+   "input": "GATE-EHS",
+   "assumed": "2027-01-14",
+   "float_wd": 6
+  },
+  {
+   "input": "FAC-208V",
+   "assumed": "2027-01-11",
+   "float_wd": 5
+  },
+  {
+   "input": "round 6 order date",
+   "assumed": "2027-01-04",
+   "float_wd": 1
+  },
+  {
+   "input": "Xometry release date",
+   "assumed": "2027-01-04",
+   "float_wd": 5
+  }
+ ],
+ "critical_chain": [
+  {
+   "step": "S1b",
+   "start": "2027-01-19",
+   "done": "2027-01-19",
+   "setby": "S1's shop pieces (stock in Jan 12)"
+  },
+  {
+   "step": "S2a",
+   "start": "2027-01-20",
+   "done": "2027-01-20",
+   "setby": "after S1b"
+  },
+  {
+   "step": "F0a",
+   "start": "2027-01-21",
+   "done": "2027-01-21",
+   "setby": "after S2a"
+  },
+  {
+   "step": "F0b",
+   "start": "2027-01-22",
+   "done": "2027-01-22",
+   "setby": "after F0a"
+  },
+  {
+   "step": "F0c",
+   "start": "2027-01-25",
+   "done": "2027-01-25",
+   "setby": "after F0b"
+  }
+ ],
+ "purchase_floats": [
+  {
+   "key": "stock",
+   "what": "117 EB's stock (Speedy Metals, Bolt Depot, MSC, McMaster)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-12",
+   "float_wd": 0
+  },
+  {
+   "key": "8020",
+   "what": "80/20 frame (B2, B9, B10, E4, L12, C6 uprights)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-14",
+   "float_wd": 1
+  },
+  {
+   "key": "c6b",
+   "what": "C6b cabinet feet hardware on the 80/20 order",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-14",
+   "float_wd": 1
+  },
+  {
+   "key": "unistrut",
+   "what": "Unistrut B5 and the boom's hardware",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-14",
+   "float_wd": 1
+  },
+  {
+   "key": "bench",
+   "what": "workbench B1 (freight to the dock)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 2
+  },
+  {
+   "key": "g1b",
+   "what": "86 L/min regulator and RMC-104 (G1b)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-15",
+   "float_wd": 3
+  },
+  {
+   "key": "anchors",
+   "what": "B7/B8 anchors, inserts, bench hardware",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-11",
+   "float_wd": 4
+  },
+  {
+   "key": "c2",
+   "what": "Pi node: Pi 5, DIN plate, HDR-60-5, SD card (C2)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-11",
+   "float_wd": 4
+  },
+  {
+   "key": "flat",
+   "what": "flat pieces (SendCutSend, OSH Cut)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-12",
+   "float_wd": 4
+  },
+  {
+   "key": "gaspanel",
+   "what": "gas panel fittings and valves (G3, G7, G10, G10c)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 5
+  },
+  {
+   "key": "safety",
+   "what": "interlock station, safety relay, door switches, tower (S1, S5, S6)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-12",
+   "float_wd": 5
+  },
+  {
+   "key": "ad_rails",
+   "what": "AutomationDirect: DIN rails, terminals (C6 rails)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-06",
+   "float_wd": 6
+  },
+  {
+   "key": "argon",
+   "what": "argon cylinder(s) (G2)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 6
+  },
+  {
+   "key": "c3c4",
+   "what": "Digi-Key relays, MICROOPTO, DAQ HATs (C3, C4)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-07",
+   "float_wd": 6
+  },
+  {
+   "key": "c5",
+   "what": "24 V SDR-240-24 and DDR-30G-12 (C5)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-07",
+   "float_wd": 6
+  },
+  {
+   "key": "cool",
+   "what": "chiller (freight) and booster loop (A06, A21, A36-A41)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 6
+  },
+  {
+   "key": "dumpfit",
+   "what": "dump lens and fittings (A33-A35), flowmeter, TCs (L9)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 6
+  },
+  {
+   "key": "g9",
+   "what": "bulkheads, vent valve, diffuser (G9)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 6
+  },
+  {
+   "key": "l6",
+   "what": "two HDR-150-15 (the head's +-15 V), cable, diodes (L6)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-08",
+   "float_wd": 6
+  },
+  {
+   "key": "l7",
+   "what": "XY2-100 cable, D-subs, hoods (L7)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-08",
+   "float_wd": 6
+  },
+  {
+   "key": "ad_cab",
+   "what": "AutomationDirect: enclosure, breakers, wire, glands (C6)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-06",
+   "float_wd": 7
+  },
+  {
+   "key": "cord",
+   "what": "the laser's cord (L1 new)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-07",
+   "float_wd": 7
+  },
+  {
+   "key": "ft0box",
+   "what": "heaters, leads, HEPA, relief, clamps (H1, H3, G4, E6, H4)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-11",
+   "float_wd": 7
+  },
+  {
+   "key": "powderkit",
+   "what": "powder safety kit (S15-S24, A01)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 7
+  },
+  {
+   "key": "l8b",
+   "what": "chamber window and cover slides (L8b)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-11",
+   "float_wd": 8
+  },
+  {
+   "key": "a31",
+   "what": "scan controller enclosure (A31)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-07",
+   "float_wd": 9
+  },
+  {
+   "key": "eyewear",
+   "what": "three LG1 laser eyewear (S2)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-07",
+   "float_wd": 9
+  },
+  {
+   "key": "o2room",
+   "what": "room O2 monitor OX-6 and cylinder bracket (S4, S22)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-08",
+   "float_wd": 9
+  },
+  {
+   "key": "powder",
+   "what": "build powder P2 (NOT on the Jan 4 list; PR 517)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-11",
+   "float_wd": 9
+  },
+  {
+   "key": "h2b",
+   "what": "bed heat: SOLO, SSR, contactor, breaker (H2b)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-07",
+   "float_wd": 10
+  },
+  {
+   "key": "ft1parts",
+   "what": "FT-1's other parts (G3b, E7, M3, F1t, M1e)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-13",
+   "float_wd": 40
+  },
+  {
+   "key": "piston",
+   "what": "BYU-built piston kit (A07-A16; A09/A14 from StepperOnline)",
+   "placed": "2027-01-04",
+   "in_hand": "2027-01-19",
+   "float_wd": 40
+  }
+ ],
+ "windows": [
+  {
+   "window": "scan head: the seller's 30-day return (the list: 'closes Jan 21-25')",
+   "closes": "2027-01-21",
+   "test": "the head driven by the scan controller (S1 checks done)",
+   "cells": [
+    "Wed Jan 20 (+1 wd)",
+    "Thu Jan 28 (-5 wd)",
+    "Wed Jan 20 (+1 wd)",
+    "Fri Jan 15 (+3 wd)"
+   ]
+  },
+  {
+   "window": "laser: the seller's 30-day guarantee from delivery (Dec 28 + 30 days)",
+   "closes": "2027-01-27",
+   "test": "full power into the dump (S2b done)",
+   "cells": [
+    "Thu Jan 21 (+4 wd)",
+    "Fri Jan 29 (-2 wd)",
+    "Thu Jan 21 (+4 wd)",
+    "Tue Jan 19 (+6 wd)"
+   ]
+  }
+ ]
+}
