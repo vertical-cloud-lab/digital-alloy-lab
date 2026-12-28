@@ -3,9 +3,8 @@
 Issue [663](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/663). Report only: no design file, order
 or other PR was changed. Written 2026-12-28.
 
-**Status: cold findings complete for gas, oxygen sensing, heat and the hopper; depowdering and the PR 562 modules are
-still being read; the comparison with the earlier reviews comes after that.** Sections marked *pending* fill in as
-the work finishes.
+**Status: the cold findings are complete (gas, oxygen sensing, heat, hopper and recoater, depowdering and soot, the
+PR 562 modules). The comparison with the earlier reviews is next;** its section is marked *pending*.
 
 ## The answer
 
@@ -54,9 +53,10 @@ already say it; the comparison with the four earlier reviews is in its own secti
 | P-4 | should-fix | Blade and lips are set cold and run 0.17 mm closer hot; the clamp has no adjustment | fab thread; commissioning | Jan 4 (slots); first hot spread |
 | P-5 | should-fix | The Jan 4 list orders the Ø40 hopper with 35 mm walls; PR 511's 60 mm are not on it | fab thread | Jan 4 |
 | H-1 | should-fix | The heater plates have one thermocouple hole for two thermocouples | fab thread | before MK-25 is machined; MK-04 by hand |
+| D-1 | should-fix | Between builds: tools and parts the procedures call for that are not bought, don't fit, or need lead time | Sterling; procedures thread | Jan 4 order; fit tests booked now |
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop |
 | T-1 | later | T3 build time: 4.7 h without dwell on the bought stage, 5.5-11 h with the +10 K rule | - | - |
-| L-1 to L-9 | later | See "Later" | - | - |
+| L-1 to L-12 | later | See "Later" | - | - |
 
 ### G-1. The exhaust ends in the room (must-fix)
 
@@ -170,7 +170,9 @@ already say it; the comparison with the four earlier reviews is in its own secti
   Two smaller things in the same budget: the Jan 4 list orders two cylinders (`shop/out/jan4.csv:243`) while
   `budget-35k/t3.md` says to ask EHS before a second one is bought, and its fallback is one swap "at about 60 % of
   the build" where the count gives two; and each glove-bag purge for a hopper fill or a filter change takes up to
-  0.84 std m³ from the same cylinder (PR 505 `procedures/07a-hopper-fill.md:45`).
+  0.84 std m³ from the same cylinder (PR 505 `procedures/07a-hopper-fill.md:44-46`). With up to three bag sessions a
+  build (fill, unload, sieve) that is as much argon as a shallow Ø40 build itself, so "2-4 builds per cylinder"
+  becomes about two.
 - **How I know:** calculated ([`checks/argon_per_build.py`](checks/argon_per_build.py)); two helpers' separate
   counts gave 19.9-22.3 and 21.2 std m³ (2.3-2.5 cylinders) for the same case; PR 562's own table gives 20.7-21.2
   std m³ for main flow throughout before heat-up is added.
@@ -355,6 +357,35 @@ already say it; the comparison with the four earlier reviews is in its own secti
   hand. A two-element probe in the one hole is the fallback, and weaker.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
 
+### D-1. Between builds: what the procedures need that isn't bought, doesn't fit, or takes time (should-fix)
+
+- **Place:** PR 505 59cf1d8 `procedures/07a-hopper-fill.md:42-46, 129-132`, `07e-depowder.md:53-64, 88-94, 106-114`,
+  `08a-hepa-change.md:66-110`, `tools-and-supplies.csv`; PR 294 499a3a4 `day0/safety-equipment.md:155-159`,
+  `budget-35k/README.md:139-140`.
+- **What goes wrong:** the procedures are careful and list their own gaps, but several gaps are parts or bookings
+  with lead time, and the first aluminum build would stop at each:
+  1. **The lid opens 25°, its front edge 12 cm up.** Everything between builds is done through that slot. The listed
+     bronze dustpan is a 9 × 12 in. pan and the scoop is 3 in. wide (sellers' listings, read by the depowdering
+     helper) against an 80 mm block, a 20 × 46 mm hopper mouth and a 7 mm overflow slot.
+  2. **Not in the kit:** a closed tray long enough for the T3 plate on its rod; a cap for the gland, which is "an open
+     hole to the piston below" once the T3 rod is out; an argon hose from a cylinder to the glove bag; the pint of
+     mineral oil for wipes; a spare HEPA element (the valves are in G-2).
+  3. **Respirators.** The procedure wants NIOSH P100 on masks each wearer is fit-tested for; the fit test needs
+     medical clearance and training first.
+  4. **The vacuum.** It may only be used after its nameplate shows Class II Division 1 Group E and its maker accepts
+     AlSi10Mg in writing; neither has been done, it is a dry collector, and it has cleaned up after the atomizer.
+     Plan January as brush only.
+  5. **Drying.** The README's own rule is to dry the powder in a vacuum oven and load it dry; no oven is in the plan
+     and the sieve is `later`, so first builds run on powder straight from the sealed container and recovered
+     powder is not re-used.
+- **How I know:** read on the procedures (quoted lines checked by me); the tool sizes and the vacuum's rating are
+  the depowdering helper's reading of sellers' and the maker's sheets, not re-read by me.
+- **Smallest fix:** add the narrow tools, tray, gland cap, hose, oil and a spare element to the Jan 4 order (about
+  $400-700; the cap has well under $1,000 of headroom, so it is Sterling's call); book medical clearance and fit
+  tests this week; read the vacuum's nameplate and write to its maker now.
+- **Who, when:** Sterling and the procedures thread; Jan 4 for the order, before the first powder is handled for
+  the rest.
+
 ### M-1. The tall Ø40 module is not ready to buy or machine against (should-fix)
 
 - **Place:** PR 562 85ab455 `build-modules/README.md:776-790` ("Not done yet": MK-40's own overflow slot and cup,
@@ -411,6 +442,14 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   of ppm early in the heat-up ([`checks/gas_checks.py`](checks/gas_checks.py) §8). Harmless at the 1,000 ppm start.
 - **L-8. Plate in its bore.** The 0.1 mm a side closes when the plate runs 76 K over the block; the no-dwell T3 case
   reaches +59 K. The dwell rule covers it as long as it is on from the first T3 build.
+- **L-10. Powder past the rope.** The plate's 0.1 mm gap and rope let some powder down onto the floor round the rod,
+  above a greased O-ring gland; the procedure only brushes "the piston gap". A catch collar on the rod and a look
+  with a mirror each build would do (suspected; geometry read on PR 294 `cad/ft_model.py`).
+- **L-11. The maintenance plan and the procedures disagree:** "Wipe the box down wet" against oil-damp, not water;
+  "Vacuum the gap" against brushing only; swept bed powder recovered in one place and waste in another. Bring the
+  maintenance plan to the procedures (the depowdering helper's reading of PR 505's files).
+- **L-12. Hot exhaust lines.** The gas leaves the collector at about 97 °C and reaches the filter near 60 °C, so the
+  first half-meter of exhaust tube outside the box is hot to touch. Mark or sleeve it.
 - **L-9. Document mismatches.** Dwell flow 2 L/min in `fast_track.py`, 5 in `config.py`. A T3 build is "about 15"
   std m³ in three places of the README and "about 19" in a fourth. "1.6 cylinders" uses nameplate contents.
 
@@ -456,7 +495,10 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **Wiring and power:** the heater block has no limit thermocouple of its own (the plate's covers it, with the block
   overshooting to about 270 °C); a spare input is needed for the park sensor and the argon pressure switch.
 - **Procedures and safety:** the operating procedure doesn't name the two hand valves (G-5); the timed vent it
-  falls back on has no air (G-2); the first 10 kg lot crosses the 5 lb notice threshold P-08b cites.
+  falls back on has no air (G-2); the first 10 kg lot crosses the 5 lb notice threshold P-08b cites; T3 unloading
+  puts hands under the box beside the piston's drive (P-07e's own gap).
+- **Optics again:** two cover slides are bought and every build needs a clean one; the README asks for a coated
+  slide and the parts list buys uncoated (the depowdering helper's reading).
 
 ## Compared with the earlier reviews
 
