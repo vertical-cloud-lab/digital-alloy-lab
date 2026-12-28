@@ -1,24 +1,24 @@
 # Before the next run: the atomizer after its port sat open (#668)
 
 One page for the person at the atomizer. The reasons and sources are in [`README.md`](README.md). "SOP" means the
-draft in PR #325 (`SOP/atomizer-sop.md`). The leak targets come from
-[`atomizer-collection-cup/procedure.md`](../atomizer-collection-cup/procedure.md#4-pressure-and-leak-tests).
+draft in PR #325 (`SOP/atomizer-sop.md`); the later drafts on #251 keep its section 6 step numbers. The leak targets
+come from [`atomizer-collection-cup/procedure.md`](../atomizer-collection-cup/procedure.md#4-pressure-and-leak-tests).
 Wear the P3 respirator, gloves and a lab coat. **Keep the chilled water off while the chamber is open.**
 
 ## 1. Inspect before touching anything
 - [ ] Photograph the inside through the port and the door: cone and bore, catch bowl, plate, view port, door seal.
 - [ ] Note what else was open (door? furnace lid?) and anything inside: powder, splashes, shot, white residue, lint,
       insects, rust or damp spots.
-- [ ] The cone's KF-50 face has no dent or scratch across the O-ring land, and the door and furnace-lid seals have no
+- [ ] The cone's KF-50 face has no dent or scratch across the O-ring land. The door, furnace-lid and cone seals have no
       cuts, flat spots or grit.
 
 ## 2. Clean, without compressed air
 - [ ] Ground wire on. Use the ATEX vacuum first, then the anti-static brushes. Don't use synthetic brushes or plastic
       scoops, which charge up in dry air.
 - [ ] Wipe the chamber, the cone and its bore, the view port and the catch bowl with lint-free wipes damp with IPA,
-      then every seal and the face it closes on (SOP 8.7, 8.9). Don't use water on aluminum fines (it makes hydrogen).
+      then every seal and the face it closes on (SOP section 8). Don't use water on aluminum fines (it makes hydrogen).
 - [ ] Bag and label what comes out, by alloy. If there's copper residue and the next run is aluminum, do the SOP's
-      full clean (about 1 h, SOP 9.7).
+      full clean (about 1 h, SOP section 9).
 
 ## 3. Close it
 - [ ] Put the cup on the cone (the repaired stock cup, `repair.md`, or B′, `procedure.md` §6), or a KF-50 blank. Use a

@@ -9,7 +9,7 @@ inside, and run [`before-next-run.md`](before-next-run.md), a one-page check, be
 - **The open port exposed only the parts that hold the least water.** Bare steel holds a few milligrams. It comes to
   equilibrium with room air within minutes, and the machine is vented to room air after every run anyway, so six weeks
   did to the steel about what an afternoon of cleaning does. The furnace's insulation and graphite can hold up to
-  grams. They sit behind the furnace lid, where the open port reaches them only through the 0.5 mm nozzle and the
+  grams. They sit behind the furnace lid, where the open port reaches them only through the 0.5–0.7 mm nozzle and the
   graphite seals around it, and they see room air at every turnaround anyway.
 - **Dust is negligible:** micrograms. The port faces the floor, and the enclosure's air held a median of 0.1 µg/m³ of
   PM2.5. Lint, hair or an insect could still get in, so look before closing.
@@ -39,16 +39,19 @@ From byu-vcl's [AirGradient archive](https://github.com/vertical-cloud-lab/byu-v
 - **The monitor didn't drop out.** The 5-minute record has no gaps, and the longest gap in the 1-minute record is
   13 min (Dec 10).
 - **Nothing in the data says it moved.** The archive records it inside the atomizer enclosure since Sep 29.
-  Temperature, humidity and CO₂ run on with no step. The WiFi signal changed level six times (Nov 21, 23, Dec 10, 11
-  and twice on Dec 23). Each time it was at night, on a weekend or right after a network dropout, with no change in
-  any reading, so it looks like the monitor joining another access point, not being carried somewhere. Only a look
-  can confirm it's still there.
+  Temperature, humidity and CO₂ run on with no step. The WiFi signal dropped 17–27 dB three times, each at night
+  or on a weekend (Sat Nov 21 05:06, Thu Dec 10 23:07 and Wed Dec 23 01:55 MST, the last right after a short network
+  dropout). The first two recovered within about two days; since Dec 23 it has sat about 6 dB weaker than before. No
+  reading changed at any of those minutes, so it looks like the monitor switching access points, not being carried
+  somewhere. Only a look can confirm it's still there.
 - **The daily temperature swing halved,** from a median of 1.2 °C (Oct 1–Nov 13) to 0.7 °C (from Nov 21): nothing
   has run since Nov 13.
-- **It was drier than usual.** December's median RH was 19 % (dew point −0.2 °C). In the room in July it was 48 %
-  (dew point 10.9 °C), so anything porous inside holds less water now than it did before the summer runs.
+- **It was drier than usual.** The window's median RH, 21 %, is below every monthly median since the monitor went in
+  last February (December alone: 19 %, dew point −0.2 °C; July in the room: 48 %, dew point 10.9 °C). Anything porous
+  inside holds less water now than it would after a summer turnaround.
 - **Rust: no.** ISO 9223 counts "time of wetness" only while RH is above 80 % and the temperature above 0 °C,
-  and steel barely corrodes below a critical RH of about 60 % (Vernon, Trans. Faraday Soc. 31, 1668, 1935). Here RH never passed 35 %.
+  and steel barely corrodes below a critical RH of about 60 % (Vernon, Trans. Faraday Soc. 31, 1668, 1935). Here RH
+  never passed 35 %.
 - **Condensation: only on chilled surfaces.** Room-temperature steel (24–28 °C) was at least 16 °C above the highest
   dew point. Only something cooled by the chilled water could get below 8 °C, so keep it off while the chamber is
   open.
@@ -61,7 +64,7 @@ estimate**, because nothing on the machine has been weighed or measured for this
 
 | Where | Estimate | Water | Does six weeks open change it? |
 |---|---|---|---|
-| Furnace insulation (fiber or silica, around the crucible) | 50–200 g at 0.02–1 wt% | 10 mg to 2 g | Little, if the lid stayed shut. It is opened to room air at every turnaround: at 400 °C to cool (SOP 7.4), then to rebuild (SOP 8.8) |
+| Furnace insulation (fiber or silica, around the crucible) | 50–200 g at 0.02–1 wt% | 10 mg to 2 g | Little, if the lid stayed shut. It is opened to room air at every turnaround: at 400 °C to cool (SOP section 7), then to rebuild (section 8) |
 | O-rings and seals | 20–100 g at 0.05–0.3 wt% | 10–300 mg | No. One face of each seal sees room air all the time |
 | Graphite (crucible, nozzle holder, seal, nut) | 200–500 g at 0.002–0.02 wt% | 4–100 mg | As for the insulation |
 | BN coat on the crucible | 1–3 g at 1–3 wt% | 10–90 mg | No, if the next run uses a freshly coated, cured crucible, as the SOP asks |
@@ -74,8 +77,8 @@ estimate**, because nothing on the machine has been weighed or measured for this
    uncertainty is in the insulation's type: bare ceramic fiber holds hundredths of a percent, while a binder-rich board
    or microporous silica holds up to about 1 %. Water still in the graphite at 700 °C and up reacts with it
    (C + H₂O → CO + H₂). The 250 °C and 500 °C washes are there to drive it off first. Whether the open port changed
-   this depends on whether the furnace lid was also open. If it was, these parts are fully soaked, but by air drier
-   than any run since spring.
+   this depends on whether the furnace lid was also open. If it was, these parts are fully soaked, but by the driest
+   air on the monitor's record.
 2. **The O-rings** hold a fair amount, but give it up over weeks: a fresh Viton O-ring takes "weeks or months" for
    its water to diffuse out ([Normandale](https://www.normandale.edu/academics/degrees-certificates/vacuum-and-thin-film-technology/articles/the-effects-of-humidity-on-vacuum-systems.html)).
    So they are a steady background in every run, and their outer faces see room air all the time. What can matter
@@ -100,8 +103,9 @@ and uptakes are my estimates.
 ## 3. Where the water would show
 
 - **Not in the pump-down.** The chamber's time constant is about 9 s (the Nov 13 analysis, video 3), so it gets from
-  the room's ~860 mbar to its floor (about −850 mbar on the gauge, roughly 10–16 mbar absolute) in under a minute. Unbaked steel outgasses of order 10⁻⁸–10⁻⁷ mbar·L/(s·cm²)
-  after an hour of pumping (a rule of thumb, estimate), about 60 times that after one minute. Over 0.5–1 m² that is
+  the room's ~860 mbar to its floor (about −850 mbar on the gauge, roughly 10–16 mbar absolute) in under a minute.
+  Unbaked steel outgasses of order 10⁻⁸–10⁻⁷ mbar·L/(s·cm²) after an hour of pumping (a rule of thumb, estimate), and
+  about 60 times that after one minute. Over 0.5–1 m² that is
   0.003–0.06 mbar·L/s, against a pump that moves about 1.7 L/s (15 L / 9 s): it holds the floor up by a few
   hundredths of a mbar at most, which the gauge can't show.
 - **In the 5-minute rise.** The same outgassing raises a sealed 15 L chamber by about 0.01–0.24 mbar/min in the first
@@ -111,8 +115,8 @@ and uptakes are my estimates.
 - **In the washes.** The machine reads O₂, not water. Water left in the furnace can still oxidize the melt
   (2 Al + 3 H₂O → Al₂O₃ + 3 H₂) and put hydrogen into aluminum without moving the O₂ reading. Trapped air and leaks
   do move it. So run the full 250 °C and 500 °C washes on the first run back, and expect it may need more 500 °C
-  washes than usual. O₂ that comes down a little with each wash is drying; O₂ that comes back to the same value is a
-  leak (the Nov 13 analysis).
+  washes than usual. O₂ that comes down a little with each wash means trapped gas is still coming out; O₂ that comes
+  back to the same value is a leak (the Nov 13 analysis).
 
 ## 4. Leftover powder
 
