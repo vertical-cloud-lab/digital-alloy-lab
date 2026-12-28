@@ -1,0 +1,757 @@
+{
+ "k_model": [
+  {
+   "d1": 2,
+   "d2": 4,
+   "f1": -290.96673511293614,
+   "f2": 161.7113984674329,
+   "separation": 55.69999999999999,
+   "front_focal_distance": 166.7742659188387,
+   "k_y_mirror": 0.5745843786117873,
+   "k_x_mirror": 0.4571315484231081
+  },
+  {
+   "d1": 4,
+   "d2": 10,
+   "f1": -221.84424131627037,
+   "f2": 143.98505859374993,
+   "separation": 47.69999999999999,
+   "front_focal_distance": 170.12125525719833,
+   "k_y_mirror": 0.5798791480235783,
+   "k_x_mirror": 0.4624263178348991
+  },
+  {
+   "d1": 6,
+   "d2": 20,
+   "f1": -140.3721792890262,
+   "f2": 113.46484063745017,
+   "separation": 35.69999999999999,
+   "front_focal_distance": 174.35687872140394,
+   "k_y_mirror": 0.5886669761061476,
+   "k_x_mirror": 0.47121414591746835
+  },
+  {
+   "d1": 3,
+   "d2": 15,
+   "f1": -186.21909547738682,
+   "f2": 132.74825918762085,
+   "separation": 43.69999999999999,
+   "front_focal_distance": 170.65291308500477,
+   "k_y_mirror": 0.5858998155857106,
+   "k_x_mirror": 0.46844698539703133
+  },
+  {
+   "d1": 8,
+   "d2": 12,
+   "f1": -187.09841269841257,
+   "f2": 131.8381097560975,
+   "separation": 41.69999999999999,
+   "front_focal_distance": 173.93404050144645,
+   "k_y_mirror": 0.5791432409648052,
+   "k_x_mirror": 0.461690410776126
+  },
+  {
+   "d1": 5,
+   "d2": 28,
+   "f1": -100.43026134800544,
+   "f2": 92.5815581854043,
+   "separation": 28.69999999999999,
+   "front_focal_distance": 175.53677774380924,
+   "k_y_mirror": 0.5972357615715772,
+   "k_x_mirror": 0.47978293138289796
+  }
+ ],
+ "clip": {
+  "design, one k 0.58": [
+   {
+    "opening": "cover-slide holder, under the slide",
+    "worst_fraction": 1.8360922984800114e-18,
+    "worst_W": 4.682035361124029e-16,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "cover-slide holder, over the slide",
+    "worst_fraction": 1.1328077116407154e-22,
+    "worst_W": 2.888659664683824e-20,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "inner clamp ring",
+    "worst_fraction": 3.939021286138435e-16,
+    "worst_W": 1.004450427965301e-13,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "door bore",
+    "worst_fraction": 9.087137436355456e-33,
+    "worst_W": 2.317220046270641e-30,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window ring ledge",
+    "worst_fraction": 2.0070255530914874e-21,
+    "worst_W": 5.117915160383293e-19,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window clear aperture",
+    "worst_fraction": 8.682941629000233e-23,
+    "worst_W": 2.2141501153950595e-20,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window flange (MK-02b)",
+    "worst_fraction": 2.560656245509218e-13,
+    "worst_W": 6.529673426048505e-11,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "flange spigot",
+    "worst_fraction": 8.656332623172626e-17,
+    "worst_W": 2.2073648189090196e-14,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "beam tube",
+    "worst_fraction": 1.406081356120765e-18,
+    "worst_W": 3.585507458107951e-16,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "lens collar spigot and floor ring",
+    "worst_fraction": 2.0771987105453696e-33,
+    "worst_W": 5.296856711890693e-31,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   }
+  ],
+  "per galvo, k_y 0.58 / k_x 0.463": [
+   {
+    "opening": "cover-slide holder, under the slide",
+    "worst_fraction": 1.2486572796050481e-05,
+    "worst_W": 0.0031840760629928727,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "cover-slide holder, over the slide",
+    "worst_fraction": 8.294328755067896e-08,
+    "worst_W": 2.1150538325423134e-05,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "inner clamp ring",
+    "worst_fraction": 0.00012072886357180958,
+    "worst_W": 0.030785860210811443,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "door bore",
+    "worst_fraction": 4.5093586291426383e-14,
+    "worst_W": 1.1498864504313727e-11,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window ring ledge",
+    "worst_fraction": 2.655789436947577e-07,
+    "worst_W": 6.772263064216322e-05,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window clear aperture",
+    "worst_fraction": 4.9056154544738034e-08,
+    "worst_W": 1.2509319408908199e-05,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window flange (MK-02b)",
+    "worst_fraction": 0.0016167643664496728,
+    "worst_W": 0.41227491344466655,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.000198294665873488,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "flange spigot",
+    "worst_fraction": 4.127673674291357e-05,
+    "worst_W": 0.010525567869442962,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "beam tube",
+    "worst_fraction": 5.326518161606321e-06,
+    "worst_W": 0.001358262131209612,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "lens collar spigot and floor ring",
+    "worst_fraction": 9.511522798218593e-16,
+    "worst_W": 2.425438313545741e-13,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   }
+  ],
+  "model low, 0.575 / 0.457": [
+   {
+    "opening": "cover-slide holder, under the slide",
+    "worst_fraction": 4.988527994685204e-05,
+    "worst_W": 0.01272074638644727,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "cover-slide holder, over the slide",
+    "worst_fraction": 4.515332213964985e-07,
+    "worst_W": 0.00011514097145610712,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "inner clamp ring",
+    "worst_fraction": 0.0004154310951961648,
+    "worst_W": 0.10593492927502203,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "door bore",
+    "worst_fraction": 5.12300451163274e-13,
+    "worst_W": 1.3063661504663488e-10,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window ring ledge",
+    "worst_fraction": 1.380634541544494e-06,
+    "worst_W": 0.00035206180809384594,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window clear aperture",
+    "worst_fraction": 2.810001350400596e-07,
+    "worst_W": 7.16550344352152e-05,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window flange (MK-02b)",
+    "worst_fraction": 0.004514939897097249,
+    "worst_W": 1.1513096737597985,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.000396589331746976,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "flange spigot",
+    "worst_fraction": 0.00015644511970056368,
+    "worst_W": 0.039893505523643735,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "beam tube",
+    "worst_fraction": 2.334090289803125e-05,
+    "worst_W": 0.005951930238997968,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "lens collar spigot and floor ring",
+    "worst_fraction": 4.167717168229619e-15,
+    "worst_W": 1.0627678778985529e-12,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   }
+  ],
+  "lower, 0.55 / 0.43": [
+   {
+    "opening": "cover-slide holder, under the slide",
+    "worst_fraction": 0.008585881136247408,
+    "worst_W": 2.1893996897430887,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.00049573666468372,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "cover-slide holder, over the slide",
+    "worst_fraction": 0.0003231103269065967,
+    "worst_W": 0.08239313336118216,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "inner clamp ring",
+    "worst_fraction": 0.03533933819309091,
+    "worst_W": 9.011531239238181,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.001586357326987904,
+    "share_over_1pct": 0.000396589331746976
+   },
+   {
+    "opening": "door bore",
+    "worst_fraction": 1.0720936193605371e-08,
+    "worst_W": 2.7338387293693697e-06,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window ring ledge",
+    "worst_fraction": 0.0007804738951546049,
+    "worst_W": 0.19902084326442426,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window clear aperture",
+    "worst_fraction": 0.0002490161466754584,
+    "worst_W": 0.0634991174022419,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window flange (MK-02b)",
+    "worst_fraction": 0.14687910031450413,
+    "worst_W": 37.45417058019855,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.004164187983343248,
+    "share_over_1pct": 0.001883799325798136
+   },
+   {
+    "opening": "flange spigot",
+    "worst_fraction": 0.020196393900096126,
+    "worst_W": 5.150080444524512,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.001586357326987904,
+    "share_over_1pct": 0.000297441998810232
+   },
+   {
+    "opening": "beam tube",
+    "worst_fraction": 0.005862604105304645,
+    "worst_W": 1.4949640468526844,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.000694031330557208,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "lens collar spigot and floor ring",
+    "worst_fraction": 2.1743626464245146e-12,
+    "worst_W": 5.544624748382512e-10,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   }
+  ],
+  "much lower, 0.50 / 0.38": [
+   {
+    "opening": "cover-slide holder, under the slide",
+    "worst_fraction": 0.6915945014728712,
+    "worst_W": 176.35659787558214,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.008526670632559984,
+    "share_over_1pct": 0.005056513979773944
+   },
+   {
+    "opening": "cover-slide holder, over the slide",
+    "worst_fraction": 0.29377757397879933,
+    "worst_W": 74.91328136459383,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0049573666468372005,
+    "share_over_1pct": 0.002379535990481856
+   },
+   {
+    "opening": "inner clamp ring",
+    "worst_fraction": 0.8709941711459273,
+    "worst_W": 222.10351364221145,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.012195121951219513,
+    "share_over_1pct": 0.008229228633749752
+   },
+   {
+    "opening": "door bore",
+    "worst_fraction": 0.003737142625621038,
+    "worst_W": 0.9529713695333647,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.000396589331746976,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window ring ledge",
+    "worst_fraction": 0.4041624173798779,
+    "worst_W": 103.06141643186886,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0067420186396985925,
+    "share_over_1pct": 0.003767598651596272
+   },
+   {
+    "opening": "window clear aperture",
+    "worst_fraction": 0.28566014154512687,
+    "worst_W": 72.84333609400736,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.005651397977394408,
+    "share_over_1pct": 0.00297441998810232
+   },
+   {
+    "opening": "window flange (MK-02b)",
+    "worst_fraction": 0.9739659777075728,
+    "worst_W": 248.36132431543106,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.02032520325203252,
+    "share_over_1pct": 0.014772952607574856
+   },
+   {
+    "opening": "flange spigot",
+    "worst_fraction": 0.8241600168335603,
+    "worst_W": 210.16080429255788,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0148720999405116,
+    "share_over_1pct": 0.009815585960737656
+   },
+   {
+    "opening": "beam tube",
+    "worst_fraction": 0.6753545522080973,
+    "worst_W": 172.2154108130648,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.012195121951219513,
+    "share_over_1pct": 0.007733491969066032
+   },
+   {
+    "opening": "lens collar spigot and floor ring",
+    "worst_fraction": 5.22259869393585e-08,
+    "worst_W": 1.3317626669536418e-05,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   }
+  ],
+  "CAD pivot, 0.645 / 0.528": [
+   {
+    "opening": "cover-slide holder, under the slide",
+    "worst_fraction": 1.3218861543770964e-12,
+    "worst_W": 3.370809693661596e-10,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "cover-slide holder, over the slide",
+    "worst_fraction": 6.075964149102779e-14,
+    "worst_W": 1.5493708580212087e-11,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "inner clamp ring",
+    "worst_fraction": 5.573123099152944e-14,
+    "worst_W": 1.4211463902840007e-11,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "door bore",
+    "worst_fraction": 2.4334860211349852e-29,
+    "worst_W": 6.2053893538942126e-27,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window ring ledge",
+    "worst_fraction": 1.2079891401245797e-18,
+    "worst_W": 3.080372307317678e-16,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window clear aperture",
+    "worst_fraction": 7.67332389319124e-20,
+    "worst_W": 1.956697592763766e-17,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "window flange (MK-02b)",
+    "worst_fraction": 6.195030190927638e-12,
+    "worst_W": 1.5797326986865477e-09,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "flange spigot",
+    "worst_fraction": 4.7525160467130194e-15,
+    "worst_W": 1.21189159191182e-12,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "beam tube",
+    "worst_fraction": 1.1960123522537543e-16,
+    "worst_W": 3.049831498247073e-14,
+    "at_xy": [
+     -52.0,
+     31.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   },
+   {
+    "opening": "lens collar spigot and floor ring",
+    "worst_fraction": 8.217942589048118e-23,
+    "worst_W": 2.09557536020727e-20,
+    "at_xy": [
+     -52.0,
+     -14.0
+    ],
+    "share_of_blank_area_over_0p1pct": 0.0,
+    "share_over_1pct": 0.0
+   }
+  ]
+ },
+ "ghost_focus_z": {
+  "window, upper face": 312.1390728476821,
+  "window, lower face": 305.24061810154524,
+  "slide, upper face": 263.24061810154524,
+  "slide, lower face": 261.8609271523179
+ },
+ "lens_last_surface_z": 300.9609271523179,
+ "lens_rim_z": 298.06092715231784,
+ "ghost_focus_kW_cm2_per_W": 43.79986239188457,
+ "share_inside_exit_aperture_R35": {
+  "bar 1": 0.5029744199881023,
+  "bar 2": 0.044318857822724565,
+  "bar 3": 0.0
+ },
+ "share_inside_exit_aperture_R45": {
+  "bar 1": 0.7400356930398573,
+  "bar 2": 0.414039262343843,
+  "bar 3": 0.0
+ }
+}

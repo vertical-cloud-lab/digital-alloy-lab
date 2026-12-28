@@ -1,0 +1,183 @@
+"""Telecentricity of the LINOS lens on this head, clipped power at the T3 window stack, and where the ghosts focus.
+
+Own check for the Dec 26 audit (optics-melt). Inputs are the LINOS data sheet's figures (4401-288-000-20: EFL 254.4,
+back focal length 299.1 from the last surface, flange focal length 344.8, working distance 296.2, length 69.2), the
+hurrySCAN 25's mirror positions as the design records them (Y mirror 34.6 mm above the lens flange, X mirror 29.88 mm
+further up the beam), and the T3 stack's openings as tabulated in process/out/ft1t3-optics.md (499a3a4).
+
+1. k (chief-ray slope after the lens = k x field angle) from a two-group thin-lens model pinned to the data sheet,
+   for each galvo. The design uses k 0.58 (process note) and the CAD's pivot gives 0.645.
+2. Power clipped at each opening over the three T3 blanks, in watts at 255 W, for those k and for lower ones.
+3. Paraxial focus heights of the window's and the cover slide's reflections, and the share of the blanks whose window
+   ghost comes to its focus inside the lens's exit aperture (on or in the protective glass).
+
+Run:  python field_ghosts.py
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+
+import numpy as np
+from scipy.special import erfc
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+F = 254.4                 # EFL, mm
+BFL = 299.1               # last optical surface to focus, mm (air)
+FFD = 344.8               # flange to focus, mm
+WD = 296.2                # housing rim to focus, mm
+Y_MIRROR_ABOVE_FLANGE = 34.6
+FIRST_SURFACE_ABOVE_FLANGE = 16.0      # so the Y mirror is 18.6 mm before the first surface (data sheet's m2: 23.0 optical)
+MIRROR_GAP = 29.88        # hurrySCAN 25: X mirror to Y mirror along the beam (SCANLAB's beam displacement)
+N_FS = 1.4496             # fused silica at 1070 nm
+W_IN = 2.5                # 1/e2 radius of the collimated beam, mm (5 mm collimator)
+LAM = 1.07e-3
+M2 = 1.1
+AXIS = np.array([0.0, -30.0])
+
+
+def two_group(d1, d2):
+    """Thin negative group d1 below the first surface, thin positive group d2 above the last surface.
+    Returns (f1, f2, separation, front focal distance from group 1, k for the Y mirror, k for the X mirror)."""
+    surf_len = (FFD + FIRST_SURFACE_ABOVE_FLANGE) - BFL          # first to last optical surface, 61.7 mm
+    e = surf_len - d1 - d2
+    bfl_thin = BFL + d2
+    f1 = e / (1 - bfl_thin / F)
+    f2 = 1 / ((1 / F - 1 / f1) / (1 - e / f1))
+    ffl = F * (1 - e / f2)
+    dy = (Y_MIRROR_ABOVE_FLANGE - FIRST_SURFACE_ABOVE_FLANGE) + d1
+    return f1, f2, e, ffl, (ffl - dy) / F, (ffl - dy - MIRROR_GAP) / F
+
+
+# openings of the final T3 stack: name, z range (mm above the powder plane), diameter, center (machine x, y)
+OPENINGS = [
+    ("cover-slide holder, under the slide", 125.5, 130.0, 92.0, (0.0, -3.0)),
+    ("cover-slide holder, over the slide", 131.0, 142.1, 92.0, (0.0, -3.0)),
+    ("inner clamp ring", 142.1, 148.1, 90.0, (0.0, -6.5)),
+    ("door bore", 148.1, 150.0, 94.0, (0.0, -6.5)),
+    ("window ring ledge", 150.0, 152.0, 90.0, (0.0, -6.5)),
+    ("window clear aperture", 152.0, 157.0, 90.0, (0.0, -6.5)),
+    ("window flange (MK-02b)", 157.5, 163.5, 88.0, (0.0, -10.0)),
+    ("flange spigot", 163.5, 166.5, 88.0, (0.0, -10.0)),
+    ("beam tube", 166.5, 285.1, 88.0, (0.0, -10.0)),
+    ("lens collar spigot and floor ring", 285.1, 294.1, 80.0, (0.0, -10.0)),
+]
+BARS = [(-7.5, "bar 1"), (8.5, "bar 2"), (24.5, "bar 3")]        # center y; each 104 x 13 mm
+
+
+def blank_points(n=41):
+    pts, names = [], []
+    for cy, name in BARS:
+        xs = np.linspace(-52, 52, 4 * n)
+        ys = np.linspace(cy - 6.5, cy + 6.5, n)
+        X, Y = np.meshgrid(xs, ys)
+        pts.append(np.c_[X.ravel(), Y.ravel()])
+        names += [name] * X.size
+    return np.vstack(pts), np.array(names)
+
+
+def clip(points, kx, ky, P=255.0):
+    """Largest clipped fraction at each opening over the points (straight-edge estimate on a Gaussian beam)."""
+    rows = []
+    field = points - AXIS
+    for name, z0, z1, D, c in OPENINGS:
+        worst = np.zeros(len(points))
+        for z in (z0, z1):
+            w = W_IN * z / F
+            x = AXIS[0] + field[:, 0] * (1 - kx * z / F)
+            y = AXIS[1] + field[:, 1] * (1 - ky * z / F)
+            edge = D / 2 - np.hypot(x - c[0], y - c[1])               # beam center to the edge, + inside
+            worst = np.maximum(worst, 0.5 * erfc(math.sqrt(2) * edge / w))
+        i = int(np.argmax(worst))
+        rows.append(dict(opening=name, worst_fraction=float(worst[i]), worst_W=float(P * worst[i]),
+                         at_xy=[float(points[i, 0]), float(points[i, 1])],
+                         share_of_blank_area_over_0p1pct=float(np.mean(worst > 1e-3)),
+                         share_over_1pct=float(np.mean(worst > 1e-2))))
+    return rows
+
+
+def glass(t):
+    return t * (1 - 1 / N_FS)
+
+
+def ghosts():
+    """Paraxial focus height of each face's reflection. Without glass the focus would sit glass(6) above the plane."""
+    z0 = glass(6.0)                                 # focus height with no glass, mm above the powder plane
+    out = {}
+    # window 152.0-157.0, slide 130.0-131.0
+    out["window, upper face"] = 157.0 + (157.0 - z0)
+    out["window, lower face"] = 152.0 + (152.0 - (z0 - glass(5.0))) + glass(5.0)
+    out["slide, upper face"] = 131.0 + (131.0 - (z0 - glass(5.0))) + glass(5.0)
+    out["slide, lower face"] = 130.0 + (130.0 - 0.0) + glass(1.0) + glass(5.0)
+    return out
+
+
+def main():
+    res = {}
+    print("1. k from the data sheet (two thin groups; d1, d2 = where the groups sit inside the first and last surfaces)")
+    rows = []
+    for d1, d2 in ((2, 4), (4, 10), (6, 20), (3, 15), (8, 12), (5, 28)):
+        f1, f2, e, ffl, ky, kx = two_group(d1, d2)
+        rows.append(dict(d1=d1, d2=d2, f1=f1, f2=f2, separation=e, front_focal_distance=ffl, k_y_mirror=ky, k_x_mirror=kx))
+        print(f"   d1 {d1:2d} d2 {d2:2d}: f1 {f1:7.1f} f2 {f2:6.1f} sep {e:5.1f} FFL {ffl:6.1f} -> k(Y mirror) {ky:.3f}, "
+              f"k(X mirror) {kx:.3f}")
+    res["k_model"] = rows
+    kys = [r["k_y_mirror"] for r in rows]
+    kxs = [r["k_x_mirror"] for r in rows]
+    print(f"   range: k_y {min(kys):.3f}-{max(kys):.3f}, k_x {min(kxs):.3f}-{max(kxs):.3f}")
+
+    pts, names = blank_points()
+    res["clip"] = {}
+    print("\n2. worst clipped power over the three blanks at 255 W (and share of blank area over 0.1 %)")
+    for label, kx, ky in (("design, one k 0.58", 0.58, 0.58), ("per galvo, k_y 0.58 / k_x 0.463", 0.463, 0.58),
+                          ("model low, 0.575 / 0.457", 0.457, 0.575), ("lower, 0.55 / 0.43", 0.43, 0.55),
+                          ("much lower, 0.50 / 0.38", 0.38, 0.50), ("CAD pivot, 0.645 / 0.528", 0.528, 0.645)):
+        rows = clip(pts, kx, ky)
+        res["clip"][label] = rows
+        worst = max(rows, key=lambda r: r["worst_fraction"])
+        tot_area = max(r["share_of_blank_area_over_0p1pct"] for r in rows)
+        print(f"   {label:34s}: worst {worst['worst_W']:8.3f} W ({100 * worst['worst_fraction']:.3f} %) at "
+              f"{worst['opening']} for the point {worst['at_xy']}; {100 * tot_area:.1f} % of the blank area over 0.1 %")
+    # the same per bar for the per-galvo case
+    for cy, name in BARS:
+        m = names == name
+        rows = clip(pts[m], 0.463, 0.58)
+        worst = max(rows, key=lambda r: r["worst_fraction"])
+        print(f"      {name}, per galvo 0.58 / 0.463: worst {worst['worst_W']:.3f} W at {worst['opening']}")
+
+    g = ghosts()
+    w0 = M2 * LAM * F / (math.pi * W_IN)
+    zr = math.pi * w0 ** 2 / (M2 * LAM)
+    last_surface = BFL + glass(6.0)                 # above the powder plane, with the head set for 6 mm of glass
+    rim = WD + glass(6.0)
+    res["ghost_focus_z"] = g
+    res["lens_last_surface_z"] = last_surface
+    res["lens_rim_z"] = rim
+    print(f"\n3. ghost foci (paraxial), mm above the powder plane; lens rim {rim:.1f}, last optical surface {last_surface:.1f}; "
+          f"spot {2e3 * w0:.0f} um, z_R {zr:.2f} mm")
+    for k, z in g.items():
+        print(f"   {k:20s}: {z:6.1f}  ({z - last_surface:+.1f} mm from the last surface, {z - rim:+.1f} from the rim)")
+    per_watt = 2 / (math.pi * (w0 / 10) ** 2) / 1e3
+    print(f"   at such a focus: {per_watt:.0f} kW/cm2 and {1 / (2 * w0 / 10):.0f} W/cm per watt of ghost")
+    res["ghost_focus_kW_cm2_per_W"] = per_watt
+    # the ghost focus lies almost straight above the target (x_g = X (1 + k (z_g - 2 z_r) / f), z_g ~ 2 z_r): the share
+    # of the blanks within the lens's exit aperture
+    r = np.hypot(*(pts - AXIS).T)
+    for R in (35.0, 45.0):
+        sh = {name: float(np.mean(r[names == name] < R)) for _, name in BARS}
+        print(f"   share of each blank whose window ghost focuses inside a Ø{2 * R:.0f} exit aperture: "
+              + ", ".join(f"{k} {100 * v:.0f} %" for k, v in sh.items()))
+        res[f"share_inside_exit_aperture_R{R:.0f}"] = sh
+    for label, R_face, P in (("NIR II at its 1 % limit, 255 W", 0.01, 255.0), ("NIR II typical 0.25 %, 255 W", 0.0025, 255.0),
+                             ("uncoated window, 255 W", 0.034, 255.0), ("uncoated window, 400 W", 0.034, 400.0),
+                             ("NIR II 1 %, 300 W parked (commissioning check 13)", 0.01, 300.0)):
+        Pg = R_face * P
+        print(f"   {label:52s}: {Pg:5.2f} W a face -> {Pg * per_watt:6.0f} kW/cm2, {Pg / (2 * w0 / 10):5.0f} W/cm at focus")
+    (HERE / "out").mkdir(exist_ok=True)
+    (HERE / "out" / "field_ghosts.json").write_text(json.dumps(res, indent=1))
+
+
+if __name__ == "__main__":
+    main()

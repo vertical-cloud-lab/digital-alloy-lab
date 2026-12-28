@@ -17,6 +17,7 @@ Run:  python inward_seam.py [path/to/build_t3_three_bars_11mm.npz]
 from __future__ import annotations
 
 import json
+import math
 import pathlib
 import sys
 
@@ -89,6 +90,40 @@ def lag_end(v, tau, off_delay, on_delay):
     v_on = v * (1 - np.exp(-on_delay / tau))
     return dict(short_of_end_mm=float(short), speed_at_gate_off_mm_s=float(v_off), past_start_at_gate_on_mm=float(x_on),
                 speed_at_gate_on_mm_s=float(v_on))
+
+
+def upright(ang_deg, n_layers_gauge=1067, hatch=0.1):
+    """Three upright 8 x 13 mm blanks in a row on the Ø40 plate (PR 562's tall Ø40 module: centers x = -11, 0, 11,
+    y = 0; own placement from its "three in a row, 3.45 mm to the edge"). The seam of a layer is the line through the
+    lens axis at right angles to the hatch. Counts the layers on which it crosses each blank and each machined
+    6 x 6 mm gauge cross-section, over the angle sequence measured in the T3 build file."""
+    out = {}
+    for name, cx in (("left", -11.0), ("middle", 0.0), ("right", 11.0)):
+        n_blank = n_gauge = 0
+        ends = 0.0
+        for a in ang_deg:
+            phi = math.radians(a)
+            n = np.array([-math.sin(phi), math.cos(phi)])          # seam direction from the axis
+            if n[1] < 0:
+                n = -n
+            if n[1] < 1e-9:
+                continue
+            for half_x, half_y, kind in ((4.0, 6.5, "blank"), (3.0, 3.0, "gauge")):
+                s0, s1 = (-half_y - AXIS[1]) / n[1], (half_y - AXIS[1]) / n[1]
+                ss = np.linspace(s0, s1, 400)
+                x = AXIS[0] + ss * n[0]
+                inside = np.abs(x - cx) <= half_x
+                if inside.any():
+                    if kind == "blank":
+                        n_blank += 1
+                    else:
+                        n_gauge += 1
+                        ends += inside.mean() * (s1 - s0) / hatch
+        out[name] = dict(share_of_layers_seam_in_blank=n_blank / len(ang_deg),
+                         share_of_layers_seam_in_gauge_section=n_gauge / len(ang_deg),
+                         layers_in_32mm_reduced_section=round(n_gauge / len(ang_deg) * n_layers_gauge),
+                         end_pairs_in_reduced_section=round(ends / len(ang_deg) * n_layers_gauge))
+    return out
 
 
 def main():
@@ -181,6 +216,7 @@ def main():
             ratio_at_gate_off=float(ratio[-1]),
             mm_lit_above_1p5x=float(x_rem[np.searchsorted(ratio, 1.5)] - x_rem[-1]) if ratio[-1] > 1.5 else 0.0,
             mm_lit_above_2x=float(x_rem[np.searchsorted(ratio, 2.0)] - x_rem[-1]) if ratio[-1] > 2.0 else 0.0)
+    res["upright_three_on_40"] = upright(ang)
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "inward_seam.json").write_text(json.dumps(res, indent=1))
 
@@ -200,6 +236,12 @@ def main():
           f"{tt['jump_m_plan']:.0f} m -> {tt['jump_m_inward']:.0f} m; vectors {tt['vectors_plan']} -> {tt['vectors_inward']}")
     for k, v in res["lag"].items():
         print(" lag,", k, {a: round(b, 3) for a, b in v.items()})
+    print("upright blanks on the Ø40 (own placement), same angle sequence:")
+    for k, v in res["upright_three_on_40"].items():
+        print(f"  {k:6s}: seam crosses the blank on {100 * v['share_of_layers_seam_in_blank']:.0f} % of layers, the 6 x 6 "
+              f"gauge section on {100 * v['share_of_layers_seam_in_gauge_section']:.0f} % "
+              f"({v['layers_in_32mm_reduced_section']} of 1067 layers in the 32 mm reduced section, "
+              f"{v['end_pairs_in_reduced_section']} end pairs)")
 
 
 if __name__ == "__main__":

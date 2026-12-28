@@ -153,5 +153,25 @@
    "mm_lit_above_1p5x": 0.3851187670301257,
    "mm_lit_above_2x": 0.2809606120224808
   }
+ },
+ "upright_three_on_40": {
+  "left": {
+   "share_of_layers_seam_in_blank": 0.1830601092896175,
+   "share_of_layers_seam_in_gauge_section": 0.11748633879781421,
+   "layers_in_32mm_reduced_section": 125,
+   "end_pairs_in_reduced_section": 5859
+  },
+  "middle": {
+   "share_of_layers_seam_in_blank": 0.15846994535519127,
+   "share_of_layers_seam_in_gauge_section": 0.1092896174863388,
+   "layers_in_32mm_reduced_section": 117,
+   "end_pairs_in_reduced_section": 6228
+  },
+  "right": {
+   "share_of_layers_seam_in_blank": 0.18032786885245902,
+   "share_of_layers_seam_in_gauge_section": 0.11475409836065574,
+   "layers_in_32mm_reduced_section": 122,
+   "end_pairs_in_reduced_section": 5672
+  }
  }
 }
