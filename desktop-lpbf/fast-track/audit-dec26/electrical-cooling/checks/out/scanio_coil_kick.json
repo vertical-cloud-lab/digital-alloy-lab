@@ -1,0 +1,93 @@
+{
+ "transient_contact_holds": [
+  {
+   "coil_W": 10.0,
+   "L_H": 0.3,
+   "diode_across_coil": false,
+   "coil_current_A": 0.417,
+   "coil_energy_mJ": 26.0,
+   "node_min_V": -1831.5,
+   "peak_V_across_R42": 1830.8,
+   "peak_W_in_R42": 713.2,
+   "energy_in_R42_mJ": 25.7,
+   "time_R42_over_200V_us": 143.1
+  },
+  {
+   "coil_W": 10.0,
+   "L_H": 0.3,
+   "diode_across_coil": true,
+   "coil_current_A": 0.417,
+   "coil_energy_mJ": 26.0,
+   "node_min_V": -0.7,
+   "peak_V_across_R42": 0.0,
+   "peak_W_in_R42": 0.0,
+   "energy_in_R42_mJ": 0.0,
+   "time_R42_over_200V_us": 0.0
+  },
+  {
+   "coil_W": 10.0,
+   "L_H": 1.0,
+   "diode_across_coil": false,
+   "coil_current_A": 0.417,
+   "coil_energy_mJ": 86.8,
+   "node_min_V": -1905.8,
+   "peak_V_across_R42": 1905.1,
+   "peak_W_in_R42": 772.2,
+   "energy_in_R42_mJ": 85.69,
+   "time_R42_over_200V_us": 478.4
+  },
+  {
+   "coil_W": 10.0,
+   "L_H": 1.0,
+   "diode_across_coil": true,
+   "coil_current_A": 0.417,
+   "coil_energy_mJ": 86.8,
+   "node_min_V": -0.7,
+   "peak_V_across_R42": 0.0,
+   "peak_W_in_R42": 0.0,
+   "energy_in_R42_mJ": 0.0,
+   "time_R42_over_200V_us": 0.0
+  },
+  {
+   "coil_W": 0.21599999999999997,
+   "L_H": 2.0,
+   "diode_across_coil": false,
+   "coil_current_A": 0.009,
+   "coil_energy_mJ": 0.1,
+   "node_min_V": -41.9,
+   "peak_V_across_R42": 41.2,
+   "peak_W_in_R42": 0.4,
+   "energy_in_R42_mJ": 0.05,
+   "time_R42_over_200V_us": 0.0
+  }
+ ],
+ "contact_breaks_over_and_glows": [
+  {
+   "L_H": 0.3,
+   "node_V": -276.0,
+   "time_ms": 0.43,
+   "V_across_R42": 275.3,
+   "W_in_R42": 16.1,
+   "energy_in_R42_mJ": 7.0,
+   "times_R42_working_V": 1.38
+  },
+  {
+   "L_H": 1.0,
+   "node_V": -276.0,
+   "time_ms": 1.45,
+   "V_across_R42": 275.3,
+   "W_in_R42": 16.1,
+   "energy_in_R42_mJ": 23.3,
+   "times_R42_working_V": 1.38
+  }
+ ],
+ "bounds": {
+  "coil_current_A": 0.417,
+  "upper_bound_V_if_the_contact_holds": 1959.0,
+  "upper_bound_peak_W_in_R42": 816.0,
+  "lower_bound_V_contact_breaks_over": 276.0,
+  "R42_max_working_V": 200.0,
+  "slew_kV_per_us": 1.39,
+  "time_to_200V_ns": 161.0
+ }
+}

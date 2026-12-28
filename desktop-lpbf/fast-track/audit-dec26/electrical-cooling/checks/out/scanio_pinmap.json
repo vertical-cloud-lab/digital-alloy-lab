@@ -1,0 +1,226 @@
+{
+ "netlist": "/tmp/pr653/desktop-lpbf/fast-track/control/scan-controller/study-rev-a1/round6/out/scan-controller.net",
+ "J1": {
+  "1": "+24V_IN",
+  "2": "GND"
+ },
+ "J3": {
+  "1": "GATE_OUT",
+  "2": "GND_L",
+  "3": "AOUT",
+  "4": "GND_L"
+ },
+ "J4": {
+  "1": "FIN1",
+  "2": "FIN2",
+  "3": "FIN3",
+  "4": "FIN4",
+  "5": "0V_F"
+ },
+ "J9": {
+  "1": "BTN_RC",
+  "2": "GND"
+ },
+ "J2_rows": [
+  {
+   "pin": 1,
+   "scanlab": "CLOCK-",
+   "board_net": "CLK_N",
+   "ok": true
+  },
+  {
+   "pin": 2,
+   "scanlab": "SYNC-",
+   "board_net": "SYNC_N",
+   "ok": true
+  },
+  {
+   "pin": 3,
+   "scanlab": "CHAN1-",
+   "board_net": "X_N",
+   "ok": true
+  },
+  {
+   "pin": 4,
+   "scanlab": "CHAN2-",
+   "board_net": "Y_N",
+   "ok": true
+  },
+  {
+   "pin": 5,
+   "scanlab": "CHAN3- (do not connect without z-out)",
+   "board_net": "Z_N",
+   "ok": true
+  },
+  {
+   "pin": 6,
+   "scanlab": "STATUS-",
+   "board_net": "ST_N",
+   "ok": true
+  },
+  {
+   "pin": 7,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad7)",
+   "ok": true
+  },
+  {
+   "pin": 8,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad8)",
+   "ok": true
+  },
+  {
+   "pin": 9,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad9)",
+   "ok": true
+  },
+  {
+   "pin": 10,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad10)",
+   "ok": true
+  },
+  {
+   "pin": 11,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad11)",
+   "ok": true
+  },
+  {
+   "pin": 12,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad12)",
+   "ok": true
+  },
+  {
+   "pin": 13,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-Pad13)",
+   "ok": true
+  },
+  {
+   "pin": 14,
+   "scanlab": "CLOCK+",
+   "board_net": "CLK_P",
+   "ok": true
+  },
+  {
+   "pin": 15,
+   "scanlab": "SYNC+",
+   "board_net": "SYNC_P",
+   "ok": true
+  },
+  {
+   "pin": 16,
+   "scanlab": "CHAN1+",
+   "board_net": "X_P",
+   "ok": true
+  },
+  {
+   "pin": 17,
+   "scanlab": "CHAN2+",
+   "board_net": "Y_P",
+   "ok": true
+  },
+  {
+   "pin": 18,
+   "scanlab": "CHAN3+ (do not connect without z-out)",
+   "board_net": "Z_P",
+   "ok": true
+  },
+  {
+   "pin": 19,
+   "scanlab": "STATUS+",
+   "board_net": "ST_P",
+   "ok": true
+  },
+  {
+   "pin": 20,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-P20-Pad20)",
+   "ok": true
+  },
+  {
+   "pin": 21,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-P21-Pad21)",
+   "ok": true
+  },
+  {
+   "pin": 22,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-P22-Pad22)",
+   "ok": true
+  },
+  {
+   "pin": 23,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-P23-Pad23)",
+   "ok": true
+  },
+  {
+   "pin": 24,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-P24-Pad24)",
+   "ok": true
+  },
+  {
+   "pin": 25,
+   "scanlab": "DO NOT CONNECT",
+   "board_net": "unconnected-(J2-P25-Pad25)",
+   "ok": true
+  }
+ ],
+ "J2_pins_that_disagree_with_SCANLAB": [],
+ "rs422": [
+  {
+   "part": "U33",
+   "signal": "CLK",
+   "A_on_plus": true,
+   "B_on_minus": true,
+   "driver_enabled": true,
+   "receiver_disabled": true,
+   "DI": "H_CLK"
+  },
+  {
+   "part": "U34",
+   "signal": "SYNC",
+   "A_on_plus": true,
+   "B_on_minus": true,
+   "driver_enabled": true,
+   "receiver_disabled": true,
+   "DI": "H_SYNC"
+  },
+  {
+   "part": "U35",
+   "signal": "X",
+   "A_on_plus": true,
+   "B_on_minus": true,
+   "driver_enabled": true,
+   "receiver_disabled": true,
+   "DI": "H_X"
+  },
+  {
+   "part": "U36",
+   "signal": "Y",
+   "A_on_plus": true,
+   "B_on_minus": true,
+   "driver_enabled": true,
+   "receiver_disabled": true,
+   "DI": "H_Y"
+  },
+  {
+   "part": "U38",
+   "signal": "STATUS (receiver)",
+   "A_on_plus": true,
+   "B_on_minus": true,
+   "driver_disabled": true,
+   "receiver_enabled": true,
+   "RO": "H_STATUS"
+  }
+ ],
+ "U37_fitted_in_netlist": true,
+ "shell": "CHASSIS"
+}
