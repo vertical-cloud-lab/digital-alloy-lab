@@ -208,6 +208,18 @@ All 13 listed heads match the request. PR 653 head 43c39a4. PR 294's base is `cl
 - Current: PR 506 (the flow is set by hardware; the config number feeds the argon-use model and the log). Argon use
   while cooling is 2.5 times lower than the config says.
 
+## C-15 The machining order on hold: MK-05's drawing shows countersinks, the STEP that was sent has plain holes
+- PR 294 (499a3a4) budget-35k/bought.csv row "L8 + bed" (window ring MK-02a, flange MK-02b, well block MK-03, heater
+  plate MK-04, ten discs MK-05): "on hold since Dec 20 over a DFM question on MK-05 (countersinks in the drawing,
+  plain holes in the STEP); earliest ship was Dec 30, now later". Needed Jan 6 (window stack, S2) and Jan 7 (bed).
+- fab/parts.py line 1022: MK-05's three M2 holes are countersunk, "M2 x 4 flat head ISO 10642; heads 0.1-0.2 below the
+  top". The discs' top is the powder plane, so the heads must sit under it or the recoater blade hits them.
+- I read fab/out/xometry/step/current/MK-05.step (added in 0605bf17, Dec 19, a day after the order): it has three
+  45-degree cones on three D2.4 holes. So the repo's current STEP agrees with the drawing; the vendor has an older one.
+- Current: the drawing and the Dec 19 STEP. The repo does not say whether the vendor was answered.
+- Zaber's own page for the X-LSM150A (zaber.com, read 2026-12-28): travel 152.4 mm, maximum speed 26 mm/s, peak
+  thrust 55 N, 24-48 V, 350 mA. This is the second source for C-03.
+
 ## Cross-cutting: most branches were written before the now set (Dec 17-19) and still describe the old parts
 Lines each branch ADDED that name a superseded part (count of mentions):
 - PR 498: X-VSR20A 48, X-LSM150B 46, Saginaw 83, RTC4 36, EKSMA 10, PicoScope 17
