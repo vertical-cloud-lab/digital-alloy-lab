@@ -1,0 +1,35 @@
+1. Room above and below each device on the back panel (mm), from the model's own boxes
+
+device                                                above  what is above                                   below  what is below
+Q1 main breaker, 2-pole 20 A [body]                    15.0  Wiring duct, top                                 11.8  Wiring duct, between rails A and B
+Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [body]       15.0  Wiring duct, top                                 11.8  Wiring duct, between rails A and B
+Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [bod     15.0  Wiring duct, top                                 11.8  Wiring duct, between rails A and B
+Q4 breaker, heater supply (FAZ-C10-1-NA) [body]        15.0  Wiring duct, top                                 11.8  Wiring duct, between rails A and B
+SDR-240-24, 24 V control supply [case]                  4.5  Wiring duct, top                                  2.0  Wiring duct, between rails A and B
+HDR-150-15, the head's +15 V rail [body]               22.7  Wiring duct, top                                 19.0  Wiring duct, between rails A and B
+HDR-150-15, the head's -15 V rail [body]               22.7  Wiring duct, top                                 19.0  Wiring duct, between rails A and B
+HDR-60-5, 5 V for the Pi node [body]                   22.9  Wiring duct, top                                 18.9  Wiring duct, between rails A and B
+Safety relay box: Omron G9SE-201 [body]                 1.0  Wiring duct, between rails A and B                0.0  Wiring duct, between rails B and C
+K3, K4: PLC-RSC-24DC/21 relays [bases]                 23.0  Wiring duct, between rails A and B               21.5  Wiring duct, between rails B and C
+Pi output relays (8 x PLC-RSC-24DC/21) [bases]         23.0  Wiring duct, between rails A and B               21.5  Wiring duct, between rails B and C
+Pi output interface: 8 x Weidmüller MOS 5VTTL/24VD     17.5  Wiring duct, between rails A and B               20.1  Wiring duct, between rails B and C
+K1 heater contactor (E-stop, HEAT_EN) [body]           10.6  Wiring duct, between rails B and C               11.6  HRP-600-24 heater supply (24 V 27 A) [case]
+K2 heater contactor (CN708 limit) [body]               10.6  Wiring duct, between rails B and C               11.6  HRP-600-24 heater supply (24 V 27 A) [case]
+SSR zone 1: Crydom D1D20 on heat sink [sink]            6.9  Wiring duct, between rails B and C                5.6  HRP-600-24 heater supply (24 V 27 A) [case]
+SSR zone 2: Crydom D1D20 on heat sink [sink]            6.9  Wiring duct, between rails B and C                5.6  HRP-600-24 heater supply (24 V 27 A) [case]
+Field terminals, DN-T12-A [blocks]                     28.8  Wiring duct, between rails B and C               24.8  HRP-600-24 heater supply (24 V 27 A) [case]
+Mains terminals, UT 4 [blocks]                         39.0  Field terminals, DN-T12-A [blocks]                  -  -
+DC distribution [blocks]                               39.0  Field terminals, DN-T12-A [blocks]                  -  -
+DDR-30G-12, 12 V for the hopper's vibration motor      92.1  Wiring duct, between rails B and C                  -  -
+
+2. F1 on rail C, between SSR2 and X3
+   the model's breaker body is 105.0 mm tall (Eaton: 105 mm), centered 52.2 mm below the rail's center
+   F1 would span u 240.5 to 258.2, v 105.8 to 210.8
+   the heater supply's case tops out at v 108.4 (u 80.1 to 298.1); the duct above starts at v 209.0
+   room between them: 100.6 mm; F1 is over the heater supply: True
+   F1 into the heater supply: 2.6 mm; F1 into the duct: 1.8 mm (positive = they collide)
+
+3. The door's controllers against what is behind them (door shut)
+   SOLO SL4848-VR-D, zone 1 (plate) (door) [case]         nearest behind: HDR-150-15, the head's +15 V rail [body]   gap 53.4 mm
+   SOLO SL4848-VR-D, zone 2 (block) (door) [case]         nearest behind: HDR-150-15, the head's -15 V rail [body]   gap 53.4 mm
+   CN708 limit controller (K2, latching) (door) [case]    nearest behind: Wiring duct, between rails A and B         gap 77.1 mm

@@ -1,0 +1,212 @@
+{
+ "room": [
+  {
+   "device": "Q1 main breaker, 2-pole 20 A [body]",
+   "v0": 413.8,
+   "v1": 518.8,
+   "room_above_mm": 15.0,
+   "above": "Wiring duct, top",
+   "room_below_mm": 11.8,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [body]",
+   "v0": 413.8,
+   "v1": 518.8,
+   "room_above_mm": 15.0,
+   "above": "Wiring duct, top",
+   "room_below_mm": 11.8,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [body]",
+   "v0": 413.8,
+   "v1": 518.8,
+   "room_above_mm": 15.0,
+   "above": "Wiring duct, top",
+   "room_below_mm": 11.8,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "Q4 breaker, heater supply (FAZ-C10-1-NA) [body]",
+   "v0": 413.8,
+   "v1": 518.8,
+   "room_above_mm": 15.0,
+   "above": "Wiring duct, top",
+   "room_below_mm": 11.8,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "SDR-240-24, 24 V control supply [case]",
+   "v0": 404.0,
+   "v1": 529.2,
+   "room_above_mm": 4.5,
+   "above": "Wiring duct, top",
+   "room_below_mm": 2.0,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "HDR-150-15, the head's +15 V rail [body]",
+   "v0": 421.0,
+   "v1": 511.0,
+   "room_above_mm": 22.7,
+   "above": "Wiring duct, top",
+   "room_below_mm": 19.0,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "HDR-150-15, the head's -15 V rail [body]",
+   "v0": 421.0,
+   "v1": 511.0,
+   "room_above_mm": 22.7,
+   "above": "Wiring duct, top",
+   "room_below_mm": 19.0,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "HDR-60-5, 5 V for the Pi node [body]",
+   "v0": 420.9,
+   "v1": 510.9,
+   "room_above_mm": 22.9,
+   "above": "Wiring duct, top",
+   "room_below_mm": 18.9,
+   "below": "Wiring duct, between rails A and B"
+  },
+  {
+   "device": "Safety relay box: Omron G9SE-201 [body]",
+   "v0": 243.0,
+   "v1": 367.0,
+   "room_above_mm": 1.0,
+   "above": "Wiring duct, between rails A and B",
+   "room_below_mm": 0.0,
+   "below": "Wiring duct, between rails B and C"
+  },
+  {
+   "device": "K3, K4: PLC-RSC-24DC/21 relays [bases]",
+   "v0": 264.5,
+   "v1": 345.0,
+   "room_above_mm": 23.0,
+   "above": "Wiring duct, between rails A and B",
+   "room_below_mm": 21.5,
+   "below": "Wiring duct, between rails B and C"
+  },
+  {
+   "device": "Pi output relays (8 x PLC-RSC-24DC/21) [bases]",
+   "v0": 264.5,
+   "v1": 345.0,
+   "room_above_mm": 23.0,
+   "above": "Wiring duct, between rails A and B",
+   "room_below_mm": 21.5,
+   "below": "Wiring duct, between rails B and C"
+  },
+  {
+   "device": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+   "v0": 263.1,
+   "v1": 350.5,
+   "room_above_mm": 17.5,
+   "above": "Wiring duct, between rails A and B",
+   "room_below_mm": 20.1,
+   "below": "Wiring duct, between rails B and C"
+  },
+  {
+   "device": "K1 heater contactor (E-stop, HEAT_EN) [body]",
+   "v0": 119.9,
+   "v1": 198.4,
+   "room_above_mm": 10.6,
+   "above": "Wiring duct, between rails B and C",
+   "room_below_mm": 11.6,
+   "below": "HRP-600-24 heater supply (24 V 27 A) [case]"
+  },
+  {
+   "device": "K2 heater contactor (CN708 limit) [body]",
+   "v0": 119.9,
+   "v1": 198.4,
+   "room_above_mm": 10.6,
+   "above": "Wiring duct, between rails B and C",
+   "room_below_mm": 11.6,
+   "below": "HRP-600-24 heater supply (24 V 27 A) [case]"
+  },
+  {
+   "device": "SSR zone 1: Crydom D1D20 on heat sink [sink]",
+   "v0": 113.9,
+   "v1": 202.1,
+   "room_above_mm": 6.9,
+   "above": "Wiring duct, between rails B and C",
+   "room_below_mm": 5.6,
+   "below": "HRP-600-24 heater supply (24 V 27 A) [case]"
+  },
+  {
+   "device": "SSR zone 2: Crydom D1D20 on heat sink [sink]",
+   "v0": 113.9,
+   "v1": 202.1,
+   "room_above_mm": 6.9,
+   "above": "Wiring duct, between rails B and C",
+   "room_below_mm": 5.6,
+   "below": "HRP-600-24 heater supply (24 V 27 A) [case]"
+  },
+  {
+   "device": "Field terminals, DN-T12-A [blocks]",
+   "v0": 133.2,
+   "v1": 180.2,
+   "room_above_mm": 28.8,
+   "above": "Wiring duct, between rails B and C",
+   "room_below_mm": 24.8,
+   "below": "HRP-600-24 heater supply (24 V 27 A) [case]"
+  },
+  {
+   "device": "Mains terminals, UT 4 [blocks]",
+   "v0": 47.2,
+   "v1": 94.2,
+   "room_above_mm": 39.0,
+   "above": "Field terminals, DN-T12-A [blocks]",
+   "room_below_mm": null,
+   "below": null
+  },
+  {
+   "device": "DC distribution [blocks]",
+   "v0": 47.2,
+   "v1": 94.2,
+   "room_above_mm": 39.0,
+   "above": "Field terminals, DN-T12-A [blocks]",
+   "room_below_mm": null,
+   "below": null
+  },
+  {
+   "device": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [body]",
+   "v0": 26.8,
+   "v1": 116.9,
+   "room_above_mm": 92.1,
+   "above": "Wiring duct, between rails B and C",
+   "room_below_mm": null,
+   "below": null
+  }
+ ],
+ "f1": {
+  "span": {
+   "u0": 240.49,
+   "u1": 258.19,
+   "v0": 105.75,
+   "v1": 210.75
+  },
+  "gap_between_supply_and_duct_mm": 100.6,
+  "into_supply_mm": 2.6,
+  "into_duct_mm": 1.8
+ },
+ "door": [
+  {
+   "controller": "SOLO SL4848-VR-D, zone 1 (plate) (door) [case]",
+   "behind": "HDR-150-15, the head's +15 V rail [body]",
+   "gap_mm": 53.4
+  },
+  {
+   "controller": "SOLO SL4848-VR-D, zone 2 (block) (door) [case]",
+   "behind": "HDR-150-15, the head's -15 V rail [body]",
+   "gap_mm": 53.4
+  },
+  {
+   "controller": "CN708 limit controller (K2, latching) (door) [case]",
+   "behind": "Wiring duct, between rails A and B",
+   "gap_mm": 77.1
+  }
+ ]
+}

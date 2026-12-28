@@ -10,13 +10,13 @@ PR 653 `43c39a4`. Every listed head matched the commit in the task.
 
 Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
 `elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`, `elec_laser_circuit.py`,
-`elec_node_pieces.py`, `elec_orders_vs_design.py`. Makers' sheets read for this pass are listed at the end.
+`elec_node_pieces.py`, `elec_orders_vs_design.py`, `elec_cabinet_layout.py`. Makers' sheets read for this pass are listed at the end.
 
 **Dates.** "Before the cabinet is wired" is Jan 5 to 7 in `shop/break-plan.md`. The Jan 4 list's own notes put the
 cabinet's parts in hand about Jan 7 and the wiring step's late date at Jan 19, so the wire list's changes have a
 little longer than the break plan suggests; the order's changes do not.
 
-E9 and E10, and the paragraphs marked "blind check", were added later the same evening, still before I opened the
+E9, E10 and E11, and the paragraphs marked "blind check", were added later the same evening, still before I opened the
 earlier reviews. The blind check is a second reader who was given six questions and the design files, not my
 findings; its report is summarized at the end.
 
@@ -151,6 +151,8 @@ findings; its report is summarized at the end.
   API; width and rating from distributors' listings, Phoenix's own page refused the runner). A leg fuse also ends
   E1's fault in well under a second for any fault beyond it, because a 5 A fuse sees 28 to 36 A.
 - **Who and when:** PR 506's owner with PR 500's, before wiring (Jan 5–7); the fuse terminals on the Jan 4 order.
+- **F1 also has no place that fits:** see E11. The heater supply has three −V and three +V screws (Mean Well's
+  sheet), so E1's bond and the two zone returns each get their own.
 - **Blind check:** agrees, and lists five differences: F1 as a fuse with no part against a booked breaker; 12 against
   10 AWG ahead of F1; one contactor pole against one a zone; no leg protection in either; and the 18 AWG bond that
   only PR 506 has. Its words: a builder "would wire PR 506's list around PR 500's breaker: the less protective
@@ -272,6 +274,36 @@ findings; its report is summarized at the end.
   with each breaker. Two 14 AWG wires in one terminal are allowed. PR 500's 10 AWG lead fits F1.
 - **Who and when:** at wiring.
 
+### E11. The back panel's layout was checked along the rails, not up and down: F1 does not fit where it is put, and two devices can't be wired from below (later, but before the panel is drilled)
+
+- **Where:** PR 506 `wiring/README.md` §4.1 and §4.2, `wiring/out/positions.json` and
+  `wiring/out/holes-back-panel.csv` (2837a3a).
+- **What goes wrong:**
+  1. *F1.* PR 506 puts it on rail C between SSR2 and X3. Eaton's breaker is 105 mm tall. The heater supply's cover
+     is 49.6 mm under rail C's center and the duct's edge 51 mm over it: 100.6 mm in all. By the model's own boxes
+     F1 runs 2.6 mm into the supply and 1.8 mm into the duct, before any wire is bent into it. No other rail has
+     17.7 mm free (§4.1: 4.8, 8.2 and 0 mm).
+  2. *K1 and K2.* Their lower terminals (2, 4, 6) are 11.6 mm above the heater supply's cover. A 12 AWG wire can't
+     come up into a terminal in that space. The SSRs' heat sinks are 5.6 mm above the same cover and 6.9 mm under
+     the duct, so little air moves through their fins (2.7 W each: not a heat problem).
+  3. *The G9SE.* It is 124 mm tall (Omron's drawing) and fills the bay between the two ducts on rail B: 1.0 mm
+     above, 0.0 mm below. Its wires have to leave in front of the ducts and come back in beside it.
+  4. *The SDR-240* has 4.5 and 2.0 mm to the ducts over the back third of its depth; its terminals are forward of
+     them. At a third of its rated load this is not a heat problem.
+- **How I know:** measured on the files (`elec_cabinet_layout.py` on the layout export, output in
+  `checks/out/elec_cabinet_layout.txt`); data sheets: AutomationDirect's drawings for the FAZ-B20-1-NA-L-SP
+  (105.0 x 17.7 x 73.0 mm) and the CWBS12-33-30C03 (44.8 x 78.4 x 98.7 mm, which the model matches), Omron's
+  G9SE drawing (124 mm).
+- **Smallest fix:** in PR 506's next pass, check each device's height against its bay. Two ways out for the heater
+  bus: put F1 on rail A beside Q4, where the breakers have 12 to 15 mm to the ducts, and take the USB-RS485
+  adapter off that rail (it is a dongle on a printed carrier); and stand the heater supply off rail C's devices
+  by 25 mm or more, for example on the cabinet's side wall, with its 10 AWG leads.
+- **Who and when:** PR 506's owner, before the back panel is drilled from the hole table. If it is found at
+  wiring instead, it costs hours, and the easy way out then is to leave F1 off, which is E1's fault with nothing
+  in its way.
+- **Checked and fine in the same run:** the door's controllers clear what is behind them by 53 mm or more with
+  the door shut.
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -367,4 +399,5 @@ pull-down and IRQ level (not published), the heaters' lead gauge (stated nowhere
 | MCC DAQ HAT library source | https://github.com/mccdaq/daqhats (`lib/mcc128.c`, `lib/util.c`) | the GPIO pins the MCC 128 drives |
 | MCC 128 and MCC 134 electrical specifications | https://mccdaq.github.io/daqhats/_static/esmcc128.pdf, https://mccdaq.github.io/daqhats/_static/esmcc134.pdf | "Raspberry Pi GPIO pins used" (Tables 8 and 5) |
 | Eaton FAZ-NA catalog (AutomationDirect's copy) | https://cdn.automationdirect.com/static/specs/eatonfazna.pdf | trip points, ambient derating, wire sizes, the note on ferrules |
+| AutomationDirect's drawings for FAZ-B20-1-NA-L-SP and CWBS12-33-30C03; Omron's G9SE data sheet (the dimension drawing) | https://cdn.automationdirect.com/static/drawings/2d/FAZ-B20-1-NA-L-SP.pdf, https://cdn.automationdirect.com/static/drawings/2d/CWBS12-33-30C03.pdf, https://www.farnell.com/datasheets/2548570.pdf | heights, widths and depths for E11 |
 | Phoenix UT 4-HESI (5X20), 3046032 | Mouser's API (stock, price); distributors' listings (pitch 6.2 mm, 6.3 A, to 6 mm²) | a fuse terminal for the heater legs |
