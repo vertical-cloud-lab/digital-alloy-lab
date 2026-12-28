@@ -1,0 +1,157 @@
+{
+ "file": "build_t3_three_bars_11mm.npz",
+ "layers": 366,
+ "axis": [
+  0.0,
+  -30.0
+ ],
+ "parts": [
+  {
+   "name": "bar 1",
+   "cx": 0.0,
+   "cy": -7.5,
+   "sx": 104.0,
+   "sy": 13.0,
+   "height": 11.0,
+   "pset": "nominal"
+  },
+  {
+   "name": "bar 2",
+   "cx": 0.0,
+   "cy": 8.5,
+   "sx": 104.0,
+   "sy": 13.0,
+   "height": 11.0,
+   "pset": "nominal"
+  },
+  {
+   "name": "bar 3",
+   "cx": 0.0,
+   "cy": 24.5,
+   "sx": 104.0,
+   "sy": 13.0,
+   "height": 11.0,
+   "pset": "nominal"
+  }
+ ],
+ "per_bar": {
+  "bar 1": {
+   "cy": -7.5,
+   "layers_with_seam": 366,
+   "layers_seam_in_reduced": 239,
+   "layers_seam_in_gauge": 197,
+   "end_pairs_in_reduced": 13811,
+   "end_pairs_in_bar": 58810,
+   "hatch_lines": 220688,
+   "hatch_ends_in_reduced_asplanned": 0,
+   "seam_x_in_reduced_min_max": [
+    -15.88,
+    15.88
+   ],
+   "share_of_layers_seam_in_reduced": 0.6530054644808743,
+   "share_of_layers_seam_in_gauge": 0.5382513661202186,
+   "end_pairs_per_mm3_reduced": 6.551210534304797
+  },
+  "bar 2": {
+   "cy": 8.5,
+   "layers_with_seam": 354,
+   "layers_seam_in_reduced": 149,
+   "layers_seam_in_gauge": 118,
+   "end_pairs_in_reduced": 8483,
+   "end_pairs_in_bar": 49066,
+   "hatch_lines": 220688,
+   "hatch_ends_in_reduced_asplanned": 0,
+   "seam_x_in_reduced_min_max": [
+    -15.89,
+    15.89
+   ],
+   "share_of_layers_seam_in_reduced": 0.40710382513661203,
+   "share_of_layers_seam_in_gauge": 0.3224043715846995,
+   "end_pairs_per_mm3_reduced": 4.023888129933212
+  },
+  "bar 3": {
+   "cy": 24.5,
+   "layers_with_seam": 288,
+   "layers_seam_in_reduced": 106,
+   "layers_seam_in_gauge": 82,
+   "end_pairs_in_reduced": 6036,
+   "end_pairs_in_bar": 37421,
+   "hatch_lines": 220688,
+   "hatch_ends_in_reduced_asplanned": 0,
+   "seam_x_in_reduced_min_max": [
+    -15.88,
+    15.88
+   ],
+   "share_of_layers_seam_in_reduced": 0.2896174863387978,
+   "share_of_layers_seam_in_gauge": 0.22404371584699453,
+   "end_pairs_per_mm3_reduced": 2.86316029143898
+  }
+ },
+ "angles": {
+  "min_from_x": 0.0,
+  "max_from_x": 59.99964671363003,
+  "share_within_15deg_of_x": 0.2568306010928962,
+  "share_within_30deg_of_x": 0.505464480874317,
+  "first_ten": [
+   0.0,
+   134.0,
+   21.0,
+   155.0,
+   42.0,
+   176.0,
+   130.0,
+   17.0,
+   151.0,
+   38.0
+  ]
+ },
+ "time": {
+  "plan_h": 3.476782574994998,
+  "inward_h": 4.163906899830723,
+  "extra_pct": 19.763223900669537,
+  "plan_s_per_layer": 34.19786139339342,
+  "inward_s_per_layer": 40.95646130981039,
+  "jump_m_plan": 221.66450494943834,
+  "jump_m_inward": 14619.276130243861,
+  "vectors_plan": 666456,
+  "vectors_inward": 811753,
+  "worst_layer_extra_s": 7.055550113098164,
+  "worst_layer": 25
+ },
+ "lag": {
+  "as_committed (on 250 us, off 500 us)": {
+   "short_of_end_mm": 0.22992465073215146,
+   "speed_at_gate_off_mm_s": 459.8493014643029,
+   "past_start_at_gate_on_mm": 0.0665816623203959,
+   "speed_at_gate_on_mm_s": 491.83667535920824
+  },
+  "off delay 1.0 ms": {
+   "short_of_end_mm": 0.08458455202288294,
+   "speed_at_gate_off_mm_s": 169.1691040457659,
+   "past_start_at_gate_on_mm": 0.0665816623203959,
+   "speed_at_gate_on_mm_s": 491.83667535920824
+  },
+  "off delay 1.5 ms": {
+   "short_of_end_mm": 0.031116917729914966,
+   "speed_at_gate_off_mm_s": 62.23383545982993,
+   "past_start_at_gate_on_mm": 0.0665816623203959,
+   "speed_at_gate_on_mm_s": 491.83667535920824
+  },
+  "off delay 2.0 ms": {
+   "short_of_end_mm": 0.011447274305458862,
+   "speed_at_gate_off_mm_s": 22.894548610917724,
+   "past_start_at_gate_on_mm": 0.0665816623203959,
+   "speed_at_gate_on_mm_s": 491.83667535920824
+  },
+  "line_energy_as_committed": {
+   "ratio_at_gate_off": 2.718281828459045,
+   "mm_lit_above_1p5x": 0.1867274778998816,
+   "mm_lit_above_2x": 0.08246511264078749
+  },
+  "line_energy_off 1.5 ms": {
+   "ratio_at_gate_off": 20.085536923187668,
+   "mm_lit_above_1p5x": 0.3851187670301257,
+   "mm_lit_above_2x": 0.2809606120224808
+  }
+ }
+}

@@ -1,0 +1,466 @@
+{
+ "spots": [
+  {
+   "collimator_mm": 5.0,
+   "M2": 1.05,
+   "spot_um": 72.78305789858652,
+   "zR_mm": 3.7032019858800824,
+   "depth_5pct_mm": 1.185603119594911,
+   "peak_MW_cm2_at_255W": 12.258002304776412
+  },
+  {
+   "collimator_mm": 5.0,
+   "M2": 1.1,
+   "spot_um": 76.24891779851923,
+   "zR_mm": 3.8795449375886593,
+   "depth_5pct_mm": 1.2420604110041928,
+   "peak_MW_cm2_at_255W": 11.168964909930565
+  },
+  {
+   "collimator_mm": 5.0,
+   "M2": 1.3,
+   "spot_um": 90.11235739825,
+   "zR_mm": 4.5849167444229595,
+   "depth_5pct_mm": 1.4678895766413185,
+   "peak_MW_cm2_at_255W": 7.996714521311237
+  },
+  {
+   "collimator_mm": 7.5,
+   "M2": 1.05,
+   "spot_um": 48.52203859905768,
+   "zR_mm": 1.6458675492800365,
+   "depth_5pct_mm": 0.5269347198199604,
+   "peak_MW_cm2_at_255W": 27.580505185746922
+  },
+  {
+   "collimator_mm": 7.5,
+   "M2": 1.1,
+   "spot_um": 50.832611865679496,
+   "zR_mm": 1.7242421944838489,
+   "depth_5pct_mm": 0.552026849335197,
+   "peak_MW_cm2_at_255W": 25.130171047343776
+  },
+  {
+   "collimator_mm": 7.5,
+   "M2": 1.3,
+   "spot_um": 60.07490493216667,
+   "zR_mm": 2.0377407752990937,
+   "depth_5pct_mm": 0.6523953673961417,
+   "peak_MW_cm2_at_255W": 17.992607672950278
+  }
+ ],
+ "surfaces_5mm": [
+  {
+   "surface": "collimated: collimator window, turret, 45 deg mirror",
+   "beam_dia_mm": 5.0,
+   "peak_kW_cm2": 4.074366543152521,
+   "linear_W_per_cm": 800.0,
+   "note": "45 deg mirror: footprint x1.41 long"
+  },
+  {
+   "surface": "galvo mirrors (near 45 deg)",
+   "beam_dia_mm": 5.0,
+   "peak_kW_cm2": 4.074366543152521,
+   "linear_W_per_cm": 800.0,
+   "note": "footprint x1.41 long, so the peak is 0.71 of this"
+  },
+  {
+   "surface": "f-theta, first surface",
+   "beam_dia_mm": 5.0,
+   "peak_kW_cm2": 4.074366543152521,
+   "linear_W_per_cm": 800.0,
+   "note": ""
+  },
+  {
+   "surface": "f-theta protective glass",
+   "beam_dia_mm": 5.916175338751779,
+   "peak_kW_cm2": 2.9101678065719185,
+   "linear_W_per_cm": 676.1124833132376,
+   "note": "z 301.0"
+  },
+  {
+   "surface": "window, upper face",
+   "beam_dia_mm": 3.0866337537104833,
+   "peak_kW_cm2": 10.69128491826536,
+   "linear_W_per_cm": 1295.910146512053,
+   "note": "z 157.0"
+  },
+  {
+   "surface": "window, lower face",
+   "beam_dia_mm": 2.9883942880653436,
+   "peak_kW_cm2": 11.405762138475291,
+   "linear_W_per_cm": 1338.5114594732945,
+   "note": "z 152.0"
+  },
+  {
+   "surface": "cover slide, upper face",
+   "beam_dia_mm": 2.5758143371560362,
+   "peak_kW_cm2": 15.352213211905882,
+   "linear_W_per_cm": 1552.9069554044067,
+   "note": "z 131.0"
+  },
+  {
+   "surface": "cover slide, lower face",
+   "beam_dia_mm": 2.5561689283531766,
+   "peak_kW_cm2": 15.589098556168675,
+   "linear_W_per_cm": 1564.841805105979,
+   "note": "z 130.0"
+  },
+  {
+   "surface": "S2 dump lens at h 120",
+   "beam_dia_mm": 2.359722790404509,
+   "peak_kW_cm2": 18.292713461506438,
+   "linear_W_per_cm": 1695.1143652404658,
+   "note": "Edmund 21-027, clear aperture 5.4 mm"
+  }
+ ],
+ "surfaces_7p5mm": [
+  {
+   "surface": "collimated: collimator window, turret, 45 deg mirror",
+   "beam_dia_mm": 7.5,
+   "peak_kW_cm2": 1.8108295747344536,
+   "linear_W_per_cm": 533.3333333333334,
+   "note": "45 deg mirror: footprint x1.41 long"
+  },
+  {
+   "surface": "galvo mirrors (near 45 deg)",
+   "beam_dia_mm": 7.5,
+   "peak_kW_cm2": 1.8108295747344536,
+   "linear_W_per_cm": 533.3333333333334,
+   "note": "footprint x1.41 long, so the peak is 0.71 of this"
+  },
+  {
+   "surface": "f-theta, first surface",
+   "beam_dia_mm": 7.5,
+   "peak_kW_cm2": 1.8108295747344536,
+   "linear_W_per_cm": 533.3333333333334,
+   "note": ""
+  },
+  {
+   "surface": "f-theta protective glass",
+   "beam_dia_mm": 8.873671541281825,
+   "peak_kW_cm2": 1.2935803417336673,
+   "linear_W_per_cm": 450.77169933452257,
+   "note": "z 301.0"
+  },
+  {
+   "surface": "window, upper face",
+   "beam_dia_mm": 4.628816860344314,
+   "peak_kW_cm2": 4.754010200031514,
+   "linear_W_per_cm": 864.1517088888371,
+   "note": "z 157.0"
+  },
+  {
+   "surface": "window, lower face",
+   "beam_dia_mm": 4.481420381112484,
+   "peak_kW_cm2": 5.071877267929418,
+   "linear_W_per_cm": 892.5741527972937,
+   "note": "z 152.0"
+  },
+  {
+   "surface": "cover slide, upper face",
+   "beam_dia_mm": 3.862362820735989,
+   "peak_kW_cm2": 6.828007190979983,
+   "linear_W_per_cm": 1035.63548678676,
+   "note": "z 131.0"
+  },
+  {
+   "surface": "cover slide, lower face",
+   "beam_dia_mm": 3.83288426165699,
+   "peak_kW_cm2": 6.93343893222874,
+   "linear_W_per_cm": 1043.6005177653772,
+   "note": "z 130.0"
+  },
+  {
+   "surface": "S2 dump lens at h 120",
+   "beam_dia_mm": 3.538101029101534,
+   "peak_kW_cm2": 8.136912500995331,
+   "linear_W_per_cm": 1130.5499665213804,
+   "note": "Edmund 21-027, clear aperture 5.4 mm"
+  }
+ ],
+ "dump_lens": [
+  {
+   "collimator_mm": 5.0,
+   "beam_dia_on_lens_mm": 2.359722790404509,
+   "virtual_source_above_lens_mm": 13.630289532293986,
+   "target_below_lens_mm": 140.0,
+   "spot_dia_on_target_mm": 26.597006222565856,
+   "peak_W_cm2_400W": 143.9907506717497,
+   "mean_W_cm2_400W": 71.99537533587485,
+   "outside_2in_target_W": 0.2712662463574061,
+   "clipped_on_lens_centered_W": 0.011309357649550478,
+   "clipped_on_lens_0p5mm_off_W": 0.09490772889542143,
+   "clipped_on_lens_1mm_off_W": 1.3621059889393994,
+   "lens_peak_kW_cm2": 18.292713461506438,
+   "lens_linear_W_per_cm": 1695.1143652404658
+  },
+  {
+   "collimator_mm": 5.0,
+   "beam_dia_on_lens_mm": 2.359722790404509,
+   "virtual_source_above_lens_mm": 13.630289532293986,
+   "target_below_lens_mm": 100.0,
+   "spot_dia_on_target_mm": 19.672068099091184,
+   "peak_W_cm2_400W": 263.2085952537067,
+   "mean_W_cm2_400W": 131.60429762685334,
+   "outside_2in_target_W": 0.0006454829054534908,
+   "clipped_on_lens_centered_W": 0.011309357649550478,
+   "clipped_on_lens_0p5mm_off_W": 0.09490772889542143,
+   "clipped_on_lens_1mm_off_W": 1.3621059889393994,
+   "lens_peak_kW_cm2": 18.292713461506438,
+   "lens_linear_W_per_cm": 1695.1143652404658
+  },
+  {
+   "collimator_mm": 7.5,
+   "beam_dia_on_lens_mm": 3.538101029101534,
+   "virtual_source_above_lens_mm": 13.630289532293986,
+   "target_below_lens_mm": 140.0,
+   "spot_dia_on_target_mm": 39.87879231820651,
+   "peak_W_cm2_400W": 64.04955402784597,
+   "mean_W_cm2_400W": 32.024777013922986,
+   "outside_2in_target_W": 15.580587389357259,
+   "clipped_on_lens_centered_W": 3.791010041926244,
+   "clipped_on_lens_0p5mm_off_W": 6.911646834292817,
+   "clipped_on_lens_1mm_off_W": 19.768317162897333,
+   "lens_peak_kW_cm2": 8.136912500995331,
+   "lens_linear_W_per_cm": 1130.5499665213804
+  },
+  {
+   "collimator_mm": 5.0,
+   "beam_dia_on_lens_mm": 2.752628592531131,
+   "virtual_source_above_lens_mm": 13.412648716343144,
+   "target_below_lens_mm": 114.0,
+   "spot_dia_on_target_mm": 26.148429540198386,
+   "peak_W_cm2_400W": 148.97345313010445,
+   "mean_W_cm2_400W": 74.48672656505222,
+   "outside_2in_target_W": 0.21073966094454138,
+   "clipped_on_lens_centered_W": 0.18167252102585796,
+   "clipped_on_lens_0p5mm_off_W": 0.7031032225846445,
+   "clipped_on_lens_1mm_off_W": 4.717532281711634,
+   "lens_peak_kW_cm2": 13.443268479921361,
+   "lens_linear_W_per_cm": 1453.1564522919782
+  }
+ ],
+ "collimator_error": {
+  "5 mm": {
+   "mm_per_mrad_half_angle": 25.887744000000005,
+   "diffraction_half_angle_mrad": 0.14986029441532867
+  },
+  "7.5 mm": {
+   "mm_per_mrad_half_angle": 17.258496,
+   "diffraction_half_angle_mrad": 0.09990686294355244
+  }
+ },
+ "turret_lens": [
+  {
+   "turret_f_mm": 100,
+   "effect": "a focus inside the head, 100 mm after the turret lens (30 um spot)",
+   "focus_shift_mm": null,
+   "focus_shift_zR": null,
+   "peak_MW_cm2_at_10W_at_inner_focus": 2.834699062090839
+  },
+  {
+   "turret_f_mm": 160,
+   "effect": "a focus inside the head, 160 mm after the turret lens (48 um spot)",
+   "focus_shift_mm": null,
+   "focus_shift_zR": null,
+   "peak_MW_cm2_at_10W_at_inner_focus": 1.107304321129234
+  },
+  {
+   "turret_f_mm": 250,
+   "effect": "a focus inside the head, 250 mm after the turret lens (75 um spot)",
+   "focus_shift_mm": null,
+   "focus_shift_zR": null,
+   "peak_MW_cm2_at_10W_at_inner_focus": 0.45355184993453435
+  },
+  {
+   "turret_f_mm": 500,
+   "effect": "focus moves",
+   "focus_shift_mm": -142.42816901408452,
+   "focus_shift_zR": -36.71259678786221,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": 1000,
+   "effect": "focus moves",
+   "focus_shift_mm": -67.81156747694887,
+   "focus_shift_zR": -17.479258152142275,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": 2000,
+   "effect": "focus moves",
+   "focus_shift_mm": -33.11469504707327,
+   "focus_shift_zR": -8.535716322351917,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": 5000,
+   "effect": "focus moves",
+   "focus_shift_mm": -13.063006620377847,
+   "focus_shift_zR": -3.367149196755326,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": 20000,
+   "effect": "focus moves",
+   "focus_shift_mm": -3.243362867337529,
+   "focus_shift_zR": -0.8360163162212136,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": -20000,
+   "effect": "focus moves",
+   "focus_shift_mm": 3.2286067765494675,
+   "focus_shift_zR": 0.8322127539412434,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": -5000,
+   "effect": "focus moves",
+   "focus_shift_mm": 12.82689075630252,
+   "focus_shift_zR": 3.3062874544959144,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": -1000,
+   "effect": "focus moves",
+   "focus_shift_mm": 61.89686304514155,
+   "focus_shift_zR": 15.954670983554504,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  },
+  {
+   "turret_f_mm": -250,
+   "effect": "focus moves",
+   "focus_shift_mm": 218.9423545331529,
+   "focus_shift_zR": 56.43506082680848,
+   "peak_MW_cm2_at_10W_at_inner_focus": null
+  }
+ ],
+ "power_budget": {
+  "f-theta at its data-sheet floor (> 96 %); NIR II at its 1.0 % a face limit; uncoated slide": {
+   "T": 0.8654357344362279,
+   "at_plate_for_255W": 220.6861122812381,
+   "at_plate_for_400W": 346.17429377449116
+  },
+  "f-theta at its data-sheet floor (> 96 %); NIR II at its 1.0 % a face limit; V-coated slide": {
+   "T": 0.92222453737137,
+   "at_plate_for_255W": 235.16725702969936,
+   "at_plate_for_400W": 368.889814948548
+  },
+  "f-theta at its data-sheet floor (> 96 %); NIR II at 0.4 % a face; uncoated slide": {
+   "T": 0.8759576528236803,
+   "at_plate_for_255W": 223.3692014700385,
+   "at_plate_for_400W": 350.38306112947214
+  },
+  "f-theta at its data-sheet floor (> 96 %); NIR II at 0.4 % a face; V-coated slide": {
+   "T": 0.9334368907917528,
+   "at_plate_for_255W": 238.026407151897,
+   "at_plate_for_400W": 373.37475631670117
+  },
+  "f-theta at 98.5 %; NIR II at its 1.0 % a face limit; uncoated slide": {
+   "T": 0.887973123353838,
+   "at_plate_for_255W": 226.4331464552287,
+   "at_plate_for_400W": 355.18924934153523
+  },
+  "f-theta at 98.5 %; NIR II at its 1.0 % a face limit; V-coated slide": {
+   "T": 0.9462408013654161,
+   "at_plate_for_255W": 241.29140434818112,
+   "at_plate_for_400W": 378.49632054616643
+  },
+  "f-theta at 98.5 %; NIR II at 0.4 % a face; uncoated slide": {
+   "T": 0.8987690500326303,
+   "at_plate_for_255W": 229.18610775832073,
+   "at_plate_for_400W": 359.50762001305213
+  },
+  "f-theta at 98.5 %; NIR II at 0.4 % a face; V-coated slide": {
+   "T": 0.9577451431561215,
+   "at_plate_for_255W": 244.22501150481096,
+   "at_plate_for_400W": 383.0980572624486
+  }
+ },
+ "glass": {
+  "on_axis_shift_mm": 1.860927152317881,
+  "off_axis": [
+   {
+    "chief_ray_deg": 0,
+    "tangential_mm": 1.860927152317881,
+    "sagittal_mm": 1.860927152317881,
+    "astigmatism_mm": 0.0
+   },
+   {
+    "chief_ray_deg": 5,
+    "tangential_mm": 1.885709925559581,
+    "sagittal_mm": 1.869204619273511,
+    "astigmatism_mm": 0.016505306286070054
+   },
+   {
+    "chief_ray_deg": 10,
+    "tangential_mm": 1.9600760736865974,
+    "sagittal_mm": 1.894244256309465,
+    "astigmatism_mm": 0.0658318173771324
+   },
+   {
+    "chief_ray_deg": 15,
+    "tangential_mm": 2.0840285304006967,
+    "sagittal_mm": 1.936671948438888,
+    "astigmatism_mm": 0.14735658196180879
+   },
+   {
+    "chief_ray_deg": 18,
+    "tangential_mm": 2.1821457518918126,
+    "sagittal_mm": 1.9708958397935608,
+    "astigmatism_mm": 0.21124991209825184
+   }
+  ]
+ },
+ "edge_clip": [
+  {
+   "edge_to_beam_center_mm": 0.5,
+   "in_w": 0.32689069873243987,
+   "clipped_fraction": 0.2566263265255958,
+   "clipped_W_at_255": 65.43971326402693
+  },
+  {
+   "edge_to_beam_center_mm": 1.0,
+   "in_w": 0.6537813974648797,
+   "clipped_fraction": 0.09551082152617868,
+   "clipped_W_at_255": 24.355259489175562
+  },
+  {
+   "edge_to_beam_center_mm": 1.3,
+   "in_w": 0.8499158167043436,
+   "clipped_fraction": 0.044581299747391,
+   "clipped_W_at_255": 11.368231435584706
+  },
+  {
+   "edge_to_beam_center_mm": 2.0,
+   "in_w": 1.3075627949297595,
+   "clipped_fraction": 0.004459732593825224,
+   "clipped_W_at_255": 1.1372318114254323
+  },
+  {
+   "edge_to_beam_center_mm": 2.5,
+   "in_w": 1.6344534936621993,
+   "clipped_fraction": 0.0005398189284343726,
+   "clipped_W_at_255": 0.137653826750765
+  },
+  {
+   "edge_to_beam_center_mm": 3.1,
+   "in_w": 2.026722332141127,
+   "clipped_fraction": 2.523447097421046e-05,
+   "clipped_W_at_255": 0.006434790098423667
+  }
+ ],
+ "heights": {
+  "slide_lo": 130.0,
+  "slide_hi": 131.0,
+  "win_lo": 152.0,
+  "win_hi": 157.0,
+  "lens_rim": 298.09,
+  "pg_lo": 300.99,
+  "first_surface": 362.78999999999996,
+  "flange_A": 346.78999999999996,
+  "mirror_y": 381.39
+ }
+}
