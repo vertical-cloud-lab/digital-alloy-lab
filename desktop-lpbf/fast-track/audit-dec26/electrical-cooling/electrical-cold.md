@@ -45,18 +45,36 @@ listed at the end.
   their 10 kΩ pull-ups `PU-3` and `PU-5`; the same pins in `control/io-list.csv` rows L-12 and T-08 and the pin map in
   `control/README.md` §4 on PR 506, PR 510 and PR 556. Row P-01 says "MCC HATs use GPIO 8-11, 12, 13, 26: the pin
   map avoids them".
-- **What goes wrong:** the MCC 128 also uses GPIO 16 as its reset (the Pi drives it; a high level resets the HAT)
-  and GPIO 20 as its interrupt line (the HAT drives it; the library waits for it to read low before it will open
-  the board). With the wire list as it is, the 10 kΩ pull-up holds the HAT's reset line high whenever the laser is
-  not emitting, and the HAT's interrupt line and the LIMIT_OK opto fight over GPIO 20. The MCC 128 reads all three
-  oxygen instruments, so the purge can't be confirmed; LIMIT_OK reads whatever the HAT drives.
-- **How I know:** two sources: Digilent's MCC 128 data sheet ("GPIO16, 20 (Reset, IRQ)") and the daqhats library's
-  source (`lib/mcc128.c`: `RESET_GPIO 16`, `IRQ_GPIO 20`, and `mcc128_open()`); the wire list's pins checked against
-  the 40-pin header map in `elec_wirelist_check.py`, which finds no other clash and one free pin (GPIO 6).
-- **Smallest fix (no cost):** move LASER_EMISSION to GPIO 6 and LIMIT_OK to GPIO 5 (SIGN_LIT's pin: the lit door sign
-  is an option that isn't fitted), or onto PR 510's input module. Change the wire list, `io-list.csv` and `ftctl`'s
-  pin map together.
-- **Who and when:** PR 506 and PR 510's owners, before the opto board is built and the cabinet wired (Jan 5–7).
+- **What goes wrong:** MCC's electrical specification reserves GPIO 16 and 20 for the MCC 128 ("Reset, IRQ"); the
+  MCC 134's list stops at 8-11, 12, 13 and 26, which is the list the design quotes. The HAT's microcontroller is
+  reset when GPIO 16 goes high (the library's own reset routine pulses it high for 1 ms), and the HAT drives
+  GPIO 20.
+  - *GPIO 16.* The wire list hangs a 10 kΩ pull-up to 3.3 V on it (`PU-3`). With the laser not emitting, which is
+    the state all through the purge, the line sits high or half-way, depending on the HAT's own pull-down, which
+    MCC doesn't publish. If the HAT reads that as high, it is held in reset and none of the three oxygen
+    instruments can be read until the laser emits.
+  - *GPIO 20.* The HAT's output and the LIMIT_OK opto drive the same line. LIMIT_OK may then read "not OK" with the
+    limit healthy, which blocks heating.
+
+  The reservation is the maker's; what exactly happens is suspected, not shown, because it depends on the HAT's
+  circuit. In normal use the library leaves both pins alone: it drives them only in
+  `mcc128_enter_bootloader()`, for a firmware update.
+- **How I know:** MCC's electrical specification for the MCC 128 (Rev 1.0, Table 8: "GPIO 16, 20 (Reset, IRQ)")
+  and for the MCC 134 (Table 5, no such line), both read first-hand; the daqhats library's source (`lib/mcc128.c`:
+  `RESET_GPIO 16`, `IRQ_GPIO 20`); the wire list's pins checked against the 40-pin header map in
+  `elec_wirelist_check.py`, which finds no other clash and one free pin (GPIO 6).
+- **The same pins are in the code.** `ftctl/hw/pinode.py` on PR 510 (bda5bdc) and PR 556 (6b4855a) has
+  `"LASER_EMISSION": 16` and `"LIMIT_OK": 20` in `IN_PINS`. Its comment cites "MCC electrical specs" for GPIO 8-11,
+  12, 13 and 26: that is the MCC 134's list.
+- **Smallest fix (no cost):** every GPIO is spoken for, so two signals have to give way. Either
+  - move LASER_EMISSION and LIMIT_OK to GPIO 5 and 6. The wire list leaves GPIO 6 free; `ftctl` keeps it for
+    BLOWER (the loop option's ninth output) and GPIO 5 for SIGN_LIT (the lit door sign, an option). Neither
+    option is fitted on FT-1 now; or
+  - read them on two spare MCC 128 channels (6 and 7) through a 33 kΩ / 10 kΩ divider, the way `pinode.py` already
+    reads the loop option's two switches (`DI_CHANNELS`).
+
+  Change the wire list, `io-list.csv`, `pinode.py` and its tests together.
+- **Who and when:** PR 506's and PR 556's owners, before the opto board is built and the cabinet wired (Jan 5–7).
 - **Also on these pins (later):** GPIO 2 and 3 carry the Pi's fixed 1.8 kΩ pull-ups, so those two optos must sink
   1.4 to 1.8 mA where the LTV-847's guaranteed 2.4 mA is at 5 V across it, not saturated. If WATER_OK or LID_CLOSED
   reads "not OK" with the input on, halve that channel's 4.7 kΩ input resistor. The error is in the safe direction.
@@ -175,7 +193,8 @@ listed at the end.
   63 %. Still enough.
 - **POWER IN's pins** in PR 506's terminal table (X2:10, 12, 14) match SCANLAB's current sheet: +15 V on 4, 5, 9;
   GND on 3, 7, 8; −15 V on 1, 2, 6.
-- **Every Pi header pin in the wire list** is the GPIO its row says it is.
+- **Every Pi header pin in the wire list** is the GPIO its row says it is, and all 18 signals are on the pins
+  that `ftctl/hw/pinode.py` (PR 556) gives them.
 - **The SSRs** sit on 2.0 °C/W heat sinks (B0388), so 8.3 A a zone is not a heat problem.
 
 - **Circuit A's numbers in PR 500 §2a** hold in my own arithmetic: 203 to 207 V at the laser on a nominal 208 V
@@ -230,3 +249,4 @@ listed at the end.
 | SCANLAB hurrySCAN 10 manual, Rev. 2.6 e, pp. 9 and 23 | https://www.manualslib.com/manual/2601211/Scanlab-Hurryscan-10.html?page=23 | supply voltage, ripple limit, soft start, GND to PE, PWROK |
 | SCANLAB installation tips | https://scanlab.de/en/service/installation-tips | supply types and currents |
 | MCC DAQ HAT library source | https://github.com/mccdaq/daqhats (`lib/mcc128.c`, `lib/util.c`) | the GPIO pins the MCC 128 drives |
+| MCC 128 and MCC 134 electrical specifications | https://mccdaq.github.io/daqhats/_static/esmcc128.pdf, https://mccdaq.github.io/daqhats/_static/esmcc134.pdf | "Raspberry Pi GPIO pins used" (Tables 8 and 5) |
