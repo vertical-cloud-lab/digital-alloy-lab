@@ -1,0 +1,56 @@
+{
+ "as committed: 255 W on the powder, off delay 0.5 ms, lag 0.5 ms": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": 147.9999999999741,
+  "layer_depth_melt_stops_short_um": 155.9999999999743,
+  "deepest_um": 99.99999999999999,
+  "deepest_at_um_before_end": 299.9999999999778,
+  "peak_surface_T_over_steady": 1.1056087314533878,
+  "steady_surface_rise_K": 4001.5265996186254
+ },
+ "221 W on the powder, off delay 0.5 ms, lag 0.5 ms": {
+  "steady_depth_um": 72.0,
+  "surface_melt_stops_short_um": 155.9999999999743,
+  "layer_depth_melt_stops_short_um": 163.9999999999745,
+  "deepest_um": 92.0,
+  "deepest_at_um_before_end": 275.9999999999772,
+  "peak_surface_T_over_steady": 1.1056087314533904,
+  "steady_surface_rise_K": 3467.9897196694733
+ },
+ "worn galvos: lag 0.7 ms, delays x 1.4 (off 0.7 ms)": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": 235.99999999997624,
+  "layer_depth_melt_stops_short_um": 243.99999999997644,
+  "deepest_um": 104.0,
+  "deepest_at_um_before_end": 379.99999999997976,
+  "peak_surface_T_over_steady": 1.1064396030534502,
+  "steady_surface_rise_K": 4022.4489578152743
+ },
+ "lag 0.7 ms but the committed 0.5 ms off delay": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": 347.99999999997897,
+  "layer_depth_melt_stops_short_um": 355.99999999997914,
+  "deepest_um": 96.0,
+  "deepest_at_um_before_end": 515.9999999999831,
+  "peak_surface_T_over_steady": 1.08417067829145,
+  "steady_surface_rise_K": 4022.4489578152743
+ },
+ "off delay 1.0 ms, lag 0.5 ms": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": -20.00000000003041,
+  "layer_depth_melt_stops_short_um": -16.00000000002988,
+  "deepest_um": 119.99999999999999,
+  "deepest_at_um_before_end": 115.99999999997333,
+  "peak_surface_T_over_steady": 1.148872010425973,
+  "steady_surface_rise_K": 4001.5265996186254
+ },
+ "off delay 1.5 ms, lag 0.5 ms (ends meet)": {
+  "steady_depth_um": 80.0,
+  "surface_melt_stops_short_um": -92.00000000003129,
+  "layer_depth_melt_stops_short_um": -88.00000000003163,
+  "deepest_um": 131.99999999999997,
+  "deepest_at_um_before_end": 47.99999999997168,
+  "peak_surface_T_over_steady": 1.1674585910335742,
+  "steady_surface_rise_K": 4001.5265996186254
+ }
+}

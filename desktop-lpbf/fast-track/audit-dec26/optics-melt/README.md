@@ -97,17 +97,34 @@ head-height range are the two items that touch machining.
   - For three upright blanks on the Ø40 (PR 562's first tensile build, my own placement) the seam crosses each 6 × 6 mm
     gauge cross-section on 11 to 12 % of layers, about 120 of the 1,067 layers in the reduced section.
   - This scan path has RTC-style delays and no sky writing (PR 653's `firmware-requirements.md` FW-14: 250 µs on,
-    500 µs off). With the head's 0.5 ms tracking error as a first-order lag, each half's gate drops 0.23 mm short of
-    the cut while the mirror has slowed to 0.46 m/s, so the two halves leave about 0.2 mm unexposed between them.
-    Lengthen the off delay to close it and the last 0.28 mm of each half gets more than twice the line energy;
-    the design's own track map puts 255 W at 0.62 m/s in the keyhole corner (`process/README.md` line 599). Either
-    way the seam is a row of likely defects, and no overlap is added.
+    500 µs off). I simulated the melt at a vector's end with the mirror lagging the command by the head's 0.5 ms
+    tracking error (`seam_melt.py`: a transient Gaussian source on a half-space, conduction only):
+
+    | Case | Melting stops short of the cut | Unmelted between the two halves | Deepest melt near the end |
+    |---|---:|---:|---:|
+    | as committed (off delay 0.5 ms), 255 W on the powder | 0.15 mm | 0.30 mm | 100 µm (steady: 80) |
+    | the same at 221 W | 0.16 mm | 0.32 mm | 92 µm (72) |
+    | a 0.7 ms lag (worn galvos), delays scaled with it | 0.24 mm | 0.48 mm | 104 µm |
+    | a 0.7 ms lag, delays left as committed | 0.35 mm | 0.70 mm | 96 µm |
+    | off delay 1.0 ms | passes it by 0.02 mm | none | 120 µm |
+    | off delay 1.5 ms | passes it by 0.09 mm | none | 132 µm |
+
+    So with the delays as committed, each seam leaves a strip of unmelted powder 0.3 to 0.7 mm wide across the gauge
+    in that layer, which the next layer has to melt through at twice the powder depth. Lengthen the off delay to
+    close it and the pool is 1.5 to 1.65 times deeper where the two ends meet. The model's own surface temperature is
+    above boiling even in the steady track, so the real pool has a vapor depression and a dwell deepens it; the
+    design's own track map puts 255 W at 0.62 m/s in the keyhole corner (`process/README.md` line 599). Either way
+    the seam is a row of likely defects, and the rule adds no overlap.
   - It also makes hatching one-directional: jumps go from 222 m to 14,600 m a build, the scan time from 34.2 to
     41.0 s a layer (+20 %), and the vectors from 666,456 to 811,753 (+22 %).
-- **How I know:** measured on the build file with my own code; the vector count matches the repo's own
-  `control/custom-control/out/program_limits.csv` (811,753), which was made with the repo's code. The lag numbers
-  are a first-order model, not a measurement. That vector ends are pore sites is from the literature
-  (section 6 will cite it) and from the design's own keyhole map.
+- **How I know:** counted on the build file with my own code (the vector count equals the 811,753 in the repo's own
+  `control/custom-control/out/program_limits.csv`); simulated for the gap, with a first-order lag that is a model
+  and not a measurement of this head. Confirmed a second way from measurements in the literature:
+  - AlSi10Mg printed without sky writing had over 0.8 % porosity in the thin slabs where hatch tracks start or
+    end, against 0.1 % overall, as round keyhole-collapse pores; at higher speed the same place showed lack of
+    fusion instead ([Englert et al. 2022](https://doi.org/10.1016/j.jmatprotec.2021.117331)).
+  - In Ti-6Al-4V, 87 % of pores lay within 0.2 mm of the turn points, and switching the laser off at the turn did
+    not prevent them; only a power ramp did ([Martin et al. 2019](https://doi.org/10.1038/s41467-019-10009-2)).
 - **Smallest fix:** in `_turn`, run each half about 0.15 mm past the cut and move the cut along the line by a random
   ±2 mm per vector, and let the direction check accept 80° instead of 90° (2 mm off the foot at 16 mm from the axis
   is 7°). Or stop cutting vectors inside a part and accept the outward half at reduced power until the laser's
