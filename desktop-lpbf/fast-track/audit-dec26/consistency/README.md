@@ -23,11 +23,13 @@ and no hole should be cut in the box or the deck plate from today's programs.
    the drive is too long for the space under the box (by 85 to 157 mm, depending on the screw), and nothing that
    seals the rod where it leaves the box is on order. The bench, frame, screw and rail lines of the Jan 4 list all
    depend on how this is solved (C-13, C-04, C-06).
-3. **The first full-power check is written three ways that cannot all be true.** The commissioning PR scans a
-   10 mm circle into the dump for minutes. The dump that was bought needs the beam parked on a 6 mm lens, and the
-   circle would put 73 to 100 % of the power on that lens's rim and holder. The scan controller board ends any
-   laser-on longer than about 0.1 s, which neither version allows for. One version (beam parked, laser gated in
-   bursts) has to be written before the laser first runs at power, about Jan 13. Nothing to order (C-08).
+3. **The first full-power check is written four ways, and none of them can run.** The commissioning and
+   procedures PRs scan a 10 mm circle into the dump. The dump that was bought takes the beam through a 6 mm lens,
+   and that circle would put 73 to 100 % of the power on the lens's rim and holder. The README parks the beam
+   instead, which the scan controller's firmware refuses; the board ends any laser-on longer than about 0.1 s; and
+   the firmware caps power at 300 W, below the 360 W pass mark. A version that fits all of them exists (a 0.5 mm
+   circle, gated in bursts); it has to be written before the laser first runs at power, about Jan 13. Nothing to
+   order (C-08).
 4. **The Jan 4 order list is stale.** As it stands, or regenerated today, it orders the old revision of the scan
    controller board, a second box and a latch for the wrong box, interlock parts the wiring PR replaced (one read
    at 27 weeks), and a chiller the budget does not carry; and it lacks about 50 lines (about $3,000) the open PRs
@@ -51,7 +53,7 @@ and no hole should be cut in the box or the deck plate from today's programs.
 | Before any box or deck hole is cut (Jan 4-6) | Regenerate PR 504's six box programs and MK-01's hole pattern from the measured box; do not re-make the parts the vendor made | PR 504's next pass | C-01, C-12 |
 | Before the cabinet is wired (Jan 5-7) | Say which board carries the ten inputs; add the booster pump and its relay to the electrical lists | Sterling, PR 506's next pass | E-05, E-14 |
 | Before the head's first power-up (about Jan 8-12) | Add the ±15 V set-and-meter step to the bring-up list | PR 649's next pass | E-04 |
-| Before the first power check (about Jan 13) | Write the parked, gated power check for the Kentek dump; retire PR 508's circle for it; set the S2 scan field to a point | PR 508's next pass | C-08 |
+| Before the first power check (about Jan 13) | Write the one power check the Kentek dump, the board and its firmware all allow (a 0.5 mm circle, gates of about 60 ms, the 300 W ceiling lifted for the top steps); retire the 10 mm circle and the parked beam | PR 508's next pass, with PR 505's and PR 556's | C-08 |
 | Before the sheet goes to the LSO | Replace 20 ms with 515 ms and 1,015 ms | owner of `day0/` | E-01 |
 | At merge | Renumber colliding ids, re-key the BOM row numbers, hand-merge ten scripts, rerun the cap check | whoever merges | M1, M2, M4 |
 
@@ -93,43 +95,55 @@ named in its entry.
 
 ## Must-fix
 
-### C-08. The power check at S2 is written three ways; one scans the beam onto the rim of the dump's lens
+### C-08. The power check at S2 is written four ways, and none of them can run on the hardware that was bought
 
 - **Rating:** must-fix before the first power check (about Jan 13). It holds no order.
-- **Places:**
-  - PR 508 (`c7437d4`) `commissioning/README.md` section 5 (`898f1489`): "Scan a closed Ø10 mm circle at the
-    dump's center, continuously, at 1000 mm/s for the whole hold", 10 to 100 % power, holds of 120 s or more. Its
-    code does the same: `control/ftctl/commission.py` `dump_circle_layer(d_mm=10.0, v_mm_s=1000.0)` (`b87f49fd`),
-    called by `power_ladder()`. Both were written for the EKSMA 990-0820 dump (Ø66.3 mm mouth).
-  - PR 294 (`499a3a4`) `README.md` section 3.2 item 4 (`57e3c952`) and `budget-35k/bought.csv` row L9: the dump
-    that was bought is a Kentek ABD-2CNP, rated under 150 W/cm² on its target, so a Ø6 mm diverging lens (Edmund
-    21-027, clear aperture 5.4 mm; on the Jan 4 list) sits about 120 mm above the focal plane and "S2 fires no
-    vectors into the dump": the beam is parked on the lens.
-  - PR 653 (`43c39a4`) `control/scan-controller/design/spec.md` permit P3 (`5fa5b235`): the board ends any single
-    gate-on after about 100 ms (75 to 134 ms; about 430 ms with jumper JP2) and latches the gate off until RESET.
-  - `control/ftctl/config.py` `FIELDS[("S2", None)]` on PRs 294, 508, 510, 556, 562 and 649: Ø62.1 mm, "the dump's
-    aperture, Ø66.3 (EKSMA 990-0820)". PR 294's README says it "still has to be redone for the Kentek".
-- **What goes wrong:** run as PR 508 writes it, the circle is 3.0 to 5.0 mm in radius at the lens's plane, where
-  the beam is 2.4 mm across and the lens is clear to 2.7 mm. Between 73 and 100 % of the power lands on the lens's
-  rim and its holder, at up to 18 kW/cm² at 400 W, for minutes. A flat face there sends the converging beam back
-  to a focus 56 mm under the f-theta lens and on up the beam path toward the head and the laser. What it damages
-  depends on a holder nobody has drawn. In fact the check cannot run at all as written: PR 508's gates are 1 s
-  long and a parked beam held on is one long gate, so the board cuts the first one and latches off. PR 510's
-  monthly check ("100, 200 and 350 W into the calorimetric dump, 30 s each", `control/README.md`, `bda5bdc4`) has
-  the same long gate. The version the hardware allows (beam parked on the lens's center, gate on under 75 ms, a
-  short break, the duty folded into the power reading) is written nowhere.
-- **How I know:** calculated ([`checks/dump_circle.py`](checks/dump_circle.py), lens data from the maker's sheet),
-  and measured on the files.
+- **The four versions:**
+
+  | | Where | What it says |
+  |---|---|---|
+  | 1 | PR 508 (`c7437d4`) `commissioning/README.md` section 5 (`898f1489`); `control/ftctl/commission.py` `dump_circle_layer()` and `power_ladder()` (`b87f49fd`) | scan a Ø10 mm circle at the dump's center at 1000 mm/s, in lists 5 s long, from 10 to 100 % power, holds of 120 s or more; pass at 360 W or more. Written for the EKSMA dump (Ø66.3 mm mouth) |
+  | 2 | PR 505 (`59cf1d8`) `procedures/06d-alignment.md` rules 10 and 13, tasks A7 and A8 (`9fe69080`) | the same Ø10 mm circle, one 31 ms loop a gate; "Never park the beam, on a plate or in the dump" |
+  | 3 | PR 294 (`499a3a4`) `README.md` section 3.2 item 4 (`57e3c952`, Dec 19, the latest) and `budget-35k/bought.csv` row L9 | the dump that was bought is a Kentek ABD-2CNP, under 150 W/cm² on its target, so a Ø6 mm diverging lens (clear aperture 5.4 mm, on the Jan 4 list) sits about 120 mm above the focal plane; "Park the beam at the field's center ... S2 fires no vectors into the dump"; a "5-10 W shot of under 1 s" centers it |
+  | 4 | PR 556 (`6b4855a`) `control/xy2-100/README.md` section 5 (`6b4855a3`) | the gate's response is tested "with the beam in the dump", the head parked and a function generator on the gate |
+- **What the hardware allows:**
+  - The board (PR 653 `43c39a4`, `control/scan-controller/design/spec.md` permit P3, `5fa5b235`): a gate-on stretch
+    longer than about 100 ms (75 ms on the shortest board) latches the gate off until RESET.
+  - The board's firmware (PR 556 `control/ftctl/hw/xy2.py` `default_limits()`, `control/xy2-100/PROTOCOL.md` rules
+    5 to 8 and 13, `6b4855a3`): it refuses a zero-length mark, a mark slower than 100 mm/s, a gate-on stretch over
+    67.77 ms on the S2 bed, and any power over **300 W** ("below 400 W until IPG says whether this laser has
+    back-reflection protection"). Its S2 field is still the EKSMA's Ø62.1 mm.
+  - The laser: its analog floor is 10 % (40 W; `control/ftctl/config.py` `min_setpoint_pct`), so there is no
+    5 to 10 W shot.
+- **What goes wrong:**
+  - Versions 1 and 2 put the circle on the lens's rim. At the lens the beam is 2.4 mm across, the lens is clear to
+    a 2.7 mm radius and the circle is 3.0 to 5.0 mm in radius: 73 to 100 % of the power lands on the rim and the
+    holder, at up to 18 kW/cm² at 400 W, for minutes. A flat face there sends the converging beam back to a focus
+    56 mm under the f-theta lens and on up the path toward the head and the laser. What it damages depends on a
+    holder nobody has drawn.
+  - Version 1's 5 s lists are one gate each: the firmware refuses them and the board would cut them.
+  - Version 3's parked beam is a zero-length mark: the firmware refuses it, and held on it is one long gate.
+  - Version 4 takes the gate around the board's permits (PR 505 already asks the LSO about it).
+  - Every step above 300 W (the ladder's 80 to 100 %, the 360 W pass mark, the README's 400 W step, PR 510's
+    monthly 350 W) is refused until the limits block is rewritten, which no procedure mentions.
+  - So the used laser's full-power acceptance, inside its 30-day guarantee, has no procedure that can run.
+- **A version every party allows** (calculated, [`checks/dump_small_circle.py`](checks/dump_small_circle.py)): a
+  Ø0.5 mm circle about the lens's center at 100 to 200 mm/s. At 400 W it puts 0.02 W on the lens's rim when
+  centered and 0.4 W with the README's own 0.5 mm centering error. At 100 mm/s four loops take 63 ms: one gate,
+  then a break, with the duty folded into the power reading. The S2 field shrinks to about Ø1 mm and the limits
+  block gets a ceiling that lets the top steps through, set back to 300 W before any build.
+- **How I know:** calculated ([`checks/dump_circle.py`](checks/dump_circle.py), lens data from the makers' sheets)
+  and measured on the files of five branches.
 - **Second check:** Kentek's own page and manual (read through the lab's browser rig): "Maximum power density
   rating 150 W/cm²", "Position the laser beam centerline within the TRAP-IT target center", "expand the beam size
-  with a negative lens". My calculation also reproduces the README's own rim figures for a parked beam (0.01 W on
-  the rim at 400 W, 0.1 W at 0.5 mm off center). For the gate: PR 505 (`59cf1d8`) `procedures/README.md` item 21
-  says the same about PR 508, and PR 508 has not changed.
-- **Smallest fix:** rewrite PR 508's section 5 and `power_ladder()` for a parked beam gated in bursts; set the S2
-  field to a point at the lens's center; note in PR 510's monthly check that the gate is chopped. Also regenerate
-  PR 508's calorimeter table at the flow that is measured on the day (it assumes 2 L/min; the Kentek is fed
-  2.84 L/min of tap water, where 400 W is a 2.0 K rise, not 2.9 K).
-- **Who, when:** PR 508's next pass, with PR 510's; before the laser first runs above a few watts.
+  with a negative lens". My calculation reproduces the README's own rim figures for a parked beam (0.01 W centered,
+  0.1 W at 0.5 mm off). The firmware's rules were read from its code, apart from any procedure's text. PR 505's
+  `procedures/README.md` item 21 says the same about version 1's gates, and PR 508 has not changed.
+- **Smallest fix:** one page that replaces all four: `dump_circle_layer()` at Ø0.5 mm and 100 to 200 mm/s in gates
+  of about 60 ms; the S2 field and the limits-block step; "park" reworded in PR 294's README; P-06d's A7 and A8 to
+  match. Also regenerate PR 508's calorimeter table at the flow measured on the day (it assumes 2 L/min; the
+  Kentek is fed 2.84 L/min of tap water, where 400 W is a 2.0 K rise, not 2.9 K).
+- **Who, when:** PR 508's next pass, with PR 505's and PR 556's; before the laser first runs above its floor.
 
 ### E-01. The Laser Safety Officer sheet gives 20 ms where the safety path takes up to 515 ms
 
@@ -268,7 +282,10 @@ Detail and evidence for each are in [`ledger/README.md`](ledger/README.md); I co
   8.8 mbar), so first coupons can run.
 - **How I know:** calculated: [`checks/exhaust_pressure.py`](checks/exhaust_pressure.py) runs the repo's own
   `exhaust_budget()` with the bores as ordered. **Second check:** an independent estimate of the same line
-  (friction and fitting losses from first principles) gives 22.8 and 24.4 mbar. Both are over 18.5.
+  (friction and fitting losses from first principles) gives 22.8 and 24.4 mbar. Both are over 18.5. Third: the
+  design says so itself for the line "as drawn": PR 506 `wiring/out/gas-calc.md` (`08b2b811`) gives it no relief
+  window, and PR 505 `procedures/08a-hepa-change.md` (`76bc5972`) quotes PR 517: "don't run". No open PR's
+  `adds.csv` has the larger-bore parts, so merging them does not put them on the list.
 - **Smallest fix:** put the larger-bore exhaust parts back on the list, or re-derive the relief for the line as
   ordered. **Who, when:** PR 506's next pass and Sterling; before the T3 bed runs. The parts are cheap, so Jan 4
   is the cheap moment.
@@ -369,7 +386,7 @@ Counts of such mentions in the lines each branch added are in [`working-notes.md
 
 ## Design of record
 
-One table, 68 topics, in [`design-of-record.md`](design-of-record.md) (and `.csv`): topic, file, branch, commit,
+One table, 69 topics, in [`design-of-record.md`](design-of-record.md) (and `.csv`): topic, file, branch, commit,
 and a note where the record is itself out of date. In short:
 
 | Topic | Record |
@@ -391,8 +408,8 @@ and a note where the record is itself out of date. In short:
 
 ## Contradictions
 
-68 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 4 must-fix rows (C-08's three
-and E-01), 34 should-fix, 30 later. Each row gives both places, both values, which is current and why.
+70 rows in [`contradictions.md`](contradictions.md) (and `.csv` with every field): 6 must-fix rows (five facets of
+C-08, and E-01), 34 should-fix, 30 later. Each row gives both places, both values, which is current and why.
 
 ## A safe merge order, and what each step raises
 
@@ -516,7 +533,7 @@ None is committed; each is cited by address, with a sha256 where a file was down
 | [`merge/`](merge/README.md) | merge order, conflicts at each step, what breaks without a conflict; scripts and outputs |
 | [`ledger/`](ledger/README.md) | parts, quantities, vendors, prices, order status |
 | [`electrical/`](electrical/README.md) | connectors, pins, wires, supplies, protective devices, timing |
-| [`checks/`](checks/) | my calculations: exhaust pressure, the dump circle, leak-test marks, the piston's stack-up, the merged cap |
+| [`checks/`](checks/) | my calculations: exhaust pressure, the dump circle and the pattern that fits, leak-test marks, the piston's stack-up, the merged cap; Mouser's stock for the contested parts |
 | [`working-notes.md`](working-notes.md) | the cold notes as written, C-01 to C-18 |
 | [`earlier-reviews.md`](earlier-reviews.md) | each finding against the earlier reviews |
 | [`tables.py`](tables.py) | builds the two tables from the three slices |

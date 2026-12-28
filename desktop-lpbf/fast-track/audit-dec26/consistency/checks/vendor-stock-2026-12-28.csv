@@ -1,0 +1,8 @@
+part,role,distributor,read_utc,stock,lead_if_no_stock,unit_usd_qty1
+HW1K-2PB11,key switch on the Jan 4 list (S1),Mouser (Search API v1),2026-12-28 23:40,0,0 Days,$147.10
+XB5AG21,key switch in PR 506 (A47),Mouser (Search API v1),2026-12-28 23:40,27,55 Days,$89.84
+FB3W-413Z,4-hole station box on the Jan 4 list (S1),Mouser (Search API v1),2026-12-28 23:40,0,189 Days,$59.57
+FB3W-512Z,5-hole station box in PR 506 (A55),Mouser (Search API v1),2026-12-28 23:40,0,0 Days,$56.93
+D4NS-2CF,"door switch on the Jan 4 list (S5), G1/2 entry",Mouser (Search API v1),2026-12-28 23:40,61,3 Days,$78.73
+D4NS-4CF,"door switch in PR 506 (A56-A57), M20 entry",Mouser (Search API v1),2026-12-28 23:40,36,3 Days,$73.67
+HDR-150-15,"scan-head supply (L6), two needed",Mouser (Search API v1),2026-12-28 23:40,38,132 Days,$37.60

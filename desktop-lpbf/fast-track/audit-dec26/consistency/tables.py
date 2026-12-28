@@ -40,7 +40,9 @@ DOR_C = [
     ("Optics: lens, spot, field", "process/optics.py", P294, "a2e3b226 (Nov 27)",
      "Record; every figure matches the lens maker's data sheet."),
     ("Beam dump and the S2 power check", "README.md section 3.2 item 4", P294, "57e3c952 (Dec 19)",
-     "Record for the dump (Kentek ABD-2CNP, beam parked on a D6 lens). The step-by-step check on PR 508 (commissioning/README.md section 5, 898f1489) is written for the EKSMA and is superseded; nobody has written the version the Kentek and the board's dwell limit allow (C-08)."),
+     "Record for the dump (Kentek ABD-2CNP, a D6 lens over it). NO RECORD for the check itself: four versions (PR 508 commissioning/README.md 5; PR 505 procedures/06d-alignment.md; this README; PR 556 xy2-100/README.md 5), none of which the board and its firmware allow (C-08)."),
+    ("What the scan controller's firmware will accept", "control/ftctl/hw/xy2.py default_limits(); control/xy2-100/PROTOCOL.md", "PR 556 claude/xy2-100-linux-20261217", "6b4855a3 (Dec 25)",
+     "Record: no zero-length or slow mark, gate-on 67.77 ms (300 ms on T3 with JP2), power ceiling 300 W, S2 field D62.1 (stale)."),
     ("Scan fields at each stage", "control/ftctl/config.py FIELDS", P294, "6c6b16b5 (Dec 17)",
      "Record, except the S2 dump field (D62.1, the EKSMA's mouth), stale on every control branch (C-08)."),
     ("Process settings (power, speed, hatch, layer)", "process/", P294, "499a3a4",
@@ -129,20 +131,32 @@ CON_C = [
      "PR 506 wiring/GAS.md section 3 (beb60dba); PR 517 gas-monitoring/README.md 3.3 (82b4d09a)", "14.9 mbar lasing (16.5 with a loaded filter) with 'bigger bores'; relief 18.5 mbar",
      "PR 294 shop/out/jan4.csv B0297/B0298/B0288/B0273 (a308c8c4); parts.csv G3b", "the as-drawn bores are what the list buys: 18.7 and 20.2 mbar by the repo's own model",
      "the list (it is what will arrive)", "parts.csv G3b's note says the bigger-bore parts were dropped Dec 10",
-     "should-fix", "calculated: checks/exhaust_pressure.py runs the repo's model with the as-ordered bores", "independent estimate of the same line: 22.8 and 24.4 mbar; both over 18.5",
+     "should-fix", "calculated: checks/exhaust_pressure.py runs the repo's model with the as-ordered bores", "independent estimate of the same line: 22.8 and 24.4 mbar; both over 18.5. PR 506 wiring/out/gas-calc.md and PR 505 procedures/08a-hepa-change.md say 'no window' and 'don't run' for the line as drawn; no PR's adds.csv has the larger parts",
      "put the bigger-bore exhaust parts on the list, or re-derive the relief for the line as ordered", "PR 506's next pass; Sterling for the order", "before the T3 bed runs; the D40 bed is not affected (8.5-8.8 mbar)"),
     ("C-08a", "procedure", "How full power is put into the dump at S2",
-     "PR 508 c7437d4 commissioning/README.md section 5 (898f1489); control/ftctl/commission.py dump_circle_layer() (b87f49fd)", "scan a D10 mm circle at 1000 mm/s for each hold of 120 s or more",
-     "PR 294 README.md section 3.2 item 4 (57e3c952); bought.csv L9", "Kentek ABD-2CNP: beam parked on a D6 mm lens, 'S2 fires no vectors into the dump'",
-     "PR 294 (parked beam)", "it is written for the dump that was bought; PR 508 is written for the EKSMA",
+     "PR 508 c7437d4 commissioning/README.md section 5 (898f1489), control/ftctl/commission.py dump_circle_layer() (b87f49fd); PR 505 59cf1d8 procedures/06d-alignment.md A7, A8 (9fe69080)", "scan a D10 mm circle at 1000 mm/s into the dump's mouth (5 s lists on PR 508; one 31 ms loop a gate on PR 505)",
+     "PR 294 README.md section 3.2 item 4 (57e3c952); bought.csv L9", "Kentek ABD-2CNP: the beam goes through a D6 mm lens (clear aperture 5.4 mm), 'S2 fires no vectors into the dump'",
+     "PR 294 for the dump; none for the pattern", "the Kentek is what was bought; the circle was written for the EKSMA's D66.3 mouth",
      "must-fix", "calculated: checks/dump_circle.py: 73-100 % of the power lands outside the lens's clear aperture, up to 18 kW/cm2", "Kentek's manual and page: beam on the target's center, 150 W/cm2 at most, expand with a negative lens; the README's own rim figures reproduced",
-     "rewrite PR 508 section 5 and commission.py for a parked beam; do not use dump_circle_layer() with the Kentek", "PR 508's next pass", "before the first power check (about Jan 13)"),
+     "one procedure for all: a D0.5 mm circle about the lens's center (checks/dump_small_circle.py)", "PR 508's next pass, with PR 505's", "before the first power check (about Jan 13)"),
     ("C-08b", "setpoint", "Gate length during the power check",
-     "PR 508 section 5; PR 294 README 3.2; PR 510 bda5bdc control/README.md monthly check", "1 s gates; a parked beam held on; '30 s each'",
-     "PR 653 43c39a4 control/scan-controller/design/spec.md P3 (5fa5b235)", "any gate-on longer than about 100 ms (75-134 ms) latches the permit off",
-     "the board", "it is hardware; round 6 is the version to be ordered",
+     "PR 508 section 5 and power_ladder(); PR 294 README 3.2; PR 510 bda5bdc control/README.md monthly check (bda5bdc4)", "5 s lists; a parked beam held on; '30 s each'",
+     "PR 653 43c39a4 control/scan-controller/design/spec.md P3 (5fa5b235); PR 556 6b4855a control/ftctl/hw/xy2.py default_limits() (6b4855a3)", "the board latches off after a gate-on stretch of about 100 ms (75-134 ms); the firmware refuses more than 67.77 ms on the S2 bed",
+     "the board and its firmware", "they are the hardware; PR 505's P-06d rule 13 already gates in 31 ms loops",
      "must-fix", "measured on the files", "PR 505 59cf1d8 procedures/README.md item 21 says the same about PR 508",
-     "write the chopped version: gate under 75 ms, a short break, duty folded into the power reading", "PR 508's and PR 510's next pass", "before the first power check"),
+     "gate-on stretches of about 60 ms, a break, the duty folded into the power reading", "PR 508's and PR 510's next pass", "before the first power check"),
+    ("C-08e", "setpoint", "Highest power the controller will send",
+     "PR 508 commission.py Marks (ladder to 100 %, full_power_min_W 360); PR 294 README 3.2 (50, 100, 200, 400 W); PR 510 control/README.md (350 W monthly); config.py p_max_W 400 on every branch", "400 W",
+     "PR 556 6b4855a control/ftctl/hw/xy2.py default_limits() line 523 (6b4855a3)", "300 W ceiling in the firmware's limits block, 'below 400 W until IPG says whether this laser has back-reflection protection'; a power code above it is refused",
+     "300 W for builds; the power check needs its own block", "the ceiling protects the laser from the melt pool's return, which a dump does not have",
+     "must-fix", "measured on the files", "PR 556 xy2-100/PROTOCOL.md rule 8 (POWER) and README FW-6 state the refusal",
+     "a step in the power check: write a limits block for the dump (S2 field about D1 mm, ceiling 400 W), and set it back before any build", "PR 556's and PR 508's next pass", "before the first power check"),
+    ("C-08f", "procedure", "Parked or moving beam on the dump",
+     "PR 294 README.md section 3.2 item 4 (57e3c952); PR 556 control/xy2-100/README.md section 5 (head parked, a function generator on the gate)", "park the beam on the lens",
+     "PR 505 procedures/06d-alignment.md rule 10 (9fe69080); PR 556 xy2-100/PROTOCOL.md rules 5-7; PR 294 control/ftctl/backref.py (c1ef1772)", "'Never park the beam, on a plate or in the dump'; the firmware refuses a zero-length mark and anything under 100 mm/s",
+     "moving (the firmware)", "a parked beam cannot be commanded through the board; a D0.5 mm circle stays inside the lens's centering tolerance",
+     "must-fix", "measured on the files", "calculated: checks/dump_small_circle.py: 0.02 W on the rim centered, 0.4 W at 0.5 mm off, at 400 W",
+     "reword PR 294's README; keep the gate on the board (no function generator on the laser's gate)", "follow-up run on PR 294; PR 556's next pass", "before the first power check"),
     ("C-08c", "dimension", "S2 scan field",
      "PRs 294/508/510/556/562/649 control/ftctl/config.py FIELDS", "D62.1 mm, 'the dump's aperture, D66.3 (EKSMA 990-0820)'",
      "PR 294 README.md section 3.2", "the Kentek's lens has a 5.4 mm clear aperture; the field 'still has to be redone'",
@@ -215,6 +229,14 @@ OVERRIDE = {
 }
 
 
+# Second checks the parent ran on a slice's row; appended to that row's second_check.
+SECOND = {
+    "L08": "Mouser's API, read 2026-12-28 23:40 UTC (checks/vendor-stock-2026-12-28.csv): the list's key switch HW1K-2PB11 has 0 in stock and its 4-hole box FB3W-413Z 0 in stock with 189 days' lead; PR 506's key switch XB5AG21 has 27 in stock, its 5-hole box FB3W-512Z 0; both door switches are in stock",
+    "E-04": "Mean Well's HDR-150 spec sheet read directly by the parent: the 15 V model adjusts 13.5-18 V and its over-voltage protection acts at 18.8-22.5 V",
+    "L03": "Mouser's API, 2026-12-28: HDR-150-15, 38 in stock",
+}
+
+
 def norm_rating(r):
     """must-fix / should-fix / later, whatever note follows."""
     for k in ("must-fix", "should-fix", "later"):
@@ -270,6 +292,8 @@ def main():
     for r in con:
         if r["id"] in OVERRIDE:
             r["rating"] = OVERRIDE[r["id"]]
+        if r["id"] in SECOND:
+            r["second_check"] = (r.get("second_check", "").rstrip(". ") + ". " if r.get("second_check") else "") + SECOND[r["id"]]
         lab = labels.get(r["id"], {})
         r["earlier_reviews"] = lab.get("label", "")
         r["earlier_where"] = lab.get("where", "")
