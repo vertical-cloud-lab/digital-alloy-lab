@@ -1,0 +1,489 @@
+{
+ "lens_axis_mm": [
+  0.0,
+  -30.0
+ ],
+ "keepout_mm": 15.0,
+ "w0_um": 38.124458899259615,
+ "theta0_mrad": 9.827044025157232,
+ "pr556_grid": {
+  "grid": "PR 556 fieldcal.grid_points(5, 60)",
+  "crosses": 113,
+  "arm_mm": 0.6,
+  "power_W": 40.0,
+  "inside_keepout": 12,
+  "nearest_to_axis_mm": 0.0,
+  "on_axis": true,
+  "rows": [
+   {
+    "node_mm": [
+     0.0,
+     -30.0
+    ],
+    "nearest_mm": 0.0,
+    "core_share_y": 1.0,
+    "core_share_x": 1.0,
+    "r_axis_mm": 0.0
+   },
+   {
+    "node_mm": [
+     0.0,
+     -25.0
+    ],
+    "nearest_mm": 4.4,
+    "core_share_y": 0.015481174215234268,
+    "core_share_x": 0.07022031252476638,
+    "r_axis_mm": 5.0
+   },
+   {
+    "node_mm": [
+     -5.0,
+     -25.0
+    ],
+    "nearest_mm": 6.66,
+    "core_share_y": 7.116349654435938e-05,
+    "core_share_x": 0.0022744394385004413,
+    "r_axis_mm": 7.07
+   },
+   {
+    "node_mm": [
+     5.0,
+     -25.0
+    ],
+    "nearest_mm": 6.66,
+    "core_share_y": 7.116349654435938e-05,
+    "core_share_x": 0.0022744394385004413,
+    "r_axis_mm": 7.07
+   },
+   {
+    "node_mm": [
+     0.0,
+     -20.0
+    ],
+    "nearest_mm": 9.4,
+    "core_share_y": 5.472367165056022e-09,
+    "core_share_x": 5.4349909767721094e-06,
+    "r_axis_mm": 10.0
+   },
+   {
+    "node_mm": [
+     -5.0,
+     -20.0
+    ],
+    "nearest_mm": 10.65,
+    "core_share_y": 2.5155248331015277e-11,
+    "core_share_x": 1.7603962985930424e-07,
+    "r_axis_mm": 11.18
+   },
+   {
+    "node_mm": [
+     5.0,
+     -20.0
+    ],
+    "nearest_mm": 10.65,
+    "core_share_y": 2.5155248331015277e-11,
+    "core_share_x": 1.7603962985930424e-07,
+    "r_axis_mm": 11.18
+   },
+   {
+    "node_mm": [
+     -10.0,
+     -25.0
+    ],
+    "nearest_mm": 10.65,
+    "core_share_y": 2.51552483310151e-11,
+    "core_share_x": 1.760396298593036e-07,
+    "r_axis_mm": 11.18
+   },
+   {
+    "node_mm": [
+     10.0,
+     -25.0
+    ],
+    "nearest_mm": 10.65,
+    "core_share_y": 2.51552483310151e-11,
+    "core_share_x": 1.760396298593036e-07,
+    "r_axis_mm": 11.18
+   },
+   {
+    "node_mm": [
+     -10.0,
+     -20.0
+    ],
+    "nearest_mm": 13.72,
+    "core_share_y": 2.4433672633139747e-18,
+    "core_share_x": 5.981984794497915e-12,
+    "r_axis_mm": 14.14
+   },
+   {
+    "node_mm": [
+     10.0,
+     -20.0
+    ],
+    "nearest_mm": 13.72,
+    "core_share_y": 2.4433672633139747e-18,
+    "core_share_x": 5.981984794497915e-12,
+    "r_axis_mm": 14.14
+   },
+   {
+    "node_mm": [
+     0.0,
+     -15.0
+    ],
+    "nearest_mm": 14.4,
+    "core_share_y": 4.087458159164376e-20,
+    "core_share_x": 4.4132459920440933e-13,
+    "r_axis_mm": 15.0
+   }
+  ]
+ },
+ "pr556_check": {
+  "grid": "PR 556 check grid (5, 55) + 2.5",
+  "crosses": 97,
+  "arm_mm": 0.6,
+  "power_W": 40.0,
+  "inside_keepout": 9,
+  "nearest_to_axis_mm": 7.34,
+  "on_axis": false,
+  "rows": [
+   {
+    "node_mm": [
+     -2.5,
+     -22.5
+    ],
+    "nearest_mm": 7.34,
+    "core_share_y": 9.204274520675752e-06,
+    "core_share_x": 0.0006177756590852575,
+    "r_axis_mm": 7.91
+   },
+   {
+    "node_mm": [
+     2.5,
+     -22.5
+    ],
+    "nearest_mm": 7.34,
+    "core_share_y": 9.204274520675752e-06,
+    "core_share_x": 0.0006177756590852575,
+    "r_axis_mm": 7.91
+   },
+   {
+    "node_mm": [
+     -7.5,
+     -22.5
+    ],
+    "nearest_mm": 10.19,
+    "core_share_y": 1.9448957369268983e-10,
+    "core_share_x": 6.48117922748663e-07,
+    "r_axis_mm": 10.61
+   },
+   {
+    "node_mm": [
+     7.5,
+     -22.5
+    ],
+    "nearest_mm": 10.19,
+    "core_share_y": 1.9448957369268983e-10,
+    "core_share_x": 6.48117922748663e-07,
+    "r_axis_mm": 10.61
+   },
+   {
+    "node_mm": [
+     -2.5,
+     -17.5
+    ],
+    "nearest_mm": 12.16,
+    "core_share_y": 1.4955959286769918e-14,
+    "core_share_x": 1.548739879548397e-09,
+    "r_axis_mm": 12.75
+   },
+   {
+    "node_mm": [
+     2.5,
+     -17.5
+    ],
+    "nearest_mm": 12.16,
+    "core_share_y": 1.4955959286769918e-14,
+    "core_share_x": 1.548739879548397e-09,
+    "r_axis_mm": 12.75
+   },
+   {
+    "node_mm": [
+     -7.5,
+     -17.5
+    ],
+    "nearest_mm": 14.07,
+    "core_share_y": 3.1602470562075146e-19,
+    "core_share_x": 1.624806770628034e-12,
+    "r_axis_mm": 14.58
+   },
+   {
+    "node_mm": [
+     7.5,
+     -17.5
+    ],
+    "nearest_mm": 14.07,
+    "core_share_y": 3.1602470562075146e-19,
+    "core_share_x": 1.624806770628034e-12,
+    "r_axis_mm": 14.58
+   },
+   {
+    "node_mm": [
+     12.5,
+     -22.5
+    ],
+    "nearest_mm": 14.07,
+    "core_share_y": 3.160247056207447e-19,
+    "core_share_x": 1.6248067706280225e-12,
+    "r_axis_mm": 14.58
+   }
+  ]
+ },
+ "pr508_grid_all81": {
+  "grid": "PR 508, all 81 (before leaving any out)",
+  "crosses": 81,
+  "arm_mm": 1.0,
+  "power_W": 50.0,
+  "inside_keepout": 8,
+  "nearest_to_axis_mm": 9.0,
+  "on_axis": false,
+  "rows": [
+   {
+    "node_mm": [
+     0.0,
+     -20.0
+    ],
+    "nearest_mm": 9.0,
+    "core_share_y": 2.66900233145253e-08,
+    "core_share_x": 1.4918791576514718e-05,
+    "r_axis_mm": 10.0
+   },
+   {
+    "node_mm": [
+     -5.0,
+     -20.0
+    ],
+    "nearest_mm": 10.3,
+    "core_share_y": 1.2268806974880686e-10,
+    "core_share_x": 4.832204061243042e-07,
+    "r_axis_mm": 11.18
+   },
+   {
+    "node_mm": [
+     5.0,
+     -20.0
+    ],
+    "nearest_mm": 10.3,
+    "core_share_y": 1.2268806974880686e-10,
+    "core_share_x": 4.832204061243042e-07,
+    "r_axis_mm": 11.18
+   },
+   {
+    "node_mm": [
+     -10.0,
+     -20.0
+    ],
+    "nearest_mm": 13.45,
+    "core_share_y": 1.1916877515131401e-17,
+    "core_share_x": 1.6420263574383454e-11,
+    "r_axis_mm": 14.14
+   },
+   {
+    "node_mm": [
+     10.0,
+     -20.0
+    ],
+    "nearest_mm": 13.45,
+    "core_share_y": 1.1916877515131401e-17,
+    "core_share_x": 1.6420263574383454e-11,
+    "r_axis_mm": 14.14
+   },
+   {
+    "node_mm": [
+     0.0,
+     -15.0
+    ],
+    "nearest_mm": 14.0,
+    "core_share_y": 4.716659268419255e-19,
+    "core_share_x": 2.097138414974303e-12,
+    "r_axis_mm": 15.0
+   },
+   {
+    "node_mm": [
+     -5.0,
+     -15.0
+    ],
+    "nearest_mm": 14.87,
+    "core_share_y": 2.1681428093404494e-21,
+    "core_share_x": 6.792641826151833e-14,
+    "r_axis_mm": 15.81
+   },
+   {
+    "node_mm": [
+     5.0,
+     -15.0
+    ],
+    "nearest_mm": 14.87,
+    "core_share_y": 2.1681428093404494e-21,
+    "core_share_x": 6.792641826151833e-14,
+    "r_axis_mm": 15.81
+   }
+  ]
+ },
+ "pr508_grid": {
+  "grid": "PR 508 burned_grid_layer as described (73)",
+  "crosses": 73,
+  "arm_mm": 1.0,
+  "power_W": 50.0,
+  "inside_keepout": 0,
+  "nearest_to_axis_mm": 17.2,
+  "on_axis": false,
+  "rows": []
+ },
+ "pr508_check_all64": {
+  "grid": "PR 508 check grid, all 64",
+  "crosses": 64,
+  "arm_mm": 1.0,
+  "power_W": 50.0,
+  "inside_keepout": 4,
+  "nearest_to_axis_mm": 11.77,
+  "on_axis": false,
+  "rows": [
+   {
+    "node_mm": [
+     -2.5,
+     -17.5
+    ],
+    "nearest_mm": 11.77,
+    "core_share_y": 1.1219970848481677e-13,
+    "core_share_x": 5.593457867911733e-09,
+    "r_axis_mm": 12.75
+   },
+   {
+    "node_mm": [
+     2.5,
+     -17.5
+    ],
+    "nearest_mm": 11.77,
+    "core_share_y": 1.1219970848481677e-13,
+    "core_share_x": 5.593457867911733e-09,
+    "r_axis_mm": 12.75
+   },
+   {
+    "node_mm": [
+     -7.5,
+     -17.5
+    ],
+    "nearest_mm": 13.73,
+    "core_share_y": 2.3708194950767035e-18,
+    "core_share_x": 5.868182472098341e-12,
+    "r_axis_mm": 14.58
+   },
+   {
+    "node_mm": [
+     7.5,
+     -17.5
+    ],
+    "nearest_mm": 13.73,
+    "core_share_y": 2.3708194950767035e-18,
+    "core_share_x": 5.868182472098341e-12,
+    "r_axis_mm": 14.58
+   }
+  ]
+ },
+ "pr508_check": {
+  "grid": "PR 508 check grid with four at y = -17.5 left out (60)",
+  "crosses": 60,
+  "arm_mm": 1.0,
+  "power_W": 50.0,
+  "inside_keepout": 0,
+  "nearest_to_axis_mm": 16.69,
+  "on_axis": false,
+  "rows": []
+ },
+ "peak_surface_C": {
+  "40 W, 500 mm/s, absorbed 0.1": 263,
+  "40 W, 500 mm/s, absorbed 0.2": 500,
+  "40 W, 500 mm/s, absorbed 0.3": 738,
+  "40 W, 500 mm/s, absorbed 0.5": 1213,
+  "50 W, 1000 mm/s, absorbed 0.1": 308,
+  "50 W, 1000 mm/s, absorbed 0.2": 591,
+  "50 W, 1000 mm/s, absorbed 0.3": 873,
+  "50 W, 1000 mm/s, absorbed 0.5": 1439
+ },
+ "self_check_stationary_K": {
+  "numeric": 1251.8393241250596,
+  "closed_form": 1253.198602429945
+ },
+ "uncorrected_two_mirror_distortion": {
+  "bed corner (20, 20) machine": {
+   "commanded_from_axis_mm": [
+    20.0,
+    50.0
+   ],
+   "error_um": [
+    129,
+    -104
+   ]
+  },
+  "bed edge (0, 20)": {
+   "commanded_from_axis_mm": [
+    0.0,
+    50.0
+   ],
+   "error_um": [
+    0,
+    0
+   ]
+  },
+  "bar 1 end, outer edge (52, -1)": {
+   "commanded_from_axis_mm": [
+    52.0,
+    29.0
+   ],
+   "error_um": [
+    112,
+    -406
+   ]
+  },
+  "bar 2 end, outer edge (52, 15)": {
+   "commanded_from_axis_mm": [
+    52.0,
+    45.0
+   ],
+   "error_um": [
+    269,
+    -631
+   ]
+  },
+  "bar 3 end, outer edge (52, 31)": {
+   "commanded_from_axis_mm": [
+    52.0,
+    61.0
+   ],
+   "error_um": [
+    496,
+    -858
+   ]
+  },
+  "bar 3 mid, outer edge (0, 31)": {
+   "commanded_from_axis_mm": [
+    0.0,
+    61.0
+   ],
+   "error_um": [
+    0,
+    0
+   ]
+  },
+  "grid edge of PR 556 (30, 0)": {
+   "commanded_from_axis_mm": [
+    30.0,
+    30.0
+   ],
+   "error_um": [
+    69,
+    -139
+   ]
+  }
+ }
+}

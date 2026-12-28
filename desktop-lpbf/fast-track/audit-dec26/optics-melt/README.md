@@ -4,9 +4,9 @@ Asked in [issue 662](https://github.com/vertical-cloud-lab/digital-alloy-lab/iss
 laser, the hurrySCAN 25, the f = 254 mm f-theta lens, the window stack and the beam dump make three dense sub-size
 tensile bars, and what in this part of FT-1 could damage the laser or the head, hurt someone or cost a week?
 
-- **Audited:** PR 294's head `499a3a4` (`desktop-lpbf/fast-track/`), with PR 508 `c7437d4` (commissioning), PR 562
-  `85ab455` (build modules) and PR 653 `43c39a4` (scan controller) where they change this topic. All four heads were
-  at the commits the request lists.
+- **Audited:** PR 294's head `499a3a4` (`desktop-lpbf/fast-track/`), with PR 508 `c7437d4` (commissioning), PR 556
+  `6b4855a` (the scan controller's firmware and field calibration), PR 562 `85ab455` (build modules) and PR 653
+  `43c39a4` (scan controller) where they change this topic. All five heads were at the commits the request lists.
 - **Findings F1 to F11 were written cold,** before I opened the earlier reviews (`shop/rubber-duck-dec18.md`,
   `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`); that version is commits `af26180a` and
   `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
@@ -37,10 +37,11 @@ cost about a week or about $500. The rest is **later**.
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
 | F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 2.9 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build | Commissioning owner; before S1 |
 | F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design records that in one row of `control/io-list.csv` and nowhere else: no filter, regulator, tube, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the head's AIR port to the Jan 4 list (filter, regulator, flowmeter, tube), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
+| F14 | **must-fix** | The scan controller's field-calibration grid (PR 556, `fieldcal.py`) burns 12 of its 113 crosses inside the 15 mm back-reflection keep-out, one of them on the lens axis itself, at 40 W on a flat aluminum plate, loaded straight to the controller with no keep-out check. By the design's own study a smooth surface there returns 40 to 80 % of the power into the fiber's core. PR 508's version of the same step leaves those crosses out, but ends in SCANLAB's correXion, which the custom controller cannot use | In `fieldcal.grid_points`, drop every cross whose arms come inside the keep-out (the fit does not need them), and burn the grid through the supervisor's checks. Make PR 508's check 7 and PR 556's `calibration.md` one procedure | `ftctl` and commissioning owners; before the grid is burned at S2. It touches no order |
 
 Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
-F13 (one small line to add). F1 is a step to add before first light. Nothing else in this topic touches an order or
-machining.
+F13 (one small line to add). F1 and F14 are the two that could damage the used laser or head; both are fixed on
+paper, before first light. Nothing else in this topic touches an order or machining.
 
 ## 2. Each finding
 
@@ -495,8 +496,14 @@ machining.
     2.3 mm at bar 3's far corners, where F7 has no margin to spare.
 - **How I know:** calculated; the glass is not published, so the range is the finding. Marking software carries a
   separate scale setting for the red pointer for this reason.
+- **The grid does not reach the bars either.** Check 7's grid covers ±20 mm and PR 556's a 60 mm circle, and PR
+  556's table is flat outside what was measured. With no correction, two galvo mirrors and an ideal f-theta lens
+  put the far corners of bar 3 0.50 mm long in x and 0.86 mm short in y (0.11 and 0.41 mm on bar 1;
+  `grid_keepout.py`): each blank comes out bowed toward the lens axis by 0.4 to 0.9 mm at its ends, and about 1 %
+  long. The 13 mm blanks can take that, with little to spare at the grips.
 - **Fix:** in check 1 use the guide beam for axes, sign and the lens axis only. Take the scale from check 7's
-  burned grid. That grid covers ±20 mm, so burn one over the T3 field before any T3 build.
+  burned grid. Before any T3 build, burn a grid over the T3 field on a larger plate (MK-18b is 80 × 80 mm; the
+  bars span 104 mm), leaving the keep-out clear (F14).
 
 ### F13. The scan head's mirror air is on the I/O list and nowhere else (should-fix)
 
@@ -530,6 +537,65 @@ machining.
   cylinder is not a substitute: 20 L/min is more than a cylinder per long build. Add a flow check to the S1 or S2
   checks, and when the head is open for F1, note each mirror's coating.
 - **Who, when:** Sterling for the Jan 4 list; the cooling and commissioning owners before S2.
+
+### F14. The calibration grid on PR 556 burns a cross on the lens axis (must-fix)
+
+- **Place:** PR 556 (6b4855a), `control/ftctl/fieldcal.py::grid_points` and `grid_layer`, and
+  `control/xy2-100/calibration.md` step 2: `grid = fieldcal.grid_points(5.0, 60.0)` then
+  `card.load_layer(fieldcal.grid_layer(grid))`, 40 W at 500 mm/s, on the black-anodized MK-18b plate at the powder
+  plane. Its test asserts 113 points, all within 30 mm of machine (0, 0). PR 508 (c7437d4),
+  `commissioning/README.md` check 7, is the same step written a second time.
+- **What goes wrong:** the lens axis is at machine (0, −30), on the edge of that 60 mm circle. Built from the
+  file's own description with my code (`grid_keepout.py`, which reproduces the 113):
+
+  | Grid | Crosses | With an arm inside the 15 mm keep-out | Nearest to the lens axis |
+  |---|---:|---:|---|
+  | PR 556, the grid | 113 | 12 | 0 mm: the cross at (0, −30) is on the axis |
+  | PR 556, its half-pitch check grid | 97 | 9 | 7.3 mm |
+  | PR 508, check 7 as written | 73 | 0 | 17.2 mm |
+  | PR 508, its check grid | 60 | 0 | 16.7 mm |
+
+  - PR 508's text is explicit: it leaves out the eight crosses "whose arms would reach into the 15 mm keep-out"
+    and says "No mark at the lens axis itself ... it is the center of the keep-out". My count agrees with its
+    eight and its four.
+  - PR 556's grid goes to the controller directly (`card.load_layer`), not through the supervisor, so the
+    keep-out is never checked. The controller's own field check (FW-7) is the bed's box, not the keep-out.
+  - PR 508's version cannot simply be used instead: its acceptance step hands the measurements to SCANLAB's
+    correXion pro to write an RTC correction file. With the custom controller, the table comes from PR 556's
+    `fieldcal`. So the version an operator will reach for is the one with the cross on the axis.
+- **How much comes back.** On the axis the beam meets the plate square on, at focus, which is the one geometry
+  where a flat surface sends the beam back along its own path.
+  - The design's own study, quoted in `control/ftctl/backref.py` (499a3a4): "a polished plate returns 274-311 W
+    into the fiber core on the axis, a smooth melt pool up to 166 W", of 400 W. At 40 W that is 27 to 31 W, and up
+    to 17 W.
+  - My overlap model (`backreflect.py`, `grid_keepout.py`): a mirror-like flat spot on the axis returns all it
+    reflects into the core. The cross at (0, −25), 4.4 mm away at its nearest, returns about 2 % (7 % at most);
+    the other ten under 0.3 %. So the hazard is one cross, and to a much smaller degree a second.
+  - Is the spot mirror-like? Anodized sheet is not: its roughness scatters the return, and scattered light
+    couples of the order of 0.01 % into the core (my estimate from the mode's solid angle). But the mark melts the metal
+    under the anodize if a quarter or more of the 40 W is absorbed (peak 500 °C at 20 % absorbed, 740 °C at 30 %,
+    1,210 °C at 50 %; the alloys melt near 600 °C), and a melt surface is smooth. The procedure's own aim, "the
+    anodizing should whiten without a deep cut", is tuned on the second plate, so nobody knows yet which side of
+    melting the mark is on.
+  - Each arm is 1.2 mm at 500 mm/s: the beam is on the axis for about 5 ms.
+- **What it could cost.** IPG's user guide names the fault, "the back reflected power exceeded the preinstalled
+  maximal applicable level", with the advice to check that "there are no surfaces, which can lead to the high
+  level of back reflection", and its warranty terms list "back reflection" among the causes of damage they
+  exclude. Whether this used laser's protection trips before something burns is the question to IPG that has not
+  been sent (F10). The laser is the hardest part of FT-1 to replace.
+- **How I know:** counted on the file's own definition (my code, not the repo's; the 113 agrees with the repo's
+  test, and PR 508's eight and four agree with mine). The size of the return is confirmed two ways: the design's
+  own study and my overlap model. That the surface is smooth enough is suspected, not shown.
+- **Smallest fix:**
+  - In `fieldcal.grid_points`, drop every cross whose arms come within `BackReflection.r_min_mm` of the lens axis,
+    in the grid and in the check grid. The fit does not need them: it returns the axis from the other points, and
+    no build scans there.
+  - Burn the grid through the supervisor's release checks (`cfg.for_state("S2")`), so that a wrong offset or a
+    changed grid is refused and not burned.
+  - Make check 7 and `calibration.md` one procedure, with one grid, one power and one pass mark (they differ in
+    all three: 73 crosses at 50 W and ±50 µm against 113 at 40 W and ±75 µm).
+  - The same holds for the larger grid that F12 asks for before a T3 build.
+- **Who, when:** the `ftctl` owner (PR 556) and the commissioning owner (PR 508); before the grid is burned at S2.
 
 ## 3. Checked and found fine
 
@@ -587,6 +653,8 @@ machining.
     turned T3 program refused on 242 of 366 layers for short marks. The same rule causes both.
   - F5 needs either a parked exposure or a marked Ø0.5 mm circle at S2, close to the firmware's short-mark,
     still-exposure and long-gate rules (FW-5).
+  - F14: the calibration grid in PR 556's `fieldcal.py` needs the keep-out, and should go through the
+    supervisor's checks like any other layer.
   - The committed off delay (0.5 ms) equals the head's tracking error; with no sky writing the gate drops 0.23 mm
     before a vector's end at 0.46 m/s of mirror speed (`inward_seam.py`, `seam_melt.py`).
 - **Electrical:** SCANLAB's sheet asks for ±(15 + 1.5) V DC at up to 6 A each. Set the two supplies (not bought
@@ -631,6 +699,7 @@ findings; I read the passages it pointed to myself before writing this.
 | F11 | **new** | Nowhere | All of it |
 | F12 | **partly known** | The Dec 18 review §6 notes that the guide beam is red and the lens's lateral color unpublished, for centering the dump lens | Its size, and what it does to check 1's scale mark |
 | F13 | **new** | The requirement is in `control/io-list.csv`; no review noticed that nothing supplies it | All of it |
+| F14 | **new** (known and fixed in PR 508's own text, undone on PR 556) | PR 508's check 7 leaves the keep-out crosses out. PR 653's system review ran PR 508's 9 × 9 grid through the controller and did not look at PR 556's | That the controller's own grid has the cross, and that PR 508's version ends in a SCANLAB tool the custom controller cannot use |
 
 ### 6.2 Earlier conclusions I think are wrong, or not supported
 
@@ -689,7 +758,8 @@ Listed so the combined audit sees them; I did not re-derive these.
 - F7: the review's ray-traced clipping replaces mine as the figure to use; the Ø90 re-bore suggestion is withdrawn.
 - F10: rewritten around the Jan 4 list and the collar; my claim that the cone runs out of margin in the tube is
   withdrawn.
-- F12 and F13 are new since the cold pass, from the makers' documents.
+- F12 and F13 are new since the cold pass, from the makers' documents. F14 is new since the cold pass too, found
+  when I checked how the custom controller corrects the field.
 
 ## 7. The checks
 
@@ -705,6 +775,7 @@ Listed so the combined audit sees them; I did not re-derive these.
 | `seam_figure.py` | draws `img/inward-seam-t3.png` from `inward_seam.py`'s counts | none |
 | `published_sets.py` | energy per length, per volume and per spot diameter for the plan and for published AlSi10Mg sets; defocus at which the plan leaves the published window | none needed: arithmetic |
 | `backreflect.py` | overlap of a returned beam with the fiber's mode for a flat and a curved reflecting surface; where a mirror-like return lands | numeric overlap equals the closed form (0.01246) |
+| `grid_keepout.py` | builds the two versions of the field-calibration grid from their descriptions, counts the crosses inside the keep-out and the core share each returns; peak temperature under the mark; the uncorrected two-mirror field error over the bars | 113 crosses, as the repo's own test asserts; PR 508's eight and four left-out crosses reproduced; stationary spot 1,252 K against 1,253 K in closed form |
 | `seam_angles.py` | the hatch angles at which the inward rule's seam misses each gauge section, for the flat and the upright bars | the rule itself on generated hatches: 180, 69, 0 and 0 end pairs a layer at 0°, 30°, 53° and 127° |
 
 Run each with Python 3, numpy and scipy (matplotlib for the figure): `python <script>`; outputs go to `out/`.
@@ -718,8 +789,8 @@ Makers' documents, each read directly in the maker's own file (or an archived co
 - SCANLAB "hurrySCAN 20, hurrySCAN 25" data sheet, 08/2003 (archived copy of scanlab.de's file), and SCANLAB's
   current hurrySCAN 25 product page. No manual for a 2003 head was found.
 - IPG "YLR Series" data sheet (collimators, 10-100 % tunability, 0-50 kHz modulation); "YLR-Series User Guide"
-  P21-010078 rev. A, 2012, in a third-party copy (status bit 3 and the back-reflection fault; read by a helper, not
-  by me).
+  P21-010078 rev. A, 2012, in a third-party copy (status bit 3, the back-reflection fault and the warranty's
+  exclusions; found by a helper, and I read those passages myself).
 - Edmund Optics product pages for #29-606 and #21-027 and Edmund's typical-transmission file for NIR II on fused
   silica (read by a helper).
 - Kentek "TRAP-IT Laser Beam Dumps Operation Manual", rev. 04/23 (archived copy).
