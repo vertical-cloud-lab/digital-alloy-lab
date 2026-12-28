@@ -160,3 +160,15 @@ for frac in (0.002, 0.006, 0.02):
     print(f"  {frac:.1%} of the {melted:.0f} g melted: {g:.2f} g of condensate; {g * 1000 / gas_m3:.0f} mg/m3 "
           f"= {g * 1000 / gas_m3 / 35.3:.1f} mg/ft3 in the exhaust (the analyzer wants an in-line filter above 3 mg/ft3); "
           f"{g * 31.0:.0f} kJ if it all oxidized; {g * 1.245:.1f} L of hydrogen if it all met water")
+
+# ---------------------------------------------------------------------------------------------------------------------
+head("8. Air held in the hopper's powder as an oxygen source after the purge (later item L-7)")
+# A full T3 hopper: about 120 cm3 of powder at 50 % packing; oxygen leaves by diffusion up through the bed.
+for depth_cm in (5.0, 9.0):
+    d_eff = 0.2 * 0.5 / 1.5                      # cm2/s: O2-Ar, porosity 0.5, tortuosity 1.5
+    tau = 4 * depth_cm ** 2 / (math.pi ** 2 * d_eff)
+    o2_cm3 = 120 * 0.5 * 0.209
+    for t_min, q in ((5, 20.0), (15, 86.0)):
+        rate = o2_cm3 / tau * math.exp(-t_min * 60 / tau) * 60          # cm3/min of O2
+        print(f"  bed {depth_cm:.0f} cm deep: time constant {tau / 60:.1f} min; at {t_min} min it adds "
+              f"{rate / (q * 1000) * 1e6:.0f} ppm to {q:.0f} L/min")

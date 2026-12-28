@@ -83,3 +83,13 @@ print(f"   block top rises {40.0 * ALPHA * 175 * 1000:.0f} um (40 mm of 6061, +1
       "tangent cold both close by that")
 print(f"   plate in its bore: the 0.2 mm of clearance along 112 mm closes when the plate is {0.2 / (112.0 * ALPHA):.0f} K hotter "
       f"than the block; at +59 K (no dwell, A 0.6, the FE) {(0.2 - 112.0 * ALPHA * 59) / 2 * 1000:.0f} um a side is left")
+
+# ------------------------------------------------------------------------------------------------ 5. the cord's squeeze
+print("\n5. A Ø3 silicone cord squeezed by the block's growth (Lindley's O-ring compression: F' = 1.25 D E (x/D)^1.5)")
+D_CORD, SQUEEZE, LENGTH = 3.0, 0.165, 57.0
+for shore, e_mpa in (("50A", 2.5), ("70A", 5.5)):
+    f_mm = 1.25 * D_CORD * e_mpa * (SQUEEZE / D_CORD) ** 1.5
+    n = f_mm * LENGTH
+    print(f"   {shore} (E about {e_mpa} MPa): {f_mm:.2f} N/mm, {n:.0f} N over the T3's 57 mm; drag {0.3 * n:.0f}-{1.0 * n:.0f} N "
+          "at friction 0.3-1.0")
+print("   against a stage thrust capped near 10 N (PR 500's install note) or 0.6 of the run current (PR 510's config)")
