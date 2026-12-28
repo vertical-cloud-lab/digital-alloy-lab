@@ -35,9 +35,8 @@ cost about a week or about $500. The rest is **later**.
 | F9 | later | Starting set: I found no reason to change it. My own Eagar-Tsai model reproduces the design's pool (177 µm wide, 83 µm deep, lack-of-fusion sum 0.45). The margin is thin only when F4 and F6 add up on a cold plate | Keep the coupon matrix; add one coupon at 0.9 times power | Recipe owner |
 | F10 | **should-fix** | The head tilt is still undecided. The README calls 1° a proposal, the Dec 18 review asked for 1.5° as a planned part, and the CAD has none. Meanwhile the head's mounting plates (MK-09) are on the Jan 4 list as drawn for a level head, and the lens collar (MK-10) cannot follow a tilted lens: the nose moves 5 to 8 mm in a sleeve with 0.7 mm of clearance | Decide before the Jan 4 order. Tilt: slot the MK-09 plates 9 mm before ordering and hold the collar. Level: say so, order as drawn, and state which back-reflection rule the first builds run under | Sterling and the CAD owner; before the Jan 4 order |
 | F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 to 139 W on the powder is 1,710 to 1,830 W per mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
-
 | F12 | later | S1's guide-laser field check reads the field's scale in red light through a lens made for 1,064 nm. The lens is 1.5 to 2.9 % shorter in red, so a good head can fail the ±2 % mark, and a gain "corrected" in red is wrong in the infrared | Use the guide beam for axes, sign and the lens axis only; take the scale from the burned grid (check 7), and burn one over the T3 field before a T3 build | Commissioning owner; before S1 |
-| F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design records that in one row of `control/io-list.csv` and nowhere else: no air source, filter, tube, flow check or commissioning step, and the README quotes the rating without the condition | Add a clean, oil-free air supply for the head's AIR port to the Jan 4 list (a filter-regulator on lab air if CB 154 has it, or a small oil-free compressor with a filter), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
+| F13 | **should-fix** | SCANLAB cools this head's mirrors with air (20 L/min of clean, filtered air) and gives its 1,500 W rating "with air cooling". The design records that in one row of `control/io-list.csv` and nowhere else: no filter, regulator, tube, flow check or commissioning step, and the README quotes the rating without the condition | Add a filtered, oil-free branch from CB 154's compressed air to the head's AIR port to the Jan 4 list (filter, regulator, flowmeter, tube), and a flow check before S2 | Sterling (Jan 4 list); cooling and commissioning owners before S2 |
 
 Two findings touch the Jan 4 orders: F10 (the head's mounting plates are on the list as drawn for a level head) and
 F13 (one small line to add). F1 is a step to add before first light. Nothing else in this topic touches an order or
@@ -178,7 +177,8 @@ machining.
 - **Smallest fix:** `dz_mm = range(-8, 9)`, or one line on a plate tilted 10° if the plate cannot rise 8 mm; fit
   width² against z; pass if the fitted focus is within ±1 mm of the powder plane (the spot is then within 3.5 %),
   and move the head otherwise. Run it twice: cold, and straight after five minutes of hatching at 255 W into a
-  sacrificial plate. A second ladder at 400 W tells F4's size.
+  sacrificial plate. A second ladder at 400 W tells F4's size. Run it with the window and the slide in: the two
+  move the focus 1.86 mm, half a Rayleigh range.
   - Moving the head by a known amount is not drawn either. The head plate's top flange sits on the two
     cross-beams' top faces (`cad/ft_model.py` lines 1109-1125), so one way is to set the beams about 5 mm low and
     seat the flange on a 5 mm pack of shims: the head can then go down as well as up in known steps. The frame's
@@ -399,17 +399,17 @@ machining.
     of my model's pool, the lack-of-fusion sum is 0.53, and 0.64 at the low end of the scatter.
   - Keyholing: the design's own normalized enthalpy is 22 against its threshold of 30, and the published keyhole
     set above is at 436 J/m, more than twice FT-1's.
-- **Published layer depths** say the same and more: 49.5 µm calculated
-  for a 30 µm step (Spierings 2009), 4 to 5.5 times the step measured
-  ([Wischeropp et al. 2019](https://doi.org/10.1016/j.addma.2019.04.019), abstract).
+- **Published layer depths** say the same and more: 49.5 µm calculated for a 30 µm step (Spierings 2009), and 4
+  to 5.5 times the step measured ([Wischeropp et al. 2019](https://doi.org/10.1016/j.addma.2019.04.019),
+  abstract).
 - **Overhangs:** none. The blanks are rectangles on a solid base, flat (T3) or upright (PR 562), with no supports.
 - **Build time:**
   - Flat bars: my count of the committed T3 file is 34.2 s a layer as planned (the design says 34.3) and 41.0 s
     with the hatch turned inward (F2). That is 4.7 h for three bars with the base's 5.6 s recoat, not 4.1; with PR
     562's 11.8 s recoat on the used stage it is 5.4 h, not 4.6.
   - Upright bars (PR 562, 85ab455): 3,567 layers at 3.1 + 7.6 s is 10.6 h; I get the same scan time from the
-    section (312 mm² at 0.10 mm hatch and 1.25 m/s is 2.5 s, plus contours and jumps). If the inward rule adds the same fifth to the scan
-    time it is about 0.6 h more.
+    section (312 mm² at 0.10 mm hatch and 1.25 m/s is 2.5 s, plus contours and jumps). If the inward rule adds
+    the same fifth to the scan time it is about 0.6 h more.
 - **What strength to expect:** on a 200 °C plate AlSi10Mg over-ages during the build. Published as-built values on
   a 200 °C plate are 160 MPa yield and 310 MPa ultimate
   ([Van Cauwenbergh et al. 2021](https://doi.org/10.1038/s41598-021-85047-2)), against 250 and 435 MPa without
@@ -524,10 +524,11 @@ machining.
   - Shop air with oil or water in it is worse than no air: it goes straight onto the mirrors.
 - **How I know:** read in the two SCANLAB documents and in the design's own I/O list; the temperature rise is my
   estimate, not a measurement.
-- **Smallest fix:** put a clean, dry, oil-free air supply for the head's AIR port on the Jan 4 list: a coalescing
-  filter and regulator if CB 154 has compressed air, otherwise a small oil-free compressor with a filter (roughly
-  $100 to $200 either way, my estimate; argon from the cylinder would use more than a cylinder per long build).
-  Add a flow check to the S1 or S2 checks, and when the head is open for F1, note each mirror's coating.
+- **Smallest fix:** CB 154 has compressed air (`day0/cb154-facility.md`: an airline was added for the vacuum), so
+  put a branch for the head's AIR port on the Jan 4 list: a coalescing, oil-removing filter, a regulator set under
+  2 bar, a small flowmeter and tube to the head's push-in (roughly $100 to $200, my estimate). Argon from the
+  cylinder is not a substitute: 20 L/min is more than a cylinder per long build. Add a flow check to the S1 or S2
+  checks, and when the head is open for F1, note each mirror's coating.
 - **Who, when:** Sterling for the Jan 4 list; the cooling and commissioning owners before S2.
 
 ## 3. Checked and found fine
@@ -574,6 +575,10 @@ machining.
 
 - **Frame, box and beam tube:**
   - F10 is a decision for whoever owns MK-09 and MK-10: a level head, or a tilt that is drawn.
+  - The box is now a Wiegmann in place of the Saginaw the CAD draws. At bar 3's far corners the clipping margin
+    moves about 0.2 mm for each millimeter the window stack sits higher or lower (my arithmetic from the cone), and
+    the margin there is already negative (F7). Confirm the new box's roof height and door thickness before
+    MK-02b's bore is trusted.
   - F3 needs a way to move the head a known millimeter (shims under the head plate's top flange are one way).
   - The tube's center section may need a facing cut after the hot focus is measured (F4). Do not fit the 3 to 5 mm
     spacer under the head that `process/README.md` R3.1 suggests (F7).
@@ -592,9 +597,9 @@ machining.
     the dump are 2.83 L/min at 201 to 500 W and no more than 50 psi. The laser and the head's aperture need water
     before first light, and the chiller is not bought.
   - `README.md` §3.2 and `cooling/README.md` should say the same thing about series or parallel flow.
-- **Powder and recoating:** the real layer is about 60 µm of powder, so a T3 layer needs about 290 mm³ of solid
-  where the nominal 30 µm gives 171 mm³. Published layer depths run 1.7 to 5.5 times the step. Check the dose
-  factor against that.
+- **Powder and recoating:** powder lying over melted metal is about 60 µm deep, and the flat bars cover 71 % of
+  the T3 plate. So a T3 layer takes about 290 mm³ of loose powder, where the plate's area times the 30 µm step
+  gives 171 mm³. Published layer depths run 1.7 to 5.5 times the step. Check the dose factor against that.
 - **Gas:** with F2's extra scan time, three flat bars take 5.4 h at PR 562's recoat time, not 4.6 h.
 - **Safety:** the collimator-to-head path and the dump's stand are inside the Class 1 claim. A dump target that
   fails (F5) reflects inside the closed box. With F1's lens in place the beam leaving the head is not the beam the
