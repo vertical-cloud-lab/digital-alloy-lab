@@ -85,6 +85,8 @@ class Story:
                   for k, v in base.items()}
             if fn is not None:
                 fn((i + 1) / n, st)
+            spec = st.get("hand_spec")
+            st["hand"] = [(obj_T(st, key) @ off, kind) for key, kind, off in spec] if spec else None
             self.frames.append(st)
         self.state = self.frames[-1]
 
@@ -96,7 +98,12 @@ class Story:
         if close_title:
             self.state["close_title"] = close_title
 
-    def move(self, sec, pot=None, clean=None, clamp_T=None, clamp_open=None, cap=None, hand=None, focus=None, q=None,
+    def hands(self, spec):
+        """A person's hands on things from now on: spec = [(object key, 'pot' or 'one', offset T in its frame)], or
+        None to take them away. They follow the objects."""
+        self.state["hand_spec"] = spec
+
+    def move(self, sec, pot=None, clean=None, clamp_T=None, clamp_open=None, cap=None, focus=None, q=None,
              gap=None):
         s0 = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in self.state.items()}
         c0 = dict(self.state["clamp"])
@@ -115,8 +122,6 @@ class Story:
             st["clamp"] = cl
             if cap is not None and s0.get("cap") is not None:
                 st["cap"] = lerp_T(s0["cap"], cap, e)
-            if hand is not None:
-                st["hand"] = hand if s0.get("hand") is None else lerp_T(s0["hand"], hand, e)
             if focus is not None:
                 st["focus"] = lerp(s0["focus"], np.asarray(focus, float), e)
             if q is not None:
@@ -125,9 +130,87 @@ class Story:
                 st["gap"] = lerp(s0["gap"], gap, e)
         self.emit(max(1, int(round(sec * FPS))), fn)
 
+    # ---- the arm: what it holds follows its flange
+    def grasp(self, key):
+        """From now on the object `key` ('pot', 'clean', 'clamp' or 'cap') moves with the flange, as it sits now."""
+        Tf = S.flange_T(self.state["q"])
+        To = self.state["clamp"]["T"] if key == "clamp" else self.state[key]
+        self.state.setdefault("grasps", {})
+        self.state["grasps"] = dict(self.state["grasps"], **{key: np.linalg.inv(Tf) @ To})
+        self.state["held"] = key
+
+    def release(self, key=None):
+        g = dict(self.state.get("grasps", {}))
+        for k in ([key] if key else list(g)):
+            g.pop(k, None)
+        self.state["grasps"] = g
+        self.state["held"] = next(iter(g), None)
+
+    def _follow(self, st):
+        Tf = S.flange_T(st["q"])
+        for k, G in st.get("grasps", {}).items():
+            if k == "clamp":
+                st["clamp"] = dict(st["clamp"], T=Tf @ G)
+            else:
+                st[k] = Tf @ G
+
+    def arm_joints(self, qs, sec, gap=None, focus=None, extra=None):
+        """Play the arm through joint-space waypoints qs (rad, the first is where it is now or the next one), with
+        the same time per waypoint and easing at the two ends. Held objects follow. extra(t, st) edits other things."""
+        qs = [np.asarray(self.state["q"], float)] + [np.asarray(q, float) for q in qs]
+        d = np.array([0.0] + [float(np.max(np.abs(b - a))) + 1e-9 for a, b in zip(qs[:-1], qs[1:])])
+        s_knots = np.cumsum(d) / np.sum(d)
+        g0, f0 = self.state["gap"], np.asarray(self.state["focus"], float)
+
+        def fn(t, st):
+            e = ease(t)
+            k = min(int(np.searchsorted(s_knots, e, side="right")), len(qs) - 1)
+            k = max(k, 1)
+            u = (e - s_knots[k - 1]) / max(s_knots[k] - s_knots[k - 1], 1e-9)
+            st["q"] = qs[k - 1] + (qs[k] - qs[k - 1]) * min(max(u, 0.0), 1.0)
+            if gap is not None:
+                st["gap"] = lerp(g0, gap, e)
+            if focus is not None:
+                st["focus"] = lerp(f0, np.asarray(focus, float), e)
+            self._follow(st)
+            if extra is not None:
+                extra(t, st)
+        self.emit(max(1, int(round(sec * FPS))), fn)
+
+    def arm_line(self, T_end, sec, focus=None, extra=None):
+        """Move the flange in a straight line (and an even turn) to T_end (mm), each frame solved with
+        ur_reach_r.ik from the last, so the tool keeps to the line. Held objects follow."""
+        import ur_reach_r as U
+        from scipy.spatial.transform import Rotation, Slerp
+        T0 = S.flange_T(self.state["q"])
+        sl = Slerp([0, 1], Rotation.from_matrix([T0[:3, :3], T_end[:3, :3]]))
+        q_prev = [np.asarray(self.state["q"], float)]
+        f0 = np.asarray(self.state["focus"], float)
+
+        def fn(t, st):
+            e = ease(t)
+            T = np.eye(4)
+            T[:3, :3] = sl(e).as_matrix()
+            T[:3, 3] = (T0[:3, 3] + (T_end[:3, 3] - T0[:3, 3]) * e) / 1000.0
+            q, ep, eo = U.ik(T, q_prev[0], reg=0.05)
+            if ep > 1e-3 or eo > 1e-3:
+                raise RuntimeError(f"arm_line: IK off by {ep * 1000:.1f} mm")
+            q_prev[0] = q
+            st["q"] = q
+            if focus is not None:
+                st["focus"] = lerp(f0, np.asarray(focus, float), e)
+            self._follow(st)
+            if extra is not None:
+                extra(t, st)
+        self.emit(max(1, int(round(sec * FPS))), fn)
+
 
 def Tr(x, y, z):
     return S.Tr(x, y, z)
+
+
+def obj_T(st, key):
+    return st["clamp"]["T"] if key == "clamp" else st[key]
 
 
 # ------------------------------------------------------------------------------------------- the draft
@@ -138,8 +221,8 @@ def build():
     zc = K.Z_UPPER_JOINT
     sb.text("The catalog cup on the atomizer", "Adapter stays on the cone; the pot is the spool and its cap",
             close_title="Close-up: the upper clamp")
-    sb.state["callouts"] = [((0.0, -40.0, zc + 60.0), "upper clamp"), ((-450.0, -1050.0, 170.0), "UR10e base"),
-                            ((-1200.0, -1050.0, 30.0), "pot stand")]
+    sb.state["callouts"] = [((0.0, -55.0, zc), (40, -70), "upper clamp"), ((-450.0, -1050.0, 170.0), (40, -60), "UR10e"),
+                            ((-1200.0, -1050.0, 20.0), (-30, -80), "pot stand")]
     sb.hold(3.0)
     sb.state["callouts"] = []
     # 1. open the clamp

@@ -172,12 +172,9 @@ def stand_meshes(c):
     out = [plate]
     for key, (x, y, _z) in stand_nests(c).items():
         # a low locating ring round the lower clamp's band (Ø112): 3 mm tall, under the clamp's lug and hinge
-        ring = pv.Cylinder(center=(x, y, zt + 1.5), direction=(0, 0, 1), radius=66.0, height=3.0, resolution=64)
-        hole = pv.Cylinder(center=(x, y, zt + 1.5), direction=(0, 0, 1), radius=58.5, height=3.5, resolution=64)
-        try:
-            out.append(ring.triangulate().boolean_difference(hole.triangulate()))
-        except Exception:   # noqa: BLE001
-            out.append(ring)
+        ring = pv.CylinderStructured(center=(x, y, zt + 1.5), direction=(0, 0, 1), radius=[58.5, 66.0], height=3.0,
+                                     theta_resolution=72, z_resolution=2).extract_surface().triangulate()
+        out.append(ring)
     out.append(pv.Box((cx - 30, cx + 30, cy - 30, cy + 30, ZF, zt - t)))
     return out
 
@@ -208,17 +205,20 @@ def flange_T(q):
     return T
 
 
-def gripper_mesh(Tf, gap, finger_len=60.0):
-    """A Robotiq 2F-85 envelope on the flange frame Tf (mm): coupling, body and two fingers opening along the
-    flange's x, gap mm apart between the pads. Returns (body, fingers) PolyData in the machine frame."""
+def gripper_mesh(Tf, gap):
+    """The Robotiq 2F-85 with its coupling and a tool changer on the UR flange, as robot/cad_r.py's envelope (GRIP),
+    on the flange frame Tf (mm; z along the approach, x the closing direction): the flange plate 0-8 mm, the changer
+    8-38, the coupling 38-51.5, the body 51.5-136.5 (150 x 40), the fingers 136.5-202.5, gap mm apart between the pads.
+    Returns (body, fingers) PolyData in the machine frame."""
     import pyvista as pv
-    body = [pv.Cylinder(center=(0, 0, 10), direction=(0, 0, 1), radius=37.5, height=20, resolution=36),
-            pv.Box((-37, 37, -30, 30, 20, 120)), pv.Box((-48, 48, -20, 20, 120, 150))]
+    body = [pv.Cylinder(center=(0, 0, 4.0), direction=(0, 0, 1), radius=31.5, height=8.0, resolution=36),
+            pv.Cylinder(center=(0, 0, 23.0), direction=(0, 0, 1), radius=35.0, height=30.0, resolution=36),
+            pv.Cylinder(center=(0, 0, 44.75), direction=(0, 0, 1), radius=37.5, height=13.5, resolution=36),
+            pv.Box((-75, 75, -20, 20, 51.5, 136.5))]
     fingers = []
-    for s in (-1, 1):
-        x0 = s * (gap / 2)
-        x1 = s * (gap / 2 + 14)
-        fingers.append(pv.Box((min(x0, x1), max(x0, x1), -11, 11, 150, 150 + finger_len)))
+    for s_ in (-1, 1):
+        x0, x1 = s_ * (gap / 2 + 2.0), s_ * (gap / 2 + 18.0)
+        fingers.append(pv.Box((min(x0, x1), max(x0, x1), -11, 11, 136.5, 202.5)))
     b = pv.merge(body).transform(Tf, inplace=False)
     f = pv.merge(fingers).transform(Tf, inplace=False)
     return b, f

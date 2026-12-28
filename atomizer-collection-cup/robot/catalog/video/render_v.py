@@ -115,7 +115,7 @@ class View:
         body, fingers = S.gripper_mesh(S.flange_T(np.asarray(st["q"])), st["gap"])
         pl.add_mesh(body, color=S.GRIP_C, opacity=0.35 if self.close else 0.8, name="grip")
         pl.add_mesh(fingers, color=S.ALU, opacity=0.6 if self.close else 0.9, name="fingers")
-        if st.get("hand") is not None:
+        if st.get("hand"):
             pl.add_mesh(hand_mesh(st["hand"]), color=(0.92, 0.70, 0.56), opacity=0.6, name="hand",
                         smooth_shading=True)
         else:
@@ -128,19 +128,32 @@ class View:
         return self.pl.screenshot(None, return_img=True)
 
 
-def hand_mesh(T, r=46.0, z=-160.0):
-    """A person's two hands round a pot (ghost mittens), in the pot's frame T (mm): one each side (x = -/+), palms
-    in, at height z, r from the axis."""
+def mitten(T):
+    """One ghost hand in the frame T (mm): the palm's center at T's origin, the palm facing +x of T, the fingers
+    along +z of T and the forearm coming in along -z."""
     import pyvista as pv
+    palm = pv.ParametricEllipsoid(14, 40, 52)
+    thumb = pv.Cylinder(center=(10, -40, 12), direction=(0.3, -0.5, 0.8), radius=9, height=44, resolution=16)
+    wrist = pv.Cylinder(center=(-6, 0, -95), direction=(0, 0, 1), radius=24, height=90, resolution=20)
+    return pv.merge([palm, thumb, wrist]).transform(T, inplace=False)
+
+
+def hand_mesh(hands):
+    """A person's hands: hands is a list of (T, kind). kind 'pot': two hands round a pot whose frame is T, at mid
+    height, palms in; kind 'one': a single hand (mitten(T))."""
+    import pyvista as pv
+    S_ = S
     parts = []
-    for sx in (-1, 1):
-        palm = pv.ParametricEllipsoid(14, 42, 52).translate((sx * (r + 14), -8, z), inplace=False)
-        thumb = pv.Cylinder(center=(sx * (r + 6), -50, z + 18), direction=(0, 1, 0.5), radius=9, height=46,
-                            resolution=16)
-        wrist = pv.Cylinder(center=(sx * (r + 22), -40, z - 70), direction=(0.1 * sx, -0.4, -1), radius=24,
-                            height=90, resolution=20)
-        parts += [palm, thumb, wrist]
-    return pv.merge(parts).transform(T, inplace=False)
+    for T, kind in hands:
+        if kind == "pot":
+            z = (S_.K.Z_SPOOL_TOP + S_.K.Z_SPOOL_BOT) / 2
+            r = S_.K.SPOOL["od"] / 2 + 14.0
+            for sx in (-1, 1):
+                H_ = S_.Tr(sx * r, 0.0, z) @ (S_.Rz(180.0) if sx > 0 else np.eye(4))
+                parts.append(mitten(T @ H_))
+        else:
+            parts.append(mitten(T))
+    return pv.merge(parts)
 
 
 # ------------------------------------------------------------------------------------------- composing
@@ -197,13 +210,19 @@ def compose(img_l, img_r, st):
     while size > 26 and d.textlength(st.get("why", ""), font=font(size)) > W - 36 - x:
         size -= 2
     d.text((x, y0 + 104), st.get("why", ""), font=font(size), fill=(205, 208, 214))
-    # 3-D callouts (already projected to the wide view's pixels)
-    for (px, py), txt in st.get("callouts_px", []):
-        fl = font(26, True)
-        tw = d.textlength(txt, font=fl)
-        py += HEAD
-        d.rounded_rectangle([px - 6, py - 4, px + tw + 8, py + 34], radius=8, fill=(255, 255, 255))
-        d.text((px, py), txt, font=fl, fill=(30, 30, 30))
+    # 3-D callouts (already projected to the views' pixels): a dot on the point, a leader and a label
+    for key, x_off in (("callouts_px", 0), ("callouts_close_px", VW_L)):
+        for (ax, ay), (lx, ly), txt in st.get(key, []):
+            fl = font(26, True)
+            tw = d.textlength(txt, font=fl)
+            ax, lx = ax + x_off, lx + x_off
+            ay, ly = ay + HEAD, ly + HEAD
+            d.line([(ax, ay), (lx, ly + 15)], fill=(40, 40, 40), width=3)
+            d.ellipse([ax - 6, ay - 6, ax + 6, ay + 6], fill=(40, 40, 40))
+            x0 = lx if lx >= ax else lx - tw - 14
+            d.rounded_rectangle([x0 - 6, ly - 4, x0 + tw + 8, ly + 34], radius=8, fill=(255, 255, 255),
+                                outline=(40, 40, 40), width=2)
+            d.text((x0, ly), txt, font=fl, fill=(30, 30, 30))
     # a panel over both views (the opening and closing cards): a title and a few lines, fading in with st["panel_a"]
     pan = st.get("panel")
     if pan:
@@ -222,6 +241,12 @@ def compose(img_l, img_r, st):
             do.text((x0 + 60, y_0 + 104 + 58 * k), ln, font=fl, fill=(45, 45, 45, int(255 * a)))
         im = Image.alpha_composite(im.convert("RGBA"), ov).convert("RGB")
     return im
+
+
+def callouts_px(pl, items):
+    """[(point px, label px, text)] for callouts given as (xyz, (dx, dy) label offset in px, text)."""
+    pts = project(pl, [p for p, _, _ in items])
+    return [((x, y), (x + dx, y + dy), t) for (x, y), (_, (dx, dy), t) in zip(pts, items)]
 
 
 def project(pl, pts):
@@ -253,10 +278,11 @@ def render_frames(rng=None):
         vl.update(st)
         il = vl.shot()
         if st.get("callouts"):
-            px = project(vl.pl, [p for p, _ in st["callouts"]])
-            st["callouts_px"] = [((x + 14, y - 16), t) for (x, y), (_, t) in zip(px, st["callouts"])]
+            st["callouts_px"] = callouts_px(vl.pl, st["callouts"])
         vr.update(st)
         ir = vr.shot()
+        if st.get("callouts_close"):
+            st["callouts_close_px"] = callouts_px(vr.pl, st["callouts_close"])
         compose(il, ir, st).save(FRAMES / f"f{i:05d}.png", compress_level=1)
         if (i - a) % 60 == 0:
             print(f"frame {i} of {a}-{b} ({time.time() - t0:.0f} s)", flush=True)
