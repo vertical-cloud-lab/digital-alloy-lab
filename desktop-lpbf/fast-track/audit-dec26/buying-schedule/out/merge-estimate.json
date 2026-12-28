@@ -1,0 +1,57 @@
+{
+ "adds_missing_usd": 2108.06,
+ "board_usd": 406.92,
+ "adds_later_or_wait_usd": 195.0,
+ "adds_now_or_soon_usd": 1506.14,
+ "cut_lines_usd": 2937.09,
+ "cut_lines": [
+  38,
+  102,
+  120,
+  121,
+  122,
+  123,
+  173,
+  178,
+  182,
+  183,
+  184,
+  185,
+  197,
+  246,
+  249,
+  252,
+  258,
+  288,
+  322,
+  329,
+  330,
+  331,
+  332,
+  333,
+  344,
+  345,
+  389,
+  398
+ ],
+ "cut_by_two_prs_usd": 480.0,
+ "qty_changes": [
+  {
+   "line": 243,
+   "why": "argon cylinders: one, not two, until the industrial hygienist allows a manifold (PRs 562 and 517)",
+   "saves": 200.0
+  },
+  {
+   "line": 274,
+   "why": "plug lockouts: one, not two (PR 506: Facilities' lockable disconnect locks the laser)",
+   "saves": 20.0
+  },
+  {
+   "line": 39,
+   "why": "2-1/2 in. bar for the light-port blocks: 3 in., not 7 (PR 517)",
+   "saves": 19.24
+  }
+ ],
+ "qty_changes_usd": 239.24,
+ "net_usd": -1475.19
+}

@@ -2,94 +2,111 @@
 
 Issue 667. Audited: the Jan 4 list (`shop/out/jan4.csv`) and the cap plan (`budget-35k/`) at PR 294's head,
 `499a3a4`, with the open FT-1 PRs at the commits the issue names, and Sterling's note of Dec 26 for what the repo
-does not have yet. Written Dec 28, 2026. This is a report: nothing in the design, the list or any other PR was
-changed.
+does not have yet. Written Dec 28-29, 2026 (UTC). This is a report: nothing in the design, the list or any other
+PR was changed.
 
-**Status of this file: the cold pass.** Sections 1 to 7 were written before any earlier review was opened.
-Section 8 (the comparison with the earlier reviews) is added after this version is pushed.
+**How it was written.** Sections 1 to 7 were first written and pushed cold (commit `f9ea45dc`, 22:54 UTC), before
+any earlier review was opened. The earlier reviews were then read, the findings labeled against them (section 9),
+and four findings corrected or added; each change from the cold version is marked "after the cold pass".
 
-**In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in
-section 9 are made. As it stands it would order three interlock parts that will not arrive before summer, leave
-out the powder, and land over the cap.
+**In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
+are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
+backordered to Jan 29 and a chamber window with no ship date; it leaves out the powder and 39 lines from open PRs;
+and it lands over the cap.
 
 ## 1. What was checked, and how
 
 | question | how it was checked | where the evidence is |
 |---|---|---|
-| Is each line in stock and correctly priced? | Digi-Key and Mouser lines through the makers' APIs with a reader written for this audit (`checks/dk_mouser_read.py`); every other vendor's line by reading the vendor's own product page on Dec 28 (two helper agents, one row a list line), with spot re-reads by me | `out/dk-*.jsonl`, `out/mouser-*.jsonl`, `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, joined in `out/line-check.csv` |
+| Is each line in stock and correctly priced? | Digi-Key and Mouser lines through the makers' APIs with a reader written for this audit (`checks/dk_mouser_read.py`); every other vendor's line by reading the vendor's own product page on Dec 28 (helper agents, one row a list line), with re-reads by me of the lines behind each should-fix | `out/dk-*.jsonl`, `out/mouser-*.jsonl`, `out/vendor-reads-*.csv`, `out/vendor-notes-*.md`, joined in `out/line-check.csv` |
 | Is each line still needed, and the right part? | the line's own text and note against the page it points to; against Sterling's Dec 26 note; against the picks and cuts on the open PRs | `checks/verdicts.csv`, `out/line-check.csv`, `out/open-pr-lines.csv` |
-| Is anything missing? | a search of the list for every buy on the open PRs (`checks/open_pr_lines.py`), for the powder, and for what the scan controller's bench list needs | `out/open-pr-lines.csv`, section 4 |
-| Does it fit under $35,000? | the list added up again from the CSV, plus what it leaves out, with nothing taken from `budget-35k`'s scripts (`checks/budget_check.py`) | `out/budget.md`, section 5 |
+| Is anything missing? | a search of the list for every buy on the open PRs (`checks/open_pr_lines.py`), for the powder, and for what the scan controller's bench list and the control program need | `out/open-pr-lines.csv`, section 4 |
+| Does it fit under $35,000? | the list added up again from the CSV, plus what it leaves out, less every cut an open PR has decided, counted once at the level of list lines (`checks/budget_check.py`, `checks/merge_estimate.py`); nothing taken from `budget-35k`'s scripts | `out/budget.md`, `out/merge-estimate.md`, section 5 |
 | What sets first tracks and first tensile bars? | an activity network written for this audit (`checks/schedule_model.py`); it imports none of the repo's schedule scripts and takes only the design's inputs (which step needs which part, hours a step, each row's lead) | `out/schedule.md`, `out/schedule.json`, section 6 |
+| Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
 
 Line numbers below are lines of `shop/out/jan4.csv` at `499a3a4` (the header is line 1).
 
 What could not be checked:
 
-- **Prices that need a login or a quote:** Swagelok (7 lines), the local argon supplier, Boss Laser's freight, and
-  anything the list itself calls an estimate with no vendor (39 lines, $1,108). They are marked "not read" or "no
-  price shown" in `out/line-check.csv`.
+- **Prices that need a login, a quote or an upload:** Swagelok (7 lines), the local argon supplier, Boss Laser's
+  freight, the cut pieces at SendCutSend and OSH Cut (34 lines, $1,644), and the 39 lines with no vendor. They are
+  marked "not read" or "no price shown" in `out/line-check.csv`.
 - **Whether the list was approved in ME Orders by Dec 23**, as its summary asks, and what has been bought since the
   ledger of Dec 22 beyond what Sterling's note says. The repo has no record after Dec 23.
-- **What the five Dec 28 deliveries look like.** The laser's rear panel, the head's connectors and the Wiegmann
-  box's studs decide about a dozen lines (section 3.3); none could be seen.
+- **Whether two cancellations went through:** the backordered Saginaw box and the scan controller order that
+  JLCPCB was asked on Dec 26 to cancel. If either fails, the plan pays for a part it no longer uses (about $700 and
+  about $600).
+- **What the Dec 28 deliveries look like.** The laser's rear panel, the head's connectors and the Wiegmann box's
+  studs decide about a dozen lines (section 3.4); none could be seen.
 - **Tariffs.** Digi-Key's API flags 10 of its 13 lines as tariffed but gives no amount.
+- **Stock counts** at 80/20, McMaster, Bolt Depot and Speedy Metals: their pages show none.
 
 ## 2. Findings
 
 No finding here is rated must-fix: nothing in the buying or the schedule can by itself hurt someone or damage
-the laser or the head. Eleven are should-fix (each costs a week or about $500 if left), and the rest are later.
-Each should-fix was confirmed a second, independent way; the second way is named in its row.
+the laser or the head. Fifteen are should-fix (each costs a week or about $500 if left), and three are later.
+Each should-fix was confirmed a second, independent way; the second way is named in its entry.
 
-| id | rating | finding | fix by |
-|---|---|---|---|
-| B1 | should-fix | Three interlock-station parts on the list have no stock anywhere read, with a 27-week factory lead | before the list is approved (Jan 3) |
-| B2 | should-fix | Nine AutomationDirect lines are backordered into late January, the two safety contactors among them | Jan 3 |
-| B3 | should-fix | The list leaves out the buys and cuts of four open PRs, 39 lines in all | Jan 3 |
-| B4 | should-fix | The build powder is on no list | Jan 3 |
-| B5 | should-fix | Seventeen lines would be ordered as written although their own notes, or a decision elsewhere in the repo, say not to | Jan 3 |
-| B6 | should-fix | The Wiegmann box replaced the Saginaw; six lines and one cut piece still assume the Saginaw | when the box lands (about Dec 30) |
-| B7 | should-fix | Facilities' 208 V receptacle has no date, and the laser's 30-day guarantee ends about Jan 27 | ask this week |
-| B8 | should-fix | Round 6 and the head's two 15 V supplies are not ordered; as planned the head is first driven one working day before its return window closes | on a card by Dec 30 |
-| B9 | should-fix | The plan is over the cap: about $600 as listed, $1,500 with the powder, $2,300 to $3,100 with shipping, tax and tariffs | Jan 3 |
-| B10 | should-fix | 39 lines have no vendor, and three of them sit on the S1 path with negative slack on the list's own dates | Jan 3 |
-| B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | Jan 3 |
-| B12 | later | Wrong parts and changed prices on smaller lines (section 3.2) | with the order |
-| B13 | later | The office would place about 67 vendor orders on one day | with the order |
-| B14 | later | The tensile bars' second cylinder needs the industrial hygienist's answer by about Jan 25 | Jan 11 |
-| B15 | later | `scripts/vendor_api.py digikey` fails: the stored Digi-Key id and secret each carry one stray leading character | any time |
+| id | rating | finding | against the earlier reviews | fix by |
+|---|---|---|---|---|
+| B1 | should-fix | Three interlock-station parts on the list are out of stock at the distributors, with a 27-week factory lead | key switch and box known, still on the list; E-stop new | before the list is approved (Jan 3) |
+| B2 | should-fix | Nine AutomationDirect lines are backordered into late January, the two safety contactors among them | new | Jan 3 |
+| B3 | should-fix | The list leaves out the buys and cuts of four open PRs, 39 lines in all | id clash known; the missing lines new | Jan 3 |
+| B4 | should-fix | The build powder is on no list | known and still open | Jan 3 |
+| B5 | should-fix | Seventeen lines would be ordered as written although their own notes, or a decision elsewhere in the repo, say not to | known in prose, still open in the CSV | Jan 3 |
+| B6 | should-fix | The Wiegmann box replaced the Saginaw; six lines and one cut piece still assume the Saginaw | new | when the box lands (about Dec 30) |
+| B7 | should-fix | Facilities' 208 V receptacle has no date, and the laser's 30-day guarantee ends about Jan 27 | known and still open | ask this week |
+| B8 | should-fix | Round 6 and the head's ±15 V supply are not ordered; ordered Jan 4, the head is first driven one to five working days before its return window closes | known and still open; dates new | on a card by Dec 30 |
+| B9 | should-fix | Over the cap: about $600 as listed, about $3,300 with what the list lacks, and at the cap only with every cut the open PRs have decided | known, larger now | Jan 3 |
+| B10 | should-fix | 39 lines have no vendor, and three of them sit on the S1 path | known and still open | Jan 3 |
+| B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | new | Jan 3 |
+| B14 | should-fix | FT-1's first argon cylinder is a third in the booth and waits on the industrial hygienist; nobody has a date | in two PRs' notes, on no gate list | ask this week |
+| B16 | should-fix | The chamber window on the list has no stock and no ship date; its fallback is the last unit | a watch item, now triggered | this week |
+| B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14 | known and still open | this week |
+| B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 |
+| B12 | later | Wrong parts, pack sizes and changed prices on smaller lines (section 3.3) | new | with the order |
+| B13 | later | The office would place about 67 vendor orders on one day | new | with the order |
+| B15 | later | `scripts/vendor_api.py digikey` fails: the stored Digi-Key id and secret each carry one stray leading character | new | any time |
 
-### B1. Three interlock-station parts cannot be had in January (should-fix)
+### B1. Three interlock-station parts cannot be had from the distributors (should-fix)
 
 - **Place:** `shop/out/jan4.csv` lines 246 (IDEC FB3W-413Z station box), 252 (IDEC HW1K-2PB11 key switch), 254
   (IDEC XW1E-BV403M-R E-stop), PR 294 at `499a3a4`.
-- **What goes wrong:** the list gives the key switch and the E-stop "lead 2-4 working days" from IDEC and nine
-  working days of slack. Both are out of stock at both distributors read; Digi-Key gives a 27-week factory lead for
-  each, and Mouser 149 days for the E-stop. The box's line still names Digi-Key and FB3W-413Z as the thing to buy, although its own
-  note says Digi-Key has a 27-week lead. S2a ("interlocks wired and proven") cannot close without the station, and
-  nothing after S2a can run: no full power, no first tracks. The laser's guarantee ends about Jan 27 (B7), so a
-  late station also means the laser is never proven at power inside it.
-- **How I know:** data, read Dec 28 22:22-22:35 UTC through both makers' APIs (`out/dk-list-rows.jsonl`,
-  `out/dk-cross.jsonl`, `out/mouser-cross.jsonl`): HW1K-2PB11 0 and 0; XW1E-BV403M-R 0 and 0; FB3W-413Z 0 and 0.
-  In my schedule model, ordering the station as listed moves first tracks by 124 working days; the realistic cost,
-  if the backorder is noticed a few days after Jan 4 and a substitute is approved and ordered, is one to two weeks.
-- **Second way:** two independent distributors agree, and PR 506 (`2837a3a`, Dec 18) found the same for the key
-  switch on its own ("none in stock, 27 weeks") and chose substitutes. Those substitutes never reached the list
+- **What goes wrong:** the list gives the key switch and the E-stop "lead 2-4 working days" and nine working days
+  of slack. The box's line still names Digi-Key and FB3W-413Z as the thing to buy, although its own note says
+  Digi-Key has a 27-week lead. S2a ("interlocks wired and proven") cannot close without the station, and nothing
+  after S2a can run: no full power, no first tracks.
+- **How I know (read Dec 28, 22:22 to 22:45 UTC):**
+
+  | part | Digi-Key | Mouser | others read | the list's vendor |
+  |---|---|---|---|---|
+  | key switch HW1K-2PB11 | 0, 27 weeks | 0 | Master Electronics 0 (13 weeks), Sager 0, Newark 0 | IDEC's own store: $247.52 (list $235.61), stock count not shown without a click |
+  | E-stop XW1E-BV403M-R | 0, 27 weeks | 0, 149 days | Master Electronics 2 at $82.70; an aggregator shows 10 at one more seller | IDEC's own store: $83.47 (list $79.46), count not shown |
+  | box FB3W-413Z | 0, 27 weeks | 0 | an aggregator shows 23 at RS at $54.61 | Digi-Key (the line's vendor cell) |
+
+  In my schedule model, the station ordered as listed and never chased moves first tracks by 124 working days. If
+  the backorder is caught a week after Jan 4 and substitutes are ordered then, first tracks do not move (the
+  station has 5 working days of float); caught two weeks late, they move a week.
+- **Second way:** two distributors' APIs agree on all three, and PR 506 (`2837a3a`, Dec 18) found the same for the
+  key switch on its own ("none in stock, 27 weeks") and chose substitutes. Those substitutes never reached the list
   (B3).
+- **After the cold pass:** the cold version said "no stock anywhere read". That was too strong for the E-stop (two
+  at Master Electronics) and the box (RS, through an aggregator). The key switch has none at any of the five
+  distributors read.
 - **Smallest fix:** change three lines before the list is approved. Key switch: PR 506's pick, Schneider XB5AG21
   with two ZBE101 contact blocks (in stock Dec 28: 26 at Digi-Key, 27 at Mouser, about $90 and $12 each). E-stop:
-  the same IDEC family in stock, XW1E-BV404M-R (4 NC; 603 at Digi-Key, $60.27) or XW1E-BV402M-R (2 NC; 423,
-  $50.65). Station box: one that shows stock on the day it is ordered. PR 506 wants the 5-hole FB3W-512Z "at RS";
-  it is also at zero at Digi-Key and Mouser, and I could not read RS's US stock, so confirm it or pick another
-  22 mm 5-hole box.
-- **Who:** Sterling picks; the interlock audit should confirm the contact count each substitute needs (see
-  section 7). **By:** before the list is approved, Jan 3 at the latest.
+  the two at Master Electronics, or the same IDEC family in stock, XW1E-BV404M-R (4 NC; 603 at Digi-Key, $60.27)
+  or XW1E-BV402M-R (2 NC; 423, $50.65). Station box: name RS on the line and confirm stock on the day; PR 506
+  wants the 5-hole FB3W-512Z from RS (it is at zero at Digi-Key and Mouser).
+- **Who:** Sterling picks; the interlock audit should confirm the contact count each substitute needs (section 8).
+  **By:** before the list is approved, Jan 3 at the latest.
 
 ### B2. Nine AutomationDirect lines are backordered, the two safety contactors among them (should-fix)
 
 - **Place:** lines 317 (two WEG CWBS12-33-30C03 safety contactors, K1 and K2: earliest Jan 29), 260 (PATLITE
   signal tower: Jan 19), 185 (14/3 SJOOW cord: Jan 29), 193 and 194 (M20 and M25 cable glands: Jan 20), 189 and
-  192 (wire: Jan 26), 123 (DN-LA100 tags: Jan 15), 124 (DN-G10-10: delayed).
+  192 (wire: Jan 26), 123 (DN-LA100 tags: Jan 15), 124 (DN-G10-10: delayed to Dec 30).
 - **What goes wrong:** the list gives each "lead 1-2" or "2-4 working days". K1 and K2 are needed for the bed heat
   at F0b, about Jan 22 in my model; waiting for Jan 29 moves first tracks by 5 working days. If the cabinet waits
   for its cord, wire and glands, 9.
@@ -97,10 +114,12 @@ Each should-fix was confirmed a second, independent way; the second way is named
   `checks/schedule_model.py` (the two "backorder" what-ifs).
 - **Second way:** I re-read the contactor's page myself in a separate fetch: "Backordered", "180 more, earliest
   1/29/2027", $120.00.
-- **Smallest fix:** for each of the nine, name an in-stock equal before the order goes in. The glands and wire
-  have many; PR 500 already replaces the 14/3 cord with 12/3 (H11131203-1) and PR 506 defers the tags. K1 and K2
-  need a deliberate pick: a safety contactor with mirror contacts and a 24 VDC coil that is in stock (the bed-heat
-  audit should confirm the rating).
+- **Smallest fix:** for each of the nine, name an in-stock equal before the order goes in. For K1 and K2 the same
+  family's 18 A unit, **CWBS18-33-30C03** (24 VDC coil, the same 3 NO + 3 NC safety auxiliaries), showed "34
+  Available" at $137.00 on Dec 28, and the 9 A CWBS9-33-30C03 "50 Available" at $108.00 (my reads of both pages;
+  the 25 A unit is backordered to Jan 29 too). The 18 A unit costs $34 more for the pair; the bed-heat audit should
+  confirm it for the heater bus. The glands and wire have many equals; PR 500 already replaces the 14/3 cord with
+  12/3 (H11131203-1) and PR 506 defers the tags.
 - **Who:** whoever maintains the list, with Sterling's OK on K1 and K2. **By:** Jan 3.
 
 ### B3. The list leaves out the buys and cuts of four open PRs (should-fix)
@@ -113,15 +132,17 @@ Each should-fix was confirmed a second, independent way; the second way is named
   (the list's 12-core is six cores short, PR 506), 17 double-level terminal blocks, the START button, the flow-cap
   orifice, the 40 psig line relief, the box's pressure gauge and its tap, the purge branch, the F1 heater-bus
   breaker and its 10 AWG lead (PR 500, in no BOM row), the chiller's hookup fittings, and the tall module's seals,
-  plugs, hopper and guard (PR 562). In the other direction the list buys what a PR has replaced or cut: the
-  200 mm ball screw that PR 562 found too short (line 374), 150 mm rails (375), the piston brackets (344, 389),
-  the breakers FAZ-C20-2-NA and FAZ-C6-1-NA-SP (lines 183, 184) where PR 500 names FAZ-C15-2-NA-L and
-  FAZ-C6-1-NA-L-SP, and the IDEC parts of B1. Each PR passes the cap alone against its own base; nobody has added the four together, and two of them
-  count the same $680 cut.
+  plugs, hopper and guard (PR 562). In the other direction the list buys what a PR has replaced or cut: 28 lines,
+  $2,937 (`out/merge-estimate.md`), among them the 200 mm ball screw that PR 562 found too short (line 374), the
+  piston brackets (344, 345, 389), the breakers FAZ-C20-2-NA and FAZ-C6-1-NA-SP (lines 183, 184) where PR 500
+  names FAZ-C15-2-NA-L and FAZ-C6-1-NA-L-SP, and the IDEC parts of B1.
+- **Added together for the first time:** applied to the list line by line, the four PRs add $1,701 (without the
+  board) and take off $3,176, a net of about $1,500 less. Each PR passes the cap alone against its own base;
+  PRs 562 and 517 both count the same $680 cut.
 - **The add ids collide.** PR 506 and PR 562 both use A40 to A53, for different parts; PR 517 reuses A32 and A33;
   and PR 294 has since given A30 to A41 to other things again. A merge by id would silently lose lines.
 - **How I know:** measured on the files (`checks/open_pr_lines.py`: by part number over the whole list, and by
-  id).
+  id; `checks/merge_estimate.py`: each decision matched to list lines by its BOM id).
 - **Second way:** a plain text search of `jan4.csv` for 25 of the PRs' part numbers and names: 20 are absent
   (among them L602018, FAZ-B20, XB5AG21, FB3W-512Z, D4NS-4CF, 3044636, Magnehelic, O'Keefe, 3190K809, 4084T66).
 - **Smallest fix:** one pass that renumbers the PRs' adds, merges their adds and decisions into PR 294's plan, and
@@ -132,17 +153,19 @@ Each should-fix was confirmed a second, independent way; the second way is named
 
 ### B4. The build powder is on no list (should-fix)
 
-- **Place:** `shop/out/jan4.csv` (no line); `budget-35k/` on PR 294 (no row); PR 517 `supply/README.md` section 1
-  names it: 10 kg of AlSi10Mg, 20-63 µm, $830 plus about $100 of hazmat freight, in stock on Dec 17.
+- **Place:** `shop/out/jan4.csv` (no line); `budget-35k/` on PR 294 (no row). PR 517's `supply/README.md` section
+  1 names it: 10 kg of AlSi10Mg, 20-63 µm, $830 plus about $100 of hazmat freight, in stock on Dec 17. PR 517
+  holds it in "wait" on one question: where EHS lets 22 lb of aluminum powder be kept.
 - **What goes wrong:** FT-0's first tracks need powder. If nobody adds it and it is missed at the readiness check,
-  first tracks move 6 working days in my model. PR 517 also says to ask EHS first where a hazmat parcel may be
-  delivered; that question has no owner or date either.
+  first tracks move 6 working days in my model. The EHS question has no owner or date.
 - **How I know:** measured (a search of the list and of PR 294's plan for the powder, its maker, its seller and
-  "AlSi": nothing). The 1 kg bottle the cap plan mentions is the atomizer's.
+  "AlSi": nothing).
 - **Second way:** PR 517's own gap table says the same in its row 1.0091: "the build powder isn't on any order
   list".
-- **Smallest fix:** add the line, and ask EHS the delivery question the same day. **Who:** Sterling. **By:**
-  Jan 3; the EHS question this week.
+- **After the cold pass:** the cold version said a 1 kg bottle in the cap plan "is the atomizer's". I could not
+  support that and have removed it.
+- **Smallest fix:** add the line, and ask EHS the storage and delivery question the same day. **Who:** Sterling.
+  **By:** Jan 3; the EHS question this week.
 
 ### B5. Seventeen lines would be ordered as written although the repo says not to (should-fix)
 
@@ -157,9 +180,9 @@ Each should-fix was confirmed a second, independent way; the second way is named
   | 22 | laser cord, L6-20P to C13 | "HOLD until Facilities answers" (B7) |
   | 156, 157 | CW-6000 chiller and freight, $1,645 | only on Boss's written word that it is the 110 V version, and Sterling's OK to go further over the cap; Boss's page on Dec 28 names no version |
   | 246 | FB3W-413Z at Digi-Key | "buy the in-stock box instead" (B1) |
-  | 243 | two argon cylinders | `budget-35k/t3.md`: buy one until the industrial hygienist allows a second |
+  | 243 | two argon cylinders | `budget-35k/t3.md`: buy one until the industrial hygienist allows a second (and see B14) |
   | 322, 329-333 | two-cylinder header set, $480 | the same hold |
-  | 102 | workbench, $769, freight | PR 562: use the bench already in CB 154 if it passes its checks |
+  | 102 | workbench, $769, freight | PR 562: use the bench already in CB 154 if it passes its checks (but see section 9: the lab inventory says those benches are in use) |
   | 173 | isopropyl alcohol, carton of 12, $139 | PR 517: one pint, $9 |
   | 398 | paint cans, carton of 34, $156 | PR 517: six cans, $52 |
 
@@ -190,54 +213,85 @@ Each should-fix was confirmed a second, independent way; the second way is named
 ### B7. Facilities' 208 V receptacle has no date (should-fix)
 
 - **Place:** line 22 and its note; `budget-35k/bought.csv` row L1 ("30-day guarantee from delivery"). No file at
-  `499a3a4` records an answer from Facilities, a work-order date or an owner.
-- **What goes wrong:** the laser needs a 208 V receptacle that the room does not have. In my model it has 5
-  working days of float against an assumed Jan 11; a receptacle on Jan 25 moves first tracks 4 working days, one
-  on Feb 8 moves them 14. The laser was due Dec 28, so its guarantee ends about Jan 27: in the base case full
-  power is first reached Jan 21, four working days inside it; in the high case Jan 29, two days after it. The
-  cord (line 22) also waits on which receptacle is fitted.
+  `499a3a4` records a date from Facilities.
+- **What goes wrong:** the laser needs a 208 V circuit that the room does not have. In my model it has 5 working
+  days of float against an assumed Jan 11; a receptacle on Jan 25 moves first tracks 4 working days, one on Feb 8
+  moves them 14. The laser was due Dec 28, so its guarantee ends about Jan 27: in the base case full power is
+  first reached Jan 21, four working days inside it; in the high case Jan 29, two days after it. The cord (line
+  22) also waits on which receptacle is fitted, and the chiller's 120 V circuit is on the same work order.
 - **How I know:** calculated in `checks/schedule_model.py` (float table, "Facilities" what-ifs, window table).
 - **Second way:** by hand from the list's own dates: S2 full power needs S1 done and the box and interlocks
   proven; the list's middle case has S2 on Jan 25 with the receptacle assumed, two days before Jan 27.
-- **Smallest fix:** ask Facilities this week for a date and the receptacle type, and write both into the plan. If
-  the date is after about Jan 18, ask the seller to extend the guarantee, or plan a short power check as soon as
-  water, eyewear and the Laser Safety Officer's approval allow. **Who:** Sterling. **By:** Dec 30.
+- **After the cold pass:** the cold version said the receptacle had no owner. The Dec 19 shop review records that
+  Facilities walked the room on Dec 17, called the circuit "about $1,000 and a day of work" and "feasible before
+  the end of the year", and that Sterling's work order went in on Dec 17-18. What is still missing is the date
+  and the receptacle type.
+- **Smallest fix:** ask Facilities this week for the install date and the receptacle type, and write both into the
+  plan. If the date is after about Jan 18, ask the seller to extend the guarantee, or plan a short power check as
+  soon as water, eyewear and the Laser Safety Officer's approval allow. **Who:** Sterling. **By:** Dec 30.
 
-### B8. Round 6 and the head's 15 V supplies (should-fix)
+### B8. Round 6 and the head's ±15 V supply (should-fix)
 
 - **Place:** `budget-35k/bought.csv` rows A30 ("re-order pending") and L6 ("pending"); list line 11 (the two
   HDR-150-15, still "only if the Dec 18 order did not go through"); round 6 on PR 653 (`43c39a4`), "nothing is
   ordered". Sterling's note: neither is bought.
-- **What goes wrong:** the list's dates assume the board lands Jan 4-7 and passes its bench gate Jan 12. Ordered
-  Jan 4, round 6 is in hand about Jan 15 and through its bench list about Jan 20, so the scan head is first driven
-  on Jan 20. The head's return window closes Jan 21-25 (line 11's note). That is one working day of margin in the
-  base case and minus five in the high case. The board's order date has one working day of float before it moves
-  first tracks: ordered a week late, first tracks move 4 working days. If round 6 fails its bench gate and needs
-  another spin, the factory's new-year shutdown (Chinese New Year is Feb 6, 2027) sits in the way: I assumed 25
-  more working days, which moves first tracks to early March. The supplies have a 17-19 week factory lead and
-  stock in the tens at two distributors.
+- **What goes wrong:**
+  - The list's dates assume the board lands Jan 4-7 and passes its bench gate Jan 12. Ordered Jan 4, round 6 is
+    in hand about Jan 15 and through its bench list about Jan 20, so the scan head is first driven on Jan 20.
+  - The head's return window closes Jan 21-25 on the list's dates (from a Dec 24 delivery estimate), or about
+    Jan 27 if it was delivered on Dec 28 as Sterling's note says. That is one to five working days of margin in
+    the base case and none in the high case (Jan 28). The f-theta lens, in hand since Dec 23, has the same test
+    and a window that closes about Jan 22.
+  - The board's order date has one working day of float before it moves first tracks: ordered a week late, first
+    tracks move 4 working days.
+  - If round 6 fails its bench list once, the re-spin meets the factory's new-year holiday (New Year's Day is
+    Feb 6, 2027). With the first order on Jan 4, first tracks move 15 working days if the re-spin runs at the
+    holiday pace and 28 if it is held to the first day back. With the first order on Dec 29, the re-spin clears
+    the factory before the holiday and first tracks move 11. JLCPCB had posted no 2027 notice by Dec 28; the
+    holiday dates are by analogy with its 2025 notice (Jan 23 to Feb 4 around a New Year's Day of Jan 29, standard
+    boards "about 2 days longer", parts on pre-order held), and are an assumption.
+  - The supply itself is an open question. PR 653's system review (S9) found the HDR-150-15's rated ripple, 120 mV
+    peak to peak, against 10 mV in the manual of a sibling head, and asks for a low-ripple supply or filters. The
+    HDR-150-15 has a 17-19 week factory lead and stock in the tens at two distributors.
 - **How I know:** calculated in `checks/schedule_model.py` (window table; "round 6" what-ifs). Stock read Dec 28:
-  HDR-150-15 19 at Digi-Key, 38 at Mouser, 165 at Master Electronics, all $37.60.
+  HDR-150-15 19 at Digi-Key, 38 at Mouser, 165 at Master Electronics, all $37.60; a linear ±15 V supply, Bel
+  HCC15-3-AG (3 A), 235 at Digi-Key at $326.52 (`out/dk-15v-options.jsonl`). The ripple figures are the system
+  review's reading of the two makers' documents; I did not re-read them.
 - **Second way:** by hand: Jan 4 plus 9 working days (the ledger's "7-10 working days after the new order", plus
   the two confirmations the order form asks for) is Jan 15; two days of bench work across the Jan 18 holiday ends
   Jan 20.
-- **Smallest fix:** order round 6 and the two supplies on a card this week. With the supplies, the cables and the
-  frame also on a card, the head's first driven test moves to about Jan 15, and a failed board is known a week
-  sooner. The bench list also needs a second Pico and the J1, J3 and J4 plugs (lines 23, 261, 262: in stock at
-  Digi-Key, $1.81, $4.19 and $5.24); put them on the same card order. **Who:** Sterling. **By:** Dec 30.
+- **Smallest fix:** this week, on a card: order round 6; decide the head's supply (the HDR pair with filtering, or
+  the linear unit for about $250 more) and order it; and put what connects to the board on the same order: the J1,
+  J3 and J4 plugs (lines 23, 261, 262: Phoenix 1757019, 1803594, 1803604, in stock at Digi-Key at $1.81, $4.19 and
+  $5.24), two Pico 2 boards for the heartbeat adapter and the bench list (17,785 in stock at $6.12; on no list),
+  the DB-25 connectors for the XY2-100 cable (line 27, no vendor), and the USB to RS-232 cable for the laser
+  (PR 506's FTDI US232R-100-BULK, 631 in stock at $26.80; on no list). With the supplies, cables and frame also on
+  a card, the head's first driven test moves to about Jan 15, and a failed board is known a week sooner.
+- **Who:** Sterling. **By:** Dec 30.
 
 ### B9. Over the cap (should-fix)
 
-Section 5 has the arithmetic. As the list has it the plan is about $600 over; with the powder about $1,500 over;
-with shipping, tax and tariffs, which no row carries, $2,300 to $3,100 over. Cuts the repo has already decided
-or offered, none applied to the list, come to about $2,700. Taking all of them lands within about $400 of the cap
-either way, so the chiller choice and the bench decide it.
+Section 5 has the arithmetic.
 
-- **How I know:** calculated (`checks/budget_check.py`, from the CSV and the ledger).
+- **What goes wrong:** as the list has it the plan is about $600 over. With what the machine needs and the list
+  lacks (the powder, the open PRs' 36 lines for now, and prices as read on Dec 28) it is about $3,300 over, and
+  $4,200 to $5,000 over with shipping, tax and tariffs, which no row carries. Every cut the open PRs have already
+  decided, plus the smaller chiller, takes off about $4,000: that lands $700 under the cap before shipping, tax
+  and tariffs and $100 to $800 over with them. The ablation study's four further cuts ($478) bring it to between
+  $400 under and $300 over.
+- **Two things that would break it outright:** the cap plan counts four owned items as free pending checks
+  (`budget-35k/README.md`: the lab's vacuum must show Class II Division 1 Group E on its nameplate and have its
+  maker's written OK for AlSi10Mg, or a $3,190 vacuum is bought; a Class D extinguisher, respirators and a powder
+  cabinet bring the four to $4,906). No file records that the nameplate has been read. And $769 of the cuts is a
+  workbench that the lab inventory says is not free (section 9).
+- **How I know:** calculated (`checks/budget_check.py` and `checks/merge_estimate.py`, from the CSV, the ledger and
+  the PRs' decision files).
 - **Second way:** the list's own summary says the plan is $402 over before shipping and duties. Mine differs by
   the Wiegmann box's higher price (about $155) and rounding.
-- **Smallest fix:** take the CW-5200, hold the second cylinder and header, check the CB 154 bench, take PR 517's
-  two swaps, and carry a line for shipping and tariffs. **Who:** Sterling. **By:** Jan 3.
+- **Smallest fix:** take the CW-5200, hold the second cylinder and header, take PR 517's two swaps, check the
+  bench and the vacuum's nameplate this week, carry a line for shipping and tariffs, and ask Sterling whether an
+  overrun of a few hundred dollars is acceptable or which further cut pays for it. **Who:** Sterling. **By:**
+  Jan 3.
 
 ### B10. Lines with no vendor (should-fix for three, later for the rest)
 
@@ -254,24 +308,100 @@ DB-25 male connectors). All three are in stock at Digi-Key: the plug's number is
 ### B11. The gas panel's plate cannot be ordered as written (should-fix)
 
 Line 45 is "6061-T651 plate, 1/4 in. x 20 x 20 in." at Speedy Metals for $75 with no part number. Speedy's web
-store sells that plate in set widths; it has no 20 x 20 in. piece, and its 12 in. width cannot give the
-380 x 460 mm panel (helper's read of the page, Dec 28). The line is in the shop-stock group, which has zero float
-in my model: every day the stock is late, first tracks are a day late.
+store sells that plate only as 12 x 12, 12 x 18 and 12 x 24 in.; a 12 in. width cannot give the 380 x 460 mm
+panel, and custom cuts are "call or e-mail". The line is in the shop-stock group, which has zero float in my
+model: every day the stock is late, first tracks are a day late.
 
-- **Second way:** not yet done; my own fetch of the page landed on the wrong product. Listed as open in section 3.
-- **Smallest fix:** name a seller and a size that exist. **Who:** the list's maintainer. **By:** Jan 3.
+- **How I know:** the vendor's page, read by a helper on Dec 28. **Second way:** I read the same page myself in a
+  separate fetch: the same three sizes, no 20 x 20 or 24 x 24 in., the same line about custom cuts.
+- **Smallest fix:** name a seller and a size that exist, or have the panel cut by the flat-piece vendor. **Who:**
+  the list's maintainer. **By:** Jan 3.
 
-### B12 to B15 (later)
+### B14. FT-1's first argon cylinder waits on the industrial hygienist (should-fix)
 
-- **B12. Smaller lines:** section 3.2 lists the wrong parts (six Fastenal lines, two Bolt Depot, three others)
-  and the prices that moved. The largest single price change is the loop's flowmeter, McMaster 4350K47, $149
-  against the list's $90.
+- **Place:** line 243 (two size-300 cylinders, "local gas supplier", no hold in its note); `budget-35k/t3.md`,
+  "EHS's cylinder rule"; PR 517's decision on G2b ("FT-1's one cylinder is already a third in CB 154, pending
+  EHS"); PR 562's decision on B0247 ("FT-1's own third cylinder now").
+- **What goes wrong:** the College's industrial hygienist allows at most two argon or nitrogen cylinders in the
+  inert-gas booth, not manifolded, "or ask first" (`t3.md`, from issue 190). The atomizer has two there. FT-1's
+  first cylinder is a third. The purge (F0b) needs it, and so does the first real test of the used trace O2
+  analyzer, whose return window closes about Jan 27. The list and the repo's schedule gates treat argon as a
+  purchase with a 3-10 day lead and nothing else. In my model the cylinder has 6 working days of float: an OK on
+  Jan 18 costs nothing, on Jan 25 three working days, on Feb 1 eight, and puts the analyzer's first reading five
+  working days past its return window.
+- **The second cylinder and its header** (lines 243's second unit, 322, 329-333) are a separate, later question:
+  PR 562 runs T3 builds one bar at a time on one cylinder, so the first bar does not need them. For three-bar
+  builds, an answer after about Jan 25 moves the bars (4 working days for an answer on Feb 1).
+- **How I know:** read in the three files above; simulated (`checks/schedule_model.py`, the "third in the booth"
+  what-ifs and the window table).
+- **Second way:** two PRs record it independently from two of Sterling's comments of Dec 17 (PR 517 from the
+  08:37 UTC comment, PR 562 from issue 544), and `t3.md` at PR 294's head has the rule itself.
+- **After the cold pass:** the cold version had only the second cylinder, rated later. Reading `t3.md` for the
+  tensile-bar path showed that the first one is the one on the first-tracks path.
+- **Smallest fix:** ask the industrial hygienist now, in one message, for a third cylinder in the booth for FT-1
+  and for a fourth on a manifold later. Until the answer, plan the first purge on one of the atomizer's two
+  cylinders. Change line 243 to one cylinder and note the hold. **Who:** Sterling. **By:** Dec 30.
+
+### B16. The chamber window has no stock and no ship date (should-fix; added after the cold pass)
+
+- **Place:** line 227 (Edmund #29-606, Ø100 x 5 mm fused silica, NIR II coat, $905, priority 3) and its
+  alternatives, lines 20 (#29-605, NIR I, $905) and 21 (#17-561, uncoated, $595).
+- **What goes wrong:** the line's own rule is "order #29-606 only if Edmund's ship date puts it in hand by about
+  Fri Jan 22", and line 20's is "change to this if Edmund gives no date by Jan 4. It is the last unit." On Dec 28
+  Edmund's page shows "Contact Us" where the stock count goes for #29-606, and "1 In Stock" for #29-605. Nobody
+  is named to ask Edmund, and the CSV orders #29-606 as written. A window that lands Feb 8 moves first tracks 11
+  working days in my model. If the last #29-605 sells first, the fallback is the uncoated window (11 in stock),
+  which the list says to swap for a coated one before full-power builds: $595 spent twice.
+- **How I know:** the vendor's pages, read by a helper on Dec 28 at 22:26 and 22:28 UTC.
+- **Second way:** I fetched both pages myself at 23:04 UTC by a different route: the same two stock texts, both at
+  $905.00.
+- **Smallest fix:** this week, ask Edmund for #29-606's ship date. With no date in hand, buy #29-605 on a card
+  while it shows stock, and settle its coat first (see section 8: its band ends at 1050 nm). **Who:** Sterling,
+  with the optics audit on the coat. **By:** Dec 30.
+
+### B17. The requests to the Laser Safety Officer and EHS have not gone out (should-fix; added after the cold pass)
+
+- **Place:** `day0/README.md` line 10 at `499a3a4`: "Status: nothing here has been sent." Sterling's note of
+  Dec 26: the numbers sheet for the Laser Safety Officer is on hold over the 20 ms stop time.
+- **What goes wrong:** the schedule assumes the Laser Safety Officer's word on guide-beam work by Jan 11, the
+  registration and procedure by Jan 13, and EHS's review of the powder work by Jan 14. A request that leaves on
+  Jan 4 gives those offices five to eight working days. The three gates have 6 to 7 working days of float; answers
+  on Feb 1 move first tracks 7 working days.
+- **How I know:** read in the file; calculated in `checks/schedule_model.py` (the gate floats and the "answers on
+  Feb 1" what-ifs).
+- **Second way:** the Dec 19 shop review found the same file in the same state ("nothing in day0/ has been sent")
+  and asked for the requests to go by Dec 21; Sterling's note confirms the sheet is still held.
+- **Smallest fix:** send what does not depend on the stop time now (the registration, the room, the eyewear, the
+  guide-beam alignment rules), and say the stop-time figure follows; the laser-safety audit owns the number
+  itself. Ask EHS the powder questions (B4) in the same week. **Who:** Sterling. **By:** Dec 30.
+
+### B18. The percent-range O2 sensor is on no list (should-fix; added after the cold pass)
+
+- **Place:** `budget-35k/decisions.csv` row G6 at `499a3a4`: "later", "after first coupons"; no line on the list
+  (`parts.csv` G6: a second Macurco OX-6, $553.50 to $663).
+- **What goes wrong:** PR 653's system review (S8) and the procedures thread before it found that the control
+  program cannot start a purge without this sensor's reading; PR 562's copy of the program has a `--no-pct` switch
+  for running without it. So either the sensor is bought (about $554 more against the cap, and one seller showed
+  "Limited Stock" for the OX-6 on Dec 28), or the program that runs FT-1 has to be the copy with the switch.
+  Neither is decided, and the purge is on the first-tracks path.
+- **How I know:** measured for the purchase half (the decisions row; a search of the list for G6, "percent" and
+  the part: nothing). The program half is the system review's run, which I did not repeat.
+- **Second way:** two earlier reviews reached it independently (the procedures thread on Dec 18 and the system
+  review on Dec 25).
+- **Smallest fix:** decide by Jan 3: buy it with the room monitor (same part, same seller), or name the program
+  copy that runs without it. **Who:** Sterling, with the controls audit.
+
+### B12, B13 and B15 (later)
+
+- **B12. Smaller lines:** section 3.3 lists them. The ones that would stop an order: Fastenal 33163 (line 92)
+  is a case of 13,000 for $2,892.50, not $44; MSC sells the wiring duct of line 176 only in multiples of 120
+  ($2,611.20) and the cover of line 175 in sixes; line 388 is a pack of 100 ties for $128 that ships in three
+  weeks, for one tie; Digilent no longer sells direct (lines 165, 166: Digi-Key has both); Conrad (line 401)
+  delivers within Europe only; LJ Device's web address (line 402) does not resolve; and all seven Brennan lines
+  are 20 % above the list (+$215) and need an account to order.
 - **B13. Sixty-seven vendors on one day.** The list assumes the office places every order on Jan 4. At 12 vendor
   orders a day, in the list's own order, first tracks do not move but first coupons move 2 working days. Send the
   first 12 vendors of the list's order (stock, frame, cabinet, 15 V supplies) as their own request.
-- **B14. The second cylinder.** A three-bar T3 build takes about 1.6 cylinders (`t3.md`). If the industrial
-  hygienist's answer comes after about Jan 25, the header arrives after the bars could have started (4 working
-  days later for an answer on Feb 1). The fallback, a cylinder change mid-build, is untested. Ask now.
 - **B15. Digi-Key credentials.** `scripts/vendor_api.py digikey` returns "Invalid clientId". The stored id and
   secret each begin with one character that is not a letter or digit; with it removed the token request works.
   Mouser's key is fine. Every Digi-Key price in this audit came through `checks/dk_mouser_read.py`, which strips
@@ -280,12 +410,29 @@ in my model: every day the stock is late, first tracks are a day late.
 ## 3. The list, line by line
 
 `out/line-check.csv` has one row for each of the 414 lines: what was read (price, stock, lead, whether the page
-is the part the line describes), a second source where there is one, an automatic check, and a verdict (keep,
-keep at a new price, change, hold, recheck, drop, decide). `out/line-check.md` is its summary. This section is
-filled in from that file in the next version, when both helpers have finished; at the time of this version 315
-of the 384 lines to buy had been read.
+is the part the line describes), a second source where there is one, an automatic check, and a verdict.
+`out/line-check.md` is its summary and prints every line that is not clean.
 
-### 3.1 Digi-Key and Mouser lines (read through the APIs)
+### 3.1 Summary
+
+Of the 384 lines to buy, 315 were read on Dec 28 ($22,356 of the $25,571). The rest need a login, a quote or an
+upload, or have no vendor (section 1).
+
+| automatic check | lines | list value |
+|---|---|---|
+| read, in stock, right part, price within 10 % or $5 | 240 | $15,980 |
+| not read (cut pieces, no vendor, the gas supplier) | 69 | $3,215 |
+| unclear (a stated substitute, a kit, or a page without the detail) | 28 | $2,994 |
+| price moved by 10 % and $5 or more | 16 | $1,598 |
+| no stock or backordered | 13 | $788 |
+| no price shown (Swagelok, Omega, two others) | 12 | $810 |
+| wrong part or pack | 6 | $186 |
+
+My verdicts: keep 222; keep, not read 61; change 38; recheck 25; hold 13; keep at a new price 13; keep, price not
+shown 8; decide 3; drop 1. Prices read against the list's, over the lines with both, come to a net +$635 (up
+$717, down $82); $320 of that is on lines the open PRs cut, most of it the two-cylinder header.
+
+### 3.2 Digi-Key and Mouser lines (read through the APIs)
 
 | line | part | list | read Dec 28 | stock | note |
 |---|---|---|---|---|---|
@@ -307,15 +454,76 @@ of the 384 lines to buy had been read.
 Ten of the thirteen Digi-Key lines carry Digi-Key's tariff flag. The one catalog order of Dec 18 with a tariff
 line paid about 29 % on a Mean Well supply.
 
-### 3.2 Other vendors
+### 3.3 Other vendors
 
-Filled in from `out/line-check.csv` in the next version.
+**No stock or backordered (13 lines).** The nine AutomationDirect lines of B2, and: line 97 (MSC O-ring for the
+HEPA: backordered, no date; the size is a stock item elsewhere), line 153 (Woodcraft 10-24 inserts: ship Jan 8),
+line 360 (Ampco D-50 dustpan: sold out at the named seller), line 49 (filament: some colors out). Close calls:
+line 316 (SOLO temperature controller) showed 2 available for a quantity of 2, down from 3 on Dec 19; the room O2
+monitor's seller showed "Limited Stock"; line 230 (Dwyer RMC-104 flowmeter) "1 to 2 weeks", on a row with 3
+working days of float; line 146 (pump clamp) "very low stock".
 
-### 3.3 Lines that wait on something being unpacked
+**Cannot be bought as written.**
+
+| line | vendor | what the page says | the list has |
+|---|---|---|---|
+| 45 | Speedy Metals | no 20 x 20 in. plate; 12 in. wide only (B11) | $75, no part number |
+| 92 | Fastenal 33163 | a case of 13,000 for $2,892.50; the small pack is another SKU, 100 for $22.25; EPDM, where the row wants FKM | $44 |
+| 176 | MSC | multiples of 120 lengths: $2,611.20 | 2 lengths, $43.52 |
+| 175 | MSC | multiples of 6: $31.50 | 2, $10.50 |
+| 388 | MSC | pack of 100 ties, $128, ships in 3 weeks | one tie needed |
+| 306, 305, 377 | Fastenal | a 1,500 ft spool of chain ($3,120), a case of 600 snaps ($1,596), a case of 12,500 pins; the chain is plain where the row wants zinc, the pin h8 and 10 mm where it wants m6 and 8 mm | 6 ft, 4 snaps, 4 pins |
+| 160 | Fastenal 1133165 | a 1/4 in. washer, pack of 200; and sized for the Saginaw (B6) | |
+| 165, 166 | Digilent | "delivered through our global distributor network": no direct sale. Digi-Key has the MCC 128 (520) and MCC 134 (257) at the list's prices | vendor Digilent |
+| 401 | Conrad | "delivery within Europe"; priced in euros a meter | $0.45 |
+| 402 | LJ Device | the web address does not resolve | $6 |
+| 278 | Bolt Depot 3882 | a slotted round-head wood screw | a pan head |
+| 232, 233, 241, 323-326 | Brennan | every price 20 % above the list (+$215 in all); a visitor can only "add to quote"; orders need an account and a $25 minimum | $1,073 |
+| 374 | Amazon | the listing opens on the 200 mm variation; PR 562 needs the 250 mm one | 200 mm |
+
+**Prices that moved (the larger ones).** Line 36, Speedy 2 x 4 in. flat: $8.71 an inch, not $3.48 (+$52), and
+Speedy's short cuts can cost up to half again over the per-inch price. Line 202, the loop's flowmeter, McMaster
+4350K47: $149.33, not $90. Line 147, the loop's relief valve: $71.69, not $48.97. Line 113, the Macor rod: $76.56,
+not $68.59. Lines 332 and 333, the header and its valve at another seller: $467.93 and $112.40 against estimates
+of $200 and $60 (held, B5). Down: line 328, the CB75 check valve, $58.29 on special against $81.61; line 385.
+
+**Vendors that checked out clean.** 80/20 (17 lines: every price matches; cut-to-length ships in 2-5 working days,
+7-10 with the end taps of lines 2 and 3; it sells direct by card). McMaster (17 of 19 match; "delivers tomorrow").
+Bolt Depot (55 lines: every price matches). Speedy Metals (13 of 14 per-inch prices match; 2-3 business days).
+AutomationDirect (47 lines: every price but one matches; 9 backordered, B2). Thorlabs (the eyewear: 140 in US
+stock at the list's price). Procon pump, motor, flow switch and strainer (match, in stock).
+
+**Closed around the order day.** AutomationDirect Dec 31 to Jan 1; Bolt Depot from noon Dec 31 (orders ship
+Jan 2); MSC Jan 1; one small vendor Dec 30 to Jan 3; the Unistrut seller Dec 25 to Jan 2. None is closed on Jan 4.
+
+### 3.4 Lines that wait on something being unpacked
 
 The laser's rear panel (lines 22, 263 and the USB-serial cable), the head's water fittings (line 126's
 push-to-connects, "measure on arrival"), the collimator's beam size (line 19) and the Wiegmann box (B6). The
 laser, head and box were due Dec 28-30; one hour with calipers and a camera settles all of them before Jan 4.
+
+### 3.5 The line check along the path
+
+From `out/path-lines.md`: the lines to buy grouped by the step the list says needs them.
+
+| needed for | lines | amount | read and clean | lines to fix before ordering |
+|---|---|---|---|---|
+| S1 frame | 40 | $2,298 | 35 | 102 (bench: decide), 173 |
+| cabinet rails and wiring | 52 | $3,534 | 42 | 123, 124, 165, 166, 175, 176, 185, 189, 192, 193, 194 |
+| S1 optics and checks | 16 | $1,103 | 9 | 22, 23, 24, 27 |
+| 117 EB's stock | 59 | $1,553 | 50 | 45, 49, 92, 97 |
+| flat pieces bought outside | 14 | $1,228 | 0 (quotes, not read) | 119 |
+| cooling loop | 14 | $2,685 | 7 | 156, 157 |
+| S2 box and interlocks | 24 | $1,324 | 19 | 246, 249, 252, 254, 255, 260 |
+| S2 full power | 23 | $2,179 | 13 | 227 |
+| gas panel | 21 | $1,369 | 10 | 278 |
+| FT-0 in the box | 19 | $1,050 | 8 | 91, 240 |
+| FT-0 purge and heat | 21 | $2,429 | 11 | 243, 306, 317 |
+| FT-0 first tracks | 15 | $2,041 | 12 | 360, 398 |
+| FT-1's parts (the T3 bed's are in this group) | 66 | $2,776 | 24 | 322, 329-333, 344, 374, 375, 377, 384, 385, 388, 389, 401, 402 |
+
+The frame and the shop stock, which set the dates, are the cleanest groups. The steps with the most to fix are
+the cabinet's wiring, the interlock station and FT-1's own parts.
 
 ## 4. What is missing from the list
 
@@ -323,15 +531,21 @@ laser, head and box were due Dec 28-30; one hour with calipers and a camera sett
 |---|---|---|---|
 | build powder, 10 kg AlSi10Mg, and its hazmat freight | first tracks | $930 | PR 517 |
 | round 6 scan controller boards | S1's scanner checks | $580 | PR 653; the ledger's row A30 |
-| two HDR-150-15 as a firm line | the head's power | $75 | line 11 is conditional |
-| a second Pico 2 | the board's bench list | $6 | PR 649's checklist; 17,785 in stock at Digi-Key |
+| the head's ±15 V supply as a firm line | the head's power | $75, or $327 for a linear unit | line 11 is conditional; PR 653's review, S9 |
+| two Pico 2 boards and a USB lead | the heartbeat adapter (the system review's S1: "the heartbeat adapter isn't on any order") and the board's bench list | $15 to $20 | PR 653's review; 17,785 in stock at Digi-Key |
+| USB to RS-232 cable for the laser | the Pi's serial link to the laser | $27 | PR 506 (A48); 631 in stock |
+| a powered USB hub | six USB serial devices on the Pi's four ports | about $30 | PR 653's review (P4) |
+| the percent-range O2 sensor, or a decision to run without it | the purge (B18) | $554 | PR 653's review, S8 |
 | 18-core station cable, terminal blocks, START button, key switch and box that are in stock, third door switch | the interlock station | about $570 (about $80 more than the lines they replace) | PR 506 |
+| a PERMIT RESET button and its optocoupler, resistor and diode | the station (the system review's S4) | about $30 | PR 653's review (P5) |
 | flow-cap orifice, 40 psig relief, box pressure gauge and tap, purge branch | the gas panel | about $195 | PR 506 |
 | F1 heater-bus breaker and its 10 AWG lead | the bed heat | $44 | PR 500 |
 | chiller hookup fittings | the cooling loop | $65 | PR 500 |
 | tall Ø40 module's seals, plugs, hopper, guard | FT-1's module | about $265 | PR 562 |
-| a line for shipping, tax and tariffs | the cap | $800 to $1,600 | section 5 |
-| a date from Facilities, an answer from the industrial hygienist, EHS's word on the powder parcel | the path | none | sections 6, B7, B14, B4 |
+| an anemometer, borrowed | the T3 bed's 86 L/min checks ("none is in the BOM") | none | `budget-35k/t3.md` |
+| a two-channel oscilloscope and a current-limited bench supply, if the lab still has neither | the board's bench list | not priced | PR 653's review (B-7) |
+| a line for shipping, tax and tariffs | the cap | $850 to $1,700 | section 5 |
+| dates and answers from people | the path | none | section 6 |
 
 Sterling's "not bought" items: the eyewear is on the list (line 212, three Thorlabs LG1, 140 in stock on Dec 28);
 the two 15 V supplies are on it only as a conditional line (B8); the chiller is on it twice with the choice open
@@ -340,7 +554,7 @@ cord is on it and on hold (B7).
 
 ## 5. The total against the $35,000 cap
 
-From `out/budget.md` (`checks/budget_check.py`):
+From `out/budget.md` (`checks/budget_check.py`, with `checks/merge_estimate.py` for the open PRs):
 
 | | amount | running total |
 |---|---|---|
@@ -350,8 +564,11 @@ From `out/budget.md` (`checks/budget_check.py`):
 | two HDR-150-15 supplies | $75 | $34,997 |
 | round 6 boards (estimate) | $580 | $35,577 |
 | **the plan as the list has it** | | **$35,577: over by about $600** |
-| build powder and hazmat freight | $930 | $36,507: over by about $1,500 |
-| shipping, tax and tariffs on what is left (3 % to 6 %, estimate) | $800 to $1,600 | over by $2,300 to $3,100 |
+| build powder and hazmat freight | $930 | $36,507 |
+| the open PRs' buys with no line on the list, "now" or "soon" (36 lines) | $1,506 | $38,013 |
+| prices as read on Dec 28, net, on the lines that stay | $315 | $38,328 |
+| **with what the machine needs and the list lacks** | | **$38,328: over by about $3,300** |
+| shipping, tax and tariffs on what is left to buy (3 % to 6 %, estimate) | $850 to $1,700 | over by $4,200 to $5,000 |
 
 The list adds up: its 384 lines come to $25,571.41 against the file's own $25,571.46. No vendor's lines pass the
 P-card's $3,500 limit (the largest is AutomationDirect at $2,920), so no purchase order is needed.
@@ -359,22 +576,36 @@ P-card's $3,500 limit (the largest is AutomationDirect at $2,920), so no purchas
 Shipping, tax and tariffs are in no row. The three catalog orders of Dec 18 that can be compared came to 7 %,
 10 % and 31 % over their plan rows. Many of the list's vendors ship free above a threshold, so I used 3 % to 6 %.
 
-Cuts already decided or offered somewhere in the repo, none applied to the list:
+Cuts that a file in the repo has already decided, none applied to the list:
 
-| cut | saves |
+| cut | saves | running total before shipping, tax and tariffs |
+|---|---|---|
+| the 28 list lines the open PRs replace, drop or move to later: the CB 154 bench in place of line 102 ($769), the two-cylinder header ($480), the IDEC parts PR 506 replaces, the piston brackets, the carton buys, the cabinet's pack sizes | $2,937 | $35,391 |
+| quantity changes in the same PRs: one argon cylinder, one plug lockout, 3 in. of bar | $239 | $35,151 |
+| CW-5200 chiller in place of the CW-6000 (the list's own alternative, line 14) | $798 | $34,353 |
+| second Saginaw latch | $28 | $34,325 |
+| **all of them** | **$4,002** | **$34,325: under by about $700** |
+
+With shipping, tax and tariffs on what is then left to buy, that is $35,060 to $35,790: **over by about $100 to
+$800.** The ablation study (PR 564) offers four more cuts, $478 in all (eight of the ten 80/20 supports of line
+74, the exhaust check valve and its two fittings, aluminum for the Macor standoffs, some screws); with those the
+range is $400 under to $300 over.
+
+In no total above:
+
+| item | about |
 |---|---|
-| CW-5200 chiller in place of the CW-6000 | $798 |
-| second argon cylinder and the two-cylinder header, held for the industrial hygienist | $680 |
-| the bench already in CB 154, if it passes its checks | $769 |
-| isopropyl alcohol by the pint | $130 |
-| six paint cans, not 34 | $104 |
-| piston brackets MK-15a, b and d to later | $179 |
-| second Saginaw latch | $28 |
-| **all of them** | **$2,688** |
+| a linear ±15 V supply in place of the HDR pair (B8) | +$250 |
+| the percent-range O2 sensor (B18) | +$554 |
+| Pico boards, USB lead, hub, RS-232 cable, RESET button parts (section 4) | about +$120 |
+| the bench, if no free one is found (it is $769 of the cuts above) | +$769 |
+| the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
+| the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
+| either cancellation failing (section 1) | +$600 or +$700 |
+| Facilities' circuit (about $1,000 by the Dec 19 review) | whether it counts toward the cap is Sterling's call |
 
-With every cut the plan comes to about $33,800 before shipping, tax and tariffs, and $34,600 to $35,400 with
-them: within about $400 of the cap either way. Prices that moved on re-reading and the open PRs' net adds are
-added in the next version.
+So the plan fits only with every decided cut taken and nothing in this last table going wrong; any one of the
+larger rows puts it over.
 
 ## 6. The critical path
 
@@ -389,10 +620,23 @@ person-hours a day on assembly, and the approval dates the repo assumes.
 
 My model and the repo's agree within three working days, built separately.
 
+**If nothing changes before Jan 4** (the station's parts caught and re-ordered a week late, the contactors on
+Jan 29, the powder found missing at the readiness check, Facilities on Jan 25, the office placing 12 vendor orders
+a day): first tracks **Tue Feb 9**, first bars **Tue Feb 23**. With the approvals also arriving on Feb 1: Feb 12
+and Feb 26. **With the card orders of this week** (stock, flat pieces, frame, cabinet, supplies, cables, round 6):
+first tracks **Thu Jan 21**, first bars **Mon Feb 8**. The actions below are the difference: about 13 working
+days.
+
 **The chain that sets first tracks:** shop stock ordered Jan 4, in Jan 12; S1's shop pieces done Jan 19; S1
 optics Jan 19; box and interlocks Jan 20; FT-0 in the box Jan 21; purge and heat Jan 22; first tracks Jan 25.
-**The chain that sets the tensile bars:** FT-1's shop pieces (Jan 25), then the T3 bed's own pieces (Feb 5),
-then three working days. First coupons do not gate the bars in the base case; the shop does.
+
+**The chain that sets the tensile bars:** the same stock; FT-1's shop pieces (Jan 25); the T3 bed's own pieces
+(Feb 5; `t3.md` gives 37 to 83 shop hours, "with FT-1's own pieces ahead of them"); then three working days for
+the bed swap, the 86 L/min checks and the first build. First coupons do not gate the bars in the base case; the
+shop does. The T3 bed's purchases: its well block is bought (due Jan 4-8); the 86 L/min regulator and flowmeter
+are on the list (the flowmeter at "1 to 2 weeks", 3 working days of float against first tracks, more against the
+bars); its stock, hopper pieces and cartridges are in the FT-1 group of section 3.5; the anemometer is to be
+borrowed; one bar at a time runs on one cylinder (B14).
 
 Float before first tracks moves:
 
@@ -402,43 +646,61 @@ Float before first tracks moves:
 | round 6's order date | 1 |
 | 80/20 frame, Unistrut | 1 |
 | workbench | 2 |
-| 86 L/min regulator | 3 |
+| 86 L/min regulator and flowmeter | 3 |
 | flat pieces, Pi node, anchors | 4 |
 | Facilities' 208 V receptacle (assumed Jan 11) | 5 |
 | interlock station and safety relay; gas panel fittings; Xometry's five pieces coming off hold | 5 |
+| argon cylinder; the cooling loop; cabinet parts from Digi-Key; the head's supplies and cables | 6 |
 | Laser Safety Officer: power (assumed Jan 13); EHS's powder review (assumed Jan 14) | 6 |
 | Laser Safety Officer: guide beam (assumed Jan 11) | 7 |
+| chamber window | 8 |
+| build powder | 9 |
+| bed heat (controllers, contactors) | 10 |
 
-**Approvals and outside answers on the path:**
+**Approvals, checks and outside answers on the path:**
 
-| approval | needed for | assumed | float | state |
+| approval or answer | needed for | assumed | float | state on Dec 28 |
 |---|---|---|---|---|
 | ME Orders approval of the corrected list | every office order | in time for Jan 4 | 0: each day costs a day | the list asked for Dec 23; no record |
-| Facilities: 208 V receptacle | S1 optics, laser on | Jan 11 | 5 | no date (B7) |
-| Laser Safety Officer: guide-beam work | S1 checks | Jan 11 | 7 | the numbers sheet is on hold over the 20 ms stop time (Sterling) |
-| Laser Safety Officer: registration and procedure | full power | Jan 13 | 6 | the same sheet |
-| EHS: powder work | first tracks | Jan 14 | 6 | not recorded |
-| EHS: where the powder parcel may be delivered | the powder order | before ordering | - | not asked (B4) |
-| industrial hygienist: a second, manifolded cylinder | tensile bars on one build | by Jan 25 | - | not recorded (B14) |
+| Facilities: 208 V receptacle (and the chiller's circuit) | S1 optics, laser on | Jan 11 | 5 | work order in since Dec 17-18; no date (B7) |
+| Laser Safety Officer: guide-beam work | S1 checks | Jan 11 | 7 | request not sent; the numbers sheet is on hold (B17) |
+| Laser Safety Officer: registration and procedure | full power | Jan 13 | 6 | the same |
+| EHS: powder work | first tracks | Jan 14 | 6 | request not sent (B17) |
+| EHS: where 22 lb of powder may be kept and delivered | the powder order | before ordering | - | not asked (B4) |
+| industrial hygienist: a third cylinder in the booth | the purge; the O2 analyzer's test | not in the plan | 6 | not asked on record (B14) |
+| industrial hygienist: a fourth cylinder, manifolded | three-bar builds | by Jan 25 | - | not asked on record (B14) |
+| the vacuum's nameplate and its maker's written OK | powder work; $3,190 | passes | - | no record (B9) |
+| Edmund: ship date for #29-606 | the window choice | by Jan 4 | 8 | not asked on record (B16) |
+| Boss Laser: which CW-6000 it ships | the chiller choice | before ordering | 6 | no answer on record (B5) |
 | Xometry: the question on MK-05's countersinks | the window stack and Ø40 bed | off hold Jan 4 | 5 | on hold since Dec 20 in the ledger |
 | the board's bench gate | S1 checks | Jan 20 | 0 to 1 | round 6 not ordered (B8) |
 
-**Return and guarantee windows:**
+**Return and guarantee windows against the first real test of each used part:**
 
-| window | closes | first real test, base | high case | with the Dec 29 card orders |
+| window | closes | first real test, base | high case | with this week's card orders |
 |---|---|---|---|---|
-| scan head, 30-day return | Jan 21 to 25 | Jan 20: 1 working day inside | Jan 28: outside | Jan 15: 3 inside |
+| scan head, 30-day return | Jan 21 to 25 on the list's dates; about Jan 27 from a Dec 28 delivery | Jan 20: 1 to 5 working days inside | Jan 28: outside | Jan 15: 3 to 7 inside |
+| f-theta lens, 30-day return (in hand Dec 23) | about Jan 22 | Jan 20: 2 inside | Jan 28: outside | Jan 15: 4 inside |
 | laser, 30-day guarantee from delivery | about Jan 27 | Jan 21: 4 inside | Jan 29: outside | Jan 19: 6 inside |
+| trace O2 analyzer, 30-day return | about Jan 27 | Jan 22: 3 inside | Jan 28: outside | Jan 20: 5 inside |
+| used recoater stage, 30-day return | about Jan 28-29 | a bench test once its supply and cable land (due Dec 28 to Jan 4) | - | - |
 
-**What moves the dates most** (one change each, working days on first tracks):
+Each seller's order page gives the exact last day; nobody has written those four dates down in one place.
+
+**What moves the dates most** (one change each, working days):
 
 | change | first tracks | first bars |
 |---|---|---|
-| interlock parts ordered as listed (27 weeks) | +124 | +122 |
-| round 6 fails its bench gate once, re-spin after the new-year shutdown (assumed) | +27 | +25 |
+| interlock parts ordered as listed and never chased (27 weeks) | +124 | +122 |
+| round 6 fails its bench list once and the re-spin is held over the factory's holiday | +28 | +26 |
+| the same, at the factory's holiday pace | +15 | +13 |
+| the same, with the first order on a card Dec 29 | +11 | +9 |
 | Facilities' receptacle on Feb 8 | +14 | +12 |
+| the chamber window ordered with no ship date, landing Feb 8 | +11 | +9 |
 | 8 person-hours a day and high leads | +9 | +12 |
 | AutomationDirect's backordered cabinet lines hold the cabinet | +9 | +7 |
+| the third-cylinder OK on Feb 1 | +8 | +6 |
+| the Laser Safety Officer (and EHS) answer on Feb 1 | +7 | +5 |
 | powder never added | +6 | +4 |
 | safety contactors wait for Jan 29 | +5 | +3 |
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
@@ -450,67 +712,157 @@ Float before first tracks moves:
 
 ### The five actions that protect the most days
 
-1. **Swap the parts that are not in stock before the list is approved** (B1, B2): the key switch, the E-stop, the
-   station box and the two safety contactors. Protects 5 working days at the least (the contactors) and, for the
-   IDEC parts, the whole schedule.
-2. **Order round 6, the two 15 V supplies and the board's plugs on a card by Dec 30** (B8). The order date has one
-   day of float; a week's slip costs 4 days; it moves the head's first test from one day inside its return window
-   to about a week inside; and it keeps a re-spin clear of the factory's new-year shutdown, which would cost about
-   five weeks.
-3. **Get a date and a receptacle type from Facilities this week** (B7). Five days of float on an assumed date;
-   each week past Jan 18 costs a week, and the laser's guarantee ends about Jan 27.
-4. **Add the powder and ask EHS where it may be delivered** (B4). Six working days if it is missed.
-5. **Put the shop stock, the flat pieces and the 80/20 frame on a card this week, and fix the stock lines that
-   cannot be ordered** (B11). The stock is the zero-float input: a card order on Dec 29 gains 2 working days on
-   first tracks and on the bars, and every day the stock is late after Jan 12 costs a day.
+1. **Order round 6, the head's supply and the board's plugs on a card by Dec 30** (B8). The order date has one
+   day of float and a week's slip costs 4 days. It moves the head's first test from one day inside its return
+   window to about a week inside, and it keeps a re-spin clear of the factory's new-year holiday: 11 working days
+   for a failed board instead of 15 to 28.
+2. **Swap what is not in stock before the list is approved** (B1, B2, B16): the key switch, the E-stop, the
+   station box, the two safety contactors, the cabinet's cord, wire and glands, and the chamber window. Protects
+   5 working days (the contactors), 9 (the cabinet) and 11 (the window), and for the IDEC parts the whole
+   schedule if nobody chases them.
+3. **Send the requests and ask the questions that only people can answer, this week** (B17, B14, B4): the Laser
+   Safety Officer, EHS, the industrial hygienist's third cylinder, the powder's storage. Each has 6 to 7 working
+   days of float on a date nobody has agreed to; answers on Feb 1 cost 7 to 8 working days.
+4. **Get a date and a receptacle type from Facilities** (B7). Five days of float on an assumed date; each week
+   past Jan 18 costs a week, and the laser's guarantee ends about Jan 27.
+5. **Add the powder, and put the shop stock, flat pieces and 80/20 frame on a card this week with the stock lines
+   that cannot be ordered fixed** (B4, B11). The powder is 6 working days if it is missed. The stock is the
+   zero-float input: a card order on Dec 29 gains 2 working days on first tracks and on the bars, and every day
+   the stock is late after Jan 12 costs a day.
 
 After these, the largest single sensitivity is people: at 8 person-hours a day instead of 16, first tracks move
 3 days with middle leads and 9 with high ones.
 
-## 7. For the other audits
+## 7. Second confirmations, in one place
+
+| finding | first way | second, independent way |
+|---|---|---|
+| B1 | Digi-Key's API | Mouser's API; three more distributors' pages; PR 506's read of Dec 18 |
+| B2 | helper's read of AutomationDirect's pages | my own fetch of the contactor's page; my reads of the 9 A, 18 A and 25 A pages |
+| B3 | match by part number and add id | plain text search for 25 part numbers and names |
+| B4 | search of the list and the plan | PR 517's own gap table |
+| B5 | the lines' notes and the PRs' decisions | the list's summary names the same holds |
+| B6 | the maker's spec sheet | weight calculation for 14 and 16 gauge; two distributors' listings |
+| B7 | schedule model | by hand from the list's dates; the Dec 19 review's record of the work order |
+| B8 | schedule model | by hand: Jan 4 + 9 working days + 2 |
+| B9 | my roll-up | the list's own summary ($402 over), reconciled to mine |
+| B10 | the list | Digi-Key's and Mouser's APIs for the three parts |
+| B11 | helper's read of the page | my own fetch of the same page |
+| B14 | `t3.md` and two PRs' decision notes | schedule model; the two PRs cite different comments |
+| B16 | helper's read of Edmund's pages | my own fetch, 36 minutes later, by another route |
+| B17 | `day0/README.md` | Sterling's note; the Dec 19 review; schedule model |
+| B18 | the decisions row and a search of the list | two earlier reviews' runs of the program (not repeated) |
+
+## 8. For the other audits
 
 - **Interlocks and laser safety:** B1's substitutes change contact counts (XB5AG21 with two ZBE101; E-stop with 2
   or 4 NC in place of 3 NC) and PR 506 changes the door switches to three D4NS-4CF. Line 274 buys "small" plug
-  lockouts for 120 V plugs; the laser's plug is a 250 V locking plug. Line 212's eyewear text says OD 7+ and
-  D LB6 at 950-1080 nm; the page data read on Dec 28 did not show the marking, so check it against the maker's
-  sheet for 1070 nm at 400 W.
+  lockouts for 120 V plugs; the laser's plug is a 250 V locking plug. The eyewear (line 212): Thorlabs' spec sheet
+  for the LG1 gives OD 7+ and D LB6 + IRM LB7 from above 950 to 1080 nm, and OD 5+ from above 1080 to 1090 nm; the
+  laser's 1070 nm is 10 nm inside the band's edge. The stop-time figure that holds the numbers sheet also holds
+  the first approval on the path (B17).
+- **Optics:** the fallback window #29-605 has Edmund's NIR I coat, specified for 600 to 1050 nm (average
+  reflectance 0.5 % or less); the laser is at 1070 nm, outside it. #29-606's NIR II is specified for 750 to
+  1550 nm. The list already says to ask Edmund for NIR I's reflectance at 1070 nm; that answer now decides a
+  purchase this week (B16). The ablation study's 2° wedge window and tilt shim are not on the list.
 - **Power and cabinet:** line 22's cord is 14 AWG, 15 A, on a circuit Facilities may fit at 20 A (the line's own
   hold). PR 500's breakers (15 A two-pole and a 240 VAC series) are not the ones on the list. Line 185's text
-  calls SJOOW a 600 V cord; the page says 300 V.
+  calls SJOOW a 600 V cord; the page says 300 V. K1 and K2 may need to be the 18 A unit (B2).
+- **Scan controller and what connects to it:** the head's supply ripple (the system review's S9) decides a
+  purchase this week (B8). The heartbeat adapter's Pico, the hub, the RS-232 cable and the RESET button's parts are
+  on no list (section 4).
 - **Box and shop programs:** the Wiegmann's door closes with clamps and its wall is most likely 14 gauge (B6).
   Every program and drawing that takes the Saginaw's studs, latch positions, hinge side or wall thickness needs the
   box measured first. `bom-full/lines/bed-recoater-holes.csv` says four Ø5.5 holes for #10 studs where line 58
   buys 3/8-16 nuts for the same studs.
 - **Cooling:** Boss's page for SKU 400019 says "110-240VAC AND 50/60 HZ" and names no DH, DI or DN version. The
-  loop's flowmeter (line 202) is $149, not $90.
-- **Gas and powder:** line 243 buys two cylinders and lines 322, 329-333 the header, with no hold. MSC's O-ring
-  for the HEPA (line 97) is backordered with no date.
-- **Scan controller:** the list's dates assume the first board order; nothing on the list or in the cap plan
-  carries round 6's price or date.
+  loop's flowmeter (line 202) is $149, not $90; its relief valve (line 147) $72, not $49. The loop's flow sensor
+  (line 223) is listed by distributors under two part numbers at $122 and $202; the list's $120 fits the "-C" one.
+- **Gas and powder:** line 243 buys two cylinders and lines 322, 329-333 the header, with no hold; FT-1's first
+  cylinder is a third in the booth (B14). MSC's O-ring for the HEPA (line 97) is backordered with no date. The
+  percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has no
+  record (B9).
 
-## 8. Compared with the earlier reviews
+## 9. Compared with the earlier reviews
 
-Not yet written. The earlier reviews were not opened before this version was pushed.
+Read after the cold pass was pushed: `shop/rubber-duck-dec18.md` (the Dec 19 shop review, PR 294), the
+assumptions audit (PR 561, `7df1093`), the ablation study (PR 564, `1edb650`) and the system review of the scan
+controller (PR 653, `study-rev-a1/review/system/`).
 
-## 9. The five findings that matter most
+| finding | label | where it was known | what this audit adds |
+|---|---|---|---|
+| B1 key switch | known and still open | PR 506's decision B0435 (Dec 18): "none in stock, 27 weeks" | the substitute is still off the list on Dec 28; stock re-read |
+| B1 station box | known and still open | the line's own note | the line's vendor cell was never changed |
+| B1 E-stop | new | - | two left at one distributor; in-stock family members |
+| B2 | new | PR 506 noted only that the tags were backordered | nine lines with dates; the in-stock 18 A contactor |
+| B3 the id clash | known and still open | the Dec 19 review ("two name clashes between open PRs") | PR 517's and PR 294's reuse of ids |
+| B3 the 39 lines | new | - | the count, and the four PRs added together for the first time |
+| B4 | known and still open | PR 517 (Dec 17-18); the assumptions audit (CST-24) | six working days if missed; not in PR 294's plan either |
+| B5 | known and still open | the list's summary and notes | the CSV still orders all seventeen |
+| B6 | new | the reviews predate the box swap | the weight calculation for the wall |
+| B7 | known and still open | the Dec 19 review; the assumptions audit (CST-20, "no dates from the Laser Safety Officer, EHS, Facilities") | float and what-ifs on Sterling's Dec 28 delivery date |
+| B8 | known and still open | the system review ("the board is on the critical path for accepting the scan head"); the Dec 19 review ("lash up the head by Jan 15") | the dates for a Jan 4 order; the factory holiday; the supply decision as a purchase |
+| B9 | known, larger now | the list's summary ($402 over); the assumptions audit (CST-21, CST-22: tax or a 3 % drift breaks the cap; CST-24: no contingency) | $3,300 with what is missing; at the cap only with every decided cut |
+| B10 | known and still open | the Dec 19 review ("36 lines marked 'vendor to choose'") | the three on S1's path are in stock at Digi-Key |
+| B11 | new | - | |
+| B12 | new | - | pack sizes, a vendor that no longer sells direct, one that does not ship to the US, one whose site is gone |
+| B13 | new | - | |
+| B14 second cylinder | known and still open | `t3.md`; PRs 517 and 562; the assumptions audit (CST-07) | the date by which the answer matters |
+| B14 first cylinder | known in two PRs' notes, on no gate list | PR 517's and PR 562's decision notes | it is on the first-tracks path and the analyzer's return window |
+| B15 | new | - | |
+| B16 | a watch item, now triggered | the Dec 19 review ("watch #29-606's ship date"); the list's own rule | no stock or date on Dec 28; one unit of the fallback left |
+| B17 | known and still open | the Dec 19 review ("nothing in day0/ has been sent"; send by Dec 21); the assumptions audit (CST-20) | still unsent on Dec 28 by the repo's record; the float |
+| B18 | known and still open | the system review (S8); the procedures thread | it is on no list; stock; the cap |
 
-1. **Three safety parts on the list cannot be bought in time.** The key switch, the E-stop and the station box
-   are out of stock with a 27-week lead, and the two safety contactors are backordered to Jan 29. Swap them for
-   parts that are in stock before the list is approved.
-2. **The powder is missing, and so are 39 other lines.** Four open PRs added parts the machine needs, and none
-   of them reached the list. Merge them, or add those lines by hand.
-3. **The board that drives the scan head is not ordered.** Order round 6 and the head's two power supplies this
-   week on a card. Waiting for Jan 4 leaves one day before the head's return window closes.
-4. **The laser's wall outlet has no date.** Facilities has to fit a 208 V receptacle, nobody has a date, and the
-   laser's guarantee ends about Jan 27.
-5. **The plan is over the cap.** About $600 over as listed, $1,500 with the powder, more with shipping. Take the
-   smaller chiller, hold the second cylinder, use the bench the lab has, and it fits, just.
+**Known and fixed since the earlier reviews:** the 80/20 order is cut-only (the Dec 19 review's first change);
+the board's three plugs, the laser's cord and the two diodes are on the list now (lines 23, 261, 262, 22, 24),
+though three of them still have no vendor; the out-of-stock beam dump was replaced and bought; the recoater
+stage's supply and cable were bought in time for a bench test inside its return window; the RTC4-era cable line
+is marked to drop.
 
-**Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1 and
-B2, (b) the powder and the open PRs' lines, (c) its held lines marked so the office skips them, and (d) the cuts
-of section 5. Round 6, the 15 V supplies, the shop stock and the frame should not wait for Jan 4 at all.
+**Earlier conclusions I think are wrong, or no longer true:**
 
-## 10. Files
+1. **"Lead 2-4 working days" for the IDEC parts and 1-4 days for nine AutomationDirect lines** (the list's notes,
+   built Dec 19). Wrong on Dec 28: 27 weeks at distributors, and backorders to Jan 15-29.
+2. **The bench cut.** PR 562 and the ablation study both count $769 for using "the bench already in CB 154".
+   `budget-35k/t3.md` at PR 294's head records the lab inventory's finding that CB 154's tables are "in use by the
+   atomizer" and that "the machine needs its own bench". Until someone finds a free 72 x 36 in. bench, the cut is
+   not real, and the bench is a freight item with two working days of float.
+3. **The $680 cut counted twice.** PR 517 pays for the powder with the second cylinder and header; PR 562 counts
+   the same cut toward the tall module. Together they have one $680, not two.
+4. **The dates in `t3.md` and the Dec 19 review** (first tracks about Jan 14 or Jan 22-28, the board's bench gate
+   Jan 12, first bars Jan 29 to Feb 3). They assumed the card orders of Dec 21-28 and a board ordered on Dec 18.
+   Neither happened; the base case is now Jan 25 and Feb 10.
+5. **The cap plan's "$758 of headroom"** (`budget-35k/out/summary.json`). True of the plan's rows, not of the
+   list that will be ordered from, which is about $600 over before anything is added.
+6. **The ablation study's lean set as a saving "now".** None of its cuts reached the list, and its largest is the
+   bench of item 2.
+
+## 10. The five findings that matter most
+
+1. **Parts on the list that cannot be had in time.** The interlock station's key switch, E-stop and box are out
+   of stock at distributors with a 27-week lead; the two safety contactors and seven cabinet lines are backordered
+   into late January; the chamber window has no ship date. In-stock substitutes exist for all of them. Swap them
+   before the list is approved.
+2. **The list is missing the powder and 39 other lines.** Four open PRs added parts the machine needs, and none
+   of them reached the list; the oxygen sensor the control program needs is on no list either. Merge them, or add
+   those lines by hand.
+3. **The board that drives the scan head is not ordered, and neither is the head's power supply.** Order both
+   this week on a card. Waiting for Jan 4 leaves as little as one day before the head's return window closes, and
+   a failed board would then run into the factory's new-year holiday.
+4. **Four dates depend on people who have not been asked.** Facilities' 208 V outlet has no date; the requests to
+   the Laser Safety Officer and EHS have not been sent; the industrial hygienist has to allow FT-1's argon
+   cylinder; EHS has to say where the powder may be kept. The plan assumes all of them by mid-January.
+5. **The plan is over the cap.** About $600 over as listed and about $3,300 over once the missing lines are in.
+   It comes back to the cap only if every cut the open PRs decided is taken, including a bench the lab may not
+   have, and with nothing left for shipping surprises.
+
+**Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2
+and B16, (b) the powder, the open PRs' lines and a decision on the oxygen sensor, (c) its held lines marked so the
+office skips them, and (d) the cuts of section 5. Round 6, the head's supply, the shop stock and the frame should
+not wait for Jan 4 at all, and the four requests of finding 4 should go out this week.
+
+## 11. Files
 
 | file | what |
 |---|---|
@@ -518,6 +870,8 @@ of section 5. Round 6, the 15 V supplies, the shop stock and the frame should no
 | `checks/schedule_model.py` | the activity network; `out/schedule.md` and `out/schedule.json` are its output |
 | `checks/budget_check.py` | the cap arithmetic; `out/budget.md` |
 | `checks/open_pr_lines.py` | the open PRs' buys against the list; `out/open-pr-lines.csv` |
+| `checks/merge_estimate.py` | the four PRs applied to the list line by line; `out/merge-estimate.md`, `.json` |
 | `checks/line_check.py`, `checks/verdicts.csv` | the join and my verdicts; `out/line-check.csv`, `out/line-check.md` |
+| `checks/path_lines.py` | the line check along the path; `out/path-lines.md` |
 | `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 |
-| `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv` | vendor-page reads, Dec 28, one row a list line |
+| `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |

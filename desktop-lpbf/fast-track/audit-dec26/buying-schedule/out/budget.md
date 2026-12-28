@@ -22,25 +22,49 @@
 | the Wiegmann box, ordered Dec 23 | $850 | $9,350 (under by $25,650) | public listings, estimate |
 | Jan 4 list, the 384 lines to buy | $25,571 | $34,921 (under by $79) | shop/out/jan4.csv, recomputed |
 | two HDR-150-15 supplies (line 11, now needed) | $75 | $34,997 (under by $3) | Digi-Key and Mouser APIs, Dec 28 |
-| round 6 scan controller boards | $580 | $35,577 (over by $577) | bought.csv's note on the cancelled order, estimate |
+| round 6 scan controller boards | $580 | $35,577 (over by $577) | bought.csv's note on the canceled order, estimate |
 | **the plan as the list has it** | | **$35,577 (over by $577)** | |
 | build powder and its hazmat freight (on no list) | $930 | $36,507 (over by $1,507) | PR 517 supply/README.md |
-| shipping, tax and tariffs on what is left to buy | $797 to $1,595 | $37,304 to $38,101 (over by $2,304 to $3,101) | 3% to 6%, estimate from the Dec 18 orders |
+| the open PRs' buys with no line on the list, 'now' or 'soon' (36 lines) | $1,506 | $38,013 (over by $3,013) | out/merge-estimate.md |
+| prices read Dec 28 against the list's, net, on lines that stay (277 lines read) | $315 | $38,328 (over by $3,328) | out/line-check.csv |
+| **with what the machine needs and the list lacks** | | **$38,328 (over by $3,328)** | |
+| shipping, tax and tariffs on what is left to buy | $852 to $1,704 | $39,180 to $40,031 (over by $4,180 to $5,031) | 3% to 6%, estimate from the Dec 18 orders |
 
-Cuts that a file in the repo already decided or offered, none applied to the list:
+Cuts that a file in the repo already decided, none applied to the list:
+
+| cut | saves | running total, before shipping, tax and tariffs |
+|---|---|---|
+| list lines the open PRs replace, drop or move to later (28 lines: the CB 154 bench in place of line 102, the two-cylinder header, the IDEC parts PR 506 replaces, the piston brackets, the carton buys; out/merge-estimate.md) | $2,937 | $35,391 (over by $391) |
+| quantity changes in the same PRs (one argon cylinder, one plug lockout, 3 in. of bar) | $239 | $35,151 (over by $151) |
+| chiller: CW-5200 ($747, freight $100) in place of the CW-6000 ($1,395, freight $250): list lines 156-157 and 14; the Dec 19 review: CW-6000 only on Boss's written word that it is the 110 V unit | $798 | $34,353 (under by $647) |
+| second Saginaw quarter-turn latch: the Wiegmann box has clamps: line 255 | $28 | $34,325 (under by $675) |
+| **all of them** | **$4,002** | **$34,325 (under by $675)** |
+
+With every decided cut: $34,325 before shipping, tax and tariffs (under by $675); $35,057 to $35,789 with them (over by $57 to over by $789).
+
+The ablation study (PR 564) offers these on top:
 
 | cut | saves |
 |---|---|
-| chiller: CW-5200 ($747, freight $100) in place of the CW-6000 ($1,395, freight $250): list lines 156-157 and 14 | $798 |
-| second argon cylinder and the two-cylinder header, held for the industrial hygienist (t3.md, PRs 517 and 562): lines 243 (one of two), 322, 329-333 | $680 |
-| workbench: the bench already in CB 154, if it passes PR 562's checks: line 102 | $769 |
-| isopropyl alcohol: one pint (McMaster 3190K809, $8.74) in place of MSC's carton of 12: line 173 (PR 517) | $130 |
-| spent-powder cans: six McMaster 4084T66 ($52.26) in place of Uline's carton of 34: line 398 (PR 517) | $104 |
-| piston brackets MK-15a, MK-15b, MK-15d moved to later (PR 562): lines 389, 344 and MK-15d | $179 |
-| second Saginaw quarter-turn latch: the Wiegmann box has clamps: line 255 | $28 |
-| **all of them** | **$2,688** |
+| eight of the ten 80/20 30-2565 supports (line 74: 10 at $27.23) | $218 |
+| exhaust check valve CB75 and its two fittings (lines 328, 323, 286) | $183 |
+| Macor rod for the standoffs, made in aluminum instead (line 113; the study's figure) | $57 |
+| screws the study drops (its figure) | $20 |
+| **all four** | **$478** |
 
-With every cut taken: $33,819 before shipping, tax and tariffs (under the cap by $1,181); $34,616 to $35,414 with them (under by $384 to over by $414).
+With those too: $33,847 before shipping, tax and tariffs (under by $1,153); $34,565 to $35,282 with them (under by $435 to over by $282).
+
+Prices read on Dec 28 on lines the PRs cut differ from the list's by $+320 (not in any total above; most of it is the two-cylinder header).
+
+Buys other reviews call for that no list or plan row carries (in no total above):
+
+| buy | about |
+|---|---|
+| a low-ripple +-15 V supply for the head in place of the HDR-150-15 pair (PR 653's system review, S9): Bel HCC15-3-AG, 235 in stock at Digi-Key on Dec 28 | $327 against $75: +$250 |
+| the percent-range O2 transmitter back on the first order (PR 653's system review, S8; PR 562 moves it to later) | +$554 (PR 562's figure for G6) |
+| heartbeat-adapter Pico and its USB lead; a second Pico for the bench list (PR 653's review, P1 and B-7) | +$15 to $20 |
+| a two-channel oscilloscope and a current-limited bench supply, if the lab still has neither (PR 653's review, B-7) | not priced |
+| Facilities' 208 V circuit (the Dec 19 review: about $1,000, work order in) | whether it counts toward the cap is Sterling's call |
 
 ## Each open PR's own headroom (its budget-35k/out/summary.json), against its merge base with PR 294
 

@@ -100,7 +100,9 @@
 | round 6 board ordered on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | round 6 board ordered Mon Jan 11 (a week late) | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
 | round 6 board ordered Jan 4, high lead and bench time | Fri Jan 29 (+4) | Tue Feb 9 (+4) | Fri Feb 12 (+2) |
-| round 6 fails its bench gate once: re-spin ordered Jan 22, after JLCPCB's new-year shutdown (assumed +25 wd) | Wed Mar 3 (+27) | Fri Mar 12 (+27) | Wed Mar 17 (+25) |
+| round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace | Mon Feb 15 (+15) | Wed Feb 24 (+15) | Mon Mar 1 (+13) |
+| round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday | Thu Mar 4 (+28) | Mon Mar 15 (+28) | Thu Mar 18 (+26) |
+| round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday | Tue Feb 9 (+11) | Thu Feb 18 (+11) | Tue Feb 23 (+9) |
 | 80/20 and Unistrut on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | 80/20, bench, cabinet (AutomationDirect, C2-C5) on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
 | those, plus round 6, on a card Tue Dec 29 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
@@ -122,6 +124,15 @@
 | AutomationDirect's backordered cabinet lines (cord, wire, glands: earliest Jan 20-29) hold the cabinet | Fri Feb 5 (+9) | Tue Feb 16 (+9) | Fri Feb 19 (+7) |
 | T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Tue Feb 16 (+4) |
 | T3 bars wait for the header: the hygienist answers Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
+| FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
+| the same OK on Mon Jan 25 | Thu Jan 28 (+3) | Mon Feb 8 (+3) | Thu Feb 11 (+1) |
+| the same OK on Mon Feb 1 | Thu Feb 4 (+8) | Mon Feb 15 (+8) | Thu Feb 18 (+6) |
+| the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4) | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Wed Feb 17 (+5) |
+| the Laser Safety Officer and EHS all answer on Mon Feb 1 | Wed Feb 3 (+7) | Fri Feb 12 (+7) | Wed Feb 17 (+5) |
+| the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28) | Tue Feb 9 (+11) | Thu Feb 18 (+11) | Tue Feb 23 (+9) |
+| the interlock station's parts are caught a week late and re-ordered Mon Jan 11 | Mon Jan 25 (+0) | Wed Feb 3 (+0) | Wed Feb 10 (+0) |
+| nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, powder found missing, Facilities Jan 25, 12 vendor orders a day | Tue Feb 9 (+11) | Thu Feb 18 (+11) | Tue Feb 23 (+9) |
+| the same, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1 | Fri Feb 12 (+14) | Tue Feb 23 (+14) | Fri Feb 26 (+12) |
 
 ## Float of each purchase (working days its arrival can slip before first tracks moves; base case)
 
@@ -162,7 +173,9 @@
 
 ## Return and guarantee windows against the first real test of each used part
 
-| window | closes | first test | base | high case | round 6 on a card Dec 29 | Dec 29 card basket |
-|---|---|---|---|---|---|---|
-| scan head: the seller's 30-day return (the list: 'closes Jan 21-25') | Thu Jan 21 | the head driven by the scan controller (S1 checks done) | Wed Jan 20 (+1 wd) | Thu Jan 28 (-5 wd) | Wed Jan 20 (+1 wd) | Fri Jan 15 (+3 wd) |
-| laser: the seller's 30-day guarantee from delivery (Dec 28 + 30 days) | Wed Jan 27 | full power into the dump (S2b done) | Thu Jan 21 (+4 wd) | Fri Jan 29 (-2 wd) | Thu Jan 21 (+4 wd) | Tue Jan 19 (+6 wd) |
+| window | closes | first test | base | high case | round 6 on a card Dec 29 | Dec 29 card basket | third-cylinder OK on Feb 1 |
+|---|---|---|---|---|---|---|---|
+| scan head: eBay's 30-day return. The list has 'closes Jan 21-25' (from the Dec 24 delivery estimate); from a Dec 28 delivery (Sterling's note) it would be about Jan 27 | Thu Jan 21 | the head driven by the scan controller (S1 checks done) | Wed Jan 20 (+1 wd) | Thu Jan 28 (-5 wd) | Wed Jan 20 (+1 wd) | Fri Jan 15 (+3 wd) | Wed Jan 20 (+1 wd) |
+| f-theta lens: eBay's 30-day return (in hand Dec 23) | Fri Jan 22 | the scan field checked with the guide beam (S1 checks done) | Wed Jan 20 (+2 wd) | Thu Jan 28 (-4 wd) | Wed Jan 20 (+2 wd) | Fri Jan 15 (+4 wd) | Wed Jan 20 (+2 wd) |
+| laser: the seller's 30-day guarantee from delivery (Dec 28 + 30 days) | Wed Jan 27 | full power into the dump (S2b done) | Thu Jan 21 (+4 wd) | Fri Jan 29 (-2 wd) | Thu Jan 21 (+4 wd) | Tue Jan 19 (+6 wd) | Thu Jan 21 (+4 wd) |
+| trace O2 analyzer: eBay's 30-day return (due Dec 28) | Wed Jan 27 | its reading on the first argon purge (F0b done) | Fri Jan 22 (+3 wd) | Thu Jan 28 (-1 wd) | Fri Jan 22 (+3 wd) | Wed Jan 20 (+5 wd) | Wed Feb 3 (-5 wd) |

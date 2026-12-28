@@ -4,7 +4,10 @@ Does not import or run budget-35k's scripts. Reads, through git, PR 294's head (
 budget-35k/bought.csv; and each open PR's budget-35k/out/summary.json for its own headroom. Everything else is a
 labeled input below (Sterling's Dec 26 note, public prices read Dec 28, or this audit's line check).
 
-    python3 budget_check.py <repo checkout with the branches fetched> [line-check csv] > out/budget.md
+    python3 budget_check.py <repo checkout with the branches fetched> [line-check csv] [merge-estimate json] > out/budget.md
+
+The line-check csv (line_check.py) gives the prices read on Dec 28; the merge-estimate json (merge_estimate.py)
+gives what the four open PRs add to and cut from the list, at the level of list lines.
 
 Amounts already paid are rounded to the nearest $100 in the output (the repo is public).
 """
@@ -16,6 +19,7 @@ import sys
 
 REPO = sys.argv[1]
 LINECHECK = sys.argv[2] if len(sys.argv) > 2 else None
+MERGE = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
 HEAD = "499a3a4"
 CAP = 35000.0
 FT = "desktop-lpbf/fast-track/"
@@ -52,18 +56,32 @@ BOX = 850.0        # Wiegmann SSN4161208, ordered Dec 23 (Sterling). Public list
 #                    (two web sellers); the plan's row for the Saginaw box was $694. Estimate, not the amount paid.
 HDR = 2 * 37.60    # two HDR-150-15: line 11 is "only if the Dec 18 order did not go through"; Sterling: not bought.
 #                    $37.60 each at Digi-Key, Mouser (APIs) and Master Electronics, all in stock Dec 28.
-BOARD = 580.0      # round 6 scan controller boards: bought.csv's note on the cancelled order, "about $580" with DDP
+BOARD = 580.0      # round 6 scan controller boards: bought.csv's note on the canceled order, "about $580" with DDP
 #                    shipping, duties and fees. Not on the Jan 4 list. Estimate.
 POWDER = 830.0 + 100.0   # P2 on PR 517 (10 kg AlSi10Mg, in stock Dec 17) and its hazmat freight (PR 517's estimate)
-# Cuts that some file in the repo has already decided or offered, none of them applied to the list:
-CUTS = [
-    ("chiller: CW-5200 ($747, freight $100) in place of the CW-6000 ($1,395, freight $250): list lines 156-157 and 14", 798.00),
-    ("second argon cylinder and the two-cylinder header, held for the industrial hygienist (t3.md, PRs 517 and 562): lines 243 (one of two), 322, 329-333", 680.00),
-    ("workbench: the bench already in CB 154, if it passes PR 562's checks: line 102", 769.00),
-    ("isopropyl alcohol: one pint (McMaster 3190K809, $8.74) in place of MSC's carton of 12: line 173 (PR 517)", 138.96 - 8.74),
-    ("spent-powder cans: six McMaster 4084T66 ($52.26) in place of Uline's carton of 34: line 398 (PR 517)", 156.00 - 52.26),
-    ("piston brackets MK-15a, MK-15b, MK-15d moved to later (PR 562): lines 389, 344 and MK-15d", 93.80 + 68.87 + 15.98),
-    ("second Saginaw quarter-turn latch: the Wiegmann box has clamps: line 255", 28.00),
+# Cuts decided or offered in the repo that are not a PR's decision on a list line (those come from MERGE):
+CHILLER = ("chiller: CW-5200 ($747, freight $100) in place of the CW-6000 ($1,395, freight $250): list lines 156-157 "
+           "and 14; the Dec 19 review: CW-6000 only on Boss's written word that it is the 110 V unit", 798.00)
+LATCH = ("second Saginaw quarter-turn latch: the Wiegmann box has clamps: line 255", 28.00)
+# The ablation study (PR 564) offers these on top; none is applied to the list. Amounts are the list's lines:
+ABLATION = [
+    ("eight of the ten 80/20 30-2565 supports (line 74: 10 at $27.23)", 8 * 27.23),
+    ("exhaust check valve CB75 and its two fittings (lines 328, 323, 286)", 81.61 + 79.36 + 22.27),
+    ("Macor rod for the standoffs, made in aluminum instead (line 113; the study's figure)", 57.00),
+    ("screws the study drops (its figure)", 20.00),
+]
+# Buys other reviews say are needed and no list or plan row carries (not added to any total here; estimates):
+OPEN_ADDS = [
+    ("a low-ripple +-15 V supply for the head in place of the HDR-150-15 pair (PR 653's system review, S9): Bel "
+     "HCC15-3-AG, 235 in stock at Digi-Key on Dec 28", "$327 against $75: +$250"),
+    ("the percent-range O2 transmitter back on the first order (PR 653's system review, S8; PR 562 moves it to later)",
+     "+$554 (PR 562's figure for G6)"),
+    ("heartbeat-adapter Pico and its USB lead; a second Pico for the bench list (PR 653's review, P1 and B-7)",
+     "+$15 to $20"),
+    ("a two-channel oscilloscope and a current-limited bench supply, if the lab still has neither (PR 653's review, B-7)",
+     "not priced"),
+    ("Facilities' 208 V circuit (the Dec 19 review: about $1,000, work order in)", "whether it counts toward the cap is "
+     "Sterling's call"),
 ]
 # Shipping, tax and tariffs are in no row (budget-35k/out/summary.json: now_shipping_known 0). The three catalog
 # orders of Dec 18 with a plan row to compare came to +7 %, +10 % and +31 % over their plan rows (bought.csv notes:
@@ -94,12 +112,19 @@ est = sum(ext(r) for r in jan4 if r["priority"][0] in "1234" and r["price_label"
 n_est = sum(1 for r in jan4 if r["priority"][0] in "1234" and r["price_label"].strip().lower().startswith("estimate"))
 print(f"{n_est} of the lines to buy carry an estimated price (${est:,.2f} in all), not a vendor's.")
 
-delta = 0.0
+cut_lines = set(MERGE["cut_lines"]) if MERGE else set()
+delta_stay = delta_cut = 0.0
+n_read = 0
 if LINECHECK:
     lc = list(csv.DictReader(open(LINECHECK, newline="")))
     for r in lc:
         if r["priority"][0] in "1234" and r.get("read_price_each_usd") not in ("", None):
-            delta += (f(r["read_price_each_usd"]) - f(r["list_price_each_usd"])) * f(r["qty"])
+            d = (f(r["read_price_each_usd"]) - f(r["list_price_each_usd"])) * f(r["qty"])
+            n_read += 1
+            if int(r["list_line"]) in cut_lines:
+                delta_cut += d
+            else:
+                delta_stay += d
 
 print("\n## Against the $35,000 cap\n")
 print("| | amount | running total | source |")
@@ -107,40 +132,85 @@ print("|---|---|---|---|")
 run = 0.0
 
 
+def money(x):
+    return f"{'-' if x < 0 else ''}${abs(x):,.0f}"
+
+
+def state(x):
+    return f"{'over' if x > CAP else 'under'} by ${abs(x - CAP):,.0f}"
+
+
 def row(label, amt, src):
     global run
     run += amt
-    print(f"| {label} | {'-' if amt < 0 else ''}${abs(amt):,.0f} | ${run:,.0f} ({'over' if run > CAP else 'under'} by ${abs(run - CAP):,.0f}) | {src} |")
+    print(f"| {label} | {money(amt)} | ${run:,.0f} ({state(run)}) | {src} |")
+
+
+def mark(label):
+    print(f"| **{label}** | | **${run:,.0f} ({state(run)})** | |")
 
 
 row("paid or due on delivery through Dec 22 (rounded)", r100(paid), "budget-35k/bought.csv, rows marked bought")
 row("the Wiegmann box, ordered Dec 23", BOX, "public listings, estimate")
 row(f"Jan 4 list, the {n_uncond} lines to buy", uncond, "shop/out/jan4.csv, recomputed")
 row("two HDR-150-15 supplies (line 11, now needed)", HDR, "Digi-Key and Mouser APIs, Dec 28")
-row("round 6 scan controller boards", BOARD, "bought.csv's note on the cancelled order, estimate")
+row("round 6 scan controller boards", BOARD, "bought.csv's note on the canceled order, estimate")
+mark("the plan as the list has it")
 as_listed = run
-print(f"| **the plan as the list has it** | | **${run:,.0f} ({'over' if run > CAP else 'under'} by ${abs(run - CAP):,.0f})** | |")
 row("build powder and its hazmat freight (on no list)", POWDER, "PR 517 supply/README.md")
+if MERGE:
+    row("the open PRs' buys with no line on the list, 'now' or 'soon' (36 lines)", MERGE["adds_now_or_soon_usd"],
+        "out/merge-estimate.md")
 if LINECHECK:
-    row("prices read Dec 28 against the list's, net", delta, "out/line-check.csv")
-lo, hi = SHIP_LOW * (uncond + HDR + POWDER), SHIP_HIGH * (uncond + HDR + POWDER)
+    row(f"prices read Dec 28 against the list's, net, on lines that stay ({n_read} lines read)", delta_stay,
+        "out/line-check.csv")
+mark("with what the machine needs and the list lacks")
+needs = run
+left = uncond + HDR + POWDER + (MERGE["adds_now_or_soon_usd"] if MERGE else 0.0) + delta_stay
+lo, hi = SHIP_LOW * left, SHIP_HIGH * left
 print(f"| shipping, tax and tariffs on what is left to buy | ${lo:,.0f} to ${hi:,.0f} | "
       f"${run + lo:,.0f} to ${run + hi:,.0f} (over by ${run + lo - CAP:,.0f} to ${run + hi - CAP:,.0f}) | "
       f"{SHIP_LOW:.0%} to {SHIP_HIGH:.0%}, estimate from the Dec 18 orders |")
-needed = run
-print("\nCuts that a file in the repo already decided or offered, none applied to the list:\n")
+
+print("\nCuts that a file in the repo already decided, none applied to the list:\n")
+print("| cut | saves | running total, before shipping, tax and tariffs |")
+print("|---|---|---|")
+cuts = []
+if MERGE:
+    cuts.append((f"list lines the open PRs replace, drop or move to later ({len(cut_lines)} lines: the CB 154 bench in "
+                 f"place of line 102, the two-cylinder header, the IDEC parts PR 506 replaces, the piston brackets, "
+                 f"the carton buys; out/merge-estimate.md)", MERGE["cut_lines_usd"]))
+    cuts.append(("quantity changes in the same PRs (one argon cylinder, one plug lockout, 3 in. of bar)",
+                 MERGE["qty_changes_usd"]))
+cuts += [CHILLER, LATCH]
+tot = 0.0
+for name, amt in cuts:
+    tot += amt
+    print(f"| {name} | ${amt:,.0f} | ${needs - tot:,.0f} ({state(needs - tot)}) |")
+print(f"| **all of them** | **${tot:,.0f}** | **${needs - tot:,.0f} ({state(needs - tot)})** |")
+left2 = left - tot
+lo2, hi2 = SHIP_LOW * left2, SHIP_HIGH * left2
+a, b = needs - tot + lo2, needs - tot + hi2
+print(f"\nWith every decided cut: ${needs - tot:,.0f} before shipping, tax and tariffs ({state(needs - tot)}); "
+      f"${a:,.0f} to ${b:,.0f} with them ({state(a)} to {state(b)}).")
+ab = sum(x for _, x in ABLATION)
+print("\nThe ablation study (PR 564) offers these on top:\n")
 print("| cut | saves |")
 print("|---|---|")
-tot = 0.0
-for name, amt in CUTS:
-    tot += amt
+for name, amt in ABLATION:
     print(f"| {name} | ${amt:,.0f} |")
-print(f"| **all of them** | **${tot:,.0f}** |")
-print(f"\nWith every cut taken: ${needed - tot:,.0f} before shipping, tax and tariffs "
-      f"({'over' if needed - tot > CAP else 'under'} the cap by ${abs(needed - tot - CAP):,.0f}); "
-      f"${needed - tot + lo:,.0f} to ${needed - tot + hi:,.0f} with them "
-      f"({'over' if needed - tot + lo > CAP else 'under'} by ${abs(needed - tot + lo - CAP):,.0f} to "
-      f"{'over' if needed - tot + hi > CAP else 'under'} by ${abs(needed - tot + hi - CAP):,.0f}).")
+print(f"| **all four** | **${ab:,.0f}** |")
+a3, b3 = needs - tot - ab + SHIP_LOW * (left2 - ab), needs - tot - ab + SHIP_HIGH * (left2 - ab)
+print(f"\nWith those too: ${needs - tot - ab:,.0f} before shipping, tax and tariffs ({state(needs - tot - ab)}); "
+      f"${a3:,.0f} to ${b3:,.0f} with them ({state(a3)} to {state(b3)}).")
+if LINECHECK:
+    print(f"\nPrices read on Dec 28 on lines the PRs cut differ from the list's by ${delta_cut:+,.0f} "
+          f"(not in any total above; most of it is the two-cylinder header).")
+print("\nBuys other reviews call for that no list or plan row carries (in no total above):\n")
+print("| buy | about |")
+print("|---|---|")
+for name, amt in OPEN_ADDS:
+    print(f"| {name} | {amt} |")
 
 print("\n## Each open PR's own headroom (its budget-35k/out/summary.json), against its merge base with PR 294\n")
 print("| branch | headroom under the cap |")

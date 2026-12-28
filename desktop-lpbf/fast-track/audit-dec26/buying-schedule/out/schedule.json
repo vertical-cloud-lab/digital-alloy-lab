@@ -311,13 +311,31 @@
    "d_bars": 2
   },
   {
-   "change": "round 6 fails its bench gate once: re-spin ordered Jan 22, after JLCPCB's new-year shutdown (assumed +25 wd)",
-   "tracks": "2027-03-03",
-   "coupons": "2027-03-12",
-   "bars": "2027-03-17",
-   "d_tracks": 27,
-   "d_coupons": 27,
-   "d_bars": 25
+   "change": "round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace",
+   "tracks": "2027-02-15",
+   "coupons": "2027-02-24",
+   "bars": "2027-03-01",
+   "d_tracks": 15,
+   "d_coupons": 15,
+   "d_bars": 13
+  },
+  {
+   "change": "round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday",
+   "tracks": "2027-03-04",
+   "coupons": "2027-03-15",
+   "bars": "2027-03-18",
+   "d_tracks": 28,
+   "d_coupons": 28,
+   "d_bars": 26
+  },
+  {
+   "change": "round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday",
+   "tracks": "2027-02-09",
+   "coupons": "2027-02-18",
+   "bars": "2027-02-23",
+   "d_tracks": 11,
+   "d_coupons": 11,
+   "d_bars": 9
   },
   {
    "change": "80/20 and Unistrut on a card Tue Dec 29",
@@ -507,6 +525,87 @@
    "d_tracks": 0,
    "d_coupons": 0,
    "d_bars": 0
+  },
+  {
+   "change": "FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "the same OK on Mon Jan 25",
+   "tracks": "2027-01-28",
+   "coupons": "2027-02-08",
+   "bars": "2027-02-11",
+   "d_tracks": 3,
+   "d_coupons": 3,
+   "d_bars": 1
+  },
+  {
+   "change": "the same OK on Mon Feb 1",
+   "tracks": "2027-02-04",
+   "coupons": "2027-02-15",
+   "bars": "2027-02-18",
+   "d_tracks": 8,
+   "d_coupons": 8,
+   "d_bars": 6
+  },
+  {
+   "change": "the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4)",
+   "tracks": "2027-02-03",
+   "coupons": "2027-02-12",
+   "bars": "2027-02-17",
+   "d_tracks": 7,
+   "d_coupons": 7,
+   "d_bars": 5
+  },
+  {
+   "change": "the Laser Safety Officer and EHS all answer on Mon Feb 1",
+   "tracks": "2027-02-03",
+   "coupons": "2027-02-12",
+   "bars": "2027-02-17",
+   "d_tracks": 7,
+   "d_coupons": 7,
+   "d_bars": 5
+  },
+  {
+   "change": "the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28)",
+   "tracks": "2027-02-09",
+   "coupons": "2027-02-18",
+   "bars": "2027-02-23",
+   "d_tracks": 11,
+   "d_coupons": 11,
+   "d_bars": 9
+  },
+  {
+   "change": "the interlock station's parts are caught a week late and re-ordered Mon Jan 11",
+   "tracks": "2027-01-25",
+   "coupons": "2027-02-03",
+   "bars": "2027-02-10",
+   "d_tracks": 0,
+   "d_coupons": 0,
+   "d_bars": 0
+  },
+  {
+   "change": "nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, powder found missing, Facilities Jan 25, 12 vendor orders a day",
+   "tracks": "2027-02-09",
+   "coupons": "2027-02-18",
+   "bars": "2027-02-23",
+   "d_tracks": 11,
+   "d_coupons": 11,
+   "d_bars": 9
+  },
+  {
+   "change": "the same, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1",
+   "tracks": "2027-02-12",
+   "coupons": "2027-02-23",
+   "bars": "2027-02-26",
+   "d_tracks": 14,
+   "d_coupons": 14,
+   "d_bars": 12
   }
  ],
  "floats": [
@@ -801,14 +900,27 @@
  ],
  "windows": [
   {
-   "window": "scan head: the seller's 30-day return (the list: 'closes Jan 21-25')",
+   "window": "scan head: eBay's 30-day return. The list has 'closes Jan 21-25' (from the Dec 24 delivery estimate); from a Dec 28 delivery (Sterling's note) it would be about Jan 27",
    "closes": "2027-01-21",
    "test": "the head driven by the scan controller (S1 checks done)",
    "cells": [
     "Wed Jan 20 (+1 wd)",
     "Thu Jan 28 (-5 wd)",
     "Wed Jan 20 (+1 wd)",
-    "Fri Jan 15 (+3 wd)"
+    "Fri Jan 15 (+3 wd)",
+    "Wed Jan 20 (+1 wd)"
+   ]
+  },
+  {
+   "window": "f-theta lens: eBay's 30-day return (in hand Dec 23)",
+   "closes": "2027-01-22",
+   "test": "the scan field checked with the guide beam (S1 checks done)",
+   "cells": [
+    "Wed Jan 20 (+2 wd)",
+    "Thu Jan 28 (-4 wd)",
+    "Wed Jan 20 (+2 wd)",
+    "Fri Jan 15 (+4 wd)",
+    "Wed Jan 20 (+2 wd)"
    ]
   },
   {
@@ -819,7 +931,20 @@
     "Thu Jan 21 (+4 wd)",
     "Fri Jan 29 (-2 wd)",
     "Thu Jan 21 (+4 wd)",
-    "Tue Jan 19 (+6 wd)"
+    "Tue Jan 19 (+6 wd)",
+    "Thu Jan 21 (+4 wd)"
+   ]
+  },
+  {
+   "window": "trace O2 analyzer: eBay's 30-day return (due Dec 28)",
+   "closes": "2027-01-27",
+   "test": "its reading on the first argon purge (F0b done)",
+   "cells": [
+    "Fri Jan 22 (+3 wd)",
+    "Thu Jan 28 (-1 wd)",
+    "Fri Jan 22 (+3 wd)",
+    "Wed Jan 20 (+5 wd)",
+    "Wed Feb 3 (-5 wd)"
    ]
   }
  ]

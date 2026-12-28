@@ -191,7 +191,20 @@ BASE = dict(
     one_cylinder=True,             # T3 bars on single cylinders (PR 562), no wait for the industrial hygienist
     hygienist=None,                # the day the industrial hygienist allows a second, manifolded cylinder
     late={},                       # purchase key -> the date a backordered line of it lands
+    cyl3_ok=None,                  # the day the industrial hygienist allows FT-1's cylinder as a third in the booth
+                                   # (issue 190's rule: two, or ask first). None: not a gate, as the list has it
+    respin=None,                   # round 6 fails its bench gate once: dict(fix=working days to fix and re-order,
+                                   # held=True if the re-spin waits out the factory's new-year holiday)
 )
+
+# JLCPCB's new-year holiday. Its 2027 notice was not posted on Dec 28. Its 2025 notice gave Jan 23 - Feb 4 around a
+# New Year's Day of Jan 29 (six days either side): standard boards and assembly kept running "about 2 days longer",
+# parts on pre-order and some board specs were held to the first day back. New Year's Day 2027 is Feb 6, so by
+# analogy Jan 31 - Feb 12 (assumed). Another board house's 2027 page (PCBWay, marked "TBD") gives Feb 4-7 for standard
+# boards and assembly and Feb 1-12 for advanced ones.
+CNY = (D(2027, 1, 31), D(2027, 2, 12))
+CNY_BACK = D(2027, 2, 15)
+JLC_PRODUCTION = 5                 # working days of a 9-day order that are production, not shipping (assumed)
 
 
 def run(**kw):
@@ -225,6 +238,12 @@ def run(**kw):
         if d > arr[k]:
             arr[k] = on_or_after(d)
             why[k] = f"{PURCHASES[k]['what']}: a backordered line, in hand {arr[k]:%b %-d}"
+    if p["cyl3_ok"] is not None:
+        d = add_wd(p["cyl3_ok"], 2)        # the supplier's next delivery after the OK (assumed 2 working days)
+        if d > arr["argon"]:
+            arr["argon"] = d
+            why["argon"] = (f"argon cylinder: delivered 2 wd after the industrial hygienist allows a third cylinder "
+                            f"in the booth ({p['cyl3_ok']:%b %-d})")
     for k, (d, note) in IN_HAND.items():
         arr[k] = on_or_after(d)
         why[k] = note
@@ -233,7 +252,23 @@ def run(**kw):
     gates = dict(p["gates"])
     board_in = add_wd(p["board_order"], pick(p["board_lead"]))
     gates["GATE-board"] = add_wd(board_in, pick(p["board_bench"]))
-    why_gate = {"GATE-board": f"round 6 ordered {p['board_order']:%b %-d}, in hand {board_in:%b %-d}, bench list done",
+    board_note = f"round 6 ordered {p['board_order']:%b %-d}, in hand {board_in:%b %-d}, bench list done"
+    if p["respin"]:
+        order2 = add_wd(gates["GATE-board"], p["respin"].get("fix", 3))
+        in_holiday = add_wd(order2, JLC_PRODUCTION) >= on_or_after(CNY[0] - dt.timedelta(days=2))
+        if in_holiday and p["respin"].get("held"):
+            board_in = add_wd(CNY_BACK, pick(p["board_lead"]))
+            how = f"held to the first day back ({CNY_BACK:%b %-d})"
+        elif in_holiday:
+            board_in = add_wd(order2, pick(p["board_lead"]) + 2)
+            how = "at the holiday pace (+2 wd)"
+        else:
+            board_in = add_wd(order2, pick(p["board_lead"]))
+            how = "clear of the holiday"
+        gates["GATE-board"] = add_wd(board_in, pick(p["board_bench"]))
+        board_note = (f"round 6 ordered {p['board_order']:%b %-d} fails its bench list; re-spin ordered "
+                      f"{order2:%b %-d}, {how}, in hand {board_in:%b %-d}")
+    why_gate = {"GATE-board": board_note,
                 "GATE-LSO-guide": "LSO's word on guide-beam work (assumed date)",
                 "GATE-LSO-power": "LSO's registration and SOP (assumed date)",
                 "GATE-EHS": "EHS's review of the powder work (assumed date)",
@@ -336,8 +371,12 @@ WHATIFS = [
     ("round 6 board ordered on a card Tue Dec 29", dict(board_order=D(2026, 12, 29))),
     ("round 6 board ordered Mon Jan 11 (a week late)", dict(board_order=D(2027, 1, 11))),
     ("round 6 board ordered Jan 4, high lead and bench time", dict(board_lead=(12, 12, 12), board_bench=(4, 4, 4))),
-    ("round 6 fails its bench gate once: re-spin ordered Jan 22, after JLCPCB's new-year shutdown (assumed +25 wd)",
-     dict(board_lead=(37, 37, 37))),
+    ("round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace",
+     dict(respin=dict(fix=3))),
+    ("round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday",
+     dict(respin=dict(fix=3, held=True))),
+    ("round 6 on a card Dec 29 fails once; its re-spin clears the factory before the holiday",
+     dict(board_order=D(2026, 12, 29), respin=dict(fix=3, held=True))),
     ("80/20 and Unistrut on a card Tue Dec 29", dict(card={"8020": D(2026, 12, 29), "c6b": D(2026, 12, 29),
                                                              "unistrut": D(2026, 12, 29)})),
     ("80/20, bench, cabinet (AutomationDirect, C2-C5) on a card Tue Dec 29",
@@ -390,15 +429,44 @@ WHATIFS = [
     ("T3 bars wait for the two-cylinder header: the industrial hygienist answers Mon Feb 1, header ordered next day",
      dict(one_cylinder=False, hygienist=D(2027, 2, 1))),
     ("T3 bars wait for the header: the hygienist answers Mon Jan 11", dict(one_cylinder=False, hygienist=D(2027, 1, 11))),
+    ("FT-1's own cylinder (a third in the booth) waits for the industrial hygienist: OK on Mon Jan 18",
+     dict(cyl3_ok=D(2027, 1, 19))),
+    ("the same OK on Mon Jan 25", dict(cyl3_ok=D(2027, 1, 25))),
+    ("the same OK on Mon Feb 1", dict(cyl3_ok=D(2027, 2, 1))),
+    ("the Laser Safety Officer answers both requests on Mon Feb 1 (four weeks after a request sent Jan 4)",
+     dict(gates={"GATE-LSO-guide": D(2027, 2, 1), "GATE-LSO-power": D(2027, 2, 1), "GATE-EHS": D(2027, 1, 14),
+                 "FAC-208V": D(2027, 1, 11)})),
+    ("the Laser Safety Officer and EHS all answer on Mon Feb 1",
+     dict(gates={"GATE-LSO-guide": D(2027, 2, 1), "GATE-LSO-power": D(2027, 2, 1), "GATE-EHS": D(2027, 2, 1),
+                 "FAC-208V": D(2027, 1, 11)})),
+    ("the chamber window is ordered with no ship date and lands Mon Feb 8 (Edmund #29-606 showed no stock Dec 28)",
+     dict(late={"l8b": D(2027, 2, 8)})),
+    ("the interlock station's parts are caught a week late and re-ordered Mon Jan 11",
+     dict(late={"safety": D(2027, 1, 20)})),
+    ("nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, powder found missing, "
+     "Facilities Jan 25, 12 vendor orders a day",
+     dict(late={"safety": D(2027, 1, 20), "h2b": D(2027, 1, 29)}, powder_missing=True, orders_per_day=12,
+          gates={"GATE-LSO-guide": D(2027, 1, 11), "GATE-LSO-power": D(2027, 1, 13), "GATE-EHS": D(2027, 1, 14),
+                 "FAC-208V": D(2027, 1, 25)})),
+    ("the same, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1",
+     dict(late={"safety": D(2027, 1, 20), "h2b": D(2027, 1, 29)}, powder_missing=True, orders_per_day=12,
+          cyl3_ok=D(2027, 2, 1),
+          gates={"GATE-LSO-guide": D(2027, 2, 1), "GATE-LSO-power": D(2027, 2, 1), "GATE-EHS": D(2027, 2, 1),
+                 "FAC-208V": D(2027, 1, 25)})),
 ]
 
 # Return and guarantee windows of the used parts (budget-35k/bought.csv's `returns` column and the Jan 4 list's
 # notes; the laser's runs 30 days from its delivery, Dec 28 by Sterling's note).
 WINDOWS = [
-    ("scan head: the seller's 30-day return (the list: 'closes Jan 21-25')", D(2027, 1, 21), "S1c",
+    ("scan head: eBay's 30-day return. The list has 'closes Jan 21-25' (from the Dec 24 delivery estimate); from a "
+     "Dec 28 delivery (Sterling's note) it would be about Jan 27", D(2027, 1, 21), "S1c",
      "the head driven by the scan controller (S1 checks done)"),
+    ("f-theta lens: eBay's 30-day return (in hand Dec 23)", D(2027, 1, 22), "S1c",
+     "the scan field checked with the guide beam (S1 checks done)"),
     ("laser: the seller's 30-day guarantee from delivery (Dec 28 + 30 days)", D(2027, 1, 27), "S2b",
      "full power into the dump (S2b done)"),
+    ("trace O2 analyzer: eBay's 30-day return (due Dec 28)", D(2027, 1, 27), "F0b",
+     "its reading on the first argon purge (F0b done)"),
 ]
 
 
@@ -460,15 +528,16 @@ def main():
         out["purchase_floats"].append(dict(key=k, what=PURCHASES[k]["what"], placed=str(base["placed"][k]),
                                            in_hand=str(base["arr"][k]), float_wd=n))
     print("\n## Return and guarantee windows against the first real test of each used part\n")
-    print("| window | closes | first test | base | high case | round 6 on a card Dec 29 | Dec 29 card basket |")
-    print("|---|---|---|---|---|---|---|")
+    print("| window | closes | first test | base | high case | round 6 on a card Dec 29 | Dec 29 card basket | "
+          "third-cylinder OK on Feb 1 |")
+    print("|---|---|---|---|---|---|---|---|")
     basket = dict(board_order=D(2026, 12, 29),
                   card={k: D(2026, 12, 29) for k in ("stock", "flat", "8020", "c6b", "unistrut", "bench", "anchors",
                                                      "ad_rails", "ad_cab", "c2", "c3c4", "c5", "l6", "l7", "cord")})
     out["windows"] = []
     for name, closes, step, test in WINDOWS:
         cells = []
-        for kw in ({}, dict(case=2), dict(board_order=D(2026, 12, 29)), basket):
+        for kw in ({}, dict(case=2), dict(board_order=D(2026, 12, 29)), basket, dict(cyl3_ok=D(2027, 2, 1))):
             d = run(**kw)["done"][step]
             cells.append(f"{F(d)} ({wd_between(d, closes):+d} wd)")
         print(f"| {name} | {F(closes)} | {test} | " + " | ".join(cells) + " |")
