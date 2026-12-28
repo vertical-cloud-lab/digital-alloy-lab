@@ -6,7 +6,8 @@ come from [`atomizer-collection-cup/procedure.md`](../atomizer-collection-cup/pr
 Wear the P3 respirator, gloves and a lab coat. **Keep the chilled water off while the chamber is open.**
 
 ## 1. Inspect before touching anything
-- [ ] Photograph the inside through the port and the door: cone and bore, catch bowl, plate, view port, door seal.
+- [ ] Photograph the inside through the port and the door: the back wall (Nov 13's bronze blackened it), the cone
+      and its bore, the catch bowl, plate, view port and door seal. No record says the chamber was cleaned after Nov 13.
 - [ ] Note what else was open (door? furnace lid?) and anything inside: powder, splashes, shot, white residue, lint,
       insects, rust or damp spots.
 - [ ] The cone's KF-50 face has no dent or scratch across the O-ring land. The door, furnace-lid and cone seals have no
@@ -18,7 +19,7 @@ Wear the P3 respirator, gloves and a lab coat. **Keep the chilled water off whil
 - [ ] Wipe the chamber, the cone and its bore, the view port and the catch bowl with lint-free wipes damp with IPA,
       then every seal and the face it closes on (SOP section 8). Don't use water on aluminum fines (it makes hydrogen).
 - [ ] Bag and label what comes out, by alloy. If there's copper residue and the next run is aluminum, do the SOP's
-      full clean (about 1 h, SOP section 9).
+      full clean (about 1 h, SOP section 9). If bronze is fused to a wall, photograph it and ask before scraping.
 
 ## 3. Close it
 - [ ] Put the cup on the cone (the repaired stock cup, `repair.md`, or B′, `procedure.md` §6), or a KF-50 blank. Use a

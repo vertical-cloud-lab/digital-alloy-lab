@@ -1,8 +1,9 @@
 # The atomizer's open port (#668): how much it matters, and the restart check
 
-The cone's KF-50 outlet, where the collection cup hangs, has been open to room air since about Nov 17 2026, when
-the cracked stock cup came off (#269). **It matters little.** Close the port, clean out the powder that is still
-inside, and run [`before-next-run.md`](before-next-run.md), a one-page check, before the first melt.
+The cone's KF-50 outlet, where the collection cup hangs, has been open to room air since the cracked stock cup came
+off (#269): Nov 17 by the issue, but the records show the cup off the machine on Nov 13 and Nov 16 (section 4).
+**It matters little.** Close the port, clean out the bronze and powder that are probably still inside, and run
+[`before-next-run.md`](before-next-run.md), a one-page check, before the first melt.
 
 - **The air was dry:** RH 13–35 % and a dew point of at most 8 °C, measured inside the atomizer's enclosure.
   Steel doesn't rust in that, and water condenses only on a surface colder than 8 °C.
@@ -16,14 +17,17 @@ inside, and run [`before-next-run.md`](before-next-run.md), a one-page check, be
 - **Water won't show as slower pump-down** on this gauge. It shows as a 5-minute pressure rise that slows down, and
   as washes that take longer to bring the O₂ down. The machine reads O₂, not water, so don't shorten the 250 °C and
   500 °C washes on the first run back.
-- **The leftover powder matters more than the air.** It's the same fire and cross-contamination problem it was
-  on Nov 17; the open port didn't cause it. See section 4.
+- **The leftover metal matters more than the air.** No record says the chamber was cleaned after the Nov 13 run
+  sprayed shot over its walls, or that it got a full clean between the October aluminum runs and the bronze runs.
+  That's a fire and cross-contamination problem the open port didn't cause, and dry air only adds static to it.
+  See section 4.
 
 ## 1. The room air, recomputed
 
 From byu-vcl's [AirGradient archive](https://github.com/vertical-cloud-lab/byu-vcl/tree/airgradient-archive/data/airgradient/CB-154)
 (pinned at `8b5e4f6`, readings to 2026-12-28 09:32 UTC), Nov 17 00:00 MST onward, with
-[`airgradient_check.py`](airgradient_check.py) → [`out/airgradient_summary.md`](out/airgradient_summary.md):
+[`airgradient_check.py`](airgradient_check.py) → [`out/airgradient_summary.md`](out/airgradient_summary.md). Starting
+on Nov 13 instead changes nothing that matters: RH 13 / 21 / 34 % and a dew point of at most 7.8 °C.
 
 | | 5-minute buckets: lowest / median / highest | 1-minute readings (from Nov 18): lowest / median / highest |
 |---|---|---|
@@ -120,7 +124,47 @@ and uptakes are my estimates.
 
 ## 4. Leftover powder
 
-_Being filled in from the #269 run records._
+**What the records say.** The run list is `atomizer-runs/runs.csv` on PR #286's branch, the run logs are in #219,
+and the Nov 13 analysis is `atomizer-runs/2026-11-13/README.md` on the #269 branches.
+- **Runs:** aluminum on Oct 2 (4047 packed in a 6063 cup), Oct 6 (6063), Oct 8 (Al rods), and Oct 21 and 22 (4047).
+  Then C63000 nickel-aluminum bronze on Oct 27, Oct 28, Nov 5, Nov 10 and Nov 13. Nothing has run since.
+- **Nov 13** made mostly shot and "barely any powder". The operator's log (#219, Nov 14) says molten bronze "was
+  piling on the back of the atomizer chamber and blackened the steel", and that a thick white crust about 3/4 in tall
+  sat under piled-up bronze at the cup's entrance. The Nov 13 analysis has shot going onto the walls, the cone and the
+  cup, and shot and a fused mat of beads bagged from the cone. Where all 816 g ended up was never answered.
+- **After Nov 13** the cup was cleaned on the bench (Nov 16 and 17 photos; "I just cleaned it out", Nov 17), and its
+  O-rings and centering ring were cleaned. **No record says the chamber, its back wall, the catch bowl, the view port,
+  the plate or the furnace were cleaned after Nov 13,** or that the explosion-proof vacuum (#139) was ever used on the
+  chamber. The Nov 17 cleaning videos have little speech and no transcript in the repo, and nobody watched them frame
+  by frame for this.
+- **Aluminum to bronze:** the chamber was "cleaned out" on Oct 21, and a light coat of powder was still visible on the
+  cone wall. A full Kimwipe-and-IPA clean was planned for Oct 27, but no record says it was done. Between bronze runs
+  the chamber was brushed.
+- **Door and furnace lid:** no record of whether they were left closed.
+
+**What that means (inferred, not recorded):**
+- Expect bronze inside: fused, blackened bronze on the back wall, shot and beads in the cone, catch bowl and crevices,
+  and the white crust's residue around the cone's outlet. The Nov 13 analysis treats the crust as burnt seal; wipe it
+  damp and wear the P3 respirator, as it says.
+- October's aluminum fines could survive in crevices (door seal, view port, cone seams, catch bowl) under five bronze
+  runs. Aluminum alone won't identify them, because C63000 is about 10 % Al, but silicon will: 4047 is about 12 % Si,
+  and C63000 at most 0.25 %. An EDS look at a swab would settle it: Si-rich particles are 4047, Cu-Ni-Fe-Al is bronze.
+- Aluminum and copper oxide are a thermite pair (SOP section 9). If the next run is aluminum, do the SOP's full clean.
+
+**Does six weeks of dry air change how to clean it?** Not the method, but it adds one caution.
+- **The powder is no safer and no worse.** At 13–35 % RH there was too little water to hydrate aluminum fines or to
+  tarnish bronze much in six weeks (estimate). Fines that were there in November are about as reactive now, and dried
+  shot vacuums up as easily as it would have then. Nothing needs re-wetting or baking first.
+- **Static is the caution.** Dry air lets charge build up on insulating things: synthetic brushes, plastic scoops,
+  gloves. A spark in a cloud of metal fines can ignite it. Keep the ground wire on and use the anti-static brushes and
+  conductive scoops. The Aluminum Association's
+  [guidelines for aluminum fines](https://www.aluminum.org/sites/default/files/2021-11/Safe_Handling-Aluminum_Fine_Particles.pdf)
+  say synthetic-bristle brushes and plastic scoops "must not be used, since they tend to accumulate strong static
+  charges", and that ordinary industrial vacuums must not be used either, only ones designed and certified for
+  combustible metal dust (NFPA 484). Brush gently, so you don't raise a cloud.
+- **Same as the SOP otherwise:** use the ATEX vacuum, then wipes damp with IPA, and never compressed air. Don't
+  wash aluminum fines with water, which "will react with the aluminum fines to form flammable hydrogen gas" (the same
+  guidelines).
 
 ## Files
 
