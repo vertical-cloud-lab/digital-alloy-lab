@@ -1,0 +1,164 @@
+{
+ "w0_um": 38.124458899259615,
+ "zR_mm": 3.8795449375886593,
+ "flat": [
+  {
+   "r_mm": 0,
+   "core_share_y": 1.0,
+   "numeric_y": 1.0000000000000002,
+   "return_displaced_mm_y": 0.0,
+   "core_share_x": 1.0,
+   "numeric_x": 1.0000000000000002,
+   "return_displaced_mm_x": 0.0
+  },
+  {
+   "r_mm": 1,
+   "core_share_y": 0.8063027392405158,
+   "numeric_y": 0.8063027392477955,
+   "return_displaced_mm_y": 1.16,
+   "core_share_x": 0.8717991972276147,
+   "numeric_x": 0.8717991972349257,
+   "return_displaced_mm_x": 0.926
+  },
+  {
+   "r_mm": 2,
+   "core_share_y": 0.4226613549014106,
+   "numeric_y": 0.4226613549006318,
+   "return_displaced_mm_y": 2.32,
+   "core_share_x": 0.5776514383809693,
+   "numeric_x": 0.5776514383816386,
+   "return_displaced_mm_x": 1.852
+  },
+  {
+   "r_mm": 3,
+   "core_share_y": 0.14404003459862277,
+   "numeric_y": 0.1440400346006223,
+   "return_displaced_mm_y": 3.4799999999999995,
+   "core_share_x": 0.2909029885709686,
+   "numeric_x": 0.2909029885724603,
+   "return_displaced_mm_x": 2.778
+  },
+  {
+   "r_mm": 5,
+   "core_share_y": 0.004596776417277866,
+   "numeric_y": 0.004596776417471672,
+   "return_displaced_mm_y": 5.8,
+   "core_share_x": 0.03239005006846501,
+   "numeric_x": 0.032390050068024916,
+   "return_displaced_mm_x": 4.63
+  },
+  {
+   "r_mm": 8,
+   "core_share_y": 1.0372433385253905e-06,
+   "numeric_y": null,
+   "return_displaced_mm_y": 9.28,
+   "core_share_x": 0.0001536928788473826,
+   "numeric_x": null,
+   "return_displaced_mm_x": 7.408
+  },
+  {
+   "r_mm": 11,
+   "core_share_y": 4.855951742143813e-12,
+   "numeric_y": null,
+   "return_displaced_mm_y": 12.76,
+   "core_share_x": 6.171521376573319e-08,
+   "numeric_x": null,
+   "return_displaced_mm_x": 10.186
+  },
+  {
+   "r_mm": 15,
+   "core_share_y": 9.163901774155579e-22,
+   "numeric_y": null,
+   "return_displaced_mm_y": 17.4,
+   "core_share_x": 3.9237793212833106e-14,
+   "numeric_x": null,
+   "return_displaced_mm_x": 13.89
+  },
+  {
+   "r_mm": 30,
+   "core_share_y": 7.052152606636207e-85,
+   "numeric_y": null,
+   "return_displaced_mm_y": 34.8,
+   "core_share_x": 2.3703817584227315e-54,
+   "numeric_x": null,
+   "return_displaced_mm_x": 27.78
+  },
+  {
+   "r_mm": 60,
+   "core_share_y": 0.0,
+   "numeric_y": null,
+   "return_displaced_mm_y": 69.6,
+   "core_share_x": 3.156989847557881e-215,
+   "numeric_x": null,
+   "return_displaced_mm_x": 55.56
+  }
+ ],
+ "flat_core_share_falls_to_1_over_e_at_mm": {
+  "y": 2.155172413793103,
+  "x": 2.699784017278617
+ },
+ "flat_return_misses_25mm_mirror_beyond_mm": {
+  "y": 10.775862068965518,
+  "x": 13.498920086393088
+ },
+ "flat_return_fully_off_mirror_beyond_mm": {
+  "y": 15.086206896551726,
+  "x": 18.898488120950322
+ },
+ "self_check_Rc0.5mm_theta0.02": {
+  "numeric": 0.012464008447757732,
+  "closed_form": 0.012464008447627808
+ },
+ "curved_pool": [
+  {
+   "r_mm": 15,
+   "worst_Rc_mm": 0.559497237364289,
+   "sag_across_beam_um": 1.2989111199265653,
+   "worst_core_share": 0.007593639266583993,
+   "core_W_at_255": 1.6459213110320803,
+   "core_W_at_400": 2.5818373506385575,
+   "share_for_5um_sag": 0.001309652019526188,
+   "share_for_20um_sag": 8.734733693095059e-05
+  },
+  {
+   "r_mm": 20,
+   "worst_Rc_mm": 0.4241282441422081,
+   "sag_across_beam_um": 1.7134845255365652,
+   "worst_core_share": 0.004271168390548223,
+   "core_W_at_255": 0.9257757486513273,
+   "core_W_at_400": 1.4521972527863958,
+   "share_for_5um_sag": 0.0012422835290770839,
+   "share_for_20um_sag": 8.705913206546616e-05
+  },
+  {
+   "r_mm": 30,
+   "worst_Rc_mm": 0.27992782306385,
+   "sag_across_beam_um": 2.596159164267509,
+   "worst_core_share": 0.0018985597286803365,
+   "core_W_at_255": 0.41151282119146293,
+   "core_W_at_400": 0.6455103077513143,
+   "share_for_5um_sag": 0.0010682960270980853,
+   "share_for_20um_sag": 8.624091876889301e-05
+  },
+  {
+   "r_mm": 45,
+   "worst_Rc_mm": 0.18475446331980788,
+   "sag_across_beam_um": 3.933529778507673,
+   "worst_core_share": 0.000843732362682627,
+   "core_W_at_255": 0.1828789896114594,
+   "core_W_at_400": 0.2868690033120932,
+   "share_for_5um_sag": 0.0007607660213675478,
+   "share_for_20um_sag": 8.442794488427774e-05
+  },
+  {
+   "r_mm": 60,
+   "worst_Rc_mm": 0.14005357112111375,
+   "sag_across_beam_um": 5.188994306701465,
+   "worst_core_share": 0.00047462475519378916,
+   "core_W_at_255": 0.1028749156882538,
+   "core_W_at_400": 0.16137241676588832,
+   "share_for_5um_sag": 0.00047297087539794946,
+   "share_for_20um_sag": 8.195363074117578e-05
+  }
+ ]
+}
