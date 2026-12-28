@@ -1,0 +1,313 @@
+i,name,solid,dx,dy,dz,x0,y0,z0,vol_mm3,pax_len
+7,"T-slot base and support rails",0,580.00,30.00,30.00,-318.00,-103.35,-272.60,182401,580.0
+7,"T-slot base and support rails",1,580.00,30.00,30.00,-318.00,-103.35,-94.61,182401,580.0
+7,"T-slot base and support rails",2,580.00,30.00,30.00,-318.00,163.35,-272.60,182401,580.0
+7,"T-slot base and support rails",3,580.00,30.00,30.00,-318.00,163.35,-94.61,182401,580.0
+7,"T-slot base and support rails",4,30.00,236.70,30.00,-318.00,-73.35,-272.60,74439,236.7
+7,"T-slot base and support rails",5,30.00,30.00,148.00,-318.00,-103.35,-242.60,46542,148.0
+7,"T-slot base and support rails",6,30.00,30.00,148.00,-318.00,163.35,-242.60,46542,148.0
+7,"T-slot base and support rails",7,30.00,236.70,30.00,232.00,-73.35,-272.60,74439,236.7
+7,"T-slot base and support rails",8,30.00,30.00,148.00,232.00,-103.35,-242.60,46542,148.0
+7,"T-slot base and support rails",9,30.00,30.00,148.00,232.00,163.35,-242.60,46542,148.0
+8,"Gantry uprights",0,45.00,45.00,561.04,-310.50,155.85,-64.61,431920,561.0
+8,"Gantry uprights",1,45.00,45.00,561.04,209.50,155.85,-64.61,431920,561.0
+8,"Gantry uprights",2,45.00,45.00,753.16,-310.50,-173.35,-256.73,579825,753.2
+8,"Gantry uprights",3,45.00,45.00,753.16,209.50,-173.35,-256.73,579825,753.2
+9,"Gantry cross-beam (clamped at the head height)",0,475.00,30.00,30.00,-265.50,163.35,426.29,149380,475.0
+10,"Gantry cross-beam, front (under the head plate's front end)",0,475.00,30.00,30.00,-265.50,-165.85,426.29,149380,475.0
+11,"Gantry braces: a diagonal per side, two knee braces at the b",0,30.00,239.48,341.73,-303.00,-105.99,10.05,122507,389.5
+11,"Gantry braces: a diagonal per side, two knee braces at the b",1,30.00,243.09,397.37,217.00,-107.80,17.23,138317,439.8
+11,"Gantry braces: a diagonal per side, two knee braces at the b",2,64.39,30.00,64.39,-237.70,163.35,334.10,19204,61.1
+11,"Gantry braces: a diagonal per side, two knee braces at the b",3,64.39,30.00,64.39,117.30,163.35,334.10,19204,61.1
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",0,30.00,47.41,42.04,-303.00,-128.35,335.27,21134,48.2
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",1,30.00,47.41,42.04,-303.00,108.44,-15.48,21134,48.2
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",2,30.00,46.65,41.97,217.00,-128.35,399.80,21134,47.6
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",3,30.00,46.65,41.97,217.00,109.20,-9.94,21134,47.6
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",4,49.02,30.00,41.52,-265.50,163.35,313.79,21134,49.7
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",5,41.52,30.00,49.02,-194.52,163.35,377.28,21134,49.7
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",6,49.02,30.00,41.52,160.48,163.35,313.79,21134,49.7
+12,"Brace pivots: 80/20 14014 (8), both ends of the side diagona",7,41.52,30.00,49.02,97.00,163.35,377.28,21134,49.7
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",0,9.00,24.00,9.00,-292.50,-139.35,357.81,891,25.0
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",1,12.00,26.51,33.06,-294.00,-106.73,326.30,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",2,9.00,24.00,9.00,-292.50,142.85,-4.98,891,25.0
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",3,12.00,26.51,33.06,-294.00,107.72,2.48,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",4,9.00,24.00,9.00,227.50,-139.35,422.27,891,25.0
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",5,12.00,24.98,33.64,226.00,-107.37,389.57,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",6,9.00,24.00,9.00,227.50,142.85,0.56,891,25.0
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",7,12.00,24.98,33.64,226.00,109.89,8.63,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",8,24.00,9.00,9.00,-276.50,173.85,324.29,891,25.0
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",9,30.41,12.00,30.41,-241.94,172.35,329.85,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",10,9.00,9.00,22.00,-172.50,173.85,413.29,834,22.7
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",11,30.41,12.00,30.41,-199.47,172.35,372.33,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",12,24.00,9.00,9.00,196.50,173.85,324.29,891,25.0
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",13,30.41,12.00,30.41,155.53,172.35,329.85,2161,34.4
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",14,9.00,9.00,22.00,107.50,173.85,413.29,834,22.7
+13,"Brace pivot screws: M8 x 25 SHCS into the braces' end taps (",15,30.41,12.00,30.41,113.06,172.35,372.33,2161,34.4
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",0,10.00,6.00,19.60,-293.00,-140.35,352.51,1176,19.6
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",1,10.00,6.00,19.60,-293.00,161.85,-10.28,1176,19.6
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",2,10.00,6.00,19.60,227.00,-140.35,416.97,1176,19.6
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",3,10.00,6.00,19.60,227.00,161.85,-4.74,1176,19.6
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",4,6.00,10.00,19.60,-277.50,173.35,318.99,1176,19.6
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",5,16.00,8.00,6.00,-176.00,174.35,428.67,768,16.0
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",6,6.00,10.00,19.60,215.50,173.35,318.99,1176,19.6
+14,"Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the ",7,16.00,8.00,6.00,104.00,174.35,428.67,768,16.0
+15,"Gantry knee braces, front: 80/20 30-2565 45 degree supports ",0,113.14,30.00,113.14,-265.50,-165.85,313.15,38070,129.0
+15,"Gantry knee braces, front: 80/20 30-2565 45 degree supports ",1,113.14,30.00,113.14,96.36,-165.85,313.15,38070,129.0
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",0,24.00,12.00,12.00,-273.55,-156.85,328.37,1709,24.2
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",1,12.00,12.00,24.00,-179.58,-156.85,410.34,1709,24.2
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",2,1.60,16.00,16.00,-259.15,-158.85,326.37,231,15.7
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",3,16.00,16.00,1.60,-181.58,-158.85,418.34,231,15.7
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",4,24.00,12.00,12.00,193.55,-156.85,328.37,1709,24.2
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",5,12.00,12.00,24.00,111.58,-156.85,410.34,1709,24.2
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",6,1.60,16.00,16.00,201.55,-158.85,326.37,231,15.7
+16,"Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4",7,16.00,16.00,1.60,109.58,-158.85,418.34,231,15.7
+17,"Front knee brace T-nuts: 13049 in the posts (2), 13025 in th",0,10.60,19.50,20.00,-277.00,-160.60,324.37,3116,20.0
+17,"Front knee brace T-nuts: 13049 in the posts (2), 13025 in th",1,16.00,16.00,6.00,-181.58,-158.85,426.87,1264,16.0
+17,"Front knee brace T-nuts: 13049 in the posts (2), 13025 in th",2,10.60,19.50,20.00,210.40,-160.60,324.37,3116,20.0
+17,"Front knee brace T-nuts: 13049 in the posts (2), 13025 in th",3,16.00,16.00,6.00,109.58,-158.85,426.87,1264,16.0
+18,"Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2",0,150.00,130.00,15.88,-363.00,-235.85,-272.60,301946,150.1
+18,"Front-post foot plates: 5/8 in. 6061-T651, 150 x 130 (2) (B2",1,150.00,130.00,15.88,157.00,-235.85,-272.60,301946,150.1
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",0,13.00,13.00,79.62,-351.50,-224.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",1,13.00,13.00,79.62,-351.50,-130.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",2,13.00,13.00,79.62,-237.50,-224.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",3,13.00,13.00,79.62,-237.50,-130.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",4,13.00,13.00,79.62,168.50,-224.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",5,13.00,13.00,79.62,168.50,-130.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",6,13.00,13.00,79.62,282.50,-224.35,-331.05,4439,84.8
+19,"Foot-plate through-bolts: 8 x M8 x 80 hex, class 8.8 (B2)",7,13.00,13.00,79.62,282.50,-130.35,-331.05,4439,84.8
+20,"Foot-plate bolts under the bench top: fender washers and nyl",0,32.00,32.00,10.00,-361.00,-233.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",1,32.00,32.00,10.00,-361.00,-139.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",2,32.00,32.00,10.00,-247.00,-233.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",3,32.00,32.00,10.00,-247.00,-139.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",4,32.00,32.00,10.00,159.00,-233.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",5,32.00,32.00,10.00,159.00,-139.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",6,32.00,32.00,10.00,273.00,-233.85,-327.05,2670,22.6
+20,"Foot-plate bolts under the bench top: fender washers and nyl",7,32.00,32.00,10.00,273.00,-139.85,-327.05,2670,22.6
+21,"Front-post brackets on the foot plates: 80/20 30-4302 (4) (B",0,30.00,27.00,30.00,-340.50,-164.35,-256.73,5757,40.0
+21,"Front-post brackets on the foot plates: 80/20 30-4302 (4) (B",1,30.00,27.00,30.00,-265.50,-164.35,-256.73,5757,40.0
+21,"Front-post brackets on the foot plates: 80/20 30-4302 (4) (B",2,30.00,27.00,30.00,179.50,-164.35,-256.73,5757,40.0
+21,"Front-post brackets on the foot plates: 80/20 30-4302 (4) (B",3,30.00,27.00,30.00,254.50,-164.35,-256.73,5757,40.0
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",0,19.10,10.50,10.50,-317.60,-156.10,-246.98,617,19.6
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",1,10.50,10.50,15.10,-330.75,-156.10,-264.73,504,15.2
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",2,19.10,10.50,10.50,-277.50,-156.10,-246.98,617,19.6
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",3,10.50,10.50,15.10,-255.75,-156.10,-264.73,504,15.2
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",4,24.00,24.00,35.00,-300.00,-162.85,-272.40,4863,38.0
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",5,19.10,10.50,10.50,202.40,-156.10,-246.98,617,19.6
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",6,10.50,10.50,15.10,189.25,-156.10,-264.73,504,15.2
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",7,19.10,10.50,10.50,242.50,-156.10,-246.98,617,19.6
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",8,10.50,10.50,15.10,264.25,-156.10,-264.73,504,15.2
+22,"Front-post foot screws: M12 x 35 flat heads (2), bracket M6 ",9,24.00,24.00,35.00,220.00,-162.85,-272.40,4863,38.0
+23,"Front-post bracket T-nuts: 80/20 13129 (4) (B2)",0,6.00,10.00,19.60,-304.50,-155.85,-251.53,1176,19.6
+23,"Front-post bracket T-nuts: 80/20 13129 (4) (B2)",1,6.00,10.00,19.60,-277.50,-155.85,-251.53,1176,19.6
+23,"Front-post bracket T-nuts: 80/20 13129 (4) (B2)",2,6.00,10.00,19.60,215.50,-155.85,-251.53,1176,19.6
+23,"Front-post bracket T-nuts: 80/20 13129 (4) (B2)",3,6.00,10.00,19.60,242.50,-155.85,-251.53,1176,19.6
+24,"Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench ",0,18.00,18.00,64.05,-287.00,-97.35,-324.65,2474,71.2
+24,"Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench ",1,18.00,18.00,64.05,-37.00,-97.35,-324.65,2474,71.2
+24,"Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench ",2,18.00,18.00,64.05,213.00,-97.35,-324.65,2474,71.2
+24,"Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench ",3,18.00,18.00,64.05,-287.00,169.35,-324.65,2474,71.2
+24,"Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench ",4,18.00,18.00,64.05,-37.00,169.35,-324.65,2474,71.2
+24,"Base-frame hold-down: 6 x M6 x 60 SHCS up through the bench ",5,18.00,18.00,64.05,213.00,169.35,-324.65,2474,71.2
+25,"Base-frame hold-down T-nuts: 80/20 13117 in the base rails' ",0,16.00,8.00,6.00,-286.00,-92.35,-270.22,768,16.0
+25,"Base-frame hold-down T-nuts: 80/20 13117 in the base rails' ",1,16.00,8.00,6.00,-36.00,-92.35,-270.22,768,16.0
+25,"Base-frame hold-down T-nuts: 80/20 13117 in the base rails' ",2,16.00,8.00,6.00,214.00,-92.35,-270.22,768,16.0
+25,"Base-frame hold-down T-nuts: 80/20 13117 in the base rails' ",3,16.00,8.00,6.00,-286.00,174.35,-270.22,768,16.0
+25,"Base-frame hold-down T-nuts: 80/20 13117 in the base rails' ",4,16.00,8.00,6.00,-36.00,174.35,-270.22,768,16.0
+25,"Base-frame hold-down T-nuts: 80/20 13117 in the base rails' ",5,16.00,8.00,6.00,214.00,174.35,-270.22,768,16.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",0,113.14,30.00,113.14,-288.00,-103.35,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",1,30.00,113.14,113.14,-318.00,-73.35,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",2,113.14,30.00,113.14,-288.00,163.35,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",3,30.00,113.14,113.14,-318.00,50.21,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",4,113.14,30.00,113.14,118.86,-103.35,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",5,30.00,113.14,113.14,232.00,-73.35,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",6,113.14,30.00,113.14,118.86,163.35,-242.60,38070,129.0
+26,"Base-frame knee braces: 80/20 30-2565 45 degree supports (8)",7,30.00,113.14,113.14,232.00,50.21,-242.60,38070,129.0
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",0,24.00,12.00,12.00,-296.05,-94.35,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",1,12.00,12.00,24.00,-202.08,-94.35,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",2,1.60,16.00,16.00,-281.65,-96.35,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",3,16.00,16.00,1.60,-204.08,-96.35,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",4,12.00,24.00,12.00,-309.00,-81.40,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",5,12.00,12.00,24.00,-309.00,12.57,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",6,16.00,1.60,16.00,-311.00,-67.00,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",7,16.00,16.00,1.60,-311.00,10.57,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",8,24.00,12.00,12.00,-296.05,172.35,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",9,12.00,12.00,24.00,-202.08,172.35,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",10,1.60,16.00,16.00,-281.65,170.35,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",11,16.00,16.00,1.60,-204.08,170.35,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",12,12.00,24.00,12.00,-309.00,147.40,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",13,12.00,12.00,24.00,-309.00,65.43,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",14,16.00,1.60,16.00,-311.00,155.40,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",15,16.00,16.00,1.60,-311.00,63.43,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",16,24.00,12.00,12.00,216.05,-94.35,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",17,12.00,12.00,24.00,134.08,-94.35,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",18,1.60,16.00,16.00,224.05,-96.35,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",19,16.00,16.00,1.60,132.08,-96.35,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",20,12.00,24.00,12.00,241.00,-81.40,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",21,12.00,12.00,24.00,241.00,12.57,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",22,16.00,1.60,16.00,239.00,-67.00,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",23,16.00,16.00,1.60,239.00,10.57,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",24,24.00,12.00,12.00,216.05,172.35,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",25,12.00,12.00,24.00,134.08,172.35,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",26,1.60,16.00,16.00,224.05,170.35,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",27,16.00,16.00,1.60,132.08,170.35,-236.25,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",28,12.00,24.00,12.00,241.00,147.40,-156.68,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",29,12.00,12.00,24.00,241.00,65.43,-250.65,1709,24.2
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",30,16.00,1.60,16.00,239.00,155.40,-158.68,231,15.7
+27,"Base-frame knee brace screws: M8 x 16 SHCS and 8.51 mm washe",31,16.00,16.00,1.60,239.00,63.43,-236.25,231,15.7
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",0,6.00,16.00,16.00,-294.58,-96.35,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",1,16.00,16.00,6.00,-204.08,-96.35,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",2,16.00,6.00,16.00,-311.00,-79.93,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",3,16.00,16.00,6.00,-311.00,10.57,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",4,6.00,16.00,16.00,-294.58,170.35,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",5,16.00,16.00,6.00,-204.08,170.35,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",6,16.00,6.00,16.00,-311.00,163.93,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",7,16.00,16.00,6.00,-311.00,63.43,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",8,6.00,16.00,16.00,232.58,-96.35,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",9,16.00,16.00,6.00,132.08,-96.35,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",10,16.00,6.00,16.00,239.00,-79.93,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",11,16.00,16.00,6.00,239.00,10.57,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",12,6.00,16.00,16.00,232.58,170.35,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",13,16.00,16.00,6.00,132.08,170.35,-249.18,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",14,16.00,6.00,16.00,239.00,163.93,-158.68,1264,16.0
+28,"Base-frame knee brace T-nuts: 80/20 13025 (16) (B10)",15,16.00,16.00,6.00,239.00,63.43,-249.18,1264,16.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",0,30.00,27.00,30.00,-288.00,-101.85,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",1,27.00,30.00,30.00,-316.50,-73.35,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",2,30.00,27.00,30.00,-288.00,-101.85,-124.61,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",3,30.00,27.00,30.00,-288.00,164.85,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",4,27.00,30.00,30.00,-316.50,133.35,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",5,30.00,27.00,30.00,-288.00,164.85,-124.61,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",6,30.00,30.00,27.00,-288.00,-73.35,-271.10,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",7,30.00,30.00,27.00,-288.00,133.35,-271.10,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",8,30.00,27.00,30.00,202.00,-101.85,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",9,27.00,30.00,30.00,233.50,-73.35,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",10,30.00,27.00,30.00,202.00,-101.85,-124.61,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",11,30.00,27.00,30.00,202.00,164.85,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",12,27.00,30.00,30.00,233.50,133.35,-242.60,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",13,30.00,27.00,30.00,202.00,164.85,-124.61,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",14,30.00,30.00,27.00,202.00,-73.35,-271.10,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",15,30.00,30.00,27.00,202.00,133.35,-271.10,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",16,30.00,27.00,30.00,-265.50,164.85,-64.61,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",17,30.00,27.00,30.00,179.50,164.85,-64.61,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",18,30.00,27.00,30.00,-265.50,164.85,456.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",19,30.00,27.00,30.00,-265.50,164.85,396.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",20,30.00,27.00,30.00,179.50,164.85,456.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",21,30.00,27.00,30.00,179.50,164.85,396.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",22,30.00,27.00,30.00,-265.50,-164.35,456.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",23,30.00,27.00,30.00,-265.50,-164.35,396.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",24,30.00,27.00,30.00,179.50,-164.35,456.29,5757,40.0
+29,"Frame corner brackets: 80/20 30-4302 x 26 (inside faces only",25,30.00,27.00,30.00,179.50,-164.35,396.29,5757,40.0
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",0,10.50,10.50,15.10,-278.25,-93.60,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",1,15.10,10.50,10.50,-296.00,-93.60,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",2,10.50,10.50,15.10,-308.25,-63.60,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",3,10.50,15.10,10.50,-308.25,-81.35,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",4,10.50,10.50,15.10,-278.25,-93.60,-101.70,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",5,15.10,10.50,10.50,-296.00,-93.60,-114.86,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",6,10.50,10.50,15.10,-278.25,173.10,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",7,15.10,10.50,10.50,-296.00,173.10,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",8,10.50,10.50,15.10,-308.25,143.10,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",9,10.50,15.10,10.50,-308.25,156.25,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",10,10.50,10.50,15.10,-278.25,173.10,-101.70,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",11,15.10,10.50,10.50,-296.00,173.10,-114.86,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",12,10.50,15.10,10.50,-278.25,-81.35,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",13,15.10,10.50,10.50,-296.00,-63.60,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",14,10.50,15.10,10.50,-278.25,156.25,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",15,15.10,10.50,10.50,-296.00,143.10,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",16,10.50,10.50,15.10,211.75,-93.60,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",17,15.10,10.50,10.50,224.90,-93.60,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",18,10.50,10.50,15.10,241.75,-63.60,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",19,10.50,15.10,10.50,241.75,-81.35,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",20,10.50,10.50,15.10,211.75,-93.60,-101.70,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",21,15.10,10.50,10.50,224.90,-93.60,-114.86,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",22,10.50,10.50,15.10,211.75,173.10,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",23,15.10,10.50,10.50,224.90,173.10,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",24,10.50,10.50,15.10,241.75,143.10,-250.60,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",25,10.50,15.10,10.50,241.75,156.25,-232.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",26,10.50,10.50,15.10,211.75,173.10,-101.70,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",27,15.10,10.50,10.50,224.90,173.10,-114.86,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",28,10.50,15.10,10.50,211.75,-81.35,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",29,15.10,10.50,10.50,224.90,-63.60,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",30,10.50,15.10,10.50,211.75,156.25,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",31,15.10,10.50,10.50,224.90,143.10,-262.85,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",32,10.50,10.50,15.10,-255.75,173.10,-72.61,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",33,19.10,10.50,10.50,-277.50,173.10,-54.86,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",34,10.50,10.50,15.10,189.25,173.10,-72.61,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",35,19.10,10.50,10.50,202.40,173.10,-54.86,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",36,10.50,10.50,15.10,-255.75,173.10,448.29,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",37,19.10,10.50,10.50,-277.50,173.10,466.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",38,10.50,10.50,15.10,-255.75,173.10,419.19,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",39,19.10,10.50,10.50,-277.50,173.10,406.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",40,10.50,10.50,15.10,189.25,173.10,448.29,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",41,19.10,10.50,10.50,202.40,173.10,466.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",42,10.50,10.50,15.10,189.25,173.10,419.19,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",43,19.10,10.50,10.50,202.40,173.10,406.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",44,10.50,10.50,15.10,-255.75,-156.10,448.29,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",45,19.10,10.50,10.50,-277.50,-156.10,466.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",46,10.50,10.50,15.10,-255.75,-156.10,419.19,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",47,19.10,10.50,10.50,-277.50,-156.10,406.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",48,10.50,10.50,15.10,189.25,-156.10,448.29,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",49,19.10,10.50,10.50,202.40,-156.10,466.04,617,19.6
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",50,10.50,10.50,15.10,189.25,-156.10,419.19,504,15.2
+30,"Bracket screws, M6 button heads: x 12 (42), x 16 into the 45",51,19.10,10.50,10.50,202.40,-156.10,406.04,617,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",0,16.00,8.00,6.00,-281.00,-92.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",1,6.00,8.00,16.00,-296.38,-92.35,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",2,8.00,16.00,6.00,-307.00,-66.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",3,8.00,6.00,16.00,-307.00,-81.73,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",4,16.00,8.00,6.00,-281.00,-92.35,-92.23,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",5,6.00,8.00,16.00,-296.38,-92.35,-117.61,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",6,16.00,8.00,6.00,-281.00,174.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",7,6.00,8.00,16.00,-296.38,174.35,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",8,8.00,16.00,6.00,-307.00,140.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",9,8.00,6.00,16.00,-307.00,165.73,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",10,16.00,8.00,6.00,-281.00,174.35,-92.23,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",11,6.00,8.00,16.00,-296.38,174.35,-117.61,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",12,16.00,6.00,8.00,-281.00,-81.73,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",13,6.00,16.00,8.00,-296.38,-66.35,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",14,16.00,6.00,8.00,-281.00,165.73,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",15,6.00,16.00,8.00,-296.38,140.35,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",16,16.00,8.00,6.00,209.00,-92.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",17,6.00,8.00,16.00,234.38,-92.35,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",18,8.00,16.00,6.00,243.00,-66.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",19,8.00,6.00,16.00,243.00,-81.73,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",20,16.00,8.00,6.00,209.00,-92.35,-92.23,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",21,6.00,8.00,16.00,234.38,-92.35,-117.61,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",22,16.00,8.00,6.00,209.00,174.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",23,6.00,8.00,16.00,234.38,174.35,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",24,8.00,16.00,6.00,243.00,140.35,-250.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",25,8.00,6.00,16.00,243.00,165.73,-235.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",26,16.00,8.00,6.00,209.00,174.35,-92.23,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",27,6.00,8.00,16.00,234.38,174.35,-117.61,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",28,16.00,6.00,8.00,209.00,-81.73,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",29,6.00,16.00,8.00,234.38,-66.35,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",30,16.00,6.00,8.00,209.00,165.73,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",31,6.00,16.00,8.00,234.38,140.35,-261.60,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",32,16.00,8.00,6.00,-258.50,174.35,-72.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",33,6.00,10.00,19.60,-277.50,173.35,-59.41,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",34,16.00,8.00,6.00,186.50,174.35,-72.98,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",35,6.00,10.00,19.60,215.50,173.35,-59.41,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",36,16.00,8.00,6.00,-258.50,174.35,447.91,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",37,6.00,10.00,19.60,-277.50,173.35,461.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",38,16.00,8.00,6.00,-258.50,174.35,428.67,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",39,6.00,10.00,19.60,-277.50,173.35,401.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",40,16.00,8.00,6.00,186.50,174.35,447.91,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",41,6.00,10.00,19.60,215.50,173.35,461.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",42,16.00,8.00,6.00,186.50,174.35,428.67,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",43,6.00,10.00,19.60,215.50,173.35,401.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",44,16.00,8.00,6.00,-258.50,-154.85,447.91,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",45,6.00,10.00,19.60,-277.50,-155.85,461.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",46,16.00,8.00,6.00,-258.50,-154.85,428.67,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",47,6.00,10.00,19.60,-277.50,-155.85,401.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",48,16.00,8.00,6.00,186.50,-154.85,447.91,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",49,6.00,10.00,19.60,215.50,-155.85,461.49,1176,19.6
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",50,16.00,8.00,6.00,186.50,-154.85,428.67,768,16.0
+31,"Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (",51,6.00,10.00,19.60,215.50,-155.85,401.49,1176,19.6
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",0,18.00,18.00,1.50,-221.15,-97.35,-62.70,333,16.5
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",1,10.50,10.50,15.10,-217.40,-93.60,-73.20,504,15.2
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",2,16.00,8.00,6.00,-220.15,-92.35,-72.86,768,16.0
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",3,18.00,18.00,1.50,-221.15,169.35,-62.70,333,16.5
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",4,10.50,10.50,15.10,-217.40,173.10,-73.20,504,15.2
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",5,16.00,8.00,6.00,-220.15,174.35,-72.86,768,16.0
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",6,18.00,18.00,1.50,147.15,-97.35,-62.70,333,16.5
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",7,10.50,10.50,15.10,150.90,-93.60,-73.20,504,15.2
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",8,16.00,8.00,6.00,148.15,-92.35,-72.86,768,16.0
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",9,18.00,18.00,1.50,147.15,169.35,-62.70,333,16.5
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",10,10.50,10.50,15.10,150.90,173.10,-73.20,504,15.2
+104,"Box mounting screws: 4 x M6 x 12 button heads on sealing was",11,16.00,8.00,6.00,148.15,174.35,-72.86,768,16.0

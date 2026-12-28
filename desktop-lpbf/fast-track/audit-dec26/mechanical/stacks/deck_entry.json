@@ -1,0 +1,42 @@
+{
+ "lid 24.7 deg, cover-slide holder on": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 24.7 deg, cover-slide holder off": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 23.9 deg, cover-slide holder on": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 23.9 deg, cover-slide holder off": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 20.0 deg, cover-slide holder on": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 20.0 deg, cover-slide holder off": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 16.0 deg, cover-slide holder on": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 16.0 deg, cover-slide holder off": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 12.0 deg, cover-slide holder on": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ },
+ "lid 12.0 deg, cover-slide holder off": {
+  "steps": 180,
+  "max_tilt_deg": 10.0
+ }
+}

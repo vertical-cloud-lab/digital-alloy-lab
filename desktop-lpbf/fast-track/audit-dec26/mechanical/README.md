@@ -2,7 +2,7 @@
 
 Issue 661. Report only: nothing in the design, the orders or another PR was edited.
 
-**Status of this file: cold findings, first push (2026-12-28, 23:30 UTC).** Written before opening the earlier
+**Status of this file: cold findings, second push (2026-12-28, 23:40 UTC).** Written before opening the earlier
 reviews (`shop/rubber-duck-dec18.md`, `shop/duck/`, `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`).
 Ratings are provisional until each must-fix and should-fix has a second, independent confirmation; the comparison
 with the earlier reviews, the tolerance stacks, frame stiffness, sealing and assembly order follow in later pushes.
@@ -178,6 +178,71 @@ sheet or drawing, S = suspected.
   then regenerate the assembly STEP, fab pack and fastener schedule.
 - **Who, by when.** Claude runs on PR 294, in the first week of January.
 
+### M-07 The piston drive has no mechanical design, and four pieces on the lists are for the stage it replaced (should-fix)
+
+- **Place.** `budget-35k/README.md` (499a3a4), "Motion": the piston is a BYU-built ball-screw stage whose pieces
+  "(base plate, nut-to-platen carrier, motor bracket, rail base) are made at BYU in January". `shop/out/jan4.csv`:
+  rows A07 to A16 buy its screw kit, rails, motor and stock; rows B0151 (MK-15a, OSH Cut), B0152 (MK-15b,
+  SendCutSend), B0186 and B0187 (screws "X-VSR20A base down into the riser" and "MK-15c to the X-VSR20A platform")
+  are still on it. `shop/out/cnc-compare.md`: MK-15c and the 84.6 mm rod MK-06a are made in 117 EB from Jan 6.
+  `fab/out/pieces.json`: 79 made pieces, none for the drive. `cad/ft_model.py`: the piston is still the Zaber
+  X-VSR20A on MK-15a/b. PR 562 (85ab455) `build-modules/cad/README.md`: "The drive does not fit as planned"
+  (the motor hangs 157 mm under the bench top; a 141 x 117 mm opening in the bench top is needed), and its README
+  lists "the tower, hanger and carriage-arm plates" under "Not done yet".
+- **What goes wrong.** FT-1 can't lower its bed without this drive, and first tracks with a moving bed are planned
+  for about Jan 11 to 14. Its parts are on the order list, but it has no place in FT-1's model, no drawing and no
+  program, and where it hangs (support rails, bench opening) is settled only in PR 562's fit study. Meanwhile the
+  pieces drawn for the bought stage go ahead: MK-15a and MK-15b would be bought on Jan 4, and MK-15c and MK-06a
+  cut from Jan 6. PR 562's layout clamps the rod with its end 182 mm under the powder plane; the model's rod ends
+  at 106.6 mm. A rod is not lengthened once its heater leads are potted in it.
+- **How known.** M (the pieces list, the model's part heights, the order rows). Second way: the repo's own
+  BYU-built study says "The piston brackets (MK-15a/b) are drawn for the KMTS50E" and need a redraw "before
+  ordering" (`pareto/byu-built/details.md`, line 285), and PR 562 says "MK-15a/b ... wait".
+- **Smallest fix.** Take MK-15a, MK-15b, B0186 and B0187 off the Jan 4 order and MK-15c off the shop queue.
+  Decide the drive's layout (issue 435's stage or PR 562's interface) before MK-06a is cut, and cut the rod to
+  that length: FT-0's bought collar works on a longer rod, with 90 mm to the bench top. Then draw the plates and
+  the bench opening.
+- **Who, by when.** Sterling decides; the rows before Jan 4; the rod's length before Jan 6 to 8.
+
+### M-08 Jan 4 rows the box change makes wrong (should-fix, a few minutes each)
+
+| Row (`shop/out/jan4.csv`, 499a3a4) | What it is | With the Wiegmann |
+|---|---|---|
+| E1 (B0093), E1 alt | the Saginaw box, and a fallback box | drop both: the Wiegmann is the box |
+| E1 (B0088) | second quarter-turn latch for the Saginaw's door | drop: the Wiegmann has four clamps |
+| E6 (B0087) | two toggle clamps at the door's front corners | drop: see "found fine" below; confirm at the first leak test |
+| S5 (B0428) | lid interlock key L-bracket (SendCutSend) | redraw before ordering (M-04) |
+| E4 (B0042) and the four M6 x 12 box screws | sealing washers and screws through the Saginaw's back holes | keep the washers; M6 x 16 through new holes (M-01) |
+| F1 (B0177) | four 3/8-16 nuts for the deck's clamp cups | keep; the cups themselves are on no list (M-03) |
+| outside pieces (B0150) MK-01 | deck plate | change holes F first (M-03); its row already asks for PR 562's Ø57 port |
+| G9 (B0299) | vent valve through the top of the door | its hole is in no program; place it on the smaller lid |
+
+### M-09 The floor program cuts the old gland's holes (later)
+
+PR 504 (cf54bf0) `O51002` cuts a Ø20 rod hole and four M5 clearance holes on a 25 mm square: MK-07's pattern.
+The Jan 4 list (499a3a4) no longer orders MK-07 ("it can't seal PR 562's Ø57 port") and replaces it with port
+plate S, which is not drawn. The Ø57 port swallows all five holes, so nothing is lost if they are cut first, but
+the floor should be cut once, from port plate S's drawing. Fold into M-02's re-post.
+
+### Shop programs (PR 504, cf54bf0)
+
+`programs/findings.md` holds the helper's cold audit of all 195 programs (34 items). The lead run re-read the raw
+lines behind its top items. Ratings here are the lead run's.
+
+| Id | Piece (who makes it) | What goes wrong | Rating | Second way |
+|---|---|---|---|---|
+| P-01 | MK-19b, MK-21a port blocks (shop, from Jan 6) | `st25y/O21921` holds a 49 mm slug "40 mm out" (9 mm in the jaws), then turns and parts off at Z-39.087: between 0.4 mm clear of the jaw face and 1.1 mm into it, with a Ø20 drill and 3,000 rpm on the same grip | **must-fix before it runs** (a tool into the chuck; the slug can come out) | header and lines 58, 59, 174 and 175 read by the lead run |
+| P-02 | MK-10a beam tube (shop, from Jan 6) | `st25y/O21011` is written for a 95.25 x 3.18 mm tube; the order list buys a 4 in. x 0.250 in. tube (row B0564), and no program turns it down. Run on the bought tube, the first rapid ("X97.25", then "Z1.") ends inside the tube's wall | **must-fix before it runs** | header and first moves read by the lead run; row B0564 |
+| P-03 | MK-10a/b slitting on FX-2 | after seam 2 nothing holds the two half-shells while the 0.79 mm saw is in the kerf | should-fix (a broken saw and a scrapped tube) | lines 185 to 212 of `rotary/O31011` read; that a half moves is suspected |
+| P-04 | MK-22b collimator adapter | in setup C the 3.3 mm drill's holder meets the flange unless its nose is Ø28 or less | should-fix | helper's CAD intersection; line 27 read |
+| P-06 | port blocks | drawings and order rows have 2 in. and 2-1/2 in. bar; the programs need 2-1/4 and 2-3/4 in. | should-fix (order the right bar on Jan 4) | rows B0555, B0556 read |
+| P-07 | MK-15c rod-end block | the clamp-screw hole is drilled Ø4.5 through both halves, so the far half can't be tapped M4 | later: the piece is probably obsolete (M-07) | line 38 of `haas/O11534` read |
+| P-08 | every drilled hole | drills run at up to 188 m/min, about ten times the library's own comment, long drills included | should-fix (set at the machine if not re-posted) | formula in `fab/tools.py` |
+| P-09, P-10 | all later setups | work offsets named from stock corners that are gone; one tool number meaning different tools | should-fix | helper's survey |
+
+The rest (P-05 and P-11 to P-34) are in `programs/findings.md`; none of them is on a piece that is bought on
+Jan 4.
+
 ### Fasteners (PR 498, fe653cc)
 
 `fasteners/findings.md` holds the helper's cold audit: 27 torques recomputed within about 3 %, no screw over
@@ -200,14 +265,34 @@ T-slot, M3 x 35 into 8 mm holes, M6 x 30 through a 3 mm flange). Its ratings are
 
 ## Checked and found fine so far
 
-- The deck (306 x 245 mm) still goes in through the 235.0 x 336.6 mm opening, tilted at 8° or more, with about
-  23 mm to spare; it has to go in before the head is on, because the lid then opens only about 24° under the lens.
+- The deck (306 x 245 mm) still goes in through the 235.0 x 336.6 mm opening: tilted 20° or more about its long
+  side, with 30.6 mm to spare lengthwise. It can go in and come out with the head in place. Under the lens the lid
+  opens 24.7° (23.9° if the box stands 3.18 mm higher and the head is not raised), which leaves a slot 96 to
+  100 mm tall at the front, and a search of the plate's path in the box's cross-section finds a way in at any
+  lid angle from 12° up and over the two front studs (`stacks/deck_entry.py`, `stacks/deck_entry.png`). The
+  path passes under the cover-slide holder with about 1 mm to spare, so take the holder off the lid first. The
+  first push said 8° and "before the head is on"; both were wrong.
+- The Wiegmann's lid holds its gasket where the Saginaw's door did not. At +50 mbar the lid carries 414 N; the
+  lid's edge sags 0.02 mm between clamps against 2.3 mm of gasket squeeze (`stacks/stacks.py`). The two toggle
+  clamps and the second quarter-turn latch on the Jan 4 list were for the Saginaw's door and are not needed (M-08).
 - The Ø120 inner clamp ring clears the Wiegmann's gasket bead by 4.05 mm and the lip by about 6 mm.
 - The Wiegmann's clamps, hasp and hinge clear the camera post, the window stack and the frame (nearest: a
   thermocouple cable at 3.8 mm).
 - Screw torques, preloads and thread strip (27 joints) agree with PR 498's table within about 3 %.
 
+## Stacks, sealing and access (lead run's own arithmetic, `stacks/`)
+
+| Check | Result | Verdict |
+|---|---|---|
+| Lid bulge at the center, 1.88 mm skin, edges between simply supported and built in | 0.08 to 0.27 mm at +10 mbar; 0.4 to 1.3 mm at +50 mbar (0.75 to 2.5 mm if the skin is 1.5 mm) | fine at the working pressure; the beam tube needs 1.5 mm of free slide at the window flange so a fault doesn't push on the lens (optics helper to confirm) |
+| Floor bulge, same bounds | 0.14 to 0.47 mm at +10 mbar; 0.7 to 2.3 mm at +50 mbar | fine: the deck is the datum for the bed and the recoater, and the relief opens below +20 mbar |
+| Lid force and clamp load | 83 N at +10 mbar, 414 N at +50 mbar; about 100 N a clamp at worst | fine |
+| Lid edge between hold-downs (longest span 238 mm) | sag 0.02 mm at +50 mbar against 2.3 mm of squeeze | fine: no extra clamps |
+| Lid opening under the lens | touches the lens collar at 24.7°; slot 99.5 mm (23.9° and 96 mm on the feet with the head not raised) | everything inside is reached through that slot; cramped but workable |
+| Deck in and out | path found at any lid angle from 12°, about 1 mm under the cover-slide holder | fine with the head in place; take the cover-slide holder off first |
+| Rod side stiffness (1/2 in. x 0.035 in. 304 tube) | 0.1 mm of offset between the drive's clamp and the bore costs 55 N at 85 mm free length, 13 N at 137 mm | the drive's travel must be parallel to the bore within 5 mrad for the shallow bed (20 mm stroke) and 0.8 mrad for PR 562's 120 mm stroke: give the drive's hanger slots and an alignment step |
+
 ## Not checked yet
 
-Tolerance stacks, frame stiffness, sealing, assembly order, the lathe and mill programs for the Jan 6 pieces
-(helper running), and the comparison with the earlier reviews.
+Frame stiffness and the 80/20 list (helper running), the optics hardware's fits, the head tilt and the dump
+(helper running), assembly order, and the comparison with the earlier reviews.
