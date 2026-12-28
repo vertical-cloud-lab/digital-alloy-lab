@@ -3,11 +3,18 @@
 Nothing here is simulated or smoothed: per-seed curves are the step functions the analyses use
 (``orc/analyze.py``'s ``step_at``, ``orc/pkgfn_analyze.py``'s ``value_at``), on a finer grid.
 Every summary number the video quotes is copied from the committed summaries
-(``orc/results_pkgfn/summary.json``, ``orc/results_followup/summary.json``) so the number check
-can compare the two.
+(``orc/results_pkgfn/summary.json``, ``orc/results_followup/summary.json``,
+``orc/results_reuse/summary.json``) so the number check can compare the two.
 
-Run from the repo root (needs numpy and scipy):
+Scene 2's MAP GP with BoTorch's current default priors is the audit's rerun on the same 48 seeds,
+read from git at the audit's commit (``AUDIT_COMMIT``, on the branch
+``claude/issue-464-20261225-1151``; fetch it first) rather than copied into this branch.
+Scene 4's EIFN that reuses powder is PR 468's reuse-only arm (``orc/results_reuse``), and its
+random search the whole-pass arm (``orc/results_random``), both through ``orc/reuse_analyze.py``.
 
+Run from the repo root (needs numpy and scipy, and the audit's commit in the local clone):
+
+    git fetch origin claude/issue-464-20261225-1151
     python -m benchmarks.partial_kgfn.video.data_prep
 
 Writes ``benchmarks/partial_kgfn/video/data/video_data.json``.
@@ -16,6 +23,7 @@ Writes ``benchmarks/partial_kgfn/video/data/video_data.json``.
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -27,8 +35,11 @@ sys.path.insert(0, str(ROOT))
 from benchmarks.partial_kgfn.orc import analyze as A  # noqa: E402
 from benchmarks.partial_kgfn.orc import followup_analyze as FU  # noqa: E402
 from benchmarks.partial_kgfn.orc import pkgfn_analyze as PK  # noqa: E402
+from benchmarks.partial_kgfn.orc import reuse_analyze as RA  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "data" / "video_data.json"
+AUDIT_COMMIT = "645d0adf3a45dd263487e0ffa79f1b87bdf3a017"   # the audit's AUDIT.md at 645d0ad
+AUDIT_MAP = "benchmarks/partial_kgfn/audit/map_rerun_raw/lpbf/eifn/q1/pending_map_dimscaled_seed{}.json"
 GRID = np.round(np.arange(0.0, 24.0 + 1e-9, 0.05), 2)  # full evaluations after the 16-point design
 
 
@@ -46,7 +57,8 @@ def r4(v):
 
 
 def section4(arms: dict, out: dict) -> None:
-    keep = {"pkgfn_long": "pKGFN (a)", "pkgfn_d_long": "pKGFN (d)", "eifn_sab": "EIFN (a)"}
+    keep = {"pkgfn_long": "pKGFN (a)", "pkgfn_d_long": "pKGFN (d)", "eifn_sab": "EIFN, new powder",
+            "reuse": "EIFN, reuse", "random": "random search"}
     curves = {}
     for arm in keep:
         runs = arms[arm]
@@ -55,12 +67,25 @@ def section4(arms: dict, out: dict) -> None:
                        "geo_log10": [r4(v) for v in np.nanmean(M, axis=0)],
                        "n": [int(v) for v in (~np.isnan(M)).sum(axis=0)]}
     out["s4"] = {"grid": GRID.tolist(), "curves": curves, "labels": keep}
+    keys = ("n", "mean", "lo", "hi", "p", "a_better", "b_better", "d", "seeds")
     # the paired per-seed differences the tables report, recomputed here for the dot strips
-    pairs = {}
+    pairs, reuse = {}, {}
     for n in (16, 24):
         c = PK.paired(arms["pkgfn_long"], arms["eifn_sab"], n, "regret_refined", "regret_refined")
-        pairs[str(n)] = {k: c[k] for k in ("n", "mean", "lo", "hi", "p", "a_better", "b_better", "d", "seeds")}
+        pairs[str(n)] = {k: c[k] for k in keys}
+        c = PK.paired(arms["pkgfn_long"], arms["reuse"], n, "regret_refined", "regret_refined")
+        reuse[str(n)] = {k: c[k] for k in keys}
     out["s4"]["paired_a_eifn"] = pairs
+    out["s4"]["paired_a_reuse"] = reuse
+    # the main comparison fixed before the reuse runs: each seed's mean of pKGFN (a) minus EIFN reuse
+    # only over budgets 12 to 24, on both scores (reuse_analyze.band), and pKGFN (d)'s
+    band = {}
+    for key in ("regret_refined", "regret_recommended"):
+        c = RA.band(arms["pkgfn_long"], arms["reuse"], key, key)
+        band[key] = {k: c[k] for k in keys + ("ratio",)}
+    c = RA.band(arms["pkgfn_d_long"], arms["reuse"], "regret_refined", "regret_refined")
+    band["d_refined"] = {k: c[k] for k in keys + ("ratio",)}
+    out["s4"]["band_a_reuse"] = band
 
 
 def campaign_rule(runs: dict) -> dict:
@@ -124,23 +149,42 @@ def campaign(arms: dict, out: dict) -> None:
                  "eifn_curve": [r4(v) for v in pk_curve(e, "regret_refined")]}
 
 
+def audit_map_runs() -> dict[int, dict]:
+    """The audit's EIFN runs on the LPBF network with a MAP GP under BoTorch's current default priors
+    (``dimscaled``; 48 seeds, same design, budget and score as C's arms), read from git at the audit's
+    commit rather than copied into this branch."""
+    runs = {}
+    for s in range(48):
+        txt = subprocess.run(["git", "show", f"{AUDIT_COMMIT}:{AUDIT_MAP.format(s)}"], cwd=ROOT, check=True,
+                             capture_output=True, text=True).stdout
+        runs[s] = json.loads(txt)
+    return runs
+
+
 def section2(out: dict) -> None:
-    """C (third session): EIFN at q = 1 on the LPBF network with (a), (d) and a MAP GP."""
+    """C (third session): EIFN at q = 1 on the LPBF network with (a), (d) and a MAP GP; the MAP GP
+    drawn is the audit's rerun with BoTorch's current default priors (the published arm had the
+    pre-0.12 priors, kept here for the number check)."""
     f = FU.RES / "c_lpbf"
-    arms = {"pending": "(a) aligned draws", "pending_point": "(d) median model", "pending_map": "MAP GP"}
+    arms = {"pending": "(a) aligned draws", "pending_point": "(d) median model", "pending_map": "MAP GP, pre-0.12 priors",
+            "map_current": "MAP GP, current priors"}
     cost = (16 + np.arange(0, 25)) * 1051.0
+    loaded = {n: FU.load(f, 1, n) for n in ("pending", "pending_point", "pending_map")}
+    loaded["map_current"] = audit_map_runs()
     res = {}
     for name in arms:
-        runs = FU.load(f, 1, name)
+        runs = loaded[name]
         M = np.array([A.curve(runs[s], "eifn", cost, "cost", key="regret_best_observed") for s in sorted(runs)])
         res[name] = {"seeds": sorted(runs), "log10": [[r4(v) for v in row] for row in M],
                      "geo_log10": [r4(v) for v in M.mean(axis=0)]}
-    a, d, m = (FU.load(f, 1, n) for n in arms)
+    a, d, m, mc = (loaded[n] for n in arms)
+    keys = ("n", "mean", "lo", "hi", "p", "a_better", "b_better")
     pa = FU.paired(a, d, 42040.0, "regret_best_observed")
     pm = FU.paired(a, m, 42040.0, "regret_best_observed")
-    out["s2"] = {"x": list(range(25)), "labels": arms, "curves": res,
-                 "paired": {"a-d": {k: pa[k] for k in ("n", "mean", "lo", "hi", "p", "a_better", "b_better")},
-                            "a-map": {k: pm[k] for k in ("n", "mean", "lo", "hi", "p", "a_better", "b_better")}}}
+    pc = FU.paired(a, mc, 42040.0, "regret_best_observed")
+    out["s2"] = {"x": list(range(25)), "labels": arms, "curves": res, "audit_commit": AUDIT_COMMIT,
+                 "paired": {"a-d": {k: pa[k] for k in keys}, "a-map": {k: pm[k] for k in keys},
+                            "a-map_current": {k: pc[k] for k in keys}}}
 
 
 def section3(out: dict) -> None:
@@ -160,9 +204,8 @@ def section3(out: dict) -> None:
 
 
 def main() -> None:
-    out: dict = {"source_commit": "1cfce491"}
-    arms = PK.arms()
-    PK.merge_reruns  # noqa: B018 (arms() already merged the resumed runs into pkgfn_long)
+    out: dict = {"source_commit": "79be2767", "audit_commit": AUDIT_COMMIT[:7]}
+    arms = RA.arms()   # pkgfn_analyze.arms() (the resumed runs merged into pkgfn_long), random search, the reuse arms
     section4(arms, out)
     campaign(arms, out)
     section2(out)
@@ -177,6 +220,12 @@ def main() -> None:
     for n, c in out["s4"]["paired_a_eifn"].items():
         print(f"(a)-EIFN refined at {n}: {c['mean']:+.2f} [{c['lo']:+.2f}, {c['hi']:+.2f}] p={c['p']:.4f} "
               f"{c['a_better']}/{c['b_better']} n={c['n']}")
+    for n, c in out["s4"]["paired_a_reuse"].items():
+        print(f"(a)-reuse refined at {n}: {c['mean']:+.3f} [{c['lo']:+.2f}, {c['hi']:+.2f}] p={c['p']:.4f} "
+              f"{c['a_better']}/{c['b_better']} n={c['n']} ratio {10 ** -c['mean']:.3f}")
+    for k, c in out["s4"]["band_a_reuse"].items():
+        print(f"band 12-24 {k}: {c['mean']:+.3f} [{c['lo']:+.2f}, {c['hi']:+.2f}] p={c['p']:.4f} "
+              f"{c['a_better']}/{c['b_better']} n={c['n']} ratio {c['ratio']:.3f}")
     print("campaign rule:", {k: v for k, v in out["s5"]["rule"].items() if k not in ("mean_share", "share")})
     print("campaign steps", len(out["s5"]["steps"]), "comps", len(out["s5"]["comps"]),
           "atomized", sum(c["powder_batch"] is not None for c in out["s5"]["comps"]))
