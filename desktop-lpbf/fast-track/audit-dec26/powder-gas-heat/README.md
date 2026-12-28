@@ -93,7 +93,8 @@ already say it; the comparison with the four earlier reviews is in its own secti
   out after 3 h, and on PR 562's timed vent the screen says safe to open with the box still full of argon. The first
   air the soot on the walls, the slide and the filter meets is then all at once, when the lid opens or when air
   drifts back up the filter's open outlet. The slow first exposure the design intends (NIST's rule, the dust hazard
-  analysis) does not happen.
+  analysis) does not happen. The procedure's fallback, "set the vent's flowmeter to at least" 10 L/min
+  (`06a-operating-sop.md:205`), names a flowmeter the vent path doesn't have: the air joins after the RMC-104.
 - **How I know:** read on the files (P&ID, BOM line, supervisor); calculated: the most a 0.2 m argon column can
   drive through the feed tube is 0.13 L/min, and only with the door-top vent open as a second opening; with it shut,
   diffusion brings 0.008 cm³/min of O₂ ([`checks/gas_checks.py`](checks/gas_checks.py) §2). The gas helper reached
@@ -165,7 +166,9 @@ already say it; the comparison with the four earlier reviews is in its own secti
   stage, it is **22-24 std m³, 2.5-2.7 usable cylinders** (up to 2.9 with the +10 K dwell rule; 2.0-2.2 with the
   untested low-flow switch on). One
   cylinder lasts 2.0 h at 86 L/min, so a build needs two swaps, with a hold that exists only on PR 510 and has not
-  been tried. PR 562's "fits one cylinder" for the tall Ø40 and the one-bar T3 holds only with that switch on, and
+  been tried. (The count puts the 15-30 min heat-up at the build flow, as the supervisor's sequence leaves the
+  main valve open; if the needle valve stays at the purge setting until arming it is about 1.5 std m³ less.)
+  PR 562's "fits one cylinder" for the tall Ø40 and the one-bar T3 holds only with that switch on, and
   not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
   analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop.
@@ -209,7 +212,8 @@ already say it; the comparison with the four earlier reviews is in its own secti
   PR 505 59cf1d8 `06a-operating-sop.md` (no step names either valve).
 - **What goes wrong:** vent left open on the Ø40 bed: the box sits at 3.5 mbar, under the check valve's crack, so
   all the process gas and fume leaves unfiltered through the door top. On the T3 about half does. Purge valve left
-  open: the nozzle gets 37 of 86 L/min and the bed loses its sheet.
+  open: the nozzle gets 37 of 86 L/min and the bed loses its sheet. The procedure also never says when the flow is
+  taken from the purge's 20 L/min to the build's 27 or 86.
 - **How I know:** calculated ([`checks/vent_left_open.py`](checks/vent_left_open.py)); the gas helper's count gave
   52-53 of 86 L/min out of the vent; the purge-valve split is PR 506's own model; the SOP was searched for both.
 - **Smallest fix:** pipe the vent's stub into the exhaust ahead of the HEPA; add both valves to the SOP's start-up
