@@ -32,9 +32,11 @@ cost about a week or about $500. The rest is **later**.
 | F7 | later | At the far corners of bar 3 the beam grazes the window flange's Ø88 bore. With k from the data sheet (0.58 along y, 0.46 along x) 0.4 to 1.2 W is clipped there. If k is 0.03 lower it is 37 W | Measure k along x and y at S2 before any T3 build; nothing to machine now | Commissioning owner; before T3 (February) |
 | F8 | later | The window's lower-face ghost comes to a focus 4 mm inside the lens's last surface, over half of bar 1, and stays in one place when the beam is parked for PR 508's check 13. With the NIR II coat it is 28 to 131 kW/cm²; with the uncoated alternate window it is 380 to 600 | Never run above about 100 W with the uncoated alternate (#17-561); look at the lens's protective glass after the first full-power hour | Whoever orders on Jan 4; operator |
 | F9 | later | Starting set: I found no reason to change it. My own Eagar-Tsai model reproduces the design's pool (177 µm wide, 83 µm deep, lack-of-fusion sum 0.45). The margin is thin only when F4 and F6 add up on a cold plate | Keep the coupon matrix; add one coupon at 0.9 times power | Recipe owner |
+| F10 | **should-fix** | The 1° head tilt that the README proposes for FT-0 (and the Jan 4 list buys an angle gauge for) is not in the CAD. Turned about the bed, the lens exit moves 5.2 mm toward the nozzle. The beam tube and lens collar are drawn for a level head, with 3 mm spigots, 0.5 mm of radial play and 2.2 to 3.6 mm of beam margin | Decide before MK-09 and MK-10 are cut: either leave the head level for FT-1 and say so, or draw the tilt in | Sterling and the CAD owner; before machining (Jan 4-6) |
+| F11 | later | The contour (150 W, 0.8 m/s) is at the lack-of-fusion edge once F6 is counted: 130 W on the powder is 1,710 W/mm of beam diameter against a published floor of 2,000 for AlSi10Mg. It is machined off the tensile bars, but it can read as open porosity on the Archimedes coupons | Add a 200 W contour to the coupon matrix | Recipe owner; first coupons |
 
-No finding in this topic stops the Jan 4 orders. F1 is a step to add before first light, and F4's head-height
-range is the one item that touches machining.
+No finding in this topic stops the Jan 4 orders. F1 is a step to add before first light. F10 (the tilt) and F4's
+head-height range are the two items that touch machining.
 
 ## 2. Each finding
 
@@ -251,6 +253,35 @@ range is the one item that touches machining.
 - **Overhangs:** none. The blanks are rectangles on a solid base.
 - **Build time:** my count of the committed T3 file is 34.2 s a layer as planned (the design says 34.3) and 41.0 s
   with the hatch turned inward (F2), so about 4.7 h for three flat bars with a 5.6 s recoat, not 4.1.
+
+### F10. The proposed 1° head tilt is not in the parts about to be cut (should-fix)
+
+- **Place:** `fast-track/README.md` (499a3a4) lines 234-238 and 784-796: tilt the head 1° "the right way about the
+  bed (a shim, and the head moved back 6 mm), a proposal", checked with a digital angle gauge, which
+  `shop/jan4-changes/optics.csv` adds for "FT-0 head tilt". `cad/ft_model.py` and `cad/ft_checks.py` have no head
+  tilt (no parameter, no check). The tube's joints: `P["win_t3"]["spigot_lo"]` Ø91 × 3 mm in `tube_cb` Ø92 × 3.5.
+- **What goes wrong:** turned 1° about the bed, the lens exit, 298 mm up, moves 298 × tan 1° = 5.2 mm toward −y
+  (the README's own figure) and the collar on the lens leans 1°, 1.5 mm across its Ø88.
+  - The half-shells sit on spigots at both ends with 0.5 mm of radial play, so the tube cannot follow.
+  - If the tube stays and the lens moves, the scanned cone shifts up to 5.2 mm in a tube that has 3.6 mm of margin
+    and a flange that has 2.2 mm (`process/out/ft1t3-optics.md` §2).
+  - The focus itself is not the problem: the tilt defocuses the T3 plate's edges by ±0.4 mm, a tenth of the
+    Rayleigh range.
+- **How I know:** read on the files; the 5.2 mm is trigonometry and matches the README.
+- **Smallest fix:** a decision, before the head plate (MK-09), the collar and the tube (MK-10) are cut. Level head
+  for FT-1 keeps the design basis the README already states for the level case (4.65 W into the core, 18 W into the
+  cladding at 400 W, with the supervisor's rules). If the tilt is wanted, it has to be drawn: the collar's seat, the
+  tube's upper joint and the window stack's centers move with it.
+- **Who, when:** Sterling decides; the CAD owner draws it. Before Jan 4-6.
+
+### F11. The contour is at the lack-of-fusion edge (later)
+
+- **Place:** `process/README.md` (499a3a4): contour 150 W at 0.8 m/s, offset 0.08 mm.
+- **Check:** with F6's losses the contour has 130 W on the powder: 163 J/m and 1,710 W per mm of beam diameter. My
+  model gives a 134 × 59 µm pool. Section 6 gives the published floor (2,000 W/mm) and a contour at 194 J/m that
+  left an open defect.
+- **Effect:** none on machined bars. On 10 mm coupons weighed for density, open pores at the skin lower the reading.
+- **Fix:** one coupon with a 200 W contour, and judge density on a polished section as well as by weighing.
 
 ## 3. Checked and found fine
 
