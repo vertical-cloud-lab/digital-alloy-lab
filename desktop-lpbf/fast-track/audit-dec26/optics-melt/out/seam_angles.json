@@ -1,0 +1,113 @@
+{
+ "flat": {
+  "per_bar": {
+   "bar 1": {
+    "seam_free_of_reduced_section_deg": [
+     [
+      40,
+      140
+     ]
+    ],
+    "seam_free_of_reduced_section_and_fillets_deg": [
+     [
+      50,
+      130
+     ]
+    ],
+    "end_pairs_per_layer_at_0deg": 60.0
+   },
+   "bar 2": {
+    "seam_free_of_reduced_section_deg": [
+     [
+      25,
+      155
+     ]
+    ],
+    "seam_free_of_reduced_section_and_fillets_deg": [
+     [
+      32,
+      148
+     ]
+    ],
+    "end_pairs_per_layer_at_0deg": 60.0
+   },
+   "bar 3": {
+    "seam_free_of_reduced_section_deg": [
+     [
+      18,
+      162
+     ]
+    ],
+    "seam_free_of_reduced_section_and_fillets_deg": [
+     [
+      23,
+      157
+     ]
+    ],
+    "end_pairs_per_layer_at_0deg": 60.0
+   }
+  },
+  "all_bars_seam_free_of_reduced_sections_deg": [
+   [
+    40,
+    140
+   ]
+  ],
+  "all_bars_seam_free_of_reduced_sections_and_fillets_deg": [
+   [
+    50,
+    130
+   ]
+  ],
+  "and_inside_the_recipes_60deg_window_deg": [
+   [
+    50,
+    60
+   ],
+   [
+    120,
+    130
+   ]
+  ]
+ },
+ "upright": {
+  "all_bars_seam_free_of_gauge_sections_deg": [
+   [
+    9,
+    11
+   ],
+   [
+    30,
+    150
+   ],
+   [
+    169,
+    171
+   ]
+  ],
+  "and_inside_the_recipes_60deg_window_deg": [
+   [
+    9,
+    11
+   ],
+   [
+    30,
+    60
+   ],
+   [
+    120,
+    150
+   ],
+   [
+    169,
+    171
+   ]
+  ]
+ },
+ "cross_check_end_pairs_in_reduced_sections_per_layer": {
+  "0 deg": 180,
+  "30 deg": 69,
+  "53 deg": 0,
+  "127 deg": 0
+ }
+}
