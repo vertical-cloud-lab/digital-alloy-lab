@@ -261,6 +261,32 @@ Scan controller connections (details in `scan-io-cold.md`):
 - Round 6 has the same connectors and pins as rev A at the board's edge, so PRs 506, 556 and 649 still fit it.
 - A cut wire or a dead supply reads as "not OK" on each of IN1 to IN3, and a dead head faults either way.
 
+### Plugs and their mates
+
+Every plug pair in this topic, read from `shop/out/jan4.csv` (499a3a4), PR 506's `field-cables.csv` (2837a3a) and
+the makers' sheets. "No vendor" means the row says "(vendor to choose)".
+
+| Pair | Device side | Mating part, and where it is listed | Stands |
+|---|---|---|---|
+| Laser power | IEC C14 inlet (the listing's photos; confirm on the unit) | A molded cord, C13 to L6-20P or L6-15P: row "L1 (new)", priority 1, on hold | E6: order both |
+| Laser MODULATION and ANALOG CONTROL | A BNC and a DA-15 (genders unread) | One line, "DA-15 male + hood, BNC cable", no vendor, held for the rear-panel photos; the board's J3 plug (Phoenix 1803594) is listed | L2, S5: no cable is named |
+| Laser RS-232 | DE-9 (gender unread) | A USB to RS-232 set, no vendor | L9: the ±15 V cable's DE-9 fits the same port; tag both |
+| Laser INTERLOCK and RESET | M12 receptacles (coding and pins unread) | Two field-wireable M12 plugs, no vendor, held for the photos | for the safety audit |
+| Head DIGITAL IN | DB-25 female (SCANLAB's sheet) | Two DB-25 male solder-cup plugs and the cable ("Belden 8105 class"): both priority 1, no vendor | Pins checked and right |
+| Head POWER IN | DE-9 male (SCANLAB's sheet) | Row B0049: "gender to suit each socket", no part number | L4: it must be a socket |
+| Scan controller J1 (24 V) | 2-pin 5.08 mm header | Phoenix 1757019, two, priority 1, no vendor | Fits. A reversed plug is a dead short: fuse the lead (E5) |
+| Scan controller J4 (status) and J3 (laser) | 5-pin and 4-pin 3.81 mm headers | Phoenix 1803604 and 1803594, two each, no vendor | Fit. The status cable is too thick for the box's gland (L1) |
+| Scan controller USB | micro-B on the Pico | A lead through a gland: on no list | L8 |
+| Cabinet mains | (none) | 14/3 SJOOW with a 5-15P (Fastenal 0701958) through an M20 gland | Fits |
+| Chiller, booster and power relay | The chiller's own cord; the motor has leads only; the relay has its own plug and four outlets | "a 3-wire cord set for the booster's motor" inside row A41, no part number | C11: two plugs need a duplex receptacle on circuit C |
+| Chiller alarm port | A port on the chiller's rear, pins to find with a meter | A two-core lead: on no cable list | C4 |
+| Valves | An 18 mm DIN plug on each of the three Jan 4 valves; DIN 43650-A on the argon main valve | PR 506 draws conduit and junction boxes for three of the four | S2: plugs with suppressors; redraw |
+| Water: chiller, laser, head | Rp 1/2 on the chiller; the laser's fittings unread (row A41b, held); the head's push-ins 6 or 8 mm (measure) | 3/8 in. hose, barbs and adapters inside row A41, no part numbers | C4, C7 |
+| Pi power | USB-C | A pigtail from the 5 V supply | E7 |
+
+Mouser's API on Dec 28 shows the three Phoenix plugs in stock (21,993, 15,137 and 6,740) at $2 to $5 each. It
+does not list the 15SQ045 diode that the two reverse-diode rows name: choose a part a vendor stocks.
+
 ## 7. What I could not check
 
 - **The laser itself:** its manual, its interface, its input fuse, its water limits and pressure drop, its
@@ -297,7 +323,10 @@ Scan controller connections (details in `scan-io-cold.md`):
 - **Procedures.** `06f-lockout-tagout.md` powers the chiller before the cabinet, the order that may lock the
   booster out (C2). `06a-operating-sop.md` says a chiller leak stops the laser on its flow switch; on a pumped
   loop a leak after the switch does not, until the tank is empty (about 80 s).
-- **Orders and schedule.** The break plan wires the cabinet on Jan 5; the Jan 4 list's own notes put the
+- **Orders and schedule.** Of the Jan 4 list's 414 rows, 42 have no vendor yet and 37 no part number. Five of
+  the 42 are priority 1 (a working day of slack or less), four of them in this topic: the scan controller's 24 V
+  plug, the two reverse diodes for the ±15 V supplies, and the XY2-100 cable with its DB-25 plugs. The break plan
+  wires the cabinet on Jan 5; the Jan 4 list's own notes put the
   cabinet's parts in hand about Jan 7 and the Pi about Jan 12 to 13. `io-list.csv` T-01 names one cartridge
   heater and `parts.csv` H1 buys another: check the lead gauge of the one bought before choosing the fuses.
   The cooling fittings (row A41) have no part numbers.

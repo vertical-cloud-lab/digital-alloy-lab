@@ -145,10 +145,11 @@ findings; its report is summarized at the end.
 
   So the hedge is not "an LC filter": it is a low-ESR capacitor of 2,200 to 4,700 µF (25 V or more) from each
   rail to GND at the head's end of the cable, where the cable's own 53 mΩ and 1.7 µH do the filtering and damp it.
-  That takes the supply's switching ripple to about 4 to 5 mVp-p at the head (the same model in the frequency
-  domain, `elec_head_supply.py`) and narrows the swing on a pulse. Four capacitors on the Jan 4 order cost about
+  That takes the supply's switching ripple to about 2 to 5 mVp-p at the head (the same cable and capacitor in the
+  frequency domain, taking the switching frequency as 65 kHz or more; Mean Well does not publish it) and narrows
+  the swing on a pulse. Four capacitors on the Jan 4 order cost about
   $10. Fit them only if the scope shows more than 10 mVp-p at the head's plug with the head connected: the head's
-  own input capacitors may already do this (470 µF inside it gives about 9 mV in the same model). The same run
+  own input capacitors may already do this (470 µF inside it gives 6 to 9 mV in the same model). The same run
   is a second, separate confirmation of the set point: from 15.31 V the head's lowest is 14.54 V; from 16.1 V
   its highest is 16.53 V.
 - **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
