@@ -362,8 +362,8 @@ already say it; the comparison with the four earlier reviews is in its own secti
   `budget-35k/adds.csv` A07 ("the 200 mm read here is too short for the tall build module's 120 mm stroke");
   PR 294 499a3a4 `shop/out/jan4.csv:374-375` (the 200 mm screw and 150 mm rails).
 - **What goes wrong:**
-  1. **Powder.** 3,567 layers keep about 224 g in the bed and take about 357 g at the supervisor's dose. The hopper
-     that is to hold "370 g" isn't drawn, and 99-133 g of overflow has no cup drawn and about 34 cm³ of room.
+  1. **Powder.** 3,567 layers keep about 224 g in the bed and take about 360 g at the supervisor's dose. The hopper
+     that is to hold "370 g" isn't drawn, and 100-135 g of overflow has no cup drawn and about 34 cm³ of room.
      Refilling or emptying during a build is not allowed (P-2).
   2. **A hot tube in reach.** The tube under the box runs at 168-195 °C; its guard is a cost line, not a drawing.
   3. **The ring can grip the tube.** As the CAD draws port plate T (Ø52.1 over its whole length), the lands close on
@@ -374,7 +374,7 @@ already say it; the comparison with the four earlier reviews is in its own secti
   5. **The Jan 4 list** still has the 200 mm screw and 150 mm rails that PR 562 replaces, and none of its tall
      lines.
 - **How I know:** read on PR 562's own files (it lists items 1-3 as not done); calculated twice, by the modules
-  helper and by me ([`checks/powder_balance.py`](checks/powder_balance.py): 224 g kept, 357 g dosed, 133 g over);
+  helper and by me ([`checks/powder_balance.py`](checks/powder_balance.py): 224 g kept, about 360 g dosed, 100-135 g over);
   for the fit, 52 mm of 6061 grows 0.18 mm over 144 K against 0.1 mm of clearance. The seal temperatures are PR
   562's own and the helper's fin estimate; the 204 °C is Parker's handbook figure for FKM, read by the helper.
 - **Smallest fix:** decide before Jan 4 whether the piston is built for the tall module (the 250 mm screw and
