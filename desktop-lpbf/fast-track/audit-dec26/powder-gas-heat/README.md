@@ -70,7 +70,9 @@ already say it; the comparison with the four earlier reviews is in its own secti
   the enclosure reaches 19.5 % O₂ in 29 min and 18 % in 63 min; the Ø40's 27 L/min takes 93 min. It takes 43 CFM of
   outside air to hold 19.5 % at 86 L/min. The files don't say whether the dehumidifier's air is outside air. The
   room O₂ monitor (G-07, through K4) shuts both argon valves, so the likely result is a build that stops, but it is
-  the only barrier.
+  the only barrier. The questions drafted for EHS ask about one cylinder released at once (PR 505
+  `procedures/questions-ehs-lso.md`, EHS-O6: "about 17 %"); a T3 build with no duct puts two and a half cylinders'
+  worth into the same space, and no question asks where the running exhaust goes.
 - **How I know:** read on the files (four places, quoted above), and calculated two ways
   ([`checks/gas_checks.py`](checks/gas_checks.py) §1; the gas helper's separate count gave 30 min and 42 CFM).
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
