@@ -1,0 +1,34 @@
+item,case,value,unit,note
+"scan head, 4 x M6 at 3.5 N m","preload a screw, schedule's mu 0.12",3.41,kN,
+"scan head, 4 x M6 at 3.5 N m","slip factor on 1 g, all four, schedule's mu 0.12",20.03,x,friction 2.04 kN against 102 N
+"scan head, 4 x M6 at 3.5 N m","slip factor on a 3 g bump, all four, schedule's mu 0.12",6.68,x,
+"scan head, 4 x M6 at 3.5 N m","slip factor on 1 g, one screw lost, schedule's mu 0.12",15.02,x,friction 1.53 kN against 102 N
+"scan head, 4 x M6 at 3.5 N m","slip factor on a 3 g bump, one screw lost, schedule's mu 0.12",5.01,x,
+"scan head, 4 x M6 at 3.5 N m","preload a screw, dry stainless, mu 0.20",2.18,kN,
+"scan head, 4 x M6 at 3.5 N m","slip factor on 1 g, all four, dry stainless, mu 0.20",12.81,x,friction 1.31 kN against 102 N
+"scan head, 4 x M6 at 3.5 N m","slip factor on a 3 g bump, all four, dry stainless, mu 0.20",4.27,x,
+"scan head, 4 x M6 at 3.5 N m","slip factor on 1 g, one screw lost, dry stainless, mu 0.20",9.61,x,friction 0.98 kN against 102 N
+"scan head, 4 x M6 at 3.5 N m","slip factor on a 3 g bump, one screw lost, dry stainless, mu 0.20",3.2,x,
+"scan head, 4 x M6 at 3.5 N m","preload a screw, dry stainless, mu 0.30",1.5,kN,
+"scan head, 4 x M6 at 3.5 N m","slip factor on 1 g, all four, dry stainless, mu 0.30",8.83,x,friction 0.90 kN against 102 N
+"scan head, 4 x M6 at 3.5 N m","slip factor on a 3 g bump, all four, dry stainless, mu 0.30",2.94,x,
+"scan head, 4 x M6 at 3.5 N m","slip factor on 1 g, one screw lost, dry stainless, mu 0.30",6.62,x,friction 0.68 kN against 102 N
+"scan head, 4 x M6 at 3.5 N m","slip factor on a 3 g bump, one screw lost, dry stainless, mu 0.30",2.21,x,
+"scan head, 4 x M6 at 3.5 N m",prying load on each top screw from the overhung weight,87.57,N,102 N x 103 mm over 2 screws x 60 mm; 263 N at 3 g
+"scan head, 4 x M6 at 3.5 N m","thread strip load in the head, M6 x 12 (6.6 mm in), wrought 6061-T6, 207 MPa",19.12,kN,5.6 x the preload at mu 0.12; 4.0 x if lubricated (mu 0.08)
+"scan head, 4 x M6 at 3.5 N m","thread strip load in the head, M6 x 16 (10.6 mm in), wrought 6061-T6, 207 MPa",32.78,kN,9.6 x the preload at mu 0.12; 6.9 x if lubricated (mu 0.08)
+"scan head, 4 x M6 at 3.5 N m","thread strip load in the head, M6 x 12 (6.6 mm in), cast housing, 150 MPa assumed",13.85,kN,4.1 x the preload at mu 0.12; 2.9 x if lubricated (mu 0.08)
+"scan head, 4 x M6 at 3.5 N m","thread strip load in the head, M6 x 16 (10.6 mm in), cast housing, 150 MPa assumed",23.75,kN,7.0 x the preload at mu 0.12; 5.0 x if lubricated (mu 0.08)
+"scan head, 4 x M6 at 3.5 N m","screw tensile capacity (A2-70, 700 MPa x 20.1 mm2)",14.07,kN,the tap in the head strips before the screw breaks at 6.6 mm
+"top flange MK-09d, 4 x M6 into T-nuts",M6 x 20: length in the 9.18 mm slot,14.6,mm,BOTTOMS 5.4 mm early
+"top flange MK-09d, 4 x M6 into T-nuts",M6 x 16: length in the 9.18 mm slot,10.6,mm,BOTTOMS 1.4 mm early
+"top flange MK-09d, 4 x M6 into T-nuts",M6 x 12: length in the 9.18 mm slot,6.6,mm,clear of the core by 2.6 mm; 4.4 mm in the 6.0 mm nut
+"top flange MK-09d, 4 x M6 into T-nuts",deepest a screw could ever go before the 6.65 mm center bore,11.68,mm,"80/20's own numbers for 30-3030: 30 mm square, 6.65 mm bore; an x 20 needs 14.6 mm"
+"lens collar, 2 nylon-tip M4 at 0.2 N m",thrust a screw (T = 0.25 d F),200.0,N,
+"lens collar, 2 nylon-tip M4 at 0.2 N m","grip factor on the collar's weight (0.44 kg, nylon on the lens body mu 0.2)",18.53,x,"if it slips it lands on the beam tube under it, not on the window"
+"collimator adapter MK-22b, 4 x M4 x 12","thread strip factor at 4.0 mm in the input plate, mu 0.12",3.3,x,preload 2.28 kN
+"collimator adapter MK-22b, 4 x M4 x 12","thread strip factor at 4.0 mm in the input plate, mu 0.08",2.37,x,preload 3.17 kN
+"collimator adapter MK-22b, 4 x M4 x 12",what holds the collimator if the clamp screw is lost,the 3 mm lip under the bore,,bore 27.10 x 33 deep to a lip with an 18 mm beam hole: it cannot drop onto the input mirror
+"window stack, 8 x M3 flat heads at 0.6 N m","preload a screw, mu 0.12",0.92,kN,
+"window stack, 8 x M3 flat heads at 0.6 N m",thread strip factor at 3.8 mm in 6061,6.15,x,
+"window stack, 8 x M3 flat heads at 0.6 N m",what limits the squeeze on the window,the flange's 0.70 mm recess (metal stop),,the gaskets go from 1.6 to 1.2 mm and the flange seats on the ring; the screws cannot crush the window

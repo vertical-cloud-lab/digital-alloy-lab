@@ -1,0 +1,25 @@
+joint,schedule_count,holes_in_fab_pieces_json_or_model,verdict
+WINDOW,8,"MK-02a A 8, MK-02b A 8, MK-02c A 8",match
+HOLDER,4,"MK-02c B 4, MK-02d A 4",match
+LSM-DECK,8,MK-01 D 8,match
+SHIELD,3,MK-01 E 3,match
+GLAND,4,"MK-01 B 4, MK-07 A 4",match
+MK03-STANDOFF / T3-STANDOFF,4 + 4,"MK-01 A 4 + A2 4, MK-03 C 4, MK-24 D 4",match
+MK11A / MK11B / SLEEVE25,2 / 2 / 3,"MK-03 D 2, E 2, F 3",match
+SUB40 / SUB25,3 / 2,"MK-04 C 3, MK-29c C 2",match
+T3-SUB / T3-NOZ,4 / 6,"MK-26 A 4; MK-24 E, F and MK-27a E: 4 + 2",match
+MK15-RISER / VSR-BLOCK / MK15A,4 / 4 / 4,"MK-15b A 4, MK-15c 4, MK-15a A 4",match
+VSR-BASE,4,"MK-15b B 4 taps, but Zaber's base has 3 holes (STEP)","MISMATCH: 3 screws, one tap left empty"
+STUD,2,MK-01 F 4 x 5.5 (for #10 studs); the model has 2 x 18,MISMATCH: hole size and count (see F-01)
+D4NS-COLLAR,2 x M4 x 35,"MK-10c/d A: 2 x M3 x 4 deep, 12 mm apart","MISMATCH: thread size, depth and pitch"
+MK09A-A,4,MK-09a A 4 (pattern estimated),count matches; positions unknown
+MK09F-A,4,MK-09f A 4 (no holes known in the head there),no thread to go into
+MK09D-A / B / C,4 / 4 / 6,"MK-09d A 4, B 4, C 6; MK-09a D 4; MK-09e B 2, MK-09g B 4",match
+"MK09 gussets, brackets",4 / 2 / 2 / 4 x 2,"MK-09a C 4, B 4; MK-09c A 2, B 1 (x 4 brackets); MK-09f B 4",match
+BEAMTUBE-LATCH,8,MK-10a A 4 + B 4,match
+LENS-COLLAR,2,MK-10c B 2,match
+CARRIAGE / ARM / CORD,4 / 3 / 2,MK-08e B 4; MK-08d A 1 + C 2; MK-08c A 2,match
+MK18-STAND / target,4 + 4,"MK-18a A, B; MK-18b has no holes in its flat pattern",MISMATCH: 4 x 3.4 missing in MK-18b (the BOM's hole check says so too)
+LIGHTPORT / CAMPORT blocks,8 / 4,"MK-19b, MK-21a have no hole table",not programmed: 4 x M3 a block still to draw
+Deck clamp cups,2,no piece in fab/parts.py (79 pieces),MISSING made piece
+E4 corner brackets on the built model,52 screws,26 brackets x 2 drawn,match

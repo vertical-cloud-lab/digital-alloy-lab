@@ -1,0 +1,102 @@
+[
+ {
+  "tool": "T11 3.3 jobber, stick-out 42",
+  "holder_d": 22.0,
+  "nose_part_y": 34.51,
+  "holder_y": [
+   34.51,
+   94.51
+  ],
+  "overlap_mm3": 0.0
+ },
+ {
+  "tool": "T11 3.3 jobber, stick-out 42",
+  "holder_d": 28.0,
+  "nose_part_y": 34.51,
+  "holder_y": [
+   34.51,
+   94.51
+  ],
+  "overlap_mm3": 0.0
+ },
+ {
+  "tool": "T11 3.3 jobber, stick-out 42",
+  "holder_d": 34.0,
+  "nose_part_y": 34.51,
+  "holder_y": [
+   34.51,
+   94.51
+  ],
+  "overlap_mm3": 294.4
+ },
+ {
+  "tool": "T11 3.3 jobber, stick-out 42",
+  "holder_d": 42.0,
+  "nose_part_y": 34.51,
+  "holder_y": [
+   34.51,
+   94.51
+  ],
+  "overlap_mm3": 1136.7
+ },
+ {
+  "tool": "T11 3.3 jobber, stick-out 42",
+  "holder_d": 50.0,
+  "nose_part_y": 34.51,
+  "holder_y": [
+   34.51,
+   94.51
+  ],
+  "overlap_mm3": 1988.2
+ },
+ {
+  "tool": "T12 4.5 long, stick-out 92",
+  "holder_d": 22.0,
+  "nose_part_y": 91.25,
+  "holder_y": [
+   91.25,
+   151.25
+  ],
+  "overlap_mm3": 0.0
+ },
+ {
+  "tool": "T12 4.5 long, stick-out 92",
+  "holder_d": 28.0,
+  "nose_part_y": 91.25,
+  "holder_y": [
+   91.25,
+   151.25
+  ],
+  "overlap_mm3": 0.0
+ },
+ {
+  "tool": "T12 4.5 long, stick-out 92",
+  "holder_d": 34.0,
+  "nose_part_y": 91.25,
+  "holder_y": [
+   91.25,
+   151.25
+  ],
+  "overlap_mm3": 0.0
+ },
+ {
+  "tool": "T12 4.5 long, stick-out 92",
+  "holder_d": 42.0,
+  "nose_part_y": 91.25,
+  "holder_y": [
+   91.25,
+   151.25
+  ],
+  "overlap_mm3": 0.0
+ },
+ {
+  "tool": "T12 4.5 long, stick-out 92",
+  "holder_d": 50.0,
+  "nose_part_y": 91.25,
+  "holder_y": [
+   91.25,
+   151.25
+  ],
+  "overlap_mm3": 0.0
+ }
+]

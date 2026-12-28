@@ -1,0 +1,15 @@
+file,line,tool,code,msg,raw
+O20211_MK-02a_OP1.nc,6,,STOCK_OVER_BAR,"stock 127.0 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O20212_MK-02a_OP2.nc,6,,STOCK_OVER_BAR,"stock 127.0 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O20221_MK-02b_OP1.nc,6,,STOCK_OVER_BAR,"stock 127.0 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O20222_MK-02b_OP2.nc,6,,STOCK_OVER_BAR,"stock 127.0 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O20401_MK-04_OP1.nc,292,9,TAP_FEEDMODE,live rigid tap G195 read in G98 (mm/min) with F400.0; Haas lathe manual: G95/G195 need G99 and F = pitch per rev,G195 X21.8 Y0. Z-5. R41.8 F400. S800
+O20402_MK-04_OP2.nc,148,4,TAP_FEEDMODE,live rigid tap G95 read in G98 (mm/min) with F400.0; Haas lathe manual: G95/G195 need G99 and F = pitch per rev,G95 X34.2 Z-3. R1.5 F400. S1000
+O20402_MK-04_OP2.nc,154,4,TAP_FEEDMODE,live rigid tap G95 read in G98 (mm/min) with F400.0; Haas lathe manual: G95/G195 need G99 and F = pitch per rev,G95 X34.202 Z-3. R1.5 F400. S1000
+O20402_MK-04_OP2.nc,160,4,TAP_FEEDMODE,live rigid tap G95 read in G98 (mm/min) with F400.0; Haas lathe manual: G95/G195 need G99 and F = pitch per rev,G95 X34.202 Z-3. R1.5 F400. S1000
+O20701_MK-07_OP1.nc,6,,STOCK_OVER_BAR,"stock 88.9 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O20702_MK-07_OP2.nc,149,5,TAP_FEEDMODE,live rigid tap G95 read in G98 (mm/min) with F400.0; Haas lathe manual: G95/G195 need G99 and F = pitch per rev,G95 X55.462 Z-5. R1.5 F400. S800
+O20702_MK-07_OP2.nc,155,5,TAP_FEEDMODE,live rigid tap G95 read in G98 (mm/min) with F400.0; Haas lathe manual: G95/G195 need G99 and F = pitch per rev,G95 X55.462 Z-5. R1.5 F400. S800
+O20702_MK-07_OP2.nc,6,,STOCK_OVER_BAR,"stock 88.9 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O21011_MK-10a_OP1.nc,6,,STOCK_OVER_BAR,"stock 95.2 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",
+O21012_MK-10a_OP2.nc,6,,STOCK_OVER_BAR,"stock 95.2 mm is over the 76 mm bar capacity: a sawn slug in the chuck, not bar fed",

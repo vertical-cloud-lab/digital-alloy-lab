@@ -1,0 +1,712 @@
+[
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Inner clamp ring, \u00d8120 (MK-02)",
+  "pi": 107,
+  "pid": "MK-02",
+  "sub": "enclosure",
+  "clash_mm3": 4086.8,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 0,
+  "part": "T-slot base and support rails",
+  "pi": 7,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 2090.9,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 1,
+  "part": "T-slot base and support rails",
+  "pi": 7,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 2090.9,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 2,
+  "part": "T-slot base and support rails",
+  "pi": 7,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 2090.9,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 4,
+  "part": "T-slot base and support rails",
+  "pi": 7,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 2090.9,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: closed with M25 blanking plugs (FT-0 on)",
+  "pi": 92,
+  "pid": "E8",
+  "sub": "enclosure",
+  "clash_mm3": 1845.3,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "IP68 cable glands M20, back wall (well-block leads)",
+  "pi": 557,
+  "pid": "H3",
+  "sub": "enclosure",
+  "clash_mm3": 578.7,
+  "gap_mm": null
+ },
+ {
+  "w": "collar stud",
+  "wi": 13,
+  "part": "Deck plate, 306 x 245 (MK-01)",
+  "pi": 90,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 542.1,
+  "gap_mm": null
+ },
+ {
+  "w": "collar stud",
+  "wi": 14,
+  "part": "Deck plate, 306 x 245 (MK-01)",
+  "pi": 90,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 542.1,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)",
+  "pi": 294,
+  "pid": "G3b",
+  "sub": "gas",
+  "clash_mm3": 376.1,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)",
+  "pi": 295,
+  "pid": "G3b",
+  "sub": "gas",
+  "clash_mm3": 376.1,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "IP68 cable glands M16, back wall (spare)",
+  "pi": 556,
+  "pid": "H3",
+  "sub": "enclosure",
+  "clash_mm3": 368.5,
+  "gap_mm": null
+ },
+ {
+  "w": "collar stud",
+  "wi": 13,
+  "part": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+  "pi": 341,
+  "pid": "M1d",
+  "sub": "recoater",
+  "clash_mm3": 349.2,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
+  "pi": 293,
+  "pid": "G3b",
+  "sub": "gas",
+  "clash_mm3": 227.0,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 1,
+  "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+  "pi": 31,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 98.6,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 2,
+  "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+  "pi": 31,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 98.6,
+  "gap_mm": null
+ },
+ {
+  "w": "collar stud",
+  "wi": 15,
+  "part": "Stud nuts, 3/8-16 (2)",
+  "pi": 106,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 89.9,
+  "gap_mm": null
+ },
+ {
+  "w": "collar stud",
+  "wi": 16,
+  "part": "Stud nuts, 3/8-16 (2)",
+  "pi": 106,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 89.9,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 1,
+  "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+  "pi": 30,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 89.8,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 2,
+  "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+  "pi": 30,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 89.8,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Piston rod (MK-06)",
+  "pi": 146,
+  "pid": "MK-06",
+  "sub": "drive",
+  "clash_mm3": 62.1,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Plate heaters: leads (KT-CP0013: 2 each, \u00d83.08 sleeve over the first 41 mm, \u00d81.86 braid), along the grooves and down the rod to the potted plug",
+  "pi": 338,
+  "pid": "H1",
+  "sub": "cassette",
+  "clash_mm3": 40.9,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)",
+  "pi": 151,
+  "pid": "MON6",
+  "sub": "monitoring",
+  "clash_mm3": 30.1,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+  "pi": 160,
+  "pid": "M1d",
+  "sub": "recoater",
+  "clash_mm3": 29.9,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 1,
+  "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+  "pi": 29,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 15.4,
+  "gap_mm": null
+ },
+ {
+  "w": "foot",
+  "wi": 2,
+  "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+  "pi": 29,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 13.6,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+  "pi": 349,
+  "pid": "M3",
+  "sub": "recoater",
+  "clash_mm3": 13.3,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Plate thermocouple's lead, TT-K-24 duplex, down the rod to the potted plug (MON6)",
+  "pi": 339,
+  "pid": "MON6",
+  "sub": "monitoring",
+  "clash_mm3": 5.5,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)",
+  "pi": 150,
+  "pid": "MON6",
+  "sub": "monitoring",
+  "clash_mm3": 3.7,
+  "gap_mm": null
+ },
+ {
+  "w": "clamp bracket",
+  "wi": 36,
+  "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+  "pi": 201,
+  "pid": "S5",
+  "sub": "safety",
+  "clash_mm3": 3.0,
+  "gap_mm": null
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Well-block heater and TC leads: 8 x M16878/4 18 AWG extensions on BS18-C splices, laced, to the back-wall gland",
+  "pi": 145,
+  "pid": "H3",
+  "sub": "cassette",
+  "clash_mm3": 1.8,
+  "gap_mm": null
+ },
+ {
+  "w": "clamp washer/spring",
+  "wi": 20,
+  "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+  "pi": 30,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "clamp washer/spring",
+  "wi": 25,
+  "part": "Bracket screws, M6 button heads: x 12 (42), x 16 into the 45 posts (10)",
+  "pi": 30,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "clamp washer/spring",
+  "wi": 25,
+  "part": "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)",
+  "pi": 31,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Deck plate, 306 x 245 (MK-01)",
+  "pi": 90,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Overflow cup, T3 (MK-30)",
+  "pi": 131,
+  "pid": "MK-30",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Light port ring and window (MK-21, MON2)",
+  "pi": 180,
+  "pid": "MK-21",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Light port ring and window (MK-21, MON3)",
+  "pi": 185,
+  "pid": "MK-21",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Lid interlock: Omron D4NS-2CF safety switch (S5), top-entry key, on the box's latch-side wall",
+  "pi": 201,
+  "pid": "S5",
+  "sub": "safety",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "120 mm fan blowing on the enclosure: bracket",
+  "pi": 555,
+  "pid": "E7",
+  "sub": "enclosure",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.0
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "T-slot base and support rails",
+  "pi": 7,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.02
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Rod gland plate, 2 O-rings (MK-07)",
+  "pi": 148,
+  "pid": "MK-07",
+  "sub": "drive",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.03
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+  "pi": 340,
+  "pid": "MK-07",
+  "sub": "drive",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.03
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Well-block heater and TC leads: block TC KMTXL-062U-6, sheath (bent), transition, spring, TT-K-24 lead to the back-wall gland",
+  "pi": 336,
+  "pid": "MON6",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.52
+ },
+ {
+  "w": "collar stud",
+  "wi": 14,
+  "part": "Zaber X-LSM150B-E03 recoater stage",
+  "pi": 152,
+  "pid": "M1d",
+  "sub": "recoater",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.74
+ },
+ {
+  "w": "collar stud",
+  "wi": 15,
+  "part": "Deck clamp cups on the front panel studs (2, our turned 6061)",
+  "pi": 105,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.81
+ },
+ {
+  "w": "collar stud",
+  "wi": 16,
+  "part": "Deck clamp cups on the front panel studs (2, our turned 6061)",
+  "pi": 105,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.81
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Window ring, \u00d8100 seat (MK-02)",
+  "pi": 108,
+  "pid": "MK-02",
+  "sub": "enclosure",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.85
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+  "pi": 173,
+  "pid": "MK-19",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.85
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+  "pi": 179,
+  "pid": "MK-20",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.85
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+  "pi": 202,
+  "pid": "S5",
+  "sub": "safety",
+  "clash_mm3": 0.0,
+  "gap_mm": 0.85
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Surface thermocouples' miniature plugs, Labfacility IM-K-M (MON6)",
+  "pi": 119,
+  "pid": "MON6",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 1.15
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Thermocouple socket, Labfacility IM-K-F, on the window ring patch's plug (MCC 134 ch0)",
+  "pi": 595,
+  "pid": "C7",
+  "sub": "electrical",
+  "clash_mm3": 0.0,
+  "gap_mm": 1.15
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Thermocouple socket, Labfacility IM-K-F, on the beam tube patch's plug (MCC 134 ch1)",
+  "pi": 597,
+  "pid": "C7",
+  "sub": "electrical",
+  "clash_mm3": 0.0,
+  "gap_mm": 1.15
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Surface thermocouples: beam tube, window ring (MON6)",
+  "pi": 117,
+  "pid": "MON6",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 1.35
+ },
+ {
+  "w": "collar stud",
+  "wi": 14,
+  "part": "Stage shield (MK-12)",
+  "pi": 155,
+  "pid": "MK-12",
+  "sub": "recoater",
+  "clash_mm3": 0.0,
+  "gap_mm": 1.88
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Camera port window, \u00d825.4 x 3 fused silica, over a 1.0 cover slide",
+  "pi": 174,
+  "pid": "MK-19",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.41
+ },
+ {
+  "w": "foot",
+  "wi": 1,
+  "part": "Gantry uprights",
+  "pi": 8,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.55
+ },
+ {
+  "w": "foot",
+  "wi": 2,
+  "part": "Gantry uprights",
+  "pi": 8,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.55
+ },
+ {
+  "w": "lid gasket",
+  "wi": 7,
+  "part": "Camera port ring: MK-19b block bored 33.9 deg off vertical (MK-19)",
+  "pi": 173,
+  "pid": "MK-19",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.73
+ },
+ {
+  "w": "lid gasket",
+  "wi": 7,
+  "part": "Camera post, foot and swivel clamp: MK-20a, TR30/M, SWC/M, TR30/M arm, AP25E6M (MK-20)",
+  "pi": 179,
+  "pid": "MK-20",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.73
+ },
+ {
+  "w": "lid gasket",
+  "wi": 7,
+  "part": "Lid interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+  "pi": 202,
+  "pid": "S5",
+  "sub": "safety",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.73
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Window, \u00d8100 x 5 fused silica, broadband NIR II (Edmund #29-606)",
+  "pi": 109,
+  "pid": "L8b",
+  "sub": "enclosure",
+  "clash_mm3": 0.0,
+  "gap_mm": 2.85
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Type K extension cable, window ring patch to the MCC 134 ch0 (C7)",
+  "pi": 596,
+  "pid": "C7",
+  "sub": "electrical",
+  "clash_mm3": 0.0,
+  "gap_mm": 3.15
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Type K extension cable, beam tube patch to the MCC 134 ch1 (C7)",
+  "pi": 598,
+  "pid": "C7",
+  "sub": "electrical",
+  "clash_mm3": 0.0,
+  "gap_mm": 3.15
+ },
+ {
+  "w": "lid gasket",
+  "wi": 7,
+  "part": "Inner clamp ring, \u00d8120 (MK-02)",
+  "pi": 107,
+  "pid": "MK-02",
+  "sub": "enclosure",
+  "clash_mm3": 0.0,
+  "gap_mm": 4.05
+ },
+ {
+  "w": "tub",
+  "wi": 5,
+  "part": "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+  "pi": 29,
+  "pid": "E4",
+  "sub": "frame",
+  "clash_mm3": 0.0,
+  "gap_mm": 4.3
+ },
+ {
+  "w": "lid",
+  "wi": 9,
+  "part": "Surface thermocouples' leads, PFA twin-twist \u00d81.0 (MON6)",
+  "pi": 118,
+  "pid": "MON6",
+  "sub": "monitoring",
+  "clash_mm3": 0.0,
+  "gap_mm": 4.65
+ },
+ {
+  "w": "collar stud",
+  "wi": 15,
+  "part": "Deck plate, 306 x 245 (MK-01)",
+  "pi": 90,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 4.81
+ },
+ {
+  "w": "collar stud",
+  "wi": 16,
+  "part": "Deck plate, 306 x 245 (MK-01)",
+  "pi": 90,
+  "pid": "MK-01",
+  "sub": "cassette",
+  "clash_mm3": 0.0,
+  "gap_mm": 4.81
+ },
+ {
+  "w": "collar stud",
+  "wi": 13,
+  "part": "Zaber X-LSM150B-E03 recoater stage",
+  "pi": 152,
+  "pid": "M1d",
+  "sub": "recoater",
+  "clash_mm3": 0.0,
+  "gap_mm": 4.99
+ }
+]

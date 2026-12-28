@@ -1,0 +1,13 @@
+joint,screw,torque_Nm,thread_condition,cold_preload_kN,mismatch_um,thermal_change_kN,hot_preload_kN,hot_stress_over_hot_proof,hot_thread_strip_factor,note
+SUB40 / SUB25,M2 x 8 flat head 316,0.15,schedule's mu 0.12,0.34,7.7,0.28,0.63,0.84,1.62,6.0 mm 6061 disc; 2.0 mm of thread in the heater plate
+SUB40 / SUB25,M2 x 8 flat head 316,0.15,"anti-seize, mu 0.08",0.48,7.7,0.28,0.76,1.02,1.33,6.0 mm 6061 disc; 2.0 mm of thread in the heater plate
+SUB40 / SUB25,M2 x 8 flat head 316,0.15,"dry stainless, mu 0.25",0.18,7.7,0.28,0.46,0.62,2.19,6.0 mm 6061 disc; 2.0 mm of thread in the heater plate
+T3-SUB,M3 x 25 SHCS 316,0.45,schedule's mu 0.12,0.85,26.3,0.85,1.7,0.94,1.95,20.6 mm of the 6061 heater plate under the head; MK-26 tapped M3 x 4
+T3-SUB,M3 x 25 SHCS 316,0.45,"anti-seize, mu 0.08",1.18,26.3,0.85,2.03,1.12,1.63,20.6 mm of the 6061 heater plate under the head; MK-26 tapped M3 x 4
+T3-SUB,M3 x 25 SHCS 316,0.45,"dry stainless, mu 0.25",0.44,26.3,0.85,1.29,0.71,2.57,20.6 mm of the 6061 heater plate under the head; MK-26 tapped M3 x 4
+MK11A,M3 x 14 SHCS 316,0.45,schedule's mu 0.12,0.85,11.0,0.68,1.53,0.84,3.05,nozzle 12.0 less a 3.4 c'bore = 8.6 mm of 6061; 5.4 mm in the well block
+MK11A,M3 x 14 SHCS 316,0.45,"anti-seize, mu 0.08",1.18,11.0,0.68,1.86,1.03,2.5,nozzle 12.0 less a 3.4 c'bore = 8.6 mm of 6061; 5.4 mm in the well block
+MK11A,M3 x 14 SHCS 316,0.45,"dry stainless, mu 0.25",0.44,11.0,0.68,1.12,0.62,4.15,nozzle 12.0 less a 3.4 c'bore = 8.6 mm of 6061; 5.4 mm in the well block
+MK03-STANDOFF (with the right M3 x 25),M3 x 25 SHCS 316,0.35,schedule's mu 0.12,0.66,-12.2,-0.36,0.29,0.16,16.78,"deck about 50 C, Macor 50-200 C (mean +100 K), screw mean +90 K: an assumption; with the screw at +60 K the loss halves"
+MK03-STANDOFF (with the right M3 x 25),M3 x 25 SHCS 316,0.35,"anti-seize, mu 0.08",0.92,-12.2,-0.36,0.55,0.31,8.9,"deck about 50 C, Macor 50-200 C (mean +100 K), screw mean +90 K: an assumption; with the screw at +60 K the loss halves"
+MK03-STANDOFF (with the right M3 x 25),M3 x 25 SHCS 316,0.35,"dry stainless, mu 0.25",0.34,-12.2,-0.36,0.0,0.0,,"deck about 50 C, Macor 50-200 C (mean +100 K), screw mean +90 K: an assumption; with the screw at +60 K the loss halves"
