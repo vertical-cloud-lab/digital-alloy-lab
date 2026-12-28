@@ -31,6 +31,12 @@ listed at the end.
 - **Smallest fix (no cost):** bond G5 −V straight to the PE terminal beside it (X1:12) in 10 AWG and drop `406-3`;
   make `201-2` 14 AWG (the size of G1's own leads; README §1.2 already cuts it from 14 AWG stock for its color). In
   the same model 10 AWG stays under 105 °C at 36.5 A for an hour.
+- **Two more things on the same path** (measured on the wire list):
+  - No wire joins the cabinet's PE to the frame or the box (`PE-1` to `PE-6` stay inside the cabinet). The fault
+    current gets back through the box's static-grounding wire (S17) and the building's earth, which were not chosen
+    to carry 30 A. Add a 10 AWG green/yellow bond from the panel's PE stud to the frame and to the box.
+  - If `201-2` burns open, the only paths left from PE to the control 0 V are USB grounds: the PC to the scan
+    controller, and the Pi to the USB-RS485 adapter (see S1 in [`scan-io-cold.md`](scan-io-cold.md)).
 - **Who and when:** whoever regenerates the wire list (PR 506), before the cabinet is wired (Jan 5–7).
 
 ### E2. Two Pi inputs sit on the analog HAT's reset and interrupt pins (should-fix)
@@ -136,6 +142,30 @@ listed at the end.
 - **Who and when:** Sterling, at the unboxing and on the Jan 4 order; Facilities' electrician for the breaker and
   receptacle.
 
+### E7. The Pi 5 on a plain 5 V supply (later)
+
+- **Where:** PR 506 `wiring/README.md` §3.7 (G4, an HDR-60-5, through a USB-C pigtail); `control/io-list.csv` P-01.
+- **What goes wrong:** a Pi 5 that isn't offered 5 A by a USB-PD supply limits its USB ports to 0.6 A in all and
+  warns of low power, unless `usb_max_current_enable=1` is set. Its USB ports feed the RS-485 adapter and the host
+  beat's Pico, and later a camera. At 3 A the pigtail and its plug drop about 0.2 to 0.3 V (calculated: 0.5 m of
+  16 AWG, a 0.3 m pigtail, two contacts), so 5.00 V at G4 is about 4.75 V at the Pi, where it starts to throttle.
+  No file on PRs 506, 510 or 556 sets either.
+- **Smallest fix:** set G4 to 5.15 to 5.20 V at its terminals (its range is 4.5 to 5.5 V); put
+  `usb_max_current_enable=1` in the Pi's `config.txt`; use the powered hub that S3 asks for.
+- **Who and when:** the Pi's image (PR 510 or PR 556), at cabinet wiring.
+
+### E8. The laser and the cabinet are earthed through two different circuits (later)
+
+- **Where:** PR 506 wire `201-6` (the control 0 V to the laser's status common, X4:20), the `laser_status` cable
+  and the RS-232 lead; circuit A (the laser) and circuit B (the cabinet) in PR 500.
+- **What goes wrong:** the signal cables are then the only bond between two earths. Any difference between the
+  two receptacles' earths, or a fault on either circuit, drives current through a 20 AWG core and, in the cabinet,
+  through the 18 AWG bond of E1. The scan controller's gate and 0-10 V are isolated (PR 653), so they are not in
+  this path.
+- **Smallest fix:** a 10 AWG bond from the laser's earth stud to the cabinet's PE stud, with E1's bond to the
+  frame.
+- **Who and when:** at installation of the laser (S1).
+
 ## Checked and found right
 
 - **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
@@ -168,11 +198,24 @@ listed at the end.
 - **The cabinet's cord and plug.** The 5-15P (Fastenal 0701958) and the M20 gland (6 to 12 mm) take 12/3 SJOOW
   (about 11 mm); the gland is at the top of its range, so try it before the panel is punched.
 
-## Not checked yet (continuing)
+## Not checked
 
-Plug and connector mating beyond the cords, the field cables' core maps, coil suppression, the UPS and the
-power-loss sequence, and the electrical side of the cooling loop. The cooling pass is in
-[`cooling-cold.md`](cooling-cold.md) and the scan controller's connections in [`scan-io-cold.md`](scan-io-cold.md).
+- The laser's own input fuse or breaker, its earth leakage and its inrush: nothing published; read or measure them
+  on the unit (PR 500 §3 and §4 already ask for the measurements).
+- The contactors' and relays' coil suppression other than the valves' (S2): read off the parts.
+- The hurrySCAN 25's own manual (the 10 mm head's was used for the supply limits).
+- The safety chain's wiring (G9SE, door and lid switches, the laser's interlock): left to the safety audit.
+
+## For the other audits
+
+- **Build modules or safety:** the block's heater zone has no hardware limit of its own. The CN708 reads the
+  plate's thermocouple only (PR 510 `control/io-list.csv` rows T-05 and T-06), so a shorted SSR2 is stopped by the
+  plate's limit once the plate reaches 240 °C, or by software.
+- **Powder safety:** the heater leads inside the box are behind a 20 A breaker and a 36.5 A source (E4). A chafed
+  lead would glow before F1 opens.
+- **Orders:** `control/io-list.csv` T-01 names McMaster 3714N36 for the plate heaters; `parts.csv` H1 buys
+  LulzBot KT-CP0013. Check the lead gauge of the part that is bought before choosing the leg fuses.
+- **Firmware:** E2's pin moves need the same change in `ftctl`'s pin map and its tests.
 
 ## Makers' sheets read for this pass
 
