@@ -85,6 +85,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   worth into the same space, and no question asks where the running exhaust goes.
 - **How I know:** read on the files (four places, quoted above), and calculated two ways
   ([`checks/gas_checks.py`](checks/gas_checks.py) §1; the gas helper's separate count gave 30 min and 42 CFM).
+  A search of all thirteen branches for a duct found none: the only "exhaust hose" parts run from the collector to
+  the filter, and the design's own gap list has the row "Where the exhaust goes | Open with Facilities: the exhaust
+  into building exhaust" (PR 294 499a3a4 `video/every-step/GAPS.md:160`).
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
   pressure budget (G-4). Until then, no build flow with a person in the enclosure unless EHS confirms the fresh-air
   rate in writing.
@@ -108,7 +111,13 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **How I know:** read on the files (P&ID, BOM line, supervisor); calculated: the most a 0.2 m argon column can
   drive through the feed tube is 0.13 L/min, and only with the door-top vent open as a second opening; with it shut,
   diffusion brings 0.008 cm³/min of O₂ ([`checks/gas_checks.py`](checks/gas_checks.py) §2). The gas helper reached
-  the same conclusion from the same parts independently.
+  the same conclusion from the same parts independently. The 10 L/min is an input, not a result: the I/O list has
+  G-03 as "air through the inlet filter, ~10 L/min" and both supervisors carry `vent_flow_Lpm = 10.0` marked
+  "(estimate)" (PR 510 bda5bdc `control/ftctl/config.py:42`; PR 562 85ab455 `config.py:55`), and the simulator lets
+  that much air in whenever the valve is open. Run with 0.13 L/min instead
+  ([`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) §5), PR 510's supervisor ends in `O2_TIMEOUT`
+  after 3 h with the box at 6.7 %, and PR 562's timed vent goes to `SAFE_TO_OPEN` after 28 min with the box at
+  1.3 %.
 - **Smallest fix:** (1) an air source on G-03's inlet: filtered, regulated shop air through a needle valve (the
   enclosure has an air line), or a small diaphragm pump, set to the design's 10 L/min, with the door-top vent or
   the exhaust as the way out; (2) the two 1/2 in. ball valves on the HEPA housing that P-08a already asks for, bought
@@ -131,6 +140,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **How I know:** read on the three branches' code; PR 562's own text says "FT-1 as bought could not have started
   a build" (`build-modules/README.md:505-508`); and PR 505's procedure records the gap
   (`06a-operating-sop.md:124-126`, "README §4 finding 20"). The modules helper found the same independently.
+  Then by running each branch's own simulator with the percent input left empty, as it is on the machine as bought
+  ([`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py)): PR 510 with `now_set()` and PR 556 both stop
+  at time zero with `O2_HIGH`, "o2_pct signal lost (4-20 mA loop below 3.6 mA)", having used no argon; PR 562 with
+  `pct_fitted = False` runs a build through, and has no `now_set()`. The repo's own `simulate --now` passes only
+  because the simulator supplies the sensor that was not bought.
 - **Smallest fix:** one branch with `now_set()`, `pct_fitted = False` and the scan driver together, run end to end
   on the simulator with the bought set; or buy the percent sensor (G6) on Jan 4.
 - **Who, when:** the supervisor thread; before the first purge. Passed to the firmware and supervisor audits too.
@@ -328,9 +342,14 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   sees the lost steps only after the next return stroke, up to five layers later, and with stage firmware older
   than 7.07 it only warns. P-4 makes a stall on the first hot stroke likely enough to plan for.
 - **How I know:** maker's page (no encoder; read earlier today) and read on the code (nothing between `spread()`
-  and `S.SCAN` reads a position sensor); the powder helper found the same independently.
+  and `S.SCAN` reads a position sensor); the powder helper found the same independently. Then by running PR 510's
+  supervisor in its own simulator with the carriage made to stop 30 mm short in one spreading stroke
+  ([`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py)): as configured, three to five scans fire with the
+  hopper over the bed before the drift check stops the build; with the check every layer, one still does, the scan
+  of the layer that stalled.
 - **Smallest fix:** a switch or inductive sensor at the right park, read before every scan (better: in the laser's
-  enable chain). Until then `every_layers = 1` and a check of the stage's firmware at acceptance.
+  enable chain). `every_layers = 1` shortens the exposure to one scan but does not close it, so it is not a
+  substitute. Check the stage's firmware at acceptance.
 - **Who, when:** the supervisor thread and one sensor on the Jan 4 order; before the first powder layer under the
   laser. Whether the reflection can reach the lens is for the optics audit; if it can, this is a must-fix.
 
@@ -360,7 +379,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   powder's own arch holds the hopper's contents. A freer lot, or the stage's vibration, lets it run: 40 mg/mm/s
   over 57 mm is 2.3 g/s onto the deck beside an unsealed stage. Over the block the heap chokes the slit; here
   nothing does. The Ø40's parks are both over its block.
-- **How I know:** measured on the CAD source; the leak rate is the repo's own DEM row; the powder helper's
+- **How I know:** measured on the CAD source, twice: the park and the block's length (`:219`, `:262`), and the
+  hopper's own geometry (`:1752-1760`: the V closes on the hopper's center line, the cord sits 17 mm to its left,
+  which is what puts the blade "1.5 mm into the slot" at this park). No part in the CAD source sits under the slit
+  there (searched for a shelf, tray, apron or catch). The leak rate is the repo's own DEM row; the powder helper's
   Beverloo estimate gave about 13 g/s for free flow.
 - **Smallest fix:** a shelf at block-top height under the lasing park (two tapped holes in the block's end face, or
   a bracket off the deck).
@@ -407,7 +429,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   silicone cord, the rope and the seals. With the limit's probe in its own hole it trips at 240 °C in every heater
   fault I ran (a shorted block relay overshoots the block to 270 °C first).
 - **How I know:** measured on the CAD source, the I/O list and the shop program (three files agree there is one
-  hole); simulated with a two-mass model ([`checks/heat_checks.py`](checks/heat_checks.py) §1).
+  hole); simulated with a two-mass model ([`checks/heat_checks.py`](checks/heat_checks.py) §1). The ablation
+  study's fault injection agrees on the good case: with the loop's thermocouple gone "the CN708 limit controller
+  catches a hot plate at 241 °C" (PR 564 1edb6501 `ablation/README.md:238`). That holds only while the limit's
+  probe is a separate one.
 - **Smallest fix:** a second Ø2 hole in MK-25 before it is machined; the same in MK-04, which is already bought, by
   hand. A two-element probe in the one hole is the fallback, and weaker.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
@@ -420,8 +445,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **What goes wrong:** the procedures are careful and list their own gaps, but several gaps are parts or bookings
   with lead time, and the first aluminum build would stop at each:
   1. **The lid opens 25°, its front edge 12 cm up.** Everything between builds is done through that slot. The listed
-     bronze dustpan is a 9 × 12 in. pan and the scoop is 3 in. wide (sellers' listings, read by the depowdering
-     helper) against an 80 mm block, a 20 × 46 mm hopper mouth and a 7 mm overflow slot.
+     bronze dustpan is 9 in. wide and 12 in. long and the scoop is 3 × 8 in. against an 80 mm block, a 20 × 46 mm
+     hopper mouth and a 7 mm overflow slot.
   2. **Not in the kit:** a closed tray long enough for the T3 plate on its rod; a cap for the gland, which is "an open
      hole to the piston below" once the T3 rod is out; an argon hose from a cylinder to the glove bag; the pint of
      mineral oil for wipes; a spare HEPA element (the valves are in G-2).
@@ -433,8 +458,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   5. **Drying.** The README's own rule is to dry the powder in a vacuum oven and load it dry; no oven is in the plan
      and the sieve is `later`, so first builds run on powder straight from the sealed container and recovered
      powder is not re-used.
-- **How I know:** read on the procedures (quoted lines checked by me); the tool sizes and the vacuum's rating are
-  the depowdering helper's reading of sellers' and the maker's sheets, not re-read by me.
+- **How I know:** read on the procedures (quoted lines checked by me). The scoop's size is on the parts list's own
+  row (PR 517 4395741 `parts.csv` S18, "scoop 3 x 8 in."); the dustpan's is from sellers' listings for the listed
+  model (S19), found by the depowdering helper and again by my own search. The vacuum's rating is the helper's
+  reading of its maker's sheet, not re-read by me.
 - **Smallest fix:** add the narrow tools, tray, gland cap, hose, oil and a spare element to the Jan 4 order (about
   $400-700; the cap has well under $1,000 of headroom, so it is Sterling's call); book medical clearance and fit
   tests this week; read the vacuum's nameplate and write to its maker now.
@@ -730,8 +757,10 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 - **Cold first.** Every finding except E-1 was written from the design's own files, makers' sheets and my own
   arithmetic, and pushed (commit `26fa3fc7`) before any earlier review was opened. What the comparison added is
   marked "added after the comparison" where it sits, and is collected in "Compared with the earlier reviews".
-- **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo. Each prints its inputs and where
-  they were read.
+- **Own checks.** The scripts in [`checks/`](checks/) import nothing from the repo, with two exceptions. Each prints
+  its inputs and where they were read. The exceptions, `supervisor_as_bought.py` and `hopper_stall_sim.py`, run a
+  branch's own supervisor in its own simulator, because O-1, G-2 and P-1 are claims about what that code does; the
+  inputs changed (no percent sensor, the air the breather can pass, a stalled carriage) are mine.
 - **A second way.** Two helper agents audited the powder side and the gas side separately and cold. Where their
   result and mine agree it is named as the second confirmation; where only one of us found something I re-read the
   files or the maker's sheet myself before listing it. Their ratings were not taken over: several "must-fix"
@@ -752,3 +781,5 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 | [`checks/heat_checks.py`](checks/heat_checks.py) | heater faults against the limit, cartridge gap, box temperature, growth at the blade |
 | [`checks/dwell_time.py`](checks/dwell_time.py) | T3 build time under the supervisor's dwell rule, and why the earlier 18.5 h is too long |
 | [`checks/powder_balance.py`](checks/powder_balance.py) | one hopper fill against a T3 and a Ø40 build |
+| [`checks/supervisor_as_bought.py`](checks/supervisor_as_bought.py) | runs the supervisors of PR 510, 556 and 562 with no percent sensor, and their vents with the air the breather can pass |
+| [`checks/hopper_stall_sim.py`](checks/hopper_stall_sim.py) | runs PR 510's supervisor with the bought stage stalled in a spreading stroke: how many scans fire before it notices |
