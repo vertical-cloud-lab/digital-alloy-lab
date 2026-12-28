@@ -23,6 +23,7 @@ chamber window with no ship date; it leaves out the powder and 39 lines from ope
 | Is each line in stock and correctly priced? | Digi-Key and Mouser lines through the makers' APIs with a reader written for this audit (`checks/dk_mouser_read.py`); every other vendor's line by reading the vendor's own product page on Dec 28 (helper agents, one row a list line), with re-reads by me of the lines behind each should-fix; pages that refuse the runner (Omega, Gems, IDEC, Sager, Global Industrial) through the lab's browser rig | `out/dk-*.jsonl`, `out/mouser-*.jsonl`, `out/vendor-reads-*.csv`, `out/vendor-notes-*.md`, joined in `out/line-check.csv` |
 | Is each line still needed, and the right part? | the line's own text and note against the page it points to; against Sterling's Dec 26 note; against the picks and cuts on the open PRs | `checks/verdicts.csv`, `out/line-check.csv`, `out/open-pr-lines.csv` |
 | Is anything missing? | a search of the list for every buy on the open PRs (`checks/open_pr_lines.py`), for the powder, and for what the scan controller's bench list and the control program need | `out/open-pr-lines.csv`, section 4 |
+| Does the list agree with the BOM it was built from, and with the ledger of what is bought? | every line to buy matched to its BOM line and to the ledger: price labels, quantities, already bought, duplicates, vendors by order size (`checks/list_vs_bom.py`) | `out/list-vs-bom.md`, section 3.6 |
 | Does it fit under $35,000? | the list added up again from the CSV, plus what it leaves out, less every cut an open PR has decided, counted once at the level of list lines (`checks/budget_check.py`, `checks/merge_estimate.py`); nothing taken from `budget-35k`'s scripts | `out/budget.md`, `out/merge-estimate.md`, section 5 |
 | What sets first tracks and first tensile bars? | an activity network written for this audit (`checks/schedule_model.py`); it imports none of the repo's schedule scripts and takes only the design's inputs (which step needs which part, hours a step, each row's lead) | `out/schedule.md`, `out/schedule.json`, section 6 |
 | Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
@@ -317,6 +318,12 @@ Section 5 has the arithmetic.
   decided, plus the smaller chiller, takes off about $4,000: that lands about $450 under the cap before shipping,
   tax and tariffs and $300 to $1,000 over with them. The ablation study's four further cuts ($478) bring it to
   between $200 under and $500 over. (Third pass: Omega's and Gems's prices, read through the rig, added $217.)
+- **The total rests on more estimates than the list shows (third pass).** The list labels 24 prices as
+  estimates ($1,125). Another 52 lines ($2,671) are labeled "vendor" although the BOM line they come from says
+  "estimate" or "not read" (`out/list-vs-bom.md`): the list's builder looks for the word in one column and the
+  BOM keeps it in another. Ten of those 52 could be read on Dec 28, and they came to $1,198 against $666 on the
+  list (the Omega and Gems lines of B19, and the cylinder header's parts). The other 42 and the 24 are about
+  $3,100 that nobody has read: Swagelok's fittings, the argon cylinder, and most of the lines with no vendor.
 - **Two things that would break it outright:** the cap plan counts four owned items as free pending checks
   (`budget-35k/README.md`: the lab's vacuum must show Class II Division 1 Group E on its nameplate and have its
   maker's written OK for AlSi10Mg, or a $3,190 vacuum is bought; a Class D extinguisher, respirators and a powder
@@ -325,7 +332,8 @@ Section 5 has the arithmetic.
 - **How I know:** calculated (`checks/budget_check.py` and `checks/merge_estimate.py`, from the CSV, the ledger and
   the PRs' decision files).
 - **Second way:** the list's own summary says the plan is $402 over before shipping and duties. Mine differs by
-  the Wiegmann box's higher price (about $155) and rounding.
+  the Wiegmann box's higher price (about $155) and rounding. For the estimates: the BOM's own column, and the
+  builder's code (`shop/jan4_list.py`, where the label is set), read separately.
 - **Smallest fix:** take the CW-5200, hold the second cylinder and header, take PR 517's two swaps, check the
   bench and the vacuum's nameplate this week, carry a line for shipping and tariffs, and ask Sterling whether an
   overrun of a few hundred dollars is acceptable or which further cut pays for it. **Who:** Sterling. **By:**
@@ -601,6 +609,24 @@ From `out/path-lines.md`: the lines to buy grouped by the step the list says nee
 The frame and the shop stock, which set the dates, are the cleanest groups. The steps with the most to fix are
 the cabinet's wiring, the interlock station and FT-1's own parts.
 
+### 3.6 The list against the BOM and the ledger (third pass)
+
+From `out/list-vs-bom.md` (`checks/list_vs_bom.py`); measured on the files, nothing read from a vendor.
+
+- **Price labels:** 52 lines to buy ($2,671) say "vendor" where the BOM says estimate or not read (B9). They
+  include lines 223, 224 and 303, which is how a four-week part came to carry a "3-10 working days" lead.
+- **Quantities and prices:** of the 341 lines that name a BOM line, 12 catalog lines differ from it. Five are
+  reviewers' changes and one is a deliberate cut (one 1/2 in. plate, not three, since most of its pieces are
+  bought as cut pieces). Line 36 has $3.48 an inch where the BOM has $8.71, which is also what the vendor's page
+  says. Line 162's $35.79 is right and the BOM's $15.84 is stale.
+- **Already bought:** no line to buy carries a BOM or add number that the ledger has as bought, and no bought
+  item's part number is on a line to buy. (The Saginaw box, the 15 V pair and the board, which the ledger has as
+  backordered or pending, are B6 and B8.)
+- **Duplicates:** no vendor and part number appears on two lines to buy.
+- **Small orders:** of the 66 named vendors, 35 have a single line, and 15 have a whole order under $50 (11 of
+  them under $25, $130 in all). For most of those the shipping will cost more than the part, and each is one
+  more order for the office (B13). Moving them to a vendor already on the list would cut both.
+
 ## 4. What is missing from the list
 
 | missing | why it is needed | about | source |
@@ -681,6 +707,7 @@ In no total above:
 | the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
 | the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
 | either cancellation failing (section 1) | +$600 or +$700 |
+| the estimates nobody has read (section 3.6): about $3,100 of lines; the ten that could be read ran 80 % over | not known |
 | Facilities' circuit (about $1,000 by the Dec 19 review) | whether it counts toward the cap is Sterling's call |
 
 So the plan fits only with every decided cut taken and nothing in this last table going wrong; any one of the
@@ -1035,6 +1062,7 @@ the list's own columns, for whoever rebuilds it.
 | `checks/merge_estimate.py` | the four PRs applied to the list line by line; `out/merge-estimate.md`, `.json` |
 | `checks/line_check.py`, `checks/verdicts.csv` | the join and my verdicts; `out/line-check.csv`, `out/line-check.md` |
 | `checks/path_lines.py` | the line check along the path; `out/path-lines.md` |
+| `checks/list_vs_bom.py` | the list against the BOM, the ledger and itself; `out/list-vs-bom.md` |
 | `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 |
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
