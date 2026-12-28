@@ -2,30 +2,30 @@
 
 | automatic check | lines | list value |
 |---|---|---|
-| ok | 240 | $15,980.28 |
+| ok | 241 | $16,095.40 |
 | not read | 69 | $3,215.33 |
-| unclear | 28 | $2,993.72 |
-| price | 16 | $1,597.88 |
-| no stock | 13 | $788.19 |
-| no price shown | 12 | $809.79 |
+| unclear | 26 | $2,758.60 |
+| price | 18 | $1,762.88 |
+| no stock | 14 | $888.19 |
+| no price shown | 10 | $664.79 |
 | wrong part | 6 | $186.22 |
 
 Read on Dec 28: 315 of 384 lines to buy ($22,356.08 of $25,571.41).
-Prices read against the list's, over the lines with both: net $+635.25 (up $716.92, down $81.67).
+Prices read against the list's, over the lines with both: net $+852.57 (up $934.24, down $81.67).
 
 | verdict | lines |
 |---|---|
-| keep | 222 |
+| keep | 223 |
 | keep (not read) | 61 |
-| change | 38 |
-| recheck | 25 |
+| change | 41 |
+| recheck | 21 |
 | hold | 13 |
 | keep, new price | 13 |
 | keep (price not shown) | 8 |
 | decide | 3 |
 | drop | 1 |
 
-### No stock or backordered: 13 lines
+### No stock or backordered: 14 lines
 
 | line | vendor | part | list | read | stock and lead | note |
 |---|---|---|---|---|---|---|
@@ -39,6 +39,7 @@ Prices read against the list's, over the lines with both: net $+635.25 (up $716.
 | 192 | AutomationDirect | V30AE000055 | $19.00 x 1 | $19.00 | Backordered; Backordered 95 more, earliest 1/26/2027 | 12 AWG gray, 10 mm / package of 500 |
 | 193 | AutomationDirect | BM-ENX-22-W | $4.50 x 2 | $4.50 | Backordered; Backordered 918 more, earliest 1/20/2027 | the named substitute: Bimed M20 x 1.5, 6-12 mm, polyamide black IP68, hardware included / price is for a package of 5 glands; list qty 2 = 10 glands |
 | 194 | AutomationDirect | BM-ENX-23-W | $5.75 x 1 | $5.75 | Backordered; Backordered 413 more, earliest 1/20/2027 | the named substitute: Bimed M25 x 1.5, 11-17 mm, polyamide black IP68 / price is for a package of 5 glands |
+| 224 | Omega Engineering (DwyerOmeg | TC-T-NPT-U-72 | $50.00 x 2 | $98.78 | Available to Order / Units made to Order; Lead Time: 4 weeks | Made to order at the maker: DwyerOmega's page, read through the lab's rig Dec 28, says 'Units made to Order', 'Lead Time: 4 weeks', $98.78 (the list has $50 and 3-10 working days). Ordered Jan 4 they land about Feb 4, a  |
 | 260 | AutomationDirect | LR4-302WJNW-RYG | $103.00 x 1 | $103.00 | Backordered; Backordered 53 more, earliest 1/19/2027 | Patlite 3 tiers red/amber/green, 24 VDC, 40 mm; page says "base mount" / each |
 | 317 | AutomationDirect | CWBS12-33-30C03 | $120.00 x 2 | $120.00 | Backordered; Backordered 180 more, earliest 1/29/2027 | Backordered at AutomationDirect on Dec 28, earliest Jan 29 (read twice), against a need of about Jan 22. The same family's 18 A unit, CWBS18-33-30C03 (24 VDC coil, 3 NO + 3 NC safety auxiliaries), shows 34 available at $ |
 | 360 | SustainableSupply | D-50 | $211.66 x 1 | $211.66 | Sold out (schema.org OutOfStock; product JSON available=false); Usually Ships in 5 Business Days (page text, s | Sold out at SustainableSupply on Dec 28. |
@@ -54,7 +55,7 @@ Prices read against the list's, over the lines with both: net $+635.25 (up $716.
 | 306 | Fastenal | Fastenal SKU 44989 | $2.08 x 6 | $2.08 | Available Inventory; This item ships from the manufacturer within 7 days | page: '3/16 in. 800lb-WLL Grade 30 Proof Coil Chain Drum', 1500 ft, Finish: Plain (row wants zinc plated, 6 ft cut to length) / unit price $2.08 per foot, but the page sells '$3120.00 / spool of 1500' ft; the list's 6 ft |
 | 377 | Fastenal | 0173224 (M4 x 10mm ISO 2338 A2 | $0.45000 x 4 | $0.4500 | FNL Supply Chain; In-Branch Pick-Up Thu, Dec 31; Direct Ship: Ships TOMORROW | page: 'M4 x 10mm ISO 2338 Stainless Steel A2 Standard Dowel Pin', OD 3.982-4.000 mm (an h8 pin, not m6 4.004-4.012), 10 mm long (row wants 8 mm); stated substitute, case of 12,500 / unit price $0.45 each, but the page se |
 
-### Price moved by 10 % and $5 or more: 16 lines
+### Price moved by 10 % and $5 or more: 18 lines
 
 | line | vendor | part | list | read | stock and lead | note |
 |---|---|---|---|---|---|---|
@@ -62,10 +63,12 @@ Prices read against the list's, over the lines with both: net $+635.25 (up $716.
 | 113 | McMaster-Carr | 8489K75 | $68.59 x 1 | $76.56 | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) | page: Extra High-Temperature Glass-Mica Ceramic, Easy-Machine, 5/16 in. diameter rod, 6 in. long (0 to +1/4 in.), max 1,470 F; the page does not use the name Macor / each; list has $68.59 (page is $7.97, 11.6 % higher) |
 | 147 | Jahnda | Aquatrol 55B-50 | $48.97 x 1 | $71.69 | schema.org InStock (no stock count); not shown | $71.69 in the store's product data, not $48.97; no price line shows on the page. Confirm in the cart. |
 | 202 | McMaster-Carr | 4350K47 (or equal) | $90.00 x 1 | $149.33 | Delivers tomorrow; Delivers tomorrow (McMaster shows no stock count) | page: Flowmeter, cylinder body, acrylic plastic body, polypropylene fittings, 3/8 NPT female, 0.3-3 gpm (1.5-11 L/min), variable area, +/-5 %, 150 psi at 70 F, max 150 F, FKM seal, 316 SS float parts, mount vertical; for |
+| 223 | Gems Sensors | 173931 | $120.00 x 1 | $204.54 | ; Lead time: 20 days | Gems' page, read through the lab's rig Dec 28: 173931 is $204.54 with a 20-day lead (the list has $120 and 3-10 working days); 173931-C, with a 3 ft cable, is $212.79 and 20 days. Not at Digi-Key or Mouser. The first pow |
 | 232 | Brennan Industries | N2404-04-04-SS | $23.99 x 2 | $28.79 | 'in stock' next to 'Sign In to View Stock' (schema.org InStock; no count); not shown | page: Stainless Steel, Brennan Tube Fitting Male Connector, 1/4" Tube OD x 1/4" Male NPT; material grade 316L / each; page $28.79 vs list $23.99 (+20 %); buttons for a visitor are 'Add to quote' and 'Add to list' (no add |
 | 233 | Brennan Industries | N2404-06-04-SS | $28.19 x 7 | $33.83 | 'in stock' next to 'Sign In to View Stock' (schema.org InStock; no count); not shown | page: Stainless Steel, Brennan Tube Fitting Male Connector, 3/8" Tube OD x 1/4" Male NPT; material grade 316L / each; page $33.83 vs list $28.19 (+20 %); buttons for a visitor are 'Add to quote' and 'Add to list' (no add |
 | 241 | Brennan Industries | N2700-LN-06-06-SS | $53.91 x 3 | $64.70 | 'in stock' next to 'Sign In to View Stock' (schema.org InStock; no count); not shown | page: Stainless Steel, Brennan Tube Fitting Bulkhead Union, 3/8" Tube OD; material grade 316L / each; page $64.70 vs list $53.91 (+20 %); buttons for a visitor are 'Add to quote' and 'Add to list' (no add-to-cart without |
-| 246 | Digi-Key | FB3W-413Z | $54.61 x 1 | $49.10 | None; maker's lead 27 wk | FB3W-413Z: 0 in stock at Digi-Key (27 weeks) and Mouser (Dec 28); an aggregator shows 23 at RS at $54.61, whose own page could not be read. The line's vendor cell still says Digi-Key: change it to RS and confirm stock on |
+| 246 | Digi-Key | FB3W-413Z | $54.61 x 1 | $49.10 | None; maker's lead 27 wk | FB3W-413Z: 0 in stock at Digi-Key (27 weeks) and Mouser (Dec 28); an aggregator shows 23 at RS at $54.61, whose own page could not be read from the runner or through the lab's rig (403 both ways). The line's vendor cell  |
+| 303 | Omega Engineering (DwyerOmeg | KMTXL-062U-6 | $45.00 x 1 | $80.22 | 1 In Stock; Additional stock ships in 4 weeks | DwyerOmega's page, read through the lab's rig Dec 28: $80.22 (the list has $45), '1 In Stock', 'Additional stock ships in 4 weeks'; Digi-Key has none (maker's lead 4 weeks, $86.47). The list gives it 1-2 working days. PR |
 | 323 | Brennan Industries | N2404-12-12-SS | $79.36 x 1 | $95.24 | 'in stock' next to 'Sign In to View Stock' (schema.org InStock; no count); not shown | page: Stainless Steel, Brennan Tube Fitting Male Connector, 3/4" Tube OD x 3/4" Male NPT; material grade 316L / each; page $95.24 vs list $79.36 (+20 %); buttons for a visitor are 'Add to quote' and 'Add to list' (no add |
 | 324 | Brennan Industries | N2406-08-12-SS | $56.35 x 2 | $67.62 | 'in stock' next to 'Sign In to View Stock' (schema.org InStock; no count); not shown | page: Stainless Steel, Brennan Tube Fitting Reducer, 1/2" Tube OD x 3/4" Tube Stube; material grade 316L / each; page $67.62 vs list $56.35 (+20 %); buttons for a visitor are 'Add to quote' and 'Add to list' (no add-to-c |
 | 325 | Brennan Industries | N2603-12-12-12-SS | $271.12 x 1 | $325.35 | 'in stock' next to 'Sign In to View Stock' (schema.org InStock; no count); not shown | page: Stainless Steel, Brennan Tube Fitting Union Tee, 3/4" Tube OD; material grade 316L / each; page $325.35 vs list $271.12 (+20 %); buttons for a visitor are 'Add to quote' and 'Add to list' (no add-to-cart without si |
@@ -75,7 +78,7 @@ Prices read against the list's, over the lines with both: net $+635.25 (up $716.
 | 333 | Harris Products (Lincoln Ele | 9005700 | $60.00 x 1 | $112.40 | schema.org InStock at WeldingMart (no count); not shown | As line 322. |
 | 385 | Digi-Key | AS5311-ADAPTERBOARD | $46.66 x 1 | $19.40 | None; maker's lead 5 wk | AS5311-AB at Digi-Key (AS5311-AB-ND): 0 in stock, 'Not For New Designs', $19.40. Find another source or another scale before FT-1's piston needs it; not needed for first tracks. |
 
-### Unclear: 28 lines
+### Unclear: 26 lines
 
 | line | vendor | part | list | read | stock and lead | note |
 |---|---|---|---|---|---|---|
@@ -87,7 +90,6 @@ Prices read against the list's, over the lines with both: net $+635.25 (up $716.
 | 174 | MSC Industrial Supply | DW5427 (MSC 00679035) | $5.64 x 1 | $5.64 | In Stock; no date shown (page asks for a ZIP code) | page: DeWalt DW5427 rotary hammer bit, 3/8 in., SDS-Plus, 4 in. flute length, 6 in. overall; the list row asks for 6 in. usable, this bit has 4 in. of flute / each |
 | 178 | Phoenix Contact |  | $20.00 x 1 | - | ;  | cannot match a page to a line without part numbers or a profile length / the line has no part number and is a set (profile + 2 side elements with feet); Phoenix's names are UM 72-PROFIL (profile, by length), UM 72-SEFE/L |
 | 211 | Newark (Hammond, LAPP, Harwi | 1590D + hardware (control/scan | $97.93 x 1 | - | ;  | a kit of several parts from three vendors; only the 1590D box was looked up / composite estimate across Newark, McMaster-Carr and Adafruit; not one priced item. Hammond 1590D alone, per the Findchips aggregator: RS $27.6 |
-| 223 | Gems Sensors | 173931 | $120.00 x 1 | - | RS: 0 in stock (aggregator);  | Gems' own page could not be read. RS lists 173931 at $201.76 and 173931-C at $122.06, both with 0 in stock; the list's $120 fits the -C part. Settle the part number and find stock before ordering. |
 | 225 | Parker Hannifin | 2203P-4 | $9.00 x 2 | - | ;  | not read / no price read; the list's $9.00 is an estimate |
 | 226 | Parker Hannifin | 801-6 | $4.00 x 19 | - | ;  | not read / no price read; the list's $4.00 per foot is an estimate |
 | 234 | Pexco | 100-0250-047 | $40.00 x 1 | - | not shown; not shown (quote only) | page: Altaflo 100 PTFE tubing family page; site search for 100-0250-047 returns only this family page, so the exact size and 25 ft put-up are not confirmed / no price on pexco.com ('Request a Quote'); the list's $40.00 i |
@@ -100,7 +102,6 @@ Prices read against the list's, over the lines with both: net $+635.25 (up $716.
 | 332 | Harris Products (Lincoln Ele | 9103310 | $200.00 x 1 | $467.93 | schema.org InStock at WeldingMart (no count); not shown | As line 322. |
 | 361 | Zoro | G0851855 | $8.99 x 1 | - | ;  | not read |
 | 362 | Bolt Depot | 8710 | $0.12000 x 3 | $0.1200 | no stock text on the page (price row with an Add button); not shown on the product page | page: cup point set screw M3 x 0.5 x 12 mm, 18-8; the row wants a dog point (stated substitute) / each (sold singly); bag/bulk: $7.97 / 100; $70.20 / 1,000 |
-| 368 | Global Industrial | 08496 | $57.56 x 2 | - | ;  | could not confirm Global Industrial sells 08496; the list's $57.56 equals TestEquity's price in one snippet / no Global Industrial page for Justrite 08496 surfaced in two searches (GI lists the insulated 8497). Other sel |
 | 372 | Speedy Metals | 6061-T6511 1/2 x 6 | $45.00 x 1 | - | no stock text on the page (an order form is shown for every length); home page: 'our current estimated lead ti | page p-2287: 1/2 in. x 6 in. 6061-T6511 Aluminum Flat, Extruded; the row gives no length or cut list, so the price cannot be compared / list's $45.00 is a lump sum with no length; page for 1/2 x 6 in. 6061 flat: Base Pri |
 | 374 | Amazon | B0HTY299W6 | $65.90 x 1 | - | In stock; Usually ships within 4 to 5 days. | PR 562: the 250 mm kit ($75.90), not this 200 mm one, which is too short for the tall build module. Amazon's page opens on a variation named 'Only SFU1204, 200mm', package '1 x SFU1204': check that the listing chosen is  |
 | 376 | Amazon | coupler 8 x 8 mm | $8.54 x 1 | - | ;  | the line gives no ASIN ('coupler 8 x 8 mm'), so there is no listing to open |

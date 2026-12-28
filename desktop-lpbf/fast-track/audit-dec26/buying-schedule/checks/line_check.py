@@ -4,6 +4,8 @@ Joins, by list line (the line of shop/out/jan4.csv at PR 294's head, header = li
   - the list itself;
   - this audit's Digi-Key and Mouser API reads (out/dk-*.jsonl, out/mouser-*.jsonl; checks/dk_mouser_read.py);
   - the two helpers' vendor-page reads (out/vendor-reads-a.csv, out/vendor-reads-b.csv), one row a list line;
+  - a third helper's reads through the lab's browser rig of pages that refuse the runner (out/vendor-reads-c.csv),
+    which replace the first read of the same line (the first read is kept as the second source);
   - this audit's verdicts (checks/verdicts.csv), written by hand from the findings.
 
     python3 line_check.py <jan4.csv> <audit folder> > out/line-check.md      (writes out/line-check.csv too)
@@ -89,9 +91,21 @@ for name in ("vendor-reads-a.csv", "vendor-reads-b.csv"):
                 helpers[int(h["list_line"])] = (name, h)
             except (KeyError, ValueError):
                 pass
+# The rig reads have no list line of their own: (vendor starts with, part starts with) -> list line.
+RIG = {("dwyeromega", "tc-t-npt-u-72"): 224, ("dwyeromega", "kmtxl-062u-6"): 303, ("gems", "173931 (ft-110)"): 223,
+       ("global industrial", "wb606987bl"): 102, ("global industrial", "justrite 08496"): 368,
+       ("idec us store", "hw1k-2pb11"): 252, ("idec us store", "xw1e-bv403m-r"): 254}
+rig = {}
+p = os.path.join(OUT, "vendor-reads-c.csv")
+if os.path.exists(p):
+    for h in csv.DictReader(open(p, newline="")):
+        for (v0, p0), line in RIG.items():
+            if h["vendor"].lower().startswith(v0) and h["part_number"].lower().startswith(p0):
+                rig[line] = h
 verdicts = {int(v["list_line"]): v for v in csv.DictReader(open(os.path.join(HERE, "checks", "verdicts.csv"), newline=""))}
 
-BAD_STOCK = ("backorder", "out of stock", "sold out", "outofstock", "not in stock", "unavailable", "discontinu")
+BAD_STOCK = ("backorder", "out of stock", "sold out", "outofstock", "not in stock", "unavailable", "discontinu",
+             "made to order")
 out = []
 for i, r in enumerate(rows, start=2):
     pri = r["priority"]
@@ -122,6 +136,16 @@ for i, r in enumerate(rows, start=2):
                  read_utc=d.get("read_utc", ""))
         if d_hits:
             o["second_source"] = dk_text(d_hits[0])
+    elif i in rig:
+        h = rig[i]
+        rp = f(h.get("read_price_each_usd"))
+        o.update(read_by=f"helper, {h.get('source_kind', '')}", stock=h.get("stock_text", ""), lead=h.get("lead_text", ""),
+                 right_part="yes", read_note=h.get("price_unit_note", "")[:400], url=h.get("url", ""),
+                 read_utc=h.get("read_utc", ""))
+        if i in helpers:
+            h1 = helpers[i][1]
+            o["second_source"] = (f"first read ({h1.get('source_kind', '')[:60]}): {h1.get('stock_text', '')[:80]}; "
+                                  f"{h1.get('right_part_note', '')[:160]}")
     elif i in helpers:
         name, h = helpers[i]
         rp = f(h.get("read_price_each_usd"))

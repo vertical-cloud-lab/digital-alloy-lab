@@ -7,9 +7,9 @@ list_line,verdict,finding,note
 18,drop,B6,Wiegmann SSN4161208 ordered Dec 23 (Sterling); the Saginaw order's cancellation was requested. Do not reorder.
 20,decide,B16,"#29-605: 1 in stock at $905 on Dec 28. This is the fallback for line 227, which has no stock date. If it is the choice, buy it before Jan 4."
 22,hold,B7,Its own note: HOLD until Facilities says which receptacle it fits (L6-20R or L6-15R). No answer is recorded in the repo. In stock at L-com (71).
-23,change,B9,"Part number confirmed: Phoenix 1757019 is MSTB 2,5/2-ST-5,08, $1.81 at Digi-Key, 56,696 in stock. Name Digi-Key as the vendor and buy 3 (one for the bench gate, one for the machine, one spare)."
-24,change,B9,No vendor: 15SQ045 is in stock at Digi-Key at about $1.25 each (keyword read). Put it on the Digi-Key order.
-27,change,B9,No vendor or part number. Put a named DB-25 male solder-cup connector on the Digi-Key order.
+23,change,B10,"Part number confirmed: Phoenix 1757019 is MSTB 2,5/2-ST-5,08, $1.81 at Digi-Key, 56,696 in stock. Name Digi-Key as the vendor and buy 3 (one for the bench gate, one for the machine, one spare)."
+24,change,B10,No vendor: 15SQ045 is in stock at Digi-Key at about $1.25 each (keyword read). Put it on the Digi-Key order.
+27,change,B10,No vendor or part number. Put a named DB-25 male solder-cup connector on the Digi-Key order.
 36,"keep, new price",B12,"$8.71 an inch on Speedy Metals' page, not $3.48: ten inches is $87.10, not $34.80. Speedy's short custom cuts may also cost more than the per-inch base price; put one in a cart before the order is totaled."
 45,change,B11,"Not orderable as written: Speedy Metals' web store sells 1/4 in. 6061-T651 plate only as 12 x 12, 12 x 18 and 12 x 24 in. (read twice on Dec 28); a 12 in. width cannot give the 380 x 460 mm panel, and custom cuts are 'call or e-mail'. On the zero-float stock chain. Name a seller and a size that exist, or have the panel cut by the flat-piece vendor."
 58,recheck,B6,"Written for the Saginaw box's front panel studs. Check the Wiegmann's panel studs (size and thread) when it lands, about Dec 30."
@@ -29,20 +29,20 @@ list_line,verdict,finding,note
 173,change,B5,"PR 517: one pint from McMaster (3190K809, $8.74) in place of this carton of 12 ($138.96)."
 175,change,B12,"MSC sells this only in multiples of 6: $31.50, not the list's $10.50 for 2."
 176,change,B12,"MSC sells this only in multiples of 120 ($2,611.20). Two lengths have to come from another seller."
-223,recheck,B12,"Gems' own page could not be read. RS lists 173931 at $201.76 and 173931-C at $122.06, both with 0 in stock; the list's $120 fits the -C part. Settle the part number and find stock before ordering."
-224,recheck,B12,Omega's page could not be read. Distributors quote $58.50 to $125.71 against the list's $50.00; RS shows 0 in stock.
+223,change,B19,"Gems' page, read through the lab's rig Dec 28: 173931 is $204.54 with a 20-day lead (the list has $120 and 3-10 working days); 173931-C, with a 3 ft cable, is $212.79 and 20 days. Not at Digi-Key or Mouser. The first power check does not need it: with the dump on tap water to the drain (line 264), a marked bucket and a stopwatch give the flow. Order it for logging if wanted, at the new price, and do not let full power wait for it."
+224,change,B19,"Made to order at the maker: DwyerOmega's page, read through the lab's rig Dec 28, says 'Units made to Order', 'Lead Time: 4 weeks', $98.78 (the list has $50 and 3-10 working days). Ordered Jan 4 they land about Feb 4, a week after the laser's guarantee ends. Digi-Key now stocks Omega: 3 of this part in stock on Dec 28 at $102.73 (5880-TC-T-NPT-U-72-ND), and 26 of the type K twin TC-K-NPT-U-72 at the same price. Change the vendor to Digi-Key and order while the three show."
 227,decide,B16,"Edmund shows 'Contact Us' for #29-606: no stock count and no date. The list's own rule (line 20) is to switch to #29-605 if Edmund gives no date by Jan 4; #29-605 shows 1 in stock, 'the last unit'. Decide this week, before that one sells."
 230,keep,B12,'Availability 1 to 2 Weeks' at Global Test Supply; this row already has the gas panel's longest lead and 3 working days of float.
 240,hold,B5,Its own note: don't order MK-07 as drawn. Keep the $203 for port plate S (line 91).
 243,change,B14,"Buy one cylinder now; the second waits for the industrial hygienist's OK (budget-35k/t3.md). FT-1's first cylinder is itself a third in the booth, pending that OK (PR 517's decision note): ask before the supplier delivers."
-246,change,B1,"FB3W-413Z: 0 in stock at Digi-Key (27 weeks) and Mouser (Dec 28); an aggregator shows 23 at RS at $54.61, whose own page could not be read. The line's vendor cell still says Digi-Key: change it to RS and confirm stock on the day, or take PR 506's 5-hole FB3W-512Z if RS has it (0 at Digi-Key and Mouser)."
+246,change,B1,"FB3W-413Z: 0 in stock at Digi-Key (27 weeks) and Mouser (Dec 28); an aggregator shows 23 at RS at $54.61, whose own page could not be read from the runner or through the lab's rig (403 both ways). The line's vendor cell still says Digi-Key: change it to RS and confirm stock on the day, or take PR 506's 5-hole FB3W-512Z if RS has it (0 at Digi-Key and Mouser)."
 249,change,B3,In stock (353). PR 506 changes this to three D4NS-4CF (M20 entry); 139 in stock at Digi-Key at the same price. The interlock audit decides which.
-252,change,B1,"HW1K-2PB11: no stock at any distributor read on Dec 28 (Digi-Key 0, 27 weeks; Mouser 0; Master Electronics 0, 13 weeks; Sager 0; Newark 0). The list buys it from IDEC, whose page shows a stock flag but keeps the count behind a button that was not pressed; IDEC's price is now $247.52, not $235.61. PR 506's pick, Schneider XB5AG21 with two ZBE101, is in stock at Digi-Key (26) and Mouser (27) for about $115 in all."
-254,change,B1,"XW1E-BV403M-R: 0 at Digi-Key (27 weeks) and Mouser (149 days); 2 in stock at Master Electronics at $82.70 (Dec 28). IDEC's own count is behind a button that was not pressed; IDEC's price is now $83.47, not $79.46. Buy the two at Master Electronics now, or take the same family's XW1E-BV404M-R (4 NC; 603 at Digi-Key, $60.27) or XW1E-BV402M-R (2 NC; 423, $50.65)."
+252,change,B1,"HW1K-2PB11: no stock at any distributor read on Dec 28 (Digi-Key 0, 27 weeks; Mouser 0; Master Electronics 0, 13 weeks; Sager 0; Newark 0). The list buys it from IDEC, whose page shows a stock flag but gives the count only after a login to IDEC's portal (read through the lab's rig Dec 28); Sager, read the same way, has 0 with a 10-week factory lead at $153.57; IDEC's price is now $247.52, not $235.61. PR 506's pick, Schneider XB5AG21 with two ZBE101, is in stock at Digi-Key (26) and Mouser (27) for about $115 in all."
+254,change,B1,"XW1E-BV403M-R: 0 at Digi-Key (27 weeks) and Mouser (149 days); 2 in stock at Master Electronics at $82.70 (Dec 28). IDEC's own count needs a login to its portal; IDEC's price is now $83.47, not $79.46. Buy the two at Master Electronics now, or take the same family's XW1E-BV404M-R (4 NC; 603 at Digi-Key, $60.27) or XW1E-BV402M-R (2 NC; 423, $50.65)."
 255,drop,B6,A second quarter-turn latch for the Saginaw box. The Wiegmann SSN4161208 closes with clamps (maker's spec sheet).
 274,recheck,,'Small' plug lockout for 120 V plugs; the laser's plug is a 250 V locking plug (line 22). PR 506 drops the laser's cover in favor of Facilities' lockable disconnect.
 282,recheck,B6,"Placed for the Saginaw's door corners; the Wiegmann's door has clamps along its edges. Check the fit when the box lands. The Woodcraft item is a vertical hold-down, 200 lb."
-303,recheck,B12,Omega's page could not be read. Distributors quote $58.50 to $114.55 against the list's $45.00; RS shows 0 in stock.
+303,change,B19,"DwyerOmega's page, read through the lab's rig Dec 28: $80.22 (the list has $45), '1 In Stock', 'Additional stock ships in 4 weeks'; Digi-Key has none (maker's lead 4 weeks, $86.47). The list gives it 1-2 working days. PR 562 wants two more of the same probe. Buy the one now, or name a stocked 1/16 in. type K probe; the bed's heat control needs it at F0b."
 308,keep,B12,"'Limited Stock', no count, at JMAC on Dec 28. Needed for the first purge; order first."
 316,keep,B12,2 available for a quantity of 2 on Dec 28 (3 on Dec 19). Order first thing; the SL4848-VR is the list's fallback at the same price.
 317,change,B2,"Backordered at AutomationDirect on Dec 28, earliest Jan 29 (read twice), against a need of about Jan 22. The same family's 18 A unit, CWBS18-33-30C03 (24 VDC coil, 3 NO + 3 NC safety auxiliaries), shows 34 available at $137.00; the 9 A CWBS9-33-30C03 shows 50 at $108.00. Take the 18 A unit if the bed-heat audit accepts it for K1 and K2."
@@ -54,6 +54,7 @@ list_line,verdict,finding,note
 333,hold,B5,As line 322.
 344,hold,B3,PR 562 moves the piston brackets MK-15a and MK-15b to later.
 360,change,B12,Sold out at SustainableSupply on Dec 28.
+368,keep,,"Read through the lab's rig Dec 28 on Global Industrial's search page: 'Justrite 8496 10 ft coiled flexible antistatic wire, hand clamp, 1/4 in. terminal', $57.56 (the list's price), 'Ships in 5 Business Days'."
 374,change,B3,"PR 562: the 250 mm kit ($75.90), not this 200 mm one, which is too short for the tall build module. Amazon's page opens on a variation named 'Only SFU1204, 200mm', package '1 x SFU1204': check that the listing chosen is the whole kit."
 375,change,B3,"PR 562: 200 mm rails ($28.79), not 150 mm."
 384,change,,"DEV-16771 is SparkFun's number; Digi-Key's is 1568-16771-ND (4,963 in stock, $31.50)."

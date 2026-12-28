@@ -97,7 +97,11 @@ PURCHASES = {
     # S2
     "safety":    dict(what="interlock station, safety relay, door switches, tower (S1, S5, S6)", lead=(4, 7), order=17),
     "l8b":       dict(what="chamber window and cover slides (L8b)", lead=(3, 6), order=33),
-    "dumpfit":   dict(what="dump lens and fittings (A33-A35), flowmeter, TCs (L9)", lead=(3, 10), order=33),
+    "dumpfit":   dict(what="dump lens and fittings (A33-A35, L9)", lead=(3, 10), order=33),
+    # The list's own lead for L9's instruments (lines 223, 224: "3-10 working days (row (assumed))"). Read Dec 28: the
+    # maker gives 4 weeks for the thermocouples (made to order) and 20 days for the flow sensor; see the what-ifs.
+    "pwrchk":    dict(what="the power check's flow sensor and two thermocouples (L9, lines 223-224)", lead=(3, 10),
+                      order=33),
     "cool":      dict(what="chiller (freight) and booster loop (A06, A21, A36-A41)", lead=(3, 7), order=16, dock=True),
     # FT-0
     "ft0box":    dict(what="heaters, leads, HEPA, relief, clamps (H1, H3, G4, E6, H4)", lead=(3, 6), order=14),
@@ -152,7 +156,7 @@ STEPS = [
     dict(key="S2a", name="S2: box fitted, interlocks wired and proven", hours=(10, 14, 20), after=["S1b"],
          parts=["box", "safety", "c2", "c3c4", "c6b"], gates=[], pieces="S2"),
     dict(key="S2b", name="S2: full power into the dump", hours=(7, 7, 14), after=["S1c", "S2a"],
-         parts=["l8b", "dump", "dumpfit", "cool", "xometry"], gates=["GATE-LSO-power"], pieces="S2"),
+         parts=["l8b", "dump", "dumpfit", "pwrchk", "cool", "xometry"], gates=["GATE-LSO-power"], pieces="S2"),
     dict(key="F0a", name="FT-0 assembled in the box", hours=(7, 10, 14), after=["S2a"],
          parts=["ft0box", "xometry"], gates=[], pieces="FT-0"),
     dict(key="F0b", name="FT-0 purge and heat, with the O2 log", hours=(5, 7, 10), after=["F0a", "F0g"],
@@ -315,9 +319,20 @@ def run(**kw):
                      "two-cylinder header and second cylinder, after the industrial hygienist's OK"))
     t3_in = max(t3_c, key=lambda x: x[0])
     bars = add_wd(t3_in[0], T3_DAYS[c])
+    # Acceptance tests of the used parts that need less than the step they sit in:
+    # - the head driven on the bench (the Dec 19 review's "lash-up"): the board through its bench list, the +-15 V
+    #   supplies, the XY2-100 cable and the cabinet's 24 V supply; no frame, no laser, no 208 V circuit;
+    # - the trace O2 analyzer read on argon: the box closed (F0a), the gas panel (F0g) and a cylinder; no bed heat.
+    tests = {
+        "head_bench": on_or_after(max(gates["GATE-board"], arr["l6"], arr["l7"], arr["c5"])),
+        "o2_on_argon": on_or_after(max(add_wd(done["F0a"], 1), add_wd(done["F0g"], 1), arr["argon"], arr["g9"],
+                                       arr["o2trace"])),
+        "laser_boot": done["S1b"],
+        "S1c": done["S1c"], "S2b": done["S2b"],
+    }
     return dict(p=p, arr=arr, why=why, gates=gates, pieces=pieces, start=start, done=done, setby=setby,
                 tracks=tracks, coupons=coupons, bars=bars, ft1_in=ft1_in, t3_in=t3_in, board_in=board_in,
-                placed=placed)
+                placed=placed, tests=tests)
 
 
 def critical_chain(r):
@@ -357,6 +372,14 @@ def floats(r):
 
 F = lambda d: d.strftime("%a %b %-d") if d else "-"
 
+# L9's instruments at their makers' leads, read Dec 28 (out/vendor-reads-c.csv; Digi-Key's API gives the same
+# "4 weeks" as the maker's lead for the thermocouple). Ordered Mon Jan 4, placed by the office Tue Jan 5:
+# - Omega TC-T-NPT-U-72, "Units made to Order, Lead Time: 4 weeks": ships about Tue Feb 2, in hand about Thu Feb 4;
+# - Gems 173931, "Lead time: 20 days": as calendar days it ships about Mon Jan 25, in hand about Thu Jan 28; as
+#   working days it ships about Wed Feb 3.
+PWR_TC_IN = D(2027, 2, 4)
+PWR_FLOW_IN = D(2027, 1, 28)
+
 WHATIFS = [
     ("base: everything placed Mon Jan 4, middle leads, 16 person-hours a day, approvals on the repo's dates", {}),
     ("low leads and hours", dict(case=0)),
@@ -371,6 +394,9 @@ WHATIFS = [
     ("round 6 board ordered on a card Tue Dec 29", dict(board_order=D(2026, 12, 29))),
     ("round 6 board ordered Mon Jan 11 (a week late)", dict(board_order=D(2027, 1, 11))),
     ("round 6 board ordered Jan 4, high lead and bench time", dict(board_lead=(12, 12, 12), board_bench=(4, 4, 4))),
+    ("round 6 ordered Jan 4, and JLCPCB's notice of Dec 18 applies to it (standard multilayer orders 2 days longer)",
+     dict(board_lead=(9, 11, 14))),
+    ("round 6 on a card Dec 29, with the same 2 days", dict(board_order=D(2026, 12, 29), board_lead=(9, 11, 14))),
     ("round 6 (ordered Jan 4) fails its bench list once; the re-spin runs at the factory's holiday pace",
      dict(respin=dict(fix=3))),
     ("round 6 (ordered Jan 4) fails once; the re-spin is held to the end of the factory's new-year holiday",
@@ -443,14 +469,25 @@ WHATIFS = [
      dict(late={"l8b": D(2027, 2, 8)})),
     ("the interlock station's parts are caught a week late and re-ordered Mon Jan 11",
      dict(late={"safety": D(2027, 1, 20)})),
-    ("nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, powder found missing, "
-     "Facilities Jan 25, 12 vendor orders a day",
+    ("the power check's thermocouples come at their maker's lead (made to order, 4 weeks: ordered Jan 4-5, in hand "
+     "about Thu Feb 4) and full power waits for them", dict(late={"pwrchk": PWR_TC_IN})),
+    ("the thermocouples are swapped for stocked ones but the flow sensor comes at its maker's 20 days, counted as "
+     "calendar days (in hand about Thu Jan 28), and full power waits for it", dict(late={"pwrchk": PWR_FLOW_IN})),
+    ("the same thermocouples ordered on a card Tue Dec 29 (4 weeks: in hand about Thu Jan 28)",
+     dict(late={"pwrchk": D(2027, 1, 28)})),
+    ("nothing changes before Jan 4: station parts re-ordered Jan 11, contactors Jan 29, the power check's "
+     "thermocouples Feb 4, powder found missing, Facilities Jan 25, 12 vendor orders a day",
+     dict(late={"safety": D(2027, 1, 20), "h2b": D(2027, 1, 29), "pwrchk": PWR_TC_IN}, powder_missing=True,
+          orders_per_day=12,
+          gates={"GATE-LSO-guide": D(2027, 1, 11), "GATE-LSO-power": D(2027, 1, 13), "GATE-EHS": D(2027, 1, 14),
+                 "FAC-208V": D(2027, 1, 25)})),
+    ("the same without the thermocouples' wait (as the first full report had it)",
      dict(late={"safety": D(2027, 1, 20), "h2b": D(2027, 1, 29)}, powder_missing=True, orders_per_day=12,
           gates={"GATE-LSO-guide": D(2027, 1, 11), "GATE-LSO-power": D(2027, 1, 13), "GATE-EHS": D(2027, 1, 14),
                  "FAC-208V": D(2027, 1, 25)})),
-    ("the same, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1",
-     dict(late={"safety": D(2027, 1, 20), "h2b": D(2027, 1, 29)}, powder_missing=True, orders_per_day=12,
-          cyl3_ok=D(2027, 2, 1),
+    ("nothing changes, and the approvals (Laser Safety Officer, EHS, the third cylinder) all come on Mon Feb 1",
+     dict(late={"safety": D(2027, 1, 20), "h2b": D(2027, 1, 29), "pwrchk": PWR_TC_IN}, powder_missing=True,
+          orders_per_day=12, cyl3_ok=D(2027, 2, 1),
           gates={"GATE-LSO-guide": D(2027, 2, 1), "GATE-LSO-power": D(2027, 2, 1), "GATE-EHS": D(2027, 2, 1),
                  "FAC-208V": D(2027, 1, 25)})),
 ]
@@ -459,14 +496,15 @@ WHATIFS = [
 # notes; the laser's runs 30 days from its delivery, Dec 28 by Sterling's note).
 WINDOWS = [
     ("scan head: eBay's 30-day return. The list has 'closes Jan 21-25' (from the Dec 24 delivery estimate); from a "
-     "Dec 28 delivery (Sterling's note) it would be about Jan 27", D(2027, 1, 21), "S1c",
-     "the head driven by the scan controller (S1 checks done)"),
+     "Dec 28 delivery (Sterling's note) it would be about Jan 27", D(2027, 1, 21), "head_bench",
+     "the head driven by the board on the bench (board through its bench list, supplies and cable in hand)"),
     ("f-theta lens: eBay's 30-day return (in hand Dec 23)", D(2027, 1, 22), "S1c",
-     "the scan field checked with the guide beam (S1 checks done)"),
-    ("laser: the seller's 30-day guarantee from delivery (Dec 28 + 30 days)", D(2027, 1, 27), "S2b",
-     "full power into the dump (S2b done)"),
-    ("trace O2 analyzer: eBay's 30-day return (due Dec 28)", D(2027, 1, 27), "F0b",
-     "its reading on the first argon purge (F0b done)"),
+     "the scan field checked with the guide beam, in the frame (S1 checks done)"),
+    ("laser: the seller's 30-day guarantee from delivery (Dec 28 + 30 days): first power-up", D(2027, 1, 27),
+     "laser_boot", "the laser on its 208 V circuit and its water, guide beam on (S1 optics done)"),
+    ("laser: the same guarantee: full power", D(2027, 1, 27), "S2b", "full power into the dump (S2b done)"),
+    ("trace O2 analyzer: eBay's 30-day return (due Dec 28)", D(2027, 1, 27), "o2_on_argon",
+     "its reading on argon: box closed, gas panel built, a cylinder in the room"),
 ]
 
 
@@ -529,16 +567,19 @@ def main():
                                            in_hand=str(base["arr"][k]), float_wd=n))
     print("\n## Return and guarantee windows against the first real test of each used part\n")
     print("| window | closes | first test | base | high case | round 6 on a card Dec 29 | Dec 29 card basket | "
-          "third-cylinder OK on Feb 1 |")
-    print("|---|---|---|---|---|---|---|---|")
+          "third-cylinder OK on Feb 1 | Facilities on Jan 25 | the power check's thermocouples at 4 weeks |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
     basket = dict(board_order=D(2026, 12, 29),
                   card={k: D(2026, 12, 29) for k in ("stock", "flat", "8020", "c6b", "unistrut", "bench", "anchors",
                                                      "ad_rails", "ad_cab", "c2", "c3c4", "c5", "l6", "l7", "cord")})
     out["windows"] = []
     for name, closes, step, test in WINDOWS:
         cells = []
-        for kw in ({}, dict(case=2), dict(board_order=D(2026, 12, 29)), basket, dict(cyl3_ok=D(2027, 2, 1))):
-            d = run(**kw)["done"][step]
+        fac25 = dict(gates={"GATE-LSO-guide": D(2027, 1, 11), "GATE-LSO-power": D(2027, 1, 13),
+                            "GATE-EHS": D(2027, 1, 14), "FAC-208V": D(2027, 1, 25)})
+        for kw in ({}, dict(case=2), dict(board_order=D(2026, 12, 29)), basket, dict(cyl3_ok=D(2027, 2, 1)), fac25,
+                   dict(late={"pwrchk": PWR_TC_IN})):
+            d = run(**kw)["tests"][step]
             cells.append(f"{F(d)} ({wd_between(d, closes):+d} wd)")
         print(f"| {name} | {F(closes)} | {test} | " + " | ".join(cells) + " |")
         out["windows"].append(dict(window=name, closes=str(closes), test=test, cells=cells))
