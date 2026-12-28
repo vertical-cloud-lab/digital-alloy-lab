@@ -1,0 +1,105 @@
+{
+ "model_number": {
+  "model": "113A140F31BA 250",
+  "product_class": "1",
+  "agency": "1",
+  "series": "Series 3 stainless steel",
+  "mount": "clamp-on, .188 in. double flat drive",
+  "flow_gph": 140,
+  "flow_lpm": 8.83,
+  "elastomer": "FDA nitrile",
+  "rotation": "clockwise, slinger",
+  "clearance": "standard",
+  "relief_valve": "plastic, high temperature, solid",
+  "spring_psi": [
+   151,
+   250
+  ],
+  "spring_bar": [
+   10.4,
+   17.2
+  ],
+  "setting_psi": 250,
+  "setting_bar": 17.2,
+  "passes_water_when_stopped": false
+ },
+ "low_spring_option": {
+  "code": "D",
+  "range_psi": [
+   30,
+   59
+  ],
+  "default_psi": 50,
+  "note": "the matrix's note 6 excludes spring D only for valve types C, D, K and L"
+ },
+ "motor_holds_bar": {
+  "pump efficiency 40 %": {
+   "rated 1/4 hp": 5.1,
+   "at a 1.35 service factor": 6.8
+  },
+  "pump efficiency 50 %": {
+   "rated 1/4 hp": 6.3,
+   "at a 1.35 service factor": 8.6
+  },
+  "pump efficiency 60 %": {
+   "rated 1/4 hp": 7.6,
+   "at a 1.35 service factor": 10.3
+  }
+ },
+ "relief_does_not_open": {
+  "laser drops 0.6 bar at 3.5 L/min": {
+   "all_flow_through_laser_bar": 3.8,
+   "shared_with_head_branch_bar": 2.9,
+   "laser_lpm": 7.6,
+   "times_3p5_bar": 0.82
+  },
+  "laser drops 1.2 bar at 3.5 L/min": {
+   "all_flow_through_laser_bar": 7.6,
+   "shared_with_head_branch_bar": 5.1,
+   "laser_lpm": 7.2,
+   "times_3p5_bar": 1.46
+  },
+  "laser drops 2.0 bar at 3.5 L/min": {
+   "all_flow_through_laser_bar": 12.7,
+   "shared_with_head_branch_bar": 7.7,
+   "laser_lpm": 6.9,
+   "times_3p5_bar": 2.2
+  }
+ },
+ "relief_note": "Pressure across the laser's line only; hose and fitting losses downstream add to it. Every case but the lowest is over 3.5 bar, and each is inside what the motor holds.",
+ "flow_switch": {
+  "set_gpm": 0.5,
+  "closes_on_rising_lpm": [
+   1.51,
+   2.27
+  ],
+  "opens_on_falling_lpm": [
+   1.21,
+   2.27
+  ],
+  "share_of_3p5_lpm": [
+   0.35,
+   0.65
+  ]
+ },
+ "water_rise_through_laser": {
+  "wall-plug 25 %": {
+   "heat_w": 1200,
+   "rise_K_at_3p5": 4.9,
+   "rise_K_at_switch_low": 14.2,
+   "rise_K_at_switch_high": 7.6
+  },
+  "wall-plug 30 %": {
+   "heat_w": 933,
+   "rise_K_at_3p5": 3.8,
+   "rise_K_at_switch_low": 11.1,
+   "rise_K_at_switch_high": 5.9
+  },
+  "wall-plug 35 %": {
+   "heat_w": 743,
+   "rise_K_at_3p5": 3.0,
+   "rise_K_at_switch_low": 8.8,
+   "rise_K_at_switch_high": 4.7
+  }
+ }
+}
