@@ -179,7 +179,10 @@ findings; its report is summarized at the end.
   Phoenix UT 4-HESI (5X20), part 3046032, is one that fits: 6.2 mm pitch against the DN-T12-A's 6 mm, so eight
   add about 2 mm to rail C; 6.3 A, up to 6 mm² wire; 6,394 in stock at Mouser on Dec 28 at about $7 each (Mouser's
   API; width and rating from distributors' listings, Phoenix's own page refused the runner). A leg fuse also ends
-  E1's fault in well under a second for any fault beyond it, because a 5 A fuse sees 28 to 36 A.
+  E1's fault in well under a second for any fault beyond it, because a 5 A fuse sees 28 to 36 A. Buy ceramic
+  5 x 20 mm fuses (1,500 A breaking capacity) rated for DC: a glass 5 A fuse is only made to break 50 A (IEC
+  60127-2: 35 A or ten times its rating), and the heater supply's output capacitors give more than its 36 A
+  limit for the first instant of a short.
 - **Who and when:** PR 506's owner with PR 500's, before wiring (Jan 5–7); the fuse terminals on the Jan 4 order.
 - **F1 also has no place that fits:** see E11. The heater supply has three −V and three +V screws (Mean Well's
   sheet), so E1's bond and the two zone returns each get their own.

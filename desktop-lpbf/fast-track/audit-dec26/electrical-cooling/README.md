@@ -214,7 +214,7 @@ passages behind the labels that matter.
   | A suppressor on every coil | Open. S2 covers the valves; E12 the contactors. The interface relays' coils are covered: the output modules that drive them have a free-wheeling diode (Weidmüller's sheet) |
   | The scan box's PE strap is in no wire list, and 0.5 m can't reach | Open; listed with E1's bonds |
   | The two reverse diodes for the ±15 V pair | On the Jan 4 list; not in the wire list |
-  | Circuit B's margin | Not re-derived in a script. My rough sum is about 8 A for the cabinet at warm-up with the head at peak, and about 14 A with the PC and the stage supply on the same circuit, against PR 500's 15.2 A |
+  | Circuit B's margin | Summed by hand from Mean Well's efficiencies and power factors, not in a script: about 8 A through the cabinet's plug at warm-up with the head at its peaks (PR 500: 8.5 A), and about 14 A with the PC and the stage supply at their largest inputs (PR 500: 14.0 A). That fits a 15 A or a 20 A circuit with nothing else on it, as PR 500 says |
   | GFCI and earth leakage on the laser's circuit | Open; PR 500 §4 asks for the measurement on day 1 |
   | Whether water must flow whenever the laser is powered | Open with IPG; E6's third step now says so |
   | The head's bench test inside its own return window needs the two 15 V supplies | They are not bought. Mouser had 38 in stock on Dec 28; order on Jan 4 |
@@ -270,7 +270,7 @@ the makers' sheets. "No vendor" means the row says "(vendor to choose)".
 |---|---|---|---|
 | Laser power | IEC C14 inlet (the listing's photos; confirm on the unit) | A molded cord, C13 to L6-20P or L6-15P: row "L1 (new)", priority 1, on hold | E6: order both |
 | Laser MODULATION and ANALOG CONTROL | A BNC and a DA-15 (genders unread) | One line, "DA-15 male + hood, BNC cable", no vendor, held for the rear-panel photos; the board's J3 plug (Phoenix 1803594) is listed | L2, S5: no cable is named |
-| Laser RS-232 | DE-9 (gender unread) | A USB to RS-232 set, no vendor | L9: the ±15 V cable's DE-9 fits the same port; tag both |
+| Laser RS-232 | DE-9 (gender unread) | A USB to RS-232 set, no vendor | L9: if the laser's port is a plug (male), the head's ±15 V cable fits it and would put 15 V from an 8.5 A supply on a serial port. Read the gender this week; tag both cables |
 | Laser INTERLOCK and RESET | M12 receptacles (coding and pins unread) | Two field-wireable M12 plugs, no vendor, held for the photos | for the safety audit |
 | Head DIGITAL IN | DB-25 female (SCANLAB's sheet) | Two DB-25 male solder-cup plugs and the cable ("Belden 8105 class"): both priority 1, no vendor | Pins checked and right |
 | Head POWER IN | DE-9 male (SCANLAB's sheet) | Row B0049: "gender to suit each socket", no part number | L4: it must be a socket |
@@ -310,7 +310,10 @@ does not list the 15SQ045 diode that the two reverse-diode rows name: choose a p
 - **Safety.** The Jan 4 list's station box, door switches and station cable are older than PR 506's (E9). The
   block heater's zone has no hardware limit of its own: the CN708 reads the plate's thermocouple only (PR 510
   `control/io-list.csv` T-05, T-06). COOLING_FAULT has no hardware action and is raised only while armed (C5).
-  If the EOS laser has no "emission on" output, the emission lamps have no source (S5). From the earlier
+  If the EOS laser has no "emission on" output, the emission lamps have no source (S5). A shorted SSR on the
+  block's zone is stopped only by software, by the E-stop or by the plate's limit. The block's SOLO has alarm
+  relays that PR 506 leaves unwired (AutomationDirect's quick-start guide, read through a search summary); one
+  of them could give that zone its own hardware stop. I did not design it. From the earlier
   reviews, not checked by me: 0 V on the laser's analog line may be 10 % power, and the hardware
   emission-enable input is not wired.
 - **Powder safety and the process box.** Until each heater has its fuse, the heater leads inside the box are
