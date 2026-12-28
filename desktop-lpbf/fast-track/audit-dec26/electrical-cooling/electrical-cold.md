@@ -22,7 +22,7 @@ findings; its report is summarized at the end.
 
 ## Findings
 
-### E1. A heater earth fault runs through two 18 AWG wires that F1 can't protect (should-fix)
+### E1. A heater earth fault runs through two 18 AWG wires that F1 can't protect (should-fix in the cold pass; must-fix in the final report)
 
 - **Where:** PR 506 `wiring/out/wire-list.csv` (2837a3a), wires `201-2` (X2:8 to X1:9, the 0 V to PE bond) and
   `406-3` (G5 −V to X2:7, "the bond keeps the heater bus from floating"), both 18 AWG.
@@ -125,7 +125,13 @@ findings; its report is summarized at the end.
 - **Smallest fix:** buy the two HDR-150-15 as planned. Set each to 15.90 V at its terminals with a meter. Add one
   14 AWG wire from X2:12 to X1 PE. At S1, scope each rail at the head's plug while it scans the hardest jump pattern:
   the minimum must stay at or above 15.0 V and PWROK at 1. Only if the first marks show dither, fit two linear 15 V
-  supplies (about $400, a week).
+  supplies (about $400, a week). The whole-machine review of the scan controller rated the ripple should-fix and
+  asked for an LC filter a rail, measured at the head's plug before it is plugged in. I keep it at "later",
+  because the ripple costs position noise and not the head, but its hedge is cheap: put the filter's parts (two
+  chokes of 10 A or more, four low-ESR capacitors, about $30) on the Jan 4 order so that a bad scope reading does
+  not cost a week.
+- **Stock:** Mouser's API showed 38 HDR-150-15 in stock on Dec 28 and a factory lead of 132 days. Order from stock
+  on Jan 4; a backorder would end S1.
 - **Who and when:** the order goes as planned on Jan 4; the set point and bond at cabinet wiring; the scope check at S1.
 - **Blind check:** agrees on the set point and the floating midpoint. With its own resistances (76.9 mΩ a loop,
   plus 10 mΩ a leg for contacts) the head sees 14.4 to 14.5 V from 15.00 V and 14.7 to 14.85 V from 15.31 V at
@@ -168,7 +174,13 @@ findings; its report is summarized at the end.
   about 160 °C in the same model; at 11 A, about 100 °C.
 - **Smallest fix:** split X2's +24 V into four fused groups (the G9SE and station, the field valves and instruments,
   the door's controllers, the scan controller) with 2 to 4 A fuse terminals or an electronic 4-channel breaker.
-- **Who and when:** later, with the electrician's review that PR 500 §6 already asks for.
+- **One branch should not wait:** the scan controller's 24 V lead (X4:31 to J1, 20 AWG). Rounds 5 and 6 of the
+  board's review found that a reversed J1 plug is a dead short of the 24 V supply through the board's ground,
+  its 0 Ω link to the box and PE, with nothing to open it, and asked for a 1 to 2 A fused terminal at X4:31 and a
+  polarity check with a meter before J1 is first plugged in on the machine. Neither is in PR 506 or PR 649 yet.
+  An in-line fuse holder in that lead needs no rail space (rail B has 8 mm).
+- **Who and when:** the scan controller's fuse at wiring; the rest later, with the electrician's review that
+  PR 500 §6 already asks for.
 
 ### E6. The laser's cord is still on hold, and it gates the laser's test inside the seller's 30 days (should-fix)
 
@@ -188,13 +200,16 @@ findings; its report is summarized at the end.
   - This is how every C13 cord on a 20 A circuit is used; NEC 240.5(B) treats a listed cord set as protected by the
     branch breaker. Whether that holds for a used laser with no listing mark is the electrician's call, not mine.
 - **Smallest fix:**
-  1. This week, with the laser in hand: confirm the inlet is a C14, and read the rating of the fuse or breaker
-     beside it.
+  1. This week, with the laser in hand: confirm the inlet is a C14, read the rating of the fuse or breaker
+     beside it, and see whether both lines are fused (on 208 V both are live; PR 500 §2a already says to switch
+     the laser off at the two-pole disconnect, never at its own switch alone).
   2. On Jan 4, order both molded cords, L6-20P to C13 and L6-15P to C13 (about $32 each). Either answer from
      Facilities is then covered, for $32 more.
-  3. If circuit A will not be live by about Jan 11: a 120 to 240 V step-up transformer of 500 VA or more (about
-     $100) powers the laser's electronics for the no-emission check (status, hours, alarms over RS-232, the guide
-     beam), which needs no water. It is not for emission.
+  3. If circuit A will not be live by about Jan 11: run the no-emission check (status, hours, alarms over RS-232,
+     the guide beam) somewhere else. The Dec 19 shop review's way is another 208 or 240 V receptacle on campus for
+     an hour; a 120 to 240 V step-up transformer of 500 VA or more (about $100) is a second way. Neither is for
+     emission. Whether this laser boots and stays fault-free with no water is not known (the Dec 19 questions ask
+     IPG): I first wrote that the check needs no water, which nobody has confirmed.
 - **Who and when:** Sterling, at the unboxing and on the Jan 4 order; Facilities' electrician for the breaker and
   receptacle.
 - **Blind check:** agrees: "buy the listed molded cord, after reading the inlet off the laser". Its k²S² figure

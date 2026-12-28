@@ -318,7 +318,17 @@ and the board agree with each other, so nothing is wrong today; the list is just
   list, with a powered hub and two leads, closes this.
 - **S4, confirmed.** PR 653's `enclosure/README.md` has no line for a reset button, J9 or SW2; PR 556's
   `ftctl/scanctl.py` (line 228) prompts for "PERMIT RESET at the station" and its own comment says the board's SW2
-  is inside the box.
-- **S5, still suspected.** Two more searches found no document for the EOS unit. PR 649's checklist confirms the
+  is inside the box. *After the comparison with the earlier reviews:* the board's own review had already decided
+  where the button goes: at the operator's station, reaching J9 through an optocoupler inside the box
+  (`study-rev-a1/ROUNDS.md`, item 11: "The button belongs at the operator station, not on the box wall"; the
+  whole-machine review's reason is that the press comes between two other station presses). Round 6 does not
+  have the isolated input that round 4 tried (`RESET_INPUT = False`). So the station route needs four things that
+  are on no drawing or list: the button, a core to the box, an optocoupler inside the box and a hole or gland.
+  The button in the box's wall is the fallback that needs only the hole. Either way the hole has to be in the
+  enclosure's table before the box is machined.
+- **S5, still suspected, and rated must-fix as an arrival rule in the final report.** The whole-machine review
+  rated it that way (its S6), and the rule costs nothing: nothing from J3 is plugged into the laser until the BNC
+  input's current has been read against voltage from a bench supply limited to 10 mA. Two more searches found no
+  document for the EOS unit. PR 649's checklist confirms the
   gate is "0 to 11-13 V" (`bring-up/CHECKLIST.md` step 5), and no step in it measures the laser's input before J3
   is plugged in. That measurement is the fix.
