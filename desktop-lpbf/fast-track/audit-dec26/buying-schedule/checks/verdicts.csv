@@ -57,6 +57,7 @@ list_line,verdict,finding,note
 368,keep,,"Read through the lab's rig Dec 28 on Global Industrial's search page: 'Justrite 8496 10 ft coiled flexible antistatic wire, hand clamp, 1/4 in. terminal', $57.56 (the list's price), 'Ships in 5 Business Days'."
 374,change,B3,"PR 562: the 250 mm kit ($75.90), not this 200 mm one, which is too short for the tall build module. Amazon's page opens on a variation named 'Only SFU1204, 200mm', package '1 x SFU1204': check that the listing chosen is the whole kit."
 375,change,B3,"PR 562: 200 mm rails ($28.79), not 150 mm."
+379,change,B12,"Fastenal's page on Dec 28: 'This item ships from the manufacturer within 63 days', against the list's 2-5 working days. A 3/32 in. stainless blind rivet is a stock item at McMaster; ten are needed."
 384,change,,"DEV-16771 is SparkFun's number; Digi-Key's is 1568-16771-ND (4,963 in stock, $31.50)."
 385,change,,"AS5311-AB at Digi-Key (AS5311-AB-ND): 0 in stock, 'Not For New Designs', $19.40. Find another source or another scale before FT-1's piston needs it; not needed for first tracks."
 388,change,B12,"MSC sells these in packs of 100 for $128.00, 'expected to ship within 3 weeks'; one tie is needed. Buy a small pack elsewhere."

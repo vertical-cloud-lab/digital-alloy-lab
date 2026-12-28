@@ -15,9 +15,9 @@ Prices read against the list's, over the lines with both: net $+852.57 (up $934.
 
 | verdict | lines |
 |---|---|
-| keep | 223 |
+| keep | 222 |
 | keep (not read) | 61 |
-| change | 41 |
+| change | 42 |
 | recheck | 21 |
 | hold | 13 |
 | keep, new price | 13 |

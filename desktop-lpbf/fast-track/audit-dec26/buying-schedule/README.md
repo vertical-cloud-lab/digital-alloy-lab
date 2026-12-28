@@ -27,6 +27,7 @@ chamber window with no ship date; it leaves out the powder and 39 lines from ope
 | Does it fit under $35,000? | the list added up again from the CSV, plus what it leaves out, less every cut an open PR has decided, counted once at the level of list lines (`checks/budget_check.py`, `checks/merge_estimate.py`); nothing taken from `budget-35k`'s scripts | `out/budget.md`, `out/merge-estimate.md`, section 5 |
 | What sets first tracks and first tensile bars? | an activity network written for this audit (`checks/schedule_model.py`); it imports none of the repo's schedule scripts and takes only the design's inputs (which step needs which part, hours a step, each row's lead) | `out/schedule.md`, `out/schedule.json`, section 6 |
 | Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
+| Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
 | How much do the dates lean on what is not known, and what is each action worth? | the same network run 2,000 times with leads, hours and the offices' answer times sampled, each action switched on and off on the same draws (`checks/schedule_mc.py`) | `out/schedule-mc.md`, section 6 |
 
 Line numbers below are lines of `shop/out/jan4.csv` at `499a3a4` (the header is line 1).
@@ -420,9 +421,15 @@ model: every day the stock is late, first tracks are a day late.
   Feb 1" what-ifs).
 - **Second way:** the Dec 19 shop review found the same file in the same state ("nothing in day0/ has been sent")
   and asked for the requests to go by Dec 21; Sterling's note confirms the sheet is still held.
+- **The answers start clocks of their own (third pass).** The same unsent requests ask for the operators'
+  laser training and the authorized-user list, and whether respirator use for the powder is required. If it
+  is, `day0/safety-equipment.md` says each wearer needs medical clearance, training and a fit test, and the cap
+  plan counts on the operators being "the two fit-tested on the lab's masks". None of this has a date, and none
+  can be booked until the offices answer.
 - **Smallest fix:** send what does not depend on the stop time now (the registration, the room, the eyewear, the
   guide-beam alignment rules), and say the stop-time figure follows; the laser-safety audit owns the number
-  itself. Ask EHS the powder questions (B4) in the same week. **Who:** Sterling. **By:** Dec 30.
+  itself. Ask EHS the powder questions (B4) in the same week, and name who will run the machine so that training
+  and fit tests can be booked with the answers. **Who:** Sterling. **By:** Dec 30.
 
 ### B18. The percent-range O2 sensor is on no list (should-fix; added after the cold pass)
 
@@ -510,7 +517,7 @@ upload, or have no vendor (section 1).
 | no price shown (Swagelok and three others) | 10 | $665 |
 | wrong part or pack | 6 | $186 |
 
-My verdicts: keep 223; keep, not read 61; change 41; recheck 21; hold 13; keep at a new price 13; keep, price not
+My verdicts: keep 222; keep, not read 61; change 42; recheck 21; hold 13; keep at a new price 13; keep, price not
 shown 8; decide 3; drop 1. Prices read against the list's, over the lines with both, come to a net +$853 (up
 $934, down $82); $320 of that is on lines the open PRs cut, most of it the two-cylinder header.
 
@@ -604,7 +611,7 @@ From `out/path-lines.md`: the lines to buy grouped by the step the list says nee
 | FT-0 in the box | 19 | $1,050 | 8 | 91, 240, 303 |
 | FT-0 purge and heat | 21 | $2,429 | 11 | 243, 306, 317 |
 | FT-0 first tracks | 15 | $2,041 | 13 | 360, 398 |
-| FT-1's parts (the T3 bed's are in this group) | 66 | $2,776 | 24 | 322, 329-333, 344, 374, 375, 377, 384, 385, 388, 389, 401, 402 |
+| FT-1's parts (the T3 bed's are in this group) | 66 | $2,776 | 24 | 322, 329-333, 344, 374, 375, 377, 379, 384, 385, 388, 389, 401, 402 |
 
 The frame and the shop stock, which set the dates, are the cleanest groups. The steps with the most to fix are
 the cabinet's wiring, the interlock station and FT-1's own parts.
@@ -626,6 +633,17 @@ From `out/list-vs-bom.md` (`checks/list_vs_bom.py`); measured on the files, noth
 - **Small orders:** of the 66 named vendors, 35 have a single line, and 15 have a whole order under $50 (11 of
   them under $25, $130 in all). For most of those the shipping will cost more than the part, and each is one
   more order for the office (B13). Moving them to a vendor already on the list would cut both.
+
+### 3.7 The list's leads against the leads the pages showed (third pass)
+
+From `out/lead-check.md` (`checks/lead_check.py`): the lead in each line's note against the lead text read from
+its vendor on Dec 28, for every line where the page gave one. Fifteen lines showed a lead longer than the list's
+high lead. Seven are late for their step on the list's own dates: the 14/3 cord and two wire lines of the cabinet
+(B2), the power check's thermocouples and flow sensor and the bed's probe (B19), and line 379, ten 3/32 in.
+stainless blind rivets that Fastenal "ships from the manufacturer within 63 days" where the list has 2 to 5
+working days (a stock item elsewhere; B12). The safety contactors land exactly on their slack (B2). The other
+seven are inside their slack. A page with no lead text is not in this count: for 80/20, McMaster, Bolt Depot and
+Speedy Metals the list's lead is the vendor's general statement, not a line's.
 
 ## 4. What is missing from the list
 
@@ -1063,6 +1081,7 @@ the list's own columns, for whoever rebuilds it.
 | `checks/line_check.py`, `checks/verdicts.csv` | the join and my verdicts; `out/line-check.csv`, `out/line-check.md` |
 | `checks/path_lines.py` | the line check along the path; `out/path-lines.md` |
 | `checks/list_vs_bom.py` | the list against the BOM, the ledger and itself; `out/list-vs-bom.md` |
+| `checks/lead_check.py` | each line's assumed lead against the lead its vendor's page showed; `out/lead-check.md` |
 | `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 |
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
