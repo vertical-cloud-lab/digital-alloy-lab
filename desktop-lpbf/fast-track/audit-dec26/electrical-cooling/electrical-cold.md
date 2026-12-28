@@ -70,8 +70,9 @@ listed at the end.
   - move LASER_EMISSION and LIMIT_OK to GPIO 5 and 6. The wire list leaves GPIO 6 free; `ftctl` keeps it for
     BLOWER (the loop option's ninth output) and GPIO 5 for SIGN_LIT (the lit door sign, an option). Neither
     option is fitted on FT-1 now; or
-  - read them on two spare MCC 128 channels (6 and 7) through a 33 kΩ / 10 kΩ divider, the way `pinode.py` already
-    reads the loop option's two switches (`DI_CHANNELS`).
+  - read them on two spare MCC 128 channels through a 33 kΩ / 10 kΩ divider, the way `pinode.py` already reads the
+    loop option's two switches (`DI_CHANNELS`). Channels 6 and 7 are free on PR 506 and PR 556, but PR 517
+    (4395741) gives them to later instruments, so this route needs that thread's agreement.
 
   Change the wire list, `io-list.csv`, `pinode.py` and its tests together.
 - **Who and when:** PR 506's and PR 556's owners, before the opto board is built and the cabinet wired (Jan 5–7).
