@@ -1,0 +1,141 @@
+# Electrical, cold pass (audit 6 of 8, Dec 26 round)
+
+Written 2026-12-28 before opening the earlier reviews (the rubber duck of Dec 18, the assumptions audit, the
+ablation study, the scan controller's system review). Each item says where it is, what goes wrong, how I know, the
+smallest fix, who acts and by when. Ratings follow the task: must-fix (could hurt someone, damage the laser or head,
+or the machine can't work), should-fix (a week or about $500), later.
+
+Branches read: PR 294 `499a3a4`, PR 500 `7fdcf98`, PR 506 `2837a3a`, PR 510 `bda5bdc`, PR 556 `6b4855a`,
+PR 653 `43c39a4`. Every listed head matched the commit in the task.
+
+Checks are in [`checks/`](checks/), each run on the PR's own tables with nothing imported from the repo:
+`elec_wirelist_check.py`, `elec_heater_fault.py`, `elec_head_supply.py`. Makers' sheets read for this pass are
+listed at the end.
+
+## Findings
+
+### E1. A heater earth fault runs through two 18 AWG wires that F1 can't protect (should-fix)
+
+- **Where:** PR 506 `wiring/out/wire-list.csv` (2837a3a), wires `201-2` (X2:8 to X1:9, the 0 V to PE bond) and
+  `406-3` (G5 −V to X2:7, "the bond keeps the heater bus from floating"), both 18 AWG.
+- **What goes wrong:** a cartridge heater whose element touches its sheath puts the heater bus on the block, the box
+  and the box's earth wire (safety kit row S17 earths the box). The current comes back through the cabinet's PE,
+  then `201-2`, the X2 bridge and `406-3` to the heater supply's −V. The HRP-600-24 holds 28.4 to 36.5 A into a fault
+  for as long as it lasts (Mean Well: constant current, no shutdown). F1 is 20 A: at 1.4 to 1.8 times its rating it
+  may take minutes to an hour, and below 22.6 A it need never open. The two 18 AWG wires pass 160 °C in 30 to 60 s,
+  and in the duct the copper melts in 3 to 8 min; at 22.6 A they still pass 160 °C in under 2.5 min. They lie in the duct with
+  the mains and control wiring, and one of them is the control circuit's only earth bond.
+- **How I know:** measured on the wire list (`elec_wirelist_check.py`: the loop's wires and sizes); calculated two
+  ways (`elec_heater_fault.py`): a thermal transient with temperature-dependent copper resistance, and the adiabatic
+  k²S² rule of IEC 60364-5-54, which gives 160 °C after 7 to 18 s. The supply's limit is from Mean Well's sheet.
+- **Smallest fix (no cost):** bond G5 −V straight to the PE terminal beside it (X1:12) in 10 AWG and drop `406-3`;
+  make `201-2` 14 AWG (the size of G1's own leads; README §1.2 already cuts it from 14 AWG stock for its color). In
+  the same model 10 AWG stays under 105 °C at 36.5 A for an hour.
+- **Who and when:** whoever regenerates the wire list (PR 506), before the cabinet is wired (Jan 5–7).
+
+### E2. Two Pi inputs sit on the analog HAT's reset and interrupt pins (should-fix)
+
+- **Where:** PR 506 wire list, `623-1` (X5:36, GPIO 16, LASER_EMISSION) and `625-1` (X5:38, GPIO 20, LIMIT_OK), with
+  their 10 kΩ pull-ups `PU-3` and `PU-5`; the same pins in `control/io-list.csv` rows L-12 and T-08 and the pin map in
+  `control/README.md` §4 on PR 506, PR 510 and PR 556. Row P-01 says "MCC HATs use GPIO 8-11, 12, 13, 26: the pin
+  map avoids them".
+- **What goes wrong:** the MCC 128 also uses GPIO 16 as its reset (the Pi drives it; a high level resets the HAT)
+  and GPIO 20 as its interrupt line (the HAT drives it; the library waits for it to read low before it will open
+  the board). With the wire list as it is, the 10 kΩ pull-up holds the HAT's reset line high whenever the laser is
+  not emitting, and the HAT's interrupt line and the LIMIT_OK opto fight over GPIO 20. The MCC 128 reads all three
+  oxygen instruments, so the purge can't be confirmed; LIMIT_OK reads whatever the HAT drives.
+- **How I know:** two sources: Digilent's MCC 128 data sheet ("GPIO16, 20 (Reset, IRQ)") and the daqhats library's
+  source (`lib/mcc128.c`: `RESET_GPIO 16`, `IRQ_GPIO 20`, and `mcc128_open()`); the wire list's pins checked against
+  the 40-pin header map in `elec_wirelist_check.py`, which finds no other clash and one free pin (GPIO 6).
+- **Smallest fix (no cost):** move LASER_EMISSION to GPIO 6 and LIMIT_OK to GPIO 5 (SIGN_LIT's pin: the lit door sign
+  is an option that isn't fitted), or onto PR 510's input module. Change the wire list, `io-list.csv` and `ftctl`'s
+  pin map together.
+- **Who and when:** PR 506 and PR 510's owners, before the opto board is built and the cabinet wired (Jan 5–7).
+- **Also on these pins (later):** GPIO 2 and 3 carry the Pi's fixed 1.8 kΩ pull-ups, so those two optos must sink
+  1.4 to 1.8 mA where the LTV-847's guaranteed 2.4 mA is at 5 V across it, not saturated. If WATER_OK or LID_CLOSED
+  reads "not OK" with the input on, halve that channel's 4.7 kΩ input resistor. The error is in the safe direction.
+
+### E3. The head's ±15 V: the set point leaves the head under 15 V at peak current, its ground floats, and the ripple is 8 to 12 times SCANLAB's limit (should-fix for the first two, later for the third)
+
+- **Where:** `cad/out/electrical.md` on PR 294 ("set the HDR-150-15s up by that much", 0.31 V); PR 506 wire list
+  node 901 (X2:11, the midpoint of G2 and G3); `shop/jan4-changes/power.csv` row L6 (the two HDR-150-15 to order).
+- **What goes wrong:**
+  1. *Set point.* SCANLAB asks for ±(15 + 1.5) V: 15.0 to 16.5 V at the head. Set to 15.31 V, with the supply's
+     ±1 %, 0.32 V in the cable at 6 A and the supply's own dip on a load step (Mean Well measured 450 to 560 mVp-p
+     for a 4.75 A step), the head sees about 14.5 V at the worst moment. 15.9 V keeps it between 15.1 and 16.4 V.
+     There is 1.5 V of window and about 1.3 V of spread, so the setting has to be made with a meter, not by eye.
+  2. *Ground.* SCANLAB: "the power supply's GND connector should be connected to the mains protective earth".
+     The HDR supplies are Class II with no earth terminal, and the wire list bonds the midpoint to nothing, so the
+     head's ground sits wherever the supplies' leakage and the data lines leave it.
+  3. *Ripple.* SCANLAB: residual ripple "should not exceed 10 mV" peak to peak; higher "may work for less demanding
+     applications". The HDR-150-15 is 120 mVp-p at most and 84 mVp-p measured by its maker. The switching part
+     drops under 10 mV at the head if the head has a few hundred µF inside (unknown); the line-frequency part and
+     the load-step dips don't. This is position noise, not a risk to the head.
+- **How I know:** makers' sheets on both sides (SCANLAB's hurrySCAN 10 manual, Rev. 2.6 e, §4.5; its 20/25/30
+  pin-out sheet; Mean Well's spec sheet and its test report for the HDR-150-15); calculated in
+  `elec_head_supply.py`; the missing bond measured on the wire list. The 25 mm head's own manual was not found: the
+  10 mV figure is from the 10 mm head's manual and is assumed to carry over.
+- **Smallest fix:** buy the two HDR-150-15 as planned. Set each to 15.90 V at its terminals with a meter. Add one
+  14 AWG wire from X2:12 to X1 PE. At S1, scope each rail at the head's plug while it scans the hardest jump pattern:
+  the minimum must stay at or above 15.0 V and PWROK at 1. Only if the first marks show dither, fit two linear 15 V
+  supplies (about $400, a week).
+- **Who and when:** the order goes as planned on Jan 4; the set point and bond at cabinet wiring; the scope check at S1.
+
+### E4. PR 500 and PR 506 draw two different heater buses, and the wire list is the older one (should-fix)
+
+- **Where:** PR 500 `install/power.md` §1 (7fdcf98): F1 a 20 A breaker, 10 AWG from the supply to F1, each zone
+  through its own pole of K1 and K2. PR 506 wire list (2837a3a): `400-1` is 12 AWG, both zones go through pole 1 of
+  K1 and K2 (`401-1`, `402-1`, twin ferrule at K2:2), and its README calls F1 "the heater fuse".
+- **What goes wrong:** the cabinet gets wired from the list. One contactor pole then carries 16.7 A of its 18 A DC-1
+  rating and breaks it at every E-stop, and the 12 AWG lead ahead of F1 carries the supply's 36.5 A limit until F1
+  opens (172 °C after an hour in the same model as E1).
+- **The heater legs stay open in both.** PR 500 says "the heater legs need a look" and passes it to the wiring run;
+  the wire list bridges X3:1–4 and 9–12 with no protection a leg. Each leg is one cartridge at 2.1 A on 18 AWG
+  extensions and the cartridge's own thin leads, behind 20 A and a 36.5 A source, inside the powder box.
+- **Smallest fix:** regenerate the wire list from PR 500's bus; put a 5 A fuse terminal on each heater pair in place
+  of X3:1–4 and 9–12 (eight positions; rail C has 14.2 mm free, so check the width), or eight in-line fuses at the
+  box.
+- **Who and when:** PR 506's owner with PR 500's, before wiring (Jan 5–7); the fuse terminals on the Jan 4 order.
+
+### E5. The 24 V and 5 V distribution has no branch protection (later)
+
+- **Where:** PR 506 wire list, nodes 200 and 205: 101 conductors of 18 AWG or smaller leave X2 on an SDR-240-24 that
+  holds 11 A continuously and 15 A for 3 s at a time, and the field cables carry it on 20 AWG cores.
+- **What goes wrong:** one shorted field cable or valve coil takes the whole 24 V bus down, the G9SE with it (which
+  is the safe direction), and the fault has to be found with the bus dead. At 15 A an 18 AWG wire in the duct reaches
+  about 160 °C in the same model; at 11 A, about 100 °C.
+- **Smallest fix:** split X2's +24 V into four fused groups (the G9SE and station, the field valves and instruments,
+  the door's controllers, the scan controller) with 2 to 4 A fuse terminals or an electronic 4-channel breaker.
+- **Who and when:** later, with the electrician's review that PR 500 §6 already asks for.
+
+## Checked and found right
+
+- **The supplies' data in PR 500's inrush table** match Mean Well's sheets: 35 A cold start at 115 VAC for the
+  HDR-150 and the HRP-600, 33 A for the SDR-240, 30 A for the HDR-60; the sums (70, 63, 35, 168 A) follow.
+- **The HRP-600-24's overload behavior** is as PR 500 says: constant current at 105 to 135 %, recovering on its own.
+- **The HDR-150-15 gives 8.55 A at 115 VAC**, not the 9.5 A `cad/out/electrical.md` uses, so 6 A is 70 % of it, not
+  63 %. Still enough.
+- **POWER IN's pins** in PR 506's terminal table (X2:10, 12, 14) match SCANLAB's current sheet: +15 V on 4, 5, 9;
+  GND on 3, 7, 8; −15 V on 1, 2, 6.
+- **Every Pi header pin in the wire list** is the GPIO its row says it is.
+- **The SSRs** sit on 2.0 °C/W heat sinks (B0388), so 8.3 A a zone is not a heat problem.
+
+## Not checked yet (continuing)
+
+The 208 V circuit and the laser's cord, inrush with my own model, the cabinet's heat and layout, plug and
+connector mating, the UPS, the field cables' core maps, and the cooling loop's electrical side. The cooling pass is
+in [`cooling-cold.md`](cooling-cold.md) and the scan controller's connections in [`scan-io-cold.md`](scan-io-cold.md).
+
+## Makers' sheets read for this pass
+
+| What | Source | What was read |
+|---|---|---|
+| Mean Well HDR-150 spec (file dated 2026-10-09) | https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF | rated current at 115 VAC, ripple, adjust range, overload, inrush |
+| Mean Well HDR-150-15 test report | https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-15-rpt.pdf | ripple measured 84 mVp-p; dynamic load 560 and 450 mVp-p |
+| Mean Well HRP-600 spec (2026-11-27) | https://www.meanwell.com/Upload/PDF/HRP-600/HRP-600-SPEC.PDF | overload type, inrush, leakage |
+| Mean Well SDR-240 spec | https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF | overload type, peak current, inrush |
+| Mean Well HDR-60 spec | https://www.meanwell.com/Upload/PDF/HDR-60/HDR-60-SPEC.PDF | overload, inrush |
+| SCANLAB hurrySCAN 20, 25, 30 pin-out sheet (2021, German) | https://scanlab.de/sites/default/files/2021-03/Pin-out_hurrySCAN20-30_de.pdf | POWER IN and DIGITAL IN pins |
+| SCANLAB hurrySCAN 10 manual, Rev. 2.6 e, pp. 9 and 23 | https://www.manualslib.com/manual/2601211/Scanlab-Hurryscan-10.html?page=23 | supply voltage, ripple limit, soft start, GND to PE, PWROK |
+| SCANLAB installation tips | https://scanlab.de/en/service/installation-tips | supply types and currents |
+| MCC DAQ HAT library source | https://github.com/mccdaq/daqhats (`lib/mcc128.c`, `lib/util.c`) | the GPIO pins the MCC 128 drives |

@@ -1,0 +1,205 @@
+{
+ "window": {
+  "cable_ohm_per_rail_and_return": 0.0533,
+  "drop_at_6A_V": 0.32,
+  "dynamic_dip_V": 0.354,
+  "by_set_point": {
+   "15.00": {
+    "head_min_V": 14.18,
+    "head_max_V": 15.5,
+    "below_15": true,
+    "above_16_5": false
+   },
+   "15.31": {
+    "head_min_V": 14.48,
+    "head_max_V": 15.82,
+    "below_15": true,
+    "above_16_5": false
+   },
+   "15.60": {
+    "head_min_V": 14.77,
+    "head_max_V": 16.11,
+    "below_15": true,
+    "above_16_5": false
+   },
+   "15.90": {
+    "head_min_V": 15.07,
+    "head_max_V": 16.41,
+    "below_15": false,
+    "above_16_5": false
+   },
+   "16.00": {
+    "head_min_V": 15.17,
+    "head_max_V": 16.51,
+    "below_15": false,
+    "above_16_5": true
+   },
+   "16.20": {
+    "head_min_V": 15.36,
+    "head_max_V": 16.72,
+    "below_15": false,
+    "above_16_5": true
+   }
+  }
+ },
+ "ripple": {
+  "supply_spec_mVpp": 120,
+  "supply_measured_mVpp": 84,
+  "scanlab_limit_mVpp": 10,
+  "over_limit_spec": 12.0,
+  "over_limit_measured": 8.4,
+  "cases": {
+   "as designed: cable only, head capacitance unknown (taken as 0)": {
+    "120 Hz": {
+     "gain": 0.9929,
+     "at_head_mVpp_from_84": 83.41,
+     "at_head_mVpp_from_120": 119.15
+    },
+    "1000 Hz": {
+     "gain": 0.9929,
+     "at_head_mVpp_from_84": 83.41,
+     "at_head_mVpp_from_120": 119.15
+    },
+    "65000 Hz": {
+     "gain": 0.9889,
+     "at_head_mVpp_from_84": 83.07,
+     "at_head_mVpp_from_120": 118.66
+    },
+    "130000 Hz": {
+     "gain": 0.977,
+     "at_head_mVpp_from_84": 82.06,
+     "at_head_mVpp_from_120": 117.23
+    }
+   },
+   "as designed, if the head has 470 uF a rail inside": {
+    "120 Hz": {
+     "gain": 0.9929,
+     "at_head_mVpp_from_84": 83.4,
+     "at_head_mVpp_from_120": 119.15
+    },
+    "1000 Hz": {
+     "gain": 0.9881,
+     "at_head_mVpp_from_84": 83.0,
+     "at_head_mVpp_from_120": 118.57
+    },
+    "65000 Hz": {
+     "gain": 0.0725,
+     "at_head_mVpp_from_84": 6.09,
+     "at_head_mVpp_from_120": 8.7
+    },
+    "130000 Hz": {
+     "gain": 0.0362,
+     "at_head_mVpp_from_84": 3.04,
+     "at_head_mVpp_from_120": 4.35
+    }
+   },
+   "as designed, if the head has 2200 uF a rail inside": {
+    "120 Hz": {
+     "gain": 0.9841,
+     "at_head_mVpp_from_84": 82.67,
+     "at_head_mVpp_from_120": 118.1
+    },
+    "1000 Hz": {
+     "gain": 0.727,
+     "at_head_mVpp_from_84": 61.06,
+     "at_head_mVpp_from_120": 87.23
+    },
+    "65000 Hz": {
+     "gain": 0.0717,
+     "at_head_mVpp_from_84": 6.02,
+     "at_head_mVpp_from_120": 8.61
+    },
+    "130000 Hz": {
+     "gain": 0.0361,
+     "at_head_mVpp_from_84": 3.03,
+     "at_head_mVpp_from_120": 4.33
+    }
+   },
+   "filter A at the cabinet: 4.7 uH (10 A) + 4700 uF low-ESR (20 mohm)": {
+    "120 Hz": {
+     "gain": 1.0034,
+     "at_head_mVpp_from_84": 84.28,
+     "at_head_mVpp_from_120": 120.41
+    },
+    "1000 Hz": {
+     "gain": 1.531,
+     "at_head_mVpp_from_84": 128.6,
+     "at_head_mVpp_from_120": 183.72
+    },
+    "65000 Hz": {
+     "gain": 0.0103,
+     "at_head_mVpp_from_84": 0.86,
+     "at_head_mVpp_from_120": 1.23
+    },
+    "130000 Hz": {
+     "gain": 0.0051,
+     "at_head_mVpp_from_84": 0.43,
+     "at_head_mVpp_from_120": 0.61
+    },
+    "LC": {
+     "f0_Hz": 1071,
+     "Z0_mohm": 31.6,
+     "Q": 1.26,
+     "ring_on_a_5A_step_mV": 158.0
+    }
+   },
+   "filter A, head with 470 uF inside": {
+    "120 Hz": {
+     "gain": 1.0045,
+     "at_head_mVpp_from_84": 84.38,
+     "at_head_mVpp_from_120": 120.54
+    },
+    "1000 Hz": {
+     "gain": 1.5567,
+     "at_head_mVpp_from_84": 130.76,
+     "at_head_mVpp_from_120": 186.81
+    },
+    "65000 Hz": {
+     "gain": 0.0008,
+     "at_head_mVpp_from_84": 0.06,
+     "at_head_mVpp_from_120": 0.09
+    },
+    "130000 Hz": {
+     "gain": 0.0002,
+     "at_head_mVpp_from_84": 0.02,
+     "at_head_mVpp_from_120": 0.02
+    },
+    "LC": {
+     "f0_Hz": 1071,
+     "Z0_mohm": 31.6,
+     "Q": 1.26,
+     "ring_on_a_5A_step_mV": 158.0
+    }
+   },
+   "filter B at the cabinet: 22 uH + 2200 uF (30 mohm)": {
+    "120 Hz": {
+     "gain": 1.0185,
+     "at_head_mVpp_from_84": 85.55,
+     "at_head_mVpp_from_120": 122.22
+    },
+    "1000 Hz": {
+     "gain": 0.9947,
+     "at_head_mVpp_from_84": 83.56,
+     "at_head_mVpp_from_120": 119.37
+    },
+    "65000 Hz": {
+     "gain": 0.0033,
+     "at_head_mVpp_from_84": 0.28,
+     "at_head_mVpp_from_120": 0.39
+    },
+    "130000 Hz": {
+     "gain": 0.0016,
+     "at_head_mVpp_from_84": 0.14,
+     "at_head_mVpp_from_120": 0.2
+    },
+    "LC": {
+     "f0_Hz": 723,
+     "Z0_mohm": 100.0,
+     "Q": 2.5,
+     "ring_on_a_5A_step_mV": 500.0
+    }
+   }
+  },
+  "note": "Switching ripple sits at the supply's switching frequency (tens of kHz and up; not published for the HDR-150). The 120 Hz column is line ripple, which no small LC removes: the supply's regulation has to, and the 84 mVp-p measured is the sum of both."
+ }
+}

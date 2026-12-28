@@ -1,0 +1,1613 @@
+{
+ "n_wires": 191,
+ "findings": [],
+ "nodes_in_more_than_one_piece": {
+  "PE": 3,
+  "200": 5,
+  "201": 6,
+  "GND": 2,
+  "206": 2
+ },
+ "pi_pins": [
+  {
+   "wire": "501-1",
+   "header_pin": 11,
+   "gpio": 17,
+   "power": null,
+   "said_gpio": 17,
+   "function": "GPIO 17 (ARGON) -> MOS module 1 input"
+  },
+  {
+   "wire": "502-1",
+   "header_pin": 13,
+   "gpio": 27,
+   "power": null,
+   "said_gpio": 27,
+   "function": "GPIO 27 (ARGON_LOW) -> MOS module 2 input"
+  },
+  {
+   "wire": "503-1",
+   "header_pin": 15,
+   "gpio": 22,
+   "power": null,
+   "said_gpio": 22,
+   "function": "GPIO 22 (VENT) -> MOS module 3 input"
+  },
+  {
+   "wire": "504-1",
+   "header_pin": 16,
+   "gpio": 23,
+   "power": null,
+   "said_gpio": 23,
+   "function": "GPIO 23 (TRACE_SAMPLE) -> MOS module 4 input"
+  },
+  {
+   "wire": "505-1",
+   "header_pin": 18,
+   "gpio": 24,
+   "power": null,
+   "said_gpio": 24,
+   "function": "GPIO 24 (VIBRATOR) -> MOS module 5 input"
+  },
+  {
+   "wire": "506-1",
+   "header_pin": 22,
+   "gpio": 25,
+   "power": null,
+   "said_gpio": 25,
+   "function": "GPIO 25 (HEAT_EN) -> MOS module 6 input"
+  },
+  {
+   "wire": "507-1",
+   "header_pin": 7,
+   "gpio": 4,
+   "power": null,
+   "said_gpio": 4,
+   "function": "GPIO 4 (LEDS) -> MOS module 7 input"
+  },
+  {
+   "wire": "508-1",
+   "header_pin": 12,
+   "gpio": 18,
+   "power": null,
+   "said_gpio": 18,
+   "function": "GPIO 18 (BEACON) -> MOS module 8 input"
+  },
+  {
+   "wire": "GND-1",
+   "header_pin": 6,
+   "gpio": null,
+   "power": "GND",
+   "said_gpio": null,
+   "function": "Pi GND -> MOS modules' input common (bridged U1-U8)"
+  },
+  {
+   "wire": "621-1",
+   "header_pin": 8,
+   "gpio": 14,
+   "power": null,
+   "said_gpio": 14,
+   "function": "opto 1 collector -> GPIO 14 SAFETY_OK (pulled low when the input is on",
+   "note": "UART0 TXD: an output if the serial port is enabled"
+  },
+  {
+   "wire": "622-1",
+   "header_pin": 10,
+   "gpio": 15,
+   "power": null,
+   "said_gpio": 15,
+   "function": "opto 2 collector -> GPIO 15 LASER_PS_ACTIVE (pulled low when the input",
+   "note": "UART0 RXD"
+  },
+  {
+   "wire": "623-1",
+   "header_pin": 36,
+   "gpio": 16,
+   "power": null,
+   "said_gpio": 16,
+   "function": "opto 3 collector -> GPIO 16 LASER_EMISSION (pulled low when the input ",
+   "hat_conflict": "MCC 128 RESET (driven by the Pi at open; idle low, a high level resets)"
+  },
+  {
+   "wire": "624-1",
+   "header_pin": 35,
+   "gpio": 19,
+   "power": null,
+   "said_gpio": 19,
+   "function": "opto 4 collector -> GPIO 19 LASER_READY (pulled low when the input is "
+  },
+  {
+   "wire": "625-1",
+   "header_pin": 38,
+   "gpio": 20,
+   "power": null,
+   "said_gpio": 20,
+   "function": "opto 5 collector -> GPIO 20 LIMIT_OK (pulled low when the input is on;",
+   "hat_conflict": "MCC 128 IRQ (driven by the HAT; the library waits for it to read low)"
+  },
+  {
+   "wire": "626-1",
+   "header_pin": 40,
+   "gpio": 21,
+   "power": null,
+   "said_gpio": 21,
+   "function": "opto 6 collector -> GPIO 21 ROOM_O2_OK (pulled low when the input is o",
+   "note": "daqhats shared interrupt pin (hat_interrupt_*; only if those calls are used)"
+  },
+  {
+   "wire": "627-1",
+   "header_pin": 3,
+   "gpio": 2,
+   "power": null,
+   "said_gpio": 2,
+   "function": "opto 7 collector -> GPIO 2 WATER_OK (pulled low when the input is on; ",
+   "note": "I2C1 SDA: fixed 1.8 kohm pull-up on the Pi"
+  },
+  {
+   "wire": "628-1",
+   "header_pin": 5,
+   "gpio": 3,
+   "power": null,
+   "said_gpio": 3,
+   "function": "opto 8 collector -> GPIO 3 LID_CLOSED (pulled low when the input is on",
+   "note": "I2C1 SCL: fixed 1.8 kohm pull-up on the Pi"
+  },
+  {
+   "wire": "629-1",
+   "header_pin": 26,
+   "gpio": 7,
+   "power": null,
+   "said_gpio": 7,
+   "function": "opto 9 collector -> GPIO 7 K1_ON (pulled low when the input is on; ftc",
+   "note": "SPI0 CE1: the kernel's SPI driver holds it as an output unless dtoverlay=spi0-1cs"
+  },
+  {
+   "wire": "630-1",
+   "header_pin": 29,
+   "gpio": 5,
+   "power": null,
+   "said_gpio": 5,
+   "function": "opto 10 collector -> GPIO 5 SIGN_LIT (pulled low when the input is on;"
+  },
+  {
+   "wire": "GND-2",
+   "header_pin": 9,
+   "gpio": null,
+   "power": "GND",
+   "said_gpio": null,
+   "function": "Pi GND -> the opto board's emitter common (one terminal)"
+  },
+  {
+   "wire": "PU-1",
+   "header_pin": 8,
+   "gpio": 14,
+   "power": null,
+   "said_gpio": 14,
+   "function": "pull-up: GPIO 14 (SAFETY_OK) to 3.3 V",
+   "note": "UART0 TXD: an output if the serial port is enabled"
+  },
+  {
+   "wire": "PU-2",
+   "header_pin": 10,
+   "gpio": 15,
+   "power": null,
+   "said_gpio": 15,
+   "function": "pull-up: GPIO 15 (LASER_PS_ACTIVE) to 3.3 V",
+   "note": "UART0 RXD"
+  },
+  {
+   "wire": "PU-3",
+   "header_pin": 36,
+   "gpio": 16,
+   "power": null,
+   "said_gpio": 16,
+   "function": "pull-up: GPIO 16 (LASER_EMISSION) to 3.3 V",
+   "hat_conflict": "MCC 128 RESET (driven by the Pi at open; idle low, a high level resets)"
+  },
+  {
+   "wire": "PU-4",
+   "header_pin": 35,
+   "gpio": 19,
+   "power": null,
+   "said_gpio": 19,
+   "function": "pull-up: GPIO 19 (LASER_READY) to 3.3 V"
+  },
+  {
+   "wire": "PU-5",
+   "header_pin": 38,
+   "gpio": 20,
+   "power": null,
+   "said_gpio": 20,
+   "function": "pull-up: GPIO 20 (LIMIT_OK) to 3.3 V",
+   "hat_conflict": "MCC 128 IRQ (driven by the HAT; the library waits for it to read low)"
+  },
+  {
+   "wire": "PU-6",
+   "header_pin": 40,
+   "gpio": 21,
+   "power": null,
+   "said_gpio": 21,
+   "function": "pull-up: GPIO 21 (ROOM_O2_OK) to 3.3 V",
+   "note": "daqhats shared interrupt pin (hat_interrupt_*; only if those calls are used)"
+  },
+  {
+   "wire": "PU-7",
+   "header_pin": 26,
+   "gpio": 7,
+   "power": null,
+   "said_gpio": 7,
+   "function": "pull-up: GPIO 7 (K1_ON) to 3.3 V",
+   "note": "SPI0 CE1: the kernel's SPI driver holds it as an output unless dtoverlay=spi0-1cs"
+  },
+  {
+   "wire": "PU-8",
+   "header_pin": 29,
+   "gpio": 5,
+   "power": null,
+   "said_gpio": 5,
+   "function": "pull-up: GPIO 5 (SIGN_LIT) to 3.3 V"
+  }
+ ],
+ "pi_pin_hat_conflicts": [
+  {
+   "wire": "623-1",
+   "header_pin": 36,
+   "gpio": 16,
+   "power": null,
+   "said_gpio": 16,
+   "function": "opto 3 collector -> GPIO 16 LASER_EMISSION (pulled low when the input ",
+   "hat_conflict": "MCC 128 RESET (driven by the Pi at open; idle low, a high level resets)"
+  },
+  {
+   "wire": "625-1",
+   "header_pin": 38,
+   "gpio": 20,
+   "power": null,
+   "said_gpio": 20,
+   "function": "opto 5 collector -> GPIO 20 LIMIT_OK (pulled low when the input is on;",
+   "hat_conflict": "MCC 128 IRQ (driven by the HAT; the library waits for it to read low)"
+  },
+  {
+   "wire": "PU-3",
+   "header_pin": 36,
+   "gpio": 16,
+   "power": null,
+   "said_gpio": 16,
+   "function": "pull-up: GPIO 16 (LASER_EMISSION) to 3.3 V",
+   "hat_conflict": "MCC 128 RESET (driven by the Pi at open; idle low, a high level resets)"
+  },
+  {
+   "wire": "PU-5",
+   "header_pin": 38,
+   "gpio": 20,
+   "power": null,
+   "said_gpio": 20,
+   "function": "pull-up: GPIO 20 (LIMIT_OK) to 3.3 V",
+   "hat_conflict": "MCC 128 IRQ (driven by the HAT; the library waits for it to read low)"
+  }
+ ],
+ "pi_pin_map_mismatches": [],
+ "gpio_used_by_wire_list": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  27
+ ],
+ "gpio_free": [
+  6
+ ],
+ "conductors_smaller_than_their_source_can_feed": [
+  {
+   "wire": "201-2",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:8",
+   "to": "X1:9",
+   "source": "HRP-600-24 (G5) behind F1 20 A B-curve",
+   "source_continuous_A": 36.5,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V bonded to PE at one point (earthed control circuit, EN 60204-1 9.4.3)"
+  },
+  {
+   "wire": "200-2",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:2",
+   "to": "A1:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "G9SE supply +"
+  },
+  {
+   "wire": "201-3",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:6",
+   "to": "A1:A2",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "G9SE supply 0 V"
+  },
+  {
+   "wire": "200-3",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "A1:A1",
+   "to": "A1:T33",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "T33 to +24 V: manual-reset mode (G9SE data sheet p. 11)"
+  },
+  {
+   "wire": "200-4",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:2",
+   "to": "G6:Vin+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "12 V converter in +"
+  },
+  {
+   "wire": "201-4",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:6",
+   "to": "G6:Vin-",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "12 V converter in -"
+  },
+  {
+   "wire": "200-5",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:3",
+   "to": "X3:33",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V to the field group (X3 33-38)"
+  },
+  {
+   "wire": "201-5",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:7",
+   "to": "X3:25",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V to the field group (X3 25-30)"
+  },
+  {
+   "wire": "201-6",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:7",
+   "to": "X4:20",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V to the laser common (X4:20, twin ferrule with laser core 4)"
+  },
+  {
+   "wire": "200-6",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:3",
+   "to": "X4:22",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V to the monitor contacts' common (X4:22)"
+  },
+  {
+   "wire": "200-7",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:3",
+   "to": "X4:9",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V to the E-stop's NC3 (K1's coil circuit)"
+  },
+  {
+   "wire": "200-8",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:4",
+   "to": "K4:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V to K4's contact (argon permit)"
+  },
+  {
+   "wire": "200-9",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "K4:11",
+   "to": "KA3:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V link to the VENT relay's COM"
+  },
+  {
+   "wire": "200-10",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "KA3:11",
+   "to": "KA4:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V link to the TRACE_SAMPLE relay's COM"
+  },
+  {
+   "wire": "200-11",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "KA4:11",
+   "to": "KA8:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V link to the BEACON relay's COM"
+  },
+  {
+   "wire": "200-12",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:4",
+   "to": "K1:13",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V to K1's aux NO (K1_ON)"
+  },
+  {
+   "wire": "200-13",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "K1:13",
+   "to": "K2:13",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V link to K2's aux NO (LIMIT_OK)"
+  },
+  {
+   "wire": "200-14",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:4",
+   "to": "U1:+24V",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V to the MOS modules' output side (bridged U1-U8)"
+  },
+  {
+   "wire": "201-7",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:8",
+   "to": "U1:0V",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V to the MOS modules' output side (bridged U1-U8)"
+  },
+  {
+   "wire": "201-8",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:8",
+   "to": "KA1:A2",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V to the relay coils' A2 (bridged KA1-KA8, K3, K4)"
+  },
+  {
+   "wire": "201-9",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:6",
+   "to": "K1:A2",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V to K1's coil"
+  },
+  {
+   "wire": "201-10",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "K1:A2",
+   "to": "K2:A2",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V link to K2's coil"
+  },
+  {
+   "wire": "201-11",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X3:26",
+   "to": "U10.1:IN-",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V from the field group's top (X3:26) to the opto board's input common (one ter"
+  },
+  {
+   "wire": "200-15",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:1",
+   "to": "A3:12",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO plate: power + (door loop)"
+  },
+  {
+   "wire": "201-12",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:6",
+   "to": "A3:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO plate: power 0 V (door loop)"
+  },
+  {
+   "wire": "200-16",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "A3:12",
+   "to": "A4:12",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO block: power + (on the door)"
+  },
+  {
+   "wire": "201-13",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "A3:11",
+   "to": "A4:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO block: power 0 V (on the door)"
+  },
+  {
+   "wire": "200-17",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "A4:12",
+   "to": "A5:7",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "CN708: power (24 VAC/VDC, no polarity)"
+  },
+  {
+   "wire": "201-14",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "A4:11",
+   "to": "A5:8",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "CN708: power"
+  },
+  {
+   "wire": "200-18",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:1",
+   "to": "A5:10",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "CN708 relay COM (door loop)"
+  },
+  {
+   "wire": "212-1",
+   "node": "212",
+   "size": "18 AWG",
+   "frm": "A5:11",
+   "to": "K2:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "CN708 relay NO -> K2 coil (c3 = No: energized while OK, drops in alarm or on pow"
+  },
+  {
+   "wire": "213-1",
+   "node": "213",
+   "size": "18 AWG",
+   "frm": "A3:2",
+   "to": "SSR1:3",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO plate OUT1 + (voltage pulse, 14 V) -> SSR1 control + (door loop)"
+  },
+  {
+   "wire": "214-1",
+   "node": "214",
+   "size": "18 AWG",
+   "frm": "A3:1",
+   "to": "SSR1:4",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO plate OUT1 - -> SSR1 control -"
+  },
+  {
+   "wire": "215-1",
+   "node": "215",
+   "size": "18 AWG",
+   "frm": "A4:2",
+   "to": "SSR2:3",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO block OUT1 + -> SSR2 control +"
+  },
+  {
+   "wire": "216-1",
+   "node": "216",
+   "size": "18 AWG",
+   "frm": "A4:1",
+   "to": "SSR2:4",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SOLO block OUT1 - -> SSR2 control -"
+  },
+  {
+   "wire": "301-1",
+   "node": "301",
+   "size": "18 AWG",
+   "frm": "A1:T11",
+   "to": "X4:1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "safety input 1 source: out to the station"
+  },
+  {
+   "wire": "304-1",
+   "node": "304",
+   "size": "18 AWG",
+   "frm": "X4:4",
+   "to": "A1:T12",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "safety input 1 return, from J1 (beam tube, temperature switches)"
+  },
+  {
+   "wire": "305-1",
+   "node": "305",
+   "size": "18 AWG",
+   "frm": "A1:T21",
+   "to": "X4:5",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "safety input 2 source"
+  },
+  {
+   "wire": "308-1",
+   "node": "308",
+   "size": "18 AWG",
+   "frm": "X4:8",
+   "to": "A1:T22",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "safety input 2 return"
+  },
+  {
+   "wire": "311-1",
+   "node": "311",
+   "size": "18 AWG",
+   "frm": "A1:T31",
+   "to": "X4:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reset/feedback: out to the RESET button"
+  },
+  {
+   "wire": "312-1",
+   "node": "312",
+   "size": "18 AWG",
+   "frm": "X4:12",
+   "to": "A1:T32",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reset: back from the RESET button (no contactor feedback on the laser path)"
+  },
+  {
+   "wire": "310-1",
+   "node": "310",
+   "size": "18 AWG",
+   "frm": "X4:10",
+   "to": "KA6:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "E-stop NC3 -> HEAT_EN relay COM"
+  },
+  {
+   "wire": "320-1",
+   "node": "320",
+   "size": "18 AWG",
+   "frm": "KA6:14",
+   "to": "K1:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "HEAT_EN relay NO -> K1 coil"
+  },
+  {
+   "wire": "330-1",
+   "node": "330",
+   "size": "18 AWG",
+   "frm": "A1:X1",
+   "to": "K3:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "G9SE aux output (PNP) -> K3 coil"
+  },
+  {
+   "wire": "330-2",
+   "node": "330",
+   "size": "18 AWG",
+   "frm": "K3:A1",
+   "to": "U10.1:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "-> opto SAFETY_OK"
+  },
+  {
+   "wire": "330-3",
+   "node": "330",
+   "size": "18 AWG",
+   "frm": "U10.1:IN+",
+   "to": "X3:46",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "-> door-sign relay K5 (option #412)"
+  },
+  {
+   "wire": "200-19",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X2:3",
+   "to": "X3:18",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V for the door sign's interlock contact (option #412)"
+  },
+  {
+   "wire": "201-15",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X3:47",
+   "to": "X3:25",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "K5 coil return to the 0 V field group (option #412)"
+  },
+  {
+   "wire": "201-16",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:5",
+   "to": "K3:A2",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "K3 coil 0 V (bridged with KA1-KA8 A2)"
+  },
+  {
+   "wire": "201-17",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X2:5",
+   "to": "K4:A2",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "K4 coil 0 V"
+  },
+  {
+   "wire": "345-1",
+   "node": "345",
+   "size": "18 AWG",
+   "frm": "X3:45",
+   "to": "K4:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "room OX-6 alarm relay (closed = O2 OK) -> K4 coil"
+  },
+  {
+   "wire": "230-1",
+   "node": "230",
+   "size": "18 AWG",
+   "frm": "K4:14",
+   "to": "KA1:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "argon permit (K4 NO) -> ARGON relay COM"
+  },
+  {
+   "wire": "230-2",
+   "node": "230",
+   "size": "18 AWG",
+   "frm": "KA1:11",
+   "to": "KA2:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "argon permit -> ARGON_LOW relay COM"
+  },
+  {
+   "wire": "230-3",
+   "node": "230",
+   "size": "18 AWG",
+   "frm": "KA2:11",
+   "to": "U10.6:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "argon permit -> opto ROOM_O2_OK (replaces io-list G-08's second NO: K4 is drawn "
+  },
+  {
+   "wire": "400-1",
+   "node": "400",
+   "size": "12 AWG",
+   "frm": "G5:+V",
+   "to": "F1:1",
+   "source": "HRP-600-24 (G5) behind F1 20 A B-curve",
+   "source_continuous_A": 36.5,
+   "wire_max_ocpd_A": 20,
+   "function": "heater supply + -> F1"
+  },
+  {
+   "wire": "406-3",
+   "node": "406",
+   "size": "18 AWG",
+   "frm": "G5:-V",
+   "to": "X2:7",
+   "source": "HRP-600-24 (G5) behind F1 20 A B-curve",
+   "source_continuous_A": 36.5,
+   "wire_max_ocpd_A": 7,
+   "function": "heater supply - to the control 0 V: one reference (the SOLO's voltage-pulse outp"
+  },
+  {
+   "wire": "511-1",
+   "node": "511",
+   "size": "18 AWG",
+   "frm": "U1:OUT",
+   "to": "KA1:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 1 output -> relay KA1 coil (ARGON)"
+  },
+  {
+   "wire": "512-1",
+   "node": "512",
+   "size": "18 AWG",
+   "frm": "U2:OUT",
+   "to": "KA2:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 2 output -> relay KA2 coil (ARGON_LOW)"
+  },
+  {
+   "wire": "513-1",
+   "node": "513",
+   "size": "18 AWG",
+   "frm": "U3:OUT",
+   "to": "KA3:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 3 output -> relay KA3 coil (VENT)"
+  },
+  {
+   "wire": "514-1",
+   "node": "514",
+   "size": "18 AWG",
+   "frm": "U4:OUT",
+   "to": "KA4:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 4 output -> relay KA4 coil (TRACE_SAMPLE)"
+  },
+  {
+   "wire": "515-1",
+   "node": "515",
+   "size": "18 AWG",
+   "frm": "U5:OUT",
+   "to": "KA5:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 5 output -> relay KA5 coil (VIBRATOR)"
+  },
+  {
+   "wire": "516-1",
+   "node": "516",
+   "size": "18 AWG",
+   "frm": "U6:OUT",
+   "to": "KA6:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 6 output -> relay KA6 coil (HEAT_EN)"
+  },
+  {
+   "wire": "517-1",
+   "node": "517",
+   "size": "18 AWG",
+   "frm": "U7:OUT",
+   "to": "KA7:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 7 output -> relay KA7 coil (LEDS)"
+  },
+  {
+   "wire": "518-1",
+   "node": "518",
+   "size": "18 AWG",
+   "frm": "U8:OUT",
+   "to": "KA8:A1",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "MOS module 8 output -> relay KA8 coil (BEACON)"
+  },
+  {
+   "wire": "206-1",
+   "node": "206",
+   "size": "22 AWG",
+   "frm": "X2:15",
+   "to": "U1:5V",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 3,
+   "function": "+5 V to the MOS modules' 5 V side (bridged; Weidm\u00fcller 8937920000, 9 mA each)"
+  },
+  {
+   "wire": "521-1",
+   "node": "521",
+   "size": "18 AWG",
+   "frm": "KA1:14",
+   "to": "X3:19",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "ARGON -> G-01"
+  },
+  {
+   "wire": "522-1",
+   "node": "522",
+   "size": "18 AWG",
+   "frm": "KA2:14",
+   "to": "X3:20",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "ARGON_LOW -> G-02"
+  },
+  {
+   "wire": "523-1",
+   "node": "523",
+   "size": "18 AWG",
+   "frm": "KA3:14",
+   "to": "X3:21",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "VENT -> G-03"
+  },
+  {
+   "wire": "524-1",
+   "node": "524",
+   "size": "18 AWG",
+   "frm": "KA4:14",
+   "to": "X3:22",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "TRACE_SAMPLE -> G-04"
+  },
+  {
+   "wire": "525-1",
+   "node": "525",
+   "size": "18 AWG",
+   "frm": "KA5:11",
+   "to": "X3:23",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "VIBRATOR COM -> motor (released: COM-NC shorts it, the brake)"
+  },
+  {
+   "wire": "526-1",
+   "node": "526",
+   "size": "18 AWG",
+   "frm": "G6:Vout+",
+   "to": "KA5:14",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+12 V on the VIBRATOR relay's NO"
+  },
+  {
+   "wire": "527-1",
+   "node": "527",
+   "size": "18 AWG",
+   "frm": "G6:Vout-",
+   "to": "KA5:12",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "12 V return on the relay's NC (the brake, io-list G-09)"
+  },
+  {
+   "wire": "527-2",
+   "node": "527",
+   "size": "18 AWG",
+   "frm": "G6:Vout-",
+   "to": "X3:31",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "12 V return -> motor's other lead (twin ferrule at G6)"
+  },
+  {
+   "wire": "528-1",
+   "node": "528",
+   "size": "22 AWG",
+   "frm": "X2:15",
+   "to": "KA7:11",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "+5 V on the LEDS relay's COM (the LEDD1B trigger is TTL; README.md 3.6)"
+  },
+  {
+   "wire": "529-1",
+   "node": "529",
+   "size": "22 AWG",
+   "frm": "KA7:14",
+   "to": "X3:24",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "LEDS -> the drivers' trigger"
+  },
+  {
+   "wire": "206-2",
+   "node": "206",
+   "size": "22 AWG",
+   "frm": "X2:16",
+   "to": "X3:32",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 3,
+   "function": "trigger return (Pi GND)"
+  },
+  {
+   "wire": "530-1",
+   "node": "530",
+   "size": "18 AWG",
+   "frm": "KA8:14",
+   "to": "X4:21",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "BEACON -> stack green (SAFE TO OPEN)"
+  },
+  {
+   "wire": "621-1",
+   "node": "621",
+   "size": "22 AWG",
+   "frm": "U10.1:C",
+   "to": "X5:8",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 1 collector -> GPIO 14 SAFETY_OK (pulled low when the input is on; ftctl re"
+  },
+  {
+   "wire": "602-1",
+   "node": "602",
+   "size": "18 AWG",
+   "frm": "X4:18",
+   "to": "U10.2:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "LASER_PS_ACTIVE -> opto 2 input +"
+  },
+  {
+   "wire": "622-1",
+   "node": "622",
+   "size": "22 AWG",
+   "frm": "U10.2:C",
+   "to": "X5:10",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 2 collector -> GPIO 15 LASER_PS_ACTIVE (pulled low when the input is on; ft"
+  },
+  {
+   "wire": "603-1",
+   "node": "603",
+   "size": "18 AWG",
+   "frm": "X4:19",
+   "to": "U10.3:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "LASER_EMISSION -> opto 3 input +"
+  },
+  {
+   "wire": "623-1",
+   "node": "623",
+   "size": "22 AWG",
+   "frm": "U10.3:C",
+   "to": "X5:36",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 3 collector -> GPIO 16 LASER_EMISSION (pulled low when the input is on; ftc"
+  },
+  {
+   "wire": "604-1",
+   "node": "604",
+   "size": "18 AWG",
+   "frm": "X4:17",
+   "to": "U10.4:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "LASER_READY -> opto 4 input +"
+  },
+  {
+   "wire": "624-1",
+   "node": "624",
+   "size": "22 AWG",
+   "frm": "U10.4:C",
+   "to": "X5:35",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 4 collector -> GPIO 19 LASER_READY (pulled low when the input is on; ftctl "
+  },
+  {
+   "wire": "605-1",
+   "node": "605",
+   "size": "18 AWG",
+   "frm": "K2:14",
+   "to": "U10.5:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "LIMIT_OK -> opto 5 input +"
+  },
+  {
+   "wire": "625-1",
+   "node": "625",
+   "size": "22 AWG",
+   "frm": "U10.5:C",
+   "to": "X5:38",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 5 collector -> GPIO 20 LIMIT_OK (pulled low when the input is on; ftctl rea"
+  },
+  {
+   "wire": "626-1",
+   "node": "626",
+   "size": "22 AWG",
+   "frm": "U10.6:C",
+   "to": "X5:40",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 6 collector -> GPIO 21 ROOM_O2_OK (pulled low when the input is on; ftctl r"
+  },
+  {
+   "wire": "607-1",
+   "node": "607",
+   "size": "18 AWG",
+   "frm": "X3:17",
+   "to": "U10.7:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "WATER_OK -> opto 7 input +"
+  },
+  {
+   "wire": "627-1",
+   "node": "627",
+   "size": "22 AWG",
+   "frm": "U10.7:C",
+   "to": "X5:3",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 7 collector -> GPIO 2 WATER_OK (pulled low when the input is on; ftctl read"
+  },
+  {
+   "wire": "608-1",
+   "node": "608",
+   "size": "18 AWG",
+   "frm": "X4:23",
+   "to": "U10.8:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "LID_CLOSED -> opto 8 input +"
+  },
+  {
+   "wire": "628-1",
+   "node": "628",
+   "size": "22 AWG",
+   "frm": "U10.8:C",
+   "to": "X5:5",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 8 collector -> GPIO 3 LID_CLOSED (pulled low when the input is on; ftctl re"
+  },
+  {
+   "wire": "609-1",
+   "node": "609",
+   "size": "18 AWG",
+   "frm": "K1:14",
+   "to": "U10.9:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "K1_ON -> opto 9 input +"
+  },
+  {
+   "wire": "629-1",
+   "node": "629",
+   "size": "22 AWG",
+   "frm": "U10.9:C",
+   "to": "X5:26",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 9 collector -> GPIO 7 K1_ON (pulled low when the input is on; ftctl reads i"
+  },
+  {
+   "wire": "610-1",
+   "node": "610",
+   "size": "18 AWG",
+   "frm": "X3:48",
+   "to": "U10.10:IN+",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SIGN_LIT -> opto 10 input +"
+  },
+  {
+   "wire": "630-1",
+   "node": "630",
+   "size": "22 AWG",
+   "frm": "U10.10:C",
+   "to": "X5:29",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "opto 10 collector -> GPIO 5 SIGN_LIT (pulled low when the input is on; ftctl rea"
+  },
+  {
+   "wire": "205-1",
+   "node": "205",
+   "size": "16 AWG",
+   "frm": "G4:+V",
+   "to": "A2:USB-C +",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 10,
+   "function": "Pi 5 V through a USB-C power pigtail (5 A; README.md 3.7)"
+  },
+  {
+   "wire": "206-3",
+   "node": "206",
+   "size": "16 AWG",
+   "frm": "G4:-V",
+   "to": "A2:USB-C -",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 10,
+   "function": "Pi 0 V"
+  },
+  {
+   "wire": "205-2",
+   "node": "205",
+   "size": "18 AWG",
+   "frm": "G4:+V",
+   "to": "X2:15",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 7,
+   "function": "+5 V to X2:15 (twin ferrule at G4:+V)"
+  },
+  {
+   "wire": "206-4",
+   "node": "206",
+   "size": "18 AWG",
+   "frm": "G4:-V",
+   "to": "X2:16",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 7,
+   "function": "Pi GND to X2:16 (twin ferrule at G4:-V)"
+  },
+  {
+   "wire": "206-5",
+   "node": "206",
+   "size": "18 AWG",
+   "frm": "X2:16",
+   "to": "A2:MCC128 AGND",
+   "source": "HDR-60-5 (G4)",
+   "source_continuous_A": 10.4,
+   "wire_max_ocpd_A": 7,
+   "function": "Pi GND = AGND: tied to the instruments' 0 V through 709 and to the control 0 V a"
+  },
+  {
+   "wire": "524-2",
+   "node": "524",
+   "size": "18 AWG",
+   "frm": "X3:22",
+   "to": "X4:28",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "TRACE_SAMPLE coil sense -> the scan controller's IN2"
+  },
+  {
+   "wire": "330-4",
+   "node": "330",
+   "size": "18 AWG",
+   "frm": "A1:X1",
+   "to": "X4:29",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "SAFETY_OK -> the scan controller's IN3 (one more load on X1: about 5 mA, estimat"
+  },
+  {
+   "wire": "851-1",
+   "node": "851",
+   "size": "22 AWG",
+   "frm": "(USB GPIO adapter, issue 549)",
+   "to": "X4:30",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 3,
+   "function": "host heartbeat (>= 20 Hz) -> the scan controller's IN4"
+  },
+  {
+   "wire": "200-20",
+   "node": "200",
+   "size": "18 AWG",
+   "frm": "X3:34",
+   "to": "X4:31",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "+24 V from the field group's top (X3:34) -> the scan controller's J1 (its own in"
+  },
+  {
+   "wire": "201-18",
+   "node": "201",
+   "size": "18 AWG",
+   "frm": "X3:30",
+   "to": "X4:32",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "0 V from the field group's spare (X3:30) -> the scan controller's J1 and J4 0V_F"
+  },
+  {
+   "wire": "810-1",
+   "node": "810",
+   "size": "18 AWG",
+   "frm": "X4:24",
+   "to": "(input chosen by the supervisor run)",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reserved: beam-tube switch NO 33-34 (BEAM_TUBE_IN)"
+  },
+  {
+   "wire": "811-1",
+   "node": "811",
+   "size": "18 AWG",
+   "frm": "X4:25",
+   "to": "(input chosen by the supervisor run)",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reserved: E-stop NO block (ESTOP_OK)"
+  },
+  {
+   "wire": "812-1",
+   "node": "812",
+   "size": "18 AWG",
+   "frm": "X4:26",
+   "to": "(input chosen by the supervisor run)",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reserved: key switch KEY_ON (open: station core 17)"
+  },
+  {
+   "wire": "813-1",
+   "node": "813",
+   "size": "18 AWG",
+   "frm": "(none)",
+   "to": "(input chosen by the supervisor run)",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reserved: spare: lid switch is already on LID_CLOSED"
+  },
+  {
+   "wire": "814-1",
+   "node": "814",
+   "size": "18 AWG",
+   "frm": "(none)",
+   "to": "(input chosen by the supervisor run)",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reserved: spare"
+  },
+  {
+   "wire": "815-1",
+   "node": "815",
+   "size": "18 AWG",
+   "frm": "(none)",
+   "to": "(input chosen by the supervisor run)",
+   "source": "SDR-240-24 (G1)",
+   "source_continuous_A": 11.0,
+   "wire_max_ocpd_A": 7,
+   "function": "reserved: spare"
+  }
+ ],
+ "count_by_source": {
+  "HRP-600-24 (G5) behind F1 20 A B-curve": 3,
+  "SDR-240-24 (G1)": 101,
+  "HDR-60-5 (G4)": 7
+ },
+ "heater_ground_fault_loop_wires": [
+  {
+   "wire": "PE-1",
+   "frm": "X1:3",
+   "to": "panel PE stud",
+   "size": "14 AWG"
+  },
+  {
+   "wire": "201-2",
+   "frm": "X2:8",
+   "to": "X1:9",
+   "size": "18 AWG"
+  },
+  {
+   "wire": "400-1",
+   "frm": "G5:+V",
+   "to": "F1:1",
+   "size": "12 AWG"
+  },
+  {
+   "wire": "406-3",
+   "frm": "G5:-V",
+   "to": "X2:7",
+   "size": "18 AWG"
+  }
+ ],
+ "terminals_with_3_or_more_conductors": {
+  "G5:-V": 3,
+  "X1:12": 4,
+  "X1:4": 3,
+  "X1:5": 4,
+  "X1:7": 3,
+  "X1:8": 4,
+  "X2:1": 3,
+  "X2:15": 3,
+  "X2:16": 3,
+  "X2:3": 4,
+  "X2:4": 3,
+  "X2:5": 3,
+  "X2:6": 4,
+  "X2:7": 3,
+  "X2:8": 4,
+  "X3:22": 3,
+  "X3:25": 3,
+  "X4:18": 3,
+  "X4:19": 4,
+  "X4:20": 4,
+  "X4:22": 4,
+  "X4:32": 3,
+  "X5:1": 8
+ },
+ "common_to_PE_bonds": [
+  {
+   "wire": "201-2",
+   "frm": "X2:8",
+   "to": "X1:9",
+   "size": "18 AWG"
+  }
+ ],
+ "pm15_midpoint_wires": [
+  {
+   "wire": "901-1",
+   "frm": "G2:-V",
+   "to": "X2:11"
+  },
+  {
+   "wire": "901-2",
+   "frm": "G3:+V",
+   "to": "X2:11"
+  }
+ ],
+ "pm15_midpoint_bonded": false
+}

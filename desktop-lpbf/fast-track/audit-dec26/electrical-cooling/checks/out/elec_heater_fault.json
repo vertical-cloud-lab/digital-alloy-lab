@@ -1,0 +1,221 @@
+{
+ "F1_rating_A": 20.0,
+ "cases": {
+  "22.6 A (1.13 In: F1 need never open)": {
+   "18 AWG in a duct (h 8)": {
+    "awg": 18,
+    "amps": 22.6,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 635.0,
+    "t_to_105C_s": 47.3,
+    "t_to_160C_s": 97.7,
+    "t_to_250C_s": 194.2,
+    "copper_melts_s": null
+   },
+   "18 AWG alone in free air (h 15)": {
+    "awg": 18,
+    "amps": 22.6,
+    "ambient_C": 45.0,
+    "h_W_m2K": 15.0,
+    "conductor_C_at_end": 216.0,
+    "t_to_105C_s": 54.5,
+    "t_to_160C_s": 144.0,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "18 AWG adiabatic (lower bound)": {
+    "awg": 18,
+    "amps": 22.6,
+    "S_mm2": 0.824,
+    "k": 115.0,
+    "t_to_160C_s": 17.6
+   },
+   "14 AWG in a duct (h 8)": {
+    "awg": 14,
+    "amps": 22.6,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 122.0,
+    "t_to_105C_s": 388.5,
+    "t_to_160C_s": null,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "12 AWG in a duct (h 8)": {
+    "awg": 12,
+    "amps": 22.6,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 83.0,
+    "t_to_105C_s": null,
+    "t_to_160C_s": null,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "10 AWG in a duct (h 8)": {
+    "awg": 10,
+    "amps": 22.6,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 65.0,
+    "t_to_105C_s": null,
+    "t_to_160C_s": null,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   }
+  },
+  "28.4 A (the HRP-600-24's lowest limit, 1.42 In: F1 has up to 1 h)": {
+   "18 AWG in a duct (h 8)": {
+    "awg": 18,
+    "amps": 28.4,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 27.3,
+    "t_to_160C_s": 53.7,
+    "t_to_250C_s": 96.3,
+    "copper_melts_s": 452.8
+   },
+   "18 AWG alone in free air (h 15)": {
+    "awg": 18,
+    "amps": 28.4,
+    "ambient_C": 45.0,
+    "h_W_m2K": 15.0,
+    "conductor_C_at_end": 462.0,
+    "t_to_105C_s": 29.3,
+    "t_to_160C_s": 62.8,
+    "t_to_250C_s": 133.8,
+    "copper_melts_s": null
+   },
+   "18 AWG adiabatic (lower bound)": {
+    "awg": 18,
+    "amps": 28.4,
+    "S_mm2": 0.824,
+    "k": 115.0,
+    "t_to_160C_s": 11.1
+   },
+   "14 AWG in a duct (h 8)": {
+    "awg": 14,
+    "amps": 28.4,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 190.0,
+    "t_to_105C_s": 163.6,
+    "t_to_160C_s": 483.9,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "12 AWG in a duct (h 8)": {
+    "awg": 12,
+    "amps": 28.4,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 110.0,
+    "t_to_105C_s": 756.0,
+    "t_to_160C_s": null,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "10 AWG in a duct (h 8)": {
+    "awg": 10,
+    "amps": 28.4,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 77.0,
+    "t_to_105C_s": null,
+    "t_to_160C_s": null,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   }
+  },
+  "36.5 A (its highest limit, 1.83 In: F1 has minutes; 2 min is required only at 2.0 In)": {
+   "18 AWG in a duct (h 8)": {
+    "awg": 18,
+    "amps": 36.5,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 15.0,
+    "t_to_160C_s": 29.2,
+    "t_to_250C_s": 50.5,
+    "copper_melts_s": 179.9
+   },
+   "18 AWG alone in free air (h 15)": {
+    "awg": 18,
+    "amps": 36.5,
+    "ambient_C": 45.0,
+    "h_W_m2K": 15.0,
+    "conductor_C_at_end": 1083.0,
+    "t_to_105C_s": 15.5,
+    "t_to_160C_s": 31.4,
+    "t_to_250C_s": 57.5,
+    "copper_melts_s": 304.0
+   },
+   "18 AWG adiabatic (lower bound)": {
+    "awg": 18,
+    "amps": 36.5,
+    "S_mm2": 0.824,
+    "k": 115.0,
+    "t_to_160C_s": 6.7
+   },
+   "14 AWG in a duct (h 8)": {
+    "awg": 14,
+    "amps": 36.5,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 408.0,
+    "t_to_105C_s": 83.1,
+    "t_to_160C_s": 176.8,
+    "t_to_250C_s": 387.6,
+    "copper_melts_s": null
+   },
+   "12 AWG in a duct (h 8)": {
+    "awg": 12,
+    "amps": 36.5,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 172.0,
+    "t_to_105C_s": 226.4,
+    "t_to_160C_s": 831.1,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   },
+   "10 AWG in a duct (h 8)": {
+    "awg": 10,
+    "amps": 36.5,
+    "ambient_C": 45.0,
+    "h_W_m2K": 8.0,
+    "conductor_C_at_end": 103.0,
+    "t_to_105C_s": null,
+    "t_to_160C_s": null,
+    "t_to_250C_s": null,
+    "copper_melts_s": null
+   }
+  }
+ },
+ "control_fault_201-2": {
+  "11 A, 18 AWG in a duct": {
+   "awg": 18,
+   "amps": 11.0,
+   "ambient_C": 45.0,
+   "h_W_m2K": 8.0,
+   "conductor_C_at_end": 99.0,
+   "t_to_105C_s": null,
+   "t_to_160C_s": null,
+   "t_to_250C_s": null,
+   "copper_melts_s": null
+  },
+  "15 A, 18 AWG in a duct": {
+   "awg": 18,
+   "amps": 15.0,
+   "ambient_C": 45.0,
+   "h_W_m2K": 8.0,
+   "conductor_C_at_end": 164.0,
+   "t_to_105C_s": 146.3,
+   "t_to_160C_s": 706.4,
+   "t_to_250C_s": null,
+   "copper_melts_s": null
+  }
+ }
+}
