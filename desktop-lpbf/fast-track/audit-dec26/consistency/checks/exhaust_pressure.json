@@ -1,0 +1,93 @@
+{
+ "A_repo_model": {
+  "as drawn, CB75": {
+   "27 L/min": {
+    "lasing_new_mbar": 8.5,
+    "lasing_loaded_hepa_mbar": 9.0
+   },
+   "86 L/min": {
+    "lasing_new_mbar": 19.6,
+    "lasing_loaded_hepa_mbar": 21.2
+   }
+  },
+  "bigger bores, CB75 (PR 506, PR 517 assume this)": {
+   "27 L/min": {
+    "lasing_new_mbar": 8.0,
+    "lasing_loaded_hepa_mbar": 8.5
+   },
+   "86 L/min": {
+    "lasing_new_mbar": 14.9,
+    "lasing_loaded_hepa_mbar": 16.5
+   }
+  },
+  "as ordered on the Jan 4 list, CB75": {
+   "27 L/min": {
+    "lasing_new_mbar": 8.5,
+    "lasing_loaded_hepa_mbar": 8.9
+   },
+   "86 L/min": {
+    "lasing_new_mbar": 18.7,
+    "lasing_loaded_hepa_mbar": 20.2
+   }
+  }
+ },
+ "B_independent": {
+  "27 L/min": {
+   "parts_mbar": {
+    "baffle (25 x D3, Cd 0.62)": 0.12,
+    "3/8 in. stubs at the collector (entry 0.5, 50 mm, exit 0.3)": 0.15,
+    "1/2 in. lines (0.85 m each, 3 bends)": 0.17,
+    "bulkhead unions (bore 10.3, K 0.5)": 0.03,
+    "tee (K 1.5 on the main) and 1.5 m of 3/4 in. main with 2 bends": 0.19,
+    "housing ports (in 1.5, out 1.5)": 0.26,
+    "HEPA media, clean (mid of the range)": 0.49,
+    "check valve, cracking": 6.9,
+    "check valve, flow (Cv 5 assumed, as the repo does)": 0.39,
+    "exit (one velocity head of the housing port)": 0.09
+   },
+   "lasing_new_mbar": 8.8,
+   "lasing_loaded_hepa_mbar": 9.3
+  },
+  "86 L/min": {
+   "parts_mbar": {
+    "baffle (25 x D3, Cd 0.62)": 1.19,
+    "3/8 in. stubs at the collector (entry 0.5, 50 mm, exit 0.3)": 1.63,
+    "1/2 in. lines (0.85 m each, 3 bends)": 1.68,
+    "bulkhead unions (bore 10.3, K 0.5)": 0.26,
+    "tee (K 1.5 on the main) and 1.5 m of 3/4 in. main with 2 bends": 2.09,
+    "housing ports (in 1.5, out 1.5)": 2.66,
+    "HEPA media, clean (mid of the range)": 1.55,
+    "check valve, cracking": 6.9,
+    "check valve, flow (Cv 5 assumed, as the repo does)": 3.97,
+    "exit (one velocity head of the housing port)": 0.89
+   },
+   "lasing_new_mbar": 22.8,
+   "lasing_loaded_hepa_mbar": 24.4
+  }
+ },
+ "B_independent_bigger": {
+  "86 L/min": {
+   "parts_mbar": {
+    "baffle (25 x D3, Cd 0.62)": 1.19,
+    "3/8 in. stubs at the collector (entry 0.5, 50 mm, exit 0.3)": 0.7,
+    "1/2 in. lines (0.85 m each, 3 bends)": 1.68,
+    "bulkhead unions (bore 10.3, K 0.5)": 0.26,
+    "tee (K 1.5 on the main) and 1.5 m of 3/4 in. main with 2 bends": 1.66,
+    "housing ports (in 1.5, out 1.5)": 0.53,
+    "HEPA media, clean (mid of the range)": 1.55,
+    "check valve, cracking": 6.9,
+    "check valve, flow (Cv 5 assumed, as the repo does)": 3.97,
+    "exit (one velocity head of the housing port)": 0.18
+   },
+   "lasing_new_mbar": 18.6,
+   "lasing_loaded_hepa_mbar": 20.2
+  }
+ },
+ "limits": {
+  "relief_set_mbar_PR506": 18.5,
+  "relief_must_open_below_mbar": 20.0,
+  "door_corners_lift_mbar_saginaw_fea": 22.0,
+  "margin_under_relief_mbar": 2.0,
+  "box_runs_at_mbar_as_stated_elsewhere": "5-10"
+ }
+}
