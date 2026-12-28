@@ -129,21 +129,54 @@ named in its entry.
   - Every step above 300 W (the ladder's 80 to 100 %, the 360 W pass mark, the README's 400 W step, PR 510's
     monthly 350 W) is refused until the limits block is rewritten, which no procedure mentions.
   - So the used laser's full-power acceptance, inside its 30-day guarantee, has no procedure that can run.
-- **A version every party allows** (calculated, [`checks/dump_small_circle.py`](checks/dump_small_circle.py)): a
-  Ø0.5 mm circle about the lens's center at 100 to 200 mm/s. At 400 W it puts 0.02 W on the lens's rim when
-  centered and 0.4 W with the README's own 0.5 mm centering error. At 100 mm/s four loops take 63 ms: one gate,
-  then a break, with the duty folded into the power reading. The S2 field shrinks to about Ø1 mm and the limits
-  block gets a ceiling that lets the top steps through, set back to 300 W before any build.
+- **A version every party allows:** a Ø0.5 mm circle about the lens's center. At 400 W it puts 0.02 W on the
+  lens's rim when centered and 0.4 W with the README's own 0.5 mm centering error (calculated,
+  [`checks/dump_small_circle.py`](checks/dump_small_circle.py)). I then put it through the controller's own rules on
+  PR 556 with its default limits block ([`checks/dump_circle_controller.py`](checks/dump_circle_controller.py), my
+  lists, the host's copy of the rules, no hardware):
+
+  | Circle | Speed, segments | Loops a gate | Gate on | Verdict |
+  |---|---|---|---|---|
+  | Ø0.5 mm | 100 mm/s, any | 1 | 17 to 25 ms | **refused, `RUN_SLOW`** |
+  | Ø0.5 mm | 200 mm/s, 8 or 12 | 6 | 58 to 65 ms | accepted |
+  | Ø0.5 mm | 300 mm/s, 36 (PR 508's count) | 4 | 58 ms | accepted |
+  | Ø1.0 mm | 200 mm/s, 8 or 12 | 3 | 52 to 56 ms | accepted |
+  | Ø10 mm (PR 508's) | 1000 mm/s, 36 | 1 | 40.7 ms | accepted by the controller; wrong for the lens |
+  | any | any step over 300 W | | | refused, `POWER` |
+
+  The gate stays on through the polygon delay at every corner (0.25 ms each), and `RUN_SLOW` divides the travel by
+  the whole gate-on time, so a slow circle of many corners fails. Between gates the laser is off for 0.63 ms, so
+  it is on 99 % of the time and the meter reads the set power less 1 %.
+  **This corrects the cold report (commit `4faf3e47`), which proposed 100 to 200 mm/s and about 60 ms; 100 mm/s
+  would have been refused.** Use 200 mm/s in 8 to 12 segments; five loops a gate is 49 ms, inside PR 505's 50 ms
+  rule.
+- **Three things the fix must also settle** (the first two came out of the comparison with the Dec 25 system
+  review and were then checked on the code; the cold report had the first one wrong):
+  1. The limits block's S2 entry (`s2cal`, Ø62.1 mm) is also the field of the burned calibration grid
+     (`default_limits()`, `xy2.py` lines 552 to 557). It can't shrink to Ø1 mm. The dump list needs its own limit:
+     the builder refuses a circle over Ø1 mm or off the lens's center, or the block gets one more entry.
+  2. The limits block can be rewritten only with the board's SERVICE jumper JP1 fitted (`PROTOCOL.md` lines 18 and
+     137). Steps over 300 W mean opening the board's box twice: ceiling up, then back to 300 W before any build.
+     The ceiling is there "until IPG says whether this laser has back-reflection protection", so the 400 W
+     acceptance of the used laser waits on that answer, or on a decision to go ahead into the dump without it.
+     Nobody owns that decision in the files, and the return window has been running since Dec 28.
+  3. A train of gates 0.6 ms apart, for minutes, is the pattern of a build's hatches, which the board's gate
+     timer has not been tried with on the bench (the system review's B4, still open; PR 649's checklist has no
+     such step). If the timer mishandles it the result is a dark trip, not a hazard. Do that bench step before
+     this check.
 - **How I know:** calculated ([`checks/dump_circle.py`](checks/dump_circle.py), lens data from the makers' sheets)
   and measured on the files of five branches.
 - **Second check:** Kentek's own page and manual (read through the lab's browser rig): "Maximum power density
   rating 150 W/cm²", "Position the laser beam centerline within the TRAP-IT target center", "expand the beam size
   with a negative lens". My calculation reproduces the README's own rim figures for a parked beam (0.01 W centered,
-  0.1 W at 0.5 mm off). The firmware's rules were read from its code, apart from any procedure's text. PR 505's
-  `procedures/README.md` item 21 says the same about version 1's gates, and PR 508 has not changed.
-- **Smallest fix:** one page that replaces all four: `dump_circle_layer()` at Ø0.5 mm and 100 to 200 mm/s in gates
-  of about 60 ms; the S2 field and the limits-block step; "park" reworded in PR 294's README; P-06d's A7 and A8 to
-  match. Also regenerate PR 508's calorimeter table at the flow measured on the day (it assumes 2 L/min; the
+  0.1 W at 0.5 mm off). The firmware's rules were read from its code, apart from any procedure's text, and then
+  run: PR 508's circle cut one loop a gate comes out at 40.68 ms on my list, the figure the system review got
+  from the firmware's C core. PR 505's `procedures/README.md` item 21 says the same about version 1's gates, and
+  PR 508 has not changed.
+- **Smallest fix:** one page that replaces all four: `dump_circle_layer()` at Ø0.5 mm, 200 mm/s, 8 to 12 segments
+  and five loops a gate, with its own size limit; the limits-block step with JP1 and a named owner for steps over
+  300 W; "park" reworded in PR 294's README; P-06d's A7 and A8 to match. Don't apply the system review's row C1
+  (one loop of the Ø10 mm circle a gate): it was written without the Kentek. Also regenerate PR 508's calorimeter table at the flow measured on the day (it assumes 2 L/min; the
   Kentek is fed 2.84 L/min of tap water, where 400 W is a 2.0 K rise, not 2.9 K).
 - **Who, when:** PR 508's next pass, with PR 505's and PR 556's; before the laser first runs above its floor.
 
