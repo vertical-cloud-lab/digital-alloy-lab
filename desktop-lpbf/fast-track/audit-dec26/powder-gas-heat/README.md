@@ -137,7 +137,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop | new |
 | E-1 | should-fix | Port plate S (the floor seal round the Ø40 rod) is not drawn; first tracks need it | CAD thread, then 117 EB | drawing now; made Jan 6-8 | from the Dec 19 review; known, open; **not found cold** |
 | T-1 | later | T3 build time: 4.7 h without dwell on the bought stage, about 8-10 h as the supervisor is set | - | - | known, open; one earlier number differs |
-| L-1 to L-12 | later | See "Later" | - | - | three known, open; rest new |
+| L-1 to L-13 | later | See "Later" | - | - | three known, open; rest new (L-13 is the design's own deferral) |
 
 ### G-1. The exhaust ends in the room (must-fix)
 
@@ -861,6 +861,13 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   maintenance plan to the procedures (the depowdering helper's reading of PR 505's files).
 - **L-12. Hot exhaust lines.** The gas leaves the collector at about 97 °C and reaches the filter near 60 °C, so the
   first half-meter of exhaust tube outside the box is hot to touch. Mark or sleeve it.
+- **L-13. The slot over the recoater stage stays open (the design's own deferral; second pass).** PR 500 7fdcf98
+  says of the stage "What harms it is powder": its lead screw and guide sit under the MK-12 shield, "whose 12 mm
+  slot is open along all 196 mm of travel", and the chosen fix, a strip brush across the slot at about $20-40,
+  waits "for a later budget" with the breakaway blade clamp (`install/recoater.md:14-16, 36-37, 132`). Until
+  then the slot is cleaned at each turnaround. On the T3, P-3's spill lands beside that slot. I would put the
+  brush on the Jan 4 order: a jammed used stage is a week or more to replace (suspected). None of the four
+  reviews has it.
 
 ## Checked and found sound
 
