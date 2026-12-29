@@ -5,7 +5,8 @@ are those of shop/out/jan4.csv and shop/jan4-changes/*.csv, and each note starts
 use (CHANGE, DROP, HOLD, ONLY IF, ADD), followed by the list line it refers to, so that whoever rebuilds the list
 can take the rows one at a time.
 
-    python3 proposed_changes.py <shop/out/jan4.csv> out/line-check.csv out/open-pr-lines.csv out/jan4-changes-audit8.csv
+    python3 proposed_changes.py <shop/out/jan4.csv> out/line-check.csv out/open-pr-lines.csv out/jan4-changes-audit8.csv \\
+        [out/no-vendor-sellers.csv]
 
 Sources: the verdicts of checks/verdicts.csv as joined in out/line-check.csv (prices and stock read Dec 28, 2026),
 and the open PRs' adds that have no line on the list (out/open-pr-lines.csv). Standard library only.
@@ -14,6 +15,7 @@ import csv
 import sys
 
 JAN4, LINECHECK, PRLINES, OUT = sys.argv[1:5]
+SELLERS = sys.argv[5] if len(sys.argv) > 5 else None
 COLS = ["priority", "row", "vendor", "part_number", "qty", "item", "price_each_usd", "price_label", "need_by",
         "need_for", "note"]
 READ = "read Dec 28, 2026"
@@ -100,6 +102,48 @@ for (p, aid), line in PR_ON_LINE.items():
                     price_label=f"PR {p}'s adds.csv ({aid})",
                     note=f"CHANGE (list line {line}, B3): PR {p} ({aid}) replaces this line: {a['item'][:160]}")
         rows.append({k: base.get(k, "") for k in COLS})
+
+# The no-vendor lines (B10): the seller a helper found for each on Dec 29 (out/no-vendor-sellers.csv). A line this
+# file already holds (322) keeps its row; a line it already changes (23, 24, 27) takes the seller's part number.
+if SELLERS:
+    def short(text, n=230):
+        text = " ".join(text.split())
+        if len(text) <= n:
+            return text
+        cut = text[:n].rsplit(". ", 1)[0]
+        return (cut if len(cut) > 60 else text[:n].rsplit(" ", 1)[0]) + "."
+    have = {int(r["note"].split("(list line ")[1].split(",")[0].split(")")[0]): r for r in rows}
+    for s in csv.DictReader(open(SELLERS, newline="")):
+        i = int(s["list_line"])
+        vendor = s["proposed_vendor"].strip()
+        if not vendor or "one item" in vendor.lower() or jan4[i]["priority"][:1] not in "1234":
+            continue                  # no seller, one part of a kit, or the conditional line 9
+        if i in have and have[i]["note"].startswith("HOLD"):
+            continue
+        part = s["vendor_part_number"] or s["maker_part_number"]
+        maker = f" ({s['maker_part_number']})" if s["vendor_part_number"] and s["maker_part_number"] else ""
+        cells = dict(vendor=vendor.split(" (")[0] if "Marketplace" not in vendor else vendor, part_number=part + maker)
+        if s["price_each_usd"]:
+            cells.update(price_each_usd=s["price_each_usd"],
+                         price_label=f"{s['how_read'].split(' (')[0]}, read Dec 29, 2026: {s['stock_text']}")
+        else:
+            cells.update(price_label=f"{jan4[i]['price_label']} (the seller's price is not shown without a login); "
+                                     f"{s['stock_text']} on Dec 29, 2026")
+        if s["qty_to_order"] and s["qty_to_order"] != jan4[i]["qty"]:
+            cells.update(qty=s["qty_to_order"])
+        tail = "" if s["meets_line"] == "yes" else " It meets the line only in part: read the seller's note first."
+        note = (f"CHANGE (list line {i}, B10): name the seller. Sold as: {s['pack_or_unit']}. Lead: {s['lead_text']}."
+                f"{tail} {short(s['note'])}")
+        if i in have:
+            keepqty = have[i]["qty"]
+            have[i].update(cells)
+            have[i]["qty"] = keepqty  # this audit's own quantity stands (line 23: one spare for the bench gate)
+            have[i]["note"] = have[i]["note"].rstrip() + f" Seller's part: {part}{maker}, {s['stock_text']} (Dec 29)."
+        else:
+            base = dict(jan4[i])
+            base.update(cells)
+            base["note"] = note
+            rows.append({k: base.get(k, "") for k in COLS})
 
 rows.sort(key=lambda r: int(r["note"].split("(list line ")[1].split(",")[0].split(")")[0]))
 

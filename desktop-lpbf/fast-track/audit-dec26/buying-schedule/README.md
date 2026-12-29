@@ -31,6 +31,7 @@ chamber window with no ship date; it leaves out the powder and 39 lines from ope
 | What sets first tracks and first tensile bars? | an activity network written for this audit (`checks/schedule_model.py`); it imports none of the repo's schedule scripts and takes only the design's inputs (which step needs which part, hours a step, each row's lead) | `out/schedule.md`, `out/schedule.json`, section 6 |
 | Which steps do the bad lines sit on? | the line check laid along the list's own `need_for` column (`checks/path_lines.py`) | `out/path-lines.md`, section 3.5 |
 | Can the office place each line as it is written? | every line to buy put under the first thing that would stop an order: a hold, no vendor, a file to upload, a vendor that does not sell that way, no part number, no stock, the wrong part (`checks/orderable.py`) | `out/orderable.md`, section 3.8 |
+| Is there a seller with stock for each line that names no vendor? | a helper's search on Dec 29 for one in-stock part at a named US seller for each of the 39 lines and the conditional line 9 (Digi-Key and Mouser through the APIs, the rest from pages); recounted against the list by `checks/no_vendor_sellers.py`; 13 of its API reads repeated by me, all matching | `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md`, `out/dk-no-vendor-recheck.jsonl`, `out/mouser-no-vendor-recheck.jsonl`, section 3.9 |
 | Are the list's leads the vendors' leads? | each line's assumed lead against the lead text read from its vendor's page (`checks/lead_check.py`) | `out/lead-check.md`, section 3.7 |
 | Do the shop's pieces and the assembly fit in the same people's hours? | each shop piece's hours (the design's own, `out/shop-hours.json`) and the eleven assembly steps leveled day by day against one pool of person-hours and the machines' hours (`checks/people_check.py`), and the same on the 2,000 sampled cases (`checks/people_mc.py`) | `out/people-check.md`, `out/people-mc.md`, B20, section 6 |
 | How much do the dates lean on what is not known, and what is each action worth? | the same network run 2,000 times with leads, hours and the offices' answer times sampled, each action switched on and off on the same draws (`checks/schedule_mc.py`) | `out/schedule-mc.md`, section 6 |
@@ -40,8 +41,10 @@ Line numbers below are lines of `shop/out/jan4.csv` at `499a3a4` (the header is 
 What could not be checked:
 
 - **Prices that need a login, a quote or an upload:** Swagelok (7 lines), the local argon supplier, Boss Laser's
-  freight, the cut pieces at SendCutSend and OSH Cut (34 lines, $1,644), and the 39 lines with no vendor. They are
-  marked "not read" or "no price shown" in `out/line-check.csv`.
+  freight, the cut pieces at SendCutSend and OSH Cut (34 lines, $1,644), and nine of the 39 lines with no vendor
+  (four at McMaster-Carr, which shows stock but no price without a login, two kits with no part numbers, and
+  three with nothing to name; section 3.9). They are marked "not read" or "no price shown" in
+  `out/line-check.csv`, which still shows the no-vendor lines as the list has them.
 - **Whether the list was approved in ME Orders by Dec 23**, as its summary asks, and what has been bought since the
   ledger of Dec 22 beyond what Sterling's note says. The repo has no record after Dec 23.
 - **Whether two cancellations went through:** the backordered Saginaw box and the scan controller order that
@@ -71,7 +74,7 @@ Each should-fix was confirmed a second, independent way; the second way is named
 | B6 | should-fix | The Wiegmann box replaced the Saginaw; six lines and one cut piece still assume the Saginaw | new | when the box lands (about Dec 30) |
 | B7 | should-fix | Facilities' 208 V receptacle has no date, and the laser's 30-day guarantee ends about Jan 27 | known and still open | ask this week |
 | B8 | should-fix | Round 6 and the head's ±15 V supply are not ordered; ordered Jan 4, the head is first driven one to five working days before its return window closes | known and still open; dates new | on a card by Dec 30 |
-| B9 | should-fix | Over the cap: about $600 as listed, about $3,500 with what the list lacks, and at the cap only with every cut the open PRs have decided | known, larger now | Jan 3 |
+| B9 | should-fix | Over the cap: about $600 as listed, about $3,900 with what the list lacks, and at the cap only with every cut the open PRs have decided | known, larger now | Jan 3 |
 | B10 | should-fix | 39 lines have no vendor, and five of them sit on the S1 path | known and still open | Jan 3 |
 | B11 | should-fix | One stock line on the zero-float chain cannot be ordered as written (the gas panel's plate) | new | Jan 3 |
 | B14 | should-fix | FT-1's first argon cylinder is a third in the booth and waits on the industrial hygienist; nobody has a date | in two PRs' notes, on no gate list | ask this week |
@@ -320,17 +323,21 @@ Each should-fix was confirmed a second, independent way; the second way is named
 Section 5 has the arithmetic.
 
 - **What goes wrong:** as the list has it the plan is about $600 over. With what the machine needs and the list
-  lacks (the powder, the open PRs' 36 lines for now, and prices as read on Dec 28) it is about $3,500 over, and
-  $4,400 to $5,300 over with shipping, tax and tariffs, which no row carries. Every cut the open PRs have already
-  decided, plus the smaller chiller, takes off about $4,000: that lands about $450 under the cap before shipping,
-  tax and tariffs and $300 to $1,000 over with them. The ablation study's four further cuts ($478) bring it to
-  between $200 under and $500 over. (Third pass: Omega's and Gems's prices, read through the rig, added $217.)
+  lacks (the powder, the open PRs' 36 lines for now, and prices as read on Dec 28 and 29) it is about $3,900
+  over, and $4,800 to $5,600 over with shipping, tax and tariffs, which no row carries. Every cut the open PRs
+  have already decided, plus the smaller chiller, takes off about $4,000: that lands about $100 under the cap
+  before shipping, tax and tariffs and $650 to $1,400 over with them. The ablation study's four further cuts
+  ($478) bring it to between $150 and $900 over. (Third pass: Omega's and Gems's prices, read through the rig,
+  added $217. Fourth pass: a seller's price for 29 of the no-vendor lines added $358, about half of it pack
+  sizes that another seller could avoid; section 3.9.)
 - **The total rests on more estimates than the list shows (third pass).** The list labels 24 prices as
   estimates ($1,125). Another 52 lines ($2,671) are labeled "vendor" although the BOM line they come from says
   "estimate" or "not read" (`out/list-vs-bom.md`): the list's builder looks for the word in one column and the
   BOM keeps it in another. Ten of those 52 could be read on Dec 28, and they came to $1,198 against $666 on the
-  list (the Omega and Gems lines of B19, and the cylinder header's parts). The other 42 and the 24 are about
-  $3,100 that nobody has read: Swagelok's fittings, the argon cylinder, and most of the lines with no vendor.
+  list (the Omega and Gems lines of B19, and the cylinder header's parts). On Dec 29 a seller's price was found
+  for 30 of the no-vendor lines: $1,025 against $652. So of the 76 lines whose price is an estimate, 44 have now
+  been read, at $2,430 against $1,488 on the list (1.6 times). The other 32, about $2,300, nobody has read:
+  Swagelok's seven fittings, the argon cylinders, the chiller's freight, the two kits and the cut pieces.
 - **Two things that would break it outright:** the cap plan counts four owned items as free pending checks
   (`budget-35k/README.md`: the lab's vacuum must show Class II Division 1 Group E on its nameplate and have its
   maker's written OK for AlSi10Mg, or a $3,190 vacuum is bought; a Class D extinguisher, respirators and a powder
@@ -356,10 +363,23 @@ none: line 26 (the XY2-100 cable, "Belden 8105 class", by the foot) and line 27 
 plug, the diodes and the connectors are in stock at Digi-Key: the plug's number is right (Phoenix 1757019, $1.81,
 56,696 in stock). (Third pass: the first full report named three of the five.)
 
-- **How I know:** measured on the list; stock by API. **Second way:** Mouser lists the same Phoenix plugs.
-- **Smallest fix:** name Digi-Key on the plug, the diodes and the connectors and on the J3 and J4 plugs, name a
-  cable and a pipe seller, and name a vendor on the rest or move them to a second request. **Who:** the list's
-  maintainer. **By:** Jan 3.
+Fourth pass: a seller was looked for on Dec 29 for every one of them (section 3.9, `out/no-vendor-sellers.csv`).
+28 of the 39 are in stock at a named seller, 21 of them at Digi-Key; six more have a seller whose stock could
+not be read; two are kits with no part numbers (lines 126 and 264) and three have nothing to name yet (154, 229,
+288). Two things came out of it for the S1 path. The cable of line 26 is not a $3-a-foot item: Belden 8105 is
+sold only by the 100 ft spool ($925 to $992, one in stock at each distributor), and the by-the-foot cables of
+the same build cost $6.46 to $7.07 a foot and ship from their makers through Digi-Key Marketplace, with no ship
+date shown. And the pipe of line 28 has one seller of a short length, McMaster-Carr (48925K314, 2 ft, in
+stock), which replaces the line's 5 to 10 working days "from a plumbing supplier". The 30 lines with a price
+come to $1,025 against $652 on the list (B9).
+
+- **How I know:** measured on the list; stock by API and by the sellers' pages. **Second way:** Mouser lists the
+  same Phoenix plugs; and I re-read 13 of the helper's API reads myself, which all matched
+  (`out/dk-no-vendor-recheck.jsonl`, `out/mouser-no-vendor-recheck.jsonl`).
+- **Smallest fix:** take the 30 seller rows of `out/jan4-changes-audit8.csv` (one a line, in the list's
+  columns) after a person has read each note; have someone with a McMaster login read four prices; ask for the
+  cable's ship date at checkout and keep the stand-in cable of line 12 if it is later than Jan 8; give the two
+  kits part numbers or move them to a second request. **Who:** the list's maintainer. **By:** Jan 3.
 
 ### B11. The gas panel's plate cannot be ordered as written (should-fix)
 
@@ -709,6 +729,47 @@ to do something first, and most of that is small work nobody has been given: cho
 the distributor for 30, prepare 31 cut-piece carts. If the list goes in unchanged, those lines come back from
 the office one at a time during the first week of the term (B13), which is when the path has no float.
 
+### 3.9 A seller for each line with no vendor (fourth pass)
+
+From `out/no-vendor-sellers.md`. A helper looked on Dec 29 (00:02 to 00:24 UTC) for one in-stock part at a named
+US seller for each of the 39 lines to buy that say "(vendor to choose)" and for the conditional line 9: Digi-Key
+and Mouser through their APIs, the rest from the sellers' pages. Its table is `out/no-vendor-sellers.csv` and its
+notes `out/vendor-notes-d.md`; `checks/no_vendor_sellers.py` recounts the table against the list.
+
+| what was read | lines | on the list | at the seller |
+|---|---:|---:|---:|
+| in stock at a named seller, price read (21 at Digi-Key, one each at Mouser, AutomationDirect and TEquipment) | 24 | $482 | $805 |
+| in stock at McMaster-Carr, which shows no price without a login (lines 28, 105, 106, 321) | 4 | $115 | not read |
+| a seller named, stock not read (lines 9, 155, 222, 265, 283, 290, 322) | 7 | $188 | $234 |
+| a kit with no part numbers, one item priced (lines 126, 264) | 2 | $210 | - |
+| nothing to name yet (lines 154, 229, 288) | 3 | $132 | - |
+
+- **Price.** The 31 lines priced whole come to $1,038 against $670 on the list, 1.55 times. About half of the
+  $369 is price: the SSR heat sinks (line 313: $56.13 each, not $30, the same at Mouser), the XY2-100 cable
+  (line 26), the dump's flow switch (line 210: $100.58, not $60), the heater plate's thermocouple (line 290:
+  $80.22, not $45) and the D-sub hoods (lines 207 and 208). The other half is the smallest pack the seller found
+  offers: 1,500 ft of lacing tape where a small roll is wanted (line 289: $74, not $15), 25 ft of PTFE wire for
+  7 ft (line 292: $65, not $6), 100 ft of sleeving and of tube (lines 312, 209) and six rolls of paper (line
+  265). A different seller could avoid most of that half.
+- **The five lines on S1's path.** The plug (line 23), the diodes (24) and the DB-25 connectors (27) are in
+  stock at Digi-Key, $11 together. The cable (26) and the pipe (28) are in B10.
+- **Lines that wait on something nobody has seen.** The D-sub genders (line 206), the M12 plugs' coding (221),
+  the DA-15 and BNC lead (263), the laser's water thread (154) and the sink's faucet thread (264) wait on the
+  laser and the room. For the D-subs, three of each gender is $8 and removes the wait. Line 229's six screws
+  have no size, and Dwyer's instructions say the flowmeter comes with its mounting hardware, so the line may
+  not be needed.
+- **Line 288, the box's passive pressure relief** (opens below 20 mbar, passes 119 L/min). No catalog part was
+  found that does both: the low-pressure relief vents found are 1/8 NPT. PR 506 drops the line. Passed on in
+  section 8.
+- **Marketplace items.** Two of the sellers (the cable of line 26 and the PTFE wire of line 292) are Digi-Key
+  Marketplace listings, which ship from the maker and showed no ship date.
+- **Checked a second way.** I re-read 13 of its API reads myself at 00:26 UTC, across 13 of its 22 API rows:
+  every price and stock figure matched. I corrected one row (line 290, where the helper carried the list's $45; my own Dec 28 read of the
+  same probe for line 303 was $80.22 with one in stock, so a second probe is four weeks out) and three
+  references to other lines that were one low.
+
+`out/jan4-changes-audit8.csv` now has a row for each of the 30 lines that have a seller and are not held.
+
 ## 4. What is missing from the list
 
 | missing | why it is needed | about | source |
@@ -753,8 +814,9 @@ From `out/budget.md` (`checks/budget_check.py`, with `checks/merge_estimate.py` 
 | build powder and hazmat freight | $930 | $36,507 |
 | the open PRs' buys with no line on the list, "now" or "soon" (36 lines) | $1,506 | $38,013 |
 | prices as read on Dec 28, net, on the lines that stay | $532 | $38,545 |
-| **with what the machine needs and the list lacks** | | **$38,545: over by about $3,500** |
-| shipping, tax and tariffs on what is left to buy (3 % to 6 %, estimate) | $860 to $1,720 | over by $4,400 to $5,300 |
+| the no-vendor lines at the price of the seller found for each on Dec 29, net (29 lines; fourth pass) | $358 | $38,903 |
+| **with what the machine needs and the list lacks** | | **$38,903: over by about $3,900** |
+| shipping, tax and tariffs on what is left to buy (3 % to 6 %, estimate) | $870 to $1,740 | over by $4,800 to $5,600 |
 
 The list adds up: its 384 lines come to $25,571.41 against the file's own $25,571.46. No vendor's lines pass the
 P-card's $3,500 limit (the largest is AutomationDirect at $2,920), so no purchase order is needed.
@@ -775,16 +837,18 @@ Cuts that a file in the repo has already decided, none applied to the list:
 
 | cut | saves | running total before shipping, tax and tariffs |
 |---|---|---|
-| the 28 list lines the open PRs replace, drop or move to later: the CB 154 bench in place of line 102 ($769), the two-cylinder header ($480), the IDEC parts PR 506 replaces, the piston brackets, the carton buys, the cabinet's pack sizes | $2,937 | $35,608 |
-| quantity changes in the same PRs: one argon cylinder, one plug lockout, 3 in. of bar | $239 | $35,369 |
-| CW-5200 chiller in place of the CW-6000 (the list's own alternative, line 14) | $798 | $34,571 |
-| second Saginaw latch | $28 | $34,543 |
-| **all of them** | **$4,002** | **$34,543: under by about $450** |
+| the 28 list lines the open PRs replace, drop or move to later: the CB 154 bench in place of line 102 ($769), the two-cylinder header ($480), the IDEC parts PR 506 replaces, the piston brackets, the carton buys, the cabinet's pack sizes | $2,937 | $35,966 |
+| quantity changes in the same PRs: one argon cylinder, one plug lockout, 3 in. of bar | $239 | $35,727 |
+| CW-5200 chiller in place of the CW-6000 (the list's own alternative, line 14) | $798 | $34,929 |
+| second Saginaw latch | $28 | $34,901 |
+| **all of them** | **$4,002** | **$34,901: under by about $100** |
 
-With shipping, tax and tariffs on what is then left to buy, that is $35,280 to $36,020: **over by about $300 to
-$1,000.** The ablation study (PR 564) offers four more cuts, $478 in all (eight of the ten 80/20 supports of line
+With shipping, tax and tariffs on what is then left to buy, that is $35,650 to $36,400: **over by about $650 to
+$1,400.** The ablation study (PR 564) offers four more cuts, $478 in all (eight of the ten 80/20 supports of line
 74, the exhaust check valve and its two fittings, aluminum for the Macor standoffs, some screws); with those the
-range is $200 under to $500 over. Leaving the Gems flow sensor for later (B19) would take off another $205.
+range is $150 to $900 over. Leaving the Gems flow sensor for later (B19) would take off another $205, and buying
+the no-vendor lines' tape, wire, sleeving, tube and paper in smaller packs from another seller up to $180
+(section 3.9).
 
 In no total above:
 
@@ -797,7 +861,7 @@ In no total above:
 | the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
 | the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
 | either cancellation failing (section 1) | +$600 or +$700 |
-| the estimates nobody has read (section 3.6): about $3,100 of lines; the ten that could be read ran 80 % over | not known |
+| the estimates nobody has read (section 3.6): 32 lines, about $2,300; the 44 that could be read ran 60 % over | not known |
 | Facilities' circuit (about $1,000 by the Dec 19 review) | whether it counts toward the cap is Sterling's call |
 
 So the plan fits only with every decided cut taken and nothing in this last table going wrong; any one of the
@@ -1126,6 +1190,23 @@ time to catch up and cost less.
   (line 223) is $204.54 at Gems with a 20-day lead; Gems also lists a 173931-C at $212.79 that differs in two
   rows of its table (a 3 ft cable where the plain part has spade terminals, and 212 °F where it has 180 °F).
   Gems prints the flow range of both as "0.13 - 1.3" with no unit (in gallons a minute that is 0.5 to 5 L/min).
+- **Gas and box:** line 288 asks for a passive relief that opens below 20 mbar and passes 119 L/min, with no
+  vendor or part. A search found none in a catalog (the relief vents at that pressure are 1/8 NPT), and PR 506
+  drops the line; whether the box then has any passive relief is for the gas audit. Sized two ways, by the
+  helper as an orifice and by me with the gas form of the valve-coefficient formula, 119 L/min of argon under
+  20 mbar needs a flow coefficient of about 2.5, a clear bore of about 10 mm: a 1/2 in. or larger check valve
+  with a very light spring, or a bubbler of that bore.
+- **Cooling (from section 3.9):** the dump's flow switch (line 210) asks for "about 3 L/min (0.8 gpm)". The Gems
+  FS-380 listings found step from 0.5 to 1.0 gpm (3.79 L/min), so either the tap is run above about 4 L/min or
+  the line needs an adjustable switch. Line 126's kit asks for about 20 ft of 3/8 in. Push-Lok while line 226
+  buys 19 ft of Parker 801-6 and line 268 its barbs: one hose or two?
+- **Interlocks and laser safety (from section 3.9):** line 222's labels have no count, size or wording, and the
+  label found at Clarion with the "when open and interlocks defeated" text is in the IEC format, not ANSI
+  Z535.4: which does the Laser Safety Officer want?
+- **Scan controller and what connects to it (from section 3.9):** the by-the-foot cables found for line 26 give
+  no impedance or outside diameter in their records (the hood's clamp has to take it). Lines 309 to 311 do not
+  say whether the "header" is soldered to a board or is a wire-to-wire mate, and the horizontal headers that
+  pair with those plugs are out of stock at Digi-Key (one of them at Mouser too, 70 days).
 - **Gas and powder:** line 243 buys two cylinders and lines 322, 329-333 the header, with no hold; FT-1's first
   cylinder is a third in the booth (B14). MSC's O-ring for the HEPA (line 97) is backordered with no date. The
   percent-range O2 sensor is deferred while the program needs it (B18). The vacuum's nameplate check has no
@@ -1150,7 +1231,7 @@ controller (PR 653, `study-rev-a1/review/system/`).
 | B6 | new | the reviews predate the box swap | the weight calculation for the wall |
 | B7 | known and still open | the Dec 19 review; the assumptions audit (CST-20, "no dates from the Laser Safety Officer, EHS, Facilities") | float and what-ifs on Sterling's Dec 28 delivery date |
 | B8 | known and still open | the system review ("the board is on the critical path for accepting the scan head"); the Dec 19 review ("lash up the head by Jan 15") | the dates for a Jan 4 order; the factory holiday; the supply decision as a purchase |
-| B9 | known, larger now | the list's summary ($402 over); the assumptions audit (CST-21, CST-22: tax or a 3 % drift breaks the cap; CST-24: no contingency) | $3,500 with what is missing; at the cap only with every decided cut |
+| B9 | known, larger now | the list's summary ($402 over); the assumptions audit (CST-21, CST-22: tax or a 3 % drift breaks the cap; CST-24: no contingency) | $3,900 with what is missing and the sellers' prices; at the cap only with every decided cut |
 | B10 | known and still open | the Dec 19 review ("36 lines marked 'vendor to choose'") | the three on S1's path are in stock at Digi-Key |
 | B11 | new | - | |
 | B12 | new | - | pack sizes, a vendor that no longer sells direct, one that does not ship to the US, one whose site is gone |
@@ -1217,9 +1298,10 @@ is marked to drop.
 4. **The board that drives the scan head is not ordered, and neither is the head's power supply.** Order both
    this week on a card. Waiting for Jan 4 leaves as little as one day before the head's return window closes, and
    a failed board would then run into the factory's new-year holiday.
-5. **The plan is over the cap.** About $600 over as listed and about $3,500 over once the missing lines are in.
-   It comes back to the cap only if every cut the open PRs decided is taken, including a bench the lab may not
-   have, and with nothing left for shipping surprises.
+5. **The plan is over the cap.** About $600 over as listed and about $3,900 over once the missing lines are in
+   and the prices are the ones sellers showed. Every cut the open PRs decided, including a bench the lab may not
+   have, brings it back to the cap with about $100 to spare and nothing for shipping, which is $650 to $1,400
+   more.
 
 One more thing to do this week that costs nothing: ask the laser's seller to count the 30-day guarantee from the
 first power-up. On these dates the laser's power is first measured within days of the guarantee's end at best.
@@ -1253,4 +1335,5 @@ whoever rebuilds it.
 | `out/dk-*.jsonl`, `out/mouser-*.jsonl` | API reads, Dec 28 |
 | `out/vendor-reads-a.csv`, `out/vendor-reads-b.csv`, `out/vendor-notes-a.md`, `out/vendor-notes-b.md` | vendor-page reads, Dec 28, one row a list line, and the helpers' notes |
 | `out/vendor-reads-c.csv`, `out/vendor-notes-c.md` | the pages that refuse the runner, read through the lab's browser rig (third pass) |
-| `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns: a proposal, applied to nothing |
+| `checks/no_vendor_sellers.py`, `out/no-vendor-sellers.csv`, `out/no-vendor-sellers.md`, `out/vendor-notes-d.md` | a seller for each line with no vendor (a helper's reads of Dec 29, with its notes), recounted against the list; `out/dk-no-vendor-recheck.jsonl` and `out/mouser-no-vendor-recheck.jsonl` are my own re-read of 13 of its rows |
+| `checks/proposed_changes.py`, `out/jan4-changes-audit8.csv` | this audit's line changes in the list's own columns (147 rows): a proposal, applied to nothing |

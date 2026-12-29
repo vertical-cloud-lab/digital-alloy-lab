@@ -4,10 +4,12 @@ Does not import or run budget-35k's scripts. Reads, through git, PR 294's head (
 budget-35k/bought.csv; and each open PR's budget-35k/out/summary.json for its own headroom. Everything else is a
 labeled input below (Sterling's Dec 26 note, public prices read Dec 28, or this audit's line check).
 
-    python3 budget_check.py <repo checkout with the branches fetched> [line-check csv] [merge-estimate json] > out/budget.md
+    python3 budget_check.py <repo checkout with the branches fetched> [line-check csv] [merge-estimate json] \\
+        [no-vendor-sellers csv] > out/budget.md
 
 The line-check csv (line_check.py) gives the prices read on Dec 28; the merge-estimate json (merge_estimate.py)
-gives what the four open PRs add to and cut from the list, at the level of list lines.
+gives what the four open PRs add to and cut from the list, at the level of list lines. The no-vendor-sellers csv
+(a helper's read of Dec 29, recounted by no_vendor_sellers.py) gives a seller's price for the lines with no vendor.
 
 Amounts already paid are rounded to the nearest $100 in the output (the repo is public).
 """
@@ -20,6 +22,7 @@ import sys
 REPO = sys.argv[1]
 LINECHECK = sys.argv[2] if len(sys.argv) > 2 else None
 MERGE = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
+SELLERS = sys.argv[4] if len(sys.argv) > 4 else None
 HEAD = "499a3a4"
 CAP = 35000.0
 FT = "desktop-lpbf/fast-track/"
@@ -126,6 +129,26 @@ if LINECHECK:
             else:
                 delta_stay += d
 
+# The no-vendor lines at the price of the seller found for each (Dec 29). Only whole lines with a price, at
+# priorities 1 to 4, that no open PR cuts. PACK marks the lines where the difference is the smallest pack the
+# seller offers (100 ft of tube or sleeving, 1,500 ft of lacing tape, 25 ft of wire, six rolls of paper), which a
+# different seller could avoid; the rest is price.
+PACK = {209, 265, 289, 292, 312}
+nv_delta = nv_pack = 0.0
+nv_n = 0
+if SELLERS:
+    for r in csv.DictReader(open(SELLERS, newline="")):
+        i = int(r["list_line"])
+        j = jan4[i - 2]
+        if (not r["ext_usd"] or "one item" in r["proposed_vendor"].lower() or j["priority"][0] not in "1234"
+                or i in cut_lines):
+            continue
+        d = f(r["ext_usd"]) - ext(j)
+        nv_delta += d
+        nv_n += 1
+        if i in PACK:
+            nv_pack += d
+
 print("\n## Against the $35,000 cap\n")
 print("| | amount | running total | source |")
 print("|---|---|---|---|")
@@ -164,9 +187,12 @@ if MERGE:
 if LINECHECK:
     row(f"prices read Dec 28 against the list's, net, on lines that stay ({n_read} lines read)", delta_stay,
         "out/line-check.csv")
+if SELLERS:
+    row(f"the no-vendor lines at the price of the seller found for each on Dec 29, net ({nv_n} lines that stay; "
+        f"${nv_pack:,.0f} of it is the seller's smallest pack)", nv_delta, "out/no-vendor-sellers.md")
 mark("with what the machine needs and the list lacks")
 needs = run
-left = uncond + HDR + POWDER + (MERGE["adds_now_or_soon_usd"] if MERGE else 0.0) + delta_stay
+left = uncond + HDR + POWDER + (MERGE["adds_now_or_soon_usd"] if MERGE else 0.0) + delta_stay + nv_delta
 lo, hi = SHIP_LOW * left, SHIP_HIGH * left
 print(f"| shipping, tax and tariffs on what is left to buy | ${lo:,.0f} to ${hi:,.0f} | "
       f"${run + lo:,.0f} to ${run + hi:,.0f} (over by ${run + lo - CAP:,.0f} to ${run + hi - CAP:,.0f}) | "
