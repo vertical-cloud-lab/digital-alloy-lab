@@ -5,9 +5,12 @@ laser, the hurrySCAN 25, the f = 254 mm f-theta lens, the window stack and the b
 tensile bars, and what in this part of FT-1 could damage the laser or the head, hurt someone or cost a week?
 
 - **Audited:** PR 294's head `499a3a4` (`desktop-lpbf/fast-track/`), with PR 505 `59cf1d8` (written procedures),
-  PR 508 `c7437d4` (commissioning), PR 556 `6b4855a` (the scan controller's firmware and field calibration), PR 562
-  `85ab455` (build modules) and PR 653 `43c39a4` (scan controller) where they change this topic. All six heads
-  were at the commits the request lists.
+  PR 508 `c7437d4` (commissioning), PR 517 `4395741` (fab and shop plan), PR 556 `6b4855a` (the scan controller's
+  firmware and field calibration), PR 562 `85ab455` (build modules) and PR 653 `43c39a4` (scan controller) where
+  they change this topic, and PR 504 `cf54bf0` for the head plates' and collar's machine programs (F10). The
+  other heads the request lists (PRs 498, 500, 506, 510, 511 and 649) were searched for the same subjects and
+  change no finding. Every head the request names with a commit was still
+  at that commit when last checked (Dec 29, 01:16 UTC).
 - **Findings F1 to F11 were written cold,** before I opened the earlier reviews (`shop/rubber-duck-dec18.md`,
   `assumptions-audit/`, `ablation/`, `study-rev-a1/review/system/`); that version is commits `af26180a` and
   `5e7d202d` on this branch. Section 6 compares with the earlier reviews and lists what I changed here after
@@ -544,6 +547,10 @@ counts, in the step or the code that someone will run. Nothing else in this topi
   - `shop/out/jan4.csv`: the head-plate set (MK-09a, c, d, e, f, g) is on the Jan 4 list as drawn, about $900 of cut
     plates from two outside shops (11 pieces; the four MK-09c angle brackets are over half of it); the lens collar (MK-10c, 5.4 shop hours) and the tube (MK-10a) are BYU shop work
     due about Jan 7 (`shop/order-now.md`).
+  - PR 504 (cf54bf0, last changed Dec 18) carries the machine programs for the same parts
+    (`shop/programs/haas/`, MK-09a, c, d, e, f and g and MK-10c, posted Dec 17 from the drawings as they stand):
+    no slots for the mount's move, and the collar's Ø121.2 lens bore concentric with its outside (read from the
+    programs' own tool paths).
 - **What goes wrong:** the Jan 4 order buys the head's mount for a level head, three weeks before the date the
   earlier review set for drawing the tilt.
   - Turned 1° about the bed, the lens exit, 298 mm up, moves 298 × tan 1° = 5.2 mm toward −y (the README's own
@@ -591,7 +598,7 @@ counts, in the step or the code that someone will run. Nothing else in this topi
 - **Smallest fix:** decide before the Jan 4 order, and make the order match.
   - If the tilt is still wanted: add the slots for the 9 mm move to the MK-09 plates before they are ordered (it
     costs nothing at the cutter), and hold the collar (MK-10c) until its off-center bore is drawn. The tube's
-    center section and the window stack do not change.
+    center section and the window stack do not change. PR 504's programs for those parts are then posted again.
   - If FT-1 starts level: say so in the README and the process notes, order as drawn, and state which rule the
     first builds run under (the 30 mm rule, or the level-head figures accepted with the status bit watched). If it
     is the 30 mm rule, put it in `ftctl` (a second radius for marks above 50 W) and re-lay the rung programs and
@@ -1066,8 +1073,9 @@ Makers' documents, each read directly in the maker's own file (or an archived co
 
 - LINOS F-Theta-Ronar 4401-288-000-20 data sheet, Qioptiq/Excelitas, V4 2021.12 and V5 2025.09; Excelitas "Laser
   Material Processing" brochure (the optical-glass and fused-silica lens tables, the thermal focus shift page).
-- SCANLAB "hurrySCAN 20, hurrySCAN 25" data sheet, 08/2003 (archived copy of scanlab.de's file), and SCANLAB's
-  current hurrySCAN 25 product page. No manual for a 2003 head was found.
+- SCANLAB data sheets, each an archived copy of scanlab.de's own file: "hurrySCAN 25" (06/2002, as archived in
+  May 2003), "hurrySCAN 20, hurrySCAN 25" (08/2003, as archived in 2005) and the hurrySCAN family sheet (02/2012);
+  and SCANLAB's current hurrySCAN 25 product page. No manual for a 2003 head was found.
 - IPG "YLR Series" data sheet (collimators, 10-100 % tunability, 0-50 kHz modulation); "YLR-Series User Guide"
   P21-010078 rev. A, 2012, in a third-party copy (status bit 3, the back-reflection fault and the warranty's
   exclusions; found by a helper, and I read those passages myself).
