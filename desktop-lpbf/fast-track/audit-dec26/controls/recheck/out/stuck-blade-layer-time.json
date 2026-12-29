@@ -1,0 +1,14 @@
+{
+ "5": {
+  "result": "complete",
+  "mean_layer_s": 12.46,
+  "max_layer_s": 13.55,
+  "min_layer_s": 12.25
+ },
+ "1": {
+  "result": "complete",
+  "mean_layer_s": 13.56,
+  "max_layer_s": 13.6,
+  "min_layer_s": 13.55
+ }
+}

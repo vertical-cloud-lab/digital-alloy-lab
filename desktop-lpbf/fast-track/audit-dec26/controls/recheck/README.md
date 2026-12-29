@@ -124,6 +124,53 @@ Read in PR 508's `control/ftctl/commission.py` (c7437d4), with `Supervisor.wait_
   stopped, EMOFF, the stages stopped), as `run()` does for a build. The routines cannot be called bare from a
   Python prompt with the laser armed.
 
+## C-41, new: a blade held by a curled part on FT-1 as bought
+
+Found by the retry while it checked C-38's forces. Every figure below is on PR 510 at bda5bdc, joined with PR 556 by
+PR 556's `tests/pr510_join.py`, with `Config().now_set()` (the used X-LSM150A recoater, no camera, no spread check).
+
+What the code does:
+
+- The used stage has no encoder. `ZaberAxis.following_error_um()` returns None when `encoder.pos.error` can't be
+  read (`control/ftctl/hw/zaber.py:86-96`), `move()` samples only a value that isn't None, and the per-stroke load
+  check needs it, so no stroke is judged.
+- `now_set()` turns the camera and the spread check off (`config.py:595-605`).
+- What is left is the drift check: the stage goes to its Hall home sensor without resetting its position, and a
+  difference over `Rehome.stop_um` (50 um) is `STROKE_LOAD` (`supervisor.py:527-568`). It runs every
+  `Rehome.every_layers` layers, 5 by default and marked "estimate" (`config.py:544`), and in `_layer` it runs after
+  the return and before the plate step, the spread and the scan (`supervisor.py:1134`). A spread held at the curl is
+  therefore scanned before any check can see it.
+- With the run current capped at 0.6 (`config.py:550`) the stage slips steps at the curl, and the controller counts on
+  to the right park and reports the move done on time (the class's own docstring, `hw/sim.py:527-531`).
+- Both parks are set so the hopper on the carriage is clear of the beam (`config.py:149-152`). Held at the curl, the
+  carriage and the hopper are over the plate during the scan.
+
+The simulation (`stuck_blade.py`) uses PR 510's own model of this stage, `SimNoEncoderAxis.slip_next_um`, to lose
+60 mm of every spread from layer K0 on (the carriage stops at the curl), and counts the scan lists started while the
+carriage is held:
+
+| K0 | `every_layers` | Lists scanned with the carriage held | How the build stops | Output |
+|---|---|---|---|---|
+| 5 | 5 (PR 510's value) | 5 (layers 5 to 9) | `STROKE_LOAD` at layer 10 | `out/stuck-blade-k5-every5.json` |
+| 6 | 5 | 4 (layers 6 to 9) | `STROKE_LOAD` at layer 10 | `out/stuck-blade-k6-every5.json` |
+| 6 | 1 | 1 (layer 6) | `STROKE_LOAD` at layer 7 | `out/stuck-blade-k6-every1.json` |
+
+Rerun: `python stuck_blade.py /tmp/joined510 <K0> 60 <layers> [every_layers]`, with 12 layers for the first two rows
+and 8 for the third.
+
+The cost of checking every layer (`layer_time.py`, 20 layers of the synthetic program, `now_set()`): mean layer time
+12.46 s with every 5 layers, 13.56 s with every layer, about 1.1 s or 9 % more
+(`out/stuck-blade-layer-time.json`).
+
+The two ways it is known are the code read and the simulation. The rig's 56 fault cases had no held blade, and the
+repo's own `recoater_slip` fault slips 61 um, which the drift check catches at its next turn and which does not hold
+the carriage over the plate.
+
+Rated should-fix: at the least a scrapped part and a marked blade, and a remade blade or hopper part could cost a
+week. It is not rated must-fix, because what the beam does to the blade and hopper (and any light they send back) is
+not modeled. Smallest fix: `every_layers = 1` in `now_set()` for the first builds. To catch the blade before any
+scan, read a sensor at the right park before each list, or park the blade on its home side for the scan.
+
 ## The helpers' re-check of the other rows
 
 Two helpers, run at the same time, each re-read its rows against the files at the cited commits. Each was told not

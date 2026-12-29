@@ -1,0 +1,34 @@
+{
+ "control": "/tmp/joined510",
+ "every_layers": 1,
+ "run_current": 0.6,
+ "K0": 6,
+ "lost_mm_per_held_spread": 60.0,
+ "result": "fault",
+ "fault": [
+  "STROKE_LOAD",
+  "the recoater lost +60000.5 um (+19685.2 full steps) since its last home (layer 7): over 50 um. The blade slipped on something (a curled edge, spatter, a part st"
+ ],
+ "layers_scanned": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "lists_with_blade_at_curl": 1,
+ "layers_scanned_with_blade_at_curl": [
+  6
+ ],
+ "drift_readings_um": [
+  -1.1,
+  1.0,
+  0.8,
+  -0.7,
+  -0.0,
+  -0.2,
+  60000.5
+ ]
+}
