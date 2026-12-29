@@ -83,7 +83,8 @@ ledger topic is in [`dor.csv`](dor.csv).
   `shop/out/jan4.csv` L6 (priority C1, "order only if the Dec 18 order did not go through", Master Electronics,
   2 at $37.60; its note names a third vendor for the Dec 18 order), PR 294 `499a3a4`.
 - **What goes wrong:** they were not bought. A conditional line is easy to skip, and the scan head's 30-day
-  return window (from delivery on Dec 28) needs them for its incoming test.
+  return window needs them for its incoming test (the retry run's correction: eBay counts a late package's
+  window from its estimated delivery date, Dec 24, not from delivery on Dec 28, so about Jan 23; C-16).
 - **What does agree:** the model. Mean Well HDR-150-15, two in series, is named in 64 to 91 files on each of the
   fourteen heads. The only other 15 V supply named is the LRS-100-15 that `parts.csv` L6 says it was chosen over
   (Dec 10): `control/power-budget.csv` line 4, written by `control/make_tables.py` line 134, still labels the
