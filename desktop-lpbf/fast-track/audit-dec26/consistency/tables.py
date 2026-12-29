@@ -487,6 +487,9 @@ SECOND = {
 # Corrections to the two slices' rows after the at-source recheck of Dec 29 (reviews/recheck-at-source.csv): each is
 # (id, field, text as the slice wrote it, corrected text). The slices' own files keep what was first written.
 PATCH = [
+    # retry run, Dec 29: the head's eBay window counts from the estimated delivery date (C-16)
+    ("L03", "second_check", "The scan head's 30-day return window (delivery Dec 28) needs these supplies for its incoming test",
+     "The scan head's return window (about Jan 23 by eBay's rule for late packages, C-16) needs these supplies for its incoming test"),
     ("L01", "place_b", "(PR 294 499a3a4; a308c8c4, Dec 19); cooling/series.md header (1cef963d, Dec 19)",
      "(PR 294 499a3a4; cooling.csv af4cc85c and jan4.csv a308c8c4, Dec 19); cooling/series.md header (57e3c952, Dec 19)"),
     ("L02", "current", "Round 6 on PR 653, not ordered; the earlier order's cancellation was requested Dec 26",
