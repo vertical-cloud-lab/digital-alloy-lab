@@ -14,7 +14,8 @@ Reads (nothing here is fetched from the network):
                                               (a later row overrides an earlier one): the other seven audits, the
                                               open PRs' parts, what the round 6 board needs around it, and the
                                               requester's drops and holds.
-    shop/jan4-final/live-reads.csv            stock, price and lead re-read on Dec 29-30, keyed by line id.
+    shop/jan4-final/reads/*.csv               stock, price and lead re-read on Dec 29-30, keyed by line id (each file
+                                              says how it was read).
     shop/jan4-final/cap.json                  what is paid, the charge model and the cut menu.
 
 Writes shop/out/jan4-final.csv (every line with its status), jan4-carts.csv and jan4-carts.md (the lines to buy,
@@ -174,8 +175,11 @@ for r in read_csv(IN / "in" / "audit8-changes.csv"):
     m = re.search(r"list line (\d+)", r["note"].split(":")[0])
     if m:
         x = lines[f"L{int(m.group(1)):03d}"]
-        if (r["part_number"] or "").strip() != (x["part_number"] or "").strip():
+        if ((r["part_number"] or "").strip() != (x["part_number"] or "").strip()
+                or (r["vendor"].strip() and cart_vendor(r["vendor"]) != cart_vendor(x["vendor"]))):
+            # the Dec 28 page read was of the old part or seller: what audit 8 read of the new one is in its note
             x["part_changed"] = True
+            x.update(url="", stock="see the change note", lead="", read_by="audit 8")
         for k in ("vendor", "part_number", "qty", "price_each_usd", "need_by", "need_for"):
             if r[k].strip():
                 x[k] = r[k].strip()
@@ -232,25 +236,26 @@ for o in ops:
     x["changes"].append(f"{o['source'].strip()}: {o['note'].strip()}")
 
 # ---------------------------------------------------------------- today's reads
-live_path = IN / "live-reads.csv"
-live = read_csv(live_path) if live_path.exists() else []
+live = []
+for p in sorted((IN / "reads").glob("*.csv")):
+    live += [dict(r, _file=p.name) for r in read_csv(p) if r.get("how", "") != "not read"]
 for r in live:
     t = r["id"].strip()
     if re.fullmatch(r"L\d+", t):
         t = f"L{int(t[1:]):03d}"
     x = lines.get(t)
     if x is None:
-        raise SystemExit(f"live-reads.csv: no line {t}")
+        raise SystemExit(f"{r['_file']}: no line {t}")
     if r.get("part_number", "").strip() and r["part_number"].strip() != (x["part_number"] or "").strip():
-        # the read is of another part than the line now names: keep it out
-        raise SystemExit(f"live-reads.csv {t}: read of {r['part_number']!r}, the line names {x['part_number']!r}")
+        # the read is of another part than the line now names: it must not be shown as this line's read
+        raise SystemExit(f"{r['_file']} {t}: read of {r['part_number']!r}, the line names {x['part_number']!r}")
     for k in ("url", "stock", "lead"):
         if r.get(k, "").strip():
             x[k] = r[k].strip()
     if r.get("price_each_usd", "").strip():
         old = num(x["price_each_usd"])
         new = num(r["price_each_usd"])
-        if old is not None and new is not None and abs(old - new) > 0.005:
+        if old is not None and new is not None and abs(old - new) > 0.005 * max(old, 1):
             x["changes"].append(f"re-read {r['read_utc'][:10]}: ${new:,.2f} each, was ${old:,.2f}")
         x["price_each_usd"] = r["price_each_usd"].strip()
     x["read_utc"] = r["read_utc"].strip()
