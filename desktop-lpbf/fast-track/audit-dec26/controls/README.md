@@ -146,6 +146,25 @@ work. **Should-fix:** would cost a week or about $500. **Later:** everything els
 | C-36 | The screw piston's bench settings and smaller sketch items (`piston/piston-firmware-vs-driver.md` L1 to L10, S2). As written, `ALM_ACTIVE_LOW 1` latches an alarm as soon as the driver is enabled, if the unit's alarm output is as the maker's 2019 data sheet describes (low impedance when healthy). The driver ships at 1600 pulses a turn and the config assumes 4000, so every move would be 2.5 times too long until the DIP switches are set. The piston and the scan controller both default to `/dev/ttyACM0`, and the piston's driver asks for no identity. One bad frame from the scale at the moment of a status request ends the build (`STAGE_FAULT` is not a fault that holds). The count stays "homed" after the motor has been freed. The home switch is normally open, so a broken wire lets the home run into the bottom stop. The driver is fed at 48 V, the maximum in its data sheet. | New. The sketch's header lists the ALM and switch levels as bench checks; it has not been run on hardware |
 | C-39 | The scan driver's retries cannot save a list. It waits 0.25 s for a reply before it sends again and holds the link's lock while it waits, so the 20 Hz status thread waits behind it; the board's host watchdog is 250 ms. One lost or late reply while a list runs therefore ends the layer with `HOST_TIMEOUT` (calculated from `hw/xy2.py:938`, `:990-1002` and `xy2_core.c:868`, 6b4855a; not run, because the rig's driver waits on the wall clock). USB itself resends damaged packets, so this needs a stalled program or a dropped reply to happen. A reply wait of about 60 ms would let two retries fit. | New, suspected |
 
+## Controls checks for the units that arrived Dec 28
+
+The laser, the scan head, the trace analyzer and the used Zaber stage were due Dec 28. These are bench steps from
+the findings above, gathered so that they can be done while each unit is inside its return window. None of them
+needs `ftctl` to drive anything.
+
+| Unit | Check, before it is joined to anything else | Finding |
+|---|---|---|
+| Laser (YLR-400-SM-EOS, 2015) | Find its RS-232 baud and port: the io-list itself says "EOS baud and port to check" (`control/io-list.csv` L-07). Read `STA` with no emission and look at bit 6, which IPG's 2015 guide calls reserved and `ftctl` treats as a fault. Measure the modulation input's level and load before J3 is ever plugged in. Note which pins carry Error/Ready, PS Active and emission | C-22, C-27, C-16c |
+| Scan head (hurrySCAN 25, 2003) | Do not plug it in until both ±15 V rails have been set with the head unplugged and scoped at its plug (the HDR's trimmer reaches 18 V; the head's limit is 16.5 V). Measure the field scale before any powered beam | C-19, C-21 |
+| Trace analyzer (Series 3000, used) | Read the range code, a letter in the model number on its label (manual §1.2), and set a fixed range on the front panel (§5.2.6.1); set `ftctl`'s scale to it. Remove any jumper across terminals 12 and 13: the manual says to short the 4-20 mA output when it is not used, so a used unit may arrive with it shorted, which `ftctl` reads as a lost signal (manual §2.2.4, p. 9). Set the alarm relays' fail-safe switches, which are off from the factory. Keep the cell out of room air | C-20 |
+| Used Zaber X-LSM150A | Connect it through the X-USBDC and read its firmware version. `ftctl`'s driver speaks Zaber's ASCII protocol at 115,200 baud, so if it does not answer, its last owner may have left it in Binary or at another baud; Zaber Launcher can switch it back (suspected; not seen on the unit). Run `detect_devices()` once with the Pi offline, or set a local device database | C-34 |
+
+Added by the retry on Dec 29:
+
+| # | Finding | Label |
+|---|---|---|
+| C-40 | Requests on any connection hold off the I/O node's 5 s heater watchdog. The node keeps one `last_request` time, and `_Handler.handle` calls `node.touch()` for every request on every connection (`control/ftctl/hw/pinode.py:118-127`, `:159`, 6b4855a). So a second client that polls the node, such as a status page or a second `ftctl` session left open, keeps `HEAT_EN` on after the supervisor has died. The first run's own check measured it and noted it without reporting it: `HEAT_EN` was still high 6.5 s after the supervisor's connection went quiet, while a second connection sent a request every 0.5 s (`harness/out/pinode.json`). I reran that check (the same 15 results) and read the code. Fix: let the watchdog follow the connection that last switched `HEAT_EN` on, or count only `set` requests. The node listens on 127.0.0.1 by default (`:277`), which is right: its commands have no authentication, so it should stay there, or on a direct link | New |
+
 ## Found fine
 
 Simulated on the rig unless it says otherwise.

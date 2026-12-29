@@ -46,7 +46,7 @@ bash setup.sh                                             # work trees, /tmp/ven
 PY=/tmp/venv/bin/python
 P=/tmp/wt/pr556/desktop-lpbf/fast-track/process/out
 $PY run_build.py $P/build_first_coupons_15mm.npz full-coupons-pr556            # the committed build, all layers
-$PY run_build.py $P/build_first_coupons_15mm.npz new-board-pr556 --flash new --layers 0 1 2
+$PY run_build.py $P/build_first_coupons_15mm.npz new-board-pr556 --flash new --layers 3
 $PY scan_programs.py                                      # every layer of the four programs, Python and C rules
 $PY scan_programs_by_hand.py                              # the same count from the files' arrays alone
 $PY faults.py                                             # every fault case on PR 556 (about 5 min on 4 cores)
