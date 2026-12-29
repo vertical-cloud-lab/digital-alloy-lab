@@ -33,3 +33,8 @@ C-40. The relief cap's screw holes (PR 506 relief-cap; relief-body's 3 x M3 on D
 
 C-41. The back panel's earth stud E1 against the panel's own mounting studs
   panel stud at panel (21.46, 21.46) (all four are 21.46 from both edges); E1 at (20.0, 20.0): 2.06 mm apart; E1's D4.2 drill reaches 4.16 mm from the stud's center, inside the panel's own D12.7 stud hole (r 6.35) and under its D18.9 flange nut
+
+Found consistent: the relief pallet's weight against its set point (PR 506 relief-pallet and relief-body)
+  130 g on D33 (855.3 mm2): 14.91 mbar; the drawing says 14.9 (and 8.7 g a mbar: 8.72 g)
+  161 g on D33 (855.3 mm2): 18.46 mbar; the drawing says 18.5 (and 8.7 g a mbar: 8.72 g)
+  on the bore's D32 alone it would be 19.6 mbar for 161 g: the drawing uses the land's mean, which is the usual choice for a flat seat

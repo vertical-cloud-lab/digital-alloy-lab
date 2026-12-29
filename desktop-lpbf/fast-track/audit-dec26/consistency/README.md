@@ -1029,6 +1029,18 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   and takes its units from Zaber's library, and the stage's 48 V supply and USB lead are on the bought list
   (checked Dec 29). The made parts named for the "X-LSM150B" are a naming matter only; the encoder version the
   CAD names (-E03) may be longer at the motor end, which I did not check.
+- **PR 506's relief pallet against its set point** (retry run): 161 g on the seat's land, taken at its mean
+  Ø33, lifts at 18.46 mbar and 130 g at 14.91, as the drawing says (8.7 g a mbar). Taken on the bore's Ø32 alone
+  it would be 19.6 mbar, so the relief's real lift point is worth setting on the bench, as C-01d asks
+  ([`checks/pr506_drawings.py`](checks/pr506_drawings.py)).
+- **Five later rows re-read at source** (retry run; the at-source recheck had covered only the must-fix and
+  should-fix rows): C-03 (`config.py` lines 153-154: 40 and 104 mm/s), C-09 (`parts.csv` S2: three pairs,
+  ">950-1080 nm"; `execution-plan.md` line 232: two pairs, "950 - 1070 nm"), C-11 (PR 510 `control/README.md`
+  line 1141: 5 mbar in 10 min at +10 mbar), C-14 (`config.py` line 19: 5 L/min; PR 506 `GAS.md` line 55: 2 L/min)
+  and E-10a (PR 653 `round6/design.py` line 409: "10 Hz or more"; PR 556 `PROTOCOL.md` line 61: 20 Hz). All as
+  stated.
+- **The keep-out rule (C-22) re-read at source** (retry run): PR 294 `process/README.md` lines 611-614, "30 mm or
+  more from the lens axis"; `control/ftctl/config.py` line 279 on PRs 294 and 556, `r_min_mm: float = 15.0`.
 
 ## Could not check
 
@@ -1056,7 +1068,8 @@ without resolving in between gives 138, with the same four clean PRs. PR 294 int
   (575, 100) lands over the cabinet table's side rail (the helper's estimate: 11 mm of the hole over it; the
   gland is not chosen), and where the beam-tube key arm's base sits against the +y toggle clamp on the
   half-shell (not drawn). The five gas-panel brackets are fine if they are cut from the 2 x 2 in. angle on the
-  list (B0540), which PR 506's drawings do not name.
+  list (B0540), which PR 506's drawings do not name. Not checked at all: the cabinet's right side, the gas panel
+  plate and the tube's 67L075 saddles.
 - PRs outside the list that also target PR 294. The retry run surveyed nine of them (561 and 564 were read as
   reviews): heads fetched at 02:41 UTC, files listed against each one's merge base with PR 294, and a trial merge
   of each into PR 294's head with `git merge-tree`.

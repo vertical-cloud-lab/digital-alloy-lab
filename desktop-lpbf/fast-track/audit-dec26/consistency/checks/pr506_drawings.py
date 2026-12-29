@@ -194,4 +194,17 @@ for sx in studs[:1]:
         f"{dist:.2f} mm apart; E1's D{e1_drill} drill reaches {dist + e1_drill / 2:.2f} mm from the stud's center, "
         f"inside the panel's own D{stud_hole_d} stud hole (r {stud_hole_d / 2:.2f}) and under its D{nut_d} flange nut")
 
+# ---------------------------------------------------------------------------------------------------------------------
+say()
+say("Found consistent: the relief pallet's weight against its set point (PR 506 relief-pallet and relief-body)")
+g = 9.80665
+land = (32.0, 34.0)                                   # relief-body: 'land D32/D34, 2 high' under the pallet
+a_mean = math.pi * (sum(land) / 2 / 2) ** 2           # the seat taken at the land's mean diameter, D33
+for m_g, stated in ((130.0, 14.9), (161.0, 18.5)):
+    p_mbar = m_g / 1000 * g / (a_mean * 1e-6) / 100
+    say(f"  {m_g:g} g on D{sum(land) / 2:g} ({a_mean:.1f} mm2): {p_mbar:.2f} mbar; the drawing says {stated} "
+        f"(and 8.7 g a mbar: {a_mean * 1e-6 * 100 / g * 1000:.2f} g)")
+say("  on the bore's D32 alone it would be %.1f mbar for 161 g: the drawing uses the land's mean, which is the "
+    "usual choice for a flat seat" % (0.161 * g / (math.pi * 16.0 ** 2 * 1e-6) / 100))
+
 print("\n".join(out))
