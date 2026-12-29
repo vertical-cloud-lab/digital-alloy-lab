@@ -1,0 +1,22 @@
+profile,group,piece,qty,cut_length_mm,modeled_mm,end_taps_in_117_EB,note
+30-3030,Scan-head frame,"base rail, along x",2,580.0,580.0,,
+30-3030,Scan-head frame,"support rail, along x",2,580.0,580.0,,
+30-3030,Scan-head frame,"base cross member, along y",2,236.7,236.7,,"sets the rail spacing, 266.7 mm, which is the box's hold-down pattern"
+30-3030,Scan-head frame,support post,4,148.0,148.0,,
+30-3030,Scan-head frame,cross-beam,2,475.0,475.0,,
+30-3030,Scan-head frame,"side diagonal, left",1,389.5,389.5,"M8 x 1.25, both ends",the bill of materials rounds it to 389.6
+30-3030,Scan-head frame,"side diagonal, right",1,439.8,439.8,"M8 x 1.25, both ends",
+30-3030,Scan-head frame,back knee brace,2,61.1,61.1,"M8 x 1.25, both ends (tap through)",two 31.75 mm taps meet in a 61 mm piece
+30-3030,Cabinet table,front leg,2,369.9,369.9,"M8 x 1.25, bottom end",
+30-3030,Cabinet table,cross-bar,1,688.0,688.0,,the cabinet's bottom bolts to it
+30-3030,Cabinet table,"side rail, long",1,197.1,197.1,,
+30-3030,Cabinet table,"side rail, short",1,168.5,168.5,,
+30-3030,Cabinet table,stub,1,61.6,61.6,,
+30-3030,Cabinet stand,upright,2,1039.5,1039.5,"M8 x 1.25, bottom end",
+30-3030,Cabinet stand,tie bar,2,427.2,427.2,,the list's line says 427
+30-3030,Fiber mast,mast,1,1124.0,1124.0,"M8 x 1.25, foot",
+30-3030,Fiber mast,boom,1,443.0,443.0,,
+30-3030,Fiber mast,drop,1,694.1,694.1,,
+30-3030,Fiber mast,drop-to-mast tie,1,183.0,183.0,,
+45-4545,Scan-head frame,front post,2,778.2,753.2,"M12 x 1.75, bottom end",stands on its foot plate; cut 25 mm long (audit 2 M-15); trim at assembly if it is in the way
+45-4545,Scan-head frame,back post,2,586.0,561.0,,stands on the support rail; cut 25 mm long (audit 2 M-15); trim at assembly if it is in the way

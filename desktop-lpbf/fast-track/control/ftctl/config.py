@@ -327,7 +327,12 @@ class ScanField:
 # passes its bed (the Ø40 needs Ø40; the T3 blanks 104 x 45 mm, Ø113.3 round their centre).
 _T3_RECT = (-52.0, 52.0, -14.0, 31.0)
 FIELDS = {
-    ("S2", None): ScanField("S2", None, 62.1, "the dump's aperture, Ø66.3 (EKSMA 990-0820)"),
+    # S2: this Ø62.1 was sized for the mouth of the EKSMA dump (Ø66.3), which was not bought. It is kept as the field of
+    # S2's calibration grid (PR 556's 's2cal' bed takes its diameter from here). It is NOT a limit for lists aimed into
+    # the Kentek dump that was bought: its lens has a 5.4 mm clear aperture, so the power check's list needs its own
+    # limit, a circle of 1 mm or less about the lens's center (FT-1 audit 1 C-08a, C-08c; the builder is on PR 508).
+    ("S2", None): ScanField("S2", None, 62.1, "S2's calibration field (not the Kentek dump, which takes a circle of "
+                                              "1 mm or less on the lens's center)"),
     ("FT-0", "d40"): ScanField("FT-0", "d40", 106.0, "the cover-slide holder, Ø92", area=("circle", 39.8)),
     ("FT-1", "t3"): ScanField("FT-1", "t3", 120.3, "the cover-slide holder, Ø92",
                               center=((_T3_RECT[0] + _T3_RECT[1]) / 2, (_T3_RECT[2] + _T3_RECT[3]) / 2),

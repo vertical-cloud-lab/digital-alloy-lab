@@ -226,7 +226,7 @@ bigger bed is refused.
 
 | State, bed | Round field | Set by | Bed |
 |---|---|---|---|
-| S2 | Ø62.1 about (0, 0) | the dump's aperture, Ø66.3 (EKSMA 990-0820) | none: the beam goes into the dump |
+| S2 | Ø62.1 about (0, 0) | S2's calibration grid. It was sized for the EKSMA dump's Ø66.3 mouth; that dump was not bought, and the Kentek's lens takes only a circle of 1 mm or less on its center, which is the power check's own limit to set (audit 1 C-08c) | none |
 | FT-0, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
 | FT-1, T3 | Ø120.3 about (0, 8.5) | the cover-slide holder, Ø92 | the three blanks: x −52..52, y −14..31 |
 | FT-1, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
@@ -327,7 +327,8 @@ and the box at +13 mbar, so every joint leaks argon out, not air in. The two arg
   `h2o_fp_C` in the log). While armed, a frost point over `h2o_warn_fp_C` (−62 °C, about 10 ppm) logs H2O_HIGH. It
   is a warning, not an interlock, until A/B builds set a limit. The O₂ start (1000 ppm) and trip (1500 ppm)
   thresholds don't change.
-- **BLOWER** is a ninth relay output on GPIO 6, the last free pin (`io-list.csv` G-10). Its coil is fed through K4's
+- **BLOWER** is a ninth relay output (`io-list.csv` G-10). The Pi has no pin left for it since GPIO 6 took LIMIT_OK
+  (the pin map in §4), so fitting the loop needs a relay output from elsewhere first. Its coil is fed through K4's
   NO1, like the argon valves, and through the box pressure switch (G-12). So the room O₂ alarm stops it, and so does a
   box that can't hold +2 mbar (a hose off, the lid open), without the Pi. With no GPIO left, the two switches reach
   spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK (G-11, the nozzle's differential pressure) on
@@ -469,13 +470,18 @@ available fault current.
 | POWER | 4 | laser mains, scan head ±15 V, Zaber supply |
 | CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
-**Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
+**Pi 5 pin map** (BCM; the MCC HATs use GPIO 8-11, 12, 13 and 26, and the MCC 128 also 16 and 20, its reset and its
+interrupt in MCC's library, `lib/mcc128.c`; `pinode.HAT_PINS` lists them and a test keeps every signal off them):
 - outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24
-  (a changeover relay: its NC contact brakes the motor, §1.5),
-  HEAT_EN 25, LEDS 4, BEACON 18, and with the loop (§1.6) BLOWER 6, the last free pin;
-- opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
-  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`), SIGN_LIT 5 (#412: the optional lit
-  door sign's interlock relay, read only with `Config.door_sign = True`; one 16-channel opto board now);
+  (a changeover relay: its NC contact brakes the motor, §1.5), HEAT_EN 25, LEDS 4, BEACON 18;
+- opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 5, LASER_READY 19, LIMIT_OK 6,
+  ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`); one 16-channel opto board.
+  LASER_EMISSION and LIMIT_OK were on GPIO 16 and 20 until the Dec 26 audits (audit 7 C-14, audit 6 E2): a field
+  input pulled high on GPIO 16 can hold the MCC 128 in reset;
+- no pin is left for the two options FT-1 was not bought with. The lit door sign's SIGN_LIT (#412, was GPIO 5) reads
+  False; to fit the sign, bring its relay contact to a spare MCC 128 channel through a 33k/10k divider, add
+  `"SIGN_LIT": 6` to `pinode.DI_CHANNELS` and set `Config.door_sign = True`. The loop's BLOWER (§1.6, was GPIO 6) can
+  only be switched off from this node, and needs a relay output from elsewhere before the loop is fitted;
 - with the loop, two contacts on spare MCC 128 channels through 33k/10k dividers: LOOP_FLOW_OK ch 3, BOX_P_OK ch 4;
   and the dew-point transmitter's 4-20 mA on ch 5.
 
@@ -525,7 +531,12 @@ no latency and is too slow for in-layer control. Both step responses are measure
 5. Connect the RTC5's LASERON and ANALOG OUT1 and run a test list with the key off; scope both to check levels and the
    laser delays.
 6. First light (`commission.focus_ladder`): 50 W, 5 mm lines 8 mm off the field centre on an anodised or bead-blasted
-   plate, one line per plate height from -1 to +1 mm (Edison round 2), still in the closed box.
+   plate, one line per plate height (Edison round 2), still in the closed box. The heights run from -8 mm to +8 mm
+   about the powder plane in 1 mm steps, as far as the piston reaches (+4 mm with the build start at 15.5 mm): the
+   beam's Rayleigh range is 3.9 mm, so the old -1 to +1 mm ladder could not show where the focus is (audit 3 F3,
+   Dec 26). Read each line's width under a microscope and give them to `commission.fit_focus`: it passes when the
+   focus is within 1 mm of the powder plane, and otherwise says which way to move the head. Run it cold, and again
+   straight after five minutes of hatching, with the window and the cover slide in.
 
 **Scan head on arrival:**
 - check the POWER IN pins against SCANLAB's sheet by continuity first: -15 V on 1, 2, 6; GND on 3, 7, 8; +15 V on

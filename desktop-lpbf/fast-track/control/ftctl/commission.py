@@ -2,6 +2,9 @@
 
 - focus_ladder: first light. Short lines at ~50 W on an anodised or bead-blasted plate, off the field centre (so a
   back-reflection travels back off-axis), one line per plate height (Edison round 2: first powered tests ~50 W).
+  The heights run 8 mm either side of the powder plane in 1 mm steps, as far as the piston reaches (FT-1 audit 3 F3:
+  the beam's Rayleigh range is about 3.9 mm, so the old ladder of -1 to +1 mm showed five lines that look alike).
+  fit_focus turns the lines' measured widths into the focus's height and a pass or fail.
 - hot_piston_test: 10 full strokes at 200 C, then the stall margin: the stroke repeated at falling motor run current
   until it stalls (Zaber flag FS). Thrust scales with current, so the lowest current that still moves the piston
   gives the hot O-ring drag plus the plate's weight, against the X-VSR20A's 100 N continuous thrust.
@@ -33,11 +36,57 @@ def ladder_layer(P_W: float = 50.0, v_mm_s: float = 500.0, x0: float = 8.0, y: f
     return Layer(index, 0.0, segs, np.array([P_W]), np.array([v_mm_s]), np.zeros(1, np.uint8), np.zeros(1, np.uint8))
 
 
-def focus_ladder(sup, dz_mm=(-1.0, -0.5, 0.0, 0.5, 1.0), P_W: float = 50.0, v_mm_s: float = 500.0,
+FOCUS_SPAN_MM = 8.0     # the ladder reaches this far either side of the powder plane: about two Rayleigh ranges
+FOCUS_STEP_MM = 1.0
+FOCUS_TOL_MM = 1.0      # pass mark: the fitted focus within this of the powder plane (the spot is then within 3.3 %)
+
+
+def focus_heights(motion, span_mm: float = FOCUS_SPAN_MM, step_mm: float = FOCUS_STEP_MM) -> tuple:
+    """Plate heights for the focus ladder, in mm from the build-start height (+ is up, toward the lens): every
+    step_mm over +/- span_mm, less the heights the piston cannot reach."""
+    n = int(round(span_mm / step_mm))
+    lo = motion.piston_min_mm - motion.piston_build_start_mm
+    hi = motion.piston_travel_mm - motion.piston_build_start_mm
+    return tuple(z for z in (i * step_mm for i in range(-n, n + 1)) if lo <= z <= hi)
+
+
+def fit_focus(dz_mm, widths_um, tol_mm: float = FOCUS_TOL_MM) -> dict:
+    """Where the focus is, from the measured widths of the ladder's lines (read under a microscope, to 5 um or
+    better). A Gaussian beam's width follows w^2 = w0^2 (1 + ((z - z0) / zR)^2), a parabola in z, so a least-squares
+    parabola through width^2 gives the focus height z0, the narrowest width and the Rayleigh range.
+
+    focus_mm is in the ladder's own heights: + means the narrowest line was burned with the plate above the powder
+    plane, so the focus sits that far above the plane and the head has to come down by as much. ok is True when the
+    focus lies inside the ladder and within tol_mm of the powder plane."""
+    z = np.asarray(list(dz_mm), float)
+    w2 = np.asarray(list(widths_um), float) ** 2
+    if z.shape != w2.shape or len(z) < 5 or float(np.ptp(z)) < 4.0:
+        raise ValueError("fit_focus needs one width per height, at five or more heights spread over 4 mm or more: "
+                         "the lines of a shorter ladder look alike (Rayleigh range about 3.9 mm)")
+    c, b, a = (float(v) for v in np.polyfit(z, w2, 2))
+    if c <= 0:
+        return dict(ok=False, focus_mm=float("nan"), inside=False, waist_um=float("nan"), rayleigh_mm=float("nan"),
+                    why="the widths do not open out on both sides: the focus is outside the ladder")
+    z0 = -b / (2 * c)
+    w0sq = a - b * b / (4 * c)
+    inside = bool(z.min() <= z0 <= z.max())
+    ok = inside and abs(z0) <= tol_mm
+    why = ("" if ok else f"the focus is {abs(z0):.1f} mm {'above' if z0 > 0 else 'below'} the powder plane: move the "
+           f"head {'down' if z0 > 0 else 'up'} by that much and run the ladder again" if inside
+           else "the narrowest line is at the ladder's end: the focus is outside it")
+    return dict(ok=ok, focus_mm=z0, inside=inside, waist_um=math.sqrt(w0sq) if w0sq > 0 else float("nan"),
+                rayleigh_mm=math.sqrt(w0sq / c) if w0sq > 0 else float("nan"), why=why)
+
+
+def focus_ladder(sup, dz_mm=None, P_W: float = 50.0, v_mm_s: float = 500.0,
                  x0: float = 8.0, pitch: float = 1.5) -> List[dict]:
     """One 5 mm line per plate height, stacked in y, starting x0 mm off the field centre. The plate must be bare
-    (no powder); the supervisor must be armed (READY)."""
+    (no powder); the supervisor must be armed (READY). With no heights given it uses focus_heights: -8 to +8 mm in
+    1 mm steps, as far as the piston reaches. Measure each line's width and give them to fit_focus."""
     m, mo = sup.m, sup.cfg.motion
+    if dz_mm is None:
+        dz_mm = focus_heights(mo)
+    dz_mm = tuple(float(z) for z in dz_mm)
     out = []
     for i, dz in enumerate(dz_mm):
         sup.move(m.piston, mo.piston_build_start_mm + dz, mo.piston_step_speed)
@@ -52,7 +101,8 @@ def focus_ladder(sup, dz_mm=(-1.0, -0.5, 0.0, 0.5, 1.0), P_W: float = 50.0, v_mm
             raise Fault(Code.RTC_ERROR, "ladder line overran", sup.clock.now())
         out.append(dict(dz_mm=dz, y_mm=float(lay.segs[0, 1]), P_W=P_W, energy_J=planned["energy_J"]))
     sup.move(m.piston, mo.piston_build_start_mm, mo.piston_step_speed)
-    sup.log.event("commission", "FOCUS_LADDER", f"{len(out)} lines at {P_W:.0f} W, x0 = {x0} mm")
+    sup.log.event("commission", "FOCUS_LADDER", f"{len(out)} lines at {P_W:.0f} W, x0 = {x0} mm, plate heights "
+                  f"{min(dz_mm):+.1f} to {max(dz_mm):+.1f} mm about the build start")
     return out
 
 

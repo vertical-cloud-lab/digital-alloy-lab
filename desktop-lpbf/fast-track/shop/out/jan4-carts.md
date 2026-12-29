@@ -2,7 +2,7 @@
 
 Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 414 lines), audit 8's change file and the operations in `shop/jan4-final/ops.csv`. Every line and its status is in `jan4-final.csv`; this page is the lines to buy. Nothing here has been ordered.
 
-- **To buy: 348 lines, about $19,210 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
+- **To buy: 348 lines, about $19,250 of goods**, in 58 vendor carts. Shipping, tax and tariffs are in `jan4-cap.md`.
 - Not in the carts: 26 conditional lines ($9,530), 60 on hold ($6,390), 30 with no orderable part yet ($2,150, estimates), 29 dropped and 11 from PSC stock. Each vendor's section lists its own below the cart.
 - Stock, price and lead: 306 of the lines to buy were re-read on Dec 29-30; 12 carry audit 8's read of Dec 28-29; 30 have no read (made pieces, estimates and lines with no seller).
 - **Order by** is the last day an approved line still arrives in time (the list's schedule, middle case, high lead). Everything can go in on Jan 4; a date after Jan 4 only says how long that line can wait.
@@ -16,7 +16,7 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 | [Brennan Industries](#brennan-industries) | 7 | $1,287 | Jan 8 |
 | [80/20 Inc.](#8020-inc) | 13 | $1,218 | Jan 4 |
 | [MSC Industrial Supply](#msc-industrial-supply) | 14 | $678 | Jan 6 |
-| [Speedy Metals](#speedy-metals) | 23 | $609 | Jan 4 |
+| [Speedy Metals](#speedy-metals) | 23 | $654 | Jan 4 |
 | [Uline](#uline) | 8 | $601 | Jan 15 |
 | [JLCPCB](#jlcpcb) | 1 | $580 | Jan 4 |
 | [Swagelok](#swagelok) | 7 | $568 | Jan 8 |
@@ -99,8 +99,8 @@ Built by `shop/jan4_final.py` from the list as committed (`shop/out/jan4.csv`, 4
 
 Not in this cart yet:
 
-- **HOLD** `L079` 30-3030 x 12520 (about $227): 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length (stand uprights 2 x 103…. Decision: how the Wiegmann sits on the frame (needed by Sun Jan 3). Then send 80/20 the per-piece cut list.
-- **HOLD** `L082` 45-4545 x 2629 (about $106): 80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20 (gantry posts). Decision: how the Wiegmann sits on the frame (needed by Sun Jan 3), with the cut list.
+- **HOLD** `L079` 30-3030 x 12520 (about $227): 80/20 30-3030 T-slot profile, 30 x 30 mm, cut to length: 30 pieces for the scan…. Decision: how the Wiegmann sits on the frame (needed by Sun Jan 3). Then send 80/20 the per-piece cut list.
+- **HOLD** `L082` 45-4545 x 2729 (about $110): 80/20 45-4545 T-slot profile, 45 x 45 mm, cut to length by 80/20: gantry posts…. Decision: how the Wiegmann sits on the frame (needed by Sun Jan 3), with the cut list.
 
 ## Additive Plus
 
@@ -888,7 +888,7 @@ Not in this cart yet:
 
 ## Speedy Metals
 
-23 lines, about $609.
+23 lines, about $654.
 
 | part number | qty | each | line | order by | holds up | item | stock and lead (read) |
 |---|---:|---:|---:|---|---|---|---|
@@ -904,8 +904,8 @@ Not in this cart yet:
 | [p-2467](https://www.speedymetals.com/p-2467-x.aspx) | 3 | $4.80 | $14 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum round bar, extruded, 2-1/2 in. diameter, cut to length `L039` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [p-2501](https://www.speedymetals.com/p-2501-x.aspx) | 13 | $2.80 | $37 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum square bar, extruded, 1-3/4 in., cut to length `L040` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [p-2505](https://www.speedymetals.com/p-2505-x.aspx) | 3 | $5.80 | $17 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum square bar, extruded, 2-1/2 in., cut to length `L041` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
-| [p-2507](https://www.speedymetals.com/p-2507-x.aspx) | 2 | $11.30 | $23 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length `L042` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
-| [p-4630](https://www.speedymetals.com/p-4630-x.aspx) | 5 | $4.50 | $22 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length `L043` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
+| [p-2507](https://www.speedymetals.com/p-2507-x.aspx) | 4 | $11.30 | $45 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6511 aluminum square bar, extruded, 3-1/2 in., cut to length `L042` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
+| [p-4630](https://www.speedymetals.com/p-4630-x.aspx) | 10 | $4.50 | $45 | Jan 4 | 117 EB's stock for the pieces mad… | 6061-T6 aluminum round tube, 4 in. OD x 0.250 in. wall (3.500 in. ID), cut to length `L043` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [pc-4469](https://www.speedymetals.com/pc-4469-8276-x.aspx) | 11 | $0.61 | $7 | Jan 4 | 117 EB's stock for the pieces mad… | 304 stainless steel round tube, annealed, 1/2 in. OD x 0.035 in. wall (0.430 in. ID), cut… `L044` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [p-2186 (24 in.)](https://www.speedymetals.com/p-2186-x.aspx) | 1 | $13 | $13 | Jan 4 | 117 EB's stock (pieces for gas pa… | 6061-T6511 aluminum angle, 2 x 2 x 1/8 in., 24 in.: the valve brackets and the trace-cell… `L046` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |
 | [p-2198 (12 in.)](https://www.speedymetals.com/p-2198-x.aspx) | 1 | $16.60 | $17 | Jan 4 | 117 EB's stock (pieces for gas pa… | 6061-T6511 aluminum angle, 2 x 2 x 1/4 in., 12 in.: the panel's two feet `L047` | no stock text on the page (an order form is shown for every length);… (the seller's page (browser rig), Dec 29) |

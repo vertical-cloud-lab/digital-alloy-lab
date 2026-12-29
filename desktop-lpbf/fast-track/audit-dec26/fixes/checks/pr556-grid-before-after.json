@@ -1,7 +1,7 @@
 {
  "what": "Audit 3's own check of F14 (its pr556_grid_run.py, unchanged) on PR 556's control folder at 6b4855a3, before and after patches/pr-556/0001-calibration-grid-keep-out.patch: the grid as calibration.md step 2 builds it, asked of the supervisor's back-reflection rule and loaded to the simulated controller on the s2cal bed.",
  "tests": {
-  "before": "586 passed, 25 skipped (PR 556's control tests in a copy holding only control/ and process/out)",
+  "before": "610 passed, 1 skipped (PR 556's control tests in a clean full checkout of 6b4855a3; 821 s)",
   "after": "612 passed, 1 skipped (the same tests in a full checkout with the patch, 2 of them new)"
  },
  "before": {

@@ -9,16 +9,16 @@
   "STOCK": 11
  },
  "goods_usd": {
-  "BUY": 19209.67,
+  "BUY": 19254.82,
   "ONLY IF": 9534.1,
-  "HOLD": 6389.76,
+  "HOLD": 6393.78,
   "PICK": 2153.97,
   "DROP": 2338.84,
   "STOCK": 0
  },
  "carts": 58,
  "a8_new_lines": 39,
- "ops": 180,
+ "ops": 184,
  "live_reads": 359,
  "buy_reread_today": 306,
  "buy_read_by_audit8": 12,
@@ -71,7 +71,7 @@
   "SendCutSend": 125.5,
   "Sigma-Aldrich": 354.51,
   "Simpson Strong-Tie": 134.9,
-  "Speedy Metals": 609.17,
+  "Speedy Metals": 654.32,
   "Staples": 41.29,
   "StepperOnline": 51.96,
   "Swagelok": 568.0,
