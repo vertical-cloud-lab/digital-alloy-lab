@@ -196,6 +196,10 @@ paper, before first light. Nothing else in this topic touches an order or machin
   and move the head otherwise. Run it twice: cold, and straight after five minutes of hatching at 255 W into a
   sacrificial plate. A second ladder at 400 W tells F4's size. Run it with the window and the slide in: the two
   move the focus 1.86 mm, half a Rayleigh range.
+  - At S2 each plate height is a shim change with the box open, so 17 heights are 17 open-and-close cycles; the
+    tilted plate does it in one. If it is used, it must lean away from the lens axis, with the line running up the
+    slope: the design's return study finds that a plate leaning toward the axis, or sideways, sends tens to
+    hundreds of watts back (`back-reflection/README.md` §10.3).
   - Moving the head by a known amount is not drawn either. The head plate's top flange sits on the two
     cross-beams' top faces (`cad/ft_model.py` lines 1109-1125), so one way is to set the beams about 5 mm low and
     seat the flange on a 5 mm pack of shims: the head can then go down as well as up in known steps. The frame's
@@ -217,6 +221,10 @@ paper, before first light. Nothing else in this topic touches an order or machin
   focus shift is to use materials that inherently absorb less energy". So the lens is optical glass, not fused
   silica: the first row of the table below does not apply to it. Its protective glass is 4401-288-005-01
   (Ø113 × 3 mm, coated for 1,064 nm and the visible).
+  - The design's return study credits the lens with "absorption ≤ 20 ppm at 1,064 nm"
+    (`desktop-lpbf/analysis/optics/back-reflection/README.md` §10.7). In the same catalog that figure is the
+    coating on the other family: "Low absorption coating for fused-silica lenses ≤ 20 ppm at 1064 nm". It does
+    not describe this lens, whose glass absorbs in its bulk, about 0.1 % per cm for a crown glass.
 - **What goes wrong:** absorbed power makes each element a weak extra lens. In units of the Rayleigh range the shift
   is C × G, where C = χ·P_abs/(κ·M²·λ) depends only on the glass and the absorbed power, and G only on how the beam
   moves over the element (0.5 for a parked beam).
@@ -839,6 +847,9 @@ findings; I read the passages it pointed to myself before writing this.
 6. **The Dec 18 review §6 and the README: the dump's target "drawn at 140" with "26.1 mm, 150 W/cm²".** Those two
    numbers belong to 137 mm; at 140 mm the review's own table and my calculation give 26.6 mm and 144 W/cm². A
    slip, with no consequence.
+7. **The return study §10.7: the f-theta lens has "absorption ≤ 20 ppm at 1,064 nm".** The maker gives that
+   figure for the coating on its fused-silica lenses; FT-1's lens is the optical-glass kind (F4). With 20 ppm the
+   lens's own heating would be negligible; the listing does not support that.
 
 ### 6.3 In the earlier reviews, in this topic, still open, and not found by my cold pass
 
