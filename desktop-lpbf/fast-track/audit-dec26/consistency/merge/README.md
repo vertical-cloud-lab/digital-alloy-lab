@@ -52,6 +52,16 @@ Measured with [`chain_merge.py`](chain_merge.py) (`--order 649,653,504,508,511,4
 
 Totals: 122 conflicted file instances; 75 are generated files to rerun; 47 need a person (25 hand-kept ledgers and text, 6 part-generated README, 16 scripts), 133 hunks.
 
+**A second count (retry run, Dec 29).** [`../checks/merge_order_recount.py`](../checks/merge_order_recount.py)
+chains the same order with its own code and another way of resolving each step (`git merge-tree -X theirs`:
+every conflicting hunk takes the PR's side, where `chain_merge.py` union-merges the hand-kept files). Steps 1 to 4
+are clean in both, and the files a person has to resolve agree step by step within one: 46 in all against 47.
+The one-file differences are `parts.csv`, whose later conflicts depend on how its earlier ones were resolved.
+The totals differ only in generated files (135 conflicted instances against 122), which are rerun at the end
+either way. Merged alone into PR 294's head, which depends on no resolution rule, the PRs give 0 (649, 653,
+504, 508), 1 (511, 510), 10 (505), 11 (506), 12 (498, 500), 13 (562), 15 (556) and 17 (517) conflicted files
+([`../checks/merge_order_recount.txt`](../checks/merge_order_recount.txt)).
+
 What a careful person does with each kind:
 
 | File | Kind | Resolution |

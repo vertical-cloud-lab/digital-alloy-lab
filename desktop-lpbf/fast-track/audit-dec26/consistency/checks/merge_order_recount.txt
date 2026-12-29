@@ -1,0 +1,30 @@
+Each PR merged alone into PR 294's head (499a3a4):
+  PR 649: 0 conflicted files
+  PR 653: 0 conflicted files
+  PR 504: 0 conflicted files
+  PR 508: 0 conflicted files
+  PR 511: 1 conflicted files: parts.csv
+  PR 498: 12 conflicted files: bom-full/README.md, bom-full/bom-full.csv, bom-full/by-subassembly.csv, bom-full/by-subassembly.md, bom-full/cart-by-vendor.csv, bom-full/cart-by-vendor.md ...
+  PR 505: 10 conflicted files: bom-full/README.md, bom-full/cart-by-vendor.md, bom-full/order-rows.md, bom-full/out/orders-summary.json, bom-full/out/summary.json, budget-35k/README.md ...
+  PR 510: 1 conflicted files: budget-35k/out/plan-rows.csv
+  PR 556: 15 conflicted files: bom-full/bom-full.csv, bom-full/cart-by-vendor.csv, bom-full/order-rows.csv, bom-full/order-rows.md, bom-full/out/line-values.csv, bom-full/out/orders-summary.json ...
+  PR 562: 13 conflicted files: bom-full/README.md, bom-full/bom-full.csv, budget-35k/README.md, budget-35k/adds.csv, budget-35k/budget.py, budget-35k/decisions.csv ...
+  PR 506: 11 conflicted files: bom-full/bom-full.csv, budget-35k/README.md, budget-35k/adds.csv, budget-35k/decisions.csv, budget-35k/out/cuts.csv, budget-35k/out/later.csv ...
+  PR 500: 12 conflicted files: bom-full/README.md, bom-full/bom-full.csv, budget-35k/README.md, budget-35k/adds.csv, budget-35k/decisions.csv, budget-35k/out/cuts.csv ...
+  PR 517: 17 conflicted files: bom-full/README.md, bom-full/bom-full.csv, bom-full/order-rows.md, bom-full/out/line-values.csv, bom-full/out/orders-summary.json, bom-full/out/summary.json ...
+
+Chained in the order 649 -> 653 -> 504 -> 508 -> 511 -> 498 -> 505 -> 510 -> 556 -> 562 -> 506 -> 500 -> 517 (conflicts listed, then resolved with -X theirs):
+  step  1 PR 649:  0 conflicted files, 0 by hand
+  step  2 PR 653:  0 conflicted files, 0 by hand
+  step  3 PR 504:  0 conflicted files, 0 by hand
+  step  4 PR 508:  0 conflicted files, 0 by hand
+  step  5 PR 511:  1 conflicted files, 1 by hand: parts.csv
+  step  6 PR 498: 12 conflicted files, 1 by hand: bom-full/lines/monitoring-safety.csv
+  step  7 PR 505: 17 conflicted files, 2 by hand: budget-35k/README.md, parts.csv
+  step  8 PR 510:  6 conflicted files, 0 by hand
+  step  9 PR 556: 16 conflicted files, 6 by hand: README.md, bom-full/lines.py, budget-35k/README.md, control/ftctl/hw/sim.py, control/ftctl/logger.py, control/ftctl/supervisor.py
+  step 10 PR 562: 17 conflicted files, 11 by hand: README.md, budget-35k/README.md, budget-35k/adds.csv, budget-35k/budget.py, budget-35k/decisions.csv, control/README.md, control/ftctl/faults.py, control/ftctl/hw/interfaces.py, control/ftctl/hw/pinode.py, control/ftctl/hw/sim.py, control/ftctl/supervisor.py
+  step 11 PR 506: 14 conflicted files, 6 by hand: budget-35k/README.md, budget-35k/adds.csv, budget-35k/decisions.csv, budget-35k/reads-2026-12-17.csv, control/make_tables.py, parts.csv
+  step 12 PR 500: 21 conflicted files, 9 by hand: README.md, budget-35k/README.md, budget-35k/adds.csv, budget-35k/decisions.csv, control/README.md, control/diagrams/draw.py, control/make_tables.py, day0/cb154-facility.md, parts.csv
+  step 13 PR 517: 31 conflicted files, 10 by hand: README.md, bom-full/lines.py, bom-full/lines/electrical.csv, bom-full/lines/monitoring-safety.csv, budget-35k/README.md, budget-35k/adds.csv, budget-35k/budget.py, budget-35k/decisions.csv, control/make_tables.py, parts.csv
+  total: 135 conflicted file instances, 46 of them in files a person resolves; final scratch commit 19ef1975 (local objects only)
