@@ -51,7 +51,8 @@ DOCS = {"RESULTS.md": PKG / "orc/RESULTS.md", "MCMC_DIMENSION.md": PKG / "MCMC_D
         "tables.md": PKG / "orc/results_pkgfn/tables.md", "results_reuse/tables.md": PKG / "orc/results_reuse/tables.md",
         f"AUDIT.md at {AUDIT}": at_audit("AUDIT.md"),
         f"audit/map_prior_output.md at {AUDIT}": at_audit("audit/map_prior_output.md"),
-        f"audit/boundary_margin_output.md at {AUDIT}": at_audit("audit/boundary_margin_output.md")}
+        f"audit/boundary_margin_output.md at {AUDIT}": at_audit("audit/boundary_margin_output.md"),
+        f"audit/recompute_464_output.md at {AUDIT}": at_audit("audit/recompute_464_output.md")}
 POWDER = json.loads(at_audit("audit/check_powder_value.json"))["summary"]
 MINUS = "\u2212"
 
@@ -163,6 +164,19 @@ check("s2", "both", "2.5 times lower than a single best-fit model with BoTorch's
       and on_screen("(a) vs MAP GP: 2.5\u00d7 lower") and on_screen("MAP GP,\\ncurrent priors"),
       times(amc["mean"]) == "2.5\u00d7" and (amc["a_better"], amc["n"]) == (40, 48),
       "replaces the first cut's 4.9\u00d7, which was against the MAP arm with BoTorch's pre-0.12 priors (audit finding 4)")
+ad_rec = FUS["C"]["q1"]["(a) - (d) regret_recommended"]
+check("s2", "both", "on the model's own best guess, the gap to the median model is 1.4 times over the last third, and not "
+      "significant / \u201cby the model's best guess, last third: 1.4\u00d7 \u00b7 \u22120.15 [\u22120.31, +0.01], p = 0.08\u201d",
+      "(a) - (d), the model's recommendation, each seed's mean over the last third: -0.15 [-0.31, +0.01], p = 0.08 "
+      f"(at 24 alone: {iv(ad_rec)}, {pval(ad_rec['p'])})",
+      cite("MCMC_DIMENSION.md", "1.4 times averaged over the last third, -0.15") + "; "
+      + cite("MCMC_DIMENSION.md", "[-0.31, +0.01] (p = 0.08)") + "; "
+      + cite(f"AUDIT.md at {AUDIT}", "1.4x over the last third, with an interval reaching 0"),
+      spoken("s2_rec", "the gap to the median model is 1.4 times over the last third, and not significant")
+      and on_screen("by the model's best guess, last third: 1.4\u00d7 \u00b7 \u22120.15 [\u22120.31, +0.01], ")
+      and on_screen('"p = 0.08"'), ad_rec["n"] == 48 and ad_rec["mean"] < 0,
+      "the score a lab can act on (audit finding 10). At 24 alone it gives 1.8\u00d7 with an interval below 0, so the "
+      "video gives the write-ups' last-third average, which is the noisier and smaller figure")
 geo_map = 10 ** VD["s2"]["curves"]["map_current"]["geo_log10"][-1]
 check("s2", "on screen", "the MAP GP line ends at its geometric mean", f"{geo_map:.2e} at 24",
       cite(f"audit/map_prior_output.md at {AUDIT}", "runner dimscaled 4.99e-03 (48)"), True, f"{geo_map:.2e}" == "4.99e-03")
@@ -196,17 +210,22 @@ check("s3", "both", "48 new seeds, interval spans zero / \u201c1.4\u00d7 \u00b7 
       spoken("s3_q8new", "That lead was not confirmed. On 48 new seeds, with the test fixed in advance, the interval spans zero")
       and on_screen("1.4\u00d7 \u00b7 not confirmed") and on_screen("q = 8, seeds 48\u201395"),
       new["lo"] < 0 < new["hi"] and new["n"] == 48 and times(new["mean"]) == "1.4\u00d7" and iv(S3["q8_new"]) == iv(new))
-check("s3", "both", "12 and 24: 2 and 2.5 times lower / \u201c2.0\u00d7 \u00b7 p = 0.009\u201d, \u201c2.5\u00d7 \u00b7 p < 0.001\u201d",
-      f"q = 12: {iv(b12)}, {times(b12['mean'])}, {pval(b12['p'])}; q = 24: {iv(b24)}, {times(b24['mean'])}, "
-      f"{pval(b24['p'])} (Holm {FUS['B']['holm'][0]:.3f}, {FUS['B']['holm'][1]:.1e})",
+n12, n24 = (sum(x > 0 for x in S3[k]["d"]) for k in ("q12", "q24"))
+check("s3", "both", "12 and 24: 2 and 2.5 times lower / \u201c2.0\u00d7 \u00b7 p = 0.009 \u00b7 27 of 48\u201d, "
+      "\u201c2.5\u00d7 \u00b7 p < 0.001 \u00b7 37 of 48\u201d",
+      f"q = 12: {iv(b12)}, {times(b12['mean'])}, {pval(b12['p'])}, fantasy better on {n12} of 48; q = 24: {iv(b24)}, "
+      f"{times(b24['mean'])}, {pval(b24['p'])}, {n24} of 48 (Holm {FUS['B']['holm'][0]:.3f}, {FUS['B']['holm'][1]:.1e})",
       "results_followup/summary.json `B`; " + cite("MCMC_DIMENSION.md", "2.0 and 2.5 times lower final regret") + "; "
       + cite("MCMC_DIMENSION.md", "each against the criterion its question stated") + "; "
-      + cite("MCMC_DIMENSION.md", "significant after Holm's adjustment over the two"),
+      + cite("MCMC_DIMENSION.md", "significant after Holm's adjustment over the two") + "; "
+      + cite(f"AUDIT.md at {AUDIT}", "q = 12 is the weaker of the two (27 of 48 seeds)"),
       spoken("s3_large", "with the test also fixed in advance, the lead is clear: 2 and 2.5 times lower")
-      and on_screen("2.0\u00d7 \u00b7 p = 0.009")
-      and on_screen("2.5\u00d7 \u00b7 p < 0.001") and on_screen("q = 12, seeds 0\u201347") and on_screen("q = 24, seeds 0\u201347"),
+      and on_screen("2.0\u00d7 \u00b7 p = 0.009 \u00b7 27 of 48")
+      and on_screen("2.5\u00d7 \u00b7 p < 0.001 \u00b7 37 of 48") and on_screen("q = 12, seeds 0\u201347")
+      and on_screen("q = 24, seeds 0\u201347"),
       times(b12["mean"]) == "2.0\u00d7" and times(b24["mean"]) == "2.5\u00d7" and pval(b12["p"]) == "p = 0.009"
-      and b24["p"] < 1e-3 and iv(S3["q12"]) == iv(b12) and iv(S3["q24"]) == iv(b24))
+      and b24["p"] < 1e-3 and iv(S3["q12"]) == iv(b12) and iv(S3["q24"]) == iv(b24) and (n12, n24) == (27, 37),
+      "q = 12 is the weaker result (the audit: a median difference of +0.08, p = 0.057 without three seeds)")
 CB = FUS["C"]["batch"]
 cb = {q: CB[f"q{q} regret_best_observed"] for q in (2, 4, 8)}
 ratio = {q: cb[q]["time"][0] / cb[q]["time"][1] for q in cb}
@@ -233,10 +252,11 @@ check("s4", "both", "48 seeds", f"(a) {min(c4['pkgfn_long']['n'])}, EIFN {min(c4
       f"{min(c4['reuse']['n'])}, random search {min(c4['random']['n'])} at every budget; (d) 48 up to 23.7, {nd[-1]} at 24",
       "results_pkgfn/summary.json `seeds_at_budget`; results_reuse/summary.json `n`; "
       + cite("RESULTS.md", "(d) 47: one seed stopped at its 9 h cap at 23.7"),
-      spoken("s4_watch", "48 seeds") and on_screen("Regret of the current best guess, 48 seeds"),
+      spoken("s4_watch", "48 seeds") and on_screen("Regret of the current best guess, 48 seeds")
+      and on_screen("pKGFN (d), 47 seeds at 24"),
       PKS["seeds_at_budget"]["pkgfn_long"]["refined"]["24"] == 48 and min(c4["pkgfn_long"]["n"]) == 48
       and min(c4["eifn_sab"]["n"]) == 48 and min(c4["reuse"]["n"]) == 48 and min(c4["random"]["n"]) == 48
-      and RS["n"]["reuse"] == RS["n"]["random"] == 48, "the (d) line (dashed, no seed lines) averages 47 seeds from 23.75")
+      and RS["n"]["reuse"] == RS["n"]["random"] == 48, "the (d) line (dashed, no seed lines) averages 47 seeds from 23.75, as its legend says")
 gr = RS["geo"]["random"]["regret_refined"]
 ga, gre = RS["geo"]["pkgfn_long"]["regret_refined"], RS["geo"]["reuse"]["regret_refined"]
 check("s4", "both", "Random search, dotted, barely improves",
@@ -249,12 +269,35 @@ check("s4", "both", "Random search, dotted, barely improves",
       and np.allclose(10 ** np.array(c4["random"]["geo_log10"])[[0, -1]], [gr["0"][0], gr["24"][0]], rtol=1e-3),
       gr["0"][0] / gr["24"][0] < 1.5 and ga["0"][0] / ga["24"][0] > 4)
 largest = min((P[b]["mean"], b) for b in ("2", "4", "8", "12", "16", "20", "24"))[1]
-check("s4", "both", "against this EIFN, the lead is clear from about 12 passes on and peaks 16 passes in, at 1.9 times / "
+_rc = at_audit("audit/recompute_464_output.md")
+_ib = {sc: [float(v) for v in re.search(r"\| pKGFN \(a\) - EIFN, sample_around_best \| " + sc + r" \|[^\n]*\| ([-+0-9., ]+) \|\n",
+                                         _rc).group(1).split(", ")] for sc in ("refined", "rule")}
+peak = {sc: (min(v), 1 + v.index(min(v))) for sc, v in _ib.items()}
+check("s4", "both", "near its peak 16 passes in: 1.9 times / at integer budgets the largest mean lead",
+      f"refined: {10 ** abs(_ib['refined'][15]):.2f}\u00d7 at 16, largest {10 ** abs(peak['refined'][0]):.2f}\u00d7 at "
+      f"{peak['refined'][1]}; C's rule: {10 ** abs(_ib['rule'][15]):.2f}\u00d7 at 16, largest "
+      f"{10 ** abs(peak['rule'][0]):.2f}\u00d7 at {peak['rule'][1]}",
+      cite(f"audit/recompute_464_output.md at {AUDIT}", "| pKGFN (a) - EIFN, sample_around_best | refined | 24 |"),
+      spoken("s4_lead16", "near its peak 16 passes in"),
+      10 ** abs(_ib["refined"][15]) >= 0.9 * 10 ** abs(peak["refined"][0]) and peak["refined"][1] != 16,
+      "of the tabulated budgets (2 to 24 by 4) 16 has the largest lead, as the write-ups say; at every integer budget "
+      "the largest is at 19 (refined) or 17 (C's rule), so the video says \u201cnear its peak\u201d (claims review)")
+check("s4", "on screen", "First 5 passes: by a simpler pick of the best guess, EIFN leads",
+      f"C's rule, intervals above 0 at budgets {', '.join(str(1 + k) for k, v in enumerate(_ib['rule']) if k < 5)}; "
+      f"at 2 and 4: {iv(RS['paired']['pkgfn_long-eifn_sab']['regret_recommended']['2'])}, "
+      f"{iv(RS['paired']['pkgfn_long-eifn_sab']['regret_recommended']['4'])}",
+      cite(f"audit/recompute_464_output.md at {AUDIT}", "| 5 (1, 2, 3, 4, 5) |") + "; "
+      + cite("MCMC_DIMENSION.md", "by C's rule EIFN was ahead over the first 5 full evaluations"),
+      on_screen("First 5 passes: by a simpler pick of the best guess, EIFN leads"),
+      all(RS["paired"]["pkgfn_long-eifn_sab"]["regret_recommended"][b]["lo"] > 0 for b in ("2", "4"))
+      and RS["paired"]["pkgfn_long-eifn_sab"]["regret_recommended"]["8"]["lo"] < 0,
+      "the audit withdrew \u201cat every budget\u201d (finding 5): the chart's score favors pKGFN early, C's rule does not")
+check("s4", "both", "against this EIFN, the lead is clear from about 12 passes on and near its peak 16 passes in: 1.9 times / "
       "\u201c1.9\u00d7\u201d, \u201cAt 16 passes: 1.9\u00d7 lower\u201d",
       f"ratio {L['ratio_16']:.3f}; largest lead at {largest} of 2-24; intervals at 12-24: "
       + ", ".join(f"{b}: {iv(P[b])}" for b in ("12", "16", "20", "24")),
       "results_pkgfn/summary.json `lead_16_to_24`, `paired`; " + cite("RESULTS.md", "is largest at 16, 1.9 times lower regret"),
-      spoken("s4_lead16", "lead is clear from about 12 passes on and peaks 16 passes in, at 1.9 times lower regret")
+      spoken("s4_lead16", "lead is clear from about 12 passes on, and near its peak 16 passes in: 1.9 times lower regret")
       and on_screen("At 16 passes: 1.9\u00d7 lower") and on_screen('"1.9\u00d7"'),
       f"{L['ratio_16']:.1f}" == "1.9" and largest == "16" and all(P[b]["hi"] < 0 for b in ("12", "16", "20", "24")),
       f"also below 0 at 2 and 4 ({iv(P['2'])}, {iv(P['4'])}); at 8 the interval reaches 0 ({iv(P['8'])})")
@@ -277,7 +320,7 @@ check("s4", "both", "against issue 343's own EIFN runs, 1.3 times, and not signi
       f"{iv(Pc)}, {times(Pc['mean'])}, p = {Pc['p']:.3f}, n = {Pc['n']} (C's rule, the only score C's runs have)",
       "results_pkgfn/summary.json `paired[pkgfn_long - eifn_c (regret_recommended)]`; "
       + cite(f"AUDIT.md at {AUDIT}", "| EIFN, C's runs | C's rule | -0.12 [-0.31, +0.06], p = 0.21 | 1.33x | 26 |"),
-      spoken("s4_lead24", "Against issue 343's own EIFN runs, it is 1.3 times, and not significant")
+      spoken("s4_343", "Against issue 343's own EIFN runs, it is 1.3 times, and not significant")
       and on_screen("Issue 343's own EIFN runs, on its score: 1.3\u00d7 at 24, p = 0.21"),
       times(Pc["mean"]) == "1.3\u00d7" and Pc["lo"] < 0 < Pc["hi"] and f"{Pc['p']:.2f}" == "0.21" and Pc["n"] == 48,
       "the baseline the request that started the ORC runs named (audit finding 6), shown next to the 1.5\u00d7")
@@ -287,19 +330,22 @@ check("s4", "on screen", "With pKGFN's 16-candidate search; a fuller search is u
       + cite("MCMC_DIMENSION.md", "Its effect on the lead over EIFN is untested"),
       on_screen("With pKGFN's 16-candidate search; a fuller search is untested"), True,
       "the Dec 25 check's qualifier for the 1.9\u00d7 and 1.5\u00d7 (both videos show it)")
-check("s4", "both", "for the price of one full pass, pKGFN prints about ten single tracks / "
-      "\u201cOne full pass ($1,051) costs as much as 10 single tracks ($100)\u201d",
+check("s4", "both", "for the price of one full pass, it prints about ten single tracks / "
+      "\u201cOne full pass ($1,051) costs about as much as 10 single tracks ($100)\u201d",
       f"{full:,.0f} / {costs[2]:.0f} = {full / costs[2]:.1f}", "run file `group_costs`, `full_cost`; "
       + cite("RESULTS.md", "pKGFN measures"),
-      spoken("s4_count", "for the price of one full pass, pKGFN prints about ten single tracks on powders it already has")
-      and on_screen("One full pass ($1,051) costs as much as 10 single tracks ($100)"), 10 <= full / costs[2] < 11)
-check("s4", "both", "measuring the melt pool more often / \u201cMelt-pool measurements by 24 passes (median): pKGFN 172, EIFN 40\u201d",
+      spoken("s4_count", "for the price of one full pass, it prints about ten single tracks on powders it already has")
+      and on_screen("One full pass ($1,051) costs about as much as 10 single tracks ($100)"), 10 <= full / costs[2] < 11)
+check("s4", "both", "pKGFN measures the melt pool far more often / \u201cMelt-pool measurements by 24 passes (median): pKGFN 172, "
+      "EIFN 40\u201d",
       "energy observations at 24, median over seeds: pKGFN (a) 172, EIFN 40",
       cite(f"audit/boundary_margin_output.md at {AUDIT}", "| pKGFN (a) | 24 | +0.0026 (0.0008) | 0.0053 | 0.0043 | 36 of 48 | 172 | 0 |")
       + "; " + cite(f"audit/boundary_margin_output.md at {AUDIT}", "| EIFN, sample_around_best | 24 | +0.0029 (0.0016) | 0.0114 | 0.0093 | 27 of 48 | 40 | 0 |")
-      + "; " + cite("RESULTS.md", "At 24, (a) had 172 such measurements to EIFN's 40"),
-      spoken("s4_count", "measuring the melt pool more often")
-      and on_screen("Melt-pool measurements by 24 passes (median): pKGFN 172, EIFN 40"), True)
+      + "; " + cite("RESULTS.md", "At 24, (a) had 172 such measurements to EIFN's 40") + "; "
+      + cite("RESULTS.md", "evaluations reuse-only EIFN has 49 melt-pool measurements"),
+      spoken("s4_count", "pKGFN measures the melt pool far more often")
+      and on_screen("Melt-pool measurements by 24 passes (median): pKGFN 172, EIFN 40"), True,
+      "said as a fact, not as the cause of the lead: reuse-only EIFN, with 49, is level with pKGFN at 16 (claims review)")
 check("s4", "both", "let it reuse its 16 starting powders, at $750 a pass / the line \u201cEIFN, reuse\u201d",
       f"{full:,.0f} - {costs[0]:.0f} - {costs[1]:.0f} = {full - costs[0] - costs[1]:,.0f}",
       cite("results_reuse/tables.md", "a reuse evaluation costs 750") + "; "
@@ -307,7 +353,7 @@ check("s4", "both", "let it reuse its 16 starting powders, at $750 a pass / the 
       spoken("s4_reuse", "Let it reuse its 16 starting powders, at $750 a pass") and on_screen('"EIFN, reuse"'),
       full - costs[0] - costs[1] == 750.0)
 PR = RS["paired"]["pkgfn_long-reuse"]["regret_refined"]
-for n, head, say in (("16", "At 16 passes: level", "the two are level at 16"),
+for n, head, say in (("16", "At 16 passes: level", "the two are level at 16 passes"),
                      ("24", "At 24 passes: 1.55\u00d7 lower", "by 24, pKGFN is about 1.5 times lower")):
     c, v = PR[n], VD["s4"]["paired_a_reuse"][n]
     pv = "p < 0.001" if c["p"] < 1e-3 else f"p = {c['p']:.2f}"
@@ -341,17 +387,32 @@ check("s4", "both", "with a simpler way of picking the best guess, not significa
       f"C's rule, 12-24: {iv(Rc)}, p = {Rc['p']:.3f}, ratio {Rc['ratio']:.3f}",
       "results_reuse/summary.json `band[pkgfn_long-reuse][regret_recommended]`; "
       + cite("results_reuse/tables.md", "-0.10 [-0.22, +0.03], p 0.13, 29/19 of 48, 1.25x"),
-      spoken("s4_sure", "With a simpler way of picking the best guess, it is not significant")
+      spoken("s4_sure", "With a simpler way of picking the best guess, or against an EIFN that may also make new powder, "
+             "it is not significant")
       and on_screen("Simpler pick of the best guess: 1.25\u00d7, p = 0.13, not significant"),
       Rc["lo"] < 0 < Rc["hi"] and f"{Rc['ratio']:.2f}" == "1.25" and f"{Rc['p']:.2f}" == "0.13")
+Ch = RS["band"]["pkgfn_long-choice"]["regret_refined"]
+check("s4", "both", "or against an EIFN that may also make new powder, it is not significant / "
+      "\u201cEIFN that may also make new powder: 1.36\u00d7, p = 0.06, not significant\u201d",
+      f"refined, 12-24: {iv(Ch)}, p = {Ch['p']:.3f}, ratio {Ch['ratio']:.3f}, {Ch['a_better']}/{Ch['b_better']}",
+      "results_reuse/summary.json `band[pkgfn_long-choice][regret_refined]`; "
+      + cite("results_reuse/tables.md", "| pKGFN (a) - EIFN, reuse or new | -0.13 [-0.27, -0.00], p 0.06, 25/23 of 48, 1.36x |")
+      + "; " + cite("MCMC_DIMENSION.md", "lower than it (p = 0.06)"),
+      spoken("s4_sure", "or against an EIFN that may also make new powder, it is not significant")
+      and on_screen("EIFN that may also make new powder: 1.36\u00d7, p = 0.06, not significant"),
+      f"{Ch['ratio']:.2f}" == "1.36" and f"{Ch['p']:.2f}" == "0.06",
+      "PR 468's other reuse arm, which both write-ups give next to the main test (claims review); its interval "
+      "touches 0 and p = 0.06 by C's rule too")
 Ms = RS["main"]["pkgfn_minus_eifn_sab"]
 check("s4", "both", "much of pKGFN's lead came from not remaking powder",
       f"12-24 band: {Ms['ratio']:.2f}\u00d7 against new-powder EIFN, {M_['ratio']:.2f}\u00d7 against reuse-only; "
       f"{RS['main']['share_of_lead_left']:.0%} of the log lead left, {1 - RS['main']['share_of_lead_left']:.0%} gone",
       "results_reuse/summary.json `main`; " + cite("results_reuse/tables.md", "Share of that lead left against reuse only: 55%"),
-      spoken("s4_takeaway", "So much of pKGFN's lead came from not remaking powder")
-      and on_screen("Much of the lead came from not remaking powder"),
-      0.3 < 1 - RS["main"]["share_of_lead_left"] < 0.7, "\u201cmuch of\u201d, not \u201cmost of\u201d: 45% of the lead in log regret")
+      spoken("s4_takeaway", "So on this network, where powder barely matters, much of pKGFN's lead came from not remaking it")
+      and on_screen("Much of the lead came from not remaking powder (12\u201324: 1.73\u00d7 \u2192 1.35\u00d7)"),
+      0.3 < 1 - RS["main"]["share_of_lead_left"] < 0.7 and f"{Ms['ratio']:.2f}" == "1.73" and f"{M_['ratio']:.2f}" == "1.35",
+      "\u201cmuch of\u201d, not \u201cmost of\u201d: 45% of the lead in log regret. \u201cWhere powder barely matters\u201d is "
+      "scene 5's reason (the best starting powder is within 0.4e-3 of the optimum), so the short keeps it too")
 check("s4", "both", "partial evaluations add a smaller gain, late in the budget",
       "; ".join(f"{b}: {iv(PR[b])}" for b in ("8", "12", "16", "20", "24")),
       "results_reuse/summary.json `paired[pkgfn_long-reuse][regret_refined]`; " + cite("MCMC_DIMENSION.md", "All of what is left is at 20 and 24 full evaluations"),
@@ -370,23 +431,23 @@ na = int(re.search(r"\| pKGFN \(a\), 48 h cap \| 48 \| (\d+) \|", tab).group(1))
 ndd = int(re.search(r"\| pKGFN \(d\), 9 h cap \| 48 \| (\d+) \|", tab).group(1))
 pa, pd_ = sa * na / 24, sd * ndd / 24
 check("s4", "both", "the cheaper median-model version only matches reuse-only EIFN / "
-      "\u201cpKGFN (d), \u00bc of the time on \u00bd the cores: level with EIFN, reuse\u201d",
+      "\u201cpKGFN (d), \u00bc of (a)'s time on \u00bd its cores: level with EIFN, reuse\u201d",
       f"(d) - reuse-only, 12-24: {iv(Rd)}, p = {Rd['p']:.2f}, {Rd['a_better']}/{Rd['b_better']}; s per full pass of budget "
       f"(d) {pd_:.0f} / (a) {pa:.0f} = {pd_ / pa:.2f}; threads (d) 1, (a) 2",
       "results_reuse/summary.json `band[pkgfn_d_long-reuse]`; " + cite("results_reuse/tables.md", "| pKGFN (d) - EIFN, reuse only | -0.04 [-0.15, +0.07], p 0.50")
       + "; results_pkgfn/tables.md, Compute; " + cite("RESULTS.md", "630 s per full evaluation, 5 times EIFN's") + "; "
       + cite("RESULTS.md", "(a) ran on 2 threads and EIFN on 1") + "; " + cite("RESULTS.md", "(d), on 1 thread"),
       spoken("s4_d", "The cheaper median-model version only matches reuse-only EIFN")
-      and on_screen("pKGFN (d), \u00bc of the time on \u00bd the cores: level with EIFN, reuse"),
+      and on_screen("pKGFN (d), \u00bc of (a)'s time on \u00bd its cores: level with EIFN, reuse"),
       Rd["lo"] < 0 < Rd["hi"] and 0.2 <= pd_ / pa <= 0.3,
       "the docs table's \u201ca quarter of the time, on half the processor cores\u201d, in place of \u201ca quarter of the compute\u201d")
 
 # S5: seed 21, step by step
 rule = S5["rule"]
 steps = S5["steps"]
-check("s5", "both", "seed 21, closest to the 48-run average spend by type",
+check("s5", "both", "seed 21, picked because its spending is closest to the average (by type, of the 48 runs)",
       f"seed {rule['seed']}: L1 {rule['l1']:.3f}; next {rule['runner_up'][0]} at {rule['runner_up_l1'][0]:.3f} (of {rule['n']})",
-      "run files via data_prep.campaign_rule", spoken("s5_seed", "seed 21")
+      "run files via data_prep.campaign_rule", spoken("s5_seed", "seed 21, picked because its spending is closest to the average")
       and on_screen("Picked by rule: its spending by type is closest to the 48-run average"), rule["seed"] == 21)
 check("s5", "spoken", "on the 16 starting powders", "16 design powders", cite("RESULTS.md", "single tracks on the 16 design powders"),
       spoken("s5_flash", "on the 16 starting powders"), True)
@@ -431,7 +492,7 @@ check("s5", "on screen", "Roughly 97\u201399% with a full search", "a rough extr
       on_screen("Roughly 97\u201399% with a full search"), True, "the Dec 25 check's qualifier for the 99%")
 bp = POWDER["best_design_powder_regret"]
 gs = RS["geo"]["eifn_sab"]["regret_refined"]
-check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d710\u207b\u00b3: best starting powder \u2264 0.4, "
+check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d710\u207b\u00b3: best starting powder, re-tuned \u2264 0.4, "
       "pKGFN at 24 passes 3.5, EIFN at 24 passes 5.4\u201d",
       f"best design powder, process re-tuned: max {bp['max'] * 1e3:.2f}, median {bp['median'] * 1e3:.2f} (\u00d71e-3); "
       f"geometric means at 24: pKGFN (a) {ga['24'][0] * 1e3:.2f}, EIFN {gs['24'][0] * 1e3:.2f}",
@@ -439,7 +500,7 @@ check("s5", "both", "composition and powder barely matter / \u201cRegret, \u00d7
       + cite("RESULTS.md", "16 design powders is within 0.4e-3 of the optimum") + "; "
       + cite("RESULTS.md", "against final regrets of 3.5e-3 for pKGFN (a) and 5.4e-3 for EIFN"),
       spoken("s5_why", "on these functions, composition and powder barely matter")
-      and on_screen('("best starting powder", "\u2264 0.4")') and on_screen('("pKGFN at 24 passes", "3.5")')
+      and on_screen('("best starting powder, re-tuned", "\u2264 0.4")') and on_screen('("pKGFN at 24 passes", "3.5")')
       and on_screen('("EIFN at 24 passes", "5.4")') and on_screen("Regret, \u00d710\u207b\u00b3"),
       bp["max"] <= 0.4e-3 and f"{ga['24'][0] * 1e3:.1f}" == "3.5" and f"{gs['24'][0] * 1e3:.1f}" == "5.4")
 check("s5", "both", "that also makes reusing powder look free, which may not hold for real alloys / "
@@ -465,17 +526,20 @@ check("s6", "both", "on the four-node problem, fantasy models paid off at 12 or 
       spoken("s6_batches", "on the four-node problem, fantasy models paid off at 12 or more")
       and on_screen("fantasy models at 12 or more (on the four-node problem)"), b12["lo"] > 0 and b24["lo"] > 0)
 rt = RS["compute"]["reuse"]["total_seconds"][0]
-check("s6", "both", "on this network, reuse powder; partial evaluations add a smaller, late gain, at about 10 times the running time / "
-      "\u201cat about 10\u00d7 reuse-only EIFN's running time\u201d",
+check("s6", "both", "on this network, reuse powder; partial evaluations add a smaller, late gain, at about 10 times the running time, "
+      "on twice the cores / \u201cat about 10\u00d7 reuse-only EIFN's running time, on 2 cores to its 1\u201d",
       f"s per full pass of budget: (a) {sa} \u00d7 {na} / 24 = {pa:.0f}; reuse-only EIFN {rt:.0f} per run / 24 = {rt / 24:.0f}; "
       f"{pa / (rt / 24):.1f}\u00d7",
       "results_pkgfn/tables.md, Compute; results_reuse/summary.json `compute.reuse.total_seconds`; "
       + cite("RESULTS.md", "That is a median of about 2700 s of wall-clock compute per full evaluation's worth of budget") + "; "
-      + cite("RESULTS.md", "A reuse-only seed took a median 1.8 hours (6416 s"),
-      spoken("s6_partial", "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times the running time")
+      + cite("RESULTS.md", "A reuse-only seed took a median 1.8 hours (6416 s") + "; "
+      + cite("RESULTS.md", "(a) ran on 2 threads and EIFN on 1") + "; " + cite("RESULTS.md", "at most 2.0 h) on one core"),
+      spoken("s6_partial", "On this network, reuse powder. Partial evaluations then add a smaller, late gain, at about 10 times "
+             "the running time, on twice the cores")
       and on_screen("LPBF network: reuse powder; pKGFN (a) adds a smaller,")
-      and on_screen("late gain, at about 10\u00d7 reuse-only EIFN's running time"),
-      round(pa / (rt / 24)) == 10, "wall-clock: (a) ran on 2 threads and reuse-only EIFN on one core, so about 20\u00d7 in core-seconds")
+      and on_screen("late gain, at about 10\u00d7 reuse-only EIFN's running time, on 2 cores to its 1"),
+      round(pa / (rt / 24)) == 10, "wall-clock time, so about 20\u00d7 in core-seconds; the cores are said with it (the audit's "
+      "compute note; claims review)")
 check("s6", "both", "still open: whether screening and new powders pay off where composition matters; whether a fuller search "
       "changes pKGFN's lead", "open questions",
       cite("MCMC_DIMENSION.md", "Staged screening on a problem where composition matters, and real CALPHAD data") + "; "
@@ -486,6 +550,10 @@ check("s6", "both", "still open: whether screening and new powders pay off where
 check("s7", "both", "pull requests 381 and 468; doi.org/10.5281/zenodo.25142878", "PR 381 (issue 343), PR 468 (issue 464); concept DOI",
       cite("MCMC_DIMENSION.md", "[10.5281/zenodo.25142878](https://doi.org/10.5281/zenodo.25142878), the concept DOI"),
       spoken("s7_end", "pull requests 381 and 468") and on_screen("doi.org/10.5281/zenodo.25142878"), True)
+check("s7", "on screen", "Audit: commit 645d0ad, with scene 2's MAP rerun", "the audit commit data_prep.py reads",
+      "data_prep.py (`git show 645d0ad:...map_rerun_raw/...`); " + cite("MCMC_DIMENSION.md", "[audit at `645d0ad`]"),
+      on_screen('("Audit:", "commit 645d0ad, with scene 2\'s MAP rerun")'), AUDIT == "645d0ad",
+      "the current-prior MAP runs are in git at that commit, not in a Zenodo bundle")
 
 
 def main() -> int:

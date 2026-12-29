@@ -22,6 +22,8 @@ from . import short_cut
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 DOI = "https://doi.org/10.5281/zenodo.25142878"
+# the audit; its commit also holds scene 2's MAP runs with BoTorch's current priors
+AUDIT = f"{REPO}/blob/645d0ad/benchmarks/partial_kgfn/AUDIT.md"
 
 
 def scripts_link() -> str:
@@ -82,7 +84,8 @@ def main_description() -> str:
         "network: an alloy composition screened with CALPHAD, then powder, single tracks, pads, thermal "
         "monitoring, density and tensile tests.",
         "",
-        "Every result in this video comes from synthetic functions shaped like the lab's network, not from lab data.",
+        "Every result in this video comes from synthetic test functions, most of them shaped like the lab's network, "
+        "not from lab data.",
         "",
         "Issue 343: carrying SAAS Gaussian-process uncertainty through the network (aligned MCMC draws against "
         "the median model), and choosing batches while experiments run (MC pending points against fantasy models).",
@@ -96,6 +99,7 @@ def main_description() -> str:
         f"Data (Zenodo, concept DOI): {DOI}",
         f"Issue 343, pull request 381: {REPO}/pull/381",
         f"Issue 464, pull request 468: {REPO}/pull/468",
+        f"Audit of both, with the MAP runs of scene 2 (commit 645d0ad): {AUDIT}",
         f"Scripts, storyboard, narration, subtitles (.srt) and checks: {scripts_link()}",
         "",
         "Every curve and count was drawn from the saved runs, and every number was checked against the committed "
@@ -116,7 +120,8 @@ def short_description(main_url: str) -> str:
         "with EIFN (expected improvement for function networks, which buys whole passes) over the full budget "
         "on 48 seeds, how much of the lead is left when EIFN reuses its starting powders, and how sure that "
         "result is. Regret is how far the true value of a method's best guess falls short of the best possible; "
-        "lower is better.",
+        "lower is better. On these functions powder barely matters, so reusing it looks free; that may not hold "
+        "for real alloys.",
         "",
         "Every frame and word is taken from the full video; nothing was re-drawn or re-voiced, so the scene "
         "number (4) is the full video's. The full video also covers what each step costs, carrying the model's "

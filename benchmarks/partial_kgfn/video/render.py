@@ -41,7 +41,7 @@ GLABEL = ["CALPHAD", "Powder", "Tracks", "Pads", "Thermal", "Density", "Tensile"
 GCOST = [1, 300, 100, 100, 50, 200, 300]
 CHAIN_X = [960 + (i - 3) * 252 for i in range(7)]   # box centers (px)
 BOX_W = 220
-SYNTH = "Synthetic functions shaped like our network, not lab data"
+SYNTH = "Synthetic test functions, not lab data"
 MINUS = "−"
 
 
@@ -332,6 +332,8 @@ class S1(Scene):
         self.arrow.arrow_patch.set_alpha(0)
         self.l_regret = cv.text(1165, ya - 92, "regret", ha="center", weight="semibold", alpha=0)
         self.l_lower = cv.text(960, 950, "Lower is better; plotted on a log scale", ha="center", color=TEXT2, alpha=0)
+        # the model glyphs and the regret diagram are drawings, not data
+        self.tag = cv.text(1880, 150, "Schematic", ha="right", color=TEXT2, style="italic", alpha=0)
 
     def update(self, t):
         q, ch = self.q, self.chain
@@ -351,6 +353,7 @@ class S1(Scene):
         self.brace.set_alpha(a)
         self.full.set_alpha(a)
         g = ease(t, q.s("s1_bofn"), 0.6)
+        self.tag.set_alpha(g)
         for band, line in self.glyphs:
             band.set_alpha(0.25 * g)
             line.set_alpha(g)
@@ -458,13 +461,17 @@ class S2(Scene):
                                           solid_capstyle="round", zorder=4)
         self.chart = [ax]
         p = D["paired"]
-        self.r1 = cv.text(110, 800, f"(a) vs (d): 1.6× lower · {sgn(p['a-d']['mean'])} "
+        self.r1 = cv.text(110, 790, f"(a) vs (d): 1.6× lower · {sgn(p['a-d']['mean'])} "
                           f"[{sgn(p['a-d']['lo'])}, {sgn(p['a-d']['hi'])}] log10, p = 0.002", alpha=0)
         # the audit's own interval for this pair (audit/map_prior_output.md at 645d0ad, sign flipped:
         # "+0.40 [+0.27, +0.53]"), as MCMC_DIMENSION.md quotes it; the mean is the curves' own
-        self.r2 = cv.text(110, 866, f"(a) vs MAP GP: 2.5× lower · {sgn(p['a-map_current']['mean'])} "
+        # the same pair on the model's own recommendation, the score a lab can act on: each seed's mean
+        # over the last third of the budget (MCMC_DIMENSION.md, C; the audit's finding 10)
+        self.r1b = cv.text(150, 850, f"by the model's best guess, last third: 1.4× · {MINUS}0.15 [{MINUS}0.31, +0.01], "
+                           "p = 0.08", color=TEXT2, alpha=0)
+        self.r2 = cv.text(110, 910, f"(a) vs MAP GP: 2.5× lower · {sgn(p['a-map_current']['mean'])} "
                           f"[{MINUS}0.53, {MINUS}0.27] log10, p < 0.001", alpha=0)
-        self.r3 = cv.text(110, 932, f"Four-node problem: (a) vs (d), 0.00 [{MINUS}0.34, +0.31], no clear difference",
+        self.r3 = cv.text(110, 970, f"Four-node problem: (a) vs (d), 0.00 [{MINUS}0.34, +0.31], no clear difference",
                           color=TEXT2, alpha=0)
 
     def update(self, t):
@@ -520,6 +527,7 @@ class S2(Scene):
             self.lead[name].set_alpha(thick * c)
         self.r1.set_alpha(ease(t, q.s("s2_result"), 0.5))
         self.r2.set_alpha(ease(t, q.kw("s2_result", "and two and a half"), 0.5))
+        self.r1b.set_alpha(ease(t, q.s("s2_rec"), 0.5))
         self.r3.set_alpha(ease(t, q.s("s2_manu"), 0.5))
 
 
@@ -528,8 +536,8 @@ class S3(Scene):
 
     ROWS = [("q8_old", "q = 8, seeds 0–47", "2.1× · first look"),
             ("q8_new", "q = 8, seeds 48–95", "1.4× · not confirmed"),
-            ("q12", "q = 12, seeds 0–47", "2.0× · p = 0.009"),
-            ("q24", "q = 24, seeds 0–47", "2.5× · p < 0.001")]
+            ("q12", "q = 12, seeds 0–47", "2.0× · p = 0.009 · 27 of 48"),
+            ("q24", "q = 24, seeds 0–47", "2.5× · p < 0.001 · 37 of 48")]
 
     def build(self):
         cv, D = self.cv, self.D["s3"]
@@ -632,7 +640,7 @@ class S4(Scene):
             ("R16", "paired_a_reuse", "16", "At 16 passes: level", "with EIFN, reuse", "ei_r"),
             ("R24", "paired_a_reuse", "24", "At 24 passes: 1.55× lower", "than EIFN, reuse", "ei_r"),
             ("BAND", "band_a_reuse", "regret_refined", "Passes 12–24: 1.35× lower", "than EIFN, reuse (main test)", "ei_r")]
-    SLOTS = [775, 835, 895, 955]
+    SLOTS = [750, 805, 860, 915, 970]
 
     def build(self):
         cv, D = self.cv, self.D
@@ -673,7 +681,7 @@ class S4(Scene):
         # labeled on its line, in the space above it that no seed's curve reaches after 2 passes
         self.leg = {}
         for k, (arm, lab) in enumerate((("pkgfn_long", "pKGFN (a)"), ("eifn_sab", "EIFN, new powder"),
-                                        ("reuse", "EIFN, reuse"), ("pkgfn_d_long", "pKGFN (d)"))):
+                                        ("reuse", "EIFN, reuse"), ("pkgfn_d_long", "pKGFN (d), 47 seeds at 24"))):
             y = 216 + 53 * k
             col, ls = style[arm]
             sw, = cv.bg.plot([1200, 1252], [y, y], color=C[col], lw=6, ls=ls, solid_capstyle="butt",
@@ -722,22 +730,26 @@ class S4(Scene):
         # lines under the chart: the first set goes when EIFN starts reusing powder
         S = self.SLOTS
         self.lines1 = [
-            (cv.text(110, S[0], "With pKGFN's 16-candidate search; a fuller search is untested", color=TEXT2, alpha=0),
-             ("kw", "s4_lead16", "peaks", 1.2)),
-            (cv.text(110, S[1], "Issue 343's own EIFN runs, on its score: 1.3× at 24, p = 0.21", alpha=0),
-             ("kw", "s4_lead24", "Against issue", 0.0)),
-            (cv.text(110, S[2], "Melt-pool measurements by 24 passes (median): pKGFN 172, EIFN 40", alpha=0),
+            (cv.text(110, S[0], "First 5 passes: by a simpler pick of the best guess, EIFN leads", color=TEXT2, alpha=0),
+             ("kw", "s4_lead16", "clear from", 0.6)),
+            (cv.text(110, S[1], "With pKGFN's 16-candidate search; a fuller search is untested", color=TEXT2, alpha=0),
+             ("kw", "s4_lead16", "near its peak", 1.2)),
+            (cv.text(110, S[2], "Issue 343's own EIFN runs, on its score: 1.3× at 24, p = 0.21", alpha=0),
+             ("s", "s4_343", None, 0.0)),
+            (cv.text(110, S[3], "Melt-pool measurements by 24 passes (median): pKGFN 172, EIFN 40", alpha=0),
              ("s", "s4_count", None, 0.0)),
-            (cv.text(110, S[3], "One full pass ($1,051) costs as much as 10 single tracks ($100)", alpha=0),
+            (cv.text(110, S[4], "One full pass ($1,051) costs about as much as 10 single tracks ($100)", alpha=0),
              ("kw", "s4_count", "for the price", 0.0))]
         self.lines2 = [
             (cv.text(110, S[0], "Simpler pick of the best guess: 1.25×, p = 0.13, not significant", alpha=0),
              ("kw", "s4_sure", "With a simpler", 0.0)),
-            (cv.text(110, S[1], "Much of the lead came from not remaking powder", weight="semibold", alpha=0),
-             ("s", "s4_takeaway", None, 0.0)),
-            (cv.text(110, S[2], "Partial evaluations add a smaller gain, late in the budget", alpha=0),
+            (cv.text(110, S[1], "EIFN that may also make new powder: 1.36×, p = 0.06, not significant", alpha=0),
+             ("kw", "s4_sure", "or against", 0.0)),
+            (cv.text(110, S[2], "Much of the lead came from not remaking powder (12–24: 1.73× → 1.35×)", weight="semibold",
+                     alpha=0), ("s", "s4_takeaway", None, 0.0)),
+            (cv.text(110, S[3], "Partial evaluations add a smaller gain, late in the budget", alpha=0),
              ("kw", "s4_takeaway", "Partial", 0.0)),
-            (cv.text(110, S[3], "pKGFN (d), ¼ of the time on ½ the cores: level with EIFN, reuse", alpha=0),
+            (cv.text(110, S[4], "pKGFN (d), ¼ of (a)'s time on ½ its cores: level with EIFN, reuse", alpha=0),
              ("s", "s4_d", None, 0.0))]
 
     def cue(self, spec):
@@ -809,14 +821,15 @@ class S4(Scene):
         for arm, (sw, tx) in self.leg.items():
             set_alpha([sw, tx], la[arm])
         # markers and the card
-        t_in = {"A16": q.kw("s4_lead16", "peaks"), "A24": q.s("s4_lead24"), "R16": q.kw("s4_reuse", "level"),
+        t_in = {"A16": q.kw("s4_lead16", "near its peak"), "A24": q.s("s4_lead24"), "R16": q.kw("s4_reuse", "level"),
                 "R24": q.kw("s4_reuse24", "by twenty"), "BAND": q.s("s4_sure")}
         t_out = {"A16": t_in["A24"], "A24": t_re, "R16": t_in["R24"], "R24": t_in["BAND"], "BAND": 1e9}
         for key, (br, tx) in self.marks.items():
             a = ease(t, t_in[key], 0.5) * (1 - (dim if key[0] == "A" else 0.0))
             set_alpha([br, tx], a)
             tx.get_bbox_patch().set_alpha(0.85 * a)
-        self.card_box.set_alpha(max(ease(t, t_in["A16"], 0.4) * (1 - ease(t, t_re, 0.4)), ease(t, t_in["R16"], 0.4)))
+        self.card_box.set_alpha(max(ease(t, t_in["A16"], 0.4) * (1 - ease(t, t_re - 0.35, 0.35)),
+                                    ease(t, t_in["R16"], 0.4)))
         for key, (hd, sb, sax, arts, l1, l2) in self.cards.items():
             a = ease(t, t_in[key], 0.35) * (1 - ease(t, t_out[key] - 0.35, 0.35))
             set_alpha([hd, sb, l1, l2], a)
@@ -879,7 +892,7 @@ class S5(Scene):
         # re-tuned, leaves almost none of the regret the methods end with (orc/RESULTS.md)
         self.why1 = cv.text(80, 610, "Regret, ×10⁻³", weight="semibold", alpha=0)
         self.why = []
-        for k, (a, b) in enumerate((("best starting powder", "≤ 0.4"), ("pKGFN at 24 passes", "3.5"),
+        for k, (a, b) in enumerate((("best starting powder, re-tuned", "≤ 0.4"), ("pKGFN at 24 passes", "3.5"),
                                     ("EIFN at 24 passes", "5.4"))):
             y = 672 + 60 * k
             self.why.append((cv.text(80, y, a, alpha=0), cv.text(900, y, b, ha="right", alpha=0)))
@@ -923,7 +936,7 @@ class S5(Scene):
 
     def update(self, t):
         q, ch = self.q, self.chain
-        self.rule.set_alpha(ease(t, q.kw("s5_seed", "chosen because"), 0.5))
+        self.rule.set_alpha(ease(t, q.kw("s5_seed", "picked because"), 0.5))
         kf = self.step_at(t)
         k = int(kf)
         lev = np.zeros(7)
@@ -984,7 +997,7 @@ class S6(Scene):
                 ("s6_batches", ["Batches: MC pending points with sample_around_best;",
                                 "fantasy models at 12 or more (on the four-node problem)"]),
                 ("s6_partial", ["LPBF network: reuse powder; pKGFN (a) adds a smaller,",
-                                "late gain, at about 10× reuse-only EIFN's running time"])]
+                                "late gain, at about 10× reuse-only EIFN's running time, on 2 cores to its 1"])]
         y += 80
         for lid, lines in rows:
             objs = [cv.text(95, y, "•", weight="semibold")]
@@ -1020,7 +1033,8 @@ class S7(Scene):
         rows = [("Data (Zenodo):", "doi.org/10.5281/zenodo.25142878"),
                 ("Issue 343:", "pull request 381"),
                 ("Issue 464:", "pull request 468"),
-                ("Repository:", "github.com/vertical-cloud-lab/digital-alloy-lab")]
+                ("Repository:", "github.com/vertical-cloud-lab/digital-alloy-lab"),
+                ("Audit:", "commit 645d0ad, with scene 2's MAP rerun")]
         self.objs = []
         for k, (a, b) in enumerate(rows):
             y = 250 + 95 * k
