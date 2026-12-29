@@ -1,0 +1,38 @@
+enclosure 36.8 m3; 1 std m3 of argon takes 1.199 m3 here
+
+1. A steady flow into the enclosure, over 4.7 h (the T3's layers on the bought stage)
+  Ø40 build, 27 L/min,  0 CFM of outside air: under 19.5 % at 92.9 min; under 18 % at 200.2 min; never under 16 %; lowest 16.9 %
+  Ø40 build, 27 L/min,  5 CFM of outside air: under 19.5 % at 115.7 min; never under 18 %; never under 16 %; lowest 18.4 %
+  Ø40 build, 27 L/min, 14 CFM of outside air: never under 19.5 %; never under 18 %; never under 16 %; lowest 19.6 %
+  Ø40 build, 27 L/min, 43 CFM of outside air: never under 19.5 %; never under 18 %; never under 16 %; lowest 20.4 %
+  Ø40 build, 27 L/min, 50 CFM of outside air: never under 19.5 %; never under 18 %; never under 16 %; lowest 20.5 %
+  T3 build, 86 L/min,  0 CFM of outside air: under 19.5 % at 29.2 min; under 18 % at 62.8 min; under 16 % at 112.4 min; lowest 10.7 %
+  T3 build, 86 L/min,  5 CFM of outside air: under 19.5 % at 31.0 min; under 18 % at 72.5 min; under 16 % at 152.9 min; lowest 14.3 %
+  T3 build, 86 L/min, 14 CFM of outside air: under 19.5 % at 35.2 min; under 18 % at 110.9 min; never under 16 %; lowest 17.2 %
+  T3 build, 86 L/min, 43 CFM of outside air: under 19.5 % at 196.6 min; never under 18 %; never under 16 %; lowest 19.5 %
+  T3 build, 86 L/min, 50 CFM of outside air: never under 19.5 %; never under 18 %; never under 16 %; lowest 19.7 %
+  outside air that holds 19.5 % at steady state (13.9 L of air per L of argon):
+    Ø40 alone                       13.5 CFM
+    T3 alone                        43.0 CFM
+    Ø40 + atomizer's 15             20.9 CFM
+    T3 + atomizer's 15              50.4 CFM
+    T3 + atomizer purging (100)     92.2 CFM
+
+2. A whole cylinder released at once (no outside air)
+  nameplate 9.51 std m3: 11.41 m3 here. EHS-O6's sum as written (std m3, no expansion): 16.6 %; with the expansion, mixed then spilled 16.0 %, spilled while mixing 15.3 %
+  usable 8.79 std m3: 10.54 m3 here. EHS-O6's sum as written (std m3, no expansion): 16.9 %; with the expansion, mixed then spilled 16.2 %, spilled while mixing 15.7 %
+  so the question to EHS should read about 15.5-16 %, not about 17 %. Under 16 % is where the usual tables put
+  impaired coordination and judgment; the 19.5 % alarm cannot stop a release upstream of the argon solenoids.
+
+3. A failed-open regulator seat venting through the 40 psig line relief (PR 506's 950 std L/min)
+   0 CFM of outside air: under 19.5 % at 2.5 min; under 18 % at 6.6 min; under 16 % at 19.8 min; lowest 15.3 %  (flow falls with a 10 min time constant)
+  14 CFM of outside air: under 19.5 % at 2.6 min; under 18 % at 7.0 min; never under 16 %; lowest 16.6 %  (flow falls with a 10 min time constant)
+  43 CFM of outside air: under 19.5 % at 2.7 min; under 18 % at 8.4 min; never under 16 %; lowest 17.5 %  (flow falls with a 10 min time constant)
+  the room monitor alarms within a couple of minutes, but its relay only shuts the solenoids downstream; only
+  the cylinder valve stops this. Leaving at the alarm is the protection, so the alarm must be heard where people work.
+
+4. A faulted T3 build left flowing at 86 L/min until the cylinder is empty (G-3: the safe stop leaves it open)
+   0 CFM of outside air: under 19.5 % at 29.2 min; under 18 % at 62.8 min; under 16 % at 112.4 min; lowest 15.7 %  (cylinder empty at 120 min)
+  14 CFM of outside air: under 19.5 % at 35.2 min; under 18 % at 110.9 min; never under 16 %; lowest 17.9 %  (cylinder empty at 120 min)
+  43 CFM of outside air: never under 19.5 %; never under 18 %; never under 16 %; lowest 19.5 %  (cylinder empty at 120 min)
+  with the room monitor working the argon stops at 19.5 %; this is what is left if it is not working or not wired

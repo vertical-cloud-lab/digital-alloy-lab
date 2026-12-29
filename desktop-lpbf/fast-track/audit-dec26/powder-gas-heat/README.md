@@ -13,6 +13,13 @@ marked "second pass" where it sits. A last pass read each open PR's own "not don
 checks for the purge time and the hopper's parks, and tested my own fixes against the geometry (one, P-2's, was
 wrong and is corrected); its additions are marked "last pass".
 
+**Retry (Dec 29, from 01:57 UTC).** The first run stopped when its allowance ran out, in its last pass. A retry on
+another model took over from its pushed branch: it committed two checks the first run had left unpushed
+(`checks/gas_checks.py` §9-10), re-checked every branch head at 02:01 UTC (none had moved), read the analyzer's
+manual again from a fresh copy (O-2's power and range points hold word for word), worked G-1 a third way with a
+stepped model of its own ([`checks/room_o2_release.py`](checks/room_o2_release.py)), which also covers the releases
+the room alarm cannot stop, and finished the numbers cross-check. What it added is marked "retry".
+
 ## The answer
 
 **Ready after named changes** for the Ø40 bed's first tracks and coupons. **Not ready** for a three-bar T3 build.
@@ -97,7 +104,8 @@ The same findings, sorted by when they bite. Each line names its finding below.
 - **Hold:** the second argon cylinder and the two-cylinder header until EHS answers (G-3); MK-28 and MK-30 as drawn
   (P-2); everything for the tall module (M-1).
 - **Ask** (Sterling; this audit contacted no one): Facilities and EHS, where the exhaust goes and how much outside
-  air the enclosure gets (G-1); EHS, how many cylinders a T3 build may bring in (G-3) and where 10 kg of aluminum
+  air the enclosure gets, and whether the cylinder may stand in the enclosure, with EHS-O6's "about 17 %" corrected
+  to about 15.5-16 % first (G-1); EHS, how many cylinders a T3 build may bring in (G-3) and where 10 kg of aluminum
   powder may be kept, which is what its order waits on (L-14); medical clearance and respirator fit tests, and PR
   505's questions on the vacuum, drying, oil, the vent and the filter change, which the procedures' own rules wait
   on (D-1).
@@ -213,8 +221,27 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   atomizer's argon is not (PR 505 59cf1d8 `procedures/questions-ehs-lso.md`, its own question EHS-O8). The
   operating procedure's hazard table still reads "the box's exhaust to the building exhaust"
   (`06a-operating-sop.md:50`).
+- **What the alarm cannot stop, and a number to correct before the questions go to EHS (retry; known in the
+  assumptions audit, still open).** The room monitor's relay shuts the two argon solenoids. Anything upstream of
+  them, the cylinder valve, the regulator and the line to the panel, it cannot shut. PR 505's question to EHS on a
+  whole cylinder released says the enclosure "would fall to about 17 % (*model*: 20.9 % × 37 / (37 + 9.5))"
+  (`procedures/questions-ehs-lso.md:68`, EHS-O6). That sum puts 9.5 m³ of argon at 1 atm and 70 °F into a room at
+  Provo's 85.6 kPa: there the same gas takes 11.4 m³, and the enclosure falls to 15.3-16.0 % (16.0 if it mixes and
+  then spills, 15.3 if it spills while mixing; 15.7-16.2 on the usable contents). The assumptions audit had the same
+  size of number, 15.5-16.3 % (PR 561 7df1093a `recompute/R12-room-o2/result.md:15`; EHS-23,
+  `assumptions.csv:195`), and a broken line under 19.5 % in 10-40 s (`result.md:21`; GAS-32, `assumptions.csv:270`);
+  the question was not corrected. PR 506 adds a third release: a regulator that
+  fails open passes "about 950 std L/min" through the 40 psig line relief (`wiring/GAS.md:85-87`). In that case my
+  stepped model gives the enclosure under 19.5 % in 2.5 min, under 18 % in 7 and a low of 15.3 % with no outside air
+  (16.6 % with 14 CFM). A faulted T3 build left flowing with the monitor not working ends at 15.7 % when its
+  cylinder runs out after two hours. None of these is a rating change, since G-1 is already must-fix; they say that
+  the alarm's job, for a release upstream of the solenoids, is to make people leave, and that the question EHS will
+  answer should carry the right figure.
 - **How I know:** read on the files (four places, quoted above), and calculated two ways
-  ([`checks/gas_checks.py`](checks/gas_checks.py) §1; the gas helper's separate count gave 30 min and 42 CFM).
+  ([`checks/gas_checks.py`](checks/gas_checks.py) §1; the gas helper's separate count gave 30 min and 42 CFM), and a
+  third by the retry, stepping the enclosure's oxygen in time with outside air in the same model
+  ([`checks/room_o2_release.py`](checks/room_o2_release.py) §1: 93 and 29 min to 19.5 %, 13.5 and 43 CFM to hold it,
+  50 CFM with the atomizer's average and 92 CFM while it purges).
   A search of all thirteen branches for a duct found none: the only "exhaust hose" parts run from the collector to
   the filter, and the design's own gap list has the row "Where the exhaust goes | Open with Facilities: the exhaust
   into building exhaust" (PR 294 499a3a4 `video/every-step/GAPS.md:160`). The design's own pressure budget ends
@@ -231,7 +258,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   maker's "SPn" step, under three minutes; L-2) and run PR 506's bench test (relay to N.C., the maker's menu item
   "Arc"). Once it is wired, prove the rest of the chain before any argon flows: pull the monitor's plug and see K4
   drop and both valves shut, then lower the reading at its sensor (EHS's test gas, or a hose of argon held at it) and
-  see the same.
+  see the same. Before PR 505's questions go to EHS (retry): change EHS-O6's "about 17 %" to about 15.5-16 %, add
+  the failed-open regulator as a second case, and ask whether the cylinder may stand in the enclosure at all, since
+  in the open room a whole cylinder leaves it near 20 % (the assumptions audit's EHS-23).
 - **Who, when:** the gas thread draws it; Sterling asks Facilities and EHS. The tube and fittings go on the Jan 4
   order. The monitor's proof before the first argon; the duct, or EHS's written OK, before the first aluminum build
   and before any T3 flow.
@@ -397,7 +426,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      check only means something if the reading is seen to move, as it will when the line's own air passes the
      cell in the first seconds.
 - **How I know:** maker's manual (rev 4.0619, §1.2, §1.4.11, §2.2.1, §2.2.3, §3.3, §3.3.1, §5.1.1, §5.1.2, §5.2.6,
-  §5.2.7, §5.2.9, §7.1, p. 19 and Addendum 1, read today), the files quoted, and calculated
+  §5.2.7, §5.2.9, §7.1, p. 19 and Addendum 1, read today; the retry read the same revision again from a fresh copy,
+  and §2.2.1's "If the primary power to the instrument is direct current (DC), wire to terminals 29 (BAT+) and 30
+  (BAT-)", p. 19's warning, §5.2.6's range sentence, §3.3's switch 8 and §3.3.1's fail-safe default all match the
+  quotations here), the files quoted, and calculated
   ([`checks/gas_checks.py`](checks/gas_checks.py) §3, §4, §7; point 7's times are from PR 562's own `Gas` settings,
   worked by hand: time constants 0.56, 1.18 and 3.5 min).
 - **Smallest fix:** on arrival read the model code, ranges, cell date, options (a battery pack above all) and the SW6
@@ -1201,7 +1233,7 @@ RD's sections on the stage and on receiving. Two helpers read all four in full a
 line quoted below I then read myself. RD and SYS are not powder or gas reviews, so most of what follows is against
 AA and ABL.
 
-**Nothing is "known and fixed":** no finding below was closed by a commit on any branch head as of 00:42 UTC on Dec 29,
+**Nothing is "known and fixed":** no finding below was closed by a commit on any branch head as of 02:01 UTC on Dec 29,
 when the heads were last checked.
 
 ### Earlier conclusions I think are wrong
@@ -1327,6 +1359,12 @@ that arch holds the powder.
 Each was checked against today's branch heads.
 
 - **Port plate S** (RD): now E-1 above. The one I should have found.
+- **A whole cylinder, or a broken line, in the enclosure** (AA EHS-23 and GAS-32, `assumptions.csv:195, 270`; R12
+  `result.md:15, 21`: 15.5-16.3 % after one cylinder with no exchange, under 19.5 % in 10-40 s after a line break, "No
+  alarm response time matters at that speed"). Found by the retry, not by the first run's cold pass. Still open:
+  where the cylinder stands is not decided, and PR 505's question to EHS (EHS-O6) still says "about 17 %", from a sum
+  that leaves out the argon's expansion at Provo's pressure. Folded into G-1, with PR 506's failed-open regulator
+  as a third release ([`checks/room_o2_release.py`](checks/room_o2_release.py) §2-4).
 - **Does the bought lot flow through a 1.5 mm slit at all?** (AA POW-14, `areas/POW-notes.md:42`: a published
   commercial 20-63 µm AlSi10Mg gave no flow in Hall or Carney funnels.) Still open; AA's day-0 funnel test is the
   check, and the design's own lot record asks for the same on arrival (PR 517 4395741 `supply/powder-lot-record.md:24,
@@ -1374,6 +1412,7 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 505 59cf1d8, 504 cf54bf0, 562 85ab455, 517 4395741, 498 fe653cc, 508 c7437d4, 511 cc3a034, 649 24ce205. The issue
 gives no commit for PR 653; it was at 43c39a4e, and the two review branches were at 7df1093a (PR 561) and
 1edb6501 (PR 564). All sixteen were checked at the start, at 23:37 UTC and at 00:42 UTC on Dec 29, and none moved.
+The retry checked the fourteen PR heads again at 02:01 UTC on Dec 29 (PR 653 still at 43c39a4): none had moved.
 
 ## Method
 
@@ -1448,6 +1487,7 @@ gives no commit for PR 653; it was at 43c39a4e, and the two review branches were
 | [`checks/argon_vs_air_convection.py`](checks/argon_vs_air_convection.py) | natural convection off the same warm body in still argon against still air (0.70), for the stage's body in H-2 |
 | [`checks/purge_time.py`](checks/purge_time.py) | the purge's two ends (displacement, perfect mixing), the most a slow pocket can add, when the analyzer can show it, and the argon it costs; and the vent, the same sum backwards: how fast oxygen returns at the filter (G-2) |
 | [`checks/park_margin.py`](checks/park_margin.py) | how far short of its park the hopper can stop before it is in the beam's path (6-7 mm on the Ø40; on the T3 any stop in the first 134 mm of the stroke), for P-1 |
+| [`checks/room_o2_release.py`](checks/room_o2_release.py) | (retry) the enclosure's oxygen stepped in time with outside air in the same model, for G-1; a whole cylinder released (EHS-O6's sum corrected for Provo's pressure), a failed-open regulator, and a faulted T3 build left flowing |
 
 Each script's printed output, as run for this report, is in [`checks/out/`](checks/out/) under the script's name
 (`gas_checks.py` → `out/gas_checks.txt`). The four that run a branch's supervisor take the path of that branch's
