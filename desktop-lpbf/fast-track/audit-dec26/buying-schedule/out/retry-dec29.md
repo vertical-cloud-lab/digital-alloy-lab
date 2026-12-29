@@ -106,6 +106,20 @@ URLs (all `https://www.edmundoptics.com/p/...`): `100mm-dia-5mm-thick-yag-bbar-1
 `100mm-dia-6mm-thick-yag-bbar-coated-4-n-bk7-window/55507/`,
 `100mm-dia-2mm-thick-uncoatedlambda4-fused-silica-window/47746/`.
 
+Second read, 02:51 UTC, of the two pages that decide B16, through two paths: the product page again, and
+Edmund's search for the stock number (`/search/?criteria=29-608`), which redirects to the same product page.
+The block beside the stock number (`<div id="snpn-div">`) and the first price after it:
+
+| stock number | read | stock text | price |
+|---|---|---|---|
+| #29-608 | 02:31, product page | "5 In Stock" | $920.00 |
+| #29-608 | 02:51, product page | "5 In Stock" | $920.00 |
+| #29-608 | 02:51, search for "29-608" | "5 In Stock" | $920.00 |
+| #29-606 | 02:31, product page | "Contact Us" | $905.00 |
+| #29-606 | 02:51, product page | "Contact Us" | $905.00 |
+
+Nothing changed between the reads. The coat rows of #29-608 (YAG-BBAR, 500 to 1100 nm) read the same.
+
 ### 7. The few-left parts and the backordered lines, read again 02:34 to 02:40 UTC
 
 **Through the APIs, 02:34:27 to 02:35:08 UTC** (`out/dk-retry-recheck.jsonl`, `out/mouser-retry-recheck.jsonl`,
