@@ -447,7 +447,9 @@ the pallet: a spring check valve of 1/2 in. bore that cracks at 1/3 to 1/2 psi (
 leg. Not a water seal: it would feed moisture to the box and the powder. Re-set the
 relief's window from what was measured; a higher set point also stops the weep. Lift the pallet by hand before
 every decay test. Lay out the relief's hole on the real door, clear of the ground stud and the clamps. Add the
-relief to P-08b's list of places where condensate can leave the box.
+relief to P-08b's list of places where condensate can leave the box. Bring back the box-pressure transmitter (PR 517's
+G6b, deferred) and have the supervisor close the argon valves on over-pressure, so that something besides the pallet
+answers a blocked exhaust.
 
 ### F6. A stuck mirror is seen by nothing, and the fast stop is firmware
 
@@ -569,6 +571,7 @@ Nothing here was ordered, and no drawing was edited. Costs are my rough estimate
 | A normally closed 24 V valve for the regulator's outlet, held by K4, so the room monitor shuts off the hose too | F4, faults 15 and 32 | about $150 |
 | A horn and light at the enclosure's door, only if EHS asks for one | F4 | under $100 |
 | A second relief for the box (a 1/2 in. check valve cracking at 1/3 to 1/2 psi), only if the clamped lid proves tight at 60 mbar | F5 | under $60 |
+| The box-pressure transmitter PR 517 chose and the $35,000 build deferred (G6b) | F5, faults 14 and 36 | about $255 (PR 517's price) |
 
 **Machining.**
 
@@ -680,9 +683,16 @@ and the laser's two loops. *Measured on the files* unless marked.
 | 33 | K4's contact welds | the Pi, by K4's second pole and by the monitor's 4-20 mA | on | closed by the supervisor through each valve's own relay (`safe_stop` turns both argon outputs off on this fault, PR 556 `supervisor.py` lines 936-938) | | | no, while the supervisor runs |
 | 34 | The power set-point line fails high (a wire, a jumper, a wrong mode) | nothing compares the laser's delivered power with the command: the power monitor is only recorded (io-list L-06); the mode is read back before emission (PR 556) | emits up to 400 W where less was asked | | | | not with the box closed; a "low-power" first light or seam survey would run at full power unnoticed (my reading) |
 | 35 | The collimator's clamp left loose after service | nothing; the guide-beam check after beam-path service (P-06d, A16) | emits normally | | | | no while it sits in its sleeve, where gravity holds it; an open collimated beam if it is ever out with the loops closed |
+| 36 | The argon runs out or stops mid-build (in the $35,000 build) | the operator, at the dial gauge. The cylinder and box pressure transmitters are deferred (PR 517's G2d and G6b), and the trace analyzer's sample is pushed only by the box's own pressure (io-list G-05: "no pump as standard"), so the sample stalls when the argon does and the reading stays low (my reading) | keeps firing | none | on | continues | not directly: a fire stays in the closed box. But the one reading that should stop the laser is stale just when it is needed |
 
 Five rows end with a person at risk after one fault and no automatic stop that reaches the cause: 2, 15, 16, 29 and
-32. Rows 9, 26 and 34 end with no detection at all. Row 30 is not a fault, which is the point of F11.
+32. Rows 9, 26, 34 and 36 end with no detection at all. Row 30 is not a fault, which is the point of F11.
+
+**One deferred part would close three of these gaps.** PR 517's box-pressure transmitter (G6b, about $255, deferred
+until "after first coupons") is the only electrical sign of a box going over pressure behind a clamped lid (F5, row 14), of
+argon lost mid-build (row 36) and of a purge that never started (PR 517's own "purge check": "a hose off or the lid
+open"). PR 517 §2.6 proposes those checks as warnings. With the Wiegmann's lid, the over-pressure one should close
+the argon valves, not warn. I would buy it on Jan 4.
 
 ## What the Laser Safety Officer and EHS are told
 
@@ -820,10 +830,14 @@ are its own, on Dec 25):
   swing was checked on the Saginaw's hinge pins (25 degrees); the continuous hinge has a different axis. The tongue
   switch needs a key insertion radius of 200 mm or more (*data sheet*), which matters on a 12 in. door.
 - **Controls / firmware:** `ftctl/config.py` still sets S2's scan field to Ø62.1 mm, the EKSMA dump's mouth; the
-  Kentek bought has a 50.8 mm target. PosAck is out of the status mask (F6). The "now" build can't make permit P1
+  Kentek bought has a 50.8 mm target, and the diverging lens that protects it has a 5.4 mm clear aperture, to be
+  centered within 0.5 mm (`fast-track/README.md` lines 747-748). So at S2 any scan more than about a millimeter off
+  center puts the unspread beam on the dump at thousands of times its 150 W/cm² rating: S2's field should be a
+  point. No risk to people (the box is closed); a dump and a week. The Ø62.1 itself is known from the Dec 18 review. PosAck is out of the status mask (F6). The "now" build can't make permit P1
   without the trace analyzer's relay wired, and has no PERMIT RESET or LASER START button.
-- **Laser bring-up:** the G9SE's output contacts need at least 4 mA at 24 V (*data sheet*); the current in IPG's
-  interlock loops is not in the repo. If it is lower, the contacts may fail to make (safe, but the laser won't arm).
+- **Laser bring-up:** the G9SE's output contacts need at least 4 mA at 24 V (*data sheet*). The io-list gives the
+  laser's interlock loops only an upper bound ("24 VDC from the laser, < 1 A", row L-02), not the real current. If it
+  is under 4 mA, the contacts may fail to make (safe, but the laser won't arm). Measure it when the loops are mapped.
 - **Electrical:** PR 653's system review found a protective-earth bond for the frame, the box and the head's
   housing "not stated", no DC fuse on the 24 V control bus (the performance-level calculation assumes one), no fuses
   or switch on the head's ±15 V rails, and two breaker ratings that disagree between documents. Not checked here.
