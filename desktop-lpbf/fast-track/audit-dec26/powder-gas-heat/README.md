@@ -50,7 +50,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-1 | must-fix | The exhaust ends in the room; no duct is drawn or bought | gas thread, Facilities, EHS | before the first run at build flow (about Jan 12) | new; they assumed a duct (differs) |
 | G-2 | must-fix | End of build: the vent has no air source; the filter is open to the room and has no shut-off valves | gas thread | Jan 4 order; before the first aluminum build | new |
 | O-1 | must-fix | No supervisor branch can run a purge or a vent on the machine as bought | supervisor thread | before the first purge | known, open |
-| O-2 | should-fix | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, a cell opened above its range at every start, and 24 V on its battery terminals | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
+| O-2 | should-fix (its power: must-fix if a battery pack is fitted) | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, a cell opened above its range at every start, and 24 V on its battery terminals | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
 | G-3 | should-fix | Argon per build against one cylinder; nothing detects the cylinder running out; the Jan 4 list orders a second cylinder and a header | Sterling with EHS; supervisor thread | before the Jan 4 order is approved; before any T3 build | known, open; my count is higher |
 | G-4 | should-fix | T3 exhaust as listed: 20-22 mbar at 86 L/min against an 18.5 mbar relief | gas thread | Jan 4 order | known, open |
 | G-5 | should-fix | Two hand valves nothing checks; the operating procedure has no step for them | procedures and gas threads | before the first build | new |
@@ -62,7 +62,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | P-3 | should-fix | T3 lasing park puts the slit 8.5 mm past the end of the block | fab thread | before the T3 hopper is used; holes before machining | new |
 | P-4 | should-fix | Blade and lips are set cold and run 0.17 mm closer hot; the clamp has no adjustment | fab thread; commissioning | Jan 4 (slots); first hot spread | new; an earlier thrust margin differs |
 | P-5 | should-fix | The Jan 4 list orders the Ø40 hopper with 35 mm walls; PR 511's 60 mm are not on it | fab thread | Jan 4 | known, open |
-| H-1 | should-fix | The heater plates have one thermocouple hole for two thermocouples | fab thread | before MK-25 is machined; MK-04 by hand | new |
+| H-1 | should-fix | The heater plates have one thermocouple hole, and the order one plate probe, for two thermocouples | fab thread | before MK-25 is machined; MK-04 by hand | new |
 | D-1 | should-fix | Between builds: tools and parts the procedures call for that are not bought, don't fit, or need lead time | Sterling; procedures thread | Jan 4 order; fit tests booked now | two parts known, open; rest new |
 | M-1 | should-fix | The tall Ø40 module (PR 562): hopper, cup and guard not drawn, its powder doesn't close, and the Jan 4 list has the short screw | CAD and fab threads | before its parts are ordered or drawn for the shop | new |
 | E-1 | should-fix | Port plate S (the floor seal round the Ø40 rod) is not drawn; first tracks need it | CAD thread, then 117 EB | drawing now; made Jan 6-8 | from the Dec 19 review; known, open; **not found cold** |
@@ -467,14 +467,19 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **Smallest fix:** order MK-08a and MK-08b at 60 mm and set `hopper_g` from the drawing.
 - **Who, when:** fab thread; Jan 4.
 
-### H-1. One thermocouple hole for two thermocouples (should-fix)
+### H-1. One thermocouple hole, and one probe on the order, for two thermocouples (should-fix)
 
 - **Place:** PR 294 499a3a4 `cad/ft_model.py` T3 `hp_tc=(0.0, 13.0)` (one hole), `control/io-list.csv` T-05
   ("TC-P plate (PID), TC-L plate (limit) … down the rod") and T-06 (CN708, 240 °C, latching);
   PR 506 2837a3a `wiring/make_wiring.py:344-347` (TC-L "straight to the CN708"); PR 504 cf54bf0
   `fab/gcode/MK-25_A.ngc` ("Drill 1 x 2.00"). `cad/README.md:790-792` already says the plate "needs a second hole
-  and probe".
-- **What goes wrong:** the wiring needs two probes in the plate and the drawing gives one hole. With both junctions
+  and probe". The order follows the drawing, not the wiring: the Jan 4 list and the full bill of materials carry
+  two type K probes, one for "the heater plate" and one for the well block (PR 294 499a3a4 `shop/out/jan4.csv:290,
+  303`; `bom-full/order-rows.csv:109, 279`), where the I/O list names three and `parts.csv` H3 says "type K, 3".
+  The limit controller itself was bought on Dec 18.
+- **What goes wrong:** the wiring needs two probes in the plate, the drawing gives one hole and the order one
+  probe. As ordered, the limit controller has no thermocouple at all: it reads a break, its relay stays dropped and
+  K2 never lets the heaters on, until someone shares the loop's probe with it. With both junctions
   in one hole or one sheath, a probe that backs out makes the loop and the limit read low together. Then the plate
   heats at full power and the limit never trips: the bed settles near 380 °C (plate) and 320 °C (block), past the
   silicone cord, the rope and the seals. With the limit's probe in its own hole it trips at 240 °C in every heater
@@ -485,7 +490,18 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   catches a hot plate at 241 °C" (PR 564 1edb6501 `ablation/README.md:238`). That holds only while the limit's
   probe is a separate one.
 - **Smallest fix:** a second Ø2 hole in MK-25 before it is machined; the same in MK-04, which is already bought, by
-  hand. A two-element probe in the one hole is the fallback, and weaker.
+  hand; and a second plate probe for each bed on the Jan 4 order (each plate's leads are potted in its own rod, so
+  the two beds do not share), ungrounded like the others: the maker's sheet for the 24 V model says "Use ungrounded
+  thermocouples only". A two-element probe in the one hole is the fallback, and weaker.
+- **And prove the limit once it is wired.** No file sets the limit controller's parameters or tests its trip; the
+  I/O list's one cell has the latch and the break action, and the monthly check reads its display by hand
+  (PR 510 bda5bdc `control/ftctl/commission.py:377-380`). The maker's sheet (Bulletin E-90-CN700, read today)
+  lists what has to be right: `d0` Hi, `r3` hoL, `c2` Off (relay off on an open probe), `c3` No (relay off in
+  alarm and with power off), and `P5` tch for type K. `P5` matters most: left on type J, a type K probe at a true
+  240 °C reads about 181 °C and the trip comes near 320 °C (from the two types' tables: 9.75 mV and 13.0 mV at
+  240 °C). The sheet gives ±1 % of full scale, so 240 means 230-250 °C. The test is ten minutes: with the bed at
+  100 °C set `SP` to 90, see K2 drop and stay dropped until RST, then set 240 and cap `r2`. The model comes in °C
+  and °F versions: read the label.
 - **Who, when:** fab thread; before MK-25's program runs (machining starts Jan 4-6).
 
 ### D-1. Between builds: what the procedures need that isn't bought, doesn't fit, or takes time (should-fix)
@@ -839,7 +855,8 @@ All matched the commits the issue lists: PR 294 499a3a4, 506 2837a3a, 500 7fdcf9
 - **Makers' sheets read today:** Alpha Omega Series 3000 manual (rev 4.0619) and datasheet; Wiegmann SSN4 series
   spec page and the SSN4161208 cut sheet; Zaber's X-LSM150A page; the Harris 25GX catalog sheet (Lincoln Electric)
   and distributors' listings; the vibration motor's spec; Zaber's ASCII protocol manual (the temperature settings
-  and warning flags).
+  and warning flags); DwyerOmega's sheet for the CN700 limit controllers (Bulletin E-90-CN700); a reseller's
+  listing for the exhaust check valve.
 
 | Check | What it settles |
 |---|---|
