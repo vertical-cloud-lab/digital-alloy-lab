@@ -122,7 +122,7 @@ rows.append(("tee and 3/4 in. stub (K 2.2)", 2.2 * hd))
 kv = 0.865 * 5.0                # CB75: Cv 5 assumed by the repo, not published
 qn = 73.0 * 60 / 1000 * 273.15 / 294.26
 check_flow = (qn / (514 * kv)) ** 2 * 1.784 * 335.0 / 0.871 * 1000        # mbar
-rows.append(("CB75 check valve: 6.9 mbar crack (maker) + flow drop at Cv 5", (6.9 + check_flow) * 100))
+rows.append(("CB75 check valve: 6.9 mbar crack (a reseller's figure) + flow drop at Cv 5", (6.9 + check_flow) * 100))
 hd, v = dyn(q, 12.7e-3)
 rows.append(("HEPA housing 5169K72, two 1/2 in. ports on a 3/4 x 1/2 nipple (K 3.0)", 3.0 * hd))
 rows_lo = sum(r[1] for r in rows) + 90.0
@@ -140,7 +140,7 @@ print(f"  the same at 27 L/min (Ø40): about {6.9 + (sum(r[1] for r in rows) / 1
 head("6. A single-stage regulator set to 30 psig and locked, with a 40 psig relief after it")
 # Maker/distributors: Harris 25GX-145-580 (3000540) is a single-stage regulator. Harris publishes no supply-pressure
 # effect; single-stage regulators are typically about 1 psi up per 100 psi of inlet decay (0.3-1.5 over makers).
-for spe in (0.3, 0.41, 0.6, 1.0, 1.5):
+for spe in (0.2, 0.3, 0.41, 0.6, 1.0, 1.5):
     rise_end = spe * (2640 - 200) / 100
     p_relief = 2640 - (40 - 30) / spe * 100
     flow = (30 + rise_end + 12.4) / (30 + 12.4)

@@ -327,11 +327,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   "recirculating loop only"); PR 562 85ab455 `build-modules/README.md` (its build table).
 - **What goes wrong:** the repo's "about 15 std m³, 1.6 cylinders" for a three-bar build assumes low flow whenever
   the laser is off, no heat-up, and nameplate contents. As the supervisor runs by default, on the bought 26 mm/s
-  stage, it is **22-24 std m³, 2.5-2.7 usable cylinders** (up to 2.9 with the +10 K dwell rule; 2.0-2.2 with the
-  untested low-flow switch on). One
+  stage, it is **22-24 std m³, 2.5-2.7 usable cylinders** (up to 2.9 when the supervisor's dwell rule stretches the
+  build to 10-13 h; 2.0-2.2 with the untested low-flow switch on). One
   cylinder lasts 2.0 h at 86 L/min, so a build needs two swaps, with a hold that exists only on PR 510 and has not
   been tried. (The count puts the 15-30 min heat-up at the build flow, as the supervisor's sequence leaves the
-  main valve open; if the needle valve stays at the purge setting until arming it is about 1.5 std m³ less.)
+  main valve open; if the needle valve stays at the purge setting until arming it is 0.8-1.7 std m³ less.)
   PR 562's "fits one cylinder" for the tall Ø40 and the one-bar T3 holds only with that switch on, and
   not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
@@ -428,8 +428,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **What goes wrong:** the 25GX is a single-stage regulator, so its outlet rises as the cylinder empties. At a
   typical 1 psi per 100 psi the relief opens with about 1,600 psig still in the cylinder and vents argon into the
   room; below about 0.4 it doesn't open, but the build flow, set by a choked needle valve after it, still drifts up
-  over a cylinder: by about 9 % at 0.2 psi per 100 psi and 17-24 % at 0.4-0.5 (86 becomes 94 to 106 L/min), toward
-  G-4's pressure limit and G-7's pick-up band.
+  over a cylinder: by about 12 % at 0.2 psi per 100 psi, 17 % at 0.3, and 24 % from 0.4 up, where the relief caps
+  it (86 becomes 96 to 106 L/min), toward G-4's pressure limit and G-7's pick-up band.
 - **How I know:** the maker's catalog sheet heads the 25GX "single stage regulator" and gives no number for the
   effect ("Excellent pressure regulation from full to empty cylinder"; Harris/Lincoln Electric sheet, read today);
   calculated on typical supply-pressure effects of 0.5-1 psi per 100 psi
@@ -455,9 +455,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   `analysis/out/cfd/ft1t3.md`, `analysis/coupled/README.md:35`; PR 508 c7437d4 `commissioning/README.md:481-531`;
   PR 510 bda5bdc `control/ftctl/commission.py` (the branch that drives the bought stages has no such routine).
 - **What can go wrong:** the two thresholds are the two ends of one uncertain number (the powder's cohesion in Shao
-  and Lu's formula). The T3's computed shear, 0.10-0.155 Pa, is over the low end everywhere and at the high end
-  near the nozzle; the Ø40's 0.055 Pa is at the low end. If the sheet lifts powder, bars near the nozzle lose their
-  layer.
+  and Lu's formula). On the T3 the design's CFD has a mean of 0.056 Pa (the coupled model) with peaks of 0.10 Pa
+  over the bars and 0.145-0.155 Pa on the plate (`analysis/out/cfd/ft1t3.md:151`): the mean sits at the bottom of
+  the band and the peaks at its top. The Ø40's 0.055 Pa mean is at the bottom too. If the sheet lifts powder, bars
+  near the nozzle lose their layer.
 - **How I know:** calculated ([`checks/crossflow_pickup.py`](checks/crossflow_pickup.py): flat-plate shear
   0.04-0.12 Pa over the plate at 86 L/min, thresholds 0.053-0.118 Pa); the gas helper's separate estimate gave the
   same band; the design's coupled model and the assumptions audit's recompute reach the same place by CFD.
@@ -532,9 +533,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   "nobody opens FT-1 during a build to refill"; "a T3 build isn't started until …"); PR 562 85ab455
   `control/ftctl/modules.py` (its pre-build check passes this build).
 - **What goes wrong:** the bars cover 71 % of the bore, and powder that melts becomes solid, so a layer keeps
-  0.39 g, 1.6-1.75 times a bare layer. Over 367 layers the bed keeps 143-146 g; one fill holds 143-177 g, 1.0-1.2
-  times that. Any real over-dose runs the hopper dry before the last layer or fills the 20.5 cm³ overflow: at the
-  modeled 0.60 g a stroke the hopper is empty by layer 240-275 and the overflow full by layer 70-140.
+  0.39 g, 1.6-1.75 times a bare layer. Over 367 layers the bed keeps 143-146 g; one fill holds 143-159 g to 5 mm
+  under the rim (about 175 g brimful on the CAD's own "~125 cm3"), 1.0-1.2 times that. Any real over-dose runs the
+  hopper dry before the last layer or fills the overflow (20.5 cm³ with its cup, by PR 505's count): at the
+  modeled 0.60 g a stroke the hopper is empty by layer 240-265, the slot backs up by layer 70-80, and slot and cup
+  together are full by about layer 125-145.
 - **How I know:** calculated from the CAD numbers ([`checks/powder_balance.py`](checks/powder_balance.py)); the
   powder helper's separate script gave the same; PR 505's P-07c reaches the same balance.
 - **Smallest fix:** before the flat pieces are ordered, raise MK-28's walls (about 220-250 cm³), make the cup
@@ -571,7 +574,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   the lid open"; hot against cold "is not known"); PR 500 7fdcf98 `install/recoater.md` (a 10 N force cap, written
   for the X-LSM150B); PR 510 bda5bdc `config.py` (`run_current = 0.6`).
 - **What goes wrong:** the 40 mm block grows 0.165 mm from room temperature to 200 °C while the hopper, on the
-  stage, does not. A cord set to touch cold is squeezed 0.17 mm hot: 7-16 N of normal force over 57 mm, so several
+  stage, does not. A cord set to touch cold is squeezed 0.17 mm hot: 7-15 N of normal force over 57 mm, so several
   newtons of drag against a thrust capped near 10-15 N. The lips' gap, which sets the dose, closes by 17 %. The
   clamp's holes allow ±0.2 mm and nothing finer.
 - **How I know:** calculated ([`checks/heat_checks.py`](checks/heat_checks.py) §4 and §5: Lindley's O-ring formula gives
