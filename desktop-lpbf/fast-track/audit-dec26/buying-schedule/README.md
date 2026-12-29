@@ -26,6 +26,9 @@ evidence, and no wrong weekday or working-day count. All 29 were applied; the tw
 12's second half and item 14 of section 9. Last of all (01:30 to 01:50 UTC on Dec 29) I searched the list by
 function for what a first run needs, and the plan's own files for what they say is "not on the list". That found
 B21, which the cold pass and the comparison with the earlier reviews had both missed; it is marked "last pass".
+The same pass read the cap plan's rows of things put off or counted as owned, one by one (the sample pump in B18,
+the fallback card in B8), and had a helper compare the Dec 19 review with this report item by item; the ten gaps
+that could cost a week or about $500 were each checked and taken in (section 9, last part).
 
 **In one line: ready after named changes.** The list can go to the office on Jan 4 once the changes in section 10
 are made. As it stands it would order interlock parts that distributors do not have, safety contactors that are
@@ -331,8 +334,13 @@ as a vendor's own stock status can be confirmed.
   power inside its guarantee about half the time, with every action in section 6 taken.
 - **Smallest fix:** ask Facilities this week for the install date and the receptacle type, and write both into the
   plan. Ask the laser's seller now, in writing, to count the guarantee from the first power-up or to extend it
-  to the end of February: it costs nothing to ask, and the dates above say it will probably be needed. **Who:**
-  Sterling. **By:** Dec 30.
+  to the end of February: it costs nothing to ask, and the dates above say it will probably be needed. If
+  Facilities' date is after about Jan 15, the Dec 19 review's fallback stands and is not in this report's dates: a
+  one-hour boot test on another 208/240 V receptacle on campus, so that the laser is checked inside its
+  guarantee. Its other question is also still open: whether the laser turns its guide beam on with no cooling
+  water and with the interlock loop open (to the seller now, and to IPG with the serial number). If it needs
+  water, S1's guide-beam checks wait for the cooling loop, whose chiller is not chosen (B5). **Who:** Sterling.
+  **By:** Dec 30.
 
 ### B8. Round 6 and the head's ±15 V supply (should-fix)
 
@@ -563,7 +571,9 @@ as a vendor's own stock status can be confirmed.
 - **Smallest fix:** send what does not depend on the stop time now (the registration, the room, the eyewear, the
   guide-beam alignment rules), and say the stop-time figure follows; the laser-safety audit owns the number
   itself. Ask EHS the powder questions (B4) in the same week, and name who will run the machine so that training
-  and fit tests can be booked with the answers. **Who:** Sterling. **By:** Dec 30.
+  and fit tests can be booked with the answers. Ask the officer in the same message for the days on which S2 can
+  be witnessed: the Dec 19 review's S2 table has the chain's proof test "witnessed by the LSO" and the power ramp
+  with the officer present, and no day is booked. **Who:** Sterling. **By:** Dec 30.
 
 ### B18. The percent-range O2 sensor is on no list (should-fix; added after the cold pass)
 
@@ -674,7 +684,10 @@ as a vendor's own stock status can be confirmed.
 - **Smallest fix:** ask each of the four for the hours they can give each week from Jan 6 to Feb 12, and put the
   answers in the plan in place of 4 h a day. If they come to less than about 12 person-hours a day, decide
   before the list goes in which pieces to buy rather than make: T3's pieces are 66 of the shop's 144 hours and
-  set the first bars, and a bought piece has to be on the Jan 4 list (and under the cap, B9).
+  set the first bars, and a bought piece has to be on the Jan 4 list (and under the cap, B9). Before any of
+  T3's pieces is quoted, the Xometry manifest needs the fix the Dec 19 review asked for: it still pairs the flat
+  study's model with the as-drawn drawing for MK-26 (the T3 bed's plates) and MK-29b
+  (`analysis/outsourcing/xometry/fast_track_manifest.py`), the same mismatch that put the MK-05 order on hold.
 - **The same people have to be signed off on the machines (last pass).** The shop's pieces are CNC work on
   three Haas machines. `shop/break-plan.md` plans "Haas sign-offs from Jan 6", asks two of the students "Which
   117 EB machines are you signed off on?" and the shop "Can a lab assistant sign [them] off on the Haas machines
@@ -1080,7 +1093,7 @@ Cuts that a file in the repo has already decided, none applied to the list:
 |---|---|---|
 | the 28 list lines the open PRs replace, drop or move to later: the CB 154 bench in place of line 102 ($769), the two-cylinder header ($480), the IDEC parts PR 506 replaces, the piston stage's cut pieces, the carton buys, the cabinet's pack sizes | $2,937 | $35,966 |
 | quantity changes in the same PRs: one argon cylinder, one plug lockout, 3 in. of bar | $239 | $35,727 |
-| CW-5200 chiller in place of the CW-6000 (the list's own alternative, line 14) | $798 | $34,929 |
+| CW-5200 chiller in place of the CW-6000 (the list's own alternative, line 14; it comes with a condition, in the table below) | $798 | $34,929 |
 | second Saginaw latch | $28 | $34,901 |
 | **all of them** | **$4,002** | **$34,901: under by about $100** |
 
@@ -1102,6 +1115,9 @@ In no total above:
 | the in-stock ferrules at Digi-Key if 500 of each are bought as the list's packs hold (100 of each cost $9 less than the list); the signal tower with a buzzer if the listed one slips (B2) | +$61; +$47 |
 | the bench, if no free one is found (it is $769 of the cuts above) | +$769 |
 | a blast cabinet and the shop's gauges, if 117 EB has neither (B21) | +$1,250 to $1,400 |
+| the CW-6000 after all, if the CW-5200 passes 24 °C in its 30-minute log at S2's first full-power run (the condition on list line 14; the Dec 19 review) | about +$1,650 with freight, and 7 to 9 working days |
+| a used stage that fails after its return window, or whose import fee is not paid when asked (the Dec 19 review) | about $1,500 lost; a new stage is about $3,000 |
+| duties on the used stage above the ledger's figure, and on its supply and cable (the Dec 19 review's estimate) | about +$70 to $110 |
 | the vacuum, if the lab's fails its nameplate check (B9) | +$3,190 |
 | the three other owned items with a check (extinguisher, respirators, powder cabinet) | up to +$1,716 |
 | either cancellation failing (section 1) | +$600 or +$700 |
@@ -1210,7 +1226,7 @@ the ledger and one photo, so none of this work has a record of being done or sta
 | which S2 setup stands (circling or parked beam), and S2's procedure revised for it and sent to the Laser Safety Officer | S2 full power; the review allows 2 to 3 weeks for the officer's reading | Dec 30 | no record; `day0/README.md`: nothing sent (B17) |
 | the control program's S2 mode for that setup | S2 full power | Jan 11 | `control/ftctl/config.py` still has the replaced EKSMA dump's field; no `dump_fitted` flag anywhere in `control/` |
 | port plate S: an owner and a drawing | FT-0 in the box | Dec 28 | no drawing (B5) |
-| the head's tilted mount (1.5°), or a written rule that keeps tracks 30 mm from the lens axis until it is fitted | FT-0's first track | by FT-0 in the box | "not drawn" and "not written" by the review; MK-02d and MK-02e are on the list as drawn |
+| the head's tilted mount (1.5°); until it is fitted, the rule that keeps tracks 30 mm from the lens axis | FT-0's first track | by FT-0 in the box | the mount is not drawn; the rule is written (`process/README.md`, "Until the head is tilted"; an earlier wording here said it was not); MK-02d and MK-02e are on the list as drawn |
 | a blasted disc | FT-0's first melt pool | Dec 23, for the question to the shop | B21 |
 | IPG's answer on back-reflection protection for this laser's serial number | FT-0's first melt pool | sent the day the label is read | "not sent" by the review; the laser was due Dec 28 |
 
@@ -1229,7 +1245,7 @@ full from Jan 12 (B20), a stand or a mount that still has to be drawn and made i
 | laser, 30-day guarantee from delivery: first power-up | about Jan 27 | on its circuit and water, guide beam on | Jan 19: 6 inside | Jan 22: 3 inside | Jan 14: 8 inside | Jan 25: 2 inside |
 | the same guarantee: power measured | about Jan 27 | the calorimetric check at full power | Jan 21: 4 inside with stocked thermocouples; Feb 4 as listed: outside (B19) | Jan 29: outside | Jan 19: 6 inside | Jan 27: the last day |
 | trace O2 analyzer, 30-day return | about Jan 27 | read on argon in the closed box | Jan 22: 3 inside | Jan 28: outside | Jan 20: 5 inside | Jan 28: outside |
-| used recoater stage, 30-day return | about Jan 28-29 | a bench test once its supply and cable land (due Dec 28 to Jan 4) | - | - | - | - |
+| used recoater stage, 30-day return | about Jan 27 to 29 (Jan 27 if it came on Dec 28, as Sterling's note says) | a bench test on a PC, about 3 h, once its supply and cable land (due Dec 28 to Jan 4); the Dec 19 review wants it by Jan 8, Jan 13 at the latest, and any return opened by Jan 22 | - | - | - | - |
 
 With the third-cylinder OK on Feb 1 the analyzer's first reading in the box is Feb 3. If round 6 fails its
 bench list once, the head is first driven by the board after its window has closed in every one of the 2,000
@@ -1370,6 +1386,18 @@ usually holds the date instead. It costs about $320 in sales tax. What matters m
 lines can be ordered at all on Jan 4 (B11) and that the office places them first (B13). (An independent review
 of this report on Dec 29 found that an earlier wording here, "nothing by itself with four people", was not
 what the check gives once the frame is in the set; the case is now a stored row.)
+
+**Every card order above assumes the card has room (last pass).** The Dec 19 review opens with "Purchasing over
+the break is by card only and the card is nearly used up", and asked Sterling to ask the department's Finance
+Business Partner on Dec 21 when the card's monthly cycle closes, and for a higher limit or the department
+custodian's card. No answer is on record, and Sterling's note for this audit gives Jan 4 as the next ordering
+day. The card orders this report asks for by Dec 30 are small: round 6 and what connects to it, $725 with the
+HDR pair or $975 with the linear supply (B8); the two thermocouples, $100 (B19); and the in-stock window, $905,
+only if Edmund gives no date (B16). That is about $900 to $2,100 with tax. If no card can take them, they go in
+on Jan 4 with the rest. The fifth action is then lost (the board's base case is a Jan 4 order already), and the
+thermocouples and the window become swaps on the list, at the risk that the three probes and the one window are
+gone by then. So the first question of the week is to the Finance Business Partner: is there room for about
+$2,100 before Jan 4, on this card or the custodian's?
 
 ### The same path when the shop and the assembly share people (fourth pass)
 
@@ -1655,6 +1683,35 @@ line is marked to drop.
     used lens and laser first costs one working day on the planned dates with four people and a day at the
     middle of the sampled cases with two; it is nearly free, not free (section 6).
 
+### The Dec 19 review, item by item (last pass)
+
+The comparison above started from my findings. To see what that missed, a helper went the other way: every item
+of the Dec 19 review (98 items, from all 2,292 lines) against this report (`out/coverage-dec19-review.md`). 56
+were covered, 17 partly and 25 not. Most of the 25 are not buying or schedule matters (a measurement at S2, a
+check in the CAD, the steps of the cooling loop's commissioning). Ten could cost a week or about $500. I checked
+each against the review's lines and the repo's files before taking it in, and all ten are "known and still
+open":
+
+| the review's item | what this report had | where it is now |
+|---|---|---|
+| the card "is nearly used up": ask when its cycle closes, and for a higher limit or the custodian's card | card orders by Dec 30, with no word on the limit | section 6, after the five actions; section 10 |
+| the used stage: pay its import fee when asked, run its acceptance test by Jan 8 to 13, open any return by Jan 22 | one row of the window table | section 6 (window table); sections 5 and 10 |
+| Xometry's hold on the five bought pieces needs an answer | its float and a what-if, but no action | section 10 |
+| the CW-5200 is bought only with a 30-minute temperature log at S2, and the CW-6000 follows if it fails | a $798 cut with no condition | section 5 |
+| parcels due over the closure, and duties due on delivery | Sterling's note for the deliveries; no receipt but the lens's is on record | section 10 (the fees; each delivery into the ledger) |
+| a boot test of the laser on another receptacle if Facilities is late; whether the guide beam needs water and a closed interlock loop | the date and the guarantee only | B7 |
+| owners for the dated work, to be named on Dec 21 | the work listed, nobody asked to name its owners | section 10 |
+| the Laser Safety Officer in the room on S2 day | the officer's answers only | B17 |
+| the Xometry manifest pairs the wrong model with MK-26 and MK-29b | nothing, while B20 suggests buying T3's pieces | B20 |
+| a stage that fails after its window: about $3,000 for a new one | in no total | section 5 |
+
+The same pass found two statements of mine out of date, both corrected: the rule that keeps tracks 30 mm from
+the lens axis is written (section 6 said it was not), and the stage's window is Jan 27 if it came on Dec 28.
+Smaller gaps it lists and I left as they are: the two-order question for a vendor with card and office lines,
+whether an approval through Jan 3 still makes Jan 4 (section 6 assumes it does; a day if not), PR 484's two
+holes in the box's wall, the PTB2 plugs that were tied to a reorder that did not happen ($10), and the cooling
+loop's day of building and commissioning, which my network counts as a purchase and not as a step.
+
 ## 10. The five findings that matter most
 
 1. **Parts on the list that cannot be had in time.** The interlock station's key switch, E-stop and box are out of
@@ -1699,10 +1756,15 @@ last working day before the list is due):
 | Wed Dec 30 | Sterling | send the Laser Safety Officer what does not depend on the stop time; ask EHS about the powder's storage and delivery; ask the industrial hygienist about a third and a fourth cylinder | B17, B4, B14 |
 | Wed Dec 30 | Sterling | ask Edmund for the chamber window's ship date; with no date, buy the in-stock window once the optics audit has settled its coat | B16 |
 | about Dec 30 | whoever unpacks it | measure the Wiegmann box (studs, holes, door edge, wall) | B6 |
+| Wed Dec 30 | Sterling | ask the department's Finance Business Partner whether the card has room for this week's orders (about $900 to $2,100), or whether the custodian's card can place them | section 6; B8, B16, B19 |
+| Wed Dec 30 | Sterling | answer Xometry's hold on the five bought pieces (the Dec 19 review has the reply and a corrected model ready); released after Jan 11, each day moves first tracks a day | section 6 |
+| the day the carrier asks | Sterling | pay the import fee on the used stage and on its supply and cable, and write each delivery into the ledger | section 6 |
 | about Dec 30, and by Jan 8 | whoever unpacks it, then a student | read whether the trace analyzer has a pump and a flow meter fitted; if it has no pump, read its flow at 5 to 10 mbar with the first inert gas on hand | B18 |
+| Fri Jan 8, Jan 13 at the latest | two students | the used stage's acceptance test on a PC (about 3 h) once its cable is in; read the last day for a return off the order, and open any return by Jan 22 | section 6 |
 | Sun Jan 3 | Sterling | decide: which open PRs' picks stand, the cuts for the cap, the chiller, the O2 sensor, the bench and the vacuum's nameplate | B3, B9, B5, B18 |
 | Sun Jan 3 | the list's maintainer (a `@claude` run can do it) | rebuild the list with the PRs' adds and cuts, the powder, the in-stock swaps for the station and the seven backordered AutomationDirect lines, sellers on the no-vendor lines, the held lines marked, the Wiegmann's lines, and round 6 in place of the rev A board the rebuild brings back | B1, B2, B3, B4, B5, B6, B10, B11, section 3.6 |
 | Wed Dec 30 | Sterling | ask the 117 EB shop lead for a blast cabinet with glass beads the lab may use, and which gauges the shop has (thread plug gauges, a bore gauge for 40 mm, a roughness comparator, a 1 µm indicator, a force gauge) | B21 |
+| Mon Jan 4 | Sterling | name an owner for each piece of work in section 6's table of uncounted work (the Dec 19 review asked for a commissioning, a controls, a cooling, a CAD and a fab lead by Dec 21; no file names them) | section 6 |
 | Mon Jan 4 | Sterling and the four students | each student's hours for Jan 6 to Feb 12, and which 117 EB machines each is signed off on (book the sign-offs for Jan 6 to 8); with them, which of T3's pieces to buy rather than make | B20 |
 
 **Readiness: ready after named changes.** The Jan 4 order can go once the list has (a) in-stock parts for B1, B2,
@@ -1754,4 +1816,5 @@ when everything else is on time).
 | `out/rereads-dec29.md` | my second reads of the vendor pages behind B2, B11 and B16, the lines of the control program behind B18, and the last API read of the substitutes and the few-left parts |
 | `out/in-stock-equals.csv`, `out/vendor-notes-f.md` | an in-stock equal for each backordered AutomationDirect line (a helper's reads of Dec 29 with its notes; the last two columns are this audit's recommendation and its own second read) |
 | `checks/sample_line.py`, `out/sample-line.md`, `out/sample-pump.md` | the flow the box's pressure would push through the trace analyzer's sample line (an estimate), and the maker's and one seller's lines behind it (last pass) |
+| `out/coverage-dec19-review.md` | a helper's table of the Dec 19 review's 98 items against this report (last pass); the ten gaps it found are in section 9 |
 | `out/jlcpcb-notices.md` | the board factory's notices that bear on round 6's order and on a re-spin: titles, dates and the lines quoted |
