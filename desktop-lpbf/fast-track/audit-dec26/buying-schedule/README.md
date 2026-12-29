@@ -79,7 +79,7 @@ Each should-fix was confirmed a second, independent way; the second way is named
 | B17 | should-fix | The requests to the Laser Safety Officer and EHS have not gone out, and the plan assumes their answers on Jan 11 to 14 | known and still open | this week |
 | B18 | should-fix | The percent-range O2 sensor is on no list, and the control program cannot purge without it | known and still open | Jan 3 |
 | B19 | should-fix | The two thermocouples of the laser's power check are made to order in four weeks, and its flow sensor takes 20 days; the list gives both 3 to 10 working days | new | Jan 3 |
-| B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's hours are confirmed; with the shop and the assembly on one pool of people, first tracks is 2 working days later with four people and 10 with two | known and still open; the leveled dates are new | Jan 4 |
+| B20 | should-fix | The dates assume four students at 4 h every class day from Jan 6, and nobody's hours are confirmed; with the shop and the assembly on one pool of people, first tracks is 1 working day later with four people, 3 with three and 9 with two | known and still open; the leveled dates are new | Jan 4 |
 | B12 | later | Wrong parts, pack sizes and changed prices on smaller lines (section 3.3) | new | with the order |
 | B13 | later | The office would place about 67 vendor orders on one day | new | with the order |
 | B15 | later | `scripts/vendor_api.py digikey` fails: the stored Digi-Key id and secret each carry one stray leading character | new | any time |
@@ -497,16 +497,19 @@ model: every day the stock is late, first tracks are a day late.
   shop (S1's, S2's and FT-0's pieces, with Xometry's five and the flat pieces bought) and 101 of assembly and
   checks. About 140 of them cannot start before the stock and the frame land on Jan 12 to 14, and four people at
   4 h give 144 person-hours in the nine working days from Jan 12 to Jan 25. Leveled against one pool of people,
-  first tracks is **Wed Jan 27**, two working days after the model's Jan 25, and every working day from Jan 12
-  on is full. With three people it is Jan 29 (+4). With two it is **Mon Feb 8 (+10)**, and the first bars
-  **Wed Mar 3 (+14)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
+  with the best order of work the check could find, first tracks is **Tue Jan 26**, one working day after the
+  model's Jan 25 (Jan 27 if the checks on the used parts are taken first, which their return windows favor;
+  section 6), and every working day from Jan 12 on is
+  full. With three people it is Jan 28 (+3). With two it is **Fri Feb 5 (+9)**, and the first bars
+  **Thu Mar 4 (+15)**. Shop hours at twice the estimate (first pieces by new machinists) cost four days with
   four people and move the bars seven. Nothing in the repo records an answer from any of the four on their
   hours in the term.
 - **How I know:** simulated. `checks/people_check.py` levels each shop piece's CAM, machine and bench hours
   (`fab/out/hours.csv` as the Jan 4 plan routes them, dumped to `out/shop-hours.json`) and the eleven assembly
   steps against one pool of person-hours and the machines' 7 h a day, day by day, with this audit's arrival
-  dates; `out/people-check.md`. With no limit on people it gives Jan 22, so four people cost three working
-  days against unlimited hands, one of them already inside the model's fixed shop days. The 2,000 sampled cases
+  dates, and keeps the best of 126 orders of work; `out/people-check.md`. With no limit on people it gives
+  Jan 22, so four people cost two working days against unlimited hands, one of them already inside the model's
+  fixed shop days. The 2,000 sampled cases
   leveled the same way (`checks/people_mc.py`): with the buying fixed, two people in place of four cost about
   six working days of first tracks and fourteen of the bars.
 - **Second way:** by hand: 163 h at 16 h a day is 10.2 full working days for four people and 20.4 for two; 20.4
@@ -816,9 +819,9 @@ My model and the repo's agree within three working days, built separately. The g
 base has every order with its vendor on Mon Jan 4, which needs the corrected list approved in ME Orders before
 the office opens that day; the list's own notes say "if placed Jan 5" (approved on the 4th, placed a day later),
 which is one working day on every date. And the base does not make the shop and the assembly share people
-(B20, and the last subsection), which is two more. With both, my model gives first tracks Thu Jan 28 and first
-coupons Mon Feb 8, the repo's middle case to the day. So approving the corrected list by Sun Jan 3 is itself
-worth a working day.
+(B20, and the last subsection), which is one more. With both, my model gives first tracks Wed Jan 27 and first
+coupons Fri Feb 5, each one working day ahead of the repo's middle case. So approving the corrected list by
+Sun Jan 3 is itself worth a working day.
 
 **If nothing changes before Jan 4** (the station's parts caught and re-ordered a week late, the contactors on
 Jan 29, the power check's thermocouples on Feb 4, the powder found missing at the readiness check, Facilities on
@@ -912,7 +915,7 @@ inspected and its focal length checked with any collimated visible beam, without
 | the same, with the first order on a card Dec 29 | +11 | +9 |
 | Facilities' receptacle on Feb 8 | +14 | +12 |
 | the chamber window ordered with no ship date, landing Feb 8 | +11 | +9 |
-| two people at 4 h a class day in place of four, the shop and the assembly on one pool (B20) | +10 | +14 |
+| two people at 4 h a class day in place of four, the shop and the assembly on one pool (B20) | +9 | +15 |
 | the power check's thermocouples at the maker's 4 weeks, full power waiting for them | +9 | +7 |
 | AutomationDirect's backordered cabinet lines hold the cabinet | +9 | +7 |
 | the third-cylinder OK on Feb 1 | +8 | +6 |
@@ -921,9 +924,9 @@ inspected and its focal length checked with any collimated visible beam, without
 | safety contactors wait for Jan 29 | +5 | +3 |
 | Xometry's five still on hold on Jan 18 | +5 | +3 |
 | high leads and hours | +5 | +12 |
-| three people in place of four (B20) | +4 | +2 |
+| three people in place of four (B20) | +3 | +3 |
 | round 6 ordered a week late; or Facilities on Jan 25; or the Laser Safety Officer or EHS 10 working days late; or the power check waiting for the flow sensor (Jan 28) | +4 | +2 |
-| four people as planned, but the shop and the assembly sharing them (B20) | +2 | 0 |
+| four people as planned, but the shop and the assembly sharing them (B20) | +1 (+2 with the used parts tested first) | -1 (0) |
 | first ordering day Jan 5 | +1 | +1 |
 | JLCPCB's two extra days apply to round 6 | +1 | 0 |
 | stock, flat pieces, frame and round 6 on a card Dec 29 | -2 | -2 |
@@ -999,52 +1002,64 @@ Not in the five: putting the shop stock, flat pieces and frame on a card this we
 gains 2 working days, because the stock is the zero-float input; in the sampled cases it gains a fifth of a day
 on average, because an approval or Facilities usually sets the date instead; with the people counted it gains
 nothing by itself with four people, and two working days if the bench and the cabinet's parts go on the card
-too (below); and it costs about $320 in sales tax, or $600 to $900 with the bench and the cabinet's parts. What does matter for the stock is that its lines
+too (below), though only a fifth of a day on average in the sampled cases; and it costs about $320 in sales tax, or $600 to $900 with the bench and the cabinet's parts. What does matter for the stock is that its lines
 can be ordered at all on Jan 4 (B11) and that the office places them first (B13).
 
 ### The same path when the shop and the assembly share people (fourth pass)
 
 Every date above is the date the parts and the approvals allow. The model gives each step 16 person-hours a day
 and has the shop's pieces done a fixed number of days after the stock, as if the two never competed.
-`checks/people_check.py` levels both against one pool of people (`out/people-check.md`):
+`checks/people_check.py` levels both against one pool of people (`out/people-check.md`). A greedy fill is not the
+best plan a person would make, so each row is the best of 126 orders of work (the shop first or the assembly
+first; the steps as listed, the chain to first tracks first, the checks first, and 60 random orders):
 
 | people, at 4 h a class day | first tracks | against Jan 25 | first bars | against Feb 10 |
 |---|---|---:|---|---:|
-| four (the plan's assumption, not confirmed) | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
-| three | Fri Jan 29 | +4 | Fri Feb 12 | +2 |
-| two | Mon Feb 8 | +10 | Wed Mar 3 | +14 |
-| four, shop hours at each piece's high estimate | Thu Jan 28 | +3 | Thu Feb 11 | +1 |
+| four (the plan's assumption, not confirmed) | Tue Jan 26 | +1 | Tue Feb 9 | -1 |
+| four, the checks on the used parts taken first | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
+| three | Thu Jan 28 | +3 | Tue Feb 16 | +3 |
+| two | Fri Feb 5 | +9 | Thu Mar 4 | +15 |
+| four, shop hours at each piece's high estimate | Wed Jan 27 | +2 | Thu Feb 11 | +1 |
 | four, shop hours at twice the estimate | Fri Jan 29 | +4 | Mon Feb 22 | +7 |
 | four, high assembly hours and high shop hours | Mon Feb 1 | +5 | Thu Feb 18 | +5 |
-| four, each machine free only half the day | Wed Jan 27 | +2 | Wed Feb 10 | 0 |
+| four, each machine free only half the day | Tue Jan 26 | +1 | Tue Feb 9 | -1 |
 | no limit on people | Fri Jan 22 | -1 | Fri Feb 5 | -3 |
 
-So read the base as **first tracks Jan 27 with four people who each give 4 h on every class day**. The machines
-are not the limit (half days cost nothing); the people are. After first tracks the check gives FT-1's upgrade
-half the pool (assumed) and the shop the rest.
+So read the base as **first tracks Jan 26 or 27 with four people who each give 4 h on every class day**. Jan 26
+needs the work ordered so that the box, FT-0 and the purge go ahead of the scanner checks when both are ready,
+and that order tests the used parts later: the scan field is checked on Fri Jan 22 in place of Wed Jan 20 (the
+lens's window closes about Jan 22), and the laser's power is measured on Mon Jan 25 in place of Fri Jan 22 (its
+guarantee ends about Jan 27). Taking the checks first keeps those two days and gives first tracks on Jan 27.
+Unless the sellers extend the windows (B7), the checks should go first: a day of first tracks is cheaper than
+a lens or a laser that can no longer be sent back. With fewer people the tests slip as well: with three the
+scan field is checked on Jan 21 at the earliest and the power measured on Jan 25; with two, Jan 25 and Jan 28,
+both after the windows close (the table of orders in `out/people-check.md`). The machines are not the limit (half days cost nothing); the
+people are. After first tracks the check gives FT-1's upgrade half the pool (assumed) and the shop the rest.
+The bars come a day sooner than the base in the first row because the leveled shop finishes T3's pieces sooner
+than the base's fixed nine days.
 
-Card orders this week help less than the model alone says. With the stock, the flat pieces and round 6 on a
-card it says Jan 22, but with four people it is still Jan 27, because the frame and the cabinet still land in
-the second week of term. Put the frame, the bench and the cabinet's parts on the card as well and first tracks
-comes back to Jan 25: the gain is work moved into Jan 6 to 11, when the plan has people and nothing to build.
-In the sampled cases that is worth 0.2 to 0.3 working days on average with four people and 0.8 to 0.9 with two
+Card orders this week help only as a set. With the stock, the flat pieces and round 6 on a card the model
+alone says Jan 22, but with four people it is still Jan 26, because the frame and the cabinet still land in the
+second week of term. Put the frame, the bench and the cabinet's parts on the card as well and first tracks
+moves to Jan 22: the gain is work moved into Jan 6 to 11, when the plan has people and nothing to build. In the
+sampled cases that is worth 0.2 working days on average with four people and 0.8 with two
 (`out/people-mc.md`), because an office or Facilities usually holds the date instead. So the card orders stay
 out of the five, and matter most if the people turn out to be short.
 
 The sampled cases, leveled the same way (`checks/people_mc.py`, `out/people-mc.md`; the same 2,000 draws, with
-the shop's hours drawn between the pieces' low and high estimates):
+the shop's hours drawn between the pieces' low and high estimates, the best of six orders of work in each):
 
 | | people at 4 h | first tracks, middle (10th to 90th) | first bars, middle (10th to 90th) | later than the unleveled case, mean |
 |---|---|---|---|---:|
-| the five sampled actions all taken | four | Feb 1 (Jan 26 to Feb 9) | Feb 17 (Feb 10 to Feb 25) | +1.4 wd |
-| | three | Feb 2 (Jan 28 to Feb 11) | Feb 19 (Feb 16 to Mar 1) | +2.5 |
-| | two | Feb 9 (Feb 4 to Feb 17) | Mar 9 (Mar 2 to Mar 18) | +7.0 |
-| nothing changes before Jan 4 | four | Feb 16 (Feb 12 to Feb 19) | Mar 3 (Mar 1 to Mar 8) | +0.3 |
-| | two | Feb 19 (Feb 17 to Feb 26) | Mar 8 (Mar 3 to Mar 15) | +3.3 |
+| the five sampled actions all taken | four | Feb 1 (Jan 26 to Feb 9) | Feb 17 (Feb 9 to Feb 25) | +0.7 wd |
+| | three | Feb 2 (Jan 27 to Feb 10) | Feb 19 (Feb 12 to Feb 26) | +2.0 |
+| | two | Feb 8 (Feb 4 to Feb 17) | Mar 9 (Mar 2 to Mar 18) | +6.7 |
+| nothing changes before Jan 4 | four | Feb 16 (Feb 12 to Feb 18) | Mar 3 (Mar 1 to Mar 8) | +0.1 |
+| | two | Feb 19 (Feb 17 to Feb 25) | Mar 8 (Mar 3 to Mar 15) | +3.0 |
 
-With the buying fixed, four people cost a day or two against the dates of the table above, a third person short
-costs one more day of first tracks and two of the bars, and two short cost about six working days of first
-tracks and fourteen of the bars. When something else holds the date (the thermocouples, an office), the people have
+With the buying fixed, four people cost under a day on average against the dates of the table above, a third
+person short costs one more day of first tracks and two of the bars, and two short cost about six working days
+of first tracks and fourteen of the bars. When something else holds the date (the thermocouples, an office), the people have
 time to catch up and cost less.
 
 ## 7. Second confirmations, in one place
@@ -1147,7 +1162,7 @@ controller (PR 653, `study-rev-a1/review/system/`).
 | B17 | known and still open | the Dec 19 review ("nothing in day0/ has been sent"; send by Dec 21); the assumptions audit (CST-20) | still unsent on Dec 28 by the repo's record; the float |
 | B18 | known and still open | the system review (S8); the procedures thread | it is on no list; stock; the cap |
 | B19 | new | the plan's own files mark both lines "estimate: not read" (Omega's site refused the earlier readers too) | the leads, the prices, what they do to the power check and the guarantee, and the stocked source |
-| B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +2 working days with four people, +10 with two; no answer on anyone's hours in the repo |
+| B20 | known and still open | the assumptions audit (CST-18: both dates "rest on 4 person-hours a day after Jan 6 ... At 2 h a day, first tracks slip past Jan 15"); the Dec 19 review ("four people at 4 h each ... The high hours cost 1 day") | the shop and the assembly leveled on one pool with today's arrivals: +1 working day with four people (+2 with the used parts tested first), +3 with three, +9 with two; no answer on anyone's hours in the repo |
 
 **Known and fixed since the earlier reviews:** the 80/20 order is cut-only (the Dec 19 review's first change);
 the board's three plugs, the laser's cord and the two diodes are on the list now (lines 23, 261, 262, 22, 24),
@@ -1177,7 +1192,8 @@ is marked to drop.
 8. **My own first full report's "if nothing changes" dates** (Feb 9 and Feb 23). With B19, and with Presidents'
    Day counted, they are Feb 16 and Mar 2.
 9. **My own base date of Jan 25 for first tracks.** The model behind it never made the shop and the assembly
-   compete for people. On one pool of four people at 4 h it is Jan 27 (B20).
+   compete for people. On one pool of four people at 4 h it is Jan 26, or Jan 27 if the used parts are tested
+   first (B20).
 10. **My own calendar until the fourth pass.** It left out Presidents' Day (Mon Feb 15), which BYU keeps and
     the repo's plan counts. Every date on or after Feb 15 in the earlier passes was one working day early; the
     differences in working days were right. Corrected throughout.
@@ -1196,7 +1212,7 @@ is marked to drop.
    the Laser Safety Officer and EHS have not been sent; the industrial hygienist has to allow FT-1's argon
    cylinder; EHS has to say where the powder may be kept. The plan assumes all of them by mid-January. It also
    counts on four students giving 4 hours on every class day from Jan 6, which none of them has confirmed; with
-   two, first tracks is two weeks later. Once the buying is fixed, these people set the date of first tracks,
+   two, first tracks is nine working days later (Feb 5) and the first bars three weeks later. Once the buying is fixed, these people set the date of first tracks,
    not any vendor.
 4. **The board that drives the scan head is not ordered, and neither is the head's power supply.** Order both
    this week on a card. Waiting for Jan 4 leaves as little as one day before the head's return window closes, and

@@ -14,31 +14,58 @@ From Wed Jan 6 to the model's first tracks (Mon Jan 25) there are 13 working day
 
 ## First tracks with the shop and the assembly drawing on one pool of people
 
-schedule_model.py's base, which does not share people: first tracks Mon Jan 25, coupons Wed Feb 3, bars Wed Feb 10. Each row below is the better of the two orders of work (shop first / assembly first); the two are given in the last column.
+schedule_model.py's base, which does not share people: first tracks Mon Jan 25, coupons Wed Feb 3, bars Wed Feb 10. Each row below is the best of 126 orders of work (shop first or assembly first, with the steps taken as listed, chain first, checks first, and in 60 random orders); the last column gives the two plain greedy orders.
 
-| people and hours | S1 pieces usable | S2 | FT-0 | first tracks | vs the base (wd) | first coupons | first bars | bars vs the base | shop first / assembly first |
+| people and hours | S1 pieces usable | S2 | FT-0 | first tracks | vs the base (wd) | first coupons | first bars | bars vs the base | plain greedy: shop first / assembly first |
 |---|---|---|---|---|---:|---|---|---:|---|
-| four people at 4 h a class day (the repo's plan; hours to confirm) | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Wed Jan 27** | +2 | Fri Feb 5 | Wed Feb 10 | +0 | Wed Jan 27 / Wed Jan 27 |
-| three people at 4 h | Wed Jan 13 | Thu Jan 14 | Tue Jan 26 | **Fri Jan 29** | +4 | Tue Feb 9 | Fri Feb 12 | +2 | Mon Feb 1 / Fri Jan 29 |
-| two people at 4 h (the two whose hours are confirmed on issue 455) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Mon Feb 8** | +10 | Thu Feb 18 | Wed Mar 3 | +14 | Mon Feb 8 / Mon Feb 8 |
-| four people, the CAM done before Jan 4 | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Wed Jan 27** | +2 | Fri Feb 5 | Wed Feb 10 | +0 | Wed Jan 27 / Wed Jan 27 |
-| four people, shop hours at each piece's high estimate | Wed Jan 13 | Thu Jan 14 | Tue Jan 19 | **Thu Jan 28** | +3 | Mon Feb 8 | Thu Feb 11 | +1 | Thu Jan 28 / Thu Jan 28 |
-| four people, shop hours at twice the expected (first pieces by new machinists) | Thu Jan 14 | Wed Jan 20 | Wed Jan 27 | **Fri Jan 29** | +4 | Wed Feb 10 | Mon Feb 22 | +7 | Mon Feb 1 / Fri Jan 29 |
-| four people, each machine free half the day (3.5 h) | Wed Jan 13 | Thu Jan 14 | Fri Jan 22 | **Wed Jan 27** | +2 | Fri Feb 5 | Wed Feb 10 | +0 | Thu Jan 28 / Wed Jan 27 |
-| two people, shop hours at the high estimate | Thu Jan 14 | Tue Jan 19 | Mon Jan 25 | **Wed Feb 10** | +12 | Wed Feb 24 | Wed Mar 24 | +29 | Wed Feb 10 / Wed Feb 10 |
-| four people, high assembly hours and high shop hours | Wed Jan 13 | Thu Jan 14 | Thu Jan 28 | **Mon Feb 1** | +5 | Thu Feb 11 | Thu Feb 18 | +5 | Tue Feb 2 / Mon Feb 1 |
+| four people at 4 h a class day (the repo's plan; hours to confirm) | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Tue Jan 26** | +1 | Thu Feb 4 | Tue Feb 9 | -1 | Wed Jan 27 / Wed Jan 27 |
+| three people at 4 h | Wed Jan 13 | Thu Jan 14 | Tue Jan 26 | **Thu Jan 28** | +3 | Wed Feb 10 | Tue Feb 16 | +3 | Mon Feb 1 / Fri Jan 29 |
+| two people at 4 h (the two whose hours are confirmed on issue 455) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Fri Feb 5** | +9 | Mon Feb 22 | Thu Mar 4 | +15 | Mon Feb 8 / Mon Feb 8 |
+| four people, the CAM done before Jan 4 | Wed Jan 13 | Thu Jan 14 | Fri Jan 15 | **Tue Jan 26** | +1 | Thu Feb 4 | Tue Feb 9 | -1 | Wed Jan 27 / Wed Jan 27 |
+| four people, shop hours at each piece's high estimate | Wed Jan 13 | Thu Jan 14 | Tue Jan 19 | **Wed Jan 27** | +2 | Mon Feb 8 | Thu Feb 11 | +1 | Thu Jan 28 / Thu Jan 28 |
+| four people, shop hours at twice the expected (first pieces by new machinists) | Thu Jan 14 | Fri Jan 15 | Thu Jan 21 | **Fri Jan 29** | +4 | Wed Feb 10 | Mon Feb 22 | +7 | Mon Feb 1 / Fri Jan 29 |
+| four people, each machine free half the day (3.5 h) | Wed Jan 13 | Thu Jan 14 | Fri Jan 22 | **Tue Jan 26** | +1 | Thu Feb 4 | Tue Feb 9 | -1 | Thu Jan 28 / Wed Jan 27 |
+| two people, shop hours at the high estimate | Thu Jan 14 | Tue Jan 19 | Mon Jan 25 | **Tue Feb 9** | +11 | Thu Feb 25 | Thu Mar 25 | +30 | Wed Feb 10 / Wed Feb 10 |
+| four people, high assembly hours and high shop hours | Wed Jan 13 | Thu Jan 14 | Tue Jan 19 | **Mon Feb 1** | +5 | Thu Feb 11 | Thu Feb 18 | +5 | Tue Feb 2 / Mon Feb 1 |
 | no limit on people (a check of this script against schedule_model.py) | Wed Jan 13 | Thu Jan 14 | Thu Jan 14 | **Fri Jan 22** | -1 | Tue Feb 2 | Fri Feb 5 | -3 | Fri Jan 22 / Fri Jan 22 |
 
 ## The same, on the other inputs of section 6
 
 | inputs | people | model without sharing | with one pool | difference (wd) |
 |---|---|---|---|---:|
-| round 6, the stock and the flat pieces on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Wed Jan 27 | +3 |
-| round 6, the stock and the flat pieces on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Thu Feb 4 | +9 |
-| high leads (case 2 of the model) | 4 at 4 h | Mon Feb 1 | Wed Feb 3 | +2 |
-| high leads (case 2 of the model) | 2 at 4 h | Mon Feb 1 | Fri Feb 19 | +13 |
+| round 6, the stock and the flat pieces on a card Tue Dec 29 | 4 at 4 h | Fri Jan 22 | Tue Jan 26 | +2 |
+| round 6, the stock and the flat pieces on a card Tue Dec 29 | 2 at 4 h | Fri Jan 22 | Wed Feb 3 | +8 |
+| high leads (case 2 of the model) | 4 at 4 h | Mon Feb 1 | Tue Feb 2 | +1 |
+| high leads (case 2 of the model) | 2 at 4 h | Mon Feb 1 | Thu Feb 18 | +12 |
 
-## Day by day, four people at 4 h, shop first (person-hours used of 16)
+## The order of work against the first tests of the used parts
+
+The order that reaches first tracks soonest is not the one that tests the used lens and laser soonest. S1c is the scan field with the guide beam (the lens's return window closes about Jan 22); S2b is full power into the dump, where the laser's power is measured (its guarantee ends about Jan 27).
+
+Model without sharing: S1c done Wed Jan 20, S2b done Thu Jan 21, first tracks Mon Jan 25.
+
+| people | order of the assembly steps | when both are ready | S1c done | S2b done | first tracks | first bars |
+|---|---|---|---|---|---|---|
+| 4 | as listed | shop first | Wed Jan 20 | Fri Jan 22 | Wed Jan 27 | Wed Feb 10 |
+| 4 | as listed | assembly first | Wed Jan 20 | Fri Jan 22 | Wed Jan 27 | Wed Feb 10 |
+| 4 | the chain to first tracks first | shop first | Fri Jan 22 | Mon Jan 25 | Tue Jan 26 | Tue Feb 9 |
+| 4 | the chain to first tracks first | assembly first | Fri Jan 22 | Mon Jan 25 | Tue Jan 26 | Tue Feb 9 |
+| 4 | the checks first | shop first | Wed Jan 20 | Fri Jan 22 | Wed Jan 27 | Wed Feb 10 |
+| 4 | the checks first | assembly first | Wed Jan 20 | Fri Jan 22 | Wed Jan 27 | Wed Feb 10 |
+| 3 | as listed | shop first | Mon Jan 25 | Wed Jan 27 | Mon Feb 1 | Tue Feb 16 |
+| 3 | as listed | assembly first | Fri Jan 22 | Tue Jan 26 | Fri Jan 29 | Fri Feb 12 |
+| 3 | the chain to first tracks first | shop first | Wed Jan 27 | Thu Jan 28 | Fri Jan 29 | Fri Feb 12 |
+| 3 | the chain to first tracks first | assembly first | Fri Jan 22 | Mon Jan 25 | Fri Jan 29 | Fri Feb 12 |
+| 3 | the checks first | shop first | Mon Jan 25 | Wed Jan 27 | Mon Feb 1 | Tue Feb 16 |
+| 3 | the checks first | assembly first | Thu Jan 21 | Mon Jan 25 | Fri Jan 29 | Fri Feb 12 |
+| 2 | as listed | shop first | Thu Jan 28 | Tue Feb 2 | Mon Feb 8 | Wed Mar 3 |
+| 2 | as listed | assembly first | Mon Jan 25 | Thu Jan 28 | Mon Feb 8 | Wed Mar 3 |
+| 2 | the chain to first tracks first | shop first | Wed Feb 3 | Thu Feb 4 | Fri Feb 5 | Thu Mar 4 |
+| 2 | the chain to first tracks first | assembly first | Mon Jan 25 | Thu Jan 28 | Mon Feb 8 | Wed Mar 3 |
+| 2 | the checks first | shop first | Thu Jan 28 | Tue Feb 2 | Mon Feb 8 | Wed Mar 3 |
+| 2 | the checks first | assembly first | Mon Jan 25 | Thu Jan 28 | Mon Feb 8 | Wed Mar 3 |
+
+## Day by day, four people at 4 h, the best order found (shop first; steps: S1a, S1r, S1w, S1b, S2a, F0a, F0g, F0b, S1c, S2b, F0c) (person-hours used of 16)
 
 | day | used | steps under way |
 |---|---:|---|
@@ -54,10 +81,9 @@ schedule_model.py's base, which does not share people: first tracks Mon Jan 25, 
 | Fri Jan 15 | 16.0 | S1a, S1w, F0g |
 | Tue Jan 19 | 16.0 | F0g, S1b |
 | Wed Jan 20 | 16.0 | S1c, S2a |
-| Thu Jan 21 | 16.0 | S2a |
-| Fri Jan 22 | 16.0 | S2b, F0a |
-| Mon Jan 25 | 16.0 | F0a |
-| Tue Jan 26 | 16.0 | F0b |
-| Wed Jan 27 | 16.0 | F0c |
+| Thu Jan 21 | 16.0 | S1c, F0a |
+| Fri Jan 22 | 16.0 | S1c, F0b |
+| Mon Jan 25 | 16.0 | S2b |
+| Tue Jan 26 | 16.0 | F0c |
 
-Used 233 of 272 person-hours to first tracks; 14 of 17 days are full.
+Used 217 of 256 person-hours to first tracks; 13 of 16 days are full.

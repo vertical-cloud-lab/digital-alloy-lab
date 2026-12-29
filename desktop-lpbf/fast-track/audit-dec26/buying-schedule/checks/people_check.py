@@ -31,6 +31,7 @@ import sys
 import schedule_model as sm
 
 D = dt.date
+NRAND = 60           # random orders of work tried in the tables, besides the three fixed ones
 MACHINES = ("ST-25Y", "VF-4", "DM-1", "Pro 404")
 PRINTER = "H2D"
 STATE_ORDER = ["S1", "S2", "FT-0", "FT-1", "FT-1T3"]
@@ -55,9 +56,10 @@ def load(path):
 
 
 def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False, cam_done=False, mach_cap=7.0,
-          asm_case=1, model_kw=None, r=None):
+          asm_case=1, model_kw=None, r=None, order=None):
     """Return dict(tracks, coupons, bars, pieces={state: first day usable}, steps={key: (start, done)}).
-    r: a result of schedule_model.run() to take the arrivals and gates from (else it is run with model_kw)."""
+    r: a result of schedule_model.run() to take the arrivals and gates from (else it is run with model_kw).
+    order: the assembly steps' keys in the order they get people when several are ready (default: STEPS order)."""
     if r is None:
         r = sm.run(**(model_kw or {}))
     arr, gates = r["arr"], r["gates"]
@@ -70,6 +72,7 @@ def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False,
             left[(p["pid"], i)] = 0.0 if (cam_done and b == "CAM") else h * f
     piece_done = {}                      # pid -> day its last step finished
     asm_left = {s["key"]: float(s["hours"][asm_case]) for s in sm.STEPS}
+    steps = sm.STEPS if order is None else sorted(sm.STEPS, key=lambda s: order.index(s["key"]))
     asm_start, asm_done = {}, {}
     state_avail = {}                     # state -> first working day its pieces can be used
     tracks = coupons_start = None
@@ -146,7 +149,7 @@ def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False,
 
         def do_asm(budget):
             spent = 0.0
-            for s in sm.STEPS:
+            for s in steps:
                 k = s["key"]
                 if k in asm_done:
                     continue
@@ -211,6 +214,37 @@ def level(P, people=4, hours=4.0, rule="shop", shop_factor=1.0, shop_high=False,
 
 F = lambda x: x.strftime("%a %b %-d") if x else "not by Apr 30"
 
+# Orders of work to try. A greedy fill is not the best possible plan, so the check takes the best of several: the
+# steps as listed, the chain to first tracks first (box, FT-0, purge ahead of the scanner checks), and random ones.
+CHAIN_FIRST = ["S1a", "S1r", "S1w", "S1b", "S2a", "F0a", "F0g", "F0b", "S1c", "S2b", "F0c"]
+CHECKS_FIRST = ["S1r", "S1w", "S1a", "S1b", "S1c", "S2a", "S2b", "F0g", "F0a", "F0b", "F0c"]
+
+
+def orders(n_random=0, seed=667):
+    import random
+    out = [None, CHAIN_FIRST, CHECKS_FIRST]
+    rng = random.Random(seed)
+    keys = [s["key"] for s in sm.STEPS]
+    for _ in range(n_random):
+        k = keys[:]
+        rng.shuffle(k)
+        out.append(k)
+    return out
+
+
+def best(P, n_random=0, **kw):
+    """The earliest first tracks (then earliest bars) over the two rules and the orders of work."""
+    top = None
+    for rule in ("shop", "asm"):
+        for o in orders(n_random):
+            x = level(P, rule=rule, order=o, **kw)
+            if not x["tracks"]:
+                continue
+            key = (x["tracks"], x.get("bars") or END)
+            if top is None or key < top[0]:
+                top = (key, x, rule, o)
+    return top[1], top[2], top[3]
+
 
 def main():
     P = load(sys.argv[1])
@@ -251,22 +285,23 @@ def main():
     ]
     print("## First tracks with the shop and the assembly drawing on one pool of people\n")
     print(f"schedule_model.py's base, which does not share people: first tracks {F(base['tracks'])}, coupons "
-          f"{F(base['coupons'])}, bars {F(base['bars'])}. Each row below is the better of the two orders of work "
-          "(shop first / assembly first); the two are given in the last column.\n")
+          f"{F(base['coupons'])}, bars {F(base['bars'])}. Each row below is the best of {2 * (3 + NRAND)} orders of "
+          "work (shop first or assembly first, with the steps taken as listed, chain first, checks first, and in "
+          f"{NRAND} random orders); the last column gives the two plain greedy orders.\n")
     print("| people and hours | S1 pieces usable | S2 | FT-0 | first tracks | vs the base (wd) | first coupons | "
-          "first bars | bars vs the base | shop first / assembly first |")
+          "first bars | bars vs the base | plain greedy: shop first / assembly first |")
     print("|---|---|---|---|---|---:|---|---|---:|---|")
     res = {}
     for label, kw in rows:
         a = level(P, rule="shop", **kw)
         b = level(P, rule="asm", **kw)
-        best = min((a, b), key=lambda x: x["tracks"] or END)
-        res[label] = best
-        dv = sm.wd_between(base["tracks"], best["tracks"]) if best["tracks"] else None
-        db = sm.wd_between(base["bars"], best.get("bars")) if best.get("bars") else None
-        print(f"| {label} | {F(best['pieces'].get('S1'))} | {F(best['pieces'].get('S2'))} | "
-              f"{F(best['pieces'].get('FT-0'))} | **{F(best['tracks'])}** | {dv:+d} | {F(best.get('coupons'))} | "
-              f"{F(best.get('bars'))} | {db:+d} | {F(a['tracks'])} / {F(b['tracks'])} |")
+        top, _, _ = best(P, n_random=NRAND, **kw)
+        res[label] = top
+        dv = sm.wd_between(base["tracks"], top["tracks"]) if top["tracks"] else None
+        db = sm.wd_between(base["bars"], top.get("bars")) if top.get("bars") else None
+        print(f"| {label} | {F(top['pieces'].get('S1'))} | {F(top['pieces'].get('S2'))} | "
+              f"{F(top['pieces'].get('FT-0'))} | **{F(top['tracks'])}** | {dv:+d} | {F(top.get('coupons'))} | "
+              f"{F(top.get('bars'))} | {db:+d} | {F(a['tracks'])} / {F(b['tracks'])} |")
 
     print("\n## The same, on the other inputs of section 6\n")
     alts = [
@@ -279,14 +314,29 @@ def main():
     for label, mkw in alts:
         m = sm.run(**mkw)
         for ppl in (4, 2):
-            a = level(P, rule="shop", people=ppl, model_kw=mkw, asm_case=mkw.get("case", 1))
-            b = level(P, rule="asm", people=ppl, model_kw=mkw, asm_case=mkw.get("case", 1))
-            best = min((a, b), key=lambda x: x["tracks"] or END)
-            print(f"| {label} | {ppl} at 4 h | {F(m['tracks'])} | {F(best['tracks'])} | "
-                  f"{sm.wd_between(m['tracks'], best['tracks']):+d} |")
+            top, _, _ = best(P, n_random=NRAND, people=ppl, model_kw=mkw, asm_case=mkw.get("case", 1))
+            print(f"| {label} | {ppl} at 4 h | {F(m['tracks'])} | {F(top['tracks'])} | "
+                  f"{sm.wd_between(m['tracks'], top['tracks']):+d} |")
 
-    print("\n## Day by day, four people at 4 h, shop first (person-hours used of 16)\n")
-    a = level(P, rule="shop", people=4)
+    print("\n## The order of work against the first tests of the used parts\n")
+    print("The order that reaches first tracks soonest is not the one that tests the used lens and laser soonest. "
+          "S1c is the scan field with the guide beam (the lens's return window closes about Jan 22); S2b is full "
+          "power into the dump, where the laser's power is measured (its guarantee ends about Jan 27).\n")
+    print(f"Model without sharing: S1c done {F(base['done']['S1c'])}, S2b done {F(base['done']['S2b'])}, first tracks "
+          f"{F(base['tracks'])}.\n")
+    print("| people | order of the assembly steps | when both are ready | S1c done | S2b done | first tracks | first bars |")
+    print("|---|---|---|---|---|---|---|")
+    for ppl in (4, 3, 2):
+        for name, o_ in (("as listed", None), ("the chain to first tracks first", CHAIN_FIRST),
+                         ("the checks first", CHECKS_FIRST)):
+            for rule_ in ("shop", "asm"):
+                x = level(P, people=ppl, rule=rule_, order=o_)
+                print(f"| {ppl} | {name} | {'shop' if rule_ == 'shop' else 'assembly'} first | "
+                      f"{F(x['steps']['S1c'][1])} | {F(x['steps']['S2b'][1])} | {F(x['tracks'])} | {F(x.get('bars'))} |")
+
+    a, rule, o = best(P, n_random=NRAND, people=4)
+    print(f"\n## Day by day, four people at 4 h, the best order found ({'shop' if rule == 'shop' else 'assembly'} "
+          f"first; steps: {', '.join(o) if o else 'as listed'}) (person-hours used of 16)\n")
     print("| day | used | steps under way |")
     print("|---|---:|---|")
     for d, u, pool in a["used"]:

@@ -47,7 +47,8 @@ def main():
     print("## The sampled schedule with the shop and the assembly on one pool of people (people_mc.py)\n")
     print(f"{n} draws, the same seed and the same sampling as schedule_mc.py's study A (the board passes). The shop's "
           f"hours in each draw are the expected hours times a factor between {lo:.2f} and {hi:.2f} (the pieces' own "
-          "low and high estimates, weighted by hours). Each row is the better of the two orders of work.\n")
+          "low and high estimates, weighted by hours). Each row is the best of six orders of work (shop first or "
+          "assembly first; the steps as listed, chain first, checks first).\n")
     print("| actions | people at 4 h a class day | first tracks: middle | 10th to 90th | first bars: middle | "
           "10th to 90th | first tracks later than the model without sharing, mean (wd) |")
     print("|---|---|---|---|---|---|---:|")
@@ -59,11 +60,7 @@ def main():
             base_t.append(day(r["tracks"]))
             base_b.append(day(r["bars"]))
             for ppl in res:
-                best = None
-                for rule in ("shop", "asm"):
-                    x = pc.level(P, people=ppl, rule=rule, shop_factor=f, r=r)
-                    if x["tracks"] and (best is None or x["tracks"] < best["tracks"]):
-                        best = x
+                best, _, _ = pc.best(P, people=ppl, shop_factor=f, r=r)
                 res[ppl][0].append(day(best["tracks"]))
                 res[ppl][1].append(day(best["bars"]) if best.get("bars") else day(pc.END))
         print(f"| {label} | not shared (schedule_mc.py) | {F(back(statistics.median(base_t)))} | "
@@ -89,8 +86,7 @@ def main():
         for ppl in rows:
             t = {}
             for key, r in variants.items():
-                t[key] = min(day(pc.level(P, people=ppl, rule=rule, shop_factor=f, r=r)["tracks"])
-                             for rule in ("shop", "asm"))
+                t[key] = day(pc.best(P, people=ppl, shop_factor=f, r=r)[0]["tracks"])
             rows[ppl]["b"].append(t["a"] - t["b"])
             rows[ppl]["c"].append(t["a"] - t["c"])
     print("\n### What this week's card orders are worth with people shared\n")
