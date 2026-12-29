@@ -144,8 +144,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 
 - **Place:** PR 517 4395741 `cad/vendor/gas-vacuum/PID.md:31` (tee → CB75 → HEPA → "G-06 … at the discharge");
   PR 505 59cf1d8 `procedures/08a-hepa-change.md:51-55` ("with no duct to the building exhaust drawn … the element's
-  outlet side is open to the room"), `08b-dust-hazard-analysis.md` action 8 ("Settle the exhaust's order and draw its
-  duct … the first build"); PR 294 499a3a4 `README.md:946` says "to the building exhaust"; `day0/cb154-facility.md:25-27`
+  outlet side is open to the room"), `08b-dust-hazard-analysis.md:230`, recommendation 8 ("Settle the exhaust's order and draw its
+  duct … the first build"); PR 294 499a3a4 `README.md:946-947` says "to the building exhaust"; `day0/cb154-facility.md:25-27`
   (the enclosure is about 1,300 ft³; its air comes from a dehumidifier at 337-391 CFM; exhaust is "close by but
   needing to be run to each machine").
 - **What goes wrong:** every liter of argon ends up in the powder enclosure. At the T3's 86 L/min, with no fresh air,
@@ -166,7 +166,11 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   "the OX-6 runs on its factory calibration until the first test"). Its maker ships the alarm relay normally open
   ("The default Alarm Relay Configuration is Normally Open"), and the I/O list needs it normally closed in K4's
   coil circuit (`control/io-list.csv`, G-07); no wiring note or procedure says to change the setting (the maker's
-  menu item "Arc"), and the maker's instructions don't say what the contact does with the monitor unpowered. It
+  menu item "Arc"), and the maker's instructions don't say what the contact does with the monitor unpowered. The
+  design does plan a test of this chain: a monthly bump test whose pass mark is that "the monitor's relay
+  (ROOM_O2_OK, K4) opens" (PR 510 bda5bdc `control/ftctl/commission.py:257-261`), the first one "within the first
+  month" on borrowed gas (PR 505 59cf1d8 `procedures/01-receiving.md:179-181`). Nothing puts it before the first
+  argon. It
   runs on FT-1's own cabinet supply, so it is dark during a lockout while the atomizer's argon is not (PR 505
   59cf1d8 `procedures/questions-ehs-lso.md`, its own question EHS-O8). The operating procedure's hazard table
   still reads "the box's exhaust to the building exhaust" (`06a-operating-sop.md:50`).
@@ -195,7 +199,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **Place:** PR 517 4395741 `PID.md:20` and `bom-full/lines/gas-water.csv:32` (G-03's inlet is a sintered bronze
   breather); PR 510 bda5bdc `control/ftctl/supervisor.py:1638-1647` (argon off, VENT on, wait up to 3 h for 19.5 %);
   PR 562 85ab455 `control/ftctl/config.py:103-107` (`timed_vent_s()`: "for air coming in at vent_flow_Lpm");
-  PR 505 59cf1d8 `06a-operating-sop.md:200-205` and `08a-hepa-change.md:51-63, 103` (isolation valves "not in the
+  PR 505 59cf1d8 `06a-operating-sop.md:200-205` and `08a-hepa-change.md:51-63, 103, 107-108` (isolation valves "not in the
   design", phase `later`).
 - **What goes wrong:** the vent valve opens the feed line to room air through a breather. No pump or air line pushes
   air in, and the exhaust check valve needs +6.9 mbar forward. So no air flows: with a percent sensor the vent times
@@ -203,7 +207,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   air the soot on the walls, the slide and the filter meets is then all at once, when the lid opens or when air
   drifts back up the filter's open outlet. The slow first exposure the design intends (NIST's rule, the dust hazard
   analysis) does not happen. The procedure's fallback, "set the vent's flowmeter to at least" 10 L/min
-  (`06a-operating-sop.md:205`), names a flowmeter the vent path doesn't have: the air joins after the RMC-104.
+  (`06a-operating-sop.md:205-206`), names a flowmeter the vent path doesn't have: the air joins after the RMC-104.
 - **How I know:** read on the files (P&ID, BOM line, supervisor); calculated: the most a 0.2 m argon column can
   drive through the feed tube is 0.13 L/min, and only with the door-top vent open as a second opening; with it shut,
   diffusion brings 0.008 cm³/min of O₂ ([`checks/gas_checks.py`](checks/gas_checks.py) §2). The gas helper reached
@@ -226,8 +230,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **Place:** PR 294 499a3a4 `budget-35k/decisions.csv` (G6 percent sensor and G8 sample pump are `later`); PR 510
   bda5bdc `control/ftctl/supervisor.py:729` (the trace cell opens only on `o2_pct`), `:349` (a missing `o2_pct` is
   an O2_HIGH fault), `:1646` (the vent waits on `o2_pct`), `config.py:595` (`now_set()`, the bought stages);
-  PR 562 85ab455 `control/ftctl/config.py:40-112` (`pct_fitted`, timed cell opening and timed vent, but no
-  `now_set()`, no screw piston, no X-LSM150A); PR 556 6b4855a (the scan driver only).
+  PR 562 85ab455 `control/ftctl/config.py:50, 92-107` (`pct_fitted`, timed cell opening and timed vent, but no
+  `now_set()`, no X-LSM150A, and a "byu-screw" drive option with no driver behind it: PR 510's `hw/stepdir.py`
+  is not on this branch); PR 556 6b4855a (the scan driver only).
 - **What goes wrong:** the branch that drives the bought stages (510) faults at start-up without the sensor that
   wasn't bought; the branch that runs without the sensor (562) can't drive the bought stages. The three branches
   left the same commit 59, 39 and 17 commits ago and have not been merged. PR 562's timed cell opening also admits
@@ -268,7 +273,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   3. **Sample flow.** The maker asks for 0.5-1.0 L/min at 0.1-1.5 psig. The box gives 1-2 mbar in the purge
      (about 0.1 L/min, and a 2-3 min lag) and 6.9 mbar in dwells. The pump (G8) is `later`. PR 508 c7437d4's
      commissioning check 9 measures this flow, with a pass mark of 0.5-1.0 L/min "at the box's +5 mbar", and
-     says of the pump "expect to need it" (`commissioning/README.md:447-448, 474-475`). So the design expects
+     says of the pump "expect to need it" (`commissioning/README.md:35, 464, 475`). So the design expects
      the result; the test comes after the Jan 4 order, and it is taken at the build's pressure, not the purge's.
   4. **Dust and air.** The tap is ahead of the HEPA; the maker wants an in-line filter above 3 mg/ft³, and my
      estimate is 0.3-2.8. Only the inlet has a solenoid; the maker's outlet valve is closed by hand, or the cell
@@ -279,10 +284,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      ready to process the sample gas through the sensor housing. When the instrument is not in use, keep the
      sensor housing inerted" (manual §5.1.2); a cell that has sat in air takes about an hour on gas to settle
      (§7.1). PR 505's receiving draft has the right check: flow argon and watch the reading fall
-     (`procedures/01-receiving.md:128`), and so does PR 517 4395741 (`gas-monitoring/README.md:359-366`: "check on
+     (`procedures/01-receiving.md:128`), and so does PR 517 4395741 (`gas-monitoring/README.md:360-361`: "check on
      arrival that its cell responds, without opening it to air"). That check needs 0.5-1.0 L/min of argon at under 1.5 psig, and the
-     regulator and flowmeter that could give it (G1b) are not bought yet, while the return window closes about
-     Jan 27.
+     regulator and flowmeter that could give it (G1b) are not bought yet, while the return window closes between Jan 22 and 29 (RD `:1815`).
   6. **The alarm relay that feeds the scan controller's oxygen permit (added after the comparison).** The system
      review left open "which relay, which contact and which set point" (PR 653 43c39a4e
      `review/system/1-interfaces.md:93`). The maker's manual answers the contact: the relays ship non-fail-safe
@@ -300,7 +304,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      preserve the longevity of the sensor", and its own protection option shuts the cell at 20 % of the top range,
      2,000 ppm on a 10,000 ppm unit (manual, Addendum 1). PR 517 4395741 reads the manual the same way: keep the
      valve shut "until the box is below 10,000 ppm", and the supervisor's 1.5 % "is also above the cell's top
-     range" (`gas-monitoring/README.md:367-371`). The supervisor branches did not take that limit. PR 562 85ab455
+     range" (`gas-monitoring/README.md:368-372`). The supervisor branches did not take that limit. PR 562 85ab455
      opens the cell on a timer, 103 s into the purge (`control/ftctl/config.py:92-101`), so that it reads high
      and then falls, and accepts that "the cell saturates for a few minutes, which costs it a little life"; on
      the design's own three mixing cases the box is then at 1.0 %, 4.9 % or 12.9 %, and the cell sits above its
@@ -355,35 +359,37 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 
 - **Place:** PR 294 499a3a4 `fast_track.py` `argon_t3()`, `out/summary.md`, `budget-35k/t3.md` ("EHS's cylinder
   rule": two cylinders in the booth, not manifolded, and they are the atomizer's); PR 517 4395741
-  `gas-monitoring/README.md:45-49` (one cylinder for FT-1, changeover and cylinder gauges `later`); PR 510 bda5bdc
+  `gas-monitoring/README.md:39, 45-49` (one cylinder for FT-1, changeover and cylinder gauges `later`); PR 510 bda5bdc
   `control/ftctl/config.py:571` (`argon_low_between_scans: bool = False`), `faults.py:137` (GAS_FLOW_LOST is
   "recirculating loop only"); PR 562 85ab455 `build-modules/README.md` (its build table).
-- **What goes wrong:** the repo's "about 15 std m³, 1.6 cylinders" for a three-bar build assumes low flow whenever
+- **What goes wrong:** the repo's "about 15 std m³, 1.6 size-300 cylinders" for a three-bar build (`README.md:441-442`) assumes low flow whenever
   the laser is off, no heat-up, and nameplate contents. As the supervisor runs by default, on the bought 26 mm/s
   stage, it is **22-24 std m³, 2.5-2.7 usable cylinders** (up to 2.9 when the supervisor's dwell rule stretches the
   build to 10-13 h; 2.0-2.2 with the untested low-flow switch on). One
   cylinder lasts 2.0 h at 86 L/min, so a build needs two swaps, with a hold that exists only on PR 510 and has not
   been tried. (The count puts the 15-30 min heat-up at the build flow, as the supervisor's sequence leaves the
   main valve open; if the needle valve stays at the purge setting until arming it is 0.8-1.7 std m³ less.)
-  PR 562's "fits one cylinder" for the tall Ø40 and the one-bar T3 holds only with that switch on, and
-  not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
+  PR 562's figures for the tall Ø40 and the one-bar T3 (0.6 and 0.6-0.7 of a cylinder,
+  `build-modules/README.md:650-651`) hold only with that switch on, as it says itself for the tall Ø40 ("or 1.56
+  without it"), and not with the procedure's 30 % margin. The shallow Ø40 build fits easily (0.25-0.35 of a cylinder).
   When a cylinder runs out nothing notices: the cross-flow stops with the laser on, the box pressure falls, the
   analyzer loses its sample flow and reads the last gas it saw. The window thermocouple is the backstop, once
   it is fitted (H-2).
   The design's own detection is planned and `later`: cylinder transducers with an "Enough argon" check before a
   build and a "Low cylinder" warning, and a box-pressure transmitter with a "Box under room" warning (PR 517
-  4395741 `gas-monitoring/README.md:36-41, 244-253`; they are proposals, "`ftctl` isn't changed here"). Until then
+  4395741 `gas-monitoring/README.md:36-41, 241-253`; they are proposals, "`ftctl` isn't changed here"). Until then
   the stand-in is that "the operator reads the 25GX regulator's inlet gauge before each build" (`:39`), which
   covers a build that fits in one cylinder and not one that needs two swaps.
   Two smaller things in the same budget: the Jan 4 list orders two cylinders (`shop/out/jan4.csv:243`) and a
   two-cylinder header (`:332`, Harris 9103310, needed "by first tracks"; the second cylinder and the header are
   about $650 together), while
   `budget-35k/t3.md` says to ask EHS before a second one is bought, EHS's rule says "not manifolded", and PR 562
-  85ab455 puts both `later`, "after the industrial hygienist's OK" (`build-modules/README.md:775`). Its fallback is
-  one swap "at about 60 % of
-  the build" where the count gives two; and each glove-bag purge for a hopper fill or a filter change takes up to
+  85ab455 puts both `later`, "after the industrial hygienist's OK" (`build-modules/README.md:775`), as does
+  PR 517 4395741, which adds that FT-1's first cylinder "is already a third in CB 154, pending EHS"
+  (`budget-35k/decisions.csv:43`). The base budget's fallback is one swap "at about 60 % of the build"
+  (`budget-35k/t3.md:138-139`) where the count gives two; and each glove-bag purge for a hopper fill or a filter change takes up to
   0.84 std m³ from the same cylinder (PR 505 `procedures/07a-hopper-fill.md:44-46`). With up to three bag sessions a
-  build (fill, unload, sieve) that is as much argon as a shallow Ø40 build itself, so "2-4 builds per cylinder"
+  build (fill, unload, sieve) that is as much argon as a shallow Ø40 build itself, so the README's "about 2–4 builds per size-300 cylinder" (`:951`)
   becomes about two.
 - **How I know:** calculated ([`checks/argon_per_build.py`](checks/argon_per_build.py); with the supervisor's dwell
   rule, [`checks/dwell_time.py`](checks/dwell_time.py) §5 gives 20.8-21.9 std m³ for the layers alone); two helpers'
@@ -399,7 +405,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   `O2_TIMEOUT` ([`checks/cylinder_empty_sim.py`](checks/cylinder_empty_sim.py)). The oxygen reading is the only
   thing that reacts, and on the machine that reading needs the box's pressure to push its sample (O-2), so the
   real delay is longer. The gas-flow and box-pressure checks exist only for the recirculating loop
-  (`control/ftctl/supervisor.py:233-306`). The same run shows what a fault leaves behind: after a safe stop the
+  (`control/ftctl/supervisor.py:233-307`). The same run shows what a fault leaves behind: after a safe stop the
   once-through valves "stay as they are" (`supervisor.py:1661-1663`), so the main valve stays open at the build
   flow, 27 or 86 L/min, until someone shuts it at the panel. A faulted T3 build empties a full cylinder in two
   hours, into the room (G-1).
@@ -413,7 +419,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 
 ### G-4. The T3 exhaust as listed leaves no room under the relief (should-fix; the Ø40 is fine)
 
-- **Place:** PR 517 4395741 `bom-full/lines/gas-water.csv:44-57` and `parts.csv` G4 (the 5169K72 housing with 1/2 in.
+- **Place:** PR 517 4395741 `bom-full/lines/gas-water.csv:50-53` and `parts.csv` G4 (the 5169K72 housing with 1/2 in.
   ports on a 3/4 × 1/2 nipple; the CB75); PR 294 499a3a4 `fast_track.py:262-267` (the "bigger bores" case assumes
   "a 1 in. bore … and a HEPA housing with 3/4 NPT ports"), `cad/vendor/gas-vacuum/FLOW.md` ("+21.3 mbar while
   lasing … no room for the relief"); PR 506 2837a3a `wiring/GAS.md:98-102` (relief set at 18.5 mbar on the 14.9 mbar
@@ -434,7 +440,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   calculated from the listed bores ([`checks/gas_checks.py`](checks/gas_checks.py) §5: 20.3-21.7 mbar; the gas
   helper's rebuild gave 15.3-18.3 mbar, still without room). At 27 L/min the Ø40 sits near 8.5 mbar.
 - **Smallest fix:** a low-crack check valve (2 mbar or less; then the analyzer needs its pump, O-2) or a housing
-  with 3/4 in. ports. PR 506 already prices the first: "If a ~0.03 psi check valve replaces the CB75, re-trim it
+  with 3/4 in. ports. PR 506 already allows for the first: "If a ~0.03 psi check valve replaces the CB75, re-trim it
   to 15 mbar" (`wiring/GAS.md:19, 150-153`). Then measure the clean element at 86 L/min on the bench; and re-set the relief after the Wiegmann
   door's proof test (G-8). Add the duct's drop (G-1). On the first builds, write down the box gauge at the build
   flow every half hour: that is the element's loading rate, and it decides whether one element or two in parallel
@@ -449,7 +455,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 
 ### G-5. Two hand valves that nothing checks (should-fix)
 
-- **Place:** PR 506 2837a3a `wiring/GAS.md:167-168` (door-top vent: "It is shut for every build"), `:190-193`
+- **Place:** PR 506 2837a3a `wiring/GAS.md:167-168` (door-top vent: "It is shut for every build"), `:193-195`
   (purge branch: "Left open during a build, the valve sends 49 of the 86 L/min to the diffuser … The meter still
   reads the full 86, so nothing flags it. The written procedure checks the valve is shut before ARM");
   PR 505 59cf1d8 `06a-operating-sop.md` (no step names either valve).
@@ -517,7 +523,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 
 ### G-8. What the gas design took from the Saginaw box (should-fix: a week if the door is drilled from the old layout)
 
-- **Place:** PR 294 499a3a4 `analysis/out/fea/struct.md` (door lifts at +22 mbar "with one latch and two hinges");
+- **Place:** PR 294 499a3a4 `analysis/out/fea/struct.md:35-38` ("Between one latch and two hinges", the door's "line starts to open at
+  about +22 mbar");
   PR 506 2837a3a `wiring/GAS.md` §3-§4 (relief at 18.5 mbar under a 20 mbar ceiling; vent and relief places on the
   door); `parts.csv` E6 (two toggle clamps).
 - **What the maker's sheet says** (Wiegmann SSN4 series, read today): "Fabricated from 14-gauge type 304", "Rolled
@@ -572,13 +579,14 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
     or oil bubbler" with no maker and no part number (`:288`).
 
   The cause is in how the list is made. The base branch's `adds.csv` stops at A41 (plus A70), and PR 506 numbers
-  its added lines A42-A66 on its own branch. The Dec 19 review's power reviewer carried some of PR 506's
-  electrical lines across by hand (`shop/jan4_list.py:338-340`); there was no gas reviewer (`:37`).
+  its added lines A42-A66 on its own branch. The Dec 19 review's power reviewer brought a little of PR 506 across
+  by hand (one price filled from PR 506's `adds.csv`, `shop/jan4_list.py:338-340`, and two of the 26 lines in
+  `shop/jan4-changes/power.csv` name PR 506); there was no gas reviewer (`:37`).
 - **How I know:** measured on the files, two ways. I searched the list for each part by name and by number: no
   orifice, no pop or safety valve, no Magnehelic or manometer, one 7833K76, and one ball valve among the gas rows
   (the door vent's). And I compared the two branches' `adds.csv` ids: A42-A66 exist only on PR 506.
-- **Smallest fix:** add the eight rows to the Jan 4 list and put W29's stock in place of line 288. Pick the two
-  parts PR 506 left "not chosen" (the line relief and the box tap). Confirm the orifice's part number and lead
+- **Smallest fix:** add the eight rows to the Jan 4 list and put W29's stock in place of line 288. Pick the four
+  that PR 506 left "not chosen" (the line relief, the box tap, the purge branch's tee and valve, and the nipple). Confirm the orifice's part number and lead
   time on the maker's sheet: PR 506 marks the number "inferred", because the maker's site did not answer its run.
   By PR 506's own estimates the eight come to about $270. The cost of missing them is the gas panel waiting on an
   orifice and a gauge in the week it is due, Jan 19. Count the tube fittings at the same time: PR 506 says the
@@ -636,7 +644,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   over 57 mm is 2.3 g/s onto the deck beside an unsealed stage. Over the block the heap chokes the slit; here
   nothing does. The Ø40's parks are both over its block.
 - **How I know:** measured on the CAD source, twice: the park and the block's length (`:219`, `:262`), and the
-  hopper's own geometry (`:1752-1760`: the V closes on the hopper's center line, the cord sits 17 mm to its left,
+  hopper's own geometry (`:1752-1765`: the V closes on the hopper's center line, the cord sits 17 mm to its left,
   which is what puts the blade "1.5 mm into the slot" at this park). No part in the CAD source sits under the slit
   there (searched for a shelf, tray, apron or catch). The leak rate is the repo's own DEM row; the powder helper's
   Beverloo estimate gave about 13 g/s for free flow. Checked a second way on files that are not the CAD source:
@@ -678,7 +686,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **One caution with the taller walls (second pass).** PR 511's own model puts the full 60 mm hopper's first mode
   at 172 Hz, beside the motor's 159-170 Hz (PR 511 cc3a034 `process/out/hopper_modes.md:11, 13`). Its dosing pulse
   then shakes the slit 40 % harder than the short hopper's when full (9.2 against 6.6 g rms) and a fifth less by
-  half fill (7.2 g; `:25-26`). The file gives the numbers and draws no conclusion, and the 20-stroke dose test runs
+  half fill (7.2 g; `:22, 25-26`). The file gives the numbers and draws no conclusion, and the 20-stroke dose test runs
   at one fill. Weigh the dose with the hopper full and half full before the first long build.
 - **Who, when:** fab thread; Jan 4.
 
@@ -687,7 +695,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 - **Place:** PR 294 499a3a4 `cad/ft_model.py` T3 `hp_tc=(0.0, 13.0)` (one hole), `control/io-list.csv` T-05
   ("TC-P plate (PID), TC-L plate (limit) … down the rod") and T-06 (CN708, 240 °C, latching);
   PR 506 2837a3a `wiring/make_wiring.py:344-347` (TC-L "straight to the CN708"); PR 504 cf54bf0
-  `fab/gcode/MK-25_A.ngc` ("Drill 1 x 2.00"). `cad/README.md:790-792` already says the plate "needs a second hole
+  `fab/out/setup-sheets.md:1288, 1300` (program MK-25_A: "Drill 1 x 2.00"). `cad/README.md:790-792` already says the plate "needs a second hole
   and probe". The order follows the drawing, not the wiring: the Jan 4 list and the full bill of materials carry
   two type K probes, one for "the heater plate" and one for the well block (PR 294 499a3a4 `shop/out/jan4.csv:290,
   303`; `bom-full/order-rows.csv:109, 279`), where the I/O list names three and `parts.csv` H3 says "type K, 3".
@@ -715,7 +723,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   the latch and the manual reset, and has the operator photograph "setpoint, the latch, the sensor type"; its
   check 11 asks that "the plate, block and limit probes agree within ±5 K" at 200 °C (`:566-568`). Both assume
   the third probe and the second hole. The base branch's own monthly check only reads the display by hand
-  (PR 510 bda5bdc `control/ftctl/commission.py:377-380`), and PR 508's `heater_cutout_test` sits on its own copy
+  (PR 510 bda5bdc `control/ftctl/commission.py:377-381`), and PR 508's `heater_cutout_test` sits on its own copy
   of the supervisor (O-1). What the maker's sheet adds (Bulletin E-90-CN700, read today) is the list for that
   photograph: `d0` Hi, `r3` hoL, `c2` Off (relay off on an open probe), `c3` No (relay off in alarm and with
   power off), and `P5` tch for type K. `P5` matters most: left on type J, a type K probe at a true 240 °C reads
@@ -772,8 +780,8 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      hole to the piston below" once the T3 rod is out; an argon hose from a cylinder to the glove bag; the pint of
      mineral oil for wipes; and a spare HEPA element (the valves are in G-2).
      **The balance is a loose end, not a missing part (corrected: I first listed it as not bought).** PR 517
-     4395741 counts on one "already in the lab", and accepts it if it "reads 0.01 g with 200 g on it"
-     (`parts.csv` P4; `budget-35k/decisions.csv:53`). PR 508 c7437d4's check 16 asks for more: "Needed: yes, one
+     4395741 counts on one "already in the lab", and would buy one only "if the lab's balance doesn't read 0.01 g
+     with 200 g on it" (`parts.csv` P4; `budget-35k/decisions.csv:53`). PR 508 c7437d4's check 16 asks for more: "Needed: yes, one
      that reads 1 mg" (`commissioning/README.md:795`), and PR 505's tool list names a third model while its
      README repeats PR 517's 0.01 g test (`procedures/README.md:104-108`). By PR 517's
      own arithmetic ten strokes of the Ø40's dose read to 0.2 % at 1 mg, so to 2 % at 0.01 g. No file says which
@@ -907,8 +915,8 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **L-13. The slot over the recoater stage stays open (the design's own deferral; second pass).** PR 500 7fdcf98
   says of the stage "What harms it is powder": its lead screw and guide sit under the MK-12 shield, "whose 12 mm
   slot is open along all 196 mm of travel", and the chosen fix, a strip brush across the slot at about $20-40,
-  waits "for a later budget" with the breakaway blade clamp (`install/recoater.md:14-16, 36-37, 132`). Until
-  then the slot is cleaned at each turnaround. On the T3, P-3's spill lands beside that slot. I would put the
+  waits "for a later budget" with the breakaway cord flap (`install/recoater.md:14-16, 36-37, 132`). Until
+  then the slot is cleaned at each turnaround (`:26`). On the T3, P-3's spill lands beside that slot. I would put the
   brush on the Jan 4 order: a jammed used stage is a week or more to replace (suspected). None of the four
   reviews has it.
 
@@ -926,9 +934,10 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **Blocked exhaust.** 52-53 mbar/s rise; the pallet relief's weight and lift reproduce.
 - **Ø40 powder budget (PR 511)** reproduces, and both Ø40 parks are over the block.
 - **Ø40 at 27 L/min:** the box near 8.5 mbar, 8 mbar of room for the filter, and a build is a quarter of a cylinder.
-- **Rod seals on the two short modules.** The design's FE has the gland O-rings at 41-51 °C with the fan and
-  54-64 °C in still air (`analysis/out/fea/thermal_t3.md:233`). The rod carries about 3 W (the FE's own
-  0.015-0.018 W/K over 175 K) into a gland that sits in the floor, so I have no reason to doubt it. The tall
+- **Rod seals on the two short modules.** The design's FE has the T3's gland O-rings at 41-50 °C with the fan
+  and 54-64 °C in still air (`analysis/out/fea/thermal_t3.md:233-234`), and the Ø40's a degree higher
+  (`thermal.md:26-27`). The rod carries 2.5 W by the FE (my own count from its 0.015-0.018 W/K over 175 K,
+  `thermal.md:142`, is about 3 W) into a gland that sits in the floor, so I have no reason to doubt it. The tall
   module is the exception (M-1).
 - **Oxygen thresholds** agree across config, control README, procedure and gas monitoring (start 1,000 ppm, trip
   1,500 ppm, heaters under 1 %, lid at 19.5 %).
@@ -974,7 +983,7 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
 - **Shop:** the BYU-built pallet relief is drawn on PR 506 (`wiring/drawings/README.md:289-304`: a turned body
   and a pallet, through a Ø36.5 hole in the door), and neither it nor the fan bracket's feet (E7) appears in the
   base branch's shop queue or routes (`shop/out/queue.md`, `routes.csv`) or in PR 504's programs, which say the
-  feet and the door vent are not programmed (`shop/programs/README.md:53`). See G-8.
+  feet and the door vent are not programmed (`shop/programs/README.md:53-54`). See G-8.
 - **Optics:** P-1's reflection off a stalled hopper toward the window and lens; silicone cord and RTV at 200 °C in a
   sealed box as a source of film on the cover slide.
 - **Mechanical and shop:** port plate S (E-1); the Wiegmann's collar studs and clear opening against the
@@ -1027,7 +1036,7 @@ when the heads were last checked.
    simulator gave 8.35 h (ABL `results/recoat_control/README.md:24`) and the design's coupled model 8.3-10.5 h (AA
    `assumptions.csv:47`). R14's advice still holds: the block 20 K low is the way back to a 5-6 h build.
 4. **"Monitoring with no decision behind it … the exhaust percent-O₂ transmitter (M4) and the sample pump (M6)"**
-   (ABL `README.md:211`, and "remove" at `:124`, `:126`). On the supervisor that drives the bought stages, three
+   (ABL `README.md:210-211`, and "remove" at `:124`, `:126`). On the supervisor that drives the bought stages, three
    decisions read the percent sensor: opening the trace cell, the start-up check and the vent (O-1). This conclusion
    is where O-1 comes from. PR 562's timed purge and timed vent were written to answer it, and the timed vent
    assumes an air flow that isn't there (G-2).
@@ -1036,7 +1045,7 @@ when the heads were last checked.
    door-top vent open the box sits at 1-2 mbar, and two of the three drawn sample points are then a dead leg or at
    room pressure (O-2 points 2 and 3). AA had this right (GAS-26: "at +5 mbar there is no sample unless the pump is
    fitted").
-6. **"Remove the exhaust check valve, after a leak test"** (ABL `README.md:217-219`, `:262`). It would give the T3
+6. **Drop the exhaust check valve "once the door seam passes a leak test"** (ABL `README.md:217-219`, `:262`). It would give the T3
    its room under the relief (G-4). But the case behind it has a building exhaust pulling 2 mbar. With no duct, a
    box without the check valve is open to the room through the filter whenever the argon is off, and the analyzer
    loses the little pressure it samples with. Settle G-1 and O-2 first.
@@ -1057,7 +1066,7 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 
 | Finding | Where the earlier reviews have it | What this audit adds |
 |---|---|---|
-| O-1 | SYS S8 (`README.md:69`, "The percent-O2 sensor is deferred and the program cannot run without it"; `5-software.md:217-220`, the three copies of the supervisor); AA GAS-27; RD `:1436` (the base branch refuses the used stage) | SYS rated it should-fix. I keep must-fix: as bought the machine cannot purge. The timed vent has no air behind it (G-2) |
+| O-1 | SYS S8 (`README.md:69`, "The percent-O2 sensor is deferred and the program cannot run without it"; `5-software.md:217-220`, the three copies of the supervisor); AA GAS-27; RD `:1436-1437` (the base branch refuses the used stage) | SYS rated it should-fix. I keep must-fix: as bought the machine cannot purge. The timed vent has no air behind it (G-2) |
 | O-2 | AA GAS-24 (range unknown, "the listing's range was not read"), GAS-26 (sample pressure); SYS `1-interfaces.md:93` (relay, contact, set point and fail-safe open; the fault relay not wired), `5-software.md:128-133` (relay and supervisor both at 1,500 ppm) | the Auto range and the analog scale; three sample points; in-line filter; outlet valve by hand; the maker's contact table |
 | G-3 | AA `README.md:18` ("a three-bar T3 build needs 1.6-3 cylinders"; FT-1's cylinder is a third), GAS-18 to GAS-20, EHS-19; R07 expects 23.7 std m³ | 22-24 std m³ on the bought stage; two swaps; nothing detects an empty cylinder; the Jan 4 list orders the header |
 | G-4 | AA GAS-23 ("the relief window is +15 to +20 mbar … measure the element before the first build") | the listed parts give 20-22 mbar before the element loads; the relief was set on the "bigger bores" case |
@@ -1065,11 +1074,11 @@ one; and AA, ABL and RD all describe the Saginaw box (G-8).
 | P-1 | RD `:1391` ("none: a stall loses steps with no flag"), `:1435` (the drift check "is FT-1's only stand-in for the missing encoder") | the scan starts with no check at all for up to five layers; one switch closes it |
 | P-2 | AA `README.md:72` ("The T3 hopper is short"), POW-11, R09 (198 g fed against about 175 g; overflow 54 g, about 39 cm³) | R09's remedy, "plan a mid-build refill", is what PR 505's procedure rules out; the cup cannot come out |
 | P-5 | AA POW-05 (`assumptions.csv:148`: 27.5 g usable against 33 or 50 g; "the 60 mm rim fixes it") | the Jan 4 list still orders the 35 mm walls |
-| D-1 (vacuum, fit tests) | AA EHS-26 (the vacuum's Group E approval, "$3,190 if it fails"), EHS-27 ("a fit-test queue is the schedule risk"), POW-22 (drying) | the tools that don't fit the 12 cm opening, the T3 tray, gland cap, hose, oil, spare element |
+| D-1 (vacuum, fit tests) | AA EHS-26 (the vacuum's Group E approval; "$3,190 if it fails" is AA `README.md:64`), EHS-27 ("a fit-test queue is the schedule risk"), POW-22 (drying) | the tools that don't fit the 12 cm opening, the T3 tray, gland cap, hose, oil, spare element |
 | E-1 | RD `:741-748`, `jan4.csv:91, 240` | still not drawn on its own due date |
 | T-1 | AA PW-15 (`assumptions.csv:47`), THM-25; RD `:1395-1398` (5.9 s more a layer) | the supervisor's rule gives 8-10 h; see "wrong" item 3 |
 | L-2 | AA R12 `result.md:83-85` (an electrochemical cell spanned at sea level "would read about 17.9 % in fresh air at Provo") | the maker's instructions have a clean-air span and say nothing on altitude |
-| L-3 | RD `:1557-1560` (the current cap, tried only in simulation) | none |
+| L-3 | RD `:1557-1560` (the current cap, a bench acceptance step: "stalls between 5 and 20 N") | none |
 | L-5 | ABL `README.md:67` (keep the camera in the `later` plan: "without it, lost builds go up 3.2 a year") | none |
 | L-7, L-8 | AA R07 `result.md:61` (powder releases gas for hours), R14 `result.md:51` (the plate's growth closes the gap) | numbers |
 
@@ -1097,8 +1106,10 @@ neither says the parts are missing from the order).
 which I had skimmed as laser checks, hold four checks in this topic: the analyzer's sample flow (check 9), the
 cross-flow survey and blow test (check 10), the thermocouples (check 11) and the limit controller's trip test
 (check 12). So "nothing tests the cross-flow" (G-7, now rated later) and "no file tests the limit's trip" (H-1,
-corrected in place) did not hold. Neither is in the four reviews; both are the design's own plan, on a branch that
-is not merged.
+corrected in place) did not hold. Both tests are the design's own plan, on a branch that is not merged. The
+cross-flow test is in none of the four reviews (AA proposes a blow test of its own, `README.md:61`). The trip
+test is named in one: AA's CTL-19 has "PR 508 check 12 proves the 240 C cutout" (`assumptions.csv:251`), a row I
+cite above for another point and had read past.
 One earlier result makes P-3 worse: AA's recompute finds the DEM's cohesion 5-10 times too high, so its "stops when
 the vibrator stops" leans optimistic (`recompute/COMPARISON.md:59-60`), and P-3 is the one place where nothing but
 that arch holds the powder.
