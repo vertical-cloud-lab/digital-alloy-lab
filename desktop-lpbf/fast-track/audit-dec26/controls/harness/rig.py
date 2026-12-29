@@ -263,6 +263,24 @@ class FakePort:
         self.closed = True
 
 
+def _axis_snap(a):
+    """What a dying program's handlers could change on a simulated axis. ftctl's simulated Zaber axis: its move, flags,
+    homed and run current. PR 510's screw piston (hw/stepdir.py FakeController, the as-bought set) has no _flags: keep
+    every attribute it has (the first as-bought runs failed here, and their kill cases were not kills)."""
+    if hasattr(a, "_flags"):
+        return ("zaber", (a.move, set(a._flags), a.homed, a.run_current))
+    return ("all", {k: (v.copy() if isinstance(v, (set, list, dict)) else v) for k, v in vars(a).items()})
+
+
+def _axis_restore(a, saved):
+    kind, v = saved
+    if kind == "zaber":
+        a.move, a._flags, a.homed, a.run_current = v
+    else:
+        for k, x in v.items():
+            setattr(a, k, x.copy() if isinstance(x, (set, list, dict)) else x)
+
+
 class ProcessKilled(BaseException):
     """The control program was killed (kill -9, power cut to the Pi, an out-of-memory kill): nothing in it runs again.
     A BaseException that the rig raises through the supervisor so that no handler in it can run, and catches itself."""
@@ -663,7 +681,7 @@ class Rig:
         w = self.w
         self._snap = dict(out=dict(self.m.io.out), emission=w.emission, laser_cfg=set(w.laser_cfg),
                           zones={k: (z.sv, z.running, z.integ) for k, z in w.zones.items()},
-                          axes={k: (a.move, set(a._flags), a.homed, a.run_current) for k, a in w.axes.items()})
+                          axes={k: _axis_snap(a) for k, a in w.axes.items()})
         self.t_killed = self.clock.now()
         self.note("the control program is killed")
 
@@ -689,8 +707,8 @@ class Rig:
         w.emission, w.laser_cfg = s["emission"], s["laser_cfg"]
         for k, (sv, running, integ) in s["zones"].items():
             w.zones[k].sv, w.zones[k].running, w.zones[k].integ = sv, running, integ
-        for k, (move, flags, homed, cur) in s["axes"].items():
-            w.axes[k].move, w.axes[k]._flags, w.axes[k].homed, w.axes[k].run_current = move, flags, homed, cur
+        for k, saved in s["axes"].items():
+            _axis_restore(w.axes[k], saved)
         self._snap = None
 
     def hang_loop(self, seconds):

@@ -1,0 +1,673 @@
+{
+ "sketch": "/tmp/wt/pr510/desktop-lpbf/fast-track/control/firmware/steppiston/steppiston.ino",
+ "commit": "bda5bdc4",
+ "build": {
+  "ok": true,
+  "warnings": 0,
+  "stderr": ""
+ },
+ "boot": {
+  "after_setup": "boot ena_pin 1 step_pin 0 dir_pin 0 enabled 0 homed 0 pos 0",
+  "status": "S 0 0 0 0 0 0 0 0 0 1 0",
+  "move_disabled": "ER driver disabled",
+  "home_disabled": "ER driver disabled",
+  "enable": "OK",
+  "move_not_homed": "ER not homed",
+  "steps": 0
+ },
+ "protocol_cases": [
+  {
+   "sent": "?",
+   "reply": "S 0 0 0 0 0 0 0 1 0 1 0"
+  },
+  {
+   "sent": "E 1",
+   "reply": "OK"
+  },
+  {
+   "sent": "E1 (no space)",
+   "reply": "OK"
+  },
+  {
+   "sent": "e 1 (lower case)",
+   "reply": "ER 6"
+  },
+  {
+   "sent": "W 2000",
+   "reply": "OK"
+  },
+  {
+   "sent": "X",
+   "reply": "OK"
+  },
+  {
+   "sent": "C",
+   "reply": "OK"
+  },
+  {
+   "sent": "line ended CR LF",
+   "reply": "S 0 0 0 0 0 0 0 1 0 1 0"
+  },
+  {
+   "sent": "line ended CR only",
+   "reply": null
+  },
+  {
+   "sent": "(empty line)",
+   "reply": null
+  },
+  {
+   "sent": "M 100 1000 (two numbers)",
+   "reply": "ER 6"
+  },
+  {
+   "sent": "M 1.5 1000 1000 (a decimal)",
+   "reply": "ER 6"
+  },
+  {
+   "sent": "M 100 1000 10000 before a home",
+   "reply": "ER not homed"
+  },
+  {
+   "sent": "I (an identity query)",
+   "reply": "ER 6"
+  },
+  {
+   "sent": "V",
+   "reply": "ER 6"
+  },
+  {
+   "sent": "F400 (the beat Pico's feed)",
+   "reply": "ER 6"
+  }
+ ],
+ "host_lines": [
+  "W 2000",
+  "E 1",
+  "?",
+  "H 2000 200 1000",
+  "M 15500 5000 100000",
+  "?",
+  "?",
+  "?",
+  "X",
+  "?",
+  "E 0",
+  "C",
+  "E 1",
+  "E 0"
+ ],
+ "layers_500": {
+  "first_line": "M 15500 5000 100000",
+  "second_line": "M 15470 5000 100000",
+  "targets_first": [
+   15500,
+   15470,
+   15440
+  ],
+  "target_last": 500,
+  "layer_pulses": [
+   30
+  ],
+  "firmware_pos_equals_target": true,
+  "screw_equals_target": true,
+  "final_firmware_pos": 500,
+  "final_screw": 500,
+  "final_mm": 0.5,
+  "scale_last": 1022,
+  "lag_um_last": 0.9765625,
+  "polls_timed_out": 0,
+  "min_high_ns": 9990,
+  "min_low_ns": 190010,
+  "min_dir_setup_ns": 4016875,
+  "min_period_ns": 200000,
+  "sim_time_s": 75.54499
+ },
+ "rounding_by_setting": [
+  {
+   "pulses_per_rev": 800,
+   "um_per_pulse": 5.0,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 1000,
+   "um_per_pulse": 4.0,
+   "layer_um_min": 28.0,
+   "layer_um_max": 32.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 2.0
+  },
+  {
+   "pulses_per_rev": 1600,
+   "um_per_pulse": 2.5,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 2000,
+   "um_per_pulse": 2.0,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 3200,
+   "um_per_pulse": 1.25,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 4000,
+   "um_per_pulse": 1.0,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 5000,
+   "um_per_pulse": 0.8,
+   "layer_um_min": 29.6,
+   "layer_um_max": 30.400000000000002,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 0.4000000000014552
+  },
+  {
+   "pulses_per_rev": 6400,
+   "um_per_pulse": 0.625,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 8000,
+   "um_per_pulse": 0.5,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  },
+  {
+   "pulses_per_rev": 10000,
+   "um_per_pulse": 0.4,
+   "layer_um_min": 30.0,
+   "layer_um_max": 30.0,
+   "total_um": 15000.0,
+   "max_abs_pos_err_um": 1.8189894035458565e-12
+  }
+ ],
+ "limits": {
+  "pulses_at_20mm": 20000,
+  "pulses_at_85mm": 85000,
+  "int32_max": 2147483647,
+  "float_exact_to": 16777216,
+  "rate_vmax": 10000,
+  "accel_amax": 100000,
+  "brake_pulses_at_vmax": 500.0
+ },
+ "timing": {
+  "config vmax 10 mm/s": {
+   "min_high_ns": 9990,
+   "min_low_ns": 90010,
+   "min_dir_setup_ns": 4016775,
+   "min_period_ns": 100000,
+   "max_rate_hz": 10000.0,
+   "fw_pos": 20000,
+   "screw": 20000,
+   "move_s": 2.095118
+  },
+  "asked 50,000 pulses/s": {
+   "min_high_ns": 9990,
+   "min_low_ns": 10010,
+   "min_dir_setup_ns": 636675,
+   "min_period_ns": 20000,
+   "max_rate_hz": 50000.0,
+   "fw_pos": 20000,
+   "screw": 20000,
+   "move_s": 0.409408
+  },
+  "asked 100,000 pulses/s": {
+   "min_high_ns": 9990,
+   "min_low_ns": 10010,
+   "min_dir_setup_ns": 636575,
+   "min_period_ns": 20000,
+   "max_rate_hz": 50000.0,
+   "fw_pos": 20000,
+   "screw": 20000,
+   "move_s": 0.405018
+  },
+  "asked 200,000 pulses/s": {
+   "min_high_ns": 9990,
+   "min_low_ns": 10010,
+   "min_dir_setup_ns": 206475,
+   "min_period_ns": 20000,
+   "max_rate_hz": 50000.0,
+   "fw_pos": 20000,
+   "screw": 20000,
+   "move_s": 0.400518
+  }
+ },
+ "new_target_during_move": {
+  "runs": 200,
+  "count_differs_from_screw": 20,
+  "worst": {
+   "i": 68,
+   "min_dir_setup_ns": 570,
+   "fw_pos": 0,
+   "screw": -2
+  }
+ },
+ "faults": {
+  "ot_normally_open": {
+   "replies": [
+    "ER alarm latched: clear it first",
+    "OK",
+    "S 20500 20500 0 1 0 0 1 1 41982 1 2",
+    "S 20000 20000 0 1 0 0 0 1 40958 1 0"
+   ],
+   "screw": 20000
+  },
+  "ot_normally_closed_part": {
+   "replies": [
+    "S -500 -500 0 0 0 1 1 1 -1024 1 2",
+    "ER alarm latched: clear it first"
+   ],
+   "notes": [
+    "poll ok after_us 297599"
+   ],
+   "homed": 0,
+   "err": 2,
+   "screw": 0
+  },
+  "ot_wire_broken": {
+   "replies": [
+    "S 26000 26000 0 1 1 0 0 1 45054 1 1"
+   ],
+   "screw": 22000,
+   "pulses_into_stop": 4000,
+   "err": 1
+  },
+  "home_wire_broken_alm_works": {
+   "replies": [
+    "OK",
+    "S -7500 -7500 0 0 1 0 0 1 -7168 1 1"
+   ],
+   "notes": [
+    "poll ok after_us 3797579"
+   ],
+   "screw": -500,
+   "pulses_into_stop": 4000,
+   "err": 1,
+   "host_timeout_s": 50.0
+  },
+  "home_wire_broken_no_alm": {
+   "replies": [
+    "OK",
+    "S -99904 -99904 0 0 0 0 0 1 -7168 1 0"
+   ],
+   "notes": [
+    "poll TIMEOUT after_us 50000020"
+   ],
+   "screw": -500,
+   "pulses_into_stop": 96404,
+   "err": 0,
+   "host_timeout_s": 50.0
+  },
+  "home_never_found": {
+   "replies": [
+    "S -200000 -200000 0 0 0 0 0 1 -409600 1 4"
+   ],
+   "notes": [
+    "poll ok after_us 100088031"
+   ],
+   "screw": -197000,
+   "err": 4
+  },
+  "alm_in_move": {
+   "replies": [
+    "S 2377 2377 0 1 1 0 0 1 4866 1 1",
+    "ER alarm latched: clear it first",
+    "OK",
+    "S 15500 15500 0 1 0 0 0 1 31742 1 0"
+   ],
+   "us_from_alm_to_last_step": 81,
+   "pos_kept": true,
+   "final": 15500
+  },
+  "alm_wire_broken": {
+   "replies": [
+    "S 2877 15500 1 1 0 0 0 1 5890 1 0"
+   ],
+   "moving": 1
+  },
+  "quiet_slow_move": {
+   "status": "S 1995 1995 0 1 0 0 0 1 4083 1 3",
+   "ran_on_s": 1.99551,
+   "s_from_last_line_to_last_step": 1.999528,
+   "screw": 1995,
+   "err": 3,
+   "homed": 1
+  },
+  "quiet_full_stroke_at_vmax": {
+   "status": "S 19507 19507 0 1 0 0 0 1 39948 1 3",
+   "ran_on_s": 1.9962,
+   "s_from_last_line_to_last_step": 2.000218,
+   "screw": 19507,
+   "err": 3,
+   "homed": 1
+  },
+  "quiet_layer_step": {
+   "status": "S 30 30 0 1 0 0 0 1 59 1 0",
+   "ran_on_s": 0.02624,
+   "s_from_last_line_to_last_step": 0.030258,
+   "screw": 30,
+   "err": 0,
+   "homed": 1
+  },
+  "watchdog_off_W0": {
+   "status": "S 5995 20000 1 1 0 0 0 1 12275 1 0"
+  },
+  "watchdog_fed_by_noise": {
+   "status": "S 5995 20000 1 1 0 0 0 1 12275 1 6"
+  },
+  "disable_then_enable": {
+   "replies": [
+    "OK",
+    "OK",
+    "S 2377 2377 0 1 0 1 0 1 4094 1 0",
+    "S 3000 3000 0 1 0 0 0 1 5369 1 0"
+   ],
+   "homed_after": 1,
+   "fw_pos": 3000,
+   "screw": 623,
+   "note": "the rig moved the freed screw to 0 while disabled (set phys 0)"
+  },
+  "home_from_3mm_below_edge": {
+   "status": "S 0 0 0 1 0 1 0 1 2 1 0",
+   "screw_at_zero": -2000,
+   "homed": 1,
+   "err": 0
+  },
+  "target_below_home": {
+   "replies": [],
+   "screw": -4000
+  },
+  "alm_closed_while_healthy": {
+   "replies": [
+    "ER alarm latched: clear it first",
+    "S 0 0 0 0 1 0 0 1 0 1 0"
+   ],
+   "homed": 0,
+   "steps": 0
+  },
+  "one_bad_scale_frame": {
+   "status_with_bad_frame": "S 0 0 0 1 0 1 0 1 0 0 0",
+   "next_status": "S 0 0 0 1 0 1 0 1 -2 1 0",
+   "driver_flags": [
+    "FQ"
+   ],
+   "driver_flags_next": []
+  },
+  "home_with_direction_reversed": {
+   "status": "S -23000 -23000 0 0 1 0 0 1 38912 1 1",
+   "screw": 22000,
+   "ot_switch_at": 20500,
+   "hard_stop_at": 22000,
+   "pulses_into_stop": 4000,
+   "ot_latched": 0,
+   "err": 1
+  }
+ },
+ "driver_over_pty": {
+  "flags_before_home": [
+   "WR"
+  ],
+  "move_before_home": "piston: controller refused 'M 1000 10000 100000': not homed",
+  "home_s": 6.46,
+  "flags_after_home": [],
+  "position_after_home_mm": 0.0,
+  "to_build_start_s": 3.18,
+  "position_after_20_layers_mm": 14.9,
+  "lag_um_min_max": [
+   0.99609375,
+   1.4453125
+  ],
+  "cleared": [],
+  "lines_and_replies": [
+   [
+    "W 2000",
+    "OK"
+   ],
+   [
+    "E 1",
+    "OK"
+   ],
+   [
+    "?",
+    "S 0 0 0 0 0 0 0 1 0 1 0"
+   ],
+   [
+    "M 1000 10000 100000",
+    "ER not homed"
+   ],
+   [
+    "H 2000 200 1000",
+    "OK"
+   ],
+   [
+    "M 15500 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15470 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15440 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15410 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15380 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15350 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15320 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15290 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15260 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15230 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15200 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15170 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15140 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15110 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15080 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15050 5000 100000",
+    "OK"
+   ],
+   [
+    "M 15020 5000 100000",
+    "OK"
+   ],
+   [
+    "M 14990 5000 100000",
+    "OK"
+   ],
+   [
+    "M 14960 5000 100000",
+    "OK"
+   ],
+   [
+    "M 14930 5000 100000",
+    "OK"
+   ],
+   [
+    "M 14900 5000 100000",
+    "OK"
+   ],
+   [
+    "X",
+    "OK"
+   ],
+   [
+    "E 0",
+    "OK"
+   ],
+   [
+    "C",
+    "OK"
+   ]
+  ],
+  "rig": {
+   "t_us": 10677261,
+   "phys": 14900,
+   "fw_pos": 14900,
+   "fw_target": 14900,
+   "moving": 0,
+   "home_phase": 0,
+   "homed": 1,
+   "enabled": 0,
+   "err": 0,
+   "alm_latched": 0,
+   "ot_latched": 0,
+   "ena_pin": 1,
+   "dir_pin": 0,
+   "steps_up": 16500,
+   "steps_dn": 3100,
+   "lost_disabled": 0,
+   "into_stop": 0,
+   "min_high_ns": 9990,
+   "min_low_ns": 190010,
+   "min_dir_setup_ns": 4013960,
+   "min_period_ns": 200000,
+   "t_first_step_us": 10460,
+   "t_last_step_us": 10654350,
+   "t_last_rx_us": 10677160,
+   "scale": 30513,
+   "scale_ok": 1
+  }
+ },
+ "host_killed": {
+  "slow 20 mm move at 1 mm/s": {
+   "killed_s_after_start": 1.5,
+   "rig": {
+    "screw": 1000,
+    "fw_pos": 1000,
+    "err": 3,
+    "homed": 1
+   },
+   "second_start": [
+    "status {'pos': 3458, 'target': 3458, 'busy': 0, 'homed': 1, 'alm': 0, 'home': 0, 'ot': 0, 'ena': 1, 'scale': 7079, 'scale_ok': 1, 'err': 3} ['FW']",
+    "moved {'pos': 1000, 'target': 1000, 'busy': 0, 'homed': 1, 'alm': 0, 'home': 0, 'ot': 0, 'ena': 1, 'scale': 2046, 'scale_ok': 1, 'err': 3}"
+   ],
+   "last_moving_log_ms": 9380,
+   "screw_when_stopped": 3444
+  },
+  "20 mm move at 10 mm/s": {
+   "killed_s_after_start": 0.3,
+   "rig": {
+    "screw": 1000,
+    "fw_pos": 1000,
+    "err": 0,
+    "homed": 1
+   },
+   "second_start": [
+    "status {'pos': 20000, 'target': 20000, 'busy': 0, 'homed': 1, 'alm': 0, 'home': 0, 'ot': 0, 'ena': 1, 'scale': 40958, 'scale_ok': 1, 'err': 0} []",
+    "moved {'pos': 1000, 'target': 1000, 'busy': 0, 'homed': 1, 'alm': 0, 'home': 0, 'ot': 0, 'ena': 1, 'scale': 2046, 'scale_ok': 1, 'err': 0}"
+   ],
+   "last_moving_log_ms": 8020,
+   "screw_when_stopped": 19995
+  },
+  "homing with the home wire broken": {
+   "killed_s_after_start": 1.0,
+   "rig": {
+    "screw": 2178,
+    "fw_pos": -5822,
+    "err": 5,
+    "homed": 0
+   },
+   "second_start": [
+    "status {'pos': -5822, 'target': -5822, 'busy': 0, 'homed': 0, 'alm': 0, 'home': 0, 'ot': 0, 'ena': 1, 'scale': -11924, 'scale_ok': 1, 'err': 3} ['FW', 'WR']",
+    ""
+   ],
+   "last_moving_log_ms": 2980,
+   "screw_when_stopped": 2204
+  }
+ },
+ "port_gone_and_back": {
+  "after_port_gone": "termios.error: (5, 'Input/output error')",
+  "s_to_error": 0.0,
+  "after_port_back": "termios.error: (5, 'Input/output error')",
+  "port_name_changed": true,
+  "fresh_board_flags": [
+   "WR"
+  ],
+  "fresh_board_status": {
+   "pos": 0,
+   "target": 0,
+   "busy": 0,
+   "homed": 0,
+   "alm": 0,
+   "home": 0,
+   "ot": 0,
+   "ena": 1,
+   "scale": 0,
+   "scale_ok": 1,
+   "err": 0
+  }
+ },
+ "wrong_device": {
+  "silent board (as the scan controller's COBS link)": {
+   "result": "TimeoutError: step/direction controller: no reply to 'W 2000'",
+   "s": 0.5,
+   "bytes_written_to_it": "W 2000\n"
+  },
+  "beat Pico ('?' only)": {
+   "result": "TimeoutError: step/direction controller: no reply to 'W 2000'",
+   "s": 0.5,
+   "bytes_written_to_it": "W 2000\n"
+  }
+ }
+}
