@@ -70,3 +70,10 @@ The 24 V supply into a dead short: 2 s at its limit, then off, then again. Root-
 a limit of 15 to 20 A and a wait of 2 to 30 s (the maker gives neither):
    limit 15 A: 2 s wait 10.6 A, 5 s wait 8.0 A, 10 s wait 6.1 A, 30 s wait 3.8 A
    limit 20 A: 2 s wait 14.1 A, 5 s wait 10.7 A, 10 s wait 8.2 A, 30 s wait 5.0 A
+
+The AC side. Wire sizes by node: 100: 14 AWG; 101: 14 AWG; 102: 14 AWG; 103: 14 AWG; 104: 14 AWG; 105: 14 AWG; 106: 14 AWG; PE: 14 AWG
+   14 AWG behind Q2 or Q3 (C6):                        6.0 A:  47 C alone,  49 C in a duct;    8.1 A (135 %, up to an hour):  49 C alone,  52 C in a duct
+   14 AWG behind Q4 (C10):                            10.0 A:  51 C alone,  56 C in a duct;   13.5 A (135 %, up to an hour):  55 C alone,  64 C in a duct
+   14 AWG behind Q1 as PR 500 has it (C15):           15.0 A:  58 C alone,  68 C in a duct;   20.2 A (135 %, up to an hour):  67 C alone,  85 C in a duct
+   14 AWG behind Q1 as the Jan 4 list buys it (C20):  20.0 A:  67 C alone,  84 C in a duct;   27.0 A (135 %, up to an hour):  84 C alone, 116 C in a duct
+   the supplies at full rated load together: 17.4 A (G1 SDR-240-24 2.6, G2 HDR-150-15 3.0, G3 HDR-150-15 3.0, G4 HDR-60-5 1.2, G5 HRP-600-24 7.6)

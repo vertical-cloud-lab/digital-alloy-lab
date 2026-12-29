@@ -816,5 +816,98 @@
   "20 A, 5 s wait": 10.7,
   "20 A, 10 s wait": 8.2,
   "20 A, 30 s wait": 5.0
+ },
+ "ac_side": {
+  "sizes_by_node": {
+   "100": [
+    14
+   ],
+   "101": [
+    14
+   ],
+   "102": [
+    14
+   ],
+   "103": [
+    14
+   ],
+   "104": [
+    14
+   ],
+   "105": [
+    14
+   ],
+   "106": [
+    14
+   ],
+   "PE": [
+    14
+   ]
+  },
+  "rows": [
+   {
+    "breaker": "Q2 or Q3 (C6)",
+    "rating_A": 6.0,
+    "at_rating": {
+     "A": 6.0,
+     "free_C": 47.0,
+     "duct_C": 49.0
+    },
+    "at_135pct": {
+     "A": 8.1,
+     "free_C": 49.0,
+     "duct_C": 52.0
+    }
+   },
+   {
+    "breaker": "Q4 (C10)",
+    "rating_A": 10.0,
+    "at_rating": {
+     "A": 10.0,
+     "free_C": 51.0,
+     "duct_C": 56.0
+    },
+    "at_135pct": {
+     "A": 13.5,
+     "free_C": 55.0,
+     "duct_C": 64.0
+    }
+   },
+   {
+    "breaker": "Q1 as PR 500 has it (C15)",
+    "rating_A": 15.0,
+    "at_rating": {
+     "A": 15.0,
+     "free_C": 58.0,
+     "duct_C": 68.0
+    },
+    "at_135pct": {
+     "A": 20.2,
+     "free_C": 67.0,
+     "duct_C": 85.0
+    }
+   },
+   {
+    "breaker": "Q1 as the Jan 4 list buys it (C20)",
+    "rating_A": 20.0,
+    "at_rating": {
+     "A": 20.0,
+     "free_C": 67.0,
+     "duct_C": 84.0
+    },
+    "at_135pct": {
+     "A": 27.0,
+     "free_C": 84.0,
+     "duct_C": 116.0
+    }
+   }
+  ],
+  "supplies_full_load_A": {
+   "G1 SDR-240-24": 2.6,
+   "G2 HDR-150-15": 3.0,
+   "G3 HDR-150-15": 3.0,
+   "G4 HDR-60-5": 1.2,
+   "G5 HRP-600-24": 7.6
+  }
  }
 }

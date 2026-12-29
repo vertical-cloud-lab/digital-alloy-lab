@@ -283,6 +283,16 @@ findings; its report is summarized at the end.
   (K1_ON) is taken by the SPI driver as a chip select (the I/O list and `pinode.py` say so in a comment); I²C off,
   because WATER_OK and LID_CLOSED are on GPIO 2 and 3; and the serial port off on the header, because SAFETY_OK
   and LASER_PS_ACTIVE are on GPIO 14 and 15. Write the four settings into one checked-in file.
+- **The two analog boards' stack needs two lines in the wiring notes** (added later). `pinode.py` on PR 556
+  (6b4855a, lines 105 and 113) opens the thermocouple board at address 0 and the analog board at address 1. An MCC
+  board is at address 0 with no jumper, and at address 1 with a jumper on A0; MCC's install notes say "There must
+  always be a board at address 0". The model stacks the analog board under the thermocouple board, which is the
+  order MCC advises ("position the MCC 134 farthest from the Raspberry Pi board"), so the lower board is the one
+  that needs the jumper: the opposite of counting up from the Pi. No file on PRs 506, 510 or 556 gives the
+  jumpers. MCC also says to "Connect all desired field wiring to the installed board - the screw terminals will
+  not be accessible once additional boards are installed above it": the analog board's five wires (`701-1`,
+  `702-1`, `703-1`, `709-1`, `206-5`) and its three shunts go on before the thermocouple board does. PR 510's
+  `control/recovery.md` already has the step that reads the boards' EEPROMs.
 - **Who and when:** the Pi's image (PR 510 or PR 556), at cabinet wiring.
 
 ### E8. The laser and the cabinet are earthed through two different circuits (later)
@@ -477,7 +487,9 @@ from memory until I looked at the drawing. No design file and no earlier review 
   GND on 3, 7, 8; −15 V on 1, 2, 6.
 - **Every Pi header pin in the wire list** is the GPIO its row says it is, and all 18 signals are on the pins
   that `ftctl/hw/pinode.py` (PR 556) gives them.
-- **The SSRs** sit on 2.0 °C/W heat sinks (B0388), so 8.3 A a zone is not a heat problem.
+- **The SSRs** sit on 2.0 °C/W heat sinks (B0388), so 8.3 A a zone is not a heat problem. The maker's sheet, read
+  later: a D1D20 is 0.039 Ω at most when on, and a 2 °C/W sink is what it needs for its full 20 A at 40 °C. At
+  8.35 A it makes 3 to 5 W, which puts its case 6 to 10 K over the cabinet's air (calculated).
 - **What the outputs do while the Pi boots.** A Pi holds GPIO 0 to 8 pulled up and the rest pulled down until
   software takes them. ARGON, ARGON_LOW, VENT, TRACE_SAMPLE, VIBRATOR, HEAT_EN and BEACON are on GPIO 17, 27, 22,
   23, 24, 25 and 18, all pulled down: no valve opens and the heaters stay off. Only LEDS (GPIO 4) may light.
@@ -495,6 +507,12 @@ from memory until I looked at the drawing. No design file and no earlier review 
 - **Every other bus carries what its supply can hold** (`elec_conductor_protection.py`): the ±15 V wiring
   (14 AWG, 9.0 to 11.5 A) runs at 54 to 59 °C in the duct and the head's cable, three 20 AWG cores a rail, at about
   35 °C; the 5 V feeds to the Pi (16 and 18 AWG) at 54 to 77 °C; the 24 V wiring as in E5.
+- **The AC side** (the same script). Every mains wire in the cabinet is 14 AWG. A UL 489 breaker may pass 135 %
+  of its rating for up to an hour, so that is the test: behind the 6 A and 10 A branch breakers the wire stays
+  under 65 °C in the duct; behind PR 500's 15 A main it reaches 68 °C at 15 A and 85 °C at 20 A. Behind the
+  20 A main that the Jan 4 list still buys it reaches 84 °C at 20 A and 116 °C at 27 A, over the wire's 105 °C.
+  That is PR 500's own reason for the 15 A main (its §2), found again here a second way; the five supplies at
+  full rated load draw 17.4 A together (Mean Well's sheets). One more reason for E9's breaker change.
 - **The output modules switch on from the Pi's 3.3 V:** Weidmüller gives the cut-in at about 2 V. Their 5 V
   auxiliary supply is allowed ±5 %, which E7's 5.15 to 5.20 V set point still meets.
 - **The thinnest field cable** is the vibrator's 0.14 mm² pair, which runs into the process box. It is fed from the

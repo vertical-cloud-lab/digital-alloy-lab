@@ -112,8 +112,9 @@ with the design's own figures, and the valve is big enough: it works at a tenth 
 2. Add a second relief of the same kind (about $50, same seller) teed in beside the first and set to about 42 psi,
    so that no single valve can fail the laser. With the first stuck shut, the second holds the laser's inlet at 2.1
    to 2.9 bar, and a blocked line at 3.1 bar (table I). Ask whether the seller can supply them set by the maker to
-   35 and 42 psi, so that neither rests on a hand setting alone. A pressure switch at the laser's inlet that drops
-   the booster's power relay does the same job.
+   35 and 42 psi, so that neither rests on a hand setting alone. Give the second valve its own return hose, with
+   no valve in either return, so that one kinked or closed return cannot shut both. A pressure switch at the
+   laser's inlet that drops the booster's power relay does the same job, and does not share the returns at all.
 3. Or buy the pump with a low internal setting. Procon's catalog offers relief settings from 60 psi, and from
    30 psi "on certain models"; in the matrix that is spring D, 30 to 59 psi, which the solid valve (B) may have, so
    the code would end "BD" in place of "BA". The stocked beverage pump is the 250 psi one.
@@ -238,7 +239,7 @@ power-up order, the chiller's settings from C6). Then point the four branches at
 **A second confirmation.** Search the four branches for "booster", "Aquatrol" and "FS-380": I found them only in the
 files named above.
 
-**A first sketch, to start that page from** (added by the audit's lead after the comparison). This is the order
+**A first sketch, to start that page from** (added after the comparison with the earlier reviews). This is the order
 that `checks/cooling_hydraulics.py` assumed, read from the change list's rows, with this audit's changes marked.
 It is not a design: every position needs the cooling thread's agreement, and the fittings are not chosen.
 

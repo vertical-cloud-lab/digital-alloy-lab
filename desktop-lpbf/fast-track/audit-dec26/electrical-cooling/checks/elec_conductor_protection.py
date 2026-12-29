@@ -277,5 +277,36 @@ for ilim in (15.0, 20.0):
     print("   limit %g A: " % ilim + ", ".join("%g s wait %.1f A" % (w, ilim * math.sqrt(2.0 / (2.0 + w)))
                                                 for w in (2.0, 5.0, 10.0, 30.0)))
 res["retry_rms_A"] = retry
+
+# ---- the AC side: every mains wire in the cabinet is 14 AWG ------------------------------------------------------
+# A UL 489 breaker must carry its rating without tripping and must trip within an hour at 135 % (UL 489's
+# calibration points for 50 A and under), so the most a wire can be asked to carry for a long time is 1.35 times
+# the breaker ahead of it. The mains wires are grouped by the breaker ahead of them, read from the wire list's
+# nodes: 102 and 103 behind Q1, 104 behind Q2, 105 behind Q3, 106 behind Q4.
+ac = {}
+for r in wl:
+    n = r["node"].strip()
+    m = re.search(r"(\d+) AWG", r["size"])
+    if n in ("100", "101", "102", "103", "104", "105", "106", "PE") and m:
+        ac.setdefault(n, set()).add(int(m.group(1)))
+print("\nThe AC side. Wire sizes by node:", "; ".join("%s: %s AWG" % (n, "/".join(map(str, sorted(v))))
+                                                       for n, v in sorted(ac.items())))
+res["ac_side"] = {"sizes_by_node": {n: sorted(v) for n, v in ac.items()}, "rows": []}
+for label, amps in (("Q2 or Q3 (C6)", 6.0), ("Q4 (C10)", 10.0), ("Q1 as PR 500 has it (C15)", 15.0),
+                    ("Q1 as the Jan 4 list buys it (C20)", 20.0)):
+    row = dict(breaker=label, rating_A=amps)
+    for mult, name in ((1.0, "at_rating"), (1.35, "at_135pct")):
+        i = amps * mult
+        row[name] = dict(A=round(i, 1), free_C=steady(i, area_mm2(14), WALL[14], T_CAB, "free"),
+                         duct_C=steady(i, area_mm2(14), WALL[14], T_CAB, "duct"))
+    res["ac_side"]["rows"].append(row)
+    print("   14 AWG behind %-36s %4.1f A: %3d C alone, %3d C in a duct;   %4.1f A (135 %%, up to an hour): %3d C alone, "
+          "%3d C in a duct" % (label + ":", row["at_rating"]["A"], row["at_rating"]["free_C"], row["at_rating"]["duct_C"],
+                               row["at_135pct"]["A"], row["at_135pct"]["free_C"], row["at_135pct"]["duct_C"]))
+# the most the supplies can draw together, from Mean Well's sheets (AC current at 115 VAC and full load)
+draw = {"G1 SDR-240-24": 2.6, "G2 HDR-150-15": 3.0, "G3 HDR-150-15": 3.0, "G4 HDR-60-5": 1.2, "G5 HRP-600-24": 7.6}
+res["ac_side"]["supplies_full_load_A"] = draw
+print("   the supplies at full rated load together: %.1f A (%s)" % (
+    sum(draw.values()), ", ".join("%s %.1f" % kv for kv in draw.items())))
 if out_path:
     json.dump(res, open(out_path, "w"), indent=1)
