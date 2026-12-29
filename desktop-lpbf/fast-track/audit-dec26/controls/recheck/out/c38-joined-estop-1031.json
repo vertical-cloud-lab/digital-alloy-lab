@@ -1,0 +1,49 @@
+{
+ "control": "/tmp/joined510",
+ "fault": "estop",
+ "desc": "E-stop pressed",
+ "t_fault": 1031.0,
+ "at_fault": {
+  "t": 1031.4,
+  "piston": 0.0,
+  "recoater": 10.192,
+  "p_busy": false,
+  "r_busy": true,
+  "plate": 201.0,
+  "chain": false,
+  "heat_en": true,
+  "state": "S.HOME"
+ },
+ "stage_travel_after_fault_120s": {
+  "piston_mm": 15.5,
+  "recoater_mm": 28.658
+ },
+ "plate_max_while_chain_open_C": 201.0,
+ "first_reaction": [
+  1634.9,
+  "fault",
+  "INTERLOCK_OPEN"
+ ],
+ "result": "fault",
+ "fault_code": "INTERLOCK_OPEN",
+ "events_after": [
+  [
+   1634.9,
+   "fault",
+   "INTERLOCK_OPEN",
+   "operator prompt 'safety_reset' not answered in 600 s"
+  ],
+  [
+   1634.9,
+   "state",
+   "SAFE_STOP",
+   "INTERLOCK_OPEN"
+  ],
+  [
+   1634.9,
+   "state",
+   "STOPPED",
+   "safe"
+  ]
+ ]
+}

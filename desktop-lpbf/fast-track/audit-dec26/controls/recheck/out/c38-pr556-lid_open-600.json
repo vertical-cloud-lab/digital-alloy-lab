@@ -1,0 +1,55 @@
+{
+ "control": "/tmp/wt/pr556/desktop-lpbf/fast-track/control",
+ "fault": "lid_open",
+ "desc": "lid opened (both lid-switch channels)",
+ "t_fault": 600.0,
+ "at_fault": {
+  "t": 600.25,
+  "piston": 8.0,
+  "recoater": 60.0,
+  "p_busy": false,
+  "r_busy": false,
+  "plate": 199.0,
+  "chain": false,
+  "heat_en": true,
+  "state": "S.HEAT"
+ },
+ "stage_travel_after_fault_120s": {
+  "piston_mm": 0.0,
+  "recoater_mm": 0.0
+ },
+ "plate_max_while_chain_open_C": 202.5,
+ "first_reaction": [
+  1634.9,
+  "fault",
+  "INTERLOCK_OPEN"
+ ],
+ "result": "fault",
+ "fault_code": "INTERLOCK_OPEN",
+ "events_after": [
+  [
+   1030.0,
+   "state",
+   "HOME",
+   "home both stages hot, then to the build start"
+  ],
+  [
+   1634.9,
+   "fault",
+   "INTERLOCK_OPEN",
+   "operator prompt 'safety_reset' not answered in 600 s"
+  ],
+  [
+   1634.9,
+   "state",
+   "SAFE_STOP",
+   "INTERLOCK_OPEN"
+  ],
+  [
+   1634.9,
+   "state",
+   "STOPPED",
+   "safe"
+  ]
+ ]
+}

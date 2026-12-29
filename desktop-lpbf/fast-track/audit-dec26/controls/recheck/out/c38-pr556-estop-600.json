@@ -1,0 +1,49 @@
+{
+ "control": "/tmp/wt/pr556/desktop-lpbf/fast-track/control",
+ "fault": "estop",
+ "desc": "E-stop pressed",
+ "t_fault": 600.0,
+ "at_fault": {
+  "t": 600.25,
+  "piston": 8.0,
+  "recoater": 60.0,
+  "p_busy": false,
+  "r_busy": false,
+  "plate": 198.8,
+  "chain": false,
+  "heat_en": true,
+  "state": "S.HEAT"
+ },
+ "stage_travel_after_fault_120s": {
+  "piston_mm": 0.0,
+  "recoater_mm": 0.0
+ },
+ "plate_max_while_chain_open_C": 198.8,
+ "first_reaction": [
+  2913.5,
+  "fault",
+  "HEAT_TIMEOUT"
+ ],
+ "result": "fault",
+ "fault_code": "HEAT_TIMEOUT",
+ "events_after": [
+  [
+   2913.5,
+   "fault",
+   "HEAT_TIMEOUT",
+   "plate 61.7 C, block 60.3 C after 2700 s"
+  ],
+  [
+   2913.5,
+   "state",
+   "SAFE_STOP",
+   "HEAT_TIMEOUT"
+  ],
+  [
+   2913.5,
+   "state",
+   "STOPPED",
+   "safe"
+  ]
+ ]
+}
