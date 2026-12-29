@@ -1554,8 +1554,9 @@ The retry checked the fourteen PR heads again at 02:01 UTC on Dec 29 (PR 653 sti
   reference for each finding. I read the assumptions audit's notes, registers and recomputes, the ablation's
   results and the system review's analyzer items myself, and re-read every line that is quoted.
 - **Last sweep (retry).** A fresh helper, given the topic and the report but not my reasoning, read the branches for
-  anything every pass had missed. It returned three candidates and four things it found sound (the substitute
-  solenoid's 0 psi minimum, the heater relays, the Pi's watchdog and the hose's permeation). I checked each candidate
+  anything every pass had missed. It returned three candidates and five things it found sound (the substitute
+  solenoid's 0 psi minimum, the heater relays, the Pi's watchdog, the argon valves being normally closed and the
+  hose's permeation; its reading, not re-checked by me). I checked each candidate
   on the files before writing it up (G-10, G-1's hose, L-16), and wrote G-10's check myself.
 - **Numbers checked (retry).** A helper reran the eleven scripts that need no simulator: every output is byte for
   byte the saved one in `checks/out/`. It then held every number the report credits to a check against that
