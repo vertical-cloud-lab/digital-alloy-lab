@@ -22,8 +22,9 @@ The five that matter most:
 3. **As bought, the machine cannot finish a purge.** No percent oxygen sensor is fitted, the supervisor branch that
    drives the bought stages still waits for one, the trace analyzer's sample point is drawn in three places, it has no
    pump, and its 4-20 mA signal changes scale with its range. Read the analyzer's label today, **keep its two valves
-   shut (the Dec 19 review's "read room air" step is wrong for a trace cell)**, and settle its plumbing before the
-   Jan 4 order (O-1, O-2).
+   shut (the Dec 19 review's "read room air" step is wrong for a trace cell)**, **power it from its own AC cord
+   until someone has checked it for a battery pack** (the wiring feeds 24 V to its battery terminals, which the
+   maker forbids on a unit that has one), and settle its plumbing before the Jan 4 order (O-1, O-2).
 4. **The T3 bed is not ready on three counts, and the Jan 4 list still buys for it.** A three-bar build takes 2.5-2.9
    cylinders as the machine will run, not 1.6, and is an 8-10 hour run; the exhaust as listed leaves no room under the
    relief at 86 L/min; and one hopper fill does not last the build while the overflow cannot be emptied. The list
@@ -49,7 +50,7 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
 | G-1 | must-fix | The exhaust ends in the room; no duct is drawn or bought | gas thread, Facilities, EHS | before the first run at build flow (about Jan 12) | new; they assumed a duct (differs) |
 | G-2 | must-fix | End of build: the vent has no air source; the filter is open to the room and has no shut-off valves | gas thread | Jan 4 order; before the first aluminum build | new |
 | O-1 | must-fix | No supervisor branch can run a purge or a vent on the machine as bought | supervisor thread | before the first purge | known, open |
-| O-2 | should-fix | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, and a cell opened above its range at every start | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
+| O-2 | should-fix | The analyzer: range and scale, three sample points, no pump, no in-line filter, outlet valve by hand, relay setting, arrival handling, a cell opened above its range at every start, and 24 V on its battery terminals | whoever unpacks it; gas thread | today (label, valves shut); Jan 4 order | part known, open; part new; two earlier conclusions differ |
 | G-3 | should-fix | Argon per build against one cylinder; nothing detects the cylinder running out; the Jan 4 list orders a second cylinder and a header | Sterling with EHS; supervisor thread | before the Jan 4 order is approved; before any T3 build | known, open; my count is higher |
 | G-4 | should-fix | T3 exhaust as listed: 20-22 mbar at 86 L/min against an 18.5 mbar relief | gas thread | Jan 4 order | known, open |
 | G-5 | should-fix | Two hand valves nothing checks; the operating procedure has no step for them | procedures and gas threads | before the first build | new |
@@ -95,7 +96,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   drop is in the numbers the relief was set on.
 - **Smallest fix:** a tube from the HEPA's outlet to the room's exhaust point, with its drop added to the box's
   pressure budget (G-4). Until then, no build flow with a person in the enclosure unless EHS confirms the fresh-air
-  rate in writing.
+  rate in writing. The dust hazard analysis has a caution that belongs with the duct: past a torn element it would
+  carry fines to "where nobody cleans or watches" (`08b-dust-hazard-analysis.md:215`), so the duct needs the
+  filter's pressure-drop gauge (PR 517's G4b) and an owner.
 - **Who, when:** the gas thread draws it; Sterling asks Facilities and EHS. The tube and fittings go on the Jan 4
   order. Before the first purge at build flow.
 
@@ -190,7 +193,10 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      fail-safe off and NC-COM with it on. So as shipped, the contact that is closed for "no alarm" (28-26 on
      alarm 1) is also closed with the analyzer unplugged. With the switch on, wire the permit through 27-26:
      closed only when the analyzer is powered and under its set point. Switch 6 of the same block chooses
-     whether an alarm clears by itself or waits for a button.
+     whether an alarm clears by itself or waits for a button. One catch on a used unit: switch 8 ships on, and
+     then "the analyzer will ignore the switch settings altogether" and start from its stored configuration
+     (§3.3), which is its last owner's. Read the stored set points and relay modes at the front panel before
+     anything is wired to them, and put switch 8 off if the switches are to rule.
   7. **The cell is opened above its range at every start (new; found in the second pass).** The maker: exposure to
      "excessive levels … concentrations beyond the highest range of the analyzer" "must be avoided to help
      preserve the longevity of the sensor", and its own protection option shuts the cell at 20 % of the top range,
@@ -201,12 +207,20 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
      top range. The manual gives no recovery time after such an exposure, only that the time to a true reading
      grows with it (§7.1), so on the as-bought machine the purge's end waits on a cell that has just been
      over-ranged, with 20 L/min running.
-- **How I know:** maker's manual (rev 4.0619, §1.2, §2.2.3, §3.3.1, §5.1.2, §5.2.6, §5.2.7, §5.2.9, §7.1 and
-  Addendum 1, read today), the files quoted, and calculated ([`checks/gas_checks.py`](checks/gas_checks.py) §3, §4,
+  8. **Its power (new; found in the second pass; check before it is first powered from the cabinet).** The
+     wiring feeds the analyzer 24 V DC on terminals 29 and 30 (PR 506 2837a3a `wiring/make_wiring.py:205, 720`;
+     `control/io-list.csv:60`). The maker labels those terminals BAT+ and BAT− (§2.2.1) and sells a built-in NiMH
+     pack as an option (§1.4.11), with this warning: "The battery option should never be used when the analyzer
+     is powered from a separate DC source. This will cause the batteries to overcharge which may cause the
+     batteries to explode" (manual p. 19). The repo doesn't record whether the used unit has the pack. If it
+     does, run it from its own AC cord (its line-voltage jumper ships at 115 VAC, §5.1.1) or have the pack taken
+     out, and never connect the 24 V. This point alone is a must-fix if a pack is fitted.
+- **How I know:** maker's manual (rev 4.0619, §1.2, §1.4.11, §2.2.1, §2.2.3, §3.3, §3.3.1, §5.1.1, §5.1.2, §5.2.6,
+  §5.2.7, §5.2.9, §7.1, p. 19 and Addendum 1, read today), the files quoted, and calculated ([`checks/gas_checks.py`](checks/gas_checks.py) §3, §4,
   §7; point 7's times are from PR 562's own `Gas` settings, worked by hand: time constants 0.56, 1.18 and
   3.5 min).
-- **Smallest fix:** on arrival read the model code, ranges, cell date, options and the SW6 switches, with the two
-  valves left shut. Borrow a low-pressure argon source (a 0-1 L/min rotameter and a needle valve off any argon
+- **Smallest fix:** on arrival read the model code, ranges, cell date, options (a battery pack above all) and the
+  SW6 switches, with the two valves left shut. First power-up on its AC cord. Borrow a low-pressure argon source (a 0-1 L/min rotameter and a needle valve off any argon
   regulator) and do PR 505's argon check inside the return window. Lock the range by hand on the top
   range (A1 + A3 keys) and set `analyzer_range_ppm` to it. Give the analyzer its own port high on the box or on the
   vent line ahead of the ball valve, with an in-line filter, and a small pump with a 0.1-1 L/min rotameter on its
@@ -289,7 +303,9 @@ still open at today's branch heads), or **differs** (an earlier conclusion I thi
   bench when it arrives: the 6.9 mbar (0.1 psi) is a reseller's listing (`FLOW.md:63`; I read the same figure on
   that listing today), the maker's catalog table gives none, and it is a third of the T3's budget and most of the
   Ø40's. It is a compressor check valve with a spring, so a higher figure would not be a surprise, and its flow
-  coefficient is assumed.
+  coefficient is assumed. Settle the order at the same time: as drawn the check valve is ahead of the filter, where
+  soot reaches its seat, and the procedures already ask which order is meant (PR 505 59cf1d8
+  `08a-hepa-change.md:51-54`).
 - **Who, when:** the gas thread; the housing and check valve are on the Jan 4 list, so decide before then.
 
 ### G-5. Two hand valves that nothing checks (should-fix)
@@ -654,7 +670,8 @@ thermocouple on the first heat-up settles it, and the repo already lists that te
   floor port and the window ring on the new box; the T3 block lift needed to empty the cup.
 - **Wiring and power:** the heater block has no limit thermocouple of its own (the plate's covers it, with the block
   overshooting to about 270 °C); a spare input is needed for the park sensor and the argon pressure switch; the
-  analyzer's alarm contact and fail-safe switch (O-2 point 6); the assumptions audit's THM-18 (the heater fuse at
+  analyzer's alarm contact and fail-safe switch (O-2 point 6) and its supply (O-2 point 8: 24 V on the battery
+  terminals); whether its 4-20 mA return (terminal 13, "AGND") is isolated from its supply's 0 V; the assumptions audit's THM-18 (the heater fuse at
   111 % and 12 AWG wire, fixed only on PR 500).
 - **Procedures and safety:** the operating procedure doesn't name the two hand valves (G-5); the timed vent it
   falls back on has no air (G-2); the first 10 kg lot crosses the 5 lb notice threshold P-08b cites; T3 unloading
