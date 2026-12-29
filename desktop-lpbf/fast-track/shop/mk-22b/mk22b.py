@@ -301,7 +301,7 @@ def fab_check(solid):
     for key, rel, note in (
             ("fab_out_xometry_step_MK-22b-pr364", ("fab", "out", "xometry", "step", "MK-22b-pr364.step"),
              "the boss-and-M4 piece (PR 364): superseded by this one"),
-            ("flat_out_step-machined_MK-22b", ("flat", "out", "step-machined", "MK-22b.step"),
+            ("flat_out_step-machined_MK-22b", ("flat", "out", "step-machined", "MK-22b-OUTDATED.step"),
              "the clamp block from before PR 364: superseded twice")):
         p = HERE.parents[1].joinpath(*rel)
         if p.exists():

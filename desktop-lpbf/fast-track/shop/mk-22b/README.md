@@ -161,6 +161,6 @@ don't cut from them.
   `_B.ngc`, `_C.ngc`, and MK-22b's section of `../../fab/out/setup-sheets.md`: the boss-and-M4 piece (PR 364).
 - The Haas posts O12221 to O12223 on PR 504: the same piece. That PR's branch isn't this one, so they are only
   listed here.
-- `../../flat/out/step-machined/MK-22b.step`: the 80 x 67.5 x 25.4 mm clamp block from before PR 364.
+- `../../flat/out/step-machined/MK-22b-OUTDATED.step` (renamed Dec 29 from `MK-22b.step`): the 80 x 67.5 x 25.4 mm clamp block from before PR 364. That folder's [README](../../flat/out/step-machined/README.md) lists which of its other files are out of date.
 - `../../cad/vendor/laser-optics/lo_parts.py` `collimator_adapter()` (and `out/lo-collimator_adapter.step`):
   the assembly model's copy, redrawn to the sleeve and collar here (see that file).

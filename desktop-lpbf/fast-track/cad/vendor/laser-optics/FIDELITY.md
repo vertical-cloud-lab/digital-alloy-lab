@@ -54,7 +54,7 @@ Not in the table: the beam tube (MK-10, with its collar) and the window stack's 
   1), and a slit sleeve Ø42 × 28, bored
   to the collimator's measured diameter, with an M4 clamp boss the sleeve's full length (so it machines from above). The
   slit runs from the bore out through the boss and stops 2 mm short of the flange; the clamp screw crosses it. It
-  replaces the old MK-22b clamp block, which was drawn for the QBH collimator (L2) that the laser doesn't need.
+  replaces the old MK-22b clamp block, which was drawn for the QBH collimator (L2) that the laser doesn't need. **Redrawn Dec 29 (PR 294):** `collimator_adapter()` is now a plain Ø35 sleeve, bored to the barrel + 0.03, with one saw cut across both walls, and `collimator_collar()` adds the bought two-piece collar (Climax GM2C-35-B). The shop's source is `../../../shop/mk-22b/`. The boss-and-M4 piece described next is superseded.
   `fab/parts.py`'s `mk22_adapter()` makes the same piece (#364's integration): 84 × 84 × 8 from 3-1/2 in. square bar,
   posted in FreeCAD (9 operations, 9.8 min, no errors), voxel-checked clean, its drawing regenerated
   ([`fab/drawings/MK-22b.pdf`](../../../fab/drawings/MK-22b.pdf)). The model's beam hole through the 3 mm lip had

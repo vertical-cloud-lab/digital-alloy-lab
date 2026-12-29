@@ -30,6 +30,9 @@ hours, shop plan and voxel check are in [`out/v1/`](out/v1/). See [Round 3](#rou
 138 mill setups, with round 3's outputs kept in [`out/r3/`](out/r3/). See
 [FT-1T3](#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b).
 
+> [!WARNING]
+> **MK-22b was redrawn on Dec 29 (PR 294)** as a plain Ø35 sleeve, sawn across both walls and closed by a bought two-piece collar. The piece described below, its programs (`gcode/MK-22b_*.ngc`), its setup sheet and `out/xometry/step/MK-22b-pr364.step` are the superseded boss-and-M4 design. `drawings/MK-22b.pdf` is now a copy of the new drawing. The source is [`../shop/mk-22b/`](../shop/mk-22b/README.md).
+
 **#348, #363 (2026-12-10, 11): MK-22b is the collimator adapter on the hurrySCAN's input plate.** The laser's fiber
 ends in IPG's own collimator, which stands vertically on the input plate's port, so round 3's clamp block under the
 front cross-beam (drawn for the QBH collimator L2, not needed) had nothing to hold. #348 drew a 56 × 56 × 8 flange on
