@@ -467,6 +467,11 @@ paper, before first light. Nothing else in this topic touches an order or machin
   - A level head is not free either: the interim rule keeps every line above 50 W 30 mm or more from the lens
     axis. That is the back half of the Ø40 plate, and it cuts out the middle of bar 1 of the flat build, gauge
     section included (16 to 29 mm from the axis).
+  - And the interim rule is prose only. `ftctl`'s keep-out is 15 mm at any power. The committed rung programs have
+    9 of 18 lines (`process/out/rung1_bare_plate.npz`) and 12 of 25 (`rung2_single_tracks.npz`) nearer than 30 mm
+    (measured on the files; the notes say "re-lay the rung programs to suit", and nobody has). PR 508's pads,
+    written the day before the rule, put their front row 24.5 mm from the axis at 255 W. `ftctl` passes all of
+    them.
 - **What the tilt is for.** The design's own return study
   (`desktop-lpbf/analysis/optics/back-reflection/README.md` §10.4 and §10.9) gives, for a level head and a smooth
   pool at 400 W, 4.1 to 4.65 W into the fiber's core, 16 to 18 W into its cladding, and 258 to 293 W at one point
@@ -490,7 +495,9 @@ paper, before first light. Nothing else in this topic touches an order or machin
     costs nothing at the cutter), and hold the collar (MK-10c) until its off-center bore is drawn. The tube's
     center section and the window stack do not change.
   - If FT-1 starts level: say so in the README and the process notes, order as drawn, and state which rule the
-    first builds run under (the 30 mm rule, or the level-head figures accepted with the status bit watched).
+    first builds run under (the 30 mm rule, or the level-head figures accepted with the status bit watched). If it
+    is the 30 mm rule, put it in `ftctl` (a second radius for marks above 50 W) and re-lay the rung programs and
+    PR 508's pads behind it.
 - **Who, when:** Sterling decides; the CAD owner slots the plates. Before the Jan 4 order.
 
 ### F11. The contour is at the lack-of-fusion edge (later)
