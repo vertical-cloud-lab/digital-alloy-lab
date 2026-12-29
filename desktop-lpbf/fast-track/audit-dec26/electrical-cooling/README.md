@@ -119,11 +119,11 @@ The same steps are in [`actions.csv`](actions.csv), one row each, for the run th
 - The scan controller's box: the hole for the reset button or its cable (S4), and a status cable that fits its
   gland (L1).
 
-**At commissioning:** set each HDR-150-15 to 15.90 V and the Pi's supply to 5.15 to 5.20 V with a meter (E3,
-E7); set the relief on a dummy loop and read the dead-head pressure before the laser is connected (C1); test
-the booster's start in both power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at
-10 % power into the dump, stop the booster and log which trip acts first (C5); scope both rails at the head's
-plug (E3).
+**At commissioning:** set each HDR-150-15 to 15.90 V with a meter before the head is plugged in (its trimmer
+goes to 18 V; the head's limit is 16.5 V), and the Pi's supply to 5.15 to 5.20 V (E3, E7); set the relief on a
+dummy loop and read the dead-head pressure before the laser is connected (C1); test the booster's start in both
+power-up orders (C2); set the chiller's alarm to 3 K over its set point (C6); at 10 % power into the dump, stop
+the booster and log which trip acts first (C5); scope both rails at the head's plug (E3).
 
 ## 4. Every finding, with its label against the earlier reviews
 

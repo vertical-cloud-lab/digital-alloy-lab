@@ -133,7 +133,9 @@ findings; its report is summarized at the end.
   pin-out sheet; Mean Well's spec sheet and its test report for the HDR-150-15); calculated in
   `elec_head_supply.py`; the missing bond measured on the wire list. The 25 mm head's own manual was not found: the
   10 mV figure is from the 10 mm head's manual and is assumed to carry over.
-- **Smallest fix:** buy the two HDR-150-15 as planned. Set each to 15.90 V at its terminals with a meter. Add one
+- **Smallest fix:** buy the two HDR-150-15 as planned. Set each to 15.90 V at its terminals with a meter, with the
+  head's plug off (added later: the trimmer's range is 13.5 to 18 V, 1.5 V over the head's limit, and the
+  supply's own over-voltage cut is at 18.8 to 22.5 V, so nothing but the setting protects the head). Add one
   14 AWG wire from X2:12 to X1 PE. At S1, scope each rail at the head's plug while it scans the hardest jump pattern:
   the minimum must stay at or above 15.0 V and PWROK at 1. Only if the first marks show dither, fit two linear 15 V
   supplies (about $400, a week). The whole-machine review of the scan controller rated the ripple should-fix and
