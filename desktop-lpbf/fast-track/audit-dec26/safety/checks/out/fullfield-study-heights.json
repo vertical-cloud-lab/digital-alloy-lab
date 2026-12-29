@@ -1,0 +1,414 @@
+{
+ "box_inner": [
+  -229.295,
+  173.295,
+  -105.49499999999998,
+  195.49499999999998
+ ],
+ "deck": [
+  -181.0,
+  125.0,
+  -77.5,
+  167.5
+ ],
+ "beds": {
+  "T3 bed": [
+   -68.0,
+   68.0,
+   -52.0,
+   54.0
+  ],
+  "\u00d840 bed": [
+   -40.0,
+   40.0,
+   -40.0,
+   40.0
+  ]
+ },
+ "cases": {
+  "A: holder and window fitted (every build)": [
+   {
+    "bed": "T3 bed",
+    "k": 0.58,
+    "total": 12778,
+    "on_bed": 11733,
+    "deck": 1045,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 1045,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -55.75999999999999,
+    "margin_to_deck_front_edge_mm": 18.644952201257873,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -65.89701735849057,
+     66.65445433962263
+    ],
+    "lid_hit_y_range": [
+     -70.64911798742136,
+     125.02210213836477
+    ],
+    "lid_hit_farthest_from_window_center_mm": 132.7126673666673,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "T3 bed",
+    "k": 0.86,
+    "total": 18050,
+    "on_bed": 13784,
+    "deck": 4266,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 4266,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -62.75999999999999,
+    "margin_to_deck_front_edge_mm": 8.903723584905663,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -148.11632654088052,
+     147.15067345911947
+    ],
+    "lid_hit_y_range": [
+     -90.83614415094337,
+     158.005226918239
+    ],
+    "lid_hit_farthest_from_window_center_mm": 196.87323965136235,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "\u00d840 bed",
+    "k": 0.58,
+    "total": 12778,
+    "on_bed": 6400,
+    "deck": 6378,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 33,
+     "holder underside (aluminum)": 396,
+     "lid underside (stainless)": 5949,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -55.75999999999999,
+    "margin_to_deck_front_edge_mm": 18.644952201257873,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -100.6128789937107,
+     101.37031597484275
+    ],
+    "lid_hit_y_range": [
+     -70.64911798742136,
+     125.02210213836477
+    ],
+    "lid_hit_farthest_from_window_center_mm": 132.7126673666673,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "\u00d840 bed",
+    "k": 0.86,
+    "total": 18050,
+    "on_bed": 6400,
+    "deck": 11650,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 251,
+     "lid underside (stainless)": 11399,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -62.75999999999999,
+    "margin_to_deck_front_edge_mm": 8.903723584905663,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -148.11632654088052,
+     147.15067345911947
+    ],
+    "lid_hit_y_range": [
+     -90.83614415094337,
+     158.005226918239
+    ],
+    "lid_hit_farthest_from_window_center_mm": 196.87323965136235,
+    "past_deck_front_edge_mm": null
+   }
+  ],
+  "B: cover-slide holder off, window in": [
+   {
+    "bed": "T3 bed",
+    "k": 0.58,
+    "total": 13691,
+    "on_bed": 12342,
+    "deck": 1349,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 1349,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -61.75999999999999,
+    "margin_to_deck_front_edge_mm": 11.924055974842787,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -65.89701735849057,
+     66.65445433962263
+    ],
+    "lid_hit_y_range": [
+     -80.1170802515723,
+     125.02210213836477
+    ],
+    "lid_hit_farthest_from_window_center_mm": 132.7126673666673,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "T3 bed",
+    "k": 0.86,
+    "total": 20770,
+    "on_bed": 14237,
+    "deck": 6514,
+    "floor": 19,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 6514,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -70.75999999999999,
+    "margin_to_deck_front_edge_mm": 0.6566559748427778,
+    "floor_landing_y_range": [
+     -79.39938962264151,
+     -79.39938962264151
+    ],
+    "floor_landing_x_range": [
+     -10.616748113207555,
+     11.198487735849051
+    ],
+    "lid_hit_x_range": [
+     -159.25847748427674,
+     160.14984955974842
+    ],
+    "lid_hit_y_range": [
+     -103.83532025157231,
+     158.005226918239
+    ],
+    "lid_hit_farthest_from_window_center_mm": 204.30333974164353,
+    "past_deck_front_edge_mm": 1.8993896226415075
+   },
+   {
+    "bed": "\u00d840 bed",
+    "k": 0.58,
+    "total": 13691,
+    "on_bed": 6400,
+    "deck": 7291,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 59,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 7232,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -61.75999999999999,
+    "margin_to_deck_front_edge_mm": 11.924055974842787,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -103.76886641509434,
+     104.5263033962264
+    ],
+    "lid_hit_y_range": [
+     -80.1170802515723,
+     125.02210213836477
+    ],
+    "lid_hit_farthest_from_window_center_mm": 132.7126673666673,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "\u00d840 bed",
+    "k": 0.86,
+    "total": 20770,
+    "on_bed": 6400,
+    "deck": 14351,
+    "floor": 19,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 13,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 14338,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -70.75999999999999,
+    "margin_to_deck_front_edge_mm": 0.6566559748427778,
+    "floor_landing_y_range": [
+     -79.39938962264151,
+     -79.39938962264151
+    ],
+    "floor_landing_x_range": [
+     -10.616748113207555,
+     11.198487735849051
+    ],
+    "lid_hit_x_range": [
+     -159.25847748427674,
+     160.14984955974842
+    ],
+    "lid_hit_y_range": [
+     -103.83532025157231,
+     158.005226918239
+    ],
+    "lid_hit_farthest_from_window_center_mm": 204.30333974164353,
+    "past_deck_front_edge_mm": 1.8993896226415075
+   }
+  ],
+  "C: holder, clamp ring, slide and window out (the S2 power steps as described)": [
+   {
+    "bed": "T3 bed",
+    "k": 0.58,
+    "total": 14131,
+    "on_bed": 12637,
+    "deck": 1494,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 1494,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -61.75999999999999,
+    "margin_to_deck_front_edge_mm": 11.924055974842787,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -67.4750110691824,
+     107.68229081761005
+    ],
+    "lid_hit_y_range": [
+     -80.1170802515723,
+     126.6000958490566
+    ],
+    "lid_hit_farthest_from_window_center_mm": 133.89634504378756,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "T3 bed",
+    "k": 0.86,
+    "total": 22357,
+    "on_bed": 14335,
+    "deck": 7915,
+    "floor": 107,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 0,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 7915,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -72.75999999999999,
+    "margin_to_deck_front_edge_mm": 0.6566559748427778,
+    "floor_landing_y_range": [
+     -81.82330471698113,
+     -79.39938962264151
+    ],
+    "floor_landing_x_range": [
+     -26.372196226415102,
+     26.9539358490566
+    ],
+    "lid_hit_x_range": [
+     -168.54360327044026,
+     169.43497534591194
+    ],
+    "lid_hit_y_range": [
+     -103.83532025157231,
+     158.005226918239
+    ],
+    "lid_hit_farthest_from_window_center_mm": 214.0651640599931,
+    "past_deck_front_edge_mm": 4.323304716981127
+   },
+   {
+    "bed": "\u00d840 bed",
+    "k": 0.58,
+    "total": 14131,
+    "on_bed": 6400,
+    "deck": 7731,
+    "floor": 0,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 59,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 7672,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -61.75999999999999,
+    "margin_to_deck_front_edge_mm": 11.924055974842787,
+    "floor_landing_y_range": null,
+    "floor_landing_x_range": null,
+    "lid_hit_x_range": [
+     -106.924853836478,
+     107.68229081761005
+    ],
+    "lid_hit_y_range": [
+     -80.1170802515723,
+     126.6000958490566
+    ],
+    "lid_hit_farthest_from_window_center_mm": 133.89634504378756,
+    "past_deck_front_edge_mm": null
+   },
+   {
+    "bed": "\u00d840 bed",
+    "k": 0.86,
+    "total": 22357,
+    "on_bed": 6400,
+    "deck": 15850,
+    "floor": 107,
+    "wall": 0,
+    "reflection": {
+     "back up into the window stack": 13,
+     "holder underside (aluminum)": 0,
+     "lid underside (stainless)": 15837,
+     "wall (stainless)": 0
+    },
+    "farthest_front_y_at_powder_plane": -72.75999999999999,
+    "margin_to_deck_front_edge_mm": 0.6566559748427778,
+    "floor_landing_y_range": [
+     -81.82330471698113,
+     -79.39938962264151
+    ],
+    "floor_landing_x_range": [
+     -26.372196226415102,
+     26.9539358490566
+    ],
+    "lid_hit_x_range": [
+     -168.54360327044026,
+     169.43497534591194
+    ],
+    "lid_hit_y_range": [
+     -103.83532025157231,
+     158.005226918239
+    ],
+    "lid_hit_farthest_from_window_center_mm": 214.0651640599931,
+    "past_deck_front_edge_mm": 4.323304716981127
+   }
+  ]
+ },
+ "beam": {
+  "on_deck_d_mm": 1.0377858304726726,
+  "on_floor_d_mm": 1.2337317391854552,
+  "on_lid_via_deck_d_mm": 4.979506779124388,
+  "on_holder_lip_d_mm": 2.4658941258624227
+ }
+}

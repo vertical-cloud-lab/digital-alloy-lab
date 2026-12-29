@@ -1,0 +1,363 @@
+
+### C1 window + holder + slide in | hopper at x 76.5 | chief ray, unlimited deflection | 57226 rays
+  bed: substrate / powder (112 x 51) [bed]                                40.50 %  x   -56.0..   56.0  y   -17.0..   34.0  z    0.0..   0.0  r_axis max   85.0
+  slot nozzle MK-27 body [6061]                                           18.48 %  x   -56.4..   56.4  y   -51.7..  -24.2  z   14.0..  14.0  r_axis max   56.7
+  exhaust collector MK-27 body [6061]                                     16.72 %  x   -58.6..   58.6  y    41.0..   60.9  z    2.7..  15.0  r_axis max   98.3
+  well block MK-24 top/side, back [6061]                                   5.50 %  x   -56.0..   56.0  y    34.5..   41.0  z    0.0..   0.0  r_axis max   90.4
+  well block MK-24 top/side, front [6061]                                  5.11 %  x   -56.0..   56.0  y   -23.5..  -17.5  z    0.0..   0.0  r_axis max   57.4
+  well block MK-24 top/side, left [6061]                                   3.86 %  x   -67.0..  -56.5  y   -23.5..   41.0  z    0.0..   0.0  r_axis max   92.6
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.08 %  x    57.5..   59.9  y   -20.0..   36.9  z    3.4..  42.0  r_axis max   88.2
+  stage shield MK-12 skirt [304]                                           2.89 %  x   -38.9..   38.9  y    80.0..   80.5  z  -50.6.. -22.8  r_axis max  116.7
+  stage shield MK-12 foot (on the deck) [304]                              1.30 %  x   -43.6..   43.6  y    77.5..   79.7  z  -51.8.. -51.8  r_axis max  116.8
+  well block MK-24 top/side, right [6061]                                  0.77 %  x    56.5..   60.0  y   -23.5..   41.0  z    0.0..   0.0  r_axis max   92.6
+  deck MK-01 top [6061]                                                    0.73 %  x   -28.3..   28.3  y   -60.6..  -56.1  z  -52.7.. -52.7  r_axis max   38.5
+  nozzle feed boss [6061]                                                  0.51 %  x    -6.8..    6.8  y   -56.5..  -52.2  z   14.0..  14.0  r_axis max   27.4
+  stage shield MK-12 top [304]                                             0.22 %  x   -17.5..   17.5  y    81.1..   81.6  z  -22.8.. -22.8  r_axis max  112.6
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          0.17 %  x   -13.0..   13.0  y    84.5..   85.6  z  -31.7.. -31.7  r_axis max  115.7
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.14 %  x    -1.9..    1.9  y   -46.4..  -42.5  z   14.0..  14.0  r_axis max   16.5
+  silicone cord blade [silicone]                                           0.01 %  x    58.0..   60.5  y   -20.0..  -20.0  z    0.0..   0.0  r_axis max   61.3
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 0.73 % of rays; x -28.3..28.3, y -60.6..-56.1
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 67.14 %  x   -37.5..   37.5  y   -75.0..  -70.0  z  157.2.. 157.2  from window center   64.7..  73.7  1/e2 dia 5.16..5.16 mm
+    lid underside (door inner face) [304]                                           32.86 %  x   -42.1..   42.1  y   -69.5..  -68.7  z  163.8.. 163.8  from window center   63.5..  75.1  1/e2 dia 5.29..5.29 mm
+
+### C1 window + holder + slide in | hopper at x -64 | chief ray, unlimited deflection | 57226 rays
+  bed: substrate / powder (112 x 51) [bed]                                39.06 %  x   -52.0..   56.0  y   -17.0..   34.0  z    0.0..   0.0  r_axis max   85.0
+  slot nozzle MK-27 body [6061]                                           18.48 %  x   -56.4..   56.4  y   -51.7..  -24.2  z   14.0..  14.0  r_axis max   56.7
+  exhaust collector MK-27 body [6061]                                     16.57 %  x   -53.9..   58.6  y    41.0..   60.9  z    2.7..  15.0  r_axis max   98.3
+  well block MK-24 top/side, back [6061]                                   5.31 %  x   -52.0..   56.0  y    34.5..   41.0  z    0.0..   0.0  r_axis max   90.4
+  hopper MK-28 (box part) [304]                                            5.16 %  x   -55.5..  -49.0  y   -20.0..   37.0  z   33.1..  95.0  r_axis max   83.0
+  well block MK-24 top/side, front [6061]                                  5.05 %  x   -56.0..   56.0  y   -23.5..  -17.5  z    0.0..   0.0  r_axis max   57.4
+  well block MK-24 top/side, right [6061]                                  3.86 %  x    56.5..   67.0  y   -23.5..   41.0  z    0.0..   0.0  r_axis max   92.6
+  stage shield MK-12 skirt [304]                                           2.89 %  x   -38.9..   38.9  y    80.0..   80.5  z  -50.6.. -22.8  r_axis max  116.7
+  stage shield MK-12 foot (on the deck) [304]                              1.30 %  x   -43.6..   43.6  y    77.5..   79.7  z  -51.8.. -51.8  r_axis max  116.8
+  deck MK-01 top [6061]                                                    0.73 %  x   -28.3..   28.3  y   -60.6..  -56.1  z  -52.7.. -52.7  r_axis max   38.5
+  nozzle feed boss [6061]                                                  0.51 %  x    -6.8..    6.8  y   -56.5..  -52.2  z   14.0..  14.0  r_axis max   27.4
+  hopper MK-28 (V) [304]                                                   0.45 %  x   -57.6..  -49.0  y   -20.0..   36.7  z   18.6..  29.8  r_axis max   82.8
+  stage shield MK-12 top [304]                                             0.22 %  x   -17.5..   17.5  y    81.1..   81.6  z  -22.8.. -22.8  r_axis max  112.6
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          0.17 %  x   -13.0..   13.0  y    84.5..   85.6  z  -31.7.. -31.7  r_axis max  115.7
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.14 %  x    -1.9..    1.9  y   -46.4..  -42.5  z   14.0..  14.0  r_axis max   16.5
+  well block MK-24 top/side, left [6061]                                   0.10 %  x   -60.5..  -56.5  y   -23.5..  -20.0  z    0.0..   0.0  r_axis max   61.3
+  (of the block's right end: 1.99 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 0.73 % of rays; x -28.3..28.3, y -60.6..-56.1
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 67.14 %  x   -37.5..   37.5  y   -75.0..  -70.0  z  157.2.. 157.2  from window center   64.7..  73.7  1/e2 dia 5.16..5.16 mm
+    lid underside (door inner face) [304]                                           32.86 %  x   -42.1..   42.1  y   -69.5..  -68.7  z  163.8.. 163.8  from window center   63.5..  75.1  1/e2 dia 5.29..5.29 mm
+
+### C1 window + holder + slide in | hopper at x 76.5 | chief ray, head +-0.35 rad | 52738 rays
+  bed: substrate / powder (112 x 51) [bed]                                43.94 %  x   -56.0..   56.0  y   -17.0..   34.0  z    0.0..   0.0  r_axis max   85.0
+  slot nozzle MK-27 body [6061]                                           20.05 %  x   -56.4..   56.4  y   -51.7..  -24.2  z   14.0..  14.0  r_axis max   56.7
+  exhaust collector MK-27 body [6061]                                     14.61 %  x   -58.6..   58.6  y    41.0..   55.6  z    2.7..  15.0  r_axis max   96.2
+  well block MK-24 top/side, back [6061]                                   5.97 %  x   -56.0..   56.0  y    34.5..   41.0  z    0.0..   0.0  r_axis max   90.4
+  well block MK-24 top/side, front [6061]                                  5.55 %  x   -56.0..   56.0  y   -23.5..  -17.5  z    0.0..   0.0  r_axis max   57.4
+  well block MK-24 top/side, left [6061]                                   4.19 %  x   -67.0..  -56.5  y   -23.5..   41.0  z    0.0..   0.0  r_axis max   92.6
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.34 %  x    57.5..   59.9  y   -20.0..   36.9  z    3.4..  42.0  r_axis max   88.2
+  well block MK-24 top/side, right [6061]                                  0.83 %  x    56.5..   60.0  y   -23.5..   41.0  z    0.0..   0.0  r_axis max   92.6
+  deck MK-01 top [6061]                                                    0.80 %  x   -28.3..   28.3  y   -60.6..  -56.1  z  -52.7.. -52.7  r_axis max   38.5
+  nozzle feed boss [6061]                                                  0.55 %  x    -6.8..    6.8  y   -56.5..  -52.2  z   14.0..  14.0  r_axis max   27.4
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.15 %  x    -1.9..    1.9  y   -46.4..  -42.5  z   14.0..  14.0  r_axis max   16.5
+  silicone cord blade [silicone]                                           0.01 %  x    58.0..   60.5  y   -20.0..  -20.0  z    0.0..   0.0  r_axis max   61.3
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 0.80 % of rays; x -28.3..28.3, y -60.6..-56.1
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 67.14 %  x   -37.5..   37.5  y   -75.0..  -70.0  z  157.2.. 157.2  from window center   64.7..  73.7  1/e2 dia 5.16..5.16 mm
+    lid underside (door inner face) [304]                                           32.86 %  x   -42.1..   42.1  y   -69.5..  -68.7  z  163.8.. 163.8  from window center   63.5..  75.1  1/e2 dia 5.29..5.29 mm
+
+### C1 window + holder + slide in | hopper at x 76.5 | to 2w, unlimited deflection | 357685 rays
+  bed: substrate / powder (112 x 51) [bed]                                41.07 %  x   -56.0..   56.0  y   -17.0..   34.0  z    0.0..   0.0  r_axis max   85.0
+  slot nozzle MK-27 body [6061]                                           18.51 %  x   -59.6..   59.6  y   -51.9..  -24.1  z   14.0..  14.0  r_axis max   59.9
+  exhaust collector MK-27 body [6061]                                     16.36 %  x   -62.1..   61.1  y    41.0..   60.7  z    4.9..  15.0  r_axis max  100.0
+  well block MK-24 top/side, back [6061]                                   5.49 %  x   -56.0..   56.0  y    35.0..   41.0  z    0.0..   0.0  r_axis max   90.4
+  well block MK-24 top/side, front [6061]                                  4.74 %  x   -56.0..   56.0  y   -23.0..  -18.0  z    0.0..   0.0  r_axis max   57.3
+  well block MK-24 top/side, left [6061]                                   3.69 %  x   -68.0..  -57.0  y   -23.0..   41.0  z    0.0..   0.0  r_axis max   94.9
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.15 %  x    57.5..   61.3  y   -20.0..   37.0  z    3.0..  42.0  r_axis max   88.3
+  stage shield MK-12 skirt [304]                                           2.79 %  x   -47.1..   47.1  y    80.0..   80.9  z  -51.1.. -22.8  r_axis max  119.7
+  stage shield MK-12 foot (on the deck) [304]                              1.42 %  x   -50.7..   50.7  y    76.5..   80.0  z  -51.8.. -51.8  r_axis max  120.0
+  deck MK-01 top [6061]                                                    0.86 %  x   -81.5..   37.2  y   -66.2..   34.0  z  -52.7.. -52.7  r_axis max  101.8
+  well block MK-24 top/side, right [6061]                                  0.56 %  x    57.0..   64.0  y   -23.0..   41.0  z    0.0..   0.0  r_axis max   93.6
+  nozzle feed boss [6061]                                                  0.52 %  x    -7.0..    7.0  y   -59.7..  -52.0  z   14.0..  14.0  r_axis max   30.4
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          0.35 %  x   -27.3..   27.3  y    84.4..   89.4  z  -31.7.. -31.7  r_axis max  119.8
+  stage shield MK-12 top [304]                                             0.19 %  x   -28.8..   28.8  y    81.0..   81.5  z  -23.0.. -22.8  r_axis max  115.1
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.13 %  x    -2.0..    2.0  y   -46.5..  -42.5  z   14.0..  14.0  r_axis max   16.6
+  slot nozzle PEEK base (edge) [PEEK]                                      0.10 %  x   -62.0..   62.0  y   -24.0..  -24.0  z    0.0..   0.0  r_axis max   62.3
+  collector PEEK base (edge) [PEEK]                                        0.03 %  x   -22.0..   22.0  y    41.0..   41.0  z    0.0..   0.0  r_axis max   74.3
+  hopper MK-28 (box part) [304]                                            0.02 %  x    61.5..   61.5  y    -5.1..   15.4  z   43.1..  47.5  r_axis max   76.5
+  silicone cord blade [silicone]                                           0.02 %  x    58.0..   61.0  y   -20.0..  -17.0  z    0.0..   0.0  r_axis max   61.8
+  well-block thermocouple sheath [stainless]                               0.01 %  x   -72.5..  -70.3  y     7.7..    8.8  z   -8.3..  -7.2  r_axis max   82.1
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 0.86 % of rays; x -81.5..37.2, y -66.2..34.0
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 56.06 %  x   -57.8..   57.8  y   -76.8..  -69.5  z  157.2.. 159.6  from window center   63.8..  86.9  1/e2 dia 5.16..5.21 mm
+    lid underside (door inner face) [304]                                           24.36 %  x  -124.8..   52.4  y   -69.4..   63.5  z  163.8.. 163.8  from window center   60.3.. 139.7  1/e2 dia 5.29..5.29 mm
+    body flange underside, front [304]                                              18.71 %  x   -46.0..   46.0  y   -84.8..  -75.7  z  136.7.. 136.8  from window center   70.0..  83.4  1/e2 dia 4.76..4.76 mm
+    inner clamp ring underside [6061]                                                0.71 %  x   -18.3..   18.3  y   -65.8..  -63.2  z  157.8.. 157.8  from window center   58.2..  60.0  1/e2 dia 5.17..5.17 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      0.10 %  x   -92.6..  -90.8  y    43.2..   43.2  z    8.2..  16.9  from window center  103.5.. 105.2  1/e2 dia 2.23..2.40 mm
+    nozzle feed boss [6061]                                                          0.06 %  x    -6.8..    6.8  y   -59.3..  -59.3  z    2.0..   2.0  from window center   53.2..  53.2  1/e2 dia 2.11..2.11 mm
+
+### C2 holder (and slide) off, window in | hopper at x 76.5 | chief ray, unlimited deflection | 70314 rays
+  bed: substrate / powder (112 x 51) [bed]                                32.96 %  x   -56.0..   56.0  y   -17.0..   34.1  z    0.0..   0.0  r_axis max   85.1
+  slot nozzle MK-27 body [6061]                                           18.69 %  x   -64.7..   64.7  y   -51.7..  -24.2  z   14.0..  14.0  r_axis max   64.9
+  exhaust collector MK-27 body [6061]                                     16.01 %  x   -67.0..   63.1  y    41.0..   61.0  z    3.0..  15.0  r_axis max  103.1
+  deck MK-01 top [6061]                                                    5.02 %  x   -84.5..   77.7  y   -70.3..   47.1  z  -52.7.. -52.7  r_axis max  109.9
+  well block MK-24 top/side, left [6061]                                   4.22 %  x   -67.6..  -56.5  y   -23.5..   40.6  z    0.0..   0.0  r_axis max   97.7
+  well block MK-24 top/side, front [6061]                                  4.16 %  x   -56.0..   56.0  y   -23.5..  -17.5  z    0.0..   0.0  r_axis max   57.4
+  well block MK-24 top/side, back [6061]                                   4.16 %  x   -56.0..   56.0  y    34.5..   40.6  z    0.0..   0.0  r_axis max   90.1
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.84 %  x    57.5..   61.4  y   -20.0..   36.9  z    3.7..  42.0  r_axis max   89.0
+  stage shield MK-12 skirt [304]                                           3.55 %  x   -52.5..   52.5  y    80.0..   80.6  z  -50.3.. -22.8  r_axis max  121.9
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          1.90 %  x   -35.1..   35.1  y    84.6..   92.2  z  -31.7.. -31.7  r_axis max  122.3
+  hopper MK-28 (box part) [304]                                            1.41 %  x    61.5..   62.7  y   -20.0..   30.6  z   36.2..  69.1  r_axis max   86.3
+  stage shield MK-12 foot (on the deck) [304]                              1.38 %  x   -56.0..   56.0  y    77.5..   79.8  z  -51.8.. -51.8  r_axis max  122.0
+  well block MK-24 top/side, right [6061]                                  0.80 %  x    56.5..   67.6  y   -23.5..   40.6  z    0.0..   0.0  r_axis max   93.0
+  nozzle feed boss [6061]                                                  0.70 %  x    -6.8..    6.8  y   -59.9..  -52.2  z   14.0..  14.0  r_axis max   30.7
+  stage shield MK-12 top [304]                                             0.39 %  x   -36.5..   36.5  y    81.1..   81.7  z  -22.8.. -22.8  r_axis max  117.2
+  collector PEEK base (edge) [PEEK]                                        0.37 %  x   -67.5..   60.5  y    41.0..   41.0  z    0.3..   0.3  r_axis max   98.0
+  argon feed tube 3/8 in., in front of the boss [304]                      0.24 %  x    -4.4..    4.4  y   -64.4..  -60.5  z   12.8..  12.8  r_axis max   34.7
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.12 %  x    -1.9..    1.9  y   -46.4..  -42.5  z   14.0..  14.0  r_axis max   16.5
+  well-block thermocouple sheath [stainless]                               0.06 %  x   -73.9..  -69.3  y     7.7..    9.2  z   -7.2..  -7.2  r_axis max   83.7
+  well-block heater/TC leads [cable]                                       0.01 %  x   -72.0..   73.0  y   -19.4..   43.8  z  -22.5.. -18.0  r_axis max  102.5
+  silicone cord blade [silicone]                                           0.01 %  x    58.0..   61.0  y   -20.0..  -20.0  z    0.3..   0.3  r_axis max   61.8
+  hopper MK-28 (V) [304]                                                   0.00 %  x    64.9..   65.7  y   -20.0..  -20.0  z   18.3..  19.1  r_axis max   66.5
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 5.02 % of rays; x -84.5..77.7, y -70.3..47.1
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 34.18 %  x   -69.0..   69.0  y   -76.7..  -69.5  z  157.2.. 163.6  from window center   64.3..  93.5  1/e2 dia 5.16..5.29 mm
+    lid underside (door inner face) [304]                                           30.33 %  x  -123.7..   69.9  y   -68.7..   63.4  z  163.8.. 163.8  from window center   63.5.. 141.4  1/e2 dia 5.29..5.29 mm
+    body flange underside, front [304]                                              28.00 %  x   -51.7..   51.7  y   -87.3..  -76.0  z  136.7.. 136.7  from window center   70.6..  86.6  1/e2 dia 4.76..4.76 mm
+    well-block heater/TC leads [cable]                                               4.05 %  x   -92.0..  -82.4  y     4.2..   45.8  z  -22.0..  -9.8  from window center   92.6.. 100.7  1/e2 dia 1.64..1.88 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      3.20 %  x   -95.5..  -85.8  y    43.2..   55.8  z   -2.5..  15.8  from window center   99.2.. 107.7  1/e2 dia 2.02..2.38 mm
+    hopper MK-28 (V) [304]                                                           0.23 %  x    90.2..   90.9  y   -19.4..  -16.7  z   23.0..  23.0  from window center   90.8..  91.6  1/e2 dia 2.52..2.52 mm
+
+### C2 holder (and slide) off, window in | hopper at x -64 | chief ray, unlimited deflection | 70314 rays
+  bed: substrate / powder (112 x 51) [bed]                                31.64 %  x   -51.5..   56.0  y   -17.0..   34.1  z    0.0..   0.0  r_axis max   85.1
+  slot nozzle MK-27 body [6061]                                           18.69 %  x   -64.7..   64.7  y   -51.7..  -24.2  z   14.0..  14.0  r_axis max   64.9
+  exhaust collector MK-27 body [6061]                                     15.56 %  x   -58.2..   67.0  y    41.0..   61.0  z    3.0..  15.0  r_axis max  103.1
+  hopper MK-28 (box part) [304]                                            7.44 %  x   -62.7..  -49.0  y   -20.0..   37.0  z   30.1..  95.0  r_axis max   83.0
+  well block MK-24 top/side, right [6061]                                  4.22 %  x    56.5..   67.6  y   -23.5..   40.6  z    0.0..   0.0  r_axis max   97.7
+  well block MK-24 top/side, front [6061]                                  4.10 %  x   -56.0..   56.0  y   -23.5..  -17.5  z    0.0..   0.0  r_axis max   57.4
+  well block MK-24 top/side, back [6061]                                   3.99 %  x   -51.5..   56.0  y    34.5..   40.6  z    0.0..   0.0  r_axis max   90.1
+  deck MK-01 top [6061]                                                    3.67 %  x   -78.3..   77.7  y   -70.3..   47.1  z  -52.7.. -52.7  r_axis max  109.5
+  stage shield MK-12 skirt [304]                                           3.55 %  x   -52.5..   52.5  y    80.0..   80.6  z  -50.3.. -22.8  r_axis max  121.9
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          1.90 %  x   -35.1..   35.1  y    84.6..   92.2  z  -31.7.. -31.7  r_axis max  122.3
+  well-block heater/TC leads [cable]                                       1.42 %  x    71.2..   77.8  y   -19.4..   43.8  z  -22.6.. -17.0  r_axis max  102.5
+  stage shield MK-12 foot (on the deck) [304]                              1.38 %  x   -56.0..   56.0  y    77.5..   79.8  z  -51.8.. -51.8  r_axis max  122.0
+  nozzle feed boss [6061]                                                  0.70 %  x    -6.8..    6.8  y   -59.9..  -52.2  z   14.0..  14.0  r_axis max   30.7
+  stage shield MK-12 top [304]                                             0.39 %  x   -36.5..   36.5  y    81.1..   81.7  z  -22.8.. -22.8  r_axis max  117.2
+  hopper MK-28 (V) [304]                                                   0.39 %  x   -65.7..  -49.0  y   -20.0..   36.9  z   19.0..  26.6  r_axis max   82.9
+  collector PEEK base (edge) [PEEK]                                        0.34 %  x   -51.5..   67.5  y    41.0..   41.0  z    0.3..   0.3  r_axis max   98.0
+  well block MK-24 top/side, left [6061]                                   0.26 %  x   -67.6..  -56.5  y   -23.5..  -20.0  z    0.0..   0.0  r_axis max   68.3
+  argon feed tube 3/8 in., in front of the boss [304]                      0.24 %  x    -4.4..    4.4  y   -64.4..  -60.5  z   12.8..  12.8  r_axis max   34.7
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.12 %  x    -1.9..    1.9  y   -46.4..  -42.5  z   14.0..  14.0  r_axis max   16.5
+  (of the block's right end: 1.62 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 3.67 % of rays; x -78.3..77.7, y -70.3..47.1
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 46.73 %  x   -69.0..   69.0  y   -76.7..  -69.5  z  157.2.. 163.6  from window center   64.3..  93.5  1/e2 dia 5.16..5.29 mm
+    body flange underside, front [304]                                              38.28 %  x   -51.7..   51.7  y   -87.3..  -76.0  z  136.7.. 136.7  from window center   70.6..  86.6  1/e2 dia 4.76..4.76 mm
+    lid underside (door inner face) [304]                                           13.06 %  x  -116.2..  115.3  y   -68.7..   63.4  z  163.8.. 163.8  from window center   63.5.. 134.9  1/e2 dia 5.29..5.29 mm
+    exhaust stub + SS-810-6-6 reducing union (right) [stainless]                     1.94 %  x    85.8..   89.6  y    43.2..   55.8  z   -2.5..  15.8  from window center   99.2.. 106.5  1/e2 dia 2.02..2.38 mm
+
+### C2 holder (and slide) off, window in | hopper at x 76.5 | chief ray, head +-0.35 rad | 62896 rays
+  bed: substrate / powder (112 x 51) [bed]                                36.85 %  x   -56.0..   56.0  y   -17.0..   34.1  z    0.0..   0.0  r_axis max   85.1
+  slot nozzle MK-27 body [6061]                                           20.90 %  x   -64.7..   64.7  y   -51.7..  -24.2  z   14.0..  14.0  r_axis max   64.9
+  exhaust collector MK-27 body [6061]                                     14.18 %  x   -67.0..   63.1  y    41.0..   55.7  z    3.0..  15.0  r_axis max  101.0
+  deck MK-01 top [6061]                                                    5.61 %  x   -84.5..   77.7  y   -70.3..   47.1  z  -52.7.. -52.7  r_axis max  109.9
+  well block MK-24 top/side, left [6061]                                   4.72 %  x   -67.6..  -56.5  y   -23.5..   40.6  z    0.0..   0.0  r_axis max   97.7
+  well block MK-24 top/side, front [6061]                                  4.65 %  x   -56.0..   56.0  y   -23.5..  -17.5  z    0.0..   0.0  r_axis max   57.4
+  well block MK-24 top/side, back [6061]                                   4.65 %  x   -56.0..   56.0  y    34.5..   40.6  z    0.0..   0.0  r_axis max   90.1
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             4.30 %  x    57.5..   61.4  y   -20.0..   36.9  z    3.7..  42.0  r_axis max   89.0
+  hopper MK-28 (box part) [304]                                            1.57 %  x    61.5..   62.7  y   -20.0..   30.6  z   36.2..  69.1  r_axis max   86.3
+  well block MK-24 top/side, right [6061]                                  0.90 %  x    56.5..   67.6  y   -23.5..   40.6  z    0.0..   0.0  r_axis max   93.0
+  nozzle feed boss [6061]                                                  0.78 %  x    -6.8..    6.8  y   -59.9..  -52.2  z   14.0..  14.0  r_axis max   30.7
+  collector PEEK base (edge) [PEEK]                                        0.41 %  x   -67.5..   60.5  y    41.0..   41.0  z    0.3..   0.3  r_axis max   98.0
+  argon feed tube 3/8 in., in front of the boss [304]                      0.27 %  x    -4.4..    4.4  y   -64.4..  -60.5  z   12.8..  12.8  r_axis max   34.7
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.13 %  x    -1.9..    1.9  y   -46.4..  -42.5  z   14.0..  14.0  r_axis max   16.5
+  well-block thermocouple sheath [stainless]                               0.06 %  x   -73.9..  -69.3  y     7.7..    9.2  z   -7.2..  -7.2  r_axis max   83.7
+  well-block heater/TC leads [cable]                                       0.01 %  x   -72.0..   73.0  y   -19.4..   43.8  z  -22.5.. -18.0  r_axis max  102.5
+  silicone cord blade [silicone]                                           0.01 %  x    58.0..   61.0  y   -20.0..  -20.0  z    0.3..   0.3  r_axis max   61.8
+  hopper MK-28 (V) [304]                                                   0.00 %  x    64.9..   65.7  y   -20.0..  -20.0  z   18.3..  19.1  r_axis max   66.5
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 5.61 % of rays; x -84.5..77.7, y -70.3..47.1
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 34.18 %  x   -69.0..   69.0  y   -76.7..  -69.5  z  157.2.. 163.6  from window center   64.3..  93.5  1/e2 dia 5.16..5.29 mm
+    lid underside (door inner face) [304]                                           30.33 %  x  -123.7..   69.9  y   -68.7..   63.4  z  163.8.. 163.8  from window center   63.5.. 141.4  1/e2 dia 5.29..5.29 mm
+    body flange underside, front [304]                                              28.00 %  x   -51.7..   51.7  y   -87.3..  -76.0  z  136.7.. 136.7  from window center   70.6..  86.6  1/e2 dia 4.76..4.76 mm
+    well-block heater/TC leads [cable]                                               4.05 %  x   -92.0..  -82.4  y     4.2..   45.8  z  -22.0..  -9.8  from window center   92.6.. 100.7  1/e2 dia 1.64..1.88 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      3.20 %  x   -95.5..  -85.8  y    43.2..   55.8  z   -2.5..  15.8  from window center   99.2.. 107.7  1/e2 dia 2.02..2.38 mm
+    hopper MK-28 (V) [304]                                                           0.23 %  x    90.2..   90.9  y   -19.4..  -16.7  z   23.0..  23.0  from window center   90.8..  91.6  1/e2 dia 2.52..2.52 mm
+
+### C2 holder (and slide) off, window in | hopper at x 76.5 | to 2w, unlimited deflection | 439340 rays
+  bed: substrate / powder (112 x 51) [bed]                                33.44 %  x   -56.1..   56.1  y   -17.0..   34.1  z    0.0..   0.0  r_axis max   85.1
+  slot nozzle MK-27 body [6061]                                           18.69 %  x   -67.5..   67.5  y   -52.0..  -24.1  z   14.0..  14.0  r_axis max   67.7
+  exhaust collector MK-27 body [6061]                                     15.62 %  x   -67.3..   67.1  y    41.0..   60.8  z    5.2..  15.0  r_axis max  106.1
+  deck MK-01 top [6061]                                                    5.24 %  x   -91.8..   78.2  y   -76.4..   56.7  z  -52.7.. -52.7  r_axis max  119.0
+  well block MK-24 top/side, left [6061]                                   3.95 %  x   -67.1..  -57.0  y   -23.0..   40.1  z    0.0..   0.0  r_axis max   97.0
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.87 %  x    57.5..   61.5  y   -20.0..   37.0  z    3.3..  42.0  r_axis max   90.3
+  well block MK-24 top/side, front [6061]                                  3.86 %  x   -56.1..   56.1  y   -23.0..  -18.0  z    0.0..   0.0  r_axis max   57.3
+  well block MK-24 top/side, back [6061]                                   3.86 %  x   -56.0..   56.0  y    35.0..   40.1  z    0.0..   0.0  r_axis max   89.7
+  stage shield MK-12 skirt [304]                                           3.50 %  x   -63.0..   63.0  y    80.0..   80.8  z  -51.5.. -22.8  r_axis max  126.7
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          2.06 %  x   -47.9..   47.9  y    84.3..   98.2  z  -31.7.. -31.7  r_axis max  129.0
+  hopper MK-28 (box part) [304]                                            1.44 %  x    61.5..   66.6  y   -20.0..   36.8  z   30.8..  83.4  r_axis max   90.8
+  stage shield MK-12 foot (on the deck) [304]                              1.43 %  x   -65.4..   65.4  y    76.5..   79.9  z  -51.8.. -51.8  r_axis max  126.8
+  nozzle feed boss [6061]                                                  0.73 %  x    -7.0..    7.0  y   -60.0..  -52.1  z   14.0..  14.0  r_axis max   30.8
+  collector PEEK base (edge) [PEEK]                                        0.72 %  x   -67.0..   61.0  y    41.0..   41.0  z    0.3..   0.3  r_axis max   97.6
+  well block MK-24 top/side, right [6061]                                  0.58 %  x    57.0..   67.1  y   -23.0..   40.1  z    0.0..   0.0  r_axis max   92.3
+  stage shield MK-12 top [304]                                             0.41 %  x   -47.9..   47.9  y    81.0..   96.4  z  -23.1.. -22.8  r_axis max  126.5
+  argon feed tube 3/8 in., in front of the boss [304]                      0.25 %  x    -4.7..    4.7  y   -68.5..  -60.1  z   12.8..  12.8  r_axis max   38.8
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.11 %  x    -2.0..    2.0  y   -46.5..  -42.5  z   14.0..  14.0  r_axis max   16.6
+  slot nozzle PEEK base (edge) [PEEK]                                      0.09 %  x   -67.0..   67.0  y   -24.0..  -24.0  z    0.3..   0.3  r_axis max   67.3
+  well-block heater/TC leads [cable]                                       0.07 %  x   -78.5..   77.6  y   -27.0..   45.7  z  -22.5.. -17.0  r_axis max  107.6
+  well-block thermocouple sheath [stainless]                               0.05 %  x   -73.7..  -69.1  y     7.7..    8.9  z   -8.0..  -7.2  r_axis max   83.1
+  silicone cord blade [silicone]                                           0.02 %  x    58.0..   61.0  y   -20.0..  -20.0  z    0.3..   0.3  r_axis max   61.8
+  hopper MK-28 (V) [304]                                                   0.00 %  x    61.5..   66.7  y   -20.0..  -19.8  z   17.3..  27.8  r_axis max   67.5
+  (of the block's right end: 0.01 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 5.24 % of rays; x -91.8..78.2, y -76.4..56.7
+  mirror reflection off the bare deck lands on:
+    body flange underside, front [304]                                              31.77 %  x   -76.7..   76.7  y   -99.4..  -75.7  z  136.7.. 136.9  from window center   70.0.. 103.6  1/e2 dia 4.76..4.76 mm
+    lid underside (door inner face) [304]                                           29.62 %  x  -140.0..  119.8  y   -69.4..  100.6  z  163.8.. 163.8  from window center   60.3.. 163.9  1/e2 dia 5.29..5.29 mm
+    door gasket, front run [rubber]                                                 24.76 %  x   -86.1..   86.1  y   -76.8..  -69.5  z  157.2.. 159.3  from window center   63.8.. 108.3  1/e2 dia 5.16..5.20 mm
+    well-block heater/TC leads [cable]                                              10.40 %  x   -97.2..  -81.0  y   -22.3..   55.2  z  -23.0..  -7.6  from window center   92.0.. 110.8  1/e2 dia 1.62..1.92 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      3.03 %  x   -96.6..  -84.0  y    43.2..   65.1  z   -2.5..  19.3  from window center   97.9.. 116.6  1/e2 dia 2.02..2.45 mm
+    hopper MK-28 (V) [304]                                                           0.11 %  x    87.8..   91.5  y   -19.4..  -14.5  z   16.0..  23.0  from window center   88.7..  92.4  1/e2 dia 2.39..2.52 mm
+    inner clamp ring underside [6061]                                                0.10 %  x   -18.4..   18.4  y   -65.8..  -63.2  z  157.8.. 157.8  from window center   58.2..  60.0  1/e2 dia 5.17..5.17 mm
+    argon feed tube 3/8 in., in front of the boss [304]                              0.10 %  x    -4.5..    4.5  y   -78.3..  -68.5  z    3.2..   3.2  from window center   62.2..  71.9  1/e2 dia 2.14..2.14 mm
+    argon feed tube 3/8 in., to the left wall [304]                                  0.10 %  x   -20.8..   -6.4  y   -83.2..  -83.0  z    3.2..  12.7  from window center   76.8..  79.3  1/e2 dia 2.14..2.32 mm
+    nozzle feed boss [6061]                                                          0.01 %  x    -6.8..    6.8  y   -59.3..  -59.3  z    2.0..   2.0  from window center   53.2..  53.2  1/e2 dia 2.11..2.11 mm
+
+### C3 window glass and holder out, rings and flange on | hopper at x 76.5 | chief ray, unlimited deflection | 69618 rays
+  bed: substrate / powder (112 x 51) [bed]                                32.67 %  x   -55.8..   55.8  y   -16.9..   33.8  z    0.0..   0.0  r_axis max   84.7
+  slot nozzle MK-27 body [6061]                                           18.73 %  x   -64.5..   64.5  y   -51.8..  -24.2  z   14.0..  14.0  r_axis max   64.7
+  exhaust collector MK-27 body [6061]                                     15.68 %  x   -66.0..   62.8  y    41.0..   60.9  z    4.6..  15.0  r_axis max  102.9
+  deck MK-01 top [6061]                                                    4.80 %  x   -84.2..   78.0  y   -69.8..   46.8  z  -52.7.. -52.7  r_axis max  109.5
+  well block MK-24 top/side, back [6061]                                   4.48 %  x   -55.8..   55.8  y    34.3..   40.8  z    0.0..   0.0  r_axis max   90.2
+  well block MK-24 top/side, left [6061]                                   4.44 %  x   -67.8..  -56.3  y   -23.5..   40.8  z    0.0..   0.0  r_axis max   97.7
+  well block MK-24 top/side, front [6061]                                  4.16 %  x   -55.8..   55.8  y   -23.5..  -17.4  z    0.0..   0.0  r_axis max   57.2
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.69 %  x    57.5..   61.4  y   -20.0..   36.9  z    5.3..  42.0  r_axis max   88.8
+  stage shield MK-12 skirt [304]                                           3.58 %  x   -52.2..   52.2  y    80.0..   80.5  z  -51.0.. -22.8  r_axis max  121.7
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          2.09 %  x   -35.8..   35.8  y    84.5..   92.6  z  -31.7.. -31.7  r_axis max  122.7
+  hopper MK-28 (box part) [304]                                            1.41 %  x    61.5..   62.7  y   -20.0..   31.1  z   37.7..  68.5  r_axis max   86.7
+  stage shield MK-12 foot (on the deck) [304]                              1.39 %  x   -55.7..   55.7  y    77.4..   79.6  z  -51.8.. -51.8  r_axis max  122.0
+  well block MK-24 top/side, right [6061]                                  1.00 %  x    56.3..   67.8  y   -23.5..   40.8  z    0.0..   0.0  r_axis max   93.3
+  nozzle feed boss [6061]                                                  0.67 %  x    -6.8..    6.8  y   -59.6..  -52.3  z   14.0..  14.0  r_axis max   30.3
+  stage shield MK-12 top [304]                                             0.40 %  x   -37.2..   37.2  y    81.0..   81.6  z  -22.8.. -22.8  r_axis max  117.3
+  collector PEEK base (edge) [PEEK]                                        0.37 %  x   -67.0..   60.5  y    41.0..   41.0  z    1.9..   1.9  r_axis max   97.6
+  argon feed tube 3/8 in., in front of the boss [304]                      0.26 %  x    -4.4..    4.4  y   -64.5..  -60.1  z   12.8..  12.8  r_axis max   34.6
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.12 %  x    -1.9..    1.9  y   -46.5..  -42.6  z   14.0..  14.0  r_axis max   16.6
+  well-block thermocouple sheath [stainless]                               0.04 %  x   -73.7..  -69.6  y     7.9..    8.9  z   -7.2..  -7.2  r_axis max   83.3
+  silicone cord blade [silicone]                                           0.01 %  x    58.0..   61.0  y   -20.0..  -20.0  z    1.9..   1.9  r_axis max   61.8
+  well-block heater/TC leads [cable]                                       0.01 %  x   -72.6..  -71.4  y    42.0..   42.5  z  -21.6.. -18.0  r_axis max  102.3
+  hopper MK-28 (V) [304]                                                   0.00 %  x    64.9..   65.2  y   -20.0..  -19.9  z   17.1..  20.7  r_axis max   66.0
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 4.80 % of rays; x -84.2..78.0, y -69.8..46.8
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 35.48 %  x   -68.2..   68.2  y   -76.8..  -69.5  z  157.2.. 162.0  from window center   64.3..  92.9  1/e2 dia 5.16..5.26 mm
+    lid underside (door inner face) [304]                                           29.26 %  x  -123.2..   69.2  y   -68.8..   62.8  z  163.8.. 163.8  from window center   63.6.. 140.6  1/e2 dia 5.29..5.29 mm
+    body flange underside, front [304]                                              28.18 %  x   -51.0..   51.0  y   -86.7..  -76.1  z  136.7.. 136.7  from window center   70.7..  86.3  1/e2 dia 4.76..4.76 mm
+    well-block heater/TC leads [cable]                                               4.01 %  x   -92.0..  -82.7  y     4.4..   46.0  z  -22.0..  -8.0  from window center   92.6.. 100.6  1/e2 dia 1.64..1.91 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      2.96 %  x   -95.7..  -86.1  y    43.2..   55.4  z   -2.5..  18.8  from window center   99.5.. 107.8  1/e2 dia 2.02..2.44 mm
+    hopper MK-28 (V) [304]                                                           0.12 %  x    90.5..   91.1  y   -18.0..  -16.7  z   23.0..  23.0  from window center   91.0..  91.7  1/e2 dia 2.52..2.52 mm
+
+### C3 window glass and holder out, rings and flange on | hopper at x -64 | chief ray, unlimited deflection | 69618 rays
+  bed: substrate / powder (112 x 51) [bed]                                31.50 %  x   -51.7..   55.8  y   -16.9..   33.8  z    0.0..   0.0  r_axis max   84.7
+  slot nozzle MK-27 body [6061]                                           18.73 %  x   -64.5..   64.5  y   -51.8..  -24.2  z   14.0..  14.0  r_axis max   64.7
+  exhaust collector MK-27 body [6061]                                     15.25 %  x   -58.0..   66.0  y    41.0..   60.9  z    4.6..  15.0  r_axis max  102.9
+  hopper MK-28 (box part) [304]                                            7.29 %  x   -62.7..  -49.0  y   -20.0..   37.0  z   31.7..  95.0  r_axis max   83.0
+  well block MK-24 top/side, right [6061]                                  4.44 %  x    56.3..   67.8  y   -23.5..   40.8  z    0.0..   0.0  r_axis max   97.7
+  well block MK-24 top/side, back [6061]                                   4.32 %  x   -51.7..   55.8  y    34.3..   40.8  z    0.0..   0.0  r_axis max   90.2
+  well block MK-24 top/side, front [6061]                                  4.11 %  x   -55.8..   55.8  y   -23.5..  -17.4  z    0.0..   0.0  r_axis max   57.2
+  deck MK-01 top [6061]                                                    3.59 %  x   -78.0..   78.0  y   -69.8..   46.8  z  -52.7.. -52.7  r_axis max  109.5
+  stage shield MK-12 skirt [304]                                           3.58 %  x   -52.2..   52.2  y    80.0..   80.5  z  -51.0.. -22.8  r_axis max  121.7
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          2.09 %  x   -35.8..   35.8  y    84.5..   92.6  z  -31.7.. -31.7  r_axis max  122.7
+  stage shield MK-12 foot (on the deck) [304]                              1.39 %  x   -55.7..   55.7  y    77.4..   79.6  z  -51.8.. -51.8  r_axis max  122.0
+  well-block heater/TC leads [cable]                                       1.25 %  x    71.4..   77.5  y   -18.4..   42.5  z  -21.6.. -17.0  r_axis max  102.3
+  nozzle feed boss [6061]                                                  0.67 %  x    -6.8..    6.8  y   -59.6..  -52.3  z   14.0..  14.0  r_axis max   30.3
+  stage shield MK-12 top [304]                                             0.40 %  x   -37.2..   37.2  y    81.0..   81.6  z  -22.8.. -22.8  r_axis max  117.3
+  hopper MK-28 (V) [304]                                                   0.39 %  x   -65.2..  -49.0  y   -20.0..   36.9  z   17.1..  28.2  r_axis max   82.9
+  collector PEEK base (edge) [PEEK]                                        0.34 %  x   -51.5..   67.0  y    41.0..   41.0  z    1.9..   1.9  r_axis max   97.6
+  well block MK-24 top/side, left [6061]                                   0.27 %  x   -67.8..  -56.3  y   -23.5..  -20.0  z    0.0..   0.0  r_axis max   68.6
+  argon feed tube 3/8 in., in front of the boss [304]                      0.26 %  x    -4.4..    4.4  y   -64.5..  -60.1  z   12.8..  12.8  r_axis max   34.6
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.12 %  x    -1.9..    1.9  y   -46.5..  -42.6  z   14.0..  14.0  r_axis max   16.6
+  (of the block's right end: 1.64 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 3.59 % of rays; x -78.0..78.0, y -69.8..46.8
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 47.40 %  x   -68.2..   68.2  y   -76.8..  -69.5  z  157.2.. 162.0  from window center   64.3..  92.9  1/e2 dia 5.16..5.26 mm
+    body flange underside, front [304]                                              37.65 %  x   -51.0..   51.0  y   -86.7..  -76.1  z  136.7.. 136.7  from window center   70.7..  86.3  1/e2 dia 4.76..4.76 mm
+    lid underside (door inner face) [304]                                           12.95 %  x  -115.6..  115.6  y   -68.8..   62.8  z  163.8.. 163.8  from window center   63.6.. 134.8  1/e2 dia 5.29..5.29 mm
+    exhaust stub + SS-810-6-6 reducing union (right) [stainless]                     2.00 %  x    86.1..   90.4  y    43.2..   55.4  z   -2.5..  18.8  from window center   99.5.. 106.6  1/e2 dia 2.02..2.44 mm
+
+### C3 window glass and holder out, rings and flange on | hopper at x 76.5 | chief ray, head +-0.35 rad | 62332 rays
+  bed: substrate / powder (112 x 51) [bed]                                36.49 %  x   -55.8..   55.8  y   -16.9..   33.8  z    0.0..   0.0  r_axis max   84.7
+  slot nozzle MK-27 body [6061]                                           20.92 %  x   -64.5..   64.5  y   -51.8..  -24.2  z   14.0..  14.0  r_axis max   64.7
+  exhaust collector MK-27 body [6061]                                     14.15 %  x   -66.0..   62.8  y    41.0..   56.0  z    4.6..  15.0  r_axis max  101.1
+  deck MK-01 top [6061]                                                    5.36 %  x   -84.2..   78.0  y   -69.8..   46.8  z  -52.7.. -52.7  r_axis max  109.5
+  well block MK-24 top/side, back [6061]                                   5.01 %  x   -55.8..   55.8  y    34.3..   40.8  z    0.0..   0.0  r_axis max   90.2
+  well block MK-24 top/side, left [6061]                                   4.96 %  x   -67.8..  -56.3  y   -23.5..   40.8  z    0.0..   0.0  r_axis max   97.7
+  well block MK-24 top/side, front [6061]                                  4.65 %  x   -55.8..   55.8  y   -23.5..  -17.4  z    0.0..   0.0  r_axis max   57.2
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             4.12 %  x    57.5..   61.4  y   -20.0..   36.9  z    5.3..  42.0  r_axis max   88.8
+  hopper MK-28 (box part) [304]                                            1.58 %  x    61.5..   62.7  y   -20.0..   31.1  z   37.7..  68.5  r_axis max   86.7
+  well block MK-24 top/side, right [6061]                                  1.11 %  x    56.3..   67.8  y   -23.5..   40.8  z    0.0..   0.0  r_axis max   93.3
+  nozzle feed boss [6061]                                                  0.74 %  x    -6.8..    6.8  y   -59.6..  -52.3  z   14.0..  14.0  r_axis max   30.3
+  collector PEEK base (edge) [PEEK]                                        0.41 %  x   -67.0..   60.5  y    41.0..   41.0  z    1.9..   1.9  r_axis max   97.6
+  argon feed tube 3/8 in., in front of the boss [304]                      0.30 %  x    -4.4..    4.4  y   -64.5..  -60.1  z   12.8..  12.8  r_axis max   34.6
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.13 %  x    -1.9..    1.9  y   -46.5..  -42.6  z   14.0..  14.0  r_axis max   16.6
+  well-block thermocouple sheath [stainless]                               0.04 %  x   -73.7..  -69.6  y     7.9..    8.9  z   -7.2..  -7.2  r_axis max   83.3
+  silicone cord blade [silicone]                                           0.01 %  x    58.0..   61.0  y   -20.0..  -20.0  z    1.9..   1.9  r_axis max   61.8
+  well-block heater/TC leads [cable]                                       0.01 %  x   -72.6..  -71.4  y    42.0..   42.5  z  -21.6.. -18.0  r_axis max  102.3
+  hopper MK-28 (V) [304]                                                   0.00 %  x    64.9..   65.2  y   -20.0..  -19.9  z   17.1..  20.7  r_axis max   66.0
+  (of the block's right end: 0.00 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 5.36 % of rays; x -84.2..78.0, y -69.8..46.8
+  mirror reflection off the bare deck lands on:
+    door gasket, front run [rubber]                                                 35.48 %  x   -68.2..   68.2  y   -76.8..  -69.5  z  157.2.. 162.0  from window center   64.3..  92.9  1/e2 dia 5.16..5.26 mm
+    lid underside (door inner face) [304]                                           29.26 %  x  -123.2..   69.2  y   -68.8..   62.8  z  163.8.. 163.8  from window center   63.6.. 140.6  1/e2 dia 5.29..5.29 mm
+    body flange underside, front [304]                                              28.18 %  x   -51.0..   51.0  y   -86.7..  -76.1  z  136.7.. 136.7  from window center   70.7..  86.3  1/e2 dia 4.76..4.76 mm
+    well-block heater/TC leads [cable]                                               4.01 %  x   -92.0..  -82.7  y     4.4..   46.0  z  -22.0..  -8.0  from window center   92.6.. 100.6  1/e2 dia 1.64..1.91 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      2.96 %  x   -95.7..  -86.1  y    43.2..   55.4  z   -2.5..  18.8  from window center   99.5.. 107.8  1/e2 dia 2.02..2.44 mm
+    hopper MK-28 (V) [304]                                                           0.12 %  x    90.5..   91.1  y   -18.0..  -16.7  z   23.0..  23.0  from window center   91.0..  91.7  1/e2 dia 2.52..2.52 mm
+
+### C3 window glass and holder out, rings and flange on | hopper at x 76.5 | to 2w, unlimited deflection | 434734 rays
+  bed: substrate / powder (112 x 51) [bed]                                32.55 %  x   -55.3..   55.3  y   -17.0..   33.3  z    0.0..   0.0  r_axis max   84.1
+  slot nozzle MK-27 body [6061]                                           18.69 %  x   -66.8..   66.8  y   -51.6..  -24.1  z   14.0..  14.0  r_axis max   67.1
+  exhaust collector MK-27 body [6061]                                     15.48 %  x   -67.4..   67.4  y    41.0..   61.0  z    6.8..  15.0  r_axis max  106.1
+  deck MK-01 top [6061]                                                    5.07 %  x   -91.0..   78.5  y   -76.6..   55.2  z  -52.7.. -52.7  r_axis max  117.8
+  well block MK-24 top/side, back [6061]                                   4.47 %  x   -55.3..   55.3  y    34.3..   40.4  z    0.0..   0.0  r_axis max   89.5
+  well block MK-24 top/side, left [6061]                                   4.34 %  x   -67.4..  -56.2  y   -23.0..   40.4  z    0.0..   0.0  r_axis max   97.4
+  well block MK-24 top/side, front [6061]                                  3.83 %  x   -55.3..   55.3  y   -23.0..  -17.9  z    0.0..   0.0  r_axis max   56.6
+  cord clamp MK-28c [6061 (fab; drawn dark steel in ft_model)]             3.78 %  x    57.5..   61.5  y   -20.0..   37.0  z    4.9..  42.0  r_axis max   90.8
+  stage shield MK-12 skirt [304]                                           3.54 %  x   -61.3..   61.3  y    80.0..   80.8  z  -51.3.. -22.8  r_axis max  125.9
+  Zaber X-LSM150B stage (through the shield's slot) [anodized Al]          2.05 %  x   -45.9..   45.9  y    84.4..   97.6  z  -31.7.. -31.7  r_axis max  128.5
+  stage shield MK-12 foot (on the deck) [304]                              1.40 %  x   -64.5..   64.5  y    75.7..   80.0  z  -51.8.. -51.8  r_axis max  126.8
+  hopper MK-28 (box part) [304]                                            1.38 %  x    61.5..   66.6  y   -20.0..   36.8  z   32.4..  81.4  r_axis max   90.8
+  well block MK-24 top/side, right [6061]                                  0.95 %  x    56.2..   67.4  y   -23.0..   40.4  z    0.0..   0.0  r_axis max   92.7
+  collector PEEK base (edge) [PEEK]                                        0.73 %  x   -67.0..   61.0  y    41.0..   41.0  z    1.9..   1.9  r_axis max   97.6
+  nozzle feed boss [6061]                                                  0.72 %  x    -7.0..    7.0  y   -60.0..  -52.1  z   14.0..  14.0  r_axis max   30.8
+  stage shield MK-12 top [304]                                             0.42 %  x   -48.1..   48.1  y    81.0..   96.0  z  -23.2.. -22.8  r_axis max  126.2
+  argon feed tube 3/8 in., in front of the boss [304]                      0.25 %  x    -4.8..    4.8  y   -68.7..  -60.1  z   12.8..  12.8  r_axis max   38.9
+  deflector pin end MK-27f, flush in the nozzle top [416 stainless]        0.11 %  x    -2.0..    2.0  y   -46.5..  -42.5  z   14.0..  14.0  r_axis max   16.6
+  slot nozzle PEEK base (edge) [PEEK]                                      0.09 %  x   -67.0..   67.0  y   -24.0..  -24.0  z    1.9..   1.9  r_axis max   67.3
+  well-block heater/TC leads [cable]                                       0.06 %  x   -77.8..   77.9  y   -28.1..   46.0  z  -21.6.. -17.0  r_axis max  107.3
+  well-block thermocouple sheath [stainless]                               0.05 %  x   -73.8..  -69.4  y     7.7..    9.1  z   -7.5..  -7.2  r_axis max   83.5
+  silicone cord blade [silicone]                                           0.02 %  x    58.0..   61.0  y   -20.0..  -20.0  z    1.9..   1.9  r_axis max   61.8
+  hopper MK-28 (V) [304]                                                   0.00 %  x    61.5..   66.7  y   -20.0..  -20.0  z   24.2..  29.4  r_axis max   67.5
+  (of the block's right end: 0.01 % enter the 5 mm overflow slot: slot wall or MK-30 cup, 6061)
+  bare deck top hit: 5.07 % of rays; x -91.0..78.5, y -76.6..55.2
+  mirror reflection off the bare deck lands on:
+    body flange underside, front [304]                                              31.84 %  x   -75.2..   75.2  y   -99.5..  -75.7  z  136.7.. 136.7  from window center   70.1.. 102.6  1/e2 dia 4.76..4.76 mm
+    lid underside (door inner face) [304]                                           28.58 %  x  -125.1..  120.1  y   -69.5..   99.5  z  163.8.. 163.8  from window center   60.3.. 160.7  1/e2 dia 5.29..5.29 mm
+    door gasket, front run [rubber]                                                 26.42 %  x   -86.4..   86.4  y   -77.0..  -69.5  z  157.2.. 157.8  from window center   63.9.. 107.8  1/e2 dia 5.16..5.17 mm
+    well-block heater/TC leads [cable]                                              10.09 %  x   -97.5..  -81.9  y   -23.5..   55.2  z  -23.0..  -7.1  from window center   92.0.. 110.8  1/e2 dia 1.62..1.93 mm
+    exhaust stub + SS-810-6-6 reducing union (left) [stainless]                      2.74 %  x   -96.2..  -84.3  y    43.2..   64.7  z   -2.5..  19.1  from window center   97.9.. 116.1  1/e2 dia 2.02..2.45 mm
+    argon feed tube 3/8 in., in front of the boss [304]                              0.11 %  x    -4.5..    4.5  y   -78.5..  -68.6  z    3.2..   3.2  from window center   62.3..  72.1  1/e2 dia 2.14..2.14 mm
+    inner clamp ring underside [6061]                                                0.09 %  x   -18.4..   18.4  y   -64.9..  -63.3  z  157.8.. 157.8  from window center   58.3..  59.9  1/e2 dia 5.17..5.17 mm
+    argon feed tube 3/8 in., to the left wall [304]                                  0.07 %  x   -19.5..   -6.4  y   -83.4..  -83.0  z    3.2..  11.1  from window center   76.8..  79.0  1/e2 dia 2.14..2.29 mm
+    hopper MK-28 (V) [304]                                                           0.05 %  x    89.8..   91.1  y   -19.3..  -15.6  z   23.0..  23.0  from window center   90.5..  92.0  1/e2 dia 2.52..2.52 mm
+    nozzle feed boss [6061]                                                          0.01 %  x    -6.8..    6.8  y   -59.4..  -59.4  z    2.0..   2.0  from window center   53.3..  53.3  1/e2 dia 2.11..2.11 mm
+
+### bare-deck bound with nothing on the deck (no block, nozzle, stage): reflection at the lid-underside height
+  C1 window + holder + slide in | chief, unlimited: all on the deck outline: True; deck landing r_axis max 121.4; lid-height landing x -112.7..112.7, y -76.3..150.0; farthest from the window center 156.7 at (-5.9, 150.0); 1/e2 dia there 5.29 mm
+  C1 window + holder + slide in | chief, +-0.35 rad: all on the deck outline: True; deck landing r_axis max 113.3; lid-height landing x -112.7..112.7, y -76.3..119.8; farthest from the window center 147.8 at (-78.2, 118.9); 1/e2 dia there 5.29 mm
+  C1 window + holder + slide in | 2w, unlimited: all on the deck outline: True; deck landing r_axis max 126.1; lid-height landing x -124.8..124.8, y -87.5..160.4; farthest from the window center 167.6 at (-15.1, 160.4); 1/e2 dia there 5.29 mm
+  C2 holder (and slide) off, window in | chief, unlimited: all on the deck outline: True; deck landing r_axis max 128.3; lid-height landing x -125.4..125.4, y -89.8..160.2; farthest from the window center 166.9 at (-8.4, 160.2); 1/e2 dia there 5.29 mm
+  C2 holder (and slide) off, window in | chief, +-0.35 rad: all on the deck outline: True; deck landing r_axis max 119.0; lid-height landing x -125.4..125.4, y -89.8..119.8; farthest from the window center 157.1 at (-93.4, 119.8); 1/e2 dia there 5.29 mm
+  C2 holder (and slide) off, window in | 2w, unlimited: all on the deck outline: True; deck landing r_axis max 136.1; lid-height landing x -140.0..140.0, y -102.6..175.6; farthest from the window center 182.2 at (-6.7, 175.6); 1/e2 dia there 5.29 mm
+  C3 window glass and holder out, rings and flange on | chief, unlimited: all on the deck outline: True; deck landing r_axis max 128.8; lid-height landing x -124.9..124.9, y -89.9..160.7; farthest from the window center 167.4 at (-8.4, 160.7); 1/e2 dia there 5.29 mm
+  C3 window glass and holder out, rings and flange on | chief, +-0.35 rad: all on the deck outline: True; deck landing r_axis max 119.1; lid-height landing x -124.9..124.9, y -89.9..120.2; farthest from the window center 157.1 at (-92.8, 120.2); 1/e2 dia there 5.29 mm
+  C3 window glass and holder out, rings and flange on | 2w, unlimited: all on the deck outline: True; deck landing r_axis max 135.6; lid-height landing x -138.6..138.6, y -102.8..174.5; farthest from the window center 181.3 at (-11.8, 174.5); 1/e2 dia there 5.29 mm

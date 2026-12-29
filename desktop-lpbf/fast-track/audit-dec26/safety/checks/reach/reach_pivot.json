@@ -1,0 +1,3482 @@
+{
+ "C1 window + holder + slide in | pivot 394.3, chief ray, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 61.59,
+    "pt": [
+     0.0,
+     -61.59
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 91.4,
+    "pt": [
+     0.0,
+     91.4
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 76.5,
+    "pt": [
+     -76.5,
+     14.9
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 76.5,
+    "pt": [
+     76.5,
+     14.9
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 121.4,
+    "pt": [
+     0.0,
+     91.4
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 15.91,
+    "back": 76.1,
+    "left": 104.5,
+    "right": 48.5
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 62.3,
+    "pt": [
+     0.0,
+     -62.3
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 94.12,
+    "pt": [
+     0.0,
+     94.12
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 78.21,
+    "pt": [
+     -78.21,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 78.21,
+    "pt": [
+     78.21,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 124.12,
+    "pt": [
+     0.0,
+     94.12
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 15.2,
+    "back": 73.38,
+    "left": 102.79,
+    "right": 46.79
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 394.3, to 2w, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 66.73,
+    "pt": [
+     -0.0,
+     -66.73
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 96.55,
+    "pt": [
+     0.0,
+     96.55
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 81.64,
+    "pt": [
+     -81.64,
+     14.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 81.64,
+    "pt": [
+     81.64,
+     14.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 126.55,
+    "pt": [
+     0.0,
+     96.55
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 10.77,
+    "back": 70.95,
+    "left": 99.36,
+    "right": 43.36
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 67.73,
+    "pt": [
+     -0.0,
+     -67.73
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 99.55,
+    "pt": [
+     -0.0,
+     99.55
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 83.64,
+    "pt": [
+     -83.64,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 83.64,
+    "pt": [
+     83.64,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 129.55,
+    "pt": [
+     -0.0,
+     99.55
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 9.77,
+    "back": 67.95,
+    "left": 97.36,
+    "right": 41.36
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 394.3, chief ray, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 61.59,
+    "pt": [
+     0.0,
+     -61.59
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 70.94,
+    "pt": [
+     0.0,
+     70.94
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 76.5,
+    "pt": [
+     -76.5,
+     14.9
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 76.5,
+    "pt": [
+     76.5,
+     14.9
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 113.58,
+    "pt": [
+     -52.08,
+     70.93
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 15.91,
+    "back": 96.56,
+    "left": 104.5,
+    "right": 48.5
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 62.3,
+    "pt": [
+     0.0,
+     -62.3
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 73.19,
+    "pt": [
+     0.0,
+     73.19
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 78.21,
+    "pt": [
+     -78.21,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 78.21,
+    "pt": [
+     78.21,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 116.12,
+    "pt": [
+     -53.25,
+     73.19
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 15.2,
+    "back": 94.31,
+    "left": 102.79,
+    "right": 46.79
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 394.3, to 2w, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 66.73,
+    "pt": [
+     -0.0,
+     -66.73
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 71.97,
+    "pt": [
+     -0.0,
+     71.97
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 81.64,
+    "pt": [
+     -81.64,
+     14.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 81.64,
+    "pt": [
+     81.64,
+     14.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 117.39,
+    "pt": [
+     58.63,
+     71.7
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 10.77,
+    "back": 95.53,
+    "left": 99.36,
+    "right": 43.36
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 67.73,
+    "pt": [
+     -0.0,
+     -67.73
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 74.42,
+    "pt": [
+     -0.0,
+     74.42
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 83.64,
+    "pt": [
+     -83.64,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 83.64,
+    "pt": [
+     83.64,
+     15.91
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 120.18,
+    "pt": [
+     -60.04,
+     74.11
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 9.77,
+    "back": 93.08,
+    "left": 97.36,
+    "right": 41.36
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 394.3, chief ray, head +-0.26 x / +-0.40 y rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 61.59,
+    "pt": [
+     0.0,
+     -61.59
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 85.35,
+    "pt": [
+     0.0,
+     85.35
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 74.98,
+    "pt": [
+     -74.98,
+     -0.24
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 74.98,
+    "pt": [
+     74.98,
+     -0.24
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 15.91,
+    "back": 82.15,
+    "left": 106.02,
+    "right": 50.02
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 62.3,
+    "pt": [
+     0.0,
+     -62.3
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 87.93,
+    "pt": [
+     0.0,
+     87.93
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 76.66,
+    "pt": [
+     -76.66,
+     0.43
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 76.66,
+    "pt": [
+     76.66,
+     0.43
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5",
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 15.2,
+    "back": 79.57,
+    "left": 104.34,
+    "right": 48.34
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 296 (k 0.86), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 68.86,
+    "pt": [
+     -0.0,
+     -68.86
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 119.37,
+    "pt": [
+     0.0,
+     119.37
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 94.1,
+    "pt": [
+     -94.1,
+     25.26
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 94.1,
+    "pt": [
+     94.1,
+     25.26
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 8.64,
+    "back": 48.13,
+    "left": 86.9,
+    "right": 30.9
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 69.97,
+    "pt": [
+     -0.0,
+     -69.97
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 123.65,
+    "pt": [
+     0.0,
+     123.65
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 96.8,
+    "pt": [
+     -96.8,
+     26.84
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 96.8,
+    "pt": [
+     96.8,
+     26.84
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 7.53,
+    "back": 43.85,
+    "left": 84.2,
+    "right": 28.2
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 439 (k 0.58), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 59.8,
+    "pt": [
+     -0.0,
+     -59.8
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 84.5,
+    "pt": [
+     0.0,
+     84.5
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 72.15,
+    "pt": [
+     -72.15,
+     12.35
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 72.15,
+    "pt": [
+     72.15,
+     12.35
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 17.7,
+    "back": 83.0,
+    "left": 108.85,
+    "right": 52.85
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 60.41,
+    "pt": [
+     -0.0,
+     -60.41
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 86.83,
+    "pt": [
+     0.0,
+     86.83
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 73.61,
+    "pt": [
+     -73.61,
+     13.21
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 73.61,
+    "pt": [
+     73.61,
+     13.21
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 17.09,
+    "back": 80.67,
+    "left": 107.39,
+    "right": 51.39
+   }
+  }
+ },
+ "C1 window + holder + slide in | pivot 296 (k 0.86), to 2w, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 74.94,
+    "pt": [
+     0.0,
+     -74.94
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 125.47,
+    "pt": [
+     0.0,
+     125.47
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 100.19,
+    "pt": [
+     -100.19,
+     25.26
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 100.19,
+    "pt": [
+     100.19,
+     25.26
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 2.56,
+    "back": 42.03,
+    "left": 80.81,
+    "right": 24.81
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 76.39,
+    "pt": [
+     -0.0,
+     -76.39
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 130.09,
+    "pt": [
+     0.0,
+     130.09
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 103.23,
+    "pt": [
+     -103.23,
+     26.85
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 103.23,
+    "pt": [
+     103.23,
+     26.85
+    ],
+    "clip": [
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 1.11,
+    "back": 37.41,
+    "left": 77.77,
+    "right": 21.77
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 394.3, chief ray, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 70.61,
+    "pt": [
+     0.0,
+     -70.61
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 98.38,
+    "pt": [
+     0.0,
+     98.38
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 85.01,
+    "pt": [
+     -85.01,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 85.01,
+    "pt": [
+     85.01,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 128.38,
+    "pt": [
+     0.0,
+     98.38
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 6.89,
+    "back": 69.12,
+    "left": 95.99,
+    "right": 39.99
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 71.52,
+    "pt": [
+     0.0,
+     -71.52
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 101.25,
+    "pt": [
+     0.0,
+     101.25
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 86.91,
+    "pt": [
+     -86.91,
+     15.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 86.91,
+    "pt": [
+     86.91,
+     15.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 131.25,
+    "pt": [
+     0.0,
+     101.25
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 5.98,
+    "back": 66.25,
+    "left": 94.09,
+    "right": 38.09
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 394.3, to 2w, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 77.5,
+    "pt": [
+     -0.0,
+     -77.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 106.17,
+    "pt": [
+     0.0,
+     106.17
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 91.9,
+    "pt": [
+     -91.9,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 91.9,
+    "pt": [
+     91.9,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 136.17,
+    "pt": [
+     -0.0,
+     106.17
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 0.0,
+    "back": 61.33,
+    "left": 89.1,
+    "right": 33.1
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 78.74,
+    "pt": [
+     -0.0,
+     -78.74
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 109.39,
+    "pt": [
+     -0.0,
+     109.39
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 94.13,
+    "pt": [
+     -94.13,
+     15.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 94.13,
+    "pt": [
+     94.13,
+     15.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 139.39,
+    "pt": [
+     -0.0,
+     109.39
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -1.24,
+    "back": 58.11,
+    "left": 86.87,
+    "right": 30.87
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 394.3, chief ray, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 70.61,
+    "pt": [
+     0.0,
+     -70.61
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 71.01,
+    "pt": [
+     0.0,
+     71.01
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 85.01,
+    "pt": [
+     -85.01,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 85.01,
+    "pt": [
+     85.01,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 119.27,
+    "pt": [
+     63.43,
+     71.0
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 6.89,
+    "back": 96.49,
+    "left": 95.99,
+    "right": 39.99
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 71.52,
+    "pt": [
+     0.0,
+     -71.52
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 73.27,
+    "pt": [
+     0.0,
+     73.27
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 86.91,
+    "pt": [
+     -86.91,
+     15.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 86.91,
+    "pt": [
+     86.91,
+     15.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 121.93,
+    "pt": [
+     64.84,
+     73.26
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 5.98,
+    "back": 94.23,
+    "left": 94.09,
+    "right": 38.09
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 394.3, to 2w, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 77.5,
+    "pt": [
+     -0.0,
+     -77.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 72.05,
+    "pt": [
+     -0.0,
+     72.05
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 91.9,
+    "pt": [
+     -91.9,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 91.9,
+    "pt": [
+     91.9,
+     14.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 124.51,
+    "pt": [
+     -71.85,
+     71.69
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 0.0,
+    "back": 95.45,
+    "left": 89.1,
+    "right": 33.1
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 78.74,
+    "pt": [
+     -0.0,
+     -78.74
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 74.5,
+    "pt": [
+     -0.0,
+     74.5
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 94.13,
+    "pt": [
+     -94.13,
+     15.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 94.13,
+    "pt": [
+     94.13,
+     15.4
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 127.47,
+    "pt": [
+     -73.58,
+     74.09
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -1.24,
+    "back": 93.0,
+    "left": 86.87,
+    "right": 30.87
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 394.3, chief ray, head +-0.26 x / +-0.40 y rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 70.61,
+    "pt": [
+     0.0,
+     -70.61
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 85.43,
+    "pt": [
+     0.0,
+     85.43
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 75.04,
+    "pt": [
+     -75.04,
+     -25.55
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 75.04,
+    "pt": [
+     75.04,
+     -25.55
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 6.89,
+    "back": 82.07,
+    "left": 105.96,
+    "right": 49.96
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 71.52,
+    "pt": [
+     0.0,
+     -71.52
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 88.01,
+    "pt": [
+     0.0,
+     88.01
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 76.71,
+    "pt": [
+     -76.71,
+     -25.45
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 76.71,
+    "pt": [
+     76.71,
+     -25.45
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 5.98,
+    "back": 79.49,
+    "left": 104.29,
+    "right": 48.29
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 296 (k 0.86), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 84.18,
+    "pt": [
+     -0.0,
+     -84.18
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 142.76,
+    "pt": [
+     0.0,
+     142.76
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 113.45,
+    "pt": [
+     -113.45,
+     29.29
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 113.45,
+    "pt": [
+     113.45,
+     29.29
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -6.68,
+    "back": 24.74,
+    "left": 67.55,
+    "right": 11.55
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 85.73,
+    "pt": [
+     0.0,
+     -85.73
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 147.71,
+    "pt": [
+     -0.0,
+     147.71
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 116.7,
+    "pt": [
+     -116.7,
+     30.99
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 116.7,
+    "pt": [
+     116.7,
+     30.99
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -8.23,
+    "back": 19.79,
+    "left": 64.3,
+    "right": 8.3
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 439 (k 0.58), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 67.58,
+    "pt": [
+     0.0,
+     -67.58
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 87.64,
+    "pt": [
+     -0.0,
+     87.64
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 78.65,
+    "pt": [
+     -78.65,
+     11.08
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 78.65,
+    "pt": [
+     78.65,
+     11.08
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 9.92,
+    "back": 79.86,
+    "left": 102.35,
+    "right": 46.35
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 68.34,
+    "pt": [
+     0.0,
+     -68.34
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 90.03,
+    "pt": [
+     0.0,
+     90.03
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 80.25,
+    "pt": [
+     -80.25,
+     11.91
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 80.25,
+    "pt": [
+     80.25,
+     11.91
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 9.16,
+    "back": 77.47,
+    "left": 100.75,
+    "right": 44.75
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | pivot 296 (k 0.86), to 2w, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 93.03,
+    "pt": [
+     0.0,
+     -93.03
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 151.64,
+    "pt": [
+     -0.0,
+     151.64
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 122.31,
+    "pt": [
+     -122.31,
+     29.31
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 122.31,
+    "pt": [
+     122.31,
+     29.31
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -15.53,
+    "back": 15.86,
+    "left": 58.69,
+    "right": 2.69
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 95.0,
+    "pt": [
+     0.0,
+     -95.0
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 157.01,
+    "pt": [
+     0.0,
+     157.01
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 125.98,
+    "pt": [
+     -125.98,
+     31.01
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 125.98,
+    "pt": [
+     125.98,
+     31.01
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -17.5,
+    "back": 10.49,
+    "left": 55.02,
+    "right": -0.98
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 394.3, chief ray, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 70.49,
+    "pt": [
+     0.0,
+     -70.49
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 98.85,
+    "pt": [
+     0.0,
+     98.85
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 84.74,
+    "pt": [
+     -84.74,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 84.74,
+    "pt": [
+     84.74,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 128.85,
+    "pt": [
+     0.0,
+     98.85
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 7.01,
+    "back": 68.65,
+    "left": 96.26,
+    "right": 40.26
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 71.39,
+    "pt": [
+     0.0,
+     -71.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 101.72,
+    "pt": [
+     0.0,
+     101.72
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 86.63,
+    "pt": [
+     -86.63,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 86.63,
+    "pt": [
+     86.63,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 131.72,
+    "pt": [
+     0.0,
+     101.72
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 6.11,
+    "back": 65.78,
+    "left": 94.37,
+    "right": 38.37
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 394.3, to 2w, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 77.33,
+    "pt": [
+     0.0,
+     -77.33
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 105.84,
+    "pt": [
+     -0.0,
+     105.84
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 91.59,
+    "pt": [
+     -91.59,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 91.59,
+    "pt": [
+     91.59,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 135.84,
+    "pt": [
+     -0.0,
+     105.84
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 0.17,
+    "back": 61.66,
+    "left": 89.41,
+    "right": 33.41
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 78.56,
+    "pt": [
+     0.0,
+     -78.56
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 109.04,
+    "pt": [
+     -0.0,
+     109.04
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 93.8,
+    "pt": [
+     -93.8,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 93.8,
+    "pt": [
+     93.8,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 139.04,
+    "pt": [
+     -0.0,
+     109.04
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -1.06,
+    "back": 58.46,
+    "left": 87.2,
+    "right": 31.2
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 394.3, chief ray, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 70.49,
+    "pt": [
+     0.0,
+     -70.49
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 71.37,
+    "pt": [
+     1.14,
+     71.37
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 84.74,
+    "pt": [
+     -84.74,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 84.74,
+    "pt": [
+     84.74,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 119.14,
+    "pt": [
+     -62.6,
+     71.37
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 7.01,
+    "back": 96.13,
+    "left": 96.26,
+    "right": 40.26
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 71.39,
+    "pt": [
+     0.0,
+     -71.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 73.63,
+    "pt": [
+     0.0,
+     73.63
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 86.63,
+    "pt": [
+     -86.63,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 86.63,
+    "pt": [
+     86.63,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 121.8,
+    "pt": [
+     64.0,
+     73.63
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 6.11,
+    "back": 93.87,
+    "left": 94.37,
+    "right": 38.37
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 394.3, to 2w, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 77.33,
+    "pt": [
+     0.0,
+     -77.33
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 72.44,
+    "pt": [
+     -0.0,
+     72.44
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 91.59,
+    "pt": [
+     -91.59,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 91.59,
+    "pt": [
+     91.59,
+     14.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 124.35,
+    "pt": [
+     -71.0,
+     72.09
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 0.17,
+    "back": 95.06,
+    "left": 89.41,
+    "right": 33.41
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 78.56,
+    "pt": [
+     0.0,
+     -78.56
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 74.9,
+    "pt": [
+     1.78,
+     74.9
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 93.8,
+    "pt": [
+     -93.8,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 93.8,
+    "pt": [
+     93.8,
+     15.24
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 127.29,
+    "pt": [
+     72.7,
+     74.48
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -1.06,
+    "back": 92.6,
+    "left": 87.2,
+    "right": 31.2
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 394.3, chief ray, head +-0.26 x / +-0.40 y rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 70.49,
+    "pt": [
+     0.0,
+     -70.49
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 85.85,
+    "pt": [
+     0.0,
+     85.85
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 75.3,
+    "pt": [
+     -75.3,
+     9.85
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 75.3,
+    "pt": [
+     75.3,
+     9.85
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 7.01,
+    "back": 81.65,
+    "left": 105.7,
+    "right": 49.7
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 71.39,
+    "pt": [
+     0.0,
+     -71.39
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 88.43,
+    "pt": [
+     0.0,
+     88.43
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 76.98,
+    "pt": [
+     -76.98,
+     -6.72
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 76.98,
+    "pt": [
+     76.98,
+     -6.72
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 6.11,
+    "back": 79.07,
+    "left": 104.02,
+    "right": 48.02
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 296 (k 0.86), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 83.81,
+    "pt": [
+     -0.0,
+     -83.81
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 141.45,
+    "pt": [
+     0.0,
+     141.45
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 112.63,
+    "pt": [
+     -112.63,
+     28.82
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 112.63,
+    "pt": [
+     112.63,
+     28.82
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -6.31,
+    "back": 26.05,
+    "left": 68.37,
+    "right": 12.37
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 85.35,
+    "pt": [
+     -0.0,
+     -85.35
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 146.34,
+    "pt": [
+     0.0,
+     146.34
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 115.85,
+    "pt": [
+     -115.85,
+     30.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 115.85,
+    "pt": [
+     115.85,
+     30.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -7.85,
+    "back": 21.16,
+    "left": 65.15,
+    "right": 9.15
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 439 (k 0.58), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 67.49,
+    "pt": [
+     0.0,
+     -67.49
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 88.02,
+    "pt": [
+     -0.0,
+     88.02
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 78.47,
+    "pt": [
+     -78.47,
+     10.98
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 78.47,
+    "pt": [
+     78.47,
+     10.98
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 10.01,
+    "back": 79.48,
+    "left": 102.53,
+    "right": 46.53
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 68.25,
+    "pt": [
+     0.0,
+     -68.25
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 90.41,
+    "pt": [
+     0.0,
+     90.41
+    ],
+    "clip": [
+     "window flange + spigot D88 @z173.2"
+    ]
+   },
+   "left -x": {
+    "reach": 80.06,
+    "pt": [
+     -80.06,
+     11.81
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 80.06,
+    "pt": [
+     80.06,
+     11.81
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 9.25,
+    "back": 77.09,
+    "left": 100.94,
+    "right": 44.94
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | pivot 296 (k 0.86), to 2w, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 92.56,
+    "pt": [
+     -0.0,
+     -92.56
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 150.2,
+    "pt": [
+     0.0,
+     150.2
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 121.38,
+    "pt": [
+     -121.38,
+     28.82
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 121.38,
+    "pt": [
+     121.38,
+     28.82
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -15.06,
+    "back": 17.3,
+    "left": 59.62,
+    "right": 3.62
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 94.51,
+    "pt": [
+     -0.0,
+     -94.51
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 155.5,
+    "pt": [
+     -0.0,
+     155.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 125.0,
+    "pt": [
+     -125.0,
+     30.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 125.0,
+    "pt": [
+     125.0,
+     30.5
+    ],
+    "clip": [
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -17.01,
+    "back": 12.0,
+    "left": 56.0,
+    "right": 0.0
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 394.3, chief ray, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 75.4,
+    "pt": [
+     0.0,
+     -75.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 102.41,
+    "pt": [
+     0.0,
+     102.41
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "left -x": {
+    "reach": 90.79,
+    "pt": [
+     -90.79,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 90.79,
+    "pt": [
+     90.79,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 132.41,
+    "pt": [
+     0.0,
+     102.41
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 2.1,
+    "back": 65.09,
+    "left": 90.21,
+    "right": 34.21
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 76.41,
+    "pt": [
+     0.0,
+     -76.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 105.36,
+    "pt": [
+     0.0,
+     105.36
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "left -x": {
+    "reach": 92.82,
+    "pt": [
+     -92.82,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 92.82,
+    "pt": [
+     92.82,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 135.36,
+    "pt": [
+     0.0,
+     105.36
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 1.09,
+    "back": 62.14,
+    "left": 88.18,
+    "right": 32.18
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 394.3, to 2w, unlimited deflection": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 82.62,
+    "pt": [
+     0.0,
+     -82.62
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 110.7,
+    "pt": [
+     0.0,
+     110.7
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "left -x": {
+    "reach": 98.01,
+    "pt": [
+     -98.01,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 98.01,
+    "pt": [
+     98.01,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 140.7,
+    "pt": [
+     0.0,
+     110.7
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -5.12,
+    "back": 56.8,
+    "left": 82.99,
+    "right": 26.99
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 83.96,
+    "pt": [
+     0.0,
+     -83.96
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 114.0,
+    "pt": [
+     -0.0,
+     114.0
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "left -x": {
+    "reach": 100.37,
+    "pt": [
+     -100.37,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 100.37,
+    "pt": [
+     100.37,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 144.0,
+    "pt": [
+     0.0,
+     114.0
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -6.46,
+    "back": 53.5,
+    "left": 80.63,
+    "right": 24.63
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 394.3, chief ray, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 75.4,
+    "pt": [
+     0.0,
+     -75.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 71.37,
+    "pt": [
+     1.14,
+     71.37
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 90.79,
+    "pt": [
+     -90.79,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 90.79,
+    "pt": [
+     90.79,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 122.33,
+    "pt": [
+     68.47,
+     71.37
+    ],
+    "clip": [
+     "beam tube D88 @z179.2",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 2.1,
+    "back": 96.13,
+    "left": 90.21,
+    "right": 34.21
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 76.41,
+    "pt": [
+     0.0,
+     -76.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 73.63,
+    "pt": [
+     0.0,
+     73.63
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 92.82,
+    "pt": [
+     -92.82,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 92.82,
+    "pt": [
+     92.82,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 125.05,
+    "pt": [
+     70.0,
+     73.63
+    ],
+    "clip": [
+     "beam tube D88 @z179.2",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 1.09,
+    "back": 93.87,
+    "left": 88.18,
+    "right": 32.18
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 394.3, to 2w, head +-0.35 rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 82.62,
+    "pt": [
+     -0.0,
+     -82.62
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 72.44,
+    "pt": [
+     1.68,
+     72.44
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 98.01,
+    "pt": [
+     -98.01,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 98.01,
+    "pt": [
+     98.01,
+     15.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 128.83,
+    "pt": [
+     78.63,
+     72.05
+    ],
+    "clip": [
+     "beam tube D88 @z179.2",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -5.12,
+    "back": 95.06,
+    "left": 82.99,
+    "right": 26.99
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 83.96,
+    "pt": [
+     -0.0,
+     -83.96
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 74.9,
+    "pt": [
+     1.78,
+     74.9
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 100.37,
+    "pt": [
+     -100.37,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 100.37,
+    "pt": [
+     100.37,
+     16.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 131.86,
+    "pt": [
+     -80.51,
+     74.44
+    ],
+    "clip": [
+     "beam tube D88 @z179.2",
+     "head limit y"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -6.46,
+    "back": 92.6,
+    "left": 80.63,
+    "right": 24.63
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 394.3, chief ray, head +-0.26 x / +-0.40 y rad": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 75.4,
+    "pt": [
+     0.0,
+     -75.4
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 85.85,
+    "pt": [
+     0.0,
+     85.85
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 75.3,
+    "pt": [
+     -75.3,
+     9.85
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 75.3,
+    "pt": [
+     75.3,
+     9.85
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 2.1,
+    "back": 81.65,
+    "left": 105.7,
+    "right": 49.7
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 76.41,
+    "pt": [
+     0.0,
+     -76.41
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 88.43,
+    "pt": [
+     0.0,
+     88.43
+    ],
+    "clip": [
+     "head limit y"
+    ]
+   },
+   "left -x": {
+    "reach": 76.98,
+    "pt": [
+     -76.98,
+     10.73
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "right +x": {
+    "reach": 76.98,
+    "pt": [
+     76.98,
+     -6.72
+    ],
+    "clip": [
+     "head limit x"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 1.09,
+    "back": 79.07,
+    "left": 104.02,
+    "right": 48.02
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 296 (k 0.86), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 91.45,
+    "pt": [
+     0.0,
+     -91.45
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 154.35,
+    "pt": [
+     -0.0,
+     154.35
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 122.9,
+    "pt": [
+     -122.9,
+     31.45
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 122.9,
+    "pt": [
+     122.9,
+     31.45
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -13.95,
+    "back": 13.15,
+    "left": 58.1,
+    "right": 2.1
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 93.2,
+    "pt": [
+     0.0,
+     -93.2
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 159.61,
+    "pt": [
+     0.0,
+     159.61
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 126.41,
+    "pt": [
+     -126.41,
+     33.2
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 126.41,
+    "pt": [
+     126.41,
+     33.2
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -15.7,
+    "back": 7.89,
+    "left": 54.59,
+    "right": -1.41
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 439 (k 0.58), chief ray, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 71.86,
+    "pt": [
+     -0.0,
+     -71.86
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 90.73,
+    "pt": [
+     0.0,
+     90.73
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "left -x": {
+    "reach": 83.0,
+    "pt": [
+     -83.0,
+     7.73
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "right +x": {
+    "reach": 83.0,
+    "pt": [
+     83.0,
+     7.73
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 5.64,
+    "back": 76.77,
+    "left": 98.0,
+    "right": 42.0
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 72.71,
+    "pt": [
+     0.0,
+     -72.71
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 93.17,
+    "pt": [
+     0.0,
+     93.17
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "left -x": {
+    "reach": 84.68,
+    "pt": [
+     -84.68,
+     8.49
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "right +x": {
+    "reach": 84.68,
+    "pt": [
+     84.68,
+     8.49
+    ],
+    "clip": [
+     "beam tube D88 @z179.2"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": 4.79,
+    "back": 74.33,
+    "left": 96.32,
+    "right": 40.32
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | pivot 296 (k 0.86), to 2w, unlimited": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 100.85,
+    "pt": [
+     -0.0,
+     -100.85
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 163.75,
+    "pt": [
+     0.0,
+     163.75
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 132.3,
+    "pt": [
+     -132.3,
+     31.45
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 132.3,
+    "pt": [
+     132.3,
+     31.45
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -23.35,
+    "back": 3.75,
+    "left": 48.7,
+    "right": -7.3
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 103.03,
+    "pt": [
+     -0.0,
+     -103.03
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 169.44,
+    "pt": [
+     0.0,
+     169.44
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 136.24,
+    "pt": [
+     -136.24,
+     33.2
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 136.24,
+    "pt": [
+     136.24,
+     33.2
+    ],
+    "clip": [
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -25.53,
+    "back": -1.94,
+    "left": 44.76,
+    "right": -11.24
+   }
+  }
+ }
+}

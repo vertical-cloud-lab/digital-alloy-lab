@@ -1,0 +1,1026 @@
+{
+ "C1 window + holder + slide in | any straight line from the lens bore D70": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 104.9,
+    "pt": [
+     -0.0,
+     -104.9
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 142.58,
+    "pt": [
+     -0.0,
+     142.58
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 129.93,
+    "pt": [
+     -129.93,
+     25.04
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 129.93,
+    "pt": [
+     129.93,
+     25.04
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 172.58,
+    "pt": [
+     -0.0,
+     142.58
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -27.4,
+    "back": 24.92,
+    "left": 51.07,
+    "right": -4.93
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 108.04,
+    "pt": [
+     -0.0,
+     -108.04
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 148.17,
+    "pt": [
+     -0.0,
+     148.17
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 134.64,
+    "pt": [
+     -134.64,
+     26.61
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 134.64,
+    "pt": [
+     134.64,
+     26.61
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 178.17,
+    "pt": [
+     -0.0,
+     148.17
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -30.54,
+    "back": 19.33,
+    "left": 46.36,
+    "right": -9.64
+   }
+  }
+ },
+ "C1 window + holder + slide in | any straight line from a D104 lens exit (ring opening)": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 123.18,
+    "pt": [
+     -0.0,
+     -123.18
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 142.58,
+    "pt": [
+     -0.0,
+     142.58
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 138.06,
+    "pt": [
+     -138.06,
+     4.51
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 138.06,
+    "pt": [
+     138.06,
+     4.51
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 172.58,
+    "pt": [
+     -0.0,
+     142.58
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -45.68,
+    "back": 24.92,
+    "left": 42.94,
+    "right": -13.06
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 127.35,
+    "pt": [
+     0.0,
+     -127.35
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "back +y": {
+    "reach": 148.17,
+    "pt": [
+     -0.0,
+     148.17
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "left -x": {
+    "reach": 143.23,
+    "pt": [
+     -143.23,
+     4.94
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "right +x": {
+    "reach": 143.23,
+    "pt": [
+     143.23,
+     4.94
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 178.17,
+    "pt": [
+     -0.0,
+     148.17
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "cover-slide holder D92 @z125.5"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -49.85,
+    "back": 19.33,
+    "left": 37.77,
+    "right": -18.23
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | any straight line from the lens bore D70": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 136.41,
+    "pt": [
+     0.0,
+     -136.41
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 177.14,
+    "pt": [
+     0.0,
+     177.14
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 165.35,
+    "pt": [
+     -165.35,
+     28.97
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 165.35,
+    "pt": [
+     165.35,
+     28.97
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 207.14,
+    "pt": [
+     0.0,
+     177.14
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -58.91,
+    "back": -9.64,
+    "left": 15.65,
+    "right": -40.35
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 140.44,
+    "pt": [
+     -0.0,
+     -140.44
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 183.72,
+    "pt": [
+     0.0,
+     183.72
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 171.07,
+    "pt": [
+     -171.07,
+     30.65
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 171.07,
+    "pt": [
+     171.07,
+     30.65
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 213.72,
+    "pt": [
+     0.0,
+     183.72
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -62.94,
+    "back": -16.22,
+    "left": 9.93,
+    "right": -46.07
+   }
+  }
+ },
+ "C2 holder (and slide) off, window in | any straight line from a D104 lens exit (ring opening)": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 163.23,
+    "pt": [
+     0.0,
+     -163.23
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 177.14,
+    "pt": [
+     0.0,
+     177.14
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 178.13,
+    "pt": [
+     -178.13,
+     -1.0
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 178.13,
+    "pt": [
+     178.13,
+     -1.0
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 207.14,
+    "pt": [
+     0.0,
+     177.14
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -85.73,
+    "back": -9.64,
+    "left": 2.87,
+    "right": -53.13
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 168.53,
+    "pt": [
+     0.0,
+     -168.53
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 183.72,
+    "pt": [
+     -0.0,
+     183.72
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 184.46,
+    "pt": [
+     -184.46,
+     -0.73
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 184.46,
+    "pt": [
+     184.46,
+     -0.73
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 213.72,
+    "pt": [
+     -0.0,
+     183.72
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -91.03,
+    "back": -16.22,
+    "left": -3.46,
+    "right": -59.46
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | any straight line from the lens bore D70": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 135.4,
+    "pt": [
+     -0.0,
+     -135.4
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 175.22,
+    "pt": [
+     0.0,
+     175.22
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 163.79,
+    "pt": [
+     -163.79,
+     28.4
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 163.79,
+    "pt": [
+     163.79,
+     28.4
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 205.22,
+    "pt": [
+     0.0,
+     175.22
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -57.9,
+    "back": -7.72,
+    "left": 17.21,
+    "right": -38.79
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 139.38,
+    "pt": [
+     -0.0,
+     -139.38
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 181.71,
+    "pt": [
+     0.0,
+     181.71
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 169.44,
+    "pt": [
+     -169.44,
+     30.05
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 169.44,
+    "pt": [
+     169.44,
+     30.05
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 211.71,
+    "pt": [
+     0.0,
+     181.71
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -61.88,
+    "back": -14.21,
+    "left": 11.56,
+    "right": -44.44
+   }
+  }
+ },
+ "C3 window glass and holder out, rings and flange on | any straight line from a D104 lens exit (ring opening)": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 161.81,
+    "pt": [
+     -0.0,
+     -161.81
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 175.22,
+    "pt": [
+     -0.0,
+     175.22
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 176.31,
+    "pt": [
+     -176.31,
+     -1.09
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 176.31,
+    "pt": [
+     176.31,
+     -1.09
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 205.22,
+    "pt": [
+     -0.0,
+     175.22
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -84.31,
+    "back": -7.72,
+    "left": 4.69,
+    "right": -51.31
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 167.05,
+    "pt": [
+     -0.0,
+     -167.05
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "back +y": {
+    "reach": 181.71,
+    "pt": [
+     0.0,
+     181.71
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "left -x": {
+    "reach": 182.55,
+    "pt": [
+     -182.55,
+     -0.84
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "right +x": {
+    "reach": 182.55,
+    "pt": [
+     182.55,
+     -0.84
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 211.71,
+    "pt": [
+     0.0,
+     181.71
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "inner clamp ring D90 @z157.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -89.55,
+    "back": -14.21,
+    "left": -1.55,
+    "right": -57.55
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | any straight line from the lens bore D70": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 146.79,
+    "pt": [
+     0.0,
+     -146.79
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 190.92,
+    "pt": [
+     0.0,
+     190.92
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 177.77,
+    "pt": [
+     -177.77,
+     30.98
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 177.77,
+    "pt": [
+     177.77,
+     30.98
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 220.92,
+    "pt": [
+     0.0,
+     190.92
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -69.29,
+    "back": -23.42,
+    "left": 3.23,
+    "right": -52.77
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 151.1,
+    "pt": [
+     0.0,
+     -151.1
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 197.86,
+    "pt": [
+     0.0,
+     197.86
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 183.81,
+    "pt": [
+     -183.81,
+     32.71
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 183.81,
+    "pt": [
+     183.81,
+     32.71
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z299.6",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 227.86,
+    "pt": [
+     0.0,
+     197.86
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -73.6,
+    "back": -30.36,
+    "left": -2.81,
+    "right": -58.81
+   }
+  }
+ },
+ "C4 whole MK-02 stack off the lid, tube on (door bore D94 bare) | any straight line from a D104 lens exit (ring opening)": {
+  "z=-52.7": {
+   "front -y": {
+    "reach": 175.25,
+    "pt": [
+     -0.0,
+     -175.25
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 190.92,
+    "pt": [
+     0.0,
+     190.92
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 191.6,
+    "pt": [
+     -191.6,
+     -0.68
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 191.6,
+    "pt": [
+     191.6,
+     -0.68
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 220.92,
+    "pt": [
+     0.0,
+     190.92
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -97.75,
+    "back": -23.42,
+    "left": -10.6,
+    "right": -66.6
+   }
+  },
+  "z=-62.7": {
+   "front -y": {
+    "reach": 180.87,
+    "pt": [
+     -0.0,
+     -180.87
+    ],
+    "clip": [
+     "lens exit bore D70 (as drawn) @z298.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "back +y": {
+    "reach": 197.86,
+    "pt": [
+     -0.0,
+     197.86
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "left -x": {
+    "reach": 198.28,
+    "pt": [
+     -198.28,
+     -0.41
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "right +x": {
+    "reach": 198.28,
+    "pt": [
+     198.28,
+     -0.41
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "farthest from the lens axis": {
+    "r": 227.86,
+    "pt": [
+     -0.0,
+     197.86
+    ],
+    "clip": [
+     "collar floor ring + spigot D80 @z294.1",
+     "door bore D94 (304) @z163.8"
+    ]
+   },
+   "margin to the deck edge": {
+    "front": -103.37,
+    "back": -30.36,
+    "left": -17.28,
+    "right": -73.28
+   }
+  }
+ }
+}

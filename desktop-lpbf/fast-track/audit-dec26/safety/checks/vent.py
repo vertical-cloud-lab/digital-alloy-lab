@@ -9,7 +9,9 @@ there is no pressure difference across the box. This script puts numbers on what
 
   1. diffusion of air up the vent branch;
   2. air drawn in as the box cools from the 60 C at which the vent starts;
-  3. for comparison, what a real 10 L/min would do.
+  3. for comparison, what a real 10 L/min would do;
+  4. (added Dec 29) whether argon's own weight could drive a flow: the head it makes over the box's height,
+     against the exhaust check valve's cracking pressure.
 
     python vent.py        # prints, and writes out/vent.md
 """
@@ -24,6 +26,10 @@ TUBE_ID = 4.6e-3               # 1/4 in. tube, 0.035 in. wall
 TUBE_L = 0.5                   # m, G-03's tee to the box: a short guess; longer is slower
 T_START, T_END = 333.15, 293.15
 C_AIR = 20.9
+P_ROOM, R_GAS = 85.7e3, 8.314     # Pa (Provo), J/mol/K
+M_AR, M_AIR = 39.95e-3, 28.97e-3  # kg/mol
+H_BOX = 0.2265                    # m, the box's inside height (floor to the lid's underside, the CAD)
+CRACK_MBAR = 6.9                  # the exhaust check valve, 0.1 psi
 
 
 def main() -> None:
@@ -35,11 +41,14 @@ def main() -> None:
     q = 10.0
     t_mixed = V_BOX_L / q * math.log((C_AIR - 0.1) / (C_AIR - 19.5))
     hours_by_diffusion = V_BOX_L * math.log((C_AIR - 0.1) / (C_AIR - 19.5)) / diff_lpm / 60.0
+    d_rho = P_ROOM * (M_AR - M_AIR) / (R_GAS * T_END)           # kg/m3, argon against air at room conditions
+    head_mbar = d_rho * 9.81 * H_BOX / 100.0
     md = [
         "| What moves air into the box during the vent, as drawn | Value |", "|---|---|",
         f"| Diffusion up the vent branch ({TUBE_ID * 1e3:.1f} mm bore, {TUBE_L:g} m) | {diff_lpm * 1000:.3f} mL/min, against the 10,000 mL/min assumed |",
         f"| Time for diffusion alone to bring the box to 19.5 % | about {hours_by_diffusion:,.0f} hours |",
         f"| Air drawn in as the box cools from 60 to 20 °C | {drawn:.1f} L of the box's {V_BOX_L} L, which leaves the box at about {o2_after_cooling:.1f} % O₂ |",
+        f"| Argon's weight over the box's {H_BOX * 1e3:.0f} mm height (argon {d_rho:.2f} kg/m³ heavier than air here) | {head_mbar:.4f} mbar, against the exhaust check valve's {CRACK_MBAR} mbar: {CRACK_MBAR / head_mbar:,.0f} times too little to open it |",
         f"| A real, well-mixed 10 L/min, for comparison | 19.5 % after {t_mixed:.1f} min (the design's 19 min allows a factor of 3 for poor mixing) |",
     ]
     out = Path(__file__).with_name("out")
