@@ -1,0 +1,97 @@
+{
+ "1_spot_and_ladder": {
+  "D5_M2_1.05": {
+   "spot_um": 72.7,
+   "zR_mm": 3.69,
+   "growth_at_1mm_pct": 3.6,
+   "growth_at_8mm_pct": 138.7
+  },
+  "D5_M2_1.1": {
+   "spot_um": 76.1,
+   "zR_mm": 3.87,
+   "growth_at_1mm_pct": 3.29,
+   "growth_at_8mm_pct": 129.8
+  },
+  "D5_M2_1.3": {
+   "spot_um": 90.0,
+   "zR_mm": 4.57,
+   "growth_at_1mm_pct": 2.37,
+   "growth_at_8mm_pct": 101.6
+  },
+  "D7.5_M2_1.05": {
+   "spot_um": 48.4,
+   "zR_mm": 1.64,
+   "growth_at_1mm_pct": 17.11,
+   "growth_at_8mm_pct": 397.7
+  },
+  "D7.5_M2_1.1": {
+   "spot_um": 50.8,
+   "zR_mm": 1.72,
+   "growth_at_1mm_pct": 15.69,
+   "growth_at_8mm_pct": 376.1
+  },
+  "D7.5_M2_1.3": {
+   "spot_um": 60.0,
+   "zR_mm": 2.03,
+   "growth_at_1mm_pct": 11.46,
+   "growth_at_8mm_pct": 306.3
+  }
+ },
+ "2_F14_grid": {
+  "crosses": 113,
+  "lowest_left_node": [
+   0.0,
+   -30.0
+  ],
+  "crosses_with_node_on_axis": 1,
+  "crosses_whose_node_is_within_15mm": 11,
+  "crosses_whose_node_is_within_15.6mm": 12,
+  "crosses_with_an_arm_inside_15mm": 12,
+  "L_mark_distance_to_axis_mm": [
+   4.74,
+   2.12,
+   3.35
+  ]
+ },
+ "3_F5_dump": {
+  "mouth_z_mm": 89.6,
+  "lens_at_h120_f-12": {
+   "lens_to_cone_tip_mm": 46.8,
+   "beam_at_lens_mm": 2.36,
+   "beam_at_tip_mm": 10.7,
+   "peak_W_cm2": 897,
+   "peak_over_limit": 5.98,
+   "mean_over_limit": 2.99
+  },
+  "lens_in_window_seat_z167.7_f-12": {
+   "lens_to_cone_tip_mm": 94.5,
+   "beam_at_lens_mm": 3.3,
+   "beam_at_tip_mm": 27.4,
+   "peak_W_cm2": 135,
+   "peak_over_limit": 0.9,
+   "mean_over_limit": 0.45
+  },
+  "lens_in_window_seat_z152.0_f-12": {
+   "lens_to_cone_tip_mm": 78.8,
+   "beam_at_lens_mm": 2.99,
+   "beam_at_tip_mm": 21.1,
+   "peak_W_cm2": 229,
+   "peak_over_limit": 1.53,
+   "mean_over_limit": 0.76
+  },
+  "lens_in_window_seat_z152.0_f-9": {
+   "lens_to_cone_tip_mm": 78.8,
+   "beam_at_lens_mm": 2.99,
+   "beam_at_tip_mm": 27.6,
+   "peak_W_cm2": 133,
+   "peak_over_limit": 0.89,
+   "mean_over_limit": 0.44
+  }
+ },
+ "4_lack_of_fusion": {
+  "layer_30um": 0.45,
+  "layer_60um": 0.842,
+  "energy_J_per_mm3": 68.0,
+  "energy_J_per_m": 204.0
+ }
+}

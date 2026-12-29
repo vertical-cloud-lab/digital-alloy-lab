@@ -1429,3 +1429,47 @@ Papers (the helper that searched them read each in full text unless marked):
   [Bosio et al. 2021](https://doi.org/10.1007/s11837-020-04523-8).
 
 No publisher PDF is committed here; the links are to the publishers or to open copies.
+
+## 9. Second read by the retry (Dec 29, 03:22 to 04:15 UTC)
+
+The first run ran out of credits at 03:22 UTC, just after its final report. A retry on another model read the
+report and checked the items below a second way, without re-running this folder's other scripts. Nothing in
+sections 1 to 8 changes.
+
+- **The branch** was fully pushed at 0abba19d, with nothing uncommitted.
+- **The 16 PR heads** at 03:24 UTC: every one at the commit the report names (PR 294 499a3a4, 498 fe653cc,
+  500 7fdcf98, 504 cf54bf0, 505 59cf1d8, 506 2837a3a, 508 c7437d4, 510 bda5bdc, 511 cc3a034, 517 4395741,
+  556 6b4855a, 561 7df1093, 562 85ab455, 564 1edb650, 649 24ce205, 653 43c39a4).
+- **Read again on the files:**
+  - F1: the seller's words in the README, the note in `pareto/process/README.md`, and A3 in PR 505's
+    `procedures/06d-alignment.md` (59cf1d8: "set to infinity", with the method marked as a gap).
+  - F3: `focus_ladder`'s five heights, −1 to +1 mm (499a3a4).
+  - F5: A35 (#21-027) and its alternate (#21-029) in `shop/out/jan4.csv`, both "can wait: approve by Fri Jan 15".
+  - F7: the window at z 167.7 to 172.7 in `cad/out/checks.md` and at 152.0 to 157.0 in
+    `process/out/ft1t3-optics.md`, 15.7 mm apart; MK-02e on the Jan 4 list, 26.6 mm tall.
+  - F10: MK-09a, c, d, e, f and g on the Jan 4 list.
+  - F13: `control/io-list.csv` row H-04 asks for 20 L/min of clean dry air through a filter-regulator; the Jan 4
+    list has the tubing ("its purge air") and no filter, regulator or flowmeter for air.
+  - F14: PR 556's `calibration.md` step 2 calls `fieldcal.grid_points(5.0, 60.0)` about the plate's center and
+    loads it straight to the card, and `config.Scan.y_offset_mm = -30.0` puts the lens axis on the grid's lowest
+    node, the one the L is drawn beside.
+- **Recalculated** with `retry_checks.py`, written cold from the inputs listed in its header (`out/retry_checks.json`):
+
+| Item | Report | Retry |
+|---|---|---|
+| Spot and Rayleigh range (5 mm beam, M² 1.1) | 76 µm, 3.88 mm | 76.1 µm, 3.87 mm |
+| Spot growth over the committed ±1 mm ladder | 3.3 % | 3.29 % |
+| F14: crosses; nodes on the axis; crosses with an arm inside 15 mm | 113; 1; 12 | 113; 1; 12 |
+| F14: the L's distance from the lens axis | 2.1 to 4.7 mm | 2.12 to 4.74 mm |
+| F5: f −12 mm lens at h 120, peak over Kentek's 150 W/cm² | about 6 (930 W/cm²) | 5.98 (897 W/cm²) |
+| F5: the same, by the mean over the beam | 3.1 | 2.99 |
+| F5: f −12 mm lens in the window's seat at the CAD's height (z 167.7) | 0.94 | 0.90 |
+| F5: in the seat at the optics note's height (z 152.0) | −9 mm needed (0.93) | −12 mm: 1.53; −9 mm: 0.89 |
+| Lack-of-fusion sum at 30 and at 60 µm | 0.45 and 0.84 | 0.45 and 0.84 |
+| Energy at 255 W, 1.25 m/s, 0.10 mm, 30 µm | 204 J/m | 204 J/m, 68 J/mm³ |
+
+The retry's dump model treats the lens as thin and the beam as a geometric cone, and runs about 4 % under the
+report's figures. Every conclusion of F5 stands.
+
+- **Not re-checked by the retry** (no time left in the job): F2's seam counts, F4's thermal lens, F7's clipped
+  watts, F10's counts against the 30 mm rule, F13's mirror warm-up, and the makers' documents.
